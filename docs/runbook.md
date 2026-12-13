@@ -4,8 +4,8 @@ How to do the recurring jobs. Each section says whether its steps have been run.
 
 ## A new machine
 
-**Not run yet.** The session that wrote this had no Docker. The same plugin commands were run against a scratch
-WordPress 7.2; the DDEV steps are from DDEV's documentation.
+**Not run yet.** The session that wrote this had no Docker. The same plugin commands were run against scratch
+WordPress 7.2 sites, one on MariaDB 10.11; the DDEV steps are from DDEV's documentation.
 
 You need Git, Node 22.18 or later (below 23), and [DDEV](https://docs.ddev.com/) with Docker.
 
@@ -29,6 +29,10 @@ ddev wp afd status
 `npm run check` should end with no problems in 1,252 files and every test passing. The one-collection import should
 report 44 created (a brand, a collection and 42 products). The full import should report 0 failed, and a second
 `ddev wp afd import` should report 0 created and 0 updated.
+
+Then open one Greek and one English address in the browser, for example `/collections/fantini-nostromo/` and the
+English address that `ddev wp post list --post_type=afd_collection --lang=en --field=url` prints. Both must show a
+page.
 
 With Polylang Pro, install its zip instead of the free plugin, before the first import:
 `ddev wp plugin install /path/to/polylang-pro.zip --activate`. Moving a site that was already imported from the free
@@ -76,6 +80,7 @@ Then:
 2. Run it again with Dry run unticked. It copies the files and warns that the plugin is not active.
 3. On the server: `wp plugin activate afoideli-core`, then `wp afd setup`.
 4. Run the job a third time. It imports and prints the status table.
+5. Open one Greek and one English address on the staging site. Both must show a page.
 
 The Phase 1 gate is step 4 with Polylang Pro active: one brand, one collection and its products on staging, in
 both languages, by one command (`wp afd import --collection=fantini-nostromo`).
@@ -103,6 +108,7 @@ A collection that brings new pictures cannot be published from this repository y
 | `N record(s) are not published in their file` | The site counts as production and the records are in review | On staging set `WP_ENVIRONMENT_TYPE`; on production publish the records in a pull request |
 | `its brand … has no record`, or the same for a collection or category | A record points at something missing | Fix the record; `npm run content:check` names it too |
 | English addresses end in `-2` or `-en` | Polylang Pro is not active | Install Pro, then `wp afd import` |
+| English addresses answer 404 and Greek ones work | The rewrite rules were written before Polylang knew both languages | `wp rewrite flush` |
 | A record was removed and its page is still there | The import never deletes | Delete the post by hand for now; retiring with a redirect is Phase 2 |
 
 `wp afd import --force` writes every record again, changed or not.
