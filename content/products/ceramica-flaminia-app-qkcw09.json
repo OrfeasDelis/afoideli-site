@@ -1,0 +1,233 @@
+{
+  "id": "ceramica-flaminia-app-qkcw09",
+  "slug": "ceramica-flaminia-app-qkcw09",
+  "status": "review",
+  "sources": [
+    {
+      "label": "Ceramica Flaminia, website",
+      "file": null,
+      "url": "https://www.ceramicaflaminia.it/en/product/wc/copriwater-en/quick-app-slim/",
+      "retrieved": "2026-11-22"
+    }
+  ],
+  "unknown": [
+    "Its sizes are printed only on the drawings of its data sheet (documents/QKCW09_en.pdf, pages 1 and 2; App's catalogue, documents/App_en.pdf, page 37, prints page 1 again), in mm, each drawn on the WC it fits; they are not read into the record, as for the collection's other products.",
+    "Its room photographs also show pieces the site does not hold, which their file names print by code alone (X14070, QK117G, QK217, FL4070, FLPR): the captions name by role only the seat and the App WC and bidet the site holds, their roles' Greek translating words of the pieces' printed type lines.",
+    "The colour of the pieces in AP118G_QKCW09_AP218_X14070_ph.jpg is not printed, so no finish of the seat is tied to that photograph.",
+    "The source prints no Greek: the Greek of this record's type, description, labels and values translates the printed English (data/site.json) and awaits the owner's review."
+  ],
+  "name": "QUICK / APP soft-closing SLIM seat & cover",
+  "brand": "ceramica-flaminia",
+  "collection": "ceramica-flaminia-app",
+  "category": "sanitary",
+  "type": {
+    "el": "Κάθισμα με καπάκι SLIM, με απαλό κλείσιμο",
+    "en": "soft-closing SLIM seat & cover"
+  },
+  "summary": {
+    "el": "Κάθισμα με καπάκι SLIM από θερμοσκληρυνόμενο υλικό, με απαλό κλείσιμο.",
+    "en": "SLIM soft-closing thermosetting seat&cover."
+  },
+  "formats": [],
+  "formatLegend": [],
+  "finishes": [
+    {
+      "id": "argilla-matt",
+      "name": "Argilla - matt",
+      "swatch": "/media/ceramica-flaminia/app/argilla-finish.webp",
+      "status": "documented",
+      "note": {
+        "el": "QKCW09ARG",
+        "en": "QKCW09ARG"
+      }
+    },
+    {
+      "id": "white-glossy",
+      "name": "White - glossy",
+      "swatch": "/media/ceramica-flaminia/app/bianco-finish.webp",
+      "status": "documented",
+      "note": {
+        "el": "QKCW09.",
+        "en": "QKCW09."
+      }
+    },
+    {
+      "id": "carbone-matt",
+      "name": "Carbone - matt",
+      "swatch": "/media/ceramica-flaminia/app/carbone-finish.webp",
+      "status": "documented",
+      "note": {
+        "el": "QKCW09CAR",
+        "en": "QKCW09CAR"
+      }
+    },
+    {
+      "id": "cenere-matt",
+      "name": "Cenere - matt",
+      "swatch": "/media/ceramica-flaminia/app/cenere-finish.webp",
+      "status": "documented",
+      "note": {
+        "el": "QKCW09CEN",
+        "en": "QKCW09CEN"
+      }
+    },
+    {
+      "id": "black-glossy",
+      "name": "Black - glossy",
+      "swatch": "/media/ceramica-flaminia/app/nero-finish.webp",
+      "status": "documented",
+      "note": {
+        "el": "QKCW09NER",
+        "en": "QKCW09NER"
+      }
+    },
+    {
+      "id": "fango-matt",
+      "name": "Fango - matt",
+      "swatch": "/media/ceramica-flaminia/app/fango-finish.webp",
+      "status": "documented",
+      "note": {
+        "el": "QKCW09FAN",
+        "en": "QKCW09FAN"
+      }
+    }
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Κωδικός",
+        "en": "Code"
+      },
+      "value": "QKCW09"
+    },
+    {
+      "label": {
+        "el": "Βάρος",
+        "en": "Weight"
+      },
+      "value": "3 kg"
+    }
+  ],
+  "downloads": [
+    {
+      "label": {
+        "el": "Τεχνικό φύλλο",
+        "en": "DATA SHEET"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Ceramica Flaminia S.p.A.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Αρχείο 2D",
+        "en": "2D FILE"
+      },
+      "type": "ZIP",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Ceramica Flaminia S.p.A.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Αρχείο 3D",
+        "en": "3D FILE"
+      },
+      "type": "ZIP",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Ceramica Flaminia S.p.A.",
+      "status": "request",
+      "file": null
+    }
+  ],
+  "enquiry": {
+    "types": [
+      "info"
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/media/ceramica-flaminia/ceramica-flaminia-app-qkcw09/lk-qkcw09-imm-prod-3.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": {
+        "el": "QUICK / APP soft-closing SLIM seat & cover, κάθισμα με καπάκι SLIM, με απαλό κλείσιμο",
+        "en": "QUICK / APP soft-closing SLIM seat & cover, soft-closing SLIM seat & cover"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    },
+    {
+      "src": "/media/ceramica-flaminia/ceramica-flaminia-app-qkcw09/ap118g-qkcw09-ap218-x14070-ph.webp",
+      "width": 1200,
+      "height": 1399,
+      "alt": {
+        "el": "Το κάθισμα QUICK / APP soft-closing SLIM seat & cover, κλειστό, στην κρεμαστή λεκάνη APP goclean wall-hung wc, δίπλα στο κρεμαστό μπιντέ APP wall hung bidet, και τα τρία σε ματ απόχρωση μπροστά σε σκούρο τοίχο",
+        "en": "The QUICK / APP soft-closing SLIM seat & cover, closed, on the APP goclean wall-hung wc, beside the APP wall hung bidet, all three in a matt colour against a dark wall"
+      },
+      "caption": {
+        "el": "Κάθισμα: QUICK / APP soft-closing SLIM seat & cover · Λεκάνη: APP goclean wall-hung wc · Μπιντέ: APP wall hung bidet",
+        "en": "Seat: QUICK / APP soft-closing SLIM seat & cover · WC: APP goclean wall-hung wc · Bidet: APP wall hung bidet"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    },
+    {
+      "src": "/media/ceramica-flaminia/ceramica-flaminia-app-qkcw09/qk117g-qkcw09-qk217-fl4070-flpr-ph.webp",
+      "width": 1127,
+      "height": 1600,
+      "alt": {
+        "el": "Το κάθισμα QUICK / APP soft-closing SLIM seat & cover, κλειστό, σε επιδαπέδια λεκάνη στον τοίχο, πίσω από επιδαπέδιο μπιντέ με μπαταρία",
+        "en": "The QUICK / APP soft-closing SLIM seat & cover, closed, on a floor-standing WC against the wall, behind a floor-standing bidet with its mixer"
+      },
+      "caption": {
+        "el": "Κάθισμα: QUICK / APP soft-closing SLIM seat & cover",
+        "en": "Seat: QUICK / APP soft-closing SLIM seat & cover"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  ],
+  "media": {
+    "card": {
+      "src": "/media/ceramica-flaminia/ceramica-flaminia-app-qkcw09/lk-qkcw09-imm-prod-3.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": {
+        "el": "QUICK / APP soft-closing SLIM seat & cover, κάθισμα με καπάκι SLIM, με απαλό κλείσιμο",
+        "en": "QUICK / APP soft-closing SLIM seat & cover, soft-closing SLIM seat & cover"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  },
+  "imageMode": "isolated",
+  "related": [
+    {
+      "type": "product",
+      "id": "ceramica-flaminia-app-ap118"
+    },
+    {
+      "type": "product",
+      "id": "ceramica-flaminia-app-ap118g"
+    },
+    {
+      "type": "product",
+      "id": "ceramica-flaminia-app-ap118s"
+    },
+    {
+      "type": "product",
+      "id": "ceramica-flaminia-app-ap119g"
+    },
+    {
+      "type": "product",
+      "id": "ceramica-flaminia-app-ap117rg"
+    }
+  ]
+}

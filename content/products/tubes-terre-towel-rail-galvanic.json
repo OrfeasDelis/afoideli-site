@@ -1,0 +1,187 @@
+{
+  "id": "tubes-terre-towel-rail-galvanic",
+  "slug": "tubes-terre-towel-rail-galvanic",
+  "status": "review",
+  "sources": [
+    {
+      "label": "Tubes Radiatori, website",
+      "file": null,
+      "url": "https://www.tubesradiatori.com/en/products/terre/",
+      "retrieved": "2026-11-14"
+    }
+  ],
+  "unknown": [
+    "The two photographs are tied to G1-NIS Satin Nickel and G2-NNO Matt Black Nickel by the codes «NIS» and «NNO» in Tubes's file names, which the rail's finish list prints («G1-NIS Satin Nickel», «G2-NNO Matt Black Nickel»), and by the metallic finish each shows.",
+    "The source prints no Greek: the Greek of this record's type, description, labels and values translates the printed English (data/site.json) and awaits the owner's review."
+  ],
+  "name": "TOWEL RAIL with HOOKS - GALVANIC finish",
+  "brand": "tubes",
+  "collection": "tubes-terre",
+  "category": "radiators",
+  "type": {
+    "el": "Κρεμάστρα πετσετών με άγκιστρα",
+    "en": "Towel rail with hooks"
+  },
+  "summary": {
+    "el": "Κρεμάστρα πετσετών για το μοντέλο TERRE Electric, παρέχεται ως εξάρτημα",
+    "en": "TOWEL RAIL for TERRE Electric model supplied as an accessory"
+  },
+  "formats": [],
+  "formatLegend": [],
+  "finishes": [
+    {
+      "id": "g1-crs-satin-chrome",
+      "name": "G1-CRS Satin Chrome",
+      "swatch": null,
+      "status": "documented",
+      "note": {
+        "el": "G1-CRS",
+        "en": "G1-CRS"
+      }
+    },
+    {
+      "id": "g1-nis-satin-nickel",
+      "name": "G1-NIS Satin Nickel",
+      "swatch": null,
+      "status": "documented",
+      "note": {
+        "el": "G1-NIS",
+        "en": "G1-NIS"
+      },
+      "image": 0
+    },
+    {
+      "id": "g5-014-14k-gold-finish",
+      "name": "G5-014 14K Gold finish",
+      "swatch": null,
+      "status": "documented",
+      "note": {
+        "el": "G5-014",
+        "en": "G5-014"
+      }
+    },
+    {
+      "id": "g2-stl-polished-tin",
+      "name": "G2-STL Polished Tin",
+      "swatch": null,
+      "status": "documented",
+      "note": {
+        "el": "G2-STL",
+        "en": "G2-STL"
+      }
+    },
+    {
+      "id": "g2-nno-matt-black-nickel",
+      "name": "G2-NNO Matt Black Nickel",
+      "swatch": null,
+      "status": "documented",
+      "note": {
+        "el": "G2-NNO",
+        "en": "G2-NNO"
+      },
+      "image": 1
+    },
+    {
+      "id": "g3-oto-matt-brass",
+      "name": "G3-OTO Matt Brass",
+      "swatch": null,
+      "status": "documented",
+      "note": {
+        "el": "G3-OTO",
+        "en": "G3-OTO"
+      }
+    },
+    {
+      "id": "g2-nne-glossy-black-nickel",
+      "name": "G2-NNE Glossy Black Nickel",
+      "swatch": null,
+      "status": "documented",
+      "note": {
+        "el": "G2-NNE",
+        "en": "G2-NNE"
+      }
+    },
+    {
+      "id": "g0-cro-polished-chrome",
+      "name": "G0-CRO Polished Chrome",
+      "swatch": null,
+      "status": "documented",
+      "note": {
+        "el": "G0-CRO",
+        "en": "G0-CRO"
+      }
+    }
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Κωδικός",
+        "en": "Code"
+      },
+      "value": "ZATEPSG#P yyy"
+    }
+  ],
+  "downloads": [
+    {
+      "label": {
+        "el": "Οδηγίες εγκατάστασης",
+        "en": "Installation manual"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Tubes Radiatori S.r.l.",
+      "status": "request",
+      "file": null
+    }
+  ],
+  "enquiry": {
+    "types": [
+      "info"
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/media/tubes/tubes-terre-towel-rail-galvanic/tubes-portasalviette-terre-bathroom-ph-omar-sartor-nis-lr-1.webp",
+      "width": 1084,
+      "height": 1600,
+      "alt": {
+        "el": "Η πετσετοκρεμάστρα TERRE σε G1-NIS Satin Nickel γύρω από λευκό σώμα θερμαντικού TERRE, σε κοντινή φωτογραφία",
+        "en": "The TERRE towel rail in G1-NIS Satin Nickel around a white TERRE radiator body, in a close photograph"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    },
+    {
+      "src": "/media/tubes/tubes-terre-towel-rail-galvanic/tubes-portasalviette-terre-bathroom-ph-omar-sartor-nno-lr.webp",
+      "width": 1083,
+      "height": 1600,
+      "alt": {
+        "el": "Η πετσετοκρεμάστρα TERRE σε G2-NNO Matt Black Nickel γύρω από ανοιχτόχρωμο σώμα θερμαντικού TERRE, σε κοντινή φωτογραφία",
+        "en": "The TERRE towel rail in G2-NNO Matt Black Nickel around a pale TERRE radiator body, in a close photograph"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  ],
+  "media": {
+    "card": {
+      "src": "/media/tubes/tubes-terre-towel-rail-galvanic/tubes-portasalviette-terre-bathroom-ph-omar-sartor-nis-lr-1.webp",
+      "width": 1084,
+      "height": 1600,
+      "alt": {
+        "el": "Η πετσετοκρεμάστρα TERRE σε G1-NIS Satin Nickel γύρω από λευκό σώμα θερμαντικού TERRE, σε κοντινή φωτογραφία",
+        "en": "The TERRE towel rail in G1-NIS Satin Nickel around a white TERRE radiator body, in a close photograph"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  },
+  "imageMode": "context",
+  "related": [
+    {
+      "type": "product",
+      "id": "tubes-terre-electric-h140"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "slug": "wow-design-colour-notes",
+  "category": "tiles",
+  "sub": null,
+  "options": "colours",
+  "copy": {
+    "summary": {
+      "el": "Πλακάκια τοίχου από λευκή μάζα, σε γυαλιστερά χρώματα.",
+      "en": "White body ceramic wall tiles in gloss colours."
+    },
+    "intro": {
+      "el": "Συνδυάστε τα χρώματα όπως σας εμπνέουν.",
+      "en": "Mix and match according to your inspiration."
+    },
+    "source": "WOW, Colour Notes collection page (en) and catalogue Colour Notes: the summary from the page's PRODUCT line («WHITE BODY»), the cards' «GLOSS», the uses table's wall uses and the second block's second paragraph («Mix and match according to your inspiration»); the intro is the second block's first paragraph and the first words of its second paragraph's second sentence, both printed also in the catalogue's introduction (PDF page 2), «creating a unique composition that resonates with style» trimmed Integration (6 Dec), the coordinator's ruling on maker marketing lines and prestige words (CLAUDE.md: material and use): the first paragraph («Inspired by vibrant notes, this collection merges the artistic expression of colour splashes with the melodic harmony of musical notes.») left out; the intro is the second paragraph's «Mix and match according to your inspiration», and the summary no longer repeats it.",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "8 χρώματα",
+      "en": "8 colours"
+    }
+  ],
+  "glossary": {
+    "Rounded Edge": "Στρογγυλεμένο τελείωμα",
+    "GLOSS": "Γυαλιστερό",
+    "Dimensional Features": "Χαρακτηριστικά διαστάσεων",
+    "Water absorption": "Υδαταπορρόφηση",
+    "Modulus of rupture": "Αντοχή σε κάμψη",
+    "Crazing resistance": "Αντοχή στη ρηγμάτωση του υαλώματος",
+    "Household products resistance": "Αντοχή σε χημικά οικιακής χρήσης",
+    "Chemical resistance": "Αντοχή σε χημικά",
+    "Stain resistance": "Αντοχή στους λεκέδες",
+    "Tone variation": "Διαφοροποίηση απόχρωσης",
+    "Pass": "Επιτυχής",
+    "CN; 40 mm +/- 0,75 mm x 124 mm +/- 0,75 mm; CN Bars; 124 mm +/- 0,75 mm x 249 mm +/- 1,25 mm": "CN· 40 mm +/- 0,75 mm x 124 mm +/- 0,75 mm· CN Bars· 124 mm +/- 0,75 mm x 249 mm +/- 1,25 mm",
+    "≥ 12 N/mm2; ≥ 600 N": "≥ 12 N/mm2· ≥ 600 N"
+  },
+  "surfaces": [
+    {
+      "name": "Gloss",
+      "id": "gloss",
+      "codeKey": "{colour}"
+    }
+  ],
+  "optionImages": [
+    {
+      "option": "Oat",
+      "image": "images/products/0003_133161_CN_BARS_OAT.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CN Bars» that prints «CN Bars» and «Oat», 12,5X25 cm / 5”x10”, GLOSS, code 133161, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Kiwi",
+      "image": "images/products/0006_133158_CN_BARS_KIWI.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CN Bars» that prints «CN Bars» and «Kiwi», 12,5X25 cm / 5”x10”, GLOSS, code 133158, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Azur",
+      "image": "images/products/0004_133160_CN_BARS_AZUR.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CN Bars» that prints «CN Bars» and «Azur», 12,5X25 cm / 5”x10”, GLOSS, code 133160, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Agata",
+      "image": "images/products/0005_133159_CN_BARS_AGATA.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CN Bars» that prints «CN Bars» and «Agata», 12,5X25 cm / 5”x10”, GLOSS, code 133159, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Fennel",
+      "image": "images/products/0007_Fondo.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CN Bars» that prints «CN Bars» and «Fennel», 12,5X25 cm / 5”x10”, GLOSS, code 133157, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Indigo",
+      "image": "images/products/0002_133162_CN_BARS_INDIGO.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CN Bars» that prints «CN Bars» and «Indigo», 12,5X25 cm / 5”x10”, GLOSS, code 133162, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Viola",
+      "image": "images/products/0000_133164_CN-BARS-VIOLA.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CN Bars» that prints «CN Bars» and «Viola», 12,5X25 cm / 5”x10”, GLOSS, code 133164, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Rosemist",
+      "image": "images/products/0001_133163_CN_BARS_-ROSEMIST.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CN Bars» that prints «CN Bars» and «Rosemist», 12,5X25 cm / 5”x10”, GLOSS, code 133163, shows this photograph of its tile above those lines."
+    }
+  ],
+  "applications": [
+    {
+      "from": "Indoor Wall (uses table, White Body)",
+      "as": [
+        "wall"
+      ]
+    },
+    {
+      "from": "Showers & Steam S. (uses table, White Body)",
+      "as": []
+    }
+  ],
+  "formatGroups": [
+    "tile",
+    "brick"
+  ],
+  "roles": {},
+  "media": {
+    "card": {
+      "file": "images/settings/0005_Amb02_CN-Indigo-CN-Bars-Indigo.jpg",
+      "alt": {
+        "el": "Κουζίνα με ξύλινα ντουλάπια και καμπύλο πάγκο-μπαρ με σκαμπό, με πλακάκια CN Indigo και CN Bars Indigo στην πλάτη του πάγκου και στην πρόσοψη του μπαρ",
+        "en": "A kitchen with wooden cabinets and a curved breakfast bar with stools, with CN Indigo and CN Bars Indigo tiles on the splashback and the front of the bar"
+      },
+      "caption": "none"
+    },
+    "hero": {
+      "file": "images/settings/0011_Amb09_CN-Agata-Oat-Indigo-Rosemist.jpg",
+      "alt": {
+        "el": "Καφέ με στρογγυλά τραπέζια μπροστά σε τοίχο με καρό μοτίβο από κάθετα πλακάκια CN Oat, Agata, Rosemist και Indigo",
+        "en": "A café with round tables before a wall laid in a check pattern of upright CN Oat, Agata, Rosemist and Indigo tiles"
+      },
+      "caption": "none"
+    },
+    "wide": {
+      "file": "images/page/Colour-notes_-scaled.jpg",
+      "alt": {
+        "el": "Πάνελ με πλακάκια Colour Notes σε διάφορα χρώματα και στα δύο μεγέθη, πάνω σε ξύλινη βάση",
+        "en": "Panels of Colour Notes tiles in several colours and in both sizes, standing on a wooden plinth"
+      },
+      "caption": "none"
+    }
+  },
+  "downloads": [
+    {
+      "document": "documents/catalogue.pdf",
+      "label": {
+        "el": "Κατάλογος Colour Notes",
+        "en": "Colour Notes catalogue"
+      }
+    },
+    {
+      "document": "documents/packing.pdf",
+      "label": {
+        "el": "Συσκευασία Colour Notes",
+        "en": "Colour Notes packing"
+      }
+    }
+  ],
+  "leftOut": {
+    "collection.heading": "The page's characteristics block as printed (PRODUCT, COLOURS, FINISHES, SIZES): the record states the sizes and finishes from the cards, the body and counts in its facts.",
+    "collection.tagline": "The slogan under the page's name; the copy is selected from the page's paragraphs.",
+    "collection.uses": "The uses table as printed (every use, marked or not, its caveats, and the DCOF and PEI rows): the marked uses are the applications; the rest is kept for checking.",
+    "collection.packing": "The packing sheet's metric table as printed (pieces, kg and m² per box, boxes and m² per pallet): the record has no field for it yet (MAPPING.md proposes one).",
+    "collection.links": "The page's other download buttons (Installations and Pieces ZIP files), not downloaded.",
+    "collection.articles": "Every card as the page prints it (group, series, colour, size, finish, code and price code, photographs, its packing row), kept for checking; the size rows, decor rows and pieces carry the codes.",
+    "collection.colours[].printed": "Where the page prints the colour: its cards' groups and the filter's swatch.",
+    "collection.sizes[].body": "The body the page prints for the size row's group (PORCELAIN BODY, WHITE BODY); the record states it in its facts.",
+    "collection.sizes[].group": "The page group a size row comes from, kept for checking.",
+    "collection.sizes[].packing": "The packing sheet's row for the size row (model, size, how it was matched): no record field yet.",
+    "collection.sizes[].printed": "Each card behind the size row, as printed, kept for checking.",
+    "collection.images[].code": "The article code of the card a photograph belongs to; the decor rows tie their own.",
+    "collection.images[].colour": "The colour a filter's swatch or a card's photograph is printed under; option images are tied in optionImages.",
+    "collection.images[].group": "The page group a photograph belongs to (a filter's swatch or a card's photograph).",
+    "collection.images[].note": "Where on the page the photograph is (installation gallery, card carousel, the head's background).",
+    "collection.documents[].firstLines": "The document's first printed lines, kept to name it.",
+    "collection.documents[].label": "The button's text on the page; the download is labelled by the sidecar.",
+    "collection.documents[].sha256": "The checksum of the downloaded file, kept for checking.",
+    "products[].group": "The page group the piece comes from, kept for checking.",
+    "products[].packingRef": "The card's bracketed reference («(W25)»; «(WS3)» on a piece with no article code): WOW's price code, which the catalogues print in their price-code tables and no packing sheet prints; it is not a packing reference. Kept for checking; the record shows no price.",
+    "products[].printedWeb": "The card as printed, kept for checking.",
+    "products[].images[].colour": "The colour label the piece's card prints («All colours»).",
+    "products[].images[].group": "The page group a photograph belongs to.",
+    "products[].images[].note": "Where on the page the photograph is."
+  },
+  "enquiry": [
+    "samples",
+    "info"
+  ],
+  "unknown": [
+    "No designer is named: the catalogue's back cover prints «Designed by» over the WOW mark (PDF page 20); no year of design is printed (the catalogue is ©2024 WOW Tiles, S.L.).",
+    "No price, stock or delivery data is shown.",
+    "The page prints no thickness: the 8,5 mm of CN 4X12,5 cm and the 10,5 mm of CN Bars 12,5X25 cm are the catalogue's (PDF page 19, the technical drawings «CN» and «CN Bars»); the technical table's Dimensional Features (PDF page 17) print length and width only.",
+    "No catalogue page prints an article code: the codes are the website's cards'; the catalogue's sizes and colours page (PDF page 4) prints every colour and size the cards print, and no other, and no finish word: the finish «GLOSS» is the cards'.",
+    "The uses table also marks «Showers & Steam S.», for which the site has no use.",
+    "The photographs print no captions on the page; the card's kitchen is printed in the catalogue (PDF page 16) captioned «CN Indigo / CN Bars Indigo», and the hero's café (PDF page 14) captioned «CN Oat 40,35%, Agata 29,62%, Rosemist 14,19% & Indigo 15,84%», which their alt texts follow; the wide photograph (the page's opening photograph) names no colour.",
+    "The packing figures (pieces, kg and m² per box, boxes and m² per pallet) are in the packing sheet offered on request; the record has no field for them, and the sheet prints no row for the rounded edge. The cards' references in brackets (W23, W32, WS3) are WOW's price codes, not packing references: no packing sheet prints them, and the catalogue prints them beside a «$» mark at each size heading (PDF page 4); the record shows no price.",
+    "The «Installation» and «Pieces» ZIP files are not collected."
+  ],
+  "notes": [
+    "Skeleton written by /home/claude/wow-build/tools/skeleton.py (2026-12-06) from collected.json: the slug, options, surfaces, option images (proof: each colour's card), the uses (Indoor Wall → wall; Outdoor Wall → wall, outdoor; Indoor Floor → floor; Outdoor Floor → floor, outdoor; Pool → pool; Showers & Steam S. → none, the site has no such use), the decor families and their variants, the pieces' spec labels and leftOut are mechanical; every «TODO» needs a reader.",
+    "formatGroups computed from the printed sizes by the site's own group words (messages: «Small sizes and mosaics» for a long side up to 20 cm, «Bricks and strips» for a length at least 2.5 times the width, «Tiles» otherwise, «Large slabs» from 100 cm): ['tile', 'brick']; confirm in phase 2.",
+    "The facts line counts the colours of the plain tiles (or, with none, the single-colour labels); the page's COLOURS line may count decors too (Bejmat: «15 COLOURS», its catalogue «nine shaded colours, six decors»): write what the sources print.",
+    "The head's background photograph (collection.images kind «page», note «the head's background photograph») is the page's opening photograph: the natural hero; the settings gallery (kind «ambient») holds the rest.",
+    "Phase 2 (2026-12-06): sub null, as Bejmat's: a glazed wall tile whose sources liken its colours to musical notes and splashes of colour, naming none of the site's looks.",
+    "Facts: 8 colours, as the page's characteristics block prints «8 COLOURS» and the cards and the catalogue's sizes page print eight. The uses table marks Indoor Wall and Showers & Steam S. only, with no caveat, DCOF or PEI row.",
+    "Material key fact: the page's PRODUCT line «WHITE BODY», in the casing of its own filter («White body»).",
+    "Media seen 2026-12-06 in a contact sheet of the 24 settings and the page's two photographs, then each choice at 900 px: card 0005_Amb02_CN-Indigo-CN-Bars-Indigo.jpg (kitchen, square; the catalogue's PDF page 16 prints it captioned «CN Indigo / CN Bars Indigo»), hero 0011_Amb09_CN-Agata-Oat-Indigo-Rosemist.jpg (café, square, beside the head; PDF page 14 prints it on the spread captioned «CN Oat 40,35%, Agata 29,62%, Rosemist 14,19% & Indigo 15,84%», a laid pattern's shares, which only the café's wall shows), wide Colour-notes_-scaled.jpg (the head's photograph, 2560×1440). The second block's 0000_f_colour-notes.jpg (865×431) is too small for a band. No other settings photograph is shown.",
+    "Downloads: the catalogue and the packing sheet, both behind the page's buttons, on request.",
+    "Technical table: one column headed by the catalogue's title as its cover prints it («Colour Notes»); «Pass» takes the glossary's Greek; the Dimensional Features cell keeps its two bold series names as printed lines.",
+    "Cross-check (per/COLOUR-NOTES/crosscheck.json): 16 of 16 codes' colour, size and series printed together on the catalogue's PDF page 4; the catalogue prints no finish word and no code.",
+    "Option images: each colour's picture is its own CN Bars card's photograph (the skeleton's choice, the largest), seen 2026-12-06: each shows its colour; Fennel's is filed «0007_Fondo.jpg» and shows green CN Bars, the colour its card prints.",
+    "The piece «CN Rounded Edge»: type «Rounded Edge», batch b's Greek; its photograph is filed «GraceRounded.jpg» (Grace's name) and shows a pale rounded strip with a gloss glaze, as the card prints it; its alt is written in products.items. Its size is shown as the card prints it, which the catalogue's packing table and drawing confirm; the sizes page's «1,1x25 cm» goes to its unknown (reported)."
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Υλικό",
+        "en": "Material"
+      },
+      "value": {
+        "el": "Λευκή μάζα",
+        "en": "White body"
+      }
+    }
+  ],
+  "technical": {
+    "source": {
+      "el": "WOW, κατάλογος Colour Notes, σελίδα PDF 17 (σελίδα 30 του καταλόγου)",
+      "en": "WOW, catalogue Colour Notes, PDF page 17 (catalogue page 30)"
+    },
+    "columns": [
+      {
+        "heading": "Colour Notes",
+        "value": "value"
+      }
+    ],
+    "leaveOut": [
+      {
+        "label": "White body ceramic",
+        "note": "The row prints «-» in both its cells beside the body's icon; the record's material line states the body."
+      }
+    ]
+  },
+  "products": {
+    "imageMode": "isolated",
+    "specs": {
+      "COLOURS": {
+        "leaveOut": "The card prints «All colours» where a tile's colour stands, and the catalogue «Available in all colours.» (PDF page 4): the piece is made in the collection's colours, which the record lists."
+      },
+      "FINISHES": {
+        "key": "surface",
+        "label": {
+          "el": "Φινίρισμα",
+          "en": "Finish"
+        }
+      },
+      "SIZES": {
+        "key": "nominalSize",
+        "label": {
+          "el": "Μέγεθος",
+          "en": "Size"
+        }
+      }
+    },
+    "items": {
+      "CN Rounded Edge": {
+        "alts": {
+          "images/products/GraceRounded.jpg": {
+            "el": "Στρογγυλεμένο τελείωμα CN: μια λεπτή στρογγυλεμένη λωρίδα με γυαλιστερό σμάλτο, σε λευκό φόντο",
+            "en": "A CN Rounded Edge trim: a slim rounded strip with a gloss glaze, on a white ground"
+          }
+        },
+        "unknown": [
+          "The catalogue's sizes page prints «CN ROUNDED EDGE 1,1x25 cm / 0.5”x10”» (PDF page 4); its packing table prints «CN ROUNDED EDGE 1,1x12,5 cm» (PDF page 18) and its drawing a piece 124 mm long (PDF page 19), as the card's «1,1x12,5cm / 0.43\"x5\"», which the record shows. The packing sheet prints no row for it."
+        ]
+      }
+    }
+  }
+}

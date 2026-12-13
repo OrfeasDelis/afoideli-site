@@ -1,0 +1,100 @@
+{
+  "id": "tubes-terre-shelf-marble-calacatta-carrara-white",
+  "slug": "tubes-terre-shelf-marble-calacatta-carrara-white",
+  "status": "review",
+  "sources": [
+    {
+      "label": "Tubes Radiatori, website",
+      "file": null,
+      "url": "https://www.tubesradiatori.com/en/products/terre/",
+      "retrieved": "2026-11-14"
+    }
+  ],
+  "unknown": [
+    "The source prints no Greek: the Greek of this record's type, description, labels and values translates the printed English (data/site.json) and awaits the owner's review."
+  ],
+  "name": "SHELF - MARBLE finish Calacatta Carrara White",
+  "brand": "tubes",
+  "collection": "tubes-terre",
+  "category": "radiators",
+  "type": {
+    "el": "Ράφι",
+    "en": "Shelf"
+  },
+  "summary": {
+    "el": "Παρουσιάζεται εδώ ως εξάρτημα και παραγγέλνεται χωριστά.",
+    "en": "It is shown here as an accessory and must be ordered separately."
+  },
+  "formats": [],
+  "formatLegend": [],
+  "finishes": [],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Κωδικός",
+        "en": "Code"
+      },
+      "value": "ZATEM# BCO"
+    }
+  ],
+  "downloads": [
+    {
+      "label": {
+        "el": "Οδηγίες εγκατάστασης",
+        "en": "Installation manual"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Tubes Radiatori S.r.l.",
+      "status": "request",
+      "file": null
+    }
+  ],
+  "enquiry": {
+    "types": [
+      "info"
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/media/tubes/terre/tubes-mensola-terre-marmo-bianco-calacatta-lr.webp",
+      "width": 1084,
+      "height": 1600,
+      "alt": {
+        "el": "Το ράφι TERRE από λευκό μάρμαρο με νερά, γύρω από το σώμα θερμαντικού TERRE, σε κοντινή φωτογραφία στον χώρο",
+        "en": "The TERRE shelf in white veined marble around the body of a TERRE radiator, in a close room photograph"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  ],
+  "media": {
+    "card": {
+      "src": "/media/tubes/terre/tubes-mensola-terre-marmo-bianco-calacatta-lr.webp",
+      "width": 1084,
+      "height": 1600,
+      "alt": {
+        "el": "Το ράφι TERRE από λευκό μάρμαρο με νερά, γύρω από το σώμα θερμαντικού TERRE, σε κοντινή φωτογραφία στον χώρο",
+        "en": "The TERRE shelf in white veined marble around the body of a TERRE radiator, in a close room photograph"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  },
+  "imageMode": "context",
+  "related": [
+    {
+      "type": "product",
+      "id": "tubes-terre-electric-h140"
+    },
+    {
+      "type": "product",
+      "id": "tubes-terre-bathroom-electric-h140-coloured-towel-rail"
+    },
+    {
+      "type": "product",
+      "id": "tubes-terre-bathroom-electric-h140-galvanic-towel-rail"
+    }
+  ]
+}

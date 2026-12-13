@@ -1,0 +1,1124 @@
+{
+  "retrieved": "2026-12-06",
+  "brand": {
+    "name": "WOW",
+    "site": "https://www.wowdesigneu.com",
+    "about": "«WOW» in the catalogues («WOW, registered trademark of Tendencias Cerámicas, S.L.») and the page's text; «WoW» in the page title; «© 2026 WOW Tiles S.L.» in the footer",
+    "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+  },
+  "collection": {
+    "name": "Love Affairs",
+    "category": "tiles",
+    "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+    "designer": null,
+    "intro": [
+      {
+        "lang": "en",
+        "text": "Love Affairs, reconnects us with our passion to work with natural materials, stories of crafts and beauty.",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      }
+    ],
+    "features": [
+      {
+        "lang": "en",
+        "text": "PORCELAIN BODY",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      },
+      {
+        "lang": "en",
+        "text": "TECHNICAL FEATURES FOR DRY-PRESSED CERAMIC TILES WITH WATER ABSORPTION B Ia (≤ 0,5 %)",
+        "sourceUrl": "catalogue.pdf#page=21"
+      },
+      {
+        "lang": "en",
+        "text": "Tone Variation: 30 different shades randomly mixed within the box",
+        "sourceUrl": "catalogue.pdf#page=28"
+      },
+      {
+        "lang": "en",
+        "text": "TIMBER: Strong chromatic variation",
+        "sourceUrl": "catalogue.pdf#page=8"
+      }
+    ],
+    "colours": [
+      {
+        "name": "Oak",
+        "code": null,
+        "swatch": "images/products/114690-e1649054286618.jpg",
+        "printed": "card colour «Oak» in the groups «CONTEMPO»; the colour filter's swatch «ContempoOak.jpg» (group «CONTEMPO», 50 px)",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      },
+      {
+        "name": "Walnut",
+        "code": null,
+        "swatch": "images/products/114691-e1649054214142.jpg",
+        "printed": "card colour «Walnut» in the groups «CONTEMPO»; the colour filter's swatch «ContempoWalnut.jpg» (group «CONTEMPO», 50 px)",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      },
+      {
+        "name": "Sand",
+        "code": null,
+        "swatch": "images/products/116989.jpg",
+        "printed": "card colour «Sand» in the groups «PETRA»; the colour filter's swatch «PetraSand.jpg» (group «PETRA», 50 px)",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      },
+      {
+        "name": "Charcoal",
+        "code": null,
+        "swatch": "images/products/116991.jpg",
+        "printed": "card colour «Charcoal» in the groups «PETRA»; the colour filter's swatch «PetraCharcoal.jpg» (group «PETRA», 50 px)",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      },
+      {
+        "name": "Calacatta",
+        "code": null,
+        "swatch": "images/products/114702.jpg",
+        "printed": "card colour «Calacatta» in the groups «CALACATTA»; no colour filter prints it",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      },
+      {
+        "name": "Brown",
+        "code": null,
+        "swatch": "images/products/114693-e1649053861128.jpg",
+        "printed": "card colour «Brown» in the groups «TIMBER»; no colour filter prints it",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      }
+    ],
+    "surfaces": [
+      {
+        "name": "Matt",
+        "description": null,
+        "swatch": null,
+        "printed": "card finish «MATT»; the page's finish filter prints «Gloss», «Matt», «R11 Non-Slip (Matt)»",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      }
+    ],
+    "sizes": [
+      {
+        "name": "Calacatta Strip",
+        "size": "10x50 cm / 4\"x20\"",
+        "thickness": "8,5 mm",
+        "realSize": null,
+        "surfaces": [
+          "Matt"
+        ],
+        "colours": [
+          "Calacatta"
+        ],
+        "codes": {
+          "Calacatta": "114694"
+        },
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "group": "CALACATTA",
+        "body": "Porcelain Body",
+        "printed": [
+          "Calacatta Strip / Calacatta | 10x50 cm / 4\"x20\" | MATT | 114694 (W12) | group «CALACATTA» (Porcelain Body)"
+        ],
+        "packing": {
+          "model": "Calacatta Strip",
+          "size": "10x50 cm",
+          "matched": "model and size"
+        }
+      },
+      {
+        "name": "Calacatta Hexagon",
+        "size": "20x23 cm / 8\"x9\"",
+        "thickness": "8.5 mm",
+        "realSize": null,
+        "surfaces": [
+          "Matt"
+        ],
+        "colours": [
+          "Calacatta"
+        ],
+        "codes": {
+          "Calacatta": "114702"
+        },
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "group": "CALACATTA",
+        "body": "Porcelain Body",
+        "printed": [
+          "Calacatta Hexagon / Calacatta | 20x23 cm / 8\"x9\" | MATT | 114702 (W18) | group «CALACATTA» (Porcelain Body)"
+        ],
+        "packing": {
+          "model": "Calacatta Hexagon",
+          "size": "20x23 cm",
+          "matched": "model and size"
+        }
+      },
+      {
+        "name": "Contempo Strip",
+        "size": "10x50 cm / 4\"x20\"",
+        "thickness": "8,5 mm",
+        "realSize": null,
+        "surfaces": [
+          "Matt"
+        ],
+        "colours": [
+          "Oak",
+          "Walnut"
+        ],
+        "codes": {
+          "Oak": "114690",
+          "Walnut": "114691"
+        },
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "group": "CONTEMPO",
+        "body": "Porcelain Body",
+        "printed": [
+          "Contempo Strip / Oak | 10x50 cm / 4\"x20\" | MATT | 114690 (W12) | group «CONTEMPO» (Porcelain Body)",
+          "Contempo Strip / Walnut | 10x50 cm / 4\"x20\" | MATT | 114691 (W12) | group «CONTEMPO» (Porcelain Body)"
+        ],
+        "packing": {
+          "model": "Contempo Strip",
+          "size": "10x50 cm",
+          "matched": "model and size"
+        }
+      },
+      {
+        "name": "Petra Strip",
+        "size": "10x50 cm / 4\"x20\"",
+        "thickness": "8,5 mm",
+        "realSize": null,
+        "surfaces": [
+          "Matt"
+        ],
+        "colours": [
+          "Sand",
+          "Charcoal"
+        ],
+        "codes": {
+          "Sand": "116978",
+          "Charcoal": "116979"
+        },
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "group": "PETRA",
+        "body": "Porcelain Body",
+        "printed": [
+          "Petra Strip / Sand | 10x50 cm / 4\"x20\" | MATT | 116978 (W12) | group «PETRA» (Porcelain Body)",
+          "Petra Strip / Charcoal | 10x50 cm / 4\"x20\" | MATT | 116979 (W12) | group «PETRA» (Porcelain Body)"
+        ],
+        "packing": {
+          "model": "Petra Strip",
+          "size": "10x50 cm",
+          "matched": "model and size"
+        }
+      },
+      {
+        "name": "Petra Hexagon",
+        "size": "20x23 cm / 8\"x9\"",
+        "thickness": "8.5 mm",
+        "realSize": null,
+        "surfaces": [
+          "Matt"
+        ],
+        "colours": [
+          "Sand",
+          "Charcoal"
+        ],
+        "codes": {
+          "Sand": "116989",
+          "Charcoal": "116991"
+        },
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "group": "PETRA",
+        "body": "Porcelain Body",
+        "printed": [
+          "Petra Hexagon / Sand | 20x23 cm / 8\"x9\" | MATT | 116989 (W18) | group «PETRA» (Porcelain Body)",
+          "Petra Hexagon / Charcoal | 20x23 cm / 8\"x9\" | MATT | 116991 (W18) | group «PETRA» (Porcelain Body)"
+        ],
+        "packing": {
+          "model": "Petra Hexagon",
+          "size": "20x23 cm",
+          "matched": "model and size"
+        }
+      },
+      {
+        "name": "Timber Strip",
+        "size": "10x50 cm / 4\"x20\"",
+        "thickness": "8,5 mm",
+        "realSize": null,
+        "surfaces": [
+          "Matt"
+        ],
+        "colours": [
+          "Brown"
+        ],
+        "codes": {
+          "Brown": "114693"
+        },
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "group": "TIMBER",
+        "body": "Porcelain Body",
+        "printed": [
+          "Timber Strip / Brown | 10x50 cm / 4\"x20\" | MATT | 114693 (W12) | group «TIMBER» (Porcelain Body)"
+        ],
+        "packing": {
+          "model": "Timber Strip",
+          "size": "10x50 cm",
+          "matched": "model and size"
+        }
+      }
+    ],
+    "decors": [],
+    "technical": [
+      {
+        "label": "Dimensional Features",
+        "norm": "UNE-EN ISO 10545-2: 1998",
+        "value": "Strip (W 98,6 mm +/- 0,9 mm x 500,0 mm +/- 0,6% x h. 8,5 mm +/- 5%) GL; Hexagon (W 200,5 mm +/- 0,6% x 231,0 mm +/- 0,6% x h. 8.5 mm +/- 5%) GL",
+        "sourceUrl": "catalogue.pdf#page=21"
+      },
+      {
+        "label": "Water absorption",
+        "norm": "UNE-EN ISO 10545-3:1997",
+        "value": "≤ 0,5%",
+        "sourceUrl": "catalogue.pdf#page=21"
+      },
+      {
+        "label": "Modulus of rupture and breaking strength",
+        "norm": "UNE-EN ISO 10545-4: 2012",
+        "value": "Minimum 35 N/mm2; Individual Minimum 32 N/mm2",
+        "sourceUrl": "catalogue.pdf#page=21"
+      },
+      {
+        "label": "Crazing resistance",
+        "norm": "UNE-EN ISO 10545-11:1997",
+        "value": "Comply",
+        "sourceUrl": "catalogue.pdf#page=21"
+      },
+      {
+        "label": "Household products resistance",
+        "norm": "UNE-EN ISO 10545-13:1998",
+        "value": "GA",
+        "sourceUrl": "catalogue.pdf#page=21"
+      },
+      {
+        "label": "Chemical resistance",
+        "norm": "UNE-EN ISO 0545-13:1998",
+        "value": "GHA",
+        "sourceUrl": "catalogue.pdf#page=21"
+      },
+      {
+        "label": "Stain resistance",
+        "norm": "UNE-EN ISO 10545-14:1998",
+        "value": "5",
+        "sourceUrl": "catalogue.pdf#page=21"
+      },
+      {
+        "label": "Frost resistance",
+        "norm": "UNE-EN ISO 10545-12:1997",
+        "value": "Pass",
+        "sourceUrl": "catalogue.pdf#page=21"
+      },
+      {
+        "label": "Non-slip value",
+        "norm": "DIN 51130:2014 / ANSI A137.1:2012",
+        "value": "Contempo, Timber, Concrete, Petra & Aura: R10 - CLASS 2 / DCOF >0,42; Calacatta: R9 - CLASS 2 / DCOF >0,42",
+        "sourceUrl": "catalogue.pdf#page=21"
+      },
+      {
+        "label": "Abrasive resistance",
+        "norm": "UNE-EN ISO 10545-7:1999",
+        "value": "PEI 2: Petra Charcoal; PEI 3: Aura, Concrete, Contempo, Petra Sand & Grey and Timber.; PEI 4: Calacatta",
+        "sourceUrl": "catalogue.pdf#page=21"
+      }
+    ],
+    "applications": [
+      {
+        "text": "Indoor Wall (uses table, Porcelain Body)",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      },
+      {
+        "text": "Outdoor Wall (uses table, Porcelain Body)",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      },
+      {
+        "text": "Indoor Floor (uses table, Porcelain Body)",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      },
+      {
+        "text": "Outdoor Floor (uses table, Porcelain Body)",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      },
+      {
+        "text": "Showers & Steam S. (uses table, Porcelain Body)",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      },
+      {
+        "text": "Pool (uses table, Porcelain Body)",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      }
+    ],
+    "images": [
+      {
+        "file": "images/colours/ContempoOak.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/ContempoOak.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "colour",
+        "caption": null,
+        "width": 50,
+        "height": 50,
+        "group": "CONTEMPO",
+        "colour": "Oak",
+        "note": "the colour filter's swatch"
+      },
+      {
+        "file": "images/products/114690-e1649054286618.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/114690-e1649054286618.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "product",
+        "caption": null,
+        "width": 192,
+        "height": 900,
+        "code": "114690",
+        "group": "CONTEMPO",
+        "colour": "Oak",
+        "note": "product card photo"
+      },
+      {
+        "file": "images/colours/ContempoWalnut.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/ContempoWalnut.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "colour",
+        "caption": null,
+        "width": 50,
+        "height": 50,
+        "group": "CONTEMPO",
+        "colour": "Walnut",
+        "note": "the colour filter's swatch"
+      },
+      {
+        "file": "images/products/114691-e1649054214142.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/114691-e1649054214142.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "product",
+        "caption": null,
+        "width": 192,
+        "height": 900,
+        "code": "114691",
+        "group": "CONTEMPO",
+        "colour": "Walnut",
+        "note": "product card photo"
+      },
+      {
+        "file": "images/colours/PetraSand.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/PetraSand.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "colour",
+        "caption": null,
+        "width": 50,
+        "height": 50,
+        "group": "PETRA",
+        "colour": "Sand",
+        "note": "the colour filter's swatch"
+      },
+      {
+        "file": "images/products/116989.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/116989.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "product",
+        "caption": null,
+        "width": 900,
+        "height": 782,
+        "code": "116989",
+        "group": "PETRA",
+        "colour": "Sand",
+        "note": "product card photo"
+      },
+      {
+        "file": "images/colours/PetraCharcoal.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/PetraCharcoal.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "colour",
+        "caption": null,
+        "width": 50,
+        "height": 50,
+        "group": "PETRA",
+        "colour": "Charcoal",
+        "note": "the colour filter's swatch"
+      },
+      {
+        "file": "images/products/116991.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/116991.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "product",
+        "caption": null,
+        "width": 900,
+        "height": 782,
+        "code": "116991",
+        "group": "PETRA",
+        "colour": "Charcoal",
+        "note": "product card photo"
+      },
+      {
+        "file": "images/products/114702.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/114702.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "product",
+        "caption": null,
+        "width": 900,
+        "height": 779,
+        "code": "114702",
+        "group": "CALACATTA",
+        "colour": "Calacatta",
+        "note": "product card photo"
+      },
+      {
+        "file": "images/products/114693-e1649053861128.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/114693-e1649053861128.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "product",
+        "caption": null,
+        "width": 192,
+        "height": 900,
+        "code": "114693",
+        "group": "TIMBER",
+        "colour": "Brown",
+        "note": "product card photo"
+      },
+      {
+        "file": "images/products/114694-e1649054372135.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/114694-e1649054372135.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "product",
+        "caption": null,
+        "width": 178,
+        "height": 900,
+        "code": "114694",
+        "group": "CALACATTA",
+        "colour": "Calacatta",
+        "note": "product card photo"
+      },
+      {
+        "file": "images/products/116978-e1649057359573-92x450.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/116978-e1649057359573-92x450.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "product",
+        "caption": null,
+        "width": 92,
+        "height": 450,
+        "code": "116978",
+        "group": "PETRA",
+        "colour": "Sand",
+        "note": "product card photo"
+      },
+      {
+        "file": "images/products/116979-e1649057255852-92x450.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/116979-e1649057255852-92x450.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "product",
+        "caption": null,
+        "width": 92,
+        "height": 450,
+        "code": "116979",
+        "group": "PETRA",
+        "colour": "Charcoal",
+        "note": "product card photo"
+      },
+      {
+        "file": "images/settings/28-13.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/28-13.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "ambient",
+        "caption": null,
+        "width": 2000,
+        "height": 1125,
+        "note": "installation gallery"
+      },
+      {
+        "file": "images/settings/1-69.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/1-69.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "ambient",
+        "caption": null,
+        "width": 1449,
+        "height": 2000,
+        "note": "installation gallery"
+      },
+      {
+        "file": "images/settings/2-72.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/2-72.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "ambient",
+        "caption": null,
+        "width": 1448,
+        "height": 2000,
+        "note": "installation gallery"
+      },
+      {
+        "file": "images/settings/7-49.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/7-49.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "ambient",
+        "caption": null,
+        "width": 2000,
+        "height": 2000,
+        "note": "installation gallery"
+      },
+      {
+        "file": "images/settings/14-46.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/14-46.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "ambient",
+        "caption": null,
+        "width": 2000,
+        "height": 1125,
+        "note": "installation gallery"
+      },
+      {
+        "file": "images/settings/27-19.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/27-19.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "ambient",
+        "caption": null,
+        "width": 2000,
+        "height": 1125,
+        "note": "installation gallery"
+      },
+      {
+        "file": "images/settings/20-37.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/20-37.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "ambient",
+        "caption": null,
+        "width": 2000,
+        "height": 2000,
+        "note": "installation gallery"
+      },
+      {
+        "file": "images/page/PANELES_LOVEAFFAIRS_WEB-scaled.jpg",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/PANELES_LOVEAFFAIRS_WEB-scaled.jpg",
+        "pageUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/",
+        "kind": "page",
+        "caption": null,
+        "width": 2560,
+        "height": 1440,
+        "note": "the head's background photograph"
+      }
+    ],
+    "documents": [
+      {
+        "file": "documents/catalogue.pdf",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/catalogoLove-Affairs-1.pdf",
+        "title": "LOVE AFFAIRS",
+        "kind": "catalogue",
+        "pages": 40,
+        "textFile": "documents/text/catalogue.txt",
+        "label": "Catalog",
+        "firstLines": [],
+        "sha256": "354e20d6940214d9ef031c8b919184132b573426534ca4d0b36bc45341dee5a7",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      },
+      {
+        "file": "documents/packing.pdf",
+        "url": "https://www.wowdesigneu.com/wp-content/uploads/2026/10/LOVE_AFFAIRS_Packing.pdf",
+        "title": "LOVE AFFAIRS PACKING",
+        "kind": "packing list",
+        "pages": 1,
+        "textFile": "documents/text/packing.txt",
+        "label": "Packing",
+        "firstLines": [
+          "LOVE AFFAIRS PACKING",
+          "KG M2",
+          "Modelo Tamaño (cm) Piezas/caja Kg/caja m2/caja Cajas/palet m2/palet",
+          "Model Size (cm) Pieces/box kg/box m2/box Box/pallet m2/pallet"
+        ],
+        "sha256": "e7ac82482e8222028c071ef50d7eaa731795dea8d0f15dc2734804e385044e67",
+        "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+      }
+    ],
+    "heading": {
+      "product": [
+        "PORCELAIN BODY"
+      ],
+      "colours": [
+        "6 COLOURS"
+      ],
+      "finishes": [
+        "MATT"
+      ],
+      "sizes": [
+        {
+          "cm": "10x50 cm",
+          "inch": "4\"x20\"",
+          "shape": "rectangle"
+        },
+        {
+          "cm": "20x23 cm",
+          "inch": "8\"x9\"",
+          "shape": "hexagon"
+        }
+      ],
+      "sourceUrl": "https://www.wowdesigneu.com/collection/love-affairs/"
+    },
+    "tagline": "Love you to the moon and back",
+    "uses": {
+      "headers": [
+        "Material",
+        "Indoor Wall",
+        "Outdoor Wall",
+        "Indoor Floor",
+        "Outdoor Floor",
+        "Showers & Steam S.",
+        "Pool"
+      ],
+      "tables": [
+        {
+          "material": "Porcelain Body",
+          "cells": [
+            {
+              "use": "Indoor Wall",
+              "icons": [
+                "icon-punto"
+              ],
+              "notes": []
+            },
+            {
+              "use": "Outdoor Wall",
+              "icons": [
+                "icon-punto"
+              ],
+              "notes": []
+            },
+            {
+              "use": "Indoor Floor",
+              "icons": [
+                "icon-punto"
+              ],
+              "notes": []
+            },
+            {
+              "use": "Outdoor Floor",
+              "icons": [
+                "icon-punto"
+              ],
+              "notes": []
+            },
+            {
+              "use": "Showers & Steam S.",
+              "icons": [
+                "icon-punto"
+              ],
+              "notes": []
+            },
+            {
+              "use": "Pool",
+              "icons": [
+                "icon-punto"
+              ],
+              "notes": []
+            }
+          ],
+          "rows": [
+            {
+              "label": "Anti-Slip (DCOF)",
+              "values": [
+                ">0.70 Aura",
+                ">0.66 Calacatta",
+                ">0.47 Contempo",
+                ">0.71 Patra",
+                ">0.60 Timber",
+                ">0.76 Other"
+              ]
+            },
+            {
+              "label": "PEI",
+              "values": [
+                "2 Petra Charcoal",
+                "3 Aura, Concrete, Contempo, Petra (Sand, Grey), Timber",
+                "4 Calacatta"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "packing": {
+      "document": "packing.pdf#page=1",
+      "title": "LOVE AFFAIRS PACKING",
+      "columns": [
+        "piecesPerBox",
+        "kgPerBox",
+        "m2PerBox",
+        "boxesPerPallet",
+        "m2PerPallet"
+      ],
+      "rows": [
+        {
+          "model": "Contempo Strip",
+          "size": "10x50 cm",
+          "piecesPerBox": "16",
+          "kgPerBox": "14,81 kg",
+          "m2PerBox": "0,785 m2",
+          "boxesPerPallet": "66",
+          "m2PerPallet": "51,81 m2",
+          "printed": "Contempo Strip        10x50 cm           16          14,81 kg         0,785 m2                66       51,81 m2"
+        },
+        {
+          "model": "Timber Strip",
+          "size": "10x50 cm",
+          "piecesPerBox": "16",
+          "kgPerBox": "14,81 kg",
+          "m2PerBox": "0,785 m2",
+          "boxesPerPallet": "66",
+          "m2PerPallet": "51,81 m2",
+          "printed": "Timber Strip          10x50 cm           16          14,81 kg         0,785 m2                66       51,81 m2"
+        },
+        {
+          "model": "Calacatta Strip",
+          "size": "10x50 cm",
+          "piecesPerBox": "16",
+          "kgPerBox": "14,81 kg",
+          "m2PerBox": "0,785 m2",
+          "boxesPerPallet": "66",
+          "m2PerPallet": "51,81 m2",
+          "printed": "Calacatta Strip       10x50 cm           16          14,81 kg         0,785 m    2 / 66       51,81 m2"
+        },
+        {
+          "model": "Calacatta Hexagon",
+          "size": "20x23 cm",
+          "piecesPerBox": "10",
+          "kgPerBox": "6,51 kg",
+          "m2PerBox": "0,350 m2",
+          "boxesPerPallet": "120",
+          "m2PerPallet": "42,00 m2",
+          "printed": "Calacatta Hexagon     20x23 cm           10           6,51 kg         0,350 m2               120       42,00 m2"
+        },
+        {
+          "model": "Petra Strip",
+          "size": "10x50 cm",
+          "piecesPerBox": "16",
+          "kgPerBox": "14,81 kg",
+          "m2PerBox": "0,785 m2",
+          "boxesPerPallet": "66",
+          "m2PerPallet": "51,81 m2",
+          "printed": "Petra Strip           10x50 cm           16          14,81 kg         0,785 m2                66       51,81 m2"
+        },
+        {
+          "model": "Petra Hexagon",
+          "size": "20x23 cm",
+          "piecesPerBox": "10",
+          "kgPerBox": "6,51 kg",
+          "m2PerBox": "0,350 m2",
+          "boxesPerPallet": "120",
+          "m2PerPallet": "42,00 m2",
+          "printed": "Petra Hexagon         20x23 cm           10           6,51 kg         0,350 m2               120       42,00 m2"
+        }
+      ]
+    },
+    "links": [
+      {
+        "text": "Installations",
+        "href": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/LOVEAFFAIRS-INSTALLATIONS-1.zip"
+      },
+      {
+        "text": "Pieces",
+        "href": "https://www.wowdesigneu.com/wp-content/uploads/2022/03/LOVEAFFAIRS-PIECES-1.zip"
+      }
+    ],
+    "video": null,
+    "articles": [
+      {
+        "group": "CALACATTA",
+        "subtitle": "Porcelain Body",
+        "series": "Calacatta Strip",
+        "colour": "Calacatta",
+        "size": "10x50 cm / 4\"x20\"",
+        "finish": "MATT",
+        "codeText": "114694 (W12)",
+        "code": "114694",
+        "packingRef": "W12",
+        "productId": "4348",
+        "filter": [
+          "121"
+        ],
+        "role": "tile",
+        "photo": "images/products/114694-e1649054372135.jpg",
+        "carousel": [],
+        "packing": {
+          "model": "Calacatta Strip",
+          "size": "10x50 cm",
+          "piecesPerBox": "16",
+          "kgPerBox": "14,81 kg",
+          "m2PerBox": "0,785 m2",
+          "boxesPerPallet": "66",
+          "m2PerPallet": "51,81 m2",
+          "printed": "Calacatta Strip       10x50 cm           16          14,81 kg         0,785 m    2 / 66       51,81 m2"
+        }
+      },
+      {
+        "group": "CALACATTA",
+        "subtitle": "Porcelain Body",
+        "series": "Calacatta Hexagon",
+        "colour": "Calacatta",
+        "size": "20x23 cm / 8\"x9\"",
+        "finish": "MATT",
+        "codeText": "114702 (W18)",
+        "code": "114702",
+        "packingRef": "W18",
+        "productId": "4350",
+        "filter": [
+          "121"
+        ],
+        "role": "tile",
+        "photo": "images/products/114702.jpg",
+        "carousel": [],
+        "packing": {
+          "model": "Calacatta Hexagon",
+          "size": "20x23 cm",
+          "piecesPerBox": "10",
+          "kgPerBox": "6,51 kg",
+          "m2PerBox": "0,350 m2",
+          "boxesPerPallet": "120",
+          "m2PerPallet": "42,00 m2",
+          "printed": "Calacatta Hexagon     20x23 cm           10           6,51 kg         0,350 m2               120       42,00 m2"
+        }
+      },
+      {
+        "group": "CONTEMPO",
+        "subtitle": "Porcelain Body",
+        "series": "Contempo Strip",
+        "colour": "Oak",
+        "size": "10x50 cm / 4\"x20\"",
+        "finish": "MATT",
+        "codeText": "114690 (W12)",
+        "code": "114690",
+        "packingRef": "W12",
+        "productId": "4337",
+        "filter": [
+          "403"
+        ],
+        "role": "tile",
+        "photo": "images/products/114690-e1649054286618.jpg",
+        "carousel": [],
+        "packing": {
+          "model": "Contempo Strip",
+          "size": "10x50 cm",
+          "piecesPerBox": "16",
+          "kgPerBox": "14,81 kg",
+          "m2PerBox": "0,785 m2",
+          "boxesPerPallet": "66",
+          "m2PerPallet": "51,81 m2",
+          "printed": "Contempo Strip        10x50 cm           16          14,81 kg         0,785 m2                66       51,81 m2"
+        }
+      },
+      {
+        "group": "CONTEMPO",
+        "subtitle": "Porcelain Body",
+        "series": "Contempo Strip",
+        "colour": "Walnut",
+        "size": "10x50 cm / 4\"x20\"",
+        "finish": "MATT",
+        "codeText": "114691 (W12)",
+        "code": "114691",
+        "packingRef": "W12",
+        "productId": "4338",
+        "filter": [
+          "405"
+        ],
+        "role": "tile",
+        "photo": "images/products/114691-e1649054214142.jpg",
+        "carousel": [],
+        "packing": {
+          "model": "Contempo Strip",
+          "size": "10x50 cm",
+          "piecesPerBox": "16",
+          "kgPerBox": "14,81 kg",
+          "m2PerBox": "0,785 m2",
+          "boxesPerPallet": "66",
+          "m2PerPallet": "51,81 m2",
+          "printed": "Contempo Strip        10x50 cm           16          14,81 kg         0,785 m2                66       51,81 m2"
+        }
+      },
+      {
+        "group": "PETRA",
+        "subtitle": "Porcelain Body",
+        "series": "Petra Strip",
+        "colour": "Sand",
+        "size": "10x50 cm / 4\"x20\"",
+        "finish": "MATT",
+        "codeText": "116978 (W12)",
+        "code": "116978",
+        "packingRef": "W12",
+        "productId": "4358",
+        "filter": [
+          "339"
+        ],
+        "role": "tile",
+        "photo": "images/products/116978-e1649057359573-92x450.jpg",
+        "carousel": [],
+        "packing": {
+          "model": "Petra Strip",
+          "size": "10x50 cm",
+          "piecesPerBox": "16",
+          "kgPerBox": "14,81 kg",
+          "m2PerBox": "0,785 m2",
+          "boxesPerPallet": "66",
+          "m2PerPallet": "51,81 m2",
+          "printed": "Petra Strip           10x50 cm           16          14,81 kg         0,785 m2                66       51,81 m2"
+        }
+      },
+      {
+        "group": "PETRA",
+        "subtitle": "Porcelain Body",
+        "series": "Petra Hexagon",
+        "colour": "Sand",
+        "size": "20x23 cm / 8\"x9\"",
+        "finish": "MATT",
+        "codeText": "116989 (W18)",
+        "code": "116989",
+        "packingRef": "W18",
+        "productId": "4364",
+        "filter": [
+          "339"
+        ],
+        "role": "tile",
+        "photo": "images/products/116989.jpg",
+        "carousel": [],
+        "packing": {
+          "model": "Petra Hexagon",
+          "size": "20x23 cm",
+          "piecesPerBox": "10",
+          "kgPerBox": "6,51 kg",
+          "m2PerBox": "0,350 m2",
+          "boxesPerPallet": "120",
+          "m2PerPallet": "42,00 m2",
+          "printed": "Petra Hexagon         20x23 cm           10           6,51 kg         0,350 m2               120       42,00 m2"
+        }
+      },
+      {
+        "group": "PETRA",
+        "subtitle": "Porcelain Body",
+        "series": "Petra Strip",
+        "colour": "Charcoal",
+        "size": "10x50 cm / 4\"x20\"",
+        "finish": "MATT",
+        "codeText": "116979 (W12)",
+        "code": "116979",
+        "packingRef": "W12",
+        "productId": "4356",
+        "filter": [
+          "367"
+        ],
+        "role": "tile",
+        "photo": "images/products/116979-e1649057255852-92x450.jpg",
+        "carousel": [],
+        "packing": {
+          "model": "Petra Strip",
+          "size": "10x50 cm",
+          "piecesPerBox": "16",
+          "kgPerBox": "14,81 kg",
+          "m2PerBox": "0,785 m2",
+          "boxesPerPallet": "66",
+          "m2PerPallet": "51,81 m2",
+          "printed": "Petra Strip           10x50 cm           16          14,81 kg         0,785 m2                66       51,81 m2"
+        }
+      },
+      {
+        "group": "PETRA",
+        "subtitle": "Porcelain Body",
+        "series": "Petra Hexagon",
+        "colour": "Charcoal",
+        "size": "20x23 cm / 8\"x9\"",
+        "finish": "MATT",
+        "codeText": "116991 (W18)",
+        "code": "116991",
+        "packingRef": "W18",
+        "productId": "4362",
+        "filter": [
+          "367"
+        ],
+        "role": "tile",
+        "photo": "images/products/116991.jpg",
+        "carousel": [],
+        "packing": {
+          "model": "Petra Hexagon",
+          "size": "20x23 cm",
+          "piecesPerBox": "10",
+          "kgPerBox": "6,51 kg",
+          "m2PerBox": "0,350 m2",
+          "boxesPerPallet": "120",
+          "m2PerPallet": "42,00 m2",
+          "printed": "Petra Hexagon         20x23 cm           10           6,51 kg         0,350 m2               120       42,00 m2"
+        }
+      },
+      {
+        "group": "TIMBER",
+        "subtitle": "Porcelain Body",
+        "series": "Timber Strip",
+        "colour": "Brown",
+        "size": "10x50 cm / 4\"x20\"",
+        "finish": "MATT",
+        "codeText": "114693 (W12)",
+        "code": "114693",
+        "packingRef": "W12",
+        "productId": "4368",
+        "filter": [
+          "343"
+        ],
+        "role": "tile",
+        "photo": "images/products/114693-e1649053861128.jpg",
+        "carousel": [],
+        "packing": {
+          "model": "Timber Strip",
+          "size": "10x50 cm",
+          "piecesPerBox": "16",
+          "kgPerBox": "14,81 kg",
+          "m2PerBox": "0,785 m2",
+          "boxesPerPallet": "66",
+          "m2PerPallet": "51,81 m2",
+          "printed": "Timber Strip          10x50 cm           16          14,81 kg         0,785 m2                66       51,81 m2"
+        }
+      }
+    ],
+    "cites": [
+      "catalogue.pdf#page=3",
+      "catalogue.pdf#page=7",
+      "catalogue.pdf#page=8",
+      "catalogue.pdf#page=11",
+      "catalogue.pdf#page=13",
+      "catalogue.pdf#page=22",
+      "catalogue.pdf#page=28",
+      "catalogue.pdf#page=32"
+    ]
+  },
+  "products": [],
+  "notes": [
+    "Read on 2026-12-06 from the collection page saved by Firecrawl (raw/page.html, rawHtml, scrape 01a24a8c-64f5-72d2-abfc-48cad2f34575) with /home/claude/wow-build/tools/build_wow.py: the head (h1, slogan, paragraph), the characteristics block (PRODUCT, COLOURS, FINISHES, SIZES), the second block (paragraphs, download buttons, video), the settings gallery, each group of cards (heading, subtitle, cards, the group's colour filter) and the uses table. raw/products.json (the scraper's reading of the cards) agrees with page.html card for card; the group headings, the filters' swatches, the uses table and the second block are re-derived from page.html, which products.json does not carry.",
+    "Names as printed: the collection's name is the h1's bold part; a card prints its series and its colour («Bejmat <br> Biscuit»); each family is named by its group's heading where the heading holds the card's series as whole words («Bejmat Decor» over the series «Decor»), else by the series (MAPPING.md).",
+    "Plain tiles (size rows): the cards of the series «Calacatta Strip», «Calacatta Hexagon», «Contempo Strip», «Petra Strip», «Petra Hexagon», «Timber Strip»; one size row per group, size and finish, with each colour's code. Every other card with a code is a decor row (a product's finish); a card with no code is a product of its own (code null).",
+    "Colours: the plain tiles' labels in the order of the page's colour filters; each colour's picture is the photograph of its own tile on the card that prints the colour (a plain tile's, else a product's; of several, the largest), since the colour filter's swatches are 50 px circles, kept as pictures of kind colour. Product cards whose label is no colour of the collection keep it as the family's variant.",
+    "Finishes: each card prints one (or two joined by a comma); collected.json writes it in the casing of the page's own finish filter («GLOSS» → «Gloss»), whole, as the size row's surface or the decor's surface.",
+    "Thickness: the page prints none; it is left null here and read from the catalogue in phase 2 (candidates in /home/claude/wow-build/per/<SLUG>/thickness.build.json).",
+    "Packing: the sheet prints rows by model and size, never the cards' references (W25, WS3); its metric table is read as printed into collection.packing and each card's row into articles[].packing (matched by size and model), for later: the record has no field for it.",
+    "Photographs: the filters' swatches (kind colour), each card's photograph and its carousel (kind product), the settings gallery (kind ambient) and the head's background (kind page), from raw/photos.json with their pixel sizes read from the saved files (sha256 checked).",
+    "Documents: the catalogue behind «Catalog» and the packing sheet behind «Packing», each with its address, sha256 and pages (downloads.jsonl); the catalogue's title is read on its rendered cover in phase 2, the packing sheet's is its first printed line. The «Installations» and «Pieces» ZIP files and the video are listed in links and video, not downloaded.",
+    "robots.txt was not saved with this scrape.",
+    "Phase 2 (2026-12-06), read on the rendered catalogue (pdftoppm, looked at with the Read tool; single pages, each printing its own number): the cover prints only the WOW mark, so the title «LOVE AFFAIRS» is read on the title page (PDF page 2); the packing sheet's «LOVE AFFAIRS PACKING»; the thickness, 8,5 mm for the four Strip rows (10x50 cm) and 8.5 mm for the two Hexagon rows (20x23 cm), as the Dimensional Features row prints each (PDF page 21: «h. 8,5 mm», «h. 8.5 mm») and the drawings «STRIP» and «HEXAGON» (PDF page 22, both 8.5 mm / 0.33 in).",
+    "Technical table, PDF page 21 (catalogue page 21), «Technical features», one row per printed feature: the English label (two printed lines of a label joined by a space), the norm as printed (with its spaces, «10545-2: 1998», «10545-4: 2012»; the chemical row's «UNE-EN ISO  0545-13:1998», a digit short of the household row's «10545-13:1998»), the specification as printed: the dimensional row's two shapes, each its name then its value, joined by «; »; the modulus cell's two lines likewise; the non-slip row's two groups of series, each its names, «: » and its value, joined by «; »; the abrasion row (its icon «PEI») its three lines joined by «; », the second's two printed lines by a space, as they run on. The non-slip and abrasion rows also name Concrete, Aura and Petra Grey, which this catalogue's materials pages and the website's cards do not print.",
+    "Features: the line above the table, in capitals as printed (PDF page 21); the tone-variation note each series' page prints, «Tone Variation / Variación de tono: 30 different shades randomly mixed within the box» (PDF pages 28, 30, 32, 34, 36 and 38, here PDF page 28's); and the note beside TIMBER, «Strong chromatic variation» (PDF pages 8 and 32).",
+    "The catalogue's introduction (PDF page 3) prints «Four shapes, seventeen finishes... FALL IN LOVE!» and «woods, concrete, stones and marbles»; its last page (PDF page 39) «TWO SHAPES, SIX FINISHES... UNLIMITED POSSIBILITIES!»; its shapes page (PDF page 7) Strip 10x50 cm and Hexagon 20x23 cm, porcelain body, with the price codes W12 and W18; its materials summary (PDF page 8) the six finishes the cards print: CONTEMPO Oak and Walnut, TIMBER Brown, PETRA Sand and Charcoal, CALACATTA Calacatta, the Petra and Calacatta finishes as strip and hexagon.",
+    "Cites: PDF page 3 (the introduction the copy quotes), page 7 (the shapes), page 8 (the materials summary, which settles the cross-check), page 11 (the floor the hero shows, captioned «TIMBER Strip Brown»), page 13 (the bathroom the card shows, captioned «PETRA Hexagon Charcoal + CONTEMPO Strip Oak»), page 22 (the drawings' thickness), pages 28 and 32 (the tone-variation and chromatic-variation notes the facts state)."
+  ]
+}

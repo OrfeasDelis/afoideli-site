@@ -1,0 +1,288 @@
+{
+  "slug": "wow-design-roots",
+  "category": "tiles",
+  "sub": "terracotta",
+  "options": "colours",
+  "copy": {
+    "summary": {
+      "el": "Πλακάκια από πορσελανάτο, μια ερμηνεία της terracotta, σε ματ αντιολισθητικά και σε γυαλιστερά χρώματα, για εσωτερικά και εξωτερικά δάπεδα και τοίχους.",
+      "en": "Porcelain tiles, a vision of terracotta, in matt non-slip and in gloss colours, for interior and exterior floors and walls."
+    },
+    "intro": {
+      "el": "Κομμάτια με οργανική όψη, εμπνευσμένα από τη φύση. Η συλλογή έχει δημιουργηθεί με ειδικά διαμορφωμένο ματ σμάλτο, για χρήση σε εσωτερικούς και εξωτερικούς χώρους.",
+      "en": "Organic-looking pieces inspired by nature. This collection has been created using a specially formulated matt enamel for use both indoors and outdoors."
+    },
+    "source": "WOW, Roots collection page (en) and catalogue ROOTS: the summary from the head's paragraph («Roots is our vision of terracotta», «our» left out: the maker's voice), the cards' finishes («MATT, R11 NON-SLIP (MATT)», «GLOSS») and the catalogue's technical features (PDF page 26, «Dry-pressed porcelain tiles … for interior and exterior floors and walls»); the intro's first sentence is the head paragraph's second («Organic-looking pieces of art inspired by nature and the authenticity of the gracious aging process.», «of art» trimmed; the catalogue's introduction, PDF page 3, words it otherwise), the second the page's second paragraph (the catalogue's «NO LIMITS!», PDF page 4). Integration (6 Dec), the coordinator's ruling on maker marketing lines and prestige words (CLAUDE.md: material and use): «and the authenticity of the gracious aging process» trimmed.",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "9 χρώματα",
+      "en": "9 colours"
+    },
+    {
+      "el": "Δάπεδα και πισίνα: εκτός από Turques, Honey, Indigo, Olive και Teal",
+      "en": "Floors and pool: except Turques, Honey, Indigo, Olive and Teal"
+    },
+    {
+      "el": "Κατάλληλο για επιλεγμένες εφαρμογές σε εξωτερικά δάπεδα, όταν τοποθετείται σωστά. Οι γυαλιστερές επιφάνειες μπορεί να γίνουν ολισθηρές όταν βραχούν.",
+      "en": "Suitable for selected outdoor floor applications when properly installed. Glossy surfaces may become slippery when wet."
+    },
+    {
+      "el": "Δάπεδα: η αντιολισθηρότητα του καταλόγου, R11 / CLASS 3 / DCOF >0,42, εξαιρεί τα γυαλιστερά.",
+      "en": "Floors: the catalogue's non-slip value, R11 / CLASS 3 / DCOF >0,42, excepts gloss."
+    },
+    {
+      "el": "Τα γυαλιστερά χρώματα δεν συνιστώνται για πάγκους κουζίνας.",
+      "en": "Glossy colours are not recommended for kitchen countertops."
+    }
+  ],
+  "glossary": {
+    "Dimensional Features": "Χαρακτηριστικά διαστάσεων",
+    "Modulus of rupture": "Αντοχή σε κάμψη",
+    "Abrasive resistance": "Αντοχή σε τριβή",
+    "Crazing resistance": "Αντοχή στη ρηγμάτωση του υαλώματος",
+    "Frost resistance": "Αντοχή στον παγετό",
+    "Household products resistance": "Αντοχή σε χημικά οικιακής χρήσης",
+    "Chemical resistance": "Αντοχή σε χημικά",
+    "Stain resistance": "Αντοχή στους λεκέδες",
+    "Non-slip value": "Αντιολισθηρότητα",
+    "Tone variation": "Διαφοροποίηση απόχρωσης",
+    "Pass": "Επιτυχής",
+    "Minimum 35 N/mm2; Individual Minimum 32 N/mm2": "Ελάχιστο 35 N/mm2· ατομικό ελάχιστο 32 N/mm2",
+    "PEI 5: White Gloss | PEI 3: Sand, Cotto, Rust | PEI 2: Turques Gloss, Olive Gloss, Teal Gloss, Indigo Gloss, Honey Gloss": "PEI 5: White Gloss | PEI 3: Sand, Cotto, Rust | PEI 2: Turques Gloss, Olive Gloss, Teal Gloss, Indigo Gloss, Honey Gloss",
+    "GHA (Matt & White Gloss); GLB (Gloss); GHB (Gloss)": "GHA (ματ και White Gloss)· GLB (γυαλιστερά)· GHB (γυαλιστερά)",
+    "R11 / CLASS 3 / DCOF >0,42; (EXCEPT GLOSS)": "R11 / CLASS 3 / DCOF >0,42· (ΕΚΤΟΣ ΑΠΟ ΤΑ ΓΥΑΛΙΣΤΕΡΑ)",
+    "110 mm +/- 0,9 mm x 110 mm +/- 0,9 mm x 10 mm +/- 5%; 110 mm +/- 0,9 mm x 222 mm +/- 0,6% x 10 mm +/- 5%; 222 mm +/- 0,6% x 222 mm +/- 0,6% x 10 mm +/- 5%; 222 mm +/- 0,6% x 446 mm +/- 0,6% x 10 mm +/- 5%; 446 mm +/- 0,6% x 446 mm +/- 0,6% x 10 mm +/- 5%": "110 mm +/- 0,9 mm x 110 mm +/- 0,9 mm x 10 mm +/- 5%· 110 mm +/- 0,9 mm x 222 mm +/- 0,6% x 10 mm +/- 5%· 222 mm +/- 0,6% x 222 mm +/- 0,6% x 10 mm +/- 5%· 222 mm +/- 0,6% x 446 mm +/- 0,6% x 10 mm +/- 5%· 446 mm +/- 0,6% x 446 mm +/- 0,6% x 10 mm +/- 5%"
+  },
+  "surfaces": [
+    {
+      "name": "Matt, R11 Non-Slip (Matt)",
+      "id": "matt-r11-non-slip-matt",
+      "codeKey": "{colour}"
+    },
+    {
+      "name": "Gloss",
+      "id": "gloss",
+      "codeKey": "{colour}"
+    }
+  ],
+  "optionImages": [
+    {
+      "option": "Sand",
+      "image": "images/products/128197.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Roots L» that prints «Roots L» and «Sand», 22x22 cm / 8.6”x8.6”, MATT, R11 NON-SLIP (MATT), code 128197, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Cotto",
+      "image": "images/products/131076-B.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Roots XXL» that prints «Roots XXL» and «Cotto», 44x44 cm / 17.2”x17.2”, MATT, R11 NON-SLIP (MATT), code 131076, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Rust",
+      "image": "images/products/128199.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Roots L» that prints «Roots L» and «Rust», 22x22 cm / 8.6”x8.6”, MATT, R11 NON-SLIP (MATT), code 128199, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "White",
+      "image": "images/products/128206.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Roots S» that prints «Roots S» and «White», 11x11 cm / 4.3”x4.3”, GLOSS, code 128206, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Turques",
+      "image": "images/products/128207.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Roots S» that prints «Roots S» and «Turques», 11x11 cm / 4.3”x4.3”, GLOSS, code 128207, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Honey",
+      "image": "images/products/128208.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Roots S» that prints «Roots S» and «Honey», 11x11 cm / 4.3”x4.3”, GLOSS, code 128208, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Indigo",
+      "image": "images/products/128209.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Roots S» that prints «Roots S» and «Indigo», 11x11 cm / 4.3”x4.3”, GLOSS, code 128209, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Olive",
+      "image": "images/products/128210.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Roots S» that prints «Roots S» and «Olive», 11x11 cm / 4.3”x4.3”, GLOSS, code 128210, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Teal",
+      "image": "images/products/128211.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Roots S» that prints «Roots S» and «Teal», 11x11 cm / 4.3”x4.3”, GLOSS, code 128211, shows this photograph of its tile above those lines."
+    }
+  ],
+  "applications": [
+    {
+      "from": "Indoor Wall (uses table, Porcelain Body)",
+      "as": [
+        "wall"
+      ]
+    },
+    {
+      "from": "Outdoor Wall (uses table, Porcelain Body)",
+      "as": [
+        "wall",
+        "outdoor"
+      ]
+    },
+    {
+      "from": "Indoor Floor (uses table, Porcelain Body)",
+      "as": [
+        "floor"
+      ]
+    },
+    {
+      "from": "Outdoor Floor (uses table, Porcelain Body)",
+      "as": [
+        "floor",
+        "outdoor"
+      ]
+    },
+    {
+      "from": "Showers & Steam S. (uses table, Porcelain Body)",
+      "as": []
+    },
+    {
+      "from": "Pool (uses table, Porcelain Body)",
+      "as": [
+        "pool"
+      ]
+    }
+  ],
+  "formatGroups": [
+    "tile",
+    "small"
+  ],
+  "roles": {},
+  "media": {
+    "card": {
+      "file": "images/settings/Roots_Cotto_XXL_XL-1.jpg",
+      "alt": {
+        "el": "Δωμάτιο με θολωτή οροφή, χαμηλό χτιστό ράφι και κάδρα, με συρόμενη τζαμόπορτα προς βεράντα με μικρή πισίνα και δύο πτυσσόμενες καρέκλες· το δάπεδο με πλακάκια Roots XXL και XL Cotto",
+        "en": "A room under a vaulted ceiling, with a low built-in shelf and framed prints, its sliding glass door opening onto a terrace with a small pool and two folding chairs; the floor in Roots XXL and XL Cotto tiles"
+      },
+      "caption": "none"
+    },
+    "hero": {
+      "file": "images/settings/Roots-14-1.jpg",
+      "alt": {
+        "el": "Καθιστικό που ανοίγει με συρόμενες τζαμόπορτες σε περιφραγμένη αυλή με φυτά· το δάπεδο, μέσα και έξω, με πλακάκια Roots L και M Sand",
+        "en": "A living room opening through sliding glass doors onto a walled garden terrace, its floor, inside and out, in Roots L and M Sand tiles"
+      },
+      "caption": "none"
+    },
+    "wide": {
+      "file": "images/page/ROOTS_V4-scaled.jpg",
+      "alt": {
+        "el": "Πάνελ με πλακάκια σε διάφορα χρώματα και μοτίβα τοποθέτησης πάνω σε ξύλινη βάση, δίπλα σε στρογγυλή ετικέτα με την ένδειξη «IN/OUT COLLECTION R11 - C3»",
+        "en": "Panels of tiles in several colours and laying patterns standing on a wooden plinth, beside a round label printing «IN/OUT COLLECTION R11 - C3»"
+      },
+      "caption": "none"
+    }
+  },
+  "downloads": [
+    {
+      "document": "documents/catalogue.pdf",
+      "label": {
+        "el": "Κατάλογος Roots",
+        "en": "Roots catalogue"
+      }
+    },
+    {
+      "document": "documents/packing.pdf",
+      "label": {
+        "el": "Συσκευασία Roots",
+        "en": "Roots packing"
+      }
+    }
+  ],
+  "leftOut": {
+    "collection.heading": "The page's characteristics block as printed (PRODUCT, COLOURS, FINISHES, SIZES): the record states the sizes and finishes from the cards, the body and counts in its facts.",
+    "collection.tagline": "The slogan under the page's name; the copy is selected from the page's paragraphs.",
+    "collection.uses": "The uses table as printed (every use, marked or not, its caveats, and the DCOF and PEI rows): the marked uses are the applications; the rest is kept for checking.",
+    "collection.packing": "The packing sheet's metric table as printed (pieces, kg and m² per box, boxes and m² per pallet): the record has no field for it yet (MAPPING.md proposes one).",
+    "collection.links": "The page's other download buttons (Installations and Pieces ZIP files), not downloaded.",
+    "collection.video": "The page's looping video, not downloaded.",
+    "collection.articles": "Every card as the page prints it (group, series, colour, size, finish, code and price code, photographs, its packing row), kept for checking; the size rows, decor rows and pieces carry the codes.",
+    "collection.colours[].printed": "Where the page prints the colour: its cards' groups and the filter's swatch.",
+    "collection.sizes[].body": "The body the page prints for the size row's group (PORCELAIN BODY, WHITE BODY); the record states it in its facts.",
+    "collection.sizes[].group": "The page group a size row comes from, kept for checking.",
+    "collection.sizes[].packing": "The packing sheet's row for the size row (model, size, how it was matched): no record field yet.",
+    "collection.sizes[].printed": "Each card behind the size row, as printed, kept for checking.",
+    "collection.images[].code": "The article code of the card a photograph belongs to; the decor rows tie their own.",
+    "collection.images[].colour": "The colour a filter's swatch or a card's photograph is printed under; option images are tied in optionImages.",
+    "collection.images[].group": "The page group a photograph belongs to (a filter's swatch or a card's photograph).",
+    "collection.images[].note": "Where on the page the photograph is (installation gallery, card carousel, the head's background).",
+    "collection.documents[].firstLines": "The document's first printed lines, kept to name it.",
+    "collection.documents[].label": "The button's text on the page; the download is labelled by the sidecar.",
+    "collection.documents[].sha256": "The checksum of the downloaded file, kept for checking."
+  },
+  "enquiry": [
+    "samples",
+    "info"
+  ],
+  "unknown": [
+    "No designer is named: the catalogue's back cover prints «Designed by» over the WOW mark (PDF page 28); no year of design is printed (the catalogue is ©2025 WOW Tiles).",
+    "No price, stock or delivery data is shown.",
+    "The page prints no thickness: the 10 mm of every size row is the catalogue's (PDF page 26, Dimensional Features, each format «… x 10 mm +/- 5%»; PDF page 27, the technical drawings «XXL», «XL», «L», «M» and «S»).",
+    "No catalogue page prints an article code: the codes are the website's cards'; the catalogue's sizes, colours and finishes page (PDF page 7) prints every colour and size the cards print, and no other, the gloss colours marked «*»; it prints the XL format «44x22 cm / 17.2”x8.6”» where the cards print «22x44 cm / 8.6”x17.2”» (the drawing «XL», PDF page 27: 222 × 446 mm).",
+    "The Abbey Stone page prints three of the S gloss cards too (White, Teal and Honey: 128206, 128211 and 128208), in its S group, and its record shows them as the product «Roots S».",
+    "The uses table marks Indoor Floor and Outdoor Floor with «Except Turques, Honey, Indigo, Olive, Teal – Suitable for selected outdoor floor applications when properly installed. Glossy surfaces may become slippery when wet. Small formats and grout joints may improve traction, but the product is not slip-resistant.»; the record states the exception and the next two sentences, beside the catalogue's non-slip row (R11 / CLASS 3 / DCOF >0,42, except gloss) and its «innovative non-slip surface» (PDF page 4), which the last sentence contradicts.",
+    "The uses table prints «Anti-Slip (DCOF) >0.60 DCOF» and the page's second paragraph «R11/Class 3/DCOF>0.60», a higher figure than the catalogue's «DCOF >0,42» (technical table, PDF page 26) and «DCOF > 0.42» (PDF page 4): the record shows the catalogue's row as printed and not the page's figure.",
+    "The uses table also marks «Showers & Steam S.», for which the site has no use.",
+    "The photographs print no captions on the page; the hero's photograph is printed in the catalogue (PDF page 5) with the caption «Roots L Sand- 66,6 % / Roots M Sand- 33,3 %», and the card's (PDF page 6) with «Roots XXL Cotto - 66,6 % / Roots XL Cotto - 33,3 %», which their alt texts follow; the wide photograph (the page's opening photograph) names no colour.",
+    "The packing figures (pieces, kg and m² per box, boxes and m² per pallet) are in the packing sheet offered on request; the record has no field for them. The catalogue prints a packing table of its own (PDF page 27) whose weights per box for Roots L, XL and XXL (16,15, 17,70 and 18,00 kg) differ from the sheet's (15,44, 16,56 and 17,31 kg). The cards' references in brackets (W20, W34) are WOW's price codes, not packing references: no packing sheet prints them, and the catalogue prints them in its price-code table (PDF page 27, «PRICE CODE»); the record shows no price.",
+    "The «Installations» and «Pieces» ZIP files and the page's video are not collected.",
+    "The catalogue prints the frost-resistance row's norm «UNE-EN ISO 10545-11:1997», the crazing row's; it is shown as printed. Its technical table prints no water-absorption row; the line above it states «water absorption B Ia ≤ 0,5%»."
+  ],
+  "notes": [
+    "Skeleton written by /home/claude/wow-build/tools/skeleton.py (2026-12-06) from collected.json: the slug, options, surfaces, option images (proof: the page's colour filters), the uses (Indoor Wall → wall; Outdoor Wall → wall, outdoor; Indoor Floor → floor; Outdoor Floor → floor, outdoor; Pool → pool; Showers & Steam S. → none, the site has no such use), the decor families and their variants, the pieces' spec labels and leftOut are mechanical; every «TODO» needs a reader.",
+    "formatGroups computed from the printed sizes by the site's own group words (messages: «Small sizes and mosaics» for a long side up to 20 cm, «Bricks and strips» for a length at least 2.5 times the width, «Tiles» otherwise, «Large slabs» from 100 cm): ['tile', 'small']; confirm in phase 2.",
+    "The facts line counts the colours of the plain tiles (or, with none, the single-colour labels); the page's COLOURS line may count decors too (Bejmat: «15 COLOURS», its catalogue «nine shaded colours, six decors»): write what the sources print.",
+    "The head's background photograph (collection.images kind «page», note «the head's background photograph») is the page's opening photograph: the natural hero; the settings gallery (kind «ambient») holds the rest.",
+    "Phase 2 (2026-12-06): sub «terracotta»: the page's head paragraph opens «Roots is our vision of terracotta.» and the catalogue's introduction «Roots is our vision of the Terracota.» (PDF page 3), the site's tile look «Terracotta look» in the page's own word.",
+    "Facts: 9 colours, as the page's «9 COLOURS» and the plain tiles count them (Sand, Cotto and Rust matt; White, Turques, Honey, Indigo, Olive and Teal gloss); the uses' exception «Except Turques, Honey, Indigo, Olive, Teal» (Indoor Floor, Outdoor Floor, Pool) in the page's words; the floor caveat's first two sentences as the page prints them, the third («… the product is not slip-resistant») left to unknown, since the catalogue classes the matt tiles R11 / CLASS 3; the walls' note «Glossy Colors are not recommended for kitchen countertops» in the record's spelling («colours», as the page's own «9 COLOURS»).",
+    "Material key fact: the page's PRODUCT line «PORCELAIN BODY», in the casing of its own filter («Porcelain Body»).",
+    "Media seen 2026-12-06 in a contact sheet of the 26 settings and the head's photograph, matched to the catalogue's captioned pages 5–22, then each choice at 900 px: hero Roots-14-1.jpg (living room and walled terrace, 2000×1429: landscape and wider than 4:3, so the tile page opens it across its width; PDF page 5, the spread's only caption), card Roots_Cotto_XXL_XL-1.jpg (room onto a terrace with a pool, square; PDF page 6, the caption printed on the photograph), wide ROOTS_V4-scaled.jpg (the page's opening photograph, 2560×1440: the band). No other settings photograph is shown, to keep the pictures few until the owner decides their weight.",
+    "Downloads: the catalogue and the packing sheet, both behind the page's buttons, on request.",
+    "Technical table: one column headed by the catalogue's title, as Bejmat's; the PEI row is kept whole as printed in both languages (colour names); «Pass» and the joined cells take the glossary's Greek; «GA», «5» and «V5» print no English word.",
+    "Cross-check (per/ROOTS/crosscheck.json): 21 of 21 codes' colour, size and series printed together on the catalogue's PDF page 7 (XXL, XL, L and M in Sand, Cotto and Rust; S in those and in White, Teal, Honey, Turques, Indigo and Olive Gloss, marked «*»); the XL heading is printed «44x22 cm», the cards' «22x44 cm», the same tile (drawing «XL», 222 × 446 mm, PDF page 27). No code is printed in the catalogue.",
+    "Option images: each colour's picture is its own tile's photograph on the card that prints the colour (the largest of its cards: L for Sand and Rust, XXL for Cotto, S for the six gloss colours), seen in a contact sheet of the 21 card photographs: each shows its colour as the catalogue's PDF page 7 does."
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Υλικό",
+        "en": "Material"
+      },
+      "value": {
+        "el": "Πορσελανάτο",
+        "en": "Porcelain body"
+      }
+    }
+  ],
+  "technical": {
+    "source": {
+      "el": "WOW, κατάλογος ROOTS, σελίδα PDF 26 (σελίδα 49 του καταλόγου)",
+      "en": "WOW, catalogue ROOTS, PDF page 26 (catalogue page 49)"
+    },
+    "columns": [
+      {
+        "heading": "ROOTS",
+        "value": "value"
+      }
+    ]
+  }
+}

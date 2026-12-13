@@ -1,0 +1,350 @@
+{
+  "slug": "wow-design-casablanca",
+  "category": "tiles",
+  "sub": null,
+  "options": "colours",
+  "copy": {
+    "summary": {
+      "el": "Πλακάκια πορσελανάτου ξηρής συμπίεσης, με έντονα χειροποίητη όψη, για εσωτερικά και εξωτερικά δάπεδα και τοίχους.",
+      "en": "Dry-pressed porcelain tiles with a distinctly handcrafted look, for interior and exterior floors and walls."
+    },
+    "intro": {
+      "el": "Πλίθα, πλούσιες υφές και ζωντανά χρώματα δίνουν στη συλλογή μια έντονα χειροποίητη όψη. Το ανάγλυφο σαν αμμόλοφος και το οβάλ σχήμα τη συμπληρώνουν.",
+      "en": "Adobe, rich textures, and vibrant colors shape this collection with a distinctly handcrafted look. Its dune-like relief and oval shape complete it."
+    },
+    "source": "WOW, Casablanca collection page (en) and catalogue Casablanca: the summary from the catalogue's technical features («Dry-pressed porcelain tiles … for interior and exterior floors and walls», PDF page 20) and the head's paragraph («a distinctly handcrafted look»); the intro is the head's paragraph, printed the same in the catalogue's introduction (PDF page 2), its third and fourth sentences («most acclaimed» and «irresistible», in the others, are left out) Integration (6 Dec), the coordinator's ruling on maker marketing lines and prestige words (CLAUDE.md: material and use): «new» (a claim that ages) trimmed.",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "8 χρώματα",
+      "en": "8 colours"
+    },
+    {
+      "el": "Κατάλληλο για επιλεγμένες εφαρμογές σε εξωτερικά δάπεδα, όταν τοποθετείται σωστά. Οι γυαλιστερές επιφάνειες μπορεί να γίνουν ολισθηρές όταν βραχούν.",
+      "en": "Suitable for selected outdoor floor applications when properly installed. Glossy surfaces may become slippery when wet."
+    },
+    {
+      "el": "Δάπεδα: η αντιολισθηρότητα του καταλόγου, R10 / CLASS 2 / DCOF >0,42, εξαιρεί τα γυαλιστερά και τα COMB.",
+      "en": "Floors: the catalogue's non-slip value, R10 / CLASS 2 / DCOF >0,42, excepts GLOSS and COMB."
+    },
+    {
+      "el": "Η συλλογή αναπαράγει παραδοσιακά χειροποίητα πλακάκια· γι’ αυτό τα κομμάτια έχουν μικρές διαφορές διαστάσεων (μεταβλητά μήκη και πλάτη), που αποτελούν μέρος της επιδιωκόμενης αισθητικής. Συνιστάται να προσαρμόζεται κάθε κομμάτι κατά την τοποθέτηση, λόγω των διαφορών διαστάσεων, αντί να χρησιμοποιούνται αποστάτες.",
+      "en": "This collection reproduces traditional hand made tiles, this is the reason why there are slight dimensional differences between pieces (variable lengths and widths), which are part of the intended aesthetic. It is advised to adjust each one of the pieces in the process of installation due to the dimensional differences, instead of using spacers."
+    }
+  ],
+  "glossary": {
+    "Dimensional Features": "Χαρακτηριστικά διαστάσεων",
+    "Water absorption": "Υδαταπορρόφηση",
+    "Modulus of rupture": "Αντοχή σε κάμψη",
+    "Minimum 35 N/mm2; Individual Minimum 32 N/mm2": "Ελάχιστο 35 N/mm2· ατομικό ελάχιστο 32 N/mm2",
+    "Abrasive resistance": "Αντοχή σε τριβή",
+    "PEI 5: Lime; PEI 3: Mint, Ash, Adobe, Comb; PEI 2: Water, Azure, Basil, Kohl": "PEI 5: Lime· PEI 3: Mint, Ash, Adobe, Comb· PEI 2: Water, Azure, Basil, Kohl",
+    "Crazing resistance": "Αντοχή στη ρηγμάτωση του υαλώματος",
+    "Frost resistance": "Αντοχή στον παγετό",
+    "Household products resistance": "Αντοχή σε χημικά οικιακής χρήσης",
+    "Chemical resistance": "Αντοχή σε χημικά",
+    "Stain resistance": "Αντοχή στους λεκέδες",
+    "Non-slip value": "Αντιολισθηρότητα",
+    "R10 / CLASS 2 / DCOF >0,42; Except GLOSS and COMB": "R10 / CLASS 2 / DCOF >0,42· εκτός από τα γυαλιστερά και τα COMB",
+    "Tone variation": "Διαφοροποίηση απόχρωσης",
+    "Pass": "Επιτυχής",
+    "Gloss": "Γυαλιστερό",
+    "Matt": "Ματ",
+    "GLOSS, MATT": "Γυαλιστερό, ματ",
+    "Rounded Edge": "Στρογγυλεμένο τελείωμα"
+  },
+  "surfaces": [
+    {
+      "name": "Gloss",
+      "id": "gloss",
+      "codeKey": "{colour}"
+    },
+    {
+      "name": "Matt",
+      "id": "matt",
+      "codeKey": "{colour}"
+    }
+  ],
+  "optionImages": [
+    {
+      "option": "Lime",
+      "image": "images/products/135375_2.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CB» that prints «CB» and «Lime», 5x15 / 2”x6”, GLOSS, code 135375, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Ash",
+      "image": "images/products/135378.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CB» that prints «CB» and «Ash», 5x15 / 2”x6”, GLOSS, code 135378, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Mint",
+      "image": "images/products/135376_2.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CB» that prints «CB» and «Mint», 5x15 / 2”x6”, GLOSS, code 135376, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Water",
+      "image": "images/products/135377.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CB» that prints «CB» and «Water», 5x15 / 2”x6”, GLOSS, code 135377, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Azure",
+      "image": "images/products/135380_2.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CB» that prints «CB» and «Azure», 5x15 / 2”x6”, GLOSS, code 135380, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Basil",
+      "image": "images/products/135381_2.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CB» that prints «CB» and «Basil», 5x15 / 2”x6”, GLOSS, code 135381, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Kohl",
+      "image": "images/products/135379_2.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CB» that prints «CB» and «Kohl», 5x15 / 2”x6”, GLOSS, code 135379, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Adobe",
+      "image": "images/products/135382_2.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «CB» that prints «CB» and «Adobe», 5x15 / 2”x6”, MATT, code 135382, shows this photograph of its tile above those lines."
+    }
+  ],
+  "applications": [
+    {
+      "from": "Indoor Wall (uses table, Porcelain Body)",
+      "as": [
+        "wall"
+      ]
+    },
+    {
+      "from": "Outdoor Wall (uses table, Porcelain Body)",
+      "as": [
+        "wall",
+        "outdoor"
+      ]
+    },
+    {
+      "from": "Indoor Floor (uses table, Porcelain Body)",
+      "as": [
+        "floor"
+      ]
+    },
+    {
+      "from": "Outdoor Floor (uses table, Porcelain Body)",
+      "as": [
+        "floor",
+        "outdoor"
+      ]
+    },
+    {
+      "from": "Showers & Steam S. (uses table, Porcelain Body)",
+      "as": []
+    },
+    {
+      "from": "Pool (uses table, Porcelain Body)",
+      "as": [
+        "pool"
+      ]
+    }
+  ],
+  "formatGroups": [
+    "brick"
+  ],
+  "roles": {},
+  "media": {
+    "card": {
+      "file": "images/settings/0003_Amb13_CB-Azure-CB-O-Azure-Adobe.jpg",
+      "alt": {
+        "el": "Τοίχος με πλακάκια CB Azure σε όρθια τοποθέτηση, με λίγα CB O σε Azure και Adobe ανάμεσά τους, πίσω από ξύλινο πάγκο και φυτό σε γλάστρα, με δάπεδο CB Adobe",
+        "en": "A wall in CB Azure tiles laid upright, with a few CB O tiles in Azure and Adobe among them, behind a wooden bench and a potted plant, over a CB Adobe floor"
+      },
+      "caption": "none"
+    },
+    "hero": {
+      "file": "images/settings/0006_AMB10_CB-Water-CB-Comb-Water-CB-Adobe.jpg",
+      "alt": {
+        "el": "Τοξωτή εσοχή επενδυμένη με πλακάκια CB Water σε όρθια τοποθέτηση γύρω από μπανιέρα, με την πρόσοψή της από ανάγλυφα πλακάκια CB Comb Water, και δάπεδο CB Adobe",
+        "en": "An arched alcove lined with CB Water tiles laid upright around a bath, its front in CB Comb Water relief tiles, over a CB Adobe floor"
+      },
+      "caption": "none"
+    },
+    "wide": {
+      "file": "images/page/CASABLANCA-scaled.jpg",
+      "alt": {
+        "el": "Πάνελ με πλακάκια Casablanca σε διάφορα χρώματα και μοτίβα τοποθέτησης, πάνω σε ξύλινη βάση",
+        "en": "Panels of Casablanca tiles in several colours and laying patterns, standing on a wooden plinth"
+      },
+      "caption": "none"
+    }
+  },
+  "downloads": [
+    {
+      "document": "documents/catalogue.pdf",
+      "label": {
+        "el": "Κατάλογος Casablanca",
+        "en": "Casablanca catalogue"
+      }
+    },
+    {
+      "document": "documents/packing.pdf",
+      "label": {
+        "el": "Συσκευασία Casablanca",
+        "en": "Casablanca packing"
+      }
+    }
+  ],
+  "decorProducts": {
+    "by": "family",
+    "types": {
+      "CB O": {
+        "el": "Πλακάκι",
+        "en": "Tile"
+      },
+      "CB COMB": {
+        "el": "Τρισδιάστατο διακοσμητικό",
+        "en": "3D decor"
+      }
+    },
+    "imageMode": "isolated",
+    "proof": "Each card on the collection page prints its own photograph above its series, colour, size, finish and code; collected.json ties each decor row to that card's photograph (the card's <img>, saved under images/products/), checked by build_wow.py."
+  },
+  "products": {
+    "imageMode": "isolated",
+    "specs": {
+      "COLOURS": {
+        "leaveOut": "The card prints «All colours» where a tile's colour stands: the piece is made in the collection's colours, which the record lists (the catalogue: «Available in all Casablanca colours», PDF page 4)."
+      },
+      "FINISHES": {
+        "key": "surface",
+        "label": {
+          "el": "Φινίρισμα",
+          "en": "Finish"
+        }
+      },
+      "SIZES": {
+        "key": "nominalSize",
+        "label": {
+          "el": "Μέγεθος",
+          "en": "Size"
+        }
+      }
+    },
+    "items": {
+      "CB Rounded Edge": {
+        "alts": {
+          "images/products/RoundedEdge_25.jpg": {
+            "el": "CB Rounded Edge: λευκό γυαλιστερό στρογγυλεμένο τελείωμα",
+            "en": "CB Rounded Edge: a white gloss rounded edge piece"
+          }
+        },
+        "unknown": [
+          "Its photograph is the card's own, a white piece; its file is named «RoundedEdge_25.jpg», which proves nothing about which colour it shows.",
+          "No thickness is printed for it: the catalogue prints no drawing of it."
+        ]
+      }
+    }
+  },
+  "leftOut": {
+    "collection.heading": "The page's characteristics block as printed (PRODUCT, COLOURS, FINISHES, SIZES): the record states the sizes and finishes from the cards, the body and counts in its facts.",
+    "collection.tagline": "The slogan under the page's name; the copy is selected from the page's paragraphs.",
+    "collection.uses": "The uses table as printed (every use, marked or not, its caveats, and the DCOF and PEI rows): the marked uses are the applications; the rest is kept for checking.",
+    "collection.packing": "The packing sheet's metric table as printed (pieces, kg and m² per box, boxes and m² per pallet): the record has no field for it yet (MAPPING.md proposes one).",
+    "collection.links": "The page's other download buttons (Installations and Pieces ZIP files), not downloaded.",
+    "collection.articles": "Every card as the page prints it (group, series, colour, size, finish, code and price code, photographs, its packing row), kept for checking; the size rows, decor rows and pieces carry the codes.",
+    "collection.colours[].printed": "Where the page prints the colour: its cards' groups and the filter's swatch.",
+    "collection.sizes[].body": "The body the page prints for the size row's group (PORCELAIN BODY, WHITE BODY); the record states it in its facts.",
+    "collection.sizes[].group": "The page group a size row comes from, kept for checking.",
+    "collection.sizes[].packing": "The packing sheet's row for the size row (model, size, how it was matched): no record field yet.",
+    "collection.sizes[].printed": "Each card behind the size row, as printed, kept for checking.",
+    "collection.decors[].group": "The page group the decor row comes from, kept for checking.",
+    "collection.decors[].kind": "Whether the row is a decor, a mosaic, a trim or a shape variant; each family's product names its type.",
+    "collection.decors[].label": "The card's colour label as printed; the row's name carries it.",
+    "collection.decors[].packing": "The packing sheet's row for the decor row: no record field yet.",
+    "collection.decors[].packingRef": "The card's bracketed reference («(W25)»; «(WS3)» on a piece with no article code): WOW's price code, which the catalogues print in their price-code tables and no packing sheet prints; it is not a packing reference. Kept for checking; the record shows no price.",
+    "collection.decors[].printedWeb": "The card as printed, kept for checking.",
+    "collection.images[].code": "The article code of the card a photograph belongs to; the decor rows tie their own.",
+    "collection.images[].colour": "The colour a filter's swatch or a card's photograph is printed under; option images are tied in optionImages.",
+    "collection.images[].group": "The page group a photograph belongs to (a filter's swatch or a card's photograph).",
+    "collection.images[].note": "Where on the page the photograph is (installation gallery, card carousel, the head's background).",
+    "collection.documents[].firstLines": "The document's first printed lines, kept to name it.",
+    "collection.documents[].label": "The button's text on the page; the download is labelled by the sidecar.",
+    "collection.documents[].sha256": "The checksum of the downloaded file, kept for checking.",
+    "products[].group": "The page group the piece comes from, kept for checking.",
+    "products[].packing": "The packing sheet's row for the piece: no record field yet.",
+    "products[].packingRef": "The card's bracketed reference («(W25)»; «(WS3)» on a piece with no article code): WOW's price code, which the catalogues print in their price-code tables and no packing sheet prints; it is not a packing reference. Kept for checking; the record shows no price.",
+    "products[].printedWeb": "The card as printed, kept for checking.",
+    "products[].images[].colour": "The colour label the piece's card prints («All colours»).",
+    "products[].images[].group": "The page group a photograph belongs to.",
+    "products[].images[].note": "Where on the page the photograph is."
+  },
+  "enquiry": [
+    "samples",
+    "info"
+  ],
+  "unknown": [
+    "No designer is named: the catalogue's last text page prints «Designed by» over the WOW mark (PDF page 22); no year of design is printed (the catalogue is ©2024 Tendencias Cerámicas).",
+    "No price, stock or delivery data is shown.",
+    "The page prints no thickness: the 8,5 mm of the size rows and the CB O rows and the 9 mm of the CB COMB rows are the catalogue's (PDF page 21, the technical drawings «CB», «CB O» and «CB COMB», whose relief prints 9 mm and its base 8,5 mm); the technical table's Dimensional Features (PDF page 20) prints no thickness.",
+    "No catalogue page prints an article code: the codes are the website's cards'; the catalogue's sizes, colours and finishes page (PDF page 4) prints every colour, size and series the cards print, and no other; it prints no finish word (the cards print «GLOSS», and «MATT» for Adobe).",
+    "CB O is shown as a product of the collection, its type «Tile»: the page and the catalogue name it «CB O» and the introduction «new oval shape», a 5x15 cm tile whose drawing (PDF page 21) has both ends rounded; CB COMB's type is «3D decor», the introduction's «dune-like relief».",
+    "The uses table marks Indoor Floor and Outdoor Floor with «Suitable for selected outdoor floor applications when properly installed. Glossy surfaces may become slippery when wet. Small formats and grout joints may improve traction, but the product is not slip-resistant.»; the record states its first two sentences, beside the catalogue's non-slip row (R10 / CLASS 2 / DCOF >0,42, «Except GLOSS and COMB»: the matt Adobe).",
+    "The uses table also marks «Showers & Steam S.», for which the site has no use.",
+    "The photographs print no captions on the page; the card's wall is printed in the catalogue (PDF page 11) with the caption «CB Azure 96% / CB O Azure 2% & Adobe 2% / Floor: CB Adobe», and the hero's alcove (PDF page 9) with «CB Water / CB Comb Water / Floor: CB Adobe», which their alt texts follow; the wide photograph (the page's opening photograph) names no colour.",
+    "The packing figures (pieces, kg and m² per box, boxes and m² per pallet) are in the packing sheet offered on request; the record has no field for them. The cards' references in brackets (W25, W27, WS3) are WOW's price codes, not packing references: no packing sheet prints them, and the catalogue prints them as price codes (PDF page 4); the record shows no price.",
+    "The «Installation» and «Pieces» ZIP files are not collected."
+  ],
+  "notes": [
+    "Skeleton written by /home/claude/wow-build/tools/skeleton.py (2026-12-06) from collected.json: the slug, options, surfaces, option images (proof: the page's colour filters), the uses (Indoor Wall → wall; Outdoor Wall → wall, outdoor; Indoor Floor → floor; Outdoor Floor → floor, outdoor; Pool → pool; Showers & Steam S. → none, the site has no such use), the decor families and their variants, the pieces' spec labels and leftOut are mechanical; every «TODO» needs a reader.",
+    "formatGroups computed from the printed sizes by the site's own group words (messages: «Small sizes and mosaics» for a long side up to 20 cm, «Bricks and strips» for a length at least 2.5 times the width, «Tiles» otherwise, «Large slabs» from 100 cm): ['brick']; confirm in phase 2.",
+    "The facts line counts the colours of the plain tiles (or, with none, the single-colour labels); the page's COLOURS line may count decors too (Bejmat: «15 COLOURS», its catalogue «nine shaded colours, six decors»): write what the sources print.",
+    "The head's background photograph (collection.images kind «page», note «the head's background photograph») is the page's opening photograph: the natural hero; the settings gallery (kind «ambient») holds the rest.",
+    "Phase 2 (2026-12-06): sub null: the page and the catalogue name no look in the taxonomy's words (a porcelain tile «with a distinctly handcrafted look», paying tribute to Zellige and Fez); the owner may choose one.",
+    "Facts: 8 colours, as the page's «8 COLOURS» and the catalogue's sizes page (PDF page 4) print them; the floor caveat's first two sentences as the page prints them, the third («… the product is not slip-resistant») left to unknown, since the catalogue classes the matt Adobe R10 / CLASS 2; the catalogue's «WARNING!» (PDF page 21) on the hand made look's dimensional differences, its first two sentences, «dimentional» corrected to «dimensional».",
+    "Material key fact: the page's PRODUCT line «PORCELAIN BODY», in the casing of its own filter («Porcelain body»), Greek as GLOSSARY.md.",
+    "Media seen 2026-12-06 in a contact sheet of the 22 settings and the head's two page photographs, then each choice at 900 px: card 0003_Amb13_CB-Azure-CB-O-Azure-Adobe.jpg (a wall with a bench, square; the catalogue's PDF page 11, captioned «CB Azure 96% / CB O Azure 2% & Adobe 2% / Floor: CB Adobe»), hero 0006_AMB10_CB-Water-CB-Comb-Water-CB-Adobe.jpg (an alcove with a bath, square: set beside the head; the catalogue's PDF page 9, captioned «CB Water / CB Comb Water / Floor: CB Adobe»), wide CASABLANCA-scaled.jpg (the page's opening photograph, 2560×1440: the band). The catalogue prints each setting's caption on the facing page, beside a still life; the two chosen print «Floor:» lines that only their settings show. The kitchen of PDF page 8 was not chosen, its caption («CB Lime 50% / CB O Lime 50%») could be the still life's. The other page photograph, 0000_f_casablanca.jpg (865×431), is too narrow for the band. No other settings photograph is shown.",
+    "Downloads: the catalogue and the packing sheet, both behind the page's buttons, on request.",
+    "Technical table: one column headed by the catalogue's title, as Bejmat's; GLOSSARY.md's labels and values, the PEI and non-slip cells given whole in the glossary (colour and series names as printed, «Except GLOSS and COMB» as «εκτός από τα γυαλιστερά και τα COMB», after glossary-a.md and glossary-e.md); the row «Porcelain tile» is left out (two «-» cells).",
+    "Cross-check (per/CASABLANCA/crosscheck.json): 23 of 23 codes' colour, size and series printed together on the catalogue's PDF page 4; the page prints no finish word; no code is printed in the catalogue.",
+    "Option images: each colour's picture is its own CB tile's card photograph (the skeleton's), each looked at in the product contact sheet: every one shows its colour («Lime» is a cream white); the CB O and CB COMB rows' photographs show their row's colour.",
+    "Types: CB O «Tile» (Πλακάκι), as Aquarelle O and Grace O (glossary-b.md); CB COMB «3D decor» (GLOSSARY.md), the introduction's «dune-like relief», its drawing's relief 9 mm.",
+    "The piece «CB Rounded Edge» (WS3) prints «All colours» (COLOURS left out with the reason); its type «Rounded Edge» takes «Στρογγυλεμένο τελείωμα» and its finishes «GLOSS, MATT» «Γυαλιστερό, ματ» (glossary-b.md); its photograph (a white piece) is given a seen alt.",
+    "Floors (integration, 6 Dec, the independent check's AB-M1): the page marks floors and pool for every colour with no exception, and the catalogue's floor captions print gloss colours too («Floor: CB Adobe 93% & Mint 7%», PDF page 5; «CB Basil 50% & Adobe 50%», PDF page 7), so the uses are not restricted; the catalogue's non-slip row, which excepts GLOSS and COMB (PDF page 20), is stated as a fact beside the page's caveat, in Pure's form."
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Υλικό",
+        "en": "Material"
+      },
+      "value": {
+        "el": "Πορσελανάτο",
+        "en": "Porcelain body"
+      }
+    }
+  ],
+  "technical": {
+    "source": {
+      "el": "WOW, κατάλογος Casablanca, σελίδα PDF 20 (σελίδα 36 του καταλόγου)",
+      "en": "WOW, catalogue Casablanca, PDF page 20 (catalogue page 36)"
+    },
+    "columns": [
+      {
+        "heading": "Casablanca",
+        "value": "value"
+      }
+    ],
+    "leaveOut": [
+      {
+        "label": "Porcelain tile",
+        "note": "The row prints «-» in both its cells beside the body's icon; the record's material line states the body."
+      }
+    ]
+  }
+}

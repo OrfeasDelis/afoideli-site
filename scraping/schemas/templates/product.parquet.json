@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "recordType": "product",
+  "id": null,
+  "slug": null,
+  "status": "review",
+  "category": "parquet",
+  "sub": null,
+  "brand": null,
+  "collection": null,
+  "name": null,
+  "code": null,
+  "designer": null,
+  "type": {
+    "en": null,
+    "el": null
+  },
+  "summary": null,
+  "printedDescription": null,
+  "printedDescriptionEl": null,
+  "specs": {
+    "species": null,
+    "grade": [],
+    "topLayer": null
+  },
+  "features": [],
+  "components": [],
+  "finishes": [],
+  "formats": [],
+  "certifications": [],
+  "spareParts": [],
+  "drawings": [],
+  "related": [],
+  "images": [],
+  "downloads": [],
+  "sources": [],
+  "unknown": [],
+  "flags": [],
+  "retrieved": null
+}

@@ -1,0 +1,400 @@
+{
+  "slug": "wow-design-mestizaje",
+  "category": "tiles",
+  "sub": null,
+  "options": "colours",
+  "copy": {
+    "summary": {
+      "el": "Πλακάκια τοίχου Zellige από λευκή μάζα και πλακάκια δαπέδου Chateau από πορσελανάτο, που αγκαλιάζουν την πανάρχαιη τέχνη του Zellige και την παλιά terracotta.",
+      "en": "White body Zellige wall tiles and porcelain body Chateau floor tiles, embracing ancestral Zellige art and antique terracotta."
+    },
+    "intro": {
+      "el": "Οι τοίχοι Zellige αποτίουν φόρο τιμής στην τέχνη του βορειοαφρικανικού Zellige, που περνά από γενιά σε γενιά. Ζωντανά διαφανή χρώματα, υφές και διαμορφωμένες πλάτες για τους τοίχους σας, σε συνδυασμό με τα δάπεδα Chateau, εμπνευσμένα από τη γαλλική terracotta.",
+      "en": "Zellige walls are a tribute to the North African Zellige craftsmanship, treasured from one generation to another. Vibrant translucent colours, surface textures and shaped backs for your walls, in combination with Chateau floors inspired by French terracotta."
+    },
+    "source": "WOW, Mestizaje collection page (en) and catalogue MESTIZAJE: the summary from the page's PRODUCT line («PORCELAIN BODY», «WHITE BODY»), the uses tables and the page's paragraph («Embracing ancestral “Zellige” art and the antique terracotta charms»); the intro is the catalogue's introduction (PDF page 2): its second sentence whole, and the third trimmed («We propose», «with 12 blended shades for each one», «graceful», «century old beauty of clay in chalky colours, embellished by the passage of time» left out), «inspired in» corrected to «inspired by»",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "5 χρώματα",
+      "en": "5 colours"
+    },
+    {
+      "el": "Zellige Decor: 24 διαφορετικά σχέδια, ανακατεμένα τυχαία μέσα στο κουτί.",
+      "en": "Zellige Decor: 24 different patterns randomly mixed within the box."
+    },
+    {
+      "el": "Chateau Antique: 28 διαφορετικά σχέδια, ανακατεμένα τυχαία μέσα στο κουτί.",
+      "en": "Chateau Antique: 28 different patterns randomly mixed within the box."
+    },
+    {
+      "el": "Πορσελανάτο (Chateau, Chateau Antique, Chateau Crayon): τοίχοι και δάπεδα εσωτερικά και εξωτερικά, ντουζιέρες και πισίνες.",
+      "en": "Porcelain body (Chateau, Chateau Antique, Chateau Crayon): indoor and outdoor walls and floors, showers and pools."
+    },
+    {
+      "el": "Λευκή μάζα (Zellige, Zellige Decor, Rounded Edge): εσωτερικοί τοίχοι και ντουζιέρες.",
+      "en": "White body (Zellige, Zellige Decor, Rounded Edge): indoor walls and showers."
+    },
+    {
+      "el": "Κατάλληλο για επιλεγμένες εφαρμογές σε εξωτερικά δάπεδα, όταν τοποθετείται σωστά. Οι γυαλιστερές επιφάνειες μπορεί να γίνουν ολισθηρές όταν βραχούν.",
+      "en": "Suitable for selected outdoor floor applications when properly installed. Glossy surfaces may become slippery when wet."
+    },
+    {
+      "el": "Δάπεδα: η αντιολισθηρότητα του καταλόγου για τα Chateau, R10 / CLASS 1 / DCOF >0,46, εξαιρεί το Chateau White Gloss.",
+      "en": "Floors: the catalogue's non-slip value for Chateau, R10 / CLASS 1 / DCOF >0,46, excepts Chateau White Gloss."
+    }
+  ],
+  "glossary": {
+    "Gloss": "Γυαλιστερό",
+    "Matt": "Ματ",
+    "GLOSS, MATT": "Γυαλιστερό, ματ",
+    "Rounded Edge": "Στρογγυλεμένο τελείωμα",
+    "Dimensional Features": "Χαρακτηριστικά διαστάσεων",
+    "Water absorption": "Υδαταπορρόφηση",
+    "Modulus of rupture and breaking strength": "Αντοχή σε κάμψη και φορτίο θραύσης",
+    "Abrasive resistance": "Αντοχή σε τριβή",
+    "Crazing resistance": "Αντοχή στη ρηγμάτωση του υαλώματος",
+    "Frost resistance": "Αντοχή στον παγετό",
+    "Household products resistance": "Αντοχή σε χημικά οικιακής χρήσης",
+    "Chemical resistance": "Αντοχή σε χημικά",
+    "Stain resistance": "Αντοχή στους λεκέδες",
+    "Non-slip value": "Αντιολισθηρότητα",
+    "Pass": "Επιτυχής",
+    "Minimum 35 N/mm2; Individual Minimum 32 N/mm2": "Ελάχιστο 35 N/mm2· ατομικό ελάχιστο 32 N/mm2",
+    "Cotto & Graphite: GHA; White Gloss: GLB": "Cotto & Graphite: GHA· White Gloss: GLB",
+    "R10 / CLASS 1; DCOF >0,46; (Except Chateau White Gloss)": "R10 / CLASS 1· DCOF >0,46· (εκτός από Chateau White Gloss)",
+    "186 mm +/- 0,6 % x 186 mm +/- 0,6 %; 40,3 mm +/- 0,6 % x 226,7 mm +/- 0,6 %": "186 mm +/- 0,6 % x 186 mm +/- 0,6 %· 40,3 mm +/- 0,6 % x 226,7 mm +/- 0,6 %",
+    "White Gloss: PEI 4; Cotto: PEI 3; Graphite: PEI 2": "White Gloss: PEI 4· Cotto: PEI 3· Graphite: PEI 2",
+    "Thickness ≥ 7,5 mm mínimo 12 N/mm2; Thickness < 7,5 mm mínimo 15 N/mm2": "Πάχος ≥ 7,5 mm ελάχιστο 12 N/mm2· πάχος < 7,5 mm ελάχιστο 15 N/mm2",
+    "Class 5": "Κλάση 5"
+  },
+  "surfaces": [
+    {
+      "name": "Matt",
+      "id": "matt",
+      "codeKey": "{colour}"
+    },
+    {
+      "name": "Gloss",
+      "id": "gloss",
+      "codeKey": "{colour}"
+    }
+  ],
+  "optionImages": [
+    {
+      "option": "White",
+      "image": "images/products/111338.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Zellige» that prints «Zellige» and «White», 12.5x12.5 cm / 5\"x5\", MATT, code 111338, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Graphite",
+      "image": "images/products/111344.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Zellige» that prints «Zellige» and «Graphite», 12.5x12.5 cm / 5\"x5\", GLOSS, code 111344, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Aqua",
+      "image": "images/products/111346.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Zellige» that prints «Zellige» and «Aqua», 12.5x12.5 cm / 5\"x5\", GLOSS, code 111346, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Turques",
+      "image": "images/products/111345.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Zellige» that prints «Zellige» and «Turques», 12.5x12.5 cm / 5\"x5\", GLOSS, code 111345, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Cotto",
+      "image": "images/products/111380.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Chateau» that prints «Chateau» and «Cotto», 18.5x18.5 cm / 7\"x7\", MATT, code 120440, shows this photograph of its tile above those lines."
+    }
+  ],
+  "applications": [
+    {
+      "from": "Indoor Wall (uses table, White Body)",
+      "as": [
+        "wall"
+      ]
+    },
+    {
+      "from": "Showers & Steam S. (uses table, White Body)",
+      "as": []
+    },
+    {
+      "from": "Indoor Wall (uses table, Porcelain Body)",
+      "as": [
+        "wall"
+      ]
+    },
+    {
+      "from": "Outdoor Wall (uses table, Porcelain Body)",
+      "as": [
+        "wall",
+        "outdoor"
+      ]
+    },
+    {
+      "from": "Indoor Floor (uses table, Porcelain Body)",
+      "as": [
+        "floor"
+      ]
+    },
+    {
+      "from": "Outdoor Floor (uses table, Porcelain Body)",
+      "as": [
+        "floor",
+        "outdoor"
+      ]
+    },
+    {
+      "from": "Showers & Steam S. (uses table, Porcelain Body)",
+      "as": []
+    },
+    {
+      "from": "Pool (uses table, Porcelain Body)",
+      "as": [
+        "pool"
+      ]
+    }
+  ],
+  "formatGroups": [
+    "small",
+    "brick"
+  ],
+  "roles": {},
+  "media": {
+    "card": {
+      "file": "images/settings/25-16.jpg",
+      "alt": {
+        "el": "Μπάνιο με ελεύθερη μπανιέρα και ξύλινη σκάλα-πετσετοκρεμάστρα, με πλακάκια Zellige Aqua στον τοίχο και Chateau White Gloss στο δάπεδο",
+        "en": "A bathroom with a freestanding bath and a wooden towel ladder, with Zellige Aqua tiles on the wall and Chateau White Gloss tiles on the floor"
+      },
+      "caption": "none"
+    },
+    "hero": {
+      "file": "images/settings/28-10.jpg",
+      "alt": {
+        "el": "Τραπεζαρία με ξύλινο τραπέζι και δύο παράθυρα, με δάπεδο από πλακάκια Chateau Cotto",
+        "en": "A dining room with a wooden table and two windows, its floor in Chateau Cotto tiles"
+      },
+      "caption": "none"
+    },
+    "wide": {
+      "file": "images/page/MESTIZAJE-2026-scaled.jpg",
+      "alt": {
+        "el": "Πάνελ με πλακάκια Mestizaje, Zellige και Chateau σε διάφορα χρώματα, πάνω σε ξύλινη βάση",
+        "en": "Panels of Mestizaje tiles, Zellige and Chateau in several colours, standing on a wooden plinth"
+      },
+      "caption": "none"
+    }
+  },
+  "downloads": [
+    {
+      "document": "documents/catalogue.pdf",
+      "label": {
+        "el": "Κατάλογος Mestizaje",
+        "en": "Mestizaje catalogue"
+      }
+    },
+    {
+      "document": "documents/packing.pdf",
+      "label": {
+        "el": "Συσκευασία Mestizaje",
+        "en": "Mestizaje packing"
+      }
+    }
+  ],
+  "withheld": [
+    {
+      "code": "120455",
+      "note": "The page prints code 120455 on two cards of the group «Chateau» (18.5x18.5 cm): «Chateau White», GLOSS, with the photograph 111379.jpg, and «Chateau Graphite», MATT, with the photograph 111381.jpg; the catalogue prints no code (its product introduction, PDF page 3, lists Chateau in White Gloss, Cotto and Graphite): the code is shown for neither until the maker says which tile it is."
+    }
+  ],
+  "decorProducts": {
+    "by": "family",
+    "types": {
+      "Zellige Decor": {
+        "el": "Διακοσμητικό",
+        "en": "Decor"
+      },
+      "Chateau Antique": {
+        "el": "Διακοσμητικό",
+        "en": "Decor"
+      }
+    },
+    "imageMode": "isolated",
+    "proof": "Each card on the collection page prints its own photograph above its series, colour, size, finish and code; collected.json ties each decor row to that card's photograph (the card's <img>, saved under images/products/), checked by build_wow.py."
+  },
+  "leftOut": {
+    "collection.heading": "The page's characteristics block as printed (PRODUCT, COLOURS, FINISHES, SIZES): the record states the sizes and finishes from the cards, the body and counts in its facts.",
+    "collection.tagline": "The slogan under the page's name; the copy is selected from the page's paragraphs.",
+    "collection.uses": "The uses table as printed (every use, marked or not, its caveats, and the DCOF and PEI rows): the marked uses are the applications; the rest is kept for checking.",
+    "collection.packing": "The packing sheet's metric table as printed (pieces, kg and m² per box, boxes and m² per pallet): the record has no field for it yet (MAPPING.md proposes one).",
+    "collection.links": "The page's other download buttons (Installations and Pieces ZIP files), not downloaded.",
+    "collection.video": "The page's looping video, not downloaded.",
+    "collection.articles": "Every card as the page prints it (group, series, colour, size, finish, code and price code, photographs, its packing row), kept for checking; the size rows, decor rows and pieces carry the codes.",
+    "collection.colours[].printed": "Where the page prints the colour: its cards' groups and the filter's swatch.",
+    "collection.sizes[].body": "The body the page prints for the size row's group (PORCELAIN BODY, WHITE BODY); the record states it in its facts.",
+    "collection.sizes[].group": "The page group a size row comes from, kept for checking.",
+    "collection.sizes[].packing": "The packing sheet's row for the size row (model, size, how it was matched): no record field yet.",
+    "collection.sizes[].printed": "Each card behind the size row, as printed, kept for checking.",
+    "collection.decors[].group": "The page group the decor row comes from, kept for checking.",
+    "collection.decors[].kind": "Whether the row is a decor, a mosaic, a trim or a shape variant; each family's product names its type.",
+    "collection.decors[].label": "The card's colour label as printed; the row's name carries it.",
+    "collection.decors[].packing": "The packing sheet's row for the decor row: no record field yet.",
+    "collection.decors[].packingRef": "The card's bracketed reference («(W25)»; «(WS3)» on a piece with no article code): WOW's price code, which the catalogues print in their price-code tables and no packing sheet prints; it is not a packing reference. Kept for checking; the record shows no price.",
+    "collection.decors[].printedWeb": "The card as printed, kept for checking.",
+    "collection.images[].code": "The article code of the card a photograph belongs to; the decor rows tie their own.",
+    "collection.images[].colour": "The colour a filter's swatch or a card's photograph is printed under; option images are tied in optionImages.",
+    "collection.images[].group": "The page group a photograph belongs to (a filter's swatch or a card's photograph).",
+    "collection.images[].note": "Where on the page the photograph is (installation gallery, card carousel, the head's background).",
+    "collection.documents[].firstLines": "The document's first printed lines, kept to name it.",
+    "collection.documents[].label": "The button's text on the page; the download is labelled by the sidecar.",
+    "collection.documents[].sha256": "The checksum of the downloaded file, kept for checking.",
+    "products[].group": "The page group the piece comes from, kept for checking.",
+    "products[].packing": "The packing sheet's row for the piece: no record field yet.",
+    "products[].packingRef": "The card's bracketed reference («(W25)»; «(WS3)» on a piece with no article code): WOW's price code, which the catalogues print in their price-code tables and no packing sheet prints; it is not a packing reference. Kept for checking; the record shows no price.",
+    "products[].printedWeb": "The card as printed, kept for checking.",
+    "products[].images[].colour": "The colour label the piece's card prints («All colours»).",
+    "products[].images[].group": "The page group a photograph belongs to.",
+    "products[].images[].note": "Where on the page the photograph is."
+  },
+  "enquiry": [
+    "samples",
+    "info"
+  ],
+  "unknown": [
+    "No designer is named: the catalogue's back cover prints «Designed by» over the WOW mark (PDF page 27); no year of design is printed (the catalogue is ©2023 Tendencias Cerámicas).",
+    "No price, stock or delivery data is shown.",
+    "The page prints no thickness: the 11 mm of Zellige and Zellige Decor and the 10 mm of Chateau, Chateau Antique and Chateau Crayon are the catalogue's (PDF page 25, the technical drawings «ZELLIGE», «CHATEAU» and «CHATEAU CRAYON»); the technical tables' Dimensional Features (PDF page 24) print length and width only.",
+    "No catalogue page prints an article code: the codes are the website's cards'; the catalogue's product introduction (PDF page 3) prints every series, size and colour the cards print, and no other.",
+    "The page's characteristics block prints «7 COLOURS»: it counts White and Graphite in the Zellige and the Chateau groups; the record names each once: 5 colours.",
+    "The uses table also marks «Showers & Steam S.» for both bodies, for which the site has no use.",
+    "The uses table marks Indoor Floor and Outdoor Floor for the porcelain body with «Suitable for selected outdoor floor applications when properly installed. Glossy surfaces may become slippery when wet. Small formats and grout joints may improve traction, but the product is not slip-resistant.»; the record states its first two sentences, beside the catalogue's non-slip row (CHATEAU: R10 / CLASS 1 / DCOF >0,46, except Chateau White Gloss).",
+    "The uses table prints «Anti-Slip (DCOF) >0.42 Graphite Matt» and «>0.48 Cotto Matt», the catalogue «DCOF >0,46» (2023): the record shows the catalogue's row as printed and not the page's figures.",
+    "The photographs print no captions on the page; the card's bathroom is printed in the catalogue (PDF page 6) captioned «Zellige Aqua / Chateau White Gloss», and the hero's dining room (PDF page 16) captioned «Chateau Cotto», which their alt texts follow; the wide photograph (the page's opening photograph) names no colour.",
+    "The packing figures (pieces, kg and m² per box, boxes and m² per pallet) are in the packing sheet offered on request; the record has no field for them. The cards' references in brackets (W14, W16, W18, W20, W21, WS3) are WOW's price codes, not packing references: no packing sheet prints them, and the catalogue prints them in its price-code table (PDF page 24, «Price Code / Código de tarifa»); the record shows no price.",
+    "The «Installations» and «Pieces» ZIP files and the page's video are not collected.",
+    "The catalogue prints the frost-resistance row's norm «UNE-EN ISO 10545-11:1997», the crazing row's; it is shown as printed."
+  ],
+  "notes": [
+    "Skeleton written by /home/claude/wow-build/tools/skeleton.py (2026-12-06) from collected.json: the slug, options, surfaces, option images (proof: each colour's card), the uses (Indoor Wall → wall; Outdoor Wall → wall, outdoor; Indoor Floor → floor; Outdoor Floor → floor, outdoor; Pool → pool; Showers & Steam S. → none, the site has no such use), the decor families and their variants, the pieces' spec labels and leftOut are mechanical; every «TODO» needs a reader.",
+    "formatGroups computed from the printed sizes by the site's own group words (messages: «Small sizes and mosaics» for a long side up to 20 cm, «Bricks and strips» for a length at least 2.5 times the width, «Tiles» otherwise, «Large slabs» from 100 cm): ['small', 'brick']; confirm in phase 2.",
+    "The facts line counts the colours of the plain tiles (or, with none, the single-colour labels); the page's COLOURS line may count decors too (Bejmat: «15 COLOURS», its catalogue «nine shaded colours, six decors»): write what the sources print.",
+    "The head's background photograph (collection.images kind «page», note «the head's background photograph») is the page's opening photograph: the natural hero; the settings gallery (kind «ambient») holds the rest.",
+    "Phase 2 (2026-12-06): sub null, as Bejmat's: Zellige reproduces hand-made North African zellige and Chateau French terracotta; the catalogue names terracotta as Chateau's inspiration, not as the collection's look, and the two series differ, so no single look fits without a choice the sources do not make. The owner may want «terracotta» for Chateau.",
+    "Facts: 5 colours, the names the record shows (the page's «7 COLOURS» counts White and Graphite twice: unknown); the two decors' pattern counts as the catalogue prints them (PDF pages 3, 11, 18; collected among the features); the uses per body, as the two uses tables mark them; the porcelain floors' caveat's first two sentences (GLOSSARY.md), the third to unknown, as Bejmat's.",
+    "Material key fact: the page's PRODUCT line «PORCELAIN BODY», «WHITE BODY», both values joined by « / » in the page's order (GLOSSARY.md).",
+    "Withheld: 120455, printed on Chateau White (GLOSS, 111379.jpg) and Chateau Graphite (MATT, 111381.jpg), seen 2026-12-06 (the two photographs show a white and a dark grey tile): the code goes to withheld, so the Chateau gloss row (White only) is dropped and Chateau Graphite shows no code; Chateau Antique and Chateau Crayon keep their White and Graphite codes (reported).",
+    "Media seen 2026-12-06 in a contact sheet of the 27 settings (each 2000×1125 but three) and the head's photograph, then each choice at 900 px: card 25-16.jpg (bathroom; the catalogue's PDF page 6 prints it captioned «Zellige Aqua / Chateau White Gloss»), hero 28-10.jpg (dining room, 2000×1125, landscape: it opens the page; PDF page 16 prints it captioned «Chateau Cotto»), wide MESTIZAJE-2026-scaled.jpg (the head's photograph, 2560×1440). No other settings photograph is shown.",
+    "Downloads: the catalogue and the packing sheet, both behind the page's buttons, on request.",
+    "Technical table: two columns, the catalogue's two tables headed «CHATEAU» and «ZELLIGE», each row read with its table in «sheet»; ZELLIGE's absent abrasion, frost and non-slip rows are blanks; the chemical and non-slip cells take Greek written here (glossary-c.md); CHATEAU's modulus cell is GLOSSARY.md's string.",
+    "Cross-check (per/MESTIZAJE/crosscheck.json): 18 of 18 card codes' colour, size and series printed together on the catalogue's PDF page 3 (17 codes: 120455 twice); the catalogue prints no code.",
+    "Option images: each colour's picture is its own card's photograph (the skeleton's choice: Zellige for White, Graphite, Aqua and Turques, Chateau for Cotto), seen 2026-12-06: each shows its colour.",
+    "The piece «Rounded Edge» (the group «SPECIAL PIECES», White Body): type «Rounded Edge», batch b's Greek; its FINISHES «GLOSS, MATT» take batch b's «Γυαλιστερό, ματ»; its photograph images/page/RoundedEdge_15.jpg shows a pale rounded strip; its size 1,1x12,5cm agrees with the catalogue (PDF page 3) and its drawing (PDF page 25, 125,7 mm)."
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Υλικό",
+        "en": "Material"
+      },
+      "value": {
+        "el": "Πορσελανάτο / Λευκή μάζα",
+        "en": "Porcelain body / White body"
+      }
+    }
+  ],
+  "technical": {
+    "source": {
+      "el": "WOW, κατάλογος MESTIZAJE, σελίδα PDF 24 (σελίδες 46 και 47 του καταλόγου)",
+      "en": "WOW, catalogue MESTIZAJE, PDF page 24 (catalogue pages 46 and 47)"
+    },
+    "columns": [
+      {
+        "heading": "CHATEAU",
+        "value": "value",
+        "rows": {
+          "sheet": [
+            "CHATEAU"
+          ]
+        }
+      },
+      {
+        "heading": "ZELLIGE",
+        "value": "value",
+        "rows": {
+          "sheet": [
+            "ZELLIGE"
+          ]
+        }
+      }
+    ],
+    "leaveOut": [
+      {
+        "label": "Porcelain body",
+        "note": "The row prints «-» in both its cells beside the body's icon; the record's material line states the body."
+      },
+      {
+        "label": "White body",
+        "note": "The row prints «-» in both its cells beside the body's icon; the record's material line states the body."
+      }
+    ],
+    "blanks": [
+      {
+        "label": "Abrasive resistance",
+        "column": "ZELLIGE",
+        "note": "The ZELLIGE table (PDF page 24) prints no abrasion row."
+      },
+      {
+        "label": "Frost resistance",
+        "column": "ZELLIGE",
+        "note": "The ZELLIGE table (PDF page 24) prints no frost row."
+      },
+      {
+        "label": "Non-slip value",
+        "column": "ZELLIGE",
+        "note": "The ZELLIGE table (PDF page 24) prints no non-slip row."
+      }
+    ]
+  },
+  "products": {
+    "imageMode": "isolated",
+    "specs": {
+      "COLOURS": {
+        "leaveOut": "The card prints «All colours» where a tile's colour stands, and the catalogue «(available in all colours / disponible en todos los colores)» (PDF page 3), its Zellige colours (PDF page 10): the piece is made in the collection's colours, which the record lists."
+      },
+      "FINISHES": {
+        "key": "surface",
+        "label": {
+          "el": "Φινίρισμα",
+          "en": "Finish"
+        }
+      },
+      "SIZES": {
+        "key": "nominalSize",
+        "label": {
+          "el": "Μέγεθος",
+          "en": "Size"
+        }
+      }
+    },
+    "items": {
+      "Rounded Edge": {
+        "alts": {
+          "images/page/RoundedEdge_15.jpg": {
+            "el": "Στρογγυλεμένο τελείωμα Zellige: μια λεπτή στρογγυλεμένη λωρίδα, σε λευκό φόντο",
+            "en": "A Zellige Rounded Edge trim: a slim rounded strip, on a white ground"
+          }
+        },
+        "unknown": [
+          "The catalogue names it «Rounded Edge Zellige» (PDF page 3) and prints its available colours as Zellige's, White Matt, White, Graphite, Aqua and Turques (PDF page 10)."
+        ]
+      }
+    }
+  }
+}

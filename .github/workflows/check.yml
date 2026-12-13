@@ -1,0 +1,41 @@
+name: check
+
+# What a pull request must pass: the records and the pipeline's tests, and every PHP file parsing.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  records:
+    name: Records and pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: schema/ is what the code exports
+        run: node scripts/export-schemas.ts --check
+      - name: Records, then the pipeline's tests
+        run: npm run check
+
+  plugin:
+    name: Plugin and theme
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Every PHP file parses
+        run: |
+          php -v
+          find web/wp-content -name '*.php' -print0 | xargs -0 -n1 php -l

@@ -1,0 +1,112 @@
+{
+  "id": "treemme-aurelia-it-2c68-cc-au-zz",
+  "slug": "treemme-aurelia-it-2c68-cc-au-zz",
+  "status": "review",
+  "sources": [
+    {
+      "label": "Rubinetterie Treemme, website",
+      "file": null,
+      "url": "https://www.rubinetterie3m.it/en/design/aurelia/it-2c68-cc-au-zz-p4-hole-deck-mounted-bathtubp",
+      "retrieved": "2026-11-14"
+    }
+  ],
+  "unknown": [
+    "The maker prints no description of this product, so it has no summary line (S-03).",
+    "7 printed values have no label and are not shown: ITRTVT167ZZ, ITRTAE123ZZ, ITRTAT114ZZ, 1,5 M PVC, METAL, 26 l/min, 8 l/min",
+    "The source prints no Greek: the Greek of this record's type, description, labels and values translates the printed English (data/site.json) and awaits the owner's review."
+  ],
+  "name": "4 hole deck-mounted bathtub",
+  "brand": "treemme",
+  "collection": "treemme-aurelia",
+  "category": "taps",
+  "type": {
+    "el": "Μπανιέρα",
+    "en": "Bathtub"
+  },
+  "summary": null,
+  "use": [
+    "bath"
+  ],
+  "formats": [],
+  "formatLegend": [],
+  "finishes": [],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Κωδικός",
+        "en": "Code"
+      },
+      "value": "IT 2C68 CC AU ZZ"
+    }
+  ],
+  "downloads": [
+    {
+      "label": {
+        "el": "Φωτογραφικός κατάλογος",
+        "en": "Photographic catalog"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Rubinetterie 3M S.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Οδηγίες",
+        "en": "Instructions"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Rubinetterie 3M S.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φύλλο",
+        "en": "Data sheet"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Rubinetterie 3M S.r.l.",
+      "status": "request",
+      "file": null
+    }
+  ],
+  "enquiry": {
+    "types": [
+      "info"
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/media/treemme/treemme-aurelia-it-2c68-cc-au-zz/drawing-it-2c68-cc-au-zz.webp",
+      "width": 1600,
+      "height": 1046,
+      "alt": {
+        "el": "4 hole deck-mounted bathtub, μπανιέρα: διαστασιολογημένο σχέδιο",
+        "en": "4 hole deck-mounted bathtub, bathtub: dimensioned drawing"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01), as he extended it on 2026-11-22 (round 17, wave 6; asked whether it covers the drawings cut from the makers' data sheets, he answered that they are covered by it): every maker has given permission to publish its photographs and logos, and the drawings cut from the makers' data sheets."
+    }
+  ],
+  "media": {
+    "card": {
+      "src": "/media/treemme/treemme-aurelia-it-2c68-cc-au-zz/drawing-it-2c68-cc-au-zz.webp",
+      "width": 1600,
+      "height": 1046,
+      "alt": {
+        "el": "4 hole deck-mounted bathtub, μπανιέρα: διαστασιολογημένο σχέδιο",
+        "en": "4 hole deck-mounted bathtub, bathtub: dimensioned drawing"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01), as he extended it on 2026-11-22 (round 17, wave 6; asked whether it covers the drawings cut from the makers' data sheets, he answered that they are covered by it): every maker has given permission to publish its photographs and logos, and the drawings cut from the makers' data sheets."
+    }
+  },
+  "imageMode": "isolated"
+}

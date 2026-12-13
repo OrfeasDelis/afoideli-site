@@ -1,0 +1,87 @@
+{
+  "id": "tubes-terre-wi-fi-thermostat-matt-black",
+  "slug": "tubes-terre-wi-fi-thermostat-matt-black",
+  "status": "review",
+  "sources": [
+    {
+      "label": "Tubes Radiatori, website",
+      "file": null,
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE_EN_.pdf",
+      "retrieved": "2026-11-14"
+    }
+  ],
+  "unknown": [
+    "The source prints no Greek: the Greek of this record's type, description, labels and values translates the printed English (data/site.json) and awaits the owner's review."
+  ],
+  "name": "WI-FI Thermostat Matt BLACK",
+  "brand": "tubes",
+  "collection": "tubes-terre",
+  "category": "radiators",
+  "type": {
+    "el": "Θερμοστάτης",
+    "en": "Thermostat"
+  },
+  "summary": {
+    "el": "Οι θερμοστάτες επιτρέπουν τον έλεγχο της θερμοκρασίας του χώρου και διαχειρίζονται έως 5 θερμαντικά σώματα.",
+    "en": "The use of Thermostats allows room temperature control, managing up to 5 radiators."
+  },
+  "formats": [],
+  "formatLegend": [],
+  "finishes": [],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Κωδικός",
+        "en": "Code"
+      },
+      "value": "ZRF082"
+    }
+  ],
+  "downloads": [],
+  "enquiry": {
+    "types": [
+      "info"
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/media/tubes/tubes-terre-wi-fi-thermostat-matt-black/termostato-wi-fi-nero.webp",
+      "width": 1600,
+      "height": 985,
+      "alt": {
+        "el": "Ο μαύρος θερμοστάτης Wi-Fi της Tubes με την οθόνη αναμμένη, σε λευκό φόντο",
+        "en": "The black Tubes Wi-Fi thermostat with its display lit, on a white ground"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  ],
+  "media": {
+    "card": {
+      "src": "/media/tubes/tubes-terre-wi-fi-thermostat-matt-black/termostato-wi-fi-nero.webp",
+      "width": 1600,
+      "height": 985,
+      "alt": {
+        "el": "Ο μαύρος θερμοστάτης Wi-Fi της Tubes με την οθόνη αναμμένη, σε λευκό φόντο",
+        "en": "The black Tubes Wi-Fi thermostat with its display lit, on a white ground"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  },
+  "imageMode": "isolated",
+  "related": [
+    {
+      "type": "product",
+      "id": "tubes-terre-electric-h140"
+    },
+    {
+      "type": "product",
+      "id": "tubes-terre-bathroom-electric-h140-coloured-towel-rail"
+    },
+    {
+      "type": "product",
+      "id": "tubes-terre-bathroom-electric-h140-galvanic-towel-rail"
+    }
+  ]
+}

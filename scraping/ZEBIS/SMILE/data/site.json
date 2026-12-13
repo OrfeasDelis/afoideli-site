@@ -1,0 +1,675 @@
+{
+  "slug": "zebis-smile",
+  "category": "furniture",
+  "sub": null,
+  "options": "finishes",
+  "copy": {
+    "summary": {
+      "el": "Ολοκληρωμένες συνθέσεις μπάνιου Zebis, μία ανά μοντέλο: βάση, νιπτήρας και καθρέπτης, σε κόντρα πλακέ, λάκα ή μελαμίνη.",
+      "en": "Complete Zebis bathroom compositions, one per model: a base, a washbasin and a mirror, in plywood, lacquer or melamine."
+    },
+    "intro": {
+      "el": "Η σειρά Smile της Zebis αποτελείται από είκοσι μοντέλα επίπλων μπάνιου, το καθένα μια σύνθεση από βάση, νιπτήρα και καθρέπτη, όπως την περιγράφει η σελίδα του. Τα χρωματολόγια κάθε μοντέλου είναι κόντρα πλακέ, λάκα και μελαμίνη, και δεκαπέντε μοντέλων επιπλέον κεραμικές και λευκές επιφάνειες.",
+      "en": "Zebis's Smile range is twenty bathroom furniture models, each a composition of a base, a washbasin and a mirror, as its page describes it. Every model's colour charts are plywood, lacquer and melamine, and fifteen models add ceramic and white surfaces."
+    },
+    "source": "Zebis, the Smile pages (Greek), their four colour charts (pictures, read on 2026-11-21) and the English catalogue's «BATHROOM FURNITURE»: the record's own words, since the range prints no introduction",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "Χρωματολόγια: κόντρα πλακέ με επένδυση δρυός (14 κωδικοί), λάκα σε γυαλιστερό ή ματ (15), μελαμίνες (11), κεραμικές επιφάνειες (10), λευκές επιφάνειες (3)",
+      "en": "Colour charts: oak-veneered plywood (14 codes), lacquer in glossy or matt (15), melamines (11), ceramic surfaces (10), white surfaces (3)"
+    }
+  ],
+  "glossary": {
+    "BATHROOM FURNITURE": "ΕΠΙΠΛΑ ΜΠΑΝΙΟΥ"
+  },
+  "applications": [],
+  "formatGroups": [],
+  "media": {
+    "card": {
+      "file": "images/smile-100__SMILE-100.jpg",
+      "alt": {
+        "el": "Το SMILE 100 σε μπάνιο: κρεμαστή βάση σε όψη ξύλου με δύο μέτωπα, πλαϊνό ντουλάπι και ενσωματωμένο νιπτήρα, κάτω από καθρέπτη-ερμάριο",
+        "en": "SMILE 100 in a bathroom: a wall-hung wood-look base with two fronts, a side unit and an integrated basin, below a mirror cabinet"
+      },
+      "caption": "none"
+    },
+    "hero": {
+      "file": "images/matrix-070__MATRIX-070.jpg",
+      "alt": {
+        "el": "Το MATRIX 070 σε μπάνιο: κρεμαστή γκρι βάση με ένα συρτάρι, λευκή επιφάνεια με οβάλ επικαθήμενο νιπτήρα και στρογγυλός καθρέπτης με φωτισμό",
+        "en": "MATRIX 070 in a bathroom: a wall-hung grey base with one drawer, a white top with an oval vessel basin and a round backlit mirror"
+      },
+      "caption": "none"
+    }
+  },
+  "charts": [
+    {
+      "file": "images/chart__kontra.jpg",
+      "id": "kontra-plake",
+      "alt": {
+        "el": "Χρωματολόγιο κόντρα πλακέ: 14 δείγματα ξύλου δρυός, από σκούρο καφέ έως λευκό και γκρι, το καθένα με τον κωδικό του, D1001 έως D1014",
+        "en": "Plywood colour chart: 14 oak wood samples, from dark brown to white and grey, each with its code, D1001 to D1014"
+      },
+      "caption": {
+        "el": "Χρώματα από κον/κε με επένδυση δρυς ισόβενο επίπλων, επιφανειών και επενδύσεων LINEA/WAVE/STRIPES (δυνατότητα επιλογής και από κον/κε με επένδυση δρυς ρουστίκ)",
+        "en": "Colours of plywood in oak wood grain of furniture, countertops and LINEA/WAVE/STRIPES veneer (possibility for selection from oak plywood with oak rustic veneer)"
+      }
+    },
+    {
+      "file": "images/chart__laka.jpg",
+      "id": "laka",
+      "alt": {
+        "el": "Χρωματολόγιο λάκας: 15 λωρίδες χρώματος, από λευκό και μπεζ έως ροζ, μπλε, πράσινο, γκρι και μαύρο, η καθεμιά με τον κωδικό της, L1013 έως L9005",
+        "en": "Lacquer colour chart: 15 colour bands, from white and beige to pink, blue, green, grey and black, each with its code, L1013 to L9005"
+      },
+      "caption": {
+        "el": "Χρώματα λάκας επίπλων και επιφανειών σε γυαλιστερό ή ματ",
+        "en": "Lacquer colours of furniture or countertops in shiny or matt colours"
+      }
+    },
+    {
+      "file": "images/chart__melamini.jpg",
+      "id": "melamini",
+      "alt": {
+        "el": "Χρωματολόγιο μελαμινών: 11 λωρίδες, μία λευκή, οκτώ με όψη ξύλου και δύο γκρι, η καθεμιά με τον κωδικό της, M1010 έως M7180",
+        "en": "Melamine colour chart: 11 bands, one white, eight wood-look and two grey, each with its code, M1010 to M7180"
+      },
+      "caption": {
+        "el": "Μελαμίνες επίπλων και επιφανειών",
+        "en": "Melamines of furniture and countertops"
+      }
+    },
+    {
+      "file": "images/chart__epifaneies.jpg",
+      "id": "epifaneies",
+      "alt": {
+        "el": "Χρωματολόγιο επιφανειών: 10 κεραμικά δείγματα με όψη πέτρας και μαρμάρου, E2000 έως E2900, και φωτογραφία λευκής επιφάνειας με επικαθήμενο νιπτήρα πάνω από τους κωδικούς S1000, Y1000 και T1100",
+        "en": "Surfaces colour chart: 10 stone- and marble-look ceramic samples, E2000 to E2900, and a photograph of a white top with a vessel basin above the codes S1000, Y1000 and T1100"
+      },
+      "caption": {
+        "el": "Κεραμικά χρώματα επιφανειών και νιπτήρων · Λευκές επιφάνειες επίπλων",
+        "en": "Ceramic colours of furniture and countertops · White surfaces of countertops"
+      }
+    }
+  ],
+  "downloads": [],
+  "products": {
+    "imageMode": "context",
+    "slugPrefix": "zebis",
+    "englishDescription": "catalogueEn.description",
+    "typeLines": {
+      "BATHROOM FURNITURE": {
+        "el": "Έπιπλα μπάνιου",
+        "en": "Bathroom furniture"
+      }
+    },
+    "items": {
+      "MATRIX 070": {
+        "slug": "matrix-070",
+        "sentenceCase": {
+          "el": "Βάση με συρτάρι push open σε χρώμα λάκας 7036 ματ από MDF και επιφάνεια solid 12mm · Νιπτήρας πορσελάνης TOP 046 · Καθρέπτης φωτιζόμενος με ρυθμίσεις",
+          "en": "Matte lacquer base in color 7036 with push-to-open drawer in MDF with solid surface 12mm · TOP 046 porcelain washbasin · Illuminated mirror with adjustable settings"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/matrix-070__MATRIX-070.jpg": {
+            "el": "Το MATRIX 070 σε μπάνιο: κρεμαστή γκρι βάση με ένα συρτάρι, λευκή επιφάνεια με οβάλ επικαθήμενο νιπτήρα και στρογγυλός καθρέπτης με φωτισμό",
+            "en": "MATRIX 070 in a bathroom: a wall-hung grey base with one drawer, a white top with an oval vessel basin and a round backlit mirror"
+          },
+          "images/matrix-070__MATRIX-070-Detail.jpg": {
+            "el": "MATRIX 070: το συρτάρι ανοιχτό κάτω από τη λευκή επιφάνεια και τον επικαθήμενο νιπτήρα",
+            "en": "MATRIX 070: the drawer open under the white top and the vessel basin"
+          },
+          "images/matrix-070__sxedio_matrix070.png": {
+            "el": "MATRIX 070: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "MATRIX 070: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "MATRIX 090": {
+        "slug": "matrix-090",
+        "sentenceCase": {
+          "el": "Βάση με συρτάρι push open και καθρέπτης εσωτερικά σε πλαίσιο από χρώμα μελαμίνης Μ5230 · Νιπτήρας πορσελάνης MATRIX 090 με φωτιστικό",
+          "en": "Base with push-to-open drawer and mirror in internal frame in melamine color M5230 · MATRIX 090 porcelain washbasin with light"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/matrix-090__MATRIX-090.jpg": {
+            "el": "Το MATRIX 090 σε μπάνιο: κρεμαστή γκρι βάση με ένα συρτάρι και ενσωματωμένο νιπτήρα, καθρέπτης σε πλαίσιο με φωτιστικό, σε τοίχο με σκούρο μπλε ψηφιδωτό",
+            "en": "MATRIX 090 in a bathroom: a wall-hung grey base with one drawer and an integrated basin, a framed mirror with a light, on a dark blue mosaic wall"
+          },
+          "images/matrix-090__MATRIX-090-Detail.jpg": {
+            "el": "MATRIX 090: ο ενσωματωμένος νιπτήρας πορσελάνης πάνω στη γκρι βάση",
+            "en": "MATRIX 090: the integrated porcelain basin on the grey base"
+          },
+          "images/matrix-090__sxedio_matrix090.png": {
+            "el": "MATRIX 090: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "MATRIX 090: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SENTIMENTI 080": {
+        "slug": "sentimenti-080",
+        "sentenceCase": {
+          "el": "Βάση με 2 συρτάρια και καθρέπτης σε πλαίσιο αλουμινίου μαύρο ματ ανακλινόμενος με ερμάριο σε χρώμα μελαμίνης Μ5230 · Νιπτήρας πορσελάνης ELEGANCE 080 με φωτιστικό",
+          "en": "Base with 2 drawers and mirror in matt black aluminium frame tilting with cabinet in melamine color M5230 · ELEGANCE 080 porcelain washbasin with light"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/sentimenti-080__SENTIMENTI-080.jpg": {
+            "el": "Το SENTIMENTI 080 σε μπάνιο: κρεμαστή γκρι βάση με δύο συρτάρια και ενσωματωμένο νιπτήρα, καθρέπτης-ερμάριο με ανοιχτό ράφι και φωτιστικό",
+            "en": "SENTIMENTI 080 in a bathroom: a wall-hung grey base with two drawers and an integrated basin, a mirror cabinet with an open shelf and a light"
+          },
+          "images/sentimenti-080__SENTIMENTI-080-Detail.jpg": {
+            "el": "SENTIMENTI 080: ο καθρέπτης ανοιγμένος προς τα πάνω, πάνω από τα ράφια του ερμαρίου",
+            "en": "SENTIMENTI 080: the mirror tilted up over the cabinet's shelves"
+          },
+          "images/sentimenti-080__sxedio_sentimenti080.png": {
+            "el": "SENTIMENTI 080: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SENTIMENTI 080: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 050": {
+        "slug": "smile-050",
+        "sentenceCase": {
+          "el": "Βάση με ανάκλιση/συρτάρι και καθρέπτης με ερμάριο από MDF σε χρώμα λάκας RAL 7047 ματ · Νιπτήρας πορσελάνης SMILE 050 με φωτιστικό",
+          "en": "Matte lacquer base in color RAL 7047 with tilt/drawer and mirror cabinet in MDF · SMILE 050 porcelain washbasin with light"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/smile-050__SMILE-050.jpg": {
+            "el": "Το SMILE 050 σε μπάνιο: μικρή κρεμαστή ανοιχτόγκριζη βάση με δύο μέτωπα και ενσωματωμένο νιπτήρα, καθρέπτης-ερμάριο με φωτιστικό",
+            "en": "SMILE 050 in a bathroom: a small wall-hung light grey base with two fronts and an integrated basin, a mirror cabinet with a light"
+          },
+          "images/smile-050__SMILE-050-Detail.jpg": {
+            "el": "SMILE 050: ο ενσωματωμένος νιπτήρας πορσελάνης πάνω στην ανοιχτόγκριζη βάση",
+            "en": "SMILE 050: the integrated porcelain basin on the light grey base"
+          },
+          "images/smile-050__sxedio_smile050.jpg": {
+            "el": "SMILE 050: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 050: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 050ME": {
+        "slug": "smile-050me",
+        "sentenceCase": {
+          "el": "Βάση με 2 συρτάρια και επιφάνεια μελαμίνης Μ3510 · Νιπτήρας πορσελάνης TOP 040 · Καθρέπτης σε πλαίσιο αλουμινίου μαύρο με φωτιστικό",
+          "en": "Base with 2 drawers and melamine surface M3510 – TOP 040 porcelain washbasin · Mirror in black aluminium frame with light"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/smile-050me__SMILE-050ME.jpg": {
+            "el": "Το SMILE 050ME σε μπάνιο: μικρή κρεμαστή βάση σε όψη ξύλου με δύο συρτάρια, στρογγυλός επικαθήμενος νιπτήρας και καθρέπτης με φωτιστικό",
+            "en": "SMILE 050ME in a bathroom: a small wall-hung wood-look base with two drawers, a round vessel basin and a mirror with a light"
+          },
+          "images/smile-050me__SMILE-050ME-Detail.jpg": {
+            "el": "SMILE 050ME: ο στρογγυλός επικαθήμενος νιπτήρας πάνω στη βάση σε όψη ξύλου, με μαύρη μπαταρία",
+            "en": "SMILE 050ME: the round vessel basin on the wood-look base, with a black tap"
+          },
+          "images/smile-050me__sxedio_smile050me.png": {
+            "el": "SMILE 050ME: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 050ME: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 060": {
+        "slug": "smile-060",
+        "sentenceCase": {
+          "el": "Βάση με ανάκλιση/συρτάρι και καθρέπτης με ερμάριο σε χρώμα μελαμίνης Μ5250 · Νιπτήρας πορσελάνης SMILE 060 με φωτιστικό",
+          "en": "Melamine base with tilt/drawer and mirror cabinet in color M5250 · SMILE 060 porcelain washbasin with light"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/smile-060__SMILE-060.jpg": {
+            "el": "Το SMILE 060 σε μπάνιο: κρεμαστή γκρι βάση με δύο μέτωπα και ενσωματωμένο νιπτήρα, καθρέπτης-ερμάριο με φωτιστικό",
+            "en": "SMILE 060 in a bathroom: a wall-hung grey base with two fronts and an integrated basin, a mirror cabinet with a light"
+          },
+          "images/smile-060__SMILE-060-Detail.jpg": {
+            "el": "SMILE 060: το ανακλινόμενο μέτωπο και το συρτάρι ανοιχτά κάτω από τον νιπτήρα",
+            "en": "SMILE 060: the tilting front and the drawer open under the basin"
+          },
+          "images/smile-060__sxedio_smile060.png": {
+            "el": "SMILE 060: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 060: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 061": {
+        "slug": "smile-061",
+        "sentenceCase": {
+          "el": "Βάση με ανάκλιση σε μελαμίνη Μ3230 · Νιπτήρας πορσελάνης SMILE 061 · Καθρέπτης με γυάλινη εταζέρα με φωτιστικό",
+          "en": "Melamine M3230 base with tilt · SMILE 061 porcelain washbasin · Mirror with glass shelf and light"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/smile-061__SMILE-061.jpg": {
+            "el": "Το SMILE 061 σε μπάνιο: κρεμαστή βάση σε όψη ξύλου με ενσωματωμένο νιπτήρα, καθρέπτης με γυάλινη εταζέρα και φωτιστικό",
+            "en": "SMILE 061 in a bathroom: a wall-hung wood-look base with an integrated basin, a mirror with a glass shelf and a light"
+          },
+          "images/smile-061__SMILE-061-Detail.jpg": {
+            "el": "SMILE 061: το ανακλινόμενο μέτωπο ανοιχτό κάτω από τον νιπτήρα",
+            "en": "SMILE 061: the tilting front open under the basin"
+          },
+          "images/smile-061__sxedio_smile061.png": {
+            "el": "SMILE 061: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 061: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 061E": {
+        "slug": "smile-061e",
+        "sentenceCase": {
+          "el": "Βάση με συρτάρι από κον/κε δρυς χρώματος D1013 και επιφάνεια solid 12mm · Νιπτήρας πορσελάνης TOP 040 · Καθρέπτης σε μαύρο πλαίσιο μεταλλικό και φωτιζόμενος με ρυθμίσεις",
+          "en": "Oak plywood base with drawer in color D1013 and solid surface 12mm · TOP 040 porcelain washbasin · Illuminated mirror in black metal frame with adjustable settings"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/smile-061e__SMILE-061E.jpg": {
+            "el": "Το SMILE 061E σε μπάνιο: κρεμαστή ξύλινη βάση με ένα συρτάρι, λευκή επιφάνεια με στρογγυλό επικαθήμενο νιπτήρα και στρογγυλός καθρέπτης με φωτισμό σε μαύρο πλαίσιο",
+            "en": "SMILE 061E in a bathroom: a wall-hung wood base with one drawer, a white top with a round vessel basin and a round backlit mirror in a black frame"
+          },
+          "images/smile-061e__SMILE-061E-Detail.jpg": {
+            "el": "SMILE 061E: το συρτάρι ανοιχτό κάτω από τη λευκή επιφάνεια και τον επικαθήμενο νιπτήρα",
+            "en": "SMILE 061E: the drawer open under the white top and the vessel basin"
+          },
+          "images/smile-061e__sxedio_smile061e.png": {
+            "el": "SMILE 061E: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 061E: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 070": {
+        "slug": "smile-070",
+        "sentenceCase": {
+          "el": "Βάση με ανάκλιση/συρτάρι και καθρέπτης με ερμάριο από MDF σε χρώμα λάκας RAL 7046 ματ · Νιπτήρας πορσελάνης SMILE 070 με φωτιστικό",
+          "en": "Base in matte lacquer color RAL 7046 with tilt/drawer and mirror cabinet in MDF · SMILE 070 porcelain washbasin with light"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/smile-070__SMILE-070.jpg": {
+            "el": "Το SMILE 070 σε μπάνιο: κρεμαστή σκούρα γκρι βάση με δύο μέτωπα και ενσωματωμένο νιπτήρα, καθρέπτης-ερμάριο με φωτιστικό",
+            "en": "SMILE 070 in a bathroom: a wall-hung dark grey base with two fronts and an integrated basin, a mirror cabinet with a light"
+          },
+          "images/smile-070__SMILE-070-Detail.jpg": {
+            "el": "SMILE 070: το ανακλινόμενο μέτωπο και το συρτάρι ανοιχτά κάτω από τον νιπτήρα",
+            "en": "SMILE 070: the tilting front and the drawer open under the basin"
+          },
+          "images/smile-070__sxedio_smile070.png": {
+            "el": "SMILE 070: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 070: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 080E": {
+        "slug": "smile-080e",
+        "sentenceCase": {
+          "el": "Βάση με 2 συρτάρια και καθρέπτης σε πλαίσιο από MDF λάκα ματ λευκή · Επιφάνεια solid 12mm · Νιπτήρας πορσελάνης TOP 046 με φωτιστικό",
+          "en": "Matte white lacquer base with two drawers and mirror in MDF frame · Solid surface 12mm · TOP 046 porcelain washbasin with light"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/smile-080e__SMILE-080E.jpg": {
+            "el": "Το SMILE 080E σε μπάνιο: κρεμαστή λευκή βάση με δύο συρτάρια, λευκή επιφάνεια με επικαθήμενο νιπτήρα και καθρέπτης σε λευκό πλαίσιο με φωτιστικό",
+            "en": "SMILE 080E in a bathroom: a wall-hung white base with two drawers, a white top with a vessel basin and a white-framed mirror with a light"
+          },
+          "images/smile-080e__SMILE-080E-Detail.jpg": {
+            "el": "SMILE 080E: ο επικαθήμενος νιπτήρας πάνω στη λευκή επιφάνεια της βάσης",
+            "en": "SMILE 080E: the vessel basin on the white top of the base"
+          },
+          "images/smile-080e__sxedio_smile080e.png": {
+            "el": "SMILE 080E: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 080E: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 090": {
+        "slug": "smile-090",
+        "sentenceCase": {
+          "el": "Βάση με ανάκλιση/συρτάρι και καθρέπτης με ερμάριο σε χρώμα μελαμίνης Μ4200 · Νιπτήρας πορσελάνης SMILE 090 με φωτιστικό",
+          "en": "Melamine base with tilt/drawer and mirror cabinet in color M4200 · SMILE 090 porcelain washbasin with light"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/smile-090__SMILE-090.jpg": {
+            "el": "Το SMILE 090 σε μπάνιο: κρεμαστή βάση σε όψη ξύλου με δύο μέτωπα και ενσωματωμένο νιπτήρα, καθρέπτης-ερμάριο σε όψη ξύλου με φωτιστικό",
+            "en": "SMILE 090 in a bathroom: a wall-hung wood-look base with two fronts and an integrated basin, a wood-look mirror cabinet with a light"
+          },
+          "images/smile-090__SMILE-090-Detail.jpg": {
+            "el": "SMILE 090: ο καθρέπτης-ερμάριο ανοιχτός, με γεμάτα ράφια",
+            "en": "SMILE 090: the mirror cabinet open, its shelves filled"
+          },
+          "images/smile-090__sxedio_smile090.png": {
+            "el": "SMILE 090: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 090: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 100": {
+        "slug": "smile-100",
+        "sentenceCase": {
+          "el": "Βάση με ανάκλιση/συρτάρι και καθρέπτης με ερμάριο σε χρώμα μελαμίνης Μ3800 · Νιπτήρας πορσελάνης SMILE 100",
+          "en": "Melamine base with tilt/drawer and melamine mirror cabinet in color M3800 · SMILE 100 porcelain washbasin"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/smile-100__SMILE-100.jpg": {
+            "el": "Το SMILE 100 σε μπάνιο: κρεμαστή βάση σε όψη ξύλου με δύο μέτωπα, πλαϊνό ντουλάπι και ενσωματωμένο νιπτήρα, κάτω από καθρέπτη-ερμάριο",
+            "en": "SMILE 100 in a bathroom: a wall-hung wood-look base with two fronts, a side unit and an integrated basin, below a mirror cabinet"
+          },
+          "images/smile-100__SMILE-100-Detail.jpg": {
+            "el": "SMILE 100: το ανακλινόμενο μέτωπο και το συρτάρι ανοιχτά κάτω από τον ενσωματωμένο νιπτήρα",
+            "en": "SMILE 100: the tilting front and the drawer open under the integrated basin"
+          },
+          "images/smile-100__sxedio_smile100.png": {
+            "el": "SMILE 100: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 100: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 100Ε": {
+        "slug": "smile-100e",
+        "sentenceCase": {
+          "el": "Βάση με 2 συρτάρια από κον/κε δρυς χρώματος D1009 · Επιφάνεια κεραμική SLATE GREY 12mm · Νιπτήρας πορσελάνης TOP 062 · Καθρέπτης φωτιζόμενος με ρυθμίσεις και μεγεθυντικό καθρέπτη φωτιζόμενο",
+          "en": "Oak plywood base in color D1009 with two drawers · SLATE GREY ceramic surface 12mm · TOP 062 porcelain washbasin · Illuminated mirror with adjustable settings and illuminated magnifying mirror"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact.",
+          "Its name ends in a Greek capital Epsilon (Ε) as the page prints it; its picture's alt and file name write a Latin E."
+        ],
+        "alts": {
+          "images/smile-100e__SMILE-100E.jpg": {
+            "el": "Το SMILE 100Ε σε μπάνιο: κρεμαστή ξύλινη βάση με δύο συρτάρια και πλαϊνή πόρτα, γκρι επιφάνεια με επικαθήμενο νιπτήρα, καθρέπτης με φωτισμό και μεγεθυντικό καθρέπτη",
+            "en": "SMILE 100Ε in a bathroom: a wall-hung wood base with two drawers and a side door, a grey top with a vessel basin, a backlit mirror with a magnifying mirror"
+          },
+          "images/smile-100e__SMILE-100E-Detail-1.jpg": {
+            "el": "SMILE 100Ε: η πλαϊνή πόρτα ανοιχτή δίπλα στα συρτάρια, κάτω από τη γκρι επιφάνεια και τον επικαθήμενο νιπτήρα",
+            "en": "SMILE 100Ε: the side door open beside the drawers, under the grey top and the vessel basin"
+          },
+          "images/smile-100e__sxedio_smile100e-1.png": {
+            "el": "SMILE 100Ε: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 100Ε: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 120": {
+        "slug": "smile-120",
+        "sentenceCase": {
+          "el": "Βάση με ανάκλιση/συρτάρι και πλαϊνή πόρτα με ράφι και καθρέπτης με ερμάριο από MDF σε χρώμα λάκας · Νιπτήρας πορσελάνης SMILE 120",
+          "en": "MDF base with tilt/drawer and side door with shelf and MDF mirror cabinet in lacquer color · SMILE 120 porcelain washbasin"
+        },
+        "withheldCodes": [
+          {
+            "code": "9003",
+            "note": "SMILE 120's lacquer code is left out, in both languages, because Zebis's sources print two: «ΛΑΚΑΣ 9003» on its page and in the Greek catalogue, «LACQUER COLOR 9005» in the English catalogue. The product stays on the site without the code, by the owner's word of 2026-11-23."
+          },
+          {
+            "code": "9005",
+            "note": "SMILE 120's lacquer code is left out, in both languages, because Zebis's sources print two: «ΛΑΚΑΣ 9003» on its page and in the Greek catalogue, «LACQUER COLOR 9005» in the English catalogue. The product stays on the site without the code, by the owner's word of 2026-11-23."
+          }
+        ],
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact.",
+          "Its photograph shows a black base and black cabinet interiors; Zebis's lacquer chart (a picture) shows L9003 as white and L9005 as black. A photograph is not a proof of the code: it stays off the page until Zebis confirms."
+        ],
+        "alts": {
+          "images/smile-120__SMILE-120.jpg": {
+            "el": "Το SMILE 120 σε μπάνιο: κρεμαστή μαύρη βάση με δύο μέτωπα και πλαϊνή πόρτα, ενσωματωμένος νιπτήρας και καθρέπτης-ερμάριο, σε πέτρινο τοίχο",
+            "en": "SMILE 120 in a bathroom: a wall-hung black base with two fronts and a side door, an integrated basin and a mirror cabinet, on a stone wall"
+          },
+          "images/smile-120__SMILE-120-Detail.jpg": {
+            "el": "SMILE 120: οι πόρτες του καθρέπτη-ερμαρίου ανοιχτές πάνω από τον νιπτήρα",
+            "en": "SMILE 120: the mirror cabinet's doors open over the basin"
+          },
+          "images/smile-120__sxedio_smile120.jpg": {
+            "el": "SMILE 120: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 120: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 120Ε": {
+        "slug": "smile-120e",
+        "sentenceCase": {
+          "el": "Βάση με 2 συρτάρια και επιφάνεια από μελαμίνη σε χρώμα Μ5250 · Νιπτήρας πορσελάνης TOP 060 · Καθρέπτης φωτιζόμενος με ρυθμίσεις",
+          "en": "Base with 2 drawers and melamine surface in color M5250 · Porcelain washbasin TOP 060 · Illuminated mirror with adjustable settings"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact.",
+          "Its name ends in a Greek capital Epsilon (Ε) as the page prints it; its picture's alt and file name write a Latin E."
+        ],
+        "alts": {
+          "images/smile-120e__SMILE-120E.jpg": {
+            "el": "Το SMILE 120Ε σε μπάνιο: κρεμαστή γκρι βάση με δύο συρτάρια και πλαϊνό ντουλάπι, γκρι επιφάνεια με οβάλ επικαθήμενο νιπτήρα και δύο επικαλυπτόμενοι στρογγυλοί καθρέπτες με φωτισμό",
+            "en": "SMILE 120Ε in a bathroom: a wall-hung grey base with two drawers and a side unit, a grey top with an oval vessel basin and two overlapping round backlit mirrors"
+          },
+          "images/smile-120e__SMILE-120E-Detail-1.jpg": {
+            "el": "SMILE 120Ε: τα δύο συρτάρια ανοιχτά κάτω από τη γκρι επιφάνεια και τον επικαθήμενο νιπτήρα",
+            "en": "SMILE 120Ε: the two drawers open under the grey top and the vessel basin"
+          },
+          "images/smile-120e__sxedio_smile120e-1.png": {
+            "el": "SMILE 120Ε: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 120Ε: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 140Ε": {
+        "slug": "smile-140e",
+        "sentenceCase": {
+          "el": "Βάση με 4 συρτάρια από MDF σε χρώμα λάκας RAL 7047 ματ · Επιφάνεια και εταζέρες από κον/κε δρυς · Νιπτήρας πορσελάνης TOP 062 · Καθρέπτης φωτιζόμενος σε μαύρο πλαίσιο με ρυθμίσεις",
+          "en": "Base on MDF with 4 drawers in matte lacquer color RAL 7047 · Oak plywood surface and shelves · TOP 062 porcelain washbasin · Illuminated mirror in black frame with adjustable settings"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact.",
+          "Its name ends in a Greek capital Epsilon (Ε) as the page prints it; its picture's alt and file name write a Latin E."
+        ],
+        "alts": {
+          "images/smile-140e__SMILE-140E.jpg": {
+            "el": "Το SMILE 140Ε σε μπάνιο: κρεμαστή ανοιχτόγκριζη βάση με τέσσερα συρτάρια, δρύινη επιφάνεια με επικαθήμενο νιπτήρα, οβάλ καθρέπτης με φωτισμό σε μαύρο πλαίσιο και δύο ξύλινες εταζέρες",
+            "en": "SMILE 140Ε in a bathroom: a wall-hung light grey base with four drawers, an oak top with a vessel basin, an oval backlit mirror in a black frame and two wooden shelves"
+          },
+          "images/smile-140e__SMILE-140E-Detail.jpg": {
+            "el": "SMILE 140Ε: δύο συρτάρια ανοιχτά κάτω από τη δρύινη επιφάνεια και τον επικαθήμενο νιπτήρα",
+            "en": "SMILE 140Ε: two drawers open under the oak top and the vessel basin"
+          },
+          "images/smile-140e__sxedio_smile140e-1.png": {
+            "el": "SMILE 140Ε: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 140Ε: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SMILE 170Ε": {
+        "slug": "smile-170e",
+        "sentenceCase": {
+          "el": "Βάση με 4 συρτάρια και ερμάριο από μελαμίνη σε χρώμα Μ3980 · Καλάθι απλύτων συρόμενο · Επιφάνεια κεραμική SLATE BLACK 12mm · Νιπτήρες πορσελάνης ISVEA 050 · Καθρέπτες σε πλαίσιο αλουμινίου μαύρο με φωτιστικά",
+          "en": "Melamine base with 4 drawers and cabinet in color M3980 · Sliding laundry basket · SLATE BLACK ceramic surface 12mm · ISVEA 050 porcelain washbasins · Mirrors in black aluminium frame with adjustable settings"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact.",
+          "Its name ends in a Greek capital Epsilon (Ε) as the page prints it; its picture's alt and file name write a Latin E."
+        ],
+        "alts": {
+          "images/smile-170e__SMILE-170E.jpg": {
+            "el": "Το SMILE 170Ε σε μπάνιο: μακριά κρεμαστή βάση σε ανοιχτή όψη ξύλου με τέσσερα συρτάρια και κεντρικό ντουλάπι, σκούρα επιφάνεια με δύο τετράγωνους επικαθήμενους νιπτήρες, δύο καθρέπτες σε μαύρο πλαίσιο με φωτιστικά και ψηλό ντουλάπι ανάμεσά τους",
+            "en": "SMILE 170Ε in a bathroom: a long wall-hung light wood-look base with four drawers and a central cabinet, a dark top with two square vessel basins, two black-framed mirrors with lights and a tall cabinet between them"
+          },
+          "images/smile-170e__SMILE-170E-Detail.jpg": {
+            "el": "SMILE 170Ε: η κεντρική πόρτα ανοιχτή στο συρόμενο καλάθι απλύτων",
+            "en": "SMILE 170Ε: the central door open on the sliding laundry basket"
+          },
+          "images/smile-170e__sxedio_smile170e-1.png": {
+            "el": "SMILE 170Ε: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SMILE 170Ε: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SYSTEMA 043": {
+        "slug": "systema-043",
+        "sentenceCase": {
+          "el": "Βάση με ανοιγόμενη πόρτα και ραφιέρα · Νιπτήρας πορσελάνης SYSTEMA 043 · Καθρέπτης με ερμάριο · Χρώμα λάκας λευκή ματ από MDF με φωτιστικό",
+          "en": "Base with hinged door and shelving unit · SYSTEMA 043 porcelain washbasin · Mirror with cabinet · MDF in matt white lacquer with light"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/systema-043__SYSTEMA-043.jpg": {
+            "el": "Το SYSTEMA 043 σε μπάνιο: μικρή κρεμαστή λευκή βάση με πόρτα και ανοιχτά ράφια, ενσωματωμένος νιπτήρας, καθρέπτης-ερμάριο με ανοιχτό ράφι και φωτιστικό",
+            "en": "SYSTEMA 043 in a bathroom: a small wall-hung white base with a door and open shelves, an integrated basin, a mirror cabinet with an open shelf and a light"
+          },
+          "images/systema-043__SYSTEMA-043-Detail.jpg": {
+            "el": "SYSTEMA 043: τα ανοιχτά ράφια δίπλα στη βάση, κάτω από τον νιπτήρα",
+            "en": "SYSTEMA 043: the open shelves beside the base, under the basin"
+          },
+          "images/systema-043__sxedio_systema043.png": {
+            "el": "SYSTEMA 043: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SYSTEMA 043: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SYSTEMA 060": {
+        "slug": "systema-060",
+        "sentenceCase": {
+          "el": "Βάση με συρτάρι και ραφιέρα · Νιπτήρας πορσελάνης ISVEA 060 · Καθρέπτης με ερμάριο · Χρώμα σε μελαμίνη Μ3800 με φωτιστικό",
+          "en": "Base with drawer and shelving unit · ISVEA 060 porcelain washbasin · Mirror with cabinet · Melamine color M3800 with light"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/systema-060__SYSTEMA-060.jpg": {
+            "el": "Το SYSTEMA 060 σε μπάνιο: κρεμαστή βάση σε όψη ξύλου με συρτάρι και ανοιχτά ράφια, λευκός νιπτήρας και καθρέπτης-ερμάριο με ανοιχτό ράφι και φωτιστικό, σε τοίχο χρώματος τερακότας",
+            "en": "SYSTEMA 060 in a bathroom: a wall-hung wood-look base with a drawer and open shelves, a white basin and a mirror cabinet with an open shelf and a light, on a terracotta wall"
+          },
+          "images/systema-060__SYSTEMA-060-Detail.jpg": {
+            "el": "SYSTEMA 060: το συρτάρι ανοιχτό κάτω από τον λευκό νιπτήρα, δίπλα στα ανοιχτά ράφια",
+            "en": "SYSTEMA 060: the drawer open under the white basin, beside the open shelves"
+          },
+          "images/systema-060__sxedio_systema060.png": {
+            "el": "SYSTEMA 060: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SYSTEMA 060: dimensioned drawing of the composition"
+          }
+        }
+      },
+      "SYSTEMA 090": {
+        "slug": "systema-090",
+        "sentenceCase": {
+          "el": "Βάση με συρτάρι και ραφιέρα · Νιπτήρας πορσελάνης ISVEA 090 · Καθρέπτης με ερμάριο · Χρώμα σε κον/κε δρυς D1004 με φωτιστικό",
+          "en": "Base with drawer and shelving unit · ISVEA 090 porcelain washbasin · Mirror with cabinet · Color in oak plywood D1004 with light"
+        },
+        "unknown": [
+          "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Επιφάνειες», «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+          "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact."
+        ],
+        "alts": {
+          "images/systema-090__SYSTEMA-090.jpg": {
+            "el": "Το SYSTEMA 090 σε μπάνιο: κρεμαστή ξύλινη βάση με συρτάρι και ανοιχτά ράφια, λευκός νιπτήρας και καθρέπτης-ερμάριο με ανοιχτό ράφι και φωτιστικό, σε πράσινο τοίχο",
+            "en": "SYSTEMA 090 in a bathroom: a wall-hung wood base with a drawer and open shelves, a white basin and a mirror cabinet with an open shelf and a light, on a green wall"
+          },
+          "images/systema-090__SYSTEMA-090-Detail.jpg": {
+            "el": "SYSTEMA 090: το συρτάρι ανοιχτό κάτω από τον λευκό νιπτήρα, από ψηλά",
+            "en": "SYSTEMA 090: the drawer open under the white basin, seen from above"
+          },
+          "images/systema-090__sxedio_systema090.jpg": {
+            "el": "SYSTEMA 090: διαστασιολογημένο σχέδιο της σύνθεσης",
+            "en": "SYSTEMA 090: dimensioned drawing of the composition"
+          }
+        }
+      }
+    }
+  },
+  "enquiry": [
+    "info",
+    "showroom"
+  ],
+  "unknown": [
+    "The palette's 53 codes come from the catalogues' colour page; which codes each model is offered in is not printed.",
+    "The catalogues are price lists: nothing from their price columns is recorded, and neither is offered as a download.",
+    "The Greek catalogue's text layer is garbled; the Greek of the descriptions is the product pages', the English the English catalogue's.",
+    "Five models are printed only in the catalogues (SMILE 080, MATRIX 080, SYSTEMA 050, SYSTEMA 070, SENTIMENTI 100): they have no page and are not products.",
+    "The four colour charts are pictures (480×1045 px). Read from the pictures on 2026-11-21, they print the same 53 codes as the catalogues' palette, under their Greek headings; the record shows them as a captioned row, names each code's chart, and keeps the codes as names in the head.",
+    "The English catalogue heads the ceramic codes «CERAMIC COLOURS OF FURNITURE AND COUNTERTOPS», where the chart prints «ΚΕΡΑΜΙΚΑ ΧΡΩΜΑΤΑ ΕΠΙΦΑΝΕΙΩΝ ΚΑΙ ΝΙΠΤΗΡΩΝ» (of tops and washbasins); each caption gives the heading its own language prints.",
+    "The English catalogue prints the plywood heading's names «LINEA/WAVE/STripes», the chart «LINEA/WAVE/STRIPES»; both captions write them as the chart prints them."
+  ],
+  "leftOut": {
+    "collection.language": "The pages' language, Greek: the English is the catalogue's.",
+    "collection.languageNote": "The collector's note that no English pages exist.",
+    "collection.finishesNote": "The collector's note on the palette (unknown).",
+    "collection.catalogueOnlyModels": "Models printed only in the catalogues (unknown).",
+    "collection.catalogueIndexNote": "The collector's note on the catalogues' indexes.",
+    "collection.variantTerms": "WordPress's terms for the charts, not printed.",
+    "collection.variantTermsSource": "Where the terms were read.",
+    "collection.collectionKind": "The collector's summary of the range.",
+    "collection.finishes[].printedWith": "The palette's note printed with a code.",
+    "collection.images[].alt": "The page's alt text, which names only the collection or its colour; the record writes its own.",
+    "collection.images[].note": "The collector's note on a chart.",
+    "collection.documents[].sizeBytes": "The catalogue's file size.",
+    "collection.documents[].languages": "The languages each document prints.",
+    "collection.documents[].note": "The collector's note on a catalogue.",
+    "products[].descriptionLang": "The description's language, Greek: the summary's Greek as printed.",
+    "products[].descriptionLabel": "The page's label «Περιγραφή επίπλου».",
+    "products[].wpPostId": "WordPress's id of the page.",
+    "products[].wpModified": "WordPress's last-modified date.",
+    "products[].materialCharts": "The model's material charts, pictures not read.",
+    "products[].variantTerms": "WordPress's terms of the model's charts.",
+    "products[].cardThumbnail": "The range page's small card picture; the full photograph is shown.",
+    "products[].catalogueEn": "The English catalogue's page of the model, whose description lines are the summary's English.",
+    "products[].catalogueEl": "The Greek catalogue's page, garbled.",
+    "products[].washbasinInCatalogue": "The washbasin's sizes in the catalogue, printed without a unit (the product's unknown).",
+    "products[].nameCodePoints": "The collector's note on the Greek Epsilon (the product's unknown).",
+    "products[].flags": "SMILE 120's lacquer conflict, a flag of its product.",
+    "products[].images[].alt": "The page's alt text, the model's name."
+  },
+  "notes": [
+    "Built by /tmp/r17/build/w5/smile.py in wave 5, before any picture was on this machine; on 2026-11-21 the Records track viewed all 64 pictures and wrote each model's alt texts from them (/tmp/r17b/scripts/smile.py).",
+    "A light is named in an alt text only where the model's description prints one (SMILE 100 and SMILE 120 print none, though a light shows in their photographs).",
+    "The fact «20 models» is gone: the page's head already counts the 20 products (2026-11-21, from the page as seen).",
+    "Round 17, wave 6 (the owner's answer of 22 November: «Set them in sentence case with accents; codes and model names stay as printed»): each model's description (products.items[].sentenceCase) and the type line (products.typeLines) are set in sentence case; the digest checks each against the printed capitals, which collected.json keeps. Kept as printed: the codes (the melamine codes with the Greek capital Mu the pages print, «Μ3800»; the lacquer codes «7036», «9003», «RAL 7047»; the plywood codes «D1013»), the model and washbasin names (SMILE 100, MATRIX 090, ELEGANCE 080, ISVEA 050, TOP 046), the ceramic colour names SLATE GREY and SLATE BLACK, and MDF. In lower case: every Greek word, «push open» and «solid» (the white surface's material, which the English catalogue calls «SOLID SURFACE»). The Latin capitals the pages type inside Greek words («ME», «ΑΠO», «ΣΥΡΤΑΡΙA», «MAT») are written as the Greek letters they stand for. The parts the Greek separates with hyphens are separated with « · », as the record joins the English catalogue's lines, each part starting with a capital; SMILE 100Ε's mirror, which the English catalogue breaks over two lines, is read as one phrase.",
+    "Round 17, wave 6 (the owner's answer of 22 November: «Show them as a captioned row of pictures»): the four charts are the record's charts, in the order of the codes they print (lacquer, melamine, plywood, surfaces, as the palette lists them). Each caption sets the chart's printed heading in sentence case: the Greek the chart's own (readFromPicture.headings), the English the English catalogue's headings over the same codes (collection.finishes[].group). Alt texts from the pictures as seen on 2026-11-22."
+  ]
+}

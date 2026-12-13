@@ -1,0 +1,443 @@
+{
+  "id": "kronos-prima-materia",
+  "slug": "kronos-prima-materia",
+  "status": "review",
+  "sources": [
+    {
+      "label": "Kronos Ceramiche, PRIMA MATERIA CONCRETE . PATTERN . TEXTURE, catalogue (PDF)",
+      "file": "scraping/KRONOS/PRIMA-MATERIA/documents/catalogue.pdf",
+      "url": "https://kronosceramiche.com/src/uploads/sites/3/2024/04/PRIMA-MATERIA.pdf",
+      "page": "PDF pages 6, 7",
+      "retrieved": "2026-12-05"
+    },
+    {
+      "label": "Kronos Ceramiche, PRIMA MATERIA TECHNICAL CHARACTERISTICS, technical sheet (PDF)",
+      "file": "scraping/KRONOS/PRIMA-MATERIA/documents/technical-features.pdf",
+      "url": "https://kronosceramiche.com/src/uploads/sites/3/2022/09/Prima-Materia.pdf",
+      "page": "PDF page 1",
+      "retrieved": "2026-12-05"
+    },
+    {
+      "label": "Kronos Ceramiche, website",
+      "file": null,
+      "url": "https://kronosceramiche.com/collections/prima-materia/",
+      "retrieved": "2026-12-05"
+    }
+  ],
+  "unknown": [
+    "No designer or year is printed.",
+    "No price, stock or delivery data is shown.",
+    "The codes are printed on the website's colour tables; each was checked against the catalogue's code tables, which print every one of them with the same colour.",
+    "Thickness: the website prints the 9 mm sizes (80x180, 80x80, 40x80, 60x120 and 60x60, natural and grip) and the 3x3 Mix mosaic at 9 mm, the catalogue's code and packaging tables (PDF pages 38 to 40, 42 and 43) and the technical sheet at 10 mm; the catalogue notes that some products are unavailable and that the updated range is on the website. The record shows the website's 9 mm on the owner's word of 2026-12-05 («Trust the website, 9 mm», his answer to whether the records should show the website's 9 mm, show it with a flag, or hide the codes until Kronos answers; the newest catalogues, Nativa's of 2024 and Materia's of 2025, print 9 mm as the website does).",
+    "The catalogue prints no thickness for Esagono, Lisca, Muro 3D, Stick Mix and Sunset 3D; the record shows the website's.",
+    "The collection page's photographs print no captions and name no colour, so no photograph is tied to a colour or a size.",
+    "The shade variation (V2 in the page's article data and on the technical sheet) is not shown.",
+    "The technical table shows the sheet's product column alone (headed by the Kronos mark, here «PRIMA MATERIA»); its middle column, «SECONDO LE NORME / COMPLIANCE WITH STANDARDS / UNI EN 14411 G», is not shown, as in the other Kronos records, but for its two cells that print the product's own figures (water absorption «E < = 0,04 %», deep abrasion «<128 mm³»), which stand as those rows' values.",
+    "Two rows of the technical sheet are not shown: «Thickness» (ISO 10545-2), whose middle column prints 10 mm where the website prints the 9 mm and 20 mm sizes the record shows, and «Length and width» (ISO 10545-2), whose middle column prints +/- 0,5 % where the catalogue's technical table (PDF page 43) prints +/- 0,3 %.",
+    "The source prints no Greek: the Greek copy of this record translates its English text (Kronos Ceramiche, Prima Materia collection page (en): its one-sentence introduction (the summary shortened from it); the material in the summary from the page's title («Floor coverings in porcelain stoneware»)) and awaits the owner's review."
+  ],
+  "name": "Prima Materia",
+  "brand": "kronos",
+  "category": "tiles",
+  "sub": "concrete",
+  "summary": {
+    "el": "Γρες πορσελανάτο όψης τσιμέντου για εσωτερικούς και εξωτερικούς, δημόσιους και οικιακούς χώρους.",
+    "en": "Concrete-look porcelain stoneware for indoor and outdoor, public and residential areas."
+  },
+  "intro": {
+    "el": "Το Prima Materia αναπτύσσει τους υλικούς συνειρμούς των επιφανειών τσιμέντου σε διαφοροποιημένες και δημιουργικές λύσεις για εσωτερικούς και εξωτερικούς, δημόσιους και οικιακούς χώρους.",
+    "en": "Prima Materia develops the material suggestions of the concrete surfaces for differentiated and creative solutions for indoor and outdoor, public and residential areas."
+  },
+  "facts": [
+    {
+      "el": "3 χρώματα",
+      "en": "3 colours"
+    }
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Μεγέθη",
+        "en": "Sizes"
+      },
+      "value": "80x180 - 32\"x72\" · 80x80 - 32\"x32\" · 40x80 - 16\"x32\" · 40x80 - 16\"x32\" Grip · 60x120 - 24\"x48\" · 60x120 - 24\"x48\" Grip · 60x60 - 24\"x24\" · 60x60 - 24\"x24\" Grip · 80x180 - 32\"x72\" Grip · 20x120 - 8\"x48\" Grip · 40x120 - 16\"x48\" Grip"
+    }
+  ],
+  "colours": [
+    {
+      "id": "cemento",
+      "name": "Cemento",
+      "swatch": "/media/kronos/prima-materia/cemento-1.webp",
+      "status": "documented"
+    },
+    {
+      "id": "cenere",
+      "name": "Cenere",
+      "swatch": "/media/kronos/prima-materia/cenere-1.webp",
+      "status": "documented"
+    },
+    {
+      "id": "sandalo",
+      "name": "Sandalo",
+      "swatch": "/media/kronos/prima-materia/sandalo-1.webp",
+      "status": "documented"
+    }
+  ],
+  "surfaces": [],
+  "formats": {
+    "_": [
+      {
+        "format": "80x180 - 32\"x72\"",
+        "thickness": 9,
+        "codes": {
+          "cemento": "8100",
+          "cenere": "8101",
+          "sandalo": "8103"
+        }
+      },
+      {
+        "format": "80x80 - 32\"x32\"",
+        "thickness": 9,
+        "codes": {
+          "cemento": "8110",
+          "cenere": "8111",
+          "sandalo": "8113"
+        }
+      },
+      {
+        "format": "40x80 - 16\"x32\"",
+        "thickness": 9,
+        "codes": {
+          "cemento": "8120",
+          "cenere": "8121",
+          "sandalo": "8123"
+        }
+      },
+      {
+        "format": "40x80 - 16\"x32\" Grip",
+        "thickness": 9,
+        "codes": {
+          "cemento": "8135",
+          "cenere": "8136",
+          "sandalo": "8138"
+        }
+      },
+      {
+        "format": "60x120 - 24\"x48\"",
+        "thickness": 9,
+        "codes": {
+          "cemento": "8140",
+          "cenere": "8141",
+          "sandalo": "8143"
+        }
+      },
+      {
+        "format": "60x120 - 24\"x48\" Grip",
+        "thickness": 9,
+        "codes": {
+          "cemento": "8155",
+          "cenere": "8156",
+          "sandalo": "8158"
+        }
+      },
+      {
+        "format": "60x60 - 24\"x24\"",
+        "thickness": 9,
+        "codes": {
+          "cemento": "8231",
+          "cenere": "8232",
+          "sandalo": "8233"
+        }
+      },
+      {
+        "format": "60x60 - 24\"x24\" Grip",
+        "thickness": 9,
+        "codes": {
+          "cemento": "8241",
+          "cenere": "8242",
+          "sandalo": "8243"
+        }
+      },
+      {
+        "format": "80x180 - 32\"x72\" Grip",
+        "thickness": 20,
+        "codes": {
+          "cemento": "8038"
+        }
+      },
+      {
+        "format": "60x60 - 24\"x24\" Grip",
+        "thickness": 20,
+        "codes": {
+          "cemento": "8062",
+          "cenere": "8063",
+          "sandalo": "8064"
+        }
+      },
+      {
+        "format": "20x120 - 8\"x48\" Grip",
+        "thickness": 20,
+        "codes": {
+          "cemento": "8090",
+          "cenere": "8091",
+          "sandalo": "8093"
+        }
+      },
+      {
+        "format": "40x120 - 16\"x48\" Grip",
+        "thickness": 20,
+        "codes": {
+          "cemento": "8095",
+          "cenere": "8096",
+          "sandalo": "8098"
+        }
+      }
+    ]
+  },
+  "formatLegend": [],
+  "material": {},
+  "applications": [
+    "outdoor",
+    "wall",
+    "floor"
+  ],
+  "thickness": [
+    9,
+    20
+  ],
+  "formatGroups": [
+    "tile"
+  ],
+  "media": {
+    "card": {
+      "src": "/media/kronos/prima-materia/exterior-cement-effect-tiles.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": {
+        "el": "Εξωτερικός χώρος με σκαλοπάτια και ξύλινο παγκάκι, με δάπεδο και τοίχο Prima Materia σε πλακίδια όψης τσιμέντου",
+        "en": "An outdoor space with steps and a wooden bench, its floor and wall in Prima Materia concrete-look tiles"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    },
+    "hero": {
+      "src": "/media/kronos/prima-materia/concrete-look-exterior-floor-tiles.webp",
+      "width": 1200,
+      "height": 729,
+      "alt": {
+        "el": "Βεράντα με καναπέ και πολυθρόνες μπροστά σε κουζίνα με τζαμαρία, με δάπεδο Prima Materia όψης τσιμέντου και θέα στη θάλασσα",
+        "en": "A terrace with a sofa and armchairs beside a glazed kitchen, its floor in Prima Materia concrete-look tiles, with a view of the sea"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  },
+  "technical": {
+    "columns": [
+      "PRIMA MATERIA"
+    ],
+    "source": {
+      "el": "Kronos, PRIMA MATERIA TECHNICAL CHARACTERISTICS, τεχνικό φυλλάδιο (μία σελίδα)",
+      "en": "Kronos, PRIMA MATERIA TECHNICAL CHARACTERISTICS, technical sheet (one page)"
+    },
+    "rows": [
+      {
+        "label": {
+          "el": "Υδαταπορρόφηση",
+          "en": "Water absorption"
+        },
+        "norm": "ISO 10545-3",
+        "values": [
+          "E < = 0,04 %"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντοχή σε κάμψη",
+          "en": "Bending strength"
+        },
+        "norm": "ISO 10545-4",
+        "values": [
+          "53 N/mm²"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντοχή σε βαθιά τριβή",
+          "en": "Resistance to deep abrasion"
+        },
+        "norm": "ISO 10545-6",
+        "values": [
+          "<128 mm³"
+        ]
+      },
+      {
+        "label": {
+          "el": "Συντελεστής γραμμικής θερμικής διαστολής",
+          "en": "Coefficient of linear thermal expansion"
+        },
+        "norm": "ISO 10545-8",
+        "values": [
+          "α=7x10⁻⁶/°C⁻¹"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντοχή σε θερμικό σοκ",
+          "en": "Thermal shock resistance"
+        },
+        "norm": "ISO 10545-9",
+        "values": [
+          {
+            "el": "Συμμορφώνεται με το πρότυπο",
+            "en": "Complies with standard"
+          }
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντοχή στον παγετό",
+          "en": "Frost resistance"
+        },
+        "norm": "ISO 10545-12",
+        "values": [
+          {
+            "el": "Συμμορφώνεται με το πρότυπο",
+            "en": "Complies with standard"
+          }
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντοχή σε χημικά",
+          "en": "Chemical resistance"
+        },
+        "norm": "ISO 10545-13",
+        "values": [
+          "UA ULA UHA"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντοχή στους λεκέδες",
+          "en": "Resistance to stain"
+        },
+        "norm": "ISO 10545-14",
+        "values": [
+          {
+            "el": "Κλάση 5",
+            "en": "Classe 5"
+          }
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντίδραση στη φωτιά",
+          "en": "Fire resistance"
+        },
+        "norm": "EN 13501 - 1",
+        "values": [
+          {
+            "el": "Κλάση A1 - A1 FL",
+            "en": "Classe A1 - A1 FL"
+          }
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντιολισθηρότητα",
+          "en": "Slip resistance"
+        },
+        "norm": "DIN 51130",
+        "values": [
+          "R10 naturale; R11 grip"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντιολισθηρότητα",
+          "en": "Slip resistance"
+        },
+        "norm": "DIN 51097",
+        "values": [
+          "A naturale; C grip"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντιολισθηρότητα",
+          "en": "Slip resistance"
+        },
+        "norm": "B.C.R.A. C.A. B.C.R.A. G.B. D.M. 236 del 4.6.1989",
+        "values": [
+          "60 DRY / 40 WET cenere - cemento naturale; 58 DRY / 30 WET sandalo naturale; 66 DRY / 60 WET grip (tutti i colori)"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντιολισθηρότητα",
+          "en": "Slip resistance"
+        },
+        "norm": "ASTM C 1028/07",
+        "values": [
+          "0,88 DRY / 0,66 WET naturale; 0,76 DRY / 0,62 WET grip"
+        ]
+      },
+      {
+        "label": {
+          "el": "Εκκρεμές",
+          "en": "Pendolum"
+        },
+        "norm": "ENV 12633 BPN",
+        "values": [
+          "NATURALE: Pendolum con pattino 4S: 60 DRY / 40 WET; Pendolum con pattino TRL: 60 DRY / 40 WET; GRIP: Pendolum con pattino 4S: 68 DRY / 60 WET; Pendolum con pattino TRL: 87 DRY / 52 WET"
+        ]
+      },
+      {
+        "label": {
+          "el": "Σταθερότητα χρωμάτων στο φως και στην υπεριώδη ακτινοβολία",
+          "en": "Colour stability on exposure to light and UV rays"
+        },
+        "norm": "DIN 51094",
+        "values": [
+          {
+            "el": "Συμμορφώνεται με το πρότυπο, χωρίς μεταβολή",
+            "en": "Complies with standard, no variation"
+          }
+        ]
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "label": {
+        "el": "Κατάλογος Prima Materia",
+        "en": "Prima Materia catalogue"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Kronos 2 ceramiche S.p.A.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικά χαρακτηριστικά Prima Materia",
+        "en": "Prima Materia technical characteristics"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Kronos 2 ceramiche S.p.A.",
+      "status": "request",
+      "file": null
+    }
+  ],
+  "enquiry": {
+    "types": [
+      "samples",
+      "info"
+    ]
+  }
+}

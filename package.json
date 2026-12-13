@@ -1,0 +1,31 @@
+{
+  "name": "afoideli-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Afoi Deli website as a standalone WordPress site: the records, the pipeline that makes them, the plugin and the theme",
+  "engines": {
+    "node": ">=22.18.0 <23"
+  },
+  "scripts": {
+    "content:check": "node scripts/content-check.ts",
+    "digest": "node scripts/digest-collected.ts",
+    "media:manifest": "node scripts/media-manifest.ts",
+    "media:pull": "node scripts/media-pull.ts",
+    "schemas:export": "node scripts/export-schemas.ts",
+    "scraping:schemas": "node scraping/schemas/build.mjs",
+    "scraping:validate": "node scraping/schemas/validate.mjs",
+    "test": "vitest run",
+    "check": "npm run content:check && npm run test"
+  },
+  "dependencies": {
+    "sharp": "0.35.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3",
+    "vite": "8.3.8",
+    "vitest": "5.0.3"
+  }
+}

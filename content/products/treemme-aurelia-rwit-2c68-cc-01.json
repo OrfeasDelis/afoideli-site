@@ -1,0 +1,113 @@
+{
+  "id": "treemme-aurelia-rwit-2c68-cc-01",
+  "slug": "treemme-aurelia-rwit-2c68-cc-01",
+  "status": "review",
+  "sources": [
+    {
+      "label": "Rubinetterie Treemme, website",
+      "file": null,
+      "url": "https://www.rubinetterie3m.it/en/design/aurelia/rwit-2c68-cc-01-pdeck-mounted-control-mixerp",
+      "retrieved": "2026-11-14"
+    }
+  ],
+  "unknown": [
+    "The maker prints no description of this product, so it has no summary line (S-03).",
+    "2 printed values have no label and are not shown: ITRTVT131ZZ, 20 l/min",
+    "The source prints no Greek: the Greek of this record's type, description, labels and values translates the printed English (data/site.json) and awaits the owner's review."
+  ],
+  "name": "Deck mounted control mixer",
+  "brand": "treemme",
+  "collection": "treemme-aurelia",
+  "category": "taps",
+  "type": {
+    "el": "Νιπτήρας, μπανιέρα",
+    "en": "Washbasin, Bathtub"
+  },
+  "summary": null,
+  "use": [
+    "basin",
+    "bath"
+  ],
+  "formats": [],
+  "formatLegend": [],
+  "finishes": [],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Κωδικός",
+        "en": "Code"
+      },
+      "value": "RWIT 2C68 CC 01"
+    }
+  ],
+  "downloads": [
+    {
+      "label": {
+        "el": "Φωτογραφικός κατάλογος",
+        "en": "Photographic catalog"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Rubinetterie 3M S.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Οδηγίες",
+        "en": "Instructions"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Rubinetterie 3M S.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φύλλο",
+        "en": "Data sheet"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Rubinetterie 3M S.r.l.",
+      "status": "request",
+      "file": null
+    }
+  ],
+  "enquiry": {
+    "types": [
+      "info"
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/media/treemme/treemme-aurelia-rwit-2c68-cc-01/drawing-rwit-2c68-cc-01.webp",
+      "width": 1600,
+      "height": 1039,
+      "alt": {
+        "el": "Deck mounted control mixer, νιπτήρας, μπανιέρα: διαστασιολογημένο σχέδιο",
+        "en": "Deck mounted control mixer, washbasin, Bathtub: dimensioned drawing"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01), as he extended it on 2026-11-22 (round 17, wave 6; asked whether it covers the drawings cut from the makers' data sheets, he answered that they are covered by it): every maker has given permission to publish its photographs and logos, and the drawings cut from the makers' data sheets."
+    }
+  ],
+  "media": {
+    "card": {
+      "src": "/media/treemme/treemme-aurelia-rwit-2c68-cc-01/drawing-rwit-2c68-cc-01.webp",
+      "width": 1600,
+      "height": 1039,
+      "alt": {
+        "el": "Deck mounted control mixer, νιπτήρας, μπανιέρα: διαστασιολογημένο σχέδιο",
+        "en": "Deck mounted control mixer, washbasin, Bathtub: dimensioned drawing"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01), as he extended it on 2026-11-22 (round 17, wave 6; asked whether it covers the drawings cut from the makers' data sheets, he answered that they are covered by it): every maker has given permission to publish its photographs and logos, and the drawings cut from the makers' data sheets."
+    }
+  },
+  "imageMode": "isolated"
+}

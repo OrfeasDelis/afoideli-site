@@ -1,0 +1,92 @@
+{
+  "id": "zebis-matrix-070",
+  "slug": "zebis-matrix-070",
+  "status": "review",
+  "sources": [
+    {
+      "label": "Zebis, website",
+      "file": null,
+      "url": "https://zebis.gr/smile/matrix-070/",
+      "retrieved": "2026-11-21"
+    }
+  ],
+  "unknown": [
+    "No code per model is printed, nor which of its colour charts' codes it is offered in; its page shows the charts «Κόντρα Πλακέ», «Λάκα», «Μελαμίνη».",
+    "Its sizes are printed only in its drawing (in its gallery, no unit printed) and, for its washbasin, in the catalogue without a unit; none is stated as a fact.",
+    "Its type line and description are set in sentence case from the capitals the maker prints (data/site.json): the same letters and digits in the same order, only case, accents and punctuation differing; codes and names stay as printed, and collected.json keeps the printed capitals.",
+    "The printed text types «ME» and «ΑΠO» with Latin capitals inside Greek; this record writes them as the Greek «με» and «από».",
+    "The source prints this record's description in Greek; the Greek of its type, labels and values translates the printed English (data/site.json) and awaits the owner's review."
+  ],
+  "name": "MATRIX 070",
+  "brand": "zebis",
+  "collection": "zebis-smile",
+  "category": "furniture",
+  "type": {
+    "el": "Έπιπλα μπάνιου",
+    "en": "Bathroom furniture"
+  },
+  "summary": {
+    "el": "Βάση με συρτάρι push open σε χρώμα λάκας 7036 ματ από MDF και επιφάνεια solid 12mm · Νιπτήρας πορσελάνης TOP 046 · Καθρέπτης φωτιζόμενος με ρυθμίσεις",
+    "en": "Matte lacquer base in color 7036 with push-to-open drawer in MDF with solid surface 12mm · TOP 046 porcelain washbasin · Illuminated mirror with adjustable settings"
+  },
+  "formats": [],
+  "formatLegend": [],
+  "finishes": [],
+  "keyFacts": [],
+  "downloads": [],
+  "enquiry": {
+    "types": [
+      "info",
+      "showroom"
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/media/zebis/smile/matrix-070-matrix-070.webp",
+      "width": 1600,
+      "height": 1273,
+      "alt": {
+        "el": "Το MATRIX 070 σε μπάνιο: κρεμαστή γκρι βάση με ένα συρτάρι, λευκή επιφάνεια με οβάλ επικαθήμενο νιπτήρα και στρογγυλός καθρέπτης με φωτισμό",
+        "en": "MATRIX 070 in a bathroom: a wall-hung grey base with one drawer, a white top with an oval vessel basin and a round backlit mirror"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's confirmation of 2026-11-21 (round 17, wave 5; asked whether his statement covers Zebis, Opificio Ceramico and 4Design, he answered «Yes»): his statement of 2026-11-20, that every maker has given permission to publish its photographs and logos, covers these three."
+    },
+    {
+      "src": "/media/zebis/zebis-matrix-070/matrix-070-matrix-070-detail.webp",
+      "width": 1416,
+      "height": 1499,
+      "alt": {
+        "el": "MATRIX 070: το συρτάρι ανοιχτό κάτω από τη λευκή επιφάνεια και τον επικαθήμενο νιπτήρα",
+        "en": "MATRIX 070: the drawer open under the white top and the vessel basin"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's confirmation of 2026-11-21 (round 17, wave 5; asked whether his statement covers Zebis, Opificio Ceramico and 4Design, he answered «Yes»): his statement of 2026-11-20, that every maker has given permission to publish its photographs and logos, covers these three."
+    },
+    {
+      "src": "/media/zebis/zebis-matrix-070/matrix-070-sxedio-matrix070.webp",
+      "width": 1600,
+      "height": 1418,
+      "alt": {
+        "el": "MATRIX 070: διαστασιολογημένο σχέδιο της σύνθεσης",
+        "en": "MATRIX 070: dimensioned drawing of the composition"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's confirmation of 2026-11-21 (round 17, wave 5; asked whether his statement covers Zebis, Opificio Ceramico and 4Design, he answered «Yes»): his statement of 2026-11-20, that every maker has given permission to publish its photographs and logos, covers these three."
+    }
+  ],
+  "media": {
+    "card": {
+      "src": "/media/zebis/smile/matrix-070-matrix-070.webp",
+      "width": 1600,
+      "height": 1273,
+      "alt": {
+        "el": "Το MATRIX 070 σε μπάνιο: κρεμαστή γκρι βάση με ένα συρτάρι, λευκή επιφάνεια με οβάλ επικαθήμενο νιπτήρα και στρογγυλός καθρέπτης με φωτισμό",
+        "en": "MATRIX 070 in a bathroom: a wall-hung grey base with one drawer, a white top with an oval vessel basin and a round backlit mirror"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's confirmation of 2026-11-21 (round 17, wave 5; asked whether his statement covers Zebis, Opificio Ceramico and 4Design, he answered «Yes»): his statement of 2026-11-20, that every maker has given permission to publish its photographs and logos, covers these three."
+    }
+  },
+  "imageMode": "context"
+}

@@ -1,0 +1,11 @@
+# The local site. `ddev start`, then the steps of docs/runbook.md.
+# Not run in the session that wrote it: that session had no Docker. Correct it on first use.
+name: afoideli
+type: wordpress
+docroot: web
+php_version: "8.3"
+webserver_type: nginx-fpm
+database:
+  type: mariadb
+  # Set this to the server's version once the host is known.
+  version: "10.11"
