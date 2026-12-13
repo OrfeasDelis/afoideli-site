@@ -40,7 +40,7 @@ version to Pro has not been tested; on a scratch site it is simpler to start aga
 
 ## Preview in the browser
 
-**Not run yet.** `blueprint.json` was written from WordPress Playground's documentation.
+**Run once.** The owner opened the preview of `main` on 13 December 2026 and said "Yes it opens nicely".
 
 Open `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/OrfeasDelis/afoideli-site/main/blueprint.json`
 on a phone or a computer. Playground starts a WordPress inside the browser, takes the theme from `main` and opens
@@ -48,7 +48,10 @@ the home page. Nothing is installed and nothing is saved: closing the tab ends i
 of pilot pages, not the imported records. The pictures come from the picture store, so it needs the internet. It
 works only while this repository is public.
 
-For another branch, copy `blueprint.json`, change `"ref"`, and point `blueprint-url` at the copy.
+Every pull request gets one comment with its own preview link, made by `.github/workflows/preview.yml`. The link holds
+a copy of `blueprint.json` with the branch name put in, so it needs no hosted file, and after a push the same link
+shows the newest version of the branch. **Not run yet.** The workflow has not run at the time of writing and first
+runs when a pull request is opened. Pull requests from forks get no comment.
 
 In Local, as before: zip the folder `web/wp-content/themes/afoideli` and upload it under Appearance, Themes.
 

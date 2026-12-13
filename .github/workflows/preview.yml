@@ -1,0 +1,69 @@
+name: preview
+
+# Gives every pull request one comment with a link that opens the theme of its branch in the browser, through
+# WordPress Playground (see "Preview in the browser" in docs/runbook.md). The link carries a copy of blueprint.json
+# with the branch name put in. The comment is made once and updated after that, so each pull request has one.
+#
+# Limits: it shows the theme with its pack of pilot pages, not the imported records. It works only while this
+# repository is public. Nothing is saved. Pull requests from forks get no comment, because their token cannot write
+# one. This workflow has no test of its own: it first runs when a pull request is opened.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  link:
+    name: Preview link
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Build the link
+        id: link
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if ! jq -e 'any(.steps[]?; .step == "installTheme")' blueprint.json > /dev/null; then
+            echo "::error file=blueprint.json::blueprint.json has no installTheme step, so there is nothing to point at the branch."
+            exit 1
+          fi
+          fragment="$(
+            jq -c --arg ref "$HEAD_REF" \
+              '.steps |= map(if .step == "installTheme" then .themeData.ref = $ref else . end)' \
+              blueprint.json | jq -sRr '@uri'
+          )"
+          echo "url=https://playground.wordpress.net/#${fragment}" >> "$GITHUB_OUTPUT"
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          PREVIEW_URL: ${{ steps.link.outputs.url }}
+        run: |
+          marker='<!-- afoideli-preview -->'
+          body="$(printf '%s\n%s\n\n%s\n\n%s\n' \
+            "$marker" \
+            "**Preview of this branch:** [open it in your browser](${PREVIEW_URL})" \
+            "It opens a WordPress in your browser with this branch's theme and its pilot pages. It shows the theme only, not the imported records, and nothing is saved." \
+            "The link follows the branch: after each push, the same link shows the newest version.")"
+          existing="$(
+            gh api --paginate "repos/${REPO}/issues/${PR_NUMBER}/comments" \
+              --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | contains(\"${marker}\"))) | .id" \
+              | tail -n 1
+          )"
+          if [ -n "$existing" ]; then
+            gh api --method PATCH "repos/${REPO}/issues/comments/${existing}" -f body="$body" > /dev/null
+          else
+            gh api --method POST "repos/${REPO}/issues/${PR_NUMBER}/comments" -f body="$body" > /dev/null
+          fi
