@@ -60,8 +60,13 @@ A family merged before it had a lock, such as the frame, is written and pinned i
 Read the lock of every page that will show it: its collection page's family, the product sheet, the listings. The
 lock's first part says what to collect, the third what the records must hold before they are published.
 
-Today no family is locked, so a collection is collected as `scraping/README.md` says. With the first lock this
-section gets its table: for each category, the locks of the pages that show its collections.
+For each category, the locks of the pages that show its collections. Where a page has no lock yet, the collection is
+collected for it as `scraping/README.md` says.
+
+| Category | Its collection page | The product sheet | The listings |
+| --- | --- | --- | --- |
+| `tiles` | `tile-collection.md`, locked (version 1, D-037) | No lock yet | No lock yet |
+| Every other category | No lock yet | No lock yet | No lock yet |
 
 ## What `npm run locks:check` checks
 
@@ -133,9 +138,11 @@ key; any number or boolean.
 
 ## What a lock cannot hold yet
 
-- Head tags and structured data are not built yet. A family's are built and checked with its template (D-024), so
-  from the first family on, its lock marks them built or verified. Sitemaps and `llms.txt` are the site's as a
-  whole and come later (`docs/architecture.md`, "Not built yet"): the third part of a lock records what was decided
-  for them and marks each line decided, built or verified.
-- The picture store is not settled (`docs/STATE.md`, open questions). A lock says which pictures to collect and how
-  they are framed; where their masters live it cannot say yet.
+- Head tags and structured data are built with each family's template and checked with it (D-024). The tile
+  collection's are (D-031), and its lock marks each line built or verified; no structured-data validator has been run
+  on any page yet. A family not yet built has none. Sitemaps and `llms.txt` are the site's as a whole and come later
+  (`docs/architecture.md`, "Not built yet"): the third part of a lock records what was decided for them and marks each
+  line decided until they exist.
+- The picture store is not settled for good (`docs/STATE.md`, open question 6): new pictures go to the Vercel store
+  until the site has a server (D-026). A lock says which pictures to collect and how they are framed; where their
+  masters live for good it cannot say yet.
