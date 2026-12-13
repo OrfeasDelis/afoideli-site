@@ -1,10 +1,10 @@
 {
   "id": "tile-collection",
   "title": "Tile collection page",
-  "state": "draft",
-  "version": 0,
-  "lockedOn": null,
-  "decision": null,
+  "state": "locked",
+  "version": 1,
+  "lockedOn": "2026-12-13",
+  "decision": "D-037",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -31,8 +31,6 @@
     "sub",
     "summary.el",
     "summary.en",
-    "intro.el",
-    "intro.en",
     "facts[].el",
     "facts[].en",
     "keyFacts[].label.el",
@@ -42,24 +40,17 @@
     "colours[].name",
     "colours[].swatch",
     "colours[].status",
-    "colours[].note",
-    "colours[].group",
     "colours[].base",
     "colours[].texture",
     "surfaces[].id",
     "surfaces[].name",
-    "surfaces[].desc",
-    "surfaces[].thickness[]",
     "formats.*[].format",
     "formats.*[].thickness",
     "formats.*[].codes.*",
     "formats.*[].label",
     "formats.*[].note",
-    "formats.*[].grip",
     "formatLegend[].badge",
     "formatLegend[].meaning",
-    "material.*.*.src",
-    "material.*.*.swatch",
     "applications[]",
     "thickness[]",
     "media.card.src",
@@ -100,6 +91,7 @@
     "media.wide.shown[].product",
     "media.wide.shown[].size",
     "media.wide.shown[].code",
+    "media.wide.shown[].ref.type",
     "media.wide.shown[].ref.id",
     "media.gallery[].src",
     "media.gallery[].width",
@@ -127,9 +119,7 @@
     "downloads[].source",
     "downloads[].status",
     "downloads[].file",
-    "downloads[].languages[]",
     "enquiry.types[]",
-    "unknown[]",
     "flags[]",
     "seo.title.el",
     "seo.title.en",
@@ -174,14 +164,30 @@
     "sidecar:downloads[].label.el",
     "sidecar:technical.columns[].heading",
     "brand:name",
-    "brand:legal",
     "collected:collection.images[].shown[]",
     "collected:collection.articles[].code",
     "collected:collection.articles[].title",
     "sidecar:media.hero.pictured.proof",
     "sidecar:media.hero.pictured.rows[].printed",
     "sidecar:media.hero.pictured.rows[].code",
-    "sidecar:media.gallery[].pictured.rows[].code"
+    "sidecar:media.gallery[].pictured.rows[].code",
+    "sidecar:name.use",
+    "sidecar:category",
+    "sidecar:sub",
+    "sidecar:facts[].el",
+    "sidecar:facts[].en",
+    "sidecar:keyFacts[].label.el",
+    "sidecar:keyFacts[].label.en",
+    "sidecar:keyFacts[].value",
+    "sidecar:withheld[].code",
+    "sidecar:enquiry[]",
+    "sidecar:media.card.alt.en",
+    "sidecar:media.hero.alt.en",
+    "sidecar:media.card.pictured.proof",
+    "sidecar:media.card.pictured.rows[].printed",
+    "sidecar:media.card.pictured.rows[].code",
+    "sidecar:media.gallery[].pictured.proof",
+    "sidecar:media.gallery[].pictured.rows[].printed"
   ],
   "publish": {
     "requires": [
@@ -195,6 +201,20 @@
       "enquiry.types[]"
     ]
   },
-  "pins": {},
-  "history": []
+  "pins": {
+    "docs/locks/tile-collection.md": "a0823480108b84099099202e36e605ff77361a68e2d198718d25a5c4098752dc",
+    "docs/design/pages/TILE_COLLECTION.md": "1d0b7051a507597afa03bab5dd4e0ede40ca63396e1d2329d7f9d56fe03d936f",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "97f2d5b6fafd906b35fa4175484435edbcef7a4e7806446a3c6663a729bb3e5a",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "03f40aa8458850df12bbbba25795a47a8bd9b673cbde251c7a47db1523f770ea",
+    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "d7badbdc09620e934a19ac14f835a0621ea487e54f2d9c1152eb16c7ebffa102",
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "ef9c8b1e56fb9b9a9fb8ec511d90f44dfcf7fa8292951da6b928b6251f4f5afc"
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-13",
+      "decision": "D-037",
+      "note": "first lock"
+    }
+  ]
 }

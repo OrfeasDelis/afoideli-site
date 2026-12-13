@@ -127,7 +127,10 @@ Then:
 3. On the server: `wp plugin activate afoideli-core`, then `wp afd setup`. If Polylang was activated in the same
    minute, wait half a minute before any `wp theme …` command: on the test machine, for about 30 seconds after
    Polylang is activated, WP-CLI's theme commands ended silently and did nothing (no error, no change). Check with
-   `wp theme list` that the theme is active before going on.
+   `wp theme list` that the theme is active before going on. An independent check on 13 December 2026 saw
+   `wp plugin` commands end silently in the same way. Deleting the transient `pll_activation_redirect` straight after
+   activating Polylang (`wp transient delete pll_activation_redirect`) avoided it on its second scratch site; the
+   cause was not proven.
 4. Run the job a third time. It imports, prints the status table and runs `wp afd verify`.
 5. Open one Greek and one English address on the staging site. Both must show a page.
 
@@ -173,7 +176,8 @@ your computer, in the `.media-upload` folder. Without the `.bat`: `npm run media
 
 ## Locking a page family
 
-**Run on fixtures only**, by the tests in `tests/scripts/locks/`. No family has been locked yet.
+**Run once on a real family**: the tile collection page, on 13 December 2026 (D-037). It printed
+`locks:pin: tile-collection is locked (version 1, D-037, 2026-12-13): 6 files pinned in docs/locks/tile-collection.json`.
 
 Straight after a family's pull request is merged (step 7 of `docs/page-workflow.md`):
 

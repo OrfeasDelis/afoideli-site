@@ -1,123 +1,249 @@
 # Lock: Tile collection page
 
-**Draft.** Started on 13 December 2026 with the page's specification (step 2 of `docs/page-workflow.md`). It is
-completed and pinned straight after the build's pull request is merged (step 7). Until then nothing here binds a
-later collection.
-
 This family draws the page of every collection whose record has `category: tiles`, in Greek and in English. It was
-designed on Florim SensiTerre.
+designed and built on Florim SensiTerre.
 
 | Item | Entry |
 | --- | --- |
 | Pages | `/collections/<slug>/` and `/en/collections/<slug>/` |
-| Records | Collection records with `category: tiles` (148 today), and the product records whose `collection` is one of them, for their cards |
+| Records | Collection records with `category: tiles` (148 on 13 December 2026), and the product records whose `collection` is one of them, for their cards |
 | Pilot | Florim SensiTerre, `florim-sensiterre` |
 | Specification | `docs/design/pages/TILE_COLLECTION.md` |
-| Approved | The design: pull request #10, merged 13 December 2026, "I'd go with gpt's approach. So go with that" (D-027). The build: not yet |
+| Approved | The design: pull request #10, merged 13 December 2026, "I'd go with gpt's approach. So go with that" (D-027). The build: pull request #12, merged by the owner on 13 December 2026 at 21:06 Athens time; his words, "Ok i merged the last pull request" (D-037) |
+
+**What rests on his merge, not on his words.** Pull request #12 left these points to him and said that the build does
+what it describes until he says otherwise. He merged it without answering them, so his merge approved them as built.
+None is decided in his words, and each stays his to change: by a new decision, then a new pin of this lock.
+
+- The title and description patterns (open question 8 of `docs/STATE.md`).
+- The caption under the photographs: the maker's list as printed, with no «Δάπεδο».
+- The opening sentence: the record's `summary`, longer than the proposal's.
+- The order of the product cards.
+- The heading «Διακοσμητικά και ειδικά τεμάχια», on every tile collection.
+- The structured-data type, `CollectionPage`.
+- The short names in a selection's address (D-036).
+- The shape of the new record fields: the gallery, the base colour and the texture (D-028), and the rows that name
+  what a photograph shows (D-029).
+- The build's choices in D-030 to D-035.
 
 ## 1. What to collect
 
-For every later tile collection. A collector reads this before opening a maker's site. The data file lists the paths.
+For every later tile collection. A collector reads this before opening a maker's site. The data file lists the paths:
+"The collector writes" is a path of `data/collected.json` (`collected:`), "The sidecar decides" a path of
+`data/site.json` (`sidecar:`) or of the brand's `brand.json` (`brand:`).
 
 ### Facts
 
 | The page shows | Record field | Where makers print it | The collector writes | The sidecar decides | Needed to publish | When the source is silent |
 | --- | --- | --- | --- | --- | --- | --- |
-| Name and maker | `name`, `brand` | The collection page's title | `collection.name` | `name` only to drop a collector's remark | Yes | Not published |
+| Name and maker | `name`, `brand` | The collection page's title; the maker's name | `collection.name` | `name.use`, only to drop a collector's remark; the brand's `name` in `brand.json` | Yes | Not published |
+| The trail | `category`, `sub` | – | – | `category` (`tiles`), `sub` | No (the schema requires `category`) | No `sub`: the trail goes from the category to the name |
 | One sentence | `summary` | The introduction | `collection.intro[]`, `collection.features[]` | `copy.summary`, both languages | Yes | Not published |
-| Introduction | `intro` | The introduction | `collection.intro[]` | `copy.intro` | No (the schema requires it; this page does not show it) | – |
 | Designer and other key facts | `keyFacts[]` | «Design:», the catalogue | `collection.designer` | `keyFacts` | No | Left out |
+| Fact lines that are sentences | `facts[]` | The maker's pages and documents | – | `facts`, both languages | No | Left out. A line that is a count or a measure is never shown |
 | Thickness | `thickness[]` | The size table | `collection.sizes[].thickness` | – | No | Left out |
 | Uses | `applications[]` | The catalogue's surfaces table, captions | `collection.applications[]` | `applications[].as` | No | Left out |
 | Colours | `colours[]` | The colour cards | `collection.colours[].name`, `.swatch` | `optionImages` with proof | No | The palette is left out |
 | Base colour of each colour | `colours[].base` | The headings the colour cards stand under | `collection.colours[].group` | `bases` with proof | No | The palette is not grouped |
-| The article a photograph shows | `media.*.shown[].code`, `.ref` | The maker's list of what each photograph shows, by article title | `collection.images[].shown[]`, `collection.articles[]` | `media.*.pictured` with proof | No | A caption of printed text, or none; the page opens on the first code |
 | Texture of each colour | `colours[].texture` | The catalogue's list of surfaces or textures | `collection.features[]` and wherever the name is printed | `textures`: each name, its colours, the proof | No | The tables are not split by texture. Never read out of a colour's name |
+| The article a photograph shows | `media.*.shown[].code`, `.ref` | The maker's list of what each photograph shows, by article title | `collection.images[].shown[]`, `collection.articles[]` | `media.*.pictured` with proof | No | A caption of printed text, or none; the page opens on the first code |
 | Surfaces | `surfaces[]` | The size table | `collection.surfaces[].name` | `surfaces[].id` | No | One group without a heading |
 | Sizes, thicknesses, codes | `formats` | The size and code tables | `collection.sizes[]` | `withheld` for a disputed code | No | The tables are left out |
 | Technical results | `technical` | The technical sheet | `collection.technical[]` | `technical` | No | Left out |
 | Files | `downloads[]` | The documents of the page | `collection.documents[]` | `downloads[].label` | No | Left out |
+| The page's actions | `enquiry.types[]` | – | – | `enquiry` | Yes | The digest refuses a sidecar that names none |
+| The cards of decors and special pieces | Product records whose `collection` is this one | The maker's product pages | – | – | No | The section is left out |
+
+The cards read the product records: `slug`, `name`, `type`, `formats[0].thickness`, `media.card`, `imageMode`,
+`order`. What to collect for a product is the product sheet's lock, which is not written yet. Until then a product is
+collected as `scraping/README.md` says.
+
+The record's `intro` is required by the schema, so the collector and the sidecar still supply it
+(`collection.intro[]`, `copy.intro`). This page does not show it.
 
 ### Pictures
 
+The collector lists every photograph in `collection.images[]`: its file, its kind and its printed caption. The sidecar
+puts each in its slot, with its alternative text in Greek and in English.
+
 | Slot | What it must show | Frame | Smallest side worth collecting | How many | Alternative text |
 | --- | --- | --- | --- | --- | --- |
-| `media.hero` | A room with the collection, the maker's opening photograph | The room gallery | To be set with the template | 1 | A sentence by someone who has seen it, naming the tile only where the maker's list does |
-| `media.card` | A room or the material | The room gallery, the listings | The same | 1 | The same |
-| `media.gallery[]` | Every further room photograph the maker publishes (D-023) | The room gallery | The same | All | The same |
+| `media.hero` | A room with the collection, the maker's opening photograph | The room gallery, first; the social picture | Not settled (below) | 0 or 1 | A sentence by someone who has looked at it: the room, and the tile only where the maker's list for it names the tile |
+| `media.card` | A room or the material | The room gallery, after the hero; the social picture where there is no hero | Not settled (below) | 1 | The same |
+| `media.portraits` | Two upright room photographs | The room gallery, after the card | Not settled (below) | 0 or 2 | The same |
+| `media.wide` | A wide room photograph | The room gallery, after the portraits | Not settled (below) | 0 or 1 | The same |
+| `media.gallery[]` | Every further room photograph the maker publishes (D-023) | The room gallery, last, in its order | Not settled (below) | All | The same |
 | `media.*.shown[]` | What a room photograph shows, from the maker's own list for it: each entry as printed, the article's code where exactly one article carries the title, no role unless the source prints one (D-029) | The caption under the photographs; the first selection | – | Every entry | – |
-| `colours[].swatch` | The colour, as the maker's own material picture | Slab, round swatch, material picture | The same | One per colour | Empty in the palette; «base · texture» as the material picture |
+| `colours[].swatch` | The colour, as the maker's own material picture | The base-colour slab, the round texture swatch, the material picture | Not settled (below) | One per colour | Empty in the palette; «base · texture», or the colour's name, as the material picture |
+
+A picture whose file an earlier slot already shows is left out of the room gallery. The page loads the first picture
+at once and the others when they are needed.
+
+**Smallest side worth collecting.** Not settled: neither the template nor the picture pipeline gives a smallest size,
+so it waits for the owner. What is known:
+
+- The row of room photographs draws a photograph at most 975 × 650 px, on screens 1,560 px wide or more (7.5 of 12
+  columns of the 1,560 px page, in a 3:2 frame). From 761 to 1,050 px the frame is 4:5 and at most about 583 × 729 px.
+- The viewer shows a room photograph, and «Λεπτομέρεια» the material picture, as large as the screen allows. The
+  template sets no upper size there and offers no larger file for sharp screens.
+- The material picture is drawn at most about 588 × 734 px, a slab at most about 231 × 289 px, a round swatch at
+  64 × 64 px. All three use the same file, the colour's swatch.
+- The digest writes every picture at most 1,600 px on its longest side and never enlarges one (`MAX_SIDE`,
+  `scripts/lib/digest/media.ts`).
+- The pilot: hero 1,600 × 1,066 px, card 1,066 × 1,600 px; its 16 swatches 1,600 px on their longest side, 802 to
+  1,600 px on the shortest. Over the 148 tile collections on 13 December 2026, the room photographs' shortest sides
+  run from 400 to 1,600 px (median 1,066), and the swatches' from 92 to 1,600 px (median 805).
 
 ### Documents
 
 | Document | Used for | Offered to visitors |
 | --- | --- | --- |
-| Catalogue | Codes, textures, uses | On request, until files are served |
-| Technical sheet | The technical table | On request |
-| Certificates, declarations | Sources only | No |
+| Catalogue | Codes, textures, uses | Listed. «Ζητήστε το PDF» while its `status` is `request`; a link where the record holds its file |
+| Technical sheet | The technical table | The same |
+| Certificates, declarations | Sources | Not as files: the owner was asked and did not decide (the specification, "Not decided") |
 
 ### Never collected
 
-Prices, stock, delivery times, discounts and ratings; a maker's own filters; awards.
+Prices, stock, delivery times, discounts and ratings; a maker's own filters; anything the page has no place for. For
+this family also:
+
+- Packing, GTIN, made sizes and photo credits: no source on the page states them, and the page has no place for them
+  (the specification, field map, "Unknown").
+- Uses for each surface: Florim states them, but the owner has not decided to add them. The uses stay one list for the
+  collection.
+- A status for a missing combination of colour, size and surface: the record cannot tell a documented absence from
+  silence, so the page asks a question in that cell.
 
 ## 2. How the page is laid out
 
 One template draws every page of this family. Its files, in the data file's `layout.files`:
-`web/wp-content/themes/afoideli/inc/tile-collection.php` (the route, the model, the head, and what the request band
-names for these pages), `web/wp-content/themes/afoideli/views/tile-collection.php` (the page's main element),
-`web/wp-content/themes/afoideli/assets/css/tile-collection.css` (its sheet) and
-`web/wp-content/themes/afoideli/assets/js/tile-collection.js` (its script: the photographs, the colours, the tables,
-the selection, the requests). The request band
-(`views/enquiry-band.php`) is the frame's and not in this lock. A new collection never brings a layout, a style or a script of its own.
+
+- `web/wp-content/themes/afoideli/inc/tile-collection.php`: the route, the page's values from the record, the head and
+  the structured data, and what the request band names for these pages;
+- `web/wp-content/themes/afoideli/views/tile-collection.php`: the page's main element;
+- `web/wp-content/themes/afoideli/assets/css/tile-collection.css`: its sheet;
+- `web/wp-content/themes/afoideli/assets/js/tile-collection.js`: its script, which reads only the page's HTML.
+
+A record with `category: tiles` and a published page takes this layout (D-030). A new collection never brings a
+layout, a style or a script of its own.
 
 ### Sections
 
-The order, the conditions and the phone layout are those of the specification, "Layout and information": breadcrumb;
-opener (room gallery and introduction); page links; colours and textures; sizes and codes; decors and special pieces;
-technical data and files; showrooms; the request band.
+Phone: the proposal's layout at 390 px. Wide screen: from 1,051 px.
+
+| Order | Section | Shows when | When it does not show | On a phone | On a wide screen |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Breadcrumb: Αρχική › category › sub-category › name | Always | No `sub`: the trail goes from the category to the name | The shorter trail with «…», above the photographs | The whole trail |
+| 2 | Opener: room gallery and introduction (maker, the one `h1`, one sentence, facts, two actions) | Always | No picture: «Εικόνα σε αναμονή» in the photograph's place. One picture: no count and no arrows. No fact row: no facts list | Photographs first, then the introduction. Swipe or arrows | Photographs and introduction side by side |
+| 3 | Page links, «Σε αυτή τη σελίδα» | Two or more links remain | Each link goes with its section | The row scrolls sideways | One row |
+| 4 | Colours and textures (`#range`) | At least one colour | Left out, with its link. One colour: shown plainly | Three slabs across; «Λεπτομέρεια» opens the swatch whole | Six slabs across; the material picture beside the tables |
+| 5 | Sizes and codes (`#sizes`) | `formats` has a row | The tables, the comparison and the selection are left out; the sentence under them stays | The one-colour view; the comparison scrolls inside a labelled region, the size column pinned | Beside the material picture |
+| 6 | Decors and special pieces (`#products`) | At least one product | Left out, with its link | Two cards across | Four cards across |
+| 7 | Technical data and files (`#documents`) | `technical` or `downloads` | Left out, with its link | The property column pinned; the table scrolls inside a labelled region | The same |
+| 8 | Showrooms | Always | – | Under the technical section | Under the technical section |
+| 9 | The request band (`#enquiry`) | Always | – | The theme's | The theme's |
+
+More than eight products: the first eight, then the rest under «Εμφάνιση όλων (N)». Without script the page reads in
+full: every colour, texture, size row and code is in the HTML, and the disclosures hold their content.
+
+### Frames and grids
+
+| Element | Frame or grid | Token or rule of `docs/rules/design.md` |
+| --- | --- | --- |
+| Opener | One column; two from 761 px (1.25 : 1); 7.5 : 4.5 from 1,051 px, at most the page width | `layout-max-width` (1,560 px) |
+| Room gallery | 3:2 on phones and from 1,051 px; 4:5 from 761 to 1,050 px; one photograph per frame, side by side | `aspect-editorial`, `aspect-gallery` |
+| Viewer | The whole screen; the photograph whole inside it | – |
+| Base-colour slab | 4:5; three across, six from 761 px | `aspect-collection-card`; "collection pages by family draw colours as 4:5 slabs" |
+| Texture swatch | Round; 44 px, 64 px from 761 px | `aspect-swatch`, `size-touch`, `size-swatch-lg`; "round finish swatches" |
+| Material picture | 4:5; hidden on phones; beside the tables from 761 px (3 : 5, then 5 : 7 from 1,051 px), kept in view | `aspect-collection-card` |
+| Size tables | Rows at least 44 px high; each table scrolls inside its region | `size-touch` |
+| Product cards | Square picture; two across, four from 1,051 px | `aspect-*` 1:1 for model cards |
+| Technical table | At least 64 rem wide; the property column pinned | – |
 
 ### What may differ between two pages of the family
 
 | Difference | Decided by | Values |
 | --- | --- | --- |
-| The palette grouped by base colour, the tables split by texture | Every colour has `base` and `texture` | Grouped, or flat |
+| The palette grouped by base colour, the tables split by texture | Every colour has `base` and `texture` | Grouped, or one row of colours and one table |
 | Surface groups in the tables | `surfaces[]` empty or not | Groups, or one group without a heading |
-| A section shown or left out | Its fields, as the specification says | Shown, left out |
+| The selection the page opens on | The first photograph's first `shown[]` row with a `code` and no `ref` | That article, or the first code in reading order |
+| The opener's action | `enquiry.types` holds `samples` | «Ζητήστε δείγματα», or «Αίτημα» |
+| A colour's state | `colours[].status` | Plain; «Δεν διατίθεται», crossed out; «Κατόπιν ερωτήματος» |
+| A row's badge and note, the legend | `formats` rows' `label`, `note`; `formatLegend` | Shown, or not |
+| A section shown or left out | Its fields, as "Sections" says | Shown, left out |
 
 No slot: no record is drawn differently by its name.
 
 ### Shared parts
 
-The header, the menu, the footer, the request band, the showrooms block and the cards are the frame's.
+The header, the menu, the footer, the request band (`views/enquiry-band.php`, D-030) and the showrooms block are the
+frame's. The product cards use the theme's card styles; this family's view prints their markup.
 
 ## 3. How it is published and found
+
+### The road
+
+The same for every family (`docs/runbook.md`, "Changing the catalogue"). This family adds:
+
+- No template work: a record with `category: tiles` gets this page when it is imported (D-030).
+- In the sidecar, where the maker prints them: `bases` and `textures` (D-028); `pictured` for a photograph whose
+  maker's list names what it shows (D-029); `gallery` for every further room photograph, each with its alternative
+  text in both languages (D-023, D-028).
+- New photographs go to the picture store by `docs/runbook.md`, "A collection with new pictures" (D-026).
 
 ### Before a record is published
 
 | The record holds | Why |
 | --- | --- |
-| `name`, `brand` | The h1, the title and the structured data |
-| `summary` in both languages | The opener's sentence and the description |
-| `media.card` with its file and alt text in both languages | The listings and the social picture |
-| `enquiry.types` | The page's actions |
+| `name`, `brand` | The `h1`, the maker's link, the title and the structured data |
+| `summary.el`, `summary.en` | The opener's one sentence and the description, in each language |
+| `media.card.src`, `media.card.alt.el`, `media.card.alt.en` | The one picture every record has (the hero may be missing): the room gallery and the social picture fall back to it, and its alternative text goes with it in each language |
+| `enquiry.types[]` | The opener's action and the request band's type |
 
-Proposed in the draft; settled with the template.
+A record with `flags`, or whose `status` is not `published`, is marked `noindex` whatever it holds. A published record
+is still not enough for its page to be indexed: the theme's stage decides too (below, "Indexing and the sitemap").
 
 ### What the page gives a search engine
 
-As the specification's "Search and publication". The template's first part built the title, description, canonical, other language, robots, social picture and structured data (D-031); they await the owner.
+| Output | Rule for this family | Built from | State |
+| --- | --- | --- | --- |
+| Title | `{Name} · {Brand} · Αφοί Δελή`, in English `· Afoi Deli`; `seo.title` replaces it | `name`, the brand's `name`, `seo.title` | Verified: the build's check of all 148 tile collections in both languages, and an independent check on 13 December 2026 (five collections, Greek and English, without script). The owner has not answered the pattern in words: open question 8 |
+| Description | `summary`, then `facts[0]` where that line is a sentence; `seo.description` replaces it | `summary`, `facts[0]`, `seo.description` | Verified for the summary alone: the independent check found the description equal to `summary` on the five, in both languages. No tile record's first fact is a sentence today (147 are a count or a measure, one has none), so the second half of the rule has never been seen. The owner has not answered the pattern in words: open question 8 |
+| The one h1 and the headings under it | The specification's outline, in the HTML before any script; a section left out takes its heading with it | `name`, the fields of each section | Verified: one `h1` on all 148, in both languages, and kronos-crush, kronos-talco and kronos-giant leave out what they lack with its heading and its page link (the build's checks, `docs/STATE.md`); one `h1` and no heading level skipped on the ten pages of the independent check |
+| Canonical address and the page's other language | The page's own address without a query; `hreflang` `el`, `en` and `x-default` (the Greek), only for a language with a published page | `slug`, the record's published pages | Verified by the independent check: the own address with its final slash and no query, also when a selection's query is given; `el`, `en` and `x-default`, the same set in both languages |
+| Indexing and the sitemap | A page is `noindex, nofollow` (robots meta and `X-Robots-Tag`) unless the theme's stage is `production` and the record is `published` with no `flags`. The theme's stage is `site.stage` of the theme's `data/manifest.json`, `review` today; the server's `WP_ENVIRONMENT_TYPE` does not change it. In the sitemap: published collections in both languages, no address with a query | `status`, `flags`; the theme's stage | `noindex` verified on staging: meta and `X-Robots-Tag` on all ten pages of the independent check. The published case was seen once, on the checker's scratch copies only: the server at production and the record published, still `noindex`; with the manifest's stage also at production, indexable, canonical and alternates unchanged. Which setting decides must be settled before the site goes live: open question 18 of `docs/STATE.md`. Sitemap decided: it does not exist yet |
+| Structured data | A `CollectionPage` (name, description, image, address, language, `about` the collection and its maker as a `Brand`) and a `BreadcrumbList` matching the trail. No `Product`, offer, price, availability, rating, GTIN or article code | `name`, the brand, the description, `media.hero` else `media.card`, the trail | Verified as far as this: one block on all 148 (the build's checks); on the ten pages of the independent check it parses, holds the two nodes and nothing sold (no `Product`, offer, price, availability, rating, GTIN or article code). No validator has run. Its `name` is «Name · Brand», which the page shows as two pieces. The owner has not answered the type in words (pull request #12, D-037) |
+| Pictures | `img` with `width`, `height` and alternative text; the first loaded at once, the rest lazily. The social picture is the hero, else the card | `media.*` | Verified by the independent check: every `img` has `width`, `height` and `alt`, and only the logo and the first room photograph load at once; `og:image` is the hero. A gallery of many photographs has not been seen |
+| Links to the page and from it | The brand page, the category and sub-category pages where they have one, every product page; a caption row to its article or product | `brand`, `category`, `sub`, the product records, `media.*.shown[]` | Verified by the independent check: links to the brand, the category, the sub-category where the record has one, and every product (pilot 11 of 11, kronos-talco 6 of 6). Without Polylang Pro, English links to pages the theme does not draw yet answer 301 to the Greek page |
+| `llms.txt` | Not this family's: the site's, later | – | Decided: it does not exist yet |
 
-| Output | Rule | State |
-| --- | --- | --- |
-| Title | `{Name} · {Brand} · Αφοί Δελή`, `seo.title` overrides | Built; pattern pending (open question 8) |
-| Description | `summary` and the first fact, `seo.description` overrides | Built; pattern pending |
-| h1 and headings | The specification's outline | Decided |
-| Canonical and other language | Own address without a query; `hreflang` el, en, x-default | Decided |
-| Indexing and sitemap | `noindex` unless published at the production stage; published records in the sitemap, no query addresses | Decided |
-| Structured data | `CollectionPage` and `BreadcrumbList`, nothing sold | Built; parsed, no validator run |
-| Pictures | `img` with size and alt text; first loaded at once | Decided |
-| Links | Brand, category, sub-category, every product | Decided |
-| `llms.txt` | The site's, later | Decided |
+The facts are in the HTML the server sends. Verified: on all 148 tile collections every code of the record is in the
+HTML once, 120 for the pilot (`docs/STATE.md`); the independent check counted the same on its five (pilot 120,
+florim-i-filati 102, kronos-talco 1).
+
+### The questions the page answers
+
+| A visitor or an answer engine asks | Answered by | From the field | When the field is empty |
+| --- | --- | --- | --- |
+| What is this collection and who makes it? | The opener and the trail | `name`, `brand`, `category`, `summary` | Not published |
+| Which floor is pictured? | The caption and the alternative text | `media.*.shown[]`, `media.*.alt` | No caption; the alternative text names the room only |
+| Who designed it? | The facts | `keyFacts` | Left out |
+| What uses does the collection list? | The facts | `applications` | Left out |
+| Is this finish right for my pool, wall or floor? | A question to the showroom | – | No claim: the collection's list is never applied to each finish |
+| What colours and textures exist? | The palette and the table headings | `colours` | The maker's names, ungrouped |
+| Which sizes and thicknesses, which code? | The size tables | `surfaces`, `formats` | A question in the cell |
+| Is there a matching decor, step or skirting? | The product cards | Product records | Left out |
+| Which result belongs to which thickness? | The technical table | `technical` | Blank and unknown cells kept apart |
+| Can I get the catalogue or the technical sheet? | The file list | `downloads` | Left out |
+| Can I save this tile or ask for a sample? | The actions and the request band | `enquiry.types`, the selection | The collection's request stays |
+| How many tiles in a box? | Nothing | Packing is not collected | A question to the showroom |
+
+### After it is live
+
+Not settled. The specification lists the checks run on the template ("Verification and handoff"), not what to look at
+for each new collection once it is live. The owner settles it. The form suggests: the page at 390 and 1,440 px in
+both languages, its title and description, its structured data in a validator, and its place in the sitemap. No
+validator has been reached from the build's machine, and the sitemap does not exist yet.
 
 ## Changing this lock
 

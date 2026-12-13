@@ -9,6 +9,47 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-037 · 2026-12-13 · The tile collection page is approved as built, and is locked
+
+**Decided.** The tile collection page is approved as it was built: pull request #12, "Tile collection page: built
+from GPT's design for every tile collection", from the branch `tile-collection-build`, merge commit `1fc9af4`. The
+family's lock, `docs/locks/tile-collection.md`, is completed and pinned on this approval (step 7 of
+`docs/page-workflow.md`).
+
+**The owner's words.** "Ok i merged the last pull request". He wrote it in the session at 21:06 Athens time on
+13 December 2026. GitHub shows pull request #12 merged by him at that minute (19:06:39 UTC). He named no number; the
+pull request merged at that minute is #12, and that is how it was read. He wrote no comment and no review on #12. The
+check workflow on `main` at `1fc9af4` passed. Pull request #9, Gemini's proposal, is closed without being merged.
+
+**What he had seen.** He wrote those words in a new chat. The session of his other chat, which built the page,
+recorded this in pull request #13: four minutes before the merge, at 21:02 Athens time, he wrote there "Playground
+preview does not work in my phone by the way". He had the pull request's description and the screenshots that
+session sent him, GPT's design beside the built page at 1440 px and at 390 px. He had not opened the preview on his
+phone; whether he opened it on a computer is not known. So the merge approves a page he had seen as screenshots.
+
+**Two pull requests wrote this entry.** #13 and #14 were opened nine seconds apart, by those two sessions, for this
+one step, and each holds a D-037. He merges one and closes the other; only the merged one's entry stands.
+
+**What the merge approved.** The page as built, with the points that #12 left to him as #12 described them. Its
+section "What you still decide" began: "The build does what is written after each point until you say otherwise."
+It listed:
+
+1. the title and description patterns;
+2. the caption under the photograph;
+3. the opening sentence;
+4. the order of the product cards;
+5. the heading «Διακοσμητικά και ειδικά τεμάχια»;
+6. the structured-data type;
+7. the short names in the address (D-036);
+8. the shape of the new record fields (D-028, D-029);
+9. the build's choices in D-030 to D-035.
+
+He answered none of them in words. So none of them is decided by his words. Each stands because his merge approved
+the page as built, and each stays his to change: by a new decision, then a new pin of the lock. The entries that say
+**awaiting the owner** are not edited; this entry is what changed for them.
+
+**Who.** The owner, by his merge. How the merge was read is the build session's.
+
 ## D-036 · 2026-12-13 · A selection's address uses the site's short keys
 
 **Decided.** The tile collection's addresses follow the site's rule for a selection's address: keys of one to three

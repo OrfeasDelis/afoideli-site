@@ -102,6 +102,5 @@ the lock straight after the build's merge.
 
 ## Order
 
-The frame is done: it is the theme's own. Then the tile collection (`florim-sensiterre`), whose specification is
-already drafted in `docs/design/pages/TILE_COLLECTION.md`, then the product sheet, then the other families in the
-order the owner chooses.
+The frame is done: it is the theme's own. The tile collection (`florim-sensiterre`) is built and locked (D-037). Then
+the product sheet, then the other families in the order the owner chooses.
