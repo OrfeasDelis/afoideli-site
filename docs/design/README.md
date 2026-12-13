@@ -22,3 +22,11 @@ Six documents carried over unchanged from `afoideli-wp-theme`, branch `design/ho
   that repository. The pilots are listed in `PILOTS.md` itself; scraping is `scraping/README.md` here.
 
 A page specification written or changed from now on is written here, under `pages/`.
+
+## Proposals
+
+`proposals/` holds the designers' proposals, one folder to a page family: the page in Greek and in English on its
+pilot's content, the styles it adds, screenshots and `NOTES.md`. A designer model makes one by `AGENTS.md`, and the
+owner approves it by merging its pull request (`docs/page-workflow.md`). A merged proposal is the approved look of
+its family. A build reads it and never changes it. `npm run preview` shows every proposal at
+`http://localhost:3205/proposals/`.

@@ -38,6 +38,20 @@ With Polylang Pro, install its zip instead of the free plugin, before the first 
 `ddev wp plugin install /path/to/polylang-pro.zip --activate`. Moving a site that was already imported from the free
 version to Pro has not been tested; on a scratch site it is simpler to start again.
 
+## The pages without WordPress
+
+**Run on 13 December 2026**, on Node 22, and looked at in Chrome without the photographs (`docs/STATE.md`).
+
+`npm run preview` needs Node and nothing installed. It serves `http://localhost:3205/`: the theme's pack pages as
+the theme prints them, Greek at the root and English under `/en/`, and the designers' proposals under
+`/proposals/`. `npm run preview -- --port=3300` uses another port. The pictures come from the picture store, so it
+needs the internet.
+
+`npm run preview -- --save=/collections/florim-sensiterre --to=tile-collection` writes that page, in Greek and in
+English, into `docs/design/proposals/tile-collection/` as the start of a proposal. It never writes over a file.
+
+It shows the pack, not the imported records: a page family that has been built is seen in WordPress.
+
 ## Preview in the browser
 
 **Run once.** The owner opened the preview of `main` on 13 December 2026 and said "Yes it opens nicely".
