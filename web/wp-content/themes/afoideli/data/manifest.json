@@ -1,0 +1,145 @@
+{
+  "format": 1,
+  "site": {
+    "commit": "241fcdc4a58da875d5563d693b802ac144ceb505",
+    "stage": "review"
+  },
+  "built": "2026-12-11T19:42:19.223Z",
+  "mediaBase": "https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com",
+  "langs": [
+    "el",
+    "en"
+  ],
+  "htmlClass": "FQ64Ua_variable",
+  "css": [
+    {
+      "id": "site",
+      "file": "assets/css/site.css"
+    }
+  ],
+  "fonts": [
+    "assets/fonts/Manrope_300-s.p.3_i-1chjk1p50.woff2",
+    "assets/fonts/Manrope_400-s.p.0vhn1v_kruahw.woff2",
+    "assets/fonts/Manrope_500-s.p.15au-k2gyhezi.woff2",
+    "assets/fonts/Manrope_600-s.p.3_lta9aisipqx.woff2",
+    "assets/fonts/Manrope_700-s.p.34l40ov1qesqp.woff2"
+  ],
+  "counts": {
+    "el": 178,
+    "en": 178
+  },
+  "files": {
+    "enquiry-pages.php": {
+      "bytes": 11794,
+      "sha256": "991ce6f07b05523856c89bef65b6ea89884fb9d9c5145ed2e355756bf25bbdc8"
+    },
+    "enquiry-selections.php": {
+      "bytes": 3470126,
+      "sha256": "f4bd8169e1f1df74bf2ff412fc9ef7ad1505315020756e87d70dcd44748c22d6"
+    },
+    "enquiry.json": {
+      "bytes": 2404,
+      "sha256": "7a867ca66d69700aa482b2fb4093a7f897637cc48248742b1b117a4ff7cf994b"
+    },
+    "frags.idx.php": {
+      "bytes": 300,
+      "sha256": "e301abe7cdbfc49631176bebb9f75df8a90eafceae29599ad64fde3bd3742df5"
+    },
+    "frags.pack": {
+      "bytes": 4929,
+      "sha256": "9bbee9641418a7ee504d2bd210a512e4fbd871721b30a3e9f5500d1bc9e97541"
+    },
+    "messages-el.json": {
+      "bytes": 36476,
+      "sha256": "20c5808c0d97e451de036b7a9bc3b1a935d8f2d83aa6407b6edeea263eacab44"
+    },
+    "messages-en.json": {
+      "bytes": 25065,
+      "sha256": "e7491a2bb4bf59e926b7176356ae6c7eb3f2f2c2d8d68312ef16936728f7b050"
+    },
+    "pages-el.idx.php": {
+      "bytes": 9775,
+      "sha256": "4ade873b429cb4002e5a5c3a52b4253be51338d6e10f8e107a06ba99f747cdb2"
+    },
+    "pages-el.pack": {
+      "bytes": 832797,
+      "sha256": "0fc257cb0420883ad38e489cffcdb7531197fb109fd3c54fb88a8e49bc1aeb83"
+    },
+    "pages-en.idx.php": {
+      "bytes": 9764,
+      "sha256": "6d95328127463a213a8031229bdbdae665c26c135c8dff1c755af28608277f22"
+    },
+    "pages-en.pack": {
+      "bytes": 708988,
+      "sha256": "2980dbc89bb7cebe8f81c136e399206503ab9146700cb4e1804eb8a6b0e55619"
+    },
+    "redirects.json": {
+      "bytes": 4931,
+      "sha256": "5a8ad9daae21b590d1bbad06cbd4734c2b2365d76bcf3b1a834b07207a5429b5"
+    },
+    "search-cards-el.json": {
+      "bytes": 222266,
+      "sha256": "6118ec63eb5d060e0163a6d21225f683db16187860f5d8f5796a5c49ebef7174"
+    },
+    "search-cards-en.json": {
+      "bytes": 207131,
+      "sha256": "939596dd11dab675400a63c5bee132682b8acc4004102e3e3189e9e14e7a060c"
+    },
+    "search-el.json": {
+      "bytes": 58971,
+      "sha256": "eb49aee42277acb383d1288a2c35c828088f75a4b2877c360be396b6720073a0"
+    },
+    "search-en.json": {
+      "bytes": 49274,
+      "sha256": "f2c0d0ddb6d1bd683c9e24441413cd2ebd17bf1163ad93bb3ed54651a002316b"
+    },
+    "shell-el.json": {
+      "bytes": 8328,
+      "sha256": "cb05005bc17b40851b501c9babef7220fe893a31decbd6bb1d18b17d0a259b47"
+    },
+    "shell-en.json": {
+      "bytes": 8082,
+      "sha256": "e81cd9b39e3c63b0f6eb1dd11392f2d5cb5b6e6d8d7b4e55a5046a218810ba9c"
+    }
+  },
+  "catalogue": {
+    "mode": "design-pilots",
+    "config": {
+      "tiles": "florim-sensiterre",
+      "sanitary": "ceramica-cielo-itaca",
+      "furniture": "ceramica-cielo-ares",
+      "mirrors": "antonio-lupi-collage",
+      "enclosures": null,
+      "accessories": "decor-walther-brownie",
+      "taps": "fantini-nostromo",
+      "natural-materials": "euval-matheria",
+      "parquet": "original-parquet-impregnati",
+      "wall-panels": "4design-arch",
+      "kitchens": "scavolini-poetica",
+      "wellness": "effe-yoku",
+      "radiators": "tubes-terre",
+      "shading": "mutina-emisferi"
+    },
+    "sourceFiles": {
+      "enquiry-pages.php": "cf99edff8b7355633aaa60d8c12a973399af6b8ce54bfe89b852066775bcc287",
+      "enquiry-selections.php": "cda38cae3f9bb27c3c9190276f7af85902306ee0f7024a9e74fca42e60df5a50",
+      "enquiry.json": "7a867ca66d69700aa482b2fb4093a7f897637cc48248742b1b117a4ff7cf994b",
+      "frags.idx.php": "054ada2f833d3674147c017f866355a8f090b2a671416933c0ba4a80aaa6047c",
+      "frags.pack": "9bbee9641418a7ee504d2bd210a512e4fbd871721b30a3e9f5500d1bc9e97541",
+      "messages-el.json": "20c5808c0d97e451de036b7a9bc3b1a935d8f2d83aa6407b6edeea263eacab44",
+      "messages-en.json": "e7491a2bb4bf59e926b7176356ae6c7eb3f2f2c2d8d68312ef16936728f7b050",
+      "pages-el.idx.php": "8f302a1dbfd599c62c9ab187533abbbf4bc9e535e450371d9646c0271a6bd365",
+      "pages-el.pack": "dfb472d2e5dbb7270ee9502119c5461ae09dfadbc71731bd9aed734b886fde42",
+      "pages-en.idx.php": "c47ab820dd9cda703ddbb206dfdc2327dbdafb16958005d28cac9091bec076e7",
+      "pages-en.pack": "8a321d5c76277c5e4123188be64006c88d8b56b3e4a65bf693dc2965e4e3c1f2",
+      "redirects.json": "7946e6b8e7be340e7e6ae5548acbff281bab6d37810fe05f5f446f10932e9c1c",
+      "search-cards-el.json": "689b8cf3a08fa39f7078e64de1f0ccd28546c10719c97e68e25e130084841e64",
+      "search-cards-en.json": "4312cc8035731c488793f004f25d1b92b7c5220fe6b7941edc3b1b07ac39de10",
+      "search-el.json": "2fc815fd16d288b4b1b84881a9656ae2ef9168fcdd8634a8257e5405d1e44dbd",
+      "search-en.json": "e19474c637a40178c5c02bc161f4df1a5f7dbc1ee5c97aab9f5c3543c59f62c4",
+      "shell-el.json": "a021311d4efd194587fb6df3824c49e8e355b9391763f4aa7869bd23911c67ec",
+      "shell-en.json": "5f1e62d5416e321cff996d78dfb9acf3cb30944b46ca03113c3c9f42a0e7f60d"
+    }
+  },
+  "version": "241fcdc4-pilots-7b40b7b9"
+}
