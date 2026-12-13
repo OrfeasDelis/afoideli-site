@@ -87,6 +87,10 @@
 			"command": "wp afd import --collection=florim-i-filati"
 		},
 		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=ceramica-sant-agostino-lunaris"
+		},
+		{
 			"step": "runPHP",
 			"code": "<?php require '/wordpress/wp-load.php'; delete_transient( 'pll_activation_redirect' );"
 		},
