@@ -21,6 +21,15 @@ family's lock, `docs/locks/tile-collection.md`, is completed and pinned on this 
 pull request merged at that minute is #12, and that is how it was read. He wrote no comment and no review on #12. The
 check workflow on `main` at `1fc9af4` passed. Pull request #9, Gemini's proposal, is closed without being merged.
 
+**What he had seen.** He wrote those words in a new chat. The session of his other chat, which built the page,
+recorded this in pull request #13: four minutes before the merge, at 21:02 Athens time, he wrote there "Playground
+preview does not work in my phone by the way". He had the pull request's description and the screenshots that
+session sent him, GPT's design beside the built page at 1440 px and at 390 px. He had not opened the preview on his
+phone; whether he opened it on a computer is not known. So the merge approves a page he had seen as screenshots.
+
+**Two pull requests wrote this entry.** #13 and #14 were opened nine seconds apart, by those two sessions, for this
+one step, and each holds a D-037. He merges one and closes the other; only the merged one's entry stands.
+
 **What the merge approved.** The page as built, with the points that #12 left to him as #12 described them. Its
 section "What you still decide" began: "The build does what is written after each point until you say otherwise."
 It listed:

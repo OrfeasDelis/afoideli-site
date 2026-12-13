@@ -2,10 +2,11 @@
 
 Updated 2026-12-13, on the branch `tile-collection-lock`: the tile collection page's lock (step 7). The owner merged
 the build, pull request #12, at 21:06 Athens time (D-037). The lock's document is complete, the data file's lists
-match the template, and `npm run locks:pin` fixed it as version 1 on D-037. The branch is committed and not yet
-pushed: the coordinating session reviews it and opens its pull request, which the owner reads and merges. Before it:
-#12, the build (D-030 to D-036); #10, GPT's proposal (D-027); #11, the picture upload (D-026); #6, the search rules
-(D-021 to D-025). The next session starts here.
+match the template, and `npm run locks:pin` fixed it as version 1 on D-037. Its pull request is #14, open for the
+owner. **Two pull requests hold this step:** the session of the owner's other chat opened #13 for it nine seconds
+before #14, and only one can be merged ("In progress"). Before it: #12, the build (D-030 to D-036); #10, GPT's
+proposal (D-027); #11, the picture upload (D-026); #6, the search rules (D-021 to D-025). The next session starts
+here.
 
 ## Phase
 
@@ -201,8 +202,10 @@ Say these plainly to the owner. None of them has run.
   slugs, lead to English addresses that do not exist yet.
 - **A server.** Nothing was deployed. The deploy job has never run; its shell blocks were only syntax-checked.
 - **DDEV.** The config was written from DDEV's documentation and never started.
-- **The owner's eyes on imported records.** The tile collection pages were looked at in Chrome by the build session
-  only, on the test site and through the preview link of pull request #12.
+- **The owner's eyes on the built page.** The tile collection pages were looked at in Chrome by the build session
+  only, on the test site and through the preview link of pull request #12. The owner merged #12 from its description
+  and the screenshots sent to him: four minutes earlier he had written in his other chat that the preview did not
+  work on his phone (D-037, open question 19). No session has opened the preview on a real phone.
 - **A lock against a published record.** The tile collection is locked, but no record is published, so
   `publish.requires` has held on none yet.
 - **The lock read by a session that adds a collection.** No tile collection has been collected from the lock yet.
@@ -242,9 +245,22 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-- **The tile collection's lock**, on the branch `tile-collection-lock`, committed and not pushed. The coordinating
-  session reviews it and opens its pull request; the owner reads the lock and merges it. Until then no other family
-  is merged (`docs/locks/README.md`).
+- **The tile collection's lock**, in pull request #14 (branch `tile-collection-lock`), open for the owner. Until a
+  lock is merged no other family is merged (`docs/locks/README.md`).
+- **A second pull request for the same step.** Pull request #13 (branch `lock-tile-collection`) was opened on
+  13 December 2026 at 19:34:35 UTC by the session of the owner's other chat, which had built the page (its own D-037
+  records no word of his to it about the merge); #14 was opened at 19:34:44 UTC by the session he wrote "Ok i merged
+  the last pull request" to. This session had looked at `main` and at the open pull requests a minute before it
+  pushed, and neither branch was on GitHub until that minute. Both write D-037 and pin the lock as version 1, so
+  only one can be merged: the owner merges one and closes the other. What differs, read from both branches:
+  - #14 corrects the data file's lists against the template's code (11 paths the page does not read removed, one
+    added, `collect` completed), corrects three sentences of the specification and brings its status up to date
+    before pinning it, and rests its search lines on an independent check of the merged pages, which found that the
+    theme's own stage decides indexing (open question 18). #13 has none of these: it pins the specification as
+    `main` has it and keeps the draft's list of record paths.
+  - #13 records what the owner had seen when he merged and his report that the preview does not work on his phone,
+    with that session's tests of the preview. #14 took the first two from it (D-037, open question 19); the tests of
+    the preview stay that session's.
 
 ### What the next session needs to know
 
@@ -313,7 +329,9 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner reads the lock and merges it**, in its own pull request: `docs/locks/tile-collection.md`, and D-037.
+1. **The owner reads the lock and merges one of its two pull requests**, #14 or #13, and closes the other
+   ("In progress"): `docs/locks/tile-collection.md`, and D-037. He has not yet seen the built page on his phone
+   (open question 19); the lock fixes its layout, so he may want to see it first.
 2. **SensiTerre's 49 photographs**, on his computer, by the steps at the end of
    `docs/design/pages/TILE_COLLECTION.md`.
 3. **The product sheet** is the next family (`docs/page-workflow.md`, "Order"). It starts with a design by GPT or
@@ -393,6 +411,10 @@ Phase 1. It does not block the design work.
     and, if it touches a pinned file, a new pin of the lock. Also: once the theme's stage says production, pages the
     pack still draws can be indexed whatever their record's status (a draft product's page was, in the independent
     check).
+19. **The preview on a phone.** As pull request #13 records, the owner wrote in his other chat on 13 December 2026 at
+    21:02 Athens time: "Playground preview does not work in my phone by the way". Which phone, which browser and
+    what the screen showed are not known; that session asked him, and offered a preview that opens like an ordinary
+    web page. Neither is answered. Until one works, he sees a built page as screenshots only.
 
 ## Known gaps in what exists
 
@@ -448,6 +470,10 @@ Phase 1. It does not block the design work.
   imported page to another collection may lead to "Not found" there (D-034).
 - Two build sessions can work in the same hours without seeing each other. On 13 December 2026 both built a kit for
   the designers; the unmerged one was dropped (D-022). `CLAUDE.md` now tells a session to look at `main` and at the
-  open pull requests before it builds and before it pushes.
+  open pull requests before it builds and before it pushes. That was not enough: the same evening two sessions wrote
+  the tile collection's lock in the same half hour and opened #13 and #14 nine seconds apart.
+  Looking cannot see a branch that is still only on a session's machine. The session's advice, not a rule yet: a
+  session pushes its branch before it builds, so that the next one sees it; and the owner gives one step to one chat.
+  A change to `CLAUDE.md` is his.
 - `npx tsc --noEmit` reports 11 errors, ten in `tests/fixtures/` and one in `scripts/media-pull.ts`, all in code
   that came over from the earlier build. It is not part of `npm run check`.
