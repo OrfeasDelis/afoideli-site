@@ -19,13 +19,18 @@ not decided, and the build does what is written here until he does.
 | Pilot | Florim SensiTerre, `content/collections/florim-sensiterre.json` (`docs/design/PILOTS.md`) |
 | Design status | Approved: pull request #10 merged by the owner on 13 December 2026 (D-027) |
 | Data status | Schema version 2 (D-028, D-029): the room gallery, the colours' base colour and texture, and the article a photograph shows are in the record. The pilot has its base colours and textures and the articles its two photographs show; its gallery is still those two photographs |
-| Implementation status | Step 5 built on 13 December 2026: the page as the server sends it (`inc/tile-collection.php`, `views/tile-collection.php`, `assets/css/tile-collection.css`; D-030, D-031), its script (`assets/js/tile-collection.js`, D-032), the request band's answers from the record (D-033) and a preview with imported records (D-034). The selection's address uses the site's short names (D-036). Requests for an article, a question and a file send. Approved: pull request #12 merged by the owner on 13 December 2026 (D-037). Locked: `docs/locks/tile-collection.md` |
-| Last reviewed | 13 December 2026, after pull request #12 was merged into `main` (D-037), for the family's lock |
+| Implementation status | Step 5 built on 13 December 2026: the page as the server sends it (`inc/tile-collection.php`, `views/tile-collection.php`, `assets/css/tile-collection.css`; D-030, D-031), its script (`assets/js/tile-collection.js`, D-032), the request band's answers from the record (D-033) and a preview with imported records (D-034). The selection's address uses the site's short names (D-036). Requests for an article, a question and a file send. Approved: pull request #12 merged by the owner on 13 December 2026 (D-037). Locked: `docs/locks/tile-collection.md`. Changed by D-038 on 14 December 2026, in pull request #15: the tile picture follows the chosen article's surface and shows on every width, and «Λεπτομέρεια» is gone |
+| Last reviewed | 14 December 2026, for D-038 (pull request #15) |
 
 ### Decided by the owner
 
 Each is an entry of `docs/DECISIONS.md`, with his words. They hold over anything below.
 
+- **The tile's picture follows the selection, on every screen (D-038).** "We need a feature for the sensi terre
+  collection. When selecting grana/rigatini etc i need the photos to also switch. In general just like a configurator
+  of the very tiles of each collection in the future as well when those are available of course". He wrote it on
+  14 December 2026. How it is read, and the six choices that build it, are the session's and await him (D-038): they
+  are section 4's "The tile picture".
 - **The build, as built (D-037).** "Ok i merged the last pull request": he merged pull request #12 on 13 December 2026
   at 21:06 Athens time. His merge approves the page as built. The points below that he did not answer in words stay
   his to change.
@@ -179,10 +184,10 @@ The heading «Χρώματα και υφές» / "Colours and textures" (`h2`). 
 | The palette | One slab per base colour, in the order each base first appears in `colours[]`, named by the base, with the swatch of the first colour of that base | `colours[].base`, `colours[].swatch` |
 | The chosen base colour | Its name as an `h3` («Sabbia») | `colours[].base` |
 | The textures of that base | One round swatch per colour of that base, named by its texture, in `colours[]` order | `colours[].texture`, `colours[].swatch` |
-| The material picture | The chosen colour's swatch, larger, with «Λεπτομέρεια» to open it whole, and «Επαναφορά» to return to the first selection | `colours[].swatch` |
+| The tile picture | The chosen tile, larger (below, "The tile picture"); a tap on it opens it whole. «Επαναφορά» returns to the first selection | `material.<colour>.<surface>.src`, `colours[].swatch` |
 
-**Without them** (147 tile records): one row of colour swatches named by `colours[].name`, no texture row. The
-material picture and «Λεπτομέρεια» are the same. The `h3` is the chosen colour's name. A record whose colours carry
+**Without them** (147 tile records): one row of colour swatches named by `colours[].name`, no texture row. The tile
+picture is the same. The `h3` is the chosen colour's name. A record whose colours carry
 `group` keeps it as what it is, the word for its options (below, "Fields that look alike"), and is not grouped by it.
 
 | | |
@@ -191,8 +196,31 @@ material picture and «Λεπτομέρεια» are the same. The `h3` is the ch
 | Absent | No colours (kronos-crush): the section and its link are left out. One colour (5 records): shown plainly, with no choice to make. A colour with no swatch: its name on the theme's placeholder |
 | Option states | `colours[].status`: `documented` plain; `unavailable` crossed out with the words «Δεν διατίθεται», not selectable; `unknown` with «Κατόπιν ερωτήματος», selectable, and its cells ask a question. No tile record has a colour that is not documented today |
 | Without script | Every colour and texture is a radio button in a `fieldset` with a legend; the page reads in full |
-| Phone | Three slabs across and two rows; «Λεπτομέρεια» opens the swatch whole. Wider screens keep the material picture beside the tables |
+| Phone | Three slabs across and two rows; then the tile picture, the content's width and at most half the screen tall; then the chosen colour's heading and its textures. A tap on a base colour above it or a texture below it changes the picture beside the tap. Wider screens keep the picture beside the tables |
 
+**The tile picture** (D-038, awaiting the owner). The material picture of the proposal, renamed for what it shows.
+
+1. **Which picture.** For the chosen colour and, when an article is chosen, its surface: the record's
+   `material[colour][surface].src` where it is a file; else the colour's `colours[].swatch`; else the placeholder with
+   «Εικόνα σε αναμονή». A colour chosen with no article (a colour with no code) shows its swatch. The slabs of the
+   palette and the round texture swatches keep `colours[].swatch`.
+2. **Its alternative text.** «base · texture» («Sabbia · Naturale»), or the colour's name; where the picture is the
+   record's picture of that colour in that surface and a different file from the colour's swatch, then the surface's
+   printed name after it («White · Kry»). A record without surfaces adds none. The viewer's bar shows the same words.
+3. **Where.** On a phone, inside `.tc-work` before the textures: after the palette, above the chosen colour's
+   heading, with `--s-row` between it and the heading. It keeps the 4:5 frame (`aspect-collection-card`, cover) at the
+   content's full width and is never taller than half the screen (`50svh`): where half the screen is less than 4:5 of
+   the width, the frame is that much flatter (390 × 844: 354 × 422 px; 600 to 760 px wide on a screen 844 px tall: 422
+   px tall). Not held in view. From 761 px it stands beside the tables as the proposal draws it, held in view. In the
+   comparison it is hidden. Without script it stands above the tables at every width.
+4. **While it loads.** When the address changes, the picture shown before is hidden at once and the frame shows its
+   ground; the new one fades in over `duration-base` once it has loaded (no fade under reduced motion). A picture that
+   fails shows «Εικόνα σε αναμονή». A choice that keeps the same file changes nothing.
+5. **From the server.** The page opens with the picture of its selection (the first, or a valid `?col&sur&cod`).
+   Each article's radio button carries `data-picture` and `data-picture-alt` where rule 1 gives a picture that is not
+   the colour's swatch; the script reads them, and otherwise the colour's swatch and words, as before. SensiTerre's
+   `material` holds its swatches' own files, so its page carries none.
+6. **The saved list** carries the picture the page shows for the chosen article.
 ### 5. Sizes and codes (`#sizes`)
 
 The heading «Μεγέθη και κωδικοί» / "Sizes and codes" (`h3`, inside the range section).
@@ -374,7 +402,7 @@ the record and is not here.
 | Actions | Ζητήστε δείγματα / Προσθήκη στη λίστα επιλογών / Αίτημα | Request samples / Add to shortlist / Enquiry |
 | Page links | Σε αυτή τη σελίδα: Χρώματα / Μεγέθη και κωδικοί / Προϊόντα / Τεχνικά στοιχεία / Αίτημα | On this page: Colours / Sizes and codes / Products / Technical data / Enquiry |
 | Range | Χρώματα και υφές / Χρώμα / Υφή | Colours and textures / Colour / Texture |
-| Range | Λεπτομέρεια / Λεπτομέρεια υλικού / Επαναφορά | Material detail / Material detail / Reset |
+| Range | Λεπτομέρεια υλικού / Επαναφορά | Material detail / Reset |
 | Sizes | Σύγκριση μεγεθών / Μεγέθη και κωδικοί | Compare sizes / Sizes and codes |
 | Sizes | Μέγεθος / Όλα τα μεγέθη / Πάχος / Επιφάνεια / Κωδικός | Size / All sizes / Thickness / Surface / Code |
 | Sizes | Κωδικός · Χρώμα / Πίσω στην επιλογή | Code · Colour / Back to selection |
@@ -388,7 +416,9 @@ the record and is not here.
 | Files | Ζητήστε το PDF | Request PDF |
 | Request band | Ρωτήστε για το <name> / Το αίτημά σας | Ask about <name> / Your enquiry |
 
-The proposal labels «Λεπτομέρεια» "Material detail" in English for both the button and the dialog. «Εξωτερικοί χώροι» /
+«Λεπτομέρεια υλικού» / "Material detail" names the tile picture's link and its viewer. The proposal's link
+«Λεπτομέρεια», shown where the picture had no room, is gone (D-038): the picture now stands at every width and is
+itself the link. «Εξωτερικοί χώροι» /
 "Outdoors" is the build's, for `outdoor`, which 71 tile records hold and SensiTerre does not; listed for the owner.
 «Δεν διατίθεται» and «Κατόπιν ερωτήματος» are `docs/rules/content.md`'s.
 
@@ -399,7 +429,7 @@ The proposal labels «Λεπτομέρεια» "Material detail" in English for 
 | Room photograph (hero, card, portraits, wide, gallery) | The room gallery | The record's `alt`: what the room is and what the tile is where the maker's evidence names it («… με δάπεδο SensiTerre Sabbia 120x120 cm Matte»). Written by a person who has looked at the photograph, in the sidecar, in both languages. A photograph whose tile no source names says the room and «SensiTerre», not a colour | Sidecar `media.*.alt` |
 | The same, as a link | The gallery's link | `aria-label` «Προβολή φωτογραφίας · <alt>» | Label and record |
 | Base-colour slab and texture swatch | The palette | Empty (`alt=""`): the colour's name is text beside it | – |
-| Material picture | Beside the tables | «<base> · <texture>» («Sabbia · Naturale»), or the colour's name without textures | `colours[].base`, `.texture`, `.name` |
+| Tile picture | Above the textures on a phone, beside the tables from 761 px | «<base> · <texture>» («Sabbia · Naturale»), or the colour's name without textures; where it is the record's picture of the colour in the chosen surface and not the swatch's file, the surface's printed name after it («White · Kry») | `colours[].base`, `.texture`, `.name`, `surfaces[].name` |
 | Product picture | The product cards | The product's `media.card.alt`, which names the product and its kind («Cubo Cotone-Rosato-Mattone, διακοσμητικό») | Product record |
 | Logo, icons | Shared parts | Empty, beside their names | – |
 
@@ -416,8 +446,10 @@ Amaranto. That is in the product record, not this page's; it is listed for the o
 - **`facts` and `keyFacts`.** `keyFacts` are label and value rows; `facts` are lines without a label.
 - **`summary` and `intro`.** The opener shows `summary`. `intro` (two sentences) is not shown on this page: the
   proposal drops it. It stays the record's, for other pages.
-- **The colour's swatch and `material`.** `colours[].swatch` is the picture of the colour. `material[colour][surface]`
-  is a close-up per colour and surface; the approved page does not use it.
+- **The colour's swatch and `material`.** `colours[].swatch` is the picture of the colour: the slabs, the round
+  swatches and the tile picture where nothing else is held. `material[colour][surface].src` is a picture of the colour
+  in one surface; the tile picture shows it for the chosen article's surface where it is not the swatch's own file
+  (D-038). Its `swatch` key is not read.
 
 ## Sparse records to test on
 
@@ -454,7 +486,7 @@ gives at least one value.
 | `formats` rows | 138 | 10 have none; up to 37 rows; 85 have rows where some colour has no code; 2 have a row with no code at all |
 | `formats[].label`, `.note`, `.grip`; `formatLegend` | 1 | mutina-din |
 | A surface with no rows | 1 | mutina-faces-figures |
-| `material` | 77 | Not used by the approved page |
+| `material` | 77 | Read since D-038. On 71 every picture is the colour's swatch's own file, so the page is as before. On 6 a picture differs from the swatch: Sant'Agostino Lunaris (12 of 12 pairs), Kronos Le Reverse (8 of 12), Kronos Nativa (3 of 7), Kronos Pierre Vive (4 of 8), Mutina Din (7 of 15) and Mutina Faces & Figures (4 of 8). The first four have codes to choose; Din and Faces & Figures have none, so their picture follows the colour |
 | `technical` | 137 | One column on 65, several on 72 |
 | `downloads` | 139 | All offered on request; none has a file |
 | Products | 124 | 24 have none; up to 15. Types: Decor 204, Mosaic 95, Skirting board 74, Step 40, and 25 others |
@@ -489,7 +521,7 @@ editorial** (Afoi Deli writes it), **Unknown** (no source states it: the page sh
 | Range | Base colours | New, the maker states it | `colours[].base` (D-028) | Six: Florim's colour headings |
 | Range | Textures | New, the maker states it | `colours[].texture` (D-028) | Four: the catalogue's surfaces; the tie of the six plain colours to Naturale is read from Florim's article names (below) |
 | Range | Colour names, swatches, states | Exists | `colours[].name`, `.swatch`, `.status` | 16, all documented |
-| Range | Material picture | Exists | `colours[].swatch` | 16 |
+| Range | Tile picture | Exists | `material.<colour>.<surface>.src`, else `colours[].swatch` (D-038) | 16 swatches; its `material` holds the same 16 files |
 | Sizes | Tables by texture | Derived | `colours[].texture`, `formats` | Four tables |
 | Sizes | Surfaces | Exists | `surfaces[].id`, `.name` | 6 |
 | Sizes | Size, thickness, code | Exists | `formats.<surface>[].format`, `.thickness`, `.codes.<colour>` | 21 rows, 120 codes |
@@ -589,10 +621,18 @@ itself in English; the blueprint gives the Greek only. Today's pack title is «S
 | Without script | Every code and table readable | Verified: 120 codes for the pilot; on all 148 tile records every code of the record is in the HTML once |
 | The acceptance case | 781549, then 781494 with the notice | Verified in Chrome: the line, the address, the language link and the saved list carry 781549; Carbone gives 781494 with the notice; the request's chip carries 781494 and not 781549, and the request sends (D-036) |
 | A selection's address, in both languages | Opens on it; a wrong code opens the first selection | Verified, by the server and by the script: a right address in each language, a wrong colour, a wrong surface, a half address, a code alone, junk |
-| Keyboard and reduced motion | Palette, tables and viewer by keyboard; focus returns; no smooth scrolling | Verified in Chrome: arrow keys move base colour, texture and code; Enter opens a photograph, focus goes to «Κλείσιμο», Escape closes and returns focus to the photograph; the material detail the same; «Σύγκριση μεγεθών» moves focus to the heading and «Πίσω στην επιλογή» back. With reduced motion the arrows move the row at once |
+| Keyboard and reduced motion | Palette, tables and viewer by keyboard; focus returns; no smooth scrolling | Verified in Chrome: arrow keys move base colour, texture and code; Enter opens a photograph, focus goes to «Κλείσιμο», Escape closes and returns focus to the photograph; the tile picture's viewer the same; «Σύγκριση μεγεθών» moves focus to the heading and «Πίσω στην επιλογή» back. With reduced motion the arrows move the row at once |
 | Every tile collection, script on | No console error | Verified: all 148 in both languages, the script's selection line equal to the server's |
 | Head tags and structured data | As "Search and publication", on the pilot and a sparse record | Built (D-031); parsed and read against the page on the pilot and kronos-crush. No validator could be reached |
 | The gallery with 51 photographs | Only the first loaded at once | Pending: needs the 49 photographs |
+| The tile picture follows the selection (D-038), 390 and 1440 px, Greek and English | SensiTerre: Sabbia Naturale, Grana, Rigatino, Cannettato, then Mattone Cannettato and Cotone Naturale, each its swatch, painted once loaded, between the palette and the heading on a phone | Verified in Chrome on the test site, 14 December 2026 |
+| A picture by surface (D-038) | Lunaris: White in Nat, Kry and Plissè; a change of colour keeps the surface. Le Reverse: all 12 pairs, 4 of them the swatch with no surface in the alt | Verified in Chrome at 390 and 1440 px |
+| The server's picture equals the script's (D-038) | On a freshly loaded page the picture's address, link and alt equal the HTML's, and the selection line too | Verified: all 148 tile collections in both languages, 292 pages with a picture, no difference and no console error |
+| A selection's address without script (D-038) | `?col=white&sur=kry&cod=CSALUNWK12` holds the Kry picture and «White · Kry»; a wrong or half address the first selection's | Verified with plain requests, in Greek and English |
+| While a picture loads (D-038) | With the store's answer delayed 1.5 s, the frame shows its ground and never the previous tile; the new one shows after. Under reduced motion no fade. A failed picture: the placeholder | Verified in Chrome |
+| The tile picture's viewer and keyboard (D-038) | A tap opens it whole with its words in the bar; Escape returns focus to it; arrows through the textures change it, focus visible | Verified in Chrome at 390 and 1440 px |
+| The comparison, Reset and the saved list (D-038) | The comparison hides the picture and «Πίσω στην επιλογή» brings it back; Reset returns to the first picture; the saved list shows Lunaris White Kry's picture | Verified in Chrome |
+| Widths 320 to 1050 px (D-038) | The frame within the page, no sideways overflow, nothing overlapping | Verified at 320, 360, 390, 600, 760, 761 and 1050 px. Not seen on a real phone, in Safari or Firefox, or by touch |
 
 ## Adding SensiTerre's 49 photographs, on the owner's computer
 

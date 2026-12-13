@@ -9,7 +9,7 @@ designed and built on Florim SensiTerre.
 | Records | Collection records with `category: tiles` (148 on 13 December 2026), and the product records whose `collection` is one of them, for their cards |
 | Pilot | Florim SensiTerre, `florim-sensiterre` |
 | Specification | `docs/design/pages/TILE_COLLECTION.md` |
-| Approved | The design: pull request #10, merged 13 December 2026, "I'd go with gpt's approach. So go with that" (D-027). The build: pull request #12, merged by the owner on 13 December 2026 at 21:06 Athens time; his words, "Ok i merged the last pull request" (D-037) |
+| Approved | The design: pull request #10, merged 13 December 2026, "I'd go with gpt's approach. So go with that" (D-027). The build: pull request #12, merged by the owner on 13 December 2026 at 21:06 Athens time; his words, "Ok i merged the last pull request" (D-037). Changed: the tile picture follows the selection on every screen, his words "When selecting grana/rigatini etc i need the photos to also switch" (D-038), pull request #15 |
 
 **What rests on his merge, not on his words.** Pull request #12 left these points to him and said that the build does
 what it describes until he says otherwise. He merged it without answering them, so his merge approved them as built.
@@ -25,6 +25,13 @@ None is decided in his words, and each stays his to change: by a new decision, t
 - The shape of the new record fields: the gallery, the base colour and the texture (D-028), and the rows that name
   what a photograph shows (D-029).
 - The build's choices in D-030 to D-035.
+- The six choices of D-038, which build his words of 14 December 2026, once he merges pull request #15: on a phone
+  the tile picture stands between the palette and the chosen colour's heading, in the 4:5 frame and never taller
+  than half the screen, and from 761 px where it stood; «Λεπτομέρεια» is gone, the picture being the link at every
+  width; the picture is `material.<colour>.<surface>.src` of the chosen colour and article, else the colour's
+  swatch, else the placeholder, and its alternative text names the surface where the picture is the surface's own;
+  while a picture loads its frame shows its ground, never the tile chosen before; the saved list carries the picture
+  the page shows; the preview also imports Sant'Agostino Lunaris.
 
 ## 1. What to collect
 
@@ -74,20 +81,34 @@ puts each in its slot, with its alternative text in Greek and in English.
 | `media.wide` | A wide room photograph | The room gallery, after the portraits | Not settled (below) | 0 or 1 | The same |
 | `media.gallery[]` | Every further room photograph the maker publishes (D-023) | The room gallery, last, in its order | Not settled (below) | All | The same |
 | `media.*.shown[]` | What a room photograph shows, from the maker's own list for it: each entry as printed, the article's code where exactly one article carries the title, no role unless the source prints one (D-029) | The caption under the photographs; the first selection | – | Every entry | – |
-| `colours[].swatch` | The colour, as the maker's own material picture | The base-colour slab, the round texture swatch, the material picture | Not settled (below) | One per colour | Empty in the palette; «base · texture», or the colour's name, as the material picture |
+| `colours[].swatch` | The colour, as the maker's own material picture | The base-colour slab, the round texture swatch, the tile picture where `material` holds no other picture for the chosen article's surface | Not settled (below) | One per colour | Empty in the palette; «base · texture», or the colour's name, as the tile picture |
+| `material.<colour>.<surface>.src` | The colour in one surface, as the maker prints it against an article of that colour and surface (D-038) | The tile picture, where the chosen article is of that colour and surface and the file is not the colour's swatch; its viewer | Not settled (below) | 0, or one per colour and surface the maker shows | The tile picture's: «base · texture», or the colour's name, then the surface's printed name («White · Kry») where the file is not the swatch's |
 
 A picture whose file an earlier slot already shows is left out of the room gallery. The page loads the first picture
 at once and the others when they are needed.
+
+**How `material` is supplied.** The collector lists the picture in `collection.images[]` like any other. The sidecar
+ties it to a colour in `optionImages`, with the `proof` that the maker prints the picture against that colour, and
+names in `surfaces` the surfaces, by the names `collection.surfaces[]` prints, whose articles the picture shows; the
+digest refuses a surface the record does not have (`scraping/README.md`, the sidecar's `optionImages`;
+`scripts/lib/digest/range.ts`, `mapRange`). Each entry that names surfaces becomes `material[colour][surface]` for
+every surface it names, `src` and `swatch` both the picture's address. An entry without `surfaces` is the colour's
+swatch only. Lunaris's sidecar is the example: «White» with `images/LUNARIS_WHITE_NAT_90180_S11_SCT2_M1_03.jpg` and
+`surfaces` «Nat», proved by the page «Lunaris white» printing that picture against its article «Lunaris white 90180»,
+which the sheet prints under its NAT column as code CSALUNWH18. A record whose maker prints no such picture holds
+none, and its page shows the colour's swatch; nothing more is asked of it.
 
 **Smallest side worth collecting.** Not settled: neither the template nor the picture pipeline gives a smallest size,
 so it waits for the owner. What is known:
 
 - The row of room photographs draws a photograph at most 975 × 650 px, on screens 1,560 px wide or more (7.5 of 12
   columns of the 1,560 px page, in a 3:2 frame). From 761 to 1,050 px the frame is 4:5 and at most about 583 × 729 px.
-- The viewer shows a room photograph, and «Λεπτομέρεια» the material picture, as large as the screen allows. The
-  template sets no upper size there and offers no larger file for sharp screens.
-- The material picture is drawn at most about 588 × 734 px, a slab at most about 231 × 289 px, a round swatch at
-  64 × 64 px. All three use the same file, the colour's swatch.
+- The viewer shows a room photograph, and the tile picture's viewer the tile picture, as large as the screen allows.
+  The template sets no upper size there and offers no larger file for sharp screens.
+- The tile picture is drawn at most about 588 × 734 px beside the tables, and on a phone the content's width and at
+  most half the screen tall (714 × 422 px at 760 × 844); a slab at most about 231 × 289 px, a round swatch at
+  64 × 64 px. The slab and the swatch use the colour's swatch; the tile picture uses it too, or
+  `material.<colour>.<surface>.src` where that is another file (D-038).
 - The digest writes every picture at most 1,600 px on its longest side and never enlarges one (`MAX_SIDE`,
   `scripts/lib/digest/media.ts`).
 - The pilot: hero 1,600 × 1,066 px, card 1,066 × 1,600 px; its 16 swatches 1,600 px on their longest side, 802 to
@@ -136,8 +157,8 @@ Phone: the proposal's layout at 390 px. Wide screen: from 1,051 px.
 | 1 | Breadcrumb: Αρχική › category › sub-category › name | Always | No `sub`: the trail goes from the category to the name | The shorter trail with «…», above the photographs | The whole trail |
 | 2 | Opener: room gallery and introduction (maker, the one `h1`, one sentence, facts, two actions) | Always | No picture: «Εικόνα σε αναμονή» in the photograph's place. One picture: no count and no arrows. No fact row: no facts list | Photographs first, then the introduction. Swipe or arrows | Photographs and introduction side by side |
 | 3 | Page links, «Σε αυτή τη σελίδα» | Two or more links remain | Each link goes with its section | The row scrolls sideways | One row |
-| 4 | Colours and textures (`#range`) | At least one colour | Left out, with its link. One colour: shown plainly | Three slabs across; «Λεπτομέρεια» opens the swatch whole | Six slabs across; the material picture beside the tables |
-| 5 | Sizes and codes (`#sizes`) | `formats` has a row | The tables, the comparison and the selection are left out; the sentence under them stays | The one-colour view; the comparison scrolls inside a labelled region, the size column pinned | Beside the material picture |
+| 4 | Colours and textures (`#range`) | At least one colour | Left out, with its link. One colour: shown plainly | Three slabs across; the tile picture under them, then the chosen colour's heading and its textures (D-038) | Six slabs across; the tile picture beside the tables |
+| 5 | Sizes and codes (`#sizes`) | `formats` has a row | The tables, the comparison and the selection are left out; the sentence under them stays | The one-colour view; the comparison scrolls inside a labelled region, the size column pinned | Beside the tile picture |
 | 6 | Decors and special pieces (`#products`) | At least one product | Left out, with its link | Two cards across | Four cards across |
 | 7 | Technical data and files (`#documents`) | `technical` or `downloads` | Left out, with its link | The property column pinned; the table scrolls inside a labelled region | The same |
 | 8 | Showrooms | Always | – | Under the technical section | Under the technical section |
@@ -155,7 +176,7 @@ full: every colour, texture, size row and code is in the HTML, and the disclosur
 | Viewer | The whole screen; the photograph whole inside it | – |
 | Base-colour slab | 4:5; three across, six from 761 px | `aspect-collection-card`; "collection pages by family draw colours as 4:5 slabs" |
 | Texture swatch | Round; 44 px, 64 px from 761 px | `aspect-swatch`, `size-touch`, `size-swatch-lg`; "round finish swatches" |
-| Material picture | 4:5; hidden on phones; beside the tables from 761 px (3 : 5, then 5 : 7 from 1,051 px), kept in view | `aspect-collection-card` |
+| Tile picture | 4:5, cover. Below 761 px the content's width and at most `50svh` tall (flatter than 4:5 where that is less), `--s-row` above the colour's heading, not kept in view (D-038); beside the tables from 761 px (3 : 5, then 5 : 7 from 1,051 px), kept in view. Hidden in the comparison. While a new picture loads its frame shows its ground; it appears over `duration-base`, at once under reduced motion | `aspect-collection-card`, `--s-row`, `duration-base`, `easing-standard` |
 | Size tables | Rows at least 44 px high; each table scrolls inside its region | `size-touch` |
 | Product cards | Square picture; two across, four from 1,051 px | `aspect-*` 1:1 for model cards |
 | Technical table | At least 64 rem wide; the property column pinned | – |
@@ -170,6 +191,7 @@ full: every colour, texture, size row and code is in the HTML, and the disclosur
 | The opener's action | `enquiry.types` holds `samples` | «Ζητήστε δείγματα», or «Αίτημα» |
 | A colour's state | `colours[].status` | Plain; «Δεν διατίθεται», crossed out; «Κατόπιν ερωτήματος» |
 | A row's badge and note, the legend | `formats` rows' `label`, `note`; `formatLegend` | Shown, or not |
+| The tile picture by surface (D-038) | `material.<colour>.<surface>.src` of the chosen article's colour and surface, where it is not the colour's swatch's file | That picture, with the surface's name in its alternative text; or the colour's swatch |
 | A section shown or left out | Its fields, as "Sections" says | Shown, left out |
 
 No slot: no record is drawn differently by its name.
@@ -188,7 +210,8 @@ The same for every family (`docs/runbook.md`, "Changing the catalogue"). This fa
 - No template work: a record with `category: tiles` gets this page when it is imported (D-030).
 - In the sidecar, where the maker prints them: `bases` and `textures` (D-028); `pictured` for a photograph whose
   maker's list names what it shows (D-029); `gallery` for every further room photograph, each with its alternative
-  text in both languages (D-023, D-028).
+  text in both languages (D-023, D-028); `optionImages` entries that name `surfaces`, for a picture of a colour in a
+  surface (D-038).
 - New photographs go to the picture store by `docs/runbook.md`, "A collection with new pictures" (D-026).
 
 ### Before a record is published
