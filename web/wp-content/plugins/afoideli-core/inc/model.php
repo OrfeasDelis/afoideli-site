@@ -81,11 +81,30 @@ function afoideli_facet_taxonomies(): array {
 
 /** Every taxonomy of the catalogue, by name. */
 function afoideli_taxonomy_names(): array {
-	return array_merge( array_keys( afoideli_page_taxonomies() ), array_keys( afoideli_facet_taxonomies() ) );
+	return array( 'afd_brand', 'afd_category', 'afd_use', 'afd_format_group', 'afd_thickness', 'afd_finish', 'afd_install', 'afd_function' );
+}
+
+/**
+ * The post types' names, without their labels. Polylang asks for them on plugins_loaded, before init, when a label's
+ * translation may not be loaded yet (WordPress 6.7 and later log a notice for every request that does). The names are
+ * the keys of afoideli_post_types(); afoideli_taxonomy_names() is, the same way, the keys of afoideli_page_taxonomies()
+ * and afoideli_facet_taxonomies(). afoideli_register_model() says so in the debug log when they drift apart.
+ */
+function afoideli_post_type_names(): array {
+	return array( 'afd_collection', 'afd_product', 'afd_showroom' );
+}
+
+/** Whether the name lists are the keys of the lists with labels, in order. Called on init, when labels may load. */
+function afoideli_model_names_agree(): bool {
+	return array_keys( afoideli_post_types() ) === afoideli_post_type_names()
+		&& array_merge( array_keys( afoideli_page_taxonomies() ), array_keys( afoideli_facet_taxonomies() ) ) === afoideli_taxonomy_names();
 }
 
 /** Registers the post types and the taxonomies. Runs on init, and once on activation before the rules are flushed. */
 function afoideli_register_model() {
+	if ( defined( 'WP_DEBUG' ) && WP_DEBUG && ! afoideli_model_names_agree() ) {
+		_doing_it_wrong( __FUNCTION__, 'afoideli_post_type_names() or afoideli_taxonomy_names() no longer lists the names of the model.', '0.3.0' );
+	}
 	foreach ( afoideli_post_types() as $type => $def ) {
 		register_post_type(
 			$type,
