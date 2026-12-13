@@ -16,7 +16,8 @@
     "files": [
       "web/wp-content/themes/afoideli/inc/tile-collection.php",
       "web/wp-content/themes/afoideli/views/tile-collection.php",
-      "web/wp-content/themes/afoideli/assets/css/tile-collection.css"
+      "web/wp-content/themes/afoideli/assets/css/tile-collection.css",
+      "web/wp-content/themes/afoideli/assets/js/tile-collection.js"
     ],
     "slots": []
   },

@@ -63,9 +63,11 @@ Prices, stock, delivery times, discounts and ratings; a maker's own filters; awa
 ## 2. How the page is laid out
 
 One template draws every page of this family. Its files, in the data file's `layout.files`:
-`web/wp-content/themes/afoideli/inc/tile-collection.php` (the route, the model, the head),
-`web/wp-content/themes/afoideli/views/tile-collection.php` (the page's main element) and
-`web/wp-content/themes/afoideli/assets/css/tile-collection.css` (its sheet). The request band
+`web/wp-content/themes/afoideli/inc/tile-collection.php` (the route, the model, the head, and what the request band
+names for these pages), `web/wp-content/themes/afoideli/views/tile-collection.php` (the page's main element),
+`web/wp-content/themes/afoideli/assets/css/tile-collection.css` (its sheet) and
+`web/wp-content/themes/afoideli/assets/js/tile-collection.js` (its script: the photographs, the colours, the tables,
+the selection, the requests). The request band
 (`views/enquiry-band.php`) is the frame's and not in this lock. A new collection never brings a layout, a style or a script of its own.
 
 ### Sections
