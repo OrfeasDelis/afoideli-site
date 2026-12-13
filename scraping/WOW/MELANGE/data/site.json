@@ -1,0 +1,273 @@
+{
+  "slug": "wow-design-melange",
+  "category": "tiles",
+  "sub": null,
+  "options": "colours",
+  "copy": {
+    "summary": {
+      "el": "Κεραμικά πλακάκια τοίχου από λευκή μάζα, όπου τα χρώματα πλέκονται σε ένα ουράνιο τόξο από μεταβάσεις.",
+      "en": "White body ceramic wall tiles, where colors intertwine in a rainbow of transitions."
+    },
+    "intro": {
+      "el": "Κάθε κομμάτι συνδυάζει αρμονικά τις αποχρώσεις, σαν ηλιοβασίλεμα που σβήνει απαλά στη νύχτα.",
+      "en": "Each piece celebrates the harmonious fusion of shades, like a sunset gently fading into the night."
+    },
+    "source": "WOW, Melange collection page (en) and catalogue MELANGE: the summary from the page's PRODUCT line («WHITE BODY»), the uses table's wall uses and the second block's paragraph, printed also in the catalogue's introduction (PDF page 2): «Discover the new ceramic collection, where colors intertwine in a rainbow of perfect transitions.», «Discover the new» and «perfect» trimmed; the intro is the paragraph's second and third sentences, «is a work of art celebrating» trimmed to «celebrates» Integration (6 Dec), the coordinator's ruling on maker marketing lines and prestige words (CLAUDE.md: material and use): «Experience the deconstruction of colors that transforms the perception of transitions.» left out.",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "15 χρώματα",
+      "en": "15 colours"
+    }
+  ],
+  "glossary": {
+    "Dimensional Features": "Χαρακτηριστικά διαστάσεων",
+    "Water absorption": "Υδαταπορρόφηση",
+    "Modulus of rupture and breaking strength": "Αντοχή σε κάμψη και φορτίο θραύσης",
+    "Crazing resistance": "Αντοχή στη ρηγμάτωση του υαλώματος",
+    "Household products resistance": "Αντοχή σε χημικά οικιακής χρήσης",
+    "Chemical resistance": "Αντοχή σε χημικά",
+    "Stain resistance": "Αντοχή στους λεκέδες",
+    "Tone variation": "Διαφοροποίηση απόχρωσης",
+    "Pass": "Επιτυχής",
+    "Thinkness ≤ 7,5 mm mínimo 15 N/mm2; Thinkness > 7,5 mm mínimo 12 N/mm2": "Πάχος ≤ 7,5 mm ελάχιστο 15 N/mm2· πάχος > 7,5 mm ελάχιστο 12 N/mm2",
+    "Class 5": "Κλάση 5"
+  },
+  "surfaces": [
+    {
+      "name": "Matt",
+      "id": "matt",
+      "codeKey": "{colour}"
+    }
+  ],
+  "optionImages": [
+    {
+      "option": "Cream",
+      "image": "images/products/132666_MELANGE-CREME-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Cream», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 132666, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Cream Earth",
+      "image": "images/products/132675_MELANGE_CREAM-EARTH-e1708964020310-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Cream Earth», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 132675, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Earth",
+      "image": "images/products/132667_MELANGE-EARTH-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Earth», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 132667, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Earth Sky",
+      "image": "images/products/132676_MELANGE_EARTH-SKY-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Earth Sky», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 132676, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Sky",
+      "image": "images/products/132668_MELANGE-SKY-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Sky», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 132668, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Lake",
+      "image": "images/products/132669_MELANGE_LAKE-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Lake», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 132669, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Lake Talc",
+      "image": "images/products/132678_MELANGE_LAKE-TALC-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Lake Talc», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 132678, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Talc",
+      "image": "images/products/132670_MELANGE-TALC-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Talc», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 132670, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Talc Rose",
+      "image": "images/products/132679_MELANGE_TALC-ROSE-e1708963966598-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Talc Rose», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 132679, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Rose",
+      "image": "images/products/132671_MELANGE-ROSE-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Rose», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 132671, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Khaki",
+      "image": "images/products/132672_MELANGE_KAHKI-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Khaki», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 132672, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Khaki Sea",
+      "image": "images/products/132681_MELANGE_KAHKI-SEA-e1708963994549-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Khaki Sea», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 132681, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Sea",
+      "image": "images/products/132674_MELANGE_SEA-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Sea», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 132674, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Sea Cloud",
+      "image": "images/products/133838_MELANGE_CLOUD-SEA.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Sea Cloud», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 133838, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Cloud",
+      "image": "images/products/133837_MELANGE_CLOUD-313x1536.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «MELANGE» that prints «Melange» and «Cloud», 10,7x54,2 cm / 4,2\"x21.3\", MATT, code 133837, shows this photograph of its tile above those lines."
+    }
+  ],
+  "applications": [
+    {
+      "from": "Indoor Wall (uses table, White Body)",
+      "as": [
+        "wall"
+      ]
+    },
+    {
+      "from": "Showers & Steam S. (uses table, White Body)",
+      "as": []
+    }
+  ],
+  "formatGroups": [
+    "brick"
+  ],
+  "roles": {},
+  "media": {
+    "card": {
+      "file": "images/settings/Amb1_Rose_Talc-Rose_Talc_Lake-Talc_Lake.jpg",
+      "alt": {
+        "el": "Καφέ-μπαρ με ψηλά τραπέζια και σκαμπό μπροστά σε τοίχο από κάθετα πλακάκια Melange Lake, Lake Talc, Talc, Talc Rose και Rose, που περνούν από το πράσινο στο δάπεδο στο ροζ στην οροφή",
+        "en": "A café with high tables and stools before a wall of upright Melange tiles in Lake, Lake Talc, Talc, Talc Rose and Rose, passing from green at the floor to pink at the ceiling"
+      },
+      "caption": "none"
+    },
+    "hero": {
+      "file": "images/settings/Amb06_Rose_Talc-Rose_Talc.jpg",
+      "alt": {
+        "el": "Χώρος αναμονής με δερμάτινες πολυθρόνες και ψηλά παράθυρα, με τους τοίχους σε οριζόντια πλακάκια Melange Rose, Talc Rose και Talc",
+        "en": "A lounge with leather armchairs and tall windows, its walls in horizontal Melange Rose, Talc Rose and Talc tiles"
+      },
+      "caption": "none"
+    },
+    "wide": {
+      "file": "images/page/MELANGE_PANELES_WEB-scaled.jpg",
+      "alt": {
+        "el": "Πάνελ με πλακάκια Melange σε διάφορα χρώματα και διαβαθμίσεις, πάνω σε ξύλινη βάση",
+        "en": "Panels of Melange tiles in several colours and gradients, standing on a wooden plinth"
+      },
+      "caption": "none"
+    }
+  },
+  "downloads": [
+    {
+      "document": "documents/catalogue.pdf",
+      "label": {
+        "el": "Κατάλογος Melange",
+        "en": "Melange catalogue"
+      }
+    },
+    {
+      "document": "documents/packing.pdf",
+      "label": {
+        "el": "Συσκευασία Melange",
+        "en": "Melange packing"
+      }
+    }
+  ],
+  "leftOut": {
+    "collection.heading": "The page's characteristics block as printed (PRODUCT, COLOURS, FINISHES, SIZES): the record states the sizes and finishes from the cards, the body and counts in its facts.",
+    "collection.tagline": "The slogan under the page's name; the copy is selected from the page's paragraphs.",
+    "collection.uses": "The uses table as printed (every use, marked or not, its caveats, and the DCOF and PEI rows): the marked uses are the applications; the rest is kept for checking.",
+    "collection.packing": "The packing sheet's metric table as printed (pieces, kg and m² per box, boxes and m² per pallet): the record has no field for it yet (MAPPING.md proposes one).",
+    "collection.links": "The page's other download buttons (Installations and Pieces ZIP files), not downloaded.",
+    "collection.articles": "Every card as the page prints it (group, series, colour, size, finish, code and price code, photographs, its packing row), kept for checking; the size rows, decor rows and pieces carry the codes.",
+    "collection.colours[].printed": "Where the page prints the colour: its cards' groups and the filter's swatch.",
+    "collection.sizes[].body": "The body the page prints for the size row's group (PORCELAIN BODY, WHITE BODY); the record states it in its facts.",
+    "collection.sizes[].group": "The page group a size row comes from, kept for checking.",
+    "collection.sizes[].packing": "The packing sheet's row for the size row (model, size, how it was matched): no record field yet.",
+    "collection.sizes[].printed": "Each card behind the size row, as printed, kept for checking.",
+    "collection.images[].code": "The article code of the card a photograph belongs to; the decor rows tie their own.",
+    "collection.images[].colour": "The colour a filter's swatch or a card's photograph is printed under; option images are tied in optionImages.",
+    "collection.images[].group": "The page group a photograph belongs to (a filter's swatch or a card's photograph).",
+    "collection.images[].note": "Where on the page the photograph is (installation gallery, card carousel, the head's background).",
+    "collection.documents[].firstLines": "The document's first printed lines, kept to name it.",
+    "collection.documents[].label": "The button's text on the page; the download is labelled by the sidecar.",
+    "collection.documents[].sha256": "The checksum of the downloaded file, kept for checking."
+  },
+  "enquiry": [
+    "samples",
+    "info"
+  ],
+  "unknown": [
+    "No designer or year of design is printed (the catalogue is ©2023 Tendencias Cerámicas).",
+    "No price, stock or delivery data is shown.",
+    "The page prints no thickness: the 10 mm of the size row is the catalogue's (PDF page 17, the technical drawing «Melange»); the technical table's Dimensional Features (PDF page 16) print length and width only.",
+    "No catalogue page prints an article code: the codes are the website's cards'; the catalogue's sizes and colours page (PDF page 4) prints the size and every colour the cards print, Khaki and Khaki Sea as «Kahki» and «Kakhi Sea», and no finish word: the finish «MATT» is the cards'.",
+    "The uses table also marks «Showers & Steam S.», for which the site has no use.",
+    "The photographs print no captions on the page; the card's café is printed in the catalogue (PDF page 4) captioned «Melange Lake 20%, Lake Talc 20%, Talc 20%, Talc Rose 20% & Rose 20%», and the hero's lounge (PDF page 9) captioned «Melange Rose 25%, Talc Rose 25% & Talc 50%», which their alt texts follow; the wide photograph (the page's opening photograph) names no colour.",
+    "The packing figures (pieces, kg and m² per box, boxes and m² per pallet) are in the packing sheet offered on request; the record has no field for them. The cards' reference in brackets (W12) is WOW's price code, not a packing reference: no packing sheet prints it, and the catalogue prints it as the model's price code (PDF page 16, «05. PRICE CODE / CODIGO TARIFA»); the record shows no price.",
+    "The «Installation» and «Pieces» ZIP files are not collected.",
+    "The catalogue prints the modulus row's cells as «Thinkness ≤ 7,5 mm mínimo 15 N/mm2» and «Thinkness > 7,5 mm mínimo 12 N/mm2» («Thinkness» as printed, the Spanish «mínimo» and a raised 2 in the unit); they are shown as printed, the 2 written inline as in every WOW record."
+  ],
+  "notes": [
+    "Skeleton written by /home/claude/wow-build/tools/skeleton.py (2026-12-06) from collected.json: the slug, options, surfaces, option images (proof: each colour's card), the uses (Indoor Wall → wall; Outdoor Wall → wall, outdoor; Indoor Floor → floor; Outdoor Floor → floor, outdoor; Pool → pool; Showers & Steam S. → none, the site has no such use), the decor families and their variants, the pieces' spec labels and leftOut are mechanical; every «TODO» needs a reader.",
+    "formatGroups computed from the printed sizes by the site's own group words (messages: «Small sizes and mosaics» for a long side up to 20 cm, «Bricks and strips» for a length at least 2.5 times the width, «Tiles» otherwise, «Large slabs» from 100 cm): ['brick']; confirm in phase 2.",
+    "The facts line counts the colours of the plain tiles (or, with none, the single-colour labels); the page's COLOURS line may count decors too (Bejmat: «15 COLOURS», its catalogue «nine shaded colours, six decors»): write what the sources print.",
+    "The head's background photograph (collection.images kind «page», note «the head's background photograph») is the page's opening photograph: the natural hero; the settings gallery (kind «ambient») holds the rest.",
+    "Phase 2 (2026-12-06): sub null, as Bejmat's: a matt wall tile whose colours run in gradients («Live in gradient»), which the sources liken to a rainbow and a sunset, naming none of the site's looks.",
+    "Facts: 15 colours, as the page's characteristics block prints «15 COLOURS», the cards print fifteen labels and the catalogue's sizes page fifteen (PDF page 4): six two-word labels («Cream Earth», «Earth Sky», «Lake Talc», «Talc Rose», «Khaki Sea», «Sea Cloud») are colours of their own, each a tile graded between two of the others, in one plain group. The uses table marks Indoor Wall and Showers & Steam S. only, with no caveat, DCOF or PEI row.",
+    "Material key fact: the page's PRODUCT line «WHITE BODY», in the casing of its own filter («White body»).",
+    "Media seen 2026-12-06 in a contact sheet of the 19 settings and the page's two photographs, then each choice at 900 px: card Amb1_Rose_Talc-Rose_Talc_Lake-Talc_Lake.jpg (café, square; the catalogue's PDF page 4 prints it captioned «Melange Lake 20%, Lake Talc 20%, Talc 20%, Talc Rose 20% & Rose 20%»), hero Amb06_Rose_Talc-Rose_Talc.jpg (lounge, 1500×1072, landscape at 1.4, wide enough to open the page; PDF page 9 prints it alone on its spread, captioned «Melange Rose 25%, Talc Rose 25% & Talc 50%»), wide MELANGE_PANELES_WEB-scaled.jpg (the head's photograph, 2560×1440). The second block's MELANGE.jpg (865×431) is too small for a band. No other settings photograph is shown.",
+    "Downloads: the catalogue and the packing sheet, both behind the page's buttons, on request.",
+    "Technical table: one column headed by the catalogue's title; the modulus label is batch b's Greek (glossary-b.md); «Pass» takes the glossary's Greek; the modulus cells are shown as printed.",
+    "Cross-check (per/MELANGE/crosscheck.json): 15 of 15 codes' colour and size printed together on the catalogue's PDF page 4; the two «size or series not on the colour's pages» (132672 Khaki, 132681 Khaki Sea) are a spelling: page 4 prints «Kahki» and «Kakhi Sea» (seen at 200 dpi), the captions of PDF pages 12 and 14 «Khaki» and «Khaki Sea»; the catalogue prints no finish word and no code.",
+    "Option images: each colour's picture is its own card's photograph (the skeleton's choice), a tall strip of the tile, seen 2026-12-06: each shows its colour, the two-word colours their gradient."
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Υλικό",
+        "en": "Material"
+      },
+      "value": {
+        "el": "Λευκή μάζα",
+        "en": "White body"
+      }
+    }
+  ],
+  "technical": {
+    "source": {
+      "el": "WOW, κατάλογος MELANGE, σελίδα PDF 16 (σελίδα 28 του καταλόγου)",
+      "en": "WOW, catalogue MELANGE, PDF page 16 (catalogue page 28)"
+    },
+    "columns": [
+      {
+        "heading": "MELANGE",
+        "value": "value"
+      }
+    ],
+    "leaveOut": [
+      {
+        "label": "White body",
+        "note": "The row prints «-» in both its cells beside the body's icon; the record's material line states the body."
+      }
+    ]
+  }
+}

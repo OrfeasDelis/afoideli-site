@@ -1,0 +1,286 @@
+{
+  "slug": "wow-design-yoko",
+  "category": "tiles",
+  "sub": null,
+  "options": "colours",
+  "copy": {
+    "summary": {
+      "el": "Κεραμικά πλακάκια τοίχου από λευκή μάζα, με κρυσταλλικά σμάλτα και διακοσμητικά εμπνευσμένα από τις πτυχώσεις του χαρτιού.",
+      "en": "White body ceramic wall tiles with crystalline glazes and decorations inspired by paper folds."
+    },
+    "intro": {
+      "el": "Τα διακοσμητικά της σειράς, εμπνευσμένα από τις πτυχώσεις του χαρτιού, σε συνδυασμό με κρυσταλλικά σμάλτα, δίνουν ανοιχτότερες αποχρώσεις στις άκρες κάθε κομματιού.",
+      "en": "The decorations in this series, inspired by paper folds, combined with crystalline glazes, achieve lighter shades on the edges of each piece."
+    },
+    "source": "WOW, Yōko collection page (en) and catalogue YŌKO: the summary from the page's PRODUCT line («WHITE BODY»), the uses table's wall uses and the second paragraph («The decorations in this series, inspired by paper folds, combined with crystalline glazes»); the intro is the page's two paragraphs, printed also in the catalogue's introduction (PDF page 2): the first's first sentence, «new» trimmed, and the second whole Integration (6 Dec), the coordinator's ruling on maker marketing lines and prestige words (CLAUDE.md: material and use): the first sentence («Yoko, a common Japanese name with a poetic meaning …, inspires the collection that celebrates the delicacy and fragility of the art of origami.») left out.",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "6 χρώματα",
+      "en": "6 colours"
+    },
+    {
+      "el": "Origami: 8 διαφορετικά σχέδια, ανακατεμένα τυχαία μέσα στο κουτί.",
+      "en": "Origami: 8 different patterns randomly mixed within the box."
+    }
+  ],
+  "glossary": {
+    "Gloss": "Γυαλιστερό",
+    "GLOSS": "Γυαλιστερό",
+    "Rounded Edge": "Στρογγυλεμένο τελείωμα",
+    "Dimensional Features": "Χαρακτηριστικά διαστάσεων",
+    "Water absorption": "Υδαταπορρόφηση",
+    "Modulus of rupture and breaking strength": "Αντοχή σε κάμψη και φορτίο θραύσης",
+    "Crazing resistance": "Αντοχή στη ρηγμάτωση του υαλώματος",
+    "Household products resistance": "Αντοχή σε χημικά οικιακής χρήσης",
+    "Chemical resistance": "Αντοχή σε χημικά",
+    "Stain resistance": "Αντοχή στους λεκέδες",
+    "Tone variation": "Διαφοροποίηση απόχρωσης",
+    "Pass": "Επιτυχής",
+    "Yōko; 62,0 mm +/- 0,75 mm x 125,0 mm +/- 0,75 mm; Origami; 62,0 mm +/- 0,75 mm x 125,0 mm +/- 0,75 mm": "Yōko· 62,0 mm +/- 0,75 mm x 125,0 mm +/- 0,75 mm· Origami· 62,0 mm +/- 0,75 mm x 125,0 mm +/- 0,75 mm",
+    "≥ 12 N/mm2; ≥ 600 N": "≥ 12 N/mm2· ≥ 600 N",
+    "Class 5": "Κλάση 5"
+  },
+  "surfaces": [
+    {
+      "name": "Gloss",
+      "id": "gloss",
+      "codeKey": "{colour}"
+    }
+  ],
+  "optionImages": [
+    {
+      "option": "Daisy",
+      "image": "images/products/134627_YOKO_DAISY.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Yōko» that prints «Yōko» and «Daisy», 6,2x12,5 cm / / 2.5”x5”, GLOSS, code 134627, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Pewter",
+      "image": "images/products/134626_YOKO_PEWTER.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Yōko» that prints «Yōko» and «Pewter», 6,2x12,5 cm / / 2.5”x5”, GLOSS, code 134626, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Moss",
+      "image": "images/products/134624_YOKO_MOSS.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Yōko» that prints «Yōko» and «Moss», 6,2x12,5 cm / / 2.5”x5”, GLOSS, code 134624, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Bordo",
+      "image": "images/products/134623_YOKO_BORDO.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Yōko» that prints «Yōko» and «Bordo», 6,2x12,5 cm / / 2.5”x5”, GLOSS, code 134623, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Marine",
+      "image": "images/products/134625_YOKO_MARINE.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Yōko» that prints «Yōko» and «Marine», 6,2x12,5 cm / / 2.5”x5”, GLOSS, code 134625, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Onix",
+      "image": "images/products/134628_YOKO_ONYX.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Yōko» that prints «Yōko» and «Onix», 6,2x12,5 cm / / 2.5”x5”, GLOSS, code 134628, shows this photograph of its tile above those lines."
+    }
+  ],
+  "applications": [
+    {
+      "from": "Indoor Wall (uses table, White Body)",
+      "as": [
+        "wall"
+      ]
+    },
+    {
+      "from": "Showers & Steam S. (uses table, White Body)",
+      "as": []
+    }
+  ],
+  "formatGroups": [
+    "small"
+  ],
+  "roles": {},
+  "media": {
+    "card": {
+      "file": "images/settings/0017_Amb09_YOKO-DAISY-ORIGAMI-PEWTER.jpg",
+      "alt": {
+        "el": "Μπάνιο με εντοιχισμένη μπανιέρα και μπαμπού, με πλακάκια Yōko Daisy στο περίβλημα της μπανιέρας και Origami Pewter στον τοίχο πίσω της",
+        "en": "A bathroom with a built-in bath and bamboo, with Yōko Daisy tiles on the bath surround and Origami Pewter tiles on the wall behind it"
+      },
+      "caption": "none"
+    },
+    "hero": {
+      "file": "images/settings/0002_AMB05_YOKO-ORIGAMI-BORDO.jpg",
+      "alt": {
+        "el": "Καφέ με καμπύλο ξύλινο πάγκο και καναπέ σε εσοχή, με πλακάκια Yōko Bordo και Origami Bordo στην πρόσοψη του πάγκου και στους τοίχους της εσοχής",
+        "en": "A café with a curved wooden counter and a sofa in an alcove, with Yōko Bordo and Origami Bordo tiles on the counter's front and the alcove's walls"
+      },
+      "caption": "none"
+    },
+    "wide": {
+      "file": "images/page/YOKO_PANELES_WEB-scaled.jpg",
+      "alt": {
+        "el": "Πάνελ με πλακάκια Yōko και Origami σε έξι χρώματα, πάνω σε ξύλινη βάση",
+        "en": "Panels of Yōko and Origami tiles in six colours, standing on a wooden plinth"
+      },
+      "caption": "none"
+    }
+  },
+  "downloads": [
+    {
+      "document": "documents/catalogue.pdf",
+      "label": {
+        "el": "Κατάλογος Yōko",
+        "en": "Yōko catalogue"
+      }
+    },
+    {
+      "document": "documents/packing.pdf",
+      "label": {
+        "el": "Συσκευασία Yōko",
+        "en": "Yōko packing"
+      }
+    }
+  ],
+  "decorProducts": {
+    "by": "family",
+    "types": {
+      "Origami": {
+        "el": "Διακοσμητικό",
+        "en": "Decor"
+      }
+    },
+    "imageMode": "isolated",
+    "proof": "Each card on the collection page prints its own photograph above its series, colour, size, finish and code; collected.json ties each decor row to that card's photograph (the card's <img>, saved under images/products/), checked by build_wow.py."
+  },
+  "leftOut": {
+    "collection.heading": "The page's characteristics block as printed (PRODUCT, COLOURS, FINISHES, SIZES): the record states the sizes and finishes from the cards, the body and counts in its facts.",
+    "collection.tagline": "The slogan under the page's name; the copy is selected from the page's paragraphs.",
+    "collection.uses": "The uses table as printed (every use, marked or not, its caveats, and the DCOF and PEI rows): the marked uses are the applications; the rest is kept for checking.",
+    "collection.packing": "The packing sheet's metric table as printed (pieces, kg and m² per box, boxes and m² per pallet): the record has no field for it yet (MAPPING.md proposes one).",
+    "collection.links": "The page's other download buttons (Installations and Pieces ZIP files), not downloaded.",
+    "collection.articles": "Every card as the page prints it (group, series, colour, size, finish, code and price code, photographs, its packing row), kept for checking; the size rows, decor rows and pieces carry the codes.",
+    "collection.colours[].printed": "Where the page prints the colour: its cards' groups and the filter's swatch.",
+    "collection.sizes[].body": "The body the page prints for the size row's group (PORCELAIN BODY, WHITE BODY); the record states it in its facts.",
+    "collection.sizes[].group": "The page group a size row comes from, kept for checking.",
+    "collection.sizes[].packing": "The packing sheet's row for the size row (model, size, how it was matched): no record field yet.",
+    "collection.sizes[].printed": "Each card behind the size row, as printed, kept for checking.",
+    "collection.decors[].group": "The page group the decor row comes from, kept for checking.",
+    "collection.decors[].kind": "Whether the row is a decor, a mosaic, a trim or a shape variant; each family's product names its type.",
+    "collection.decors[].label": "The card's colour label as printed; the row's name carries it.",
+    "collection.decors[].packing": "The packing sheet's row for the decor row: no record field yet.",
+    "collection.decors[].packingRef": "The card's bracketed reference («(W25)»; «(WS3)» on a piece with no article code): WOW's price code, which the catalogues print in their price-code tables and no packing sheet prints; it is not a packing reference. Kept for checking; the record shows no price.",
+    "collection.decors[].printedWeb": "The card as printed, kept for checking.",
+    "collection.images[].code": "The article code of the card a photograph belongs to; the decor rows tie their own.",
+    "collection.images[].colour": "The colour a filter's swatch or a card's photograph is printed under; option images are tied in optionImages.",
+    "collection.images[].group": "The page group a photograph belongs to (a filter's swatch or a card's photograph).",
+    "collection.images[].note": "Where on the page the photograph is (installation gallery, card carousel, the head's background).",
+    "collection.documents[].firstLines": "The document's first printed lines, kept to name it.",
+    "collection.documents[].label": "The button's text on the page; the download is labelled by the sidecar.",
+    "collection.documents[].sha256": "The checksum of the downloaded file, kept for checking.",
+    "products[].group": "The page group the piece comes from, kept for checking.",
+    "products[].packingRef": "The card's bracketed reference («(W25)»; «(WS3)» on a piece with no article code): WOW's price code, which the catalogues print in their price-code tables and no packing sheet prints; it is not a packing reference. Kept for checking; the record shows no price.",
+    "products[].printedWeb": "The card as printed, kept for checking.",
+    "products[].images[].colour": "The colour label the piece's card prints («All colours»).",
+    "products[].images[].group": "The page group a photograph belongs to.",
+    "products[].images[].note": "Where on the page the photograph is."
+  },
+  "enquiry": [
+    "samples",
+    "info"
+  ],
+  "unknown": [
+    "No designer is named: the catalogue's back cover prints «Designed by» over the WOW mark (PDF page 16); no year of design is printed (the catalogue is ©2024 Tendencias Cerámicas).",
+    "No price, stock or delivery data is shown.",
+    "The page prints no thickness: the 8,5 mm of Yōko and the 9,5 mm of Origami (its body 8,5 mm, its raised fold 9,5 mm) are the catalogue's (PDF page 15, the technical drawings «Yōko» and «Origami»).",
+    "No catalogue page prints an article code: the codes are the website's cards'; the catalogue's sizes and colours page (PDF page 4) prints every series and colour the cards print, and no finish word (the finish «GLOSS» is the cards'); it prints the size «6,25x12,5 cm» where the cards and the packing sheet print «6,2x12,5 cm», and its dimensional features measure 62,0 mm by 125,0 mm (PDF page 14). The cards print «6,2x12,5 cm / / 2.5”x5”», with a doubled slash, shown as printed.",
+    "The uses table also marks «Showers & Steam S.», for which the site has no use.",
+    "The photographs print no captions on the page; the card's bathroom is printed in the catalogue (PDF page 7) captioned «Yōko Daisy / Wall: Origami Pewter», and the hero's café (PDF page 13) beside a close view of its bench captioned «Yōko Bordo 60% / Origami Bordo 40% / Floor: Abbey Stone XXL Rila (Abbey Stone Collection)», which their alt texts follow; the wide photograph (the page's opening photograph) names no colour.",
+    "The packing figures (pieces, kg and m² per box, boxes and m² per pallet) are in the packing sheet offered on request; the record has no field for them, and the sheet prints no row for the rounded edge. The cards' references in brackets (W18, W21, WS3) are WOW's price codes, not packing references: no packing sheet prints them, and the catalogue prints them as the price codes of YŌKO, ORIGAMI and the rounded edge (PDF page 14, «06. PRICE CODE»); the record shows no price.",
+    "The «Installation» and «Pieces» ZIP files are not collected."
+  ],
+  "notes": [
+    "Skeleton written by /home/claude/wow-build/tools/skeleton.py (2026-12-06) from collected.json: the slug, options, surfaces, option images (proof: each colour's card), the uses (Indoor Wall → wall; Outdoor Wall → wall, outdoor; Indoor Floor → floor; Outdoor Floor → floor, outdoor; Pool → pool; Showers & Steam S. → none, the site has no such use), the decor families and their variants, the pieces' spec labels and leftOut are mechanical; every «TODO» needs a reader.",
+    "formatGroups computed from the printed sizes by the site's own group words (messages: «Small sizes and mosaics» for a long side up to 20 cm, «Bricks and strips» for a length at least 2.5 times the width, «Tiles» otherwise, «Large slabs» from 100 cm): ['small']; confirm in phase 2.",
+    "The facts line counts the colours of the plain tiles (or, with none, the single-colour labels); the page's COLOURS line may count decors too (Bejmat: «15 COLOURS», its catalogue «nine shaded colours, six decors»): write what the sources print.",
+    "The head's background photograph (collection.images kind «page», note «the head's background photograph») is the page's opening photograph: the natural hero; the settings gallery (kind «ambient») holds the rest.",
+    "Phase 2 (2026-12-06): sub null, as Bejmat's: a glazed white-body wall tile with decorations inspired by paper folds, naming none of the site's looks.",
+    "Facts: 6 colours, as the page's characteristics block prints «6 COLOURS» and the cards and the catalogue print six; Origami's pattern count as the catalogue prints it (PDF page 4), collected among the features. The uses table marks Indoor Wall and Showers & Steam S. only, with no caveat, DCOF or PEI row.",
+    "Material key fact: the page's PRODUCT line «WHITE BODY», in the casing of its own filter («White body»).",
+    "Product type: Origami «Decor»: the page and the catalogue call these pieces «The decorations in this series, inspired by paper folds»; the drawing shows a fold raised 1 mm (9,5 mm over 8,5 mm), but no source calls it 3D or relief.",
+    "Media seen 2026-12-06 in a contact sheet of the 20 settings and the page's two photographs, then each choice at 900 px: card 0017_Amb09_YOKO-DAISY-ORIGAMI-PEWTER.jpg (bathroom, square; the catalogue's PDF page 7 prints it captioned «Yōko Daisy / Wall: Origami Pewter»), hero 0002_AMB05_YOKO-ORIGAMI-BORDO.jpg (café, square, beside the head; PDF page 13 prints it beside a close view of the same room's bench, captioned «Yōko Bordo 60% / Origami Bordo 40% / Floor: Abbey Stone XXL Rila (Abbey Stone Collection)»), wide YOKO_PANELES_WEB-scaled.jpg (the head's photograph, 2560×1440). The second block's YOKO.jpg (865×431) is too small for a band. No other settings photograph is shown.",
+    "Downloads: the catalogue and the packing sheet, both behind the page's buttons, on request.",
+    "Technical table: one column headed by the catalogue's title («YŌKO»); the modulus label is batch b's Greek; «Pass» takes the glossary's Greek.",
+    "Cross-check (per/YOKO/crosscheck.json): the 12 «size or series not on the colour's pages» are a printing difference, not a conflict: the catalogue's sizes page (PDF page 4) prints every colour of both series under «YŌKO 6,25x12,5 cm» and «ORIGAMI 6,25x12,5 cm», where the cards print «6,2x12,5 cm» (seen rendered); the packing sheet prints «6,2x12,5 cm», the dimensional features 62,0 mm. The record shows the cards' size and its unknown names the catalogue's (reported). The catalogue prints no finish word and no code.",
+    "Option images: each colour's picture is its own Yōko card's photograph (the skeleton's choice), seen 2026-12-06: Daisy, Pewter, Moss, Bordo, Marine and Onix each show their colour.",
+    "The piece «Rounded Edge»: type «Rounded Edge», batch b's Greek; its photograph (images/page/RoundedEdge_15.jpg, the card's) shows a pale rounded strip with a gloss glaze; its size 1,1x12,5 cm agrees with the catalogue (PDF page 4) and its packing table (PDF page 14)."
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Υλικό",
+        "en": "Material"
+      },
+      "value": {
+        "el": "Λευκή μάζα",
+        "en": "White body"
+      }
+    }
+  ],
+  "technical": {
+    "source": {
+      "el": "WOW, κατάλογος YŌKO, σελίδα PDF 14 (σελίδα 24 του καταλόγου)",
+      "en": "WOW, catalogue YŌKO, PDF page 14 (catalogue page 24)"
+    },
+    "columns": [
+      {
+        "heading": "YŌKO",
+        "value": "value"
+      }
+    ],
+    "leaveOut": [
+      {
+        "label": "White body",
+        "note": "The row prints «-» in both its cells beside the body's icon; the record's material line states the body."
+      }
+    ]
+  },
+  "products": {
+    "imageMode": "isolated",
+    "specs": {
+      "COLOURS": {
+        "leaveOut": "The card prints «All colours» where a tile's colour stands, and the catalogue «* Available in all Yōko Colours» (PDF page 4): the piece is made in the collection's colours, which the record lists."
+      },
+      "FINISHES": {
+        "key": "surface",
+        "label": {
+          "el": "Φινίρισμα",
+          "en": "Finish"
+        }
+      },
+      "SIZES": {
+        "key": "nominalSize",
+        "label": {
+          "el": "Μέγεθος",
+          "en": "Size"
+        }
+      }
+    },
+    "items": {
+      "Rounded Edge": {
+        "alts": {
+          "images/page/RoundedEdge_15.jpg": {
+            "el": "Στρογγυλεμένο τελείωμα Yōko: μια λεπτή στρογγυλεμένη λωρίδα με γυαλιστερό σμάλτο, σε λευκό φόντο",
+            "en": "A Yōko Rounded Edge trim: a slim rounded strip with a gloss glaze, on a white ground"
+          }
+        },
+        "unknown": [
+          "Its card prints the series «Yōko» under the group heading «Rounded Edge»; the catalogue names it «YOKO ROUNDED EDGE» (PDF page 4). The packing sheet prints no row for it; the catalogue's packing table prints «ROUNDED EDGE 1,1x12,5 cm» (PDF page 14)."
+        ]
+      }
+    }
+  }
+}

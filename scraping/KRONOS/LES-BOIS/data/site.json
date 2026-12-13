@@ -1,0 +1,298 @@
+{
+  "slug": "kronos-les-bois",
+  "category": "tiles",
+  "sub": "wood",
+  "options": "colours",
+  "copy": {
+    "summary": {
+      "el": "Γρες πορσελανάτο όψης ξύλου σε έντονες αποχρώσεις, με ιδιαίτερη έμφαση στα σκούρα χρώματα.",
+      "en": "Wood-effect porcelain stoneware in intense shades, with a particular accent on dark colours."
+    },
+    "intro": {
+      "el": "Η Kronos επαναπροσεγγίζει την ιδέα του πορσελανάτου όψης ξύλου, με ένα σχέδιο που εκφράζει την αξία του υλικού μέσα από την προσοχή στη λεπτομέρεια, σε κάθε νερό, κάθε ρόζο και κάθε ακανόνιστο χαρακτηριστικό. Έντονες αποχρώσεις, με ιδιαίτερη έμφαση στα σκούρα χρώματα.",
+      "en": "Kronos reinvents the collective idea of wood-effect stoneware, with a project designed to express the value of the material through attention to detail, in each grain pattern, each gnarl and each irregular feature. Intense shades, with a particular accent on dark colours."
+    },
+    "source": "Kronos, catalogue LES BOIS WOOD POETRY, PDF page 4 (its English introduction, shortened: «in which … becomes an expression of tactile elegance, in 5» trimmed), and the Les Bois collection page (en), its colours line without «Five»: the website shows four colours; the material in the summary from the page's title («Floor coverings in porcelain stoneware»)",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "4 χρώματα",
+      "en": "4 colours"
+    },
+    {
+      "el": "9 mm και 20 mm",
+      "en": "9 mm and 20 mm"
+    }
+  ],
+  "glossary": {
+    "LES BOIS WOOD POETRY": "LES BOIS WOOD POETRY",
+    "LES BOIS": "LES BOIS",
+    "COMPLIANCE WITH STANDARDS": "Συμμόρφωση με πρότυπα",
+    "SURFACE QUALITY": "Ποιότητα επιφάνειας",
+    "MAXIMUM STRAIGHTNESS DEVIATION IN %": "Μέγιστη απόκλιση ευθύτητας σε %",
+    "ADMITTED DEVIATION, IN %, OF THE AVERAGE THICKNESS OF EACH TILE FROM THE PRODUCTION DIMENSIONS": "Επιτρεπόμενη απόκλιση, σε %, του μέσου πάχους κάθε πλακιδίου από τη διάσταση παραγωγής",
+    "MAXIMUM RIGHT-ANGLE DEVIATION IN %": "Μέγιστη απόκλιση ορθογωνιότητας σε %",
+    "FLATNESS": "Επιπεδότητα",
+    "LENGTH AND WIDTH": "Μήκος και πλάτος",
+    "WATER ABSORPTION": "Υδαταπορρόφηση",
+    "BENDING STRENGTH": "Αντοχή σε κάμψη",
+    "IMPACT RESISTANCE": "Αντοχή σε κρούση",
+    "RESISTANCE TO DEEP ABRASION": "Αντοχή σε βαθιά τριβή",
+    "COEFFICIENT OF LINEAR THERMAL-EXPANSION": "Συντελεστής γραμμικής θερμικής διαστολής",
+    "THERMAL SHOCK RESISTANCE": "Αντοχή σε θερμικό σοκ",
+    "FROST RESISTANCE": "Αντοχή στον παγετό",
+    "CHEMICAL RESISTANCE": "Αντοχή σε χημικά",
+    "RESISTANCE TO STAIN": "Αντοχή στους λεκέδες",
+    "FIRE RESISTANCE": "Αντίδραση στη φωτιά",
+    "SLIP RESISTANCE": "Αντιολισθηρότητα",
+    "COLOUR STABILITY ON EXPOSURE TO LIGHT AND UV RAYS": "Σταθερότητα χρωμάτων στο φως και στην υπεριώδη ακτινοβολία",
+    "COMPLIES WITH STANDARD": "Συμμορφώνεται με το πρότυπο",
+    "COMPLIES WITH STANDARD, NO VARIATION": "Συμμορφώνεται με το πρότυπο, χωρίς μεταβολή",
+    "NO DAMAGE": "Καμία φθορά",
+    "Classe 5": "Κλάση 5",
+    "CLASSE A1 - A1 FL": "Κλάση A1 - A1 FL",
+    "Mo-Cobolo": "Mo-Cobolo",
+    "Dark": "Dark"
+  },
+  "optionImages": [
+    {
+      "option": "Slavonia",
+      "image": "images/colours/slavonia/slavonia_1.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the circle picture beside the heading «slavonia» is «slavonia_1-300x600.jpg», a size of the same upload («slavonia_1») as this file, which its magnifier opens first in the heading's gallery («colore-gallery-slavonia»)."
+    },
+    {
+      "option": "Bocote",
+      "image": "images/colours/bocote/bocote_1.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the circle picture beside the heading «bocote» is «bocote_1-300x600.jpg», a size of the same upload («bocote_1») as this file, which its magnifier opens first in the heading's gallery («colore-gallery-bocote»)."
+    },
+    {
+      "option": "Mogano",
+      "image": "images/colours/mogano/mogano_1.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the circle picture beside the heading «mogano» is «mogano_1-300x600.jpg», a size of the same upload («mogano_1») as this file, which its magnifier opens first in the heading's gallery («colore-gallery-mogano»)."
+    },
+    {
+      "option": "Cobolo",
+      "image": "images/colours/cobolo/cobolo_1.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the circle picture beside the heading «cobolo» is «cobolo_1-300x600.jpg», a size of the same upload («cobolo_1») as this file, which its magnifier opens first in the heading's gallery («colore-gallery-cobolo»)."
+    }
+  ],
+  "applications": [
+    {
+      "from": "FLOOR (caption)",
+      "as": [
+        "floor"
+      ]
+    },
+    {
+      "from": "OUTDOOR FLOOR (caption)",
+      "as": [
+        "floor",
+        "outdoor"
+      ]
+    },
+    {
+      "from": "WALL (caption)",
+      "as": [
+        "wall"
+      ]
+    }
+  ],
+  "formatGroups": [
+    "tile"
+  ],
+  "roles": {},
+  "media": {
+    "card": {
+      "file": "images/settings/wood-effect-tiles.jpg",
+      "alt": {
+        "el": "Τραπεζαρία με μακρύ τραπέζι και καρέκλες μπροστά σε τζαμαρία προς κήπο με πισίνα, με δάπεδο Les Bois σε μακριές σανίδες όψης ξύλου",
+        "en": "A dining room with a long table and chairs before a glass wall onto a garden with a pool, its floor in Les Bois long wood-look planks"
+      },
+      "caption": "none"
+    },
+    "hero": {
+      "file": "images/settings/wood-type-tiles-design.jpg",
+      "alt": {
+        "el": "Εστιατόριο με μπαρ, σκαμπό και καναπέδες κατά μήκος του τοίχου, με δάπεδο Les Bois σε σανίδες όψης ξύλου",
+        "en": "A restaurant with a bar, stools and banquettes along the wall, its floor in Les Bois wood-look planks"
+      },
+      "caption": "none"
+    }
+  },
+  "downloads": [
+    {
+      "document": "documents/catalogue.pdf",
+      "label": {
+        "el": "Κατάλογος Les Bois",
+        "en": "Les Bois catalogue"
+      }
+    },
+    {
+      "document": "documents/technical-features.pdf",
+      "label": {
+        "el": "Τεχνικά χαρακτηριστικά Les Bois",
+        "en": "Les Bois technical characteristics"
+      }
+    }
+  ],
+  "decorProducts": {
+    "by": "family",
+    "types": {
+      "Versailles": {
+        "el": "Διακοσμητικό",
+        "en": "Decor"
+      },
+      "Baguette 3d": {
+        "el": "Τρισδιάστατο διακοσμητικό",
+        "en": "3D decor"
+      },
+      "Listellato": {
+        "el": "Λωρίδα",
+        "en": "Strip"
+      },
+      "Chevry": {
+        "el": "Ψηφιδωτό",
+        "en": "Mosaic"
+      },
+      "Batonnet Dark 3d": {
+        "el": "Τρισδιάστατο διακοσμητικό",
+        "en": "3D decor"
+      },
+      "Chevry Mix Dark": {
+        "el": "Ψηφιδωτό",
+        "en": "Mosaic"
+      }
+    },
+    "imageMode": "isolated",
+    "proof": "The website's Decors and Mosaics tables give each row a «View Image» file and a «Product details» link whose title is the row's article code; collected.json ties each decor row to that file (images/products/<heading>/<file>), checked by build_kronos.py.",
+    "variants": {
+      "Baguette 3d": {
+        "names": [
+          "Mo-Cobolo"
+        ],
+        "proof": "The row «mo-cobolo baguette 3d» (LB049) is printed beside «slavonia baguette 3d» and «bocote baguette 3d»; the catalogue prints «LB049 BAGUETTE 3D MO-COB.»: Baguette 3d in the colourway «Mo-Cobolo»."
+      },
+      "Batonnet Dark 3d": {
+        "names": [
+          "Dark"
+        ],
+        "proof": "The row «batonnet dark 3d» (LB051) names no colour of the collection; the catalogue prints «LB051 BATONNET DARK 3D»: its colourway is «Dark»."
+      },
+      "Chevry Mix Dark": {
+        "names": [
+          "Dark"
+        ],
+        "proof": "The row «chevry mix dark» (LB101) names no colour of the collection; the catalogue prints «CHEVRY MIX DARK»: its colourway is «Dark»."
+      }
+    }
+  },
+  "leftOut": {
+    "collection.shadeVariation": "The shade variation (chromatic_variation in the page's article data) per colour heading; the record has no field for it yet.",
+    "collection.articles": "One entry per code as the page and its article data print it (slip resistance, shade variation, inch sizes), kept for checking; the size rows and decor rows carry the codes.",
+    "collection.colours[].printed": "Where the page prints the option: its colour headings, as printed in lower case.",
+    "collection.sizes[].printed": "Each table row behind the size row, as printed, kept for checking.",
+    "collection.decors[].kind": "Whether the row is in the Decors or the Mosaics tab; each family's product names its type.",
+    "collection.decors[].printedWeb": "The website's row as printed, kept for checking.",
+    "collection.images[].code": "The article code a row's «View Image» file belongs to; the decor rows tie their own.",
+    "collection.images[].group": "The colour heading a photograph sits under; only each heading's first gallery file is tied, by its circle picture.",
+    "collection.images[].savedIn": "The collection folder that saved a photograph the page shares with another collection.",
+    "collection.documents[].firstLines": "The document's first printed lines, kept to name it.",
+    "collection.documents[].label": "The link's text on the page; the download is labelled by the sidecar.",
+    "collection.documents[].sha256": "The checksum of the downloaded file, kept for checking.",
+    "collection.technical[].requirement": "The requirement column (the standard's limit) is not shown: the table shows the declared values only."
+  },
+  "enquiry": [
+    "samples",
+    "info"
+  ],
+  "unknown": [
+    "No designer or year is printed.",
+    "No price, stock or delivery data is shown.",
+    "Thickness: the website's tables print every Les Bois article but the 2.0 rows at «Thickness mm: 9»; the catalogue LES BOIS WOOD POETRY (PDF page 4, «SIZES 10 mm», and the packaging table on PDF page 49) prints 10 mm. The record shows the website's 9 mm on the owner's word of 2026-12-05 («Trust the website, 9 mm», his answer to whether the records should show the website's 9 mm, show it with a flag, or hide the codes until Kronos answers; the newest catalogues, Nativa's of 2024 and Materia's of 2025, print 9 mm as the website does).",
+    "The codes are the website's, cross-checked against the catalogue's code tables (PDF pages 46 to 48); LB136 (Slavonia 10x60) is not printed in the catalogue.",
+    "The catalogue prints a fifth colour, Sarawa, and «5 intense shades», and more pieces (80x180, 60x120, 20x60, 20x40, Louvre, Villandry, Chevron, battiscopa, brass strips, the 2 cm Chevry): the record shows only the four colours and the articles the website lists.",
+    "The settings photographs print no captions and name no colour, so no photograph is tied to a colour or a size.",
+    "The technical table's requirement column is not shown.",
+    "The five rows the technical sheet prints under its «SKE2.0» heading, for SKE 2.0 alone, are not shown: static load (EN 12825) «CENTRE 9,6 KN CENTRE POINT OF SIDES 6,5 KN DIAGONAL 8,19 KN (CLASSE 3)»; dynamic load, hard-body impact test (EN 12825, printed «DYMANIC LAOD CAPACITY, HAND OBJECT IMPACT TEST») «TEST NOT PASSED»; dynamic load, soft-body impact test (EN 12825) «TEST PASSED»; bending strength, breaking force in N (EN 1339) «CLASSE U14»; breaking force in MPa (EN 1339) «MPA 46,5».",
+    "The technical sheet's two ASTM C 1028/07 BOT 3000 rows (Dry SCOF > 0,60 and Wet SCOF > 0,60) print the same label, norm and value («CONF»); the table shows them as one row."
+  ],
+  "notes": [
+    "Skeleton written by kronos-build/tools/skeleton.py (2026-12-05); the option images and the decor grouping come from build_kronos.py.",
+    "Phase 2 (builder d, 2026-12-05): sub «wood» from the article data (effect «wood» on all 40 articles) and the copy.",
+    "Cross-check (crosscheck.build.json: 35 ok, 4 mismatch, 1 missing), verified on the rendered catalogue pages 46 to 48: LB120, LB122, LB123 and LB124 are printed «S. ROMBO rett», «B. ROMBO rett», «M. ROMBO rett» and «C. ROMBO rett» on each colour's page, «22,5x39,5 - 8.8\"x15.5\"»: the colour's initial abbreviated, a layout difference (the website writes the inch size «8 7/8\"x15 1/2\"»). LB136 (slavonia 10x60) is not printed in the catalogue: website only.",
+    "Also seen on the rendered page 47: the catalogue prints LB096 «CHEVRY SLAVONIA mos.» as «80x80 - 31½\"x31½\"», while its other Chevry codes (LB097, LB098, LB100, LB101) and its packaging table («CHEVRY 30x30») print 30x30, as the website does for LB096: read as a misprint of the catalogue's code table, not withheld (reported).",
+    "The 2.0 (20 mm) rows: the website prints their finishing «grip»; the catalogue's «2 CM» page (PDF page 48) prints «SLAVONIA 2.0 rett» (8058, LB081, LB126) and «COBOLO 2.0 rett» (LB130), with no grip; the record follows the website, as Pierre Vive did. 8058 is printed so (no LB prefix) on both.",
+    "Variants kept from the skeleton: Baguette 3d «Mo-Cobolo» (LB049, catalogue «BAGUETTE 3D MO-COB.»), Batonnet Dark 3d «Dark» (LB051), Chevry Mix Dark «Dark» (LB101).",
+    "Media seen 2026-12-05 in a contact sheet of the 39 settings and page pictures: card wood-effect-tiles (dining room before a garden), hero wood-type-tiles-design (restaurant, 1111x800). The living room light-wood-look-porcelain-tiles-for-floors was set aside: its grey floor may be Sarawa, which the website does not list.",
+    "2026-12-05, after phase 2 (orchestrator): the 9 mm / 10 mm conflict settled on the owner's word («Trust the website, 9 mm»): the codes withheld for it are shown and the thickness flag removed; the unknown sentence says so.",
+    "2026-12-05, after the review (fixes 3, 4): one rule for the Kronos technical tables: the «CONF» slip rows are shown wherever a sheet prints them; the dimensional rows show the figures the sheet prints per row (its test results, where it prints them); the source line reads «Kronos, <sheet title>, technical sheet (one page)»; one Greek per label («Αντίδραση στη φωτιά» for FIRE RESISTANCE, as EN 13501-1 classes reaction to fire); the requirement column has one leftOut reason; unknown names the SKE 2.0 rows left out with what they print («TEST NOT PASSED» included) and the ASTM C 1028/07 dry/wet merge where the table makes it.",
+    "The CONF slip rows left out in phase 2 are shown now (fixes 3), as Carrière du Kronos, Le Reverse, Metallique and Rocks show them.",
+    "Applications (fixes 6): collected and mapped as the other Kronos records map them; see collected.json's notes.",
+    "2026-12-05, after the review (fixes 8, 9): the summary names the material as the page's title prints it, «porcelain stoneware» («γρες πορσελανάτο»); the collection's name alone takes the neuter article in the Greek copy, as «Το PIERRE VIVE» (where the English prints «collection», the Greek keeps «η συλλογή»); no alt text names a tone («dark», «light») that no printed caption gives."
+  ],
+  "technical": {
+    "source": {
+      "el": "Kronos, LES BOIS, τεχνικό φυλλάδιο (μία σελίδα)",
+      "en": "Kronos, LES BOIS, technical sheet (one page)"
+    },
+    "columns": [
+      {
+        "heading": "NAT",
+        "value": "value",
+        "rows": {
+          "sheet": [
+            "NAT",
+            "all"
+          ]
+        }
+      },
+      {
+        "heading": "GRIP",
+        "value": "value",
+        "rows": {
+          "sheet": [
+            "GRIP",
+            "all"
+          ]
+        }
+      },
+      {
+        "heading": "SKE2.0",
+        "value": "value",
+        "rows": {
+          "sheet": [
+            "SKE2.0",
+            "all"
+          ]
+        }
+      }
+    ],
+    "leaveOut": [
+      {
+        "label": "STATIC LOAD",
+        "note": "An SKE 2.0 raised-floor row (EN 12825, EN 1339), printed for SKE 2.0 alone; not shown, as for Pierre Vive."
+      },
+      {
+        "label": "DYMANIC LAOD CAPACITY, HAND OBJECT IMPACT TEST",
+        "note": "An SKE 2.0 raised-floor row (EN 12825, EN 1339), printed for SKE 2.0 alone; not shown, as for Pierre Vive."
+      },
+      {
+        "label": "DYMANIC LAOD CAPACITY, SOFT OBJECT IMPACT TEST",
+        "note": "An SKE 2.0 raised-floor row (EN 12825, EN 1339), printed for SKE 2.0 alone; not shown, as for Pierre Vive."
+      },
+      {
+        "label": "BENDIND STRENGTH, BREAKING FORCE IN N",
+        "note": "An SKE 2.0 raised-floor row (EN 12825, EN 1339), printed for SKE 2.0 alone; not shown, as for Pierre Vive."
+      },
+      {
+        "label": "BREAKING FORCE IN MPA",
+        "note": "An SKE 2.0 raised-floor row (EN 12825, EN 1339), printed for SKE 2.0 alone; not shown, as for Pierre Vive."
+      }
+    ]
+  }
+}

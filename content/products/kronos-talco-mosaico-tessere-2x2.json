@@ -1,0 +1,78 @@
+{
+  "id": "kronos-talco-mosaico-tessere-2x2",
+  "slug": "kronos-talco-mosaico-tessere-2x2",
+  "status": "review",
+  "sources": [
+    {
+      "label": "Kronos Ceramiche, website",
+      "file": null,
+      "url": "https://kronosceramiche.com/collections/talco/",
+      "retrieved": "2026-12-05"
+    }
+  ],
+  "unknown": [
+    "The maker prints no description of this product, so it has no summary line (S-03).",
+    "The source prints no Greek: this record's type and surface names are translated (data/site.json) and await the owner's review."
+  ],
+  "name": "Mosaico Tessere 2x2",
+  "brand": "kronos",
+  "collection": "kronos-talco",
+  "category": "tiles",
+  "type": {
+    "el": "Ψηφιδωτό",
+    "en": "Mosaic"
+  },
+  "summary": null,
+  "formats": [
+    {
+      "format": "30x30 - 12\"x12\"",
+      "thickness": 9,
+      "codes": {
+        "talco": "4256"
+      }
+    }
+  ],
+  "formatLegend": [],
+  "finishes": [
+    {
+      "id": "talco",
+      "name": "Talco",
+      "swatch": "/media/kronos/talco/talco.webp",
+      "status": "documented",
+      "note": {
+        "el": "4256",
+        "en": "4256"
+      }
+    }
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Μέγεθος",
+        "en": "Size"
+      },
+      "value": "30x30 - 12\"x12\""
+    }
+  ],
+  "downloads": [],
+  "enquiry": {
+    "types": [
+      "samples",
+      "info"
+    ]
+  },
+  "gallery": [],
+  "media": {
+    "card": {
+      "src": null,
+      "width": null,
+      "height": null,
+      "alt": {
+        "el": "Mosaico Tessere 2x2, ψηφιδωτό",
+        "en": "Mosaico Tessere 2x2, mosaic"
+      },
+      "rights": "review"
+    }
+  },
+  "imageMode": "isolated"
+}

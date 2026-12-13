@@ -1,0 +1,265 @@
+{
+  "slug": "wow-design-glow",
+  "category": "tiles",
+  "sub": null,
+  "options": "colours",
+  "copy": {
+    "summary": {
+      "el": "Κεραμικά πλακάκια λευκής μάζας, ξηρής συμπίεσης, γυαλιστερά, με διάφανη λάμψη, για εσωτερικούς τοίχους.",
+      "en": "Dry-pressed white body ceramic tiles in gloss, with translucent shine, for indoor walls."
+    },
+    "intro": {
+      "el": "Μια παλέτα χρωμάτων με διάφανη λάμψη, και σύγχρονα διακοσμητικά με διακριτικές γεωμετρίες, τόνο σε τόνο.",
+      "en": "WOW proposes a colour palette, with translucent shine, and contemporary decors with subtle geometries tone on tone."
+    },
+    "source": "WOW, Glow collection page (en) and catalogue GLOW: the summary from the page's PRODUCT line («WHITE BODY»), the catalogue's technical features («Dry-Pressed ceramic tiles», PDF page 11), the cards' finish («GLOSS»), the head's paragraph («translucent shine») and the uses table («Indoor Wall»); the intro is the head's paragraph, printed the same on the catalogue's cover (PDF page 1), its second and third sentences joined and trimmed: «trendy and attractive», «and extreme luminosity to dazzle you», «Anything else? Also» and «to dress with» left out Review 1 (low 4): the maker's own voice read as WOW's, as Fayenza's «our» and Sweet Bars' «WOW does not recommend»: «We propose» read «WOW proposes».",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "4 χρώματα",
+      "en": "4 colours"
+    },
+    {
+      "el": "Glow Decor: 10 διαφορετικά σχέδια, ανακατεμένα τυχαία μέσα στο κουτί",
+      "en": "Glow Decor: 10 different patterns randomly mixed within the box"
+    }
+  ],
+  "glossary": {
+    "Dimensional Features": "Χαρακτηριστικά διαστάσεων",
+    "Water absorption": "Υδαταπορρόφηση",
+    "Modulus of rupture and breaking strength": "Αντοχή σε κάμψη και φορτίο θραύσης",
+    "Thickness ≥ 7,5 mm mínimo 12 N/mm2; Thickness < 7,5 mm mínimo 15 N/mm2": "Πάχος ≥ 7,5 mm ελάχιστο 12 N/mm2· πάχος < 7,5 mm ελάχιστο 15 N/mm2",
+    "Crazing resistance": "Αντοχή στη ρηγμάτωση του υαλώματος",
+    "Household products resistance": "Αντοχή σε χημικά οικιακής χρήσης",
+    "Chemical resistance": "Αντοχή σε χημικά",
+    "Stain resistance": "Αντοχή στους λεκέδες",
+    "Pass": "Επιτυχής",
+    "Gloss": "Γυαλιστερό",
+    "GLOSS": "Γυαλιστερό",
+    "Edge": "Τελείωμα"
+  },
+  "surfaces": [
+    {
+      "name": "Gloss",
+      "id": "gloss",
+      "codeKey": "{colour}"
+    }
+  ],
+  "optionImages": [
+    {
+      "option": "Salt",
+      "image": "images/products/129181.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Glow» that prints «Glow» and «Salt», 5,2x16 cm / 2\"x6.3\", GLOSS, code 129181, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Taupe",
+      "image": "images/products/129183.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Glow» that prints «Glow» and «Taupe», 5,2x16 cm / 2\"x6.3\", GLOSS, code 129183, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Mint",
+      "image": "images/products/129182.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Glow» that prints «Glow» and «Mint», 5,2x16 cm / 2\"x6.3\", GLOSS, code 129182, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Caramel",
+      "image": "images/products/129186.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Glow» that prints «Glow» and «Caramel», 5,2x16 cm / 2\"x6.3\", GLOSS, code 129186, shows this photograph of its tile above those lines."
+    }
+  ],
+  "applications": [
+    {
+      "from": "Indoor Wall (uses table, White Body)",
+      "as": [
+        "wall"
+      ]
+    },
+    {
+      "from": "Showers & Steam S. (uses table, White Body)",
+      "as": []
+    }
+  ],
+  "formatGroups": [
+    "brick"
+  ],
+  "roles": {},
+  "media": {
+    "card": {
+      "file": "images/settings/amb11-scaled.jpg",
+      "alt": {
+        "el": "Τοίχος μπάνιου με πλακάκια Glow Mint και ανάμεσά τους Glow Decor Mint, σε όρθια τοποθέτηση επάνω και οριζόντια κάτω, πίσω από ροζ νιπτήρα με μαύρη βρύση τοίχου και στρογγυλό καθρέφτη",
+        "en": "A bathroom wall in Glow Mint tiles with Glow Decor Mint among them, laid upright above and horizontally below, behind a pink basin with a black wall tap and a round mirror"
+      },
+      "caption": "none"
+    },
+    "hero": {
+      "file": "images/settings/Amb05-scaled.jpg",
+      "alt": {
+        "el": "Μπάνιο με πλακάκια Glow Caramel και ανάμεσά τους Glow Decor Caramel, σε όρθια τοποθέτηση στον τοίχο, σε μια εσοχή-ράφι και στη στρογγυλεμένη πρόσοψη της μπανιέρας, με δάπεδο Abbey Stone L Rila",
+        "en": "A bathroom with Glow Caramel tiles and Glow Decor Caramel among them, laid upright on the wall, in a recessed shelf and on the bath's rounded front, over an Abbey Stone L Rila floor"
+      },
+      "caption": "none"
+    },
+    "wide": {
+      "file": "images/page/GLOW__2026-scaled.jpg",
+      "alt": {
+        "el": "Πάνελ με πλακάκια Glow σε διάφορα χρώματα, πάνω σε ξύλινη βάση",
+        "en": "Panels of Glow tiles in several colours, standing on a wooden plinth"
+      },
+      "caption": "none"
+    }
+  },
+  "downloads": [
+    {
+      "document": "documents/catalogue.pdf",
+      "label": {
+        "el": "Κατάλογος Glow",
+        "en": "Glow catalogue"
+      }
+    },
+    {
+      "document": "documents/packing.pdf",
+      "label": {
+        "el": "Συσκευασία Glow",
+        "en": "Glow packing"
+      }
+    }
+  ],
+  "decorProducts": {
+    "by": "family",
+    "types": {
+      "Glow Decor": {
+        "el": "Διακοσμητικό",
+        "en": "Decor"
+      }
+    },
+    "imageMode": "isolated",
+    "proof": "Each card on the collection page prints its own photograph above its series, colour, size, finish and code; collected.json ties each decor row to that card's photograph (the card's <img>, saved under images/products/), checked by build_wow.py."
+  },
+  "products": {
+    "imageMode": "isolated",
+    "specs": {
+      "COLOURS": {
+        "leaveOut": "The card prints «All colours» where a tile's colour stands: the piece is made in the collection's colours, which the record lists (the catalogue: «* Available in all Glow Colours», PDF page 3)."
+      },
+      "FINISHES": {
+        "key": "surface",
+        "label": {
+          "el": "Φινίρισμα",
+          "en": "Finish"
+        }
+      },
+      "SIZES": {
+        "key": "nominalSize",
+        "label": {
+          "el": "Μέγεθος",
+          "en": "Size"
+        }
+      }
+    },
+    "items": {
+      "Glow Edge": {
+        "unknown": [
+          "The card prints no photograph of the piece, so it shows none; the catalogue prints it only small on its sizes page (PDF page 3) and as a drawing (PDF page 12).",
+          "No thickness is shown for it: the drawing «Glow Edge» (PDF page 12) prints 8 mm (0.31 in) beside its profile."
+        ]
+      }
+    }
+  },
+  "leftOut": {
+    "collection.heading": "The page's characteristics block as printed (PRODUCT, COLOURS, FINISHES, SIZES): the record states the sizes and finishes from the cards, the body and counts in its facts.",
+    "collection.tagline": "The slogan under the page's name; the copy is selected from the page's paragraphs.",
+    "collection.uses": "The uses table as printed (every use, marked or not, its caveats, and the DCOF and PEI rows): the marked uses are the applications; the rest is kept for checking.",
+    "collection.packing": "The packing sheet's metric table as printed (pieces, kg and m² per box, boxes and m² per pallet): the record has no field for it yet (MAPPING.md proposes one).",
+    "collection.links": "The page's other download buttons (Installations and Pieces ZIP files), not downloaded.",
+    "collection.articles": "Every card as the page prints it (group, series, colour, size, finish, code and price code, photographs, its packing row), kept for checking; the size rows, decor rows and pieces carry the codes.",
+    "collection.colours[].printed": "Where the page prints the colour: its cards' groups and the filter's swatch.",
+    "collection.sizes[].body": "The body the page prints for the size row's group (PORCELAIN BODY, WHITE BODY); the record states it in its facts.",
+    "collection.sizes[].group": "The page group a size row comes from, kept for checking.",
+    "collection.sizes[].packing": "The packing sheet's row for the size row (model, size, how it was matched): no record field yet.",
+    "collection.sizes[].printed": "Each card behind the size row, as printed, kept for checking.",
+    "collection.decors[].group": "The page group the decor row comes from, kept for checking.",
+    "collection.decors[].kind": "Whether the row is a decor, a mosaic, a trim or a shape variant; each family's product names its type.",
+    "collection.decors[].label": "The card's colour label as printed; the row's name carries it.",
+    "collection.decors[].packing": "The packing sheet's row for the decor row: no record field yet.",
+    "collection.decors[].packingRef": "The card's bracketed reference («(W25)»; «(WS3)» on a piece with no article code): WOW's price code, which the catalogues print in their price-code tables and no packing sheet prints; it is not a packing reference. Kept for checking; the record shows no price.",
+    "collection.decors[].printedWeb": "The card as printed, kept for checking.",
+    "collection.images[].code": "The article code of the card a photograph belongs to; the decor rows tie their own.",
+    "collection.images[].colour": "The colour a filter's swatch or a card's photograph is printed under; option images are tied in optionImages.",
+    "collection.images[].group": "The page group a photograph belongs to (a filter's swatch or a card's photograph).",
+    "collection.images[].note": "Where on the page the photograph is (installation gallery, card carousel, the head's background).",
+    "collection.documents[].firstLines": "The document's first printed lines, kept to name it.",
+    "collection.documents[].label": "The button's text on the page; the download is labelled by the sidecar.",
+    "collection.documents[].sha256": "The checksum of the downloaded file, kept for checking.",
+    "products[].group": "The page group the piece comes from, kept for checking.",
+    "products[].packing": "The packing sheet's row for the piece: no record field yet.",
+    "products[].packingRef": "The card's bracketed reference («(W25)»; «(WS3)» on a piece with no article code): WOW's price code, which the catalogues print in their price-code tables and no packing sheet prints; it is not a packing reference. Kept for checking; the record shows no price.",
+    "products[].printedWeb": "The card as printed, kept for checking."
+  },
+  "enquiry": [
+    "samples",
+    "info"
+  ],
+  "unknown": [
+    "No designer is named: the catalogue's back cover prints «Designed by» over the WOW mark (PDF page 13); no year of design is printed (the catalogue is ©2023 Tendencias Cerámicas).",
+    "No price, stock or delivery data is shown.",
+    "The page prints no thickness: the 8,5 mm of the size row and of the four Glow Decor rows is the catalogue's (PDF page 12, the technical drawings «Glow» and «Glow Decor», 8,5 mm / 0.33 in); the technical table's Dimensional Features (PDF page 11) prints no thickness.",
+    "No catalogue page prints an article code: the codes are the website's cards'; the catalogue's sizes, colours and finishes page (PDF page 3) prints every colour, size and series the cards print, and no other; it prints no finish word (every card prints «GLOSS»).",
+    "The catalogue's technical table prints no tone-variation row; its sizes page prints «V2» beside the tone-variation icon (PDF page 3), which the record does not show.",
+    "The uses table also marks «Showers & Steam S.», for which the site has no use.",
+    "The photographs print no captions on the page; the card's bathroom is printed in the catalogue (PDF page 6) with the caption «Glow Mint / Glow Decor Mint», and the hero's bathroom (PDF page 8) with «Glow Caramel 90% / Glow Decor Caramel 10% / Glow Edge Caramel / Floor Tiles: Abbey Stone L Rila», which their alt texts follow; the wide photograph (the page's opening photograph) names no colour.",
+    "The packing figures (pieces, kg and m² per box, boxes and m² per pallet) are in the packing sheet offered on request; the record has no field for them. The catalogue's own packing table (PDF page 11) prints 0,499 m2 a box and 66,367 m2 a pallet for Glow and Glow Decor, where the sheet prints 0,502 m2 and 66,766 m2. The cards' references in brackets (W14, W18, WS3) are WOW's price codes, not packing references: no packing sheet prints them, and the catalogue prints them as price codes (PDF page 11); the record shows no price.",
+    "The «Installation» and «Pieces» ZIP files are not collected."
+  ],
+  "notes": [
+    "Skeleton written by /home/claude/wow-build/tools/skeleton.py (2026-12-06) from collected.json: the slug, options, surfaces, option images (proof: the page's colour filters), the uses (Indoor Wall → wall; Outdoor Wall → wall, outdoor; Indoor Floor → floor; Outdoor Floor → floor, outdoor; Pool → pool; Showers & Steam S. → none, the site has no such use), the decor families and their variants, the pieces' spec labels and leftOut are mechanical; every «TODO» needs a reader.",
+    "formatGroups computed from the printed sizes by the site's own group words (messages: «Small sizes and mosaics» for a long side up to 20 cm, «Bricks and strips» for a length at least 2.5 times the width, «Tiles» otherwise, «Large slabs» from 100 cm): ['brick']; confirm in phase 2.",
+    "The facts line counts the colours of the plain tiles (or, with none, the single-colour labels); the page's COLOURS line may count decors too (Bejmat: «15 COLOURS», its catalogue «nine shaded colours, six decors»): write what the sources print.",
+    "The head's background photograph (collection.images kind «page», note «the head's background photograph») is the page's opening photograph: the natural hero; the settings gallery (kind «ambient») holds the rest.",
+    "Phase 2 (2026-12-06): sub null: the page and the catalogue name no look in the taxonomy's words (a gloss tile «with translucent shine», decors «with subtle geometries»); the owner may choose one.",
+    "Facts: 4 colours, as the page's «4 COLOURS» and the catalogue's sizes page (PDF page 3) print them; the decor's note «* 10 different patterns randomly mixed within the box» (PDF page 3) as a sentence, since the four Glow Decor codes are one per colour and each box mixes ten patterns: the record does not count decors. No floor use is marked, so no caveat.",
+    "Material key fact: the page's PRODUCT line «WHITE BODY», in the casing of its own filter («White body»), Greek as GLOSSARY.md.",
+    "Media seen 2026-12-06 in a contact sheet of the 15 settings and the head's 8 page photographs, then each choice at 900 px: card amb11-scaled.jpg (bathroom, square; the catalogue's PDF page 6, captioned «◄ Glow Mint / Glow Decor Mint»), hero Amb05-scaled.jpg (bathroom, square: set beside the head; the catalogue's PDF page 8, captioned «Glow Caramel 90% / Glow Decor Caramel 10% / Glow Edge Caramel ► / Floor Tiles: Abbey Stone L Rila»), wide GLOW__2026-scaled.jpg (the page's opening photograph, 2560×1440: the band). The other page photographs are 2048 px copies of settings. No other settings photograph is shown.",
+    "Downloads: the catalogue and the packing sheet, both behind the page's buttons, on request.",
+    "Technical table: one column headed by the catalogue's title, as Bejmat's; «Pass» and the modulus cell take the glossary's Greek (the cell's Spanish «mínimo» as «ελάχιστο»); the row «White Body» is left out («-» and no norm).",
+    "Cross-check (per/GLOW/crosscheck.json): 8 of 8 codes' colour, size and series printed together on the catalogue's PDF page 3 (Glow and Glow Decor, each in Salt, Taupe, Mint and Caramel); the page prints no finish word, and every card prints «GLOSS»; no code is printed in the catalogue.",
+    "Option images: each colour's picture is its own tile's card photograph (the skeleton's), each looked at in the product contact sheet: every one shows its colour; the decor rows' photographs (WHITE-DECOR4, TAUPE-DECOR4, MINT-DECOR5, CARAMEL-DECOR8) show a decor in their row's colour.",
+    "Glow Decor's type: «Decor» (Διακοσμητικό), as the catalogue's «GLOW DECOR» and the page's «contemporary decors» call it.",
+    "The piece «Glow Edge» (WS3) prints «All colours» (COLOURS left out with the reason) and no photograph (build_wow.py's remark); its type «Edge» takes «Τελείωμα» and its finish «GLOSS» «Γυαλιστερό» (glossary-b.md)."
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Υλικό",
+        "en": "Material"
+      },
+      "value": {
+        "el": "Λευκή μάζα",
+        "en": "White body"
+      }
+    }
+  ],
+  "technical": {
+    "source": {
+      "el": "WOW, κατάλογος GLOW, σελίδα PDF 11 (σελίδα 20 του καταλόγου)",
+      "en": "WOW, catalogue GLOW, PDF page 11 (catalogue page 20)"
+    },
+    "columns": [
+      {
+        "heading": "GLOW",
+        "value": "value"
+      }
+    ],
+    "leaveOut": [
+      {
+        "label": "White Body",
+        "note": "The row prints «-» and no norm beside the body's icon; the record's material line states the body."
+      }
+    ]
+  }
+}

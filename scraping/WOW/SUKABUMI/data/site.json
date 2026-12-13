@@ -1,0 +1,247 @@
+{
+  "slug": "wow-design-sukabumi",
+  "category": "tiles",
+  "sub": "stone",
+  "options": "colours",
+  "copy": {
+    "summary": {
+      "el": "Πλακάκια από πορσελανάτο, σχεδιασμένα για χώρους με νερό και χώρους χαλάρωσης όπου το νερό έχει τον πρώτο ρόλο.",
+      "en": "Porcelain tiles conceived for aquatic spaces and lounging areas where water is the leading element."
+    },
+    "intro": {
+      "el": "Εμπνευσμένο από την πέτρα Sukabumi. Η συλλογή έχει δημιουργηθεί με ειδικά διαμορφωμένο ματ σμάλτο, για χρήση σε εσωτερικούς και εξωτερικούς χώρους.",
+      "en": "Inspired by the Sukabumi stone. This collection has been created using a specially formulated matt enamel for use both indoors and outdoors."
+    },
+    "source": "WOW, Sukabumi collection page (en) and catalogue SUKABUMI | WELLNESS: the summary from the page's PRODUCT line («PORCELAIN BODY») and the second block's first paragraph («conceived for aquatic spaces and lounging areas where water is the leading element»); the intro's first sentence is the catalogue's introduction (PDF page 3), «and purifying capabilities» and «and intrinsic beauty» trimmed, the second the second block's third paragraph (also PDF page 4) Integration (6 Dec), the coordinator's ruling on maker marketing lines and prestige words (CLAUDE.md: material and use): «valued for its natural aesthetic, each tile is a reflection of the equilibrium of the natural world» trimmed.",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "4 χρώματα",
+      "en": "4 colours"
+    }
+  ],
+  "glossary": {
+    "Dimensional Features": "Χαρακτηριστικά διαστάσεων",
+    "Water absorption": "Υδαταπορρόφηση",
+    "Modulus of rupture": "Αντοχή σε κάμψη",
+    "Abrasive resistance": "Αντοχή σε τριβή",
+    "Crazing resistance": "Αντοχή στη ρηγμάτωση του υαλώματος",
+    "Frost resistance": "Αντοχή στον παγετό",
+    "Household products resistance": "Αντοχή σε χημικά οικιακής χρήσης",
+    "Chemical resistance": "Αντοχή σε χημικά",
+    "Stain resistance": "Αντοχή στους λεκέδες",
+    "Non-slip value": "Αντιολισθηρότητα",
+    "Tone variation": "Διαφοροποίηση απόχρωσης",
+    "Pass": "Επιτυχής",
+    "Matt, R11 Non-Slip (Matt)": "Ματ, αντιολισθητικό R11 (ματ)",
+    "110,0 mm +/- 0,9 mm x 110,0 mm +/- 0,9 mm x 8,5 mm+/- 0,5 mm; Pixel: 148 mm +/- 0,9 mm x 148 mm +/- 0,9 mm x 8,5 mm+/- 0,5 mm": "110,0 mm +/- 0,9 mm x 110,0 mm +/- 0,9 mm x 8,5 mm+/- 0,5 mm· Pixel: 148 mm +/- 0,9 mm x 148 mm +/- 0,9 mm x 8,5 mm+/- 0,5 mm",
+    "≥ 35 N/mm2; ≥ 1300 N": "≥ 35 N/mm2· ≥ 1300 N",
+    "PEI 2: Graphite; PEI 3: Green & Blue; PEI 4: White": "PEI 2: Graphite· PEI 3: Green & Blue· PEI 4: White"
+  },
+  "surfaces": [
+    {
+      "name": "Matt, R11 Non-Slip (Matt)",
+      "id": "matt-r11-non-slip-matt",
+      "codeKey": "{colour}"
+    }
+  ],
+  "optionImages": [
+    {
+      "option": "White",
+      "image": "images/products/132915_SUKABUMI-WHITE-300x300-1.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Sukabumi» that prints «Sukabumi» and «White», 11x11cm / 4.3\"x4.3\", MATT, R11 NON-SLIP (MATT), code 132915, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Green",
+      "image": "images/products/132914_SUKABUMI-GREEN.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Sukabumi» that prints «Sukabumi» and «Green», 11x11cm / 4.3\"x4.3\", MATT, R11 NON-SLIP (MATT), code 132914, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Blue",
+      "image": "images/products/132916_SUKABUMI-BLUE.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Sukabumi» that prints «Sukabumi» and «Blue», 11x11cm / 4.3\"x4.3\", MATT, R11 NON-SLIP (MATT), code 132916, shows this photograph of its tile above those lines."
+    },
+    {
+      "option": "Graphite",
+      "image": "images/products/132917_SUKABUMI-GRAPHITE.jpg",
+      "surfaces": [],
+      "proof": "Collection page: the card of the group «Sukabumi» that prints «Sukabumi» and «Graphite», 11x11cm / 4.3\"x4.3\", MATT, R11 NON-SLIP (MATT), code 132917, shows this photograph of its tile above those lines."
+    }
+  ],
+  "applications": [
+    {
+      "from": "Indoor Wall (uses table, Porcelain Body)",
+      "as": [
+        "wall"
+      ]
+    },
+    {
+      "from": "Outdoor Wall (uses table, Porcelain Body)",
+      "as": [
+        "wall",
+        "outdoor"
+      ]
+    },
+    {
+      "from": "Indoor Floor (uses table, Porcelain Body)",
+      "as": [
+        "floor"
+      ]
+    },
+    {
+      "from": "Outdoor Floor (uses table, Porcelain Body)",
+      "as": [
+        "floor",
+        "outdoor"
+      ]
+    },
+    {
+      "from": "Showers & Steam S. (uses table, Porcelain Body)",
+      "as": []
+    },
+    {
+      "from": "Pool (uses table, Porcelain Body)",
+      "as": [
+        "pool"
+      ]
+    }
+  ],
+  "formatGroups": [
+    "small"
+  ],
+  "roles": {},
+  "media": {
+    "card": {
+      "file": "images/settings/8-sukabumi-green-1.jpg",
+      "alt": {
+        "el": "Εσωτερική αυλή με ρηχή πισίνα και υπερυψωμένη ζαρντινιέρα, με πλακάκια Sukabumi Green στην πρόσοψη της ζαρντινιέρας, στον πυθμένα και στο σκαλί της πισίνας",
+        "en": "A courtyard with a shallow pool and a raised planter, with Sukabumi Green tiles on the planter's face, the pool's floor and its step"
+      },
+      "caption": "none"
+    },
+    "hero": {
+      "file": "images/page/sukabumi_0000_amb29_verde_cmyk.jpg",
+      "alt": {
+        "el": "Εξωτερική πισίνα μπροστά σε τρεις λευκές καμπάνες με ξαπλώστρες, με πλακάκια Sukabumi στον πυθμένα, στο χείλος και στα σκαλιά",
+        "en": "An outdoor pool before three white cabanas with loungers, with Sukabumi tiles on its floor, its edge and the steps"
+      },
+      "caption": "none"
+    }
+  },
+  "downloads": [
+    {
+      "document": "documents/catalogue.pdf",
+      "label": {
+        "el": "Κατάλογος Sukabumi",
+        "en": "Sukabumi catalogue"
+      }
+    },
+    {
+      "document": "documents/packing.pdf",
+      "label": {
+        "el": "Συσκευασία Sukabumi",
+        "en": "Sukabumi packing"
+      }
+    }
+  ],
+  "decorProducts": {
+    "by": "family",
+    "types": {
+      "Sukabumi Pixel": {
+        "el": "Ψηφιδωτό",
+        "en": "Mosaic"
+      }
+    },
+    "imageMode": "isolated",
+    "proof": "Each card on the collection page prints its own photograph above its series, colour, size, finish and code; collected.json ties each decor row to that card's photograph (the card's <img>, saved under images/products/), checked by build_wow.py."
+  },
+  "leftOut": {
+    "collection.heading": "The page's characteristics block as printed (PRODUCT, COLOURS, FINISHES, SIZES): the record states the sizes and finishes from the cards, the body and counts in its facts.",
+    "collection.uses": "The uses table as printed (every use, marked or not, its caveats, and the DCOF and PEI rows): the marked uses are the applications; the rest is kept for checking.",
+    "collection.packing": "The packing sheet's metric table as printed (pieces, kg and m² per box, boxes and m² per pallet): the record has no field for it yet (MAPPING.md proposes one).",
+    "collection.links": "The page's other download buttons (Installations and Pieces ZIP files), not downloaded.",
+    "collection.articles": "Every card as the page prints it (group, series, colour, size, finish, code and price code, photographs, its packing row), kept for checking; the size rows, decor rows and pieces carry the codes.",
+    "collection.colours[].printed": "Where the page prints the colour: its cards' groups and the filter's swatch.",
+    "collection.sizes[].body": "The body the page prints for the size row's group (PORCELAIN BODY, WHITE BODY); the record states it in its facts.",
+    "collection.sizes[].group": "The page group a size row comes from, kept for checking.",
+    "collection.sizes[].packing": "The packing sheet's row for the size row (model, size, how it was matched): no record field yet.",
+    "collection.sizes[].printed": "Each card behind the size row, as printed, kept for checking.",
+    "collection.decors[].group": "The page group the decor row comes from, kept for checking.",
+    "collection.decors[].kind": "Whether the row is a decor, a mosaic, a trim or a shape variant; each family's product names its type.",
+    "collection.decors[].label": "The card's colour label as printed; the row's name carries it.",
+    "collection.decors[].packing": "The packing sheet's row for the decor row: no record field yet.",
+    "collection.decors[].packingRef": "The card's bracketed reference («(W25)»; «(WS3)» on a piece with no article code): WOW's price code, which the catalogues print in their price-code tables and no packing sheet prints; it is not a packing reference. Kept for checking; the record shows no price.",
+    "collection.decors[].printedWeb": "The card as printed, kept for checking.",
+    "collection.images[].code": "The article code of the card a photograph belongs to; the decor rows tie their own.",
+    "collection.images[].colour": "The colour a filter's swatch or a card's photograph is printed under; option images are tied in optionImages.",
+    "collection.images[].group": "The page group a photograph belongs to (a filter's swatch or a card's photograph).",
+    "collection.images[].note": "Where on the page the photograph is (installation gallery, card carousel, the head's background).",
+    "collection.documents[].firstLines": "The document's first printed lines, kept to name it.",
+    "collection.documents[].label": "The button's text on the page; the download is labelled by the sidecar.",
+    "collection.documents[].sha256": "The checksum of the downloaded file, kept for checking."
+  },
+  "enquiry": [
+    "samples",
+    "info"
+  ],
+  "unknown": [
+    "No designer is named: the catalogue's back cover prints «Designed by» over the WOW mark (PDF page 20); no year of design is printed (the catalogue is ©2026 WOW Tiles).",
+    "No price, stock or delivery data is shown.",
+    "The page prints no thickness: the 8,5 mm of the size row and of Sukabumi Pixel is the catalogue's (PDF page 18, Dimensional Features; PDF page 19, the technical drawings «SUKABUMI» and «SUKABUMI PIXEL»).",
+    "No catalogue page prints an article code: the codes are the website's cards'; the catalogue's sizes and colours page (PDF page 6) prints every colour and size the cards print, Sukabumi 11x11 cm in White, Green, Blue and Graphite and Sukabumi Pixel 15x15 cm in White, Green and Blue, and no finish word; its PDF page 4 names a «specially formulated matt enamel» and a «non-slip surface R11 / Class 3 / DCOF > 0.60», which the cards' «MATT, R11 NON-SLIP (MATT)» matches.",
+    "The uses table also marks «Showers & Steam S.», for which the site has no use.",
+    "The photographs print no captions on the page; the card's courtyard pool is printed in the catalogue (PDF page 12) captioned «Sukabumi Green», which its alt text follows; the hero (the page's opening photograph) names no colour.",
+    "The packing figures (pieces, kg and m² per box, boxes and m² per pallet) are in the packing sheet offered on request; the record has no field for them. The cards' references in brackets (W14, W18) are WOW's price codes, not packing references: no packing sheet prints them, and the catalogue prints them as the price codes of SUKABUMI and SUKABUMI PIXEL (PDF page 18, «05. PRICE CODE / CODIGO TARIFA»); the record shows no price.",
+    "The «Installation» and «Pieces» ZIP files are not collected.",
+    "The catalogue prints the frost-resistance row's norm «UNE-EN ISO 10545-11:1997», the crazing row's; it is shown as printed."
+  ],
+  "notes": [
+    "Skeleton written by /home/claude/wow-build/tools/skeleton.py (2026-12-06) from collected.json: the slug, options, surfaces, option images (proof: each colour's card), the uses (Indoor Wall → wall; Outdoor Wall → wall, outdoor; Indoor Floor → floor; Outdoor Floor → floor, outdoor; Pool → pool; Showers & Steam S. → none, the site has no such use), the decor families and their variants, the pieces' spec labels and leftOut are mechanical; every «TODO» needs a reader.",
+    "formatGroups computed from the printed sizes by the site's own group words (messages: «Small sizes and mosaics» for a long side up to 20 cm, «Bricks and strips» for a length at least 2.5 times the width, «Tiles» otherwise, «Large slabs» from 100 cm): ['small']; confirm in phase 2.",
+    "The facts line counts the colours of the plain tiles (or, with none, the single-colour labels); the page's COLOURS line may count decors too (Bejmat: «15 COLOURS», its catalogue «nine shaded colours, six decors»): write what the sources print.",
+    "The head's background photograph (collection.images kind «page», note «the head's background photograph») is the page's opening photograph: the natural hero; the settings gallery (kind «ambient») holds the rest.",
+    "Phase 2 (2026-12-06): sub «stone»: the page's paragraph and the catalogue's introduction (PDF page 3) print «Inspired by the Sukabumi stone, valued for its natural aesthetic …», and the tiles reproduce that stone's mottled greens, blues and greys. The owner may prefer null.",
+    "Facts: 4 colours, as the page's characteristics block prints «4 COLOURS» and the plain cards print four; Sukabumi Pixel, in three of them, is the product. The uses table marks all six uses and prints no caveat; its «Anti-Slip (DCOF) >0.60 DCOF» and PEI rows («2 Graphite», «3 Green, Blue», «4 White») agree with the catalogue's table.",
+    "Material key fact: the page's PRODUCT line «PORCELAIN BODY», in the casing of its own filter («Porcelain body»).",
+    "Media seen 2026-12-06 in a contact sheet of the 22 settings and the page's three photographs, then each choice at 900 px: card 8-sukabumi-green-1.jpg (courtyard pool, square; the catalogue's PDF page 12 prints it across its spread, captioned «Sukabumi Green»), hero sukabumi_0000_amb29_verde_cmyk.jpg (the head's photograph, 2560×1704, landscape at 1.5: it opens the page; no caption ties its colour). No photograph reaches the band's ratio of 1.75 at a usable width (0000_f_sukabumi.jpg is 865×431), so the record has no wide. No other settings photograph is shown.",
+    "Downloads: the catalogue and the packing sheet, both behind the page's buttons, on request.",
+    "Technical table: one column headed by the catalogue's title as its cover prints it («SUKABUMI | WELLNESS»); «Pass» takes the glossary's Greek; the PEI cell prints colour names.",
+    "Cross-check (per/SUKABUMI/crosscheck.json): 7 of 7 codes' colour, size and series printed together on the catalogue's PDF page 6. The two «finish differs» (132916 Blue, 142004 Pixel Blue) are no conflict: they rest on PDF page 10, whose floor caption «Terre Umber & Smoke Blue Gloss (Terre Collection)» names another collection's colour (seen rendered); the catalogue prints no finish word for Sukabumi and no code.",
+    "Option images: each colour's picture is its own Sukabumi 11x11 card's photograph (the skeleton's choice), seen 2026-12-06: White (300×300, the smallest), Green, Blue and Graphite each show four tiles of their colour.",
+    "Sukabumi Pixel: a 15x15 cm sheet of sixteen small squares (the drawing, PDF page 19), so its type is «Mosaic» (GLOSSARY.md: «… Pixel» sheets)."
+  ],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Υλικό",
+        "en": "Material"
+      },
+      "value": {
+        "el": "Πορσελανάτο",
+        "en": "Porcelain body"
+      }
+    }
+  ],
+  "technical": {
+    "source": {
+      "el": "WOW, κατάλογος SUKABUMI | WELLNESS, σελίδα PDF 18 (σελίδα 32 του καταλόγου)",
+      "en": "WOW, catalogue SUKABUMI | WELLNESS, PDF page 18 (catalogue page 32)"
+    },
+    "columns": [
+      {
+        "heading": "SUKABUMI | WELLNESS",
+        "value": "value"
+      }
+    ],
+    "leaveOut": [
+      {
+        "label": "Porcelain tile",
+        "note": "The row prints «-» in both its cells beside the body's icon; the record's material line states the body."
+      }
+    ]
+  }
+}

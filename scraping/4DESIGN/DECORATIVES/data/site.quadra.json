@@ -1,0 +1,245 @@
+{
+  "slug": "4design-quadra",
+  "category": "wall-panels",
+  "sub": null,
+  "select": {
+    "by": "line",
+    "value": "Quadra"
+  },
+  "name": {
+    "use": "Quadra",
+    "note": "The collected file holds the seven lines of 4Design's Decoratives page; this record is the line «Quadra», as its page names it."
+  },
+  "withheldLists": {
+    "finishes": "The finishes are withheld: the product pages' carousel shows 13; the Techno Veneers sheets list 16 (with Oak, Rosewood, Thermo Oak and «Bamboo ecrù*») and say «15 reconstituted veneer finishes and … ecrù bamboo»; the Techno Veneers catalogue shows the same 16 but says «14 reconstituted veneer finishes and in ecrù bamboo» (4D_Cat_TV_2026_WEB_8set.pdf, page 64); the Bark sheet lists 14 (with «DOVE-GREY OAK», without Makassar, Taupe or bamboo). None is shown until 4Design confirms which apply to this line."
+  },
+  "copy": {
+    "summary": {
+      "el": "Τρισδιάστατα διακοσμητικά πάνελ με σκαλισμένα γεωμετρικά μοτίβα, σε 7 σχέδια.",
+      "en": "Three-dimensional decorative panels with sculpted geometric patterns, in 7 patterns."
+    },
+    "intro": {
+      "el": "Το Quadra είναι συλλογή τρισδιάστατων διακοσμητικών πάνελ για τοίχους και επιφάνειες. Σκαλισμένα γεωμετρικά μοτίβα δημιουργούν βάθος και διακυμάνσεις φωτός και σκιάς.",
+      "en": "Quadra is 4Design’s collection of three-dimensional decorative panels, designed for walls and surfaces. Sculpted geometric patterns create depth and variations of light and shadow."
+    },
+    "source": "4Design, Quadra page (en): its description, shortened, without prestige wording",
+    "greek": "translated"
+  },
+  "facts": [],
+  "keyFacts": [
+    {
+      "label": {
+        "el": "Υποστρώματα",
+        "en": "Substrates"
+      },
+      "value": "STANDARD MDF · FIRE-RETARDANT MDF · MOISTURE-RESISTANT MDF · NAF MDF · CARB2 MDF · BLACK-CORE MDF · NON-WOVEN FABRIC (NWF)",
+      "words": true
+    },
+    {
+      "label": {
+        "el": "Μεγέθη",
+        "en": "Sizes"
+      },
+      "value": "SHEETS 3130 (GRAIN DIRECTION) × 600 MM · SHEETS 3130 (GRAIN DIRECTION) × 1200 MM · RIGID PANELS 3000 (GRAIN DIRECTION) × 600 MM · RIGID PANELS 3000 (GRAIN DIRECTION) × 1200 MM",
+      "words": true
+    },
+    {
+      "label": {
+        "el": "Ελάχιστη ακτίνα κάμψης",
+        "en": "Minimum bending radius"
+      },
+      "value": "250 MM"
+    },
+    {
+      "label": {
+        "el": "Τύποι φινιρίσματος",
+        "en": "Finish types"
+      },
+      "value": "RECONSTITUTED WOOD VENEER",
+      "words": true
+    }
+  ],
+  "glossary": {
+    "Techno Veneers": "Techno Veneers",
+    "Decorative lines": "Διακοσμητικές σειρές",
+    "Technical sheet": "Τεχνικό φύλλο"
+  },
+  "applications": [
+    {
+      "from": "interior design, contract, and hospitality projects (Arch)",
+      "as": []
+    },
+    {
+      "from": "architectural cladding, feature walls, and bespoke furnishing solutions (Wave)",
+      "as": []
+    },
+    {
+      "from": "walls, furniture and cladding; residential, hospitality, retail and contract interiors (Milled)",
+      "as": []
+    },
+    {
+      "from": "walls, furniture, and cladding systems; residential, hospitality, retail, and office environments (Geometric cover)",
+      "as": []
+    },
+    {
+      "from": "walls, furniture, and cladding systems for residential, hospitality, retail, and contract applications (Deco laser)",
+      "as": []
+    },
+    {
+      "from": "walls and surfaces; interior design, hospitality, retail and contract projects (Quadra)",
+      "as": [
+        "wall"
+      ]
+    },
+    {
+      "from": "interior design, hospitality, retail and wellness spaces (Bark); «BARK is designed for wall coverings, furnishings and curved surfaces» (Bark sheet)",
+      "as": []
+    },
+    {
+      "from": "Pannelli decorativi per interni (Italian page's description: interiors)",
+      "as": []
+    }
+  ],
+  "formatGroups": [],
+  "media": {
+    "card": {
+      "file": "images/quadra__copertina_quadra_new.webp",
+      "alt": {
+        "el": "Κοντινή όψη πάνελ Quadra: ανάγλυφες τετράγωνες πυραμίδες σε μαύρο, με ανοιχτόχρωμο ξύλο στις ακμές",
+        "en": "Close view of a Quadra panel: raised square pyramids in black, with light wood showing at their edges"
+      },
+      "caption": "none"
+    },
+    "hero": {
+      "file": "images/quadra__quadra_hero.webp",
+      "alt": {
+        "el": "Τρία πάνελ Quadra δίπλα δίπλα: μαύρα τετράγωνα με λευκό περίγραμμα, ανάγλυφες πυραμίδες σε ανοιχτόχρωμο και σε σκούρο καφέ ξύλο",
+        "en": "Three Quadra panels side by side: black squares framed in white, raised pyramids in light wood and in dark brown wood"
+      },
+      "caption": "none"
+    }
+  },
+  "downloads": [
+    {
+      "document": "documents/4D_PIEGHEVOLE_bespoke_web.pdf",
+      "label": {
+        "el": "Φυλλάδιο BESPOKE (Bark, Quadra, Deco Laser)",
+        "en": "BESPOKE folder (Bark, Quadra, Deco Laser)"
+      }
+    }
+  ],
+  "variantProducts": {
+    "from": "variants",
+    "sheetSpecs": {},
+    "lineFields": {
+      "pageUrlIt": "The Italian page.",
+      "series": "The group the line belongs to (Techno Veneers or Decorative lines), shown as each product's type.",
+      "line": "The line is this record.",
+      "description": "The line's description, from which the record's copy is chosen.",
+      "substrates": "Shown as the collection's key fact «Υποστρώματα / Substrates».",
+      "sizes": "Shown as the collection's key fact «Μεγέθη / Sizes», but for what the record withholds (unknown).",
+      "finishTypes": "Shown as the collection's key fact «Τύποι φινιρίσματος / Finish types».",
+      "finishes": "The line's finish types again, as the collector listed them.",
+      "heroLabel": "The page's label on its opening photograph («Quadra»), which names the line only.",
+      "sheetIntro": "The sheet's introduction, which repeats the page's.",
+      "modified": "The page's last-modified date, not printed."
+    },
+    "variantFields": {
+      "technicalSheetNote": "The page's note that the pattern's «technical sheet» has no link."
+    },
+    "unknown": []
+  },
+  "products": {
+    "imageMode": "isolated",
+    "slugPrefix": "4design",
+    "specs": {
+      "MINIMUM BENDING RADIUS": {
+        "key": "bendingRadius"
+      }
+    },
+    "items": {
+      "QUADRA 50|100": {
+        "alts": {
+          "images/quadra__QUADRA_50_100_new.webp": {
+            "el": "QUADRA 50|100: σχέδιο με διαστάσεις, όψη και τομές, ανάγλυφες ορθογώνιες πυραμίδες",
+            "en": "QUADRA 50|100: dimensioned drawing, front view and sections, raised rectangular pyramids"
+          }
+        }
+      },
+      "QUADRA 50|50 BICOLOR": {
+        "alts": {
+          "images/quadra__QUADRA_50_50_BICOLOR_new.webp": {
+            "el": "QUADRA 50|50 BICOLOR: σχέδιο με διαστάσεις, όψη και τομές, ανάγλυφες τετράγωνες πυραμίδες με ανοιχτόχρωμο πλαίσιο μέσα σε κάθε τετράγωνο",
+            "en": "QUADRA 50|50 BICOLOR: dimensioned drawing, front view and sections, raised square pyramids with a light frame inside each square"
+          }
+        }
+      },
+      "QUADRA 50|50": {
+        "alts": {
+          "images/quadra__QUADRA_50_50_new.webp": {
+            "el": "QUADRA 50|50: σχέδιο με διαστάσεις, όψη και τομές, ανάγλυφες τετράγωνες πυραμίδες",
+            "en": "QUADRA 50|50: dimensioned drawing, front view and sections, raised square pyramids"
+          }
+        }
+      },
+      "QUADRA 30|30 BICOLOR": {
+        "alts": {
+          "images/quadra__QUADRA_30_30_BICOLOR_new.webp": {
+            "el": "QUADRA 30|30 BICOLOR: σχέδιο με διαστάσεις, όψη και τομές, μικρότερες ανάγλυφες τετράγωνες πυραμίδες με ανοιχτόχρωμο πλαίσιο μέσα σε κάθε τετράγωνο",
+            "en": "QUADRA 30|30 BICOLOR: dimensioned drawing, front view and sections, smaller raised square pyramids with a light frame inside each square"
+          }
+        }
+      },
+      "QUADRA 30|30": {
+        "alts": {
+          "images/quadra__QUADRA_30_30_new.webp": {
+            "el": "QUADRA 30|30: σχέδιο με διαστάσεις, όψη και τομές, μικρότερες ανάγλυφες τετράγωνες πυραμίδες",
+            "en": "QUADRA 30|30: dimensioned drawing, front view and sections, smaller raised square pyramids"
+          }
+        }
+      },
+      "QUADRA 25|25 BICOLOR": {
+        "alts": {
+          "images/quadra__QUADRA_25_25_BICOLOR_new.webp": {
+            "el": "QUADRA 25|25 BICOLOR: σχέδιο με διαστάσεις, όψη και τομές, μικρές, πιο βαθιές ανάγλυφες τετράγωνες πυραμίδες με ανοιχτόχρωμο πλαίσιο μέσα σε κάθε τετράγωνο",
+            "en": "QUADRA 25|25 BICOLOR: dimensioned drawing, front view and sections, small, deeper raised square pyramids with a light frame inside each square"
+          }
+        }
+      },
+      "QUADRA 25|25": {
+        "alts": {
+          "images/quadra__QUADRA_25_25_new.webp": {
+            "el": "QUADRA 25|25: σχέδιο με διαστάσεις, όψη και τομές, μικρές, πιο βαθιές ανάγλυφες τετράγωνες πυραμίδες",
+            "en": "QUADRA 25|25: dimensioned drawing, front view and sections, small, deeper raised square pyramids"
+          }
+        }
+      }
+    }
+  },
+  "enquiry": [
+    "samples",
+    "info",
+    "project"
+  ],
+  "unknown": [
+    "No article code is printed: each pattern's name is its only identifier.",
+    "No pattern has a technical sheet: each pattern's «technical sheet» button on the page has no link, so no pattern prints a finish thickness, a mill spacing or a size of its own; the drawings print their own dimensions.",
+    "The page links the BESPOKE folder (4D_PIEGHEVOLE_bespoke_web.pdf) as Quadra's «Technical sheet»; its six pages, seen rendered, show Bark, Quadra and Deco laser in photographs and print no technical value, so it is offered as the folder it is."
+  ],
+  "leftOut": {
+    "collection.nameIt": "The Italian name of the page.",
+    "collection.familyAsOwnerWrote": "The owner's family words, which the record states by its category.",
+    "collection.pageUrlIt": "The Italian page, compared by the collector; the record cites the English page.",
+    "collection.groups": "The two groups of lines; each product's type names its group.",
+    "collection.finishesNote": "The carousel's notes on its finishes, withheld with the finishes.",
+    "collection.intro[].role": "The collector's mark of the Italian meta description.",
+    "collection.documents[].label": "The printed link text; the downloads label each file.",
+    "collection.documents[].languages": "The languages each document prints.",
+    "collection.documents[].sameFileAs": "The collector's note that two lines link the same file."
+  },
+  "notes": [
+    "Built by /tmp/r17/build/w5/fourdesign.py in wave 5, before any picture or PDF was on this machine; alt texts are written from the page's structure and wait for the pictures.",
+    "Seen in wave 5 (downloaded files, Records E): the 7 pattern pictures are the maker's dimensioned drawings, a front view of the pyramids and two sections; the BICOLOR ones draw a light frame inside each square. Each is tied by its place directly above the pattern's heading in the page's loop of patterns; its file carries the pattern's name. The hero shows three Quadra panels and names no pattern. Unused: the close-up under «Product information» (quadra_tecnica-1, black pyramids with light edges), which names no pattern.",
+    "Round 17, wave 6: the key fact «Ελάχιστη ακτίνα κάμψης / Minimum bending radius» is the line's «MINIMUM BENDING RADIUS 250 MM», as its page prints it (raw/www.4designsrl.it_en_products_quadra.md, seen on 2026-11-22); the line has no technical sheet, so its page is the only source."
+  ]
+}

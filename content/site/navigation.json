@@ -1,0 +1,102 @@
+{
+  "header": [
+    {
+      "id": "brands",
+      "label": {
+        "el": "Brands",
+        "en": "Brands"
+      },
+      "target": {
+        "page": "brands"
+      }
+    },
+    {
+      "id": "collections",
+      "label": {
+        "el": "Συλλογές",
+        "en": "Collections"
+      },
+      "target": {
+        "page": "collections"
+      }
+    },
+    {
+      "id": "contact",
+      "label": {
+        "el": "Επικοινωνία",
+        "en": "Contact"
+      },
+      "target": {
+        "page": "contact"
+      }
+    },
+    {
+      "id": "showrooms",
+      "label": {
+        "el": "Showrooms",
+        "en": "Showrooms"
+      },
+      "target": {
+        "page": "showrooms"
+      }
+    }
+  ],
+  "footer": [
+    {
+      "title": {
+        "el": "Προϊόντα",
+        "en": "Products"
+      },
+      "items": [
+        {
+          "id": "footer-brands",
+          "label": {
+            "el": "Brands",
+            "en": "Brands"
+          },
+          "target": {
+            "page": "brands"
+          }
+        },
+        {
+          "id": "footer-collections",
+          "label": {
+            "el": "Συλλογές",
+            "en": "Collections"
+          },
+          "target": {
+            "page": "collections"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "el": "Εταιρεία",
+        "en": "Company"
+      },
+      "items": [
+        {
+          "id": "footer-showrooms",
+          "label": {
+            "el": "Showrooms",
+            "en": "Showrooms"
+          },
+          "target": {
+            "page": "showrooms"
+          }
+        },
+        {
+          "id": "footer-contact",
+          "label": {
+            "el": "Επικοινωνία",
+            "en": "Contact"
+          },
+          "target": {
+            "page": "contact"
+          }
+        }
+      ]
+    }
+  ]
+}

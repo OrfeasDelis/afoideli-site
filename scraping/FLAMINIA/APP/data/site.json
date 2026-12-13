@@ -1,0 +1,579 @@
+{
+  "slug": "ceramica-flaminia-app",
+  "category": "sanitary",
+  "sub": null,
+  "options": "finishes",
+  "copy": {
+    "summary": {
+      "el": "Λεκάνες, μπιντέ και νιπτήρες σε γυαλιστερά και ματ κεραμικά φινιρίσματα.",
+      "en": "WCs, bidets and washbasins in glossy and matt ceramic finishes."
+    },
+    "intro": {
+      "el": "Το App συνδυάζει λιτό σχέδιο με μαλακές γραμμές, για κατοικίες και επαγγελματικούς χώρους· λεκάνες, μπιντέ, ουρητήρια, νιπτήρες και μπαταρίες ενώνονται με τη μορφή και τις αναλογίες τους. Οι νιπτήρες AppLight φέρνουν μια πιο καθαρή, αυστηρή και γεωμετρική αισθητική.",
+      "en": "App combines essential design with soft lines, for private residences and contract environments; WCs, bidets, urinals, washbasins and mixers are unified through form and proportion. The AppLight washbasins introduce a more defined, rigorous and geometric aesthetic."
+    },
+    "source": "Ceramica Flaminia, App collection page (en), its first paragraph, shortened",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "App και AppLight",
+      "en": "App and AppLight"
+    }
+  ],
+  "glossary": {
+    "wall hung wc": "Κρεμαστή λεκάνη",
+    "wall-hung wc": "Κρεμαστή λεκάνη",
+    "back to wall wc": "Λεκάνη δαπέδου τοποθέτησης στον τοίχο",
+    "KIT monoblock wc goclean": "Κιτ λεκάνης μονομπλόκ goclean",
+    "wall hung bidet": "Κρεμαστό μπιντέ",
+    "soft-close cover for urinal": "Κάλυμμα ουρητηρίου με απαλό κλείσιμο",
+    "countertop basin": "Επικαθήμενος νιπτήρας",
+    "countertop – wall hung basin": "Επικαθήμενος ή κρεμαστός νιπτήρας",
+    "Wall hung wc. Fixing kit art. 9008 included.": "Κρεμαστή λεκάνη. Περιλαμβάνεται το κιτ στερέωσης art. 9008.",
+    "Wall-hung wc with gosilent system. Fixing kit art. 9008 included.": "Κρεμαστή λεκάνη με σύστημα gosilent. Περιλαμβάνεται το κιτ στερέωσης art. 9008.",
+    "Wall-hung wc with goclean system. Fixing kit art. 9008 included.": "Κρεμαστή λεκάνη με σύστημα goclean. Περιλαμβάνεται το κιτ στερέωσης art. 9008.",
+    "Back to wall wc PLUS with goclean system.": "Λεκάνη δαπέδου PLUS, τοποθέτησης στον τοίχο, με σύστημα goclean.",
+    "Complete monoblock wc Kit consisting of: monoblock wc goclean with S/P trap (art. AP116RG), drainage connectors (art. LK5018), ceramic cistern (art. AP39), discharge mechanism (art. MBBO), seat&cover (art. APCW07) and floor fixing kit (art. 9003). The cistern has the water inlet hole at the top center; it is not possible to request a lateral one in the kit.": "Πλήρες κιτ λεκάνης μονομπλόκ που αποτελείται από: λεκάνη μονομπλόκ goclean με σιφώνι S/P (art. AP116RG), ρακόρ αποχέτευσης (art. LK5018), κεραμικό καζανάκι (art. AP39), μηχανισμό εκκένωσης (art. MBBO), κάθισμα με καπάκι (art. APCW07) και κιτ στερέωσης δαπέδου (art. 9003). Το καζανάκι έχει την οπή παροχής νερού επάνω στο κέντρο· στο κιτ δεν μπορεί να ζητηθεί πλάγια οπή.",
+    "Wall hung single-hole bidet. Fixing kit art. 9008 included.": "Κρεμαστό μπιντέ μίας οπής. Περιλαμβάνεται το κιτ στερέωσης art. 9008.",
+    "da/from 50 a/to 320 mm": "από 50 έως 320 mm",
+    "•with overflow •without hole/3 tap hole on demand": "•με υπερχείλιση •χωρίς οπή/3 οπές μπαταρίας κατόπιν ζήτησης",
+    "•without overflow •arranged for single-tap hole": "•χωρίς υπερχείλιση •με πρόβλεψη για μία οπή μπαταρίας",
+    "•without overflow •without tap ledge": "•χωρίς υπερχείλιση •χωρίς πλατό μπαταρίας",
+    "•with overflow •arranged for two/six tap holes": "•με υπερχείλιση •με πρόβλεψη για δύο/έξι οπές μπαταρίας",
+    "Flaminia does not recommend combining this toilet model with rapid-flow/flushometer systems or traditional high tanks": "Η Flaminia δεν συνιστά τον συνδυασμό αυτής της λεκάνης με συστήματα ταχείας ροής/flushometer ή με παραδοσιακά ψηλά καζανάκια",
+    "Flaminia does not recommend combining this toilet model with rapid-flow/flushometer systems or traditional high tanks; ATTENTION: THE DRAINAGE CONNECTORS ARE NOT INCLUDED": "Η Flaminia δεν συνιστά τον συνδυασμό αυτής της λεκάνης με συστήματα ταχείας ροής/flushometer ή με παραδοσιακά ψηλά καζανάκια· προσοχή: τα ρακόρ αποχέτευσης δεν περιλαμβάνονται",
+    "DATA SHEET": "Τεχνικό φύλλο",
+    "2D FILE": "Αρχείο 2D",
+    "3D FILE": "Αρχείο 3D",
+    "INSTRUCTIONS": "Οδηγίες",
+    "soft-closing wrapping seat & cover": "Κάθισμα με καπάκι που καλύπτει περιμετρικά, με απαλό κλείσιμο",
+    "soft-closing SLIM seat & cover": "Κάθισμα με καπάκι SLIM, με απαλό κλείσιμο",
+    "Soft-closing thermosetting wrapping seat & cover": "Κάθισμα με καπάκι από θερμοσκληρυνόμενο υλικό, που καλύπτει περιμετρικά, με απαλό κλείσιμο",
+    "SLIM soft-closing thermosetting seat&cover.": "Κάθισμα με καπάκι SLIM από θερμοσκληρυνόμενο υλικό, με απαλό κλείσιμο."
+  },
+  "optionImages": [
+    {
+      "option": "White - glossy",
+      "image": "images/swatch/Bianco_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-wallhung.html (https://www.ceramicaflaminia.it/en/product/wc/app-wallhung/), colour selector: the item titled «White - glossy» shows Bianco_finish-150x150.png (alt «White - glossy»), WordPress's 150 px copy of Bianco_finish.png, the file collected as images/swatch/Bianco_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Silver Black - matt",
+      "image": "images/swatch/SilverBlack_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Silver Black - matt» shows SilverBlack_finish-150x150.png (alt «Silver Black - matt»), WordPress's 150 px copy of SilverBlack_finish.png, the file collected as images/swatch/SilverBlack_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Silver White - matt",
+      "image": "images/swatch/SilverWhite_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Silver White - matt» shows SilverWhite_finish-150x150.png (alt «Silver White - matt»), WordPress's 150 px copy of SilverWhite_finish.png, the file collected as images/swatch/SilverWhite_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Argilla - matt",
+      "image": "images/swatch/Argilla_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Argilla - matt» shows Argilla_finish-150x150.png (alt «Argilla - matt»), WordPress's 150 px copy of Argilla_finish.png, the file collected as images/swatch/Argilla_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Avana - glossy",
+      "image": "images/swatch/Avana_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Avana - glossy» shows Avana_finish-150x150.png (alt «Avana - glossy»), WordPress's 150 px copy of Avana_finish.png, the file collected as images/swatch/Avana_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Azzurro Polvere - glossy",
+      "image": "images/swatch/AzzurroPolvere_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Azzurro Polvere - glossy» shows AzzurroPolvere_finish-150x150.png (alt «Azzurro Polvere - glossy»), WordPress's 150 px copy of AzzurroPolvere_finish.png, the file collected as images/swatch/AzzurroPolvere_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Menta - matt",
+      "image": "images/swatch/Menta_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Menta - matt» shows Menta_finish-150x150.png (alt «Menta - matt»), WordPress's 150 px copy of Menta_finish.png, the file collected as images/swatch/Menta_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Terracotta - glossy",
+      "image": "images/swatch/Terracotta_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Terracotta - glossy» shows Terracotta_finish-150x150.png (alt «Terracotta - glossy»), WordPress's 150 px copy of Terracotta_finish.png, the file collected as images/swatch/Terracotta_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Uva - matt",
+      "image": "images/swatch/Uva_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Uva - matt» shows Uva_finish-150x150.png (alt «Uva - matt»), WordPress's 150 px copy of Uva_finish.png, the file collected as images/swatch/Uva_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Verde Giada - glossy",
+      "image": "images/swatch/VerdeGiada_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Verde Giada - glossy» shows VerdeGiada_finish-150x150.png (alt «Verde Giada - glossy»), WordPress's 150 px copy of VerdeGiada_finish.png, the file collected as images/swatch/VerdeGiada_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Carbone - matt",
+      "image": "images/swatch/Carbone_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Carbone - matt» shows Carbone_finish-150x150.png (alt «Carbone - matt»), WordPress's 150 px copy of Carbone_finish.png, the file collected as images/swatch/Carbone_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Nuvola - matt",
+      "image": "images/swatch/Nuvola_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Nuvola - matt» shows Nuvola_finish-150x150.png (alt «Nuvola - matt»), WordPress's 150 px copy of Nuvola_finish.png, the file collected as images/swatch/Nuvola_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Cenere - matt",
+      "image": "images/swatch/Cenere_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Cenere - matt» shows Cenere_finish-150x150.png (alt «Cenere - matt»), WordPress's 150 px copy of Cenere_finish.png, the file collected as images/swatch/Cenere_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Black - glossy",
+      "image": "images/swatch/Nero_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Black - glossy» shows Nero_finish-150x150.png (alt «Black - glossy»), WordPress's 150 px copy of Nero_finish.png, the file collected as images/swatch/Nero_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Fango - matt",
+      "image": "images/swatch/Fango_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Fango - matt» shows Fango_finish-150x150.png (alt «Fango - matt»), WordPress's 150 px copy of Fango_finish.png, the file collected as images/swatch/Fango_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Latte - matt",
+      "image": "images/swatch/Latte_finish.png",
+      "proof": "Product page raw/pages/product_wc_app-goclean-wall-hung.html (https://www.ceramicaflaminia.it/en/product/wc/app-goclean-wall-hung/), colour selector: the item titled «Latte - matt» shows Latte_finish-150x150.png (alt «Latte - matt»), WordPress's 150 px copy of Latte_finish.png, the file collected as images/swatch/Latte_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Petrolio - matt",
+      "image": "images/swatch/Petrolio_finish.png",
+      "proof": "Product page raw/pages/product_basins_app-62.html (https://www.ceramicaflaminia.it/en/product/basins/app-62/), colour selector: the item titled «Petrolio - matt» shows Petrolio_finish-150x150.png (alt «Petrolio - matt»), WordPress's 150 px copy of Petrolio_finish.png, the file collected as images/swatch/Petrolio_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    },
+    {
+      "option": "Rosso Rubens - matt",
+      "image": "images/swatch/RossoRubens_finish.png",
+      "proof": "Product page raw/pages/product_basins_app-62.html (https://www.ceramicaflaminia.it/en/product/basins/app-62/), colour selector: the item titled «Rosso Rubens - matt» shows RossoRubens_finish-150x150.png (alt «Rosso Rubens - matt»), WordPress's 150 px copy of RossoRubens_finish.png, the file collected as images/swatch/RossoRubens_finish.png (same upload name); matched by this sidecar's build script, not by eye."
+    }
+  ],
+  "media": {
+    "card": {
+      "file": "images/App.jpg",
+      "alt": {
+        "el": "Λευκός επικαθήμενος νιπτήρας App σε ράφι από ακατέργαστο ξύλο, κάτω από φωτιζόμενο καθρέπτη σε σκούρο τοίχο",
+        "en": "A white App countertop washbasin on a rough wooden shelf, below a backlit mirror on a dark wall"
+      }
+    },
+    "hero": {
+      "file": "images/App_11.jpg",
+      "alt": {
+        "el": "Λεκάνη και μπιντέ δαπέδου App σε καφέ ματ φινίρισμα, μπροστά σε σκούρο τοίχο, δίπλα σε φύλλα",
+        "en": "An App back-to-wall WC and bidet in a brown matt finish against a dark wall, beside leaves"
+      },
+      "position": "50% 65%"
+    },
+    "portraits": [
+      {
+        "file": "images/App_2.jpg",
+        "alt": {
+          "el": "Κρεμαστή λεκάνη και μπιντέ App σε μαύρο ματ, κάτω από κάδρα, θήκη χαρτιού και κρεμάστρα πετσετών",
+          "en": "An App wall-hung WC and bidet in matt black, below framed pictures, a roll holder and a towel rail"
+        }
+      },
+      {
+        "file": "images/App_7.jpg",
+        "alt": {
+          "el": "Λευκή κρεμαστή λεκάνη App με ανοιχτό κάθισμα, δίπλα σε θήκη πιγκάλ και θήκη χαρτιού, σε ανοιχτό καφέ τοίχο",
+          "en": "A white App wall-hung WC with its seat open, beside a toilet brush holder and a roll holder, on a light brown wall"
+        }
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "document": "documents/App_en.pdf",
+      "label": {
+        "el": "Τεχνικά φύλλα App και AppLight (αγγλικά)",
+        "en": "App and AppLight datasheets (English)"
+      }
+    },
+    {
+      "document": "documents/drawings/App_2D.zip",
+      "label": {
+        "el": "Αρχεία 2D του App",
+        "en": "App 2D files"
+      }
+    },
+    {
+      "document": "documents/drawings/App_3D.zip",
+      "label": {
+        "el": "Αρχεία 3D του App",
+        "en": "App 3D files"
+      }
+    },
+    {
+      "document": "documents/materiali_completo_EN_24.pdf",
+      "label": {
+        "el": "Καθαρισμός και συντήρηση των υλικών (αγγλικά)",
+        "en": "Cleaning and maintenance of the materials (English)"
+      }
+    }
+  ],
+  "products": {
+    "imageMode": "isolated",
+    "imageKinds": [
+      "product",
+      "ambient"
+    ],
+    "specs": {
+      "Datasheet title": {
+        "leaveOut": "The data sheet's title line; the page's sentence, or this line where the page prints none, is the summary."
+      },
+      "Weight": {
+        "key": "weight"
+      },
+      "Peso": {
+        "key": "weight"
+      },
+      "Weight (kit)": {
+        "key": "weight",
+        "label": {
+          "el": "Βάρος κιτ",
+          "en": "Kit weight"
+        }
+      },
+      "wc Weight": {
+        "key": "weight",
+        "label": {
+          "el": "Βάρος λεκάνης",
+          "en": "WC weight"
+        }
+      },
+      "Pz. Pallet n°": {
+        "leaveOut": "Pieces per pallet: a logistics figure, not a property of the piece."
+      },
+      "Pz. Pallet n° (kit)": {
+        "leaveOut": "Pieces per pallet: a logistics figure, not a property of the piece."
+      },
+      "wc Pz. Pallet n°": {
+        "leaveOut": "Pieces per pallet: a logistics figure, not a property of the piece."
+      },
+      "Standard": {
+        "key": "standard"
+      },
+      "Dop-No": {
+        "leaveOut": "The declaration of performance's number, which repeats the standard's (997, 14528, 14688)."
+      },
+      "Year (datasheet)": {
+        "leaveOut": "The data sheet's year dates the sheet, not the product."
+      },
+      "Complements": {
+        "leaveOut": "Other Flaminia products to pair with the piece, with their codes (seats, taps, furniture, siphons, fixing kits): shown only as related products, for the two WC seats this collection holds (products.items, each tie with its proof); the others have no record."
+      },
+      "Complementi": {
+        "leaveOut": "Other Flaminia products to pair with the piece, with their codes (seats, taps, furniture, siphons, fixing kits): shown only as related products, for the two WC seats this collection holds (products.items, each tie with its proof); the others have no record."
+      },
+      "Technical accessories": {
+        "leaveOut": "Other Flaminia products to pair with the piece, with their codes (seats, taps, furniture, siphons, fixing kits): shown only as related products, for the two WC seats this collection holds (products.items, each tie with its proof); the others have no record."
+      },
+      "Accessori": {
+        "leaveOut": "Other Flaminia products to pair with the piece, with their codes (seats, taps, furniture, siphons, fixing kits): shown only as related products, for the two WC seats this collection holds (products.items, each tie with its proof); the others have no record."
+      },
+      "Note": {
+        "key": "note"
+      },
+      "Drawing note": {
+        "leaveOut": "The drawing's own note (sizes in mm, a 2% tolerance), for drawings the record does not show."
+      },
+      "Drain range (drawing)": {
+        "key": "drainage",
+        "label": {
+          "el": "Εύρος αποχέτευσης",
+          "en": "Drain range"
+        }
+      },
+      "Overflow and tap holes": {
+        "key": "tapHoles",
+        "label": {
+          "el": "Υπερχείλιση και οπές μπαταρίας",
+          "en": "Overflow and tap holes"
+        }
+      }
+    },
+    "items": {
+      "KITAP116G": {
+        "leaveOut": [
+          "Standard"
+        ],
+        "unknown": [
+          "The data sheet's standard line reads «UNI EN 997 pag. 1/2» in its text layer, the sheet's page number run in; it is not shown."
+        ]
+      },
+      "AP28CW03": {
+        "summary": {
+          "en": "Thermosetting soft-close cover suitable for urinal with quick- release hinges",
+          "el": "Κάλυμμα ουρητηρίου από θερμοσκληρυνόμενο υλικό, με απαλό κλείσιμο και μεντεσέδες γρήγορης αφαίρεσης"
+        }
+      },
+      "AP5025": {
+        "summary": {
+          "en": "Reversible countertop basin 50x25 cm with tap ledge",
+          "el": "Αναστρέψιμος επικαθήμενος νιπτήρας 50x25 cm με πλατό μπαταρίας"
+        }
+      },
+      "AP62A": {
+        "summary": {
+          "en": "Countertop basin 62 cm",
+          "el": "Επικαθήμενος νιπτήρας 62 cm"
+        }
+      },
+      "AP120L": {
+        "summary": {
+          "en": "Countertop - wall hung basin 120x47 cm with double basin",
+          "el": "Επικαθήμενος ή κρεμαστός νιπτήρας 120x47 cm με διπλή λεκάνη"
+        }
+      },
+      "QKCW07": {
+        "alts": {
+          "images/AP119G_QKCW07_AP219_NK3210_NKPR_NK30_ph.jpg": {
+            "el": "Το κάθισμα QUICK / APP soft-closing wrapping seat & cover, κλειστό, στην κρεμαστή λεκάνη MINI APP goclean wall-hung wc, δίπλα σε κρεμαστό μπιντέ, σε μπάνιο με λευκούς τοίχους",
+            "en": "The QUICK / APP soft-closing wrapping seat & cover, closed, on the MINI APP goclean wall-hung wc, beside a wall-hung bidet, in a bathroom with white walls"
+          },
+          "images/QK116_QK39_QK217_QKCW07_NK3210_HPR_HPSG_ph.jpg": {
+            "el": "Το κάθισμα QUICK / APP soft-closing wrapping seat & cover, κλειστό, σε επιδαπέδια λεκάνη με καζανάκι, δίπλα σε επιδαπέδιο μπιντέ, μπροστά σε τοίχο με γκρίζες φλεβωτές πλάκες",
+            "en": "The QUICK / APP soft-closing wrapping seat & cover, closed, on a floor-standing WC with its cistern, beside a floor-standing bidet, against a wall of grey veined slabs"
+          },
+          "images/AP118-QKCW07_ph.jpg": {
+            "el": "Το κάθισμα QUICK / APP soft-closing wrapping seat & cover, κλειστό, στην κρεμαστή λεκάνη APP wall hung wc, σε γκρίζο τοίχο",
+            "en": "The QUICK / APP soft-closing wrapping seat & cover, closed, on the APP wall hung wc, on a grey wall"
+          }
+        },
+        "captions": {
+          "images/AP119G_QKCW07_AP219_NK3210_NKPR_NK30_ph.jpg": {
+            "shows": [
+              {
+                "role": {
+                  "el": "Κάθισμα",
+                  "en": "Seat"
+                },
+                "product": "QKCW07"
+              },
+              {
+                "role": {
+                  "el": "Λεκάνη",
+                  "en": "WC"
+                },
+                "product": "AP119G"
+              }
+            ],
+            "proof": "QKCW07's page shows it first in its gallery, its alt text the file name (raw/pages/product_wc_copriwater-en_quick-app-2.md, read 2026-11-22); the file name prints QKCW07 and AP119G, the MINI APP goclean wall-hung wc, with AP219, NK3210, NKPR and NK30, which the site does not hold. Seen on 2026-11-23: the seat, closed, on a wall-hung WC beside a wall-hung bidet."
+          },
+          "images/QK116_QK39_QK217_QKCW07_NK3210_HPR_HPSG_ph.jpg": {
+            "shows": [
+              {
+                "role": {
+                  "el": "Κάθισμα",
+                  "en": "Seat"
+                },
+                "product": "QKCW07"
+              }
+            ],
+            "proof": "QKCW07's page shows it second in its gallery, its alt text the file name (raw/pages/product_wc_copriwater-en_quick-app-2.md, read 2026-11-22); the file name prints QKCW07 with QK116, QK39, QK217, NK3210, HPR and HPSG, which the site does not hold. Seen on 2026-11-23: the seat, closed, on a floor-standing WC with its cistern, beside a floor-standing bidet."
+          },
+          "images/AP118-QKCW07_ph.jpg": {
+            "shows": [
+              {
+                "role": {
+                  "el": "Κάθισμα",
+                  "en": "Seat"
+                },
+                "product": "QKCW07"
+              },
+              {
+                "role": {
+                  "el": "Λεκάνη",
+                  "en": "WC"
+                },
+                "product": "AP118"
+              }
+            ],
+            "proof": "AP118's page shows it in its carousel, alt text «AP118-QKCW07_ph» (raw/pages/product_wc_app-wallhung.html, read 2026-11-14); the file name prints AP118, the APP wall hung wc, and QKCW07. Seen on 2026-11-23: the seat, closed, on a wall-hung WC."
+          }
+        },
+        "related": [
+          {
+            "product": "AP118",
+            "proof": "QKCW07's sheet (documents/App_en.pdf, page 36, seen rendered) names AP118 under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118's own sheet (documents/AP118_en.pdf, page 1, seen rendered) names «Soft-closing thermosetting wrapping seat&cover (QKCW07)» among its complements; the seat's page lists ART. AP118 among its matching products."
+          },
+          {
+            "product": "AP118G",
+            "proof": "QKCW07's sheet (documents/App_en.pdf, page 36, seen rendered) names AP118G under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118G's own sheet (documents/AP118G_en.pdf, page 1, seen rendered) names «Soft-closing thermosetting wrapping seat&cover (QKCW07)» among its complements; the seat's page lists ART. AP118G among its matching products."
+          },
+          {
+            "product": "AP118S",
+            "proof": "QKCW07's sheet (documents/App_en.pdf, page 36, seen rendered) names AP118S under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118S's own sheet (documents/AP118S_en.pdf, page 1, seen rendered) names «Soft-closing thermosetting wrapping seat&cover (QKCW07)» among its complements. The seat's page does not list AP118S among its matching products; both sheets name it."
+          },
+          {
+            "product": "AP119G",
+            "proof": "QKCW07's sheet (documents/App_en.pdf, page 36, seen rendered) names AP119G under «Complements:» «Wall hung wc MiniApp (AP119 - AP119G)»; AP119G's own sheet (documents/AP119G_en.pdf, page 1, seen rendered) names «Coprivaso avvolgente in termoindurente a discesa rallentata (QKCW07)» among its complements; the seat's page lists ART. AP119G among its matching products."
+          },
+          {
+            "product": "AP117RG",
+            "proof": "QKCW07's sheet (documents/App_en.pdf, page 36, seen rendered) names AP117RG under «Complements:» «App back to wall wc (AP117G - AP117RG)»; AP117RG's own sheet (documents/AP117RG_en.pdf, page 1, seen rendered) names «Soft-closing thermosetting wrapping seat&cover (QKCW07)» among its complements; the seat's page lists ART. AP117RG among its matching products."
+          }
+        ],
+        "unknown": [
+          "Its sizes are printed only on the drawings of its data sheet (documents/QKCW07_en.pdf, pages 1 and 2; App's catalogue, documents/App_en.pdf, page 36, prints page 1 again), in mm, each drawn on the WC it fits; they are not read into the record, as for the collection's other products.",
+          "Its room photographs also show pieces the site does not hold, which their file names print by code alone (AP219, NK3210, NKPR, NK30, QK116, QK39, QK217, HPR, HPSG): the captions name by role only the seat and the App WCs the site holds, their roles' Greek translating words of the pieces' printed type lines."
+        ]
+      },
+      "QKCW09": {
+        "alts": {
+          "images/AP118G_QKCW09_AP218_X14070_ph.jpg": {
+            "el": "Το κάθισμα QUICK / APP soft-closing SLIM seat & cover, κλειστό, στην κρεμαστή λεκάνη APP goclean wall-hung wc, δίπλα στο κρεμαστό μπιντέ APP wall hung bidet, και τα τρία σε ματ απόχρωση μπροστά σε σκούρο τοίχο",
+            "en": "The QUICK / APP soft-closing SLIM seat & cover, closed, on the APP goclean wall-hung wc, beside the APP wall hung bidet, all three in a matt colour against a dark wall"
+          },
+          "images/QK117G_QKCW09_QK217_-FL4070_FLPR_ph.jpg": {
+            "el": "Το κάθισμα QUICK / APP soft-closing SLIM seat & cover, κλειστό, σε επιδαπέδια λεκάνη στον τοίχο, πίσω από επιδαπέδιο μπιντέ με μπαταρία",
+            "en": "The QUICK / APP soft-closing SLIM seat & cover, closed, on a floor-standing WC against the wall, behind a floor-standing bidet with its mixer"
+          }
+        },
+        "captions": {
+          "images/AP118G_QKCW09_AP218_X14070_ph.jpg": {
+            "shows": [
+              {
+                "role": {
+                  "el": "Κάθισμα",
+                  "en": "Seat"
+                },
+                "product": "QKCW09"
+              },
+              {
+                "role": {
+                  "el": "Λεκάνη",
+                  "en": "WC"
+                },
+                "product": "AP118G"
+              },
+              {
+                "role": {
+                  "el": "Μπιντέ",
+                  "en": "Bidet"
+                },
+                "product": "AP218"
+              }
+            ],
+            "proof": "QKCW09's page shows it first in its gallery (raw/pages/product_wc_copriwater-en_quick-app-slim.md, read 2026-11-22) and AP118G's page in its carousel (raw/pages/product_wc_app-goclean.html), its alt text the file name; the file name prints AP118G, the APP goclean wall-hung wc, QKCW09 and AP218, the APP wall hung bidet, with X14070, which the site does not hold. Seen on 2026-11-23: the seat, closed, on a wall-hung WC beside a wall-hung bidet, the three in one matt colour."
+          },
+          "images/QK117G_QKCW09_QK217_-FL4070_FLPR_ph.jpg": {
+            "shows": [
+              {
+                "role": {
+                  "el": "Κάθισμα",
+                  "en": "Seat"
+                },
+                "product": "QKCW09"
+              }
+            ],
+            "proof": "QKCW09's page shows it second in its gallery, its alt text the file name (raw/pages/product_wc_copriwater-en_quick-app-slim.md, read 2026-11-22); the file name prints QKCW09 with QK117G, QK217, FL4070 and FLPR, which the site does not hold. Seen on 2026-11-23: the seat, closed, on a floor-standing WC behind a floor-standing bidet."
+          }
+        },
+        "related": [
+          {
+            "product": "AP118",
+            "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP118 under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118's own sheet (documents/AP118_en.pdf, page 1, seen rendered) names «SLIM soft-closing thermosetting seat&cover (QKCW09)» among its complements; the seat's page lists ART. AP118 among its matching products."
+          },
+          {
+            "product": "AP118G",
+            "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP118G under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118G's own sheet (documents/AP118G_en.pdf, page 1, seen rendered) names «SLIM soft-closing thermosetting seat&cover (QKCW09 - APCW10)» among its complements; the seat's page lists ART. AP118G among its matching products."
+          },
+          {
+            "product": "AP118S",
+            "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP118S under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118S's own sheet (documents/AP118S_en.pdf, page 1, seen rendered) names «SLIM soft-closing thermosetting seat&cover (QKCW09 - APCW10)» among its complements. The seat's page does not list AP118S among its matching products; both sheets name it."
+          },
+          {
+            "product": "AP119G",
+            "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP119G under «Complements:» «Wall hung wc MiniApp (AP119 - AP119G)»; AP119G's own sheet (documents/AP119G_en.pdf, page 1, seen rendered) names «Coprivaso SLIM in termoindurente a discesa rallentata (QKCW09 - APCW10)» among its complements; the seat's page lists ART. AP119G among its matching products."
+          },
+          {
+            "product": "AP117RG",
+            "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP117RG under «Complements:» «App back to wall wc (AP117G - AP117RG)»; AP117RG's own sheet (documents/AP117RG_en.pdf, page 1, seen rendered) names «SLIM soft-closing thermos. seat&cover (QKCW09 - APCW10)» among its complements; the seat's page lists ART. AP117RG among its matching products."
+          }
+        ],
+        "unknown": [
+          "Its sizes are printed only on the drawings of its data sheet (documents/QKCW09_en.pdf, pages 1 and 2; App's catalogue, documents/App_en.pdf, page 37, prints page 1 again), in mm, each drawn on the WC it fits; they are not read into the record, as for the collection's other products.",
+          "Its room photographs also show pieces the site does not hold, which their file names print by code alone (X14070, QK117G, QK217, FL4070, FLPR): the captions name by role only the seat and the App WC and bidet the site holds, their roles' Greek translating words of the pieces' printed type lines.",
+          "The colour of the pieces in AP118G_QKCW09_AP218_X14070_ph.jpg is not printed, so no finish of the seat is tied to that photograph."
+        ]
+      },
+      "AP118": {
+        "related": [
+          {
+            "product": "QKCW07",
+            "proof": "QKCW07's sheet (documents/App_en.pdf, page 36, seen rendered) names AP118 under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118's own sheet (documents/AP118_en.pdf, page 1, seen rendered) names «Soft-closing thermosetting wrapping seat&cover (QKCW07)» among its complements; the seat's page lists ART. AP118 among its matching products."
+          },
+          {
+            "product": "QKCW09",
+            "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP118 under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118's own sheet (documents/AP118_en.pdf, page 1, seen rendered) names «SLIM soft-closing thermosetting seat&cover (QKCW09)» among its complements; the seat's page lists ART. AP118 among its matching products."
+          }
+        ]
+      },
+      "AP118G": {
+        "related": [
+          {
+            "product": "QKCW07",
+            "proof": "QKCW07's sheet (documents/App_en.pdf, page 36, seen rendered) names AP118G under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118G's own sheet (documents/AP118G_en.pdf, page 1, seen rendered) names «Soft-closing thermosetting wrapping seat&cover (QKCW07)» among its complements; the seat's page lists ART. AP118G among its matching products."
+          },
+          {
+            "product": "QKCW09",
+            "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP118G under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118G's own sheet (documents/AP118G_en.pdf, page 1, seen rendered) names «SLIM soft-closing thermosetting seat&cover (QKCW09 - APCW10)» among its complements; the seat's page lists ART. AP118G among its matching products."
+          }
+        ]
+      },
+      "AP118S": {
+        "related": [
+          {
+            "product": "QKCW07",
+            "proof": "QKCW07's sheet (documents/App_en.pdf, page 36, seen rendered) names AP118S under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118S's own sheet (documents/AP118S_en.pdf, page 1, seen rendered) names «Soft-closing thermosetting wrapping seat&cover (QKCW07)» among its complements. The seat's page does not list AP118S among its matching products; both sheets name it."
+          },
+          {
+            "product": "QKCW09",
+            "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP118S under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118S's own sheet (documents/AP118S_en.pdf, page 1, seen rendered) names «SLIM soft-closing thermosetting seat&cover (QKCW09 - APCW10)» among its complements. The seat's page does not list AP118S among its matching products; both sheets name it."
+          }
+        ]
+      },
+      "AP119G": {
+        "related": [
+          {
+            "product": "QKCW07",
+            "proof": "QKCW07's sheet (documents/App_en.pdf, page 36, seen rendered) names AP119G under «Complements:» «Wall hung wc MiniApp (AP119 - AP119G)»; AP119G's own sheet (documents/AP119G_en.pdf, page 1, seen rendered) names «Coprivaso avvolgente in termoindurente a discesa rallentata (QKCW07)» among its complements; the seat's page lists ART. AP119G among its matching products."
+          },
+          {
+            "product": "QKCW09",
+            "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP119G under «Complements:» «Wall hung wc MiniApp (AP119 - AP119G)»; AP119G's own sheet (documents/AP119G_en.pdf, page 1, seen rendered) names «Coprivaso SLIM in termoindurente a discesa rallentata (QKCW09 - APCW10)» among its complements; the seat's page lists ART. AP119G among its matching products."
+          }
+        ]
+      },
+      "AP117RG": {
+        "related": [
+          {
+            "product": "QKCW07",
+            "proof": "QKCW07's sheet (documents/App_en.pdf, page 36, seen rendered) names AP117RG under «Complements:» «App back to wall wc (AP117G - AP117RG)»; AP117RG's own sheet (documents/AP117RG_en.pdf, page 1, seen rendered) names «Soft-closing thermosetting wrapping seat&cover (QKCW07)» among its complements; the seat's page lists ART. AP117RG among its matching products."
+          },
+          {
+            "product": "QKCW09",
+            "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP117RG under «Complements:» «App back to wall wc (AP117G - AP117RG)»; AP117RG's own sheet (documents/AP117RG_en.pdf, page 1, seen rendered) names «SLIM soft-closing thermos. seat&cover (QKCW09 - APCW10)» among its complements; the seat's page lists ART. AP117RG among its matching products."
+          }
+        ]
+      }
+    }
+  },
+  "leftOut": {},
+  "enquiry": [
+    "info"
+  ],
+  "unknown": [
+    "Sizes are printed only on the data sheets' drawings, in mm; they are not read into the record, so no dimensions are shown.",
+    "A year is printed per data sheet (2014 to 2023), not for the collection.",
+    "Only these thirteen products were collected, the two WC seats QKCW07 and QKCW09 added in round 17, wave 6: cisterns, urinals, taps, furniture, the seats APCW10 and APCW07 and the other App and AppLight pieces were not.",
+    "Of the complements and technical accessories each data sheet lists (seats, taps, furniture, siphons, fixing kits, with codes), only the two WC seats QKCW07 and QKCW09 are shown, as the related products of the five WCs their sheets name (AP118, AP118G, AP118S, AP119G, AP117RG); the rest have no record.",
+    "The names on the colour chart image were not transcribed; the finishes are those the product pages list.",
+    "No price, stock or delivery data is shown."
+  ],
+  "notes": [
+    "Finish swatches: each tie was matched by this sidecar's build script (/tmp/r17/build/app.py in round 17) against the product page's colour selector: the item's title and alt equal the finish's name, and its 150 px image is WordPress's copy of the collected file (same upload name).",
+    "Products show their isolated photographs and, for the two seats, the room photographs their pages tie to them (imageKinds: product and ambient; no other product of App has a picture of kind ambient); the drawings collected are renders of whole data sheet pages and stay off the pages.",
+    "Copy: the introduction drops «It is the brand's most comprehensive family» (a superlative) and «elegance, balance, and compositional freedom»; AppLight's own paragraph («ensure maximum versatility») is not used.",
+    "Name: the page heads the collection «APP - APPLIGHT»; the record keeps it as printed.",
+    "Seats (round 17, wave 6): QKCW07 and QKCW09 are products of the collection at the owner's request (2026-11-22), each tied both ways to the five WCs with a record that both its sheet and the WC's own sheet name (AP118, AP118G, AP118S, AP119G, AP117RG; AP117G and AP119 have no record). KITAP116G's kit holds its own seat, APCW07, so neither seat is tied to it. The Greek of the two type lines and descriptions translates the printed English («wrapping»: «που καλύπτει περιμετρικά»).",
+    "Seats' pictures (round 17, wave 8, the owner's answers «Yes, run the downloader» and, on room photographs in a seat's own gallery, «Yes, show them»): each seat shows its product picture first (its card), then the room photographs the maker's pages tie to it, captioned by role (products.items[].captions): the seat, and the WCs and bidet of App the file name names by code, each by its record's name; pieces of other collections the file names print are not named. The alt texts were written after each picture was seen on 2026-11-23."
+  ]
+}
