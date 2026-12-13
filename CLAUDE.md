@@ -139,6 +139,7 @@ npm run locks:pin -- ID --decision=D-NNN --note="..."
 npm run schemas:export         write schema/ again after a change to lib/content/schemas/
 npm run digest                 turn a collected collection into records (see scraping/README.md)
 npm run media:pull             fetch the pictures of the list from the picture store (--dry-run lists what is missing)
+npm run media:upload           send the pictures of the list the store lacks to it (a dry run; --apply uploads, D-026)
 npm run preview                the theme's pack pages and the proposals at http://localhost:3205, without WordPress
 
 wp afd setup                   the records table, Greek and English in Polylang, permalinks

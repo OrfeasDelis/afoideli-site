@@ -135,8 +135,30 @@ Before the first import on a site that holds anything worth keeping, take the ho
 5. Open a pull request. Read the diff of `content/`: that diff is what will change on the site.
 6. Merge, then run the deploy job.
 
-A collection that brings new pictures cannot be published from this repository yet: see the open questions in
-`docs/STATE.md`.
+### A collection with new pictures
+
+**Not run from this repository yet.** The command is the one used in `afoideli-web`, with its tests. No real upload
+has run from here. The pictures go to the Vercel picture store until the site has a server (D-026).
+
+The pictures are not in Git. They go to the picture store, and `generated/media-manifest.json` lists them. On your
+Windows computer, after step 3 above:
+
+1. Run `npm run media:manifest`. It writes the picture list again from the pictures the digest made.
+2. Run `npm run check` again, and commit the list with the records.
+3. Double-click `upload-images.bat` in the repository's folder. It reads the store's key from your file outside the
+   folder (`C:\Users\user\Desktop\secrets\blob.env.txt`), and never shows it. If you keep the file somewhere else,
+   change that line at the top of `upload-images.bat`, or set `AFOIDELI_BLOB_ENV` to its path.
+4. It first shows what it would upload, and how much of the Vercel account's month that uses. Nothing is sent yet.
+5. Type `UPLOAD` and press Enter to send the pictures the store does not have yet. Press Enter alone to stop.
+6. It asks whether the account is on the Pro plan. Type `PRO` and press Enter. (Press Enter alone for the smaller
+   Hobby limits.)
+7. Wait. It reads back every picture it sent. Its last lines say whether anything failed. If something failed, run it
+   again: it carries on where it stopped. If it says the store itself refused, do what its report says first.
+8. Push the branch and open the pull request. The pictures must be in the store before anyone looks at the pages.
+
+It never deletes anything in the store, and it never replaces a picture that is already there. Its reports stay on
+your computer, in the `.media-upload` folder. Without the `.bat`: `npm run media:upload` is the same check, and
+`npm run media:upload -- --apply --plan=pro` uploads, with `BLOB_READ_WRITE_TOKEN` set in that window only.
 
 ## Locking a page family
 

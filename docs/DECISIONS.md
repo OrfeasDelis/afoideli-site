@@ -9,6 +9,36 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-026 · 2026-12-13 · New pictures go to the Vercel store until the site has a server
+
+**Decided.** The picture upload command comes into this repository: `npm run media:upload`,
+`scripts/media-upload.ts`, `scripts/media-upload-with-file.ts`, `upload-images.bat` and their tests, from
+`afoideli-web` at commit `241fcdc4`, as D-007 copied the rest. New pictures of a collection keep going to the
+existing Vercel Blob store, on the owner's Pro plan, until the site has a server. It is a bridge for the time before
+launch.
+
+**The owner's words.** The session asked: "Want me to bring the picture upload command into the afoideli-site
+repository, so newly scraped collections can send their photographs to the Vercel store until the server exists?"
+He answered: "Yes assume i scrape collections just to check how a couple more suppliers look once uploaded in the
+website. Everything is saved locally, and photos can be uploaded to the pro plan of vercel."
+
+**What it replaces.** The part of D-007 that left "the command that uploads pictures to the Vercel store" behind in
+`afoideli-web`. The rest of D-007 stands.
+
+**What it does not change.** D-001 stands for the live site: once it has a server, the WordPress site reads nothing
+from Vercel. Where the pictures live for good is not decided: he asked for an opinion and has not chosen. The
+session's advice, which is advice only: a folder on the site's server if the host has the disk, otherwise a storage
+bucket under his own address; in both cases under an address he owns. That stays open question 6 in `docs/STATE.md`.
+
+**How it was copied.** The two scripts and the four test files are unchanged. `scripts/lib/media/upload.ts`,
+`scripts/lib/media/token-file.ts` and `tests/scripts/media/blob-fake.ts` were here already and are the same bytes as
+in `afoideli-web`. `upload-images.bat` changed in three lines only, which named `review-site.bat`, a file of the
+Next.js build, and "after an import": it now says `npm ci` and "after the digest". `.gitignore` gained the report
+folder `.media-upload/` and the token file's names `blob.env*`, as in `afoideli-web`. `@vercel/blob` 2.4.0 is a
+development dependency, as it was there: the site itself never needs it.
+
+**Who.** The owner. How it was copied is the build session's.
+
 ## D-025 · 2026-12-13 · The search rules are part of the design method
 
 **Decided.** What a page gives a search engine or an answer engine is settled while the page is designed, and built
