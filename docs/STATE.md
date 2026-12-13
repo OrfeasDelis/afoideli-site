@@ -1,11 +1,11 @@
 # State
 
-Updated 2026-12-13, on the branch `tile-collection-build`: the tile collection's template, second part (the page's
-script D-032, the request band's answers from the record D-033, the preview with imported records D-034, the plugin's
-early translation notice D-035, the selection's short keys D-036), after the first part (D-030, D-031), the
-specification, the draft lock and schema version 2 (D-027 to D-029). The build's pull request is #12, open for the owner. Before it: pull request #6,
-the search rules in the design method (D-025) and the owner's answers (D-021 to D-024); #10, GPT's proposal for the
-page; #11, the picture upload (D-026). The next session starts here.
+Updated 2026-12-13, on the branch `lock-tile-collection`: the tile collection's lock, step 7 of
+`docs/page-workflow.md`, written and pinned on D-037, in a pull request of its own that waits for the owner. Before it,
+the owner merged pull request #12, the tile collection's build (D-027 to D-036), on 13 December 2026 at 21:06 Athens
+time, with no words about the page. Before that: #6, the search rules in the design method (D-025) and the owner's
+answers (D-021 to D-024); #10, GPT's proposal for the page; #11, the picture upload (D-026). Gemini's proposal, #9,
+was closed without a merge. The next session starts here.
 
 ## Phase
 
@@ -18,7 +18,8 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 ## Done
 
-- The repository, with `CLAUDE.md`, this file and `docs/DECISIONS.md`. Pull requests #1 to #5, #7 and #8 are merged.
+- The repository, with `CLAUDE.md`, this file and `docs/DECISIONS.md`. Pull requests #1 to #8 and #10 to #12 are merged;
+  #9 was closed without a merge.
 - The owner's theme, "design pilots v10", in `web/wp-content/themes/afoideli/` (D-016), his design documents in
   `docs/design/`, and the steps for each page in `docs/page-workflow.md`.
 - Who designs and who builds (D-018, D-019). All work happens in this repository. `AGENTS.md` is the designer
@@ -32,8 +33,9 @@ Phase 2 were built ahead: verify, retire and the redirects.
   carries that part to the specification, the template and the lock. `CLAUDE.md` does not call a template done
   before its title, description and structured data are built and checked with it (D-024).
 - The tile collection page's design: GPT's proposal, pull request #10, merged by the owner (D-027).
-- The tile collection's build, steps 2 to 4, on the branch `tile-collection-build` (no pull request yet: the template's
-  builder opens it). The specification `docs/design/pages/TILE_COLLECTION.md`, rewritten from the proposal: sections,
+- The tile collection's build, steps 2 to 6, pull request #12, merged by the owner on 13 December 2026 at 21:06 Athens
+  time (19:06:39 UTC), merge commit `1fc9af4`. He gave no words about the page and left no comment or review: the merge
+  is the approval (D-037). Steps 2 to 4: the specification `docs/design/pages/TILE_COLLECTION.md`, rewritten from the proposal: sections,
   record paths, conditions, phone layout, the selection as rules with the acceptance case, query parameters, headings,
   labels, alt texts, a survey of the 148 tile collections, the field map, "Search and publication", and the steps to
   add SensiTerre's 49 photographs on the owner's computer. The draft lock `docs/locks/tile-collection.md` and `.json`,
@@ -43,7 +45,7 @@ Phase 2 were built ahead: verify, retire and the redirects.
   reads version 2. SensiTerre's record has its six base colours and four textures, and its card and hero name the
   articles Florim lists for them (781531, and 781828 of Modulo listello), so the page opens on 781531; its gallery is
   still its two photographs.
-- The tile collection's template, first part (step 5), on `tile-collection-build`. Every collection whose record has
+- The tile collection's template, first part (step 5), in pull request #12. Every collection whose record has
   `category: tiles` is drawn from its record at `/collections/<slug>/` and `/en/collections/<slug>/`, for the pilot
   instead of the pack and for the other 147 instead of a plain post (D-030). Files: `inc/tile-collection.php` (the
   route, the model, the head and structured data), `views/tile-collection.php` (the page's main element, the
@@ -52,7 +54,7 @@ Phase 2 were built ahead: verify, retire and the redirects.
   `inc/router.php` (asks the template before the pack), `inc/head.php` (robots by the record, JSON-LD; D-031) and
   `functions.php`. The page record it builds has the pack's shape, so the head, styles, scripts, data blocks and the
   form posted without scripts keep one road. The three files are listed in the draft lock.
-- The tile collection's template, second part, on `tile-collection-build`. `assets/js/tile-collection.js` (D-032): the
+- The tile collection's template, second part, in pull request #12. `assets/js/tile-collection.js` (D-032): the
   room photographs (count, arrows, caption, viewer), base colour and texture or colour, the one-colour view and the
   comparison with its size filter, the selection line, the notice, Reset, the selection in the address and the
   language links, the saved list, and the requests handed to the band. It works on every tile collection, from what the
@@ -79,7 +81,16 @@ Phase 2 were built ahead: verify, retire and the redirects.
 - The lock rule (D-017): a finished page family is locked. The folder `docs/locks/` with what a lock is
   (`README.md`) and the form for one family (`TEMPLATE.md`); `npm run locks:check`, which `npm run check` now runs;
   and `npm run locks:pin`, which locks a family or records a change the owner decided. The seventh step of
-  `docs/page-workflow.md` is the lock. No family has a lock yet.
+  `docs/page-workflow.md` is the lock.
+- The tile collection's lock (step 7), on the branch `lock-tile-collection`, in a pull request of its own for the
+  owner. D-037 records his approval: the merge of #12, its facts, and what stays open. `docs/locks/tile-collection.md`
+  is completed on the form `TEMPLATE.md`: the fact lines among what to collect, the sections, frames and grids, what may
+  differ, the road, what a record holds before it is published, each search line marked built or verified with the
+  check behind it, the questions the page answers, and what to look at once a collection is live. The data file gained
+  the sidecar's fact lines among its collect paths. `npm run locks:pin -- tile-collection --decision=D-037
+  --note="first lock"` pinned it: version 1, 13 December 2026, six files (the document, the specification and the four
+  layout files). `docs/locks/README.md` has its table of locks by category. The lock binds a later collection once the
+  owner merges it.
 - Two faults found and fixed. English addresses answered 404 after `wp afd setup` (D-011), found by requesting pages
   over HTTP. The Greek and English terms of brands and filter values were not linked (D-014), found by
   `wp afd verify` on its first run.
@@ -88,9 +99,10 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 | Check | Result |
 | --- | --- |
+| The tile collection's lock, on `lock-tile-collection` | Before the pin, `npm run locks:check`: the draft with its two new collect paths, no problems. `npm run locks:pin -- tile-collection --decision=D-037 --note="first lock"`: "tile-collection is locked (version 1, D-037, 2026-12-13): 6 files pinned". Then `npm run check`: 1,252 records, no problems; "tile-collection is locked (version 1, D-037): 6 files pinned", no problems; 95 test files and 1,440 tests pass. `php -l` on the 46 PHP files: no errors. No template, style, script, record, schema or workflow changed |
 | `npm run content:check` | 1,252 files, no problems |
 | `npm test` | 86 files, 1,319 tests, all pass |
-| `npm run locks:check` on the repository | "no page family has a lock yet"; no theme file reads records, so it passes |
+| `npm run locks:check` on the repository, before the tile collection's build | "no page family has a lock yet"; no theme file read records, so it passed |
 | The lock tests, `tests/scripts/locks/` | 3 files, 69 tests: every check on small fixture repositories, the path walker on the real record schemas and the digest's contracts, the pin, and the check on the repository as it stands |
 | `node scripts/export-schemas.ts --check` | `schema/` is what the code exports |
 | `php -l` on the plugin | 8 files, no errors (PHP 8.3.6) |
@@ -191,8 +203,11 @@ Say these plainly to the owner. None of them has run.
 - **A server.** Nothing was deployed. The deploy job has never run; its shell blocks were only syntax-checked.
 - **DDEV.** The config was written from DDEV's documentation and never started.
 - **The owner's eyes on imported records.** The tile collection pages were looked at in Chrome by the build session
-  only, on the test site and through the preview link of pull request #12.
-- **A lock on a real family.** `npm run locks:pin` ran on fixtures only. No family has been locked.
+  only, on the test site and through the preview link of pull request #12. The owner merged #12 having the pull
+  request's description and the screenshots sent to him in the session. He could not open the preview on his phone
+  (below); whether he opened it on a computer is not known.
+- **A lock on a real family, in use.** The tile collection's lock is pinned on `lock-tile-collection` and passes
+  `npm run check`. It binds nothing until the owner merges it, and no collection has yet been collected under it.
 - **The production stage with published records.** No record is published yet, so every production run so far
   held everything as a draft.
 - **The addresses against the Next.js site, page by page.** Only the top-level routes were compared. The Next.js
@@ -209,9 +224,9 @@ Say these plainly to the owner. None of them has run.
   Node 22 only.
 - **The `Design pull request` check on a real design pull request.** Its script ran here on made-up ones. On
   GitHub it has so far had only a build to look at, which it lets through.
-- **What a built page gives a search engine.** No template is built, so no title, description or structured data
-  has been printed from a record or read by a validator (D-024). The rules of D-025 say what a design and a build
-  owe; nothing has yet been held to them.
+- **What a built page gives a search engine, outside the test site.** The tile collection's title, description,
+  addresses and structured data are printed from the record (D-031) and were read in the HTML on the test site. No
+  structured-data validator and no search engine has seen a page. Other families have none yet.
 - **The setting for Codex's cloud** in `docs/runbook.md` ("Additional allowed domains") was read in its
   documentation, not tried.
 - **The digest end to end on SensiTerre.** Its shell reads the maker's original pictures, which are on the owner's
@@ -226,11 +241,22 @@ Say these plainly to the owner. None of them has run.
   against the page; it names no product, offer, price, availability, rating, GTIN or code.
 - **A real email.** No mail leaves the build machine; what `wp_mail` was given was read instead.
 - **Safari, Firefox, a phone, a screen reader.** Only Chrome without a window.
+- **The preview on a phone.** The owner reported on 13 December 2026 at 21:02 Athens time: "Playground preview does not
+  work in my phone by the way". Which phone, which browser and what the screen showed are not known; he has been asked.
+  No session has opened the preview on a real phone: every run was Chrome without a window on a cloud machine. A phone
+  cannot be imitated from that machine. Opened there in Chrome at a phone's screen size and under a phone's browser
+  name, the preview stopped all four times (19:03 to 19:22 UTC) with Playground's "Could not download required files":
+  the proxy Playground reads GitHub through, `wordpress-playground-cors-proxy.net`, answered 429. Opened from the same
+  machine as a desktop browser at 19:16 UTC, it came up in 64 seconds, with 16 requests to that proxy, all answered.
+  Asked directly with curl, the proxy answered 429 to 3 of 3 requests sent under an Android phone's browser name and to
+  1 of 10 sent under other names. The machine's outgoing addresses belong to a data centre and are shared, so this says
+  nothing about a real phone; it does mean a test of the preview from that machine can fail for this reason.
 
 ## In progress
 
-- **The tile collection's build**, on the branch `tile-collection-build`, in pull request #12, for the owner (step 6).
-  The lock follows its merge (step 7). One draft lock is allowed at a time, so no other family is merged first.
+- **The tile collection's lock** (step 7), on the branch `lock-tile-collection`, in a pull request of its own, for the
+  owner to read and merge. He merged #12 without having been able to open the preview on his phone, so he may want to
+  try the page first. No other family's build is merged before the lock: `docs/page-workflow.md`, step 7.
 
 ### What the next session needs to know
 
@@ -292,16 +318,18 @@ height in every state. For the owner, in the pull request.
 ## The theme
 
 The owner's theme is here as the baseline (D-016). It prints the pages of the 13 pilot collections from its pack
-and shows everything else as plain WordPress posts in its frame. No page family reads the records through a
-designed template yet: that is the work of `docs/page-workflow.md`, one family at a time. Nothing in
+and shows everything else as plain WordPress posts in its frame. One page family reads the records through a designed
+template: the tile collection, for all 148 tile collections (D-030). The others follow by `docs/page-workflow.md`, one
+family at a time. Nothing in
 `afoideli-wp-theme` was changed, and from now on nothing is: all work happens here (D-018).
 
 ## Next three steps
 
-1. **The owner** looks at the build's preview (the link in its pull request) and merges it or answers. He also closes
-   pull request #9, answers the title patterns (question 8) and reads D-028 to D-036 (question 9).
-2. **The lock (step 7)**, straight after the merge, in a pull request of its own. Then, on his computer, SensiTerre's
-   49 photographs by the steps at the end of the specification.
+1. **The owner** tries the page if he wants to, reads the lock's pull request and merges it, or answers. He also says
+   which phone and browser the preview failed on and what the screen showed, and answers the preview on a phone
+   (question 16), the title patterns (question 8) and the entries awaiting him (question 9).
+2. **On his computer, SensiTerre's 49 photographs**, by the steps at the end of the specification. They change the
+   record, not the lock. Then the product sheet's design (step 1), once the lock is merged.
 3. **Staging, when the owner has Polylang Pro and a host:** dry run, real run, `wp afd setup`, import, verify.
    That closes Phase 1. It no longer blocks the design work.
 
@@ -332,7 +360,10 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
    D-020 (the stand), D-024 (his "OK" was read as a yes to the question before it) and D-025 (the wording of the
    search rules in `AGENTS.md` and in the workflow; the instruction is his, written in the other chat), D-028
    (the shape of the gallery and of the colour grouping) and D-029 (the shape of the rows that name a photograph's
-   articles; the need is his, approved by his merge of pull request #10). D-030 (how the template takes over from the pack, the request band as a part of the theme, and eight build choices it lists), D-031 (the theme prints the family's head tags and structured data), D-032 (the script's choices where a record holds less than the pilot), D-033 (the band's words for an article, a question and a file, and the choice it waits on), D-034 (which collections the preview imports), D-035 (the plugin's names for Polylang) and D-036 (the short names in a selection's address). D-016 point 3 is settled: he said that all work happens in
+   articles; the need is his, approved by his merge of pull request #10). D-030 (how the template takes over from the pack, the request band as a part of the theme, and eight build choices it lists), D-031 (the theme prints the family's head tags and structured data), D-032 (the script's choices where a record holds less than the pilot), D-033 (the band's words for an article, a question and a file, and the choice it waits on), D-034 (which collections the preview imports), D-035 (the plugin's names for Polylang) and D-036 (the short names in a selection's address). His merge of pull
+   request #12 approved the page as built (D-037); it did not answer any of D-028 to D-036, nor the points #12 listed
+   for him: the title and description patterns, the caption without «Δάπεδο», the opening sentence, the order of the
+   product cards, the heading «Διακοσμητικά και ειδικά τεμάχια» and the structured-data type. D-016 point 3 is settled: he said that all work happens in
    this repository (D-018).
 10. **Head tags and structured data: with each family, or all in Phase 4.** Settled as the session read his "OK
     lets go for #6": with each family's template (D-024). He can overturn it.
@@ -359,6 +390,29 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
     `code`, `size`, `thickness`, `document`, so that a request can carry them. Built that way; his to change.
 15. **The opening sentence.** The page shows the record's own sentence (`summary`), longer than GPT's wording. He can
     have the record's sentence changed if he prefers GPT's.
+16. **A preview that opens on a phone like an ordinary web page.** Offered on 13 December 2026; not answered yet.
+    (a) A static copy of the built pages for each pull request, published with GitHub Pages and linked from the pull
+    request's comment. It shows the page and its behaviour but cannot send a request, and it needs GitHub Pages
+    switched on, which gives the pages a public address under github.io. (b) A staging site on the host, once a host is
+    chosen. (a) could also show a design proposal on a phone, which is question 13. Checked toward (a) on 13 December
+    2026: a copy of the Greek and English pilot page saved as plain files (the two pages and the theme's `assets/`
+    folder) and served by a plain file server passed 26 of 28 browser checks of the acceptance case (the first tile,
+    the 781549 and 781494 case with its notice, the address, the other language's link, the request carrying the tile,
+    the comparison). The two that failed were "no console error": the copy lacked the theme's `data/*.json` files and
+    has no server to give the request form its token. Checked at 19:26 UTC: the copy under a folder, as GitHub Pages
+    would serve it. The test WordPress was told its address is `http://127.0.0.1:8094/afoideli-site/pr-12`; the Greek
+    and English pilot page were saved as plain files, with the theme's `assets/` folder and its four data files
+    (`messages-el.json`, `messages-en.json`, `shell-el.json`, `shell-en.json`), and served by a plain file server under
+    `/afoideli-site/pr-12/`. Every address inside the pages carried the folder and none began at the root. The same 28
+    checks: 26 passed. The two that failed were again "no console error", this time only because the request form asks
+    the server for its token (`/wp-json/afoideli/v1/enquiry/token`), which a static copy cannot answer. So a static copy
+    shows the page and its behaviour, and cannot send a request. For whoever builds it: in that probe the request form's
+    two server addresses came out without the folder, because the probe set the site's address through the `WP_HOME`
+    and `WP_SITEURL` constants. In the Playground preview, where the address is stored, they carry it and the token
+    request answers 200 (checked at 19:28 UTC). A build should store the address, not set it through constants. Still
+    not checked: GitHub Pages itself, and any phone.
+17. **The smallest side of a picture worth collecting.** The tile collection's lock leaves it not set: no rule names one
+    and the template scales any picture into its frame. His to set, if he wants one.
 
 ## Known gaps in what exists
 
@@ -372,8 +426,25 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
   enforces it yet.
 - `scraping/README.md` still describes the earlier build. A note at its top says what differs.
 - The blueprint is not kept up to date. `docs/architecture.md` is.
-- No page family is locked yet. The third part of a lock, how a page is found, cannot be verified until head tags
-  and structured data exist. They come with the first family's template (D-024).
+- One family has a lock, the tile collection, binding once its pull request is merged. Its search lines are built,
+  and some verified on the test site; the sitemap and `llms.txt` are not built.
+- `docs/runbook.md`, "Locking a page family", still says the pin ran on fixtures only and that no family has been
+  locked. It was left as it is in the lock's pull request, which changes no runbook; it is to be corrected with the next
+  change to the runbook.
+- `docs/architecture.md`, "Not built yet" and "Plugins the design expects", still lists the templates and a family's
+  head tags as not built and SEOPress's part as unsettled. The tile collection's are built (D-030, D-031); the lines
+  hold for the other families.
+- **The preview's own words** (verified on 13 December 2026 between 19:00 and 19:25 UTC). `docs/runbook.md` says the
+  preview opens "on a phone or a computer"; that was never tested on a phone. The preview's comment and the runbook say
+  "Nothing is saved: closing the tab ends it". As the link stands that is not true: Playground now keeps a preview in
+  the browser's storage (its bar shows "Autosaving"; its documentation,
+  https://developer.wordpress.org/playground/about/limitations/, updated 8 December 2026, says the five most recent are
+  kept). With `?storage=temp` before the `#`, the same link opened the pilot in 64 seconds and the bar said "Unsaved
+  Playground". Both sentences and the link are to be corrected with the next change to the preview.
+- **Playground on an iPhone or iPad.** Playground's page carries a script that detects a browser built into another app
+  (a browser name without `Version/`, `CriOS/` or `FxiOS/`), shows a notice asking for Safari, and does not load
+  Playground. Its documentation says it supports Safari on iOS and Chrome on Android, and that a phone takes about 1.5
+  to 2 times as long as a desktop.
 - A proposal can be seen on a phone only as its screenshots. The preview link of a pull request shows the theme,
   which a design pull request does not change. Playground could be handed the proposal's folder as well, and a
   saved page already names the theme's files by their WordPress address so that it would open there. This has not
