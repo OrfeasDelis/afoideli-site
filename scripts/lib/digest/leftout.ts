@@ -55,6 +55,8 @@ export function unmappedFields(ctx: Context): readonly string[] {
   // captions transcribe.
   const charts = ctx.site.charts.length > 0;
   const option = ["name", "codes", "swatch", "sourceUrl", ...(ctx.site.coloursBySurface ? [] : ["code"]), ...(charts ? ["group"] : [])];
+  // The heading a colour is printed under is shown as its base colour when the sidecar asks (range.ts, colourGroups).
+  const colour = ctx.site.bases === undefined || option.includes("group") ? option : [...option, "group"];
   const decor = [...DECOR, ...(ctx.site.decorProducts === undefined ? [] : [ctx.site.decorProducts.by])];
   const products = Array.isArray(raw.products) ? raw.products : [];
   // A product's own technical table and its printed features, shown where the sidecar says so (product-extras.ts).
@@ -77,7 +79,7 @@ export function unmappedFields(ctx: Context): readonly string[] {
     ),
     ...extraIn(collection.intro, TEXT, "collection.intro"),
     ...extraIn(collection.features, TEXT, "collection.features"),
-    ...extraIn(collection.colours, option, "collection.colours"),
+    ...extraIn(collection.colours, colour, "collection.colours"),
     ...extraIn(collection.finishes, option, "collection.finishes"),
     ...extraIn(collection.surfaces, SURFACE, "collection.surfaces"),
     ...extraIn(collection.sizes, SIZE, "collection.sizes"),

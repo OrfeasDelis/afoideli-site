@@ -2,7 +2,8 @@
 // `FormatRow.codes` keys are option ids (colours on a collection, finishes on a product); `formats` keys and the
 // inner keys of `material` are surface ids, or the single key "_" without surfaces; `material`'s outer keys are colour
 // ids; every row label is a badge of the record's legend; a technical row has one value per column. Option and
-// surface ids are unique within the record, so that each key names one option.
+// surface ids are unique within the record, so that each key names one option. A collection's colours carry a base
+// colour and a texture all or none, and its gallery repeats no picture.
 import { NO_SURFACE } from "../constants.ts";
 import { problem } from "../problems.ts";
 import type { PathSegment, Problem } from "../problems.ts";
@@ -78,6 +79,29 @@ function checkCharts(file: string, data: Collection): Problem[] {
   ];
 }
 
+/** A base colour and a texture are given to every colour of the record or to none: the page groups all of them, or none. */
+function checkColourGroups(file: string, data: Collection): Problem[] {
+  return (["base", "texture"] as const).flatMap((key) => {
+    const given = data.colours.filter((colour) => colour[key] !== undefined).length;
+    if (given === 0 || given === data.colours.length) return [];
+    return data.colours.flatMap((colour, i) =>
+      colour[key] === undefined ? [problem(file, ["colours", i, key], "rule-3", `${given} of the ${data.colours.length} colours name a ${key}: give every colour one, or none`)] : [],
+    );
+  });
+}
+
+/** The gallery's photographs follow the hero and the card: none repeats a picture of another slot, or of the gallery. */
+function checkGallery(file: string, data: Collection): Problem[] {
+  const { card, hero, portraits, wide, gallery } = data.media;
+  const slots = [card, hero, ...(portraits ?? []), wide].flatMap((image) => (image?.src == null ? [] : [image.src]));
+  return (gallery ?? []).flatMap((image, i) => {
+    if (image.src === null) return [];
+    if (slots.includes(image.src)) return [problem(file, ["media", "gallery", i, "src"], "rule-3", `${image.src} is already the record's card, hero, a portrait or the wide photograph: the gallery holds the further photographs only`)];
+    const first = (gallery ?? []).findIndex((other) => other.src === image.src);
+    return first < i ? [problem(file, ["media", "gallery", i, "src"], "rule-3", `${image.src} is already photograph ${first} of the gallery`)] : [];
+  });
+}
+
 function checkCollection(file: string, data: Collection): Problem[] {
   const colours = new Set(data.colours.map((colour) => colour.id));
   const surfaces = new Set(data.surfaces.map((surface) => surface.id));
@@ -97,6 +121,8 @@ function checkCollection(file: string, data: Collection): Problem[] {
     ...material,
     ...checkTechnical(file, data.technical),
     ...checkCharts(file, data),
+    ...checkColourGroups(file, data),
+    ...checkGallery(file, data),
   ];
 }
 

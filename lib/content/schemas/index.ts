@@ -30,6 +30,7 @@ export type NavItem = Stored<typeof shared.NavItem>;
 export type ShownRow = Stored<typeof shared.ShownRow>;
 export type ImageRef = Stored<typeof shared.ImageRef>;
 export type Option = Stored<typeof shared.Option>;
+export type ColourOption = Stored<typeof shared.ColourOption>;
 export type Surface = Stored<typeof shared.Surface>;
 export type ProductOption = Stored<typeof shared.ProductOption>;
 export type MaterialImage = Stored<typeof shared.MaterialImage>;

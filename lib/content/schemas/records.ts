@@ -15,7 +15,7 @@ import {
   MaterialImage,
   Thickness,
   NonEmpty,
-  Option,
+  ColourOption,
   ProductOption,
   SetScope,
   SpecRow,
@@ -95,7 +95,7 @@ export const CollectionSchema = z.strictObject({
   intro: Localized,
   facts: z.array(Localized),
   keyFacts: z.array(SpecRow),
-  colours: z.array(Option),
+  colours: z.array(ColourOption),
   surfaces: z.array(Surface),
   formats: z.record(z.string(), z.array(FormatRow)),
   formatLegend: z.array(FormatLegend),
@@ -105,9 +105,17 @@ export const CollectionSchema = z.strictObject({
   formatGroups: z.array(z.enum(FORMAT_GROUPS)),
   /**
    * The card; the hero, which a record leaves out where its source prints no opening photograph (Euval's Matheria, a
-   * natural material that opens on its name); the portraits and the wide photograph, where they exist.
+   * natural material that opens on its name); the portraits and the wide photograph, where they exist; and the gallery:
+   * the further room photographs, in the order the page shows them after the hero and the card (D-023, D-028). The
+   * gallery never repeats a picture of another slot or of itself (integrity rule 3), and is left out when it holds none.
    */
-  media: z.strictObject({ card: ImageRef, hero: ImageRef.optional(), portraits: ImagePair.optional(), wide: ImageRef.optional() }),
+  media: z.strictObject({
+    card: ImageRef,
+    hero: ImageRef.optional(),
+    portraits: ImagePair.optional(),
+    wide: ImageRef.optional(),
+    gallery: z.array(ImageRef).min(1, { error: "holds at least one photograph, or is left out" }).optional(),
+  }),
   editorial: EditorialBlock.optional(),
   technical: TechTable.optional(),
   configurations: ConfigurationTable.optional(),

@@ -145,6 +145,18 @@ export const Option = z.strictObject({
 });
 
 /**
+ * A collection's colour: an Option that may also name its base colour and its texture, where a maker prints its colours
+ * as a colour in a texture (Florim SensiTerre's «Sabbia Grana»: the base colour Sabbia, the texture Grana). Each is a
+ * name as the maker prints it, written by the digest from the sidecar, never cut out of the option's name; the page
+ * groups the colours by them. A record gives both to every colour or to none (integrity rule 3, lib/content/integrity/
+ * keys.ts). Not the option's `group`, which some records use for the word the source calls its options («Υφές»).
+ */
+export const ColourOption = Option.extend({
+  base: Text.optional(),
+  texture: Text.optional(),
+});
+
+/**
  * A product's finish: an Option that may name the photograph that shows it, by its position in the product's gallery.
  * Whether the position exists is integrity rule 3's; a finish without one shows no photograph.
  *

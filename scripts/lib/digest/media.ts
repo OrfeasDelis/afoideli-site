@@ -1,5 +1,5 @@
 // The record's photographs and the pictures the script writes for them. A photograph is a file collected.json lists, in
-// the slot the sidecar gives it (card, hero, portraits, wide), with the sidecar's alt text; its «Στη φωτογραφία» rows are
+// the slot the sidecar gives it (card, hero, portraits, wide, gallery), with the sidecar's alt text; its «Στη φωτογραφία» rows are
 // its printed caption only («ROLE: product size / product size»), the printed role read through the sidecar's roles. A
 // value the sidecar corrects is replaced only by the same value printed elsewhere in collected.json. Every picture is
 // written under its own file's name, fitted inside 1600 px and never enlarged, its rights "review" until the brand file
@@ -135,15 +135,34 @@ export interface MediaParts {
   readonly jobs: readonly PictureJob[];
 }
 
+/**
+ * The gallery's photographs, in the sidecar's order: the further room photographs, after the hero and the card (D-023).
+ * A file another slot shows, or one named twice, stops the digest: each picture has one alt text, in one place.
+ */
+function galleryRefs(ctx: Context): readonly ImageRef[] {
+  const { card, hero, portraits, wide, gallery } = ctx.site.media;
+  if (gallery === undefined) return [];
+  const slots = [card, hero, ...(portraits ?? []), wide].flatMap((choice) => (choice === undefined ? [] : [choice.file]));
+  return gallery.map((choice, index) => {
+    const field = `media.gallery[${index}]`;
+    if (slots.includes(choice.file)) refuse(ctx.files.site, `${field}.file`, `${choice.file} is already the card, the hero, a portrait or the wide photograph: the gallery holds the further photographs only`);
+    const first = gallery.findIndex((other) => other.file === choice.file);
+    if (first < index) refuse(ctx.files.site, `${field}.file`, `${choice.file} is already media.gallery[${first}]`);
+    return imageRef(ctx, choice, field);
+  });
+}
+
 export function mapMedia(ctx: Context): MediaParts {
-  const { card, hero, portraits, wide } = ctx.site.media;
-  const choices = [card, ...(hero === undefined ? [] : [hero]), ...(portraits ?? []), ...(wide === undefined ? [] : [wide])];
+  const { card, hero, portraits, wide, gallery } = ctx.site.media;
+  const choices = [card, ...(hero === undefined ? [] : [hero]), ...(portraits ?? []), ...(wide === undefined ? [] : [wide]), ...(gallery ?? [])];
+  const further = galleryRefs(ctx);
   return {
     media: {
       card: imageRef(ctx, card, "media.card"),
       ...(hero === undefined ? {} : { hero: imageRef(ctx, hero, "media.hero") }),
       ...(portraits === undefined ? {} : { portraits: pair(imageRef(ctx, portraits[0], "media.portraits[0]"), imageRef(ctx, portraits[1], "media.portraits[1]")) }),
       ...(wide === undefined ? {} : { wide: imageRef(ctx, wide, "media.wide") }),
+      ...(further.length === 0 ? {} : { gallery: [...further] }),
     },
     jobs: choices.map((choice) => pictureJob(ctx, choice.file)),
   };
