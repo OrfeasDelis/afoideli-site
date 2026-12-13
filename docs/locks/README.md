@@ -1,0 +1,139 @@
+# Locks
+
+A lock holds the rules of one finished page family (D-017). The owner approves a family's page by merging its pull
+request. Straight after, its lock turns that approval into rules for every collection that comes later, so that a
+collection added in a year is collected, laid out and published as the pilot was. A lock changes only by the owner's
+decision.
+
+A page family is one family of `docs/page-workflow.md`: the tile collection page, the product sheet, a listing, the
+frame. The frame is the header, the menu, the footer, the home and the contact page.
+
+## The three parts
+
+| Part | What it settles | What holds it |
+| --- | --- | --- |
+| 1. What to collect | Every fact, picture and document the page shows: where makers print it, what the collector writes, what the sidecar decides, what the page does when the source is silent | `fields` must exist in the record schema, `collect` in the collector's contracts |
+| 2. How the page is laid out | One template for every page of the family: its sections, frames and grids, and what may differ between two pages | `layout.files` are pinned by SHA-256, and no template names a record |
+| 3. How it is published and found | The road from a maker's documents to the live page, what a record holds before it is published, and what the page gives a search engine or an answer engine | `publish.requires` holds on every published record |
+
+## The two files
+
+| File | Holds | Written by |
+| --- | --- | --- |
+| `<family>.md` | The rules in words and tables, on the form `TEMPLATE.md` | The session, read and approved by the owner |
+| `<family>.json` | The data the check reads ("The data file", below) | The session, except `pins` and `history`, which only `npm run locks:pin` writes |
+
+`<family>` is the lock's id, a slug such as `tile-collection`. Any other file in this folder is not a lock.
+
+## The life of a lock
+
+1. **Draft.** In the family's own pull request. The session copies `TEMPLATE.md` to `<family>.md` and writes
+   `<family>.json` with `"state": "draft"`, when it writes the specification (step 2 of `docs/page-workflow.md`). It
+   lists the fields as it maps them (step 3) and the template's files as it writes them (step 5). A draft has
+   version 0, no day, no decision, no pins and no history.
+2. **Locked.** Straight after the family's merge, in a small pull request of its own (step 7). The session records
+   the owner's approval of the family in `docs/DECISIONS.md`, as a dated entry with his words and the number of the
+   pull request he merged, completes the document and runs:
+
+   ```
+   npm run locks:pin -- <family> --decision=D-NNN --note="first lock"
+   npm run check
+   ```
+
+   `D-NNN` is that entry, not D-017: each lock names the approval it rests on. The owner reads the lock and merges
+   it. Until then no other family is merged: `npm run check` allows one draft at a time.
+3. **Changed.** Only by the owner's decision. The session records it in `docs/DECISIONS.md` as a dated entry with his
+   words, changes the document and the files, and runs:
+
+   ```
+   npm run locks:pin -- <family> --decision=D-NNN --note="what changed"
+   npm run check
+   ```
+
+   The version rises by one and the history gains an entry. A locked file that changed without this fails
+   `npm run check`, and its message says what to do.
+
+A family merged before it had a lock, such as the frame, is written and pinned in one pull request.
+
+## Before adding a collection
+
+Read the lock of every page that will show it: its collection page's family, the product sheet, the listings. The
+lock's first part says what to collect, the third what the records must hold before they are published.
+
+Today no family is locked, so a collection is collected as `scraping/README.md` says. With the first lock this
+section gets its table: for each category, the locks of the pages that show its collections.
+
+## What `npm run locks:check` checks
+
+It reads every `docs/locks/*.json`, prints each problem with the file it concerns, and fails when there is any.
+`npm run check` runs it.
+
+1. **Shape.** The data file has the shape below and no other key; its id is its file's name; its document exists;
+   its specification, when named, exists.
+2. **Categories.** Each category exists in `content/taxonomy/categories.json`; no two locks of one record type share
+   a category (`"all"` shares every one); a lock with no records reads no field and requires none.
+3. **Fields exist.** Every path of `fields` and `publish.requires` is a field of `schema/<type>.schema.json`.
+4. **Collect paths exist.** Every entry of `collect` is a field of the collector's contract it names.
+5. **Layout files.** Each exists, lies in the theme or the plugin, outside the theme's `data/`, and belongs to one
+   lock only. Each slot is the id of a collection or product record.
+6. **Every file that prints records belongs to a lock.** A theme file that calls `afoideli_record()`,
+   `afoideli_record_for_post()` or `afoideli_card()` is listed by some lock.
+7. **A template names no record.** No layout file holds a brand, collection or product id in quotes, except the
+   lock's slots. A difference between two pages comes from a field of the record, never from its name.
+8. **A draft** has version 0, no day, no decision, no pins and no history.
+9. **A locked lock** has a version, the day of its first pin, a decision that is an entry of `docs/DECISIONS.md`,
+   one history entry for each version, and pins for exactly its document, its specification and its layout files,
+   each matching the file as it stands.
+10. **Published records hold the minimum.** Every published record the lock draws holds every path of
+    `publish.requires`.
+11. **One draft at a time.** A finished family is locked before the next one is merged.
+
+The pin refuses, and writes nothing, when the lock is missing, the decision is not an entry of `docs/DECISIONS.md`,
+the note is missing, or the lock fails any of these checks but the three the pin settles: the draft's rules (8),
+the pins (the comparison of 9) and one draft at a time (11).
+
+## The data file
+
+JSON with two-space indent and a final newline, keys in this order. An unknown key is refused.
+
+| Key | Holds |
+| --- | --- |
+| `id` | The lock's slug, the file's name without `.json` |
+| `title` | The family's name, such as "Tile collection page" |
+| `state` | `"draft"` or `"locked"` |
+| `version` | 0 while a draft; rises by one with every pin |
+| `lockedOn` | The day of the first pin, `"YYYY-MM-DD"`, else null |
+| `decision` | The entry of `docs/DECISIONS.md` behind the latest pin, `"D-NNN"`, else null |
+| `specification` | The page specification in `docs/design/pages/`, as a path from the repository's root, or null |
+| `records` | `{ "type": …, "categories": … }`, or null for a page that shows no record of its own (the frame, the home, the contact page). `type` is `brand`, `collection`, `product` or `showroom`. `categories` is a list of ids of `content/taxonomy/categories.json`, or `"all"`. A product without a category of its own takes its collection's |
+| `layout.files` | The templates, styles and scripts that draw the family, as paths from the repository's root |
+| `layout.slots` | The ids of the records allowed a declared exception, each named with its decision in the lock's document |
+| `fields` | The record paths the page reads |
+| `collect` | What a collector and the sidecar must supply, each `<contract>:<path>` |
+| `publish.requires` | The record paths a record of this family must hold before it is published |
+| `pins` | `{ "<path>": "<SHA-256>" }`. Written only by `npm run locks:pin` |
+| `history` | `[{ "version", "date", "decision", "note" }]`, one entry for each pin. Written only by `npm run locks:pin` |
+
+**Paths.** Segments joined by dots. `name` is a key; `name[]` is every item of the list at `name`; `*` is every
+value of a map. Examples that hold in `schema/collection.schema.json`: `colours[].swatch`, `formats.*[].codes.*`,
+`media.card.alt.el`, `material.*.*.src`. A path the check cannot follow is a problem, never a pass.
+
+**The contracts of `collect`.**
+
+| Contract | Names a field of | Example |
+| --- | --- | --- |
+| `collected:` | What a collector writes in `data/collected.json` (`CollectedSchema`, `scripts/lib/digest/schemas.ts`) | `collected:collection.sizes[].codes.*` |
+| `sidecar:` | The hand-written sidecar `data/site.json` (`SiteSidecarSchema`) | `sidecar:copy.summary.el` |
+| `brand:` | A brand's `<BRAND>/brand.json` (`BrandSidecarSchema`) | `brand:summary` |
+| `specs:` | A spec field of a category of `scraping/schemas/categories.json`, written `<category>.<key>` | `specs:tiles.slipResistance` |
+
+**Filled.** A required path holds when it gives at least one value and every value is filled: not null or missing;
+a string with a visible character that does not begin with `[PLACEHOLDER]`; a list with an item; an object with a
+key; any number or boolean.
+
+## What a lock cannot hold yet
+
+- Head tags, structured data, sitemaps and `llms.txt` are not built (`docs/architecture.md`, "Not built yet"). The
+  third part of a lock records what was decided for them and marks each line decided, built or verified.
+- The picture store is not settled (`docs/STATE.md`, open questions). A lock says which pictures to collect and how
+  they are framed; where their masters live it cannot say yet.

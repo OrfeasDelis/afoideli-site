@@ -4,7 +4,8 @@
 > Two things differ here. `npm run media:upload` is not in this repository: it wrote to the Vercel picture store,
 > which the WordPress site does not use. A collection with new pictures therefore cannot be published from here
 > until the new picture store exists (`docs/STATE.md`, open questions). And a change is approved by merging a pull
-> request, not through the agent API.
+> request, not through the agent API. Before collecting, read the lock of every page that will show the collection
+> (`docs/locks/README.md`).
 
 Each supplier collection has a folder `scraping/<BRAND>/<COLLECTION>/` holding a list file (`<COLLECTION>.txt`, one URL per
 line). Everything scraped from it is saved beside the list. The schemas in `schemas/` define one record format per product
