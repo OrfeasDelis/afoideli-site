@@ -159,6 +159,8 @@
     "sidecar:copy.summary.en",
     "sidecar:copy.intro.el",
     "sidecar:copy.intro.en",
+    "sidecar:facts[].el",
+    "sidecar:facts[].en",
     "sidecar:media.card.alt.el",
     "sidecar:media.hero.alt.el",
     "sidecar:media.gallery[].file",
