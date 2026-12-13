@@ -9,6 +9,45 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-029 · 2026-12-13 · A room photograph can name the articles it shows
+
+**Decided.** A picture's rows of what it shows (`shown[]`) can name the article a row is: `code`, with `ref` when it is
+an article of one of the collection's products. A row's `role` is now optional, so a row carries one only where the
+source prints one. The approved page needs it: it opens on the tile in the opening photograph and names that tile
+under the photographs.
+
+**Approved by.** The owner's merge of pull request #10 (D-027): the first row of the proposal's "Needs a field",
+"Ordered room gallery, dimensions, contextual alt text, rights and pictured items per photo", and the page as drawn,
+which opens on the pictured Sabbia tile and names it under the photograph. D-028 said no field named the pictured
+tile and left the first selection pending; this replaces that part of D-028.
+
+**The shape, the session's, awaiting the owner.**
+
+- **On the existing rows, not a new field.** `ShownRow` already says what a picture shows, and 14 pictures of other
+  records carry rows with the roles their sources print («floor», «wall»). A row gains an optional `code`; `role`
+  becomes optional. Florim prints no role, so SensiTerre's rows have none. The proposal's «Δάπεδο» is not printed by
+  Florim: it is listed for the owner as a difference, and roles can be written as Afoi Deli's own text if he wants them.
+- **The maker's evidence only.** The sidecar's `pictured` carries the maker's own list for the picture
+  (`collected.json`, `images[].shown`) whole and in order, with a proof. A row gets a code only where exactly one
+  article of `collected.json` is titled as the entry, and the code is that article's. The digest refuses a code whose
+  title matches no article or several, a code that is another article's, a list cut short or reordered, a tie with no
+  proof, and a code that is neither one of the collection's nor one of its products'. Nothing is read out of a name.
+- **An entry that is not the collection's own article.** «Listel Rosato - Matte», on SensiTerre's photographs 13 and
+  14, is the title of exactly one article, 781828, a row of the Modulo listello decor product: it is tied, with the
+  product as `ref`. An entry that matches no article, or several, is kept as printed text with no code, so the caption
+  shows the maker's whole list.
+- The content check (integrity rule 3) refuses a row's code that is not one of the record's own codes, or, with `ref`,
+  of that product's or collection's.
+
+The schema stays version 2: this branch's version 2 is not merged yet, so no record or plugin has read the earlier
+shape of it.
+
+**For SensiTerre.** The card and the hero, photographs 13 and 14, show «Sabbia 120x120 cm - Matte» (781531) and
+«Listel Rosato - Matte» (781828, Modulo listello). The page opens on 781531. The record was written by the digest's
+mapping, as before.
+
+**Who.** The owner approved the need by merging; the shape is the build session's, **awaiting the owner**.
+
 ## D-028 · 2026-12-13 · The record holds a room gallery, and a base colour and texture for each colour
 
 **Decided.** Schema version 2. A collection record gains three optional fields, for the tile collection page (D-023,

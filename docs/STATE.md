@@ -1,7 +1,7 @@
 # State
 
 Updated 2026-12-13, on the branch `tile-collection-build`: the tile collection's specification, its draft lock and
-schema version 2 (D-027, D-028), steps 2 to 4 of its build. Before it: pull request #6, the search rules in the design
+schema version 2 (D-027, D-028, D-029), steps 2 to 4 of its build. Before it: pull request #6, the search rules in the design
 method (D-025) and the owner's answers (D-021 to D-024); #10, GPT's proposal for the page; #11, the picture upload
 (D-026). The next session starts here.
 
@@ -35,10 +35,12 @@ Phase 2 were built ahead: verify, retire and the redirects.
   record paths, conditions, phone layout, the selection as rules with the acceptance case, query parameters, headings,
   labels, alt texts, a survey of the 148 tile collections, the field map, "Search and publication", and the steps to
   add SensiTerre's 49 photographs on the owner's computer. The draft lock `docs/locks/tile-collection.md` and `.json`,
-  with the fields and collect paths and no template files yet. Schema version 2 (D-028): `media.gallery`,
-  `colours[].base`, `colours[].texture`, in the record schema, the digest's sidecar schema, the digest, the content
-  check and their tests; the plugin 0.3.0 reads version 2. SensiTerre's record has its six base colours and four
-  textures; its gallery is still its two photographs.
+  with the fields and collect paths and no template files yet. Schema version 2 (D-028, D-029): `media.gallery`,
+  `colours[].base`, `colours[].texture`, and a picture's `shown[]` rows with an optional `code` and an optional `role`,
+  in the record schema, the digest's sidecar schema, the digest, the content check and their tests; the plugin 0.3.0
+  reads version 2. SensiTerre's record has its six base colours and four textures, and its card and hero name the
+  articles Florim lists for them (781531, and 781828 of Modulo listello), so the page opens on 781531; its gallery is
+  still its two photographs.
 - A preview link on every pull request (`.github/workflows/preview.yml`, pull request #5).
 - The catalogue moved from `afoideli-web` without edits: 22 brands, 180 collections, 1,043 products, 2 showrooms.
 - The pipeline moved with its tests: digest, content check, picture list, picture download.
@@ -72,7 +74,7 @@ Phase 2 were built ahead: verify, retire and the redirects.
 | The preview workflow on GitHub | Ran on pull requests #5, #6 and #8 and wrote each its comment with the link. Nobody has reported opening a link it made |
 | The browser preview of `main` | The owner opened it on 13 December 2026 and said: "Yes it opens nicely" |
 | `npm run media:pull -- --dry-run` | Reads the list: 4,945 pictures, 685.1 MB, none on this disk |
-| The tile collection's build, steps 2 to 4, on `tile-collection-build` rebased on `main` at `7ecd4d4` | `npm ci`; `npm run check`: 1,252 records, no problems; the draft lock, no problems; 94 test files and 1,432 tests pass. `node scripts/export-schemas.ts --check` passes. `php -l` on the 43 PHP files: no errors (PHP 8.3.6) |
+| The tile collection's build, steps 2 to 4, on `tile-collection-build` rebased on `main` at `7ecd4d4` | `npm ci`; `npm run check`: 1,252 records, no problems; the draft lock, no problems; 95 test files and 1,440 tests pass. `node scripts/export-schemas.ts --check` passes. `php -l` on the 43 PHP files: no errors (PHP 8.3.6) |
 | The digest's mapping on SensiTerre, without the maker's pictures | Before the sidecar changed, the pure mapping of `scripts/lib/digest`, given today's `collected.json`, `site.json` and `brand.json` and each picture's pixel size from the picture list, gave the collection record and its 11 product records byte for byte as they were. After the sidecar gained `bases` and `textures`, it wrote the record; only the 16 colours changed. `tests/scripts/digest/digest-pilot.test.ts` now runs this comparison every time |
 | The picture upload (D-026), on its branch `media-upload` | `npm ci`, then `npm run check`: 1,252 records, no lock yet, 90 test files and 1,408 tests pass, the 4 new files among them. The tests talk to a fake store, and `blob-answers.test.ts` runs the real `@vercel/blob` against a mock with the network shut. `diff` shows the scripts, the tests, `upload.ts`, `token-file.ts` and `blob-fake.ts` the same as in `afoideli-web`. Run with no token, the command refuses and names the missing setting; given a token file inside the repository, or a file that does not exist, it refuses |
 
@@ -206,8 +208,7 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
    kronos-talco and kronos-giant; `wp afd import` and `verify` with the plugin 0.3.0; its files in the draft lock;
    then the pull request, listing every difference from the proposal and every build decision for the owner. Its
    preview must show imported records, which the browser preview does not do today.
-2. **The owner:** close pull request #9; answer the title patterns (question 8) and the first selection (question
-   11); on his computer, add SensiTerre's 49 photographs by the steps at the end of the specification. Say when the
+2. **The owner:** close pull request #9; answer the title patterns (question 8) and read D-028 and D-029 (question 9); on his computer, add SensiTerre's 49 photographs by the steps at the end of the specification. Say when the
    frame (home, menu, footer, contact) is final, so that it gets its lock.
 3. **Staging, when the owner has Polylang Pro and a host:** dry run, real run, `wp afd setup`, import, verify.
    That closes Phase 1. It no longer blocks the design work.
@@ -237,8 +238,9 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
    (the form of the lock and its check; the rule itself is his), the session's details in D-019 (the design as a
    pull request of its own, what a proposal holds, the names; the two roles and the two rules files are his),
    D-020 (the stand), D-024 (his "OK" was read as a yes to the question before it) and D-025 (the wording of the
-   search rules in `AGENTS.md` and in the workflow; the instruction is his, written in the other chat), and D-028
-   (the shape of the gallery and of the colour grouping). D-016 point 3 is settled: he said that all work happens in
+   search rules in `AGENTS.md` and in the workflow; the instruction is his, written in the other chat), D-028
+   (the shape of the gallery and of the colour grouping) and D-029 (the shape of the rows that name a photograph's
+   articles; the need is his, approved by his merge of pull request #10). D-016 point 3 is settled: he said that all work happens in
    this repository (D-018).
 10. **Head tags and structured data: with each family, or all in Phase 4.** Settled as the session read his "OK
     lets go for #6": with each family's template (D-024). He can overturn it.
@@ -248,11 +250,11 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
     and today's rules hold until he says otherwise: sizes as printed or also in millimetres, where
     `docs/rules/content.md` and `docs/design/CATALOGUE_FIELDS.md` disagree; whether a colour or a size ever gets a
     page of its own; what an empty cell of the size matrix says. The schema is not touched for any of the four
-    before he answers. New with the build: **the first selection.** The approved page opens on the tile in the
-    opening photograph (781531, Sabbia); the record has no field that names it, so the page opens on the first code
-    (781530, Cotone) until he decides whether to add one (D-028). And the build decisions listed in the
-    specification: the order of the room gallery, which fact lines show, the order of the product cards, the label
-    for outdoor use.
+    before he answers. New with the build, for him to read in the specification: the caption under the photographs
+    shows Florim's list as printed, with no «Δάπεδο», since Florim prints no role (D-029; roles can be written as
+    Afoi Deli's text if he wants them); the order of the room gallery; which fact lines show; the description is the
+    summary alone where the first fact is a count; the order of the product cards (the earlier site's rule, which does
+    not give the proposal's order of the decors); the label for outdoor use.
 12. **Where the designers run.** A designer needs the internet for the photographs and a browser for its
     screenshots. Which of Codex and Antigravity he uses, where (his computer or the cloud), and whether both are
     there, is not known. Nor is whether his computer has a personal rules file for either tool, which they load

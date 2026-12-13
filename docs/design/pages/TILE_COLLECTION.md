@@ -18,7 +18,7 @@ not decided, and the build does what is written here until he does.
 | Primary action | «Ζητήστε δείγματα» / "Request samples": for the collection in the opener, for one article under the size tables |
 | Pilot | Florim SensiTerre, `content/collections/florim-sensiterre.json` (`docs/design/PILOTS.md`) |
 | Design status | Approved: pull request #10 merged by the owner on 13 December 2026 (D-027) |
-| Data status | Schema version 2 (D-028): the room gallery and the colours' base colour and texture are in the record. The pilot has its base colours and textures; its gallery is still its two photographs |
+| Data status | Schema version 2 (D-028, D-029): the room gallery, the colours' base colour and texture, and the article a photograph shows are in the record. The pilot has its base colours and textures and the articles its two photographs show; its gallery is still those two photographs |
 | Implementation status | Not built. The template is step 5 |
 | Last reviewed | 13 December 2026, branch `tile-collection-build` |
 
@@ -40,8 +40,8 @@ The owner did not answer the three "Questions for the owner" of the proposal's n
 He was told how the build treats them and did not object. They are built as drawn and listed in the build's pull
 request:
 
-1. The pictured tile as the selection shown first. **Not buildable from the record today: see "The first selection"
-   below.** This is the one place where the build stops short of the proposal.
+1. The pictured tile as the selection shown first: the article the opening photograph's maker's list names (D-029),
+   781531 for SensiTerre. See "The first selection".
 2. A notice when a change of colour or texture changes the size or thickness.
 3. A direct question to the showroom for a combination the record does not confirm («Ρωτήστε μας»).
 4. The interface labels of the "Wording for approval" table (below, "Labels"). The table's content lines (the
@@ -107,7 +107,7 @@ come first.
 | Order rule | That order, leaving out a picture whose `src` an earlier one already showed (two records, kronos-crush and kronos-giant, have the same picture as card and hero) and one whose `src` is null. Build decision, awaiting the owner: the proposal shows the hero then the card and says nothing of portraits and the wide photograph |
 | Shows when | At least one picture with a `src` |
 | Absent | One picture: no count and no buttons. None: the theme's placeholder with «Εικόνα σε αναμονή» / "Image pending" in the photograph's place. A picture that fails to load shows the same placeholder |
-| Caption | Under the row: the current photograph's `caption` when it has one, else its `shown[]` rows as «Στη φωτογραφία» lines. SensiTerre has neither: see "The floor caption" |
+| Caption | Under the row: the current photograph's `caption` when it has one, else its `shown[]` rows. See "The caption under the photographs" |
 | Loading | The first picture is loaded at once; every other with `loading="lazy"`; every `img` has its `width` and `height`. 51 photographs must not be fetched when the page opens |
 | Phone | Swipe the row, or use the arrows. Each photograph opens whole |
 
@@ -141,11 +141,19 @@ come first.
 The proposal draws «Πάχος» from the fact line «6 mm, 9 mm και 20 mm». The build reads `thickness[]`, which gives the
 same text for SensiTerre and exists on records whose fact lines say nothing of thickness.
 
-**The floor caption.** The proposal shows «Δάπεδο · Sabbia 120x120 cm Matte» under the photographs, a link that sets
-the size tables to that tile. The record has no field that says it: the hero's alt text names the tile in a sentence,
-its `caption` and `shown[]` are empty (the sidecar sets `caption: "none"`, since Florim prints no caption), and the
-role «Δάπεδο» is printed nowhere. The build shows the caption only from `caption` or `shown[]`, so SensiTerre's page
-has none. Pending: it needs the field of "The first selection".
+**The caption under the photographs.** It follows the current photograph. Where the photograph has `caption`, that
+text. Otherwise its `shown[]` rows, each as printed, joined « · »: a row's `role` first, as its label («Δάπεδο»), only
+where the row has one; then `product`; then `size` where it is not null. A row with `code` is a link: without `ref`
+it sets the size tables to that article of this collection (by `?col=…&sur=…&code=…#sizes`, found by the code in
+`formats`); with `ref` to a product, it goes to that product's page. A row without `code` is text. No `shown[]` and no
+`caption`: no caption line.
+
+For SensiTerre's first two photographs the record holds Florim's own list (D-029): «Sabbia 120x120 cm - Matte»
+(article 781531, a link to that selection) and «Listel Rosato - Matte» (article 781828 of the Modulo listello decor, a
+link to that product). The caption reads «Sabbia 120x120 cm - Matte · Listel Rosato - Matte». **Difference from the
+design, for the owner:** the proposal shows «Δάπεδο · Sabbia 120x120 cm Matte». Florim prints no role, so the record
+holds none and the page shows none; the entries read as Florim prints them, with « - » before Matte; and the decor in
+the photograph is named too. If he wants roles, they can be written as Afoi Deli's own text in the sidecar.
 
 **On a phone**: the trail, the photographs, then the maker, the name, the sentence, the facts and the two actions.
 
@@ -226,7 +234,7 @@ begins with the colour's name.
 | --- | --- |
 | Shows | The heading «Διακοσμητικά και ειδικά τεμάχια» (`h2`), the count «11 προϊόντα», and one card per product whose `collection` is this record: its picture, the brand, its name (`h3`, the card's one link, to `/products/<slug>/`), and the line «type · thickness» |
 | Reads | Product records: `collection`, `slug`, `name`, `type.el`/`type.en`, `formats[0].thickness`, `media.card` (`src`, `width`, `height`, `alt`), `imageMode`, `order` |
-| Order | Grouped by `type.en`, the largest group first, groups of equal size in name order; inside a group by `order`, then name. Build decision, awaiting the owner: the proposal shows the eight decors first in an order it does not explain (Cubo, Intreccio, Tappeto, Spina, Modulo listello, Tavella e listello, Onda 5, Onda 7). The rule gives the decors in name order |
+| Order | Grouped by `type.en`, the largest group first, groups of equal size in name order; inside a group by the earlier site's rule: `order` (smallest first, records without one after), then the name in the page's language's collation, then the id (`lib/content/resolve/context.ts`, `recommended`, used by `productsIn` in `lib/content/resolve/cards.ts`). The grouping is a build decision, awaiting the owner: the earlier rule does not group, and today's pack page shows SensiTerre's products in plain name order (Cubo, Intreccio, L-Shaped Element, Modulo listello, Onda 5, Onda 7, Skirting Board, Spina, Step, Tappeto, Tavella e listello). **The earlier rule does not reproduce the proposal's order of the eight decors** (Cubo, Intreccio, Tappeto, Spina, Modulo listello, Tavella e listello, Onda 5, Onda 7), nor does any order in the records or in Florim's page (its decor rows run Modulo listello, Intreccio, Onda 5, Onda 7, Spina, Tappeto, Cubo, Tavella e listello). No product has `order` today. The build gives the decors Cubo, Intreccio, Modulo listello, Onda 5, Onda 7, Spina, Tappeto, Tavella e listello, then L-Shaped Element, Skirting Board, Step; the owner can have the proposal's order by giving the products `order` |
 | More than eight | The first eight, then the rest under «Εμφάνιση όλων (11)» / «Εμφάνιση λιγότερων» (`details`) |
 | Shows when | At least one product (124 of 148 tile records) |
 | Absent | No product: the section and its link are left out. A product without a picture: a line with its name, never an empty frame (`docs/rules/design.md`) |
@@ -261,13 +269,11 @@ request carries the collection, the chosen article, a document, or a question ab
 1. **What a selection is.** One code: a colour (`colours[].id`), a surface (`surfaces[].id`), a row of
    `formats[surface]` (its size and thickness) and the code in it. Nothing is combined that the record does not hold:
    a size and a surface are never put together because both exist in the collection.
-2. **The first selection.** Built now: the first code of the first table in reading order: the first texture's table,
-   its first surface, its first row, its first colour column with a code. For SensiTerre that is **781530**, Cotone
-   Naturale, Matte - R10 + PTV, 120x120 cm, 9 mm. **The proposal opens on 781531, Sabbia**, the tile in the opening
-   photograph. To build that, the record needs a field that names the code the opening photograph shows. Florim states
-   it (its list for photograph 14 prints «Sabbia 120x120 cm - Matte», and only article 781531 is titled so), but the
-   record does not carry it, and this build was told to change nothing else in the schema. Pending the owner: a field
-   such as the code on `media.hero`, or keep the first code.
+2. **The first selection.** The article the first photograph of the room gallery shows: the first of its `shown[]`
+   rows that has a `code` and no `ref`, where that code is in the size tables. For SensiTerre the hero's first row is
+   «Sabbia 120x120 cm - Matte», **781531**: Sabbia Naturale, Matte - R10 + PTV, 120x120 cm, 9 mm (D-029). Where the
+   first photograph names no such article (147 tile records today), the first code in reading order: the first
+   texture's table, its first surface, its first row, its first colour column with a code.
 3. **«Επαναφορά» / "Reset"** returns to the first selection. It is hidden while the first selection is shown.
 4. **A change of base colour** keeps the texture where that base has it, else takes the first texture of that base
    in `colours[]` order. A change of texture, or of base, then picks the code by rule 5.
@@ -447,8 +453,10 @@ editorial** (Afoi Deli writes it), **Unknown** (no source states it: the page sh
 | Opener | Room photographs, first two | Exists | `media.hero`, `media.card` | Two, each with alt text in both languages and cleared rights |
 | Opener | Room photographs, the rest | New, the maker states it (picture); New, editorial (alt text) | `media.gallery[]` (D-028) | None yet: 49 collected by Florim's page, waiting for the owner's computer (below) |
 | Opener | The gallery's order | Derived | Slot order, then `media.gallery[]` order | Hero, card |
-| Opener | Floor caption | Exists where printed | `media.*.caption`, `media.*.shown[]` | None: Florim prints no caption |
-| Opener | The tile the photograph shows, as a code | **Not in the record** | – | Florim's list names it (photograph 14: «Sabbia 120x120 cm - Matte», article 781531); pending the owner |
+| Opener | Caption under the photographs | Exists | `media.*.caption`, `media.*.shown[].role`, `.product`, `.size` | Florim's list as printed, no role: «Sabbia 120x120 cm - Matte · Listel Rosato - Matte» |
+| Opener | The article a photograph shows | New, the maker states it | `media.*.shown[].code`, with `.ref` for a product's article (D-029) | Hero and card: 781531, and 781828 of Modulo listello |
+| Opener | A role for a row («Δάπεδο») | Unknown for Florim; New, editorial if the owner wants it | `media.*.shown[].role` | None: Florim prints no role |
+| Selection | The first selection | Derived | The first photograph's first `shown[]` row with a code, else the first code | 781531 |
 | Opener | The maker | Exists | `brand` → brand `name` | Florim |
 | Opener | One sentence | Exists | `summary` | Translated, awaiting review |
 | Opener | Designer and other key facts | Exists | `keyFacts[]` | Matteo Thun & Partners |
@@ -485,6 +493,14 @@ editorial** (Afoi Deli writes it), **Unknown** (no source states it: the page sh
   those six but the six withheld bricks («SENSI TERRE COTONE NAT 120x120 RET») and on none of the others, and from their colour-card titles («…
   120x120 Naturale 9 mm - 781530»). Florim does state the name Naturale; it does not print «Cotone Naturale» as a
   colour's name. The sidecar's `textures` states each tie with its proof. Nothing is cut out of a colour's name.
+- **The article a photograph shows.** Florim's page data lists, for 46 of its 51 room photographs, the articles each
+  shows, by the article's title (`collected.json`, `images[].shown`). The sidecar's `pictured` carries that list whole
+  and in order and gives a row the code of the one article titled so; the digest checks the title against
+  `collected.json`'s `articles[]` and refuses a code where no article or several carry the title, and a code that is
+  neither the collection's nor one of its products'. An entry that matches no article, or several, stays printed text
+  with no code: 13 of the 93 entries over the 51 photographs match two articles. An entry that is an article of a
+  product («Listel Rosato - Matte», 781828, a row of the Modulo listello decor) gets the product as `ref`. No role is
+  written: Florim prints none. The maker states it.
 - **Gallery.** Florim's page publishes 51 room photographs; `collected.json` lists them (`images[]`, kind `ambient`)
   with no pixel size and no caption. Their alternative text is Afoi Deli's, written while looking at each one.
 
@@ -497,7 +513,7 @@ says so; **pending** means it awaits him; the build does what is written meanwhi
 | --- | --- | --- |
 | Page identity | The page is the collection: one manufacturer's collection, named with its maker. Afoi Deli is the distributor, never the maker | Decided (`SEO_MEDIA.md`) |
 | Title | Pattern `{Name} · {Brand} · Αφοί Δελή`; `seo.title` overrides it where the pattern reads badly. The blueprint's words: "Title and description are computed from the record by pattern. The record's `seo` is an override, written only where the pattern reads badly." | Pending (open question 8) |
-| Description | `summary` plus the first fact; `seo.description` overrides it | Pending (open question 8) |
+| Description | `summary` plus the first fact, except where the first fact is a count or a measure (the lines the facts list hides): then `summary` alone. `seo.description` overrides it | Pending (open question 8) |
 | The one h1 and the headings | The outline above, in the HTML before any script | Decided (proposal, `docs/rules/design.md`) |
 | Facts in the HTML | Name, maker, sentence, facts, all colours and textures, all size rows and all codes, product links, the technical table and the file list are in the HTML the server sends. Disclosures hold their content in the HTML | Decided (D-025, proposal) |
 | Canonical | The page's own address in its language, without a query: `https://afoideli.gr/collections/<slug>/` and `…/en/collections/<slug>/` | Decided (`SEO_MEDIA.md`) |
@@ -517,11 +533,11 @@ says so; **pending** means it awaits him; the build does what is written meanwhi
 | | Greek | English |
 | --- | --- | --- |
 | Title | SensiTerre · Florim · Αφοί Δελή | SensiTerre · Florim · Afoi Deli |
-| Description | Πορσελανάτο εμπνευσμένο από τον κόσμο του πηλού, σε έξι ζεστά χρώματα και τέσσερις επιφάνειες, Naturale, Grana, Rigatino και Cannettato. 6 χρώματα | Porcelain stoneware inspired by the world of clay, in six warm colours and four surfaces, Naturale, Grana, Rigatino and Cannettato. 6 colours |
+| Description | Πορσελανάτο εμπνευσμένο από τον κόσμο του πηλού, σε έξι ζεστά χρώματα και τέσσερις επιφάνειες, Naturale, Grana, Rigatino και Cannettato. | Porcelain stoneware inspired by the world of clay, in six warm colours and four surfaces, Naturale, Grana, Rigatino and Cannettato. |
 
-"The first fact" is read as `facts[0]`. For SensiTerre it repeats the summary («έξι ζεστά χρώματα … 6 χρώματα»): this is
-the kind of case the `seo` override is for. Read as the first key fact instead, the description would end «Σχεδιαστής:
-Matteo Thun & Partners». The English name of the business, "Afoi Deli", is the build's reading of how the site names
+"The first fact" is read as `facts[0]`. SensiTerre's is «6 χρώματα» / "6 colours", a count, so the description is the
+summary alone: 136 characters in Greek, 131 in English. A record whose first fact is a sentence («Every size rectified
+(single caliber)») gets the summary, a space and that sentence. The English name of the business, "Afoi Deli", is the build's reading of how the site names
 itself in English; the blueprint gives the Greek only. Today's pack title is «SensiTerre · Αφοί Δελή Ε.Ε.».
 
 **The questions the page answers**, from part 4 of the notes:
@@ -529,7 +545,7 @@ itself in English; the blueprint gives the Greek only. Today's pack title is «S
 | Question | Answered by | Field | If the field is empty |
 | --- | --- | --- | --- |
 | What is SensiTerre and who makes it? | Opener and trail | `name`, `brand`, `category`, `summary` | Not published while the identity is unresolved |
-| Which floor is pictured? | Alt text (and the caption, once a field holds it) | `media.hero.alt` | The alt names the room only |
+| Which floor is pictured? | The caption and the alt text | `media.hero.shown[]`, `media.hero.alt` | No caption; the alt names the room only |
 | Who designed it? | Facts | `keyFacts` | Left out |
 | What uses does the collection list? | Facts | `applications` | Left out |
 | Is this finish right for my pool, wall or floor? | A question to the showroom | – | No claim: the collection's list is never applied to each finish |
@@ -570,7 +586,10 @@ the site has a server (D-026); `docs/runbook.md`, "A collection with new picture
    Name only what Florim's list names. A person must write these while looking at the picture; they cannot be guessed.
 4. **Add them to the sidecar.** In `scraping/FLORIM/SENSITERRE/data/site.json`, under `media`, add `gallery`: a list,
    in the order the page should show them, of `{ "file": "images/gallery-01.jpg", "alt": { "el": "…", "en": "…" },
-   "caption": "none" }`. Florim prints no captions, so each says `"caption": "none"`.
+   "caption": "none" }`. Florim prints no captions, so each says `"caption": "none"`. Where Florim lists what the
+   photograph shows, add `"pictured"` as the hero has it: every entry of its list, in order, as `{ "printed": "…" }`,
+   with `"code"` where exactly one article carries that title (the digest checks it and says so if not), and the same
+   `proof` sentence.
 5. **Run the digest.** `npm run digest -- scraping/FLORIM/SENSITERRE`. It measures each photograph, writes the pictures
    into `public/media/florim/sensiterre/` and rewrites the record. It stops and names the problem if a file is
    missing or named twice.

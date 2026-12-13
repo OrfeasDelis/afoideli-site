@@ -31,6 +31,7 @@ For every later tile collection. A collector reads this before opening a maker's
 | Uses | `applications[]` | The catalogue's surfaces table, captions | `collection.applications[]` | `applications[].as` | No | Left out |
 | Colours | `colours[]` | The colour cards | `collection.colours[].name`, `.swatch` | `optionImages` with proof | No | The palette is left out |
 | Base colour of each colour | `colours[].base` | The headings the colour cards stand under | `collection.colours[].group` | `bases` with proof | No | The palette is not grouped |
+| The article a photograph shows | `media.*.shown[].code`, `.ref` | The maker's list of what each photograph shows, by article title | `collection.images[].shown[]`, `collection.articles[]` | `media.*.pictured` with proof | No | A caption of printed text, or none; the page opens on the first code |
 | Texture of each colour | `colours[].texture` | The catalogue's list of surfaces or textures | `collection.features[]` and wherever the name is printed | `textures`: each name, its colours, the proof | No | The tables are not split by texture. Never read out of a colour's name |
 | Surfaces | `surfaces[]` | The size table | `collection.surfaces[].name` | `surfaces[].id` | No | One group without a heading |
 | Sizes, thicknesses, codes | `formats` | The size and code tables | `collection.sizes[]` | `withheld` for a disputed code | No | The tables are left out |
@@ -44,6 +45,7 @@ For every later tile collection. A collector reads this before opening a maker's
 | `media.hero` | A room with the collection, the maker's opening photograph | The room gallery | To be set with the template | 1 | A sentence by someone who has seen it, naming the tile only where the maker's list does |
 | `media.card` | A room or the material | The room gallery, the listings | The same | 1 | The same |
 | `media.gallery[]` | Every further room photograph the maker publishes (D-023) | The room gallery | The same | All | The same |
+| `media.*.shown[]` | What a room photograph shows, from the maker's own list for it: each entry as printed, the article's code where exactly one article carries the title, no role unless the source prints one (D-029) | The caption under the photographs; the first selection | – | Every entry | – |
 | `colours[].swatch` | The colour, as the maker's own material picture | Slab, round swatch, material picture | The same | One per colour | Empty in the palette; «base · texture» as the material picture |
 
 ### Documents
