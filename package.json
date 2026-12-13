@@ -10,13 +10,15 @@
   "scripts": {
     "content:check": "node scripts/content-check.ts",
     "digest": "node scripts/digest-collected.ts",
+    "locks:check": "node scripts/locks-check.ts",
+    "locks:pin": "node scripts/locks-pin.ts",
     "media:manifest": "node scripts/media-manifest.ts",
     "media:pull": "node scripts/media-pull.ts",
     "schemas:export": "node scripts/export-schemas.ts",
     "scraping:schemas": "node scraping/schemas/build.mjs",
     "scraping:validate": "node scraping/schemas/validate.mjs",
     "test": "vitest run",
-    "check": "npm run content:check && npm run test"
+    "check": "npm run content:check && npm run locks:check && npm run test"
   },
   "dependencies": {
     "sharp": "0.35.5",
