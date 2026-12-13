@@ -1,6 +1,6 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
-	"landingPage": "/",
+	"landingPage": "/collections/florim-sensiterre/",
 	"preferredVersions": {
 		"php": "8.3",
 		"wp": "latest"
@@ -10,6 +10,87 @@
 	},
 	"steps": [
 		{
+			"step": "defineWpConfigConsts",
+			"consts": {
+				"WP_ENVIRONMENT_TYPE": "staging",
+				"AFD_CONTENT_DIR": "/tmp/afoideli-data/content"
+			}
+		},
+		{
+			"step": "writeFiles",
+			"writeToPath": "/tmp/afoideli-data/content",
+			"filesTree": {
+				"resource": "git:directory",
+				"url": "https://github.com/OrfeasDelis/afoideli-site",
+				"ref": "main",
+				"refType": "branch",
+				"path": "content"
+			}
+		},
+		{
+			"step": "writeFiles",
+			"writeToPath": "/tmp/afoideli-data/schema",
+			"filesTree": {
+				"resource": "git:directory",
+				"url": "https://github.com/OrfeasDelis/afoideli-site",
+				"ref": "main",
+				"refType": "branch",
+				"path": "schema"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "polylang"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/OrfeasDelis/afoideli-site",
+				"ref": "main",
+				"refType": "branch",
+				"path": "web/wp-content/plugins/afoideli-core"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "afoideli-core"
+			}
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd setup"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=florim-sensiterre"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=kronos-crush"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=kronos-talco"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=kronos-giant"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=florim-i-filati"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; delete_transient( 'pll_activation_redirect' );"
+		},
+		{
 			"step": "installTheme",
 			"themeData": {
 				"resource": "git:directory",
@@ -17,11 +98,11 @@
 				"ref": "main",
 				"refType": "branch",
 				"path": "web/wp-content/themes/afoideli"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "afoideli"
 			}
-		},
-		{
-			"step": "runPHP",
-			"code": "<?php require '/wordpress/wp-load.php'; global $wp_rewrite; $wp_rewrite->set_permalink_structure( '/moodboard/%postname%/' ); $wp_rewrite->flush_rules();"
 		}
 	]
 }
