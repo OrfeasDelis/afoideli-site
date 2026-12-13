@@ -36,7 +36,8 @@ his phone.
   collection that holds less. Of the 147 tile records with colours, 146 hold a swatch for each colour. Six also hold
   a picture of a colour in a surface that is not the colour's swatch (`material`, which the page did not read
   before): four of them with article codes to choose, Sant'Agostino Lunaris, Kronos Le Reverse, Nativa and Pierre
-  Vive.
+  Vive. The other two, Mutina Din and Faces & Figures, have no code, so no surface can be chosen on their pages and
+  their picture follows the colour only.
 - **Not built: a picture for each article.** Florim's page shows a picture of its own for 108 of the 120 articles
   of SensiTerre's size tables (for none of the twelve hexagons), so that a 30x60 cm tile, a 15x30 cm tavella and a
   120x240 cm slab each show as themselves; the record holds 16 of them, one for each colour. That needs a new record
@@ -46,8 +47,10 @@ his phone.
 **The session's choices, awaiting the owner.** Each is listed in the pull request.
 
 1. **On a phone the picture stands between the palette and the chosen colour's heading**, above the textures, so
-   that a tap on a base colour or on a texture changes the picture next to it. It keeps the approved 4:5 frame and is
-   never taller than half the screen. From 761 px it stays where the approved design has it.
+   that a tap on a base colour or on a texture changes the picture next to it. It takes the content's full width and
+   is never taller than half the screen: the approved 4:5 frame where that is no taller than half the screen, and a
+   flatter one where it is (354 × 422 px on a screen of 390 × 844 px, a wide band from 600 to 760 px). From 761 px it
+   stays where the approved design has it.
 2. **«Λεπτομέρεια» goes.** The approved design shows that link only where the picture has no room, and makes the
    picture itself the link that opens it whole where it stands. The picture now stands at every width.
 3. **Which picture.** The record's picture of the chosen colour in the chosen article's surface
@@ -58,7 +61,12 @@ his phone.
 6. **The preview** of a pull request also imports Sant'Agostino Lunaris, a collection whose picture changes with the
    surface. This adds one collection to the list of D-034.
 
-**Who.** The owner asked for the behaviour. The reading and the six choices are the session's.
+**Built and pinned.** Pull request #15, branch `tile-collection-picture`. The four files of the template, the
+specification and the lock's document changed, so the lock is pinned as version 2 on this entry. The record schema,
+the records and the plugin did not change: `material` was in the schema and in 77 tile records already.
+
+**Who.** The owner asked for the behaviour. The reading and the six choices are the session's. The template was built
+by a Claude Opus session to the session's brief, and checked by a separate session that had not seen it built.
 
 ## D-037 · 2026-12-13 · The tile collection page is approved as built, and is locked
 

@@ -1,12 +1,12 @@
 # State
 
-Updated 2026-12-13, on the branch `tile-collection-lock`: the tile collection page's lock (step 7). The owner merged
-the build, pull request #12, at 21:06 Athens time (D-037). The lock's document is complete, the data file's lists
-match the template, and `npm run locks:pin` fixed it as version 1 on D-037. Its pull request is #14, open for the
-owner. **Two pull requests hold this step:** the session of the owner's other chat opened #13 for it nine seconds
-before #14, and only one can be merged ("In progress"). Before it: #12, the build (D-030 to D-036); #10, GPT's
-proposal (D-027); #11, the picture upload (D-026); #6, the search rules (D-021 to D-025). The next session starts
-here.
+Updated 2026-12-14, on the branch `tile-collection-picture`: the tile's picture follows the selection on every screen
+(D-038). The owner asked for it on 14 December 2026: "When selecting grana/rigatini etc i need the photos to also
+switch". It is built, checked on a test site and pinned as version 2 of the tile collection's lock. Its pull request
+is #15, open for the owner. Before it: #14, the lock (D-037), which he merged on 13 December 2026 at 23:25 Athens
+time, and #13, the other session's pull request for the same step, which was closed; #12, the build (D-030 to
+D-036); #10, GPT's proposal (D-027); #11, the picture upload (D-026); #6, the search rules (D-021 to D-025). The next
+session starts here.
 
 ## Phase
 
@@ -42,6 +42,18 @@ Phase 2 were built ahead: verify, retire and the redirects.
   under the technical section, `intro` not used by the description, the theme's own stage for indexing);
   `docs/locks/README.md` gained its table of locks by category. Pinned as
   version 1 on D-037: six files (the document, the specification, the four layout files).
+- The tile collection page's lock is merged: pull request #14, by the owner on 13 December 2026 at 23:25 Athens time,
+  merge commit `7f176fc`. Pull request #13, which held the same step, was closed without being merged.
+- The tile's picture follows the selection (D-038), on `tile-collection-picture`, pull request #15. The tile picture,
+  the proposal's material picture, now shows below 761 px too, between the palette and the chosen colour's heading,
+  and changes with base colour and texture as it did on wide screens. It also follows the surface of the chosen
+  article where the record holds a picture of that colour in that surface that is not the colour's swatch
+  (`material`, read for the first time): today on Sant'Agostino Lunaris, Kronos Le Reverse, Nativa and Pierre Vive.
+  «Λεπτομέρεια» is gone, the picture being its own link at every width. While a picture loads its frame shows its
+  ground. The saved list carries the picture shown. Changed: the four files of the template, the specification, the
+  lock's document and its data file (`material.*.*.src`, `sidecar:optionImages[].surfaces[]`), `blueprint.json` and
+  `docs/runbook.md` (the preview also imports Lunaris). The schema, the records and the plugin did not change. The
+  lock is pinned as version 2 on D-038.
 - The tile collection's build, steps 2 to 4, on `tile-collection-build`. The specification
   `docs/design/pages/TILE_COLLECTION.md`, rewritten from the proposal: sections, record paths, conditions, phone layout, the selection as rules with the acceptance case, query parameters, headings,
   labels, alt texts, a survey of the 148 tile collections, the field map, "Search and publication", and the steps to
@@ -242,25 +254,18 @@ Say these plainly to the owner. None of them has run.
   against the page; it names no product, offer, price, availability, rating, GTIN or code.
 - **A real email.** No mail leaves the build machine; what `wp_mail` was given was read instead.
 - **Safari, Firefox, a phone, a screen reader.** Only Chrome without a window.
+- **D-038 on a real phone.** The tile picture was seen in Chrome without a window only: at phone widths, and once
+  with Chrome's own imitation of a touch phone. Not on a real phone, not by finger, not in Safari or Firefox, not
+  with a screen reader. The frame's height is set in `svh`, half the screen with the browser's bars showing; how
+  Safari measures it was not seen.
 
 ## In progress
 
-- **The tile collection's lock**, in pull request #14 (branch `tile-collection-lock`), open for the owner. Until a
-  lock is merged no other family is merged (`docs/locks/README.md`).
-- **A second pull request for the same step.** Pull request #13 (branch `lock-tile-collection`) was opened on
-  13 December 2026 at 19:34:35 UTC by the session of the owner's other chat, which had built the page (its own D-037
-  records no word of his to it about the merge); #14 was opened at 19:34:44 UTC by the session he wrote "Ok i merged
-  the last pull request" to. This session had looked at `main` and at the open pull requests a minute before it
-  pushed, and neither branch was on GitHub until that minute. Both write D-037 and pin the lock as version 1, so
-  only one can be merged: the owner merges one and closes the other. What differs, read from both branches:
-  - #14 corrects the data file's lists against the template's code (11 paths the page does not read removed, one
-    added, `collect` completed), corrects three sentences of the specification and brings its status up to date
-    before pinning it, and rests its search lines on an independent check of the merged pages, which found that the
-    theme's own stage decides indexing (open question 18). #13 has none of these: it pins the specification as
-    `main` has it and keeps the draft's list of record paths.
-  - #13 records what the owner had seen when he merged and his report that the preview does not work on his phone,
-    with that session's tests of the preview. #14 took the first two from it (D-037, open question 19); the tests of
-    the preview stay that session's.
+- **The tile's picture follows the selection** (D-038), in pull request #15 (branch `tile-collection-picture`), open
+  for the owner. It changes a locked family, so the same pull request pins the lock again, as version 2. It was
+  opened as a draft before anything was built, so that another session would see it (D-022).
+- **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
+  question 20), and whether the room photographs should follow the selection too (open question 21).
 
 ### What the next session needs to know
 
@@ -273,6 +278,14 @@ Say these plainly to the owner. None of them has run.
 - **The script's hooks.** It reads the classes and data attributes of `views/tile-collection.php` (the proposal's), the
   range's `data-first`, the gallery's `data-pending`, and the band's `AFD.enquiry.prefill` and `AFD.saved.toggle`.
   `collection.js` still loads for the page links (island `SectionNav`); its colours and tabs do nothing here.
+- **The tile picture's hooks (D-038).** An article's radio button carries `data-picture` and `data-picture-alt` only
+  where the record's picture of that colour in that surface is not the colour's swatch (`afoideli_tc_pictures()`);
+  the script reads them and otherwise the swatch of the colour's own label. The server prints the opening picture by
+  the same rule, so the two must stay in step. While a new picture loads, `.tc-sample` has the class `is-loading`.
+  The picture is lazy, so one changed while it is off the screen loads when it comes near.
+- **Two test sites side by side** show a change to the HTML at once: the working tree's theme on one port and a copy
+  of `main`'s theme on another, on copies of one database (the second with `WP_HOME` and `WP_SITEURL` set to its own
+  address). D-038 was checked that way.
 - **The records print sizes with a non-breaking space** («60x120 cm»). Addresses carry their keys instead; a thickness
   keeps its non-breaking space in the selection line, as the server prints it.
 - **A test site** needs Polylang and the plugin, `wp afd setup` and `wp afd import`; `docs/runbook.md` has the steps.
@@ -318,20 +331,26 @@ height in every state. For the owner, in the pull request.
 12. **Otherwise the same.** In the Greek pairs the comparison, the size filter, the tables, the notice, the chips and
     the viewer look the same on both sides; the English pages give the same lines, rows, chips and heights (they were
     measured, and looked at at 1440 px only).
+14. **On a phone the tile picture stands between the palette and the chosen colour's heading** (D-038). The proposal
+    shows no such picture below 761 px. At 390 × 844 px it is 354 × 422 px and the range is about 418 px taller than
+    the proposal's. At 1440 px the page, the range and the picture measure the same as the proposal's.
+15. **«Λεπτομέρεια» is gone** (D-038), the picture being its own link at every width. While «Επαναφορά» is hidden, the
+    chosen colour's heading row is 21 px shorter on a phone than the proposal's.
 
 ## The theme
 
 The owner's theme is here as the baseline (D-016). It prints the pages of the 13 pilot collections from its pack
 and shows everything else as plain WordPress posts in its frame. One family reads the records through a designed
-template: the tile collection page, built (D-030) and locked (D-037). The rest is the work of `docs/page-workflow.md`,
+template: the tile collection page, built (D-030), locked (D-037) and changed once since by the owner's decision
+(D-038, version 2 of its lock). The rest is the work of `docs/page-workflow.md`,
 one family at a time. Nothing in
 `afoideli-wp-theme` was changed, and from now on nothing is: all work happens here (D-018).
 
 ## Next three steps
 
-1. **The owner reads the lock and merges one of its two pull requests**, #14 or #13, and closes the other
-   ("In progress"): `docs/locks/tile-collection.md`, and D-037. He has not yet seen the built page on his phone
-   (open question 19); the lock fixes its layout, so he may want to see it first.
+1. **The owner looks at pull request #15 and merges it, or says what to change.** Its preview link opens the page;
+   SensiTerre shows the picture changing with colour and texture, and `/collections/ceramica-sant-agostino-lunaris/`
+   with the surface. He also answers whether each article is to have a picture of its own (open question 20).
 2. **SensiTerre's 49 photographs**, on his computer, by the steps at the end of
    `docs/design/pages/TILE_COLLECTION.md`.
 3. **The product sheet** is the next family (`docs/page-workflow.md`, "Order"). It starts with a design by GPT or
@@ -372,6 +391,7 @@ Phase 1. It does not block the design work.
    (the shape of the gallery and of the colour grouping) and D-029 (the shape of the rows that name a photograph's
    articles; the need is his, approved by his merge of pull request #10). D-030 (how the template takes over from the pack, the request band as a part of the theme, and eight build choices it lists), D-031 (the theme prints the family's head tags and structured data), D-032 (the script's choices where a record holds less than the pilot), D-033 (the band's words for an article, a question and a file, and the choice it waits on), D-034 (which collections the preview imports), D-035 (the plugin's names for Polylang) and D-036 (the short names in a selection's address). His merge of pull request #12 approved the build as
    built, with D-028 to D-036 as they stand (D-037); none of them is answered in words, so each stays open to him.
+   D-038 (how his words of 14 December 2026 were read, and the six choices that build them; pull request #15).
    D-016 point 3 is settled: he said that all work happens in this repository (D-018).
 10. **Head tags and structured data: with each family, or all in Phase 4.** Settled as the session read his "OK
     lets go for #6": with each family's template (D-024). He can overturn it.
@@ -414,7 +434,21 @@ Phase 1. It does not block the design work.
 19. **The preview on a phone.** As pull request #13 records, the owner wrote in his other chat on 13 December 2026 at
     21:02 Athens time: "Playground preview does not work in my phone by the way". Which phone, which browser and
     what the screen showed are not known; that session asked him, and offered a preview that opens like an ordinary
-    web page. Neither is answered. Until one works, he sees a built page as screenshots only.
+    web page. Neither is answered. Until one works, he sees a built page as screenshots only. Later that evening
+    another session gave him the link to open in his phone's own browser, and on 14 December he asked for the tile's
+    picture to follow the selection (D-038); whether he saw the page on his phone he did not say.
+20. **A picture for each article** (D-038, not built). The tile picture follows colour, texture and, where the record
+    holds one, the surface. It does not follow the size: a 30x60 cm tile, a 15x30 cm tavella and a 120x240 cm slab of
+    one colour show the same picture. Florim's page shows a picture of its own for 108 of the 120 articles of
+    SensiTerre's size tables; the record holds 16. To show each article as itself needs a new record field, a change
+    to the digest, and those pictures collected, described and uploaded from his computer, for every collection that
+    is to have them (about 92 more files for SensiTerre). His to decide.
+21. **The room photographs and the selection** (D-038's reading). His words "the photos" were read as the pictures of
+    the tile. Whether the room photographs should also follow the selection, once SensiTerre's 49 are in, is not
+    decided. The record already says which articles 46 of Florim's 51 photographs show.
+22. **The tile picture on a phone** (D-038's first choice). It stands in the page's flow, between the palette and the
+    textures, and is not held in view while the visitor scrolls the size tables. A picture that stays in view on a
+    phone, as a configurator's does, is a change of layout: a designer's proposal for that section, if he wants it.
 
 ## Known gaps in what exists
 
@@ -453,7 +487,22 @@ Phase 1. It does not block the design work.
   portraits whole and the check cannot see which of their fields the page reads.
 - `inc/tile-collection.php` still passes the key `code` (not `cod`) to the range in `afoideli_tc_enquiry_resolve()`,
   and its comments name `code` in two places. It does no harm (the empty colour stops the lookup first), but it is a
-  leftover of D-036. Not changed here: the file is pinned and the change would be a new pin.
+  leftover of D-036. Not changed with D-038 either: that pin holds only what the owner asked for.
+- Found with D-038 and not changed:
+  1. **A record whose colours partly lack a swatch.** Moving to a colour with no swatch, the script keeps the
+     picture chosen before under the new name; and where the opening colour has none, the view prints the placeholder
+     and no picture can show later. This was so before D-038. No record has that mix today: 146 hold a swatch for
+     every colour, kronos-block for none.
+  2. **Mutina Din and Mutina Faces & Figures** hold pictures by surface that are not the swatch (7 and 4) and no
+     article code, so no surface can be chosen on their pages and those pictures never show.
+  3. **On a phone the tile picture is not held in view.** A code chosen far down a long table changes a picture that
+     is above the screen (open question 22).
+  4. **One file for each picture.** The site holds each picture once, at most 1,600 px on its longest side. A round
+     swatch of 44 px, a slab and the tile picture all load that one file: for SensiTerre's six Grana colours, 0.9 to
+     1.1 MB each. The textures of a base colour are fetched when that colour is chosen. No smaller copy exists, and
+     neither the template nor the picture pipeline makes one.
+  5. **The Reset button's line** is indented one tab less in the HTML than before, on every page with a range. Space
+     only.
 - A proposal can be seen on a phone only as its screenshots. The preview link of a pull request shows the theme,
   which a design pull request does not change. Playground could be handed the proposal's folder as well, and a
   saved page already names the theme's files by their WordPress address so that it would open there. This has not

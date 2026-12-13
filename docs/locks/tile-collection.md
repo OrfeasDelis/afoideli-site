@@ -26,8 +26,9 @@ None is decided in his words, and each stays his to change: by a new decision, t
   what a photograph shows (D-029).
 - The build's choices in D-030 to D-035.
 - The six choices of D-038, which build his words of 14 December 2026, once he merges pull request #15: on a phone
-  the tile picture stands between the palette and the chosen colour's heading, in the 4:5 frame and never taller
-  than half the screen, and from 761 px where it stood; «Λεπτομέρεια» is gone, the picture being the link at every
+  the tile picture stands between the palette and the chosen colour's heading, at the content's full width, never
+  taller than half the screen and so flatter than 4:5 where half the screen is less, and from 761 px where it stood;
+  «Λεπτομέρεια» is gone, the picture being the link at every
   width; the picture is `material.<colour>.<surface>.src` of the chosen colour and article, else the colour's
   swatch, else the placeholder, and its alternative text names the surface where the picture is the surface's own;
   while a picture loads its frame shows its ground, never the tile chosen before; the saved list carries the picture
@@ -243,6 +244,11 @@ is still not enough for its page to be indexed: the theme's stage decides too (b
 The facts are in the HTML the server sends. Verified: on all 148 tile collections every code of the record is in the
 HTML once, 120 for the pilot (`docs/STATE.md`); the independent check counted the same on its five (pilot 120,
 florim-i-filati 102, kronos-talco 1).
+
+After D-038, on 14 December 2026, a separate session compared the HTML of all 148 tile collections, in both
+languages and without script, with `main`'s. On every page the title, the meta tags, the canonical address, the
+language links, the structured data, the headings and the article codes are the same, there is one `h1`, and every
+`img` has `width`, `height` and alternative text (`docs/STATE.md`).
 
 ### The questions the page answers
 

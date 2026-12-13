@@ -67,8 +67,9 @@ then the theme. It opens on the pilot, `/collections/florim-sensiterre/`, in abo
 the pilot, `kronos-crush`, `kronos-talco`, `kronos-giant` and `florim-i-filati` (D-034), and
 `ceramica-sant-agostino-lunaris`, whose tile picture changes with the surface of the chosen article (D-038). Any of
 them opens by typing its address in the bar at the bottom of the preview; add `/en` in front for English. Pages of
-collections that were not imported fall back to the theme's pack or to "Not found". Nothing is saved: closing the tab ends it. The pictures
-come from the picture store, so it needs the internet. It works only while this repository is public.
+collections that were not imported fall back to the theme's pack or to "Not found". Nothing is saved: closing the tab
+ends it. The pictures come from the picture store, so it needs the internet. It works only while this repository is
+public.
 
 Every pull request gets one comment with its own preview link, made by `.github/workflows/preview.yml`. The link holds
 a copy of `blueprint.json` in which every reference to this repository names the pull request's branch, so it needs no

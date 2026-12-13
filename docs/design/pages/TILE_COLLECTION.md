@@ -221,6 +221,7 @@ picture is the same. The `h3` is the chosen colour's name. A record whose colour
    the colour's swatch; the script reads them, and otherwise the colour's swatch and words, as before. SensiTerre's
    `material` holds its swatches' own files, so its page carries none.
 6. **The saved list** carries the picture the page shows for the chosen article.
+
 ### 5. Sizes and codes (`#sizes`)
 
 The heading «Μεγέθη και κωδικοί» / "Sizes and codes" (`h3`, inside the range section).
@@ -633,6 +634,7 @@ itself in English; the blueprint gives the Greek only. Today's pack title is «S
 | The tile picture's viewer and keyboard (D-038) | A tap opens it whole with its words in the bar; Escape returns focus to it; arrows through the textures change it, focus visible | Verified in Chrome at 390 and 1440 px |
 | The comparison, Reset and the saved list (D-038) | The comparison hides the picture and «Πίσω στην επιλογή» brings it back; Reset returns to the first picture; the saved list shows Lunaris White Kry's picture | Verified in Chrome |
 | Widths 320 to 1050 px (D-038) | The frame within the page, no sideways overflow, nothing overlapping | Verified at 320, 360, 390, 600, 760, 761 and 1050 px. Not seen on a real phone, in Safari or Firefox, or by touch |
+| The HTML without script, against `main`'s (D-038) | Only the link «Λεπτομέρεια», the pictures' attributes on the article buttons and the opening picture of a record with a picture by surface differ. The title, the meta tags, the canonical address, the language links, the structured data, the headings and the codes are the same | Verified by a separate session that did not build it: all 148 tile collections in both languages, and the three rules of "The tile picture" worked out again from the records (`docs/STATE.md`) |
 
 ## Adding SensiTerre's 49 photographs, on the owner's computer
 
