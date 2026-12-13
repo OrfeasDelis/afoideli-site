@@ -1,7 +1,7 @@
 @echo off
 rem Uploads the site's pictures, the files of public\media that generated\media-manifest.json lists, to the Vercel Blob
-rem store the site shows them from once MEDIA_BASE_URL is set. Double-click it after an import, once the list is committed.
-rem It needs Node.js 22, version 22.18 or later, and the packages (review-site.bat installs them).
+rem store, which holds them until the site has a server (D-026). Double-click it after the digest, once the list is committed.
+rem It needs Node.js 22, version 22.18 or later, and the packages (npm ci installs them).
 rem It reads the store's token from the file named below, outside this folder, and never shows it. It first shows what it
 rem would upload and how much of the Vercel account's month that would use; it uploads only after you type UPLOAD and say
 rem which plan the account is on; it reads every picture it sends back; it never deletes anything in the store.
@@ -11,7 +11,7 @@ set "BLOB_ENV=C:\Users\user\Desktop\secrets\blob.env.txt"
 if defined AFOIDELI_BLOB_ENV set "BLOB_ENV=%AFOIDELI_BLOB_ENV%"
 cd /d "%~dp0"
 where node >nul 2>nul || (echo Node.js was not found on this computer. & pause & exit /b 1)
-if not exist node_modules\@vercel\blob (echo The packages are not installed: run review-site.bat once, or npm ci, then try again. & pause & exit /b 1)
+if not exist node_modules\@vercel\blob (echo The packages are not installed: run npm ci in this folder once, then try again. & pause & exit /b 1)
 if not exist "%BLOB_ENV%" (echo The token file was not found: "%BLOB_ENV%" & echo Put the line BLOB_READ_WRITE_TOKEN=... in it, or set AFOIDELI_BLOB_ENV to its path. & pause & exit /b 1)
 rem The token file must lie outside this folder, where it could end up in a commit; the upload checks it again.
 for %%F in ("%BLOB_ENV%") do set "BLOB_FULL=%%~fF"
