@@ -1,0 +1,53 @@
+# Node
+node_modules/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.env.txt
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+__pycache__/
+
+# The pictures: masters live outside Git; generated/media-manifest.json lists them
+public/media/
+media-masters/
+
+# What a collector downloads: only collected data, sidecars and schemas are committed
+scraping/**/raw/
+scraping/**/images/
+scraping/**/documents/
+scraping/_logos/
+scraping/_fetch/results.jsonl
+
+# WordPress: core, third-party plugins, uploads and the database stay out of Git.
+# Only our theme and our plugin are tracked under web/.
+/web/*
+!/web/wp-content/
+/web/wp-content/*
+!/web/wp-content/themes/
+/web/wp-content/themes/*
+!/web/wp-content/themes/afoideli/
+!/web/wp-content/plugins/
+/web/wp-content/plugins/*
+!/web/wp-content/plugins/afoideli-core/
+
+# DDEV's generated files
+.ddev/.gitignore
+.ddev/db_snapshots/
+.ddev/.ddev-docker-compose*.yaml
+.ddev/.homeadditions
+.ddev/.global_commands
+.ddev/traefik/
+.ddev/xhprof/
+
+# Scratch
+.work/
+dist/
