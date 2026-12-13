@@ -21,7 +21,7 @@ zip was left out: a maker's 9.9 MB PDF in `assets/media/`, which the design does
 **The owner's words.** "Can we have this as the latest theme design?"
 
 **How it runs today.** With the plugin active, an address the pack holds is printed from the pack; every other
-catalogue address is a WordPress post from the records, shown in the theme's frame. So the 14 pilot collections look
+catalogue address is a WordPress post from the records, shown in the theme's frame. So the 13 pilot collections look
 as designed and the rest look plain.
 
 **What follows.**

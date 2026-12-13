@@ -112,7 +112,7 @@ It waits for a pull request and a merge.
 
 ## The theme
 
-The owner's theme is here as the baseline (D-016). It prints the pages of the 14 pilot collections from its pack
+The owner's theme is here as the baseline (D-016). It prints the pages of the 13 pilot collections from its pack
 and shows everything else as plain WordPress posts in its frame. No page family reads the records through a
 designed template yet: that is the work of `docs/page-workflow.md`, one family per pull request. Nothing in
 `afoideli-wp-theme` was changed.
