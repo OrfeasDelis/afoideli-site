@@ -9,8 +9,23 @@ Draft planning example, updated 13 December 2026. This page specification demons
 | Active design pilot | Florim SensiTerre, selected in PILOTS.md; supplier verification and final field approval remain pending |
 | Primary action | Enquire about this collection with the selected options attached |
 | Design status | Proposed |
-| Data status | Draft contract. Field map drafted 13 December 2026, ahead of the owner's design notes; not approved |
+| Data status | Draft contract. Field map drafted 13 December 2026, ahead of the page's design; not approved |
 | Implementation status | Current exported page exists, WordPress catalogue editing is pending |
+
+## Decided by the owner on 13 December 2026
+
+Each is an entry of `docs/DECISIONS.md`, with his words. They hold over the draft below where the two differ.
+
+- **A long gallery (D-023).** The page shows all the room photographs the maker publishes for the collection: 51
+  for SensiTerre, where the record lists 2 today. The 49 others are collected and not yet in the record (the field
+  map's "Gallery" rows say what is known of them).
+- **Product data is edited only in the repository (D-021).** The "Future WP control" column of the table below is
+  not built, and the page has nothing for WordPress Admin to fill.
+- **The page is designed before it is built (D-022).** A designer model makes its proposal in
+  `docs/design/proposals/tile-collection/` (`docs/page-workflow.md`, step 1).
+
+Not decided: which further facts the page carries (the material, uses for each surface, the certificates as files,
+packing). The owner was asked and skipped the question. The other questions are at the end of the field map.
 
 ## Proposed sections and field mapping
 
@@ -30,11 +45,14 @@ The exact section order and table columns remain design decisions. This specific
 
 ## Field map
 
-Drafted 13 December 2026, ahead of the owner's design notes: this is step 3 of `docs/page-workflow.md`, done before
-step 1. It maps the logical fields of the table above and the keys of `CATALOGUE_FIELDS.md` onto the record schema as
-it stands (`lib/content/schemas/records.ts` and `shared.ts`). Nothing in it is approved. Every count and example is
-read from `content/collections/florim-sensiterre.json`, its eleven product records and
+Drafted 13 December 2026, ahead of the page's design: this is step 3 of `docs/page-workflow.md`, which reads the
+records and not the design. It maps the logical fields of the table above and the keys of `CATALOGUE_FIELDS.md` onto
+the record schema as it stands (`lib/content/schemas/records.ts` and `shared.ts`). Nothing in it is approved. Every
+count and example is read from `content/collections/florim-sensiterre.json`, its eleven product records and
 `scraping/FLORIM/SENSITERRE/data/`, in this repository only. None was checked against Florim's site or files.
+
+Below, "the owner's draft" is the table above together with `CATALOGUE_FIELDS.md`. It is not a designer's proposal:
+those are in `docs/design/proposals/`.
 
 The outcomes are those of `docs/page-workflow.md`: **Exists**, **Derived**, **New, the maker states it**, **New,
 editorial**, **Unknown**. A fact marked "collected" is already in `collected.json`: carrying it needs a change to the
@@ -67,12 +85,12 @@ is collected again.
 | Identity and introduction | `brand_id` | Exists | `brand`, naming `content/brands/florim.json` | `florim`; the brand record's legal name is Florim S.p.A. SB |
 | Identity and introduction | `summary` | Exists | `summary.el`, `summary.en`; the longer text is `intro.el`, `intro.en` | One sentence; an introduction of two sentences, its Greek translated and awaiting review (`unknown`) |
 | Identity and introduction | `category_ids` | Exists | `category`, `sub`: one value each, not a list | `tiles`, `terracotta` |
-| Identity and introduction | Head facts (not in the proposal) | Exists | `keyFacts[]` (label, value), `facts[]` | 2 key facts (Designer: Matteo Thun & Partners; Sizes: the nine sizes in one line); 2 fact lines («6 colours», «6 mm, 9 mm and 20 mm»), written in the sidecar |
+| Identity and introduction | Head facts (not in the owner's draft) | Exists | `keyFacts[]` (label, value), `facts[]` | 2 key facts (Designer: Matteo Thun & Partners; Sizes: the nine sizes in one line); 2 fact lines («6 colours», «6 mm, 9 mm and 20 mm»), written in the sidecar |
 | Lead image | Asset with role `hero` | Exists | `media.hero`, an `ImageRef` (`src`, `width`, `height`, `alt`, `caption`, `position`, `rights`, `shown`) | `gallery-14.webp`, 1600×1066, alt text in both languages, rights `cleared`; no caption, no `shown` rows |
 | Lead image | Crop and focal point | Exists | `media.hero.position` | Not set |
-| Lead image | Card picture (not in the proposal) | Exists | `media.card` | `gallery-13.webp`, 1066×1600 |
+| Lead image | Card picture (not in the owner's draft) | Exists | `media.card` | `gallery-13.webp`, 1066×1600 |
 | Gallery | Ordered `asset_ids` | Exists | `media.portraits` (a pair) and `media.wide`; a collection has no longer list | Neither is set: the record has the card and the hero only |
-| Gallery | A longer gallery | New, the maker states it | A new list under `media`; collected | `collected.json` holds 51 room photographs (`images[]`, kind `ambient`); the record uses 2 |
+| Gallery | A longer gallery | New, the maker states it | A new list under `media`; collected | `collected.json` holds 51 room photographs (`images[]`, kind `ambient`), each with a title such as «FLORIM - SensiTerre - 01» and no caption; none has its width or height collected; the record uses 2. Decided: the page shows them all (D-023) |
 | Gallery | Captions | Exists | `ImageRef.caption`, and «Στη φωτογραφία» rows in `ImageRef.shown[]` | None. The sidecar sets `caption: "none"` for both; the collector found no printed caption on any of the 51 |
 | Gallery | Applicable IDs | Exists | `ImageRef.shown[].ref` | None set. `collected.json` holds Florim's list of products shown for 46 images (`images[].shown`), left out by the sidecar |
 | Colour and finish options | `colour_id` | Exists | `colours[].id`, `colours[].name` | 16 colours, each a colour in a texture as Florim names it (Cotone, Cotone Grana, Sabbia Rigatino, Sabbia Cannettato …) |
@@ -164,7 +182,7 @@ provenance or system data; for them the nearest outcome is given and the note sa
 | Mapping `local_url` | Exists | `ImageRef.src`, a path under the media base | |
 | Mapping `import_state` | Derived | `npm run media:pull --dry-run` lists missing files | Outside the record |
 
-### Where the proposal and the records differ in kind
+### Where the owner's draft and the records differ in kind
 
 **(a) Variants and option states.** `CATALOGUE_FIELDS.md` proposes a Variant record per combination. The records have
 none: a combination is a cell of `formats`, keyed by surface, one row per size and thickness, one code per colour. Three
@@ -174,7 +192,7 @@ on a size row. The pack page's size matrix has 54 cells, nine sizes by six surfa
 explains the dash in one line under the table. `docs/rules/content.md` keeps «unavailable» for a combination the source
 says does not exist, and «unknown» where it is silent. The records do not say which applies to those cells.
 
-**(b) Assets and sources.** The proposal has Asset and Source records with ids. The records store each picture inline
+**(b) Assets and sources.** The owner's draft has Asset and Source records with ids. The records store each picture inline
 as an `ImageRef` (path, size, alt text, caption, rights, `shown` rows) and give each record one `sources` list, with
 no link from a single fact to its source. `collected.json` keeps a `sourceUrl` per entry; the record does not.
 
@@ -185,25 +203,26 @@ the records keep sizes as printed text («120x120 cm», «5,7x23,2», «Esagono 
 millimetres where the maker prints «N mm» (`Thickness` in `shared.ts`): Onda 5 and Onda 7 store theirs as the number
 8.5, which the technical table's heading prints «8,5 mm».
 
-**(d) Slugs.** The proposal has `slug.el` and `slug.en`. A record has one `slug`; the English page is the same address
+**(d) Slugs.** The owner's draft has `slug.el` and `slug.en`. A record has one `slug`; the English page is the same address
 under `/en/`.
 
-**(e) Status.** The proposal has `content_status` with four values: draft, reviewed, published, archived. A record has
+**(e) Status.** The owner's draft has `content_status` with four values: draft, reviewed, published, archived. A record has
 `status` with three: placeholder, review, published. A record removed from `content/` is retired by `wp afd retire`
 (D-012), not marked archived.
 
-**(f) Layout.** The proposal has `layout_id` and `section_order` per record. The records have neither: a collection
+**(f) Layout.** The owner's draft has `layout_id` and `section_order` per record. The records have neither: a collection
 page takes the layout of its `category` (`docs/rules/design.md`, "Pages"), and its sections keep one order.
 
-**(g) Where records are edited.** The proposal's "Future WP control" column and `CATALOGUE_FIELDS.md` assume editing
-in WordPress Admin with a Media Library. D-002 says records in Git are the source and no specification is edited in
-wp-admin; D-015 records the conflict. Open question 1 of `docs/STATE.md` is not answered. This map does not decide it.
+**(g) Where records are edited.** The "Future WP control" column of the owner's draft and `CATALOGUE_FIELDS.md` assume
+editing in WordPress Admin with a Media Library. D-002 says records in Git are the source and no specification is
+edited in wp-admin; D-015 records the conflict. The owner settled it on 13 December 2026: only in the repository
+(D-021).
 
 **(h) SEO keys.** `metaShape` in `shared.ts` gives every record an optional `seo` object with `title` and `description`
 in both languages, nothing more. Social image, indexing, canonical and schema profile have no field: they follow from
 the record, its status and the site's stage.
 
-**(i) Uses and test results.** The proposal keeps the scope of each application claim and ties each test result to the
+**(i) Uses and test results.** The owner's draft keeps the scope of each application claim and ties each test result to the
 finish or variant it covers. The record's `applications` is one list for the whole collection, and the technical
 table ties a value to a column heading as printed («9 mm GRIP»), not to a surface id.
 
@@ -235,6 +254,20 @@ The README places the facts in the head; the pack page sets them in their own se
 order 9, 20, 6. SensiTerre has products, so no line under the action lists what is missing. The English pack page was
 not opened.
 
+### Today's page and the search rules
+
+Measured on 13 December 2026 for D-025, on the Greek page the pack draws for SensiTerre: its HTML as the server sends
+it, before any script runs, saved by `npm run preview -- --save`; and its head as WordPress prints it on a scratch
+site. It shows what a new design keeps and what it must put right.
+
+| Rule of `docs/design/SEO_MEDIA.md` | Today's page |
+| --- | --- |
+| One `h1`, and headings that say what a section holds | Holds: one `h1`, «SensiTerre», and the headings in order. «Παρόμοιες συλλογές» stands over an empty grid |
+| What this is and who makes it, said near the top | In part. Florim is a link above the name. The introduction does not say that this is porcelain tile: the record's `summary` («Πορσελανάτο εμπνευσμένο από τον κόσμο του πηλού …») is the page's description and is shown nowhere on the page |
+| The facts as text and labelled tables in the HTML | In part. The sizes table and the technical table are in the HTML, inside closed panels. Of the 120 article codes, 5 are text in the page; the other 115 are only in the JSON block a script reads |
+| Photographs as `img` elements with their space and alternative text | Holds: 29 pictures in the page's own part, each with an `alt`. The 16 swatches have an empty one, beside the colour's name as text. The opening photograph takes its space from a ratio on its parent and is the one picture not loaded lazily |
+| Title, description, addresses, structured data | The title is «SensiTerre · Αφοί Δελή Ε.Ε.», the description is the record's `summary`, the canonical address is the page's own, with links to its Greek, English and x-default forms. No Open Graph values and no structured data. At the review stage it sends noindex |
+
 ### Questions for the owner before step 4
 
 1. Sizes: keep them as printed text only, add millimetre numbers used only for filters and never shown, or show them
@@ -250,6 +283,12 @@ not opened.
 6. Uses: one list for the collection, as today, or which surface suits floor, wall or pool, as Florim prints it?
 7. Which collected facts should the page carry: the material, the certificates as files, packing (never collected),
    none?
+
+**Answers so far (13 December 2026).** Question 3 is answered: records are edited only in the repository (D-021).
+Question 5 is answered: a long gallery of all the room photographs collected (D-023). Questions 6 and 7 were asked
+together, as one list of extra facts (the material, uses per surface, the certificates as files, packing), and
+skipped, so nothing is decided. Questions 1, 2 and 4 were not asked again: today's rules hold until the owner says
+otherwise.
 
 ## Relationships and technical interpretation
 
