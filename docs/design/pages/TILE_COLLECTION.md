@@ -4,7 +4,7 @@ The page specification of the tile collection family, step 2 of `docs/page-workf
 from the approved proposal, GPT's, in `docs/design/proposals/tile-collection/` (pull request #10, D-027), on the form
 of `docs/design/PAGE_SPEC_TEMPLATE.md`. One template draws every collection whose record has `category: tiles` (148 of
 the 180 collection records). The template is built after this document (step 5), by a builder who reads only this, the
-proposal, the draft lock `docs/locks/tile-collection.md` and the records.
+proposal, the lock `docs/locks/tile-collection.md` and the records.
 
 Where this document and the proposal's page disagree, this document says why. Where it says "pending", the owner has
 not decided, and the build does what is written here until he does.
@@ -19,13 +19,16 @@ not decided, and the build does what is written here until he does.
 | Pilot | Florim SensiTerre, `content/collections/florim-sensiterre.json` (`docs/design/PILOTS.md`) |
 | Design status | Approved: pull request #10 merged by the owner on 13 December 2026 (D-027) |
 | Data status | Schema version 2 (D-028, D-029): the room gallery, the colours' base colour and texture, and the article a photograph shows are in the record. The pilot has its base colours and textures and the articles its two photographs show; its gallery is still those two photographs |
-| Implementation status | Step 5 built on 13 December 2026: the page as the server sends it (`inc/tile-collection.php`, `views/tile-collection.php`, `assets/css/tile-collection.css`; D-030, D-031), its script (`assets/js/tile-collection.js`, D-032), the request band's answers from the record (D-033) and a preview with imported records (D-034). The selection's address uses the site's short names (D-036). Requests for an article, a question and a file send |
-| Last reviewed | 13 December 2026, branch `tile-collection-build`, after the template's second part |
+| Implementation status | Step 5 built on 13 December 2026: the page as the server sends it (`inc/tile-collection.php`, `views/tile-collection.php`, `assets/css/tile-collection.css`; D-030, D-031), its script (`assets/js/tile-collection.js`, D-032), the request band's answers from the record (D-033) and a preview with imported records (D-034). The selection's address uses the site's short names (D-036). Requests for an article, a question and a file send. Approved: pull request #12 merged by the owner on 13 December 2026 (D-037). Locked: `docs/locks/tile-collection.md` |
+| Last reviewed | 13 December 2026, after pull request #12 was merged into `main` (D-037), for the family's lock |
 
 ### Decided by the owner
 
 Each is an entry of `docs/DECISIONS.md`, with his words. They hold over anything below.
 
+- **The build, as built (D-037).** "Ok i merged the last pull request": he merged pull request #12 on 13 December 2026
+  at 21:06 Athens time. His merge approves the page as built. The points below that he did not answer in words stay
+  his to change.
 - **GPT's design (D-027).** "I'd go with gpt's approach. So go with that." He merged pull request #10 on 13 December
   2026 at 18:17 Athens time. Gemini's proposal, pull request #9, was not chosen.
 - **A long gallery (D-023).** The page shows all the room photographs the maker publishes: 51 for SensiTerre.
