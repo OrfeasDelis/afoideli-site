@@ -14,6 +14,7 @@
     "locks:pin": "node scripts/locks-pin.ts",
     "media:manifest": "node scripts/media-manifest.ts",
     "media:pull": "node scripts/media-pull.ts",
+    "preview": "node scripts/preview.mjs",
     "schemas:export": "node scripts/export-schemas.ts",
     "scraping:schemas": "node scraping/schemas/build.mjs",
     "scraping:validate": "node scraping/schemas/validate.mjs",

@@ -1,6 +1,7 @@
 name: check
 
-# What a pull request must pass: the records and the pipeline's tests, and every PHP file parsing.
+# What a pull request must pass: the records and the pipeline's tests, and every PHP file parsing. A design pull
+# request must also hold a proposal and nothing else (AGENTS.md, docs/page-workflow.md).
 
 on:
   pull_request:
@@ -39,3 +40,65 @@ jobs:
         run: |
           php -v
           find web/wp-content -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  design:
+    name: Design pull request
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: A design pull request holds a proposal and nothing else
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          # A pull request is a design one when its branch is named design/… or when it changes a proposal. It may
+          # then change only docs/design/proposals/, and each proposal it touches must be whole. Any other pull
+          # request passes here untouched, so a build never changes a proposal on the way.
+          changed="$(git -c core.quotepath=off diff --name-only --no-renames "origin/${BASE_REF}...HEAD")"
+          inside="$(printf '%s\n' "$changed" | grep '^docs/design/proposals/' || true)"
+          outside="$(printf '%s\n' "$changed" | grep -v -e '^docs/design/proposals/' -e '^$' || true)"
+          case "$HEAD_REF" in design/*) named=yes ;; *) named=no ;; esac
+          if [ "$named" = no ] && [ -z "$inside" ]; then
+            echo "Not a design pull request. Nothing to check here."
+            exit 0
+          fi
+          fail=0
+          if [ -n "$outside" ]; then
+            echo "::error::A design pull request changes only docs/design/proposals/. This one also changes the files listed in the log."
+            printf '%s\n' "$outside"
+            fail=1
+          fi
+          if [ -z "$inside" ]; then
+            echo "::error::The branch is named design/… and changes nothing under docs/design/proposals/."
+            fail=1
+          fi
+          while IFS= read -r family; do
+            [ -n "$family" ] || continue
+            folder="docs/design/proposals/$family"
+            if ! printf '%s' "$family" | grep -Eq '^[a-z0-9]+(-[a-z0-9]+)*$'; then
+              echo "::error::$folder is not a proposal's folder. A proposal is one folder, named for its page family in small letters, digits and hyphens."
+              fail=1
+              continue
+            fi
+            # A proposal taken away whole needs nothing more.
+            [ -d "$folder" ] || continue
+            for need in NOTES.md index.html en.html; do
+              if [ ! -f "$folder/$need" ]; then
+                echo "::error::$folder has no $need."
+                fail=1
+              fi
+            done
+          done <<< "$(printf '%s\n' "$inside" | cut -d/ -f4 | sort -u)"
+          large="$(find docs/design/proposals -type f -size +1024k 2>/dev/null || true)"
+          if [ -n "$large" ]; then
+            echo "::error::A file of a proposal is 1 MB at most. The files listed in the log are larger."
+            printf '%s\n' "$large"
+            fail=1
+          fi
+          if [ "$fail" = 0 ]; then
+            echo "A design pull request: $(printf '%s\n' "$inside" | wc -l | tr -d ' ') files, all under docs/design/proposals/."
+          fi
+          exit "$fail"

@@ -1,18 +1,38 @@
 # One page family at a time
 
-How a page goes from the owner's design to a template that reads the records. Every page family takes the same
-seven steps, tried on its pilot collection (`docs/design/PILOTS.md`). The first six happen in one pull request; the
-seventh, straight after its merge, in a pull request of its own.
+How a page goes from a design to a template that reads the records. A designer model designs it, the owner
+approves the design, and Claude builds it and locks it (D-017, D-019). Every page family takes the same seven
+steps, tried on its pilot collection (`docs/design/PILOTS.md`), in three pull requests: the design, the build, and
+the lock straight after the build's merge.
+
+| | The design (step 1) | The build (steps 2 to 6) | The lock (step 7) |
+| --- | --- | --- | --- |
+| Made by | A designer model: GPT in Codex or Gemini in Antigravity | Claude | Claude |
+| Its rules | `AGENTS.md`, and only that | `CLAUDE.md`, and only that | `CLAUDE.md`, and only that |
+| It changes | `docs/design/proposals/<family>/` and nothing else | The specification, the draft lock, the schema, the records, the plugin, the theme. Never a proposal | `docs/locks/` and `docs/DECISIONS.md` |
+| Approved by | The owner merging it | The owner merging it | The owner merging it |
 
 ## The seven steps
 
-1. **The owner says what the page should show.** In words, a sketch or a screenshot with notes: each section, what
-   a visitor looks for in it, what happens when the information is missing. The page as it stands today is the
-   starting point: it can be opened from the theme's pack.
-2. **The session writes the page specification** in `docs/design/pages/`, on the owner's template: sections in
-   reading order, field keys, required conditions, behaviour when absent, the SEO decisions. It also starts the
-   family's lock as a draft in `docs/locks/` (`docs/locks/README.md`).
-3. **The session maps every field key onto the record schema** and adds one table to the specification:
+1. **The owner has the page designed.**
+   - **He asks a designer.** He opens this repository in Codex or in Antigravity and names the page family and what
+     he wants of it. "Design the tile collection page" is enough to start; what must change and what must stay go
+     in the same message. To compare the two models he asks both: each works on its own branch.
+   - **The designer makes a proposal** on a branch named `design/<family>-gpt` or `design/<family>-gemini`: the
+     folder `docs/design/proposals/<family>/`, holding the page in Greek and in English on the pilot's own content,
+     the styles it adds, screenshots, and `NOTES.md`, which says section by section what the page shows, where each
+     piece comes from and what the design still needs. It opens a pull request titled `Design: <family> (GPT)` or
+     `Design: <family> (Gemini)`. What a proposal must hold is in `AGENTS.md`.
+   - **He looks and answers.** His comments go on the pull request, and the designer answers with new commits.
+     **Merging is the approval.** Of two proposals for one family he merges one and closes the other.
+
+   A page the owner wants kept as it stands needs no designer: he says so, and step 2 starts from the page the
+   theme's pack draws today.
+2. **Claude writes the page specification** in `docs/design/pages/`, on the owner's template, from the merged
+   proposal's notes and from what the owner wrote on the design pull request: sections in reading order, field
+   keys, required conditions, behaviour when absent, the SEO decisions. It also starts the family's lock as a draft
+   in `docs/locks/` (`docs/locks/README.md`).
+3. **Claude maps every field key onto the record schema** and adds one table to the specification:
 
    | Outcome | Meaning | What follows |
    | --- | --- | --- |
@@ -22,33 +42,55 @@ seventh, straight after its merge, in a pull request of its own.
    | New, editorial | Afoi Deli writes it | The schema changes; the text is written in the record's sidecar |
    | Unknown | No source states it | The page shows nothing there. It is never invented |
 
-   The fields the page reads are listed in the draft lock.
+   The fields the page reads are listed in the draft lock. This step reads the records and not the design, so it
+   can begin before the proposal is merged.
 
 4. **The schema changes once, in one place.** `lib/content/schemas/` is the contract. `npm run schemas:export`
    writes `schema/` again, and `schema/VERSION` rises when the shape changes, so that the plugin refuses records it
    does not understand. `npm run check` must pass.
-5. **The session writes the template** in the theme, reading the record through the plugin, and takes that page
-   family out of the pack. Shared parts (header, menu, footer, enquiry) are not copied: they are the theme's own.
-   The template's files are listed in the draft lock.
-6. **The owner looks at the preview and answers.** Changes go back to step 1 for that section only. When he
-   approves, the pull request is merged.
-7. **The session locks the family.** Straight after the merge, in a small pull request of its own: the owner's
+5. **Claude writes the template** in the theme, reading the record through the plugin, carries the proposal's
+   styles into the theme's own sheets, and takes that page family out of the pack. Shared parts (header, menu,
+   footer, enquiry) are not copied: they are the theme's own. No text and no number is taken from the proposal:
+   content comes from the records. The template's files are listed in the draft lock.
+6. **The owner looks at the preview and answers.** The pull request lists every difference between the built page
+   and the proposal. A change to what the page shows or how it works is made here. A change to how it looks goes
+   back to step 1 for that section only, as a new design pull request; a small correction he can ask of the build
+   directly. When he approves, the pull request is merged.
+7. **Claude locks the family.** Straight after the merge, in a small pull request of its own: the owner's
    approval is recorded in `docs/DECISIONS.md` with his words, the lock's document is completed on the form
    `docs/locks/TEMPLATE.md`, `npm run locks:pin` fixes it, the owner reads it and merges it. It turns what he has
    just approved into rules for every collection that comes later: what to collect, how the page is laid out, how it
    is published and found (D-017).
 
+## Seeing a page
+
+| What | Where |
+| --- | --- |
+| The site as it stands, and every proposal | On a computer: `npm run preview`, then `http://localhost:3205/` and `http://localhost:3205/proposals/` |
+| A proposal, on a phone | The screenshots at the top of its `NOTES.md`, in the design pull request |
+| The theme of a pull request | The preview link in the pull request's comment (`docs/runbook.md`, "Preview in the browser"). It shows the theme with its pack, so neither a proposal nor a page printed from imported records is there yet |
+
 ## Rules that keep it one workflow
 
-- **One page family per pull request.** A pull request that changes a page also carries its specification and any
-  schema change. Nothing is designed in one place and specified in another.
+- **A design pull request holds one family's proposal and nothing else.** The `Design pull request` check of
+  `.github/workflows/check.yml` fails one that changes any other file, or whose proposal lacks `NOTES.md`,
+  `index.html` or `en.html`.
+- **One page family per build pull request.** It carries the family's specification, its draft lock, any schema
+  change and its template. Nothing is specified in one place and built in another. It never changes a proposal.
+- **A new look comes from a proposal.** The build does not redesign. What a proposal leaves open, the build settles
+  by `docs/rules/design.md` and lists for the owner.
+- **One name for a family everywhere.** The proposal's folder, the lock and the branch carry the same slug:
+  `docs/design/proposals/tile-collection/`, `docs/locks/tile-collection.md`, `design/tile-collection-gpt`.
 - **The pilot first, the catalogue after.** A new field is filled for the pilot collection. The other collections
   get it when they are next collected; until then the page shows its behaviour when absent.
 - **A field has one source.** Either the maker's documents or Afoi Deli's own text. The record says which.
 - **The pack only shrinks.** A page family leaves `data/` when its template is approved. Nothing is added to it.
+  `npm run preview` shows the pack, so it stops showing a family once that family is built.
 - **A finished family is locked before the next one is merged.** `npm run check` allows one draft lock at a time.
+  Designs can run ahead of that: a proposal has no lock.
 - **A locked family changes only by decision.** A dated entry in `docs/DECISIONS.md` with the owner's words, then
-  `npm run locks:pin`. The check fails on a locked file that changed without it.
+  `npm run locks:pin`. The check fails on a locked file that changed without it. A proposal the owner merges for a
+  locked family is such a decision: it is recorded, built, and the lock is pinned again.
 
 ## Order
 

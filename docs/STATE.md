@@ -1,7 +1,7 @@
 # State
 
-Updated 2026-12-13, after pull request #4 was merged and the lock rule (D-017) was added. The next session starts
-here.
+Updated 2026-12-13, after pull requests #5 and #7 were merged and the owner said who designs and who builds (D-018,
+D-019). The next session starts here.
 
 ## Phase
 
@@ -14,10 +14,16 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 ## Done
 
-- The repository, with `CLAUDE.md`, this file and `docs/DECISIONS.md`. Pull requests #1 to #4 are merged, #4
-  (`theme-baseline`) on 13 December 2026.
+- The repository, with `CLAUDE.md`, this file and `docs/DECISIONS.md`. Pull requests #1 to #5 and #7 are merged.
 - The owner's theme, "design pilots v10", in `web/wp-content/themes/afoideli/` (D-016), his design documents in
   `docs/design/`, and the steps for each page in `docs/page-workflow.md`.
+- Who designs and who builds (D-018, D-019). All work happens in this repository. `AGENTS.md` is the designer
+  models' rules file and `CLAUDE.md` is Claude's. Step 1 of `docs/page-workflow.md` is now a designer's proposal in
+  `docs/design/proposals/`, in a pull request of its own, and the `Design pull request` check keeps that pull
+  request to its proposal.
+- The stand, `npm run preview` (D-020): the theme's pack pages and the proposals in a browser without WordPress,
+  and `--save`, which starts a proposal from a page as it stands.
+- A preview link on every pull request (`.github/workflows/preview.yml`, pull request #5).
 - The catalogue moved from `afoideli-web` without edits: 22 brands, 180 collections, 1,043 products, 2 showrooms.
 - The pipeline moved with its tests: digest, content check, picture list, picture download.
 - `schema/`: the JSON Schema of each record type, exported from the code, with a version the plugin checks.
@@ -38,14 +44,14 @@ Phase 2 were built ahead: verify, retire and the redirects.
 | Check | Result |
 | --- | --- |
 | `npm run content:check` | 1,252 files, no problems |
-| `npm test` | 85 files, 1,306 tests, all pass |
+| `npm test` | 86 files, 1,319 tests, all pass |
 | `npm run locks:check` on the repository | "no page family has a lock yet"; no theme file reads records, so it passes |
 | The lock tests, `tests/scripts/locks/` | 3 files, 69 tests: every check on small fixture repositories, the path walker on the real record schemas and the digest's contracts, the pin, and the check on the repository as it stands |
 | `node scripts/export-schemas.ts --check` | `schema/` is what the code exports |
 | `php -l` on the plugin | 8 files, no errors (PHP 8.3.6) |
 | The lock check and the pin on a copy of the repository | With a trial lock for the tile collection naming 37 real record fields and 18 real collect paths: a template that reads records and has no lock fails; the draft passes; the pin refuses until its decision is in `docs/DECISIONS.md`, then locks; a silent change to the template fails; a template that names a record fails; a published record with a `[PLACEHOLDER]` summary fails; two drafts fail. The copy was deleted |
-| The check workflow on GitHub | Passed on pull requests #1 to #6 and on `main` after each of the four merges |
-| The preview workflow on GitHub | Ran once, on its own pull request #5, and wrote the comment with the link. Nobody has opened a link it made |
+| The check workflow on GitHub | Passed on pull requests #1 to #7 and on `main` after each merge. The run after #7's merge was cancelled by the one after #5's, 13 seconds later, which holds both and passed |
+| The preview workflow on GitHub | Ran on pull requests #5 and #6 and wrote each its comment with the link. Nobody has reported opening a link it made |
 | The browser preview of `main` | The owner opened it on 13 December 2026 and said: "Yes it opens nicely" |
 | `npm run media:pull -- --dry-run` | Reads the list: 4,945 pictures, 685.1 MB, none on this disk |
 
@@ -88,6 +94,18 @@ The theme and the plugin together, on the MariaDB site:
 | A collection outside the pilots, in Greek and in English | The record's WordPress post, in the theme's frame |
 | An unknown address; a listed redirect | The theme's Not found page; a 301 |
 
+The stand and the design check, on the session's own machine (Node 22.23, PHP 8.3.6, Chrome without a window):
+
+| Run | Result |
+| --- | --- |
+| `npm run preview`, addresses requested with curl | The home and a pilot collection answer 200 in Greek and in English; an unknown address 404; an address without its slash 301; the theme's files 200 at `/theme/` and at `/wp-content/themes/afoideli/`; addresses written to climb out of the theme's folder or the proposals' are answered 403 or 404 and serve nothing |
+| `--save` of the tile collection | Writes `index.html`, `en.html` and `proposal.css`; refuses to write over them, a family name in capitals, and a page the pack does not hold |
+| A saved page against the pack's, on all 352 pages of the two languages | With the added line breaks taken out, each is the pack's page again; all 266,022 breaks stand inside a tag; PHP's HTML parser reads each pair as one and the same document |
+| The saved tile collection beside the live one in Chrome, at 1440 px and 390 px, in Greek and in English | The same picture, pixel for pixel, and no script error. The photographs did not load: this machine may not reach the picture store |
+| A designer's first steps as `AGENTS.md` gives them, in a copy with nothing installed | The preview started, the page was saved, a rule in `proposal.css` won over the theme's in both languages, the three screenshots were taken, and the trial proposal passed the design check. The copy was deleted |
+| The script of the `Design pull request` check on 17 made-up pull requests | Passes the 8 sound ones: a build, a whole proposal (also as GitHub's merge commit, on a branch with another name, and with a Greek file name), a proposal revised, one taken away whole, a build beside an untouched proposal. Fails the 9 faulty ones, each for its reason: a change outside the folder (four ways), no proposal, a missing `en.html`, a loose file, a file over 1 MB, a folder not named as a family |
+| `npm run locks:check` with a proposal in place | Passes: a proposal is no template and belongs to no lock |
+
 Run on the SQLite site only, with the first version of the importer:
 
 | Run | Result |
@@ -116,38 +134,43 @@ Say these plainly to the owner. None of them has run.
   addresses have no trailing slash and WordPress's have one.
 - **Coding standards.** `phpcs` with the WordPress standard was not run.
 - **A real picture download.** `media:pull` ran as a dry run only.
+- **A designer session.** No GPT or Gemini session has worked from `AGENTS.md`. What Codex and Antigravity load was
+  read in their documentation (D-019), not seen. Whether they keep to the file is known only once one has run.
+- **The stand with its photographs, and on another Node.** It was seen in Chrome without the photographs, on
+  Node 22 only.
+- **The `Design pull request` check on a real design pull request.** Its script ran here on made-up ones. On
+  GitHub it has so far had only a build to look at, which it lets through.
 
 ## In progress
 
-Three pull requests are open, all from the session of 13 December 2026.
+One pull request is open, from another build session of 13 December 2026.
 
-- **`family-locks`** holds the lock rule (D-017): `docs/locks/`, the check, the pin, their tests, and the changes to
-  the workflow and these documents. It waits for the owner's merge.
-- **`pull-request-preview`, pull request #5**, adds `.github/workflows/preview.yml`: each pull request gets one
-  comment with a link that opens that branch's theme in the browser. It waits for the owner's merge. Until it is on
-  `main`, only its own pull request carries the comment.
-- **`tile-collection`, pull request #6, a draft**, is the pull request of the first page family. So far it holds one
-  thing: the field map of step 3 in `docs/design/pages/TILE_COLLECTION.md`, drafted ahead of the owner's notes on
-  Florim SensiTerre. It ends with seven questions for the owner. It has no draft lock yet: add one once
-  `family-locks` is merged and the branch is brought up to date with `main`.
+- **`tile-collection`, pull request #6, a draft**, is the build pull request of the first page family. So far it
+  holds one thing: the field map of step 3 in `docs/design/pages/TILE_COLLECTION.md`, drafted ahead of the page's
+  design. It ends with seven questions for the owner. It has no draft lock yet. Its specification and its template
+  (steps 2 and 5) wait for the design of step 1.
 
 ## The theme
 
 The owner's theme is here as the baseline (D-016). It prints the pages of the 13 pilot collections from its pack
 and shows everything else as plain WordPress posts in its frame. No page family reads the records through a
-designed template yet: that is the work of `docs/page-workflow.md`, one family per pull request. Nothing in
-`afoideli-wp-theme` was changed.
+designed template yet: that is the work of `docs/page-workflow.md`, one family at a time. Nothing in
+`afoideli-wp-theme` was changed, and from now on nothing is: all work happens here (D-018).
 
 ## Next three steps
 
-1. **The owner:** merge `family-locks` and pull request #5; open the preview link in #5's comment once and say
-   whether it shows the site; say what the tile collection page should change and answer the seven questions at the
-   end of its field map (pull request #6, which shows what the records already hold); say when the frame (home,
-   menu, footer, contact) is final, so that it gets its lock.
-2. **The first page family:** the tile collection, on `florim-sensiterre`, by the seven steps of
-   `docs/page-workflow.md`, in pull request #6. Its lock starts as a draft with its specification and is pinned
-   straight after its merge. Its template reads records, so its preview must show imported records, which the
-   browser preview does not do today: it shows the theme's pack only.
+1. **The owner:** have the tile collection page designed, which is step 1 of `docs/page-workflow.md`. Open this
+   repository in Codex (GPT) or in Antigravity (Gemini) and say "Design the tile collection page", with what should
+   change and what should stay. Ask both to compare them. Comment on the pull request that comes back and merge the
+   one he wants, or say that the page stays as it stands. Answer the seven questions at the end of its field map
+   (pull request #6, which shows what the records already hold). Open the preview link in a pull request's comment
+   once and say whether it shows the site. Say when the frame (home, menu, footer, contact) is final, so that it
+   gets its lock.
+2. **The first page family:** the tile collection, on `florim-sensiterre`, by steps 2 to 7 of
+   `docs/page-workflow.md`, in pull request #6, from the merged proposal and the owner's comments on it. Its lock
+   starts as a draft with its specification and is pinned straight after its merge. Its template reads records, so
+   its preview must show imported records, which the browser preview does not do today: it shows the theme's pack
+   only.
 3. **Staging, when the owner has Polylang Pro and a host:** dry run, real run, `wp afd setup`, import, verify.
    That closes Phase 1. It no longer blocks the design work.
 
@@ -172,9 +195,10 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family p
 7. **Training crawlers.** Allow or block AI training crawlers on pages with the makers' photographs.
 8. **Title patterns.** Approve or change the patterns in section 2 of the blueprint. Nothing needs them before
    Phase 4.
-9. **Four entries await his word:** D-006 (layout of the repository), D-010 (the committer field of commits), D-016
-   point 3 (design work happens in this repository from now on) and D-017 (the form of the lock and its check; the
-   rule itself is his).
+9. **Entries that await his word:** D-006 (layout of the repository), D-010 (the committer field of commits), D-017
+   (the form of the lock and its check; the rule itself is his), the session's details in D-019 (the design as a
+   pull request of its own, what a proposal holds, the names; the two roles and the two rules files are his) and
+   D-020 (the stand). D-016 point 3 is settled: he said that all work happens in this repository (D-018).
 10. **Head tags and structured data: with each family, or all in Phase 4.** D-017 locks what a page gives a search
     engine, and today that can only be decided, not built or tested. Building each family's head tags and structured
     data together with its template would let its lock hold something tested. The session recommends that. Asked on
@@ -184,6 +208,10 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family p
     `docs/design/CATALOGUE_FIELDS.md` disagree; whether a colour or a size ever gets a page of its own; what an
     empty cell of the size matrix says; how long the gallery is; uses for the collection or per surface; which
     collected facts the page carries. The schema is not touched before he answers.
+12. **Where the designers run.** A designer needs the internet for the photographs and a browser for its
+    screenshots. Which of Codex and Antigravity he uses, where (his computer or the cloud), and whether both are
+    there, is not known. Nor is whether his computer has a personal rules file for either tool, which they load
+    beside `AGENTS.md` (D-019).
 
 ## Known gaps in what exists
 
@@ -199,3 +227,11 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family p
 - The blueprint is not kept up to date. `docs/architecture.md` is.
 - No page family is locked yet. The third part of a lock, how a page is found, cannot be verified until head tags
   and structured data exist.
+- A proposal can be seen on a phone only as its screenshots. The preview link of a pull request shows the theme,
+  which a design pull request does not change. Playground could be handed the proposal's folder as well, and a
+  saved page already names the theme's files by their WordPress address so that it would open there. This has not
+  been tried.
+- `npm run preview` shows the pack, so it cannot show a page family once that family is built. A later redesign of
+  such a family starts from its merged proposal.
+- `npx tsc --noEmit` reports 11 errors, ten in `tests/fixtures/` and one in `scripts/media-pull.ts`, all in code
+  that came over from the earlier build. It is not part of `npm run check`.
