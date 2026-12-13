@@ -9,6 +9,82 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-028 · 2026-12-13 · The record holds a room gallery, and a base colour and texture for each colour
+
+**Decided.** Schema version 2. A collection record gains three optional fields, for the tile collection page (D-023,
+D-027). Nothing else in the schema changed.
+
+1. **`media.gallery`**: an ordered list of room photographs, each a picture as the hero is (address, pixel size, alt
+   text in both languages, caption, the rows of what is shown, rights). It holds the photographs **after** the hero and
+   the card: it never repeats the file of the hero, the card, a portrait or the wide photograph, nor one of its own.
+   The page's room gallery is the hero, the card, the portraits, the wide photograph, then the gallery. It is left out
+   when it holds none.
+2. **`colours[].base`**: the colour's base colour («Sabbia»), a name as the maker prints it.
+3. **`colours[].texture`**: the colour's texture («Grana»), a name as the maker prints it.
+
+The sidecar names them: `media.gallery`, with each photograph's alt text; `bases`, which takes each colour's base
+from the heading `collected.json` prints it under (`colours[].group`), with the proof; `textures`, each texture's
+name, its colours by their printed names, and the proof. The digest writes them and refuses a texture that
+`collected.json` does not print, a colour in no texture or in two, a colour with no heading, and a gallery photograph
+that another slot shows or that is named twice. The content check holds the gallery to the picture list like every
+picture, and refuses a base or a texture given to some colours only, and a repeated gallery picture (integrity rule
+3). `schema/VERSION` is 2, and the plugin (0.3.0) reads version 2: its import compares the two strings.
+
+**For SensiTerre.** The six base colours are Florim's: the headings its page prints the colour cards under. The four
+textures are Florim's names: the catalogue prints «Naturale, Grana, Rigatino and Cannettato». Ten colour names print
+Grana, Rigatino or Cannettato. The other six (Cotone, Sabbia …) print no texture word; their tie to Naturale is read
+from Florim's article names, which print «NAT» on every tile of those six but the withheld bricks and on no other, and
+from their colour-card titles. The sidecar states each tie with this proof. The digest's mapping, which reproduced
+today's records byte for byte first, wrote the record. Its gallery stays the two photographs the picture list holds:
+the other 49 are digested on the owner's computer (`docs/design/pages/TILE_COLLECTION.md`, last section).
+
+**Why this shape, awaiting the owner.** Each of these is the build session's choice:
+
+- **The gallery follows the hero and the card, and does not repeat them.** Each picture then has one alt text in one
+  place, so the two can never drift apart, and the 147 records without a gallery keep showing what they have. The
+  other shape, a gallery that lists every room photograph with the hero and the card among them, would write two of
+  them twice.
+- **Two new fields on a colour, not `colours[].group`.** `group` is already used on 6 tile records for another thing:
+  the same word on every colour, the source's word for its options («Υφές», «Εκδοχές»). A page that grouped by it
+  would put all of Kronos Giant's textures under a base colour called «Υφές». The brief that started this work
+  believed `group` unused; it is not.
+- **Names, not ids.** A base and a texture are the maker's printed names, grouped by equality. The proposal's notes
+  ask for "stable group references"; within one record a printed name is stable, and the sidecar states it, so nothing
+  is ever cut out of a colour's name. Ids would add two lists to keep in step.
+- **Texture is its own field, not a surface.** Florim prints the textures (Cannettato) and the surfaces (Canneté) in
+  different places, and the size tables are grouped by both.
+
+**Not changed, as the owner has not decided them.** An explicit status for a missing combination, and the uses for
+each surface (the other two "Needs a field" rows of the proposal's notes). Nor a field that names the tile the
+opening photograph shows, which the proposal's first selection needs (`docs/design/pages/TILE_COLLECTION.md`, "The
+first selection"): the page opens on the first code until he decides.
+
+**Who.** The build session, **awaiting the owner**. The gallery itself is his (D-023).
+
+## D-027 · 2026-12-13 · The tile collection page is built from GPT's proposal
+
+**Decided.** The tile collection page is built from GPT's proposal, pull request #10, now in
+`docs/design/proposals/tile-collection/`. Gemini's, pull request #9, was not chosen.
+
+**The owner's words.** "I'd go with gpt's approach. So go with that". He merged pull request #10 on 13 December 2026
+at 18:17 Athens time (16:17:58 UTC). He then wrote "I merged pull request 8"; the repository shows that the pull
+request he merged at that minute was #10 (#8 had been merged hours earlier), and that is how it was read. He wrote no
+comment on either pull request. He was asked to close #9.
+
+**What was not chosen.** Gemini's proposal of pull request #9, which stays open until he closes it. Nothing of it is
+built.
+
+**What the build does with what the proposal leaves open.** The session told him, and he did not object: GPT's three
+"Questions for the owner" are built as the proposal draws them and listed in the build's pull request (the pictured
+Sabbia tile shown first; the notice when a size or thickness changes; a question to the showroom for a combination the
+record does not confirm). The labels of its "Wording for approval" table are built as shown and listed. The first of
+the three cannot be built from the record today (D-028).
+
+**What follows.** Steps 2 to 7 of `docs/page-workflow.md`. The specification, the draft lock and the schema change are
+on the branch `tile-collection-build`; the template is next; the lock is pinned after the build is merged.
+
+**Who.** The owner.
+
 ## D-026 · 2026-12-13 · New pictures go to the Vercel store until the site has a server
 
 **Decided.** The picture upload command comes into this repository: `npm run media:upload`,
