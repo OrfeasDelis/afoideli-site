@@ -120,11 +120,13 @@ A collection that brings new pictures cannot be published from this repository y
 
 Straight after a family's pull request is merged (step 7 of `docs/page-workflow.md`):
 
-1. Make a branch. Complete `docs/locks/<family>.md` on the form `docs/locks/TEMPLATE.md`.
-2. `npm run locks:pin -- <family> --decision=D-017 --note="first lock"`. It refuses, writing nothing, and says why,
-   when the lock fails a check.
-3. `npm run check`. It should print `locks:check: <family> is locked (version 1, D-017): N files pinned`.
-4. Open a pull request. The owner reads the lock and merges it.
+1. Make a branch. Record the owner's approval of the family in `docs/DECISIONS.md`: a dated entry with his words
+   and the number of the pull request he merged. Its number is the `D-NNN` of the next step.
+2. Complete `docs/locks/<family>.md` on the form `docs/locks/TEMPLATE.md`.
+3. `npm run locks:pin -- <family> --decision=D-NNN --note="first lock"`. It refuses, writing nothing, and says why,
+   when the lock fails a check or the entry is not in `docs/DECISIONS.md`.
+4. `npm run check`. It should print `locks:check: <family> is locked (version 1, D-NNN): N files pinned`.
+5. Open a pull request. The owner reads the lock and merges it.
 
 To change a locked family: the owner decides, the decision gets a dated entry in `docs/DECISIONS.md`, the files
 change, then `npm run locks:pin -- <family> --decision=D-NNN --note="what changed"` and `npm run check`. When

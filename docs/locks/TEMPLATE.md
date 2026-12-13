@@ -11,7 +11,7 @@ Two sentences: which pages this family draws, for which categories, and the coll
 | Records | The record type, and the categories whose records take this layout |
 | Pilot | The collection the design was approved on |
 | Specification | The page specification in `docs/design/pages/` |
-| Approved | The pull request that was merged, and the owner's words |
+| Approved | The pull request that was merged, the owner's words, and the entry of `docs/DECISIONS.md` that records them |
 
 ## 1. What to collect
 

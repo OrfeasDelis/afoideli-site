@@ -43,7 +43,9 @@ Phase 2 were built ahead: verify, retire and the redirects.
 | The lock tests, `tests/scripts/locks/` | 3 files, 69 tests: every check on small fixture repositories, the path walker on the real record schemas and the digest's contracts, the pin, and the check on the repository as it stands |
 | `node scripts/export-schemas.ts --check` | `schema/` is what the code exports |
 | `php -l` on the plugin | 8 files, no errors (PHP 8.3.6) |
-| The check workflow on GitHub | Passed on pull requests #1, #2 and #3 and on `main` after each merge |
+| The lock check and the pin on a copy of the repository | With a trial lock for the tile collection naming 37 real record fields and 18 real collect paths: a template that reads records and has no lock fails; the draft passes; the pin refuses until its decision is in `docs/DECISIONS.md`, then locks; a silent change to the template fails; a template that names a record fails; a published record with a `[PLACEHOLDER]` summary fails; two drafts fail. The copy was deleted |
+| The check workflow on GitHub | Passed on pull requests #1 to #6 and on `main` after each of the four merges |
+| The preview workflow on GitHub | Ran once, on its own pull request #5, and wrote the comment with the link. Nobody has opened a link it made |
 | The browser preview of `main` | The owner opened it on 13 December 2026 and said: "Yes it opens nicely" |
 | `npm run media:pull -- --dry-run` | Reads the list: 4,945 pictures, 685.1 MB, none on this disk |
 
@@ -117,12 +119,17 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-The branch `family-locks` holds the lock rule (D-017): `docs/locks/`, the check, the pin, their tests, and the
-changes to the workflow and these documents. It waits for a pull request and a merge.
+Three pull requests are open, all from the session of 13 December 2026.
 
-Two more branches were opened in the same session by other workers. `tile-collection` is a draft pull request that
-will hold the tile collection page family; it starts with the field map of step 3, drafted ahead of the owner's
-notes. `pull-request-preview` is a workflow that adds a browser preview link to each pull request.
+- **`family-locks`** holds the lock rule (D-017): `docs/locks/`, the check, the pin, their tests, and the changes to
+  the workflow and these documents. It waits for the owner's merge.
+- **`pull-request-preview`, pull request #5**, adds `.github/workflows/preview.yml`: each pull request gets one
+  comment with a link that opens that branch's theme in the browser. It waits for the owner's merge. Until it is on
+  `main`, only its own pull request carries the comment.
+- **`tile-collection`, pull request #6, a draft**, is the pull request of the first page family. So far it holds one
+  thing: the field map of step 3 in `docs/design/pages/TILE_COLLECTION.md`, drafted ahead of the owner's notes on
+  Florim SensiTerre. It ends with seven questions for the owner. It has no draft lock yet: add one once
+  `family-locks` is merged and the branch is brought up to date with `main`.
 
 ## The theme
 
@@ -133,12 +140,14 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family p
 
 ## Next three steps
 
-1. **The owner:** merge `family-locks` and `pull-request-preview`; say what the tile collection page should change
-   (the field map in the `tile-collection` pull request shows what the records already hold); say when the frame
-   (home, menu, footer, contact) is final, so that it gets its lock.
+1. **The owner:** merge `family-locks` and pull request #5; open the preview link in #5's comment once and say
+   whether it shows the site; say what the tile collection page should change and answer the seven questions at the
+   end of its field map (pull request #6, which shows what the records already hold); say when the frame (home,
+   menu, footer, contact) is final, so that it gets its lock.
 2. **The first page family:** the tile collection, on `florim-sensiterre`, by the seven steps of
-   `docs/page-workflow.md`. Its lock starts as a draft with its specification and is pinned straight after its
-   merge.
+   `docs/page-workflow.md`, in pull request #6. Its lock starts as a draft with its specification and is pinned
+   straight after its merge. Its template reads records, so its preview must show imported records, which the
+   browser preview does not do today: it shows the theme's pack only.
 3. **Staging, when the owner has Polylang Pro and a host:** dry run, real run, `wp afd setup`, import, verify.
    That closes Phase 1. It no longer blocks the design work.
 
@@ -163,11 +172,18 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family p
 7. **Training crawlers.** Allow or block AI training crawlers on pages with the makers' photographs.
 8. **Title patterns.** Approve or change the patterns in section 2 of the blueprint. Nothing needs them before
    Phase 4.
-9. **Two entries await his word:** D-006 (layout of the repository) and D-010 (the committer field of commits).
+9. **Four entries await his word:** D-006 (layout of the repository), D-010 (the committer field of commits), D-016
+   point 3 (design work happens in this repository from now on) and D-017 (the form of the lock and its check; the
+   rule itself is his).
 10. **Head tags and structured data: with each family, or all in Phase 4.** D-017 locks what a page gives a search
     engine, and today that can only be decided, not built or tested. Building each family's head tags and structured
-    data together with its template would let its lock hold something tested. The session recommends that; the
-    owner has not been asked yet.
+    data together with its template would let its lock hold something tested. The session recommends that. Asked on
+    13 December 2026; not answered yet.
+11. **The seven questions of the tile collection's field map** (pull request #6). One of them is question 1 above.
+    The others: sizes as printed or also in millimetres, where `docs/rules/content.md` and
+    `docs/design/CATALOGUE_FIELDS.md` disagree; whether a colour or a size ever gets a page of its own; what an
+    empty cell of the size matrix says; how long the gallery is; uses for the collection or per surface; which
+    collected facts the page carries. The schema is not touched before he answers.
 
 ## Known gaps in what exists
 

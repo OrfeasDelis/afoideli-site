@@ -31,16 +31,17 @@ frame. The frame is the header, the menu, the footer, the home and the contact p
    `<family>.json` with `"state": "draft"`, when it writes the specification (step 2 of `docs/page-workflow.md`). It
    lists the fields as it maps them (step 3) and the template's files as it writes them (step 5). A draft has
    version 0, no day, no decision, no pins and no history.
-2. **Locked.** Straight after the family's merge, in a small pull request of its own (step 7). The session completes
-   the document and runs:
+2. **Locked.** Straight after the family's merge, in a small pull request of its own (step 7). The session records
+   the owner's approval of the family in `docs/DECISIONS.md`, as a dated entry with his words and the number of the
+   pull request he merged, completes the document and runs:
 
    ```
-   npm run locks:pin -- <family> --decision=D-017 --note="first lock"
+   npm run locks:pin -- <family> --decision=D-NNN --note="first lock"
    npm run check
    ```
 
-   The owner reads the lock and merges it. Until then no other family is merged: `npm run check` allows one draft
-   at a time.
+   `D-NNN` is that entry, not D-017: each lock names the approval it rests on. The owner reads the lock and merges
+   it. Until then no other family is merged: `npm run check` allows one draft at a time.
 3. **Changed.** Only by the owner's decision. The session records it in `docs/DECISIONS.md` as a dated entry with his
    words, changes the document and the files, and runs:
 

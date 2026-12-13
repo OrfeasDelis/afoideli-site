@@ -32,10 +32,11 @@ seventh, straight after its merge, in a pull request of its own.
    The template's files are listed in the draft lock.
 6. **The owner looks at the preview and answers.** Changes go back to step 1 for that section only. When he
    approves, the pull request is merged.
-7. **The session locks the family.** Straight after the merge, in a small pull request of its own: the lock's
-   document is completed on the form `docs/locks/TEMPLATE.md`, `npm run locks:pin` fixes it, the owner reads it and
-   merges it. It turns what he has just approved into rules for every collection that comes later: what to collect,
-   how the page is laid out, how it is published and found (D-017).
+7. **The session locks the family.** Straight after the merge, in a small pull request of its own: the owner's
+   approval is recorded in `docs/DECISIONS.md` with his words, the lock's document is completed on the form
+   `docs/locks/TEMPLATE.md`, `npm run locks:pin` fixes it, the owner reads it and merges it. It turns what he has
+   just approved into rules for every collection that comes later: what to collect, how the page is laid out, how it
+   is published and found (D-017).
 
 ## Rules that keep it one workflow
 
