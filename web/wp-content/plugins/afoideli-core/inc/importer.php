@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 final class Afoideli_Importer {
 
 	/** Raise when what the importer writes for an unchanged record changes: every record is then written again. */
-	const REVISION = '1';
+	const REVISION = '2'; // 2: the two languages of a brand's term are linked (the import no longer defers term counts).
 
 	const FOLDERS = array(
 		'brand'      => 'brands',
@@ -365,7 +365,7 @@ final class Afoideli_Importer {
 			return array();
 		}
 		afoideli_save_record( $type, (string) $r['id'], (string) $r['status'], $sha, $raw );
-		$status = ( 'production' !== $this->stage || 'published' === $r['status'] ) ? 'publish' : 'draft';
+		$status = $this->post_status_for( $r );
 		$ids    = array();
 		foreach ( $this->langs as $lang ) {
 			$p       = $project( $lang );
@@ -684,6 +684,145 @@ final class Afoideli_Importer {
 			'position' => $image['position'] ?? null,
 			'rights'   => $image['rights'] ?? null,
 		);
+	}
+
+	// ------------------------------------------------------------------------- redirects and retired records
+
+	/**
+	 * The redirects of content/site/redirects.json, stored for the plugin to answer (inc/redirects.php).
+	 *
+	 * @return int|null How many the list holds; null when the file is not a list of {from, to}.
+	 */
+	public function import_redirects(): ?int {
+		$file = $this->dir . '/site/redirects.json';
+		$raw  = is_readable( $file ) ? (string) file_get_contents( $file ) : '[]';
+		$list = json_decode( $raw, true );
+		if ( ! is_array( $list ) ) {
+			$this->fail( "redirects: {$file} is not a list" );
+			return null;
+		}
+		$map = array();
+		foreach ( $list as $entry ) {
+			if ( ! is_array( $entry ) || ! isset( $entry['from'], $entry['to'] ) || ! is_string( $entry['from'] ) || ! is_string( $entry['to'] ) || '/' !== substr( $entry['from'], 0, 1 ) ) {
+				$this->fail( 'redirects: an entry is not {"from": "/…", "to": "…"}; nothing was stored' );
+				return null;
+			}
+			$map[ afoideli_redirect_key( $entry['from'] ) ] = $entry['to'];
+		}
+		if ( ! $this->dry_run ) {
+			update_option(
+				'afd_redirects',
+				array(
+					'sha256' => hash( 'sha256', $raw ),
+					'map'    => $map,
+				),
+				false
+			);
+		}
+		return count( $map );
+	}
+
+	/**
+	 * The records WordPress holds whose file is gone and that are not retired yet.
+	 *
+	 * @return array<string,string[]> Their ids, by type.
+	 */
+	public function orphans(): array {
+		global $wpdb;
+		$table = afoideli_records_table();
+		$found = array();
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) !== $table ) {
+			return $found; // A site the import has not written to yet.
+		}
+		foreach ( self::FOLDERS as $type => $folder ) {
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table name is the site's own.
+			$uids = $wpdb->get_col( $wpdb->prepare( "SELECT uid FROM {$table} WHERE type = %s AND status <> 'retired'", $type ) );
+			$gone = array_values( array_diff( is_array( $uids ) ? $uids : array(), $this->ids( $type ) ) );
+			if ( $gone ) {
+				sort( $gone );
+				$found[ $type ] = $gone;
+			}
+		}
+		return $found;
+	}
+
+	/**
+	 * Retires a record whose file is gone. Its posts go to the trash, where WordPress keeps them for 30 days; a
+	 * brand's terms are deleted. Its row stays as a tombstone with the status `retired`, so that `wp afd verify` can
+	 * ask for the redirect of the address it had.
+	 */
+	public function retire( string $type, string $uid ): bool {
+		global $wpdb;
+		if ( is_readable( $this->dir . '/' . self::FOLDERS[ $type ] . '/' . $uid . '.json' ) ) {
+			$this->fail( "{$type} {$uid}: its file exists, so it is not retired" );
+			return false;
+		}
+		if ( $this->dry_run ) {
+			return true;
+		}
+		if ( 'brand' === $type ) {
+			$terms = get_terms(
+				array(
+					'taxonomy'   => 'afd_brand',
+					'hide_empty' => false,
+					'lang'       => '',
+					'fields'     => 'ids',
+					'meta_key'   => '_afd_uid', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+					'meta_value' => $uid, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				)
+			);
+			foreach ( is_array( $terms ) ? $terms : array() as $term_id ) {
+				$objects = array_map( 'intval', (array) get_objects_in_term( (int) $term_id, 'afd_brand' ) );
+				// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- a list of integers.
+				$live = $objects ? (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE ID IN (" . implode( ',', $objects ) . ") AND post_status <> 'trash'" ) : 0;
+				if ( $live > 0 ) {
+					$this->fail( "brand {$uid}: {$live} page(s) still carry it; retire or move them first" );
+					return false;
+				}
+				wp_delete_term( (int) $term_id, 'afd_brand' );
+			}
+		} else {
+			$ids = get_posts(
+				array(
+					'post_type'   => self::POST_TYPES[ $type ],
+					'post_status' => 'any',
+					'lang'        => '',
+					'numberposts' => -1,
+					'fields'      => 'ids',
+					'meta_key'    => '_afd_uid', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+					'meta_value'  => $uid, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				)
+			);
+			foreach ( $ids as $id ) {
+				if ( ! wp_trash_post( (int) $id ) ) {
+					$this->fail( "{$type} {$uid}: post {$id} could not be moved to the trash" );
+					return false;
+				}
+			}
+		}
+		$wpdb->update(
+			afoideli_records_table(),
+			array(
+				'status'      => 'retired',
+				'imported_at' => current_time( 'mysql', true ),
+			),
+			array(
+				'type' => $type,
+				'uid'  => $uid,
+			)
+		);
+		wp_cache_delete( "{$type}:{$uid}", 'afd_records' );
+		return true;
+	}
+
+	/** The status a record's posts take at this run's stage: a record not `published` is a draft in production. */
+	public function post_status_for( array $r ): string {
+		return ( 'production' !== $this->stage || 'published' === ( $r['status'] ?? '' ) ) ? 'publish' : 'draft';
+	}
+
+	/** The seal the import writes on a record's posts and on a brand's terms, for a file with this SHA-256. */
+	public function expected_hash( string $sha ): string {
+		return $this->hash( $sha );
 	}
 
 	private function fail( string $line ): void {

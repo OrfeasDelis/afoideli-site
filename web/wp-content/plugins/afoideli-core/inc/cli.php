@@ -1,13 +1,13 @@
 <?php
 /**
- * The catalogue's commands: wp afd setup, wp afd import, wp afd status.
+ * The catalogue's commands: wp afd setup, import, status, verify and retire.
  */
 
 defined( 'ABSPATH' ) || exit;
 
 class Afoideli_CLI {
 
-	const TYPES = array( 'taxonomy', 'brand', 'collection', 'product', 'showroom' );
+	const TYPES = array( 'taxonomy', 'brand', 'collection', 'product', 'showroom', 'redirects' );
 
 	/**
 	 * Prepares a WordPress for the catalogue: the records table, the two languages and the addresses.
@@ -50,7 +50,7 @@ class Afoideli_CLI {
 	 * ## OPTIONS
 	 *
 	 * [--type=<types>]
-	 * : Comma-separated, of taxonomy, brand, collection, product, showroom. Default: all, in that order.
+	 * : Comma-separated, of taxonomy, brand, collection, product, showroom, redirects. Default: all, in that order.
 	 *
 	 * [--only=<ids>]
 	 * : Comma-separated record ids: only these, among the types named.
@@ -81,10 +81,7 @@ class Afoideli_CLI {
 	 */
 	public function import( $args, $assoc ) {
 		$dir   = $this->content_dir( $assoc );
-		$stage = $assoc['stage'] ?? ( 'production' === wp_get_environment_type() ? 'production' : 'review' );
-		if ( ! in_array( $stage, array( 'review', 'production' ), true ) ) {
-			WP_CLI::error( '--stage is review or production.' );
-		}
+		$stage    = $this->stage( $assoc );
 		$dry_run  = ! empty( $assoc['dry-run'] );
 		$importer = new Afoideli_Importer( $dir, $stage, $dry_run, ! empty( $assoc['force'] ) );
 		$problem  = $importer->contract_problem();
@@ -102,7 +99,8 @@ class Afoideli_CLI {
 			WP_CLI::warning( 'Polylang Pro is not active: the English version of a page gets a suffixed slug until it is.' );
 		}
 
-		wp_defer_term_counting( true );
+		// Term counting is not deferred. Polylang deletes a translation group whose count reads zero, and with
+		// counting deferred the group it has just filled reads zero: the two languages of a term came out unlinked.
 		$started = microtime( true );
 
 		if ( ! empty( $assoc['collection'] ) ) {
@@ -130,6 +128,13 @@ class Afoideli_CLI {
 					$importer->import_categories();
 					continue;
 				}
+				if ( 'redirects' === $type ) {
+					$redirects = $importer->import_redirects();
+					if ( null !== $redirects ) {
+						WP_CLI::log( "Redirects: {$redirects}" . ( $dry_run ? ' in the file (dry run: not stored)' : ' stored' ) );
+					}
+					continue;
+				}
 				$ids = $importer->ids( $type );
 				$ids = null === $only ? $ids : array_values( array_intersect( $ids, $only ) );
 				if ( ! $ids ) {
@@ -145,8 +150,10 @@ class Afoideli_CLI {
 			}
 		}
 
-		wp_defer_term_counting( false );
-
+		$orphans = array_sum( array_map( 'count', $importer->orphans() ) );
+		if ( $orphans > 0 ) {
+			WP_CLI::warning( "{$orphans} record(s) are in WordPress and no longer in content/: see them with `wp afd retire --dry-run`." );
+		}
 		foreach ( $importer->failures as $line ) {
 			WP_CLI::warning( $line );
 		}
@@ -189,8 +196,14 @@ class Afoideli_CLI {
 		$drift = 0;
 		foreach ( Afoideli_Importer::FOLDERS as $type => $folder ) {
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table name is the site's own.
-			$stored  = $wpdb->get_results( $wpdb->prepare( "SELECT uid, sha256 FROM {$table} WHERE type = %s", $type ), OBJECT_K );
-			$stored  = is_array( $stored ) ? $stored : array();
+			$all     = $wpdb->get_results( $wpdb->prepare( "SELECT uid, sha256, status FROM {$table} WHERE type = %s", $type ), OBJECT_K );
+			$all     = is_array( $all ) ? $all : array();
+			$stored  = array_filter(
+				$all,
+				static function ( $row ) {
+					return 'retired' !== $row->status;
+				}
+			);
 			$files   = $importer->ids( $type );
 			$changed = 0;
 			foreach ( $files as $id ) {
@@ -205,6 +218,7 @@ class Afoideli_CLI {
 				'rows'          => count( $stored ),
 				'not imported'  => $changed,
 				'rows, no file' => count( array_diff( array_keys( $stored ), $files ) ),
+				'retired'       => count( $all ) - count( $stored ),
 			);
 			foreach ( afoideli_languages() as $lang ) {
 				$row[ $lang ] = isset( Afoideli_Importer::POST_TYPES[ $type ] )
@@ -216,10 +230,145 @@ class Afoideli_CLI {
 		}
 		\WP_CLI\Utils\format_items( 'table', $rows, array_keys( $rows[0] ) );
 		if ( $drift > 0 ) {
-			WP_CLI::warning( "{$drift} record(s) differ between content/ and WordPress: run wp afd import." );
+			WP_CLI::warning( "{$drift} record(s) differ between content/ and WordPress: run wp afd import, and wp afd retire for rows with no file." );
 		} else {
 			WP_CLI::success( 'WordPress holds every record of content/ as its file has it.' );
 		}
+	}
+
+	/**
+	 * Compares WordPress with content/ and lists every disagreement. Writes nothing.
+	 *
+	 * For each record and language: imported from the file as it stands, a page with the right status and address,
+	 * its brand and category, a page for everything it points to, and the languages linked. Then the redirects, and
+	 * a redirect for the address of each retired record. Ends with an error when anything must be put right.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--stage=<stage>]
+	 * : review or production, as for the import. Default: production on a production environment, review anywhere else.
+	 *
+	 * [--dir=<dir>]
+	 * : The content folder. Default: the constant AFD_CONTENT_DIR, else content/ beside the web root.
+	 *
+	 * [--limit=<number>]
+	 * : How many problems and how many warnings to print. Default: 40.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp afd verify
+	 *     wp afd verify --stage=production
+	 */
+	public function verify( $args, $assoc ) {
+		$dir      = $this->content_dir( $assoc );
+		$stage    = $this->stage( $assoc );
+		$importer = new Afoideli_Importer( $dir, $stage );
+		$problem  = $importer->contract_problem();
+		if ( null !== $problem ) {
+			WP_CLI::error( $problem );
+		}
+		$verifier = new Afoideli_Verifier( $importer, $dir, $stage );
+		$verifier->run();
+		$limit = max( 1, (int) ( $assoc['limit'] ?? 40 ) );
+		foreach ( array_slice( $verifier->warnings, 0, $limit ) as $line ) {
+			WP_CLI::warning( $line );
+		}
+		if ( count( $verifier->warnings ) > $limit ) {
+			WP_CLI::log( '… and ' . ( count( $verifier->warnings ) - $limit ) . ' more warning(s).' );
+		}
+		foreach ( array_slice( $verifier->errors, 0, $limit ) as $line ) {
+			WP_CLI::log( '  ' . $line );
+		}
+		if ( count( $verifier->errors ) > $limit ) {
+			WP_CLI::log( '  … and ' . ( count( $verifier->errors ) - $limit ) . ' more.' );
+		}
+		$scope = "{$verifier->records} records, " . implode( ' and ', $importer->languages() ) . ", stage {$stage}";
+		if ( $verifier->errors ) {
+			WP_CLI::error( count( $verifier->errors ) . " problem(s) ({$scope})." );
+		}
+		WP_CLI::success( "WordPress agrees with content/ ({$scope})." . ( $verifier->warnings ? ' ' . count( $verifier->warnings ) . ' warning(s) above.' : '' ) );
+	}
+
+	/**
+	 * Retires the records that are in WordPress and no longer in content/.
+	 *
+	 * Their posts go to the trash, where WordPress keeps them for 30 days. A brand's terms are deleted. Each row
+	 * stays as a tombstone, so that `wp afd verify` can ask for the redirect of the address the record had: add it
+	 * to content/site/redirects.json in the pull request that removes the record.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : Lists what would be retired and changes nothing.
+	 *
+	 * [--max=<number>]
+	 * : Refuses to retire more records than this: a wrong content folder looks like a cleared catalogue. Default: 25.
+	 *
+	 * [--dir=<dir>]
+	 * : The content folder. Default: the constant AFD_CONTENT_DIR, else content/ beside the web root.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp afd retire --dry-run
+	 *     wp afd retire
+	 */
+	public function retire( $args, $assoc ) {
+		$dir      = $this->content_dir( $assoc );
+		$dry_run  = ! empty( $assoc['dry-run'] );
+		$importer = new Afoideli_Importer( $dir, 'review', $dry_run );
+		$problem  = $importer->contract_problem();
+		if ( null !== $problem ) {
+			WP_CLI::error( $problem );
+		}
+		$orphans = $importer->orphans();
+		$total   = array_sum( array_map( 'count', $orphans ) );
+		if ( 0 === $total ) {
+			WP_CLI::success( 'Nothing to retire: every record WordPress holds has its file.' );
+			return;
+		}
+		$shown = 0;
+		foreach ( $orphans as $type => $uids ) {
+			foreach ( $uids as $uid ) {
+				if ( ++$shown <= 20 ) {
+					WP_CLI::log( "  {$type} {$uid}" );
+				}
+			}
+		}
+		if ( $total > 20 ) {
+			WP_CLI::log( '  … and ' . ( $total - 20 ) . ' more.' );
+		}
+		$max = (int) ( $assoc['max'] ?? 25 );
+		if ( $total > $max ) {
+			WP_CLI::error( "{$total} records would be retired, more than --max={$max}. Check that {$dir} is the right content folder, then pass --max={$total}." );
+		}
+		if ( $dry_run ) {
+			WP_CLI::success( "{$total} record(s) would be retired. Nothing was changed." );
+			return;
+		}
+		$done = 0;
+		foreach ( array( 'product', 'collection', 'showroom', 'brand' ) as $type ) {
+			foreach ( $orphans[ $type ] ?? array() as $uid ) {
+				if ( $importer->retire( $type, $uid ) ) {
+					++$done;
+				}
+			}
+		}
+		foreach ( $importer->failures as $line ) {
+			WP_CLI::warning( $line );
+		}
+		if ( $done < $total ) {
+			WP_CLI::error( "{$done} of {$total} record(s) retired." );
+		}
+		WP_CLI::success( "{$done} record(s) retired. Give each address a redirect in content/site/redirects.json, then run wp afd verify." );
+	}
+
+	/** The stage a command works at: the one asked for, else production on a production environment and review elsewhere. */
+	private function stage( array $assoc ): string {
+		$stage = $assoc['stage'] ?? ( 'production' === wp_get_environment_type() ? 'production' : 'review' );
+		if ( ! in_array( $stage, array( 'review', 'production' ), true ) ) {
+			WP_CLI::error( '--stage is review or production.' );
+		}
+		return (string) $stage;
 	}
 
 	/** The content folder a command reads. */
