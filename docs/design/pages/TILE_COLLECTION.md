@@ -259,7 +259,8 @@ another heading for those collections (listed in the pull request).
 
 ### 8. Showrooms
 
-The theme's shared block, beside the technical section on wide screens. Not this family's: no record field.
+The theme's shared block, under the technical section at every width, as the proposal's sheet and the theme's draw
+it. Not this family's: no record field.
 
 ### 9. The request band (`#enquiry`)
 
@@ -414,7 +415,7 @@ Amaranto. That is in the product record, not this page's; it is listed for the o
   fields, printed by Florim in different places. A texture groups colours; a surface groups the rows of `formats`.
 - **`facts` and `keyFacts`.** `keyFacts` are label and value rows; `facts` are lines without a label.
 - **`summary` and `intro`.** The opener shows `summary`. `intro` (two sentences) is not shown on this page: the
-  proposal drops it. It stays the record's, for other pages and the description.
+  proposal drops it. It stays the record's, for other pages.
 - **The colour's swatch and `material`.** `colours[].swatch` is the picture of the colour. `material[colour][surface]`
   is a close-up per colour and surface; the approved page does not use it.
 
@@ -540,7 +541,7 @@ says so; **pending** means it awaits him; the build does what is written meanwhi
 | Canonical | The page's own address in its language, without a query: `https://afoideli.gr/collections/<slug>/` and `…/en/collections/<slug>/` | Decided (`SEO_MEDIA.md`) |
 | Other language | `hreflang` `el`, `en` and `x-default` (Greek), each to the other's address | Decided (`SEO_MEDIA.md`) |
 | Selections | Query parameters on the same address, never in the sitemap, canonical to the address without a query | Decided (proposal, `SEO_MEDIA.md`) |
-| Indexing | `noindex` while the site's stage is not production or the record's `status` is not `published`; a record with `flags` is not published | Decided (theme `inc/head.php`, `docs/rules/content.md`) |
+| Indexing | `noindex` while the site's stage is not production or the record's `status` is not `published`; a record with `flags` is not published. The site's stage here is the theme's own (`afoideli_stage()`, `site.stage` of the theme's `data/manifest.json`, `review` on 13 December 2026), not the server's `WP_ENVIRONMENT_TYPE` | Decided (theme `inc/head.php`, `docs/rules/content.md`) |
 | Sitemap | Published collections, both languages, no query addresses | Decided; built with the site's sitemap, later |
 | Structured data | A `CollectionPage` for the page, with its name, `description` (the summary), `image` (the hero), `url` and `inLanguage`, and `about` naming the collection and its maker (a `Brand` with the maker's name); and a `BreadcrumbList` matching the trail. No `Product`, `ProductGroup`, `Offer`, price, availability, rating or GTIN. Article codes are not marked up | Pending: the type is the build's reading of `SEO_MEDIA.md` ("avoid treating an entire catalogue as one purchasable SKU"); the template's builder checks it in a validator |
 | Who prints the head tags | The theme, not SEOPress, for this family's title, description, canonical, `hreflang` and structured data: one owner for each (`SEO_MEDIA.md`) | Built; awaiting the owner (D-031) |
