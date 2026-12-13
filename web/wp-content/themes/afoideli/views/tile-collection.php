@@ -135,7 +135,7 @@ endforeach;
 ?>
 </ol></nav></div>
 <section class="tc-intro" aria-labelledby="collection-title">
-	<figure class="tc-room" aria-label="<?php echo esc_attr( $afoideli_tc_l['gallery'] ); ?>">
+	<figure class="tc-room" aria-label="<?php echo esc_attr( $afoideli_tc_l['gallery'] ); ?>" data-pending="<?php echo esc_attr( $afoideli_tc_l['pending'] ); ?>">
 		<div class="tc-track"<?php echo array() !== $afoideli_tc_gallery ? ' tabindex="0"' : ''; ?> role="group" aria-label="<?php echo esc_attr( $afoideli_tc_l['gallery'] ); ?>">
 <?php if ( array() === $afoideli_tc_gallery ) : ?>
 			<span class="tc-photo ad-media--empty"><span class="ad-media__msg"><?php echo esc_html( $afoideli_tc_l['pending'] ); ?></span></span>

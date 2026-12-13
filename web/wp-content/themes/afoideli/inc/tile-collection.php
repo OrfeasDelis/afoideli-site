@@ -1374,6 +1374,21 @@ function afoideli_tc_enqueue() {
 add_action( 'wp_enqueue_scripts', 'afoideli_tc_enqueue', 21 );
 
 /**
+ * The family's script, after the theme's own, on this family's pages only (inc/enqueue.php, afoideli_page_scripts).
+ *
+ * @param string[]   $files  Paths relative to the theme.
+ * @param array|null $record The page record.
+ * @return string[]
+ */
+function afoideli_tc_scripts( $files, $record ) {
+	if ( is_array( $record ) && AFOIDELI_TC_FAMILY === ( $record['family'] ?? null ) ) {
+		$files[] = 'assets/js/tile-collection.js';
+	}
+	return $files;
+}
+add_filter( 'afoideli_page_scripts', 'afoideli_tc_scripts', 10, 2 );
+
+/**
  * The language links of the footer keep the selection of the address: /en/collections/x/?col=…&sur=…&code=…#range.
  *
  * @param string     $url    The page's address in that language.
