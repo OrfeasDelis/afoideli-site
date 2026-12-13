@@ -173,7 +173,8 @@ your computer, in the `.media-upload` folder. Without the `.bat`: `npm run media
 
 ## Locking a page family
 
-**Run on fixtures only**, by the tests in `tests/scripts/locks/`. No family has been locked yet.
+**Run once on a real family**: the tile collection page, on 13 December 2026 (D-037). It printed
+`locks:pin: tile-collection is locked (version 1, D-037, 2026-12-13): 6 files pinned in docs/locks/tile-collection.json`.
 
 Straight after a family's pull request is merged (step 7 of `docs/page-workflow.md`):
 
