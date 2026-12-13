@@ -1,8 +1,9 @@
 # State
 
-Updated 2026-12-13, with pull request #6: the search rules are now part of the design method (D-025), and the
-owner's answers about the tile collection page are recorded (D-021 to D-024). Pull requests #5, #7 and #8 were
-merged before it. The next session starts here.
+Updated 2026-12-13, on the branch `tile-collection-build`: the tile collection's specification, its draft lock and
+schema version 2 (D-027, D-028), steps 2 to 4 of its build. Before it: pull request #6, the search rules in the design
+method (D-025) and the owner's answers (D-021 to D-024); #10, GPT's proposal for the page; #11, the picture upload
+(D-026). The next session starts here.
 
 ## Phase
 
@@ -28,16 +29,23 @@ Phase 2 were built ahead: verify, retire and the redirects.
   or an answer engine, and a proposal's notes have a part for it, "Search and answers". `docs/page-workflow.md`
   carries that part to the specification, the template and the lock. `CLAUDE.md` does not call a template done
   before its title, description and structured data are built and checked with it (D-024).
-- The tile collection page's field map in `docs/design/pages/TILE_COLLECTION.md`, which is step 3 of the workflow
-  done ahead, with the owner's decisions for the page at its top: a long gallery (D-023), product data edited only
-  in the repository (D-021), and a designer's proposal before the build (D-022).
+- The tile collection page's design: GPT's proposal, pull request #10, merged by the owner (D-027).
+- The tile collection's build, steps 2 to 4, on the branch `tile-collection-build` (no pull request yet: the template's
+  builder opens it). The specification `docs/design/pages/TILE_COLLECTION.md`, rewritten from the proposal: sections,
+  record paths, conditions, phone layout, the selection as rules with the acceptance case, query parameters, headings,
+  labels, alt texts, a survey of the 148 tile collections, the field map, "Search and publication", and the steps to
+  add SensiTerre's 49 photographs on the owner's computer. The draft lock `docs/locks/tile-collection.md` and `.json`,
+  with the fields and collect paths and no template files yet. Schema version 2 (D-028): `media.gallery`,
+  `colours[].base`, `colours[].texture`, in the record schema, the digest's sidecar schema, the digest, the content
+  check and their tests; the plugin 0.3.0 reads version 2. SensiTerre's record has its six base colours and four
+  textures; its gallery is still its two photographs.
 - A preview link on every pull request (`.github/workflows/preview.yml`, pull request #5).
 - The catalogue moved from `afoideli-web` without edits: 22 brands, 180 collections, 1,043 products, 2 showrooms.
 - The pipeline moved with its tests: digest, content check, picture list, picture download.
 - The picture upload came too (D-026): `npm run media:upload` and `upload-images.bat`, with their four test files,
   so that a collection with new pictures can send them to the Vercel store until the site has a server.
 - `schema/`: the JSON Schema of each record type, exported from the code, with a version the plugin checks.
-- The plugin `afoideli-core` 0.2.0, 8 files: post types and taxonomies, the records table, the Polylang glue, the
+- The plugin `afoideli-core` 0.3.0 (schema version 2), 8 files: post types and taxonomies, the records table, the Polylang glue, the
   importer, the redirects, the verifier, and the commands `wp afd setup`, `import`, `status`, `verify`, `retire`.
 - `.github/workflows/check.yml`, `.github/workflows/deploy.yml` and `.ddev/config.yaml`.
 - The rules of the earlier build, carried into `docs/rules/`.
@@ -64,6 +72,8 @@ Phase 2 were built ahead: verify, retire and the redirects.
 | The preview workflow on GitHub | Ran on pull requests #5, #6 and #8 and wrote each its comment with the link. Nobody has reported opening a link it made |
 | The browser preview of `main` | The owner opened it on 13 December 2026 and said: "Yes it opens nicely" |
 | `npm run media:pull -- --dry-run` | Reads the list: 4,945 pictures, 685.1 MB, none on this disk |
+| The tile collection's build, steps 2 to 4, on `tile-collection-build` rebased on `main` at `7ecd4d4` | `npm ci`; `npm run check`: 1,252 records, no problems; the draft lock, no problems; 94 test files and 1,432 tests pass. `node scripts/export-schemas.ts --check` passes. `php -l` on the 43 PHP files: no errors (PHP 8.3.6) |
+| The digest's mapping on SensiTerre, without the maker's pictures | Before the sidecar changed, the pure mapping of `scripts/lib/digest`, given today's `collected.json`, `site.json` and `brand.json` and each picture's pixel size from the picture list, gave the collection record and its 11 product records byte for byte as they were. After the sidecar gained `bases` and `textures`, it wrote the record; only the 16 colours changed. `tests/scripts/digest/digest-pilot.test.ts` now runs this comparison every time |
 | The picture upload (D-026), on its branch `media-upload` | `npm ci`, then `npm run check`: 1,252 records, no lock yet, 90 test files and 1,408 tests pass, the 4 new files among them. The tests talk to a fake store, and `blob-answers.test.ts` runs the real `@vercel/blob` against a mock with the network shut. `diff` shows the scripts, the tests, `upload.ts`, `token-file.ts` and `blob-fake.ts` the same as in `afoideli-web`. Run with no token, the command refuses and names the missing setting; given a token file inside the repository, or a file that does not exist, it refuses |
 
 The plugin ran on two scratch sites with WordPress 7.2 and the free Polylang 3.9.3: one on SQLite, one on
@@ -169,18 +179,18 @@ Say these plainly to the owner. None of them has run.
   owe; nothing has yet been held to them.
 - **The setting for Codex's cloud** in `docs/runbook.md` ("Additional allowed domains") was read in its
   documentation, not tried.
+- **The digest end to end on SensiTerre.** Its shell reads the maker's original pictures, which are on the owner's
+  computer only. Only its pure mapping ran here, with pixel sizes from the picture list. The 49 photographs of the long
+  gallery are not digested, described or uploaded.
+- **The plugin 0.3.0 in WordPress.** Only `php -l` ran. The import with schema version 2 was not run: the template's
+  builder runs it.
+- **The tile collection's template.** Not written. Nothing in the specification has been seen in a page.
 
 ## In progress
 
-Nothing is open once pull request #6 is merged.
-
-- **Pull request #6** (`tile-collection`) is no longer the build of the tile collection. It carries the search
-  rules (D-025), the owner's answers (D-021 to D-024) and the page's field map, so that a designer who starts from
-  `main` reads them. In this one thing it departs from "one page family per build pull request": the field map is
-  merged ahead of its template. The page's specification, its draft lock, the schema change and the template are
-  still one pull request, the next one.
-- **The tile collection's build** (steps 2 to 7) starts in that new pull request when a proposal for the page is
-  merged.
+- **The tile collection's build**, on the branch `tile-collection-build`. Steps 2 to 4 are done (above). Step 5, the
+  template, is next, by a builder who starts from the specification; that builder lists the template's files in the
+  draft lock and opens the pull request. One draft lock is allowed at a time, so no other family is merged first.
 
 ## The theme
 
@@ -191,19 +201,14 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
 
 ## Next three steps
 
-1. **The owner:** merge pull request #6, then have the tile collection page designed, which is step 1 of
-   `docs/page-workflow.md` (D-022). Open this repository in Codex (GPT) or in Antigravity (Gemini) and say "Design
-   the tile collection page", with what should change and what should stay. Ask both to compare them. The long
-   gallery is already in the page's specification, which a designer reads. Comment on the pull request that comes
-   back and merge the one he wants. Answer the questions still open at the end of the field map (question 11
-   below). Open the preview link in a pull request's comment once and say whether it shows the site. Say when the
+1. **The template (step 5)**, on `tile-collection-build`: from `docs/design/pages/TILE_COLLECTION.md` and the
+   proposal, with its title, description and structured data (D-024), checked on the pilot and on kronos-crush,
+   kronos-talco and kronos-giant; `wp afd import` and `verify` with the plugin 0.3.0; its files in the draft lock;
+   then the pull request, listing every difference from the proposal and every build decision for the owner. Its
+   preview must show imported records, which the browser preview does not do today.
+2. **The owner:** close pull request #9; answer the title patterns (question 8) and the first selection (question
+   11); on his computer, add SensiTerre's 49 photographs by the steps at the end of the specification. Say when the
    frame (home, menu, footer, contact) is final, so that it gets its lock.
-2. **The first page family:** the tile collection, on `florim-sensiterre`, by steps 2 to 7 of
-   `docs/page-workflow.md`, in a new pull request, from the merged proposal and the owner's comments on it: the
-   specification with its "Search and publication" section, the draft lock, the record's list of photographs
-   (D-023), and the template with its title, description and structured data (D-024). Its lock is pinned straight
-   after its merge. Its template reads records, so its preview must show imported records, which the browser
-   preview does not do today: it shows the theme's pack only.
 3. **Staging, when the owner has Polylang Pro and a host:** dry run, real run, `wp afd setup`, import, verify.
    That closes Phase 1. It no longer blocks the design work.
 
@@ -226,14 +231,15 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
    address; in both cases under an address he owns.
 7. **Training crawlers.** Allow or block AI training crawlers on pages with the makers' photographs.
 8. **Title patterns.** Approve or change the patterns in section 2 of the blueprint. The first family's template
-   now needs them, since its title and description are built with it (D-024). The build will show him the pilot's
-   title and description in its pull request.
+   now needs them, since its title and description are built with it (D-024). The specification writes out what they
+   give for SensiTerre ("Search and publication"); the description repeats the summary there.
 9. **Entries that await his word:** D-006 (layout of the repository), D-010 (the committer field of commits), D-017
    (the form of the lock and its check; the rule itself is his), the session's details in D-019 (the design as a
    pull request of its own, what a proposal holds, the names; the two roles and the two rules files are his),
    D-020 (the stand), D-024 (his "OK" was read as a yes to the question before it) and D-025 (the wording of the
-   search rules in `AGENTS.md` and in the workflow; the instruction is his, written in the other chat). D-016
-   point 3 is settled: he said that all work happens in this repository (D-018).
+   search rules in `AGENTS.md` and in the workflow; the instruction is his, written in the other chat), and D-028
+   (the shape of the gallery and of the colour grouping). D-016 point 3 is settled: he said that all work happens in
+   this repository (D-018).
 10. **Head tags and structured data: with each family, or all in Phase 4.** Settled as the session read his "OK
     lets go for #6": with each family's template (D-024). He can overturn it.
 11. **The questions of the tile collection's field map.** Two are answered: where records are edited (D-021) and
@@ -242,7 +248,11 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
     and today's rules hold until he says otherwise: sizes as printed or also in millimetres, where
     `docs/rules/content.md` and `docs/design/CATALOGUE_FIELDS.md` disagree; whether a colour or a size ever gets a
     page of its own; what an empty cell of the size matrix says. The schema is not touched for any of the four
-    before he answers.
+    before he answers. New with the build: **the first selection.** The approved page opens on the tile in the
+    opening photograph (781531, Sabbia); the record has no field that names it, so the page opens on the first code
+    (781530, Cotone) until he decides whether to add one (D-028). And the build decisions listed in the
+    specification: the order of the room gallery, which fact lines show, the order of the product cards, the label
+    for outdoor use.
 12. **Where the designers run.** A designer needs the internet for the photographs and a browser for its
     screenshots. Which of Codex and Antigravity he uses, where (his computer or the cloud), and whether both are
     there, is not known. Nor is whether his computer has a personal rules file for either tool, which they load
