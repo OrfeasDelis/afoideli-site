@@ -80,6 +80,21 @@ function afoideli_enquiry_resolve( $path ) {
 	$english = '/en' === $path || str_starts_with( $path, '/en/' );
 	$greek   = $english ? ( '/en' === $path ? '/' : substr( $path, 3 ) ) : $path;
 	$cut     = strpos( $greek, '?' );
+	// A tile collection's page is answered from its record (inc/tile-collection.php), not from the pack: the page, a
+	// chosen article, a question about a missing cell, a file. A query it does not hold whole names nothing.
+	if ( function_exists( 'afoideli_tc_enquiry_resolve' ) ) {
+		$found = afoideli_tc_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
+		if ( false === $found ) {
+			return null;
+		}
+		if ( is_array( $found ) ) {
+			return array(
+				'href'  => $english ? '/en' . $found['key'] : $found['key'],
+				'key'   => $found['key'],
+				'label' => $found['label'],
+			);
+		}
+	}
 	if ( false !== $cut ) {
 		// The site reads a query in any order, and names nothing when a key comes twice.
 		$pairs = array_map(
