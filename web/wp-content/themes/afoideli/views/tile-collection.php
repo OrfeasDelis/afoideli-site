@@ -84,7 +84,7 @@ $afoideli_tc_caption = static function ( $photo ) use ( $afoideli_tc_m, $afoidel
 					array(
 						'col'  => $at['colour'],
 						'sur'  => $at['surface'],
-						'code' => $code,
+						'cod'  => $code,
 					),
 					'sizes'
 				) . '">' . $html . '</a>';
@@ -295,7 +295,7 @@ if ( null !== $afoideli_tc_r ) :
 				</div>
 				<div class="tc-comparetools" hidden>
 					<label class="type-fact"><?php echo esc_html( $afoideli_tc_l['size'] ); ?>
-						<select><option value=""><?php echo esc_html( $afoideli_tc_l['all_sizes'] ); ?></option><?php foreach ( $afoideli_tc_r['sizes'] as $afoideli_tc_size ) : ?><option value="<?php echo esc_attr( $afoideli_tc_size ); ?>"><?php echo esc_html( afoideli_tc_nbsp( $afoideli_tc_size ) ); ?></option><?php endforeach; ?></select>
+						<select><option value=""><?php echo esc_html( $afoideli_tc_l['all_sizes'] ); ?></option><?php foreach ( $afoideli_tc_r['sizes'] as $afoideli_tc_siz => $afoideli_tc_size ) : ?><option value="<?php echo esc_attr( (string) $afoideli_tc_siz ); ?>"><?php echo esc_html( afoideli_tc_nbsp( $afoideli_tc_size ) ); ?></option><?php endforeach; ?></select>
 					</label>
 					<p class="type-body-sm"><?php echo esc_html( $afoideli_tc_l['choose'] ); ?></p>
 				</div>
@@ -326,7 +326,7 @@ if ( null !== $afoideli_tc_r ) :
 									<tr class="tc-finish"><th scope="rowgroup" colspan="<?php echo esc_attr( (string) $afoideli_tc_span ); ?>"><span><span class="ad-sr"><?php echo esc_html( $afoideli_tc_l['surface'] ); ?> </span><?php echo esc_html( $afoideli_tc_b['name'] ); ?></span></th></tr>
 				<?php endif; ?>
 				<?php foreach ( $afoideli_tc_b['rows'] as $afoideli_tc_row ) : ?>
-									<tr data-size="<?php echo esc_attr( $afoideli_tc_row['format'] ); ?>">
+									<tr data-size="<?php echo esc_attr( $afoideli_tc_row['format'] ); ?>" data-siz="<?php echo esc_attr( $afoideli_tc_row['siz'] ); ?>" data-thk="<?php echo esc_attr( $afoideli_tc_row['thk'] ); ?>">
 										<th scope="row"><?php echo esc_html( afoideli_tc_nbsp( $afoideli_tc_row['format'] ) ); ?><?php echo '' !== $afoideli_tc_row['label'] ? ' <span class="ad-badge">' . esc_html( $afoideli_tc_row['label'] ) . '</span>' : ''; ?><?php echo '' !== $afoideli_tc_row['note'] ? '<span class="ad-table__norm tc-rownote">' . esc_html( $afoideli_tc_row['note'] ) . '</span>' : ''; ?></th><td><?php echo esc_html( $afoideli_tc_row['thickness'] ); ?></td>
 					<?php
 					foreach ( $afoideli_tc_row['cells'] as $afoideli_tc_cid => $afoideli_tc_code ) :
@@ -345,10 +345,10 @@ if ( null !== $afoideli_tc_r ) :
 							<?php
 						else :
 							$afoideli_tc_question = array(
-								'col'       => (string) $afoideli_tc_cid,
-								'sur'       => (string) $afoideli_tc_b['id'],
-								'size'      => $afoideli_tc_row['format'],
-								'thickness' => str_replace( "\u{00A0}", ' ', $afoideli_tc_row['thickness'] ),
+								'col' => (string) $afoideli_tc_cid,
+								'sur' => (string) $afoideli_tc_b['id'],
+								'siz' => $afoideli_tc_row['siz'],
+								'thk' => $afoideli_tc_row['thk'],
 							);
 							?>
 										<td data-tone="<?php echo esc_attr( $afoideli_tc_c['tone'] ); ?>"><a class="tc-query" data-request="unknown" data-colour="<?php echo esc_attr( (string) $afoideli_tc_cid ); ?>" data-question="<?php echo esc_attr( $afoideli_tc_detail ); ?>" href="<?php echo $afoideli_tc_href( $afoideli_tc_m['path'], $afoideli_tc_question, 'enquiry' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the helper. ?>"><?php echo esc_html( $afoideli_tc_l['ask'] ); ?><span class="ad-sr"> · <?php echo esc_html( $afoideli_tc_detail ); ?></span></a></td>
@@ -489,14 +489,14 @@ if ( null !== $afoideli_tc_m['technical'] || array() !== $afoideli_tc_m['downloa
 			$afoideli_tc_label = afoideli_tc_text( $afoideli_tc_file['label'] ?? '', $afoideli_tc_lang );
 			$afoideli_tc_type  = is_string( $afoideli_tc_file['type'] ?? null ) ? $afoideli_tc_file['type'] : '';
 			$afoideli_tc_meta  = implode( ' · ', array_filter( array( $afoideli_tc_type, is_string( $afoideli_tc_file['source'] ?? null ) ? $afoideli_tc_file['source'] : '' ), 'strlen' ) );
-			$afoideli_tc_key   = sanitize_title( afoideli_tc_text( $afoideli_tc_file['label'] ?? '', 'en' ) );
+			$afoideli_tc_key   = afoideli_tc_file_key( $afoideli_tc_file );
 			$afoideli_tc_url   = is_string( $afoideli_tc_file['file'] ?? null ) && '' !== $afoideli_tc_file['file'] ? afoideli_tc_media( $afoideli_tc_file['file'] ) : '';
 			?>
 			<li class="ad-download"><span class="ad-download__type" aria-hidden="true"><?php echo esc_html( $afoideli_tc_type ); ?></span><div><p class="ad-download__name"><?php echo esc_html( $afoideli_tc_label ); ?></p><?php echo '' !== $afoideli_tc_meta ? '<p class="ad-download__meta">' . esc_html( $afoideli_tc_meta ) . '</p>' : ''; ?></div>
 			<?php if ( '' !== $afoideli_tc_url && 'request' !== ( $afoideli_tc_file['status'] ?? '' ) ) : ?>
 				<a class="ad-btn ad-btn--secondary ad-download__action" href="<?php echo esc_url( $afoideli_tc_url ); ?>"><?php echo esc_html( afoideli_word( $afoideli_tc_lang, 'ds.download', 'en' === $afoideli_tc_lang ? 'Download' : 'Λήψη' ) ); ?><span class="ad-sr">: <?php echo esc_html( $afoideli_tc_label ); ?></span></a>
 			<?php else : ?>
-				<a data-request="document" data-file="<?php echo esc_attr( $afoideli_tc_key ); ?>" class="ad-btn ad-btn--secondary ad-download__action" href="<?php echo $afoideli_tc_href( $afoideli_tc_m['path'], array( 'document' => $afoideli_tc_key ), 'enquiry' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the helper. ?>"><?php echo esc_html( $afoideli_tc_l['request_pdf'] ); ?><span class="ad-sr">: <?php echo esc_html( $afoideli_tc_label ); ?></span></a>
+				<a data-request="document" data-file="<?php echo esc_attr( $afoideli_tc_key ); ?>" class="ad-btn ad-btn--secondary ad-download__action" href="<?php echo $afoideli_tc_href( $afoideli_tc_m['path'], array( 'doc' => $afoideli_tc_key ), 'enquiry' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the helper. ?>"><?php echo esc_html( $afoideli_tc_l['request_pdf'] ); ?><span class="ad-sr">: <?php echo esc_html( $afoideli_tc_label ); ?></span></a>
 			<?php endif; ?>
 			</li>
 		<?php endforeach; ?>

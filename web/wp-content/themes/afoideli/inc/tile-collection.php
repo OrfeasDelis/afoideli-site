@@ -274,6 +274,33 @@ function afoideli_tc_is_count_or_measure( $line ) {
 	return (bool) preg_match( '#^(?:[\d\s.,x×/]|mm|cm|m|και|and)+$#u', $line );
 }
 
+/**
+ * A file's key in `?doc=`: the slug of its English label («sensiterre-catalogue»), cut to the 60 characters an address's
+ * value may hold.
+ *
+ * @param array $file A file of the record's `downloads`.
+ * @return string
+ */
+function afoideli_tc_file_key( $file ) {
+	return substr( afoideli_tc_key( afoideli_tc_text( $file['label'] ?? '', 'en' ) ), 0, 60 );
+}
+
+/**
+ * The key of a printed size or thickness in a selection's address (`siz`, `thk`): lower case, every run of characters
+ * other than a-z, 0-9 and "." made one "-", none at either end. «60x120 cm» gives 60x120-cm, «20 mm» 20-mm. The site's
+ * addresses allow a query only keys of one to three letters and values of A-Z, a-z, 0-9, ".", "_" and "-"
+ * (inc/enquiry/rules.php), so a printed value with a space, a comma or an inch mark cannot travel as it is printed.
+ * The server derives the key and prints it into the page; the script never derives one. A thickness's key is made from
+ * its English text («8.5 mm»), so that it is the same in both languages. On 13 December 2026 no surface of the 148 tile
+ * records had two rows with the same two keys, and no key was longer than 60 characters.
+ *
+ * @param string $text A printed value.
+ * @return string
+ */
+function afoideli_tc_key( $text ) {
+	return trim( (string) preg_replace( '/[^a-z0-9.]+/', '-', strtolower( (string) $text ) ), '-' );
+}
+
 // ------------------------------------------------------------------------------------------------- the route
 
 /**
@@ -465,7 +492,7 @@ function afoideli_tc_page( $hit, $request ) {
  */
 function afoideli_tc_query() {
 	$query = array();
-	foreach ( array( 'col', 'sur', 'code' ) as $name ) {
+	foreach ( array( 'col', 'sur', 'cod' ) as $name ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- compared with the record's values only, never printed.
 		$query[ $name ] = isset( $_GET[ $name ] ) && is_string( $_GET[ $name ] ) ? sanitize_text_field( wp_unslash( $_GET[ $name ] ) ) : '';
 	}
@@ -876,12 +903,15 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 					'format'    => $format,
 					'thickness' => afoideli_tc_mm( $row['thickness'] ?? null, $lang ),
 					'raw'       => $row['thickness'] ?? null,
+					'siz'       => afoideli_tc_key( $format ),
+					'thk'       => afoideli_tc_key( str_replace( "\u{00A0}", ' ', afoideli_tc_mm( $row['thickness'] ?? null, 'en' ) ) ),
 					'label'     => is_string( $row['label'] ?? null ) ? $row['label'] : '',
 					'note'      => afoideli_tc_text( $row['note'] ?? '', $lang ),
 					'cells'     => $cells,
 				);
-				if ( '' !== $format && ! in_array( $format, $sizes, true ) ) {
-					$sizes[] = $format;
+				// The comparison's filter: each printed size once, by its key.
+				if ( '' !== $format && ! isset( $sizes[ afoideli_tc_key( $format ) ] ) ) {
+					$sizes[ afoideli_tc_key( $format ) ] = $format;
 				}
 			}
 			if ( array() !== $rows ) {
@@ -1010,8 +1040,8 @@ function afoideli_tc_selection( $tables, $colours, $gallery, $query, $lang ) {
 
 	// The address's choice, checked whole against the record. A wrong or half-right address never guesses.
 	$asked = null;
-	if ( '' !== $query['col'] && '' !== $query['sur'] && '' !== $query['code'] && isset( $colours[ $query['col'] ] ) ) {
-		$asked = afoideli_tc_locate( $tables, $query['code'], $query['col'], $query['sur'] );
+	if ( '' !== $query['col'] && '' !== $query['sur'] && '' !== $query['cod'] && isset( $colours[ $query['col'] ] ) ) {
+		$asked = afoideli_tc_locate( $tables, $query['cod'], $query['col'], $query['sur'] );
 	}
 	$pick = null !== $asked ? $asked : $first;
 	$code = (string) $pick['row']['cells'][ $pick['colour'] ];
@@ -1040,7 +1070,7 @@ function afoideli_tc_selection_query( $colour, $surface, $code ) {
 		array(
 			'col'  => $colour,
 			'sur'  => $surface,
-			'code' => $code,
+			'cod'  => $code,
 		),
 		'',
 		'&',
@@ -1353,8 +1383,8 @@ function afoideli_tc_structured_data( $model, $description, $canonical, $picture
 
 /**
  * What a request names on a tile collection's page, from its record (inc/enquiry/site.php asks this before the pack):
- * the page itself, a chosen article (?col&sur&code, checked together as the page checks them), a question about a cell
- * with no code (?col&sur&size&thickness) or a file (?document=<key>). Its words are the email's, in Greek, as the
+ * the page itself, a chosen article (?col&sur&cod, checked together as the page checks them), a question about a cell
+ * with no code (?col&sur&siz&thk, the keys of afoideli_tc_key()) or a file (?doc=<key>). Its words are the email's, in Greek, as the
  * pack's answers are: «Florim SensiTerre», «Florim SensiTerre · Sabbia · Grana · Smart In&Out - R11 + PTV · 60x120 cm ·
  * 20 mm · 781549». A query of any other shape, or one the record does not hold whole, names nothing: nothing is
  * repaired.
@@ -1422,8 +1452,8 @@ function afoideli_tc_enquiry_resolve( $greek, $query, $english ) {
 	};
 
 	// A chosen article: the colour, the surface and the code name one cell of the size tables.
-	if ( array( 'code', 'col', 'sur' ) === $keys && null !== $range && isset( $range['colours'][ $asked['col'] ] ) ) {
-		$at = afoideli_tc_locate( $range['tables'], $asked['code'], $asked['col'], $asked['sur'] );
+	if ( array( 'cod', 'col', 'sur' ) === $keys && null !== $range && isset( $range['colours'][ $asked['col'] ] ) ) {
+		$at = afoideli_tc_locate( $range['tables'], $asked['cod'], $asked['col'], $asked['sur'] );
 		if ( null === $at ) {
 			return false;
 		}
@@ -1433,61 +1463,63 @@ function afoideli_tc_enquiry_resolve( $greek, $query, $english ) {
 				'colour'  => $at['colour'],
 				'surface' => $at['surface'],
 				'row'     => $at['row'],
-				'code'    => $asked['code'],
+				'code'    => $asked['cod'],
 			)
 		);
 		return array(
 			'key'   => $canon(
 				array(
-					'col'  => $at['colour'],
-					'sur'  => $at['surface'],
-					'code' => $asked['code'],
+					'col' => $at['colour'],
+					'sur' => $at['surface'],
+					'cod' => $asked['cod'],
 				)
 			),
 			'label' => $name( array( $title, $line ) ),
 		);
 	}
 
-	// A question: a row the tables show, in that surface, where that colour has no code.
-	if ( array( 'col', 'size', 'sur', 'thickness' ) === $keys && null !== $range && isset( $range['colours'][ $asked['col'] ] ) ) {
+	// A question: exactly one row the tables show, in that surface, with that size and thickness key, where that colour
+	// has no code.
+	if ( array( 'col', 'siz', 'sur', 'thk' ) === $keys && null !== $range && isset( $range['colours'][ $asked['col'] ] ) ) {
+		$found = array();
 		foreach ( $range['tables'] as $table ) {
 			foreach ( $table['bodies'] as $body ) {
 				if ( (string) $body['id'] !== $asked['sur'] ) {
 					continue;
 				}
 				foreach ( $body['rows'] as $row ) {
-					if ( $plain( $row['format'] ) !== $plain( $asked['size'] ) || $plain( $row['thickness'] ) !== $plain( $asked['thickness'] ) ) {
-						continue;
+					if ( $row['siz'] === $asked['siz'] && $row['thk'] === $asked['thk'] && array_key_exists( $asked['col'], $row['cells'] ) ) {
+						$found[] = array( $body, $row );
 					}
-					if ( ! array_key_exists( $asked['col'], $row['cells'] ) || null !== $row['cells'][ $asked['col'] ] ) {
-						continue;
-					}
-					return array(
-						'key'   => $canon(
-							array(
-								'col'       => $asked['col'],
-								'sur'       => (string) $body['id'],
-								'size'      => $plain( $row['format'] ),
-								'thickness' => $plain( $row['thickness'] ),
-							)
-						),
-						'label' => $name( array( $title, $range['colours'][ $asked['col'] ]['full'], $range['surfaces'][ $body['id'] ] ?? '', $row['format'], $row['thickness'], $labels['ask'] ) ),
-					);
 				}
 			}
 		}
-		return false;
+		if ( 1 !== count( $found ) || null !== $found[0][1]['cells'][ $asked['col'] ] ) {
+			return false;
+		}
+		list( $body, $row ) = $found[0];
+		return array(
+			'key'   => $canon(
+				array(
+					'col' => $asked['col'],
+					'sur' => (string) $body['id'],
+					'siz' => $row['siz'],
+					'thk' => $row['thk'],
+				)
+			),
+			'label' => $name( array( $title, $range['colours'][ $asked['col'] ]['full'], $range['surfaces'][ $body['id'] ] ?? '', $row['format'], $row['thickness'], $labels['ask'] ) ),
+		);
 	}
 
 	// A file the page offers on request, by its key (the slug of its English label).
-	if ( array( 'document' ) === $keys ) {
+	if ( array( 'doc' ) === $keys ) {
 		foreach ( (array) ( $record['downloads'] ?? array() ) as $file ) {
-			if ( ! is_array( $file ) || sanitize_title( afoideli_tc_text( $file['label'] ?? '', 'en' ) ) !== $asked['document'] || '' === $asked['document'] ) {
+			if ( ! is_array( $file ) || '' === $asked['doc'] || afoideli_tc_file_key( $file ) !== $asked['doc'] ) {
 				continue;
 			}
 			$type = is_string( $file['type'] ?? null ) && '' !== $file['type'] ? ' (' . $file['type'] . ')' : '';
 			return array(
-				'key'   => $canon( array( 'document' => $asked['document'] ) ),
+				'key'   => $canon( array( 'doc' => $asked['doc'] ) ),
 				'label' => $name( array( $title, afoideli_tc_text( $file['label'] ?? '', 'el' ) . $type ) ),
 			);
 		}

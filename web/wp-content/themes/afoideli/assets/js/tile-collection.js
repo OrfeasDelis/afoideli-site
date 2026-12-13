@@ -8,7 +8,8 @@
  *   - the choice of base colour and texture, or of colour where a record has no textures;
  *   - the size tables in the one-colour view, the comparison of every colour with its size filter;
  *   - the selection line, the notice when a change of colour moves the size or thickness, Reset;
- *   - the selection in the page's address and in the language links;
+ *   - the selection in the page's address and in the language links, with the site's short keys: col, sur, cod for an
+ *     article, siz and thk for a size and a thickness (keys the server prints into the page), doc for a file;
  *   - handing a chosen article, a question for a missing cell or a request for a file to the theme's request band
  *     (AFD.enquiry.prefill) and the article to the saved list (AFD.saved.toggle).
  * It reads only what the server sent; it names no record and no word of its own: every word it writes is read from the
@@ -233,7 +234,8 @@
     /** The selection as one line: «Sabbia · Naturale · Matte - R10 + PTV · 120x120 cm · 9 mm · 781531». */
     const lineOf = (code) =>
       [colourWords(code.dataset.colour), surfaceName(code), printedSize(code), thicknessOf(code), code.value].filter(Boolean).join(" · ");
-    const queryOf = (code) => new URLSearchParams({ col: code.dataset.colour, sur: surfaceOf(code), code: code.value }).toString();
+    // The site's short keys (inc/enquiry/rules.php allows keys of one to three letters): col, sur, cod.
+    const queryOf = (code) => new URLSearchParams({ col: code.dataset.colour, sur: surfaceOf(code), cod: code.value }).toString();
 
     let colour = "";
     let selected = null;
@@ -302,7 +304,7 @@
         for (const body of all("tbody", block)) {
           for (const row of all("tr[data-size]", body)) {
             row.hidden = comparing
-              ? size !== "" && row.dataset.size !== size
+              ? size !== "" && row.dataset.siz !== size
               : one(coded ? "td:not([hidden]) input" : "td:not([hidden]) .tc-query", row) === null;
           }
           const heading = one("th[scope=rowgroup]", body);
@@ -340,7 +342,7 @@
           brand,
           name: name + " " + selected.value,
           sel: line,
-          href: itemHref(query) + "#sizes",
+          href: itemHref(query),
           query,
         };
         if (image !== "") item.image = image;
@@ -406,7 +408,7 @@
     function restore() {
       const query = new URLSearchParams(w.location.search);
       const found =
-        codes.find((code) => code.value === query.get("code") && code.dataset.colour === query.get("col") && surfaceOf(code) === query.get("sur")) ||
+        codes.find((code) => code.value === query.get("cod") && code.dataset.colour === query.get("col") && surfaceOf(code) === query.get("sur")) ||
         null;
       comparing = false;
       if (found !== null || initial !== null) choose(found || initial, false);
@@ -416,10 +418,9 @@
         tables();
         settle(false);
       }
-      // A record may print its sizes with a non-breaking space; an address carries an ordinary one.
-      const spaced = (text) => String(text).replace(/\s+/gu, " ").trim();
-      const size = query.get("size");
-      const option = size === null || sizeFilter === null ? undefined : Array.from(sizeFilter.options).find((entry) => entry.value !== "" && spaced(entry.value) === spaced(size));
+      // The size's key, as the server printed it into the filter's options.
+      const size = query.get("siz");
+      const option = size === null || sizeFilter === null ? undefined : Array.from(sizeFilter.options).find((entry) => entry.value !== "" && entry.value === size);
       if (found === null && option !== undefined) {
         sizeFilter.value = option.value;
         comparing = true;
@@ -518,7 +519,7 @@
       link.addEventListener("click", (event) => {
         if (modified(event)) return;
         const query = new URL(link.href, w.location.href).searchParams;
-        const found = codes.find((code) => code.value === query.get("code") && code.dataset.colour === query.get("col") && surfaceOf(code) === query.get("sur"));
+        const found = codes.find((code) => code.value === query.get("cod") && code.dataset.colour === query.get("col") && surfaceOf(code) === query.get("sur"));
         if (found === undefined) return;
         event.preventDefault();
         comparing = false;
@@ -557,7 +558,7 @@
         toBand(event);
         const label = plain(one(".ad-download__name", link.closest("li")));
         const key = link.dataset.file || "";
-        const query = new URLSearchParams({ document: key }).toString();
+        const query = new URLSearchParams({ doc: key }).toString();
         context.push({ id: "choice:" + (range ? range.dataset.collection : path) + "-" + query, label: [name, label].filter(Boolean).join(" · "), href: itemHref(query) });
       }
       if (kind === "unknown") {
@@ -566,8 +567,8 @@
         const query = new URLSearchParams({
           col: link.dataset.colour || "",
           sur: link.closest("tbody").dataset.surface || "",
-          size: row.dataset.size || "",
-          thickness: plain(row.cells[1]),
+          siz: row.dataset.siz || "",
+          thk: row.dataset.thk || "",
         }).toString();
         context.push({ id: "choice:" + (range ? range.dataset.collection : path) + "-" + query, label: name + " · " + (link.dataset.question || "") + "?", href: itemHref(query) });
       }
