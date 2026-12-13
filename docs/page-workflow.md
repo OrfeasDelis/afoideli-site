@@ -76,7 +76,7 @@ the lock straight after the build's merge.
 | --- | --- |
 | The site as it stands, and every proposal | On a computer: `npm run preview`, then `http://localhost:3205/` and `http://localhost:3205/proposals/` |
 | A proposal, on a phone | The screenshots at the top of its `NOTES.md`, in the design pull request |
-| The theme of a pull request | The preview link in the pull request's comment (`docs/runbook.md`, "Preview in the browser"). It shows the theme with its pack, so neither a proposal nor a page printed from imported records is there yet |
+| A build pull request | The preview link in the pull request's comment (`docs/runbook.md`, "Preview in the browser"). It imports the pilot, the test collections and the collections the pull request changes, and opens on the pilot. A proposal is not there |
 
 ## Rules that keep it one workflow
 

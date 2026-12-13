@@ -54,7 +54,11 @@ export function unmappedFields(ctx: Context): readonly string[] {
   // The colour charts, when the sidecar maps them (charts.ts), and the options' printed headings, which their English
   // captions transcribe.
   const charts = ctx.site.charts.length > 0;
+  const { card, hero, portraits, wide, gallery } = ctx.site.media;
+  const pictured = [card, hero, ...(portraits ?? []), wide, ...(gallery ?? [])].some((choice) => choice?.pictured !== undefined);
   const option = ["name", "codes", "swatch", "sourceUrl", ...(ctx.site.coloursBySurface ? [] : ["code"]), ...(charts ? ["group"] : [])];
+  // The heading a colour is printed under is shown as its base colour when the sidecar asks (range.ts, colourGroups).
+  const colour = ctx.site.bases === undefined || option.includes("group") ? option : [...option, "group"];
   const decor = [...DECOR, ...(ctx.site.decorProducts === undefined ? [] : [ctx.site.decorProducts.by])];
   const products = Array.isArray(raw.products) ? raw.products : [];
   // A product's own technical table and its printed features, shown where the sidecar says so (product-extras.ts).
@@ -77,14 +81,15 @@ export function unmappedFields(ctx: Context): readonly string[] {
     ),
     ...extraIn(collection.intro, TEXT, "collection.intro"),
     ...extraIn(collection.features, TEXT, "collection.features"),
-    ...extraIn(collection.colours, option, "collection.colours"),
+    ...extraIn(collection.colours, colour, "collection.colours"),
     ...extraIn(collection.finishes, option, "collection.finishes"),
     ...extraIn(collection.surfaces, SURFACE, "collection.surfaces"),
     ...extraIn(collection.sizes, SIZE, "collection.sizes"),
     ...extraIn(collection.decors, decor, "collection.decors"),
     ...extraIn(collection.technical, ["label", "norm", "sourceUrl", ...technicalKeys(ctx.site.technical)], "collection.technical"),
     ...extraIn(collection.applications, APPLICATION, "collection.applications"),
-    ...extraIn(collection.images, IMAGE, "collection.images"),
+    // The maker's list of what a picture shows, when the sidecar carries it for a picture (media.ts, pictured).
+    ...extraIn(collection.images, pictured ? [...IMAGE, "shown"] : IMAGE, "collection.images"),
     ...extraIn(collection.documents, DOCUMENT, "collection.documents"),
     ...extraIn(products, productKeys, "products"),
     ...products.flatMap((product) =>

@@ -60,19 +60,27 @@ It shows the pack, not the imported records: a page family that has been built i
 
 ## Preview in the browser
 
-**Run once.** The owner opened the preview of `main` on 13 December 2026 and said "Yes it opens nicely".
-
 Open `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/OrfeasDelis/afoideli-site/main/blueprint.json`
-on a phone or a computer. Playground starts a WordPress inside the browser, takes the theme from `main` and opens
-the home page. Nothing is installed and nothing is saved: closing the tab ends it. It shows the theme with its pack
-of pilot pages, not the imported records. The pictures come from the picture store, so it needs the internet. It
-works only while this repository is public.
+on a phone or a computer. Playground starts a WordPress inside the browser and builds a small site from `main`: the
+records (`content/` and `schema/`), Polylang from wordpress.org, the plugin, `wp afd setup`, five collections imported,
+then the theme. It opens on the pilot, `/collections/florim-sensiterre/`, in about a minute. The five collections are
+the pilot, `kronos-crush`, `kronos-talco`, `kronos-giant` and `florim-i-filati` (D-034). Any of them opens by typing
+its address in the bar at the bottom of the preview; add `/en` in front for English. Pages of collections that were
+not imported fall back to the theme's pack or to "Not found". Nothing is saved: closing the tab ends it. The pictures
+come from the picture store, so it needs the internet. It works only while this repository is public.
 
 Every pull request gets one comment with its own preview link, made by `.github/workflows/preview.yml`. The link holds
-a copy of `blueprint.json` with the branch name put in, so it needs no hosted file, and after a push the same link
-shows the newest version of the branch. **Run, and not looked at.** The workflow ran on pull requests #5, #6 and #8
-and wrote each its comment with the link. Nobody has reported opening a link it made. Pull requests from forks get
-no comment.
+a copy of `blueprint.json` in which every reference to this repository names the pull request's branch, so it needs no
+hosted file, and after a push the same link shows the newest version of the branch. The workflow also imports the
+collections the pull request adds or changes, at most five; the comment names them, and says how many more were left
+out. Pull requests from forks get no comment.
+
+**Run.** On 13 December 2026 the blueprint of the branch `tile-collection-build` was opened in Chrome without a window:
+the Greek and the English pilot came up from the template in 64 to 67 seconds; with five more collections added as
+the workflow adds them, in 112 seconds. Chrome logs "Blocked autofocusing on a <button> element in a cross-origin
+subframe" twice inside Playground: the page's two viewers carry `autofocus`, which a browser ignores inside another
+site's frame. On pull request #12 the workflow posted its link with this blueprint; opened as posted, it showed the
+Greek pilot in 64 seconds and the English one, typed in the preview's bar, in 70.
 
 In Local, as before: zip the folder `web/wp-content/themes/afoideli` and upload it under Appearance, Themes.
 
@@ -116,7 +124,10 @@ Then:
 1. GitHub, Actions, **deploy**, Run workflow, target `staging`, **Dry run ticked**. Read the list of files it would
    copy. It should name only `afoideli-core`, `content` and `schema`.
 2. Run it again with Dry run unticked. It copies the files and warns that the plugin is not active.
-3. On the server: `wp plugin activate afoideli-core`, then `wp afd setup`.
+3. On the server: `wp plugin activate afoideli-core`, then `wp afd setup`. If Polylang was activated in the same
+   minute, wait half a minute before any `wp theme …` command: on the test machine, for about 30 seconds after
+   Polylang is activated, WP-CLI's theme commands ended silently and did nothing (no error, no change). Check with
+   `wp theme list` that the theme is active before going on.
 4. Run the job a third time. It imports, prints the status table and runs `wp afd verify`.
 5. Open one Greek and one English address on the staging site. Both must show a page.
 

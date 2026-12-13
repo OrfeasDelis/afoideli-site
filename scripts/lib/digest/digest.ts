@@ -339,6 +339,34 @@ function sidecarKeyFact(ctx: Context, fact: SidecarKeyFact, at: number): { reado
   return { value: { label: fact.label, value: typeof fact.value === "string" ? typeset({ el: fact.value, en: fact.value }).el : typeset(fact.value) }, words: [] };
 }
 
+/**
+ * Each picture row's article, tied to whose it is (D-029): a code of the collection's own size rows stays as it is; a
+ * code of one of its products' rows gains that product as `ref`; any other (a withheld code, a decor left out) stops
+ * the digest, naming the row.
+ */
+function tieShownCodes(ctx: Context, media: SiteCollection["media"], own: Readonly<Record<string, readonly SiteCollection["formats"][string][number][]>>, products: readonly SiteProduct[]): SiteCollection["media"] {
+  const ownCodes = new Set(Object.values(own).flatMap((rows) => rows.flatMap((row) => Object.values(row.codes))));
+  const tie = (image: SiteCollection["media"]["card"], field: string): SiteCollection["media"]["card"] => {
+    if (image.shown === undefined || !image.shown.some((row) => row.code !== undefined)) return image;
+    return {
+      ...image,
+      shown: image.shown.map((row, index) => {
+        if (row.code === undefined || ownCodes.has(row.code)) return row;
+        const owners = products.filter((product) => product.formats.some((formatRow) => Object.values(formatRow.codes).includes(row.code ?? null)));
+        if (owners.length !== 1 || owners[0] === undefined) refuse(ctx.files.site, `${field}.pictured.rows[${index}].code`, `${row.code} is ${owners.length === 0 ? "not one of this collection's codes, nor of its products'" : "a code of several products"}`);
+        return { ...row, ref: { type: "product" as const, id: owners[0].id } };
+      }),
+    };
+  };
+  return {
+    card: tie(media.card, "media.card"),
+    ...(media.hero === undefined ? {} : { hero: tie(media.hero, "media.hero") }),
+    ...(media.portraits === undefined ? {} : { portraits: [tie(media.portraits[0], "media.portraits[0]"), tie(media.portraits[1], "media.portraits[1]")] as [typeof media.card, typeof media.card] }),
+    ...(media.wide === undefined ? {} : { wide: tie(media.wide, "media.wide") }),
+    ...(media.gallery === undefined ? {} : { gallery: media.gallery.map((image, index) => tie(image, `media.gallery[${index}]`)) }),
+  };
+}
+
 export function digestCollection(input: DigestInput): Digest {
   const chosen = selected(input, relativePaths(input.collected, input.folder, `${input.folder}/data/collected.json`));
   // The products the sidecar leaves out are dropped whole before the record is made (left-out-products.ts).
@@ -413,7 +441,7 @@ export function digestCollection(input: DigestInput): Digest {
     applications,
     thickness: [...range.thickness],
     formatGroups: [...site.formatGroups],
-    media: media.media,
+    media: tieShownCodes(ctx, media.media, range.formats, allProducts),
     ...(technical === undefined ? {} : { technical: technical.table }),
     ...(configurations === undefined ? {} : { configurations: configurations.table }),
     ...(codes === undefined ? {} : { codes }),

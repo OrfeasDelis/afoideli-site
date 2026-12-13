@@ -291,6 +291,53 @@ export function provedImage(ctx: Context, name: string): string | null {
   return ctx.site.optionImages.find((entry) => entry.option === name)?.image ?? null;
 }
 
+/** Whether collected.json prints a name as whole words: no letter or digit right before or after it. */
+function printsName(ctx: Context, name: string): boolean {
+  const text = JSON.stringify(ctx.collected);
+  return new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(JSON.stringify(name).slice(1, -1))}(?![\\p{L}\\p{N}])`, "u").test(text);
+}
+
+/**
+ * Each colour's base colour and texture, by its printed name, as the sidecar states them (D-028): the base is the heading
+ * collected.json prints the colour under (its `group`), the texture the sidecar's texture that lists it. Every colour
+ * gets one of each, or none; a texture is a name collected.json prints; nothing is read out of a colour's own name.
+ */
+export function colourGroups(ctx: Context, mode: OptionsMode, names: readonly string[]): ReadonlyMap<string, { readonly base?: string; readonly texture?: string }> {
+  const { bases, textures } = ctx.site;
+  if (bases === undefined && textures === undefined) return new Map();
+  if (mode !== "colours" || ctx.site.coloursBySurface) refuse(ctx.files.site, bases === undefined ? "textures" : "bases", "base colours and textures group the collected colours: only with the options colours, each colour printed once");
+  const baseOf = new Map<string, string>();
+  if (bases !== undefined) {
+    ctx.collected.collection.colours.forEach((colour, index) => {
+      if (typeof colour.group !== "string" || colour.group.trim() === "") refuse(ctx.files.collected, `collection.colours[${index}].group`, `"${colour.name}" is printed under no heading, so it has no base colour; leave bases out`);
+      baseOf.set(colour.name, colour.group);
+    });
+  }
+  const textureOf = new Map<string, string>();
+  (textures ?? []).forEach((texture, index) => {
+    const field = `textures[${index}]`;
+    if (!printsName(ctx, texture.name)) refuse(ctx.files.site, `${field}.name`, `"${texture.name}" is not printed in collected.json`);
+    if ((textures ?? []).findIndex((other) => other.name === texture.name) < index) refuse(ctx.files.site, `${field}.name`, `"${texture.name}" is named twice`);
+    texture.colours.forEach((colour, at) => {
+      if (!names.includes(colour)) refuse(ctx.files.site, `${field}.colours[${at}]`, `"${colour}" is not a colour of the record (${listed(names)})`);
+      const known = textureOf.get(colour);
+      if (known !== undefined) refuse(ctx.files.site, `${field}.colours[${at}]`, `"${colour}" is already in the texture "${known}"`);
+      textureOf.set(colour, texture.name);
+    });
+  });
+  if (textures !== undefined) {
+    const missing = names.find((name) => !textureOf.has(name));
+    if (missing !== undefined) refuse(ctx.files.site, "textures", `"${missing}" is in no texture: every colour is in one`);
+  }
+  return new Map(
+    names.map((name) => {
+      const base = baseOf.get(name);
+      const texture = textureOf.get(name);
+      return [name, { ...(base === undefined ? {} : { base }), ...(texture === undefined ? {} : { texture }) }] as const;
+    }),
+  );
+}
+
 export function mapRange(ctx: Context): RangeParts {
   const mode = optionsMode(ctx);
   const printed = printedOptions(ctx, mode);
@@ -298,6 +345,7 @@ export function mapRange(ctx: Context): RangeParts {
   const names = [...unique(printed.map((option) => option.name))];
   checkOptionImages(ctx, names, surfaces.map((surface) => surface.name));
   checkTies(ctx, printed);
+  const groups = colourGroups(ctx, mode, names);
   const optionIds = new Map(names.map((name) => [name, slugify(name)]));
   const rc: RowContext = { ctx, mode, optionIds, surfaces };
   const rows = ctx.collected.collection.sizes.flatMap((row, index) => rowsOf(rc, row, index));
@@ -330,6 +378,7 @@ export function mapRange(ctx: Context): RangeParts {
         // A code printed as the option's name (a palette of codes only) is not repeated beside it.
         ...(code === null || code === name ? {} : { note: { el: code, en: code } }),
         ...(ctx.site.optionsGroup === undefined ? {} : { group: ctx.site.optionsGroup }),
+        ...groups.get(name),
       };
     }),
     // A surface printed only on rows whose every code is withheld (SensiTerre's brick, Matte Silk) has no row to show.

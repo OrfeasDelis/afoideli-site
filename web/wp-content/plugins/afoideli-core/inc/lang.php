@@ -57,7 +57,7 @@ function afoideli_current_language(): string {
  * from its settings list and always on.
  */
 function afoideli_pll_post_types( $types, $is_settings ) {
-	foreach ( array_keys( afoideli_post_types() ) as $type ) {
+	foreach ( afoideli_post_type_names() as $type ) {
 		if ( $is_settings ) {
 			unset( $types[ $type ] );
 		} else {

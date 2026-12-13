@@ -9,6 +9,306 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-036 · 2026-12-13 · A selection's address uses the site's short keys
+
+**Decided.** The tile collection's addresses follow the site's rule for a selection's address: keys of one to three
+letters, values of letters, digits, `.`, `_` and `-` (`inc/enquiry/rules.php`). The same address is used on the page,
+in the language links, in the saved list and in a request:
+
+- an article: `col`, `sur`, `cod`;
+- a question about a cell with no code: `col`, `sur`, `siz`, `thk`;
+- the comparison's filter alone: `siz`;
+- a file: `doc`.
+
+`siz` and `thk` carry a key the server makes from the printed size and the English printed thickness (lower case,
+every run of other characters than `a`–`z`, `0`–`9` and `.` made one `-`) and prints into the page; the script never
+makes one. The server turns a key back into exactly one row of that surface, or refuses. A file's key is the key of
+its English label. This replaces, in D-032 and D-033, the names `code`, `size`, `thickness` and `document` and the
+"Blocked" part of D-033: requests for an article, a question and a file now send.
+
+**Why.** The rules are a line-for-line port of the earlier site's, and their twin in the form's script is generated
+and cannot be rebuilt here, so they stay as they are. The pack's selections and the configurators already use short
+keys (`col`, `sur`, `t`, `c`, `cc`, `cf`, `a`). The long names came from the proposal's notes, which did not know the
+rule.
+
+**Checked.** Over the 1,126 rows of the 148 tile records: no surface has two rows with the same two keys, no key is
+empty or longer than 60 characters, and every colour id, surface id, article code and file key fits the rule. On the
+test site, a chosen article, a question and a file were sent from the Greek and the English page and reached the mail;
+a code of another colour, a selection without a code, a question on a cell that has a code, an unknown file and an
+address with an extra key were refused.
+
+**Who.** The coordinating session decided it; recorded as the session's, **awaiting the owner**.
+
+## D-035 · 2026-12-13 · The plugin gives Polylang the model's names without their labels
+
+**Decided.** Polylang asks the plugin which post types and taxonomies it translates while plugins load, before
+WordPress's `init`. The plugin answered by building the types' labels, which loads the `afoideli` translations too
+early: WordPress 6.7 and later then write a notice to the debug log on every request. The two Polylang filters now read
+plain name lists (`afoideli_post_type_names()`, `afoideli_taxonomy_names()`), and on a site with `WP_DEBUG` the plugin
+says so in the log if those lists ever drift from the labelled ones.
+
+**Checked.** On the test site: ten pages in both languages are the same bytes before and after; the debug log stays
+empty; `wp afd import` reports 0 created, 0 updated, 0 failed twice; `wp afd verify` passes. The notice was there
+before the tile collection's branch; it came from the plugin, not the theme.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-034 · 2026-12-13 · The preview link shows pages printed from the records
+
+**Decided.** `blueprint.json` now builds, in WordPress Playground, a site with the records: it writes `content/` and
+`schema/` from the branch, installs Polylang and the plugin, runs `wp afd setup`, imports five collections and installs
+the theme. The link opens on the pilot, `/collections/florim-sensiterre/`. The five: the pilot, the three sparse
+records of the specification (`kronos-crush`, `kronos-talco`, `kronos-giant`) and `florim-i-filati` (34 colours, the
+most of any tile collection). `.github/workflows/preview.yml` puts the pull request's branch into every reference to
+this repository (records, plugin and theme), and also imports the collections the pull request adds or changes, at
+most five, so that a newly collected supplier can be looked at. The comment lists the pages it imported.
+
+**Why five more at most.** Each import adds about nine seconds. The preview opens in about a minute with the five above
+and in about two minutes with five more (tried on 13 December 2026). The comment says how many changed collections
+were left out.
+
+**Who.** The owner asked to see pages of newly collected suppliers; the shape and the numbers are the build session's,
+**awaiting the owner**.
+
+## D-033 · 2026-12-13 · The request band answers a tile collection's page from its record
+
+**Decided.** When an enquiry names a tile collection's page, `inc/enquiry/site.php` asks the family
+(`afoideli_tc_enquiry_resolve()` in `inc/tile-collection.php`) before the pack. Four things are named from the record,
+in Greek, as the pack's words are:
+
+| The request names | Checked | The email reads |
+| --- | --- | --- |
+| The page, in either language | A published tile collection at that address | «Florim SensiTerre» |
+| A chosen article, `?col&sur&code` | The three together name one cell, as the page checks them | «Florim SensiTerre · Sabbia · Grana · Smart In&Out - R11 + PTV · 60x120 cm · 20 mm · 781549» |
+| A question, `?col&sur&size&thickness` | A row the tables show, in that surface, where that colour has no code | «Florim SensiTerre · Carbone Grana · Smart In&Out - R11 + PTV · 60x120 cm · 20 mm · Ρωτήστε μας» |
+| A file, `?document=<key>` | A file of the record by its key | «Florim SensiTerre · Κατάλογος SensiTerre (PDF)» |
+
+Any other query on such a page names nothing and the request is refused; nothing is repaired. Old saved-list items of
+the pack (`?col&sur` without a code) are refused too.
+
+**Blocked, for the owner.** The enquiry's rules (`inc/enquiry/rules.php`, ported from the Node site; the form's own copy
+is the generated `assets/js/gen/enquiry.js`) accept an attached item's address only with keys of one to three letters
+and values of letters, digits, `.`, `_` and `-`. `code`, `size`, `thickness` and `document` are longer, and a size
+holds a space. So today the server refuses, whole, any request that carries a chosen article, a question or a file:
+the visitor sees «Το αίτημα δεν στάλθηκε». The page itself sends. The rules were left as they are, as the brief said.
+Two ways out, for the owner: widen the grammar of an attached item's address in both copies of the rules, or give
+these requests short keys of their own (for example `?col&sur&art`), which the specification's addresses would then
+not use. Until he chooses, the build stops there.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-032 · 2026-12-13 · The tile collection page's script
+
+**Decided.** `assets/js/tile-collection.js` is the port of the proposal's `proposal.js` to the template's markup,
+loaded only on this family, after the theme's scripts (the filter `afoideli_page_scripts`). It reads what the server
+sent and holds no word or number of its own. Where a record holds less than the pilot, it does what the proposal did
+not have to decide. Each is the build's, **awaiting the owner**:
+
+1. A colour with no code at all (Kronos Giant's row of questions) shows its row of «Ρωτήστε μας» in the one-colour
+   view, and no selection line.
+2. Without a first selection (no codes), «Επαναφορά» returns to the colour the page opened on.
+3. `?size=` matches a size whatever the space in it: the records print sizes with a non-breaking space.
+4. After any change the language links carry the selection (`…?col=…&sur=…&code=…#range`).
+5. A photograph's caption naming an article of this collection sets the tables to it and moves to «Μεγέθη και
+   κωδικοί»; the caption under the photographs follows the current photograph, in the row and in the viewer.
+6. «Ρωτήστε μας» and «Ζητήστε το PDF» stay on the page and open the request band with their chip; without script they
+   remain real addresses.
+7. The chips read as the proposal's: «Florim SensiTerre · <the selection line>» for an article, «SensiTerre · <the
+   cell> ?» for a question, «SensiTerre · <the file>» for a file.
+
+**Checked.** In Chrome on the test site: the specification's acceptance case, the addresses, the keyboard, reduced
+motion, and all 148 tile collections in both languages with no console error and the same selection line as the server
+prints (`docs/STATE.md`).
+
+## D-031 · 2026-12-13 · The theme prints the tile collection's head tags and structured data
+
+**Decided.** For the tile collection family the theme, not SEOPress, prints the title, the description, the canonical
+address, the links to the other language, the Open Graph tags, robots and the structured data. One owner for each
+(`docs/design/SEO_MEDIA.md`). D-024 left this to the first template.
+
+**How.** `inc/tile-collection.php` builds the page's head from the record, in the shape a page of the pack has, and
+`inc/head.php` prints it as it prints a pack page's. Two keys are new and only this family sets them:
+
+- `noindex`: true while the site's stage is not production, or the record's `status` is not `published`, or the record
+  has `flags`. `inc/head.php` then prints `noindex, nofollow`, and the router sends the same in `X-Robots-Tag`.
+- `ld`: the JSON-LD, printed in one `<script type="application/ld+json">`. A `CollectionPage` (name, description,
+  image, url, inLanguage, `about` the collection and its maker as a `Brand`) and a `BreadcrumbList` matching the
+  trail. No `Product`, `Offer`, price, availability, rating, GTIN or article code.
+
+The title is `{Name} · {Brand} · Αφοί Δελή` (`· Afoi Deli` in English); the description is the summary, with the
+first fact line after it where that line is a sentence; `seo.title` and `seo.description` override them. These are the
+specification's patterns, still open question 8. The social picture is the hero, else the card. The links to the other
+language name only a language the record has a published page in.
+
+**Why the theme.** The theme already prints every pack page's head; SEOPress is not installed on any site yet, and a
+second printer would need its own settings per post. If SEOPress is added later, it must be told to stay off these
+pages (as `inc/compat.php` does for Yoast).
+
+**Not checked.** No structured-data validator could be reached from the build machine. The JSON-LD was parsed and read
+against the page.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-030 · 2026-12-13 · The tile collection page is built from its record, through the pack's own road
+
+**Decided.** One template draws every collection whose record has `category: tiles`, at `/collections/<slug>/` and
+`/en/collections/<slug>/`. It takes over from the pack for the pilot, and gives the other 147 tile collections the
+designed page instead of a plain WordPress post.
+
+**How it takes over.** The router asks the template first, before it looks in the pack (`inc/router.php`, step 3). The
+template answers when the plugin is active, a published post of the catalogue carries the slug, its record is a tile
+collection with that slug, and the record has a published post in the language asked. The English post is found by the
+record's id, not by its slug, because without Polylang Pro its slug has a suffix. Otherwise nothing changes: the pack,
+or WordPress, answers as before. The router's rules hold unchanged for these pages: the canonical form (301 to the
+address with its slash), the redirects of the list first, any method answered as GET without a redirect, a query never
+moving the page.
+
+**One road.** The template builds, from the record, a page record of the same shape as a page of the pack (`key`,
+`lang`, `head`, `css`, `pre`, `main`, `post`, `islands`), and hands it to the code that already prints a pack page
+(`views/pack-page.php`). So the head, the style sheets, the scripts, the two JSON blocks the scripts read, the footer's
+language links and the form posted without scripts (`inc/enquiry/nojs.php`) all keep the one road they had. `pre` and
+`post` are the language's `/__frame` from the pack, as on WordPress's own pages; `main` is `views/tile-collection.php`;
+the family's sheet `assets/css/tile-collection.css` is loaded after the theme's. The other road, a template of
+WordPress's own with its own head and scripts, would have needed a second copy of each of these.
+
+**Found while building, for the owner.** The brief said the request band is the theme's own, from its frame. It is
+not: in the pack the band is part of each page's own HTML, not of the frame. So the band became a part of the theme,
+`views/enquiry-band.php`, which prints the band's markup as the pack's pages carry it, with its words from the site's
+messages and its showrooms from the showroom records. It reads no record itself and is not in the family's lock: the
+product sheet will use it too.
+
+**Build choices made with it, awaiting the owner.** Each is listed in the specification's status and in the pull
+request.
+
+1. The caption under the photographs shows every photograph's caption in the HTML, the first visible; a row naming an
+   article of this collection links to that selection, a row naming a product's article to the product.
+2. A file's key in `?document=` is the slug of its English label («sensiterre-catalogue»): the record gives files no key.
+3. A record without surfaces keys its one group `_`, and a selection's address then carries `sur=_`.
+4. A collection without base colours shows its colours as the proposal's slabs (three and six across), not as a row.
+5. The product count says «1 προϊόν» / "1 product" for one.
+6. The swatches' `width` and `height` are their frames' (4:5 slab, round, 4:5 material picture): the record holds no
+   size for a swatch.
+7. A row's role in the caption takes the site's word for it («Δάπεδο», «Τοίχος»).
+8. A colour the maker marks unavailable is crossed out with «Δεν διατίθεται» and cannot be chosen; one left unknown
+   says «Κατόπιν ερωτήματος». No tile record has either today, so neither has been seen.
+
+**Who.** The build session, **awaiting the owner**. The page itself is his (D-027).
+
+## D-029 · 2026-12-13 · A room photograph can name the articles it shows
+
+**Decided.** A picture's rows of what it shows (`shown[]`) can name the article a row is: `code`, with `ref` when it is
+an article of one of the collection's products. A row's `role` is now optional, so a row carries one only where the
+source prints one. The approved page needs it: it opens on the tile in the opening photograph and names that tile
+under the photographs.
+
+**Approved by.** The owner's merge of pull request #10 (D-027): the first row of the proposal's "Needs a field",
+"Ordered room gallery, dimensions, contextual alt text, rights and pictured items per photo", and the page as drawn,
+which opens on the pictured Sabbia tile and names it under the photograph. D-028 said no field named the pictured
+tile and left the first selection pending; this replaces that part of D-028.
+
+**The shape, the session's, awaiting the owner.**
+
+- **On the existing rows, not a new field.** `ShownRow` already says what a picture shows, and 14 pictures of other
+  records carry rows with the roles their sources print («floor», «wall»). A row gains an optional `code`; `role`
+  becomes optional. Florim prints no role, so SensiTerre's rows have none. The proposal's «Δάπεδο» is not printed by
+  Florim: it is listed for the owner as a difference, and roles can be written as Afoi Deli's own text if he wants them.
+- **The maker's evidence only.** The sidecar's `pictured` carries the maker's own list for the picture
+  (`collected.json`, `images[].shown`) whole and in order, with a proof. A row gets a code only where exactly one
+  article of `collected.json` is titled as the entry, and the code is that article's. The digest refuses a code whose
+  title matches no article or several, a code that is another article's, a list cut short or reordered, a tie with no
+  proof, and a code that is neither one of the collection's nor one of its products'. Nothing is read out of a name.
+- **An entry that is not the collection's own article.** «Listel Rosato - Matte», on SensiTerre's photographs 13 and
+  14, is the title of exactly one article, 781828, a row of the Modulo listello decor product: it is tied, with the
+  product as `ref`. An entry that matches no article, or several, is kept as printed text with no code, so the caption
+  shows the maker's whole list.
+- The content check (integrity rule 3) refuses a row's code that is not one of the record's own codes, or, with `ref`,
+  of that product's or collection's.
+
+The schema stays version 2: this branch's version 2 is not merged yet, so no record or plugin has read the earlier
+shape of it.
+
+**For SensiTerre.** The card and the hero, photographs 13 and 14, show «Sabbia 120x120 cm - Matte» (781531) and
+«Listel Rosato - Matte» (781828, Modulo listello). The page opens on 781531. The record was written by the digest's
+mapping, as before.
+
+**Who.** The owner approved the need by merging; the shape is the build session's, **awaiting the owner**.
+
+## D-028 · 2026-12-13 · The record holds a room gallery, and a base colour and texture for each colour
+
+**Decided.** Schema version 2. A collection record gains three optional fields, for the tile collection page (D-023,
+D-027). Nothing else in the schema changed.
+
+1. **`media.gallery`**: an ordered list of room photographs, each a picture as the hero is (address, pixel size, alt
+   text in both languages, caption, the rows of what is shown, rights). It holds the photographs **after** the hero and
+   the card: it never repeats the file of the hero, the card, a portrait or the wide photograph, nor one of its own.
+   The page's room gallery is the hero, the card, the portraits, the wide photograph, then the gallery. It is left out
+   when it holds none.
+2. **`colours[].base`**: the colour's base colour («Sabbia»), a name as the maker prints it.
+3. **`colours[].texture`**: the colour's texture («Grana»), a name as the maker prints it.
+
+The sidecar names them: `media.gallery`, with each photograph's alt text; `bases`, which takes each colour's base
+from the heading `collected.json` prints it under (`colours[].group`), with the proof; `textures`, each texture's
+name, its colours by their printed names, and the proof. The digest writes them and refuses a texture that
+`collected.json` does not print, a colour in no texture or in two, a colour with no heading, and a gallery photograph
+that another slot shows or that is named twice. The content check holds the gallery to the picture list like every
+picture, and refuses a base or a texture given to some colours only, and a repeated gallery picture (integrity rule
+3). `schema/VERSION` is 2, and the plugin (0.3.0) reads version 2: its import compares the two strings.
+
+**For SensiTerre.** The six base colours are Florim's: the headings its page prints the colour cards under. The four
+textures are Florim's names: the catalogue prints «Naturale, Grana, Rigatino and Cannettato». Ten colour names print
+Grana, Rigatino or Cannettato. The other six (Cotone, Sabbia …) print no texture word; their tie to Naturale is read
+from Florim's article names, which print «NAT» on every tile of those six but the withheld bricks and on no other, and
+from their colour-card titles. The sidecar states each tie with this proof. The digest's mapping, which reproduced
+today's records byte for byte first, wrote the record. Its gallery stays the two photographs the picture list holds:
+the other 49 are digested on the owner's computer (`docs/design/pages/TILE_COLLECTION.md`, last section).
+
+**Why this shape, awaiting the owner.** Each of these is the build session's choice:
+
+- **The gallery follows the hero and the card, and does not repeat them.** Each picture then has one alt text in one
+  place, so the two can never drift apart, and the 147 records without a gallery keep showing what they have. The
+  other shape, a gallery that lists every room photograph with the hero and the card among them, would write two of
+  them twice.
+- **Two new fields on a colour, not `colours[].group`.** `group` is already used on 6 tile records for another thing:
+  the same word on every colour, the source's word for its options («Υφές», «Εκδοχές»). A page that grouped by it
+  would put all of Kronos Giant's textures under a base colour called «Υφές». The brief that started this work
+  believed `group` unused; it is not.
+- **Names, not ids.** A base and a texture are the maker's printed names, grouped by equality. The proposal's notes
+  ask for "stable group references"; within one record a printed name is stable, and the sidecar states it, so nothing
+  is ever cut out of a colour's name. Ids would add two lists to keep in step.
+- **Texture is its own field, not a surface.** Florim prints the textures (Cannettato) and the surfaces (Canneté) in
+  different places, and the size tables are grouped by both.
+
+**Not changed, as the owner has not decided them.** An explicit status for a missing combination, and the uses for
+each surface (the other two "Needs a field" rows of the proposal's notes). Nor a field that names the tile the
+opening photograph shows, which the proposal's first selection needs (`docs/design/pages/TILE_COLLECTION.md`, "The
+first selection"): the page opens on the first code until he decides.
+
+**Who.** The build session, **awaiting the owner**. The gallery itself is his (D-023).
+
+## D-027 · 2026-12-13 · The tile collection page is built from GPT's proposal
+
+**Decided.** The tile collection page is built from GPT's proposal, pull request #10, now in
+`docs/design/proposals/tile-collection/`. Gemini's, pull request #9, was not chosen.
+
+**The owner's words.** "I'd go with gpt's approach. So go with that". He merged pull request #10 on 13 December 2026
+at 18:17 Athens time (16:17:58 UTC). He then wrote "I merged pull request 8"; the repository shows that the pull
+request he merged at that minute was #10 (#8 had been merged hours earlier), and that is how it was read. He wrote no
+comment on either pull request. He was asked to close #9.
+
+**What was not chosen.** Gemini's proposal of pull request #9, which stays open until he closes it. Nothing of it is
+built.
+
+**What the build does with what the proposal leaves open.** The session told him, and he did not object: GPT's three
+"Questions for the owner" are built as the proposal draws them and listed in the build's pull request (the pictured
+Sabbia tile shown first; the notice when a size or thickness changes; a question to the showroom for a combination the
+record does not confirm). The labels of its "Wording for approval" table are built as shown and listed. The first of
+the three cannot be built from the record today (D-028).
+
+**What follows.** Steps 2 to 7 of `docs/page-workflow.md`. The specification, the draft lock and the schema change are
+on the branch `tile-collection-build`; the template is next; the lock is pinned after the build is merged.
+
+**Who.** The owner.
+
 ## D-026 · 2026-12-13 · New pictures go to the Vercel store until the site has a server
 
 **Decided.** The picture upload command comes into this repository: `npm run media:upload`,

@@ -110,97 +110,129 @@
       "id": "cotone",
       "name": "Cotone",
       "swatch": "/media/florim/sensiterre/781530-01.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Cotone",
+      "texture": "Naturale"
     },
     {
       "id": "cotone-grana",
       "name": "Cotone Grana",
       "swatch": "/media/florim/sensiterre/782416-01.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Cotone",
+      "texture": "Grana"
     },
     {
       "id": "sabbia",
       "name": "Sabbia",
       "swatch": "/media/florim/sensiterre/781531-01.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Sabbia",
+      "texture": "Naturale"
     },
     {
       "id": "sabbia-grana",
       "name": "Sabbia Grana",
       "swatch": "/media/florim/sensiterre/782417-01.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Sabbia",
+      "texture": "Grana"
     },
     {
       "id": "sabbia-rigatino",
       "name": "Sabbia Rigatino",
       "swatch": "/media/florim/sensiterre/781497.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Sabbia",
+      "texture": "Rigatino"
     },
     {
       "id": "sabbia-cannettato",
       "name": "Sabbia Cannettato",
       "swatch": "/media/florim/sensiterre/781495.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Sabbia",
+      "texture": "Cannettato"
     },
     {
       "id": "rosato",
       "name": "Rosato",
       "swatch": "/media/florim/sensiterre/781532-01.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Rosato",
+      "texture": "Naturale"
     },
     {
       "id": "rosato-grana",
       "name": "Rosato Grana",
       "swatch": "/media/florim/sensiterre/782418-01.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Rosato",
+      "texture": "Grana"
     },
     {
       "id": "mattone",
       "name": "Mattone",
       "swatch": "/media/florim/sensiterre/781533-01.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Mattone",
+      "texture": "Naturale"
     },
     {
       "id": "mattone-grana",
       "name": "Mattone Grana",
       "swatch": "/media/florim/sensiterre/782419-01.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Mattone",
+      "texture": "Grana"
     },
     {
       "id": "mattone-rigatino",
       "name": "Mattone Rigatino",
       "swatch": "/media/florim/sensiterre/781498.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Mattone",
+      "texture": "Rigatino"
     },
     {
       "id": "mattone-cannettato",
       "name": "Mattone Cannettato",
       "swatch": "/media/florim/sensiterre/781496.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Mattone",
+      "texture": "Cannettato"
     },
     {
       "id": "amaranto",
       "name": "Amaranto",
       "swatch": "/media/florim/sensiterre/781534-01.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Amaranto",
+      "texture": "Naturale"
     },
     {
       "id": "amaranto-grana",
       "name": "Amaranto Grana",
       "swatch": "/media/florim/sensiterre/782420-01.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Amaranto",
+      "texture": "Grana"
     },
     {
       "id": "carbone",
       "name": "Carbone",
       "swatch": "/media/florim/sensiterre/781535.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Carbone",
+      "texture": "Naturale"
     },
     {
       "id": "carbone-grana",
       "name": "Carbone Grana",
       "swatch": "/media/florim/sensiterre/782421-01.webp",
-      "status": "documented"
+      "status": "documented",
+      "base": "Carbone",
+      "texture": "Grana"
     }
   ],
   "surfaces": [
@@ -632,7 +664,23 @@
         "en": "A dining room under a pitched timber ceiling, a long table with wooden chairs before a glazed wall to the garden, the floor in SensiTerre Sabbia 120x120 cm Matte"
       },
       "rights": "cleared",
-      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+      "shown": [
+        {
+          "product": "Sabbia 120x120 cm - Matte",
+          "size": null,
+          "code": "781531"
+        },
+        {
+          "product": "Listel Rosato - Matte",
+          "size": null,
+          "ref": {
+            "type": "product",
+            "id": "florim-sensiterre-modulo-listello"
+          },
+          "code": "781828"
+        }
+      ]
     },
     "hero": {
       "src": "/media/florim/sensiterre/gallery-14.webp",
@@ -643,7 +691,23 @@
         "en": "A dining and living room under a timber ceiling, glazed to the garden, with an oval table, a green sofa and a floor in SensiTerre Sabbia 120x120 cm Matte"
       },
       "rights": "cleared",
-      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+      "shown": [
+        {
+          "product": "Sabbia 120x120 cm - Matte",
+          "size": null,
+          "code": "781531"
+        },
+        {
+          "product": "Listel Rosato - Matte",
+          "size": null,
+          "ref": {
+            "type": "product",
+            "id": "florim-sensiterre-modulo-listello"
+          },
+          "code": "781828"
+        }
+      ]
     }
   },
   "technical": {

@@ -1,342 +1,626 @@
 # Tile collection page
 
-Draft planning example, updated 13 December 2026. This page specification demonstrates the documentation method. Its layout and technical field choices have not been approved as a new finished design.
+The page specification of the tile collection family, step 2 of `docs/page-workflow.md`. Rewritten on 13 December 2026
+from the approved proposal, GPT's, in `docs/design/proposals/tile-collection/` (pull request #10, D-027), on the form
+of `docs/design/PAGE_SPEC_TEMPLATE.md`. One template draws every collection whose record has `category: tiles` (148 of
+the 180 collection records). The template is built after this document (step 5), by a builder who reads only this, the
+proposal, the draft lock `docs/locks/tile-collection.md` and the records.
 
-| Item | Current proposal |
+Where this document and the proposal's page disagree, this document says why. Where it says "pending", the owner has
+not decided, and the build does what is written here until he does.
+
+## Identity and status
+
+| Item | Entry |
 | --- | --- |
-| Visitor task | Understand a collection, compare supported options and request useful advice or a quotation |
-| Existing example route | `/collections/florim-sensiterre` and its English equivalent |
-| Active design pilot | Florim SensiTerre, selected in PILOTS.md; supplier verification and final field approval remain pending |
-| Primary action | Enquire about this collection with the selected options attached |
-| Design status | Proposed |
-| Data status | Draft contract. Field map drafted 13 December 2026, ahead of the page's design; not approved |
-| Implementation status | Current exported page exists, WordPress catalogue editing is pending |
+| Page family and visitor task | A tile collection: see what it is and who makes it, see its colours and textures, find which size, thickness and surface comes in which colour, with the article code, and ask for samples or advice |
+| Routes and languages | `/collections/<slug>/` in Greek, `/en/collections/<slug>/` in English. The pilot: `/collections/florim-sensiterre/` |
+| Primary action | «Ζητήστε δείγματα» / "Request samples": for the collection in the opener, for one article under the size tables |
+| Pilot | Florim SensiTerre, `content/collections/florim-sensiterre.json` (`docs/design/PILOTS.md`) |
+| Design status | Approved: pull request #10 merged by the owner on 13 December 2026 (D-027) |
+| Data status | Schema version 2 (D-028, D-029): the room gallery, the colours' base colour and texture, and the article a photograph shows are in the record. The pilot has its base colours and textures and the articles its two photographs show; its gallery is still those two photographs |
+| Implementation status | Step 5 built on 13 December 2026: the page as the server sends it (`inc/tile-collection.php`, `views/tile-collection.php`, `assets/css/tile-collection.css`; D-030, D-031), its script (`assets/js/tile-collection.js`, D-032), the request band's answers from the record (D-033) and a preview with imported records (D-034). The selection's address uses the site's short names (D-036). Requests for an article, a question and a file send |
+| Last reviewed | 13 December 2026, branch `tile-collection-build`, after the template's second part |
 
-## Decided by the owner on 13 December 2026
+### Decided by the owner
 
-Each is an entry of `docs/DECISIONS.md`, with his words. They hold over the draft below where the two differ.
+Each is an entry of `docs/DECISIONS.md`, with his words. They hold over anything below.
 
-- **A long gallery (D-023).** The page shows all the room photographs the maker publishes for the collection: 51
-  for SensiTerre, where the record lists 2 today. The 49 others are collected and not yet in the record (the field
-  map's "Gallery" rows say what is known of them).
-- **Product data is edited only in the repository (D-021).** The "Future WP control" column of the table below is
-  not built, and the page has nothing for WordPress Admin to fill.
-- **The page is designed before it is built (D-022).** A designer model makes its proposal in
-  `docs/design/proposals/tile-collection/` (`docs/page-workflow.md`, step 1).
+- **GPT's design (D-027).** "I'd go with gpt's approach. So go with that." He merged pull request #10 on 13 December
+  2026 at 18:17 Athens time. Gemini's proposal, pull request #9, was not chosen.
+- **A long gallery (D-023).** The page shows all the room photographs the maker publishes: 51 for SensiTerre.
+- **Product data is edited only in the repository (D-021).** Nothing on this page is filled in WordPress Admin.
+- **The page is designed before it is built (D-022).**
+- **Head tags and structured data are built with the template (D-024)**, and the search rules are part of the
+  design method (D-025).
 
-Not decided: which further facts the page carries (the material, uses for each surface, the certificates as files,
-packing). The owner was asked and skipped the question. The other questions are at the end of the field map.
+### Built as the proposal draws them, and listed for the owner
 
-## Proposed sections and field mapping
+The owner did not answer the three "Questions for the owner" of the proposal's notes, nor its "Wording for approval".
+He was told how the build treats them and did not object. They are built as drawn and listed in the build's pull
+request:
 
-| Section | Visitor question | Logical fields | Future WP control | Empty state |
-| --- | --- | --- | --- | --- |
-| Identity and introduction | What is it and who makes it? | `name`, `brand_id`, `summary`, `category_ids` | Localized text and relation pickers | Draft if identity is unresolved, omit unverified claims |
-| Lead image | What does the material look like in a space? | Asset with role `hero` | Media picker with crop and focal point | Use a verified detail image with its actual role, never a fictional installation |
-| Gallery | What other views help me choose? | Ordered `asset_ids`, captions and applicable IDs | Reorderable gallery | Omit empty gallery controls |
-| Colour and finish options | Which surfaces are offered? | `colour_id`, `finish_id`, associated assets | Option records and related media | One option renders plainly, unknown options are not invented |
-| Sizes and technical table | Which combinations are documented? | Variant-scoped dimensions, thickness, supplier codes and test results | Repeated technical rows | Show only evidenced values, explain when advice is needed |
-| Products and special pieces | Which individual items complete the system? | Related `product_id` records | Relationship picker | Omit section when no items are documented |
-| Downloads | Where are the official details? | Assets with role `technical_sheet`, `catalogue` or `drawing` | Document picker | Omit missing files, report broken imports internally |
-| Useful answers | Is this suitable for my intended use? | Sourced `application_claims` and editorial explanation | Optional text sections | Leave a question unanswered when evidence is unavailable |
-| Enquiry | How do I get help with these choices? | Collection/product/variant IDs and current option selection | Shared enquiry component | A general collection enquiry remains available |
+1. The pictured tile as the selection shown first: the article the opening photograph's maker's list names (D-029),
+   781531 for SensiTerre. See "The first selection".
+2. A notice when a change of colour or texture changes the size or thickness.
+3. A direct question to the showroom for a combination the record does not confirm («Ρωτήστε μας»).
+4. The interface labels of the "Wording for approval" table (below, "Labels"). The table's content lines (the
+   introduction sentence, the floor caption, the list of uses) are not labels: they come from the record.
 
-The exact section order and table columns remain design decisions. This specification establishes the connection to data, not a requirement to show every possible section.
+### Not decided, and what the build does meanwhile
+
+- **Title and description patterns** (open question 8 of `docs/STATE.md`): pending. Built as the blueprint proposes
+  (below, "Search and publication").
+- **The other two "Needs a field" rows of the notes**: an explicit status for a missing combination, and the uses for
+  each surface. Not added. Where the record has no code, the page asks a question; the uses stay one list for the
+  collection.
+- **Which further facts the page carries** (the material, uses by surface, the certificates as files, packing): the
+  owner skipped the question. Nothing is added.
+- **Sizes in millimetres, a page per colour, what an empty cell says**: today's rules hold (`docs/rules/content.md`).
+  The proposal keeps sizes as printed and asks a question in an empty cell.
+
+### What the proposal replaced
+
+The earlier draft of this file (pull request #6) described the page the theme's pack draws today. The proposal
+changed it, and the owner approved the change:
+
+| Today's page (the pack) | The approved page |
+| --- | --- |
+| An opening photograph over the whole width, then a separate section «Η συλλογή» with the card photograph and a facts block | The room photographs and the introduction share the opening view. No second facts block |
+| The introduction is `intro`; the record's `summary` is shown nowhere | The opener shows one short sentence; the build uses `summary` (below) |
+| A range explorer with two tabs, Χρώματα and «Μεγέθη και πάχη», one swatch per colour (16) | Colours grouped by base colour (six slabs), textures as round swatches under the chosen base colour |
+| A size matrix of 9 sizes by 6 surfaces with a dash in 35 cells | Four tables, one per texture, each grouped by surface, with the article code in each cell; a question where a row has no code |
+| 5 of 120 article codes in the HTML; the rest in JSON a script reads | All 120 codes in the HTML as text |
+| Products: the first eight cards, then «Εμφάνιση όλων (11)» | The same, with the eight decors first |
+| «Παρόμοιες συλλογές» over an empty grid | Left out |
+| No structured data | Built with the template (D-024) |
+
+The field map of the earlier draft is kept below, brought up to the approved page. Its "Future WP control" column is
+gone (D-021). Its questions for the owner are answered or carried to "Not decided" above.
+
+## Layout and information
+
+The sections in reading order. "Record" paths are of the collection record unless they say "product". "Absent" says
+what happens when a piece is missing. The phone layout is the proposal's at 390 px; the wide layout from 1051 px.
+
+### 1. Breadcrumb
+
+| | |
+| --- | --- |
+| Shows | Αρχική › the category › the sub-category, where it has a page › the collection's name |
+| Reads | `category`, `sub`, `name` |
+| Shows when | Always |
+| Absent | No `sub`: the trail goes from the category to the name. 65 of the 148 tile records have no `sub` |
+| Phone | The theme's shorter trail with «…», above the photographs |
+
+### 2. Opener: room gallery and introduction
+
+The section `tc-intro`. The room photographs on one side, the introduction on the other; on a phone the photographs
+come first.
+
+**The room gallery.**
+
+| | |
+| --- | --- |
+| Shows | A sideways row of room photographs, each a link that opens it whole in a viewer, with a count («01 / 02») and previous and next buttons |
+| Reads | `media.hero`, then `media.card`, then `media.portraits[0]` and `[1]`, then `media.wide`, then each of `media.gallery[]` in order. Of each: `src`, `width`, `height`, `alt.el`/`alt.en`, `position`, `caption`, `shown[]` |
+| Order rule | That order, leaving out a picture whose `src` an earlier one already showed (two records, kronos-crush and kronos-giant, have the same picture as card and hero) and one whose `src` is null. Build decision, awaiting the owner: the proposal shows the hero then the card and says nothing of portraits and the wide photograph |
+| Shows when | At least one picture with a `src` |
+| Absent | One picture: no count and no buttons. None: the theme's placeholder with «Εικόνα σε αναμονή» / "Image pending" in the photograph's place. A picture that fails to load shows the same placeholder |
+| Caption | Under the row: the current photograph's `caption` when it has one, else its `shown[]` rows. See "The caption under the photographs" |
+| Loading | The first picture is loaded at once; every other with `loading="lazy"`; every `img` has its `width` and `height`. 51 photographs must not be fetched when the page opens |
+| Phone | Swipe the row, or use the arrows. Each photograph opens whole |
+
+**The introduction.**
+
+| Piece | Reads | Shows when | Absent |
+| --- | --- | --- | --- |
+| The maker, a link to the brand page | `brand` → the brand record's `name` | Always | – |
+| The name, the page's one `h1` | `name` | Always | – |
+| One sentence | `summary.el` / `summary.en` | Always (the schema requires it) | – |
+| Facts list (`dl`) | See below | When it has a row | Left out |
+| «Ζητήστε δείγματα» and «Προσθήκη στη λίστα επιλογών» | `enquiry.types`, `id` | «Ζητήστε δείγματα» when `enquiry.types` holds `samples`; else the action reads «Αίτημα» and opens the request band on `info` | – |
+
+**The facts list**, in this order:
+
+1. Every row of `keyFacts`, label and value, **except** the sizes row the digest writes (label «Μεγέθη»/"Sizes" or
+   «Μέγεθος»/"Size") when the size tables show: the tables say it. For SensiTerre: Σχεδιαστής, Matteo Thun & Partners.
+2. «Πάχος» / "Thickness": `thickness[]`, smallest first, each with « mm», joined «6 mm, 9 mm και 20 mm» / "6 mm, 9 mm
+   and 20 mm". A number in Greek takes the decimal comma, in English the point (`docs/rules/content.md`, units). A
+   thickness stored as text is shown as stored. Left out when `thickness` is empty (10 tile records).
+3. «Χρήσεις συλλογής» / "Collection uses": `applications[]` in the record's order, each as its label (below), joined
+   « · ». Left out when empty (11 tile records).
+4. The lines of `facts[]` that are sentences, each as a short line under the list. A line that is a count («6
+   χρώματα») or only a measure («6 mm, 9 mm και 20 mm») is not shown: the palette and the Πάχος row say it. A count is
+   a line that begins with a number and a space; a measure is a line made only of numbers, units (`mm`, `cm`, `m`),
+   «x», «×», «/», commas and «και»/"and". This is the earlier template's rule (`scraping/README.md`, "What the
+   collection page shows from a record"). Build decision, awaiting the owner: the proposal shows no fact line for
+   SensiTerre, whose two lines are a count and a measure; 104 other lines on other tile records are sentences («Every
+   size rectified (single caliber)», Florim's advice on joints), which the page would otherwise lose.
+
+The proposal draws «Πάχος» from the fact line «6 mm, 9 mm και 20 mm». The build reads `thickness[]`, which gives the
+same text for SensiTerre and exists on records whose fact lines say nothing of thickness.
+
+**The caption under the photographs.** It follows the current photograph. Where the photograph has `caption`, that
+text. Otherwise its `shown[]` rows, each as printed, joined « · »: a row's `role` first, as its label («Δάπεδο»), only
+where the row has one; then `product`; then `size` where it is not null. A row with `code` is a link: without `ref`
+it sets the size tables to that article of this collection (by `?col=…&sur=…&cod=…#sizes`, found by the code in
+`formats`); with `ref` to a product, it goes to that product's page. A row without `code` is text. No `shown[]` and no
+`caption`: no caption line.
+
+For SensiTerre's first two photographs the record holds Florim's own list (D-029): «Sabbia 120x120 cm - Matte»
+(article 781531, a link to that selection) and «Listel Rosato - Matte» (article 781828 of the Modulo listello decor, a
+link to that product). The caption reads «Sabbia 120x120 cm - Matte · Listel Rosato - Matte». **Difference from the
+design, for the owner:** the proposal shows «Δάπεδο · Sabbia 120x120 cm Matte». Florim prints no role, so the record
+holds none and the page shows none; the entries read as Florim prints them, with « - » before Matte; and the decor in
+the photograph is named too. If he wants roles, they can be written as Afoi Deli's own text in the sidecar.
+
+**On a phone**: the trail, the photographs, then the maker, the name, the sentence, the facts and the two actions.
+
+### 3. Page links
+
+| | |
+| --- | --- |
+| Shows | The theme's sticky row «Σε αυτή τη σελίδα»: Χρώματα (`#range`), Μεγέθη και κωδικοί (`#sizes`), Προϊόντα (`#products`), Τεχνικά στοιχεία (`#documents`), Αίτημα (`#enquiry`) |
+| Shows when | Each link when its section shows; the row when two or more links remain |
+| Phone | The row scrolls sideways |
+
+### 4. Colours and textures (`#range`)
+
+The heading «Χρώματα και υφές» / "Colours and textures" (`h2`). Two forms, by the record.
+
+**With base colours and textures** (every colour has `base` and `texture`; today SensiTerre only):
+
+| Piece | Shows | Reads |
+| --- | --- | --- |
+| The palette | One slab per base colour, in the order each base first appears in `colours[]`, named by the base, with the swatch of the first colour of that base | `colours[].base`, `colours[].swatch` |
+| The chosen base colour | Its name as an `h3` («Sabbia») | `colours[].base` |
+| The textures of that base | One round swatch per colour of that base, named by its texture, in `colours[]` order | `colours[].texture`, `colours[].swatch` |
+| The material picture | The chosen colour's swatch, larger, with «Λεπτομέρεια» to open it whole, and «Επαναφορά» to return to the first selection | `colours[].swatch` |
+
+**Without them** (147 tile records): one row of colour swatches named by `colours[].name`, no texture row. The
+material picture and «Λεπτομέρεια» are the same. The `h3` is the chosen colour's name. A record whose colours carry
+`group` keeps it as what it is, the word for its options (below, "Fields that look alike"), and is not grouped by it.
+
+| | |
+| --- | --- |
+| Shows when | The record has at least one colour |
+| Absent | No colours (kronos-crush): the section and its link are left out. One colour (5 records): shown plainly, with no choice to make. A colour with no swatch: its name on the theme's placeholder |
+| Option states | `colours[].status`: `documented` plain; `unavailable` crossed out with the words «Δεν διατίθεται», not selectable; `unknown` with «Κατόπιν ερωτήματος», selectable, and its cells ask a question. No tile record has a colour that is not documented today |
+| Without script | Every colour and texture is a radio button in a `fieldset` with a legend; the page reads in full |
+| Phone | Three slabs across and two rows; «Λεπτομέρεια» opens the swatch whole. Wider screens keep the material picture beside the tables |
+
+### 5. Sizes and codes (`#sizes`)
+
+The heading «Μεγέθη και κωδικοί» / "Sizes and codes" (`h3`, inside the range section).
+
+**The tables.** With textures: one table per texture, in the order the textures first appear in `colours[]`, each
+headed by the texture's name (`h4`). Without textures: one table, with no `h4`.
+
+- **Columns:** Μέγεθος, Πάχος, then one column per colour of that texture, headed by its base (with textures) or its
+  name (without). In the one-colour view only the chosen colour's column shows, headed «Κωδικός».
+- **Row groups:** one per surface, in `surfaces[]` order, headed by the surface's `name` (`th scope="rowgroup"`). A
+  record without surfaces (key `_`, 22 tile records) has one group with no heading.
+- **Rows:** the rows of `formats[surface]`, in order, that hold a code for at least one colour of the table. A row with
+  no code for any colour at all (kronos-giant, mutina-din) is shown in the table without textures, with a question in
+  every cell. Each row shows `format` as printed and `thickness` with « mm».
+- **Cells:** `formats[surface][row].codes[colourId]`. A code is a radio button (`name="article"`) whose label is the
+  code itself and whose accessible name is «Sabbia Naturale · Matte - R10 + PTV · 120x120 cm · 9 mm · Κωδικός 781531».
+  No code in a row the table shows: «Ρωτήστε μας», a link to the request band that carries the colour, surface, size
+  and thickness as a question. A null code is treated as no code.
+- **Legend:** where a row has `label`, its badge, and the record's `formatLegend` under the tables. Where a row has
+  `note`, the note under the row. Only mutina-din has either today.
+- Under the tables: «Για άλλους συνδυασμούς μεγέθους, πάχους και επιφάνειας, ρωτήστε μας.», with «ρωτήστε μας» a link
+  to the request band.
+
+| | |
+| --- | --- |
+| Shows when | `formats` has at least one row |
+| Absent | No rows (10 tile records): the tables, the comparison and the selection are left out; the sentence under them stays, and the palette stays |
+| Without script | All tables show, one per texture, every code as text: all 120 for SensiTerre |
+| Phone | The selected view needs three columns. The comparison keeps the size column pinned and scrolls inside a labelled region (`role="region"`, `aria-label` «Naturale · Μεγέθη και κωδικοί») |
+
+**The comparison.** «Σύγκριση μεγεθών» shows every colour's column in every table, with a size filter («Μέγεθος»,
+«Όλα τα μεγέθη» and the distinct printed sizes in the order they first appear), the line «Επιλέξτε κωδικό για να δείτε
+το αντίστοιχο πλακάκι.», and «Πίσω στην επιλογή». A code in the comparison is a button that returns to that selection.
+
+**The selection.** Under the tables, the chosen article as one line, «Sabbia · Naturale · Matte - R10 + PTV ·
+120x120 cm · 9 mm · 781531», with «Ζητήστε δείγματα» and «Προσθήκη στη λίστα επιλογών». Without textures the line
+begins with the colour's name.
+
+### 6. Decors and special pieces (`#products`)
+
+| | |
+| --- | --- |
+| Shows | The heading «Διακοσμητικά και ειδικά τεμάχια» (`h2`), the count «11 προϊόντα», and one card per product whose `collection` is this record: its picture, the brand, its name (`h3`, the card's one link, to `/products/<slug>/`), and the line «type · thickness» |
+| Reads | Product records: `collection`, `slug`, `name`, `type.el`/`type.en`, `formats[0].thickness`, `media.card` (`src`, `width`, `height`, `alt`), `imageMode`, `order` |
+| Order | Grouped by `type.en`, the largest group first, groups of equal size in name order; inside a group by the earlier site's rule: `order` (smallest first, records without one after), then the name in the page's language's collation, then the id (`lib/content/resolve/context.ts`, `recommended`, used by `productsIn` in `lib/content/resolve/cards.ts`). The grouping is a build decision, awaiting the owner: the earlier rule does not group, and today's pack page shows SensiTerre's products in plain name order (Cubo, Intreccio, L-Shaped Element, Modulo listello, Onda 5, Onda 7, Skirting Board, Spina, Step, Tappeto, Tavella e listello). **The earlier rule does not reproduce the proposal's order of the eight decors** (Cubo, Intreccio, Tappeto, Spina, Modulo listello, Tavella e listello, Onda 5, Onda 7), nor does any order in the records or in Florim's page (its decor rows run Modulo listello, Intreccio, Onda 5, Onda 7, Spina, Tappeto, Cubo, Tavella e listello). No product has `order` today. The build gives the decors Cubo, Intreccio, Modulo listello, Onda 5, Onda 7, Spina, Tappeto, Tavella e listello, then L-Shaped Element, Skirting Board, Step; the owner can have the proposal's order by giving the products `order` |
+| More than eight | The first eight, then the rest under «Εμφάνιση όλων (11)» / «Εμφάνιση λιγότερων» (`details`) |
+| Shows when | At least one product (124 of 148 tile records) |
+| Absent | No product: the section and its link are left out. A product without a picture: a line with its name, never an empty frame (`docs/rules/design.md`) |
+| Phone | Two cards across |
+
+The heading names decors and special pieces. 9 tile products have the type «Tile» and 95 «Mosaic»: the owner may want
+another heading for those collections (listed in the pull request).
+
+### 7. Technical data and files (`#documents`)
+
+| | |
+| --- | --- |
+| Shows | The heading «Τεχνικά στοιχεία και αρχεία» (`h2`). A closed disclosure «Τεχνικά χαρακτηριστικά» holding the table: «Ιδιότητα» then one column per `technical.columns[]`; one row per `technical.rows[]`, its `label` and its `norm` under it; each value as stored. A row with `span: true` is one cell across. The table's `source` line under it. Then the list of files: each `downloads[]` with its `label`, its `type` and its `source`, and «Ζητήστε το PDF» where `status` is `request` (all 139 tile records with files), or a link to `file` where the file is offered |
+| Values | `""` shows an empty cell (printed blank). `null` shows nothing and is a value nobody has read: at the review stage «[PLACEHOLDER]»; a record with one is not published (`docs/rules/content.md`). A printed «-» is shown as «-» |
+| Shows when | The table when `technical` exists (137); the files when `downloads` has one (139); the section when either |
+| Absent | Neither (9 records): the section and its link are left out |
+| Without script | The table is in the HTML inside `details`; it reads with the disclosure closed |
+| Phone | The property column pinned; the table scrolls inside a labelled region |
+
+### 8. Showrooms
+
+The theme's shared block, beside the technical section on wide screens. Not this family's: no record field.
+
+### 9. The request band (`#enquiry`)
+
+The theme's shared band, «Ρωτήστε για το <name>» / "Ask about <name>". It reads `name`, `id`, `enquiry.types`. A
+request carries the collection, the chosen article, a document, or a question about a missing cell, as a chip of
+«Σχετικά με». The heading of its form, «Το αίτημά σας», is visually hidden.
+
+## The selection, as rules
+
+1. **What a selection is.** One code: a colour (`colours[].id`), a surface (`surfaces[].id`), a row of
+   `formats[surface]` (its size and thickness) and the code in it. Nothing is combined that the record does not hold:
+   a size and a surface are never put together because both exist in the collection.
+2. **The first selection.** The article the first photograph of the room gallery shows: the first of its `shown[]`
+   rows that has a `code` and no `ref`, where that code is in the size tables. For SensiTerre the hero's first row is
+   «Sabbia 120x120 cm - Matte», **781531**: Sabbia Naturale, Matte - R10 + PTV, 120x120 cm, 9 mm (D-029). Where the
+   first photograph names no such article (147 tile records today), the first code in reading order: the first
+   texture's table, its first surface, its first row, its first colour column with a code.
+3. **«Επαναφορά» / "Reset"** returns to the first selection. It is hidden while the first selection is shown.
+4. **A change of base colour** keeps the texture where that base has it, else takes the first texture of that base
+   in `colours[]` order. A change of texture, or of base, then picks the code by rule 5.
+5. **The code after a change**, among the codes of the new colour, in table order: the same size, thickness and surface;
+   else the same size and thickness; else the same size; else the first code.
+6. **The notice.** When rule 5 changes the size or the thickness, a notice shows: «Το μέγεθος ή το πάχος άλλαξε.
+   Ελέγξτε τη νέα επιλογή πριν ζητήσετε δείγμα.» (`role="status"`). Choosing a code directly shows no notice.
+7. **Only a request attaches.** Changing the selection adds nothing to the request band. «Ζητήστε δείγματα» under the
+   tables adds the chosen article as a chip; the one in the opener adds the collection.
+8. **A missing cell** is never a code. «Ρωτήστε μας» adds a question chip naming colour, surface, size and thickness.
+
+**The acceptance case** (from the proposal's notes, checked against today's record):
+
+- Choose Sabbia, texture Grana, then the code in Smart In&Out - R11 + PTV, 60x120 cm, 20 mm. The selection line, the
+  saved list and the sample request carry **781549**.
+- Then choose Carbone. Carbone Grana has no 20 mm code in that row (the cell asks a question). Rule 5 finds no code of
+  the same size and thickness and takes the same size: **781494**, Smart In&Out - R11 + PTV, 60x120 cm, 9 mm. The
+  notice shows, because the thickness changed. 781549 and 781494 are never treated as the same tile.
+
+## Query parameters of a selection
+
+The selection lives on the page's own address, never on an address of its own. The same address names it on the page,
+in the language links, in the saved list and in a request to the showroom.
+
+**Why the names are short.** The site has one rule for a selection's address: keys of one to three letters, values of
+letters, digits, `.`, `_` and `-` (`inc/enquiry/rules.php`, ported from the earlier site; the pack's selections and
+the configurators already follow it: `col`, `sur`, `t`, `c`, `cc`, `cf`, `a`). A request to the showroom carries the
+address, and the server refuses one outside that rule. The proposal's notes named the parameters `code`, `size`,
+`thickness` and `document`, not knowing the rule; the build uses the site's short names (D-036). A printed size or
+thickness does not fit the rule as printed (spaces, commas, inch marks), so the address carries a key the server makes
+from the printed text and prints into the page; the server turns a key back into exactly one row.
+
+| Parameter | Holds | Example |
+| --- | --- | --- |
+| `col` | The colour's id, `colours[].id` | `sabbia-grana` |
+| `sur` | The surface's id, `surfaces[].id`; `_` for a record without surfaces | `smart-in-out-r11-ptv` |
+| `cod` | The article code | `781549` |
+| `siz` | The key of a printed size, for the comparison's filter or a question | `60x120-cm` (from «60x120 cm») |
+| `thk` | The key of a thickness, made from its English text, for a question | `20-mm`, `8.5-mm` |
+| `doc` | A file of `downloads[]`, for a request: the key of its English label | `sensiterre-catalogue` |
+
+A key is the printed text in lower case, with every run of characters other than `a`–`z`, `0`–`9` and `.` made one
+`-`, and none at either end (`afoideli_tc_key()`). On 13 December 2026, over the 1,126 rows of the 148 tile records, no
+surface had two rows with the same two keys, no key was empty or longer than 60 characters, and every colour id,
+surface id and article code already fitted the rule.
+
+- `?col=sabbia-grana&sur=smart-in-out-r11-ptv&cod=781549#sizes` opens on that selection. The server checks the three
+  together against the record: a code not in that colour and surface, or not in the record, is ignored and the page
+  opens on the first selection. It never guesses.
+- `?siz=60x120-cm` alone opens the comparison filtered to that size.
+- A question's address carries `col`, `sur`, `siz` and `thk`, never `cod`. A request about it is refused unless the
+  keys name exactly one row of that surface where that colour has no code.
+- A file's address is `?doc=<key>`.
+- The language link keeps the query: `/en/collections/florim-sensiterre/?col=…&sur=…&cod=…#range`.
+- Canonical: always the address without a query (below).
+- Anything else in a request (a key the page does not write, a value that names nothing, a key twice) is refused,
+  never repaired.
+
+## Heading outline
+
+The HTML as the server sends it, with no script run:
+
+```
+h1  SensiTerre
+  h2  Χρώματα και υφές / Colours and textures
+    h3  Sabbia (the chosen base colour, or colour)
+    h3  Μεγέθη και κωδικοί / Sizes and codes
+      h4  Naturale / Grana / Rigatino / Cannettato (one per texture; none without textures)
+  h2  Διακοσμητικά και ειδικά τεμάχια / Decors and special pieces
+    h3  one per product card
+  h2  Τεχνικά στοιχεία και αρχεία / Technical data and files
+  h2  Showrooms
+  h2  Ρωτήστε για το SensiTerre / Ask about SensiTerre
+  h2  Το αίτημά σας / Your enquiry (visually hidden)
+```
+
+A section left out takes its heading with it. No heading stands over nothing.
+
+## Labels
+
+Interface words, the same on every page of the family. From the proposal's pages and its "Wording for approval"
+table, built as shown and listed for the owner. Content (names, sizes, codes, the sentence, the alt texts) comes from
+the record and is not here.
+
+| Where | Greek | English |
+| --- | --- | --- |
+| Gallery | Φωτογραφίες της συλλογής | Collection photography |
+| Gallery | Προβολή φωτογραφίας | View photograph |
+| Gallery | Προηγούμενη φωτογραφία / Επόμενη φωτογραφία / Κλείσιμο | Previous photograph / Next photograph / Close |
+| Missing picture | Εικόνα σε αναμονή | Image pending |
+| Facts | Σχεδιαστής (the record's label) / Πάχος / Χρήσεις συλλογής | Designer / Thickness / Collection uses |
+| Uses | Δάπεδα / Τοίχοι / Πισίνες / Πάγκοι | Floors / Walls / Pools / Worktops |
+| Uses, not in the proposal | Εξωτερικοί χώροι | Outdoors |
+| Actions | Ζητήστε δείγματα / Προσθήκη στη λίστα επιλογών / Αίτημα | Request samples / Add to shortlist / Enquiry |
+| Page links | Σε αυτή τη σελίδα: Χρώματα / Μεγέθη και κωδικοί / Προϊόντα / Τεχνικά στοιχεία / Αίτημα | On this page: Colours / Sizes and codes / Products / Technical data / Enquiry |
+| Range | Χρώματα και υφές / Χρώμα / Υφή | Colours and textures / Colour / Texture |
+| Range | Λεπτομέρεια / Λεπτομέρεια υλικού / Επαναφορά | Material detail / Material detail / Reset |
+| Sizes | Σύγκριση μεγεθών / Μεγέθη και κωδικοί | Compare sizes / Sizes and codes |
+| Sizes | Μέγεθος / Όλα τα μεγέθη / Πάχος / Επιφάνεια / Κωδικός | Size / All sizes / Thickness / Surface / Code |
+| Sizes | Κωδικός · Χρώμα / Πίσω στην επιλογή | Code · Colour / Back to selection |
+| Sizes | Επιλέξτε κωδικό για να δείτε το αντίστοιχο πλακάκι. | Choose a code to view the corresponding tile. |
+| Sizes | Το μέγεθος ή το πάχος άλλαξε. Ελέγξτε τη νέα επιλογή πριν ζητήσετε δείγμα. | The size or thickness has changed. Check the new selection before requesting a sample. |
+| Sizes | Ρωτήστε μας | Ask us |
+| Sizes | Για άλλους συνδυασμούς μεγέθους, πάχους και επιφάνειας, ρωτήστε μας. | For other combinations of size, thickness and surface, ask us. |
+| Option states | Δεν διατίθεται / Κατόπιν ερωτήματος | Not available / On request |
+| Products | Διακοσμητικά και ειδικά τεμάχια / N προϊόντα / Εμφάνιση όλων (N) / Εμφάνιση λιγότερων | Decors and special pieces / N products / Show all (N) / Show fewer |
+| Technical | Τεχνικά στοιχεία και αρχεία / Τεχνικά χαρακτηριστικά / Ιδιότητα | Technical data and files / Technical specifications / Property |
+| Files | Ζητήστε το PDF | Request PDF |
+| Request band | Ρωτήστε για το <name> / Το αίτημά σας | Ask about <name> / Your enquiry |
+
+The proposal labels «Λεπτομέρεια» "Material detail" in English for both the button and the dialog. «Εξωτερικοί χώροι» /
+"Outdoors" is the build's, for `outdoor`, which 71 tile records hold and SensiTerre does not; listed for the owner.
+«Δεν διατίθεται» and «Κατόπιν ερωτήματος» are `docs/rules/content.md`'s.
+
+## Pictures and their alternative text
+
+| Kind | Where | Alternative text | Source |
+| --- | --- | --- | --- |
+| Room photograph (hero, card, portraits, wide, gallery) | The room gallery | The record's `alt`: what the room is and what the tile is where the maker's evidence names it («… με δάπεδο SensiTerre Sabbia 120x120 cm Matte»). Written by a person who has looked at the photograph, in the sidecar, in both languages. A photograph whose tile no source names says the room and «SensiTerre», not a colour | Sidecar `media.*.alt` |
+| The same, as a link | The gallery's link | `aria-label` «Προβολή φωτογραφίας · <alt>» | Label and record |
+| Base-colour slab and texture swatch | The palette | Empty (`alt=""`): the colour's name is text beside it | – |
+| Material picture | Beside the tables | «<base> · <texture>» («Sabbia · Naturale»), or the colour's name without textures | `colours[].base`, `.texture`, `.name` |
+| Product picture | The product cards | The product's `media.card.alt`, which names the product and its kind («Cubo Cotone-Rosato-Mattone, διακοσμητικό») | Product record |
+| Logo, icons | Shared parts | Empty, beside their names | – |
+
+The proposal's notes ask to check one product: Onda 5's card picture's file name says Carbone and its alt text says
+Amaranto. That is in the product record, not this page's; it is listed for the owner.
+
+## Fields that look alike
+
+- **`colours[].group` is not the base colour.** On 6 tile records (five of Kronos and Kronos Giant) it is the same word
+  on every colour, the source's word for its options: «Εκδοχές», «Υφές», «Επιφάνειες». The page groups only by
+  `colours[].base`. Read `group` only as the earlier template did, if at all.
+- **`colours[].texture` is not a surface.** SensiTerre's texture Cannettato and its surface Canneté are different
+  fields, printed by Florim in different places. A texture groups colours; a surface groups the rows of `formats`.
+- **`facts` and `keyFacts`.** `keyFacts` are label and value rows; `facts` are lines without a label.
+- **`summary` and `intro`.** The opener shows `summary`. `intro` (two sentences) is not shown on this page: the
+  proposal drops it. It stays the record's, for other pages and the description.
+- **The colour's swatch and `material`.** `colours[].swatch` is the picture of the colour. `material[colour][surface]`
+  is a close-up per colour and surface; the approved page does not use it.
+
+## Sparse records to test on
+
+| Record | What it holds | What it tests |
+| --- | --- | --- |
+| `kronos-crush` | Name, brand, a sentence, two room photographs (card and hero the same file) and two portraits, the use «floor», and `enquiry.types` `info` only. No colour, size, code, fact, key fact, technical table, file or product | Every optional section left out; the gallery's repeated picture; the opener's action as «Αίτημα» |
+| `kronos-talco` | One colour, no surfaces (key `_`), one row with one code, six products, no technical table, no files, no uses | One colour shown plainly; the table without surfaces; products without a technical section |
+| `kronos-giant` | Eight colours whose `group` is «Υφές» on each, no surfaces, one row with no code at all, no products, files or technical table | `group` not read as a base colour; a row of questions |
+
+## The other tile collections
+
+Read from the 148 records with `category: tiles` on 13 December 2026. "Has it" counts the records where the field
+gives at least one value.
+
+| Field the page reads | Has it | Shapes that differ from SensiTerre's |
+| --- | --- | --- |
+| `sub` | 83 | 65 have none: the trail goes from the category to the name |
+| `summary`, `intro` | 148 | All in review; none begins with «[PLACEHOLDER]» |
+| `keyFacts` | 147 | Labels seen: Material 122, Sizes 104, Size 34, Line 12, Author 12, Designer 10, and four others once |
+| `facts` | 147 | 147 count lines, 9 measures, 104 sentences |
+| `thickness` | 138 | 39 hold a decimal number (8.5); none is text |
+| `applications` | 137 | `outdoor` on 71, which the proposal does not draw |
+| `media.hero` | 148 | All with a file and cleared rights |
+| `media.card` | 148 | The same file as the hero on 2 (kronos-crush, kronos-giant) |
+| `media.portraits` | 7 | |
+| `media.wide` | 67 | |
+| `media.gallery` | 0 | New; SensiTerre's 49 are waiting (below) |
+| `colours` | 147 | None on kronos-crush; one on 5; up to 34 (14 records with 14 or more) |
+| `colours[].swatch` | 146 all, 1 none | kronos-block has no swatch at all |
+| `colours[].status` other than documented | 0 | |
+| `colours[].group` | 6 | The same word on every colour (see "Fields that look alike") |
+| `colours[].base`, `.texture` | 1 | SensiTerre only |
+| `surfaces` | 126 | 22 have none and key `formats` and `material` by `_`; up to 8 surfaces |
+| `formats` rows | 138 | 10 have none; up to 37 rows; 85 have rows where some colour has no code; 2 have a row with no code at all |
+| `formats[].label`, `.note`, `.grip`; `formatLegend` | 1 | mutina-din |
+| A surface with no rows | 1 | mutina-faces-figures |
+| `material` | 77 | Not used by the approved page |
+| `technical` | 137 | One column on 65, several on 72 |
+| `downloads` | 139 | All offered on request; none has a file |
+| Products | 124 | 24 have none; up to 15. Types: Decor 204, Mosaic 95, Skirting board 74, Step 40, and 25 others |
+| `enquiry.types` | 148 | `samples` and `info` on 146; `info` only on kronos-crush; with `project` on mutina-faces-figures |
+| `flags` | 7 | Held back from publishing until settled |
+| `seo` | 0 | |
+| Options other than colours | – | No tile record's options are its finishes. The 22 without surfaces include Kronos's, whose options are versions or textures as colours |
 
 ## Field map
 
-Drafted 13 December 2026, ahead of the page's design: this is step 3 of `docs/page-workflow.md`, which reads the
-records and not the design. It maps the logical fields of the table above and the keys of `CATALOGUE_FIELDS.md` onto
-the record schema as it stands (`lib/content/schemas/records.ts` and `shared.ts`). Nothing in it is approved. Every
-count and example is read from `content/collections/florim-sensiterre.json`, its eleven product records and
-`scraping/FLORIM/SENSITERRE/data/`, in this repository only. None was checked against Florim's site or files.
+Step 3 of `docs/page-workflow.md`, brought up to the approved page. Each piece the page shows, with its outcome:
+**Exists** (the record holds it), **Derived** (computed from the record), **New, the maker states it**, **New,
+editorial** (Afoi Deli writes it), **Unknown** (no source states it: the page shows nothing).
 
-Below, "the owner's draft" is the table above together with `CATALOGUE_FIELDS.md`. It is not a designer's proposal:
-those are in `docs/design/proposals/`.
-
-The outcomes are those of `docs/page-workflow.md`: **Exists**, **Derived**, **New, the maker states it**, **New,
-editorial**, **Unknown**. A fact marked "collected" is already in `collected.json`: carrying it needs a change to the
-schema and to the digest, not a new visit to Florim. "Never collected" means the collector changes too, and SensiTerre
-is collected again.
-
-### In short
-
-- **Ready now.** The record already holds, in Greek and English: the name, the maker (Florim), a one-line summary and a
-  two-sentence introduction.
-- 16 colours, each with its swatch picture (six colours, some also in a textured surface: Grana, Rigatino, Cannettato).
-- 6 surfaces, and 9 sizes in 21 rows by surface, with 120 article codes and thicknesses of 6, 9 and 20 mm.
-- 11 extra pieces as products of their own (8 decors, a step, a skirting board, an L-shaped corner), with 74 more codes.
-- A technical table of 22 test rows in 6 columns; 2 room photographs; 2 files, both «on request»; uses: floor, wall,
-  pool, worktop.
-- **Small new work** (Florim prints it, our collector saved it, the record does not carry it yet): 49 more room
-  photographs, the material, which use each surface suits, the five certificates. Each needs a change to the record's
-  rules (the "schema") and to the step that writes records (the "digest"); no new visit to Florim.
-- **Bigger new work**: packing (pieces and m² per box) was never collected. The collector, the schema and the digest
-  change, and SensiTerre is collected again.
-- **Afoi Deli would write**: questions and answers, page titles for search (the record has room for them; SensiTerre
-  has none).
-- **No source gives**: barcodes (GTIN), the tiles' exact made sizes, photo credits, stock. They stay off the page.
-
-### Section by section
-
-| Section | Proposed field | Outcome | Where it is in the record | What SensiTerre holds |
+| Section | Piece | Outcome | Record path | SensiTerre |
 | --- | --- | --- | --- | --- |
-| Identity and introduction | `name` | Exists | `name`, one string for both languages | «SensiTerre» |
-| Identity and introduction | `brand_id` | Exists | `brand`, naming `content/brands/florim.json` | `florim`; the brand record's legal name is Florim S.p.A. SB |
-| Identity and introduction | `summary` | Exists | `summary.el`, `summary.en`; the longer text is `intro.el`, `intro.en` | One sentence; an introduction of two sentences, its Greek translated and awaiting review (`unknown`) |
-| Identity and introduction | `category_ids` | Exists | `category`, `sub`: one value each, not a list | `tiles`, `terracotta` |
-| Identity and introduction | Head facts (not in the owner's draft) | Exists | `keyFacts[]` (label, value), `facts[]` | 2 key facts (Designer: Matteo Thun & Partners; Sizes: the nine sizes in one line); 2 fact lines («6 colours», «6 mm, 9 mm and 20 mm»), written in the sidecar |
-| Lead image | Asset with role `hero` | Exists | `media.hero`, an `ImageRef` (`src`, `width`, `height`, `alt`, `caption`, `position`, `rights`, `shown`) | `gallery-14.webp`, 1600×1066, alt text in both languages, rights `cleared`; no caption, no `shown` rows |
-| Lead image | Crop and focal point | Exists | `media.hero.position` | Not set |
-| Lead image | Card picture (not in the owner's draft) | Exists | `media.card` | `gallery-13.webp`, 1066×1600 |
-| Gallery | Ordered `asset_ids` | Exists | `media.portraits` (a pair) and `media.wide`; a collection has no longer list | Neither is set: the record has the card and the hero only |
-| Gallery | A longer gallery | New, the maker states it | A new list under `media`; collected | `collected.json` holds 51 room photographs (`images[]`, kind `ambient`), each with a title such as «FLORIM - SensiTerre - 01» and no caption; none has its width or height collected; the record uses 2. Decided: the page shows them all (D-023) |
-| Gallery | Captions | Exists | `ImageRef.caption`, and «Στη φωτογραφία» rows in `ImageRef.shown[]` | None. The sidecar sets `caption: "none"` for both; the collector found no printed caption on any of the 51 |
-| Gallery | Applicable IDs | Exists | `ImageRef.shown[].ref` | None set. `collected.json` holds Florim's list of products shown for 46 images (`images[].shown`), left out by the sidecar |
-| Colour and finish options | `colour_id` | Exists | `colours[].id`, `colours[].name` | 16 colours, each a colour in a texture as Florim names it (Cotone, Cotone Grana, Sabbia Rigatino, Sabbia Cannettato …) |
-| Colour and finish options | `finish_id` | Exists | `surfaces[].id`, `surfaces[].name`, `surfaces[].thickness[]` | 6 surfaces: Matte - R10 + PTV, Matte, Smart In&Out - R11 + PTV, Smart In&Out, Matte - R10, Canneté; none has a `desc` |
-| Colour and finish options | Associated assets | Exists | `colours[].swatch`; `material.<colour>.<surface>.src` | 16 swatches; 16 close-ups, one surface for each colour |
-| Colour and finish options | Option state | Exists | `colours[].status`: `documented`, `unavailable` or `unknown` | 16 documented, none unavailable, none unknown |
-| Colour and finish options | Colour heading | Exists | `colours[].group` | Not set. `collected.json` holds six headings (Cotone, Sabbia, Rosato, Mattone, Amaranto, Carbone), left out by the sidecar |
-| Sizes and technical table | Dimensions | Exists, as printed | `formats.<surface>[].format` | 21 rows, 9 sizes, for example «120x120 cm», «Esagono 22x20 cm» |
-| Sizes and technical table | Thickness | Exists | `formats.<surface>[].thickness`; also `surfaces[].thickness[]` and `thickness[]` | 6, 9 and 20 mm |
-| Sizes and technical table | Supplier codes | Exists | `formats.<surface>[].codes.<colour>` | 120 codes, none null. Six brick codes (787112 to 787115, 787117, 787118) are withheld, each with a sentence in `unknown` |
-| Sizes and technical table | A documented combination | Exists | One cell of `formats`: a surface, a row, a colour | 120 |
-| Sizes and technical table | Test results | Exists | `technical.columns[]`, `technical.rows[]` (`label`, `norm`, `values[]`), `technical.source` | 22 rows in 6 columns (6 mm; 8,5 mm; 9 mm MATTE; 9 mm CANNETÉ; 9 mm GRIP; 20 mm): 132 cells, 8 blank as printed, 1 unknown (deep abrasion at 20 mm) |
-| Sizes and technical table | Size legend | Exists | `formatLegend[]` | Empty |
-| Products and special pieces | Related `product_id` records | Exists | On each product, `collection: "florim-sensiterre"`; the collection holds no list | 11 products: 8 of type Decor, and Step, Skirting board, L-shaped element |
-| Products and special pieces | Their sizes and codes | Exists | Product `formats[].format`, `formats[].thickness`, `formats[].codes.<finish>`, `finishes[]` | 74 codes, one size row each (Step «33x120x3», 9 mm; Onda 5 «5,7x23,2», 8.5 mm) |
-| Products and special pieces | Their pictures | Exists | Product `media.card`, `gallery[]` | 40 pictures across the 11; `imageMode` isolated |
-| Products and special pieces | Their summary | Exists | Product `summary` | Null on all 11: Florim prints none |
-| Downloads | Files with role `technical_sheet` or `catalogue` | Exists | `downloads[]` (`label`, `type`, `sizeBytes`, `languages`, `source`, `status`, `file`) | 2: the catalogue and the technical features; both `status: request`, `file: null` |
-| Downloads | The role itself | New, the maker states it | No field: `type` is the file format (`PDF`); collected as `documents[].kind` | Kinds collected: catalogue 1, technical 1, certificate 5. The certificates (3 LEED, 2 declarations of performance) are in `sources`, not in `downloads` |
-| Downloads | Role `drawing` | New, the maker states it | No field; collected | 3 drawings collected as images (kind `drawing`), none as a file |
-| Useful answers | Where it can be used | Exists | `applications[]`, from a closed list (floor, wall, outdoor, pool, worktop) | floor, wall, pool, worktop: one list for the whole collection |
-| Useful answers | `application_claims` with their scope | New, the maker states it | A new field; collected | 15 statements in `collected.json` (`applications[]`, for example «CANNETTATO: Rivestimento / Wall»); the sidecar maps each to uses and drops its scope |
-| Useful answers | Editorial explanation | Exists | `editorial` (one block: title, body, image, link) | Not set |
-| Useful answers | Questions and answers | New, editorial | A new list, written by Afoi Deli in the sidecar | None |
-| Enquiry | Enquiry types | Exists | `enquiry.types[]` | `samples`, `info` |
-| Enquiry | Collection and product IDs | Exists | `id`; product `id` | `florim-sensiterre`; 11 products |
-| Enquiry | Variant ID | Derived | The article code of the chosen cell, `formats.<surface>[].codes.<colour>` | 120 codes on the collection, 74 on products |
-| Enquiry | Current option selection | Derived | The visitor's choice among `colours`, `surfaces` and the `formats` rows | Nothing stored |
+| Breadcrumb | Category, sub-category, name | Exists | `category`, `sub`, `name` | tiles, terracotta, SensiTerre |
+| Opener | Room photographs, first two | Exists | `media.hero`, `media.card` | Two, each with alt text in both languages and cleared rights |
+| Opener | Room photographs, the rest | New, the maker states it (picture); New, editorial (alt text) | `media.gallery[]` (D-028) | None yet: 49 collected by Florim's page, waiting for the owner's computer (below) |
+| Opener | The gallery's order | Derived | Slot order, then `media.gallery[]` order | Hero, card |
+| Opener | Caption under the photographs | Exists | `media.*.caption`, `media.*.shown[].role`, `.product`, `.size` | Florim's list as printed, no role: «Sabbia 120x120 cm - Matte · Listel Rosato - Matte» |
+| Opener | The article a photograph shows | New, the maker states it | `media.*.shown[].code`, with `.ref` for a product's article (D-029) | Hero and card: 781531, and 781828 of Modulo listello |
+| Opener | A role for a row («Δάπεδο») | Unknown for Florim; New, editorial if the owner wants it | `media.*.shown[].role` | None: Florim prints no role |
+| Selection | The first selection | Derived | The first photograph's first `shown[]` row with a code, else the first code | 781531 |
+| Opener | The maker | Exists | `brand` → brand `name` | Florim |
+| Opener | One sentence | Exists | `summary` | Translated, awaiting review |
+| Opener | Designer and other key facts | Exists | `keyFacts[]` | Matteo Thun & Partners |
+| Opener | Πάχος | Derived | `thickness[]` | 6, 9 and 20 mm |
+| Opener | Collection uses | Exists | `applications[]` | floor, wall, pool, worktop |
+| Opener | Sentence facts | Exists | `facts[]` | None (a count and a measure) |
+| Opener | Actions | Exists | `enquiry.types`, `id` | samples, info |
+| Range | Base colours | New, the maker states it | `colours[].base` (D-028) | Six: Florim's colour headings |
+| Range | Textures | New, the maker states it | `colours[].texture` (D-028) | Four: the catalogue's surfaces; the tie of the six plain colours to Naturale is read from Florim's article names (below) |
+| Range | Colour names, swatches, states | Exists | `colours[].name`, `.swatch`, `.status` | 16, all documented |
+| Range | Material picture | Exists | `colours[].swatch` | 16 |
+| Sizes | Tables by texture | Derived | `colours[].texture`, `formats` | Four tables |
+| Sizes | Surfaces | Exists | `surfaces[].id`, `.name` | 6 |
+| Sizes | Size, thickness, code | Exists | `formats.<surface>[].format`, `.thickness`, `.codes.<colour>` | 21 rows, 120 codes |
+| Sizes | A question in a missing cell | Derived | A row the table shows with no code for the colour | 4 cells (Amaranto and Carbone Grana, 20 mm) |
+| Sizes | Status of a missing combination | Unknown | – | The record cannot tell a documented absence from silence; the page asks |
+| Sizes | Distinct sizes for the filter | Derived | `formats.*[].format` | 9 |
+| Selection | The chosen article | Derived | One cell of `formats` | – |
+| Products | Cards | Exists | Product `collection`, `slug`, `name`, `type`, `formats[0].thickness`, `media.card` | 11 |
+| Technical | Table and source | Exists | `technical` | 22 rows, 6 columns |
+| Files | Labels, type, source, status | Exists | `downloads[]` | 2, on request |
+| Request | Collection, article, question | Derived | `id`, the selection | – |
+| Uses by surface | – | New, the maker states it; not added (not decided) | – | 15 scoped statements in `collected.json` |
+| Packing, GTIN, made sizes, photo credits, stock | – | Unknown | – | Off the page |
 
-### The other proposed keys
+### Where each new value comes from
 
-Covered in the table above: `name`, `brand_id`, `summary`, `category_ids`, `asset_ids`, `colour_id`, `finish_id`,
-`test_results`, `application_claims`, `supplier_code`. The outcomes were made for facts. Some rows below describe
-provenance or system data; for them the nearest outcome is given and the note says so.
+- **Base colour.** Florim's collection page prints its 16 colour cards under six headings; the collector kept each
+  card's heading in `collected.json` as `colours[].group`. The sidecar's `bases` turns them into `colours[].base`. The
+  maker states it.
+- **Texture.** Florim's catalogue names the four surfaces «Naturale, Grana, Rigatino and Cannettato» (`collected.json`,
+  `collection.features`). Ten colour names print Grana, Rigatino or Cannettato. The six plain names (Cotone, Sabbia …)
+  print none: their tie to **Naturale** is read from Florim's own article names, which print «NAT» on every tile of
+  those six but the six withheld bricks («SENSI TERRE COTONE NAT 120x120 RET») and on none of the others, and from their colour-card titles («…
+  120x120 Naturale 9 mm - 781530»). Florim does state the name Naturale; it does not print «Cotone Naturale» as a
+  colour's name. The sidecar's `textures` states each tie with its proof. Nothing is cut out of a colour's name.
+- **The article a photograph shows.** Florim's page data lists, for 46 of its 51 room photographs, the articles each
+  shows, by the article's title (`collected.json`, `images[].shown`). The sidecar's `pictured` carries that list whole
+  and in order and gives a row the code of the one article titled so; the digest checks the title against
+  `collected.json`'s `articles[]` and refuses a code where no article or several carry the title, and a code that is
+  neither the collection's nor one of its products'. An entry that matches no article, or several, stays printed text
+  with no code: 13 of the 93 entries over the 51 photographs match two articles. An entry that is an article of a
+  product («Listel Rosato - Matte», 781828, a row of the Modulo listello decor) gets the product as `ref`. No role is
+  written: Florim prints none. The maker states it.
+- **Gallery.** Florim's page publishes 51 room photographs; `collected.json` lists them (`images[]`, kind `ambient`)
+  with no pixel size and no caption. Their alternative text is Afoi Deli's, written while looking at each one.
 
-| Key | Outcome | Where it is, or what it would take | Note |
-| --- | --- | --- | --- |
-| `id` | Exists | `id`, the file's name | `florim-sensiterre` |
-| `entity_type` | Derived | The folder and schema of the record; the import writes `_afd_type` | No field in the record |
-| `collection_id` | Exists | Product `collection` | Set on all 11 |
-| `product_id` (of a variant) | Derived | A code belongs to the collection (its `formats`) or to the product whose `formats` hold it | There is no variant record |
-| `slug.el`, `slug.en` | Exists, in another shape | One `slug` for both languages; English under `/en/` | See below, (d) |
-| `description.el`, `description.en` | Exists | `intro.el`, `intro.en`; `editorial.body` | Two sentences; no editorial block |
-| `gtin` | Unknown | Nothing | No collected source for SensiTerre prints one, and `collected.json` has no such field |
-| `material` | New, the maker states it | Collected: `articles[].productionType` | «Fine porcelain stoneware» on 120 articles, «Glazed porcelain stoneware» on 6, none on 74; today only in the summary's words |
-| `source_refs` | Exists | `sources[]`, one list for the record | 8 sources |
-| `content_status` | Exists, in another shape | `status`: placeholder, review, published | `review`; see (e) |
-| `layout_id` | Derived | From `category` (`docs/rules/design.md`, collection pages) | `tiles` takes the tile layout |
-| `section_order` | New, editorial | A new field, set by the owner | `docs/rules/design.md` keeps one order; see (f) |
-| `seo.title`, `seo.description` (and `.el`, `.en`) | Exists | `seo.title`, `seo.description`, optional, both languages | Not set. The pack page uses «SensiTerre · Αφοί Δελή Ε.Ε.» and the summary |
-| `seo.social_image_id` | Derived | From `media.hero` or `media.card` | The pack page's Open Graph values are empty |
-| `seo.indexing` | Derived | From `status` and the site's stage | The theme sends noindex while the stage is not production (`inc/head.php`, `inc/router.php`) |
-| `seo.canonical_target_id` | Derived | From `slug` and the language | The pack page gives its own address as canonical, with Greek, English and x-default alternates |
-| `seo.schema_profile` | Derived | From the record type | The pack page carries no structured data |
-| `dimensions.shape` | New, the maker states it | A new field | The one shape word printed is «Esagono», inside the size text; `collected.json` holds it the same way |
-| `dimensions.width_mm`, `dimensions.length_mm` | Derived | Parsed from `formats.<surface>[].format` | Only if the owner allows a conversion: see (c). «Esagono 22x20 cm» does not say which figure is width |
-| `dimensions.depth_mm`, `dimensions.height_mm` | Unknown | Nothing | Step «33x120x3» and L-shaped element «20x40x6» print a third figure without naming it |
-| `dimensions.diameter_mm` | Unknown | Nothing | No SensiTerre piece is printed as round |
-| `dimensions.thickness_mm` | Exists | `formats.<surface>[].thickness`, a number of millimetres | 6, 8.5 (products), 9, 20 |
-| `dimensions.kind` | Unknown | Nothing | The collector has `realSize`; it is null on all 22 size rows and 200 articles |
-| `dimensions.original` | Exists | `formats.<surface>[].format`, as printed | Inch sizes are collected (`sizeInch`) and left out by the sidecar |
-| `surface_profile` | Exists, under another name | Inside `colours[].name` (Grana, Rigatino, Cannettato) and `surfaces[].name` (Canneté) | No field of its own |
-| `packing` | New, the maker states it | Never collected: `CollectedSchema` has no packing field | Whether Florim's catalogue prints it is not established here: the PDFs are not in this checkout |
-| `compatible_product_ids` | Derived | Products whose `collection` is this record; product `related[]` exists for explicit links | `related` is empty on all 11 |
-| `availability` | Unknown | Nothing | No source gives it, and `CLAUDE.md` forbids stock; the page prints the fixed sentence of `docs/rules/content.md` |
-| Source `id` | Derived | A source is its entry in `sources[]`, known by its `file` or `url` | Provenance |
-| Source `url` | Exists | `sources[].url` | 8 of 8 |
-| Source `publisher` | Exists, in another shape | Inside `sources[].label` («FLORIM, …») | Provenance |
-| Source `retrieved_at` | Exists | `sources[].retrieved` | 2026-11-20 on all 8 |
-| Source `document_title` | Exists | `sources[].label`; `downloads[].label` | |
-| Source `document_version` | New, the maker states it | Not collected as a field | Seen only in file names: «Aggiornamento_06_2026», «rev.0-2026» |
-| Source `locator` | Exists | `sources[].page`; `technical.source` | 1 of 8 sources («PDF pages 1, 2, 3, 4»); the table's source names a page per column |
-| Fact `field_path`, `source_refs` | New, the maker states it | Schema and digest change | Provenance. `collected.json` holds a `sourceUrl` on each entry («SENSITERRE-Technical-Features.pdf#page=1») |
-| Fact `original_value` | Exists | The stored value is the printed one | Sizes, codes and technical cells as printed |
-| Fact `verification_state` | Exists, in another shape | `status`, `unknown[]`, `flags[]`; a null cell is unread | `review`, 12 `unknown` sentences, no `flags` |
-| Asset `id` | Derived | The picture's path, `src` | `generated/media-manifest.json` lists 18 SensiTerre collection pictures and the products' 40 |
-| Asset `source_url` | New, the maker states it | Collected: `images[].url` | Florim's file address is not in the record |
-| Asset `role` | Exists, by slot | `media.card`, `media.hero`, `media.portraits`, `media.wide`, `colours[].swatch`, `material…src`, product `gallery[]` | The collector's `kind` (ambient, detail, swatch, drawing) is not carried |
-| Asset `applies_to_ids` | Exists | `ImageRef.shown[].ref` | Not set; the alt text names Sabbia 120x120 cm Matte |
-| Asset `mime_type` | Derived | From the file's extension | `.webp` on all 18 collection pictures |
-| Asset `width_px`, `height_px` | Exists | `ImageRef.width`, `ImageRef.height` | Set on both photographs; a swatch is a path with no size |
-| Asset `checksum` | Derived | `generated/media-manifest.json` (`sha256`), written by `npm run media:manifest` | Outside the record |
-| Asset `alt.el`, `alt.en` | Exists | `ImageRef.alt` | Both photographs; swatches have none |
-| Asset `caption.el`, `caption.en` | Exists | `ImageRef.caption` | Not set |
-| Asset `credit` | Unknown | Nothing | No collected image carries a credit; the content rules forbid inventing one |
-| Asset `usage_note` | Exists | `ImageRef.rights`, `ImageRef.rightsSource` | `cleared`, by the owner's statement of 2026-11-20 |
-| Asset `source_ref` | New, the maker states it | Collected: `images[].pageUrl`, `images[].sourceUrl` | Provenance |
-| Mapping `wp_attachment_id` | Derived | Would be written by an import that uploads pictures | None today: pictures are files, not Media Library items; see (g) |
-| Mapping `local_url` | Exists | `ImageRef.src`, a path under the media base | |
-| Mapping `import_state` | Derived | `npm run media:pull --dry-run` lists missing files | Outside the record |
+## Search and publication
 
-### Where the owner's draft and the records differ in kind
+From part 4 of the proposal's notes and `docs/design/SEO_MEDIA.md`. **Decided** means the owner or a rule he approved
+says so; **pending** means it awaits him; the build does what is written meanwhile.
 
-**(a) Variants and option states.** `CATALOGUE_FIELDS.md` proposes a Variant record per combination. The records have
-none: a combination is a cell of `formats`, keyed by surface, one row per size and thickness, one code per colour. Three
-option states exist (`documented`, `unavailable`, `unknown`), but only on a colour or finish (`colours[].status`), not
-on a size row. The pack page's size matrix has 54 cells, nine sizes by six surfaces. It prints a dash, read out as
-«δεν διατίθεται» (not available), in each of the 35 where the record has no row for that size and surface, and
-explains the dash in one line under the table. `docs/rules/content.md` keeps «unavailable» for a combination the source
-says does not exist, and «unknown» where it is silent. The records do not say which applies to those cells.
-
-**(b) Assets and sources.** The owner's draft has Asset and Source records with ids. The records store each picture inline
-as an `ImageRef` (path, size, alt text, caption, rights, `shown` rows) and give each record one `sources` list, with
-no link from a single fact to its source. `collected.json` keeps a `sourceUrl` per entry; the record does not.
-
-**(c) Millimetres against values as printed.** `CATALOGUE_FIELDS.md` proposes storing sizes as millimetre numbers
-beside the printed text, and calls this "a draft engineering choice". `docs/rules/content.md` says "Supplier values are
-stored and shown as printed. Never round or convert them." These two disagree, and the owner's word is needed. Today
-the records keep sizes as printed text («120x120 cm», «5,7x23,2», «Esagono 22x20 cm») and thickness as a number of
-millimetres where the maker prints «N mm» (`Thickness` in `shared.ts`): Onda 5 and Onda 7 store theirs as the number
-8.5, which the technical table's heading prints «8,5 mm».
-
-**(d) Slugs.** The owner's draft has `slug.el` and `slug.en`. A record has one `slug`; the English page is the same address
-under `/en/`.
-
-**(e) Status.** The owner's draft has `content_status` with four values: draft, reviewed, published, archived. A record has
-`status` with three: placeholder, review, published. A record removed from `content/` is retired by `wp afd retire`
-(D-012), not marked archived.
-
-**(f) Layout.** The owner's draft has `layout_id` and `section_order` per record. The records have neither: a collection
-page takes the layout of its `category` (`docs/rules/design.md`, "Pages"), and its sections keep one order.
-
-**(g) Where records are edited.** The "Future WP control" column of the owner's draft and `CATALOGUE_FIELDS.md` assume
-editing in WordPress Admin with a Media Library. D-002 says records in Git are the source and no specification is
-edited in wp-admin; D-015 records the conflict. The owner settled it on 13 December 2026: only in the repository
-(D-021).
-
-**(h) SEO keys.** `metaShape` in `shared.ts` gives every record an optional `seo` object with `title` and `description`
-in both languages, nothing more. Social image, indexing, canonical and schema profile have no field: they follow from
-the record, its status and the site's stage.
-
-**(i) Uses and test results.** The owner's draft keeps the scope of each application claim and ties each test result to the
-finish or variant it covers. The record's `applications` is one list for the whole collection, and the technical
-table ties a value to a column heading as printed («9 mm GRIP»), not to a surface id.
-
-### What the page prints today
-
-Read from the table "What the collection page shows from a record" in `scraping/README.md`, from the pilot record, and
-from the Greek pack page for `/collections/florim-sensiterre` (`web/wp-content/themes/afoideli/data/pages-el.pack`),
-extracted as data by a helper outside the repository. The page was not rendered in a browser. In reading order:
-
-| Section on the pack page | Record fields | For SensiTerre |
+| Decision | Requirement for this family | State |
 | --- | --- | --- |
-| Breadcrumb | `category`, `sub` | Shown: Αρχική, Πλακάκια, Όψη terracotta, SensiTerre |
-| Opener: hero, brand, name, introduction, action | `media.hero`, `brand`, `name`, `intro`, `enquiry.types` | Shown; the action reads «Ζητήστε δείγματα», with «Προσθήκη στη λίστα επιλογών» |
-| Page index «Σε αυτή τη σελίδα» | Built from the sections present | Shown: five links |
-| «Η συλλογή»: card photograph and facts | `media.card`, `facts`, `keyFacts`, `thickness`, `applications`, the products' count | Shown: the line «6 mm, 9 mm και 20 mm», Designer, Χρώματα 6, Πάχος 9 / 20 / 6 mm, Προϊόντα 11, the sizes, Χρήση |
-| Range «Χρώματα και επιφάνειες», tab Χρώματα | `colours`, `surfaces`, `material` | Shown: the explorer, 16 colours |
-| Range, tab «Μεγέθη και πάχη» | `formats`, `formatLegend` | Shown: 9 sizes by 6 surfaces |
-| Swatch group | `colours`, `surfaces` | Not shown: the explorer stands in its place |
-| Options heading from `colours[].group` | `colours[].group` | Not shown: not set |
-| Configurator | A slot for the slug | Not shown: SensiTerre has none |
-| Products | Products whose `collection` is this record | Shown: 11 cards, the first 8, then «Εμφάνιση όλων (11)» |
-| Editorial split | `editorial` | Not shown: not set |
-| «Τεχνικά στοιχεία και αρχεία», beside Showrooms | `downloads`, `technical` | Shown: 2 files offered on request; the table in one closed disclosure |
-| «Παρόμοιες συλλογές» | Other collections | Heading shown; its grid is empty in the pack |
-| Enquiry band «Ρωτήστε για το SensiTerre» | `enquiry.types` | Shown |
+| Page identity | The page is the collection: one manufacturer's collection, named with its maker. Afoi Deli is the distributor, never the maker | Decided (`SEO_MEDIA.md`) |
+| Title | Pattern `{Name} · {Brand} · Αφοί Δελή`; `seo.title` overrides it where the pattern reads badly. The blueprint's words: "Title and description are computed from the record by pattern. The record's `seo` is an override, written only where the pattern reads badly." | Pending (open question 8) |
+| Description | `summary` plus the first fact, except where the first fact is a count or a measure (the lines the facts list hides): then `summary` alone. `seo.description` overrides it | Pending (open question 8) |
+| The one h1 and the headings | The outline above, in the HTML before any script | Decided (proposal, `docs/rules/design.md`) |
+| Facts in the HTML | Name, maker, sentence, facts, all colours and textures, all size rows and all codes, product links, the technical table and the file list are in the HTML the server sends. Disclosures hold their content in the HTML | Decided (D-025, proposal) |
+| Canonical | The page's own address in its language, without a query: `https://afoideli.gr/collections/<slug>/` and `…/en/collections/<slug>/` | Decided (`SEO_MEDIA.md`) |
+| Other language | `hreflang` `el`, `en` and `x-default` (Greek), each to the other's address | Decided (`SEO_MEDIA.md`) |
+| Selections | Query parameters on the same address, never in the sitemap, canonical to the address without a query | Decided (proposal, `SEO_MEDIA.md`) |
+| Indexing | `noindex` while the site's stage is not production or the record's `status` is not `published`; a record with `flags` is not published | Decided (theme `inc/head.php`, `docs/rules/content.md`) |
+| Sitemap | Published collections, both languages, no query addresses | Decided; built with the site's sitemap, later |
+| Structured data | A `CollectionPage` for the page, with its name, `description` (the summary), `image` (the hero), `url` and `inLanguage`, and `about` naming the collection and its maker (a `Brand` with the maker's name); and a `BreadcrumbList` matching the trail. No `Product`, `ProductGroup`, `Offer`, price, availability, rating or GTIN. Article codes are not marked up | Pending: the type is the build's reading of `SEO_MEDIA.md` ("avoid treating an entire catalogue as one purchasable SKU"); the template's builder checks it in a validator |
+| Who prints the head tags | The theme, not SEOPress, for this family's title, description, canonical, `hreflang` and structured data: one owner for each (`SEO_MEDIA.md`) | Built; awaiting the owner (D-031) |
+| Social picture | `og:image` from `media.hero`, else `media.card` | Built; pending the owner |
+| Pictures | Real `img` elements with `width`, `height` and the alt text of "Pictures"; the first loaded at once, the rest lazily | Decided (D-025, `SEO_MEDIA.md`) |
+| Links | The brand page, the category and sub-category pages, every product page, as links | Decided |
+| `llms.txt` | Not this family's | Decided: later, for the site |
 
-The README places the facts in the head; the pack page sets them in their own section, «Η συλλογή». By the README,
-Πάχος shows when no fact line gives the thickness; the pack page shows both the line and Πάχος, in the record's
-order 9, 20, 6. SensiTerre has products, so no line under the action lists what is missing. The English pack page was
-not opened.
+**What the patterns give for the pilot** (pending; for the owner to read):
 
-### Today's page and the search rules
+| | Greek | English |
+| --- | --- | --- |
+| Title | SensiTerre · Florim · Αφοί Δελή | SensiTerre · Florim · Afoi Deli |
+| Description | Πορσελανάτο εμπνευσμένο από τον κόσμο του πηλού, σε έξι ζεστά χρώματα και τέσσερις επιφάνειες, Naturale, Grana, Rigatino και Cannettato. | Porcelain stoneware inspired by the world of clay, in six warm colours and four surfaces, Naturale, Grana, Rigatino and Cannettato. |
 
-Measured on 13 December 2026 for D-025, on the Greek page the pack draws for SensiTerre: its HTML as the server sends
-it, before any script runs, saved by `npm run preview -- --save`; and its head as WordPress prints it on a scratch
-site. It shows what a new design keeps and what it must put right.
+"The first fact" is read as `facts[0]`. SensiTerre's is «6 χρώματα» / "6 colours", a count, so the description is the
+summary alone: 136 characters in Greek, 131 in English. A record whose first fact is a sentence («Every size rectified
+(single caliber)») gets the summary, a space and that sentence. The English name of the business, "Afoi Deli", is the build's reading of how the site names
+itself in English; the blueprint gives the Greek only. Today's pack title is «SensiTerre · Αφοί Δελή Ε.Ε.».
 
-| Rule of `docs/design/SEO_MEDIA.md` | Today's page |
-| --- | --- |
-| One `h1`, and headings that say what a section holds | Holds: one `h1`, «SensiTerre», and the headings in order. «Παρόμοιες συλλογές» stands over an empty grid |
-| What this is and who makes it, said near the top | In part. Florim is a link above the name. The introduction does not say that this is porcelain tile: the record's `summary` («Πορσελανάτο εμπνευσμένο από τον κόσμο του πηλού …») is the page's description and is shown nowhere on the page |
-| The facts as text and labelled tables in the HTML | In part. The sizes table and the technical table are in the HTML, inside closed panels. Of the 120 article codes, 5 are text in the page; the other 115 are only in the JSON block a script reads |
-| Photographs as `img` elements with their space and alternative text | Holds: 29 pictures in the page's own part, each with an `alt`. The 16 swatches have an empty one, beside the colour's name as text. The opening photograph takes its space from a ratio on its parent and is the one picture not loaded lazily |
-| Title, description, addresses, structured data | The title is «SensiTerre · Αφοί Δελή Ε.Ε.», the description is the record's `summary`, the canonical address is the page's own, with links to its Greek, English and x-default forms. No Open Graph values and no structured data. At the review stage it sends noindex |
+**The questions the page answers**, from part 4 of the notes:
 
-### Questions for the owner before step 4
+| Question | Answered by | Field | If the field is empty |
+| --- | --- | --- | --- |
+| What is SensiTerre and who makes it? | Opener and trail | `name`, `brand`, `category`, `summary` | Not published while the identity is unresolved |
+| Which floor is pictured? | The caption and the alt text | `media.hero.shown[]`, `media.hero.alt` | No caption; the alt names the room only |
+| Who designed it? | Facts | `keyFacts` | Left out |
+| What uses does the collection list? | Facts | `applications` | Left out |
+| Is this finish right for my pool, wall or floor? | A question to the showroom | – | No claim: the collection's list is never applied to each finish |
+| What colours and textures exist? | Palette, table headings | `colours` | The maker's names, ungrouped |
+| Which sizes and thicknesses, which code? | The size tables | `surfaces`, `formats` | A question in the cell |
+| Is there a matching decor, step or skirting? | Product cards | Product records | Left out |
+| Which result belongs to which thickness? | Technical table | `technical` | Blank and unknown cells kept apart |
+| Can I get the catalogue or the technical sheet? | File list | `downloads` | Left out |
+| Can I save this tile or ask for a sample? | The actions and the request band | `enquiry.types`, the selection | The collection's request stays |
+| How many tiles in a box? | Nothing | Packing is not collected | A question |
 
-1. Sizes: keep them as printed text only, add millimetre numbers used only for filters and never shown, or show them
-   converted? `docs/rules/content.md` and `CATALOGUE_FIELDS.md` disagree here (c).
-2. Should a colour, a size or a finish ever have a page or card of its own? `docs/rules/content.md` says "One canonical
-   page per collection and per product. A colour, a size or a finish is never its own page or card." Keep the rule, or
-   change it?
-3. Where are catalogue records edited: in Git only (D-002), in WordPress Admin, or facts in Git with some editorial
-   fields (titles, picture order) in WordPress? This is open question 1 of `docs/STATE.md`.
-4. In the size matrix, a size and surface the record has no row for: «not available», as today, or «on request»?
-5. Gallery: card and hero only, as today; up to two portraits and a wide photograph, which the schema already allows;
-   or a longer ordered gallery from the 51 photographs collected, which needs a schema change?
-6. Uses: one list for the collection, as today, or which surface suits floor, wall or pool, as Florim prints it?
-7. Which collected facts should the page carry: the material, the certificates as files, packing (never collected),
-   none?
+## Verification and handoff
 
-**Answers so far (13 December 2026).** Question 3 is answered: records are edited only in the repository (D-021).
-Question 5 is answered: a long gallery of all the room photographs collected (D-023). Questions 6 and 7 were asked
-together, as one list of extra facts (the material, uses per surface, the certificates as files, packing), and
-skipped, so nothing is decided. Questions 1, 2 and 4 were not asked again: today's rules hold until the owner says
-otherwise.
+| Scenario | Expected | State |
+| --- | --- | --- |
+| The pilot, both languages, 390 and 1440 px | Beside the proposal; every difference listed | Done without script and with script, in the opening state and in five states of the proposal's screenshots (`docs/STATE.md`) |
+| kronos-crush, kronos-talco, kronos-giant | Sections left out as above; no empty heading | Verified on the test site |
+| A record with 34 colours, 37 rows | The tables scroll inside their region | florim-i-filati: every colour chosen in turn and the comparison opened with script, no console error. Scrolling a table by touch not tried |
+| Without script | Every code and table readable | Verified: 120 codes for the pilot; on all 148 tile records every code of the record is in the HTML once |
+| The acceptance case | 781549, then 781494 with the notice | Verified in Chrome: the line, the address, the language link and the saved list carry 781549; Carbone gives 781494 with the notice; the request's chip carries 781494 and not 781549, and the request sends (D-036) |
+| A selection's address, in both languages | Opens on it; a wrong code opens the first selection | Verified, by the server and by the script: a right address in each language, a wrong colour, a wrong surface, a half address, a code alone, junk |
+| Keyboard and reduced motion | Palette, tables and viewer by keyboard; focus returns; no smooth scrolling | Verified in Chrome: arrow keys move base colour, texture and code; Enter opens a photograph, focus goes to «Κλείσιμο», Escape closes and returns focus to the photograph; the material detail the same; «Σύγκριση μεγεθών» moves focus to the heading and «Πίσω στην επιλογή» back. With reduced motion the arrows move the row at once |
+| Every tile collection, script on | No console error | Verified: all 148 in both languages, the script's selection line equal to the server's |
+| Head tags and structured data | As "Search and publication", on the pilot and a sparse record | Built (D-031); parsed and read against the page on the pilot and kronos-crush. No validator could be reached |
+| The gallery with 51 photographs | Only the first loaded at once | Pending: needs the 49 photographs |
 
-## Relationships and technical interpretation
+## Adding SensiTerre's 49 photographs, on the owner's computer
 
-- Keep collection identity separate from an orderable product or variant. A collection title is not a supplier code.
-- A table row represents the scope actually documented by the supplier. If a sheet covers a whole finish, store that scope rather than pretending it identifies a particular SKU.
-- Support nominal format and thickness separately. Display familiar supplier units while retaining normalized numeric values for filtering.
-- Relate test results to the applicable finish or variant and their evidence. Do not copy one result across the entire collection without support.
-- A selection may narrow later options. Show which choices are supported and preserve an intelligible way to reset them.
-- The saved list and enquiry should carry the selected record IDs and readable labels. A change of language should not change the underlying product identity.
+The 49 photographs cannot be added on the build's machine: the maker's original files are on the owner's computer, in
+`scraping/FLORIM/SENSITERRE/images/`, not in Git, and the picture store is not reachable from here. These are the
+steps, for whoever does it there, on the owner's Windows computer. The pictures go to the Vercel picture store until
+the site has a server (D-026); `docs/runbook.md`, "A collection with new pictures", has the upload in detail.
 
-## Scraping brief
+1. **Get the latest code.** In the repository folder: `git pull`, then `npm ci`.
+2. **Check the files are there.** The folder `scraping/FLORIM/SENSITERRE/images/` must hold `gallery-01.jpg` to
+   `gallery-63.jpg` (51 files; the numbers have gaps). If it does not, the collector must download them again.
+3. **Look at each photograph and describe it.** For each of the 49 that are not `gallery-13.jpg` or `gallery-14.jpg`,
+   write one sentence in Greek and one in English: what the room is, and the tile where Florim's own list for that
+   photograph names it (it is in `collected.json`, `images[].shown`, for most of them: «Sabbia 120x120 cm - Matte»).
+   Name only what Florim's list names. A person must write these while looking at the picture; they cannot be guessed.
+4. **Add them to the sidecar.** In `scraping/FLORIM/SENSITERRE/data/site.json`, under `media`, add `gallery`: a list,
+   in the order the page should show them, of `{ "file": "images/gallery-01.jpg", "alt": { "el": "…", "en": "…" },
+   "caption": "none" }`. Florim prints no captions, so each says `"caption": "none"`. Where Florim lists what the
+   photograph shows, add `"pictured"` as the hero has it: every entry of its list, in order, as `{ "printed": "…" }`,
+   with `"code"` where exactly one article carries that title (the digest checks it and says so if not), and the same
+   `proof` sentence.
+5. **Run the digest.** `npm run digest -- scraping/FLORIM/SENSITERRE`. It measures each photograph, writes the pictures
+   into `public/media/florim/sensiterre/` and rewrites the record. It stops and names the problem if a file is
+   missing or named twice.
+6. **Update the picture list.** `npm run media:manifest`.
+7. **Run the check.** `npm run check`. It must pass. The test of the pilot (`tests/scripts/digest/digest-pilot.test.ts`)
+   compares the record with what the digest gives; it reads the sizes from the picture list, so it passes once the list
+   is updated.
+8. **Upload the pictures.** Double-click `upload-images.bat` in the repository's folder. It first shows what it would
+   send; type `UPLOAD` and press Enter, then `PRO` for the Pro plan. Its last lines say whether anything failed; if
+   so, run it again. (Without the `.bat`: `npm run media:upload -- --apply --plan=pro`.)
+9. **Commit and open a pull request**: the sidecar, the record, the picture list. The owner reads the diff of
+   `content/` and merges it.
 
-Collect official collection pages, technical sheets, product tables and relevant image files. For every technical row, retain the source URL or PDF page, original size notation, finish name, colour scope, thickness and any stated supplier code. Record missing or conflicting data explicitly.
-
-Classify assets as room view, product/detail, swatch, drawing or document. Link each to its stated collection, product or variant. A swatch should not stand in for a room photograph, and a room photograph should not be treated as evidence of its exact tile dimensions.
-
-Use [SCRAPING.md](../SCRAPING.md) and [CATALOGUE_FIELDS.md](../CATALOGUE_FIELDS.md). No SensiTerre technical values in this document have been supplied or verified. The pilot record `content/collections/florim-sensiterre.json` does hold values, read from eight sources retrieved on 20 November 2026 (Florim's collection page, the catalogue, the technical features sheet, three LEED sheets and two declarations of performance), and its `unknown` list of twelve sentences names what stays open; this document does not check those values against Florim. Obtain them from the current official sources before population.
-
-## SEO/AEO decisions for the pilot
-
-Status: proposed requirements for the next design iteration. Runtime compliance has not been audited by this document.
-
-| Area | Requirement to carry into the design |
-| --- | --- |
-| Intent | Help someone identify Florim SensiTerre, understand documented choices and enquire through Afoi Deli |
-| Identity and metadata | Name Florim as the manufacturer and Afoi Deli as distributor; prepare localized title/description defaults with editable overrides |
-| Useful answers | What the collection is, which colours/surfaces/formats are documented, how combinations differ, which special pieces exist and how to ask for advice |
-| Evidence | Derive size/finish answers and application claims from scoped technical rows and source documents; do not infer suitability from a photograph |
-| HTML and layout | Keep the introduction, key technical information and product links readable in initial HTML; compact accordions may organize supporting detail |
-| URLs | Preserve current EL/EN collection and product routes; use selection links for option state and decide indexing before creating extra variant landing pages |
-| Media | Pair room views, swatches and details with their actual roles and contextual alternatives; link technical files meaningfully |
-| Markup | Treat the collection overview separately from individual products; decide any ProductGroup mapping only after its relationships are validated |
-
-These questions can be answered in ordinary sections and tables. No extra FAQ block is required. Image loading and configurator performance need measurement against SEO_MEDIA.md during implementation.
-
-## Pilot acceptance scenarios
-
-| Scenario | What to verify |
-| --- | --- |
-| One finish is offered in fewer sizes | Selectors, technical rows and enquiry data remain consistent |
-| A supplier table omits the item code | No invented SKU or duplicate product is created |
-| A technical result only applies to one thickness | Its applicability stays explicit |
-| A collection has a large gallery | Layout, loading and mobile browsing remain usable |
-| A collection has only a hero image | Gallery controls and blank sections disappear appropriately |
-| A re-import changes a source fact | A report identifies the change and preserves editorial overrides |
-| A collection is saved as draft | It can be previewed without appearing in published listings |
-| A published record is edited | Its page, category view, brand view and search reflect the same record |
-
-SEO follows [SEO_MEDIA.md](../SEO_MEDIA.md). Decide whether the rendered entity is a collection overview or an individual product before selecting structured data. Do not fabricate an Offer or review to make a product test pass.
-
-Next action is to inspect the selected pilot's current data and design its detailed page, completing the SEO/AEO decisions alongside its layout and fields. The future WordPress field mapping and executable import schema remain pending.
+Where the pictures live for good, once the site has a server, is still open question 6 of `docs/STATE.md`.

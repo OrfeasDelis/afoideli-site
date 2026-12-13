@@ -102,11 +102,18 @@ export const NavItem = z.strictObject({ id: NonEmpty, label: Localized, target: 
 
 const PixelSize = z.number().int().positive().nullable();
 
+/**
+ * One thing a picture shows, as its source prints it. `role` («floor», a key of the roles) only where the source prints
+ * one: never written where it prints none. `product` is the printed name, `size` the size printed after it, if any.
+ * `code` is the one article the row names, where the maker's evidence ties it to exactly one (D-029); with `ref` it is an
+ * article of that product, without it one of the record's own (integrity rule 3).
+ */
 export const ShownRow = z.strictObject({
-  role: NonEmpty,
+  role: NonEmpty.optional(),
   product: NonEmpty,
   size: z.string().nullable(),
   ref: EntityRef.optional(),
+  code: NonEmpty.optional(),
 });
 
 export const ImageRef = z
@@ -142,6 +149,18 @@ export const Option = z.strictObject({
   group: Localized.optional(),
   /** The colour chart that prints the option, by its id in the collection's `charts` (integrity rule 3). */
   chart: LocalId.optional(),
+});
+
+/**
+ * A collection's colour: an Option that may also name its base colour and its texture, where a maker prints its colours
+ * as a colour in a texture (Florim SensiTerre's «Sabbia Grana»: the base colour Sabbia, the texture Grana). Each is a
+ * name as the maker prints it, written by the digest from the sidecar, never cut out of the option's name; the page
+ * groups the colours by them. A record gives both to every colour or to none (integrity rule 3, lib/content/integrity/
+ * keys.ts). Not the option's `group`, which some records use for the word the source calls its options («Υφές»).
+ */
+export const ColourOption = Option.extend({
+  base: Text.optional(),
+  texture: Text.optional(),
 });
 
 /**

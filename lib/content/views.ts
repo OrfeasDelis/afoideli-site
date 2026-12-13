@@ -71,7 +71,8 @@ export interface RefView {
 
 /** A «Στη φωτογραφία» row: `role` is the dictionary key (ds.roles), `size` as printed or null when none applies. */
 export interface ShownView {
-  readonly role: string;
+  /** The printed role; null where the source prints none (D-029). */
+  readonly role: string | null;
   readonly product: string;
   readonly size: string | null;
   readonly href?: string;

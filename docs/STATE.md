@@ -1,8 +1,11 @@
 # State
 
-Updated 2026-12-13, with pull request #6: the search rules are now part of the design method (D-025), and the
-owner's answers about the tile collection page are recorded (D-021 to D-024). Pull requests #5, #7 and #8 were
-merged before it. The next session starts here.
+Updated 2026-12-13, on the branch `tile-collection-build`: the tile collection's template, second part (the page's
+script D-032, the request band's answers from the record D-033, the preview with imported records D-034, the plugin's
+early translation notice D-035, the selection's short keys D-036), after the first part (D-030, D-031), the
+specification, the draft lock and schema version 2 (D-027 to D-029). The build's pull request is #12, open for the owner. Before it: pull request #6,
+the search rules in the design method (D-025) and the owner's answers (D-021 to D-024); #10, GPT's proposal for the
+page; #11, the picture upload (D-026). The next session starts here.
 
 ## Phase
 
@@ -28,16 +31,48 @@ Phase 2 were built ahead: verify, retire and the redirects.
   or an answer engine, and a proposal's notes have a part for it, "Search and answers". `docs/page-workflow.md`
   carries that part to the specification, the template and the lock. `CLAUDE.md` does not call a template done
   before its title, description and structured data are built and checked with it (D-024).
-- The tile collection page's field map in `docs/design/pages/TILE_COLLECTION.md`, which is step 3 of the workflow
-  done ahead, with the owner's decisions for the page at its top: a long gallery (D-023), product data edited only
-  in the repository (D-021), and a designer's proposal before the build (D-022).
+- The tile collection page's design: GPT's proposal, pull request #10, merged by the owner (D-027).
+- The tile collection's build, steps 2 to 4, on the branch `tile-collection-build` (no pull request yet: the template's
+  builder opens it). The specification `docs/design/pages/TILE_COLLECTION.md`, rewritten from the proposal: sections,
+  record paths, conditions, phone layout, the selection as rules with the acceptance case, query parameters, headings,
+  labels, alt texts, a survey of the 148 tile collections, the field map, "Search and publication", and the steps to
+  add SensiTerre's 49 photographs on the owner's computer. The draft lock `docs/locks/tile-collection.md` and `.json`,
+  with the fields and collect paths and no template files yet. Schema version 2 (D-028, D-029): `media.gallery`,
+  `colours[].base`, `colours[].texture`, and a picture's `shown[]` rows with an optional `code` and an optional `role`,
+  in the record schema, the digest's sidecar schema, the digest, the content check and their tests; the plugin 0.3.0
+  reads version 2. SensiTerre's record has its six base colours and four textures, and its card and hero name the
+  articles Florim lists for them (781531, and 781828 of Modulo listello), so the page opens on 781531; its gallery is
+  still its two photographs.
+- The tile collection's template, first part (step 5), on `tile-collection-build`. Every collection whose record has
+  `category: tiles` is drawn from its record at `/collections/<slug>/` and `/en/collections/<slug>/`, for the pilot
+  instead of the pack and for the other 147 instead of a plain post (D-030). Files: `inc/tile-collection.php` (the
+  route, the model, the head and structured data), `views/tile-collection.php` (the page's main element, the
+  proposal's markup), `assets/css/tile-collection.css` (the proposal's sheet and a few build rules),
+  `views/enquiry-band.php` (the request band as a part of the theme, which it was not before); small changes to
+  `inc/router.php` (asks the template before the pack), `inc/head.php` (robots by the record, JSON-LD; D-031) and
+  `functions.php`. The page record it builds has the pack's shape, so the head, styles, scripts, data blocks and the
+  form posted without scripts keep one road. The three files are listed in the draft lock.
+- The tile collection's template, second part, on `tile-collection-build`. `assets/js/tile-collection.js` (D-032): the
+  room photographs (count, arrows, caption, viewer), base colour and texture or colour, the one-colour view and the
+  comparison with its size filter, the selection line, the notice, Reset, the selection in the address and the
+  language links, the saved list, and the requests handed to the band. It works on every tile collection, from what the
+  server sends. The band answers a tile collection's page from its record (D-033, in `inc/tile-collection.php` and
+  `inc/enquiry/site.php`): a request about the page, a chosen article, a question or a file now sends from all 148,
+  where before only the pages of the 13 of the pack could. The selection's address uses the site's short keys, `col`,
+  `sur`, `cod`, `siz`, `thk`, `doc` (D-036).
+  The script is listed in the draft lock.
+- The preview link of a pull request builds a site with records (D-034): `blueprint.json` imports the pilot and four
+  test collections, the workflow adds the collections a pull request changes (at most five) and puts the branch into
+  every reference to this repository.
+- The debug log's "translation loaded too early" notice is gone: the plugin gave Polylang its post types with their
+  labels before `init` (D-035).
 - A preview link on every pull request (`.github/workflows/preview.yml`, pull request #5).
 - The catalogue moved from `afoideli-web` without edits: 22 brands, 180 collections, 1,043 products, 2 showrooms.
 - The pipeline moved with its tests: digest, content check, picture list, picture download.
 - The picture upload came too (D-026): `npm run media:upload` and `upload-images.bat`, with their four test files,
   so that a collection with new pictures can send them to the Vercel store until the site has a server.
 - `schema/`: the JSON Schema of each record type, exported from the code, with a version the plugin checks.
-- The plugin `afoideli-core` 0.2.0, 8 files: post types and taxonomies, the records table, the Polylang glue, the
+- The plugin `afoideli-core` 0.3.0 (schema version 2), 8 files: post types and taxonomies, the records table, the Polylang glue, the
   importer, the redirects, the verifier, and the commands `wp afd setup`, `import`, `status`, `verify`, `retire`.
 - `.github/workflows/check.yml`, `.github/workflows/deploy.yml` and `.ddev/config.yaml`.
 - The rules of the earlier build, carried into `docs/rules/`.
@@ -63,7 +98,18 @@ Phase 2 were built ahead: verify, retire and the redirects.
 | The check workflow on GitHub | Passed on pull requests #1 to #8 and on `main` after each merge, the last at `771fd5f`. The run after #7's merge was cancelled by the one after #5's, 13 seconds later, which holds both and passed |
 | The preview workflow on GitHub | Ran on pull requests #5, #6 and #8 and wrote each its comment with the link. Nobody has reported opening a link it made |
 | The browser preview of `main` | The owner opened it on 13 December 2026 and said: "Yes it opens nicely" |
+| The template, on `tile-collection-build` (a test site: WordPress 7.2, SQLite, Polylang 3.9.3, labelled staging, all records) | `npm run check`: 1,252 records no problems, the draft lock no problems, 95 test files and 1,440 tests pass. `php -l` on every PHP file of the plugin and theme: no errors. `wp afd import` after the change: 0 created, 0 updated, 1,247 skipped, 0 failed; `wp afd verify` passes with its one warning (suffixed English slugs without Polylang Pro) |
+| The template over HTTP | All 148 tile collections answer 200 in Greek and in English from the template: one `h1`, the family's title, one JSON-LD block. On every one, every code of the record is in the HTML exactly once (120 for the pilot). kronos-crush, kronos-talco and kronos-giant leave out what they lack, with its heading and its page link. Without the slash: 301 to it, query kept. An unknown collection: 404. A non-tile collection (fantini-nostromo), a product, a brand, a category, the homes: as before. A form posted without scripts: 200 with the refusal notice. HEAD: 200. The debug log holds nothing from the template (it holds one notice per request that is there without it: translations of the `afoideli` text domain loaded too early) |
+| Selections from the address (first part; the key `code` is now `cod`, D-036) | `?col=sabbia-grana&sur=smart-in-out-r11-ptv&code=781549` opens on 781549 (Sabbia, Grana, 60x120 cm, 20 mm); in English `carbone-grana … 781494` on 781494. A wrong colour, a wrong surface, col and sur without code, a code alone, or junk open the first selection, 781531. The footer's language links keep a valid selection's query, with `#range` |
+| The page beside the proposal, script off on both sides, 390 and 1440 px, Greek and English | The same page but for the differences listed under "The template's differences from the proposal". At 1440 px the pages are 6,633 px tall on both sides; at 390 px the build is 46 px (Greek) and 23 px (English) taller, from the longer opening sentence. All 37 pictures loaded on both sides. With script on: no console error; the theme's scripts run (save toggles, page links, the band's form) |
+| The template's second part, on the same kind of test site, in Chrome without a window | `npm run check`: 1,252 records no problems, the draft lock (now four files) no problems, 95 test files and 1,440 tests pass. `php -l` on the 46 PHP files: no errors. `wp afd import`: 0 created, 0 updated, 1,247 skipped, 0 failed, twice; `wp afd verify` passes with its one warning. 56 checks of the specification's "Verification and handoff" pass: the acceptance case (781549, then Carbone gives 781494 with the notice; the line, the address, the language link, the saved list and the request's chip), seven addresses (right ones in both languages, wrong colour, wrong surface, half, code alone, junk), the comparison filtered to 60x120 cm and `?siz=` alone, the keyboard through palette, textures, table, viewer, material detail and comparison with focus returning, reduced motion, a question and a file attached without reloading the page, and eight sparse or large records clicked through. All 148 tile collections in both languages: no console error, and the script's selection line equals the server's, character for character |
+| The page's HTML after the second part | One `h1`, all 120 codes of the pilot, the JSON-LD the same bytes as before; `inc/head.php` and `inc/router.php` unchanged since the first part. The family's PHP file only gained functions |
+| The request band on the test site, mail caught by a test-only plugin that records what `wp_mail` is given | Kronos Giant (outside the pack), Greek: sent, «Σχετικά με: Kronos Giant». The pilot in English: sent, «Σχετικά με: Florim SensiTerre». After D-036, from the pilot in Greek and in English: a chosen article (781549, 781494), a question (Amaranto Grana, 120x120 cm, 20 mm) and a file (the catalogue) each sent, the email naming it in words with its address; a code of another colour, a selection without a code, a question on a cell that has a code, an unknown file and an extra key refused (`unknownItem`). Before D-036 an article or a file was refused at the enquiry's rules. The family's resolver, run directly: the page in both languages, 781549 and 781494 named in words, a question and a file named, and a wrong colour, a half address, an unknown file and an old `?col&sur` refused |
+| The preview's blueprint in WordPress Playground, from the pushed branch | The Greek and the English pilot drawn by the template, script running, in 64 to 67 seconds. The blueprint as the workflow builds it with five changed collections added: 112 seconds, the added collection's page there. The workflow's shell run on this machine with two bases: no change, and 175 changed collections (five imported, 170 named as left out) |
+| Pull request #12 on GitHub, at `c7c4c2d` | The checks "Records and pipeline", "Plugin and theme", "Design pull request" and "Preview link" passed. The workflow's comment lists the five imported collections and says the pull request changes none. Its exact link, opened in Chrome without a window: the Greek pilot from the template in 64 seconds; in the same preview, the English address in 70 seconds. Only Playground's "Blocked autofocusing" lines in the console |
 | `npm run media:pull -- --dry-run` | Reads the list: 4,945 pictures, 685.1 MB, none on this disk |
+| The tile collection's build, steps 2 to 4, on `tile-collection-build` rebased on `main` at `7ecd4d4` | `npm ci`; `npm run check`: 1,252 records, no problems; the draft lock, no problems; 95 test files and 1,440 tests pass. `node scripts/export-schemas.ts --check` passes. `php -l` on the 43 PHP files: no errors (PHP 8.3.6) |
+| The digest's mapping on SensiTerre, without the maker's pictures | Before the sidecar changed, the pure mapping of `scripts/lib/digest`, given today's `collected.json`, `site.json` and `brand.json` and each picture's pixel size from the picture list, gave the collection record and its 11 product records byte for byte as they were. After the sidecar gained `bases` and `textures`, it wrote the record; only the 16 colours changed. `tests/scripts/digest/digest-pilot.test.ts` now runs this comparison every time |
 | The picture upload (D-026), on its branch `media-upload` | `npm ci`, then `npm run check`: 1,252 records, no lock yet, 90 test files and 1,408 tests pass, the 4 new files among them. The tests talk to a fake store, and `blob-answers.test.ts` runs the real `@vercel/blob` against a mock with the network shut. `diff` shows the scripts, the tests, `upload.ts`, `token-file.ts` and `blob-fake.ts` the same as in `afoideli-web`. Run with no token, the command refuses and names the missing setting; given a token file inside the repository, or a file that does not exist, it refuses |
 
 The plugin ran on two scratch sites with WordPress 7.2 and the free Polylang 3.9.3: one on SQLite, one on
@@ -144,9 +190,8 @@ Say these plainly to the owner. None of them has run.
   slugs, lead to English addresses that do not exist yet.
 - **A server.** Nothing was deployed. The deploy job has never run; its shell blocks were only syntax-checked.
 - **DDEV.** The config was written from DDEV's documentation and never started.
-- **A browser, on imported records.** The owner looked at the theme in the browser preview, which shows its pack of
-  pilot pages. No page printed from the records that `wp afd import` loads has been looked at in a browser: those
-  were requested with curl only.
+- **The owner's eyes on imported records.** The tile collection pages were looked at in Chrome by the build session
+  only, on the test site and through the preview link of pull request #12.
 - **A lock on a real family.** `npm run locks:pin` ran on fixtures only. No family has been locked.
 - **The production stage with published records.** No record is published yet, so every production run so far
   held everything as a draft.
@@ -169,18 +214,80 @@ Say these plainly to the owner. None of them has run.
   owe; nothing has yet been held to them.
 - **The setting for Codex's cloud** in `docs/runbook.md` ("Additional allowed domains") was read in its
   documentation, not tried.
+- **The digest end to end on SensiTerre.** Its shell reads the maker's original pictures, which are on the owner's
+  computer only. Only its pure mapping ran here, with pixel sizes from the picture list. The 49 photographs of the long
+  gallery are not digested, described or uploaded.
+- **The plugin 0.3.0 in WordPress.** Only `php -l` ran. The import with schema version 2 was not run: the template's
+  builder runs it.
+- **The gallery with 51 photographs.** Only two photographs exist; swiping, arrows and lazy loading
+  with many were not seen.
+- **Touch.** Swiping the photographs and scrolling a wide table by finger were not tried.
+- **A structured-data validator.** None could be reached from the build machine. The JSON-LD was parsed and read
+  against the page; it names no product, offer, price, availability, rating, GTIN or code.
+- **A real email.** No mail leaves the build machine; what `wp_mail` was given was read instead.
+- **Safari, Firefox, a phone, a screen reader.** Only Chrome without a window.
 
 ## In progress
 
-Nothing is open once pull request #6 is merged.
+- **The tile collection's build**, on the branch `tile-collection-build`, in pull request #12, for the owner (step 6).
+  The lock follows its merge (step 7). One draft lock is allowed at a time, so no other family is merged first.
 
-- **Pull request #6** (`tile-collection`) is no longer the build of the tile collection. It carries the search
-  rules (D-025), the owner's answers (D-021 to D-024) and the page's field map, so that a designer who starts from
-  `main` reads them. In this one thing it departs from "one page family per build pull request": the field map is
-  merged ahead of its template. The page's specification, its draft lock, the schema change and the template are
-  still one pull request, the next one.
-- **The tile collection's build** (steps 2 to 7) starts in that new pull request when a proposal for the page is
-  merged.
+### What the next session needs to know
+
+- **The selection's address and the enquiry's rules.** The enquiry's rules allow an attached item's query only keys of
+  one to three letters and values of `[A-Za-z0-9._-]` (`inc/enquiry/rules.php`, and its generated twin in
+  `assets/js/gen/enquiry.js`). So the page writes `col`, `sur`, `cod`, `siz`, `thk`, `doc` (D-036). `siz` and `thk` are
+  keys the server makes (`afoideli_tc_key()`) and prints into the page as `data-siz` and `data-thk`; the script reads
+  them and never makes one. A collection collected later must keep two rows of one surface from giving the same two
+  keys; the server refuses a question that names two rows.
+- **The script's hooks.** It reads the classes and data attributes of `views/tile-collection.php` (the proposal's), the
+  range's `data-first`, the gallery's `data-pending`, and the band's `AFD.enquiry.prefill` and `AFD.saved.toggle`.
+  `collection.js` still loads for the page links (island `SectionNav`); its colours and tabs do nothing here.
+- **The records print sizes with a non-breaking space** («60x120 cm»). Addresses carry their keys instead; a thickness
+  keeps its non-breaking space in the selection line, as the server prints it.
+- **A test site** needs Polylang and the plugin, `wp afd setup` and `wp afd import`; `docs/runbook.md` has the steps.
+  To see what an enquiry sends without mail, a must-use plugin on the test site only can record what `wp_mail` is
+  given and return true. Without Polylang Pro the English post's slug has a suffix, so the template finds the record by
+  the Greek post's slug and the English post by the record's id.
+
+## The template's differences from the proposal
+
+Seen with script off on both sides, then with script on, at 390 and 1440 px, in Greek and in English. With script on,
+the opening state and five states of the proposal's screenshots were set side by side: Mattone Cannettato with the
+notice, the comparison filtered to 60x120 cm, the viewer open, a request carrying 781549, and the palette on a phone.
+Each state gives the same selection line, notice, rows and chips on both sides; at 1440 px the pages are the same
+height in every state. For the owner, in the pull request.
+
+1. **The opening sentence** is the record's `summary` whole; the proposal shows a shorter edit of it. The page is a
+   little taller on a phone.
+2. **The caption under the photographs** reads Florim's list, «Sabbia 120x120 cm - Matte · Listel Rosato - Matte»,
+   two links; the proposal shows «Δάπεδο · Sabbia 120x120 cm Matte» (D-029, the specification).
+3. **The order of the product cards** is the earlier site's rule: Cubo, Intreccio, Modulo listello, Onda 5, Onda 7,
+   Spina, Tappeto, Tavella e listello; the proposal puts Tappeto and Spina third and fourth (the specification).
+4. **Onda 5's card picture** is its record's `media.card`; the proposal used a picture of its gallery (Carbone). Its
+   card's file name and alt text still disagree (the proposal's notes); that is the product record's, for the owner.
+5. **English product cards** read «8.5 mm»: the site writes its own numbers with the decimal point in English
+   (`docs/rules/content.md`); the proposal writes «8,5 mm» on both pages.
+6. **The title** is `SensiTerre · Florim · Αφοί Δελή`; the proposal carries the pack's `SensiTerre · Αφοί Δελή Ε.Ε.`.
+7. **Not seen, in the HTML:** every photograph's caption (only the first shown); «Ρωτήστε μας» and «Ζητήστε το PDF»
+   carry an address with the question or the file; the files' keys are the slug of their English label; the
+   technical table's hidden caption is «Τεχνικά χαρακτηριστικά» where the proposal repeats the section's heading; the
+   range carries `data-first`.
+8. **Only on other records:** a showrooms block with no technical section above it loses its top rule and gap; the
+   fact lines that are sentences show under the facts list; unavailable and unknown colours are marked (none today).
+9. **With script on, the caption** follows the photograph shown: on a phone Florim's two entries take two lines beside
+   the arrows, so the opener is 44 px taller than the proposal's one-line «Δάπεδο · Sabbia 120x120 cm Matte»; with the
+   longer opening sentence the phone page is 91 px (Greek) and 67 px (English) taller. The viewer's bar shows the same
+   caption.
+10. **With script on, «Ρωτήστε μας» and «Ζητήστε το PDF»** carry their question or file to the band as a chip, as the
+    proposal does, and the band sends them. The proposal's preview never sends.
+13. **The address of a selection** uses short names (`cod`, `siz`, `thk`, `doc`) where the proposal's notes wrote
+    `code`, `size`, `thickness` and `document`: the site's addresses allow only short ones (D-036).
+11. **With script on, Reset and the language links** behave as the proposal's; the language links' addresses are the
+    site's own (`/en/collections/…/?col=…#range`), where the proposal's point to `en.html`.
+12. **Otherwise the same.** In the Greek pairs the comparison, the size filter, the tables, the notice, the chips and
+    the viewer look the same on both sides; the English pages give the same lines, rows, chips and heights (they were
+    measured, and looked at at 1440 px only).
 
 ## The theme
 
@@ -191,19 +298,10 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
 
 ## Next three steps
 
-1. **The owner:** merge pull request #6, then have the tile collection page designed, which is step 1 of
-   `docs/page-workflow.md` (D-022). Open this repository in Codex (GPT) or in Antigravity (Gemini) and say "Design
-   the tile collection page", with what should change and what should stay. Ask both to compare them. The long
-   gallery is already in the page's specification, which a designer reads. Comment on the pull request that comes
-   back and merge the one he wants. Answer the questions still open at the end of the field map (question 11
-   below). Open the preview link in a pull request's comment once and say whether it shows the site. Say when the
-   frame (home, menu, footer, contact) is final, so that it gets its lock.
-2. **The first page family:** the tile collection, on `florim-sensiterre`, by steps 2 to 7 of
-   `docs/page-workflow.md`, in a new pull request, from the merged proposal and the owner's comments on it: the
-   specification with its "Search and publication" section, the draft lock, the record's list of photographs
-   (D-023), and the template with its title, description and structured data (D-024). Its lock is pinned straight
-   after its merge. Its template reads records, so its preview must show imported records, which the browser
-   preview does not do today: it shows the theme's pack only.
+1. **The owner** looks at the build's preview (the link in its pull request) and merges it or answers. He also closes
+   pull request #9, answers the title patterns (question 8) and reads D-028 to D-036 (question 9).
+2. **The lock (step 7)**, straight after the merge, in a pull request of its own. Then, on his computer, SensiTerre's
+   49 photographs by the steps at the end of the specification.
 3. **Staging, when the owner has Polylang Pro and a host:** dry run, real run, `wp afd setup`, import, verify.
    That closes Phase 1. It no longer blocks the design work.
 
@@ -226,14 +324,16 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
    address; in both cases under an address he owns.
 7. **Training crawlers.** Allow or block AI training crawlers on pages with the makers' photographs.
 8. **Title patterns.** Approve or change the patterns in section 2 of the blueprint. The first family's template
-   now needs them, since its title and description are built with it (D-024). The build will show him the pilot's
-   title and description in its pull request.
+   now needs them, since its title and description are built with it (D-024). The specification writes out what they
+   give for SensiTerre ("Search and publication"); the description repeats the summary there.
 9. **Entries that await his word:** D-006 (layout of the repository), D-010 (the committer field of commits), D-017
    (the form of the lock and its check; the rule itself is his), the session's details in D-019 (the design as a
    pull request of its own, what a proposal holds, the names; the two roles and the two rules files are his),
    D-020 (the stand), D-024 (his "OK" was read as a yes to the question before it) and D-025 (the wording of the
-   search rules in `AGENTS.md` and in the workflow; the instruction is his, written in the other chat). D-016
-   point 3 is settled: he said that all work happens in this repository (D-018).
+   search rules in `AGENTS.md` and in the workflow; the instruction is his, written in the other chat), D-028
+   (the shape of the gallery and of the colour grouping) and D-029 (the shape of the rows that name a photograph's
+   articles; the need is his, approved by his merge of pull request #10). D-030 (how the template takes over from the pack, the request band as a part of the theme, and eight build choices it lists), D-031 (the theme prints the family's head tags and structured data), D-032 (the script's choices where a record holds less than the pilot), D-033 (the band's words for an article, a question and a file, and the choice it waits on), D-034 (which collections the preview imports), D-035 (the plugin's names for Polylang) and D-036 (the short names in a selection's address). D-016 point 3 is settled: he said that all work happens in
+   this repository (D-018).
 10. **Head tags and structured data: with each family, or all in Phase 4.** Settled as the session read his "OK
     lets go for #6": with each family's template (D-024). He can overturn it.
 11. **The questions of the tile collection's field map.** Two are answered: where records are edited (D-021) and
@@ -242,7 +342,11 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
     and today's rules hold until he says otherwise: sizes as printed or also in millimetres, where
     `docs/rules/content.md` and `docs/design/CATALOGUE_FIELDS.md` disagree; whether a colour or a size ever gets a
     page of its own; what an empty cell of the size matrix says. The schema is not touched for any of the four
-    before he answers.
+    before he answers. New with the build, for him to read in the specification: the caption under the photographs
+    shows Florim's list as printed, with no «Δάπεδο», since Florim prints no role (D-029; roles can be written as
+    Afoi Deli's text if he wants them); the order of the room gallery; which fact lines show; the description is the
+    summary alone where the first fact is a count; the order of the product cards (the earlier site's rule, which does
+    not give the proposal's order of the decors); the label for outdoor use.
 12. **Where the designers run.** A designer needs the internet for the photographs and a browser for its
     screenshots. Which of Codex and Antigravity he uses, where (his computer or the cloud), and whether both are
     there, is not known. Nor is whether his computer has a personal rules file for either tool, which they load
@@ -250,6 +354,11 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
     host to allow for the photographs.
 13. **A live link to a design.** Whether he wants each design pull request to carry a link that opens the proposal
     on his phone, beside the screenshots (see "Known gaps"). Offered on 13 December 2026; not answered yet.
+
+14. **The short names in a selection's address** (D-036): `cod`, `siz`, `thk`, `doc` instead of the proposal's
+    `code`, `size`, `thickness`, `document`, so that a request can carry them. Built that way; his to change.
+15. **The opening sentence.** The page shows the record's own sentence (`summary`), longer than GPT's wording. He can
+    have the record's sentence changed if he prefers GPT's.
 
 ## Known gaps in what exists
 
@@ -277,10 +386,8 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
   cannot be read off a saved page, and the file does not say where to take them from. "What changed from the page as
   it stands" does not say what to write when the owner named no change. And it does not say whether a figure of an
   unapproved field map may be used as a fact.
-- No preview shows a page printed from imported records. A Playground blueprint for it was drafted in a session on
-  13 December 2026 and never run, because that machine cannot reach Playground: the theme and the plugin from this
-  repository, Polylang from wordpress.org, `content/` and `schema/` written to a folder, then `wp afd setup` and
-  `wp afd import --collection=<id>` through Playground's WP-CLI step. It is not in the repository.
+- The preview imports five collections and those a pull request changes, not the whole catalogue: a link from an
+  imported page to another collection may lead to "Not found" there (D-034).
 - Two build sessions can work in the same hours without seeing each other. On 13 December 2026 both built a kit for
   the designers; the unmerged one was dropped (D-022). `CLAUDE.md` now tells a session to look at `main` and at the
   open pull requests before it builds and before it pushes.

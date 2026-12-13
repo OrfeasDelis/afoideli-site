@@ -2,11 +2,13 @@
 // `FormatRow.codes` keys are option ids (colours on a collection, finishes on a product); `formats` keys and the
 // inner keys of `material` are surface ids, or the single key "_" without surfaces; `material`'s outer keys are colour
 // ids; every row label is a badge of the record's legend; a technical row has one value per column. Option and
-// surface ids are unique within the record, so that each key names one option.
+// surface ids are unique within the record, so that each key names one option. A collection's colours carry a base
+// colour and a texture all or none, and its gallery repeats no picture.
 import { NO_SURFACE } from "../constants.ts";
 import { problem } from "../problems.ts";
 import type { PathSegment, Problem } from "../problems.ts";
-import type { Collection, FormatLegend, FormatRow, Product, TechTable } from "../schemas/index.ts";
+import type { Collection, FormatLegend, FormatRow, Product, ShownRow, TechTable } from "../schemas/index.ts";
+import { isImageRef, walk } from "./walk.ts";
 import type { ContentSet } from "../source.ts";
 import { checkSeparate } from "./separate.ts";
 
@@ -78,6 +80,29 @@ function checkCharts(file: string, data: Collection): Problem[] {
   ];
 }
 
+/** A base colour and a texture are given to every colour of the record or to none: the page groups all of them, or none. */
+function checkColourGroups(file: string, data: Collection): Problem[] {
+  return (["base", "texture"] as const).flatMap((key) => {
+    const given = data.colours.filter((colour) => colour[key] !== undefined).length;
+    if (given === 0 || given === data.colours.length) return [];
+    return data.colours.flatMap((colour, i) =>
+      colour[key] === undefined ? [problem(file, ["colours", i, key], "rule-3", `${given} of the ${data.colours.length} colours name a ${key}: give every colour one, or none`)] : [],
+    );
+  });
+}
+
+/** The gallery's photographs follow the hero and the card: none repeats a picture of another slot, or of the gallery. */
+function checkGallery(file: string, data: Collection): Problem[] {
+  const { card, hero, portraits, wide, gallery } = data.media;
+  const slots = [card, hero, ...(portraits ?? []), wide].flatMap((image) => (image?.src == null ? [] : [image.src]));
+  return (gallery ?? []).flatMap((image, i) => {
+    if (image.src === null) return [];
+    if (slots.includes(image.src)) return [problem(file, ["media", "gallery", i, "src"], "rule-3", `${image.src} is already the record's card, hero, a portrait or the wide photograph: the gallery holds the further photographs only`)];
+    const first = (gallery ?? []).findIndex((other) => other.src === image.src);
+    return first < i ? [problem(file, ["media", "gallery", i, "src"], "rule-3", `${image.src} is already photograph ${first} of the gallery`)] : [];
+  });
+}
+
 function checkCollection(file: string, data: Collection): Problem[] {
   const colours = new Set(data.colours.map((colour) => colour.id));
   const surfaces = new Set(data.surfaces.map((surface) => surface.id));
@@ -97,6 +122,8 @@ function checkCollection(file: string, data: Collection): Problem[] {
     ...material,
     ...checkTechnical(file, data.technical),
     ...checkCharts(file, data),
+    ...checkColourGroups(file, data),
+    ...checkGallery(file, data),
   ];
 }
 
@@ -127,9 +154,40 @@ function checkProduct(file: string, data: Product): Problem[] {
   ];
 }
 
+/** Every article code a record's size rows print. */
+function codesOf(formats: readonly FormatRow[]): ReadonlySet<string> {
+  return new Set(formats.flatMap((row) => Object.values(row.codes).filter((code): code is string => code !== null)));
+}
+
+/**
+ * A picture's row that names an article names one that exists (D-029): with `ref`, an article of that product or
+ * collection; without, one of the record's own size rows.
+ */
+function checkShownCodes(content: ContentSet): Problem[] {
+  const collections = new Map(content.entities.collection.map(({ data }) => [data.id, codesOf(Object.values(data.formats).flat())]));
+  const products = new Map(content.entities.product.map(({ data }) => [data.id, codesOf(data.formats)]));
+  const records = [
+    ...content.entities.collection.map(({ file, data }) => ({ file, data, own: collections.get(data.id) })),
+    ...content.entities.product.map(({ file, data }) => ({ file, data, own: products.get(data.id) })),
+  ];
+  return records.flatMap(({ file, data, own }) =>
+    [...walk(data)].flatMap(({ path, value }) => {
+      if (!isImageRef(value)) return [];
+      const rows = (value as { readonly shown?: readonly ShownRow[] }).shown ?? [];
+      return rows.flatMap((row, i) => {
+        if (row.code === undefined) return [];
+        const where = row.ref === undefined ? "this record" : `${row.ref.type} ${row.ref.id}`;
+        const codes = row.ref === undefined ? own : row.ref.type === "product" ? products.get(row.ref.id) : row.ref.type === "collection" ? collections.get(row.ref.id) : undefined;
+        return codes?.has(row.code) ? [] : [problem(file, [...path, "shown", i, "code"], "rule-3", `"${row.code}" is not an article code of ${where}`)];
+      });
+    }),
+  );
+}
+
 export function checkKeys(content: ContentSet): Problem[] {
   return [
     ...content.entities.collection.flatMap(({ file, data }) => checkCollection(file, data)),
     ...content.entities.product.flatMap(({ file, data }) => checkProduct(file, data)),
+    ...checkShownCodes(content),
   ];
 }

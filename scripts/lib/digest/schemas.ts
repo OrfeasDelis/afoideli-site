@@ -40,7 +40,8 @@ const Pixels = z.number().int().positive().nullable().optional();
 
 /** A printed paragraph or statement, with its language when the collector names it (features often come without). */
 const PrintedText = z.looseObject({ lang: z.string().nullable().optional(), text: z.string(), sourceUrl: Reference });
-const CollectedImage = z.looseObject({ file: NonEmpty, kind: Maybe, caption: Maybe, width: Pixels, height: Pixels, sourceUrl: Reference, url: Maybe });
+/** A picture as collected; `shown`, where the maker publishes it, is its own list of the articles the picture shows, each by its title. */
+const CollectedImage = z.looseObject({ file: NonEmpty, kind: Maybe, caption: Maybe, width: Pixels, height: Pixels, sourceUrl: Reference, url: Maybe, shown: z.array(NonEmpty).nullable().optional() });
 const CollectedDocument = z.looseObject({
   file: Maybe,
   url: Maybe,
@@ -52,7 +53,8 @@ const CollectedDocument = z.looseObject({
    */
   retrieved: z.iso.date({ error: "must be a date written YYYY-MM-DD" }).optional(),
 });
-const CollectedOption = z.looseObject({ name: NonEmpty, code: Maybe, codes: Codes.optional(), swatch: Maybe, sourceUrl: Reference });
+/** An option as printed; `group`, where the page prints its options under headings, is the heading it stands under. */
+const CollectedOption = z.looseObject({ name: NonEmpty, code: Maybe, codes: Codes.optional(), swatch: Maybe, group: Maybe, sourceUrl: Reference });
 const CollectedSurface = z.looseObject({ name: NonEmpty, description: Maybe, swatch: Maybe, sourceUrl: Reference });
 const CollectedSize = z.looseObject({
   /** The row's own name, where the maker names its formats («SUPERDOGHE 260»): shown before the row's size, as no legend badge. */
@@ -141,6 +143,8 @@ export const CollectedSchema = z.looseObject({
     images: z.array(CollectedImage).default([]),
     documents: z.array(CollectedDocument).default([]),
     materialCharts: z.array(CollectedChart).optional(),
+    /** Every article as the maker prints it, one per code, with its title: what a picture's list names (media.ts). */
+    articles: z.array(z.looseObject({ code: NonEmpty, title: Maybe })).optional(),
     /** The document pages the collection's copy draws on beyond its facts' own (a count of articles read off a price list's blocks): they join its sources. */
     cites: z.array(NonEmpty).optional(),
   }),
@@ -178,6 +182,15 @@ const Picture = z.strictObject({
    * the picture's caption, the same in both languages.
    */
   shows: z.strictObject({ name: NonEmpty, proof: NonEmpty }).optional(),
+  /**
+   * The maker's own list of what the picture shows (collected.json's images[].shown), carried whole and in order as its
+   * rows, with where the list comes from (D-029). Each row is an entry as printed, with the one article it names where
+   * exactly one article of collected.json is titled so (`code`); an entry no article or several are titled so stays
+   * printed text. No role is written: the list prints none.
+   */
+  pictured: z
+    .strictObject({ proof: NonEmpty, rows: z.array(z.strictObject({ printed: NonEmpty, code: NonEmpty.optional() })).min(1, { error: "names at least one row" }) })
+    .optional(),
 });
 
 /** Which rows of a technical table an entry means: those whose value under each named key is one of the listed ones. */
@@ -381,6 +394,20 @@ export const SiteSidecarSchema = z.strictObject({
   coloursBySurface: z.boolean().default(false),
   /** What the source calls the options when it is not the family's word («Υφές» for textures): each option's group. */
   optionsGroup: Copy.optional(),
+  /**
+   * Each colour's base colour: the heading collected.json prints it under (its `group`), with where the source prints the
+   * headings. Every colour then needs one. Only with the options `colours` (range.ts, colourGroups).
+   */
+  bases: z.strictObject({ proof: NonEmpty }).optional(),
+  /**
+   * Each colour's texture, as the maker names it: the name (printed in collected.json), the colours in it by their
+   * printed names, and the proof that ties them. Every colour is in one texture, in the order given. A texture is never
+   * read out of a colour's name: the sidecar states it (range.ts, colourGroups).
+   */
+  textures: z
+    .array(z.strictObject({ name: NonEmpty, colours: z.array(NonEmpty).min(1, { error: "names at least one colour" }), proof: NonEmpty }))
+    .min(1, { error: "names at least one texture, or is left out" })
+    .optional(),
   copy: z.strictObject({ summary: Copy, intro: Copy, source: NonEmpty, greek: z.enum(["translated", "printed"]) }),
   facts: z.array(Copy).default([]),
   /** Key facts the facts cannot give; `words: true` gives a value written as printed the word list's Greek. */
@@ -405,8 +432,19 @@ export const SiteSidecarSchema = z.strictObject({
   formatGroups: z.array(z.enum(FORMAT_GROUPS)).default([]),
   /** A caption's printed role ("FLOOR") and the role key it stands for ("floor", a key of the ds.roles messages). */
   roles: z.record(z.string(), NonEmpty).default({}),
-  /** The hero is left out where the source prints no opening photograph (as for Euval's Matheria). */
-  media: z.strictObject({ card: Picture, hero: Picture.optional(), portraits: z.tuple([Picture, Picture]).optional(), wide: Picture.optional() }),
+  /**
+   * The hero is left out where the source prints no opening photograph (as for Euval's Matheria). The gallery holds the
+   * further room photographs, in the order the page shows them after the hero and the card (D-023): each a picture as
+   * the hero is, with its alt text written by someone who has looked at it; none of them the card's, the hero's, a
+   * portrait's or the wide photograph's file, and none twice (media.ts).
+   */
+  media: z.strictObject({
+    card: Picture,
+    hero: Picture.optional(),
+    portraits: z.tuple([Picture, Picture]).optional(),
+    wide: Picture.optional(),
+    gallery: z.array(Picture).min(1, { error: "names at least one photograph, or is left out" }).optional(),
+  }),
   downloads: z.array(z.strictObject({ document: NonEmpty, label: Copy })).default([]),
   technical: TechnicalMap.optional(),
   /**

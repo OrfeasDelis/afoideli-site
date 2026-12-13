@@ -414,10 +414,13 @@
                       "id"
                     ],
                     "additionalProperties": false
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "\\S"
                   }
                 },
                 "required": [
-                  "role",
                   "product",
                   "size"
                 ],
@@ -561,10 +564,13 @@
                       "id"
                     ],
                     "additionalProperties": false
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "\\S"
                   }
                 },
                 "required": [
-                  "role",
                   "product",
                   "size"
                 ],
@@ -711,10 +717,13 @@
                           "id"
                         ],
                         "additionalProperties": false
+                      },
+                      "code": {
+                        "type": "string",
+                        "pattern": "\\S"
                       }
                     },
                     "required": [
-                      "role",
                       "product",
                       "size"
                     ],
@@ -858,10 +867,13 @@
                           "id"
                         ],
                         "additionalProperties": false
+                      },
+                      "code": {
+                        "type": "string",
+                        "pattern": "\\S"
                       }
                     },
                     "required": [
-                      "role",
                       "product",
                       "size"
                     ],
@@ -1010,10 +1022,13 @@
                       "id"
                     ],
                     "additionalProperties": false
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "\\S"
                   }
                 },
                 "required": [
-                  "role",
                   "product",
                   "size"
                 ],

@@ -3,6 +3,51 @@
   "category": "tiles",
   "sub": "terracotta",
   "options": "colours",
+  "bases": {
+    "proof": "Florim's collection page prints its 16 colour cards under six headings, Cotone, Sabbia, Rosato, Mattone, Amaranto and Carbone (the collector's note on colours); collected.json keeps each card's heading in colours[].group, and the catalogue names the same six colours."
+  },
+  "textures": [
+    {
+      "name": "Naturale",
+      "colours": [
+        "Cotone",
+        "Sabbia",
+        "Rosato",
+        "Mattone",
+        "Amaranto",
+        "Carbone"
+      ],
+      "proof": "The catalogue names the collection's four surfaces «Naturale, Grana, Rigatino and Cannettato» (collection.features, the catalogue Aggiornamento_06_2026_CATALOGO SENSI TERRE.pdf). Florim prints these six colours with no texture word in their names. Each one's colour card picture is titled with «Naturale» («SensiTerre Cotone 120x120 Naturale 9 mm - 781530»; the same for 781531 to 781535), and every tile article of these six colours is named «NAT» («SENSI TERRE COTONE NAT 120x120 RET»), but the six withheld bricks. The title alone does not prove the tie, since the Grana cards' pictures are titled «Naturale» too («SensiTerre Cotone Grana 120x120 Naturale 6 mm - 782416»); «NAT» is printed on no Grana, Rigatino or Cannettato article."
+    },
+    {
+      "name": "Grana",
+      "colours": [
+        "Cotone Grana",
+        "Sabbia Grana",
+        "Rosato Grana",
+        "Mattone Grana",
+        "Amaranto Grana",
+        "Carbone Grana"
+      ],
+      "proof": "Florim names these six colour cards with «Grana», one of the four surfaces the catalogue names (collection.features, the catalogue Aggiornamento_06_2026_CATALOGO SENSI TERRE.pdf); their tile articles are named «GRANA» or «GRA.» («SENSI TERRE GRANA SABBIA GRIP 120x120 R»)."
+    },
+    {
+      "name": "Rigatino",
+      "colours": [
+        "Sabbia Rigatino",
+        "Mattone Rigatino"
+      ],
+      "proof": "Florim names these two colour cards with «Rigatino», one of the four surfaces the catalogue names (collection.features, the catalogue Aggiornamento_06_2026_CATALOGO SENSI TERRE.pdf); their articles are named «RIGATINO» («SENSI TERRE SABBIA RIGATINO 60x120 RET»)."
+    },
+    {
+      "name": "Cannettato",
+      "colours": [
+        "Sabbia Cannettato",
+        "Mattone Cannettato"
+      ],
+      "proof": "Florim names these two colour cards with «Cannettato», one of the four surfaces the catalogue names (collection.features, the catalogue Aggiornamento_06_2026_CATALOGO SENSI TERRE.pdf); their articles are named «CANNETTATO» («SENSI TERRE SABBIA CANNETTATO 60x120 RET»)."
+    }
+  ],
   "copy": {
     "summary": {
       "el": "Πορσελανάτο εμπνευσμένο από τον κόσμο του πηλού, σε έξι ζεστά χρώματα και τέσσερις επιφάνειες, Naturale, Grana, Rigatino και Cannettato.",
@@ -332,7 +377,20 @@
         "el": "Τραπεζαρία κάτω από ξύλινη δίρριχτη οροφή, μακρύ τραπέζι με ξύλινες καρέκλες μπροστά σε τζαμαρία προς τον κήπο, με δάπεδο SensiTerre Sabbia 120x120 cm Matte",
         "en": "A dining room under a pitched timber ceiling, a long table with wooden chairs before a glazed wall to the garden, the floor in SensiTerre Sabbia 120x120 cm Matte"
       },
-      "caption": "none"
+      "caption": "none",
+      "pictured": {
+        "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). «Sabbia 120x120 cm - Matte» is the title of exactly one article, 781531 (120x120 cm, 9 mm, Matte - R10 + PTV); «Listel Rosato - Matte» is the title of exactly one article, 781828, a row of the Modulo listello decor. Checked by the digest against collected.json's articles.",
+        "rows": [
+          {
+            "printed": "Sabbia 120x120 cm - Matte",
+            "code": "781531"
+          },
+          {
+            "printed": "Listel Rosato - Matte",
+            "code": "781828"
+          }
+        ]
+      }
     },
     "hero": {
       "file": "images/gallery-14.jpg",
@@ -340,7 +398,20 @@
         "el": "Τραπεζαρία και καθιστικό κάτω από ξύλινη οροφή, με τζαμαρίες προς τον κήπο, οβάλ τραπέζι, πράσινο καναπέ και δάπεδο SensiTerre Sabbia 120x120 cm Matte",
         "en": "A dining and living room under a timber ceiling, glazed to the garden, with an oval table, a green sofa and a floor in SensiTerre Sabbia 120x120 cm Matte"
       },
-      "caption": "none"
+      "caption": "none",
+      "pictured": {
+        "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). «Sabbia 120x120 cm - Matte» is the title of exactly one article, 781531 (120x120 cm, 9 mm, Matte - R10 + PTV); «Listel Rosato - Matte» is the title of exactly one article, 781828, a row of the Modulo listello decor. Checked by the digest against collected.json's articles.",
+        "rows": [
+          {
+            "printed": "Sabbia 120x120 cm - Matte",
+            "code": "781531"
+          },
+          {
+            "printed": "Listel Rosato - Matte",
+            "code": "781828"
+          }
+        ]
+      }
     }
   },
   "downloads": [
@@ -627,13 +698,11 @@
   "leftOut": {
     "collection.brandLine": "The page prints the collection under Florim's Creative Design line; the record names the brand only.",
     "collection.articles": "One entry per code as each source prints it, kept for checking; the size and decor rows carry the codes.",
-    "collection.colours[].group": "The colour heading a card sits under (Cotone, Sabbia …); each card is one colour of the record.",
     "collection.colours[].colourPage": "Florim's page for the colour; the record links the collection page.",
     "collection.sizes[].sizeInch": "The inch size is printed beside the cm size; the record shows the cm size as the size field prints it.",
     "collection.decors[].sizeInch": "The inch size is printed beside the cm size; the record shows the cm size as the size field prints it.",
     "collection.decors[].kind": "Whether a row is a decor or a special piece; each family's product names its type.",
     "collection.decors[].colour": "The row's colour as the page data gives it («Mix» for the multi-colour decors); the finish is named by the colours the row's name prints.",
-    "collection.images[].shown": "Florim's list of the products each gallery photograph shows; the alt texts of the chosen photographs name them.",
     "collection.images[].title": "The file's title in Florim's media library, used to prove the ties.",
     "collection.images[].code": "The article code an image is named by; the decor rows tie their own.",
     "collection.images[].codes": "The article codes an image is named by; the colour cards and decor rows tie their own.",
