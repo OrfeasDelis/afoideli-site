@@ -1,0 +1,130 @@
+name: deploy
+
+# Copies the plugin, the theme and the records to a server over SSH, then runs the import there.
+#
+# THIS JOB HAS NEVER RUN. It was written before the host was known. Start it by hand, and make the first
+# run on each server a dry run: read the list of files it would copy before running it for real.
+# docs/runbook.md says how to prepare the server and which secrets and variables to set.
+#
+# Per environment (GitHub: Settings > Environments > staging):
+#   secrets    SSH_HOST, SSH_USER, SSH_PRIVATE_KEY, SSH_KNOWN_HOSTS, and SSH_PORT when it is not 22
+#   variables  WP_PATH    the folder that holds wp-load.php
+#              DATA_PATH  a folder outside the web root; the job keeps content/ and schema/ in it
+#              WP_CLI     how to call WP-CLI there, when it is not plainly `wp`
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Server to deploy to
+        type: environment
+        required: true
+      dry_run:
+        description: Dry run. List what would be copied; copy and import nothing.
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to ${{ inputs.target }}
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_PORT: ${{ secrets.SSH_PORT }}
+      WP_PATH: ${{ vars.WP_PATH }}
+      DATA_PATH: ${{ vars.DATA_PATH }}
+      WP_CLI: ${{ vars.WP_CLI || 'wp' }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: The records pass their check
+        run: |
+          npm ci
+          npm run content:check
+
+      - name: Settings and the SSH key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          for name in SSH_HOST SSH_USER SSH_PRIVATE_KEY SSH_KNOWN_HOSTS WP_PATH DATA_PATH; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::$name is not set for this environment. See the top of this file."
+              exit 1
+            fi
+          done
+          for name in WP_PATH DATA_PATH; do
+            if ! printf '%s' "${!name}" | grep -Eq '^/[A-Za-z0-9._/-]+$'; then
+              echo "::error::$name must be an absolute path of letters, digits, dots, dashes and slashes."
+              exit 1
+            fi
+          done
+          if [ "$WP_PATH" = "$DATA_PATH" ]; then
+            echo "::error::DATA_PATH must not be the WordPress folder."
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          {
+            echo "Host target"
+            echo "  HostName $SSH_HOST"
+            echo "  User $SSH_USER"
+            echo "  Port ${SSH_PORT:-22}"
+            echo "  IdentityFile ~/.ssh/deploy_key"
+            echo "  IdentitiesOnly yes"
+            echo "  StrictHostKeyChecking yes"
+          } > ~/.ssh/config
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts ~/.ssh/config
+
+      - name: The server is the one expected
+        run: |
+          set -euo pipefail
+          ssh target "test -f '$WP_PATH/wp-load.php'" || { echo "::error::No wp-load.php in WP_PATH on the server."; exit 1; }
+          ssh target "test -d '$DATA_PATH'" || { echo "::error::DATA_PATH does not exist on the server. Create it once by hand."; exit 1; }
+          ssh target "cd '$WP_PATH' && $WP_CLI core version" || { echo "::error::WP-CLI did not answer on the server. Set the variable WP_CLI to the way it is called there."; exit 1; }
+
+      - name: Copy the plugin, the theme and the records
+        run: |
+          set -euo pipefail
+          flags=(-rlptz --delete --itemize-changes)
+          if [ "$DRY_RUN" = "true" ]; then
+            flags+=(--dry-run)
+            echo "Dry run: the lines below are what would change. Nothing is copied."
+          fi
+          rsync "${flags[@]}" web/wp-content/plugins/afoideli-core/ "target:$WP_PATH/wp-content/plugins/afoideli-core/"
+          if [ -d web/wp-content/themes/afoideli ]; then
+            rsync "${flags[@]}" web/wp-content/themes/afoideli/ "target:$WP_PATH/wp-content/themes/afoideli/"
+          fi
+          rsync "${flags[@]}" content/ "target:$DATA_PATH/content/"
+          rsync "${flags[@]}" schema/ "target:$DATA_PATH/schema/"
+
+      - name: Import
+        if: ${{ !inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if ssh target "cd '$WP_PATH' && $WP_CLI plugin is-active afoideli-core"; then
+            ssh target "cd '$WP_PATH' && $WP_CLI afd import --dir='$DATA_PATH/content' && $WP_CLI afd status --dir='$DATA_PATH/content'"
+          else
+            echo "::warning::The files are copied and nothing was imported: afoideli-core is not active on the server. Activate it and run 'wp afd setup' once (docs/runbook.md), then run this job again."
+          fi
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
