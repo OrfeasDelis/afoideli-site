@@ -41,7 +41,7 @@ jobs:
           fragment="$(
             jq -c --arg ref "$HEAD_REF" \
               '.steps |= map(if .step == "installTheme" then .themeData.ref = $ref else . end)' \
-              blueprint.json | jq -sRr '@uri'
+              blueprint.json | jq -sRr 'rtrimstr("\n") | @uri'
           )"
           echo "url=https://playground.wordpress.net/#${fragment}" >> "$GITHUB_OUTPUT"
       - name: Comment on the pull request
