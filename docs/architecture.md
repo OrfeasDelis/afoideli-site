@@ -20,7 +20,7 @@ wp afd import             writes WordPress             posts, terms, the records
 wp afd retire             takes out what was removed   posts to the trash, a tombstone row
 wp afd verify             compares the two             fails when WordPress and content/ disagree
       ▼
-the theme                 prints pages                 (Phase 3; the owner's theme, not yet brought here)
+the theme                 prints pages                 pilot pages from its pack; the rest from the records, plain
 ```
 
 Nothing flows back. WordPress never writes to `content/`, and nothing in `content/` is edited in wp-admin.
@@ -136,7 +136,7 @@ turns off redirection by browser language, so one address always shows one langu
 | Reading `content/site/`: navigation, redirects, settings and search synonyms are in the repository and the plugin does not read them | 2 and 3 |
 | Serving the 34 pictures of `public/` (brand logos, category and showroom pictures) that records point to | 2 |
 | Mapping product fields to `afd_finish`, `afd_install`, `afd_function`; Greek and English labels for filter values | 2 and 3 |
-| The theme: the owner's theme from `afoideli-wp-theme`, brought here and made to read the records (D-015) | 3 |
+| Templates that read the records: each page family is ported out of the theme's pack (`docs/page-workflow.md`) | 3 |
 | Head tags, JSON-LD, sitemaps, `llms.txt`, consent | 4 |
 
 ## Plugins the design expects

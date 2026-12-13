@@ -1,0 +1,677 @@
+{
+  "ds": {
+    "lang": "en",
+    "home": "Home",
+    "company": "Company",
+    "products": "Products",
+    "brands": "Brands",
+    "moodboard": "Moodboard",
+    "contact": "Contact",
+    "search": "Search",
+    "searchLabel": "Search products, collections and brands",
+    "menu": "Menu",
+    "close": "Close",
+    "mainNav": "Main navigation",
+    "shortlist": "Shortlist",
+    "allProducts": "All products",
+    "allBrands": "All brands",
+    "save": "Add to shortlist",
+    "saved": "In your shortlist",
+    "removeFrom": "Remove from shortlist",
+    "filters": "Filters",
+    "clearAll": "Clear filters",
+    "sort": "Sort",
+    "sortRec": "Recommended",
+    "sortAZ": "A–Z",
+    "show": "Show",
+    "apply": "Apply",
+    "reset": "Reset",
+    "removeFilter": "Remove filter",
+    "collections": "collections",
+    "collection1": "collection",
+    "models": "models",
+    "emptyTitle": "No collections match these filters.",
+    "colours": "Colours",
+    "colour": "Colour",
+    "surface": "Surface",
+    "format": "Size",
+    "thickness": "Thickness",
+    "code": "Code",
+    "requestSamples": "Request samples",
+    "askAbout": "Ask about this",
+    "visit": "Book a visit",
+    "discussProject": "Discuss your project",
+    "download": "Download",
+    "request": "Enquiry",
+    "onRequest": "On request",
+    "shownIn": "In this image",
+    "back": "Back",
+    "prev": "Previous image",
+    "next": "Next image",
+    "of": "of",
+    "imagePending": "Image pending",
+    "included": "Included",
+    "shownNot": "Shown, not part of this model",
+    "separate": "Sold separately or required",
+    "availability": "Availability is confirmed with your enquiry.",
+    "addedToast": "Added to your shortlist",
+    "removedToast": "Removed from your shortlist",
+    "viewList": "View shortlist",
+    "listEmpty": "Your shortlist is empty. Save collections or models with the bookmark icon and send them together in one enquiry.",
+    "sendList": "Enquire about these",
+    "roles": {
+      "wall": "Wall",
+      "floor": "Floor",
+      "floorIn": "Indoor floor",
+      "floorOut": "Outdoor floor",
+      "washbasin": "Washbasin",
+      "niche": "Niche",
+      "bench": "Bench",
+      "poolEdge": "Pool edge",
+      "kitchenModule": "Units",
+      "kitchenWall": "Wall",
+      "table": "Table",
+      "unit": "Unit"
+    },
+    "apps": {
+      "floor": "Floors",
+      "wall": "Walls",
+      "outdoor": "Outdoors",
+      "pool": "Pools",
+      "worktop": "Worktops and furniture"
+    },
+    "looks": {
+      "stone": "Stone look",
+      "terracotta": "Terracotta look"
+    },
+    "groups": {
+      "slab": "Large slabs",
+      "tile": "Tiles",
+      "small": "Small sizes and mosaics",
+      "brick": "Bricks and strips"
+    },
+    "facets": {
+      "brand": "Brand",
+      "look": "Look",
+      "app": "Use",
+      "thk": "Thickness",
+      "group": "Format"
+    },
+    "privacy": "Privacy policy",
+    "cookies": "Cookies",
+    "rights": "All rights reserved.",
+    "showrooms": "Showrooms",
+    "directions": "Directions",
+    "hours": "Opening hours",
+    "book": "Book a visit",
+    "social": "Follow us"
+  },
+  "tpl": {
+    "swatch": {
+      "unavailable": "Not available"
+    },
+    "swatchGroup": {
+      "showAll": "Show all ({count})"
+    },
+    "pageNav": {
+      "label": "On this page"
+    },
+    "tabs": {
+      "defaultLabel": "Subcategories"
+    },
+    "header": {
+      "skipLink": "Skip to content",
+      "logoLabel": "afoi Deli floor+bath, home",
+      "langNameEl": "Ελληνικά",
+      "langNameEn": "English",
+      "langCodeEl": "EL",
+      "langCodeEn": "EN"
+    },
+    "searchPanel": {
+      "clear": "Clear search",
+      "noResults": "No results for «{query}».",
+      "noResultsHelp": "Check the spelling or search by brand or category. Or <link>ask an adviser</link>.",
+      "statusNone": "No results",
+      "statusCount": "{count, plural, one {# result} other {# results}}",
+      "groupCollections": "Collections",
+      "groupModels": "Models and decors",
+      "groupKitchens": "Kitchens",
+      "groupCategories": "Categories",
+      "metaCategory": "Category",
+      "groupBrands": "Brands",
+      "metaBrand": "Brand"
+    },
+    "explorer": {
+      "closeUpAlt": "{name}, material close-up",
+      "availableSizes": "Available sizes"
+    },
+    "formatMatrix": {
+      "regionLabel": "Sizes by surface",
+      "caption": "Sizes and thicknesses by surface",
+      "notOffered": "not offered"
+    },
+    "techTable": {
+      "regionLabel": "Technical data",
+      "property": "Property",
+      "source": "Source: {source}"
+    },
+    "gallery": {
+      "roleDescription": "gallery",
+      "imageLabel": "Image {index} of {total}: {alt}"
+    },
+    "infoPanel": {
+      "askAbout": "Ask about {name}"
+    },
+    "modulesSvg": {
+      "label": "Composition shown: {modules}; height {height} mm"
+    },
+    "composition": {
+      "selection": "Composition: {count} units",
+      "eyebrow": "Kitchen programme · composition",
+      "integrates": "Can integrate",
+      "inPhotograph": "Composition in the photograph",
+      "frontView": "Front view of the composition"
+    },
+    "enquiryForm": {
+      "typeInfo": "Information",
+      "typeInfoDesc": "About products and availability",
+      "typeSamples": "Samples",
+      "typeSamplesDesc": "Tile and material samples",
+      "typeProject": "Project",
+      "typeProjectDesc": "Selections for a whole project",
+      "typeShowroom": "Showroom visit",
+      "typeShowroomDesc": "A time with an adviser",
+      "roleHomeowner": "Homeowner",
+      "roleDesigner": "Architect or interior designer",
+      "roleEngineer": "Engineer or contractor",
+      "roleHotel": "Hotel or developer",
+      "roleOther": "Other",
+      "optional": "(optional)",
+      "errorSummaryTitle": "Please check the following:",
+      "defaultTitle": "Enquiry",
+      "typeLegend": "What do you need?",
+      "about": "About",
+      "removeItem": "Remove {item}",
+      "noContext": "No products attached. Describe what you need below.",
+      "showroom": "Showroom",
+      "showroomAny": "Either",
+      "role": "You are",
+      "name": "Full name",
+      "email": "Email",
+      "emailHint": "We reply to this address.",
+      "phone": "Phone",
+      "area": "Project area",
+      "message": "Message",
+      "submit": "Send enquiry",
+      "demoNote": "Demo form: nothing is sent.",
+      "demoResult": "Demo only: your enquiry was NOT sent.",
+      "errorRequired": "Enter your {field}.",
+      "errorEmail": "Enter an email address like name@example.com.",
+      "errorConsent": "Tick the box so we can reply to you.",
+      "sending": "Sending…",
+      "demoSummary": "In live use this would send a {type} request.",
+      "demoSummaryAbout": "In live use this would send a {type} request about {items}.",
+      "noContextShort": "No products attached."
+    },
+    "showroomCard": {
+      "newTab": "(opens in a new tab)"
+    },
+    "footer": {
+      "logoAlt": "afoi Deli floor+bath"
+    },
+    "shortlistDrawer": {
+      "notAnOrder": "A shortlist is not an order: no prices, no checkout."
+    },
+    "toast": {
+      "enquiryDemo": "Demo: this opens the enquiry form with the product attached."
+    }
+  },
+  "site": {
+    "nav": {
+      "collections": "Collections",
+      "allCollections": "All collections",
+      "credits": "Photograph credits",
+      "spaces": "Spaces",
+      "worlds": "Product worlds",
+      "seeCategory": "See the category"
+    },
+    "shell": {
+      "logoLabel": "AFOI DELI · Floor + Bath · Home",
+      "listShort": "List",
+      "searchPlaceholder": "Product, collection or brand",
+      "searchResults": "{count, plural, one {# result} other {# results}}",
+      "searchNone": "No results found",
+      "searchAll": "See all results",
+      "kindBrand": "Brand",
+      "kindCollection": "Collection",
+      "kindProduct": "Product",
+      "menuLabel": "Products menu",
+      "panelSearch": "Search the library",
+      "categoriesCount": "{count, plural, one {# category} other {# categories}}",
+      "openCategory": "Open {name} ↗",
+      "library": "Library",
+      "showrooms": "Showrooms",
+      "startEnquiry": "Send an enquiry ↗",
+      "footerHeadline": "Begin with the material. Build the atmosphere.",
+      "footerMap": "Site map",
+      "footerProducts": "Products",
+      "footerVisit": "Visit",
+      "planVisit": "Book a visit ↗",
+      "contactLink": "Contact ↗",
+      "location": "Athens · Greece",
+      "breadcrumb": "Breadcrumb",
+      "breadcrumbMore": "Show full path"
+    },
+    "finishLink": {
+      "shown": "Showing the photograph of the finish “{finish}”.",
+      "none": "There is no photograph for the finish “{finish}”: the image stays as it is."
+    },
+    "product": {
+      "factType": "Type",
+      "gallery": "Photographs",
+      "relatedTitle": "Related products",
+      "details": "Details",
+      "options": "Options",
+      "sizes": "Sizes",
+      "thickness": "Thickness",
+      "codes": "Codes",
+      "finish": "Finish",
+      "fromCollection": "From the {name} collection",
+      "axis": "Choice {number}",
+      "codeSlot": "(to be completed)",
+      "codePattern": "The marked parts of the code are completed according to your choices.",
+      "versions": "Versions",
+      "version": "Version"
+    },
+    "showrooms": {
+      "destinations": "Two Athens destinations",
+      "planVisit": "Book a visit"
+    },
+    "common": {
+      "home": "Home",
+      "products": "Products",
+      "collections": "Collections",
+      "categories": "Categories",
+      "brands": "Brands",
+      "showrooms": "Showrooms",
+      "showroom": "Showroom",
+      "photos": "Photographs",
+      "source": "Source",
+      "seeAlso": "See also",
+      "all": "All",
+      "inReview": "Being checked with the manufacturer",
+      "enquiry": "Enquiry",
+      "yourEnquiry": "Your enquiry",
+      "askAbout": "Ask about {name}",
+      "showroomNumber": "Showroom {number}",
+      "showroomAlt": "The showroom in {name}",
+      "showroomLink": "See the showroom in {name}",
+      "configuration": "Configuration",
+      "theCollection": "The collection",
+      "code": "Code {code}",
+      "noProductsMatch": "No products match these filters.",
+      "pause": "Pause",
+      "play": "Play",
+      "viewPage": "See the page",
+      "and": "and"
+    },
+    "units": {
+      "collections": {
+        "one": "collection",
+        "other": "collections"
+      },
+      "products": {
+        "one": "product",
+        "other": "products"
+      },
+      "brands": {
+        "one": "brand",
+        "other": "brands"
+      },
+      "compositions": {
+        "one": "composition",
+        "other": "compositions"
+      },
+      "categories": {
+        "one": "category",
+        "other": "categories"
+      },
+      "photos": {
+        "one": "photograph",
+        "other": "photographs"
+      },
+      "colours": {
+        "one": "colour",
+        "other": "colours"
+      },
+      "finishes": {
+        "one": "finish",
+        "other": "finishes"
+      },
+      "doorTypes": {
+        "one": "door type",
+        "other": "door types"
+      },
+      "sizes": {
+        "one": "size",
+        "other": "sizes"
+      },
+      "surfaces": {
+        "one": "surface",
+        "other": "surfaces"
+      },
+      "thicknesses": {
+        "one": "thickness",
+        "other": "thicknesses"
+      },
+      "configurations": {
+        "one": "configuration",
+        "other": "configurations"
+      },
+      "codes": {
+        "one": "code",
+        "other": "codes"
+      },
+      "charts": {
+        "one": "colour chart",
+        "other": "colour charts"
+      }
+    },
+    "spaces": {
+      "bathroom": "Bathroom",
+      "kitchen": "Kitchen",
+      "floorsWalls": "Floors and walls",
+      "outdoor": "Outdoors",
+      "kicker": "Space"
+    },
+    "home": {
+      "title": "{company}: tiles, sanitary ware, kitchens and floors",
+      "allCollections": "All collections ↗",
+      "seeCategories": "Explore categories ↗",
+      "worldAlt": {
+        "tiles": "Stacked terracotta blocks with vertical and square openings, on a grey-green ground",
+        "sanitary": "Bathroom with timber panelling and blue ceramics: a double washbasin, mirrors, a toilet and a bidet",
+        "taps": "Tap handles and controls in different metal finishes, on a light surface",
+        "kitchens": "Kitchen with timber cabinets, an island and copper pendant lights, beside a large window with an olive tree"
+      },
+      "categoriesKicker": "Products & categories",
+      "categoriesTitle": "Start with what you need.",
+      "categoriesText": "A material library, not a menu. Each category gathers the collections we actually specify: surface first, then water, then the systems that complete the room, so a palette can be built the way an interior is planned.",
+      "categoriesAll": "All collections",
+      "companyKicker": "Our company",
+      "companyTitle": "An Athens material house, built around the whole interior.",
+      "companyText": "Afoi Deli works with architects, designers and private clients across surfaces, bathroom systems and kitchens. The role is both editorial and practical: build the palette, test the sample, resolve the junction and coordinate the order.",
+      "partners": "Meet our partners",
+      "countShowrooms": "Athens showrooms",
+      "countCategories": "Product categories",
+      "countBrands": "Brands",
+      "servicesKicker": "What we do",
+      "servicesTitle": "From search to specification.",
+      "services": {
+        "selection": {
+          "title": "Material edit",
+          "line": "Use, atmosphere, budget, technical requirement."
+        },
+        "samples": {
+          "title": "Samples & comparison",
+          "line": "Colour, scale and finish under real light."
+        },
+        "specification": {
+          "title": "Specification support",
+          "line": "Dimensions, codes and compatible elements."
+        },
+        "coordination": {
+          "title": "Project coordination",
+          "line": "Ordering and delivery with the project team."
+        }
+      },
+      "showroomsTitle": "See the material at full scale.",
+      "showroomsText": "Both showrooms offer consultation, samples and a direct route into the complete product library.",
+      "browseLabel": "Browse the products",
+      "byType": "By type",
+      "bySpace": "By space"
+    },
+    "listing": {
+      "notListed": "The products of this category are not listed on the site yet.",
+      "noEntriesMatch": "No entries match these filters.",
+      "nothingListed": "No products listed",
+      "tileTypes": "Tile types",
+      "allTiles": "All tiles",
+      "photoCredit": "Photograph: {brand}, {collection} · ",
+      "askUs": "Ask us about {label}",
+      "groups": {
+        "washbasin": "Washbasins",
+        "wc": "Toilets",
+        "bidet": "Bidets",
+        "bath": "Bathtubs",
+        "other": "Other items"
+      },
+      "noEntriesTitle": "No entries yet",
+      "noEntriesText": "The manufacturer's data we hold has no products in this subcategory. We do not place products by guesswork.",
+      "facets": {
+        "brand": "Brand",
+        "category": "Category",
+        "function": "Function",
+        "installation": "Installation",
+        "finish": "Finish",
+        "collection": "Collection"
+      }
+    },
+    "brandsPage": {
+      "kicker": "{count} brands",
+      "deck": "The brands we work with, and the categories we present them in. Where a brand has a page, it opens from the list.",
+      "legalName": "Company name"
+    },
+    "collectionsPage": {
+      "kicker": "{collections} · {brands} brands",
+      "deck": "Each collection belongs to one brand and one main category. Filter by brand or category.",
+      "notListed": "The collections are not listed on the site yet."
+    },
+    "searchPage": {
+      "kicker": "{count, plural, one {# result} other {# results}} for «{query}»"
+    },
+    "showroomsPage": {
+      "kicker": "{count} showrooms in Athens",
+      "deck": "Choose a showroom for its address, opening hours and phone number.",
+      "notListed": "The showrooms are not listed on the site yet.",
+      "bookAt": "Book a visit in {name}",
+      "alsoVisit": "Also visit the showroom in {name}"
+    },
+    "contactPage": {
+      "kicker": "Start with your enquiry",
+      "deck": "Send us your enquiry or visit one of the showrooms.",
+      "details": "Contact details"
+    },
+    "enquiry": {
+      "trapLabel": "Leave this field empty",
+      "offNote": "Sending is not set up on this copy of the site: nothing is sent.",
+      "sentTitle": "Your enquiry was sent.",
+      "sentPlain": "We reply to the email address you gave.",
+      "sentType": "Enquiry: {type}. We reply to the email address you gave.",
+      "sentAbout": "Enquiry: {type}, about {items}. We reply to the email address you gave.",
+      "notSentTitle": "Your enquiry was not sent.",
+      "unconfigured": "Sending enquiries is not set up on this copy of the site, so nothing was sent.",
+      "failed": "The mail server did not accept it or did not answer. Try again in a moment.",
+      "refused": "We could not send it from this form.",
+      "limited": "Many enquiries were sent from this connection in a short time. Try again later.",
+      "busy": "The site is receiving many enquiries right now. Try again later.",
+      "early": "It was sent too quickly. Wait a few seconds and press “{submit}” again.",
+      "expired": "The form was open for a long time. Press “{submit}” again.",
+      "unknownItem": "One of the attached items matches no page of the site, perhaps because its page is gone. Remove it and press “{submit}” again.",
+      "changed": "The page has changed since you opened it. Copy your message, reload the page and send it again.",
+      "uncertainTitle": "We do not know whether your enquiry was sent.",
+      "uncertain": "The mail server took the message but did not confirm that it accepted it, so it may have been sent. So that it does not reach us twice, call or write to us rather than send it again.",
+      "contactUs": "You can call or write to us:",
+      "errorType": "Choose what you need.",
+      "errorLong": "{field}: {max} characters at most. Shorten the text.",
+      "errorCharacters": "{field}: holds a character that cannot be sent, such as a line break or a control character. Delete it or type the text again.",
+      "errorChoice": "{field}: choose from the list.",
+      "itemsLeftOut": "One enquiry takes up to {max} items: {count, plural, one {# item of your shortlist was not attached} other {# items of your shortlist were not attached}}.",
+      "listEmpty": "Your shortlist is empty. Add collections or models with the “+” on their cards or with “Add to shortlist”, and send them together in one enquiry."
+    },
+    "creditsPage": {
+      "intro": "Photographs of collections from the manufacturers' websites, for the categories with no listed products.",
+      "rights": "Rights",
+      "supplierTitle": "Product photographs",
+      "supplierSentence": "The photographs of products and collections are their manufacturers' and are shown with their permission."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "deck": "The address does not match a page of the site."
+    },
+    "collection": {
+      "options": {
+        "colours": "Colours",
+        "finishes": "Finishes",
+        "doorTypes": "Doors and materials"
+      },
+      "withSurfaces": "{word} and surfaces",
+      "products": "Products",
+      "compositions": "Compositions",
+      "files": "Files",
+      "technical": "Technical",
+      "technicalData": "Technical data",
+      "technicalDataAndFiles": "Technical data and files",
+      "technicalAndFiles": "Technical and files",
+      "technicalSpecifications": "Technical specifications",
+      "sizes": "Sizes",
+      "sizesBySurface": "Sizes by surface and thickness",
+      "sizesAndThicknesses": "Sizes and thicknesses",
+      "surfaces": "Surfaces",
+      "size": "Size",
+      "thickness": "Thickness",
+      "use": "Use",
+      "range": "Range",
+      "materials": "Materials",
+      "finish": "Finish",
+      "finishesNote": "The finishes listed for each item are on its own page.",
+      "missing": {
+        "sizes": "sizes",
+        "codes": "codes",
+        "technical": "technical data",
+        "files": "files"
+      },
+      "missingNote": "{list} are not given in the source for this collection and are not shown.",
+      "similar": "Similar collections",
+      "photoRow": {
+        "row": "Row",
+        "grid": "Grid",
+        "label": "Row of photographs",
+        "previous": "Previous photographs",
+        "next": "Next photographs",
+        "view": "Photograph view"
+      },
+      "productsByUse": "Products by use",
+      "productsByPiece": "Products by type",
+      "uses": {
+        "basin": "Washbasin",
+        "wc": "WC",
+        "bidet": "Bidet",
+        "shower": "Shower",
+        "bath": "Bath",
+        "kitchen": "Kitchen",
+        "radiator": "Radiator",
+        "other": "Other items",
+        "threeD": "3D elements"
+      },
+      "downloadCatalogue": "Download the catalogue",
+      "finishesMore": "and {count} more",
+      "materialsText": "The {name} catalogue includes these door types: {types}. Finishes and dimensions are set together with the showroom's designers.",
+      "notInSurface": "Not in {surface}",
+      "configurations": "Configurations",
+      "configurationsIncomplete": "The table is not complete.",
+      "configurationExcept": "In configuration {row}: {value}",
+      "codes": "Codes",
+      "codesAsPrinted": "The codes, as printed",
+      "productPage": "Product page: {name}",
+      "charts": "Colour charts",
+      "chartRow": {
+        "label": "Row of colour charts",
+        "previous": "Previous colour charts",
+        "next": "Next colour charts",
+        "open": "See the colour chart at full size: {chart}"
+      }
+    },
+    "demo": {
+      "codes": "Codes",
+      "programme": "Programme",
+      "size": "Size",
+      "thickness": "Thickness"
+    },
+    "configurator": {
+      "itacaTitle": "Choose a washbasin, colour and finish",
+      "octoTitle": "Choose a model and finish",
+      "code": "Code",
+      "notInSource": "Not stated in the source. {note}",
+      "askAbout": "Ask about this configuration",
+      "documents": "Documents",
+      "yourSelection": "Your selection",
+      "seeSelection": "See your selection",
+      "unavailableWith": "Not available with “{label}”",
+      "type": "Type",
+      "finish": "Finish",
+      "dimensions": "Dimensions",
+      "designBy": "Design by {designer}",
+      "itaca": {
+        "types": {
+          "onTop": "On-top washbasin",
+          "pedestal": "Pedestal washbasin",
+          "round": "Round freestanding washbasin",
+          "cabinet": "Freestanding washbasin with cabinet"
+        },
+        "cabinets": {
+          "floor": "Floor-standing",
+          "suspended": "Suspended",
+          "central": "Central floor-standing",
+          "symmetrical": "Symmetrical"
+        },
+        "cabinet": "Cabinet",
+        "width": "Width",
+        "ceramicColour": "Ceramic colour",
+        "cabinetFinish": "Cabinet finish",
+        "overflow": "Overflow",
+        "withoutOverflow": "Without overflow",
+        "withOverflow": "With overflow",
+        "fitting": "Fitting",
+        "noFitting": "Without fitting",
+        "ovalFitting": "With the fitting for the oval washbasin",
+        "withFitting": "With fitting",
+        "fittingFinish": "Fitting finish",
+        "fittingValue": "Fitting for the oval washbasin · {finish}",
+        "fittingAsk": "With fitting · {ask}",
+        "contents": "What is included and what is sold separately: {ask}.",
+        "symmetricalCodes": "Codes as printed: {codes}. The source does not match each code to a finish or a side. {contents}",
+        "codeAsk": "Code: {ask}. {contents}",
+        "noPhoto": "The source has no photograph in this finish."
+      },
+      "octo": {
+        "function": "Function",
+        "installationType": "Installation and type",
+        "installation": "Installation",
+        "model": "Model",
+        "builtIn": "Built-in body or other in-wall part: on request.",
+        "package": "What the package includes: on request.",
+        "included": "Included",
+        "separate": "Sold separately",
+        "combine": "Combine with"
+      }
+    },
+    "categories": {
+      "accessories": "Accessories"
+    },
+    "error": {
+      "title": "The page did not load",
+      "deck": "An error occurred while loading the page. Try again, or go back to the home page.",
+      "retry": "Try again"
+    },
+    "login": {
+      "title": "Sign in",
+      "lead": "To view the site, enter the password.",
+      "password": "Password",
+      "submit": "Continue",
+      "errorEmpty": "Enter the password.",
+      "errorPassword": "The password is not right. Check it and type it again.",
+      "errorLocked": "The password is not right, and many wrong passwords have been tried lately. Check the password and type it again: the right one is accepted."
+    }
+  }
+}
