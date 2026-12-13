@@ -1,0 +1,108 @@
+# Runbook
+
+How to do the recurring jobs. Each section says whether its steps have been run.
+
+## A new machine
+
+**Not run yet.** The session that wrote this had no Docker. The same plugin commands were run against a scratch
+WordPress 7.2; the DDEV steps are from DDEV's documentation.
+
+You need Git, Node 22.18 or later (below 23), and [DDEV](https://docs.ddev.com/) with Docker.
+
+```
+git clone git@github.com:OrfeasDelis/afoideli-site.git
+cd afoideli-site
+npm ci
+npm run check
+
+ddev start
+ddev wp core download
+ddev wp core install --url='$DDEV_PRIMARY_URL' --title='Afoi Deli' --admin_user=YOU --admin_email=YOU@example.com --prompt=admin_password
+ddev wp plugin install polylang --activate
+ddev wp plugin activate afoideli-core
+ddev wp afd setup
+ddev wp afd import --collection=fantini-nostromo
+ddev wp afd import
+ddev wp afd status
+```
+
+`npm run check` should end with no problems in 1,252 files and every test passing. The one-collection import should
+report 44 created (a brand, a collection and 42 products). The full import should report 0 failed, and a second
+`ddev wp afd import` should report 0 created and 0 updated.
+
+With Polylang Pro, install its zip instead of the free plugin, before the first import:
+`ddev wp plugin install /path/to/polylang-pro.zip --activate`. Moving a site that was already imported from the free
+version to Pro has not been tested; on a scratch site it is simpler to start again.
+
+## The first deploy to a server
+
+**Not run yet.** The host is not known and `.github/workflows/deploy.yml` has never run.
+
+On the server, once:
+
+1. WordPress 7.2 with Polylang Pro and Two-Factor installed.
+2. In `wp-config.php` of the staging site: `define( 'WP_ENVIRONMENT_TYPE', 'staging' );`. Many hosts set this
+   themselves on a staging site. Without it the import treats the site as production and keeps every record whose
+   status is not `published` as a draft, which today is all of them.
+3. A folder outside the web root for the records, for example `mkdir -p ~/afoideli-data`.
+4. In `wp-config.php`: `define( 'AFD_CONTENT_DIR', '/full/path/to/afoideli-data/content' );`, so that `wp afd`
+   commands typed on the server find the records.
+
+On your computer, once:
+
+1. Make a key for deploys only: `ssh-keygen -t ed25519 -f afoideli-deploy -C afoideli-deploy`, with no passphrase.
+   Add `afoideli-deploy.pub` to the server's authorised keys.
+2. Read the server's host key: `ssh-keyscan -p PORT HOST`. Compare its fingerprint with the one the host shows in
+   its panel before trusting it.
+
+On GitHub, once (Settings, Environments, new environment `staging`):
+
+| Kind | Name | Value |
+| --- | --- | --- |
+| Secret | `SSH_HOST`, `SSH_USER` | The server and the account |
+| Secret | `SSH_PORT` | Only when it is not 22 |
+| Secret | `SSH_PRIVATE_KEY` | The contents of `afoideli-deploy` |
+| Secret | `SSH_KNOWN_HOSTS` | The output of `ssh-keyscan` |
+| Variable | `WP_PATH` | The folder that holds `wp-load.php` |
+| Variable | `DATA_PATH` | The folder made in step 3 above |
+| Variable | `WP_CLI` | Only when WP-CLI is not called `wp` there |
+
+These values go into GitHub's form and nowhere else: not into a file, not into a chat.
+
+Then:
+
+1. GitHub, Actions, **deploy**, Run workflow, target `staging`, **Dry run ticked**. Read the list of files it would
+   copy. It should name only `afoideli-core`, `content` and `schema`.
+2. Run it again with Dry run unticked. It copies the files and warns that the plugin is not active.
+3. On the server: `wp plugin activate afoideli-core`, then `wp afd setup`.
+4. Run the job a third time. It imports and prints the status table.
+
+The Phase 1 gate is step 4 with Polylang Pro active: one brand, one collection and its products on staging, in
+both languages, by one command (`wp afd import --collection=fantini-nostromo`).
+
+Before the first import on a site that holds anything worth keeping, take the host's backup or snapshot.
+
+## Changing the catalogue
+
+1. Make a branch.
+2. Follow `scraping/README.md`: the facts in `data/collected.json`, what the facts cannot give in `data/site.json`,
+   then `npm run digest -- scraping/BRAND/COLLECTION`.
+3. `npm run check`.
+4. Open a pull request. Read the diff of `content/`: that diff is what will change on the site.
+5. Merge, then run the deploy job.
+
+A collection that brings new pictures cannot be published from this repository yet: see the open questions in
+`docs/STATE.md`.
+
+## When something is off
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| `wp afd status` warns that records differ | Files and WordPress are out of step | `wp afd import` |
+| `schema/VERSION is N; this plugin reads version M` | The plugin and the records come from different commits | Deploy both from one commit |
+| `N record(s) are not published in their file` | The site counts as production and the records are in review | On staging set `WP_ENVIRONMENT_TYPE`; on production publish the records in a pull request |
+| `its brand … has no record`, or the same for a collection or category | A record points at something missing | Fix the record; `npm run content:check` names it too |
+| English addresses end in `-2` or `-en` | Polylang Pro is not active | Install Pro, then `wp afd import` |
+| A record was removed and its page is still there | The import never deletes | Delete the post by hand for now; retiring with a redirect is Phase 2 |
+
+`wp afd import --force` writes every record again, changed or not.
