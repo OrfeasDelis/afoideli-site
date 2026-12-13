@@ -558,8 +558,8 @@ itself in English; the blueprint gives the Greek only. Today's pack title is «S
 
 The 49 photographs cannot be added on the build's machine: the maker's original files are on the owner's computer, in
 `scraping/FLORIM/SENSITERRE/images/`, not in Git, and the picture store is not reachable from here. These are the
-steps, for whoever does it there. The upload command arrives with the other pull request of 13 December 2026
-(`media-upload`); its exact name is in that pull request.
+steps, for whoever does it there, on the owner's Windows computer. The pictures go to the Vercel picture store until
+the site has a server (D-026); `docs/runbook.md`, "A collection with new pictures", has the upload in detail.
 
 1. **Get the latest code.** In the repository folder: `git pull`, then `npm ci`.
 2. **Check the files are there.** The folder `scraping/FLORIM/SENSITERRE/images/` must hold `gallery-01.jpg` to
@@ -578,8 +578,10 @@ steps, for whoever does it there. The upload command arrives with the other pull
 7. **Run the check.** `npm run check`. It must pass. The test of the pilot (`tests/scripts/digest/digest-pilot.test.ts`)
    compares the record with what the digest gives; it reads the sizes from the picture list, so it passes once the list
    is updated.
-8. **Upload the pictures** to the picture store with the upload command of the `media-upload` pull request.
+8. **Upload the pictures.** Double-click `upload-images.bat` in the repository's folder. It first shows what it would
+   send; type `UPLOAD` and press Enter, then `PRO` for the Pro plan. Its last lines say whether anything failed; if
+   so, run it again. (Without the `.bat`: `npm run media:upload -- --apply --plan=pro`.)
 9. **Commit and open a pull request**: the sidecar, the record, the picture list. The owner reads the diff of
    `content/` and merges it.
 
-Until then, open question 6 of `docs/STATE.md` (where the picture masters live) still applies to the live site.
+Where the pictures live for good, once the site has a server, is still open question 6 of `docs/STATE.md`.
