@@ -11,6 +11,21 @@ still bind were carried into `docs/rules/standing-decisions.md`.
 
 ---
 
+## D-011 · 2026-12-13 · `wp afd setup` empties the rewrite rules and does not write them
+
+**Decided.** The setup command ends with `delete_option( 'rewrite_rules' )`, not `flush_rewrite_rules()`.
+
+**Why.** Polylang builds its `/en/` rules from the languages it loaded when the process started. The setup command
+adds the languages in that same process, so rules written there had no English part: every English address
+answered 404 while Greek ones worked. An empty set is rebuilt by WordPress on the next request, which starts with
+both languages. The fault was found by requesting pages over HTTP on a test site; `get_permalink()` had shown
+correct English addresses all along.
+
+**Keep.** Do not turn this back into a flush. After any change to the setup command, request one Greek and one
+English address and see a page for each.
+
+**Who.** The build session.
+
 ## D-010 · 2026-12-13 · Commits carry the owner's name as author
 
 **Decided.** The rule of the earlier repositories holds here: "Commits are authored as OrfeasDelis, with no

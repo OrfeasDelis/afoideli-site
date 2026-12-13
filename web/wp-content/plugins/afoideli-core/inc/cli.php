@@ -37,7 +37,10 @@ class Afoideli_CLI {
 		}
 
 		afoideli_register_model();
-		flush_rewrite_rules();
+		// The rewrite rules are emptied, not written. Polylang builds its /en/ rules from the languages it loaded
+		// when this process started, and they may have been added a moment ago: rules written now would leave every
+		// English address a 404. WordPress rebuilds an empty set on the next request, which starts with both.
+		delete_option( 'rewrite_rules' );
 		WP_CLI::success( 'Ready. Languages the importer will write: ' . implode( ', ', afoideli_import_languages() ) . '.' );
 	}
 
