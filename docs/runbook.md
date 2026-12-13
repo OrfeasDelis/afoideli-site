@@ -103,15 +103,32 @@ Before the first import on a site that holds anything worth keeping, take the ho
 
 ## Changing the catalogue
 
-1. Make a branch.
-2. Follow `scraping/README.md`: the facts in `data/collected.json`, what the facts cannot give in `data/site.json`,
+1. Read the locks of the pages that will show the collection (`docs/locks/README.md`, "Before adding a collection").
+2. Make a branch.
+3. Follow `scraping/README.md`: the facts in `data/collected.json`, what the facts cannot give in `data/site.json`,
    then `npm run digest -- scraping/BRAND/COLLECTION`.
-3. `npm run check`.
-4. Open a pull request. Read the diff of `content/`: that diff is what will change on the site.
-5. Merge, then run the deploy job.
+4. `npm run check`.
+5. Open a pull request. Read the diff of `content/`: that diff is what will change on the site.
+6. Merge, then run the deploy job.
 
 A collection that brings new pictures cannot be published from this repository yet: see the open questions in
 `docs/STATE.md`.
+
+## Locking a page family
+
+**Run on fixtures only**, by the tests in `tests/scripts/locks/`. No family has been locked yet.
+
+Straight after a family's pull request is merged (step 7 of `docs/page-workflow.md`):
+
+1. Make a branch. Complete `docs/locks/<family>.md` on the form `docs/locks/TEMPLATE.md`.
+2. `npm run locks:pin -- <family> --decision=D-017 --note="first lock"`. It refuses, writing nothing, and says why,
+   when the lock fails a check.
+3. `npm run check`. It should print `locks:check: <family> is locked (version 1, D-017): N files pinned`.
+4. Open a pull request. The owner reads the lock and merges it.
+
+To change a locked family: the owner decides, the decision gets a dated entry in `docs/DECISIONS.md`, the files
+change, then `npm run locks:pin -- <family> --decision=D-NNN --note="what changed"` and `npm run check`. When
+`npm run check` says a locked file changed and there was no decision, undo the change.
 
 ## Removing a record
 
