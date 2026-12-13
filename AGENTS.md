@@ -100,8 +100,33 @@ screenshots.
 **So that it can be built**
 
 - Plain HTML and CSS. No framework, no library, no build step, nothing loaded from another site.
-- What a visitor reads is in the HTML, not written by a script. One `h1`, headings in order.
+- What a visitor reads is in the HTML, not written by a script.
 - Nothing that needs a page builder, a plugin or a field in WordPress Admin.
+
+**So that it can be found**
+
+A search engine reads the page's HTML as a visitor reads the page. So does an answer engine: an assistant that
+answers a person's question from the pages it has read. The owner's rules for both are in
+`docs/design/SEO_MEDIA.md` and they bind your design. These decide it most often:
+
+- One `h1`, which names what the page is about: the collection, the product, the category. Headings in order, each
+  saying what its section holds.
+- Near its top the page says in plain words what this is and who makes it. Afoi Deli is the distributor, never
+  the maker.
+- The facts a visitor chooses by, such as sizes, surfaces, thicknesses, uses and codes, are text and labelled
+  tables in the HTML: never only in a picture, in a file to download or in what a script shows. What a tab or a
+  closed section holds is in the HTML as well. A label over a photograph is text, not part of the picture.
+- One name for a thing throughout the page, and every number with its unit. Where the page says something in a
+  sentence, such as where a surface can be used, the sentence stands beside the text or table that supports it.
+- The page answers a question only where the record holds the evidence. No block of questions repeated on every
+  page, no list of keywords, no text written for search alone.
+- A link is an `a` element with an address, and a button is an action. The page links to the pages it belongs
+  with: a collection to its maker, its category and its products.
+- A photograph is an `img` element with its address, its space reserved by a width and a height or by a ratio,
+  and alternative text that says what the picture shows on this page. A picture that adds nothing has an empty
+  `alt`. The first photograph loads first, and a long gallery does not load every picture at once.
+- The page's title, its description, its addresses and its structured data are not part of a proposal: Claude
+  builds them from the records. They may only repeat what the page shows, so what your page shows decides them.
 
 **The content**
 
@@ -128,14 +153,24 @@ Write it in plain English, in this order. Claude writes the page's specification
 3. **Sections, in reading order.** One row each: the section, the question it answers, what it shows, where each
    piece comes from (the record's field, "needs a field", or "sample"), what happens when the piece is missing, and
    how it changes on a phone.
-4. **What changed from the page as it stands, and why.** A short list, with every label you added, in Greek and
+4. **Search and answers.** Three things.
+   - The page's `h1` and the headings of its sections in order, as an outline. Leave out the header's and the
+     footer's, and mark a heading that is hidden from sight.
+   - One row for each question a visitor brings to this page. Take the questions from part 2 and from the sections
+     of part 3; one question may need more than one section. Each row: the question, where the page answers it,
+     the record's field the answer comes from, whether the answer is in the HTML before any script runs, and what
+     the page does when the field is empty. A question the record cannot answer is a row too, with what the page
+     does about it.
+   - For each kind of picture, what its alternative text must say.
+5. **What changed from the page as it stands, and why.** A short list, with every label you added, in Greek and
    in English.
-5. **Needs a field.** Each piece of information the design wants and the record lacks, and who would state it: the
+6. **Needs a field.** Each piece of information the design wants and the record lacks, and who would state it: the
    maker's documents or Afoi Deli.
-6. **Rules this changes.** Each design or accessibility rule, and each part of the family's lock, that the proposal
-   departs from. Or "None".
-7. **Questions for the owner.**
-8. **Not checked.** What you could not see or try: a browser width, a language, the keyboard, reduced motion.
+7. **Rules this changes.** Each design, accessibility or search rule, and each part of the family's lock, that the
+   proposal departs from. Or "None".
+8. **Questions for the owner.**
+9. **Not checked.** What you could not see or try: a browser width, a language, the keyboard, reduced motion, the
+   page with scripts off.
 
 ## Hand it over
 

@@ -8,7 +8,7 @@ models and is not yours (see "Who works here").
 2. Before deciding anything, search [`docs/DECISIONS.md`](docs/DECISIONS.md): it may be decided already.
 3. Before templates or styles, read `docs/rules/design.md`, `docs/rules/accessibility.md` and
    `docs/page-workflow.md`, with the page's approved proposal in `docs/design/proposals/` and its specification in
-   `docs/design/pages/`.
+   `docs/design/pages/`. `docs/design/SEO_MEDIA.md` holds the owner's rules for what a page gives a search engine.
    Before records or copy, read `docs/rules/content.md`. `docs/rules/standing-decisions.md` applies to both.
    Before collecting or adding a collection, read the lock of every page that will show it (`docs/locks/README.md`
    says which).
@@ -157,6 +157,9 @@ With DDEV the WordPress commands are `ddev wp afd …`. `docs/runbook.md` has th
 
 - **Commits** are authored as OrfeasDelis, with no attribution or co-author lines. Small commits with plain messages.
 - **Branches.** Work on a branch and open a pull request. `main` is what gets deployed.
+- **Look at `main` and at the open pull requests before you build, and again before you push.** Another session may
+  have merged while you worked: fetch, read what changed and build on it. Two sessions once built the same thing in
+  the same hours (D-022).
 - **No secret, token or password in any file.** Deploy credentials live in GitHub Actions secrets and on the server.
   Never ask the owner to paste one into a chat.
 - **Generated files are never edited by hand**: `schema/`, `generated/`, `package-lock.json`. Run the command that
@@ -174,9 +177,14 @@ With DDEV the WordPress commands are `ddev wp afd …`. `docs/runbook.md` has th
    0 updated, and `wp afd verify` passes. Then request one Greek and one English address and see a page for each.
 4. After a template is written or changed: the page is set beside its approved proposal at 390 px and 1440 px, in
    Greek and in English, and every difference is listed in the pull request for the owner.
-5. `docs/STATE.md` says what changed, what is next and what is open.
-6. Anything decided has a dated entry in `docs/DECISIONS.md`, with the owner's words when he said them.
-7. A page family is done when its lock is merged, not when its page is (step 7 of `docs/page-workflow.md`).
+5. After a template is written or changed: what it gives a search engine is built and checked with it, on the pilot
+   and on a record that holds little (D-024, D-025). The HTML as the server sends it, with no script run, holds the
+   one `h1`, the headings, the key facts and the links of the specification. The title, the description, the
+   canonical address and the links to the other language are the specification's. The structured data parses and
+   states nothing the page does not show. The pull request lists each for the owner.
+6. `docs/STATE.md` says what changed, what is next and what is open.
+7. Anything decided has a dated entry in `docs/DECISIONS.md`, with the owner's words when he said them.
+8. A page family is done when its lock is merged, not when its page is (step 7 of `docs/page-workflow.md`).
 
 ## Ending a session
 

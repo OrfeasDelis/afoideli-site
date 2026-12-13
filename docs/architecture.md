@@ -137,14 +137,15 @@ turns off redirection by browser language, so one address always shows one langu
 | Serving the 34 pictures of `public/` (brand logos, category and showroom pictures) that records point to | 2 |
 | Mapping product fields to `afd_finish`, `afd_install`, `afd_function`; Greek and English labels for filter values | 2 and 3 |
 | Templates that read the records: each page family is ported out of the theme's pack (`docs/page-workflow.md`) | 3 |
-| Head tags, JSON-LD, sitemaps, `llms.txt`, consent | 4 |
+| The title, description, addresses and structured data of a page family: built with that family's template (D-024) | 3 |
+| Sitemaps, `llms.txt`, consent | 4 |
 
 ## Plugins the design expects
 
 | Plugin | For | State |
 | --- | --- | --- |
 | Polylang Pro | Two languages with one slug | Licence not bought; the free version was used in tests |
-| SEOPress (free) | Titles, descriptions, sitemaps | Phase 4 |
+| SEOPress (free) | Titles, descriptions, sitemaps | Not installed. Whether it or the theme prints a family's head tags is settled with the first family's template (D-024), one owner for each output (`docs/design/SEO_MEDIA.md`) |
 | Complianz | Consent | Phase 4 |
 | Two-Factor | Sign-in | Phase 1 on staging |
 | The host's cache, else WP Rocket | Page cache | Depends on the host |

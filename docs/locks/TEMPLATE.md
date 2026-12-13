@@ -101,13 +101,18 @@ it.*
 | Links to the page and from it | | | |
 | `llms.txt` | | | |
 
+*A family's title, description, headings, canonical address, structured data and pictures are built and checked with
+its template (D-024), so their state here is built or verified. The sitemap and `llms.txt` are the site's as a whole:
+they stay decided until they exist.*
+
 ### The questions the page answers
 
 | A visitor or an answer engine asks | Answered by | From the field | When the field is empty |
 | --- | --- | --- | --- |
 
-*The answers are the page's own visible text and tables. No second set of facts is written for search
-(`docs/design/SEO_MEDIA.md`).*
+*The rows start as the "Search and answers" part of the proposal's notes (D-025) and the specification's "Search and
+publication" section. The answers are the page's own visible text and tables. No second set of facts is written for
+search (`docs/design/SEO_MEDIA.md`).*
 
 ### After it is live
 
