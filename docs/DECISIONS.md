@@ -9,6 +9,44 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-017 · 2026-12-13 · A finished page family is locked
+
+**Decided.** When a page family of `docs/page-workflow.md` is finished and merged, it gets a lock: two files in
+`docs/locks/`, a document `<family>.md` that states the rules and a data file `<family>.json` that a check reads. The
+lock starts as a draft in the family's own pull request, begun with the specification and filled as the field map and
+the template are written. Straight after the merge, a small pull request of its own turns the draft into a locked lock
+with `npm run locks:pin` (step 7). The next family is not merged before it. The lock has three parts:
+
+1. **What to collect.** Every fact, picture and document the approved page shows, where makers print it, what the
+   collector writes and what the sidecar decides, and what the page does when the source is silent.
+2. **How the page is laid out.** One template draws every page of the family. A new collection never brings a layout
+   of its own. A difference between two pages comes from a field of the record, never from its name.
+3. **How it is published and found.** The road from a maker's documents to the live page, what a record must hold
+   before it is published, and what the page gives a search engine or an answer engine: title, description,
+   headings, structured data, alternative text, links.
+
+`npm run check` now runs `npm run locks:check`. It fails when a lock names a field that the record schema or the
+collector's contracts do not have; when a theme file reads records and belongs to no lock; when a template names a
+record by its id; when a file of a locked family changed without a new pin; when a published record lacks what its
+family's lock requires; and when more than one lock is a draft. A family that was merged before it had a lock, such
+as the frame (header, menu, footer, home, contact), is written and pinned in one pull request.
+
+**The owner's words.** "Make sure that after each design phase is finished and merged, we create a set of rules
+“locking” the information needed to be scrapped for future collections, the layout of each page to be uniform across
+the website, and the way to upload the collections and data for seo and aeo optimization as well"
+
+**How it was read.** "Design phase" is one page family of `docs/page-workflow.md`. "After ... merged": the lock is a
+pull request of its own straight after the family's, so the owner approves the look first and the rules second. The
+upload it locks is the road of D-002: records in Git, loaded by `wp afd import`. If the owner chooses editing in
+WordPress Admin instead (open question 1 of `docs/STATE.md`), the third part of every lock changes with that
+decision.
+
+**What it cannot hold yet.** Head tags, structured data, sitemaps and `llms.txt` are not built
+(`docs/architecture.md`, "Not built yet"). Until they are, the third part of a lock records what was decided and
+marks each line decided, built or verified, as `docs/design/SEO_MEDIA.md` asks.
+
+**Who.** The owner's instruction. The form of the lock and the check are the build session's, **awaiting the owner**.
+
 ## D-016 · 2026-12-13 · The theme's baseline is the owner's "design pilots v10"
 
 **Decided.** `web/wp-content/themes/afoideli/` holds the theme the owner uploaded as
