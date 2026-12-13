@@ -406,8 +406,9 @@ Phase 1. It does not block the design work.
   enforces it yet.
 - `scraping/README.md` still describes the earlier build. A note at its top says what differs.
 - The blueprint is not kept up to date. `docs/architecture.md` is.
-- The tile collection's lock marks a search line verified only where a check was recorded here: the title, the one
-  `h1` and the headings, and the facts in the HTML. No structured-data validator has been reached.
+- The tile collection's lock marks a search line verified only where a check is recorded here ("Checked, and how"):
+  by the build's checks on all 148, or by the independent check of 13 December 2026 on five collections. No
+  structured-data validator has been reached.
 - Found by the independent check of 13 December 2026 (its numbering):
   1. The page's stage is the theme's (`afoideli_stage()`, `site.stage` of `data/manifest.json`, `review`), not the
      server's. With the server at production and the pilot's record published, in a copy, the page stayed
