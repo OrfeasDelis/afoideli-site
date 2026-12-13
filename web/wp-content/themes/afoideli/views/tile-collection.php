@@ -217,7 +217,7 @@ if ( null !== $afoideli_tc_r ) :
 	$afoideli_tc_grouped = $afoideli_tc_r['grouped'];
 	$afoideli_tc_slab    = $afoideli_tc_chosen['tone'];
 	?>
-<section id="range" class="tc-range" aria-labelledby="range-title" data-collection="<?php echo esc_attr( $afoideli_tc_m['id'] ); ?>" data-pending="<?php echo esc_attr( $afoideli_tc_l['pending'] ); ?>">
+<section id="range" class="tc-range" aria-labelledby="range-title" data-collection="<?php echo esc_attr( $afoideli_tc_m['id'] ); ?>" data-pending="<?php echo esc_attr( $afoideli_tc_l['pending'] ); ?>"<?php echo null !== $afoideli_tc_sel ? ' data-first="' . esc_attr( $afoideli_tc_sel['first'] ) . '"' : ''; ?>>
 	<div class="shell">
 		<div class="tc-head">
 			<h2 class="type-h2" id="range-title"><?php echo esc_html( $afoideli_tc_l['range'] ); ?></h2>
