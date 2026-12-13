@@ -169,10 +169,10 @@ provenance or system data; for them the nearest outcome is given and the note sa
 **(a) Variants and option states.** `CATALOGUE_FIELDS.md` proposes a Variant record per combination. The records have
 none: a combination is a cell of `formats`, keyed by surface, one row per size and thickness, one code per colour. Three
 option states exist (`documented`, `unavailable`, `unknown`), but only on a colour or finish (`colours[].status`), not
-on a size row. The pack page's size matrix prints a dash, read out as «δεν διατίθεται» (not available), in each of its
-36 cells where the record has no row for that size and surface. `docs/rules/content.md` keeps «unavailable» for a
-combination the source says does not exist, and «unknown» where it is silent. The records do not say which applies to
-those cells.
+on a size row. The pack page's size matrix has 54 cells, nine sizes by six surfaces. It prints a dash, read out as
+«δεν διατίθεται» (not available), in each of the 35 where the record has no row for that size and surface, and
+explains the dash in one line under the table. `docs/rules/content.md` keeps «unavailable» for a combination the source
+says does not exist, and «unknown» where it is silent. The records do not say which applies to those cells.
 
 **(b) Assets and sources.** The proposal has Asset and Source records with ids. The records store each picture inline
 as an `ImageRef` (path, size, alt text, caption, rights, `shown` rows) and give each record one `sources` list, with
