@@ -79,7 +79,8 @@ out. Pull requests from forks get no comment.
 the Greek and the English pilot came up from the template in 64 to 67 seconds; with five more collections added as
 the workflow adds them, in 112 seconds. Chrome logs "Blocked autofocusing on a <button> element in a cross-origin
 subframe" twice inside Playground: the page's two viewers carry `autofocus`, which a browser ignores inside another
-site's frame. The workflow itself has not posted a link with this blueprint yet.
+site's frame. On pull request #12 the workflow posted its link with this blueprint; opened as posted, it showed the
+Greek pilot in 64 seconds and the English one, typed in the preview's bar, in 70.
 
 In Local, as before: zip the folder `web/wp-content/themes/afoideli` and upload it under Appearance, Themes.
 

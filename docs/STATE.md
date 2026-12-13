@@ -3,7 +3,7 @@
 Updated 2026-12-13, on the branch `tile-collection-build`: the tile collection's template, second part (the page's
 script D-032, the request band's answers from the record D-033, the preview with imported records D-034, the plugin's
 early translation notice D-035, the selection's short keys D-036), after the first part (D-030, D-031), the
-specification, the draft lock and schema version 2 (D-027 to D-029). The build's pull request is open for the owner. Before it: pull request #6,
+specification, the draft lock and schema version 2 (D-027 to D-029). The build's pull request is #12, open for the owner. Before it: pull request #6,
 the search rules in the design method (D-025) and the owner's answers (D-021 to D-024); #10, GPT's proposal for the
 page; #11, the picture upload (D-026). The next session starts here.
 
@@ -106,6 +106,7 @@ Phase 2 were built ahead: verify, retire and the redirects.
 | The page's HTML after the second part | One `h1`, all 120 codes of the pilot, the JSON-LD the same bytes as before; `inc/head.php` and `inc/router.php` unchanged since the first part. The family's PHP file only gained functions |
 | The request band on the test site, mail caught by a test-only plugin that records what `wp_mail` is given | Kronos Giant (outside the pack), Greek: sent, «Σχετικά με: Kronos Giant». The pilot in English: sent, «Σχετικά με: Florim SensiTerre». After D-036, from the pilot in Greek and in English: a chosen article (781549, 781494), a question (Amaranto Grana, 120x120 cm, 20 mm) and a file (the catalogue) each sent, the email naming it in words with its address; a code of another colour, a selection without a code, a question on a cell that has a code, an unknown file and an extra key refused (`unknownItem`). Before D-036 an article or a file was refused at the enquiry's rules. The family's resolver, run directly: the page in both languages, 781549 and 781494 named in words, a question and a file named, and a wrong colour, a half address, an unknown file and an old `?col&sur` refused |
 | The preview's blueprint in WordPress Playground, from the pushed branch | The Greek and the English pilot drawn by the template, script running, in 64 to 67 seconds. The blueprint as the workflow builds it with five changed collections added: 112 seconds, the added collection's page there. The workflow's shell run on this machine with two bases: no change, and 175 changed collections (five imported, 170 named as left out) |
+| Pull request #12 on GitHub, at `c7c4c2d` | The checks "Records and pipeline", "Plugin and theme", "Design pull request" and "Preview link" passed. The workflow's comment lists the five imported collections and says the pull request changes none. Its exact link, opened in Chrome without a window: the Greek pilot from the template in 64 seconds; in the same preview, the English address in 70 seconds. Only Playground's "Blocked autofocusing" lines in the console |
 | `npm run media:pull -- --dry-run` | Reads the list: 4,945 pictures, 685.1 MB, none on this disk |
 | The tile collection's build, steps 2 to 4, on `tile-collection-build` rebased on `main` at `7ecd4d4` | `npm ci`; `npm run check`: 1,252 records, no problems; the draft lock, no problems; 95 test files and 1,440 tests pass. `node scripts/export-schemas.ts --check` passes. `php -l` on the 43 PHP files: no errors (PHP 8.3.6) |
 | The digest's mapping on SensiTerre, without the maker's pictures | Before the sidecar changed, the pure mapping of `scripts/lib/digest`, given today's `collected.json`, `site.json` and `brand.json` and each picture's pixel size from the picture list, gave the collection record and its 11 product records byte for byte as they were. After the sidecar gained `bases` and `textures`, it wrote the record; only the 16 colours changed. `tests/scripts/digest/digest-pilot.test.ts` now runs this comparison every time |
@@ -190,7 +191,7 @@ Say these plainly to the owner. None of them has run.
 - **A server.** Nothing was deployed. The deploy job has never run; its shell blocks were only syntax-checked.
 - **DDEV.** The config was written from DDEV's documentation and never started.
 - **The owner's eyes on imported records.** The tile collection pages were looked at in Chrome by the build session
-  only. The preview link that shows them has not been posted by the workflow yet: no pull request is open.
+  only, on the test site and through the preview link of pull request #12.
 - **A lock on a real family.** `npm run locks:pin` ran on fixtures only. No family has been locked.
 - **The production stage with published records.** No record is published yet, so every production run so far
   held everything as a draft.
@@ -228,7 +229,7 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-- **The tile collection's build**, on the branch `tile-collection-build`, in its pull request for the owner (step 6).
+- **The tile collection's build**, on the branch `tile-collection-build`, in pull request #12, for the owner (step 6).
   The lock follows its merge (step 7). One draft lock is allowed at a time, so no other family is merged first.
 
 ### What the next session needs to know
