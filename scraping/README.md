@@ -1,10 +1,10 @@
 # Supplier scraping and the collection schemas
 
 > **In this repository.** This page was carried over from the Next.js build of the site and still describes it.
-> Two things differ here. `npm run media:upload` is not in this repository: it wrote to the Vercel picture store,
-> which the WordPress site does not use. A collection with new pictures therefore cannot be published from here
-> until the new picture store exists (`docs/STATE.md`, open questions). And a change is approved by merging a pull
-> request, not through the agent API. Before collecting, read the lock of every page that will show the collection
+> One thing differs here: a change is approved by merging a pull request, not through the agent API. The upload of
+> step 9 is true here too: `upload-images.bat` and `npm run media:upload` send new pictures to the Vercel picture
+> store until the site has a server (D-026). The WordPress site itself reads nothing from that store (D-001), and
+> where the pictures live for good is still open (`docs/STATE.md`, open question 6). Before collecting, read the lock of every page that will show the collection
 > (`docs/locks/README.md`).
 
 Each supplier collection has a folder `scraping/<BRAND>/<COLLECTION>/` holding a list file (`<COLLECTION>.txt`, one URL per

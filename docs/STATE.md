@@ -34,6 +34,8 @@ Phase 2 were built ahead: verify, retire and the redirects.
 - A preview link on every pull request (`.github/workflows/preview.yml`, pull request #5).
 - The catalogue moved from `afoideli-web` without edits: 22 brands, 180 collections, 1,043 products, 2 showrooms.
 - The pipeline moved with its tests: digest, content check, picture list, picture download.
+- The picture upload came too (D-026): `npm run media:upload` and `upload-images.bat`, with their four test files,
+  so that a collection with new pictures can send them to the Vercel store until the site has a server.
 - `schema/`: the JSON Schema of each record type, exported from the code, with a version the plugin checks.
 - The plugin `afoideli-core` 0.2.0, 8 files: post types and taxonomies, the records table, the Polylang glue, the
   importer, the redirects, the verifier, and the commands `wp afd setup`, `import`, `status`, `verify`, `retire`.
@@ -62,6 +64,7 @@ Phase 2 were built ahead: verify, retire and the redirects.
 | The preview workflow on GitHub | Ran on pull requests #5, #6 and #8 and wrote each its comment with the link. Nobody has reported opening a link it made |
 | The browser preview of `main` | The owner opened it on 13 December 2026 and said: "Yes it opens nicely" |
 | `npm run media:pull -- --dry-run` | Reads the list: 4,945 pictures, 685.1 MB, none on this disk |
+| The picture upload (D-026), on its branch `media-upload` | `npm ci`, then `npm run check`: 1,252 records, no lock yet, 90 test files and 1,408 tests pass, the 4 new files among them. The tests talk to a fake store, and `blob-answers.test.ts` runs the real `@vercel/blob` against a mock with the network shut. `diff` shows the scripts, the tests, `upload.ts`, `token-file.ts` and `blob-fake.ts` the same as in `afoideli-web`. Run with no token, the command refuses and names the missing setting; given a token file inside the repository, or a file that does not exist, it refuses |
 
 The plugin ran on two scratch sites with WordPress 7.2 and the free Polylang 3.9.3: one on SQLite, one on
 MariaDB 10.11.14 with `WP_ENVIRONMENT_TYPE` set to `staging`. The results below are the MariaDB ones.
@@ -151,6 +154,8 @@ Say these plainly to the owner. None of them has run.
   addresses have no trailing slash and WordPress's have one.
 - **Coding standards.** `phpcs` with the WordPress standard was not run.
 - **A real picture download.** `media:pull` ran as a dry run only.
+- **A real picture upload from this repository.** `media:upload` has never reached the store from here: this machine
+  has no token and cannot reach the store. `upload-images.bat` was not run by Windows; its tests read its text only.
 - **A designer session.** No GPT or Gemini session has worked from `AGENTS.md`. What Codex and Antigravity load was
   read in their documentation (D-019), not seen. Whether they keep to the file is known only once one has run. The
   search rules of D-025 were tried by a stand-in Claude model, not by GPT or Gemini, and its notes were for the page
@@ -212,11 +217,13 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
 4. **Visibility.** `afoideli-site`, `afoideli-web` and `afoideli-wp-theme` are all public on GitHub. The earlier
    rules say the site's repository stays private. Only the owner can change this.
 5. **Licences.** Polylang Pro, and whether the WP Rocket licence of the live site can be reused.
-6. **Picture masters.** Where the 685 MB live once the Vercel store is closed. The theme repository records
-   "Media Library uploads on the site's hosting initially, subject to a capacity check" as the direction; the
-   blueprint proposed a folder on the server and one cloud copy. Until this is settled, a collection with new
-   pictures cannot be published from this repository, because the upload command stayed behind. It now also holds
-   back the tile collection's long gallery (D-023): its 49 new photographs have nowhere to go.
+6. **Picture masters.** Settled for the time before launch: new pictures go to the existing Vercel store, on his Pro
+   plan, with `upload-images.bat` (D-026). That also gives the tile collection's long gallery (D-023) a place for its
+   49 new photographs. Still open: where the 685 MB live for good, once the site has a server and the Vercel store is
+   closed. The theme repository records "Media Library uploads on the site's hosting initially, subject to a capacity
+   check" as the direction; the blueprint proposed a folder on the server and one cloud copy. The session's advice,
+   not a decision: a folder on the site's server if the host has the disk, otherwise a storage bucket under his own
+   address; in both cases under an address he owns.
 7. **Training crawlers.** Allow or block AI training crawlers on pages with the makers' photographs.
 8. **Title patterns.** Approve or change the patterns in section 2 of the blueprint. The first family's template
    now needs them, since its title and description are built with it (D-024). The build will show him the pilot's
