@@ -9,6 +9,126 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-025 · 2026-12-13 · The search rules are part of the design method
+
+**Decided.** What a page gives a search engine or an answer engine is settled while the page is designed, and built
+with the page. It is not added after.
+
+1. `AGENTS.md` gains "So that it can be found": the rules of `docs/design/SEO_MEDIA.md` that decide a design. One
+   `h1` that names what the page is about; what the thing is and who makes it, said near the top; the facts as text
+   and labelled tables in the HTML; one name for a thing and a unit on every number; an answer only where the record
+   holds the evidence; links as links; a photograph as an `img` with its space reserved and its alternative text; a
+   long gallery that does not load at once. It also says that a page's title, description, addresses and structured
+   data are not part of a proposal.
+2. A proposal's `NOTES.md` gains a part, "Search and answers": the headings as an outline; the questions a visitor
+   brings, each with where the page answers it, the record's field it comes from and whether the answer is in the
+   HTML before any script runs; and what each kind of picture's alternative text must say.
+3. `docs/page-workflow.md` carries it through. Step 2 fills the specification's "Search and publication" section
+   from that part. Step 5 builds the title, description, addresses and structured data with the template (D-024).
+   Step 6 shows them to the owner. The lock of step 7 marks them built or verified.
+4. `CLAUDE.md`, "Done means": a template is not done until what it gives a search engine is built and checked, on
+   the pilot and on a record that holds little.
+
+**The owner's words.** In the other chat of this project, where pull request #8 was made, after it: "ok i wait for
+the seo rules to be baked in the design methods as well, merge the rules and then design with gemini and gpt". And at
+the start of this session, of the locks: "and the way to upload the collections and data for seo and aeo optimization
+as well" (D-017).
+
+**How it was read.** "The design methods" are the designers' rules file and the page workflow. "The seo rules" are
+his own: `docs/design/SEO_MEDIA.md`, which already says "Apply during design and implementation", and the third part
+of a lock. No rule was added to them: the new lines of `AGENTS.md` say for a designer what his document says. He
+wrote the sentence in the other chat, not in the session that made this change. He approves it by merging, and he
+can say if he meant something else.
+
+**It changes `AGENTS.md`.** By `CLAUDE.md` that file changes only on his instruction, with an entry here: this is
+the entry. The file is 13,371 bytes, under the 24,000 of D-019. `CLAUDE.md` still does not import it.
+
+**Who.** The owner's instruction. The wording is the build session's, **awaiting the owner**.
+
+## D-024 · 2026-12-13 · A page's head tags and structured data are built with its family's template
+
+**Decided.** A page family's build carries its page's title, description, addresses and structured data, built and
+checked with its template. They are not left for Phase 4.
+
+**The owner's words.** The session asked: "Want me to build each page's search titles and structured data together
+with its template, starting with the tile collection page in pull request #6, so that its lock covers something
+tested?" He replied: "OK lets go for #6, the others are mergeds".
+
+**How it was read.** "OK" answers the question. The session did not ask a second time. He can overturn it.
+
+**What follows.** The third part of a family's lock (D-017) can mark its title, description and structured data
+built and verified, not only decided. The later phase keeps what is the site's as a whole: the sitemaps, `llms.txt`,
+consent and the redirect map. Whether the theme or SEOPress (D-003) prints a family's head tags is settled with the
+first family's template: one owner for each output (`docs/design/SEO_MEDIA.md`). This answers open question 10 of
+`docs/STATE.md`.
+
+**Who.** The owner, as read.
+
+## D-023 · 2026-12-13 · The tile collection page shows a long gallery
+
+**Decided.** The tile collection page shows all the room photographs the maker publishes for a collection: 51 for
+Florim SensiTerre, where today's page shows 2.
+
+**The owner's words.** Asked "How many photographs should a tile collection page show?", with the note "Any new
+photograph also waits for the picture store to be decided.", he chose "A long gallery" over "As today" and "Up to
+five". Its description read: "All the room photographs collected, 51 for SensiTerre. Needs a change to the records."
+
+**What follows.**
+
+1. A collection record gains a list of photographs: a change to the schema in `lib/content/schemas/`, to the digest,
+   and to `schema/VERSION`. The other collections get it when they are next collected (`docs/page-workflow.md`).
+2. Each photograph has alternative text in Greek and in English, written by Afoi Deli in the sidecar. No source gives
+   it.
+3. The pictures need a place. Open question 6 of `docs/STATE.md`, where the picture masters live, now blocks this: a
+   collection with new pictures cannot be published from this repository until it is settled.
+4. The decision is written at the top of `docs/design/pages/TILE_COLLECTION.md`, which a designer reads as the
+   page's specification. In a proposal, the 49 photographs the record does not list yet are drawn as the theme's
+   placeholder and marked as samples, as `AGENTS.md` has it for anything a record lacks. The live site never loads a
+   picture from a maker's address.
+5. The gallery's form is the designer's to propose, inside `docs/rules/design.md` and the rules of D-025.
+
+**Who.** The owner.
+
+## D-022 · 2026-12-13 · The tile collection page is designed before it is built
+
+**Decided.** The tile collection page gets a designer's proposal first, which is step 1 of `docs/page-workflow.md`
+(D-019). It is not kept as it stands and built straight from the page the pack draws.
+
+**The owner's words.** Asked "How should the tile collection page get its design?", he chose "Codex or Gemini first"
+over "Keep today's look (Recommended)" and "My changes first". Its description read: "I add the brief they need to
+design on a branch. I build from the design you pick."
+
+**What the brief is.** `AGENTS.md` (D-019, with the search rules of D-025) and, for this page,
+`docs/design/pages/TILE_COLLECTION.md`: his decisions for the page, its field map and the questions still open.
+
+**What was dropped.** The session that asked him this built, in the same hours as D-019 and D-020 were made in the
+other session, a second kit for the same purpose: prototypes in a `design/` folder of the theme, shown by WordPress
+at `/__design/`, a stand of its own (`npm run dev`), its own `AGENTS.md` and a designer's brief. None of it was
+pushed. It was dropped when pull request #8 was found merged: D-019 and D-020 are the owner's, and they do the same
+work with fewer parts. One thing it could do is kept as a known gap in `docs/STATE.md`: a link that shows a design
+live on a phone.
+
+**What it leaves behind.** A working rule in `CLAUDE.md`: look at `main` and at the open pull requests before
+building, and again before pushing.
+
+**Who.** The owner.
+
+## D-021 · 2026-12-13 · Product data is edited only in the repository
+
+**Decided.** Brands, collections, products and showrooms are edited only as records in this repository and loaded by
+`wp afd import`. WordPress Admin stays for editorial pages: articles, About, Privacy and the like.
+
+**The owner's words.** Asked "Where should product data be edited?", he chose "Only in the repository
+(Recommended)" over "Also in WordPress Admin". Its description read: "As built today: records in Git, loaded by one
+command. WordPress Admin stays for articles and pages like About."
+
+**What follows.** This settles open question 1 of `docs/STATE.md`, point 1 of D-015 and what D-018 left open, and it
+confirms D-002. The "Future WP control" columns of the carried-over design documents, and what they say of editing
+collections and products in WordPress Admin with a Media Library, are not built. The third part of every lock keeps
+the road of D-002.
+
+**Who.** The owner.
+
 ## D-020 · 2026-12-13 · The theme's stand came here as `npm run preview`
 
 **Decided.** `scripts/preview.mjs` is the stand of `afoideli-wp-theme` (`tools/dev/serve.mjs` at `a41491b`). It
