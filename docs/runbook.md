@@ -38,6 +38,20 @@ With Polylang Pro, install its zip instead of the free plugin, before the first 
 `ddev wp plugin install /path/to/polylang-pro.zip --activate`. Moving a site that was already imported from the free
 version to Pro has not been tested; on a scratch site it is simpler to start again.
 
+## Preview in the browser
+
+**Not run yet.** `blueprint.json` was written from WordPress Playground's documentation.
+
+Open `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/OrfeasDelis/afoideli-site/main/blueprint.json`
+on a phone or a computer. Playground starts a WordPress inside the browser, takes the theme from `main` and opens
+the home page. Nothing is installed and nothing is saved: closing the tab ends it. It shows the theme with its pack
+of pilot pages, not the imported records. The pictures come from the picture store, so it needs the internet. It
+works only while this repository is public.
+
+For another branch, copy `blueprint.json`, change `"ref"`, and point `blueprint-url` at the copy.
+
+In Local, as before: zip the folder `web/wp-content/themes/afoideli` and upload it under Appearance, Themes.
+
 ## The first deploy to a server
 
 **Not run yet.** The host is not known and `.github/workflows/deploy.yml` has never run.

@@ -1,7 +1,7 @@
 # State
 
-Updated 2026-12-13, after pull request #2 was merged and `wp afd verify` and `wp afd retire` were built. The next
-session starts here.
+Updated 2026-12-13, after pull request #3 was merged and the owner's theme was brought in as the design baseline.
+The next session starts here.
 
 ## Phase
 
@@ -14,7 +14,9 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 ## Done
 
-- The repository, with `CLAUDE.md`, this file and `docs/DECISIONS.md`. Pull requests #1 and #2 are merged.
+- The repository, with `CLAUDE.md`, this file and `docs/DECISIONS.md`. Pull requests #1, #2 and #3 are merged.
+- The owner's theme, "design pilots v10", in `web/wp-content/themes/afoideli/` (D-016), his design documents in
+  `docs/design/`, and the steps for each page in `docs/page-workflow.md`.
 - The catalogue moved from `afoideli-web` without edits: 22 brands, 180 collections, 1,043 products, 2 showrooms.
 - The pipeline moved with its tests: digest, content check, picture list, picture download.
 - `schema/`: the JSON Schema of each record type, exported from the code, with a version the plugin checks.
@@ -34,7 +36,7 @@ Phase 2 were built ahead: verify, retire and the redirects.
 | `npm test` | 82 files, 1,237 tests, all pass |
 | `node scripts/export-schemas.ts --check` | `schema/` is what the code exports |
 | `php -l` on the plugin | 8 files, no errors (PHP 8.3.6) |
-| The check workflow on GitHub | Passed on pull requests #1 and #2 and on `main` after each merge |
+| The check workflow on GitHub | Passed on pull requests #1, #2 and #3 and on `main` after each merge |
 | `npm run media:pull -- --dry-run` | Reads the list: 4,945 pictures, 685.1 MB, none on this disk |
 
 The plugin ran on two scratch sites with WordPress 7.2 and the free Polylang 3.9.3: one on SQLite, one on
@@ -64,6 +66,18 @@ one product:
 | Over HTTP | The redirected product answers 301 to its collection in both languages, with or without a trailing slash; a retired address with no redirect answers 404; a prefix of a real address answers 404, not a guess |
 | `wp afd import` from the real `content/` | The 4 records come back as new posts; verify passes |
 
+The theme and the plugin together, on the MariaDB site:
+
+| Run | Result |
+| --- | --- |
+| The uploaded theme against `afoideli-wp-theme` at `a41491b` | 49 source files identical; 78 generated files only in the zip |
+| `php -l` on the theme | 35 files, no errors |
+| Activating the theme with the plugin and Polylang active | No error; `wp afd verify` still passes |
+| `/` and `/en/` | The designed home in each language, from the pack |
+| A pilot collection, `/collections/florim-sensiterre/` | The designed page, from the pack |
+| A collection outside the pilots, in Greek and in English | The record's WordPress post, in the theme's frame |
+| An unknown address; a listed redirect | The theme's Not found page; a 301 |
+
 Run on the SQLite site only, with the first version of the importer:
 
 | Run | Result |
@@ -82,7 +96,8 @@ Say these plainly to the owner. None of them has run.
   slugs, lead to English addresses that do not exist yet.
 - **A server.** Nothing was deployed. The deploy job has never run; its shell blocks were only syntax-checked.
 - **DDEV.** The config was written from DDEV's documentation and never started.
-- **A browser and a theme.** Pages were requested with curl and WordPress's default theme. Nobody looked at one.
+- **A browser.** Pages were requested with curl. Nobody looked at one, with the owner's theme or without.
+- **The browser preview.** `blueprint.json` was written from WordPress Playground's documentation and never opened.
 - **The production stage with published records.** No record is published yet, so every production run so far
   held everything as a draft.
 - **The addresses against the Next.js site, page by page.** Only the top-level routes were compared. The Next.js
@@ -92,24 +107,24 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-The branch `verify-and-retire` holds the work described above. It waits for a pull request and a merge.
+The branch `theme-baseline` holds the theme, the design documents, `docs/page-workflow.md` and `blueprint.json`.
+It waits for a pull request and a merge.
 
 ## The theme
 
-The owner's theme exists: `afoideli-wp-theme`, branch `design/home-navigation`, theme 0.3.0, last commit
-13 December 2026. It prints pages from a pack exported from the Next.js build and carries the newest design of the
-home, navigation, footer and contact. Phase 3 brings it into this repository and makes it read the records
-(D-015). Nothing of it is here yet, and nothing in that repository was changed.
+The owner's theme is here as the baseline (D-016). It prints the pages of the 14 pilot collections from its pack
+and shows everything else as plain WordPress posts in its frame. No page family reads the records through a
+designed template yet: that is the work of `docs/page-workflow.md`, one family per pull request. Nothing in
+`afoideli-wp-theme` was changed.
 
 ## Next three steps
 
-1. **The owner:** merge `verify-and-retire`; answer the first open question below; buy Polylang Pro; name the host
-   and set the `staging` environment on GitHub (`docs/runbook.md`, "The first deploy to a server").
-2. **The first deploy to staging:** dry run, real run, `wp afd setup`, import, verify, then one Greek and one
-   English address in a browser. Fix what Polylang Pro and the host reveal. That closes Phase 1.
-3. **Prepare Phase 3:** read `docs/WORKFLOW.md`, `CATALOGUE_FIELDS.md`, `SEO_MEDIA.md`, `PILOTS.md` and the page
-   specifications on the theme's branch, list where they and the blueprint differ, then bring the theme's frame
-   here and port one page family, the tile collection, as the first.
+1. **The owner:** merge `theme-baseline`; open the browser preview once and say whether it shows the site
+   (`docs/runbook.md`, "Preview in the browser"); say what the tile collection page should change.
+2. **The first page family:** the tile collection, on `florim-sensiterre`, by the six steps of
+   `docs/page-workflow.md`. Its first step maps the draft keys of `docs/design/CATALOGUE_FIELDS.md` onto the schema.
+3. **Staging, when the owner has Polylang Pro and a host:** dry run, real run, `wp afd setup`, import, verify.
+   That closes Phase 1. It no longer blocks the design work.
 
 ## Open questions for the owner
 
@@ -117,6 +132,8 @@ home, navigation, footer and contact. Phase 3 brings it into this repository and
    products are edited in WordPress Admin, with pictures in the Media Library. D-002, confirmed here the same day,
    says records in Git are the source and nothing is edited in wp-admin. This repository follows D-002. If WordPress
    Admin editing is wanted, the plugin needs editing screens and a rule for which side wins, before more is built.
+   Asked for an opinion, the session recommended Git as the only source for product data, with WordPress Admin for
+   editorial pages. The owner has not answered yet.
 2. **Hosting.** Which host and plan; who holds DNS and mail; how a session reaches the server.
 3. **The live site.** Admin access and a full backup of afoideli.gr, database and uploads, for the redirect map and
    anything worth keeping, such as the Moodboard articles.

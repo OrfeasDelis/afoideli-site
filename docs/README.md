@@ -5,7 +5,9 @@
 | [`STATE.md`](STATE.md) | Where things stand, what was checked and what was not, the next three steps, open questions |
 | [`DECISIONS.md`](DECISIONS.md) | What was decided, why and by whom, newest first |
 | [`architecture.md`](architecture.md) | How records become pages: the flow, the data model, how the import decides |
-| [`runbook.md`](runbook.md) | A new machine, the first deploy, changing the catalogue, what to do when something is off |
+| [`runbook.md`](runbook.md) | A new machine, the browser preview, the first deploy, changing the catalogue, what to do when something is off |
+| [`page-workflow.md`](page-workflow.md) | The six steps that take one page family from the owner's design to a template that reads the records |
+| [`design/`](design/README.md) | The owner's page specifications, field contract, pilots and SEO rules |
 | [`rules/design.md`](rules/design.md) | The design rules, before any template or style |
 | [`rules/accessibility.md`](rules/accessibility.md) | The accessibility rules, before any template or style |
 | [`rules/content.md`](rules/content.md) | The content rules, before any record or copy |

@@ -9,7 +9,32 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
----
+## D-016 · 2026-12-13 · The theme's baseline is the owner's "design pilots v10"
+
+**Decided.** `web/wp-content/themes/afoideli/` holds the theme the owner uploaded as
+`afoideli-design-pilots-v10.zip`: theme 0.3.0, 127 files. Its 49 source files are byte for byte those of
+`afoideli-wp-theme`, branch `design/home-navigation`, commit `a41491b`. The other 78 are a build's output: the pack
+in `data/` (178 pages in each language, one collection per category, built from `afoideli-web` at `241fcdc`), the
+joined style sheet `assets/css/site.css`, the scripts of `assets/js/gen/`, the fonts and pictures. One file of the
+zip was left out: a maker's 9.9 MB PDF in `assets/media/`, which the design does not need.
+
+**The owner's words.** "Can we have this as the latest theme design?"
+
+**How it runs today.** With the plugin active, an address the pack holds is printed from the pack; every other
+catalogue address is a WordPress post from the records, shown in the theme's frame. So the 14 pilot collections look
+as designed and the rest look plain.
+
+**What follows.**
+
+1. Each page family is ported from the pack to the records by the steps of `docs/page-workflow.md`. A family leaves
+   `data/` when its template is approved. When none is left, `data/` and the pack reader are deleted.
+2. `data/`, `assets/css/site.css` and `assets/js/gen/` are never edited by hand. Until a family is ported, a change
+   to its page is made in its new template, not in the pack.
+3. From this commit, design work happens in this repository. `afoideli-wp-theme` stays as it is, as the record of
+   how the theme was built. **Awaiting the owner** on this point.
+4. The owner's design documents came with it, unchanged, into `docs/design/`.
+
+**Who.** The build session, on the owner's instruction.
 
 ## D-015 · 2026-12-13 · The owner's theme exists, and Phase 3 brings it here
 
