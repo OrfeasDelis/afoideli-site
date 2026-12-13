@@ -9,6 +9,36 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-036 · 2026-12-13 · A selection's address uses the site's short keys
+
+**Decided.** The tile collection's addresses follow the site's rule for a selection's address: keys of one to three
+letters, values of letters, digits, `.`, `_` and `-` (`inc/enquiry/rules.php`). The same address is used on the page,
+in the language links, in the saved list and in a request:
+
+- an article: `col`, `sur`, `cod`;
+- a question about a cell with no code: `col`, `sur`, `siz`, `thk`;
+- the comparison's filter alone: `siz`;
+- a file: `doc`.
+
+`siz` and `thk` carry a key the server makes from the printed size and the English printed thickness (lower case,
+every run of other characters than `a`–`z`, `0`–`9` and `.` made one `-`) and prints into the page; the script never
+makes one. The server turns a key back into exactly one row of that surface, or refuses. A file's key is the key of
+its English label. This replaces, in D-032 and D-033, the names `code`, `size`, `thickness` and `document` and the
+"Blocked" part of D-033: requests for an article, a question and a file now send.
+
+**Why.** The rules are a line-for-line port of the earlier site's, and their twin in the form's script is generated
+and cannot be rebuilt here, so they stay as they are. The pack's selections and the configurators already use short
+keys (`col`, `sur`, `t`, `c`, `cc`, `cf`, `a`). The long names came from the proposal's notes, which did not know the
+rule.
+
+**Checked.** Over the 1,126 rows of the 148 tile records: no surface has two rows with the same two keys, no key is
+empty or longer than 60 characters, and every colour id, surface id, article code and file key fits the rule. On the
+test site, a chosen article, a question and a file were sent from the Greek and the English page and reached the mail;
+a code of another colour, a selection without a code, a question on a cell that has a code, an unknown file and an
+address with an extra key were refused.
+
+**Who.** The coordinating session decided it; recorded as the session's, **awaiting the owner**.
+
 ## D-035 · 2026-12-13 · The plugin gives Polylang the model's names without their labels
 
 **Decided.** Polylang asks the plugin which post types and taxonomies it translates while plugins load, before

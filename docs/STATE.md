@@ -2,9 +2,8 @@
 
 Updated 2026-12-13, on the branch `tile-collection-build`: the tile collection's template, second part (the page's
 script D-032, the request band's answers from the record D-033, the preview with imported records D-034, the plugin's
-early translation notice D-035), after the first part (D-030, D-031), the specification, the draft lock and schema
-version 2 (D-027 to D-029). **The build stopped on one point** (D-033): a request carrying a chosen article, a question
-or a file is refused by the enquiry's rules. No pull request is open for the branch yet. Before it: pull request #6,
+early translation notice D-035, the selection's short keys D-036), after the first part (D-030, D-031), the
+specification, the draft lock and schema version 2 (D-027 to D-029). The build's pull request is open for the owner. Before it: pull request #6,
 the search rules in the design method (D-025) and the owner's answers (D-021 to D-024); #10, GPT's proposal for the
 page; #11, the picture upload (D-026). The next session starts here.
 
@@ -58,7 +57,9 @@ Phase 2 were built ahead: verify, retire and the redirects.
   comparison with its size filter, the selection line, the notice, Reset, the selection in the address and the
   language links, the saved list, and the requests handed to the band. It works on every tile collection, from what the
   server sends. The band answers a tile collection's page from its record (D-033, in `inc/tile-collection.php` and
-  `inc/enquiry/site.php`): a request about the page now sends from all 148, where before only the 13 of the pack could.
+  `inc/enquiry/site.php`): a request about the page, a chosen article, a question or a file now sends from all 148,
+  where before only the pages of the 13 of the pack could. The selection's address uses the site's short keys, `col`,
+  `sur`, `cod`, `siz`, `thk`, `doc` (D-036).
   The script is listed in the draft lock.
 - The preview link of a pull request builds a site with records (D-034): `blueprint.json` imports the pilot and four
   test collections, the workflow adds the collections a pull request changes (at most five) and puts the branch into
@@ -99,11 +100,11 @@ Phase 2 were built ahead: verify, retire and the redirects.
 | The browser preview of `main` | The owner opened it on 13 December 2026 and said: "Yes it opens nicely" |
 | The template, on `tile-collection-build` (a test site: WordPress 7.2, SQLite, Polylang 3.9.3, labelled staging, all records) | `npm run check`: 1,252 records no problems, the draft lock no problems, 95 test files and 1,440 tests pass. `php -l` on every PHP file of the plugin and theme: no errors. `wp afd import` after the change: 0 created, 0 updated, 1,247 skipped, 0 failed; `wp afd verify` passes with its one warning (suffixed English slugs without Polylang Pro) |
 | The template over HTTP | All 148 tile collections answer 200 in Greek and in English from the template: one `h1`, the family's title, one JSON-LD block. On every one, every code of the record is in the HTML exactly once (120 for the pilot). kronos-crush, kronos-talco and kronos-giant leave out what they lack, with its heading and its page link. Without the slash: 301 to it, query kept. An unknown collection: 404. A non-tile collection (fantini-nostromo), a product, a brand, a category, the homes: as before. A form posted without scripts: 200 with the refusal notice. HEAD: 200. The debug log holds nothing from the template (it holds one notice per request that is there without it: translations of the `afoideli` text domain loaded too early) |
-| Selections from the address | `?col=sabbia-grana&sur=smart-in-out-r11-ptv&code=781549` opens on 781549 (Sabbia, Grana, 60x120 cm, 20 mm); in English `carbone-grana … 781494` on 781494. A wrong colour, a wrong surface, col and sur without code, a code alone, or junk open the first selection, 781531. The footer's language links keep a valid selection's query, with `#range` |
+| Selections from the address (first part; the key `code` is now `cod`, D-036) | `?col=sabbia-grana&sur=smart-in-out-r11-ptv&code=781549` opens on 781549 (Sabbia, Grana, 60x120 cm, 20 mm); in English `carbone-grana … 781494` on 781494. A wrong colour, a wrong surface, col and sur without code, a code alone, or junk open the first selection, 781531. The footer's language links keep a valid selection's query, with `#range` |
 | The page beside the proposal, script off on both sides, 390 and 1440 px, Greek and English | The same page but for the differences listed under "The template's differences from the proposal". At 1440 px the pages are 6,633 px tall on both sides; at 390 px the build is 46 px (Greek) and 23 px (English) taller, from the longer opening sentence. All 37 pictures loaded on both sides. With script on: no console error; the theme's scripts run (save toggles, page links, the band's form) |
-| The template's second part, on the same kind of test site, in Chrome without a window | `npm run check`: 1,252 records no problems, the draft lock (now four files) no problems, 95 test files and 1,440 tests pass. `php -l` on the 46 PHP files: no errors. `wp afd import`: 0 created, 0 updated, 1,247 skipped, 0 failed, twice; `wp afd verify` passes with its one warning. 56 checks of the specification's "Verification and handoff" pass: the acceptance case (781549, then Carbone gives 781494 with the notice; the line, the address, the language link, the saved list and the request's chip), seven addresses (right ones in both languages, wrong colour, wrong surface, half, code alone, junk), the comparison filtered to 60x120 cm and `?size=` alone, the keyboard through palette, textures, table, viewer, material detail and comparison with focus returning, reduced motion, a question and a file attached without reloading the page, and eight sparse or large records clicked through. All 148 tile collections in both languages: no console error, and the script's selection line equals the server's, character for character |
+| The template's second part, on the same kind of test site, in Chrome without a window | `npm run check`: 1,252 records no problems, the draft lock (now four files) no problems, 95 test files and 1,440 tests pass. `php -l` on the 46 PHP files: no errors. `wp afd import`: 0 created, 0 updated, 1,247 skipped, 0 failed, twice; `wp afd verify` passes with its one warning. 56 checks of the specification's "Verification and handoff" pass: the acceptance case (781549, then Carbone gives 781494 with the notice; the line, the address, the language link, the saved list and the request's chip), seven addresses (right ones in both languages, wrong colour, wrong surface, half, code alone, junk), the comparison filtered to 60x120 cm and `?siz=` alone, the keyboard through palette, textures, table, viewer, material detail and comparison with focus returning, reduced motion, a question and a file attached without reloading the page, and eight sparse or large records clicked through. All 148 tile collections in both languages: no console error, and the script's selection line equals the server's, character for character |
 | The page's HTML after the second part | One `h1`, all 120 codes of the pilot, the JSON-LD the same bytes as before; `inc/head.php` and `inc/router.php` unchanged since the first part. The family's PHP file only gained functions |
-| The request band on the test site, mail caught by a test-only plugin that records what `wp_mail` is given | Kronos Giant (outside the pack), Greek: sent, «Σχετικά με: Kronos Giant». The pilot in English: sent, «Σχετικά με: Florim SensiTerre». The pilot with a chosen article (781549), and with a file: refused («Το αίτημα δεν στάλθηκε»), at the enquiry's rules (D-033). The family's resolver, run directly: the page in both languages, 781549 and 781494 named in words, a question and a file named, and a wrong colour, a half address, an unknown file and an old `?col&sur` refused |
+| The request band on the test site, mail caught by a test-only plugin that records what `wp_mail` is given | Kronos Giant (outside the pack), Greek: sent, «Σχετικά με: Kronos Giant». The pilot in English: sent, «Σχετικά με: Florim SensiTerre». After D-036, from the pilot in Greek and in English: a chosen article (781549, 781494), a question (Amaranto Grana, 120x120 cm, 20 mm) and a file (the catalogue) each sent, the email naming it in words with its address; a code of another colour, a selection without a code, a question on a cell that has a code, an unknown file and an extra key refused (`unknownItem`). Before D-036 an article or a file was refused at the enquiry's rules. The family's resolver, run directly: the page in both languages, 781549 and 781494 named in words, a question and a file named, and a wrong colour, a half address, an unknown file and an old `?col&sur` refused |
 | The preview's blueprint in WordPress Playground, from the pushed branch | The Greek and the English pilot drawn by the template, script running, in 64 to 67 seconds. The blueprint as the workflow builds it with five changed collections added: 112 seconds, the added collection's page there. The workflow's shell run on this machine with two bases: no change, and 175 changed collections (five imported, 170 named as left out) |
 | `npm run media:pull -- --dry-run` | Reads the list: 4,945 pictures, 685.1 MB, none on this disk |
 | The tile collection's build, steps 2 to 4, on `tile-collection-build` rebased on `main` at `7ecd4d4` | `npm ci`; `npm run check`: 1,252 records, no problems; the draft lock, no problems; 95 test files and 1,440 tests pass. `node scripts/export-schemas.ts --check` passes. `php -l` on the 43 PHP files: no errors (PHP 8.3.6) |
@@ -217,8 +218,6 @@ Say these plainly to the owner. None of them has run.
   gallery are not digested, described or uploaded.
 - **The plugin 0.3.0 in WordPress.** Only `php -l` ran. The import with schema version 2 was not run: the template's
   builder runs it.
-- **Sending a chosen article, a question or a file.** Refused today by the enquiry's rules (D-033). The server's
-  answer for each is built and was run directly, not through a sent form.
 - **The gallery with 51 photographs.** Only two photographs exist; swiping, arrows and lazy loading
   with many were not seen.
 - **Touch.** Swiping the photographs and scrolling a wide table by finger were not tried.
@@ -229,25 +228,22 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-- **The tile collection's build**, on the branch `tile-collection-build`. Steps 2 to 5 are done but one point: a
-  request carrying a chosen article, a question or a file cannot be sent until the owner chooses how such an address
-  may travel (D-033). Then the pull request (step 6), and the lock after its merge (step 7). One draft lock is allowed
-  at a time, so no other family is merged first.
+- **The tile collection's build**, on the branch `tile-collection-build`, in its pull request for the owner (step 6).
+  The lock follows its merge (step 7). One draft lock is allowed at a time, so no other family is merged first.
 
 ### What the next session needs to know
 
-- **Where the selection's address meets the enquiry's rules.** The page's addresses use `col`, `sur`, `code`, `size`,
-  `thickness`, `document` (the specification). The enquiry's rules allow an attached item's query only keys of one to
-  three letters and values without spaces (`inc/enquiry/rules.php`, `afoideli_enquiry_is_item_path()`, and its twin
-  in the generated `assets/js/gen/enquiry.js`). The script builds every chip's address in one place (`itemHref` in
-  `assets/js/tile-collection.js`) and the server reads them in one place (`afoideli_tc_enquiry_resolve()`), so either
-  way out is a small change there. The saved list keeps the page's own address with `#sizes`; on Contact the form
-  leaves out saved items whose address it cannot send, as it did before.
+- **The selection's address and the enquiry's rules.** The enquiry's rules allow an attached item's query only keys of
+  one to three letters and values of `[A-Za-z0-9._-]` (`inc/enquiry/rules.php`, and its generated twin in
+  `assets/js/gen/enquiry.js`). So the page writes `col`, `sur`, `cod`, `siz`, `thk`, `doc` (D-036). `siz` and `thk` are
+  keys the server makes (`afoideli_tc_key()`) and prints into the page as `data-siz` and `data-thk`; the script reads
+  them and never makes one. A collection collected later must keep two rows of one surface from giving the same two
+  keys; the server refuses a question that names two rows.
 - **The script's hooks.** It reads the classes and data attributes of `views/tile-collection.php` (the proposal's), the
   range's `data-first`, the gallery's `data-pending`, and the band's `AFD.enquiry.prefill` and `AFD.saved.toggle`.
   `collection.js` still loads for the page links (island `SectionNav`); its colours and tabs do nothing here.
-- **The records print sizes with a non-breaking space** («60x120 cm»). The script and the server compare sizes with
-  any space as one; a thickness keeps its non-breaking space in the selection line, as the server prints it.
+- **The records print sizes with a non-breaking space** («60x120 cm»). Addresses carry their keys instead; a thickness
+  keeps its non-breaking space in the selection line, as the server prints it.
 - **A test site** needs Polylang and the plugin, `wp afd setup` and `wp afd import`; `docs/runbook.md` has the steps.
   To see what an enquiry sends without mail, a must-use plugin on the test site only can record what `wp_mail` is
   given and return true. Without Polylang Pro the English post's slug has a suffix, so the template finds the record by
@@ -283,7 +279,9 @@ height in every state. For the owner, in the pull request.
    longer opening sentence the phone page is 91 px (Greek) and 67 px (English) taller. The viewer's bar shows the same
    caption.
 10. **With script on, «Ρωτήστε μας» and «Ζητήστε το PDF»** carry their question or file to the band as a chip, as the
-    proposal does, but today the band refuses to send them (D-033). The proposal's preview never sends.
+    proposal does, and the band sends them. The proposal's preview never sends.
+13. **The address of a selection** uses short names (`cod`, `siz`, `thk`, `doc`) where the proposal's notes wrote
+    `code`, `size`, `thickness` and `document`: the site's addresses allow only short ones (D-036).
 11. **With script on, Reset and the language links** behave as the proposal's; the language links' addresses are the
     site's own (`/en/collections/…/?col=…#range`), where the proposal's point to `en.html`.
 12. **Otherwise the same.** In the Greek pairs the comparison, the size filter, the tables, the notice, the chips and
@@ -299,14 +297,10 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
 
 ## Next three steps
 
-1. **The owner chooses how a chosen article, a question and a file travel in a request** (D-033): widen the enquiry's
-   address grammar, or give these requests short keys of their own. Then the build changes the rules or the chip's
-   address in the one place each, sends each kind once on a test site, and opens the pull request for
-   `tile-collection-build` with every difference and every build decision (D-030 to D-035), and opens the link the
-   workflow posts.
-2. **The owner:** looks at that preview and merges or answers; closes pull request #9; answers the title patterns
-   (question 8) and reads D-028 to D-035 (question 9); on his computer, adds SensiTerre's 49 photographs by the steps
-   at the end of the specification. Then the lock (step 7).
+1. **The owner** looks at the build's preview (the link in its pull request) and merges it or answers. He also closes
+   pull request #9, answers the title patterns (question 8) and reads D-028 to D-036 (question 9).
+2. **The lock (step 7)**, straight after the merge, in a pull request of its own. Then, on his computer, SensiTerre's
+   49 photographs by the steps at the end of the specification.
 3. **Staging, when the owner has Polylang Pro and a host:** dry run, real run, `wp afd setup`, import, verify.
    That closes Phase 1. It no longer blocks the design work.
 
@@ -337,7 +331,7 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
    D-020 (the stand), D-024 (his "OK" was read as a yes to the question before it) and D-025 (the wording of the
    search rules in `AGENTS.md` and in the workflow; the instruction is his, written in the other chat), D-028
    (the shape of the gallery and of the colour grouping) and D-029 (the shape of the rows that name a photograph's
-   articles; the need is his, approved by his merge of pull request #10). D-030 (how the template takes over from the pack, the request band as a part of the theme, and eight build choices it lists), D-031 (the theme prints the family's head tags and structured data), D-032 (the script's choices where a record holds less than the pilot), D-033 (the band's words for an article, a question and a file, and the choice it waits on), D-034 (which collections the preview imports) and D-035 (the plugin's names for Polylang). D-016 point 3 is settled: he said that all work happens in
+   articles; the need is his, approved by his merge of pull request #10). D-030 (how the template takes over from the pack, the request band as a part of the theme, and eight build choices it lists), D-031 (the theme prints the family's head tags and structured data), D-032 (the script's choices where a record holds less than the pilot), D-033 (the band's words for an article, a question and a file, and the choice it waits on), D-034 (which collections the preview imports), D-035 (the plugin's names for Polylang) and D-036 (the short names in a selection's address). D-016 point 3 is settled: he said that all work happens in
    this repository (D-018).
 10. **Head tags and structured data: with each family, or all in Phase 4.** Settled as the session read his "OK
     lets go for #6": with each family's template (D-024). He can overturn it.
@@ -360,10 +354,10 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
 13. **A live link to a design.** Whether he wants each design pull request to carry a link that opens the proposal
     on his phone, beside the screenshots (see "Known gaps"). Offered on 13 December 2026; not answered yet.
 
-14. **How a chosen article, a question and a file travel in a request** (D-033). The page's addresses use `code`,
-    `size`, `thickness` and `document`; the enquiry's rules refuse keys longer than three letters and values with a
-    space. Either the rules widen (in both copies, the server's and the form's), or these requests get short keys of
-    their own. Until then the band refuses them, and the build's pull request waits.
+14. **The short names in a selection's address** (D-036): `cod`, `siz`, `thk`, `doc` instead of the proposal's
+    `code`, `size`, `thickness`, `document`, so that a request can carry them. Built that way; his to change.
+15. **The opening sentence.** The page shows the record's own sentence (`summary`), longer than GPT's wording. He can
+    have the record's sentence changed if he prefers GPT's.
 
 ## Known gaps in what exists
 
