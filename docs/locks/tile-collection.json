@@ -13,7 +13,11 @@
     ]
   },
   "layout": {
-    "files": [],
+    "files": [
+      "web/wp-content/themes/afoideli/inc/tile-collection.php",
+      "web/wp-content/themes/afoideli/views/tile-collection.php",
+      "web/wp-content/themes/afoideli/assets/css/tile-collection.css"
+    ],
     "slots": []
   },
   "fields": [
@@ -86,6 +90,16 @@
     "media.portraits",
     "media.wide.src",
     "media.wide.alt.el",
+    "media.wide.width",
+    "media.wide.height",
+    "media.wide.alt.en",
+    "media.wide.position",
+    "media.wide.caption",
+    "media.wide.shown[].role",
+    "media.wide.shown[].product",
+    "media.wide.shown[].size",
+    "media.wide.shown[].code",
+    "media.wide.shown[].ref.id",
     "media.gallery[].src",
     "media.gallery[].width",
     "media.gallery[].height",

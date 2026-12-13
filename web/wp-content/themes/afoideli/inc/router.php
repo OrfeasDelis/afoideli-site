@@ -8,7 +8,9 @@
  *    language's home goes to the site's search page (302); a request that names another of WordPress's public query
  *    variables (?p=, ?page_id=, ?preview=, ?feed=, ?rest_route=, a plugin's own…) is WordPress's.
  * 2. A path in redirects.json answers 301 to its target (GET and HEAD), query kept.
- * 3. A key of the language's index is a pack page: WordPress's own parsing and its main query are skipped, the answer
+ * 3. A tile collection the plugin holds a published record for is drawn from that record (inc/tile-collection.php,
+ *    D-030), at its address in both languages, with the same rules as a pack page below; it takes over from the pack.
+ *    A key of the language's index is a pack page: WordPress's own parsing and its main query are skipped, the answer
  *    is 200 and views/pack-page.php prints the record. An address not in its canonical form answers 301 to it (GET
  *    and HEAD), query kept. Other methods (a form posted back to the page) get the page as GET does, never a redirect
  *    that would drop their body.
@@ -258,7 +260,9 @@ function afoideli_parse_request( $parse, $wp, $extra = '' ) {
 	// WordPress's own addresses hang on a language's home (?p=, ?page_id=, ?m=, ?rest_route=…) or on an address that is
 	// not a page of the site. A page of the site answers at its address whatever its query: the configurators keep a
 	// selection there under names that are also query variables of WordPress's (w, m).
-	$own_page = '/' !== $request['key'] && ! str_starts_with( $request['key'], '/__' ) && afoideli_pack_has( $request['lang'], $request['key'] );
+	// A page family built from the records answers before the pack (D-030): today the tile collections.
+	$family   = afoideli_tc_route( $request );
+	$own_page = null !== $family || ( '/' !== $request['key'] && ! str_starts_with( $request['key'], '/__' ) && afoideli_pack_has( $request['lang'], $request['key'] ) );
 	if ( ! $own_page && afoideli_wordpress_query_requested( $wp ) ) {
 		return $parse;
 	}
@@ -278,7 +282,7 @@ function afoideli_parse_request( $parse, $wp, $extra = '' ) {
 		return false;
 	}
 	// The special pages are printed by the templates, never answered at an address of their own.
-	if ( str_starts_with( $request['key'], '/__' ) || ! afoideli_pack_has( $request['lang'], $request['key'] ) ) {
+	if ( null === $family && ( str_starts_with( $request['key'], '/__' ) || ! afoideli_pack_has( $request['lang'], $request['key'] ) ) ) {
 		// With "Plain" permalinks WordPress reads no path and would show its front page at any address: an address
 		// that is neither the home nor a page of the site is Not found.
 		if ( '' === (string) get_option( 'permalink_structure' ) && ! in_array( $request['rel'], array( '/', '/index.php' ), true ) ) {
@@ -293,7 +297,10 @@ function afoideli_parse_request( $parse, $wp, $extra = '' ) {
 		afoideli_route_state( array( 'redirect' => afoideli_redirect_address( $request['site_path'], $request['query'] ) ) );
 		return false;
 	}
-	$record = afoideli_pack_page( $request['lang'], $request['key'] );
+	$record = null !== $family ? afoideli_tc_page( $family, $request ) : null;
+	if ( null === $record ) {
+		$record = afoideli_pack_page( $request['lang'], $request['key'] );
+	}
 	if ( null === $record ) {
 		afoideli_route_state( array( 'fail' => 503 ) );
 		return false;
@@ -363,7 +370,8 @@ add_action( 'wp', 'afoideli_on_wp', 1 );
 function afoideli_headers( $headers ) {
 	if ( 'pack' === afoideli_page_kind() ) {
 		$headers['Content-Type'] = 'text/html; charset=UTF-8';
-		if ( 'production' !== afoideli_stage() ) {
+		$page = afoideli_page();
+		if ( 'production' !== afoideli_stage() || ! empty( $page['head']['noindex'] ) ) {
 			$headers['X-Robots-Tag'] = 'noindex, nofollow';
 		}
 	}
