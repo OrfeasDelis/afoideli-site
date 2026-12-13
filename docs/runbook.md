@@ -47,6 +47,12 @@ the theme prints them, Greek at the root and English under `/en/`, and the desig
 `/proposals/`. `npm run preview -- --port=3300` uses another port. The pictures come from the picture store, so it
 needs the internet.
 
+A designer that works in Codex's cloud reaches only the hosts its environment allows. For it to see the photographs,
+add the picture store's host, `qcmbbidm4w2r3nrh.public.blob.vercel-storage.com`, to "Additional allowed domains" in
+the environment's settings, or turn on "Enable all public internet access"
+([Codex, cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments), read on 13 December
+2026). **Not tried.** A designer on the owner's own computer reaches what that computer reaches.
+
 `npm run preview -- --save=/collections/florim-sensiterre --to=tile-collection` writes that page, in Greek and in
 English, into `docs/design/proposals/tile-collection/` as the start of a proposal. It never writes over a file.
 
@@ -64,8 +70,9 @@ works only while this repository is public.
 
 Every pull request gets one comment with its own preview link, made by `.github/workflows/preview.yml`. The link holds
 a copy of `blueprint.json` with the branch name put in, so it needs no hosted file, and after a push the same link
-shows the newest version of the branch. **Not run yet.** The workflow has not run at the time of writing and first
-runs when a pull request is opened. Pull requests from forks get no comment.
+shows the newest version of the branch. **Run, and not looked at.** The workflow ran on pull requests #5, #6 and #8
+and wrote each its comment with the link. Nobody has reported opening a link it made. Pull requests from forks get
+no comment.
 
 In Local, as before: zip the folder `web/wp-content/themes/afoideli` and upload it under Appearance, Themes.
 
