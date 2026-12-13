@@ -377,7 +377,20 @@
         "el": "Τραπεζαρία κάτω από ξύλινη δίρριχτη οροφή, μακρύ τραπέζι με ξύλινες καρέκλες μπροστά σε τζαμαρία προς τον κήπο, με δάπεδο SensiTerre Sabbia 120x120 cm Matte",
         "en": "A dining room under a pitched timber ceiling, a long table with wooden chairs before a glazed wall to the garden, the floor in SensiTerre Sabbia 120x120 cm Matte"
       },
-      "caption": "none"
+      "caption": "none",
+      "pictured": {
+        "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). «Sabbia 120x120 cm - Matte» is the title of exactly one article, 781531 (120x120 cm, 9 mm, Matte - R10 + PTV); «Listel Rosato - Matte» is the title of exactly one article, 781828, a row of the Modulo listello decor. Checked by the digest against collected.json's articles.",
+        "rows": [
+          {
+            "printed": "Sabbia 120x120 cm - Matte",
+            "code": "781531"
+          },
+          {
+            "printed": "Listel Rosato - Matte",
+            "code": "781828"
+          }
+        ]
+      }
     },
     "hero": {
       "file": "images/gallery-14.jpg",
@@ -385,7 +398,20 @@
         "el": "Τραπεζαρία και καθιστικό κάτω από ξύλινη οροφή, με τζαμαρίες προς τον κήπο, οβάλ τραπέζι, πράσινο καναπέ και δάπεδο SensiTerre Sabbia 120x120 cm Matte",
         "en": "A dining and living room under a timber ceiling, glazed to the garden, with an oval table, a green sofa and a floor in SensiTerre Sabbia 120x120 cm Matte"
       },
-      "caption": "none"
+      "caption": "none",
+      "pictured": {
+        "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). «Sabbia 120x120 cm - Matte» is the title of exactly one article, 781531 (120x120 cm, 9 mm, Matte - R10 + PTV); «Listel Rosato - Matte» is the title of exactly one article, 781828, a row of the Modulo listello decor. Checked by the digest against collected.json's articles.",
+        "rows": [
+          {
+            "printed": "Sabbia 120x120 cm - Matte",
+            "code": "781531"
+          },
+          {
+            "printed": "Listel Rosato - Matte",
+            "code": "781828"
+          }
+        ]
+      }
     }
   },
   "downloads": [
@@ -677,7 +703,6 @@
     "collection.decors[].sizeInch": "The inch size is printed beside the cm size; the record shows the cm size as the size field prints it.",
     "collection.decors[].kind": "Whether a row is a decor or a special piece; each family's product names its type.",
     "collection.decors[].colour": "The row's colour as the page data gives it («Mix» for the multi-colour decors); the finish is named by the colours the row's name prints.",
-    "collection.images[].shown": "Florim's list of the products each gallery photograph shows; the alt texts of the chosen photographs name them.",
     "collection.images[].title": "The file's title in Florim's media library, used to prove the ties.",
     "collection.images[].code": "The article code an image is named by; the decor rows tie their own.",
     "collection.images[].codes": "The article codes an image is named by; the colour cards and decor rows tie their own.",

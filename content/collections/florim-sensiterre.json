@@ -664,7 +664,23 @@
         "en": "A dining room under a pitched timber ceiling, a long table with wooden chairs before a glazed wall to the garden, the floor in SensiTerre Sabbia 120x120 cm Matte"
       },
       "rights": "cleared",
-      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+      "shown": [
+        {
+          "product": "Sabbia 120x120 cm - Matte",
+          "size": null,
+          "code": "781531"
+        },
+        {
+          "product": "Listel Rosato - Matte",
+          "size": null,
+          "ref": {
+            "type": "product",
+            "id": "florim-sensiterre-modulo-listello"
+          },
+          "code": "781828"
+        }
+      ]
     },
     "hero": {
       "src": "/media/florim/sensiterre/gallery-14.webp",
@@ -675,7 +691,23 @@
         "en": "A dining and living room under a timber ceiling, glazed to the garden, with an oval table, a green sofa and a floor in SensiTerre Sabbia 120x120 cm Matte"
       },
       "rights": "cleared",
-      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+      "shown": [
+        {
+          "product": "Sabbia 120x120 cm - Matte",
+          "size": null,
+          "code": "781531"
+        },
+        {
+          "product": "Listel Rosato - Matte",
+          "size": null,
+          "ref": {
+            "type": "product",
+            "id": "florim-sensiterre-modulo-listello"
+          },
+          "code": "781828"
+        }
+      ]
     }
   },
   "technical": {
