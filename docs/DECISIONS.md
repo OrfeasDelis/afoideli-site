@@ -9,6 +9,44 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-037 · 2026-12-13 · The tile collection page is approved by the merge of its build, and its lock follows
+
+**Decided.** The tile collection page, as built in pull request #12, "Tile collection page: built from GPT's design for
+every tile collection", is approved. The owner (OrfeasDelis) merged it on 13 December 2026 at 21:06 Athens time
+(19:06:39 UTC). The merge commit is `1fc9af4`; the merged head was `3c97c9a`. It is the merge that approves: step 6 of
+`docs/page-workflow.md` says "When he approves, the pull request is merged". The family's lock,
+`docs/locks/tile-collection.md` and `.json`, records the page as he merged it, and is pinned on this entry (step 7).
+
+**The owner's words.** None about the page. He left no comment and no review on pull request #12. His one message that
+evening, at 21:02 Athens time, four minutes before he merged, after the session had sent him its report and the
+screenshots, was: "Playground preview does not work in my phone by the way". It is about the preview, not the page.
+
+**What he had in front of him**, as far as the session knows: the pull request's description, and the screenshots sent
+to him in the session. They were GPT's design beside the built page at 1440 px and at 390 px, taken without script,
+and the built page with script at 1440 px and 390 px, in Greek. He had not seen the preview on his phone. Whether he
+opened it on a computer is not known.
+
+**What stays open.** Pull request #12 listed these points as his to decide, and said the build does what is written
+after each until he says otherwise. He has not answered them. The merge approves the page as built; it does not
+answer them, and nothing here says he decided any:
+
+- the title and description patterns (open question 8 of `docs/STATE.md`);
+- the caption under the photographs, Florim's list without «Δάπεδο»;
+- the opening sentence, the record's own `summary`;
+- the order of the product cards;
+- the heading «Διακοσμητικά και ειδικά τεμάχια»;
+- the structured-data type, a `CollectionPage`;
+- the short names in a selection's address (D-036);
+- the new record fields (D-028, D-029);
+- the build's choices of D-030 to D-035.
+
+A later answer of his changes the lock by the usual road: an entry here, then a new pin.
+
+**What follows.** `npm run locks:pin -- tile-collection --decision=D-037 --note="first lock"`, in a pull request of its
+own. The lock binds a later collection once he merges that pull request. The design's approval is D-027.
+
+**Who.** The owner, by his merge. The wording of this entry is the lock session's.
+
 ## D-036 · 2026-12-13 · A selection's address uses the site's short keys
 
 **Decided.** The tile collection's addresses follow the site's rule for a selection's address: keys of one to three
