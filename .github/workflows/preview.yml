@@ -1,12 +1,15 @@
 name: preview
 
-# Gives every pull request one comment with a link that opens the theme of its branch in the browser, through
-# WordPress Playground (see "Preview in the browser" in docs/runbook.md). The link carries a copy of blueprint.json
-# with the branch name put in. The comment is made once and updated after that, so each pull request has one.
+# Gives every pull request one comment with a link that opens its branch in the browser, through WordPress Playground
+# (see "Preview in the browser" in docs/runbook.md). The link carries a copy of blueprint.json in which every reference
+# to this repository names the pull request's branch: the records (content/ and schema/), the plugin and the theme. The
+# blueprint imports the pilot and the test collections it lists; the workflow adds the collections the pull request
+# adds or changes, up to MAX_CHANGED of them, so that a newly collected supplier can be seen. The link opens on the
+# pilot. The comment is made once and updated after that, so each pull request has one.
 #
-# Limits: it shows the theme with its pack of pilot pages, not the imported records. It works only while this
-# repository is public. Nothing is saved. Pull requests from forks get no comment, because their token cannot write
-# one. This workflow has no test of its own: it first runs when a pull request is opened.
+# Limits: it works only while this repository is public. Nothing is saved. Polylang comes from wordpress.org and the
+# pictures from the picture store, so it needs the internet. Pull requests from forks get no comment, because their
+# token cannot write one. This workflow has no test of its own: it first runs when a pull request is opened.
 
 on:
   pull_request:
@@ -29,33 +32,85 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
       - name: Build the link
         id: link
         env:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          REPO_URL: https://github.com/${{ github.repository }}
+          MAX_CHANGED: 5
         run: |
+          set -euo pipefail
           if ! jq -e 'any(.steps[]?; .step == "installTheme")' blueprint.json > /dev/null; then
             echo "::error file=blueprint.json::blueprint.json has no installTheme step, so there is nothing to point at the branch."
             exit 1
           fi
-          fragment="$(
-            jq -c --arg ref "$HEAD_REF" \
-              '.steps |= map(if .step == "installTheme" then .themeData.ref = $ref else . end)' \
-              blueprint.json | jq -sRr 'rtrimstr("\n") | @uri'
+          if ! jq -e 'any(.steps[]?; .step == "wp-cli" and (.command | startswith("wp afd import")))' blueprint.json > /dev/null; then
+            echo "::error file=blueprint.json::blueprint.json imports no collection, so there is nowhere to add the changed ones."
+            exit 1
+          fi
+          # The collections this pull request adds or changes, by their file names (a collection's id is its file's
+          # name), leaving out those the blueprint imports already, at most MAX_CHANGED.
+          listed="$(jq -r '.steps[] | select(.step == "wp-cli") | .command | capture("^wp afd import --collection=(?<id>[a-z0-9-]+)$")? | .id' blueprint.json)"
+          changed="$(
+            git diff --name-only --diff-filter=AM "${BASE_SHA}...HEAD" -- 'content/collections/*.json' \
+              | sed -nE 's#^content/collections/([a-z0-9][a-z0-9-]*)\.json$#\1#p' \
+              | grep -vxF -f <(printf '%s\n' $listed) || true
           )"
+          extra="$(printf '%s\n' $changed | sed '/^$/d' | head -n "$MAX_CHANGED" | jq -R . | jq -sc .)"
+          skipped="$(( $(printf '%s\n' $changed | sed '/^$/d' | wc -l) - $(echo "$extra" | jq 'length') ))"
+          blueprint="$(
+            jq -c --arg ref "$HEAD_REF" --arg repo "$REPO_URL" --argjson extra "$extra" '
+              def ours: type == "object" and .resource == "git:directory" and .url == $repo;
+              .steps |= map(
+                (if (.themeData | ours) then .themeData.ref = $ref else . end)
+                | (if (.pluginData | ours) then .pluginData.ref = $ref else . end)
+                | (if (.filesTree | ours) then .filesTree.ref = $ref else . end)
+              )
+              | .steps as $steps
+              | ([$steps | to_entries[] | select(.value.step == "wp-cli" and (.value.command | startswith("wp afd import"))) | .key] | last) as $at
+              | .steps = $steps[0:$at + 1] + ($extra | map({ step: "wp-cli", command: ("wp afd import --collection=" + .) })) + $steps[$at + 1:]
+            ' blueprint.json
+          )"
+          fragment="$(printf '%s' "$blueprint" | jq -sRr '@uri')"
           echo "url=https://playground.wordpress.net/#${fragment}" >> "$GITHUB_OUTPUT"
+          echo "landing=$(jq -r '.landingPage // "/"' blueprint.json)" >> "$GITHUB_OUTPUT"
+          echo "imported=$(printf '%s' "$blueprint" | jq -r '[.steps[] | select(.step == "wp-cli") | .command | capture("--collection=(?<id>[a-z0-9-]+)")? | .id] | join(" ")')" >> "$GITHUB_OUTPUT"
+          echo "changed=$(echo "$extra" | jq -r 'join(" ")')" >> "$GITHUB_OUTPUT"
+          echo "skipped=${skipped}" >> "$GITHUB_OUTPUT"
       - name: Comment on the pull request
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
           PREVIEW_URL: ${{ steps.link.outputs.url }}
+          LANDING: ${{ steps.link.outputs.landing }}
+          IMPORTED: ${{ steps.link.outputs.imported }}
+          CHANGED: ${{ steps.link.outputs.changed }}
+          SKIPPED: ${{ steps.link.outputs.skipped }}
         run: |
+          set -euo pipefail
           marker='<!-- afoideli-preview -->'
-          body="$(printf '%s\n%s\n\n%s\n\n%s\n' \
+          pages=""
+          for id in $IMPORTED; do
+            pages="${pages}${pages:+, }\`/collections/${id}/\`"
+          done
+          changed_line="This pull request changes no collection."
+          if [ -n "$CHANGED" ]; then
+            changed_line="Collections this pull request adds or changes, imported too:"
+            for id in $CHANGED; do changed_line="${changed_line} \`/collections/${id}/\`"; done
+            changed_line="${changed_line}."
+          fi
+          if [ "${SKIPPED:-0}" -gt 0 ]; then
+            changed_line="${changed_line} ${SKIPPED} more changed collections are not imported, to keep the preview quick."
+          fi
+          body="$(printf '%s\n%s\n\n%s\n\n%s\n\n%s\n\n%s\n' \
             "$marker" \
             "**Preview of this branch:** [open it in your browser](${PREVIEW_URL})" \
-            "It opens a WordPress in your browser with this branch's theme and its pilot pages. It shows the theme only, not the imported records, and nothing is saved." \
+            "It starts a WordPress inside your browser with this branch's theme, plugin and records, and opens on \`${LANDING}\`. It takes about a minute. Nothing is saved: closing the tab ends it." \
+            "Pages you can open, by typing the address in the bar at the bottom of the preview (add \`/en\` in front for English): ${pages}." \
+            "$changed_line" \
             "The link follows the branch: after each push, the same link shows the newest version.")"
           existing="$(
             gh api --paginate "repos/${REPO}/issues/${PR_NUMBER}/comments" \
