@@ -9,6 +9,106 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-020 · 2026-12-13 · The theme's stand came here as `npm run preview`
+
+**Decided.** `scripts/preview.mjs` is the stand of `afoideli-wp-theme` (`tools/dev/serve.mjs` at `a41491b`). It
+prints the pages of the theme's pack in a browser without WordPress, in a second and with nothing installed. Three
+things were added to it here:
+
+1. Its default theme folder is this repository's.
+2. It serves the proposals of `docs/design/proposals/` under `/proposals/`, and the theme's files also at
+   `/wp-content/themes/afoideli/`, the address WordPress gives them.
+3. `--save` writes a page of the pack, in Greek and in English, as the first files of a proposal.
+
+Its stand-in for missing search cards stayed behind: the pack here has the cards.
+
+**Why.** D-018 and D-019: a designer works here and must see the page as it stands before changing it. The browser
+preview of `docs/runbook.md` starts a whole WordPress and cannot show a proposal.
+
+**How a saved page stays true.** The pack holds each page as one line of markup, which nobody can edit. `--save`
+puts one tag to a line and breaks the line only inside a tag, before its closing `>`, where a browser ignores it. No
+text between two tags gains or loses a space, so the saved page is drawn exactly like the original.
+`tests/scripts/preview.test.ts` checks this on every page of the pack.
+
+**It ends with the pack.** The stand shows the pack, so it stops showing a page family once that family is built
+(D-016). When `data/` is deleted, `scripts/preview.mjs` and its test are deleted with it.
+
+**Who.** The build session, following D-018 and D-019. **Awaiting the owner.**
+
+## D-019 · 2026-12-13 · Designer models design, Claude builds, and each follows one rules file
+
+**Decided.**
+
+1. GPT in Codex and Gemini in Antigravity design the pages: today GPT-6.3 Astra and Gemini 4 Neon. Claude builds
+   them.
+2. A designer model follows `AGENTS.md` and nothing else. Claude follows `CLAUDE.md` and nothing else. Neither file
+   imports the other, and each says in its first lines whose it is.
+
+**The owner's words.** "How can we work with chat gpt 6.3 or gemini neon to work on our pages as designs, and then
+you get the feedback and do the building of them?" Then, to the plan of an `AGENTS.md`, a designer's brief and a
+design step in the page workflow: "Yes do so. And claude only follows claude.md while chat gpt and neon follow only
+agents.md strictly."
+
+**How it is held.**
+
+- **What each tool loads**, as its documentation said on 13 December 2026. This was read, not observed.
+  [Codex](https://developers.openai.com/codex/guides/agents-md) loads `AGENTS.md`, or `AGENTS.override.md` in its
+  place when there is one, and stops at 32 KiB in all.
+  [Antigravity](https://antigravity.google/docs/rules) loads `AGENTS.md`, `GEMINI.md` and `.agents/rules/` together
+  and reads at most 24,000 bytes of a file.
+  [Claude Code](https://code.claude.com/docs/en/memory) loads `CLAUDE.md` and not `AGENTS.md`.
+  So this repository has no `GEMINI.md`, no `AGENTS.override.md` and no `.agents/` folder, and `AGENTS.md` stays
+  under 24,000 bytes.
+- **What the repository cannot hold.** Codex and Antigravity also load a personal rules file from the owner's own
+  computer when there is one (`~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/.gemini/AGENTS.md`). And a rules file
+  is read by a model, not enforced on it.
+- **What is enforced.** The `Design pull request` job of `.github/workflows/check.yml`: a pull request from a
+  `design/…` branch, or one that changes a proposal, may change only `docs/design/proposals/`, and each proposal it
+  touches must hold `NOTES.md`, `index.html` and `en.html`, with no file over 1 MB. So a designer cannot change the
+  theme, the plugin or the records in a pull request that passes, and a build cannot change a proposal.
+
+**The session's own details, awaiting the owner.** He asked for the two roles and the two rules files. The rest
+was chosen so that it works, and he can overturn any of it:
+
+1. The design is a pull request of its own, approved by merging it, before the build. It is step 1 of
+   `docs/page-workflow.md`, so a page family now takes three pull requests: the design, the build, and the lock of
+   D-017.
+2. A proposal is a folder, `docs/design/proposals/<family>/`: the page in both languages on the pilot's content,
+   the styles it adds, screenshots and `NOTES.md` in a fixed outline. Nothing of it is deployed: the deploy job
+   sends the plugin, the theme, `content/` and `schema/`.
+3. The names: a family carries one slug in its proposal, its lock and its branch; branches are
+   `design/<family>-gpt` and `design/<family>-gemini`, titles `Design: <family> (GPT)` and
+   `Design: <family> (Gemini)`.
+4. A proposal the owner merges for a family that is already locked is his decision to change that lock. The build
+   that follows records it and pins the lock again.
+5. A designer may also be asked to review a built page against its proposal. It comments and changes no file.
+
+**Replaces.** The first step of `docs/page-workflow.md`, where the owner described the page himself. He can still
+have a page kept as it stands, with no designer.
+
+**Who.** The owner. The details by the build session.
+
+## D-018 · 2026-12-13 · All work happens in this repository
+
+**Decided.** Design and build both happen in `afoideli-site`. This settles point 3 of D-016, which awaited the
+owner.
+
+**The owner's words.** "Afoideli-site is the only place we work at"
+
+**What follows.**
+
+1. `afoideli-wp-theme` and `afoideli-web` are not changed again. They stay as the record of how the theme and the
+   records were made.
+2. Their rules files bind no one. `AGENTS.md` and `docs/WORKFLOW.md` of `afoideli-wp-theme` tell Codex and Claude
+   to work in that repository and set a catalogue edited in WordPress Admin as the target. A session opened there
+   would follow them, so the designers are opened here.
+3. A tool that a designer or a build needs and that lives only there is brought here (D-020).
+
+**Not settled by this.** Who owns catalogue data, open question 1 of `docs/STATE.md`. D-002 stands until the owner
+says otherwise.
+
+**Who.** The owner.
+
 ## D-017 · 2026-12-13 · A finished page family is locked
 
 **Decided.** When a page family of `docs/page-workflow.md` is finished and merged, it gets a lock: two files in

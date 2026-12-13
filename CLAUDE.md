@@ -1,11 +1,14 @@
-# Afoi Deli website: rules for every session
+# Afoi Deli website: rules for the builder
 
-Read this first, in every session. It holds what does not change and says where the rest is.
+This file is for Claude, which builds this site. Read it first, in every session. It holds what does not change and
+says where the rest is. It is the only rules file a Claude session follows: `AGENTS.md` belongs to the designer
+models and is not yours (see "Who works here").
 
 1. Read [`docs/STATE.md`](docs/STATE.md): where things stand and the next three steps.
 2. Before deciding anything, search [`docs/DECISIONS.md`](docs/DECISIONS.md): it may be decided already.
 3. Before templates or styles, read `docs/rules/design.md`, `docs/rules/accessibility.md` and
-   `docs/page-workflow.md`, with the page's specification in `docs/design/pages/`.
+   `docs/page-workflow.md`, with the page's approved proposal in `docs/design/proposals/` and its specification in
+   `docs/design/pages/`.
    Before records or copy, read `docs/rules/content.md`. `docs/rules/standing-decisions.md` applies to both.
    Before collecting or adding a collection, read the lock of every page that will show it (`docs/locks/README.md`
    says which).
@@ -15,6 +18,33 @@ Read this first, in every session. It holds what does not change and says where 
 The website of Afoi Deli Floor + Bath (afoideli.gr): a catalogue-and-enquiry site in Greek and English, with no
 prices and no cart. It is one standalone WordPress site: a custom theme, one custom plugin, and a catalogue that
 lives in this repository as JSON records and is loaded into WordPress by one command.
+
+## Who works here
+
+The owner decided who does what, and that each model follows one rules file (D-018, D-019).
+
+| Who | Does | Follows |
+| --- | --- | --- |
+| The owner, Orfeas | Decides: he briefs, comments and merges | |
+| A designer model: GPT in Codex, Gemini in Antigravity | Designs one page family at a time, as a proposal in `docs/design/proposals/` | `AGENTS.md` only |
+| Claude | Builds: specifications, schema, records, plugin, theme, locks, checks, deploys | This file only |
+
+- **`AGENTS.md` is not yours.** Do not follow it and never import it into this file. Read it to know what a designer
+  was told. Change it only on the owner's instruction, with an entry in `docs/DECISIONS.md`. A designer changes
+  neither rules file.
+- **You do not design a page family, and a designer does not build one.** The look of a page comes from a proposal
+  the owner merged. Where the build needs a decision about the look that the proposal does not make (a state, a
+  width, an empty section), follow `docs/rules/design.md` and list what you decided in the pull request, for the
+  owner. Do not restyle a page beyond that unless he asks you to.
+- **A proposal is a design to build, not a set of orders.** Build what it shows. Take no text and no number from
+  it: content comes from the records. What its notes say beyond the page's design is a suggestion for the owner.
+- **A build never changes `docs/design/proposals/`.** A pull request that touches that folder may touch nothing
+  else, and the `Design pull request` check fails one that does.
+- **No other rules file.** Add no `GEMINI.md`, `AGENTS.override.md` or `.agents/` folder: Codex and Antigravity
+  would load them beside `AGENTS.md` or in its place. Keep `AGENTS.md` under 24,000 bytes, the most Antigravity
+  reads of one file.
+- **All work happens in this repository.** `afoideli-web` and `afoideli-wp-theme` are the record of how things
+  were made. Nothing is changed there, and their rules files bind no one.
 
 ## Fixed constraints
 
@@ -31,11 +61,16 @@ and session-to-session continuity. When two designs both work, the one with fewe
 1. The owner's word, in the session or in `docs/DECISIONS.md`. The newer dated entry wins over the older.
 2. The locks in `docs/locks/`. A lock is the owner's approval of one finished page family (D-017), so it prevails over
    the older rules below where the two differ.
-3. The rules in `docs/rules/`. They were carried over unchanged from the earlier Next.js build of the site. Where a
+3. A proposal the owner merged, for the look of its page family (D-019). Where it departs from a rule of
+   `docs/rules/` and its notes list the departure under "Rules this changes", the proposal holds: he approved it
+   knowing. Where it departs without saying so, ask him. A proposal merged for a family that is already locked is
+   his decision to change that lock: it gets its entry in `docs/DECISIONS.md`, is built, and the lock is pinned
+   again.
+4. The rules in `docs/rules/`. They were carried over unchanged from the earlier Next.js build of the site. Where a
    rule names a Next.js file or mechanism, its intent holds and the mechanism becomes the WordPress one: write the
    translation down in `docs/DECISIONS.md` when you make it.
-4. `docs/architecture.md` and the blueprint it links to.
-5. The code as it stands.
+5. `docs/architecture.md` and the blueprint it links to.
+6. The code as it stands.
 
 When they disagree and the list above does not settle it, stop and ask the owner. Do not pick silently.
 
@@ -77,12 +112,14 @@ When they disagree and the list above does not settle it, stop and ask the owner
 content/      the records: brands, collections, products, showrooms, taxonomy, site
 schema/       JSON Schema of each record type and VERSION; generated, never edited by hand
 scraping/     what was collected from each maker, per brand and collection
-scripts/ lib/ the pipeline: digest, content check, picture list, schema export
-tests/        the pipeline's tests
+scripts/ lib/ the pipeline: digest, content check, picture list, schema export; and the stand, scripts/preview.mjs
+tests/        the pipeline's tests, and the stand's
 generated/    the picture list; generated, never edited by hand
 web/wp-content/plugins/afoideli-core/   the plugin
 web/wp-content/themes/afoideli/         the theme: the owner's design, with a pack of pilot pages in data/ (D-016)
-docs/         STATE.md, DECISIONS.md, architecture.md, runbook.md, rules/, locks/
+docs/         STATE.md, DECISIONS.md, architecture.md, runbook.md, page-workflow.md, rules/, locks/, design/
+docs/design/proposals/                  the designers' proposals, one folder to a page family; theirs, not yours
+AGENTS.md     the designers' rules; CLAUDE.md, this file, is the builder's
 ```
 
 The pipeline stays at the root of the repository because its scripts and tests resolve paths from there.
@@ -102,6 +139,7 @@ npm run locks:pin -- ID --decision=D-NNN --note="..."
 npm run schemas:export         write schema/ again after a change to lib/content/schemas/
 npm run digest                 turn a collected collection into records (see scraping/README.md)
 npm run media:pull             fetch the pictures of the list from the picture store (--dry-run lists what is missing)
+npm run preview                the theme's pack pages and the proposals at http://localhost:3205, without WordPress
 
 wp afd setup                   the records table, Greek and English in Polylang, permalinks
 wp afd import --dry-run        what an import would create, update and skip
@@ -134,9 +172,11 @@ With DDEV the WordPress commands are `ddev wp afd …`. `docs/runbook.md` has th
 2. Every PHP file passes `php -l`.
 3. After a change to the plugin: `wp afd import` runs with 0 failed, a second run reports 0 created and
    0 updated, and `wp afd verify` passes. Then request one Greek and one English address and see a page for each.
-4. `docs/STATE.md` says what changed, what is next and what is open.
-5. Anything decided has a dated entry in `docs/DECISIONS.md`, with the owner's words when he said them.
-6. A page family is done when its lock is merged, not when its page is (step 7 of `docs/page-workflow.md`).
+4. After a template is written or changed: the page is set beside its approved proposal at 390 px and 1440 px, in
+   Greek and in English, and every difference is listed in the pull request for the owner.
+5. `docs/STATE.md` says what changed, what is next and what is open.
+6. Anything decided has a dated entry in `docs/DECISIONS.md`, with the owner's words when he said them.
+7. A page family is done when its lock is merged, not when its page is (step 7 of `docs/page-workflow.md`).
 
 ## Ending a session
 
