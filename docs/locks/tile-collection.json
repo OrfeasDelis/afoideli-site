@@ -1,10 +1,10 @@
 {
   "id": "tile-collection",
   "title": "Tile collection page",
-  "state": "draft",
-  "version": 0,
-  "lockedOn": null,
-  "decision": null,
+  "state": "locked",
+  "version": 1,
+  "lockedOn": "2026-12-13",
+  "decision": "D-037",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -197,6 +197,20 @@
       "enquiry.types[]"
     ]
   },
-  "pins": {},
-  "history": []
+  "pins": {
+    "docs/locks/tile-collection.md": "0c67d45d4fcae2faf1fe7d99543ff4f9adf9c005108d253ca5ee7430d6a40edd",
+    "docs/design/pages/TILE_COLLECTION.md": "9809bd6b006933897c17bdca95df10a0538b3c0eb5032884f33b34dc97873daf",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "97f2d5b6fafd906b35fa4175484435edbcef7a4e7806446a3c6663a729bb3e5a",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "03f40aa8458850df12bbbba25795a47a8bd9b673cbde251c7a47db1523f770ea",
+    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "d7badbdc09620e934a19ac14f835a0621ea487e54f2d9c1152eb16c7ebffa102",
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "ef9c8b1e56fb9b9a9fb8ec511d90f44dfcf7fa8292951da6b928b6251f4f5afc"
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-13",
+      "decision": "D-037",
+      "note": "first lock"
+    }
+  ]
 }
