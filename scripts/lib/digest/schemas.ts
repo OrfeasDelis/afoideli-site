@@ -40,7 +40,8 @@ const Pixels = z.number().int().positive().nullable().optional();
 
 /** A printed paragraph or statement, with its language when the collector names it (features often come without). */
 const PrintedText = z.looseObject({ lang: z.string().nullable().optional(), text: z.string(), sourceUrl: Reference });
-const CollectedImage = z.looseObject({ file: NonEmpty, kind: Maybe, caption: Maybe, width: Pixels, height: Pixels, sourceUrl: Reference, url: Maybe });
+/** A picture as collected; `shown`, where the maker publishes it, is its own list of the articles the picture shows, each by its title. */
+const CollectedImage = z.looseObject({ file: NonEmpty, kind: Maybe, caption: Maybe, width: Pixels, height: Pixels, sourceUrl: Reference, url: Maybe, shown: z.array(NonEmpty).nullable().optional() });
 const CollectedDocument = z.looseObject({
   file: Maybe,
   url: Maybe,
@@ -142,6 +143,8 @@ export const CollectedSchema = z.looseObject({
     images: z.array(CollectedImage).default([]),
     documents: z.array(CollectedDocument).default([]),
     materialCharts: z.array(CollectedChart).optional(),
+    /** Every article as the maker prints it, one per code, with its title: what a picture's list names (media.ts). */
+    articles: z.array(z.looseObject({ code: NonEmpty, title: Maybe })).optional(),
     /** The document pages the collection's copy draws on beyond its facts' own (a count of articles read off a price list's blocks): they join its sources. */
     cites: z.array(NonEmpty).optional(),
   }),
@@ -179,6 +182,15 @@ const Picture = z.strictObject({
    * the picture's caption, the same in both languages.
    */
   shows: z.strictObject({ name: NonEmpty, proof: NonEmpty }).optional(),
+  /**
+   * The maker's own list of what the picture shows (collected.json's images[].shown), carried whole and in order as its
+   * rows, with where the list comes from (D-029). Each row is an entry as printed, with the one article it names where
+   * exactly one article of collected.json is titled so (`code`); an entry no article or several are titled so stays
+   * printed text. No role is written: the list prints none.
+   */
+  pictured: z
+    .strictObject({ proof: NonEmpty, rows: z.array(z.strictObject({ printed: NonEmpty, code: NonEmpty.optional() })).min(1, { error: "names at least one row" }) })
+    .optional(),
 });
 
 /** Which rows of a technical table an entry means: those whose value under each named key is one of the listed ones. */

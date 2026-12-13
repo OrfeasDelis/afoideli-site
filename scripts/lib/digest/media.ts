@@ -112,11 +112,37 @@ function namedCaption(ctx: Context, choice: PictureChoice, field: string): Pick<
   return { caption: { el: name, en: name } };
 }
 
+/**
+ * The rows of the maker's own list for a picture (D-029): every entry, in order, as printed, with no role; a row's code
+ * only where exactly one collected article is titled as the entry and it is that article's code. Whose article it is
+ * (the collection's or a product's) is settled once the products are made (digest.ts, tieShownCodes).
+ */
+function picturedRows(ctx: Context, choice: PictureChoice, field: string, image: CollectedImageEntry): readonly ShownRow[] {
+  const pictured = choice.pictured;
+  if (pictured === undefined) return [];
+  const at = `${field}.pictured`;
+  if (choice.shows !== undefined) refuse(ctx.files.site, at, "a picture takes its caption from shows or its rows from pictured, not both");
+  if (image.caption != null && choice.caption !== "none") refuse(ctx.files.site, at, `${choice.file} has a printed caption: its rows come from it; give caption "none" to use the maker's list instead`);
+  const listed = image.shown ?? [];
+  const printed = pictured.rows.map((row) => row.printed);
+  if (printed.length !== listed.length || printed.some((entry, index) => entry !== listed[index])) {
+    refuse(ctx.files.site, `${at}.rows`, `must be the maker's list for ${choice.file} whole and in order (${listed.length === 0 ? "it has none" : listed.map((entry) => `«${entry}»`).join(", ")})`);
+  }
+  const articles = ctx.collected.collection.articles ?? [];
+  return pictured.rows.map((row, index) => {
+    if (row.code === undefined) return { product: row.printed, size: null };
+    const titled = articles.filter((article) => article.title === row.printed);
+    if (titled.length !== 1) refuse(ctx.files.site, `${at}.rows[${index}].code`, `${titled.length === 0 ? "no article" : `${titled.length} articles`} of collected.json ${titled.length === 1 ? "is" : "are"} titled «${row.printed}»: a code needs exactly one`);
+    if (titled[0]?.code !== row.code) refuse(ctx.files.site, `${at}.rows[${index}].code`, `the article titled «${row.printed}» is ${titled[0]?.code}, not ${row.code}`);
+    return { product: row.printed, size: null, code: row.code };
+  });
+}
+
 /** A photograph in its slot: the file fitted, the sidecar's alt text and position, the caption it names, the printed caption's rows. */
 export function imageRef(ctx: Context, choice: PictureChoice, field: string): ImageRef {
   const image = collectedImage(ctx, choice.file, `${field}.file`);
   if (image.width == null || image.height == null) refuse(ctx.files.collected, "collection.images", `${choice.file} has no pixel size`);
-  const shown = shownRows(ctx, choice, field, image.caption);
+  const shown = [...shownRows(ctx, choice, field, image.caption), ...picturedRows(ctx, choice, field, image)];
   return {
     src: picturePath(ctx, choice.file),
     ...fitInside(image.width, image.height, MAX_SIDE),

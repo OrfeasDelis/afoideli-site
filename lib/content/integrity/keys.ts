@@ -7,7 +7,8 @@
 import { NO_SURFACE } from "../constants.ts";
 import { problem } from "../problems.ts";
 import type { PathSegment, Problem } from "../problems.ts";
-import type { Collection, FormatLegend, FormatRow, Product, TechTable } from "../schemas/index.ts";
+import type { Collection, FormatLegend, FormatRow, Product, ShownRow, TechTable } from "../schemas/index.ts";
+import { isImageRef, walk } from "./walk.ts";
 import type { ContentSet } from "../source.ts";
 import { checkSeparate } from "./separate.ts";
 
@@ -153,9 +154,40 @@ function checkProduct(file: string, data: Product): Problem[] {
   ];
 }
 
+/** Every article code a record's size rows print. */
+function codesOf(formats: readonly FormatRow[]): ReadonlySet<string> {
+  return new Set(formats.flatMap((row) => Object.values(row.codes).filter((code): code is string => code !== null)));
+}
+
+/**
+ * A picture's row that names an article names one that exists (D-029): with `ref`, an article of that product or
+ * collection; without, one of the record's own size rows.
+ */
+function checkShownCodes(content: ContentSet): Problem[] {
+  const collections = new Map(content.entities.collection.map(({ data }) => [data.id, codesOf(Object.values(data.formats).flat())]));
+  const products = new Map(content.entities.product.map(({ data }) => [data.id, codesOf(data.formats)]));
+  const records = [
+    ...content.entities.collection.map(({ file, data }) => ({ file, data, own: collections.get(data.id) })),
+    ...content.entities.product.map(({ file, data }) => ({ file, data, own: products.get(data.id) })),
+  ];
+  return records.flatMap(({ file, data, own }) =>
+    [...walk(data)].flatMap(({ path, value }) => {
+      if (!isImageRef(value)) return [];
+      const rows = (value as { readonly shown?: readonly ShownRow[] }).shown ?? [];
+      return rows.flatMap((row, i) => {
+        if (row.code === undefined) return [];
+        const where = row.ref === undefined ? "this record" : `${row.ref.type} ${row.ref.id}`;
+        const codes = row.ref === undefined ? own : row.ref.type === "product" ? products.get(row.ref.id) : row.ref.type === "collection" ? collections.get(row.ref.id) : undefined;
+        return codes?.has(row.code) ? [] : [problem(file, [...path, "shown", i, "code"], "rule-3", `"${row.code}" is not an article code of ${where}`)];
+      });
+    }),
+  );
+}
+
 export function checkKeys(content: ContentSet): Problem[] {
   return [
     ...content.entities.collection.flatMap(({ file, data }) => checkCollection(file, data)),
     ...content.entities.product.flatMap(({ file, data }) => checkProduct(file, data)),
+    ...checkShownCodes(content),
   ];
 }

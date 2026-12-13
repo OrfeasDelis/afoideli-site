@@ -77,7 +77,7 @@ export function texts(ctx: Context, values: readonly Localized[] | undefined): s
 
 function shownView(ctx: Context, row: ShownRow): ShownView {
   return {
-    role: joinUnits(row.role),
+    role: row.role === undefined ? null : joinUnits(row.role),
     product: joinUnits(row.product),
     size: row.size === null ? null : joinUnits(row.size),
     href: row.ref ? hrefOf(ctx, row.ref.type, row.ref.id) : undefined,

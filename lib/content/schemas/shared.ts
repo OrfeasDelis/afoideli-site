@@ -102,11 +102,18 @@ export const NavItem = z.strictObject({ id: NonEmpty, label: Localized, target: 
 
 const PixelSize = z.number().int().positive().nullable();
 
+/**
+ * One thing a picture shows, as its source prints it. `role` («floor», a key of the roles) only where the source prints
+ * one: never written where it prints none. `product` is the printed name, `size` the size printed after it, if any.
+ * `code` is the one article the row names, where the maker's evidence ties it to exactly one (D-029); with `ref` it is an
+ * article of that product, without it one of the record's own (integrity rule 3).
+ */
 export const ShownRow = z.strictObject({
-  role: NonEmpty,
+  role: NonEmpty.optional(),
   product: NonEmpty,
   size: z.string().nullable(),
   ref: EntityRef.optional(),
+  code: NonEmpty.optional(),
 });
 
 export const ImageRef = z

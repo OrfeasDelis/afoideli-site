@@ -79,3 +79,32 @@ describe("a collection's gallery", () => {
     expect(checkContent(files).problems.some((problem) => problem.path === "media.gallery")).toBe(true);
   });
 });
+
+describe("a picture's row that names an article (D-029)", () => {
+  const PRODUCT = "products/brand-a-product-1.json";
+  const live = contentFiles("production");
+  const rows = (shown: readonly object[]) => setIn(live, COLLECTION, ["media", "hero", "shown"], shown);
+
+  it("passes for one of the record's own codes, or one of the product it refers to, and for a row with no role", () => {
+    const productCode = (live[PRODUCT] as { formats: { codes: Record<string, string> }[] }).formats[0]?.codes;
+    const code = Object.values(productCode ?? {})[0];
+    expect(code).toBeDefined();
+    const files = rows([
+      { product: "Collection A1 120×280", size: null, code: "A1-001" },
+      { product: "Product A1", size: null, ref: { type: "product", id: "brand-a-product-1" }, code },
+      { product: "A wall in it", size: null },
+    ]);
+    expect(found(files, "rule-3")).toEqual([]);
+  });
+
+  it("refuses a code the record does not print, and one its product does not", () => {
+    const files = rows([
+      { product: "Unknown", size: null, code: "ZZ-999" },
+      { product: "Product A1", size: null, ref: { type: "product", id: "brand-a-product-1" }, code: "A1-001" },
+    ]);
+    expect(found(files, "rule-3")).toEqual([
+      { file: COLLECTION, path: "media.hero.shown[0].code" },
+      { file: COLLECTION, path: "media.hero.shown[1].code" },
+    ]);
+  });
+});
