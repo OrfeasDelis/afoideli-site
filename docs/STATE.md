@@ -116,6 +116,8 @@ Phase 2 were built ahead: verify, retire and the redirects.
 | D-038: an independent sweep, by a separate session that did not see the build and did not read the theme's code | Two test sites side by side, the branch's theme and `main`'s, 592 requests, all 200. After the port and the files' `?ver=` are set aside: 284 of the 296 pages differ only by the removed «Λεπτομέρεια» link; 6 also gain `data-picture` (Le Reverse, Nativa, Pierre Vive); Lunaris's 2 also open on White Nat's own picture, «White · Nat», where they showed the swatch, «White»; kronos-block's 2 differ by space only; kronos-crush's 2 are the same bytes. The three rules worked out again from the records: 10,330 article buttons over the 296 pages, 376 with a picture of their own (Lunaris 36, Le Reverse 93, Pierre Vive 38, Nativa 21, in each language), no mismatch in an attribute, a picture, an alt or the viewer's bar. 35 selection addresses open on their article and its picture; 148 addresses with a wrong code are the plain page byte for byte. The title, every meta tag, the canonical address, the language links, the structured data (the same text, and it parses), the headings, the article codes and the count of pictures are the same on all 296; one `h1` on each; all 4,516 `img` have `width`, `height` and `alt`. The response headers of ten pages are the same |
 | D-038: the session that ordered the work, with a script of its own in Chrome without a window | 109 checks, none failed. SensiTerre's six steps, the viewer, Escape and Reset at 390 × 844 px (Greek and English), 1440 × 900 px (Greek and English), 360 × 640 px and 760 × 1024 px; on the four phone sizes the picture stands after the palette and before the heading, as wide as the palette, at most half the screen tall, not pinned; at 1440 px beside the tables, pinned. Lunaris at 390 and 1440 px, with the comparison. A picture held back 1.5 s: 11 samples, none showing a picture under the new name. Without script: the picture above all four tables. Chrome's imitation of a touch phone (390 × 664 px, taps): Cannettato's picture, 354 × 332 px |
 | D-038: the page beside the proposal, 390 and 1440 px, Greek and English, the opening state and Grana | At 1440 px the page, the range, the picture, the textures and the tables measure the same as the proposal's (4,810 px, 1,376 px, the picture 546 × 683 px). At 390 px two differences, 14 and 15 under "The template's differences from the proposal" |
+| Pull request #15 on GitHub, at `f4f11a8` | The checks "Records and pipeline", "Plugin and theme", "Design pull request" and "Preview link" passed. The workflow's comment names six imported collections, Lunaris among them, and the branch in every reference |
+| The preview link of pull request #15, opened in Chrome without a window at 390 × 844 px | SensiTerre from the branch in 61 seconds: the tile picture shows (354 × 363 px above Playground's own bar), no «Λεπτομέρεια», and Rigatino changes it to `781497.webp`. In the same preview `/collections/ceramica-sant-agostino-lunaris/` opens on White Nat's own picture and a code under Kry changes it to White Kry's. No script error. Not opened on a phone |
 | `npm run content:check` | 1,252 files, no problems |
 | `npm test` | 86 files, 1,319 tests, all pass |
 | `npm run locks:pin` on the tile collection, on `tile-collection-lock`, 13 December 2026 | `locks:pin: tile-collection is locked (version 1, D-037, 2026-12-13): 6 files pinned in docs/locks/tile-collection.json` |
@@ -273,6 +275,10 @@ Say these plainly to the owner. None of them has run.
   opened as a draft before anything was built, so that another session would see it (D-022).
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
+- **A design is open beside it.** Pull request #16, "Design: product-sheet (GPT)", branch `design/product-sheet-gpt`,
+  was opened on 14 December 2026 at 00:55 Athens time, while D-038 was being built: a designer's proposal for the
+  next family, 13 files under `docs/design/proposals/product-sheet/`. It is the owner's to read and merge, and no
+  build session has read it yet. It and #15 touch no file in common.
 
 ### What the next session needs to know
 
@@ -360,8 +366,8 @@ one family at a time. Nothing in
    with the surface. He also answers whether each article is to have a picture of its own (open question 20).
 2. **SensiTerre's 49 photographs**, on his computer, by the steps at the end of
    `docs/design/pages/TILE_COLLECTION.md`.
-3. **The product sheet** is the next family (`docs/page-workflow.md`, "Order"). It starts with a design by GPT or
-   Gemini (step 1).
+3. **The product sheet** is the next family (`docs/page-workflow.md`, "Order"). GPT's proposal for it is open as pull
+   request #16. Its build (steps 2 to 6) starts when the owner has merged a proposal.
 
 Before launch, the owner answers which setting decides that a page may be indexed (open question 18).
 
