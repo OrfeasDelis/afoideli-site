@@ -27,6 +27,7 @@
   },
   "devDependencies": {
     "@types/node": "22.20.5",
+    "@vercel/blob": "2.4.0",
     "typescript": "5.9.3",
     "vite": "8.3.8",
     "vitest": "5.0.3"
