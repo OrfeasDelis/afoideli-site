@@ -60,7 +60,6 @@ function afoideli_tc_labels( $lang ) {
 		'range'         => 'Χρώματα και υφές',
 		'colour'        => 'Χρώμα',
 		'texture'       => 'Υφή',
-		'detail'        => 'Λεπτομέρεια',
 		'detail_view'   => 'Λεπτομέρεια υλικού',
 		'reset'         => 'Επαναφορά',
 		'compare'       => 'Σύγκριση μεγεθών',
@@ -118,7 +117,6 @@ function afoideli_tc_labels( $lang ) {
 		'range'         => 'Colours and textures',
 		'colour'        => 'Colour',
 		'texture'       => 'Texture',
-		'detail'        => 'Material detail',
 		'detail_view'   => 'Material detail',
 		'reset'         => 'Reset',
 		'compare'       => 'Compare sizes',
@@ -827,7 +825,7 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 			'tone'     => $grouped ? sanitize_title( $colour['base'] ) : $colour['id'],
 			// The colour as one name: «Sabbia Naturale», or the colour's name.
 			'full'     => $grouped ? $colour['base'] . ' ' . $colour['texture'] : (string) ( $colour['name'] ?? $colour['id'] ),
-			// The material picture's alternative text: «Sabbia · Naturale», or the colour's name.
+			// The tile picture's alternative text: «Sabbia · Naturale», or the colour's name.
 			'alt'      => $grouped ? $colour['base'] . ' · ' . $colour['texture'] : (string) ( $colour['name'] ?? $colour['id'] ),
 		);
 	}
@@ -941,8 +939,19 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 		}
 	}
 
+	$pictures  = afoideli_tc_pictures( $record, $by_id, $surfaces );
 	$selection = afoideli_tc_selection( $tables, $by_id, $gallery, $query, $lang );
 	$chosen    = $by_id[ null !== $selection ? $selection['colour'] : $colours[0]['id'] ];
+
+	// The tile picture the page opens on (D-038): the chosen article's colour in its surface where the record holds that
+	// picture, else the colour's swatch («Εικόνα σε αναμονή» where it has none).
+	$picture = array(
+		'url' => $chosen['swatch'],
+		'alt' => $chosen['alt'],
+	);
+	if ( null !== $selection && isset( $pictures[ $selection['colour'] ][ $selection['surface'] ] ) ) {
+		$picture = $pictures[ $selection['colour'] ][ $selection['surface'] ];
+	}
 
 	return array(
 		'grouped'   => $grouped,
@@ -954,8 +963,41 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 		'legend'    => $legend,
 		'selection' => $selection,
 		'chosen'    => $chosen,
+		'pictures'  => $pictures,
+		'picture'   => $picture,
 		'labels'    => $labels,
 	);
+}
+
+/**
+ * The record's pictures of a colour in a surface that are not the colour's swatch (D-038): `material[colour][surface]
+ * .src`, for the surfaces the tables show. Where the record holds none, or holds the swatch's own file, the page shows
+ * the colour's swatch and nothing is listed here. Each with its alternative text: the colour's («Sabbia · Naturale», or
+ * the colour's name), then the surface's printed name where the record has surfaces («White · Kry»).
+ *
+ * @param array $record   The record.
+ * @param array $colours  The colours by id, as afoideli_tc_range() makes them.
+ * @param array $surfaces The surfaces the tables show, id => printed name ("" for a record without surfaces).
+ * @return array<string, array<string, array{url: string, alt: string}>> By colour id, then surface id.
+ */
+function afoideli_tc_pictures( $record, $colours, $surfaces ) {
+	$material = is_array( $record['material'] ?? null ) ? $record['material'] : array();
+	$pictures = array();
+	foreach ( $colours as $colour_id => $colour ) {
+		$own = is_array( $material[ $colour_id ] ?? null ) ? $material[ $colour_id ] : array();
+		foreach ( $surfaces as $surface_id => $surface_name ) {
+			$entry = $own[ $surface_id ] ?? null;
+			$url   = is_array( $entry ) ? afoideli_tc_media( $entry['src'] ?? null ) : '';
+			if ( '' === $url || $url === $colour['swatch'] ) {
+				continue;
+			}
+			$pictures[ (string) $colour_id ][ (string) $surface_id ] = array(
+				'url' => $url,
+				'alt' => implode( ' · ', array_filter( array( $colour['alt'], (string) $surface_name ), 'strlen' ) ),
+			);
+		}
+	}
+	return $pictures;
 }
 
 /**

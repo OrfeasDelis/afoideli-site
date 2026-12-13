@@ -9,6 +9,65 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-038 · 2026-12-14 · The tile's picture follows the selection, on every screen
+
+**Decided.** On a tile collection's page the picture of the chosen tile changes with the choice, on a phone as on a
+wide screen: with the base colour and the texture, and with the surface of the chosen article where the record
+holds a picture of that colour in that surface. It is a rule of the family's one template, so it holds on every
+tile collection, and a collection added later gets it from what its record holds, with no template work. This
+changes a locked family, so the lock is pinned again on this entry.
+
+**The owner's words.** "We need a feature for the sensi terre collection. When selecting grana/rigatini etc i need
+the photos to also switch. In general just like a configurator of the very tiles of each collection in the future as
+well when those are available of course". He wrote it in the session on 14 December 2026 at 00:14 Athens time, from
+his phone.
+
+**How it was read.** The reading is the session's, **awaiting the owner**.
+
+- **Where nothing switched.** He did not say which screen he was looking at. The page as locked changes the material
+  picture with the texture only from 761 px, where it stands beside the tables. Below that it shows no such picture:
+  the six slabs keep each base colour's first swatch, the textures are round swatches of 44 px, and «Λεπτομέρεια»
+  opens the picture on request. The evening before, he had been given the link that opens the site on a phone. So the
+  change that answers his words is the phone's.
+- **"The photos"** are read as the pictures of the tile itself, by his words "a configurator of the very tiles". The
+  room photographs do not follow the selection: the pilot holds two, both of Sabbia, and its other 49 are not in
+  the record yet. If he meant those too, it is a later step.
+- **"When those are available"** is read as: a page shows what its record holds, and nothing is asked of a
+  collection that holds less. Of the 147 tile records with colours, 146 hold a swatch for each colour. Six also hold
+  a picture of a colour in a surface that is not the colour's swatch (`material`, which the page did not read
+  before): four of them with article codes to choose, Sant'Agostino Lunaris, Kronos Le Reverse, Nativa and Pierre
+  Vive. The other two, Mutina Din and Faces & Figures, have no code, so no surface can be chosen on their pages and
+  their picture follows the colour only.
+- **Not built: a picture for each article.** Florim's page shows a picture of its own for 108 of the 120 articles
+  of SensiTerre's size tables (for none of the twelve hexagons), so that a 30x60 cm tile, a 15x30 cm tavella and a
+  120x240 cm slab each show as themselves; the record holds 16 of them, one for each colour. That needs a new record
+  field, the digest, and those pictures collected and uploaded from his computer for every collection that is to
+  have them. It is his to decide, and is asked in the pull request.
+
+**The session's choices, awaiting the owner.** Each is listed in the pull request.
+
+1. **On a phone the picture stands between the palette and the chosen colour's heading**, above the textures, so
+   that a tap on a base colour or on a texture changes the picture next to it. It takes the content's full width and
+   is never taller than half the screen: the approved 4:5 frame where that is no taller than half the screen, and a
+   flatter one where it is (354 × 422 px on a screen of 390 × 844 px, a wide band from 600 to 760 px). From 761 px it
+   stays where the approved design has it.
+2. **«Λεπτομέρεια» goes.** The approved design shows that link only where the picture has no room, and makes the
+   picture itself the link that opens it whole where it stands. The picture now stands at every width.
+3. **Which picture.** The record's picture of the chosen colour in the chosen article's surface
+   (`material.<colour>.<surface>.src`); else the colour's swatch; else the placeholder. Its alternative text names
+   the surface where the picture is the surface's own.
+4. **While a picture loads**, its frame shows its ground and never the tile chosen before under the new name.
+5. **The saved list** carries the picture the page shows for the article.
+6. **The preview** of a pull request also imports Sant'Agostino Lunaris, a collection whose picture changes with the
+   surface. This adds one collection to the list of D-034.
+
+**Built and pinned.** Pull request #15, branch `tile-collection-picture`. The four files of the template, the
+specification and the lock's document changed, so the lock is pinned as version 2 on this entry. The record schema,
+the records and the plugin did not change: `material` was in the schema and in 77 tile records already.
+
+**Who.** The owner asked for the behaviour. The reading and the six choices are the session's. The template was built
+by a Claude Opus session to the session's brief, and checked by a separate session that had not seen it built.
+
 ## D-037 · 2026-12-13 · The tile collection page is approved as built, and is locked
 
 **Decided.** The tile collection page is approved as it was built: pull request #12, "Tile collection page: built

@@ -1,8 +1,10 @@
 /*
  * The tile collection page (docs/design/pages/TILE_COLLECTION.md), loaded on that family's pages only, after the
  * theme's sheets (inc/tile-collection.php). The first part is the approved proposal's sheet,
- * docs/design/proposals/tile-collection/proposal.css, carried over unchanged. The second part, under "Build", styles
- * what the build added where a record holds more than the pilot shows; each rule there is listed for the owner (D-030).
+ * docs/design/proposals/tile-collection/proposal.css, carried over unchanged but for D-038: the tile picture
+ * (.tc-material) shows at every width and the link «Λεπτομέρεια» (.tc-detail) is gone, so its rules are taken out. The
+ * second part, under "Build", styles what the build added where a record holds more than the pilot shows; each rule
+ * there is listed for the owner (D-030, D-038).
  */
 
 /* SensiTerre. The shared frame, type, controls and product cards come from the theme. */
@@ -70,7 +72,7 @@
 .tc-room figcaption { padding-inline: var(--g) var(--space-1); }
 .tc-floor { color: var(--color-text-secondary); }
 /* Symbol font fallback only for the theme’s north-east link mark. */
-.tc :is(.tc-floor, .tc-tools a, .ad-download__action, .tc-detail, .ad-arrowlink)::after {
+.tc :is(.tc-floor, .tc-tools a, .ad-download__action, .ad-arrowlink)::after {
   font-family: "DejaVu Sans", "Segoe UI Symbol", "Apple Symbols", sans-serif;
 }
 .tc-floor::after { content: var(--fb-go-mark); margin-left: var(--space-2); }
@@ -159,7 +161,6 @@ html:has(.tc-viewer[open]) { overflow: hidden; }
 .tc-query:focus-visible { outline-offset: -2px; }
 .tc-sizehead { flex-wrap: wrap; margin-block: var(--s-row) var(--space-4); }
 .tc-sample { aspect-ratio: var(--aspect-collection-card); }
-.tc-material { display: none; }
 .tc-sample img { position: absolute; inset: 0; }
 .tc-order { padding-top: var(--space-4); }
 .tc-order .tc-tools { margin-top: var(--space-2); }
@@ -246,7 +247,6 @@ html:has(.tc-viewer[open]) { overflow: hidden; }
   .tc-slabs { grid-template-columns: repeat(6, minmax(0,1fr)); }
   .tc-range.is-ready .tc-work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); grid-template-rows: auto 1fr; gap: 0 var(--gap); }
   .tc-range.is-comparing .tc-work { display: block; }
-  .tc-detail { display: none; }
   .tc-material { display: block; grid-row: 1/3; align-self: start; position: sticky; top: var(--pin); }
   .tc-sample { max-height: calc(100svh - var(--pin) - var(--s-row)); width: 100%; }
   .tc-data { grid-column: 2; }
@@ -322,3 +322,14 @@ html:has(.tc-viewer[open]) { overflow: hidden; }
 .tc-track > .ad-media--empty { flex: 0 0 100%; height: 100%; cursor: auto; }
 /* With no technical section, the showrooms block opens its band: no rule and no gap above it. */
 .tc-reference #showrooms:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+/* The tile picture (D-038): it follows the chosen colour and the chosen article's surface. While a new picture loads,
+   the frame shows its ground, never the tile chosen before; the new one fades in (none under reduced motion). On a
+   phone it stands between the palette and the chosen colour's heading, the content's full width and at most half the
+   screen tall (where half the screen is less than 4:5 of the width, the frame is that much flatter, as it is beside the
+   tables from 761 px); from 761 px it stands beside the tables as the proposal draws it. */
+.tc-sample img { transition: opacity var(--duration-base) var(--easing-standard); }
+.tc-sample.is-loading img { opacity: 0; transition: none; }
+@media (max-width: 760px) {
+  .tc-sample { max-height: 50svh; width: 100%; }
+  .tc-range.is-ready .tc-material { margin-bottom: var(--s-row); }
+}
