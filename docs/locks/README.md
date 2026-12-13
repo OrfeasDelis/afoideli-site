@@ -133,7 +133,9 @@ key; any number or boolean.
 
 ## What a lock cannot hold yet
 
-- Head tags, structured data, sitemaps and `llms.txt` are not built (`docs/architecture.md`, "Not built yet"). The
-  third part of a lock records what was decided for them and marks each line decided, built or verified.
+- Head tags and structured data are not built yet. A family's are built and checked with its template (D-024), so
+  from the first family on, its lock marks them built or verified. Sitemaps and `llms.txt` are the site's as a
+  whole and come later (`docs/architecture.md`, "Not built yet"): the third part of a lock records what was decided
+  for them and marks each line decided, built or verified.
 - The picture store is not settled (`docs/STATE.md`, open questions). A lock says which pictures to collect and how
   they are framed; where their masters live it cannot say yet.

@@ -21,7 +21,9 @@ the lock straight after the build's merge.
    - **The designer makes a proposal** on a branch named `design/<family>-gpt` or `design/<family>-gemini`: the
      folder `docs/design/proposals/<family>/`, holding the page in Greek and in English on the pilot's own content,
      the styles it adds, screenshots, and `NOTES.md`, which says section by section what the page shows, where each
-     piece comes from and what the design still needs. It opens a pull request titled `Design: <family> (GPT)` or
+     piece comes from and what the design still needs. The notes also say what the page gives a search engine or an
+     answer engine: its headings, the questions it answers and from which field, and what each picture's
+     alternative text must say (D-025). It opens a pull request titled `Design: <family> (GPT)` or
      `Design: <family> (Gemini)`. What a proposal must hold is in `AGENTS.md`.
    - **He looks and answers.** His comments go on the pull request, and the designer answers with new commits.
      **Merging is the approval.** Of two proposals for one family he merges one and closes the other.
@@ -30,8 +32,9 @@ the lock straight after the build's merge.
    theme's pack draws today.
 2. **Claude writes the page specification** in `docs/design/pages/`, on the owner's template, from the merged
    proposal's notes and from what the owner wrote on the design pull request: sections in reading order, field
-   keys, required conditions, behaviour when absent, the SEO decisions. It also starts the family's lock as a draft
-   in `docs/locks/` (`docs/locks/README.md`).
+   keys, required conditions, behaviour when absent, and the template's "Search and publication" section, filled
+   from the "Search and answers" part of the notes and from `docs/design/SEO_MEDIA.md`, each line marked decided or
+   pending. It also starts the family's lock as a draft in `docs/locks/` (`docs/locks/README.md`).
 3. **Claude maps every field key onto the record schema** and adds one table to the specification:
 
    | Outcome | Meaning | What follows |
@@ -51,16 +54,21 @@ the lock straight after the build's merge.
 5. **Claude writes the template** in the theme, reading the record through the plugin, carries the proposal's
    styles into the theme's own sheets, and takes that page family out of the pack. Shared parts (header, menu,
    footer, enquiry) are not copied: they are the theme's own. No text and no number is taken from the proposal:
-   content comes from the records. The template's files are listed in the draft lock.
+   content comes from the records. The page's title, description, addresses and structured data are built with the
+   template, from the record, and checked with it (D-024): they are not left for a later phase. The template's
+   files are listed in the draft lock.
 6. **The owner looks at the preview and answers.** The pull request lists every difference between the built page
-   and the proposal. A change to what the page shows or how it works is made here. A change to how it looks goes
+   and the proposal, and what the page gives a search engine: its title and description on the pilot and on a
+   record that holds little, its headings, and its structured data. A change to what the page shows or how it works
+   is made here. A change to how it looks goes
    back to step 1 for that section only, as a new design pull request; a small correction he can ask of the build
    directly. When he approves, the pull request is merged.
 7. **Claude locks the family.** Straight after the merge, in a small pull request of its own: the owner's
    approval is recorded in `docs/DECISIONS.md` with his words, the lock's document is completed on the form
    `docs/locks/TEMPLATE.md`, `npm run locks:pin` fixes it, the owner reads it and merges it. It turns what he has
    just approved into rules for every collection that comes later: what to collect, how the page is laid out, how it
-   is published and found (D-017).
+   is published and found (D-017). The lines of its third part were built and checked in step 5, so the lock marks
+   them built or verified, not only decided.
 
 ## Seeing a page
 
