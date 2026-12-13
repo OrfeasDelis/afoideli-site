@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Tile collection page",
   "state": "locked",
-  "version": 1,
+  "version": 2,
   "lockedOn": "2026-12-13",
-  "decision": "D-037",
+  "decision": "D-038",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -204,12 +204,12 @@
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "a0823480108b84099099202e36e605ff77361a68e2d198718d25a5c4098752dc",
-    "docs/design/pages/TILE_COLLECTION.md": "1d0b7051a507597afa03bab5dd4e0ede40ca63396e1d2329d7f9d56fe03d936f",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "97f2d5b6fafd906b35fa4175484435edbcef7a4e7806446a3c6663a729bb3e5a",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "03f40aa8458850df12bbbba25795a47a8bd9b673cbde251c7a47db1523f770ea",
-    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "d7badbdc09620e934a19ac14f835a0621ea487e54f2d9c1152eb16c7ebffa102",
-    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "ef9c8b1e56fb9b9a9fb8ec511d90f44dfcf7fa8292951da6b928b6251f4f5afc"
+    "docs/locks/tile-collection.md": "0ad662b5271f44f3334217d5226ec1e962e6e10d458c2da70944d12f9adc179d",
+    "docs/design/pages/TILE_COLLECTION.md": "2b0c394deb0698487c99ea2b2ec7388256883656be50f121a2e635386fba3d71",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "0b1c26625deb6d80c79d028ff3cf2d5ccaf7318eac9f1da8c68b1f3d56a13ebb",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "57900a0fda32857cd6c8319cddd12dd79d1b083e602b0aba371a550ce216a006",
+    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "ee80a079916f5afbbb0a1870cd9a9400e423e0c555e3423994fb6ad0612cb30d",
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "39df6290943250d8b0eed0e8e6ec466e04107350d2e33ee88763d951e99fb7e2"
   },
   "history": [
     {
@@ -217,6 +217,12 @@
       "date": "2026-12-13",
       "decision": "D-037",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-14",
+      "decision": "D-038",
+      "note": "The tile picture follows the selection on every width and reads material by surface; the link to the material detail is gone (pull request #15)"
     }
   ]
 }
