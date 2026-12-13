@@ -79,7 +79,7 @@ Then:
    copy. It should name only `afoideli-core`, `content` and `schema`.
 2. Run it again with Dry run unticked. It copies the files and warns that the plugin is not active.
 3. On the server: `wp plugin activate afoideli-core`, then `wp afd setup`.
-4. Run the job a third time. It imports and prints the status table.
+4. Run the job a third time. It imports, prints the status table and runs `wp afd verify`.
 5. Open one Greek and one English address on the staging site. Both must show a page.
 
 The Phase 1 gate is step 4 with Polylang Pro active: one brand, one collection and its products on staging, in
@@ -99,6 +99,20 @@ Before the first import on a site that holds anything worth keeping, take the ho
 A collection that brings new pictures cannot be published from this repository yet: see the open questions in
 `docs/STATE.md`.
 
+## Removing a record
+
+**Run on test sites only.**
+
+1. In one pull request: delete the record's file, and add to `content/site/redirects.json` an entry for its address
+   in each language, for example `/products/OLD` to `/collections/ITS-COLLECTION` and `/en/products/OLD` to
+   `/en/collections/ITS-COLLECTION`. `npm run check` refuses a redirect that leads nowhere.
+2. Merge and deploy. The import warns that WordPress holds a record `content/` no longer has, and the job's
+   `wp afd verify` fails for that reason.
+3. On the server: `wp afd retire --dry-run`, read the list, then `wp afd retire`.
+4. `wp afd verify` now passes. The old address answers with the redirect.
+
+The posts stay in WordPress's trash for 30 days. To bring a record back, restore its file and import.
+
 ## When something is off
 
 | What you see | What it means | What to do |
@@ -109,6 +123,8 @@ A collection that brings new pictures cannot be published from this repository y
 | `its brand … has no record`, or the same for a collection or category | A record points at something missing | Fix the record; `npm run content:check` names it too |
 | English addresses end in `-2` or `-en` | Polylang Pro is not active | Install Pro, then `wp afd import` |
 | English addresses answer 404 and Greek ones work | The rewrite rules were written before Polylang knew both languages | `wp rewrite flush` |
-| A record was removed and its page is still there | The import never deletes | Delete the post by hand for now; retiring with a redirect is Phase 2 |
+| A record was removed and its page is still there | The import never deletes | `wp afd retire` |
+| `wp afd verify` says a retired record has no redirect | Its old address answers Not found | Add the redirect to `content/site/redirects.json`, deploy |
+| `wp afd verify` says an import did not finish | The site was imported at another stage, or by an older plugin | `wp afd import` |
 
 `wp afd import --force` writes every record again, changed or not.

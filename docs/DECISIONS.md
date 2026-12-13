@@ -11,6 +11,83 @@ still bind were carried into `docs/rules/standing-decisions.md`.
 
 ---
 
+## D-015 · 2026-12-13 · The owner's theme exists, and Phase 3 brings it here
+
+**Found.** The theme is in `afoideli-wp-theme`, on the branch `design/home-navigation` (150 commits, the last on
+13 December 2026; theme 0.3.0). The build session had read only `main`, which holds the specification, and wrote
+that there was no theme. That was wrong.
+
+**The owner's words.** "I ve made one already in the other repo and I have one as a zip file if you need it which
+i tested in wp local"
+
+**What it is.** A WordPress theme that prints every catalogue page ready-made from a pack exported from the Next.js
+build, and holds in PHP and plain JavaScript the frame (header, menu, footer, home, contact, search), the page
+behaviours and the enquiry form. Its home, navigation, footer and contact were redesigned in it on 12 December, so
+it carries the newest approved design. It reads nothing from WordPress's database for the catalogue.
+
+**Decided.** Phase 3 does not build a theme from nothing. It brings that theme into this repository and replaces
+its pack reader, page family by page family, with templates that read the records `afoideli-core` imports. The
+frame, the styles, the scripts and the enquiry code are kept. This corrects D-001, which said the earlier theme was
+dropped: what is dropped is the exported pack as the source of pages.
+
+**To settle before Phase 3.**
+
+1. **Who owns catalogue data.** `docs/WORKFLOW.md` of that repository, dated 13 December, records as the agreed
+   direction that collections and products are editable through WordPress Admin, with pictures in the Media Library
+   and "manual editing and repeatable JSON imports". D-002, confirmed here later the same day, says records in Git
+   are the source and no specification is edited in wp-admin. The two cannot both hold. This repository follows
+   D-002 until the owner says otherwise.
+2. **One name in both.** The theme declares 151 functions with the prefix `afoideli_`, the prefix D-005 gave the
+   plugin. One name clashed and the plugin's was renamed. When the theme arrives, a check must refuse a function
+   declared twice.
+3. **Its documents.** `docs/CATALOGUE_FIELDS.md`, `SEO_MEDIA.md`, `PILOTS.md` and the page specifications of that
+   branch hold requirements the blueprint was written without. Read them before the first template.
+
+**Who.** The build session. **Awaiting the owner** on point 1.
+
+## D-014 · 2026-12-13 · The import does not defer term counts
+
+**Decided.** `wp afd import` no longer calls `wp_defer_term_counting()`. The importer's revision is 2, so a site
+imported before this is written again by its next import.
+
+**Why.** When Polylang links two terms as translations it deletes any translation group whose count reads zero.
+With counting deferred, the group it has just filled still reads zero and is deleted. Brands and filter values came
+out with their Greek and English terms unlinked, so a brand's page could not point to its other language.
+Categories looked fine only because every run writes them again. `wp afd verify` found it; nothing else had.
+
+**Cost.** The full import takes about 125 seconds on the test site, against 75 with counting deferred.
+
+**Keep.** Do not defer term counts around anything that links translations.
+
+**Who.** The build session.
+
+## D-013 · 2026-12-13 · Redirects are the file's, answered only where WordPress has no page
+
+**Decided.** `wp afd import` stores `content/site/redirects.json`. The plugin answers a listed address with a 301
+only when WordPress would answer Not found, so a page that exists always wins. An entry matches its path with or
+without a trailing slash; an entry written with a query answers that query alone. WordPress's own guessing of a
+similar page for an unknown address is turned off: an address has its listed redirect or it is Not found.
+
+**Why.** The list and its checks already exist in the pipeline. Answering only on Not found costs nothing on a
+normal page and cannot hide an editorial page someone makes later at a listed address.
+
+**Who.** The build session.
+
+## D-012 · 2026-12-13 · A removed record is retired by a command, never by the import
+
+**Decided.** `wp afd import` only reports records that WordPress holds and `content/` no longer has.
+`wp afd retire` acts on them: their posts go to the trash, where WordPress keeps them for 30 days; a brand's terms
+are deleted once no live page carries them; and the record's row stays as a tombstone with the status `retired`.
+`wp afd verify` then requires a redirect in `content/site/redirects.json` for the address the record had, in each
+language. The command refuses to retire more than 25 records unless told the number.
+
+**Why.** Run with a wrong folder, an import that deleted would empty the site. A separate command with a ceiling
+makes removal deliberate, the trash makes it reversible, and the tombstone lets the check ask for the redirect.
+
+**The owner's words.** "Build what you said."
+
+**Who.** The build session, on that instruction.
+
 ## D-011 · 2026-12-13 · `wp afd setup` empties the rewrite rules and does not write them
 
 **Decided.** The setup command ends with `delete_option( 'rewrite_rules' )`, not `flush_rewrite_rules()`.

@@ -73,7 +73,7 @@ scripts/ lib/ the pipeline: digest, content check, picture list, schema export
 tests/        the pipeline's tests
 generated/    the picture list; generated, never edited by hand
 web/wp-content/plugins/afoideli-core/   the plugin
-web/wp-content/themes/afoideli/         the theme (Phase 3; not started)
+web/wp-content/themes/afoideli/         the theme (Phase 3: the owner's theme is still in afoideli-wp-theme, D-015)
 docs/         STATE.md, DECISIONS.md, architecture.md, runbook.md, rules/
 ```
 
@@ -96,7 +96,10 @@ wp afd setup                   the records table, Greek and English in Polylang,
 wp afd import --dry-run        what an import would create, update and skip
 wp afd import                  load content/ into WordPress
 wp afd import --collection=ID  one collection with its brand and products
-wp afd status                  compare WordPress with content/
+wp afd status                  count the files, rows and pages of each type
+wp afd verify                  compare WordPress with content/, record by record; fails on any disagreement
+wp afd retire --dry-run        the records WordPress holds and content/ no longer has
+wp afd retire                  move their pages to the trash; each address then needs a redirect
 ```
 
 With DDEV the WordPress commands are `ddev wp afd …`. `docs/runbook.md` has the steps for a new machine.
@@ -116,8 +119,8 @@ With DDEV the WordPress commands are `ddev wp afd …`. `docs/runbook.md` has th
 
 1. `npm run check` passes.
 2. Every PHP file passes `php -l`.
-3. After a change to the plugin: `wp afd import` runs with 0 failed, and a second run reports 0 created and
-   0 updated.
+3. After a change to the plugin: `wp afd import` runs with 0 failed, a second run reports 0 created and
+   0 updated, and `wp afd verify` passes. Then request one Greek and one English address and see a page for each.
 4. `docs/STATE.md` says what changed, what is next and what is open.
 5. Anything decided has a dated entry in `docs/DECISIONS.md`, with the owner's words when he said them.
 

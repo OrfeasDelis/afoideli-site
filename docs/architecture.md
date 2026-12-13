@@ -16,9 +16,11 @@ npm run content:check     schema, references, rights   must pass before a pull r
       ▼
 pull request → merge      the approval
       ▼
-wp afd import             writes WordPress             posts, terms, the records table
+wp afd import             writes WordPress             posts, terms, the records table, the redirects
+wp afd retire             takes out what was removed   posts to the trash, a tombstone row
+wp afd verify             compares the two             fails when WordPress and content/ disagree
       ▼
-the theme                 prints pages                 (Phase 3; not built)
+the theme                 prints pages                 (Phase 3; the owner's theme, not yet brought here)
 ```
 
 Nothing flows back. WordPress never writes to `content/`, and nothing in `content/` is edited in wp-admin.
@@ -52,6 +54,7 @@ All 1,247 records have the status `review` today. Publishing a record is a chang
 | Taxonomies `afd_use`, `afd_format_group`, `afd_thickness` | Filter values; no pages of their own | |
 | Taxonomies `afd_finish`, `afd_install`, `afd_function` | Registered and empty: no record field is mapped to them yet | |
 | Table `{prefix}afd_records` | Each record whole: `type`, `uid`, `status`, `sha256`, `json`, `imported_at` | |
+| Option `afd_redirects` | The list of `content/site/redirects.json`, with the file's hash | |
 
 A post carries the record's name as its title, its summary as its excerpt, and its intro and facts as plain content,
 so search and feeds work without the theme. It also carries this meta:
@@ -83,8 +86,40 @@ record, `afoideli_l10n( $value, $lang )` for the text of one language, and `afoi
   it, Greek alone.
 - **Slugs.** With Polylang Pro both languages share the record's slug. With the free Polylang the English post gets
   a suffix (`-2`) and the English term gets `-en`. Pro is required before launch.
-- **Nothing is deleted.** A record removed from `content/` leaves its posts in WordPress. `wp afd status` reports
-  it as a row with no file. Retiring a record with a redirect is Phase 2.
+- **The import deletes nothing.** A record removed from `content/` leaves its posts in WordPress, and the import
+  says so. `wp afd retire` takes them out (below).
+- **Term counts are never deferred.** Polylang would delete the translation links it has just written (D-014).
+
+## Removing a record
+
+A record is removed in a pull request that deletes its file and adds a redirect for its address, in each language,
+to `content/site/redirects.json`. After the deploy, `wp afd retire` moves its posts to the trash, where WordPress
+keeps them for 30 days, and deletes a brand's terms once no live page carries them. The row stays in the records
+table with the status `retired`. That tombstone is how `wp afd verify` knows the address existed and asks for its
+redirect. `wp afd retire` refuses more than 25 records at once unless told the number: a wrong content folder looks
+like a cleared catalogue.
+
+## Redirects
+
+`wp afd import` stores the list of `content/site/redirects.json`. The plugin answers a listed address with a 301
+only when WordPress has no page for it, so a real page always wins. A trailing slash makes no difference. WordPress's
+own guessing of a similar page is turned off: an unknown address is its listed redirect or Not found.
+
+## What `wp afd verify` checks
+
+It reads the files, the records table, and every catalogue post and term, and writes nothing. For each record and
+language it checks:
+
+1. the record was imported from the file as it stands, and its import finished at this stage;
+2. its page exists, with the right status and the record's slug;
+3. the page carries its brand and its category;
+4. the product's collection and its related records have pages;
+5. the Greek and English pages, and the two terms of every brand, category and filter value, are linked as
+   translations.
+
+Then it checks that WordPress holds the redirects file as it stands, that each redirect leads to a page, and that
+each retired record's address has a redirect in each language. It ends with an error when anything must be put
+right. Without Polylang Pro it warns that English addresses carry a suffix; at the production stage that is an error.
 
 ## Languages and addresses
 
@@ -97,11 +132,11 @@ turns off redirection by browser language, so one address always shows one langu
 | Piece | Phase |
 | --- | --- |
 | Pictures: copying the 4,945 masters to the server and serving them | 2 |
-| `wp afd verify`, retiring records, redirects from the live site's addresses | 2 |
+| The redirect map from the live site's addresses (the mechanism exists; the list does not) | 4 |
 | Reading `content/site/`: navigation, redirects, settings and search synonyms are in the repository and the plugin does not read them | 2 and 3 |
 | Serving the 34 pictures of `public/` (brand logos, category and showroom pictures) that records point to | 2 |
 | Mapping product fields to `afd_finish`, `afd_install`, `afd_function`; Greek and English labels for filter values | 2 and 3 |
-| The theme, listings with filters, the enquiry form, the saved list, search | 3 |
+| The theme: the owner's theme from `afoideli-wp-theme`, brought here and made to read the records (D-015) | 3 |
 | Head tags, JSON-LD, sitemaps, `llms.txt`, consent | 4 |
 
 ## Plugins the design expects

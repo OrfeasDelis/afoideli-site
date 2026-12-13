@@ -120,7 +120,7 @@ jobs:
         run: |
           set -euo pipefail
           if ssh target "cd '$WP_PATH' && $WP_CLI plugin is-active afoideli-core"; then
-            ssh target "cd '$WP_PATH' && $WP_CLI afd import --dir='$DATA_PATH/content' && $WP_CLI afd status --dir='$DATA_PATH/content'"
+            ssh target "cd '$WP_PATH' && $WP_CLI afd import --dir='$DATA_PATH/content' && $WP_CLI afd status --dir='$DATA_PATH/content' && $WP_CLI afd verify --dir='$DATA_PATH/content'"
           else
             echo "::warning::The files are copied and nothing was imported: afoideli-core is not active on the server. Activate it and run 'wp afd setup' once (docs/runbook.md), then run this job again."
           fi
