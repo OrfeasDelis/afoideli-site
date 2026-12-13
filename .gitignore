@@ -9,6 +9,9 @@ coverage/
 .env.*
 !.env.example
 *.env.txt
+# The picture store's token file (upload-images.bat reads it from outside the repository): should one be put here by
+# mistake, under the names it is given, it is never committed.
+blob.env*
 .claude/settings.local.json
 
 # OS
@@ -19,6 +22,9 @@ __pycache__/
 # The pictures: masters live outside Git; generated/media-manifest.json lists them
 public/media/
 media-masters/
+# The picture upload's journal and reports (npm run media:upload): what each run sent and read back, with the store's
+# address. They stay on the computer that uploads.
+.media-upload/
 
 # What a collector downloads: only collected data, sidecars and schemas are committed
 scraping/**/raw/
