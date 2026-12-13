@@ -9,6 +9,87 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-035 · 2026-12-13 · The plugin gives Polylang the model's names without their labels
+
+**Decided.** Polylang asks the plugin which post types and taxonomies it translates while plugins load, before
+WordPress's `init`. The plugin answered by building the types' labels, which loads the `afoideli` translations too
+early: WordPress 6.7 and later then write a notice to the debug log on every request. The two Polylang filters now read
+plain name lists (`afoideli_post_type_names()`, `afoideli_taxonomy_names()`), and on a site with `WP_DEBUG` the plugin
+says so in the log if those lists ever drift from the labelled ones.
+
+**Checked.** On the test site: ten pages in both languages are the same bytes before and after; the debug log stays
+empty; `wp afd import` reports 0 created, 0 updated, 0 failed twice; `wp afd verify` passes. The notice was there
+before the tile collection's branch; it came from the plugin, not the theme.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-034 · 2026-12-13 · The preview link shows pages printed from the records
+
+**Decided.** `blueprint.json` now builds, in WordPress Playground, a site with the records: it writes `content/` and
+`schema/` from the branch, installs Polylang and the plugin, runs `wp afd setup`, imports five collections and installs
+the theme. The link opens on the pilot, `/collections/florim-sensiterre/`. The five: the pilot, the three sparse
+records of the specification (`kronos-crush`, `kronos-talco`, `kronos-giant`) and `florim-i-filati` (34 colours, the
+most of any tile collection). `.github/workflows/preview.yml` puts the pull request's branch into every reference to
+this repository (records, plugin and theme), and also imports the collections the pull request adds or changes, at
+most five, so that a newly collected supplier can be looked at. The comment lists the pages it imported.
+
+**Why five more at most.** Each import adds about nine seconds. The preview opens in about a minute with the five above
+and in about two minutes with five more (tried on 13 December 2026). The comment says how many changed collections
+were left out.
+
+**Who.** The owner asked to see pages of newly collected suppliers; the shape and the numbers are the build session's,
+**awaiting the owner**.
+
+## D-033 · 2026-12-13 · The request band answers a tile collection's page from its record
+
+**Decided.** When an enquiry names a tile collection's page, `inc/enquiry/site.php` asks the family
+(`afoideli_tc_enquiry_resolve()` in `inc/tile-collection.php`) before the pack. Four things are named from the record,
+in Greek, as the pack's words are:
+
+| The request names | Checked | The email reads |
+| --- | --- | --- |
+| The page, in either language | A published tile collection at that address | «Florim SensiTerre» |
+| A chosen article, `?col&sur&code` | The three together name one cell, as the page checks them | «Florim SensiTerre · Sabbia · Grana · Smart In&Out - R11 + PTV · 60x120 cm · 20 mm · 781549» |
+| A question, `?col&sur&size&thickness` | A row the tables show, in that surface, where that colour has no code | «Florim SensiTerre · Carbone Grana · Smart In&Out - R11 + PTV · 60x120 cm · 20 mm · Ρωτήστε μας» |
+| A file, `?document=<key>` | A file of the record by its key | «Florim SensiTerre · Κατάλογος SensiTerre (PDF)» |
+
+Any other query on such a page names nothing and the request is refused; nothing is repaired. Old saved-list items of
+the pack (`?col&sur` without a code) are refused too.
+
+**Blocked, for the owner.** The enquiry's rules (`inc/enquiry/rules.php`, ported from the Node site; the form's own copy
+is the generated `assets/js/gen/enquiry.js`) accept an attached item's address only with keys of one to three letters
+and values of letters, digits, `.`, `_` and `-`. `code`, `size`, `thickness` and `document` are longer, and a size
+holds a space. So today the server refuses, whole, any request that carries a chosen article, a question or a file:
+the visitor sees «Το αίτημα δεν στάλθηκε». The page itself sends. The rules were left as they are, as the brief said.
+Two ways out, for the owner: widen the grammar of an attached item's address in both copies of the rules, or give
+these requests short keys of their own (for example `?col&sur&art`), which the specification's addresses would then
+not use. Until he chooses, the build stops there.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-032 · 2026-12-13 · The tile collection page's script
+
+**Decided.** `assets/js/tile-collection.js` is the port of the proposal's `proposal.js` to the template's markup,
+loaded only on this family, after the theme's scripts (the filter `afoideli_page_scripts`). It reads what the server
+sent and holds no word or number of its own. Where a record holds less than the pilot, it does what the proposal did
+not have to decide. Each is the build's, **awaiting the owner**:
+
+1. A colour with no code at all (Kronos Giant's row of questions) shows its row of «Ρωτήστε μας» in the one-colour
+   view, and no selection line.
+2. Without a first selection (no codes), «Επαναφορά» returns to the colour the page opened on.
+3. `?size=` matches a size whatever the space in it: the records print sizes with a non-breaking space.
+4. After any change the language links carry the selection (`…?col=…&sur=…&code=…#range`).
+5. A photograph's caption naming an article of this collection sets the tables to it and moves to «Μεγέθη και
+   κωδικοί»; the caption under the photographs follows the current photograph, in the row and in the viewer.
+6. «Ρωτήστε μας» and «Ζητήστε το PDF» stay on the page and open the request band with their chip; without script they
+   remain real addresses.
+7. The chips read as the proposal's: «Florim SensiTerre · <the selection line>» for an article, «SensiTerre · <the
+   cell> ?» for a question, «SensiTerre · <the file>» for a file.
+
+**Checked.** In Chrome on the test site: the specification's acceptance case, the addresses, the keyboard, reduced
+motion, and all 148 tile collections in both languages with no console error and the same selection line as the server
+prints (`docs/STATE.md`).
+
 ## D-031 · 2026-12-13 · The theme prints the tile collection's head tags and structured data
 
 **Decided.** For the tile collection family the theme, not SEOPress, prints the title, the description, the canonical

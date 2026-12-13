@@ -19,8 +19,8 @@ not decided, and the build does what is written here until he does.
 | Pilot | Florim SensiTerre, `content/collections/florim-sensiterre.json` (`docs/design/PILOTS.md`) |
 | Design status | Approved: pull request #10 merged by the owner on 13 December 2026 (D-027) |
 | Data status | Schema version 2 (D-028, D-029): the room gallery, the colours' base colour and texture, and the article a photograph shows are in the record. The pilot has its base colours and textures and the articles its two photographs show; its gallery is still those two photographs |
-| Implementation status | Step 5, first part, built on 13 December 2026: the page as the server sends it (`inc/tile-collection.php`, `views/tile-collection.php`, `assets/css/tile-collection.css`; D-030, D-031). Not built yet: the page's script (the port of `proposal.js`), the request band's server side for a chosen article, the owner's preview |
-| Last reviewed | 13 December 2026, branch `tile-collection-build`, after the template's first part |
+| Implementation status | Step 5 built on 13 December 2026: the page as the server sends it (`inc/tile-collection.php`, `views/tile-collection.php`, `assets/css/tile-collection.css`; D-030, D-031), its script (`assets/js/tile-collection.js`, D-032), the request band's answers from the record (D-033) and a preview with imported records (D-034). **Stopped:** a request carrying a chosen article, a question or a file is refused by the enquiry's rules, whose addresses allow only keys of three letters (D-033); the owner chooses the way out. No pull request yet |
+| Last reviewed | 13 December 2026, branch `tile-collection-build`, after the template's second part |
 
 ### Decided by the owner
 
@@ -561,12 +561,14 @@ itself in English; the blueprint gives the Greek only. Today's pack title is «S
 
 | Scenario | Expected | State |
 | --- | --- | --- |
-| The pilot, both languages, 390 and 1440 px | Beside the proposal; every difference listed | Done without script on both sides (`docs/STATE.md`); with script after the port |
+| The pilot, both languages, 390 and 1440 px | Beside the proposal; every difference listed | Done without script and with script, in the opening state and in five states of the proposal's screenshots (`docs/STATE.md`) |
 | kronos-crush, kronos-talco, kronos-giant | Sections left out as above; no empty heading | Verified on the test site |
-| A record with 34 colours, 37 rows | The tables scroll inside their region | Seen without script on florim-i-filati at 390 px; scrolling with script not tried |
+| A record with 34 colours, 37 rows | The tables scroll inside their region | florim-i-filati: every colour chosen in turn and the comparison opened with script, no console error. Scrolling a table by touch not tried |
 | Without script | Every code and table readable | Verified: 120 codes for the pilot; on all 148 tile records every code of the record is in the HTML once |
-| The acceptance case | 781549, then 781494 with the notice | Server half verified (each opens from its address); the change and the notice wait for the script |
-| A selection's address, in both languages | Opens on it; a wrong code opens the first selection | Verified: a right address, a wrong colour, a wrong surface, a half address and a code alone |
+| The acceptance case | 781549, then 781494 with the notice | Verified in Chrome: the line, the address, the language link and the saved list carry 781549; Carbone gives 781494 with the notice; the request's chip carries 781494 and not 781549. Sending that request is refused today (D-033) |
+| A selection's address, in both languages | Opens on it; a wrong code opens the first selection | Verified, by the server and by the script: a right address in each language, a wrong colour, a wrong surface, a half address, a code alone, junk |
+| Keyboard and reduced motion | Palette, tables and viewer by keyboard; focus returns; no smooth scrolling | Verified in Chrome: arrow keys move base colour, texture and code; Enter opens a photograph, focus goes to «Κλείσιμο», Escape closes and returns focus to the photograph; the material detail the same; «Σύγκριση μεγεθών» moves focus to the heading and «Πίσω στην επιλογή» back. With reduced motion the arrows move the row at once |
+| Every tile collection, script on | No console error | Verified: all 148 in both languages, the script's selection line equal to the server's |
 | Head tags and structured data | As "Search and publication", on the pilot and a sparse record | Built (D-031); parsed and read against the page on the pilot and kronos-crush. No validator could be reached |
 | The gallery with 51 photographs | Only the first loaded at once | Pending: needs the 49 photographs |
 
