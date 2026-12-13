@@ -6,6 +6,9 @@
  * (docs/design/pages/TILE_COLLECTION.md, "The selection, as rules") states:
  *   - the room photographs: count, arrows, the caption of the current photograph, the full-frame viewer;
  *   - the choice of base colour and texture, or of colour where a record has no textures;
+ *   - the tile picture: the chosen article's colour in its surface where the server printed that picture on the
+ *     article's radio button (data-picture, data-picture-alt), else the colour's swatch; hidden while a new one loads
+ *     (D-038);
  *   - the size tables in the one-colour view, the comparison of every colour with its size filter;
  *   - the selection line, the notice when a change of colour moves the size or thickness, Reset;
  *   - the selection in the page's address and in the language links, with the site's short keys: col, sur, cod for an
@@ -188,7 +191,6 @@
     const toneTitle = one("#tone-title", range);
     const sizesTitle = one("#sizes-title", range);
     const sample = one(".tc-sample", range);
-    const detailLink = one(".tc-detail", range);
     const detailView = one(".tc-detail-view", range);
     const initial = range.dataset.first ? codes.find((code) => code.value === range.dataset.first) || null : null;
 
@@ -206,7 +208,7 @@
     };
     const slabOf = (tone) => tones.find((input) => input.value === tone) || null;
     const textOf = (input, selector) => plain(input === null ? null : one(selector, input.closest("label")));
-    // «Sabbia · Naturale», or the colour's name: the material picture's alternative text and the line's first part.
+    // «Sabbia · Naturale», or the colour's name: the tile picture's alternative text and the line's first part.
     const colourWords = (colour) => {
       const base = textOf(slabOf(toneOf(colour)), ".tc-name");
       return grouped ? [base, textOf(textureOf(colour), ".type-caption:not(.tc-state)")].filter(Boolean).join(" · ") : base;
@@ -214,6 +216,14 @@
     const swatchOf = (colour) => {
       const img = one("img", (grouped ? textureOf(colour) : slabOf(colour))?.closest("label") ?? null);
       return img === null ? "" : img.currentSrc || img.src;
+    };
+    /** The tile picture of colour `id` (D-038): the chosen article's own, where the server printed one on its radio
+     *  button, else the colour's swatch, with its words. */
+    const pictureOf = (id) => {
+      const own = selected !== null && selected.dataset.colour === id && selected.dataset.picture ? selected : null;
+      return own === null
+        ? { src: swatchOf(id), alt: colourWords(id) }
+        : { src: own.dataset.picture, alt: own.dataset.pictureAlt || colourWords(id) };
     };
 
     const rowOf = (code) => code.closest("tr");
@@ -239,6 +249,7 @@
 
     let colour = "";
     let selected = null;
+    let wanted = ""; // The address the tile picture is loading.
     let comparing = false;
     let activeQuery = w.location.search;
 
@@ -259,7 +270,7 @@
       });
     }
 
-    /** The palette, the textures of the base colour, the heading and the material picture, for colour `id`. */
+    /** The palette, the textures of the base colour, the heading and the tile picture, for colour `id`. */
     function paint(id) {
       colour = id;
       const tone = toneOf(id);
@@ -269,17 +280,31 @@
       if (texture !== null) texture.checked = true;
       for (const option of textures) option.closest("label").hidden = toneOf(option.value) !== tone;
       if (toneTitle !== null) toneTitle.textContent = textOf(slab, ".tc-name");
-      const words = colourWords(id);
-      const src = swatchOf(id);
+      const shown = pictureOf(id);
       const picture = one("img", sample);
-      if (picture !== null && src !== "") {
-        if (picture.src !== src) picture.src = src;
-        picture.alt = words;
-        if (sample.localName === "a") sample.href = src;
+      if (picture !== null && shown.src !== "") {
+        if (picture.src !== new URL(shown.src, w.location.href).href) {
+          // The tile chosen before is never shown under the new name: the frame shows its ground until the new one loads.
+          sample.classList.add("is-loading");
+          picture.src = shown.src;
+          wanted = picture.src;
+        }
+        picture.alt = shown.alt;
+        if (sample.localName === "a") sample.href = shown.src;
       }
-      if (detailLink !== null && src !== "") detailLink.href = src;
       const detailBar = one(".tc-bar > span", detailView);
-      if (detailBar !== null) detailBar.textContent = words;
+      if (detailBar !== null) detailBar.textContent = shown.alt;
+    }
+
+    // The new tile picture appears once it has loaded; one that fails shows the placeholder (guard, above).
+    const tilePicture = one("img", sample);
+    if (tilePicture !== null) {
+      tilePicture.addEventListener("load", () => {
+        if (tilePicture.src === wanted) sample.classList.remove("is-loading");
+      });
+      tilePicture.addEventListener("error", () => {
+        if (tilePicture.src === wanted) sample.classList.remove("is-loading");
+      });
     }
 
     /** The tables: the one-colour view (the chosen colour's column, in its texture's table), or the comparison. */
@@ -335,7 +360,7 @@
       if (selected !== null) {
         const line = lineOf(selected);
         if (summary !== null && summary.textContent !== line) summary.textContent = line;
-        const image = swatchOf(colour);
+        const image = pictureOf(colour).src;
         item = {
           id: collection + "-" + selected.value,
           kind: "selection",
@@ -484,11 +509,10 @@
       });
     }
 
-    // The material picture opens whole, also where there is no room for it beside the tables.
+    // The tile picture opens whole.
     if (detailView !== null && typeof detailView.showModal === "function") {
-      for (const link of [sample, detailLink]) {
-        if (link === null || link.localName !== "a") continue;
-        link.addEventListener("click", (event) => {
+      if (sample !== null && sample.localName === "a") {
+        sample.addEventListener("click", (event) => {
           if (modified(event)) return;
           event.preventDefault();
           const picture = one("img", sample);

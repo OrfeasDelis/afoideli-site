@@ -216,6 +216,7 @@ if ( null !== $afoideli_tc_r ) :
 	$afoideli_tc_chosen  = $afoideli_tc_r['chosen'];
 	$afoideli_tc_grouped = $afoideli_tc_r['grouped'];
 	$afoideli_tc_slab    = $afoideli_tc_chosen['tone'];
+	$afoideli_tc_pic     = $afoideli_tc_r['picture'];
 	?>
 <section id="range" class="tc-range" aria-labelledby="range-title" data-collection="<?php echo esc_attr( $afoideli_tc_m['id'] ); ?>" data-pending="<?php echo esc_attr( $afoideli_tc_l['pending'] ); ?>"<?php echo null !== $afoideli_tc_sel ? ' data-first="' . esc_attr( $afoideli_tc_sel['first'] ) . '"' : ''; ?>>
 	<div class="shell">
@@ -246,9 +247,9 @@ if ( null !== $afoideli_tc_r ) :
 		</fieldset>
 		<div class="tc-work">
 			<div class="tc-material">
-	<?php if ( '' !== $afoideli_tc_chosen['swatch'] ) : ?>
-				<a class="tc-sample" href="<?php echo esc_url( $afoideli_tc_chosen['swatch'] ); ?>" aria-label="<?php echo esc_attr( $afoideli_tc_l['detail_view'] ); ?>">
-					<img src="<?php echo esc_url( $afoideli_tc_chosen['swatch'] ); ?>" width="480" height="600" alt="<?php echo esc_attr( $afoideli_tc_chosen['alt'] ); ?>" loading="lazy">
+	<?php if ( '' !== $afoideli_tc_pic['url'] ) : ?>
+				<a class="tc-sample" href="<?php echo esc_url( $afoideli_tc_pic['url'] ); ?>" aria-label="<?php echo esc_attr( $afoideli_tc_l['detail_view'] ); ?>">
+					<img src="<?php echo esc_url( $afoideli_tc_pic['url'] ); ?>" width="480" height="600" alt="<?php echo esc_attr( $afoideli_tc_pic['alt'] ); ?>" loading="lazy">
 					<span class="tc-enlarge"><?php echo $afoideli_tc_icons['enlarge']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				</a>
 	<?php else : ?>
@@ -259,9 +260,6 @@ if ( null !== $afoideli_tc_r ) :
 				<div class="tc-key">
 					<h3 class="type-h3" id="tone-title"><?php echo esc_html( $afoideli_tc_grouped ? $afoideli_tc_chosen['base'] : $afoideli_tc_chosen['name'] ); ?></h3>
 					<div class="tc-key">
-	<?php if ( '' !== $afoideli_tc_chosen['swatch'] ) : ?>
-						<a class="ad-btn tc-detail" href="<?php echo esc_url( $afoideli_tc_chosen['swatch'] ); ?>"><?php echo esc_html( $afoideli_tc_l['detail'] ); ?></a>
-	<?php endif; ?>
 						<button type="button" class="ad-btn ad-btn--secondary tc-reset" hidden><?php echo esc_html( $afoideli_tc_l['reset'] ); ?></button>
 					</div>
 				</div>
@@ -340,8 +338,11 @@ if ( null !== $afoideli_tc_r ) :
 						);
 						if ( null !== $afoideli_tc_code ) :
 							$afoideli_tc_on = null !== $afoideli_tc_sel && $afoideli_tc_sel['code'] === $afoideli_tc_code && $afoideli_tc_sel['colour'] === (string) $afoideli_tc_cid && $afoideli_tc_sel['surface'] === (string) $afoideli_tc_b['id'] && $afoideli_tc_sel['row']['index'] === $afoideli_tc_row['index'];
+							// The tile picture of this colour in this surface, where the record holds one that is not the swatch (D-038).
+							$afoideli_tc_own = $afoideli_tc_r['pictures'][ (string) $afoideli_tc_cid ][ (string) $afoideli_tc_b['id'] ] ?? null;
+							$afoideli_tc_pa  = null !== $afoideli_tc_own ? ' data-picture="' . esc_url( $afoideli_tc_own['url'] ) . '" data-picture-alt="' . esc_attr( $afoideli_tc_own['alt'] ) . '"' : '';
 							?>
-										<td data-tone="<?php echo esc_attr( $afoideli_tc_c['tone'] ); ?>"><label><input type="radio" name="article" value="<?php echo esc_attr( $afoideli_tc_code ); ?>" data-colour="<?php echo esc_attr( (string) $afoideli_tc_cid ); ?>" aria-label="<?php echo esc_attr( $afoideli_tc_detail . ' · ' . $afoideli_tc_l['code'] . ' ' . $afoideli_tc_code ); ?>"<?php echo $afoideli_tc_on ? ' checked' : ''; ?>><span><?php echo esc_html( $afoideli_tc_code ); ?></span></label></td>
+										<td data-tone="<?php echo esc_attr( $afoideli_tc_c['tone'] ); ?>"><label><input type="radio" name="article" value="<?php echo esc_attr( $afoideli_tc_code ); ?>" data-colour="<?php echo esc_attr( (string) $afoideli_tc_cid ); ?>"<?php echo $afoideli_tc_pa; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?> aria-label="<?php echo esc_attr( $afoideli_tc_detail . ' · ' . $afoideli_tc_l['code'] . ' ' . $afoideli_tc_code ); ?>"<?php echo $afoideli_tc_on ? ' checked' : ''; ?>><span><?php echo esc_html( $afoideli_tc_code ); ?></span></label></td>
 							<?php
 						else :
 							$afoideli_tc_question = array(
@@ -384,10 +385,10 @@ if ( null !== $afoideli_tc_r ) :
 			</div>
 	<?php endif; ?>
 		</div>
-	<?php if ( '' !== $afoideli_tc_chosen['swatch'] ) : ?>
+	<?php if ( '' !== $afoideli_tc_pic['url'] ) : ?>
 		<dialog class="tc-viewer tc-detail-view" aria-modal="true" aria-label="<?php echo esc_attr( $afoideli_tc_l['detail_view'] ); ?>">
 			<div class="tc-bar">
-				<span class="type-fact"><?php echo esc_html( $afoideli_tc_chosen['alt'] ); ?></span>
+				<span class="type-fact"><?php echo esc_html( $afoideli_tc_pic['alt'] ); ?></span>
 				<button type="button" class="tc-close" aria-label="<?php echo esc_attr( $afoideli_tc_l['close'] ); ?>" autofocus><?php echo $afoideli_tc_icons['close']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 			</div>
 			<div class="tc-stage"></div>
