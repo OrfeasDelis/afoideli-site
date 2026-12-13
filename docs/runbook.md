@@ -127,7 +127,10 @@ Then:
 3. On the server: `wp plugin activate afoideli-core`, then `wp afd setup`. If Polylang was activated in the same
    minute, wait half a minute before any `wp theme …` command: on the test machine, for about 30 seconds after
    Polylang is activated, WP-CLI's theme commands ended silently and did nothing (no error, no change). Check with
-   `wp theme list` that the theme is active before going on.
+   `wp theme list` that the theme is active before going on. An independent check on 13 December 2026 saw
+   `wp plugin` commands end silently in the same way. Deleting the transient `pll_activation_redirect` straight after
+   activating Polylang (`wp transient delete pll_activation_redirect`) avoided it on its second scratch site; the
+   cause was not proven.
 4. Run the job a third time. It imports, prints the status table and runs `wp afd verify`.
 5. Open one Greek and one English address on the staging site. Both must show a page.
 
