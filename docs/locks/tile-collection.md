@@ -62,8 +62,11 @@ Prices, stock, delivery times, discounts and ratings; a maker's own filters; awa
 
 ## 2. How the page is laid out
 
-One template draws every page of this family. Its files are listed here and in the data file's `layout.files` by the
-template's builder (step 5). A new collection never brings a layout, a style or a script of its own.
+One template draws every page of this family. Its files, in the data file's `layout.files`:
+`web/wp-content/themes/afoideli/inc/tile-collection.php` (the route, the model, the head),
+`web/wp-content/themes/afoideli/views/tile-collection.php` (the page's main element) and
+`web/wp-content/themes/afoideli/assets/css/tile-collection.css` (its sheet). The request band
+(`views/enquiry-band.php`) is the frame's and not in this lock. A new collection never brings a layout, a style or a script of its own.
 
 ### Sections
 
@@ -100,16 +103,16 @@ Proposed in the draft; settled with the template.
 
 ### What the page gives a search engine
 
-As the specification's "Search and publication". At this stage every line is decided or pending; none is built.
+As the specification's "Search and publication". The template's first part built the title, description, canonical, other language, robots, social picture and structured data (D-031); they await the owner.
 
 | Output | Rule | State |
 | --- | --- | --- |
-| Title | `{Name} · {Brand} · Αφοί Δελή`, `seo.title` overrides | Pending (open question 8) |
-| Description | `summary` and the first fact, `seo.description` overrides | Pending |
+| Title | `{Name} · {Brand} · Αφοί Δελή`, `seo.title` overrides | Built; pattern pending (open question 8) |
+| Description | `summary` and the first fact, `seo.description` overrides | Built; pattern pending |
 | h1 and headings | The specification's outline | Decided |
 | Canonical and other language | Own address without a query; `hreflang` el, en, x-default | Decided |
 | Indexing and sitemap | `noindex` unless published at the production stage; published records in the sitemap, no query addresses | Decided |
-| Structured data | `CollectionPage` and `BreadcrumbList`, nothing sold | Pending |
+| Structured data | `CollectionPage` and `BreadcrumbList`, nothing sold | Built; parsed, no validator run |
 | Pictures | `img` with size and alt text; first loaded at once | Decided |
 | Links | Brand, category, sub-category, every product | Decided |
 | `llms.txt` | The site's, later | Decided |

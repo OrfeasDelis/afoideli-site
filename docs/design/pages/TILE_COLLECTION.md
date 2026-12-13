@@ -19,8 +19,8 @@ not decided, and the build does what is written here until he does.
 | Pilot | Florim SensiTerre, `content/collections/florim-sensiterre.json` (`docs/design/PILOTS.md`) |
 | Design status | Approved: pull request #10 merged by the owner on 13 December 2026 (D-027) |
 | Data status | Schema version 2 (D-028, D-029): the room gallery, the colours' base colour and texture, and the article a photograph shows are in the record. The pilot has its base colours and textures and the articles its two photographs show; its gallery is still those two photographs |
-| Implementation status | Not built. The template is step 5 |
-| Last reviewed | 13 December 2026, branch `tile-collection-build` |
+| Implementation status | Step 5, first part, built on 13 December 2026: the page as the server sends it (`inc/tile-collection.php`, `views/tile-collection.php`, `assets/css/tile-collection.css`; D-030, D-031). Not built yet: the page's script (the port of `proposal.js`), the request band's server side for a chosen article, the owner's preview |
+| Last reviewed | 13 December 2026, branch `tile-collection-build`, after the template's first part |
 
 ### Decided by the owner
 
@@ -522,8 +522,8 @@ says so; **pending** means it awaits him; the build does what is written meanwhi
 | Indexing | `noindex` while the site's stage is not production or the record's `status` is not `published`; a record with `flags` is not published | Decided (theme `inc/head.php`, `docs/rules/content.md`) |
 | Sitemap | Published collections, both languages, no query addresses | Decided; built with the site's sitemap, later |
 | Structured data | A `CollectionPage` for the page, with its name, `description` (the summary), `image` (the hero), `url` and `inLanguage`, and `about` naming the collection and its maker (a `Brand` with the maker's name); and a `BreadcrumbList` matching the trail. No `Product`, `ProductGroup`, `Offer`, price, availability, rating or GTIN. Article codes are not marked up | Pending: the type is the build's reading of `SEO_MEDIA.md` ("avoid treating an entire catalogue as one purchasable SKU"); the template's builder checks it in a validator |
-| Who prints the head tags | The theme, not SEOPress, for this family's title, description, canonical, `hreflang` and structured data: one owner for each (`SEO_MEDIA.md`) | Pending (D-024 leaves it to the first template) |
-| Social picture | `og:image` from `media.hero`, else `media.card` | Pending |
+| Who prints the head tags | The theme, not SEOPress, for this family's title, description, canonical, `hreflang` and structured data: one owner for each (`SEO_MEDIA.md`) | Built; awaiting the owner (D-031) |
+| Social picture | `og:image` from `media.hero`, else `media.card` | Built; pending the owner |
 | Pictures | Real `img` elements with `width`, `height` and the alt text of "Pictures"; the first loaded at once, the rest lazily | Decided (D-025, `SEO_MEDIA.md`) |
 | Links | The brand page, the category and sub-category pages, every product page, as links | Decided |
 | `llms.txt` | Not this family's | Decided: later, for the site |
@@ -561,13 +561,13 @@ itself in English; the blueprint gives the Greek only. Today's pack title is «S
 
 | Scenario | Expected | State |
 | --- | --- | --- |
-| The pilot, both languages, 390 and 1440 px | Beside the proposal; every difference listed | Pending (step 5) |
-| kronos-crush, kronos-talco, kronos-giant | Sections left out as above; no empty heading | Pending |
-| A record with 34 colours, 37 rows | The tables scroll inside their region | Pending |
-| Without script | Every code and table readable | Pending |
-| The acceptance case | 781549, then 781494 with the notice | Pending |
-| A selection's address, in both languages | Opens on it; a wrong code opens the first selection | Pending |
-| Head tags and structured data | As "Search and publication", on the pilot and a sparse record | Pending |
+| The pilot, both languages, 390 and 1440 px | Beside the proposal; every difference listed | Done without script on both sides (`docs/STATE.md`); with script after the port |
+| kronos-crush, kronos-talco, kronos-giant | Sections left out as above; no empty heading | Verified on the test site |
+| A record with 34 colours, 37 rows | The tables scroll inside their region | Seen without script on florim-i-filati at 390 px; scrolling with script not tried |
+| Without script | Every code and table readable | Verified: 120 codes for the pilot; on all 148 tile records every code of the record is in the HTML once |
+| The acceptance case | 781549, then 781494 with the notice | Server half verified (each opens from its address); the change and the notice wait for the script |
+| A selection's address, in both languages | Opens on it; a wrong code opens the first selection | Verified: a right address, a wrong colour, a wrong surface, a half address and a code alone |
+| Head tags and structured data | As "Search and publication", on the pilot and a sparse record | Built (D-031); parsed and read against the page on the pilot and kronos-crush. No validator could be reached |
 | The gallery with 51 photographs | Only the first loaded at once | Pending: needs the 49 photographs |
 
 ## Adding SensiTerre's 49 photographs, on the owner's computer

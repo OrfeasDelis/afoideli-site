@@ -9,6 +9,80 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-031 · 2026-12-13 · The theme prints the tile collection's head tags and structured data
+
+**Decided.** For the tile collection family the theme, not SEOPress, prints the title, the description, the canonical
+address, the links to the other language, the Open Graph tags, robots and the structured data. One owner for each
+(`docs/design/SEO_MEDIA.md`). D-024 left this to the first template.
+
+**How.** `inc/tile-collection.php` builds the page's head from the record, in the shape a page of the pack has, and
+`inc/head.php` prints it as it prints a pack page's. Two keys are new and only this family sets them:
+
+- `noindex`: true while the site's stage is not production, or the record's `status` is not `published`, or the record
+  has `flags`. `inc/head.php` then prints `noindex, nofollow`, and the router sends the same in `X-Robots-Tag`.
+- `ld`: the JSON-LD, printed in one `<script type="application/ld+json">`. A `CollectionPage` (name, description,
+  image, url, inLanguage, `about` the collection and its maker as a `Brand`) and a `BreadcrumbList` matching the
+  trail. No `Product`, `Offer`, price, availability, rating, GTIN or article code.
+
+The title is `{Name} · {Brand} · Αφοί Δελή` (`· Afoi Deli` in English); the description is the summary, with the
+first fact line after it where that line is a sentence; `seo.title` and `seo.description` override them. These are the
+specification's patterns, still open question 8. The social picture is the hero, else the card. The links to the other
+language name only a language the record has a published page in.
+
+**Why the theme.** The theme already prints every pack page's head; SEOPress is not installed on any site yet, and a
+second printer would need its own settings per post. If SEOPress is added later, it must be told to stay off these
+pages (as `inc/compat.php` does for Yoast).
+
+**Not checked.** No structured-data validator could be reached from the build machine. The JSON-LD was parsed and read
+against the page.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-030 · 2026-12-13 · The tile collection page is built from its record, through the pack's own road
+
+**Decided.** One template draws every collection whose record has `category: tiles`, at `/collections/<slug>/` and
+`/en/collections/<slug>/`. It takes over from the pack for the pilot, and gives the other 147 tile collections the
+designed page instead of a plain WordPress post.
+
+**How it takes over.** The router asks the template first, before it looks in the pack (`inc/router.php`, step 3). The
+template answers when the plugin is active, a published post of the catalogue carries the slug, its record is a tile
+collection with that slug, and the record has a published post in the language asked. The English post is found by the
+record's id, not by its slug, because without Polylang Pro its slug has a suffix. Otherwise nothing changes: the pack,
+or WordPress, answers as before. The router's rules hold unchanged for these pages: the canonical form (301 to the
+address with its slash), the redirects of the list first, any method answered as GET without a redirect, a query never
+moving the page.
+
+**One road.** The template builds, from the record, a page record of the same shape as a page of the pack (`key`,
+`lang`, `head`, `css`, `pre`, `main`, `post`, `islands`), and hands it to the code that already prints a pack page
+(`views/pack-page.php`). So the head, the style sheets, the scripts, the two JSON blocks the scripts read, the footer's
+language links and the form posted without scripts (`inc/enquiry/nojs.php`) all keep the one road they had. `pre` and
+`post` are the language's `/__frame` from the pack, as on WordPress's own pages; `main` is `views/tile-collection.php`;
+the family's sheet `assets/css/tile-collection.css` is loaded after the theme's. The other road, a template of
+WordPress's own with its own head and scripts, would have needed a second copy of each of these.
+
+**Found while building, for the owner.** The brief said the request band is the theme's own, from its frame. It is
+not: in the pack the band is part of each page's own HTML, not of the frame. So the band became a part of the theme,
+`views/enquiry-band.php`, which prints the band's markup as the pack's pages carry it, with its words from the site's
+messages and its showrooms from the showroom records. It reads no record itself and is not in the family's lock: the
+product sheet will use it too.
+
+**Build choices made with it, awaiting the owner.** Each is listed in the specification's status and in the pull
+request.
+
+1. The caption under the photographs shows every photograph's caption in the HTML, the first visible; a row naming an
+   article of this collection links to that selection, a row naming a product's article to the product.
+2. A file's key in `?document=` is the slug of its English label («sensiterre-catalogue»): the record gives files no key.
+3. A record without surfaces keys its one group `_`, and a selection's address then carries `sur=_`.
+4. A collection without base colours shows its colours as the proposal's slabs (three and six across), not as a row.
+5. The product count says «1 προϊόν» / "1 product" for one.
+6. The swatches' `width` and `height` are their frames' (4:5 slab, round, 4:5 material picture): the record holds no
+   size for a swatch.
+7. A row's role in the caption takes the site's word for it («Δάπεδο», «Τοίχος»).
+8. A colour the maker marks unavailable is crossed out with «Δεν διατίθεται» and cannot be chosen; one left unknown
+   says «Κατόπιν ερωτήματος». No tile record has either today, so neither has been seen.
+
+**Who.** The build session, **awaiting the owner**. The page itself is his (D-027).
+
 ## D-029 · 2026-12-13 · A room photograph can name the articles it shows
 
 **Decided.** A picture's rows of what it shows (`shown[]`) can name the article a row is: `code`, with `ref` when it is

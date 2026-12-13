@@ -1,7 +1,7 @@
 # State
 
-Updated 2026-12-13, on the branch `tile-collection-build`: the tile collection's specification, its draft lock and
-schema version 2 (D-027, D-028, D-029), steps 2 to 4 of its build. Before it: pull request #6, the search rules in the design
+Updated 2026-12-13, on the branch `tile-collection-build`: the tile collection's template, first part (the page as
+the server sends it, D-030, D-031), after its specification, draft lock and schema version 2 (D-027, D-028, D-029). Before it: pull request #6, the search rules in the design
 method (D-025) and the owner's answers (D-021 to D-024); #10, GPT's proposal for the page; #11, the picture upload
 (D-026). The next session starts here.
 
@@ -41,6 +41,15 @@ Phase 2 were built ahead: verify, retire and the redirects.
   reads version 2. SensiTerre's record has its six base colours and four textures, and its card and hero name the
   articles Florim lists for them (781531, and 781828 of Modulo listello), so the page opens on 781531; its gallery is
   still its two photographs.
+- The tile collection's template, first part (step 5), on `tile-collection-build`. Every collection whose record has
+  `category: tiles` is drawn from its record at `/collections/<slug>/` and `/en/collections/<slug>/`, for the pilot
+  instead of the pack and for the other 147 instead of a plain post (D-030). Files: `inc/tile-collection.php` (the
+  route, the model, the head and structured data), `views/tile-collection.php` (the page's main element, the
+  proposal's markup), `assets/css/tile-collection.css` (the proposal's sheet and a few build rules),
+  `views/enquiry-band.php` (the request band as a part of the theme, which it was not before); small changes to
+  `inc/router.php` (asks the template before the pack), `inc/head.php` (robots by the record, JSON-LD; D-031) and
+  `functions.php`. The page record it builds has the pack's shape, so the head, styles, scripts, data blocks and the
+  form posted without scripts keep one road. The three files are listed in the draft lock.
 - A preview link on every pull request (`.github/workflows/preview.yml`, pull request #5).
 - The catalogue moved from `afoideli-web` without edits: 22 brands, 180 collections, 1,043 products, 2 showrooms.
 - The pipeline moved with its tests: digest, content check, picture list, picture download.
@@ -73,6 +82,10 @@ Phase 2 were built ahead: verify, retire and the redirects.
 | The check workflow on GitHub | Passed on pull requests #1 to #8 and on `main` after each merge, the last at `771fd5f`. The run after #7's merge was cancelled by the one after #5's, 13 seconds later, which holds both and passed |
 | The preview workflow on GitHub | Ran on pull requests #5, #6 and #8 and wrote each its comment with the link. Nobody has reported opening a link it made |
 | The browser preview of `main` | The owner opened it on 13 December 2026 and said: "Yes it opens nicely" |
+| The template, on `tile-collection-build` (the test site `/home/claude/sites/build`: WordPress 7.2, SQLite, Polylang 3.9.3, labelled staging, all records) | `npm run check`: 1,252 records no problems, the draft lock no problems, 95 test files and 1,440 tests pass. `php -l` on every PHP file of the plugin and theme: no errors. `wp afd import` after the change: 0 created, 0 updated, 1,247 skipped, 0 failed; `wp afd verify` passes with its one warning (suffixed English slugs without Polylang Pro) |
+| The template over HTTP | All 148 tile collections answer 200 in Greek and in English from the template: one `h1`, the family's title, one JSON-LD block. On every one, every code of the record is in the HTML exactly once (120 for the pilot). kronos-crush, kronos-talco and kronos-giant leave out what they lack, with its heading and its page link. Without the slash: 301 to it, query kept. An unknown collection: 404. A non-tile collection (fantini-nostromo), a product, a brand, a category, the homes: as before. A form posted without scripts: 200 with the refusal notice. HEAD: 200. The debug log holds nothing from the template (it holds one notice per request that is there without it: translations of the `afoideli` text domain loaded too early) |
+| Selections from the address | `?col=sabbia-grana&sur=smart-in-out-r11-ptv&code=781549` opens on 781549 (Sabbia, Grana, 60x120 cm, 20 mm); in English `carbone-grana … 781494` on 781494. A wrong colour, a wrong surface, col and sur without code, a code alone, or junk open the first selection, 781531. The footer's language links keep a valid selection's query, with `#range` |
+| The page beside the proposal, script off on both sides, 390 and 1440 px, Greek and English | The same page but for the differences listed under "The template's differences from the proposal". At 1440 px the pages are 6,633 px tall on both sides; at 390 px the build is 46 px (Greek) and 23 px (English) taller, from the longer opening sentence. All 37 pictures loaded on both sides. With script on: no console error; the theme's scripts run (save toggles, page links, the band's form) |
 | `npm run media:pull -- --dry-run` | Reads the list: 4,945 pictures, 685.1 MB, none on this disk |
 | The tile collection's build, steps 2 to 4, on `tile-collection-build` rebased on `main` at `7ecd4d4` | `npm ci`; `npm run check`: 1,252 records, no problems; the draft lock, no problems; 95 test files and 1,440 tests pass. `node scripts/export-schemas.ts --check` passes. `php -l` on the 43 PHP files: no errors (PHP 8.3.6) |
 | The digest's mapping on SensiTerre, without the maker's pictures | Before the sidecar changed, the pure mapping of `scripts/lib/digest`, given today's `collected.json`, `site.json` and `brand.json` and each picture's pixel size from the picture list, gave the collection record and its 11 product records byte for byte as they were. After the sidecar gained `bases` and `textures`, it wrote the record; only the 16 colours changed. `tests/scripts/digest/digest-pilot.test.ts` now runs this comparison every time |
@@ -186,13 +199,82 @@ Say these plainly to the owner. None of them has run.
   gallery are not digested, described or uploaded.
 - **The plugin 0.3.0 in WordPress.** Only `php -l` ran. The import with schema version 2 was not run: the template's
   builder runs it.
-- **The tile collection's template.** Not written. Nothing in the specification has been seen in a page.
+- **The tile collection's template, second part.** The page's own script (the port of `proposal.js`) is not written:
+  the gallery's arrows and viewer, the palette and textures, the comparison, the selection line, Reset, the notice,
+  the article's save and the band's prefill do nothing yet. The request band's server side for a chosen article, a
+  question, a file, and for any collection outside the pack, is not built (see "Notes for the template's second part").
+- **A structured-data validator.** None could be reached from the build machine. The JSON-LD was parsed and read
+  against the page; it names no product, offer, price, availability, rating, GTIN or code.
+- **The enquiry sent from a template's page.** Not tried: no mail is set up on the test site, and the band's server
+  side for these pages is the next part's.
+- **Safari, Firefox, a phone, a screen reader.** Only Chrome without a window.
 
 ## In progress
 
-- **The tile collection's build**, on the branch `tile-collection-build`. Steps 2 to 4 are done (above). Step 5, the
-  template, is next, by a builder who starts from the specification; that builder lists the template's files in the
-  draft lock and opens the pull request. One draft lock is allowed at a time, so no other family is merged first.
+- **The tile collection's build**, on the branch `tile-collection-build`. Steps 2 to 4 are done, and step 5's first
+  part: the page as the server sends it (above). Step 5's second part is next: the page's script, the band's server
+  side, the comparison with the design with script on, the owner's preview and the pull request. One draft lock is
+  allowed at a time, so no other family is merged first.
+
+### Notes for the template's second part
+
+- **Where the hooks are.** `views/tile-collection.php` keeps the proposal's classes and data attributes: `main.tc`;
+  `.tc-range` with `data-collection`, `data-pending` and `data-first` (the first selection's code, which the HTML does
+  not mark when the address carries another selection: use it for Reset, not `defaultChecked`); radios `colour`,
+  `texture`, `article`; `label.tc-grain[data-base]`, `input[data-pattern]`, `input[data-colour]`, `td[data-tone]`,
+  `tbody[data-surface]`, `tr[data-size]`; `.tc-compare`, `.tc-comparetools`, `.tc-back`, `.tc-reset`, `.tc-changed`,
+  `.tc-order` (hidden, its `.tc-summary` already filled), `.tc-save`, the two `dialog.tc-viewer`, `.tc-arrows` (hidden).
+  The server already sends the address's selection checked, the base colour's textures shown and the others `hidden`,
+  the heading, the material picture and the summary.
+- **Where the markup differs from what `proposal.js` assumes.** (1) The caption: one `span.tc-caption[data-photo=i]`
+  per photograph inside `.tc-captions`, the first shown; the script should show the current one. A row naming this
+  collection's article is `a.tc-floor` with a real address (`?col=…&sur=…&code=…#sizes`); one naming a product's
+  article is `a.tc-shown-link`. (2) A record without base colours (147 of 148) has no texture radios: the slabs'
+  values are colour ids and `td[data-tone]` is the colour id; `choose()` must not look for a texture. (3) A record
+  without surfaces has `tbody[data-surface="_"]` and no `.tc-finish` row; its addresses carry `sur=_`. (4) A row with
+  no code at all (kronos-giant, mutina-din) shows `a.tc-query` in every cell. (5) A row's note is a
+  `span.tc-rownote` inside its `th`; the legend is `dl.tc-legend` under the tables. (6) «Ρωτήστε μας» and «Ζητήστε το
+  PDF» are real addresses (`?col&sur&size&thickness#enquiry`, `?document=<key>#enquiry`), so without script they reload
+  the page at the band; the script should prevent that and prefill. (7) The products' save buttons are islands
+  (`SaveToggle`) that the theme's `core.js` already handles; the article's `.tc-save` is not.
+- **What of the theme's scripts already works here.** `core.js`: the header, menu, search, saved list, the opener's
+  and the product cards' save toggles. `collection.js`: the page links' current-section mark (island `SectionNav`).
+  `enquiry-form.js`: the band (island `LiveEnquiryForm`): types, chips, token, sending through the REST route.
+  `collection.js`'s colours and tabs do nothing here (no `TileColours` or `TileTabs` island).
+- **What the band needs on the server.** `inc/enquiry/site.php` resolves a page or a selection only from the pack's
+  `data/enquiry-pages.php` and `data/enquiry-selections.php`, which know 13 collections and the selections as
+  `col`+`sur` only. For these pages it must resolve from the record: the page (`/collections/<slug>`, both languages),
+  a chosen article (`?col&sur&code`, checked as `afoideli_tc_selection()` checks it, label as the selection line), a
+  question (`?col&sur&size&thickness`), and a file (`?document=<slug of the English label>`). Until then an enquiry
+  from any collection outside the pack would be refused as naming no page. Old saved-list items carry `?col&sur`
+  without a code: the page opens on the first selection, as the specification says (it never guesses).
+- **Things found the hard way.** `/home/claude/scratch-tools/shot.mjs --no-script` hangs on every page: its scroll
+  step waits on a page timer, which never fires with script off. A copy that scrolls from Node is
+  `/home/claude/work/shot.mjs` (outside the repository). The test site's debug log gets one "translation loaded too
+  early" notice per request with or without the template. Without Polylang Pro the English post's slug has a suffix,
+  so the template finds the record by the Greek post's slug and the English post by the record's id.
+
+## The template's differences from the proposal
+
+Seen with script off on both sides, at 390 and 1440 px, in Greek and in English. For the owner, in the pull request.
+
+1. **The opening sentence** is the record's `summary` whole; the proposal shows a shorter edit of it. The page is a
+   little taller on a phone.
+2. **The caption under the photographs** reads Florim's list, «Sabbia 120x120 cm - Matte · Listel Rosato - Matte»,
+   two links; the proposal shows «Δάπεδο · Sabbia 120x120 cm Matte» (D-029, the specification).
+3. **The order of the product cards** is the earlier site's rule: Cubo, Intreccio, Modulo listello, Onda 5, Onda 7,
+   Spina, Tappeto, Tavella e listello; the proposal puts Tappeto and Spina third and fourth (the specification).
+4. **Onda 5's card picture** is its record's `media.card`; the proposal used a picture of its gallery (Carbone). Its
+   card's file name and alt text still disagree (the proposal's notes); that is the product record's, for the owner.
+5. **English product cards** read «8.5 mm»: the site writes its own numbers with the decimal point in English
+   (`docs/rules/content.md`); the proposal writes «8,5 mm» on both pages.
+6. **The title** is `SensiTerre · Florim · Αφοί Δελή`; the proposal carries the pack's `SensiTerre · Αφοί Δελή Ε.Ε.`.
+7. **Not seen, in the HTML:** every photograph's caption (only the first shown); «Ρωτήστε μας» and «Ζητήστε το PDF»
+   carry an address with the question or the file; the files' keys are the slug of their English label; the
+   technical table's hidden caption is «Τεχνικά χαρακτηριστικά» where the proposal repeats the section's heading; the
+   range carries `data-first`.
+8. **Only on other records:** a showrooms block with no technical section above it loses its top rule and gap; the
+   fact lines that are sentences show under the facts list; unavailable and unknown colours are marked (none today).
 
 ## The theme
 
@@ -203,11 +285,10 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
 
 ## Next three steps
 
-1. **The template (step 5)**, on `tile-collection-build`: from `docs/design/pages/TILE_COLLECTION.md` and the
-   proposal, with its title, description and structured data (D-024), checked on the pilot and on kronos-crush,
-   kronos-talco and kronos-giant; `wp afd import` and `verify` with the plugin 0.3.0; its files in the draft lock;
-   then the pull request, listing every difference from the proposal and every build decision for the owner. Its
-   preview must show imported records, which the browser preview does not do today.
+1. **The template's second part (step 5)**, on `tile-collection-build`: port `proposal.js` to the markup above, build
+   the band's server side for these pages, compare with the proposal with script on, then the owner's preview and the
+   pull request listing every difference and every build decision (D-030, D-031). Its preview must show imported
+   records, which the browser preview does not do.
 2. **The owner:** close pull request #9; answer the title patterns (question 8) and read D-028 and D-029 (question 9); on his computer, add SensiTerre's 49 photographs by the steps at the end of the specification. Say when the
    frame (home, menu, footer, contact) is final, so that it gets its lock.
 3. **Staging, when the owner has Polylang Pro and a host:** dry run, real run, `wp afd setup`, import, verify.
@@ -240,7 +321,7 @@ designed template yet: that is the work of `docs/page-workflow.md`, one family a
    D-020 (the stand), D-024 (his "OK" was read as a yes to the question before it) and D-025 (the wording of the
    search rules in `AGENTS.md` and in the workflow; the instruction is his, written in the other chat), D-028
    (the shape of the gallery and of the colour grouping) and D-029 (the shape of the rows that name a photograph's
-   articles; the need is his, approved by his merge of pull request #10). D-016 point 3 is settled: he said that all work happens in
+   articles; the need is his, approved by his merge of pull request #10). D-030 (how the template takes over from the pack, the request band as a part of the theme, and eight build choices it lists) and D-031 (the theme prints the family's head tags and structured data). D-016 point 3 is settled: he said that all work happens in
    this repository (D-018).
 10. **Head tags and structured data: with each family, or all in Phase 4.** Settled as the session read his "OK
     lets go for #6": with each family's template (D-024). He can overturn it.
