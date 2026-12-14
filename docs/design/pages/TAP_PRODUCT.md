@@ -324,7 +324,7 @@ Read from `content/products/` on 15 December 2026 (after the owner's terms were 
 | Articles sold separately | 53 products |
 | `scope.included` with a built-in part / `scope.separate` | 13 / 51 |
 | Key facts: Code, Designer, Spout projection, Mounting, Waste, Cartridge, Handle, Flow restrictor | 152, 42, 40, 41, 31, 34, 33, 38 |
-| A projection line (links) / a variations table | 40 / 8 products |
+| A projection / with links to siblings / a variations table | 40 / 10 / 8 products |
 | Features / `technical` | 137 / 68 |
 | Files | 254 products, 1,013 files, all on request |
 | `summary` | 223 |
