@@ -1,15 +1,13 @@
 # State
 
-Updated 2026-12-14, on the branch `tap-collection-lock`: the tap collection's lock (step 7). The owner merged its
-build, pull request #24, on 14 December 2026 at 21:09 Athens time, merge commit `3efedc3`, and wrote "merged"
-(D-058). He answered none of its open points in words: his merge approved them as built. The lock's document is
-complete on the form, and `npm run locks:pin` fixed it as version 1 on D-058. The lock corrected the draft's first
-part: four of the six tap collections are made by the digest from `scraping/`, two are kept by hand, and a tap
-collection's finishes are collected as `collection.finishes[]`, not as colours (D-058). Once this lock is merged, all
-three designs of D-040 are built and locked: the tile product sheet (#23, #27, D-047), the taps category (#25, #26,
-D-068) and the tap collection (#24, this lock). Before it: #27, the tile product sheet's lock, merged at 20:58 ("27
-merged"); #26, the taps category's lock; #22, the three designs chosen (D-039, D-040); #15, the tile's picture
-(D-038); #14, the tile collection's lock (D-037); #12, its build. The next session starts here.
+Updated 2026-12-14, on the branch `owner-answers-taps`: the owner's answers of 21:26 Athens time (D-069). The three
+designs of D-040 are built and locked: the tile product sheet (#23, lock #27, D-047), the taps category (#25, lock
+#26, D-068) and the tap collection (#24, lock #28, D-058, merged at 21:25). He answered three questions: the digest
+learns a tap model's designer and built-in part, Nostromo and Octo X are collected again, and Treemme and Fima will
+probably be scraped again. The tap product sheet is next: GPT, Gemini and Claude each design it on a branch of their
+own and he picks the best; it is read as a family of its own, `tap-product`. Before it: #22, the three designs chosen
+(D-039, D-040); #15, the tile's picture (D-038); #14, the tile collection's lock (D-037). The next session starts
+here.
 
 ## Phase
 
@@ -505,14 +503,15 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner reads the tap collection's lock and merges it**: `docs/locks/tap-collection.md` and D-058. With it,
-   all three designs of D-040 are built and locked.
-2. **The tap product sheet's design** (step 1 of `docs/page-workflow.md`), in a new session, as the owner said: "we
-   build the specific faucet layout product page anew in another session" (D-040). Its family name and its designer
-   are his to fix first (open question 24).
-3. **SensiTerre's 49 photographs**, on his computer, by the steps at the end of `docs/design/pages/TILE_COLLECTION.md`;
-   or staging, once he has a host and Polylang Pro (dry run, real run, `wp afd setup`, import, verify), which closes
-   Phase 1.
+1. **The tap product sheet's three designs** (step 1 of `docs/page-workflow.md`, D-069): the owner asks GPT in Codex,
+   Gemini in Antigravity and a Claude session to design the family `tap-product`, each on its own branch
+   (`design/tap-product-gpt`, `-gemini`, `-claude`), in `docs/design/proposals/tap-product/`. He merges one and closes
+   the others. A suggested pilot, his to change: `fantini-nostromo-5002e013b-4400m111a`, the tap collection's review
+   example, which has finishes, a built-in part and a designer.
+2. **The digest learns a tap model's designer and built-in part, then Nostromo and Octo X are collected again**
+   (D-069, points 1 and 2), Octo X's configurator data with them, in pull requests of their own.
+3. **Treemme and Fima scraped again**, if he confirms (D-069, point 3); SensiTerre's 49 photographs; staging once he
+   has a host and Polylang Pro, which closes Phase 1.
 
 Also waiting: the open points of the tap collection (D-058, below), the taps category (D-068) and the tile product
 sheet (D-047), each approved as built and his to change.
@@ -613,8 +612,8 @@ Staging does not block the design work.
     phone, as a configurator's does, is a change of layout: a designer's proposal for that section, if he wants it.
 23. **Which product sheet** (D-039). Answered on 14 December 2026: GPT's, #16, for tile products (D-040). Whether
     Claude is to design again stays open: D-039 reads his request as made once, and `CLAUDE.md` is unchanged.
-24. **The tap product sheet's family name and designer** (D-040): who designs it, and whether it is a family of its
-    own (`tap-product`) or a second layout of the product sheet.
+24. **The tap product sheet's family name and designer** (D-040). Answered on 14 December 2026: GPT, Gemini and
+    Claude each design it, and he picks (D-069). Read as a family of its own, `tap-product`, awaiting him.
 25. **The product sheet's size guides and framing** (D-046): a field for a reviewed front view, so that the pilot's
     slot goes, or the guides go and the pilot is contained like the other 550.
 26. **A unit on the products' sizes**: 394 of the 519 rows of tile products store a size without a unit («30x30»). The
@@ -633,13 +632,15 @@ Staging does not block the design work.
     should also ask for a picture (`media.card`), which every tile product holds today but the lock does not require.
 31. **The tap collection's lock, the parts not settled** (D-058): the smallest picture side worth collecting and what
     to look at once a collection is live, as questions 16 and 17 for the tile collection.
-32. **A model's designer and built-in part from the digest** (D-058). The page shows them on each model where the
+32. **A model's designer and built-in part from the digest** (D-058). Answered on 14 December 2026: yes, the digest
+    learns them (D-069). The question as it stood: The page shows them on each model where the
     product record holds the key fact «Designer» and `scope.included` («Built-in piece: …»). Only Nostromo's
     hand-kept records do. The digest puts the collection's designer on the collection's `keyFacts` only, and a
     product's printed parts as `scope.separate`, never `scope.included`; «Designer» is no spec field of `taps`. So a
     tap collection digested later shows neither on its models. Teaching the digest is a change of the pipeline, his
     to decide; until then the lock says so.
-33. **Nostromo and Octo X kept by hand.** Two of the six tap collections are not made by the digest (their records'
+33. **Nostromo and Octo X kept by hand.** Answered on 14 December 2026: they are collected again (D-069). The
+    question as it stood: Two of the six tap collections are not made by the digest (their records'
     `unknown`, "Kept by hand until the collection is collected again"). Whether to collect them again, so that every
     tap collection comes by the lock's road, is his; Octo X's configurator data (D-050) waits on the same choice.
 
