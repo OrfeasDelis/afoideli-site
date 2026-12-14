@@ -104,4 +104,6 @@ the lock straight after the build's merge.
 
 The frame is done: it is the theme's own. The tile collection (`florim-sensiterre`) is built and locked (D-037), and
 so are the taps category (D-068), the product sheet for tile products (`florim-sensiterre-modulo-listello`, D-047) and
-the tap collection (`fantini-nostromo`, D-058). Then the other families in the order the owner chooses.
+the tap collection (`fantini-nostromo`, D-058). Then the other families in the order the owner chooses. Each
+category has page families of its own: its category page, its collection page and its product page, named after the
+category and the kind, such as `tap-product` (D-071).
