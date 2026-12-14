@@ -13,7 +13,10 @@
   const manual = one(".tp-manual");
   const done = one(".tp-copied");
   const warning = one(".tp-alert");
-  const photo = one(".tp-view img");
+  const view = one(".tp-view");
+  const photo = one("img", view);
+  const chrome = photo.src;
+  const zoom = one(".tp-zoomed img");
   const brand = read(one(".tp-brand a"));
   const collection = one("h1").firstChild.textContent.trim();
   const size = read(one(".tp-reach [aria-current]"));
@@ -21,7 +24,10 @@
   const radios = all(".tp-choice input");
   const choices = new Map(radios.map(input => {
     const row = input.closest("label");
-    return [input.value, { input, name: read(one(".tp-name", row)), code: read(one(".tp-ref", row)), image: one("img", row).src }];
+    return [input.value, {
+      input, name: read(one(".tp-name", row)), code: read(one(".tp-ref", row)),
+      swatch: one("img", row).src, ...input.dataset
+    }];
   }));
   let selection;
   let timer;
@@ -32,7 +38,9 @@
     label.className = "ad-media__msg";
     label.textContent = sheet.dataset.pending;
     function update() {
-      const failed = img.complete && !img.naturalWidth;
+      if (!img.complete) return;
+      img.removeAttribute("aria-busy");
+      const failed = !img.naturalWidth;
       img.hidden = failed;
       frame.classList.toggle("ad-media--empty", failed);
       if (failed) frame.append(label);
@@ -44,15 +52,32 @@
   }
   all("img").forEach(guard);
 
+  // Never leave the previous finish visible under a new reference while the next file loads.
+  function showFitting(img, choice) {
+    img.parentElement.dataset.finish = choice.input.value;
+    img.alt = choice.alt;
+    if (img.src === choice.photo) return;
+    img.setAttribute("aria-busy", "true");
+    img.hidden = false;
+    img.width = img.height = choice.photo === chrome ? 1200 : 3840;
+    img.src = choice.photo;
+  }
+
   // The actual product path belongs in the shortlist, even on the preview stand.
   function choose(id, write = true) {
-    const { input, name, code } = choices.get(id);
+    const choice = choices.get(id);
+    const { input, name, code } = choice;
     const query = "?" + new URLSearchParams({ fin: id });
     const href = sheet.dataset.path + query;
     const label = name + " · " + code + " + " + built;
     const line = [brand + " " + collection, read(one(".tp-type")), size, label].join(" · ");
     selection = { id, href, label, line };
     input.checked = true;
+    showFitting(photo, choice);
+    showFitting(zoom, choice);
+    view.href = choice.photo;
+    one(".crumb [data-sku]").textContent = choice.sku;
+    for (const caption of all("[data-finish-name]")) caption.textContent = name;
     one(".tp-picked").textContent = name;
     one(".tp-outer dd").textContent = code;
     warning.hidden = manual.hidden = done.hidden = true;
@@ -70,7 +95,9 @@
       site.saved.toggle(save, {
         variant: "secondary",
         item: {
-          kind: "selection", id: sheet.dataset.modelId + "-" + id, href, brand, image: photo.src,
+          kind: "selection", id: sheet.dataset.modelId + "-" + id, href, brand,
+          // The shared store accepts catalogue media only. Use its matching swatch until the photos are imported.
+          image: choice.photo === chrome ? chrome : choice.swatch,
           name: collection + " · " + code + " + " + built,
           sel: [read(one(".tp-type")), size, name].join(" · ")
         }
@@ -176,7 +203,6 @@
   if (typeof viewer.showModal !== "function") return;
   const compare = one(".tp-compare-box");
   const open = one(".tp-compare");
-  const view = one(".tp-view");
   for (const dialog of [viewer, compare]) {
     one(".tp-close", dialog).addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", e => {
@@ -192,15 +218,17 @@
     viewer.showModal();
   });
 
-  // These are Fantini's photographs of the finishes. Never recolour the mixer.
+  // Preview two whole fittings without applying either one until Select is pressed.
   const sides = all(".tp-sample");
   const selectors = all(".tp-sample select");
   function display() {
     sides.forEach((side, i) => {
-      const { name, image, code } = choices.get(selectors[i].value);
-      one("img", side).src = image;
+      const choice = choices.get(selectors[i].value);
+      const { name, swatch, code } = choice;
+      showFitting(one(".tp-product img", side), choice);
+      one(".tp-swatch img", side).src = swatch;
       one(".tp-value", side).textContent = name;
-      one("p", side).textContent = code;
+      one(".tp-sample-code > span:last-child", side).textContent = code;
       one(".tp-use span", side).textContent = name;
       for (const option of selectors[i].options) option.disabled = option.value === selectors[1-i].value;
     });
