@@ -112,6 +112,7 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 | Check | Result |
 | --- | --- |
+| The taps category's build (D-060 to D-067), on `tap-category-build`, 14 December 2026 | `npm run check`: `content:check: 1252 files, no problems`; `locks:check: tap-category is a draft`, `2 lock(s), no problems`; 95 test files, 1,440 tests pass. `php -l` on the 48 PHP files: no errors. A test site (WordPress 7.2, SQLite, free Polylang, labelled staging) with the six tap collections, their 225 products, the 31 tap products of no collection, the brands and showrooms imported, 0 failed. Both addresses answer 200 from the template, with `noindex, nofollow` in meta and `X-Robots-Tag`; `?x=1` without a slash 301 to the slash, query kept; `/categories/tiles/` still the pack's. Without script: one `h1`, 6 collection and 256 product links, 266 `img` all with `width`, `height` and alt, only the first not lazy, the JSON-LD parses (`CollectionPage` with an `ItemList` of the 6, `BreadcrumbList`). In Chrome without a window, at 390 and 1440 px in Greek and English, beside the proposal through `npm run preview`: the differences listed in the pull request; no console error. Scripted: the tabs, «Περισσότερα προϊόντα» (24 of 256), the four uses (basin 104, bidet 9), maker, collection, the text field («5002e804f», «50 02 E804F», «Μαύρο ματ», «R96545», no match), Escape, arrows on the tabs, a save. A second test database with Treemme Aurelia alone, as the record that holds little: Greek and English, head and outline as the specification says |
 | `npm run locks:pin` on D-038, on `tile-collection-picture`, 14 December 2026 | `locks:pin: tile-collection is locked (version 2, D-038, 2026-12-14): 6 files pinned in docs/locks/tile-collection.json` |
 | `npm run check` after that pin | `content:check: 1252 files, no problems (stage: review)`; `locks:check: tile-collection is locked (version 2, D-038): 6 files pinned`; `locks:check: 1 lock(s), no problems`; `Test Files  95 passed (95)`, `Tests  1440 passed (1440)`. `node scripts/export-schemas.ts --check` passes. `php -l` on the 46 PHP files: no errors (PHP 8.3.6) |
 | D-038, by the session that built it (a test site: WordPress 7.2, SQLite, Polylang 3.9.3, labelled staging, all records; Chrome without a window) | `wp afd import`: 1,247 created, 0 failed; `wp afd verify` passes with its one warning. 97 scripted checks, none failed. SensiTerre at 390 and 1440 px, Greek and English: Sabbia Naturale, Grana, Rigatino, Cannettato, then Mattone (keeps Cannettato) and Cotone (its first texture), each its own swatch, painted, the link and the viewer's bar the same. Lunaris: White in Nat, Kry and Plissè, a change of colour keeping the surface; Le Reverse: all 12 pairs, the 4 that are the swatch with no surface in the alt. A selection's address fetched without script holds the surface's picture; five wrong or half addresses the first selection's. kronos-crush, kronos-talco, kronos-giant, mutina-din, kronos-block and florim-i-filati (34 colours clicked) at 390 px: no console error, no sideways overflow. The viewer and the keyboard; the comparison, Reset and the saved list (Lunaris White Kry's picture in the list). With the store's answer delayed 1.5 s the frame showed its ground in all 10 samples, never the tile chosen before; under reduced motion no fade; a failed picture the placeholder. Widths 320, 360, 390, 600, 760, 761 and 1050 px |
@@ -271,6 +272,11 @@ Say these plainly to the owner. None of them has run.
   with Chrome's own imitation of a touch phone. Not on a real phone, not by finger, not in Safari or Firefox, not
   with a screen reader. The frame's height is set in `svh`, half the screen with the browser's bars showing; how
   Safari measures it was not seen.
+- **The taps category (D-060 to D-067).** Not run: the preview link with the seven added imports (how long it takes
+  to open); a real phone, Safari, Firefox, touch, a screen reader; a structured-data validator; the English links of
+  the cards with Polylang Pro (on the test site, with the free version, an English collection page that the pack does
+  not hold, such as `/en/collections/fima-slide/`, answers 301 to the Greek one, as every English post does without
+  Pro); `wp afd verify` (the plugin did not change, and the test site holds only the taps' records).
 
 ## In progress
 
@@ -282,6 +288,16 @@ Say these plainly to the owner. None of them has run.
     Fantini Nostromo.
   - The tap category: GPT's proposal, `docs/design/proposals/tap-category/`, merged as #20 (`c291e0f`), drawn on
     `/categories/taps/` with Fantini Nostromo as the pilot.
+- **The taps category's build (D-060 to D-067)**, steps 2 to 6, on the branch `tap-category-build`, its pull request
+  "Taps category page: built from GPT's design", waiting for the owner. `/categories/taps/` and `/en/categories/taps/`
+  are drawn from the records of the 6 tap collections and 256 tap products by `inc/tap-category.php`,
+  `views/tap-category.php`, `assets/css/tap-category.css` and `assets/js/tap-category.js`; the router asks the family
+  after the tile collection, through the filter `afoideli_family_route` (`inc/router.php`; the same code lines as the
+  product sheet's pull request #23, so that either merges after the other with only the comments to join). The specification is `docs/design/pages/TAP_CATEGORY.md`,
+  the draft lock `docs/locks/tap-category.md` (with `records: null`, D-062). No schema, record or plugin change. The
+  preview imports the tap records too (D-067). The product sheet and the tap collection were built at the same time by
+  two other sessions, each on its own branch; the three are merged one at a time, each followed by its lock, since
+  `npm run check` allows one draft lock at a time.
 - **The tap product sheet has no design.** The owner wants it designed anew, in a session of its own (D-040). Until
   it is built, a tap product keeps the page it has.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
@@ -375,6 +391,8 @@ one family at a time. Nothing in
    designer's to fix). Claude's closed proposal #18 drew a Fantini mixer and stays readable as a record.
 3. **The builds of the three merged designs** (steps 2 to 6), in the order the owner chooses. `docs/page-workflow.md`,
    "Order", puts the product sheet first; built from #16, it draws tile products only (D-040).
+   - **The taps category:** the owner reads its build's pull request and merges it, then its lock (step 7) is
+     completed and pinned in a pull request of its own, before the next of the three builds is merged.
 
 Also waiting: SensiTerre's 49 photographs, on his computer, by the steps at the end of
 `docs/design/pages/TILE_COLLECTION.md`.
@@ -478,6 +496,11 @@ Phase 1. It does not block the design work.
     Claude is to design again stays open: D-039 reads his request as made once, and `CLAUDE.md` is unchanged.
 24. **The tap product sheet's family name and designer** (D-040): who designs it, and whether it is a family of its
     own (`tap-product`) or a second layout of the product sheet.
+
+- **The taps category (D-060 to D-067)**, listed in its pull request: the cards' facts where the proposal's lines are
+  not in the records (D-061), the order and the uses' pictures (D-063), the assistance band's placeholders and the
+  proposal's two sentences for them (D-064), the title, description and `ItemList` (D-066), the lock of a page with no
+  records of its own (D-062), and the proposal's two questions (Collections first; a code goes to Products).
 
 ## Known gaps in what exists
 
