@@ -77,6 +77,15 @@
       holder.classList.toggle("ad-media--empty", failed);
       if (failed) holder.append(label);
       else label.remove();
+      // A swatch that fails leaves its finish's name in view (the proposal: "Keep text if the sample fails").
+      const description = holder.classList.contains("tp-disc") ? holder.parentElement.querySelector(".tp-description") : null;
+      if (description !== null && failed && sheet.classList.contains("tp-enhanced")) {
+        description.classList.remove("ad-sr");
+        description.classList.add("tp-named");
+        const ref = description.querySelector(".tp-ref");
+        if (ref !== null) ref.classList.add("ad-sr");
+        label.classList.add("ad-sr");
+      }
     }
     img.addEventListener("load", update);
     img.addEventListener("error", update);
@@ -131,7 +140,9 @@
     const code = choice === null ? data.name || "" : choice.code;
     const codes = [code, built].filter(Boolean).join(" + ");
     const label = choice === null ? codes : [choice.name, codes].filter(Boolean).join(" · ");
-    return { codes, label, line: [[brand, title].filter(Boolean).join(" "), type, reach, label].filter(Boolean).join(" · ") };
+    // The chip names the product in its finish as the email does: «Fantini Nostromo 5002E013B+4400M111A · <finish> · <codes>».
+    const chip = [data.chip || "", label].filter(Boolean).join(" · ");
+    return { codes, label, chip, line: [[brand, title].filter(Boolean).join(" "), type, reach, label].filter(Boolean).join(" · ") };
   }
 
   // ---------------------------------------------------------------------------------------------- the finish
@@ -140,8 +151,8 @@
     const choice = choices.get(id) || null;
     const query = choice === null ? "" : "?" + new URLSearchParams({ fin: id }).toString();
     const href = (data.path || "") + query;
-    const { codes, label, line } = describe(choice);
-    selection = { id, href, label, line, codes, choice };
+    const { codes, label, line, chip } = describe(choice);
+    selection = { id, href, label, line, codes, choice, chip };
     if (choice !== null) choice.input.checked = true;
     const picture = pictureOf(choice);
     const own = choice !== null && choice.photo !== null;
@@ -194,7 +205,10 @@
   }
 
   function restore() {
-    const values = new URLSearchParams(w.location.search).getAll("fin");
+    const params = new URLSearchParams(w.location.search);
+    const values = params.getAll("fin");
+    // An array value (`fin[]=chrome`) names no finish: it is answered as an unknown one, with the notice.
+    for (const key of params.keys()) if (key.startsWith("fin[")) values.push("");
     const valid = values.length === 1 && choices.has(values[0]) && !choices.get(values[0]).input.disabled;
     const opening = radios.find((input) => input.defaultChecked) || radios[0];
     if (opening !== undefined) choose(valid ? values[0] : opening.value, false);
@@ -210,7 +224,13 @@
         if (warning !== null && !warning.hidden) choose(input.value);
       });
     }
-    for (const description of all(".tp-description")) description.classList.add("ad-sr");
+    // A finish with a swatch is named by its disc and read aloud; one without keeps its name visible under its control.
+    for (const description of all(".tp-description")) {
+      if (description.classList.contains("tp-named")) {
+        const ref = one(".tp-ref", description);
+        if (ref !== null) ref.classList.add("ad-sr");
+      } else description.classList.add("ad-sr");
+    }
     const picked = one(".tp-picked");
     if (picked !== null) picked.hidden = false;
     restore();
@@ -253,20 +273,38 @@
   // ---------------------------------------------------------------------------------------------- the request band
 
   /**
-   * Attaches the product in its finish to the band and adds the lines to the visitor's own message: never replaces what
-   * the visitor wrote, never adds a line twice, never sends.
+   * Attaches the product in its finish to the band and adds the lines to the visitor's own message. One choice per
+   * product: a chip of this product in another finish, and the lines this page wrote for it, are replaced; whatever the
+   * visitor typed stays as it is. The written lines end with a line break, so that typing starts on a line of its own.
+   * Never sends.
    */
+  const written = new Set();
   function enquire(lines, focus = true) {
     const enquiry = site().enquiry;
     if (!enquiry || typeof enquiry.prefill !== "function") return;
-    const { href, label, line } = selection;
-    enquiry.prefill({ type: "info", focus, context: [{ id: "choice:" + href, href, label }] });
+    const { href, chip, line } = selection;
+    const own = "choice:" + (data.path || "") + "?";
+    for (const form of Array.isArray(enquiry.forms) ? enquiry.forms : []) {
+      const context = form && form.state && Array.isArray(form.state.context) ? form.state.context : [];
+      const stale = context.map((item, index) => ({ item, index })).filter(({ item }) => typeof item.id === "string" && item.id.startsWith(own) && item.id !== "choice:" + href);
+      if (stale.length === 0) continue;
+      const band = d.querySelector('#enquiry [data-afd="LiveEnquiryForm"]');
+      const buttons = band === null ? [] : Array.from(band.querySelectorAll(".site-enquiry__about .ad-chiprow > li > button"));
+      // The band removes a chip when its button is pressed; from the last, so that the places of the others stand.
+      for (const { index } of stale.reverse()) if (buttons[index]) buttons[index].click();
+    }
+    enquiry.prefill({ type: "info", focus, context: [{ id: "choice:" + href, href, label: chip }] });
     const field = d.querySelector('#enquiry textarea[name="message"]');
     if (field === null) return;
-    const current = field.value.split("\n");
-    const additions = [line, ...lines].filter((text) => text && !current.includes(text));
-    if (additions.length === 0) return;
-    field.value = [field.value, ...additions].filter(Boolean).join("\n");
+    const additions = [line, ...lines].filter(Boolean);
+    const present = field.value.split("\n");
+    // The same request again changes nothing.
+    if (additions.length === written.size && additions.every((text) => written.has(text) && present.includes(text))) return;
+    const kept = present.filter((text) => !written.has(text));
+    written.clear();
+    for (const text of additions) written.add(text);
+    const typed = kept.join("\n").replace(/\n+$/u, "");
+    field.value = (typed ? typed + "\n" : "") + additions.join("\n") + "\n";
     field.dispatchEvent(new Event("input", { bubbles: true }));
   }
   const ask = one(".tp-ask");

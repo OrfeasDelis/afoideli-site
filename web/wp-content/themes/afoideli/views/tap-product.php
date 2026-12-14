@@ -73,7 +73,7 @@ $afoideli_tpr_ask     = array_filter(
 );
 $afoideli_tpr_general_attr = null !== $afoideli_tpr_general ? ' data-general="' . esc_url( $afoideli_tpr_general['url'] ) . '" data-general-width="' . esc_attr( (string) $afoideli_tpr_general['width'] ) . '" data-general-height="' . esc_attr( (string) $afoideli_tpr_general['height'] ) . '" data-general-alt="' . esc_attr( $afoideli_tpr_general['alt'] ) . '"' : '';
 ?><main id="main" class="site-main tp" data-afd="EnquirySiteProvider" data-afd-i="0">
-<div class="tp-wrap shell" data-model-id="<?php echo esc_attr( $afoideli_tpr_m['id'] ); ?>" data-path="<?php echo esc_attr( $afoideli_tpr_m['path'] ); ?>" data-pending="<?php echo esc_attr( $afoideli_tpr_l['pending'] ); ?>" data-brand="<?php echo esc_attr( $afoideli_tpr_m['brand']['name'] ); ?>" data-title="<?php echo esc_attr( $afoideli_tpr_m['title'] ); ?>" data-name="<?php echo esc_attr( $afoideli_tpr_m['ref'] ); ?>" data-built="<?php echo esc_attr( $afoideli_tpr_built ); ?>" data-reach="<?php echo esc_attr( null !== $afoideli_tpr_reach ? $afoideli_tpr_reach['value'] : '' ); ?>" data-finish-of="<?php echo esc_attr( $afoideli_tpr_l['finish_of'] ); ?>"<?php echo $afoideli_tpr_general_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts. ?>>
+<div class="tp-wrap shell" data-model-id="<?php echo esc_attr( $afoideli_tpr_m['id'] ); ?>" data-path="<?php echo esc_attr( $afoideli_tpr_m['path'] ); ?>" data-pending="<?php echo esc_attr( $afoideli_tpr_l['pending'] ); ?>" data-brand="<?php echo esc_attr( $afoideli_tpr_m['brand']['name'] ); ?>" data-title="<?php echo esc_attr( $afoideli_tpr_m['title'] ); ?>" data-chip="<?php echo esc_attr( $afoideli_tpr_m['chip'] ); ?>" data-name="<?php echo esc_attr( $afoideli_tpr_m['ref'] ); ?>" data-built="<?php echo esc_attr( $afoideli_tpr_built ); ?>" data-reach="<?php echo esc_attr( null !== $afoideli_tpr_reach ? $afoideli_tpr_reach['value'] : '' ); ?>" data-finish-of="<?php echo esc_attr( $afoideli_tpr_l['finish_of'] ); ?>"<?php echo $afoideli_tpr_general_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts. ?>>
 	<div class="tp-way">
 		<nav class="crumb" aria-label="<?php echo esc_attr( $afoideli_tpr_trail ); ?>"><ol><li class="crumb-more"><button type="button" class="hbtn" aria-label="<?php echo esc_attr( $afoideli_tpr_more ); ?>">…</button></li>
 <?php
@@ -177,8 +177,8 @@ endforeach;
 		?>
 				<label class="tp-choice" title="<?php echo esc_attr( $afoideli_tpr_title ); ?>">
 					<input type="radio" name="fin" value="<?php echo esc_attr( $afoideli_tpr_finish['id'] ); ?>" data-code="<?php echo esc_attr( $afoideli_tpr_finish['code'] ); ?>" data-swatch="<?php echo esc_url( $afoideli_tpr_finish['swatch'] ); ?>"<?php echo null !== $afoideli_tpr_photo ? ' data-photo="' . esc_url( $afoideli_tpr_photo['url'] ) . '" data-width="' . esc_attr( (string) $afoideli_tpr_photo['width'] ) . '" data-height="' . esc_attr( (string) $afoideli_tpr_photo['height'] ) . '" data-alt="' . esc_attr( $afoideli_tpr_photo['alt'] ) . '"' : ''; ?><?php echo null !== $afoideli_tpr_chosen && $afoideli_tpr_chosen['id'] === $afoideli_tpr_finish['id'] ? ' checked' : ''; ?><?php echo 'unavailable' === $afoideli_tpr_finish['status'] ? ' disabled' : ''; ?> hidden>
-					<span class="tp-disc<?php echo '' === $afoideli_tpr_finish['swatch'] ? ' ad-media--empty' : ''; ?>"><?php echo '' !== $afoideli_tpr_finish['swatch'] ? '<img src="' . esc_url( $afoideli_tpr_finish['swatch'] ) . '" width="300" height="300" alt="" decoding="async" loading="lazy">' : $afoideli_tpr_empty(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped parts. ?></span>
-					<span class="tp-description type-body-sm"><span class="tp-name"><?php echo esc_html( $afoideli_tpr_finish['name'] ); ?></span> <span class="tp-ref"><?php echo esc_html( '' !== $afoideli_tpr_finish['code'] ? $afoideli_tpr_finish['code'] : $afoideli_tpr_m['ref'] ); ?></span></span>
+					<span class="tp-disc<?php echo '' === $afoideli_tpr_finish['swatch'] ? ' ad-media--empty' : ''; ?>"><?php echo '' !== $afoideli_tpr_finish['swatch'] ? '<img src="' . esc_url( $afoideli_tpr_finish['swatch'] ) . '" width="300" height="300" alt="" decoding="async" loading="lazy">' : '<span class="ad-sr">' . esc_html( $afoideli_tpr_l['pending'] ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped parts. ?></span>
+					<span class="tp-description type-body-sm<?php echo '' === $afoideli_tpr_finish['swatch'] ? ' tp-named' : ''; ?>"><span class="tp-name"><?php echo esc_html( $afoideli_tpr_finish['name'] ); ?></span> <span class="tp-ref"><?php echo esc_html( '' !== $afoideli_tpr_finish['code'] ? $afoideli_tpr_finish['code'] : $afoideli_tpr_m['ref'] ); ?></span></span>
 		<?php if ( '' !== $afoideli_tpr_finish['mark'] ) : ?>
 					<span class="tp-key type-caption" aria-hidden="true"><?php echo esc_html( $afoideli_tpr_finish['mark'] ); ?></span>
 		<?php endif; ?>
@@ -191,7 +191,7 @@ endforeach;
 
 			<div class="tp-order" aria-live="polite" aria-atomic="true">
 <?php if ( null !== $afoideli_tpr_parts['built'] && count( $afoideli_tpr_fin ) > 1 ) : ?>
-				<noscript><p><?php echo esc_html( $afoideli_tpr_l['per_finish'] ); ?></p></noscript>
+				<noscript><p><?php echo esc_html( sprintf( $afoideli_tpr_l['per_finish'], $afoideli_tpr_m['code_of'] ) ); ?></p></noscript>
 <?php endif; ?>
 				<dl class="tp-pair<?php echo null === $afoideli_tpr_parts['built'] ? ' tp-pair--one' : ''; ?>">
 					<div class="tp-outer"><dt class="type-brand-label"><?php echo esc_html( $afoideli_tpr_m['code_of'] ); ?></dt><dd class="type-h3"><?php echo esc_html( $afoideli_tpr_code ); ?></dd></div>

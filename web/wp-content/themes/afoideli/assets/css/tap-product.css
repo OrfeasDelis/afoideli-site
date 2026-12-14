@@ -351,3 +351,8 @@ html:has(.tp-wrap dialog[open]) { overflow: hidden; }
 .tp-extras ul { margin: var(--space-1) 0 0; padding: 0; list-style: none; columns: 2 12rem; column-gap: var(--space-4); }
 .tp-extras li { break-inside: avoid; padding-block: var(--space-1); }
 .tp-extras .tp-ref { display: inline; margin-left: var(--space-1); }
+/* A finish without a swatch: a round dot-grid disc of the same size, and its name in view under it (the proposal:
+   "Keep text if the sample fails"). */
+.tp-enhanced .tp-disc.ad-media--empty { width: min(85%, var(--size-swatch-lg)); aspect-ratio: var(--aspect-swatch); min-height: 0; border-radius: 50%; }
+.tp-enhanced .tp-description.tp-named { display: block; text-align: center; overflow-wrap: anywhere; hyphens: auto; line-height: 1.3; }
+.tp-enhanced .tp-choice:has(.tp-named) { align-content: start; }

@@ -57,12 +57,12 @@ function afoideli_tp_labels( $lang ) {
 		'select'       => 'Επιλογή',
 		'maker_code'   => 'Κωδικός %s',
 		'both'         => 'Το σετ περιλαμβάνει και τα δύο μέρη.',
-		'per_finish'   => 'Ο κωδικός δίπλα σε κάθε φινίρισμα αφορά το εξωτερικό μέρος.',
+		'per_finish'   => '%s: ο κωδικός δίπλα σε κάθε φινίρισμα.',
 		'enquire'      => 'Ζητήστε πληροφορίες',
 		'copy'         => 'Αντιγραφή κωδικών',
 		'copied'       => 'Οι κωδικοί αντιγράφηκαν.',
 		'manual'       => 'Αντιγράψτε τους κωδικούς από εδώ',
-		'not_found'    => 'Το φινίρισμα του συνδέσμου δεν αναγνωρίστηκε. Εμφανίζεται το %s.',
+		'not_found'    => 'Το φινίρισμα του συνδέσμου δεν αναγνωρίστηκε. Εμφανίζεται το φινίρισμα %s.',
 		'flow'         => 'Παροχή νερού σε διαφορετικές πιέσεις',
 		'source'       => 'Πηγή',
 		'ask_all'      => 'Ζητήστε όλα τα αρχεία',
@@ -95,12 +95,12 @@ function afoideli_tp_labels( $lang ) {
 		'select'       => 'Select',
 		'maker_code'   => '%s code',
 		'both'         => 'Both pieces are included.',
-		'per_finish'   => 'Each finish lists the external piece reference.',
-		'enquire'      => 'Enquire about this mixer',
+		'per_finish'   => '%s: the reference beside each finish.',
+		'enquire'      => 'Enquire',
 		'copy'         => 'Copy references',
 		'copied'       => 'References copied.',
 		'manual'       => 'Copy the references from here',
-		'not_found'    => 'This finish link is invalid. %s is selected.',
+		'not_found'    => 'This finish link is invalid. The %s finish is shown.',
 		'flow'         => 'Flow rate by pressure',
 		'source'       => 'Source',
 		'ask_all'      => 'Request all files',
@@ -262,8 +262,12 @@ function afoideli_tp_query() {
 	$asked = array();
 	foreach ( '' === $query ? array() : explode( '&', $query ) as $pair ) {
 		$parts = explode( '=', $pair, 2 );
-		if ( 'fin' === urldecode( $parts[0] ) ) {
+		$key = urldecode( $parts[0] );
+		if ( 'fin' === $key ) {
 			$asked[] = isset( $parts[1] ) ? sanitize_text_field( urldecode( $parts[1] ) ) : '';
+		} elseif ( str_starts_with( $key, 'fin[' ) ) {
+			// An array value (`fin[]=chrome`) names no finish: it is answered as an unknown one, with the notice.
+			$asked[] = '';
 		}
 	}
 	return $asked;
@@ -484,8 +488,9 @@ function afoideli_tp_selection( $finishes, $record, $asked ) {
 }
 
 /**
- * The first feature of a product that names no number: how the product stands among its siblings («Με πλακέτα», «Με
- * ροζέτες»). Measures and codes («E013B+M111A - 20 cm», «h. 26,1 cm») are not an arrangement. "" when there is none.
+ * The first feature of a product that names no number («Με πλακέτα», «Με ροζέτες»): the key that splits a family of
+ * siblings into lines (D-079). It is shown only where afoideli_tp_siblings() establishes it as what distinguishes the
+ * product (D-085). Measures and codes («E013B+M111A - 20 cm», «h. 26,1 cm») are never one. "" when there is none.
  *
  * @param array  $record A product record.
  * @param string $lang   "el" or "en".
@@ -525,8 +530,12 @@ function afoideli_tp_arrangement( $record, $lang ) {
  */
 function afoideli_tp_siblings( $record, $lang, $prefix ) {
 	$none = array(
-		'line'  => array(),
-		'table' => null,
+		'line'        => array(),
+		'table'       => null,
+		'arrangement' => array(
+			'key'   => '',
+			'label' => '',
+		),
 	);
 	$own = afoideli_tp_fact( $record, array( 'Spout projection' ), $lang );
 	if ( null === $own || ! is_string( $record['collection'] ?? null ) ) {
@@ -634,15 +643,26 @@ function afoideli_tp_siblings( $record, $lang, $prefix ) {
 		}
 		$rows[ $index ]['picture'] = $picture;
 	}
-	// Only one line, unnamed: the projection row says it all, and a table of one row would repeat it.
-	$table = count( $rows ) >= 2 || '' !== $arr['label'] ? array(
-		'label'   => $own['label'],
-		'columns' => $columns,
-		'rows'    => $rows,
-	) : null;
+	// The arrangement is established only where two or more certain lines of the family differ by it (D-085): then it is
+	// what distinguishes the product from its siblings of the same type, and the table shows the lines. One line alone:
+	// the projection row says it all, and nothing is added to the title.
+	$distinct = count( $rows ) >= 2;
+	foreach ( $rows as $line ) {
+		if ( '' === $line['label'] ) {
+			$distinct = false;
+		}
+	}
 	return array(
-		'line'  => array_values( $certain[ $arr['key'] ]['cells'] ),
-		'table' => $table,
+		'line'        => array_values( $certain[ $arr['key'] ]['cells'] ),
+		'table'       => $distinct ? array(
+			'label'   => $own['label'],
+			'columns' => $columns,
+			'rows'    => $rows,
+		) : null,
+		'arrangement' => $distinct ? $arr : array(
+			'key'   => '',
+			'label' => '',
+		),
 	);
 }
 
@@ -694,10 +714,10 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 	$first     = null !== $selection ? $finishes[ $selection['first'] ] : null;
 	$parts     = afoideli_tp_parts( $record, $lang );
 	$type      = afoideli_tc_text( $record['type'] ?? '', $lang );
-	$arr       = afoideli_tp_arrangement( $record, $lang );
 	$reach     = afoideli_tp_fact( $record, array( 'Spout projection' ), $lang );
 	$designer  = afoideli_tp_fact( $record, array( 'Designer' ), $lang );
 	$siblings  = afoideli_tp_siblings( $record, $lang, $prefix );
+	$arr       = $siblings['arrangement'];
 
 	// The specifications: every key fact but those the identity shows, then the features that are not the arrangement.
 	$shown = array( 'Designer', 'Spout projection' );
@@ -718,7 +738,7 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 	$features = array();
 	foreach ( is_array( $record['features'] ?? null ) ? $record['features'] : array() as $feature ) {
 		$line = trim( afoideli_tc_text( $feature, $lang ) );
-		if ( '' !== $line && strtolower( trim( afoideli_tc_text( $feature, 'en' ) ) ) !== $arr['key'] && ! in_array( $line, $features, true ) ) {
+		if ( '' !== $line && ( '' === $arr['key'] || strtolower( trim( afoideli_tc_text( $feature, 'en' ) ) ) !== $arr['key'] ) && ! in_array( $line, $features, true ) ) {
 			$features[] = $line;
 		}
 	}
@@ -838,6 +858,13 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 			'request' => 'info',
 		)
 	);
+	// The page's chip names the product as the email does («Fantini Nostromo 5002E013B+4400M111A»); the title asks about
+	// the collection (D-086).
+	$chip                                  = implode( ' ', array_filter( array( $brand['name'], null !== $coll ? $coll['name'] : '', $name ), 'strlen' ) );
+	$band['chip']                          = $chip;
+	$band['props']['context'][0]['id']    = $chip;
+	$band['props']['context'][0]['label'] = $chip;
+	$model['chip']                         = $chip;
 	$model['band']    = $band;
 	$model['islands'] = array(
 		'SaveToggle'      => $model['saves'],
