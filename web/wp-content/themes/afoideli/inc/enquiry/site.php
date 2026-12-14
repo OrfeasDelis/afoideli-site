@@ -95,6 +95,20 @@ function afoideli_enquiry_resolve( $path ) {
 			);
 		}
 	}
+	// A tile product's page is answered from its record (inc/product-sheet.php, D-045): the page, or a chosen article.
+	if ( function_exists( 'afoideli_ps_enquiry_resolve' ) ) {
+		$found = afoideli_ps_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
+		if ( false === $found ) {
+			return null;
+		}
+		if ( is_array( $found ) ) {
+			return array(
+				'href'  => $english ? '/en' . $found['key'] : $found['key'],
+				'key'   => $found['key'],
+				'label' => $found['label'],
+			);
+		}
+	}
 	if ( false !== $cut ) {
 		// The site reads a query in any order, and names nothing when a key comes twice.
 		$pairs = array_map(

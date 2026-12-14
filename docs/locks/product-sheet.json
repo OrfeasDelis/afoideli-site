@@ -1,0 +1,97 @@
+{
+  "id": "product-sheet",
+  "title": "Product sheet, tile products",
+  "state": "draft",
+  "version": 0,
+  "lockedOn": null,
+  "decision": null,
+  "specification": "docs/design/pages/PRODUCT_SHEET.md",
+  "records": {
+    "type": "product",
+    "categories": [
+      "tiles"
+    ]
+  },
+  "layout": {
+    "files": [
+      "web/wp-content/themes/afoideli/inc/product-sheet.php",
+      "web/wp-content/themes/afoideli/views/product-sheet.php",
+      "web/wp-content/themes/afoideli/assets/css/product-sheet.css",
+      "web/wp-content/themes/afoideli/assets/js/product-sheet.js"
+    ],
+    "slots": [
+      "florim-sensiterre-modulo-listello"
+    ]
+  },
+  "fields": [
+    "id",
+    "slug",
+    "status",
+    "flags[]",
+    "seo.title.el",
+    "seo.title.en",
+    "seo.description.el",
+    "seo.description.en",
+    "name",
+    "brand",
+    "collection",
+    "category",
+    "type.el",
+    "type.en",
+    "summary.el",
+    "summary.en",
+    "formats[].format",
+    "formats[].thickness",
+    "formats[].codes.*",
+    "finishes[].id",
+    "finishes[].name",
+    "finishes[].swatch",
+    "finishes[].status",
+    "finishes[].group.el",
+    "finishes[].group.en",
+    "finishes[].image",
+    "finishes[].separate",
+    "keyFacts[].label.el",
+    "keyFacts[].label.en",
+    "keyFacts[].value",
+    "gallery[].src",
+    "gallery[].width",
+    "gallery[].height",
+    "gallery[].alt.el",
+    "gallery[].alt.en",
+    "media.card.src",
+    "media.card.width",
+    "media.card.height",
+    "media.card.alt.el",
+    "media.card.alt.en",
+    "enquiry.types[]"
+  ],
+  "collect": [
+    "collected:products[].name",
+    "collected:products[].type",
+    "collected:products[].description",
+    "collected:products[].specs[].label",
+    "collected:products[].specs[].value",
+    "collected:products[].finishes[].name",
+    "collected:products[].finishes[].code",
+    "collected:products[].finishGroups[].heading",
+    "collected:products[].images[].file",
+    "collected:collection.images[].shown[]",
+    "collected:collection.articles[].code",
+    "collected:collection.articles[].title",
+    "sidecar:products.specs",
+    "sidecar:products.items"
+  ],
+  "publish": {
+    "requires": [
+      "name",
+      "brand",
+      "collection",
+      "type.el",
+      "type.en",
+      "enquiry.types[]"
+    ]
+  },
+  "pins": {},
+  "history": []
+}
