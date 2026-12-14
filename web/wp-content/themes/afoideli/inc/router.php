@@ -10,6 +10,7 @@
  * 2. A path in redirects.json answers 301 to its target (GET and HEAD), query kept.
  * 3. A tile collection the plugin holds a published record for is drawn from that record (inc/tile-collection.php,
  *    D-030), at its address in both languages, with the same rules as a pack page below; it takes over from the pack.
+ *    So is the taps category, from the records of its collections and products (inc/tap-category.php, D-060).
  *    A key of the language's index is a pack page: WordPress's own parsing and its main query are skipped, the answer
  *    is 200 and views/pack-page.php prints the record. An address not in its canonical form answers 301 to it (GET
  *    and HEAD), query kept. Other methods (a form posted back to the page) get the page as GET does, never a redirect
@@ -260,8 +261,14 @@ function afoideli_parse_request( $parse, $wp, $extra = '' ) {
 	// WordPress's own addresses hang on a language's home (?p=, ?page_id=, ?m=, ?rest_route=…) or on an address that is
 	// not a page of the site. A page of the site answers at its address whatever its query: the configurators keep a
 	// selection there under names that are also query variables of WordPress's (w, m).
-	// A page family built from the records answers before the pack (D-030): today the tile collections.
-	$family   = afoideli_tc_route( $request );
+	// A page family built from the records answers before the pack (D-030): today the tile collections, and the taps
+	// category (D-060).
+	$family = afoideli_tc_route( $request );
+	$build  = 'afoideli_tc_page';
+	if ( null === $family ) {
+		$family = afoideli_tcat_route( $request );
+		$build  = 'afoideli_tcat_page';
+	}
 	$own_page = null !== $family || ( '/' !== $request['key'] && ! str_starts_with( $request['key'], '/__' ) && afoideli_pack_has( $request['lang'], $request['key'] ) );
 	if ( ! $own_page && afoideli_wordpress_query_requested( $wp ) ) {
 		return $parse;
@@ -297,7 +304,7 @@ function afoideli_parse_request( $parse, $wp, $extra = '' ) {
 		afoideli_route_state( array( 'redirect' => afoideli_redirect_address( $request['site_path'], $request['query'] ) ) );
 		return false;
 	}
-	$record = null !== $family ? afoideli_tc_page( $family, $request ) : null;
+	$record = null !== $family ? $build( $family, $request ) : null;
 	if ( null === $record ) {
 		$record = afoideli_pack_page( $request['lang'], $request['key'] );
 	}
