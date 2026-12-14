@@ -95,6 +95,21 @@ function afoideli_enquiry_resolve( $path ) {
 			);
 		}
 	}
+	// A tap collection's page, a file of it, a model of it and a model in one of its finishes are answered from their
+	// records (inc/tap-collection.php, D-054).
+	if ( function_exists( 'afoideli_tapcoll_enquiry_resolve' ) ) {
+		$found = afoideli_tapcoll_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
+		if ( false === $found ) {
+			return null;
+		}
+		if ( is_array( $found ) ) {
+			return array(
+				'href'  => $english ? '/en' . $found['key'] : $found['key'],
+				'key'   => $found['key'],
+				'label' => $found['label'],
+			);
+		}
+	}
 	if ( false !== $cut ) {
 		// The site reads a query in any order, and names nothing when a key comes twice.
 		$pairs = array_map(

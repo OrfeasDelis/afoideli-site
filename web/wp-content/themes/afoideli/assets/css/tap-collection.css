@@ -1,0 +1,368 @@
+/*
+ * Afoi Deli theme: tap-collection.css, the tap collection family's sheet (docs/design/pages/TAP_COLLECTION.md), loaded
+ * after the theme's own on this family's pages only (inc/tap-collection.php). It is the approved proposal's sheet
+ * (docs/design/proposals/tap-collection/proposal.css), carried over rule for rule; the build's own rules are at the end,
+ * each with its reason. Tokens only, as the proposal used them.
+ */
+.nt {
+  --nt-rule: var(--border-hairline) solid var(--color-border-subtle);
+  --nt-control: var(--border-control) solid var(--color-border-control);
+  --nt-header: var(--header-h-mobile);
+  --nt-pin: calc(var(--size-touch) + var(--space-2));
+}
+.nt :is(.nt-intro, .nt-catalogue, .nt-end, .nt-quickview, .nt-nav) [hidden] { display: none; }
+.nt :is([id], a, button, summary, input, select, [tabindex]) { scroll-margin-block-start: var(--nt-pin); }
+.nt .nt-trail .crumb { margin: 0; padding: 0; }
+.nt-trail .crumb :is(a, button), .nt-maker a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-touch);
+  min-width: var(--size-touch);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: var(--space-1);
+}
+.nt :is(a.ad-btn, a.ad-arrowlink)::after {
+  /* The theme's diagonal link symbol is missing from some system fonts. */
+  font-family: "DejaVu Sans", "Segoe UI Symbol", "Apple Symbols", sans-serif;
+}
+.nt-bar, .nt-arrows, .nt-thumbs, .nt-quick, .nt-facts summary, .nt-codes > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.nt-intro { max-width: var(--max); margin-inline: auto; display: grid; align-items: center; }
+.nt-gallery, .nt-story, .nt-info, .nt-group, .nt-item, .nt-plate, .nt-qmedia { min-width: 0; }
+
+/* Two views of the collection. Pictures keep their own captions in every finish. */
+.nt-gallery { margin: 0; }
+.nt-track {
+  display: flex;
+  aspect-ratio: var(--aspect-editorial);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  background: var(--card-media-bg);
+}
+.nt-photo {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  cursor: zoom-in;
+}
+.nt-photo:focus-visible { outline: var(--border-strong) solid var(--color-focus-ring-inverse); outline-offset: -5px; }
+.nt-photo img, .nt-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.nt-photo + .nt-photo img { object-position: 35% center; }
+.nt-zoom, .nt-icon {
+  display: grid;
+  place-items: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.nt-zoom { position: absolute; top: var(--space-3); right: var(--space-3); }
+.nt-photo.ad-media--empty .nt-zoom { display: none; }
+.nt-icon:hover { background: var(--color-surface-sunken); }
+.nt-gallery figcaption { padding: var(--space-2) var(--g); }
+.nt-thumbs button {
+  background: none;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  border: none;
+  padding: var(--space-1);
+  cursor: pointer;
+}
+.nt-thumbs button[aria-current=true] { outline: var(--border-strong) solid var(--color-selected); outline-offset: -2px; }
+.nt-thumbs img { object-position: 32% center; }
+.nt-gallery figcaption .nt-subject { margin-right: auto; color: var(--color-text-secondary); }
+.nt-arrows { gap: 0; white-space: nowrap; }
+.nt-gallery figcaption .nt-arrows { margin-right: calc(-1 * var(--space-3)); }
+.nt dialog {
+  color: var(--color-text-primary);
+  background: var(--color-surface-page);
+  max-width: none;
+  max-height: 100dvh;
+  border: none;
+  overscroll-behavior: contain;
+  padding: var(--space-3) var(--g);
+}
+.nt dialog::backdrop { background: var(--color-scrim); }
+html:has(.nt dialog[open]) { overflow: hidden; }
+.nt-viewer { width: 100%; height: 100dvh; }
+.nt-viewer[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: var(--space-3); }
+.nt-plate img { width: 100%; height: 100%; object-fit: contain; }
+.nt-viewer .nt-arrows { justify-content: center; gap: var(--space-4); }
+
+/* The metal samples are original Fantini photographs. The surrounding frame is square. */
+.nt-story { padding: 0 var(--g) var(--s-row); container: intro / inline-size; }
+.nt-maker { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-primary); }
+.nt-maker::before { content: ""; height: var(--border-hairline); width: var(--size-rule-lead); background: currentColor; }
+.nt-story .nt-save { min-width: var(--size-touch); justify-content: center; }
+.nt-story .nt-save :is(.nt-add, .nt-kept) { display: none; }
+.nt-story h1, .nt .nt-heading h2, .nt-end h2 { font-weight: var(--weight-regular); letter-spacing: var(--display-tracking); }
+.nt-story h1 { font-size: var(--t-display); }
+.nt-summary { line-height: var(--leading-body); margin-block: var(--space-3) var(--s-row); max-width: min(41ch, var(--layout-measure)); }
+.nt-selected { border-top: var(--nt-rule); min-height: var(--size-touch); flex-wrap: wrap; gap: var(--space-1); }
+.nt-metal { text-align: right; }
+.nt-metals {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  border: 0;
+  padding: 0;
+  margin: 0;
+  gap: var(--space-2);
+}
+.nt-metals label { display: flex; align-items: center; gap: var(--space-2); position: relative; }
+.nt-disc, .nt-pickimg { display: block; position: relative; width: var(--size-touch); aspect-ratio: var(--aspect-swatch); flex: none; }
+.nt-disc img, .nt-pickimg img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.nt-key, .nt-tick { display: none; }
+.nt-ready .nt-metals { grid-template-columns: repeat(6, minmax(0,1fr)); gap: var(--space-2) var(--space-1); }
+.nt-ready .nt-metals label {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: var(--size-touch);
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+  cursor: pointer;
+}
+.nt-ready .nt-metals input {
+  position: absolute;
+  margin: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+.nt-ready .nt-disc { width: min(80%, var(--size-swatch-lg)); }
+.nt-ready .nt-key { display: block; color: var(--color-text-secondary); }
+.nt-metals label:hover { background: var(--color-surface-sunken); }
+.nt-metals label:has(:checked) { outline: var(--border-strong) solid var(--color-selected); outline-offset: -2px; }
+.nt-metals label:has(:focus-visible) { outline: var(--border-strong) solid var(--color-focus-ring); outline-offset: 2px; }
+.nt-metals label:has(:checked) .nt-tick {
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+  display: grid;
+}
+.nt-tick .ad-icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.nt-story .nt-actions { border-top: var(--nt-rule); margin-top: var(--space-4); padding-top: var(--space-2); flex-wrap: wrap; }
+.nt-actions .ad-btn { gap: var(--space-1); }
+.nt-actions .ad-btn::after { margin-left: var(--space-2); }
+.nt-actions .nt-ask { color: var(--color-text-secondary); }
+@container intro (max-width: 26rem) {
+  .nt-story .nt-save span:first-of-type { display: none; }
+  .nt-story .nt-save[aria-pressed=false] .nt-add, .nt-story .nt-save[aria-pressed=true] .nt-kept { display: inline; }
+}
+@container intro (max-width: 20rem) {
+  .nt-verb { display: none; }
+}
+@container intro (max-width: 18rem) {
+  .nt-maker::before { display: none; }
+  .nt-metals { grid-template-columns: 1fr; }
+  .nt-ready .nt-metals { grid-template-columns: repeat(6,minmax(0,1fr)); }
+}
+@container intro (min-width: 37rem) {
+  .nt-ready .nt-metals { grid-template-columns: repeat(12,minmax(0,1fr)); }
+}
+
+/* One index and one set of results. An unfiltered group opens on eight models. */
+.nt .nt-nav {
+  top: var(--nt-header);
+  margin: 0;
+  padding-inline: max(var(--g), (100% - var(--max)) / 2 + var(--g));
+  border-top: var(--nt-rule);
+  gap: var(--gap-tight);
+}
+.nt .nt-nav a { min-width: var(--size-touch); }
+.nt .nt-nav a:last-child { margin-left: auto; }
+.nt .nt-nav a:focus-visible { outline-offset: -3px; }
+.nt-catalogue { padding-block: var(--s-block); }
+.nt-heading { flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; }
+.nt-heading .type-h2 { font-size: var(--t-section); }
+.nt-total { font-variant-numeric: tabular-nums; }
+.nt-heading .nt-total { font-size: var(--t-card); color: var(--color-text-secondary); vertical-align: top; letter-spacing: normal; }
+.nt-search { width: 100%; display: flex; align-items: center; gap: var(--space-2); border-bottom: var(--nt-control); }
+.nt-search input, .nt-select select {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  min-width: 0;
+  color: var(--color-text-primary);
+  min-height: var(--size-touch);
+  width: 100%;
+}
+.nt-search input::placeholder { opacity: 1; color: var(--color-text-secondary); }
+.nt-filters, .nt-grid, #nt-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 0 var(--gap-tight);
+}
+.nt-select { position: relative; display: flex; align-items: center; min-width: 0; border-bottom: var(--nt-control); }
+.nt-select select { appearance: none; padding-right: var(--space-5); text-overflow: ellipsis; cursor: pointer; }
+.nt-select .ad-icon { position: absolute; right: 0; width: var(--size-icon-sm); height: var(--size-icon-sm); pointer-events: none; }
+.nt-select:has(option:checked:not([value=""])) { border-bottom-color: var(--color-border-strong); }
+.nt-select:has(option:checked:not([value=""])) select { font-weight: var(--weight-semibold); }
+.nt-state { margin-block: var(--space-2) var(--space-4); min-height: var(--size-touch); }
+.nt-state p { color: var(--color-text-secondary); max-width: var(--layout-measure); }
+.nt-count:not(:empty) { margin-right: var(--space-3); color: var(--color-text-primary); }
+.nt-state button { flex: none; }
+.nt-empty, .nt-done { display: flex; align-items: center; gap: var(--space-2); padding-block: var(--space-3); }
+.nt-empty { background: var(--color-feedback-notice-subtle); padding-inline: var(--space-3); }
+.nt-done { color: var(--color-feedback-success); }
+#nt-results { row-gap: var(--s-block); }
+.nt-group { grid-column: 1 / -1; }
+.nt-group h3 { margin-bottom: var(--space-4); font-weight: var(--weight-regular); }
+.nt-group h3 span { color: var(--color-text-secondary); vertical-align: top; letter-spacing: normal; }
+.nt-grid { list-style: none; margin: 0; padding: 0; row-gap: var(--s-row); }
+.nt-item, .nt-item .ad-card { display: flex; flex-direction: column; }
+.nt-item .ad-card { flex: 1; }
+.nt-item .ad-media > img, .nt-qmedia .ad-media > img { mix-blend-mode: multiply; padding: 8%; object-fit: contain; }
+.nt-item .ad-card__name { margin: 0; overflow-wrap: anywhere; hyphens: none; }
+.nt-item .ad-card__name a { text-decoration: underline; text-decoration-thickness: var(--border-hairline); text-underline-offset: var(--space-1); }
+.nt-type { margin: var(--space-2) 0; }
+.nt-projection { color: var(--color-text-secondary); margin-top: auto; }
+.nt-projection span { white-space: nowrap; }
+.nt-item .ad-savebtn { top: var(--space-1); right: var(--space-1); }
+.nt-quick, .nt-list summary {
+  border: 0;
+  border-top: var(--nt-rule);
+  background: none;
+  padding: 0;
+  color: var(--color-text-primary);
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  min-height: var(--size-touch);
+  margin-top: var(--space-3);
+}
+.nt-quick:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
+.nt-list td { white-space: nowrap; }
+.nt-list tbody th { position: sticky; left: 0; background: var(--color-surface-page); }
+.nt-group > .nt-more { display: flex; margin: var(--s-row) auto 0; }
+.nt-more[aria-expanded=true] .nt-show, .nt-more[aria-expanded=false] .nt-less { display: none; }
+
+/* A model's own finishes and supplied parts stay together. */
+.nt-quickview { width: 100%; margin: auto; }
+.nt-qbar { margin-bottom: var(--space-2); }
+.nt-qgrid { display: grid; align-items: center; gap: var(--space-4); padding-bottom: var(--space-3); }
+.nt-qmedia { text-align: center; }
+.nt-qmedia .ad-media { width: min(100%, 22dvh); margin: 0 auto; }
+.nt-qmedia p { margin-top: var(--space-1); color: var(--color-text-secondary); }
+.nt-product { overflow-wrap: anywhere; }
+.nt-meta, .nt-extra { display: grid; gap: var(--space-1); color: var(--color-text-secondary); }
+.nt-picker { display: block; margin-top: var(--space-4); }
+.nt-picker .nt-select { margin-top: var(--space-1); }
+.nt-picker select { padding-left: calc(var(--size-touch) + var(--space-2)); }
+.nt-pickimg { position: absolute; pointer-events: none; padding: var(--space-1); }
+.nt-codes > div { flex-wrap: wrap; border-bottom: var(--nt-rule); min-height: var(--size-touch); }
+.nt-codes dt { color: var(--color-text-secondary); }
+.nt-codes dd { font-weight: var(--weight-semibold); white-space: nowrap; }
+.nt-qactions { margin-top: var(--space-3); }
+.nt-manual textarea { width: 100%; padding: var(--space-2); border: var(--nt-control); color: inherit; background: var(--color-surface-subtle); }
+.nt-end { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--s-block); padding-bottom: var(--s-block); }
+.nt-end > section { border-top: var(--nt-rule); padding-top: var(--s-row); }
+.nt-end .type-h2 { font-size: var(--t-card); line-height: 1.15; margin-bottom: var(--s-row); }
+.nt-end .ad-downloads { display: block; border: 0; background: none; }
+.nt-end .ad-download {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  background: none;
+  padding: var(--space-3) 0;
+  border-top: var(--nt-rule);
+  min-height: var(--size-touch);
+}
+.nt-end .ad-download:last-child { border-bottom: var(--nt-rule); }
+.nt-end .ad-download .ad-btn { background-size: 100% var(--border-hairline); }
+.nt-facts summary { list-style: none; min-height: var(--size-touch); cursor: pointer; }
+.nt-facts summary::-webkit-details-marker { display: none; }
+.nt-facts[open] .ad-icon { transform: rotate(45deg); }
+.nt-facts ul { padding-left: var(--space-4); margin: var(--space-3) 0; max-width: var(--layout-measure); }
+.nt-facts li { margin-bottom: var(--space-2); }
+.nt .ad-media--empty { display: grid; }
+.nt-disc.ad-media--empty .ad-media__msg, .nt-pickimg.ad-media--empty .ad-media__msg { padding: 0; overflow-wrap: anywhere; }
+@media (max-width: 599px) {
+  .nt-gallery figcaption { padding-block: var(--space-1); }
+  .nt-summary { margin-block: var(--space-2) var(--space-3); }
+  .nt-selected { min-height: var(--space-10); }
+  .nt-ready .nt-metals { row-gap: var(--space-1); }
+  .nt-ready .nt-metals label { padding-block: 0; gap: 0; }
+  .nt-ready .nt-disc { width: min(74%, var(--size-touch)); }
+  .nt-story .nt-actions { margin-top: var(--space-3); padding-top: 0; }
+}
+@media (max-width: 359px) {
+  .nt .nt-nav { gap: var(--space-1); }
+}
+@media (min-width: 600px) {
+  .nt-search { width: min(40%, 23rem); }
+  .nt-filters { margin-top: var(--s-row); }
+  .nt .nt-nav { gap: var(--gap); }
+}
+@media (min-width: 761px) {
+  .nt { --nt-header: var(--header-h); }
+  .nt-intro { grid-template-columns: minmax(0, 1fr) minmax(0,1fr); padding-bottom: var(--space-3); }
+  .nt-track { aspect-ratio: var(--aspect-model-card); }
+  .nt-photo + .nt-photo img { object-fit: contain; }
+  .nt-story { padding-block: 0 var(--space-3); }
+  .nt-story h1 { font-size: var(--t-display); }
+  .nt-gallery figcaption { padding-inline: var(--g) var(--space-4); }
+  .nt-filters { grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--gap); }
+  .nt .nt-quickview { width: min(94%, 58rem); padding: var(--space-4) var(--space-8) var(--space-8); }
+  .nt-qgrid { grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: var(--gap); }
+  .nt-qmedia .ad-media { width: 100%; }
+  .nt-end { grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: var(--gap); }
+  .nt-item .ad-savebtn { top: var(--space-3); right: var(--space-3); }
+}
+@media (min-width: 1051px) {
+  .nt-intro { grid-template-columns: minmax(0,7fr) minmax(0,5fr); }
+  .nt-track { aspect-ratio: var(--aspect-editorial); }
+  .nt-photo + .nt-photo img { object-fit: cover; }
+  .nt-story { padding-left: var(--s-block); }
+  .nt-zoom { top: var(--space-4); right: var(--space-4); }
+  .nt-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .nt-grid, #nt-results { column-gap: var(--gap); }
+  .nt-group.nt-pair { grid-column: span 1; }
+  .nt-group.nt-pair .nt-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nt .nt-track { scroll-behavior: auto; }
+}
+
+/* The build's rules (D-055). */
+/* A group of one or two models stands half wide beside the next from 1051 px: the proposal drew this for its two
+   small groups («Ντους», «Άλλα είδη»); the build reads it from the group's size (.nt-pair), not from its name. */
+/* A collection whose models list no finish: the finishes are shown and cannot be chosen. */
+.nt-metals:disabled label { cursor: default; }
+.nt-metals:disabled label:hover { background: none; }
+/* A collection whose models list no finish keeps the list as it stands without script: disc and name side by side. */
+.nt-ready .nt-metals:disabled { grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-2); }
+.nt-ready .nt-metals:disabled label { display: flex; align-items: center; min-height: var(--size-touch); padding-block: 0; gap: var(--space-2); }
+.nt-ready .nt-metals:disabled .nt-disc { width: var(--size-touch); }
+.nt-metals:disabled .nt-alias { overflow-wrap: anywhere; }
+/* A finish without a swatch picture: the theme's dot grid in the disc; its words stay for screen readers, the disc
+   being too small to print them, and the finish's name stands beside it. */
+.nt-disc.ad-media--empty .ad-media__msg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* A model without a picture is a line of its name, with its save button under it (docs/rules/design.md, Pages). */
+.nt-item .nt-cardsave { margin-top: var(--space-3); align-self: flex-start; }
+/* More photographs than the pilot's two: the thumbnails scroll within their row and the arrows keep their place. */
+.nt-gallery figcaption .nt-thumbs { min-width: 0; flex: 0 1 auto; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+.nt-gallery figcaption .nt-thumbs button { flex: none; }
+.nt-gallery figcaption .nt-arrows { flex: none; }
+.nt-gallery figcaption { flex-wrap: wrap; }
+.nt-gallery figcaption .nt-subject { min-width: 0; }
