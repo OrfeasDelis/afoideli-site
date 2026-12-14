@@ -1,7 +1,7 @@
 # State
 
-Updated 2026-12-14, on the branch `tap-product-family`: the owner's answers of 21:26 and 21:36 Athens time (D-069,
-D-070). The three
+Updated 2026-12-14, on the branch `tap-product-family`: the owner's answers of 21:26, 21:36 and 21:38 Athens time
+(D-069 to D-071). Every category gets its own category, collection and product page families (D-071). The three
 designs of D-040 are built and locked: the tile product sheet (#23, lock #27, D-047), the taps category (#25, lock
 #26, D-068) and the tap collection (#24, lock #28, D-058, merged at 21:25). He answered three questions: the digest
 learns a tap model's designer and built-in part, Nostromo and Octo X are collected again, and Treemme and Fima will

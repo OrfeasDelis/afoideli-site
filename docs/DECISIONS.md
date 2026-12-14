@@ -9,6 +9,31 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-071 · 2026-12-14 · Every category has its own designs: its category page, collection page and product page
+
+**Decided.** Each product category of `content/taxonomy/categories.json` gets page families of its own, each designed,
+built and locked on its own: the category's page, its collection page and its product page, where the category has
+such records. A family is named after its category and its kind: `tap-category`, `tap-collection`, `tap-product`.
+Two families of tonight keep the names they were locked under: `tile-collection` and `product-sheet` (the tile product
+page); renaming a locked family would reopen its lock for no change on the page. The shared parts (header, menu,
+footer, the request band, the saved list) stay the theme's own and are not designed again per category.
+
+**The owner's words.** "Every product and category should be in its own deisgn page imo". He wrote it in the session
+on 14 December 2026 at 21:38 Athens time, after D-070.
+
+**How it was read.** The session's reading, **awaiting the owner**: "every product and category" is read as each
+category's product page and category page, and the collection page is included because tiles and taps already have
+one each. A category without records of a kind gets no family for it until it has them: today mirrors, parquet and
+natural materials hold a collection and no product, and enclosures nothing.
+
+**What it means in numbers.** The records hold 13 categories with collections. In products: tiles 551, taps 256,
+wall panels 88, sanitary 51, furniture 43, accessories 29, radiators 11, kitchens 9, wellness 4, shading 1. Built and
+locked: the tile collection, the tile product page, the taps category and the tap collection. Next by his choice: the
+tap product page (D-069, D-070). The order of the rest is his; the catalogue's size suggests the tiles category, then
+wall panels, sanitary and furniture.
+
+**Who.** The owner decided; the reading is the session's.
+
 ## D-070 · 2026-12-14 · The tap product sheet is a page family of its own, `tap-product`
 
 **Decided.** D-069's fifth point is the owner's, no longer only the session's reading: the tap product sheet is a page
