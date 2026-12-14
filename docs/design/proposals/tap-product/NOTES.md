@@ -8,6 +8,16 @@
 
 > I need the photo a bit smaller, it’s disproportional to the rest of the page. Picking a color should change the photo of the tap as well with is respective color. Need change of wording for the greek words of the technical details and characteristics of the tap
 
+> Αερατερ = φιλτρο
+>
+> Σωμα εντοιχισμου = εντοιχισμενος μηχανισμος
+>
+> Πλακα = πλακετα
+>
+> We also need a rule to collect all configurations of finishes for the taps when we scrape collections.
+
+**For every tap collection**, follow the [finish collection rule](#finish-collection-rule) in section 6. The owner’s terms are «Φίλτρο», «Εντοιχισμένος μηχανισμός» and «Πλακέτα».
+
 **Revision.** The mixer takes up less space. Pick any of the eleven finishes to see that exact Nostromo in the main view and at full size. Compare two finishes on the tap itself. The Greek sheet now describes the parts in showroom language. The technical values and product references stay the same.
 
 | Greek · 390 px | English · 390 px |
@@ -24,7 +34,7 @@ Run `npm run preview` on this branch to try [Greek](http://localhost:3205/propos
 
 A homeowner is deciding between two metals. An architect needs to check the reach over a basin, record the exact external piece and keep its built-in part with it. Both can **enquire about the chosen mixer**. The shortlist keeps that choice for later.
 
-Try **Compare**. Set one side to Matt Copper PVD and the other to Matt British Gold PVD. The codes are **50 P9 E013B** and **50 P6 E013B**. Choose gold and request the technical drawing and CAD 3D file. The draft identifies the 20 cm wall mixer, both codes **50 P6 E013B + 4400M111A** and exactly those two files. No action on the sheet sends a message.
+Try **Compare**. Set one side to Matt Copper PVD and the other to Matt British Gold PVD. The codes are **50 P9 E013B** and **50 P6 E013B**. Choose gold and request the assembly instructions for the built-in piece and the CAD 3D file. The draft identifies the 20 cm wall mixer, both codes **50 P6 E013B + 4400M111A** and exactly those two files. No action on the sheet sends a message.
 
 ## 3. Sections, in reading order
 
@@ -66,7 +76,7 @@ The [product](../../../../content/products/fantini-nostromo-5002e013b-4400m111a.
 
 | Level | Greek | English |
 | --- | --- | --- |
-| H1 | Nostromo · Εντοιχιζόμενη μπαταρία νιπτήρα με ενιαία πλάκα · 20 cm | Nostromo · Wall-mount washbasin mixer with plate · 20 cm |
+| H1 | Nostromo · Εντοιχιζόμενη μπαταρία νιπτήρα με ενιαία πλακέτα · 20 cm | Nostromo · Wall-mount washbasin mixer with plate · 20 cm |
 | H2 | Τεχνικά χαρακτηριστικά | Specifications |
 | H2 | Σχέδια και οδηγίες (7) | Files (7) |
 | H2 | Εκδόσεις | Variations |
@@ -95,21 +105,24 @@ The projection in the H1 is visually hidden. Its visible value is in the project
 - The long identifier moves out of the oversized title. More space around the mixer gives the product name, form and reach similar weight.
 - Finish choice precedes the request. Each choice updates the main picture, caption, zoom and external reference while the built-in piece stays visible. A comparison is possible without changing the order.
 - A single request can carry several documents. The pressure table is open and labelled. The room introduces the collection and the illustrated table connects distinct models.
+- Greek visitors can see what comes in the box. «Εντοιχισμένος μηχανισμός» identifies the part behind the wall, «Μηχανισμός ανάμειξης» replaces «Φυσίγγιο» and «Βαλβίδα νιπτήρα» replaces «Βαλβίδα εκκένωσης». Decimal commas apply to the Greek flow table only.
 
-- Greek visitors can see what comes in the box. «Σώμα εντοιχισμού» identifies the part behind the wall, «Μηχανισμός ανάμειξης» replaces «Φυσίγγιο» and «Βαλβίδα νιπτήρα» replaces «Βαλβίδα εκκένωσης». Decimal commas apply to the Greek flow table only.
+### Greek terminology for taps
 
-### Wording to approve
+Use «Φίλτρο» for the integrated aerator, «Εντοιχισμένος μηχανισμός» for the concealed assembly and «Πλακέτα» for the tap’s cover plate. Keep «Μηχανισμός ανάμειξης» for the cartridge. Use these terms in the product name, specifications, part labels, installation file names, comparison, alternative text, saved choices and enquiries. Preserve the supplier’s original wording in the source data. Apply the translations in the tap context only.
+
+### Page labels
 
 | Greek | English |
 | --- | --- |
-| Εντοιχιζόμενη μπαταρία νιπτήρα με ενιαία πλάκα | Wall-mount washbasin mixer with plate |
+| Εντοιχιζόμενη μπαταρία νιπτήρα με ενιαία πλακέτα | Wall-mount washbasin mixer with plate |
 | Φινίρισμα · Chrome · Μεγέθυνση εικόνας | Shown in Chrome · Enlarge photograph |
 | Άλλες εκδόσεις · Σχεδιασμός | Other versions · Design by |
 | Αποθήκευση · Στη λίστα | Save · Saved |
 | Προβολή από τον τοίχο · Φινίρισμα · Σύγκριση | Spout projection · Finish · Compare |
 | Σύγκριση φινιρισμάτων · Πρώτο φινίρισμα · Δεύτερο φινίρισμα | Compare finishes · First finish · Second finish |
 | Επιλογή · Κλείσιμο | Select · Close |
-| Εξωτερικό μέρος · Σώμα εντοιχισμού | External piece · Built-in piece |
+| Εξωτερικό μέρος · Εντοιχισμένος μηχανισμός | External piece · Built-in piece |
 | Το σετ περιλαμβάνει και τα δύο μέρη. | Both pieces are included. |
 | Ο κωδικός δίπλα σε κάθε φινίρισμα αφορά το εξωτερικό μέρος. | Each finish lists the external piece reference. |
 | Ζητήστε πληροφορίες · Αντιγραφή κωδικών | Enquire about this mixer · Copy references |
@@ -117,7 +130,7 @@ The projection in the H1 is visually hidden. Its visible value is in the project
 | Το φινίρισμα του συνδέσμου δεν αναγνωρίστηκε. Εμφανίζεται το Chrome. | This finish link is invalid. Chrome is selected. |
 | Τεχνικά χαρακτηριστικά | Specifications |
 | Λαβή · Κυλινδρική με μοχλό | Handle · Cylindrical handle with lever |
-| Αερατέρ · Ενσωματωμένο | Spout · Integrated aerator |
+| Φίλτρο · Ενσωματωμένο | Spout · Integrated aerator |
 | Μηχανισμός ανάμειξης · Συμβατικού τύπου | Cartridge · Traditional cartridge |
 | Περιοριστής ροής · 5 l/min στα 3 bar | Flow restrictor · 5 l/min at 3 bar |
 | Βαλβίδα νιπτήρα · Δεν περιλαμβάνεται | Waste · Without waste |
@@ -128,14 +141,29 @@ The projection in the H1 is visually hidden. Its visible value is in the project
 | Σχέδια και οδηγίες · Ζητήστε όλα τα αρχεία · Ζητήστε αρχεία (n) · Επιλογή όλων | Files · Request all files · Request files (n) · Select all |
 | Τεχνικό σχέδιο · Τεχνικό φυλλάδιο · Κατάλογος ανταλλακτικών | Technical design · Product details · Item spare parts sheet |
 | Οδηγίες τοποθέτησης · Εξωτερικό μέρος | Assembly instructions · External piece |
-| Οδηγίες τοποθέτησης · Σώμα εντοιχισμού | Assembly instructions · Built-in piece |
+| Οδηγίες τοποθέτησης · Εντοιχισμένος μηχανισμός | Assembly instructions · Built-in piece |
 | Εκδόσεις · Εκδόσεις ανά προβολή από τον τοίχο | Variations · Versions by spout projection |
-| Nostromo · Νιπτήρας · Με ενιαία πλάκα · Με ξεχωριστές ροζέτες | Nostromo · Washbasin · With plate · With rosaces |
+| Nostromo · Νιπτήρας · Με ενιαία πλακέτα · Με ξεχωριστές ροζέτες | Nostromo · Washbasin · With plate · With rosaces |
 | Όλη η συλλογή Nostromo | Explore the Nostromo collection |
 | Συλλογή Nostromo · Ντους και μπαταρίες νιπτήρα | Nostromo collection · Shower and washbasin mixers |
 | Ρωτήστε για το Nostromo | Ask about Nostromo |
 
 ## 6. Needs a field
+
+### Finish collection rule
+
+**Every new scrape and refresh of a tap collection must account for every finish configuration the maker offers for each model.** Apply this across suppliers. Carry the rule into the tap product lock and the [collection procedure](../../../../scraping/README.md) when building the page. It extends the [model evidence requirements](../../../locks/tap-collection.md#facts-of-the-models).
+
+1. **Find the actual choices.** Visit every model, including each projection, mounting and handle variant. Follow all finish links, selectors, configurator states and linked product sheets. Recheck dependent selectors after each choice. For mixed finishes, preserve which finish belongs to each part, in order. Collect only combinations the maker offers. Never assign the collection palette to every model or multiply two lists of options together.
+2. **Capture each configuration once.** Keep the model ID, the printed finish names and codes for each part, full article number, external and concealed references, included or separately ordered parts, swatch and the photograph of that exact fitting. Retain the variant URL or document and page, retrieval date and evidence linking image to finish. For a configurator that reuses a URL, keep the selected values with the evidence. Deduplicate repeated links without collapsing distinct configurations.
+3. **Connect the photograph.** Write the maker’s facts to `products[].finishes[]` and the photograph to `products[].images[]` in the collected data. Record `{finish, image, proof}` in `products.items.*.finishImages[]` in the sidecar. Verify that each resulting `finishes[].image` resolves to the correct `gallery[]` entry. A swatch, a different projection or the default photo for another finish cannot stand in for the tap. Record missing facts in `unknown`, conflicts in `flags` and leave unverified images unassigned. Keep a documented finish selectable even when its photo is missing.
+4. **Check coverage on every run.** Compare the actual configuration identifiers from each source with the collected and exported sets, then compare with the previous run. Report missing, extra, duplicate, changed or conflicting choices, missing codes and photos, and broken or mismatched image links per model. Keep the scrape marked incomplete until every source choice is accounted for and every gap is resolved or documented. A failed request is no evidence that the supplier discontinued a finish.
+
+**Acceptance example.** For the 20 cm Nostromo E013B with cover plate, the table below is the checklist. All 11 choices must have their own matching reference and verified product image. Choosing P6 must show Matt British Gold PVD, external reference `50 P6 E013B` and concealed mechanism `4400M111A`. One Chrome photo and eleven swatches fail this check. The eleven-choice count applies only to this example.
+
+**Current scope.** The 42 Nostromo models in the catalogue have 434 documented model and finish pairs, with 2 to 11 choices per model. Only 42 pairs have a linked gallery image in those records. The proposal verifies the 11 photos for this example. The scraper and records are unchanged in this design pull request.
+
+### Manufacturer references for the pilot
 
 No sample values. The recorded Chrome photograph uses `gallery[0]`. The other ten finishes have swatches and external codes, but lack the product photograph association. Fantini links each variant from the product’s recorded source. The table pairs its full product reference with its own image, verified against the finish and external code. It covers the 20 cm E013B with plate only.
 
@@ -153,23 +181,22 @@ No sample values. The recorded Chrome photograph uses `gallery[0]`. The other te
 | Raw Metal PVD | `raw-metal-pvd` | [50Q8E013B+4400M111A](https://www.fantini.it/en-ww/product/31-6141-50q8e013b) | [Photo](https://res.cloudinary.com/thinking/image/upload/q_auto:eco/fantiniProduzione/IMM_50_Q8_E013B_1662997921.jpg) |
 | Brushed Stainless Steel | `brushed-stainless-steel` | [5093E013B+4400M111A](https://www.fantini.it/en-ww/product/31-6141-5093e013b) | [Photo](https://res.cloudinary.com/thinking/image/upload/q_auto:eco/fantiniProduzione/IMM_50_93_E013B_1668184367.jpg) |
 
-For the build, import the ten additional pictures into catalogue storage after confirming publication rights. Add them to the product gallery and set each `finishes[].image` to the corresponding index. Keep the maker’s full finish-specific reference alongside the existing external piece code. Use these associations when rendering the chosen finish on a direct link. Preserve the underlying model URL. Keep the proposed Greek wording with the corresponding localised data and labels. The proposal leaves the source records unchanged.
+For the build, import the ten additional pictures into catalogue storage after confirming publication rights. Add them to the product gallery and set each `finishes[].image` to the corresponding index. Keep the maker’s full finish-specific reference alongside the existing external piece code. Use these associations when rendering the chosen finish on a direct link. Preserve the underlying model URL. Keep the owner’s Greek terminology with the corresponding localised data and labels. The proposal leaves the source records unchanged.
 
 Afoi Deli can confirm sibling groupings for other models when the manufacturer does not explicitly connect them. Omit the variations table on uncertain families. Spout height and base metal for a specific finish would need direct evidence from the maker.
 
 ## 7. Rules this changes
 
 - **Picture sources.** The design rules normally limit proposals to images already listed in the catalogue. To show every finish as requested, the proposal loads ten additional product images directly from Fantini’s image host for review. The table above documents each source. No supplier image files are added to the repository.
-- **Greek content.** The owner requested new technical wording. Section 5 proposes Greek text in place of literal record labels and translations. The technical facts are unchanged.
+- **Greek content.** Section 5 records the owner’s terminology for the fitting, cover plate and integrated filter. The technical facts are unchanged.
 - The tap collection, tile product, category, shared frame and their locks remain unchanged.
 
 ## 8. Questions for the owner
 
-- Should comparison open on British Gold beside Chrome? I chose those two so the difference in finish and the one changed part are easy to see.
-- Should the comparison table include other handles later? I would keep this first group to the same lever and built-in piece.
+None outstanding. The comparison opens with Chrome and Matt British Gold PVD on a fresh visit.
 
 ## 9. Not checked
 
 No physical phone, Safari, Firefox, assistive technology session, live form submission, email delivery or production indexing. The local preview does not exercise a WordPress import. The shared footer’s language links and English header’s List control still have accessible names that differ from their visible labels. They are outside this proposal.
 
-**Checked here.** Chromium with the original catalogue and verified Fantini images cached locally, Greek and English, 32 widths from 320 to 1920 px. No page overflow or clipped mixer. Keyboard, simulated touch, reduced motion, dialog dismissal and focus return, all eleven finish photos and references in the main view, zoom and comparison, rapid switching, both clipboard paths, saved selections after reload, invalid links, reload, language switch, Back, direct enquiries, a draft with two selections and seven files, script disabled, failed images and recovery after selecting a working photo. Local linked pages returned HTTP 200. Automated accessibility scans of the proposed content found no violations at 320, 390, 761, 1051 and 1440 px, or in the two dialogs at 390 and 1440 px. Node 22 schema check, four locks and 1,440 tests passed.
+**Checked here.** The Greek part names were checked in the main view, comparison, saved selection, installation request and draft enquiry. Chromium with the original catalogue and verified Fantini images cached locally, Greek and English, 32 widths from 320 to 1920 px. No page overflow or clipped mixer. Keyboard, simulated touch, reduced motion, dialog dismissal and focus return, all eleven finish photos and references in the main view, zoom and comparison, rapid switching, both clipboard paths, saved selections after reload, invalid links, reload, language switch, Back, direct enquiries, a draft with two selections and seven files, script disabled, failed images and recovery after selecting a working photo. Local linked pages returned HTTP 200. Automated accessibility scans of the proposed content found no violations at 320, 390, 761, 1051 and 1440 px, or in the two dialogs at 390 and 1440 px. Node 22 schema check, four locks and 1,440 tests passed.
