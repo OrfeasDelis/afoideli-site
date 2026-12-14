@@ -1,12 +1,14 @@
 # State
 
-Updated 2026-12-14, on the branch `tile-collection-picture`: the tile's picture follows the selection on every screen
-(D-038). The owner asked for it on 14 December 2026: "When selecting grana/rigatini etc i need the photos to also
-switch". It is built, checked on a test site and pinned as version 2 of the tile collection's lock. Its pull request
-is #15, open for the owner. Before it: #14, the lock (D-037), which he merged on 13 December 2026 at 23:25 Athens
-time, and #13, the other session's pull request for the same step, which was closed; #12, the build (D-030 to
-D-036); #10, GPT's proposal (D-027); #11, the picture upload (D-026); #6, the search rules (D-021 to D-025). The next
-session starts here.
+Updated 2026-12-14, on the branch `state-designs-chosen`: the owner chose GPT's designs for three page families
+and they are merged (D-040): the tile product sheet (#16), the tap collection (#17) and the tap category (#20).
+Claude's product sheet (#18) and Gemini's tap category (#21) are closed. He asked for it on 14 December 2026: "I need
+the product merge from the gpt suggestion for the single tile product, and the faucets from the gpt as well merged.
+Afterwards we build the specific faucet layout product page anew in another session". Nothing of the three is built.
+This branch also carries #19's record of D-039, and #19 is closed. Before it: #15, the tile's picture follows the
+selection on every screen (D-038), which he merged on 14 December 2026 at 01:26 Athens time; #14, the lock (D-037);
+#12, the build (D-030 to D-036); #10, GPT's tile collection proposal (D-027); #11, the picture upload (D-026); #6, the
+search rules (D-021 to D-025). The next session starts here.
 
 ## Phase
 
@@ -44,7 +46,8 @@ Phase 2 were built ahead: verify, retire and the redirects.
   version 1 on D-037: six files (the document, the specification, the four layout files).
 - The tile collection page's lock is merged: pull request #14, by the owner on 13 December 2026 at 23:25 Athens time,
   merge commit `7f176fc`. Pull request #13, which held the same step, was closed without being merged.
-- The tile's picture follows the selection (D-038), on `tile-collection-picture`, pull request #15. The tile picture,
+- The tile's picture follows the selection (D-038), on `tile-collection-picture`, pull request #15, merged by the
+  owner on 14 December 2026 at 01:26 Athens time, merge commit `989a72a`. The tile picture,
   the proposal's material picture, now shows below 761 px too, between the palette and the chosen colour's heading,
   and changes with base colour and texture as it did on wide screens. It also follows the surface of the chosen
   article where the record holds a picture of that colour in that surface that is not the colour's swatch
@@ -118,6 +121,7 @@ Phase 2 were built ahead: verify, retire and the redirects.
 | D-038: the page beside the proposal, 390 and 1440 px, Greek and English, the opening state and Grana | At 1440 px the page, the range, the picture, the textures and the tables measure the same as the proposal's (4,810 px, 1,376 px, the picture 546 × 683 px). At 390 px two differences, 14 and 15 under "The template's differences from the proposal" |
 | Pull request #15 on GitHub, at `f4f11a8` | The checks "Records and pipeline", "Plugin and theme", "Design pull request" and "Preview link" passed. The workflow's comment names six imported collections, Lunaris among them, and the branch in every reference |
 | The preview link of pull request #15, opened in Chrome without a window at 390 × 844 px | SensiTerre from the branch in 61 seconds: the tile picture shows (354 × 363 px above Playground's own bar), no «Λεπτομέρεια», and Rigatino changes it to `781497.webp`. In the same preview `/collections/ceramica-sant-agostino-lunaris/` opens on White Nat's own picture and a code under Kry changes it to White Kry's. No script error. Not opened on a phone |
+| Claude's product sheet proposal (D-039), pull request #18 at `c353b29` | In Chrome without a window, by the session that built the pages and, for the first four, again by the session that designed them: no script error on the six pages; 72 runs over twelve widths from 320 to 1920 px with no sideways scroll; with scripts off each page shows its `h1`, lead, facts and every option with its name and code; 273 values of the four product records looked for on the pages, none missing and no code a record does not hold; 18 choices agreeing in line, sample, view, address and the band's chip; the keyboard on the four Greek pages. `npm run check` with the proposal in place: 1252 records no problems, 95 test files and 1,440 tests pass. On GitHub the checks "Design pull request", "Records and pipeline", "Plugin and theme" and "Preview link" passed. Not checked: Safari, Firefox, a phone, a screen reader, forced colours, sending a request (the proposal's `NOTES.md`, part 9) |
 | `npm run content:check` | 1,252 files, no problems |
 | `npm test` | 86 files, 1,319 tests, all pass |
 | `npm run locks:pin` on the tile collection, on `tile-collection-lock`, 13 December 2026 | `locks:pin: tile-collection is locked (version 1, D-037, 2026-12-13): 6 files pinned in docs/locks/tile-collection.json` |
@@ -270,15 +274,18 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-- **The tile's picture follows the selection** (D-038), in pull request #15 (branch `tile-collection-picture`), open
-  for the owner. It changes a locked family, so the same pull request pins the lock again, as version 2. It was
-  opened as a draft before anything was built, so that another session would see it (D-022).
+- **Three approved designs, none built yet** (D-040). Each is a proposal the owner merged on 14 December 2026; its
+  build is steps 2 to 6 of `docs/page-workflow.md`, then its lock.
+  - The product sheet, for tile products: GPT's proposal, `docs/design/proposals/product-sheet/`, merged as #16
+    (`b793651`), drawn on Modulo listello in Greek and in English. Its notes say it changes no rule.
+  - The tap collection: GPT's proposal, `docs/design/proposals/tap-collection/`, merged as #17 (`761ff0d`), drawn on
+    Fantini Nostromo.
+  - The tap category: GPT's proposal, `docs/design/proposals/tap-category/`, merged as #20 (`c291e0f`), drawn on
+    `/categories/taps/` with Fantini Nostromo as the pilot.
+- **The tap product sheet has no design.** The owner wants it designed anew, in a session of its own (D-040). Until
+  it is built, a tap product keeps the page it has.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
-- **A design is open beside it.** Pull request #16, "Design: product-sheet (GPT)", branch `design/product-sheet-gpt`,
-  was opened on 14 December 2026 at 00:55 Athens time, while D-038 was being built: a designer's proposal for the
-  next family, 13 files under `docs/design/proposals/product-sheet/`. It is the owner's to read and merge, and no
-  build session has read it yet. It and #15 touch no file in common.
 
 ### What the next session needs to know
 
@@ -361,13 +368,16 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner looks at pull request #15 and merges it, or says what to change.** Its preview link opens the page;
-   SensiTerre shows the picture changing with colour and texture, and `/collections/ceramica-sant-agostino-lunaris/`
-   with the surface. He also answers whether each article is to have a picture of its own (open question 20).
-2. **SensiTerre's 49 photographs**, on his computer, by the steps at the end of
-   `docs/design/pages/TILE_COLLECTION.md`.
-3. **The product sheet** is the next family (`docs/page-workflow.md`, "Order"). GPT's proposal for it is open as pull
-   request #16. Its build (steps 2 to 6) starts when the owner has merged a proposal.
+1. **The owner merges this branch's pull request**, which records D-039 and D-040.
+2. **The tap product sheet's design** (step 1 of `docs/page-workflow.md`), in a new session, as the owner said: "we
+   build the specific faucet layout product page anew in another session". By D-019 a designer model makes the
+   proposal, in a folder of its own beside `product-sheet/` (the name, for example `tap-product`, is his or the
+   designer's to fix). Claude's closed proposal #18 drew a Fantini mixer and stays readable as a record.
+3. **The builds of the three merged designs** (steps 2 to 6), in the order the owner chooses. `docs/page-workflow.md`,
+   "Order", puts the product sheet first; built from #16, it draws tile products only (D-040).
+
+Also waiting: SensiTerre's 49 photographs, on his computer, by the steps at the end of
+`docs/design/pages/TILE_COLLECTION.md`.
 
 Before launch, the owner answers which setting decides that a page may be indexed (open question 18).
 
@@ -405,6 +415,8 @@ Phase 1. It does not block the design work.
    articles; the need is his, approved by his merge of pull request #10). D-030 (how the template takes over from the pack, the request band as a part of the theme, and eight build choices it lists), D-031 (the theme prints the family's head tags and structured data), D-032 (the script's choices where a record holds less than the pilot), D-033 (the band's words for an article, a question and a file, and the choice it waits on), D-034 (which collections the preview imports), D-035 (the plugin's names for Polylang) and D-036 (the short names in a selection's address). His merge of pull request #12 approved the build as
    built, with D-028 to D-036 as they stand (D-037); none of them is answered in words, so each stays open to him.
    D-038 (how his words of 14 December 2026 were read, and the six choices that build them; pull request #15).
+   D-039 (how his words of 14 December 2026, "Make a suggestion yourself", were read, and the session's four choices;
+   pull request #18, closed when he chose GPT's proposal). D-040 (how his choice of GPT's three designs was read).
    D-016 point 3 is settled: he said that all work happens in this repository (D-018).
 10. **Head tags and structured data: with each family, or all in Phase 4.** Settled as the session read his "OK
     lets go for #6": with each family's template (D-024). He can overturn it.
@@ -462,6 +474,10 @@ Phase 1. It does not block the design work.
 22. **The tile picture on a phone** (D-038's first choice). It stands in the page's flow, between the palette and the
     textures, and is not held in view while the visitor scrolls the size tables. A picture that stays in view on a
     phone, as a configurator's does, is a change of layout: a designer's proposal for that section, if he wants it.
+23. **Which product sheet** (D-039). Answered on 14 December 2026: GPT's, #16, for tile products (D-040). Whether
+    Claude is to design again stays open: D-039 reads his request as made once, and `CLAUDE.md` is unchanged.
+24. **The tap product sheet's family name and designer** (D-040): who designs it, and whether it is a family of its
+    own (`tap-product`) or a second layout of the product sheet.
 
 ## Known gaps in what exists
 

@@ -9,6 +9,78 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-040 · 2026-12-14 · GPT's designs for the tile product sheet, the tap collection and the tap category
+
+**Decided.** The owner chose GPT's proposals for three page families, and a build session merged them on his
+instruction: the product sheet (#16, merge commit `b793651`), the tap collection (#17, `761ff0d`) and the tap category
+(#20, `c291e0f`). The proposals that wrote the same folders were closed: Claude's product sheet (#18, D-039) and
+Gemini's tap category (#21). The product sheet as merged is for tile products. A tap product's sheet is designed anew,
+in a session of its own.
+
+**The owner's words.** "I need the product merge from the gpt suggestion for the single tile product, and the faucets
+from the gpt as well merged. Afterwards we build the specific faucet layout product page anew in another session". He
+wrote it in the session on 14 December 2026 at 16:59 Athens time.
+
+**How it was read.** The reading is the session's, **awaiting the owner**.
+
+- **"The gpt suggestion for the single tile product"** is #16, GPT's product sheet, drawn on Modulo listello. Its
+  build draws tile products. Until a tap product sheet is built, a tap product keeps the page it has.
+- **"The faucets from the gpt"** is both of GPT's tap proposals: the tap collection (#17) and the tap category (#20).
+  Gemini's tap category (#21) wrote the same folder as #20 and was closed.
+- **"The specific faucet layout product page"** is a page family still to be designed, step 1 of
+  `docs/page-workflow.md`. Its name and its designer are his to fix (open question 24). "We build … anew" is not read
+  as a change of who designs (D-019).
+- **D-039's question is answered:** GPT's product sheet. Whether Claude designs again is not; `CLAUDE.md` is
+  unchanged.
+
+**Who.** The owner chose. The session merged and closed the pull requests on his instruction, and the reading is its.
+
+## D-039 · 2026-12-14 · The owner asked Claude for a product sheet proposal of its own, beside GPT's
+
+**Decided.** For the product sheet, Claude also made a design proposal, because the owner asked for one. It stands
+beside GPT's proposal (pull request #16) as a second design pull request for the same family: #18,
+"Design: product-sheet (Claude)", branch `design/product-sheet-claude`. He merges one of the two and closes the
+other, as step 1 of `docs/page-workflow.md` says of two proposals. Nothing else of D-019 changes: `CLAUDE.md` still
+says that Claude does not design a page family, and that holds for every family he has not asked this for.
+
+**The owner's words.** "I asked gpt to design a product page now. Make a suggestion yourself". He wrote it in the
+session on 14 December 2026 at 01:36 Athens time, from his phone.
+
+**How it was read.** The reading is the session's, **awaiting the owner**.
+
+- **"A suggestion"** is read as a proposal in the designers' form, so that the two can be compared like with like and
+  either can be built by the same seven steps: the folder `docs/design/proposals/product-sheet/`, the page in Greek
+  and in English on its example's own content, the styles it adds, screenshots and `NOTES.md` in the designers'
+  outline. `AGENTS.md` was read to know that form. It was not followed as the session's rules: those stayed
+  `CLAUDE.md`, and the design rules of `docs/rules/` bound the design.
+- **The example page** is `/products/florim-sensiterre-step/`, with `/products/fantini-nostromo-42021804f/` as the
+  product of another kind: the two pages an earlier session suggested for this family on 13 December 2026. GPT's
+  proposal is drawn on another product, Modulo listello, which it chose itself: as its notes quote him, he had asked
+  it "@GitHub what should the next design piece be? Work in a branch". So the two proposals do not show the same
+  page.
+- **Asked once, for this family.** It is not read as a change of who designs. If he wants Claude to design other
+  families, that is his to say, and `CLAUDE.md` changes then, on his instruction.
+
+**The session's choices, awaiting the owner.**
+
+1. **Made without reading GPT's proposal.** The session opened pull request #16 only after its own proposal was
+   committed and pushed (`c353b29`), to tell him where the two differ. The builder of the pages was told not to open
+   it at all.
+2. **Four records, not two.** Beside the two example pages the proposal draws a tile decor
+   (`florim-sensiterre-intreccio`, Greek only) and a washbasin (`ceramica-cielo-itaca-oval-washbasin`, Greek only),
+   because a count of the 1,043 product records showed kinds the two examples do not hold: a photograph for every
+   option (432 products), more than twelve options (141), several pictures (481), related products (111).
+3. **The names** follow the designers': the branch `design/product-sheet-claude`, the title
+   `Design: product-sheet (Claude)`. The pull request changes only the proposal's folder, as the
+   `Design pull request` check asks of any design.
+4. **If he merges Claude's proposal**, its build is still Claude's by the workflow, and then one model has both
+   designed and built the page. The build's comparison of the page with the proposal (step 6) should then be made by
+   a session that saw neither being made, or by a designer model under `AGENTS.md`, "Code Review Rules".
+
+**Who.** The owner asked. The reading and the choices are the session's. The proposal was designed in the session
+(Claude Fable 5.2), built to its brief by a Claude Opus session, and the records were counted by a Claude Sonnet
+session.
+
 ## D-038 · 2026-12-14 · The tile's picture follows the selection, on every screen
 
 **Decided.** On a tile collection's page the picture of the chosen tile changes with the choice, on a phone as on a
