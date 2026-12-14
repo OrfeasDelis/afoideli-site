@@ -1,11 +1,12 @@
 # State
 
-Updated 2026-12-14, on the branch `owner-answers-taps`: the owner's answers of 21:26 Athens time (D-069). The three
+Updated 2026-12-14, on the branch `tap-product-family`: the owner's answers of 21:26 and 21:36 Athens time (D-069,
+D-070). The three
 designs of D-040 are built and locked: the tile product sheet (#23, lock #27, D-047), the taps category (#25, lock
 #26, D-068) and the tap collection (#24, lock #28, D-058, merged at 21:25). He answered three questions: the digest
 learns a tap model's designer and built-in part, Nostromo and Octo X are collected again, and Treemme and Fima will
 probably be scraped again. The tap product sheet is next: GPT, Gemini and Claude each design it on a branch of their
-own and he picks the best; it is read as a family of its own, `tap-product`. Before it: #22, the three designs chosen
+own and he picks the best; it is a family of its own, `tap-product` (D-070). Before it: #22, the three designs chosen
 (D-039, D-040); #15, the tile's picture (D-038); #14, the tile collection's lock (D-037). The next session starts
 here.
 
@@ -613,7 +614,7 @@ Staging does not block the design work.
 23. **Which product sheet** (D-039). Answered on 14 December 2026: GPT's, #16, for tile products (D-040). Whether
     Claude is to design again stays open: D-039 reads his request as made once, and `CLAUDE.md` is unchanged.
 24. **The tap product sheet's family name and designer** (D-040). Answered on 14 December 2026: GPT, Gemini and
-    Claude each design it, and he picks (D-069). Read as a family of its own, `tap-product`, awaiting him.
+    Claude each design it, and he picks (D-069); a family of its own, `tap-product` (D-070).
 25. **The product sheet's size guides and framing** (D-046): a field for a reviewed front view, so that the pilot's
     slot goes, or the guides go and the pilot is contained like the other 550.
 26. **A unit on the products' sizes**: 394 of the 519 rows of tile products store a size without a unit («30x30»). The

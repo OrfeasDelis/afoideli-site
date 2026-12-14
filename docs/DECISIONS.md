@@ -9,6 +9,18 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-070 · 2026-12-14 · The tap product sheet is a page family of its own, `tap-product`
+
+**Decided.** D-069's fifth point is the owner's, no longer only the session's reading: the tap product sheet is a page
+family of its own, `tap-product`, with its own proposal folder (`docs/design/proposals/tap-product/`), specification
+and lock. The tile product sheet and its lock (D-041, D-047) stay as they are.
+
+**The owner's words.** "Yes seperate sounds the best and it is more organised also". He wrote it in the session on
+14 December 2026 at 21:36 Athens time, after the session explained that a second layout inside the locked tile product
+sheet would reopen that lock, and that a family of its own leaves it untouched.
+
+**Who.** The owner.
+
 ## D-069 · 2026-12-14 · The owner's answers on the taps, and three designers for the tap product sheet
 
 **Decided.**
