@@ -9,6 +9,32 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-040 · 2026-12-14 · GPT's designs for the tile product sheet, the tap collection and the tap category
+
+**Decided.** The owner chose GPT's proposals for three page families, and a build session merged them on his
+instruction: the product sheet (#16, merge commit `b793651`), the tap collection (#17, `761ff0d`) and the tap category
+(#20, `c291e0f`). The proposals that wrote the same folders were closed: Claude's product sheet (#18, D-039) and
+Gemini's tap category (#21). The product sheet as merged is for tile products. A tap product's sheet is designed anew,
+in a session of its own.
+
+**The owner's words.** "I need the product merge from the gpt suggestion for the single tile product, and the faucets
+from the gpt as well merged. Afterwards we build the specific faucet layout product page anew in another session". He
+wrote it in the session on 14 December 2026 at 16:59 Athens time.
+
+**How it was read.** The reading is the session's, **awaiting the owner**.
+
+- **"The gpt suggestion for the single tile product"** is #16, GPT's product sheet, drawn on Modulo listello. Its
+  build draws tile products. Until a tap product sheet is built, a tap product keeps the page it has.
+- **"The faucets from the gpt"** is both of GPT's tap proposals: the tap collection (#17) and the tap category (#20).
+  Gemini's tap category (#21) wrote the same folder as #20 and was closed.
+- **"The specific faucet layout product page"** is a page family still to be designed, step 1 of
+  `docs/page-workflow.md`. Its name and its designer are his to fix (open question 24). "We build … anew" is not read
+  as a change of who designs (D-019).
+- **D-039's question is answered:** GPT's product sheet. Whether Claude designs again is not; `CLAUDE.md` is
+  unchanged.
+
+**Who.** The owner chose. The session merged and closed the pull requests on his instruction, and the reading is its.
+
 ## D-039 · 2026-12-14 · The owner asked Claude for a product sheet proposal of its own, beside GPT's
 
 **Decided.** For the product sheet, Claude also made a design proposal, because the owner asked for one. It stands
