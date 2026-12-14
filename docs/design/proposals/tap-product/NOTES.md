@@ -6,7 +6,9 @@
 
 > @GitHub design me the tap product page with your utmost inspiration
 
-See the shape first. Compare real samples, then copy both parts of the chosen mixer in one line. The photographed finish stays identified even when the external reference changes.
+> I need the photo a bit smaller, it’s disproportional to the rest of the page. Picking a color should change the photo of the tap as well with is respective color. Need change of wording for the greek words of the technical details and characteristics of the tap
+
+**Revision.** The mixer takes up less space. Pick any of the eleven finishes to see that exact Nostromo in the main view and at full size. Compare two finishes on the tap itself. The Greek sheet now describes the parts in showroom language. The technical values and product references stay the same.
 
 | Greek · 390 px | English · 390 px |
 | --- | --- |
@@ -14,7 +16,7 @@ See the shape first. Compare real samples, then copy both parts of the chosen mi
 
 ![Desktop, Greek](screens/desktop-el.jpg)
 
-[First screen](screens/opener-el.jpg) · [Compare copper and gold](screens/compare-el.jpg) · [British Gold selected](screens/selection-en.jpg) · [Two files in the request](screens/request-el.jpg) · [Desktop, English](screens/desktop-en.jpg)
+[Greek · Matt British Gold PVD](screens/opener-el.jpg) · [Compare copper and gold](screens/compare-el.jpg) · [English · Matt Copper PVD](screens/selection-en.jpg) · [Two files in the request](screens/request-el.jpg) · [Desktop, English](screens/desktop-en.jpg)
 
 Run `npm run preview` on this branch to try [Greek](http://localhost:3205/proposals/tap-product/) or [English](http://localhost:3205/proposals/tap-product/en.html). The automated WordPress preview shows the existing theme. This proposal is served by the repository's preview server.
 
@@ -26,15 +28,15 @@ Try **Compare**. Set one side to Matt Copper PVD and the other to Matt British G
 
 ## 3. Sections, in reading order
 
-The [product](../../../../content/products/fantini-nostromo-5002e013b-4400m111a.json), [collection](../../../../content/collections/fantini-nostromo.json) and [brand](../../../../content/brands/fantini.json) are review records. All values below are from those records or the five linked products.
+The [product](../../../../content/products/fantini-nostromo-5002e013b-4400m111a.json), [collection](../../../../content/collections/fantini-nostromo.json) and [brand](../../../../content/brands/fantini.json) are review records. The product facts come from those records and the five linked products. The extra finish photos and full variant references come from Fantini’s pages in section 6.
 
 | Section | Visitor’s question | What appears and its source | When missing | Phone |
 | --- | --- | --- | --- | --- |
-| Path | How do I return to the range? | The existing path uses category, collection and product name. Two links jump to specifications and files. | Omit absent parents or jumps. | The theme collapses the path. The section links drop out. |
-| Product photograph | What is the shape? | The full mixer in gallery[0], its Chrome caption, a larger view and a link to the variants. Only the Chrome finish points to image 0. | Fall back to the product’s own picture with its own caption. With no image show the dot grid and omit zoom. | One 3:2 frame over the title. Tap to enlarge. |
+| Path | How do I return to the range? | The existing path uses category, collection and the selected variant reference from Fantini. Two links jump to specifications and files. | Omit absent parents or jumps. | The theme collapses the path. The section links drop out. |
+| Product photograph | What is the shape? | Use gallery[0] for Chrome and the matching Fantini photo for each of the other ten finishes. The caption and larger view follow the choice. A link leads to other versions. | Show the dot grid for the missing photo. Keep the chosen name and reference visible and hide the zoom icon. | One 3:2 frame over the title. Tap to enlarge. |
 | Identity | Which mixer is this? | Linked brand.name, collection.name, type, plate from features, model designer and projection from keyFacts. The full model stays in the path. | Use the model name for an ungrouped product. Omit an unknown designer or detail. | Name and type break separately. Short save label. |
 | Projection | Will this length work? | The current 20 cm is marked. 15 and 25 cm are links to documented siblings of the same form. | A known projection stands alone when no siblings are known. Omit unknown measurements. | Same three touch targets. |
-| Finish and comparison | Which metal and reference? | Eleven product finishes, using id, swatch, name and localised note. The sample marks are the middle segment of the pilot codes. Compare two samples at the same scale. Only Select applies one. | No chooser without finishes. A single finish needs no comparison. Leave off unverified marks and codes. Keep text if the sample fails. | Six samples then five. The two comparison columns stay side by side. Long names wrap. |
+| Finish and comparison | Which metal and reference? | Eleven product finishes, using id, swatch, name and localised note. The sample marks are the middle segment of the pilot codes. Compare two whole mixers at the same scale with the swatches and codes beneath. Only Select applies one. | No chooser without finishes. A single finish needs no comparison. Leave off unverified marks and codes. Keep text if the sample fails. | Six samples then five. The two comparison columns stay side by side. Long names wrap. |
 | Parts and actions | Which parts go together? | External code from the selected finish note. Built-in code and inclusion from scope.included. Enquire, copy or save the pair. | Preserve separate, included and pictured-only distinctions. Never assume a second piece or its inclusion. With no code use the model identity. | Two references side by side. Actions wrap if necessary. |
 | Specifications | What does the fitting require? | Handle, cartridge, flow restrictor, waste and inlets from keyFacts. Aerator from features. Pressure, flow and source from technical. | Drop unsupported facts, empty rows and empty sections. | Facts stay paired. A wide data table scrolls within its labelled region with a pinned first column. |
 | Files | Can I request drawings or installation instructions? | Seven downloads with their labels and types. All have request status. The action names all files until individual choices are made, then shows the count. | Omit absent files. A verified direct file would be a separate download link. | Entire labels toggle. All seven fit in a single vertical list. |
@@ -52,7 +54,8 @@ The [product](../../../../content/products/fantini-nostromo-5002e013b-4400m111a.
 | With rosaces | [E809B](../../../../content/products/fantini-nostromo-5002e809b-4400m111a.json) | [E811B](../../../../content/products/fantini-nostromo-5002e811b-4400m111a.json) | [E812B](../../../../content/products/fantini-nostromo-5002e812b-4400m111a.json) |
 
 - **Comparison.** Start with the current finish and Matt British Gold PVD, or Chrome when gold is already selected. Reopening retains the second sample if distinct. The opposing value is disabled in each native select. Closing without selecting leaves the mixer alone. Escape and the close button restore focus. The photograph opens in its own viewer.
-- **Images.** The object has generous, unequal white margins. This pilot centres the complete mixer at roughly 51% across and 59% down the source. Keep a default contained frame for unreviewed products. Never apply this positioning across all makers. This product has no gold photograph. If a finish has a verified image, use that image and caption together. Never tint a Chrome photograph.
+- **Images.** The desktop columns now divide the available width 6.5 to 5.5. At 1,440 px the mixer is about 20% narrower than before, at 390 px about 14% narrower. Most originals centre the fitting near 51% across and 59% down. Mokka has different margins. Matt White keeps a white ground. Use a standard contained frame for other makers. Each radio pairs a finish ID with the verified full reference, picture and alternative text. Hide the previous picture while the new one loads. Keep the large view tied to the same selection. Compare only loads its pictures when needed.
+- **Shortlist thumbnail.** The existing shortlist accepts catalogue media. Until import, use the matching material swatch for the ten additional finishes. Chrome uses its catalogue photograph. After import use the selected fitting throughout.
 - **Exact requests.** The shortlist uses a selection per product and finish. The theme receives the known product path without the trailing slash plus `?fin=<id>`. The chips distinguish the base fitting from the finish. The editable line includes both piece references. File requests add their document titles and types with those references. Do not use a collection document parameter on a product. Repeating an unchanged request appends nothing. Changing a swatch alone does not edit the draft. The information choice in the shared band also attaches the selected fitting. Only the form submit can send.
 - **Reference data.** The flow restrictor is described as 5 l/min at 3 bar. The separate manufacturer table gives 5.1 l/min at 3 bar. Keep both in their own context. No rounding, interpolation or performance claim.
 - **Preview boundary.** Only this single pilot has the proposed layout. Sibling links open existing product pages. The language switch links between the two proposals here. Use the actual product translations in WordPress. Records and shared code remain untouched.
@@ -63,10 +66,10 @@ The [product](../../../../content/products/fantini-nostromo-5002e013b-4400m111a.
 
 | Level | Greek | English |
 | --- | --- | --- |
-| H1 | Nostromo · Επίτοιχη μπαταρία νιπτήρα με πλάκα · 20 cm | Nostromo · Wall-mount washbasin mixer with plate · 20 cm |
-| H2 | Τεχνικά στοιχεία | Specifications |
-| H2 | Αρχεία (7) | Files (7) |
-| H2 | Εκδοχές | Variations |
+| H1 | Nostromo · Εντοιχιζόμενη μπαταρία νιπτήρα με ενιαία πλάκα · 20 cm | Nostromo · Wall-mount washbasin mixer with plate · 20 cm |
+| H2 | Τεχνικά χαρακτηριστικά | Specifications |
+| H2 | Σχέδια και οδηγίες (7) | Files (7) |
+| H2 | Εκδόσεις | Variations |
 | H2, only in the open dialog | Σύγκριση φινιρισμάτων | Compare finishes |
 | H2 | Ρωτήστε για το Nostromo | Ask about Nostromo |
 | H2, visually hidden | Το αίτημά σας | Your enquiry |
@@ -76,7 +79,7 @@ The projection in the H1 is visually hidden. Its visible value is in the project
 | Question | Where answered | Evidence | Before script | Missing evidence |
 | --- | --- | --- | --- | --- |
 | Which tap, maker and designer? | Path and identity | product.name, type, features, brand.name, collection.name, product.keyFacts | Yes | Retain model. Omit unknown credit. |
-| Is the selected finish pictured? | Caption, samples and comparison | gallery, finishes.image, swatch | Yes, the caption names Chrome | No claim about another finish. |
+| Is the selected finish pictured? | Caption, samples and comparison | gallery, finishes.image, swatch and the supplier links in §6 | Chrome initially. Each choice carries its own URL in HTML. Switching uses script. | Show the missing image state for that finish. |
 | How far does it project? | Projection row and variation table | keyFacts of each product | Yes | No guessed dimensions. |
 | Which finish and part codes do I need? | Finish list and included pieces | finishes.name and note, scope.included | Yes, all 11 names and references plus the fixed part. Script pairs them on selection. | Name only when a code is missing. |
 | Does it include a waste? What are the inlets and flow? | Specifications and labelled table | keyFacts, features, technical.columns, rows and source | Yes | Omit absent values. |
@@ -85,49 +88,80 @@ The projection in the H1 is visually hidden. Its visible value is in the project
 | How do I send or save the pair? | Actions and enquiry | Product identity, finishes, scope, enquiry.types | General enquiry link in HTML. Copy, save and draft assembly require script. | Use the underlying product. |
 | What is the spout height, or the base metal of this finish? | No claim | Missing on this product | No | Leave out. A collection material list cannot identify a specific finish. |
 
-**Alternative text.** The main image and enlarged view name the exact mixer, wall mounting and photographed Chrome finish. The room identifies the shower and two basin fittings in their setting and makes no claim that the selected model appears. Finish discs and variation thumbnails have empty alt text because the adjacent native labels identify them. The arrows and check marks are decorative. Keep actual image dimensions, prioritise the product and defer the room and secondary views.
+**Alternative text.** The main image, enlarged view and each comparison image identify the mixer, installation type and actual finish shown. Update the alternative text when the photograph changes. The room identifies the shower and two basin fittings in their setting and makes no claim that the selected model appears. Finish discs and variation thumbnails have empty alt text because the adjacent native labels identify them. The arrows and check marks are decorative. Keep actual image dimensions, prioritise the product and defer the room and secondary views.
 
 ## 5. What changed from the page as it stands, and why
 
-- The long identifier moves out of the oversized title. The mixer fills the frame and the name, form and reach are legible at a glance.
-- Finish choice precedes the request. Each change updates one reference while the built-in piece stays visible. A comparison is possible without changing the order.
+- The long identifier moves out of the oversized title. More space around the mixer gives the product name, form and reach similar weight.
+- Finish choice precedes the request. Each choice updates the main picture, caption, zoom and external reference while the built-in piece stays visible. A comparison is possible without changing the order.
 - A single request can carry several documents. The pressure table is open and labelled. The room introduces the collection and the illustrated table connects distinct models.
+
+- Greek visitors can see what comes in the box. «Σώμα εντοιχισμού» identifies the part behind the wall, «Μηχανισμός ανάμειξης» replaces «Φυσίγγιο» and «Βαλβίδα νιπτήρα» replaces «Βαλβίδα εκκένωσης». Decimal commas apply to the Greek flow table only.
 
 ### Wording to approve
 
 | Greek | English |
 | --- | --- |
-| Στη φωτογραφία · Chrome · Μεγέθυνση εικόνας | Shown in Chrome · Enlarge photograph |
-| Άλλες εκδοχές · Σχεδιασμός | Other versions · Design by |
+| Εντοιχιζόμενη μπαταρία νιπτήρα με ενιαία πλάκα | Wall-mount washbasin mixer with plate |
+| Φινίρισμα · Chrome · Μεγέθυνση εικόνας | Shown in Chrome · Enlarge photograph |
+| Άλλες εκδόσεις · Σχεδιασμός | Other versions · Design by |
 | Αποθήκευση · Στη λίστα | Save · Saved |
-| Προβολή στομίου · Φινίρισμα · Σύγκριση | Spout projection · Finish · Compare |
+| Προβολή από τον τοίχο · Φινίρισμα · Σύγκριση | Spout projection · Finish · Compare |
 | Σύγκριση φινιρισμάτων · Πρώτο φινίρισμα · Δεύτερο φινίρισμα | Compare finishes · First finish · Second finish |
 | Επιλογή · Κλείσιμο | Select · Close |
-| Εξωτερικό τμήμα · Εντοιχιζόμενο τμήμα | External piece · Built-in piece |
-| Περιλαμβάνονται και τα δύο τμήματα. | Both pieces are included. |
-| Ο κωδικός δίπλα σε κάθε φινίρισμα αφορά το εξωτερικό τμήμα. | Each finish lists the external piece reference. |
+| Εξωτερικό μέρος · Σώμα εντοιχισμού | External piece · Built-in piece |
+| Το σετ περιλαμβάνει και τα δύο μέρη. | Both pieces are included. |
+| Ο κωδικός δίπλα σε κάθε φινίρισμα αφορά το εξωτερικό μέρος. | Each finish lists the external piece reference. |
 | Ζητήστε πληροφορίες · Αντιγραφή κωδικών | Enquire about this mixer · Copy references |
 | Οι κωδικοί αντιγράφηκαν. · Αντιγράψτε τους κωδικούς από εδώ | References copied. · Copy the references from here |
 | Το φινίρισμα του συνδέσμου δεν αναγνωρίστηκε. Εμφανίζεται το Chrome. | This finish link is invalid. Chrome is selected. |
-| Τεχνικά στοιχεία · Στόμιο · Παροχή ανά πίεση | Specifications · Spout · Flow rate by pressure |
+| Τεχνικά χαρακτηριστικά | Specifications |
+| Λαβή · Κυλινδρική με μοχλό | Handle · Cylindrical handle with lever |
+| Αερατέρ · Ενσωματωμένο | Spout · Integrated aerator |
+| Μηχανισμός ανάμειξης · Συμβατικού τύπου | Cartridge · Traditional cartridge |
+| Περιοριστής ροής · 5 l/min στα 3 bar | Flow restrictor · 5 l/min at 3 bar |
+| Βαλβίδα νιπτήρα · Δεν περιλαμβάνεται | Waste · Without waste |
+| Συνδέσεις παροχής · ½″ | Connections · 1/2'' inlets |
+| Παροχή νερού σε διαφορετικές πιέσεις | Flow rate by pressure |
 | Πίεση (bar) · Παροχή (l/min) | Pressure (bar) · Flow (l/min) |
-| Πηγή · Φύλλο στοιχείων προϊόντος Fantini | Source · Fantini product details sheet |
-| Αρχεία · Ζητήστε όλα τα αρχεία · Ζητήστε αρχεία (n) · Επιλογή όλων | Files · Request all files · Request files (n) · Select all |
-| Εκδοχές · Εκδοχές ανά προβολή στομίου | Variations · Versions by spout projection |
-| Nostromo · Νιπτήρας · Με πλάκα · Με ροζέτες | Nostromo · Washbasin · With plate · With rosaces |
+| Πηγή · Τεχνικό φυλλάδιο Fantini | Source · Fantini product details sheet |
+| Σχέδια και οδηγίες · Ζητήστε όλα τα αρχεία · Ζητήστε αρχεία (n) · Επιλογή όλων | Files · Request all files · Request files (n) · Select all |
+| Τεχνικό σχέδιο · Τεχνικό φυλλάδιο · Κατάλογος ανταλλακτικών | Technical design · Product details · Item spare parts sheet |
+| Οδηγίες τοποθέτησης · Εξωτερικό μέρος | Assembly instructions · External piece |
+| Οδηγίες τοποθέτησης · Σώμα εντοιχισμού | Assembly instructions · Built-in piece |
+| Εκδόσεις · Εκδόσεις ανά προβολή από τον τοίχο | Variations · Versions by spout projection |
+| Nostromo · Νιπτήρας · Με ενιαία πλάκα · Με ξεχωριστές ροζέτες | Nostromo · Washbasin · With plate · With rosaces |
 | Όλη η συλλογή Nostromo | Explore the Nostromo collection |
 | Συλλογή Nostromo · Ντους και μπαταρίες νιπτήρα | Nostromo collection · Shower and washbasin mixers |
 | Ρωτήστε για το Nostromo | Ask about Nostromo |
 
 ## 6. Needs a field
 
-No sample values. The pilot has all facts shown. For broader use, preserve the **model’s own** designer and built-in piece from the maker’s documents during collection. Both are present here. Keep the maker’s per-finish code, image association and evidence of inclusion separate. If those are missing, omit those claims.
+No sample values. The recorded Chrome photograph uses `gallery[0]`. The other ten finishes have swatches and external codes, but lack the product photograph association. Fantini links each variant from the product’s recorded source. The table pairs its full product reference with its own image, verified against the finish and external code. It covers the 20 cm E013B with plate only.
 
-Afoi Deli can confirm sibling groupings for other models when the manufacturer does not explicitly connect them. Until then omit this table on uncertain families. Images per finish, named spout heights or a base material for an individual finish would require direct evidence from the maker. None blocks this design.
+| Finish | Finish ID | Fantini product page | Original |
+| --- | --- | --- | --- |
+| Chrome | `chrome` | [5002E013B+4400M111A](https://www.fantini.it/en-ww/product/31-6141-5002e013b) | [Photo](https://res.cloudinary.com/thinking/image/upload/q_auto:eco/fantiniProduzione/IMM_50_02_E013B_1662997913.jpg) |
+| Matt Black | `matt-black` | [5013E013B+4400M111A](https://www.fantini.it/en-ww/product/31-6141-5013e013b) | [Photo](https://res.cloudinary.com/thinking/image/upload/q_auto:eco/fantiniProduzione/IMM_50_13_E013B_1662997914.jpg) |
+| Matt White | `matt-white` | [5029E013B+4400M111A](https://www.fantini.it/en-ww/product/31-6141-5029e013b) | [Photo](https://res.cloudinary.com/thinking/image/upload/q_auto:eco/fantiniProduzione/IMM_50_29_E013B_1662997915.jpg) |
+| Matt Gun Metal PVD | `matt-gun-metal-pvd` | [50P5E013B+4400M111A](https://www.fantini.it/en-ww/product/31-6141-50p5e013b) | [Photo](https://res.cloudinary.com/thinking/image/upload/q_auto:eco/fantiniProduzione/IMM_50_P5_E013B_1662997918.jpg) |
+| Matt British Gold PVD | `matt-british-gold-pvd` | [50P6E013B+4400M111A](https://www.fantini.it/en-ww/product/31-6141-50p6e013b) | [Photo](https://res.cloudinary.com/thinking/image/upload/q_auto:eco/fantiniProduzione/IMM_50_P6_E013B_1662997919.jpg) |
+| Matt Copper PVD | `matt-copper-pvd` | [50P9E013B+4400M111A](https://www.fantini.it/en-ww/product/31-6141-50p9e013b) | [Photo](https://res.cloudinary.com/thinking/image/upload/q_auto:eco/fantiniProduzione/IMM_50_P9_E013B_1698679010.jpg) |
+| Deep Black PVD | `deep-black-pvd` | [50S1E013B+4400M111A](https://www.fantini.it/en-ww/product/31-6141-50s1e013b) | [Photo](https://res.cloudinary.com/thinking/image/upload/q_auto:eco/fantiniProduzione/IMM_50_S1_E013B_1662997922.jpg) |
+| Mokka PVD | `mokka-pvd` | [50S5E013B+4400M111A](https://www.fantini.it/en-ww/product/31-6141-50s5e013b) | [Photo](https://res.cloudinary.com/thinking/image/upload/q_auto:eco/fantiniProduzione/IMM_50_S5_E013B_1774965901.jpg) |
+| Pure Brass PVD | `pure-brass-pvd` | [50Q7E013B+4400M111A](https://www.fantini.it/en-ww/product/31-6141-50q7e013b) | [Photo](https://res.cloudinary.com/thinking/image/upload/q_auto:eco/fantiniProduzione/IMM_50_Q7_E013B_1662997920.jpg) |
+| Raw Metal PVD | `raw-metal-pvd` | [50Q8E013B+4400M111A](https://www.fantini.it/en-ww/product/31-6141-50q8e013b) | [Photo](https://res.cloudinary.com/thinking/image/upload/q_auto:eco/fantiniProduzione/IMM_50_Q8_E013B_1662997921.jpg) |
+| Brushed Stainless Steel | `brushed-stainless-steel` | [5093E013B+4400M111A](https://www.fantini.it/en-ww/product/31-6141-5093e013b) | [Photo](https://res.cloudinary.com/thinking/image/upload/q_auto:eco/fantiniProduzione/IMM_50_93_E013B_1668184367.jpg) |
+
+For the build, import the ten additional pictures into catalogue storage after confirming publication rights. Add them to the product gallery and set each `finishes[].image` to the corresponding index. Keep the maker’s full finish-specific reference alongside the existing external piece code. Use these associations when rendering the chosen finish on a direct link. Preserve the underlying model URL. Keep the proposed Greek wording with the corresponding localised data and labels. The proposal leaves the source records unchanged.
+
+Afoi Deli can confirm sibling groupings for other models when the manufacturer does not explicitly connect them. Omit the variations table on uncertain families. Spout height and base metal for a specific finish would need direct evidence from the maker.
 
 ## 7. Rules this changes
 
-None. This is a separate tap product proposal. The tile product, tap collection, category, shared frame and their locks remain unchanged.
+- **Picture sources.** The design rules normally limit proposals to images already listed in the catalogue. To show every finish as requested, the proposal loads ten additional product images directly from Fantini’s image host for review. The table above documents each source. No supplier image files are added to the repository.
+- **Greek content.** The owner requested new technical wording. Section 5 proposes Greek text in place of literal record labels and translations. The technical facts are unchanged.
+- The tap collection, tile product, category, shared frame and their locks remain unchanged.
 
 ## 8. Questions for the owner
 
@@ -138,4 +172,4 @@ None. This is a separate tap product proposal. The tile product, tap collection,
 
 No physical phone, Safari, Firefox, assistive technology session, live form submission, email delivery or production indexing. The local preview does not exercise a WordPress import. The shared footer’s language links and English header’s List control still have accessible names that differ from their visible labels. They are outside this proposal.
 
-**Checked here.** Chromium with the original catalogue files cached from the picture store, Greek and English, 32 widths from 320 to 1920 px. No page overflow or clipped mixer. Keyboard, simulated touch, reduced motion, dialog dismissal and focus return, all finish codes, both clipboard paths, shortlist, invalid links, reload, language switch, Back, direct enquiries, a draft with two selections and seven files, script disabled and image failure. Local linked pages returned HTTP 200. Automated accessibility scans of the proposed content found no violations at 320, 390, 761, 1051 and 1440 px, or in the two dialogs at 390 and 1440 px. Node 22 schema check, four locks and 1,440 tests passed.
+**Checked here.** Chromium with the original catalogue and verified Fantini images cached locally, Greek and English, 32 widths from 320 to 1920 px. No page overflow or clipped mixer. Keyboard, simulated touch, reduced motion, dialog dismissal and focus return, all eleven finish photos and references in the main view, zoom and comparison, rapid switching, both clipboard paths, saved selections after reload, invalid links, reload, language switch, Back, direct enquiries, a draft with two selections and seven files, script disabled, failed images and recovery after selecting a working photo. Local linked pages returned HTTP 200. Automated accessibility scans of the proposed content found no violations at 320, 390, 761, 1051 and 1440 px, or in the two dialogs at 390 and 1440 px. Node 22 schema check, four locks and 1,440 tests passed.
