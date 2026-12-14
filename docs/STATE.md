@@ -10,6 +10,11 @@ selection on every screen (D-038), which he merged on 14 December 2026 at 01:26 
 #12, the build (D-030 to D-036); #10, GPT's tile collection proposal (D-027); #11, the picture upload (D-026); #6, the
 search rules (D-021 to D-025). The next session starts here.
 
+**The tap collection's build**, on the branch `tap-collection-build` (D-050 to D-057): GPT's design (#17) built as one
+template for every collection whose record has `category: taps`, steps 2 to 6 of `docs/page-workflow.md`. Two other
+builds were made in parallel by other sessions, each on its own branch: the product sheet and the tap category. They
+are merged one at a time, each followed by its lock, since `npm run check` allows one draft lock on `main`.
+
 ## Phase
 
 **Phase 1, Foundation.** Its gate: one brand, one collection and its products import on staging, in both
@@ -90,6 +95,19 @@ Phase 2 were built ahead: verify, retire and the redirects.
   every reference to this repository.
 - The debug log's "translation loaded too early" notice is gone: the plugin gave Polylang its post types with their
   labels before `init` (D-035).
+- **The tap collection page's build, steps 2 to 6**, on `tap-collection-build` (D-050 to D-057), not merged. Every
+  collection whose record has `category: taps` (six: Fantini Nostromo, the pilot, Fima Slide, Fima Snap, Treemme
+  Aurelia, Zucchetti Octo X, Zucchetti Veloce) is drawn from its record and its products' records at
+  `/collections/<slug>/` and `/en/collections/<slug>/`: for the pilot instead of the pack, for the other five instead of
+  a plain post. Files: `inc/tap-collection.php` (the route, the model, the structured data, the request band's answers),
+  `views/tap-collection.php` (the proposal's markup), `assets/css/tap-collection.css` (the proposal's sheet and five
+  build rules, D-055), `assets/js/tap-collection.js` (the port of the proposal's script). It calls the tile collection's
+  helpers (trail, head, band island, file key) and does not change the locked `inc/tile-collection.php`. Shared files:
+  `inc/router.php` (asks the second family; builds a hit's page with the function the hit names), `inc/enquiry/site.php`
+  (asks the family's resolver after the tile collection's, D-054), `functions.php` (loads the file), `blueprint.json`
+  (imports `fantini-nostromo` and `treemme-aurelia`, D-057) and `docs/runbook.md` (says so). The specification
+  `docs/design/pages/TAP_COLLECTION.md` and the draft lock `docs/locks/tap-collection.md` and `.json` are written. The
+  schema, the records and the plugin did not change.
 - A preview link on every pull request (`.github/workflows/preview.yml`, pull request #5).
 - The catalogue moved from `afoideli-web` without edits: 22 brands, 180 collections, 1,043 products, 2 showrooms.
 - The pipeline moved with its tests: digest, content check, picture list, picture download.
@@ -122,6 +140,12 @@ Phase 2 were built ahead: verify, retire and the redirects.
 | Pull request #15 on GitHub, at `f4f11a8` | The checks "Records and pipeline", "Plugin and theme", "Design pull request" and "Preview link" passed. The workflow's comment names six imported collections, Lunaris among them, and the branch in every reference |
 | The preview link of pull request #15, opened in Chrome without a window at 390 × 844 px | SensiTerre from the branch in 61 seconds: the tile picture shows (354 × 363 px above Playground's own bar), no «Λεπτομέρεια», and Rigatino changes it to `781497.webp`. In the same preview `/collections/ceramica-sant-agostino-lunaris/` opens on White Nat's own picture and a code under Kry changes it to White Kry's. No script error. Not opened on a phone |
 | Claude's product sheet proposal (D-039), pull request #18 at `c353b29` | In Chrome without a window, by the session that built the pages and, for the first four, again by the session that designed them: no script error on the six pages; 72 runs over twelve widths from 320 to 1920 px with no sideways scroll; with scripts off each page shows its `h1`, lead, facts and every option with its name and code; 273 values of the four product records looked for on the pages, none missing and no code a record does not hold; 18 choices agreeing in line, sample, view, address and the band's chip; the keyboard on the four Greek pages. `npm run check` with the proposal in place: 1252 records no problems, 95 test files and 1,440 tests pass. On GitHub the checks "Design pull request", "Records and pipeline", "Plugin and theme" and "Preview link" passed. Not checked: Safari, Firefox, a phone, a screen reader, forced colours, sending a request (the proposal's `NOTES.md`, part 9) |
+| The tap collection's build (D-050 to D-057), on `tap-collection-build`, on a test site of its own (WordPress 7.2, SQLite, Polylang 3.9.3, labelled staging, all records; Chrome without a window) | `npm run check`: the records, the two locks (the tile collection's locked, the tap collection's draft) and the tests pass. `php -l` on the 48 PHP files of the plugin and the theme: no errors. `wp afd import`: 0 created, 0 updated, 0 failed; `wp afd verify` passes with its one warning. The plugin did not change |
+| The tap collection page beside the proposal, 390 and 1440 px, Greek and English, script on | The same sections, sizes and words; at 1440 px the English pages are the same height and the Greek page is 20 px taller (one model's type on two lines); at 390 px the build is 39 px (Greek) and 18 px (English) taller. The differences are listed under "The tap collection's differences from the proposal". The proposal's review example (Matt British Gold PVD, basin mixers, wall, 20 cm) gives five models; the first one's details give 50 P6 E013B and 4400M111A, which reach the request's chip and message. 48 scripted checks in each language, none failed. For all 42 Nostromo models the type, mounting and projection equal those the proposal's page carries |
+| The six tap collections, both languages, 390 and 1440 px, script on | No console error, no sideways overflow; the finder, a model's details and a finish choice work on each (Treemme Aurelia has no finish to choose). Keyboard: arrows through the finishes and the photographs; Enter opens a model's details, Escape closes them and focus returns |
+| The six tap collections' HTML without script | 200 in both languages, one `h1`, the family's title, canonical to the own address, `el`, `en`, `x-default`, `noindex` in meta and `X-Robots-Tag`, one JSON-LD block that parses (`CollectionPage`, `BreadcrumbList`, `ItemList` with every model, nothing sold), every model's link, every finish code of the records (434, 715, 377, 0, 186, 1,080), every `img` with `width`, `height` and alt. A query does not move the canonical. Without the slash: 301. An unknown collection: 404. A form posted without script: 200 |
+| Requests from the tap collection pages, mail recorded by a test-only plugin, not sent | Sent: a Nostromo model in a finish (Greek), a Nostromo file (English), Treemme Aurelia's page, a Fima Slide model in a finish, each named from the records (D-054). Refused: a finish a model lacks, an unknown finish, a key twice, a stray key, an unknown file. A tile collection's article and a tile product named as before |
+| Other pages with the tap collection's build | The tile pilot in both languages and with a selection, kronos-crush, a pack collection, two products, the homes, the taps category and a brand: the same bytes as without the build |
 | `npm run content:check` | 1,252 files, no problems |
 | `npm test` | 86 files, 1,319 tests, all pass |
 | `npm run locks:pin` on the tile collection, on `tile-collection-lock`, 13 December 2026 | `locks:pin: tile-collection is locked (version 1, D-037, 2026-12-13): 6 files pinned in docs/locks/tile-collection.json` |
@@ -272,6 +296,12 @@ Say these plainly to the owner. None of them has run.
   with a screen reader. The frame's height is set in `svh`, half the screen with the browser's bars showing; how
   Safari measures it was not seen.
 
+- **The tap collection page (D-050 to D-057).** Seen in Chrome without a window only: not on a phone, by touch, in
+  Safari or Firefox, or with a screen reader. The preview link of its pull request was not opened by the session. No
+  structured-data validator. No real email. «Αντιγραφή» was tried only where the browser refused the clipboard (the
+  line showed selected in its field, as designed); not where it is allowed. The sideways swipe of the photographs and of the finish tables by
+  finger was not tried. Zucchetti Octo X's configurator is not built (D-050).
+
 ## In progress
 
 - **Three approved designs, none built yet** (D-040). Each is a proposal the owner merged on 14 December 2026; its
@@ -279,7 +309,8 @@ Say these plainly to the owner. None of them has run.
   - The product sheet, for tile products: GPT's proposal, `docs/design/proposals/product-sheet/`, merged as #16
     (`b793651`), drawn on Modulo listello in Greek and in English. Its notes say it changes no rule.
   - The tap collection: GPT's proposal, `docs/design/proposals/tap-collection/`, merged as #17 (`761ff0d`), drawn on
-    Fantini Nostromo.
+    Fantini Nostromo. Built (steps 2 to 6) on `tap-collection-build` (D-050 to D-057); waits for the owner's merge, then
+    its lock.
   - The tap category: GPT's proposal, `docs/design/proposals/tap-category/`, merged as #20 (`c291e0f`), drawn on
     `/categories/taps/` with Fantini Nostromo as the pilot.
 - **The tap product sheet has no design.** The owner wants it designed anew, in a session of its own (D-040). Until
@@ -357,6 +388,28 @@ height in every state. For the owner, in the pull request.
 15. **«Λεπτομέρεια» is gone** (D-038), the picture being its own link at every width. While «Επαναφορά» is hidden, the
     chosen colour's heading row is 21 px shorter on a phone than the proposal's.
 
+## The tap collection's differences from the proposal
+
+Seen at 390 and 1440 px, in Greek and in English, script on, on the test site beside the proposal in the stand. For the
+owner, in the pull request.
+
+1. **The order of the models.** The proposal's first eight basin models were chosen by hand; the build shows the printed
+   types in turn (D-051). The first eight are eight forms on both sides, not the same ones.
+2. **The caption under the photographs.** The proposal shows «Μπαταρία νιπτήρα» and «Νιπτήρας και ντους», words it wrote
+   for its two photographs; the records hold no caption, so the build shows none and names each thumbnail by the
+   photograph's alt text.
+3. **The facts' order.** In the record's order; the proposal puts the count of finishes first.
+4. **The title** is `Nostromo · Fantini · Αφοί Δελή`; the proposal carries the pack's `Nostromo · Αφοί Δελή Ε.Ε.`.
+5. **The address of a choice** uses short keys (`fin`, `typ`, `mnt`, `prj`, `cod`; D-056) where the proposal's notes
+   wrote `finish`, `kind`, `mount`, `reach`, `ref`, and the projection's value is a key («20-cm»).
+6. **A request for a model** attaches the model's page with its finish (`?fin=`, D-054); the chip and the message line
+   read as the proposal's. **A request for a file** also adds a chip naming the file, as the tile collection's does; the
+   proposal adds only the message line.
+7. **The language links** carry the choice to the other language's own address with `#products`; the proposal's point
+   to `en.html`.
+8. **Only on other records:** finishes that cannot be chosen, discs without a swatch, more than two photographs, groups
+   of bidet and bath, a model without a picture (D-055).
+
 ## The theme
 
 The owner's theme is here as the baseline (D-016). It prints the pages of the 13 pilot collections from its pack
@@ -368,7 +421,9 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner merges this branch's pull request**, which records D-039 and D-040.
+1. **The owner reads and merges the three builds, one at a time**: the tap collection (`tap-collection-build`), the
+   product sheet and the tap category, each on its own branch. Straight after each merge, its lock (step 7). For the
+   tap collection: complete `docs/locks/tap-collection.md`, record his approval, `npm run locks:pin -- tap-collection`.
 2. **The tap product sheet's design** (step 1 of `docs/page-workflow.md`), in a new session, as the owner said: "we
    build the specific faucet layout product page anew in another session". By D-019 a designer model makes the
    proposal, in a folder of its own beside `product-sheet/` (the name, for example `tap-product`, is his or the
@@ -478,6 +533,18 @@ Phase 1. It does not block the design work.
     Claude is to design again stays open: D-039 reads his request as made once, and `CLAUDE.md` is unchanged.
 24. **The tap product sheet's family name and designer** (D-040): who designs it, and whether it is a family of its
     own (`tap-product`) or a second layout of the product sheet.
+
+### Questions of the tap collection's build (D-050 to D-057)
+
+- **The order of the models.** The proposal asks whether its hand-picked opening mix reflects what he shows clients
+  first. The build orders by type in turn (D-051). An order of his own needs `order` written in the product records.
+- **The designer credit.** Kept on each model, as the proposal recommends; the collection's credit is not shown.
+- **Zucchetti Octo X's configurator** (the standing decision of 2026-11-22) is not built: its data is not in the
+  records (D-050).
+- **Treemme Aurelia's models** print their code only as a key fact («Code»), which the design does not show, and list
+  no finish: the page cannot tell which finishes each comes in.
+- **Fima's and Treemme's finishes** have no swatch picture in the records: their discs show the dot grid.
+- **The facts' order**, the caption under the photographs and the build's five look decisions of D-055.
 
 ## Known gaps in what exists
 

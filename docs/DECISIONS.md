@@ -9,6 +9,166 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-057 · 2026-12-14 · The preview link also imports two tap collections
+
+**Decided.** `blueprint.json` imports `fantini-nostromo`, the tap collection's pilot, and `treemme-aurelia`, the tap
+record that holds least, beside the collections of D-034 and D-038, so that a build's preview shows the tap collection
+page drawn from its records. The preview still opens on the tile collection's pilot. Each import adds about nine
+seconds (D-034).
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-056 · 2026-12-14 · The tap collection's choices travel in the address with short keys
+
+**Decided.** The finder's choices are kept in the page's own address with the site's short keys (D-036): `fin` a
+finish's id, `typ` a type, `mnt` a mounting, `prj` a spout projection's key (the printed value in lower case, every other
+run of characters one «-»: `20-cm`, `18-5-cm`), `cod` the code searched, cleaned of spaces, dots, «+», «-» and «/». The
+proposal's notes wrote `finish`, `kind`, `mount`, `reach` and `ref`. Only the script reads them: the server sends the
+same page, canonical to the address without a query. A model asked about from the page travels as its own page with
+`?fin=` (D-054), which the enquiry's rules accept.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-055 · 2026-12-14 · What the build decided about the tap collection's look where the proposal did not
+
+**Decided.** The family's sheet is the proposal's, rule for rule. Where a record holds what the pilot does not, the
+build follows `docs/rules/design.md` and adds, each listed in the pull request:
+
+1. A group of one or two models stands half wide beside the next from 1051 px. The proposal drew that for its two
+   small groups by their names («Ντους», «Άλλα είδη»); the build reads it from the group's size.
+2. Where no model of a collection lists a finish (Treemme Aurelia), the finishes stand as the list the page shows
+   without script, disc and name side by side, and cannot be chosen.
+3. A finish without a swatch picture (Fima Slide, Fima Snap, Treemme Aurelia, one of Zucchetti Veloce's) shows the
+   theme's dot grid in its disc; the words «Εικόνα σε αναμονή» stay for screen readers only, the disc being too small to
+   print them, and the finish's name stands beside or under it.
+4. More photographs than the pilot's two: the thumbnails scroll within their row and the arrows keep their place; the
+   caption bar wraps where a caption is long.
+5. A model with no picture is a line of its name with its save button (the rule for collection pages by family).
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-054 · 2026-12-14 · The request band answers a tap collection's page, its files and its models from the records
+
+**Decided.** `inc/enquiry/site.php` asks the family (`afoideli_tapcoll_enquiry_resolve()` in `inc/tap-collection.php`)
+after the tile collection's and before the pack. Four things are named from the records, in Greek, as the pack's words
+are:
+
+| The request names | Checked | The email reads |
+| --- | --- | --- |
+| The page | A published tap collection at that address | «Fantini Nostromo» |
+| A file, `?doc=<key>` | A file of the record by the tile collection's key | «Fantini Nostromo · Κατάλογος (PDF)» |
+| A model, `/products/<slug>` | A published product of that language whose collection is a published tap collection | «Fantini Nostromo 5002E013B+4400M111A» |
+| A model in a finish, `/products/<slug>?fin=<id>` | The model's own `finishes[]` lists that finish | «Fantini Nostromo 5002E013B+4400M111A · Matt British Gold PVD · 50 P6 E013B + 4400M111A» |
+
+Any other query is refused; nothing is repaired. A product of another family is not this family's to name: it goes to
+the pack as before. Before this, only the pilot's page and its products could be named, from the pack; the five other
+tap collections' pages could not, and a request from them was refused.
+
+**Why a model's own page.** The proposal attaches the model's page and puts the finish and codes in the visitor's
+message. The build also carries the finish in the attached address, so that the email names it from the record, not
+only from text the visitor can change. The message line stays, as the proposal shows.
+
+**Checked.** On the test site, mail recorded and not sent: a model in a finish (Nostromo, Greek), a file (Nostromo,
+English), Treemme Aurelia's page, a model of Fima Slide in a finish: each sent and named as above. A finish a model
+lacks, an unknown finish, a key twice, a stray key and an unknown file are refused. A tile collection's article and a
+tile product are named as before.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-053 · 2026-12-14 · The tap collection's head tags and structured data
+
+**Decided.** The theme prints them, as for the tile collection (D-031), and with the tile collection's own code: the
+title `{Name} · {Brand} · Αφοί Δελή` (`· Afoi Deli`), the description (the summary, then the first fact where it is a
+sentence), the canonical address, the language links, Open Graph, robots and the `CollectionPage` and `BreadcrumbList`
+come from `afoideli_tc_head()` and `afoideli_tc_structured_data()`, called, not copied. The family adds one node: an
+`ItemList` of its models, the page's `mainEntity`, each a `ListItem` with the model's name and its page's address, in the
+order of the page. No `Product`, `Offer`, price, availability, rating, GTIN or finish code. The proposal's notes: "The
+42 models are separate products".
+
+**Not checked.** No structured-data validator could be reached from the build machine. The JSON-LD was parsed and read
+against the page on all six records.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-052 · 2026-12-14 · What the tap collection page derives from the models' codes and pictures
+
+**Decided.** Three things the proposal shows are not fields of a record; the build derives them, and shows nothing
+where the records do not support them:
+
+1. **A finish's mark** («02», «P6») under its swatch: where every model that lists the finish prints its code in
+   three parts and the middle part is the same on all («50 P6 E013B», «42 P6 1806WF»). The proposal's notes say the
+   marks "match the middle component of every corresponding product `finishes[].note`". Only Fantini's codes have that
+   shape today; the other five collections show no mark.
+2. **The finish the model photographs show** («Οι φωτογραφίες των μοντέλων δείχνουν το φινίρισμα Chrome.», and «Στη
+   φωτογραφία · Chrome» in a model's details): the finish whose `image` points to the gallery picture that is the
+   model's `media.card`. The line shows only where every model with a picture shows the same finish: Nostromo (Chrome),
+   Octo X, Veloce; not Fima or Treemme, whose records do not say.
+3. **Which finishes can be chosen:** a finish of the collection filters the models only where at least one model
+   lists a finish; a model matches a finish only where its own `finishes[]` lists it. A model is never given the
+   collection's whole palette.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-051 · 2026-12-14 · How the tap collection page groups, types and orders the models
+
+**Decided.**
+
+1. **Groups** by the product's first `use`: Νιπτήρας, Μπιντέ, Μπανιέρα, Ντους, Κουζίνα, in that order, then «Άλλα είδη»
+   for a model with no use. The words are the site's (`site.collection.uses`).
+2. **Type** (the first filter): within a group that holds both mixers and spouts, the model's form, read from the
+   maker's printed English type («… mixer» before «… spout»: «Single lever basin mixer with high spout» is a mixer);
+   otherwise the group. For Nostromo this gives the proposal's four values exactly: Μπαταρίες νιπτήρα, Στόμια νιπτήρα,
+   Ντους, Άλλα είδη.
+3. **Mounting**: the key fact «Mounting»; else the type where it names one («Ceiling-mount washbasin spout»), as the
+   proposal reads the ceiling spout. «Built-in» and «Free standing» are not read as a mounting.
+4. **Order of the cards**: no tap product holds `order`, and the build takes no order from the proposal, whose first
+   eight were chosen by hand. Within a group, the printed types in turn, the type with the most models first, each type
+   by name: the first eight cards are eight forms, the proposal's intent. An editorial order is the owner's (the
+   proposal's question 1).
+5. **The trail** leaves out the record's `sub`: for taps it is the maker's name, which the line above the name gives,
+   and the proposal's trail, like the pack's, goes from «Μπαταρίες» to the name.
+
+For Nostromo the type, mounting and projection of all 42 models equal those the proposal's page carries.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-050 · 2026-12-14 · The tap collection page is built from GPT's design, for every tap collection
+
+**Decided.** One template draws every collection whose record has `category: taps`, at `/collections/<slug>/` and
+`/en/collections/<slug>/`: today Fantini Nostromo, Fima Slide, Fima Snap, Treemme Aurelia, Zucchetti Octo X and
+Zucchetti Veloce. It takes over from the pack for the pilot, Nostromo, and gives the other five the designed page in
+place of a plain WordPress post. Tile collections keep their locked template; every other collection keeps the page it
+has. A tap product keeps the page it has: the tap product sheet is designed later (D-040), and the models link to their
+products' existing addresses.
+
+**The owner's words.** On 14 December 2026 at 16:59 Athens time: "I need the product merge from the gpt suggestion for
+the single tile product, and the faucets from the gpt as well merged. Afterwards we build the specific faucet layout
+product page anew in another session". At 19:08 Athens time, after merging the designs and the state pull request #22:
+"ok i merged, build those".
+
+**How it was read.** "Build those" is the three merged designs, each built by its own session on its own branch, in
+parallel: the product sheet, the tap category, and this one. This one is steps 2 to 6 of `docs/page-workflow.md`; its
+lock (step 7) follows the owner's merge.
+
+**The rule, by the records.** The family is the record's `category`, the field `docs/rules/design.md` names for the
+collection pages by family ("taps … on the fittings layout"). All six tap records are `taps`, and every product of
+them is a tap. 31 more tap products belong to no collection and are not this page's. The record's `sub` (the maker) plays no part.
+
+**How it joins the theme.** As the tile collection (D-030): the router asks `afoideli_tapcoll_route()` after the tile
+collection's and before the pack, and the hit names the function that builds its page record
+(`afoideli_tapcoll_page()`), which `views/pack-page.php` prints. Two shared files changed for it: `inc/router.php`
+(four lines: ask the second family; build a hit's page with the function it names) and `functions.php` (load the file).
+The family calls the tile collection's helpers (the trail, the head, the band's island, the file key); the locked file
+`inc/tile-collection.php` did not change. The tile collections' pages, the homes, a product, the taps category and a
+brand were compared byte for byte with the theme without this family: the same.
+
+**Not built here.** Zucchetti Octo X's configurator: the standing decision of 2026-11-22 put it inside its collection
+page, but its data (`prototype-data/octo-x.json` of the earlier build) is not in this repository's records, and Octo X
+had no designed page in the pack. Its page shows its models as every tap collection does. For the owner.
+
+**Who.** The owner chose the design and asked for the build. The reading and the build are the session's, **awaiting
+the owner**.
+
 ## D-040 · 2026-12-14 · GPT's designs for the tile product sheet, the tap collection and the tap category
 
 **Decided.** The owner chose GPT's proposals for three page families, and a build session merged them on his

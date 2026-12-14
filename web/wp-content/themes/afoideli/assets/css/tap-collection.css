@@ -357,6 +357,7 @@ html:has(.nt dialog[open]) { overflow: hidden; }
 .nt-metals:disabled .nt-alias { overflow-wrap: anywhere; }
 /* A finish without a swatch picture: the theme's dot grid in the disc; its words stay for screen readers, the disc
    being too small to print them, and the finish's name stands beside it. */
+.nt-disc.ad-media--empty { border-radius: 50%; }
 .nt-disc.ad-media--empty .ad-media__msg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* A model without a picture is a line of its name, with its save button under it (docs/rules/design.md, Pages). */
 .nt-item .nt-cardsave { margin-top: var(--space-3); align-self: flex-start; }

@@ -91,6 +91,14 @@
 			"command": "wp afd import --collection=ceramica-sant-agostino-lunaris"
 		},
 		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=fantini-nostromo"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=treemme-aurelia"
+		},
+		{
 			"step": "runPHP",
 			"code": "<?php require '/wordpress/wp-load.php'; delete_transient( 'pll_activation_redirect' );"
 		},
