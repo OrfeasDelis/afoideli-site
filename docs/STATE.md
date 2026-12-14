@@ -112,6 +112,7 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 | Check | Result |
 | --- | --- |
+| The product sheet for tile products (D-041 to D-046), on `product-sheet-build`, 14 December 2026: a test site of its own (WordPress 7.2, SQLite, Polylang 3.9.3, `WP_ENVIRONMENT_TYPE` staging, all records imported: 1,247 created, 0 failed), Chrome without a window | All 551 tile products in both languages over HTTP without script: 1,102 pages answer 200 from the template, one `h1` each, every finish's name and all 5,998 codes in the HTML, canonical without a query, `hreflang` el, en and x-default, a description, `noindex, nofollow` in meta and `X-Robots-Tag`, one JSON-LD block that parses and names no offer, price, availability, rating or GTIN, every `img` with an `alt`. 400 products of other categories: not the template, the page they had. With script, on all 1,102 pages at 390 px (pictures held back): no console error, no sideways scroll, the script's chosen finish equal to the server's, and on the Greek pages every finish clicked. The pilot at 390 px in Greek and 1440 px in English, 24 scripted checks each, none failed: Mattone changes the picture, its alt, the readout, the address (`?cod=781829`), the other language's link, the saved list and the copied line; the request's chip carries 781829 once; the viewer opens, the arrow steps to Amaranto, Escape closes it and returns focus; the room's link returns to Rosato; `?cod=999` and two `cod` show the notice on Rosato; `?cod=781831#enquiry` opens with the article in the band; the arrow keys move through the palette. A request with 781830 sent from the Greek and the English pilot, the mail (caught on the test site) naming «Florim Modulo listello · Amaranto · 30x30 · 9 mm · Ματ · 781830». The pilot beside the proposal at 390 and 1440 px in both languages and in the state Mattone: "The product sheet's differences from the proposal". The sparse records of the specification looked at, at 390 and 1440 px. `php -l` on the 48 PHP files of the theme and the plugin: no errors. `npm run check`: 1,252 records no problems; `product-sheet is a draft`, 2 locks no problems; 95 test files and 1,440 tests pass |
 | `npm run locks:pin` on D-038, on `tile-collection-picture`, 14 December 2026 | `locks:pin: tile-collection is locked (version 2, D-038, 2026-12-14): 6 files pinned in docs/locks/tile-collection.json` |
 | `npm run check` after that pin | `content:check: 1252 files, no problems (stage: review)`; `locks:check: tile-collection is locked (version 2, D-038): 6 files pinned`; `locks:check: 1 lock(s), no problems`; `Test Files  95 passed (95)`, `Tests  1440 passed (1440)`. `node scripts/export-schemas.ts --check` passes. `php -l` on the 46 PHP files: no errors (PHP 8.3.6) |
 | D-038, by the session that built it (a test site: WordPress 7.2, SQLite, Polylang 3.9.3, labelled staging, all records; Chrome without a window) | `wp afd import`: 1,247 created, 0 failed; `wp afd verify` passes with its one warning. 97 scripted checks, none failed. SensiTerre at 390 and 1440 px, Greek and English: Sabbia Naturale, Grana, Rigatino, Cannettato, then Mattone (keeps Cannettato) and Cotone (its first texture), each its own swatch, painted, the link and the viewer's bar the same. Lunaris: White in Nat, Kry and Plissè, a change of colour keeping the surface; Le Reverse: all 12 pairs, the 4 that are the swatch with no surface in the alt. A selection's address fetched without script holds the surface's picture; five wrong or half addresses the first selection's. kronos-crush, kronos-talco, kronos-giant, mutina-din, kronos-block and florim-i-filati (34 colours clicked) at 390 px: no console error, no sideways overflow. The viewer and the keyboard; the comparison, Reset and the saved list (Lunaris White Kry's picture in the list). With the store's answer delayed 1.5 s the frame showed its ground in all 10 samples, never the tile chosen before; under reduced motion no fade; a failed picture the placeholder. Widths 320, 360, 390, 600, 760, 761 and 1050 px |
@@ -267,6 +268,9 @@ Say these plainly to the owner. None of them has run.
   against the page; it names no product, offer, price, availability, rating, GTIN or code.
 - **A real email.** No mail leaves the build machine; what `wp_mail` was given was read instead.
 - **Safari, Firefox, a phone, a screen reader.** Only Chrome without a window.
+- **The product sheet (D-041 to D-046) beyond the test site.** Not seen on a real phone, in Safari or Firefox, by
+  touch, with a screen reader, through a pull request's preview link, or in a structured-data validator. The
+  clipboard was tried with permission granted only; the fallback (text left selected) was not seen.
 - **D-038 on a real phone.** The tile picture was seen in Chrome without a window only: at phone widths, and once
   with Chrome's own imitation of a touch phone. Not on a real phone, not by finger, not in Safari or Firefox, not
   with a screen reader. The frame's height is set in `svh`, half the screen with the browser's bars showing; how
@@ -277,11 +281,23 @@ Say these plainly to the owner. None of them has run.
 - **Three approved designs, none built yet** (D-040). Each is a proposal the owner merged on 14 December 2026; its
   build is steps 2 to 6 of `docs/page-workflow.md`, then its lock.
   - The product sheet, for tile products: GPT's proposal, `docs/design/proposals/product-sheet/`, merged as #16
-    (`b793651`), drawn on Modulo listello in Greek and in English. Its notes say it changes no rule.
+    (`b793651`), drawn on Modulo listello in Greek and in English. Its notes say it changes no rule. **Built**, steps 2 to
+    6, on `product-sheet-build` (below).
   - The tap collection: GPT's proposal, `docs/design/proposals/tap-collection/`, merged as #17 (`761ff0d`), drawn on
     Fantini Nostromo.
   - The tap category: GPT's proposal, `docs/design/proposals/tap-category/`, merged as #20 (`c291e0f`), drawn on
     `/categories/taps/` with Fantini Nostromo as the pilot.
+- **The product sheet for tile products: built, awaiting the owner's merge** (D-041 to D-046), on the branch
+  `product-sheet-build`, pull request "Product sheet: built from GPT's design for tile products". The specification
+  `docs/design/pages/PRODUCT_SHEET.md`; the draft lock `docs/locks/product-sheet.md` and `.json` (one slot, the pilot,
+  D-046); the template `inc/product-sheet.php`, `views/product-sheet.php`, `assets/css/product-sheet.css`,
+  `assets/js/product-sheet.js`. Every product whose `category`, or else its collection's, is `tiles` (551) is drawn
+  from its record at `/products/<slug>/` and `/en/products/<slug>/` (D-041); every other product keeps its page. The
+  router asks the families through the filter `afoideli_family_route` (D-042: `inc/router.php`, `functions.php`); the
+  request band names a tile product and a chosen article `?cod=` (D-045: `inc/enquiry/site.php`). No schema, record,
+  plugin or blueprint change. Two other builds were made at the same time on their own branches: the tap collection
+  and the tap category. The three are merged one at a time, each followed by its lock (`npm run check` allows one draft
+  lock on `main`).
 - **The tap product sheet has no design.** The owner wants it designed anew, in a session of its own (D-040). Until
   it is built, a tap product keeps the page it has.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
@@ -357,6 +373,31 @@ height in every state. For the owner, in the pull request.
 15. **«Λεπτομέρεια» is gone** (D-038), the picture being its own link at every width. While «Επαναφορά» is hidden, the
     chosen colour's heading row is 21 px shorter on a phone than the proposal's.
 
+## The product sheet's differences from the proposal
+
+Seen on the test site with script on and off, at 390 and 1440 px, in Greek and in English, beside the proposal in
+`npm run preview`; also in the state «Mattone» at 390 px. The pages are the same height on both sides at both widths
+and in both languages (2,397 px at 1440, 2,649 px Greek and 2,669 px English at 390). For the owner, in the pull
+request.
+
+1. **Sizes read «30x30»**, as the record stores them, in the facts, the room's line, the copied line and the saved
+   list; the proposal wrote «30x30 cm». The size guides keep «30 cm» (D-046).
+2. **The room's Sabbia line** reads «120x120 cm · Matte - R10 + PTV · 781531», the surface as the collection's table
+   prints it; the proposal wrote «Matte».
+3. **The title** is `Modulo listello · SensiTerre · Florim · Αφοί Δελή`; the proposal carries the pack's
+   `Modulo listello · Αφοί Δελή Ε.Ε.` (D-044).
+4. **Other products' pictures** are contained with the 8% inset and have no guides; only the pilot is framed as the
+   proposal frames it (D-046).
+5. **Without script**, «Ζητήστε δείγματα» links to `?cod=781828#enquiry`, and a wrong code's notice is printed by the
+   server; the proposal's link was `#enquiry` and its notice came from its script.
+6. **With script**, «Ζητήστε δείγματα» stays on the page and scrolls to the band, so that a page opened with a wrong
+   code is not loaded again; the language links are the site's addresses (`/en/products/…/?cod=…#sheet`), where the
+   proposal's point to `en.html`.
+7. **Only on other records** (D-043): a surface under each finish's name, a second table of key facts, the record's
+   sentence under the title, crossed-out or «Κατόπιν ερωτήματος» finishes, no chooser for a product without finishes.
+8. **Otherwise the same**: the trail, the title row, the picture and its guides, the readout, the four colours with
+   their codes, the facts, the actions, the room and its two links, the band, the viewer.
+
 ## The theme
 
 The owner's theme is here as the baseline (D-016). It prints the pages of the 13 pilot collections from its pack
@@ -368,7 +409,10 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner merges this branch's pull request**, which records D-039 and D-040.
+1. **The product sheet for tile products: the owner looks at its build pull request and merges it**, then its lock
+   (step 7: D-NNN with his words, `docs/locks/product-sheet.md` completed, `npm run locks:pin -- product-sheet`). The
+   tap collection and the tap category were built in parallel on their own branches; the three are merged one at a
+   time, each followed by its lock.
 2. **The tap product sheet's design** (step 1 of `docs/page-workflow.md`), in a new session, as the owner said: "we
    build the specific faucet layout product page anew in another session". By D-019 a designer model makes the
    proposal, in a folder of its own beside `product-sheet/` (the name, for example `tap-product`, is his or the
@@ -478,6 +522,14 @@ Phase 1. It does not block the design work.
     Claude is to design again stays open: D-039 reads his request as made once, and `CLAUDE.md` is unchanged.
 24. **The tap product sheet's family name and designer** (D-040): who designs it, and whether it is a family of its
     own (`tap-product`) or a second layout of the product sheet.
+25. **The product sheet's size guides and framing** (D-046): a field for a reviewed front view, so that the pilot's
+    slot goes, or the guides go and the pilot is contained like the other 550.
+26. **A unit on the products' sizes**: 394 of the 519 rows of tile products store a size without a unit («30x30»). The
+    sheet shows them as stored; adding «cm» is a change of the records.
+27. **The product sheet's title, description and structured data** (D-044): the patterns, and a `Product` with no offer
+    (not eligible for Google's product snippets).
+28. **The product sheet's build choices** (D-043): the finishes' order, the product's own picture for a finish with
+    none, the second table of key facts, the product's own files not listed, among others.
 
 ## Known gaps in what exists
 
