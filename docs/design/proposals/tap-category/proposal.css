@@ -1,1 +1,183 @@
-/* The proposal's own styles. They load after the theme's, so they win. The theme's files are not changed. */
+/* Tap category. The frame, shortlist and assistance band retain the theme styles. */
+.site-main:has(> .tc) { padding-top: var(--space-3); }
+.tc { font-variant-numeric: tabular-nums; }
+.tc :is(button, a, input, select, summary, .tc-details, [role=tabpanel]) {
+  scroll-margin-block: calc(var(--header-h) + var(--space-3));
+}
+.tc:not(.is-ready) .tc-js,
+.tc .tc-details:not(:target),
+.tc.is-ready .ad-card .tc-details { display: none; }
+.tc:not(.is-ready) .tc-panel { margin-top: var(--s-block); }
+.tc:not(.is-ready) .tc-panel h2 { margin-bottom: var(--s-row); }
+.tc:not(.is-ready) .tc-details:target { position: relative; z-index: 3; }
+.tc:not(.is-ready) .ad-savebtn { display: none; }
+
+.tc .crumb { margin: 0; padding: 0; }
+.tc .crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  min-width: var(--size-touch);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+.tc-intro { display: grid; gap: var(--space-5); margin: var(--space-2) 0 var(--space-6); }
+.tc-heading h1 { font-weight: var(--weight-regular); }
+.tc-heading p { max-width: 46ch; margin-top: var(--space-3); text-wrap: pretty; }
+.tc-heading a { text-decoration-line: underline; text-underline-offset: var(--space-1); text-decoration-thickness: var(--border-hairline); }
+.tc-heading a:hover { color: var(--color-text-secondary); }
+.tc-uses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.tc-use, .tc-views button {
+  min-height: var(--size-touch);
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+  background: none;
+  border: none;
+  transition: color var(--duration-fast) var(--easing-standard);
+}
+.tc-use { display: grid; justify-items: center; gap: var(--space-2); }
+.tc-use .ad-media { display: block; width: 100%; }
+.tc-use .ad-media img { transition: transform var(--hover-scale-duration) var(--ease-image); }
+.tc-use:hover img { transform: scale(var(--hover-scale)); }
+.tc-use .tc-label { font-size: var(--text-base); font-weight: var(--weight-medium); padding-bottom: var(--space-1); }
+.tc-use:hover .tc-label,
+.tc-use[aria-pressed=true] .tc-label { box-shadow: inset 0 calc(-1 * var(--border-strong)) var(--color-selected); }
+.tc-use[aria-pressed=true] .ad-media { outline: var(--border-strong) solid var(--color-selected); outline-offset: calc(-1 * var(--border-strong)); }
+
+.tc-tools, .tc-views { display: flex; align-items: center; }
+.tc-tools { border-bottom: var(--border-hairline) solid var(--color-border-subtle); justify-content: space-between; }
+.tc-views { gap: var(--space-4); }
+.tc-views button {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: baseline;
+  padding-block: var(--space-3);
+  font-size: var(--t-lead);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-secondary);
+}
+.tc-views .ad-caption { align-self: flex-start; font-size: var(--label-size); }
+.tc-views [aria-selected=true], .tc-views button:hover { color: var(--color-text-primary); }
+.tc-views [aria-selected=true]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(-1 * var(--border-hairline));
+  height: var(--border-strong);
+  background: var(--color-selected);
+}
+.tc #filters { gap: var(--space-2); padding-inline-end: var(--space-2); }
+.tc #criteria {
+  padding-block: var(--space-5);
+  display: grid;
+  gap: var(--space-4) var(--gap);
+  align-items: end;
+  border-bottom: var(--border-hairline) solid var(--color-border-subtle);
+}
+.tc-makers { display: grid; grid-template-columns: 1fr 1fr; }
+.tc .ad-input, .tc .ad-field { min-width: 0; }
+.tc #apply { justify-self: start; }
+.tc-active {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.tc .ad-chiprow, .tc .ad-chip { min-width: 0; overflow-wrap: anywhere; }
+.tc .ad-chip { border-radius: var(--radius-xs); }
+.tc .ad-chip::after { content: "×"; }
+.tc #empty, .tc #unassigned { margin-block: var(--s-block); }
+.tc-panel { margin-top: var(--space-4); }
+.tc .ad-grid { column-gap: var(--gap-tight); }
+.tc .ad-card { border: none; padding: 0; }
+.tc .ad-savebtn { top: var(--space-2); right: var(--space-2); border-color: var(--color-border-control); }
+.tc .ad-card__name a { display: flex; gap: var(--space-2); justify-content: space-between; align-items: center; }
+.tc .ad-card--collection .ad-card__name a::before { content: var(--fb-go-mark); order: 1; font-size: var(--t-lead); }
+.tc .ad-card--model .ad-card__name { font-variant-numeric: tabular-nums; hyphens: none; }
+.tc .ad-card--model .ad-card__desc { display: block; color: var(--color-text-primary); }
+.tc .ad-card__body { flex-grow: 1; }
+.tc .ad-facts { margin-top: 14px; }
+.tc .ad-card--model .ad-card__body { display: grid; grid-template-rows: auto auto 1fr auto; }
+.tc .ad-card--model .ad-media img { padding: 8%; }
+.tc .ad-card[data-set="fantini-nostromo"] .ad-media--4x5 img { object-position: 37% center; }
+.tc .tc-bottom { display: flex; gap: var(--space-4); justify-content: center; align-items: center; margin-top: var(--s-block); }
+.tc .ad-media--empty .ad-media__msg { text-align: center; padding-inline: var(--space-1); }
+
+/* In-page previews for destinations that the reduced WordPress pack cannot serve. */
+.tc-preview {
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  width: min(100% - var(--space-6), 58rem);
+  max-width: none;
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: none;
+  padding: 0 var(--space-5) var(--space-6);
+  margin: auto;
+}
+.tc-preview::backdrop { background: var(--color-scrim); }
+html:has(.tc-preview[open]) { overflow: hidden; }
+.tc-preview .tc-details > a { justify-self: start; }
+.tc-preview form {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: end;
+  padding-block: var(--space-1);
+  z-index: 1;
+  background: var(--color-surface-page);
+}
+.tc-content { display: grid; align-items: start; gap: var(--space-6); }
+.tc-content .ad-media { width: min(100%, 30vh); justify-self: center; }
+.tc-content h2 { margin-block: var(--space-2) var(--space-3); overflow-wrap: anywhere; }
+.tc .tc-preview .tc-details { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+.tc-links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.tc-details summary { cursor: pointer; min-height: var(--size-touch); padding-block: var(--space-3); text-decoration: underline; }
+.tc-details li {
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+}
+.tc-details bdi { color: var(--color-text-secondary); overflow-wrap: anywhere; }
+
+@media (max-width: 480px) {
+  .tc-use .tc-label { font-size: var(--label-size); }
+}
+@media (min-width: 761px) {
+  .tc-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gap);
+    align-items: center;
+    margin: var(--space-3) 0 var(--space-8);
+  }
+  .tc-heading p { margin-top: var(--space-5); }
+  .tc-uses { gap: var(--gap-tight); }
+  .tc-use { gap: var(--space-3); }
+
+  .tc-views { gap: var(--space-8); }
+  .tc-views button { font-size: var(--t-card); gap: var(--space-2); }
+  .tc-panel { margin-top: var(--space-6); }
+  .tc #criteria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tc-makers { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+  .tc #criteria fieldset { grid-column: 1 / -1; }
+  .tc .ad-savebtn { top: var(--space-4); right: var(--space-4); }
+  .tc .ad-card__desc { font-size: var(--text-base); color: var(--color-text-primary); }
+  .tc-preview { padding-inline: var(--space-8); padding-bottom: var(--space-8); }
+  .tc-content { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+  .tc-content .ad-media { position: sticky; top: var(--space-16); width: 100%; }
+}
+@media (min-width: 1051px) {
+  .tc-intro { margin-block: var(--space-3) var(--space-8); }
+  .tc-uses { max-width: 38rem; justify-self: end; width: 100%; }
+  .tc #criteria { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-6); }
+  .tc #criteria fieldset { grid-column: auto; }
+  .tc .ad-facts { font-size: var(--text-base); }
+}
