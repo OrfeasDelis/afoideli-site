@@ -1,0 +1,282 @@
+/*
+ * The product sheet, for tile products (docs/design/pages/PRODUCT_SHEET.md), loaded on that family's pages only, after
+ * the theme's sheets (inc/product-sheet.php). The first part is the approved proposal's sheet,
+ * docs/design/proposals/product-sheet/proposal.css, carried over unchanged. The second part, under "Build", styles what
+ * the build added where a record holds more than the pilot shows, and the picture of a product whose front views were
+ * not reviewed: contained with the system's inset, without the size guides (D-046). Each rule there is listed for the
+ * owner.
+ */
+
+/* The product sheet. The header, request band, footer and type come from the theme. */
+.ps-wrap {
+  --hairline: var(--border-hairline) solid var(--color-border-subtle);
+}
+.ps-wrap :is(a, button, input, [tabindex], [id]) { scroll-margin-block: var(--space-3); }
+.ps-wrap :is(.ad-btn, .ad-arrowlink, .ps-caption a)::after {
+  font-family: "DejaVu Sans", "Segoe UI Symbol", "Apple Symbols", sans-serif;
+}
+.ps-wrap .crumb { padding: 0; margin: 0 0 var(--space-2); }
+.ps-wrap :is(.crumb a, .crumb button, .ps-maker a, .ps-originals a) {
+  display: inline-flex;
+  min-height: var(--size-touch);
+  min-width: var(--size-touch);
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+  text-decoration-thickness: var(--border-hairline);
+}
+.ps-wrap .crumb button { justify-content: center; }
+.ps-title, .ps-sheet, .ps-room { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ps-wrap :is(h1, .type-h2) { font-weight: var(--weight-regular); letter-spacing: var(--display-tracking); }
+.ps-title h1 { font-size: var(--t-section); }
+.ps-credit, .ps-actions, .ps-tools, .ps-bar, .ps-originals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+.ps-maker { color: var(--color-text-secondary); }
+.ps-maker a { color: var(--color-text-primary); }
+.ps-sheet { row-gap: var(--s-row); align-items: center; }
+.ps-panel { min-width: 0; container: panel / inline-size; }
+
+/* All four front views share the same blank studio border. Frame the complete piece
+   and its shadow, with the nominal measurements outside it. See NOTES for other photos. */
+.ps-open, .ps-room-photo {
+  isolation: isolate;
+  display: block;
+  position: relative;
+  aspect-ratio: var(--aspect-editorial);
+  background: var(--card-media-bg);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.ps-piece { position: absolute; inset: 0; }
+.ps-piece img, .ps-zoom:not(.is-room) img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -51.4%);
+  height: 165%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.ps-expand {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  color: var(--color-text-primary);
+  background: var(--color-surface-page);
+}
+.ps-open:has(.ad-media--empty) :is(.ps-measure, .ps-expand),
+.ps-room-photo.ad-media--empty .ps-expand { display: none; }
+.ps-measure {
+  position: absolute;
+  width: 45.33%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+}
+.ps-across { left: 50%; top: 8%; transform: translate(-50%, -50%); }
+.ps-down { left: 21%; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); }
+.ps-measure::before, .ps-measure::after {
+  content: "";
+  flex: 1;
+  height: var(--space-2);
+  border-inline-start: var(--border-hairline) solid var(--color-border-control);
+  background: linear-gradient(var(--color-border-control), var(--color-border-control)) center / 100% var(--border-hairline) no-repeat;
+}
+.ps-measure::after { transform: rotate(180deg); }
+
+/* One radio per documented article. The four codes stay printed without script. */
+.ps-readout { display: flex; justify-content: space-between; gap: var(--gap-tight); align-items: end; }
+.ps-readout > p { display: grid; gap: var(--space-1); }
+.ps-readout > p:last-child { text-align: right; }
+.ps-readout .ps-current { font-size: var(--t-card); }
+.ps-readout .ps-code { font-weight: var(--weight-regular); }
+.ps-chooser { min-width: 0; padding: 0; margin: var(--s-row) 0 var(--space-3); border: 0; }
+.ps-chooser legend { padding: 0; margin: 0 0 var(--space-3); }
+.ps-palette { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-tight); }
+.ps-choice { position: relative; display: block; min-width: 0; }
+.ps-choice:has(input:not([hidden])) { cursor: pointer; }
+.ps-square, .ps-chip { display: block; aspect-ratio: var(--aspect-swatch); background: var(--card-media-bg); }
+.ps-colour { display: block; margin-top: var(--space-2); }
+.ps-number { display: block; color: var(--color-text-secondary); }
+.ps-tick {
+  display: none;
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: var(--space-1);
+}
+.ps-tick .ad-icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.ps-choice:has(:checked:not([hidden])) .ps-square {
+  outline: var(--border-strong) solid var(--color-selected);
+  outline-offset: 2px;
+}
+.ps-choice:has(:checked:not([hidden])) .ps-colour { font-weight: var(--weight-semibold); }
+.ps-choice:has(:checked:not([hidden])) .ps-tick { display: block; }
+.ps-choice:has(input:not([hidden])):hover .ps-colour { text-decoration: underline; text-underline-offset: var(--space-1); }
+.ps-choice:has(:focus-visible) { outline: var(--border-strong) solid var(--color-focus-ring); outline-offset: var(--space-2); }
+.ps-wrap .ad-media--empty { display: grid; }
+.ps-square.ad-media--empty .ad-media__msg, .ps-chip.ad-media--empty .ad-media__msg { padding: 0; max-width: 100%; overflow-wrap: anywhere; }
+.ps-spec .ad-table :is(th,td) { width: 33.333%; vertical-align: middle; padding: var(--space-3) var(--space-2) 0 0; }
+.ps-spec .ad-table th { border: 0; }
+.ps-spec .ad-table td { font-size: var(--text-base); padding-block: var(--space-1) var(--space-3); white-space: nowrap; }
+.ps-spec .ad-table :first-child:is(th,td) { position: sticky; left: 0; background: var(--color-surface-page); }
+.ps-spec .ad-table :last-child:is(th,td) { padding-right: 0; }
+.ps-actions { margin-top: var(--space-3); }
+.ps-tools .ad-arrowlink { color: var(--color-text-secondary); }
+.ps-feedback { position: relative; }
+.ps-warning, .ps-copied { display: flex; align-items: center; gap: var(--space-2); }
+.ps-copied { position: absolute; }
+.ps-warning { margin-bottom: var(--space-3); }
+.ps-actions .ad-btn, .ps-tools .ad-btn { min-width: var(--size-touch); }
+.ps-save .ps-add, .ps-save .ps-saved { display: none; }
+@container panel (max-width: 24rem) {
+  .ps-save span:first-of-type { display: none; }
+  .ps-save[aria-pressed=false] .ps-add, .ps-save[aria-pressed=true] .ps-saved { display: inline; }
+}
+@container panel (max-width: 20rem) {
+  .ps-object { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+.ps-manual textarea { display: block; width: 100%; padding: var(--space-2); background: var(--color-surface-subtle); border: var(--border-control) solid var(--color-border-control); }
+
+/* Each room has its own credits. The current colour never rewrites them. */
+.ps-room {
+  margin-top: var(--s-block);
+  border-top: var(--hairline);
+  padding-top: var(--s-block);
+  gap: var(--s-row);
+}
+.ps-room-photo:focus-visible { outline-color: var(--color-focus-ring-inverse); outline-offset: -5px; }
+.ps-caption p { margin-bottom: var(--space-3); }
+.ps-caption a {
+  display: grid;
+  grid-template-columns: var(--size-swatch) minmax(0, 1fr) auto;
+  gap: var(--gap-tight);
+  align-items: center;
+  padding-block: var(--space-3);
+  border-top: var(--hairline);
+}
+.ps-caption a:last-child { border-bottom: var(--hairline); }
+.ps-caption a::after { content: var(--fb-go-mark); }
+.ps-caption .type-body-sm { display: block; color: var(--color-text-secondary); margin-top: var(--space-1); }
+.ps-caption a:hover .ad-link { text-decoration-thickness: var(--border-strong); }
+
+/* Native dialog. The selection is shared with the sheet behind the viewer. */
+.ps-viewer {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  border: none;
+  padding: var(--space-3) var(--g);
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+}
+html:has(.ps-viewer[open]) { overflow: hidden; }
+.ps-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--space-2); }
+.ps-zoom { position: relative; overflow: hidden; container-type: size; isolation: isolate; }
+.ps-zoom:not(.is-room) { background: var(--card-media-bg); }
+.ps-zoom:not(.is-room) img { width: min(203cqw, 203cqh); height: auto; }
+.ps-zoom.is-room img { object-fit: contain; }
+.ps-controls { display: flex; align-items: center; justify-content: center; gap: var(--gap); }
+.ps-viewer button {
+  display: grid;
+  place-items: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  background: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+.ps-viewer button:hover { background: var(--color-surface-sunken); }
+
+@media (min-width: 761px) {
+  .ps-title, .ps-sheet {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--gap);
+  }
+  .ps-title { align-items: end; margin-block: var(--space-3) var(--s-row); }
+  .ps-title h1 { font-size: var(--t-display); }
+  .ps-open { aspect-ratio: var(--aspect-model-card); }
+  .ps-open .ps-measure { width: 68%; }
+  .ps-open .ps-down { left: 8%; }
+  .ps-room {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: 1fr auto;
+    column-gap: var(--gap);
+  }
+  .ps-room-photo { grid-area: 1 / 2 / 3; align-self: center; }
+  .ps-room h2 { align-self: start; }
+  .ps-caption { align-self: end; }
+}
+@media (min-width: 1051px) {
+  .ps-title, .ps-sheet { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .ps-title { margin-block: var(--s-row); }
+  .ps-open { aspect-ratio: var(--aspect-editorial); }
+  .ps-open .ps-measure { width: 45.33%; }
+  .ps-open .ps-down { left: 21%; }
+  .ps-readout .ps-current { font-size: var(--t-section); }
+  .ps-panel, .ps-credit { padding-inline: var(--gap-tight); }
+  .ps-room { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .ps-room-photo { margin-left: var(--gap-tight); }
+  .ps-actions { margin-block: var(--s-row) var(--space-2); }
+  .ps-expand { top: var(--space-4); right: var(--space-4); }
+}
+
+/* ---- Build: pieces the proposal does not draw, in its own terms. ---- */
+
+/* The product's picture (D-046): contained in its frame with the system's 8% inset (docs/rules/design.md, imagery:
+   isolated products are contained and never cropped), as .ad-media--contain draws it. Only a reviewed front view (the
+   lock's slots, .is-reviewed) is framed as the proposal frames the pilot's, past its studio margin, with its guides. */
+.ps-open:not(.is-reviewed) .ps-piece img {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  padding: 8%;
+  box-sizing: border-box;
+  transform: none;
+  object-fit: contain;
+}
+.ps-zoom:not(.is-room):not(.is-reviewed) img { left: 0; top: 0; width: 100%; height: 100%; transform: none; object-fit: contain; }
+.ps-piece.ad-media--empty, .ps-zoom.ad-media--empty { display: grid; place-items: center; }
+.ps-open:not([href]) { cursor: default; }
+.ps-open:not([href]) .ps-expand { display: none; }
+
+/* The record's sentence, where the maker prints one (the pilot has none). */
+.ps-lead { max-width: var(--layout-measure, 65ch); color: var(--color-text-primary); margin-top: var(--space-2); }
+@media (min-width: 761px) { .ps-lead { grid-column: 1 / -1; } }
+
+/* A finish's surface where the record names one per finish (`finishes[].group`), under its name and in the readout. */
+.ps-group { display: block; color: var(--color-text-secondary); }
+.ps-current-group { display: block; color: var(--color-text-secondary); }
+
+/* A finish the maker marks unavailable, or leaves unconfirmed (docs/rules/content.md: options have three states). */
+.ps-state { display: block; color: var(--color-text-secondary); }
+.ps-choice.is-unavailable .ps-square { opacity: .45; }
+.ps-choice.is-unavailable .ps-colour { text-decoration: line-through; }
+
+/* More than four finishes wrap four across; a palette of many stays a grid, never a slider. */
+.ps-palette { row-gap: var(--space-3); }
+
+/* The key facts that are neither size, thickness nor surface: label and value, under the facts table. */
+.ps-more { margin-top: var(--space-2); }
+.ps-more .ad-table :is(th, td) { vertical-align: top; padding: var(--space-2) var(--space-2) var(--space-2) 0; text-align: left; }
+.ps-more .ad-table th { width: 33.333%; color: var(--color-text-secondary); font-weight: var(--weight-regular); }
+
+/* The notice of a wrong code: its words in a span, so the script can rewrite them beside the icon. */
+.ps-warning span { display: inline; }
