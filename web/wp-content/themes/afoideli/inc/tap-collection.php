@@ -3,8 +3,8 @@
  * The tap collection page family (docs/design/pages/TAP_COLLECTION.md): every collection whose record has
  * `category: taps`, drawn from its record and its products' records at /collections/<slug>/ and /en/collections/<slug>/.
  *
- * It joins the theme as the tile collection family does (D-030, D-050): the router asks afoideli_tapcoll_route() after
- * afoideli_tc_route() and before the pack; the hit names afoideli_tapcoll_page(), which builds a page record of the
+ * It joins the theme as the tile collection family does (D-030, D-050): the router's filter afoideli_family_route
+ * asks afoideli_tapcoll_route() where afoideli_tc_route() found nothing, before the pack; the hit names afoideli_tapcoll_page(), which builds a page record of the
  * pack's shape (key, lang, head, css, pre, main, post, islands), printed by views/pack-page.php. The frame is the
  * language's /__frame; `main` is views/tap-collection.php; the request band is views/enquiry-band.php. The head tags are
  * the theme's, built here (D-031's road, D-053).
@@ -190,6 +190,18 @@ function afoideli_tapcoll_route( $request ) {
 	$hit = $found[ $slug ];
 	return null !== $hit && in_array( $request['lang'], $hit['langs'], true ) ? $hit : null;
 }
+
+/**
+ * The router's filter afoideli_family_route (inc/router.php): a tap collection where no family before it answered.
+ *
+ * @param array|null $family  The answer so far.
+ * @param array      $request afoideli_current_request().
+ * @return array|null
+ */
+function afoideli_tapcoll_family_route( $family, $request ) {
+	return null !== $family ? $family : afoideli_tapcoll_route( $request );
+}
+add_filter( 'afoideli_family_route', 'afoideli_tapcoll_family_route', 10, 2 );
 
 /**
  * The record a slug names and the languages it is published in; null when it is not a published tap collection.

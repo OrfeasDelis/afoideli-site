@@ -62,11 +62,12 @@ It shows the pack, not the imported records: a page family that has been built i
 
 Open `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/OrfeasDelis/afoideli-site/main/blueprint.json`
 on a phone or a computer. Playground starts a WordPress inside the browser and builds a small site from `main`: the
-records (`content/` and `schema/`), Polylang from wordpress.org, the plugin, `wp afd setup`, eight collections imported,
-then the theme. It opens on the pilot, `/collections/florim-sensiterre/`, in about a minute. The eight collections are
-the pilot, `kronos-crush`, `kronos-talco`, `kronos-giant` and `florim-i-filati` (D-034),
-`ceramica-sant-agostino-lunaris`, whose tile picture changes with the surface of the chosen article (D-038), and the
-tap collections `fantini-nostromo` and `treemme-aurelia` (D-057). Any of
+records (`content/` and `schema/`), Polylang from wordpress.org, the plugin, `wp afd setup`, six collections imported,
+then the theme. It opens on the pilot, `/collections/florim-sensiterre/`, in about a minute. The six collections are
+the pilot, `kronos-crush`, `kronos-talco`, `kronos-giant` and `florim-i-filati` (D-034), and
+`ceramica-sant-agostino-lunaris`, whose tile picture changes with the surface of the chosen article (D-038). It also
+imports the six tap collections and the 31 tap products of no collection, for `/categories/taps/` (D-067) and for the
+tap collection pages, among them `fantini-nostromo` and `treemme-aurelia` (D-057). Any of
 them opens by typing its address in the bar at the bottom of the preview; add `/en` in front for English. Pages of
 collections that were not imported fall back to the theme's pack or to "Not found". Nothing is saved: closing the tab
 ends it. The pictures come from the picture store, so it needs the internet. It works only while this repository is
@@ -179,8 +180,10 @@ your computer, in the `.media-upload` folder. Without the `.bat`: `npm run media
 
 ## Locking a page family
 
-**Run once on a real family**: the tile collection page, on 13 December 2026 (D-037). It printed
-`locks:pin: tile-collection is locked (version 1, D-037, 2026-12-13): 6 files pinned in docs/locks/tile-collection.json`.
+**Run on two real families**: the tile collection page, on 13 December 2026 (D-037), which printed
+`locks:pin: tile-collection is locked (version 1, D-037, 2026-12-13): 6 files pinned in docs/locks/tile-collection.json`;
+and the taps category page, on 14 December 2026 (D-068), which printed
+`locks:pin: tap-category is locked (version 1, D-068, 2026-12-14): 6 files pinned in docs/locks/tap-category.json`.
 
 Straight after a family's pull request is merged (step 7 of `docs/page-workflow.md`):
 

@@ -9,6 +9,171 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-068 · 2026-12-14 · The taps category page is approved as built, and is locked
+
+**Decided.** The taps category page is approved as it was built: pull request #25, "Taps category page: built from
+GPT's design", from the branch `tap-category-build`, merge commit `21e4a70`. The family's lock,
+`docs/locks/tap-category.md`, is completed and pinned on this approval (step 7 of `docs/page-workflow.md`), as the
+tile collection's was on D-037.
+
+**The owner's words.** None about this merge. GitHub shows pull request #25 merged by him on 14 December 2026 at
+18:04:49 UTC, 20:04 Athens time. He wrote no comment and no review on #25. Four minutes later, at 20:08 Athens time,
+he wrote in the session "branches have conflicts, what does that mean, how to merge?": that is about pull requests
+#23 (the product sheet) and #24 (the tap collection), which conflict with `main` since #25 was merged, not about
+this page. The checks "Records and pipeline" and "Plugin and theme" passed on `main` at `21e4a70`.
+
+**Why this family is locked first.** The three builds of D-040 were made at the same time, and `npm run check`
+allows one draft lock on `main` at a time. He merged #25 before #23 and #24, so its lock comes first, and neither of
+the other two is merged before this lock is.
+
+**What the merge approved.** The page as built, with the points that #25 left to him as #25 described them. Its
+section "What you still decide" began: "The build does what is written after each point until you say otherwise."
+It listed:
+
+1. the cards' facts (D-061);
+2. the order and the uses' pictures (D-063);
+3. the assistance band's two sentences (D-064);
+4. the title, description and structured data (D-066);
+5. the lock of a page with no records of its own (D-062);
+6. the proposal's two questions: Collections stays the opening view, a typed code moves to Products;
+7. the preview's imports (D-067).
+
+He answered none of them in words. So none is decided by his words. Each stands because his merge approved the page
+as built, and each stays his to change: by a new decision, then a new pin of the lock. The entries D-060 to D-067
+that say **awaiting the owner** are not edited; this entry is what changed for them.
+
+**The lock with no records of its own (D-062).** It is pinned as built: `records: null`, so its `fields`, `collect`
+and `publish.requires` are empty, and its document names in words the record paths the page reads and what a
+collector must supply for it. The lock check's code is not changed. Whether the check should learn a listing's kind
+of lock, one that reads the records of a category without drawing their own pages, is asked of him (`docs/STATE.md`,
+open questions, "The taps category").
+
+**Who.** The owner, by his merge. How the merge was read is the lock session's.
+
+## D-067 · 2026-12-14 · The preview also imports the tap collections and the taps of no collection
+
+**Decided.** `blueprint.json` imports, after the collections of D-034 and D-038, the six tap collections with their
+products (`--collection=` for each) and the 31 Zucchetti tap products that belong to no collection (one step,
+`wp afd import --type=product --only=…`), so that `/categories/taps/` shows in a pull request's preview as on the test
+site. The landing page stays the tile pilot; the category is opened by typing its address. This adds seven steps to
+D-034's list. The preview takes longer to open; how much longer was not measured.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-066 · 2026-12-14 · The taps category's title, description and structured data
+
+**Decided.** As the tile collection's (D-031), the theme prints the head of this family. The title is
+`{Category} · Αφοί Δελή` (`· Afoi Deli` in English): «Μπαταρίες · Αφοί Δελή». The description is the page's sentence
+without its links: «Οι Αφοί Δελή παρουσιάζουν συλλογές μπάνιου των Fantini, Fima, Treemme και Zucchetti.» The
+canonical address is the page's own; `hreflang` names each language the category has a term in, and `x-default` the
+Greek. `og:image` is the first collection's card. The JSON-LD is a `CollectionPage` whose `mainEntity` is an
+`ItemList` of the collections the page opens on (name and address), and a `BreadcrumbList`; nothing sold, no codes.
+`noindex` while the site's stage is not production. The products are not in the `ItemList`: the page opens on the
+collections, and 256 entries would list what is behind a tab.
+
+**Why.** The proposal asked for "translated category and company for title, a short description of the actual range"
+and "one CollectionPage with a truthful ItemList of visible destinations". The category has no `seo` of its own to
+override them.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-065 · 2026-12-14 · The field «Κωδικός ή φινίρισμα» searches what the records hold
+
+**Decided.** Each product card carries, in `data-find`, its name, its key fact «Code», and each option's name in both
+languages and its printed code, as the record holds them; the script compares them with the typed text with case,
+accents, punctuation, symbols and spaces set aside. The proposal also searched Greek names it had added to options the
+record names in English only (Fantini's «Matt Black» as «Μαύρο ματ»): those are not in the records and are not added,
+so «Μαύρο ματ» finds the 34 products whose records name an option so (Snap's among them), and not Nostromo's. The options themselves are not in
+the card's visible HTML: each product's page lists them.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-064 · 2026-12-14 · The taps category's assistance band is the site settings', as the pack holds them
+
+**Decided.** The band under the lists prints the title and sentence the pack's own page of this category carries: the
+site settings `assist.title` and `assist.body`, «[PLACEHOLDER] …» today, with «Κλείστε ραντεβού» to the contact page.
+At the production stage a line still «[PLACEHOLDER] …» is left out (`docs/rules/content.md`). The proposal's two
+sentences («Δείτε τα φινιρίσματα από κοντά» …) were its wording for those placeholders; they are not printed.
+
+**Why.** They are site copy, not this family's labels, and the proposal says they fill the settings. WordPress does not
+import `content/site/settings.json` (`docs/STATE.md`, "Known gaps"), so the settings reach the theme only through the
+pack. If the owner approves the wording, it goes into the settings, and a road from the settings to the theme is a
+change of its own.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-063 · 2026-12-14 · The order of the taps category, and the picture of each use
+
+**Decided.** No field is added (the proposal's "Needs a field" is not decided). Collections stand by `order`, then the
+maker's name, then their name. Products are grouped by collection, in the collections' order, then by maker for those
+of no collection; inside a group by `order`, then the reference in natural order; and the page takes one of each group
+in turn, so that the first rows mix every range and maker, as the proposal's opening view does. A use's shortcut shows
+the first product with that use and a picture, through the groups in their order: today Nostromo's 5002E010B+4400M111A
+and 5002E863B+4400M063A, Slide's F5803N1 and F5802. The proposal chose its four products and its order by hand
+(5002E804F, F5819WX3, F3114/6N, ZOX379, the last a record with `flags`); no record holds that choice.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-062 · 2026-12-14 · The lock of a category page has no records of its own
+
+**Decided.** The draft lock `docs/locks/tap-category.json` has `records: null`, so its `fields`, `collect` and
+`publish.requires` are empty, and its document lists the paths the page reads in words. A category is an entry of
+`content/taxonomy/categories.json`, not a record, and the lock check takes a lock's `records` as the records whose own
+page the family draws, one layout for each type and category. Claiming the collection records of `taps` would stand
+against the tap collection's lock, built at the same time. The layout files are claimed as for any family.
+
+**Who.** The build session, **awaiting the owner**: whether the lock check should learn a listing's kind of lock is a
+question for step 7.
+
+## D-061 · 2026-12-14 · What the taps category's cards show where the proposal's lines are not in the records
+
+**Decided.** The cards show what the records hold; the proposal's own lines are not taken.
+
+1. **A collection's line** is its `summary`, whole. The proposal's shorter lines («Ορείχαλκος ή ανοξείδωτο ατσάλι AISI
+   316/316 L») were its own edits, which its notes ask Afoi Deli to approve.
+2. **A collection's second fact** is its key fact «Finishes» («11 φινιρίσματα»), else its key fact «Designer». The
+   proposal counted finishes where the records do not state a number (Slide 6, Snap 13, Veloce 9, read from text or
+   lists that mix decorations); a count of `colours` would give Veloce 27 and Aurelia 10 where its record withholds the
+   number. So Slide, Snap, Veloce and Aurelia show their designer.
+3. **A product's heading** is its key fact «Code», else its `name`, as the proposal's rule says («Treemme uses the code»).
+4. **A product's facts** are «Προβολή <value>» from its key fact «Spout projection», and «N επιλογές» from the count of
+   its `finishes`. The proposal wrote «φινιρίσματα» for some and «επιλογές» for others by collection, by reading which
+   lists hold handles or decorations; no field says so, and «επιλογές» is true of every list. Treemme's products, with
+   no options, show no fact (the proposal showed the collection's designer).
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-060 · 2026-12-14 · The taps category page is built from GPT's design, through the pack's own road
+
+**Decided.** The taps category, `/categories/taps/` and `/en/categories/taps/`, is drawn from the records of the
+collections and products whose category is `taps`, by one template, in the way the tile collection is (D-030): the
+router asks the family after the tile collection and before the pack, through a filter, `afoideli_family_route`, whose
+answer names its own page builder, and the family builds a page record of the pack's shape that `views/pack-page.php`
+prints. The filter's code lines in `inc/router.php` are the same as those of the product sheet's build (pull request
+#23, open at the same time), so that the two join with only their comments to merge. It answers where the plugin is active and
+the category has a term in the language; otherwise the pack's page stays. Other category pages keep the pack's.
+
+**The owner's words.** "I need the product merge from the gpt suggestion for the single tile product, and the faucets
+from the gpt as well merged. Afterwards we build the specific faucet layout product page anew in another session". He
+wrote it on 14 December 2026 at 16:59 Athens time. After merging the designs and the state pull request #22, at 19:08:
+"ok i merged, build those".
+
+**How it was read.** "Build those" is the builds of the three merged designs, steps 2 to 6 of
+`docs/page-workflow.md`; this entry is the taps category's. The tile product sheet and the tap collection were built at
+the same time by two other sessions, each on its own branch.
+
+**The build's choices, awaiting the owner.** Each is listed in the pull request.
+
+1. **No in-page previews.** The proposal opened a dialog for each record outside the pilot because the pack had no
+   page for it; its notes say to use the real addresses once they exist. In WordPress every collection and product has
+   a page, so each card's name links to it, and the dialog, its fragments and «Προϊόντα συλλογής» are not built.
+2. **The family's prefix is `tcat`** in classes, functions and files, where the proposal wrote `tc`, which is the tile
+   collection's.
+3. **A collection with no product on the page still shows** before any filter; the proposal hid it.
+4. **The proposal's rule that framed Nostromo's photograph** (`object-position: 37%`) named a record; the template
+   reads `media.card.position` instead, which no tap record holds today.
+
+**Who.** The owner chose the design and asked for the build. The reading and the choices are the session's.
 ## D-057 · 2026-12-14 · The preview link also imports two tap collections
 
 **Decided.** `blueprint.json` imports `fantini-nostromo`, the tap collection's pilot, and `treemme-aurelia`, the tap
@@ -158,6 +323,9 @@ them is a tap. 31 more tap products belong to no collection and are not this pag
 collection's and before the pack, and the hit names the function that builds its page record
 (`afoideli_tapcoll_page()`), which `views/pack-page.php` prints. Two shared files changed for it: `inc/router.php`
 (four lines: ask the second family; build a hit's page with the function it names) and `functions.php` (load the file).
+When the taps category (#25, D-060) and the tile product sheet (#23, D-042) were merged first, the router already asked
+the families through the filter `afoideli_family_route`; this family then joined it the same way
+(`afoideli_tapcoll_family_route()`), and the router's own lines are theirs.
 The family calls the tile collection's helpers (the trail, the head, the band's island, the file key); the locked file
 `inc/tile-collection.php` did not change. The tile collections' pages, the homes, a product, the taps category and a
 brand were compared byte for byte with the theme without this family: the same.
@@ -168,6 +336,138 @@ had no designed page in the pack. Its page shows its models as every tap collect
 
 **Who.** The owner chose the design and asked for the build. The reading and the build are the session's, **awaiting
 the owner**.
+## D-046 · 2026-12-14 · The product's picture is contained; the pilot's reviewed front views keep the proposal's frame
+
+**Decided.** On the tile product sheet the product's picture is contained in its frame with the system's 8% inset, as
+`docs/rules/design.md` says of isolated products ("contained … and never cropped"). The pilot, Modulo listello, is the
+lock's one slot (`layout.slots`): its four front views are framed as the approved proposal frames them, enlarged past
+their empty studio margin, with the two size guides beside the piece, whose text is the first size's two sides with
+«cm».
+
+**Why.** The proposal enlarges the pilot's four pictures to 165% of the frame to cut their studio margin and draws
+«30 cm» guides, and its notes say this holds only for pictures someone has reviewed: "Without that review, contain the
+picture with the usual inset, skip the guides". No field of the record says that a picture was reviewed, and its
+"Questions for the owner" ask whether the guides appear. As with the tile collection's unanswered questions (D-027),
+the pilot is built as drawn; every other product follows the notes and the design rule. A template names no record, so
+the pilot is named as a slot of the lock, the exception `docs/locks/README.md` allows.
+
+**For the owner.** Either a field (a reviewed front view, its visible bounds) is added to the product's pictures and
+the slot goes, or the guides go and the pilot is contained like the rest. The unit: the record stores «30x30» with no
+unit; the guides add «cm», the unit Florim's collection tables print; the facts table shows «30x30» as stored, where the
+proposal wrote «30x30 cm».
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-045 · 2026-12-14 · The request band answers a tile product's page from its record
+
+**Decided.** When an enquiry names a tile product's page, `inc/enquiry/site.php` asks the family
+(`afoideli_ps_enquiry_resolve()` in `inc/product-sheet.php`) after the tile collection and before the pack:
+
+| The request names | Checked | The email reads |
+| --- | --- | --- |
+| The page, in either language | A published tile product at that address | «Florim Modulo listello», as the pack named it |
+| A chosen article, `?cod=<code>` | Exactly one `cod`, and a finish of the product has that code | «Florim Modulo listello · Mattone · 30x30 · 9 mm · Ματ · 781829» |
+
+Any other query names nothing and the request is refused. The page attaches the article only when the visitor asks for
+samples, once, as the proposal does. The short key `cod` is the site's (D-036).
+
+**Checked.** On the test site a request from the Greek and the English pilot with 781830 was sent and the mail named
+the article in words; a wrong code and a repeated `cod` were refused.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-044 · 2026-12-14 · The theme prints the tile product's head tags and structured data
+
+**Decided.** As for the tile collection (D-031), the theme prints the product sheet's title, description, canonical
+address, the links to the other language, Open Graph, robots and structured data, built in `inc/product-sheet.php` and
+printed by `inc/head.php`. The head does not change with `?cod=`: a selection is the same page.
+
+- **Title:** `{Name} · {Collection} · {Brand} · Αφοί Δελή` (`· Afoi Deli`); `seo.title` overrides it. The collection is
+  in it because a product's name alone («Step», «Skirting board») says little.
+- **Description:** the record's `summary` where it has one (9 of 551); else a line of what the page shows:
+  «Modulo listello · Διακοσμητικό · SensiTerre · Florim. 30x30 · 9 mm · Ματ. Χρώματα: Rosato, Mattone, Amaranto,
+  Carbone.» `seo.description` overrides it. No sentence is composed, so no Greek grammar is guessed.
+- **Structured data:** an `ItemPage` whose `mainEntity` is a `Product` (name, url, `brand` as a `Brand`, `category` the
+  type, `image`, a `description` only from `summary`), and a `BreadcrumbList`. No `Offer`, price, availability, rating,
+  GTIN, article code or `ProductGroup` (`docs/design/SEO_MEDIA.md`: "Individual product: Product information matching the
+  visible identity"; "Do not invent prices, offers…"). A `Product` with no offer is not eligible for Google's product
+  snippets, and Search Console may say so.
+- **Social picture:** the first article's photograph, else the product's own picture.
+
+**Not checked.** No structured-data validator could be reached. The JSON-LD of all 1,102 pages parses and was read
+against the page.
+
+**Who.** The build session, **awaiting the owner** (open question 8).
+
+## D-043 · 2026-12-14 · The tile product sheet where a record holds more, or less, than the pilot
+
+**Decided.** The template builds what the proposal draws on Modulo listello and settles what the proposal leaves open
+by the proposal's own notes ("How the sheet adapts") and `docs/rules/design.md`. Each is the build's, **awaiting the
+owner**, and listed in the pull request:
+
+1. **The order of the finishes** is the collection's `colours[]` order for finishes whose id is a colour's, then the
+   record's order (the notes: "Follow the collection's `colours[]` order"). The record lists them alphabetically.
+2. **A finish's code** is the first row of `formats` that holds one for it; that row gives its size and thickness. Where
+   rows differ (7 products), the facts table has one row each.
+3. **The first article** is the one the collection's lead photograph names, where it names exactly one of the
+   product's; else the first finish with a code; else the first finish. A valid `?cod=` wins; an unknown or repeated
+   one shows the notice, from the server and from the script.
+4. **A finish without its own photograph** shows the product's own picture (the first `gallery` picture no finish
+   names, else the card), never another finish's; else the placeholder.
+5. **A finish without a code** (9 products) shows no code and puts no `?cod=` in the address; the saved list and the
+   request then carry the model.
+6. **A product without finishes** (33) shows no chooser, no readout and no previous or next in the viewer.
+7. **A surface per finish** (`finishes[].group`, 139 products) is shown under the finish's name and in the readout.
+8. **Key facts that are neither size, thickness nor surface** (9 products) are a second table, label and value, under
+   the facts.
+9. **The record's `summary`** (9 products) stands under the title.
+10. **A product's own `downloads`** (8 products, the collection's files on request under shorter names) are not
+    listed: «Αρχεία συλλογής» leads to the collection's.
+11. **An article sold separately** (`finishes[].separate`) is not a finish. No tile product has one today.
+12. **Unavailable and unknown finishes** are marked «Δεν διατίθεται» (and cannot be chosen) and «Κατόπιν ερωτήματος».
+    None today.
+13. **The room's links:** this product's own articles first, then the others in the maker's order; a row with no code,
+    or a code the records do not hold, is left out. An article of the collection is named «SensiTerre · Sabbia» and its
+    line takes the collection table's surface («Matte - R10 + PTV»).
+
+`assets/js/product-sheet.js` is the port of the proposal's `proposal.js` to the template's markup, loaded on this
+family's pages only (the filter `afoideli_page_scripts`).
+
+## D-042 · 2026-12-14 · The tile product sheet takes over from the pack through a filter of the router
+
+**Decided.** The router asks the families built from the records before the pack through one filter,
+`afoideli_family_route`, after the tile collection (`inc/router.php`, two lines). A family's answer carries its own
+page builder in `page`; the tile collection's, which carries none, is built as before. The tile product sheet
+(`inc/product-sheet.php`, loaded by `functions.php`) answers `/products/<slug>/` where the plugin holds a published
+tile product with that slug, in the languages it is published in; it builds a page record of the pack's shape, as the
+tile collection does (D-030), so the head, the scripts, the JSON blocks, the language links and the form posted
+without scripts keep their one road. The 11 SensiTerre products leave the pack's sheet; the other 540 tile products
+leave WordPress's plain post.
+
+**Why a filter.** The other families being built at the same time (the tap collection, the tap category) can join the
+router the same way without changing the line again. The tile collection's files, which are locked, are only called.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-041 · 2026-12-14 · The product sheet as built draws tile products
+
+**Decided.** The product sheet built from GPT's proposal (#16, D-040) draws every product whose record's `category`,
+or else its collection's `category`, is `tiles`: 551 of the 1,043 product records today, in 124 collections. Every
+other product keeps the page it has: the pack's sheet for those of the pilot collections, WordPress's own post for the
+rest. A tap product's sheet is designed anew, in a session of its own.
+
+**The owner's words.** At 16:59 Athens time on 14 December 2026: "I need the product merge from the gpt suggestion for
+the single tile product, and the faucets from the gpt as well merged. Afterwards we build the specific faucet layout
+product page anew in another session". At 19:08, after merging the designs and the state pull request #22: "ok i
+merged, build those".
+
+**How it was read.** "The single tile product" is a product of the `tiles` category. The rule reads the product's own
+`category` first, as `docs/locks/README.md` says ("A product without a category of its own takes its collection's").
+Today all 551 have their own and it equals their collection's. The family is named `product-sheet`, as the proposal's
+folder; its lock is `docs/locks/product-sheet.md`, for `product` records of `tiles`, so that a tap product sheet can be
+a lock of its own for `taps`.
+
+**Who.** The owner asked; the reading is the build session's, **awaiting the owner**.
 
 ## D-040 · 2026-12-14 · GPT's designs for the tile product sheet, the tap collection and the tap category
 
