@@ -19,11 +19,13 @@ not decided, and the build does what is written here until he does.
 | Pilot | Florim SensiTerre, Modulo listello, `content/products/florim-sensiterre-modulo-listello.json` |
 | Design status | Approved: pull request #16 merged by the owner on 14 December 2026 (D-040) |
 | Data status | No schema change. Every field the page reads is in the record today (field map below) |
-| Implementation status | Steps 2 to 6 built on 14 December 2026 on the branch `product-sheet-build`: `inc/product-sheet.php` (route, model, head, structured data, request band's answers), `views/product-sheet.php`, `assets/css/product-sheet.css`, `assets/js/product-sheet.js` (D-041 to D-046). Not yet approved; the lock `docs/locks/product-sheet.md` is a draft |
-| Last reviewed | 14 December 2026 |
+| Implementation status | Steps 2 to 6 built on 14 December 2026 on the branch `product-sheet-build`: `inc/product-sheet.php` (route, model, head, structured data, request band's answers), `views/product-sheet.php`, `assets/css/product-sheet.css`, `assets/js/product-sheet.js` (D-041 to D-046). Approved: pull request #23 merged by the owner on 14 December 2026 (D-047). Locked: `docs/locks/product-sheet.md` |
+| Last reviewed | 14 December 2026, after pull request #23 was merged into `main` (D-047), for the family's lock |
 
 ### Decided by the owner
 
+- **The build, as built (D-047).** He merged pull request #23 on 14 December 2026 at 20:37 Athens time and wrote "23
+  merged". His merge approves the page as built. The points below that he did not answer in words stay his to change.
 - **GPT's design, for tile products (D-040).** "I need the product merge from the gpt suggestion for the single tile
   product, and the faucets from the gpt as well merged. Afterwards we build the specific faucet layout product page anew
   in another session". He wrote it on 14 December 2026 at 16:59 Athens time, merged #16, and at 19:08 wrote "ok i

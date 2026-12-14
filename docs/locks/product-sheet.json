@@ -1,10 +1,10 @@
 {
   "id": "product-sheet",
   "title": "Product sheet, tile products",
-  "state": "draft",
-  "version": 0,
-  "lockedOn": null,
-  "decision": null,
+  "state": "locked",
+  "version": 1,
+  "lockedOn": "2026-12-14",
+  "decision": "D-047",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -67,6 +67,13 @@
     "enquiry.types[]"
   ],
   "collect": [
+    "collected:collection.decors[].name",
+    "collected:collection.decors[].size",
+    "collected:collection.decors[].thickness",
+    "collected:collection.decors[].surface",
+    "collected:collection.decors[].code",
+    "collected:collection.decors[].image",
+    "collected:collection.colours[].name",
     "collected:products[].name",
     "collected:products[].type",
     "collected:products[].description",
@@ -79,8 +86,18 @@
     "collected:collection.images[].shown[]",
     "collected:collection.articles[].code",
     "collected:collection.articles[].title",
+    "sidecar:decorProducts.by",
+    "sidecar:decorProducts.types",
+    "sidecar:decorProducts.imageMode",
+    "sidecar:decorProducts.proof",
+    "sidecar:decorProducts.shared",
+    "sidecar:decorProducts.untied[].code",
     "sidecar:products.specs",
-    "sidecar:products.items"
+    "sidecar:products.items.*.type",
+    "sidecar:products.items.*.summary",
+    "sidecar:products.items.*.finishImages[].image",
+    "sidecar:products.finishGroups.headings",
+    "sidecar:enquiry"
   ],
   "publish": {
     "requires": [
@@ -92,6 +109,20 @@
       "enquiry.types[]"
     ]
   },
-  "pins": {},
-  "history": []
+  "pins": {
+    "docs/locks/product-sheet.md": "38a076816524984a03eeed99a0ebc16e3a20d8f39d004f4401bccf1ab7f9073a",
+    "docs/design/pages/PRODUCT_SHEET.md": "be3f7ccbde479ef81bc30344957b7317ceae990a78d1b1e152f98ce9cd6f91e6",
+    "web/wp-content/themes/afoideli/inc/product-sheet.php": "2cce1118fb7a3ff154c31a5254687a086efc180b593a54a33b810448e08b79bb",
+    "web/wp-content/themes/afoideli/views/product-sheet.php": "d8c69c1716ce878b54dab0e478eccafe408b3a59c053e881cd2eaa6bd23fde93",
+    "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "45f56944036cdb50ea2fc1f8f483c9868a38ee3297b8065df48ffaf06a8bed84",
+    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "e70ea7cdae69e6d924dac43c1f0764f04bb3a9ae34393cdcee73f3fa7d83ba21"
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-14",
+      "decision": "D-047",
+      "note": "first lock"
+    }
+  ]
 }

@@ -1,119 +1,245 @@
 # Lock: Product sheet, tile products
 
-**Draft.** Started on 14 December 2026 with the page's specification (step 2 of `docs/page-workflow.md`). It is
-completed and pinned straight after the build's pull request is merged (step 7). Until then nothing here binds a
-later product.
-
 This family draws the page of every product whose record's `category`, or else its collection's, is `tiles`, in Greek
-and in English (D-041). It was designed on Florim SensiTerre's Modulo listello. Products of other categories are not
-this family's: a tap product's sheet is designed anew (D-040).
+and in English (D-041): a decor, a step, a skirting board, a mosaic, a special piece. It was designed and built on
+Florim SensiTerre's Modulo listello. Products of other categories are not this family's: a tap product's sheet is
+designed anew (D-040).
 
 | Item | Entry |
 | --- | --- |
 | Pages | `/products/<slug>/` and `/en/products/<slug>/` |
-| Records | Product records whose `category`, or else their collection's, is `tiles` (551 today); their collection records for the trail, the colour order, the room photograph and the files link |
+| Records | Product records whose `category`, or else their collection's, is `tiles` (551 on 14 December 2026, in 124 collections, all `status: review`), and their collection records for the trail, the colour order, the room photograph and the files link |
 | Pilot | Florim SensiTerre, Modulo listello, `florim-sensiterre-modulo-listello` |
 | Specification | `docs/design/pages/PRODUCT_SHEET.md` |
-| Approved | The design: pull request #16, merged 14 December 2026 (D-040). The build: not yet |
+| Approved | The design: GPT's proposal, pull request #16, merged by the owner on 14 December 2026; his words, "I need the product merge from the gpt suggestion for the single tile product, and the faucets from the gpt as well merged" (D-040). The build: pull request #23, merged by the owner on 14 December 2026 at 20:37 Athens time, merge commit `522bf20`; his words, "23 merged" (D-047) |
+
+**What rests on his merge, not on his words.** Pull request #23 left these points to him and said that the build does
+what it describes until he says otherwise. He merged it without answering them, so his merge approved them as built.
+None is decided in his words, and each stays his to change: by a new decision, then a new pin of this lock.
+
+- The size guides and the close framing, for the pilot only, as this lock's one slot (D-046, below).
+- Sizes shown as the record stores them, «30x30», where the proposal wrote «30x30 cm» (394 of the 519 rows of
+  `formats` of tile products store no unit).
+- The title and description patterns, and the structured data: an `ItemPage` with a `Product` and no offer (D-044;
+  open question 8 of `docs/STATE.md`).
+- The build's choices in D-043: the finishes in the collection's colour order; a finish without its own photograph
+  showing the product's own picture, never another finish's; the product's own files not listed; and the others it
+  lists.
+- How the family joins the router, the filter `afoideli_family_route` (D-042), and what the request band names (D-045).
+- The proposal's two questions: the first article is the one the collection's lead photograph names; the guides
+  appear on the pilot.
 
 ## 1. What to collect
 
-For every later tile product. A collector reads this before opening a maker's site. The data file lists the paths.
+For every later tile product. A collector reads this before opening a maker's site. The data file lists the paths:
+"The collector writes" is a path of `data/collected.json` (`collected:`), "The sidecar decides" a path of
+`data/site.json` (`sidecar:`).
+
+A tile product reaches the records by one of two roads, and the collection's collector chooses by how the maker prints
+it:
+
+- **Decor rows** (the pilot, and about 509 of the 551): the maker prints the decors and special pieces as rows of the
+  collection, one row per article, each with its code. The collector writes each row in `collection.decors[]`; the
+  sidecar's `decorProducts` names the row's key that groups rows into products (`by`, such as `family`), the type of
+  each product in both languages, the image mode and the proof that each row's photograph shows that row
+  (`scripts/lib/digest/decor-products.ts`). Each group is one product record, and each row one finish of it: the
+  collection's colour its name prints as whole words, coded as printed.
+- **Products** (about 42): the maker prints each piece on a page of its own. The collector writes it in `products[]`;
+  the sidecar's `products` maps its printed spec labels (`products.specs`), its type, summary and pictures by item
+  (`products.items`), and the groups its finishes are printed in (`products.finishGroups`).
 
 ### Facts
 
 | The page shows | Record field | Where makers print it | The collector writes | The sidecar decides | Needed to publish | When the source is silent |
 | --- | --- | --- | --- | --- | --- | --- |
-| Name and maker | `name`, `brand` | The product's title on the maker's page | `products[].name` | – | Yes | Not published |
-| Collection | `collection` | The page it is listed on | (the collection collected) | – | Yes | Not published |
-| Type | `type` | The product's type line («Listel», «Step») | `products[].type` | `products.items`, the type's words in both languages | Yes | Not published |
-| One sentence | `summary` | The product's own description | `products[].description` | – | No | Left out; `unknown` says so |
-| Finishes and their codes | `finishes[]`, `formats[].codes` | The product's colour list with an article code each | `products[].finishes[].name`, `.code` | – | No | No chooser; the model once |
-| A finish's surface | `finishes[].group` | The headings the finishes are printed under | `products[].finishGroups[].heading` | – | No | No surface under the name |
-| Size and thickness | `formats[].format`, `.thickness` | The product's specs | `products[].specs[]` | `products.specs` | No | The column is left out |
-| Surface and other key facts | `keyFacts[]` | The product's specs | `products[].specs[]` | `products.specs` | No | Left out |
+| Name and maker | `name`, `brand` | The row's family or the product's title; the maker's name | `collection.decors[]` (the key `by` names), or `products[].name` | `decorProducts.by` | Yes | Not published |
+| Collection | `collection` | The collection the row or page belongs to | (the collection collected) | – | Yes | Not published |
+| Type | `type.el`, `type.en` | The product's type line («Listel», «Step», «Skirting Board») | `products[].type` | `decorProducts.types`, or `products.items.*.type` | Yes | Not published |
+| One sentence | `summary` | The product's own description | `products[].description` | `products.items.*.summary` | No | Left out; the record's `unknown` says so (542 of 551 today) |
+| Finishes and their codes | `finishes[]`, `formats[].codes` | The decor rows' colour and code; the product's colour list with an article code each | `collection.decors[].name`, `.code`; `products[].finishes[].name`, `.code` | – | No | No chooser; the model once. A finish without a code: no code shown, no `?cod=` |
+| A finish's surface | `finishes[].group` | The surface each decor row prints; the headings a product's finishes stand under | `collection.decors[].surface`; `products[].finishGroups[].heading` | `products.finishGroups.headings` | No | No surface under the name |
+| Size and thickness | `formats[].format`, `.thickness` | The decor row; the product's specs | `collection.decors[].size`, `.thickness`; `products[].specs[]` | `products.specs` | No | The column is left out. A thickness not printed stays unknown |
+| Surface and other key facts | `keyFacts[]` | The decor row's surface; the product's specs | `collection.decors[].surface`; `products[].specs[]` | `products.specs` | No | Left out |
 | The article a room photograph shows | Collection `media.*.shown[].code`, `.ref` (D-029) | The maker's list of what each photograph shows | `collection.images[].shown[]`, `collection.articles[]` | `media.*.pictured` (the tile collection's lock) | No | No room section |
+| The page's actions | `enquiry.types[]` | – | – | `enquiry` (the collection's, given to its products) | Yes | The digest refuses a sidecar that names none |
+
+A size is written as printed. Sizes stored without a unit («30x30») are shown so; adding «cm» is a change of the
+records, the owner's to decide.
 
 ### Pictures
 
 | Slot | What it must show | Frame | Smallest side worth collecting | How many | Alternative text |
 | --- | --- | --- | --- | --- | --- |
-| `gallery[]` with `finishes[].image` | Each finish's own front view, the whole piece | 3:2, contained with the 8% inset | Not set (open question 16 of `docs/STATE.md`) | One per finish | «{Name} {Colour}, {type}» |
-| `gallery[]` not named by a finish | The product itself, where the maker has no picture per finish | The same | The same | One | Names the product, not a colour |
-| `finishes[].swatch` | The colour, the maker's material picture | Square | The same | One per finish | Empty |
+| `gallery[]` named by `finishes[].image` | Each finish's own front view, the whole piece: the decor row's own photograph (`collection.decors[].image`, tied by `decorProducts.proof`) or the product's (`products[].images[].file`, tied by `products.items.*.finishImages`) | 3:2 on a phone and from 1,051 px, 1:1 from 761 to 1,050 px; contained with the 8% inset (the slot excepted, below) | Not settled (below) | One per finish | «{Name} {Colour}, {type}» |
+| `gallery[]` not named by a finish | The product itself, where the maker has no picture per finish (a drawing every row shares: `decorProducts.shared`) | The same | The same | One | Names the product, not a colour |
+| `media.card` | The product's card; the page's picture where the gallery is empty | The same | The same | One | The record's `media.card.alt` |
+| `finishes[].swatch` | The colour: the collection's colour swatch, or the maker's material picture | Square | The same | One per finish | Empty: the name stands beside it |
+
+A picture of one finish never stands for another. A row whose photograph, seen, shows another row is untied
+(`decorProducts.untied`), and its finish shows the product's own picture.
+
+**Smallest side worth collecting.** Not settled, as for the tile collection (open question 16 of `docs/STATE.md`).
+The page draws the product's picture in at most 7 of 12 parts of the 1,560 px page, in a 3:2 frame, and the viewer
+as large as the screen allows. The digest writes every picture at most 1,600 px on its longest side
+(`scripts/lib/digest/media.ts`). The pilot's four front views are 1,600 × 1,600 px.
 
 ### Documents
 
 | Document | Used for | Offered to visitors |
 | --- | --- | --- |
-| The collection's catalogue and technical sheet | Codes, sizes | Through the collection's page («Αρχεία συλλογής») |
+| The collection's catalogue and technical sheet | Codes, sizes, surfaces | Through the collection's page, «Αρχεία συλλογής» (`#documents`) |
+| A product's own files (8 products, Mutina Faces & Figures: the collection's files under shorter names) | – | Not listed (D-043) |
 
 ### Never collected
 
-Prices, stock, delivery times, discounts and ratings; a maker's own filters; a rating or use claimed for the decor
-that the maker states for the floor tile only.
+Prices, stock, delivery times, discounts and ratings; a maker's own filters; anything the page has no place for. For
+this family also:
+
+- A slip rating, a use or a certificate the maker states for the floor tile only: never applied to the decor (the
+  proposal's notes; the specification's field map).
+- Packing, GTIN and the unit of a size where the maker prints none: no source on the page states them.
+- Whether a front view was reviewed: no field holds it (D-046).
 
 ## 2. How the page is laid out
 
 One template draws every page of this family. Its files, in the data file's `layout.files`:
-`web/wp-content/themes/afoideli/inc/product-sheet.php` (the route, the model, the head, and what the request band names
-for these pages), `web/wp-content/themes/afoideli/views/product-sheet.php` (the page's main element),
-`web/wp-content/themes/afoideli/assets/css/product-sheet.css` (its sheet) and
-`web/wp-content/themes/afoideli/assets/js/product-sheet.js` (its script). It reads the record with the tile
-collection's helpers in `inc/tile-collection.php`, which are that lock's and are not changed here. The request band
-(`views/enquiry-band.php`) is the frame's. A new product never brings a layout, a style or a script of its own.
+
+- `web/wp-content/themes/afoideli/inc/product-sheet.php`: the route through the filter `afoideli_family_route`, the
+  page's values from the record, the head and the structured data, and what the request band names for these pages;
+- `web/wp-content/themes/afoideli/views/product-sheet.php`: the page's main element, the proposal's markup;
+- `web/wp-content/themes/afoideli/assets/css/product-sheet.css`: its sheet;
+- `web/wp-content/themes/afoideli/assets/js/product-sheet.js`: its script, which reads only the page's HTML.
+
+They read the record with the tile collection's helpers in `inc/tile-collection.php` (`afoideli_tc_text()`,
+`afoideli_tc_media()`, `afoideli_tc_posts()`, `afoideli_tc_gallery()`, `afoideli_tc_range()` and others), which are
+that lock's and are not changed here: a change to those under the tile collection's lock reaches this page too. The
+filter's lines in `inc/router.php`, the line of `functions.php` that loads the file and the block of
+`inc/enquiry/site.php` that asks `afoideli_ps_enquiry_resolve()` are shared with other families and are not this
+lock's. A new tile product never brings a layout, a style or a script of its own.
 
 ### Sections
 
-The order, the conditions and the phone layout are those of the specification, "Layout and information": breadcrumb;
-title; the picture; colours and codes; facts; actions; in the room; the request band.
+Phone: the proposal's layout at 390 px. Wide screen: from 1,051 px.
+
+| Order | Section | Shows when | When it does not show | On a phone | On a wide screen |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Breadcrumb: Αρχική › category › collection › name | Always | A category with no term, or a collection with no published page in the language: left out | The shorter trail with «…» | The whole trail |
+| 2 | Title: the one `h1`, the maker's link «·» the type, «Στον χώρο» | Always | No type: the maker alone. No room: no jump. A `summary`: one paragraph under the title (9 products) | One column | Two columns, 7 : 5 (equal from 761 px) |
+| 3 | The picture (`#sheet`) | Always | No picture: «Εικόνα σε αναμονή», no link. Without script and two or more finishes with a photograph: a list of links to each | Above the panel | Beside the panel, 7 : 5 (equal from 761 px) |
+| 4 | Colours and codes: the readout (script only) and one radio per finish | At least one finish | No finish (33 products): no chooser, no readout | Four across, more in rows of four | Four across, in the panel |
+| 5 | Facts: size, thickness, surface; the other key facts as a second table, «Άλλα στοιχεία» | Some value of the row | No value: no table. A column with no value is left out | In the panel | In the panel |
+| 6 | Actions: «Ζητήστε δείγματα» or «Αίτημα»; «Προσθήκη στη λίστα επιλογών» and «Αντιγραφή στοιχείων» (script only); «Αρχεία συλλογής» | Always | «Αρχεία συλλογής» only where the collection is published in the language and has `downloads` or `technical` | In the panel | In the panel |
+| 7 | In the room (`#room`) | One of the collection's room photographs names an article of this product (today the pilot only) | Left out, with its jump. A row with no code, or one the records do not hold, is left out | The heading, the photograph, the links | Text 4 : photograph 8 (5 : 7 from 761 px) |
+| 8 | The request band (`#enquiry`) | Always | – | The theme's | The theme's |
+
+The viewer is a dialog: the product's picture with «Προηγούμενο χρώμα» and «Επόμενο χρώμα» (two finishes or more), or
+the room photograph alone. Without script the page reads in full: every finish's name and code, the facts and the
+room's links are in the HTML, and «Ζητήστε δείγματα» links to `?cod=<code>#enquiry`.
+
+### Frames and grids
+
+| Element | Frame or grid | Token or rule of `docs/rules/design.md` |
+| --- | --- | --- |
+| Title and sheet | One column; two equal columns from 761 px; 7 : 5 from 1,051 px, at most the page width | `gap`, `layout-max-width` (1,560 px) |
+| The product's picture | 3:2 on a phone and from 1,051 px; 1:1 from 761 to 1,050 px; contained with an 8% inset on the card ground | `aspect-editorial`, `aspect-model-card`; imagery, "isolated products are contained and never cropped" |
+| The slot's picture (D-046) | The same frames; the piece enlarged past its studio margin (165% of the frame's height), the two size guides beside it, hidden from assistive technology | – (the approved proposal's) |
+| Finish swatch | Square; four across | `aspect-swatch`, `size-touch` |
+| Facts tables | Rows at least 44 px high | `size-touch` |
+| Room photograph | 3:2; the room's chips square | `aspect-editorial`, `aspect-swatch` |
+| Missing picture | The dot-grid frame with «Εικόνα σε αναμονή» | The site's placeholder |
 
 ### What may differ between two pages of the family
 
 | Difference | Decided by | Values |
 | --- | --- | --- |
-| A chooser, or the model once | `finishes[]` empty or not | Chooser, none |
-| The picture | `finishes[].image`, `gallery[]`, `media.card` | The finish's, the product's own, the placeholder |
+| A chooser, or the model once | `finishes[]` empty or not (an article sold separately, `separate`, is not a finish) | Chooser, none |
+| The finishes' order | The collection's `colours[]` for a finish whose id is a colour's, then the record's order | As the collection, then as the record |
+| The picture | The chosen finish's `image`, else the first `gallery[]` picture no finish names, else `media.card` where the gallery is empty | The finish's, the product's own, the placeholder |
+| A finish's code and row | The first row of `formats` whose `codes` holds the finish's id | The code and that row's size and thickness; no code |
+| A finish's state | `finishes[].status` | Plain; «Δεν διατίθεται», crossed out; «Κατόπιν ερωτήματος» (none today) |
 | A surface under each finish's name | `finishes[].group` | Shown, left out |
-| The facts' columns and rows | `formats[]`, `keyFacts[]` | As the specification |
+| The facts' columns and rows | `formats[]`, `keyFacts[]` (labelled Surface, else Finish; the others in the second table) | As the specification, section 5 |
+| The sentence under the title | `summary` | Shown, left out |
+| The opener's action | `enquiry.types` holds `samples` | «Ζητήστε δείγματα», or «Αίτημα» |
+| The article the page opens on | `?cod=`, the collection's lead photograph's `shown[]`, the finishes' codes | The specification, "The selection" |
 | The room section | The collection's `media.*.shown[]` naming this product's article | Shown, left out |
-| A section or a link shown or left out | Its fields, as the specification says | Shown, left out |
+| The files link | The collection's `downloads`, `technical` and its page in the language | Shown, left out |
 
-**One slot (D-046):** `florim-sensiterre-modulo-listello`. Its four front views were reviewed by the designer, so its
-picture is framed past the studio margin and drawn with the size guides, as the approved proposal draws it. No field
-of the record says that a picture was reviewed; the owner decides whether one is added, and then this slot goes.
+**One slot (D-046):** `florim-sensiterre-modulo-listello`, in the data file's `layout.slots` and in
+`AFOIDELI_PS_REVIEWED` of `inc/product-sheet.php`. Its four front views were reviewed by the designer, so its picture
+is framed past the studio margin and drawn with the two size guides, whose text is the first size's two sides with
+«cm», as the approved proposal draws it. Every other product's picture is contained with the 8% inset and has no
+guides. No field of the record says that a picture was reviewed; the owner decides whether one is added, and then
+this slot goes, or whether the guides go and the pilot is contained like the rest (open question 25 of
+`docs/STATE.md`).
 
 ### Shared parts
 
-The header, the menu, the footer and the request band are the frame's.
+The header, the menu, the footer, the shortlist and the request band (`views/enquiry-band.php`) are the frame's. The
+tile collection's helpers are the tile collection's lock's.
 
 ## 3. How it is published and found
+
+### The road
+
+The same for every family (`docs/runbook.md`, "Changing the catalogue"). This family adds no template work: a product
+whose `category`, or else its collection's, is `tiles` gets this page when it is imported and published (D-041). Its
+records are made by `npm run digest` with its collection, by one of the two roads of part 1. A product of another
+category keeps the page it has.
 
 ### Before a record is published
 
 | The record holds | Why |
 | --- | --- |
-| `name`, `brand`, `collection` | The h1, the title, the trail and the structured data |
-| `type` in both languages | The credit line, the description and the structured data's category |
-| `enquiry.types` | The page's action |
+| `name`, `brand` | The `h1`, the maker's link, the title and the structured data |
+| `collection` | The trail, the title, the colour order, the room and the files link |
+| `type.el`, `type.en` | The credit line, the description and the structured data's `category`, in each language |
+| `enquiry.types[]` | The page's action and the request band's type |
 
-Proposed in the draft; settled with the lock.
+All 551 tile products hold these on 14 December 2026; none is published yet, so `npm run locks:check` has held them on
+no published record. A record with `flags`, or whose `status` is not `published`, is marked `noindex` whatever it
+holds, and the theme's stage decides too (below).
 
 ### What the page gives a search engine
 
-As the specification's "Search and publication". Built with the template (D-044); awaiting the owner.
+The build's checks are those of pull request #23 (`docs/STATE.md`, "Checked, and how"): a test site with all records
+imported, all 551 tile products requested over HTTP in both languages without script (1,102 pages), and the pilot and
+the sparse records of the specification looked at in Chrome.
 
-| Output | Rule | State |
-| --- | --- | --- |
-| Title | `{Name} · {Collection} · {Brand} · Αφοί Δελή`, `seo.title` overrides | Built; pattern pending (open question 8) |
-| Description | `summary`, else a line of what the page shows; `seo.description` overrides | Built; pattern pending |
-| h1 and headings | The specification's outline | Built |
-| Canonical and other language | Own address without a query; `hreflang` el, en, x-default | Built |
-| Indexing and sitemap | `noindex` unless published at the production stage; published records in the sitemap, no query addresses | Built (robots); sitemap later |
-| Structured data | `ItemPage` with a `Product`, `BreadcrumbList`, nothing sold | Built; parsed, no validator run |
-| Pictures | `img` with size and alt text; the opening picture at once | Built |
-| Links | Brand, category, collection, files, the room's articles | Built |
-| `llms.txt` | The site's, later | Decided |
+| Output | Rule for this family | Built from | State |
+| --- | --- | --- | --- |
+| Title | `{Name} · {Collection} · {Brand} · Αφοί Δελή`, in English `· Afoi Deli`; `seo.title` replaces it (no tile product has one) | `name`, the collection's and the brand's `name`, `seo.title` | Verified on the 1,102 pages. The owner has not answered the pattern in words: open question 8, D-044, D-047 |
+| Description | `summary` where the record has one (9 of 551); else a line of what the page shows, «Modulo listello · Διακοσμητικό · SensiTerre · Florim. 30x30 · 9 mm · Ματ. Χρώματα: Rosato, Mattone, Amaranto, Carbone.»; `seo.description` replaces it | `summary`, `name`, `type`, the facts' rows, the finishes' names | Verified: a description on every one of the 1,102 pages. Not answered in words (D-044) |
+| The one h1 and the headings under it | `h1` the name; `h2` «Χρώματα και κωδικοί» (hidden); `h2` «Στον χώρο» with a room; the band's `h2`; in the HTML before any script | `name`, the fields of each section | Verified: one `h1` on each of the 1,102 pages |
+| Canonical address and the page's other language | The page's own address without a query, also with `?cod=`; `hreflang` `el`, `en` and `x-default` (the Greek), for each language with a published page | `slug`, the record's published pages | Verified on the 1,102 pages |
+| Indexing and the sitemap | `noindex, nofollow` (robots meta and `X-Robots-Tag`) unless the theme's stage is `production` and the record is `published` with no `flags`. Selections (`?cod=`) never in the sitemap. In the sitemap: published tile products, both languages, no query | `status`, `flags`; the theme's stage (`afoideli_stage()`) | `noindex` verified on the 1,102 pages at the stage `review`. The production case has not been seen; which setting decides is open question 18. Sitemap decided: it does not exist yet |
+| Structured data | An `ItemPage` (url, name, description, inLanguage, breadcrumb) whose `mainEntity` is a `Product` (name, url, `brand` as a `Brand` with its page, `category` the type, `image`, `description` only from `summary`), and a `BreadcrumbList` matching the trail. No `Offer`, price, availability, rating, GTIN, article code or `ProductGroup` | The model, the description, the page's picture without a query, the trail | Verified as far as this: one block on each of the 1,102 pages, which parses and names no offer, price, availability, rating or GTIN. No validator has run. A `Product` with no offer is not eligible for Google's product snippets. The type is not answered in words (D-044) |
+| Pictures | `img` with `width`, `height` and alternative text; the opening picture loaded at once and preloaded, swatches and the room lazily. `og:image` the first article's photograph, else the product's own picture | `gallery[]`, `media.card`, `finishes[].swatch` | Verified: every `img` of the 1,102 pages has an `alt`. `width` and `height` are written from the record where it holds a picture's size, and swatches carry a fixed square size; they were not counted by the check. `og:image` built, not answered in words (D-044) |
+| Links to the page and from it | The brand, the category, the collection, the collection's files, the room's articles (this product's `?cod=…#sheet`, the collection's `?col&sur&cod#range`, another tile product's `?cod=…#sheet`) | `brand`, `category`, `collection`, the collection's `media.*.shown[]` | Verified on the pilot in both languages (24 scripted checks each, the room's links among them). Without Polylang Pro an English link to a page the theme does not draw yet answers 301 to the Greek page |
+| `llms.txt` | Not this family's: the site's, later | – | Decided: it does not exist yet |
+
+The facts are in the HTML the server sends. Verified: on the 1,102 pages every finish's name and all 5,998 codes are in
+the HTML, with the facts table and the room's links.
+
+### The questions the page answers
+
+| A visitor or an answer engine asks | Answered by | From the field | When the field is empty |
+| --- | --- | --- | --- |
+| What is the piece, its collection and maker? | The trail, the `h1`, the credit line | `name`, `type`, `collection`, `brand` | Not published |
+| What does each colour look like? | The picture and the swatches | `finishes[].image`, `.swatch` | The product's own picture, else the placeholder |
+| Which code goes with my colour? | Each finish's label and the readout | `formats[].codes` | No code shown; never read from a file name |
+| What size, thickness and surface? | The facts table | `formats[]`, `keyFacts[]` | Only what the record holds |
+| Which items are in the room? | The room's links | The collection's `media.*.shown[]` | Section left out |
+| Where are the documents? | «Αρχεία συλλογής» | The collection's `downloads`, `technical` | Link left out |
+| Can I ask for this sample? | The action and the band | `enquiry.types`, the chosen code | The model alone |
+| Is the decor right for my floor? | Nothing on this sheet | – | No claim; the showroom answers |
+
+### After it is live
+
+Not settled, as for the tile collection (open question 17 of `docs/STATE.md`). The form suggests: the page at 390 and
+1,440 px in both languages, its title and description, its structured data in a validator, and its place in the
+sitemap, once for each new tile collection's products. No validator has been reached from the build's machine, and
+the sitemap does not exist yet.
 
 ## Changing this lock
 

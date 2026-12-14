@@ -1,15 +1,14 @@
 # State
 
-Updated 2026-12-14, on the branch `product-sheet-build` (#23, the tile product sheet), brought up to `main` after
-the taps category's lock, #26, which the owner merged at 20:31 Athens time ("ok taps lock done"). That lock, from
-the branch `tap-category-lock`, was step 7 of the taps category. The owner merged
-its build, pull request #25, on 14 December 2026 at 20:04 Athens time, merge commit `21e4a70`, without a word about
-the merge (D-068). The lock's document is complete on the form, and `npm run locks:pin` fixed it as version 1 on
-D-068; it keeps `records: null` as built (D-062). He merged #25 before the product sheet (#23) and the tap collection
-(#24), which now conflict with `main`; at 20:08 he asked "branches have conflicts, what does that mean, how to
-merge?". Neither is merged before this lock. Before it: #22, the three designs chosen (D-039, D-040); #15, the tile's
-picture (D-038); #14, the tile collection's lock (D-037); #12, its build (D-030 to D-036). The next session starts
-here.
+Updated 2026-12-14, on the branch `product-sheet-lock`: the tile product sheet's lock (step 7). The owner merged its
+build, pull request #23, on 14 December 2026 at 20:37 Athens time, merge commit `522bf20`, and wrote "23 merged" at
+20:38 (D-047). He answered none of its open points in words: his merge approved them as built. The lock's document is
+complete on the form, with its one slot, the pilot (D-046), and `npm run locks:pin` fixed it as version 1 on D-047.
+The lock corrected the draft's first part: most tile products, the pilot among them, are collected as the
+collection's decor rows, not as product pages (D-047). Before it: #26, the taps category's lock, merged at 20:31 ("ok
+taps lock done", D-068); #25, its build; #22, the three designs chosen (D-039, D-040); #15, the tile's picture
+(D-038); #14, the tile collection's lock (D-037); #12, its build. The tap collection, #24, waits behind this lock. The
+next session starts here.
 
 ## Phase
 
@@ -114,6 +113,20 @@ Phase 2 were built ahead: verify, retire and the redirects.
   search lines marked verified where the build checked them; the specification's status brought up to date;
   `docs/locks/README.md`'s table of locks gained `taps`. Pinned as version 1 on D-068: six files (the document, the
   specification, the four layout files). The lock check's code is not changed.
+- The taps category's lock is merged: pull request #26, by the owner on 14 December 2026 at 20:31 Athens time, merge
+  commit `5b83f87`.
+- The tile product sheet's build, steps 2 to 6: pull request #23, "Product sheet: built from GPT's design for tile
+  products", branch `product-sheet-build`, merged by the owner on 14 December 2026 at 20:37 Athens time, merge commit
+  `522bf20` (D-041 to D-046). His words at 20:38: "23 merged". He wrote no comment and no review on it, and answered
+  none of its "What you still decide" in words: his merge approved them as built, and each stays his to change (D-047).
+- The tile product sheet's lock (step 7), on the branch `product-sheet-lock`: D-047; `docs/locks/product-sheet.md`
+  completed on the form, all three parts, the search lines marked verified where #23's build checked them, the one
+  slot (the pilot, D-046) named with its decision. The data file's `collect` gained the decor road
+  (`collection.decors[]`, `decorProducts`), by which about 509 of the 551 tile products and the pilot are collected,
+  and the sidecar paths of the products road (`products.items`, `products.finishGroups`, `enquiry`); its `fields` and
+  `publish.requires` were already the template's and are unchanged. The specification's status brought up to date;
+  `docs/locks/README.md`'s table of locks gained the product sheet under `tiles`. Pinned as version 1 on D-047: six
+  files (the document, the specification, the four layout files).
 - Two faults found and fixed. English addresses answered 404 after `wp afd setup` (D-011), found by requesting pages
   over HTTP. The Greek and English terms of brands and filter values were not linked (D-014), found by
   `wp afd verify` on its first run.
@@ -122,6 +135,8 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 | Check | Result |
 | --- | --- |
+| `npm run locks:pin` on the tile product sheet, on `product-sheet-lock`, 14 December 2026 | `locks:pin: product-sheet is locked (version 1, D-047, 2026-12-14): 6 files pinned in docs/locks/product-sheet.json` |
+| `npm run check` after that pin | `content:check: 1252 files, no problems (stage: review)`; `locks:check: product-sheet is locked (version 1, D-047): 6 files pinned`; `locks:check: tap-category is locked (version 1, D-068): 6 files pinned`; `locks:check: tile-collection is locked (version 2, D-038): 6 files pinned`; `locks:check: 3 lock(s), no problems`; `Test Files  95 passed (95)`, `Tests  1440 passed (1440)`. The 551 tile products all hold the lock's `publish.requires`, read by a script; none is published |
 | `npm run locks:pin` on the taps category, on `tap-category-lock`, 14 December 2026 | `locks:pin: tap-category is locked (version 1, D-068, 2026-12-14): 6 files pinned in docs/locks/tap-category.json` |
 | `npm run check` after that pin | `content:check: 1252 files, no problems (stage: review)`; `locks:check: tap-category is locked (version 1, D-068): 6 files pinned`; `locks:check: tile-collection is locked (version 2, D-038): 6 files pinned`; `locks:check: 2 lock(s), no problems`; `Test Files  95 passed (95)`, `Tests  1440 passed (1440)` |
 | The taps category's build (D-060 to D-067), on `tap-category-build`, 14 December 2026 | `npm run check`: `content:check: 1252 files, no problems`; `locks:check: tap-category is a draft`, `2 lock(s), no problems`; 95 test files, 1,440 tests pass. `php -l` on the 48 PHP files: no errors. A test site (WordPress 7.2, SQLite, free Polylang, labelled staging) with the six tap collections, their 225 products, the 31 tap products of no collection, the brands and showrooms imported, 0 failed. Both addresses answer 200 from the template, with `noindex, nofollow` in meta and `X-Robots-Tag`; `?x=1` without a slash 301 to the slash, query kept; `/categories/tiles/` still the pack's. Without script: one `h1`, 6 collection and 256 product links, 266 `img` all with `width`, `height` and alt, only the first not lazy, the JSON-LD parses (`CollectionPage` with an `ItemList` of the 6, `BreadcrumbList`). In Chrome without a window, at 390 and 1440 px in Greek and English, beside the proposal through `npm run preview`: the differences listed in the pull request; no console error. Scripted: the tabs, «Περισσότερα προϊόντα» (24 of 256), the four uses (basin 104, bidet 9), maker, collection, the text field («5002e804f», «50 02 E804F», «Μαύρο ματ», «R96545», no match), Escape, arrows on the tabs, a save. A second test database with Treemme Aurelia alone, as the record that holds little: Greek and English, head and outline as the specification says |
@@ -250,6 +265,10 @@ Say these plainly to the owner. None of them has run.
 - **The lock read by a session that adds a collection.** No tile collection has been collected from the lock yet.
 - **The taps category's lock against the records.** Its data file has no `records`, so `npm run locks:check` holds its
   four layout files only; the record paths its document names were read from the template by hand, not by a test.
+- **The product sheet's lock read by a collector.** Its first part names the decor road and the products road from
+  the digest's code (`scripts/lib/digest/decor-products.ts`, `products.ts`) and the scraping folders; no tile product
+  has been collected from the lock yet. The counts of each road (about 509 and 42) were read from the sidecars, not
+  from the records' sources.
 - **The production stage with published records.** No record is published yet, so every production run so far
   held everything as a draft.
 - **The addresses against the Next.js site, page by page.** Only the top-level routes were compared. The Next.js
@@ -298,21 +317,11 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-- **The taps category is locked**: its lock, pull request #26, merged by the owner on 14 December 2026 at 20:31 Athens
-  time (`5b83f87`, D-068).
-- **The product sheet for tile products: built, awaiting the owner's merge** (D-041 to D-046), on the branch
-  `product-sheet-build`, pull request #23, brought up to `main` after #25 and #26, "Product sheet: built from GPT's design for tile products". The specification
-  `docs/design/pages/PRODUCT_SHEET.md`; the draft lock `docs/locks/product-sheet.md` and `.json` (one slot, the pilot,
-  D-046); the template `inc/product-sheet.php`, `views/product-sheet.php`, `assets/css/product-sheet.css`,
-  `assets/js/product-sheet.js`. Every product whose `category`, or else its collection's, is `tiles` (551) is drawn
-  from its record at `/products/<slug>/` and `/en/products/<slug>/` (D-041); every other product keeps its page. The
-  router asks the families through the filter `afoideli_family_route` (D-042: `inc/router.php`, `functions.php`); the
-  request band names a tile product and a chosen article `?cod=` (D-045: `inc/enquiry/site.php`). No schema, record,
-  plugin or blueprint change. Two other builds were made at the same time on their own branches: the tap collection
-  and the tap category. The three are merged one at a time, each followed by its lock (`npm run check` allows one draft
-  lock on `main`).
+- **The tile product sheet's lock**, on the branch `product-sheet-lock`, in its pull request, open for the owner.
+  Until it is merged no other family is merged (`docs/locks/README.md`).
 - **The tap collection waits behind it**: pull request #24, branch `tap-collection-build`, from GPT's proposal #17
-  (`docs/design/proposals/tap-collection/`), with its draft lock; it is brought up to `main` after #23 and its lock.
+  (`docs/design/proposals/tap-collection/`), with its draft lock. The orchestrating session brings it up to `main`
+  once this lock is merged; its decisions are D-050 to D-057.
 - **The tap product sheet has no design.** The owner wants it designed anew, in a session of its own (D-040). Until
   it is built, a tap product keeps the page it has.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
@@ -416,16 +425,19 @@ request.
 ## The theme
 
 The owner's theme is here as the baseline (D-016). It prints the pages of the 13 pilot collections from its pack
-and shows everything else as plain WordPress posts in its frame. Two families read the records through designed
+and shows everything else as plain WordPress posts in its frame. Three families read the records through designed
 templates: the tile collection page, built (D-030), locked (D-037) and changed once since by the owner's decision
-(D-038, version 2 of its lock); and the taps category page, built (D-060) and locked (D-068). The rest is the work of `docs/page-workflow.md`,
+(D-038, version 2 of its lock); the taps category page, built (D-060) and locked (D-068); and the tile product sheet,
+built (D-041) and locked (D-047). The rest is the work of `docs/page-workflow.md`,
 one family at a time. Nothing in
 `afoideli-wp-theme` was changed, and from now on nothing is: all work happens here (D-018).
 
 ## Next three steps
 
-1. **The tile product sheet, #23**: the owner merges it, then its lock (step 7) in a pull request of its own.
-2. **The tap collection, #24**, brought up to `main`, merged by the owner, then its lock.
+1. **The owner reads the tile product sheet's lock and merges it**: `docs/locks/product-sheet.md` and D-047. Until
+   then no other family is merged.
+2. **The tap collection, #24**, brought up to `main` by the orchestrating session, merged by the owner, then its lock
+   (step 7) in a pull request of its own.
 3. **The tap product sheet's design** (step 1 of `docs/page-workflow.md`), in a new session, as the owner said: "we
    build the specific faucet layout product page anew in another session" (D-040, open question 24).
 
@@ -538,7 +550,15 @@ Phase 1. It does not block the design work.
 27. **The product sheet's title, description and structured data** (D-044): the patterns, and a `Product` with no offer
     (not eligible for Google's product snippets).
 28. **The product sheet's build choices** (D-043): the finishes' order, the product's own picture for a finish with
-    none, the second table of key facts, the product's own files not listed, among others.
+    none, the second table of key facts, the product's own files not listed, among others. Questions 25 to 28 were
+    approved as built by his merge of #23 (D-047); none is answered in words, so each stays open to him.
+29. **The tile collection's lock names the product sheet's lock as "not written yet"** (`docs/locks/tile-collection.md`,
+    part 1, under the facts). It is written now (D-047). The line is in a pinned file, so it changes only by his
+    decision and a new pin of that lock (version 3). Until then the line is out of date and the table of locks in
+    `docs/locks/README.md` is right.
+30. **The product sheet's lock, the parts not settled** (D-047): the smallest picture side worth collecting and what to
+    look at once a product is live, as questions 16 and 17 for the tile collection; and whether `publish.requires`
+    should also ask for a picture (`media.card`), which every tile product holds today but the lock does not require.
 
 - **The taps category (D-060 to D-067)**, listed in its pull request: the cards' facts where the proposal's lines are
   not in the records (D-061), the order and the uses' pictures (D-063), the assistance band's placeholders and the
