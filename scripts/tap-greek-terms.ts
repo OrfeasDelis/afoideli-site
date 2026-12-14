@@ -12,6 +12,19 @@
 // The cartridge («Φυσίγγιο») and the waste («Βαλβίδα εκκένωσης») stay as they are: the proposal's «Μηχανισμός
 // ανάμειξης» and «Βαλβίδα νιπτήρα» are the designer's suggestions, not the owner's words.
 //
+// Its limits, before it is run again (on a new tap collection, or after a digest):
+//   - It replaces words, not meanings. «πλάκα», «πλάκας» and «πλάκες» become «πλακέτα», «πλακέτας», «πλακέτες» wherever
+//     they stand in the Greek of a tap record or a tap sidecar, whether or not the text speaks of the tap's cover plate
+//     (a «πλάκα» of a wall or a worktop in a tap's alternative text would change too). Read the diff.
+//   - It knows only the forms the records held on 15 December 2026: «Εντοιχιζόμενο τμήμα» (with a capital or not) and
+//     «το εντοιχιζόμενο τμήμα» (lower-case article only: «Το εντοιχιζόμενο τμήμα» at the start of a sentence becomes
+//     «Το εντοιχισμένος μηχανισμός», wrong), «αερατέρ» / «Αερατέρ». Genitives and plurals («του εντοιχιζόμενου
+//     τμήματος», «εντοιχιζόμενα τμήματα», «των πλακών») are not handled and stay as they are; nor is any other article
+//     or adjective that would have to agree with the masculine «μηχανισμός».
+//   - It reads only `category: taps` records and the four sidecars named below: a new tap collection's sidecar must be
+//     added to TAP_SIDECARS, or written with the owner's terms from the start, which is better.
+//   - The cartridge and the waste are not its business (see above).
+//
 // Usage: node scripts/tap-greek-terms.ts            rewrite, and print the counts
 //        node scripts/tap-greek-terms.ts --check    change nothing; fail when a file would change
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
