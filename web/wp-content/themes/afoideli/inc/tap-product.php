@@ -730,6 +730,25 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 			$separate[] = $line;
 		}
 	}
+	// The articles sold separately (`finishes[].separate`: another handle, a rosette): not finishes of the product, listed
+	// under its parts by the record's own group line, each with its name and code.
+	$extras = array();
+	foreach ( is_array( $record['finishes'] ?? null ) ? $record['finishes'] : array() as $finish ) {
+		if ( ! is_array( $finish ) || true !== ( $finish['separate'] ?? null ) ) {
+			continue;
+		}
+		$group = trim( afoideli_tc_text( $finish['group'] ?? '', $lang ) );
+		if ( ! isset( $extras[ $group ] ) ) {
+			$extras[ $group ] = array(
+				'label' => $group,
+				'items' => array(),
+			);
+		}
+		$extras[ $group ]['items'][] = array(
+			'name' => afoideli_tc_text( $finish['name'] ?? '', $lang ),
+			'code' => trim( afoideli_tc_text( $finish['note'] ?? '', $lang ) ),
+		);
+	}
 	$downloads = array();
 	foreach ( is_array( $record['downloads'] ?? null ) ? $record['downloads'] : array() as $file ) {
 		if ( ! is_array( $file ) ) {
@@ -779,6 +798,7 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 		'features'  => $features,
 		'technical' => $technical,
 		'separate'  => $separate,
+		'extras'    => array_values( $extras ),
 		'downloads' => $downloads,
 		'request'   => 'info',
 		'code_of'   => null !== $parts['external'] ? $parts['external']['label'] : sprintf( $labels['maker_code'], $brand['name'] ),

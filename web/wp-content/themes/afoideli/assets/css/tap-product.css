@@ -347,3 +347,7 @@ html:has(.tp-wrap dialog[open]) { overflow: hidden; }
 .tp-shape > .ad-media--empty .ad-media__msg { font-size: var(--text-xs, .75rem); }
 .tp-view:not([href]) { cursor: default; }
 .tp-field .ad-media--empty, .tp-zoomed .ad-media--empty { display: grid; place-items: center; }
+.tp-extras { margin-top: var(--space-3); }
+.tp-extras ul { margin: var(--space-1) 0 0; padding: 0; list-style: none; columns: 2 12rem; column-gap: var(--space-4); }
+.tp-extras li { break-inside: avoid; padding-block: var(--space-1); }
+.tp-extras .tp-ref { display: inline; margin-left: var(--space-1); }

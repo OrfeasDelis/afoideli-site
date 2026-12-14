@@ -205,6 +205,18 @@ endforeach;
 <?php foreach ( $afoideli_tpr_m['separate'] as $afoideli_tpr_part ) : ?>
 				<p class="type-body-sm tp-separate"><?php echo esc_html( $afoideli_tpr_part ); ?></p>
 <?php endforeach; ?>
+<?php foreach ( $afoideli_tpr_m['extras'] as $afoideli_tpr_extra ) : ?>
+				<div class="tp-extras type-body-sm">
+	<?php if ( '' !== $afoideli_tpr_extra['label'] ) : ?>
+					<p class="tp-separate"><?php echo esc_html( $afoideli_tpr_extra['label'] ); ?></p>
+	<?php endif; ?>
+					<ul>
+	<?php foreach ( $afoideli_tpr_extra['items'] as $afoideli_tpr_item ) : ?>
+						<li><span><?php echo esc_html( $afoideli_tpr_item['name'] ); ?></span><?php echo '' !== $afoideli_tpr_item['code'] && $afoideli_tpr_item['code'] !== $afoideli_tpr_item['name'] ? ' <span class="tp-ref">' . esc_html( $afoideli_tpr_item['code'] ) . '</span>' : ''; ?></li>
+	<?php endforeach; ?>
+					</ul>
+				</div>
+<?php endforeach; ?>
 			</div>
 			<div class="tp-line tp-actions">
 				<a class="ad-btn ad-btn--primary tp-ask" href="#enquiry"><?php echo esc_html( $afoideli_tpr_l['enquire'] ); ?></a>
