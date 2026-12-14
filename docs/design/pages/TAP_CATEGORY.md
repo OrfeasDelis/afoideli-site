@@ -19,7 +19,7 @@ not decided, and the build does what is written here until he does.
 | Pilot | Fantini Nostromo, among the six tap collections and the 31 tap products of no collection the proposal drew |
 | Design status | Approved: pull request #20 merged by the owner on 14 December 2026 (D-040) |
 | Data status | No schema change. Every piece the page shows exists in the records or is derived from them (the field map, below) |
-| Implementation status | Built on 14 December 2026, on the branch `tap-category-build` (D-060 to D-067): `inc/tap-category.php`, `views/tap-category.php`, `assets/css/tap-category.css`, `assets/js/tap-category.js`, and three lines of `inc/router.php`. Awaiting the owner's merge, then the lock (step 7) |
+| Implementation status | Built on 14 December 2026, on the branch `tap-category-build` (D-060 to D-067): `inc/tap-category.php`, `views/tap-category.php`, `assets/css/tap-category.css`, `assets/js/tap-category.js`, and the filter `afoideli_family_route` in `inc/router.php`. Awaiting the owner's merge, then the lock (step 7) |
 | Last reviewed | 14 December 2026 |
 
 ### Decided by the owner

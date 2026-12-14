@@ -292,7 +292,8 @@ Say these plainly to the owner. None of them has run.
   "Taps category page: built from GPT's design", waiting for the owner. `/categories/taps/` and `/en/categories/taps/`
   are drawn from the records of the 6 tap collections and 256 tap products by `inc/tap-category.php`,
   `views/tap-category.php`, `assets/css/tap-category.css` and `assets/js/tap-category.js`; the router asks the family
-  after the tile collection (`inc/router.php`, three lines). The specification is `docs/design/pages/TAP_CATEGORY.md`,
+  after the tile collection, through the filter `afoideli_family_route` (`inc/router.php`; the same code lines as the
+  product sheet's pull request #23, so that either merges after the other with only the comments to join). The specification is `docs/design/pages/TAP_CATEGORY.md`,
   the draft lock `docs/locks/tap-category.md` (with `records: null`, D-062). No schema, record or plugin change. The
   preview imports the tap records too (D-067). The product sheet and the tap collection were built at the same time by
   two other sessions, each on its own branch; the three are merged one at a time, each followed by its lock, since

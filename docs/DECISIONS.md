@@ -106,8 +106,10 @@ question for step 7.
 
 **Decided.** The taps category, `/categories/taps/` and `/en/categories/taps/`, is drawn from the records of the
 collections and products whose category is `taps`, by one template, in the way the tile collection is (D-030): the
-router asks the family after the tile collection and before the pack (three lines of `inc/router.php`), and the family
-builds a page record of the pack's shape that `views/pack-page.php` prints. It answers where the plugin is active and
+router asks the family after the tile collection and before the pack, through a filter, `afoideli_family_route`, whose
+answer names its own page builder, and the family builds a page record of the pack's shape that `views/pack-page.php`
+prints. The filter's code lines in `inc/router.php` are the same as those of the product sheet's build (pull request
+#23, open at the same time), so that the two join with only their comments to merge. It answers where the plugin is active and
 the category has a term in the language; otherwise the pack's page stays. Other category pages keep the pack's.
 
 **The owner's words.** "I need the product merge from the gpt suggestion for the single tile product, and the faucets

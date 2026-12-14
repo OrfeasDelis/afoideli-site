@@ -3,10 +3,10 @@
  * The taps category page family (docs/design/pages/TAP_CATEGORY.md): /categories/taps/ and /en/categories/taps/, drawn
  * from the records of the collections and products whose category is taps.
  *
- * How it joins the theme: as the tile collection does (D-030). The router asks afoideli_tcat_route() after the tile
- * collection and before the pack; when the plugin holds the category, this file builds a page record of the shape of a
- * page of the pack (key, lang, head, css, pre, main, post, islands) and the router hands it to views/pack-page.php. The
- * frame is the language's /__frame from the pack; `main` is views/tap-category.php, printed from the records; the
+ * How it joins the theme: as the tile collection does (D-030). The router asks the filter afoideli_family_route after
+ * the tile collection and before the pack, and afoideli_tcat_family_route() answers it; when the plugin holds the
+ * category, this file builds a page record of the shape of a page of the pack (key, lang, head, css, pre, main, post,
+ * islands) and the router hands it to views/pack-page.php. The frame is the language's /__frame from the pack; `main` is views/tap-category.php, printed from the records; the
  * assistance band under the lists is the one the pack's own page of this category carries (afoideli_tcat_assist()).
  * With the plugin inactive, or no term of the category in the language asked, nothing here answers and the pack's page
  * stays.
@@ -223,6 +223,22 @@ function afoideli_tcat_route( $request ) {
 		'langs' => array_keys( $found ),
 	);
 }
+
+/**
+ * The router's filter afoideli_family_route (inc/router.php): the taps category where no family before it answered.
+ *
+ * @param array|null $family  What an earlier family answered, or null.
+ * @param array      $request afoideli_current_request().
+ * @return array|null
+ */
+function afoideli_tcat_family_route( $family, $request ) {
+	if ( null !== $family ) {
+		return $family;
+	}
+	$hit = afoideli_tcat_route( $request );
+	return null === $hit ? null : array_merge( $hit, array( 'page' => 'afoideli_tcat_page' ) );
+}
+add_filter( 'afoideli_family_route', 'afoideli_tcat_family_route', 10, 2 );
 
 // ------------------------------------------------------------------------------------------------- the page
 
