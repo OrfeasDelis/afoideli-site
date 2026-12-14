@@ -9,6 +9,47 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-068 · 2026-12-14 · The taps category page is approved as built, and is locked
+
+**Decided.** The taps category page is approved as it was built: pull request #25, "Taps category page: built from
+GPT's design", from the branch `tap-category-build`, merge commit `21e4a70`. The family's lock,
+`docs/locks/tap-category.md`, is completed and pinned on this approval (step 7 of `docs/page-workflow.md`), as the
+tile collection's was on D-037.
+
+**The owner's words.** None about this merge. GitHub shows pull request #25 merged by him on 14 December 2026 at
+18:04:49 UTC, 20:04 Athens time. He wrote no comment and no review on #25. Four minutes later, at 20:08 Athens time,
+he wrote in the session "branches have conflicts, what does that mean, how to merge?": that is about pull requests
+#23 (the product sheet) and #24 (the tap collection), which conflict with `main` since #25 was merged, not about
+this page. The checks "Records and pipeline" and "Plugin and theme" passed on `main` at `21e4a70`.
+
+**Why this family is locked first.** The three builds of D-040 were made at the same time, and `npm run check`
+allows one draft lock on `main` at a time. He merged #25 before #23 and #24, so its lock comes first, and neither of
+the other two is merged before this lock is.
+
+**What the merge approved.** The page as built, with the points that #25 left to him as #25 described them. Its
+section "What you still decide" began: "The build does what is written after each point until you say otherwise."
+It listed:
+
+1. the cards' facts (D-061);
+2. the order and the uses' pictures (D-063);
+3. the assistance band's two sentences (D-064);
+4. the title, description and structured data (D-066);
+5. the lock of a page with no records of its own (D-062);
+6. the proposal's two questions: Collections stays the opening view, a typed code moves to Products;
+7. the preview's imports (D-067).
+
+He answered none of them in words. So none is decided by his words. Each stands because his merge approved the page
+as built, and each stays his to change: by a new decision, then a new pin of the lock. The entries D-060 to D-067
+that say **awaiting the owner** are not edited; this entry is what changed for them.
+
+**The lock with no records of its own (D-062).** It is pinned as built: `records: null`, so its `fields`, `collect`
+and `publish.requires` are empty, and its document names in words the record paths the page reads and what a
+collector must supply for it. The lock check's code is not changed. Whether the check should learn a listing's kind
+of lock, one that reads the records of a category without drawing their own pages, is asked of him (`docs/STATE.md`,
+open questions, "The taps category").
+
+**Who.** The owner, by his merge. How the merge was read is the lock session's.
+
 ## D-067 · 2026-12-14 · The preview also imports the tap collections and the taps of no collection
 
 **Decided.** `blueprint.json` imports, after the collections of D-034 and D-038, the six tap collections with their

@@ -19,11 +19,14 @@ not decided, and the build does what is written here until he does.
 | Pilot | Fantini Nostromo, among the six tap collections and the 31 tap products of no collection the proposal drew |
 | Design status | Approved: pull request #20 merged by the owner on 14 December 2026 (D-040) |
 | Data status | No schema change. Every piece the page shows exists in the records or is derived from them (the field map, below) |
-| Implementation status | Built on 14 December 2026, on the branch `tap-category-build` (D-060 to D-067): `inc/tap-category.php`, `views/tap-category.php`, `assets/css/tap-category.css`, `assets/js/tap-category.js`, and the filter `afoideli_family_route` in `inc/router.php`. Awaiting the owner's merge, then the lock (step 7) |
-| Last reviewed | 14 December 2026 |
+| Implementation status | Built on 14 December 2026, on the branch `tap-category-build` (D-060 to D-067): `inc/tap-category.php`, `views/tap-category.php`, `assets/css/tap-category.css`, `assets/js/tap-category.js`, and the filter `afoideli_family_route` in `inc/router.php`. Approved: pull request #25 merged by the owner on 14 December 2026 (D-068). Locked: `docs/locks/tap-category.md` |
+| Last reviewed | 14 December 2026, after pull request #25 was merged into `main` (D-068), for the family's lock |
 
 ### Decided by the owner
 
+- **The build, as built (D-068).** He merged pull request #25 on 14 December 2026 at 20:04 Athens time, without a
+  word about it. His merge approves the page as built. The points below that he did not answer in words stay his to
+  change.
 - **GPT's design (D-040).** "I need the product merge from the gpt suggestion for the single tile product, and the
   faucets from the gpt as well merged. Afterwards we build the specific faucet layout product page anew in another
   session" (14 December 2026, 16:59 Athens time). After merging: "ok i merged, build those" (19:08). Gemini's
