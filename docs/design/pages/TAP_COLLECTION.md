@@ -20,13 +20,15 @@ not decided, and the build does what is written here until he does.
 | Pilot | Fantini Nostromo, `content/collections/fantini-nostromo.json`, and its 42 products (`docs/design/PILOTS.md`) |
 | Design status | Approved: pull request #17 merged on 14 December 2026 on the owner's instruction (D-040) |
 | Data status | No new field: the proposal needs none (its notes, part 6), and the build added none. The schema did not change |
-| Implementation status | Steps 2 to 6 built on 14 December 2026 on the branch `tap-collection-build`, pull request #24 (D-050 to D-057): `inc/tap-collection.php`, `views/tap-collection.php`, `assets/css/tap-collection.css`, `assets/js/tap-collection.js`, and small additions to the router, the request band's resolver and `functions.php`. Not yet approved; the lock is a draft |
-| Last reviewed | 14 December 2026 |
+| Implementation status | Steps 2 to 6 built on 14 December 2026 on the branch `tap-collection-build`, pull request #24 (D-050 to D-057): `inc/tap-collection.php`, `views/tap-collection.php`, `assets/css/tap-collection.css`, `assets/js/tap-collection.js`, and small additions to the router, the request band's resolver and `functions.php`. Approved: pull request #24 merged by the owner on 14 December 2026 (D-058). Locked: `docs/locks/tap-collection.md` |
+| Last reviewed | 14 December 2026, after pull request #24 was merged into `main` (D-058), for the family's lock |
 
 ### Decided by the owner
 
 Each is an entry of `docs/DECISIONS.md`, with his words. They hold over anything below.
 
+- **The build, as built (D-058).** He merged pull request #24 on 14 December 2026 at 21:09 Athens time and wrote
+  "merged". His merge approves the page as built. The points below that he did not answer in words stay his to change.
 - **GPT's design (D-040).** "I need the product merge from the gpt suggestion for the single tile product, and the
   faucets from the gpt as well merged. Afterwards we build the specific faucet layout product page anew in another
   session" (14 December 2026, 16:59 Athens time). Then, after the designs and pull request #22 were merged: "ok i
@@ -38,7 +40,8 @@ Each is an entry of `docs/DECISIONS.md`, with his words. They hold over anything
 
 ### The proposal's questions, and what the build does
 
-The proposal's notes (part 8) asked the owner two questions. He has not answered them; the build does this meanwhile.
+The proposal's notes (part 8) asked the owner two questions. He has not answered them in words; his merge of #24
+approved what the build does (D-058), and each stays his to change.
 
 1. **The opening mix of models.** The proposal hand-picked the first eight washbasin models for variety and says Afoi
    Deli should choose them. The build takes no order from the proposal: it shows each group's printed types in turn,

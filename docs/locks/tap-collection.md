@@ -1,84 +1,162 @@
 # Lock: Tap collection page
 
-**Draft.** Written with the build (pull request "Tap collection page: built from GPT's design for every tap
-collection"). It is completed and pinned in its own pull request after the owner merges the build (step 7 of
-`docs/page-workflow.md`); until then nothing here binds.
-
 This family draws the page of every collection whose record has `category: taps`, in Greek and in English, with its
-products as the models. It was designed and built on Fantini Nostromo.
+products as the models (D-050). It was designed and built on Fantini Nostromo. A tap product's own page is not this
+family's: the tap product sheet is designed later (D-040), and each model links to the product's existing address.
 
 | Item | Entry |
 | --- | --- |
 | Pages | `/collections/<slug>/` and `/en/collections/<slug>/` |
-| Records | Collection records with `category: taps` (6 on 14 December 2026), and the product records whose `collection` is one of them, as its models |
+| Records | Collection records with `category: taps` (6 on 14 December 2026: Fantini Nostromo, Fima Slide, Fima Snap, Treemme Aurelia, Zucchetti Octo X, Zucchetti Veloce, all `status: review`), and, as its models, the product records whose `collection` is one of them (225: 42, 59, 29, 12, 31, 52) |
 | Pilot | Fantini Nostromo, `fantini-nostromo` |
 | Specification | `docs/design/pages/TAP_COLLECTION.md` |
-| Approved | The design: pull request #17, merged on the owner's instruction on 14 December 2026 (D-040). The build: not yet |
+| Approved | The design: GPT's proposal, pull request #17, merged on the owner's instruction on 14 December 2026; his words, "I need the product merge from the gpt suggestion for the single tile product, and the faucets from the gpt as well merged" (D-040). The build: pull request #24, merged by the owner on 14 December 2026 at 21:09 Athens time, merge commit `3efedc3`; his words, "merged" (D-058) |
+
+**What rests on his merge, not on his words.** Pull request #24 left these points to him, and the specification says
+that the build does what it describes until he decides. He merged it without answering them, so his merge approved
+them as built. None is decided in his words, and each stays his to change: by a new decision, then a new pin of this
+lock.
+
+- The order of the models: each group's printed types in turn, no editorial order (D-051; the proposal's question 1).
+  An order of his own needs `order` in the product records, which no tap product holds.
+- The designer credit on each model's details, and not the collection's own credit (the proposal's question 2).
+- Zucchetti Octo X's configurator, not built: its data is not in this repository's records (D-050).
+- Treemme's and Fima's thin data: Aurelia's models list no finish and print their code only as a key fact the page
+  does not show; Fima's and Treemme's finishes have no swatch picture.
+- The differences from the proposal that #24 listed (`docs/STATE.md`, "The tap collection's differences from the
+  proposal"), and the build's choices in D-050 to D-057: the groups, types and mountings (D-051), the marks and the
+  finish the model photographs show (D-052), the title, description and structured data (D-053), the request band's
+  answers (D-054), the look where only other records need it (D-055), the short keys of a choice (D-056), the
+  preview's imports (D-057).
+- How the family joins the router: the filter `afoideli_family_route`, through `afoideli_tapcoll_family_route()`
+  (D-050).
 
 ## 1. What to collect
 
-For every later tap collection. The data file lists the paths: "The collector writes" is a path of
-`data/collected.json` (`collected:`), "The sidecar decides" a path of `data/site.json` (`sidecar:`) or of the brand's
-`brand.json` (`brand:`). No tap collection has been digested yet: the six records were kept by hand (their `unknown`
-lists say so), so a collector for taps follows `scraping/README.md` and this table.
+For every later tap collection, and for its products as far as this page shows them. A collector reads this before
+opening a maker's site. The data file lists the paths: "The collector writes" is a path of `data/collected.json`
+(`collected:`), "The sidecar decides" a path of `data/site.json` (`sidecar:`) or of the brand's `brand.json`
+(`brand:`), and "A spec field" a field of `taps` in `scraping/schemas/categories.json` (`specs:`).
 
-### Facts
+**How the six records were made.** Four are made by `npm run digest` from a collected file and a sidecar in
+`scraping/`: Fima Slide and Snap (`scraping/FIMA/SLIDE`, `scraping/FIMA/SNAP`), Treemme Aurelia
+(`scraping/TREEMME/AURELIA`) and Zucchetti Veloce (`scraping/ZUCCHETTI/VELOCE`). Two are kept by hand, as their
+records' `unknown` says, until they are collected again: Fantini Nostromo (its files in `scraping/FANTINI/NOSTROMO` are
+not the collected file and sidecar the digest reads) and Zucchetti Octo X (no folder). A later tap collection is
+collected and digested as the four were (`scraping/README.md`).
+
+**A tap collection's options are its finishes.** The collector writes the maker's finishes in
+`collection.finishes[]`, with each one's name, code and swatch, and leaves `collection.colours[]` empty; the sidecar's
+`options` is `finishes`. Where the maker's pages print no finish and a document does (Aurelia's photographic
+catalogue), the sidecar lists them in `printedFinishes`, with the document and its page. They become the record's
+`colours[]`.
+
+### Facts of the collection
 
 | The page shows | Record field | Where makers print it | The collector writes | The sidecar decides | Needed to publish | When the source is silent |
 | --- | --- | --- | --- | --- | --- | --- |
-| Name and maker | `name`, `brand` | The series page's title | `collection.name` | `brand:name` | Yes | Not published |
+| Name and maker | `name`, `brand` | The series page's title; the maker's name | `collection.name` | `brand:name` | Yes | Not published |
 | The trail | `category` | – | – | `category` (`taps`) | The schema requires it | – |
 | One sentence | `summary` | The series introduction | `collection.intro[]`, `collection.features[]` | `copy.summary`, both languages | Yes | Not published |
-| Fact lines | `facts[]` | The series pages, the technical manual | – | `facts`, both languages | No | The section «Στοιχεία και αρχεία» keeps only its files, or is left out |
-| Finishes | `colours[].id`, `.name`, `.swatch` | The finishes list, the maker's finish samples | `collection.colours[].name`, `.swatch` | – | No | The finishes section is left out; a finish without a sample shows the dot grid |
-| Files | `downloads[]` | The downloads page | `collection.documents[].title` | `downloads[].label` | No | Left out |
+| Fact lines | `facts[]` | The series page, the catalogue, the technical manual | `collection.features[]` | `facts`, both languages | No | The section «Στοιχεία και αρχεία» keeps only its files, or is left out |
+| Finishes | `colours[].id`, `.name`, `.swatch` | The finishes list, the maker's finish samples | `collection.finishes[].name`, `.code`, `.swatch` | `options` (`finishes`); `printedFinishes`; `optionImages` (the proof that ties a swatch to its finish) or `untied`; `optionNames` (the Greek of a descriptive name) | No | The finishes section is left out; a finish without a sample shows the dot grid |
+| Files | `downloads[]` | The downloads page | `collection.documents[].title` | `downloads[].document`, `.label` | No | Left out |
 
-The models are product records. Each model shows, from its product record: `name`, `slug`, `type` (both languages, the
-English as the maker prints it: the finder reads «mixer» and «spout» in it), `use[]`, `media.card`, `finishes[]` (`id`,
-`name`, `note`, `image`), `gallery[]` (to tell which finish its picture shows), `scope.included` («External piece: …»,
-«Built-in piece: …»), and the key facts «Mounting», «Spout projection», «Spout length», «Waste» and «Designer»,
-labelled in both languages. What to collect for a product is the product sheet's lock for taps, which is not designed
-yet (D-040). A model's finish code is printed as the maker prints it; a finish is listed for a model only where the
-maker lists it for that model.
+The collection's `keyFacts` (its designer, its material) and `intro` are not shown on this page (the specification,
+"Fields that look alike").
+
+### Facts of the models
+
+The models are product records, made with their collection by the digest from `products[]` of the collected file.
+What to collect for a tap product's own page is the tap product sheet's lock, which is not designed yet (D-040); until
+it exists, this table is what a collector of a tap collection supplies for its products.
+
+| The page shows | Product field | Where makers print it | The collector writes | The sidecar decides | When the source is silent |
+| --- | --- | --- | --- | --- | --- |
+| Name, link, picture | `name`, `slug`, `media.card` | The product page's title and its picture | `products[].name`, `.code`, `.images[].file` | `products.imageMode`, `products.items.*.alts` | No picture: a line of its name with its save button |
+| Type | `type.el`, `type.en`, the English as the maker prints it | The product page's type line | `products[].type` | `products.typeLines`, `products.items.*.type`, the glossary's Greek | – (the schema requires it) |
+| Group | `use[]` | The type line («washbasin mixer») | `products[].type` | `products.uses` by type line, `products.items.*.use` | «Άλλα είδη» |
+| Finishes and codes | `finishes[].id`, `.name`, `.note` | The product's finish list with an article code each | `products[].finishes[].name`, `.code` | `optionNames` | No table; the model never matches a finish |
+| The finish its picture shows | `finishes[].image`, `gallery[]` | The page that names the picture's finish | `products[].images[].file` | `products.items.*.finishImages[].image` | No line «Στη φωτογραφία» |
+| Mounting | Key fact «Mounting» | The product's specs | `products[].specs[].label`, `.value` | `products.specs` → `specs:taps.mounting` | Read from the type where it names one; else none |
+| Spout projection | Key fact «Spout projection» (else «Spout length») | The dimension drawing, the specs | `products[].specs[]` | `products.specs` → `specs:taps.spoutProjection` | Left out of the card and the filter |
+| Waste | Key fact «Waste» | The specs | `products[].specs[]` | `products.specs` → `specs:taps.waste` | Left out |
+| Designer | Key fact «Designer» | The product page | – | – | Left out |
+| Built-in part | `scope.included` («Built-in piece: …») | The product page's code with its built-in part | – | – | The external code alone |
+
+**What the digest writes for the models today.** It puts a product's labelled specs on the fields of `taps` through
+the sidecar's `products.specs`, so mounting, projection and waste come where the maker prints them as labelled specs.
+None of the four digested collections does: Fima prints only «Pieces» and «Weight» (left out), Treemme only unlabelled
+icon values, Zucchetti Veloce none. The digest puts the collection's designer on the collection's `keyFacts`, not on
+its products', and writes a product's parts sold separately (`products[].separate`) as `scope.separate`, never
+`scope.included`. So the per-model designer and the built-in part are, today, on Nostromo's hand-kept records only;
+a tap collection digested later shows neither unless the digest learns them, a change for the owner to decide
+(`docs/STATE.md`, open questions). A model's finish code is printed as the maker prints it, and a finish is listed for
+a model only where the maker lists it for that model.
 
 ### Pictures
 
 | Slot | What it must show | Frame | Smallest side worth collecting | How many | Alternative text |
 | --- | --- | --- | --- | --- | --- |
-| `media.card` | A close view of a fitting of the series | The opener's track: 3:2 on a phone, 1:1 from 761 px, 3:2 from 1051 px | Not settled (the owner's, as open question 16 for tiles) | One | The scene and the fitting, never a finish the source does not name |
-| `media.hero` | The series in a room | The same track | Not settled | One | The same |
+| `media.card` | A close view of a fitting of the series; the page's first photograph | The opener's track: 3:2 on a phone, 1:1 from 761 px, 3:2 from 1,051 px; at `position` where the record holds one | Not settled (below) | One | The scene and the fitting, never a finish the source does not name |
+| `media.hero` | The series in a room; the social picture | The same track | Not settled | One, or none | The same |
 | `media.portraits`, `.wide`, `.gallery[]` | Further room photographs | The same track, in that order | Not settled | Any | The same |
-| A product's `media.card` | The model alone on a light ground | 1:1, contained, multiplied onto the ground | Not settled | One per model | The model, its type and its finish |
+| A product's `media.card` | The model alone on a light ground, or its dimensioned drawing where the maker publishes no photograph (Aurelia) | 1:1, contained, multiplied onto the ground, unless the product's `imageMode` is `context` | Not settled | One per model | The model, its type and the finish photographed; a drawing named as a drawing |
+| A finish's swatch | The finish's own sample | Round, contained | Not settled | One per finish | Empty: the name stands beside it |
+
+**Smallest side worth collecting.** Not settled, as for the tile collection (open question 16 of `docs/STATE.md`).
+The page draws the collection's photographs in at most 7 of 12 parts of the 1,560 px page, and a model's picture in a
+quarter of it from 1,051 px; the digest writes every picture at most 1,600 px on its longest side
+(`scripts/lib/digest/media.ts`).
 
 ### Documents
 
 | Document | Used for | Offered to visitors |
 | --- | --- | --- |
-| Catalogue, technical manual | The facts and the finishes | On request, as `downloads[]` with `status: request`, or for download where the file is held |
+| Catalogue, price list, technical manual | The facts, the finishes, the models' codes | On request, as `downloads[]` with `status: request`, or for download where the file is held |
+| A product's own files (drawings, 3D models, spare-parts sheets) | – | Not on this page; on request where the records hold them |
 
 ### Never collected
 
 Prices, stock, delivery times, discounts and ratings; a maker's own filters (collections, designers, «new»); spare-part
-lists as page content.
+lists as page content. Also, for this family: a finish read out of a photograph's light (the alt text names the scene
+only), and a model given the collection's whole palette where the maker does not list the finish for it.
 
 ## 2. How the page is laid out
 
-One template draws every page of this family: `inc/tap-collection.php`, `views/tap-collection.php`,
-`assets/css/tap-collection.css` and `assets/js/tap-collection.js`. A new collection never brings a layout, a style or a
-script of its own.
+One template draws every page of this family. Its files, in the data file's `layout.files`:
+
+- `web/wp-content/themes/afoideli/inc/tap-collection.php`: the route through the filter `afoideli_family_route`, the
+  page's values from the records, the structured data, and the request band's answers for these pages;
+- `web/wp-content/themes/afoideli/views/tap-collection.php`: the page's main element, the proposal's markup;
+- `web/wp-content/themes/afoideli/assets/css/tap-collection.css`: the proposal's sheet and the build's rules of D-055;
+- `web/wp-content/themes/afoideli/assets/js/tap-collection.js`: the finder, the details and the photographs, reading
+  only the page's HTML.
+
+They call the tile collection's helpers in `inc/tile-collection.php` (the trail, the head, the band's island, the file
+key and others), which are that lock's and are not changed here: a change to those under the tile collection's lock
+reaches this page too. The filter's lines in `inc/router.php`, the line of `functions.php` that loads the file and the
+block of `inc/enquiry/site.php` that asks `afoideli_tapcoll_enquiry_resolve()` are shared with other families and are
+not this lock's. A new tap collection never brings a layout, a style or a script of its own.
 
 ### Sections
 
+Phone: the proposal's layout at 390 px. Wide screen: from 1,051 px.
+
 | Order | Section | Shows when | When it does not show | On a phone | On a wide screen |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Trail | Always | – | The theme's shorter trail | Full |
-| 2 | Photographs | Always (the dot grid without one) | – | Above the introduction | Beside it, 7 to 5 |
-| 3 | Introduction, finishes, actions | Always; finishes with `colours` | Finishes left out with their link | Six finishes across | Twelve across |
+| 1 | Trail: Αρχική › the category › the name | Always | – | The theme's shorter trail | Full |
+| 2 | Photographs | Always; the dot grid with «Εικόνα σε αναμονή» without one | – | Above the introduction | Beside it, 7 to 5 |
+| 3 | Introduction, finishes, actions | Always; finishes with `colours` | Finishes left out with their link; no model: no primary action | Six finishes across | Twelve across |
 | 4 | Page links | Two or more sections | Left out | Sticky row | Sticky row |
 | 5 | Models, finder | At least one model | Left out with its link and the primary action | Two cards across, selects two to a row | Four across, selects in one row |
 | 6 | Details and files | Facts, a technical table or a file | Left out with its link | Stacked | Beside the showrooms |
 | 7 | Showrooms | Always | – | – | – |
-| 8 | Request band | Always | – | – | – |
+| 8 | Request band (`#enquiry`) | Always | – | The theme's | The theme's |
+
+The model's details are a dialog (`#quick`): its picture, type, name, projection, waste, designer, its own finishes,
+its code and built-in part, «Ζητήστε πληροφορίες» and «Αντιγραφή». Without script the page reads in full: every model,
+its finishes and every code are in the HTML, in each card's disclosure.
 
 ### Frames and grids
 
@@ -86,61 +164,93 @@ script of its own.
 | --- | --- | --- |
 | Photographs | `--aspect-editorial`, `--aspect-model-card` from 761 px | Imagery |
 | Finish swatch | Round, `--aspect-swatch`, contained | "the collection pages by family have round finish swatches" |
-| Model card | `ad-card--model`, 1:1 contained | Catalogue grids: model cards two, and four from 1051 px |
-| A group of one or two | Half wide from 1051 px | "groups of one or two side by side" |
+| Model card | `ad-card--model`, 1:1 contained | Catalogue grids: model cards two, and four from 1,051 px |
+| A group of one or two | Half wide from 1,051 px (D-055) | "groups of one or two side by side" |
+| Missing picture | The dot-grid frame | The site's placeholder |
 
 ### What may differ between two pages of the family
 
 | Difference | Decided by | Values |
 | --- | --- | --- |
-| Which finishes can be chosen | Whether a model lists a finish | Chosen, or a list of names |
-| The finish marks | The models' codes | A mark where every code of that finish is in three parts with one middle |
-| The groups | Products' `use` | Νιπτήρας, Μπιντέ, Μπανιέρα, Ντους, Κουζίνα, Άλλα είδη |
-| The filters | The values the models hold | Each shown with two values or more |
+| Which finishes can be chosen | Whether a model lists a finish of the collection (D-052) | Chosen, or a list of names |
+| The finish marks | The models' codes (D-052) | A mark where every code of that finish is in three parts with one middle; none |
+| The line on the finish the model photographs show | The finish whose `image` is the model's `media.card`, the same for every model (D-052) | Shown, left out |
+| The groups | Products' `use[0]` (D-051) | Νιπτήρας, Μπιντέ, Μπανιέρα, Ντους, Κουζίνα, Άλλα είδη |
+| The type, mounting and projection filters | The values the models hold (D-051) | Each shown with two values or more |
+| A model's disclosure | Its finishes, built-in part, waste, designer | Shown, left out |
+| The details and files | `facts`, `technical`, `downloads` | Shown, left out |
+| The photographs | `media` | One to any; the dot grid |
 
-No template tests a record's id, its slug or its brand.
+No template tests a record's id, its slug or its brand. This lock has no slot.
 
 ### Shared parts
 
-The header, the menu, the footer, the request band (`views/enquiry-band.php`) and the cards are the frame's. The family
-calls the tile collection's helpers in `inc/tile-collection.php` (locked) and changes none of them.
+The header, the menu, the footer, the shortlist, the showrooms and the request band (`views/enquiry-band.php`) are
+the frame's. The tile collection's helpers are the tile collection's lock's.
 
 ## 3. How it is published and found
 
 ### The road
 
-The same for every family (`docs/runbook.md`, "Changing the catalogue"). This family adds nothing.
+The same for every family (`docs/runbook.md`, "Changing the catalogue"). This family adds no template work: a
+collection whose record has `category: taps` gets this page when it is imported and published (D-050), and its
+products appear on it as its models. Its records are made by `npm run digest`, as part 1 says. A collection of another
+category keeps the page it has.
 
 ### Before a record is published
 
 | The record holds | Why |
 | --- | --- |
-| `name`, `brand` | The `h1`, the title, the trail, the structured data |
-| `summary.el`, `summary.en` | The sentence and the description |
-| `media.card.src`, `.alt.el`, `.alt.en` | The opening photograph, its alt text, the social picture where there is no hero |
+| `name`, `brand` | The `h1`, the maker's link, the title, the trail and the structured data |
+| `summary.el`, `summary.en` | The sentence under the name and the description |
+| `media.card.src`, `.alt.el`, `.alt.en` | The opening photograph, its alt text, and the social picture where there is no hero |
+
+All six tap collections hold these on 14 December 2026; none is published yet, so `npm run locks:check` has held them
+on no published record. A model is shown where its product has a WordPress page in the page's language. A record
+with `flags`, or whose `status` is not `published`, is marked `noindex` whatever it holds, and the theme's stage
+decides too (below).
 
 ### What the page gives a search engine
 
+The build's checks are those of pull request #24 (`docs/STATE.md`, "Checked, and how"; the specification,
+"Verification and handoff"): a test site with all records imported, all six collections requested in both languages,
+with and without script, and the pilot and Treemme Aurelia, the record that holds least, read for their head and
+outline.
+
 | Output | Rule for this family | Built from | State |
 | --- | --- | --- | --- |
-| Title | `{Name} · {Brand} · Αφοί Δελή` / `· Afoi Deli`; `seo.title` overrides | `name`, brand `name`, `seo.title` | Built and verified on all six |
-| Description | `summary`, then the first fact where it is a sentence; `seo.description` overrides | `summary`, `facts[0]` | Built and verified |
-| The one h1 and the headings under it | The specification's outline | – | Verified on all six, both languages |
-| Canonical address and the page's other language | Own address without a query; `el`, `en`, `x-default` | `slug` | Verified |
-| Indexing and the sitemap | `noindex` unless the stage is production and the record published without `flags`; sitemap later | `status`, `flags` | `noindex` verified on staging; sitemap decided |
-| Structured data | `CollectionPage`, `BreadcrumbList`, `ItemList` of the models; nothing sold | The records | Built; parsed; no validator |
-| Pictures | `img` with `width`, `height`, alt; first eager, others lazy | `media`, product `media.card` | Verified |
-| Links to the page and from it | Brand, category, every model's page | `brand`, `category`, products | Verified on all six |
-| `llms.txt` | The site's, later | – | Decided |
+| Title | `{Name} · {Brand} · Αφοί Δελή`, in English `· Afoi Deli`; `seo.title` replaces it (no tap collection has one). The tile collection's code (`afoideli_tc_head()`, D-053) | `name`, the brand's `name`, `seo.title` | Verified on all six, both languages. Not answered in words: open question 8, D-058 |
+| Description | `summary`, then the first fact where it is a sentence; `seo.description` replaces it. Aurelia's repeats its first fact | `summary`, `facts[0]` | Verified on all six. Not answered in words (D-058) |
+| The one h1 and the headings under it | `h1` the name; `h2` «Φινιρίσματα (N)», «Μοντέλα N», «Στοιχεία και αρχεία», «Showrooms», the band's; `h3` a group; `h4` a model; in the HTML before any script | `name`, the sections | Verified on all six, both languages |
+| Canonical address and the page's other language | The page's own address without a query, also with a choice's query; `hreflang` `el`, `en` and `x-default` (the Greek) | `slug` | Verified on all six |
+| Indexing and the sitemap | `noindex, nofollow` (robots meta and `X-Robots-Tag`) unless the theme's stage is `production` and the record is `published` with no `flags`. A choice's address never in the sitemap. In the sitemap: published tap collections, both languages, no query | `status`, `flags`; the theme's stage (`afoideli_stage()`) | `noindex` verified on staging. The production case has not been seen; which setting decides is open question 18. Sitemap decided: it does not exist yet |
+| Structured data | The tile collection's `CollectionPage` and `BreadcrumbList`, and an `ItemList` of the models as `mainEntity`, each a `ListItem` with its name and page address, in the page's order. No `Product`, `Offer`, price, availability, rating, GTIN or code (D-053) | The records | Verified as far as this: it parses and was read against the page on all six. No validator has run. Not answered in words (D-058) |
+| Pictures | `img` with `width`, `height` and alternative text; the first photograph loaded at once, the others lazily. `og:image` `media.hero`, else `media.card` | `media`, product `media.card` | Verified on all six |
+| Links to the page and from it | The brand, the category, every model's page | `brand`, `category`, products | Verified on all six. Without Polylang Pro an English link to a page the theme does not draw answers 301 to the Greek page |
+| `llms.txt` | Not this family's: the site's, later | – | Decided: it does not exist yet |
+
+The facts are in the HTML the server sends. Verified: every model link and every finish code of each record (434,
+715, 377, 0, 186 and 1,080; Aurelia's models list no finish).
 
 ### The questions the page answers
 
-As the specification's "Search and publication".
+| A visitor or an answer engine asks | Answered by | From the field | When the field is empty |
+| --- | --- | --- | --- |
+| Who makes it and what is it? | The trail, the opener | `brand`, `category`, `name`, `summary` | Not published |
+| Which finish is in the room photograph? | Nothing: the alt text names the scene | `media.*.alt` | Never inferred from the light |
+| Which models come in a finish? | The finishes and each model's table | `colours`, product `finishes` | A model without finishes never matches a finish |
+| Which fitting fits my mounting and reach? | The groups, the type, the projection line | Product `use`, `type`, key facts | Unknown projections are left out of the filter |
+| Which references go together? | The model's table and its built-in part | Product `name`, `finishes[].note`, `scope.included` | The external code alone |
+| Does it include a waste? Who designed it? | The model's details | Product key facts | Left out |
+| What can I request? | The files and the band | `downloads`, `enquiry` | Left out |
+| Can I keep or share the choice? | Save, copy, the address | – | The copy falls back to selected text |
 
 ### After it is live
 
-The page at 390 and 1440 px in both languages; its title and description; its structured data in a validator; its place
-in the sitemap.
+Not settled, as for the tile collection (open question 17 of `docs/STATE.md`). The form suggests: the page at 390 and
+1,440 px in both languages, its title and description, its structured data in a validator, and its place in the
+sitemap, once for each new tap collection. No validator has been reached from the build's machine, and the sitemap
+does not exist yet.
 
 ## Changing this lock
 

@@ -174,6 +174,58 @@ the same time by two other sessions, each on its own branch.
    reads `media.card.position` instead, which no tap record holds today.
 
 **Who.** The owner chose the design and asked for the build. The reading and the choices are the session's.
+
+## D-058 · 2026-12-14 · The tap collection page is approved as built, and is locked
+
+**Decided.** The tap collection page is approved as it was built: pull request #24, "Tap collection page: built from
+GPT's design for every tap collection", from the branch `tap-collection-build`, merge commit `3efedc3`. The family's
+lock, `docs/locks/tap-collection.md`, is completed and pinned on this approval (step 7 of `docs/page-workflow.md`), as
+the tile collection's was on D-037, the taps category's on D-068 and the tile product sheet's on D-047. Its number is
+in the range the tap collection was given, after the build's entries, D-050 to D-057. With it, all three designs of
+D-040 are built and locked.
+
+**The owner's words.** "merged". He wrote it in the session on 14 December 2026 at 21:09 Athens time. GitHub shows
+pull request #24 merged by him at 19:09:32 UTC, 21:09 Athens time. He wrote no comment and no review on #24; its one
+comment is the preview link the workflow posts. Before it, at 20:58, he wrote "27 merged", about the tile product
+sheet's lock (D-047). Before he merged #24, the session had told him that merging it approves the page as built, and
+that its open points (the models' order, Octo X's configurator, Treemme's and Fima's thin data, the designer credit)
+stay his to change. The checks "Records and pipeline" and "Plugin and theme" passed on `main` at `3efedc3`.
+
+**Before the merge.** The orchestrating session brought #24 up to `main` twice, after #25 and #26 and after #23 and
+#27, and in doing so moved the family onto the router's filter `afoideli_family_route`
+(`afoideli_tapcoll_family_route()` in `inc/tap-collection.php`), as D-050 says.
+
+**What the merge approved.** The page as built, with the points that #24 left to him as #24 described them. Its
+section "Questions for you" listed:
+
+1. the opening models: each type in turn, or an order of his own, which needs `order` in the product records (D-051);
+2. the designer credit, kept on each model, the collection's own not shown;
+3. Zucchetti Octo X's configurator, not built: its data is not in the records (D-050);
+4. Treemme Aurelia, whose models list no finish and print their code only as a key fact the design does not show, and
+   Fima's and Treemme's finishes without pictures: collect them again, or leave them;
+5. the differences from the proposal it listed, and D-050 to D-057.
+
+He answered none of them in words. So none is decided by his words. Each stands because his merge approved the page
+as built, and each stays his to change: by a new decision, then a new pin of the lock. The entries D-050 to D-057
+that say **awaiting the owner** are not edited; this entry is what changed for them.
+
+**What the lock corrected in the draft.** The draft's first part said that no tap collection had been digested and
+that the six records were kept by hand, and its `collect` named the collector's `collection.colours[]`. Four of the
+six, Fima Slide and Snap, Treemme Aurelia and Zucchetti Veloce, are made by the digest from `data/collected.json` and
+`data/site.json` in `scraping/`; Fantini Nostromo and Zucchetti Octo X are kept by hand, as their records' `unknown`
+says. A tap collection's finishes are collected as `collection.finishes[]`, with the sidecar's `options: "finishes"`
+(Aurelia's from a document, through `printedFinishes`), and its models as `products[]`. The lock names that road, and
+its `collect` lists the paths of the collection's finishes, of the products and of the three spec fields of `taps`
+the page reads (mounting, spout projection, waste). No field the page reads, and no rule of the page, changed. The
+digest could not be run end to end here: it reads the makers' pictures, and for Aurelia its catalogue's text, which
+are not in the repository.
+
+**What the lock found.** The digest writes a product's labelled specs onto the fields of `taps`, but puts the
+collection's designer on the collection only and a product's parts as `scope.separate`, never `scope.included`. So a
+model's designer and its built-in part show today on Nostromo's hand-kept records only, and a tap collection digested
+later shows neither. Whether the digest should learn them is asked of him (`docs/STATE.md`, open questions).
+
+**Who.** The owner, by his merge. How the merge was read, and the correction of the draft, are the lock session's.
 ## D-057 · 2026-12-14 · The preview link also imports two tap collections
 
 **Decided.** `blueprint.json` imports `fantini-nostromo`, the tap collection's pilot, and `treemme-aurelia`, the tap
