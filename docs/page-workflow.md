@@ -103,5 +103,5 @@ the lock straight after the build's merge.
 ## Order
 
 The frame is done: it is the theme's own. The tile collection (`florim-sensiterre`) is built and locked (D-037), and
-so are the taps category (D-068) and the product sheet for tile products (`florim-sensiterre-modulo-listello`, D-047).
-Then the other families in the order the owner chooses.
+so are the taps category (D-068), the product sheet for tile products (`florim-sensiterre-modulo-listello`, D-047) and
+the tap collection (`fantini-nostromo`, D-058). Then the other families in the order the owner chooses.

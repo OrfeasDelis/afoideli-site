@@ -180,12 +180,14 @@ your computer, in the `.media-upload` folder. Without the `.bat`: `npm run media
 
 ## Locking a page family
 
-**Run on three real families**: the tile collection page, on 13 December 2026 (D-037), which printed
+**Run on four real families**: the tile collection page, on 13 December 2026 (D-037), which printed
 `locks:pin: tile-collection is locked (version 1, D-037, 2026-12-13): 6 files pinned in docs/locks/tile-collection.json`;
 the taps category page, on 14 December 2026 (D-068), which printed
 `locks:pin: tap-category is locked (version 1, D-068, 2026-12-14): 6 files pinned in docs/locks/tap-category.json`;
-and the tile product sheet, on 14 December 2026 (D-047), which printed
-`locks:pin: product-sheet is locked (version 1, D-047, 2026-12-14): 6 files pinned in docs/locks/product-sheet.json`.
+the tile product sheet, on 14 December 2026 (D-047), which printed
+`locks:pin: product-sheet is locked (version 1, D-047, 2026-12-14): 6 files pinned in docs/locks/product-sheet.json`;
+and the tap collection page, on 14 December 2026 (D-058), which printed
+`locks:pin: tap-collection is locked (version 1, D-058, 2026-12-14): 6 files pinned in docs/locks/tap-collection.json`.
 
 Straight after a family's pull request is merged (step 7 of `docs/page-workflow.md`):
 
