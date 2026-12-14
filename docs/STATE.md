@@ -1,7 +1,11 @@
 # State
 
-Updated 2026-12-15 at 00:40 Athens time, on the branch `tap-product-build`: **the tap product page is built, steps 2
-to 6, in draft pull request #33, for the owner** (D-073, D-074 to D-084). GPT's design, merged by the owner as #32, now
+Updated 2026-12-15 at 01:10 Athens time, on the branch `tap-product-build`: **the tap product page is built, steps 2
+to 6, in draft pull request #33, for the owner** (D-073, D-074 to D-089). An independent check of the build found
+faults a customer would see; they are fixed (D-085 to D-089): one choice per product in a request, the generated line
+ending with a line break, chips that name the product, the title's second line only where siblings establish an
+arrangement (6 products, where 121 had a stray feature), visible names for finishes without a swatch, neutral and
+corrected labels, `?fin[]=` refused with the notice, and a safer `finish-photos` script. GPT's design, merged by the owner as #32, now
 draws all 256 tap products in both languages from their records: the photograph that follows the chosen finish (its
 own photograph, else the product's own picture, else the placeholder, never another finish's), the projection with
 its siblings, the eleven finishes with their references, the comparison, the parts, the specifications and flow table,
@@ -177,6 +181,7 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 | Check | Result |
 | --- | --- |
+| The review's fixes (D-085 to D-089), on `tap-product-build`, 15 December 2026, same test site | `npm run check`: 1,252 records no problems, 5 locks no problems, 97 test files and 1,448 tests pass. `php -l` on the 54 PHP files: no errors. Without script, 512 pages: no problem. With script, 1,024 loads at 390 and 1440 px: no console error, no sideways scroll, 2,687 finishes clicked, none wrong. The pilot: 77 checks × 4 runs, none failed. The review's points, scripted (36 checks, none failed, Greek and English): the page chip names the product; «Πληροφορίες» attaches Chrome, then gold replaces it (one finish chip, one generated line, in the specification's form), copper replaces gold with the typed «Please call me» kept on its own line, the same request again changes nothing, a file request keeps one chip; the generated line ends with a line break; `?fin[]=chrome`, `?fin%5B%5D=chrome`, an unknown and a repeated `fin` give the notice from the server and the script; the notice reads «Εμφανίζεται το φινίρισμα Ανοξείδωτος χάλυβας.»; the title's second line on the pilot, a rosettes product, a spout and a Fima product; Fima's six finishes show their names, no sideways scroll; the pilot's swatched palette unchanged. A chip of another product stays when this product's finish changes. The h1's second line: 6 products with an arrangement, against 121 before. The 146 pages of other families: the same bytes as before the fixes |
 | The tap product page's build (D-074 to D-084), on `tap-product-build`, 15 December 2026: a test site of its own (WordPress 7.2, SQLite, Polylang 3.9.3 free, `WP_ENVIRONMENT_TYPE` staging, all records: 1,247 created, 0 failed; after the terms, 104 updated, then 0 created, 0 updated; `wp afd verify` passes with its one warning), Chrome 158 without a window | `npm run check`: 1,252 records no problems; 5 locks no problems (`tap-product` a draft); 97 test files, 1,445 tests pass. `php -l` on the 54 PHP files of the theme and the plugin: no errors. `node scripts/tap-greek-terms.ts --check`: nothing would change |
 | All 256 tap products, both languages, without script | 512 pages answer 200 from the template: one `h1` each; every finish's name and reference of the record in the HTML; every `img` with `width`, `height` and alt; canonical without a query; `hreflang` el, en, x-default; `noindex, nofollow` in meta and `X-Robots-Tag`; one JSON-LD block that parses and names no offer, price, availability, rating, GTIN, SKU or `ProductGroup` |
 | All 256 tap products, both languages, 390 and 1440 px, with script, pictures held back | 1,024 page loads: no console error, no sideways scroll, the script's opening finish equal to the server's; on the 256 Greek pages at 390 px all 2,687 finishes clicked, each giving its own photograph, else the product's own picture, else the placeholder, the caption only under its own photograph, its reference, and `?fin=` |
@@ -529,8 +534,9 @@ stand. For the owner, in the pull request.
    and Matt White's white ground and Mokka's offset are not built (D-077).
 3. **The path** keeps «5002E013B+4400M111A» whatever the finish; the proposal changed it to Fantini's variant reference
    (D-076).
-4. **The title line** reads «Επίτοιχη μπαταρία νιπτήρα · Με πλακέτα» (the record's type and feature); the proposal's
-   «Εντοιχιζόμενη μπαταρία νιπτήρα με ενιαία πλακέτα» was its own sentence (D-078).
+4. **The title line** reads «Επίτοιχη μπαταρία νιπτήρα · Με πλακέτα» (the record's type and, established by its
+   siblings, its arrangement); the proposal's «Εντοιχιζόμενη μπαταρία νιπτήρα με ενιαία πλακέτα» was its own sentence
+   (D-085).
 5. **The records' words, not the proposal's:** «Προβολή στομίου» for «Προβολή από τον τοίχο»; «Εξωτερικό τμήμα» for
    «Εξωτερικό μέρος»; the specifications as the records hold them («Χειρολαβή · Κυλινδρική χειρολαβή με μοχλό»,
    «Φυσίγγιο · Παραδοσιακό φυσίγγιο», «Βαλβίδα εκκένωσης · Χωρίς βαλβίδα εκκένωσης», «Συνδέσεις · Είσοδοι 1/2''»), with
@@ -543,8 +549,10 @@ stand. For the owner, in the pull request.
 7. **The variations** name their rows «Με πλακέτα», «Με ροζέτες» and the header «Nostromo · Επίτοιχη μπαταρία νιπτήρα»
    (the proposal: «Με ενιαία πλακέτα», «Με ξεχωριστές ροζέτες», «Nostromo · Νιπτήρας»); the rosettes row shows the
    15 cm product's picture (the proposal: the 20 cm one). The room has no caption: the record has none.
-8. **The request band's chip** reads «Nostromo»; the proposal's «Fantini Nostromo · 20 cm · Με ενιαία πλακέτα» was its
-   own. The email names the product, and the product in its finish, from the record (D-084).
+8. **The request band's chips** read «Fantini Nostromo 5002E013B+4400M111A» for the page and «Fantini Nostromo
+   5002E013B+4400M111A · <finish> · <references>» for the chosen finish, one per product (D-086); the proposal's
+   «Fantini Nostromo · 20 cm · Με ενιαία πλακέτα» was its own. The primary action reads «Enquire» in English, not
+   "Enquire about this mixer" (D-088).
 9. **The comparison** opens on Chrome and the next finish with a photograph, else the next finish (Matt Black today),
    not on Matt British Gold PVD (D-082).
 10. **Only on other records:** the record's `summary` under the designer, the articles sold separately and
@@ -715,7 +723,10 @@ Staging does not block the design work.
     «Εξωτερικό τμήμα», not outside the taps. Right?
 37. **The pilot's ten finish photographs** (D-075): his steps; and whether every hand-kept tap product should get them
     the same way before Nostromo is collected again.
-38. **The tap product's build choices** (D-076 to D-084): the path, the framing, the arrangement, the siblings and the
+39. **Data questions seen on the tap product pages** (record data, not changed): Treemme Aurelia's products have English
+    names in both languages («Concealed bath/shower mixer») and types such as «Νιπτήρας», «Μπανιέρα» (a use, not a
+    type); Fima's finish names are in capitals in English («BRUSHED BLACK CHROME»). Collect or write them again?
+38. **The tap product's build choices** (D-076 to D-089): the path, the framing, the arrangement, the siblings and the
     variations, the marks, the separate articles, the opening finish and the comparison, the title, description and
     structured data, the request band; and the differences from the proposal listed above.
 

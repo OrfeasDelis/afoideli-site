@@ -16,11 +16,11 @@ not decided, and the build does what is written here until he does.
 | --- | --- |
 | Page family and visitor task | One tap: which mixer it is, who makes and designed it, its reach, its finishes with the exact reference of each, the part built into the wall, what it requires, its files; choose a finish and see that exact fitting, compare two, and ask about, copy or save the chosen fitting |
 | Routes and languages | `/products/<slug>/` in Greek, `/en/products/<slug>/` in English. The pilot: `/products/fantini-nostromo-5002e013b-4400m111a/` |
-| Primary action | «Ζητήστε πληροφορίες» / "Enquire about this mixer", under the parts |
+| Primary action | «Ζητήστε πληροφορίες» / "Enquire", under the parts (a neutral word: the family also draws towel holders, hooks and hoses) |
 | Pilot | Fantini Nostromo 5002E013B+4400M111A, `content/products/fantini-nostromo-5002e013b-4400m111a.json`, with its collection `fantini-nostromo`, its brand `fantini` and the five siblings of the proposal's table (E010B, E014B, E809B, E811B, E812B) |
 | Design status | Approved: pull request #32 merged by the owner on 14 December 2026 at 23:20 Athens time (D-073) |
 | Data status | No new field: the schema did not change. The owner's three Greek terms are written into the tap records and sidecars (D-074). The pilot's ten other finish photographs are not in the records yet: they wait for the owner's computer ("The pilot's ten finish photographs", below; D-075) |
-| Implementation status | Steps 2 to 6 built on 14 and 15 December 2026 on the branch `tap-product-build`, pull request #33: `inc/tap-product.php`, `views/tap-product.php`, `assets/css/tap-product.css`, `assets/js/tap-product.js`, and small additions to `functions.php`, the request band's resolver (`inc/enquiry/site.php`) and a comment of `inc/router.php` (D-074 to D-084) |
+| Implementation status | Steps 2 to 6 built on 14 and 15 December 2026 on the branch `tap-product-build`, pull request #33: `inc/tap-product.php`, `views/tap-product.php`, `assets/css/tap-product.css`, `assets/js/tap-product.js`, and small additions to `functions.php`, the request band's resolver (`inc/enquiry/site.php`), a comment of `inc/router.php` and an optional `chip` of `views/enquiry-band.php` (D-074 to D-089) |
 | Last reviewed | 15 December 2026, at the build |
 
 ### Decided by the owner
@@ -48,7 +48,7 @@ Each is an entry of `docs/DECISIONS.md`, with his words. They hold over anything
    μπαταρία ντους», a built-in shower mixer), nor to «Εξωτερικό τμήμα». Pending.
 3. **The pilot's ten finish photographs (D-075).** They cannot be fetched from the build's machine. Steps for his
    computer are below. Until then choosing any finish but Chrome on the pilot shows the placeholder.
-4. **The build's choices (D-076 to D-084)**, each listed where it applies below.
+4. **The build's choices (D-076 to D-089)**, each listed where it applies below.
 
 ## Layout and information
 
@@ -92,12 +92,17 @@ The mixer is smaller than the proposal's, which is what the owner asked (D-077).
 
 The maker (`brand` → brand `name`, a link to its page) after the lead rule; «Προσθήκη στη λίστα επιλογών» (short
 «Αποθήκευση» on a phone, «Στη λίστα» once saved). The `h1`: the collection's `name` (else the product's `name`), then on
-its own line the record's `type` and the product's arrangement («Επίτοιχη μπαταρία νιπτήρα · Με πλακέτα»), then the
+its own line the record's `type`, with the product's arrangement after «·» only where its siblings establish it
+(«Επίτοιχη μπαταρία νιπτήρα · Με πλακέτα»), then the
 spout projection for screen readers only. «Σχεδιασμός <name>» from the key fact «Designer». The record's `summary`
 under it where it differs from the type (the pilot has none).
 
-**The arrangement** is the product's first `features[]` entry that names no number («Με πλακέτα», «Με ροζέτες»): a
-measure or a code («E013B+M111A - 20 cm», «h. 26,1 cm») is not an arrangement (D-078). The proposal wrote «Εντοιχιζόμενη
+**The arrangement** (D-085, which replaces D-078). The product's first `features[]` entry that names no number
+(«Με πλακέτα», «Με ροζέτες») is the key that splits its family into lines (section 4). It is printed beside the type
+only where it is established as what distinguishes the product: two or more certain lines of the family, each named by
+its own arrangement (the variations table, section 9). Otherwise the line is the type alone. Today 6 products show one
+(Nostromo's wall mixers with plate or rosettes); D-078's rule had put a feature beside the type on 121, among them «Μόνο
+το εξωτερικό τμήμα» (44), «Χαμηλή περιεκτικότητα σε μόλυβδο» (15), «Ενσωματωμένο φίλτρο» (12) and whole sentences. The proposal wrote «Εντοιχιζόμενη
 μπαταρία νιπτήρα με ενιαία πλακέτα», a sentence of its own; the type and the feature are printed as the records hold
 them.
 
@@ -127,13 +132,17 @@ phone, eleven from 31 rem of panel.
 - **Name:** the collection's `colours[]` name for that id where it has one (as on the collection page), else
   `finishes[].name`.
 - **Reference:** `finishes[].note`, as printed; else the product's own reference (below).
-- **Swatch:** `finishes[].swatch`, else the collection's for that id; else the dot grid.
+- **Swatch:** `finishes[].swatch`, else the collection's for that id; else a round dot-grid disc of the same size,
+  with the finish's **name in view under it** (the proposal: "Keep text if the sample fails"; D-087). A swatch that
+  fails to load leaves the name in view the same way. With a swatch the name is read aloud and shown beside the label
+  «Φινίρισμα» once chosen.
 - **Mark:** the middle part of the reference where every finish of the product prints it in three parts and those
   parts differ («50 P6 E013B»: «P6»); else none (D-080). Only Nostromo's 42 have marks today.
 - **Unavailable** (`status: unavailable`): shown, cannot be chosen. None today.
 
 **The notice.** An address whose `fin` is unknown, unavailable or given twice opens on the opening finish with «Το
-φινίρισμα του συνδέσμου δεν αναγνωρίστηκε. Εμφανίζεται το <finish>.»
+φινίρισμα του συνδέσμου δεν αναγνωρίστηκε. Εμφανίζεται το φινίρισμα <finish>.» (worded so that no article has to agree
+with the finish's name). An array value (`?fin[]=chrome`) is an unknown value.
 
 ### 6. The parts and the actions (`.tp-order`, `.tp-actions`)
 
@@ -143,8 +152,8 @@ Two references side by side: the external piece (label from `scope.included` «E
 record includes both. Each line of `scope.separate` under them, as the record writes it («Απαραίτητο εξάρτημα που
 παραγγέλνεται χωριστά / Εντοιχισμένος μηχανισμός: …»). The articles sold separately (`finishes[]` with `separate`:
 another handle, a rosette) are listed under the record's own group line, each with its name and code (D-081).
-Without script, where the product has a built-in part and several finishes: «Ο κωδικός δίπλα σε κάθε φινίρισμα αφορά
-το εξωτερικό μέρος.»
+Without script, where the product has a built-in part and several finishes: «<external piece's label>: ο κωδικός
+δίπλα σε κάθε φινίρισμα.» («Εξωτερικό τμήμα: …», the label's own word).
 
 **The product's own reference**, where no finish prints one or the product has no finish: its key fact «Code»
 (Treemme), else its `name`.
@@ -178,8 +187,8 @@ band. Absent: no file leaves the section out. No tap file has its own file today
 «Εκδόσεις». The variations table: each certain line of the product's family (same collection, type, mounting and
 built-in part), the product's own line first, one row per arrangement with the card picture of its current or first
 product and the arrangement's words, one column per projection; cells link to the products, the current marked. The
-header: «<collection> · <type>» and the projection's label. A table of one unnamed line is not shown: the projection row
-says it (D-079). Then «Όλη η συλλογή <name>» where the collection has a page, and the collection's `media.hero` (the
+header: «<collection> · <type>» and the projection's label. The table shows only where two or more certain lines,
+each named, establish the arrangement (D-085); a single line is said by the projection row. Then «Όλη η συλλογή <name>» where the collection has a page, and the collection's `media.hero` (the
 room) with its record's `alt` and its `caption` where it has one (no tap collection has one; the proposal's «Συλλογή
 Nostromo · Ντους και μπαταρίες νιπτήρα» was its own).
 
@@ -196,10 +205,14 @@ the close button return focus to «Σύγκριση». The built-in part under t
 
 ### 11. The request band (`#enquiry`)
 
-The theme's band (`views/enquiry-band.php`), «Ρωτήστε για το <collection>», type «Πληροφορίες». Its chip names the
-collection (else the product); a request from the page names the product from its record; «Ζητήστε πληροφορίες»,
-the file request and the band's «Πληροφορίες» attach the product in its chosen finish (`/products/<slug>?fin=<id>`),
-never twice, never replacing what the visitor wrote, never sending. The server names the page and the product in a
+The theme's band (`views/enquiry-band.php`), «Ρωτήστε για το <collection>», type «Πληροφορίες». Its page chip names the
+product as the email does («Fantini Nostromo 5002E013B+4400M111A»; the band's optional `chip`, D-086). «Ζητήστε
+πληροφορίες», the file request and the band's «Πληροφορίες» attach the product in its chosen finish
+(`/products/<slug>?fin=<id>`) as a chip «<maker> <collection> <name> · <finish> · <reference> + <built-in>», and add
+the generated line(s) to the visitor's message, each ending with a line break so that typing starts on a line of its
+own. **One choice per product** (D-086): a new finish replaces this product's earlier finish chip and the lines this
+page wrote for it; what the visitor typed, and chips of other products, stay. The same request again changes nothing.
+Never sends. The server names the page and the product in a
 finish from the record and refuses any other query (D-084).
 
 ## The finish selection
@@ -263,9 +276,9 @@ codes, facts, finish names, part labels, alternative texts) comes from the recor
 | Identity | Σχεδιασμός | Design by |
 | Finish | Φινίρισμα / Σύγκριση | Finish / Compare |
 | Comparison | Σύγκριση φινιρισμάτων / Πρώτο φινίρισμα / Δεύτερο φινίρισμα / Επιλογή / Κλείσιμο | Compare finishes / First finish / Second finish / Select / Close |
-| Parts | Κωδικός %s (where the record names no external piece) / Το σετ περιλαμβάνει και τα δύο μέρη. / Ο κωδικός δίπλα σε κάθε φινίρισμα αφορά το εξωτερικό μέρος. | %s code / Both pieces are included. / Each finish lists the external piece reference. |
-| Actions | Ζητήστε πληροφορίες / Αντιγραφή κωδικών / Οι κωδικοί αντιγράφηκαν. / Αντιγράψτε τους κωδικούς από εδώ | Enquire about this mixer / Copy references / References copied. / Copy the references from here |
-| Notice | Το φινίρισμα του συνδέσμου δεν αναγνωρίστηκε. Εμφανίζεται το %s. | This finish link is invalid. %s is selected. |
+| Parts | Κωδικός %s (where the record names no external piece) / Το σετ περιλαμβάνει και τα δύο μέρη. / %s: ο κωδικός δίπλα σε κάθε φινίρισμα. | %s code / Both pieces are included. / %s: the reference beside each finish. |
+| Actions | Ζητήστε πληροφορίες / Αντιγραφή κωδικών / Οι κωδικοί αντιγράφηκαν. / Αντιγράψτε τους κωδικούς από εδώ | Enquire / Copy references / References copied. / Copy the references from here |
+| Notice | Το φινίρισμα του συνδέσμου δεν αναγνωρίστηκε. Εμφανίζεται το φινίρισμα %s. | This finish link is invalid. The %s finish is shown. |
 | Specifications | Παροχή νερού σε διαφορετικές πιέσεις / Πηγή | Flow rate by pressure / Source |
 | Files | Ζητήστε όλα τα αρχεία / Ζητήστε αρχεία (n) / Επιλογή όλων / Λήψη | Request all files / Request files (n) / Select all / Download |
 | Variations | Εκδόσεις / Εκδόσεις ανά %s / Όλη η συλλογή %s | Variations / Versions by %s / Explore the %s collection |
@@ -295,7 +308,8 @@ the comparison's pictures load when it opens.
   on cards, which on 156 products is also a finish's photograph.
 - **`scope.included` and `scope.separate`.** Included parts make the pair of references; separate ones are lines under
   them. Neither is ever assumed.
-- **`features[]`.** The first with no number is the arrangement (identity, variations); the rest are lines of the
+- **`features[]`.** The first with no number keys the lines; it is shown as the arrangement only where established
+  (D-085); the rest, and an arrangement not established, are lines of the
   specifications.
 - **The collection's `colours[]`.** Gives a finish's name and swatch where the product's own lack them; never adds a
   finish to a product.
@@ -324,7 +338,7 @@ Read from `content/products/` on 15 December 2026 (after the owner's terms were 
 | Articles sold separately | 53 products |
 | `scope.included` with a built-in part / `scope.separate` | 13 / 51 |
 | Key facts: Code, Designer, Spout projection, Mounting, Waste, Cartridge, Handle, Flow restrictor | 152, 42, 40, 41, 31, 34, 33, 38 |
-| A projection / with links to siblings / a variations table | 40 / 10 / 8 products |
+| A projection / with links to siblings / a variations table / an arrangement beside the type | 40 / 10 / 6 / 6 products |
 | Features / `technical` | 137 / 68 |
 | Files | 254 products, 1,013 files, all on request |
 | `summary` | 223 |
@@ -343,7 +357,7 @@ the maker states it and it is not collected yet; **Unknown**: no source states i
 | Path | Category, collection, name | Exists | `category`, `collection` → `name`, `slug`; `name` | Μπαταρίες › Nostromo › 5002E013B+4400M111A |
 | Path | The full variant reference per finish | Unknown in the records (Fantini's pages print it) | – | – |
 | Identity | Maker, title, type | Exists | `brand` → `name`; collection `name`; `type` | Fantini, Nostromo, Επίτοιχη μπαταρία νιπτήρα |
-| Identity | Arrangement | Derived (D-078) | `features[]` | Με πλακέτα |
+| Identity | Arrangement | Derived (D-085) | `features[]` of the product and its siblings | Με πλακέτα |
 | Identity | Designer | Exists | key fact «Designer» | Davide Mercatali |
 | Projection | Value | Exists | key fact «Spout projection» | 20 cm |
 | Projection | Siblings | Derived (D-079) | other products' `type.en`, key facts, `scope.included`, `features[]` | 15, 25 cm |
@@ -422,10 +436,14 @@ moment its record names one. On the owner's Windows computer:
 3. **Look at each picture**: it must be the 20 cm E013B with its plate, in the finish of its name. A picture that is
    not stays out of the folder.
 4. **Pull the existing pictures** so that the list stays whole: `npm run media:pull`.
-5. **Add them to the record:** `node scripts/finish-photos.ts fantini-nostromo-5002e013b-4400m111a C:\fantini-e013b`
-   (first with `--dry-run` to see what it would do). It writes each picture, at most 1200 px a side, to
+5. **Add them to the record:** first
+   `node scripts/finish-photos.ts fantini-nostromo-5002e013b-4400m111a C:\fantini-e013b --dry-run`, then the same
+   without `--dry-run`, adding `--rights-confirmed` only if he confirms that he may publish Fantini's pictures (without
+   it the pictures are recorded with rights under review). It writes each picture, at most 1200 px a side, to
    `public/media/fantini/fantini-nostromo-5002e013b-4400m111a/`, adds it to the record's `gallery` with its alternative
-   text and caption as the Chrome picture has them, and sets the finish's `image`.
+   text and caption as the Chrome picture has them, and sets the finish's `image`. It stops and changes nothing if a
+   file's name matches no finish (a misspelling: rename it; `--allow-unmatched` leaves such files out with a warning),
+   or if a picture of that name exists already (`--force` writes over it). The extension may be in any letter case.
 6. **Update the picture list:** `npm run media:manifest`. **Check:** `npm run check`.
 7. **Upload the pictures:** double-click `upload-images.bat`, type `UPLOAD`, then `PRO`.
 8. **Commit and open a pull request**: the record and the picture list. The owner reads the diff of `content/` and

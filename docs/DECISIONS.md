@@ -9,6 +9,85 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-089 · 2026-12-15 · `finish-photos` records the maker's pictures under review unless the owner confirms the rights
+
+**Decided.** `scripts/finish-photos.ts` (D-075) no longer clears a picture's rights by itself: a picture is recorded
+`review` unless the run is given `--rights-confirmed`, which only the owner may decide (that he may publish the maker's
+pictures); then it is cleared on his statement of 2026-11-20, as the record's other pictures. It also stops, and changes
+nothing, when a file of the folder matches no finish of the product (a misspelling), unless `--allow-unmatched`, which
+leaves such files out with a warning; and when a target picture exists already, unless `--force`. It reads the
+extension in any letter case. Its test covers each. `scripts/tap-greek-terms.ts` now states its limits in its header
+(the capitalised article, genitives and plurals not handled, «πλάκα» replaced wherever it stands in tap text, the four
+sidecars it knows), so that it is not run blindly on a new collection.
+
+**Why.** An independent check of the build asked for it: a script must not decide the owner's rights, and must not
+fail silently on a misspelt file or write over a picture.
+
+**Who.** The build session, on the orchestrating session's review, **awaiting the owner**.
+
+## D-088 · 2026-12-15 · The tap product's labels, corrected
+
+**Decided.**
+
+1. **The primary action is «Ζητήστε πληροφορίες» / "Enquire"**, where the English was "Enquire about this mixer": the
+   family also draws towel holders, hooks and hoses.
+2. **The notice of a wrong address:** «Το φινίρισμα του συνδέσμου δεν αναγνωρίστηκε. Εμφανίζεται το φινίρισμα
+   <finish>.» / "This finish link is invalid. The <finish> finish is shown." The earlier «Εμφανίζεται το <finish>» asked
+   an article to agree with the finish's name («το Ανοξείδωτος χάλυβας»).
+3. **An array value, `?fin[]=chrome`, is an unknown finish**, with the notice, from the server and the script; it fell
+   back silently before.
+4. **The line shown without script** reads «<the external piece's label>: ο κωδικός δίπλα σε κάθε φινίρισμα.»
+   («Εξωτερικό τμήμα: …»), so that it uses the record's word for the part; it said «το εξωτερικό μέρος» beside the
+   label «Εξωτερικό τμήμα».
+
+**Who.** The build session, on the orchestrating session's review, **awaiting the owner**.
+
+## D-087 · 2026-12-15 · A finish without a swatch shows its name in view
+
+**Decided.** On a product whose finishes lack swatches (Fima's), the discs were identical dot grids with the words
+«Εικόνα σε αναμονή» and the names read aloud only, so a visitor could not tell them apart. Now such a finish is a round
+dot-grid disc of the same size as a swatch, with its name in view under it; the reference stays read aloud. A swatch
+that fails to load leaves its finish's name in view the same way. Finishes with swatches keep the proposal's palette.
+The proposal's notes: "Keep text if the sample fails."
+
+**Who.** The build session, on the orchestrating session's review, **awaiting the owner**.
+
+## D-086 · 2026-12-15 · One choice per product in a request, and the chip names the product
+
+**Decided.** Changes D-084 on the page's side; the server's answers are unchanged.
+
+1. **One choice per product.** A request from the page («Ζητήστε πληροφορίες», a file request, or the band's
+   «Πληροφορίες») replaces this product's earlier finish chip and the lines this page wrote for it; what the visitor
+   typed stays, and so do chips of other products. The same request again changes nothing. Before, choosing
+   «Πληροφορίες» (Chrome) then gold left two chips and two lines.
+2. **The generated lines end with a line break**, so that typing starts on a line of its own; before, typed text
+   joined «…4400M111A».
+3. **The chips name the product.** The page's chip reads «Fantini Nostromo 5002E013B+4400M111A», and a finish's
+   «Fantini Nostromo 5002E013B+4400M111A · Matt British Gold PVD · 50 P6 E013B + 4400M111A», as the specification's
+   acceptance case and the email say; they read «Nostromo» and «Matt British Gold PVD · 50 P6 E013B + 4400M111A». The
+   band's title stays «Ρωτήστε για το Nostromo». For this, `views/enquiry-band.php` (shared, not pinned) takes an optional
+   `chip`, the words of the page's chip where they are not the name the band asks about; the families that do not set
+   it print the same bytes as before (checked on 146 pages).
+
+The band's script has no call to remove a chip; the page presses the chip's own remove button, as a visitor would.
+
+**Who.** The build session, on the orchestrating session's review, **awaiting the owner**.
+
+## D-085 · 2026-12-15 · The title's second line is the type, and an arrangement only where siblings establish it
+
+**Decided.** This replaces D-078. The `h1`'s second line is the record's `type` alone. The product's arrangement (its
+first feature that names no number) is added after «·» only where the sibling logic of D-079 establishes it as what
+distinguishes the product from its siblings of the same type: two or more certain lines of its family, each named by its
+own arrangement. The variations table shows on the same condition, so a single line is said by the projection row only.
+An arrangement not established stays a line of the specifications.
+
+**What it gives.** On the 256 tap products: 6 carry an arrangement (Nostromo's wall mixers: «Με πλακέτα» 3, «Με ροζέτες»
+3), and 6 a variations table. D-078 had added a feature on 121 products, 24 different ones: «Μόνο το εξωτερικό τμήμα»
+44, «Χαμηλή περιεκτικότητα σε μόλυβδο» 15, «Ενσωματωμένο φίλτρο» 12, «Ανοίγει στο κρύο νερό» 7, and whole sentences.
+Projection links are unchanged (10 products); Nostromo's two wall spouts keep their links and lose their one-row table.
+
+**Who.** The build session, on the orchestrating session's review, **awaiting the owner**.
+
 ## D-084 · 2026-12-15 · The request band names a tap product and the product in a finish from its record
 
 **Decided.** `inc/enquiry/site.php` asks the family (`afoideli_tp_enquiry_resolve()` in `inc/tap-product.php`) before
