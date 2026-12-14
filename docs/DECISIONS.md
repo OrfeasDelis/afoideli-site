@@ -336,6 +336,50 @@ had no designed page in the pack. Its page shows its models as every tap collect
 
 **Who.** The owner chose the design and asked for the build. The reading and the build are the session's, **awaiting
 the owner**.
+## D-047 · 2026-12-14 · The tile product sheet is approved as built, and is locked
+
+**Decided.** The product sheet for tile products is approved as it was built: pull request #23, "Product sheet: built
+from GPT's design for tile products", from the branch `product-sheet-build`, merge commit `522bf20`. The family's
+lock, `docs/locks/product-sheet.md`, is completed and pinned on this approval (step 7 of `docs/page-workflow.md`), as
+the tile collection's was on D-037 and the taps category's on D-068. Its number follows the build's entries, D-041 to
+D-046, in the range the product sheet was given.
+
+**The owner's words.** "23 merged". He wrote it in the session on 14 December 2026 at 20:38 Athens time. GitHub shows
+pull request #23 merged by him at 18:37:54 UTC, 20:37 Athens time. He wrote no comment and no review on #23; its one
+comment is the preview link the workflow posts. Before it, at 20:32, he wrote "ok taps lock done", about the taps
+category's lock, pull request #26, merged at 20:31 (D-068). Earlier that evening, before he merged #23, the session
+had told him that merging #23 approves the page as built, and that its open questions (the 30 cm guides, «cm» on tile
+sizes, the search title) stay his to change. The checks "Records and pipeline" and "Plugin and theme" passed on `main`
+at `522bf20`.
+
+**What the merge approved.** The page as built, with the points that #23 left to him as #23 described them. Its
+section "What you still decide" began: "the build does what is written until you say otherwise". It listed:
+
+1. the size guides and the close framing, built for the pilot only as the lock's one slot (D-046): keep the slot, add
+   a "reviewed front view" field, or drop the guides;
+2. «cm» on sizes: 394 of 519 product size rows store no unit, shown as stored;
+3. the title and description patterns and the structured data (D-044);
+4. the build's choices (D-043): the finishes' order, a finish with no photograph showing the product's own picture,
+   the product's own files not listed;
+5. how it joins the router (D-042): the filter `afoideli_family_route`.
+
+He answered none of them in words. So none is decided by his words. Each stands because his merge approved the page
+as built, and each stays his to change: by a new decision, then a new pin of the lock. The entries D-041 to D-046 that
+say **awaiting the owner** are not edited; this entry is what changed for them.
+
+**The slot (D-046).** The lock keeps its one declared exception, `florim-sensiterre-modulo-listello`, in
+`layout.slots` and in `AFOIDELI_PS_REVIEWED` of `inc/product-sheet.php`: its four front views were reviewed by the
+designer, so they are framed past the studio margin with the size guides. It goes when he decides a field for a
+reviewed front view, or that the guides go.
+
+**What the lock corrected in the draft.** The draft's first part named only the collector's `products[]` road. The
+pilot and about 509 of the 551 tile products come from the decor rows of the collection (`collection.decors[]`),
+grouped into products by the sidecar's `decorProducts` (`scripts/lib/digest/decor-products.ts`); about 42 come from
+`products[]` with the sidecar's `products`. The lock names both roads and lists the paths of each in `collect`. No
+field the page reads, and no rule of the page, changed.
+
+**Who.** The owner, by his merge. How the merge was read, and the correction of the draft, are the lock session's.
+
 ## D-046 · 2026-12-14 · The product's picture is contained; the pilot's reviewed front views keep the proposal's frame
 
 **Decided.** On the tile product sheet the product's picture is contained in its frame with the system's 8% inset, as
