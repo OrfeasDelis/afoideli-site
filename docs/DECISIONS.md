@@ -9,6 +9,37 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-073 · 2026-12-14 · The tap product page: GPT's design is approved by its merge, and its build starts
+
+**Decided.**
+
+1. **GPT's proposal is the tap product page's design.** The owner merged pull request #32, "Design: tap-product
+   (GPT)", on 14 December 2026 at 23:20 Athens time, merge commit `4be3060`. Merging is the approval (step 1 of
+   `docs/page-workflow.md`).
+2. **The Gemini and the Claude proposals of D-069, point 4, are not made.** The session's reading, **awaiting the
+   owner**: he merged one proposal before the other two existed and then asked for its build, so the comparison he
+   planned is closed for this family. This replaces D-069, point 4, for `tap-product`; he can still ask either
+   designer for a section.
+3. **The pause of D-072, point 4, ends for this family.** The session's reading, **awaiting the owner**: he asked for
+   the build himself. The overview he wanted is still his to hold, and no other family starts before he says so.
+4. **The build of `tap-product` starts** on the branch `tap-product-build`, steps 2 to 6: every product whose record
+   has `category: taps` (256 today), pilot `fantini-nostromo-5002e013b-4400m111a`.
+5. **What he wrote on the design is carried into the build**, as the proposal's notes record it: the product
+   photograph smaller; choosing a finish changes the photograph to that finish; the Greek terms «Φίλτρο» (aerator),
+   «Εντοιχισμένος μηχανισμός» (the built-in part) and «Πλακέτα» (the plate); and a rule that a scrape of a tap
+   collection collects every finish configuration the maker offers. The rule goes into this family's lock and
+   `scraping/README.md` with the build.
+
+**The owner's words.** On the design, as quoted at the top of the proposal's `NOTES.md`: "I need the photo a bit
+smaller, it's disproportional to the rest of the page. Picking a color should change the photo of the tap as well with
+is respective color. Need change of wording for the greek words of the technical details and characteristics of the
+tap", "Αερατερ = φιλτρο / Σωμα εντοιχισμου = εντοιχισμενος μηχανισμος / Πλακα = πλακετα", "We also need a rule to
+collect all configurations of finishes for the taps when we scrape collections." In the session at 23:20 Athens time:
+"Ok faucet product build is merged." The session answered that what was merged is the design and asked "Do you want me
+to start building the tap product page from GPT's design now?"; at 23:21: "Yes".
+
+**Who.** The owner decided points 1, 4 and 5; points 2 and 3 are the session's readings.
+
 ## D-072 · 2026-12-14 · Each category is designed anew, except sanitary's data; what to collect is defined per category; a pause
 
 **Decided.**

@@ -1,5 +1,10 @@
 # State
 
+Updated 2026-12-14 at 23:30 Athens time, on the branch `tap-product-build`: **the tap product page's build is in
+progress** (D-073). The owner merged GPT's design, pull request #32, at 23:20 and asked for its build at 23:21. A
+session is building steps 2 to 6 on this branch, in a draft pull request: do not start the same build elsewhere. What
+is written below this paragraph is the state before that build and is brought up to date when the build is ready.
+
 Updated 2026-12-14 at 21:45 Athens time, on the branch `pause-overview`: **a pause** (D-072). The owner stops after
 this evening's work and looks at the whole site in a separate session, for an overview, before any new family starts.
 This evening: the three designs of D-040 were built and locked, the tile product sheet (#23, lock #27, D-047), the
