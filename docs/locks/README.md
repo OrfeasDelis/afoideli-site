@@ -66,6 +66,7 @@ For each category, the locks of the pages that show its collections. A page with
 | Category | Locks to read |
 | --- | --- |
 | `tiles` | `tile-collection.md`, the collection's page (D-037). The product sheet and the listings have no lock yet |
+| `taps` | `tap-category.md`, the category's page (D-068), which lists every tap collection and product. It has no records of its own and requires no field (D-062): what it reads is in its document. The tap collection page, the product sheet and the other listings have no lock yet |
 | Every other category of `content/taxonomy/categories.json` | None yet |
 
 ## What `npm run locks:check` checks
@@ -139,9 +140,12 @@ key; any number or boolean.
 ## What a lock cannot hold yet
 
 - A family's head tags and structured data are built and checked with its template (D-024), so its lock marks them
-  built or verified, as the tile collection's does. Sitemaps and `llms.txt` are the site's as a whole and come later
+  built or verified, as the tile collection's and the taps category's do. Sitemaps and `llms.txt` are the site's as a whole and come later
   (`docs/architecture.md`, "Not built yet"): the third part of a lock records what was decided for them and marks
   each line decided, built or verified.
 - The picture store is not settled (`docs/STATE.md`, open questions). A lock says which pictures to collect and how
   they are framed; where their masters live it cannot say yet.
 - The check cannot follow a path into a fixed pair of pictures such as `media.portraits`: a lock names it whole.
+- A listing, a page that shows the records of a category without drawing their own pages, has no `records` of its
+  own, so the check holds its layout files only. The taps category's lock writes the paths it reads in words
+  (D-062, D-068); whether the check should learn such a lock is the owner's question.
