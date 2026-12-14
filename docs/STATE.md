@@ -95,7 +95,8 @@ Phase 2 were built ahead: verify, retire and the redirects.
   every reference to this repository.
 - The debug log's "translation loaded too early" notice is gone: the plugin gave Polylang its post types with their
   labels before `init` (D-035).
-- **The tap collection page's build, steps 2 to 6**, on `tap-collection-build` (D-050 to D-057), not merged. Every
+- **The tap collection page's build, steps 2 to 6**, on `tap-collection-build`, pull request #24 (D-050 to D-057), not
+  merged. Every
   collection whose record has `category: taps` (six: Fantini Nostromo, the pilot, Fima Slide, Fima Snap, Treemme
   Aurelia, Zucchetti Octo X, Zucchetti Veloce) is drawn from its record and its products' records at
   `/collections/<slug>/` and `/en/collections/<slug>/`: for the pilot instead of the pack, for the other five instead of
@@ -309,8 +310,8 @@ Say these plainly to the owner. None of them has run.
   - The product sheet, for tile products: GPT's proposal, `docs/design/proposals/product-sheet/`, merged as #16
     (`b793651`), drawn on Modulo listello in Greek and in English. Its notes say it changes no rule.
   - The tap collection: GPT's proposal, `docs/design/proposals/tap-collection/`, merged as #17 (`761ff0d`), drawn on
-    Fantini Nostromo. Built (steps 2 to 6) on `tap-collection-build` (D-050 to D-057); waits for the owner's merge, then
-    its lock.
+    Fantini Nostromo. Built (steps 2 to 6) on `tap-collection-build`, pull request #24 (D-050 to D-057); waits for the
+    owner's merge, then its lock.
   - The tap category: GPT's proposal, `docs/design/proposals/tap-category/`, merged as #20 (`c291e0f`), drawn on
     `/categories/taps/` with Fantini Nostromo as the pilot.
 - **The tap product sheet has no design.** The owner wants it designed anew, in a session of its own (D-040). Until
@@ -421,7 +422,7 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner reads and merges the three builds, one at a time**: the tap collection (`tap-collection-build`), the
+1. **The owner reads and merges the three builds, one at a time**: the tap collection (#24, `tap-collection-build`), the
    product sheet and the tap category, each on its own branch. Straight after each merge, its lock (step 7). For the
    tap collection: complete `docs/locks/tap-collection.md`, record his approval, `npm run locks:pin -- tap-collection`.
 2. **The tap product sheet's design** (step 1 of `docs/page-workflow.md`), in a new session, as the owner said: "we

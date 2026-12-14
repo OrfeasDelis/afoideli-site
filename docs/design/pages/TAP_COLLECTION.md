@@ -4,7 +4,7 @@ The page specification of the tap collection family, step 2 of `docs/page-workfl
 from the approved proposal, GPT's, in `docs/design/proposals/tap-collection/` (pull request #17, D-040), on the form of
 `docs/design/PAGE_SPEC_TEMPLATE.md` and in the shape of `docs/design/pages/TILE_COLLECTION.md`. One template draws every
 collection whose record has `category: taps` (6 of the 180 collection records, D-050). It was built in the same pull
-request (steps 3 to 5), by a builder who read this, the proposal, the draft lock `docs/locks/tap-collection.md` and the
+request (steps 3 to 5, pull request #24), by a builder who read this, the proposal, the draft lock `docs/locks/tap-collection.md` and the
 records.
 
 Where this document and the proposal's page disagree, this document says why. Where it says "pending", the owner has
@@ -20,7 +20,7 @@ not decided, and the build does what is written here until he does.
 | Pilot | Fantini Nostromo, `content/collections/fantini-nostromo.json`, and its 42 products (`docs/design/PILOTS.md`) |
 | Design status | Approved: pull request #17 merged on 14 December 2026 on the owner's instruction (D-040) |
 | Data status | No new field: the proposal needs none (its notes, part 6), and the build added none. The schema did not change |
-| Implementation status | Steps 2 to 6 built on 14 December 2026 on the branch `tap-collection-build` (D-050 to D-056): `inc/tap-collection.php`, `views/tap-collection.php`, `assets/css/tap-collection.css`, `assets/js/tap-collection.js`, and small additions to the router, the request band's resolver and `functions.php`. Not yet approved; the lock is a draft |
+| Implementation status | Steps 2 to 6 built on 14 December 2026 on the branch `tap-collection-build`, pull request #24 (D-050 to D-057): `inc/tap-collection.php`, `views/tap-collection.php`, `assets/css/tap-collection.css`, `assets/js/tap-collection.js`, and small additions to the router, the request band's resolver and `functions.php`. Not yet approved; the lock is a draft |
 | Last reviewed | 14 December 2026 |
 
 ### Decided by the owner
