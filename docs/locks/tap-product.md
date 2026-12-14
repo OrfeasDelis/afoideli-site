@@ -1,0 +1,191 @@
+# Lock: Tap product page
+
+**Draft.** Written with the build, on the branch `tap-product-build` (pull request #33). It becomes the lock when the
+owner merges the build and the lock is completed and pinned in a pull request of its own (step 7 of
+`docs/page-workflow.md`).
+
+This family draws the page of every product whose record has `category: taps` (or, without a category of its own, whose
+collection has), in Greek and in English (D-074). It was designed and built on Fantini Nostromo 5002E013B+4400M111A.
+
+| Item | Entry |
+| --- | --- |
+| Pages | `/products/<slug>/` and `/en/products/<slug>/` |
+| Records | Product records with `category: taps`: 256 on 15 December 2026 (Fantini 42, Fima 88, Treemme 12, Zucchetti 114; 225 in the six tap collections, 31 in none), all `status: review` |
+| Pilot | `fantini-nostromo-5002e013b-4400m111a` |
+| Specification | `docs/design/pages/TAP_PRODUCT.md` |
+| Approved | The design: GPT's proposal, pull request #32, merged by the owner on 14 December 2026 at 23:20 Athens time; his words, "Ok faucet product build is merged", then "Yes" to its build (D-073). The build: pending, pull request #33 |
+
+## 1. What to collect
+
+For every later tap collection's products. A collector reads this before opening a maker's site, beside the tap
+collection's lock (`docs/locks/tap-collection.md`), whose "Facts of the models" this extends. "The collector writes" is
+a path of `data/collected.json` (`collected:`), "The sidecar decides" a path of `data/site.json` (`sidecar:`), "A spec
+field" a field of `taps` in `scraping/schemas/categories.json` (`specs:`).
+
+### The finish collection rule
+
+The owner's rule (D-073, point 5): "We also need a rule to collect all configurations of finishes for the taps when we
+scrape collections." It is a step of collecting every tap collection (`scraping/README.md`, "Collecting a tap
+collection: every finish configuration"), for every maker.
+
+1. **Find the actual choices.** Visit every model, each projection, mounting and handle variant included. Follow every
+   finish link, selector, configurator state and linked product sheet; check the dependent selectors again after each
+   choice. For a mixed finish, keep which finish belongs to which part, in order. Collect only the combinations the
+   maker offers: never give a model the collection's whole palette, never multiply two lists of options.
+2. **Capture each configuration once**, with: the model, the printed finish name and code of each part, the full
+   article number, the external and the built-in references, what is included and what is ordered separately, the
+   swatch, and **the photograph of that exact fitting**. Keep the variant's address (or the document and page), the day
+   it was read, and the evidence that ties the photograph to the finish. For a configurator that keeps one address,
+   keep the chosen values with the evidence. Remove repeated links without merging distinct configurations.
+3. **Tie the photograph to its finish.** The facts go to `products[].finishes[]`, the photograph to `products[].images[]`
+   of the collected file; the sidecar records `{ finish, image, proof }` in `products.items.*.finishImages[]`. After the
+   digest, each `finishes[].image` must point at the right `gallery[]` picture. A swatch, another projection or another
+   finish's photograph never stands in for the tap. A missing fact goes to `unknown`, a conflict to `flags`, an
+   unproven picture stays untied; a documented finish without its photograph stays a finish.
+4. **Check the coverage on every run.** Compare the maker's configuration identifiers, source by source, with what was
+   collected and what the records hold, then with the previous run. Report, per model, the choices missing, extra,
+   repeated, changed or in conflict, the codes and photographs missing, and the picture links that are broken or point
+   at the wrong finish. The collection stays marked incomplete until every choice is accounted for and every gap is
+   resolved or written down. A request that failed is no evidence that a finish was discontinued.
+
+**Acceptance example.** For the 20 cm Nostromo E013B with its plate, all eleven finishes must have their own reference
+and a verified photograph; choosing P6 must show Matt British Gold PVD, external reference 50 P6 E013B and built-in part
+4400M111A. One Chrome photograph and eleven swatches fail the check. Today the records hold 434 model-and-finish pairs
+for the 42 Nostromo models, 42 with a photograph; the pilot's ten others wait for the owner's computer (D-075;
+the specification, "The pilot's ten finish photographs").
+
+### Facts
+
+| The page shows | Record field | Where makers print it | The collector writes | The sidecar decides | Needed to publish | When the source is silent |
+| --- | --- | --- | --- | --- | --- | --- |
+| Name, maker | `name`, `brand` | The product page's title, its code | `products[].name`, `.code` | `brand:name` | Yes | Not published |
+| Collection | `collection` | The series | (the collection itself) | – | No | The `h1` is the product's name; no collection link, no room |
+| Type | `type.el`, `type.en` | The product page's type line | `products[].type` | `products.typeLines`, `products.items.*.type`, the glossary's Greek | Yes | Not published |
+| Arrangement and features | `features[]` | The product's printed attributes («with plate», «Integrated aerator») | `products[].features[]` | `products.features`, the glossary's Greek | No | No arrangement: no row label; nothing in the specifications |
+| Designer, mounting, projection, waste, handle, cartridge, flow restrictor, connections, code | `keyFacts[]` | The product page's and the data sheet's labelled specs | `products[].specs[].label`, `.value` | `products.specs` | No | Each left out; no projection: no row, no links, no variations |
+| Finishes and references | `finishes[].id`, `.name`, `.note`, `.swatch`, `.status` | The product's finish list, an article code each | `products[].finishes[].name`, `.code`; the collection's finish swatches | `optionNames` | No | No chooser, no comparison; the product's own reference |
+| A finish's own photograph | `finishes[].image` → `gallery[]` | The variant's own picture | `products[].images[].file` | `products.items.*.finishImages[]` (`finish`, `image`, `proof`) | No | The product's own picture, else the placeholder; never another finish's |
+| Articles sold separately | `finishes[].separate`, `.group` | «To have a different handle order separately article …» | `products[].finishGroups[].heading`, `.finishes[]` | `products.finishGroups.headings` | No | Left out |
+| Parts | `scope.included`, `scope.separate` | «Built-in part to be ordered separately», the external and built-in codes | `products[].separate[].text` | `products.separate` | No | The external reference alone; never assumed |
+| Flow table | `technical` | The data sheet's flow-rate table | `products[].technical[]` | `products.technical` | No | Left out |
+| Files | `downloads[]` | The product's downloads | `products[].documents[].title` | – | No | Left out |
+| Picture | `media.card` | The product's main picture | `products[].images[].file` | `products.imageMode`, `products.items.*.alts` | Yes | Not published |
+
+### Pictures
+
+| Slot | What it must show | Frame | Smallest side worth collecting | How many | Alternative text |
+| --- | --- | --- | --- | --- | --- |
+| `media.card` | The whole fitting on a plain ground | Contained, 8% inset | 800 px | One | Names the model, its type and the finish shown |
+| `gallery[]` with `finishes[].image` | The same fitting in each finish, one picture per finish | Contained, 8% inset, the same for every finish | 800 px | One per finish the maker offers | As the card, with that finish |
+| Swatch | The maker's finish sample | Round disc | 300 px | One per finish | Empty (the name is beside it) |
+| The room | The collection's `media.hero` | Editorial 3:2, covered | 1600 px | One | The collection's own (the collection's lock) |
+
+### Documents
+
+| Document | Used for | Offered to visitors |
+| --- | --- | --- |
+| Technical drawing, assembly instructions (external and built-in), product details, spare parts sheet, CAD 2D and 3D | The files | On request, by one or several in one request |
+| The product data sheet | The flow table, the key facts | Its facts only |
+
+### Never collected
+
+Prices, stock, delivery times, discounts and ratings; a maker's own filters; anything the page has no place for: spout
+height and a finish's base metal stay off the page unless the maker prints them for that product (the proposal's notes).
+
+## 2. How the page is laid out
+
+One template draws every page of this family: `inc/tap-product.php`, `views/tap-product.php`,
+`assets/css/tap-product.css`, `assets/js/tap-product.js`. A new tap collection never brings a layout, a style or a script
+of its own.
+
+### Sections
+
+| Order | Section | Shows when | When it does not show | On a phone | On a wide screen |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Path and page links | Always | – | Collapsed trail; no page links | Trail and the two page links |
+| 2 | Photograph | Always | The placeholder | 3:2 frame over the panel | 6.5 / 5.5 beside the panel |
+| 3 | Identity | Always | – | The type breaks under the name | – |
+| 4 | Projection | A key fact «Spout projection» | Left out | Three touch targets | – |
+| 5 | Finish | One or more finishes | Left out | Six discs a row | Eleven a row |
+| 6 | Parts and actions | Always | – | Two references side by side | – |
+| 7 | Specifications | A fact, a feature or a table | Left out | The table scrolls, first column pinned | Beside the files |
+| 8 | Files | A file | Left out | One list | Beside the specifications |
+| 9 | Variations | A certain table, a collection page or a room | Left out | Table, link, then the room | Room left, table right |
+| 10 | Request band | Always | – | The theme's | The theme's |
+
+### Frames and grids
+
+| Element | Frame or grid | Token or rule of `docs/rules/design.md` |
+| --- | --- | --- |
+| Product picture | `aspect-editorial` on a phone; the column's height from 761 px; contained with 8% inset | Imagery: isolated products contained, never cropped |
+| Finish discs | Round, `size-swatch-lg` | The collection pages by family have round finish swatches |
+| Comparison panes | `aspect-swatch`, contained | Imagery |
+| Room | `aspect-editorial`, covered | Imagery |
+
+### What may differ between two pages of the family
+
+| Difference | Decided by | Values |
+| --- | --- | --- |
+| The title | `collection` | The collection's name, else the product's |
+| Projection row, links and variations | key facts, siblings | None, a value alone, a line, a table (D-079) |
+| Finish chooser, comparison | `finishes[]` | None; one; two or more |
+| Picture per finish | `finishes[].image` | Own photograph, product's own picture, placeholder |
+| Marks | `finishes[].note` | Shown where every reference has three parts with distinct middles |
+| Parts | `scope.included`, `scope.separate`, `finishes[].separate` | Pair, single reference, lines, articles |
+
+No template tests a record's id, its slug or its brand. This family has no slot.
+
+### Shared parts
+
+The header, the menu, the footer, the request band and the saved list are the frame's. This lock does not restate them.
+
+## 3. How it is published and found
+
+### The road
+
+The same for every family. This family adds: a hand-kept product's finish photographs go into its record with
+`node scripts/finish-photos.ts <product id> <folder>` (the specification), then `npm run media:manifest`, the check and
+the upload.
+
+### Before a record is published
+
+| The record holds | Why |
+| --- | --- |
+| `name`, `brand` | The identity and the title |
+| `type.el`, `type.en` | The identity, the description, the structured data |
+| `media.card.src`, `.alt.el`, `.alt.en` | The picture a visitor and a search engine see |
+
+### What the page gives a search engine
+
+| Output | Rule for this family | Built from | State |
+| --- | --- | --- | --- |
+| Title | `{Name} · {Collection} · {Brand} · Αφοί Δελή` (`· Afoi Deli`); `seo.title` overrides it | `name`, collection, brand | Built (pending, D-083) |
+| Description | `summary`; else «{Name} · {Type} · {Collection} · {Brand}. {Projection}. Φινιρίσματα: …»; `seo.description` overrides it | `summary`, `type`, key facts, `finishes[]` | Built (pending, D-083) |
+| The one h1 and the headings | The specification's outline | – | Built and verified |
+| Canonical address and the page's other language | Own address without a query; `el`, `en`, `x-default` | – | Built and verified |
+| Indexing and the sitemap | `noindex` unless stage production and `published` without `flags`; the sitemap later | `status`, `flags` | Built and verified on staging; sitemap decided |
+| Structured data | `ItemPage`, `Product` (no offer, price, availability, rating, GTIN, finish code), `BreadcrumbList` | – | Built; parsed on 512 pages; no validator |
+| Pictures | `img` with `width`, `height`, alt; the main one first | `gallery[]`, `media.card` | Built and verified |
+| Links to the page and from it | The collection's models, the taps category; from it the brand, category, collection, siblings | – | Built and verified |
+| `llms.txt` | The site's, later | – | Decided |
+
+### The questions the page answers
+
+| A visitor or an answer engine asks | Answered by | From the field | When the field is empty |
+| --- | --- | --- | --- |
+| Which tap, maker and designer? | Path, identity | `name`, `type`, `features`, `brand`, `collection`, key facts | The name; no credit |
+| Is the chosen finish pictured? | The picture and its caption | `finishes[].image` | The product's own picture without the caption, else the placeholder |
+| How far does it project? | Projection row | key fact «Spout projection» | Left out |
+| Which finish and part codes do I need? | Palette, parts | `finishes[].note`, `scope.included` | The product's own reference |
+| Waste, inlets, flow? | Specifications | key facts, `features`, `technical` | Left out |
+| What can I request? | Files, band | `downloads[]` | Left out |
+
+### After it is live
+
+For each new tap collection: a product of it at 390 and 1440 px in both languages, every finish clicked; its title and
+description; its structured data in a validator; the coverage report of the finish collection rule.
+
+## Changing this lock
+
+Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run
+`npm run locks:pin -- tap-product --decision=D-NNN --note="what changed"`. The data file keeps the history.

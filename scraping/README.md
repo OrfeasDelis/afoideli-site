@@ -99,6 +99,32 @@ file's name, `slug` unique and beginning with the brand's slug and a hyphen; `st
 with `collection` set to the record's id. A value the source does not give stays out (null, with a sentence in
 `unknown`); a conflict between sources goes in `flags`.
 
+## Collecting a tap collection: every finish configuration
+
+The owner's rule (D-073, point 5): "We also need a rule to collect all configurations of finishes for the taps when we
+scrape collections." It is a step of every new collection and every refresh of a tap collection, for every maker, and
+the first part of the tap product page's lock (`docs/locks/tap-product.md`, "The finish collection rule") holds it in
+full. In short:
+
+1. **Find the actual choices.** Every model, each projection, mounting and handle variant; every finish link,
+   selector, configurator state and product sheet, checking dependent selectors again after each choice. Collect only
+   the combinations the maker offers: never the collection's palette for every model, never two lists multiplied.
+2. **Capture each configuration once**: the model, each part's printed finish name and code, the full article number,
+   the external and built-in references, what is included and what is ordered separately, the swatch, and the
+   photograph of that exact fitting, with the variant's address (or document and page), the day it was read and the
+   evidence tying the photograph to the finish.
+3. **Tie the photograph to its finish**: facts in `products[].finishes[]`, the photograph in `products[].images[]`, and
+   `{ finish, image, proof }` in the sidecar's `products.items.*.finishImages[]`. After the digest each
+   `finishes[].image` must point at the right `gallery[]` picture. A swatch, another projection or another finish's
+   photograph never stands in for the tap. Gaps go to `unknown`, conflicts to `flags`.
+4. **Check the coverage on every run**: the maker's configurations against what was collected and what the records
+   hold, and against the previous run; report per model what is missing, extra, repeated, changed or in conflict. The
+   collection stays incomplete until every choice is accounted for. A failed request is no evidence that a finish was
+   discontinued.
+
+A tap product kept by hand (Fantini Nostromo) gets its finish photographs with `node scripts/finish-photos.ts <product
+id> <folder>` (`docs/design/pages/TAP_PRODUCT.md`, "The pilot's ten finish photographs").
+
 ## From `collected.json` to a site record
 
 The digest step turns a collection folder into the site's records with no code per supplier:
