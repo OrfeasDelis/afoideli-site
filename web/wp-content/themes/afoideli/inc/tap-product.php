@@ -768,6 +768,8 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 	}
 
 	$title = null !== $coll && '' !== $coll['name'] ? $coll['name'] : $name;
+	// The product's own reference where no finish prints one: its key fact «Code» (Treemme), else its name.
+	$code_fact = afoideli_tp_fact( $record, array( 'Code' ), $lang );
 	$model = array(
 		'lang'      => $lang,
 		'langs'     => $langs,
@@ -776,6 +778,7 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 		'id'        => $id,
 		'name'      => $name,
 		'title'     => $title,
+		'ref'       => null !== $code_fact ? $code_fact['value'] : $name,
 		'path'      => $path,
 		'brand'     => $brand,
 		'type'      => $type,
@@ -882,14 +885,14 @@ function afoideli_tp_save_item( $model, $finish ) {
 
 /**
  * The references of the product in a finish: the finish's code (else the product's name) and the built-in part's
- * code, «50 P6 E013B + 4400M111A».
+ * code, «50 P6 E013B + 4400M111A». Without a finish code, the product's own reference.
  *
  * @param array      $model  The model.
  * @param array|null $finish A finish, or null.
  * @return string
  */
 function afoideli_tp_codes( $model, $finish ) {
-	$codes = array( null !== $finish && '' !== $finish['code'] ? $finish['code'] : $model['name'] );
+	$codes = array( null !== $finish && '' !== $finish['code'] ? $finish['code'] : $model['ref'] );
 	if ( null !== $model['parts']['built'] ) {
 		$codes[] = $model['parts']['built']['code'];
 	}
