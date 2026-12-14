@@ -9,6 +9,37 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-069 · 2026-12-14 · The owner's answers on the taps, and three designers for the tap product sheet
+
+**Decided.**
+
+1. **The digest learns a model's designer and its built-in part** (open question 32): the key fact «Designer» on a
+   tap product and `scope.included`, where the maker prints them, so that a tap collection digested later shows both
+   on its models as Nostromo does. A change of the pipeline, built in a pull request of its own.
+2. **Nostromo and Octo X are collected again** (open question 33), so that every tap collection comes by the tap
+   collection lock's road (D-058). Octo X's configurator data comes with it.
+3. **Treemme and Fima will probably be scraped again**, for their thin data (models without finishes, no finish
+   swatches). His intention, said with "I think": not yet a decision.
+4. **The tap product sheet is designed by three designers on separate branches, and he picks the best** (open
+   question 24): GPT in Codex, Gemini in Antigravity and Claude, each a proposal on its own branch,
+   `design/tap-product-gpt`, `design/tap-product-gemini`, `design/tap-product-claude`. He merges one and closes the
+   others (step 1 of `docs/page-workflow.md`).
+5. **The tap product sheet is a page family of its own, `tap-product`.** The session's reading, **awaiting the
+   owner**: the tile product sheet draws tile products only (D-041) and is locked (D-047); a second layout inside it
+   would change a locked family. A family of its own has its own proposal folder, specification and lock, and leaves
+   the tile product sheet as it is.
+
+**The owner's words.** At 21:26 Athens time on 14 December 2026, answering the session's questions in order: "Yes they
+should / Yes collect / We will re scrape them I think / 24 merged", and "What do you mean decide its own oage type or
+a second layout. All 3 will design in seperate branches and I will pick the best". "24 merged" is read as the tap
+collection's lock, #28, which GitHub shows merged by him at 21:25 (`ae2319f`); the build #24 was merged at 21:09.
+
+**Claude as a designer.** As in D-039, he asked for it, for this family. `CLAUDE.md` is not changed. Claude's
+proposal is made by a session that does not build the family; if he picks it, the comparison of the built page with
+the proposal (step 6) is made by a session that saw neither being made, or by a designer model (D-039, choice 4).
+
+**Who.** The owner decided points 1, 2 and 4; point 3 is his intention; point 5 is the session's reading.
+
 ## D-068 · 2026-12-14 · The taps category page is approved as built, and is locked
 
 **Decided.** The taps category page is approved as it was built: pull request #25, "Taps category page: built from
