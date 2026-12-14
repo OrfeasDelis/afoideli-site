@@ -1,0 +1,144 @@
+/*
+ * The taps category page (docs/design/pages/TAP_CATEGORY.md), loaded on that family's pages only, after the theme's
+ * sheets (inc/tap-category.php). It is the approved proposal's sheet, docs/design/proposals/tap-category/proposal.css,
+ * with its prefix `tc` written `tcat` and three things taken out: the in-page previews (`.tc-preview`, `.tc-content`,
+ * `.tc-links`, `.tc-details`), which stood in for pages the pack could not serve and are not needed where every card
+ * opens its own page; and the rule that framed one named collection's photograph, which a record's
+ * `media.card.position` now does for any collection. Each is listed for the owner.
+ */
+
+/* Tap category. The frame, shortlist and assistance band retain the theme styles. */
+.site-main:has(> .tcat) { padding-top: var(--space-3); }
+.tcat { font-variant-numeric: tabular-nums; }
+.tcat :is(button, a, input, select, summary, [role=tabpanel]) {
+  scroll-margin-block: calc(var(--header-h) + var(--space-3));
+}
+.tcat:not(.is-ready) .tcat-js { display: none; }
+.tcat:not(.is-ready) .tcat-panel { margin-top: var(--s-block); }
+.tcat:not(.is-ready) .tcat-panel h2 { margin-bottom: var(--s-row); }
+.tcat:not(.is-ready) .ad-savebtn { display: none; }
+
+.tcat .crumb { margin: 0; padding: 0; }
+.tcat .crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  min-width: var(--size-touch);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+.tcat-intro { display: grid; gap: var(--space-5); margin: var(--space-2) 0 var(--space-6); }
+.tcat-heading h1 { font-weight: var(--weight-regular); }
+.tcat-heading p { max-width: 46ch; margin-top: var(--space-3); text-wrap: pretty; }
+.tcat-heading a { text-decoration-line: underline; text-underline-offset: var(--space-1); text-decoration-thickness: var(--border-hairline); }
+.tcat-heading a:hover { color: var(--color-text-secondary); }
+.tcat-uses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.tcat-use, .tcat-views button {
+  min-height: var(--size-touch);
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+  background: none;
+  border: none;
+  transition: color var(--duration-fast) var(--easing-standard);
+}
+.tcat-use { display: grid; justify-items: center; gap: var(--space-2); }
+.tcat-use .ad-media { display: block; width: 100%; }
+.tcat-use .ad-media img { transition: transform var(--hover-scale-duration) var(--ease-image); }
+.tcat-use:hover img { transform: scale(var(--hover-scale)); }
+.tcat-use .tcat-label { font-size: var(--text-base); font-weight: var(--weight-medium); padding-bottom: var(--space-1); }
+.tcat-use:hover .tcat-label,
+.tcat-use[aria-pressed=true] .tcat-label { box-shadow: inset 0 calc(-1 * var(--border-strong)) var(--color-selected); }
+.tcat-use[aria-pressed=true] .ad-media { outline: var(--border-strong) solid var(--color-selected); outline-offset: calc(-1 * var(--border-strong)); }
+
+.tcat-tools, .tcat-views { display: flex; align-items: center; }
+.tcat-tools { border-bottom: var(--border-hairline) solid var(--color-border-subtle); justify-content: space-between; }
+.tcat-views { gap: var(--space-4); }
+.tcat-views button {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: baseline;
+  padding-block: var(--space-3);
+  font-size: var(--t-lead);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--display-tracking);
+  color: var(--color-text-secondary);
+}
+.tcat-views .ad-caption { align-self: flex-start; font-size: var(--label-size); }
+.tcat-views [aria-selected=true], .tcat-views button:hover { color: var(--color-text-primary); }
+.tcat-views [aria-selected=true]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(-1 * var(--border-hairline));
+  height: var(--border-strong);
+  background: var(--color-selected);
+}
+.tcat #filters { gap: var(--space-2); padding-inline-end: var(--space-2); }
+.tcat #criteria {
+  padding-block: var(--space-5);
+  display: grid;
+  gap: var(--space-4) var(--gap);
+  align-items: end;
+  border-bottom: var(--border-hairline) solid var(--color-border-subtle);
+}
+.tcat-makers { display: grid; grid-template-columns: 1fr 1fr; }
+.tcat .ad-input, .tcat .ad-field { min-width: 0; }
+.tcat #apply { justify-self: start; }
+.tcat-active {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.tcat .ad-chiprow, .tcat .ad-chip { min-width: 0; overflow-wrap: anywhere; }
+.tcat .ad-chip { border-radius: var(--radius-xs); }
+.tcat .ad-chip::after { content: "×"; }
+.tcat #empty, .tcat #unassigned { margin-block: var(--s-block); }
+.tcat-panel { margin-top: var(--space-4); }
+.tcat .ad-grid { column-gap: var(--gap-tight); }
+.tcat .ad-card { border: none; padding: 0; }
+.tcat .ad-savebtn { top: var(--space-2); right: var(--space-2); border-color: var(--color-border-control); }
+.tcat .ad-card__name a { display: flex; gap: var(--space-2); justify-content: space-between; align-items: center; }
+.tcat .ad-card--collection .ad-card__name a::before { content: var(--fb-go-mark); order: 1; font-size: var(--t-lead); }
+.tcat .ad-card--model .ad-card__name { font-variant-numeric: tabular-nums; hyphens: none; }
+.tcat .ad-card--model .ad-card__desc { display: block; color: var(--color-text-primary); }
+.tcat .ad-card__body { flex-grow: 1; }
+.tcat .ad-facts { margin-top: 14px; }
+.tcat .ad-card--model .ad-card__body { display: grid; grid-template-rows: auto auto 1fr auto; }
+.tcat .ad-card--model .ad-media img { padding: 8%; }
+.tcat .tcat-bottom { display: flex; gap: var(--space-4); justify-content: center; align-items: center; margin-top: var(--s-block); }
+.tcat .ad-media--empty .ad-media__msg { text-align: center; padding-inline: var(--space-1); }
+
+@media (max-width: 480px) {
+  .tcat-use .tcat-label { font-size: var(--label-size); }
+}
+@media (min-width: 761px) {
+  .tcat-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gap);
+    align-items: center;
+    margin: var(--space-3) 0 var(--space-8);
+  }
+  .tcat-heading p { margin-top: var(--space-5); }
+  .tcat-uses { gap: var(--gap-tight); }
+  .tcat-use { gap: var(--space-3); }
+
+  .tcat-views { gap: var(--space-8); }
+  .tcat-views button { font-size: var(--t-card); gap: var(--space-2); }
+  .tcat-panel { margin-top: var(--space-6); }
+  .tcat #criteria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tcat-makers { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+  .tcat #criteria fieldset { grid-column: 1 / -1; }
+  .tcat .ad-savebtn { top: var(--space-4); right: var(--space-4); }
+  .tcat .ad-card__desc { font-size: var(--text-base); color: var(--color-text-primary); }
+}
+@media (min-width: 1051px) {
+  .tcat-intro { margin-block: var(--space-3) var(--space-8); }
+  .tcat-uses { max-width: 38rem; justify-self: end; width: 100%; }
+  .tcat #criteria { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-6); }
+  .tcat #criteria fieldset { grid-column: auto; }
+  .tcat .ad-facts { font-size: var(--text-base); }
+}

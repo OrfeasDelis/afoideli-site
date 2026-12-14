@@ -112,6 +112,7 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 | Check | Result |
 | --- | --- |
+| The taps category's build (D-060 to D-067), on `tap-category-build`, 14 December 2026 | `npm run check`: `content:check: 1252 files, no problems`; `locks:check: tap-category is a draft`, `2 lock(s), no problems`; 95 test files, 1,440 tests pass. `php -l` on the 48 PHP files: no errors. A test site (WordPress 7.2, SQLite, free Polylang, labelled staging) with the six tap collections, their 225 products, the 31 tap products of no collection, the brands and showrooms imported, 0 failed. Both addresses answer 200 from the template, with `noindex, nofollow` in meta and `X-Robots-Tag`; `?x=1` without a slash 301 to the slash, query kept; `/categories/tiles/` still the pack's. Without script: one `h1`, 6 collection and 256 product links, 266 `img` all with `width`, `height` and alt, only the first not lazy, the JSON-LD parses (`CollectionPage` with an `ItemList` of the 6, `BreadcrumbList`). In Chrome without a window, at 390 and 1440 px in Greek and English, beside the proposal through `npm run preview`: the differences listed in the pull request; no console error. Scripted: the tabs, «Περισσότερα προϊόντα» (24 of 256), the four uses (basin 104, bidet 9), maker, collection, the text field («5002e804f», «50 02 E804F», «Μαύρο ματ», «R96545», no match), Escape, arrows on the tabs, a save. A second test database with Treemme Aurelia alone, as the record that holds little: Greek and English, head and outline as the specification says |
 | The product sheet for tile products (D-041 to D-046), on `product-sheet-build`, 14 December 2026: a test site of its own (WordPress 7.2, SQLite, Polylang 3.9.3, `WP_ENVIRONMENT_TYPE` staging, all records imported: 1,247 created, 0 failed), Chrome without a window | All 551 tile products in both languages over HTTP without script: 1,102 pages answer 200 from the template, one `h1` each, every finish's name and all 5,998 codes in the HTML, canonical without a query, `hreflang` el, en and x-default, a description, `noindex, nofollow` in meta and `X-Robots-Tag`, one JSON-LD block that parses and names no offer, price, availability, rating or GTIN, every `img` with an `alt`. 400 products of other categories: not the template, the page they had. With script, on all 1,102 pages at 390 px (pictures held back): no console error, no sideways scroll, the script's chosen finish equal to the server's, and on the Greek pages every finish clicked. The pilot at 390 px in Greek and 1440 px in English, 24 scripted checks each, none failed: Mattone changes the picture, its alt, the readout, the address (`?cod=781829`), the other language's link, the saved list and the copied line; the request's chip carries 781829 once; the viewer opens, the arrow steps to Amaranto, Escape closes it and returns focus; the room's link returns to Rosato; `?cod=999` and two `cod` show the notice on Rosato; `?cod=781831#enquiry` opens with the article in the band; the arrow keys move through the palette. A request with 781830 sent from the Greek and the English pilot, the mail (caught on the test site) naming «Florim Modulo listello · Amaranto · 30x30 · 9 mm · Ματ · 781830». The pilot beside the proposal at 390 and 1440 px in both languages and in the state Mattone: "The product sheet's differences from the proposal". The sparse records of the specification looked at, at 390 and 1440 px. `php -l` on the 48 PHP files of the theme and the plugin: no errors. `npm run check`: 1,252 records no problems; `product-sheet is a draft`, 2 locks no problems; 95 test files and 1,440 tests pass |
 | `npm run locks:pin` on D-038, on `tile-collection-picture`, 14 December 2026 | `locks:pin: tile-collection is locked (version 2, D-038, 2026-12-14): 6 files pinned in docs/locks/tile-collection.json` |
 | `npm run check` after that pin | `content:check: 1252 files, no problems (stage: review)`; `locks:check: tile-collection is locked (version 2, D-038): 6 files pinned`; `locks:check: 1 lock(s), no problems`; `Test Files  95 passed (95)`, `Tests  1440 passed (1440)`. `node scripts/export-schemas.ts --check` passes. `php -l` on the 46 PHP files: no errors (PHP 8.3.6) |
@@ -275,6 +276,11 @@ Say these plainly to the owner. None of them has run.
   with Chrome's own imitation of a touch phone. Not on a real phone, not by finger, not in Safari or Firefox, not
   with a screen reader. The frame's height is set in `svh`, half the screen with the browser's bars showing; how
   Safari measures it was not seen.
+- **The taps category (D-060 to D-067).** Not run: the preview link with the seven added imports (how long it takes
+  to open); a real phone, Safari, Firefox, touch, a screen reader; a structured-data validator; the English links of
+  the cards with Polylang Pro (on the test site, with the free version, an English collection page that the pack does
+  not hold, such as `/en/collections/fima-slide/`, answers 301 to the Greek one, as every English post does without
+  Pro); `wp afd verify` (the plugin did not change, and the test site holds only the taps' records).
 
 ## In progress
 
@@ -287,6 +293,17 @@ Say these plainly to the owner. None of them has run.
     Fantini Nostromo.
   - The tap category: GPT's proposal, `docs/design/proposals/tap-category/`, merged as #20 (`c291e0f`), drawn on
     `/categories/taps/` with Fantini Nostromo as the pilot.
+- **The taps category's build (D-060 to D-067)**, steps 2 to 6, pull request #25, "Taps category page: built from
+  GPT's design", merged by the owner on 14 December 2026 at 20:04 Athens time (`21e4a70`); its lock is its own pull
+  request. `/categories/taps/` and `/en/categories/taps/`
+  are drawn from the records of the 6 tap collections and 256 tap products by `inc/tap-category.php`,
+  `views/tap-category.php`, `assets/css/tap-category.css` and `assets/js/tap-category.js`; the router asks the family
+  after the tile collection, through the filter `afoideli_family_route` (`inc/router.php`; the same code lines as the
+  product sheet's pull request #23, so that either merges after the other with only the comments to join). The specification is `docs/design/pages/TAP_CATEGORY.md`,
+  the draft lock `docs/locks/tap-category.md` (with `records: null`, D-062). No schema, record or plugin change. The
+  preview imports the tap records too (D-067). The product sheet and the tap collection were built at the same time by
+  two other sessions, each on its own branch; the three are merged one at a time, each followed by its lock, since
+  `npm run check` allows one draft lock at a time.
 - **The product sheet for tile products: built, awaiting the owner's merge** (D-041 to D-046), on the branch
   `product-sheet-build`, pull request "Product sheet: built from GPT's design for tile products". The specification
   `docs/design/pages/PRODUCT_SHEET.md`; the draft lock `docs/locks/product-sheet.md` and `.json` (one slot, the pilot,
@@ -419,6 +436,8 @@ one family at a time. Nothing in
    designer's to fix). Claude's closed proposal #18 drew a Fantini mixer and stays readable as a record.
 3. **The builds of the three merged designs** (steps 2 to 6), in the order the owner chooses. `docs/page-workflow.md`,
    "Order", puts the product sheet first; built from #16, it draws tile products only (D-040).
+   - **The taps category:** the owner reads its build's pull request and merges it, then its lock (step 7) is
+     completed and pinned in a pull request of its own, before the next of the three builds is merged.
 
 Also waiting: SensiTerre's 49 photographs, on his computer, by the steps at the end of
 `docs/design/pages/TILE_COLLECTION.md`.
@@ -530,6 +549,11 @@ Phase 1. It does not block the design work.
     (not eligible for Google's product snippets).
 28. **The product sheet's build choices** (D-043): the finishes' order, the product's own picture for a finish with
     none, the second table of key facts, the product's own files not listed, among others.
+
+- **The taps category (D-060 to D-067)**, listed in its pull request: the cards' facts where the proposal's lines are
+  not in the records (D-061), the order and the uses' pictures (D-063), the assistance band's placeholders and the
+  proposal's two sentences for them (D-064), the title, description and `ItemList` (D-066), the lock of a page with no
+  records of its own (D-062), and the proposal's two questions (Collections first; a code goes to Products).
 
 ## Known gaps in what exists
 
