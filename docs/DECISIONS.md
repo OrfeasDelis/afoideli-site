@@ -9,6 +9,29 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-072 · 2026-12-14 · Each category is designed anew, except sanitary's data; what to collect is defined per category; a pause
+
+**Decided.**
+
+1. **Each category's pages are designed anew** (D-071): its category page and its product page, and its collection
+   page, each a proposal of its own.
+2. **Sanitary is the exception for its information.** Read as: its records are complete enough that its collection is
+   not defined again before its pages are designed. The session's reading, **awaiting the owner**: whether sanitary's
+   pages are also kept as the pack draws them today, or are designed anew with the information it already has, is his
+   to say.
+3. **What to collect is defined for each future category before it is designed**: the "What to collect" part of the
+   family's lock (`docs/locks/TEMPLATE.md`, part 1), written ahead for that category, then the scraping, then the
+   design. Tiles and taps already have it in their locks (D-037, D-047, D-058).
+4. **A pause.** No new family is started now. The owner looks at the whole site in a separate session first, for an
+   overview of where it stands.
+
+**The owner's words.** "We will work anew for each peripheral product page and product category apart from sanitary
+which is quite complete information wise. We will need to define what to scrape also for each future product category
+we will design. But lets put a small pause after this and see where we stand overall. I will discuss it in another
+session to give me a worlds eye view". He wrote it in the session on 14 December 2026 at 21:43 Athens time.
+
+**Who.** The owner; the reading of point 2 is the session's.
+
 ## D-071 · 2026-12-14 · Every category has its own designs: its category page, collection page and product page
 
 **Decided.** Each product category of `content/taxonomy/categories.json` gets page families of its own, each designed,

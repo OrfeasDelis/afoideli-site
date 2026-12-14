@@ -1,14 +1,14 @@
 # State
 
-Updated 2026-12-14, on the branch `tap-product-family`: the owner's answers of 21:26, 21:36 and 21:38 Athens time
-(D-069 to D-071). Every category gets its own category, collection and product page families (D-071). The three
-designs of D-040 are built and locked: the tile product sheet (#23, lock #27, D-047), the taps category (#25, lock
-#26, D-068) and the tap collection (#24, lock #28, D-058, merged at 21:25). He answered three questions: the digest
-learns a tap model's designer and built-in part, Nostromo and Octo X are collected again, and Treemme and Fima will
-probably be scraped again. The tap product sheet is next: GPT, Gemini and Claude each design it on a branch of their
-own and he picks the best; it is a family of its own, `tap-product` (D-070). Before it: #22, the three designs chosen
-(D-039, D-040); #15, the tile's picture (D-038); #14, the tile collection's lock (D-037). The next session starts
-here.
+Updated 2026-12-14 at 21:45 Athens time, on the branch `pause-overview`: **a pause** (D-072). The owner stops after
+this evening's work and looks at the whole site in a separate session, for an overview, before any new family starts.
+This evening: the three designs of D-040 were built and locked, the tile product sheet (#23, lock #27, D-047), the
+taps category (#25, lock #26, D-068) and the tap collection (#24, lock #28, D-058). Locked families now: the tile
+collection, the tile product sheet, the taps category, the tap collection. He then decided: the digest learns a tap
+model's designer and built-in part, Nostromo and Octo X are collected again (D-069); the tap product sheet is a family
+of its own, `tap-product`, designed by GPT, Gemini and Claude on separate branches (D-069, D-070); every category has
+its own category, collection and product pages (D-071), designed anew except sanitary's information, and what to
+collect is defined for each category before its design (D-072). The next session starts here.
 
 ## Phase
 
@@ -504,15 +504,15 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The tap product sheet's three designs** (step 1 of `docs/page-workflow.md`, D-069): the owner asks GPT in Codex,
-   Gemini in Antigravity and a Claude session to design the family `tap-product`, each on its own branch
-   (`design/tap-product-gpt`, `-gemini`, `-claude`), in `docs/design/proposals/tap-product/`. He merges one and closes
-   the others. A suggested pilot, his to change: `fantini-nostromo-5002e013b-4400m111a`, the tap collection's review
-   example, which has finishes, a built-in part and a designer.
-2. **The digest learns a tap model's designer and built-in part, then Nostromo and Octo X are collected again**
-   (D-069, points 1 and 2), Octo X's configurator data with them, in pull requests of their own.
-3. **Treemme and Fima scraped again**, if he confirms (D-069, point 3); SensiTerre's 49 photographs; staging once he
-   has a host and Polylang Pro, which closes Phase 1.
+1. **The overview, with the owner, in a session of its own** (D-072): where the site stands as a whole. Phase 1's gate
+   (staging: a host and Polylang Pro), the four locked families and the categories still drawn by the pack, the open
+   questions below, the picture store, the order of the remaining categories. Nothing new starts before it.
+2. **The tap product sheet's three designs** (D-069, D-070), when he resumes: GPT, Gemini and a Claude session, each on
+   its own branch (`design/tap-product-gpt`, `-gemini`, `-claude`), in `docs/design/proposals/tap-product/`; suggested
+   pilot `fantini-nostromo-5002e013b-4400m111a`.
+3. **For each next category, what to collect first** (D-072): part 1 of its lock written ahead, the scraping, then the
+   design. Before that for taps: the digest learns a model's designer and built-in part, then Nostromo and Octo X are
+   collected again, and Treemme and Fima probably scraped again (D-069).
 
 Also waiting: the open points of the tap collection (D-058, below), the taps category (D-068) and the tile product
 sheet (D-047), each approved as built and his to change.
@@ -644,6 +644,9 @@ Staging does not block the design work.
     question as it stood: Two of the six tap collections are not made by the digest (their records'
     `unknown`, "Kept by hand until the collection is collected again"). Whether to collect them again, so that every
     tap collection comes by the lock's road, is his; Octo X's configurator data (D-050) waits on the same choice.
+34. **Sanitary** (D-072): his words were that sanitary "is quite complete information wise". Read as: its collection is
+    not defined again. Whether its pages are kept as the pack draws them, or designed anew on the information it has,
+    is his to say.
 
 - **The taps category (D-060 to D-067)**, listed in its pull request: the cards' facts where the proposal's lines are
   not in the records (D-061), the order and the uses' pictures (D-063), the assistance band's placeholders and the
