@@ -9,6 +9,42 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-090 · 2026-12-15 · The tap product page is approved as built, and is locked
+
+**Decided.** The tap product page is approved as it was built: pull request #33, "Tap product page: built from GPT's
+design for every tap product", from the branch `tap-product-build`, merge commit `2797b99`. The family's lock,
+`docs/locks/tap-product.md`, is completed and pinned on this approval (step 7 of `docs/page-workflow.md`), as the tap
+collection's was on D-058. With it the taps have all three of their families locked: category, collection, product.
+
+**The owner's words.** "ok, merged as well!". He wrote it in the session on 15 December 2026 at 08:30 Athens time.
+GitHub shows pull request #33 merged by him at 06:30:35 UTC, 08:30 Athens time. He wrote no comment and no review on
+#33; its one comment is the preview link the workflow posts. Before he merged, the session had sent him screenshots of
+the built page and told him that the pull request was ready to look at and merge, that ten of the pilot's eleven finish
+photographs are missing until he runs the steps on his computer, and which points stay his to decide.
+
+**What the merge approved.** The page as built, with the points #33 left to him under "What you still decide":
+
+1. GPT's two Greek terms, not applied: «Μηχανισμός ανάμειξης» for the cartridge, «Βαλβίδα νιπτήρα» for the waste;
+2. the reach of his three terms (D-074): every tap record, and so the tap collection and taps category pages too;
+3. a specification line that is only a code («E013B+M111A - 20 cm»), kept because the record holds it as a feature;
+4. Treemme's records (English names on Greek pages, the types «Νιπτήρας» and «Μπανιέρα») and Fima's finishes without
+   samples or photographs, both waiting to be collected again (D-069);
+5. the build's choices D-076 to D-089;
+6. what a record must hold to be published: a name, a brand, a type and one picture.
+
+He answered none of them in words. So none is decided by his words. Each stands because his merge approved the page as
+built, and each stays his to change: by a new decision, then a new pin of the lock. The entries D-074 to D-089 that say
+**awaiting the owner** are not edited; this entry is what changed for them.
+
+**What the lock changed in the draft.** Its opening no longer calls it a draft, its "Approved" line names the merge,
+and the title and the description are marked approved as built. No field the page reads, no path of `collect` and no
+rule of the page changed. The finish collection rule (D-073, point 5) is its first part, as the build wrote it.
+
+**Not done with it.** The pilot's ten finish photographs (D-075). The independent session's check ran before the
+fixes D-085 to D-089 and was not run again after them; the building session re-tested them.
+
+**Who.** The owner, by his merge. How the merge was read is the lock session's.
+
 ## D-089 · 2026-12-15 · `finish-photos` records the maker's pictures under review unless the owner confirms the rights
 
 **Decided.** `scripts/finish-photos.ts` (D-075) no longer clears a picture's rights by itself: a picture is recorded

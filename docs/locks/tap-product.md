@@ -1,9 +1,5 @@
 # Lock: Tap product page
 
-**Draft.** Written with the build, on the branch `tap-product-build` (pull request #33). It becomes the lock when the
-owner merges the build and the lock is completed and pinned in a pull request of its own (step 7 of
-`docs/page-workflow.md`).
-
 This family draws the page of every product whose record has `category: taps` (or, without a category of its own, whose
 collection has), in Greek and in English (D-074). It was designed and built on Fantini Nostromo 5002E013B+4400M111A.
 
@@ -13,7 +9,14 @@ collection has), in Greek and in English (D-074). It was designed and built on F
 | Records | Product records with `category: taps`: 256 on 15 December 2026 (Fantini 42, Fima 88, Treemme 12, Zucchetti 114; 225 in the six tap collections, 31 in none), all `status: review` |
 | Pilot | `fantini-nostromo-5002e013b-4400m111a` |
 | Specification | `docs/design/pages/TAP_PRODUCT.md` |
-| Approved | The design: GPT's proposal, pull request #32, merged by the owner on 14 December 2026 at 23:20 Athens time; his words, "Ok faucet product build is merged", then "Yes" to its build (D-073). The build: pending, pull request #33 |
+| Approved | The design: GPT's proposal, pull request #32, merged by the owner on 14 December 2026 at 23:20 Athens time; his words, "Ok faucet product build is merged", then "Yes" to its build (D-073). The build: pull request #33, merged by the owner on 15 December 2026 at 08:30 Athens time, merge commit `2797b99`; his words, "ok, merged as well!" (D-090) |
+
+**What rests on his merge, not on his words.** Pull request #33 left these to him under "What you still decide", and
+he merged it without answering them. His merge approved the page as built, and each stays his to change, by a new
+decision and a new pin of this lock: the two Greek terms GPT suggested and the build did not apply («Μηχανισμός
+ανάμειξης», «Βαλβίδα νιπτήρα»); the reach of his three terms (D-074); a specification line that is only a code;
+Treemme's and Fima's thin records; the build's choices D-076 to D-089; and what a record must hold to be published.
+The pilot's ten finish photographs wait for his computer (D-075).
 
 ## 1. What to collect
 
@@ -159,8 +162,8 @@ the upload.
 
 | Output | Rule for this family | Built from | State |
 | --- | --- | --- | --- |
-| Title | `{Name} · {Collection} · {Brand} · Αφοί Δελή` (`· Afoi Deli`); `seo.title` overrides it | `name`, collection, brand | Built (pending, D-083) |
-| Description | `summary`; else «{Name} · {Type} · {Collection} · {Brand}. {Projection}. Φινιρίσματα: …»; `seo.description` overrides it | `summary`, `type`, key facts, `finishes[]` | Built (pending, D-083) |
+| Title | `{Name} · {Collection} · {Brand} · Αφοί Δελή` (`· Afoi Deli`); `seo.title` overrides it | `name`, collection, brand | Built; approved as built (D-083, D-090), his to change |
+| Description | `summary`; else «{Name} · {Type} · {Collection} · {Brand}. {Projection}. Φινιρίσματα: …»; `seo.description` overrides it | `summary`, `type`, key facts, `finishes[]` | Built; approved as built (D-083, D-090), his to change |
 | The one h1 and the headings | The specification's outline | – | Built and verified |
 | Canonical address and the page's other language | Own address without a query; `el`, `en`, `x-default` | – | Built and verified |
 | Indexing and the sitemap | `noindex` unless stage production and `published` without `flags`; the sitemap later | `status`, `flags` | Built and verified on staging; sitemap decided |
