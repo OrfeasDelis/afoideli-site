@@ -41,27 +41,31 @@
 </ol></nav>
 <header class="tiles-head">
   <h1 class="type-h1">Tiles <span>Stone look</span></h1>
-  <p class="type-body-lg">Explore tiles by <a href="/en/brands/florim/">Florim</a>, <a href="/en/brands/kronos/">Kronos</a> and <a href="/en/brands/wow-design/">WOW Design</a> at Afoi Deli.</p>
+  <div class="tiles-sizes tiles-js" role="group" aria-label="Card size">
+    <button type="button" aria-label="Larger cards" title="Larger cards"></button>
+    <button type="button" aria-label="Smaller cards" title="Smaller cards"></button>
+    <span class="ad-sr" role="status"></span>
+  </div>
 </header>
-<div class="tiles-paging tiles-js">
-  <span class="ad-card__brand">By look</span>
-  <button class="ad-iconbtn" aria-controls="looks" aria-label="Previous looks"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3.5M8.5 5l-5 5 5 5"></path></svg></button>
-  <button class="ad-iconbtn" aria-controls="looks" aria-label="Next looks"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5"></path></svg></button>
+<div class="tiles-index">
+  <button class="tiles-toggle ad-iconbtn tiles-js" aria-label="All looks" aria-expanded="false" aria-controls="looks" hidden>
+    <svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"></path></svg>
+  </button>
+  <nav class="tiles-looks" id="looks" aria-label="Tiles by look">
+    <a class="type-caption" href="en.html" aria-label="All tiles">All</a>
+    <a class="type-caption" href="stone-en.html" aria-current="page">Stone</a>
+    <a class="type-caption" href="marble-en.html">Marble</a>
+    <a class="type-caption" href="terracotta-en.html">Terracotta</a>
+    <a class="type-caption" href="wood-en.html">Wood</a>
+    <a class="type-caption" href="concrete-en.html">Concrete</a>
+    <a class="type-caption" href="metal-en.html">Metal</a>
+    <a class="type-caption" href="terrazzo-en.html">Terrazzo</a>
+    <a class="type-caption" href="decorative-en.html">Decorative</a>
+    <a class="type-caption" href="patterned-en.html">Patterned</a>
+    <a class="type-caption" href="artistic-en.html">Artistic</a>
+    <a class="type-caption" href="bricklane-en.html">Bricklane</a>
+  </nav>
 </div>
-<nav class="tiles-looks" id="looks" aria-label="Tiles by look">
-  <a class="type-caption" href="en.html" aria-label="All tiles"><span class="tiles-sample tiles-all"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/les-origines/769962-01.webp" alt="" loading="lazy" decoding="async"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/oaky-life/781405-02.webp" alt="" loading="lazy" decoding="async"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/sensiterre/781533-01.webp" alt="" loading="lazy" decoding="async"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/ardoise/745926-01.webp" alt="" loading="lazy" decoding="async"></span><span>All</span></a>
-  <a class="type-caption" href="stone-en.html" aria-current="page" aria-label="Stone"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/ardoise/745926-01.webp" alt="" loading="lazy" decoding="async"></span><span>Stone</span></a>
-  <a class="type-caption" href="marble-en.html" aria-label="Marble"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/les-origines/769962-01.webp" alt="" loading="lazy" decoding="async"></span><span>Marble</span></a>
-  <a class="type-caption" href="terracotta-en.html" aria-label="Terracotta"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/sensiterre/781533-01.webp" alt="" loading="lazy" decoding="async"></span><span>Terracotta</span></a>
-  <a class="type-caption" href="wood-en.html" aria-label="Wood"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/oaky-life/781405-02.webp" alt="" loading="lazy" decoding="async"></span><span>Wood</span></a>
-  <a class="type-caption" href="concrete-en.html" aria-label="Concrete"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/kronos/prima-materia/cemento-1.webp" alt="" loading="lazy" decoding="async"></span><span>Concrete</span></a>
-  <a class="type-caption" href="metal-en.html" aria-label="Metal"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/flowtech/757062-01.webp" alt="" loading="lazy" decoding="async"></span><span>Metal</span></a>
-  <a class="type-caption" href="terrazzo-en.html" aria-label="Terrazzo"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/sensivenezia/006-rialto-120x120-m0-f1.webp" alt="" loading="lazy" decoding="async"></span><span>Terrazzo</span></a>
-  <a class="type-caption" href="decorative-en.html" aria-label="Decorative"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/i-filati/767090.webp" alt="" loading="lazy" decoding="async"></span><span>Decorative</span></a>
-  <a class="type-caption" href="patterned-en.html" aria-label="Patterned"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-tesori-decoro-anelli-bianco/752602.webp" alt="" loading="lazy" decoding="async"></span><span>Patterned</span></a>
-  <a class="type-caption" href="artistic-en.html" aria-label="Artistic"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-archeologie-decoro/752554-a.webp" alt="" loading="lazy" decoding="async"></span><span>Artistic</span></a>
-  <a class="type-caption" href="bricklane-en.html" aria-label="Bricklane"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/kronos/kore/kore-p4-1.webp" alt="" loading="lazy" decoding="async"></span><span>Bricklane</span></a>
-</nav>
 <div class="tiles-tools tiles-js">
   <div class="tiles-tabs" role="tablist" aria-label="Catalogue view">
     <button id="by-collections" role="tab" aria-selected="true" aria-controls="collections" tabindex="0">Collections <span class="type-caption">34</span></button>

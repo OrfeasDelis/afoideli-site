@@ -41,27 +41,31 @@
 </ol></nav>
 <header class="tiles-head">
   <h1 class="type-h1">Πλακάκια <span>Bricklane</span></h1>
-  <p class="type-body-lg">Οι Αφοί Δελή παρουσιάζουν πλακάκια του οίκου <a href="/brands/kronos/">Kronos</a>.</p>
+  <div class="tiles-sizes tiles-js" role="group" aria-label="Μέγεθος καρτών">
+    <button type="button" aria-label="Μεγαλύτερες κάρτες" title="Μεγαλύτερες κάρτες"></button>
+    <button type="button" aria-label="Μικρότερες κάρτες" title="Μικρότερες κάρτες"></button>
+    <span class="ad-sr" role="status"></span>
+  </div>
 </header>
-<div class="tiles-paging tiles-js">
-  <span class="ad-card__brand">Ανά όψη</span>
-  <button class="ad-iconbtn" aria-controls="looks" aria-label="Προηγούμενες όψεις"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3.5M8.5 5l-5 5 5 5"></path></svg></button>
-  <button class="ad-iconbtn" aria-controls="looks" aria-label="Επόμενες όψεις"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13.5M11.5 5l5 5-5 5"></path></svg></button>
+<div class="tiles-index">
+  <button class="tiles-toggle ad-iconbtn tiles-js" aria-label="Όλες οι όψεις" aria-expanded="false" aria-controls="looks" hidden>
+    <svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"></path></svg>
+  </button>
+  <nav class="tiles-looks" id="looks" aria-label="Πλακάκια ανά όψη">
+    <a class="type-caption" href="index.html" aria-label="Όλα τα πλακάκια">Όλα</a>
+    <a class="type-caption" href="stone.html">Πέτρα</a>
+    <a class="type-caption" href="marble.html">Μάρμαρο</a>
+    <a class="type-caption" href="terracotta.html">Terracotta</a>
+    <a class="type-caption" href="wood.html">Ξύλο</a>
+    <a class="type-caption" href="concrete.html">Τσιμέντο</a>
+    <a class="type-caption" href="metal.html">Μέταλλο</a>
+    <a class="type-caption" href="terrazzo.html">Terrazzo</a>
+    <a class="type-caption" href="decorative.html">Διακοσμητικά</a>
+    <a class="type-caption" href="patterned.html">Μοτίβα</a>
+    <a class="type-caption" href="artistic.html">Καλλιτεχνικά</a>
+    <a class="type-caption" href="bricklane.html" aria-current="page">Bricklane</a>
+  </nav>
 </div>
-<nav class="tiles-looks" id="looks" aria-label="Πλακάκια ανά όψη">
-  <a class="type-caption" href="index.html" aria-label="Όλα τα πλακάκια"><span class="tiles-sample tiles-all"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/les-origines/769962-01.webp" alt="" loading="lazy" decoding="async"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/oaky-life/781405-02.webp" alt="" loading="lazy" decoding="async"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/sensiterre/781533-01.webp" alt="" loading="lazy" decoding="async"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/ardoise/745926-01.webp" alt="" loading="lazy" decoding="async"></span><span>Όλα</span></a>
-  <a class="type-caption" href="stone.html" aria-label="Πέτρα"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/ardoise/745926-01.webp" alt="" loading="lazy" decoding="async"></span><span>Πέτρα</span></a>
-  <a class="type-caption" href="marble.html" aria-label="Μάρμαρο"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/les-origines/769962-01.webp" alt="" loading="lazy" decoding="async"></span><span>Μάρμαρο</span></a>
-  <a class="type-caption" href="terracotta.html" aria-label="Terracotta"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/sensiterre/781533-01.webp" alt="" loading="lazy" decoding="async"></span><span>Terracotta</span></a>
-  <a class="type-caption" href="wood.html" aria-label="Ξύλο"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/oaky-life/781405-02.webp" alt="" loading="lazy" decoding="async"></span><span>Ξύλο</span></a>
-  <a class="type-caption" href="concrete.html" aria-label="Τσιμέντο"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/kronos/prima-materia/cemento-1.webp" alt="" loading="lazy" decoding="async"></span><span>Τσιμέντο</span></a>
-  <a class="type-caption" href="metal.html" aria-label="Μέταλλο"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/flowtech/757062-01.webp" alt="" loading="lazy" decoding="async"></span><span>Μέταλλο</span></a>
-  <a class="type-caption" href="terrazzo.html" aria-label="Terrazzo"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/sensivenezia/006-rialto-120x120-m0-f1.webp" alt="" loading="lazy" decoding="async"></span><span>Terrazzo</span></a>
-  <a class="type-caption" href="decorative.html" aria-label="Διακοσμητικά"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/i-filati/767090.webp" alt="" loading="lazy" decoding="async"></span><span>Διακοσμητικά</span></a>
-  <a class="type-caption" href="patterned.html" aria-label="Μοτίβα"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-tesori-decoro-anelli-bianco/752602.webp" alt="" loading="lazy" decoding="async"></span><span>Μοτίβα</span></a>
-  <a class="type-caption" href="artistic.html" aria-label="Καλλιτεχνικά"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-archeologie-decoro/752554-a.webp" alt="" loading="lazy" decoding="async"></span><span>Καλλιτεχνικά</span></a>
-  <a class="type-caption" href="bricklane.html" aria-current="page" aria-label="Bricklane"><span class="tiles-sample"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/kronos/kore/kore-p4-1.webp" alt="" loading="lazy" decoding="async"></span><span>Bricklane</span></a>
-</nav>
 <div class="tiles-tools tiles-js">
   <div class="tiles-tabs" role="tablist" aria-label="Προβολή καταλόγου">
     <button id="by-collections" role="tab" aria-selected="true" aria-controls="collections" tabindex="0">Συλλογές <span class="type-caption">1</span></button>
@@ -102,8 +106,8 @@
       <input id="query" type="search" class="ad-input" autocomplete="off" placeholder="π.χ. Kore">
     </label>
     <div class="tiles-group" data-key="maker" hidden>
-      <button class="tiles-fold" aria-expanded="false" aria-controls="options-maker"><span>Κατασκευαστής</span><small class="type-caption"></small></button>
-      <div id="options-maker" role="group" aria-label="Κατασκευαστής" hidden>
+      <button class="tiles-fold" aria-expanded="false" aria-controls="options-maker"><span>Εργοστάσιο</span><small class="type-caption"></small></button>
+      <div id="options-maker" role="group" aria-label="Εργοστάσιο" hidden>
 
         <div class="tiles-options">
         <label class="ad-check"><input type="checkbox" value="1"><span>Kronos</span></label>

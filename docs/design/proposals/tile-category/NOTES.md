@@ -6,32 +6,37 @@
 
 > Design the tiles category page. Family: tile-category. Pages: /categories/tiles/ and /en/categories/tiles/, with its sub-category pages such as /categories/tiles/terracotta/. Example: the whole category, with Florim SensiTerre (florim-sensiterre) as the example collection. Branch: design/tile-category-gpt. Read docs/design/CATEGORIES_PLAN.md for the full brief.
 
-The first row lets a visitor recognise a material before learning a collection name. Below it, six room photographs introduce the six makers. A visitor with a specific size or finish in mind can narrow the two lists together. Try **Terracotta → Florim → Mattone**, then switch from Collections to Products.
+> I'd like a more conscise preview of the categories. I am not sure I want the images as preview for the categories. I definitely want the images of each tile collection smaller, I feel it is too bloated. Also add the +- future of the home screen categories. Remove the upper right text of afoi deli presenting materials, I don't care. Instead of "ΚΑΤΑΣΚΕΥΑΣΤΗΣ" write "ΕΡΓΟΣΤΑΣΙΟ".
+>
+> Use your free insipiration to improve the user experience and visibility there, retaining the editorial approach but functionality as well.
+
+Choose a look by name, then compare rooms. The first screen at 1440 px shows five collections with their names, makers, colours and sizes. The controls beside the title enlarge or shrink the cards. Try **Terracotta → Florim → Mattone**, then switch from Collections to Products.
 
 ![Phone, Greek](screens/phone-el.jpg)
 
-![Phone, English](screens/phone-en.jpg)
+![Phone, English with all looks open](screens/phone-en.jpg)
 
 ![Desktop, Greek](screens/desktop-el.jpg)
 
-[First screen](screens/opener-el.jpg) · [Terracotta](screens/terracotta-el.jpg) · [Terracotta products](screens/products-el.jpg) · [Colour filter](screens/filters-en.jpg) · [Mattone and a saved tile](screens/filtered-en.jpg)
+[First screen](screens/opener-el.jpg) · [Terracotta](screens/terracotta-el.jpg) · [Terracotta products, six per row](screens/products-el.jpg) · [Colour filter](screens/filters-en.jpg) · [Mattone and a saved tile](screens/filtered-en.jpg)
 
 Run `npm run preview` from the repository root and open [Greek](http://localhost:3205/proposals/tile-category/) or [English](http://localhost:3205/proposals/tile-category/en.html). The same preview serves [Terracotta in Greek](http://localhost:3205/proposals/tile-category/terracotta.html) and [in English](http://localhost:3205/proposals/tile-category/terracotta-en.html). All 11 populated looks have both pages. The language switch links the matching preview files. GitHub’s automatic WordPress preview shows the existing theme.
 
 ## 2. The visitor
 
-A homeowner might start with the grain of wood or the colour of fired clay. An architect might already know the maker, size and surface. The main action is to **open a matching collection or product**. The plus saves it to the shared list for a showroom visit.
+A homeowner might start with the grain of wood or the colour of fired clay. An architect might already know the maker, size and surface. The main action is to **open a matching collection or product**. The round plus on a photograph saves it to the shared list for a showroom visit.
 
 ## 3. Sections, in reading order
 
 | Section | Visitor question | What appears and where it comes from | Missing information | On a phone |
 | --- | --- | --- | --- | --- |
-| Identity | Who makes these tiles? | Breadcrumb, category and optional full look label from `taxonomy/categories.json`, then one sentence linking the makers present via `brand → brands[].name, slug`. Afoi Deli distributes them. | Drop an absent maker link. A look without any collections gets no page. | The sentence follows the title. The parent stays linked. |
-| Looks | Can I browse by appearance? | All plus each populated `tiles.subs[].id`, joined to `collection.sub`. A product belongs through `product.collection`. The current square has an outline and its label an underline. Sources below. | An unclassified collection stays in All. No inferred looks. The labelled dot grid replaces a missing picture. | Native horizontal scrolling and previous/next buttons. Four choices at 390 px, three below 380 px, six from 580 px, all twelve at 1051 px. |
+| Identity | Where am I? | Breadcrumb, category and optional full look name from `taxonomy/categories.json`. The current cards identify the makers. | A look without any collections gets no page. | The name of the look sits below the category. |
+| Card size | Can I compare more tiles at once? | The homepage + and − controls beside the heading resize the active grid by one column. The status announces the column count. | Use the default grid without script. Disable the relevant button at each bound. | Two columns at 390 px, adjustable to one or three. |
+| Looks | Can I browse by appearance? | All and each populated `tiles.subs[].id` link to the corresponding pages. Membership comes from `collection.sub` and `product.collection`. Underline the current label. | Unclassified collections stay in All. No look photographs are required. | Show whole names including All and the current look. The chevron reveals every link. Escape closes the list. With scripts off the links wrap. |
 | Two views | Do I want to compare rooms or individual pieces? | Counts of unique collection and product IDs. Collections open first. Switching preserves filters and the number revealed in each list. | Omit Products where there are no products. A zero-result view offers its sibling if there are matches there. | Same tabs and counts. Arrows, Home and End work on the tabs. |
 | Filters | Which records meet my requirements? | A single sheet with a name field and checkbox groups for maker, colour, surface and size. The evidence and comparison rules appear below. Choices, counts and removable chips update as the visitor selects. | Hide facets with fewer than two distinct values on this page. Offer Clear all and a zero-result message. A name with no reliable sample is text only. | One Filters button. The sheet takes the screen, with totals and actions at the bottom. Wide screens have direct links into the same four groups. |
-| Collections | What distinguishes these ranges? | `media.card` in 4:5, maker, linked `name`, full `summary` and two facts. Count distinct base colours and size labels, with the number of child records as a fallback. | A missing fact is omitted. A series without children still opens. | Two columns with the longer summary hidden. Three on a wide screen. Reveal six more per step. |
-| Products | Which piece and which finish? | Square `media.card`, maker and collection, linked `name`, translated `type`, printed size and thickness from `formats[]` or key facts. Contain isolated pieces with the theme’s inset. See the finish rule below. | Keep an uncropped drawing when supplied. For 21 products without card imagery use the labelled dot grid. Missing measurements stay off the card. | Two columns, four from 1051 px. Reveal twelve more per step. Focus goes to the first added link. |
+| Collections | What distinguishes these ranges? | `media.card` in 4:5, maker, linked `name`, two facts and the full `summary` on cards at least 360 px wide on desktop. Count distinct base colours and size labels, with the number of child records as a fallback. | Show only known facts. A series without children still opens. | Square photos with concise captions. Reveal at least eight at a time, rounded up to whole rows. |
+| Products | Which piece and which finish? | Square `media.card`, maker and collection, linked `name`, translated `type`, printed size and thickness from `formats[]` or key facts. Contain isolated pieces with the theme’s inset. See the finish rule below. | Keep an uncropped drawing when supplied. For 21 products without card imagery use the labelled dot grid. Missing measurements stay off the card. | Use the same size controls. Reveal at least twelve at a time, rounded up to whole rows. Focus goes to the first added link. |
 | Shortlist | Can I keep this choice? | Each card has one stretched link and a separate pressed-state button registered with the theme’s saved list. Use the record ID, name, maker, destination and current picture. | The ID still works without a picture. The button requires the theme script. | The same 44 px target and shared drawer. |
 | Review detail | What lies beyond the static pilot? | SensiTerre and its 11 products use their actual pack destinations. For the other records an ordinary click opens a review dialog with the picture, card copy and separate lists from that record. A collection can open its own products by exact ID. | Hide absent lists and the product action for a childless collection. Use the actual card link for every destination in WordPress. Remove this dialog at build time. | Stacked image and details, with a sticky close action. |
 | Visit | Where can I compare materials in person? | Existing listing assistance block. Proposed wording for the two `site/settings.assist` text slots. The contact link and both showrooms use the existing frame. | Retain the contact action when copy is missing. | Existing stacked layout. |
@@ -62,12 +67,11 @@ Wallpaper has no entries. Terracotta contains Florim SensiTerre with 11 products
 
 The opening six are an editorial choice for this review. SensiTerre, DIN, Lunaris, Nativa, Fayenza and Fornace Provenza put a different maker in each position. Follow with a mix of makers and ranges. On a look page keep their relative order. Start the products with photographed pieces of different shapes and makers, then take one from each series in turn, placing missing pictures last. Use any explicit record order in the build. No new ordering field is required.
 
-| Look | Representative record and image |
-| --- | --- |
-| All | The same four swatches used for marble, wood, terracotta and stone |
-| Stone, marble, terracotta, wood | Ardoise Gris, Les Origines Origines Or, SensiTerre Mattone and Oaky Life Natural Oak, each from `colours[].swatch` |
-| Concrete, metal, terrazzo, decorative | Prima Materia Cemento, Flowtech Aged Bronze, SensiVenezia Rialto and I Filati Bestegui Blu di Prussia, each from `colours[].swatch` |
-| Patterned, artistic, Bricklane | Tesori Decoro anelli bianco and Archeologie Decoro from product `media.card`, then the stack of six Kore pieces from collection `media.hero` |
+### Comparing more collections
+
+- Default to two columns below 600 px, three from 600 px, four from 1051 px and five from 1320 px. At 1440 px the first photograph is 255 × 318 px. Small categories such as Terracotta start with four columns on a wide screen. Keep the chosen size when a filter leaves a single result.
+- Plus enlarges the cards and minus fits more across, up to seven on a wide screen. Store the preference for this tab session by view and screen width group. Keep it when following a look link or changing language. If storage is unavailable, keep the selection on the current page.
+- Reserve a 44 px target for the round save button even when the visible circle is smaller. Keep room photographs separate from the colour samples in the filter sheet.
 
 ### How matching works
 
@@ -95,8 +99,9 @@ The opening six are an editorial choice for this review. SensiTerre, DIN, Lunari
 
 | Question | Where | Source | In the initial HTML? | If absent |
 | --- | --- | --- | --- | --- |
-| Who distributes these tiles and who makes them? | Heading and introduction | Category and brand labels, site identity | Yes | Omit the missing link |
-| Which looks are represented? | Illustrated links and dedicated pages | Taxonomy and collection `sub` | Yes | Keep the collection in All |
+| Who distributes these tiles and who makes them? | Site header and maker above each card name | Category and brand labels, site identity | Yes | Leave unknown maker information out |
+| Which looks are represented? | Text links and dedicated pages | Taxonomy and collection `sub` | Yes | Keep the collection in All |
+| Can I see more cards at once? | Size controls by the heading | Available width, active view and visitor preference | Both controls are in the HTML. Changing size needs script. | Leave the default size in place |
 | How do I compare rooms and pieces? | Two grids with their own links | Category, collection, product IDs, maker and name | Yes, both full grids | Omit an empty grid |
 | Is the colour, surface or size documented? | Choices, summaries, facts and the linked sheets | Palette, format codes, surface groups, finishes and key facts | Yes for labels and card facts. Intersections require script. | No inferred combinations |
 | Does this particular piece have that finish? | Product view, card picture and product link | Finish ID, gallery index, group, format codes | Default image and link, yes. Selected state requires script. | Shared drawing or labelled placeholder |
@@ -105,32 +110,31 @@ The opening six are an editorial choice for this review. SensiTerre, DIN, Lunari
 
 ### Alternative text
 
-- Material navigation and option swatches are decorative beside their labels and take empty alt text.
+- The look index is text only. Colour samples beside filter labels are decorative and take empty alt text.
 - A collection photograph uses the localized `media.card.alt` describing the room and documented material. Use the supplied focal position, as for Fornace Provenza.
 - A product uses its own picture’s alt text, identifying drawings as such. A selected front view names the model, colour and applicable group. A missing image has a visible label.
 
 ### Publication handover
 
-Use a stable pair of routes per page, `/categories/tiles/` and `/en/categories/tiles/`, with `<sub>/` appended for each published look. The local filenames model these routes. The H1, introduction, linked makers, labels and all cards exist before script runs. In WordPress use published records, real bilingual child links and corresponding reciprocal language links. Use the page’s own language URL as canonical. Do not add filter combinations or review pages to the sitemap. Keep review indexing restrictions.
+Use a stable pair of routes per page, `/categories/tiles/` and `/en/categories/tiles/`, with `<sub>/` appended for each published look. The local filenames model these routes. The H1, look links, maker labels and all cards exist before script runs. In WordPress use published records, real bilingual child links and corresponding reciprocal language links. Use the page’s own language URL as canonical. Do not add filter combinations or review pages to the sitemap. Keep review indexing restrictions.
 
-Proposed for the build are the category and optional look name with the site name as title, the visible introduction as description, the first card as social image and a CollectionPage with the visible collection ItemList and breadcrumb trail. Metadata, canonical and language tags, structured data, sitemap and responsive image derivatives belong to the build. Validate them on staging. No product offers or ratings. The first collection photograph has high priority. Other images are lazy with reserved frames.
+Proposed for the build are the category and optional look name with the site name as title, a description drawn from the visible heading, maker names and counts, the first card as social image and a CollectionPage with the visible collection ItemList and breadcrumb trail. Metadata, canonical and language tags, structured data, sitemap and responsive image derivatives belong to the build. Validate them on staging. No product offers or ratings. The first collection photograph has high priority. Other images are lazy with reserved frames.
 
 ## 5. What changed from the page as it stands, and why
 
-The pack shows one collection and one look. The proposed catalogue reads the full record set, opens with a visual material index, and keeps separate routes for real looks. The old count treated SensiTerre textures as colours. Counting bases makes the card agree with the collection. Direct product access and the shared list let a visitor compare pieces without opening several series first. The filter drawer replaces the pack’s sort and filter bar. The header, search, footer and assistance layout stay shared.
+The pack shows one collection and one look. The proposed catalogue reads the full record set, opens with a single line of look names, and keeps separate routes for real looks. The old count treated SensiTerre textures as colours. Counting bases makes the card agree with the collection. Direct product access and the shared list let a visitor compare pieces without opening several series first. The filter drawer replaces the pack’s sort and filter bar. The header, search, footer and assistance layout stay shared.
 
 ### Wording for approval
 
 | Greek | English |
 | --- | --- |
-| Οι Αφοί Δελή παρουσιάζουν πλακάκια των οίκων … / του οίκου … | Explore tiles by … at Afoi Deli. |
-| Ανά όψη · Πλακάκια ανά όψη · Όλα · Όλα τα πλακάκια | By look · Tiles by look · All · All tiles |
-| Προηγούμενες όψεις · Επόμενες όψεις | Previous looks · Next looks |
+| Πλακάκια ανά όψη · Όλα · Όλα τα πλακάκια · Όλες οι όψεις | Tiles by look · All · All tiles · All looks |
+| Μέγεθος καρτών · Μεγαλύτερες κάρτες · Μικρότερες κάρτες · Στήλες | Card size · Larger cards · Smaller cards · Columns |
 | Πέτρα · Μάρμαρο · Terracotta · Ξύλο · Τσιμέντο · Μέταλλο · Terrazzo | Stone · Marble · Terracotta · Wood · Concrete · Metal · Terrazzo |
 | Διακοσμητικά · Μοτίβα · Καλλιτεχνικά · Bricklane | Decorative · Patterned · Artistic · Bricklane |
 | Προβολή καταλόγου · Συλλογές · Προϊόντα · Φίλτρα | Catalogue view · Collections · Products · Filters |
 | Συλλογή ή προϊόν · π.χ. · Αναζήτηση στις επιλογές | Collection or product · e.g. · Search options |
-| Κατασκευαστής · Χρώμα · Επιφάνεια · Διάσταση | Brand · Colour · Surface · Size |
+| Εργοστάσιο · Χρώμα · Επιφάνεια · Διάσταση | Brand · Colour · Surface · Size |
 | Ματ · Γυαλιστερό · Σατινέ · Ματ υάλωμα | Matt or Matte · Gloss or Glossy · Satin · Matt glaze |
 | Καθαρισμός · Αφαίρεση · Εμφάνιση · Κλείσιμο | Clear all · Remove · Show results · Close |
 | Δεν βρέθηκαν επιλογές. · Δεν βρέθηκαν αποτελέσματα για αυτές τις επιλογές. | No options found. · No results for this selection. |
@@ -147,7 +151,7 @@ None for this proposal. Maker data comes from the two existing tile locks. The v
 
 ## 7. Rules this changes
 
-None. The proposal is scoped to this folder. The existing locked collection and product pages are unchanged.
+The owner's revision changes the standard catalogue grid for this family. Allow smaller cards, the homepage size controls and a square collection crop on phones. Use the heading and maker line on each card to identify the category and its makers. Remove the introductory sentence and brand links at the top. Greek uses Εργοστάσιο for the brand filter. These changes apply only to this proposal. The existing collection and product locks stay unchanged.
 
 ## 8. Questions for the owner
 
@@ -156,6 +160,6 @@ None. The proposal is scoped to this folder. The existing locked collection and 
 
 ## 9. Not checked
 
-Chromium checked all 24 pages at 320, 390, 760, 761, 980, 1050, 1051, 1250 and 1440 px for page overflow and checked list membership and tab totals. Exercised both languages, the 390 px look navigation, keyboard tabs, dialog focus, Escape and backdrop, filters, clearing, empty results, more results, shortlist persistence, the pilot links and the full Greek lists without scripts. The browser checks included reduced motion. The screenshots use the original picture-store files cached for this browser session.
+Chromium checked all 24 pages at 320, 390, 760, 761, 980, 1050, 1051, 1250 and 1440 px for page overflow and checked list membership and tab totals. Exercised both languages, the 390 px look navigation, keyboard tabs, dialog focus, Escape and backdrop, filters, clearing, empty results, more results, shortlist persistence, the pilot links and the full Greek lists without scripts. Additional checks covered size limits, separate view preferences, switching widths and looks, expanding all looks, keyboard dismissal and reduced motion. The screenshots use the original picture-store files cached for this browser session.
 
 Still to verify on physical phones, Safari, Firefox and a screen reader. No exhaustive visual review of all 699 card photos or every finish. The static server cannot test native WordPress detail routing beyond the pilot, real email delivery, publication settings or production speed.

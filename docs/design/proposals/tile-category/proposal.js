@@ -69,15 +69,15 @@
     return card;
   }
 
-  const views = all("[role=tab]").map((tab, i) => {
+  const views = all("[role=tab]").map(tab => {
     const panel = one("#" + tab.getAttribute("aria-controls"));
     const more = one(".tiles-more", panel);
     const cards = all("article", panel).map(readCard);
-    const step = i === 0 ? 6 : 12;
+    const grid = one(".ad-grid", panel);
     panel.setAttribute("role", "tabpanel");
     panel.setAttribute("aria-labelledby", tab.id);
     one("h2", panel).classList.add("ad-sr");
-    return { tab, panel, more, cards, step, limit: step, matches: cards, name: one("h2", panel).textContent };
+    return { tab, panel, grid, more, cards, step: 0, limit: 0, matches: cards, name: one("h2", panel).textContent };
   });
   const cards = views.flatMap(v => v.cards);
   let view = views[0];
@@ -212,11 +212,53 @@
     f.empty.hidden = visible > 0;
   }
 
+  // Keep the size for each view and screen width when following a look link.
+  const [larger, smaller] = all(".tiles-sizes button");
+  const columns = one(".tiles-sizes [role=status]");
+  const preferences = new Map();
+  function sizeGrid(v, change = 0) {
+    const initial = Number(getComputedStyle(root).getPropertyValue("--initial-cols")) || 2;
+    const min = initial === 2 ? 1 : 2;
+    const max = initial === 2 ? (root.clientWidth >= 330 ? 3 : 2)
+      : Math.min(7, Math.floor((root.clientWidth + 16) / 176));
+    const key = "tiles.columns." + v.panel.id + "." + initial;
+    if (!preferences.has(key)) {
+      try { preferences.set(key, Number(sessionStorage.getItem(key))); }
+      catch { preferences.set(key, 0); }
+    }
+    // Keep small look pages compact, even if a single collection matches.
+    const start = Math.min(initial, Math.max(4, v.cards.length));
+    const clamp = n => Math.max(min, Math.min(max, n));
+    const count = clamp(clamp(preferences.get(key) || start) + change);
+    if (change) {
+      preferences.set(key, count);
+      try { sessionStorage.setItem(key, String(count)); } catch { /* Local preference still applies. */ }
+      columns.textContent = label("Στήλες: ", "Columns: ") + count;
+    }
+    if (v === view) {
+      larger.setAttribute("aria-disabled", String(count === min));
+      smaller.setAttribute("aria-disabled", String(count === max));
+    }
+    v.grid.style.setProperty("--ad-cols", String(count));
+    v.columns = count;
+    v.step = count * Math.ceil((v === views[0] ? 8 : 12) / count);
+  }
+  for (const [button, delta] of [[larger, -1], [smaller, 1]]) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-disabled") === "true") return;
+      sizeGrid(view, delta);
+      showPage(view);
+    });
+  }
+
   function showPage(v) {
-    const shown = new Set(v.matches.slice(0, v.limit));
+    // Round up to full rows without changing the amount requested by Load more.
+    const rows = Math.ceil(v.limit / v.columns);
+    const shown = new Set(v.matches.slice(0, Math.max(v.step, rows * v.columns)));
+    v.shown = shown.size;
     for (const card of v.cards) card.node.hidden = !shown.has(card);
     v.more.hidden = v.matches.length <= v.step;
-    one("button", v.more).hidden = v.matches.length <= v.limit;
+    one("button", v.more).hidden = v.matches.length <= v.shown;
     one("span", v.more).textContent = shown.size + label(" από ", " of ") + v.matches.length;
   }
 
@@ -253,7 +295,7 @@
 
   function update() {
     match();
-    for (const v of views) v.limit = v.step;
+    for (const v of views) v.limit = 0;
     chips.replaceChildren();
     if (query.value.trim()) chip(query.value.trim(), () => { query.value = exactSet = ""; });
     for (const f of filters) {
@@ -267,6 +309,7 @@
 
   function select(v) {
     view = v;
+    sizeGrid(view);
     render();
     view.tab.focus();
   }
@@ -279,8 +322,8 @@
       select(keys[event.key] || v);
     });
     one("button", v.more).addEventListener("click", () => {
-      const next = v.matches[v.limit];
-      v.limit += v.step;
+      const next = v.matches[v.shown];
+      v.limit = v.shown + v.step;
       showPage(v);
       next.link.focus({ preventScroll: true });
       next.node.scrollIntoView({ block: "start" });
@@ -399,7 +442,7 @@
   }
 
   function pending(img) {
-    const frame = img.closest(".ad-media, .tiles-sample");
+    const frame = img.closest(".ad-media");
     if (!frame) return;
     frame.classList.add("ad-media--empty");
     frame.replaceChildren(one("#pending").content.cloneNode(true));
@@ -409,27 +452,53 @@
   }, true);
   for (const img of all("img")) if (img.complete && !img.naturalWidth) pending(img);
 
-  root.classList.add("ready");
-  update();
   const strip = one(".tiles-looks");
+  const toggle = one(".tiles-toggle");
   const current = one("[aria-current]", strip);
-  const [prev, next] = all(".tiles-paging button");
-  const stride = () => strip.children[1].offsetLeft - strip.children[0].offsetLeft;
-  const perPage = () => Number(getComputedStyle(strip).getPropertyValue("--visible"));
-  function updateArrows() {
-    prev.disabled = strip.scrollLeft < 2;
-    next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+  const looks = all("a", strip);
+  function expandLooks(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    for (const link of looks) link.hidden = false;
+    if (open || toggle.hidden) return;
+    // Keep All and the selected look in reach. Show only whole names.
+    const gap = parseFloat(getComputedStyle(strip).columnGap);
+    const widths = looks.map(link => link.getBoundingClientRect().width);
+    let room = strip.clientWidth - widths[looks.indexOf(current)];
+    looks.forEach((link, index) => {
+      if (link === current) return;
+      room -= widths[index] + gap;
+      link.hidden = room < 0;
+    });
   }
-  function showLooks(direction) {
-    strip.scrollBy({ left: direction * perPage() * stride() });
+  toggle.addEventListener("click", () => expandLooks(toggle.getAttribute("aria-expanded") !== "true"));
+  toggle.parentElement.addEventListener("keydown", event => {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      expandLooks(false);
+      toggle.focus();
+    }
+  });
+  function fitLooks() {
+    toggle.hidden = true;
+    expandLooks(false);
+    toggle.hidden = strip.scrollWidth <= strip.clientWidth;
+    if (!toggle.hidden) expandLooks(false);
   }
-  prev.addEventListener("click", () => showLooks(-1));
-  next.addEventListener("click", () => showLooks(1));
-  strip.addEventListener("scroll", updateArrows);
-  new ResizeObserver(updateArrows).observe(strip);
-  const position = [...strip.children].indexOf(current);
-  strip.scrollLeft = Math.floor(position / perPage()) * perPage() * stride();
-  updateArrows();
+
+  root.classList.add("ready");
+  views.forEach(v => sizeGrid(v));
+  update();
+  fitLooks();
+  document.fonts.ready.then(fitLooks);
+  let width = root.clientWidth;
+  new ResizeObserver(() => {
+    if (width === root.clientWidth) return;
+    width = root.clientWidth;
+    fitLooks();
+    for (const v of views) {
+      sizeGrid(v);
+      showPage(v);
+    }
+  }).observe(root);
 
   // Review data shared across the 24 static pages. Only products with
   // finish-specific images need an override. Each entry gives the documented
