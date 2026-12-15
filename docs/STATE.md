@@ -1,5 +1,20 @@
 # State
 
+Updated 2026-12-16 at 00:05 Athens time, on the branch `perf/catalogue-listings`: **the performance upgrade the owner
+asked for on 15 December is being delivered as a stack of pull requests, for him to merge in order** (D-103). Its
+start conditions held: the sanitary design (#40), build (#41) and lock (#42) are merged on `main` at `763fbe1`, no pull
+request was open, `npm run locks:check` passed with seven locks. This branch is the first of the stack, the shared
+listing system (D-104): the plugin prepares each listing's cards, ordered sequences and filter values at import, in
+five small tables, and a page reads a bounded slice; one mapping per family; a build published whole or not at all;
+`wp afd listing build` and `status`; `wp afd verify` holds each family's build to its records; one file of budgets;
+`npm run check` gains the PHP tests of the mappings and the locks' `page` and `listing`; `npm run test:wp` is a
+WordPress test apart from the routine check, with its job in the GitHub check; the rules for every later build are
+`docs/rules/performance.md`. No page changes on this branch: no family reads the tables until its own pull request.
+The stack: 1. this branch; 2. `perf/tile-category-listing`, the tiles category on it (D-105), lock version 2;
+3. `perf/tap-category-listing` and 4. `perf/sanitary-category-listing`, the other two families; 5. `perf/build-rules`,
+the rules in `CLAUDE.md`, the templates and the scraping guide, the measurements at 5,000 and 20,000 products and the
+operating guide. Nothing is deployed. The paragraph below is the state before it, kept as written.
+
 Updated 2026-12-15 at 22:55 Athens time, on the branch `sanitary-category-lock`: **the sanitary category page is
 approved and locked** (D-102). The owner merged #41 at 22:49 and wrote "Merged". Its lock,
 `docs/locks/sanitary-category.md`, is completed and pinned on D-102 at version 1: its document, the specification and
@@ -530,6 +545,12 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
+- **The performance upgrade** (D-103, D-104): this branch, `perf/catalogue-listings`, and the branches stacked on it.
+  Run on a local WordPress 7.2 with MariaDB 10.11 and all 1,247 records: `npm run check`; every PHP file through
+  `php -l`; `wp afd import` twice, the second 0 created and 0 updated; `wp afd verify`; `npm run test:wp`. **Not run:**
+  any host, any page cache, staging (there is none), the GitHub job "WordPress" (it runs first on this pull request),
+  a real phone, Safari, Firefox, a screen reader.
+
 - **The sanitary category's lock**, branch `sanitary-category-lock` (D-102): for the owner to read and merge. It
   changes no page: the lock's document and pins, the specification's status line, the plan, the locks' README, this
   file. The build, #41, was merged by him at 22:49.
@@ -741,7 +762,10 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner reads the sanitary category's lock and merges it.** It changes no page. Question 47 stays open to him.
+0. **The performance upgrade's pull requests (D-103), in their order**: the shared listing system, then the tiles
+   category, the taps category, the sanitary category, then the rules. Each is his to read and merge; each family's
+   lock is pinned in its own pull request on its own decision. The steps below follow them.
+1. **The owner reads the sanitary category's lock and merges it.** Done: #42, D-102.
 2. **Sanitary's two other families**, rows 3 and 4 of `docs/design/CATEGORIES_PLAN.md`: the collection and the product
    page, designed by GPT with messages 3 and 4 of the plan, then built and locked. The product page's lock should take
    `kind`, `mounting` and `subs` into its `fields`, so that the coverage report measures them (D-100).
