@@ -33,8 +33,17 @@ lock check's own walker (`scripts/lib/locks/paths.ts`, which gained two small fu
    `npm run locks:check`); any other path of `fields` it lacks means **the page shows less**. Nothing the lock does
    not list is called missing;
 2. a path through a list or a map (`finishes[].image`, `colours[].swatch`, `formats.*[].note`) is counted per item, at
-   its first list: "1 of 11 hold it", and the items that lack it are named by their id, name, code or label, an item
-   marked `true` on a field carrying that mark (`handle (separate)`). A list with no item is one gap;
+   its first list: "1 of 11 hold it", and the items that lack it are named by their id, name, code or label. A list
+   with no item is one gap;
+2a. a list whose items are of several kinds is counted kind by kind. Where the lock lists a state of the list's items
+   (`finishes[].separate`, a boolean or an enum), the items take more than one value of it, and the kinds differ in
+   what they carry (a field some items of one kind hold and no item of another), each kind is counted apart and named
+   in the list's brackets: `finishes[not separate].image`, `finishes[separate].image`. Nothing names a field or a
+   kind by hand: the split comes from the lock's states and the records. Today it splits the tap products' finishes
+   from the articles sold separately, and nothing else;
+2b. a field no record of the lock holds, or no item of a kind holds in any record, is marked `unheld`: it is named once
+   ("held by no record or item of its kind") and never counted, ranked or listed in a record's row, nor in `--since`.
+   `--json` keeps it, marked `"unheld": true`. A field the lock requires is never marked so;
 3. not measured: a path whose every field is a state in the schema (a boolean, an enum or a constant: `status`,
    `finishes[].status`, `finishes[].separate`, `downloads[].type`), and the record's notes `unknown[]` and `flags[]`,
    whose count stands beside each record and whose text the detailed views print. Their free text is not parsed;
@@ -50,22 +59,28 @@ otherwise, and it is not part of `npm run check`: records in review lack things 
 
 **Choices of the session, awaiting the owner.**
 
-- **Where the report lives.** `npm run coverage -- --write` writes `docs/coverage/README.md` (the summary) and one file
-  per category with a lock (`taps.md`, `tiles.md`): per collection and model, a table of what each record lacks, long
-  lists of items collapsed to "N of M" and the first three names. The first written report is committed with this
-  build. `.gitignore` ignored every folder named `coverage/` (meant for test coverage output); it now ignores only the
+- **Where the report lives.** `npm run coverage -- --write` writes `docs/coverage/README.md` (the summary), an index
+  per category with a lock (`docs/coverage/taps/README.md`: its locks' gaps and its makers with their counts) and one
+  file per maker (`docs/coverage/taps/fantini.md`): per collection and model, a table of what each record lacks, the
+  required fields first, then the items of a list that lack a field (the field most items lack first), then missing
+  fields, then lists with no item; long lists of items collapsed to "N of M" and the first three names. A maker's file
+  over 50 KB, what a phone renders easily, keeps its collections' rows and sends each collection's products to a file
+  of its own (`docs/coverage/tiles/florim/<collection>.md`). A file an earlier run wrote and this one does not is
+  removed. The report is committed with this build. `.gitignore` ignored every folder named `coverage/` (meant for test coverage output); it now ignores only the
   root's `/coverage/`.
 - **Freshness: no check in CI.** A check would make every pull request that touches a record write the report again,
   or fail: one more moving part for one person. Instead the first line of every written file says the day, the commit
   whose records it read, and the command that writes it again, and that it does not update itself. The steps after a
   collection (`scraping/README.md`, `docs/runbook.md`) write it again with the records.
-- **A field no record of a lock holds** (`seo.title`, `downloads[].file`, the tap collections' gallery) is named once,
-  in the summary and at the top of the category's file, and left out of the per-record rows and the rankings, which
-  it would otherwise fill. It still counts in `--json` and in the detailed views.
-- **Which items a field applies to is not in the locks.** `finishes[].group` is carried only by an article sold
-  separately, so it counts as missing on every finish; `finishes[].image` and `.swatch` count the 424 tap articles sold
-  separately with the 2,687 finishes. The report says so and does not guess. A way for a lock to say it is proposed in
-  the pull request, not built.
+- **What no record holds is not a gap** (2b): `seo.title`, `downloads[].file`, the tap collections' gallery,
+  `finishes[not separate].group` (only an article sold separately carries a group heading) and
+  `finishes[separate].image` (no article sold separately has a photograph) are each named once. So the tap products'
+  finish photographs read 2,157 of 2,687 finishes lacking one (530 hold one), as the tap product's build counted. The
+  rule cannot tell "no record holds it yet" from "it does not apply": a field the first collection of a new lock lacks
+  in every record is named, not counted, until one record holds it.
+- **Fields optional by design are still gaps.** Captions, positions, `scope.separate`, the tile collection's
+  `media.*.shown[]` are read only when present; the report shows them as "the page shows less", which they are. A way
+  for a lock to mark them is proposed in the pull request, not built.
 - **The builder's rules file.** `CLAUDE.md` gained one line in its Commands, for `npm run coverage`: a change to the
   builder's own rules file, named here.
 - **Wired in.** `scraping/README.md` (step 4 of the finish collection rule names the command, and a new section, "After

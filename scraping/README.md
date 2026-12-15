@@ -133,9 +133,10 @@ id> <folder>` (`docs/design/pages/TAP_PRODUCT.md`, "The pilot's ten finish photo
 For every category, after the digest of a new collection or a refresh (D-091):
 
 1. `npm run coverage -- --collection=<id> --since=origin/main`. It lists, for the collection and each of its products,
-   every field its page's lock shows that the record lacks, a field of a list item by item (`finishes[].image: 1 of
-   11 hold it; lacking (10): matt-black, …`), what stops a record from being published, and the record's `unknown`
-   and `flags`. Its last part says what changed against `main`: gaps filled, new gaps, records added or removed.
+   every field its page's lock shows that the record lacks, a field of a list item by item and kind by kind
+   (`finishes[not separate].image: 1 of 11 hold it; lacking (10): matt-black, …`), what stops a record from being
+   published, and the record's `unknown` and `flags`. A field no record holds, or no item of its kind, is named once
+   and not counted: when a new collection is the first to need such a field, look for it there too. Its last part says what changed against `main`: gaps filled, new gaps, records added or removed.
    `--json` gives the same to a scraping agent, as the list of what to chase.
 2. Fill each gap from the maker's sources, or explain it in the record's `unknown` (the maker does not print it) or
    `flags` (a conflict). A gap with no explanation is not finished.
