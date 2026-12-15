@@ -1,5 +1,20 @@
 # State
 
+Updated 2026-12-15 at 15:30 Athens time, on the branch `categories-plan`, draft pull request #36: **every category is
+to be laid out and locked, in the owner's order** (D-092). At 14:48 he wrote "ok let's finish the layout of all
+categories and then lock everything scraping and design wise", and chose: GPT in Codex designs each family, Claude
+builds and locks it (D-018, D-019 stand); every category its own pages (D-071 stands); the order the tiles category
+page, sanitary, furniture, wall panels, then natural materials, wooden floors (`parquet`), sunbreaks (`shading`),
+kitchens, wellness. The plan of every remaining family, with its records, pilot, what draws it today and its status, is
+`docs/design/CATEGORIES_PLAN.md`, with four messages for him to paste to GPT (the tiles category page and sanitary's
+three families). "What to collect" is written ahead for sanitary, furniture and wall panels in `docs/design/collect/`
+(D-072, point 3), each with the category's counterpart of the finish collection rule, the schema and digest changes it
+would need (proposed, not built) and a survey of today's records. Sanitary, which he called "quite complete": complete
+in type, picture, finish list with a sample for every finish (1,122 of 1,122) and files named; not in finish
+photographs (16 of 1,122), finish codes (125, all Flaminia's; Cielo prints none), dimensions (35 of 51) or product codes
+(32 of 51). The coverage report (#35) is merged. The pause of D-072 is overtaken (D-092, reading c). The paragraph
+below is the state before it, kept as written.
+
 Updated 2026-12-15 at 14:00 Athens time, on the branch `coverage-report`: **the coverage report is built**, in draft
 pull request #35, for the owner (D-091). `npm run coverage` says, for every record a lock draws, which of the things its
 page shows the record lacks: what stops it from being published (the lock's `publish.requires`) and what makes the
@@ -425,11 +440,8 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-- **The tap product page's build**, pull request #33 (draft), branch `tap-product-build`: for the owner to look at and
-  merge; then its lock (step 7). Its draft lock is the one draft `npm run check` allows.
-
-- **The tap collection's lock**, on the branch `tap-collection-lock`, in its pull request, open for the owner. Until
-  it is merged no other family is merged (`docs/locks/README.md`).
+- **The categories plan**, draft pull request #36, branch `categories-plan` (D-092): for the owner to read and merge.
+  It changes no record, schema, plugin, theme or lock. No draft lock is open.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
 
@@ -594,21 +606,22 @@ and shows everything else as plain WordPress posts in its frame. Four families r
 templates: the tile collection page, built (D-030), locked (D-037) and changed once since by the owner's decision
 (D-038, version 2 of its lock); the taps category page, built (D-060) and locked (D-068); and the tile product sheet,
 built (D-041) and locked (D-047); and the tap collection page, built (D-050) and locked (D-058, once this lock is
-merged). The tap product page is built (D-074), awaiting the owner in #33. The rest is the work of `docs/page-workflow.md`,
+merged). The tap product page is built (D-074) and locked (D-090). The rest is the work of `docs/page-workflow.md`,
 one family at a time. Nothing in
 `afoideli-wp-theme` was changed, and from now on nothing is: all work happens here (D-018).
 
 ## Next three steps
 
-1. **The owner reads the coverage report and merges it** (D-091, draft pull request #35): `docs/coverage/README.md`
-   on GitHub, and the choices of D-091 (where it lives, no freshness check, the fields no record holds, `--since`).
-   Question 40 below is his. The tap product's lock is merged (#34).
-2. **The pilot's ten finish photographs, on his computer** (D-075): the steps in `docs/design/pages/TAP_PRODUCT.md`,
-   "The pilot's ten finish photographs", then a pull request. And the finish collection rule applied when Nostromo and
-   Octo X are collected again, and Treemme and Fima scraped again (D-069), so that each finish of each model has its
-   own photograph.
-3. **The overview, with the owner, in a session of its own** (D-072): where the site stands as a whole, before any other
-   family starts.
+1. **The owner merges the plan** (#36) and answers questions 41 to 45 below; then he asks GPT in Codex for the **tiles
+   category page**, pasting message 1 of `docs/design/CATEGORIES_PLAN.md` ("The designer's messages"). He may ask for
+   sanitary's three designs at the same time (messages 2 to 4): designs can run ahead of builds, a proposal has no lock.
+2. **The tiles category page's build**, once he merges GPT's proposal: steps 2 to 6 on `tile-category-build`, then its
+   lock (step 7). Then sanitary's three families in turn, each lock taking its part 1 from
+   `docs/design/collect/sanitary.md`; then furniture and wall panels from theirs. Before natural materials, parquet,
+   shading, kitchens and wellness are designed, their "what to collect" is written ahead the same way.
+3. **The pilot's ten finish photographs, on his computer** (D-075): the steps in `docs/design/pages/TAP_PRODUCT.md`,
+   then a pull request; and the finish collection rule applied when Nostromo and Octo X are collected again, and
+   Treemme and Fima scraped again (D-069).
 
 Also waiting: the open points of the tap collection (D-058, below), the taps category (D-068) and the tile product
 sheet (D-047), each approved as built and his to change.
@@ -770,6 +783,24 @@ Staging does not block the design work.
 38. **The tap product's build choices** (D-076 to D-089): the path, the framing, the arrangement, the siblings and the
     variations, the marks, the separate articles, the opening finish and the comparison, the title, description and
     structured data, the request band; and the differences from the proposal listed above.
+
+41. **The categories he did not name** (D-092, reading a): accessories, radiators and mirrors are planned after
+    wellness, in that order; `enclosures` has no record and no family. Keep that order?
+42. **Pages that are not categories** (D-092, reading d): the brand pages, the showrooms, the home, the collections
+    index, the spaces and search are not in his list. Are they laid out and locked too, and when?
+43. **Where "what to collect" waits** (D-092): `docs/design/collect/<category>.md` until each family's lock takes it as
+    its part 1. And the pilots the plan suggests (Itaca for sanitary, Inda Testadura and Ares for furniture, Arch for
+    wall panels), which he can change when he asks the designer. And whether the tiles category family includes its
+    sub-category pages (`/categories/tiles/<sub>/`), as message 1 asks.
+44. **The proposals in the three "what to collect" files** (none built): codes by part (sanitary and furniture),
+    versions as choices (sanitary), `scope.included` from the digest (as D-069, point 1, for taps), widths and their
+    codes (Inda), panel kinds and build-up per pattern (wall panels). Each is a schema or digest change, his to decide,
+    best with the family whose design needs it.
+45. **Data questions the survey found** (records not changed): Flaminia prints its sizes only on drawings: may a size
+    read from a maker's drawing be shown? Enjoy has 9 of its 21 products uncollected, App is 13 pieces of a wider range,
+    and no bath is collected: collect more before sanitary's design, or design on what there is (his D-072, point 2,
+    reads as the latter)? Antonio Lupi Street has 44 configurations and no product: is a configuration a product?
+    4Design's decors wait for the maker (13, 16 or 14 per line).
 
 - **The taps category (D-060 to D-067)**, listed in its pull request: the cards' facts where the proposal's lines are
   not in the records (D-061), the order and the uses' pictures (D-063), the assistance band's placeholders and the

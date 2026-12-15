@@ -9,6 +9,71 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-092 · 2026-12-15 · Every category's pages are laid out and locked, in the owner's order; GPT designs, Claude builds
+
+**Decided.**
+
+1. **The remaining categories are designed, built and locked, one family at a time**, by the seven steps of
+   `docs/page-workflow.md`, each family ending with its lock, whose first part fixes what is collected for it.
+2. **GPT in Codex designs each family; Claude builds and locks it.** D-018 and D-019 stand. Gemini and Claude do not
+   design a family unless the owner asks for it.
+3. **Every category has its own pages.** D-071 stands as it is: each category gets its own category page, collection
+   page and product page, where it has such records. The small categories do not share one design.
+4. **The order**, in his words "d then b then c then a and then the rest, natural materials, wooden floors, sunbreaks,
+   kitchens, wellness", where the session's choices were a = wall panels, b = sanitary, c = furniture, d = the tiles
+   category page:
+   1. the tiles category page (`tiles`);
+   2. sanitary (`sanitary`);
+   3. furniture (`furniture`);
+   4. wall panels (`wall-panels`);
+   5. natural materials (`natural-materials`);
+   6. wooden floors, read as the category `parquet` («Παρκέ», "Parquet"), the only category of wooden floors;
+   7. sunbreaks, read as the category `shading` («Σκίαστρα», "Sunbreaks": its English label is his word);
+   8. kitchens (`kitchens`);
+   9. wellness (`wellness`).
+
+   Within a category the families go category page, collection page, product page, as the taps went. The plan, with
+   every family, its records, its pilot and its status, is `docs/design/CATEGORIES_PLAN.md`.
+
+**The owner's words.** On 15 December 2026 at 14:48 Athens time he wrote: "ok let's finish the layout of all
+categories and then lock everything scraping and design wise." The session asked three questions with choices. Who
+designs the remaining pages: he chose "GPT designs, I build (Recommended)", the option that read: GPT in Codex designs
+each family, Claude builds and locks it. Whether the small categories share one design: he chose "Every category its
+own". Which category goes first: he typed "d then b then c then a and then the rest, natural materials, wooden floors,
+sunbreaks, kitchens, wellness".
+
+**How it was read.** The session's readings, **awaiting the owner**:
+
+- (a) **Accessories, radiators and mirrors** he did not name, nor `enclosures`, which holds no record. They are placed
+  after wellness, in that order (the size of their records), until he says otherwise. Asked of him.
+- (b) **"Lock everything scraping and design wise"** is read as: every family ends with its lock (D-017), and the
+  lock's first part fixes what is collected for that page. No second kind of lock is made.
+- (c) **The pause and the overview of D-072, point 4,** are overtaken by this instruction: he asked for the work to
+  go on, so no family waits for the overview.
+- (d) **The brand, showroom, home and listing pages** (the brands index, the collections index, the spaces, search)
+  are not categories and are not in his list. They are not planned here. Asked of him.
+- (e) **Sanitary's information** (D-072, point 2): "quite complete" is read as before, its collection is not defined
+  again before its design. Its "what to collect" is still written ahead (below), because the lock needs its first part
+  and the survey shows what is missing; nothing is collected again until he says so.
+
+**The session's choices, awaiting the owner.**
+
+- **"What to collect", written ahead** (D-072, point 3) for the next three categories that have records: sanitary,
+  furniture and wall panels, each for its collection page and its product page (a category page has no records of its
+  own, D-062). They live in `docs/design/collect/<category>.md`, not in `docs/locks/`: `npm run check` allows one draft
+  lock at a time, and `docs/locks/README.md` says any other file in that folder is not a lock. Each family's lock takes
+  its first part from its file when the family is built, and the file then points to the lock. `scraping/README.md` and
+  `docs/locks/README.md` gained one line each that points there. Each file proposes, and does not make, the schema and
+  digest changes its category would need; those are the owner's to decide, family by family.
+- **The family slugs** follow D-071 with the category's name in the singular, as `tile` and `tap`: `sanitary-*`,
+  `furniture-*`, `wall-panel-*`, `natural-material-*`, `parquet-*`, `shading-*`, `kitchen-*`, `wellness-*`,
+  `accessory-*`, `radiator-*`, `mirror-*`.
+- **The pilots** named in the plan are suggestions; the owner names the pilot when he asks the designer.
+- **Four designer messages**, for the tiles category page and sanitary's three families, are in the plan for him to
+  paste to GPT in Codex, one family per message.
+
+**Who.** The owner decided points 1 to 4. The readings and the choices are the session's.
+
 ## D-091 · 2026-12-15 · A coverage report of missing data, driven by each category's locks
 
 **Decided.** One command, `npm run coverage`, reports for every record what its page shows that the record lacks. It
