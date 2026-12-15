@@ -24,9 +24,57 @@ everything". The session proposed one command that reports per collection and pe
 wrote: "yes, i need a coverage report of missing data based on the template of each product category, for all products
 we will scrape in the future".
 
+**What was built.** `npm run coverage` (`scripts/coverage.ts`, its logic in `scripts/lib/coverage/`, its tests in
+`tests/scripts/coverage.test.ts`). It reads only `content/` and `docs/locks/*.json`, and follows a lock's paths with the
+lock check's own walker (`scripts/lib/locks/paths.ts`, which gained two small functions for it). For each lock with
+`records`, every record of its type and categories is measured against the lock's `fields`:
+
+1. a path of `publish.requires` the record lacks means it **cannot be published** (the same test as check 10 of
+   `npm run locks:check`); any other path of `fields` it lacks means **the page shows less**. Nothing the lock does
+   not list is called missing;
+2. a path through a list or a map (`finishes[].image`, `colours[].swatch`, `formats.*[].note`) is counted per item, at
+   its first list: "1 of 11 hold it", and the items that lack it are named by their id, name, code or label, an item
+   marked `true` on a field carrying that mark (`handle (separate)`). A list with no item is one gap;
+3. not measured: a path whose every field is a state in the schema (a boolean, an enum or a constant: `status`,
+   `finishes[].status`, `finishes[].separate`, `downloads[].type`), and the record's notes `unknown[]` and `flags[]`,
+   whose count stands beside each record and whose text the detailed views print. Their free text is not parsed;
+4. records of a type and category no lock draws are counted, by type and category, as "no lock yet".
+
+The views: the summary (default), per lock: records, how many cannot be published, the items that lack a field, the
+fields missing, the lists with no item, the fields no record holds, one line per maker; `--collection=<id>` and
+`--product=<id>`, every gap item by item with the notes; `--field=<path>`, which records lack it; `--json`, the whole
+result for a scraping agent; `--since=<ref>`, what changed against that commit's records (gaps filled, new gaps,
+records added or removed), read with `git archive` of its `content/` and measured against today's locks, so no state
+file is kept; `--fail-on=required`, exit 1 when a record shown lacks a required field. The report always exits 0
+otherwise, and it is not part of `npm run check`: records in review lack things by right.
+
+**Choices of the session, awaiting the owner.**
+
+- **Where the report lives.** `npm run coverage -- --write` writes `docs/coverage/README.md` (the summary) and one file
+  per category with a lock (`taps.md`, `tiles.md`): per collection and model, a table of what each record lacks, long
+  lists of items collapsed to "N of M" and the first three names. The first written report is committed with this
+  build. `.gitignore` ignored every folder named `coverage/` (meant for test coverage output); it now ignores only the
+  root's `/coverage/`.
+- **Freshness: no check in CI.** A check would make every pull request that touches a record write the report again,
+  or fail: one more moving part for one person. Instead the first line of every written file says the day, the commit
+  whose records it read, and the command that writes it again, and that it does not update itself. The steps after a
+  collection (`scraping/README.md`, `docs/runbook.md`) write it again with the records.
+- **A field no record of a lock holds** (`seo.title`, `downloads[].file`, the tap collections' gallery) is named once,
+  in the summary and at the top of the category's file, and left out of the per-record rows and the rankings, which
+  it would otherwise fill. It still counts in `--json` and in the detailed views.
+- **Which items a field applies to is not in the locks.** `finishes[].group` is carried only by an article sold
+  separately, so it counts as missing on every finish; `finishes[].image` and `.swatch` count the 424 tap articles sold
+  separately with the 2,687 finishes. The report says so and does not guess. A way for a lock to say it is proposed in
+  the pull request, not built.
+- **The builder's rules file.** `CLAUDE.md` gained one line in its Commands, for `npm run coverage`: a change to the
+  builder's own rules file, named here.
+- **Wired in.** `scraping/README.md` (step 4 of the finish collection rule names the command, and a new section, "After
+  every collection: the coverage report", for every category), `docs/runbook.md` ("Changing the catalogue", step 5)
+  and `docs/locks/README.md` ("What the coverage report measures"). No lock, specification, record, schema, plugin or
+  theme file changed; `docs/locks/tap-product.md` describes the coverage check in words and was not changed.
+
 **Who.** The owner decided that there is a coverage report, driven by each category's page template (its lock), for
-every product collected later. How it is built is the session's, **awaiting the owner**: the build is in progress on
-the branch `coverage-report`, and this entry will say what was built and chosen.
+every product collected later. How it is built is the session's, **awaiting the owner**.
 
 ## D-090 · 2026-12-15 · The tap product page is approved as built, and is locked
 

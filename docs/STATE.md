@@ -1,8 +1,16 @@
 # State
 
-Updated 2026-12-15 at 13:00 Athens time, on the branch `coverage-report`: **the coverage report is being built**
-(D-091), in a draft pull request: `npm run coverage`, what each record lacks for its page, driven by the locks. Until
-it is merged no other session builds the same thing.
+Updated 2026-12-15 at 14:00 Athens time, on the branch `coverage-report`: **the coverage report is built**, in draft
+pull request #35, for the owner (D-091). `npm run coverage` says, for every record a lock draws, which of the things its
+page shows the record lacks: what stops it from being published (the lock's `publish.requires`) and what makes the
+page show less (the rest of its `fields`), a field of a list counted item by item with the items named
+(`finishes[].image: 1 of 11 hold it; lacking (10): matt-black, …`). It is driven by the locks alone, so a category is
+measured the day its lock is written; today the taps and the tiles are, and 22 brands, 2 showrooms, 26 collections and
+236 products of other categories are counted as "no lock yet". `--collection`, `--product`, `--field`, `--json`,
+`--since=<ref>` (what changed against another commit's records) and `--fail-on=required`. The first report is written
+to `docs/coverage/` (README.md, taps.md, tiles.md). No record of the taps or the tiles lacks a field its lock
+requires. The step after every collection is in `scraping/README.md` and `docs/runbook.md`. The paragraph below is the
+state before it, kept as written.
 
 Updated 2026-12-15 at 08:50 Athens time, on the branch `tap-product-lock`: **the tap product page is approved as built
 and locked** (D-090). The owner merged its build, pull request #33, at 08:30 ("ok, merged as well!", merge commit
@@ -187,10 +195,17 @@ Phase 2 were built ahead: verify, retire and the redirects.
   over HTTP. The Greek and English terms of brands and filter values were not linked (D-014), found by
   `wp afd verify` on its first run.
 
+- The coverage report (D-091), on `coverage-report`, draft pull request #35: `npm run coverage`, its views, the
+  first written report in `docs/coverage/`, the step after every collection in `scraping/README.md` and
+  `docs/runbook.md`, a paragraph in `docs/locks/README.md`, one line in `CLAUDE.md`'s Commands. The lock walker
+  (`scripts/lib/locks/paths.ts`) gained `isStatePath` and `holdsSteps`; `.gitignore` ignores only the root's
+  `/coverage/`, no longer `docs/coverage/`.
+
 ## Checked, and how
 
 | Check | Result |
 | --- | --- |
+| The coverage report (D-091), on `coverage-report`, 15 December 2026 | `npm run check` passes: 98 test files, 1,461 tests (13 new: a required field missing, an optional one, per-item counting with an empty list and a separate article, a map's items, states and notes not measured, a category without a lock, `--since` with a filled gap, a new gap and an added record in a real git repository, a removed record, the written files' shape, their stamp, a stale file removed and a hand-written one kept, long lists collapsed, a field no record holds). `npm run locks:check`: 5 locks, no problems, no pinned file changed. `tsc --noEmit`: no error in the new or changed files. Run on the real records in under a second. Its tap numbers against an independent count in Python over `content/`: 256 tap products, 244 with finishes, 12 with none; 3,111 finish items, of which 424 are articles sold separately (`separate: true`) and 2,687 finishes; 530 items with their own photograph (all among the 2,687); 2,328 items with a swatch, 1,904 of them finishes; the pilot `fantini-nostromo-5002e013b-4400m111a`, 11 finishes, 1 with its photograph (chrome). The report counts items, so it prints 2,581 of 3,111 lacking a photograph and 783 of 3,111 lacking a swatch: the build's 2,687 and 1,904 count finishes only; both are right, the report's includes the separate articles. `--since` tried by hand on the pilot (a photograph given to matt-black, a swatch taken from matt-white, against `HEAD`): 1 filled, 1 new, both named; the change was undone |
 | The review's fixes (D-085 to D-089), on `tap-product-build`, 15 December 2026, same test site | `npm run check`: 1,252 records no problems, 5 locks no problems, 97 test files and 1,448 tests pass. `php -l` on the 54 PHP files: no errors. Without script, 512 pages: no problem. With script, 1,024 loads at 390 and 1440 px: no console error, no sideways scroll, 2,687 finishes clicked, none wrong. The pilot: 77 checks × 4 runs, none failed. The review's points, scripted (36 checks, none failed, Greek and English): the page chip names the product; «Πληροφορίες» attaches Chrome, then gold replaces it (one finish chip, one generated line, in the specification's form), copper replaces gold with the typed «Please call me» kept on its own line, the same request again changes nothing, a file request keeps one chip; the generated line ends with a line break; `?fin[]=chrome`, `?fin%5B%5D=chrome`, an unknown and a repeated `fin` give the notice from the server and the script; the notice reads «Εμφανίζεται το φινίρισμα Ανοξείδωτος χάλυβας.»; the title's second line on the pilot, a rosettes product, a spout and a Fima product; Fima's six finishes show their names, no sideways scroll; the pilot's swatched palette unchanged. A chip of another product stays when this product's finish changes. The h1's second line: 6 products with an arrangement, against 121 before. The 146 pages of other families: the same bytes as before the fixes |
 | The tap product page's build (D-074 to D-084), on `tap-product-build`, 15 December 2026: a test site of its own (WordPress 7.2, SQLite, Polylang 3.9.3 free, `WP_ENVIRONMENT_TYPE` staging, all records: 1,247 created, 0 failed; after the terms, 104 updated, then 0 created, 0 updated; `wp afd verify` passes with its one warning), Chrome 158 without a window | `npm run check`: 1,252 records no problems; 5 locks no problems (`tap-product` a draft); 97 test files, 1,445 tests pass. `php -l` on the 54 PHP files of the theme and the plugin: no errors. `node scripts/tap-greek-terms.ts --check`: nothing would change |
 | All 256 tap products, both languages, without script | 512 pages answer 200 from the template: one `h1` each; every finish's name and reference of the record in the HTML; every `img` with `width`, `height` and alt; canonical without a query; `hreflang` el, en, x-default; `noindex, nofollow` in meta and `X-Robots-Tag`; one JSON-LD block that parses and names no offer, price, availability, rating, GTIN, SKU or `ProductGroup` |
@@ -582,8 +597,9 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner reads the tap product's lock and merges it** (D-090, this branch). The questions 35 to 39 below stay
-   his: his merge of #33 approved the page as built without answering them.
+1. **The owner reads the coverage report and merges it** (D-091, draft pull request #35): `docs/coverage/README.md`
+   on GitHub, and the choices of D-091 (where it lives, no freshness check, the fields no record holds, `--since`).
+   Question 40 below is his. The tap product's lock is merged (#34).
 2. **The pilot's ten finish photographs, on his computer** (D-075): the steps in `docs/design/pages/TAP_PRODUCT.md`,
    "The pilot's ten finish photographs", then a pull request. And the finish collection rule applied when Nostromo and
    Octo X are collected again, and Treemme and Fima scraped again (D-069), so that each finish of each model has its
@@ -735,6 +751,19 @@ Staging does not block the design work.
 39. **Data questions seen on the tap product pages** (record data, not changed): Treemme Aurelia's products have English
     names in both languages («Concealed bath/shower mixer») and types such as «Νιπτήρας», «Μπανιέρα» (a use, not a
     type); Fima's finish names are in capitals in English («BRUSHED BLACK CHROME»). Collect or write them again?
+40. **The coverage report** (D-091). (a) Its choices: the report in `docs/coverage/`, written again by hand with the
+    records and not checked for freshness in CI; a field no record of a lock holds named once and left out of the
+    rows. (b) **Which items a field applies to.** The locks cannot say it, so `finishes[].group` counts as missing on
+    every finish though only an article sold separately carries it, and the separate articles are counted with the
+    finishes for `finishes[].image` and `.swatch`. Proposed, not built: an optional key in a lock's data file, such as
+    `"coverage": { "finishes[].group.el": { "where": "finishes[].separate" } }`, read only by the report, measuring a
+    path only on the items where another path holds (or does not), each entry named with its decision in the lock's
+    document. It changes the lock's shape (`scripts/lib/locks/shape.ts`) and each lock that uses it is pinned again,
+    so it is his decision. On the record's side, the honest form is what exists: `unknown` says in words why a field
+    stays empty. (c) **Fields that are optional by design.** Many paths of `fields` are read only when present
+    (captions, positions, `scope.separate`, `seo.*`, the tile collection's `media.*.shown[]`): the report shows them as
+    "the page shows less", which they are, but they crowd the ranking. The same key could mark them optional, if he
+    wants it.
 38. **The tap product's build choices** (D-076 to D-089): the path, the framing, the arrangement, the siblings and the
     variations, the marks, the separate articles, the opening finish and the comparison, the title, description and
     structured data, the request band; and the differences from the proposal listed above.
