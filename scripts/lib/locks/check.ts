@@ -83,14 +83,15 @@ function filesUnder(root: string, dir: string): string[] {
 }
 
 /** A record of content/: its id (the file's name), its file, and its parsed JSON. */
-interface StoredRecord {
+export interface StoredRecord {
   readonly id: string;
   readonly file: string;
   readonly data: Record<string, unknown>;
 }
 
-/** The repository the check reads, with the records loaded once and only when a check needs them. */
-class Repository {
+/** The repository the check reads, with the records loaded once and only when a check needs them. The coverage report
+ * (scripts/lib/coverage/) reads records and locks through it too. */
+export class Repository {
   readonly root: string;
   private readonly records = new Map<RecordType, Map<string, StoredRecord>>();
   private decisions: Set<string> | null = null;
@@ -158,7 +159,7 @@ export function isDecision(root: string, decision: string): boolean {
 }
 
 /** The category of a record for a lock: its own `category`; for a product without one, its collection's. */
-function categoryOf(repo: Repository, type: RecordType, record: StoredRecord): string | null {
+export function categoryOf(repo: Repository, type: RecordType, record: StoredRecord): string | null {
   if (typeof record.data.category === "string") return record.data.category;
   if (type === "product" && typeof record.data.collection === "string") {
     const collection = repo.recordsOf("collection").get(record.data.collection);
@@ -168,7 +169,7 @@ function categoryOf(repo: Repository, type: RecordType, record: StoredRecord): s
 }
 
 /** Read every lock file and check each against its shape (check 1). */
-function readLocks(repo: Repository, problems: Problem[]): Lock[] {
+export function readLocks(repo: Repository, problems: Problem[]): Lock[] {
   const locks: Lock[] = [];
   for (const file of filesUnder(repo.root, LOCKS_DIR)) {
     const name = file.slice(LOCKS_DIR.length + 1);

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { collectProblem, specCategories } from "../../../scripts/lib/locks/contracts.ts";
-import { holds, isFilled, parsePath, PathSyntaxError, SchemaRefError, unresolved, valuesAt } from "../../../scripts/lib/locks/paths.ts";
+import { holds, holdsSteps, isFilled, isStatePath, parsePath, PathSyntaxError, SchemaRefError, unresolved, valuesAt } from "../../../scripts/lib/locks/paths.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..", "..");
 const schema = (type: string): unknown => JSON.parse(readFileSync(join(ROOT, "schema", `${type}.schema.json`), "utf8"));
@@ -114,5 +114,24 @@ describe("valuesAt and holds", () => {
   it("calls a value filled as docs/locks/README.md says", () => {
     expect([null, undefined, "", "  ", " [PLACEHOLDER] x", [], {}].map(isFilled)).toEqual([false, false, false, false, false, false, false]);
     expect(["a", ["a"], { a: 1 }, 0, false].map(isFilled)).toEqual([true, true, true, true, true]);
+  });
+});
+
+describe("isStatePath and holdsSteps (the coverage report, D-091)", () => {
+  it("calls a field a state when the schema gives it only a boolean, an enum or a constant", () => {
+    expect(isStatePath(schema("product"), "status")).toBe(true);
+    expect(isStatePath(schema("product"), "finishes[].status")).toBe(true);
+    expect(isStatePath(schema("product"), "finishes[].separate")).toBe(true);
+    expect(isStatePath(schema("product"), "finishes[].image")).toBe(false);
+    expect(isStatePath(schema("product"), "finishes[].name")).toBe(false);
+    expect(isStatePath(schema("product"), "flags[]")).toBe(false);
+    expect(isStatePath(schema("product"), "no.such.field")).toBe(false);
+  });
+
+  it("holds a part of a path within one item, and with no steps asks whether the value itself is filled", () => {
+    expect(holdsSteps({ image: 0 }, parsePath("image"))).toBe(true);
+    expect(holdsSteps({ swatch: null }, parsePath("swatch"))).toBe(false);
+    expect(holdsSteps("chrome", [])).toBe(true);
+    expect(holdsSteps("", [])).toBe(false);
   });
 });

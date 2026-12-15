@@ -44,14 +44,17 @@ function isNode(value: unknown): value is Node {
 
 /** How many steps can be followed from `node`: all of them when the path resolves. Branches of anyOf, oneOf and allOf
  * are each tried; the deepest wins. */
-function depth(node: unknown, steps: readonly Step[], at: number): number {
+function depth(node: unknown, steps: readonly Step[], at: number, leaves?: Node[]): number {
   if (!isNode(node)) return at;
   if ("$ref" in node) throw new SchemaRefError("the schema uses $ref, which the lock walker does not follow: teach it to, rather than pass the path unchecked");
-  if (at === steps.length) return at;
+  if (at === steps.length) {
+    leaves?.push(node);
+    return at;
+  }
   let best = at;
   for (const key of ["anyOf", "oneOf", "allOf"]) {
     const branches = node[key];
-    if (Array.isArray(branches)) for (const branch of branches) best = Math.max(best, depth(branch, steps, at));
+    if (Array.isArray(branches)) for (const branch of branches) best = Math.max(best, depth(branch, steps, at, leaves));
   }
   const step = steps[at] as Step;
   let next: unknown;
@@ -63,7 +66,7 @@ function depth(node: unknown, steps: readonly Step[], at: number): number {
   } else {
     next = isNode(node.additionalProperties) ? node.additionalProperties : undefined;
   }
-  if (next !== undefined) best = Math.max(best, depth(next, steps, at + 1));
+  if (next !== undefined) best = Math.max(best, depth(next, steps, at + 1, leaves));
   return best;
 }
 
@@ -78,10 +81,32 @@ export function unresolved(schema: unknown, path: string): string | null {
   return reached === 0 ? `${pathText(steps, 1)} is not a field` : `${pathText(steps, reached + 1)} is not a field (${pathText(steps, reached)} is)`;
 }
 
+/** A schema value that only says which of a few states a field is in: a boolean, an enum or a constant, or a choice
+ * between such. It is read by a page as a state, not printed as content. */
+function isStateNode(node: Node): boolean {
+  if (node.type === "boolean" || Array.isArray(node.enum) || Object.hasOwn(node, "const")) return true;
+  const branches = [...(Array.isArray(node.anyOf) ? node.anyOf : []), ...(Array.isArray(node.oneOf) ? node.oneOf : [])];
+  return branches.length > 0 && branches.every((branch) => isNode(branch) && isStateNode(branch));
+}
+
+/** True when `path` resolves in the JSON Schema `schema` and every field it reaches is a state (a boolean, an enum or
+ * a constant), as `status` or `finishes[].separate`. False for a path that does not resolve. */
+export function isStatePath(schema: unknown, path: string): boolean {
+  const steps = parsePath(path);
+  const leaves: Node[] = [];
+  if (depth(schema, steps, 0, leaves) !== steps.length) return false;
+  const reached = leaves.filter((leaf) => Object.keys(leaf).length > 0);
+  return reached.length > 0 && reached.every(isStateNode);
+}
+
 /** Every value at `path` in `value`, with `undefined` for each place where the path finds nothing. A list or a map
  * with no items gives no value at all. */
 export function valuesAt(value: unknown, path: string): unknown[] {
-  const steps = parsePath(path);
+  return valuesAtSteps(value, parsePath(path));
+}
+
+/** `valuesAt` for a path already parsed, or a part of one. */
+export function valuesAtSteps(value: unknown, steps: readonly Step[]): unknown[] {
   let current: unknown[] = [value];
   for (const step of steps) {
     const next: unknown[] = [];
@@ -110,6 +135,11 @@ export function isFilled(value: unknown): boolean {
 
 /** True when `path` gives at least one value in `record` and every value is filled. */
 export function holds(record: unknown, path: string): boolean {
-  const values = valuesAt(record, path);
+  return holdsSteps(record, parsePath(path));
+}
+
+/** `holds` for a path already parsed, or a part of one. With no steps, whether `value` itself is filled. */
+export function holdsSteps(value: unknown, steps: readonly Step[]): boolean {
+  const values = valuesAtSteps(value, steps);
   return values.length > 0 && values.every(isFilled);
 }
