@@ -9,6 +9,77 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-107 · 2026-12-16 · The sanitary category reads the listing tables: a bounded first HTML, the same page
+
+**Decided by the owner (D-103), built on the branch `perf/sanitary-category-listing`; awaiting the owner where
+marked.** The sanitary category and its sub-categories' pages now read the shared listing system (D-104), as the tiles
+category does (D-105). The design, the wording, the order, the addresses, the features and the filter rules are the
+approved ones (D-100 to D-102). The owner's words for this family: "Follow the final merged sanitary lock for the filter
+menu and swatches." "Sanitary — Verify Cielo Itaca, type and mounting combinations, maker, collection, finish samples,
+correct photos and links, and the approved handling of empty Baths." "Capture sanitary kind, mounting and
+product-specific finishes according to the final lock, including the final distinction between WCs, bidets and
+baths." The lock is pinned again on this entry as version 2.
+
+1. **What moved.** The page's data rules (which records are cards, a card's values, membership of each sub-category,
+   the six filter groups with their Greek and English names, each product's finish chart, the search fields, the order)
+   moved from `inc/sanitary-category.php` in the theme to the family's mapping in the plugin,
+   `inc/listing/families/sanitary-category.php`, where the import runs them once. The kinds and mountings keep their
+   order with the engine's `given` order. The theme keeps the route, the head, the labels and the markup, and reads the
+   group names from the mapping; a card's markup is its own file, `views/sanitary-category-card.php`. Every filter
+   group is card-wide, as the approved script compared them: a product has one row for each of its finishes, every row
+   holding its maker, collection, type, kind and mountings; a collection is matched through its products. Itaca's
+   finish headings stay in `group` (D-100): no record was changed.
+2. **What the engine gained, additively** (`inc/listing.php`, `inc/listing-build.php`; the tiles family is unchanged
+   and its test passes): a kind matched through another (`through`: a collection shows while one of its products on
+   the page matches, with their count); a group in `first` mode (a choice named, and its sample given, by the first card
+   in the page's order, under a selection by the first matching one); a `group` order (choices listed under a group's
+   name, Finish under its maker); a card's detail read on demand (`card=`, filter `afoideli_listing_detail_html`); a
+   group's samples spread over its list (`spread=`); the typed term passed to the cards' filter; readers of a card's
+   chosen values in row order. No table changed and no version was raised.
+3. **Proved the same, against `main` at `763fbe1`.** On all five pages in both languages, crawled by plain links with no
+   script, every card of `main` appears once, in the same order, with the same markup but for the finish chart (point
+   5): 216 card placements, 0 differences (All 4 collections and 51 products, Toilets 3 and 12, Bidets 3 and 5,
+   Washbasins 4 and 26, Bathtubs none). The approved script's matching, run as an oracle over `main`'s pages, against
+   the server on 1,040 random selections (520 in each language, over the four pages that hold products: Type, Finish,
+   Kind, Mounting, Maker, Collection, a typed text, combinations): the totals of both views, the cards in order with
+   each collection's count, the chosen swatches on every card, every group's remaining choices with their counts and
+   samples, the Finish heading's samples. One difference, point 9. In Chrome at 1440 and 390 px, the same steps played
+   on `main` and on the branch (Itaca by its card then its finishes, kind × mounting in both languages and on Toilets
+   and Washbasins, Maker, Collection, the finish menu and its search, a typed code, More to the end, the card size)
+   show the same counts, cards, chips, choices, counts and samples: 77 checks at each width, 0 failures, no script
+   error. Screenshots of the opening state of All, Washbasins, Toilets and Bathtubs in both languages at 390 and 1440 px
+   differ from `main` by 0 pixels with the pictures stubbed.
+4. **The first HTML** holds 24 collections and 24 products and none of the filters' choices. `/categories/sanitary/`
+   went from 495,971 bytes (29,668 gzip) to 95,564 (11,984 gzip), from 79 queries to 26, from 55 record queries to
+   none, from 8 MB of PHP memory at its peak to 6 MB, and from 103 checkboxes to one, inside the inert template the script copies for a choice. Washbasins went from
+   344,384 bytes to 97,599, Toilets from 118,691 to 60,364. A filter answer takes 25 ms at p95 in Greek and 32 ms in
+   English on this machine.
+5. **Without script. Awaiting the owner.** Under each list a plain link with the list's own words («Περισσότερες
+   συλλογές», «Περισσότερα προϊόντα») and the count «24 / 51», the form the script already printed, leads to the next
+   page of that list. Before, the page without script held every card and no such link. A product's finish
+   disclosure holds a link «Δείτε το προϊόν» to the product's page, where its chart is printed whole: before, it held
+   the chart itself (1,122 finishes on All, most of the page's bytes). With script the chart opens in the approved
+   dialog, asked of the server when it is first opened.
+6. **New states and wordings the design did not draw. Awaiting the owner.** While an answer is on its way the lists and
+   a group's choices carry `aria-busy` and look as they did. A request that fails shows «Η φόρτωση δεν ολοκληρώθηκε.
+   Δοκιμάστε ξανά.» where the empty-results line stands and keeps the cards (the tiles category's wording). A later page
+   of a list is titled «Λεκάνες · Είδη υγιεινής · Προϊόντα, σελίδα 2 · Αφοί Δελή», and its description ends
+   «Προϊόντα, σελίδα 2.».
+7. **Back.** The selection, the open view, More filters open or not and how far each list was opened are kept in the
+   browser's history entry: Back from a product returns to the same cards.
+8. **Structured data.** The `ItemList` lists the collections this page shows, each with its place in the whole list,
+   and `numberOfItems` is the whole list's length. Bathtubs keeps no list and is never indexed (D-101): the listing
+   tables hold no list for an empty sub-category, and its page is answered from the terms alone.
+9. **Differences found.** (a) A typed «σ» now also finds a printed final «ς» (and the reverse): the server compares in
+   the database's collation, which holds them one letter, where the script compared characters; 1 of the 1,040
+   selections («Σ» on All) gave 47 products where `main` gave 36. (b) Without script a finish disclosure links the
+   product's page in place of the chart (point 5). (c) The first picture of a later page of a list is loaded at once.
+   (d) Bathtubs' HTML is 466 bytes longer: the route's address and the build on the root element. (e) The script on
+   `main` replaced a finish choice's sample as selections changed and kept the last one; the server works it out for
+   each selection. On today's records, where every finish has a swatch, the two are the same, as the oracle shows. (f)
+   A collection with no product on a sub-category's page (none today) shows in its list until a filter is chosen; on
+   `main` the script hid it on load. (g) The search field's example reads the products the page prints: on a later page
+   of the products it may name another code.
 ## D-106 · 2026-12-16 · The taps category reads the listing tables: a bounded first HTML, the same page
 
 **Decided by the owner (D-103), built on the branch `perf/tap-category-listing`; awaiting the owner where marked.**

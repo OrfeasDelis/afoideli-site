@@ -4,7 +4,8 @@ This family draws the sanitary category and one page for each of its sub-categor
 collection and every product whose category is `sanitary`, as cards with links to their own pages, with a line of
 sub-categories, a card size, two views, the filters Type, Finish, Kind and Mounting above the cards, and maker,
 collection and a search under More filters. It was designed on all 4 sanitary collections and 51 products, with
-Ceramica Cielo Itaca as the example collection.
+Ceramica Cielo Itaca as the example collection. Since D-107 it reads the shared listing system (D-103, D-104): the
+first HTML holds a batch of each list and plain links to the rest, and the server answers the filters.
 
 | Item | Entry |
 | --- | --- |
@@ -61,14 +62,19 @@ print, or one read from a photograph, a code or an address.
 
 ## 2. How the page is laid out
 
-One template draws every page of this family: `inc/sanitary-category.php`, `views/sanitary-category.php`,
-`assets/css/sanitary-category.css` and `assets/js/sanitary-category.js`, with the tiles category's sheet before its
-own. A new collection or sub-category never brings a layout, a style or a script of its own.
+One template draws every page of this family: the plugin's mapping `inc/listing/families/sanitary-category.php`
+(which records are cards, what they hold, their sub-categories, their filters and their order, run at import), and the
+theme's `inc/sanitary-category.php`, `views/sanitary-category.php`, `views/sanitary-category-card.php` (one card, in
+the first HTML and in every later answer), `assets/css/sanitary-category.css` and `assets/js/sanitary-category.js`,
+with the tiles category's sheet before its own and the shared client `assets/js/catalogue-listing.js` before its
+script. A new collection or sub-category never brings a layout, a style or a script of its own.
 
 ### Sections
 
 As the specification's "Sections, in reading order". All opens on Collections, a sub-category on Products, and the
-two sections swap their order in the HTML with it. A page that holds no product shows the empty state alone.
+two sections swap their order in the HTML with it. A page that holds no product shows the empty state alone. Each list
+holds its first 24 cards and, under them, a plain link to its next page (part 4); a product's finishes are a
+disclosure whose chart is asked when it is opened.
 
 ### What may differ between two pages of the family
 
@@ -87,3 +93,66 @@ written in its collection's sidecar, with the maker's printed words as proof, an
 hand. What the page gives a search engine is in the specification's "Search and publication": its own title,
 description, canonical address and languages, a `CollectionPage` with the list of its collections and the trail,
 nothing sold, and no indexing of a page that holds nothing.
+
+## 4. What loads when, and its budgets
+
+The family's declaration under `docs/rules/performance.md` (D-103, D-107). Page type: `category`. Its data file's
+`page` and `listing` hold what the check reads.
+
+### The data it reads
+
+Only the listing tables, through `afoideli_listing_list()`, `afoideli_listing_slice()`,
+`afoideli_listing_all_choices()`, `afoideli_listing_spread()`, `afoideli_listing_card_rows()` and
+`afoideli_listing_through_rows()`, and the terms of the category and its sub-categories. No request reads a record.
+The record fields the mapping reads at import are the data file's `listing.reads`; the check holds them against the
+mapping and the record schemas.
+
+How the mapping keeps the approved filter rule. Every group is card-wide, as the approved script compared them: a
+product has one row for each of its finishes (each name once within its maker, in the record's order, with the first
+swatch the record gives it), and every row holds its maker, collection, type, kind and mountings. A product with no
+finish has one row. A collection has no row of its own: it is matched through its products (`through`), shows while one
+of them matches and counts them. The counts next to choices are products. Itaca's finish headings stay in `group`
+(D-100) and are printed as the chart's headings; no record is changed.
+
+### The first HTML, and what comes later
+
+| In the first HTML | Fetched when asked |
+| --- | --- |
+| The page's head tags and structured data | |
+| The sub-categories, the tabs with their counts, the groups the page offers, with no choice | A group's choices with their counts, 200 at a time, when it is opened or searched (Maker when More filters opens) |
+| The Finish heading's four samples | Its samples for a selection |
+| The first 24 collections and the first 24 products, each with its picture, words, link, finish count and strip | The next 24 of a list, when «Περισσότερα» needs them |
+| A plain link to the next page of each list | |
+| A product's finish disclosure, linking its product's page | Its finish chart, when it is opened: headings, samples, names, notes |
+| | The cards, counts and remaining choices of a selection, with the swatches of the chosen finishes on each card |
+
+### When data is missing
+
+| Missing | The page |
+| --- | --- |
+| A record's card picture | The dot-grid frame with «Εικόνα σε αναμονή» |
+| A type, a code, dimensions, a designer, a summary | The line is left out; nothing is written in its place |
+| A kind, a mounting | Left out of that group; the product shows until a kind or a mounting is chosen |
+| `subs` | The collection's `sub`; with neither, All only |
+| A finish's swatch | The name without a sample |
+| A group with fewer than two values on a page | The group is not offered |
+| A sub-category with no product | Its page, its sentence and its link to All, never indexed; no later page (D-101) |
+| The listing tables (never built, or built by another version of the mapping) | The family does not answer: the pack's page or Not found. `wp afd verify` fails |
+| A request that fails | «Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.», and the cards stay |
+
+### Caches
+
+A page and an answer of the route are the same for every visitor. They are stale when a build of the family is
+published: after an import or a retirement that changed a sanitary record, a brand, a page's publication, or the
+mapping. The import then empties the caches (`docs/runbook.md`, "The listing tables"). The saved list never reaches the
+server.
+
+### Budgets and tests
+
+The `category` budgets of `config/budgets.json`, with no exception. Measured on 16 December 2026 on a local WordPress
+with no page cache: `/categories/sanitary/` 95,564 bytes (11,984 gzip), 26 queries, none reading a record (D-107).
+
+| Test | Holds |
+| --- | --- |
+| `tests/php/sanitary-category.test.php` | The mapping on small records: kind and mounting on every row, a product-specific finish with its sample, toilets, bidets and baths by their `subs`, a collection's `sub`, a heading in `group`, a record that documents little, the order |
+| `tests/wp/suites/sanitary-category.mjs` | On a WordPress: a new maker, collection and product; kind × mounting; a changed finish and photograph; a move between sub-categories; a bath; a retirement; the empty Bathtubs page; every list crawled by its plain links; the head tags of a later page; the budgets that need no browser |
