@@ -1,5 +1,12 @@
 # State
 
+Updated 2026-12-15 at 22:55 Athens time, on the branch `sanitary-category-lock`: **the sanitary category page is
+approved and locked** (D-102). The owner merged #41 at 22:49 and wrote "Merged". Its lock,
+`docs/locks/sanitary-category.md`, is completed and pinned on D-102 at version 1: its document, the specification and
+the four theme files. None of the points #41 left him is answered in words, so each stays his to change (question
+47). With this lock merged no draft is open, and the next family can be built. The paragraph below is the state before
+it, kept as written.
+
 Updated 2026-12-15 at 23:30 Athens time, on the branch `sanitary-category-build`: **the sanitary category page is
 built, steps 2 to 6, with its data backfilled, for the owner** (D-100, D-101). He merged GPT's design, #40, at 22:16
 and wrote "Sanitary ware is ready to be built"; asked how to build its Kind, Mounting, Toilets and Bidets, which held
@@ -104,7 +111,10 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 ## Done
 
-- **The sanitary category page's build and its data** (D-100, D-101), on `sanitary-category-build`: the four template
+- **The sanitary category page's lock** (D-102), on `sanitary-category-lock`: completed on the form and pinned at
+  version 1.
+- **The sanitary category page's build and its data** (D-100, D-101), pull request #41, merged by the owner on
+  15 December 2026 at 22:49 Athens time, merge commit `426983c`: the four template
   files, one line in `functions.php`; schema version 3 (`kind`, `mounting`, `subs` on a product; plugin 0.5.0), the
   content check of `subs`, the digest's `classification`, their tests; the 51 records and three sidecars backfilled;
   the taxonomy's Toilets and Bidets; Itaca's finish headings in `group`; the specification
@@ -520,8 +530,9 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-- **The sanitary category's build**, branch `sanitary-category-build` (D-100, D-101): for the owner to read and merge.
-  Then its lock is completed and pinned (step 7). The tiles category's lock, #39, was merged by him at 20:37.
+- **The sanitary category's lock**, branch `sanitary-category-lock` (D-102): for the owner to read and merge. It
+  changes no page: the lock's document and pins, the specification's status line, the plan, the locks' README, this
+  file. The build, #41, was merged by him at 22:49.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
 
@@ -730,8 +741,7 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner reads the sanitary category's build and merges it**, answering what he wants of question 47; then its
-   lock is pinned (step 7).
+1. **The owner reads the sanitary category's lock and merges it.** It changes no page. Question 47 stays open to him.
 2. **Sanitary's two other families**, rows 3 and 4 of `docs/design/CATEGORIES_PLAN.md`: the collection and the product
    page, designed by GPT with messages 3 and 4 of the plan, then built and locked. The product page's lock should take
    `kind`, `mounting` and `subs` into its `fields`, so that the coverage report measures them (D-100).

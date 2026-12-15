@@ -1,7 +1,7 @@
 # The sanitary category page
 
-**Status.** Built on `sanitary-category-build` (D-100, D-101), from GPT's design, pull request #40, merged by the
-owner on 15 December 2026. Its lock, `docs/locks/sanitary-category.md`, is a draft until the build is merged.
+**Status.** Built from GPT's design, pull request #40, in pull request #41 (D-100, D-101), merged by the owner on
+15 December 2026 at 22:49 Athens time; locked at version 1 on D-102 (`docs/locks/sanitary-category.md`).
 
 The approved design is `docs/design/proposals/sanitary-category/` (its `NOTES.md` and pages). This file says how the
 template draws it from the records. The template: `inc/sanitary-category.php` (route, model, head, structured data),

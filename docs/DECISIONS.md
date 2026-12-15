@@ -9,6 +9,31 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-102 · 2026-12-15 · The sanitary category page is approved as built, and is locked
+
+**Decided.** The sanitary category page and its sub-categories' pages are approved as they were built, with the data
+they read: pull request #41, "Sanitary category page: built from GPT's design, with kind and mounting backfilled",
+from the branch `sanitary-category-build`, merge commit `426983c`. The family's lock,
+`docs/locks/sanitary-category.md`, is completed and pinned on this approval (step 7 of `docs/page-workflow.md`), as the
+tiles category's was on D-099.
+
+**The owner's words.** GitHub shows #41 merged by him on 15 December 2026 at 20:49:34 UTC, 22:49 Athens time, with
+no comment and no review. He wrote in the session: "Merged". The checks "Records and pipeline", "Plugin and theme",
+"Design pull request" and "Preview link" had passed on the branch.
+
+**What the merge approved.** The page as built, with the points #41 left to him under "For you to decide": which pieces
+each sub-category lists (D-100, point 5), the two added mountings and no mounting for a piece with a cabinet (D-100),
+the cases where the makers' words disagree (D-100, point 4), the menu that still reads «Λεκάνες – Μπιντέ» (D-101,
+point 8), the order by number, the search example and the help band's placeholders (D-101). He answered none of them
+in words, so each stands because his merge approved the page as built, and each stays his to change: by a new
+decision, then a new pin of the lock (open question 47). The entries D-100 and D-101 that say **awaiting the owner**
+are not edited; this entry is what changed for them.
+
+**The lock with no records of its own.** Pinned as the tiles and taps categories' (D-062, D-099): `records: null`,
+so `fields`, `collect` and `publish.requires` are empty and the check holds the four layout files. The products'
+`kind`, `mounting` and `subs` are written in the lock's document, for the sanitary product's lock to take into its
+`fields`.
+
 ## D-101 · 2026-12-15 · The sanitary category page is built from GPT's design, for every sanitary collection and product
 
 **Decided, awaiting the owner where marked.** The owner merged GPT's design of the sanitary category, pull request #40,

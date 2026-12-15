@@ -1,8 +1,5 @@
 # Lock: Sanitary category page
 
-**Draft.** Written with the build, pull request on `sanitary-category-build` (D-100, D-101). It is completed and
-pinned after the owner merges the build (step 7 of `docs/page-workflow.md`).
-
 This family draws the sanitary category and one page for each of its sub-categories, in Greek and in English: every
 collection and every product whose category is `sanitary`, as cards with links to their own pages, with a line of
 sub-categories, a card size, two views, the filters Type, Finish, Kind and Mounting above the cards, and maker,
@@ -15,7 +12,24 @@ Ceramica Cielo Itaca as the example collection.
 | Records | None of its own (`records: null`, as the tiles and taps categories, D-062): it lists the collection records whose `category` is `sanitary` and their products, 4 and 51 on 15 December 2026 |
 | Pilot | The category, with Ceramica Cielo Itaca as the example collection (`docs/design/proposals/sanitary-category/NOTES.md`) |
 | Specification | `docs/design/pages/SANITARY_CATEGORY.md` |
-| Approved | The design: GPT's proposal, pull request #40, merged by the owner on 15 December 2026 at 22:16 Athens time ("Sanitary ware is ready to be built", D-101). The build: to be filled at the lock |
+| Approved | The design: GPT's proposal, pull request #40, merged by the owner on 15 December 2026 at 22:16 Athens time ("Sanitary ware is ready to be built", D-101). The build, with the products' kind, mountings and sub-categories: pull request #41, merged by him on 15 December 2026 at 22:49 Athens time, merge commit `426983c`; his word after it, "Merged" (D-102) |
+
+**What rests on his merge, not on his words.** Pull request #41 left these points to him and said that each is built
+as described until he says otherwise. He merged it without answering them, so his merge approved them as built. None
+is decided in his words, and each stays his to change: by a new decision, then a new pin of this lock (open question
+47).
+
+- Which pieces each sub-category lists: WCs under Toilets, bidets under Bidets, washbasins and washbasins with a
+  cabinet under Washbasins; seats, fittings, the urinal cover and the floor module in All only (D-100, point 5).
+- The vocabularies of kind and mounting and their Greek, with Semi-recessed and Undercounter; no mounting for a piece
+  with a cabinet (D-100).
+- The makers' disagreements and how each was read (D-100, point 4).
+- Every sub-category shown, Bathtubs empty and never indexed; no sample marks; no line under Washbasins (D-101).
+- The order (numbers by value), the search example, no review dialog for a card, a finish named by its first product
+  (D-101).
+- The help band: the site settings `assist.title` and `.body`, «[PLACEHOLDER] …» today; the design's two sentences are
+  its suggestion for them.
+- The header menu, still «Λεκάνες – Μπιντέ» until the frame is exported again (D-101, point 8).
 
 ## Why the data file lists no fields
 
