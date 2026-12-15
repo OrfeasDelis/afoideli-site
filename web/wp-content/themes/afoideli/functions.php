@@ -8,7 +8,8 @@
  * collections from their records, which views/pack-page.php prints like a page of the pack (D-030), and
  * inc/tap-category.php the taps category, inc/product-sheet.php the pages of the tile products and
  * inc/tap-collection.php the tap collections' and inc/tap-product.php the tap products' the same way (D-060, D-042,
- * D-050, D-074), and inc/tile-category.php the tiles category and its looks (D-093). Nothing here writes
+ * D-050, D-074), inc/tile-category.php the tiles category and its looks (D-093), and inc/sanitary-category.php the
+ * sanitary category and its sub-categories (D-100). Nothing here writes
  * to the database but the enquiry's counts, as transients (inc/enquiry/store.php).
  *
  * @package afoideli
@@ -16,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-foreach ( array( 'pack', 'render', 'router', 'head', 'enqueue', 'frame', 'setup', 'compat', 'enquiry', 'tile-collection', 'tap-category', 'product-sheet', 'tap-collection', 'tap-product', 'tile-category' ) as $afoideli_part ) {
+foreach ( array( 'pack', 'render', 'router', 'head', 'enqueue', 'frame', 'setup', 'compat', 'enquiry', 'tile-collection', 'tap-category', 'product-sheet', 'tap-collection', 'tap-product', 'tile-category', 'sanitary-category' ) as $afoideli_part ) {
 	require_once __DIR__ . '/inc/' . $afoideli_part . '.php';
 }
 unset( $afoideli_part );
