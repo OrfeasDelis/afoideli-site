@@ -5,7 +5,8 @@
 > step 9 is true here too: `upload-images.bat` and `npm run media:upload` send new pictures to the Vercel picture
 > store until the site has a server (D-026). The WordPress site itself reads nothing from that store (D-001), and
 > where the pictures live for good is still open (`docs/STATE.md`, open question 6). Before collecting, read the lock of every page that will show the collection
-> (`docs/locks/README.md`).
+> (`docs/locks/README.md`). For a category whose locks are not written yet, read its "what to collect" written ahead in
+> `docs/design/collect/<category>.md` where there is one (sanitary, furniture, wall panels; D-092).
 
 Each supplier collection has a folder `scraping/<BRAND>/<COLLECTION>/` holding a list file (`<COLLECTION>.txt`, one URL per
 line). Everything scraped from it is saved beside the list. The schemas in `schemas/` define one record format per product
