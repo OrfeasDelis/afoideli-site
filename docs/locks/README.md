@@ -69,6 +69,14 @@ For each category, the locks of the pages that show its collections. A page with
 | `taps` | `tap-collection.md`, the collection's page (D-058), which also says what to collect for its products as the page shows them; `tap-category.md`, the category's page (D-068), which lists every tap collection and product. It has no records of its own and requires no field (D-062): what it reads is in its document. `tap-product.md`, the page of each tap product (D-090), whose first part holds the owner's finish collection rule: every finish configuration of every model, with the photograph of that exact fitting. The other listings have no lock yet |
 | Every other category of `content/taxonomy/categories.json` | None yet |
 
+## What the coverage report measures
+
+A lock's `fields` are also what `npm run coverage` measures (D-091): for every record the lock draws, which of those
+fields the record lacks, a field of a list counted item by item, and which paths of `publish.requires` it lacks, so
+that it cannot be published. A category is measured from the day its lock is written, with no change to the command.
+States (a boolean, an enum or a constant in the schema) and the record's notes, `unknown[]` and `flags[]`, are not
+measured. The report is written to `docs/coverage/` by `npm run coverage -- --write`.
+
 ## What `npm run locks:check` checks
 
 It reads every `docs/locks/*.json`, prints each problem with the file it concerns, and fails when there is any.
