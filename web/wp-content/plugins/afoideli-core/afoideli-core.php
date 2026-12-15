@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Afoi Deli Core
  * Description:       The catalogue's post types, taxonomies and records table, and the importer that loads the records of content/ into WordPress.
- * Version:           0.3.0
+ * Version:           0.4.0
  * Requires at least: 6.8
  * Requires PHP:      8.0
  * Author:            Afoi Deli
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AFOIDELI_CORE_VERSION', '0.3.0' );
+define( 'AFOIDELI_CORE_VERSION', '0.4.0' );
 define( 'AFOIDELI_CORE_DIR', __DIR__ );
 
 /** The version of the record contract this plugin reads: schema/VERSION in the repository. */
