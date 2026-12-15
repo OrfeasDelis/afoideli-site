@@ -1,21 +1,21 @@
-> Made on 15 December 2026 from the records of commit 11f6312 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 15 December 2026 from the records of commit aec6844 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Coverage: what each record lacks for its page
 
-Each category's page template is fixed by its lock (`docs/locks/`). For every record a lock draws, this report lists which of the fields its page shows the record lacks (D-091). A record **cannot be published** while it lacks a field of the lock's `publish.requires`; any other missing field means **the page shows less**. A field of a list, such as `finishes[].image`, is counted per item: "1 of 11" holds it, and the items that lack it are named.
+Each category's page template is fixed by its lock (`docs/locks/`). For every record a lock draws, this report lists which of the fields its page shows the record lacks (D-091). A record **cannot be published** while it lacks a field of the lock's `publish.requires`; any other missing field means **the page shows less**. A field of a list, such as `finishes[].image`, is counted per item: "1 of 11" hold it, and the items that lack it are named.
 
-Not measured: fields that are only a state (`status`, `finishes[].separate`: a boolean or a choice of values), and the record's own notes, `unknown[]` and `flags[]`, which say what the maker does not state; their count stands beside each record. A field held by no record of a lock is named once, not counted as a gap of every record.
+Where a state of a list's items sorts them into kinds that carry different fields, each kind is counted apart: `finishes[not separate].image` (the finishes) and `finishes[separate].image` (the articles sold separately). A field no record holds, or no item of a kind holds in any record, is named once and not counted as a gap.
 
-Which items a field applies to is not in the locks yet: `finishes[].group`, which only an article sold separately carries, counts as missing on every finish.
+Not measured: fields that are only a state (`status`, `finishes[].separate`: a boolean or a choice of values), and the record's own notes, `unknown[]` and `flags[]`, which say what the maker does not state; their count stands beside each record.
 
 ## By category
 
 | Category | Page | Records | Cannot be published | Biggest gaps |
 | --- | --- | ---: | ---: | --- |
-| [taps](taps.md) | Tap collection page (`tap-collection`) | 6 | 0 | `colours[].swatch` 30 of 73 items; `media.card.caption` 5 records; no `downloads[]` 5 records |
-| [taps](taps.md) | Tap product page (`tap-product`) | 256 | 0 | `finishes[].group.{el,en}` 2,687 of 3,111 items; `finishes[].image` 2,581 of 3,111 items; `technical.source.{el,en}` 188 records; no `scope.included[]` 243 records |
-| [tiles](tiles.md) | Tile collection page (`tile-collection`) | 148 | 0 | `colours[].base` 1,043 of 1,059 items; `colours[].texture` 1,043 of 1,059 items; `media.card.position` 147 records; no `media.hero.shown[]` 146 records |
-| [tiles](tiles.md) | Product sheet, tile products (`product-sheet`) | 551 | 0 | `finishes[].group.{el,en}` 1,715 of 3,021 items; `finishes[].image` 1,328 of 3,021 items; `summary.{el,en}` 542 records; no `formats[]` 42 records |
+| [taps](taps/README.md) | Tap collection page (`tap-collection`) | 6 | 0 | `colours[].swatch` 30 of 73 items; `media.card.caption` 5 records; no `downloads[]` 5 records |
+| [taps](taps/README.md) | Tap product page (`tap-product`) | 256 | 0 | `finishes[not separate].image` 2,157 of 2,687 items; `finishes[not separate].swatch` 783 of 2,687 items; `technical.source.{el,en}` 188 records; no `scope.included[]` 243 records |
+| [tiles](tiles/README.md) | Tile collection page (`tile-collection`) | 148 | 0 | `colours[].base` 1,043 of 1,059 items; `colours[].texture` 1,043 of 1,059 items; `media.card.position` 147 records; no `media.hero.shown[]` 146 records |
+| [tiles](tiles/README.md) | Product sheet, tile products (`product-sheet`) | 551 | 0 | `finishes[].group.{el,en}` 1,715 of 3,021 items; `finishes[].image` 1,328 of 3,021 items; `summary.{el,en}` 542 records; no `formats[]` 42 records |
 
 ## Not measured: no lock yet
 
@@ -46,7 +46,7 @@ Which items a field applies to is not in the locks yet: `finishes[].group`, whic
 ## Commands
 
 ```
-npm run coverage                               this summary
+npm run coverage                               the summary
 npm run coverage -- --collection=<id>          every gap of a collection and its products, item by item
 npm run coverage -- --product=<id>             every gap of one product
 npm run coverage -- --field=<path>             which records lack a field
