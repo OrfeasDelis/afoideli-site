@@ -1,43 +1,42 @@
 /*
  * The tiles category page and its looks' pages (docs/design/pages/TILE_CATEGORY.md), loaded on that family's pages
- * only, after the theme's scripts (inc/tile-category.php). It is the approved proposal's script,
- * docs/design/proposals/tile-category/proposal.js, on the template's markup. It enhances the two complete lists the
- * server sends and holds no word or number of its own but "×" on a chip: the words it repeats are the page's (the root's
- * data attributes), every choice is a number into the page's lists, and the saved list is the theme's.
+ * only, after the theme's scripts and the shared listing client (inc/tile-category.php). It is the approved
+ * proposal's script, docs/design/proposals/tile-category/proposal.js, on the template's markup, with one change of
+ * 15 December 2026 (D-103): the page no longer holds every card and every choice. The server sends a bounded batch of
+ * each list and answers each selection: which cards match, in the page's order, how many there are in each view, and
+ * which choices the other groups leave possible. This script asks (assets/js/catalogue-listing.js) and draws; it
+ * compares nothing itself, so a selection reaches every record of the page, loaded or not.
+ *
+ * It holds no word or number of its own but "×" on a chip: the words it repeats are the page's (the root's data
+ * attributes), every choice is the server's stable id, and the saved list is the theme's.
  *
  * Changes from the proposal, each listed for the owner: a card opens its own page (the proposal's review dialog and its
- * «Προϊόντα συλλογής» are not ported, as D-060 for the taps); the photographs of the finishes come from the page's JSON
- * block `tiles-photos`, which the server writes from the records, and name their colour, surface and size by number; a
- * group of choices the page does not offer (fewer than two values) is no constraint; a saved item carries its record's
- * id and site path; Enter in the name field closes the sheet without opening it again.
+ * «Προϊόντα συλλογής» are not ported, as D-060 for the taps); the photograph of a chosen colour, its words and the
+ * article's address are the server's (inc/tile-category.php, afoideli_tiles_dress()); a group of choices the page does
+ * not offer (fewer than two values) is no constraint; a saved item carries its record's id and site path; Enter in the
+ * name field closes the sheet without opening it again; «Περισσότερα» is a link to the next page of the list, which
+ * this script turns into the design's button; a request that fails says so and keeps what the page shows.
  */
 (() => {
   "use strict";
   const root = document.querySelector(".tiles");
   const AFD = window.AFD;
-  if (!root || !AFD) return;
+  if (!root || !AFD || !AFD.listing) return;
   const one = (selector, node = root) => node.querySelector(selector);
   const all = (selector, node = root) => [...node.querySelectorAll(selector)];
-  const norm = value => value.toLowerCase().normalize("NFD").replace(/×|χ/g, "x").replace(/[^\p{L}\p{N}]+/gu, "");
-  const words = { of: root.dataset.of || " / ", columns: root.dataset.columns || "", remove: root.dataset.remove || "" };
+  const words = { of: root.dataset.of || " / ", columns: root.dataset.columns || "", remove: root.dataset.remove || "", failed: root.dataset.failed || "" };
+  const client = AFD.listing(root);
+  const batch = Number(root.dataset.batch) || 24;
   const sheet = one("#criteria");
   const query = one("#query");
   const active = one(".tiles-active");
   const chips = one(".ad-chiprow");
   const status = one("#updates");
   const empty = one("#empty");
+  const emptyWords = one("p", empty).textContent;
   const switchView = one("button", empty);
   const controls = all("[data-open]");
-  const galleries = (() => {
-    const block = document.getElementById("tiles-photos");
-    try {
-      const value = block ? JSON.parse(block.textContent) : {};
-      return value && typeof value === "object" ? value : {};
-    } catch {
-      return {};
-    }
-  })();
-  // The site path of a link: its address without the site's own path and the final slash.
+  // The site path of a link: its address without the site's own path and the final slash, with its query.
   const homePath = (() => {
     try {
       return new URL(String(AFD.config && AFD.config.home || location.origin)).pathname.replace(/\/+$/u, "");
@@ -47,33 +46,30 @@
   })();
   const sitePath = link => {
     const path = link.pathname.startsWith(homePath + "/") ? link.pathname.slice(homePath.length) : link.pathname;
-    return path.replace(/\/$/u, "") || "/";
+    return (path.replace(/\/$/u, "") || "/") + link.search;
   };
-  const filters = all(".tiles-group").map(node => {
-    const choices = all(".ad-check", node).map(row => {
-      const input = one("input", row);
-      const text = one("span", row).textContent;
-      return { row, input, id: Number(input.value), text, term: norm(text) };
-    });
-    return {
-      node, choices, key: node.dataset.key, button: one(".tiles-fold", node),
-      body: one("[role=group]", node), search: one("input[type=search]", node),
-      list: one(".tiles-options", node), empty: one("p", node)
-    };
-  });
-  const facet = key => filters.find(f => f.key === key);
 
-  // One group per source format. Each holds a surface, a size, then only
-  // colours linked to this row. Numbers point into this page's checkbox lists.
-  // Zero means no evidence. Separate uncoded palette entries stay separate.
+  // The chosen values of each group: the server's id of a choice and its words, for the chip.
+  const chosen = { maker: new Map(), colour: new Map(), surface: new Map(), size: new Map() };
+  const filters = all(".tiles-group").map(node => ({
+    node, key: node.dataset.key, button: one(".tiles-fold", node),
+    body: one("[role=group]", node), search: one("input[type=search]", node),
+    list: one(".tiles-options", node), empty: one("p", node), total: 0, loaded: 0
+  }));
+  const facet = key => filters.find(f => f.key === key);
+  const selection = () => {
+    const picked = { q: query ? query.value.trim() : "" };
+    for (const f of filters) picked[f.key] = [...chosen[f.key].keys()];
+    return picked;
+  };
+
   function readCard(node) {
     const link = one("h3 a", node);
     const brand = one(".ad-card__brand", node).textContent;
     const id = node.dataset.id;
     const kind = node.classList.contains("ad-card--model") ? "model" : "collection";
     const name = link.textContent;
-    const path = sitePath(link);
-    const item = { id, kind, name, brand, href: path };
+    const item = { id, kind, name, brand, href: sitePath(link) };
     const img = one(".ad-media img", node);
     if (img) item.image = img.src;
     const save = one("#save").content.firstElementChild.cloneNode(true);
@@ -81,40 +77,24 @@
     save.setAttribute("aria-label", save.getAttribute("aria-label") + " · " + name);
     one(".ad-card__media", node).append(save);
     if (AFD.saved) AFD.saved.toggle(save, { item });
-    // A record that documents nothing has one empty group: it shows until a colour, a surface or a size is chosen.
-    const rows = (node.dataset.options || "0,0").split(";").map(line => {
-      const [surface = 0, size = 0, ...colour] = line.split(",").map(Number);
-      return { surface, size, colour };
-    });
-    const card = { node, link, name, brand, rows, term: norm(brand + " " + name),
-      maker: Number(node.dataset.maker), set: node.dataset.set };
-    if (Array.isArray(galleries[id]) && img) {
-      card.gallery = galleries[id];
-      card.item = item;
-      card.original = { src: img.src, alt: img.alt, href: link.getAttribute("href"), path };
-    }
-    return card;
+    if (img && img.complete && !img.naturalWidth) pending(img);
+    return { node, link };
   }
 
   const views = all("[role=tab]").map(tab => {
     const panel = one("#" + tab.getAttribute("aria-controls"));
     const more = one(".tiles-more", panel);
-    const cards = all("article", panel).map(readCard);
     const grid = one(".ad-grid", panel);
     panel.setAttribute("role", "tabpanel");
     panel.setAttribute("aria-labelledby", tab.id);
     one("h2", panel).classList.add("ad-sr");
-    return { tab, panel, grid, more, cards, step: 0, limit: 0, matches: cards, name: one("h2", panel).textContent };
+    const total = Number(panel.dataset.total) || 0;
+    return { tab, panel, grid, more, link: one(".ad-btn", more), kind: panel.dataset.kind, cards: all("article", panel).map(readCard),
+      total, base: total, start: Number(panel.dataset.offset) || 0, step: 0, limit: 0, shown: 0, name: one("h2", panel).textContent };
   });
   if (!views.length) return;
-  const cards = views.flatMap(v => v.cards);
   let view = views[0];
-  const palettes = new Map(views[0].cards.map(card => [
-    card.set, new Map((card.node.dataset.samples || "").split(" ").filter(Boolean).map(pair => {
-      const at = pair.indexOf(":");
-      return [Number(pair.slice(0, at)), pair.slice(at + 1)];
-    }))
-  ]));
+
   // Only request samples that reach the open list. Equal colour names
   // across different ranges do not imply equal material samples.
   const colourList = facet("colour")?.list || null;
@@ -133,115 +113,40 @@
     }
   }, { root: colourList }) : null;
 
-  // The chosen numbers of each group; a group the page does not offer is empty, so no constraint.
-  function selected() {
-    const chosen = { maker: new Set(), colour: new Set(), surface: new Set(), size: new Set() };
-    for (const f of filters) chosen[f.key] = new Set(f.choices.filter(c => c.input.checked).map(c => c.id));
-    return chosen;
-  }
-
-  // A single colour may span more than one surface. Show a documented
-  // matching front view, and deep-link only if the article is unambiguous.
-  // An entry is [colour, photograph or 0, code, surface, size], numbers into the page's lists, 0 where unknown.
-  function showFinish(card, colour, surfaces, sizes) {
-    const { src, alt, href, path } = card.original;
-    const options = colour ? card.gallery.filter(([tone, , , surface, size]) =>
-      tone === colour && (!surface || !surfaces.size || surfaces.has(surface)) &&
-      (!size || !sizes.size || sizes.has(size))) : [];
-    const chosen = options.find(row => row[1]);
-    const frame = one(".ad-media", card.node);
-    const url = chosen ? (String(chosen[1]).startsWith("/") ? AFD.media(chosen[1]) : new URL(chosen[1], src).href) : src;
-    const suffix = options.length === 1 && options[0][2] ? "?cod=" + encodeURIComponent(options[0][2]) : "";
-    const signature = JSON.stringify([colour, chosen, suffix]);
-    if ((!card.signature && !colour) || signature === card.signature) return;
-    card.signature = signature;
-    card.link.setAttribute("href", href.split("?")[0] + suffix);
-    const item = { ...card.item, href: path + suffix };
-    if (colour && !chosen) delete item.image;
-    else item.image = url;
-    const save = one(".ad-savebtn", card.node);
-    if (save && AFD.saved) AFD.saved.toggle(save, { item });
-    if (colour && !chosen) {
-      // This model has photos of other finishes only.
-      const current = one("img", frame);
-      if (current) pending(current);
-      return;
+  // The choices of a group, as the server lists them for the selection: the values the other groups leave possible,
+  // and the chosen ones of this group. A long list arrives in pieces as it is scrolled.
+  function drawChoices(f, group, add) {
+    if (!add) {
+      f.list.replaceChildren();
+      f.loaded = 0;
     }
-    if (one("img", frame)?.src === url) return;
-    const img = new Image();
-    img.loading = "lazy";
-    img.decoding = "async";
-    const textOf = name => facet(name)?.choices.find(c => c.id === (name === "colour" ? colour : chosen[3]))?.text || "";
-    img.alt = chosen ? [card.name, textOf("colour"), chosen[3] ? textOf("surface") : ""].filter(Boolean).join(" · ") : alt;
-    img.src = url;
-    frame.classList.remove("ad-media--empty");
-    frame.replaceChildren(img);
-  }
-
-  // In one pass, find matching records and options consistent with every
-  // OTHER facet. A second maker or colour broadens only its own group.
-  function match() {
-    const { maker, colour, surface, size } = selected();
-    const term = query ? norm(query.value) : "";
-    const available = { maker: new Set(), colour: new Set(), surface: new Set(), size: new Set() };
-    const samples = new Map();
-    const found = new Set();
-    for (const card of cards) {
-      if (term && !card.term.includes(term)) continue;
-      const brandOK = !maker.size || maker.has(card.maker);
-      for (const row of card.rows) {
-        const colOK = !colour.size || row.colour.some(id => colour.has(id));
-        const surfaceOK = !surface.size || surface.has(row.surface);
-        const sizeOK = !size.size || size.has(row.size);
-        if (colOK && surfaceOK && sizeOK) {
-          available.maker.add(card.maker);
-          if (brandOK) found.add(card);
-        }
-        if (!brandOK) continue;
-        if (surfaceOK && sizeOK) for (const id of row.colour) {
-          available.colour.add(id);
-          const sample = palettes.get(card.set)?.get(id);
-          samples.set(id, samples.has(id) && sample !== samples.get(id) ? null : sample);
-        }
-        if (colOK && sizeOK) available.surface.add(row.surface);
-        if (colOK && surfaceOK) available.size.add(row.size);
+    for (const choice of group.choices) {
+      const row = one("#choice").content.firstElementChild.cloneNode(true);
+      const input = one("input", row);
+      input.value = String(choice.id);
+      input.checked = chosen[f.key].has(choice.id);
+      one("span", row).textContent = choice.text;
+      if (f.key === "colour" && choice.sample) {
+        row.dataset.sample = choice.sample;
+        swatches?.observe(row);
       }
+      f.list.append(row);
     }
-    for (const v of views) v.matches = v.cards.filter(c => found.has(c));
-    const tone = colour.size === 1 ? [...colour][0] : 0;
-    for (const card of views[1]?.matches || []) {
-      if (card.gallery) showFinish(card, tone, surface, size);
-    }
-    // A card a narrower choice no longer shows keeps the finish it showed until it shows again.
-    for (const f of filters) {
-      f.available = available[f.key];
-      if (f.key === "colour") {
-        for (const { row, id } of f.choices) {
-          const src = samples.get(id) || "";
-          if (src === (row.dataset.sample || "")) continue;
-          swatches?.unobserve(row);
-          one("img", row)?.remove();
-          row.dataset.sample = src;
-          if (src) swatches?.observe(row);
-        }
-      }
-      showChoices(f);
+    f.loaded += group.choices.length;
+    f.total = group.total;
+    f.empty.hidden = f.loaded > 0;
+  }
+  const opened = () => filters.find(f => !f.body.hidden);
+  async function loadChoices(f, add = false) {
+    try {
+      const answer = await client.ask({ ...selection(), group: f.key, find: f.search?.value.trim() || "", goff: add ? f.loaded : 0 }, "group");
+      if (answer && answer.group && answer.group.key === f.key) drawChoices(f, answer.group, add);
+    } catch {
+      status.textContent = words.failed;
     }
   }
-
-  function showChoices(f) {
-    const term = norm(f.search?.value || "");
-    let visible = 0;
-    let count = 0;
-    for (const choice of f.choices) {
-      const { row, input, id } = choice;
-      const show = input.checked || (f.available.has(id) && choice.term.includes(term));
-      if (row.hidden === show) row.hidden = !show;
-      if (input.checked) count++;
-      if (show) visible++;
-    }
-    one("small", f.button).textContent = count ? "(" + count + ")" : "";
-    f.empty.hidden = visible > 0;
+  function countChosen() {
+    for (const f of filters) one("small", f.button).textContent = chosen[f.key].size ? "(" + chosen[f.key].size + ")" : "";
   }
 
   // Keep the size for each view and screen width when following a look link.
@@ -259,7 +164,7 @@
       catch { preferences.set(key, 0); }
     }
     // Keep small look pages compact, even if a single collection matches.
-    const start = Math.min(initial, Math.max(4, v.cards.length));
+    const start = Math.min(initial, Math.max(4, v.base));
     const clamp = n => Math.max(min, Math.min(max, n));
     const count = clamp(clamp(preferences.get(key) || start) + change);
     if (change) {
@@ -283,15 +188,45 @@
     });
   }
 
+  // How many cards a view shows: whole rows, at least one step, never more than the list holds from where it starts.
+  const wanted = v => Math.min(v.total - v.start, Math.max(v.step, Math.ceil(v.limit / v.columns) * v.columns));
+
   function showPage(v) {
     // Round up to full rows without changing the amount requested by Load more.
-    const rows = Math.ceil(v.limit / v.columns);
-    const shown = new Set(v.matches.slice(0, Math.max(v.step, rows * v.columns)));
-    v.shown = shown.size;
-    for (const card of v.cards) card.node.hidden = !shown.has(card);
-    v.more.hidden = v.matches.length <= v.step;
-    one("button", v.more).hidden = v.matches.length <= v.shown;
-    one("span", v.more).textContent = shown.size + words.of + v.matches.length;
+    const want = wanted(v);
+    v.shown = Math.min(want, v.cards.length);
+    v.cards.forEach((card, index) => { card.node.hidden = index >= v.shown; });
+    const left = v.total - v.start;
+    v.more.hidden = left <= v.step;
+    v.link.hidden = left <= v.shown;
+    one("span", v.more).textContent = (v.start + v.shown) + words.of + v.total;
+    // The rest of what this view should show is not on the page yet: ask for it.
+    if (want > v.cards.length) fill(v);
+  }
+
+  // Appends the next cards of a view until it holds what it should show.
+  async function fill(v) {
+    if (v.filling) return;
+    v.filling = true;
+    v.grid.setAttribute("aria-busy", "true");
+    try {
+      while (wanted(v) > v.cards.length && v.start + v.cards.length < v.total) {
+        const answer = await client.ask({ ...selection(), views: v.kind, offset: v.start + v.cards.length, limit: batch }, "more-" + v.kind);
+        const part = answer && answer.views && answer.views[v.kind];
+        if (!part || !part.count) break;
+        for (const node of client.nodes(part.html)) {
+          node.hidden = true;
+          v.grid.append(node);
+          v.cards.push(readCard(node));
+        }
+      }
+    } catch {
+      status.textContent = words.failed;
+    }
+    v.filling = false;
+    v.grid.removeAttribute("aria-busy");
+    showPage(v);
+    remember();
   }
 
   function chip(text, remove) {
@@ -312,32 +247,91 @@
     for (const v of views) {
       v.tab.setAttribute("aria-selected", String(view === v));
       v.tab.tabIndex = view === v ? 0 : -1;
-      one("span", v.tab).textContent = v.matches.length;
+      one("span", v.tab).textContent = v.total;
       v.panel.hidden = view !== v;
       showPage(v);
     }
-    empty.hidden = view.matches.length > 0;
-    const other = views.find(v => v !== view && v.matches.length);
+    one("p", empty).textContent = emptyWords;
+    empty.hidden = view.total > 0;
+    const other = views.find(v => v !== view && v.total);
     switchView.hidden = !other;
     switchView.textContent = other ? other.tab.textContent : "";
     const counts = views.map(v => v.tab.textContent).join(" · ");
     const summary = [...chips.children].map(c => c.textContent).join(" · ");
-    status.textContent = [summary, counts, !empty.hidden && one("p", empty).textContent].filter(Boolean).join(" · ");
+    status.textContent = [summary, counts, !empty.hidden && emptyWords].filter(Boolean).join(" · ");
     one(".tiles-actions p").textContent = counts;
+    remember();
   }
 
-  function update() {
-    match();
-    for (const v of views) v.limit = 0;
+  // The selection, the open view and how far each list is open, kept with this history entry.
+  function remember() {
+    client.save({
+      q: query ? query.value : "",
+      chosen: Object.fromEntries(Object.entries(chosen).map(([key, map]) => [key, [...map]])),
+      view: views.indexOf(view),
+      limits: views.map(v => v.shown),
+      filtered: filtered,
+      y: window.scrollY
+    });
+  }
+
+  // Asks the server for the selection's cards and totals, and for the open group's choices with them. The lists start
+  // again from their first card. Stale answers never arrive here (the client drops them).
+  let filtered = false;
+  async function refresh() {
+    const picked = selection();
+    const open = opened();
+    for (const v of views) v.grid.setAttribute("aria-busy", "true");
+    let answer = null;
+    let failed = false;
+    try {
+      answer = await client.ask({ ...picked, views: views.map(v => v.kind), offset: 0, limit: batch,
+        group: open ? open.key : "", find: open?.search?.value.trim() || "" });
+    } catch {
+      failed = true;
+    }
+    if (!answer && !failed) return false;
+    for (const v of views) v.grid.removeAttribute("aria-busy");
+    if (failed) {
+      one("p", empty).textContent = words.failed;
+      empty.hidden = false;
+      switchView.hidden = true;
+      status.textContent = words.failed;
+      return false;
+    }
+    filtered = Boolean(picked.q) || filters.some(f => chosen[f.key].size);
+    for (const v of views) {
+      const part = answer.views[v.kind];
+      v.grid.replaceChildren(...client.nodes(part ? part.html : ""));
+      v.cards = all("article", v.grid).map(readCard);
+      v.total = Number(answer.totals[v.kind]) || 0;
+      v.start = 0;
+      v.limit = 0;
+    }
+    if (open && answer.group) drawChoices(open, answer.group, false);
+    render();
+    return true;
+  }
+
+  function drawChips() {
     chips.replaceChildren();
     if (query && query.value.trim()) chip(query.value.trim(), () => { query.value = ""; });
     for (const f of filters) {
-      for (const choice of f.choices) {
-        if (choice.input.checked) chip(choice.text, () => { choice.input.checked = false; });
+      for (const [id, text] of chosen[f.key]) {
+        chip(text, () => {
+          chosen[f.key].delete(id);
+          const input = all("input[type=checkbox]", f.list).find(node => Number(node.value) === id);
+          if (input) input.checked = false;
+        });
       }
     }
     active.hidden = !chips.childElementCount;
-    render();
+    countChosen();
+  }
+
+  function update() {
+    drawChips();
+    return refresh();
   }
 
   function select(v) {
@@ -354,13 +348,25 @@
       event.preventDefault();
       select(keys[event.key] || v);
     });
-    one("button", v.more).addEventListener("click", () => {
-      const next = v.matches[v.shown];
+    // «Περισσότερα» is the link to the next page of the list. Here it opens the next rows in place.
+    v.link.setAttribute("role", "button");
+    const more = async event => {
+      event.preventDefault();
+      const from = v.shown;
       v.limit = v.shown + v.step;
       showPage(v);
-      next.link.focus({ preventScroll: true });
-      next.node.scrollIntoView({ block: "start" });
+      if (wanted(v) > v.cards.length) await fill(v);
+      const next = v.cards[from];
+      if (next) {
+        next.link.focus({ preventScroll: true });
+        next.node.scrollIntoView({ block: "start" });
+      }
       status.textContent = v.name + " " + one("span", v.more).textContent;
+      remember();
+    };
+    v.link.addEventListener("click", more);
+    v.link.addEventListener("keydown", event => {
+      if (event.key === " ") more(event);
     });
   }
   switchView.addEventListener("click", () => select(views.find(v => v !== view)));
@@ -369,7 +375,8 @@
     if (query) query.value = "";
     for (const f of filters) {
       if (f.search) f.search.value = "";
-      for (const c of f.choices) c.input.checked = false;
+      chosen[f.key].clear();
+      for (const input of all("input[type=checkbox]", f.list)) input.checked = false;
     }
   }
   for (const button of all("[data-clear]")) {
@@ -385,8 +392,8 @@
       f.body.hidden = f.key !== key;
       f.button.setAttribute("aria-expanded", String(!f.body.hidden));
       if (f.search) f.search.value = "";
-      showChoices(f);
       f.list.scrollTop = 0;
+      if (!f.body.hidden) loadChoices(f);
     }
   }
   for (const f of filters) {
@@ -395,8 +402,16 @@
       f.button.scrollIntoView({ block: "nearest", behavior: "instant" });
     });
     f.search?.addEventListener("input", () => {
-      showChoices(f);
-      f.list.scrollTop = 0;
+      client.later("find", () => {
+        loadChoices(f);
+        f.list.scrollTop = 0;
+      });
+    });
+    // The rest of a long list, as its end comes into view.
+    f.list.addEventListener("scroll", () => {
+      if (f.loaded < f.total && f.list.scrollTop + f.list.clientHeight > f.list.scrollHeight - 200) {
+        client.later("rest-" + f.key, () => loadChoices(f, true), 60);
+      }
     });
   }
   for (const control of controls) {
@@ -413,9 +428,19 @@
     for (const control of controls) control.setAttribute("aria-expanded", "false");
   });
   sheet.addEventListener("change", event => {
-    if (event.target.type === "checkbox") update();
+    if (event.target.type !== "checkbox") return;
+    const f = facet(event.target.closest(".tiles-group").dataset.key);
+    const id = Number(event.target.value);
+    if (event.target.checked) chosen[f.key].set(id, one("span", event.target.closest(".ad-check")).textContent);
+    else chosen[f.key].delete(id);
+    update();
   });
-  query?.addEventListener("input", update);
+  // Typing waits a moment before it asks; the chip follows the field at once.
+  query?.addEventListener("input", () => {
+    drawChips();
+    for (const v of views) v.grid.setAttribute("aria-busy", "true");
+    client.later("query", refresh);
+  });
   // Enter in the name field closes the sheet. Its default is held back: focus returns to the button that opened the
   // sheet, and the same key would press it and open the sheet again (as it does on the proposal's page).
   query?.addEventListener("keydown", event => {
@@ -454,7 +479,6 @@
   root.addEventListener("error", event => {
     if (event.target instanceof HTMLImageElement && event.target.closest(".ad-card__media")) pending(event.target);
   }, true);
-  for (const img of all(".ad-card__media img")) if (img.complete && !img.naturalWidth) pending(img);
 
   const strip = one(".tiles-looks");
   const toggle = one(".tiles-toggle");
@@ -488,9 +512,39 @@
     if (!toggle.hidden) expandLooks(false);
   }
 
+  // Back from a card's page, or a reload: the selection, the view and the opened rows of this history entry.
+  async function restore(saved) {
+    if (query) query.value = saved.q || "";
+    for (const f of filters) {
+      for (const [id, text] of saved.chosen?.[f.key] || []) chosen[f.key].set(Number(id), String(text));
+    }
+    view = views[saved.view] || views[0];
+    views.forEach(v => sizeGrid(v));
+    drawChips();
+    if (saved.filtered || filters.some(f => chosen[f.key].size) || (query && query.value.trim())) {
+      if (!await refresh()) return;
+    } else {
+      render();
+    }
+    await Promise.all(views.map((v, index) => {
+      v.limit = Math.max(0, Number(saved.limits?.[index]) || 0);
+      showPage(v);
+      return wanted(v) > v.cards.length ? fill(v) : null;
+    }));
+    if (saved.y) window.scrollTo(0, saved.y);
+  }
+
   root.classList.add("ready");
-  views.forEach(v => sizeGrid(v));
-  update();
+  const saved = client.load();
+  if (saved) {
+    try { history.scrollRestoration = "manual"; } catch { /* The browser places the page itself. */ }
+    restore(saved);
+  } else {
+    views.forEach(v => sizeGrid(v));
+    drawChips();
+    render();
+  }
+  addEventListener("pagehide", remember);
   fitLooks();
   document.fonts?.ready.then(fitLooks);
   let width = root.clientWidth;

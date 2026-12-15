@@ -5,7 +5,10 @@
  * those of the approved proposal (docs/design/proposals/tile-category/), so that its script ports without changing this
  * markup; every text and number comes from the records, every interface word from afoideli_tiles_labels() or the site's
  * messages. Without script the page is complete: every collection and every product of the page is a card with a link
- * to its own page, in this HTML, and the looks are plain links.
+ * to its own page, and the looks are plain links. The first HTML holds a bounded batch of each list (the budgets file's
+ * `batch`); the rest of a list is behind the plain link under it, …/page/2 and on, which the script turns into the
+ * «Περισσότερα» of the design (D-103). The filter sheet's choices are fetched when a group is opened: none is in this
+ * HTML.
  *
  * The proposal's review dialog is not printed: in WordPress every card opens its own page (as D-060 for the taps).
  *
@@ -19,37 +22,11 @@ defined( 'ABSPATH' ) || exit;
 $afoideli_tiles_m = $afoideli_tiles;
 $afoideli_tiles_l = $afoideli_tiles_m['labels'];
 
-/**
- * A card's picture in its frame, or the frame's placeholder with its words.
- *
- * @param array  $picture afoideli_tiles_picture().
- * @param string $frame   The frame's classes.
- * @param bool   $first   Whether it is the first picture of the page (loaded at once).
- * @param string $pending «Εικόνα σε αναμονή».
- */
-$afoideli_tiles_media = static function ( $picture, $frame, $first, $pending ) {
-	if ( '' === $picture['url'] ) {
-		echo '<div class="ad-media ' . esc_attr( $frame ) . ' ad-media--empty"><span class="ad-media__msg">' . esc_html( $pending ) . '</span></div>';
-		return;
-	}
-	echo '<div class="ad-media ' . esc_attr( $frame ) . '"><img src="' . esc_url( $picture['url'] ) . '"';
-	if ( $picture['width'] > 0 && $picture['height'] > 0 ) {
-		echo ' width="' . esc_attr( (string) $picture['width'] ) . '" height="' . esc_attr( (string) $picture['height'] ) . '"';
-	}
-	echo ' alt="' . esc_attr( $picture['alt'] ) . '"';
-	echo $first ? ' fetchpriority="high" loading="eager"' : ' loading="lazy"';
-	echo ' decoding="async"';
-	if ( '' !== $picture['position'] ) {
-		echo ' style="object-position:' . esc_attr( $picture['position'] ) . '"';
-	}
-	echo '></div>';
-};
-
-$afoideli_tiles_lists = $afoideli_tiles_m['lists'];
-$afoideli_tiles_first = true;
+$afoideli_tiles_v     = $afoideli_tiles_m['views'];
+$afoideli_tiles_lists = $afoideli_tiles_m['offered'];
 $afoideli_tiles_close = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"></path></svg>';
 $afoideli_tiles_plus  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v13M3.5 10h13"></path></svg>';
-?><main id="main" class="site-main" data-afd="EnquirySiteProvider" data-afd-i="0"><div class="tiles ad-wrap" data-of="<?php echo esc_attr( $afoideli_tiles_l['of'] ); ?>" data-columns="<?php echo esc_attr( $afoideli_tiles_l['columns'] ); ?>" data-remove="<?php echo esc_attr( $afoideli_tiles_l['remove'] ); ?>">
+?><main id="main" class="site-main" data-afd="EnquirySiteProvider" data-afd-i="0"><div class="tiles ad-wrap" data-of="<?php echo esc_attr( $afoideli_tiles_l['of'] ); ?>" data-columns="<?php echo esc_attr( $afoideli_tiles_l['columns'] ); ?>" data-remove="<?php echo esc_attr( $afoideli_tiles_l['remove'] ); ?>" data-failed="<?php echo esc_attr( $afoideli_tiles_l['failed'] ); ?>" data-listing="<?php echo esc_url( $afoideli_tiles_m['listing']['url'] ); ?>" data-build="<?php echo esc_attr( (string) $afoideli_tiles_m['listing']['build'] ); ?>" data-sub="<?php echo esc_attr( $afoideli_tiles_m['listing']['sub'] ); ?>" data-lang="<?php echo esc_attr( $afoideli_tiles_m['lang'] ); ?>" data-batch="<?php echo esc_attr( (string) $afoideli_tiles_m['batch'] ); ?>">
 <nav class="crumb" aria-label="<?php echo esc_attr( $afoideli_tiles_m['trail'] ); ?>"><ol>
 	<li class="crumb-parent"><a href="<?php echo esc_url( afoideli_url( $afoideli_tiles_m['home']['path'] ) ); ?>"><?php echo esc_html( $afoideli_tiles_m['home']['label'] ); ?></a></li><?php if ( null !== $afoideli_tiles_m['look'] ) : ?><li class="crumb-parent"><a href="<?php echo esc_url( afoideli_url( $afoideli_tiles_m['base'] ) ); ?>"><?php echo esc_html( $afoideli_tiles_m['name'] ); ?></a></li><?php endif; ?>
 	<li aria-current="page"><span><?php echo esc_html( null === $afoideli_tiles_m['look'] ? $afoideli_tiles_m['name'] : $afoideli_tiles_m['look']['name'] ); ?></span></li>
@@ -74,14 +51,14 @@ $afoideli_tiles_plus  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="t
 </div>
 <div class="tiles-tools tiles-js">
 	<div class="tiles-tabs" role="tablist" aria-label="<?php echo esc_attr( $afoideli_tiles_l['views'] ); ?>">
-		<button type="button" id="by-collections" role="tab" aria-selected="true" aria-controls="collections" tabindex="0"><?php echo esc_html( $afoideli_tiles_l['collections'] ); ?> <span class="type-caption"><?php echo esc_html( (string) count( $afoideli_tiles_m['collections'] ) ); ?></span></button>
-		<?php if ( array() !== $afoideli_tiles_m['products'] ) : ?>
-		<button type="button" id="by-products" role="tab" aria-selected="false" aria-controls="products" tabindex="-1"><?php echo esc_html( $afoideli_tiles_l['products'] ); ?> <span class="type-caption"><?php echo esc_html( (string) count( $afoideli_tiles_m['products'] ) ); ?></span></button>
+		<button type="button" id="by-collections" role="tab" aria-selected="true" aria-controls="collections" tabindex="0"><?php echo esc_html( $afoideli_tiles_l['collections'] ); ?> <span class="type-caption"><?php echo esc_html( (string) $afoideli_tiles_v['collection']['total'] ); ?></span></button>
+		<?php if ( $afoideli_tiles_v['product']['total'] > 0 ) : ?>
+		<button type="button" id="by-products" role="tab" aria-selected="false" aria-controls="products" tabindex="-1"><?php echo esc_html( $afoideli_tiles_l['products'] ); ?> <span class="type-caption"><?php echo esc_html( (string) $afoideli_tiles_v['product']['total'] ); ?></span></button>
 		<?php endif; ?>
 	</div>
 	<div class="tiles-shortcuts">
 		<?php foreach ( AFOIDELI_TILES_FACETS as $afoideli_tiles_facet ) : ?>
-			<?php if ( array() !== $afoideli_tiles_lists[ $afoideli_tiles_facet ] ) : ?>
+			<?php if ( ! empty( $afoideli_tiles_lists[ $afoideli_tiles_facet ] ) ) : ?>
 		<button type="button" class="ad-btn" data-open="<?php echo esc_attr( $afoideli_tiles_facet ); ?>" aria-controls="criteria" aria-expanded="false" aria-haspopup="dialog"><?php echo esc_html( $afoideli_tiles_l[ $afoideli_tiles_facet ] ); ?></button>
 			<?php endif; ?>
 		<?php endforeach; ?>
@@ -97,35 +74,20 @@ $afoideli_tiles_plus  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="t
 	<p class="type-body-lg"><?php echo esc_html( $afoideli_tiles_l['empty'] ); ?></p>
 	<button type="button" class="ad-btn" hidden></button>
 </div>
-<section class="tiles-panel" id="collections" aria-labelledby="collections-heading">
+<section class="tiles-panel" id="collections" aria-labelledby="collections-heading" data-kind="collection" data-total="<?php echo esc_attr( (string) $afoideli_tiles_v['collection']['total'] ); ?>" data-offset="<?php echo esc_attr( (string) $afoideli_tiles_v['collection']['offset'] ); ?>">
 	<h2 class="ad-h3" id="collections-heading"><?php echo esc_html( $afoideli_tiles_l['collections'] ); ?></h2>
 	<div class="ad-grid ad-grid--collections">
-<?php foreach ( $afoideli_tiles_m['collections'] as $afoideli_tiles_c ) : ?>
-<article class="ad-card ad-card--collection" data-id="<?php echo esc_attr( $afoideli_tiles_c['id'] ); ?>" data-set="<?php echo esc_attr( $afoideli_tiles_c['id'] ); ?>" data-maker="<?php echo esc_attr( (string) $afoideli_tiles_c['maker'] ); ?>" data-options="<?php echo esc_attr( $afoideli_tiles_c['options'] ); ?>"<?php echo '' !== $afoideli_tiles_c['samples'] ? ' data-samples="' . esc_attr( $afoideli_tiles_c['samples'] ) . '"' : ''; ?>>
-	<div class="ad-card__media">
-	<?php
-	$afoideli_tiles_media( $afoideli_tiles_c['picture'], 'ad-media--4x5', $afoideli_tiles_first && '' !== $afoideli_tiles_c['picture']['url'], $afoideli_tiles_l['pending'] );
-	$afoideli_tiles_first = $afoideli_tiles_first && '' === $afoideli_tiles_c['picture']['url'];
-	?>
+<?php afoideli_tiles_print_cards( $afoideli_tiles_v['collection']['cards'], $afoideli_tiles_l, true ); ?>
 	</div>
-	<div class="ad-card__body"><p class="ad-card__brand" id="brand-<?php echo esc_attr( $afoideli_tiles_c['id'] ); ?>"><?php echo esc_html( $afoideli_tiles_c['brand']['name'] ); ?></p><h3 class="ad-card__name"><a aria-describedby="brand-<?php echo esc_attr( $afoideli_tiles_c['id'] ); ?>" href="<?php echo esc_url( afoideli_url( $afoideli_tiles_c['path'] ) ); ?>"><?php echo esc_html( $afoideli_tiles_c['name'] ); ?></a></h3><?php if ( '' !== $afoideli_tiles_c['summary'] ) : ?><p class="ad-card__desc"><?php echo esc_html( $afoideli_tiles_c['summary'] ); ?></p><?php endif; ?><?php if ( array() !== $afoideli_tiles_c['facts'] ) : ?><ul class="ad-facts"><?php foreach ( $afoideli_tiles_c['facts'] as $afoideli_tiles_f ) : ?><li><?php echo esc_html( $afoideli_tiles_f ); ?></li><?php endforeach; ?></ul><?php endif; ?></div>
-</article>
-<?php endforeach; ?>
-	</div>
-	<div class="tiles-more" hidden><button type="button" class="ad-btn"><?php echo esc_html( $afoideli_tiles_l['more_c'] ); ?></button><span class="ad-caption"></span></div>
+	<div class="tiles-more"<?php echo '' === $afoideli_tiles_v['collection']['next'] ? ' hidden' : ''; ?>><a class="ad-btn" <?php echo '' !== $afoideli_tiles_v['collection']['next'] ? 'href="' . esc_url( afoideli_url( $afoideli_tiles_v['collection']['next'] ) ) . '"' : 'role="button" tabindex="0"'; ?>><?php echo esc_html( $afoideli_tiles_l['more_c'] ); ?></a><span class="ad-caption"><?php echo esc_html( ( $afoideli_tiles_v['collection']['offset'] + count( $afoideli_tiles_v['collection']['cards'] ) ) . $afoideli_tiles_l['of'] . $afoideli_tiles_v['collection']['total'] ); ?></span></div>
 </section>
-<?php if ( array() !== $afoideli_tiles_m['products'] ) : ?>
-<section class="tiles-panel" id="products" aria-labelledby="products-heading">
+<?php if ( $afoideli_tiles_v['product']['total'] > 0 ) : ?>
+<section class="tiles-panel" id="products" aria-labelledby="products-heading" data-kind="product" data-total="<?php echo esc_attr( (string) $afoideli_tiles_v['product']['total'] ); ?>" data-offset="<?php echo esc_attr( (string) $afoideli_tiles_v['product']['offset'] ); ?>">
 	<h2 class="ad-h3" id="products-heading"><?php echo esc_html( $afoideli_tiles_l['products'] ); ?></h2>
 	<div class="ad-grid ad-grid--models">
-<?php foreach ( $afoideli_tiles_m['products'] as $afoideli_tiles_p ) : ?>
-<article class="ad-card ad-card--model" data-id="<?php echo esc_attr( $afoideli_tiles_p['id'] ); ?>" data-set="<?php echo esc_attr( $afoideli_tiles_p['set'] ); ?>" data-maker="<?php echo esc_attr( (string) $afoideli_tiles_p['maker'] ); ?>" data-options="<?php echo esc_attr( $afoideli_tiles_p['options'] ); ?>">
-	<div class="ad-card__media"><?php $afoideli_tiles_media( $afoideli_tiles_p['picture'], 'ad-media--1x1' . ( $afoideli_tiles_p['contain'] ? ' ad-media--contain' : '' ), false, $afoideli_tiles_l['pending'] ); ?></div>
-	<div class="ad-card__body"><p class="ad-card__brand" id="brand-<?php echo esc_attr( $afoideli_tiles_p['id'] ); ?>"><?php echo esc_html( $afoideli_tiles_p['line'] ); ?></p><h3 class="ad-card__name"><a aria-describedby="brand-<?php echo esc_attr( $afoideli_tiles_p['id'] ); ?>" href="<?php echo esc_url( afoideli_url( $afoideli_tiles_p['path'] ) ); ?>"><?php echo esc_html( $afoideli_tiles_p['name'] ); ?></a></h3><?php if ( '' !== $afoideli_tiles_p['type'] ) : ?><p class="ad-card__type ad-tech"><?php echo esc_html( $afoideli_tiles_p['type'] ); ?></p><?php endif; ?></div>
-</article>
-<?php endforeach; ?>
+<?php afoideli_tiles_print_cards( $afoideli_tiles_v['product']['cards'], $afoideli_tiles_l ); ?>
 	</div>
-	<div class="tiles-more" hidden><button type="button" class="ad-btn"><?php echo esc_html( $afoideli_tiles_l['more_p'] ); ?></button><span class="ad-caption"></span></div>
+	<div class="tiles-more"<?php echo '' === $afoideli_tiles_v['product']['next'] ? ' hidden' : ''; ?>><a class="ad-btn" <?php echo '' !== $afoideli_tiles_v['product']['next'] ? 'href="' . esc_url( afoideli_url( $afoideli_tiles_v['product']['next'] ) ) . '"' : 'role="button" tabindex="0"'; ?>><?php echo esc_html( $afoideli_tiles_l['more_p'] ); ?></a><span class="ad-caption"><?php echo esc_html( ( $afoideli_tiles_v['product']['offset'] + count( $afoideli_tiles_v['product']['cards'] ) ) . $afoideli_tiles_l['of'] . $afoideli_tiles_v['product']['total'] ); ?></span></div>
 </section>
 <?php endif; ?>
 <dialog class="tiles-sheet" id="criteria" aria-modal="true" aria-labelledby="filters-title">
@@ -139,7 +101,7 @@ $afoideli_tiles_plus  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="t
 		</label>
 		<?php foreach ( AFOIDELI_TILES_FACETS as $afoideli_tiles_facet ) : ?>
 			<?php
-			if ( array() === $afoideli_tiles_lists[ $afoideli_tiles_facet ] ) {
+			if ( empty( $afoideli_tiles_lists[ $afoideli_tiles_facet ] ) ) {
 				continue;
 			}
 			?>
@@ -149,11 +111,7 @@ $afoideli_tiles_plus  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="t
 				<?php if ( 'maker' !== $afoideli_tiles_facet ) : ?>
 				<label class="ad-field"><span class="ad-field__label"><?php echo esc_html( $afoideli_tiles_l['search_options'] ); ?></span><input class="ad-input" type="search" autocomplete="off"></label>
 				<?php endif; ?>
-				<div class="tiles-options">
-				<?php foreach ( $afoideli_tiles_lists[ $afoideli_tiles_facet ] as $afoideli_tiles_at => $afoideli_tiles_choice ) : ?>
-				<label class="ad-check"><input type="checkbox" value="<?php echo esc_attr( (string) ( $afoideli_tiles_at + 1 ) ); ?>"><span><?php echo esc_html( $afoideli_tiles_choice['text'] ); ?></span></label>
-				<?php endforeach; ?>
-				</div>
+				<div class="tiles-options"></div>
 				<p class="ad-body-sm" hidden><?php echo esc_html( $afoideli_tiles_l['no_options'] ); ?></p>
 			</div>
 		</div>
@@ -165,9 +123,7 @@ $afoideli_tiles_plus  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="t
 		<button type="button" class="ad-btn" data-apply><?php echo esc_html( $afoideli_tiles_l['apply'] ); ?></button>
 	</div>
 </dialog>
-<?php if ( array() !== $afoideli_tiles_m['photos'] ) : ?>
-<script type="application/json" id="tiles-photos"><?php echo wp_json_encode( $afoideli_tiles_m['photos'], AFOIDELI_JSON_FLAGS ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the flags escape <, > and &. ?></script>
-<?php endif; ?>
+<template id="choice"><label class="ad-check"><input type="checkbox"><span></span></label></template>
 <template id="pending"><span class="ad-media__msg"><?php echo esc_html( $afoideli_tiles_l['pending'] ); ?></span></template>
 <template id="save"><button type="button" class="ad-savebtn site-savebtn" aria-label="<?php echo esc_attr( $afoideli_tiles_l['save'] ); ?>" aria-pressed="false"><?php echo $afoideli_tiles_plus; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button></template>
 </div>

@@ -3,7 +3,9 @@
 This family draws the tiles category and one page for each of its looks that holds a collection, in Greek and in
 English: every collection and every product whose category is `tiles`, as cards with links to their own pages, with a
 line of looks, a card size, two views and filters by maker, colour, surface, size and a name. It was designed on all
-148 tile collections and 551 tile products, with Florim SensiTerre as the example collection.
+148 tile collections and 551 tile products, with Florim SensiTerre as the example collection. From version 2 (D-103,
+D-105) it reads the shared listing system: the first HTML holds a bounded batch of each list, and every card is
+reached through plain links; part 4 says what loads when.
 
 | Item | Entry |
 | --- | --- |
@@ -29,6 +31,8 @@ is decided in his words, and each stays his to change: by a new decision, then a
   design's two sentences are its suggestion for them.
 - The title, the description and the structured data (D-097).
 - This lock's shape, with no records of its own (D-062, D-099), below.
+- From version 2, the points D-105 marks as awaiting him: the wording of the plain links and of a later page's title,
+  the line a failed request shows, and which of 8 and 9 products he means for Terracotta → Florim → Mattone.
 - The proposal's questions, built as drawn: Collections is the view the page opens on; one line of short look names;
   the four filters and the name in one sheet, with a shortcut to each group on a wide screen; the card size by + and
   −, kept for the tab session.
@@ -106,13 +110,22 @@ this family also:
 
 One template draws every page of the family. Its files, in the data file's `layout.files`:
 
+- `web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php`: the family's listing mapping
+  (D-104, D-105): which records are its cards, each card's values and evidence, the search key, the look, the order.
+  The rules of D-094 and D-096 live here and are run once, at import;
 - `web/wp-content/themes/afoideli/inc/tile-category.php`: the route through the filter `afoideli_family_route`, a look
-  with no collection Not found, the records of the category and its looks, the page's model (each card's evidence,
-  the lists, the order), the head and the structured data;
+  with no collection Not found, the pages of each list, the page's model read from the listing tables, a card made
+  ready to print (its address, its facts in words, the photograph of a chosen colour), the head and the structured
+  data;
 - `web/wp-content/themes/afoideli/views/tile-category.php`: the page's main element, the proposal's markup;
+- `web/wp-content/themes/afoideli/views/tile-category-card.php`: one card's markup, printed in the first HTML and in
+  every later answer;
 - `web/wp-content/themes/afoideli/assets/css/tile-category.css`: its sheet, the proposal's but for its review dialog;
-- `web/wp-content/themes/afoideli/assets/js/tile-category.js`: its script, which reads only the page's HTML and its
-  JSON block of finish photographs.
+- `web/wp-content/themes/afoideli/assets/js/tile-category.js`: its script, which asks the server for each selection
+  and draws the answer; it compares nothing itself.
+
+The shared listing code is not this lock's: the plugin's `inc/listing.php` and `inc/listing-build.php`, and the
+theme's `assets/js/catalogue-listing.js`. A change there is retested on every listing family (`npm run test:wp`).
 
 They call the tile collection's small readers (`afoideli_tc_text()`, `afoideli_tc_media()`, `afoideli_tc_nbsp()`,
 `afoideli_tc_mm()`) and do not copy them: a change to those under the tile collection's lock reaches this page too.
@@ -136,8 +149,10 @@ Phone: the proposal's layout at 390 px. Wide screen: from 1,051 px.
 | 8 | Assistance band | Always | At the production stage a line still «[PLACEHOLDER] …» is left out; the link stays | Under the lists | Under the lists |
 
 With script, the two `h2` of the lists are hidden from sight and the tabs name them. Without script the page reads in
-full: every collection and product card and link is in the HTML, the closed sheet holds the lists, and no control
-that needs the script shows.
+full: the first 24 cards of each list are in the HTML, and under each list a plain link, with the list's own words and
+its count («Περισσότερες συλλογές», «24 από 148»), leads to the next page of that list, `…/page/2/` for the collections
+and `…/products/page/2/` for the products, and so to every card (D-103, D-104, D-105). No control that needs the script
+shows. The filters' choices are not in the HTML: they are fetched when a group is opened.
 
 ### Frames and grids
 
@@ -198,16 +213,17 @@ D-008). A record that the schema accepts gives a card; a card with less shows le
 | Title | `{Category} · Αφοί Δελή`, and on a look's page `{Look} · {Category} · Αφοί Δελή` (`· Afoi Deli` in English): «Πλακάκια · Αφοί Δελή», «Όψη terracotta · Πλακάκια · Αφοί Δελή», "Terracotta look · Tiles · Afoi Deli" | The terms of the category and the look | Verified on the build's test site, in both languages, on All, Terracotta and Bricklane (pull request #38). The pattern is not answered in words (D-097, D-099) |
 | Description | The heading, the counts of the two views and the makers: «Πλακάκια: 148 συλλογές και 551 προϊόντα των Ceramica Sant'Agostino, Florim, Kronos, Mutina, Provenza και WOW Design.» | The terms, the records listed | Verified the same way: with one maker and no product, «Πλακάκια · Bricklane: 1 συλλογή των Kronos.» Not answered in words (D-097) |
 | The one h1 and the headings under it | `h1` the category, with the look's name; `h2` Συλλογές with an `h3` per collection; `h2` Προϊόντα with an `h3` per product, where the page has one; `h2` Φίλτρα in the closed sheet; `h2` the band's title; in the HTML before any script | The terms, the records, the settings | Verified: one `h1` and the outline in both languages, on All, Terracotta and Bricklane |
-| Canonical address and the page's other language | The page's own address, without a query; `hreflang` `el`, `en` and `x-default` (the Greek), for each language whose page holds a collection | The terms and the records in each language | Verified on the test site |
+| Canonical address and the page's other language | The page's own address, without a query; `hreflang` `el`, `en` and `x-default` (the Greek), for each language whose page holds a collection. A later page of a list is its own page: its own canonical address, the title «{Category} · Συλλογές, σελίδα 2 · Αφοί Δελή», and the same page of the other language where that language's list is as long (D-104, D-105) | The terms and the listing tables in each language | Verified on the test site; the later pages verified on 15 December 2026 (`tests/wp/suites/tile-category.mjs`) |
 | Indexing and the sitemap | `noindex, nofollow` (robots meta and `X-Robots-Tag`) while the theme's stage is not production; filters never in an address. In the sitemap: both languages and every populated look, no query | The theme's stage (`afoideli_stage()`) | `noindex` verified on the test site, at the stage `review`. The production case has not been seen; which setting decides is open question 18. Sitemap decided: it does not exist yet |
 | An empty look | No link; its address answers Not found in both languages | The records in each language | Verified: Wallpaper, and on a site with fewer records Wood and Metal |
-| Structured data | A `CollectionPage` (name, description, url, inLanguage, image) whose `mainEntity` is an `ItemList` of the page's collections, each by «Maker Name» and address, and a `BreadcrumbList` matching the trail. No `Product`, offer, price, availability, rating or code; the products are not listed | The terms, the description, the first collection's card, the collections | Verified as far as this: parsed and read against the page, 148 items on All, 4 on Terracotta, 1 on Bricklane, each a link on the page. No validator has run. The type is not answered in words (D-097) |
+| Structured data | A `CollectionPage` (name, description, url, inLanguage, image) whose `mainEntity` is an `ItemList` of the collections this page shows, each by «Maker Name», address and place in the whole list, `numberOfItems` the whole list's length (D-105; before version 2, every collection on one page), and a `BreadcrumbList` matching the trail. No `Product`, offer, price, availability, rating or code; the products are not listed | The terms, the description, the first collection's card, the collections | Verified as far as this: parsed and read against the page, 148 items on All, 4 on Terracotta, 1 on Bricklane, each a link on the page. No validator has run. The type is not answered in words (D-097) |
 | Pictures | `img` with `width`, `height` and alternative text; the first collection's picture loaded at once and preloaded with high priority, every other lazily. `og:image` the first collection's card | `media.card` of each record | Verified: 678 `img` on All, none missing an attribute, only the first not lazy |
 | Links to the page and from it | To each look's page, each collection page, each product page | The terms, `slug` | Verified: 148 collection and 551 product links on All, in both languages. Without Polylang Pro an English link to a page the theme does not draw yet answers 301 to the Greek page |
 | `llms.txt` | Not this family's: the site's, later | – | Decided: it does not exist yet |
 
-The facts are in the HTML the server sends: every card with its name, maker, facts or line, and link, and every
-choice of the filters in the closed sheet. Filtering, paging and the card size need the script and change no address.
+The facts are in the HTML the server sends: each card of a page with its name, maker, facts or line, and link, and
+every card of the category on some page of its list, reached by plain links. Filtering and the card size need the
+script and change no address; a selection of filters has no address of its own and is never a link.
 
 ### The questions the page answers
 
@@ -226,6 +242,60 @@ Not settled, as for the tile collection (open question 17 of `docs/STATE.md`). T
 1,440 px in both languages, its title and description, its structured data in a validator, and its place in the
 sitemap, once after each new tile collection or look is imported. No validator has been reached from the build's
 machine, and the sitemap does not exist yet.
+
+## 4. What loads when, and its budgets
+
+The family's declaration under `docs/rules/performance.md` (D-103). Page type: `category`. Its data file's `page` and
+`listing` hold what the check reads.
+
+### The data it reads
+
+Only the listing tables, through `afoideli_listing_list()`, `afoideli_listing_subs()`, `afoideli_listing_slice()`,
+`afoideli_listing_all_choices()` and `afoideli_listing_choice_words()`, and the terms of the category and its looks.
+No request reads a record. The record fields the mapping reads at import are the data file's `listing.reads`; the
+check holds them against the mapping and the record schemas.
+
+### The first HTML, and what comes later
+
+| In the first HTML | Fetched when asked |
+| --- | --- |
+| The page's head tags and structured data | |
+| The line of looks, the tabs with their counts, the shortcut of each group the page offers | |
+| The first 24 collections and the first 24 products, each with its picture, words and link | The next 24 of a list, when «Περισσότερα» needs them |
+| A plain link to the next page of each list | |
+| The closed sheet, with each offered group's heading and no choice | A group's choices, 200 at a time, when the group is opened or searched |
+| | The cards, counts and remaining choices of a selection |
+| | The photograph of a chosen colour: in the cards of the answer, never as a list in the page |
+
+### When data is missing
+
+| Missing | The page |
+| --- | --- |
+| A record's card picture | The dot-grid frame with «Εικόνα σε αναμονή»; the card stands after the pictured ones |
+| A summary, a type, a size, a thickness | The line is left out; nothing is written in its place |
+| Colours, surfaces and sizes | No facts on the card; the card shows until a colour, a surface or a size is chosen |
+| A finish's own photograph, with a colour chosen | The first photograph of the colour the record holds; none: «Εικόνα σε αναμονή» |
+| A translation | The Greek the record holds; none is made up |
+| A group with fewer than two values on a page | The group is not offered |
+| A look with no collection | No link, and its address is Not found |
+| The listing tables (never built, or built by another version of the mapping) | The family does not answer: the pack's page or Not found, as before the family existed. `wp afd verify` fails |
+| A request that fails | «Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.», and the cards stay |
+
+### Caches
+
+A page and an answer of the route are the same for every visitor. They are stale when a build of the family is
+published: after an import or a retirement that changed a tile record, a brand, a page's publication, or the mapping.
+The import then empties the caches (`docs/runbook.md`, "The listing tables"). The saved list never reaches the server.
+
+### Budgets and tests
+
+The `category` budgets of `config/budgets.json`, with no exception. Measured on 15 December 2026 on a local WordPress
+with no page cache: `docs/perf/2026-12-15-tile-category.md`.
+
+| Test | Holds |
+| --- | --- |
+| `tests/php/tile-category.test.php` | The mapping on small records: a card's values, rows that keep a colour with its own size, the fallbacks, the order |
+| `tests/wp/suites/tile-category.mjs` | On a WordPress: a new maker, collection and product; a changed finish and picture; a moved collection; a retirement; 400 finishes; a record without a picture; every list crawled by its plain links; the head tags; the budgets that need no browser |
 
 ## Changing this lock
 
