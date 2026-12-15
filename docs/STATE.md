@@ -1,5 +1,19 @@
 # State
 
+Updated 2026-12-15 at 01:10 Athens time, on the branch `tap-product-build`: **the tap product page is built, steps 2
+to 6, in draft pull request #33, for the owner** (D-073, D-074 to D-089). An independent check of the build found
+faults a customer would see; they are fixed (D-085 to D-089): one choice per product in a request, the generated line
+ending with a line break, chips that name the product, the title's second line only where siblings establish an
+arrangement (6 products, where 121 had a stray feature), visible names for finishes without a swatch, neutral and
+corrected labels, `?fin[]=` refused with the notice, and a safer `finish-photos` script. GPT's design, merged by the owner as #32, now
+draws all 256 tap products in both languages from their records: the photograph that follows the chosen finish (its
+own photograph, else the product's own picture, else the placeholder, never another finish's), the projection with
+its siblings, the eleven finishes with their references, the comparison, the parts, the specifications and flow table,
+the files with a multi-file request, the variations, the collection's room and the request band. The owner's three
+Greek terms are in the tap records and sidecars (180 strings, D-074). The finish collection rule is in the draft lock
+`docs/locks/tap-product.md` and in `scraping/README.md`. The pilot's ten other finish photographs wait for his
+computer (D-075). The pause of D-072 holds for every other family.
+
 Updated 2026-12-14 at 21:45 Athens time, on the branch `pause-overview`: **a pause** (D-072). The owner stops after
 this evening's work and looks at the whole site in a separate session, for an overview, before any new family starts.
 This evening: the three designs of D-040 were built and locked, the tile product sheet (#23, lock #27, D-047), the
@@ -167,6 +181,14 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 | Check | Result |
 | --- | --- |
+| The review's fixes (D-085 to D-089), on `tap-product-build`, 15 December 2026, same test site | `npm run check`: 1,252 records no problems, 5 locks no problems, 97 test files and 1,448 tests pass. `php -l` on the 54 PHP files: no errors. Without script, 512 pages: no problem. With script, 1,024 loads at 390 and 1440 px: no console error, no sideways scroll, 2,687 finishes clicked, none wrong. The pilot: 77 checks × 4 runs, none failed. The review's points, scripted (36 checks, none failed, Greek and English): the page chip names the product; «Πληροφορίες» attaches Chrome, then gold replaces it (one finish chip, one generated line, in the specification's form), copper replaces gold with the typed «Please call me» kept on its own line, the same request again changes nothing, a file request keeps one chip; the generated line ends with a line break; `?fin[]=chrome`, `?fin%5B%5D=chrome`, an unknown and a repeated `fin` give the notice from the server and the script; the notice reads «Εμφανίζεται το φινίρισμα Ανοξείδωτος χάλυβας.»; the title's second line on the pilot, a rosettes product, a spout and a Fima product; Fima's six finishes show their names, no sideways scroll; the pilot's swatched palette unchanged. A chip of another product stays when this product's finish changes. The h1's second line: 6 products with an arrangement, against 121 before. The 146 pages of other families: the same bytes as before the fixes |
+| The tap product page's build (D-074 to D-084), on `tap-product-build`, 15 December 2026: a test site of its own (WordPress 7.2, SQLite, Polylang 3.9.3 free, `WP_ENVIRONMENT_TYPE` staging, all records: 1,247 created, 0 failed; after the terms, 104 updated, then 0 created, 0 updated; `wp afd verify` passes with its one warning), Chrome 158 without a window | `npm run check`: 1,252 records no problems; 5 locks no problems (`tap-product` a draft); 97 test files, 1,445 tests pass. `php -l` on the 54 PHP files of the theme and the plugin: no errors. `node scripts/tap-greek-terms.ts --check`: nothing would change |
+| All 256 tap products, both languages, without script | 512 pages answer 200 from the template: one `h1` each; every finish's name and reference of the record in the HTML; every `img` with `width`, `height` and alt; canonical without a query; `hreflang` el, en, x-default; `noindex, nofollow` in meta and `X-Robots-Tag`; one JSON-LD block that parses and names no offer, price, availability, rating, GTIN, SKU or `ProductGroup` |
+| All 256 tap products, both languages, 390 and 1440 px, with script, pictures held back | 1,024 page loads: no console error, no sideways scroll, the script's opening finish equal to the server's; on the 256 Greek pages at 390 px all 2,687 finishes clicked, each giving its own photograph, else the product's own picture, else the placeholder, the caption only under its own photograph, its reference, and `?fin=` |
+| The pilot, scripted, Greek and English at 390 and 1440 px | 77 checks in each of the four runs, none failed: each of the eleven finishes (picture or placeholder, alt, caption, name, reference, address, the other language's link, the sibling link); the saved item; «Ζητήστε πληροφορίες» (chip and message line with 50 P6 E013B + 4400M111A, once; repeated adds nothing); two files (count (2), two lines); the comparison (opening pair, the opposing value disabled, Escape applies nothing and returns focus, reopening keeps the second, «Επιλογή» applies gold); the viewer (opens, Escape, focus back); `?fin=matt-copper-pvd`, `?fin=nope`, `fin` twice; the arrow keys through the finishes; the server's language links keep `?fin=` |
+| Requests, mail recorded by a test-only must-use plugin, not sent | Sent and named from the records: the pilot in Matt British Gold PVD with two files (Greek), in Matt Copper PVD with two files (English), Treemme Aurelia's product with its files. The resolver refuses an unknown finish, `fin` twice and `?doc=` on a product; a tile product's article is named as before |
+| Other pages with the build | 146 pages (the six tap collections, the taps category, 13 tile collections, 31 tile products, 20 products of other categories, the homes, a brand, each in both languages) are the same bytes as with `main`'s theme on the same records but for the files' `?ver=` (the two checkouts' file times) |
+| The pilot beside the proposal (`npm run preview`), 390 and 1440 px, Greek and English | The same sections, frames and sizes: at 1440 px the photograph 702 × 582 px on both sides (Greek: the proposal's 614 px tall, its type line on two lines), the panel 594 px wide, the palette 76 px; the build's pages 3,317 / 3,331 px tall against 3,260 / 3,243 (Greek / English), the specifications taller. At 390 px: 4,398 / 4,350 against 4,256 / 4,206. The differences are listed under "The tap product's differences from the proposal" |
 | `npm run locks:pin` on the tap collection, on `tap-collection-lock`, 14 December 2026 | `locks:pin: tap-collection is locked (version 1, D-058, 2026-12-14): 6 files pinned in docs/locks/tap-collection.json` |
 | `npm run check` after that pin | `content:check: 1252 files, no problems (stage: review)`; `locks:check: product-sheet is locked (version 1, D-047): 6 files pinned`; `locks:check: tap-category is locked (version 1, D-068): 6 files pinned`; `locks:check: tap-collection is locked (version 1, D-058): 6 files pinned`; `locks:check: tile-collection is locked (version 2, D-038): 6 files pinned`; `locks:check: 4 lock(s), no problems`; `Test Files  95 passed (95)`, `Tests  1440 passed (1440)`. The six tap collections all hold the lock's `publish.requires`, read by a script; none is published. The digest was tried on the four digested tap collections and stopped before writing anything: Slide, Snap and Veloce at their first picture, Aurelia at its catalogue's extracted text, neither of which is in the repository |
 | `npm run locks:pin` on the tile product sheet, on `product-sheet-lock`, 14 December 2026 | `locks:pin: product-sheet is locked (version 1, D-047, 2026-12-14): 6 files pinned in docs/locks/product-sheet.json` |
@@ -359,6 +381,14 @@ Say these plainly to the owner. None of them has run.
   not hold, such as `/en/collections/fima-slide/`, answers 301 to the Greek one, as every English post does without
   Pro); `wp afd verify` (the plugin did not change, and the test site holds only the taps' records).
 
+- **The tap product page (D-074 to D-084).** Seen in Chrome without a window only: not on a phone, by touch, in Safari or
+  Firefox, or with a screen reader. The preview link of #33 was not opened by the session. No structured-data
+  validator. No real email. «Αντιγραφή κωδικών» was tried only through the script's clipboard path in Chrome without a
+  window, not by hand. The digest was not run (it reads the makers' pictures, not in the repository): the terms were
+  applied to the sidecars and records by script, and a later digest of those four collections should give the same
+  Greek. The pilot's ten finish photographs were not fetched (Fantini's picture host is not reachable here); the
+  steps for his computer were not run. `scripts/finish-photos.ts` was run on test fixtures only.
+
 - **The tap collection page (D-050 to D-057).** Seen in Chrome without a window only: not on a phone, by touch, in
   Safari or Firefox, or with a screen reader. The preview link of its pull request was not opened by the session. No
   structured-data validator. No real email. «Αντιγραφή» was tried only where the browser refused the clipboard (the
@@ -367,10 +397,11 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
+- **The tap product page's build**, pull request #33 (draft), branch `tap-product-build`: for the owner to look at and
+  merge; then its lock (step 7). Its draft lock is the one draft `npm run check` allows.
+
 - **The tap collection's lock**, on the branch `tap-collection-lock`, in its pull request, open for the owner. Until
   it is merged no other family is merged (`docs/locks/README.md`).
-- **The tap product sheet has no design.** The owner wants it designed anew, in a session of its own (D-040). Until
-  it is built, a tap product keeps the page it has.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
 
@@ -491,6 +522,43 @@ owner, in the pull request.
 8. **Only on other records:** finishes that cannot be chosen, discs without a swatch, more than two photographs, groups
    of bidet and bath, a model without a picture (D-055).
 
+## The tap product's differences from the proposal
+
+Seen at 390 and 1440 px, in Greek and in English, script on, the build on the test site beside the proposal in the
+stand. For the owner, in the pull request.
+
+1. **The photograph of every finish but Chrome.** The proposal loaded ten photographs from Fantini's host; the records
+   hold only Chrome's, so the build shows the placeholder under the other ten, with their names and references (D-075).
+   The comparison's panes do the same.
+2. **The picture's framing.** Contained with the 8% inset for every maker; the mixer stands smaller than the proposal's,
+   and Matt White's white ground and Mokka's offset are not built (D-077).
+3. **The path** keeps «5002E013B+4400M111A» whatever the finish; the proposal changed it to Fantini's variant reference
+   (D-076).
+4. **The title line** reads «Επίτοιχη μπαταρία νιπτήρα · Με πλακέτα» (the record's type and, established by its
+   siblings, its arrangement); the proposal's «Εντοιχιζόμενη μπαταρία νιπτήρα με ενιαία πλακέτα» was its own sentence
+   (D-085).
+5. **The records' words, not the proposal's:** «Προβολή στομίου» for «Προβολή από τον τοίχο»; «Εξωτερικό τμήμα» for
+   «Εξωτερικό μέρος»; the specifications as the records hold them («Χειρολαβή · Κυλινδρική χειρολαβή με μοχλό»,
+   «Φυσίγγιο · Παραδοσιακό φυσίγγιο», «Βαλβίδα εκκένωσης · Χωρίς βαλβίδα εκκένωσης», «Συνδέσεις · Είσοδοι 1/2''»), with
+   «Τοποθέτηση» added and the features «E013B+M111A - 20 cm» and «Ενσωματωμένο φίλτρο» as lines; the files' labels as
+   the records hold them («Οδηγίες συναρμολόγησης - Εξωτερικό τμήμα», «Στοιχεία προϊόντος», «Φύλλο ανταλλακτικών του
+   είδους»). The owner's three terms are in (D-074); the cartridge and the waste keep the records' words (a question).
+6. **The flow table** keeps the maker's decimal points in Greek (2.32, not 2,32; `docs/rules/content.md`), its row label
+   is the record's («Παροχή (l/min) ανά πίεση (bar)») with no «Πίεση (bar)» header cell, and its source line is the
+   record's whole sentence.
+7. **The variations** name their rows «Με πλακέτα», «Με ροζέτες» and the header «Nostromo · Επίτοιχη μπαταρία νιπτήρα»
+   (the proposal: «Με ενιαία πλακέτα», «Με ξεχωριστές ροζέτες», «Nostromo · Νιπτήρας»); the rosettes row shows the
+   15 cm product's picture (the proposal: the 20 cm one). The room has no caption: the record has none.
+8. **The request band's chips** read «Fantini Nostromo 5002E013B+4400M111A» for the page and «Fantini Nostromo
+   5002E013B+4400M111A · <finish> · <references>» for the chosen finish, one per product (D-086); the proposal's
+   «Fantini Nostromo · 20 cm · Με ενιαία πλακέτα» was its own. The primary action reads «Enquire» in English, not
+   "Enquire about this mixer" (D-088).
+9. **The comparison** opens on Chrome and the next finish with a photograph, else the next finish (Matt Black today),
+   not on Matt British Gold PVD (D-082).
+10. **Only on other records:** the record's `summary` under the designer, the articles sold separately and
+    `scope.separate` under the parts (D-081), a single reference «Κωδικός <maker>» where no part is included, the
+    key fact «Code» as the reference where no finish prints one, a projection without links.
+
 ## The theme
 
 The owner's theme is here as the baseline (D-016). It prints the pages of the 13 pilot collections from its pack
@@ -498,21 +566,21 @@ and shows everything else as plain WordPress posts in its frame. Four families r
 templates: the tile collection page, built (D-030), locked (D-037) and changed once since by the owner's decision
 (D-038, version 2 of its lock); the taps category page, built (D-060) and locked (D-068); and the tile product sheet,
 built (D-041) and locked (D-047); and the tap collection page, built (D-050) and locked (D-058, once this lock is
-merged). The rest is the work of `docs/page-workflow.md`,
+merged). The tap product page is built (D-074), awaiting the owner in #33. The rest is the work of `docs/page-workflow.md`,
 one family at a time. Nothing in
 `afoideli-wp-theme` was changed, and from now on nothing is: all work happens here (D-018).
 
 ## Next three steps
 
-1. **The overview, with the owner, in a session of its own** (D-072): where the site stands as a whole. Phase 1's gate
-   (staging: a host and Polylang Pro), the four locked families and the categories still drawn by the pack, the open
-   questions below, the picture store, the order of the remaining categories. Nothing new starts before it.
-2. **The tap product sheet's three designs** (D-069, D-070), when he resumes: GPT, Gemini and a Claude session, each on
-   its own branch (`design/tap-product-gpt`, `-gemini`, `-claude`), in `docs/design/proposals/tap-product/`; suggested
-   pilot `fantini-nostromo-5002e013b-4400m111a`.
-3. **For each next category, what to collect first** (D-072): part 1 of its lock written ahead, the scraping, then the
-   design. Before that for taps: the digest learns a model's designer and built-in part, then Nostromo and Octo X are
-   collected again, and Treemme and Fima probably scraped again (D-069).
+1. **The owner looks at pull request #33 and the screenshots, and answers** the questions 35 to 38 below; then merges
+   it. Straight after, the tap product's lock (step 7): `docs/locks/tap-product.md` completed and pinned on his
+   approval.
+2. **The pilot's ten finish photographs, on his computer** (D-075): the steps in `docs/design/pages/TAP_PRODUCT.md`,
+   "The pilot's ten finish photographs", then a pull request. And the finish collection rule applied when Nostromo and
+   Octo X are collected again, and Treemme and Fima scraped again (D-069), so that each finish of each model has its
+   own photograph.
+3. **The overview, with the owner, in a session of its own** (D-072): where the site stands as a whole, before any other
+   family starts.
 
 Also waiting: the open points of the tap collection (D-058, below), the taps category (D-068) and the tile product
 sheet (D-047), each approved as built and his to change.
@@ -647,6 +715,20 @@ Staging does not block the design work.
 34. **Sanitary** (D-072): his words were that sanitary "is quite complete information wise". Read as: its collection is
     not defined again. Whether its pages are kept as the pack draws them, or designed anew on the information it has,
     is his to say.
+35. **The cartridge and the waste in Greek** (D-074): the proposal suggests «Μηχανισμός ανάμειξης» for «Φυσίγγιο» and
+    «Βαλβίδα νιπτήρα» for «Βαλβίδα εκκένωσης». They are GPT's words, not his, so they are not applied. Apply them, or
+    keep the records' words?
+36. **The reach of the three terms** (D-074): applied to the Greek of all tap records and the four tap sidecars, for the
+    built-in part, the aerator and the plate as nouns; not to «Εντοιχιζόμενη μπαταρία» (the mixer itself), not to
+    «Εξωτερικό τμήμα», not outside the taps. Right?
+37. **The pilot's ten finish photographs** (D-075): his steps; and whether every hand-kept tap product should get them
+    the same way before Nostromo is collected again.
+39. **Data questions seen on the tap product pages** (record data, not changed): Treemme Aurelia's products have English
+    names in both languages («Concealed bath/shower mixer») and types such as «Νιπτήρας», «Μπανιέρα» (a use, not a
+    type); Fima's finish names are in capitals in English («BRUSHED BLACK CHROME»). Collect or write them again?
+38. **The tap product's build choices** (D-076 to D-089): the path, the framing, the arrangement, the siblings and the
+    variations, the marks, the separate articles, the opening finish and the comparison, the title, description and
+    structured data, the request band; and the differences from the proposal listed above.
 
 - **The taps category (D-060 to D-067)**, listed in its pull request: the cards' facts where the proposal's lines are
   not in the records (D-061), the order and the uses' pictures (D-063), the assistance band's placeholders and the

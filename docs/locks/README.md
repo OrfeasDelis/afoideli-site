@@ -66,7 +66,7 @@ For each category, the locks of the pages that show its collections. A page with
 | Category | Locks to read |
 | --- | --- |
 | `tiles` | `tile-collection.md`, the collection's page (D-037); `product-sheet.md`, the page of each tile product (D-047), which says what to collect for a product by either road, decor rows or product pages. The listings have no lock yet |
-| `taps` | `tap-collection.md`, the collection's page (D-058), which also says what to collect for its products as the page shows them, until the tap product sheet has a lock; `tap-category.md`, the category's page (D-068), which lists every tap collection and product. It has no records of its own and requires no field (D-062): what it reads is in its document. The tap product sheet (D-040) and the other listings have no lock yet |
+| `taps` | `tap-collection.md`, the collection's page (D-058), which also says what to collect for its products as the page shows them, until the tap product sheet has a lock; `tap-category.md`, the category's page (D-068), which lists every tap collection and product. It has no records of its own and requires no field (D-062): what it reads is in its document. `tap-product.md`, the page of each tap product (a draft with its build, D-074), whose first part holds the owner's finish collection rule: every finish configuration of every model, with the photograph of that exact fitting. The other listings have no lock yet |
 | Every other category of `content/taxonomy/categories.json` | None yet |
 
 ## What `npm run locks:check` checks

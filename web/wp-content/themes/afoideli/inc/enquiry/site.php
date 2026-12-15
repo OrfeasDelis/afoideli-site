@@ -95,6 +95,21 @@ function afoideli_enquiry_resolve( $path ) {
 			);
 		}
 	}
+	// A tap product's page and the product in one of its finishes are answered from its record (inc/tap-product.php,
+	// D-074), before the tap collection's resolver, which also names its collection's models.
+	if ( function_exists( 'afoideli_tp_enquiry_resolve' ) ) {
+		$found = afoideli_tp_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
+		if ( false === $found ) {
+			return null;
+		}
+		if ( is_array( $found ) ) {
+			return array(
+				'href'  => $english ? '/en' . $found['key'] : $found['key'],
+				'key'   => $found['key'],
+				'label' => $found['label'],
+			);
+		}
+	}
 	// A tap collection's page, a file of it, a model of it and a model in one of its finishes are answered from their
 	// records (inc/tap-collection.php, D-054).
 	if ( function_exists( 'afoideli_tapcoll_enquiry_resolve' ) ) {

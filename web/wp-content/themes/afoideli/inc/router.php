@@ -11,7 +11,8 @@
  * 3. A tile collection the plugin holds a published record for is drawn from that record (inc/tile-collection.php,
  *    D-030), at its address in both languages, with the same rules as a pack page below; it takes over from the pack.
  *    So do the taps category (inc/tap-category.php, D-060), a tile product (inc/product-sheet.php, D-042) and a tap
- *    collection (inc/tap-collection.php, D-050), through the filter afoideli_family_route.
+ *    collection (inc/tap-collection.php, D-050) and a tap product (inc/tap-product.php, D-074), through the filter
+ *    afoideli_family_route.
  *    A key of the language's index is a pack page: WordPress's own parsing and its main query are skipped, the answer
  *    is 200 and views/pack-page.php prints the record. An address not in its canonical form answers 301 to it (GET
  *    and HEAD), query kept. Other methods (a form posted back to the page) get the page as GET does, never a redirect

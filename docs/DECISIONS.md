@@ -9,6 +9,277 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-089 · 2026-12-15 · `finish-photos` records the maker's pictures under review unless the owner confirms the rights
+
+**Decided.** `scripts/finish-photos.ts` (D-075) no longer clears a picture's rights by itself: a picture is recorded
+`review` unless the run is given `--rights-confirmed`, which only the owner may decide (that he may publish the maker's
+pictures); then it is cleared on his statement of 2026-11-20, as the record's other pictures. It also stops, and changes
+nothing, when a file of the folder matches no finish of the product (a misspelling), unless `--allow-unmatched`, which
+leaves such files out with a warning; and when a target picture exists already, unless `--force`. It reads the
+extension in any letter case. Its test covers each. `scripts/tap-greek-terms.ts` now states its limits in its header
+(the capitalised article, genitives and plurals not handled, «πλάκα» replaced wherever it stands in tap text, the four
+sidecars it knows), so that it is not run blindly on a new collection.
+
+**Why.** An independent check of the build asked for it: a script must not decide the owner's rights, and must not
+fail silently on a misspelt file or write over a picture.
+
+**Who.** The build session, on the orchestrating session's review, **awaiting the owner**.
+
+## D-088 · 2026-12-15 · The tap product's labels, corrected
+
+**Decided.**
+
+1. **The primary action is «Ζητήστε πληροφορίες» / "Enquire"**, where the English was "Enquire about this mixer": the
+   family also draws towel holders, hooks and hoses.
+2. **The notice of a wrong address:** «Το φινίρισμα του συνδέσμου δεν αναγνωρίστηκε. Εμφανίζεται το φινίρισμα
+   <finish>.» / "This finish link is invalid. The <finish> finish is shown." The earlier «Εμφανίζεται το <finish>» asked
+   an article to agree with the finish's name («το Ανοξείδωτος χάλυβας»).
+3. **An array value, `?fin[]=chrome`, is an unknown finish**, with the notice, from the server and the script; it fell
+   back silently before.
+4. **The line shown without script** reads «<the external piece's label>: ο κωδικός δίπλα σε κάθε φινίρισμα.»
+   («Εξωτερικό τμήμα: …»), so that it uses the record's word for the part; it said «το εξωτερικό μέρος» beside the
+   label «Εξωτερικό τμήμα».
+
+**Who.** The build session, on the orchestrating session's review, **awaiting the owner**.
+
+## D-087 · 2026-12-15 · A finish without a swatch shows its name in view
+
+**Decided.** On a product whose finishes lack swatches (Fima's), the discs were identical dot grids with the words
+«Εικόνα σε αναμονή» and the names read aloud only, so a visitor could not tell them apart. Now such a finish is a round
+dot-grid disc of the same size as a swatch, with its name in view under it; the reference stays read aloud. A swatch
+that fails to load leaves its finish's name in view the same way. Finishes with swatches keep the proposal's palette.
+The proposal's notes: "Keep text if the sample fails."
+
+**Who.** The build session, on the orchestrating session's review, **awaiting the owner**.
+
+## D-086 · 2026-12-15 · One choice per product in a request, and the chip names the product
+
+**Decided.** Changes D-084 on the page's side; the server's answers are unchanged.
+
+1. **One choice per product.** A request from the page («Ζητήστε πληροφορίες», a file request, or the band's
+   «Πληροφορίες») replaces this product's earlier finish chip and the lines this page wrote for it; what the visitor
+   typed stays, and so do chips of other products. The same request again changes nothing. Before, choosing
+   «Πληροφορίες» (Chrome) then gold left two chips and two lines.
+2. **The generated lines end with a line break**, so that typing starts on a line of its own; before, typed text
+   joined «…4400M111A».
+3. **The chips name the product.** The page's chip reads «Fantini Nostromo 5002E013B+4400M111A», and a finish's
+   «Fantini Nostromo 5002E013B+4400M111A · Matt British Gold PVD · 50 P6 E013B + 4400M111A», as the specification's
+   acceptance case and the email say; they read «Nostromo» and «Matt British Gold PVD · 50 P6 E013B + 4400M111A». The
+   band's title stays «Ρωτήστε για το Nostromo». For this, `views/enquiry-band.php` (shared, not pinned) takes an optional
+   `chip`, the words of the page's chip where they are not the name the band asks about; the families that do not set
+   it print the same bytes as before (checked on 146 pages).
+
+The band's script has no call to remove a chip; the page presses the chip's own remove button, as a visitor would.
+
+**Who.** The build session, on the orchestrating session's review, **awaiting the owner**.
+
+## D-085 · 2026-12-15 · The title's second line is the type, and an arrangement only where siblings establish it
+
+**Decided.** This replaces D-078. The `h1`'s second line is the record's `type` alone. The product's arrangement (its
+first feature that names no number) is added after «·» only where the sibling logic of D-079 establishes it as what
+distinguishes the product from its siblings of the same type: two or more certain lines of its family, each named by its
+own arrangement. The variations table shows on the same condition, so a single line is said by the projection row only.
+An arrangement not established stays a line of the specifications.
+
+**What it gives.** On the 256 tap products: 6 carry an arrangement (Nostromo's wall mixers: «Με πλακέτα» 3, «Με ροζέτες»
+3), and 6 a variations table. D-078 had added a feature on 121 products, 24 different ones: «Μόνο το εξωτερικό τμήμα»
+44, «Χαμηλή περιεκτικότητα σε μόλυβδο» 15, «Ενσωματωμένο φίλτρο» 12, «Ανοίγει στο κρύο νερό» 7, and whole sentences.
+Projection links are unchanged (10 products); Nostromo's two wall spouts keep their links and lose their one-row table.
+
+**Who.** The build session, on the orchestrating session's review, **awaiting the owner**.
+
+## D-084 · 2026-12-15 · The request band names a tap product and the product in a finish from its record
+
+**Decided.** `inc/enquiry/site.php` asks the family (`afoideli_tp_enquiry_resolve()` in `inc/tap-product.php`) before
+the tap collection's resolver, which until now named the products of a tap collection. For every tap product, those of
+no collection included:
+
+| The request names | Checked | The email reads |
+| --- | --- | --- |
+| The page | A published tap product at that address, in that language | «Fantini Nostromo 5002E013B+4400M111A» |
+| The product in a finish, `?fin=<id>` | Exactly one `fin`, a finish of the record that is not `separate` or unavailable | «Fantini Nostromo 5002E013B+4400M111A · Matt British Gold PVD · 50 P6 E013B + 4400M111A» |
+
+Any other query names nothing and the request is refused. The words are those the tap collection gave a model (D-054),
+so a request from either page reads the same. A file request attaches the product in its finish and puts one line per
+file in the visitor's message, as the proposal does; no `?doc=` on a product (the proposal's notes: "Do not use a
+collection document parameter on a product").
+
+**Checked.** On the test site, mail recorded and not sent: the pilot in Matt British Gold PVD with two files (Greek),
+in Matt Copper PVD with two files (English), Treemme Aurelia's product with its files. Refused: an unknown finish, a
+`fin` twice, `?doc=`. A tile product's article and a tap collection's file request named as before.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-083 · 2026-12-15 · The tap product's title, description and structured data
+
+**Decided.** As the tile product sheet's (D-044), printed by the theme: the title `{Name} · {Collection} · {Brand} ·
+Αφοί Δελή` (`· Afoi Deli`), «5002E013B+4400M111A · Nostromo · Fantini · Αφοί Δελή»; the description the record's
+`summary` (223 of 256), else «{Name} · {Type} · {Collection} · {Brand}. {Projection label} {value}. Φινιρίσματα: …»;
+`seo` overrides both (no tap record holds it). The canonical address without a query, `hreflang` el, en and x-default,
+`og:image` the opening finish's own photograph else the product's own picture, `noindex` unless the stage is production
+and the record is published without `flags`. JSON-LD: an `ItemPage` whose `mainEntity` is a `Product` (name, url,
+`Brand`, `category` the type, image, a `description` only from `summary`) and a `BreadcrumbList`. No `Offer`, price,
+availability, rating, GTIN, finish code or `ProductGroup`: a finish is a selection on one page, not a variant page.
+
+**Not checked.** No structured-data validator could be reached; the JSON-LD of all 512 pages parses and was read
+against the page.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-082 · 2026-12-15 · The opening finish, and the comparison's second side
+
+**Decided.** Where the proposal opened on Chrome because it is the pilot's photographed finish, the rule is: the finish
+whose own photograph is the product's card; else the first finish with a photograph of its own; else the first. A
+valid `?fin=` opens on its finish from the server, without script; an unknown, unavailable or repeated one opens on the
+opening finish with the notice. The comparison opens on the chosen finish and the next finish with a photograph of its
+own, else the next finish (the proposal hard-coded Matt British Gold PVD, a record's value); reopening keeps the second
+while it differs. A pane whose finish has no photograph shows the placeholder, never the product's other picture and
+never the swatch in its place. The comparison is offered from two finishes on (242 products).
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-081 · 2026-12-15 · Articles sold separately are listed under the parts, never a finish
+
+**Decided.** A product's `finishes[]` entries with `separate` (Fima's other handles and rosettes, 53 products) are not
+choices: they are listed under the parts, under the record's own group line («Για άλλη λαβή, παραγγέλνεται χωριστά ο
+κωδικός F1420_ _»), each with its name and code. Each line of `scope.separate` stands under the pair of references, as
+the record writes it. The proposal has none (the pilot holds none); its notes ask to "preserve separate, included and
+pictured-only distinctions". The tile product sheet leaves such articles out (D-043, point 11); here they are the
+handles a buyer chooses, so they are shown.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-080 · 2026-12-15 · A finish's mark is the middle of its code where every code of the product has three parts
+
+**Decided.** The small mark under a swatch («02», «P6») is the middle part of the finish's reference where every finish
+of the product prints its reference in three parts and those middle parts differ; else no mark. It shows on the 42
+Nostromo products. The tap collection derives its marks across the collection (D-052); a product's page reads only its
+own record.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-079 · 2026-12-15 · Which products are a tap's siblings by projection, and its variations
+
+**Decided.** The proposal linked the pilot to five products by hand ("Afoi Deli can confirm sibling groupings ... Omit
+the variations table on uncertain families"). The build reads them from the records, and shows nothing it cannot
+support:
+
+1. **A family**: published products of the same collection, printed type (`type.en`), key fact «Mounting» and built-in
+   part (`scope.included`). **A line**: the products of a family with the same arrangement (D-078).
+2. A line is **certain** when it holds two or more products, each with a spout projection, no two with the same one.
+3. The projection row links the product's own certain line; the variations table shows every certain line of its
+   family, the product's own first, one column per projection. A table of one unnamed line is not shown.
+4. A link carries the chosen finish (`?fin=`) only where the sibling's record lists it.
+
+Today 40 products show a projection, 10 of them with links: Nostromo's six wall mixers in two lines (plate,
+rosettes), its two wall spouts with an integrated aerator (Z294, 8430; 8431 prints no such feature, so it is not in
+their line) and Octo X's two built-in basin mixers (ZOX744, ZOX745). 8 show a table: the six wall mixers, and the two
+wall spouts as one row named by their feature «Ενσωματωμένο φίλτρο». Nostromo's three deck spouts, two of them 18,5 cm,
+are uncertain and get none.
+
+**Who.** The build session, **awaiting the owner**: an editorial grouping of his own needs a field.
+
+## D-078 · 2026-12-15 · A tap's arrangement is its first feature that names no number
+
+**Decided.** The proposal's title line «Εντοιχιζόμενη μπαταρία νιπτήρα με ενιαία πλακέτα» and its row labels «Με ενιαία
+πλακέτα», «Με ξεχωριστές ροζέτες» are its own wording. The page prints the record's `type` and, after «·», the product's
+arrangement: its first `features[]` entry with no digit («Με πλακέτα», «Με ροζέτες»); a measure or a code
+(«E013B+M111A - 20 cm», «h. 26,1 cm») is not one. The same words name the rows of the variations. The other features are
+lines of the specifications. No Greek sentence is composed.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-077 · 2026-12-15 · The tap's picture is contained in its frame, for every maker
+
+**Decided.** The proposal framed Fantini's pictures past their own white margins (`translate(-51%, -58.7%)`, Mokka's
+offset and Matt White's white ground set by finish id). A template names no record and no finish value, so every tap
+picture is contained in its frame with the system's 8% inset and multiplied onto the card ground
+(`docs/rules/design.md`, isolated products). The frame keeps the proposal's sizes (3:2 on a phone; the 6.5 / 5.5
+columns from 1051 px), so the mixer stands smaller than in the proposal, which the owner asked for: "I need the photo a
+bit smaller, it's disproportional to the rest of the page".
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-076 · 2026-12-15 · The path keeps the product's name
+
+**Decided.** The proposal printed Fantini's full variant reference in the path («50P6E013B+4400M111A») and changed it
+with the finish; no record holds it. The path's last item is the product's `name`, whatever the finish. Collecting the
+full reference of each configuration is part of the finish collection rule (D-073, point 5).
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-075 · 2026-12-15 · The pilot's ten finish photographs wait for the owner's computer
+
+**Decided.** The proposal paired the pilot's ten other finishes with Fantini's photographs of the exact fitting, loaded
+from Fantini's picture host for review (its notes, part 6). The build's machine cannot reach that host, and there is no
+upload token here (none is asked for). So the records stay truthful: only Chrome has a photograph, and choosing another
+finish on the pilot shows the placeholder, with the finish's name and reference. The template shows a finish's
+photograph the moment its record names one. `scripts/finish-photos.ts` (with its test) adds a hand-kept product's
+finish photographs from files named after the finishes; the steps for his computer are in
+`docs/design/pages/TAP_PRODUCT.md`, "The pilot's ten finish photographs", as SensiTerre's were.
+
+**Who.** The build session, **awaiting the owner**: he runs the steps, after looking at each picture.
+
+## D-074 · 2026-12-15 · The tap product page is built from GPT's design, and the owner's three Greek terms are in the records
+
+**Decided.**
+
+1. **One template draws every product whose record has `category: taps`** (or, without one, whose collection has):
+   256 products, at `/products/<slug>/` and `/en/products/<slug>/`. It takes over from the pack for Nostromo's 42 and
+   from WordPress's plain post for the other 214. Every other product keeps the page it had. It joins the router as the
+   other families do, through the filter `afoideli_family_route` (`afoideli_tp_family_route()`); `functions.php` loads
+   `inc/tap-product.php`, and the router's comment names it. No locked file changed.
+2. **The owner's terms** (D-073, point 5): «Φίλτρο» for the aerator, «Εντοιχισμένος μηχανισμός» for the built-in part,
+   «Πλακέτα» for the plate. The Greek of a digested tap collection comes from its sidecar's glossary and copy; that of
+   Fantini Nostromo and the hand-kept taps from their records. The digest cannot be run here (it reads the makers'
+   pictures, which are not in the repository), so `scripts/tap-greek-terms.ts` changed both: the Greek strings of the
+   four tap sidecars (Fima Slide 17, Fima Snap 2, Treemme Aurelia 1, Zucchetti Veloce 14) and the Greek half of every
+   `{ el, en }` pair of the tap records: 180 strings in 108 files (104 records, 4 sidecars). The maker's English is
+   unchanged. The built-in part changes gender with its article («ο εντοιχισμένος μηχανισμός παραγγέλνεται χωριστά»).
+   Not changed: the mixer's own adjective («Εντοιχιζόμενη μπαταρία ντους»), «Εξωτερικό τμήμα», anything outside the
+   taps. `node scripts/tap-greek-terms.ts --check` and its test keep them so.
+3. **Not applied:** «Μηχανισμός ανάμειξης» for the cartridge and «Βαλβίδα νιπτήρα» for the waste, the proposal's
+   suggestions, not his words. Asked of him.
+4. **The finish collection rule** is in the draft lock's first part (`docs/locks/tap-product.md`) and in
+   `scraping/README.md`, "Collecting a tap collection: every finish configuration".
+
+**The owner's words.** As D-073: "Αερατερ = φιλτρο / Σωμα εντοιχισμου = εντοιχισμενος μηχανισμος / Πλακα = πλακετα"; "We
+also need a rule to collect all configurations of finishes for the taps when we scrape collections."
+
+**Who.** The owner asked for the build and the terms; the reach of the terms and the build are the session's,
+**awaiting the owner**.
+
+## D-073 · 2026-12-14 · The tap product page: GPT's design is approved by its merge, and its build starts
+
+**Decided.**
+
+1. **GPT's proposal is the tap product page's design.** The owner merged pull request #32, "Design: tap-product
+   (GPT)", on 14 December 2026 at 23:20 Athens time, merge commit `4be3060`. Merging is the approval (step 1 of
+   `docs/page-workflow.md`).
+2. **The Gemini and the Claude proposals of D-069, point 4, are not made.** The session's reading, **awaiting the
+   owner**: he merged one proposal before the other two existed and then asked for its build, so the comparison he
+   planned is closed for this family. This replaces D-069, point 4, for `tap-product`; he can still ask either
+   designer for a section.
+3. **The pause of D-072, point 4, ends for this family.** The session's reading, **awaiting the owner**: he asked for
+   the build himself. The overview he wanted is still his to hold, and no other family starts before he says so.
+4. **The build of `tap-product` starts** on the branch `tap-product-build`, steps 2 to 6: every product whose record
+   has `category: taps` (256 today), pilot `fantini-nostromo-5002e013b-4400m111a`.
+5. **What he wrote on the design is carried into the build**, as the proposal's notes record it: the product
+   photograph smaller; choosing a finish changes the photograph to that finish; the Greek terms «Φίλτρο» (aerator),
+   «Εντοιχισμένος μηχανισμός» (the built-in part) and «Πλακέτα» (the plate); and a rule that a scrape of a tap
+   collection collects every finish configuration the maker offers. The rule goes into this family's lock and
+   `scraping/README.md` with the build.
+
+**The owner's words.** On the design, as quoted at the top of the proposal's `NOTES.md`: "I need the photo a bit
+smaller, it's disproportional to the rest of the page. Picking a color should change the photo of the tap as well with
+is respective color. Need change of wording for the greek words of the technical details and characteristics of the
+tap", "Αερατερ = φιλτρο / Σωμα εντοιχισμου = εντοιχισμενος μηχανισμος / Πλακα = πλακετα", "We also need a rule to
+collect all configurations of finishes for the taps when we scrape collections." In the session at 23:20 Athens time:
+"Ok faucet product build is merged." The session answered that what was merged is the design and asked "Do you want me
+to start building the tap product page from GPT's design now?"; at 23:21: "Yes".
+
+**Who.** The owner decided points 1, 4 and 5; points 2 and 3 are the session's readings.
+
 ## D-072 · 2026-12-14 · Each category is designed anew, except sanitary's data; what to collect is defined per category; a pause
 
 **Decided.**
