@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { shownPath } from "./measure.ts";
 import type { Gap, RecordCoverage } from "./measure.ts";
 
 /** One gap of one record: the field, and the item when the field is counted per item. */
@@ -15,6 +16,8 @@ export interface Atom {
   readonly lock: string;
   readonly record: string;
   readonly path: string;
+  /** For an item of a list whose items are of several kinds: the path with its kind, `finishes[not separate].image`. */
+  readonly field?: string;
   /** The item that lacks the field; `(no items)` when the list has none; absent for a field that is not in a list. */
   readonly item?: string;
 }
@@ -38,14 +41,19 @@ export interface Comparison {
 
 export const NO_ITEMS = "(no items)";
 
-/** The atoms of one gap. */
+/** The atoms of one gap; none for a gap no record could fill (`unheld`), which is never counted. */
 export function atomsOf(lock: string, record: string, gap: Gap): Atom[] {
+  if (gap.unheld) return [];
   if (gap.kind === "value") return [{ lock, record, path: gap.path }];
   if (gap.kind === "empty") return [{ lock, record, path: gap.path, item: NO_ITEMS }];
-  return (gap.lacking ?? []).map((item) => ({ lock, record, path: gap.path, item }));
+  const field = gap.group ? { field: shownPath(gap.path, gap.list, gap.group) } : {};
+  return (gap.lacking ?? []).map((item) => ({ lock, record, path: gap.path, ...field, item }));
 }
 
-const key = (atom: Atom): string => [atom.lock, atom.record, atom.path, atom.item ?? ""].join("\u0000");
+/** The field of an atom as the report prints it. */
+export const atomField = (atom: Atom): string => atom.field ?? atom.path;
+
+const key = (atom: Atom): string => [atom.lock, atom.record, atomField(atom), atom.item ?? ""].join("\u0000");
 const recordKey = (record: RecordCoverage): string => `${record.lock}\u0000${record.id}`;
 
 function atomCount(record: RecordCoverage): number {

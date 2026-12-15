@@ -19,7 +19,7 @@
 // npm run check: records in review lack things by right.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { allRecords, measureCoverage } from "./lib/coverage/measure.ts";
 import type { Coverage, RecordCoverage } from "./lib/coverage/measure.ts";
@@ -110,16 +110,34 @@ function missingChoice(coverage: Coverage, options: Options, root: string): stri
   return `no ${options.product ? "product" : "collection"} ${id} in content/${folder}/`;
 }
 
-/** Write docs/coverage/ again: every file this run makes, and no stale category file. */
+/** Every file under `folder`, as paths relative to it. */
+function filesUnder(folder: string): string[] {
+  if (!existsSync(folder)) return [];
+  return (readdirSync(folder, { recursive: true, withFileTypes: true }) as { name: string; parentPath: string; isFile(): boolean }[])
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative(folder, join(entry.parentPath, entry.name)).split("\\").join("/"));
+}
+
+/** Write docs/coverage/ again: every file this run makes; a file an earlier run made and this one does not is removed,
+ * with the folders it leaves empty. A file not made by the command (its first line is not the stamp) is kept. */
 function write(root: string, coverage: Coverage, made: Made): string[] {
   const folder = join(root, REPORT_DIR);
-  mkdirSync(folder, { recursive: true });
   const files = markdownFiles(coverage, made);
-  for (const name of readdirSync(folder)) {
+  for (const name of filesUnder(folder)) {
     if (!name.endsWith(".md") || files.has(name)) continue;
     if (readFileSync(join(folder, name), "utf8").startsWith("> Made on ")) rmSync(join(folder, name));
   }
-  for (const [name, text] of files) writeFileSync(join(folder, name), text);
+  if (existsSync(folder)) {
+    const dirs = (readdirSync(folder, { recursive: true, withFileTypes: true }) as { name: string; parentPath: string; isDirectory(): boolean }[])
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => join(entry.parentPath, entry.name))
+      .sort((a, b) => b.length - a.length);
+    for (const dir of dirs) if (readdirSync(dir).length === 0) rmSync(dir, { recursive: true });
+  }
+  for (const [name, text] of files) {
+    mkdirSync(dirname(join(folder, name)), { recursive: true });
+    writeFileSync(join(folder, name), text);
+  }
   return [...files.keys()].map((name) => `${REPORT_DIR}/${name}`);
 }
 
