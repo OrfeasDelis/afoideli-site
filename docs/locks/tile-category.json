@@ -1,0 +1,26 @@
+{
+  "id": "tile-category",
+  "title": "Tiles category page",
+  "state": "draft",
+  "version": 0,
+  "lockedOn": null,
+  "decision": null,
+  "specification": "docs/design/pages/TILE_CATEGORY.md",
+  "records": null,
+  "layout": {
+    "files": [
+      "web/wp-content/themes/afoideli/inc/tile-category.php",
+      "web/wp-content/themes/afoideli/views/tile-category.php",
+      "web/wp-content/themes/afoideli/assets/css/tile-category.css",
+      "web/wp-content/themes/afoideli/assets/js/tile-category.js"
+    ],
+    "slots": []
+  },
+  "fields": [],
+  "collect": [],
+  "publish": {
+    "requires": []
+  },
+  "pins": {},
+  "history": []
+}

@@ -68,7 +68,8 @@ so search and feeds work without the theme. It also carries this meta:
 | `_afd_collection` | On a product: the id of its collection |
 | `_afd_hash` | Written last. The import skips a record whose hash has not changed |
 
-Terms carry `_afd_uid`, `_afd_lang` and `_afd_order`; a brand's terms also carry `_afd_hash`.
+Terms carry `_afd_uid`, `_afd_lang` and `_afd_order`; a brand's terms also carry `_afd_hash`, and a sub-category's
+terms `_afd_short`, its name in a line of sub-categories, where the taxonomy gives one (D-095).
 
 Templates read data with three functions from `inc/records.php`: `afoideli_record( $type, $uid )` for the whole
 record, `afoideli_l10n( $value, $lang )` for the text of one language, and `afoideli_card( $post )` for a card.
@@ -136,8 +137,8 @@ turns off redirection by browser language, so one address always shows one langu
 | Reading `content/site/`: navigation, redirects, settings and search synonyms are in the repository and the plugin does not read them | 2 and 3 |
 | Serving the 34 pictures of `public/` (brand logos, category and showroom pictures) that records point to | 2 |
 | Mapping product fields to `afd_finish`, `afd_install`, `afd_function`; Greek and English labels for filter values | 2 and 3 |
-| Templates that read the records: each page family is ported out of the theme's pack (`docs/page-workflow.md`). The tile collection's is built and locked (D-030, D-037), the taps category's (D-060, D-068), the tile product sheet's (D-041, D-047), and the tap collection's (D-050, D-058) | 3 |
-| The title, description, addresses and structured data of a page family: built with that family's template (D-024). The tile collection's are built (D-031), the taps category's (D-066), the tile product sheet's (D-044), and the tap collection's (D-053) | 3 |
+| Templates that read the records: each page family is ported out of the theme's pack (`docs/page-workflow.md`). The tile collection's is built and locked (D-030, D-037), the taps category's (D-060, D-068), the tile product sheet's (D-041, D-047), and the tap collection's (D-050, D-058). The tiles category's is built (D-093), its lock not yet | 3 |
+| The title, description, addresses and structured data of a page family: built with that family's template (D-024). The tile collection's are built (D-031), the taps category's (D-066), the tile product sheet's (D-044), and the tap collection's (D-053), and the tiles category's (D-097) | 3 |
 | Sitemaps, `llms.txt`, consent | 4 |
 
 ## Plugins the design expects

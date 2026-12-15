@@ -9,6 +9,132 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-098 · 2026-12-15 · The preview also imports four tile collections
+
+**Decided.** `blueprint.json` imports, after the six tile collections of D-034 and D-038, `mutina-din`,
+`kronos-nativa`, `wow-design-fayenza` and `provenza-fornace-provenza`, so that `/categories/tiles/` shows in a pull
+request's preview with ten collections of all six makers, among them the six the approved design opens on, and the
+pages of the five looks they fill. Four steps more; on a scratch site the four imported in 9 seconds, in the browser
+it was not measured. The landing page stays the tile pilot.
+
+**Who.** The build session, as D-067 for the taps, **awaiting the owner**.
+
+## D-097 · 2026-12-15 · The tiles category's title, description and structured data
+
+**Decided.** As the taps category's (D-066), the theme prints the head of this family. The title is
+`{Category} · Αφοί Δελή`, and on a look's page `{Look} · {Category} · Αφοί Δελή` (`· Afoi Deli` in English):
+«Πλακάκια · Αφοί Δελή», «Όψη terracotta · Πλακάκια · Αφοί Δελή». The description is the page's heading, the counts of
+its two views and its makers: «Πλακάκια: 148 συλλογές και 551 προϊόντα των Ceramica Sant'Agostino, Florim, Kronos,
+Mutina, Provenza και WOW Design.»; "Tiles · Bricklane: 1 collection by Kronos." The canonical address is the page's
+own; `hreflang` names each language whose page holds a collection, and `x-default` the Greek. `og:image` is the first
+collection's card. The JSON-LD is a `CollectionPage` whose `mainEntity` is an `ItemList` of the page's collections
+(«Maker Name» and address), and a `BreadcrumbList` matching the trail; nothing sold, no codes, no products (D-066's
+rule). `noindex` while the site's stage is not production. The first collection's photograph is preloaded with high
+priority.
+
+**Why.** The proposal's notes, "Publication handover": "the category and optional look name with the site name as
+title, a description drawn from the visible heading, maker names and counts, the first card as social image and a
+CollectionPage with the visible collection ItemList and breadcrumb trail."
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-096 · 2026-12-15 · The order of the tiles category's collections and products
+
+**Decided.** No field is added: the notes say "Use any explicit record order in the build. No new ordering field is
+required." Collections with `order` come first, by it; then one of each maker in turn, the makers by name and each
+maker's collections by name; a collection without a card picture last. A look's page keeps this order. Products are
+grouped by collection, in the collections' order, each group in the tile collection page's order (the largest group of
+a type first, then `order`, then the name); the page takes one of each group in turn, a product without a card picture
+last. No tile record holds `order` today, so All opens on Lunaris, Araldica, Block, DIN, Fornace Provenza, 3D Bars,
+where the proposal opens on SensiTerre, DIN, Lunaris, Nativa, Fayenza, Fornace Provenza: "an editorial choice for this
+review", with the question "Keep the first six collections in this order, with one from each maker?". To have them,
+those six records take `order` 1 to 6, a catalogue change that this build does not make.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-095 · 2026-12-15 · The looks' short names and their order are the taxonomy's
+
+**Decided.** A sub-category of `content/taxonomy/categories.json` may carry `short`, in both languages: its name in a
+line of looks. The full label stays the page's name, title and trail («Όψη terracotta»). The schema
+(`lib/content/schemas/site.ts`, `CategorySchema`) allows it, and the importer writes it as the term meta `_afd_short`,
+deleting it when the taxonomy drops it (plugin 0.4.0). The tiles' looks get the proposal's words: Πέτρα / Stone,
+Μάρμαρο / Marble, Terracotta, Ξύλο / Wood, Τσιμέντο / Concrete, Μέταλλο / Metal, Terrazzo, Καλλιτεχνικά / Artistic;
+Wallpaper, Decorative, Patterned and Bricklane keep their labels. The tiles' sub-categories are put in the proposal's
+order (stone, marble, terracotta, wood, concrete, metal, terrazzo, wallpaper, decorative, patterned, artistic,
+bricklane), which the importer writes as `_afd_order`. No other page reads that order or those names today: fourteen
+other pages (home, taps, sanitary, two collections, a product, a brand, search, Not found; both languages where they
+have them) were the same byte for byte with main's taxonomy imported and with this one.
+
+**Why.** The look names are content, not interface words: taken from the proposal into the template, they would be
+text from a proposal. With the full labels the Greek line does not fit on one line at 1440 px; with the short ones it
+fits from 1250 px.
+
+**Who.** The build session, **awaiting the owner**. It is a catalogue change; his merge approves it.
+
+## D-094 · 2026-12-15 · What the tiles category's filters read in the records
+
+**Decided.** The filters' choices and each card's evidence are worked out on the server from the records and printed
+as numbers into the page's lists, as the notes' "How matching works" describes; the script holds no rule about the
+records.
+
+1. **Evidence.** A collection holds one group for each surface and size its format tables document, with the base
+   colours (`colours[].base`, else `name`) whose codes that row holds; a colour no row names stands alone; a surface
+   with no row stands alone; with no row at all, each size of its size key fact. A product holds, for each row of its
+   format table, its size and the finishes whose codes it holds, by surface (the finish's `group`, else the key fact
+   «Surface» or «Finish»); with no table, its size key fact holds every finish; an article sold separately is not a
+   finish. A card matches when one group holds every chosen group at once; a value the record does not state never
+   matches a choice.
+2. **Choices.** A surface longer than 40 characters is a sentence, not a choice; a size stands as printed. Values that
+   differ only in case or kind of space are one choice. A surface keeps the maker's English; in Greek it takes the record's own Greek, else
+   the Greek the records give the same English, else the English, and plain Matt and Matte are one choice, Gloss and
+   Glossy another, named by the records' own Greek («Ματ», «Γυαλιστερό»), as the proposal does. A list is ordered by
+   how many collections hold a value, then by name; makers by name. A group with fewer than two values is not
+   offered.
+3. **The finish shown.** With one colour chosen, a product with photographs of its finishes shows the first that fits
+   the chosen surface and size, from a JSON block the server writes; `?cod=` only where one coded row fits.
+
+Today: 6 makers, 1,006 colours, 47 surfaces in Greek and 49 in English, 348 sizes. The proposal listed 1,007, 48, 50
+and 351; the differences are case and space variants made one. In effect every card holds the proposal's evidence but
+one, in each language: Provenza Parentesi states its surface only in a sentence («με επικάλυψη από ματ υάλωμα…»), from
+which the proposal took «Ματ υάλωμα» by hand; the build takes no choice from a sentence, so its card has no surface.
+
+**Who.** The build session, **awaiting the owner**.
+
+## D-093 · 2026-12-15 · The tiles category page and its looks' pages are built from GPT's design
+
+**Decided.** `/categories/tiles/` and `/en/categories/tiles/`, and `/categories/tiles/<look>/` for each look that holds
+a published collection in the language, are drawn from the records of the collections and products whose category is
+`tiles`, by one template, as the taps category is (D-060): the router's filter `afoideli_family_route`, a page record
+of the pack's shape printed by `views/pack-page.php`, the frame and the assistance band from the pack. It takes over
+from the pack for `/categories/tiles` and `/categories/tiles/terracotta`, and gives every other look its page. A look's
+page holds the collections whose `sub` is the look and their products; the 65 collections of no look are on All only.
+A look added to the taxonomy gets its page with its first collection. A look with no collection has no link and its
+address answers Not found in both languages (the standing decisions: "empty sub-categories hidden"); before, WordPress
+showed its bare archive of the term, and sent the English address to the Greek one.
+
+**The owner's words.** On 15 December 2026, after merging the design (#37) at 16:46: "Build the approved
+`tile-category` design from PR #37 into the WordPress theme. Follow `docs/design/proposals/tile-category/NOTES.md`,
+the HTML, CSS, JavaScript and screenshots as the approved design reference. Preserve the exact visual hierarchy,
+compact category navigation, adjustable +/− grid, filters, collection and product views, and responsive behaviour.
+Implement it dynamically for all current and future tile collections and subcategories, in Greek and English. Follow
+the repository's existing architecture, SEO, accessibility and performance requirements. Test against the approved
+screenshots, document any deviations, update the relevant specifications and design locks, and open a separate build
+PR for my review."
+
+**The build's choices, awaiting the owner.** Each is listed in the pull request.
+
+1. **No review dialog.** The proposal opened a dialog for each record outside the pilot because the pack had no page
+   for it, and its notes say "Remove this dialog at build time". Each card's name links to its page.
+2. **The proposal's sheet is the theme's** whole but for that dialog's rules. Its script is the proposal's, with:
+   the finish photographs from a JSON block the server writes; choices named by number, not by their words; a group
+   the page does not offer is no constraint; a saved item carries its record's id and site path; Enter in the name
+   field closes the sheet (the proposal's opened it again).
+3. **No Products tab** on a page with no product (Bricklane), as the notes say.
+4. **The assistance band** prints the site settings as the pack holds them, «[PLACEHOLDER] …» at the review stage
+   (D-064); the proposal's two sentences are a suggestion for those settings.
+
+**Who.** The owner chose the design (#37) and asked for the build. The reading and the choices are the session's.
+
 ## D-092 · 2026-12-15 · Every category's pages are laid out and locked, in the owner's order; GPT designs, Claude builds
 
 **Decided.**
