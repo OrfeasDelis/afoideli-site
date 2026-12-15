@@ -1,6 +1,7 @@
 name: check
 
-# What a pull request must pass: the records and the pipeline's tests, and every PHP file parsing. A design pull
+# What a pull request must pass: the records, the locks, the pipeline's tests and the PHP tests of the listing mappings
+# (npm run check), every PHP file parsing, and, when the plugin or the theme changed, the WordPress test. A design pull
 # request must also hold a proposal and nothing else (AGENTS.md, docs/page-workflow.md).
 
 on:
@@ -40,6 +41,55 @@ jobs:
         run: |
           php -v
           find web/wp-content -name '*.php' -print0 | xargs -0 -n1 php -l
+          php -l web/wp-content/plugins/afoideli-core/inc/listing/starter-family.php.example
+
+  wordpress:
+    name: WordPress
+    # The listing system on a real WordPress (tests/wp/README.md): import twice, verify, the workflow of a new maker,
+    # collection and product, a change, a move, a retirement, a failed build, every sequence by its plain links, and
+    # the budgets that need no browser. Apart from the routine check: it runs when the plugin, the theme, the
+    # records' shape or the test itself changed.
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1"
+        ports:
+          - 3306:3306
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Whether the WordPress test is called for
+        id: scope
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -z "${BASE_REF}" ]; then echo "run=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          changed="$(git -c core.quotepath=off diff --name-only --no-renames "origin/${BASE_REF}...HEAD")"
+          if printf '%s\n' "$changed" | grep -Eq '^(web/wp-content/|schema/|tests/wp/|content/taxonomy/|\.github/workflows/check\.yml$)'; then echo "run=yes" >> "$GITHUB_OUTPUT"; else echo "run=no" >> "$GITHUB_OUTPUT"; echo "No plugin, theme, schema or test change: the WordPress test is not called for and was not run."; fi
+      - uses: actions/setup-node@v6
+        if: steps.scope.outputs.run == 'yes'
+        with:
+          node-version: 22
+          cache: npm
+      - name: WP-CLI
+        if: steps.scope.outputs.run == 'yes'
+        run: |
+          curl -fsSL -o wp https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar
+          chmod +x wp && sudo mv wp /usr/local/bin/wp
+          php -v && wp --info
+      - name: A disposable WordPress
+        if: steps.scope.outputs.run == 'yes'
+        env:
+          DB_HOST: 127.0.0.1
+          DB_USER: root
+        run: tests/wp/setup.sh "$RUNNER_TEMP/afd-test" afd_test 8090
+      - name: The WordPress test
+        if: steps.scope.outputs.run == 'yes'
+        run: npm ci && npm run test:wp -- --wp="$RUNNER_TEMP/afd-test"
 
   design:
     name: Design pull request
