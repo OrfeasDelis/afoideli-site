@@ -5,7 +5,7 @@
 //   <BRAND>/brand.json   the brand's own values, once per brand folder
 // A value of the wrong form stops the digest with "<file>: <field>: <problem>", every problem on its own line.
 import { z } from "zod";
-import { APPLICATIONS, ENQUIRY_TYPES, FORMAT_GROUPS, IMAGE_MODES, PRODUCT_USES, SLUG_PATTERN, STATUSES } from "../../../lib/content/constants.ts";
+import { APPLICATIONS, ENQUIRY_TYPES, FORMAT_GROUPS, IMAGE_MODES, MOUNTINGS, PRODUCT_USES, SANITARY_KINDS, SLUG_PATTERN, STATUSES } from "../../../lib/content/constants.ts";
 import { HttpUrl, NonEmpty } from "../../../lib/content/schemas/shared.ts";
 
 export class DigestError extends Error {
@@ -323,6 +323,19 @@ const ProductItem = z.strictObject({
   related: z.array(z.strictObject({ product: NonEmpty, proof: NonEmpty })).default([]),
   /** The uses its printed type line names, when they differ from the list `products.uses` gives that line. */
   use: Uses.optional(),
+  /**
+   * What the piece is and how it is installed, as the maker names them (D-100), and the sub-categories whose pages list
+   * it, by Afoi Deli's decision: each «quoted» words of the proof must be printed in the product's name, type line,
+   * description or spec values in collected.json. Left out where the maker's sources do not say.
+   */
+  classification: z
+    .strictObject({
+      kind: z.enum(SANITARY_KINDS).optional(),
+      mounting: z.array(z.enum(MOUNTINGS)).min(1, { error: "lists at least one mounting, or is left out" }).optional(),
+      subs: z.array(z.string().regex(SLUG_PATTERN)).min(1, { error: "lists at least one sub-category, or is left out" }).optional(),
+      proof: NonEmpty,
+    })
+    .optional(),
   /** The printed type line to show, when the collected one carries more than the source prints: part of it. */
   type: NonEmpty.optional(),
   /** The summary: whole sentences of the printed description in English, and their Greek. */

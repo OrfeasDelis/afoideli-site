@@ -21,6 +21,13 @@
     "el": "Λεκάνη δαπέδου τοποθέτησης στον τοίχο",
     "en": "back to wall wc"
   },
+  "kind": "wc",
+  "mounting": [
+    "back-to-wall"
+  ],
+  "subs": [
+    "wc"
+  ],
   "summary": {
     "el": "Λεκάνη δαπέδου PLUS, τοποθέτησης στον τοίχο, με σύστημα goclean.",
     "en": "Back to wall wc PLUS with goclean system."

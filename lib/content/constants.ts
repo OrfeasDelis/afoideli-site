@@ -87,3 +87,18 @@ export function isLocale(value: unknown): value is Locale {
  */
 export const PRODUCT_USES = ["basin", "bidet", "shower", "bath", "kitchen"] as const;
 export type ProductUse = (typeof PRODUCT_USES)[number];
+
+/**
+ * What a piece of sanitary ware is, as its maker names it (D-100): a WC, a bidet, a washbasin, a seat and cover, a
+ * washbasin with its cabinet, a fitting made for another piece, a bathtub. The sanitary category page's «Είδος» filter
+ * reads it; a piece the maker's sources do not name as one of these has none.
+ */
+export const SANITARY_KINDS = ["wc", "bidet", "basin", "seat", "vanity", "fitting", "bath"] as const;
+export type SanitaryKind = (typeof SANITARY_KINDS)[number];
+
+/**
+ * How a piece is installed, as its maker states it (D-100): each a way the maker names for this article. A piece made
+ * to go either way («on top or wall-hung») lists both. The sanitary category page's «Τοποθέτηση» filter reads them.
+ */
+export const MOUNTINGS = ["wall-hung", "floor-standing", "back-to-wall", "freestanding", "countertop", "semi-recessed", "undercounter", "pedestal"] as const;
+export type Mounting = (typeof MOUNTINGS)[number];

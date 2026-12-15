@@ -32,6 +32,10 @@
     "el": "Ελεύθερος νιπτήρας με επιδαπέδιο έπιπλο 90",
     "en": "Freestanding washbasin with floor-standing cabinet 90"
   },
+  "kind": "vanity",
+  "subs": [
+    "washbasins"
+  ],
   "summary": {
     "el": "Ελεύθερος νιπτήρας με επιδαπέδιο έπιπλο 90 της συλλογής Itaca του Luca Cimarra.",
     "en": "Freestanding washbasin with floor-standing cabinet 90 from the Itaca collection by Luca Cimarra."
@@ -53,7 +57,7 @@
       },
       "swatch": "/media/ceramica-cielo/finishes/20231124-7293-BL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -66,7 +70,7 @@
       },
       "swatch": "/media/ceramica-cielo/finishes/20231124-7316-N.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -76,7 +80,7 @@
       "name": "Fumo",
       "swatch": "/media/ceramica-cielo/finishes/20240930-7498-FU.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -86,7 +90,7 @@
       "name": "Talpa",
       "swatch": "/media/ceramica-cielo/finishes/20240930-7500-TP.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -96,7 +100,7 @@
       "name": "Cioccolato",
       "swatch": "/media/ceramica-cielo/finishes/20260604-9132-CL.webp",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -106,7 +110,7 @@
       "name": "Talco",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7294-TL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -116,7 +120,7 @@
       "name": "Pomice",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7295-PM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -126,7 +130,7 @@
       "name": "Brina",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7296-BR.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -136,7 +140,7 @@
       "name": "Cemento",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7297-CM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -146,7 +150,7 @@
       "name": "Basalto",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7298-BA.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -156,7 +160,7 @@
       "name": "Lavagna",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7299-LV.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -166,7 +170,7 @@
       "name": "Fango",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7300-FN.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -176,7 +180,7 @@
       "name": "Cacao",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7301-CA.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -186,7 +190,7 @@
       "name": "Arenaria",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7302-AN.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -196,7 +200,7 @@
       "name": "Avena",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7303-AV.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       },
@@ -207,7 +211,7 @@
       "name": "Muschio",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7304-MU.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -217,7 +221,7 @@
       "name": "Agave",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7305-AG.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       },
@@ -228,7 +232,7 @@
       "name": "Lino",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7306-LN.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -238,7 +242,7 @@
       "name": "Canapa",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7307-CN.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -248,7 +252,7 @@
       "name": "Cipria",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7308-CP.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -258,7 +262,7 @@
       "name": "Polvere",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7309-PL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -268,7 +272,7 @@
       "name": "Alga",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7310-AL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -278,7 +282,7 @@
       "name": "Anemone",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7311-AM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -288,7 +292,7 @@
       "name": "Ninfea",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7312-NI.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -298,7 +302,7 @@
       "name": "Corallo",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7313-CO.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -308,7 +312,7 @@
       "name": "Smeraldo",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7314-SM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -318,7 +322,7 @@
       "name": "Oltremare",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7315-OL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       }
@@ -328,7 +332,7 @@
       "name": "Talco",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7294-TL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -338,7 +342,7 @@
       "name": "Pomice",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7295-PM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -348,7 +352,7 @@
       "name": "Brina",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7296-BR.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -358,7 +362,7 @@
       "name": "Cemento",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7297-CM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -368,7 +372,7 @@
       "name": "Basalto",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7298-BA.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -378,7 +382,7 @@
       "name": "Arenaria",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7302-AN.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -388,7 +392,7 @@
       "name": "Avena",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7303-AV.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -398,7 +402,7 @@
       "name": "Muschio",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7304-MU.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -408,7 +412,7 @@
       "name": "Agave",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7305-AG.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -418,7 +422,7 @@
       "name": "Alga",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7310-AL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -428,7 +432,7 @@
       "name": "Anemone",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7311-AM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -438,7 +442,7 @@
       "name": "Ninfea",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7312-NI.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -448,7 +452,7 @@
       "name": "Corallo",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7313-CO.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -458,7 +462,7 @@
       "name": "Smeraldo",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7314-SM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -468,7 +472,7 @@
       "name": "Oltremare",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7315-OL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -478,7 +482,7 @@
       "name": "Fumo",
       "swatch": "/media/ceramica-cielo/finishes/20240930-7498-FU.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -488,7 +492,7 @@
       "name": "Talpa",
       "swatch": "/media/ceramica-cielo/finishes/20240930-7500-TP.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα λακαρισμένου επίπλου",
         "en": "Lacquered cabinet finishes"
       }
@@ -498,7 +502,7 @@
       "name": "Rovere nero",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7328-RO.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα ξύλινου επίπλου",
         "en": "Wooden cabinet finishes"
       }
@@ -508,7 +512,7 @@
       "name": "Rovere sbiancato",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7324-RS.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα ξύλινου επίπλου",
         "en": "Wooden cabinet finishes"
       }
@@ -518,7 +522,7 @@
       "name": "Rovere naturale",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7325-RN.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα ξύλινου επίπλου",
         "en": "Wooden cabinet finishes"
       }
@@ -528,7 +532,7 @@
       "name": "Rovere tinto noce",
       "swatch": "/media/ceramica-cielo/finishes/20240930-7502-RT.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα ξύλινου επίπλου",
         "en": "Wooden cabinet finishes"
       }
@@ -538,7 +542,7 @@
       "name": "Eucalipto",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7329-EU.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Φινιρίσματα ξύλινου επίπλου",
         "en": "Wooden cabinet finishes"
       }

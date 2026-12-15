@@ -23,6 +23,7 @@
     "el": "Κάθισμα με καπάκι που καλύπτει περιμετρικά, με απαλό κλείσιμο",
     "en": "soft-closing wrapping seat & cover"
   },
+  "kind": "seat",
   "summary": {
     "el": "Κάθισμα με καπάκι από θερμοσκληρυνόμενο υλικό, που καλύπτει περιμετρικά, με απαλό κλείσιμο",
     "en": "Soft-closing thermosetting wrapping seat & cover"

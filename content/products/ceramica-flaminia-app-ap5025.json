@@ -21,6 +21,13 @@
     "el": "Επικαθήμενος νιπτήρας",
     "en": "countertop basin"
   },
+  "kind": "basin",
+  "mounting": [
+    "countertop"
+  ],
+  "subs": [
+    "washbasins"
+  ],
   "summary": {
     "el": "Αναστρέψιμος επικαθήμενος νιπτήρας 50x25 cm με πλατό μπαταρίας",
     "en": "Reversible countertop basin 50x25 cm with tap ledge"

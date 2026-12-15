@@ -21,6 +21,13 @@
     "el": "Κρεμαστή λεκάνη",
     "en": "wall hung wc"
   },
+  "kind": "wc",
+  "mounting": [
+    "wall-hung"
+  ],
+  "subs": [
+    "wc"
+  ],
   "summary": {
     "el": "Κρεμαστή λεκάνη. Περιλαμβάνεται το κιτ στερέωσης art. 9008.",
     "en": "Wall hung wc. Fixing kit art. 9008 included."

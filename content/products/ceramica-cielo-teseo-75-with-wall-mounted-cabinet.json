@@ -37,6 +37,10 @@
     "el": "Νιπτήρες με έπιπλο ή σκελετό",
     "en": "washbasins with cabinets/frameworks"
   },
+  "kind": "vanity",
+  "subs": [
+    "washbasins"
+  ],
   "summary": null,
   "formats": [],
   "formatLegend": [],

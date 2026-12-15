@@ -22,6 +22,14 @@
     "el": "Λεκάνες και μπιντέ δαπέδου",
     "en": "floor mounted wc & bidet"
   },
+  "kind": "bidet",
+  "mounting": [
+    "floor-standing",
+    "back-to-wall"
+  ],
+  "subs": [
+    "bidets"
+  ],
   "summary": {
     "el": "Μπιντέ δαπέδου τοποθέτησης στον τοίχο, σε διάφορα φινιρίσματα.",
     "en": "Back-to-wall bidet available on different finishes."

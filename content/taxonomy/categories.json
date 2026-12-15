@@ -145,8 +145,15 @@
       {
         "id": "wc",
         "label": {
-          "el": "Λεκάνες – Μπιντέ",
-          "en": "Toilets and bidets"
+          "el": "Λεκάνες",
+          "en": "Toilets"
+        }
+      },
+      {
+        "id": "bidets",
+        "label": {
+          "el": "Μπιντέ",
+          "en": "Bidets"
         }
       },
       {

@@ -67,6 +67,22 @@ describe("a product family", () => {
     ]);
   });
 
+  it("writes a product's kind, mountings and sub-categories from its item's classification, its proof printed (D-100)", () => {
+    const site = (proof: string) =>
+      edited(FAMILY_SIDECAR, (copy) =>
+        Object.assign(copy.products, { items: { "RV 100": { classification: { kind: "basin", mounting: ["wall-hung", "countertop"], subs: ["washbasins"], proof } } } }),
+      );
+    const [mixer, spout] = family(FAMILY_COLLECTED, site("Its type line prints «basin mixer»; its name «Rivo basin»")).products;
+
+    expect(mixer).toMatchObject({ kind: "basin", mounting: ["wall-hung", "countertop"], subs: ["washbasins"] });
+    expect(() => ProductSchema.parse(mixer)).not.toThrow();
+    expect(spout?.kind).toBeUndefined();
+    expect(spout?.mounting).toBeUndefined();
+    expect(spout?.subs).toBeUndefined();
+    expect(() => family(FAMILY_COLLECTED, site("The maker says «wall-hung»"))).toThrow(/classification\.proof: «wall-hung» is printed nowhere in this product's name, type, description or specs/);
+    expect(() => family(FAMILY_COLLECTED, site("The maker says so"))).toThrow(/classification\.proof: quotes no printed words/);
+  });
+
   it("lists a product's uses from its printed type line, an item's own list first, and none when the sidecar gives none", () => {
     const collected = edited(FAMILY_COLLECTED, (copy) => Object.assign(copy.products[1] ?? {}, { type: "Basin and bath spout" }));
     const site = edited(FAMILY_SIDECAR, (copy) => {

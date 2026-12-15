@@ -1,6 +1,6 @@
 // The record types: one file per record, both languages inside.
 import { z } from "zod";
-import { APPLICATIONS, FORMAT_GROUPS, IMAGE_MODES, PRODUCT_USES } from "../constants.ts";
+import { APPLICATIONS, FORMAT_GROUPS, IMAGE_MODES, MOUNTINGS, PRODUCT_USES, SANITARY_KINDS } from "../constants.ts";
 import {
   Download,
   EditorialBlock,
@@ -146,6 +146,23 @@ export const ProductSchema = z.strictObject({
     .array(z.enum(PRODUCT_USES))
     .min(1, { error: "lists at least one use, or is left out" })
     .refine((uses) => new Set(uses).size === uses.length, { error: "lists each use once" })
+    .optional(),
+  /** What the piece is, as its maker names it (sanitary ware, D-100); absent where the maker's sources do not say. */
+  kind: z.enum(SANITARY_KINDS).optional(),
+  /** Each way the maker states the piece is installed (D-100); absent where its sources do not say. */
+  mounting: z
+    .array(z.enum(MOUNTINGS))
+    .min(1, { error: "lists at least one mounting, or is left out" })
+    .refine((list) => new Set(list).size === list.length, { error: "lists each mounting once" })
+    .optional(),
+  /**
+   * The sub-categories of its category whose pages list it, by Afoi Deli's decision (D-100): ids of the category's
+   * `subs` in taxonomy/categories.json. Absent: its collection's `sub` decides, and none means the category page alone.
+   */
+  subs: z
+    .array(LocalId)
+    .min(1, { error: "lists at least one sub-category, or is left out" })
+    .refine((list) => new Set(list).size === list.length, { error: "lists each sub-category once" })
     .optional(),
   features: z.array(Localized).optional(),
   /**

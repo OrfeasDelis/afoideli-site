@@ -9,6 +9,81 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-101 · 2026-12-15 · The sanitary category page is built from GPT's design, for every sanitary collection and product
+
+**Decided, awaiting the owner where marked.** The owner merged GPT's design of the sanitary category, pull request #40,
+on 15 December 2026 at 22:16 Athens time, and wrote: "Sanitary ware is ready to be built". One template now draws
+`/categories/sanitary/` and a page for each sub-category of the taxonomy, `/categories/sanitary/<sub>/` (Toilets,
+Bidets, Washbasins, Bathtubs), in both languages, from all 4 sanitary collections and 51 products, on the branch
+`sanitary-category-build`: `inc/sanitary-category.php`, `views/sanitary-category.php`,
+`assets/css/sanitary-category.css` (the proposal's sheet, loaded after the tiles category's, as the proposal loaded it),
+`assets/js/sanitary-category.js` (the proposal's script on the template's markup), one line in `functions.php`. The
+specification is `docs/design/pages/SANITARY_CATEGORY.md`, the draft lock `docs/locks/sanitary-category.json` and its
+document. The locked tiles category's helpers are called, not changed.
+
+The build's choices, each **awaiting the owner**:
+
+1. **Every sub-category has a page and a link**, Bathtubs too, by his word in the design ("Also add a bathtub
+   category"). A page that holds nothing shows the design's empty state, «Δεν υπάρχουν ακόμη μπανιέρες στον
+   κατάλογο.» with a link to All, its description is that sentence, it has no list in its structured data, and it is
+   never indexed, on any stage. An address under the category that names no sub-category is Not found.
+2. **Membership** is D-100's: a product's own `subs`, else its collection's `sub`. Today Toilets holds 12 products of
+   3 collections, Bidets 5 of 3, Washbasins 26 of 4 (Teseo's two shelves through the collection's `sub`), Bathtubs
+   none. The proposal's line «Για νιπτήρες από άλλες συλλογές δείτε όλα τα είδη υγιεινής» is left out: it was written
+   for a Washbasins page that held Teseo alone, and every washbasin now has its page. The «ΔΕΙΓΜΑ» marks and the line
+   «Η ταξινόμηση των προϊόντων είναι ενδεικτική» are left out: Kind and Mounting read verified values (D-100).
+3. **The order** is the proposal's rule: collections by `order`, then by their products in the whole category (so a
+   sub-category keeps All's order), then by name; products by `order`, then those with a code, then by name, one of
+   each collection in turn. Names compare in the site's collation, numbers by value, so «Teseo 75» comes before
+   «Teseo 140»; the proposal compared them as text. The 51 products and 4 collections are otherwise in the proposal's
+   order on All, and in its order on Toilets and Bidets.
+4. **No review dialog for a card**: a name opens its own page (the proposal intercepted the routes its stand lacked).
+   The finish chart's dialog stays, and links the product and its collection, as the proposal did for its pilot.
+5. **A finish choice** is named as the first product of the page names it, and its sample is that product's
+   (the proposal's rule); Cielo's choices fold case within the maker.
+6. **The search field's example** is the first collection's name and the first code the page shows («π.χ. Itaca,
+   ITBI»), from the records; the proposal's «κρεμαστή» was a word of a type line, not a value.
+7. **The assistance band** is the site settings `assist.title` and `.body`, as on the tiles category (D-064):
+   «[PLACEHOLDER] …» today, left out in production. The design's two sentences are its suggestion for them.
+8. **The menu.** The header menu is the pack's (`data/shell-*.json`, a build's output) and still reads «Λεκάνες –
+   Μπιντέ» / "Toilets and bidets", linking `/categories/sanitary/wc`, now Toilets. It is not edited here: it changes
+   when the frame is next exported. Bidets has no menu link until then.
+
+## D-100 · 2026-12-15 · Sanitary products carry their kind, mountings and sub-categories, backfilled from the makers' pages
+
+**Decided.** Asked how to build the design's Kind, Mounting, Toilets and Bidets, which held samples, the owner chose
+"Backfill first, same PR" over "Fields now, fill after" and "Show samples, labelled". So:
+
+1. **Schema version 3.** A product record gains three optional fields: `kind`, one of `wc`, `bidet`, `basin`, `seat`,
+   `vanity` (a washbasin with its cabinet), `fitting`, `bath`; `mounting`, a list of `wall-hung`, `floor-standing`,
+   `back-to-wall`, `freestanding`, `countertop`, `semi-recessed`, `undercounter`, `pedestal`; `subs`, the
+   sub-categories of its category whose pages list it. The content check refuses a sub-category its category lacks.
+   `schema/VERSION` is 3; the plugin, 0.5.0, reads version 3. `subs` is named apart from a collection's `sub` because
+   it is a list.
+2. **The digest** takes them from a sidecar item's `classification` (`kind`, `mounting`, `subs`, `proof`) and refuses
+   a proof whose «quoted» words are not printed in the product's name, type line, description or spec values in
+   `collected.json`, so that a refresh of Enjoy, Teseo or APP keeps them. Itaca is kept by hand (D-072) and has them in
+   its records alone.
+3. **The values** were read on 15 December 2026 from each product's own page at ceramicacielo.it and
+   ceramicaflaminia.it, and from 28 technical sheets: the page's title, the maker's menu («wall hung wc & bidet»,
+   «semi-recessed and undercounter washbasins») and its description line, which agree on all but the cases below. A
+   value the maker does not print is left out. 47 of 51 products have a kind (12 WCs, 5 bidets, 16 washbasins, 8 washbasins with a cabinet, 4 fittings, 2 seats) and 33 a mounting. No kind: Itaca's
+   floor module 40, Teseo's two ceramic shelves with basins, Flaminia's urinal cover. No mounting: the four Itaca
+   fittings, the two Flaminia seats, the eight washbasins with a cabinet (the proposal's rule: a cabinet's installation
+   is not the basin's) and those four.
+4. **Where the maker's own words disagree.** Enjoy EJLA60's name says wall-hung and its menu on-top; its description
+   says «Wall-hung or on-top washbasin», so it has both, as EJLA50, whose name says so. Itaca's floor-standing WC prints
+   «bidet» in its description line once; its title, type and menu say WC, which it is. Itaca's «freestanding washbasin
+   with suspended cabinet» has no mounting (point 3). Flaminia's AP117RG prints «back to wall» and no floor: it has
+   back-to-wall alone; Enjoy's EJVA and EJBI are also on the maker's floor-mounted menu and have both.
+5. **Sub-categories**, by the session's rule, **awaiting the owner** (the proposal's questions): a WC under Toilets, a
+   bidet under Bidets, a washbasin and a washbasin with cabinet under Washbasins. Seats, fittings, the urinal cover and
+   the floor module stay in All only. The taxonomy's `wc` is now «Λεκάνες» / "Toilets" and a new `bidets`, «Μπιντέ» /
+   "Bidets", follows it (the owner: "seperate toilets from bidet").
+6. **Itaca's finish headings** move from `finishes[].note` to `finishes[].group` in its 18 product records (515
+   finishes), as `docs/design/collect/sanitary.md` said a new collection would hold them, so that one field means one
+   thing on every sanitary product (the proposal's data question). Flaminia's notes stay: they are codes.
+
 ## D-099 · 2026-12-15 · The tiles category page is approved as built, and is locked
 
 **Decided.** The tiles category page and its looks' pages are approved as they were built: pull request #38, "Tiles

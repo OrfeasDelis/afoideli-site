@@ -177,6 +177,43 @@
         ]
       }
     },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "wc",
+        "bidet",
+        "basin",
+        "seat",
+        "vanity",
+        "fitting",
+        "bath"
+      ]
+    },
+    "mounting": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "wall-hung",
+          "floor-standing",
+          "back-to-wall",
+          "freestanding",
+          "countertop",
+          "semi-recessed",
+          "undercounter",
+          "pedestal"
+        ]
+      }
+    },
+    "subs": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+    },
     "features": {
       "type": "array",
       "items": {

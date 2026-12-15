@@ -377,7 +377,17 @@
           "Its technical sheet TSLS75_TSLS75SF_TSPS75.pdf (page 1) lists accessories («Pilette / click-clack drains» PIL01, PIL01NM, PIL01BR, PIL01CM; «Sifoni / siphons» SISP, SIFN, SIFBR, SIFCM); the record does not show them.",
           "The page prints «Dimensions» «cm 75 x 53 x 19 h»; the drawing of its technical sheet TSLS75_TSLS75SF_TSPS75.pdf (page 2, read by eye on the rendered page; figures printed without a unit) prints 750, 526, 190: 526 rounds to 53, so the page's value stands as printed.",
           "The page's «2D / 3D» file is an archive (TSLS75.zip), not downloaded: it is not offered."
-        ]
+        ],
+        "classification": {
+          "kind": "basin",
+          "mounting": [
+            "wall-hung"
+          ],
+          "subs": [
+            "washbasins"
+          ],
+          "proof": "Name «Wall-Hung Single-Hole Washbasin»"
+        }
       },
       "Teseo 140 Wall-Hung Single-Hole Washbasin": {
         "slug": "140-wall-hung-washbasin",
@@ -411,7 +421,17 @@
           "Its technical sheet TSLS140_TSLS140SF_TSPS140.pdf (page 1) lists accessories («Pilette / click-clack drains» PIL01, PIL01NM, PIL01BR, PIL01CM; «Sifoni / siphons» SISP, SIFN, SIFBR, SIFCM); the record does not show them.",
           "The page prints «Dimensions» «cm 143 x 54 x 19 h»; the drawing of its technical sheet TSLS140_TSLS140SF_TSPS140.pdf (page 2, read by eye on the rendered page; figures printed without a unit) prints 1423, 540, 190: 1423 is not 143 cm rounded. The measure is not shown until Cielo says which holds.",
           "The page's «2D / 3D» file is an archive (TSLS140.zip), not downloaded: it is not offered."
-        ]
+        ],
+        "classification": {
+          "kind": "basin",
+          "mounting": [
+            "wall-hung"
+          ],
+          "subs": [
+            "washbasins"
+          ],
+          "proof": "Name «Wall-Hung Single-Hole Washbasin»"
+        }
       },
       "Teseo 75 Wall-Hung Single-Hole Washbasin with Shelf": {
         "slug": "75-wall-hung-washbasin-with-shelf",
@@ -438,7 +458,17 @@
           "Its technical sheet TESEO75_MOBILE.pdf (page 1) lists accessories («Pilette / click-clack drains» PIL01, PIL01NM, PIL01BR, PIL01CM; «Sifoni / siphons» SISP, SIFN, SIFBR, SIFCM); the record does not show them.",
           "The page prints «Washbasin» «75 × 53 × 19 cm h»; the drawing of its technical sheet TESEO75_MOBILE.pdf (page 2, read by eye on the rendered page; figures printed without a unit) prints 750, 526, 190: 526 rounds to 53, so the page's value stands as printed.",
           "The page's «2D / 3D» link leads to an address with no file (https://img.ceramicacielo.it/prodotti-3d/0): nothing is offered."
-        ]
+        ],
+        "classification": {
+          "kind": "basin",
+          "mounting": [
+            "wall-hung"
+          ],
+          "subs": [
+            "washbasins"
+          ],
+          "proof": "Name «Wall-Hung Single-Hole Washbasin with Shelf»"
+        }
       },
       "Teseo 140 Wall-Hung Single-Hole Washbasin with Shelf": {
         "slug": "140-wall-hung-washbasin-with-shelf",
@@ -461,7 +491,17 @@
           "The page prints «Washbasin» «cm 143 x 54 x 19 h»; the drawing of its technical sheet TESEO140_MOBILE.pdf (page 2, read by eye on the rendered page; figures printed without a unit) prints 1423, 540, 190 (the depth 540 in its top view and 526 in its lateral view): 1423 is not 143 cm rounded. The measure is not shown until Cielo says which holds.",
           "The page prints «Ceramic shelf» «140 × 48 × 15 cm h»; the drawing of its technical sheet TESEO140_MOBILE.pdf (page 2, read by eye on the rendered page; figures printed without a unit) prints 1390, 480, 150: 1390 is not 140 cm rounded. The measure is not shown until Cielo says which holds.",
           "The page's «2D / 3D» link leads to an address with no file (https://img.ceramicacielo.it/prodotti-3d/0): nothing is offered."
-        ]
+        ],
+        "classification": {
+          "kind": "basin",
+          "mounting": [
+            "wall-hung"
+          ],
+          "subs": [
+            "washbasins"
+          ],
+          "proof": "Name «Wall-Hung Single-Hole Washbasin with Shelf»"
+        }
       },
       "Teseo 140 Ceramic Shelf with Basins": {
         "slug": "140-ceramic-shelf-with-basins",
@@ -532,7 +572,14 @@
           "The page prints «Washbasin» «75 × 53 × 19 h cm»; the drawing of its technical sheet TESEO75_MOBILE.pdf (page 3, read by eye on the rendered page; figures printed without a unit) prints 750, 526, 190: 526 rounds to 53, so the page's value stands as printed.",
           "The page prints «Cabinet» «75 × 53 × 40 h cm»; the drawing of its technical sheet TESEO75_MOBILE.pdf (page 3, read by eye on the rendered page; figures printed without a unit) prints 750, 526, 400: 526 rounds to 53, so the page's value stands as printed.",
           "The page's «2D / 3D» link leads to an address with no file (https://img.ceramicacielo.it/prodotti-3d/0): nothing is offered."
-        ]
+        ],
+        "classification": {
+          "kind": "vanity",
+          "subs": [
+            "washbasins"
+          ],
+          "proof": "Name «Teseo 75 with Wall-Mounted Cabinet»; the cabinet's installation is not the basin's (no mounting)"
+        }
       },
       "Teseo 140 with Floor-Standing Cabinet": {
         "slug": "140-with-floor-standing-cabinet",
@@ -559,7 +606,14 @@
           "The page prints «Washbasin» «143 × 54 × 19 h cm»; the drawing of its technical sheet TESEO140_MOBILE.pdf (page 3, read by eye on the rendered page; figures printed without a unit) prints 1423, 540, 190: 1423 is not 143 cm rounded. The measure is not shown until Cielo says which holds.",
           "The page prints «Cabinet» «143 × 54 × 68 h cm»; the drawing of its technical sheet TESEO140_MOBILE.pdf (page 3, read by eye on the rendered page; figures printed without a unit) prints 1320, 540, 680 (the cabinet's body 1320 wide under the washbasin's 1423, and 470 deep, 540 with the top): 1320 is not 143 cm rounded. The measure is not shown until Cielo says which holds.",
           "The page's «2D / 3D» link leads to an address with no file (https://img.ceramicacielo.it/prodotti-3d/0): nothing is offered."
-        ]
+        ],
+        "classification": {
+          "kind": "vanity",
+          "subs": [
+            "washbasins"
+          ],
+          "proof": "Name «Teseo 140 with Floor-Standing Cabinet»; the cabinet's installation is not the basin's (no mounting)"
+        }
       }
     },
     "finishGroups": {
