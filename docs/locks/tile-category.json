@@ -1,10 +1,10 @@
 {
   "id": "tile-category",
   "title": "Tiles category page",
-  "state": "draft",
-  "version": 0,
-  "lockedOn": null,
-  "decision": null,
+  "state": "locked",
+  "version": 1,
+  "lockedOn": "2026-12-15",
+  "decision": "D-099",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -21,6 +21,20 @@
   "publish": {
     "requires": []
   },
-  "pins": {},
-  "history": []
+  "pins": {
+    "docs/locks/tile-category.md": "c3895285018d795b17b83f9cca7f05acf72133aa0be1f4ddc1c160430409518d",
+    "docs/design/pages/TILE_CATEGORY.md": "eaca431efd3f1e8411f59a749ff2089551208bbc194e39a697299008ff5fe644",
+    "web/wp-content/themes/afoideli/inc/tile-category.php": "ddb5b23f244fef381fa74a86b7293567c1580063f7a7cb17563a1ffe86772307",
+    "web/wp-content/themes/afoideli/views/tile-category.php": "8cf152095ff6b9e9284d0d5881e3d4cb152b9e8994cd480792a8c8bcd19e6516",
+    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "f45bfa84d5844b8352f5495972673055928f78a0702ca13e745bf569fb420b7d",
+    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "b136c589df17a4655618db87990881d4ba9b9cd0562ab091b05a0c577406751e"
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-15",
+      "decision": "D-099",
+      "note": "first lock"
+    }
+  ]
 }

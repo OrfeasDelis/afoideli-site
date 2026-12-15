@@ -1,5 +1,13 @@
 # State
 
+Updated 2026-12-15 at 20:35 Athens time, on the branch `tile-category-lock`, pull request #39: **the tiles category
+page is approved and locked** (D-099). The owner merged #38 at 20:22 and wrote "ok done". Its lock,
+`docs/locks/tile-category.md`, is completed on the form and pinned on D-099 at version 1: its document, the
+specification and the four theme files. His merge approved the page as built; none of the points #38 left him is
+answered in words, so each stays his to change (question 46). The design's opening six collections are not added:
+"ok done" came after the merge, and they would be a catalogue change of their own. With this lock merged no draft is
+open, and the next family can be built. The paragraph below is the state before it, kept as written.
+
 Updated 2026-12-15 at 17:50 Athens time, on the branch `tile-category-build`, pull request #38: **the tiles category
 page is built, steps 2 to 6, for the owner** (D-093 to D-098). The plan (#36) is merged, and he merged GPT's design for
 the page, #37, at 16:46, then asked for the build: "Build the approved `tile-category` design from PR #37 into the
@@ -241,12 +249,17 @@ Phase 2 were built ahead: verify, retire and the redirects.
   taxonomy's `short` for a sub-category (schema, `content/taxonomy/categories.json`, the importer's `_afd_short`,
   plugin 0.4.0) and the tiles' looks in the proposal's order; four tile collections more in `blueprint.json` and the
   runbook; the specification `docs/design/pages/TILE_CATEGORY.md`; the draft lock `docs/locks/tile-category.json` and
-  its document; `docs/architecture.md` and the plan's status.
+  its document; `docs/architecture.md` and the plan's status. Merged by the owner on 15 December 2026 at 20:22, merge
+  commit `7f2347b`.
+- The tiles category's lock (D-099), pull request #39: `docs/locks/tile-category.md` completed on the form
+  `docs/locks/TEMPLATE.md` and pinned at version 1; the specification's status, the plan's status "locked",
+  `docs/locks/README.md`'s row for `tiles`, `docs/architecture.md`.
 
 ## Checked, and how
 
 | Check | Result |
 | --- | --- |
+| The tiles category's lock (D-099), on `tile-category-lock`, 15 December 2026 | `npm run locks:pin -- tile-category --decision=D-099 --note="first lock"`: version 1, six files pinned (the lock's document, the specification, the four theme files). `npm run check`: 1,252 records, 6 locks with no problems and none a draft, 98 test files and 1,465 tests pass. No page changed: no template, record or plugin file is in the pull request |
 | The tiles category's build (D-093 to D-098), on `tile-category-build`, 15 December 2026: a test site (WordPress 7.2, SQLite, Polylang free, `WP_ENVIRONMENT_TYPE` staging, all records: 1,247 created, 0 failed; after the importer's change 0 created, 0 updated, twice; `wp afd verify` passes with its one warning), Chrome 158 without a window | `npm run check`: 6 locks, no problems (`tile-category` a draft); 98 test files, 1,465 tests pass. `php -l` on the 56 PHP files of the theme and the plugin: no errors. `npm run schemas:export` changes nothing (the taxonomy's schema is not exported). The PHP log: nothing from the new code |
 | Every page of the family, both languages | `/categories/tiles/` and the eleven looks answer 200 from the template, with the notes' counts: All 148 and 551, Stone 34 and 152, Marble 13 and 73, Terracotta 4 and 17, Wood 5 and 23, Concrete 13 and 87, Metal 4 and 15, Terrazzo 2 and 4, Decorative 4 and 15, Patterned 1 and 7, Artistic 2 and 4, Bricklane 1 and none (no Products tab). Wallpaper, and a look that does not exist, answer Not found in both languages |
 | Widths, with script | 70 loads (All at 13 widths from 320 to 1920 px, every look at 390 and 1440 px, both languages): ready, no console error, no sideways scroll; two, three, four and five columns at the notes' widths; the look line's chevron only where the names do not fit |
@@ -479,9 +492,9 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-- **The tiles category page's build**, pull request #38, branch `tile-category-build` (D-093 to D-098): for the owner to
-  look at through its preview link and merge. Its lock is the open draft, `docs/locks/tile-category.json`: no other
-  family is merged before it is pinned (one draft at a time).
+- **The tiles category's lock**, pull request #39, branch `tile-category-lock` (D-099): for the owner to read and
+  merge. It changes no page: the lock's document and pins, the specification's status lines, the plan, the locks'
+  README, the architecture's line, this file. Once it is merged no draft lock is open.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
 
@@ -684,25 +697,21 @@ templates: the tile collection page, built (D-030), locked (D-037) and changed o
 (D-038, version 2 of its lock); the taps category page, built (D-060) and locked (D-068); and the tile product sheet,
 built (D-041) and locked (D-047); and the tap collection page, built (D-050) and locked (D-058, once this lock is
 merged). The tap product page is built (D-074) and locked (D-090). The tiles category page and its looks' pages are built
-(D-093), in review in #38. The rest is the work of `docs/page-workflow.md`,
+(D-093) and locked (D-099). The rest is the work of `docs/page-workflow.md`,
 one family at a time. Nothing in
 `afoideli-wp-theme` was changed, and from now on nothing is: all work happens here (D-018).
 
 ## Next three steps
 
-1. **The owner looks at #38** through its preview link (the tiles category opens by typing `/categories/tiles/`) and
-   the differences above, and merges it or asks for changes. Question 46 lists what is his to decide; the opening six
-   collections are the visible one (D-096).
-2. **The tiles category's lock** (step 7), on `tile-category-lock`, straight after the merge: his approval in
-   `docs/DECISIONS.md`, `docs/locks/tile-category.md` completed on the form, `npm run locks:pin`, the plan's status
-   "locked", `docs/locks/README.md`'s row for `tiles`.
-3. **Sanitary's three families**, in the order of D-092: he asks GPT with messages 2 to 4 of
-   `docs/design/CATEGORIES_PLAN.md` (designs can run ahead of builds), then each is built and locked, its lock taking its
-   part 1 from `docs/design/collect/sanitary.md`. The pilot's ten finish photographs (D-075) still wait for his
-   computer.
+1. **The owner reads the tiles category's lock, #39, and merges it.** It changes no page.
+2. **Sanitary's three families**, rows 2 to 4 of `docs/design/CATEGORIES_PLAN.md` (D-092): he asks GPT with messages 2
+   to 4 of the plan, then each is built and locked, its lock taking its part 1 from `docs/design/collect/sanitary.md`.
+   The pilot's ten finish photographs (D-075) still wait for his computer.
+3. **Furniture's three families**, rows 5 to 7, the same way; designs can run ahead of builds.
 
-Also waiting: the open points of the tap collection (D-058, below), the taps category (D-068) and the tile product
-sheet (D-047), each approved as built and his to change.
+Also waiting: the open points of the tap collection (D-058, below), the taps category (D-068), the tile product
+sheet (D-047) and the tiles category (D-099, question 46), each approved as built and his to change. For the tiles
+category the visible one is the design's opening six collections: `order` 1 to 6 on six records, if he wants them.
 
 Before launch, the owner answers which setting decides that a page may be indexed (open question 18).
 
@@ -884,7 +893,9 @@ Staging does not block the design work.
     the products; the looks' short names and order in the taxonomy (D-095); what the filters read and the choices made
     one (D-094); an empty look Not found (D-093); the help band's placeholders and the proposal's two sentences for them
     (D-064's rule); the title, description and `ItemList` (D-097); the four collections added to the preview (D-098).
-    And, as for the taps (D-062), whether the lock check should hold a listing's paths.
+    And, as for the taps (D-062), whether the lock check should hold a listing's paths. His merge of #38 approved them
+    as built (D-099); none is answered in words, so each stays open to him. "ok done" came after the merge, so the
+    opening six are not added.
 
 - **The taps category (D-060 to D-067)**, listed in its pull request: the cards' facts where the proposal's lines are
   not in the records (D-061), the order and the uses' pictures (D-063), the assistance band's placeholders and the
