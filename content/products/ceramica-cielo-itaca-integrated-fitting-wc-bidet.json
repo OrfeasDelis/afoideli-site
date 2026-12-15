@@ -32,6 +32,7 @@
     "el": "Ενσωματωμένο αξεσουάρ για επιδαπέδια λεκάνη και μπιντέ",
     "en": "Integrated fitting for floor-standing WC and bidet"
   },
+  "kind": "fitting",
   "summary": {
     "el": "Ενσωματωμένο αξεσουάρ για επιδαπέδια λεκάνη και μπιντέ της συλλογής Itaca του Luca Cimarra.",
     "en": "Integrated fitting for floor-standing WC and bidet from the Itaca collection by Luca Cimarra."
@@ -53,7 +54,7 @@
       },
       "swatch": "/media/ceramica-cielo/finishes/20231127-7336-NM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Λακαρισμένα φινιρίσματα",
         "en": "Lacquered finishes"
       }
@@ -63,7 +64,7 @@
       "name": "Cemento",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7297-CM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Λακαρισμένα φινιρίσματα",
         "en": "Lacquered finishes"
       }
@@ -73,7 +74,7 @@
       "name": "Fumo",
       "swatch": "/media/ceramica-cielo/finishes/20240930-7498-FU.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Λακαρισμένα φινιρίσματα",
         "en": "Lacquered finishes"
       }
@@ -83,7 +84,7 @@
       "name": "Talpa",
       "swatch": "/media/ceramica-cielo/finishes/20240930-7500-TP.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Λακαρισμένα φινιρίσματα",
         "en": "Lacquered finishes"
       }
@@ -93,7 +94,7 @@
       "name": "Oltremare",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7315-OL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Λακαρισμένα φινιρίσματα",
         "en": "Lacquered finishes"
       }
@@ -103,7 +104,7 @@
       "name": "Smeraldo",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7314-SM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Λακαρισμένα φινιρίσματα",
         "en": "Lacquered finishes"
       }
@@ -113,7 +114,7 @@
       "name": "Alga",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7310-AL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Λακαρισμένα φινιρίσματα",
         "en": "Lacquered finishes"
       }
@@ -123,7 +124,7 @@
       "name": "Anemone",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7311-AM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Λακαρισμένα φινιρίσματα",
         "en": "Lacquered finishes"
       }
@@ -133,7 +134,7 @@
       "name": "Ninfea",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7312-NI.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Λακαρισμένα φινιρίσματα",
         "en": "Lacquered finishes"
       }
@@ -143,7 +144,7 @@
       "name": "Corallo",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7313-CO.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Λακαρισμένα φινιρίσματα",
         "en": "Lacquered finishes"
       }

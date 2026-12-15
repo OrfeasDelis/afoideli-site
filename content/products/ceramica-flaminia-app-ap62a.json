@@ -21,6 +21,13 @@
     "el": "Επικαθήμενος νιπτήρας",
     "en": "countertop basin"
   },
+  "kind": "basin",
+  "mounting": [
+    "countertop"
+  ],
+  "subs": [
+    "washbasins"
+  ],
   "summary": {
     "el": "Επικαθήμενος νιπτήρας 62 cm",
     "en": "Countertop basin 62 cm"

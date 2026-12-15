@@ -31,6 +31,13 @@
     "el": "Νιπτήρας με κολώνα",
     "en": "Pedestal washbasin"
   },
+  "kind": "basin",
+  "mounting": [
+    "pedestal"
+  ],
+  "subs": [
+    "washbasins"
+  ],
   "summary": {
     "el": "Νιπτήρας με κολώνα της συλλογής Itaca του Luca Cimarra.",
     "en": "Pedestal washbasin from the Itaca collection by Luca Cimarra."
@@ -52,7 +59,7 @@
       },
       "swatch": "/media/ceramica-cielo/finishes/20231124-7293-BL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Βασικά χρώματα",
         "en": "Essential colours"
       },
@@ -66,7 +73,7 @@
       },
       "swatch": "/media/ceramica-cielo/finishes/20231124-7316-N.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Βασικά χρώματα",
         "en": "Essential colours"
       }
@@ -76,7 +83,7 @@
       "name": "Fumo",
       "swatch": "/media/ceramica-cielo/finishes/20240930-7498-FU.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Βασικά χρώματα",
         "en": "Essential colours"
       }
@@ -86,7 +93,7 @@
       "name": "Talpa",
       "swatch": "/media/ceramica-cielo/finishes/20240930-7500-TP.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Βασικά χρώματα",
         "en": "Essential colours"
       }
@@ -96,7 +103,7 @@
       "name": "Cioccolato",
       "swatch": "/media/ceramica-cielo/finishes/20260604-9132-CL.webp",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Βασικά χρώματα",
         "en": "Essential colours"
       }
@@ -106,7 +113,7 @@
       "name": "Talco",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7294-TL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -116,7 +123,7 @@
       "name": "Pomice",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7295-PM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -126,7 +133,7 @@
       "name": "Brina",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7296-BR.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -136,7 +143,7 @@
       "name": "Cemento",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7297-CM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -146,7 +153,7 @@
       "name": "Basalto",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7298-BA.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -156,7 +163,7 @@
       "name": "Lavagna",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7299-LV.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -166,7 +173,7 @@
       "name": "Fango",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7300-FN.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -176,7 +183,7 @@
       "name": "Cacao",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7301-CA.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -186,7 +193,7 @@
       "name": "Arenaria",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7302-AN.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -196,7 +203,7 @@
       "name": "Avena",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7303-AV.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -206,7 +213,7 @@
       "name": "Muschio",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7304-MU.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -216,7 +223,7 @@
       "name": "Agave",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7305-AG.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -226,7 +233,7 @@
       "name": "Lino",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7306-LN.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -236,7 +243,7 @@
       "name": "Canapa",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7307-CN.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -246,7 +253,7 @@
       "name": "Cipria",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7308-CP.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       }
@@ -256,7 +263,7 @@
       "name": "Polvere",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7309-PL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Terre di Cielo",
         "en": "Le Terre di Cielo"
       },
@@ -267,7 +274,7 @@
       "name": "Oltremare",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7315-OL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Acque di Cielo",
         "en": "Le Acque di Cielo"
       }
@@ -277,7 +284,7 @@
       "name": "Smeraldo",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7314-SM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Acque di Cielo",
         "en": "Le Acque di Cielo"
       }
@@ -287,7 +294,7 @@
       "name": "Alga",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7310-AL.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Acque di Cielo",
         "en": "Le Acque di Cielo"
       }
@@ -297,7 +304,7 @@
       "name": "Anemone",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7311-AM.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Acque di Cielo",
         "en": "Le Acque di Cielo"
       }
@@ -307,7 +314,7 @@
       "name": "Ninfea",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7312-NI.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Acque di Cielo",
         "en": "Le Acque di Cielo"
       }
@@ -317,7 +324,7 @@
       "name": "Corallo",
       "swatch": "/media/ceramica-cielo/finishes/20231124-7313-CO.jpg",
       "status": "documented",
-      "note": {
+      "group": {
         "el": "Le Acque di Cielo",
         "en": "Le Acque di Cielo"
       }

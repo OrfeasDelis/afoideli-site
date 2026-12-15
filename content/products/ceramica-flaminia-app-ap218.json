@@ -21,6 +21,13 @@
     "el": "Κρεμαστό μπιντέ",
     "en": "wall hung bidet"
   },
+  "kind": "bidet",
+  "mounting": [
+    "wall-hung"
+  ],
+  "subs": [
+    "bidets"
+  ],
   "summary": {
     "el": "Κρεμαστό μπιντέ μίας οπής. Περιλαμβάνεται το κιτ στερέωσης art. 9008.",
     "en": "Wall hung single-hole bidet. Fixing kit art. 9008 included."

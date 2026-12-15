@@ -295,7 +295,17 @@
         ],
         "unknown": [
           "The data sheet's standard line reads «UNI EN 997 pag. 1/2» in its text layer, the sheet's page number run in; it is not shown."
-        ]
+        ],
+        "classification": {
+          "kind": "wc",
+          "mounting": [
+            "floor-standing"
+          ],
+          "subs": [
+            "wc"
+          ],
+          "proof": "Name «KIT monoblock wc»; description «floor fixing kit»"
+        }
       },
       "AP28CW03": {
         "summary": {
@@ -307,18 +317,49 @@
         "summary": {
           "en": "Reversible countertop basin 50x25 cm with tap ledge",
           "el": "Αναστρέψιμος επικαθήμενος νιπτήρας 50x25 cm με πλατό μπαταρίας"
+        },
+        "classification": {
+          "kind": "basin",
+          "mounting": [
+            "countertop"
+          ],
+          "subs": [
+            "washbasins"
+          ],
+          "proof": "Name «countertop basin»"
         }
       },
       "AP62A": {
         "summary": {
           "en": "Countertop basin 62 cm",
           "el": "Επικαθήμενος νιπτήρας 62 cm"
+        },
+        "classification": {
+          "kind": "basin",
+          "mounting": [
+            "countertop"
+          ],
+          "subs": [
+            "washbasins"
+          ],
+          "proof": "Name «countertop basin»"
         }
       },
       "AP120L": {
         "summary": {
           "en": "Countertop - wall hung basin 120x47 cm with double basin",
           "el": "Επικαθήμενος ή κρεμαστός νιπτήρας 120x47 cm με διπλή λεκάνη"
+        },
+        "classification": {
+          "kind": "basin",
+          "mounting": [
+            "countertop",
+            "wall-hung"
+          ],
+          "subs": [
+            "washbasins"
+          ],
+          "proof": "Name «countertop – wall hung basin»"
         }
       },
       "QKCW07": {
@@ -413,7 +454,11 @@
         "unknown": [
           "Its sizes are printed only on the drawings of its data sheet (documents/QKCW07_en.pdf, pages 1 and 2; App's catalogue, documents/App_en.pdf, page 36, prints page 1 again), in mm, each drawn on the WC it fits; they are not read into the record, as for the collection's other products.",
           "Its room photographs also show pieces the site does not hold, which their file names print by code alone (AP219, NK3210, NKPR, NK30, QK116, QK39, QK217, HPR, HPSG): the captions name by role only the seat and the App WCs the site holds, their roles' Greek translating words of the pieces' printed type lines."
-        ]
+        ],
+        "classification": {
+          "kind": "seat",
+          "proof": "Name «seat & cover»"
+        }
       },
       "QKCW09": {
         "alts": {
@@ -492,7 +537,11 @@
           "Its sizes are printed only on the drawings of its data sheet (documents/QKCW09_en.pdf, pages 1 and 2; App's catalogue, documents/App_en.pdf, page 37, prints page 1 again), in mm, each drawn on the WC it fits; they are not read into the record, as for the collection's other products.",
           "Its room photographs also show pieces the site does not hold, which their file names print by code alone (X14070, QK117G, QK217, FL4070, FLPR): the captions name by role only the seat and the App WC and bidet the site holds, their roles' Greek translating words of the pieces' printed type lines.",
           "The colour of the pieces in AP118G_QKCW09_AP218_X14070_ph.jpg is not printed, so no finish of the seat is tied to that photograph."
-        ]
+        ],
+        "classification": {
+          "kind": "seat",
+          "proof": "Name «seat & cover»"
+        }
       },
       "AP118": {
         "related": [
@@ -504,7 +553,17 @@
             "product": "QKCW09",
             "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP118 under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118's own sheet (documents/AP118_en.pdf, page 1, seen rendered) names «SLIM soft-closing thermosetting seat&cover (QKCW09)» among its complements; the seat's page lists ART. AP118 among its matching products."
           }
-        ]
+        ],
+        "classification": {
+          "kind": "wc",
+          "mounting": [
+            "wall-hung"
+          ],
+          "subs": [
+            "wc"
+          ],
+          "proof": "Name «wall hung wc»"
+        }
       },
       "AP118G": {
         "related": [
@@ -516,7 +575,17 @@
             "product": "QKCW09",
             "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP118G under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118G's own sheet (documents/AP118G_en.pdf, page 1, seen rendered) names «SLIM soft-closing thermosetting seat&cover (QKCW09 - APCW10)» among its complements; the seat's page lists ART. AP118G among its matching products."
           }
-        ]
+        ],
+        "classification": {
+          "kind": "wc",
+          "mounting": [
+            "wall-hung"
+          ],
+          "subs": [
+            "wc"
+          ],
+          "proof": "Name «wall-hung wc»"
+        }
       },
       "AP118S": {
         "related": [
@@ -528,7 +597,17 @@
             "product": "QKCW09",
             "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP118S under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118S's own sheet (documents/AP118S_en.pdf, page 1, seen rendered) names «SLIM soft-closing thermosetting seat&cover (QKCW09 - APCW10)» among its complements. The seat's page does not list AP118S among its matching products; both sheets name it."
           }
-        ]
+        ],
+        "classification": {
+          "kind": "wc",
+          "mounting": [
+            "wall-hung"
+          ],
+          "subs": [
+            "wc"
+          ],
+          "proof": "Name «wall-hung wc»"
+        }
       },
       "AP119G": {
         "related": [
@@ -540,7 +619,17 @@
             "product": "QKCW09",
             "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP119G under «Complements:» «Wall hung wc MiniApp (AP119 - AP119G)»; AP119G's own sheet (documents/AP119G_en.pdf, page 1, seen rendered) names «Coprivaso SLIM in termoindurente a discesa rallentata (QKCW09 - APCW10)» among its complements; the seat's page lists ART. AP119G among its matching products."
           }
-        ]
+        ],
+        "classification": {
+          "kind": "wc",
+          "mounting": [
+            "wall-hung"
+          ],
+          "subs": [
+            "wc"
+          ],
+          "proof": "Name «wall-hung wc»"
+        }
       },
       "AP117RG": {
         "related": [
@@ -552,7 +641,29 @@
             "product": "QKCW09",
             "proof": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP117RG under «Complements:» «App back to wall wc (AP117G - AP117RG)»; AP117RG's own sheet (documents/AP117RG_en.pdf, page 1, seen rendered) names «SLIM soft-closing thermos. seat&cover (QKCW09 - APCW10)» among its complements; the seat's page lists ART. AP117RG among its matching products."
           }
-        ]
+        ],
+        "classification": {
+          "kind": "wc",
+          "mounting": [
+            "back-to-wall"
+          ],
+          "subs": [
+            "wc"
+          ],
+          "proof": "Name «back to wall wc»"
+        }
+      },
+      "AP218": {
+        "classification": {
+          "kind": "bidet",
+          "mounting": [
+            "wall-hung"
+          ],
+          "subs": [
+            "bidets"
+          ],
+          "proof": "Name «wall hung bidet»"
+        }
       }
     }
   },

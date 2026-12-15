@@ -21,6 +21,14 @@
     "el": "Επικαθήμενος ή κρεμαστός νιπτήρας",
     "en": "countertop – wall hung basin"
   },
+  "kind": "basin",
+  "mounting": [
+    "countertop",
+    "wall-hung"
+  ],
+  "subs": [
+    "washbasins"
+  ],
   "summary": {
     "el": "Επικαθήμενος ή κρεμαστός νιπτήρας 120x47 cm με διπλή λεκάνη",
     "en": "Countertop - wall hung basin 120x47 cm with double basin"

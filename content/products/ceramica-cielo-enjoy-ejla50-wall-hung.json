@@ -23,6 +23,14 @@
     "el": "Επικαθήμενοι νιπτήρες",
     "en": "on-top washbasins"
   },
+  "kind": "basin",
+  "mounting": [
+    "countertop",
+    "wall-hung"
+  ],
+  "subs": [
+    "washbasins"
+  ],
   "summary": {
     "el": "Κρεμαστός ή επικαθήμενος νιπτήρας, με υπερχείλιση και οπή μπαταρίας, σε διάφορα φινιρίσματα.",
     "en": "Wall-hung or on-top washbasin, with overflow and tap hole, available in different finishes."

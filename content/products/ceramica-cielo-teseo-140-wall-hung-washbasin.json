@@ -30,6 +30,13 @@
     "el": "Κρεμαστοί νιπτήρες",
     "en": "wall-hung washbasins"
   },
+  "kind": "basin",
+  "mounting": [
+    "wall-hung"
+  ],
+  "subs": [
+    "washbasins"
+  ],
   "summary": null,
   "formats": [],
   "formatLegend": [],

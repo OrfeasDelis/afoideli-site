@@ -23,6 +23,13 @@
     "el": "Κρεμαστές λεκάνες και μπιντέ",
     "en": "wall hung wc & bidet"
   },
+  "kind": "wc",
+  "mounting": [
+    "wall-hung"
+  ],
+  "subs": [
+    "wc"
+  ],
   "summary": {
     "el": "Κρεμαστή λεκάνη σε διάφορα φινιρίσματα.",
     "en": "Wall-hung toilet available in different finishes."
