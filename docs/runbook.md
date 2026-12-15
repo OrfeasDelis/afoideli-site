@@ -151,8 +151,11 @@ Before the first import on a site that holds anything worth keeping, take the ho
 3. Follow `scraping/README.md`: the facts in `data/collected.json`, what the facts cannot give in `data/site.json`,
    then `npm run digest -- scraping/BRAND/COLLECTION`.
 4. `npm run check`.
-5. Open a pull request. Read the diff of `content/`: that diff is what will change on the site.
-6. Merge, then run the deploy job.
+5. `npm run coverage -- --collection=<id> --since=origin/main` (D-091): every field the collection's pages show that
+   its records lack, item by item, and what changed against `main`. Fill each gap, or say in the record's `unknown`
+   or `flags` why it stays open. Then `npm run coverage -- --write` and commit `docs/coverage/` with the records.
+6. Open a pull request. Read the diff of `content/`: that diff is what will change on the site.
+7. Merge, then run the deploy job.
 
 ### A collection with new pictures
 

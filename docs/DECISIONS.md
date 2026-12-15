@@ -9,6 +9,88 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-091 · 2026-12-15 · A coverage report of missing data, driven by each category's locks
+
+**Decided.** One command, `npm run coverage`, reports for every record what its page shows that the record lacks. It
+is driven by the locks: for each lock with `records`, every record of its type and categories is measured against the
+lock's `fields`, and against its `publish.requires` for what stops a record from being published. A category that gets
+a lock later is measured the same day, with no change to the command. It is meant for every product collected from now
+on, and it is the coverage check that step 4 of the finish collection rule (`scraping/README.md`) asks for.
+
+**The owner's words.** On 15 December 2026 at 12:31 Athens time he asked: "how will firecrawl or our scraping agent
+know what to collect afterwards? Lets say we scrape fantini but for some reason the different color photos are
+blocked. How we track this? Or we fine tune when we scrape everyting? But we locked the template so we have to check
+everything". The session proposed one command that reports per collection and per model what is missing. At 12:54 he
+wrote: "yes, i need a coverage report of missing data based on the template of each product category, for all products
+we will scrape in the future".
+
+**What was built.** `npm run coverage` (`scripts/coverage.ts`, its logic in `scripts/lib/coverage/`, its tests in
+`tests/scripts/coverage.test.ts`). It reads only `content/` and `docs/locks/*.json`, and follows a lock's paths with the
+lock check's own walker (`scripts/lib/locks/paths.ts`, which gained two small functions for it). For each lock with
+`records`, every record of its type and categories is measured against the lock's `fields`:
+
+1. a path of `publish.requires` the record lacks means it **cannot be published** (the same test as check 10 of
+   `npm run locks:check`); any other path of `fields` it lacks means **the page shows less**. Nothing the lock does
+   not list is called missing;
+2. a path through a list or a map (`finishes[].image`, `colours[].swatch`, `formats.*[].note`) is counted per item, at
+   its first list: "1 of 11 hold it", and the items that lack it are named by their id, name, code or label. A list
+   with no item is one gap;
+2a. a list whose items are of several kinds is counted kind by kind. Where the lock lists a state of the list's items
+   (`finishes[].separate`, a boolean or an enum), the items take more than one value of it, and the kinds differ in
+   what they carry (a field some items of one kind hold and no item of another), each kind is counted apart and named
+   in the list's brackets: `finishes[not separate].image`, `finishes[separate].image`. Nothing names a field or a
+   kind by hand: the split comes from the lock's states and the records. Today it splits the tap products' finishes
+   from the articles sold separately, and nothing else;
+2b. a field no record of the lock holds, or no item of a kind holds in any record, is marked `unheld`: it is named once
+   ("held by no record or item of its kind") and never counted, ranked or listed in a record's row, nor in `--since`.
+   `--json` keeps it, marked `"unheld": true`. A field the lock requires is never marked so;
+3. not measured: a path whose every field is a state in the schema (a boolean, an enum or a constant: `status`,
+   `finishes[].status`, `finishes[].separate`, `downloads[].type`), and the record's notes `unknown[]` and `flags[]`,
+   whose count stands beside each record and whose text the detailed views print. Their free text is not parsed;
+4. records of a type and category no lock draws are counted, by type and category, as "no lock yet".
+
+The views: the summary (default), per lock: records, how many cannot be published, the items that lack a field, the
+fields missing, the lists with no item, the fields no record holds, one line per maker; `--collection=<id>` and
+`--product=<id>`, every gap item by item with the notes; `--field=<path>`, which records lack it; `--json`, the whole
+result for a scraping agent; `--since=<ref>`, what changed against that commit's records (gaps filled, new gaps,
+records added or removed), read with `git archive` of its `content/` and measured against today's locks, so no state
+file is kept; `--fail-on=required`, exit 1 when a record shown lacks a required field. The report always exits 0
+otherwise, and it is not part of `npm run check`: records in review lack things by right.
+
+**Choices of the session, awaiting the owner.**
+
+- **Where the report lives.** `npm run coverage -- --write` writes `docs/coverage/README.md` (the summary), an index
+  per category with a lock (`docs/coverage/taps/README.md`: its locks' gaps and its makers with their counts) and one
+  file per maker (`docs/coverage/taps/fantini.md`): per collection and model, a table of what each record lacks, the
+  required fields first, then the items of a list that lack a field (the field most items lack first), then missing
+  fields, then lists with no item; long lists of items collapsed to "N of M" and the first three names. A maker's file
+  over 50 KB, what a phone renders easily, keeps its collections' rows and sends each collection's products to a file
+  of its own (`docs/coverage/tiles/florim/<collection>.md`). A file an earlier run wrote and this one does not is
+  removed. The report is committed with this build. `.gitignore` ignored every folder named `coverage/` (meant for test coverage output); it now ignores only the
+  root's `/coverage/`.
+- **Freshness: no check in CI.** A check would make every pull request that touches a record write the report again,
+  or fail: one more moving part for one person. Instead the first line of every written file says the day, the commit
+  whose records it read, and the command that writes it again, and that it does not update itself. The steps after a
+  collection (`scraping/README.md`, `docs/runbook.md`) write it again with the records.
+- **What no record holds is not a gap** (2b): `seo.title`, `downloads[].file`, the tap collections' gallery,
+  `finishes[not separate].group` (only an article sold separately carries a group heading) and
+  `finishes[separate].image` (no article sold separately has a photograph) are each named once. So the tap products'
+  finish photographs read 2,157 of 2,687 finishes lacking one (530 hold one), as the tap product's build counted. The
+  rule cannot tell "no record holds it yet" from "it does not apply": a field the first collection of a new lock lacks
+  in every record is named, not counted, until one record holds it.
+- **Fields optional by design are still gaps.** Captions, positions, `scope.separate`, the tile collection's
+  `media.*.shown[]` are read only when present; the report shows them as "the page shows less", which they are. A way
+  for a lock to mark them is proposed in the pull request, not built.
+- **The builder's rules file.** `CLAUDE.md` gained one line in its Commands, for `npm run coverage`: a change to the
+  builder's own rules file, named here.
+- **Wired in.** `scraping/README.md` (step 4 of the finish collection rule names the command, and a new section, "After
+  every collection: the coverage report", for every category), `docs/runbook.md` ("Changing the catalogue", step 5)
+  and `docs/locks/README.md` ("What the coverage report measures"). No lock, specification, record, schema, plugin or
+  theme file changed; `docs/locks/tap-product.md` describes the coverage check in words and was not changed.
+
+**Who.** The owner decided that there is a coverage report, driven by each category's page template (its lock), for
+every product collected later. How it is built is the session's, **awaiting the owner**.
+
 ## D-090 · 2026-12-15 · The tap product page is approved as built, and is locked
 
 **Decided.** The tap product page is approved as it was built: pull request #33, "Tap product page: built from GPT's

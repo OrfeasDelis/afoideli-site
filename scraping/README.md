@@ -120,10 +120,33 @@ full. In short:
 4. **Check the coverage on every run**: the maker's configurations against what was collected and what the records
    hold, and against the previous run; report per model what is missing, extra, repeated, changed or in conflict. The
    collection stays incomplete until every choice is accounted for. A failed request is no evidence that a finish was
-   discontinued.
+   discontinued. What the records hold is reported by `npm run coverage -- --collection=<id> --since=origin/main`
+   (D-091; below, "After every collection: the coverage report"): per model, each finish without its photograph,
+   swatch or reference, by name, and what changed against `main`. The maker's configurations that were never
+   collected it cannot see: those the collector counts against the maker's own lists.
 
 A tap product kept by hand (Fantini Nostromo) gets its finish photographs with `node scripts/finish-photos.ts <product
 id> <folder>` (`docs/design/pages/TAP_PRODUCT.md`, "The pilot's ten finish photographs").
+
+## After every collection: the coverage report
+
+For every category, after the digest of a new collection or a refresh (D-091):
+
+1. `npm run coverage -- --collection=<id> --since=origin/main`. It lists, for the collection and each of its products,
+   every field its page's lock shows that the record lacks, a field of a list item by item and kind by kind
+   (`finishes[not separate].image: 1 of 11 hold it; lacking (10): matt-black, …`), what stops a record from being
+   published, and the record's `unknown` and `flags`. A field no record holds, or no item of its kind, is named once
+   and not counted: when a new collection is the first to need such a field, look for it there too. Its last part says what changed against `main`: gaps filled, new gaps, records added or removed.
+   `--json` gives the same to a scraping agent, as the list of what to chase.
+2. Fill each gap from the maker's sources, or explain it in the record's `unknown` (the maker does not print it) or
+   `flags` (a conflict). A gap with no explanation is not finished.
+3. Never treat a failed request as a discontinued item: a page that did not load, a picture that was blocked or a
+   selector that did not answer is collected again, not dropped. A new gap against `main` is read as a failed
+   collection until a source shows otherwise.
+4. `npm run coverage -- --write`, and commit `docs/coverage/` with the records.
+
+A category with no lock yet is not measured: the report counts its records under "no lock yet". It is collected as
+this file says, and measured from the day its lock is written.
 
 ## From `collected.json` to a site record
 

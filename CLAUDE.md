@@ -133,6 +133,7 @@ npm ci                         install the pipeline (Node 22.18 or later, below 
 npm run content:check          every record against its schema, its references and the picture list
 npm test                       the pipeline's tests
 npm run locks:check            every page family's lock against the schemas, the theme and the published records
+npm run coverage               what each record lacks of what its page's lock shows (D-091; --collection=ID, --write)
 npm run check                  the records, the locks and the tests; a pull request must pass it
 npm run locks:pin -- ID --decision=D-NNN --note="..."
                                lock a family, or record a change the owner decided (docs/locks/README.md)
