@@ -1,56 +1,233 @@
 # Lock: Tiles category page
 
-**Draft** (step 2 of `docs/page-workflow.md`), started with the build on 15 December 2026. It is completed on the form
-`docs/locks/TEMPLATE.md` and pinned in step 7, after the owner merges the build. Until then it records what the build
-reads and which files draw the page.
-
 This family draws the tiles category and one page for each of its looks that holds a collection, in Greek and in
-English: every collection and every product whose category is `tiles`, as cards with links to their own pages, with
-filters by maker, colour, surface and size. It was designed on all 148 tile collections and 551 tile products in the
-repository, with Florim SensiTerre as the example collection.
+English: every collection and every product whose category is `tiles`, as cards with links to their own pages, with a
+line of looks, a card size, two views and filters by maker, colour, surface, size and a name. It was designed on all
+148 tile collections and 551 tile products, with Florim SensiTerre as the example collection.
 
 | Item | Entry |
 | --- | --- |
-| Pages | `/categories/tiles/` and `/en/categories/tiles/`; `/categories/tiles/<look>/` and `/en/categories/tiles/<look>/` for each look of `content/taxonomy/categories.json` that holds a published collection in the language (11 of 12 today) |
-| Records | None of its own (`records: null` in the data file): a category and its looks are entries of `content/taxonomy/categories.json`, not records. The page lists the collection and product records of the category `tiles` (below) |
+| Pages | `/categories/tiles/` and `/en/categories/tiles/`; `/categories/tiles/<look>/` and `/en/categories/tiles/<look>/` for each look of `content/taxonomy/categories.json` that holds a published collection in the language: 11 of the 12 looks on 15 December 2026 (Wallpaper holds none) |
+| Records | None of its own (`records: null` in the data file, D-062, D-099): a category and its looks are entries of `content/taxonomy/categories.json`, not records. The page lists the collection records whose `category` is `tiles` and the products of those collections: 148 collections and 551 products on 15 December 2026, 83 of the collections in a look and 65 in none |
 | Pilot | The category, with Florim SensiTerre as the example collection (`docs/design/proposals/tile-category/NOTES.md`) |
 | Specification | `docs/design/pages/TILE_CATEGORY.md` |
-| Approved | Design: GPT's proposal, pull request #37, merged by the owner on 15 December 2026. Build: not yet merged |
+| Approved | The design: GPT's proposal, pull request #37, merged by the owner on 15 December 2026 at 16:46 Athens time (D-092). The build: pull request #38, merged by him on 15 December 2026 at 20:22 Athens time, merge commit `7f2347b`; his words after it, "ok done" (D-099). His words asking for the build are in D-093 |
+
+**What rests on his merge, not on his words.** Pull request #38 left these points to him and said that each is built
+as described until he says otherwise. He merged it without answering them, so his merge approved them as built. None
+is decided in his words, and each stays his to change: by a new decision, then a new pin of this lock.
+
+- The build's choices (D-093): no preview dialog, each card opens its own page; the script's changes to the
+  proposal's (the finish photographs from a block the server writes, choices by number, a group the page does not
+  offer is no constraint, a saved item carries its record's id and site path, Enter in the name field closes the
+  sheet); no Products tab where the page has no product; a look with no collection Not found in both languages.
+- What the filters read and which values are one choice (D-094).
+- The looks' short names and their order, in the taxonomy (D-095).
+- The order of the collections and the products (D-096). With it, the design's opening six collections are not
+  built: the page opens in the rule's order, and the design's question stays his (D-099).
+- The assistance band (D-064's rule): the site settings `assist.title` and `.body`, «[PLACEHOLDER] …» today; the
+  design's two sentences are its suggestion for them.
+- The title, the description and the structured data (D-097).
+- This lock's shape, with no records of its own (D-062, D-099), below.
+- The proposal's questions, built as drawn: Collections is the view the page opens on; one line of short look names;
+  the four filters and the name in one sheet, with a shortcut to each group on a wide screen; the card size by + and
+  −, kept for the tab session.
+- The preview's imports (D-098).
 
 ## Why the data file lists no fields
 
-As for the taps category (D-062): the lock check reads a lock's `records` as the records whose own page this family
-draws. The tiles category's cards are the records that the tile collection's lock and the product sheet's lock already
-claim (`collection` and `product` of `tiles`), so this lock claims none: `records: null`, and `fields`, `collect` and
-`publish.requires` are empty. The paths the page reads are listed below in words, and in the specification's field
-map. Whether the lock check should learn a listing's kind of lock is the question already asked for the taps category
-(`docs/STATE.md`, open questions).
+The lock check reads a lock's `records` as the records whose own page this family draws: one record type and its
+categories, one layout for each pair (`docs/locks/README.md`, check 2). The tiles category is not such a page. Its
+collection cards and product cards are the records that the tile collection page and the tile product sheet draw, so
+a lock of this family that claimed `collection` and `tiles` would stand against the tile collection's lock. So the data
+file has `records: null`, and the check then requires `fields`, `collect` and `publish.requires` to be empty. The
+paths the page reads, what a collector must supply for it and what it does when a path is empty are written below in
+words, and in the specification's field map. The check does not hold them: whether it should learn a listing's kind
+of lock is the owner's question, as for the taps category (D-068; `docs/STATE.md`, open questions, "The taps category"
+and 46).
 
-## The record paths the page reads
+## 1. What to collect
 
-| Record | Paths |
-| --- | --- |
-| Collection | `id`, `slug`, `name`, `brand`, `category`, `sub`, `order`, `summary.el`, `summary.en`, `colours[].id`, `.name`, `.base`, `.swatch`, `.status`, `surfaces[].id`, `.name`, `formats.<surface>[].format`, `.codes`, `keyFacts[].label.en`, `keyFacts[].value`, `media.card.src`, `.width`, `.height`, `.alt.el`, `.alt.en`, `.position` |
-| Product | `id`, `slug`, `name`, `brand`, `collection`, `category`, `order`, `type.el`, `type.en`, `imageMode`, `finishes[].id`, `.name`, `.group`, `.image`, `.separate`, `formats[].format`, `.thickness`, `.codes`, `gallery[]`, `keyFacts[].label.en`, `keyFacts[].value`, `media.card.src`, `.width`, `.height`, `.alt.el`, `.alt.en`, `.position` |
-| Brand | `name`, `slug` |
-| Category | The terms the importer writes for `tiles` and each `tiles/<look>` in each language: the name (`label`), the short name (`short`, term meta `_afd_short`, D-095) and the order (`_afd_order`) |
+For every later tile collection and tile product. Nothing on this page is collected for it alone: it shows what the
+collection and product records already hold. So a collector of a tile collection follows the tile collection's lock
+(D-037), and of a tile product the product sheet's (D-047). This part says which of those fields this page reads, so
+that a record collected for its own page also gives a good card and good filters here.
 
-Key facts are read by their English label: `Surface` and `Finish` (a product's surface where its finish has no
-`group`), `Nominal size`, `Size`, `Sizes`, `Dimensions`, `Real size` (a size where there is no format table; a
-collection's label holding "size" or "sizes"), and `Thickness`. A surface longer than 40 characters is not taken as a
-choice, nor, on a product card's line, a key-fact size or thickness.
+### Facts
 
-## The files that draw the page
+| The page shows | Record field | Where makers print it | Needed to publish | When the source is silent |
+| --- | --- | --- | --- | --- |
+| The category's name, the trail, the `h1` | `tiles` in `content/taxonomy/categories.json`, as the importer's term in each language | – | The term in the language | Without the term in a language the family does not answer, and the pack's page stays |
+| A look: its page, its name on that page, its word in the line of looks | `tiles.subs[]`: `id`, `label`, `short` (D-095), their order; the collection's `sub` | The maker's own family of looks («wood effect», «stone look») | No | A collection with no `sub` is on All only. A look with no collection has no link, and its address is Not found |
+| A collection card's name, maker, link | Collection `id`, `slug`, `name`, `brand` | The collection page's title | Yes, by the record schema | – |
+| A collection card's line | Collection `summary.el`, `summary.en`, whole, on a card at least 360 px wide | The introduction | No | No line |
+| A collection card's facts | The distinct `colours[].base` (else `name`) as «N χρώματα»; the distinct sizes of `formats` (else of its size key fact) as «N διαστάσεις», else its products on the page as «N προϊόντα» | The colour chart; the size table | No | No colour and no size: no facts (Kronos Crush). A count is never read from a sentence |
+| The maker filter | Collection and product `brand` → the brand's `name` | – | – | A list only with two makers or more on the page |
+| The colour filter | A collection's `colours[].id`, `.name`, `.base`, and the `codes` of each row of `formats`; a product's `finishes[].id`, `.name` (not one with `separate`), and the `codes` of its `formats` rows | The colour chart and the code table | No | A colour no row names stands alone, with no surface or size, so the card stays out when a surface or a size is chosen with it |
+| A colour's sample | A collection's `colours[].swatch`, the first of each base not `unavailable` | The colour chart | No | The colour's name alone |
+| The surface filter | A collection's `surfaces[].name`, with the rows of `formats` under it; a product's `finishes[].group`, else its key fact «Surface» or «Finish» | The surface or finish column of the code table | No | Unknown: the card stays out when a surface is chosen. A value over 40 characters is a sentence, never a choice (Provenza Parentesi) |
+| The size filter | `formats[].format` (a collection's under each surface); with no row, the key facts «Nominal size», «Size», «Sizes», «Dimensions», «Real size» (a collection's: a label holding "size" or "sizes"), «Sizes» split into each size | The size table | No | Unknown: the card stays out when a size is chosen |
+| A product card's name, line, link | Product `id`, `slug`, `name`, `brand`, `collection` → «Maker · Collection» | The product's title | Yes, by the record schema | – |
+| A product card's type line | `type.el`, `type.en`; the `format` and `thickness` of the rows whose `codes` hold its finishes (every row where none does); with no row, the key facts «Nominal size», «Size» or «Sizes» and «Thickness», where 40 characters at most | The product's heading; the size table | No | What is missing stays off the line |
+| A finish's photograph, under a chosen colour | Product `finishes[].image`, `gallery[]`, `formats[].codes` | The maker's photograph of that finish | No | The product's own picture; «Εικόνα σε αναμονή» where other finishes have a photograph and this one has none |
+| The name field | The card's `name`, its maker, a product's collection | – | – | Not found by that text |
+| The order | Collection and product `order` | – | No | Derived (D-096): one maker after another for the collections, one collection after another for the products; a card without a picture last |
 
-`inc/tile-category.php`, `views/tile-category.php`, `assets/css/tile-category.css`, `assets/js/tile-category.js`, in the
-theme. They call the tile collection's small readers (`afoideli_tc_text()`, `afoideli_tc_media()`,
-`afoideli_tc_nbsp()`, `afoideli_tc_mm()`) and do not copy them; a change to those in the tile collection's lock reaches
-this page too. The importer's `_afd_short` (`web/wp-content/plugins/afoideli-core/inc/importer.php`) is the plugin's,
-not this family's file.
+### Pictures
 
-## To complete at step 7
+| Slot | What it must show | Frame | Smallest side worth collecting | How many | Alternative text |
+| --- | --- | --- | --- | --- | --- |
+| Collection `media.card` | The tiles laid in a room, or the range's own photograph | The collection card, 4:5, cover, square below 761 px; at `media.card.position` where the record holds one, else centred. The first collection's is the page's social picture and the one picture loaded at once | Not settled (below) | 1 | The record's `media.card.alt`, both languages: the room, the tiles, the colours |
+| Product `media.card` | The piece alone, or its drawing where the maker publishes no photograph | The product card, square; contained on the card ground with an 8% inset unless `imageMode` is `context`, then cover | Not settled (below) | 1 | The record's `media.card.alt` |
+| A finish's photograph | That piece in that finish | The product card's frame, as above | Not settled (below) | One for each finish in `finishes[].image` | «name · colour · surface», the page's words for the choices |
+| A colour's sample | The colour's sample | A small square beside the colour's name in the sheet | – | One for each base | Empty: the name beside it says it |
 
-The three parts of the form: what a collector of a new tile collection or product must supply for this page (a card
-picture, `sub` for a look, `colours[].base` and `swatch`, `surfaces[]` and `formats[]` with `codes`, a finish's `group`
-and `image`, `type`), how the page is laid out, and what it gives a search engine, with the states the build verified
-(the specification's "Search and publication").
+**Smallest side worth collecting.** Not settled, as for the tile collection (open question 16 of `docs/STATE.md`). With
++ the cards reach two across on a wide screen, so a collection picture is drawn at most half of the 1,560 px page in a
+4:5 frame, and one card across on a phone; the digest writes every picture at most 1,600 px on its longest side
+(`scripts/lib/digest/media.ts`).
+
+### Documents
+
+None. The page offers no file: a collection's or a product's documents are on its own page.
+
+### Never collected
+
+Prices, stock, delivery times, discounts and ratings; a maker's own filters; anything the page has no place for. For
+this family also:
+
+- An order chosen by hand, such as the design's opening six: `order` exists in the records; nothing else is collected
+  for it (D-096).
+- A short surface name where the maker states the surface only in a sentence: not made up. A finish's `group` comes
+  from the maker's own words (Parentesi).
+- Greek names for surfaces: they come from the records' own Greek (D-094); none is added for the filters.
+
+## 2. How the page is laid out
+
+One template draws every page of the family. Its files, in the data file's `layout.files`:
+
+- `web/wp-content/themes/afoideli/inc/tile-category.php`: the route through the filter `afoideli_family_route`, a look
+  with no collection Not found, the records of the category and its looks, the page's model (each card's evidence,
+  the lists, the order), the head and the structured data;
+- `web/wp-content/themes/afoideli/views/tile-category.php`: the page's main element, the proposal's markup;
+- `web/wp-content/themes/afoideli/assets/css/tile-category.css`: its sheet, the proposal's but for its review dialog;
+- `web/wp-content/themes/afoideli/assets/js/tile-category.js`: its script, which reads only the page's HTML and its
+  JSON block of finish photographs.
+
+They call the tile collection's small readers (`afoideli_tc_text()`, `afoideli_tc_media()`, `afoideli_tc_nbsp()`,
+`afoideli_tc_mm()`) and do not copy them: a change to those under the tile collection's lock reaches this page too.
+The filter's lines in `inc/router.php` are shared with other families, and the importer's `_afd_short` is the
+plugin's: neither is this lock's. A new tile collection, product or look never brings a layout, a style or a script of
+its own: it appears on these pages when it is imported.
+
+### Sections
+
+Phone: the proposal's layout at 390 px. Wide screen: from 1,051 px.
+
+| Order | Section | Shows when | When it does not show | On a phone | On a wide screen |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Breadcrumb: Αρχική › Πλακάκια, and › the look on a look's page | Always | – | One line | One line |
+| 2 | Identity: the one `h1` «Πλακάκια», the look's name beside it; + and − (with script) | Always | Without script no buttons | The look's name under the heading | Beside the heading |
+| 3 | Looks: «Όλα» and each look with a collection, the current one marked | Always | A look with no collection | The whole names that fit, All and the current one among them, and a chevron that shows the rest | One line where the names fit, else the chevron |
+| 4 | Views and filters (with script): «Συλλογές N», «Προϊόντα N», the shortcuts, «Φίλτρα», the chips | Always with script | A group with fewer than two values on the page; the Products tab where the page has no product | One «Φίλτρα» button | A shortcut for each offered group, and «Φίλτρα» |
+| 5 | Collections (`#collections`) | Always; the view the page opens on | – | Two across, square pictures; at least eight, then «Περισσότερες συλλογές» | Four from 1,051 px, five from 1,320 px, 4:5 pictures; at least eight, rounded up to whole rows |
+| 6 | Products (`#products`) | Where the page has a product; behind its tab with script | No product (Bricklane) | Two across | As the collections; at least twelve, rounded up to whole rows |
+| 7 | The filter sheet, a `dialog` | Opened by a shortcut or «Φίλτρα» | – | The whole screen | A full-height panel at the right edge, at most 30 rem wide, over a scrim |
+| 8 | Assistance band | Always | At the production stage a line still «[PLACEHOLDER] …» is left out; the link stays | Under the lists | Under the lists |
+
+With script, the two `h2` of the lists are hidden from sight and the tabs name them. Without script the page reads in
+full: every collection and product card and link is in the HTML, the closed sheet holds the lists, and no control
+that needs the script shows.
+
+### Frames and grids
+
+| Element | Frame or grid | Token or rule of `docs/rules/design.md` |
+| --- | --- | --- |
+| Collection card | 4:5, cover; square below 761 px | `aspect-collection-card`, `aspect-model-card`; the theme's `ad-grid--collections` |
+| Product card | Square, contained with an 8% inset unless `imageMode` is `context` | `aspect-model-card`; the theme's `ad-grid--models` |
+| Columns | Two below 600 px, three from 600, four from 1,051, five from 1,320; a view with fewer cards starts with as many, never under four from 600 px; + and − from one to three on a phone, from two to seven wider, as 176 px a column allow (the grid's `--ad-cols`) | `layout-max-width` (1,560 px) |
+| Tabs, shortcuts, chips, + and −, the sheet's rows | At least 44 px high | `size-touch` |
+| Missing picture | The dot-grid frame with «Εικόνα σε αναμονή» | The site's placeholder |
+
+### What may differ between two states of the page
+
+The pages are one family, but what each shows follows the records it lists. Only a field of the records, or the
+taxonomy, decides a difference.
+
+| Difference | Decided by | Values |
+| --- | --- | --- |
+| The line of looks | Which looks hold a collection in the language; `short` | A link for each, by `short` or `label`; the chevron where they do not fit |
+| The heading | The look | «Πλακάκια», or «Πλακάκια» and the look's name |
+| The filter groups and shortcuts | The values the page's cards hold | A group with two values or more; none with fewer |
+| The Products tab | The page's products | The tab, or none |
+| A collection's facts | Its bases, its sizes, its products on the page | «N χρώματα · N διαστάσεις», «N χρώματα · N προϊόντα», one of them, or none |
+| A product's line | `type`, its coded rows, its key facts | Type, sizes and thicknesses, as many as are known |
+| A product's picture under one colour | `finishes[].image` | That finish's photograph, the product's own picture, or «Εικόνα σε αναμονή» |
+| A picture's framing | `media.card.position`; a product's `imageMode` | The position, or centred; contained, or cover |
+| The starting columns | The number of cards in the view | The width's default, or fewer, never under four from 600 px |
+| The paging | More cards than the first page holds | «Περισσότερες συλλογές», «Περισσότερα προϊόντα», or none |
+
+No slot: no record is drawn differently by its name.
+
+### Shared parts
+
+The header, the menu, the footer, the shortlist, the cards' styles and the assistance band's styles are the frame's.
+This family's view prints the cards' and the band's markup.
+
+## 3. How it is published and found
+
+### The road
+
+The same for every family (`docs/runbook.md`, "Changing the catalogue"). This family adds no template work: a
+collection or product whose category is `tiles` appears on All once it is imported, and on a look's page when its
+collection's `sub` names the look. A look added to `content/taxonomy/categories.json` gets its page with its first
+collection; the importer writes its term, its `short` and its order. The preview of a pull request imports ten tile
+collections of the six makers (D-034, D-038, D-098).
+
+### Before a record is published
+
+The data file requires nothing (`records: null`). The page lists the posts WordPress has published in the language:
+at the production stage those of records whose `status` is `published`, on staging every record (the importer,
+D-008). A record that the schema accepts gives a card; a card with less shows less, and answers fewer filters, as part
+1 says. The page's own `noindex` follows the theme's stage only: a category has no status and no `flags`.
+
+### What the page gives a search engine
+
+| Output | Rule for this family | Built from | State |
+| --- | --- | --- | --- |
+| Title | `{Category} · Αφοί Δελή`, and on a look's page `{Look} · {Category} · Αφοί Δελή` (`· Afoi Deli` in English): «Πλακάκια · Αφοί Δελή», «Όψη terracotta · Πλακάκια · Αφοί Δελή», "Terracotta look · Tiles · Afoi Deli" | The terms of the category and the look | Verified on the build's test site, in both languages, on All, Terracotta and Bricklane (pull request #38). The pattern is not answered in words (D-097, D-099) |
+| Description | The heading, the counts of the two views and the makers: «Πλακάκια: 148 συλλογές και 551 προϊόντα των Ceramica Sant'Agostino, Florim, Kronos, Mutina, Provenza και WOW Design.» | The terms, the records listed | Verified the same way: with one maker and no product, «Πλακάκια · Bricklane: 1 συλλογή των Kronos.» Not answered in words (D-097) |
+| The one h1 and the headings under it | `h1` the category, with the look's name; `h2` Συλλογές with an `h3` per collection; `h2` Προϊόντα with an `h3` per product, where the page has one; `h2` Φίλτρα in the closed sheet; `h2` the band's title; in the HTML before any script | The terms, the records, the settings | Verified: one `h1` and the outline in both languages, on All, Terracotta and Bricklane |
+| Canonical address and the page's other language | The page's own address, without a query; `hreflang` `el`, `en` and `x-default` (the Greek), for each language whose page holds a collection | The terms and the records in each language | Verified on the test site |
+| Indexing and the sitemap | `noindex, nofollow` (robots meta and `X-Robots-Tag`) while the theme's stage is not production; filters never in an address. In the sitemap: both languages and every populated look, no query | The theme's stage (`afoideli_stage()`) | `noindex` verified on the test site, at the stage `review`. The production case has not been seen; which setting decides is open question 18. Sitemap decided: it does not exist yet |
+| An empty look | No link; its address answers Not found in both languages | The records in each language | Verified: Wallpaper, and on a site with fewer records Wood and Metal |
+| Structured data | A `CollectionPage` (name, description, url, inLanguage, image) whose `mainEntity` is an `ItemList` of the page's collections, each by «Maker Name» and address, and a `BreadcrumbList` matching the trail. No `Product`, offer, price, availability, rating or code; the products are not listed | The terms, the description, the first collection's card, the collections | Verified as far as this: parsed and read against the page, 148 items on All, 4 on Terracotta, 1 on Bricklane, each a link on the page. No validator has run. The type is not answered in words (D-097) |
+| Pictures | `img` with `width`, `height` and alternative text; the first collection's picture loaded at once and preloaded with high priority, every other lazily. `og:image` the first collection's card | `media.card` of each record | Verified: 678 `img` on All, none missing an attribute, only the first not lazy |
+| Links to the page and from it | To each look's page, each collection page, each product page | The terms, `slug` | Verified: 148 collection and 551 product links on All, in both languages. Without Polylang Pro an English link to a page the theme does not draw yet answers 301 to the Greek page |
+| `llms.txt` | Not this family's: the site's, later | – | Decided: it does not exist yet |
+
+The facts are in the HTML the server sends: every card with its name, maker, facts or line, and link, and every
+choice of the filters in the closed sheet. Filtering, paging and the card size need the script and change no address.
+
+### The questions the page answers
+
+| A visitor or an answer engine asks | Answered by | From the field | When the field is empty |
+| --- | --- | --- | --- |
+| Which tiles look like stone, wood, fired clay…? | The line of looks and their pages | The taxonomy, `sub` | The collection is on All only |
+| Whose tiles does Afoi Deli offer? | The cards' makers, the maker filter, the description | `brand` | – |
+| Which ranges come in this colour, surface, size? | The filters and the collection cards | `colours`, `surfaces`, `formats` | The card stays out of that choice |
+| Which piece, in which finish? | The product cards, their line, the finish shown | `type`, `formats`, `finishes` | Open the product |
+| Can I order this exact combination? | The collection's or the product's page, and the request | – | No availability claim on this page |
+| Where can I see them? | The assistance band and the footer | Site settings, showroom records | The contact link stays |
+
+### After it is live
+
+Not settled, as for the tile collection (open question 17 of `docs/STATE.md`). The form suggests: the page at 390 and
+1,440 px in both languages, its title and description, its structured data in a validator, and its place in the
+sitemap, once after each new tile collection or look is imported. No validator has been reached from the build's
+machine, and the sitemap does not exist yet.
+
+## Changing this lock
+
+Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run
+`npm run locks:pin -- tile-category --decision=D-NNN --note="what changed"`. The data file keeps the history.

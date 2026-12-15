@@ -19,11 +19,14 @@ not decided, and the build does what is written here until he does.
 | Pilot | The category, with Florim SensiTerre as the example collection (the tile collection's and the tile product sheet's pilot); the proposal's walk is Terracotta → Florim → Mattone |
 | Design status | Approved: pull request #37 merged by the owner on 15 December 2026 at 16:46 Athens time, merge commit `461b05b` |
 | Data status | One schema change: a sub-category of the taxonomy may carry `short`, its name in the line of looks (D-095). Every other piece the page shows exists in the records or is derived from them (the field map, below) |
-| Implementation status | Built on 15 December 2026, on the branch `tile-category-build` (D-093 to D-098): `inc/tile-category.php`, `views/tile-category.php`, `assets/css/tile-category.css`, `assets/js/tile-category.js`; the importer writes `_afd_short` (plugin 0.4.0). Not yet merged; the lock is drafted, `docs/locks/tile-category.md` |
-| Last reviewed | 15 December 2026, with the build |
+| Implementation status | Built on 15 December 2026, on the branch `tile-category-build` (D-093 to D-098): `inc/tile-category.php`, `views/tile-category.php`, `assets/css/tile-category.css`, `assets/js/tile-category.js`; the importer writes `_afd_short` (plugin 0.4.0). Approved: pull request #38 merged by the owner on 15 December 2026 at 20:22 Athens time, merge commit `7f2347b` (D-099). Locked: `docs/locks/tile-category.md` |
+| Last reviewed | 15 December 2026, after pull request #38 was merged into `main` (D-099), for the family's lock |
 
 ### Decided by the owner
 
+- **The build, as built (D-099).** He merged pull request #38 on 15 December 2026 at 20:22 Athens time, then wrote
+  "ok done". His merge approves the page as built. The points below that he did not answer in words stay his to
+  change, the opening six collections among them.
 - **GPT's design (D-092).** He chose "GPT designs, I build", and the tiles category page first; he merged the proposal,
   #37, on 15 December 2026 at 16:46.
 - **The build.** "Build the approved `tile-category` design from PR #37 into the WordPress theme. […] Implement it

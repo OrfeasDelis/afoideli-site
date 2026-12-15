@@ -9,6 +9,37 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-099 · 2026-12-15 · The tiles category page is approved as built, and is locked
+
+**Decided.** The tiles category page and its looks' pages are approved as they were built: pull request #38, "Tiles
+category page: built from GPT's design for every tile collection, product and look", from the branch
+`tile-category-build`, merge commit `7f2347b`. The family's lock, `docs/locks/tile-category.md`, is completed and
+pinned on this approval (step 7 of `docs/page-workflow.md`), as the taps category's was on D-068.
+
+**The owner's words.** GitHub shows pull request #38 marked ready and merged by him on 15 December 2026 at 18:22:00
+UTC, 20:22 Athens time. He wrote no comment and no review on it. At 20:19 he had asked in the session "are we still
+going?", and was told that #38 waited for him, and asked whether the design's six opening collections should come
+first, by an order given to those six records in #38 before he merged. At 20:27 he wrote: "ok done". The checks
+"Records and pipeline" and "Plugin and theme" passed on `main` at `7f2347b`.
+
+**What the merge approved.** The page as built, with the points #38 left to him under "For you to decide": the build's
+choices (D-093: no preview dialog, a look with no collection Not found, no Products tab without products, the
+assistance band's placeholders), what the filters read (D-094), the looks' short names and order in the taxonomy
+(D-095), the order of collections and products (D-096), the title, description and structured data (D-097), and the
+preview's imports (D-098). He answered none of them in words, so each stands because his merge approved the page as
+built, and each stays his to change: by a new decision, then a new pin of the lock. The entries D-093 to D-098 that
+say **awaiting the owner** are not edited; this entry is what changed for them.
+
+**The opening six collections.** "ok done" came after the merge, and #38 holds no order for them, so they are not
+added: the page opens as built (D-096), and the design's question stays his. Giving those six records `order` 1 to 6
+is a catalogue change of its own; the lock does not change for it.
+
+**The lock with no records of its own.** Pinned as the taps category's (D-062, D-068): `records: null`, so its
+`fields`, `collect` and `publish.requires` are empty, and its document names in words the record paths the page reads
+and what a collector must supply for it.
+
+**Who.** The owner, by his merge. How the merge was read is the lock session's.
+
 ## D-098 · 2026-12-15 · The preview also imports four tile collections
 
 **Decided.** `blueprint.json` imports, after the six tile collections of D-034 and D-038, `mutina-din`,
