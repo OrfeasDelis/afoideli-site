@@ -59,9 +59,83 @@
 <div class="tiles-tools tiles-js">
   <div class="tiles-tabs" role="tablist" aria-label="Catalogue view"><button id="by-products" role="tab" aria-selected="true" aria-controls="products" tabindex="0">Products <span class="type-caption">4</span></button>
 <button id="by-collections" role="tab" aria-selected="false" aria-controls="collections" tabindex="-1">Collections <span class="type-caption">1</span></button></div>
-  <div class="tiles-shortcuts"><button class="ad-btn" data-open="line" aria-controls="criteria" aria-expanded="false" aria-haspopup="dialog">Type & mounting</button>
-<button class="ad-btn" data-open="finish" aria-controls="criteria" aria-expanded="false" aria-haspopup="dialog">Finish</button>
-<button class="ad-btn" data-open="" aria-controls="criteria" aria-expanded="false" aria-haspopup="dialog">Filters</button></div>
+  <button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="criteria">Filters</button>
+</div>
+<div class="tiles-js" id="criteria" role="region" aria-labelledby="filters" hidden>
+  <div class="filter-main">
+
+
+    <label class="ad-field"><span class="ad-field__label">Name, type or code</span><input id="query" type="search" class="ad-input" placeholder="e.g. Itaca, wall-hung, ITVSK" autocomplete="off"></label>
+    <button class="ad-btn" data-apply>Show results</button>
+  </div>
+  <div class="filter-extra">
+    <div class="inline-group" data-key="line">
+    <button class="facet-toggle" id="fold-line" aria-expanded="false" aria-controls="options-line"><span>Type & mounting</span><small class="type-caption"></small></button>
+    <div id="options-line" role="group" aria-labelledby="fold-line" hidden>
+      <label class="ad-field"><span class="ad-field__label">Search type lines</span><input type="search" class="ad-input" autocomplete="off"></label>
+      <div class="tiles-options">
+<label class="ad-check"><input type="checkbox" value="1"><span class="ad-check__text">Floor-standing bidet</span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="2"><span class="ad-check__text">Floor-standing WC, rimless</span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="3"><span class="ad-check__text">Wall-hung bidet</span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="4"><span class="ad-check__text">Wall-hung WC, rimless</span><span class="ad-check__n"></span></label>
+      </div>
+      <p class="ad-caption none" hidden>No matching options.</p>
+    </div>
+  </div>
+<div class="inline-group" data-key="finish">
+    <button class="facet-toggle" id="fold-finish" aria-expanded="false" aria-controls="options-finish"><span>Finish</span><small class="type-caption"></small></button>
+    <div id="options-finish" role="group" aria-labelledby="fold-finish" hidden>
+      <label class="ad-field"><span class="ad-field__label">Search finishes</span><input type="search" class="ad-input" autocomplete="off"></label>
+      <div class="tiles-options">
+<p class="type-brand-label maker">Ceramica Cielo</p>
+<label class="ad-check"><input type="checkbox" value="1"><span class="ad-check__text">Agave</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="2"><span class="ad-check__text">Alga</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7310-AL.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="3"><span class="ad-check__text">Anemone</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7311-AM.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="4"><span class="ad-check__text">Arenaria</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7302-AN.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="5"><span class="ad-check__text">Avena</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7303-AV.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="6"><span class="ad-check__text">Basalto</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="7"><span class="ad-check__text">Brina</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7296-BR.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="8"><span class="ad-check__text">Cemento</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7297-CM.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="9"><span class="ad-check__text">Cioccolato</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20260604-9132-CL.webp" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="10"><span class="ad-check__text">Corallo</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="11"><span class="ad-check__text">Fumo</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7498-FU.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="21"><span class="ad-check__text">Gloss black</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7316-N.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="20"><span class="ad-check__text">Gloss white</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="12"><span class="ad-check__text">Lavagna</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7299-LV.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="13"><span class="ad-check__text">Lino</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7306-LN.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="14"><span class="ad-check__text">Ninfea</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7312-NI.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="15"><span class="ad-check__text">Oltremare</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="16"><span class="ad-check__text">Pomice</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7295-PM.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="17"><span class="ad-check__text">Smeraldo</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7314-SM.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="18"><span class="ad-check__text">Talco</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="19"><span class="ad-check__text">Talpa</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7500-TP.jpg" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
+      </div>
+      <p class="ad-caption none" hidden>No matching options.</p>
+    </div>
+  </div>
+<div class="inline-group" data-key="kind">
+    <button class="facet-toggle" id="fold-kind" aria-expanded="false" aria-controls="options-kind"><span>Kind · SAMPLE</span><small class="type-caption"></small></button>
+    <div id="options-kind" role="group" aria-labelledby="fold-kind" hidden>
+
+      <div class="tiles-options">
+<label class="ad-check"><input type="checkbox" value="wc"><span class="ad-check__text">WC · SAMPLE</span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="bidet"><span class="ad-check__text">Bidet · SAMPLE</span><span class="ad-check__n"></span></label>
+      </div>
+      <p class="ad-caption none" hidden>No matching options.</p>
+    </div>
+  </div>
+<div class="inline-group" data-key="mount">
+    <button class="facet-toggle" id="fold-mount" aria-expanded="false" aria-controls="options-mount"><span>Mounting · SAMPLE</span><small class="type-caption"></small></button>
+    <div id="options-mount" role="group" aria-labelledby="fold-mount" hidden>
+
+      <div class="tiles-options">
+<label class="ad-check"><input type="checkbox" value="wall"><span class="ad-check__text">Wall-hung · SAMPLE</span><span class="ad-check__n"></span></label>
+<label class="ad-check"><input type="checkbox" value="floor"><span class="ad-check__text">Floor-standing · SAMPLE</span><span class="ad-check__n"></span></label>
+      </div>
+      <p class="ad-caption none" hidden>No matching options.</p>
+    </div>
+  </div>
+  </div>
 </div>
 <div class="tiles-active" hidden>
   <div class="ad-chiprow"></div>
@@ -80,34 +154,34 @@
     <h3 class="ad-card__name" id="title-ceramica-cielo-itaca-floor-standing-bidet"><a href="/en/products/ceramica-cielo-itaca-floor-standing-bidet/" aria-describedby="brand-ceramica-cielo-itaca-floor-standing-bidet">Itaca floor-standing bidet</a></h3>
     <p class="ad-card__type">Floor-standing bidet</p><p class="ad-caption product-facts">ITBI · cm 54 x 39 x 43 h</p>
     <details class="finishes">
-      <summary aria-label="21 finishes · Itaca floor-standing bidet"><span>21 finishes</span><span class="swatches" aria-hidden="true"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="24" height="24" alt="" loading="lazy"></span></summary>
+      <summary aria-label="21 finishes · Itaca floor-standing bidet"><span>21 finishes</span><span class="swatches" aria-hidden="true"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="24" height="24" alt="" loading="lazy"></picture></span></summary>
       <div class="options">
 <p class="palette-group">Essential colours</p><ul class="palette">
-<li data-tone="20" data-option="essential-bl"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="44" height="44" alt="" loading="lazy"><span>Gloss white</span></li>
-<li data-tone="21" data-option="essential-n"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7316-N.jpg" width="44" height="44" alt="" loading="lazy"><span>Gloss black</span></li>
-<li data-tone="11" data-option="essential-fu"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7498-FU.jpg" width="44" height="44" alt="" loading="lazy"><span>Fumo</span></li>
-<li data-tone="19" data-option="essential-tp"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7500-TP.jpg" width="44" height="44" alt="" loading="lazy"><span>Talpa</span></li>
-<li data-tone="9" data-option="essential-cl"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20260604-9132-CL.webp" width="44" height="44" alt="" loading="lazy"><span>Cioccolato</span></li>
+<li data-tone="20" data-option="essential-bl"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Gloss white</span></li>
+<li data-tone="21" data-option="essential-n"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7316-N.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Gloss black</span></li>
+<li data-tone="11" data-option="essential-fu"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7498-FU.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Fumo</span></li>
+<li data-tone="19" data-option="essential-tp"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7500-TP.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Talpa</span></li>
+<li data-tone="9" data-option="essential-cl"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20260604-9132-CL.webp" width="44" height="44" alt="" loading="lazy"></picture><span>Cioccolato</span></li>
 </ul>
 <p class="palette-group">Le Acque di Cielo</p><ul class="palette">
-<li data-tone="15" data-option="acque-ol"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="44" height="44" alt="" loading="lazy"><span>Oltremare</span></li>
-<li data-tone="17" data-option="acque-sm"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7314-SM.jpg" width="44" height="44" alt="" loading="lazy"><span>Smeraldo</span></li>
-<li data-tone="2" data-option="acque-al"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7310-AL.jpg" width="44" height="44" alt="" loading="lazy"><span>Alga</span></li>
-<li data-tone="3" data-option="acque-am"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7311-AM.jpg" width="44" height="44" alt="" loading="lazy"><span>Anemone</span></li>
-<li data-tone="14" data-option="acque-ni"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7312-NI.jpg" width="44" height="44" alt="" loading="lazy"><span>Ninfea</span></li>
-<li data-tone="10" data-option="acque-co"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="44" height="44" alt="" loading="lazy"><span>Corallo</span></li>
+<li data-tone="15" data-option="acque-ol"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Oltremare</span></li>
+<li data-tone="17" data-option="acque-sm"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7314-SM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Smeraldo</span></li>
+<li data-tone="2" data-option="acque-al"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7310-AL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Alga</span></li>
+<li data-tone="3" data-option="acque-am"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7311-AM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Anemone</span></li>
+<li data-tone="14" data-option="acque-ni"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7312-NI.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Ninfea</span></li>
+<li data-tone="10" data-option="acque-co"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Corallo</span></li>
 </ul>
 <p class="palette-group">Le Terre di Cielo</p><ul class="palette">
-<li data-tone="18" data-option="terre-tl"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" width="44" height="44" alt="" loading="lazy"><span>Talco</span></li>
-<li data-tone="16" data-option="terre-pm"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7295-PM.jpg" width="44" height="44" alt="" loading="lazy"><span>Pomice</span></li>
-<li data-tone="7" data-option="terre-br"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7296-BR.jpg" width="44" height="44" alt="" loading="lazy"><span>Brina</span></li>
-<li data-tone="8" data-option="terre-cm"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7297-CM.jpg" width="44" height="44" alt="" loading="lazy"><span>Cemento</span></li>
-<li data-tone="6" data-option="terre-ba"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="44" height="44" alt="" loading="lazy"><span>Basalto</span></li>
-<li data-tone="12" data-option="terre-lv"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7299-LV.jpg" width="44" height="44" alt="" loading="lazy"><span>Lavagna</span></li>
-<li data-tone="4" data-option="terre-an"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7302-AN.jpg" width="44" height="44" alt="" loading="lazy"><span>Arenaria</span></li>
-<li data-tone="5" data-option="terre-av"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7303-AV.jpg" width="44" height="44" alt="" loading="lazy"><span>Avena</span></li>
-<li data-tone="13" data-option="terre-ln"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7306-LN.jpg" width="44" height="44" alt="" loading="lazy"><span>Lino</span></li>
-<li data-tone="1" data-option="terre-ag"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="44" height="44" alt="" loading="lazy"><span>Agave</span></li>
+<li data-tone="18" data-option="terre-tl"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Talco</span></li>
+<li data-tone="16" data-option="terre-pm"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7295-PM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Pomice</span></li>
+<li data-tone="7" data-option="terre-br"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7296-BR.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Brina</span></li>
+<li data-tone="8" data-option="terre-cm"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7297-CM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Cemento</span></li>
+<li data-tone="6" data-option="terre-ba"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Basalto</span></li>
+<li data-tone="12" data-option="terre-lv"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7299-LV.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Lavagna</span></li>
+<li data-tone="4" data-option="terre-an"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7302-AN.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Arenaria</span></li>
+<li data-tone="5" data-option="terre-av"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7303-AV.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Avena</span></li>
+<li data-tone="13" data-option="terre-ln"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7306-LN.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Lino</span></li>
+<li data-tone="1" data-option="terre-ag"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Agave</span></li>
 </ul>
       </div>
     </details>
@@ -120,34 +194,34 @@
     <h3 class="ad-card__name" id="title-ceramica-cielo-itaca-floor-standing-wc-rimless"><a href="/en/products/ceramica-cielo-itaca-floor-standing-wc-rimless/" aria-describedby="brand-ceramica-cielo-itaca-floor-standing-wc-rimless">Itaca floor-standing wc - rimless</a></h3>
     <p class="ad-card__type">Floor-standing WC, rimless</p><p class="ad-caption product-facts">ITVAK · cm 54 x 39 x 43 h</p>
     <details class="finishes">
-      <summary aria-label="21 finishes · Itaca floor-standing wc - rimless"><span>21 finishes</span><span class="swatches" aria-hidden="true"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="24" height="24" alt="" loading="lazy"></span></summary>
+      <summary aria-label="21 finishes · Itaca floor-standing wc - rimless"><span>21 finishes</span><span class="swatches" aria-hidden="true"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="24" height="24" alt="" loading="lazy"></picture></span></summary>
       <div class="options">
 <p class="palette-group">Essential colours</p><ul class="palette">
-<li data-tone="20" data-option="essential-bl"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="44" height="44" alt="" loading="lazy"><span>Gloss white</span></li>
-<li data-tone="21" data-option="essential-n"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7316-N.jpg" width="44" height="44" alt="" loading="lazy"><span>Gloss black</span></li>
-<li data-tone="11" data-option="essential-fu"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7498-FU.jpg" width="44" height="44" alt="" loading="lazy"><span>Fumo</span></li>
-<li data-tone="19" data-option="essential-tp"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7500-TP.jpg" width="44" height="44" alt="" loading="lazy"><span>Talpa</span></li>
-<li data-tone="9" data-option="essential-cl"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20260604-9132-CL.webp" width="44" height="44" alt="" loading="lazy"><span>Cioccolato</span></li>
+<li data-tone="20" data-option="essential-bl"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Gloss white</span></li>
+<li data-tone="21" data-option="essential-n"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7316-N.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Gloss black</span></li>
+<li data-tone="11" data-option="essential-fu"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7498-FU.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Fumo</span></li>
+<li data-tone="19" data-option="essential-tp"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7500-TP.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Talpa</span></li>
+<li data-tone="9" data-option="essential-cl"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20260604-9132-CL.webp" width="44" height="44" alt="" loading="lazy"></picture><span>Cioccolato</span></li>
 </ul>
 <p class="palette-group">Le Acque di Cielo</p><ul class="palette">
-<li data-tone="15" data-option="acque-ol"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="44" height="44" alt="" loading="lazy"><span>Oltremare</span></li>
-<li data-tone="17" data-option="acque-sm"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7314-SM.jpg" width="44" height="44" alt="" loading="lazy"><span>Smeraldo</span></li>
-<li data-tone="2" data-option="acque-al"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7310-AL.jpg" width="44" height="44" alt="" loading="lazy"><span>Alga</span></li>
-<li data-tone="3" data-option="acque-am"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7311-AM.jpg" width="44" height="44" alt="" loading="lazy"><span>Anemone</span></li>
-<li data-tone="14" data-option="acque-ni"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7312-NI.jpg" width="44" height="44" alt="" loading="lazy"><span>Ninfea</span></li>
-<li data-tone="10" data-option="acque-co"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="44" height="44" alt="" loading="lazy"><span>Corallo</span></li>
+<li data-tone="15" data-option="acque-ol"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Oltremare</span></li>
+<li data-tone="17" data-option="acque-sm"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7314-SM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Smeraldo</span></li>
+<li data-tone="2" data-option="acque-al"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7310-AL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Alga</span></li>
+<li data-tone="3" data-option="acque-am"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7311-AM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Anemone</span></li>
+<li data-tone="14" data-option="acque-ni"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7312-NI.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Ninfea</span></li>
+<li data-tone="10" data-option="acque-co"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Corallo</span></li>
 </ul>
 <p class="palette-group">Le Terre di Cielo</p><ul class="palette">
-<li data-tone="18" data-option="terre-tl"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" width="44" height="44" alt="" loading="lazy"><span>Talco</span></li>
-<li data-tone="16" data-option="terre-pm"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7295-PM.jpg" width="44" height="44" alt="" loading="lazy"><span>Pomice</span></li>
-<li data-tone="7" data-option="terre-br"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7296-BR.jpg" width="44" height="44" alt="" loading="lazy"><span>Brina</span></li>
-<li data-tone="8" data-option="terre-cm"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7297-CM.jpg" width="44" height="44" alt="" loading="lazy"><span>Cemento</span></li>
-<li data-tone="6" data-option="terre-ba"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="44" height="44" alt="" loading="lazy"><span>Basalto</span></li>
-<li data-tone="12" data-option="terre-lv"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7299-LV.jpg" width="44" height="44" alt="" loading="lazy"><span>Lavagna</span></li>
-<li data-tone="4" data-option="terre-an"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7302-AN.jpg" width="44" height="44" alt="" loading="lazy"><span>Arenaria</span></li>
-<li data-tone="5" data-option="terre-av"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7303-AV.jpg" width="44" height="44" alt="" loading="lazy"><span>Avena</span></li>
-<li data-tone="13" data-option="terre-ln"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7306-LN.jpg" width="44" height="44" alt="" loading="lazy"><span>Lino</span></li>
-<li data-tone="1" data-option="terre-ag"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="44" height="44" alt="" loading="lazy"><span>Agave</span></li>
+<li data-tone="18" data-option="terre-tl"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Talco</span></li>
+<li data-tone="16" data-option="terre-pm"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7295-PM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Pomice</span></li>
+<li data-tone="7" data-option="terre-br"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7296-BR.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Brina</span></li>
+<li data-tone="8" data-option="terre-cm"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7297-CM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Cemento</span></li>
+<li data-tone="6" data-option="terre-ba"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Basalto</span></li>
+<li data-tone="12" data-option="terre-lv"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7299-LV.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Lavagna</span></li>
+<li data-tone="4" data-option="terre-an"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7302-AN.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Arenaria</span></li>
+<li data-tone="5" data-option="terre-av"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7303-AV.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Avena</span></li>
+<li data-tone="13" data-option="terre-ln"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7306-LN.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Lino</span></li>
+<li data-tone="1" data-option="terre-ag"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Agave</span></li>
 </ul>
       </div>
     </details>
@@ -160,34 +234,34 @@
     <h3 class="ad-card__name" id="title-ceramica-cielo-itaca-wall-hung-rimless"><a href="/en/products/ceramica-cielo-itaca-wall-hung-rimless/" aria-describedby="brand-ceramica-cielo-itaca-wall-hung-rimless">Itaca wall-hung - rimless</a></h3>
     <p class="ad-card__type">Wall-hung WC, rimless</p><p class="ad-caption product-facts">ITVSK · cm 53 x 37 x 26 h</p>
     <details class="finishes">
-      <summary aria-label="21 finishes · Itaca wall-hung - rimless"><span>21 finishes</span><span class="swatches" aria-hidden="true"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="24" height="24" alt="" loading="lazy"></span></summary>
+      <summary aria-label="21 finishes · Itaca wall-hung - rimless"><span>21 finishes</span><span class="swatches" aria-hidden="true"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="24" height="24" alt="" loading="lazy"></picture></span></summary>
       <div class="options">
 <p class="palette-group">Essential colours</p><ul class="palette">
-<li data-tone="20" data-option="essential-bl"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="44" height="44" alt="" loading="lazy"><span>Gloss white</span></li>
-<li data-tone="21" data-option="essential-n"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7316-N.jpg" width="44" height="44" alt="" loading="lazy"><span>Gloss black</span></li>
-<li data-tone="11" data-option="essential-fu"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7498-FU.jpg" width="44" height="44" alt="" loading="lazy"><span>Fumo</span></li>
-<li data-tone="19" data-option="essential-tp"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7500-TP.jpg" width="44" height="44" alt="" loading="lazy"><span>Talpa</span></li>
-<li data-tone="9" data-option="essential-cl"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20260604-9132-CL.webp" width="44" height="44" alt="" loading="lazy"><span>Cioccolato</span></li>
+<li data-tone="20" data-option="essential-bl"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Gloss white</span></li>
+<li data-tone="21" data-option="essential-n"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7316-N.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Gloss black</span></li>
+<li data-tone="11" data-option="essential-fu"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7498-FU.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Fumo</span></li>
+<li data-tone="19" data-option="essential-tp"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7500-TP.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Talpa</span></li>
+<li data-tone="9" data-option="essential-cl"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20260604-9132-CL.webp" width="44" height="44" alt="" loading="lazy"></picture><span>Cioccolato</span></li>
 </ul>
 <p class="palette-group">Le Acque di Cielo</p><ul class="palette">
-<li data-tone="15" data-option="acque-ol"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="44" height="44" alt="" loading="lazy"><span>Oltremare</span></li>
-<li data-tone="17" data-option="acque-sm"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7314-SM.jpg" width="44" height="44" alt="" loading="lazy"><span>Smeraldo</span></li>
-<li data-tone="2" data-option="acque-al"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7310-AL.jpg" width="44" height="44" alt="" loading="lazy"><span>Alga</span></li>
-<li data-tone="3" data-option="acque-am"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7311-AM.jpg" width="44" height="44" alt="" loading="lazy"><span>Anemone</span></li>
-<li data-tone="14" data-option="acque-ni"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7312-NI.jpg" width="44" height="44" alt="" loading="lazy"><span>Ninfea</span></li>
-<li data-tone="10" data-option="acque-co"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="44" height="44" alt="" loading="lazy"><span>Corallo</span></li>
+<li data-tone="15" data-option="acque-ol"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Oltremare</span></li>
+<li data-tone="17" data-option="acque-sm"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7314-SM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Smeraldo</span></li>
+<li data-tone="2" data-option="acque-al"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7310-AL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Alga</span></li>
+<li data-tone="3" data-option="acque-am"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7311-AM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Anemone</span></li>
+<li data-tone="14" data-option="acque-ni"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7312-NI.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Ninfea</span></li>
+<li data-tone="10" data-option="acque-co"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Corallo</span></li>
 </ul>
 <p class="palette-group">Le Terre di Cielo</p><ul class="palette">
-<li data-tone="18" data-option="terre-tl"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" width="44" height="44" alt="" loading="lazy"><span>Talco</span></li>
-<li data-tone="16" data-option="terre-pm"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7295-PM.jpg" width="44" height="44" alt="" loading="lazy"><span>Pomice</span></li>
-<li data-tone="7" data-option="terre-br"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7296-BR.jpg" width="44" height="44" alt="" loading="lazy"><span>Brina</span></li>
-<li data-tone="8" data-option="terre-cm"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7297-CM.jpg" width="44" height="44" alt="" loading="lazy"><span>Cemento</span></li>
-<li data-tone="6" data-option="terre-ba"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="44" height="44" alt="" loading="lazy"><span>Basalto</span></li>
-<li data-tone="12" data-option="terre-lv"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7299-LV.jpg" width="44" height="44" alt="" loading="lazy"><span>Lavagna</span></li>
-<li data-tone="4" data-option="terre-an"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7302-AN.jpg" width="44" height="44" alt="" loading="lazy"><span>Arenaria</span></li>
-<li data-tone="5" data-option="terre-av"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7303-AV.jpg" width="44" height="44" alt="" loading="lazy"><span>Avena</span></li>
-<li data-tone="13" data-option="terre-ln"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7306-LN.jpg" width="44" height="44" alt="" loading="lazy"><span>Lino</span></li>
-<li data-tone="1" data-option="terre-ag"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="44" height="44" alt="" loading="lazy"><span>Agave</span></li>
+<li data-tone="18" data-option="terre-tl"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Talco</span></li>
+<li data-tone="16" data-option="terre-pm"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7295-PM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Pomice</span></li>
+<li data-tone="7" data-option="terre-br"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7296-BR.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Brina</span></li>
+<li data-tone="8" data-option="terre-cm"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7297-CM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Cemento</span></li>
+<li data-tone="6" data-option="terre-ba"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Basalto</span></li>
+<li data-tone="12" data-option="terre-lv"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7299-LV.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Lavagna</span></li>
+<li data-tone="4" data-option="terre-an"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7302-AN.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Arenaria</span></li>
+<li data-tone="5" data-option="terre-av"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7303-AV.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Avena</span></li>
+<li data-tone="13" data-option="terre-ln"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7306-LN.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Lino</span></li>
+<li data-tone="1" data-option="terre-ag"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Agave</span></li>
 </ul>
       </div>
     </details>
@@ -200,34 +274,34 @@
     <h3 class="ad-card__name" id="title-ceramica-cielo-itaca-wall-hung-bidet"><a href="/en/products/ceramica-cielo-itaca-wall-hung-bidet/" aria-describedby="brand-ceramica-cielo-itaca-wall-hung-bidet">Itaca wall-hung bidet</a></h3>
     <p class="ad-card__type">Wall-hung bidet</p><p class="ad-caption product-facts">ITBS · cm 53 x 37 x 26 h</p>
     <details class="finishes">
-      <summary aria-label="21 finishes · Itaca wall-hung bidet"><span>21 finishes</span><span class="swatches" aria-hidden="true"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7299-LV.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="24" height="24" alt="" loading="lazy"></span></summary>
+      <summary aria-label="21 finishes · Itaca wall-hung bidet"><span>21 finishes</span><span class="swatches" aria-hidden="true"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7299-LV.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="24" height="24" alt="" loading="lazy"></picture></span></summary>
       <div class="options">
 <p class="palette-group">Essential colours</p><ul class="palette">
-<li data-tone="20" data-option="essential-bl"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="44" height="44" alt="" loading="lazy"><span>Gloss white</span></li>
-<li data-tone="21" data-option="essential-n"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7316-N.jpg" width="44" height="44" alt="" loading="lazy"><span>Gloss black</span></li>
-<li data-tone="11" data-option="essential-fu"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7498-FU.jpg" width="44" height="44" alt="" loading="lazy"><span>Fumo</span></li>
-<li data-tone="19" data-option="essential-tp"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7500-TP.jpg" width="44" height="44" alt="" loading="lazy"><span>Talpa</span></li>
-<li data-tone="9" data-option="essential-cl"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20260604-9132-CL.webp" width="44" height="44" alt="" loading="lazy"><span>Cioccolato</span></li>
+<li data-tone="20" data-option="essential-bl"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Gloss white</span></li>
+<li data-tone="21" data-option="essential-n"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7316-N.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Gloss black</span></li>
+<li data-tone="11" data-option="essential-fu"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7498-FU.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Fumo</span></li>
+<li data-tone="19" data-option="essential-tp"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7500-TP.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Talpa</span></li>
+<li data-tone="9" data-option="essential-cl"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20260604-9132-CL.webp" width="44" height="44" alt="" loading="lazy"></picture><span>Cioccolato</span></li>
 </ul>
 <p class="palette-group">Le Terre di Cielo</p><ul class="palette">
-<li data-tone="18" data-option="terre-tl"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" width="44" height="44" alt="" loading="lazy"><span>Talco</span></li>
-<li data-tone="16" data-option="terre-pm"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7295-PM.jpg" width="44" height="44" alt="" loading="lazy"><span>Pomice</span></li>
-<li data-tone="7" data-option="terre-br"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7296-BR.jpg" width="44" height="44" alt="" loading="lazy"><span>Brina</span></li>
-<li data-tone="8" data-option="terre-cm"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7297-CM.jpg" width="44" height="44" alt="" loading="lazy"><span>Cemento</span></li>
-<li data-tone="6" data-option="terre-ba"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="44" height="44" alt="" loading="lazy"><span>Basalto</span></li>
-<li data-tone="12" data-option="terre-lv"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7299-LV.jpg" width="44" height="44" alt="" loading="lazy"><span>Lavagna</span></li>
-<li data-tone="4" data-option="terre-an"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7302-AN.jpg" width="44" height="44" alt="" loading="lazy"><span>Arenaria</span></li>
-<li data-tone="5" data-option="terre-av"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7303-AV.jpg" width="44" height="44" alt="" loading="lazy"><span>Avena</span></li>
-<li data-tone="13" data-option="terre-ln"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7306-LN.jpg" width="44" height="44" alt="" loading="lazy"><span>Lino</span></li>
-<li data-tone="1" data-option="terre-ag"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="44" height="44" alt="" loading="lazy"><span>Agave</span></li>
+<li data-tone="18" data-option="terre-tl"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Talco</span></li>
+<li data-tone="16" data-option="terre-pm"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7295-PM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Pomice</span></li>
+<li data-tone="7" data-option="terre-br"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7296-BR.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Brina</span></li>
+<li data-tone="8" data-option="terre-cm"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7297-CM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Cemento</span></li>
+<li data-tone="6" data-option="terre-ba"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Basalto</span></li>
+<li data-tone="12" data-option="terre-lv"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7299-LV.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Lavagna</span></li>
+<li data-tone="4" data-option="terre-an"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7302-AN.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Arenaria</span></li>
+<li data-tone="5" data-option="terre-av"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7303-AV.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Avena</span></li>
+<li data-tone="13" data-option="terre-ln"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7306-LN.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Lino</span></li>
+<li data-tone="1" data-option="terre-ag"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Agave</span></li>
 </ul>
 <p class="palette-group">Le Acque di Cielo</p><ul class="palette">
-<li data-tone="15" data-option="acque-ol"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="44" height="44" alt="" loading="lazy"><span>Oltremare</span></li>
-<li data-tone="17" data-option="acque-sm"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7314-SM.jpg" width="44" height="44" alt="" loading="lazy"><span>Smeraldo</span></li>
-<li data-tone="2" data-option="acque-al"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7310-AL.jpg" width="44" height="44" alt="" loading="lazy"><span>Alga</span></li>
-<li data-tone="3" data-option="acque-am"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7311-AM.jpg" width="44" height="44" alt="" loading="lazy"><span>Anemone</span></li>
-<li data-tone="14" data-option="acque-ni"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7312-NI.jpg" width="44" height="44" alt="" loading="lazy"><span>Ninfea</span></li>
-<li data-tone="10" data-option="acque-co"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="44" height="44" alt="" loading="lazy"><span>Corallo</span></li>
+<li data-tone="15" data-option="acque-ol"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Oltremare</span></li>
+<li data-tone="17" data-option="acque-sm"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7314-SM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Smeraldo</span></li>
+<li data-tone="2" data-option="acque-al"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7310-AL.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Alga</span></li>
+<li data-tone="3" data-option="acque-am"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7311-AM.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Anemone</span></li>
+<li data-tone="14" data-option="acque-ni"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7312-NI.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Ninfea</span></li>
+<li data-tone="10" data-option="acque-co"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="44" height="44" alt="" loading="lazy"></picture><span>Corallo</span></li>
 </ul>
       </div>
     </details>
@@ -248,93 +322,13 @@
     <div class="range-action">
       <button class="view-range tiles-js" aria-describedby="title-ceramica-cielo-itaca"><span>4 products</span></button>
       <noscript><span class="ad-caption">4 products</span></noscript>
-      <span class="swatches" aria-hidden="true"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7295-PM.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7302-AN.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7309-PL.jpg" width="24" height="24" alt="" loading="lazy"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="24" height="24" alt="" loading="lazy"></span>
+      <span class="swatches" aria-hidden="true"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7295-PM.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7302-AN.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7309-PL.jpg" width="24" height="24" alt="" loading="lazy"></picture><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="24" height="24" alt="" loading="lazy"></picture></span>
     </div>
   </div>
 </article>
   </div>
   <div class="tiles-more" hidden><button class="ad-btn">More collections</button><span class="ad-caption"></span></div>
 </section>
-<dialog class="tiles-sheet" id="criteria" role="dialog" aria-modal="true" aria-labelledby="filter-title">
-  <div class="tiles-bar">
-    <h2 class="type-h3" id="filter-title">Filters</h2>
-    <button class="ad-iconbtn" data-close aria-label="Close" autofocus><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"></path></svg></button>
-  </div>
-  <div class="tiles-scroll">
-    <label class="ad-field"><span class="ad-field__label">Name, type or code</span><input id="query" type="search" class="ad-input" placeholder="e.g. Itaca, wall-hung, ITVSK" autocomplete="off"></label>
-    <div class="tiles-group" data-key="line">
-    <button class="tiles-fold" id="fold-line" aria-expanded="false" aria-controls="options-line"><span>Type & mounting</span><small class="type-caption"></small></button>
-    <div id="options-line" role="group" aria-labelledby="fold-line" hidden>
-      <label class="ad-field"><span class="ad-field__label">Search type lines</span><input type="search" class="ad-input" autocomplete="off"></label>
-      <div class="tiles-options">
-<label class="ad-check"><input type="checkbox" value="1"><span class="ad-check__text">Floor-standing bidet</span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="2"><span class="ad-check__text">Floor-standing WC, rimless</span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="3"><span class="ad-check__text">Wall-hung bidet</span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="4"><span class="ad-check__text">Wall-hung WC, rimless</span><span class="ad-check__n"></span></label>
-      </div>
-      <p class="ad-caption none" hidden>No matching options.</p>
-    </div>
-  </div>
-<div class="tiles-group" data-key="finish">
-    <button class="tiles-fold" id="fold-finish" aria-expanded="false" aria-controls="options-finish"><span>Finish</span><small class="type-caption"></small></button>
-    <div id="options-finish" role="group" aria-labelledby="fold-finish" hidden>
-      <label class="ad-field"><span class="ad-field__label">Search finishes</span><input type="search" class="ad-input" autocomplete="off"></label>
-      <div class="tiles-options">
-<p class="type-brand-label maker">Ceramica Cielo</p>
-<label class="ad-check"><input type="checkbox" value="1"><span class="ad-check__text">Agave</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="2"><span class="ad-check__text">Alga</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7310-AL.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="3"><span class="ad-check__text">Anemone</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7311-AM.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="4"><span class="ad-check__text">Arenaria</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7302-AN.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="5"><span class="ad-check__text">Avena</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7303-AV.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="6"><span class="ad-check__text">Basalto</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7298-BA.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="7"><span class="ad-check__text">Brina</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7296-BR.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="8"><span class="ad-check__text">Cemento</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7297-CM.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="9"><span class="ad-check__text">Cioccolato</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20260604-9132-CL.webp" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="10"><span class="ad-check__text">Corallo</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7313-CO.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="11"><span class="ad-check__text">Fumo</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7498-FU.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="21"><span class="ad-check__text">Gloss black</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7316-N.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="20"><span class="ad-check__text">Gloss white</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7293-BL.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="12"><span class="ad-check__text">Lavagna</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7299-LV.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="13"><span class="ad-check__text">Lino</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7306-LN.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="14"><span class="ad-check__text">Ninfea</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7312-NI.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="15"><span class="ad-check__text">Oltremare</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7315-OL.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="16"><span class="ad-check__text">Pomice</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7295-PM.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="17"><span class="ad-check__text">Smeraldo</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7314-SM.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="18"><span class="ad-check__text">Talco</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="19"><span class="ad-check__text">Talpa</span><span class="samples"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20240930-7500-TP.jpg" width="32" height="32" alt="" loading="lazy"></span><span class="ad-check__n"></span></label>
-      </div>
-      <p class="ad-caption none" hidden>No matching options.</p>
-    </div>
-  </div>
-<div class="tiles-group" data-key="kind">
-    <button class="tiles-fold" id="fold-kind" aria-expanded="false" aria-controls="options-kind"><span>Kind · SAMPLE</span><small class="type-caption"></small></button>
-    <div id="options-kind" role="group" aria-labelledby="fold-kind" hidden>
-
-      <div class="tiles-options">
-<label class="ad-check"><input type="checkbox" value="wc"><span class="ad-check__text">WC · SAMPLE</span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="bidet"><span class="ad-check__text">Bidet · SAMPLE</span><span class="ad-check__n"></span></label>
-      </div>
-      <p class="ad-caption none" hidden>No matching options.</p>
-    </div>
-  </div>
-<div class="tiles-group" data-key="mount">
-    <button class="tiles-fold" id="fold-mount" aria-expanded="false" aria-controls="options-mount"><span>Mounting · SAMPLE</span><small class="type-caption"></small></button>
-    <div id="options-mount" role="group" aria-labelledby="fold-mount" hidden>
-
-      <div class="tiles-options">
-<label class="ad-check"><input type="checkbox" value="wall"><span class="ad-check__text">Wall-hung · SAMPLE</span><span class="ad-check__n"></span></label>
-<label class="ad-check"><input type="checkbox" value="floor"><span class="ad-check__text">Floor-standing · SAMPLE</span><span class="ad-check__n"></span></label>
-      </div>
-      <p class="ad-caption none" hidden>No matching options.</p>
-    </div>
-  </div>
-  </div>
-  <div class="tiles-actions">
-    <p class="ad-caption" role="status" aria-atomic="true"></p>
-    <button class="ad-btn" data-clear>Clear all</button>
-    <button class="ad-btn" data-apply>Show results</button>
-  </div>
-</dialog>
 <dialog class="tiles-sheet detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title">
   <div class="tiles-bar">
     <h2 class="type-h3" id="detail-title"></h2>

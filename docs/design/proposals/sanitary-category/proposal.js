@@ -7,17 +7,17 @@
   const one = (selector, node = root) => node.querySelector(selector);
   const all = (selector, node = root) => [...node.querySelectorAll(selector)];
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[^\p{L}\p{N}]+/gu, "");
-  const sheet = one("#criteria"), detail = one("#detail");
-  const controls = all("[data-open]");
+  const criteria = one("#criteria"), detail = one("#detail");
+  const trigger = one("#filters");
   const query = one("#query"), status = one("#updates"), chips = one(".ad-chiprow");
-  const filters = all(".tiles-group").map(node => {
+  const filters = all("#criteria [data-key]").map(node => {
     const choices = all(".ad-check", node).map(row => {
       const input = one("input", row);
       const text = one(".ad-check__text", row).textContent;
       return { row, input, text, id: input.value, term: norm(text), total: one(".ad-check__n", row) };
     });
-    return { key: node.dataset.key, choices, button: one(".tiles-fold", node),
-      body: one("[role=group]", node), search: one("input[type=search]", node),
+    return { key: node.dataset.key, choices, button: one("button", node),
+      body: one("#options-" + node.dataset.key, node), search: one("input[type=search]", node),
       list: one(".tiles-options", node), empty: one(".none", node) };
   });
   const facet = key => filters.find(f => f.key === key);
@@ -144,7 +144,7 @@
     picked.classList.add("picked");
     picked.hidden = false;
     for (const row of [...rows.values()].slice(0, 5)) {
-      const image = one("img", row)?.cloneNode();
+      const image = one(".tone", row)?.cloneNode(true);
       if (image) picked.append(image);
     }
     host.append(picked);
@@ -162,7 +162,13 @@
       while (next?.hidden && !next.matches(".maker")) next = next.nextElementSibling;
       heading.hidden = !next?.matches(".ad-check");
     }
-    one("small", f.button).textContent = f.selected.size ? "(" + f.selected.size + ")" : "";
+    if (f.key === "set") {
+      const field = one("[data-default]", f.button);
+      const names = f.choices.filter(c => c.input.checked).map(c => c.text);
+      field.textContent = names.join(", ") || field.dataset.default;
+    } else if (f.button) {
+      one("small", f.button).textContent = f.selected.size ? "(" + f.selected.size + ")" : "";
+    }
     f.empty.hidden = f.choices.some(c => !c.row.hidden);
   }
 
@@ -200,7 +206,6 @@
     const counts = views.map(v => v.tab.textContent).join(" · ");
     const summary = [...chips.children].map(c => c.textContent).join(" · ");
     status.textContent = [summary, counts, !empty.hidden && empty.textContent].filter(Boolean).join(" · ");
-    one(".tiles-actions p", sheet).textContent = counts;
   }
   function select(v) {
     view = v;
@@ -292,12 +297,14 @@
     button.addEventListener("click", () => {
       reset();
       update();
-      if (!sheet.open) view.tab.focus();
+      if (criteria.hidden) view.tab.focus();
+      else trigger.focus();
     });
   }
 
   function expand(key) {
     for (const f of filters) {
+      if (!f.button) continue;
       f.body.hidden = f.key !== key;
       f.button.setAttribute("aria-expanded", String(!f.body.hidden));
       if (f.search) f.search.value = "";
@@ -306,15 +313,66 @@
     }
   }
   for (const f of filters) {
-    f.button.addEventListener("click", () => {
+    f.button?.addEventListener("click", () => {
       expand(f.body.hidden ? f.key : "");
-      f.button.scrollIntoView({ block: "nearest", behavior: "instant" });
+      if (!f.body.hidden) {
+        const rect = f.body.getBoundingClientRect();
+        if (rect.top > window.innerHeight - 140) f.button.scrollIntoView({ block: "start" });
+      }
     });
     f.search?.addEventListener("input", () => {
       showChoices(f);
       f.list.scrollTop = 0;
     });
   }
+  // The filters stay in the document flow. No backdrop, page lock or modal focus trap.
+  function showFilters(open) {
+    criteria.hidden = !open;
+    trigger.setAttribute("aria-expanded", String(open));
+    if (!open) {
+      expand("");
+      trigger.focus();
+    }
+  }
+  trigger.addEventListener("click", () => showFilters(criteria.hidden));
+  criteria.addEventListener("change", e => { if (e.target.type === "checkbox") update(); });
+  query.addEventListener("input", () => {
+    // Match Taps: entering a reference reveals pieces without taking focus from search.
+    if (query.value.trim() && view !== products) {
+      view = products;
+      sizeGrid(view);
+    }
+    update();
+  });
+  // Keep the keyboard sequence aligned with the visible action on each layout.
+  const apply = one("[data-apply]");
+  const phone = matchMedia("(max-width: 760px)");
+  function placeApply() {
+    const focused = document.activeElement === apply;
+    (phone.matches ? criteria : one(".filter-main")).append(apply);
+    if (focused) apply.focus({ preventScroll: true });
+  }
+  placeApply();
+  phone.addEventListener("change", placeApply);
+  apply.addEventListener("click", () => showFilters(false));
+  criteria.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      const f = filters.find(f => f.button && !f.body.hidden);
+      if (f) {
+        expand("");
+        f.button.focus();
+      } else showFilters(false);
+    }
+    if (event.key === "Enter" && event.target === query) {
+      event.preventDefault();
+      showFilters(false);
+    }
+  });
+  trigger.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !criteria.hidden) showFilters(false);
+  });
+
   function modal(dialog, trigger) {
     trigger.setAttribute("aria-expanded", "true");
     dialog.addEventListener("close", () => {
@@ -326,40 +384,25 @@
     dialog.showModal();
     one(".tiles-scroll", dialog).scrollTop = 0;
   }
-  for (const box of [sheet, detail]) {
-    one("[data-close]", box).addEventListener("click", () => box.close());
-    box.addEventListener("click", e => {
-      if (e.target !== box) return;
-      const r = box.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) box.close();
-    });
-    box.addEventListener("keydown", e => {
-      if (e.key === "Escape") { e.preventDefault(); box.close(); }
-      if (e.key !== "Tab") return;
-      const items = all("button, a[href], input, [tabindex='0']", box).filter(n => n.getClientRects().length && !n.disabled);
-      const first = items[0], last = items.at(-1);
-      if (e.shiftKey && e.target === first || !e.shiftKey && e.target === last) {
-        e.preventDefault();
-        (e.shiftKey ? last : first).focus();
-      }
-    });
-  }
-  for (const control of controls) {
-    control.addEventListener("click", () => {
-      expand(control.dataset.open);
-      modal(sheet, control);
-      facet(control.dataset.open)?.button.focus();
-    });
-  }
-  sheet.addEventListener("change", e => { if (e.target.type === "checkbox") update(); });
-  query.addEventListener("input", update);
-  query.addEventListener("keydown", e => {
-    if (e.key === "Enter") { e.preventDefault(); sheet.close(); }
+  one("[data-close]", detail).addEventListener("click", () => detail.close());
+  detail.addEventListener("click", e => {
+    if (e.target !== detail) return;
+    const r = detail.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) detail.close();
   });
-  one("[data-apply]").addEventListener("click", () => sheet.close());
+  detail.addEventListener("keydown", e => {
+    if (e.key === "Escape") { e.preventDefault(); detail.close(); }
+    if (e.key !== "Tab") return;
+    const items = all("button, a[href], input, [tabindex='0']", detail).filter(n => n.getClientRects().length && !n.disabled);
+    const first = items[0], last = items.at(-1);
+    if (e.shiftKey && e.target === first || !e.shiftKey && e.target === last) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+  });
 
   // A product's disclosure remains usable without script. In a narrow grid,
-  // give its full list the same space as the filters. Preserve all part headings.
+  // use a separate dialog for the full list and preserve all part headings.
   function inspect(card, finishesOnly, opener) {
     const isProduct = card.node.classList.contains("ad-card--model");
     const parent = ranges.cards.find(c => c.set === card.set);
@@ -404,7 +447,7 @@
     if (frame) {
       frame.classList.add("ad-media--empty");
       frame.replaceChildren(one("#pending").content.cloneNode(true));
-    } else img.remove();
+    } else (img.closest(".tone") || img).remove();
   }
   root.addEventListener("error", event => {
     if (event.target instanceof HTMLImageElement) pending(event.target);

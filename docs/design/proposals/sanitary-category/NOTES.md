@@ -10,9 +10,15 @@
 >
 > Today no sanitary product carries `use` or a mounting fact, and only Teseo has a sub-category (`washbasins`): the kind and the mounting are only words in each type line. In your notes, say which record field each filter, group and sub-category page reads; where no field holds it, list the field to add under your data questions, and never take a value out of a sentence. Order the cards by a rule the records allow, not by hand.
 
+**Owner’s revision**
+
+> I d like the color photos without the white border, like fully hatched. Also maybe the filter menu should resemble more the one of the taps than being a right sliding bar full page
+
+The **Filters** button now opens a panel in the page beneath the two views, as on Taps. Each sample photograph fills its square, from the strip on a card to the full chart of finishes.
+
 Start with four photographs. The name opens the collection. The count beneath it brings its matching pieces into the grid. Try **Itaca → 18 products → Agave → Wall-hung WC, rimless**. Fourteen Itaca pieces list Agave. The full type line narrows those to the WC with code ITVSK. Open its 21 finishes to compare samples or follow its name to the product.
 
-[First screen](screens/opener-el.jpg) · [Products](screens/products-el.jpg) · [Choose Agave](screens/filters-en.jpg) · [Matching Itaca pieces](screens/filtered-en.jpg) · [WC finishes on a phone](screens/itaca-en.jpg)
+[First screen](screens/opener-el.jpg) · [Products](screens/products-el.jpg) · [Choose Agave](screens/filters-en.jpg) · [Matching Itaca pieces on a phone](screens/filtered-en.jpg) · [WC finishes on a phone](screens/itaca-en.jpg)
 
 ![Phone, Greek](screens/phone-el.jpg)
 
@@ -41,10 +47,10 @@ Someone furnishing a bathroom can compare rooms before they know a model name. S
 | Card size | Can I compare more at once? | The approved + and − change columns, remembered per view and width group for this tab. | Default size without storage. Hide controls without script or cards. | Two columns at 390 px, adjustable to one or three. Limit the narrowest screens to two. |
 | Subcategories | Where are the basins or WCs? | Text links in taxonomy order, with the current one underlined. Membership below. | Omit empty terms at publication. The WC sample demonstrates the missing classification. | Labels wrap as whole links. |
 | Two views | Do I know the collection or the piece? | Counts of unique matching collection and product IDs. All starts on Collections. Subcategories start on Products. | With script off both lists are readable. The empty bath preview has a single return link. | Keep the two counts beside Filters. |
-| Filters and active choices | What fits? | Checkboxes, text searches and removable choices. The field map below covers each one. The total updates with each choice. | Omit groups with fewer than two possible choices on that page. Keep selected values removable even at zero results. | One button opens a full screen sheet with totals and actions in reach. |
+| Filters and active choices | What fits? | One button opens maker, collection and search above the cards. A second row reveals one additional group at a time. Counts and removable choices update with every change. | Omit groups with fewer than two possible choices on that page. Keep selected values removable even at zero results. | The same panel stacks above the cards. Show results sits below the choices. Finishes appear two across. |
 | Collection cards | Who designed it and how many pieces fit? | `media.card`, `brand → brand.name`, linked `name`, Designer value in `keyFacts[]`, `summary` when wide, matching product count and a glimpse of `colours[].swatch`. | Omit absent copy or samples. Show the labelled dot grid for a failed picture. | Two square photographs per row. Compact captions omit the designer and summary. |
 | Product cards | Which exact model should I open? | `media.card`, `imageMode`, maker and collection via IDs, linked `name`, complete `type[lang]`, complete values for Code or Article codes and Dimensions in `keyFacts[]`, number of `finishes[]` entries. | Omit missing facts. Never use a part dimension for the whole item. | Two squares per row. Names wrap. A row of finish samples gives way to the count and plus. |
-| Finish list | Which part comes in this finish? | A disclosure on each card contains every named sample and any group or code, in record order. The sheet underlines matching entries. | Without a swatch keep the name. Without finishes omit the disclosure. | Two columns when space permits, with the product and collection destinations below. Native disclosure without script. |
+| Finish list | Which part comes in this finish? | A disclosure on each card contains every named sample and any group or code, in record order. The product dialog underlines matching entries. | Without a swatch keep the name. Without finishes omit the disclosure. | Two columns when space permits, with the product and collection destinations below. Native disclosure without script. |
 | Saved list and destinations | Can I return to this piece? | The theme saves `id`, kind, name, maker line, image and localized link independently of the filters. Each card has one stretched name link to its record slug. | The local server has Itaca and its 18 products. Ordinary clicks on the other three collections and 33 products open an in-page review using the same HTML. Remove that interception in WordPress. | Native modal, scrollable content, persistent close action. |
 | Visit | Where can I compare samples? | Existing listing assistance block and contact link, proposed wording for the `assist.title` and `assist.body` placeholders. Showrooms come from shared site settings. | Keep the contact action if text is absent. | Existing stacked band and footer. |
 
@@ -75,11 +81,13 @@ The taxonomy provides names and slugs, never product membership. On a populated 
 | Collection and the count under its card | `product.collection` → `collection.id`, `collection.name` | The count opens Products for that ID, keeping other active groups. |
 | Finish within maker | `product.brand` and documented `product.finishes[].name`, `.swatch` | Compare complete names in both languages, case folded within that maker. One string supplies both languages when untranslated. There are 33 Cielo and 18 Flaminia choices. Display one actual sample from the first qualifying product. Distinct finish names stay separate even if images coincide. |
 | Finish rows and parts | `finishes[].id`, `.name`, `.swatch`, `.group`, `.note` | Retain every original row, including a colour repeated for different parts. Teseo has explicit groups. Within this pilot only, Itaca’s complete notes are group labels and App’s complete notes are finish codes, as documented in the guide. Enjoy has one ungrouped list. Never parse note text to decide its role. |
-| Name, type or code | Whole maker, collection and product names, localized type, displayed code and dimension values, App’s finish codes | A text query ignores accents, case, punctuation and spaces. It searches printed text. No query creates a new fact or classification. |
+| Name, type or code | Whole maker, collection and product names, localized type, displayed code and dimension values, App’s finish codes | A text query ignores accents, case, punctuation and spaces. Typing switches to Products and keeps focus in the search box, as on Taps. It searches printed text. No query creates a new fact or classification. |
 | Kind · SAMPLE | Needs a field. Illustrative `data-sample-kind` in the proposal only | Six suggested choices, tagged ΔΕΙΓΜΑ or SAMPLE, on 47 cards. The floor module, urinal cover and two shelf compositions remain unassigned. |
 | Mounting · SAMPLE | Needs a field. Illustrative `data-sample-mount` only | Six example choices on 32 cards. One example admits two mountings. Missing and ambiguous cases can still be found by the complete type. No cabinet installation is attributed to the basin. |
 
-Within a group any checked choice qualifies. Across groups **one product must satisfy all choices**. Count a product once even if two parts match. Keep a collection only when it has a matching child. Each option shows the count with the other groups applied. Search within the long lists changes the visible choices only. Removing chips, clearing or switching views never changes the source order.
+Within a group any checked choice qualifies. Across groups **one product must satisfy all choices**. Count a product once even if two parts match. Keep a collection only when it has a matching child. The counts beside options reflect the other groups. Omit these counts for the two makers and in the two-column phone finish list. Search within the long lists changes the visible choices only. Removing chips, clearing or switching views never changes the source order.
+
+Use the same square frame on cards, in the finish filter and in each product chart. Centre the supplier photograph at 2.4× inside the frame and clip the overflow. This keeps white margins and the rim of the round sample outside the square, retains wood grain and shows both halves of a split finish. Keep the original file and its name. Recheck the framing for new sources.
 
 The default strip previews up to five evenly spaced entries in record order. For filtered results the strip uses matching product samples, including cabinet finishes outside the series ceramic chart. A name match means at least one listed part has that finish. It makes no promise about a combination of parts or an exact photographic match.
 
@@ -88,7 +96,8 @@ The default strip previews up to five evenly spaced entries in record order. For
 1. Sort collections by numeric `order` if present, missing last. Break ties by descending total child count before filtering, then case-folded full `name` and `id`. There are no explicit orders today. Itaca comes first because it has 18 children.
 2. Within each collection take numeric product `order` first, missing last. Within ties show products with a Code or Article codes key fact first, then case-folded full `name` and `id`. Take one from each series in collection order and repeat until exhausted. Skip empty groups. Each view retains that relative order as filters narrow it.
 3. Default to two columns below 600 px, three from 600 and four from 1051. Plus makes cards larger, minus makes them smaller. Keep room photographs 4:5 on wide screens and square on phones. Products stay square, with isolated subjects contained at the theme’s 8% inset. Keep at least twelve products per reveal, rounded up to whole rows. Move focus to the first new link.
-4. Use tab arrows, Home and End for views. Escape and the backdrop close the sheet. Keep focus inside until close, then return to the opener. The shared saved list stays separate. Filter state is local to this page. The language switch links the matching preview and resets filters. The size preference lasts for the tab session.
+4. Use tab arrows, Home and End for views. The Filters button opens a labelled region in the page. It leaves the page scrollable. Within it, Escape closes an open group and returns focus to its button. A second Escape closes the panel. Enter in the main search or Show results closes the panel and returns focus to Filters. Selected choices remain visible and removable above the grid.
+5. The separate product and collection reviews use a dialog. Keep focus inside until close. Escape or the backdrop closes it and returns focus to the opener. The shared saved list stays separate. Filter state is local to this page. The language switch links the matching preview and resets filters. The size preference lasts for the tab session.
 
 ## 4. Search and answers
 
@@ -97,10 +106,10 @@ The default strip previews up to five evenly spaced entries in record order. For
 - H1 Είδη υγιεινής / Sanitary ware, followed by the localized term on a subcategory.
   - H2 Συλλογές / Collections, visually hidden after enhancement. H3 for each collection name.
   - H2 Προϊόντα / Products, visually hidden after enhancement. H3 for each product name. These two sections switch order on a subcategory.
-  - H2 Φίλτρα / Filters and the H2 naming the inspected item are present within the respective open dialogs only.
+  - H2 naming the inspected item appears only in its open dialog. Φίλτρα / Filters labels the inline region through its button.
   - H2 Δείτε τα φινιρίσματα από κοντά / See the finishes in person.
 
-The bath preview replaces both lists and dialogs with an H2 saying that the catalogue has no baths yet.
+The bath preview replaces the lists, filters and item dialog with an H2 saying that the catalogue has no baths yet.
 
 | Visitor question | Where answered | Evidence | In initial HTML? | If absent |
 | --- | --- | --- | --- | --- |
@@ -108,7 +117,7 @@ The bath preview replaces both lists and dialogs with an H2 saying that the cata
 | Which collections can I compare? | Named photographs and counts | `collection.name`, Designer key fact, `product.collection` | Yes | Omit absent designer. Recount published children. |
 | Which pieces belong to this subsection? | Term navigation and grids | `collection.sub` and proposed `product.sub[]` | Yes for Teseo. WC is a sample. | Keep unknowns in All. No public page for an empty term. |
 | Is this the type or installation I need? | Type line and its filter | `product.type[lang]` verbatim | Yes | Never separate a combined line into claims. |
-| Can I ask for only wall-hung WCs across every maker? | Independent controls in the sheet | Proposed `product.kind` and `product.mounting[]` | No verified independent fields. The mock choices carry SAMPLE. | Withhold the separate controls pending verification. |
+| Can I ask for only wall-hung WCs across every maker? | Independent controls in the inline panel | Proposed `product.kind` and `product.mounting[]` | No verified independent fields. The mock choices carry SAMPLE. | Withhold the separate controls pending verification. |
 | What sizes and codes are known? | Card facts and finish rows | Whole named key facts and App’s `finishes[].note` | Yes where present | Omit the line. Never measure a photograph or drawing. |
 | Is my finish offered for this product and part? | Finish disclosure | The product’s own `finishes[]`, headings and samples | Yes, including the closed content | Keep missing part assignments ungrouped. Never offer the series palette as product options. |
 | Is this the piece pictured in my chosen finish? | Swatches and a short notice when filtered | `media.card` represents the piece. An exact image would require verified `finishes[].image → gallery[]`. | The representative photograph and the swatch are in the HTML. Exact match unconfirmed. | Keep the card photograph. Do not recolour it. |
@@ -131,7 +140,9 @@ The bath preview replaces both lists and dialogs with an H2 saying that the cata
 ## 5. What changed from the page as it stands, and why
 
 - The pilot page listed one collection and 14 products. The new view includes all 51, keeps mixed ranges discoverable, and puts the product count directly below the photograph.
-- The compact text navigation, card sizing, tabs and filter sheet use the approved tile category vocabulary. The proposal loads that existing stylesheet and scopes its additions to `.sanitary`. There are no edits to the locked family or shared frame.
+- The compact text navigation, card sizing and tabs follow the approved tile category. The proposal loads that existing stylesheet and scopes its additions to `.sanitary`. There are no edits to the locked family or shared frame.
+- The filter panel follows the Taps layout. The grid stays on the page as choices change. The long lists for type and finish have their own search and scroll area.
+- Samples fill each square edge to edge so adjacent colours and textures are easier to compare.
 - Each product can reveal its own sample chart without leaving the grid. A single named finish narrows the available products and brings the relevant swatch onto their cards.
 
 ### Interface wording for approval
@@ -141,7 +152,7 @@ The bath preview replaces both lists and dialogs with an H2 saying that the cata
 | Όλα · Λεκάνες – Μπιντέ · Νιπτήρες · Μπανιέρες | All · Toilets and bidets · Washbasins · Bathtubs |
 | Μέγεθος καρτών · Μεγαλύτερες κάρτες · Μικρότερες κάρτες · Στήλες | Card size · Larger cards · Smaller cards · Columns |
 | Προβολή καταλόγου · Συλλογές · Προϊόντα | Catalogue view · Collections · Products |
-| Φίλτρα · Τύπος & τοποθέτηση · Εργοστάσιο · Συλλογή · Φινίρισμα | Filters · Type & mounting · Maker · Collection · Finish |
+| Φίλτρα · Τύπος & τοποθέτηση · Εργοστάσιο · Συλλογή · Όλες οι συλλογές · Φινίρισμα | Filters · Type & mounting · Maker · Collection · All collections · Finish |
 | Όνομα, τύπος ή κωδικός · π.χ. Itaca, κρεμαστή, ITVSK | Name, type or code · e.g. Itaca, wall-hung, ITVSK |
 | Αναζήτηση στον τύπο · Αναζήτηση φινιρίσματος | Search type lines · Search finishes |
 | Είδος · Τοποθέτηση · ΔΕΙΓΜΑ | Kind · Mounting · SAMPLE |
@@ -175,7 +186,7 @@ All proposed data belongs to source records and the import process. No new categ
 
 ## 7. Rules this changes
 
-The compact category layout follows the approved tile category precedent. Relative to the general design rules, collection cards start four across on desktop and square on phones, and the size controls allow other column counts. The desk grid uses the tighter category row spacing. These choices keep the four series together and make the controls familiar. No shared rule or existing lock file changes. There is no sanitary category lock yet.
+The compact category layout follows the approved tile category precedent, with the inline filter layout from Taps. Relative to the general design rules, collection cards start four across on desktop and square on phones, and the size controls allow other column counts. The desk grid uses the tighter category row spacing. These choices keep the four series together and make the controls familiar. No shared rule or existing lock file changes. There is no sanitary category lock yet.
 
 ## 8. Questions for the owner
 
@@ -185,6 +196,6 @@ The compact category layout follows the approved tile category precedent. Relati
 
 ## 9. Not checked
 
-Chromium checked all eight snapshots at 320, 360, 390, 600, 760, 761, 980, 1050, 1051, 1320 and 1440 px. Both main pages were checked against the records for all 51 product destinations, complete type lines, photos and 1,122 finish names, IDs and sample paths. Opened all 51 charts in both languages and verified all 19 Itaca routes per language on the preview server. Also exercised keyboard tabs, dialog focus, Escape and backdrop, multi-maker choice, zero results, clear and remove, code search, type plus finish, sample controls, load more, grid sizing, saved toggles, reduced motion and both main pages with script off. Screenshots use the actual picture-store files cached for this run.
+Chromium checked all eight snapshots at 320, 360, 390, 600, 760, 761, 980, 1050, 1051, 1320 and 1440 px. Both main pages were checked against the records for all 51 product destinations, complete type lines, photos and 1,122 finish names, IDs and sample paths. Opened all 51 charts in both languages and verified all 19 Itaca routes per language on the preview server. Checked the expanded inline filters on every populated page. Also exercised keyboard tabs, group and panel dismissal, dialog focus, Escape and backdrop, multi-maker choice, zero results, clear and remove, code search, type plus finish, sample controls, load more, grid sizing, saved toggles, reduced motion and both main pages with script off. Screenshots use the actual picture-store files cached for this run.
 
 Still pending are physical touch devices, Safari, Firefox, a screen reader, editorial and rights sign-off, the missing classifications, verified finish photographs, and WordPress integration including non-pilot routes, email, search indexing and production speed. The screenshots are design review material.
