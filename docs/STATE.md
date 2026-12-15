@@ -1,5 +1,19 @@
 # State
 
+Updated 2026-12-15 at 17:50 Athens time, on the branch `tile-category-build`, pull request #38: **the tiles category
+page is built, steps 2 to 6, for the owner** (D-093 to D-098). The plan (#36) is merged, and he merged GPT's design for
+the page, #37, at 16:46, then asked for the build: "Build the approved `tile-category` design from PR #37 into the
+WordPress theme. […] Implement it dynamically for all current and future tile collections and subcategories, in Greek
+and English. […] open a separate build PR for my review." One template now draws `/categories/tiles/` and a page for
+each look that holds a collection, `/categories/tiles/<look>/`, in both languages, from all 148 tile collections and 551
+tile products: the line of looks, the + and − card size, the two views with their counts, the sheet of filters (maker,
+colour, surface, size and a name) whose evidence the server works out from the records, a chosen colour's finish
+photograph, the head tags and structured data. A look with no collection has no link and its address is Not found.
+The taxonomy gains the looks' short names and the proposal's order (D-095, plugin 0.4.0); the preview imports four
+more tile collections (D-098). The opening six collections of the design were chosen by hand and are not built (D-096,
+question 46). The lock is the open draft, `docs/locks/tile-category.md`, pinned after his merge. The paragraph below is
+the state before it, kept as written.
+
 Updated 2026-12-15 at 15:30 Athens time, on the branch `categories-plan`, draft pull request #36: **every category is
 to be laid out and locked, in the owner's order** (D-092). At 14:48 he wrote "ok let's finish the layout of all
 categories and then lock everything scraping and design wise", and chose: GPT in Codex designs each family, Claude
@@ -219,10 +233,29 @@ Phase 2 were built ahead: verify, retire and the redirects.
   (`scripts/lib/locks/paths.ts`) gained `isStatePath` and `holdsSteps`; `.gitignore` ignores only the root's
   `/coverage/`, no longer `docs/coverage/`.
 
+- The categories plan, pull request #36, and GPT's design of the tiles category page, pull request #37, merged by
+  the owner on 15 December 2026 (#37 at 16:46, merge commit `461b05b`).
+- The tiles category page's build (D-093 to D-098), on `tile-category-build`, pull request #38: `inc/tile-category.php`,
+  `views/tile-category.php`, `assets/css/tile-category.css` (the proposal's sheet but for its review dialog),
+  `assets/js/tile-category.js` (the proposal's script on the template's markup), one line in `functions.php`; the
+  taxonomy's `short` for a sub-category (schema, `content/taxonomy/categories.json`, the importer's `_afd_short`,
+  plugin 0.4.0) and the tiles' looks in the proposal's order; four tile collections more in `blueprint.json` and the
+  runbook; the specification `docs/design/pages/TILE_CATEGORY.md`; the draft lock `docs/locks/tile-category.json` and
+  its document; `docs/architecture.md` and the plan's status.
+
 ## Checked, and how
 
 | Check | Result |
 | --- | --- |
+| The tiles category's build (D-093 to D-098), on `tile-category-build`, 15 December 2026: a test site (WordPress 7.2, SQLite, Polylang free, `WP_ENVIRONMENT_TYPE` staging, all records: 1,247 created, 0 failed; after the importer's change 0 created, 0 updated, twice; `wp afd verify` passes with its one warning), Chrome 158 without a window | `npm run check`: 6 locks, no problems (`tile-category` a draft); 98 test files, 1,465 tests pass. `php -l` on the 56 PHP files of the theme and the plugin: no errors. `npm run schemas:export` changes nothing (the taxonomy's schema is not exported). The PHP log: nothing from the new code |
+| Every page of the family, both languages | `/categories/tiles/` and the eleven looks answer 200 from the template, with the notes' counts: All 148 and 551, Stone 34 and 152, Marble 13 and 73, Terracotta 4 and 17, Wood 5 and 23, Concrete 13 and 87, Metal 4 and 15, Terrazzo 2 and 4, Decorative 4 and 15, Patterned 1 and 7, Artistic 2 and 4, Bricklane 1 and none (no Products tab). Wallpaper, and a look that does not exist, answer Not found in both languages |
+| Widths, with script | 70 loads (All at 13 widths from 320 to 1920 px, every look at 390 and 1440 px, both languages): ready, no console error, no sideways scroll; two, three, four and five columns at the notes' widths; the look line's chevron only where the names do not fit |
+| Interaction, scripted, Greek at 1440 and 390 px | 35 checks, none failed: ten collections in five columns and «10 από 148»; 699 save buttons; more collections, focus on the eleventh; − to six columns announced «Στήλες: 6» and kept in `sessionStorage`, bounds 7 and 2 disabled; arrow key to Products, 15 shown; the colour shortcut opens the sheet at Colour; a colour's search; Mattone (Συλλογές 2 · Προϊόντα 12); Onda 5 shows `787177-02-onda-5-mattone.webp`, links `?cod=787177`, alt «Onda 5 · Mattone · Matte Silk»; Escape closes; Florim and Mattone (1 · 9); removing a chip; Clear all back to 551 and Onda 5's own link; the empty line and its button to Products; saving keeps the site path; on a phone the chevron with Όλα, Πέτρα, Μάρμαρο, Terracotta, two columns and eight collections, one «Φίλτρα» button, Escape folds the looks, + to one column, − to three, the choice kept on the Stone page |
+| Without script, the HTML as sent | One `h1`; `h2` Συλλογές, Προϊόντα, Φίλτρα, the band's; 148 collection and 551 product cards and links on All; 678 `img`, each with `width`, `height` and alt, one not lazy and preloaded with high priority; title, description, canonical, `hreflang` el, en, x-default, `noindex, nofollow` in meta and `X-Robots-Tag`, Open Graph with the first card; the JSON-LD parses, its `ItemList` (148 on All, 4 on Terracotta, 1 on Bricklane) names only collections linked on the page, its trail is the page's, and nothing sold. Checked on All, Terracotta in English and Bricklane in both languages |
+| The proposal's screenshots against the build, beside the stand (`npm run preview`) | 1440 px, Greek, All: 2,260 px tall on both sides; Terracotta 1,813 on both; Terracotta's products 2,042 against 2,060; 390 px, Greek, All: 2,617 against 2,571; the phone in English 2,769 against 2,723; the filters 1,856 against 1,810; the filtered state 2,677 against 2,631. Script off, Terracotta at 1440 px: 3,473 against 3,495. The differences are listed under "The tiles category's differences from the proposal" |
+| The cards against the proposal's, decoded from both pages, both languages | Every card's filter evidence is the proposal's in effect on 698 of 699 cards: the proposal's Greek collection cards also carry, for each surface, a group with no size and no colour, which matches nothing the full groups do not; the one difference is Parentesi's surface (D-094). The product lines are the proposal's on 550 of 551 (Mutina's Figure adds its nominal size); the collections' facts on all 148 |
+| A second test site with only the preview's records (`blueprint.json`'s steps, 0 failed) | Ten tile collections, 40 products: the look line of the five looks they fill; Stone with no maker list (one maker), Concrete with only sizes; Wood and Metal Not found in both languages |
+| Other pages with the build | Fourteen pages (home, taps, sanitary, two collections, a product, a brand, search, Not found; both languages where they have them) are the same bytes with `main`'s code and with this branch's, and the same with `main`'s taxonomy imported and with this branch's |
 | The coverage report (D-091), on `coverage-report`, 15 December 2026, after the orchestrator's review | `npm run check` passes: 98 test files, 1,465 tests, 15 of them the report's (a required field missing, an optional one, per-item counting with an empty list, a map's items, states and notes not measured, a category without a lock, a mixed list counted per kind, a field no item of a kind holds named once and kept in `--json`, `--since` on a split count, `--since` with a filled gap, a new gap and an added record in a real git repository, a removed record, the written files: summary, category index, maker file, stamp, stale files and folders removed, a hand-written file kept, a heavy maker split by collection, long lists collapsed). `npm run locks:check`: 5 locks, no problems, no pinned file changed. `tsc --noEmit`: no error in the new or changed files. Against an independent count in Python over `content/`: 256 tap products, 244 with finishes; 3,111 finish items = 2,687 finishes + 424 articles sold separately; the report prints `finishes[not separate].image` 2,157 of 2,687 lacking (530 hold one), `finishes[not separate].swatch` 783 of 2,687 lacking (1,904 hold one), and `finishes[separate].image` and `finishes[not separate].group` as held by no item of their kind; the pilot `fantini-nostromo-5002e013b-4400m111a` reads `finishes[not separate].image: 1 of 11 hold it`. 74 files written, the largest 43.5 KB (Florim's tiles, its products in 61 collection files) |
 | The review's fixes (D-085 to D-089), on `tap-product-build`, 15 December 2026, same test site | `npm run check`: 1,252 records no problems, 5 locks no problems, 97 test files and 1,448 tests pass. `php -l` on the 54 PHP files: no errors. Without script, 512 pages: no problem. With script, 1,024 loads at 390 and 1440 px: no console error, no sideways scroll, 2,687 finishes clicked, none wrong. The pilot: 77 checks × 4 runs, none failed. The review's points, scripted (36 checks, none failed, Greek and English): the page chip names the product; «Πληροφορίες» attaches Chrome, then gold replaces it (one finish chip, one generated line, in the specification's form), copper replaces gold with the typed «Please call me» kept on its own line, the same request again changes nothing, a file request keeps one chip; the generated line ends with a line break; `?fin[]=chrome`, `?fin%5B%5D=chrome`, an unknown and a repeated `fin` give the notice from the server and the script; the notice reads «Εμφανίζεται το φινίρισμα Ανοξείδωτος χάλυβας.»; the title's second line on the pilot, a rosettes product, a spout and a Fima product; Fima's six finishes show their names, no sideways scroll; the pilot's swatched palette unchanged. A chip of another product stays when this product's finish changes. The h1's second line: 6 products with an arrangement, against 121 before. The 146 pages of other families: the same bytes as before the fixes |
 | The tap product page's build (D-074 to D-084), on `tap-product-build`, 15 December 2026: a test site of its own (WordPress 7.2, SQLite, Polylang 3.9.3 free, `WP_ENVIRONMENT_TYPE` staging, all records: 1,247 created, 0 failed; after the terms, 104 updated, then 0 created, 0 updated; `wp afd verify` passes with its one warning), Chrome 158 without a window | `npm run check`: 1,252 records no problems; 5 locks no problems (`tap-product` a draft); 97 test files, 1,445 tests pass. `php -l` on the 54 PHP files of the theme and the plugin: no errors. `node scripts/tap-greek-terms.ts --check`: nothing would change |
@@ -438,10 +471,17 @@ Say these plainly to the owner. None of them has run.
   line showed selected in its field, as designed); not where it is allowed. The sideways swipe of the photographs and of the finish tables by
   finger was not tried. Zucchetti Octo X's configurator is not built (D-050).
 
+- **The tiles category (D-093 to D-098).** Seen in Chrome without a window only: not on a phone, by touch, in Safari
+  or Firefox, or by a screen reader. Not run: the preview link with the four added imports (how long it takes in the
+  browser), a structured-data validator, the English addresses with Polylang Pro. The page weighs about 1 MB of HTML on
+  All (136 KB compressed): it carries every card and every choice, as the proposal does; not measured on a slow
+  phone.
+
 ## In progress
 
-- **The categories plan**, draft pull request #36, branch `categories-plan` (D-092): for the owner to read and merge.
-  It changes no record, schema, plugin, theme or lock. No draft lock is open.
+- **The tiles category page's build**, pull request #38, branch `tile-category-build` (D-093 to D-098): for the owner to
+  look at through its preview link and merge. Its lock is the open draft, `docs/locks/tile-category.json`: no other
+  family is merged before it is pinned (one draft at a time).
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
 
@@ -461,6 +501,15 @@ Say these plainly to the owner. None of them has run.
   the script reads them and otherwise the swatch of the colour's own label. The server prints the opening picture by
   the same rule, so the two must stay in step. While a new picture loads, `.tc-sample` has the class `is-loading`.
   The picture is lazy, so one changed while it is off the screen loads when it comes near.
+- **The tiles category's hooks.** The server prints every card with `data-id`, `data-maker` and `data-options`
+  (groups `surface,size,colour…` joined by `;`, numbers into the sheet's lists, 0 where unknown) and a collection's
+  `data-samples`; a product's finish photographs are in the JSON block `tiles-photos`. The interface words the script
+  repeats are the root's data attributes. Change a rule in `inc/tile-category.php`, never in the script. The card size
+  is kept under `tiles.columns.<view>.<initial columns>` in `sessionStorage`.
+- **An empty look is Not found** through WordPress's `request` filter (`afoideli_tiles_not_found()`), which drops what
+  WordPress read from the address: otherwise Polylang sends the English address to the Greek term's.
+- **A second test site with only the preview's records** shows what a pull request's preview will: the setup script with
+  another folder and port, then `blueprint.json`'s `wp afd import` steps in order.
 - **Two test sites side by side** show a change to the HTML at once: the working tree's theme on one port and a copy
   of `main`'s theme on another, on copies of one database (the second with `WP_HOME` and `WP_SITEURL` set to its own
   address). D-038 was checked that way.
@@ -599,6 +648,34 @@ stand. For the owner, in the pull request.
     `scope.separate` under the parts (D-081), a single reference «Κωδικός <maker>» where no part is included, the
     key fact «Code» as the reference where no finish prints one, a projection without links.
 
+## The tiles category's differences from the proposal
+
+Seen at 390 and 1440 px, in Greek and in English, script on and off, on the test site beside the proposal in the stand,
+in the states of its eight screenshots. Every section, frame, control and size is the proposal's. For the owner, in the
+pull request.
+
+1. **The opening collections.** All opens on Lunaris, Araldica, Block, DIN, Fornace Provenza, then 3D Bars,
+   Archeologie, Carrière du Kronos, Faces & Figures, Abbey Stone; the proposal on SensiTerre, DIN, Lunaris, Nativa,
+   Fayenza, then Fornace Provenza, Glam Luxe, Bejmat, Les Bois, SensiColore, which it calls an editorial choice for the
+   review. The build mixes the makers by rule (D-096); `order` on six records gives his six. On Terracotta, Cottage comes
+   before Roots (a maker's collections by name).
+2. **The products' order.** Terracotta's products open on Cubo, Armonia, Intreccio, Nodo Maxi, Modulo listello, Nodo
+   Mini; the proposal's on Cubo, Intreccio, Armonia, Onda 5, Spina, Tappeto, chosen by hand. The build takes one of each
+   collection in turn (D-096). So, filtered to SensiTerre and Mattone, the first card is Modulo listello, where the
+   proposal's is Onda 5, and Terracotta's products view is 18 px shorter (fewer two-line type lines in its first rows).
+3. **The assistance band** prints the site settings' «[PLACEHOLDER] …» (D-064), not the proposal's «Δείτε τα πλακάκια
+   από κοντά» and its sentence. The placeholder runs longer, so the phone pages are 46 px taller.
+4. **No review dialog.** A card opens its own page (D-093).
+5. **The lists of choices** hold 1,006 colours, 47 surfaces in Greek and 49 in English, 348 sizes, against 1,007, 48, 50
+   and 351: variants of case and space made one (D-094). Provenza Parentesi has no surface: its record states it only in
+   a sentence, from which the proposal took «Ματ υάλωμα» by hand. Mutina's Figure prints its nominal size, «20·30 cm (8”·12”)», on its card; the proposal shows none.
+6. **The look line's words** are the taxonomy's new `short` names (D-095): the same words as the proposal's.
+7. **Enter in the name field** closes the sheet; the proposal's opened it again.
+8. **The title** is «Πλακάκια · Αφοί Δελή» (D-097); the proposal carries the pack's «Πλακάκια · Αφοί Δελή Ε.Ε.» and no
+   description or structured data, which it leaves to the build.
+9. **Only on other pages:** Bricklane has no Products tab; Wallpaper has no page and its address is Not found; a group
+   with one value is not offered (on the preview's smaller site, Stone has no maker list).
+
 ## The theme
 
 The owner's theme is here as the baseline (D-016). It prints the pages of the 13 pilot collections from its pack
@@ -606,22 +683,23 @@ and shows everything else as plain WordPress posts in its frame. Four families r
 templates: the tile collection page, built (D-030), locked (D-037) and changed once since by the owner's decision
 (D-038, version 2 of its lock); the taps category page, built (D-060) and locked (D-068); and the tile product sheet,
 built (D-041) and locked (D-047); and the tap collection page, built (D-050) and locked (D-058, once this lock is
-merged). The tap product page is built (D-074) and locked (D-090). The rest is the work of `docs/page-workflow.md`,
+merged). The tap product page is built (D-074) and locked (D-090). The tiles category page and its looks' pages are built
+(D-093), in review in #38. The rest is the work of `docs/page-workflow.md`,
 one family at a time. Nothing in
 `afoideli-wp-theme` was changed, and from now on nothing is: all work happens here (D-018).
 
 ## Next three steps
 
-1. **The owner merges the plan** (#36) and answers questions 41 to 45 below; then he asks GPT in Codex for the **tiles
-   category page**, pasting message 1 of `docs/design/CATEGORIES_PLAN.md` ("The designer's messages"). He may ask for
-   sanitary's three designs at the same time (messages 2 to 4): designs can run ahead of builds, a proposal has no lock.
-2. **The tiles category page's build**, once he merges GPT's proposal: steps 2 to 6 on `tile-category-build`, then its
-   lock (step 7). Then sanitary's three families in turn, each lock taking its part 1 from
-   `docs/design/collect/sanitary.md`; then furniture and wall panels from theirs. Before natural materials, parquet,
-   shading, kitchens and wellness are designed, their "what to collect" is written ahead the same way.
-3. **The pilot's ten finish photographs, on his computer** (D-075): the steps in `docs/design/pages/TAP_PRODUCT.md`,
-   then a pull request; and the finish collection rule applied when Nostromo and Octo X are collected again, and
-   Treemme and Fima scraped again (D-069).
+1. **The owner looks at #38** through its preview link (the tiles category opens by typing `/categories/tiles/`) and
+   the differences above, and merges it or asks for changes. Question 46 lists what is his to decide; the opening six
+   collections are the visible one (D-096).
+2. **The tiles category's lock** (step 7), on `tile-category-lock`, straight after the merge: his approval in
+   `docs/DECISIONS.md`, `docs/locks/tile-category.md` completed on the form, `npm run locks:pin`, the plan's status
+   "locked", `docs/locks/README.md`'s row for `tiles`.
+3. **Sanitary's three families**, in the order of D-092: he asks GPT with messages 2 to 4 of
+   `docs/design/CATEGORIES_PLAN.md` (designs can run ahead of builds), then each is built and locked, its lock taking its
+   part 1 from `docs/design/collect/sanitary.md`. The pilot's ten finish photographs (D-075) still wait for his
+   computer.
 
 Also waiting: the open points of the tap collection (D-058, below), the taps category (D-068) and the tile product
 sheet (D-047), each approved as built and his to change.
@@ -801,6 +879,12 @@ Staging does not block the design work.
     and no bath is collected: collect more before sanitary's design, or design on what there is (his D-072, point 2,
     reads as the latter)? Antonio Lupi Street has 44 configurations and no product: is a configuration a product?
     4Design's decors wait for the maker (13, 16 or 14 per line).
+46. **The tiles category's build** (D-093 to D-098), each built and listed in #38: the opening six collections, which
+    no record holds (D-096: `order` on six records, a catalogue change, if he wants them); the order of the rest and of
+    the products; the looks' short names and order in the taxonomy (D-095); what the filters read and the choices made
+    one (D-094); an empty look Not found (D-093); the help band's placeholders and the proposal's two sentences for them
+    (D-064's rule); the title, description and `ItemList` (D-097); the four collections added to the preview (D-098).
+    And, as for the taps (D-062), whether the lock check should hold a listing's paths.
 
 - **The taps category (D-060 to D-067)**, listed in its pull request: the cards' facts where the proposal's lines are
   not in the records (D-061), the order and the uses' pictures (D-063), the assistance band's placeholders and the

@@ -7,26 +7,14 @@
     },
     "subs": [
       {
-        "id": "concrete",
-        "label": {
-          "el": "Όψη τσιμέντου",
-          "en": "Concrete look"
-        },
-        "proposed": true
-      },
-      {
-        "id": "wood",
-        "label": {
-          "el": "Όψη ξύλου",
-          "en": "Wood look"
-        },
-        "proposed": true
-      },
-      {
         "id": "stone",
         "label": {
           "el": "Όψη πέτρας",
           "en": "Stone look"
+        },
+        "short": {
+          "el": "Πέτρα",
+          "en": "Stone"
         },
         "proposed": true
       },
@@ -36,13 +24,9 @@
           "el": "Όψη μαρμάρου",
           "en": "Marble look"
         },
-        "proposed": true
-      },
-      {
-        "id": "metal",
-        "label": {
-          "el": "Όψη μετάλλου",
-          "en": "Metal look"
+        "short": {
+          "el": "Μάρμαρο",
+          "en": "Marble"
         },
         "proposed": true
       },
@@ -52,6 +36,46 @@
           "el": "Όψη terracotta",
           "en": "Terracotta look"
         },
+        "short": {
+          "el": "Terracotta",
+          "en": "Terracotta"
+        },
+        "proposed": true
+      },
+      {
+        "id": "wood",
+        "label": {
+          "el": "Όψη ξύλου",
+          "en": "Wood look"
+        },
+        "short": {
+          "el": "Ξύλο",
+          "en": "Wood"
+        },
+        "proposed": true
+      },
+      {
+        "id": "concrete",
+        "label": {
+          "el": "Όψη τσιμέντου",
+          "en": "Concrete look"
+        },
+        "short": {
+          "el": "Τσιμέντο",
+          "en": "Concrete"
+        },
+        "proposed": true
+      },
+      {
+        "id": "metal",
+        "label": {
+          "el": "Όψη μετάλλου",
+          "en": "Metal look"
+        },
+        "short": {
+          "el": "Μέταλλο",
+          "en": "Metal"
+        },
         "proposed": true
       },
       {
@@ -59,6 +83,10 @@
         "label": {
           "el": "Όψη terrazzo",
           "en": "Terrazzo look"
+        },
+        "short": {
+          "el": "Terrazzo",
+          "en": "Terrazzo"
         },
         "proposed": true
       },
@@ -69,21 +97,6 @@
           "en": "Wallpaper look"
         },
         "proposed": true
-      },
-      {
-        "id": "artistic",
-        "label": {
-          "el": "Καλλιτεχνικές επιφάνειες",
-          "en": "Artistic surfaces"
-        },
-        "proposed": true
-      },
-      {
-        "id": "bricklane",
-        "label": {
-          "el": "Bricklane",
-          "en": "Bricklane"
-        }
       },
       {
         "id": "decorative",
@@ -100,6 +113,25 @@
           "en": "Patterned"
         },
         "proposed": true
+      },
+      {
+        "id": "artistic",
+        "label": {
+          "el": "Καλλιτεχνικές επιφάνειες",
+          "en": "Artistic surfaces"
+        },
+        "short": {
+          "el": "Καλλιτεχνικά",
+          "en": "Artistic"
+        },
+        "proposed": true
+      },
+      {
+        "id": "bricklane",
+        "label": {
+          "el": "Bricklane",
+          "en": "Bricklane"
+        }
       }
     ]
   },

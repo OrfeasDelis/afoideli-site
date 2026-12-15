@@ -1,0 +1,347 @@
+# Tiles category page
+
+The page specification of the tiles category family, step 2 of `docs/page-workflow.md`. Written on 15 December 2026
+from the approved proposal, GPT's, in `docs/design/proposals/tile-category/` (pull request #37), on the form of
+`docs/design/PAGE_SPEC_TEMPLATE.md` and in the order of `TAP_CATEGORY.md`. One template draws the tiles category,
+`/categories/tiles/`, and one page for each look of the category that holds a collection, `/categories/tiles/<look>/`,
+in Greek and in English, from the records of the collections and products whose category is `tiles`.
+
+Where this document and the proposal's pages disagree, this document says why. Where it says "pending", the owner has
+not decided, and the build does what is written here until he does.
+
+## Identity and status
+
+| Item | Entry |
+| --- | --- |
+| Page family and visitor task | The tiles category: start from a look (stone, wood, fired clay…) or from the whole range, compare rooms (collections) or single pieces (products), narrow them by maker, colour, surface, size or a name, and open a collection's or a product's page or save it to the list |
+| Routes and languages | `/categories/tiles/` and `/en/categories/tiles/`; `/categories/tiles/<look>/` and `/en/categories/tiles/<look>/` for each look of `content/taxonomy/categories.json` that holds a published collection in that language. Today 11 looks of 12: Wallpaper holds none |
+| Primary action | Open a card (its name is its link). The «+» saves it to the list |
+| Pilot | The category, with Florim SensiTerre as the example collection (the tile collection's and the tile product sheet's pilot); the proposal's walk is Terracotta → Florim → Mattone |
+| Design status | Approved: pull request #37 merged by the owner on 15 December 2026 at 16:46 Athens time, merge commit `461b05b` |
+| Data status | One schema change: a sub-category of the taxonomy may carry `short`, its name in the line of looks (D-095). Every other piece the page shows exists in the records or is derived from them (the field map, below) |
+| Implementation status | Built on 15 December 2026, on the branch `tile-category-build` (D-093 to D-098): `inc/tile-category.php`, `views/tile-category.php`, `assets/css/tile-category.css`, `assets/js/tile-category.js`; the importer writes `_afd_short` (plugin 0.4.0). Not yet merged; the lock is drafted, `docs/locks/tile-category.md` |
+| Last reviewed | 15 December 2026, with the build |
+
+### Decided by the owner
+
+- **GPT's design (D-092).** He chose "GPT designs, I build", and the tiles category page first; he merged the proposal,
+  #37, on 15 December 2026 at 16:46.
+- **The build.** "Build the approved `tile-category` design from PR #37 into the WordPress theme. […] Implement it
+  dynamically for all current and future tile collections and subcategories, in Greek and English." (15 December
+  2026, D-093.)
+- **Product data is edited only in the repository (D-021).** Nothing on this page is filled in WordPress Admin.
+- **Head tags and structured data are built with the template (D-024)**, and the search rules are part of the design
+  method (D-025).
+- **Empty sub-categories are hidden** (the standing decisions of 2026-11-22): a look with no collection has no link
+  and no page.
+
+### Built as the proposal draws them, and listed for the owner
+
+The proposal's questions (its part 7) were not answered in words. Built as drawn:
+
+1. **Collections is the view the page opens on.**
+2. **One line of look names**, short ones (D-095), with a chevron where they do not fit.
+3. **The four filters and the name field** in one sheet; on a wide screen, a shortcut to each group beside
+   «Φίλτρα».
+4. **Card size** by + and −, kept for the tab session by view and width group.
+
+### Not decided, and what the build does meanwhile
+
+- **The opening six collections** (the notes' question "Keep the first six collections in this order, with one from
+  each maker?"). They were "an editorial choice for this review" and no record holds them. The build mixes the makers
+  by rule (D-096, "Order" below). The owner gets them by giving those six records `order` 1 to 6: a catalogue change,
+  not made here.
+- **The two sentences of the assistance band**: the proposal wrote them («Δείτε τα πλακάκια από κοντά» …) for the
+  site settings' placeholders, `assist.title` and `.body`. The build prints the settings as the pack holds them,
+  «[PLACEHOLDER] …» at the review stage, as the taps category does (D-064).
+- **A surface stated only in a sentence.** Provenza Parentesi's key fact «Finish» reads «με επικάλυψη από ματ υάλωμα,
+  σε τέσσερις χρωματικές εκδοχές…»; the proposal took «Ματ υάλωμα» from it by hand. The build takes no choice from a
+  sentence, so the card stays out when a surface is chosen, never shown on a guess. A short `group` on its finishes
+  would give it one.
+
+### What the proposal replaced
+
+| Today's page (the pack) | The approved page |
+| --- | --- |
+| `/categories/tiles/` and `/categories/tiles/terracotta/` only, with one collection, SensiTerre, and its products | Every tile collection and product the records hold, 148 and 551 today, and a page for every look that holds a collection |
+| The pack's sort and filter bar | Two views with counts, card size, and one sheet of filters: maker, colour, surface, size and a name |
+| No structured data | Built with the template (D-024, D-097) |
+| A look's address that is not in the pack: WordPress's bare archive of the term | Its page, or Not found where the look holds no collection |
+
+## Layout and information
+
+The sections in reading order. "Record" paths are of the collection or product record named. "Absent" says what
+happens when a piece is missing. The phone layout is the proposal's at 390 px; the wide layout from 1051 px.
+
+### 1. Breadcrumb
+
+| | |
+| --- | --- |
+| Shows | Αρχική › Πλακάκια, and on a look's page Αρχική › Πλακάκια › Όψη terracotta |
+| Reads | The category's term and the look's term in the page's language (the importer's, from `content/taxonomy/categories.json`) |
+| Absent | Without the category's term in a language, the family does not answer and the pack's page stays |
+
+### 2. Identity and card size (`tiles-head`)
+
+| | |
+| --- | --- |
+| Shows | `h1` «Πλακάκια»; on a look's page the look's full name in a `span` beside it (under it on a phone): «Όψη terracotta». Beside the heading + and − (with script): fewer, larger cards and more, smaller ones, one column a step; the status announces «Στήλες: N» |
+| Columns | Two below 600 px, three from 600, four from 1051, five from 1320. A view with fewer cards starts with as many, never fewer than four from 600 px (Terracotta: four). On a phone + goes to one column and − to three (two on the narrowest); wider, + goes to two and − to as many as 176 px a column allow, seven at most (seven at 1440 px). A button is disabled at its bound. The choice is kept in `sessionStorage` for the tab session, by view and width group, so it follows a look link or the other language; without storage it holds on the page |
+| Absent | Without script: the default grid, no buttons |
+
+### 3. Looks (`tiles-index`)
+
+| | |
+| --- | --- |
+| Shows | «Όλα» and each look that holds a published collection in the language, in the taxonomy's order, each a link to its page, the current one underlined (`aria-current`). Names are the taxonomy's `short` (Πέτρα, Μάρμαρο, Terracotta, Ξύλο, Τσιμέντο, Μέταλλο, Terrazzo, Διακοσμητικά, Μοτίβα, Καλλιτεχνικά, Bricklane), else its label (D-095) |
+| Membership | A look's page holds the collections whose `sub` is the look and the products of those collections (the proposal's). The 65 collections with no `sub` are on All only |
+| Narrow | Where the names do not fit on one line, the line shows the whole names that fit, All and the current look always among them, and a chevron (`aria-expanded`) reveals every link; Escape folds it. Measured today: the Greek line needs it at 1051 px and not at 1250, the English one at 980 and not at 1050 |
+| Absent | A look without a collection: no link, and its address is Not found (D-093). Without script the links wrap |
+
+### 4. Views and filters (with script only)
+
+| | |
+| --- | --- |
+| Shows | Two tabs, «Συλλογές N» and «Προϊόντα N», with the counts of what the filters leave (unique ids); arrows, Home and End move between them. On a wide screen a shortcut for each offered group (Εργοστάσιο, Χρώμα, Επιφάνεια, Διάσταση) and «Φίλτρα»; on a phone «Φίλτρα» alone. Each opens the sheet, a shortcut at its own group. Chosen filters stand as chips under the tabs, each removing itself (`aria-label` «Αφαίρεση …»), with «Καθαρισμός». Switching views keeps the filters and the number shown in each list |
+| The sheet | A `dialog`: «Συλλογή ή προϊόν» (text, placeholder «π.χ. <the first collection's name>»), then the four groups, each folding, each with a field «Αναζήτηση στις επιλογές» but the makers', each a list of checkboxes. Its foot: «Συλλογές N · Προϊόντα N», «Καθαρισμός», «Εμφάνιση». Escape or «Κλείσιμο» closes it and returns focus. Enter in the name field closes it |
+| Rules | "The filters", below |
+| Results | No match in the view shown: «Δεν βρέθηκαν αποτελέσματα για αυτές τις επιλογές.», with a button to the other view («Προϊόντα 2») where it has matches |
+| Absent | A group with fewer than two values on the page is not offered (`docs/rules/content.md`, "Filters"). No product on the page: no Products tab (Bricklane) |
+
+### 5. Collections (`#collections`)
+
+| | |
+| --- | --- |
+| Shows | `h2` «Συλλογές» (visually hidden once the script runs), then one card for each collection: picture, «+», maker, `h3` name linked to `/collections/<slug>/`, the summary on a card at least 360 px wide, and two facts |
+| Picture | `media.card`, 4:5 (square below 761 px), covering its frame at `media.card.position` where the record holds one. The first loaded at once with high priority and preloaded, the rest lazily |
+| Facts | «N χρώματα»: the distinct base colours (`colours[].base`, else `name`). Then «N διαστάσεις», the distinct sizes of its format rows or, with no row, of its size key fact; else «N προϊόντα», its products on the page (the notes' fallback). Today Talco «1 χρώμα · 1 διάσταση», 3D Bars «7 χρώματα · 2 προϊόντα» |
+| Paging | With script, at least eight, rounded up to whole rows (ten at five columns), then «Περισσότερες συλλογές» and «10 από 148» add as many, focus on the first added link. Without script all are in the page |
+| Absent | No picture: the dot-grid frame with «Εικόνα σε αναμονή» (none today). No summary: no line. No colour and no size (Kronos Crush): no facts; the card opens as any other |
+
+### 6. Products (`#products`)
+
+| | |
+| --- | --- |
+| Shows | `h2` «Προϊόντα» (visually hidden once the script runs), then one card for each product: picture, «+», «Maker · Collection», `h3` name linked to `/products/<slug>/`, and one line: type, sizes and thicknesses («Διακοσμητικό · 37x46 · 9 mm») |
+| Picture | `media.card`, square, contained with the theme's inset unless `imageMode` is `context` (547 contained, Glam Luxe's 4 not). With one colour chosen, a product whose finishes have photographs of their own shows the finish's: "The finish shown", below |
+| The line | The record's `type`; the distinct `format` of the format rows that hold a code of one of its finishes (every row where none does), joined «/»; their distinct thicknesses. With no row: its key fact «Nominal size», «Size» or «Sizes» and «Thickness», where short (40 characters at most). A measurement the record lacks stays off |
+| Paging | With script, at least twelve, rounded up to whole rows, then «Περισσότερα προϊόντα» and «N από M». Without script all are in the page |
+| Absent | No picture: the dot-grid frame with its words (21 today). No type: the line starts with the size |
+
+### 7. Assistance band
+
+| | |
+| --- | --- |
+| Shows | The band of the pack's listings: a title, a sentence and «Κλείστε ραντεβού» to the contact page |
+| Reads | The site settings `assist.title`, `assist.body`, as the pack's own page `/categories/tiles` carries them (WordPress does not import `content/site/settings.json`, D-064) |
+| Absent | At the production stage a line still «[PLACEHOLDER] …» is left out (`docs/rules/content.md`); the link stays |
+
+## The filters
+
+What a card holds for the filters is worked out on the server, from the records, and printed on the card as numbers
+into the page's lists (`data-maker`, `data-options`), as the notes' "How matching works" describes (D-094). The script
+holds no rule of its own about the records.
+
+| Group | A collection holds | A product holds |
+| --- | --- | --- |
+| Maker | Its `brand` | Its `brand` |
+| Colour | Each base colour (`colours[].base`, else `name`), with the surface and the size of every format row whose `codes` name it; a colour no row names stands alone | Each finish (`finishes[]` that is not `separate`), by the rows whose `codes` hold it |
+| Surface | The name of the `surfaces[]` entry each row of `formats` sits under; a surface with no row stands alone | The finish's `group`, else its key fact «Surface» or «Finish» |
+| Size | Each row's `format`; with no row at all, each size of its key fact «Size» or «Sizes» | Each row's `format`; with no row, its key fact «Nominal size», «Size», «Sizes», «Dimensions» or «Real size», «Sizes» split into each size |
+
+- **One group, one combination.** A card is shown when one of its groups holds every chosen group at once, and its
+  maker is chosen or none is: Mattone and Matte Silk match only a product that has Mattone in Matte Silk. Two choices
+  in one group widen it. A value the record does not state never matches a choice: the card stays out, never shown
+  on a guess.
+- **The name field** reads the card's name and maker, and on a product its collection's name. Case, accents,
+  spaces and separators are ignored; «×» and «χ» read as «x».
+- **The choices.** A surface is a choice when it is short (40 characters at most: a longer one is a sentence about the
+  finish, «με επικάλυψη από ματ υάλωμα…», not a choice). A size stands as the record prints it, a tolerance included
+  (Parentesi), as in the proposal. Two values that differ only in case or in the kind of
+  space are one choice («60x120 cm» with either space; «Ceppo di Grè» however a maker capitalises it). In English a
+  surface keeps the maker's spelling. In Greek it takes the record's own Greek, else the Greek the records give the
+  same English elsewhere, else the English; there plain Matt and Matte are one choice, and Gloss and Glossy another,
+  named by the records' own Greek («Ματ», «Γυαλιστερό») (the proposal's rule).
+- **Order of a list**: the values held by more collections first, then by name in the language's collation, numbers
+  by value. Makers by name.
+- **What stays listed**: a choice is listed while some card would still match it with the other choices; a chosen
+  one always. The field over a list narrows it by name.
+- **A colour's sample**: beside a colour's name, the first documented swatch of that base (`colours[].swatch`, not an
+  `unavailable` colour), where every range that still matches agrees on one; otherwise the name alone. Loaded as the
+  list scrolls.
+- **Today**: 6 makers, 1,006 colours, 47 surfaces in Greek and 49 in English, 348 sizes. The proposal listed 1,007,
+  48, 50 and 351: the difference is the case and space variants made one.
+
+### The finish shown
+
+With one colour chosen, a product whose finishes have photographs (`finishes[].image`, 345 products today) shows the
+first photograph of that colour that fits the chosen surface and size, and its alternative text becomes «name · colour
+· surface». Where exactly one coded row fits, its link gains `?cod=<code>` (Onda 5 in Mattone: `?cod=787177`). Where
+other finishes have photographs and this one has none, the frame shows «Εικόνα σε αναμονή». A product with one shared
+picture or drawing keeps it. The saved list stores the picture and the link as they were when saved. The photographs
+are in one JSON block, `tiles-photos`, written by the server from the records.
+
+## Order
+
+Derived, no field (D-096): the notes, "Use any explicit record order in the build. No new ordering field is required."
+The owner can have another order by giving records `order`.
+
+- **Collections:** those with `order` first, by it; then one of each maker in turn, the makers by name and each maker's
+  collections by name, so that the first rows mix every maker. A collection without a card picture goes last. A look's
+  page keeps this order. Today All opens on Lunaris, Araldica, Block, DIN, Fornace Provenza, 3D Bars; Terracotta on
+  SensiTerre, Fornace Provenza, Cottage, Roots.
+- **Products, in groups:** one group for each collection, in the collections' order; inside a group the tile collection
+  page's order (the largest group of a type first, then `order`, then the name).
+- **Products, on the page:** one of each group in turn; a product without a card picture goes last. Filtering keeps
+  this order.
+- **Looks:** the taxonomy's order (`_afd_order`), set to the proposal's (D-095).
+
+## Heading outline
+
+The HTML as the server sends it, with no script run:
+
+```
+h1  Πλακάκια [Όψη terracotta]
+  h2  Συλλογές / Collections
+    h3  one per collection
+  h2  Προϊόντα / Products            (not where the page has no product)
+    h3  one per product
+  h2  Φίλτρα / Filters                (the closed sheet)
+  h2  the assistance band's title
+```
+
+With script, the two `h2` of the lists are visually hidden and the tabs name them. The proposal's review dialog, and its
+`h2`, is not built (D-093).
+
+## Labels
+
+Interface words, the same in every state. From the proposal's pages and its table of wording, built as shown and
+listed for the owner. Content (names, types, look names, sentences, alt texts) comes from the records and the taxonomy.
+
+| Where | Greek | English |
+| --- | --- | --- |
+| Looks | Πλακάκια ανά όψη; Όλα (Όλα τα πλακάκια); Όλες οι όψεις | Tiles by look; All (All tiles); All looks |
+| Card size | Μέγεθος καρτών; Μεγαλύτερες κάρτες / Μικρότερες κάρτες; Στήλες: N | Card size; Larger cards / Smaller cards; Columns: N |
+| Views | Προβολή καταλόγου; Συλλογές / Προϊόντα / Φίλτρα | Catalogue view; Collections / Products / Filters |
+| Filters | Συλλογή ή προϊόν / π.χ. %s / Αναζήτηση στις επιλογές | Collection or product / e.g. %s / Search options |
+| Filters | Εργοστάσιο / Χρώμα / Επιφάνεια / Διάσταση | Brand / Colour / Surface / Size |
+| Filters | Εμφάνιση / Καθαρισμός / Αφαίρεση / Κλείσιμο / Δεν βρέθηκαν επιλογές. | Show results / Clear all / Remove / Close / No options found. |
+| Results | Δεν βρέθηκαν αποτελέσματα για αυτές τις επιλογές. | No results for this selection. |
+| Paging | Περισσότερες συλλογές / Περισσότερα προϊόντα / N από M | More collections / More products / N of M |
+| Facts | N χρώματα (1 χρώμα) / N διαστάσεις (1 διάσταση) / N προϊόντα (1 προϊόν) | N colours / N sizes / N products |
+| Description | %1$s: %2$s των %3$s.; N συλλογές (1 συλλογή) | %1$s: %2$s by %3$s.; N collections |
+| Pictures | Εικόνα σε αναμονή (the site's word) | Image pending |
+| Save | Προσθήκη στη λίστα επιλογών (the site's word) | Add to shortlist |
+| Title | Αφοί Δελή | Afoi Deli |
+
+## Pictures and their alternative text
+
+| Kind | Where | Alternative text | Source |
+| --- | --- | --- | --- |
+| Collection photograph | Collection cards | The record's `media.card.alt` (the room, the tiles, the colours) | Collection record |
+| Product picture or drawing | Product cards | The product's `media.card.alt` | Product record |
+| A finish's photograph | Product cards, one colour chosen | «name · colour · surface», the choices' own words | Product record and the page's lists |
+| Colour sample | The colour list | Empty: the name beside it says it | Collection record |
+| Missing picture | Any frame | The frame's words, «Εικόνα σε αναμονή», as text | Label |
+
+## Fields that look alike
+
+- **A look's label and its `short`.** The label («Όψη terracotta») names the page: its heading, title and trail. The
+  `short` («Terracotta») is the look's word in the line of looks only.
+- **A collection's colours and its bases.** SensiTerre lists textures as colours; the card counts distinct bases, so it
+  agrees with the collection page (the notes).
+- **A size in a format row and in a key fact.** A row's `format` is a size; a key fact «Size» or «Dimensions» may carry
+  a tolerance. In the size list it stands as printed, as in the proposal; on a card's line a key-fact size or thickness
+  longer than 40 characters is left off.
+- **A finish's `group` and the key fact «Finish».** The group names a surface; the key fact may describe a glaze in a
+  sentence. The second is used only where the first is missing, and only when short.
+- **`finishes[]` with `separate`.** An article sold separately is not a finish, and is not a colour of the product.
+
+## Sparse records to test on
+
+| Record | What it holds | What it tests |
+| --- | --- | --- |
+| Bricklane (Kronos Kore alone) | One collection, no product | No Products tab; four columns on a wide screen; the description with one maker; the head tags and structured data with one item |
+| The preview's ten collections (D-098) | A site with ten tile collections of six makers and 40 products | The look line with the five looks they fill; a group with one value not offered (Stone: one maker, Concrete: size only); a look with no collection Not found |
+| Kronos Crush | No colour and no size | A collection card with no facts and no filter evidence |
+| Mutina Faces & Figures, WOW Design Potters | Sizes only in key facts; an edge piece whose finishes no row names | The size from the key facts; a group with a surface and no size |
+| The 21 products without a card picture | No `media.card` | The dot-grid frame, placed last |
+
+## Field map
+
+Step 3 of `docs/page-workflow.md`. Each piece the page shows, with its outcome: **Exists**, **Derived**, **New, the
+maker states it**, **New, editorial**, **Unknown**.
+
+| Section | Piece | Outcome | Record path | Today |
+| --- | --- | --- | --- | --- |
+| Identity | Category and look names | Exists | `content/taxonomy/categories.json` `tiles.label`, `tiles.subs[].label`, as the importer's terms | Πλακάκια / Tiles; 12 looks |
+| Looks | Short names | New, editorial; added (D-095) | `tiles.subs[].short`, the term meta `_afd_short` | 8 of 12 (the others' labels are short) |
+| Looks | Membership | Exists | Collection `sub`; product `collection` | 83 collections in a look, 65 in none |
+| Looks | Order | Exists | The order of `tiles.subs[]`, the term meta `_afd_order` | The proposal's (D-095) |
+| Filters | Maker | Exists | `brand` → brand `name` | 6 |
+| Filters | Colour | Exists | Collection `colours[].id`, `.name`, `.base`, `.swatch`, `.status`; product `finishes[].id`, `.name`, `.separate` | 1,006 |
+| Filters | Surface | Exists | Collection `surfaces[].id`, `.name`, `formats.<surface>[]`; product `finishes[].group`, key facts «Surface», «Finish» | 47 / 49 |
+| Filters | Size | Exists | `formats[].format` (a collection's by surface), `.codes`; key facts «Nominal size», «Size», «Sizes», «Dimensions», «Real size» | 348 |
+| Collections | Card | Exists | `name`, `brand`, `slug`, `summary`, `media.card` (`src`, `width`, `height`, `alt`, `position`) | 148, every one with a picture |
+| Collections | Two facts | Derived | Distinct bases; distinct sizes; the products on the page | 147 with facts |
+| Collections | Order | Derived; New, editorial if the owner wants another | `order` | None today |
+| Products | Card | Exists | `name`, `brand`, `collection`, `slug`, `type`, `media.card`, `imageMode` | 551; 21 without a picture |
+| Products | The line | Derived | `type`, `formats[].format`, `.thickness`, `.codes`; key facts «Nominal size», «Size», «Sizes», «Thickness» | 551 |
+| Products | A finish's photograph | Exists | `finishes[].image`, `gallery[]`, `formats[].codes` | 345 products, 1,719 entries |
+| Products | Order | Derived | `order`, `type`, `name` | None today |
+| Band | Title, sentence | Exists (site settings, in the pack) | `content/site/settings.json` `assist` | «[PLACEHOLDER] …» |
+| A surface stated only in a sentence | – | New, editorial (a short `group`); not added | Key fact «Finish» | Parentesi, off the surface filter |
+| Prices, stock, availability, ratings | – | Never | – | Off the page |
+
+## Search and publication
+
+From part 4 of the proposal's notes ("Publication handover") and `docs/design/SEO_MEDIA.md`. **Decided** means the owner
+or a rule he approved says so; **pending** means it awaits him; the build does what is written meanwhile.
+
+| Decision | Requirement for this family | State |
+| --- | --- | --- |
+| Page identity | One bilingual category, and a page for each populated look, for browsing several makers' tiles through Afoi Deli; Afoi Deli is the distributor, never the maker | Decided (`SEO_MEDIA.md`, proposal) |
+| Title | `{Category} · Αφοί Δελή`; on a look `{Look} · {Category} · Αφοί Δελή`: «Πλακάκια · Αφοί Δελή», «Όψη terracotta · Πλακάκια · Αφοί Δελή», "Terracotta look · Tiles · Afoi Deli" | Built; pending the owner (D-097) |
+| Description | The heading, the counts of the two views and the makers: «Πλακάκια: 148 συλλογές και 551 προϊόντα των Ceramica Sant'Agostino, Florim, Kronos, Mutina, Provenza και WOW Design.»; "Tiles · Bricklane: 1 collection by Kronos." | Built; pending the owner (D-097) |
+| The one h1 and the headings | The outline above, in the HTML before any script | Built and verified |
+| Facts in the HTML | Every collection and product card, its name, maker, facts or line and link, in the HTML the server sends; filtering, paging and card size need the script | Built and verified (148 collection and 551 product links on All, in both languages) |
+| Canonical | The page's own address in its language, without a query | Built and verified |
+| Other language | `hreflang` `el`, `en` and `x-default` (Greek), for the languages whose page holds a collection | Built and verified |
+| Filters | Kept in the page, never in an address; nothing to index | Decided (proposal) |
+| An empty look | No link; its address answers Not found in both languages, not WordPress's archive of the term | Built and verified (D-093) |
+| Indexing | `noindex` while the site's stage is not production (the theme's stage); the records the page lists are the published posts of each language | Built and verified (`noindex, nofollow` in meta and `X-Robots-Tag`) |
+| Sitemap | Both languages and every populated look, no query | Decided; built with the site's sitemap, later |
+| Structured data | A `CollectionPage` (name, description, url, inLanguage, image) whose `mainEntity` is an `ItemList` of the page's collections, each by «Maker Name» and address, and a `BreadcrumbList` matching the trail. No `Product`, `Offer`, price, availability, rating or code. The products are not listed (D-066's rule) | Built; parsed and read against the page; no validator reached. Pending the owner (D-097) |
+| Who prints the head tags | The theme, as for the tile collection (D-031) | Built |
+| Social picture | `og:image`: the first collection's card, with its size and alt | Built |
+| Pictures | Real `img` with `width`, `height` and alt; the first collection's photograph loaded at once, preloaded with high priority, every other lazily | Built and verified (678 `img` on All, none missing an attribute, one not lazy) |
+| Links | Every look's page, every collection page, every product page | Built and verified |
+| `llms.txt` | Not this family's | Decided: later, for the site |
+
+**The questions the page answers**, from part 4 of the notes:
+
+| Question | Answered by | Field | If the field is empty |
+| --- | --- | --- | --- |
+| Which tiles look like stone, wood, clay…? | The looks and their pages | `sub`, the taxonomy | The collection is on All only |
+| Whose tiles does Afoi Deli offer? | The cards' makers and the maker filter | `brand` | – |
+| Which ranges come in this colour, surface, size? | The filters and the collection cards | `colours`, `surfaces`, `formats` | The card stays out of that choice |
+| Which piece, in which finish? | The product cards, their line and the finish shown | `type`, `formats`, `finishes` | Open the product |
+| Can I order this exact combination? | The collection or product page, then the request | – | No availability claim on this page |
+| Where can I see them? | The assistance band and the footer | Site settings, showroom records | The contact link stays |
+
+## Verification and handoff
+
+| Scenario | Expected | State |
+| --- | --- | --- |
+| Both languages, 390 and 1440 px, beside the proposal | Every difference listed | Done on the test site with all 148 collections and 551 products, the proposal's eight screenshots against the build's (`docs/STATE.md`, "The tiles category's differences from the proposal") |
+| Every look, both languages | The proposal's counts | Verified: the twelve pages' collections and products as the notes' table; Wallpaper Not found |
+| The cards beside the proposal's, decoded from both pages | The same evidence, lines and facts | Verified in both languages: filter evidence the same in effect on 698 of 699 cards (Parentesi's surface), product lines on 550 of 551 (Mutina's Figure adds its nominal size), collection facts on 148 of 148 |
+| Widths | No sideways scroll | Verified at 320, 360, 390, 600, 760, 761, 980, 1050, 1051, 1250, 1320, 1440 and 1920 px, All in both languages, every look at 390 and 1440 |
+| Products view, paging, card size, each filter, chips, clear | Counts as the records give them | Verified in Chrome: 35 steps (`docs/STATE.md`) |
+| The finish shown | Onda 5 in Mattone | Verified: its photograph, `?cod=787177`, alt «Onda 5 · Mattone · Matte Silk» |
+| Keyboard | Tabs by arrows; Escape closes the sheet and the look line; focus to the first added card | Verified. Not tried by a screen reader |
+| Without script | Every card and link in the HTML; no control that needs script | Verified: 148 collection and 551 product links, one `h1`, the four lists in the closed sheet |
+| A record that holds little | Bricklane; the preview's ten collections | Verified on the test site and on a second test site with only the preview's records |
+| Head tags and structured data | As above, on All, Terracotta and Bricklane | Built; the JSON-LD parsed and read against the page. No validator could be reached |
+| Every image | `width`, `height`, alt; only the first not lazy | Verified (678 on All) |
+| Not seen | A real phone, Safari, Firefox, touch, a screen reader; the preview link; the English pages' links with Polylang Pro | Not run |

@@ -130,7 +130,11 @@ final class Afoideli_Importer {
 
 	// ------------------------------------------------------------------------------------------- the four types
 
-	/** The category tree of content/taxonomy/categories.json: each category and each sub-category, as terms. */
+	/**
+	 * The category tree of content/taxonomy/categories.json: each category and each sub-category, as terms. A
+	 * sub-category's `short`, the word it goes by among its siblings, is its terms' `_afd_short`, removed where the file
+	 * no longer gives one.
+	 */
 	public function import_categories(): void {
 		$file = $this->dir . '/taxonomy/categories.json';
 		$tree = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null;
@@ -145,6 +149,17 @@ final class Afoideli_Importer {
 			foreach ( $category['subs'] ?? array() as $sub ) {
 				$uid                          = $category['id'] . '/' . $sub['id'];
 				$this->category_terms[ $uid ] = $this->terms( 'afd_category', $uid, $sub['label'], $sub['id'], $parents, array(), ++$order );
+				if ( $this->dry_run ) {
+					continue;
+				}
+				foreach ( $this->category_terms[ $uid ] as $lang => $term_id ) {
+					$short = isset( $sub['short'] ) ? trim( (string) afoideli_l10n( $sub['short'], (string) $lang ) ) : '';
+					if ( '' !== $short ) {
+						update_term_meta( (int) $term_id, '_afd_short', $short );
+					} else {
+						delete_term_meta( (int) $term_id, '_afd_short' );
+					}
+				}
 			}
 		}
 	}

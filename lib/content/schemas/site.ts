@@ -67,11 +67,15 @@ export const SynonymsSchema = z.strictObject({
   en: z.array(SynonymGroup).max(200),
 });
 
-/** A category: its `label` in both languages, and `proposed` for a label the owner has not confirmed. */
+/**
+ * A category: its `label` in both languages, and `proposed` for a label the owner has not confirmed. A sub-category may
+ * also carry `short`, the word it goes by where it stands among its siblings (the tiles category's line of looks:
+ * «Πέτρα» for «Όψη πέτρας», D-095); a page uses `label` where there is none. `proposed` covers it too.
+ */
 export const CategorySchema = z.strictObject({
   id: LocalId,
   label: Localized,
   proposed: z.boolean().optional(),
-  subs: z.array(z.strictObject({ id: LocalId, label: Localized, proposed: z.boolean().optional() })),
+  subs: z.array(z.strictObject({ id: LocalId, label: Localized, short: Localized.optional(), proposed: z.boolean().optional() })),
 });
 export const CategoriesSchema = z.array(CategorySchema);
