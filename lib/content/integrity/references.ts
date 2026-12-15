@@ -100,6 +100,24 @@ function checkCategory(file: string, data: Categorized, categories: Categories |
   return [];
 }
 
+/**
+ * A product's own sub-categories (D-100): each a sub-category of its category, its own or, where it has none, its
+ * collection's.
+ */
+function checkProductSubs(content: ContentSet, index: ContentIndex, categories: Categories | null): Problem[] {
+  return content.entities.product.flatMap(({ file, data }) => {
+    if (data.subs === undefined) return [];
+    const collection = data.collection === null ? undefined : index.entities.collection.get(data.collection);
+    const category = data.category ?? collection?.category ?? null;
+    if (category === null) return [problem(file, ["subs"], "rule-2", "names sub-categories, but neither the record nor its collection has a category")];
+    const found = categories?.find((item) => item.id === category);
+    if (!found) return [];
+    return data.subs.flatMap((sub, at) =>
+      found.subs.some((item) => item.id === sub) ? [] : [problem(file, ["subs", at], "rule-2", `"${sub}" is not a sub-category of "${category}"`)],
+    );
+  });
+}
+
 export function checkReferences(content: ContentSet, entries: readonly RecordEntry[], index: ContentIndex): Problem[] {
   const categories = content.categories?.data ?? null;
   return [
@@ -107,5 +125,6 @@ export function checkReferences(content: ContentSet, entries: readonly RecordEnt
     ...checkProductBrands(content, index),
     ...content.entities.collection.flatMap(({ file, data }) => checkCategory(file, data, categories)),
     ...content.entities.product.flatMap(({ file, data }) => checkCategory(file, data, categories)),
+    ...checkProductSubs(content, index, categories),
   ];
 }

@@ -302,6 +302,28 @@ function finishPartsOf(ctx: Context, product: CollectedProductEntry, item: ItemM
   return given.names.map((name) => typeset(name));
 }
 
+/**
+ * A product's kind, mountings and sub-categories (D-100), from its item's classification: each «quoted» words of the
+ * proof printed in its name, type line, description or spec values, so that what the record says the maker names is
+ * what the maker's page prints.
+ */
+function classificationOf(ctx: Context, product: CollectedProductEntry, item: ItemMatch): Pick<SiteProduct, "kind" | "mounting" | "subs"> {
+  const given = item.item?.classification;
+  if (given === undefined) return {};
+  const field = `products.items["${item.key}"].classification`;
+  const quotes = [...given.proof.matchAll(/«([^»]+)»/g)].map((match) => match[1] ?? "");
+  if (quotes.length === 0) refuse(ctx.files.site, `${field}.proof`, "quotes no printed words («…»)");
+  const plain = (text: string): string => text.toLowerCase().replace(/\s+/g, " ").trim();
+  const printed = plain([product.name, product.type, product.description ?? "", ...product.specs.map((spec) => `${spec.label ?? ""} ${spec.value}`)].join(" \n "));
+  const stray = quotes.find((quote) => !printed.includes(plain(quote)));
+  if (stray !== undefined) refuse(ctx.files.site, `${field}.proof`, `«${stray}» is printed nowhere in this product's name, type, description or specs`);
+  return {
+    ...(given.kind === undefined ? {} : { kind: given.kind }),
+    ...(given.mounting === undefined ? {} : { mounting: [...given.mounting] }),
+    ...(given.subs === undefined ? {} : { subs: [...given.subs] }),
+  };
+}
+
 /** The uses a product lists: its item's own, else its printed type line's; each a use that line names. */
 function usesOf(ctx: Context, product: CollectedProductEntry, item: ItemMatch): readonly ProductUse[] | undefined {
   const own = item.item?.use;
@@ -537,6 +559,7 @@ function mapProduct(
     category: ctx.site.category,
     type,
     ...(uses === undefined ? {} : { use: [...uses] }),
+    ...classificationOf(ctx, product, item),
     summary: summary.value,
     ...(parts === undefined ? {} : { finishParts: parts }),
     formats: [],

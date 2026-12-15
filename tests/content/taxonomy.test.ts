@@ -38,7 +38,7 @@ describe("the taxonomy", () => {
     const tiles = categoryIn(CONTENT, "tiles", "el");
     expect(tiles?.subs.find((sub) => sub.id === "stone")).toEqual({ id: "stone", label: "Όψη πέτρας", proposed: true });
     expect(tiles?.subs.find((sub) => sub.id === "bricklane")).toEqual({ id: "bricklane", label: "Bricklane", proposed: false });
-    expect(categoryIn(CONTENT, "sanitary", "en")?.subs.map((sub) => sub.label)).toEqual(["Toilets and bidets", "Washbasins", "Bathtubs"]);
+    expect(categoryIn(CONTENT, "sanitary", "en")?.subs.map((sub) => sub.label)).toEqual(["Toilets", "Bidets", "Washbasins", "Bathtubs"]);
   });
 
   // The two families the owner added to the original eleven, their labels proposed until he confirms them. By his

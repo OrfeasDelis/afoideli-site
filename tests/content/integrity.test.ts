@@ -92,6 +92,13 @@ describe("rule 2: references resolve", () => {
     ]);
   });
 
+  it("checks a product's own sub-categories against its collection's category where it has none of its own (D-100)", () => {
+    let files = setIn(contentFiles(), PRODUCT, ["subs"], ["stone", "wood"]);
+    files = setIn(files, PRODUCT, ["category"], null);
+    expect(found(files)).toEqual([{ file: PRODUCT, path: "subs[1]", rule: "rule-2" }]);
+    expect(messages(files)).toContain('"wood" is not a sub-category of "tiles"');
+  });
+
   it("checks categories and sub-categories against taxonomy/categories.json", () => {
     let files = setIn(contentFiles(), COLLECTION, ["sub"], "wood");
     files = setIn(files, PRODUCT, ["category"], "doors");
