@@ -92,7 +92,9 @@ It reads every `docs/locks/*.json`, prints each problem with the file it concern
 5. **Layout files.** Each exists, lies in the theme or the plugin, outside the theme's `data/`, and belongs to one
    lock only. Each slot is the id of a collection or product record.
 6. **Every file that prints records belongs to a lock.** A theme file that calls `afoideli_record()`,
-   `afoideli_record_for_post()` or `afoideli_card()` is listed by some lock.
+   `afoideli_record_for_post()`, `afoideli_card()` or a reader of the listing tables (`afoideli_listing_list()`,
+   `afoideli_listing_slice()`, `afoideli_listing_cards()`, `afoideli_listing_choices()`,
+   `afoideli_listing_all_choices()`) is listed by some lock.
 7. **A template names no record.** No layout file holds a brand, collection or product id in quotes, except the
    lock's slots. A difference between two pages comes from a field of the record, never from its name.
 8. **A draft** has version 0, no day, no decision, no pins and no history.
@@ -102,6 +104,16 @@ It reads every `docs/locks/*.json`, prints each problem with the file it concern
 10. **Published records hold the minimum.** Every published record the lock draws holds every path of
     `publish.requires`.
 11. **One draft at a time.** A finished family is locked before the next one is merged.
+12. **A page declares how it loads** (D-103). A draft, and a lock pinned on D-103 or later, has `page`; its type has a
+    budget; each test it names exists; its document has its part 4. An older lock without `page` is not a problem: it
+    is in `docs/rules/performance.md`, "Older pages to follow up".
+13. **A listing's mapping is its lock's.** Every mapping of the plugin's `inc/listing/families/` is valid, is declared
+    by one lock's `listing`, and is one of that lock's layout files; its page type and category are the lock's; the
+    record paths it reads are exactly `listing.reads`, and each is a field of `schema/<type>.schema.json`. The check
+    reads the mappings by running the plugin's `bin/listing-definitions.php`, so it needs PHP 8; where PHP is missing
+    that is a problem, not a pass.
+14. **The budgets file** has a whole-number version and whole numbers; an exception under `families` names its
+    reason, its evidence and the owner's decision, an entry of `docs/DECISIONS.md`.
 
 The pin refuses, and writes nothing, when the lock is missing, the decision is not an entry of `docs/DECISIONS.md`,
 the note is missing, or the lock fails any of these checks but the three the pin settles: the draft's rules (8),
@@ -126,6 +138,8 @@ JSON with two-space indent and a final newline, keys in this order. An unknown k
 | `fields` | The record paths the page reads |
 | `collect` | What a collector and the sidecar must supply, each `<contract>:<path>` |
 | `publish.requires` | The record paths a record of this family must hold before it is published |
+| `page` | Optional for a lock pinned before D-103, required of every draft and every later pin. `{ "type", "initial", "onDemand", "tests" }`: the page type (`category`, `brand`, `search`, `list`, `collection`, `product`, `editorial`), whose budget is its entry of the plugin's `config/budgets.json`; what the first HTML holds; what is fetched later; the test files that stand for the family. The rules are `docs/rules/performance.md` |
+| `listing` | For a family that lists records through the shared listing system. `{ "family", "category", "reads" }`: its mapping's name in the plugin's `inc/listing/families/`, its category, and the record paths the mapping reads, by record type. `records` stays null: a listing has no records of its own |
 | `pins` | `{ "<path>": "<SHA-256>" }`. Written only by `npm run locks:pin` |
 | `history` | `[{ "version", "date", "decision", "note" }]`, one entry for each pin. Written only by `npm run locks:pin` |
 
@@ -156,5 +170,5 @@ key; any number or boolean.
   they are framed; where their masters live it cannot say yet.
 - The check cannot follow a path into a fixed pair of pictures such as `media.portraits`: a lock names it whole.
 - A listing, a page that shows the records of a category without drawing their own pages, has no `records` of its
-  own, so the check holds its layout files only. The taps category's lock writes the paths it reads in words
-  (D-062, D-068); whether the check should learn such a lock is the owner's question.
+  own. From D-103 the check holds what it reads through `listing.reads` (check 13). A listing not yet moved to the
+  shared listing system still writes the paths it reads in words (D-062, D-068).

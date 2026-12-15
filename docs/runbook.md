@@ -146,6 +146,53 @@ both languages, by one command (`wp afd import --collection=fantini-nostromo`).
 
 Before the first import on a site that holds anything worth keeping, take the host's backup or snapshot.
 
+## The listing tables
+
+**Run on 15 December 2026** on a local WordPress 7.2 with MariaDB 10.11 (`docs/STATE.md`). **Not run on a host:** there
+is none yet.
+
+The category pages read tables the import prepares (`docs/architecture.md`, "The listing tables"). Nothing is done by
+hand in the ordinary case: `wp afd import` and `wp afd retire` build them and empty the caches.
+
+```
+wp afd listing status                          where each family stands; fails when one is out of date
+wp afd listing build                           build what changed
+wp afd listing build --family=tile-category --force
+                                               build one family again from nothing
+```
+
+**Order of a deploy.** 1. The plugin, `content/` and `schema/` (the deploy job). 2. `wp afd import`: it installs the
+tables when they are missing, builds every family and publishes each whole. 3. The theme. 4. `wp afd verify`. A theme
+that arrives before step 2 finds no build and answers as it did before the family existed (the pack's page or Not
+found), never a broken page. A plugin that arrives with a changed mapping serves the last build until step 2.
+
+**Caches.** After a build is published the import empties the object cache and the page cache of WP Rocket, LiteSpeed
+Cache, WP Super Cache, W3 Total Cache, SiteGround Optimizer and WP Engine when one is active. A host with another page
+cache: hook its purge to the action `afoideli_listing_published` in a must-use plugin, once, and note it here. A
+host's cache must keep paths apart (`/categories/tiles/page/2/` is its own page) and may keep
+`/wp-json/afd/v1/listing/…` answers, which are public. To check a page with caching off:
+`define( 'AFD_LISTING_NO_CACHE', true );` in `wp-config.php` and the host's page cache bypassed.
+
+**When a build fails.** The import ends with an error naming the family and the reason. The site keeps showing the
+last good build: nothing is half-published. Read the reason (a mapping that returned an empty value, a sub-category
+named `page`, a database error), fix it in the repository, deploy, and run `wp afd listing build`.
+
+**Recovery.** The tables are not a source. `wp afd listing build --force` makes them again from the records table; if
+the tables themselves are damaged, drop the five `{prefix}afd_listing_*` tables and delete the options
+`afd_listing_state`, `afd_listing_db_version` and `afd_listing_build_seq` first. Until the build ends the category
+pages answer as before the families existed.
+
+**Rolling back.** Deploy the earlier plugin, theme and `content/` together and run `wp afd import`. An earlier plugin
+that does not know the tables leaves them unused; an earlier theme does not read them.
+
+### The WordPress test
+
+**Run on 15 December 2026**, locally: 71 checks passed, twice in a row on the same site.
+
+`tests/wp/README.md`. Once: `tests/wp/setup.sh <folder> afd_test 8090`. Then `npm run test:wp -- --wp=<folder>`,
+about three minutes. It imports a copy of `content/`, never the real one, and leaves the test site as it found it.
+Run it after a change to a template, the importer, a listing mapping or the shared listing code.
+
 ## Changing the catalogue
 
 1. Read the locks of the pages that will show the collection (`docs/locks/README.md`, "Before adding a collection").
