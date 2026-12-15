@@ -5,7 +5,7 @@ The page specification of the tap product family, step 2 of `docs/page-workflow.
 `docs/design/PAGE_SPEC_TEMPLATE.md` and in the shape of `docs/design/pages/TAP_COLLECTION.md` and
 `docs/design/pages/PRODUCT_SHEET.md`. One template draws every product whose record has `category: taps` (256 of the
 1,043 product records, D-074). It was built in the same pull request (steps 3 to 5, pull request #33), by a builder who
-read this, the proposal, the draft lock `docs/locks/tap-product.md` and the records.
+read this, the proposal, the lock `docs/locks/tap-product.md` (then a draft) and the records.
 
 Where this document and the proposal's page disagree, this document says why. Where it says "pending", the owner has
 not decided, and the build does what is written here until he does.
@@ -21,7 +21,7 @@ not decided, and the build does what is written here until he does.
 | Design status | Approved: pull request #32 merged by the owner on 14 December 2026 at 23:20 Athens time (D-073) |
 | Data status | No new field: the schema did not change. The owner's three Greek terms are written into the tap records and sidecars (D-074). The pilot's ten other finish photographs are not in the records yet: they wait for the owner's computer ("The pilot's ten finish photographs", below; D-075) |
 | Implementation status | Steps 2 to 6 built on 14 and 15 December 2026 on the branch `tap-product-build`, pull request #33: `inc/tap-product.php`, `views/tap-product.php`, `assets/css/tap-product.css`, `assets/js/tap-product.js`, and small additions to `functions.php`, the request band's resolver (`inc/enquiry/site.php`), a comment of `inc/router.php` and an optional `chip` of `views/enquiry-band.php` (D-074 to D-089) |
-| Last reviewed | 15 December 2026, at the build |
+| Last reviewed | 15 December 2026, after pull request #33 was merged into `main` (D-090), for the family's lock. Approved: pull request #33 merged by the owner on 15 December 2026 at 08:30 Athens time. Locked: `docs/locks/tap-product.md` |
 
 ### Decided by the owner
 

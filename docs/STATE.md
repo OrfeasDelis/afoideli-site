@@ -1,5 +1,11 @@
 # State
 
+Updated 2026-12-15 at 08:50 Athens time, on the branch `tap-product-lock`: **the tap product page is approved as built
+and locked** (D-090). The owner merged its build, pull request #33, at 08:30 ("ok, merged as well!", merge commit
+`2797b99`). `docs/locks/tap-product.md` is completed and pinned as version 1 on D-090: six files (the document, the
+specification, the four layout files). Locked families now: the tile collection, the tile product sheet, the taps
+category, the tap collection, the tap product. The paragraph below is the state at the build, kept as written.
+
 Updated 2026-12-15 at 01:10 Athens time, on the branch `tap-product-build`: **the tap product page is built, steps 2
 to 6, in draft pull request #33, for the owner** (D-073, D-074 to D-089). An independent check of the build found
 faults a customer would see; they are fixed (D-085 to D-089): one choice per product in a request, the generated line
@@ -572,9 +578,8 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner looks at pull request #33 and the screenshots, and answers** the questions 35 to 38 below; then merges
-   it. Straight after, the tap product's lock (step 7): `docs/locks/tap-product.md` completed and pinned on his
-   approval.
+1. **The owner reads the tap product's lock and merges it** (D-090, this branch). The questions 35 to 39 below stay
+   his: his merge of #33 approved the page as built without answering them.
 2. **The pilot's ten finish photographs, on his computer** (D-075): the steps in `docs/design/pages/TAP_PRODUCT.md`,
    "The pilot's ten finish photographs", then a pull request. And the finish collection rule applied when Nostromo and
    Octo X are collected again, and Treemme and Fima scraped again (D-069), so that each finish of each model has its
