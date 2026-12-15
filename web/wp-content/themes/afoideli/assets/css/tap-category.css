@@ -109,6 +109,8 @@
 .tcat .ad-facts { margin-top: 14px; }
 .tcat .ad-card--model .ad-card__body { display: grid; grid-template-rows: auto auto 1fr auto; }
 .tcat .ad-card--model .ad-media img { padding: 8%; }
+/* «Περισσότερα» is a link to the next page of its list (D-106); it keeps the design's button, without a link's mark. */
+.tcat .tcat-bottom a.ad-btn::after { content: none; }
 .tcat .tcat-bottom { display: flex; gap: var(--space-4); justify-content: center; align-items: center; margin-top: var(--s-block); }
 .tcat .ad-media--empty .ad-media__msg { text-align: center; padding-inline: var(--space-1); }
 
