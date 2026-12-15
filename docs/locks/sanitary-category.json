@@ -1,0 +1,26 @@
+{
+  "id": "sanitary-category",
+  "title": "Sanitary category page",
+  "state": "draft",
+  "version": 0,
+  "lockedOn": null,
+  "decision": null,
+  "specification": "docs/design/pages/SANITARY_CATEGORY.md",
+  "records": null,
+  "layout": {
+    "files": [
+      "web/wp-content/themes/afoideli/inc/sanitary-category.php",
+      "web/wp-content/themes/afoideli/views/sanitary-category.php",
+      "web/wp-content/themes/afoideli/assets/css/sanitary-category.css",
+      "web/wp-content/themes/afoideli/assets/js/sanitary-category.js"
+    ],
+    "slots": []
+  },
+  "fields": [],
+  "collect": [],
+  "publish": {
+    "requires": []
+  },
+  "pins": {},
+  "history": []
+}

@@ -1,5 +1,16 @@
 # State
 
+Updated 2026-12-15 at 23:30 Athens time, on the branch `sanitary-category-build`: **the sanitary category page is
+built, steps 2 to 6, with its data backfilled, for the owner** (D-100, D-101). He merged GPT's design, #40, at 22:16
+and wrote "Sanitary ware is ready to be built"; asked how to build its Kind, Mounting, Toilets and Bidets, which held
+samples, he chose "Backfill first, same PR". So: schema version 3 gives a product `kind`, `mounting[]` and `subs[]`
+(plugin 0.5.0), the digest takes them from a sidecar's `classification` with a proof printed in `collected.json`, and
+47 of the 51 sanitary products have a kind and 33 a mounting, read from each product's page at Cielo and Flaminia
+(Itaca's by hand); the taxonomy splits `wc` into Toilets and a new `bidets`; Itaca's finish headings move from `note`
+to `group`. One template draws `/categories/sanitary/` and its four sub-categories in both languages: All 4 and 51,
+Toilets 3 and 12, Bidets 3 and 5, Washbasins 4 and 26, Bathtubs empty, never indexed. The lock is the open draft,
+`docs/locks/sanitary-category.md`. The paragraph below is the state before it, kept as written.
+
 Updated 2026-12-15 at 20:35 Athens time, on the branch `tile-category-lock`, pull request #39: **the tiles category
 page is approved and locked** (D-099). The owner merged #38 at 20:22 and wrote "ok done". Its lock,
 `docs/locks/tile-category.md`, is completed on the form and pinned on D-099 at version 1: its document, the
@@ -92,6 +103,12 @@ staging site: there is no access to a host yet and no Polylang Pro licence. Whil
 Phase 2 were built ahead: verify, retire and the redirects.
 
 ## Done
+
+- **The sanitary category page's build and its data** (D-100, D-101), on `sanitary-category-build`: the four template
+  files, one line in `functions.php`; schema version 3 (`kind`, `mounting`, `subs` on a product; plugin 0.5.0), the
+  content check of `subs`, the digest's `classification`, their tests; the 51 records and three sidecars backfilled;
+  the taxonomy's Toilets and Bidets; Itaca's finish headings in `group`; the specification
+  `docs/design/pages/SANITARY_CATEGORY.md`, the draft lock, the plan's row, the locks' README.
 
 - The repository, with `CLAUDE.md`, this file and `docs/DECISIONS.md`. Pull requests #1 to #5, #7 and #8 are merged.
 - The owner's theme, "design pilots v10", in `web/wp-content/themes/afoideli/` (D-016), his design documents in
@@ -259,6 +276,11 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 | Check | Result |
 | --- | --- |
+| The sanitary category's build (D-100, D-101), on `sanitary-category-build`, 15 December 2026: a test site (WordPress 7.2, SQLite, Polylang free, `WP_ENVIRONMENT_TYPE` staging, all records: 1,247 created, 0 failed; a second import 0 created, 0 updated; `wp afd verify` passes with its one warning), Chromium 1243 without a window | `npm run check`: 1,252 records, 7 locks with no problems (`sanitary-category` a draft), 98 test files and 1,467 tests pass. `php -l` on the four new or changed theme files and the plugin: no errors. The PHP log: nothing from the new code |
+| Every page of the family, both languages | `/categories/sanitary/` 4 and 51, Toilets 3 and 12, Bidets 3 and 5, Washbasins 4 and 26, all 200 from the template; Bathtubs 200 with the empty state; `/categories/sanitary/nope/` Not found |
+| Beside the proposal (`npm run preview`), Greek at 1440 and 390 px | All: 1,933 px tall on both sides at 1440 px; 2,210 against 2,177 at 390 px. Toilets: 2,920 against 2,954 at 1440 px (no sample line). The 4 collections in the proposal's order; the 51 products the same set, in its order but for Teseo 75 and 140 (D-101, point 3); Toilets' 12 and Bidets' 5 in its order. Type: 32 Greek and 35 English lines, the proposal's; Finish 51 choices, the proposal's names; Kind 6, Mounting 8 (the proposal's 6 and the records' two more) |
+| Interaction, scripted, Greek at 1440 and 390 px, and English | 37 checks, none failed: the proposal's tour (Itaca's 18 products, Agave 14, «Κρεμαστή λεκάνη, rimless» 1, ITVSK); the finish note; three chips and Clear all; Kind WC 12 of 3 collections, with wall-hung 8; code search, Enter closes More filters; the finish chart's dialog with 21 finishes and its links, Escape closes; − columns announced; 55 save buttons; Washbasins opens on Products, Undercounter 2; the English Bathtubs sentence; no script error |
+| Without script, the HTML as sent | All: 55 cards visible, 51 finish disclosures; Toilets in English: 15 and 12. One `h1`; title, description, canonical, `hreflang` el, en, x-default; `noindex, nofollow` in meta and `X-Robots-Tag` (staging); the JSON-LD parses: `CollectionPage` with 4 collections on All, 3 on Toilets, none on Bathtubs, and the trail; one picture loaded at once; every picture with alt |
 | The tiles category's lock (D-099), on `tile-category-lock`, 15 December 2026 | `npm run locks:pin -- tile-category --decision=D-099 --note="first lock"`: version 1, six files pinned (the lock's document, the specification, the four theme files). `npm run check`: 1,252 records, 6 locks with no problems and none a draft, 98 test files and 1,465 tests pass. No page changed: no template, record or plugin file is in the pull request |
 | The tiles category's build (D-093 to D-098), on `tile-category-build`, 15 December 2026: a test site (WordPress 7.2, SQLite, Polylang free, `WP_ENVIRONMENT_TYPE` staging, all records: 1,247 created, 0 failed; after the importer's change 0 created, 0 updated, twice; `wp afd verify` passes with its one warning), Chrome 158 without a window | `npm run check`: 6 locks, no problems (`tile-category` a draft); 98 test files, 1,465 tests pass. `php -l` on the 56 PHP files of the theme and the plugin: no errors. `npm run schemas:export` changes nothing (the taxonomy's schema is not exported). The PHP log: nothing from the new code |
 | Every page of the family, both languages | `/categories/tiles/` and the eleven looks answer 200 from the template, with the notes' counts: All 148 and 551, Stone 34 and 152, Marble 13 and 73, Terracotta 4 and 17, Wood 5 and 23, Concrete 13 and 87, Metal 4 and 15, Terrazzo 2 and 4, Decorative 4 and 15, Patterned 1 and 7, Artistic 2 and 4, Bricklane 1 and none (no Products tab). Wallpaper, and a look that does not exist, answer Not found in both languages |
@@ -400,6 +422,12 @@ Run on the SQLite site only, with the first version of the importer:
 
 ## Not checked
 
+- **The sanitary category's build:** a phone, Safari, Firefox or a screen reader; the preview link (it imports no
+  sanitary collection); a structured-data validator; Polylang Pro's English addresses; WordPress's sitemap leaving out
+  the empty Bathtubs term (the test site's server does not serve it); the digest of Enjoy, Teseo and APP run again with
+  their new `classification` (it needs their pictures, on the owner's computer: the mapping is tested, and the records
+  were written by the same rule).
+
 Say these plainly to the owner. None of them has run.
 
 - **Polylang Pro.** One slug for both languages is the design and is untested. With the free version the English
@@ -492,9 +520,8 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-- **The tiles category's lock**, pull request #39, branch `tile-category-lock` (D-099): for the owner to read and
-  merge. It changes no page: the lock's document and pins, the specification's status lines, the plan, the locks'
-  README, the architecture's line, this file. Once it is merged no draft lock is open.
+- **The sanitary category's build**, branch `sanitary-category-build` (D-100, D-101): for the owner to read and merge.
+  Then its lock is completed and pinned (step 7). The tiles category's lock, #39, was merged by him at 20:37.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
 
@@ -703,9 +730,11 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner reads the tiles category's lock, #39, and merges it.** It changes no page.
-2. **Sanitary's three families**, rows 2 to 4 of `docs/design/CATEGORIES_PLAN.md` (D-092): he asks GPT with messages 2
-   to 4 of the plan, then each is built and locked, its lock taking its part 1 from `docs/design/collect/sanitary.md`.
+1. **The owner reads the sanitary category's build and merges it**, answering what he wants of question 47; then its
+   lock is pinned (step 7).
+2. **Sanitary's two other families**, rows 3 and 4 of `docs/design/CATEGORIES_PLAN.md`: the collection and the product
+   page, designed by GPT with messages 3 and 4 of the plan, then built and locked. The product page's lock should take
+   `kind`, `mounting` and `subs` into its `fields`, so that the coverage report measures them (D-100).
    The pilot's ten finish photographs (D-075) still wait for his computer.
 3. **Furniture's three families**, rows 5 to 7, the same way; designs can run ahead of builds.
 
@@ -896,6 +925,13 @@ Staging does not block the design work.
     And, as for the taps (D-062), whether the lock check should hold a listing's paths. His merge of #38 approved them
     as built (D-099); none is answered in words, so each stays open to him. "ok done" came after the merge, so the
     opening six are not added.
+
+47. **The sanitary category's build** (D-100, D-101), each built and listed in its pull request: which pieces each
+    sub-category lists (seats and fittings under Toilets or Bidets? a washbasin with cabinet under Washbasins, as
+    built?); the vocabulary of kinds and mountings and their Greek, with Semi-recessed and Undercounter added; the
+    cases where the maker's words disagree (D-100, point 4); Bathtubs shown empty and never indexed; the menu, which
+    still says «Λεκάνες – Μπιντέ» until the frame is exported again (D-101, point 8); the order by number («Teseo 75»
+    before «Teseo 140»); the search example; the help band's placeholders and the proposal's two sentences for them.
 
 - **The taps category (D-060 to D-067)**, listed in its pull request: the cards' facts where the proposal's lines are
   not in the records (D-061), the order and the uses' pictures (D-063), the assistance band's placeholders and the
