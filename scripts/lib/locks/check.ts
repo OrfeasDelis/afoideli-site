@@ -3,6 +3,7 @@
 // docs/locks/README.md: the shape; the categories; the fields; the collect paths; the layout files; every theme file
 // that prints records belongs to a lock; no template names a record; a draft's rules; a locked lock's rules and pins;
 // published records hold the minimum; one draft at a time. Nothing here writes.
+import { checkPagesAndListings } from "./listing.ts";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -28,6 +29,7 @@ import type { Lock, RecordType } from "./shape.ts";
  * `drafts` (pinning one of two drafts is how they become one). */
 export type ProblemKind =
   | "shape"
+  | "listing"
   | "categories"
   | "fields"
   | "collect"
@@ -441,5 +443,16 @@ export function checkLocks(root: string): CheckResult {
   checkStates(repo, locks, problems);
   checkPublished(repo, locks, problems);
   checkDrafts(locks, problems);
+  // The pages' performance declarations and the listing mappings (D-103).
+  const listing = checkPagesAndListings({
+    root,
+    locks,
+    schema: (type) => repo.schema(type),
+    categories: repo.categoryIds() ?? new Set(),
+    isDecision: (decision) => isDecision(root, decision),
+  });
+  for (const problem of listing) {
+    problems.push({ file: problem.file, message: problem.message, kind: "listing", locks: locks.filter((lock) => problem.file === lockFile(lock.id)).map((lock) => lock.id) });
+  }
   return { locks, problems };
 }

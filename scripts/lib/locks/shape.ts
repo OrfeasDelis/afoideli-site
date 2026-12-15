@@ -14,7 +14,10 @@ export const PLUGIN_DIR = "web/wp-content/plugins/afoideli-core/";
 /** The theme's pack: a build's output, never a family's template (D-016). */
 export const THEME_DATA_DIR = `${THEME_DIR}data/`;
 /** The plugin's record readers: a theme file that calls one prints records (docs/architecture.md). */
-export const RECORD_READER = /\bafoideli_(?:record|record_for_post|card)\s*\(/;
+export const RECORD_READER = /\bafoideli_(?:record|record_for_post|card|listing_slice|listing_cards|listing_choices|listing_all_choices|listing_list)\s*\(/;
+
+/** The kinds of page a lock may declare; each has a default in the budgets file. */
+export const PAGE_TYPES = ["category", "brand", "search", "list", "collection", "product", "editorial"] as const;
 
 export const RECORD_TYPES = ["brand", "collection", "product", "showroom"] as const;
 export type RecordType = (typeof RECORD_TYPES)[number];
@@ -62,6 +65,25 @@ export const LockSchema = z.strictObject({
   fields: z.array(z.string()),
   collect: z.array(z.string()),
   publish: z.strictObject({ requires: z.array(z.string()) }),
+  // What kind of page the family is and what it loads when (D-103, docs/rules/performance.md). Its budget is its page
+  // type's in the plugin's config/budgets.json. Required of every draft and of every lock pinned on D-103 or later.
+  page: z
+    .strictObject({
+      type: z.enum(PAGE_TYPES),
+      initial: z.array(z.string().regex(/\S/, "must say what the first HTML holds")).min(1),
+      onDemand: z.array(z.string().regex(/\S/, "must say what is fetched later")),
+      tests: z.array(RepoPath).min(1),
+    })
+    .optional(),
+  // A family that lists records through the shared listing system: its mapping's name, its category and the record
+  // fields the mapping reads, by record type. The check holds them against the mapping and the record schemas.
+  listing: z
+    .strictObject({
+      family: z.string().regex(SLUG, "must be the mapping's name"),
+      category: z.string().regex(SLUG, "must be a category id"),
+      reads: z.partialRecord(z.enum(RECORD_TYPES), z.array(z.string())),
+    })
+    .optional(),
   pins: z.record(RepoPath, z.string().regex(SHA256, "must be a SHA-256 in lower-case hexadecimal")),
   history: z.array(
     z.strictObject({
@@ -106,6 +128,8 @@ export function lockText(lock: Lock): string {
     fields: lock.fields,
     collect: lock.collect,
     publish: { requires: lock.publish.requires },
+    ...(lock.page === undefined ? {} : { page: { type: lock.page.type, initial: lock.page.initial, onDemand: lock.page.onDemand, tests: lock.page.tests } }),
+    ...(lock.listing === undefined ? {} : { listing: { family: lock.listing.family, category: lock.listing.category, reads: lock.listing.reads } }),
     pins: lock.pins,
     history: lock.history.map((entry) => ({ version: entry.version, date: entry.date, decision: entry.decision, note: entry.note })),
   };
