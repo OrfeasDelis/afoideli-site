@@ -7,6 +7,10 @@ const TEST_ADDRESSES = [
   ["/products/zz-test-maker-prova-bare", "/categories/tiles"],
   ["/collections/zz-test-maker-prova", "/categories/tiles"],
   ["/brands/zz-test-maker", "/categories/tiles"],
+  ["/products/zz-test-tapmaker-onda-uno", "/categories/taps"],
+  ["/products/zz-test-tapmaker-solo", "/categories/taps"],
+  ["/collections/zz-test-tapmaker-onda", "/categories/taps"],
+  ["/brands/zz-test-tapmaker", "/categories/taps"],
 ];
 
 export default async function engine({ check, wp, importAll, read, write, api, manifest, dir }) {
