@@ -65,7 +65,9 @@ on a phone or a computer. Playground starts a WordPress inside the browser and b
 records (`content/` and `schema/`), Polylang from wordpress.org, the plugin, `wp afd setup`, six collections imported,
 then the theme. It opens on the pilot, `/collections/florim-sensiterre/`, in about a minute. The six collections are
 the pilot, `kronos-crush`, `kronos-talco`, `kronos-giant` and `florim-i-filati` (D-034), and
-`ceramica-sant-agostino-lunaris`, whose tile picture changes with the surface of the chosen article (D-038). It also
+`ceramica-sant-agostino-lunaris`, whose tile picture changes with the surface of the chosen article (D-038). With
+`mutina-din`, `kronos-nativa`, `wow-design-fayenza` and `provenza-fornace-provenza` they are the ten tile collections
+of `/categories/tiles/` and its looks' pages, among them the six the approved design opens on (D-098). It also
 imports the six tap collections and the 31 tap products of no collection, for `/categories/taps/` (D-067) and for the
 tap collection pages, among them `fantini-nostromo` and `treemme-aurelia` (D-057). The products of those collections open on the tap product page
 (`/products/fantini-nostromo-5002e013b-4400m111a/`, the pilot, D-074). Any of

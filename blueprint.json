@@ -92,6 +92,22 @@
 		},
 		{
 			"step": "wp-cli",
+			"command": "wp afd import --collection=mutina-din"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=kronos-nativa"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=wow-design-fayenza"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=provenza-fornace-provenza"
+		},
+		{
+			"step": "wp-cli",
 			"command": "wp afd import --collection=fantini-nostromo"
 		},
 		{
