@@ -165,10 +165,100 @@ class Afoideli_CLI {
 		}
 		$stats = $importer->stats;
 		$line  = sprintf( '%d created, %d updated, %d skipped, %d failed, in %.1f s.', $stats['created'], $stats['updated'], $stats['skipped'], $stats['failed'], microtime( true ) - $started );
+		// The listing tables follow every import (D-103): a family whose records, published pages and mapping are as
+		// its last build found them is left alone; any other is built beside its last build and published whole. A
+		// family that cannot be built keeps its last build and fails the run.
+		$listings_failed = $dry_run ? array() : $this->build_listings();
 		if ( $stats['failed'] > 0 ) {
 			WP_CLI::error( $line );
 		}
+		if ( array() !== $listings_failed ) {
+			WP_CLI::error( $line . ' The listings of ' . implode( ', ', $listings_failed ) . ' were not built: their pages show the catalogue as it was before this import.' );
+		}
 		WP_CLI::success( $line );
+	}
+
+	/**
+	 * Builds the listing tables and prints what happened.
+	 *
+	 * @param string|null $family One family, or null for all.
+	 * @param bool        $force  Build even when nothing changed.
+	 * @return string[] The families that could not be built.
+	 */
+	private function build_listings( ?string $family = null, bool $force = false ): array {
+		$builder = new Afoideli_Listing_Builder();
+		$builder->run( $family, $force );
+		foreach ( $builder->log as $entry ) {
+			WP_CLI::log( 'Listings: ' . $entry );
+		}
+		return $builder->failed;
+	}
+
+	/**
+	 * The listing tables: the prepared cards, sequences and filter values the category pages read (D-103).
+	 *
+	 * `wp afd import` and `wp afd retire` build them. This command builds them on their own (after a deploy of the
+	 * plugin that changed a mapping, or to build them again from nothing) and says where each family stands.
+	 *
+	 * ## OPTIONS
+	 *
+	 * <action>
+	 * : build or status.
+	 *
+	 * [--family=<family>]
+	 * : One family, by the name of its lock. Default: all.
+	 *
+	 * [--force]
+	 * : Build even when the records, the published pages and the mapping have not changed.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp afd listing status
+	 *     wp afd listing build
+	 *     wp afd listing build --family=tile-category --force
+	 *
+	 * @when after_wp_load
+	 */
+	public function listing( $args, $assoc ) {
+		$action = (string) ( $args[0] ?? '' );
+		$family = isset( $assoc['family'] ) ? (string) $assoc['family'] : null;
+		if ( null !== $family && null === afoideli_listing_family( $family ) ) {
+			WP_CLI::error( "No listing family is named {$family}. The families: " . implode( ', ', array_keys( afoideli_listing_families() ) ) . '.' );
+		}
+		if ( 'build' === $action ) {
+			$failed = $this->build_listings( $family, ! empty( $assoc['force'] ) );
+			if ( array() !== $failed ) {
+				WP_CLI::error( 'Not built: ' . implode( ', ', $failed ) . '. Each keeps its last published build.' );
+			}
+			WP_CLI::success( 'The listing tables are current.' );
+			return;
+		}
+		if ( 'status' !== $action ) {
+			WP_CLI::error( 'The action is build or status.' );
+		}
+		$builder = new Afoideli_Listing_Builder();
+		$state   = afoideli_listing_state();
+		$rows    = array();
+		$stale   = 0;
+		foreach ( $builder->status() as $name => $status ) {
+			if ( null !== $family && $family !== $name ) {
+				continue;
+			}
+			$entry  = is_array( $state[ $name ] ?? null ) ? $state[ $name ] : array();
+			$rows[] = array(
+				'family'   => $name,
+				'build'    => (int) ( $entry['build'] ?? 0 ),
+				'cards'    => (int) ( $entry['cards'] ?? 0 ),
+				'built at' => (string) ( $entry['built_at'] ?? '' ),
+				'state'    => $status,
+			);
+			$stale += 'current' === $status ? 0 : 1;
+		}
+		\WP_CLI\Utils\format_items( 'table', $rows, array( 'family', 'build', 'cards', 'built at', 'state' ) );
+		if ( $stale > 0 ) {
+			WP_CLI::error( "{$stale} family(ies) are not current: run wp afd listing build." );
+		}
+		WP_CLI::success( 'Every listing family is built from the records as WordPress holds them.' );
 	}
 
 	/**
@@ -356,8 +446,12 @@ class Afoideli_CLI {
 		foreach ( $importer->failures as $line ) {
 			WP_CLI::warning( $line );
 		}
+		$listings_failed = $this->build_listings();
 		if ( $done < $total ) {
 			WP_CLI::error( "{$done} of {$total} record(s) retired." );
+		}
+		if ( array() !== $listings_failed ) {
+			WP_CLI::error( "{$done} record(s) retired. The listings of " . implode( ', ', $listings_failed ) . ' were not built and still show them: run wp afd listing build.' );
 		}
 		WP_CLI::success( "{$done} record(s) retired. Give each address a redirect in content/site/redirects.json, then run wp afd verify." );
 	}

@@ -58,6 +58,7 @@ final class Afoideli_Verifier {
 		}
 		$this->terms_linked();
 		$this->redirects();
+		$this->listings();
 		if ( $this->suffixed > 0 ) {
 			$line = "{$this->suffixed} address(es) outside the default language carry a suffix, because Polylang Pro is not active";
 			if ( 'production' === $this->stage ) {
@@ -357,5 +358,18 @@ final class Afoideli_Verifier {
 		$post_type = Afoideli_Importer::POST_TYPES[ $type ];
 		$uid       = $this->slugs[ $post_type ][ $parts[0] ] ?? null;
 		return null !== $uid && isset( $this->posts[ $post_type ][ $uid ][ $lang ] ) && 'publish' === $this->posts[ $post_type ][ $uid ][ $lang ]->post_status;
+	}
+
+	/**
+	 * The listing tables (inc/listing.php): every family's published build is the one its records, its published pages
+	 * and its mapping call for. A page whose family is out of date shows the catalogue as it was.
+	 */
+	private function listings(): void {
+		$builder = new Afoideli_Listing_Builder();
+		foreach ( $builder->status() as $family => $status ) {
+			if ( 'current' !== $status ) {
+				$this->errors[] = "listing {$family}: {$status}. Run wp afd listing build.";
+			}
+		}
 	}
 }
