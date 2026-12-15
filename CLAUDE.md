@@ -12,6 +12,9 @@ models and is not yours (see "Who works here").
    Before records or copy, read `docs/rules/content.md`. `docs/rules/standing-decisions.md` applies to both.
    Before collecting or adding a collection, read the lock of every page that will show it (`docs/locks/README.md`
    says which).
+4. Before any page, template, listing, import change or scrape, read `docs/rules/performance.md`: how every page
+   loads, what a family declares before it is built, the budgets and how they are checked (D-103). It is the one place
+   those rules are written; the files below link to it.
 
 ## What this repository is
 
@@ -91,6 +94,12 @@ When they disagree and the list above does not settle it, stop and ask the owner
 - **Two languages.** Greek at the root, English under `/en/`. The addresses of the Next.js site are kept:
   `/collections/…`, `/products/…`, `/brands/…`, `/categories/…`, `/showrooms/…`.
 - **No prices, stock, delivery times, discounts or ratings**, in records, templates or structured data.
+- **A page reads only what it shows** (D-103, `docs/rules/performance.md`). What a page needs is prepared by
+  `wp afd import`; a request reads a bounded slice; the first HTML holds what the first screen needs and plain links
+  to the rest. A category, sub-category, brand, search or any growing list uses the shared listing system
+  (`docs/architecture.md`, "The listing tables") with one mapping in `afoideli-core/inc/listing/families/`. No
+  template reads a whole record for a card, fetches everything to slice it, or ships a catalogue to the browser.
+  Every published item is reachable by plain links without script.
 - **A finished page family is locked.** One template draws every page of a family. What to collect, the layout and
   the way it is published are fixed in its lock in `docs/locks/` (D-017). It changes only by the owner's decision,
   then `npm run locks:pin`.
@@ -134,7 +143,11 @@ npm run content:check          every record against its schema, its references a
 npm test                       the pipeline's tests
 npm run locks:check            every page family's lock against the schemas, the theme and the published records
 npm run coverage               what each record lacks of what its page's lock shows (D-091; --collection=ID, --write)
-npm run check                  the records, the locks and the tests; a pull request must pass it
+npm run test:php               the PHP tests of the listing mappings (tests/php/); needs PHP 8, no WordPress
+npm run check                  the records, the locks, the tests and the PHP tests; a pull request must pass it
+npm run test:wp -- --wp=DIR    the WordPress test (tests/wp/README.md): after a change to a template, the importer,
+                               a listing mapping or the shared listing code. About three minutes, on a disposable site
+node scripts/perf/measure.mjs  bytes, queries, memory and time of any page of any site (docs/rules/performance.md)
 npm run locks:pin -- ID --decision=D-NNN --note="..."
                                lock a family, or record a change the owner decided (docs/locks/README.md)
 npm run schemas:export         write schema/ again after a change to lib/content/schemas/
@@ -151,6 +164,8 @@ wp afd status                  count the files, rows and pages of each type
 wp afd verify                  compare WordPress with content/, record by record; fails on any disagreement
 wp afd retire --dry-run        the records WordPress holds and content/ no longer has
 wp afd retire                  move their pages to the trash; each address then needs a redirect
+wp afd listing status          where each listing family's tables stand; fails when one is out of date
+wp afd listing build           build the listing tables (import and retire do it themselves; --family=ID, --force)
 ```
 
 With DDEV the WordPress commands are `ddev wp afd …`. `docs/runbook.md` has the steps for a new machine.
@@ -187,6 +202,12 @@ With DDEV the WordPress commands are `ddev wp afd …`. `docs/runbook.md` has th
 6. `docs/STATE.md` says what changed, what is next and what is open.
 7. Anything decided has a dated entry in `docs/DECISIONS.md`, with the owner's words when he said them.
 8. A page family is done when its lock is merged, not when its page is (step 7 of `docs/page-workflow.md`).
+9. After a template, the importer, a listing mapping or the shared listing code is written or changed:
+   `npm run test:wp` passes, on every family the change reaches; the family's lock declares its `page` (and its
+   `listing`); the page is measured against its budgets with `scripts/perf/measure.mjs` and the numbers are in the
+   pull request, measurements apart from estimates, with what could not be measured named. Every list is crawled by
+   its plain links with script off: each record once, none missing. A budget is never raised to make a check pass
+   (`docs/rules/performance.md`, "Budgets").
 
 ## Ending a session
 

@@ -288,7 +288,7 @@ describe("the written report", () => {
     const { code, output } = run([`--root=${root}`, "--write"]);
     expect(code).toBe(0);
     expect(output).toBe(
-      ["README.md", "taps/README.md", "taps/fantini.md", "tiles/README.md", "tiles/no-maker.md"].map((file) => `coverage: wrote docs/coverage/${file}`).join("\n"),
+      ["README.md", "taps/README.md", "taps/fantini.md", "tiles/README.md", "tiles/no-maker.md", "listings.md"].map((file) => `coverage: wrote docs/coverage/${file}`).join("\n"),
     );
     expect(existsSync(join(root, "docs/coverage/sanitary"))).toBe(false);
     expect(existsSync(join(root, "docs/coverage/taps.md"))).toBe(false);

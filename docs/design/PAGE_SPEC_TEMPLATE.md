@@ -48,6 +48,22 @@ Update CATALOGUE_FIELDS.md if the new key belongs to a shared contract. Link to 
 
 Use the shared SEO_MEDIA.md rules. Identify where variant-specific images override general collection images.
 
+## Data, loading and budgets
+
+Complete this before the template is written (`docs/rules/performance.md`, D-103). The lock's part 4 and its data
+file's `page` (and `listing`) hold the same in the lock's form, and `npm run locks:check` reads them.
+
+| Item | Entry |
+| --- | --- |
+| Page type | `category`, `brand`, `search`, `list`, `collection`, `product` or `editorial`. Its budgets are its page type's in `afoideli-core/config/budgets.json`; an exception needs a reason, a measurement and the owner's decision |
+| Reads | Every table and record field the page reads. For a listing: the listing tables, and the record fields its mapping reads at import (`listing.reads`) |
+| First HTML | What the server sends before any script: the facts, links, pictures and counts the first screen and a search engine need, and how many items of each list |
+| On demand | What is fetched later, when, and how much at a time: the rest of a list, a selection's results, a group's choices, more pictures, a large set of options, drawings |
+| Missing data | For each field: what the page shows when the record is silent. Never an invented value |
+| Caches stale when | What change makes a kept copy of the page wrong, and what empties it |
+| Addresses | Which states have an address (pages of a list, a variant) and which never do (a selection of filters) |
+| Tests | The family's PHP test and its suite in `tests/wp/suites/`, and the representative records they use: a full one, a sparse one, one with many options |
+
 ## Search and publication
 
 Complete this table during design using [SEO_MEDIA.md](SEO_MEDIA.md). Keep field meanings in CATALOGUE_FIELDS.md. Mark each decision proposed/decided and each implementation pending/verified separately.

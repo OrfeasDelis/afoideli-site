@@ -17,6 +17,7 @@
 //   --write             write docs/coverage/README.md and one file per category with a lock
 // The report itself always exits 0; only --fail-on=required, or a mistake in the arguments, exits 1. It is not part of
 // npm run check: records in review lack things by right.
+import { listingsComparison, listingsMarkdown, listingsText, measureListings, selectListings } from "./lib/coverage/listing.ts";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -123,6 +124,11 @@ function filesUnder(folder: string): string[] {
 function write(root: string, coverage: Coverage, made: Made): string[] {
   const folder = join(root, REPORT_DIR);
   const files = markdownFiles(coverage, made);
+  // The listing part (D-103): what the category pages' cards and filters read, and the categories with no listing.
+  const first = [...files.values()][0]?.split("\n")[0] ?? "";
+  files.set("listings.md", listingsMarkdown(measureListings(root), first));
+  const readme = files.get("README.md");
+  if (readme !== undefined) files.set("README.md", `${readme.trimEnd()}\n\n## Listings\n\n[What each category page's cards and filters read, and the categories with no listing yet](listings.md).\n`);
   for (const name of filesUnder(folder)) {
     if (!name.endsWith(".md") || files.has(name)) continue;
     if (readFileSync(join(folder, name), "utf8").startsWith("> Made on ")) rmSync(join(folder, name));
@@ -154,13 +160,16 @@ export function main(argv: readonly string[] = process.argv.slice(2), made?: Mad
     for (const file of write(options.root, coverage, stamp)) console.log(`coverage: wrote ${file}`);
     return 0;
   }
-  const missing = missingChoice(coverage, options, options.root);
+  const listings = selectListings(measureListings(options.root), options);
+  const onListing = listings.listings.length > 0 && Boolean(options.product ?? options.collection);
+  const missing = onListing ? null : missingChoice(coverage, options, options.root);
   if (missing) {
     console.error(`coverage: ${missing}`);
     return 1;
   }
   const shown = select(coverage, options);
   let comparison: Comparison | undefined;
+  let listingsSince: string | undefined;
   if (options.since) {
     let commit: string;
     try {
@@ -172,9 +181,10 @@ export function main(argv: readonly string[] = process.argv.slice(2), made?: Mad
     const ref = options.since;
     const before = withRecordsAt(options.root, ref, (folder) => select(measureCoverage({ root: options.root, recordsRoot: folder }), options));
     comparison = compare(ref, commit, allRecords(before), allRecords(shown));
+    listingsSince = listingsComparison(ref, withRecordsAt(options.root, ref, (folder) => selectListings(measureListings(options.root, folder), options)), listings);
   }
   if (options.json) {
-    console.log(JSON.stringify({ made: stamp, ...shown, ...(comparison ? { since: comparison } : {}) }, null, 2));
+    console.log(JSON.stringify({ made: stamp, ...shown, ...(comparison ? { since: comparison } : {}), listings }, null, 2));
   } else {
     const parts: string[] = [];
     if (options.product || options.collection) {
@@ -183,6 +193,8 @@ export function main(argv: readonly string[] = process.argv.slice(2), made?: Mad
     } else if (options.field) parts.push(fieldText(select(coverage, { ...options, field: undefined }), options.field));
     else parts.push(summaryText(shown, stamp));
     if (comparison) parts.push(comparisonText(comparison));
+    if (!options.field) parts.push(listingsText(listings, Boolean(options.product ?? options.collection)));
+    if (listingsSince) parts.push(listingsSince);
     console.log(parts.join("\n\n"));
   }
   if (options.failOnRequired) {
