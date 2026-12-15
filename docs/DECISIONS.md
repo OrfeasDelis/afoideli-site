@@ -9,6 +9,25 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-091 · 2026-12-15 · A coverage report of missing data, driven by each category's locks
+
+**Decided.** One command, `npm run coverage`, reports for every record what its page shows that the record lacks. It
+is driven by the locks: for each lock with `records`, every record of its type and categories is measured against the
+lock's `fields`, and against its `publish.requires` for what stops a record from being published. A category that gets
+a lock later is measured the same day, with no change to the command. It is meant for every product collected from now
+on, and it is the coverage check that step 4 of the finish collection rule (`scraping/README.md`) asks for.
+
+**The owner's words.** On 15 December 2026 at 12:31 Athens time he asked: "how will firecrawl or our scraping agent
+know what to collect afterwards? Lets say we scrape fantini but for some reason the different color photos are
+blocked. How we track this? Or we fine tune when we scrape everyting? But we locked the template so we have to check
+everything". The session proposed one command that reports per collection and per model what is missing. At 12:54 he
+wrote: "yes, i need a coverage report of missing data based on the template of each product category, for all products
+we will scrape in the future".
+
+**Who.** The owner decided that there is a coverage report, driven by each category's page template (its lock), for
+every product collected later. How it is built is the session's, **awaiting the owner**: the build is in progress on
+the branch `coverage-report`, and this entry will say what was built and chosen.
+
 ## D-090 · 2026-12-15 · The tap product page is approved as built, and is locked
 
 **Decided.** The tap product page is approved as it was built: pull request #33, "Tap product page: built from GPT's

@@ -1,5 +1,9 @@
 # State
 
+Updated 2026-12-15 at 13:00 Athens time, on the branch `coverage-report`: **the coverage report is being built**
+(D-091), in a draft pull request: `npm run coverage`, what each record lacks for its page, driven by the locks. Until
+it is merged no other session builds the same thing.
+
 Updated 2026-12-15 at 08:50 Athens time, on the branch `tap-product-lock`: **the tap product page is approved as built
 and locked** (D-090). The owner merged its build, pull request #33, at 08:30 ("ok, merged as well!", merge commit
 `2797b99`). `docs/locks/tap-product.md` is completed and pinned as version 1 on D-090: six files (the document, the
