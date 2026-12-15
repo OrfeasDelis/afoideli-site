@@ -14,7 +14,7 @@ import { holds, isStatePath } from "../locks/paths.ts";
 import { RECORD_TYPES, type Lock, type RecordType } from "../locks/shape.ts";
 
 /** Fields a record may lack with nothing lost: an order given by hand, a sub-category, a base colour, a status, a group. */
-const SILENT_OK = /(^|\.)(order|sub|subs|subs\[\]|category|collection|imageMode|kind)$|\.(base|status|group|separate|image)$/;
+const SILENT_OK = /(^|\.)(order|sub|subs|subs\[\]|category|collection|imageMode|kind)$|\.(base|status|group|separate|image|note)$/;
 
 export interface ListingRecord {
   readonly id: string;
