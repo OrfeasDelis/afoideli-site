@@ -20,7 +20,8 @@ not decided, and the build does what is written here until he does.
 | Design status | Approved: pull request #20 merged by the owner on 14 December 2026 (D-040) |
 | Data status | No schema change. Every piece the page shows exists in the records or is derived from them (the field map, below) |
 | Implementation status | Built on 14 December 2026, on the branch `tap-category-build` (D-060 to D-067): `inc/tap-category.php`, `views/tap-category.php`, `assets/css/tap-category.css`, `assets/js/tap-category.js`, and the filter `afoideli_family_route` in `inc/router.php`. Approved: pull request #25 merged by the owner on 14 December 2026 (D-068). Locked: `docs/locks/tap-category.md` |
-| Last reviewed | 14 December 2026, after pull request #25 was merged into `main` (D-068), for the family's lock |
+| Loading | From 16 December 2026 the page reads the shared listing system (D-103, D-104, D-106): a bounded first HTML, the rest by plain links and on demand. "Data, loading and budgets", below |
+| Last reviewed | 16 December 2026, for the performance upgrade (D-106) and the lock's second version |
 
 ### Decided by the owner
 
@@ -101,9 +102,9 @@ happens when a piece is missing. The phone layout is the proposal's at 390 px; t
 
 | | |
 | --- | --- |
-| Shows | Two tabs, «Συλλογές N» and «Προϊόντα N», with the counts of what the filters leave; «Φίλτρα» opens, in place: makers (checkboxes), a collection (a list, «Όλες οι συλλογές» first, each «Maker · Name»), «Κωδικός ή φινίρισμα» (text) and «Εμφάνιση». Chosen filters stand as chips, each removing itself, with «Καθαρισμός» |
+| Shows | Two tabs, «Συλλογές N» and «Προϊόντα N», with the counts of what the filters leave; «Φίλτρα» opens, in place: makers (checkboxes), a collection (a list, «Όλες οι συλλογές» first, each «Maker · Name», fetched when the filters first open and never in the first HTML, D-106), «Κωδικός ή φινίρισμα» (text) and «Εμφάνιση». Chosen filters stand as chips, each removing itself, with «Καθαρισμός» |
 | Reads | Product `brand`, `collection`, `use[]`, the search text (below); collection `id`, `name`, `brand` |
-| Rules | Any checked maker, and any pressed use, then intersected with the collection and the text. A collection card shows when a product of it matches, its count «N από M προϊόντα» when only some do. Typing a code moves to Products. No match: «Δεν βρέθηκαν αποτελέσματα…». Matches outside any collection while Collections is shown: «Τα προϊόντα που βρέθηκαν δεν ανήκουν σε συλλογή.» with «Δείτε τα προϊόντα» |
+| Rules | Worked out on the server, over every record of the page, by the family's mapping and the listing tables (D-106); the rules are unchanged. Any checked maker, and any pressed use, then intersected with the collection and the text. A collection card shows when a product of it matches, its count «N από M προϊόντα» when only some do. Typing a code moves to Products. No match: «Δεν βρέθηκαν αποτελέσματα…». Matches outside any collection while Collections is shown: «Τα προϊόντα που βρέθηκαν δεν ανήκουν σε συλλογή.» with «Δείτε τα προϊόντα» |
 | The text | Ignores case, accents, punctuation, symbols and spaces. It finds a product by its name, its code, and each option's name in both languages and its printed code (`data-find`, D-065) |
 | Facets | A maker list only with two makers or more, a collection list only with two collections or more (`docs/rules/content.md`, "Filters") |
 | Placeholder | «π.χ. <the first product's reference>» |
@@ -118,6 +119,7 @@ happens when a piece is missing. The phone layout is the proposal's at 390 px; t
 | Facts | «N προϊόντα»: the collection's products on this page. Then the record's key fact «Finishes» as «N φινιρίσματα», else its key fact «Designer» (D-061). Today: Nostromo 11 finishes, Octo X 6 finishes; Slide, Snap, Aurelia and Veloce their designer |
 | Absent | No picture: the dot-grid frame with «Εικόνα σε αναμονή». No summary: no line. Neither key fact: the count alone |
 | Grid | The theme's collection grid: three across, two below 761 px; one alone stands as the theme draws one |
+| Paging | All six today. The first HTML holds 24; with more, a plain link «Περισσότερες συλλογές» and «24 από N» opens the next 24 at `/categories/taps/page/2/`, and with script adds them in place (D-106; the words await the owner) |
 
 ### 6. Products (`#products`)
 
@@ -127,7 +129,7 @@ happens when a piece is missing. The phone layout is the proposal's at 390 px; t
 | Reference | The record's key fact «Code» where it has one, else its `name` (D-061). Today they differ on the 12 Treemme products only («IT 2C11 CC AU ZZ», where `name` is «Washbasin mixer 96») |
 | Picture | `media.card`, square, contained on the card ground with the 8% inset (`imageMode` `isolated`, all 256 today); a drawing stays a drawing, named so by its alt text |
 | Facts | «Προβολή <value>» from the key fact «Spout projection» (40 products); «N επιλογές» from the count of `finishes` (244 products; none for Treemme's 12) |
-| Paging | With script, twelve show, then «Περισσότερα προϊόντα» and «12 από 256» add twelve at a time, focus on the first added. Without script all are in the page |
+| Paging | With script, twelve show, then «Περισσότερα προϊόντα» and «12 από 256» add twelve at a time, focus on the first added. The first HTML holds 24; the rest arrive as «Περισσότερα» asks. Without script the first 24 are in the page and a plain link under them, with the same words and «24 από 256», opens the next 24 at `/categories/taps/products/page/2/` (D-106) |
 | Absent | No picture: the dot-grid frame with its words. No type: no line. No fact: no list |
 | Grid | The theme's model grid: two across on a phone, four from 1051 px |
 
@@ -246,6 +248,21 @@ maker states it**, **New, editorial**, **Unknown**.
 | Finish distinctions (base, decoration, handle) | – | New, the maker states it; not added | – | Off the page |
 | Prices, stock, availability, ratings | – | Never | – | Off the page |
 
+## Data, loading and budgets
+
+The family's declaration under `docs/rules/performance.md` (D-103); the lock's part 4 holds the same in the lock's
+form.
+
+| Item | Entry |
+| --- | --- |
+| Page type | `category`; the budgets of `config/budgets.json`, no exception |
+| Reads | The listing tables only, and the terms of the category and of the makers. The mapping (`inc/listing/families/tap-category.php` in the plugin) reads, at import, the fields of the lock's `listing.reads` |
+| First HTML | The head, the sentence, the shortcuts, the tabs and their counts, the closed filters with the makers (a short list) and no collection option, 24 cards of each list, a plain link to the rest of each list |
+| On demand | The next 24 of a list; a selection's cards and counts, each collection with how many of its products match; the collection list, 200 at a time |
+| Missing data | The lock's part 4, "When data is missing" |
+| Caches stale when | A build of the family is published |
+| Tests | `tests/php/tap-category.test.php`, `tests/wp/suites/tap-category.mjs` |
+
 ## Search and publication
 
 From part 4 of the proposal's notes and `docs/design/SEO_MEDIA.md`. **Decided** means the owner or a rule he approved
@@ -257,13 +274,14 @@ says so; **pending** means it awaits him; the build does what is written meanwhi
 | Title | `{Category} · Αφοί Δελή` / `{Category} · Afoi Deli`: «Μπαταρίες · Αφοί Δελή», "Taps · Afoi Deli" | Built; pending the owner (D-066, as open question 8 for the tile collection) |
 | Description | The page's sentence, without links: «Οι Αφοί Δελή παρουσιάζουν συλλογές μπάνιου των Fantini, Fima, Treemme και Zucchetti.» (84 characters) / "Explore bathroom fittings by Fantini, Fima, Treemme and Zucchetti at Afoi Deli." | Built; pending the owner (D-066) |
 | The one h1 and the headings | The outline above, in the HTML before any script | Built and verified |
-| Facts in the HTML | Every collection and product card, its name, maker, type, facts and link, in the HTML the server sends; filtering and paging need the script | Built and verified (6 collections, 256 product links, in both languages) |
+| Facts in the HTML | Each card of a page, its name, maker, type, facts and link, in the HTML the server sends; every card of the category on some page of its list, reached by plain links (`…/page/<n>/`, `…/products/page/<n>/`); filtering needs the script (D-103, D-106) | Built and verified on 16 December 2026: both lists crawled by their links without script, in both languages, each of 6 collections and 256 products once, none missing, each card's HTML as on `main` |
+| A later page of a list | Its own canonical address and title («Μπαταρίες · Προϊόντα, σελίδα 2 · Αφοί Δελή»), the other language's same page where its list is as long, the structured data of the collections it shows; a page past the end Not found | Built and verified; the wording awaits the owner (D-106) |
 | Canonical | The page's own address in its language, without a query | Built and verified |
 | Other language | `hreflang` `el`, `en` and `x-default` (Greek), for the languages the category has a term in | Built and verified |
 | Filters | Kept in the page, never in an address; nothing to index | Decided (proposal) |
 | Indexing | `noindex` while the site's stage is not production (the theme's stage, as for the tile collection); the records the page lists are the published posts of each language | Built and verified (`noindex, nofollow` in meta and `X-Robots-Tag` on the test site) |
 | Sitemap | Both languages, no query | Decided; built with the site's sitemap, later |
-| Structured data | A `CollectionPage` (name, description, url, inLanguage, image) whose `mainEntity` is an `ItemList` of the collections the page opens on, each by name and address, and a `BreadcrumbList` matching the trail. No `Product`, `Offer`, price, availability, rating or code | Built; parsed and read against the page; no validator reached. Pending the owner (D-066) |
+| Structured data | A `CollectionPage` (name, description, url, inLanguage, image) whose `mainEntity` is an `ItemList` of the collections the page shows, each by name and address and its place in the whole list, with the whole list's length as `numberOfItems` (D-106), and a `BreadcrumbList` matching the trail. No `Product`, `Offer`, price, availability, rating or code | Built; parsed and read against the page; no validator reached. Pending the owner (D-066) |
 | Who prints the head tags | The theme, as for the tile collection (D-031) | Built |
 | Social picture | `og:image`: the first collection's card | Built |
 | Pictures | Real `img` with `width`, `height` and alt; the first collection's photograph loaded at once and preloaded, every other lazily | Built and verified (266 `img`, none missing an attribute) |
@@ -290,7 +308,8 @@ says so; **pending** means it awaits him; the build does what is written meanwhi
 | Products view, paging, each filter, chips, clear | Counts as the records give them | Verified in Chrome: 256, then 24 of 256; basin 104 with the collection counts «39 από 42» …; shower and Zucchetti 26 in 2 collections; Aurelia 12; bidet 9 in English |
 | The text field | Case, spaces and accents ignored | Verified: «5002e804f» and «50 02 E804F» find 5002E804F; «Μαύρο ματ» finds the 34 products whose records name an option so (Snap's among them, none of Nostromo's, whose record names it «Matt Black» only); «R96545» shows the line of products of no collection; «zzzzzz» the empty line |
 | Keyboard | Tabs by arrows; Escape closes the filters and returns focus | Verified for the tabs and Escape. Not tried by a screen reader |
-| Without script | Every card and link in the HTML; no control that needs script | Verified in the HTML: 6 collection and 256 product links, one `h1` |
+| Without script | The first 24 cards of each list and a plain link to the next; no control that needs script | Verified on 16 December 2026 in Chrome with script off and with the family's scripts blocked, at 390 and 1440 px: 30 cards, the link, page 2 opens; both lists crawled, 524 card placements, each once, each card's HTML as on `main` (D-106) |
+| The same page as before | Order, cards, filters, pixels | Verified against `main` at `763fbe1`: 0 differences in 524 card placements; 2,000 random selections answered as `main`'s script did; 64 checks in Chrome; 0 pixels differ in the opening and the Products view at 390 and 1440 px, in both languages (D-106) |
 | A record that holds little | Treemme Aurelia alone | Verified on a second test database: the sentence with one maker, no maker or collection list, the designer, cards with no fact, the head tags and structured data |
 | Head tags and structured data | As above, on the full page and the sparse one | Built; the JSON-LD parsed and read against the page. No validator could be reached |
 | Every image | `width`, `height`, alt; only the first not lazy | Verified (266) |
