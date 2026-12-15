@@ -8,7 +8,7 @@
   const all = (selector, node = root) => [...node.querySelectorAll(selector)];
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[^\p{L}\p{N}]+/gu, "");
   const criteria = one("#criteria"), detail = one("#detail");
-  const trigger = one("#filters");
+  const trigger = one("#filters"), advanced = one("#advanced");
   const query = one("#query"), status = one("#updates"), chips = one(".ad-chiprow");
   const filters = all("#criteria [data-key]").map(node => {
     const choices = all(".ad-check", node).map(row => {
@@ -108,6 +108,19 @@
     for (const c of facet("finish")?.choices || []) {
       const img = one(".samples img", c.row), src = samples.get(c.id);
       if (img && src && img.src !== src) img.src = src;
+    }
+    // Give Finish a visible cue. Use only qualifying samples, or the selected ones.
+    const finish = facet("finish");
+    if (finish) {
+      const strip = one(".hint", finish.button);
+      const choices = finish.choices.filter(c => finish.selected.size ? c.input.checked : samples.has(c.id));
+      const n = Math.min(4, choices.length);
+      strip.replaceChildren();
+      for (let i = 0; i < n; i++) {
+        const index = n === 1 ? 0 : Math.round(i * (choices.length - 1) / (n - 1));
+        const tone = one(".tone", choices[index].row);
+        if (tone) strip.append(tone.cloneNode(true));
+      }
     }
     ranges.matches = ranges.cards.filter(c => totals.has(c.set));
     for (const c of ranges.matches) {
@@ -297,8 +310,8 @@
     button.addEventListener("click", () => {
       reset();
       update();
-      if (criteria.hidden) view.tab.focus();
-      else trigger.focus();
+      const active = filters.find(f => f.button && !f.body.hidden);
+      (active?.button || (advanced.hidden ? view.tab : trigger)).focus();
     });
   }
 
@@ -314,6 +327,7 @@
   }
   for (const f of filters) {
     f.button?.addEventListener("click", () => {
+      if (f.key !== "set" && !advanced.hidden) showFilters(false);
       expand(f.body.hidden ? f.key : "");
       if (!f.body.hidden) {
         const rect = f.body.getBoundingClientRect();
@@ -325,52 +339,57 @@
       f.list.scrollTop = 0;
     });
   }
-  // The filters stay in the document flow. No backdrop, page lock or modal focus trap.
+  // The four main controls stay visible. Additional fields open in the page as on Taps.
   function showFilters(open) {
-    criteria.hidden = !open;
+    expand("");
+    advanced.hidden = !open;
     trigger.setAttribute("aria-expanded", String(open));
-    if (!open) {
-      expand("");
-      trigger.focus();
-    }
   }
-  trigger.addEventListener("click", () => showFilters(criteria.hidden));
-  criteria.addEventListener("change", e => { if (e.target.type === "checkbox") update(); });
-  query.addEventListener("input", () => {
-    // Match Taps: entering a reference reveals pieces without taking focus from search.
-    if (query.value.trim() && view !== products) {
-      view = products;
-      sizeGrid(view);
-    }
+  function showPieces() {
+    if (view === products) return;
+    view = products;
+    sizeGrid(view);
+  }
+  function closeGroup(f) {
+    expand("");
+    f.button.focus();
+  }
+  function closeAdvanced() {
+    showFilters(false);
+    trigger.focus();
+  }
+  trigger.addEventListener("click", () => showFilters(advanced.hidden));
+  criteria.addEventListener("change", e => {
+    if (e.target.type !== "checkbox") return;
+    const key = e.target.closest("[data-key]").dataset.key;
+    if (e.target.checked && ["line", "kind", "mount"].includes(key)) showPieces();
     update();
   });
-  // Keep the keyboard sequence aligned with the visible action on each layout.
-  const apply = one("[data-apply]");
-  const phone = matchMedia("(max-width: 760px)");
-  function placeApply() {
-    const focused = document.activeElement === apply;
-    (phone.matches ? criteria : one(".filter-main")).append(apply);
-    if (focused) apply.focus({ preventScroll: true });
+  query.addEventListener("input", () => {
+    if (query.value.trim()) showPieces();
+    update();
+  });
+  one("[data-apply]").addEventListener("click", closeAdvanced);
+  for (const button of all("[data-done]")) {
+    button.addEventListener("click", () => closeGroup(facet(button.closest("[data-key]").dataset.key)));
   }
-  placeApply();
-  phone.addEventListener("change", placeApply);
-  apply.addEventListener("click", () => showFilters(false));
   criteria.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       event.preventDefault();
       const f = filters.find(f => f.button && !f.body.hidden);
-      if (f) {
-        expand("");
-        f.button.focus();
-      } else showFilters(false);
+      if (f) closeGroup(f);
+      else if (!advanced.hidden) closeAdvanced();
     }
     if (event.key === "Enter" && event.target === query) {
       event.preventDefault();
-      showFilters(false);
+      closeAdvanced();
     }
   });
   trigger.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !criteria.hidden) showFilters(false);
+    if (event.key === "Escape") {
+      if (!advanced.hidden) closeAdvanced();
+      else expand("");
+    }
   });
 
   function modal(dialog, trigger) {

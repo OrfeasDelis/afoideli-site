@@ -3,7 +3,7 @@
     ><meta charset="utf-8"
     /><meta name="viewport" content="width=device-width, initial-scale=1"
     /><title
-      >Είδη υγιεινής · Αφοί Δελή Ε.Ε.</title
+      >Νιπτήρες · Είδη υγιεινής · Αφοί Δελή Ε.Ε.</title
     ><link rel="stylesheet" href="/wp-content/themes/afoideli/assets/css/site.css"
     /><link rel="stylesheet" href="/wp-content/themes/afoideli/assets/css/menu.css"
     /><!-- The page /categories/sanitary in Greek, as the theme's pack held it (version 241fcdc4-pilots-7b40b7b9), saved by the stand. Its addresses start at the site's root, so open it through "npm run preview", under /proposals/. Styles go in proposal.css. --><link rel="stylesheet" href="/wp-content/themes/afoideli/assets/css/tile-category.css"/>
@@ -51,18 +51,20 @@
 <div class="tiles-index">
   <nav class="tiles-looks" aria-label="Είδη υγιεινής">
     <a class="type-caption" href="index.html">Όλα</a>
-    <a class="type-caption" href="wc.html">Λεκάνες – Μπιντέ</a>
+    <a class="type-caption" href="wc.html">Λεκάνες</a>
+    <a class="type-caption" href="bidets.html">Μπιντέ</a>
     <a class="type-caption" href="washbasins.html" aria-current="page">Νιπτήρες</a>
+    <a class="type-caption" href="baths.html">Μπανιέρες</a>
   </nav>
 </div>
 <p class="ad-caption warning">Για νιπτήρες από άλλες συλλογές δείτε <a href="index.html">όλα τα είδη υγιεινής</a>.</p>
 <div class="tiles-tools tiles-js">
   <div class="tiles-tabs" role="tablist" aria-label="Προβολή καταλόγου"><button id="by-products" role="tab" aria-selected="true" aria-controls="products" tabindex="0">Προϊόντα <span class="type-caption">8</span></button>
 <button id="by-collections" role="tab" aria-selected="false" aria-controls="collections" tabindex="-1">Συλλογές <span class="type-caption">1</span></button></div>
-  <button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="criteria">Φίλτρα</button>
+  <button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="advanced">Αναζήτηση</button>
 </div>
-<div class="tiles-js" id="criteria" role="region" aria-labelledby="filters" hidden>
-  <div class="filter-main">
+<div class="tiles-js" id="criteria" role="region" aria-label="Φίλτρα">
+  <div class="filter-main" id="advanced" aria-labelledby="filters" role="group" hidden>
 
 
     <label class="ad-field"><span class="ad-field__label">Όνομα, τύπος ή κωδικός</span><input id="query" type="search" class="ad-input" placeholder="π.χ. Itaca, κρεμαστή, ITVSK" autocomplete="off"></label>
@@ -70,7 +72,7 @@
   </div>
   <div class="filter-extra">
     <div class="inline-group" data-key="line">
-    <button class="facet-toggle" id="fold-line" aria-expanded="false" aria-controls="options-line"><span>Τύπος & τοποθέτηση</span><small class="type-caption"></small></button>
+    <button class="facet-toggle" id="fold-line" aria-expanded="false" aria-controls="options-line"><span>Τύπος</span><small class="type-caption"></small></button>
     <div id="options-line" role="group" aria-labelledby="fold-line" hidden>
       <label class="ad-field"><span class="ad-field__label">Αναζήτηση στον τύπο</span><input type="search" class="ad-input" autocomplete="off"></label>
       <div class="tiles-options">
@@ -79,10 +81,11 @@
 <label class="ad-check"><input type="checkbox" value="3"><span class="ad-check__text">Νιπτήρες με έπιπλο ή σκελετό</span><span class="ad-check__n"></span></label>
       </div>
       <p class="ad-caption none" hidden>Δεν βρέθηκαν επιλογές.</p>
+      <button class="ad-btn" data-done>Προβολή αποτελεσμάτων</button>
     </div>
   </div>
 <div class="inline-group" data-key="finish">
-    <button class="facet-toggle" id="fold-finish" aria-expanded="false" aria-controls="options-finish"><span>Φινίρισμα</span><small class="type-caption"></small></button>
+    <button class="facet-toggle" id="fold-finish" aria-expanded="false" aria-controls="options-finish"><span>Φινίρισμα</span><span class="swatches hint" aria-hidden="true"></span><small class="type-caption"></small></button>
     <div id="options-finish" role="group" aria-labelledby="fold-finish" hidden>
       <label class="ad-field"><span class="ad-field__label">Αναζήτηση φινιρίσματος</span><input type="search" class="ad-input" autocomplete="off"></label>
       <div class="tiles-options">
@@ -122,10 +125,11 @@
 <label class="ad-check"><input type="checkbox" value="33"><span class="ad-check__text">Μαύρο ματ</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/teseo/20231127-7336-nm.webp" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
       </div>
       <p class="ad-caption none" hidden>Δεν βρέθηκαν επιλογές.</p>
+      <button class="ad-btn" data-done>Προβολή αποτελεσμάτων</button>
     </div>
   </div>
 <div class="inline-group" data-key="kind">
-    <button class="facet-toggle" id="fold-kind" aria-expanded="false" aria-controls="options-kind"><span>Είδος · ΔΕΙΓΜΑ</span><small class="type-caption"></small></button>
+    <button class="facet-toggle" id="fold-kind" aria-expanded="false" aria-controls="options-kind"><span>Είδος <span class="type-caption example">ΔΕΙΓΜΑ</span></span><small class="type-caption"></small></button>
     <div id="options-kind" role="group" aria-labelledby="fold-kind" hidden>
 
       <div class="tiles-options">
@@ -133,6 +137,7 @@
 <label class="ad-check"><input type="checkbox" value="vanity"><span class="ad-check__text">Νιπτήρας με έπιπλο · ΔΕΙΓΜΑ</span><span class="ad-check__n"></span></label>
       </div>
       <p class="ad-caption none" hidden>Δεν βρέθηκαν επιλογές.</p>
+      <button class="ad-btn" data-done>Προβολή αποτελεσμάτων</button>
     </div>
   </div>
   </div>

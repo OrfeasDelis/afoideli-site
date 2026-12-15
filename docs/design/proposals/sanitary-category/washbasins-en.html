@@ -3,7 +3,7 @@
     ><meta charset="utf-8"
     /><meta name="viewport" content="width=device-width, initial-scale=1"
     /><title
-      >Sanitary ware · Afoi Deli Co.</title
+      >Washbasins · Sanitary ware · Afoi Deli Co.</title
     ><link rel="stylesheet" href="/wp-content/themes/afoideli/assets/css/site.css"
     /><link rel="stylesheet" href="/wp-content/themes/afoideli/assets/css/menu.css"
     /><!-- The page /categories/sanitary in English, as the theme's pack held it (version 241fcdc4-pilots-7b40b7b9), saved by the stand. Its addresses start at the site's root, so open it through "npm run preview", under /proposals/. Styles go in proposal.css. --><link rel="stylesheet" href="/wp-content/themes/afoideli/assets/css/tile-category.css"/>
@@ -51,18 +51,20 @@
 <div class="tiles-index">
   <nav class="tiles-looks" aria-label="Sanitary ware">
     <a class="type-caption" href="en.html">All</a>
-    <a class="type-caption" href="wc-en.html">Toilets and bidets</a>
+    <a class="type-caption" href="wc-en.html">Toilets</a>
+    <a class="type-caption" href="bidets-en.html">Bidets</a>
     <a class="type-caption" href="washbasins-en.html" aria-current="page">Washbasins</a>
+    <a class="type-caption" href="baths-en.html">Bathtubs</a>
   </nav>
 </div>
 <p class="ad-caption warning">For washbasins in other collections, see <a href="en.html">all sanitary ware</a>.</p>
 <div class="tiles-tools tiles-js">
   <div class="tiles-tabs" role="tablist" aria-label="Catalogue view"><button id="by-products" role="tab" aria-selected="true" aria-controls="products" tabindex="0">Products <span class="type-caption">8</span></button>
 <button id="by-collections" role="tab" aria-selected="false" aria-controls="collections" tabindex="-1">Collections <span class="type-caption">1</span></button></div>
-  <button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="criteria">Filters</button>
+  <button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="advanced">Search</button>
 </div>
-<div class="tiles-js" id="criteria" role="region" aria-labelledby="filters" hidden>
-  <div class="filter-main">
+<div class="tiles-js" id="criteria" role="region" aria-label="Filters">
+  <div class="filter-main" id="advanced" aria-labelledby="filters" role="group" hidden>
 
 
     <label class="ad-field"><span class="ad-field__label">Name, type or code</span><input id="query" type="search" class="ad-input" placeholder="e.g. Itaca, wall-hung, ITVSK" autocomplete="off"></label>
@@ -70,7 +72,7 @@
   </div>
   <div class="filter-extra">
     <div class="inline-group" data-key="line">
-    <button class="facet-toggle" id="fold-line" aria-expanded="false" aria-controls="options-line"><span>Type & mounting</span><small class="type-caption"></small></button>
+    <button class="facet-toggle" id="fold-line" aria-expanded="false" aria-controls="options-line"><span>Type</span><small class="type-caption"></small></button>
     <div id="options-line" role="group" aria-labelledby="fold-line" hidden>
       <label class="ad-field"><span class="ad-field__label">Search type lines</span><input type="search" class="ad-input" autocomplete="off"></label>
       <div class="tiles-options">
@@ -79,10 +81,11 @@
 <label class="ad-check"><input type="checkbox" value="3"><span class="ad-check__text">washbasins with cabinets/frameworks</span><span class="ad-check__n"></span></label>
       </div>
       <p class="ad-caption none" hidden>No matching options.</p>
+      <button class="ad-btn" data-done>Show results</button>
     </div>
   </div>
 <div class="inline-group" data-key="finish">
-    <button class="facet-toggle" id="fold-finish" aria-expanded="false" aria-controls="options-finish"><span>Finish</span><small class="type-caption"></small></button>
+    <button class="facet-toggle" id="fold-finish" aria-expanded="false" aria-controls="options-finish"><span>Finish</span><span class="swatches hint" aria-hidden="true"></span><small class="type-caption"></small></button>
     <div id="options-finish" role="group" aria-labelledby="fold-finish" hidden>
       <label class="ad-field"><span class="ad-field__label">Search finishes</span><input type="search" class="ad-input" autocomplete="off"></label>
       <div class="tiles-options">
@@ -122,10 +125,11 @@
 <label class="ad-check"><input type="checkbox" value="30"><span class="ad-check__text">Talpa</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/teseo/20240930-7500-tp.webp" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
       </div>
       <p class="ad-caption none" hidden>No matching options.</p>
+      <button class="ad-btn" data-done>Show results</button>
     </div>
   </div>
 <div class="inline-group" data-key="kind">
-    <button class="facet-toggle" id="fold-kind" aria-expanded="false" aria-controls="options-kind"><span>Kind · SAMPLE</span><small class="type-caption"></small></button>
+    <button class="facet-toggle" id="fold-kind" aria-expanded="false" aria-controls="options-kind"><span>Kind <span class="type-caption example">SAMPLE</span></span><small class="type-caption"></small></button>
     <div id="options-kind" role="group" aria-labelledby="fold-kind" hidden>
 
       <div class="tiles-options">
@@ -133,6 +137,7 @@
 <label class="ad-check"><input type="checkbox" value="vanity"><span class="ad-check__text">Washbasin with cabinet · SAMPLE</span><span class="ad-check__n"></span></label>
       </div>
       <p class="ad-caption none" hidden>No matching options.</p>
+      <button class="ad-btn" data-done>Show results</button>
     </div>
   </div>
   </div>

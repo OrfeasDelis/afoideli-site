@@ -51,17 +51,19 @@
 <div class="tiles-index">
   <nav class="tiles-looks" aria-label="Sanitary ware">
     <a class="type-caption" href="en.html" aria-current="page">All</a>
-    <a class="type-caption" href="wc-en.html">Toilets and bidets</a>
+    <a class="type-caption" href="wc-en.html">Toilets</a>
+    <a class="type-caption" href="bidets-en.html">Bidets</a>
     <a class="type-caption" href="washbasins-en.html">Washbasins</a>
+    <a class="type-caption" href="baths-en.html">Bathtubs</a>
   </nav>
 </div>
 <div class="tiles-tools tiles-js">
   <div class="tiles-tabs" role="tablist" aria-label="Catalogue view"><button id="by-collections" role="tab" aria-selected="true" aria-controls="collections" tabindex="0">Collections <span class="type-caption">4</span></button>
 <button id="by-products" role="tab" aria-selected="false" aria-controls="products" tabindex="-1">Products <span class="type-caption">51</span></button></div>
-  <button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="criteria">Filters</button>
+  <button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="advanced"><span>More </span>filters</button>
 </div>
-<div class="tiles-js" id="criteria" role="region" aria-labelledby="filters" hidden>
-  <div class="filter-main">
+<div class="tiles-js" id="criteria" role="region" aria-label="Filters">
+  <div class="filter-main" id="advanced" aria-labelledby="filters" role="group" hidden>
     <fieldset class="ad-fieldset" data-key="maker">
       <legend>Maker</legend>
       <div id="options-maker">
@@ -92,7 +94,7 @@
   </div>
   <div class="filter-extra">
     <div class="inline-group" data-key="line">
-    <button class="facet-toggle" id="fold-line" aria-expanded="false" aria-controls="options-line"><span>Type & mounting</span><small class="type-caption"></small></button>
+    <button class="facet-toggle" id="fold-line" aria-expanded="false" aria-controls="options-line"><span>Type</span><small class="type-caption"></small></button>
     <div id="options-line" role="group" aria-labelledby="fold-line" hidden>
       <label class="ad-field"><span class="ad-field__label">Search type lines</span><input type="search" class="ad-input" autocomplete="off"></label>
       <div class="tiles-options">
@@ -133,10 +135,11 @@
 <label class="ad-check"><input type="checkbox" value="35"><span class="ad-check__text">washbasins with cabinets/frameworks</span><span class="ad-check__n"></span></label>
       </div>
       <p class="ad-caption none" hidden>No matching options.</p>
+      <button class="ad-btn" data-done>Show results</button>
     </div>
   </div>
 <div class="inline-group" data-key="finish">
-    <button class="facet-toggle" id="fold-finish" aria-expanded="false" aria-controls="options-finish"><span>Finish</span><small class="type-caption"></small></button>
+    <button class="facet-toggle" id="fold-finish" aria-expanded="false" aria-controls="options-finish"><span>Finish</span><span class="swatches hint" aria-hidden="true"></span><small class="type-caption"></small></button>
     <div id="options-finish" role="group" aria-labelledby="fold-finish" hidden>
       <label class="ad-field"><span class="ad-field__label">Search finishes</span><input type="search" class="ad-input" autocomplete="off"></label>
       <div class="tiles-options">
@@ -195,10 +198,11 @@
 <label class="ad-check"><input type="checkbox" value="51"><span class="ad-check__text">White - glossy</span><span class="samples"><picture class="tone"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-flaminia/app/bianco-finish.webp" width="32" height="32" alt="" loading="lazy"></picture></span><span class="ad-check__n"></span></label>
       </div>
       <p class="ad-caption none" hidden>No matching options.</p>
+      <button class="ad-btn" data-done>Show results</button>
     </div>
   </div>
 <div class="inline-group" data-key="kind">
-    <button class="facet-toggle" id="fold-kind" aria-expanded="false" aria-controls="options-kind"><span>Kind · SAMPLE</span><small class="type-caption"></small></button>
+    <button class="facet-toggle" id="fold-kind" aria-expanded="false" aria-controls="options-kind"><span>Kind <span class="type-caption example">SAMPLE</span></span><small class="type-caption"></small></button>
     <div id="options-kind" role="group" aria-labelledby="fold-kind" hidden>
 
       <div class="tiles-options">
@@ -210,10 +214,11 @@
 <label class="ad-check"><input type="checkbox" value="fitting"><span class="ad-check__text">Fitting · SAMPLE</span><span class="ad-check__n"></span></label>
       </div>
       <p class="ad-caption none" hidden>No matching options.</p>
+      <button class="ad-btn" data-done>Show results</button>
     </div>
   </div>
 <div class="inline-group" data-key="mount">
-    <button class="facet-toggle" id="fold-mount" aria-expanded="false" aria-controls="options-mount"><span>Mounting · SAMPLE</span><small class="type-caption"></small></button>
+    <button class="facet-toggle" id="fold-mount" aria-expanded="false" aria-controls="options-mount"><span>Mounting <span class="type-caption example">SAMPLE</span></span><small class="type-caption"></small></button>
     <div id="options-mount" role="group" aria-labelledby="fold-mount" hidden>
 
       <div class="tiles-options">
@@ -225,6 +230,7 @@
 <label class="ad-check"><input type="checkbox" value="pedestal"><span class="ad-check__text">Pedestal · SAMPLE</span><span class="ad-check__n"></span></label>
       </div>
       <p class="ad-caption none" hidden>No matching options.</p>
+      <button class="ad-btn" data-done>Show results</button>
     </div>
   </div>
   </div>
