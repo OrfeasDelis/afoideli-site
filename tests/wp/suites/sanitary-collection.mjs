@@ -1,0 +1,131 @@
+// The sanitary collection page on a real WordPress (docs/locks/sanitary-collection.md, part 4): its pages and their
+// choices, a new collection with more products than one batch, its sequence by plain links without script, its head,
+// its budgets and a retirement (tests/wp/run.mjs runs it after 00-engine.mjs, which has imported the copy of
+// content/). Its test records begin "zz-test-sanicol" and are listed in 00-engine.mjs's TEST_ADDRESSES.
+import { readFileSync } from "node:fs";
+
+/** How many products the test collection has: more than one batch, so that it has a second page. */
+export const SANCOL_TEST_PRODUCTS = 26;
+
+export default async function sanitaryCollection({ ROOT, check, wp, importAll, read, write, get, api, lastMetric, manifest, gzipSync, join, unlinkSync, dir }) {
+  const family = "sanitary-collection";
+  const budgets = JSON.parse(readFileSync(join(ROOT, "web/wp-content/plugins/afoideli-core/config/budgets.json"), "utf8")).page_types.collection;
+  const batch = 24;
+  const cards = (html) => [...html.matchAll(/<li class="ic-piece" id="[^"]*" data-id="([^"]+)"/g)].map((match) => match[1]);
+  // Every product of a collection's page, by its plain links, as a visitor without script reaches them.
+  const crawl = async (path) => {
+    const found = [];
+    const seen = new Set();
+    let url = path;
+    while (url && !seen.has(url)) {
+      seen.add(url);
+      const page = await get(url);
+      if (page.status !== 200) return { found, pages: seen.size, broken: `${url}: ${page.status}` };
+      found.push(...cards(page.html));
+      const next = page.html.match(/<a class="ad-btn ic-next" href="([^"]+)"/);
+      url = next ? new URL(next[1].replace(/&amp;/g, "&")).pathname : null;
+    }
+    return { found, pages: seen.size, broken: null };
+  };
+  const ofCollection = (id) => manifest("sanitary").product.filter((product) => read(`products/${product}.json`).collection === id);
+
+  // ------------------------------------------------------------------------------- the pages of the catalogue
+  const sanitary = manifest("sanitary");
+  for (const id of sanitary.collection) {
+    const slug = read(`collections/${id}.json`).slug;
+    for (const lang of ["el", "en"]) {
+      const page = await get(`${lang === "en" ? "/en" : ""}/collections/${slug}/`);
+      const expected = ofCollection(id);
+      const shown = cards(page.html);
+      check(`${lang} ${slug}: the page answers with each of its ${expected.length} products once`, page.status === 200 && new Set(shown).size === shown.length && expected.every((product) => shown.includes(product)) && shown.length === expected.length, `${page.status} ${shown.length}`);
+    }
+  }
+  const itaca = await get("/collections/ceramica-cielo-itaca/");
+  check("Itaca's page is the family's, with its one h1", /<main[^>]*class="[^"]*\bic\b/.test(itaca.html) && (itaca.html.match(/<h1\b/g) || []).length === 1);
+  check("the installation rows name the fixtures and their installations", /data-key="wc"[^>]*>Λεκάνες</.test(itaca.html) && /data-key="basin-furniture"[^>]*>Με έπιπλο</.test(itaca.html) && !/data-key="bath"/.test(itaca.html));
+  check("the finish palette is grouped by material, every sample the maker's own", /id="label-ceramic">Κεραμικό</.test(itaca.html) && /id="label-lacquer">Λάκα</.test(itaca.html) && /id="label-wood">Ξύλο</.test(itaca.html) && !/class="ic-chip"><img src="(?![^"]*\/media\/ceramica-cielo\/)/.test(itaca.html));
+  const furnitureId = Number(itaca.html.match(/data-choice="(\d+)" data-key="basin-furniture"/)?.[1] ?? 0);
+  const furniture = await api(family, { lang: "el", sub: "ceramica-cielo-itaca", views: "product", fit: furnitureId, group: "finish" });
+  check("«Με έπιπλο» gives Itaca's six washbasins with furniture", furniture.totals?.product === 6, JSON.stringify(furniture.totals));
+  const agave = Number(itaca.html.match(/value="(\d+)" data-key="ceramic:agave"/)?.[1] ?? 0);
+  const withAgave = await api(family, { lang: "el", sub: "ceramica-cielo-itaca", views: "product", fit: furnitureId, finish: agave });
+  check("and in ceramic Agave, all six, one with its own photograph of Agave", withAgave.totals?.product === 6 && (withAgave.views.product.html.match(/data-photos="[^"]*"/g) || []).some((photos) => photos.includes(String(agave))), JSON.stringify(withAgave.totals));
+  const code = await api(family, { lang: "el", sub: "ceramica-cielo-itaca", views: "product", q: "it-vsk" });
+  check("a code typed any way finds its product", code.totals?.product === 1 && /ceramica-cielo-itaca-wall-hung-rimless/.test(code.views.product.html), JSON.stringify(code.totals));
+  const sets = await api(family, { lang: "el", group: "set", fit: furnitureId });
+  check("the whole category names the collections that hold an installation", (sets.group?.choices ?? []).map((choice) => choice.text).sort().join() === "Itaca,Teseo", JSON.stringify(sets.group?.choices?.map((choice) => choice.text)));
+  const resolved = wp(["eval", "echo wp_json_encode( array( afoideli_enquiry_resolve( '/collections/ceramica-cielo-itaca' ), afoideli_enquiry_resolve( '/en/products/ceramica-cielo-itaca-wall-hung-rimless' ), afoideli_enquiry_resolve( '/collections/ceramica-cielo-itaca?doc=x' ) ) );"]);
+  const names = resolved.ok ? JSON.parse(resolved.out.trim().split("\n").pop()) : null;
+  check("an enquiry names the collection and its product, and nothing for an unknown query", names?.[0]?.label === "Ceramica Cielo Itaca" && names?.[1]?.label === "Ceramica Cielo Itaca wall-hung - rimless" && names?.[1]?.href === "/en/products/ceramica-cielo-itaca-wall-hung-rimless" && names?.[2] === null, resolved.out.slice(-300));
+
+  // ------------------------------------------------------- a new collection, more products than one batch
+  const collection = read("collections/ceramica-cielo-itaca.json");
+  write("collections/zz-test-sanicol-aria.json", { ...collection, id: "zz-test-sanicol-aria", slug: "zz-test-sanicol-aria", name: "Aria Prova", sub: null });
+  const model = read("products/ceramica-cielo-itaca-wall-hung-rimless.json");
+  const kinds = [["wc", ["wall-hung"]], ["basin", ["countertop"]], ["bidet", ["floor-standing"]]];
+  for (let i = 1; i <= SANCOL_TEST_PRODUCTS; i++) {
+    const at = String(i).padStart(2, "0");
+    const [kind, mounting] = kinds[i % kinds.length];
+    const keyFacts = model.keyFacts.map((fact) => (/article codes|^code$/i.test(fact.label?.en ?? "") ? { ...fact, value: `ZZAR${at}` } : fact));
+    write(`products/zz-test-sanicol-aria-${at}.json`, { ...model, id: `zz-test-sanicol-aria-${at}`, slug: `zz-test-sanicol-aria-${at}`, name: `Aria Prova ${at}`, collection: "zz-test-sanicol-aria", kind, mounting, keyFacts, order: i });
+  }
+  const added = importAll();
+  check(`the new collection and its ${SANCOL_TEST_PRODUCTS} products are created and nothing else is written`, new RegExp(`Success: ${SANCOL_TEST_PRODUCTS + 1} created, 0 updated`).test(added.out), added.out.slice(-300));
+  check("the import publishes a new build of the family by itself", /sanitary-collection: build \d+ published/.test(added.out), added.out.slice(-500));
+  for (const lang of ["el", "en"]) {
+    const prefix = lang === "en" ? "/en" : "";
+    const first = await get(`${prefix}/collections/zz-test-sanicol-aria/`);
+    // One product of each installation in turn, each installation's in the records' order: the WC 03, the washbasin
+    // 01, the bidet 02, then 06, 04, 05.
+    const order = cards(first.html).slice(0, 6).map((id) => id.slice(-2)).join();
+    check(`${lang}: the new page holds one batch, one of each installation in turn, and a plain link to the next`, first.status === 200 && cards(first.html).length === batch && order === "03,01,02,06,04,05" && new RegExp(`<a class="ad-btn ic-next" href="[^"]*${prefix}/collections/zz-test-sanicol-aria/page/2/"`).test(first.html), order);
+    const walked = await crawl(`${prefix}/collections/zz-test-sanicol-aria/`);
+    const unique = new Set(walked.found);
+    check(`${lang}: ${walked.pages} pages by plain links hold each of its ${SANCOL_TEST_PRODUCTS} products once`, walked.broken === null && unique.size === walked.found.length && unique.size === SANCOL_TEST_PRODUCTS, `${walked.broken ?? ""} ${walked.found.length} found, ${unique.size} unique`);
+    const two = await get(`${prefix}/collections/zz-test-sanicol-aria/page/2/`);
+    check(`${lang}: the second page is its own canonical page, with its own title and its other language`, new RegExp(`<link rel="canonical" href="[^"]*${prefix}/collections/zz-test-sanicol-aria/page/2/">`).test(two.html) && /<title>[^<]*(σελίδα|page) 2[^<]*<\/title>/.test(two.html) && /hreflang="el" href="[^"]*\/collections\/zz-test-sanicol-aria\/page\/2\/"/.test(two.html) && /hreflang="en" href="[^"]*\/en\/collections\/zz-test-sanicol-aria\/page\/2\/"/.test(two.html));
+    const ld = JSON.parse(two.html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
+    const list = ld["@graph"].find((node) => node["@type"] === "ItemList");
+    check(`${lang}: its structured data lists what the page shows, from its place in the whole list`, list?.numberOfItems === SANCOL_TEST_PRODUCTS && list.itemListElement.length === SANCOL_TEST_PRODUCTS - batch && list.itemListElement[0].position === batch + 1 && !/"(offers|price|gtin|sku|aggregateRating)"/.test(JSON.stringify(ld)), JSON.stringify(list).slice(0, 200));
+  }
+  check("a page past the end is Not found", (await get("/collections/zz-test-sanicol-aria/page/3/")).status === 404);
+  check("the first page has one address", (await get("/collections/zz-test-sanicol-aria/page/1/")).status === 404);
+  check("staging stays out of search engines", /<meta name=['"]robots['"] content=['"][^'"]*noindex/.test((await get("/collections/zz-test-sanicol-aria/")).html));
+  const basins = await api(family, { lang: "en", sub: "zz-test-sanicol-aria", views: "product", group: "fit", limit: 48 });
+  const top = basins.group?.choices.find((choice) => choice.text === "On top");
+  const washbasins = Array.from({ length: SANCOL_TEST_PRODUCTS }, (_, k) => k + 1).filter((i) => i % kinds.length === 1).length;
+  check("a washbasin documented as countertop is «On top», with the number of its products", top?.n === washbasins, JSON.stringify(basins.group?.choices));
+  const later = await api(family, { lang: "en", sub: "zz-test-sanicol-aria", views: "product", q: "zzar26" });
+  check("a code of the second batch is found from the first page's route", later.totals?.product === 1 && /zz-test-sanicol-aria-26/.test(later.views.product.html), JSON.stringify(later.totals));
+
+  // -------------------------------------------------------------------------------- a change, and its card
+  const changed = read("products/zz-test-sanicol-aria-01.json");
+  changed.name = "Aria Prova Uno";
+  changed.type = { el: "Λεκάνη δοκιμής", en: "Test WC" };
+  write("products/zz-test-sanicol-aria-01.json", changed);
+  const third = importAll();
+  check("a changed product is the one record updated", /Success: 0 created, 1 updated/.test(third.out), third.out.slice(-300));
+  const after = await get("/en/collections/zz-test-sanicol-aria/");
+  check("its card shows the change with no purge by hand", /data-name="Aria Prova Uno"/.test(after.html));
+
+  // ---------------------------------------------------------------------------------------------- budgets
+  for (const path of ["/collections/ceramica-cielo-itaca/", "/en/collections/ceramica-cielo-itaca/", "/collections/zz-test-sanicol-aria/", "/collections/zz-test-sanicol-aria/page/2/"]) {
+    const page = await get(path);
+    const metric = lastMetric(path);
+    const gzip = gzipSync(page.html).length;
+    check(`${path}: ${Buffer.byteLength(page.html)} B, ${gzip} B gzip, within the budget`, Buffer.byteLength(page.html) <= budgets.html_bytes && gzip <= budgets.html_gzip_bytes);
+    check(`${path}: ${metric?.record_queries} queries read a whole record, ${metric?.queries} queries in all, within the budget`, metric !== null && metric.record_queries <= budgets.record_queries && metric.queries <= budgets.queries, JSON.stringify(metric));
+    check(`${path}: at most one batch of products`, cards(page.html).length <= batch);
+  }
+
+  // ---------------------------------------------------------------------------------------------- retirement
+  for (let i = 1; i <= SANCOL_TEST_PRODUCTS; i++) unlinkSync(join(dir, `products/zz-test-sanicol-aria-${String(i).padStart(2, "0")}.json`));
+  unlinkSync(join(dir, "collections/zz-test-sanicol-aria.json"));
+  importAll();
+  // More than the command's guard of 25 at once: the number is said, as the command asks.
+  const retired = wp(["afd", "retire", `--dir=${dir}`, `--max=${SANCOL_TEST_PRODUCTS + 1}`]);
+  check(`wp afd retire retires the ${SANCOL_TEST_PRODUCTS + 1} and builds the listings`, retired.ok && new RegExp(`${SANCOL_TEST_PRODUCTS + 1} record\\(s\\) retired`).test(retired.out) && /sanitary-collection: build \d+ published/.test(retired.out), retired.out.slice(-400));
+  check("the retired collection's address is redirected", (await get("/collections/zz-test-sanicol-aria/")).status === 301);
+  check("and its later page is gone", [301, 404].includes((await get("/collections/zz-test-sanicol-aria/page/2/")).status));
+  check("wp afd verify passes after the retirement", wp(["afd", "verify", `--dir=${dir}`]).ok);
+}

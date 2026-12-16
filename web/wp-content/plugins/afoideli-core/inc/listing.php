@@ -174,8 +174,8 @@ function afoideli_listing_definition_problems( array $definition ): array {
 	if ( ! is_int( $definition['version'] ?? null ) || $definition['version'] < 1 ) {
 		$problems[] = 'version: a whole number, raised with every change to what the mapping writes';
 	}
-	if ( ! in_array( $definition['page_type'] ?? null, array( 'category', 'brand', 'search', 'list' ), true ) ) {
-		$problems[] = 'page_type: category, brand, search or list (config/budgets.json has a budget for each)';
+	if ( ! in_array( $definition['page_type'] ?? null, array( 'category', 'brand', 'search', 'list', 'collection' ), true ) ) {
+		$problems[] = 'page_type: category, brand, search, list or collection (config/budgets.json has a budget for each)';
 	}
 	$kinds = $definition['kinds'] ?? null;
 	if ( ! is_array( $kinds ) || array() === $kinds ) {
@@ -201,6 +201,9 @@ function afoideli_listing_definition_problems( array $definition ): array {
 			$numbers[ $number ] = true;
 			if ( ! in_array( $settings['order'] ?? 'text', array( 'text', 'count', 'given', 'group' ), true ) ) {
 				$problems[] = 'facets: "' . $facet . '" order is text, count, given or group';
+			}
+			if ( isset( $settings['grouped'] ) && ! is_bool( $settings['grouped'] ) ) {
+				$problems[] = 'facets: "' . $facet . '" grouped is true or false';
 			}
 			foreach ( array( 'el', 'en' ) as $lang ) {
 				if ( ! is_string( $settings['label'][ $lang ] ?? null ) || '' === trim( $settings['label'][ $lang ] ) ) {

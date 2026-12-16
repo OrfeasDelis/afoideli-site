@@ -125,6 +125,21 @@ function afoideli_enquiry_resolve( $path ) {
 			);
 		}
 	}
+	// A sanitary collection's page and a product of one are answered from their records (inc/sanitary-collection.php,
+	// D-109).
+	if ( function_exists( 'afoideli_sancol_enquiry_resolve' ) ) {
+		$found = afoideli_sancol_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
+		if ( false === $found ) {
+			return null;
+		}
+		if ( is_array( $found ) ) {
+			return array(
+				'href'  => $english ? '/en' . $found['key'] : $found['key'],
+				'key'   => $found['key'],
+				'label' => $found['label'],
+			);
+		}
+	}
 	// A tile product's page is answered from its record (inc/product-sheet.php, D-045): the page, or a chosen article.
 	if ( function_exists( 'afoideli_ps_enquiry_resolve' ) ) {
 		$found = afoideli_ps_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );

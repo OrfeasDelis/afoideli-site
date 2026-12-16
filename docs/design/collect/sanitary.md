@@ -6,6 +6,13 @@ on the lock holds and this file only points to it. Until then a collector of a s
 `scraping/README.md`. The category page (`sanitary-category`) has no records of its own (D-062): it shows what the
 collection and product records hold.
 
+**The collection's part is now `docs/locks/sanitary-collection.md`, part 1 (D-109)**: its rules, learned on Ceramica
+Cielo and holding for every sanitary maker (installation from the maker's words, a finish's part and material from its
+heading, the maker's own round sample, a finish's photograph tied by evidence and checked against its caption, codes
+and sizes as printed), its facts, pictures and documents. Read it first. The section "Facts of the collection" below
+is kept as it was written, for its survey; where the two differ, the lock holds. The product's facts stay here until
+the product page is locked.
+
 The owner said sanitary "is quite complete information wise" (D-072). This file does not ask for anything to be
 collected again: it says what every sanitary collection and product must carry from now on, what the schema and the
 digest already take, and how today's records measure against it (below, "The survey").
@@ -55,6 +62,8 @@ The rule, for every collection and every refresh:
    computer, or the maker).
 
 ## Facts of the collection (`sanitary-collection`)
+
+Superseded by `docs/locks/sanitary-collection.md`, part 1 (D-109); kept for the survey.
 
 | Fact | Record field | Where makers print it | Collector | Sidecar | Spec | Today | When absent |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -138,7 +147,11 @@ Prices, stock, delivery times, discounts and ratings; pieces per pallet and the 
 3. **What is included.** The digest writes only `scope.separate`. D-069, point 1 asked it to learn `scope.included`
    for taps; the same change serves «Fixing kit … included».
 4. **Itaca's finish heading** is in `finishes[].note`, kept by hand; collected again, it takes `finishes[].group` like
-   Teseo's. No schema change.
+   Teseo's. No schema change. (Its records hold `finishes[].group` today; its 16 finish photographs' positions were
+   corrected by their captions on 16 December 2026, D-109.)
+5. **A built-in bath.** The mounting vocabulary (`lib/content/constants.ts`, `MOUNTINGS`) has no value for a bath built
+   into the wall or a niche, so the collection page's «Εντοιχιζόμενες» cannot show. Proposal: `built-in`, when the
+   first such bath is collected.
 
 ## The survey: today's records against this list
 
