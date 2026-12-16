@@ -138,12 +138,25 @@ function checkFinishImages(file: string, data: Product): Problem[] {
   );
 }
 
+/** A preview's front view is a picture of the product's own gallery (D-111). */
+function checkPreview(file: string, data: Product): Problem[] {
+  if (data.preview === undefined) return [];
+  const count = data.gallery.length;
+  const picture = data.gallery[data.preview.image];
+  if (picture === undefined) {
+    const where = count === 0 ? "its gallery is empty" : `its gallery holds ${count} (positions 0 to ${count - 1})`;
+    return [problem(file, ["preview", "image"], "rule-3", `"${data.preview.image}" is not a photograph of this product: ${where}`)];
+  }
+  return picture.src === null ? [problem(file, ["preview", "image"], "rule-3", `photograph ${data.preview.image} has no file: a preview is traced on a picture`)] : [];
+}
+
 function checkProduct(file: string, data: Product): Problem[] {
   const finishes = new Set(data.finishes.map((finish) => finish.id));
   return [
     ...duplicates(file, data.finishes, "finishes"),
     ...checkRows(file, ["formats"], data.formats, finishes, data.formatLegend, "finish"),
     ...checkFinishImages(file, data),
+    ...checkPreview(file, data),
     ...checkTechnical(file, data.technical),
     // Colour charts are a collection's; a product holds none for a finish to name.
     ...data.finishes.flatMap((finish, i) =>

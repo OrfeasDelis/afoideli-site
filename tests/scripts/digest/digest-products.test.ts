@@ -277,6 +277,17 @@ describe("a product family", () => {
       expect(() => family(collected, tie("Chrome", "images/other.jpg"))).toThrow(/products\.items\["RV 100"\]\.finishImages\[0\]\.image: "images\/other\.jpg" is not a picture this product shows/);
     });
 
+    it("writes the sidecar's preview with its front view as a position in the gallery, and refuses a picture the product does not show (D-111)", () => {
+      const part = (name: string) => ({ part: name, outline: [[0, 0], [50, 0], [50, 50]], sample: { x: 0, y: 0, scale: 1 } });
+      const preview = (image: string) => site({ preview: { image, parts: [part("basin"), part("cabinet")] } });
+      const [mixer, spout] = family(collected, preview("images/rv100-b.jpg")).products;
+      expect(mixer?.preview).toEqual({ image: 1, parts: [part("basin"), part("cabinet")] });
+      expect(spout?.preview).toBeUndefined();
+      expect(() => ProductSchema.parse(mixer)).not.toThrow();
+      expect(() => family(collected, preview("images/other.jpg"))).toThrow(/products\.items\["RV 100"\]\.preview\.image: "images\/other\.jpg" is not a picture this product shows/);
+      expect(() => family(collected, site({ preview: { image: "images/rv100-b.jpg", parts: [part("basin")] } }))).toThrow(/outlines two parts or more/);
+    });
+
     it("keeps off a product's pictures one the sidecar has seen not to show it, the reason in its unknown", () => {
       const note = "The picture the maker's data gives this product shows another product; it is not shown.";
       const digest = family(collected, site({ untied: [{ image: "images/rv100-b.jpg", note }] }));

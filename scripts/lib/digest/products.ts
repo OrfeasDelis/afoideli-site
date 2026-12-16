@@ -506,6 +506,10 @@ function mapProduct(
     }),
   );
   const samples = finishSamples(ctx, item, shown);
+  // The preview's front view, named by file in the sidecar, is a position in the gallery in the record (D-111).
+  const preview = item.item?.preview;
+  const previewAt = preview === undefined ? -1 : shown.findIndex((image) => image.file === preview.image);
+  if (preview !== undefined && previewAt === -1) refuse(ctx.files.site, `products.items["${item.key}"].preview.image`, `"${preview.image}" is not a picture this product shows`);
   const related = relatedOf(ctx, item);
   const cardFile = item.item?.card;
   const cardAt = cardFile === undefined ? 0 : shown.findIndex((image) => image.file === cardFile);
@@ -604,6 +608,7 @@ function mapProduct(
     media: { card: gallery[cardAt] ?? { src: null, width: null, height: null, alt, rights: "review" } },
     imageMode: item.item?.imageMode ?? products.imageMode,
     ...(related === undefined ? {} : { related }),
+    ...(preview === undefined ? {} : { preview: { ...preview, image: previewAt } }),
   };
   return { record, jobs: shown.map((image) => pictureJob(ctx, image.file, slug, image)), keyed };
 }
