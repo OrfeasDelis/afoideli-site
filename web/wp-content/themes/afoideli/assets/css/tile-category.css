@@ -191,7 +191,7 @@
 }
 .tiles .ad-media--empty .ad-media__msg { text-align: center; padding-inline: var(--space-1); }
 .tiles-more { justify-content: center; gap: var(--space-4); margin-top: var(--s-block); }
-.tiles-more button::after { content: "+"; }
+.tiles-more .ad-btn::after { content: "+"; }
 
 /* The same controls open from any of the four shortcuts or the phone's filter button. */
 html:has(.tiles dialog[open]) { overflow: hidden; }

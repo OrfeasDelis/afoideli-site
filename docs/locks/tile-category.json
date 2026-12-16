@@ -2,15 +2,17 @@
   "id": "tile-category",
   "title": "Tiles category page",
   "state": "locked",
-  "version": 1,
+  "version": 2,
   "lockedOn": "2026-12-15",
-  "decision": "D-099",
+  "decision": "D-105",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
   "records": null,
   "layout": {
     "files": [
+      "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php",
       "web/wp-content/themes/afoideli/inc/tile-category.php",
       "web/wp-content/themes/afoideli/views/tile-category.php",
+      "web/wp-content/themes/afoideli/views/tile-category-card.php",
       "web/wp-content/themes/afoideli/assets/css/tile-category.css",
       "web/wp-content/themes/afoideli/assets/js/tile-category.js"
     ],
@@ -21,13 +23,87 @@
   "publish": {
     "requires": []
   },
+  "page": {
+    "type": "category",
+    "initial": [
+      "the head tags and structured data",
+      "the looks, the tabs with their counts, the offered groups' shortcuts",
+      "24 cards of each list (config/budgets.json, batch)",
+      "a plain link to the next page of each list",
+      "the closed sheet without choices"
+    ],
+    "onDemand": [
+      "the next batch of a list",
+      "the cards, counts and remaining choices of a selection",
+      "a group's choices, 200 at a time"
+    ],
+    "tests": [
+      "tests/php/tile-category.test.php",
+      "tests/wp/suites/tile-category.mjs"
+    ]
+  },
+  "listing": {
+    "family": "tile-category",
+    "category": "tiles",
+    "reads": {
+      "brand": [
+        "name"
+      ],
+      "collection": [
+        "id",
+        "slug",
+        "name",
+        "brand",
+        "category",
+        "sub",
+        "order",
+        "summary",
+        "media.card",
+        "colours[].id",
+        "colours[].base",
+        "colours[].name",
+        "colours[].swatch",
+        "colours[].status",
+        "surfaces[].id",
+        "surfaces[].name",
+        "formats",
+        "keyFacts[].label",
+        "keyFacts[].value"
+      ],
+      "product": [
+        "id",
+        "slug",
+        "name",
+        "brand",
+        "category",
+        "collection",
+        "type",
+        "order",
+        "imageMode",
+        "media.card",
+        "finishes[].id",
+        "finishes[].name",
+        "finishes[].group",
+        "finishes[].image",
+        "finishes[].separate",
+        "formats[].format",
+        "formats[].thickness",
+        "formats[].codes",
+        "gallery[].src",
+        "keyFacts[].label",
+        "keyFacts[].value"
+      ]
+    }
+  },
   "pins": {
-    "docs/locks/tile-category.md": "c3895285018d795b17b83f9cca7f05acf72133aa0be1f4ddc1c160430409518d",
-    "docs/design/pages/TILE_CATEGORY.md": "eaca431efd3f1e8411f59a749ff2089551208bbc194e39a697299008ff5fe644",
-    "web/wp-content/themes/afoideli/inc/tile-category.php": "ddb5b23f244fef381fa74a86b7293567c1580063f7a7cb17563a1ffe86772307",
-    "web/wp-content/themes/afoideli/views/tile-category.php": "8cf152095ff6b9e9284d0d5881e3d4cb152b9e8994cd480792a8c8bcd19e6516",
-    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "f45bfa84d5844b8352f5495972673055928f78a0702ca13e745bf569fb420b7d",
-    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "b136c589df17a4655618db87990881d4ba9b9cd0562ab091b05a0c577406751e"
+    "docs/locks/tile-category.md": "50d2e6b0f6e8694ede1a04363f6db4db6b375074cdfff7ed13ec44b15569d291",
+    "docs/design/pages/TILE_CATEGORY.md": "4fc2861c6aff4df51d24155955008fb96b97ce723a94a8c859ecc1232540f857",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "253862d1c5965a7f5b55898175b782ba9ca0166422c142b38b45a2cd4eb204d9",
+    "web/wp-content/themes/afoideli/inc/tile-category.php": "ff07c57971eac68ffcad4d703b31f97ee9cd055582acd152be83e57c8ffd2a68",
+    "web/wp-content/themes/afoideli/views/tile-category.php": "ca54497492f5df82a4737bd6a03235f4f579e4157e3ed1b9ae97c421db83b31c",
+    "web/wp-content/themes/afoideli/views/tile-category-card.php": "32ed99e97d4cb07a662b5371ebe61d485951c85d5ba9b746708fdb149fbf9036",
+    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "0da3f6d33d759484685399d06aff1173fa2e3acc65da90635011c894e0b81edd",
+    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "bdf41cccb5e62ec3967bd10e3834a9f64938ad35aa6c192212e627e3358d6019"
   },
   "history": [
     {
@@ -35,6 +111,12 @@
       "date": "2026-12-15",
       "decision": "D-099",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-15",
+      "decision": "D-105",
+      "note": "reads the shared listing system: a bounded first HTML, plain links to the rest, filters answered by the server (D-103, D-104)"
     }
   ]
 }

@@ -9,6 +9,52 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-105 · 2026-12-15 · The tiles category reads the listing tables: a bounded first HTML, the same page
+
+**Decided by the owner (D-103), built on the branch `perf/tile-category-listing`; awaiting the owner where marked.**
+The tiles category and its looks' pages now read the shared listing system (D-104). The design, the wording, the
+order, the addresses of the pages, the features and the filter rules are the approved ones (D-093 to D-099). The lock
+is pinned again on this entry as version 2.
+
+1. **What moved.** The rules of the page's cards, filters and order (D-094, D-096) are the same functions, moved from
+   `inc/tile-category.php` in the theme to the family's mapping in the plugin,
+   `inc/listing/families/tile-category.php`, where the import runs them once. The theme keeps the route, the head, the
+   labels and the markup; a card's markup is now its own file, `views/tile-category-card.php`, printed in the first
+   HTML and in every later answer. The mapping and the card partial join the lock's layout files.
+2. **Proved the same.** On all 24 pages (All and eleven looks, in both languages) the listing tables give the order of
+   every card, every list of choices in its order, every card's filter evidence and every colour's sample exactly as
+   the page on `main` printed them: 2,358 card placements compared, 0 differences. Each card's HTML is the same as on
+   `main` but for white space between tags. 1,440 random selections of filters and names, 60 on each page, give the
+   same counts, the same cards in the same order (on a later page of results too) and the same remaining choices as
+   the script on `main`. Screenshots of five pages at 390 and 1440 px differ by 0 pixels with the pictures stubbed.
+3. **The first HTML** holds 24 collections and 24 products (the budget file's `batch`), and none of the filters'
+   choices. `/categories/tiles/` went from 1,019,002 bytes (137,577 gzip) to 76,477 (14,309 gzip), from 721 queries to
+   18, from 699 record queries to none, from 40 MB of PHP memory at its peak to 6 MB. Bricklane, one collection, went
+   from 720 queries to 18.
+4. **Without script. Awaiting the owner on the wording.** Under each list a plain link, with the list's own words
+   («Περισσότερες συλλογές», «Περισσότερα προϊόντα») and the count «24 από 148», leads to the next page of that list
+   (D-104, point 7). Before, the page without script held all 699 cards and no such link. With script the link is the
+   design's «Περισσότερα» button and adds rows in place, as before.
+5. **What the script no longer does.** It compares nothing: a selection is answered by the server over every record of
+   the page. The choices of a group are fetched when the group is opened, 200 at a time, and searched on the server.
+   The photograph of a chosen colour, its alternative text and the article's address (`?cod=`) are worked out by the
+   server with the proposal's rule (`afoideli_tiles_dress()`); the block `tiles-photos` is gone from the page.
+6. **New states the design did not draw. Awaiting the owner.** While an answer is on its way the lists carry
+   `aria-busy` and look as they did. A request that fails shows «Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.»
+   ("Loading did not finish. Try again.") where the empty-results line stands, and keeps the cards. A later page of a
+   list is titled «Πλακάκια · Συλλογές, σελίδα 2 · Αφοί Δελή». These three wordings are the build's.
+7. **Back.** The selection, the open view and how far each list was opened are kept in the browser's history entry:
+   Back from a product returns to the same cards at the same place. Before, a reload or a Back without the browser's
+   page cache opened the page with no selection.
+8. **Structured data.** The `ItemList` lists the collections this page shows, each with its place in the whole list,
+   and `numberOfItems` is the whole list's length. Before, it listed all 148 on one page.
+9. **One difference from the owner's reference.** He named "Terracotta → Florim → Mattone returns 1 collection and 9
+   products". On `main` at `763fbe1`, with today's records, that selection gives 1 collection and 8 products, and the
+   page built here gives the same 8, by name: Modulo Listello, Onda 5, Onda 7, Spina, Tavella e Listello, L-shaped
+   element, Skirting board and Step. Intreccio and Tappeto hold «Cotone-Mattone» and «Mattone-Cotone», and Cubo
+   «Cotone-Rosato-Mattone», which are other colours of the list. The page is held to `main`'s behaviour, as he asked;
+   which of the two numbers he means is his to say.
+
 ## D-104 · 2026-12-15 · The shared listing system: prepared at import, read in bounded slices
 
 **Decided, awaiting the owner where marked.** Built on the branch `perf/catalogue-listings`, under D-103. It is the
