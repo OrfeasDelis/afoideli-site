@@ -118,6 +118,10 @@ collection, of every maker, is collected as the first part of the sanitary colle
 6. **Caption every room photograph**; one that names the piece and none of its finishes is shown with the collection.
 7. **Codes and sizes as printed**; a finish's own code in its `note`.
 8. **Every product of the series**, counted against the maker's list.
+9. **A product's own page** (`docs/locks/sanitary-product.md`, part 1; D-111): each part's finishes under their
+   heading; a photograph of a pair only where its caption names both finishes; the pieces that go with it only with a
+   source's proof. A tracing for «Try finishes» is Afoi Deli's, written in the sidecar's `products.items.*.preview`
+   with its front view named by file; it is never collected from a maker.
 
 ## Collecting a tap collection: every finish configuration
 

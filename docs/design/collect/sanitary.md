@@ -11,7 +11,7 @@ Cielo and holding for every sanitary maker (installation from the maker's words,
 heading, the maker's own round sample, a finish's photograph tied by evidence and checked against its caption, codes
 and sizes as printed), its facts, pictures and documents. Read it first. The section "Facts of the collection" below
 is kept as it was written, for its survey; where the two differ, the lock holds. The product's facts stay here until
-the product page is locked.
+the product page is locked; its draft lock, `docs/locks/sanitary-product.md` (D-111), already says what its page shows.
 
 The owner said sanitary "is quite complete information wise" (D-072). This file does not ask for anything to be
 collected again: it says what every sanitary collection and product must carry from now on, what the schema and the
