@@ -1,0 +1,113 @@
+# Itaca · Wall-hung rimless WC · ITVSK
+
+## 1. Summary
+
+**sanitary-product** · GPT · 16 December 2026 · [Ceramica Cielo Itaca](../../../../content/products/ceramica-cielo-itaca-wall-hung-rimless.json)
+
+> Ok thats the one. Lets move on to the sanitary ware product page, use the Itaca wall hung wc as an example
+
+The page opens on the **Agave** photograph. The installation, dimensions and article code sit beside the piece. All 21 of this WC's finishes fit in three rows on a wide screen. Choose **Lino** for its own photograph, or **Talpa** for its actual sample alongside a labelled reference view. The technical files open when requested.
+
+[Opening view](screens/opener-el.jpg) · [Lino](screens/lino-en.jpg) · [All names](screens/names-en.jpg) · [Talpa and files](screens/reference-el.jpg) · [Enquiry](screens/enquiry-el.jpg)
+
+| Greek • 390 px | English • 390 px |
+| --- | --- |
+| ![Phone, Greek](screens/phone-el.jpg) | ![Phone, English](screens/phone-en.jpg) |
+
+![Desktop, Greek](screens/desktop-el.jpg)
+
+Run `npm run preview` on this branch for [Greek](http://localhost:3205/proposals/sanitary-product/) or [English](http://localhost:3205/proposals/sanitary-product/en.html?fin=terre-ln). The automatic WordPress preview uses the existing theme. This folder contains the working design.
+
+## 2. The visitor
+
+A buyer wants to see whether this wall-hung WC will fit and how its finish looks. An architect may already know ITVSK and want the drawing. The main action is **asking about this model in the chosen finish**. A customer can also save different finishes separately.
+
+## 3. Sections, in reading order
+
+| Section | Visitor question | Content and source | When missing | Phone |
+| --- | --- | --- | --- | --- |
+| Trail and identity | Which piece is this? | Category, collection, linked brand, type, model and the fixing kit mentioned in summary. Save uses the shared shortlist. | A publishable model needs an identity, type, maker and photograph. Omit an absent summary. | The heading comes before the photograph. |
+| Gallery | What does this finish look like? | Four gallery images, thumbnails, enlargement and arrows. Only a verified caption links a photograph to a finish. Choosing a named view selects that finish. | Use the standard view and the maker's sample with a reference label. A failed image gets the theme placeholder. Keep the name if a sample fails. | Swipe horizontally or use thumbnails and arrows. Keep normal vertical scrolling. |
+| Facts | What size and reference should I specify? | Dimensions and code from product keyFacts, designer from the collection credit. The maker prints 53 × 37 × 26 cm with height last. Copy the reference in one click. | Omit unrecorded fields and collapse an empty row. Give any weight, standard or caution its own space. | One row where space permits. Wrap at narrow widths. |
+| Finish | What can I choose on this WC? | Product finishes, in Cielo's three groups of 5, 6 and 10. Names expands the text beside the samples. A selected sample has an outline and its printed name. | Use the product code when a finish has no code. Without groups use one list. Without finishes omit the selector. | Groups stack. The last ten form two lines of five. |
+| Enquire and technical files | Can I request drawings or care instructions? | One enquiry action and a disclosure with four downloads, using their labels, types and request status. The technical sheet is first. | Omit absent files. Never make an on-request document a public download. | The file list opens in place. |
+| Related pieces | What goes with it? | Three linked records from related, each with its media.card, localized type, documented size, unambiguous code and save button. The bidet is the first piece. | No inferred pairings. Omit the entire row when empty. | Two per row. |
+| Enquiry | What will I send? | Shared compact form. The request names the product, code, finish and chosen files. It keeps existing text. | No invented code. The product still identifies the enquiry. | Shared stacked fields. |
+
+### Product and media rules
+
+- Use [the sanitary collection rule](../../collect/sanitary.md). Check every documented version, code, part, sample and photograph per product on each import. Keep combinations only where the maker confirms them. A collection palette does not establish a model's options.
+- ITVSK has **one ceramic selection** across the three headings. It has no finish-specific article codes. Agave is an editorial opening choice. It carries no claim of stock or maker preference.
+- **Before building**, reconcile the two saved numeric finish references with the source. Itaca's Lino and Agave fields point at 1 and 2, while their actual zero-based captioned gallery positions are **2 and 3**. This proposal explicitly binds `terre-ln` to the photograph ending in `7607-img-6.webp` and `terre-ag` to `8034-itaca-2.webp`. Neither the plain front view nor the unlabelled room view establishes a finish. Do not apply a blanket index offset.
+- The other 19 choices keep the original photograph unaltered and display a separate sample. A visitor can inspect a different neutral view without losing the choice. Save the verified photograph or the sample with the finish. Related links carry the selection only when the target product documents the same finish ID and sample.
+- The preferred routes are `/products/ceramica-cielo-itaca-wall-hung-rimless/` and `/en/products/ceramica-cielo-itaca-wall-hung-rimless/`. Preserve `?fin=` for sharing, language changes and saved choices. Keep one canonical per language. Exclude temporary selections from the sitemap. Build titles, metadata and product markup from visible, supported facts. Keep review indexing restrictions.
+- Send only the product's own content, small related cards and file labels. Prioritise the opening scene. Use responsive gallery, thumbnail, sample and card sizes in WordPress. Keep selections and form drafts in the browser.
+
+### Other records exercised with the same layout
+
+| Example | What changes |
+| --- | --- |
+| [Flaminia APP goclean AP118G](../../../../content/products/ceramica-flaminia-app-ap118g.json) | One photograph, 16 finish codes, weight, UNI EN 997, the maker's warning and two related seats. The finish changes the code used for copying, saving and requesting. Preserve the printed `AP118G.` for glossy white. Omit dimensions. |
+| [Cielo Teseo 140 wall-hung basin](../../../../content/products/ceramica-cielo-teseo-140-wall-hung-washbasin.json) | 27 finishes and three files. Without a recorded summary, dimensions, reference or related pieces, the choice follows the name directly. The number in the model name is not a measured specification. |
+
+## 4. Search and answers
+
+### Heading order inside main
+
+- H1 Itaca · Κρεμαστή λεκάνη rimless / Itaca · Wall-hung rimless WC
+  - H2 Φινίρισμα / Finish
+  - H2 Επιλέξτε το αρχείο που θέλετε να ζητήσετε. / Choose a file to request. (inside the disclosure)
+  - H2 Από τη συλλογή Itaca / From the collection Itaca
+    - H3 Κρεμαστό μπιντέ / Wall-hung bidet
+    - H3 Επικαθήμενος νιπτήρας / On-top washbasin
+    - H3 Νιπτήρας με κολώνα / Pedestal washbasin
+  - H2 Ρωτήστε για το Itaca · Κρεμαστή λεκάνη rimless / Ask about Itaca · Wall-hung rimless WC
+  - H2 Το αίτημά σας / Your enquiry (visually hidden in the shared form)
+
+| Question | Where answered | Record fields | In initial HTML? | If unknown |
+| --- | --- | --- | --- | --- |
+| What is the installation, brand and range? | Trail, maker and title | collection, brand, type, mounting, name | Yes | Show only stated facts. |
+| Which code and size? | Facts | keyFacts | Yes | Omit unverified measurements and codes. |
+| Who designed it? | Facts | collection.keyFacts and product.summary | Yes | Omit the credit. |
+| Is the seat included? | The description confirms a fixing kit only. | summary and scope where present | No seat claim | Ask the showroom. A seat care PDF proves no inclusion. |
+| Which finishes are documented? | Palette | finishes.name, group, swatch, note | Names and samples yes. Selection is interactive. | Retain a name without its sample. |
+| Is there a photograph in my finish? | Gallery and sample | gallery, captions, verified association | All four images yes. The selection updates the view. | Show a labelled reference and actual sample. |
+| Which files can I ask for? | Technical files | downloads.label, type, status | Yes | Omit the file. |
+| Which pieces pair with it? | Related pieces | related and referenced product records | Yes | Omit unsupported pairings. |
+| Can I save or request a finish? | Save, actions and enquiry | product identity, selected finish, code and enquiry | Form and links yes. Saving and prefilling require script. | The model is enough for a general enquiry. |
+
+Describe the WC and visible view in image alternatives. Name the finish only for the two verified photographs. Describe each related piece by its own type and view. Thumbnail buttons carry the view name. Their images and the swatches beside text have empty alternative text.
+
+## 5. What changed from the page as it stands, and why
+
+The photo and installation identify the product together. A single visible palette replaces repeated groups with individual expansion buttons. The file links fit in one disclosure. Product names stay plain until hover, focus or selection.
+
+| Greek | English |
+| --- | --- |
+| Κρεμαστή λεκάνη rimless · Με κιτ στερέωσης | Wall-hung rimless WC · With fixing kit |
+| Αποθήκευση · Στη λίστα | Save · Saved |
+| Φωτογραφίες · Μεγέθυνση · Κλείσιμο · Προηγούμενη φωτογραφία · Επόμενη φωτογραφία | Photographs · Enlarge · Close · Previous photo · Next photo |
+| Στον χώρο · Πρόσοψη · Ενδεικτική φωτογραφία · Εικόνα σε αναμονή | In context · Front view · Reference photo · Image pending |
+| Διαστάσεις · Κωδικός · Αντιγραφή κωδικού · Αντιγράφηκε · Σχεδιασμός | Dimensions · Code · Copy code · Copied · Design |
+| Φινίρισμα · Ονόματα · Βασικά χρώματα | Finish · Names · Essential colours |
+| Δεν βρέθηκε το φινίρισμα του συνδέσμου. Επιλέξτε από τα παρακάτω. | The linked finish was not found. Choose a finish below. |
+| Ρωτήστε μας · Τεχνικά αρχεία · Επιλέξτε το αρχείο που θέλετε να ζητήσετε. | Enquire · Technical files · Choose a file to request. |
+| Από τη συλλογή · Όλη η συλλογή | From the collection · View collection |
+
+## 6. Needs a field
+
+No new field for this WC. Cielo would need to confirm any seat, inclusion, measurements beyond those printed, or further finish photographs. For other products preserve the maker's part codes, version distinctions and evidence of inclusion. Afoi Deli may choose a preferred verified opening photograph per model. The two incorrect photograph references need a record correction before implementation.
+
+## 7. Rules this changes
+
+The family has no lock. Carry forward the owner's direction on product links as a narrow exception to the usual underlining rule. Related model names underline on hover, keyboard focus or selection. The stage uses 4:5 and short desktop windows limit its height to keep the WC and the controls in view. No shared component, theme file, lock or record changed.
+
+## 8. Questions for the owner
+
+None required for review.
+
+## 9. Not checked
+
+Local Chromium checks covered Greek and English at 320–1600 px, keyboard, touch emulation, reduced motion, disabled scripts, zoom and focus return, code copying, the shortlist, shared links, language changes, request drafts, missing images and unknown finish links. Tested all 21 Itaca, 16 APP and 27 Teseo choices in both languages. The two comparison records used temporary test renders. Automated accessibility checks covered the new page content in its initial and expanded states.
+
+Physical devices, Safari, Firefox, assistive technology, live email, WordPress integration, production metadata and hosting performance remain unverified. The existing destination pages can open in the preview. Keeping a finish on those pages requires their implementation to accept it.
