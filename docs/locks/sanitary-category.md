@@ -13,7 +13,7 @@ first HTML holds a batch of each list and plain links to the rest, and the serve
 | Records | None of its own (`records: null`, as the tiles and taps categories, D-062): it lists the collection records whose `category` is `sanitary` and their products, 4 and 51 on 15 December 2026 |
 | Pilot | The category, with Ceramica Cielo Itaca as the example collection (`docs/design/proposals/sanitary-category/NOTES.md`) |
 | Specification | `docs/design/pages/SANITARY_CATEGORY.md` |
-| Approved | The design: GPT's proposal, pull request #40, merged by the owner on 15 December 2026 at 22:16 Athens time ("Sanitary ware is ready to be built", D-101). The build, with the products' kind, mountings and sub-categories: pull request #41, merged by him on 15 December 2026 at 22:49 Athens time, merge commit `426983c`; his word after it, "Merged" (D-102) |
+| Approved | The design: GPT's proposal, pull request #40, merged by the owner on 15 December 2026 at 22:16 Athens time ("Sanitary ware is ready to be built", D-101). The build, with the products' kind, mountings and sub-categories: pull request #41, merged by him on 15 December 2026 at 22:49 Athens time, merge commit `426983c`; his word after it, "Merged" (D-102). The revision of the finish samples: GPT's proposal #51, merged by him on 16 December 2026 at 21:35 Athens time, built on D-108 |
 
 **What rests on his merge, not on his words.** Pull request #41 left these points to him and said that each is built
 as described until he says otherwise. He merged it without answering them, so his merge approved them as built. None
@@ -49,7 +49,7 @@ until the sanitary collection and product pages have locks. This page reads:
 | The category, a sub-category, the trail | The terms of `content/taxonomy/categories.json` | – | – | The term in the language | The family does not answer; the pack's page stays |
 | A collection card | `media.card`, `brand`, `name`, key fact «Designer», `summary`, `colours[].swatch` | The series page | As the collection's own page | A name and a brand | Each part left out; the picture's placeholder |
 | A product card | `media.card`, `imageMode`, `name`, `type`, key facts «Code» or «Article codes», «Dimensions» | The product page and its sheet | `products[]` of `collected.json` | A name, a brand | Each part left out; never a part's measure |
-| The finish list and the Finish filter | `finishes[].name`, `.swatch`, `.group`, `.note` | The product's finish chart | `products[].finishes[]`, `products.finishGroups` | – | The name without a sample; no list |
+| The finish list and the Finish filter | `finishes[].name`, `.swatch`, `.group`, `.note` | The product's finish chart; the sample is the maker's own picture of the finish, as its site shows it (D-108) | `products[].finishes[]`, `products.finishGroups` | – | The name without a sample; no list |
 | Type | `type[lang]` | The maker's menu or type line | `products[].type`, the sidecar's glossary | – | Left out of the filter |
 | Kind | `kind` (D-100) | The product's name, menu or sheet | `products.items.*.classification.kind`, with a proof printed in `collected.json` | – | Left out; the product stays in All |
 | Mounting | `mounting[]` (D-100) | The same | `products.items.*.classification.mounting` | – | Left out; a cabinet's installation is never the basin's |
@@ -75,6 +75,15 @@ As the specification's "Sections, in reading order". All opens on Collections, a
 two sections swap their order in the HTML with it. A page that holds no product shows the empty state alone. Each list
 holds its first 24 cards and, under them, a plain link to its next page (part 4); a product's finishes are a
 disclosure whose chart is asked when it is opened.
+
+### Finish samples
+
+Every sample is the maker's own picture of the finish (`swatch`), drawn whole in a circle: the 1:1 frame clipped at
+half its width, the picture enlarged 1.05 times so that the white margin of the maker's file falls outside it, the file
+unchanged (D-108). This holds for every maker: Ceramica Cielo's round samples are the reference, and a new maker's
+files are measured before its collection is published (each is a disc reaching the edges of a square with white
+corners, as Cielo's and Flaminia's are). A sample is never painted, never a room photograph, never another maker's.
+Cards, product pictures and every other control keep their shapes.
 
 ### What may differ between two pages of the family
 
