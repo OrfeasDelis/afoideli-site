@@ -194,7 +194,7 @@
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       },
-      "image": 1
+      "image": 2
     },
     {
       "id": "ceramic-av",
@@ -205,7 +205,7 @@
         "el": "Φινιρίσματα κεραμικού νιπτήρα",
         "en": "Ceramic washbasin finishes"
       },
-      "image": 2
+      "image": 3
     },
     {
       "id": "ceramic-mu",
@@ -516,7 +516,7 @@
         "el": "Φινιρίσματα ξύλινου επίπλου",
         "en": "Wooden cabinet finishes"
       },
-      "image": 3
+      "image": 4
     },
     {
       "id": "wooden-cabinet-rn",
