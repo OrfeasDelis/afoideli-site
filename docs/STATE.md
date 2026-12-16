@@ -1,5 +1,17 @@
 # State
 
+Updated 2026-12-16 at 23:59 Athens time, on the branch `sanitary-collection-build`, pull request #53, stacked on #52:
+**the sanitary collection page is built, steps 2 to 6, for the owner** (D-109). One template draws
+`/collections/<slug>/` and `/en/collections/<slug>/` for every sanitary collection, from GPT's design #49: the room,
+the identity with the save +, the installation rows, the finish palette by material with every maker's round sample,
+the Collection and Brand choices, the search by code, the products with their codes and files, the collection's
+disclosure and the request band. The page reads its own record and a bounded slice of the family's listing tables;
+every selection is answered by the server; a collection with more than 24 products has `/page/2/` by a plain link.
+His answer of the session: «Όλα τα είδη υγιεινής» and the two choices lead to the category page, or another
+collection's page keeping the installation and finish. Itaca's 16 finish photographs were each one place off and are
+corrected by their captions. The sanitary rules learned on Cielo are the lock's part 1. Its lock is the open draft,
+`docs/locks/sanitary-collection.md`. The paragraph below is the state before it, kept as written.
+
 Updated 2026-12-16 at 23:05 Athens time, on the branch `sanitary-category-finishes`: **every finish sample of the
 sanitary category is its maker's own picture, drawn round; the category's lock is pinned at version 3** (D-108). The
 owner merged the performance stack (#43 to #48) on 16 December between 08:14 and 08:54 Athens time, and GPT's three
@@ -157,6 +169,10 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 ## Done
 
+- **The sanitary collection page** (D-109), on `sanitary-collection-build`: the family's mapping and its PHP tests, the
+  shared listing system's `collection` page type and `grouped` facets, the theme's route, model, head, structured
+  data, enquiry names, view, card, sheet and script, the specification, the draft lock with the sanitary rules learned
+  on Cielo, the WordPress suite; Itaca's 16 finish photographs corrected by their captions.
 - **The sanitary category's round samples** (D-108), on `sanitary-category-finishes`: #51's two lines in the family's
   sheet, the specification's "Finish samples", the lock's document, the lock pinned at version 3; the preview imports
   the four sanitary collections; `node_modules` untracked.
@@ -585,7 +601,14 @@ Say these plainly to the owner. None of them has run.
   WordPress 7.2 with MariaDB 10.11 and all 1,247 records: `npm run check`; `npm run test:wp` on the family; the four
   states of the page at 390 and 1440 px in both languages; the measurement (the HTML is byte for byte `main`'s, the
   sheet 40 bytes longer). **Not run:** a host, a page cache, a real phone, Safari, Firefox, a screen reader.
-- **The sanitary collection page** (#49): next, on its own branch, built and then locked.
+- **The sanitary collection page** (D-109), pull request #53, branch `sanitary-collection-build`, stacked on #52: for
+  the owner to look at in the preview and merge after #52; then its lock is pinned in a pull request of its own.
+  Checked on a local WordPress 7.2 with MariaDB 10.11 and all 1,252 records: `npm run check`; `npm run test:wp` on
+  every family (the shared listing code changed); the page beside the proposal at 390 and 1440 px in both languages,
+  in seven states (opening, «Με έπιπλο», the palette, Agave, a code, the viewer, show all), with no script error and
+  the proposal's counts in each; the four collections at 1440 px; the measurement (Itaca 108,183 bytes, 14,225 gzip,
+  24 queries, 3 record reads). **Not run:** a host, a page cache, a real phone, Safari, Firefox, a screen reader, an
+  enquiry sent by mail.
 - **The sanitary product page** (#50): after the collection page's lock is merged, since `npm run check` allows one
   draft lock at a time.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
@@ -799,10 +822,11 @@ one family at a time. Nothing in
 1. **The owner looks at the sanitary category's round samples and merges them** (D-108). The performance stack is
    merged (#43 to #48); on the first host: deploy in the runbook's order, `wp afd import`, `wp afd verify`, measure
    with `scripts/perf/measure.mjs` and hook the host's page cache to `afoideli_listing_published` (question 48).
-2. **Sanitary's collection page, then its product page** (#49, #50), rows 3 and 4 of `docs/design/CATEGORIES_PLAN.md`:
-   each built, previewed, merged by him and locked, in that order. The product page's lock takes `kind`, `mounting`
-   and `subs` into its `fields`, so that the coverage report measures them (D-100). The pilot's ten tap finish
-   photographs (D-075) still wait for his computer.
+2. **The sanitary collection page** (#53, D-109): he looks at the preview and merges it after #52; its lock is then
+   pinned (`npm run locks:pin -- sanitary-collection --decision=D-NNN --note="first lock"`) in a pull request of its
+   own. **Then the product page** (#50), row 4 of `docs/design/CATEGORIES_PLAN.md`, the same way; its lock takes
+   `kind`, `mounting` and `subs` into its `fields`, so that the coverage report measures them (D-100). The pilot's ten
+   tap finish photographs (D-075) still wait for his computer.
 3. **Furniture's three families**, rows 5 to 7, the same way; designs can run ahead of builds.
 
 Also waiting: the open points of the tap collection (D-058, below), the taps category (D-068), the tile product
@@ -1020,6 +1044,13 @@ Staging does not block the design work.
     as `main` (D-106, D-107). (f) The taps collections' list filled when the filters open (D-106). (g) Which page
     cache the host will run, so its purge is hooked. (h) The largest paint on a phone: compression on the host, the
     frame's assets and smaller pictures for cards are outside these families and need his decision to take up.
+
+49. **The sanitary collection page's build** (D-109, point 2), each built and listed in #53, each his to change: the
+    order of a collection's products (one of each installation in turn) and of the collections; a card named by its
+    type or its name; sizes «53 × 37 × 26 cm» with the record's decimal mark; the collection's own photographs before
+    its products'; a finish's own code on the card; the other key facts in the collection's list; a maker's choice
+    opening its page. Also: the collection page type's budgets, still placeholders (`"measured": false`), to be set
+    on staging; a mounting for a built-in bath (`docs/design/collect/sanitary.md`, proposal 5).
 
 ### Questions of the tap collection's build (D-050 to D-057)
 

@@ -9,6 +9,74 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-109 · 2026-12-16 · The sanitary collection page, installation first, and the sanitary rules learned on Cielo
+
+**Decided by the owner**, as D-108 quotes: he merged GPT's design of the sanitary collection page, #49, on 16 December
+2026, with his brief that the proposal quotes: "In general make the browsing feel more natural. The main browsing
+anchor is type of installation, then finish, then collection, then brand" and "i think i dont want the product
+type/names underlined, they should be underlined when hovered or selected". The proposal's companion view compares
+all four collections on a page of its own; asked in the session what the collection page's «Όλα τα είδη υγιεινής» and
+its Collection and Brand choices should open, he chose "Category page (Recommended)": "Link opens
+/categories/sanitary/ (or the fixture's sub-page, e.g. Washbasins). Choosing another collection opens its page keeping
+installation + finish. Category stays as locked + #51."
+
+Built in pull request #53, the family's own; its lock, `docs/locks/sanitary-collection.md`, is a draft until he merges
+it, and is pinned in a pull request of its own after (`docs/page-workflow.md`, step 7).
+
+1. **The page reads like the other listings (D-103).** A sanitary collection's page reads its own record and lists its
+   products from listing tables the import prepares with a mapping of its own,
+   `inc/listing/families/sanitary-collection.php`: each collection is a page of the family (`sub` is its id), the whole
+   category is the page `''` the script asks which other collections and makers hold a selection. Installation
+   (`fit`, from `kind` and `mounting`, D-100), finish (one choice per name within a material) and code are answered by
+   the server over every product; the first HTML holds one batch (24) with a plain link to the next,
+   `/collections/<slug>/page/<n>/`. The shared listing system gains three things for it, each tested:
+   - a mapping's `page_type` may be `collection`, whose budgets are the collection page type's
+     (`inc/listing.php`); `npm run locks:check` lets a lock whose page is a collection have records of its own and
+     a `listing` (`scripts/lib/locks/listing.ts`, `RECORD_PAGE_TYPES`), where a listing has none;
+   - a facet may be `grouped`: its choices keep their group (a finish's material) beside their words in any order, as
+     `group` order does (`inc/listing-build.php`);
+   - the theme's filter `afoideli_listing_cards_html` prints the family's product cards.
+   Measured on the local site with every record: Itaca 108,183 bytes (14,225 gzip), 24 queries, 3 record reads (the
+   collection and the band's two showrooms), within the collection page type's placeholders; the page type stays
+   `"measured": false` until the owner sets its budgets on staging (`docs/rules/performance.md`).
+2. **What the build decided where the proposal did not, awaiting the owner:**
+   - «Όλα τα είδη υγιεινής», and «Όλες» or «Όλα» in the two choices, open the category, or the chosen fixture's
+     sub-category; another collection opens its page with `#fit=<key>&finish=<key>`, which that page and the other
+     language read; a maker opens its page. The companion view is not built.
+   - The collections in the Collection choice follow the category's order (`order`, then the most products, then the
+     name): Itaca, App, Enjoy, Teseo, where the proposal listed Itaca, Enjoy, Teseo, App.
+   - A collection's products: one of each installation in turn, each installation's by `order`, then those that print a
+     code, then the name; complementary pieces last. The proposal's static order is not a rule (its notes: "Afoi Deli
+     owns the grouping and initial product order"). Itaca opens on the floor-standing WC where the proposal opens on
+     the wall-hung one.
+   - A card is named by its record: its `type` where the collection's types are all printed and tell its products
+     apart (Itaca), else its `name` (App, Enjoy, Teseo). The proposal's shortened names («Κρεμαστή λεκάνη rimless»)
+     are its own words and are not taken.
+   - A size printed «cm 53 x 37 x 26 h» is shown «53 × 37 × 26 cm», as the proposal shows it; the record's decimal
+     mark is kept («65.5»), where the proposal wrote «65,5».
+   - The room shows the collection's own photographs first (hero, portraits, wide, gallery), then up to three of its
+     products' room photographs whose caption names the piece and none of its finishes. A photograph with no caption
+     takes «Η συλλογή …» / «… in context», the proposal's words; Itaca's hero keeps its record's caption.
+   - The palette's order: by material, then the collection's chart within the material its heading names, then the
+     products' order. It gives the proposal's order on Itaca exactly.
+   - A finish's own code (Flaminia's, in `finishes[].note`) replaces the card's code while that finish is chosen.
+   - The collection's other key facts (Itaca's «Κεραμικά φινιρίσματα · 27») join the facts list of «Η συλλογή».
+   - A file whose `status` is `available` is a link to it; today every sanitary file is a request.
+   - Every maker's sample is trimmed as Cielo's (D-108), where the proposal's sheet trimmed Cielo's alone.
+3. **Itaca's finish photographs, corrected by their captions.** Its 16 `finishes[].image` were each one place off in
+   `gallery` (the proposal's notes found it): each now names the picture whose English caption names that finish,
+   and no other («Wall-hung WC, rimless, Agave»); the 128 cabinet's Rovere sbiancato names «Freestanding washbasin in
+   Avena, cabinet in Rovere sbiancato»; the pedestal's Polvere, which two pictures name, the first. Itaca is kept by
+   hand (its record's `unknown`), so the nine files are changed by hand. Every sanitary finish photograph now matches
+   its caption (16 of 16); no other maker's positions changed.
+4. **The sanitary rules, with Cielo as the reference**, are part 1 of the collection's lock: installation from the
+   maker's words, a finish's part and material from its heading, the maker's own round sample, only the finishes a
+   product lists, a finish's photograph tied by evidence and checked against its caption, a product's captioned room
+   photograph as the collection's, codes and sizes as printed, every product of the series. `docs/design/collect/
+   sanitary.md` points to it for the collection and keeps the product's facts until the product page is locked.
+5. **Not built:** a mounting for a built-in bath (the vocabulary has none, so «Εντοιχιζόμενες» cannot show); the
+   companion view; image sizes per card (the picture store serves one size).
+
 ## D-108 · 2026-12-16 · Every sanitary finish is its maker's round sample; the category page first
 
 **Decided by the owner.** He merged GPT's three sanitary designs on 16 December 2026 within half a minute: #49,
