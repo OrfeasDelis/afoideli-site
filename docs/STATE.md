@@ -1,5 +1,19 @@
 # State
 
+Updated 2026-12-16 at 23:05 Athens time, on the branch `sanitary-category-finishes`: **every finish sample of the
+sanitary category is its maker's own picture, drawn round; the category's lock is pinned at version 3** (D-108). The
+owner merged the performance stack (#43 to #48) on 16 December between 08:14 and 08:54 Athens time, and GPT's three
+sanitary designs at 21:35: #49, the collection page (Itaca, installation first); #50, the product page (Itaca's
+wall-hung WC, and Itaca 128 with a basin and a cabinet chosen apart); #51, the category's revision (round samples).
+He asked for them to be built and locked one family at a time, the category's revision first, then the collection
+page, then the product page, each with a preview for his approval before its merge. This branch is the first: the two
+lines of #51's sheet in `assets/css/sanitary-category.css`, the specification's and the lock's words, the lock pinned
+on D-108, the four sanitary collections added to the preview (`blueprint.json`), and the `node_modules` link a
+session committed by mistake on `perf/build-rules`, untracked (`.gitignore` now ignores the name, file or folder).
+Asked where the collection page's «Όλα τα είδη υγιεινής» and its Collection and Brand choices lead, he chose "Category
+page": the category page as locked, with #51; another collection's page keeping the installation and finish. The
+collection page is built next, on its own branch. The paragraph below is the state before it, kept as written.
+
 Updated 2026-12-16 at 02:10 Athens time, on the branch `perf/build-rules`: **the performance upgrade is built and is
 five pull requests, for the owner to merge in order** (D-103): #43 the shared listing system (D-104), #44 the tiles
 category (D-105), #45 the taps category (D-106), #46 the sanitary category (D-107), and this branch, the rules for
@@ -143,6 +157,9 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 ## Done
 
+- **The sanitary category's round samples** (D-108), on `sanitary-category-finishes`: #51's two lines in the family's
+  sheet, the specification's "Finish samples", the lock's document, the lock pinned at version 3; the preview imports
+  the four sanitary collections; `node_modules` untracked.
 - **The sanitary category page's lock** (D-102), on `sanitary-category-lock`: completed on the form and pinned at
   version 1.
 - **The sanitary category page's build and its data** (D-100, D-101), pull request #41, merged by the owner on
@@ -318,6 +335,7 @@ Phase 2 were built ahead: verify, retire and the redirects.
 
 | Check | Result |
 | --- | --- |
+| The sanitary category's round samples (D-108), on `sanitary-category-finishes`, 16 December 2026: a local WordPress 7.2, MariaDB 10.11, Polylang free, `WP_ENVIRONMENT_TYPE` staging, all 1,247 records (1,247 created, 0 failed; a second import 0 created, 0 updated; `wp afd verify` passes with its one warning), Chrome 158 without a window | `npm run check`: 1,252 records, 7 locks with no problems, 99 test files and 1,482 tests, 47 PHP tests pass. `npm run test:wp -- --only=sanitary-category`: 90 checks pass on `main` and on the branch. The theme's sheet is the proposal's sheet but for its note (compared by `diff`). Every `.tone` drawn at 390 and 1440 px in both languages has `border-radius: 50%` and `scale(1.05)`: the opening state, the Finish group open, Agave chosen, a finish chart; no script error. ITVSK's chart in English at 390 px beside the proposal's screenshot `itaca-en.jpg`: the same samples, names and headings. `/categories/sanitary/` 95,564 bytes (11,985 gzip), 26 queries, none reading a record, as on `main`; the sheet 13,234 → 13,274 bytes. The 109 sample files the sanitary records name, fetched and measured: each a disc reaching the edges of a square with white corners |
 | The sanitary category's build (D-100, D-101), on `sanitary-category-build`, 15 December 2026: a test site (WordPress 7.2, SQLite, Polylang free, `WP_ENVIRONMENT_TYPE` staging, all records: 1,247 created, 0 failed; a second import 0 created, 0 updated; `wp afd verify` passes with its one warning), Chromium 1243 without a window | `npm run check`: 1,252 records, 7 locks with no problems (`sanitary-category` a draft), 98 test files and 1,467 tests pass. `php -l` on the four new or changed theme files and the plugin: no errors. The PHP log: nothing from the new code |
 | Every page of the family, both languages | `/categories/sanitary/` 4 and 51, Toilets 3 and 12, Bidets 3 and 5, Washbasins 4 and 26, all 200 from the template; Bathtubs 200 with the empty state; `/categories/sanitary/nope/` Not found |
 | Beside the proposal (`npm run preview`), Greek at 1440 and 390 px | All: 1,933 px tall on both sides at 1440 px; 2,210 against 2,177 at 390 px. Toilets: 2,920 against 2,954 at 1440 px (no sample line). The 4 collections in the proposal's order; the 51 products the same set, in its order but for Teseo 75 and 140 (D-101, point 3); Toilets' 12 and Bidets' 5 in its order. Type: 32 Greek and 35 English lines, the proposal's; Finish 51 choices, the proposal's names; Kind 6, Mounting 8 (the proposal's 6 and the records' two more) |
@@ -562,15 +580,14 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-- **The performance upgrade** (D-103, D-104): this branch, `perf/catalogue-listings`, and the branches stacked on it.
-  Run on a local WordPress 7.2 with MariaDB 10.11 and all 1,247 records: `npm run check`; every PHP file through
-  `php -l`; `wp afd import` twice, the second 0 created and 0 updated; `wp afd verify`; `npm run test:wp`. **Not run:**
-  any host, any page cache, staging (there is none), the GitHub job "WordPress" (it runs first on this pull request),
-  a real phone, Safari, Firefox, a screen reader.
-
-- **The sanitary category's lock**, branch `sanitary-category-lock` (D-102): for the owner to read and merge. It
-  changes no page: the lock's document and pins, the specification's status line, the plan, the locks' README, this
-  file. The build, #41, was merged by him at 22:49.
+- **The sanitary category's round samples** (D-108), branch `sanitary-category-finishes`: for the owner to look at in
+  the preview and merge. The lock is pinned in it, version 3, so no lock pull request follows. Checked on a local
+  WordPress 7.2 with MariaDB 10.11 and all 1,247 records: `npm run check`; `npm run test:wp` on the family; the four
+  states of the page at 390 and 1440 px in both languages; the measurement (the HTML is byte for byte `main`'s, the
+  sheet 40 bytes longer). **Not run:** a host, a page cache, a real phone, Safari, Firefox, a screen reader.
+- **The sanitary collection page** (#49): next, on its own branch, built and then locked.
+- **The sanitary product page** (#50): after the collection page's lock is merged, since `npm run check` allows one
+  draft lock at a time.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
 
@@ -779,16 +796,13 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-0. **The owner reads and merges the performance upgrade's pull requests in their order** (D-103): #43, #44, #45, #46,
-   then the rules. Each family's lock is already pinned in its own pull request, so no lock pull request follows.
-   After the merges, on the first host: deploy in the runbook's order, `wp afd import`, `wp afd verify`, then measure
-   with `scripts/perf/measure.mjs` and hook the host's page cache to `afoideli_listing_published`.
-   His to answer, question 48 below. The steps below follow.
-1. **The owner reads the sanitary category's lock and merges it.** Done: #42, D-102.
-2. **Sanitary's two other families**, rows 3 and 4 of `docs/design/CATEGORIES_PLAN.md`: the collection and the product
-   page, designed by GPT with messages 3 and 4 of the plan, then built and locked. The product page's lock should take
-   `kind`, `mounting` and `subs` into its `fields`, so that the coverage report measures them (D-100).
-   The pilot's ten finish photographs (D-075) still wait for his computer.
+1. **The owner looks at the sanitary category's round samples and merges them** (D-108). The performance stack is
+   merged (#43 to #48); on the first host: deploy in the runbook's order, `wp afd import`, `wp afd verify`, measure
+   with `scripts/perf/measure.mjs` and hook the host's page cache to `afoideli_listing_published` (question 48).
+2. **Sanitary's collection page, then its product page** (#49, #50), rows 3 and 4 of `docs/design/CATEGORIES_PLAN.md`:
+   each built, previewed, merged by him and locked, in that order. The product page's lock takes `kind`, `mounting`
+   and `subs` into its `fields`, so that the coverage report measures them (D-100). The pilot's ten tap finish
+   photographs (D-075) still wait for his computer.
 3. **Furniture's three families**, rows 5 to 7, the same way; designs can run ahead of builds.
 
 Also waiting: the open points of the tap collection (D-058, below), the taps category (D-068), the tile product
