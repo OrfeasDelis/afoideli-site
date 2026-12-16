@@ -8,6 +8,13 @@
   const site = window.AFD;
   const pending = one(".ic-intro").dataset.pending;
   if (site?.saved?.store) {
+    // Reuse the card's save icon and its pressed state on the collection heading.
+    const save = one(".ic-save");
+    const plus = one(".ad-savebtn.site-savebtn .ad-icon");
+    if (save && plus && !one(".ad-icon", save)) {
+      save.classList.add("site-savebtn");
+      save.append(plus.cloneNode(true));
+    }
     for (const button of all('[data-afd="SaveToggle"]')) button.hidden = false;
   }
 

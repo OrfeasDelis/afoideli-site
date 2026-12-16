@@ -9,9 +9,15 @@
 
 > i think i dont want the product type/names underlined, they should be underlined when hovered or selected
 
+> Also the "save me" ribbon, needs to be a + symbol. It is a signature of our website identity.
+>
+> Also we will use the official scrapped images for the cielo finishes. All finished should be round same to the collections before, and same to the ones cielo shows in its website. This will apply to all sanitary ware, cielo is the base of comparison
+
+The collection and every product use the same **+** to save. Round photographs show the maker’s finish in the palette, the preview strip and the selected sample.
+
 Choose **Νιπτήρες → Με έπιπλο** in a single click. Itaca has six matches. Open **Όλα τα είδη υγιεινής** to see all eight, or choose Teseo to see its two. Finish, collection and brand follow in that order. Product details open on demand.
 
-[All four categories, Greek](screens/opener-el.jpg) · [Across collections, English](screens/desktop-en.jpg) · [Wall-mounted WC in Agave](screens/agave-el.jpg) · [Code search on a phone](screens/codes-el.jpg) · [Request for ITVSK](screens/enquiry-el.jpg)
+[All four categories, Greek](screens/opener-el.jpg) · [Across collections, English](screens/desktop-en.jpg) · [Wall-mounted WC in Agave](screens/agave-el.jpg) · [Code search on a phone](screens/codes-el.jpg) · [Round Cielo finishes](screens/finishes-el.jpg)
 
 | Itaca • Greek | Itaca • English |
 | --- | --- |
@@ -56,6 +62,8 @@ The companion uses the four sanitary collections [Itaca](../../../../content/col
 - **Photo check before import.** All 16 numeric Itaca finish image references disagree with the captions at those zero-based positions. For [ITVSK](../../../../content/products/ceramica-cielo-itaca-wall-hung-rimless.json), index 2 is Lino and index 3 is Agave. The proposal uses 15 independently captioned ceramic scenes. The remaining wood association needs verification. Where there is no verified scene, the card retains its labelled reference photo. Do not shift every maker's indexes.
 
 ### Build
+
+Use the official finish photographs collected from each manufacturer and stored in the catalogue. For Cielo use the round sample from the record’s `swatch` field. Keep the highlights, shading and wood grain visible. Trim just the narrow white margin in the browser. Use the same round frame for every sanitary ware maker, always with that maker’s own sample. Keep the finish name if the image is missing. Never substitute a painted colour, a room photo or another maker’s material.
 
 These are static examples with 18 and 51 product cards. For WordPress keep the D-107 indexed listing, server-side counts and filtering before pagination, bounded HTML, ordinary links to further batches and both language routes. Preserve the installation and finish across scopes. Keep temporary filter selections out of the sitemap. Serve correctly sized card crops and swatches, prioritising the opening photograph. Recheck query and performance budgets on staging.
 
@@ -116,6 +124,8 @@ No new field for the installation rows. Makers must supply missing bath records,
 
 ## 7. Rules this changes
 
+The owner extends the [design rules](../../../rules/design.md) for round collection finishes to every sanitary ware sample, including the comparison view, filters and compact strips. This replaces the default square swatch outside the collection page. Other images and cards keep their geometry. The collection save action now uses the same plus as product cards, an exception to reserving the plus on text buttons for opening controls. It turns to × when saved, alongside the updated label and pressed state.
+
 The owner requested an exception to the usual underlined links in the [accessibility rules](../../../rules/accessibility.md) and [design rules](../../../rules/design.md) for product names. Keep the existing keyboard focus ring and keep text links for navigation, makers and files underlined.
 
 The collection has no lock. The comparison is a demonstration inside this proposal. Adopting it for the [locked sanitary category](../../../locks/sanitary-category.md) would change the subcategory line, separate type, kind and mounting controls, filter order and More filters panel. It would also replace the two views, card sizing control and default sort in this example. Preserve the category URLs, pagination and empty-bath indexing rule in a build. No lock, theme, shared component or record changed here.
@@ -125,6 +135,8 @@ The collection has no lock. The comparison is a demonstration inside this propos
 None required to review. The only grouping judgement for floor-mounted basins is to show pedestal and freestanding together, with the individual model still named.
 
 ## 9. Not checked
+
+Checked round samples in both languages on the Itaca and comparison pages in Chromium. Verified the plus on the collection and product cards, adding a selection, removing it and choosing a finish.
 
 Verified the revised underlines in both languages on Itaca and the comparison page in Chromium at 1440 px with a mouse and keyboard and at 390 px with touch emulation. Checked selecting and clearing an installation, saving and removing a product, and opening a gallery caption.
 
