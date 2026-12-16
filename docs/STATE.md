@@ -580,7 +580,7 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-- **The sanitary category's round samples** (D-108), branch `sanitary-category-finishes`: for the owner to look at in
+- **The sanitary category's round samples** (D-108), pull request #52, branch `sanitary-category-finishes`: for the owner to look at in
   the preview and merge. The lock is pinned in it, version 3, so no lock pull request follows. Checked on a local
   WordPress 7.2 with MariaDB 10.11 and all 1,247 records: `npm run check`; `npm run test:wp` on the family; the four
   states of the page at 390 and 1440 px in both languages; the measurement (the HTML is byte for byte `main`'s, the

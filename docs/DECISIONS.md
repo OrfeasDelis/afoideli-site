@@ -60,6 +60,10 @@ own, after this one.
    collection and product pages; until now it imported none, and those addresses showed nothing of the category. This
    adds four collections to the list of D-034, D-057, D-067 and D-098; the landing page stays the pilot.
 
+**Built and pinned.** Pull request #52, branch `sanitary-category-finishes`. The family's sheet, the specification and
+the lock's document changed, so the lock is pinned as version 3 on this entry; its merge approves the page and the
+lock together, as for D-105 to D-107.
+
 ## D-107 · 2026-12-16 · The sanitary category reads the listing tables: a bounded first HTML, the same page
 
 **Decided by the owner (D-103), built on the branch `perf/sanitary-category-listing`; awaiting the owner where
