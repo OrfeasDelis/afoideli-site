@@ -2,7 +2,17 @@
 
 ## 1. Summary
 
-**sanitary-category** · GPT in Codex · 15 December 2026 · Based on main at `710553e`
+**sanitary-category** · GPT in Codex · 16 December 2026 · Finish revision from main at `56f26ac`
+
+> Also the "save me" ribbon, needs to be a + symbol. It is a signature of our website identity.
+>
+> Also we will use the official scrapped images for the cielo finishes. All finished should be round same to the collections before, and same to the ones cielo shows in its website. This will apply to all sanitary ware, cielo is the base of comparison
+
+Use round samples in the Finish filter, card strips and full charts for every sanitary ware maker. The save buttons on both kinds of card already use the shared **+**. Keep those controls as they are.
+
+This revision changes only the sample framing in the approved design. The screenshots use the original category proposal, including its illustrative classifications. The existing [category specification](../../pages/SANITARY_CATEGORY.md) and [lock](../../../locks/sanitary-category.md) remain authoritative for current product mapping, labels, filtering and pagination. Keep the current WordPress implementation of those features when applying the visual change.
+
+**Original brief and revisions from 15 December 2026**
 
 > Design the sanitary ware category page. Family: `sanitary-category`. Pages: `/categories/sanitary/` and `/en/categories/sanitary/`, with its sub-categories (WC and bidets, washbasins, baths). Example: the whole category, with Ceramica Cielo Itaca (`ceramica-cielo-itaca`) as the example collection. Branch: `design/sanitary-category-gpt`. What to collect: `docs/design/collect/sanitary.md` (the page has no records of its own: it shows what the collection and product records hold).
 >
@@ -18,7 +28,7 @@
 
 > Type and finish should be more visible as actions to select for a user. Mount and kind will also be a major filter role, will we finalize those as we scrape? Also add a bathtub category. Also seperate toilets from bidet
 
-Type, Finish, Kind and Mounting each open in one click above the cards. Finish shows actual samples even when closed. More filters opens maker, collection and search in place as on Taps. Each sample photograph fills its square.
+Type, Finish, Kind and Mounting each open in one click above the cards. Finish shows actual samples even when closed. More filters opens maker, collection and search in place as on Taps. Each sample photograph fills its circle.
 
 Toilets and Bidets now have separate pages. Bathtubs stays visible even while empty. Kind, Mounting and the two new product groupings are **samples pending verification**. Agree the fields before scraping, capture the facts with each product, and verify the current 51 as well. See section 6.
 
@@ -96,7 +106,7 @@ The taxonomy provides names and slugs, never product membership. On a populated 
 
 Within a group any checked choice qualifies. Across groups **one product must satisfy all choices**. Count a product once even if two parts match. Keep a collection only when it has a matching child. The counts beside options reflect the other groups. Omit these counts for the two makers and in the two-column phone finish list. Search within the long lists changes the visible choices only. Removing chips, clearing or switching views never changes the source order.
 
-Use the same square frame on cards, in the finish filter and in each product chart. Centre the supplier photograph at 2.4× inside the frame and clip the overflow. This keeps white margins and the rim of the round sample outside the square, retains wood grain and shows both halves of a split finish. Keep the original file and its name. Recheck the framing for new sources.
+Use a round frame for every finish in the filter heading, its choices, collection and product cards, selected previews and full charts. Use each maker’s own collected material photograph for the exact finish, with Cielo as the visual reference. Clip the corners of the 1:1 frame at 50% radius. The current samples use a slight 1.05× enlargement to clear the white margin while keeping the highlights, grain and both halves of a split finish. Keep the original file unchanged. Check new suppliers for different margins. If an image is unavailable, keep its name and omit the sample.
 
 The default strip previews up to five evenly spaced entries in record order. For filtered results the strip uses matching product samples, including cabinet finishes outside the series ceramic chart. A name match means at least one listed part has that finish. It makes no promise about a combination of parts or an exact photographic match.
 
@@ -152,7 +162,7 @@ The bath preview replaces the lists, filters and item dialog with an H2 saying t
 - The compact text navigation, card sizing and tabs follow the approved tile category. The proposal loads that existing stylesheet and scopes its additions to `.sanitary`. There are no edits to the locked family or shared frame.
 - Type and Finish now sit beside Kind and Mounting above the cards. More filters retains the Taps layout. The long lists for type and finish have their own search and scroll area.
 - Toilets and Bidets now have separate destinations. A visible Bathtubs link opens a clear empty state.
-- Samples fill each square edge to edge so adjacent colours and textures are easier to compare.
+- Round samples preserve the maker’s photographed surface and edge shading at every size.
 - Each product can reveal its own sample chart without leaving the grid. A single named finish narrows the available products and brings the relevant swatch onto their cards.
 
 ### Interface wording for approval
@@ -203,9 +213,13 @@ All proposed data belongs to source records and the import process. No new categ
 
 ## 7. Rules this changes
 
-The compact category layout follows the approved tile category precedent, with the inline filter layout from Taps. Relative to the general design rules, collection cards start four across on desktop and square on phones, and the size controls allow other column counts. The desktop grid uses the tighter category row spacing. These choices keep the four series together and make the controls familiar. No shared rule or existing lock file changes. There is no sanitary category lock yet. The owner’s revised navigation supersedes the combined WC and bidet label and the usual omission of empty categories for Bathtubs. This proposal leaves the shared taxonomy, collector and theme untouched.
+The owner requested a visual exception to the general square swatch rule (`radius-none`) for every sanitary ware finish. For the [sanitary category lock](../../../locks/sanitary-category.md), this affects the appearance of the samples in section 1’s collection cards, finish list and Finish filter, and section 4’s initial previews, selected samples and on-demand charts. The lock does not prescribe their shape. The 1:1 dimensions, source fields, counts, loading, fallbacks and save actions all stay the same. Keep cards, product photos and other controls in their existing shapes.
+
+The compact category layout follows the approved tile category precedent, with the inline filter layout from Taps. Relative to the general design rules, collection cards start four across on desktop and square on phones, and the size controls allow other column counts. The desktop grid uses the tighter category row spacing. These choices keep the four series together and make the controls familiar. No shared rule or existing lock file changes. The owner’s revised navigation supersedes the combined WC and bidet label and the usual omission of empty categories for Bathtubs. This proposal leaves the shared taxonomy, collector and theme untouched.
 
 ## 8. Questions for the owner
+
+No new questions for this change. The original classification questions below are retained for context. See the current category lock for the decisions in use.
 
 - Should seats and toilet fittings also appear under Toilets, bidet fittings under Bidets and basin fittings under Washbasins? For now they remain in All.
 - Should a basin with a cabinet also appear under a plain washbasin filter, or remain a separate kind? The sample keeps the two separate.
@@ -213,6 +227,8 @@ The compact category layout follows the approved tile category precedent, with t
 
 ## 9. Not checked
 
-Chromium checked all ten snapshots at 320, 360, 390, 600, 760, 761, 980, 1050, 1051, 1320 and 1440 px. Both main pages were checked against the records for all 51 product destinations, complete type lines, photos and 1,122 finish names, IDs and sample paths. Opened all 51 charts in both languages and verified all 19 Itaca routes per language on the preview server. Checked the visible controls and inline panels on every populated page, all five language pairs, separate toilet and bidet examples, and the empty Bathtubs route. Also exercised keyboard tabs, group and panel dismissal, dialog focus, Escape and backdrop, multi-maker choice, zero results, clear and remove, code search, type plus finish, sample controls, load more, grid sizing, saved toggles, reduced motion and both main pages with script off. Screenshots use the actual picture-store files cached for this run.
+For the finish revision, local Chromium checks covered Greek and English, 390 and 1440 px, round framing in the filter and card previews, the 21-sample Itaca chart, Escape and saving with the shared plus button. The eight refreshed screenshots use the original picture-store files cached locally. No WordPress build was changed or tested for this revision.
+
+During the original review, Chromium checked all ten snapshots at 320, 360, 390, 600, 760, 761, 980, 1050, 1051, 1320 and 1440 px. Both main pages were checked against the records for all 51 product destinations, complete type lines, photos and 1,122 finish names, IDs and sample paths. Opened all 51 charts in both languages and verified all 19 Itaca routes per language on the preview server. Checked the visible controls and inline panels on every populated page, all five language pairs, separate toilet and bidet examples, and the empty Bathtubs route. Also exercised keyboard tabs, group and panel dismissal, dialog focus, Escape and backdrop, multi-maker choice, zero results, clear and remove, code search, type plus finish, sample controls, load more, grid sizing, saved toggles, reduced motion and both main pages with script off. Screenshots use the actual picture-store files cached for this run.
 
 Still pending are physical touch devices, Safari, Firefox, a screen reader, editorial and rights sign-off, the missing classifications, verified finish photographs, and WordPress integration including non-pilot routes, email, search indexing and production speed. The screenshots are design review material.
