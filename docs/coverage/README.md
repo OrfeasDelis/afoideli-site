@@ -1,4 +1,4 @@
-> Made on 15 December 2026 from the records of commit 1999136 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 16 December 2026 from the records of commit 44de85d by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Coverage: what each record lacks for its page
 
@@ -54,3 +54,7 @@ npm run coverage -- --since=origin/main        what changed against another comm
 npm run coverage -- --json                     the whole result, for a tool or a scraping agent
 npm run coverage -- --write                    write this folder again
 ```
+
+## Listings
+
+[What each category page's cards and filters read, and the categories with no listing yet](listings.md).

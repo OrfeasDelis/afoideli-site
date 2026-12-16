@@ -53,9 +53,10 @@ the catalogue as it is, imported through `wp afd import --dir` into a site of it
 From 699 to 6,480 cards the branch's first HTML grew by 8% and its queries from 18 to 26 (the looks' terms; the count
 does not depend on the number of records).
 
-## Measured: 20,000 tile products
+## 20,000 tile products: not reached
 
-In `docs/perf/2026-12-16-scale.md`, with the pull request that carries the rules.
+The import of the 20,000 copy did not finish; what was measured instead, 8,647 products, and why, is in
+`docs/perf/2026-12-16-scale.md`.
 
 ## Synthetic: Chrome on a stated phone profile
 

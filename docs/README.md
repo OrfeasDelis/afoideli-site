@@ -21,3 +21,4 @@ The full design with its reasons and sources is the
 [architecture blueprint](https://claude.ai/artifact/FgWPymdSDnEtPJXDEzaAMA) of December 2026. It is a document
 outside this repository and is not kept up to date; where it and `architecture.md` differ, `architecture.md` is
 right.
+- [`rules/performance.md`](rules/performance.md): how every page loads and is checked (D-103); [`listing-guide.md`](listing-guide.md): three worked examples; [`perf/`](perf/): the measurements.

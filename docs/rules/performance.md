@@ -151,4 +151,6 @@ revised, by the owner's decision, in its own pull request.
 | `product-sheet` | Reads the product's record, its collection's and the related records | Declare `page`; bound related lists; measure |
 | `tap-collection` | Reads the collection's and every product's record | Declare `page`; bound the configurator's data; measure |
 | `tap-product` | Reads the product's record with every finish configuration | Declare `page`; fetch large option sets on demand; measure |
+| The frame's shared assets | Every page loads three style sheets (173 KB uncompressed), five fonts and the frame's scripts, and fetches 36 KB of interface words (`data/messages-<lang>.json`) | Measure on a host with compression; load per section what a section uses; the largest paint on a phone profile misses 2.5 s today (`docs/perf/2026-12-15-tile-category.md`) |
+| The picture store | Serves one size of each picture: a card downloads a file made for a full-width view (9 pictures, 1.56 MB, on a phone's first screen of the tiles page) | Card, swatch, gallery and detail sizes, when the store is settled (`docs/STATE.md`) |
 | The frame, the home, search, the brand and showroom pages of the pack | Drawn from the theme's pack: fixed data built before the import | When each is ported out of the pack, as a family under these rules |
