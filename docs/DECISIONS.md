@@ -9,6 +9,73 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-106 · 2026-12-16 · The taps category reads the listing tables: a bounded first HTML, the same page
+
+**Decided by the owner (D-103), built on the branch `perf/tap-category-listing`; awaiting the owner where marked.**
+The taps category now reads the shared listing system (D-104). The design, the wording, the order, the address of the
+page, the features and the filter rules are the approved ones (D-060 to D-068). His words for this family: "Preserve
+standalone products without a collection, use shortcuts, code and finish search, automatic tab behavior and product
+links", and of the data: "Keep tap finish configurations and the matching photos of each exact fitting." The lock is
+pinned again on this entry as version 2.
+
+1. **What moved.** The rules of the page's cards, facts, filters, search, use pictures and order (D-061, D-063, D-065)
+   moved from the theme's model in `inc/tap-category.php` to the family's mapping in the plugin,
+   `inc/listing/families/tap-category.php`, where the import runs them once. The filters are the page's, card-wide:
+   one row for each product with its maker, its collection and every use it names. The field «Κωδικός ή φινίρισμα»
+   reads each product's `data-find` terms and its reference, made keys by the script's own rule. The theme keeps the
+   route, the head, the labels (the filter groups' names now the mapping's) and the markup; a card is its own file,
+   `views/tap-category-card.php`, printed in the first HTML and in every later answer. The mapping and the card join
+   the lock's layout files. Nothing of the product page, its finish configurations or its photographs changes: the
+   import writes them as before, and this page reads none of them.
+2. **Three small additions to the shared engine** (`inc/listing.php`, `inc/listing-build.php`), used by no other
+   family and leaving the tiles family as it was: `through`, a kind matched through another (under a selection a
+   collection shows when one of its products matches, with how many do, the approved rule); `values_from`, a given
+   order of choices worked out at import (the collection list in the collections' order); `exact_search`, search keys
+   compared byte for byte, because the tables' collation holds «σ» and «ς», and «ss» and «ß», for one letter where
+   `main`'s script did not.
+3. **Proved the same.** Both lists crawled by their plain links in both languages: 524 card placements, each of the 6
+   collections and 256 products once, in `main`'s order, each card's HTML as on `main` but for white space and the
+   save toggle's index (its place in this page's own islands). 2,000 random selections, 500 a language on each of two random seeds, of uses, makers,
+   collection and typed codes, finishes and names, alone and together, give the same counts, the same products in the
+   same order (on a later page of results too), the same collections and the same «N από M προϊόντα» as `main`'s
+   script on `main`'s page: 0 differences. Screenshots of the opening state and of the Products view at 390 and 1440 px,
+   in both languages, differ by 0 pixels from `main` with the pictures stubbed. In Chrome at 1440 and 390 px, 64
+   checks: each shortcut (basin 104, shower 56, bath 44, bidet 9), two uses together, a maker, the collection list,
+   «50 02 E804F» finding 5002E804F, «Μαύρο ματ» 34, the standalone R96545 with no collection and «Τα προϊόντα που
+   βρέθηκαν δεν ανήκουν σε συλλογή.», a typed code moving to Products, a product link opening its page, More five
+   times with none twice, fast typing ending on the last text, Back keeping the selection, the saved list on a card
+   that arrived later, a failed request, the page with script off and with the family's scripts blocked, no script
+   error.
+4. **The first HTML** holds 6 collections and 24 products (the budget file's `batch`) and no collection option.
+   `/categories/taps/` went from 632,750 bytes (43,850 gzip) to 78,505 (11,449 gzip), from 11 queries to 26 (none
+   reading a record before or after; the rest are the makers' terms for the sentence's links and the listing tables),
+   from 14 MB of PHP memory at its peak to 6 MB, and its warm time to the first byte (p75) from 129 ms to 57 ms. The
+   English page: 600,247 bytes (41,823 gzip) to 73,045 (10,553), 123 ms to 53 ms. A selection is answered by the server
+   in 50 ms at p95 in Greek and 30 ms in English (75 selections each); before, the browser compared the cards it held.
+5. **Without script. Awaiting the owner on the wording.** Under each list a plain link with the list's words and its
+   count leads to its next page: «Περισσότερα προϊόντα» and «24 από 256» to `/categories/taps/products/page/2/`, and
+   so to page 11; for the collections «Περισσότερες συλλογές» (a new wording, the tiles category's) to
+   `/categories/taps/page/2/`, shown only when there are more than 24. Before, the page without script held all 262
+   cards and no such link. With script the link is the design's «Περισσότερα προϊόντα» button and adds twelve in
+   place, as before; it keeps the button's look (one line of the family's sheet takes off a link's arrow).
+6. **New states the design did not draw. Awaiting the owner.** While an answer is on its way the lists carry
+   `aria-busy` and look as they did. A request that fails shows «Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.»
+   ("Loading did not finish. Try again.") where the empty-results line stands, and keeps the cards. A later page of a
+   list is titled «Μπαταρίες · Προϊόντα, σελίδα 2 · Αφοί Δελή», and its description ends «Προϊόντα, σελίδα 2.». The
+   collection list holds «Όλες οι συλλογές» alone until the filters first open, then every collection, fetched 200 at a
+   time: it grows with the catalogue. The makers and the uses are printed whole, as short lists, at most 60 each.
+7. **Back.** The pressed uses, the makers, the collection, the typed text, the open view and how far each list was
+   opened are kept in the browser's history entry: Back from a product returns to the same cards. Before, a Back
+   without the browser's page cache opened the page with no selection.
+8. **Structured data.** The `ItemList` lists the collections this page shows, each at its place in the whole list,
+   and `numberOfItems` is the whole list's length: on the first page today the same six as before.
+9. **Differences from `main`, intended.** The makers' checkboxes, the use buttons (`data-choice`, added) and the
+   collection options carry the server's stable ids rather than the records' ids; a card's save toggle is numbered
+   within its page or its answer. A card that arrives later takes its save toggle's item from its answer. The products'
+   «Περισσότερα» is a link rather than a button, and under the products a link and «24 από 256» show without script,
+   where `main` hid them. A selection typed with «σ» does not find «ς», as on `main`; the database alone would have
+   found it. No unintended difference was found.
+
 ## D-105 · 2026-12-15 · The tiles category reads the listing tables: a bounded first HTML, the same page
 
 **Decided by the owner (D-103), built on the branch `perf/tile-category-listing`; awaiting the owner where marked.**

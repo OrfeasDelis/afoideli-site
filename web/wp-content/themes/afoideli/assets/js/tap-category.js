@@ -1,18 +1,33 @@
 /*
  * The taps category page (docs/design/pages/TAP_CATEGORY.md), loaded on that family's pages only, after the theme's
- * scripts (inc/tap-category.php). It is the approved proposal's script, docs/design/proposals/tap-category/proposal.js,
- * on the template's markup (its prefix `tc` written `tcat`). It enhances the two complete lists the server sends; it
- * holds no word or number of its own but "×" on a chip, reads the words it shows from the page, and leaves the saved
- * list to the theme. Two changes from the proposal: a card opens its own page (the proposal's in-page previews are not
- * ported), and the field «Κωδικός ή φινίρισμα» searches each product card's `data-find`, which the server fills from the
- * record. Where the page has no maker or collection choice (fewer than two), the script does without it.
+ * scripts and the shared listing client (inc/tap-category.php). It is the approved proposal's script,
+ * docs/design/proposals/tap-category/proposal.js, on the template's markup (its prefix `tc` written `tcat`), with one
+ * change of 16 December 2026 (D-106): the page no longer holds every card. The server sends a bounded batch of each list
+ * and answers each selection with the approved rule, over every record of the page: which products match (any chosen
+ * maker, any pressed use, the collection, the typed code or finish), which collections hold one and how many, and the
+ * counts. This script asks (assets/js/catalogue-listing.js) and draws; it compares nothing itself.
+ *
+ * What it keeps of the approved script: twelve products, then «Περισσότερα προϊόντα» adds twelve, focus on the first
+ * added; a pressed use and a typed code move to Products; «Τα προϊόντα που βρέθηκαν δεν ανήκουν σε συλλογή.» while
+ * Collections shows none; the chips; Escape and Enter close the filters. It holds no word or number of its own but "×"
+ * on a chip: the words it repeats are the page's, every choice is the server's stable id, and the saved list is the
+ * theme's.
+ *
+ * Changes, each listed for the owner: «Περισσότερα» is a link to the next page of the list, which this script turns
+ * into the design's button; the collection list is fetched when the filters open; the selection, the open view and how
+ * far each list was opened are kept in the history entry, so Back returns to them; a request that fails says so and
+ * keeps what the page shows.
  */
 (() => {
   "use strict";
   const root = document.querySelector(".tcat");
-  if (!root) return;
-  const one = selector => root.querySelector(selector);
-  const all = selector => [...root.querySelectorAll(selector)];
+  const AFD = window.AFD;
+  if (!root || !AFD || !AFD.listing) return;
+  const one = (selector, node = root) => node.querySelector(selector);
+  const all = (selector, node = root) => [...node.querySelectorAll(selector)];
+  const client = AFD.listing(root);
+  const batch = Number(root.dataset.batch) || 24;
+  const failed = root.dataset.failed || "";
   const tabs = all('[role="tab"]');
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
   const uses = all(".tcat-use");
@@ -23,33 +38,65 @@
   const criteria = one("#criteria");
   const active = one(".tcat-active");
   const chips = one(".ad-chiprow");
-  const more = one("#more");
-  const bottom = one(".tcat-bottom");
-  const shown = bottom.querySelector(".ad-caption");
   const count = one("#count");
+  const empty = one("#empty");
+  const emptyWords = empty.textContent;
+  const unassigned = one("#unassigned");
   const removeWord = one("#clear").dataset.remove || "";
   const pageSize = 12;
   let limit = pageSize;
   let view = 0;
-  let matches = [];
+  let filtered = false;
 
-  // The words the page prints that the script repeats: "από" / "of" from the server, in a data attribute.
-  const of = bottom.dataset.of || "";
+  // The two lists: each with its grid, its cards on the page, its total for the selection and its «Περισσότερα».
+  const lists = ["collection", "product"].map((kind, i) => {
+    const panel = panels[i];
+    const bottom = one(`.tcat-bottom[data-kind="${kind}"]`, panel);
+    return {
+      kind, panel, bottom, grid: one(".ad-grid", panel), link: one(".ad-btn", bottom), shown: one(".ad-caption", bottom),
+      of: bottom.dataset.of || "", cards: [], total: Number(one("span", tabs[i]).textContent) || 0, start: 0, filling: false
+    };
+  });
+  const [collections, products] = lists;
+  // A page of a later list (…/products/page/2/) starts where its address says.
+  lists.forEach(list => {
+    const caption = parseInt(list.shown.textContent, 10);
+    const held = all("article", list.grid).length;
+    list.start = Number.isFinite(caption) ? Math.max(0, caption - held) : 0;
+  });
 
-  // Accept a pasted maker reference with or without spaces and punctuation, accents and case.
-  const norm = text => text.toLowerCase().normalize("NFD").replace(/[\p{M}\p{P}\p{S}\p{Z}\s]/gu, "");
-  const products = all("#products article").map(card => {
-    const { brand, set } = card.dataset;
-    const terms = (card.dataset.find || "").split(" | ").map(norm).filter(Boolean);
-    terms.push(norm(card.querySelector("h3").textContent));
-    return { card, brand, set, uses: (card.dataset.uses || "").split(" ").filter(Boolean), terms };
-  });
-  const collections = all("#collections article").map(card => {
-    const first = card.querySelector(".ad-facts li");
-    return { card, count: first, text: first ? first.textContent : "", total: first ? parseInt(first.textContent, 10) : 0 };
-  });
   const isOn = button => button.getAttribute("aria-pressed") === "true";
   const tabFocus = () => tabs[view].focus();
+
+  // A card as the page holds it. A card that arrived later gets its save toggle from the answer's own list.
+  function readCard(node, saves) {
+    const save = one(".ad-savebtn", node);
+    if (saves && save && AFD.saved) {
+      const props = saves[Number(save.dataset.afdI)];
+      if (props) AFD.saved.toggle(save, props);
+    }
+    const img = one(".ad-media img", node);
+    if (img && img.complete && !img.naturalWidth) pending(img);
+    return { node, link: one("h3 a", node) };
+  }
+  // The cards of an answer, as elements, with their save toggles.
+  function received(html) {
+    const parts = client.nodes(html);
+    const block = parts.find(node => node.matches("script.tcat-saves"));
+    let saves = [];
+    try { saves = block ? JSON.parse(block.textContent) : []; } catch { saves = []; }
+    return { nodes: parts.filter(node => node.matches("article")), saves };
+  }
+  for (const list of lists) list.cards = all("article", list.grid).map(node => readCard(node, null));
+
+  function selection() {
+    return {
+      use: uses.filter(isOn).map(button => button.dataset.choice),
+      maker: brands.filter(box => box.checked).map(box => box.value),
+      set: series && series.value ? [series.value] : [],
+      q: query ? query.value.trim() : ""
+    };
+  }
 
   function chip(text, remove) {
     const button = document.createElement("button");
@@ -64,73 +111,156 @@
     });
     chips.append(button);
   }
-
-  function showPage() {
-    matches.forEach(({ card }, i) => { card.hidden = i >= limit; });
-    bottom.hidden = matches.length === 0;
-    more.hidden = limit >= matches.length;
-    shown.textContent = Math.min(matches.length, limit) + " " + of + " " + matches.length;
+  function drawChips() {
+    chips.replaceChildren();
+    for (const button of uses.filter(isOn)) chip(button.innerText.trim(), () => button.setAttribute("aria-pressed", "false"));
+    for (const box of brands.filter(box => box.checked)) chip(box.nextElementSibling.textContent, () => { box.checked = false; });
+    if (series && series.value) chip(series.selectedOptions[0].textContent, () => { series.value = ""; });
+    if (query && query.value.trim()) chip(query.value.trim(), () => { query.value = ""; });
+    active.hidden = !chips.childElementCount;
   }
 
-  function update(reset = true) {
-    const makers = brands.filter(box => box.checked);
-    const chosen = uses.filter(isOn);
-    const term = query ? norm(query.value) : "";
-    const set = series ? series.value : "";
-    const found = new Map();
-    if (reset) limit = pageSize;
-    matches = [];
-    for (const product of products) {
-      const match = (!makers.length || makers.some(box => box.value === product.brand))
-        && (!chosen.length || chosen.some(button => product.uses.includes(button.dataset.use)))
-        && (!set || set === product.set)
-        && (!term || product.terms.some(text => text.includes(term)));
-      if (match) {
-        matches.push(product);
-        if (product.set) found.set(product.set, (found.get(product.set) || 0) + 1);
-      } else {
-        product.card.hidden = true;
+  // How many products show: the limit, never more than the list holds from where it starts.
+  const wanted = () => Math.min(products.total - products.start, limit);
+
+  function showProducts() {
+    const want = wanted();
+    products.cards.forEach((card, i) => { card.node.hidden = i >= want; });
+    products.bottom.hidden = products.total === 0;
+    products.link.hidden = products.start + limit >= products.total;
+    products.shown.textContent = (products.start + Math.min(Math.max(want, 0), products.cards.length)) + " " + products.of + " " + products.total;
+    if (want > products.cards.length) fill(products);
+  }
+  function showCollections() {
+    collections.cards.forEach(card => { card.node.hidden = false; });
+    const held = collections.start + collections.cards.length;
+    collections.bottom.hidden = held >= collections.total;
+    collections.shown.textContent = held + " " + collections.of + " " + collections.total;
+  }
+
+  // Appends the next batch of a list until it holds what it should show (for the collections: the next batch asked).
+  async function fill(list, more = false) {
+    if (list.filling) return;
+    list.filling = true;
+    list.grid.setAttribute("aria-busy", "true");
+    try {
+      while ((list === products ? wanted() > list.cards.length : more) && list.start + list.cards.length < list.total) {
+        more = false;
+        const answer = await client.ask({ ...selection(), views: list.kind, offset: list.start + list.cards.length, limit: batch }, "more-" + list.kind);
+        const part = answer && answer.views && answer.views[list.kind];
+        if (!part || !part.count) break;
+        const { nodes, saves } = received(part.html);
+        for (const node of nodes) {
+          node.hidden = list === products;
+          list.grid.append(node);
+          list.cards.push(readCard(node, saves));
+        }
       }
+    } catch {
+      count.textContent = failed;
     }
-    showPage();
-    const filtered = makers.length || chosen.length || set || term;
-    let sets = 0;
-    for (const { card, count: line, text, total } of collections) {
-      const n = found.get(card.dataset.set) || 0;
-      if (line) line.textContent = n && n < total ? n + " " + of + " " + text : text;
-      card.hidden = filtered ? n === 0 : false;
-      if (!card.hidden) sets++;
-    }
-    const counts = [sets, matches.length];
+    list.filling = false;
+    list.grid.removeAttribute("aria-busy");
+    if (list === products) showProducts();
+    else showCollections();
+    remember();
+  }
+
+  function render() {
+    const counts = lists.map(list => list.total);
     tabs.forEach((tab, i) => {
       tab.setAttribute("aria-selected", String(view === i));
       tab.tabIndex = view === i ? 0 : -1;
       tab.querySelector("span").textContent = counts[i];
       panels[i].hidden = i !== view;
     });
-    chips.replaceChildren();
-    for (const button of chosen) chip(button.innerText.trim(), () => button.setAttribute("aria-pressed", "false"));
-    for (const box of makers) chip(box.nextElementSibling.textContent, () => { box.checked = false; });
-    if (set) chip(series.selectedOptions[0].textContent, () => { series.value = ""; });
-    if (query && query.value.trim()) chip(query.value.trim(), () => { query.value = ""; });
-    active.hidden = !chips.childElementCount;
-    one("#empty").hidden = matches.length > 0;
-    one("#unassigned").hidden = view !== 0 || sets > 0 || !matches.length;
+    showProducts();
+    showCollections();
+    empty.textContent = emptyWords;
+    empty.hidden = products.total > 0;
+    unassigned.hidden = view !== 0 || collections.total > 0 || !products.total;
     count.textContent = [
       ...[...chips.children].map(node => node.textContent),
       tabs[view].firstChild.textContent.trim() + " " + counts[view],
-      ...(!counts[view] ? [one(matches.length ? "#unassigned" : "#empty").firstChild.textContent.trim()] : [])
+      ...(!counts[view] ? [(products.total ? unassigned : empty).firstChild.textContent.trim()] : [])
     ].join(" · ");
+    remember();
   }
 
-  one("#unassigned button").addEventListener("click", () => {
+  // Asks the server for the selection's cards and totals; both lists start again from their first card. Stale answers
+  // never arrive here (the client drops them).
+  async function refresh() {
+    const picked = selection();
+    for (const list of lists) list.grid.setAttribute("aria-busy", "true");
+    let answer = null;
+    let broken = false;
+    try {
+      answer = await client.ask({ ...picked, views: "collection,product", offset: 0, limit: batch });
+    } catch {
+      broken = true;
+    }
+    if (!answer && !broken) return false;
+    for (const list of lists) list.grid.removeAttribute("aria-busy");
+    if (broken) {
+      empty.textContent = failed;
+      empty.hidden = false;
+      count.textContent = failed;
+      return false;
+    }
+    filtered = picked.use.length > 0 || picked.maker.length > 0 || picked.set.length > 0 || picked.q !== "";
+    for (const list of lists) {
+      const part = answer.views[list.kind];
+      const { nodes, saves } = received(part ? part.html : "");
+      list.grid.replaceChildren(...nodes);
+      list.cards = nodes.map(node => readCard(node, saves));
+      list.total = Number(answer.totals[list.kind]) || 0;
+      list.start = 0;
+    }
+    render();
+    return true;
+  }
+
+  function update(reset = true) {
+    if (reset) limit = pageSize;
+    drawChips();
+    for (const list of lists) list.grid.setAttribute("aria-busy", "true");
+    return refresh();
+  }
+
+  one("button", unassigned).addEventListener("click", () => {
     tabs[1].click();
     tabFocus();
   });
 
+  // The collection list, fetched once, when the filters first open: every collection of the page, a page at a time.
+  let seriesLoaded = null;
+  function loadSeries() {
+    if (!series || seriesLoaded) return seriesLoaded;
+    seriesLoaded = (async () => {
+      const chosen = series.value;
+      const options = [];
+      let total = Infinity;
+      while (options.length < total) {
+        const answer = await client.ask({ group: "set", goff: options.length }, "series");
+        if (!answer || !answer.group) throw new Error("no list");
+        total = answer.group.total;
+        if (!answer.group.choices.length) break;
+        options.push(...answer.group.choices);
+      }
+      const first = series.options[0];
+      series.replaceChildren(first, ...options.map(choice => new Option(choice.text, String(choice.id))));
+      series.value = chosen;
+    })().catch(() => {
+      seriesLoaded = null;
+      count.textContent = failed;
+    });
+    return seriesLoaded;
+  }
+
   function expand(open) {
     filters.setAttribute("aria-expanded", String(open));
     criteria.hidden = !open;
+    if (open) loadSeries();
   }
   function apply() {
     expand(false);
@@ -149,7 +279,7 @@
     panels[i].querySelector("h2").classList.add("ad-sr");
     tab.addEventListener("click", () => {
       view = i;
-      update(false);
+      render();
     });
     tab.addEventListener("keydown", event => {
       const targets = { ArrowRight: 1 - i, ArrowLeft: 1 - i, Home: 0, End: 1 };
@@ -168,7 +298,15 @@
   }
   filters.addEventListener("click", () => expand(criteria.hidden));
   criteria.addEventListener("input", event => {
-    if (event.target === query && query.value.trim()) view = 1;
+    if (event.target === query) {
+      // Typing waits a moment before it asks; the view and the chip follow the field at once.
+      if (query.value.trim()) view = 1;
+      limit = pageSize;
+      drawChips();
+      for (const list of lists) list.grid.setAttribute("aria-busy", "true");
+      client.later("query", refresh);
+      return;
+    }
     update();
   });
   criteria.addEventListener("keydown", event => {
@@ -183,28 +321,101 @@
     update();
     tabFocus();
   });
-  more.addEventListener("click", () => {
-    const first = matches[limit].card;
+
+  // «Περισσότερα προϊόντα» is the link to the next page of the list. Here it shows the next twelve in place.
+  async function moreProducts(event) {
+    event.preventDefault();
+    const from = limit;
     limit += pageSize;
-    showPage();
-    const link = first.querySelector("h3 a");
-    link.focus();
-    link.scrollIntoView({ block: "center" });
-    count.textContent = shown.textContent;
-  });
+    showProducts();
+    if (wanted() > products.cards.length) await fill(products);
+    const first = products.cards[from];
+    if (first) {
+      first.link.focus();
+      first.link.scrollIntoView({ block: "center" });
+    }
+    count.textContent = products.shown.textContent;
+    remember();
+  }
+  // «Περισσότερες συλλογές», where the page has more collections than one batch: the next batch in place.
+  async function moreCollections(event) {
+    event.preventDefault();
+    const from = collections.cards.length;
+    await fill(collections, true);
+    const first = collections.cards[from];
+    if (first) {
+      first.link.focus();
+      first.link.scrollIntoView({ block: "center" });
+    }
+    count.textContent = collections.shown.textContent;
+  }
+  for (const [list, run] of [[products, moreProducts], [collections, moreCollections]]) {
+    list.link.setAttribute("role", "button");
+    list.link.addEventListener("click", run);
+    list.link.addEventListener("keydown", event => {
+      if (event.key === " ") run(event);
+    });
+  }
 
   // A picture that fails to load shows the frame's placeholder with its words.
-  const pending = img => {
+  function pending(img) {
     const media = img.closest(".ad-media");
     if (!media) return;
     media.classList.add("ad-media--empty");
     media.replaceChildren(one("#pending").content.cloneNode(true));
-  };
+  }
   root.addEventListener("error", event => {
     if (event.target instanceof HTMLImageElement) pending(event.target);
   }, true);
   all("img").filter(img => img.complete && !img.naturalWidth).forEach(pending);
 
+  // The selection, the open view and how far each list is open, kept with this history entry.
+  function remember() {
+    client.save({
+      uses: uses.filter(isOn).map(button => button.dataset.use),
+      makers: brands.filter(box => box.checked).map(box => box.value),
+      set: series && series.value ? [series.value, series.selectedOptions[0].textContent] : null,
+      q: query ? query.value : "",
+      view,
+      limit,
+      collections: collections.cards.length,
+      filtered,
+      y: window.scrollY
+    });
+  }
+
+  // Back from a card's page, or a reload: the selection, the view and the opened rows of this history entry.
+  async function restore(saved) {
+    for (const button of uses) button.setAttribute("aria-pressed", String((saved.uses || []).includes(button.dataset.use)));
+    for (const box of brands) box.checked = (saved.makers || []).includes(box.value);
+    if (series && Array.isArray(saved.set)) {
+      if (![...series.options].some(option => option.value === saved.set[0])) series.append(new Option(String(saved.set[1]), String(saved.set[0])));
+      series.value = String(saved.set[0]);
+    }
+    if (query) query.value = saved.q || "";
+    view = saved.view === 1 ? 1 : 0;
+    drawChips();
+    const picked = selection();
+    if (saved.filtered || picked.use.length || picked.maker.length || picked.set.length || picked.q) {
+      if (!await refresh()) return;
+    } else {
+      render();
+    }
+    limit = Math.max(pageSize, Number(saved.limit) || pageSize);
+    if (Number(saved.collections) > collections.cards.length) await fill(collections, true);
+    render();
+    if (wanted() > products.cards.length) await fill(products);
+    if (saved.y) window.scrollTo(0, saved.y);
+  }
+
   root.classList.add("is-ready");
-  update();
+  const saved = client.load();
+  if (saved) {
+    try { history.scrollRestoration = "manual"; } catch { /* The browser places the page itself. */ }
+    restore(saved);
+  } else {
+    drawChips();
+    render();
+  }
+  addEventListener("pagehide", remember);
 })();

@@ -352,7 +352,8 @@ final class Afoideli_Listing_Builder {
 					}
 					// A group in a given order names its values' keys in that order; a value it does not name comes after.
 					$given = array();
-					foreach ( array_values( (array) ( $settings['values'] ?? array() ) ) as $at => $key ) {
+					$named = isset( $settings['values_from'] ) && is_callable( $settings['values_from'] ) ? call_user_func( $settings['values_from'], $context, $lang, $sub ) : ( $settings['values'] ?? array() );
+					foreach ( array_values( (array) $named ) as $at => $key ) {
 						$given[ afoideli_listing_choice_id( $family, $lang, $facet, (string) $key ) ] = $at;
 					}
 					usort(
