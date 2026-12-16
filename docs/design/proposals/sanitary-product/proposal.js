@@ -1,4 +1,4 @@
-/* A single ceramic finish per piece. Only caption-verified views carry a finish key. */
+/* One finish per part. Only caption-verified views carry a finish key. */
 (() => {
   "use strict";
   const page = document.querySelector("main.sp");
@@ -15,26 +15,46 @@
   const viewer = one(".sp-dialog");
   const full = one(".sp-full");
   const choices = all('input[name="finish"]');
+  const fit = one(".sp-fit");
+  const parts = fit ? ["basin", "cabinet"] : [];
+  const pair = {};
+  const nameOf = input => one(".sp-name", input.parentNode).textContent;
+  const matchesPair = shot => fit && parts.every(key => pair[key]?.value === shot.dataset[key]);
+  const partName = key => one("#" + key + "-title").textContent;
   const current = one(".sp-current");
   const names = one(".sp-names");
   const code = one("[data-code]");
   const baseCode = code?.textContent;
   let index = 0;
   let selected = choices.find(r => r.checked);
-  const finishName = () => selected?.parentNode.querySelector(".sp-name").textContent || "";
+  const finishName = () => {
+    if (!fit) return selected ? nameOf(selected) : "";
+    const material = one(".sp-group-name", pair.cabinet.closest(".sp-group")).textContent;
+    return partName("basin") + " · " + nameOf(pair.basin) + " / " +
+      partName("cabinet") + " · " + material + " · " + nameOf(pair.cabinet);
+  };
   const matches = id => choices.find(choice => choice.value === id);
 
   const site = window.AFD;
   const save = one(".sp-save");
   const model = site?.island(save)?.item;
   const warning = one(".sp-unavailable");
-  const query = () => selected ? "?" + new URLSearchParams({ fin: selected.value }) : "";
+  function query() {
+    if (fit) return "?" + new URLSearchParams(parts.map(key => [key, pair[key].value]));
+    return selected ? "?" + new URLSearchParams({ fin: selected.value }) : "";
+  }
 
   // A shortlist can contain two finishes of the same model independently.
   function syncSave() {
     if (!model || !site?.saved?.store) return;
     let item = model;
-    if (selected) {
+    if (fit) {
+      const own = shots.find(s => matchesPair(s) && !s.classList.contains("ad-media--empty"));
+      item = {
+        ...model, kind: "selection", id: [model.id, ...parts.map(key => pair[key].value)].join("-"),
+        href: model.href + query(), sel: finishName(), image: own?.href || model.image
+      };
+    } else if (selected) {
       const own = shots.find(s => s.dataset.finish === selected.value && !s.classList.contains("ad-media--empty"));
       const sample = one(".sp-sample img", selected.parentNode);
       item = {
@@ -77,7 +97,7 @@
     const count = String(index + 1).padStart(2, "0") + " / " + String(shots.length).padStart(2, "0");
     for (const label of all("[data-count]")) label.textContent = count;
     const missing = shot.classList.contains("ad-media--empty");
-    const fallback = !linked && !!selected;
+    const fallback = fit ? !matchesPair(shot) : !linked && !!selected;
     const label = missing ? one(".sp-sheet").dataset.pending
       : fallback ? shot.dataset.subject + " · " + caption.dataset.fallback : shot.dataset.subject;
     // Separate the manufacturer's sample from the neutral photograph.
@@ -110,6 +130,92 @@
       }
     }
   }
+  // The working preview layers the two actual samples over a separate neutral view.
+  // Never apply them to the maker's gallery or save a simulation as a photograph.
+  function setView(preview) {
+    const pinned = !fit.hidden && !preview && matchMedia("(max-width: 760px)").matches;
+    fit.hidden = !preview;
+    track.hidden = preview;
+    one("figcaption", gallery).hidden = preview;
+    if (pinned && gallery.getBoundingClientRect().top < 0) gallery.scrollIntoView({ block: "start" });
+    for (const button of all("[data-view]")) {
+      button.setAttribute("aria-pressed", String(preview === (button.dataset.view === "fit")));
+    }
+  }
+
+  function applyPair(remember, preview) {
+    for (const key of parts) {
+      const radio = one('input[name="' + key + '"]:checked');
+      pair[key] = radio;
+      for (const label of all('[data-value="' + key + '"]')) label.textContent = nameOf(radio);
+      const layer = one('[data-layer="' + key + '"]');
+      const sample = one(".sp-sample:not([hidden]) img", radio.parentNode);
+      const wood = radio.value.startsWith("wooden-cabinet-");
+      layer.classList.toggle("sp-grain", wood);
+      if (!sample) layer.replaceChildren();
+      else if (one("img", layer)?.src !== sample.src) {
+        if (wood) {
+          const panel = document.createElement("span");
+          panel.append(sample.cloneNode());
+          layer.replaceChildren(panel, panel.cloneNode(true), panel.cloneNode(true));
+        } else layer.replaceChildren(sample.cloneNode());
+      }
+    }
+    const photo = shots.findIndex(s => matchesPair(s) && !s.classList.contains("ad-media--empty"));
+    const ready = !one(".sp-elevation > img").hidden && all(".sp-mask:has(img)").length === parts.length;
+    one('[data-view="fit"]').disabled = !ready;
+    show(photo < 0 ? reference : photo);
+    setView(ready && (preview || photo < 0));
+    if (remember) {
+      warning.hidden = true;
+      const url = new URL(location.href);
+      for (const key of parts) url.searchParams.set(key, pair[key].value);
+      url.hash = "";
+      history.replaceState(history.state, "", url);
+    }
+    for (const link of all(".fb-footer-lang a, a[data-pair-link]", document)) link.search = query();
+    syncSave();
+    if (generated) request("", false);
+    // Keep the active swatch below the pinned preview on a phone.
+    if (remember && !fit.hidden && matchMedia("(max-width: 760px)").matches && getComputedStyle(gallery).position === "sticky") {
+      const active = document.activeElement;
+      if (active?.closest(".sp-option") && active.getBoundingClientRect().top < gallery.getBoundingClientRect().bottom) {
+        active.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    }
+  }
+
+  function startPair() {
+    const params = new URL(location.href).searchParams;
+    for (const key of parts) {
+      const values = params.getAll(key);
+      const radios = all('input[name="' + key + '"]');
+      const radio = values.length === 1 && radios.find(r => r.value === values[0]);
+      if (radio) radio.checked = true;
+      else if (values.length) warning.hidden = false;
+      for (const input of radios) {
+        input.hidden = false;
+        input.addEventListener("change", () => applyPair(true, !fit.hidden));
+        input.addEventListener("click", () => {
+          if (input === pair[key] && (fit.hidden || !warning.hidden)) applyPair(true, true);
+        });
+      }
+    }
+    one(".sp-views").hidden = false;
+    for (const button of all("[data-view]")) {
+      button.addEventListener("click", () => {
+        if (button.dataset.view === "photo" && !fit.hidden) show(0);
+        setView(button.dataset.view === "fit");
+      });
+    }
+    one(".sp-reset").addEventListener("click", () => {
+      for (const radio of all(".sp-option input[checked]")) radio.checked = true;
+      applyPair(true, false);
+      one('[data-view="photo"]').focus({ preventScroll: true });
+    });
+    applyPair(false, false);
+  }
+
   function apply(radio, remember = true) {
     choose(radio, remember);
     const photo = shots.findIndex(s => s.dataset.finish === radio?.value && !s.classList.contains("ad-media--empty"));
@@ -150,7 +256,7 @@
     if (Math.abs(dx) > Math.max(40, Math.abs(dy))) show(index + (dx < 0 ? 1 : -1));
   });
   gallery.addEventListener("keydown", event => {
-    if (event.ctrlKey || event.altKey || event.metaKey || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    if (track.hidden || event.ctrlKey || event.altKey || event.metaKey || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
     show(index + (event.key === "ArrowRight" ? 1 : -1));
     if (track.contains(event.target)) shots[index].focus({ preventScroll: true });
@@ -240,8 +346,10 @@
     }
     if (frame.matches(".sp-sample")) {
       frame.hidden = true;
-      if (frame.parentNode.contains(selected)) show(index);
+      if (fit && one("input", frame.parentNode).checked) applyPair(false, false);
+      else if (frame.parentNode.contains(selected)) show(index);
     }
+    if (frame.matches(".sp-elevation")) applyPair(false, false);
     if (frame === shots[index]) {
       show(reference);
       syncSave();
@@ -250,13 +358,16 @@
   page.classList.add("sp-ready");
   const params = new URL(location.href).searchParams.getAll("fin");
   const opening = params.length === 1 && matches(params[0]);
-  if (warning) warning.hidden = params.length === 0 || !!opening;
-  apply(opening || selected, false);
+  if (fit) startPair();
+  else {
+    if (warning) warning.hidden = params.length === 0 || !!opening;
+    apply(opening || selected, false);
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncSave, { once: true });
-  if (opening && location.hash === "#enquiry") {
+  if ((fit || opening) && location.hash === "#enquiry") {
     window.addEventListener("load", () => request("", false), { once: true });
   }
-  for (const image of all(".sp-shot > img, .sp-thumb img, .sp-option img, .sp-related img")) {
+  for (const image of all(".sp-shot > img, .sp-thumb img, .sp-option img, .sp-related img, .sp-elevation > img")) {
     if (image.complete && !image.naturalWidth) missingImage(image);
     else image.addEventListener("error", () => missingImage(image), { once: true });
   }

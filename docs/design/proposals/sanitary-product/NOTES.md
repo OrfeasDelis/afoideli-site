@@ -1,4 +1,4 @@
-# Itaca · Wall-hung rimless WC · ITVSK
+# Itaca · Wall-hung WC and washbasin with cabinet
 
 ## 1. Summary
 
@@ -8,7 +8,17 @@
 
 The page opens on the **Agave** photograph. The installation, dimensions and article code sit beside the piece. All 21 of this WC's finishes fit in three rows on a wide screen. Choose **Lino** for its own photograph, or **Talpa** for its actual sample alongside a labelled reference view. The technical files open when requested.
 
-[Opening view](screens/opener-el.jpg) · [Lino](screens/lino-en.jpg) · [All names](screens/names-en.jpg) · [Talpa and files](screens/reference-el.jpg) · [Enquiry](screens/enquiry-el.jpg)
+[Opening view](screens/opener-el.jpg) · [Lino](screens/lino-en.jpg)
+
+> Can you show me how this would look for an Itaca washbasin with furniture, where we need to select the finish of both the basin and the furniture? Also will the color picker switch the image as a configurator as well right?
+
+[Itaca 128](../../../../content/products/ceramica-cielo-itaca-washbasin-floor-cabinet-128.json) adds a second example. Choose a ceramic for the basin, then a lacquer or wood for the cabinet. Each choice changes only that part in the preview. Switch to the five original photos at any time.
+
+[Opening photograph](screens/vanity-el.jpg) · [Phone](screens/vanity-phone-el.jpg) · [Local Greek demo](http://localhost:3205/proposals/sanitary-product/vanity.html) · [Local English demo](http://localhost:3205/proposals/sanitary-product/vanity-en.html?basin=ceramic-ag&cabinet=wooden-cabinet-rt)
+
+![Itaca 128 in Agave with Rovere tinto noce, illustrative material preview](screens/vanity-config-el.jpg)
+
+### Wall-hung WC
 
 | Greek • 390 px | English • 390 px |
 | --- | --- |
@@ -22,7 +32,25 @@ Run `npm run preview` on this branch for [Greek](http://localhost:3205/proposals
 
 A buyer wants to see whether this wall-hung WC will fit and how its finish looks. An architect may already know ITVSK and want the drawing. The main action is **asking about this model in the chosen finish**. A customer can also save different finishes separately.
 
+For the vanity, a customer may want to keep a particular basin colour while comparing different woods. They can see both parts together, save distinct pairs and ask the showroom to confirm a combination.
+
 ## 3. Sections, in reading order
+
+### Itaca 128 washbasin with cabinet
+
+| Section | Visitor question | Content and source | When missing | Phone |
+| --- | --- | --- | --- | --- |
+| Identity and gallery | What is the installation? | Type, mounting, model, maker and gallery from the product. The opening photograph shows Avena and Rovere sbiancato, cabinet on the left. Photo browsing keeps both choices. | A photographed pair requires an explicit caption for both parts. Other views carry a reference label. | Heading, then gallery with swipe and thumbnails. |
+| Try finishes | How do these two materials look together? | The preview shows the cabinet on the right, matching the front view. Two separate layers use the chosen samples. Both names and the illustrative label stay visible. Reset restores the photographed pair. | If the front view, either sample or matching outlines are missing, use the unaltered reference and named choices. | The preview stays above the swatches as they scroll. It unpins on short screens. |
+| Facts | What is the cabinet size? | Cabinet dimensions from keyFacts, left or right from features, design credit from the collection. Height is last. | No overall or basin size inferred. No code recorded. | Facts follow the choices. |
+| Washbasin and cabinet | Can I vary them independently? | Product finishes grouped by part. Ceramic has 27 choices. Lacquer and wood have 17 and 5 respectively, sharing one cabinet choice. Each group has a visible current name. | Names still work without images. Show a warning for an invalid link and keep the valid part. | The palettes stack, then wrap by available width. |
+| Enquiry, related pieces and form | Can I return to this pair or check it with the showroom? | Same actions and form as the WC. The three files are on request. The three related cabinet models carry both IDs because their own records contain both sample sets. | Never infer a different model's finishes from the series. Leave out unsupported choices and files. | Same stacking as the WC. |
+
+Keep both IDs in `?basin=ceramic-ag&cabinet=wooden-cabinet-rt`, the shortlist key and the language link. Use both part names and the cabinet material in the enquiry. Preserve the two names even when they coincide. Use the model image for a saved pair without a verified matching photograph.
+
+Only gallery entry 4 (zero-based), ending in `9406-260420_OMAR-CIELO-122_A.webp`, confirms the complete opening pair `ceramic-av` and `wooden-cabinet-rs`. Entries 2 and 3 mention just one finish. Reconcile numeric photo pointers against the original captions. No automatic pairing from a single finish. The preview is a browser comparison of actual materials. Never store it as catalogue photography, index it as product media or treat the possible selections as confirmed versions.
+
+### Wall-hung WC
 
 | Section | Visitor question | Content and source | When missing | Phone |
 | --- | --- | --- | --- | --- |
@@ -52,7 +80,20 @@ A buyer wants to see whether this wall-hung WC will fit and how its finish looks
 
 ## 4. Search and answers
 
-### Heading order inside main
+### Heading order for Itaca 128 inside main
+
+- H1 Itaca 128 · Ελεύθερος νιπτήρας με επιδαπέδιο έπιπλο / Freestanding washbasin with floor-standing cabinet
+  - H2 Νιπτήρας / Washbasin
+  - H2 Έπιπλο / Cabinet
+  - H2 File request instructions inside the disclosure, as on the WC
+  - H2 Από τη συλλογή Itaca / From the collection Itaca
+    - H3 Επιδαπέδιο έπιπλο 90 / Floor-standing cabinet 90
+    - H3 Κρεμαστό έπιπλο 90 / Suspended cabinet 90
+    - H3 Κρεμαστό έπιπλο 128 / Suspended cabinet 128
+  - H2 Ρωτήστε για το Itaca 128 … / Ask about Itaca 128 …
+  - H2 Το αίτημά σας / Your enquiry (visually hidden)
+
+### Heading order for the WC inside main
 
 - H1 Itaca · Κρεμαστή λεκάνη rimless / Itaca · Wall-hung rimless WC
   - H2 Φινίρισμα / Finish
@@ -75,8 +116,11 @@ A buyer wants to see whether this wall-hung WC will fit and how its finish looks
 | Which files can I ask for? | Technical files | downloads.label, type, status | Yes | Omit the file. |
 | Which pieces pair with it? | Related pieces | related and referenced product records | Yes | Omit unsupported pairings. |
 | Can I save or request a finish? | Save, actions and enquiry | product identity, selected finish, code and enquiry | Form and links yes. Saving and prefilling require script. | The model is enough for a general enquiry. |
+| Which finishes belong to each part? | Two independent selectors | finishes.id, group, name, swatch | All 49 names and samples | Preserve names without preview. |
+| How can the cabinet be positioned? | Facts | features, keyFacts | Both sides and cabinet dimensions | Omit unknown measurements. |
+| Is the pair photographed and available to order? | Gallery, preview and showroom note | gallery captions, verified pairing evidence | Opening pair and qualification in HTML. Interactive comparison needs script. | Never infer availability. Ask the showroom. |
 
-Describe the WC and visible view in image alternatives. Name the finish only for the two verified photographs. Describe each related piece by its own type and view. Thumbnail buttons carry the view name. Their images and the swatches beside text have empty alternative text.
+Describe the vanity photograph by view, cabinet position where known and explicitly named finishes. The two samples in the simulator are decorative. Text gives the part names and current values. Describe the WC and visible view in image alternatives. Name the finish only for the two verified photographs. Describe each related piece by its own type and view. Thumbnail buttons carry the view name. Their images and the swatches beside text have empty alternative text.
 
 ## 5. What changed from the page as it stands, and why
 
@@ -93,14 +137,24 @@ The photo and installation identify the product together. A single visible palet
 | Δεν βρέθηκε το φινίρισμα του συνδέσμου. Επιλέξτε από τα παρακάτω. | The linked finish was not found. Choose a finish below. |
 | Ρωτήστε μας · Τεχνικά αρχεία · Επιλέξτε το αρχείο που θέλετε να ζητήσετε. | Enquire · Technical files · Choose a file to request. |
 | Από τη συλλογή · Όλη η συλλογή | From the collection · View collection |
+| Νιπτήρας με έπιπλο 128 · Διαστάσεις επίπλου · Θέση επίπλου · Δεξιά ή αριστερά | Washbasin with cabinet 128 · Cabinet dimensions · Cabinet position · Right or left |
+| Νιπτήρας · Κεραμικό · Έπιπλο · Λάκα · Ξύλο | Washbasin · Ceramic · Cabinet · Lacquer · Wood |
+| Δοκιμή χρωμάτων · Ενδεικτική απεικόνιση · Αρχική επιλογή · Λεπτομέρεια | Try finishes · Illustrative preview · Reset finishes · Detail |
+| Δεν βρέθηκε κάποιο από τα φινιρίσματα του συνδέσμου. Ελέγξτε την επιλογή σας. | A linked finish was not found. Please check your selection. |
+| Επιβεβαιώνουμε τον συνδυασμό με το εργοστάσιο κατόπιν αιτήματος. | We can confirm this pairing with the manufacturer on request. |
+| Νιπτήρας με έπιπλο | Washbasin with cabinet |
 
 ## 6. Needs a field
 
 No new field for this WC. Cielo would need to confirm any seat, inclusion, measurements beyond those printed, or further finish photographs. For other products preserve the maker's part codes, version distinctions and evidence of inclusion. Afoi Deli may choose a preferred verified opening photograph per model. The two incorrect photograph references need a record correction before implementation.
 
+For the vanity, Cielo would need to verify compatibility and any pair-specific codes or renders. Preserve stable part identities during import. Each interactive preview needs a neutral front view and aligned outlines per product and orientation. The CSS outlines here apply only to Itaca 128 and its 1000 × 750 right-hand view. Afoi Deli should check them against the exact asset whenever it changes. Prefer a manufacturer-approved render where available. Do not copy these outlines to another model.
+
 ## 7. Rules this changes
 
 The family has no lock. Carry forward the owner's direction on product links as a narrow exception to the usual underlining rule. Related model names underline on hover, keyboard focus or selection. The stage uses 4:5 and short desktop windows limit its height to keep the WC and the controls in view. No shared component, theme file, lock or record changed.
+
+For the requested configurator the vanity adds a separate 4:3 material preview over the product's own neutral view. It uses the original material samples with outlines in CSS. The gallery keeps its original images, using a square phone frame so the choices are closer to the photograph. The preview approximates shade, gloss and grain. It cannot certify the finished product.
 
 ## 8. Questions for the owner
 
@@ -109,5 +163,7 @@ None required for review.
 ## 9. Not checked
 
 Local Chromium checks covered Greek and English at 320–1600 px, keyboard, touch emulation, reduced motion, disabled scripts, zoom and focus return, code copying, the shortlist, shared links, language changes, request drafts, missing images and unknown finish links. Tested all 21 Itaca, 16 APP and 27 Teseo choices in both languages. The two comparison records used temporary test renders. Automated accessibility checks covered the new page content in its initial and expanded states.
+
+Vanity checks covered all 594 control pairings in each language, including sample sources, independent changes and shared links. Also checked phone touch interactions, keyboard, reset, original photography, shortlist, form drafts, disabled scripts, invalid links, overflow and automated accessibility checks on the sheet and related cards. These are interface checks only.
 
 Physical devices, Safari, Firefox, assistive technology, live email, WordPress integration, production metadata and hosting performance remain unverified. The existing destination pages can open in the preview. Keeping a finish on those pages requires their implementation to accept it.
