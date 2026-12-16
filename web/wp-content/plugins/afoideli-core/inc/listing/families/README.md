@@ -18,9 +18,9 @@ Then:
 
 | Key | Holds |
 | --- | --- |
-| `family`, `category`, `version`, `page_type` | The lock's name; the category's id; a whole number raised with every change to what the mapping writes; `category`, `brand`, `search` or `list` |
+| `family`, `category`, `version`, `page_type` | The lock's name; the category's id; a whole number raised with every change to what the mapping writes; `category`, `brand`, `search`, `list`, or `collection` for a collection page whose own lists the import prepares (D-109) |
 | `kinds` | The page's lists: a name for each and the record type it lists |
-| `facets` | The filter groups in the sheet's order: `id` (1 to 255, never changed once live), `label.el`, `label.en`, `order` (`text`, `count` with `count_kind`, or `given` with `values`, or with `values_from( context, lang, sub )` when the order is the catalogue's, D-106), `offer_min` (2 unless said) |
+| `facets` | The filter groups in the sheet's order: `id` (1 to 255, never changed once live), `label.el`, `label.en`, `order` (`text`, `count` with `count_kind`, or `given` with `values`, or with `values_from( context, lang, sub )` when the order is the catalogue's, D-106), `offer_min` (2 unless said), `grouped` (true keeps each choice's group, the fourth item of a value, beside its words in any order, as `group` order does; D-109) |
 | `reads` | The record fields the mapping reads, by record type, as schema paths |
 | `prepare( source, family )` | Optional. What every projection needs of the whole catalogue, read once |
 | `project( kind, record, lang, context )` | A card, or null: `card`, `set`, `subs`, `search`, `rows`, `sort` |

@@ -1,4 +1,5 @@
 // The engine itself, with no family's page: import, verify, the starter mapping, a failed build (tests/wp/run.mjs).
+import { SANCOL_TEST_PRODUCTS } from "./sanitary-collection.mjs";
 
 /** The addresses of every suite's test records, each with where it is redirected once retired. */
 const TEST_ADDRESSES = [
@@ -15,6 +16,8 @@ const TEST_ADDRESSES = [
   ["/products/zz-test-sani-onda-bath", "/categories/sanitary"],
   ["/collections/zz-test-sani-onda", "/categories/sanitary"],
   ["/brands/zz-test-sani", "/categories/sanitary"],
+  ["/collections/zz-test-sanicol-aria", "/categories/sanitary"],
+  ...Array.from({ length: SANCOL_TEST_PRODUCTS }, (_, i) => [`/products/zz-test-sanicol-aria-${String(i + 1).padStart(2, "0")}`, "/categories/sanitary"]),
 ];
 
 export default async function engine({ check, wp, importAll, read, write, api, manifest, dir }) {
@@ -29,8 +32,8 @@ export default async function engine({ check, wp, importAll, read, write, api, m
   write("site/redirects.json", redirects);
   const first = importAll();
   check("the catalogue imports with 0 failed", first.ok && / 0 failed/.test(first.out), first.out.slice(-300));
-  // What a run that was stopped half-way left in the test site.
-  wp(["afd", "retire", `--dir=${dir}`], { fail: true });
+  // What a run that was stopped half-way left in the test site: at most every suite's test records.
+  wp(["afd", "retire", `--dir=${dir}`, `--max=${TEST_ADDRESSES.length}`], { fail: true });
   const second = importAll();
   check("a second import creates and updates nothing", /Success: 0 created, 0 updated/.test(second.out), second.out.slice(-300));
   check("a second import leaves every listing build as it was", /example-category: unchanged/.test(second.out) && !/published/.test(second.out), second.out.slice(-400));

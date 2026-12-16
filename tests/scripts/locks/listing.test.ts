@@ -115,6 +115,14 @@ describe("a listing's mapping is its lock's", () => {
     expect(problems([lock({ records: { type: "product", categories: ["radiators"] } })]).join(" ")).toMatch(/a listing has no records of its own/);
   });
 
+  it("lets a collection page have records of its own and list its products from the tables (D-109)", () => {
+    const base = lock();
+    const page = { ...base.page!, type: "collection" };
+    const collection = { ...definition, page_type: "collection" };
+    const found = problems([lock({ records: { type: "collection", categories: ["radiators"] }, page })], { budgets: null, families: [collection] });
+    expect(found.join(" ")).not.toMatch(/a listing has no records of its own/);
+  });
+
   it("says so, as a problem, when PHP cannot read the mappings", () => {
     expect(problems([lock()], "the listing mappings could not be read: no PHP").join(" ")).toMatch(/could not be read/);
   });

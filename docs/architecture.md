@@ -89,7 +89,9 @@ listing shows, and a request reads a bounded slice of it (D-103, D-104; the rule
 | Option `afd_listing_state` | For each family: the build in use, the mapping's version, its languages, its fingerprint | Every request; its write is the publication |
 
 - **A mapping per family** (`inc/listing/families/<family>.php`) projects a record into a card, its search keys, its
-  sub-categories and its rows, and orders each page. It is pure PHP on a record's JSON.
+  sub-categories and its rows, and orders each page. It is pure PHP on a record's JSON. A page of a family is the whole
+  category or a sub-category; for a collection page's family (`page_type` `collection`, D-109) each collection is a
+  page, its `sub` the collection's id, and the collection page reads its own record beside its slice of products.
 - **A build.** `wp afd import` and `wp afd retire` end with it; `wp afd listing build` runs it alone. For each family
   it compares a fingerprint (the hash of every record the family could read, where each page is published, the
   mapping's version) with the published build's and stops when they are the same. Otherwise it writes a new build
