@@ -18,6 +18,14 @@ The page opens on the **Agave** photograph. The installation, dimensions and art
 
 ![Itaca 128 in Agave with Rovere tinto noce, illustrative material preview](screens/vanity-config-el.jpg)
 
+### Sanitary ware identity
+
+> Also the "save me" ribbon, needs to be a + symbol. It is a signature of our website identity.
+>
+> Also we will use the official scrapped images for the cielo finishes. All finished should be round same to the collections before, and same to the ones cielo shows in its website. This will apply to all sanitary ware, cielo is the base of comparison
+
+Use the site's **+** to save. The saved state uses the same rotation as the cards, with a visible saved label and a pressed state. Round finish photos carry through from the category and collection to every sanitary product.
+
 ### Wall-hung WC
 
 | Greek • 390 px | English • 390 px |
@@ -63,6 +71,9 @@ Only gallery entry 4 (zero-based), ending in `9406-260420_OMAR-CIELO-122_A.webp`
 | Enquiry | What will I send? | Shared compact form. The request names the product, code, finish and chosen files. It keeps existing text. | No invented code. The product still identifies the enquiry. | Shared stacked fields. |
 
 ### Product and media rules
+
+- For all sanitary ware use the maker's original collected swatch for each part and finish. Cielo is the visual reference. Show the complete round sample, preserving glaze, reflections and grain. Mask only the surrounding paper. Use this treatment in filters, card strips, selected samples, named lists and the reference view. Keep the name alone if missing. Never draw a substitute or borrow Cielo's sample for another maker.
+- Itaca's product records identify the samples. All 21 WC choices and 49 vanity choices point to files also present in Cielo's collected finish charts. Retain the distinct part IDs even where the samples coincide. The centre crop belongs to the interactive material simulation only. A matching product photo still requires separate evidence.
 
 - Use [the sanitary collection rule](../../collect/sanitary.md). Check every documented version, code, part, sample and photograph per product on each import. Keep combinations only where the maker confirms them. A collection palette does not establish a model's options.
 - ITVSK has **one ceramic selection** across the three headings. It has no finish-specific article codes. Agave is an editorial opening choice. It carries no claim of stock or maker preference.
@@ -151,6 +162,8 @@ No new field for this WC. Cielo would need to confirm any seat, inclusion, measu
 For the vanity, Cielo would need to verify compatibility and any pair-specific codes or renders. Preserve stable part identities during import. Each interactive preview needs a neutral front view and aligned outlines per product and orientation. The CSS outlines here apply only to Itaca 128 and its 1000 × 750 right-hand view. Afoi Deli should check them against the exact asset whenever it changes. Prefer a manufacturer-approved render where available. Do not copy these outlines to another model.
 
 ## 7. Rules this changes
+
+The owner extends the collection page's round finish treatment to all sanitary ware. This supersedes the square swatch default in the design rules for this family, including the WC reference sample. Keep the 1:1 frame, circular selection outline, keyboard focus and 44 px hit area. Use the existing save plus in place of the bookmark. Other product families and the shared frame are unchanged.
 
 The family has no lock. Carry forward the owner's direction on product links as a narrow exception to the usual underlining rule. Related model names underline on hover, keyboard focus or selection. The stage uses 4:5 and short desktop windows limit its height to keep the WC and the controls in view. No shared component, theme file, lock or record changed.
 

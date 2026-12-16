@@ -44,8 +44,6 @@
 .sp-head { grid-area: head; }
 .sp-head .sp-brand { color: var(--sp-ink); }
 .sp-save { gap: var(--space-2); }
-.sp-save svg { width: var(--size-icon-sm); }
-.sp-save[aria-pressed=true] path { fill: currentColor; }
 .sp-save[aria-pressed=true] #save-word span:first-child, .sp-save[aria-pressed=false] #save-word span:nth-child(2) { display: none; }
 .sp-save:hover span, .sp-names:hover { text-decoration: underline; text-underline-offset: var(--space-1); }
 .sp-head h1 { font-size: var(--t-section); font-weight: var(--weight-medium); }
@@ -194,11 +192,13 @@ body:has(.sp-dialog[open]) { overflow: hidden; }
   display: block;
   width: calc(var(--size-touch) - var(--space-2));
   aspect-ratio: var(--aspect-swatch);
+  border-radius: 50%;
   flex: none;
   overflow: hidden;
   background: var(--color-surface-sunken);
 }
-.sp-sample img { transform: scale(2.4); }
+/* Preserve the maker’s photographed rim and highlights. Trim only the outer paper margin. */
+.sp-sample img { display: block; transform: scale(1.05); }
 .sp-option:has(:checked) .sp-sample { outline: var(--border-strong) solid var(--sp-ink); outline-offset: 2px; }
 .sp-option:has(:focus-visible) { outline: var(--border-strong) solid var(--color-focus-ring); outline-offset: 2px; }
 .sp-name { overflow-wrap: anywhere; }
@@ -357,7 +357,7 @@ body:has(.sp-dialog[open]) { overflow: hidden; }
 .sp-pair dd { margin: var(--space-1) 0 0; overflow-wrap: anywhere; }
 
 /* These outlines belong to the 1000 × 750 front view only.
-   Sample layers use the same crops as the picker. The gallery stays untouched. */
+   Only the simulation uses the centre of a swatch. The gallery stays untouched. */
 .sp-elevation { position: relative; isolation: isolate; aspect-ratio: 4 / 3; overflow: hidden; }
 .sp-elevation > img { display: block; width: 100%; height: auto; }
 .sp-mask { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .94; }
