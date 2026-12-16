@@ -200,7 +200,10 @@ empties the object cache. Nothing personal enters the page.
 The product page type's budgets (`config/budgets.json`): HTML 300,000 bytes and 75,000 gzip, 4 record reads, 60
 queries. Measured on 17 December 2026 with `scripts/perf/measure.mjs` on the local site (Greek alone, see the pull
 request), 6 runs: the WC 49,927 bytes, 9,157 gzip, 6 queries, 1 record read, warm p75 65 ms; Itaca 128 68,283 and
-10,476; App AP118G 42,529 and 8,623; Teseo 140 46,935 and 8,564; each 6 queries and 1 record read.
+10,476; App AP118G 42,529 and 8,623; Teseo 140 46,935 and 8,564; each 6 queries and 1 record read. On the pull
+request's "WordPress" check, with every query counted: the WC 50,262 bytes, 9,181 gzip, 3 record reads (the product
+and the band's two showrooms), 34 queries; Itaca 128 in English 65,150 bytes, 3 and 34; App 42,834 bytes, 3 and 30;
+Teseo 140 in English 44,238 bytes, 3 and 22.
 
 | Test | Holds |
 | --- | --- |
