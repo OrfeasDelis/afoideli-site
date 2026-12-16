@@ -199,8 +199,8 @@ function afoideli_listing_definition_problems( array $definition ): array {
 				continue;
 			}
 			$numbers[ $number ] = true;
-			if ( ! in_array( $settings['order'] ?? 'text', array( 'text', 'count', 'given' ), true ) ) {
-				$problems[] = 'facets: "' . $facet . '" order is text, count or given';
+			if ( ! in_array( $settings['order'] ?? 'text', array( 'text', 'count', 'given', 'group' ), true ) ) {
+				$problems[] = 'facets: "' . $facet . '" order is text, count, given or group';
 			}
 			foreach ( array( 'el', 'en' ) as $lang ) {
 				if ( ! is_string( $settings['label'][ $lang ] ?? null ) || '' === trim( $settings['label'][ $lang ] ) ) {
@@ -231,6 +231,11 @@ function afoideli_listing_definition_problems( array $definition ): array {
 	}
 	if ( ! is_array( $definition['reads'] ?? null ) || array() === $definition['reads'] ) {
 		$problems[] = 'reads: the record fields the mapping reads, by record type (the lock checks them)';
+	}
+	foreach ( (array) ( $definition['through'] ?? array() ) as $kind => $via ) {
+		if ( ! isset( $kinds[ $kind ], $kinds[ $via ] ) || $kind === $via ) {
+			$problems[] = 'through: "' . ( is_string( $kind ) ? $kind : '?' ) . '" must name two different kinds of the family';
+		}
 	}
 	foreach ( (array) ( $definition['reserved_subs'] ?? array() ) as $reserved ) {
 		if ( ! is_string( $reserved ) ) {
@@ -523,15 +528,137 @@ function afoideli_listing_totals( array $definition, array $list, array $filters
 			$totals[ $row->kind ] = (int) $row->n;
 		}
 	}
-	foreach ( array_keys( $totals ) as $kind ) {
-		if ( null !== afoideli_listing_through( $definition, $kind ) ) {
-			list( $where, $more ) = afoideli_listing_through_where( $definition, $list, $kind, $filters, $term );
-			$t                    = afoideli_listing_tables();
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders only.
-			$totals[ $kind ] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$t['scope']} c JOIN {$t['items']} ci ON ci.id = c.item_id WHERE {$where}", $more ) );
+	// A kind matched through another (`through`) counts the cards of its kind that a matching card names as its set.
+	foreach ( (array) ( $definition['through'] ?? array() ) as $kind => $via ) {
+		if ( isset( $totals[ $kind ] ) ) {
+			list( $where, $values ) = afoideli_listing_through_where( $definition, $list, (string) $kind, (string) $via, $filters, $term );
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- built with placeholders only.
+			$totals[ $kind ] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) {$where}", $values ) );
 		}
 	}
 	return $totals;
+}
+
+/**
+ * The FROM and WHERE of the cards of a kind that is matched through another (the definition's `through`, kind → the
+ * kind it is matched through): with a selection, a card of the kind stands when a card of the other kind on the same
+ * page matches the selection and names it as its set (the `set` its mapping gave both). Its rows are not read: a
+ * collection shows while one of its products matches.
+ *
+ * @param array  $definition The family's definition.
+ * @param array  $list       afoideli_listing_list().
+ * @param string $kind       The kind matched through another (alias `c`).
+ * @param string $via        The kind it is matched through.
+ * @param array  $filters    afoideli_listing_filters().
+ * @param string $term       afoideli_listing_term().
+ * @return array{0: string, 1: array} The SQL from FROM on, without ORDER or LIMIT, and its values.
+ */
+function afoideli_listing_through_where( array $definition, array $list, string $kind, string $via, array $filters, string $term ): array {
+	$t                     = afoideli_listing_tables();
+	list( $from, $values ) = afoideli_listing_from( $definition, $list, $filters, $term );
+	$sql                   = "FROM {$t['scope']} c JOIN {$t['items']} ci ON ci.id = c.item_id WHERE c.list_id = %d AND c.kind = %s AND ci.set_uid <> '' AND ci.set_uid IN (SELECT ti.set_uid FROM {$t['items']} ti JOIN (SELECT DISTINCT s.item_id {$from} AND s.kind = %s) m ON m.item_id = ti.id)";
+	return array( $sql, array_merge( array( (int) $list['id'], $kind ), $values, array( $via ) ) );
+}
+
+/**
+ * How many matching cards of the kind a `through` kind is matched through name each of some sets: the count a
+ * collection card shows of its products that match a selection.
+ *
+ * @param array    $definition The family's definition.
+ * @param array    $list       afoideli_listing_list().
+ * @param string   $via        The kind matched.
+ * @param string[] $sets       Set ids.
+ * @param array    $filters    afoideli_listing_filters().
+ * @param string   $term       afoideli_listing_term().
+ * @return array<string, int> Set → count; a set with none is left out.
+ */
+function afoideli_listing_through_counts( array $definition, array $list, string $via, array $sets, array $filters, string $term ): array {
+	global $wpdb;
+	$sets = array_values( array_filter( array_map( 'strval', $sets ), 'strlen' ) );
+	if ( array() === $sets ) {
+		return array();
+	}
+	$t                     = afoideli_listing_tables();
+	list( $from, $values ) = afoideli_listing_from( $definition, $list, $filters, $term );
+	$marks                 = implode( ',', array_fill( 0, count( $sets ), '%s' ) );
+	$values                = array_merge( $values, array( $via ), $sets );
+	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders only.
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT ti.set_uid AS set_uid, COUNT(*) AS n FROM {$t['items']} ti JOIN (SELECT DISTINCT s.item_id {$from} AND s.kind = %s) m ON m.item_id = ti.id WHERE ti.set_uid IN ({$marks}) GROUP BY ti.set_uid", $values ) );
+	$out  = array();
+	foreach ( (array) $rows as $row ) {
+		$out[ (string) $row->set_uid ] = (int) $row->n;
+	}
+	return $out;
+}
+
+/**
+ * The values of one group that some cards hold among some choices, each card's in the order of its rows: for a card
+ * that shows which of its values a selection chose (the swatches of the chosen finishes). Bounded by the cards and the
+ * choices given.
+ *
+ * @param array  $definition The family's definition.
+ * @param int[]  $ids        Item ids.
+ * @param string $facet      The group.
+ * @param int[]  $choices    Choice ids.
+ * @return array<int, array<int, array{0: int, 1: string}>> Item id → [ choice, sample ] in row order, each choice once.
+ */
+function afoideli_listing_card_rows( array $definition, array $ids, string $facet, array $choices ): array {
+	global $wpdb;
+	$ids     = array_values( array_filter( array_map( 'intval', $ids ) ) );
+	$choices = array_values( array_filter( array_map( 'intval', $choices ) ) );
+	if ( array() === $ids || array() === $choices || ! isset( $definition['facets'][ $facet ] ) ) {
+		return array();
+	}
+	$t = afoideli_listing_tables();
+	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- whole numbers only.
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT item_id, row_no, choice, sample FROM {$t['rows']} WHERE item_id IN (" . implode( ',', $ids ) . ') AND facet = %d AND choice IN (' . implode( ',', $choices ) . ') ORDER BY item_id, row_no', (int) $definition['facets'][ $facet ]['id'] ) );
+	$out  = array();
+	foreach ( (array) $rows as $row ) {
+		$id = (int) $row->item_id;
+		if ( ! isset( $out[ $id ][ (int) $row->choice ] ) ) {
+			$out[ $id ][ (int) $row->choice ] = array( (int) $row->choice, (string) $row->sample );
+		}
+	}
+	return array_map( 'array_values', $out );
+}
+
+/**
+ * For some sets, the values of one group among some choices that the matching cards of a `through` kind's other kind
+ * hold, in the page's order of those cards and each card's row order, each choice once and at most $per of them: what a
+ * collection card shows of its matching products' chosen finishes.
+ *
+ * @param array    $definition The family's definition.
+ * @param array    $list       afoideli_listing_list().
+ * @param string   $via        The kind matched.
+ * @param string[] $sets       Set ids.
+ * @param string   $facet      The group.
+ * @param int[]    $choices    Choice ids.
+ * @param array    $filters    afoideli_listing_filters().
+ * @param string   $term       afoideli_listing_term().
+ * @param int      $per        The most to keep for a set.
+ * @return array<string, array<int, array{0: int, 1: string}>> Set → [ choice, sample ].
+ */
+function afoideli_listing_through_rows( array $definition, array $list, string $via, array $sets, string $facet, array $choices, array $filters, string $term, int $per ): array {
+	global $wpdb;
+	$sets    = array_values( array_filter( array_map( 'strval', $sets ), 'strlen' ) );
+	$choices = array_values( array_filter( array_map( 'intval', $choices ) ) );
+	if ( array() === $sets || array() === $choices || ! isset( $definition['facets'][ $facet ] ) ) {
+		return array();
+	}
+	$t                     = afoideli_listing_tables();
+	list( $from, $values ) = afoideli_listing_from( $definition, $list, $filters, $term );
+	$marks                 = implode( ',', array_fill( 0, count( $sets ), '%s' ) );
+	$values                = array_merge( $values, array( $via, (int) $definition['facets'][ $facet ]['id'] ), $sets );
+	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders and whole numbers only.
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT ti.set_uid AS set_uid, r.choice AS choice, r.sample AS sample FROM (SELECT s.item_id, MIN(s.pos) AS pos {$from} AND s.kind = %s GROUP BY s.item_id) m JOIN {$t['items']} ti ON ti.id = m.item_id JOIN {$t['rows']} r ON r.item_id = m.item_id AND r.facet = %d AND r.choice IN (" . implode( ',', $choices ) . ") WHERE ti.set_uid IN ({$marks}) ORDER BY m.pos, r.row_no", $values ) );
+	$out  = array();
+	foreach ( (array) $rows as $row ) {
+		$set = (string) $row->set_uid;
+		if ( ! isset( $out[ $set ][ (int) $row->choice ] ) && count( $out[ $set ] ?? array() ) < $per ) {
+			$out[ $set ][ (int) $row->choice ] = array( (int) $row->choice, (string) $row->sample );
+		}
+	}
+	return array_map( 'array_values', $out );
 }
 
 /**
@@ -555,13 +682,29 @@ function afoideli_listing_slice( array $definition, array $list, string $kind, i
 	$t      = afoideli_listing_tables();
 	$offset = max( 0, $offset );
 	$limit  = max( 1, min( 96, $limit ) );
-	if ( ( array() !== $filters || '' !== $term ) && null !== afoideli_listing_through( $definition, $kind ) ) {
-		return afoideli_listing_through_slice( $definition, $list, $kind, $offset, $limit, $filters, $term );
-	}
+	$via    = (string) ( $definition['through'][ $kind ] ?? '' );
 	if ( array() === $filters && '' === $term ) {
 		// The plain sequence: a range of the primary key.
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table name is the site's own.
 		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT item_id FROM {$t['scope']} WHERE list_id = %d AND kind = %s AND pos >= %d ORDER BY pos LIMIT %d", $list['id'], $kind, $offset, $limit ) );
+	} elseif ( '' !== $via ) {
+		// A kind matched through another: its cards whose set a matching card names, in the page's order, each with how
+		// many matching cards name it (`_n`).
+		list( $where, $values ) = afoideli_listing_through_where( $definition, $list, $kind, $via, $filters, $term );
+		$values[]               = $limit;
+		$values[]               = $offset;
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- built with placeholders only.
+		$ids   = $wpdb->get_col( $wpdb->prepare( "SELECT c.item_id {$where} ORDER BY c.pos LIMIT %d OFFSET %d", $values ) );
+		$cards = afoideli_listing_cards( array_map( 'intval', (array) $ids ), $kind );
+		$sets  = array();
+		foreach ( $cards as $card ) {
+			$sets[] = (string) ( $card['_set'] ?? '' );
+		}
+		$counts = afoideli_listing_through_counts( $definition, $list, $via, $sets, $filters, $term );
+		foreach ( $cards as $at => $card ) {
+			$cards[ $at ]['_n'] = (int) ( $counts[ (string) ( $card['_set'] ?? '' ) ] ?? 0 );
+		}
+		return $cards;
 	} else {
 		list( $from, $values ) = afoideli_listing_from( $definition, $list, $filters, $term );
 		$values[]              = $kind;
@@ -571,83 +714,6 @@ function afoideli_listing_slice( array $definition, array $list, string $kind, i
 		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT s.item_id {$from} AND s.kind = %s GROUP BY s.pos, s.item_id ORDER BY s.pos LIMIT %d OFFSET %d", $values ) );
 	}
 	return afoideli_listing_cards( array_map( 'intval', (array) $ids ), $kind );
-}
-
-/**
- * The kind a kind is matched through, or null. A family may declare (`through`) that under a selection a card of one
- * kind (a collection) is shown when a matching card of another kind (a product) names it as its set, rather than by
- * its own values: the taps category's rule (D-106). Without a selection the plain sequence is shown.
- *
- * @param array  $definition The family's definition.
- * @param string $kind       A kind of the family.
- */
-function afoideli_listing_through( array $definition, string $kind ): ?string {
-	$through = $definition['through'][ $kind ] ?? null;
-	return is_string( $through ) && $through !== $kind && isset( $definition['kinds'][ $kind ], $definition['kinds'][ $through ] ) ? $through : null;
-}
-
-/**
- * The WHERE of a kind matched through another (alias `c` for its sequence, `ci` for its items): the cards of the page
- * whose id is the set of a matching card of the other kind.
- *
- * @param array  $definition The family's definition.
- * @param array  $list       afoideli_listing_list().
- * @param string $kind       The kind matched through another.
- * @param array  $filters    afoideli_listing_filters().
- * @param string $term       afoideli_listing_term().
- * @return array{0: string, 1: array}
- */
-function afoideli_listing_through_where( array $definition, array $list, string $kind, array $filters, string $term ): array {
-	$t                     = afoideli_listing_tables();
-	list( $from, $values ) = afoideli_listing_from( $definition, $list, $filters, $term );
-	$values[]              = (string) afoideli_listing_through( $definition, $kind );
-	$values                = array_merge( array( (int) $list['id'], $kind ), $values );
-	return array( "c.list_id = %d AND c.kind = %s AND ci.uid IN (SELECT p.set_uid FROM {$t['items']} p WHERE p.set_uid <> '' AND p.id IN (SELECT s.item_id {$from} AND s.kind = %s))", $values );
-}
-
-/**
- * A bounded slice of a kind matched through another, in the page's order: each card with `_n`, how many matching cards
- * of the other kind name it.
- *
- * @param array  $definition The family's definition.
- * @param array  $list       afoideli_listing_list().
- * @param string $kind       The kind.
- * @param int    $offset     How many matching cards to pass over.
- * @param int    $limit      How many to return.
- * @param array  $filters    afoideli_listing_filters().
- * @param string $term       afoideli_listing_term().
- * @return array<int, array>
- */
-function afoideli_listing_through_slice( array $definition, array $list, string $kind, int $offset, int $limit, array $filters, string $term ): array {
-	global $wpdb;
-	$t                     = afoideli_listing_tables();
-	list( $where, $values ) = afoideli_listing_through_where( $definition, $list, $kind, $filters, $term );
-	$values[]              = $limit;
-	$values[]              = $offset;
-	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders only.
-	$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT c.item_id, ci.uid FROM {$t['scope']} c JOIN {$t['items']} ci ON ci.id = c.item_id WHERE {$where} ORDER BY c.pos LIMIT %d OFFSET %d", $values ) );
-	if ( array() === $rows ) {
-		return array();
-	}
-	$uids                  = array_map( 'strval', wp_list_pluck( $rows, 'uid' ) );
-	list( $from, $counted ) = afoideli_listing_from( $definition, $list, $filters, $term );
-	$counted[]             = (string) afoideli_listing_through( $definition, $kind );
-	$counted               = array_merge( $counted, $uids );
-	$marks                 = implode( ',', array_fill( 0, count( $uids ), '%s' ) );
-	$found                 = array();
-	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders only.
-	foreach ( (array) $wpdb->get_results( $wpdb->prepare( "SELECT p.set_uid AS uid, COUNT(*) AS n FROM {$t['items']} p WHERE p.id IN (SELECT s.item_id {$from} AND s.kind = %s) AND p.set_uid IN ({$marks}) GROUP BY p.set_uid", $counted ) ) as $row ) {
-		$found[ (string) $row->uid ] = (int) $row->n;
-	}
-	$cards = afoideli_listing_cards( array_map( 'intval', wp_list_pluck( $rows, 'item_id' ) ), $kind );
-	$uid   = array();
-	foreach ( $rows as $row ) {
-		$uid[ (int) $row->item_id ] = (string) $row->uid;
-	}
-	foreach ( $cards as $at => $card ) {
-		$cards[ $at ]['_n'] = $found[ $uid[ $card['_id'] ] ?? '' ] ?? 0;
-	}
-	return $cards;
 }
 
 /**
@@ -665,13 +731,14 @@ function afoideli_listing_cards( array $ids, string $kind ): array {
 	$t  = afoideli_listing_tables();
 	$in = implode( ',', array_map( 'intval', $ids ) );
 	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- whole numbers only.
-	$rows  = $wpdb->get_results( "SELECT id, card FROM {$t['items']} WHERE id IN ({$in})" );
+	$rows  = $wpdb->get_results( "SELECT id, set_uid, card FROM {$t['items']} WHERE id IN ({$in})" );
 	$cards = array();
 	foreach ( (array) $rows as $row ) {
 		$card = json_decode( (string) $row->card, true );
 		if ( is_array( $card ) ) {
 			$card['_id']               = (int) $row->id;
 			$card['_kind']             = $kind;
+			$card['_set']              = (string) $row->set_uid;
 			$cards[ (int) $row->id ] = $card;
 		}
 	}
@@ -682,6 +749,28 @@ function afoideli_listing_cards( array $ids, string $kind ): array {
 		}
 	}
 	return $ordered;
+}
+
+/**
+ * One card of a family's build in a language, by its record's id: its prepared values with `_id`, `_kind` and `_set`,
+ * or null. One read of the index.
+ *
+ * @param string $family A family.
+ * @param array  $list   afoideli_listing_list() of a page of it.
+ * @param string $lang   "el" or "en".
+ * @param string $kind   A kind of the family.
+ * @param string $uid    The record's id.
+ * @return array|null
+ */
+function afoideli_listing_card( string $family, array $list, string $lang, string $kind, string $uid ): ?array {
+	global $wpdb;
+	$t = afoideli_listing_tables();
+	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table name is the site's own.
+	$id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$t['items']} WHERE build = %d AND family = %s AND lang = %s AND kind = %s AND uid = %s", (int) $list['build'], $family, $lang, $kind, $uid ) );
+	if ( $id < 1 ) {
+		return null;
+	}
+	return afoideli_listing_cards( array( $id ), $kind )[0] ?? null;
 }
 
 /**
@@ -735,9 +824,11 @@ function afoideli_listing_choices( array $definition, array $list, string $facet
 		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT choice, label, sample, n FROM {$t['choices']} WHERE {$where} ORDER BY ord LIMIT %d OFFSET %d", $values ) );
 		$out  = array();
 		foreach ( (array) $rows as $row ) {
-			$out[] = array(
+			list( $group, $text ) = afoideli_listing_label( (string) $row->label );
+			$out[]                = array(
 				'id'     => (int) $row->choice,
-				'text'   => (string) $row->label,
+				'text'   => $text,
+				'group'  => $group,
 				'sample' => (string) $row->sample,
 				'n'      => $counts ? (int) $row->n : null,
 			);
@@ -749,12 +840,15 @@ function afoideli_listing_choices( array $definition, array $list, string $facet
 	}
 
 	list( $from, $values ) = afoideli_listing_from( $definition, $list, $filters, $term, $facet );
+	// A group in `first` mode shows a choice with the sample of the first card in the page's order that holds it.
+	$first = ! empty( $definition['facets'][ $facet ]['first'] );
+	$pick  = $first ? "SUBSTRING_INDEX(GROUP_CONCAT(w.sample ORDER BY s.pos, w.row_no SEPARATOR '\n'), '\n', 1)" : 'MIN(w.sample)';
 	// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- built with placeholders only.
-	$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT w.choice AS choice, COUNT(DISTINCT w.sample) AS samples, MIN(w.sample) AS sample, COUNT(DISTINCT s.item_id) AS n {$from} GROUP BY w.choice", $values ) );
+	$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT w.choice AS choice, COUNT(DISTINCT w.sample) AS samples, {$pick} AS sample, COUNT(DISTINCT s.item_id) AS n {$from} GROUP BY w.choice", $values ) );
 	$avail = array();
 	foreach ( (array) $rows as $row ) {
 		$avail[ (int) $row->choice ] = array(
-			'sample' => 1 === (int) $row->samples ? (string) $row->sample : '',
+			'sample' => 1 === (int) $row->samples || $first ? (string) $row->sample : '',
 			'n'      => (int) $row->n,
 		);
 	}
@@ -782,12 +876,16 @@ function afoideli_listing_choices( array $definition, array $list, string $facet
 			$values[] = '%' . $wpdb->esc_like( $find ) . '%';
 		}
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders and whole numbers only.
-		foreach ( (array) $wpdb->get_results( $wpdb->prepare( "SELECT choice, label, ord FROM {$t['choices']} WHERE {$where}", $values ) ) as $row ) {
-			$id                        = (int) $row->choice;
+		foreach ( (array) $wpdb->get_results( $wpdb->prepare( "SELECT choice, label, ord, sample FROM {$t['choices']} WHERE {$where}", $values ) ) as $row ) {
+			$id                   = (int) $row->choice;
+			list( $group, $text ) = afoideli_listing_label( (string) $row->label );
+			// In `first` mode a choice no matching card holds keeps the page's own sample.
+			$sample                 = $first && '' === $avail[ $id ]['sample'] ? (string) $row->sample : $avail[ $id ]['sample'];
 			$out[ (int) $row->ord ] = array(
 				'id'     => $id,
-				'text'   => (string) $row->label,
-				'sample' => $avail[ $id ]['sample'],
+				'text'   => $text,
+				'group'  => $group,
+				'sample' => $sample,
 				'n'      => $counts ? $avail[ $id ]['n'] : null,
 			);
 		}
@@ -816,7 +914,7 @@ function afoideli_listing_choice_words( array $definition, array $list, array $f
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- whole numbers only.
 		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT choice, label FROM {$t['choices']} WHERE list_id = %d AND facet = %d AND choice IN ({$in})", $list['id'], (int) $definition['facets'][ $facet ]['id'] ) );
 		foreach ( (array) $rows as $row ) {
-			$words[ $facet ][ (int) $row->choice ] = (string) $row->label;
+			$words[ $facet ][ (int) $row->choice ] = afoideli_listing_label( (string) $row->label )[1];
 		}
 	}
 	return $words;
@@ -848,14 +946,108 @@ function afoideli_listing_all_choices( array $definition, array $list, string $f
 	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT choice, label, sample, n FROM {$t['choices']} WHERE list_id = %d AND facet = %d ORDER BY ord LIMIT %d", $list['id'], (int) $definition['facets'][ $facet ]['id'], $limit ) );
 	$out  = array();
 	foreach ( (array) $rows as $row ) {
-		$out[] = array(
+		list( $group, $text ) = afoideli_listing_label( (string) $row->label );
+		$out[]                = array(
 			'id'     => (int) $row->choice,
-			'text'   => (string) $row->label,
+			'text'   => $text,
+			'group'  => $group,
 			'sample' => (string) $row->sample,
 			'n'      => (int) $row->n,
 		);
 	}
 	afoideli_listing_cache_set( $key, $out );
+	return $out;
+}
+
+/**
+ * A choice's stored label as its group's name and its own words. A group in `group` order stores both, the group's
+ * first, apart by AFOIDELI_LISTING_GROUP_MARK; any other stores its words alone.
+ *
+ * @param string $label The stored label.
+ * @return array{0: string, 1: string} [ group, words ].
+ */
+function afoideli_listing_label( string $label ): array {
+	$at = strpos( $label, AFOIDELI_LISTING_GROUP_MARK );
+	return false === $at ? array( '', $label ) : array( substr( $label, 0, $at ), substr( $label, $at + strlen( AFOIDELI_LISTING_GROUP_MARK ) ) );
+}
+
+/** What parts a stored label into its group and its words: a character no printed name holds. */
+const AFOIDELI_LISTING_GROUP_MARK = "\u{1F}";
+
+/**
+ * Up to $count choices of a group spread evenly over a list, the first and the last included: over the group's chosen
+ * choices when it has any, else over the choices the selection leaves possible, in the list's order. Each with its id,
+ * words and sample: a group's heading shows a few of its samples (the sanitary category's Finish).
+ *
+ * @param array  $definition The family's definition.
+ * @param array  $list       afoideli_listing_list().
+ * @param string $facet      The group.
+ * @param array  $filters    afoideli_listing_filters().
+ * @param string $term       afoideli_listing_term().
+ * @param int    $count      How many, 1 to 8.
+ * @return array<int, array{id: int, text: string, sample: string}>
+ */
+function afoideli_listing_spread( array $definition, array $list, string $facet, array $filters, string $term, int $count ): array {
+	global $wpdb;
+	$count  = max( 1, min( 8, $count ) );
+	$chosen = array_flip( array_map( 'intval', $filters[ $facet ] ?? array() ) );
+	if ( array() === $filters && '' === $term ) {
+		// Nothing chosen: the page's own list, read at the places wanted only.
+		if ( ! isset( $definition['facets'][ $facet ] ) || empty( $list['offered'][ $facet ] ) ) {
+			return array();
+		}
+		$t      = afoideli_listing_tables();
+		$number = (int) $definition['facets'][ $facet ]['id'];
+		$total  = (int) $list['offered'][ $facet ];
+		$n      = min( $count, $total );
+		$at     = array();
+		for ( $i = 0; $i < $n; ++$i ) {
+			$at[] = 1 + ( 1 === $n ? 0 : (int) round( $i * ( $total - 1 ) / ( $n - 1 ) ) );
+		}
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- whole numbers only.
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT choice, label, sample FROM {$t['choices']} WHERE list_id = %d AND facet = %d AND ord IN (" . implode( ',', array_unique( $at ) ) . ') ORDER BY ord', (int) $list['id'], $number ) );
+		$out  = array();
+		foreach ( (array) $rows as $row ) {
+			$out[] = array(
+				'id'     => (int) $row->choice,
+				'text'   => afoideli_listing_label( (string) $row->label )[1],
+				'sample' => (string) $row->sample,
+			);
+		}
+		return $out;
+	}
+	$page   = afoideli_listing_choices( $definition, $list, $facet, $filters, $term, '', 0, 500 );
+	$pool   = $page['choices'];
+	$total  = $page['total'];
+	if ( array() !== $chosen ) {
+		$pool = array_values(
+			array_filter(
+				$pool,
+				static function ( $choice ) use ( $chosen ) {
+					return isset( $chosen[ $choice['id'] ] );
+				}
+			)
+		);
+		$total = count( $pool );
+	}
+	$n   = min( $count, $total );
+	$out = array();
+	for ( $i = 0; $i < $n; ++$i ) {
+		$at = 1 === $n ? 0 : (int) round( $i * ( $total - 1 ) / ( $n - 1 ) );
+		if ( ! isset( $pool[ $at ] ) ) {
+			// Past the first page of a long list: that one choice.
+			$more = afoideli_listing_choices( $definition, $list, $facet, $filters, $term, '', $at, 1 )['choices'];
+			if ( ! isset( $more[0] ) ) {
+				continue;
+			}
+			$pool[ $at ] = $more[0];
+		}
+		$out[] = array(
+			'id'     => $pool[ $at ]['id'],
+			'text'   => $pool[ $at ]['text'],
+			'sample' => $pool[ $at ]['sample'],
+		);
+	}
 	return $out;
 }
 
@@ -959,6 +1151,8 @@ function afoideli_listing_register_route(): void {
 				'group'  => array( 'type' => 'string' ),
 				'find'   => array( 'type' => 'string' ),
 				'goff'   => array( 'type' => 'integer' ),
+				'card'   => array( 'type' => 'string' ),
+				'spread' => array( 'type' => 'string' ),
 			),
 		)
 	);
@@ -996,9 +1190,52 @@ function afoideli_listing_rest( $request ) {
 	$views   = array_values( array_intersect( array_keys( $definition['kinds'] ), array_filter( explode( ',', (string) $request->get_param( 'views' ) ) ) ) );
 	$group   = (string) $request->get_param( 'group' );
 
+	// One card's detail, asked when a visitor opens it (the sanitary category's finish chart): read by its record's id,
+	// printed by the family's template. Bounded: one row of the items table.
+	$card = (string) $request->get_param( 'card' );
+	if ( '' !== $card ) {
+		$kind = $views[0] ?? '';
+		$item = '' !== $kind && preg_match( '/^[a-z0-9][a-z0-9-]{0,63}$/', $card ) ? afoideli_listing_card( $family, $list, $lang, $kind, $card ) : null;
+		if ( null === $item ) {
+			return new WP_Error( 'afd_listing_unknown', 'No such card.', array( 'status' => 404 ) );
+		}
+		/**
+		 * The HTML of one card's detail, as the family's template prints it. Null leaves the card as values.
+		 *
+		 * @param string|null $html The HTML.
+		 * @param array       $item The card's prepared values.
+		 * @param array       $args family, lang, sub, kind.
+		 */
+		$html     = apply_filters(
+			'afoideli_listing_detail_html',
+			null,
+			$item,
+			array(
+				'family' => $family,
+				'lang'   => $lang,
+				'sub'    => $sub,
+				'kind'   => $kind,
+			)
+		);
+		$response = new WP_REST_Response(
+			array(
+				'build' => $list['build'],
+				'card'  => array(
+					'id'   => $card,
+					'html' => is_string( $html ) ? $html : null,
+					'card' => is_string( $html ) ? null : $item,
+				),
+			)
+		);
+		$response->header( 'Cache-Control', 'public, max-age=300, s-maxage=3600' );
+		$response->header( 'X-AFD-Build', (string) $list['build'] );
+		return $response;
+	}
+	$spread = (string) $request->get_param( 'spread' );
+
 	// A selection that is plain enough to come often is kept: nothing typed and at most one choice.
 	$plain = '' === $typed && array_sum( array_map( 'count', $filters ) ) <= 1 && '' === (string) $request->get_param( 'find' );
-	$key   = 'rest:' . $list['id'] . ':' . wp_json_encode( array( $filters, $views, $offset, $limit, $group, (int) $request->get_param( 'goff' ) ) );
+	$key   = 'rest:' . $list['id'] . ':' . wp_json_encode( array( $filters, $views, $offset, $limit, $group, (int) $request->get_param( 'goff' ), $spread ) );
 	$body  = $plain ? afoideli_listing_cache_get( $key ) : null;
 	if ( ! is_array( $body ) ) {
 		$body = array(
@@ -1015,6 +1252,7 @@ function afoideli_listing_rest( $request ) {
 				'kind'    => $kind,
 				'filters' => $filters,
 				'offset'  => $offset,
+				'term'    => $term,
 			);
 			/**
 			 * The HTML of some cards, as the family's template prints them: the theme answers, so that a card fetched
@@ -1022,7 +1260,7 @@ function afoideli_listing_rest( $request ) {
 			 *
 			 * @param string|null $html  The HTML.
 			 * @param array       $cards The cards' prepared values.
-			 * @param array       $args  family, lang, sub, kind, filters, offset.
+			 * @param array       $args  family, lang, sub, kind, filters, offset, term.
 			 */
 			$html                   = apply_filters( 'afoideli_listing_cards_html', null, $cards, $args );
 			$body['views'][ $kind ] = array(
@@ -1034,6 +1272,12 @@ function afoideli_listing_rest( $request ) {
 		}
 		if ( '' !== $group && isset( $definition['facets'][ $group ] ) ) {
 			$body['group'] = array( 'key' => $group ) + afoideli_listing_choices( $definition, $list, $group, $filters, $term, (string) $request->get_param( 'find' ), (int) $request->get_param( 'goff' ) );
+		}
+		if ( '' !== $spread && isset( $definition['facets'][ $spread ] ) ) {
+			$body['spread'] = array(
+				'key'     => $spread,
+				'choices' => afoideli_listing_spread( $definition, $list, $spread, $filters, $term, 4 ),
+			);
 		}
 		if ( 'chips' === $request->get_param( 'words' ) ) {
 			$body['words'] = afoideli_listing_choice_words( $definition, $list, $filters );

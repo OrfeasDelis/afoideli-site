@@ -90,4 +90,21 @@ return array(
 		}
 		afd_true( afoideli_listing_budgets()['page_types']['category']['batch'] >= 1, 'the category page type has a batch' );
 	},
+	'a kind matched through another must name two kinds of the family; a group may be listed under groups' => static function () use ( $good ) {
+		$definition            = $good();
+		$kinds                 = array_keys( $definition['kinds'] );
+		$definition['through'] = array( $kinds[0] => $kinds[0] );
+		afd_true( array() !== afoideli_listing_definition_problems( $definition ), 'a kind through itself is refused' );
+		$definition['through'] = array( 'nothing' => $kinds[0] );
+		afd_true( array() !== afoideli_listing_definition_problems( $definition ), 'an unknown kind is refused' );
+		$definition = $good();
+		foreach ( $definition['facets'] as $facet => $settings ) {
+			$definition['facets'][ $facet ]['order'] = 'group';
+		}
+		afd_same( array(), afoideli_listing_definition_problems( $definition ), 'group is an order' );
+	},
+	'a stored label parts into its group and its words' => static function () {
+		afd_same( array( 'Ceramica Cielo', 'Agave' ), afoideli_listing_label( 'Ceramica Cielo' . AFOIDELI_LISTING_GROUP_MARK . 'Agave' ) );
+		afd_same( array( '', 'Agave' ), afoideli_listing_label( 'Agave' ) );
+	},
 );
