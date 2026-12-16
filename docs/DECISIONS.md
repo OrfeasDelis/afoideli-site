@@ -9,6 +9,61 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-108 · 2026-12-16 · Every sanitary finish is its maker's round sample; the category page first
+
+**Decided by the owner.** He merged GPT's three sanitary designs on 16 December 2026 within half a minute: #49,
+"Design: sanitary-collection (GPT)", at 21:35:26 Athens time; #50, "Design: sanitary-product (GPT)", at 21:35:38; #51,
+"Design: sanitary-category (GPT)", from `design/sanitary-category-finishes-gpt`, at 21:35:52. He wrote no comment or
+review on them. His words, which the three proposals quote and were made from: "Also the "save me" ribbon, needs to
+be a + symbol. It is a signature of our website identity." "Also we will use the official scrapped images for the
+cielo finishes. All finished should be round same to the collections before, and same to the ones cielo shows in its
+website. This will apply to all sanitary ware, cielo is the base of comparison". In the session, at 21:36: "Build the
+approved sanitary ware designs from PRs #49, #50 and #51 into WordPress, following the established repository
+workflow. Start with the category refinements, then collections, then products. Build and lock each family separately.
+Preserve the approved designs, round manufacturer finish photographs, signature + save symbol, installation-first
+browsing and independent basin/furniture configurator. Use official manufacturer images wherever available. Establish
+reusable collection and scraping rules for all future sanitary ware brands, using Cielo as the reference. Respect our
+performance, SEO, accessibility and bilingual requirements. Test everything and provide a preview for my approval
+before each merge."
+
+#51 is a proposal merged for a locked family, `sanitary-category` (D-102, D-107): his decision to change that lock
+(`CLAUDE.md`, "Who decides", 3). It is built here, and the lock is pinned again on this entry as version 3. The
+collection page (#49) and the product page (#50) are new families: each is built and locked in pull requests of its
+own, after this one.
+
+1. **The rule, for all sanitary ware.** A finish is shown by its maker's own picture of it, the file the record's
+   `swatch` names, drawn whole in a circle: the 1:1 frame with its corners clipped at half its width, the picture
+   enlarged 1.05 times so that the narrow white margin of the maker's file stays outside the circle, and the file
+   itself left as it is. Ceramica Cielo's samples are the reference: a glazed disc on white, as its site shows them.
+   All 109 sample files the sanitary records name were fetched from the picture store and measured on 16 December
+   2026: each is a disc reaching the edges of a square with white corners, Cielo's 91 at 500 × 500 px (Itaca's
+   `finishes/`, Enjoy's and Teseo's), Flaminia's 18 at 300 × 300, so the same frame clears both. A new maker's files
+   are measured the same way before its collection is published (the sanitary locks' first part). A missing picture
+   leaves the finish's name alone. A finish is never
+   painted, never shown by a room photograph and never by another maker's sample. This is the visual exception the
+   three proposals list under "Rules this changes" to `radius-none` for swatches (`docs/rules/design.md`, "Detail and
+   motion"), which already named round finish swatches on the collection pages by family; it holds on the sanitary
+   category, collection and product pages, and on no other category's. The rules file is not edited: this entry and
+   the three locks hold it.
+2. **What changes on the category page.** Every sample the family draws is one `picture.tone` of
+   `afoideli_sanitary_tone()`: the Finish heading's four, the Finish group's choices, the cards' strips, a selection's
+   chosen swatches and the finish chart. The theme's sheet, `assets/css/sanitary-category.css`, is the proposal's sheet
+   unchanged but for its note (D-101); it takes the revision's two lines, `border-radius: 50%` on `.tone` and
+   `scale(1.05)` in place of `scale(2.4)` on its picture, with the revision's comment. Nothing else changes: the
+   mapping, the template, the card, the script, the data, the counts, the order, the loading and the addresses are
+   those of D-107. The cards' save toggle was already the site's «+» (`ad-savebtn`), as the revision's notes say.
+3. **Where the selection outline goes.** A chosen finish's row in the chart draws an outline around its sample
+   (`.palette .matched .tone`): it now follows the circle, as the proposal's sheet draws it.
+4. **The preview imports the sanitary collections.** `blueprint.json` imports `ceramica-cielo-itaca`,
+   `ceramica-cielo-enjoy`, `ceramica-cielo-teseo` and `ceramica-flaminia-app` with their 51 products, so that a pull
+   request's preview link shows `/categories/sanitary/` and its sub-categories with records, and later the sanitary
+   collection and product pages; until now it imported none, and those addresses showed nothing of the category. This
+   adds four collections to the list of D-034, D-057, D-067 and D-098; the landing page stays the pilot.
+
+**Built and pinned.** Pull request #52, branch `sanitary-category-finishes`. The family's sheet, the specification and
+the lock's document changed, so the lock is pinned as version 3 on this entry; its merge approves the page and the
+lock together, as for D-105 to D-107.
+
 ## D-107 · 2026-12-16 · The sanitary category reads the listing tables: a bounded first HTML, the same page
 
 **Decided by the owner (D-103), built on the branch `perf/sanitary-category-listing`; awaiting the owner where

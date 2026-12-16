@@ -2,9 +2,9 @@
   "id": "sanitary-category",
   "title": "Sanitary category page",
   "state": "locked",
-  "version": 2,
+  "version": 3,
   "lockedOn": "2026-12-15",
-  "decision": "D-107",
+  "decision": "D-108",
   "specification": "docs/design/pages/SANITARY_CATEGORY.md",
   "records": null,
   "layout": {
@@ -92,13 +92,13 @@
     }
   },
   "pins": {
-    "docs/locks/sanitary-category.md": "5802c37a4d971b453250b8c1952d9395f74085041b18b6aa0de2e608415be23f",
-    "docs/design/pages/SANITARY_CATEGORY.md": "6d1fdd2eae95a34cc1bcd2b635210722628ddfd273293b2b10b0a01ed583f1db",
+    "docs/locks/sanitary-category.md": "b254146e5c406c43eb708bd105ae7ea54aec09ab37f163e47fb42b96acfbdabc",
+    "docs/design/pages/SANITARY_CATEGORY.md": "1bc3508f75fe596bed77c0120e76d0d6217d5795ccba999e28e34086417a6a49",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-category.php": "a28b8bae269c63416c5a407d63a26a2615d73f1baf4e82ff7cc6fb72ea918724",
     "web/wp-content/themes/afoideli/inc/sanitary-category.php": "35fcccf58873f98891a00c0c84cbf06b279a607d7e8020de85c837100c909474",
     "web/wp-content/themes/afoideli/views/sanitary-category.php": "8fc764c8a7dbb06e031e2557150ad73f08769f378ab6a9c1815ef22984d9f62f",
     "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "d3d303e0baf77d670f19fee1ff9d32978391030db7ff50827242dd42d3f7aee1",
-    "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "c079d333b3476b7f28d166c53f41ad4c83b39588be7941d8eb7f5a72f606ca79",
+    "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "cddbe3c31344122b9806753a437a333a0495ec39971429d7cb12d8496d308ebe",
     "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "04ed7c678f453c5e2cde646e7995f50e9530666180583e23ad3ec20d78ac778b"
   },
   "history": [
@@ -113,6 +113,12 @@
       "date": "2026-12-16",
       "decision": "D-107",
       "note": "moved onto the shared listing system: the mapping and the card partial join the layout files; a bounded first HTML with plain links to the rest of each list; filters, choices and finish charts answered by the server; page and listing declared"
+    },
+    {
+      "version": 3,
+      "date": "2026-12-16",
+      "decision": "D-108",
+      "note": "round finish samples: each the maker's own picture of the finish, in a circle, from GPT's revision #51"
     }
   ]
 }

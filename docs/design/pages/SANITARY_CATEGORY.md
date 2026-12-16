@@ -2,7 +2,8 @@
 
 **Status.** Built from GPT's design, pull request #40, in pull request #41 (D-100, D-101), merged by the owner on
 15 December 2026 at 22:49 Athens time; locked at version 1 on D-102 (`docs/locks/sanitary-category.md`). Moved onto the
-shared listing system on D-107, under the owner's decision D-103: lock version 2.
+shared listing system on D-107, under the owner's decision D-103: lock version 2. Its finish samples made round, the
+makers' own, from GPT's revision #51 (D-108): lock version 3.
 
 The approved design is `docs/design/proposals/sanitary-category/` (its `NOTES.md` and pages). This file says how the
 template draws it from the records. The rules of which records are cards, what a card holds, which sub-category lists
@@ -97,6 +98,16 @@ name and the id; then one of each collection in turn, in the collections' order.
 The proposal's "Interface wording for approval", in `afoideli_sanitary_labels()`, with the two mountings the records
 added (D-100): Ημιεντοιχισμένη / Semi-recessed, Κάτω από πάγκο / Undercounter, and Μπανιέρα / Bathtub as a kind. The
 «ΔΕΙΓΜΑ» / "SAMPLE" marks and the sample line are not built (D-101).
+
+## Finish samples
+
+Every sample the page draws is one `picture.tone` (`afoideli_sanitary_tone()`): the Finish heading's four, the Finish
+group's choices, the cards' strips, the swatches of a selection and the finish chart. Each is the maker's own picture
+of the finish, the file the record's `swatch` names, in a circle: the 1:1 frame clipped at half its width, the picture
+enlarged 1.05 times so that the white margin of the maker's file falls outside the circle (D-108, the revision #51).
+The file is never changed, a finish is never painted, and no sample is another maker's or a room photograph. With no
+`swatch` the finish keeps its name alone. Ceramica Cielo's samples are the reference; every maker's are drawn in the
+same frame.
 
 ## Search and publication
 
