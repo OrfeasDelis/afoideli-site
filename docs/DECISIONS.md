@@ -9,6 +9,30 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-110 · 2026-12-16 · The sanitary collection page is approved as built, and is locked; #53 reaches `main`
+
+**Decided.** The sanitary collection page is approved as it was built: pull request #53, "Sanitary collection page
+from #49, installation first (D-109)", from the branch `sanitary-collection-build`. The family's lock,
+`docs/locks/sanitary-collection.md`, is completed and pinned on this approval at version 1 (step 7 of
+`docs/page-workflow.md`), as the sanitary category's was on D-102.
+
+**The owner's words.** GitHub shows #52 merged by him on 16 December 2026 at 21:41:45 UTC and #53 at 21:41:54 UTC,
+23:41 Athens time, with no comment and no review. He wrote in the session: "52 and 53 are merged". The checks
+"Records and pipeline", "Plugin and theme", "WordPress", "Design pull request" and "Preview link" had passed on #53.
+
+**#53 did not reach `main` by its merge.** It was opened on the branch of #52, `sanitary-category-finishes`, because
+it was built on it. #52 merged into `main` nine seconds before #53 merged into that branch, so #53's merge commit,
+`8ca9033`, stayed on `sanitary-category-finishes` and `main` held only #52 (`44edabd`). This lock's pull request
+carries #53 to `main` unchanged, as a merge of `8ca9033`, then pins the lock. **The rule from now:** a pull request
+stacked on another is retargeted to `main` before the one below it merges, or it is opened on `main` only after; a
+session checks that a merged pull request's base was `main` before it builds on it.
+
+**What the merge approved.** The page as built, with the five differences from the proposal #53 listed for him (the
+products' names from the records, the order of the products one installation at a time, the collections in the
+category's order, Itaca's first caption from its record, sizes with the record's decimal point) and the rest of
+D-109, point 2. None of them is answered in words, so each stays his to change, by a new decision and a new pin. The
+collection rules of the lock's part 1 bind every later sanitary maker.
+
 ## D-109 · 2026-12-16 · The sanitary collection page, installation first, and the sanitary rules learned on Cielo
 
 **Decided by the owner**, as D-108 quotes: he merged GPT's design of the sanitary collection page, #49, on 16 December

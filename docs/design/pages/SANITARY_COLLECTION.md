@@ -1,7 +1,7 @@
 # The sanitary collection page
 
 **Status.** Built from GPT's design, pull request #49, merged by the owner on 16 December 2026 (D-109), in pull request
-#53; its lock is a draft (`docs/locks/sanitary-collection.md`) until the owner merges the build.
+#53, merged by the owner on 16 December 2026, and locked on D-110 (`docs/locks/sanitary-collection.md`).
 
 The approved design is `docs/design/proposals/sanitary-collection/` (its `NOTES.md` and pages, Itaca and the
 companion of all four collections). This file says how the template draws it from the records. What a product's card

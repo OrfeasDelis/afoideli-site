@@ -10,7 +10,7 @@ all four sanitary collections (#49); Cielo is the reference for every later sani
 | Records | `collection`, category `sanitary`; the page lists the collection's products through the family's listing tables |
 | Pilot | Ceramica Cielo Itaca (`ceramica-cielo-itaca`); also built on Enjoy, Teseo and Ceramica Flaminia App |
 | Specification | `docs/design/pages/SANITARY_COLLECTION.md` |
-| Approved | Design: pull request #49, merged by the owner on 16 December 2026 with his brief («In general make the browsing feel more natural. The main browsing anchor is type of installation, then finish, then collection, then brand»), D-109. Build: pull request #53, a draft lock until he merges it |
+| Approved | Design: pull request #49, merged by the owner on 16 December 2026 with his brief («In general make the browsing feel more natural. The main browsing anchor is type of installation, then finish, then collection, then brand»), D-109. Build: pull request #53, merged by him on 16 December 2026 at 23:41 Athens time, merge commit `8ca9033` (carried to `main` by this lock's pull request); his word after it, "52 and 53 are merged" (D-110) |
 
 ## 1. What to collect
 

@@ -1,5 +1,13 @@
 # State
 
+Updated 2026-12-17 at 00:05 Athens time, on the branch `sanitary-collection-lock`: **the sanitary collection page is
+approved and locked** (D-110). The owner merged #52 and #53 at 23:41 and wrote "52 and 53 are merged". #53 had been
+opened on #52's branch and merged into it nine seconds after #52 reached `main`, so `main` did not hold it. This
+branch carries #53 to `main` unchanged (a merge of `8ca9033`), then pins `docs/locks/sanitary-collection.md` on D-110 at
+version 1: its document, the specification and six layout files. A stacked pull request is now retargeted to `main`
+before the one below it merges (D-110). With this lock merged no draft is open, and the sanitary product page (#50)
+is built next. The paragraph below is the state before it, kept as written.
+
 Updated 2026-12-16 at 23:59 Athens time, on the branch `sanitary-collection-build`, pull request #53, stacked on #52:
 **the sanitary collection page is built, steps 2 to 6, for the owner** (D-109). One template draws
 `/collections/<slug>/` and `/en/collections/<slug>/` for every sanitary collection, from GPT's design #49: the room,
@@ -596,25 +604,12 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-- **The sanitary category's round samples** (D-108), pull request #52, branch `sanitary-category-finishes`: for the owner to look at in
-  the preview and merge. The lock is pinned in it, version 3, so no lock pull request follows. Checked on a local
-  WordPress 7.2 with MariaDB 10.11 and all 1,247 records: `npm run check`; `npm run test:wp` on the family; the four
-  states of the page at 390 and 1440 px in both languages; the measurement (the HTML is byte for byte `main`'s, the
-  sheet 40 bytes longer). **Not run:** a host, a page cache, a real phone, Safari, Firefox, a screen reader.
-- **The sanitary collection page** (D-109), pull request #53, branch `sanitary-collection-build`, stacked on #52: for
-  the owner to look at in the preview and merge after #52; then its lock is pinned in a pull request of its own.
-  Checked on a local WordPress 7.2 with MariaDB 10.11 and all 1,252 records: `npm run check`; `npm run test:wp` on
-  every family (the shared listing code changed); the page beside the proposal at 390 and 1440 px in both languages,
-  in seven states (opening, «Με έπιπλο», the palette, Agave, a code, the viewer, show all), with no script error and
-  the proposal's counts in each; the four collections at 1440 px; the measurement (Itaca 108,183 bytes, 14,225 gzip,
-  24 queries, 3 record reads); the selection carried to English and to Teseo (2 products, as the proposal says) and
-  «Όλα τα είδη υγιεινής» leading to Washbasins; a second site with only the preview's records (`blueprint.json`'s
-  imports in order) answering the four pages in both languages. The pull request's WordPress check failed once
-  before its test ran, on Docker Hub's limit for the database image (429); it ran again on the next push.
-  **Not run:** the Playground preview itself, a host, a page cache, a real phone, Safari, Firefox, a screen reader,
-  an enquiry sent by mail.
-- **The sanitary product page** (#50): after the collection page's lock is merged, since `npm run check` allows one
-  draft lock at a time.
+- **The sanitary collection's lock** (D-110), branch `sanitary-collection-lock`: #53 brought to `main` and the lock
+  pinned at version 1, for the owner to merge. `npm run check` passes (8 locks, 1,483 tests, 60 PHP tests). Nothing on
+  the page changed since #53, so the page's checks of #53 stand (`docs/DECISIONS.md`, D-109). **Not run on this
+  branch:** `npm run test:wp`, the preview, a host.
+- **The sanitary product page** (#50): next, after this lock is merged, since `npm run check` allows one draft lock at
+  a time.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
 
@@ -823,14 +818,12 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner looks at the sanitary category's round samples and merges them** (D-108). The performance stack is
-   merged (#43 to #48); on the first host: deploy in the runbook's order, `wp afd import`, `wp afd verify`, measure
-   with `scripts/perf/measure.mjs` and hook the host's page cache to `afoideli_listing_published` (question 48).
-2. **The sanitary collection page** (#53, D-109): he looks at the preview and merges it after #52; its lock is then
-   pinned (`npm run locks:pin -- sanitary-collection --decision=D-NNN --note="first lock"`) in a pull request of its
-   own. **Then the product page** (#50), row 4 of `docs/design/CATEGORIES_PLAN.md`, the same way; its lock takes
-   `kind`, `mounting` and `subs` into its `fields`, so that the coverage report measures them (D-100). The pilot's ten
-   tap finish photographs (D-075) still wait for his computer.
+1. **The owner merges the sanitary collection's lock** (D-110), which also carries #53 to `main`. On the first host:
+   deploy in the runbook's order, `wp afd import`, `wp afd verify`, measure with `scripts/perf/measure.mjs` and hook
+   the host's page cache to `afoideli_listing_published` (question 48).
+2. **The sanitary product page** (#50), row 4 of `docs/design/CATEGORIES_PLAN.md`, built on its own branch from
+   `main` with its preview, then locked; its lock takes `kind`, `mounting` and `subs` into its `fields`, so that the
+   coverage report measures them (D-100). The pilot's ten tap finish photographs (D-075) still wait for his computer.
 3. **Furniture's three families**, rows 5 to 7, the same way; designs can run ahead of builds.
 
 Also waiting: the open points of the tap collection (D-058, below), the taps category (D-068), the tile product
