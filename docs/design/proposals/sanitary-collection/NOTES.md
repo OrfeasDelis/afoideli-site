@@ -1,127 +1,125 @@
-# Ceramica Cielo · Itaca
+# Itaca · Ceramica Cielo
 
 ## 1. Summary
 
-**sanitary-collection** · GPT · 16 December 2026 · [Itaca](../../../../content/collections/ceramica-cielo-itaca.json)
+**sanitary-collection** · GPT · 16 December 2026 · [Itaca](../../../../content/collections/ceramica-cielo-itaca.json) · `/collections/ceramica-cielo-itaca/` and `/en/collections/ceramica-cielo-itaca/`
 
-> Let's continue building
+> In general make the browsing feel more natural.
+> The main browsing anchor is type of installation, then finish, then collection, then brand
 
-The [owner's sequence and brief](../../CATEGORIES_PLAN.md) put the sanitary collection after the locked sanitary category. The example is Itaca at `/collections/ceramica-cielo-itaca/` and `/en/collections/ceramica-cielo-itaca/`.
+Choose **Νιπτήρες → Με έπιπλο** in a single click. Itaca has six matches. Open **Όλα τα είδη υγιεινής** to see all eight, or choose Teseo to see its two. Finish, collection and brand follow in that order. Product details open on demand.
 
-Start in a bathroom, choose a ceramic finish and see the pieces that carry it. Try **Agave → Λεκάνες**. Two WCs match. The wall-hung WC has a photograph in Agave. The floor-standing WC keeps its own photo with an explicit reference label. Open the first item's files and request the technical sheet. The draft identifies ITVSK, Agave and the PDF.
+[All four categories, Greek](screens/opener-el.jpg) · [Across collections, English](screens/desktop-en.jpg) · [Wall-mounted WC in Agave](screens/agave-el.jpg) · [Code search on a phone](screens/codes-el.jpg) · [Request for ITVSK](screens/enquiry-el.jpg)
 
-[Opening screen](screens/opener-el.jpg) · [Agave](screens/agave-el.jpg) · [Code lookup](screens/codes-el.jpg) · [Enquiry](screens/enquiry-el.jpg) · [Desktop in English](screens/desktop-en.jpg)
-
-| Greek · 390 px | English · 390 px |
+| Itaca • Greek | Itaca • English |
 | --- | --- |
 | ![Phone, Greek](screens/phone-el.jpg) | ![Phone, English](screens/phone-en.jpg) |
 
 ![Desktop, Greek](screens/desktop-el.jpg)
 
-Run `npm run preview` on this branch for [Greek](http://localhost:3205/proposals/sanitary-collection/) or [English](http://localhost:3205/proposals/sanitary-collection/en.html). The automatic WordPress preview uses the existing theme. This folder contains the working proposal.
+Run `npm run preview` on this branch. Start with [Itaca in Greek](http://localhost:3205/proposals/sanitary-collection/) or [English](http://localhost:3205/proposals/sanitary-collection/en.html). The companion view shows [all collections in Greek](http://localhost:3205/proposals/sanitary-collection/browse.html) or [English](http://localhost:3205/proposals/sanitary-collection/browse-en.html). The automated WordPress preview shows the existing theme.
 
 ## 2. The visitor
 
-A homeowner may recognise a piece from a room. An architect may have a Cielo reference or want a particular finish for a basin and a WC. Both need to check size, identify the exact model and see which facts the maker documents. The main action is to **ask about the chosen piece or its file**. A general enquiry is available before picking a model.
+Someone planning a bathroom already knows what will fit. The main action is to **choose how a fixture will be installed**. Then they can compare finishes and models, check the size or article number, save a piece or ask for a drawing.
 
 ## 3. Sections, in reading order
 
-The [collection](../../../../content/collections/ceramica-cielo-itaca.json), [maker](../../../../content/brands/ceramica-cielo.json) and [18 products](../../../../content/products/) with the matching collection ID are the source. The [sanitary collection guide](../../collect/sanitary.md) describes the coverage.
-
-| Section | Visitor question | Content and source | When missing | Phone |
+| Section | Visitor question | What appears and its source | If absent | Phone |
 | --- | --- | --- | --- | --- |
-| Breadcrumb and gallery | Where am I and how does the collection look in a room? | Category and name, then the collection hero and three product gallery scenes. The latter link by caption to the pedestal basin, wall-hung WC and round freestanding basin. Swipe, use arrows or open the full image. | Use only documented views. A single image needs no paging. Show the theme's dot grid on failure. | Room first, with controls below and a full-frame viewer. |
-| Introduction | What is Itaca and who designed it? | Linked brand, category, name, summary and shared collection save action. Luca Cimarra is named in the summary and credited from keyFacts. | Require identity and summary. Omit an absent designer credit. | Below the room. |
-| Ceramic finishes | Which pieces come in this finish? | 27 real colours[].swatch samples and names. The chosen name appears above them. Check each product's finishes against the relevant part. The product count links to the filtered range. | Omit an empty palette. Keep a documented name if a sample fails. Keep unmatched finishes informational. | Large touch targets, wrapping rows and a second selector by the products. |
-| Page links | Can I skip to the range or request a file? | Links to finishes, products, files and enquiry. | Drop any link whose section is absent. | A short sticky line becomes a static two-column index on the narrowest screens. |
-| Range | Which kind, size and model fit? | Type counts, finish selector and article search. Each item reads type, media.card, slug, dimensions and article codes from keyFacts. Six measurements refer to the cabinet alone. Extra codes stay under their complete option headings. | No inferred codes or sizes. Keep unclassified pieces. With no image, use the linked text. With no matches, offer Clear filters. | Two across, four from 1051 px. Show eight first, then expand the matching set. |
-| Model requests | How do I get a drawing or ask about this model? | One disclosure per product. The label and file type come from that product's downloads. Each request carries the model, selected ceramic finish and unambiguous reference. | Omit missing files. Keep the product link and general request. Do not select among ambiguous codes. | Opens in place, with a separate link for each available document. |
-| Collection details and files | What does Cielo say and can I get the catalogue? | media.card close-up, designer, intro, both facts, downloads and the existing showroom link. Catalogue News 2024 is a PDF on request. | Omit absent facts, pictures, documents and unsupported actions. | Detail above text. |
-| Enquiry | What will I send? | Shared compact form. Product context uses the actual language path. The message adds one editable line per explicit request and preserves earlier text. | Without a model, retain the collection context. The build should honour enquiry.types. | Shared stacked fields. |
+| Room and identity | Which range is this? | Breadcrumb, collection name, brand, designer from keyFacts, media.hero, three captioned product gallery scenes and the shared save action. | Omit an unknown designer or scene. Keep a labelled placeholder if a photo fails. | Room first. Swipe, use arrows or enlarge. |
+| Fixture rows | What fits my installation? | One row per fixture. Select the whole row by its name, or choose an installation directly. Use subs, parent sub, kind and mounting. | Show only choices that exist in Itaca. The wider view includes both requested bath positions with an enquiry when empty. | Labels wrap beside the fixture, then stack below 390 px. |
+| Compare and ask | Can I see other collections? | All sanitary ware carries the installation and finish to the comparison. Enquire leads to the existing Itaca form. | Keep the collection context without a model. | Two text actions below the rows. |
+| Results and filters | What matches? | Matching count, finish, collection, brand, then optional code search. Swatches use finishes.name, swatch and group. Filters clear incompatible later choices. | Omit unavailable samples. Keep a failed sample's name. Offer Clear and an enquiry for empty results. | Count and search first, three controls below. The labelled palette opens in place. |
+| Products | Which model, size and code? | First eight matches, then Show all. Use media.card, imageMode, type, name, keyFacts, slug and save. In the comparison each card names the collection and maker. | Omit missing sizes and codes. Identify a cabinet measurement as such. Extra pieces stay accessible separately. | Two columns, four from 1051 px. |
+| Files and options | Can I get this drawing? | Itaca cards open to show option codes, enquiry and downloads by label and type. | No guessed reference or dummy file. | Expand a single card in place. |
+| Collection and PDF | Who designed it and where is the catalogue? | Open the collection description, close-up, keyFacts, catalogue request and showroom link. | Omit missing facts and files. | Photo above text. |
+| Enquiry | What will I send? | Shared form. Requests add the model, unambiguous code, finish part and document to the editable message. | A general request retains Itaca. | Existing stacked form. |
 
-### Matching and photography
+### Installation choices
 
-- The collection's short colour IDs differ from the products' IDs. For this pilot, both the documented sample path and name must agree within a ceramic group. Exclude lacquer and wood even where names or samples coincide. A vanity's 49 entries describe 27 basin, 17 lacquer and five wood choices. The selection refers to its ceramic part only.
-- **Data correction before implementation.** All 16 hand-kept Itaca finish image references disagree with the corresponding captions when interpreted as zero-based gallery indexes. In the [wall-hung WC](../../../../content/products/ceramica-cielo-itaca-wall-hung-rimless.json), Agave points to index 2, captioned Lino. The Agave photo is at index 3. Reconcile each association against the source before import and test for agreement. Never shift every maker's indexes by one.
-- The prototype uses 15 ceramic associations verified independently against the same product's gallery captions, with no offset arithmetic. The remaining reference is a cabinet wood finish outside the ceramic filter. A missing or failed scene restores the standard image and a reference label. The hero remains the original room.
-- The pilot uses a curated first eight for comparison. The floor module has no kind. Its translated type supports a Modules choice here. Keep a fallback for other unclassified products. The English product name ends in “left / tight”. The proposal uses the documented localized type and the two option headings. Confirm the source wording during the record review.
-- The existing save action keeps a base product. Enquiry text carries the requested selection. A selection does not imply a new SKU. Preserve the exact typed code when one reference prefixes another, as in ITLAO and ITLAOTR.
+The companion uses the four sanitary collections [Itaca](../../../../content/collections/ceramica-cielo-itaca.json), [Enjoy](../../../../content/collections/ceramica-cielo-enjoy.json), [Teseo](../../../../content/collections/ceramica-cielo-teseo.json) and [APP - APPLIGHT](../../../../content/collections/ceramica-flaminia-app.json). The numbers below count distinct products in each choice. A product can fit two installations.
 
-### Other collection records checked
+| Fixture | Across collections | Itaca |
+| --- | --- | --- |
+| WCs | 12 total. Floor-mounted 3, wall-mounted 8, back to wall 2 | Floor-mounted 1, wall-mounted 1 |
+| Washbasins | 26 total. With furniture 8, floor-mounted 2, wall-hung 7, on top 6, undermount 2, semi-recessed 2 | With furniture 6, floor-mounted 2, on top 1 |
+| Bidets | 5 total. Wall-hung 3, floor-mounted 2 | Wall-hung 1, floor-mounted 1 |
+| Bathtubs | Built-in and freestanding. No models recorded yet. | No row |
+| Complementary pieces | 8 seats, covers, fittings and modules | 5 fittings and modules |
 
-| Record | Consequence for the template |
-| --- | --- |
-| [APP - APPLIGHT](../../../../content/collections/ceramica-flaminia-app.json) | 13 products, 18 collection samples and four collection files. Include seats and the unclassified item. There are article codes but no documented dimensions. Leave measurements blank and keep finish codes on the product. |
-| [Teseo](../../../../content/collections/ceramica-cielo-teseo.json) | Eight products, 33 samples and no collection file. Hide the code search and collection files link. Keep dimensions by part for five pieces. The 140 wall-hung basin has no key facts and still gets its type and link. |
+- A vanity goes under **With furniture**. The cabinet's mounting does not establish how the basin is fixed. Floor-mounted basins include documented pedestal and freestanding models. The two Teseo shelf combinations remain under all washbasins until their installation is documented.
+- EJVA appears under floor-mounted and back to wall. AP117RG appears under back to wall only. A dual-mount basin appears in both applicable choices. Never infer installation from pictures.
+- Keep material groups distinct. Cielo ceramic, lacquer, wood and towel rail choices are separate, as are Flaminia finishes. Match only products that carry the selected finish. A selection describes one part. Saving retains the base product.
+- **Photo check before import.** All 16 numeric Itaca finish image references disagree with the captions at those zero-based positions. For [ITVSK](../../../../content/products/ceramica-cielo-itaca-wall-hung-rimless.json), index 2 is Lino and index 3 is Agave. The proposal uses 15 independently captioned ceramic scenes. The remaining wood association needs verification. Where there is no verified scene, the card retains its labelled reference photo. Do not shift every maker's indexes.
 
-### Build and loading
+### Build
 
-The page type is `collection`. Keep the introduction, first image, direct links and a bounded range in HTML. This static example fits one current 24-card batch. It contains 18 cards, 27 sample names, four gallery frames and 55 product file labels. Enhancement shows eight cards first. No script is needed to read the full pilot, the codes or the file lists. The proposal does not embed the 515 product finish records or the old configurator.
-
-For the WordPress build, prepare part-aware finish membership, classification, codes and stable order at import. Use the shared indexed listing for growing ranges and server-side filtering across all results. Keep the first eight visible and provide plain links to further batches. Fetch additional gallery views and large option or file sets on demand. Retain the selected finish when requesting a model. Rebuild and invalidate the affected language pages when the collection, maker, taxonomy, product records, image associations or template change. Keep shortlist and draft state in the browser.
-
-The Greek and English proposals are both under 115 KB of uncompressed HTML. The current media store supplies one size. In local Chromium after moving through the gallery and scrolling, loaded catalogue images represented about 2.0 MB of source files per page, measured from the exact cached image bytes. This is a review of asset size. No hosting or load-time result follows from it. Request responsive room sizes, small card derivatives and swatches sized for the displayed crop. Prioritise only the opening image. Verify query counts, images, caching and performance budgets again in WordPress.
+These are static examples with 18 and 51 product cards. For WordPress keep the D-107 indexed listing, server-side counts and filtering before pagination, bounded HTML, ordinary links to further batches and both language routes. Preserve the installation and finish across scopes. Keep temporary filter selections out of the sitemap. Serve correctly sized card crops and swatches, prioritising the opening photograph. Recheck query and performance budgets on staging.
 
 ## 4. Search and answers
 
 ### Heading order inside main
 
 - H1 Itaca
-  - H2 Φινιρίσματα κεραμικού / Ceramic finishes
-  - H2 Προϊόντα / Products
-    - H3 per translated product type, in catalogue order
-  - H2 Η συλλογή / The collection
-    - H3 Αρχεία / Files
+  - H2 18 προϊόντα / 18 products, updated with the selection
+    - H3 Φινιρίσματα / Finishes, hidden until opened with scripts enabled
+    - H3 per translated product
+  - H2 Η συλλογή / The collection, inside the disclosure
+    - H3 Αρχεία / Files, inside the disclosure
   - H2 Ρωτήστε για το Itaca / Ask about Itaca
-  - H2 Το αίτημά σας / Your enquiry (visually hidden, shared form)
+  - H2 Το αίτημά σας / Your enquiry, visually hidden
 
-| Question | Answer location | Fields | In initial HTML? | Absent |
+The companion has H1 Είδη υγιεινής / Sanitary ware, the same count and product structure starting with 51 products, then the shared showroom invitation.
+
+| Question | Answer | Record fields | In initial HTML? | If absent |
 | --- | --- | --- | --- | --- |
-| Who makes it and who designed it? | Head and credit | brand, name, category, summary, keyFacts | Yes | Omit an unknown credit. |
-| What does it look like in a room? | Gallery and close-up | media.hero, media.card, product gallery, captions | Yes | Use the available photographs. No unidentified product links. |
-| Which ceramic finishes are documented? | Palette | colours and product finishes by part | Names and samples yes. Matching is interactive. | Retain names with missing samples. |
-| Will it look exactly like the picture? | Model photo and reference label | Verified gallery caption and product finish | Standard photo yes. A verified alternative loads on choice. | Label the standard picture. No colour simulation. |
-| Which pieces, sizes and codes are listed? | Range and disclosures | kind, type, keyFacts, slug | Yes | No dimension taken from a drawing, no guessed option code. |
-| Which fitting or mounting is described? | Model type, description and facts | type, intro, facts | Yes | Leave it unstated. No automatic pairing. |
-| Which documents can I request? | Product disclosures and files | downloads.label, type, status | Yes | Omit absent files. |
-| How can I enquire or visit? | Actions, showroom link and form | enquiry, product paths, shared contact records | Yes. Prefill requires script. | Keep the collection request. |
-| Is a particular combination guaranteed? | Product link and request | No verified combined matrix in these records | No | Ask the showroom to confirm. |
+| Who makes it and who designed it? | Identity and collection details | brand, name, keyFacts, intro | Yes | Omit missing credit. |
+| How does it look? | Room, gallery, close-up and cards | media.hero, media.card, gallery captions | Yes | Use the available photographs. |
+| What fits? | Fixture rows and model names | subs, sub, kind, mounting, type | Labels and products yes. Filtering requires script. | Keep unclassified pieces in the wider list. |
+| What finishes exist for this part? | Labelled palette | finishes, group, name, swatch | Yes. Membership narrows interactively. | Keep documented names. |
+| Is the photo of the chosen finish? | Card and reference label | Verified caption and finish | Default photo yes. Alternatives load on selection. | Label the standard picture. |
+| Can I compare makers? | Comparison controls and cards | brand, collection | Names yes. Selection needs script. | Disable incompatible options. |
+| Which code, size and files? | Cards and disclosures | keyFacts, downloads | Yes for Itaca. Individual Flaminia finish codes appear on selection. | Leave unknown facts out. |
+| Can I ask about an exact combination or an unlisted bath? | Enquiry and showroom | enquiry, product paths, shared contact | Yes. Prefill needs script. | Ask the showroom. No claim of availability. |
 
-Describe the room and visible fixtures in the hero alt. Use the maker-backed product description for captioned rooms, the rim and tap for the close-up, the piece and view for standard photos, and the piece and verified finish for replacement photos. Use empty alt on samples beside their names and decorative icons.
-
-Retain the two language routes, reciprocal language links and a canonical per language. Keep transient filters out of the sitemap. Base any metadata on visible facts. The theme owns head tags, structured data and review indexing. Afoi Deli is the distributor.
+Describe the room and visible fixtures in the hero alt, each identified piece in gallery images, the close-up detail, the model and view on standard cards and the verified finish in replacement photos. Use empty alt on samples beside text and decorative icons.
 
 ## 5. What changed from the page as it stands, and why
 
-The opening pairs a room with the collection and its palette. It replaces a long full-width opener and repeated finish rows. The range separates toilets from bidets and distinguishes fittings from the pieces they serve. Requests name the chosen document. The pack-only configurator has no supported collection field, so it is absent here. There are no empty similar-collection panels.
+The first choice is now an installation. The permanent colour grid and repeated index are gone. The room sits beside three concise rows. The comparison shows all four rows. Technical files and the longer collection story open only when needed.
 
 | Greek labels | English labels |
 | --- | --- |
+| Τοποθέτηση · Λεκάνες · Δαπέδου · Κρεμαστές · Σε επαφή με τον τοίχο | Installation · WCs · Floor-mounted · Wall-mounted · Back to wall |
+| Νιπτήρες · Με έπιπλο · Δαπέδου · Κρεμαστοί · Επικαθήμενοι · Υποκαθήμενοι · Ημιένθετοι | Washbasins · With furniture · Floor-mounted · Wall-hung · On top · Undermount · Semi-recessed |
+| Μπιντέ · Κρεμαστά · Δαπέδου | Bidets · Wall-hung · Floor-mounted |
+| Μπανιέρες · Εντοιχιζόμενες · Ελεύθερες | Bathtubs · Built-in · Freestanding |
+| Δεν υπάρχουν ακόμη μπανιέρες στον κατάλογο. · Δεν βρέθηκαν προϊόντα. | There are no bathtubs in the catalogue yet. · No matching products. |
+| Σχεδιασμός · Όλα τα είδη υγιεινής · Συλλογή Itaca · Ρωτήστε μας | Design · All sanitary ware · Itaca collection · Enquire |
+| Φινίρισμα · Συλλογή · Εργοστάσιο · Όλες / Όλα · Καθαρισμός | Finish · Collection · Brand · All · Clear |
+| Φινιρίσματα · Όλα τα φινιρίσματα · Κεραμικό · Λάκα · Ξύλο · Πετσετοκρεμάστρα | Finishes · All finishes · Ceramic · Lacquer · Wood · Towel rail |
+| προϊόν · προϊόντα · Αναζήτηση με κωδικό · Κωδικός · Έπιπλο | product · products · Search by code · Code · Cabinet |
+| Εμφάνιση όλων · Εμφάνιση λιγότερων · Συμπληρωματικά είδη | Show all · Show fewer · Complementary pieces |
+| Αίτημα & αρχεία · Κωδικοί & αρχεία · Ζητήστε αρχείο · Η συλλογή & ο κατάλογος PDF | Enquiry & files · Codes & files · Request a file · Collection & PDF catalogue |
+| Η συλλογή · Αρχεία · Ζητήστε το αρχείο · Κλείστε ραντεβού | The collection · Files · Request file · Book an appointment |
+| Ενδεικτική φωτογραφία · Εικόνα σε αναμονή · Αποθήκευση · Στη λίστα · Προσθήκη στη λίστα επιλογών | Reference photo · Image pending · Save · Saved · Add to shortlist |
 | Φωτογραφίες της συλλογής · Η συλλογή Itaca · Μεγέθυνση · Προηγούμενη φωτογραφία · Επόμενη φωτογραφία · Κλείσιμο | Collection photos · Itaca in context · Enlarge · Previous photo · Next photo · Close |
-| Αποθήκευση · Στη λίστα · Προσθήκη στη λίστα επιλογών | Save · Saved · Add to shortlist |
-| Φινιρίσματα κεραμικού · Όλα · Δείτε τα προϊόντα · Ρωτήστε μας | Ceramic finishes · All · View products · Enquire |
-| Στη σελίδα · Φινιρίσματα · Προϊόντα · Αρχεία · Επικοινωνία | On this page · Finishes · Products · Files · Enquiry |
-| Φινίρισμα · Όλα τα φινιρίσματα · Αναζήτηση με κωδικό · Κωδικός · Είδος προϊόντος | Finish · All finishes · Search by code · Product code / Code · Product type |
-| Νιπτήρες · Λεκάνες · Μπιντέ · Νιπτήρες με έπιπλο · Μονάδες · Αξεσουάρ | Washbasins · Toilets · Bidets · Vanity units · Modules · Fittings |
-| προϊόν · προϊόντα · Καθαρισμός · Δεν βρέθηκαν προϊόντα με αυτές τις επιλογές. | product · products · Clear filters · No products match these choices. |
-| Έπιπλο · Ενδεικτική φωτογραφία · Εικόνα σε αναμονή | Cabinet · Reference photo · Image pending |
-| Αίτημα & αρχεία · Κωδικοί & αρχεία · Ζητήστε αρχείο | Enquiry & files · Codes & files · Request a file |
-| Εμφάνιση όλων · Εμφάνιση λιγότερων · Η συλλογή · Ζητήστε το αρχείο · Κλείστε ραντεβού | Show all · Show fewer · The collection · Request file · Book an appointment |
 
 ## 6. Needs a field
 
-No new field is needed for this proposal. Cielo's documents must support any missing measurements, codes, finish associations or per-part combinations. Afoi Deli can use editorial ordering if it wants to preserve this exact opening mix. Product classification and photo corrections belong in the catalogue work.
+No new field for the installation rows. Makers must supply missing bath records, undocumented mountings, exact finish photographs and any verified combinations. Afoi Deli owns the grouping and initial product order. The [collection guide](../../collect/sanitary.md) covers the source records.
 
 ## 7. Rules this changes
 
-None. This family has no existing lock. The shared frame, form, records and approved category stay unchanged.
+The collection has no lock. The comparison is a demonstration inside this proposal. Adopting it for the [locked sanitary category](../../../locks/sanitary-category.md) would change the subcategory line, separate type, kind and mounting controls, filter order and More filters panel. It would also replace the two views, card sizing control and default sort in this example. Preserve the category URLs, pagination and empty-bath indexing rule in a build. No lock, theme, shared component or record changed here.
 
 ## 8. Questions for the owner
 
-Should the freestanding floor module stay under **Μονάδες / Modules** or join the vanity units? It has its own entry here so customers can find it without treating it as a complete basin set.
+None required to review. The only grouping judgement for floor-mounted basins is to show pedestal and freestanding together, with the individual model still named.
 
 ## 9. Not checked
 
-Tested locally in Chromium in Greek and English, including 320–1600 px layouts, keyboard gallery navigation, Escape and focus return, reduced motion, saved items, all 196 type and finish combinations per language, 20 article references per language, empty results, expansion, enquiry drafts and the page with scripts disabled. The 18 product links, brand and showroom routes opened in the preview in both languages. Automated accessibility checks covered the new content in its initial and filtered states.
+Local Chromium checks covered Greek and English, 320–1600 px, keyboard gallery navigation and Escape, reduced motion, disabled scripts, save, code lookup, drafts, filters, language changes and moving between collections. The two language versions each passed 295 fixture or installation and finish combinations for Itaca and 518 in the wider view. Automated accessibility checks covered the opening, palette and selected states of the new controls and grid.
 
-Physical phones, Safari, Firefox, assistive technology, live email delivery, WordPress integration, staging performance and production search metadata remain unverified. APP and Teseo were checked against their records, without rendering extra proposals.
+The local preview includes a subset of destination pages. Product links use the real localized routes. Physical devices, Safari, Firefox, assistive technology, email delivery, WordPress integration, staging performance and production indexing remain unverified.
