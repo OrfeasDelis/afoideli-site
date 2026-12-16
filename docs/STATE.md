@@ -607,8 +607,12 @@ Say these plainly to the owner. None of them has run.
   every family (the shared listing code changed); the page beside the proposal at 390 and 1440 px in both languages,
   in seven states (opening, «Με έπιπλο», the palette, Agave, a code, the viewer, show all), with no script error and
   the proposal's counts in each; the four collections at 1440 px; the measurement (Itaca 108,183 bytes, 14,225 gzip,
-  24 queries, 3 record reads). **Not run:** a host, a page cache, a real phone, Safari, Firefox, a screen reader, an
-  enquiry sent by mail.
+  24 queries, 3 record reads); the selection carried to English and to Teseo (2 products, as the proposal says) and
+  «Όλα τα είδη υγιεινής» leading to Washbasins; a second site with only the preview's records (`blueprint.json`'s
+  imports in order) answering the four pages in both languages. The pull request's WordPress check failed once
+  before its test ran, on Docker Hub's limit for the database image (429); it ran again on the next push.
+  **Not run:** the Playground preview itself, a host, a page cache, a real phone, Safari, Firefox, a screen reader,
+  an enquiry sent by mail.
 - **The sanitary product page** (#50): after the collection page's lock is merged, since `npm run check` allows one
   draft lock at a time.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
