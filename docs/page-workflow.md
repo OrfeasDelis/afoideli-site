@@ -34,7 +34,10 @@ the lock straight after the build's merge.
    proposal's notes and from what the owner wrote on the design pull request: sections in reading order, field
    keys, required conditions, behaviour when absent, and the template's "Search and publication" section, filled
    from the "Search and answers" part of the notes and from `docs/design/SEO_MEDIA.md`, each line marked decided or
-   pending. It also starts the family's lock as a draft in `docs/locks/` (`docs/locks/README.md`).
+   pending. It also starts the family's lock as a draft in `docs/locks/` (`docs/locks/README.md`). The specification's
+   "Data, loading and budgets" and the draft lock's `page` say, before any template is written, what kind of page
+   this is, what it reads, what its first HTML holds and what it fetches later, what it does when data is missing,
+   what makes its caches stale, and which tests stand for it (`docs/rules/performance.md`, D-103).
 3. **Claude maps every field key onto the record schema** and adds one table to the specification:
 
    | Outcome | Meaning | What follows |
@@ -46,7 +49,9 @@ the lock straight after the build's merge.
    | Unknown | No source states it | The page shows nothing there. It is never invented |
 
    The fields the page reads are listed in the draft lock. This step reads the records and not the design, so it
-   can begin before the proposal is merged.
+   can begin before the proposal is merged. A listing (a category, a sub-category, a brand, a search, any list that
+   grows) gets its mapping here: `afoideli-core/inc/listing/families/<family>.php`, from the starter beside that
+   folder, with its PHP test; the lock's `listing.reads` lists the fields the mapping reads.
 
 4. **The schema changes once, in one place.** `lib/content/schemas/` is the contract. `npm run schemas:export`
    writes `schema/` again, and `schema/VERSION` rises when the shape changes, so that the plugin refuses records it
@@ -56,11 +61,14 @@ the lock straight after the build's merge.
    footer, enquiry) are not copied: they are the theme's own. No text and no number is taken from the proposal:
    content comes from the records. The page's title, description, addresses and structured data are built with the
    template, from the record, and checked with it (D-024): they are not left for a later phase. The template's
-   files are listed in the draft lock.
+   files are listed in the draft lock. The template reads only what the page shows (`docs/rules/performance.md`): a
+   listing reads a bounded slice of the listing tables and prints one batch with a plain link to the next; a
+   collection or product page bounds its galleries, variant data and related lists. The family gets its suite in
+   `tests/wp/suites/`, and it is measured against its budgets.
 6. **The owner looks at the preview and answers.** The pull request lists every difference between the built page
    and the proposal, and what the page gives a search engine: its title and description on the pilot and on a
-   record that holds little, its headings, and its structured data. A change to what the page shows or how it works
-   is made here. A change to how it looks goes
+   record that holds little, its headings, and its structured data, and what was measured against the family's
+   budgets, with what could not be measured named. A change to what the page shows or how it works is made here. A change to how it looks goes
    back to step 1 for that section only, as a new design pull request; a small correction he can ask of the build
    directly. When he approves, the pull request is merged.
 7. **Claude locks the family.** Straight after the merge, in a small pull request of its own: the owner's
@@ -96,6 +104,10 @@ the lock straight after the build's merge.
   `npm run preview` shows the pack, so it stops showing a family once that family is built.
 - **A finished family is locked before the next one is merged.** `npm run check` allows one draft lock at a time.
   Designs can run ahead of that: a proposal has no lock.
+- **Every family declares how it loads.** Its page type, what it reads, its first HTML and what comes later, its
+  budgets and its tests are in its specification and its lock before its template is written, and `npm run check`
+  fails a draft that lacks them (`docs/rules/performance.md`). The three pull requests of a family, the owner's
+  approvals and the design-only boundary are as before.
 - **A locked family changes only by decision.** A dated entry in `docs/DECISIONS.md` with the owner's words, then
   `npm run locks:pin`. The check fails on a locked file that changed without it. A proposal the owner merges for a
   locked family is such a decision: it is recorded, built, and the lock is pinned again.

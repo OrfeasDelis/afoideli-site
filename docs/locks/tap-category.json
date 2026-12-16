@@ -2,15 +2,17 @@
   "id": "tap-category",
   "title": "Taps category page",
   "state": "locked",
-  "version": 1,
+  "version": 2,
   "lockedOn": "2026-12-14",
-  "decision": "D-068",
+  "decision": "D-106",
   "specification": "docs/design/pages/TAP_CATEGORY.md",
   "records": null,
   "layout": {
     "files": [
+      "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php",
       "web/wp-content/themes/afoideli/inc/tap-category.php",
       "web/wp-content/themes/afoideli/views/tap-category.php",
+      "web/wp-content/themes/afoideli/views/tap-category-card.php",
       "web/wp-content/themes/afoideli/assets/css/tap-category.css",
       "web/wp-content/themes/afoideli/assets/js/tap-category.js"
     ],
@@ -21,13 +23,73 @@
   "publish": {
     "requires": []
   },
+  "page": {
+    "type": "category",
+    "initial": [
+      "the head tags and structured data",
+      "the sentence naming the makers, the shortcuts by use, the tabs with their counts",
+      "the closed filters: the makers (a short list, at most 60), no collection option",
+      "24 cards of each list (config/budgets.json, batch)",
+      "a plain link to the next page of each list"
+    ],
+    "onDemand": [
+      "the next batch of a list",
+      "the cards and counts of a selection, each collection with how many of its products match",
+      "the collection list, 200 at a time, when the filters open"
+    ],
+    "tests": [
+      "tests/php/tap-category.test.php",
+      "tests/wp/suites/tap-category.mjs"
+    ]
+  },
+  "listing": {
+    "family": "tap-category",
+    "category": "taps",
+    "reads": {
+      "brand": [
+        "name",
+        "slug"
+      ],
+      "collection": [
+        "id",
+        "slug",
+        "name",
+        "brand",
+        "category",
+        "order",
+        "summary",
+        "media.card",
+        "keyFacts[].label",
+        "keyFacts[].value"
+      ],
+      "product": [
+        "id",
+        "slug",
+        "name",
+        "brand",
+        "category",
+        "collection",
+        "type",
+        "use",
+        "order",
+        "imageMode",
+        "media.card",
+        "finishes[].name",
+        "finishes[].note",
+        "keyFacts[].label",
+        "keyFacts[].value"
+      ]
+    }
+  },
   "pins": {
-    "docs/locks/tap-category.md": "ee0a95ca167ea8b3c45d2a4d3b05a2f7963045710d63aad8d9c01ef5686fada7",
-    "docs/design/pages/TAP_CATEGORY.md": "560ad28dbec9fff39865fe6d309e7bef65c1ec83127bde2dbf9f1b2d8ec9aa08",
-    "web/wp-content/themes/afoideli/inc/tap-category.php": "34ae7def825428699f693ea10d811a7fafeaab2936c72cd96fc82f9605b0e5ea",
-    "web/wp-content/themes/afoideli/views/tap-category.php": "9af90fe7fd78d5fabbff46f85fcbf69b0fcb1ae71409e1c8d8fa31a25c2e8c74",
-    "web/wp-content/themes/afoideli/assets/css/tap-category.css": "73a428950b869b353307bc6126b88e8b3c00f8bad95ed3ebbf60b602057cd6ce",
-    "web/wp-content/themes/afoideli/assets/js/tap-category.js": "063600da0a0bae2373de667129677c900b166e6f7364cc705ef11a418b575e1c"
+    "docs/locks/tap-category.md": "0993418947be98e9b3dcb2bad30dd92055b16702bd9aafb6e3a75a9a81e93d5e",
+    "docs/design/pages/TAP_CATEGORY.md": "a994e2227e6659a0216a79970a6777cc928a546a6472803b90a7aa585455ecf9",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "a9402b5a823a450e046095127488e1963ff5e5d3cda98032dba6f1253587b6a4",
+    "web/wp-content/themes/afoideli/inc/tap-category.php": "efd44bcb9899da81f5ea2a6513796786ad56d3082a57ed5970930f23bfd91480",
+    "web/wp-content/themes/afoideli/views/tap-category.php": "5541c3748abf74b161be62721944ac07097176f716330da933c4f62a2a351a75",
+    "web/wp-content/themes/afoideli/views/tap-category-card.php": "46ab3c7728088af4f5cd2eec7ac31d09e51604d8286ce7b77e92427b6105a187",
+    "web/wp-content/themes/afoideli/assets/css/tap-category.css": "692256b03b1716f5c2c02f15c4371d43cda484003b36609ed0dc6320ae6dc9be",
+    "web/wp-content/themes/afoideli/assets/js/tap-category.js": "8b59203692642ed762a081b1d0dcdad659ac6420f6f6227cd614598a3b48addb"
   },
   "history": [
     {
@@ -35,6 +97,12 @@
       "date": "2026-12-14",
       "decision": "D-068",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-16",
+      "decision": "D-106",
+      "note": "reads the shared listing system: a bounded first HTML, plain links to the rest of each list, filters answered by the server (D-103, D-104)"
     }
   ]
 }

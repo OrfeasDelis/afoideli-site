@@ -1,0 +1,160 @@
+<?php
+/**
+ * The tiles category's mapping (the plugin's inc/listing/families/tile-category.php) on small records: what a card
+ * holds, how its filter values stay together, what happens when a record is silent, and the order.
+ */
+
+$brand = array( 'id' => 'fx-maker', 'name' => 'Fx Maker' );
+$collection = array(
+	'id'       => 'fx-terra',
+	'slug'     => 'fx-terra',
+	'name'     => 'Terra',
+	'brand'    => 'fx-maker',
+	'category' => 'tiles',
+	'sub'      => 'terracotta',
+	'summary'  => array( 'el' => 'Περίληψη', 'en' => 'Summary' ),
+	'media'    => array( 'card' => array( 'src' => '/media/fx/terra.webp', 'width' => 800, 'height' => 1000, 'alt' => array( 'el' => 'Εικόνα', 'en' => 'Picture' ) ) ),
+	'colours'  => array(
+		array( 'id' => 'rosso', 'name' => 'Rosso', 'swatch' => '/media/fx/rosso.webp' ),
+		array( 'id' => 'bianco', 'name' => 'Bianco' ),
+		array( 'id' => 'nero', 'name' => 'Nero', 'swatch' => '/media/fx/nero.webp', 'status' => 'unavailable' ),
+	),
+	'surfaces' => array(
+		array( 'id' => 'matt', 'name' => 'Matt' ),
+		array( 'id' => 'gloss', 'name' => 'Glossy' ),
+	),
+	'formats'  => array(
+		'matt'  => array( array( 'format' => '60x60 cm', 'codes' => array( 'rosso' => 'A1' ) ) ),
+		'gloss' => array( array( 'format' => '30x60 cm', 'codes' => array( 'bianco' => 'B1' ) ) ),
+	),
+);
+$product = array(
+	'id'         => 'fx-terra-decor',
+	'slug'       => 'fx-terra-decor',
+	'name'       => 'Decor',
+	'brand'      => 'fx-maker',
+	'collection' => 'fx-terra',
+	'type'       => array( 'el' => 'Διακοσμητικό', 'en' => 'Decor' ),
+	'media'      => array( 'card' => array( 'src' => '/media/fx/decor.webp', 'width' => 600, 'height' => 600, 'alt' => array( 'el' => 'Ντεκόρ', 'en' => 'Decor' ) ) ),
+	'gallery'    => array( array( 'src' => '/media/fx/decor-rosso.webp' ) ),
+	'finishes'   => array(
+		array( 'id' => 'rosso', 'name' => 'Rosso', 'group' => array( 'el' => 'Ματ', 'en' => 'Matt' ), 'image' => 0 ),
+		array( 'id' => 'bianco', 'name' => 'Bianco', 'group' => array( 'el' => 'Γυαλιστερό', 'en' => 'Glossy' ) ),
+		array( 'id' => 'trim', 'name' => 'Trim', 'separate' => true ),
+	),
+	'formats'    => array(
+		array( 'format' => '60x60 cm', 'thickness' => 8.5, 'codes' => array( 'rosso' => '700001' ) ),
+		array( 'format' => '30x60 cm', 'thickness' => 9, 'codes' => array( 'bianco' => '700002' ) ),
+	),
+);
+$bare = array( 'id' => 'fx-bare', 'slug' => 'fx-bare', 'name' => 'Bare', 'brand' => 'fx-maker', 'collection' => 'fx-terra' );
+
+$definition = afoideli_listing_family( 'tile-category' );
+$context    = static function ( array $products ) use ( $definition, $brand, $collection ) {
+	return call_user_func( $definition['prepare'], new Afd_Test_Source( array( 'brand' => array( $brand ), 'collection' => array( $collection ), 'product' => $products ) ), 'tile-category' );
+};
+$values     = static function ( array $row, string $facet ): array {
+	return array_map(
+		static function ( $value ) {
+			return $value[1];
+		},
+		$row[ $facet ] ?? array()
+	);
+};
+
+return array(
+	'a collection becomes a card with its look, its counts and its search key' => static function () use ( $definition, $context, $collection, $product ) {
+		$card = call_user_func( $definition['project'], 'collection', $collection, 'en', $context( array( $product ) ) );
+		afd_same( 'Terra', $card['card']['name'] );
+		afd_same( array( 'colours' => 3, 'sizes' => 2, 'products' => 1 ), $card['card']['facts'] );
+		afd_same( array( 'terracotta' ), $card['subs'] );
+		afd_same( array( 'fxmakerterra' ), $card['search'] );
+		afd_same( 'Summary', $card['card']['summary'] );
+	},
+	'a colour and a size that exist only on different variants are never one row' => static function () use ( $definition, $context, $collection, $product, $values ) {
+		foreach ( array( 'collection' => $collection, 'product' => $product ) as $kind => $record ) {
+			$card = call_user_func( $definition['project'], $kind, $record, 'en', $context( array( $product ) ) );
+			foreach ( $card['rows'] as $row ) {
+				$colours = $values( $row, 'colour' );
+				$sizes   = $values( $row, 'size' );
+				afd_true( ! ( in_array( 'Rosso', $colours, true ) && in_array( '30x60 cm', array_map( 'afoideli_listing_value_key', $sizes ), true ) ), "{$kind}: Rosso is documented in 60x60 only" );
+				afd_true( ! ( in_array( 'Bianco', $colours, true ) && in_array( '60x60 cm', array_map( 'afoideli_listing_value_key', $sizes ), true ) ), "{$kind}: Bianco is documented in 30x60 only" );
+			}
+			afd_true( count( $card['rows'] ) >= 2, "{$kind}: one row for each documented combination" );
+		}
+	},
+	'the maker is on every row, so a maker and a colour meet on one row' => static function () use ( $definition, $context, $product, $values ) {
+		$card = call_user_func( $definition['project'], 'product', $product, 'el', $context( array( $product ) ) );
+		foreach ( $card['rows'] as $row ) {
+			afd_same( array( 'Fx Maker' ), $values( $row, 'maker' ) );
+		}
+	},
+	'an article sold separately is not a colour' => static function () use ( $definition, $context, $product, $values ) {
+		$card = call_user_func( $definition['project'], 'product', $product, 'en', $context( array( $product ) ) );
+		foreach ( $card['rows'] as $row ) {
+			afd_true( ! in_array( 'Trim', $values( $row, 'colour' ), true ), 'Trim is sold separately' );
+		}
+	},
+	'a sample is the first documented swatch, and an unavailable colour gives none' => static function () use ( $definition, $context, $collection, $product ) {
+		$card    = call_user_func( $definition['project'], 'collection', $collection, 'en', $context( array( $product ) ) );
+		$samples = array();
+		foreach ( $card['rows'] as $row ) {
+			foreach ( $row['colour'] ?? array() as $colour ) {
+				$samples[ $colour[1] ] = $colour[2];
+			}
+		}
+		afd_same( '/media/fx/rosso.webp', $samples['Rosso'] );
+		afd_same( '', $samples['Bianco'] );
+		afd_same( '', $samples['Nero'] );
+	},
+	'a product card keeps its type line, its collection and the photographs of its finishes' => static function () use ( $definition, $context, $product ) {
+		$card = call_user_func( $definition['project'], 'product', $product, 'el', $context( array( $product ) ) );
+		afd_same( "Διακοσμητικό · 60x60\u{00A0}cm / 30x60\u{00A0}cm · 8,5\u{00A0}mm / 9\u{00A0}mm", $card['card']['type'] );
+		afd_same( 'Fx Maker · Terra', $card['card']['line'] );
+		afd_same( array( 'terracotta' ), $card['subs'] );
+		afd_same( 2, count( $card['card']['photos'] ) );
+		afd_same( '/media/fx/decor-rosso.webp', $card['card']['photos'][0][1] );
+		afd_same( '700001', $card['card']['photos'][0][2] );
+		afd_same( 0, $card['card']['photos'][1][1], 'Bianco has no photograph of its own' );
+	},
+	'Greek groups plain Matt and Matte, and names a surface in the records\' Greek' => static function () use ( $definition, $context, $product, $values ) {
+		$card     = call_user_func( $definition['project'], 'product', $product, 'el', $context( array( $product ) ) );
+		$surfaces = array();
+		foreach ( $card['rows'] as $row ) {
+			$surfaces = array_merge( $surfaces, $values( $row, 'surface' ) );
+		}
+		afd_true( in_array( 'Ματ', $surfaces, true ), 'Matt is «Ματ» in Greek: ' . implode( ', ', $surfaces ) );
+	},
+	'a record that documents nothing still has a card, one row with its maker, and no invented value' => static function () use ( $definition, $context, $bare, $product ) {
+		$card = call_user_func( $definition['project'], 'product', $bare, 'en', $context( array( $product, $bare ) ) );
+		afd_same( array( array( 'maker' => array( array( 'fx-maker', 'Fx Maker' ) ) ) ), $card['rows'] );
+		afd_same( '', $card['card']['type'] );
+		afd_same( '', $card['card']['picture']['src'] );
+		afd_same( array(), $card['card']['photos'] );
+	},
+	'a record of another category, or without a slug, is not a card' => static function () use ( $definition, $context, $collection, $product ) {
+		$other             = $collection;
+		$other['category'] = 'taps';
+		afd_same( null, call_user_func( $definition['project'], 'collection', $other, 'en', $context( array( $product ) ) ) );
+		$unslugged = $product;
+		unset( $unslugged['slug'] );
+		afd_same( null, call_user_func( $definition['project'], 'product', $unslugged, 'en', $context( array( $product ) ) ) );
+	},
+	'the order puts a record without a picture last and holds every record once' => static function () use ( $definition, $context, $collection, $product, $bare ) {
+		$ctx     = $context( array( $product, $bare ) );
+		$members = array(
+			'collection' => array( 'fx-terra' => call_user_func( $definition['project'], 'collection', $collection, 'en', $ctx )['sort'] ),
+			'product'    => array(
+				'fx-bare'        => call_user_func( $definition['project'], 'product', $bare, 'en', $ctx )['sort'],
+				'fx-terra-decor' => call_user_func( $definition['project'], 'product', $product, 'en', $ctx )['sort'],
+			),
+		);
+		$order = call_user_func( $definition['rank'], $members, 'en', $ctx, '' );
+		afd_same( array( 'fx-terra' ), $order['collection'] );
+		afd_same( array( 'fx-terra-decor', 'fx-bare' ), $order['product'] );
+	},
+	'a size typed with the Greek chi or the multiplication sign finds 60x120' => static function () use ( $definition ) {
+		afd_same( call_user_func( $definition['term'], '60x120' ), call_user_func( $definition['term'], '60χ120' ) );
+		afd_same( call_user_func( $definition['term'], '60x120' ), call_user_func( $definition['term'], '60×120' ) );
+	},
+);

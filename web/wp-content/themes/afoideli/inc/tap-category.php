@@ -1,22 +1,27 @@
 <?php
 /**
  * The taps category page family (docs/design/pages/TAP_CATEGORY.md): /categories/taps/ and /en/categories/taps/, drawn
- * from the records of the collections and products whose category is taps.
+ * from the records of the collections and products whose category is taps, and the later pages of its two lists,
+ * /categories/taps/page/<n>/ for the collections and /categories/taps/products/page/<n>/ for the products (D-106).
  *
  * How it joins the theme: as the tile collection does (D-030). The router asks the filter afoideli_family_route after
- * the tile collection and before the pack, and afoideli_tcat_family_route() answers it; when the plugin holds the
- * category, this file builds a page record of the shape of a page of the pack (key, lang, head, css, pre, main, post,
- * islands) and the router hands it to views/pack-page.php. The frame is the language's /__frame from the pack; `main` is views/tap-category.php, printed from the records; the
+ * the tile collection and before the pack, and afoideli_tcat_family_route() answers it; this file builds a page record
+ * of the shape of a page of the pack (key, lang, head, css, pre, main, post, islands) and the router hands it to
+ * views/pack-page.php. The frame is the language's /__frame from the pack; `main` is views/tap-category.php; the
  * assistance band under the lists is the one the pack's own page of this category carries (afoideli_tcat_assist()).
- * With the plugin inactive, or no term of the category in the language asked, nothing here answers and the pack's page
- * stays.
+ * With the plugin inactive, its listing tables not built, or no term of the category in the language asked, nothing
+ * here answers and the pack's page stays.
+ *
+ * What the page lists is read from the shared listing system (D-103, D-104): the family's mapping in the plugin,
+ * inc/listing/families/tap-category.php, holds the rules of the cards, the filters, the search and the order, run once
+ * at import. A request reads the page's totals, a bounded batch of each list and the short lists of makers and uses;
+ * no record is read. A card's markup is views/tap-category-card.php, printed in the first HTML and in every later
+ * answer of the listing route.
  *
  * The head tags are the theme's, as for the tile collection (D-031): title, description, canonical, alternates, Open
  * Graph, robots and the JSON-LD are built here and printed by inc/head.php.
  *
- * Nothing here writes to the database. No record is named: what the page lists comes from the category's records. The
- * small readers of a record's values are the tile collection's (afoideli_tc_text(), afoideli_tc_media() and others in
- * inc/tile-collection.php), called, not copied.
+ * Nothing here writes to the database.
  *
  * @package afoideli
  */
@@ -29,11 +34,12 @@ const AFOIDELI_TCAT_FAMILY = 'tap-category';
 /** The category this family draws: an id of content/taxonomy/categories.json, not a record. */
 const AFOIDELI_TCAT_CATEGORY = 'taps';
 
-/** The uses a product may name (the product schema's `use`), in the order the shortcuts stand. */
-const AFOIDELI_TCAT_USES = array( 'basin', 'shower', 'bath', 'bidet', 'kitchen' );
+/** The most makers and uses the page prints whole: short lists by nature, bounded here all the same. */
+const AFOIDELI_TCAT_SHORT_LIST = 60;
 
 /**
- * The family's interface words, from the specification's "Labels" table. Content never comes from here.
+ * The family's interface words, from the specification's "Labels" table. Content never comes from here. The names of
+ * the filter groups are the listing mapping's, written once; a use's word is its choice's.
  *
  * @param string $lang "el" or "en".
  * @return array<string, mixed>
@@ -42,20 +48,10 @@ function afoideli_tcat_labels( $lang ) {
 	$el = array(
 		'intro'          => 'Οι Αφοί Δελή παρουσιάζουν συλλογές μπάνιου των %s.',
 		'and'            => 'και',
-		'uses'           => 'Προϊόντα ανά χρήση',
-		'use'            => array(
-			'basin'   => 'Νιπτήρας',
-			'shower'  => 'Ντους',
-			'bath'    => 'Μπανιέρα',
-			'bidet'   => 'Μπιντέ',
-			'kitchen' => 'Κουζίνα',
-		),
 		'views'          => 'Προβολή καταλόγου',
 		'collections'    => 'Συλλογές',
 		'products'       => 'Προϊόντα',
 		'filters'        => 'Φίλτρα',
-		'brand'          => 'Κατασκευαστής',
-		'collection'     => 'Συλλογή',
 		'all'            => 'Όλες οι συλλογές',
 		'reference'      => 'Κωδικός ή φινίρισμα',
 		'example'        => 'π.χ. %s',
@@ -63,6 +59,7 @@ function afoideli_tcat_labels( $lang ) {
 		'clear'          => 'Καθαρισμός',
 		'remove'         => 'Αφαίρεση',
 		'more'           => 'Περισσότερα προϊόντα',
+		'more_c'         => 'Περισσότερες συλλογές',
 		'of'             => 'από',
 		'projection'     => 'Προβολή',
 		'options_one'    => '%d επιλογή',
@@ -75,26 +72,18 @@ function afoideli_tcat_labels( $lang ) {
 		'unassigned'     => 'Τα προϊόντα που βρέθηκαν δεν ανήκουν σε συλλογή.',
 		'see_products'   => 'Δείτε τα προϊόντα',
 		'pending'        => 'Εικόνα σε αναμονή',
+		'page'           => 'σελίδα %d',
+		'failed'         => 'Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.',
 		'save'           => 'Προσθήκη στη λίστα επιλογών',
 		'business'       => 'Αφοί Δελή',
 	);
 	$en = array(
 		'intro'          => 'Explore bathroom fittings by %s at Afoi Deli.',
 		'and'            => 'and',
-		'uses'           => 'Products by use',
-		'use'            => array(
-			'basin'   => 'Basin',
-			'shower'  => 'Shower',
-			'bath'    => 'Bath',
-			'bidet'   => 'Bidet',
-			'kitchen' => 'Kitchen',
-		),
 		'views'          => 'Catalogue view',
 		'collections'    => 'Collections',
 		'products'       => 'Products',
 		'filters'        => 'Filters',
-		'brand'          => 'Brand',
-		'collection'     => 'Collection',
 		'all'            => 'All collections',
 		'reference'      => 'Code or finish',
 		'example'        => 'e.g. %s',
@@ -102,6 +91,7 @@ function afoideli_tcat_labels( $lang ) {
 		'clear'          => 'Clear all',
 		'remove'         => 'Remove',
 		'more'           => 'More products',
+		'more_c'         => 'More collections',
 		'of'             => 'of',
 		'projection'     => 'Projection',
 		'options_one'    => '%d option',
@@ -114,10 +104,21 @@ function afoideli_tcat_labels( $lang ) {
 		'unassigned'     => 'The matching products are listed individually.',
 		'see_products'   => 'View products',
 		'pending'        => 'Image pending',
+		'page'           => 'page %d',
+		'failed'         => 'Loading did not finish. Try again.',
 		'save'           => 'Add to shortlist',
 		'business'       => 'Afoi Deli',
 	);
 	$labels = 'en' === $lang ? $en : $el;
+	// The names of the filter groups: the listing mapping's (the plugin's inc/listing/families/tap-category.php).
+	$definition = afoideli_tcat_definition();
+	foreach ( array(
+		'brand'      => 'maker',
+		'collection' => 'set',
+		'uses'       => 'use',
+	) as $key => $facet ) {
+		$labels[ $key ] = (string) ( $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ] ?? $facet );
+	}
 	// The site's own words where the theme already has them.
 	$labels['save']    = afoideli_word( $lang, 'ds.save', $labels['save'] );
 	$labels['pending'] = afoideli_word( $lang, 'ds.imagePending', $labels['pending'] );
@@ -136,29 +137,35 @@ function afoideli_tcat_count( $labels, $key, $count ) {
 	return sprintf( 1 === $count ? $labels[ $key . '_one' ] : $labels[ $key . '_other' ], $count );
 }
 
+// ------------------------------------------------------------------------------------------------- the listing
+
 /**
- * The value of a record's key fact whose English label is one of the names given (case and spacing ignored), in a
- * language; "" when the record has none.
+ * The family's listing definition (the plugin's inc/listing/families/tap-category.php), or null without the plugin.
  *
- * @param array    $record A record.
- * @param string[] $names  English labels, lower case.
- * @param string   $lang   "el" or "en".
- * @return string
+ * @return array|null
  */
-function afoideli_tcat_key_fact( $record, $names, $lang ) {
-	foreach ( is_array( $record['keyFacts'] ?? null ) ? $record['keyFacts'] : array() as $row ) {
-		if ( ! is_array( $row ) ) {
-			continue;
-		}
-		$label = strtolower( trim( (string) preg_replace( '/\s+/u', ' ', afoideli_tc_text( $row['label'] ?? '', 'en' ) ) ) );
-		if ( in_array( $label, $names, true ) ) {
-			$value = trim( afoideli_tc_text( $row['value'] ?? '', $lang ) );
-			if ( '' !== $value ) {
-				return $value;
-			}
-		}
-	}
-	return '';
+function afoideli_tcat_definition() {
+	return function_exists( 'afoideli_listing_family' ) ? afoideli_listing_family( AFOIDELI_TCAT_FAMILY ) : null;
+}
+
+/**
+ * How many cards of a list the first HTML and each later request hold: the page type's `batch` of the budgets file.
+ *
+ * @return int
+ */
+function afoideli_tcat_batch() {
+	return afoideli_listing_budget( AFOIDELI_TCAT_FAMILY, 'batch', 24 );
+}
+
+/**
+ * The small facts a choice carries in its sample (the mapping's afoideli_ltaps_sample()), or an empty array.
+ *
+ * @param string $sample A choice's sample.
+ * @return array
+ */
+function afoideli_tcat_sample( $sample ) {
+	$facts = '' !== (string) $sample ? json_decode( (string) $sample, true ) : null;
+	return is_array( $facts ) ? $facts : array();
 }
 
 // ------------------------------------------------------------------------------------------------- the route
@@ -170,10 +177,15 @@ function afoideli_tcat_key_fact( $record, $names, $lang ) {
  * @return WP_Term|null
  */
 function afoideli_tcat_term( $lang ) {
+	static $found = array();
+	if ( array_key_exists( $lang, $found ) ) {
+		return $found[ $lang ];
+	}
+	$found[ $lang ] = null;
 	if ( ! taxonomy_exists( 'afd_category' ) ) {
 		return null;
 	}
-	$terms = get_terms(
+	$terms          = get_terms(
 		array(
 			'taxonomy'   => 'afd_category',
 			'hide_empty' => false,
@@ -191,37 +203,76 @@ function afoideli_tcat_term( $lang ) {
 			),
 		)
 	);
-	return is_array( $terms ) && isset( $terms[0] ) && $terms[0] instanceof WP_Term ? $terms[0] : null;
+	$found[ $lang ] = is_array( $terms ) && isset( $terms[0] ) && $terms[0] instanceof WP_Term ? $terms[0] : null;
+	return $found[ $lang ];
 }
 
 /**
- * The taps category a request asks for, or null: the plugin is active, the path is /categories/taps, and the category
- * has a term in the request's language.
+ * The page a request asks for, or null: the plugin is active and its listing tables hold the family in the request's
+ * language; the path is /categories/taps, alone or followed by a later page of one of its two lists (…/page/<n> for
+ * the collections, …/products/page/<n> for the products, n from 2); the category has a term in the language; and the
+ * page of the list exists. Nothing here reads a record.
  *
  * @param array $request afoideli_current_request().
- * @return array|null [ term, langs ]: the language's term, and the languages the category has a term in.
+ * @return array|null [ term, list, langs, view, number, other ].
  */
 function afoideli_tcat_route( $request ) {
-	static $found = null;
-	if ( ! function_exists( 'afoideli_record' ) || ! is_array( $request ) || '/categories/' . AFOIDELI_TCAT_CATEGORY !== ( $request['key'] ?? null ) ) {
+	static $hits = array();
+	if ( ! function_exists( 'afoideli_listing_list' ) || ! is_array( $request ) || ! isset( $request['key'], $request['lang'] ) ) {
 		return null;
 	}
-	if ( null === $found ) {
-		$found = array();
-		foreach ( array( 'el', 'en' ) as $lang ) {
-			$term = afoideli_tcat_term( $lang );
-			if ( null !== $term ) {
-				$found[ $lang ] = $term;
-			}
-		}
-	}
-	if ( ! isset( $found[ $request['lang'] ] ) ) {
+	if ( ! preg_match( '#^/categories/' . AFOIDELI_TCAT_CATEGORY . '(?:/(products))?(?:/page/([1-9][0-9]{0,4}))?$#', (string) $request['key'], $match ) ) {
 		return null;
 	}
-	return array(
-		'term'  => $found[ $request['lang'] ],
-		'langs' => array_keys( $found ),
+	$lang   = (string) $request['lang'];
+	$view   = isset( $match[1] ) && '' !== $match[1] ? 'product' : 'collection';
+	$number = isset( $match[2] ) && '' !== $match[2] ? (int) $match[2] : 1;
+	// The first page of a list has one address, the page's own.
+	if ( ( isset( $match[2] ) && 1 === $number ) || ( 'product' === $view && ! isset( $match[2] ) ) ) {
+		return null;
+	}
+	$key = $lang . ':' . $view . ':' . $number;
+	if ( array_key_exists( $key, $hits ) ) {
+		return $hits[ $key ];
+	}
+	$hits[ $key ] = null;
+	$list         = afoideli_listing_list( AFOIDELI_TCAT_FAMILY, $lang );
+	$term         = afoideli_tcat_term( $lang );
+	if ( null === $list || null === $term ) {
+		return null;
+	}
+	if ( $number > 1 && ( $number - 1 ) * afoideli_tcat_batch() >= (int) ( $list['totals'][ $view ] ?? 0 ) ) {
+		return null;
+	}
+	// The other language: its term and its list.
+	$langs = array( $lang );
+	$other = 'el' === $lang ? 'en' : 'el';
+	$there = afoideli_listing_list( AFOIDELI_TCAT_FAMILY, $other );
+	if ( null !== $there && null !== afoideli_tcat_term( $other ) ) {
+		$langs[] = $other;
+	}
+	sort( $langs );
+	$hits[ $key ] = array(
+		'term'   => $term,
+		'list'   => $list,
+		'langs'  => $langs,
+		'view'   => $view,
+		'number' => $number,
+		'other'  => $there,
 	);
+	return $hits[ $key ];
+}
+
+/**
+ * WordPress's request filter for an address of the family that names no page (past the end of a list, or the first
+ * page under a second address): its 404 and nothing else WordPress read from the address, so that WordPress's own
+ * paged archive of the term does not answer it.
+ *
+ * @param array $vars The query variables WordPress parsed.
+ * @return array
+ */
+function afoideli_tcat_not_found( $vars ) {
+	return array( 'error' => '404' ) + array_intersect_key( (array) $vars, array( 'lang' => true ) );
 }
 
 /**
@@ -236,7 +287,13 @@ function afoideli_tcat_family_route( $family, $request ) {
 		return $family;
 	}
 	$hit = afoideli_tcat_route( $request );
-	return null === $hit ? null : array_merge( $hit, array( 'page' => 'afoideli_tcat_page' ) );
+	if ( null === $hit ) {
+		if ( function_exists( 'afoideli_listing_list' ) && is_array( $request ) && preg_match( '#^/categories/' . AFOIDELI_TCAT_CATEGORY . '(?:/products(?:/page/[0-9]+)?|/page/[0-9]+)$#', (string) ( $request['key'] ?? '' ) ) ) {
+			add_filter( 'request', 'afoideli_tcat_not_found' );
+		}
+		return null;
+	}
+	return array_merge( $hit, array( 'page' => 'afoideli_tcat_page' ) );
 }
 add_filter( 'afoideli_family_route', 'afoideli_tcat_family_route', 10, 2 );
 
@@ -287,37 +344,157 @@ function afoideli_tcat_print_main( $model ) {
 }
 
 /**
- * The records of the category published in a language: its collections and its products, each once.
+ * The site path of a page of one of the two lists: the page's own path for the first, then …/page/<n> for the
+ * collections and …/products/page/<n> for the products.
  *
- * @param WP_Term $term The category's term in the language.
- * @param string  $lang "el" or "en".
- * @return array{collection: array<string, array>, product: array<string, array>}
+ * @param string $path   The page's path: /categories/taps, with /en in front in English.
+ * @param string $view   "collection" or "product".
+ * @param int    $number The page of the list, from 1.
+ * @return string
  */
-function afoideli_tcat_records( $term, $lang ) {
-	$found = array(
-		'collection' => array(),
-		'product'    => array(),
-	);
-	$posts = get_posts(
-		array(
-			'post_type'              => array( 'afd_collection', 'afd_product' ),
-			'post_status'            => 'publish',
-			'numberposts'            => -1,
-			'fields'                 => 'ids',
-			'orderby'                => 'ID',
-			'order'                  => 'ASC',
-			'lang'                   => '',
-			'no_found_rows'          => true,
-			'update_post_term_cache' => false,
-			'tax_query'              => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
-				array(
-					'taxonomy'         => 'afd_category',
-					'field'            => 'term_id',
-					'terms'            => array( (int) $term->term_id ),
-					'include_children' => true,
-				),
+function afoideli_tcat_sequence_path( $path, $view, $number ) {
+	if ( $number <= 1 ) {
+		return $path;
+	}
+	return $path . ( 'product' === $view ? '/products' : '' ) . '/page/' . $number;
+}
+
+/**
+ * Some cards of the listing tables made ready to print: each with its address, its picture's address, its facts in
+ * words and what the save toggle keeps. Under a selection a collection card carries `_n`, how many of its products
+ * match: its first fact then reads «N από M προϊόντα» where only some do (the approved script's rule, now the
+ * server's).
+ *
+ * @param array  $cards Cards of afoideli_listing_slice().
+ * @param string $kind  "collection" or "product".
+ * @param string $lang  "el" or "en".
+ * @return array
+ */
+function afoideli_tcat_dress( $cards, $kind, $lang ) {
+	$labels = afoideli_tcat_labels( $lang );
+	$prefix = 'en' === $lang ? '/en' : '';
+	foreach ( $cards as $at => $card ) {
+		$card['kind']           = $kind;
+		$card['path']           = $prefix . ( 'product' === $kind ? '/products/' : '/collections/' ) . $card['slug'];
+		$card['picture']['url'] = afoideli_tc_media( $card['picture']['src'] );
+		if ( 'collection' === $kind ) {
+			$total = (int) $card['count'];
+			$first = afoideli_tcat_count( $labels, 'products', $total );
+			$n     = (int) ( $card['_n'] ?? 0 );
+			$facts = array( $n > 0 && $n < $total ? $n . ' ' . $labels['of'] . ' ' . $first : $first );
+			if ( '' !== $card['finishes'] ) {
+				$facts[] = sprintf( '1' === $card['finishes'] ? $labels['finishes_one'] : $labels['finishes_other'], $card['finishes'] );
+			} elseif ( '' !== $card['designer'] ) {
+				$facts[] = $card['designer'];
+			}
+			$card['facts'] = $facts;
+			$name          = $card['name'];
+		} else {
+			$facts = array();
+			if ( '' !== $card['reach'] ) {
+				$facts[] = $labels['projection'] . ' ' . $card['reach'];
+			}
+			if ( $card['options'] > 0 ) {
+				$facts[] = afoideli_tcat_count( $labels, 'options', (int) $card['options'] );
+			}
+			$card['facts'] = $facts;
+			$name          = $card['reference'];
+		}
+		$card['saved'] = array(
+			'item' => array(
+				'id'    => $card['id'],
+				'kind'  => 'product' === $kind ? 'model' : 'collection',
+				'name'  => $name,
+				'brand' => $card['brand']['name'],
+				'href'  => $card['path'],
+				'image' => '' !== $card['picture']['url'] ? $card['picture']['url'] : null,
 			),
-			'meta_query'             => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		);
+		$cards[ $at ]  = $card;
+	}
+	return $cards;
+}
+
+/**
+ * Prints some dressed cards (views/tap-category-card.php): the one markup of a card, in the first HTML and in every
+ * later answer. Each card's save toggle names its place in the list of save toggles given, from $first on.
+ *
+ * @param array $cards  afoideli_tcat_dress().
+ * @param array $labels afoideli_tcat_labels().
+ * @param int   $first  The index of the first card's save toggle.
+ * @param bool  $eager  Whether the first picture printed is the page's first (loaded at once).
+ */
+function afoideli_tcat_print_cards( $cards, $labels, $first, $eager = false ) {
+	foreach ( $cards as $index => $afoideli_tcat_card ) {
+		$afoideli_tcat_l     = $labels;
+		$afoideli_tcat_eager = $eager && '' !== $afoideli_tcat_card['picture']['url'];
+		$afoideli_tcat_save  = $first + $index;
+		include get_template_directory() . '/views/tap-category-card.php';
+		$eager = $eager && '' === $afoideli_tcat_card['picture']['url'];
+	}
+}
+
+/**
+ * The plugin's filter afoideli_listing_cards_html: the cards a page's script asks for after the first HTML, printed by
+ * the same template, followed by the props of their save toggles in a JSON block (`tcat-saves`) that the script reads:
+ * a card fetched later has no place in the page's islands.
+ *
+ * @param string|null $html  What an earlier family answered.
+ * @param array       $cards The cards.
+ * @param array       $args  family, lang, sub, kind, filters, offset.
+ * @return string|null
+ */
+function afoideli_tcat_cards_html( $html, $cards, $args ) {
+	if ( AFOIDELI_TCAT_FAMILY !== ( $args['family'] ?? null ) ) {
+		return $html;
+	}
+	$lang  = (string) $args['lang'];
+	$cards = afoideli_tcat_dress( $cards, (string) $args['kind'], $lang );
+	ob_start();
+	afoideli_tcat_print_cards( $cards, afoideli_tcat_labels( $lang ), 0 );
+	$json = wp_json_encode( array_column( $cards, 'saved' ), AFOIDELI_JSON_FLAGS );
+	echo '<script type="application/json" class="tcat-saves">' . ( false === $json ? '[]' : $json ) . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON with its tags escaped.
+	return (string) ob_get_clean();
+}
+add_filter( 'afoideli_listing_cards_html', 'afoideli_tcat_cards_html', 10, 3 );
+
+/**
+ * The makers of the page, by name: each with its choice's id, its record's id and, where its brand's term exists in the
+ * language, the path of its page. One query for the terms of all of them.
+ *
+ * @param array  $choices afoideli_listing_all_choices() of the group `maker`.
+ * @param string $lang    "el" or "en".
+ * @return array<int, array{choice: int, id: string, name: string, path: string|null}>
+ */
+function afoideli_tcat_makers( $choices, $lang ) {
+	$makers = array();
+	foreach ( $choices as $choice ) {
+		$facts    = afoideli_tcat_sample( $choice['sample'] );
+		$makers[] = array(
+			'choice' => (int) $choice['id'],
+			'id'     => (string) ( $facts['id'] ?? '' ),
+			'slug'   => (string) ( $facts['slug'] ?? '' ),
+			'name'   => (string) $choice['text'],
+			'path'   => null,
+		);
+	}
+	$ids = array_values( array_filter( array_column( $makers, 'id' ), 'strlen' ) );
+	if ( array() === $ids || ! taxonomy_exists( 'afd_brand' ) ) {
+		return $makers;
+	}
+	// A brand is a term of afd_brand, not a post: its page is linked where the term exists in the language.
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'afd_brand',
+			'hide_empty' => false,
+			'lang'       => '',
+			'number'     => count( $ids ),
+			'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+				array(
+					'key'     => '_afd_uid',
+					'value'   => $ids,
+					'compare' => 'IN',
+				),
 				array(
 					'key'   => '_afd_lang',
 					'value' => $lang,
@@ -325,357 +502,112 @@ function afoideli_tcat_records( $term, $lang ) {
 			),
 		)
 	);
-	foreach ( $posts as $post_id ) {
-		$type = get_post_meta( (int) $post_id, '_afd_type', true );
-		$uid  = get_post_meta( (int) $post_id, '_afd_uid', true );
-		if ( ! isset( $found[ $type ] ) || ! is_string( $uid ) || '' === $uid || isset( $found[ $type ][ $uid ] ) ) {
-			continue;
-		}
-		$record = afoideli_record( $type, $uid );
-		if ( is_array( $record ) && ( $record['id'] ?? null ) === $uid && is_string( $record['slug'] ?? null ) ) {
-			$found[ $type ][ $uid ] = $record;
+	$there = array();
+	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+		if ( $term instanceof WP_Term ) {
+			$there[ (string) get_term_meta( $term->term_id, '_afd_uid', true ) ] = true;
 		}
 	}
-	// A record whose own category is another is not this page's (a product takes its collection's when it has none).
-	foreach ( $found['collection'] as $uid => $record ) {
-		if ( AFOIDELI_TCAT_CATEGORY !== ( $record['category'] ?? null ) ) {
-			unset( $found['collection'][ $uid ] );
+	$prefix = 'en' === $lang ? '/en' : '';
+	foreach ( $makers as $at => $maker ) {
+		if ( '' !== $maker['slug'] && isset( $there[ $maker['id'] ] ) ) {
+			$makers[ $at ]['path'] = $prefix . '/brands/' . $maker['slug'];
 		}
 	}
-	foreach ( $found['product'] as $uid => $record ) {
-		$category = $record['category'] ?? null;
-		if ( ! is_string( $category ) && is_string( $record['collection'] ?? null ) ) {
-			$parent   = afoideli_record( 'collection', $record['collection'] );
-			$category = is_array( $parent ) ? ( $parent['category'] ?? null ) : null;
-		}
-		if ( AFOIDELI_TCAT_CATEGORY !== $category ) {
-			unset( $found['product'][ $uid ] );
-		}
-	}
-	return $found;
+	return $makers;
 }
 
 /**
- * A brand of the page: its name, and its page's address where it has a published page in the language.
- *
- * @param string $id     The brand's id.
- * @param string $lang   "el" or "en".
- * @param string $prefix "" or "/en".
- * @return array{id: string, name: string, path: string|null}
- */
-function afoideli_tcat_brand( $id, $lang, $prefix ) {
-	static $brands = array();
-	$key = $lang . ':' . $id;
-	if ( isset( $brands[ $key ] ) ) {
-		return $brands[ $key ];
-	}
-	$record = afoideli_record( 'brand', $id );
-	$name   = is_array( $record ) && is_string( $record['name'] ?? null ) ? $record['name'] : $id;
-	$path   = null;
-	// A brand is a term of afd_brand, not a post: its page is linked where the term exists in the language.
-	if ( is_array( $record ) && is_string( $record['slug'] ?? null ) && taxonomy_exists( 'afd_brand' ) ) {
-		$terms = get_terms(
-			array(
-				'taxonomy'   => 'afd_brand',
-				'hide_empty' => false,
-				'number'     => 1,
-				'fields'     => 'ids',
-				'lang'       => '',
-				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-					array(
-						'key'   => '_afd_uid',
-						'value' => $id,
-					),
-					array(
-						'key'   => '_afd_lang',
-						'value' => $lang,
-					),
-				),
-			)
-		);
-		if ( is_array( $terms ) && array() !== $terms ) {
-			$path = $prefix . '/brands/' . $record['slug'];
-		}
-	}
-	$brands[ $key ] = array(
-		'id'   => $id,
-		'name' => $name,
-		'path' => $path,
-	);
-	return $brands[ $key ];
-}
-
-/**
- * A record's card picture: address, size, alt and position; an empty address when it has none.
- *
- * @param array  $record A record.
- * @param string $lang   "el" or "en".
- * @return array{url: string, width: int, height: int, alt: string, position: string}
- */
-function afoideli_tcat_picture( $record, $lang ) {
-	$card = is_array( $record['media']['card'] ?? null ) ? $record['media']['card'] : array();
-	return array(
-		'url'      => afoideli_tc_media( $card['src'] ?? null ),
-		'width'    => (int) ( $card['width'] ?? 0 ),
-		'height'   => (int) ( $card['height'] ?? 0 ),
-		'alt'      => afoideli_tc_text( $card['alt'] ?? '', $lang ),
-		'position' => is_string( $card['position'] ?? null ) && preg_match( '/^[a-z0-9.%\s-]+$/', $card['position'] ) ? $card['position'] : '',
-	);
-}
-
-/**
- * Compares two texts in the page's language's collation.
- *
- * @param string $a    A text.
- * @param string $b    Another.
- * @param string $lang "el" or "en".
- * @return int
- */
-function afoideli_tcat_compare( $a, $b, $lang ) {
-	static $collators = array();
-	if ( ! array_key_exists( $lang, $collators ) ) {
-		$collators[ $lang ] = class_exists( 'Collator' ) ? new Collator( 'en' === $lang ? 'en' : 'el' ) : null;
-		if ( null !== $collators[ $lang ] ) {
-			$collators[ $lang ]->setAttribute( Collator::NUMERIC_COLLATION, Collator::ON );
-		}
-	}
-	return null !== $collators[ $lang ] ? (int) $collators[ $lang ]->compare( $a, $b ) : strnatcasecmp( $a, $b );
-}
-
-/**
- * Everything the template prints, worked out from the records: no HTML here, only values.
+ * Everything the template prints: the page's totals, the makers, the shortcuts by use, which filters the page offers
+ * and the first batch of each of its two lists (or the page of a list the address asks for). Read from the listing
+ * tables: no record is read, and what is read does not grow with the catalogue.
  *
  * @param array  $hit  afoideli_tcat_route().
  * @param string $lang "el" or "en".
  * @return array
  */
 function afoideli_tcat_model( $hit, $lang ) {
-	$labels  = afoideli_tcat_labels( $lang );
-	$prefix  = 'en' === $lang ? '/en' : '';
-	$records = afoideli_tcat_records( $hit['term'], $lang );
-	$order   = static function ( $record ) {
-		return is_int( $record['order'] ?? null ) ? $record['order'] : PHP_INT_MAX;
-	};
+	$labels     = afoideli_tcat_labels( $lang );
+	$definition = afoideli_tcat_definition();
+	$list       = $hit['list'];
+	$prefix     = 'en' === $lang ? '/en' : '';
+	$path       = $prefix . '/categories/' . AFOIDELI_TCAT_CATEGORY;
+	$batch      = afoideli_tcat_batch();
 
-	// The collections: by `order` (records without one after), then the maker's name, then the name.
-	$collections = array();
-	foreach ( $records['collection'] as $id => $record ) {
-		$brand              = afoideli_tcat_brand( (string) $record['brand'], $lang, $prefix );
-		$collections[ $id ] = array(
-			'id'      => (string) $id,
-			'name'    => (string) $record['name'],
-			'brand'   => $brand,
-			'path'    => $prefix . '/collections/' . $record['slug'],
-			'summary' => afoideli_tc_text( $record['summary'] ?? '', $lang ),
-			'picture' => afoideli_tcat_picture( $record, $lang ),
-			'order'   => $order( $record ),
-			'record'  => $record,
-			'count'   => 0,
+	// The two lists: each from its first card, but the one whose page the address names.
+	$views = array();
+	foreach ( array( 'collection', 'product' ) as $view ) {
+		$total          = (int) ( $list['totals'][ $view ] ?? 0 );
+		$number         = $view === $hit['view'] ? (int) $hit['number'] : 1;
+		$offset         = ( $number - 1 ) * $batch;
+		$cards          = $total > 0 ? afoideli_listing_slice( $definition, $list, $view, $offset, $batch ) : array();
+		$views[ $view ] = array(
+			'cards'  => afoideli_tcat_dress( $cards, $view, $lang ),
+			'total'  => $total,
+			'offset' => $offset,
+			'number' => $number,
+			'next'   => $offset + count( $cards ) < $total ? afoideli_tcat_sequence_path( $path, $view, $number + 1 ) : '',
 		);
 	}
-	uasort(
-		$collections,
-		static function ( $a, $b ) use ( $lang ) {
-			return $a['order'] <=> $b['order']
-				?: afoideli_tcat_compare( $a['brand']['name'], $b['brand']['name'], $lang )
-				?: afoideli_tcat_compare( $a['name'], $b['name'], $lang )
-				?: strcmp( $a['id'], $b['id'] );
-		}
-	);
 
-	// The products, in groups: one for each collection, in the collections' order, then one for each maker's products
-	// that belong to no collection of the page. Inside a group: `order`, then the reference in natural order.
-	$groups = array();
-	foreach ( array_keys( $collections ) as $id ) {
-		$groups[ 'c:' . $id ] = array();
-	}
-	$loose = array();
-	foreach ( $records['product'] as $id => $record ) {
-		$set     = is_string( $record['collection'] ?? null ) && isset( $collections[ $record['collection'] ] ) ? $record['collection'] : '';
-		$brand   = afoideli_tcat_brand( (string) $record['brand'], $lang, $prefix );
-		$code    = afoideli_tcat_key_fact( $record, array( 'code' ), $lang );
-		$name    = (string) $record['name'];
-		$finish  = array_values( array_filter( (array) ( $record['finishes'] ?? array() ), 'is_array' ) );
-		$uses    = array_values( array_intersect( AFOIDELI_TCAT_USES, array_filter( (array) ( $record['use'] ?? array() ), 'is_string' ) ) );
-		$facts   = array();
-		$reach   = afoideli_tcat_key_fact( $record, array( 'spout projection' ), $lang );
-		if ( '' !== $reach ) {
-			$facts[] = $labels['projection'] . ' ' . afoideli_tc_nbsp( $reach );
-		}
-		if ( array() !== $finish ) {
-			$facts[] = afoideli_tcat_count( $labels, 'options', count( $finish ) );
-		}
-		// What the field «Κωδικός ή φινίρισμα» finds: the name, the code, and each option's name in both languages and
-		// its printed code.
-		$find = array( $name, $code );
-		foreach ( $finish as $option ) {
-			foreach ( array( 'name', 'note' ) as $key ) {
-				foreach ( array( 'el', 'en' ) as $in ) {
-					$find[] = afoideli_tc_text( $option[ $key ] ?? '', $in );
-				}
-			}
-		}
-		$product = array(
-			'id'        => (string) $id,
-			'name'      => $name,
-			'reference' => '' !== $code ? $code : $name,
-			'brand'     => $brand,
-			'set'       => $set,
-			'line'      => '' !== $set ? $brand['name'] . ' · ' . $collections[ $set ]['name'] : $brand['name'],
-			'path'      => $prefix . '/products/' . $record['slug'],
-			'type'      => afoideli_tc_text( $record['type'] ?? '', $lang ),
-			'uses'      => $uses,
-			'facts'     => $facts,
-			'find'      => implode( ' | ', array_values( array_unique( array_filter( array_map( 'trim', $find ), 'strlen' ) ) ) ),
-			'picture'   => afoideli_tcat_picture( $record, $lang ),
-			'contain'   => 'context' !== ( $record['imageMode'] ?? 'isolated' ),
-			'order'     => $order( $record ),
-		);
-		if ( '' !== $set ) {
-			$groups[ 'c:' . $set ][] = $product;
-			++$collections[ $set ]['count'];
-		} else {
-			$loose[ $brand['name'] . "\0" . $brand['id'] ][] = $product;
-		}
-	}
-	uksort(
-		$loose,
-		static function ( $a, $b ) use ( $lang ) {
-			return afoideli_tcat_compare( $a, $b, $lang );
-		}
-	);
-	foreach ( $loose as $key => $list ) {
-		$groups[ 'b:' . $key ] = $list;
-	}
-	foreach ( $groups as $key => $list ) {
-		usort(
-			$list,
-			static function ( $a, $b ) use ( $lang ) {
-				return $a['order'] <=> $b['order']
-					?: afoideli_tcat_compare( $a['reference'], $b['reference'], $lang )
-					?: strcmp( $a['id'], $b['id'] );
-			}
-		);
-		$groups[ $key ] = $list;
-	}
-	// One of each group in turn, so that the first rows show several makers and ranges (the proposal's opening view).
-	$products = array();
-	for ( $round = 0, $left = true; $left; ++$round ) {
-		$left = false;
-		foreach ( $groups as $list ) {
-			if ( isset( $list[ $round ] ) ) {
-				$products[] = $list[ $round ];
-				$left       = true;
-			}
-		}
-	}
+	$makers = afoideli_tcat_makers( afoideli_listing_all_choices( $definition, $list, 'maker', AFOIDELI_TCAT_SHORT_LIST ), $lang );
 
-	// The collection cards' facts: the count of their products on this page; then the finishes the record states as a
-	// key fact, else its designer.
-	foreach ( $collections as $id => $collection ) {
-		$facts    = array( afoideli_tcat_count( $labels, 'products', $collection['count'] ) );
-		$finishes = afoideli_tcat_key_fact( $collection['record'], array( 'finishes' ), $lang );
-		if ( '' !== $finishes ) {
-			$facts[] = sprintf( '1' === $finishes ? $labels['finishes_one'] : $labels['finishes_other'], $finishes );
-		} else {
-			$designer = afoideli_tcat_key_fact( $collection['record'], array( 'designer' ), $lang );
-			if ( '' !== $designer ) {
-				$facts[] = $designer;
-			}
-		}
-		$collections[ $id ]['facts'] = $facts;
-		unset( $collections[ $id ]['record'] );
-	}
-	$collections = array_values( $collections );
-
-	// The makers, by name: every maker of a collection or a product of the page.
-	$brands = array();
-	foreach ( array_merge( $collections, $products ) as $item ) {
-		$brands[ $item['brand']['id'] ] = $item['brand'];
-	}
-	uasort(
-		$brands,
-		static function ( $a, $b ) use ( $lang ) {
-			return afoideli_tcat_compare( $a['name'], $b['name'], $lang );
-		}
-	);
-	$brands = array_values( $brands );
-
-	// The shortcuts: each use some product names, pictured by the first product with that use and a picture, going
-	// through the groups in their order (the collections' order, then the products of no collection), each in its own.
+	// The shortcuts: each use some product names, in the given order, with the picture the import chose for it.
 	$uses = array();
-	foreach ( AFOIDELI_TCAT_USES as $use ) {
-		$picture = null;
-		$any     = false;
-		foreach ( $groups as $list ) {
-			foreach ( $list as $product ) {
-				if ( in_array( $use, $product['uses'], true ) ) {
-					$any = true;
-					if ( '' !== $product['picture']['url'] ) {
-						$picture = $product['picture'];
-						break 2;
-					}
-				}
-			}
-		}
-		if ( $any ) {
-			$uses[] = array(
-				'id'      => $use,
-				'label'   => $labels['use'][ $use ],
-				'picture' => $picture,
-			);
-		}
+	foreach ( afoideli_listing_all_choices( $definition, $list, 'use', AFOIDELI_TCAT_SHORT_LIST ) as $choice ) {
+		$facts   = afoideli_tcat_sample( $choice['sample'] );
+		$picture = is_array( $facts['picture'] ?? null ) ? $facts['picture'] : null;
+		$uses[]  = array(
+			'id'      => (string) ( $facts['use'] ?? '' ),
+			'choice'  => (int) $choice['id'],
+			'label'   => (string) $choice['text'],
+			'picture' => null === $picture || '' === (string) ( $picture['src'] ?? '' ) ? null : array(
+				'url'      => afoideli_tc_media( (string) $picture['src'] ),
+				'width'    => (int) ( $picture['width'] ?? 0 ),
+				'height'   => (int) ( $picture['height'] ?? 0 ),
+				'alt'      => '',
+				'position' => (string) ( $picture['position'] ?? '' ),
+			),
+		);
 	}
 
-	$name  = $hit['term']->name;
+	// The field's example: the reference of the products' first card.
+	$first = $views['product']['cards'][0] ?? null;
+	if ( 1 !== $views['product']['number'] && $views['product']['total'] > 0 ) {
+		$first = afoideli_tcat_dress( afoideli_listing_slice( $definition, $list, 'product', 0, 1 ), 'product', $lang )[0] ?? null;
+	}
+
 	$model = array(
-		'lang'        => $lang,
-		'langs'       => $hit['langs'],
-		'labels'      => $labels,
-		'name'        => $name,
-		'path'        => $prefix . '/categories/' . AFOIDELI_TCAT_CATEGORY,
-		'home'        => array(
+		'lang'    => $lang,
+		'langs'   => $hit['langs'],
+		'labels'  => $labels,
+		'name'    => $hit['term']->name,
+		'path'    => $path,
+		'view'    => $hit['view'],
+		'number'  => (int) $hit['number'],
+		'here'    => afoideli_tcat_sequence_path( $path, $hit['view'], (int) $hit['number'] ),
+		'other'   => $hit['other'],
+		'batch'   => $batch,
+		'home'    => array(
 			'label' => afoideli_word( $lang, 'site.common.home', 'en' === $lang ? 'Home' : 'Αρχική' ),
 			'path'  => '' === $prefix ? '/' : '/en',
 		),
-		'trail'       => afoideli_word( $lang, 'site.shell.breadcrumb', 'en' === $lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ),
-		'brands'      => $brands,
-		'intro'       => array() !== $brands ? $labels['intro'] : '',
-		'uses'        => $uses,
-		'collections' => $collections,
-		'products'    => $products,
-		'example'     => array() !== $products ? sprintf( $labels['example'], $products[0]['reference'] ) : '',
-		'assist'      => afoideli_tcat_assist( $lang ),
+		'trail'   => afoideli_word( $lang, 'site.shell.breadcrumb', 'en' === $lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ),
+		'brands'  => $makers,
+		'intro'   => array() !== $makers ? $labels['intro'] : '',
+		'uses'    => $uses,
+		'offered' => $list['offered'],
+		'views'   => $views,
+		'listing' => array(
+			'url'   => rest_url( 'afd/v1/listing/' . AFOIDELI_TCAT_FAMILY ),
+			'build' => (int) $list['build'],
+		),
+		'example' => null !== $first ? sprintf( $labels['example'], $first['reference'] ) : '',
+		'assist'  => afoideli_tcat_assist( $lang ),
 	);
 
-	// The save toggles, in the order they stand on the page: the collections, then the products.
-	$saves = array();
-	foreach ( $model['collections'] as $index => $collection ) {
-		$model['collections'][ $index ]['save'] = count( $saves );
-		$saves[]                                 = array(
-			'item' => array(
-				'id'    => $collection['id'],
-				'kind'  => 'collection',
-				'name'  => $collection['name'],
-				'brand' => $collection['brand']['name'],
-				'href'  => $collection['path'],
-				'image' => '' !== $collection['picture']['url'] ? $collection['picture']['url'] : null,
-			),
-		);
-	}
-	foreach ( $model['products'] as $index => $product ) {
-		$model['products'][ $index ]['save'] = count( $saves );
-		$saves[]                              = array(
-			'item' => array(
-				'id'    => $product['id'],
-				'kind'  => 'model',
-				'name'  => $product['reference'],
-				'brand' => $product['brand']['name'],
-				'href'  => $product['path'],
-				'image' => '' !== $product['picture']['url'] ? $product['picture']['url'] : null,
-			),
-		);
-	}
+	// The save toggles of the cards this page prints, in the order they stand: the collections, then the products.
+	$saves = array_merge( array_column( $views['collection']['cards'], 'saved' ), array_column( $views['product']['cards'], 'saved' ) );
 	$model['islands'] = array() !== $saves ? array( 'SaveToggle' => $saves ) : array();
 	return $model;
 }
@@ -691,13 +623,7 @@ function afoideli_tcat_intro_text( $model ) {
 	if ( '' === $model['intro'] ) {
 		return '';
 	}
-	$names = array_map(
-		static function ( $brand ) {
-			return $brand['name'];
-		},
-		$model['brands']
-	);
-	return sprintf( $model['intro'], afoideli_tcat_series( $names, $model['labels'] ) );
+	return sprintf( $model['intro'], afoideli_tcat_series( array_column( $model['brands'], 'name' ), $model['labels'] ) );
 }
 
 /**
@@ -758,8 +684,21 @@ function afoideli_tcat_assist( $lang ) {
 // ------------------------------------------------------------------------------------------------- the head
 
 /**
+ * The words that tell a later page of a list from the first: «Συλλογές, σελίδα 2», «Products, page 3».
+ *
+ * @param array $model afoideli_tcat_model().
+ * @return string
+ */
+function afoideli_tcat_page_words( $model ) {
+	$labels = $model['labels'];
+	return $labels[ 'product' === $model['view'] ? 'products' : 'collections' ] . ', ' . sprintf( $labels['page'], $model['number'] );
+}
+
+/**
  * The page's head, of the shape of a pack page's (inc/head.php prints it): title, description, canonical, the other
- * language, Open Graph, preloads, `noindex` and `ld` (the JSON-LD), as the tile collection's (D-031).
+ * language, Open Graph, preloads, `noindex` and `ld` (the JSON-LD), as the tile collection's (D-031). Each page of a
+ * list is its own page: its own canonical address, its own title, and the same page of the other language where that
+ * language's list is as long (D-103, D-106).
  *
  * @param array $model afoideli_tcat_model().
  * @param array $frame The language's /__frame record.
@@ -767,22 +706,26 @@ function afoideli_tcat_assist( $lang ) {
  */
 function afoideli_tcat_head( $model, $frame ) {
 	$labels      = $model['labels'];
-	$title       = $model['name'] . ' · ' . $labels['business'];
+	$later       = $model['number'] > 1;
+	$title       = $model['name'] . ( $later ? ' · ' . afoideli_tcat_page_words( $model ) : '' ) . ' · ' . $labels['business'];
 	$description = afoideli_tcat_intro_text( $model );
+	if ( $later && '' !== $description ) {
+		$description .= ' ' . afoideli_tcat_page_words( $model ) . '.';
+	}
 
-	$el         = '/categories/' . AFOIDELI_TCAT_CATEGORY;
-	$alternates = array();
-	if ( in_array( 'el', $model['langs'], true ) ) {
-		$alternates['el'] = $el;
-	}
-	if ( in_array( 'en', $model['langs'], true ) ) {
-		$alternates['en'] = '/en' . $el;
-	}
+	$el    = '/categories/' . AFOIDELI_TCAT_CATEGORY;
+	$there = is_array( $model['other'] ) ? (int) ( $model['other']['totals'][ $model['view'] ] ?? 0 ) : 0;
+	$both  = count( $model['langs'] ) > 1 && ( ! $later || ( $model['number'] - 1 ) * $model['batch'] < $there );
+	$paths = array(
+		'el' => afoideli_tcat_sequence_path( $el, $model['view'], $model['number'] ),
+		'en' => afoideli_tcat_sequence_path( '/en' . $el, $model['view'], $model['number'] ),
+	);
+	$alternates = $both ? $paths : array( $model['lang'] => $paths[ $model['lang'] ] );
 	if ( isset( $alternates['el'] ) && count( $alternates ) > 1 ) {
-		$alternates['x-default'] = $el;
+		$alternates['x-default'] = $alternates['el'];
 	}
 
-	$canonical = afoideli_url( $model['path'] );
+	$canonical = afoideli_url( $model['here'] );
 	$og        = array(
 		'og:type'  => 'website',
 		'og:title' => $title,
@@ -793,7 +736,7 @@ function afoideli_tcat_head( $model, $frame ) {
 	}
 	// The social picture: the first collection's card, the first picture the page shows.
 	$picture = null;
-	foreach ( $model['collections'] as $collection ) {
+	foreach ( $model['views']['collection']['cards'] as $collection ) {
 		if ( '' !== $collection['picture']['url'] ) {
 			$picture = $collection['picture'];
 			break;
@@ -821,7 +764,7 @@ function afoideli_tcat_head( $model, $frame ) {
 	return array(
 		'title'       => $title,
 		'description' => $description,
-		'canonical'   => $model['path'],
+		'canonical'   => $model['here'],
 		'alternates'  => $alternates,
 		'og'          => $og,
 		'preload'     => $preload,
@@ -831,9 +774,9 @@ function afoideli_tcat_head( $model, $frame ) {
 }
 
 /**
- * The structured data: a CollectionPage whose main entity is the list of the collections it shows first, each by its
- * name and address, and a BreadcrumbList matching the trail. Nothing sold: no Product, Offer, price, availability,
- * rating or GTIN.
+ * The structured data: a CollectionPage whose main entity is the list of the collections this page shows, each by its
+ * name and address and its place in the whole list, with the whole list's length as `numberOfItems` (D-103, D-106);
+ * and a BreadcrumbList matching the trail. Nothing sold: no Product, Offer, price, availability, rating or GTIN.
  *
  * @param array      $model       afoideli_tcat_model().
  * @param string     $description The page's description.
@@ -856,19 +799,20 @@ function afoideli_tcat_structured_data( $model, $description, $canonical, $pictu
 	if ( null !== $picture ) {
 		$page['image'] = $picture['url'];
 	}
-	if ( array() !== $model['collections'] ) {
+	$collections = $model['views']['collection'];
+	if ( array() !== $collections['cards'] ) {
 		$items = array();
-		foreach ( $model['collections'] as $index => $collection ) {
+		foreach ( $collections['cards'] as $index => $collection ) {
 			$items[] = array(
 				'@type'    => 'ListItem',
-				'position' => $index + 1,
+				'position' => $collections['offset'] + $index + 1,
 				'name'     => $collection['brand']['name'] . ' ' . $collection['name'],
 				'url'      => afoideli_url( $collection['path'] ),
 			);
 		}
 		$page['mainEntity'] = array(
 			'@type'           => 'ItemList',
-			'numberOfItems'   => count( $items ),
+			'numberOfItems'   => $collections['total'],
 			'itemListElement' => $items,
 		);
 	}
@@ -890,7 +834,7 @@ function afoideli_tcat_structured_data( $model, $description, $canonical, $pictu
 						'@type'    => 'ListItem',
 						'position' => 2,
 						'name'     => $model['name'],
-						'item'     => $canonical,
+						'item'     => afoideli_url( $model['path'] ),
 					),
 				),
 			),
@@ -923,7 +867,8 @@ function afoideli_tcat_enqueue() {
 add_action( 'wp_enqueue_scripts', 'afoideli_tcat_enqueue', 21 );
 
 /**
- * The family's script, after the theme's own, on this family's pages only (inc/enqueue.php, afoideli_page_scripts).
+ * The family's scripts, after the theme's own, on this family's pages only (inc/enqueue.php, afoideli_page_scripts):
+ * the shared listing client, then the family's own script.
  *
  * @param string[]   $files  Paths relative to the theme.
  * @param array|null $record The page record.
@@ -931,6 +876,9 @@ add_action( 'wp_enqueue_scripts', 'afoideli_tcat_enqueue', 21 );
  */
 function afoideli_tcat_scripts( $files, $record ) {
 	if ( is_array( $record ) && AFOIDELI_TCAT_FAMILY === ( $record['family'] ?? null ) ) {
+		if ( ! in_array( 'assets/js/catalogue-listing.js', $files, true ) ) {
+			$files[] = 'assets/js/catalogue-listing.js';
+		}
 		$files[] = 'assets/js/tap-category.js';
 	}
 	return $files;

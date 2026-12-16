@@ -211,6 +211,7 @@ final class Afoideli_Listing_Builder {
 		$held    = array();
 		$sampled = array();
 		$keys    = array();
+		$grouped = array();
 		$items   = array();
 		$count   = 0;
 		$flush   = function () use ( &$items, $t, $build, $family ) {
@@ -239,6 +240,10 @@ final class Afoideli_Listing_Builder {
 								$choice             = afoideli_listing_choice_id( $family, $lang, $facet, (string) $key );
 								$item_rows[]        = array( $row_no, (int) $facets[ $facet ]['id'], $choice, $sample );
 								$keys[ $lang ][ $facet ][ $choice ] = (string) $key;
+								// The name of the group a choice is listed under (a group in `group` order): the first given.
+								if ( isset( $value[3] ) && ! isset( $grouped[ $lang ][ $facet ][ $choice ] ) ) {
+									$grouped[ $lang ][ $facet ][ $choice ] = trim( (string) $value[3] );
+								}
 								$slot               = &$held[ $lang ][ $kind ][ $uid ][ $facet ][ $choice ];
 								$slot               = ( $slot ?? 0 ) + 1;
 								unset( $slot );
@@ -318,8 +323,12 @@ final class Afoideli_Listing_Builder {
 				$offered = array();
 				foreach ( $facets as $facet => $settings ) {
 					$entries = array();
+					// A group in `first` mode names a choice and gives its sample as the first card in the page's order
+					// that holds it: its cards are read in that order.
+					$first = ! empty( $settings['first'] );
 					foreach ( array_keys( $definition['kinds'] ) as $kind ) {
-						foreach ( array_keys( $by_kind[ $kind ] ) as $uid ) {
+						$walk = $first ? array_values( array_map( 'strval', (array) ( $order[ $kind ] ?? array() ) ) ) : array_keys( $by_kind[ $kind ] );
+						foreach ( $walk as $uid ) {
 							foreach ( (array) ( $held[ $lang ][ $kind ][ $uid ][ $facet ] ?? array() ) as $choice => $times ) {
 								if ( ! isset( $entries[ $choice ] ) ) {
 									$entries[ $choice ] = array(
@@ -329,8 +338,22 @@ final class Afoideli_Listing_Builder {
 										'n'       => 0,
 									);
 								}
-								foreach ( (array) ( $held[ $lang ][ $kind ][ $uid ]['#'][ $facet ][ $choice ] ?? array() ) as $text => $used ) {
-									$entries[ $choice ]['words'][ $text ] = ( $entries[ $choice ]['words'][ $text ] ?? 0 ) + $used;
+								if ( $first ) {
+									if ( array() === $entries[ $choice ]['words'] ) {
+										$entries[ $choice ]['words'][ (string) array_key_first( (array) ( $held[ $lang ][ $kind ][ $uid ]['#'][ $facet ][ $choice ] ?? array( '' => 1 ) ) ) ] = 1;
+									}
+									if ( '' === ( $entries[ $choice ]['first'] ?? '' ) ) {
+										foreach ( array_keys( (array) ( $sampled[ $lang ][ $kind ][ $uid ][ $facet ][ $choice ] ?? array() ) ) as $sample ) {
+											if ( '' !== (string) $sample ) {
+												$entries[ $choice ]['first'] = (string) $sample;
+												break;
+											}
+										}
+									}
+								} else {
+									foreach ( (array) ( $held[ $lang ][ $kind ][ $uid ]['#'][ $facet ][ $choice ] ?? array() ) as $text => $used ) {
+										$entries[ $choice ]['words'][ $text ] = ( $entries[ $choice ]['words'][ $text ] ?? 0 ) + $used;
+									}
 								}
 								$entries[ $choice ]['kinds'][ $kind ] = ( $entries[ $choice ]['kinds'][ $kind ] ?? 0 ) + 1;
 								$entries[ $choice ]['samples']       += (array) ( $sampled[ $lang ][ $kind ][ $uid ][ $facet ][ $choice ] ?? array() );
@@ -345,14 +368,16 @@ final class Afoideli_Listing_Builder {
 							'choice' => (int) $choice,
 							'key'    => (string) ( $keys[ $lang ][ $facet ][ $choice ] ?? '' ),
 							'text'   => (string) array_key_first( $entry['words'] ),
+							'group'  => (string) ( $grouped[ $lang ][ $facet ][ $choice ] ?? '' ),
 							'count'  => isset( $settings['count_kind'] ) ? (int) ( $entry['kinds'][ $settings['count_kind'] ] ?? 0 ) : $entry['n'],
 							'n'      => $entry['n'],
-							'sample' => 1 === count( $entry['samples'] ) ? (string) array_key_first( $entry['samples'] ) : '',
+							'sample' => $first ? (string) ( $entry['first'] ?? '' ) : ( 1 === count( $entry['samples'] ) ? (string) array_key_first( $entry['samples'] ) : '' ),
 						);
 					}
 					// A group in a given order names its values' keys in that order; a value it does not name comes after.
 					$given = array();
-					foreach ( array_values( (array) ( $settings['values'] ?? array() ) ) as $at => $key ) {
+					$named = isset( $settings['values_from'] ) && is_callable( $settings['values_from'] ) ? call_user_func( $settings['values_from'], $context, $lang, $sub ) : ( $settings['values'] ?? array() );
+					foreach ( array_values( (array) $named ) as $at => $key ) {
 						$given[ afoideli_listing_choice_id( $family, $lang, $facet, (string) $key ) ] = $at;
 					}
 					usort(
@@ -369,12 +394,19 @@ final class Afoideli_Listing_Builder {
 									return $pa <=> $pb;
 								}
 							}
+							if ( 'group' === $mode ) {
+								// By the group's name, then by the words in lower case.
+								return afoideli_listing_compare( $a['group'], $b['group'], $lang )
+									?: afoideli_listing_compare( mb_strtolower( $a['text'], 'UTF-8' ), mb_strtolower( $b['text'], 'UTF-8' ), $lang )
+									?: strcmp( $a['key'], $b['key'] );
+							}
 							return afoideli_listing_compare( $a['text'], $b['text'], $lang ) ?: strcmp( $a['key'], $b['key'] );
 						}
 					);
 					$offered[ $facet ] = count( $list ) >= (int) ( $settings['offer_min'] ?? 2 ) ? count( $list ) : 0;
 					foreach ( $list as $ord => $entry ) {
-						$choices[] = array( (int) $settings['id'], $entry['choice'], $ord + 1, $entry['n'], $entry['text'], afoideli_listing_term( $definition, $entry['text'] ), $entry['sample'] );
+						$label     = 'group' === ( $settings['order'] ?? 'text' ) ? $entry['group'] . AFOIDELI_LISTING_GROUP_MARK . $entry['text'] : $entry['text'];
+						$choices[] = array( (int) $settings['id'], $entry['choice'], $ord + 1, $entry['n'], $label, afoideli_listing_term( $definition, $entry['text'] ), $entry['sample'] );
 					}
 				}
 

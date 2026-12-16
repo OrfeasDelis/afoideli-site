@@ -119,6 +119,45 @@ search (`docs/design/SEO_MEDIA.md`).*
 *What to look at once for each new collection: the page at 390 and 1440 px in both languages, its title and
 description, its structured data in a validator, its place in the sitemap.*
 
+## 4. What loads when, and its budgets
+
+The family's declaration under `docs/rules/performance.md` (D-103). The data file's `page` holds its page type, what
+its first HTML holds, what it fetches later and its tests; a listing's `listing` holds its mapping's name, its category
+and the record fields the mapping reads. `npm run locks:check` holds both.
+
+### The data it reads
+
+*Every table and record field the page reads at a request, and, for a listing, that its mapping reads at import. No
+request reads a whole record for a card.*
+
+### The first HTML, and what comes later
+
+| In the first HTML | Fetched when asked |
+| --- | --- |
+
+*How many items of each list the first HTML holds (the budgets file's `batch`), the plain link to the rest, and what
+arrives on demand and how much at a time.*
+
+### When data is missing
+
+| Missing | The page |
+| --- | --- |
+
+*One row for each field the page can lack, for an empty page of the family, for the family's tables not yet built, and
+for a request that fails.*
+
+### Caches
+
+*What change makes a kept copy wrong, and what empties it. What never enters a cached answer.*
+
+### Budgets and tests
+
+*The page type's budgets, or the family's reviewed exception with its decision. Where the measurements are. The tests
+that stand for the family, each with what it holds.*
+
+| Test | Holds |
+| --- | --- |
+
 ## Changing this lock
 
 Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run

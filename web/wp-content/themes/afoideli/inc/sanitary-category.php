@@ -2,29 +2,27 @@
 /**
  * The sanitary category page family (docs/design/pages/SANITARY_CATEGORY.md): /categories/sanitary/ and
  * /en/categories/sanitary/, and one page for each sub-category of the taxonomy, /categories/sanitary/<sub>/ (Toilets,
- * Bidets, Washbasins, Bathtubs), drawn from the records of the collections and products whose category is sanitary.
- * Every sanitary collection and product the plugin holds is on it, and a sub-category added to
- * content/taxonomy/categories.json gets its page and its link.
+ * Bidets, Washbasins, Bathtubs), drawn from the collections and products whose category is sanitary. A sub-category added
+ * to content/taxonomy/categories.json gets its page and its link.
  *
- * How it joins the theme: as the tiles category does (D-093). The router asks the filter afoideli_family_route, and
- * afoideli_sanitary_family_route() answers it where the plugin holds the category and, on the whole category's page, at
- * least one collection; this file then builds a page record of the shape of a page of the pack and the router hands it
- * to views/pack-page.php. `main` is views/sanitary-category.php, printed from the records.
+ * How it joins the theme: as the tiles category does (D-093, D-105). The router asks the filter afoideli_family_route,
+ * and afoideli_sanitary_family_route() answers it where the plugin's listing tables hold the family in the request's
+ * language and the whole category holds a collection; this file then builds a page record of the shape of a page of
+ * the pack and the router hands it to views/pack-page.php. `main` is views/sanitary-category.php, each card
+ * views/sanitary-category-card.php.
  *
- * Membership of a sub-category (D-100): a product's own `subs` first; where it has none, its collection's `sub`. A
- * collection is on a sub-category's page when one of its products is, or when its own `sub` is the sub-category. Every
- * sub-category has a page and a link, by the owner's word ("add a bathtub category"): one that holds nothing says so and
- * is kept out of search engines (D-101).
+ * What the page reads (D-103, D-107): only the listing tables (the plugin's inc/listing.php, filled at import by the
+ * mapping inc/listing/families/sanitary-category.php, where the rules of cards, membership, filters and order now
+ * live) and the terms of the category and its sub-categories. No request reads a record. The first HTML holds one
+ * batch of each list (the budgets file's `batch`) and a plain link to the next page of each, …/page/<n> for the
+ * collections and …/products/page/<n> for the products; a selection, the rest of a list, a group's choices and a
+ * product's finish chart are asked of the route GET /wp-json/afd/v1/listing/sanitary-category by the page's script.
  *
- * What the filters read is worked out here, never in the script: each product card carries its maker, collection, type
- * line, kind and mountings as values, and its finishes as numbers into the page's finish list (`data-tone`), so that
- * the script compares values and never words (the specification, "The filters").
+ * Every sub-category has a page and a link, by the owner's word ("add a bathtub category"): one that holds nothing says
+ * so and is kept out of search engines (D-101). The listing tables hold no list for it; its page is answered from the
+ * terms alone.
  *
- * Nothing here writes to the database. No record is named. The small readers of a record's values are the tile
- * collection's and the tiles category's (afoideli_tc_text(), afoideli_tc_media(), afoideli_tiles_term(),
- * afoideli_tiles_compare(), afoideli_tiles_facts(), afoideli_tiles_picture(), afoideli_tiles_brand(),
- * afoideli_tiles_key(), afoideli_tiles_has_collection(), afoideli_tiles_not_found(), afoideli_tiles_series()), called,
- * not copied: those files are locked.
+ * Nothing here writes to the database. No record is named.
  *
  * @package afoideli
  */
@@ -36,15 +34,6 @@ const AFOIDELI_SANITARY_FAMILY = 'sanitary-category';
 
 /** The category this family draws: an id of content/taxonomy/categories.json, not a record. */
 const AFOIDELI_SANITARY_CATEGORY = 'sanitary';
-
-/** The kinds of piece, in the filter's order (lib/content/constants.ts, SANITARY_KINDS). */
-const AFOIDELI_SANITARY_KINDS = array( 'wc', 'bidet', 'basin', 'seat', 'vanity', 'fitting', 'bath' );
-
-/** The mountings, in the filter's order (lib/content/constants.ts, MOUNTINGS). */
-const AFOIDELI_SANITARY_MOUNTINGS = array( 'wall-hung', 'floor-standing', 'back-to-wall', 'freestanding', 'countertop', 'semi-recessed', 'undercounter', 'pedestal' );
-
-/** The key facts a product card states, by their English label in lower case: its code, then its whole dimensions. */
-const AFOIDELI_SANITARY_CODE_FACTS = array( 'code', 'article codes' );
 
 /**
  * The family's interface words, from the proposal's "Interface wording for approval". Content never comes from here.
@@ -103,25 +92,8 @@ function afoideli_sanitary_labels( $lang ) {
 		'pending'        => 'Εικόνα σε αναμονή',
 		'save'           => 'Προσθήκη στη λίστα επιλογών',
 		'business'       => 'Αφοί Δελή',
-		'kinds'          => array(
-			'wc'      => 'Λεκάνη',
-			'bidet'   => 'Μπιντέ',
-			'basin'   => 'Νιπτήρας',
-			'seat'    => 'Κάθισμα',
-			'vanity'  => 'Νιπτήρας με έπιπλο',
-			'fitting' => 'Αξεσουάρ',
-			'bath'    => 'Μπανιέρα',
-		),
-		'mountings'      => array(
-			'wall-hung'      => 'Κρεμαστή',
-			'floor-standing' => 'Δαπέδου',
-			'back-to-wall'   => 'Σε επαφή με τον τοίχο',
-			'freestanding'   => 'Ελεύθερη',
-			'countertop'     => 'Επικαθήμενη',
-			'semi-recessed'  => 'Ημιεντοιχισμένη',
-			'undercounter'   => 'Κάτω από πάγκο',
-			'pedestal'       => 'Με κολώνα',
-		),
+		'page'           => 'σελίδα %d',
+		'failed'         => 'Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.',
 	);
 	$en = array(
 		'all'            => 'All',
@@ -173,27 +145,18 @@ function afoideli_sanitary_labels( $lang ) {
 		'pending'        => 'Image pending',
 		'save'           => 'Add to saved list',
 		'business'       => 'Afoi Deli',
-		'kinds'          => array(
-			'wc'      => 'WC',
-			'bidet'   => 'Bidet',
-			'basin'   => 'Washbasin',
-			'seat'    => 'Seat',
-			'vanity'  => 'Washbasin with cabinet',
-			'fitting' => 'Fitting',
-			'bath'    => 'Bathtub',
-		),
-		'mountings'      => array(
-			'wall-hung'      => 'Wall-hung',
-			'floor-standing' => 'Floor-standing',
-			'back-to-wall'   => 'Back to wall',
-			'freestanding'   => 'Freestanding',
-			'countertop'     => 'On top',
-			'semi-recessed'  => 'Semi-recessed',
-			'undercounter'   => 'Undercounter',
-			'pedestal'       => 'Pedestal',
-		),
+		'page'           => 'page %d',
+		'failed'         => 'Loading did not finish. Try again.',
 	);
 	$labels = 'en' === $lang ? $en : $el;
+	// The names of the filter groups are the listing mapping's, written once (the plugin's
+	// inc/listing/families/sanitary-category.php).
+	$definition = afoideli_sanitary_definition();
+	foreach ( array( 'line' => 'line', 'finish' => 'finish', 'kind' => 'kind', 'mount' => 'mount', 'maker' => 'maker', 'set' => 'set' ) as $key => $facet ) {
+		if ( isset( $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ] ) ) {
+			$labels[ $key ] = (string) $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ];
+		}
+	}
 	// The site's own words where the theme already has them.
 	$labels['save']    = afoideli_word( $lang, 'ds.save', $labels['save'] );
 	$labels['pending'] = afoideli_word( $lang, 'ds.imagePending', $labels['pending'] );
@@ -210,26 +173,6 @@ function afoideli_sanitary_labels( $lang ) {
  */
 function afoideli_sanitary_count( $labels, $key, $count ) {
 	return sprintf( 1 === $count ? $labels[ $key . '_one' ] : $labels[ $key . '_other' ], $count );
-}
-
-/**
- * Up to $n entries of a list, evenly spaced, first and last included, in the list's order.
- *
- * @param array $list The list.
- * @param int   $n    How many.
- * @return array
- */
-function afoideli_sanitary_spaced( $list, $n ) {
-	$list  = array_values( $list );
-	$count = count( $list );
-	if ( $count <= $n ) {
-		return $list;
-	}
-	$out = array();
-	for ( $i = 0; $i < $n; ++$i ) {
-		$out[] = $list[ (int) round( $i * ( $count - 1 ) / ( $n - 1 ) ) ];
-	}
-	return $out;
 }
 
 // ------------------------------------------------------------------------------------------------- the route
@@ -279,177 +222,62 @@ function afoideli_sanitary_subs( $category ) {
 }
 
 /**
- * The records of the category published in a language: its collections, and its products, each once, in no order. A
- * product counts when its own category is sanitary or, having none, its collection's is (Itaca's fittings: the
- * proposal's "Which records count"); a product of a sanitary collection is found by its collection even when the plugin
- * gave it no term.
+ * The family's listing definition (the plugin's inc/listing/families/sanitary-category.php), or null without the
+ * plugin.
  *
- * @param WP_Term $term The category's term in the language.
- * @param string  $lang "el" or "en".
- * @return array{collection: array<string, array>, product: array<string, array>}
+ * @return array|null
  */
-function afoideli_sanitary_records( $term, $lang ) {
-	static $cache = array();
-	if ( isset( $cache[ $lang ] ) ) {
-		return $cache[ $lang ];
-	}
-	$found = array(
-		'collection' => array(),
-		'product'    => array(),
-	);
-	$query = static function ( $extra ) use ( $lang ) {
-		return get_posts(
-			array_merge(
-				array(
-					'post_status'            => 'publish',
-					'numberposts'            => -1,
-					'fields'                 => 'ids',
-					'orderby'                => 'ID',
-					'order'                  => 'ASC',
-					'lang'                   => '',
-					'no_found_rows'          => true,
-					'update_post_term_cache' => false,
-				),
-				$extra,
-				array(
-					'meta_query' => array_merge( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-						array(
-							array(
-								'key'   => '_afd_lang',
-								'value' => $lang,
-							),
-						),
-						$extra['meta_query'] ?? array()
-					),
-				)
-			)
-		);
-	};
-	$read  = static function ( $posts ) use ( &$found ) {
-		update_meta_cache( 'post', array_map( 'intval', $posts ) );
-		foreach ( $posts as $post_id ) {
-			$type = get_post_meta( (int) $post_id, '_afd_type', true );
-			$uid  = get_post_meta( (int) $post_id, '_afd_uid', true );
-			if ( ! isset( $found[ $type ] ) || ! is_string( $uid ) || '' === $uid || isset( $found[ $type ][ $uid ] ) ) {
-				continue;
-			}
-			$record = afoideli_record( $type, $uid );
-			if ( is_array( $record ) && ( $record['id'] ?? null ) === $uid && is_string( $record['slug'] ?? null ) && '' !== $record['slug'] ) {
-				$found[ $type ][ $uid ] = $record;
-			}
-		}
-	};
-	$read(
-		$query(
-			array(
-				'post_type' => array( 'afd_collection', 'afd_product' ),
-				'tax_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
-					array(
-						'taxonomy'         => 'afd_category',
-						'field'            => 'term_id',
-						'terms'            => array( (int) $term->term_id ),
-						'include_children' => true,
-					),
-				),
-			)
-		)
-	);
-	foreach ( $found['collection'] as $uid => $record ) {
-		if ( AFOIDELI_SANITARY_CATEGORY !== ( $record['category'] ?? null ) ) {
-			unset( $found['collection'][ $uid ] );
-		}
-	}
-	// The products of those collections that no term found.
-	if ( array() !== $found['collection'] ) {
-		$read(
-			$query(
-				array(
-					'post_type'  => 'afd_product',
-					'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-						array(
-							'key'     => '_afd_collection',
-							'value'   => array_map( 'strval', array_keys( $found['collection'] ) ),
-							'compare' => 'IN',
-						),
-					),
-				)
-			)
-		);
-	}
-	foreach ( $found['product'] as $uid => $record ) {
-		$category = $record['category'] ?? null;
-		if ( ! is_string( $category ) || '' === $category ) {
-			$parent   = is_string( $record['collection'] ?? null ) ? ( $found['collection'][ $record['collection'] ] ?? null ) : null;
-			$category = is_array( $parent ) ? ( $parent['category'] ?? null ) : null;
-		}
-		if ( AFOIDELI_SANITARY_CATEGORY !== $category ) {
-			unset( $found['product'][ $uid ] );
-		}
-	}
-	$cache[ $lang ] = $found;
-	return $found;
+function afoideli_sanitary_definition() {
+	return function_exists( 'afoideli_listing_family' ) ? afoideli_listing_family( AFOIDELI_SANITARY_FAMILY ) : null;
 }
 
 /**
- * The records of one page: all of the category's, or a sub-category's (D-100): the products whose own `subs` hold it,
- * or, having none, whose collection's `sub` is it; and the collections of those products, with each collection whose own
- * `sub` is it.
+ * How many cards of a list the first HTML and each later request hold: the page type's `batch` of the budgets file.
  *
- * @param array       $records afoideli_sanitary_records().
- * @param string|null $sub     A sub-category's id, or null for the whole category.
- * @return array{collection: array<string, array>, product: array<string, array>}
+ * @return int
  */
-function afoideli_sanitary_members( $records, $sub ) {
-	if ( null === $sub ) {
-		return $records;
-	}
-	$products = array();
-	$sets     = array();
-	foreach ( $records['product'] as $uid => $record ) {
-		$set  = is_string( $record['collection'] ?? null ) ? $record['collection'] : '';
-		$subs = is_array( $record['subs'] ?? null ) ? $record['subs'] : null;
-		$in   = null !== $subs ? in_array( $sub, $subs, true ) : ( '' !== $set && $sub === ( $records['collection'][ $set ]['sub'] ?? null ) );
-		if ( $in ) {
-			$products[ $uid ] = $record;
-			$sets[ $set ]     = true;
-		}
-	}
-	$collections = array();
-	foreach ( $records['collection'] as $uid => $record ) {
-		if ( isset( $sets[ $uid ] ) || $sub === ( $record['sub'] ?? null ) ) {
-			$collections[ $uid ] = $record;
-		}
-	}
-	return array(
-		'collection' => $collections,
-		'product'    => $products,
-	);
+function afoideli_sanitary_batch() {
+	return afoideli_listing_budget( AFOIDELI_SANITARY_FAMILY, 'batch', 24 );
 }
 
 /**
- * The page a request asks for, or null: the plugin is active, the path is /categories/sanitary or
- * /categories/sanitary/<sub>, the category (and the sub-category) has a term in the request's language, and the whole
- * category holds at least one collection. A sub-category's page answers whatever it holds (D-101).
+ * The page a request asks for, or null: the plugin is active and its listing tables hold the family in the request's
+ * language; the path is /categories/sanitary or /categories/sanitary/<sub>, alone or followed by a page of one of its
+ * two lists (…/page/<n> for the collections, …/products/page/<n> for the products, n from 2); the category (and the
+ * sub-category) has a term in the language; the whole category holds a collection; and the page of the list exists. A
+ * sub-category's page answers whatever it holds (D-101): one that holds nothing has no list in the tables and no later
+ * page.
  *
  * @param array $request afoideli_current_request().
- * @return array|null [ category, sub, subs, records, langs ].
+ * @return array|null [ category, sub, subs, list, langs, view, number, other ].
  */
 function afoideli_sanitary_route( $request ) {
 	static $hits = array();
-	if ( ! function_exists( 'afoideli_record' ) || ! is_array( $request ) || ! isset( $request['key'], $request['lang'] ) ) {
+	if ( ! function_exists( 'afoideli_listing_list' ) || ! is_array( $request ) || ! isset( $request['key'], $request['lang'] ) ) {
 		return null;
 	}
-	if ( ! preg_match( '#^/categories/' . AFOIDELI_SANITARY_CATEGORY . '(?:/([a-z0-9]+(?:-[a-z0-9]+)*))?$#', (string) $request['key'], $match ) ) {
+	$slug = '[a-z0-9]+(?:-[a-z0-9]+)*';
+	if ( ! preg_match( '#^/categories/' . AFOIDELI_SANITARY_CATEGORY . '(?:/(?!(?:page|products|collections)(?:/|$))(' . $slug . '))?(?:/(products))?(?:/page/([1-9][0-9]{0,4}))?$#', (string) $request['key'], $match ) ) {
 		return null;
 	}
-	$lang = (string) $request['lang'];
-	$sub  = isset( $match[1] ) && '' !== $match[1] ? $match[1] : null;
-	$key  = $lang . ':' . ( $sub ?? '' );
+	$lang   = (string) $request['lang'];
+	$sub    = isset( $match[1] ) && '' !== $match[1] ? $match[1] : null;
+	$view   = isset( $match[2] ) && '' !== $match[2] ? 'product' : 'collection';
+	$number = isset( $match[3] ) && '' !== $match[3] ? (int) $match[3] : 1;
+	// The first page of a list has one address, the page's own.
+	if ( ( isset( $match[3] ) && 1 === $number ) || ( 'product' === $view && ! isset( $match[3] ) ) ) {
+		return null;
+	}
+	$key = $lang . ':' . ( $sub ?? '' ) . ':' . $view . ':' . $number;
 	if ( array_key_exists( $key, $hits ) ) {
 		return $hits[ $key ];
 	}
 	$hits[ $key ] = null;
-	$category     = afoideli_tiles_term( AFOIDELI_SANITARY_CATEGORY, $lang );
+	$home         = afoideli_listing_list( AFOIDELI_SANITARY_FAMILY, $lang, '' );
+	if ( null === $home || empty( $home['totals']['collection'] ) ) {
+		return null;
+	}
+	$category = afoideli_tiles_term( AFOIDELI_SANITARY_CATEGORY, $lang );
 	if ( null === $category ) {
 		return null;
 	}
@@ -457,31 +285,37 @@ function afoideli_sanitary_route( $request ) {
 	if ( null !== $sub && ! isset( $subs[ $sub ] ) ) {
 		return null;
 	}
-	$records = afoideli_sanitary_records( $category, $lang );
-	if ( array() === $records['collection'] ) {
+	$list = null === $sub ? $home : afoideli_listing_list( AFOIDELI_SANITARY_FAMILY, $lang, $sub );
+	if ( null !== $list && empty( $list['totals']['product'] ) && empty( $list['totals']['collection'] ) ) {
+		$list = null;
+	}
+	if ( $number > 1 && ( null === $list || ( $number - 1 ) * afoideli_sanitary_batch() >= (int) ( $list['totals'][ $view ] ?? 0 ) ) ) {
 		return null;
 	}
-	// The other language: its term of the page, and a published collection in the category.
+	// The other language: its term of the page, and a collection in the whole category.
 	$langs = array( $lang );
 	$other = 'el' === $lang ? 'en' : 'el';
-	$home  = afoideli_tiles_term( AFOIDELI_SANITARY_CATEGORY, $other );
-	$term  = null === $sub ? $home : afoideli_tiles_term( AFOIDELI_SANITARY_CATEGORY . '/' . $sub, $other );
-	if ( null !== $term && null !== $home && afoideli_tiles_has_collection( $home ) ) {
+	$there = afoideli_listing_list( AFOIDELI_SANITARY_FAMILY, $other, '' );
+	if ( null !== $there && ! empty( $there['totals']['collection'] ) && null !== afoideli_tiles_term( null === $sub ? AFOIDELI_SANITARY_CATEGORY : AFOIDELI_SANITARY_CATEGORY . '/' . $sub, $other ) ) {
 		$langs[] = $other;
 	}
 	$hits[ $key ] = array(
 		'category' => $category,
 		'sub'      => $sub,
 		'subs'     => $subs,
-		'records'  => $records,
+		'list'     => $list,
 		'langs'    => $langs,
+		'view'     => $view,
+		'number'   => $number,
+		'other'    => null === $sub ? $there : ( null !== $there ? afoideli_listing_list( AFOIDELI_SANITARY_FAMILY, $other, $sub ) : null ),
 	);
 	return $hits[ $key ];
 }
 
 /**
  * The router's filter afoideli_family_route (inc/router.php): the sanitary category where no family before it answered.
- * A path under the category that names no sub-category of the tree is left to WordPress (Not found).
+ * A path under the category that names no sub-category of the tree, or a page of a list that does not exist (past its
+ * end, or the first page under a second address), is Not found, rather than WordPress's own archive of the term.
  *
  * @param array|null $family  What an earlier family answered, or null.
  * @param array      $request afoideli_current_request().
@@ -493,7 +327,7 @@ function afoideli_sanitary_family_route( $family, $request ) {
 	}
 	$hit = afoideli_sanitary_route( $request );
 	if ( null === $hit ) {
-		if ( function_exists( 'afoideli_record' ) && preg_match( '#^/categories/' . AFOIDELI_SANITARY_CATEGORY . '/[a-z0-9-]+$#', (string) ( $request['key'] ?? '' ) ) ) {
+		if ( function_exists( 'afoideli_listing_list' ) && preg_match( '#^/categories/' . AFOIDELI_SANITARY_CATEGORY . '(?:/[a-z0-9-]+(?:/products(?:/page/[0-9]+)?|/page/[0-9]+)?|/products(?:/page/[0-9]+)?|/page/[0-9]+)$#', (string) ( $request['key'] ?? '' ) ) ) {
 			add_filter( 'request', 'afoideli_tiles_not_found' );
 		}
 		return null;
@@ -540,377 +374,228 @@ function afoideli_sanitary_page( $hit, $request ) {
 }
 
 /**
- * A number as an order, or null where the record gives none.
+ * The site path of a page of one of the two lists of a page: the page's own path for the first, then …/page/<n> for
+ * the collections and …/products/page/<n> for the products.
  *
- * @param mixed $value The record's `order`.
- * @return int|float|null
+ * @param string $path   The page's path, with /en in front in English.
+ * @param string $view   "collection" or "product".
+ * @param int    $number The page of the list, from 1.
+ * @return string
  */
-function afoideli_sanitary_order_value( $value ) {
-	return is_int( $value ) || is_float( $value ) ? $value : null;
+function afoideli_sanitary_sequence_path( $path, $view, $number ) {
+	if ( $number <= 1 ) {
+		return $path;
+	}
+	return $path . ( 'product' === $view ? '/products' : '' ) . '/page/' . $number;
 }
 
 /**
- * Two orders compared, a missing one last.
+ * Some cards of the listing tables made ready to print: each with its address and its pictures' addresses; a
+ * collection with the count of its products on the page (or, for a selection, of those that match it); and, while
+ * finishes are chosen, the swatches of the chosen ones a card holds: a product's own, in its chart's order, and a
+ * collection's from its matching products, in the page's order, five at most (the approved script's rule, worked out
+ * here since D-107).
  *
- * @param int|float|null $a An order.
- * @param int|float|null $b Another.
- * @return int
+ * @param array  $cards   Cards of afoideli_listing_slice().
+ * @param string $kind    "collection" or "product".
+ * @param string $lang    "el" or "en".
+ * @param array  $list    afoideli_listing_list() of the page.
+ * @param array  $filters The chosen ids by group; empty on a page as first sent.
+ * @param string $term    The search key of what was typed; empty on a page as first sent.
+ * @return array
  */
-function afoideli_sanitary_by_order( $a, $b ) {
-	if ( $a === $b ) {
-		return 0;
-	}
-	if ( null === $a || null === $b ) {
-		return null === $a ? 1 : -1;
-	}
-	return $a <=> $b;
-}
-
-/**
- * The order of the collections (the proposal's "Order and layout", 1): `order` first, a missing one last; then the most
- * products in the whole category first (before any filter or sub-category); then the name in the page's collation, then
- * the id.
- *
- * @param array  $collections Collection records by id.
- * @param array  $counts      Products in the whole category, by collection id.
- * @param string $lang        "el" or "en".
- * @return string[]
- */
-function afoideli_sanitary_collection_order( $collections, $counts, $lang ) {
-	$ids = array_map( 'strval', array_keys( $collections ) );
-	usort(
-		$ids,
-		static function ( $a, $b ) use ( $collections, $counts, $lang ) {
-			return afoideli_sanitary_by_order( afoideli_sanitary_order_value( $collections[ $a ]['order'] ?? null ), afoideli_sanitary_order_value( $collections[ $b ]['order'] ?? null ) )
-				?: ( ( $counts[ $b ] ?? 0 ) <=> ( $counts[ $a ] ?? 0 ) )
-				?: afoideli_tiles_compare( mb_strtolower( (string) $collections[ $a ]['name'], 'UTF-8' ), mb_strtolower( (string) $collections[ $b ]['name'], 'UTF-8' ), $lang )
-				?: strcmp( $a, $b );
+function afoideli_sanitary_dress( $cards, $kind, $lang, $list, $filters = array(), $term = '' ) {
+	$prefix     = 'en' === $lang ? '/en' : '';
+	$definition = afoideli_sanitary_definition();
+	$tones      = array_map( 'intval', $filters['finish'] ?? array() );
+	$picked     = array();
+	if ( array() !== $tones && null !== $definition && array() !== $cards ) {
+		if ( 'product' === $kind ) {
+			$picked = afoideli_listing_card_rows( $definition, array_column( $cards, '_id' ), 'finish', $tones );
+		} else {
+			$picked = afoideli_listing_through_rows( $definition, $list, 'product', array_column( $cards, 'id' ), 'finish', $tones, $filters, (string) $term, 5 );
 		}
-	);
-	return $ids;
+	}
+	$filtered = array() !== $filters || '' !== $term;
+	foreach ( $cards as $at => $card ) {
+		$card['kind_value']     = 'product' === $kind ? (string) ( $card['kind'] ?? '' ) : '';
+		$card['kind']           = $kind;
+		$card['path']           = $prefix . ( 'product' === $kind ? '/products/' : '/collections/' ) . $card['slug'];
+		$card['picture']['url'] = afoideli_tc_media( $card['picture']['src'] );
+		if ( 'collection' === $kind ) {
+			$counts           = (array) ( $card['counts'] ?? array() );
+			$card['count']    = $filtered ? (int) ( $card['_n'] ?? 0 ) : (int) ( $counts[ (string) $list['sub'] ] ?? 0 );
+			$card['swatches'] = array_values( array_filter( array_map( 'afoideli_tc_media', (array) $card['swatches'] ), 'strlen' ) );
+			$card['choice']   = afoideli_listing_choice_id( AFOIDELI_SANITARY_FAMILY, $lang, 'set', (string) $card['id'] );
+			$rows             = $picked[ (string) $card['id'] ] ?? array();
+		} else {
+			$card['strip'] = array_values( array_filter( array_map( 'afoideli_tc_media', (array) $card['strip'] ), 'strlen' ) );
+			$rows          = array_slice( $picked[ (int) $card['_id'] ] ?? array(), 0, 5 );
+			unset( $card['chart'] );
+		}
+		$card['picked'] = null;
+		if ( array() !== $rows ) {
+			$card['picked'] = array();
+			foreach ( $rows as $row ) {
+				$card['picked'][] = afoideli_tc_media( $row[1] );
+			}
+		}
+		$cards[ $at ] = $card;
+	}
+	return $cards;
 }
 
 /**
- * Whether a product states a code: a key fact «Code» or «Article codes».
+ * Prints some dressed cards (views/sanitary-category-card.php): the one markup of a card, in the first HTML and in every
+ * later answer. Returns whether the first picture is still to come.
  *
- * @param array $record A product record.
+ * @param array $cards  afoideli_sanitary_dress().
+ * @param array $labels afoideli_sanitary_labels().
+ * @param bool  $eager  Whether the first picture printed is the page's first (loaded at once).
  * @return bool
  */
-function afoideli_sanitary_has_code( $record ) {
-	return array() !== array_intersect_key( afoideli_tiles_facts( $record ), array_flip( AFOIDELI_SANITARY_CODE_FACTS ) );
+function afoideli_sanitary_print_cards( $cards, $labels, $eager = false ) {
+	foreach ( $cards as $afoideli_san_card ) {
+		$afoideli_san_l     = $labels;
+		$afoideli_san_eager = $eager && '' !== $afoideli_san_card['picture']['url'];
+		include get_template_directory() . '/views/sanitary-category-card.php';
+		$eager = $eager && '' === $afoideli_san_card['picture']['url'];
+	}
+	return $eager;
 }
 
 /**
- * The order of the products (the proposal's "Order and layout", 2): within each collection `order` first, a missing one
- * last, then those that state a code, then the name and the id; then one of each collection in turn, in the collections'
- * order, until all are taken. A product whose collection is not on the page comes after, in the same order.
+ * The plugin's filter afoideli_listing_cards_html: the cards a page's script asks for after the first HTML, printed by
+ * the same template.
  *
- * @param array    $products    Product records by id.
- * @param string[] $collections The collections' ids, in order.
- * @param string   $lang        "el" or "en".
- * @return string[]
+ * @param string|null $html  What an earlier family answered.
+ * @param array       $cards The cards.
+ * @param array       $args  family, lang, sub, kind, filters, offset, term.
+ * @return string|null
  */
-function afoideli_sanitary_product_order( $products, $collections, $lang ) {
-	$groups = array();
-	foreach ( $collections as $id ) {
-		$groups[ $id ] = array();
+function afoideli_sanitary_cards_html( $html, $cards, $args ) {
+	if ( AFOIDELI_SANITARY_FAMILY !== ( $args['family'] ?? null ) ) {
+		return $html;
 	}
-	$loose = array();
-	foreach ( $products as $id => $record ) {
-		$set = is_string( $record['collection'] ?? null ) ? $record['collection'] : '';
-		if ( isset( $groups[ $set ] ) ) {
-			$groups[ $set ][] = (string) $id;
-		} else {
-			$loose[] = (string) $id;
-		}
+	$list = afoideli_listing_list( AFOIDELI_SANITARY_FAMILY, (string) $args['lang'], (string) $args['sub'] );
+	if ( null === $list ) {
+		return '';
 	}
-	if ( array() !== $loose ) {
-		$groups[''] = $loose;
-	}
-	foreach ( $groups as $set => $ids ) {
-		usort(
-			$ids,
-			static function ( $a, $b ) use ( $products, $lang ) {
-				return afoideli_sanitary_by_order( afoideli_sanitary_order_value( $products[ $a ]['order'] ?? null ), afoideli_sanitary_order_value( $products[ $b ]['order'] ?? null ) )
-					?: ( (int) afoideli_sanitary_has_code( $products[ $b ] ) <=> (int) afoideli_sanitary_has_code( $products[ $a ] ) )
-					?: afoideli_tiles_compare( mb_strtolower( (string) $products[ $a ]['name'], 'UTF-8' ), mb_strtolower( (string) $products[ $b ]['name'], 'UTF-8' ), $lang )
-					?: strcmp( $a, $b );
+	ob_start();
+	afoideli_sanitary_print_cards( afoideli_sanitary_dress( $cards, (string) $args['kind'], (string) $args['lang'], $list, (array) $args['filters'], (string) ( $args['term'] ?? '' ) ), afoideli_sanitary_labels( (string) $args['lang'] ) );
+	return (string) ob_get_clean();
+}
+add_filter( 'afoideli_listing_cards_html', 'afoideli_sanitary_cards_html', 10, 3 );
+
+/**
+ * A product's finish chart, as its card's disclosure and the chart's dialog show it: each finish in the record's order
+ * with its swatch, its name and its note, under its heading (`group`) where it has one. The approved markup; asked when
+ * a visitor opens the chart (D-107), so the first HTML does not carry every chart of the page.
+ *
+ * @param array  $chart      The card's `chart`: [ choice, option, name, swatch, group, note ].
+ * @param string $collection The site path of the product's collection, for the dialog's link; "" without one.
+ */
+function afoideli_sanitary_print_chart( $chart, $collection = '' ) {
+	$group = null;
+	$open  = false;
+	echo '<div class="options"' . ( '' !== $collection ? ' data-collection="' . esc_url( afoideli_url( $collection ) ) . '"' : '' ) . '>';
+	foreach ( $chart as $finish ) {
+		if ( ! $open || $finish[4] !== $group ) {
+			if ( $open ) {
+				echo '</ul>';
 			}
-		);
-		$groups[ $set ] = $ids;
-	}
-	$list = array();
-	for ( $round = 0, $left = true; $left; ++$round ) {
-		$left = false;
-		foreach ( $groups as $ids ) {
-			if ( isset( $ids[ $round ] ) ) {
-				$list[] = $ids[ $round ];
-				$left   = true;
+			$group = $finish[4];
+			if ( '' !== $group ) {
+				echo '<p class="palette-group">' . esc_html( $group ) . '</p>';
 			}
+			echo '<ul class="palette">';
+			$open = true;
 		}
-	}
-	return $list;
-}
-
-/**
- * A product card's facts line: its code («Code», else «Article codes») and its whole dimensions («Dimensions»), each as
- * stored, complete; never a part's measure («Cabinet dimensions»).
- *
- * @param array  $record A product record.
- * @param string $lang   "el" or "en".
- * @return string
- */
-function afoideli_sanitary_facts_line( $record, $lang ) {
-	$facts = afoideli_tiles_facts( $record );
-	$parts = array();
-	foreach ( AFOIDELI_SANITARY_CODE_FACTS as $label ) {
-		if ( array_key_exists( $label, $facts ) ) {
-			$parts[] = trim( afoideli_tc_text( $facts[ $label ], $lang ) );
-			break;
+		echo '<li data-tone="' . esc_attr( (string) $finish[0] ) . '" data-option="' . esc_attr( $finish[1] ) . '">';
+		afoideli_sanitary_tone( afoideli_tc_media( $finish[3] ), 44 );
+		echo '<span>' . esc_html( $finish[2] );
+		if ( '' !== $finish[5] ) {
+			echo '<span class="ad-caption">' . esc_html( $finish[5] ) . '</span>';
 		}
+		echo '</span></li>';
 	}
-	if ( array_key_exists( 'dimensions', $facts ) ) {
-		$parts[] = trim( afoideli_tc_text( $facts['dimensions'], $lang ) );
+	if ( $open ) {
+		echo '</ul>';
 	}
-	return implode( ' · ', array_filter( $parts, 'strlen' ) );
+	echo '</div>';
 }
 
 /**
- * The finishes of a product, in the record's order, that are finishes (an article sold separately is not) and have a
- * name.
+ * A sample in its square frame (the proposal's `.tone`): decorative, its name printed beside it.
  *
- * @param array $record A product record.
- * @return array<int, array>
+ * @param string $src  The sample's address.
+ * @param int    $size Its width and height.
  */
-function afoideli_sanitary_finishes( $record ) {
-	$list = array();
-	foreach ( is_array( $record['finishes'] ?? null ) ? $record['finishes'] : array() as $finish ) {
-		if ( is_array( $finish ) && is_string( $finish['id'] ?? null ) && '' !== $finish['id'] && true !== ( $finish['separate'] ?? null ) && '' !== trim( afoideli_tc_text( $finish['name'] ?? '', 'en' ) ) ) {
-			$list[] = $finish;
-		}
+function afoideli_sanitary_tone( $src, $size ) {
+	if ( '' === $src ) {
+		return;
 	}
-	return $list;
+	echo '<picture class="tone"><img src="' . esc_url( $src ) . '" width="' . esc_attr( (string) $size ) . '" height="' . esc_attr( (string) $size ) . '" alt="" loading="lazy"></picture>';
 }
 
 /**
- * A finish's key in the page's finish list: its maker and its English name folded (the proposal: complete names compared
- * case folded within a maker, one string being both languages when untranslated).
+ * The plugin's filter afoideli_listing_detail_html: a product's finish chart, asked by the page's script.
  *
- * @param string $maker  The maker's id.
- * @param array  $finish A finish of a record.
- * @return string
+ * @param string|null $html What an earlier family answered.
+ * @param array       $card The card's prepared values.
+ * @param array       $args family, lang, sub, kind.
+ * @return string|null
  */
-function afoideli_sanitary_finish_key( $maker, $finish ) {
-	return $maker . "\0" . afoideli_tiles_key( afoideli_tc_text( $finish['name'] ?? '', 'en' ) );
+function afoideli_sanitary_detail_html( $html, $card, $args ) {
+	if ( AFOIDELI_SANITARY_FAMILY !== ( $args['family'] ?? null ) || 'product' !== ( $args['kind'] ?? null ) ) {
+		return $html;
+	}
+	ob_start();
+	$prefix = 'en' === ( $args['lang'] ?? 'el' ) ? '/en' : '';
+	afoideli_sanitary_print_chart( (array) ( $card['chart'] ?? array() ), '' !== (string) ( $card['set_slug'] ?? '' ) ? $prefix . '/collections/' . $card['set_slug'] : '' );
+	return (string) ob_get_clean();
 }
+add_filter( 'afoideli_listing_detail_html', 'afoideli_sanitary_detail_html', 10, 3 );
 
 /**
- * A swatch as the page prints it: its address, or an empty string.
- *
- * @param mixed $src A swatch as stored.
- * @return string
- */
-function afoideli_sanitary_swatch( $src ) {
-	return is_string( $src ) && '' !== $src ? afoideli_tc_media( $src ) : '';
-}
-
-/**
- * Everything the template prints, worked out from the records: no HTML here, only values.
+ * Everything the template prints: the page's totals, its sub-categories, the first batch of each of its two lists (or
+ * the page of a list the address asks for), which groups of filters it offers and the Finish heading's samples. Read
+ * from the listing tables: no record is read, and what is read does not grow with the catalogue.
  *
  * @param array  $hit  afoideli_sanitary_route().
  * @param string $lang "el" or "en".
  * @return array
  */
 function afoideli_sanitary_model( $hit, $lang ) {
-	$labels  = afoideli_sanitary_labels( $lang );
-	$prefix  = 'en' === $lang ? '/en' : '';
-	$base    = $prefix . '/categories/' . AFOIDELI_SANITARY_CATEGORY;
-	$sub     = null !== $hit['sub'] ? $hit['subs'][ $hit['sub'] ] : null;
-	$records = $hit['records'];
-	$page    = afoideli_sanitary_members( $records, $hit['sub'] );
-
-	// Each collection's products on this page (its card's count), and in the whole category (the order's tie-break, so
-	// that a sub-category keeps the order of All).
-	$counts = array();
-	foreach ( $page['product'] as $record ) {
-		$set            = (string) ( $record['collection'] ?? '' );
-		$counts[ $set ] = ( $counts[ $set ] ?? 0 ) + 1;
-	}
-	$totals = array();
-	foreach ( $records['product'] as $record ) {
-		$set            = (string) ( $record['collection'] ?? '' );
-		$totals[ $set ] = ( $totals[ $set ] ?? 0 ) + 1;
-	}
-	$order = afoideli_sanitary_collection_order( $page['collection'], $totals, $lang );
-
-	// The page's lists of choices.
-	$makers   = array();
-	$sets     = array();
-	$lines    = array();
-	$finishes = array();
-	$kinds    = array();
-	$mounts   = array();
-
-	// The products, in their order.
-	$products = array();
-	foreach ( afoideli_sanitary_product_order( $page['product'], $order, $lang ) as $id ) {
-		$record = $page['product'][ $id ];
-		$brand  = afoideli_tiles_brand( (string) ( $record['brand'] ?? '' ) );
-		$set    = is_string( $record['collection'] ?? null ) ? $record['collection'] : '';
-		$parent = '' !== $set && isset( $page['collection'][ $set ] ) ? (string) $page['collection'][ $set ]['name'] : '';
-		$type   = trim( afoideli_tc_text( $record['type'] ?? '', $lang ) );
-		$makers[ $brand['id'] ] = $brand['name'];
-		if ( '' !== $type ) {
-			$lines[ $type ] = true;
-		}
-		$kind = is_string( $record['kind'] ?? null ) && in_array( $record['kind'], AFOIDELI_SANITARY_KINDS, true ) ? $record['kind'] : '';
-		if ( '' !== $kind ) {
-			$kinds[ $kind ] = true;
-		}
-		$mounting = array();
-		foreach ( is_array( $record['mounting'] ?? null ) ? $record['mounting'] : array() as $value ) {
-			if ( is_string( $value ) && in_array( $value, AFOIDELI_SANITARY_MOUNTINGS, true ) ) {
-				$mounting[]       = $value;
-				$mounts[ $value ] = true;
-			}
-		}
-		// Its finishes, each with its key in the page's finish list; the list keeps each name's words and first sample.
-		$own = array();
-		foreach ( afoideli_sanitary_finishes( $record ) as $finish ) {
-			$key  = afoideli_sanitary_finish_key( $brand['id'], $finish );
-			$name = trim( afoideli_tc_text( $finish['name'], $lang ) );
-			if ( ! isset( $finishes[ $key ] ) ) {
-				$finishes[ $key ] = array(
-					'maker'  => $brand['id'],
-					'words'  => array(),
-					'sample' => '',
-				);
-			}
-			$finishes[ $key ]['words'][ $name ] = ( $finishes[ $key ]['words'][ $name ] ?? 0 ) + 1;
-			$swatch                             = afoideli_sanitary_swatch( $finish['swatch'] ?? null );
-			if ( '' === $finishes[ $key ]['sample'] && '' !== $swatch ) {
-				$finishes[ $key ]['sample'] = $swatch;
-			}
-			$own[] = array(
-				'key'    => $key,
-				'id'     => (string) $finish['id'],
-				'name'   => $name,
-				'swatch' => $swatch,
-				'group'  => trim( afoideli_tc_text( $finish['group'] ?? '', $lang ) ),
-				'note'   => trim( afoideli_tc_text( $finish['note'] ?? '', $lang ) ),
-			);
-		}
-		$products[] = array(
-			'id'       => (string) $id,
-			'name'     => (string) $record['name'],
-			'brand'    => $brand,
-			'set'      => $set,
-			'line'     => '' !== $parent ? $brand['name'] . ' · ' . $parent : $brand['name'],
-			'path'     => $prefix . '/products/' . $record['slug'],
-			'type'     => $type,
-			'facts'    => afoideli_sanitary_facts_line( $record, $lang ),
-			'picture'  => afoideli_tiles_picture( $record, $lang ),
-			'contain'  => 'context' !== ( $record['imageMode'] ?? 'isolated' ),
-			'kind'     => $kind,
-			'mounting' => $mounting,
-			'finishes' => $own,
-		);
-	}
-
-	// The collections, in their order.
-	$collections = array();
-	foreach ( $order as $id ) {
-		$record              = $page['collection'][ $id ];
-		$brand               = afoideli_tiles_brand( (string) ( $record['brand'] ?? '' ) );
-		$makers[ $brand['id'] ] = $brand['name'];
-		$sets[ $id ]         = (string) $record['name'];
-		$facts               = afoideli_tiles_facts( $record );
-		$swatches            = array();
-		foreach ( is_array( $record['colours'] ?? null ) ? $record['colours'] : array() as $colour ) {
-			$src = is_array( $colour ) && 'unavailable' !== ( $colour['status'] ?? '' ) ? afoideli_sanitary_swatch( $colour['swatch'] ?? null ) : '';
-			if ( '' !== $src && ! in_array( $src, $swatches, true ) ) {
-				$swatches[] = $src;
-			}
-		}
-		$collections[] = array(
-			'id'       => (string) $id,
-			'name'     => (string) $record['name'],
-			'brand'    => $brand,
-			'path'     => $prefix . '/collections/' . $record['slug'],
-			'designer' => array_key_exists( 'designer', $facts ) ? trim( afoideli_tc_text( $facts['designer'], $lang ) ) : '',
-			'summary'  => trim( afoideli_tc_text( $record['summary'] ?? '', $lang ) ),
-			'picture'  => afoideli_tiles_picture( $record, $lang ),
-			'count'    => $counts[ $id ] ?? 0,
-			'swatches' => afoideli_sanitary_spaced( $swatches, 5 ),
-		);
-	}
-
-	// The lists. Type lines, makers and collections by their words; finishes by maker, then their words; kinds and
-	// mountings in the vocabulary's order. A list with fewer than two choices is not offered (docs/rules/content.md).
-	$sort = static function ( &$list ) use ( $lang ) {
-		uasort(
-			$list,
-			static function ( $a, $b ) use ( $lang ) {
-				return afoideli_tiles_compare( (string) $a, (string) $b, $lang );
-			}
-		);
-	};
-	$line_list = array();
-	foreach ( array_keys( $lines ) as $text ) {
-		$line_list[ (string) $text ] = (string) $text;
-	}
-	$sort( $line_list );
-	$line_ids = array();
-	$at       = 0;
-	foreach ( $line_list as $text ) {
-		$line_ids[ $text ] = ++$at;
-	}
-	$sort( $makers );
-	$sort( $sets );
-
-	// A finish is named as the first product of the page that lists it names it (the proposal's choices: Itaca's «Agave»
-	// before Enjoy's «agave»).
-	$finish_list = array();
-	foreach ( $finishes as $key => $entry ) {
-		$finish_list[ $key ] = array(
-			'maker'  => $entry['maker'],
-			'text'   => (string) array_key_first( $entry['words'] ),
-			'sample' => $entry['sample'],
-		);
-	}
-	uasort(
-		$finish_list,
-		static function ( $a, $b ) use ( $makers, $lang ) {
-			return afoideli_tiles_compare( $makers[ $a['maker'] ] ?? $a['maker'], $makers[ $b['maker'] ] ?? $b['maker'], $lang )
-				?: afoideli_tiles_compare( mb_strtolower( $a['text'], 'UTF-8' ), mb_strtolower( $b['text'], 'UTF-8' ), $lang );
-		}
+	$labels     = afoideli_sanitary_labels( $lang );
+	$definition = afoideli_sanitary_definition();
+	$list       = $hit['list'];
+	$prefix     = 'en' === $lang ? '/en' : '';
+	$base       = $prefix . '/categories/' . AFOIDELI_SANITARY_CATEGORY;
+	$sub        = null !== $hit['sub'] ? $hit['subs'][ $hit['sub'] ] : null;
+	$path       = null === $sub ? $base : $base . '/' . $sub['id'];
+	$batch      = afoideli_sanitary_batch();
+	$totals     = array(
+		'collection' => null === $list ? 0 : (int) ( $list['totals']['collection'] ?? 0 ),
+		'product'    => null === $list ? 0 : (int) ( $list['totals']['product'] ?? 0 ),
 	);
-	$finish_ids = array();
-	$at         = 0;
-	foreach ( $finish_list as $key => $entry ) {
-		$finish_ids[ $key ]          = ++$at;
-		$finish_list[ $key ]['id']   = $at;
-		$finish_list[ $key ]['name'] = $makers[ $entry['maker'] ] ?? $entry['maker'];
-	}
+	$empty      = 0 === $totals['product'];
 
-	foreach ( $products as $at => $card ) {
-		$products[ $at ]['line_id'] = $line_ids[ $card['type'] ] ?? 0;
-		foreach ( $card['finishes'] as $f => $finish ) {
-			$products[ $at ]['finishes'][ $f ]['tone'] = $finish_ids[ $finish['key'] ];
-		}
-	}
-
-	$kind_list = array();
-	foreach ( AFOIDELI_SANITARY_KINDS as $kind ) {
-		if ( isset( $kinds[ $kind ] ) ) {
-			$kind_list[ $kind ] = $labels['kinds'][ $kind ];
-		}
-	}
-	$mount_list = array();
-	foreach ( AFOIDELI_SANITARY_MOUNTINGS as $mounting ) {
-		if ( isset( $mounts[ $mounting ] ) ) {
-			$mount_list[ $mounting ] = $labels['mountings'][ $mounting ];
-		}
+	// The two lists, All opening on its collections and a sub-category on its products: each from its first card, but
+	// the one whose page the address names.
+	$order = null === $sub ? array( 'collection', 'product' ) : array( 'product', 'collection' );
+	$views = array();
+	foreach ( $order as $view ) {
+		$number         = $view === $hit['view'] ? (int) $hit['number'] : 1;
+		$offset         = ( $number - 1 ) * $batch;
+		$cards          = ! $empty && $totals[ $view ] > 0 ? afoideli_listing_slice( $definition, $list, $view, $offset, $batch ) : array();
+		$views[ $view ] = array(
+			'cards'  => $empty ? array() : afoideli_sanitary_dress( $cards, $view, $lang, $list ),
+			'total'  => $totals[ $view ],
+			'offset' => $offset,
+			'number' => $number,
+			'next'   => $offset + count( $cards ) < $totals[ $view ] ? afoideli_sanitary_sequence_path( $path, $view, $number + 1 ) : '',
+		);
 	}
 
 	// The line of sub-categories: All, then every sub-category of the tree, in its order (D-101).
@@ -929,56 +614,71 @@ function afoideli_sanitary_model( $hit, $lang ) {
 		);
 	}
 
-	$name = $hit['category']->name;
+	// The makers of the page, by name, for its description: a short list.
+	$makers = array();
+	$hint   = array();
+	if ( ! $empty ) {
+		foreach ( afoideli_listing_all_choices( $definition, $list, 'maker', 200 ) as $maker ) {
+			$makers[] = $maker['text'];
+		}
+		// The Finish heading's samples: four of the page's finishes, spread over its list (the approved script's rule).
+		foreach ( afoideli_listing_spread( $definition, $list, 'finish', array(), '', 4 ) as $choice ) {
+			$hint[] = afoideli_tc_media( $choice['sample'] );
+		}
+	}
+
 	return array(
-		'lang'        => $lang,
-		'langs'       => $hit['langs'],
-		'labels'      => $labels,
-		'name'        => $name,
-		'sub'         => null === $sub ? null : array(
+		'lang'    => $lang,
+		'langs'   => $hit['langs'],
+		'labels'  => $labels,
+		'name'    => $hit['category']->name,
+		'sub'     => null === $sub ? null : array(
 			'id'   => $sub['id'],
 			'name' => $sub['name'],
 		),
-		'base'        => $base,
-		'path'        => null === $sub ? $base : $base . '/' . $sub['id'],
-		'home'        => array(
+		'base'    => $base,
+		'path'    => $path,
+		'view'    => $hit['view'],
+		'number'  => (int) $hit['number'],
+		'here'    => afoideli_sanitary_sequence_path( $path, $hit['view'], (int) $hit['number'] ),
+		'other'   => $hit['other'],
+		'home'    => array(
 			'label' => afoideli_word( $lang, 'site.common.home', 'en' === $lang ? 'Home' : 'Αρχική' ),
 			'path'  => '' === $prefix ? '/' : '/en',
 		),
-		'trail'       => afoideli_word( $lang, 'site.shell.breadcrumb', 'en' === $lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ),
-		'links'       => $links,
-		'empty'       => array() === $products,
-		'collections' => $collections,
-		'products'    => $products,
-		'lists'       => array(
-			'maker'  => count( $makers ) >= 2 ? $makers : array(),
-			'set'    => count( $sets ) >= 2 ? $sets : array(),
-			'line'   => count( $line_list ) >= 2 ? $line_list : array(),
-			'finish' => count( $finish_list ) >= 2 ? $finish_list : array(),
-			'kind'   => count( $kind_list ) >= 2 ? $kind_list : array(),
-			'mount'  => count( $mount_list ) >= 2 ? $mount_list : array(),
+		'trail'   => afoideli_word( $lang, 'site.shell.breadcrumb', 'en' === $lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ),
+		'links'   => $links,
+		'empty'   => $empty,
+		'order'   => $order,
+		'views'   => $views,
+		'offered' => null === $list ? array() : $list['offered'],
+		'makers'  => $makers,
+		'hint'    => array_values( array_filter( $hint, 'strlen' ) ),
+		'batch'   => $batch,
+		'listing' => array(
+			'url'   => rest_url( 'afd/v1/listing/' . AFOIDELI_SANITARY_FAMILY ),
+			'build' => null === $list ? 0 : (int) $list['build'],
+			'sub'   => null === $sub ? '' : $sub['id'],
 		),
-		'line_ids'    => $line_ids,
-		'example'     => afoideli_sanitary_example( $collections, $products, $labels ),
-		'assist'      => afoideli_sanitary_assist( $lang ),
+		'example' => afoideli_sanitary_example( $views, $labels ),
+		'assist'  => afoideli_sanitary_assist( $lang ),
 	);
 }
 
 /**
- * The search field's example: the first collection's name, the first word of the first product's type line and the
- * first product's code, as the page prints them («π.χ. Itaca, κρεμαστή, ITVSK» in the proposal).
+ * The search field's example: the first collection's name and the first code among the products the page prints
+ * («π.χ. Itaca, ITBI»), as the page prints them.
  *
- * @param array $collections The model's collections.
- * @param array $products    The model's products.
- * @param array $labels      afoideli_sanitary_labels().
+ * @param array $views  The model's views.
+ * @param array $labels afoideli_sanitary_labels().
  * @return string
  */
-function afoideli_sanitary_example( $collections, $products, $labels ) {
+function afoideli_sanitary_example( $views, $labels ) {
 	$parts = array();
-	if ( array() !== $collections ) {
-		$parts[] = $collections[0]['name'];
+	if ( isset( $views['collection']['cards'][0] ) && 1 === $views['collection']['number'] ) {
+		$parts[] = $views['collection']['cards'][0]['name'];
 	}
-	foreach ( $products as $product ) {
+	foreach ( $views['product']['cards'] as $product ) {
 		$code = trim( (string) strtok( $product['facts'], '·' ) );
 		if ( '' !== $code && preg_match( '/^[A-Z0-9]{3,}$/', $code ) ) {
 			$parts[] = $code;
@@ -1050,8 +750,19 @@ function afoideli_sanitary_none( $model ) {
 }
 
 /**
- * The page's description, from what the page shows: its heading, the counts of its two views and its makers; on a page
- * that holds nothing, its sentence.
+ * The words that tell a later page of a list from the first: «Συλλογές, σελίδα 2», «Products, page 3».
+ *
+ * @param array $model afoideli_sanitary_model().
+ * @return string
+ */
+function afoideli_sanitary_page_words( $model ) {
+	$labels = $model['labels'];
+	return $labels[ 'product' === $model['view'] ? 'products' : 'collections' ] . ', ' . sprintf( $labels['page'], $model['number'] );
+}
+
+/**
+ * The page's description, from what the page shows: its heading, the counts of its two lists and its makers; on a page
+ * that holds nothing, its sentence. A later page of a list says which page it is.
  *
  * @param array $model afoideli_sanitary_model().
  * @return string
@@ -1061,24 +772,16 @@ function afoideli_sanitary_description( $model ) {
 		return afoideli_sanitary_none( $model );
 	}
 	$labels = $model['labels'];
-	$counts = array( afoideli_sanitary_count( $labels, 'coll', count( $model['collections'] ) ), afoideli_sanitary_count( $labels, 'products', count( $model['products'] ) ) );
-	$makers = array();
-	foreach ( array_merge( $model['collections'], $model['products'] ) as $card ) {
-		$makers[ $card['brand']['id'] ] = $card['brand']['name'];
-	}
-	uasort(
-		$makers,
-		static function ( $a, $b ) use ( $model ) {
-			return afoideli_tiles_compare( $a, $b, $model['lang'] );
-		}
-	);
-	return sprintf( $labels['description'], afoideli_sanitary_heading( $model ), afoideli_tiles_series( $counts, array( 'and' => $labels['and'] ) ), afoideli_tiles_series( $makers, array( 'and' => $labels['and'] ) ) );
+	$counts = array( afoideli_sanitary_count( $labels, 'coll', $model['views']['collection']['total'] ), afoideli_sanitary_count( $labels, 'products', $model['views']['product']['total'] ) );
+	$text   = sprintf( $labels['description'], afoideli_sanitary_heading( $model ), afoideli_tiles_series( $counts, array( 'and' => $labels['and'] ) ), afoideli_tiles_series( $model['makers'], array( 'and' => $labels['and'] ) ) );
+	return $model['number'] > 1 ? $text . ' ' . afoideli_sanitary_page_words( $model ) . '.' : $text;
 }
 
 /**
  * The page's head, of the shape of a pack page's (inc/head.php prints it): title, description, canonical, the other
- * language, Open Graph, preloads, `noindex` and `ld` (the JSON-LD), as the tiles category's. A page that holds nothing
- * is never indexed (D-101).
+ * language, Open Graph, preloads, `noindex` and `ld` (the JSON-LD). Each page of a list is its own page: its own
+ * canonical address, its own title, and the same page of the other language where that language's list is as long
+ * (D-103). A page that holds nothing is never indexed (D-101).
  *
  * @param array $model afoideli_sanitary_model().
  * @param array $frame The language's /__frame record.
@@ -1086,35 +789,35 @@ function afoideli_sanitary_description( $model ) {
  */
 function afoideli_sanitary_head( $model, $frame ) {
 	$labels      = $model['labels'];
-	$title       = ( null === $model['sub'] ? '' : $model['sub']['name'] . ' · ' ) . $model['name'] . ' · ' . $labels['business'];
+	$title       = ( null === $model['sub'] ? '' : $model['sub']['name'] . ' · ' ) . $model['name'] . ( $model['number'] > 1 ? ' · ' . afoideli_sanitary_page_words( $model ) : '' ) . ' · ' . $labels['business'];
 	$description = afoideli_sanitary_description( $model );
 
-	$el         = '/categories/' . AFOIDELI_SANITARY_CATEGORY . ( null === $model['sub'] ? '' : '/' . $model['sub']['id'] );
-	$alternates = array();
-	if ( in_array( 'el', $model['langs'], true ) ) {
-		$alternates['el'] = $el;
-	}
-	if ( in_array( 'en', $model['langs'], true ) ) {
-		$alternates['en'] = '/en' . $el;
-	}
+	$el    = '/categories/' . AFOIDELI_SANITARY_CATEGORY . ( null === $model['sub'] ? '' : '/' . $model['sub']['id'] );
+	$there = is_array( $model['other'] ) ? (int) ( $model['other']['totals'][ $model['view'] ] ?? 0 ) : 0;
+	$both  = count( $model['langs'] ) > 1 && ( 1 === $model['number'] || ( $model['number'] - 1 ) * $model['batch'] < $there );
+	$paths = array(
+		'el' => afoideli_sanitary_sequence_path( $el, $model['view'], $model['number'] ),
+		'en' => afoideli_sanitary_sequence_path( '/en' . $el, $model['view'], $model['number'] ),
+	);
+	$alternates = $both ? $paths : array( $model['lang'] => $paths[ $model['lang'] ] );
 	if ( isset( $alternates['el'] ) && count( $alternates ) > 1 ) {
-		$alternates['x-default'] = $el;
+		$alternates['x-default'] = $alternates['el'];
 	}
 
-	$canonical = afoideli_url( $model['path'] );
+	$canonical = afoideli_url( $model['here'] );
 	$og        = array(
 		'og:type'        => 'website',
 		'og:title'       => $title,
 		'og:url'         => $canonical,
 		'og:description' => $description,
 	);
-	// The social picture: the first picture the page shows, a collection's on the whole category, else a product's.
+	// The social picture: the first picture the page shows, in the order of its lists.
 	$picture = null;
-	$cards   = null === $model['sub'] ? array_merge( $model['collections'], $model['products'] ) : array_merge( $model['products'], $model['collections'] );
-	foreach ( $model['empty'] ? array() : $cards as $card ) {
-		if ( '' !== $card['picture']['url'] ) {
-			$picture = $card['picture'];
-			break;
+	foreach ( $model['order'] as $view ) {
+		foreach ( $model['views'][ $view ]['cards'] as $card ) {
+			if ( null === $picture && '' !== $card['picture']['url'] ) {
+				$picture = $card['picture'];
+			}
 		}
 	}
 	if ( null !== $picture ) {
@@ -1140,7 +843,7 @@ function afoideli_sanitary_head( $model, $frame ) {
 	return array(
 		'title'       => $title,
 		'description' => $description,
-		'canonical'   => $model['path'],
+		'canonical'   => $model['here'],
 		'alternates'  => $alternates,
 		'og'          => $og,
 		'preload'     => $preload,
@@ -1150,9 +853,10 @@ function afoideli_sanitary_head( $model, $frame ) {
 }
 
 /**
- * The structured data: a CollectionPage whose main entity is the list of the page's collections, each by its maker,
- * name and address, and a BreadcrumbList matching the trail. Nothing sold: no Product, Offer, price, availability,
- * rating, GTIN or code. A page that holds nothing has no list.
+ * The structured data: a CollectionPage whose main entity is the list of the collections this page shows, each by its
+ * maker, name and address and its place in the whole list, with the list's length as `numberOfItems` (D-103), and a
+ * BreadcrumbList matching the trail. Nothing sold: no Product, Offer, price, availability, rating, GTIN or code. A page
+ * that holds nothing has no list.
  *
  * @param array      $model       afoideli_sanitary_model().
  * @param string     $description The page's description.
@@ -1175,17 +879,17 @@ function afoideli_sanitary_structured_data( $model, $description, $canonical, $p
 	}
 	if ( ! $model['empty'] ) {
 		$items = array();
-		foreach ( $model['collections'] as $index => $collection ) {
+		foreach ( $model['views']['collection']['cards'] as $index => $collection ) {
 			$items[] = array(
 				'@type'    => 'ListItem',
-				'position' => $index + 1,
+				'position' => $model['views']['collection']['offset'] + $index + 1,
 				'name'     => $collection['brand']['name'] . ' ' . $collection['name'],
 				'url'      => afoideli_url( $collection['path'] ),
 			);
 		}
 		$page['mainEntity'] = array(
 			'@type'           => 'ItemList',
-			'numberOfItems'   => count( $items ),
+			'numberOfItems'   => $model['views']['collection']['total'],
 			'itemListElement' => $items,
 		);
 	}
@@ -1208,7 +912,7 @@ function afoideli_sanitary_structured_data( $model, $description, $canonical, $p
 			'@type'    => 'ListItem',
 			'position' => 3,
 			'name'     => $model['sub']['name'],
-			'item'     => $canonical,
+			'item'     => afoideli_url( $model['path'] ),
 		);
 	}
 	return array(
@@ -1252,7 +956,8 @@ function afoideli_sanitary_enqueue() {
 add_action( 'wp_enqueue_scripts', 'afoideli_sanitary_enqueue', 21 );
 
 /**
- * The family's script, after the theme's own, on this family's pages only (inc/enqueue.php, afoideli_page_scripts).
+ * The family's scripts, after the theme's own, on this family's pages only (inc/enqueue.php, afoideli_page_scripts):
+ * the shared listing client, then the family's own script.
  *
  * @param string[]   $files  Paths relative to the theme.
  * @param array|null $record The page record.
@@ -1260,6 +965,9 @@ add_action( 'wp_enqueue_scripts', 'afoideli_sanitary_enqueue', 21 );
  */
 function afoideli_sanitary_scripts( $files, $record ) {
 	if ( is_array( $record ) && AFOIDELI_SANITARY_FAMILY === ( $record['family'] ?? null ) ) {
+		if ( ! in_array( 'assets/js/catalogue-listing.js', $files, true ) ) {
+			$files[] = 'assets/js/catalogue-listing.js';
+		}
 		$files[] = 'assets/js/sanitary-category.js';
 	}
 	return $files;

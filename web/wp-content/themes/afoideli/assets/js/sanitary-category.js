@@ -1,37 +1,53 @@
 /*
  * The sanitary category page and its sub-categories' pages (docs/design/pages/SANITARY_CATEGORY.md), loaded on that
- * family's pages only, after the theme's scripts (inc/sanitary-category.php). It is the approved proposal's script,
- * docs/design/proposals/sanitary-category/proposal.js, on the template's markup. It holds no word or number of its own:
- * the words it repeats are the page's (the root's data attributes and the markup), every value is the server's.
+ * family's pages only, after the theme's scripts and the shared listing client (inc/sanitary-category.php). It is the
+ * approved proposal's script, docs/design/proposals/sanitary-category/proposal.js, on the template's markup, with one
+ * change of 16 December 2026 (D-103, D-107): the page no longer holds every card, every choice and every finish chart.
+ * The server sends a bounded batch of each list and answers each selection with the approved rule: which cards match,
+ * in the page's order, how many there are in each view, which choices the other groups leave possible with the number
+ * of products of each, the Finish heading's samples, and the swatches of the chosen finishes on each card. This script
+ * asks (assets/js/catalogue-listing.js) and draws; it compares nothing itself, so a selection reaches every record of
+ * the page, loaded or not. A product's finish chart is asked when it is opened.
  *
- * Changes from the proposal, each listed for the owner: Kind and Mounting read the records' own values (`data-kind`,
- * `data-mount`, D-100) in place of the proposal's samples; a card's name always opens its own page (the proposal's
- * review dialog for the routes its stand lacked is not ported); the finish chart's dialog links the product and its
- * collection, as the proposal did for its pilot; a saved item carries its record's id and site path, as on the tiles
- * category; the script waits for the theme's AFD.
+ * It holds no word or number of its own: the words it repeats are the page's (the root's data attributes and the
+ * markup), every choice is the server's stable id.
+ *
+ * Changes from the proposal, each listed for the owner: Kind and Mounting read the records' own values (D-100) in place
+ * of the proposal's samples; a card's name always opens its own page (the proposal's review dialog for the routes its
+ * stand lacked is not ported); the finish chart's dialog links the product and its collection, as the proposal did for
+ * its pilot; a saved item carries its record's id and site path, as on the tiles category; «Περισσότερα» is a link to
+ * the next page of the list, which this script turns into the design's button; a request that fails says so and keeps
+ * what the page shows; the selection, the view and how far each list was opened are kept in the history entry.
  */
 (() => {
   "use strict";
   const root = document.querySelector(".sanitary");
   const AFD = window.AFD;
-  if (!root || !AFD || !root.querySelector("#criteria")) return;
+  if (!root || !AFD || !AFD.listing || !root.querySelector("#criteria")) return;
   const one = (selector, node = root) => node.querySelector(selector);
   const all = (selector, node = root) => [...node.querySelectorAll(selector)];
-  const norm = s => s.toLowerCase().normalize("NFD").replace(/[^\p{L}\p{N}]+/gu, "");
+  const client = AFD.listing(root);
+  const batch = Number(root.dataset.batch) || 24;
+  const words = { single: root.dataset.single || "", plural: root.dataset.plural || "", remove: root.dataset.remove || "",
+    columns: root.dataset.columns || "", failed: root.dataset.failed || "" };
   const criteria = one("#criteria"), detail = one("#detail");
   const trigger = one("#filters"), advanced = one("#advanced");
   const query = one("#query"), status = one("#updates"), chips = one(".ad-chiprow");
-  const filters = all("#criteria [data-key]").map(node => {
-    const choices = all(".ad-check", node).map(row => {
-      const input = one("input", row);
-      const text = one(".ad-check__text", row).textContent;
-      return { row, input, text, id: input.value, term: norm(text), total: one(".ad-check__n", row) };
-    });
-    return { key: node.dataset.key, choices, button: one("button", node),
-      body: one("#options-" + node.dataset.key, node), search: one("input[type=search]", node),
-      list: one(".tiles-options", node), empty: one(".none", node) };
-  });
+  const empty = one("#empty"), emptyWords = one("p", empty).textContent;
+  const filters = all("#criteria [data-key]").map(node => ({
+    node, key: node.dataset.key, button: one("button", node),
+    body: one("#options-" + node.dataset.key, node), search: one("input[type=search]", node),
+    list: one(".tiles-options", node), empty: one(".none", node), loaded: 0, total: 0, group: null
+  }));
   const facet = key => filters.find(f => f.key === key);
+  // The chosen values of each group: the server's id of a choice and its words, for the chip.
+  const chosen = Object.fromEntries(filters.map(f => [f.key, new Map()]));
+  const selection = () => {
+    const picked = { q: query.value.trim() };
+    for (const f of filters) picked[f.key] = [...chosen[f.key].keys()];
+    return picked;
+  };
+  const isFiltered = () => Boolean(query.value.trim()) || filters.some(f => chosen[f.key].size);
   // The site path of a link: its address without the site's own path and the final slash.
   const homePath = (() => {
     try {
@@ -49,7 +65,7 @@
     const link = one("h3 a", node);
     const brand = one(".ad-card__brand", node).textContent;
     const name = link.textContent;
-    const { id, set, maker, line } = node.dataset;
+    const { id, set } = node.dataset;
     const img = one(".ad-media img", node);
     const kind = node.classList.contains("ad-card--model") ? "model" : "collection";
     if (AFD.saved) {
@@ -61,193 +77,105 @@
       if (img) item.image = img.src;
       AFD.saved.toggle(save, { item });
     }
-    const rows = all("[data-tone]", node);
-    const values = { maker: [maker], set: [set], line: line ? [line] : [], finish: [...new Set(rows.map(r => r.dataset.tone))],
-      kind: node.dataset.kind ? [node.dataset.kind] : [], mount: node.dataset.mount ? node.dataset.mount.split(" ") : [] };
-    const fields = [brand, name, ...all(".ad-card__type, .product-facts, .palette .ad-caption", node).map(el => el.textContent)];
-    const card = { node, link, name, set, values, fields: fields.map(norm), rows };
+    const card = { node, link, name, id, set };
     const action = one(".view-range", node);
-    if (action) action.addEventListener("click", () => browse(set));
+    if (action) action.addEventListener("click", () => browse(Number(action.dataset.choice), name));
     const summary = one("summary", node);
     if (summary) {
       summary.setAttribute("aria-haspopup", "dialog");
       summary.addEventListener("click", event => {
         event.preventDefault();
-        inspect(card, true, summary);
+        inspect(card, summary);
       });
     }
+    for (const image of all("img", node)) if (image.complete && !image.naturalWidth) pending(image);
     return card;
   }
+
   const views = all("[role=tab]").map(tab => {
     const panel = one("#" + tab.getAttribute("aria-controls"));
     const grid = one(".ad-grid", panel);
-    const cards = all("article", grid).map(readCard);
+    const more = one(".tiles-more", panel);
     panel.setAttribute("role", "tabpanel");
     panel.setAttribute("aria-labelledby", tab.id);
     one("h2", panel).classList.add("ad-sr");
-    return { tab, panel, grid, cards, more: one(".tiles-more", panel), matches: cards,
-      name: one("h2", panel).textContent, limit: 0 };
+    const total = Number(panel.dataset.total) || 0;
+    return { tab, panel, grid, more, link: one(".ad-btn", more), kind: panel.dataset.kind, cards: all("article", grid).map(readCard),
+      total, base: total, start: Number(panel.dataset.offset) || 0, limit: 0, shown: 0, step: 0, columns: 1,
+      name: one("h2", panel).textContent };
   });
-  const products = views.find(v => v.panel.id === "products");
-  const ranges = views.find(v => v.panel.id === "collections");
-  let view = views[0];
+  const products = views.find(v => v.kind === "product");
+  let view = views.find(v => v.kind === root.dataset.open) || views[0];
 
-  // Count each piece once, including a composition with the same finish on two parts.
-  // Compute counts while ignoring only the facet being counted.
-  function match() {
-    const term = norm(query.value);
+  // The choices of a group, as the server lists them for the selection: the values the other groups leave possible,
+  // each with the number of products that hold it, and the chosen ones of this group. A long list arrives in pieces.
+  function drawChoices(f, group, add) {
+    if (!add) {
+      f.list.replaceChildren();
+      f.loaded = 0;
+      f.group = null;
+    }
+    for (const choice of group.choices) {
+      if (f.key === "finish" && choice.group && choice.group !== f.group) {
+        const heading = one("#maker").content.firstElementChild.cloneNode(true);
+        heading.textContent = choice.group;
+        f.list.append(heading);
+      }
+      f.group = choice.group || f.group;
+      const row = one("#choice").content.firstElementChild.cloneNode(true);
+      const input = one("input", row);
+      input.value = String(choice.id);
+      input.checked = chosen[f.key].has(choice.id);
+      one(".ad-check__text", row).textContent = choice.text;
+      one(".ad-check__n", row).textContent = choice.n ?? "";
+      if (f.key === "finish") {
+        const samples = one("#sample").content.firstElementChild.cloneNode(true);
+        if (choice.sample) one("img", samples).src = AFD.media(choice.sample);
+        else samples.replaceChildren();
+        one(".ad-check__n", row).before(samples);
+      }
+      f.list.append(row);
+    }
+    f.loaded += group.choices.length;
+    f.total = group.total;
+    f.empty.hidden = f.loaded > 0;
+  }
+  const opened = () => filters.filter(f => f.button && f.body && !f.body.hidden && f.key !== "maker");
+  const makerShown = () => facet("maker") && !advanced.hidden ? facet("maker") : null;
+  async function loadChoices(f, add = false) {
+    f.list.setAttribute("aria-busy", "true");
+    try {
+      const answer = await client.ask({ ...selection(), group: f.key, find: f.search?.value.trim() || "", goff: add ? f.loaded : 0 }, "group-" + f.key);
+      if (!answer) return;
+      if (answer.group && answer.group.key === f.key) drawChoices(f, answer.group, add);
+    } catch {
+      status.textContent = words.failed;
+    }
+    f.list.removeAttribute("aria-busy");
+  }
+  function countChosen() {
     for (const f of filters) {
-      f.selected = new Set(f.choices.filter(c => c.input.checked).map(c => c.id));
-      f.counts = new Map();
-    }
-    const totals = new Map();
-    const samples = new Map();
-    products.matches = products.cards.filter(card => {
-      if (term && !card.fields.some(field => field.includes(term))) return false;
-      const missed = filters.filter(f => f.selected.size && !card.values[f.key].some(v => f.selected.has(v)));
-      for (const f of filters) {
-        if (missed.length && (missed.length > 1 || missed[0] !== f)) continue;
-        if (f.key === "finish") {
-          for (const row of card.rows) {
-            const id = row.dataset.tone;
-            if (!samples.has(id)) samples.set(id, one("img", row)?.src);
-          }
-        }
-        for (const id of card.values[f.key]) f.counts.set(id, (f.counts.get(id) || 0) + 1);
-      }
-      if (missed.length) return false;
-      totals.set(card.set, (totals.get(card.set) || 0) + 1);
-      return true;
-    });
-    // A name can have a different file for each collection. Show one example
-    // from a qualifying product, then keep every actual swatch on the product.
-    for (const c of facet("finish")?.choices || []) {
-      const img = one(".samples img", c.row), src = samples.get(c.id);
-      if (img && src && img.src !== src) img.src = src;
-    }
-    // Give Finish a visible cue. Use only qualifying samples, or the selected ones.
-    const finish = facet("finish");
-    if (finish) {
-      const strip = one(".hint", finish.button);
-      const choices = finish.choices.filter(c => finish.selected.size ? c.input.checked : samples.has(c.id));
-      const n = Math.min(4, choices.length);
-      strip.replaceChildren();
-      for (let i = 0; i < n; i++) {
-        const index = n === 1 ? 0 : Math.round(i * (choices.length - 1) / (n - 1));
-        const tone = one(".tone", choices[index].row);
-        if (tone) strip.append(tone.cloneNode(true));
+      if (f.key === "set") {
+        const field = one("[data-default]", f.button);
+        field.textContent = [...chosen.set.values()].join(", ") || field.dataset.default;
+      } else if (f.button) {
+        one("small", f.button).textContent = chosen[f.key].size ? "(" + chosen[f.key].size + ")" : "";
       }
     }
-    ranges.matches = ranges.cards.filter(c => totals.has(c.set));
-    for (const c of ranges.matches) {
-      const n = totals.get(c.set);
-      one(".view-range span", c.node).textContent = n + " " + (n === 1 ? root.dataset.single : root.dataset.plural);
+  }
+  // The Finish heading's samples: a few of the chosen finishes, or of those the selection leaves possible.
+  function drawHint(spread) {
+    const strip = one(".hint");
+    if (!strip || !spread) return;
+    strip.replaceChildren();
+    for (const choice of spread.choices) {
+      if (!choice.sample) continue;
+      const tone = one("#sample").content.firstElementChild.firstElementChild.cloneNode(true);
+      one("img", tone).src = AFD.media(choice.sample);
+      strip.append(tone);
     }
-    const chosen = facet("finish")?.selected;
-    one(".finish-note").hidden = !chosen?.size || !products.matches.length;
-    const perRange = new Map(ranges.matches.map(c => [c.set, new Map()]));
-    for (const card of products.matches) {
-      const rows = new Map();
-      for (const row of card.rows) {
-        const id = row.dataset.tone;
-        if (!chosen?.has(id)) continue;
-        if (!rows.has(id)) rows.set(id, row);
-        const range = perRange.get(card.set);
-        if (range && !range.has(id)) range.set(id, row);
-      }
-      showSamples(one("summary", card.node), rows);
-    }
-    for (const card of ranges.matches) showSamples(one(".range-action", card.node), perRange.get(card.set));
-    filters.forEach(showChoices);
   }
 
-  // A range can match a cabinet finish missing from its ceramic chart.
-  // Show the actual qualifying product samples while filters are active.
-  function showSamples(host, rows) {
-    if (!host) return;
-    one(".picked", host)?.remove();
-    const strip = one(".swatches", host);
-    strip.hidden = rows.size > 0;
-    if (!rows.size) return;
-    const picked = strip.cloneNode(false);
-    picked.classList.add("picked");
-    picked.hidden = false;
-    for (const row of [...rows.values()].slice(0, 5)) {
-      const image = one(".tone", row)?.cloneNode(true);
-      if (image) picked.append(image);
-    }
-    host.append(picked);
-  }
-
-  function showChoices(f) {
-    const term = norm(f.search?.value || "");
-    for (const c of f.choices) {
-      const n = f.counts.get(c.id) || 0;
-      c.row.hidden = !c.input.checked && !(n && c.term.includes(term));
-      c.total.textContent = n;
-    }
-    for (const heading of all(".maker", f.list)) {
-      let next = heading.nextElementSibling;
-      while (next?.hidden && !next.matches(".maker")) next = next.nextElementSibling;
-      heading.hidden = !next?.matches(".ad-check");
-    }
-    if (f.key === "set") {
-      const field = one("[data-default]", f.button);
-      const names = f.choices.filter(c => c.input.checked).map(c => c.text);
-      field.textContent = names.join(", ") || field.dataset.default;
-    } else if (f.button) {
-      one("small", f.button).textContent = f.selected.size ? "(" + f.selected.size + ")" : "";
-    }
-    f.empty.hidden = f.choices.some(c => !c.row.hidden);
-  }
-
-  function chip(text, remove) {
-    const button = document.createElement("button");
-    button.className = "ad-chip";
-    button.textContent = text;
-    button.setAttribute("aria-label", root.dataset.remove + " " + text);
-    button.addEventListener("click", () => { remove(); update(); view.tab.focus(); });
-    chips.append(button);
-  }
-
-  function update() {
-    match();
-    for (const v of views) v.limit = 0;
-    chips.replaceChildren();
-    if (query.value.trim()) chip(query.value.trim(), () => { query.value = ""; });
-    for (const f of filters) {
-      for (const c of f.choices) if (c.input.checked) chip(c.text, () => { c.input.checked = false; });
-    }
-    one(".tiles-active").hidden = !chips.childElementCount;
-    render();
-  }
-
-  function render() {
-    for (const v of views) {
-      v.tab.setAttribute("aria-selected", String(view === v));
-      v.tab.tabIndex = view === v ? 0 : -1;
-      one("span", v.tab).textContent = v.matches.length;
-      v.panel.hidden = view !== v;
-      showPage(v);
-    }
-    const empty = one("#empty");
-    empty.hidden = view.matches.length > 0;
-    const counts = views.map(v => v.tab.textContent).join(" · ");
-    const summary = [...chips.children].map(c => c.textContent).join(" · ");
-    status.textContent = [summary, counts, !empty.hidden && empty.textContent].filter(Boolean).join(" · ");
-  }
-  function select(v) {
-    view = v;
-    sizeGrid(view);
-    render();
-    view.tab.focus();
-  }
-  function browse(set) {
-    for (const c of facet("set")?.choices || []) c.input.checked = c.id === set;
-    update();
-    select(products);
-    products.tab.scrollIntoView({ block: "nearest" });
-  }
   // Keep the size for each view and screen width when following a subcategory link.
   const [larger, smaller] = all(".tiles-sizes button");
   const columns = one(".tiles-sizes [role=status]");
@@ -263,13 +191,13 @@
       catch { preferences.set(key, 0); }
     }
     // Keep small ranges compact, even if a single collection matches.
-    const start = Math.min(initial, Math.max(4, v.cards.length));
+    const start = Math.min(initial, Math.max(4, v.base));
     const clamp = n => Math.max(min, Math.min(max, n));
     const count = clamp(clamp(preferences.get(key) || start) + change);
     if (change) {
       preferences.set(key, count);
       try { sessionStorage.setItem(key, String(count)); } catch { /* Local preference still applies. */ }
-      columns.textContent = root.dataset.columns + " " + count;
+      columns.textContent = words.columns + " " + count;
     }
     if (v === view) {
       larger.setAttribute("aria-disabled", String(count === min));
@@ -277,7 +205,7 @@
     }
     v.grid.style.setProperty("--ad-cols", String(count));
     v.columns = count;
-    v.step = count * Math.ceil((v === ranges ? 8 : 12) / count);
+    v.step = count * Math.ceil((v.kind === "collection" ? 8 : 12) / count);
   }
   for (const [button, delta] of [[larger, -1], [smaller, 1]]) {
     button.addEventListener("click", () => {
@@ -287,15 +215,167 @@
     });
   }
 
+  // How many cards a view shows: whole rows, at least one step, never more than the list holds from where it starts.
+  const wanted = v => Math.min(v.total - v.start, Math.max(v.step, Math.ceil(v.limit / v.columns) * v.columns));
   function showPage(v) {
     // Round up to full rows without changing the amount requested by Load more.
-    const rows = Math.ceil(v.limit / v.columns);
-    const shown = new Set(v.matches.slice(0, Math.max(v.step, rows * v.columns)));
-    v.shown = shown.size;
-    for (const card of v.cards) card.node.hidden = !shown.has(card);
-    v.more.hidden = v.matches.length <= v.step;
-    one("button", v.more).hidden = v.matches.length <= v.shown;
-    one("span", v.more).textContent = shown.size + " / " + v.matches.length;
+    const want = wanted(v);
+    v.shown = Math.min(want, v.cards.length);
+    v.cards.forEach((card, index) => { card.node.hidden = index >= v.shown; });
+    const left = v.total - v.start;
+    v.more.hidden = left <= v.step;
+    v.link.hidden = left <= v.shown;
+    one("span", v.more).textContent = (v.start + v.shown) + " / " + v.total;
+    if (want > v.cards.length) fill(v);
+  }
+  // Appends the next cards of a view until it holds what it should show.
+  async function fill(v) {
+    if (v.filling) return;
+    v.filling = true;
+    v.grid.setAttribute("aria-busy", "true");
+    try {
+      while (wanted(v) > v.cards.length && v.start + v.cards.length < v.total) {
+        const answer = await client.ask({ ...selection(), views: v.kind, offset: v.start + v.cards.length, limit: batch }, "more-" + v.kind);
+        const part = answer && answer.views && answer.views[v.kind];
+        if (!part || !part.count) break;
+        for (const node of client.nodes(part.html)) {
+          node.hidden = true;
+          v.grid.append(node);
+          v.cards.push(readCard(node));
+        }
+      }
+    } catch {
+      status.textContent = words.failed;
+    }
+    v.filling = false;
+    v.grid.removeAttribute("aria-busy");
+    showPage(v);
+    remember();
+  }
+
+  function chip(text, remove) {
+    const button = document.createElement("button");
+    button.className = "ad-chip";
+    button.textContent = text;
+    button.setAttribute("aria-label", words.remove + " " + text);
+    button.addEventListener("click", () => { remove(); update(); view.tab.focus(); });
+    chips.append(button);
+  }
+  // The chosen values of a group in the group's own order, as the lists show them (the order of the chips).
+  function sortChosen(f) {
+    const order = all("input[type=checkbox]", f.list).map(node => Number(node.value));
+    const at = id => (order.includes(id) ? order.indexOf(id) : Infinity);
+    const entries = [...chosen[f.key]].map((entry, index) => [entry, index]);
+    entries.sort((a, b) => (at(a[0][0]) - at(b[0][0])) || (a[1] - b[1]));
+    chosen[f.key] = new Map(entries.map(([entry]) => entry));
+  }
+  function drawChips() {
+    for (const f of filters) sortChosen(f);
+    chips.replaceChildren();
+    if (query.value.trim()) chip(query.value.trim(), () => { query.value = ""; });
+    for (const f of filters) {
+      for (const [id, text] of chosen[f.key]) {
+        chip(text, () => {
+          chosen[f.key].delete(id);
+          const input = all("input[type=checkbox]", f.list).find(node => Number(node.value) === id);
+          if (input) input.checked = false;
+        });
+      }
+    }
+    one(".tiles-active").hidden = !chips.childElementCount;
+    countChosen();
+  }
+
+  function render() {
+    for (const v of views) {
+      v.tab.setAttribute("aria-selected", String(view === v));
+      v.tab.tabIndex = view === v ? 0 : -1;
+      one("span", v.tab).textContent = v.total;
+      v.panel.hidden = view !== v;
+      showPage(v);
+    }
+    one("p", empty).textContent = emptyWords;
+    empty.hidden = view.total > 0;
+    one(".finish-note").hidden = !(chosen.finish && chosen.finish.size) || !products.total;
+    const counts = views.map(v => v.tab.textContent).join(" · ");
+    const summary = [...chips.children].map(c => c.textContent).join(" · ");
+    status.textContent = [summary, counts, !empty.hidden && emptyWords].filter(Boolean).join(" · ");
+    remember();
+  }
+
+  // The selection, the open view and how far each list is open, kept with this history entry.
+  let filtered = false;
+  function remember() {
+    client.save({
+      q: query.value,
+      chosen: Object.fromEntries(Object.entries(chosen).map(([key, map]) => [key, [...map]])),
+      view: view.kind,
+      limits: views.map(v => v.shown),
+      filtered,
+      advanced: !advanced.hidden,
+      y: window.scrollY
+    });
+  }
+
+  // Asks the server for the selection's cards and totals, the open group's choices and the Finish heading's samples.
+  // The lists start again from their first card. Stale answers never arrive here (the client drops them).
+  async function refresh() {
+    const picked = selection();
+    const open = opened()[0];
+    for (const v of views) v.grid.setAttribute("aria-busy", "true");
+    let answer = null;
+    let failed = false;
+    try {
+      answer = await client.ask({ ...picked, views: views.map(v => v.kind), offset: 0, limit: batch,
+        group: open ? open.key : "", find: open?.search?.value.trim() || "", spread: facet("finish") ? "finish" : "" });
+    } catch {
+      failed = true;
+    }
+    if (!answer && !failed) return false;
+    for (const v of views) v.grid.removeAttribute("aria-busy");
+    if (failed) {
+      one("p", empty).textContent = words.failed;
+      empty.hidden = false;
+      status.textContent = words.failed;
+      return false;
+    }
+    filtered = Boolean(picked.q) || filters.some(f => chosen[f.key].size);
+    for (const v of views) {
+      const part = answer.views[v.kind];
+      v.grid.replaceChildren(...client.nodes(part ? part.html : ""));
+      v.cards = all("article", v.grid).map(readCard);
+      v.total = Number(answer.totals[v.kind]) || 0;
+      v.start = 0;
+      v.limit = 0;
+    }
+    if (open && answer.group) drawChoices(open, answer.group, false);
+    drawHint(answer.spread);
+    const maker = makerShown();
+    if (maker) loadChoices(maker);
+    render();
+    return true;
+  }
+  function update() {
+    drawChips();
+    return refresh();
+  }
+
+  function select(v) {
+    view = v;
+    sizeGrid(view);
+    render();
+    view.tab.focus();
+  }
+  function browse(choice, name) {
+    const set = facet("set");
+    if (set && choice) {
+      chosen.set.clear();
+      chosen.set.set(choice, name);
+      for (const input of all("input[type=checkbox]", set.list)) input.checked = Number(input.value) === choice;
+    }
+    update();
+    select(products);
+    products.tab.scrollIntoView({ block: "nearest" });
   }
 
   for (const v of views) {
@@ -306,27 +386,41 @@
       event.preventDefault();
       select(keys[event.key] || v);
     });
-    one("button", v.more).addEventListener("click", () => {
-      const next = v.matches[v.shown];
+    // «Περισσότερα» is the link to the next page of the list. Here it opens the next rows in place.
+    v.link.setAttribute("role", "button");
+    const more = async event => {
+      event.preventDefault();
+      const from = v.shown;
       v.limit = v.shown + v.step;
       showPage(v);
-      next.link.focus({ preventScroll: true });
-      next.node.scrollIntoView({ block: "start" });
+      if (wanted(v) > v.cards.length) await fill(v);
+      const next = v.cards[from];
+      if (next) {
+        next.link.focus({ preventScroll: true });
+        next.node.scrollIntoView({ block: "start" });
+      }
       status.textContent = v.name + " " + one("span", v.more).textContent;
+      remember();
+    };
+    v.link.addEventListener("click", more);
+    v.link.addEventListener("keydown", event => {
+      if (event.key === " ") more(event);
     });
   }
+
   function reset() {
-    if (query) query.value = "";
+    query.value = "";
     for (const f of filters) {
       if (f.search) f.search.value = "";
-      for (const c of f.choices) c.input.checked = false;
+      chosen[f.key].clear();
+      for (const input of all("input[type=checkbox]", f.list)) input.checked = false;
     }
   }
   for (const button of all("[data-clear]")) {
     button.addEventListener("click", () => {
       reset();
       update();
-      const active = filters.find(f => f.button && !f.body.hidden);
+      const active = filters.find(f => f.button && f.body && !f.body.hidden);
       (active?.button || (advanced.hidden ? view.tab : trigger)).focus();
     });
   }
@@ -334,11 +428,12 @@
   function expand(key) {
     for (const f of filters) {
       if (!f.button) continue;
+      const was = !f.body.hidden;
       f.body.hidden = f.key !== key;
       f.button.setAttribute("aria-expanded", String(!f.body.hidden));
       if (f.search) f.search.value = "";
-      showChoices(f);
       f.list.scrollTop = 0;
+      if (!f.body.hidden && !was) loadChoices(f);
     }
   }
   for (const f of filters) {
@@ -351,8 +446,16 @@
       }
     });
     f.search?.addEventListener("input", () => {
-      showChoices(f);
-      f.list.scrollTop = 0;
+      client.later("find-" + f.key, () => {
+        loadChoices(f);
+        f.list.scrollTop = 0;
+      });
+    });
+    // The rest of a long list, as its end comes into view.
+    f.list.addEventListener("scroll", () => {
+      if (f.loaded < f.total && f.list.scrollTop + f.list.clientHeight > f.list.scrollHeight - 200) {
+        client.later("rest-" + f.key, () => loadChoices(f, true), 60);
+      }
     });
   }
   // The four main controls stay visible. Additional fields open in the page as on Taps.
@@ -360,6 +463,8 @@
     expand("");
     advanced.hidden = !open;
     trigger.setAttribute("aria-expanded", String(open));
+    const maker = makerShown();
+    if (maker) loadChoices(maker);
   }
   function showPieces() {
     if (view === products) return;
@@ -377,13 +482,19 @@
   trigger.addEventListener("click", () => showFilters(advanced.hidden));
   criteria.addEventListener("change", e => {
     if (e.target.type !== "checkbox") return;
-    const key = e.target.closest("[data-key]").dataset.key;
-    if (e.target.checked && ["line", "kind", "mount"].includes(key)) showPieces();
+    const f = facet(e.target.closest("[data-key]").dataset.key);
+    const id = Number(e.target.value);
+    if (e.target.checked) chosen[f.key].set(id, one(".ad-check__text", e.target.closest(".ad-check")).textContent);
+    else chosen[f.key].delete(id);
+    if (e.target.checked && ["line", "kind", "mount"].includes(f.key)) showPieces();
     update();
   });
+  // Typing waits a moment before it asks; the chip follows the field at once.
   query.addEventListener("input", () => {
     if (query.value.trim()) showPieces();
-    update();
+    drawChips();
+    for (const v of views) v.grid.setAttribute("aria-busy", "true");
+    client.later("query", refresh);
   });
   one("[data-apply]").addEventListener("click", closeAdvanced);
   for (const button of all("[data-done]")) {
@@ -392,7 +503,7 @@
   criteria.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       event.preventDefault();
-      const f = filters.find(f => f.button && !f.body.hidden);
+      const f = filters.find(f => f.button && f.body && !f.body.hidden);
       if (f) closeGroup(f);
       else if (!advanced.hidden) closeAdvanced();
     }
@@ -408,12 +519,12 @@
     }
   });
 
-  function modal(dialog, trigger) {
-    trigger.setAttribute("aria-expanded", "true");
+  function modal(dialog, opener) {
+    opener.setAttribute("aria-expanded", "true");
     dialog.addEventListener("close", () => {
-      trigger.setAttribute("aria-expanded", "false");
-      if (trigger.getClientRects().length && document.activeElement === document.body) {
-        trigger.focus({ preventScroll: true });
+      opener.setAttribute("aria-expanded", "false");
+      if (opener.getClientRects().length && document.activeElement === document.body) {
+        opener.focus({ preventScroll: true });
       }
     }, { once: true });
     dialog.showModal();
@@ -436,34 +547,47 @@
     }
   });
 
-  // A product's disclosure remains usable without script. In a narrow grid,
-  // use a separate dialog for the full list and preserve all part headings.
-  function inspect(card, finishesOnly, opener) {
-    const isProduct = card.node.classList.contains("ad-card--model");
-    const parent = ranges.cards.find(c => c.set === card.set);
+  // A product's finish chart, asked of the server when it is first opened, then kept.
+  const charts = new Map();
+  async function chart(card) {
+    if (!charts.has(card.id)) {
+      const answer = await client.ask({ card: card.id, views: "product" }, "chart-" + card.id);
+      if (!answer || !answer.card || typeof answer.card.html !== "string") return null;
+      charts.set(card.id, client.nodes(answer.card.html)[0] || null);
+    }
+    return charts.get(card.id);
+  }
+  // The full chart in a dialog, with every part heading; the rows of the chosen finishes marked.
+  async function inspect(card, opener) {
+    let options = null;
+    try {
+      options = await chart(card);
+    } catch {
+      status.textContent = words.failed;
+      return;
+    }
+    if (!options) return;
     one("#detail-title").textContent = card.name;
     const copy = one(".detail-body");
     copy.replaceChildren();
-    for (const el of all(".ad-media,.ad-card__brand,.ad-card__desc,.ad-card__type,.product-facts", card.node)) {
-      if (finishesOnly && el.matches(".ad-media")) continue;
+    for (const el of all(".ad-card__brand,.ad-card__desc,.ad-card__type,.product-facts", card.node)) {
       const block = el.cloneNode(true);
       block.removeAttribute("id");
       copy.append(block);
     }
     const items = one(".detail-items");
-    items.replaceChildren();
-    if (isProduct) {
-      const options = one(".options", card.node).cloneNode(true);
-      for (const row of all("[data-tone]", options)) {
-        if (facet("finish")?.selected.has(row.dataset.tone)) row.classList.add("matched");
-      }
-      items.append(options);
+    const list = options.cloneNode(true);
+    list.removeAttribute("data-collection");
+    for (const row of all("[data-tone]", list)) {
+      if (chosen.finish?.has(Number(row.dataset.tone))) row.classList.add("matched");
     }
+    items.replaceChildren(list);
     const productLink = one("[data-product]"), collectionLink = one("[data-collection]");
-    productLink.hidden = !isProduct;
-    if (!productLink.hidden) productLink.href = card.link.href;
-    collectionLink.hidden = !isProduct || !parent;
-    if (!collectionLink.hidden) collectionLink.href = parent.link.href;
+    productLink.hidden = false;
+    productLink.href = card.link.href;
+    const setPath = options.dataset.collection || "";
+    collectionLink.hidden = !setPath;
+    if (setPath) collectionLink.href = setPath;
     if (detail.open) {
       one(".tiles-scroll", detail).scrollTop = 0;
       one("[data-close]", detail).focus();
@@ -481,11 +605,47 @@
   }, true);
   for (const img of all("img")) if (img.complete && !img.naturalWidth) pending(img);
 
+  // Back from a card's page, or a reload: the selection, the view and the opened rows of this history entry.
+  async function restore(saved) {
+    query.value = saved.q || "";
+    for (const f of filters) {
+      for (const [id, text] of saved.chosen?.[f.key] || []) chosen[f.key].set(Number(id), String(text));
+    }
+    view = views.find(v => v.kind === saved.view) || view;
+    views.forEach(v => sizeGrid(v));
+    if (saved.advanced) {
+      advanced.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+    }
+    drawChips();
+    if (saved.filtered || isFiltered()) {
+      if (!await refresh()) return;
+    } else {
+      render();
+      const maker = makerShown();
+      if (maker) loadChoices(maker);
+    }
+    await Promise.all(views.map((v, index) => {
+      v.limit = Math.max(0, Number(saved.limits?.[index]) || 0);
+      showPage(v);
+      return wanted(v) > v.cards.length ? fill(v) : null;
+    }));
+    if (saved.y) window.scrollTo(0, saved.y);
+  }
+
   root.classList.add("ready");
-  views.forEach(v => sizeGrid(v));
-  update();
+  const saved = client.load();
+  if (saved) {
+    try { history.scrollRestoration = "manual"; } catch { /* The browser places the page itself. */ }
+    restore(saved);
+  } else {
+    views.forEach(v => sizeGrid(v));
+    drawChips();
+    render();
+  }
+  addEventListener("pagehide", remember);
   let width = root.clientWidth;
-  new ResizeObserver(() => {
+  if ("ResizeObserver" in window) new ResizeObserver(() => {
     if (width === root.clientWidth) return;
     width = root.clientWidth;
     for (const v of views) {

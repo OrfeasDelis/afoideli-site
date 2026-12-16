@@ -2,15 +2,17 @@
   "id": "sanitary-category",
   "title": "Sanitary category page",
   "state": "locked",
-  "version": 1,
+  "version": 2,
   "lockedOn": "2026-12-15",
-  "decision": "D-102",
+  "decision": "D-107",
   "specification": "docs/design/pages/SANITARY_CATEGORY.md",
   "records": null,
   "layout": {
     "files": [
+      "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-category.php",
       "web/wp-content/themes/afoideli/inc/sanitary-category.php",
       "web/wp-content/themes/afoideli/views/sanitary-category.php",
+      "web/wp-content/themes/afoideli/views/sanitary-category-card.php",
       "web/wp-content/themes/afoideli/assets/css/sanitary-category.css",
       "web/wp-content/themes/afoideli/assets/js/sanitary-category.js"
     ],
@@ -21,13 +23,83 @@
   "publish": {
     "requires": []
   },
+  "page": {
+    "type": "category",
+    "initial": [
+      "the head tags and structured data",
+      "the sub-categories, the tabs with their counts, the offered groups without choices",
+      "the Finish heading's four samples",
+      "24 cards of each list (config/budgets.json, batch), each product with its finish count and strip",
+      "a plain link to the next page of each list",
+      "a product's finish disclosure linking its page"
+    ],
+    "onDemand": [
+      "the next batch of a list",
+      "the cards, counts, remaining choices and chosen swatches of a selection",
+      "a group's choices with their counts, 200 at a time",
+      "a product's finish chart, when it is opened"
+    ],
+    "tests": [
+      "tests/php/sanitary-category.test.php",
+      "tests/wp/suites/sanitary-category.mjs"
+    ]
+  },
+  "listing": {
+    "family": "sanitary-category",
+    "category": "sanitary",
+    "reads": {
+      "brand": [
+        "name"
+      ],
+      "collection": [
+        "id",
+        "slug",
+        "name",
+        "brand",
+        "category",
+        "sub",
+        "order",
+        "summary",
+        "media.card",
+        "colours[].swatch",
+        "colours[].status",
+        "keyFacts[].label",
+        "keyFacts[].value"
+      ],
+      "product": [
+        "id",
+        "slug",
+        "name",
+        "brand",
+        "category",
+        "collection",
+        "type",
+        "order",
+        "imageMode",
+        "media.card",
+        "kind",
+        "mounting",
+        "subs",
+        "finishes[].id",
+        "finishes[].name",
+        "finishes[].swatch",
+        "finishes[].group",
+        "finishes[].note",
+        "finishes[].separate",
+        "keyFacts[].label",
+        "keyFacts[].value"
+      ]
+    }
+  },
   "pins": {
-    "docs/locks/sanitary-category.md": "6fb19ac63114b45c83671bcabe541ecd7ae0696d7d2382c86c08236f89598686",
-    "docs/design/pages/SANITARY_CATEGORY.md": "88e7d0789240c97e5901c3c1a7f545bf36e9b1ebf895ab34faed9e303a12195a",
-    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "3f557047eae114a072146d44cc9a97a085df6758e29cbf23458a229b9fdb3974",
-    "web/wp-content/themes/afoideli/views/sanitary-category.php": "13d87b8d08f7f941108564351024d9c51f076aea67afae7bea23b893b1ecbcd9",
+    "docs/locks/sanitary-category.md": "5802c37a4d971b453250b8c1952d9395f74085041b18b6aa0de2e608415be23f",
+    "docs/design/pages/SANITARY_CATEGORY.md": "6d1fdd2eae95a34cc1bcd2b635210722628ddfd273293b2b10b0a01ed583f1db",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-category.php": "a28b8bae269c63416c5a407d63a26a2615d73f1baf4e82ff7cc6fb72ea918724",
+    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "35fcccf58873f98891a00c0c84cbf06b279a607d7e8020de85c837100c909474",
+    "web/wp-content/themes/afoideli/views/sanitary-category.php": "8fc764c8a7dbb06e031e2557150ad73f08769f378ab6a9c1815ef22984d9f62f",
+    "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "d3d303e0baf77d670f19fee1ff9d32978391030db7ff50827242dd42d3f7aee1",
     "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "c079d333b3476b7f28d166c53f41ad4c83b39588be7941d8eb7f5a72f606ca79",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "7bda4f5ed5f0dac91dbde194a2dd6d0ae7c9d2adbfb7b2ab3a5fcec5ebfd51b0"
+    "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "04ed7c678f453c5e2cde646e7995f50e9530666180583e23ad3ec20d78ac778b"
   },
   "history": [
     {
@@ -35,6 +107,12 @@
       "date": "2026-12-15",
       "decision": "D-102",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-16",
+      "decision": "D-107",
+      "note": "moved onto the shared listing system: the mapping and the card partial join the layout files; a bounded first HTML with plain links to the rest of each list; filters, choices and finish charts answered by the server; page and listing declared"
     }
   ]
 }

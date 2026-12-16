@@ -53,7 +53,7 @@
     }
 
     // Runs `run` once, `wait` milliseconds after the last call with the same name.
-    function later(name, run, wait = 220) {
+    function later(name, run, wait = 150) {
       clearTimeout(timers.get(name));
       timers.set(name, setTimeout(run, wait));
     }

@@ -149,6 +149,53 @@ For every category, after the digest of a new collection or a refresh (D-091):
 A category with no lock yet is not measured: the report counts its records under "no lock yet". It is collected as
 this file says, and measured from the day its lock is written.
 
+## What a collection must hold for its cards and filters
+
+A new or refreshed collection reaches its category page, its filters, its counts, its links and its search by the
+import alone: nobody edits a template, builds an index or empties a cache (D-103; `docs/rules/performance.md`). That
+holds only when the records give the category's listing what it reads. So, for every scrape and every refresh:
+
+1. **Before collecting**, read the lock of every page that will show the collection (`docs/locks/README.md`, "Before
+   adding a collection"), the category page's among them, and `docs/design/collect/<category>.md` where a lock is
+   still to come. The category page's lock lists, under `listing.reads` in its data file, every record field its
+   cards, filters, search and order read; its document's part 1 says where makers print each and what the page does
+   when the source is silent. That list is the machine-checkable map from record fields to the listing:
+   `npm run locks:check` holds it against the mapping's code and the record schemas, so a field the page reads and
+   no schema has, or a mapping changed without its lock, fails the check.
+2. **Follow the road as it is**: `collected.json`, the editorial sidecar, `npm run scraping:validate`,
+   `npm run digest`, the picture list, `npm run check`, the coverage report, a pull request the owner approves,
+   `wp afd import`, `wp afd verify`. A hand-maintained exception stays by hand: Cielo Itaca's finish headings are in
+   `group` (D-100) and a refresh does not rewrite them. New records stay `review` until the publication rules of
+   their pages' locks hold.
+3. **Collect what the filters read, exactly as the maker documents it.** Stable ids and slugs; a product's
+   collection, or none for a product that stands alone; both languages where the maker or the sidecar gives them, and
+   never a translation made up to fill the pair; variant codes, dimensions and units as printed; and which values
+   belong together: a colour with the sizes and surfaces it exists in, a tap finish with its configuration and the
+   photograph of that exact fitting, a sanitary piece's kind, its mountings and its own finishes (toilets, bidets and
+   baths apart, as the sanitary category's lock says). The listing keeps a combination together and offers nothing
+   the maker does not make, so a finish attached to the wrong size is a wrong filter result. A value is derived only
+   by a rule a lock approves. The original wording is kept in the record; the listing writes its own search keys
+   from it at import.
+4. **A genuine new fact needs a schema change, made once and whole**: the collector's schema, the digest, the source
+   schemas (`lib/content/schemas/`), `npm run schemas:export`, `schema/VERSION`, the importer and its tests, and the
+   mapping and lock of each listing that will read it, in one pull request (`docs/page-workflow.md`, step 4).
+5. **After the digest**, `npm run coverage -- --collection=<id> --since=origin/main` (above) now ends with the listing
+   part: for the collection and each of its products, which fields its category page's cards and filters read that
+   the record lacks, and, against `main`, each record that came or went and each field a refresh dropped. It names
+   the maker's collection, the product and the field, and says what to do: collect it again, or write in the record's
+   `unknown` why it stays open. `npm run coverage -- --write` writes `docs/coverage/listings.md` with the rest.
+6. **A failed request is never a discontinuation.** Retry the extraction. A record leaves the catalogue only by a
+   pull request that deletes its file and redirects its address (`docs/runbook.md`, "Removing a record"); a product
+   that a refresh no longer finds is reported as a gap, with the request that failed.
+7. **Pictures.** Originals stay outside Git. The picture list is validated with the records (`npm run check`):
+   dimensions, hashes, rights, a picture used twice, and each finish's link to its own photograph. A card, a swatch,
+   a gallery and a detail view should each be served at a size that suits it, never a full original for a thumbnail.
+   Whether a picture is really served, and how many bytes travel, is checked where the pictures are hosted
+   (`npm run media:pull -- --dry-run`, then a request): a copy missing from this disk proves nothing either way.
+8. **A category with no listing yet** is collected as its `docs/design/collect/<category>.md` says and appears in the
+   coverage report under "Categories with no listing yet". It has no category page from the records, and is not in
+   production as one, until its listing family is designed, built and locked.
+
 ## From `collected.json` to a site record
 
 The digest step turns a collection folder into the site's records with no code per supplier:

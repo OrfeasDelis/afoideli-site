@@ -1,5 +1,22 @@
 # State
 
+Updated 2026-12-16 at 02:10 Athens time, on the branch `perf/build-rules`: **the performance upgrade is built and is
+five pull requests, for the owner to merge in order** (D-103): #43 the shared listing system (D-104), #44 the tiles
+category (D-105), #45 the taps category (D-106), #46 the sanitary category (D-107), and this branch, the rules for
+every later build. The three category pages read the listing tables: a bounded first HTML, plain links to the rest of
+each list, filters and search answered by the server over every record. Each family's lock is pinned as version 2 on
+its own decision. Measured on a local WordPress with no page cache, `main` against the branches: the tiles page
+1,019,002 → 76,477 bytes of HTML and 721 → 18 queries (699 → 0 of them reading a whole record); the taps page
+632,750 → 78,505 bytes; the sanitary page 495,971 → 95,564 bytes and 55 → 0 record queries. With 5,000 tile products
+in an isolated copy the tiles page is 82,864 bytes and 26 queries, where `main` sends 8.9 MB after 6,564 queries. Each
+page was proved the same as `main`: order, cards, filters on thousands of random selections, and pixels at 390 and
+1440 px. This branch adds the rules to `CLAUDE.md`, `docs/page-workflow.md`, the two templates and
+`scraping/README.md`, the listing part of `npm run coverage`, the measurements at scale (`docs/perf/`) and the
+operating guide (`docs/listing-guide.md`). **Not done:** nothing is deployed; no host, page cache or staging was
+measured; the largest paint on a phone profile misses 2.5 s on `main` and on the branch (the frame's assets and the
+picture store's one size, `docs/perf/2026-12-15-tile-category.md`). The paragraph below is the state before it, kept
+as written.
+
 Updated 2026-12-16 at 00:05 Athens time, on the branch `perf/catalogue-listings`: **the performance upgrade the owner
 asked for on 15 December is being delivered as a stack of pull requests, for him to merge in order** (D-103). Its
 start conditions held: the sanitary design (#40), build (#41) and lock (#42) are merged on `main` at `763fbe1`, no pull
@@ -762,9 +779,11 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-0. **The performance upgrade's pull requests (D-103), in their order**: the shared listing system, then the tiles
-   category, the taps category, the sanitary category, then the rules. Each is his to read and merge; each family's
-   lock is pinned in its own pull request on its own decision. The steps below follow them.
+0. **The owner reads and merges the performance upgrade's pull requests in their order** (D-103): #43, #44, #45, #46,
+   then the rules. Each family's lock is already pinned in its own pull request, so no lock pull request follows.
+   After the merges, on the first host: deploy in the runbook's order, `wp afd import`, `wp afd verify`, then measure
+   with `scripts/perf/measure.mjs` and hook the host's page cache to `afoideli_listing_published`.
+   His to answer, question 48 below. The steps below follow.
 1. **The owner reads the sanitary category's lock and merges it.** Done: #42, D-102.
 2. **Sanitary's two other families**, rows 3 and 4 of `docs/design/CATEGORIES_PLAN.md`: the collection and the product
    page, designed by GPT with messages 3 and 4 of the plan, then built and locked. The product page's lock should take
@@ -977,6 +996,16 @@ Staging does not block the design work.
   written in its document. Today the lock keeps `records: null` and the check holds its layout files only. The
   smallest picture worth collecting and what to look at once it is live are not settled for this lock either
   (as questions 16 and 17 for the tile collection).
+
+48. **The performance upgrade** (D-103 to D-107), each built and listed in its pull request, each his to change:
+    (a) Terracotta → Florim → Mattone gives 1 collection and 8 products on `main` and on the branch; he named 9
+    (D-105, point 9). (b) The addresses of the later pages of a list, `…/page/2/` and `…/products/page/2/` (D-104,
+    point 7). (c) The words of the plain links without script and of a later page's title; the line a failed request
+    shows (D-105 to D-107). (d) The sanitary cards' finish list fetched when opened, and a link to the product page
+    without script (D-107). (e) Typing «σ»: the tiles and sanitary pages also find a final «ς», the taps page does not,
+    as `main` (D-106, D-107). (f) The taps collections' list filled when the filters open (D-106). (g) Which page
+    cache the host will run, so its purge is hooked. (h) The largest paint on a phone: compression on the host, the
+    frame's assets and smaller pictures for cards are outside these families and need his decision to take up.
 
 ### Questions of the tap collection's build (D-050 to D-057)
 

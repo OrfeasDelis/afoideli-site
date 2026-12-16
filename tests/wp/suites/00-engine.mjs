@@ -7,6 +7,14 @@ const TEST_ADDRESSES = [
   ["/products/zz-test-maker-prova-bare", "/categories/tiles"],
   ["/collections/zz-test-maker-prova", "/categories/tiles"],
   ["/brands/zz-test-maker", "/categories/tiles"],
+  ["/products/zz-test-tapmaker-onda-uno", "/categories/taps"],
+  ["/products/zz-test-tapmaker-solo", "/categories/taps"],
+  ["/collections/zz-test-tapmaker-onda", "/categories/taps"],
+  ["/brands/zz-test-tapmaker", "/categories/taps"],
+  ["/products/zz-test-sani-onda-wc", "/categories/sanitary"],
+  ["/products/zz-test-sani-onda-bath", "/categories/sanitary"],
+  ["/collections/zz-test-sani-onda", "/categories/sanitary"],
+  ["/brands/zz-test-sani", "/categories/sanitary"],
 ];
 
 export default async function engine({ check, wp, importAll, read, write, api, manifest, dir }) {
