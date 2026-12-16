@@ -405,7 +405,8 @@ final class Afoideli_Listing_Builder {
 					);
 					$offered[ $facet ] = count( $list ) >= (int) ( $settings['offer_min'] ?? 2 ) ? count( $list ) : 0;
 					foreach ( $list as $ord => $entry ) {
-						$label     = 'group' === ( $settings['order'] ?? 'text' ) ? $entry['group'] . AFOIDELI_LISTING_GROUP_MARK . $entry['text'] : $entry['text'];
+						// A group in `group` order, or one that says it is `grouped`, keeps each choice's group with its words.
+						$label     = 'group' === ( $settings['order'] ?? 'text' ) || ! empty( $settings['grouped'] ) ? $entry['group'] . AFOIDELI_LISTING_GROUP_MARK . $entry['text'] : $entry['text'];
 						$choices[] = array( (int) $settings['id'], $entry['choice'], $ord + 1, $entry['n'], $label, afoideli_listing_term( $definition, $entry['text'] ), $entry['sample'] );
 					}
 				}

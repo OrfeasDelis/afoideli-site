@@ -26,6 +26,12 @@ export const DEFINITIONS_BIN = `${PLUGIN_DIR}bin/listing-definitions.php`;
 export const FAMILIES_DIR = `${PLUGIN_DIR}inc/listing/families/`;
 /** The decision from which a lock must declare its page. */
 export const PAGE_RULE_FROM = 103;
+/**
+ * The page types whose family has records of its own and may still read the listing tables for its lists: a collection
+ * page shows its own record and lists its products from tables the import prepared (D-109). Every other listing has
+ * no records of its own.
+ */
+export const RECORD_PAGE_TYPES: ReadonlySet<string> = new Set(["collection"]);
 /** The heading every lock document that declares a page carries: its fourth part. */
 export const PAGE_HEADING = /^## 4\. .*(loads|Loading|performance)/im;
 
@@ -208,7 +214,9 @@ export function checkPagesAndListings(input: ListingCheckInput): ListingProblem[
     if (!byFamily.has(lock.listing!.family)) {
       problems.push({ file: lockFile(lock.id), message: `listing.family "${lock.listing!.family}" is not a mapping of ${FAMILIES_DIR}` });
     }
-    if (lock.records !== null) problems.push({ file: lockFile(lock.id), message: "a listing has no records of its own: `records` is null, and what it reads is `listing.reads`" });
+    if (lock.records !== null && !RECORD_PAGE_TYPES.has(lock.page?.type ?? "")) {
+      problems.push({ file: lockFile(lock.id), message: "a listing has no records of its own: `records` is null, and what it reads is `listing.reads` (a collection page, whose `page.type` is collection, may have both, D-109)" });
+    }
   }
   return problems;
 }

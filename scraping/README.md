@@ -100,6 +100,25 @@ file's name, `slug` unique and beginning with the brand's slug and a hyphen; `st
 with `collection` set to the record's id. A value the source does not give stays out (null, with a sentence in
 `unknown`); a conflict between sources goes in `flags`.
 
+## Collecting a sanitary collection: the rules learned on Cielo
+
+The owner's rule (D-108): "This will apply to all sanitary ware, cielo is the base of comparison." Every sanitary
+collection, of every maker, is collected as the first part of the sanitary collection page's lock says
+(`docs/locks/sanitary-collection.md`, "The sanitary rules, learned on Cielo"; D-109), with the product's facts of
+`docs/design/collect/sanitary.md`. In short:
+
+1. **Installation is the maker's word**: each product's kind and mountings, with the printed words as proof
+   (`products.items.*.classification`, D-100); a washbasin sold with its cabinet is a `vanity`.
+2. **Keep each finish list's heading and its part** (washbasin glaze, lacquered or wooden cabinet, towel rail): it
+   becomes the finish's `group`, from which the page reads the material.
+3. **The maker's own round sample for each finish**, whole, as published (Cielo 500 × 500 px, Flaminia 300 × 300 px);
+   measure a new maker's files before its collection is published (D-108).
+4. **Only the finishes the maker lists for that product.**
+5. **A finish's photograph by evidence**, its place in `gallery` checked against its caption before publishing.
+6. **Caption every room photograph**; one that names the piece and none of its finishes is shown with the collection.
+7. **Codes and sizes as printed**; a finish's own code in its `note`.
+8. **Every product of the series**, counted against the maker's list.
+
 ## Collecting a tap collection: every finish configuration
 
 The owner's rule (D-073, point 5): "We also need a rule to collect all configurations of finishes for the taps when we
