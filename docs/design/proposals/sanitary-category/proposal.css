@@ -79,13 +79,14 @@
 .sanitary .finishes summary::after { content: "+"; order: 2; }
 .sanitary .finishes[open] summary::after { content: "−"; }
 .sanitary .finishes summary > span:first-child { margin-right: auto; }
-/* The source is a round sample placed on a white square. Frame its centre
-   at every size and leave the supplier file untouched. */
+/* Match Cielo's round samples across the category. Trim only the outer
+   margin so the maker's highlights, grain and split finishes stay visible. */
 .sanitary .tone {
   display: block;
   flex: none;
   width: var(--size-touch);
   aspect-ratio: var(--aspect-swatch);
+  border-radius: 50%;
   overflow: hidden;
   background: var(--color-surface-sunken);
 }
@@ -94,7 +95,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(2.4);
+  transform: scale(1.05);
 }
 .sanitary .swatches { gap: 2px; }
 .sanitary .swatches .tone { width: var(--size-swatch-sm); }
