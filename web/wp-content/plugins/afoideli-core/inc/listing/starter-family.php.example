@@ -1,0 +1,158 @@
+<?php
+/**
+ * A starter listing mapping (docs/rules/performance.md; inc/listing/families/README.md). Copy it to
+ * inc/listing/families/<family>.php, where <family> is the name of the page family's lock, and change what the comments
+ * mark. It is not loaded from here: the name ends in .example. tests/wp/ loads it as the family "example-category" on
+ * the category `radiators` and builds, filters and pages it, so the starter is known to work.
+ *
+ * A mapping says, once, for one category: which records are its cards, what a card prints, what its filters read, what
+ * its search matches and how its lists are ordered. Everything else is shared: the tables, the bounded queries, the
+ * route the page's script asks, the caches.
+ *
+ * The rules a mapping keeps:
+ *   - Read only the fields listed under `reads`; the lock's `listing.reads` lists the same, and `npm run locks:check`
+ *     holds both against the record schemas.
+ *   - Never invent a value. A field the record lacks gives no row value and an empty card value; the template says
+ *     what the card shows then (the specification's "when the source is silent").
+ *   - Keep what a record documents together. One row is one documented combination: a product that comes in chrome
+ *     as a wall model and in black as a floor model has two rows, so "black, wall" finds nothing.
+ *   - Return text in the language asked. A value stored as { el, en } is read with afoideli_listing_text(); a missing
+ *     translation is never made up (the reader falls back to the Greek the record holds).
+ */
+
+if ( ! defined( 'ABSPATH' ) && ! defined( 'AFOIDELI_LISTING_TEST' ) ) {
+	exit;
+}
+
+/**
+ * What every projection needs of the whole catalogue, read once: here each maker's name.
+ *
+ * @param object $source The builder's source: records( type ), published( type, uid, lang ), langs().
+ * @param string $family The family's name.
+ * @return array
+ */
+function afoideli_lstarter_prepare( $source, string $family ): array {
+	$context = array(
+		'family' => $family,
+		'brands' => array(),
+	);
+	foreach ( $source->records( 'brand' ) as $uid => $record ) {
+		$context['brands'][ $uid ] = is_string( $record['name'] ?? null ) && '' !== $record['name'] ? $record['name'] : $uid;
+	}
+	return $context;
+}
+
+/**
+ * A record as a card of the category in a language, or null when it is not one of its cards.
+ *
+ * @param string $kind    A kind of `kinds` below.
+ * @param array  $record  The record, as its file in content/.
+ * @param string $lang    "el" or "en".
+ * @param array  $context afoideli_lstarter_prepare().
+ * @return array|null
+ */
+function afoideli_lstarter_project( string $kind, array $record, string $lang, array $context ): ?array {
+	// CHANGE: the category's id in content/taxonomy/categories.json.
+	if ( 'radiators' !== ( $record['category'] ?? null ) || ! is_string( $record['slug'] ?? null ) || '' === $record['slug'] ) {
+		return null;
+	}
+	$brand_id = (string) ( $record['brand'] ?? '' );
+	$brand    = (string) ( $context['brands'][ $brand_id ] ?? $brand_id );
+	$name     = (string) ( $record['name'] ?? '' );
+	$type     = trim( afoideli_listing_text( $record['type'] ?? '', $lang ) );
+	$picture  = afoideli_listing_picture( $record, $lang );
+
+	// One row for each documented combination. Here a product documents one: its maker and, where it states one, its type.
+	$row = array( 'maker' => array( array( $brand_id, $brand ) ) );
+	if ( '' !== $type ) {
+		// A value is [ key, words ] or [ key, words, sample ]: the key joins spellings that are one choice.
+		$row['type'] = array( array( afoideli_listing_value_key( afoideli_listing_text( $record['type'] ?? '', 'en' ) ), $type ) );
+	}
+
+	return array(
+		// What the card prints, already in the language. Keep it small: it is read for every card shown.
+		'card'   => array(
+			'id'      => $record['id'],
+			'name'    => $name,
+			'brand'   => $brand,
+			'slug'    => $record['slug'],
+			'type'    => $type,
+			'picture' => $picture,
+		),
+		// The collection the card belongs to, when the category groups by one.
+		'set'    => is_string( $record['collection'] ?? null ) ? $record['collection'] : '',
+		// The sub-categories whose pages show the card. Each gets its own ordered page.
+		'subs'   => array(),
+		// The keys a typed text is compared with: the original wording stays in the card.
+		'search' => array( afoideli_listing_plain_key( $brand . ' ' . $name ) ),
+		'rows'   => array( $row ),
+		// What the order needs, and nothing else.
+		'sort'   => array(
+			'name'     => $name,
+			'pictured' => '' !== $picture['src'],
+		),
+	);
+}
+
+/**
+ * The order of a page's lists: every record of each kind once. Here by name, a record without a picture last.
+ *
+ * @param array  $members kind → uid → the `sort` of its projection.
+ * @param string $lang    "el" or "en".
+ * @return array<string, string[]>
+ */
+function afoideli_lstarter_rank( array $members, string $lang ): array {
+	$order = array();
+	foreach ( $members as $kind => $sorts ) {
+		$ids = array_map( 'strval', array_keys( $sorts ) );
+		usort(
+			$ids,
+			static function ( $a, $b ) use ( $sorts, $lang ) {
+				return ( $sorts[ $b ]['pictured'] <=> $sorts[ $a ]['pictured'] ) ?: afoideli_listing_compare( $sorts[ $a ]['name'], $sorts[ $b ]['name'], $lang ) ?: strcmp( $a, $b );
+			}
+		);
+		$order[ $kind ] = $ids;
+	}
+	return $order;
+}
+
+return array(
+	// CHANGE: the lock's name, the category, and 1 for a new mapping. Raise `version` with every change to what the
+	// mapping writes: the next import then builds the family's tables again.
+	'family'    => 'example-category',
+	'category'  => 'radiators',
+	'version'   => 1,
+	// category, brand, search or list: its budget is this page type's in config/budgets.json.
+	'page_type' => 'category',
+	// The lists of the page: a name for each, and the record type it lists.
+	'kinds'     => array( 'product' => 'product' ),
+	// The filter groups, in the sheet's order. `id` never changes once the family is live. `order` is text (by the
+	// words), count (most cards first; `count_kind` names the kind counted) or given (`values`, the keys in order).
+	// A group is offered where a page has at least two of its values.
+	'facets'    => array(
+		'maker' => array(
+			'id'    => 1,
+			'order' => 'text',
+			'label' => array(
+				'el' => 'Εργοστάσιο',
+				'en' => 'Brand',
+			),
+		),
+		'type'  => array(
+			'id'    => 2,
+			'order' => 'count',
+			'label' => array(
+				'el' => 'Τύπος',
+				'en' => 'Type',
+			),
+		),
+	),
+	// Every record field the functions above read, by record type, as paths of schema/<type>.schema.json.
+	'reads'     => array(
+		'brand'   => array( 'name' ),
+		'product' => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'media.card' ),
+	),
+	'prepare'   => 'afoideli_lstarter_prepare',
+	'project'   => 'afoideli_lstarter_project',
+	'rank'      => 'afoideli_lstarter_rank',
+);

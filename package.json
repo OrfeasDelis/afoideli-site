@@ -21,7 +21,9 @@
     "scraping:schemas": "node scraping/schemas/build.mjs",
     "scraping:validate": "node scraping/schemas/validate.mjs",
     "test": "vitest run",
-    "check": "npm run content:check && npm run locks:check && npm run test"
+    "test:php": "node scripts/test-php.mjs",
+    "test:wp": "node tests/wp/run.mjs",
+    "check": "npm run content:check && npm run locks:check && npm run test && npm run test:php"
   },
   "dependencies": {
     "sharp": "0.35.5",

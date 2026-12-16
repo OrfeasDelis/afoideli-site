@@ -64,7 +64,7 @@ so search and feeds work without the theme. It also carries this meta:
 | `_afd_uid` | The record's id |
 | `_afd_type` | `collection`, `product` or `showroom` |
 | `_afd_lang` | `el` or `en` |
-| `_afd_card` | The few fields a listing card prints, as JSON, so a listing never loads whole records |
+| `_afd_card` | The few fields a plain listing card prints, as JSON (WordPress's own archives and feeds). The category pages read the listing tables instead (below) |
 | `_afd_collection` | On a product: the id of its collection |
 | `_afd_hash` | Written last. The import skips a record whose hash has not changed |
 
@@ -73,6 +73,35 @@ terms `_afd_short`, its name in a line of sub-categories, where the taxonomy giv
 
 Templates read data with three functions from `inc/records.php`: `afoideli_record( $type, $uid )` for the whole
 record, `afoideli_l10n( $value, $lang )` for the text of one language, and `afoideli_card( $post )` for a card.
+
+## The listing tables
+
+A category page lists hundreds of records and will list thousands. It reads none of them. The import prepares what a
+listing shows, and a request reads a bounded slice of it (D-103, D-104; the rules are `docs/rules/performance.md`).
+
+| Table | Holds | Read by |
+| --- | --- | --- |
+| `{prefix}afd_listing_lists` | One row for each page of a family in a language: the whole category (`sub` empty) and each sub-category, with its totals by kind and how many values each filter group has | The route of a page, its tabs' counts |
+| `{prefix}afd_listing_items` | One row for each card and language: its prepared, localized values as JSON, its search keys, its collection | The cards of one slice, by id, in one query |
+| `{prefix}afd_listing_scope` | Each page's ordered sequence: page, kind, position, card. Primary key (page, kind, position) | A slice: a range of the primary key |
+| `{prefix}afd_listing_rows` | Each card's filter values: card, row, group, choice, sample. The values of one row belong together in the record | Filters, counts, what a group still offers |
+| `{prefix}afd_listing_choices` | Each page's lists of choices, in order, with their words and samples | A group's list, a bounded page at a time |
+| Option `afd_listing_state` | For each family: the build in use, the mapping's version, its languages, its fingerprint | Every request; its write is the publication |
+
+- **A mapping per family** (`inc/listing/families/<family>.php`) projects a record into a card, its search keys, its
+  sub-categories and its rows, and orders each page. It is pure PHP on a record's JSON.
+- **A build.** `wp afd import` and `wp afd retire` end with it; `wp afd listing build` runs it alone. For each family
+  it compares a fingerprint (the hash of every record the family could read, where each page is published, the
+  mapping's version) with the published build's and stops when they are the same. Otherwise it writes a new build
+  beside the one in use, checks it, publishes it by one write of `afd_listing_state`, deletes the older rows and asks
+  the page caches to empty. A build that fails changes nothing a visitor sees.
+- **A request.** `afoideli_listing_list()` gives a page's totals; `afoideli_listing_slice()` the cards of one slice,
+  with or without filters; `afoideli_listing_choices()` one group's choices. The theme prints cards with one partial,
+  in the first HTML and in every later answer of `GET /wp-json/afd/v1/listing/<family>`.
+- **A filter** joins `afd_listing_rows` to itself on the card and the row, once for each chosen group: within a group
+  any chosen value, across groups one row. `EXPLAIN` of each query is in `docs/perf/` with the measurements.
+- **Not a source.** Dropping the five tables loses nothing: `wp afd listing build --force` makes them again from the
+  records table.
 
 ## How the import decides
 

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "about": "The performance budgets and page sizes of every page type (docs/rules/performance.md). A family reads its page type's default unless `families` holds a reviewed exception for it: an exception names its reason, its evidence and the owner's decision. Checks compare measurements with these numbers and never change them.",
+  "page_types": {
+    "category": {
+      "batch": 24,
+      "html_bytes": 300000,
+      "html_gzip_bytes": 75000,
+      "record_queries": 0,
+      "queries": 60,
+      "choices_in_html": 0,
+      "ttfb_warm_p75_ms": 800,
+      "filter_warm_p95_ms": 300,
+      "input_to_results_p75_ms": 500,
+      "lcp_ms": 2500,
+      "cls_milli": 100,
+      "feedback_ms": 200
+    },
+    "brand": { "batch": 24, "html_bytes": 300000, "html_gzip_bytes": 75000, "record_queries": 1, "queries": 60 },
+    "search": { "batch": 24, "html_bytes": 300000, "html_gzip_bytes": 75000, "record_queries": 0, "queries": 60 },
+    "list": { "batch": 24, "html_bytes": 300000, "html_gzip_bytes": 75000, "record_queries": 0, "queries": 60 },
+    "collection": { "html_bytes": 300000, "html_gzip_bytes": 75000, "record_queries": 3, "queries": 60, "measured": false },
+    "product": { "html_bytes": 300000, "html_gzip_bytes": 75000, "record_queries": 4, "queries": 60, "measured": false },
+    "editorial": { "html_bytes": 300000, "html_gzip_bytes": 75000, "record_queries": 0, "queries": 60, "measured": false }
+  },
+  "families": {}
+}

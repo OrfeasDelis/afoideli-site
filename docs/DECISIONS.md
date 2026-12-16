@@ -9,6 +9,101 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-104 · 2026-12-15 · The shared listing system: prepared at import, read in bounded slices
+
+**Decided, awaiting the owner where marked.** Built on the branch `perf/catalogue-listings`, under D-103. It is the
+default for every listing from now on (`docs/rules/performance.md`); `docs/architecture.md`, "The listing tables", says
+how it works.
+
+1. **Where the work is done.** At import, never at request. `wp afd import` and `wp afd retire` end by building, for
+   each listing family and language, five small tables in the plugin: one row per card with its prepared, localized
+   values and its search keys; each page's ordered sequence; each card's filter values, one row per documented
+   combination; each page's lists of choices; and the pages' totals. A request chooses the ids of one bounded slice by
+   an index and reads only those cards, in one query. No request reads a whole record for a card.
+2. **One mapping per family**, `inc/listing/families/<family>.php` in the plugin: which records are its cards, what a
+   card prints, what its filters read, its labels in Greek and English, how its lists are ordered. The mapping is pure
+   PHP on a record's JSON and is tested without WordPress (`tests/php/`). The plugin holds it, not the theme, so that
+   the data a page reads is built by the command that loads the catalogue, whatever theme is active when it runs.
+3. **`content/` stays the source.** The tables are built from the records WordPress holds and can be dropped and built
+   again at any time (`wp afd listing build --force`). Nothing new is collected for them and no schema changes.
+4. **A build is published whole or not at all.** It is written beside the build in use, checked (every projected
+   record present once in its sequence, no position missing or twice), and published by one write of one option. A
+   build that fails leaves the last good one in use and the import ends with an error. A second import with unchanged
+   files builds nothing: a family is rebuilt only when the hash of a record it could read, a page's publication or the
+   mapping's version changed.
+5. **Filter rule, the same for every family.** Within a group any chosen value will do; across groups one row of the
+   card must hold them all. A family whose approved rule is card-wide writes one row per card. Counts are distinct
+   cards. A group's choices are what the other groups leave possible, with the chosen ones kept.
+6. **Stable ids.** A choice's id is 48 bits of a hash of the family, the language, the group and the value's key: the
+   same on every page, in every build and for every visitor.
+7. **Addresses of the rest of a list. Awaiting the owner.** `<page>/page/<n>/` for a page's first list and
+   `<page>/<list>/page/<n>/` for another (`/categories/tiles/products/page/2/`), n from 2. Path segments and not a
+   query string, because a host's page cache keeps a path by default and many skip a query string. A sub-category
+   therefore may not be named `page`, `products` or `collections`; the build refuses one that is. Each such page is its
+   own canonical page with its own title («… · Συλλογές, σελίδα 2 · Αφοί Δελή») and, where the other language's list
+   is as long, its `hreflang`. The first page has one address, the page's own. A page past the end is Not found, where
+   WordPress's own paged archive of the term answered before.
+8. **The route.** `GET /wp-json/afd/v1/listing/<family>`: public, read-only, bounded, the same for every visitor, with
+   `Cache-Control: public`. It prints cards with the family's own template, so a card fetched later is the card of the
+   first HTML. Filter combinations have no page address: they are never links, never canonical, never in a sitemap.
+9. **Caches.** Keys hold the family, the language, the sub-category, the view, the page, the filters and the build.
+   With a persistent object cache the plain answers are kept for a day; without one every request reads the tables,
+   which is how the budgets are measured. After a build is published the import empties the page caches it knows
+   (WP Rocket, LiteSpeed, WP Super Cache, W3 Total Cache, SiteGround, WP Engine) and fires
+   `afoideli_listing_published` for any other. **Not verified on a host:** there is no host yet (`docs/STATE.md`).
+10. **Budgets** in one file, `config/budgets.json` in the plugin, version 1: the owner's category targets as the
+    default of the listing page types, 24 cards a batch. The collection, product and editorial defaults are marked
+    not measured.
+11. **The checks.** `npm run check` gains the PHP tests of the mappings and, in `locks:check`, a lock's `page` and
+    `listing` (`docs/locks/README.md`). `npm run test:wp` is the WordPress test, apart from the routine check.
+    `wp afd verify` fails when a family's build is not the one its records call for.
+12. **Plugin 0.6.0.** No new plugin, service or dependency; no Redis required; schema version unchanged at 3.
+
+## D-103 · 2026-12-15 · A page reads only what it shows: the performance upgrade, and the rules every later build follows
+
+**Decided by the owner.** On 15 December 2026, after the sanitary category's lock (#42, D-102) was merged, he asked for
+the performance upgrade of the three category pages and for permanent changes to how pages are built, collected for
+and checked. The start conditions he set were checked first: the sanitary design (#40), its build (#41) and its lock
+(#42) are merged on `main` at `763fbe1`, no pull request is open, and `npm run locks:check` passes with seven locks.
+
+**The owner's words.** "I authorize the technical changes needed for tile-category, tap-category and sanitary-category
+to replace the requirement that every card and filter choice appears in the first HTML response. Every published item
+must remain reachable through ordinary server-rendered links without JavaScript. Keep the existing design, wording,
+order, routes, features and accessibility. Preserve each family's approved filtering behavior. I also authorize
+updating the existing builder instructions in CLAUDE.md, page and lock templates, scraping guides, supporting code,
+tests and CI to apply the rules below to all future work. Keep the existing roles, owner approvals, one-family workflow
+and design-only PR boundary. These are engineering changes. Leave AGENTS.md and approved designs intact." And: "Record
+this decision in docs/DECISIONS.md. For each changed locked family update its specification and lock document, then run
+npm run locks:pin with its real decision ID. […] Apply the rules to future builds and substantial revisions. Inventory
+older pages that need follow-up without silently rewriting them." And of the result: "Leave merging to me. Do not
+deploy to production."
+
+**What it replaces.** The rule, written in each of the three families' specifications and locks, that the page's first
+HTML holds every collection, every product and every filter choice (the tiles category: D-093 and its lock's part 2;
+the taps category: D-060, D-066; the sanitary category: D-101). It is replaced by: the first HTML holds a bounded batch
+of each list, and every published item is reachable through plain links in the server's HTML. Nothing else of those
+decisions changes: the design, the wording, the order, the addresses, the features and each family's filter rules
+stand.
+
+**What it adds for every later build.** The rules of `docs/rules/performance.md`: what a family declares before it is
+built, the page types, bounded queries and stable order, links without script, filters over every record, caches, one
+file of budgets and how a budget or a mapping is changed, what a collection must hold for a card and a filter, and what
+the checks fail. The roles (D-018, D-019), the owner's approvals, one family per build pull request, the three pull
+requests of a family and the design-only boundary are unchanged. `AGENTS.md` and `docs/design/proposals/` are not
+touched.
+
+**The measurements this rests on**, on `main` at `763fbe1`, a local WordPress 7.2 on MariaDB 10.11, all 1,247 records
+at the review stage, with no page cache: `/categories/tiles/` is 1,019,002 bytes of HTML (137,577 gzip), 11,205
+elements, 1,407 checkboxes, and takes 721 queries, 699 of which read a whole record, one for each card. The look
+Bricklane shows one collection (22,645 bytes) and takes the same 699 record queries, because the route reads the whole
+tile catalogue to find it; so does the address of the hidden look Wallpaper before it answers Not found.
+`/categories/taps/` is 632,750 bytes and `/categories/sanitary/` 495,971. PR #38's figures (148 collections, 551
+products, about 1 MB) hold.
+
+**How it is delivered.** As separate pull requests, in this order, each left for the owner to merge: the shared listing
+system (D-104); the tiles category on it (D-105); the taps category; the sanitary category; the rules for later work in
+`CLAUDE.md`, the templates and the scraping guide. Nothing is deployed.
+
 ## D-102 · 2026-12-15 · The sanitary category page is approved as built, and is locked
 
 **Decided.** The sanitary category page and its sub-categories' pages are approved as they were built, with the data
