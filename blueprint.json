@@ -132,6 +132,22 @@
 		},
 		{
 			"step": "wp-cli",
+			"command": "wp afd import --collection=ceramica-cielo-itaca"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=ceramica-cielo-enjoy"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=ceramica-cielo-teseo"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp afd import --collection=ceramica-flaminia-app"
+		},
+		{
+			"step": "wp-cli",
 			"command": "wp afd import --type=product --only=zucchetti-r96545,zucchetti-z92254,zucchetti-z92255,zucchetti-z92256,zucchetti-z92883,zucchetti-z93230,zucchetti-z93231,zucchetti-z93232,zucchetti-z93235,zucchetti-z93816,zucchetti-z93817,zucchetti-z93818,zucchetti-z93919,zucchetti-z94005,zucchetti-z94120,zucchetti-z94125,zucchetti-z94147,zucchetti-z94163,zucchetti-z94164,zucchetti-z94249,zucchetti-z94251,zucchetti-z94254,zucchetti-z94261,zucchetti-z94262,zucchetti-z94263,zucchetti-z94281,zucchetti-z94293,zucchetti-z94298,zucchetti-z95216,zucchetti-z95217,zucchetti-z95218"
 		},
 		{
