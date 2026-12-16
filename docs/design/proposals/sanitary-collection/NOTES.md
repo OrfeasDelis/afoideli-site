@@ -7,6 +7,8 @@
 > In general make the browsing feel more natural.
 > The main browsing anchor is type of installation, then finish, then collection, then brand
 
+> i think i dont want the product type/names underlined, they should be underlined when hovered or selected
+
 Choose **Νιπτήρες → Με έπιπλο** in a single click. Itaca has six matches. Open **Όλα τα είδη υγιεινής** to see all eight, or choose Teseo to see its two. Finish, collection and brand follow in that order. Product details open on demand.
 
 [All four categories, Greek](screens/opener-el.jpg) · [Across collections, English](screens/desktop-en.jpg) · [Wall-mounted WC in Agave](screens/agave-el.jpg) · [Code search on a phone](screens/codes-el.jpg) · [Request for ITVSK](screens/enquiry-el.jpg)
@@ -89,6 +91,8 @@ Describe the room and visible fixtures in the hero alt, each identified piece in
 
 The first choice is now an installation. The permanent colour grid and repeated index are gone. The room sits beside three concise rows. The comparison shows all four rows. Technical files and the longer collection story open only when needed.
 
+Product types, card names and linked gallery captions are plain at rest. Hovering over the photo or name underlines the product name. Selected fixture and installation choices stay underlined, as do products saved to the shortlist. Removing the selection clears the underline once the pointer leaves. Keyboard focus and pressing a link also show the underline.
+
 | Greek labels | English labels |
 | --- | --- |
 | Τοποθέτηση · Λεκάνες · Δαπέδου · Κρεμαστές · Σε επαφή με τον τοίχο | Installation · WCs · Floor-mounted · Wall-mounted · Back to wall |
@@ -112,6 +116,8 @@ No new field for the installation rows. Makers must supply missing bath records,
 
 ## 7. Rules this changes
 
+The owner requested an exception to the usual underlined links in the [accessibility rules](../../../rules/accessibility.md) and [design rules](../../../rules/design.md) for product names. Keep the existing keyboard focus ring and keep text links for navigation, makers and files underlined.
+
 The collection has no lock. The comparison is a demonstration inside this proposal. Adopting it for the [locked sanitary category](../../../locks/sanitary-category.md) would change the subcategory line, separate type, kind and mounting controls, filter order and More filters panel. It would also replace the two views, card sizing control and default sort in this example. Preserve the category URLs, pagination and empty-bath indexing rule in a build. No lock, theme, shared component or record changed here.
 
 ## 8. Questions for the owner
@@ -119,6 +125,8 @@ The collection has no lock. The comparison is a demonstration inside this propos
 None required to review. The only grouping judgement for floor-mounted basins is to show pedestal and freestanding together, with the individual model still named.
 
 ## 9. Not checked
+
+Verified the revised underlines in both languages on Itaca and the comparison page in Chromium at 1440 px with a mouse and keyboard and at 390 px with touch emulation. Checked selecting and clearing an installation, saving and removing a product, and opening a gallery caption.
 
 Local Chromium checks covered Greek and English, 320–1600 px, keyboard gallery navigation and Escape, reduced motion, disabled scripts, save, code lookup, drafts, filters, language changes and moving between collections. The two language versions each passed 295 fixture or installation and finish combinations for Itaca and 518 in the wider view. Automated accessibility checks covered the opening, palette and selected states of the new controls and grid.
 

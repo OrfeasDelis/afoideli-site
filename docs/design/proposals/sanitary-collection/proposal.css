@@ -11,11 +11,11 @@
   align-items: center;
   min-height: var(--size-touch);
   min-width: var(--size-touch);
-  text-decoration: underline;
   text-decoration-thickness: var(--border-hairline);
   text-underline-offset: var(--space-1);
 }
-.ic :is(.ic-captions, .ic-details li, .type-brand-label, .crumb) a:hover {
+.ic :is(.ic-details li, .type-brand-label, .crumb) a { text-decoration-line: underline; }
+.ic :is(.ic-details li, .type-brand-label, .crumb) a:hover {
   text-decoration-thickness: var(--border-strong);
 }
 .ic :is(.ic-range, .ic-story, .ic-info) .ad-btn { gap: var(--space-2); }
@@ -117,7 +117,7 @@ body:has(.ic-viewer[open]) { overflow: hidden; }
 }
 .ic-row > button { justify-self: start; letter-spacing: normal; font-size: var(--text-base); font-weight: var(--weight-semibold); }
 .ic-options button { color: var(--color-text-secondary); font-size: var(--label-size); letter-spacing: normal; }
-.ic-mounts button:hover, .ic-mounts button[aria-pressed=true], .ic-reset {
+.ic-mounts button:is(:hover, :focus-visible, :active, [aria-pressed=true]), .ic-reset {
   color: var(--color-text-primary);
   text-decoration: underline;
   text-underline-offset: var(--space-1);
@@ -202,7 +202,15 @@ body:has(.ic-viewer[open]) { overflow: hidden; }
 .ic-piece .ad-card { border: none; padding: 0; flex: 1; }
 .ic-piece .ad-savebtn { top: var(--space-1); right: var(--space-1); border-color: var(--color-border-control); }
 .ic-piece .ad-card__name { margin: 0; line-height: var(--leading-body); }
-.ic-piece .ad-card__name a { text-decoration: underline; text-decoration-thickness: var(--border-hairline); text-underline-offset: var(--space-1); }
+/* The shared card handles hover across the image and name. */
+.ic .ic-captions a, .ic-piece .ad-card__name a {
+  text-decoration-line: none;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: var(--space-1);
+}
+.ic .ic-captions a:is(:hover, :focus-visible, :active),
+.ic-piece .ad-card__name a:is(:focus-visible, :active),
+.ic-piece:has(.ad-savebtn[aria-pressed=true]) .ad-card__name a { text-decoration-line: underline; }
 .ic-piece .ic-scene img { object-position: center bottom; }
 .ic-spec { flex-wrap: wrap; color: var(--color-text-secondary); margin-top: var(--space-2); gap: var(--space-1); }
 .ic-match { margin-top: var(--space-2); }
