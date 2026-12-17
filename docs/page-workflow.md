@@ -58,7 +58,9 @@ the lock straight after the build's merge.
    does not understand. `npm run check` must pass.
 5. **Claude writes the template** in the theme, reading the record through the plugin, carries the proposal's
    styles into the theme's own sheets, and takes that page family out of the pack. Shared parts (header, menu,
-   footer, enquiry) are not copied: they are the theme's own. No text and no number is taken from the proposal:
+   footer, enquiry) are not copied: they are the theme's own. The family is written on the shared base,
+   `inc/family.php` (`docs/architecture.md`, "How a family is built", D-115): its route, page record, head tags,
+   trail, readers and hooks come from there, and its own file holds its model, its words and its view. No text and no number is taken from the proposal:
    content comes from the records. The page's title, description, addresses and structured data are built with the
    template, from the record, and checked with it (D-024): they are not left for a later phase. The template's
    files are listed in the draft lock. The template reads only what the page shows (`docs/rules/performance.md`): a

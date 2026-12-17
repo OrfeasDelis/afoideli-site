@@ -31,13 +31,27 @@ may change locked files and pin those locks again under a new entry, he answered
    and the base reads records (check 6), so it is a layout file of the first family, `tile-collection`. A change to it
    changes every family's pages; it is proved on all of them before that lock is pinned again.
 3. **No page changed.** The HTML every page sends, in Greek and in English, and every answer of the listing route are
-   byte for byte what they were. Proved on a test site holding all 1,247 records, before and after each family's
-   conversion, on a corpus of PROOF.
+   byte for byte what they were. Proved on a test site holding all 1,247 records: a corpus of 6,784 answers was
+   captured before any change and fetched again after each family's conversion, with no byte different (an asset's
+   version would have been normalised; none changed). It holds every category and sub-category page of tiles, taps and
+   sanitary with their later pages, the queries their addresses accept and pages past their ends; every one of the 158
+   collections and 461 products of those categories; the 2,014 query addresses those pages link to; and 1,288 answers
+   of the listing route, with filters, searches, batches and groups; each in Greek and English. What the request band
+   names for every one of those addresses (7,134 names) was compared too. `tests/wp/corpus.mjs` does the same for the
+   next change of the base. The production stage's branches (`noindex`, a placeholder left out) were not reached: the
+   test site runs at the review stage; they were moved unchanged.
 4. **A new family is written on the base** (`docs/architecture.md`, "How a family is built"): it registers itself,
    builds its page with `afoideli_family_page()` and its head with `afoideli_family_head()`, and adds only what is its
    own.
+5. **The older locks declare their `page`.** The tile collection, the tile product sheet, the tap collection and the
+   tap product were locked before D-103, and a lock pinned on a later entry must declare how its page loads. Each now
+   declares its page as it was built and as measured on this day, in its data file and its part 4; bounding what they
+   read remains their follow-up (`docs/rules/performance.md`, "Older pages to follow up"). No budget was changed.
 
-Every lock whose files changed is pinned again on this entry: LOCKS.
+Every lock is pinned again on this entry, its files changed: `tile-collection` (which now also pins the base),
+`product-sheet`, `tap-category`, `tap-collection`, `tap-product`, `tile-category`, `sanitary-category`,
+`sanitary-collection` and `sanitary-product`. A lock pinned more than once on it was pinned at each step of the work,
+each step proved on the corpus.
 
 ## D-113 · 2026-12-17 · Bathroom furniture: four kinds of product, its own template, units in both categories, data first
 
