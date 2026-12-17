@@ -9,6 +9,31 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-113 · 2026-12-17 · Bathroom furniture: four kinds of product, its own template, units in both categories, data first
+
+**Decided by the owner**, after the exploration he asked for ("Lets do an exploration phase first for bathroom
+furniture to decide the best architecture"; `docs/design/explore/furniture.md`, #58), in answer to four questions:
+
+1. **What a furniture product is**: "One type, 4 kinds (Recommended)". One product type; each record says its `kind`:
+   `unit` (a cabinet with its washbasin: Ares, Ermes), `top` (Inda's tops), `composition` (Zebis's sets), `module`
+   (a base, tall unit or mirror sold alone, later). Widths and their codes are the product's `formats[]` rows; a unit's
+   codes are by part. A configured system's configurations (Antonio Lupi Street's 44) are not products: they are rows
+   of a table on its collection page. No configurator of our own; a maker's configurator is linked where it exists.
+2. **The product page**: "Separate furniture template". The furniture product page is a family of its own,
+   `furniture-product`, with its own template and lock; the sanitary product page's lock (D-112) stays as it is. Where
+   the new template needs what the sanitary one already does (palettes by part, the preview of D-111, a size as
+   printed), it calls those functions, as every family calls the shared ones; nothing is copied, and no locked file
+   changes for it.
+3. **A unit with a washbasin in both categories**: "Both categories (Recommended)". Itaca 128 and the other vanities,
+   Ares and Ermes are listed in the sanitary and the furniture category, with one page and one address. Its own
+   category decides which template draws it (Itaca 128 the sanitary product page, Ares the furniture one); the other
+   category lists it. The record names the second category in a new field.
+4. **The order**: "Data first (Recommended)". The records are completed before GPT designs: schema version 5 (`kind`
+   and `mounting` for furniture, the second category, a part's codes, what is included, a collection's configurations
+   and its palette by part), the digest taught Inda's code tables, Cielo's parts, Zebis's parts lines and Street's
+   configurations, and the four series digested again. Then the three designer messages of #57 are rewritten on that
+   data.
+
 ## D-112 · 2026-12-17 · The sanitary product page is approved as built, and is locked; the sanitary category is done
 
 **Decided.** The sanitary product page is approved as it was built: pull request #55, "Sanitary product page from

@@ -1,5 +1,15 @@
 # State
 
+Updated 2026-12-17 at 09:10 Athens time, on the branch `furniture-exploration`: the owner asked "Lets do an exploration
+phase first for bathroom furniture to decide the best architecture". It is written:
+`docs/design/explore/furniture.md`, with five decisions for him (what a furniture product is; one bathroom-piece
+engine for sanitary and furniture; a vanity in both categories; Antonio Lupi Street; data first or designs first).
+He answered (D-113): one product type with four kinds (unit, top,
+composition, module), Street's configurations as a table; a furniture product template of its own; a unit with a
+washbasin in both categories; the data first. Next is the furniture data step: schema 5 and the digest, then the four
+series again; then the designer messages of #57 are rewritten. The paragraph below is the state before it, kept as
+written.
+
 Updated 2026-12-17 at 08:40 Athens time, on the branch `sanitary-product-lock`: **the sanitary product page is
 approved and locked** (D-112), and with it the whole sanitary category (D-102, D-110, D-112). The owner merged #55 at
 08:27 and wrote "Ok merged". This branch pins `docs/locks/sanitary-product.md` at version 1: its document, the
@@ -834,11 +844,12 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner merges the sanitary product page's lock** (D-112). The points of D-111 (3 and 5) wait for his word: an
-   editorial opening finish (Agave) would be a new field.
-2. **Furniture's three families**, rows 5 to 7 of `docs/design/CATEGORIES_PLAN.md`: GPT designs, Claude builds and
-   locks; the furniture product's pieces by part can take the same `preview` (D-111). On the first host: deploy in the
-   runbook's order, `wp afd import`, `wp afd verify`, measure, and hook the page cache (question 48).
+1. **The furniture data step** (D-113): schema version 5 (furniture `kind` and `mounting`, a second category, a part's
+   codes, what is included, a collection's configurations and its palette by part); the digest taught Inda's code
+   tables, Cielo's parts, Zebis's parts lines and Street's configurations; the four series digested again; the
+   categories listing a unit in both. In its own pull request.
+2. **The designer messages rewritten** on that data (#57 closed or replaced), then GPT designs, Claude builds and locks
+   the three furniture families one at a time. The points of D-111 (3 and 5) still wait for his word.
 3. **Wall panels**, then the rest of the owner's order (D-092); designs can run ahead of builds.
 
 Also waiting: the open points of the tap collection (D-058, below), the taps category (D-068), the tile product
