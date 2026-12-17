@@ -77,22 +77,6 @@
       "bytes": 4931,
       "sha256": "5a8ad9daae21b590d1bbad06cbd4734c2b2365d76bcf3b1a834b07207a5429b5"
     },
-    "search-cards-el.json": {
-      "bytes": 222266,
-      "sha256": "6118ec63eb5d060e0163a6d21225f683db16187860f5d8f5796a5c49ebef7174"
-    },
-    "search-cards-en.json": {
-      "bytes": 207131,
-      "sha256": "939596dd11dab675400a63c5bee132682b8acc4004102e3e3189e9e14e7a060c"
-    },
-    "search-el.json": {
-      "bytes": 58971,
-      "sha256": "eb49aee42277acb383d1288a2c35c828088f75a4b2877c360be396b6720073a0"
-    },
-    "search-en.json": {
-      "bytes": 49274,
-      "sha256": "f2c0d0ddb6d1bd683c9e24441413cd2ebd17bf1163ad93bb3ed54651a002316b"
-    },
     "shell-el.json": {
       "bytes": 8328,
       "sha256": "cb05005bc17b40851b501c9babef7220fe893a31decbd6bb1d18b17d0a259b47"

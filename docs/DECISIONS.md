@@ -9,7 +9,52 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
-## D-113 · 2026-12-17 · Bathroom furniture: four kinds of product, its own template, units in both categories, data first
+## D-116 · 2026-12-18 · The site search answers from the records, on the server
+
+**Decided by the owner**, on the audit of 17 December 2026, which found that the search read a static document of 154
+entries exported from the Node site on 11 December (`data/search-<lang>.json`) while the catalogue holds 1,247 records,
+so that no record added since could be found. He asked: "Can you spawn a swarm of opus subagents to correct and improve
+everything?" (17 December 2026, 23:30 Athens), chose the workstream "Frame, home and search", one pull request for it,
+and "keeping today's look". The search has no proposal: "A page the owner wants kept as it stands needs no designer"
+(`docs/page-workflow.md`, step 1). Its specification is `docs/design/pages/SEARCH.md`, its draft lock
+`docs/locks/search.md`.
+
+1. **A table the import prepares.** `wp afd import` (and `wp afd retire`) builds `{prefix}afd_search` after the listing
+   tables, by their rule: one row per record and language it publishes, with its kind, its place in the results'
+   order (brands, collections, products, showrooms, each by `order`, name, id), its name, its line, its address, its
+   text as the search compares it and the few values its result card prints; built only when its fingerprint changes,
+   written beside the build in use, checked, published by one write of the option `afd_search_state`. It is not a
+   source: `wp afd search build --force` makes it again. `wp afd search status` says where it stands; `wp afd verify`
+   fails when it is out of date or misses a published collection, product or showroom.
+2. **The Node site's matcher, in PHP.** The rules of `lib/search/` (accents and case folded, «ς» as «σ», Greek and
+   English stems, codes by their look-alike letters, the keyboard's other layout, the owner's synonyms) are written
+   again in the plugin's `inc/search/text.php`. The database compares each word's reading with every row's text: a
+   scan of the prepared table, as `docs/rules/performance.md` allows for "the tables the import prepares", and three
+   queries per answer whatever the number of words. Held to the Node site's answers on the old document: 1,084 queries
+   in both languages, no difference.
+3. **What an entry holds.** As the Node site's document did (`lib/content/resolve/indexes.ts`, `lib/search/words.ts`):
+   a product is also found by its collection's name, its summary, its category's and sub-categories' names and the
+   names of its documented own finishes; a collection by its summary and its category's names. Extended to the two
+   showrooms (point 6).
+4. **One road for the site's files.** `content/site/navigation.json`, `settings.json` and `synonyms.json` are read by
+   `wp afd import` (the import type `site`) into the option `afd_site`, with their hash; `wp afd verify` fails when
+   WordPress does not hold them as they stand. The search reads the synonyms from there; the frame will read the other
+   two.
+5. **The route and the page.** `GET /wp-json/afd/v1/search` answers the header's and the menu's fields: the first eight
+   and the count, public, bounded (48 at most), with the build as `v`. The results page `/search/?q=…` prints its
+   results in the first HTML with plain links, in the markup `search-page.js` drew: it works with script off. A group
+   prints 24 results (the budgets' `search` batch), its first eight and the rest behind «Εμφάνιση όλων (n)», then a
+   plain link to its next page `?q=…&kind=…&pg=n`. A page with a query is `noindex`. The hand-written
+   `assets/js/search.js` replaces the generated `gen/search.js`; `search-page.js` is no longer needed; both are
+   deleted, and `scripts.json` no longer names them. The four static files leave `data/`: the pack's health check reads
+   only the sizes of the files `manifest.json` lists under `files`, so their four entries were taken out of that list
+   and nothing else of the manifest changed (its record of the export's source files, `catalogue.sourceFiles`, is kept
+   as it was).
+6. **Awaiting the owner** (`docs/design/pages/SEARCH.md`, "Not decided"): the showrooms are found, under the word
+   «Showroom»; a collection's card counts its products only (the pack's second count, whose word the Node site chose
+   by category, is left out rather than guessed); a group longer than 24 is paged.
+
+: four kinds of product, its own template, units in both categories, data first
 
 **Decided by the owner**, after the exploration he asked for ("Lets do an exploration phase first for bathroom
 furniture to decide the best architecture"; `docs/design/explore/furniture.md`, #58), in answer to four questions:

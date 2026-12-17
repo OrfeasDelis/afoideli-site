@@ -96,8 +96,6 @@
       return messagesData;
     });
   const shell = () => dataFile(`shell-${LANG}.json`).then((value) => (value !== null && typeof value === "object" ? value : {}));
-  /** The address of the language's search document, as the theme serves the pack's copy of /search/index/<version>. */
-  const searchDocumentHref = () => `${DATA}/search-${LANG}.json${VERSION === "" ? "" : `?v=${encodeURIComponent(VERSION)}`}`;
 
   // The site's words: next-intl's ICU messages, the forms the site uses: {name}, {count, plural, =n {…} one {…} other
   // {…}} with #, apostrophe quoting, and <tag>…</tag> for rich text.
@@ -796,20 +794,12 @@
   });
 
   // ------------------------------------------------------------------------------------------------------------------
-  // The search field with its picks (components/shell/SearchPicks): a combobox over the search document, loaded the
-  // first time the field is focused or typed in.
-
-  const preparedDocuments = new WeakMap();
-  function preparedOf(document) {
-    let prepared = preparedDocuments.get(document);
-    if (prepared === undefined) {
-      prepared = AFD.lib.search.prepareSearch(document);
-      preparedDocuments.set(document, prepared);
-    }
-    return prepared;
-  }
+  // The search field with its picks (components/shell/SearchPicks): a combobox whose picks the server finds over every
+  // published record (AFD.lib.search, search.js; the plugin's search route, D-116), asked once typing pauses.
 
   const KIND_KEYS = { brand: "kindBrand", collection: "kindCollection", product: "kindProduct" };
+  /** The word of a kind under a pick: the shell's, and the common word «Showroom» for the kind the shell has none for. */
+  const kindWord = (kind) => (kind === "showroom" ? t("site.common.showroom") : t(`site.shell.${KIND_KEYS[kind]}`));
   let picksInstances = 0;
 
   /**
@@ -819,7 +809,6 @@
   function searchPicks({ id, placeholder, light = false, onOpen, onEscape }) {
     const lib = AFD.lib.search;
     const results = `${LANG === "en" ? "/en" : ""}/search`;
-    const href = searchDocumentHref();
     const listId = `${id}-picks`;
     picksInstances += 1;
     const instance = `afd-p${picksInstances}`;
@@ -829,8 +818,10 @@
     let active = -1;
     let destroyed = false;
     let options = [];
-    const known = lib && typeof lib.loadedSearchDocument === "function" ? lib.loadedSearchDocument(href) : null;
-    let load = known === null ? { status: "idle" } : { status: "ready", document: known };
+    // What the field shows: the answer to the last query asked, until the answer to the next one comes.
+    let state = { status: "idle", answer: null };
+    let asked = 0;
+    let pause = 0;
 
     const input = h("input", {
       id,
@@ -846,25 +837,33 @@
     const root = h("div", { class: light ? "header-search-field is-light" : "header-search-field" }, h("label", { for: id, class: "sr-only" }, label), input, status);
     let list = null;
 
-    function want() {
-      if (!lib || load.status === "ready" || load.status === "loading") return;
-      load = { status: "loading" };
-      lib.loadSearchDocument(href).then(
-        (document) => {
-          load = { status: "ready", document };
-          if (!destroyed) render();
-        },
-        () => {
-          load = { status: "failed" };
-          if (!destroyed) render();
-        },
-      );
+    function want(query) {
+      w.clearTimeout(pause);
+      if (!lib || !lib.isAsking(query)) {
+        asked += 1;
+        state = { status: "idle", answer: null };
+        return;
+      }
+      const ticket = (asked += 1);
+      const send = () =>
+        lib.ask(query).then(
+          (answer) => {
+            if (destroyed || ticket !== asked) return;
+            state = { status: "ready", answer, query };
+            render();
+          },
+          () => {
+            if (destroyed || ticket !== asked) return;
+            state = { status: "failed", answer: null, query };
+            render();
+          },
+        );
+      if (state.status === "idle") state = { status: "loading", answer: null };
+      pause = w.setTimeout(send, lib.PAUSE_MS);
     }
 
     function optionsNow() {
       if (!lib) return { state: { status: "idle", answer: null }, options: [] };
-      const state =
-        load.status === "ready" ? { status: "ready", answer: lib.findPicks(preparedOf(load.document), value) } : { status: load.status, answer: null };
       return { state, options: lib.pickOptions(state, value, results) };
     }
 
@@ -884,7 +883,7 @@
           const target = lib.optionHref(option);
           const link = h("a", { id: optionId(position), role: "option", "aria-selected": position === active ? "true" : "false", tabindex: "-1", href: url(target) });
           if (option.kind === "pick") {
-            append(link, [h("span", {}, option.entry.name), h("small", {}, lib.pickLine(t(`site.shell.${KIND_KEYS[option.entry.kind]}`), option.entry))]);
+            append(link, [h("span", {}, option.entry.name), h("small", {}, lib.pickLine(kindWord(option.entry.kind), option.entry))]);
           } else {
             append(link, [h("span", {}, t("site.shell.searchAll")), " ", option.total === null ? null : h("small", {}, String(option.total))]);
           }
@@ -903,6 +902,8 @@
         list.remove();
         list = null;
       }
+      // While the answer to what is typed now is on its way, the last answer stays and nothing new is announced.
+      if (asking && state.query !== value) return;
       const none = asking && state.status === "ready" && state.answer.total === 0;
       const words = asking && state.status === "ready" ? (none ? t("site.shell.searchNone") : t("site.shell.searchResults", { count: state.answer.total })) : "";
       setAttr(status, "class", none ? "header-picks fb-search-none" : "sr-only");
@@ -910,7 +911,7 @@
     }
 
     function change(next) {
-      want();
+      want(next);
       active = -1;
       value = next;
       if (input.value !== next) input.value = next;
@@ -918,7 +919,6 @@
       render();
     }
 
-    input.addEventListener("focus", want);
     input.addEventListener("input", () => change(input.value));
     input.addEventListener("keydown", (event) => {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
@@ -949,6 +949,7 @@
       input,
       destroy() {
         destroyed = true;
+        w.clearTimeout(pause);
       },
     };
   }

@@ -1,5 +1,5 @@
 {
-  "core": ["gen/enquiry.js", "gen/saved-list.js", "gen/search.js", "core.js", "gen/pictures.js", "pictures.js"],
+  "core": ["gen/enquiry.js", "gen/saved-list.js", "search.js", "core.js", "gen/pictures.js", "pictures.js"],
   "islands": {
     "Hero": ["home.js"],
     "BrandLine": ["home.js"],
@@ -16,8 +16,5 @@
     "ItacaConfigurator": ["gen/parts.js", "parts.js", "gen/configurator.js", "configurator.js"],
     "OctoXConfigurator": ["gen/parts.js", "parts.js", "gen/configurator.js", "configurator.js"],
     "LiveEnquiryForm": ["enquiry-form.js"]
-  },
-  "keys": {
-    "/search": ["search-page.js"]
   }
 }

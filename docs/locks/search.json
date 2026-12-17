@@ -1,0 +1,40 @@
+{
+  "id": "search",
+  "title": "Site search",
+  "state": "draft",
+  "version": 0,
+  "lockedOn": null,
+  "decision": null,
+  "specification": "docs/design/pages/SEARCH.md",
+  "records": null,
+  "layout": {
+    "files": [
+      "web/wp-content/plugins/afoideli-core/inc/search/entries.php",
+      "web/wp-content/themes/afoideli/inc/search.php",
+      "web/wp-content/themes/afoideli/assets/js/search.js"
+    ],
+    "slots": []
+  },
+  "fields": [],
+  "collect": [],
+  "publish": {
+    "requires": []
+  },
+  "page": {
+    "type": "search",
+    "initial": [
+      "the pack's hero with the count and the query, the field holding the query",
+      "for each group found (brands, collections, products, showrooms) its first 24 cards (config/budgets.json, batch)",
+      "a plain link to the next page of each longer group"
+    ],
+    "onDemand": [
+      "the header's and the menu's picks: the first eight and the count, from GET /wp-json/afd/v1/search, once typing pauses"
+    ],
+    "tests": [
+      "tests/php/search.test.php",
+      "tests/wp/suites/search.mjs"
+    ]
+  },
+  "pins": {},
+  "history": []
+}
