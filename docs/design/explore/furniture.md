@@ -3,8 +3,10 @@
 Asked by the owner on 17 December 2026, after the sanitary category was locked (D-112): "Lets do an exploration phase
 first for bathroom furniture to decide the best architecture". This file sets out how the four makers sell their
 furniture, what the records hold of it, how others present it, the architectures that would fit, and the decisions
-they need from him. Nothing here is decided until he says so; then each decision gets its entry in `docs/DECISIONS.md`
-and the designer messages of `docs/design/CATEGORIES_PLAN.md` (5 to 7, #57) are rewritten to match.
+they need from him. **Decided on 17 December 2026 (D-113):** one product type with four kinds, a
+configured system's configurations as rows of its collection; a furniture product page of its own (not the sanitary
+engine); a unit with a washbasin listed in both categories; the data first, then the designs. Section 5 keeps the
+questions as they were put.
 
 **Read for it.** The collected files of Inda Testadura, Zebis Smile, Antonio Lupi Street (and Collage), Ceramica Cielo
 Ares and Ermes (`scraping/*/data/collected.json`, their notes), the 5 collection and 43 product records,
