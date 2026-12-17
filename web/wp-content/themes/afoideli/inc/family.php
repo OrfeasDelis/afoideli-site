@@ -40,6 +40,7 @@ defined( 'ABSPATH' ) || exit;
  *     @type callable|null $missing ( $request ): bool, whether a request the route did not answer is Not found rather
  *                                  than WordPress's own page (a page past a sequence's end).
  *     @type string        $style   The sheet, relative to the theme; default assets/css/<id>.css.
+ *     @type string|null   $after   Another family whose sheet comes first, this one's built on it; null for none.
  *     @type string        $script  The script, relative to the theme; default assets/js/<id>.js.
  *     @type bool          $listing Whether the shared listing client (assets/js/catalogue-listing.js) comes first.
  *     @type string|null   $keep    Where a selection is kept in the other language's link: the text after its query
@@ -54,6 +55,7 @@ function afoideli_family_register( $id, $spec = array() ) {
 			'page'    => null,
 			'missing' => null,
 			'style'   => 'assets/css/' . $id . '.css',
+			'after'   => null,
 			'script'  => 'assets/js/' . $id . '.js',
 			'listing' => false,
 			'keep'    => null,
@@ -86,9 +88,16 @@ function afoideli_family_register( $id, $spec = array() ) {
 	add_action(
 		'wp_enqueue_scripts',
 		static function () use ( $id, $spec ) {
-			if ( afoideli_family_is_current( $id ) ) {
-				wp_enqueue_style( 'afoideli-' . $id, get_template_directory_uri() . '/' . $spec['style'], array( 'afoideli-menu' ), afoideli_asset_version( $spec['style'] ) );
+			if ( ! afoideli_family_is_current( $id ) ) {
+				return;
 			}
+			$before = 'afoideli-menu';
+			if ( null !== $spec['after'] ) {
+				$sheet = 'assets/css/' . $spec['after'] . '.css';
+				wp_enqueue_style( 'afoideli-' . $spec['after'], get_template_directory_uri() . '/' . $sheet, array( $before ), afoideli_asset_version( $sheet ) );
+				$before = 'afoideli-' . $spec['after'];
+			}
+			wp_enqueue_style( 'afoideli-' . $id, get_template_directory_uri() . '/' . $spec['style'], array( $before ), afoideli_asset_version( $spec['style'] ) );
 		},
 		21
 	);
@@ -528,6 +537,28 @@ function afoideli_family_list_items( $entries, $offset ) {
 }
 
 /**
+ * The ItemList of a category page's collections, as its main entity: each collection by its maker and name, numbered
+ * from the slice's offset, of the list's whole count.
+ *
+ * @param array $view { cards: { brand: { name }, name, path }[], offset, total } of the family's model.
+ * @return array
+ */
+function afoideli_family_collection_list( $view ) {
+	$entries = array();
+	foreach ( $view['cards'] as $card ) {
+		$entries[] = array(
+			'name' => $card['brand']['name'] . ' ' . $card['name'],
+			'path' => $card['path'],
+		);
+	}
+	return array(
+		'@type'           => 'ItemList',
+		'numberOfItems'   => $view['total'],
+		'itemListElement' => afoideli_family_list_items( $entries, $view['offset'] ),
+	);
+}
+
+/**
  * The structured data of a page: its nodes in one graph.
  *
  * @param array $nodes The graph's nodes, in order.
@@ -811,6 +842,95 @@ function afoideli_family_posts( $post_type, $key, $value, $lang = null ) {
 			)
 		)
 	);
+}
+
+/**
+ * A category's term in a language, by its id ("tiles", "tiles/stone"); null when it has none. Kept for the request.
+ *
+ * @param string $uid  A category's id, or "<category>/<sub>".
+ * @param string $lang "el" or "en".
+ * @return WP_Term|null
+ */
+function afoideli_family_term( $uid, $lang ) {
+	static $found = array();
+	$key = $lang . ':' . $uid;
+	if ( array_key_exists( $key, $found ) ) {
+		return $found[ $key ];
+	}
+	$found[ $key ] = null;
+	if ( ! taxonomy_exists( 'afd_category' ) ) {
+		return null;
+	}
+	$terms         = get_terms(
+		array(
+			'taxonomy'   => 'afd_category',
+			'hide_empty' => false,
+			'number'     => 1,
+			'lang'       => '',
+			'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+				array(
+					'key'   => '_afd_uid',
+					'value' => $uid,
+				),
+				array(
+					'key'   => '_afd_lang',
+					'value' => $lang,
+				),
+			),
+		)
+	);
+	$found[ $key ] = is_array( $terms ) && isset( $terms[0] ) && $terms[0] instanceof WP_Term ? $terms[0] : null;
+	return $found[ $key ];
+}
+
+/**
+ * A category's sub-categories in the term's language, in their order: id → { id, name, [short,] order, term }.
+ *
+ * @param WP_Term $category The category's term.
+ * @param string  $id       The category's id.
+ * @param bool    $short    Whether each carries its name in a line of sub-categories (`_afd_short`, D-095).
+ * @return array<string, array>
+ */
+function afoideli_family_subs( $category, $id, $short = false ) {
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'afd_category',
+			'hide_empty' => false,
+			'parent'     => (int) $category->term_id,
+			'lang'       => '',
+		)
+	);
+	$subs = array();
+	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+		if ( ! $term instanceof WP_Term ) {
+			continue;
+		}
+		$uid = (string) get_term_meta( $term->term_id, '_afd_uid', true );
+		if ( ! str_starts_with( $uid, $id . '/' ) ) {
+			continue;
+		}
+		$sub = substr( $uid, strlen( $id ) + 1 );
+		if ( '' === $sub || ! preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $sub ) ) {
+			continue;
+		}
+		$subs[ $sub ] = array(
+			'id'   => $sub,
+			'name' => $term->name,
+		);
+		if ( $short ) {
+			$line                  = trim( (string) get_term_meta( $term->term_id, '_afd_short', true ) );
+			$subs[ $sub ]['short'] = '' !== $line ? $line : $term->name;
+		}
+		$subs[ $sub ]['order'] = (int) get_term_meta( $term->term_id, '_afd_order', true );
+		$subs[ $sub ]['term']  = $term;
+	}
+	uasort(
+		$subs,
+		static function ( $a, $b ) {
+			return $a['order'] <=> $b['order'] ?: strcmp( $a['id'], $b['id'] );
+		}
+	);
+	return $subs;
 }
 
 /**
