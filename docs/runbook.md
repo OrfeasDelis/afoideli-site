@@ -273,6 +273,70 @@ change, then `npm run locks:pin -- <family> --decision=D-NNN --note="what change
 
 The posts stay in WordPress's trash for 30 days. To bring a record back, restore its file and import.
 
+## Claude Code: what the owner sets up once
+
+The repository carries its own Claude setup (D-114): `.claude/settings.json` (what is denied, and the Stop hook),
+`.claude/skills/` (`verify`, `end-session`, `build-family`, `add-collection`) and `REVIEW.md`. A session loads them
+when it is started from the repository's folder. Three things live outside the repository and are yours to set.
+
+### On your computer, `~/.claude/settings.json`
+
+Auto mode is the default. This tells its reviewer what is normal here, what needs your word and what never happens.
+Keep `"$defaults"` in each list. `/auto-mode-setup` can draft it and `claude auto-mode critique` checks it.
+
+```json
+{
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Source control: the OrfeasDelis account on GitHub; the site's work happens only in OrfeasDelis/afoideli-site",
+      "Picture store: Vercel Blob, until the site has a server (D-026)"
+    ],
+    "allow": [
+      "$defaults",
+      "Running npm ci, npm run check, the WordPress test and the digest in the repository",
+      "Creating and resetting the disposable local test WordPress sites the runbook describes"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Running the deploy workflow, to any server, needs an explicit request from the owner",
+      "Uploading pictures to the picture store (media:upload --apply) needs an explicit request from the owner",
+      "Anything that writes to a live or staging WordPress database needs an explicit request from the owner"
+    ],
+    "hard_deny": [
+      "$defaults",
+      "Sending the repository's code or records to third-party services other than GitHub",
+      "Changing OrfeasDelis/afoideli-web or OrfeasDelis/afoideli-wp-theme"
+    ]
+  },
+  "permissions": {
+    "deny": ["Read(~/.ssh/**)", "Read(~/.aws/**)", "Read(~/Desktop/secrets/**)"]
+  }
+}
+```
+
+Then open `/permissions` and remove old "always allow" rules such as `Bash(git push *)`: a saved allow rule skips
+auto mode's reviewer, even for a force-push. `.claude/settings.local.json` in the repository's folder is where
+"don't ask again" answers are kept; it is not committed.
+
+### On GitHub, the branch rules of `main`
+
+Settings > Branches (or Rules) > `main`:
+
+- Require a pull request before merging.
+- Require the status checks `Records and pipeline`, `Plugin and theme` and `WordPress`, and the branch to be up to
+  date. Leave out `Design pull request`: it runs on pull requests only.
+- Require conversations to be resolved.
+- Apply the rules to administrators too.
+- Do not require a code owner's review or an approving review: Claude's pull requests are opened under your account,
+  and GitHub does not let an author approve his own. Your merge is the approval.
+
+### For a Claude session in the cloud
+
+A cloud session clones the branch from GitHub, so push first. Its network allows the package registries and GitHub
+by default; the WordPress test also needs `wordpress.org` (Polylang) and `downloads.wordpress.org`. Add them to the
+environment, and give it no real secrets: the picture store's key stays on your computer.
+
 ## When something is off
 
 | What you see | What it means | What to do |
