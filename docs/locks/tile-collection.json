@@ -2,7 +2,7 @@
   "id": "tile-collection",
   "title": "Tile collection page",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-13",
   "decision": "D-115",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
@@ -228,7 +228,7 @@
     "web/wp-content/themes/afoideli/views/tile-collection.php": "5b9aa5433ffb2852a6a49c5ccf648f901daccc2b0b0c2d43ce4ae4be00843550",
     "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "ee80a079916f5afbbb0a1870cd9a9400e423e0c555e3423994fb6ad0612cb30d",
     "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "39df6290943250d8b0eed0e8e6ec466e04107350d2e33ee88763d951e99fb7e2",
-    "web/wp-content/themes/afoideli/inc/family.php": "7cc3f4f34af467639478f84ec996ff8bd0637f4a33f5af87aa8e46839b3b2e73"
+    "web/wp-content/themes/afoideli/inc/family.php": "3f03b70c08a7e8b87ecfb05c958aab85dcc1e6a809d7f9d6efc08c1f7637fbb5"
   },
   "history": [
     {
@@ -260,6 +260,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "the base gains what the category families share: a category's term and sub-categories, the collections' list in the structured data, a sheet built on another family's; pages unchanged"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "the base gains a list joined as a sentence; pages unchanged"
     }
   ]
 }

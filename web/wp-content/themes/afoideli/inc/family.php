@@ -1069,6 +1069,22 @@ function afoideli_family_sequence_langs( $model, $view ) {
 }
 
 /**
+ * A list joined as a sentence: "a, b και c" / "a, b and c".
+ *
+ * @param string[] $items The items.
+ * @param string   $and   The word before the last: "και", "and".
+ * @return string
+ */
+function afoideli_family_series( $items, $and ) {
+	$items = array_values( $items );
+	if ( count( $items ) < 2 ) {
+		return implode( '', $items );
+	}
+	$last = array_pop( $items );
+	return implode( ', ', $items ) . ' ' . $and . ' ' . $last;
+}
+
+/**
  * A count in words: the label's form for one, else for many, with the number.
  *
  * @param array<string, string> $labels The family's words.
