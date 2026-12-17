@@ -238,11 +238,7 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 	$id        = (string) $record['id'];
 	$prefix    = 'en' === $lang ? '/en' : '';
 	$path      = $prefix . '/collections/' . $record['slug'];
-	$brand_rec = afoideli_record( 'brand', (string) $record['brand'] );
-	$brand     = array(
-		'name' => is_array( $brand_rec ) && isset( $brand_rec['name'] ) ? (string) $brand_rec['name'] : (string) $record['brand'],
-		'path' => $prefix . '/brands/' . ( is_array( $brand_rec ) && isset( $brand_rec['slug'] ) ? $brand_rec['slug'] : $record['brand'] ),
-	);
+	$brand     = afoideli_family_brand( $record['brand'], $prefix );
 	$category = afoideli_family_category_name( (string) $record['category'], $lang );
 
 	$model = array(

@@ -678,10 +678,9 @@ function afoideli_sancol_title( $model ) {
  */
 function afoideli_sancol_head( $model, $frame ) {
 	$record      = $model['record'];
-	$seo         = is_array( $record['seo'] ?? null ) ? $record['seo'] : array();
-	$title       = afoideli_family_text( $seo['title'] ?? '', $model['lang'] );
+	$title       = afoideli_family_seo( $record, 'title', $model['lang'] );
 	$title       = '' !== $title && 1 === $model['number'] ? $title : afoideli_sancol_title( $model );
-	$description = afoideli_family_text( $seo['description'] ?? '', $model['lang'] );
+	$description = afoideli_family_seo( $record, 'description', $model['lang'] );
 	if ( '' === $description ) {
 		$description = $model['summary'];
 	}

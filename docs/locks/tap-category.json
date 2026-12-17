@@ -2,7 +2,7 @@
   "id": "tap-category",
   "title": "Taps category page",
   "state": "locked",
-  "version": 3,
+  "version": 4,
   "lockedOn": "2026-12-14",
   "decision": "D-115",
   "specification": "docs/design/pages/TAP_CATEGORY.md",
@@ -85,8 +85,8 @@
     "docs/locks/tap-category.md": "0993418947be98e9b3dcb2bad30dd92055b16702bd9aafb6e3a75a9a81e93d5e",
     "docs/design/pages/TAP_CATEGORY.md": "a994e2227e6659a0216a79970a6777cc928a546a6472803b90a7aa585455ecf9",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "a9402b5a823a450e046095127488e1963ff5e5d3cda98032dba6f1253587b6a4",
-    "web/wp-content/themes/afoideli/inc/tap-category.php": "3e49e6fd4ded353cce362574a7ccba859f25cf908ee36661913405a2761a04d6",
-    "web/wp-content/themes/afoideli/views/tap-category.php": "5541c3748abf74b161be62721944ac07097176f716330da933c4f62a2a351a75",
+    "web/wp-content/themes/afoideli/inc/tap-category.php": "1cc2e8c573fd1bb255cc14e78b7e0840e03a9e04a3b7586f9ed462dd6d48ad20",
+    "web/wp-content/themes/afoideli/views/tap-category.php": "b49b3c2299aee2ba259b937376e820333f77480d6ac6b1a920462c897d09e829",
     "web/wp-content/themes/afoideli/views/tap-category-card.php": "46ab3c7728088af4f5cd2eec7ac31d09e51604d8286ce7b77e92427b6105a187",
     "web/wp-content/themes/afoideli/assets/css/tap-category.css": "692256b03b1716f5c2c02f15c4371d43cda484003b36609ed0dc6320ae6dc9be",
     "web/wp-content/themes/afoideli/assets/js/tap-category.js": "8b59203692642ed762a081b1d0dcdad659ac6420f6f6227cd614598a3b48addb"
@@ -109,6 +109,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "built on the shared base (inc/family.php): page, head, structured data, listing helpers and hooks; pages unchanged"
+    },
+    {
+      "version": 4,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
     }
   ]
 }

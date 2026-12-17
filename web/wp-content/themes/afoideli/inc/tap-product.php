@@ -568,11 +568,7 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 	$name      = (string) $record['name'];
 	$prefix    = 'en' === $lang ? '/en' : '';
 	$path      = $prefix . '/products/' . $record['slug'];
-	$brand_rec = afoideli_record( 'brand', (string) $record['brand'] );
-	$brand     = array(
-		'name' => is_array( $brand_rec ) && isset( $brand_rec['name'] ) ? (string) $brand_rec['name'] : (string) $record['brand'],
-		'path' => $prefix . '/brands/' . ( is_array( $brand_rec ) && isset( $brand_rec['slug'] ) ? $brand_rec['slug'] : $record['brand'] ),
-	);
+	$brand     = afoideli_family_brand( $record['brand'], $prefix );
 
 	// The collection, and its page where it is a published tap collection of this language.
 	$collection = is_string( $record['collection'] ?? null ) ? afoideli_record( 'collection', $record['collection'] ) : null;
@@ -851,14 +847,13 @@ function afoideli_tp_crumbs( $record, $lang, $prefix, $coll ) {
 function afoideli_tp_head( $model, $frame ) {
 	$record = $model['record'];
 	$lang   = $model['lang'];
-	$seo    = is_array( $record['seo'] ?? null ) ? $record['seo'] : array();
 	$coll   = null !== $model['coll'] ? $model['coll']['name'] : '';
 
-	$title = afoideli_family_text( $seo['title'] ?? '', $lang );
+	$title = afoideli_family_seo( $record, 'title', $lang );
 	if ( '' === $title ) {
 		$title = implode( ' · ', array_filter( array( $model['name'], $coll, $model['brand']['name'], $model['labels']['business'] ), 'strlen' ) );
 	}
-	$description = afoideli_family_text( $seo['description'] ?? '', $lang );
+	$description = afoideli_family_seo( $record, 'description', $lang );
 	if ( '' === $description ) {
 		$description = afoideli_tp_description( $model );
 	}
@@ -897,11 +892,8 @@ function afoideli_tp_head( $model, $frame ) {
  * @return string
  */
 function afoideli_tp_description( $model ) {
-	$plain = static function ( $text ) {
-		return trim( (string) preg_replace( '/\s+/u', ' ', str_replace( "\u{00A0}", ' ', (string) $text ) ) );
-	};
 	if ( '' !== $model['summary'] ) {
-		return $plain( $model['summary'] );
+		return afoideli_family_plain( $model['summary'] );
 	}
 	$parts = array( implode( ' · ', array_filter( array( $model['name'], $model['type'], null !== $model['coll'] ? $model['coll']['name'] : '', $model['brand']['name'] ), 'strlen' ) ) );
 	if ( null !== $model['reach'] ) {
@@ -914,7 +906,7 @@ function afoideli_tp_description( $model ) {
 	if ( array() !== $names ) {
 		$parts[] = $model['labels']['finishes'] . ': ' . implode( ', ', array_unique( $names ) );
 	}
-	return $plain( implode( '. ', $parts ) . '.' );
+	return afoideli_family_plain( implode( '. ', $parts ) . '.' );
 }
 
 /**

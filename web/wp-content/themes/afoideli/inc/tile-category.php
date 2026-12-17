@@ -585,7 +585,7 @@ function afoideli_tiles_model( $hit, $lang ) {
 			'sub'   => null === $look ? '' : $look['id'],
 		),
 		'example' => null !== $first ? sprintf( $labels['example'], $first['name'] ) : '',
-		'assist'  => afoideli_tiles_assist( $lang ),
+		'assist'  => afoideli_family_assist( $lang, AFOIDELI_TILES_CATEGORY ),
 	);
 }
 
@@ -607,45 +607,6 @@ function afoideli_tiles_brand( $id ) {
 		);
 	}
 	return $brands[ $id ];
-}
-
-/**
- * The assistance band under the lists, as the pack's own page of this category carries it: its title and sentence are
- * the site's settings (`assist.title`, `assist.body`), which the pack holds and WordPress does not import (D-064). At
- * the production stage a line that is still «[PLACEHOLDER] …» is left out (docs/rules/content.md). The link to the
- * contact page is the site's own words.
- *
- * @param string $lang "el" or "en".
- * @return array{title: string, body: string, action: string, path: string}
- */
-function afoideli_tiles_assist( $lang ) {
-	$band = array(
-		'title'  => '',
-		'body'   => '',
-		'action' => afoideli_word( $lang, 'ds.book', 'en' === $lang ? 'Book a visit' : 'Κλείστε ραντεβού' ),
-		'path'   => 'en' === $lang ? '/en/contact' : '/contact',
-	);
-	$page = afoideli_pack_page( $lang, '/categories/' . AFOIDELI_TILES_CATEGORY );
-	$main = is_array( $page ) && is_string( $page['main'] ?? null ) ? $page['main'] : '';
-	if ( preg_match( '#<aside class="ad-assist"\s*>(.*?)</aside\s*>#s', $main, $aside ) ) {
-		$plain = static function ( $html ) {
-			return trim( html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
-		};
-		if ( preg_match( '#<h2[^>]*>(.*?)</h2\s*>#s', $aside[1], $match ) ) {
-			$band['title'] = $plain( $match[1] );
-		}
-		if ( preg_match( '#<p[^>]*>(.*?)</p\s*>#s', $aside[1], $match ) ) {
-			$band['body'] = $plain( $match[1] );
-		}
-	}
-	if ( 'production' === afoideli_stage() ) {
-		foreach ( array( 'title', 'body' ) as $key ) {
-			if ( str_starts_with( $band[ $key ], '[PLACEHOLDER]' ) ) {
-				$band[ $key ] = '';
-			}
-		}
-	}
-	return $band;
 }
 
 // ------------------------------------------------------------------------------------------------- the head

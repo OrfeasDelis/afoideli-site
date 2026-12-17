@@ -9,7 +9,7 @@
  * its cards in the listing route's answers; afoideli_tcat_page() builds a page record of the shape of a page of the
  * pack (key, lang, head, css, pre, main, post, islands), which the router hands to views/pack-page.php. The frame is the
  * language's /__frame from the pack; `main` is views/tap-category.php; the assistance band under the lists is the one
- * the pack's own page of this category carries (afoideli_tcat_assist()). With the plugin inactive, its listing tables
+ * the pack's own page of this category carries (afoideli_family_assist()). With the plugin inactive, its listing tables
  * not built, or no term of the category in the language asked, nothing here answers and the pack's page stays.
  *
  * What the page lists is read from the shared listing system (D-103, D-104): the family's mapping in the plugin,
@@ -477,7 +477,7 @@ function afoideli_tcat_model( $hit, $lang ) {
 			'build' => (int) $list['build'],
 		),
 		'example' => null !== $first ? sprintf( $labels['example'], $first['reference'] ) : '',
-		'assist'  => afoideli_tcat_assist( $lang ),
+		'assist'  => afoideli_family_assist( $lang, AFOIDELI_TCAT_CATEGORY ),
 	);
 
 	// The save toggles of the cards this page prints, in the order they stand: the collections, then the products.
@@ -497,62 +497,7 @@ function afoideli_tcat_intro_text( $model ) {
 	if ( '' === $model['intro'] ) {
 		return '';
 	}
-	return sprintf( $model['intro'], afoideli_tcat_series( array_column( $model['brands'], 'name' ), $model['labels'] ) );
-}
-
-/**
- * A list joined as a sentence: "a, b και c" / "a, b and c". The items are given as they are to print.
- *
- * @param string[] $items  The items.
- * @param array    $labels afoideli_tcat_labels().
- * @return string
- */
-function afoideli_tcat_series( $items, $labels ) {
-	$items = array_values( $items );
-	if ( count( $items ) < 2 ) {
-		return implode( '', $items );
-	}
-	$last = array_pop( $items );
-	return implode( ', ', $items ) . ' ' . $labels['and'] . ' ' . $last;
-}
-
-/**
- * The assistance band under the lists, as the pack's own page of this category carries it: its title and sentence are
- * the site's settings (`assist.title`, `assist.body`), which the pack holds and WordPress does not import. At the
- * production stage a line that is still «[PLACEHOLDER] …» is left out (docs/rules/content.md). The link to the contact
- * page is the site's own words.
- *
- * @param string $lang "el" or "en".
- * @return array{title: string, body: string, action: string, path: string}
- */
-function afoideli_tcat_assist( $lang ) {
-	$band = array(
-		'title'  => '',
-		'body'   => '',
-		'action' => afoideli_word( $lang, 'ds.book', 'en' === $lang ? 'Book a visit' : 'Κλείστε ραντεβού' ),
-		'path'   => 'en' === $lang ? '/en/contact' : '/contact',
-	);
-	$page = afoideli_pack_page( $lang, '/categories/' . AFOIDELI_TCAT_CATEGORY );
-	$main = is_array( $page ) && is_string( $page['main'] ?? null ) ? $page['main'] : '';
-	if ( preg_match( '#<aside class="ad-assist"\s*>(.*?)</aside\s*>#s', $main, $aside ) ) {
-		$plain = static function ( $html ) {
-			return trim( html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
-		};
-		if ( preg_match( '#<h2[^>]*>(.*?)</h2\s*>#s', $aside[1], $match ) ) {
-			$band['title'] = $plain( $match[1] );
-		}
-		if ( preg_match( '#<p[^>]*>(.*?)</p\s*>#s', $aside[1], $match ) ) {
-			$band['body'] = $plain( $match[1] );
-		}
-	}
-	if ( 'production' === afoideli_stage() ) {
-		foreach ( array( 'title', 'body' ) as $key ) {
-			if ( str_starts_with( $band[ $key ], '[PLACEHOLDER]' ) ) {
-				$band[ $key ] = '';
-			}
-		}
-	}
-	return $band;
+	return sprintf( $model['intro'], afoideli_family_series( array_column( $model['brands'], 'name' ), $model['labels']['and'] ) );
 }
 
 // ------------------------------------------------------------------------------------------------- the head

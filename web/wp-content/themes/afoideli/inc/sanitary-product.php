@@ -1031,13 +1031,12 @@ function afoideli_sanprod_crumbs( $record, $lang, $prefix, $coll, $current ) {
 function afoideli_sanprod_head( $model, $frame ) {
 	$record = $model['record'];
 	$lang   = $model['lang'];
-	$seo    = is_array( $record['seo'] ?? null ) ? $record['seo'] : array();
 
-	$title = afoideli_family_text( $seo['title'] ?? '', $lang );
+	$title = afoideli_family_seo( $record, 'title', $lang );
 	if ( '' === $title ) {
 		$title = implode( ' · ', array_filter( array( $model['title'], $model['brand']['name'], $model['labels']['business'] ), 'strlen' ) );
 	}
-	$description = afoideli_family_text( $seo['description'] ?? '', $lang );
+	$description = afoideli_family_seo( $record, 'description', $lang );
 	if ( '' === $description ) {
 		$description = afoideli_sanprod_description( $model );
 	}
@@ -1077,11 +1076,8 @@ function afoideli_sanprod_head( $model, $frame ) {
  * @return string
  */
 function afoideli_sanprod_description( $model ) {
-	$plain = static function ( $text ) {
-		return trim( (string) preg_replace( '/\s+/u', ' ', str_replace( "\u{00A0}", ' ', (string) $text ) ) );
-	};
 	if ( '' !== $model['summary'] ) {
-		return $plain( $model['summary'] );
+		return afoideli_family_plain( $model['summary'] );
 	}
 	$line  = implode( ' · ', array_unique( array_filter( array( (string) ( $model['record']['name'] ?? '' ), $model['type'], null !== $model['coll'] ? $model['coll']['name'] : '', $model['brand']['name'] ), 'strlen' ) ) );
 	$parts = array( $line . '.' );
@@ -1091,7 +1087,7 @@ function afoideli_sanprod_description( $model ) {
 	if ( $model['finish_count'] > 0 ) {
 		$parts[] = $model['labels']['finish'] . ': ' . $model['finish_count'] . '.';
 	}
-	return $plain( implode( ' ', $parts ) );
+	return afoideli_family_plain( implode( ' ', $parts ) );
 }
 
 /**

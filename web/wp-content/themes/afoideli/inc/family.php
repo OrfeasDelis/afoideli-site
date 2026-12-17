@@ -689,9 +689,10 @@ function afoideli_family_text( $value, $lang ) {
 }
 
 /**
- * A number as the page writes it: a Greek decimal comma; text as it is.
+ * A number the site writes itself: the decimal comma in Greek, the point in English (docs/rules/content.md, units).
+ * A value stored as text is a maker's printed value and comes back as stored.
  *
- * @param mixed  $value A number or a text.
+ * @param mixed  $value A number, or a printed value.
  * @param string $lang  "el" or "en".
  * @return string
  */
@@ -707,11 +708,11 @@ function afoideli_family_number( $value, $lang ) {
 }
 
 /**
- * A measure in millimetres, the unit kept on the number's line.
+ * A thickness with its unit, joined by a non-breaking space. Text is shown as stored.
  *
- * @param mixed  $value A number, or a text that already holds its unit.
+ * @param mixed  $value A number of millimetres, or a printed value.
  * @param string $lang  "el" or "en".
- * @return string
+ * @return string "" when there is none.
  */
 function afoideli_family_mm( $value, $lang ) {
 	if ( is_string( $value ) ) {
@@ -722,9 +723,10 @@ function afoideli_family_mm( $value, $lang ) {
 }
 
 /**
- * A text whose numbers keep their units on their line: "20 mm" becomes "20&nbsp;mm".
+ * Joins a number and the unit after it with a non-breaking space (docs/rules/content.md: units take one). Nothing else
+ * of a printed value changes.
  *
- * @param string $text A text.
+ * @param string $text A printed value.
  * @return string
  */
 function afoideli_family_nbsp( $text ) {
@@ -732,10 +734,10 @@ function afoideli_family_nbsp( $text ) {
 }
 
 /**
- * A picture's address: one from outside as it is, a record's path under the pack's media base.
+ * The address of a picture of the store, from a record's site path ("/media/…"); an address is kept as it is.
  *
- * @param mixed $src A picture's `src`.
- * @return string "" for none.
+ * @param mixed $src A record's picture path.
+ * @return string "" when there is none.
  */
 function afoideli_family_media( $src ) {
 	if ( ! is_string( $src ) || '' === $src ) {
@@ -784,9 +786,51 @@ function afoideli_family_social_picture( $record, $lang ) {
 }
 
 /**
- * A key made of a text: lower case, letters, digits and dots, joined by hyphens.
+ * A record's maker as a page names and links it: its name, else its id; its page under /brands/.
+ *
+ * @param string $id     The brand's id, as the record names it.
+ * @param string $prefix "" or "/en".
+ * @return array{name: string, path: string}
+ */
+function afoideli_family_brand( $id, $prefix ) {
+	$brand = afoideli_record( 'brand', (string) $id );
+	return array(
+		'name' => is_array( $brand ) && isset( $brand['name'] ) ? (string) $brand['name'] : (string) $id,
+		'path' => $prefix . '/brands/' . ( is_array( $brand ) && isset( $brand['slug'] ) ? $brand['slug'] : $id ),
+	);
+}
+
+/**
+ * A text the record gives a search engine (`seo.title`, `seo.description`) in one language; "" where it gives none.
+ *
+ * @param array  $record A record.
+ * @param string $key    "title" or "description".
+ * @param string $lang   "el" or "en".
+ * @return string
+ */
+function afoideli_family_seo( $record, $key, $lang ) {
+	return afoideli_family_text( is_array( $record['seo'] ?? null ) ? ( $record['seo'][ $key ] ?? '' ) : '', $lang );
+}
+
+/**
+ * A text on one line: every run of spaces, line ends and non-breaking spaces made one space, none at either end.
  *
  * @param string $text A text.
+ * @return string
+ */
+function afoideli_family_plain( $text ) {
+	return trim( (string) preg_replace( '/\s+/u', ' ', str_replace( "\u{00A0}", ' ', (string) $text ) ) );
+}
+
+/**
+ * The key of a printed value in a selection's address (`siz`, `thk`): lower case, every run of characters other than
+ * a-z, 0-9 and "." made one "-", none at either end. «60x120 cm» gives 60x120-cm, «20 mm» 20-mm. The site's addresses
+ * allow a query only keys of one to three letters and values of A-Z, a-z, 0-9, ".", "_" and "-" (inc/enquiry/rules.php),
+ * so a printed value with a space, a comma or an inch mark cannot travel as it is printed. The server derives the key
+ * and prints it into the page; the script never derives one. A thickness's key is made from its English text
+ * («8.5 mm»), so that it is the same in both languages.
+ *
+ * @param string $text A printed value.
  * @return string
  */
 function afoideli_family_key( $text ) {
@@ -794,9 +838,10 @@ function afoideli_family_key( $text ) {
 }
 
 /**
- * A file's key, from its English label: what a request names it by.
+ * A file's key in `?doc=`: the slug of its English label («sensiterre-catalogue»), cut to the 60 characters an
+ * address's value may hold.
  *
- * @param array $file A file of the record.
+ * @param array $file A file of the record's `downloads`.
  * @return string
  */
 function afoideli_family_file_key( $file ) {
@@ -1085,6 +1130,44 @@ function afoideli_family_series( $items, $and ) {
 }
 
 /**
+ * The assistance band under a category's lists: the title and sentence of the band the pack's own page of the category
+ * carries, with the action to book a visit. A placeholder is left out at the production stage.
+ *
+ * @param string $lang     "el" or "en".
+ * @param string $category The category's id.
+ * @return array{title: string, body: string, action: string, path: string}
+ */
+function afoideli_family_assist( $lang, $category ) {
+	$band = array(
+		'title'  => '',
+		'body'   => '',
+		'action' => afoideli_word( $lang, 'ds.book', 'en' === $lang ? 'Book a visit' : 'Κλείστε ραντεβού' ),
+		'path'   => 'en' === $lang ? '/en/contact' : '/contact',
+	);
+	$page = afoideli_pack_page( $lang, '/categories/' . $category );
+	$main = is_array( $page ) && is_string( $page['main'] ?? null ) ? $page['main'] : '';
+	if ( preg_match( '#<aside class="ad-assist"\s*>(.*?)</aside\s*>#s', $main, $aside ) ) {
+		$plain = static function ( $html ) {
+			return trim( html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+		};
+		if ( preg_match( '#<h2[^>]*>(.*?)</h2\s*>#s', $aside[1], $match ) ) {
+			$band['title'] = $plain( $match[1] );
+		}
+		if ( preg_match( '#<p[^>]*>(.*?)</p\s*>#s', $aside[1], $match ) ) {
+			$band['body'] = $plain( $match[1] );
+		}
+	}
+	if ( 'production' === afoideli_stage() ) {
+		foreach ( array( 'title', 'body' ) as $key ) {
+			if ( str_starts_with( $band[ $key ], '[PLACEHOLDER]' ) ) {
+				$band[ $key ] = '';
+			}
+		}
+	}
+	return $band;
+}
+
+/**
  * A count in words: the label's form for one, else for many, with the number.
  *
  * @param array<string, string> $labels The family's words.
@@ -1098,8 +1181,9 @@ function afoideli_family_count( $labels, $key, $count ) {
 
 // ------------------------------------------------------------------------------------------------- earlier names
 
-// The readers above were the tile collection's (inc/tile-collection.php) until the base was made (D-115); code written
-// before it calls them by those names. Each is the base's function under its earlier name.
+// The readers above were the tile collection's (inc/tile-collection.php) until the base was made (D-115). No file of
+// this repository calls them by their earlier names any more; each is kept, as the base's function under that name,
+// for a branch written before the base, and goes when none is left open.
 // phpcs:disable Squiz.Commenting.FunctionComment.Missing
 
 function afoideli_tc_l10n( $value, $lang ) {
@@ -1131,14 +1215,5 @@ function afoideli_tc_posts( $post_type, $key, $value, $lang = null ) {
 }
 function afoideli_tc_category_name( $uid, $lang ) {
 	return afoideli_family_category_name( $uid, $lang );
-}
-function afoideli_tc_band( $model ) {
-	return afoideli_family_band( $model );
-}
-function afoideli_tc_social_picture( $record, $lang ) {
-	return afoideli_family_social_picture( $record, $lang );
-}
-function afoideli_tc_structured_data( $model, $description, $canonical, $picture ) {
-	return afoideli_family_collection_ld( $model, $description, $canonical, $picture );
 }
 // phpcs:enable

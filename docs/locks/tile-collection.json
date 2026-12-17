@@ -2,7 +2,7 @@
   "id": "tile-collection",
   "title": "Tile collection page",
   "state": "locked",
-  "version": 6,
+  "version": 7,
   "lockedOn": "2026-12-13",
   "decision": "D-115",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
@@ -224,11 +224,11 @@
   "pins": {
     "docs/locks/tile-collection.md": "6e2d9eeb2d0fa90945d9e45bab47995fa5f09c8fcfda5fc6776bca9f3bfea006",
     "docs/design/pages/TILE_COLLECTION.md": "2b0c394deb0698487c99ea2b2ec7388256883656be50f121a2e635386fba3d71",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "fe2bc3e9faa82521cfab802990e47e9887b865ce1bd359589474ea7fbefc9a5d",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "02f00fa0c8dfeb57d51d19f3d99b96ec8b855e46f320f40de2ddf0043f584bff",
     "web/wp-content/themes/afoideli/views/tile-collection.php": "5b9aa5433ffb2852a6a49c5ccf648f901daccc2b0b0c2d43ce4ae4be00843550",
     "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "ee80a079916f5afbbb0a1870cd9a9400e423e0c555e3423994fb6ad0612cb30d",
     "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "39df6290943250d8b0eed0e8e6ec466e04107350d2e33ee88763d951e99fb7e2",
-    "web/wp-content/themes/afoideli/inc/family.php": "3f03b70c08a7e8b87ecfb05c958aab85dcc1e6a809d7f9d6efc08c1f7637fbb5"
+    "web/wp-content/themes/afoideli/inc/family.php": "8ece8592a65e0cc1058aee7093cc891560f1e661097528d4727dc2b08f463f66"
   },
   "history": [
     {
@@ -266,6 +266,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "the base gains a list joined as a sentence; pages unchanged"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
     }
   ]
 }

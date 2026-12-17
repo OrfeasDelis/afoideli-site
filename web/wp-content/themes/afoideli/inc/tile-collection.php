@@ -152,22 +152,6 @@ function afoideli_tc_labels( $lang ) {
 // ------------------------------------------------------------------------------------------------- reading the record
 
 /**
- * A list joined as a sentence: "a, b και c" / "a, b and c".
- *
- * @param string[] $items The items.
- * @param string   $lang  "el" or "en".
- * @return string
- */
-function afoideli_tc_series( $items, $lang ) {
-	$items = array_values( $items );
-	if ( count( $items ) < 2 ) {
-		return implode( '', $items );
-	}
-	$last = array_pop( $items );
-	return implode( ', ', $items ) . ' ' . afoideli_tc_labels( $lang )['and'] . ' ' . $last;
-}
-
-/**
  * Whether a line of the record's `facts` is a count («6 χρώματα») or only a measure («6 mm, 9 mm και 20 mm»): the
  * lines the facts list does not show (the specification, "The facts list", point 4).
  *
@@ -282,11 +266,7 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 	$id        = (string) $record['id'];
 	$prefix    = 'en' === $lang ? '/en' : '';
 	$path      = $prefix . '/collections/' . $record['slug'];
-	$brand_rec = afoideli_record( 'brand', (string) $record['brand'] );
-	$brand     = array(
-		'name' => is_array( $brand_rec ) && isset( $brand_rec['name'] ) ? (string) $brand_rec['name'] : (string) $record['brand'],
-		'path' => $prefix . '/brands/' . ( is_array( $brand_rec ) && isset( $brand_rec['slug'] ) ? $brand_rec['slug'] : $record['brand'] ),
-	);
+	$brand     = afoideli_family_brand( $record['brand'], $prefix );
 
 	$model = array(
 		'lang'      => $lang,
@@ -482,14 +462,14 @@ function afoideli_tc_facts( $record, $lang, $tables ) {
 	if ( array() !== $thickness ) {
 		$rows[] = array(
 			'label' => $labels['thickness'],
-			'value' => afoideli_tc_series(
+			'value' => afoideli_family_series(
 				array_map(
 					static function ( $value ) use ( $lang ) {
 						return afoideli_family_mm( $value, $lang );
 					},
 					$thickness
 				),
-				$lang
+				$labels['and']
 			),
 		);
 	}
@@ -965,13 +945,12 @@ function afoideli_tc_products( $record, $lang, $prefix ) {
 function afoideli_tc_head( $model, $frame ) {
 	$record = $model['record'];
 	$lang   = $model['lang'];
-	$seo    = is_array( $record['seo'] ?? null ) ? $record['seo'] : array();
 
-	$title = afoideli_family_text( $seo['title'] ?? '', $lang );
+	$title = afoideli_family_seo( $record, 'title', $lang );
 	if ( '' === $title ) {
 		$title = $model['name'] . ' · ' . $model['brand']['name'] . ' · ' . $model['labels']['business'];
 	}
-	$description = afoideli_family_text( $seo['description'] ?? '', $lang );
+	$description = afoideli_family_seo( $record, 'description', $lang );
 	if ( '' === $description ) {
 		$description = $model['summary'];
 		$facts       = is_array( $record['facts'] ?? null ) ? $record['facts'] : array();
@@ -1067,9 +1046,6 @@ function afoideli_tc_enquiry_resolve( $greek, $query, $english ) {
 			'code' => '',
 		)
 	);
-	$plain  = static function ( $text ) {
-		return trim( (string) preg_replace( '/\s+/u', ' ', str_replace( "\u{00A0}", ' ', (string) $text ) ) );
-	};
 	$name   = static function ( $parts ) use ( $plain ) {
 		return implode( ' · ', array_filter( array_map( $plain, $parts ), 'strlen' ) );
 	};
