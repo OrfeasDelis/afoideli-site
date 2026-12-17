@@ -2,9 +2,9 @@
   "id": "tap-collection",
   "title": "Tap collection page",
   "state": "locked",
-  "version": 1,
+  "version": 2,
   "lockedOn": "2026-12-14",
-  "decision": "D-058",
+  "decision": "D-115",
   "specification": "docs/design/pages/TAP_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -152,11 +152,28 @@
       "media.card.alt.en"
     ]
   },
+  "page": {
+    "type": "collection",
+    "initial": [
+      "the head tags and structured data",
+      "the trail, the heading, the maker and the save +",
+      "the gallery and the facts",
+      "the finishes",
+      "every model of the collection, grouped by use, each read from its record, with its finishes and codes",
+      "the filters over those models",
+      "the files and the request band"
+    ],
+    "onDemand": [],
+    "tests": [
+      "tests/wp/corpus.mjs",
+      "tests/content/integrity.test.ts"
+    ]
+  },
   "pins": {
-    "docs/locks/tap-collection.md": "3df72fe92fdbd545acf39494289e03b5e103cda39dd2236a69de1b465271aaa2",
+    "docs/locks/tap-collection.md": "e16db17b90bbb00cf86ec0e3dd61c0592d1f1a339f5798f413f2b5159bf0013f",
     "docs/design/pages/TAP_COLLECTION.md": "d65b743ca6359cee62777f99eb73f829df5505395a2d576766e53abfd2347cb6",
-    "web/wp-content/themes/afoideli/inc/tap-collection.php": "7de148e1e7262b5a969bdc11bd71a115cf1c751da471198b52f1826d92900b3c",
-    "web/wp-content/themes/afoideli/views/tap-collection.php": "5bb0d3ad6614d2bbcab1b1ae815792757d9660df5f3f20f29d239c53a366d7a0",
+    "web/wp-content/themes/afoideli/inc/tap-collection.php": "f6023c497b0e1cb4af4304a91772099b1f526d593c045b0f05a0d3b3f1dea4fb",
+    "web/wp-content/themes/afoideli/views/tap-collection.php": "01b5e7de939ae52cf9a0730cb415006211be645e19a5ee032f2e4b8ee67eb001",
     "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "5501dc32609c49f4af6c314d0b4d342d2ce31fed2fecb8218f7b1d3ff4b0bf3d",
     "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "6a75359ee1b88bc11153068f4612ab3a57eb414b6a59a32e5d70c46ac097389a"
   },
@@ -166,6 +183,12 @@
       "date": "2026-12-14",
       "decision": "D-058",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "built on the shared base (inc/family.php): route, page, structured data's list and hooks; page declared as built; pages unchanged"
     }
   ]
 }

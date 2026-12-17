@@ -126,7 +126,7 @@ endforeach;
 		</div>
 		<h1 class="type-h1" id="collection-title"><?php echo esc_html( $afoideli_tp_m['name'] ); ?></h1>
 <?php if ( '' !== $afoideli_tp_m['summary'] ) : ?>
-		<p class="type-body-lg nt-summary"><?php echo esc_html( afoideli_tc_nbsp( $afoideli_tp_m['summary'] ) ); ?></p>
+		<p class="type-body-lg nt-summary"><?php echo esc_html( afoideli_family_nbsp( $afoideli_tp_m['summary'] ) ); ?></p>
 <?php endif; ?>
 <?php if ( array() !== $afoideli_tp_fin['list'] ) : ?>
 		<section id="finishes" aria-labelledby="finishes-title">
@@ -237,9 +237,9 @@ endforeach;
 							<p class="type-body-sm nt-type"><?php echo esc_html( $afoideli_tp_item['type'] ); ?></p>
 			<?php endif; ?>
 			<?php if ( null !== $afoideli_tp_item['projection'] ) : ?>
-							<p class="type-caption nt-projection"><?php echo esc_html( $afoideli_tp_item['projection']['label'] ); ?> <span class="ad-tech"><?php echo esc_html( afoideli_tc_nbsp( $afoideli_tp_item['projection']['value'] ) ); ?></span></p>
+							<p class="type-caption nt-projection"><?php echo esc_html( $afoideli_tp_item['projection']['label'] ); ?> <span class="ad-tech"><?php echo esc_html( afoideli_family_nbsp( $afoideli_tp_item['projection']['value'] ) ); ?></span></p>
 			<?php elseif ( null !== $afoideli_tp_item['length'] ) : ?>
-							<p class="type-caption nt-projection"><?php echo esc_html( $afoideli_tp_item['length']['label'] ); ?> <span class="ad-tech"><?php echo esc_html( afoideli_tc_nbsp( $afoideli_tp_item['length']['value'] ) ); ?></span></p>
+							<p class="type-caption nt-projection"><?php echo esc_html( $afoideli_tp_item['length']['label'] ); ?> <span class="ad-tech"><?php echo esc_html( afoideli_family_nbsp( $afoideli_tp_item['length']['value'] ) ); ?></span></p>
 			<?php endif; ?>
 			<?php if ( '' === $afoideli_tp_item['image']['url'] ) : ?>
 							<button type="button" class="ad-btn ad-btn--secondary nt-cardsave" aria-pressed="false" data-afd="SaveToggle" data-afd-i="<?php echo esc_attr( (string) $afoideli_tp_item['save'] ); ?>" hidden><span><?php echo esc_html( $afoideli_tp_l['save'] ); ?></span></button>
@@ -337,16 +337,16 @@ if ( array() !== $afoideli_tp_m['facts'] || null !== $afoideli_tp_m['technical']
 		<?php if ( array() !== $afoideli_tp_m['facts'] ) : ?>
 			<ul class="type-body-sm">
 			<?php foreach ( $afoideli_tp_m['facts'] as $afoideli_tp_line ) : ?>
-				<li><?php echo esc_html( afoideli_tc_nbsp( $afoideli_tp_line ) ); ?></li>
+				<li><?php echo esc_html( afoideli_family_nbsp( $afoideli_tp_line ) ); ?></li>
 			<?php endforeach; ?>
 			</ul>
 		<?php endif; ?>
 		<?php
 		if ( null !== $afoideli_tp_tech ) :
 			$afoideli_tp_cols   = array_values( (array) ( $afoideli_tp_tech['columns'] ?? array() ) );
-			$afoideli_tp_source = afoideli_tc_text( $afoideli_tp_tech['source'] ?? '', $afoideli_tp_lang );
+			$afoideli_tp_source = afoideli_family_text( $afoideli_tp_tech['source'] ?? '', $afoideli_tp_lang );
 			?>
-			<div class="ad-tablewrap" tabindex="0" role="region" aria-label="<?php echo esc_attr( $afoideli_tp_l['technical'] ); ?>"><table class="ad-table ad-table--tech"><caption class="ad-sr"><?php echo esc_html( $afoideli_tp_l['technical'] ); ?></caption><thead><tr><th scope="col"><?php echo esc_html( $afoideli_tp_l['property'] ); ?></th><?php foreach ( $afoideli_tp_cols as $afoideli_tp_col ) : ?><th scope="col"><?php echo esc_html( afoideli_tc_nbsp( afoideli_tc_text( $afoideli_tp_col, $afoideli_tp_lang ) ) ); ?></th><?php endforeach; ?></tr></thead><tbody>
+			<div class="ad-tablewrap" tabindex="0" role="region" aria-label="<?php echo esc_attr( $afoideli_tp_l['technical'] ); ?>"><table class="ad-table ad-table--tech"><caption class="ad-sr"><?php echo esc_html( $afoideli_tp_l['technical'] ); ?></caption><thead><tr><th scope="col"><?php echo esc_html( $afoideli_tp_l['property'] ); ?></th><?php foreach ( $afoideli_tp_cols as $afoideli_tp_col ) : ?><th scope="col"><?php echo esc_html( afoideli_family_nbsp( afoideli_family_text( $afoideli_tp_col, $afoideli_tp_lang ) ) ); ?></th><?php endforeach; ?></tr></thead><tbody>
 			<?php
 			foreach ( (array) $afoideli_tp_tech['rows'] as $afoideli_tp_row ) :
 				if ( ! is_array( $afoideli_tp_row ) ) {
@@ -354,17 +354,17 @@ if ( array() !== $afoideli_tp_m['facts'] || null !== $afoideli_tp_m['technical']
 				}
 				$afoideli_tp_values = array_values( (array) ( $afoideli_tp_row['values'] ?? array() ) );
 				?>
-				<tr><th scope="row"><?php echo esc_html( afoideli_tc_text( $afoideli_tp_row['label'] ?? '', $afoideli_tp_lang ) ); ?></th>
+				<tr><th scope="row"><?php echo esc_html( afoideli_family_text( $afoideli_tp_row['label'] ?? '', $afoideli_tp_lang ) ); ?></th>
 				<?php if ( ! empty( $afoideli_tp_row['span'] ) ) : ?>
-					<td colspan="<?php echo esc_attr( (string) max( 1, count( $afoideli_tp_cols ) ) ); ?>"><?php echo esc_html( afoideli_tc_nbsp( afoideli_tc_text( $afoideli_tp_values[0] ?? '', $afoideli_tp_lang ) ) ); ?></td>
+					<td colspan="<?php echo esc_attr( (string) max( 1, count( $afoideli_tp_cols ) ) ); ?>"><?php echo esc_html( afoideli_family_nbsp( afoideli_family_text( $afoideli_tp_values[0] ?? '', $afoideli_tp_lang ) ) ); ?></td>
 				<?php else : ?>
-					<?php foreach ( $afoideli_tp_cols as $afoideli_tp_i => $afoideli_tp_col ) : ?><td><?php echo esc_html( afoideli_tc_nbsp( afoideli_tc_text( $afoideli_tp_values[ $afoideli_tp_i ] ?? '', $afoideli_tp_lang ) ) ); ?></td><?php endforeach; ?>
+					<?php foreach ( $afoideli_tp_cols as $afoideli_tp_i => $afoideli_tp_col ) : ?><td><?php echo esc_html( afoideli_family_nbsp( afoideli_family_text( $afoideli_tp_values[ $afoideli_tp_i ] ?? '', $afoideli_tp_lang ) ) ); ?></td><?php endforeach; ?>
 				<?php endif; ?>
 				</tr>
 			<?php endforeach; ?>
 			</tbody></table></div>
 			<?php if ( '' !== $afoideli_tp_source ) : ?>
-			<p class="ad-caption"><?php echo esc_html( afoideli_word( $afoideli_tp_lang, 'site.common.source', $afoideli_tp_en ? 'Source' : 'Πηγή' ) . ': ' . afoideli_tc_nbsp( $afoideli_tp_source ) ); ?></p>
+			<p class="ad-caption"><?php echo esc_html( afoideli_word( $afoideli_tp_lang, 'site.common.source', $afoideli_tp_en ? 'Source' : 'Πηγή' ) . ': ' . afoideli_family_nbsp( $afoideli_tp_source ) ); ?></p>
 			<?php endif; ?>
 		<?php endif; ?>
 		</details>
@@ -373,11 +373,11 @@ if ( array() !== $afoideli_tp_m['facts'] || null !== $afoideli_tp_m['technical']
 		<ul class="ad-downloads">
 		<?php
 		foreach ( $afoideli_tp_m['downloads'] as $afoideli_tp_file ) :
-			$afoideli_tp_label = afoideli_tc_text( $afoideli_tp_file['label'] ?? '', $afoideli_tp_lang );
+			$afoideli_tp_label = afoideli_family_text( $afoideli_tp_file['label'] ?? '', $afoideli_tp_lang );
 			$afoideli_tp_type  = is_string( $afoideli_tp_file['type'] ?? null ) ? $afoideli_tp_file['type'] : '';
 			$afoideli_tp_meta  = implode( ' · ', array_filter( array( $afoideli_tp_type, is_string( $afoideli_tp_file['source'] ?? null ) ? $afoideli_tp_file['source'] : '' ), 'strlen' ) );
-			$afoideli_tp_key   = afoideli_tc_file_key( $afoideli_tp_file );
-			$afoideli_tp_url   = is_string( $afoideli_tp_file['file'] ?? null ) && '' !== $afoideli_tp_file['file'] ? afoideli_tc_media( $afoideli_tp_file['file'] ) : '';
+			$afoideli_tp_key   = afoideli_family_file_key( $afoideli_tp_file );
+			$afoideli_tp_url   = is_string( $afoideli_tp_file['file'] ?? null ) && '' !== $afoideli_tp_file['file'] ? afoideli_family_media( $afoideli_tp_file['file'] ) : '';
 			?>
 			<li class="ad-download">
 				<div><p class="ad-download__name"><?php echo esc_html( $afoideli_tp_label ); ?></p><?php echo '' !== $afoideli_tp_meta ? '<p class="ad-download__meta">' . esc_html( $afoideli_tp_meta ) . '</p>' : ''; ?></div>
