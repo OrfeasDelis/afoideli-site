@@ -1,5 +1,10 @@
 # State
 
+Updated 2026-12-17 at 08:45 Athens time, on the branch `furniture-briefs`: the owner merged the sanitary product
+page's lock (#56), so the sanitary category is locked. Furniture is next (D-092): the three designer messages are
+written in `docs/design/CATEGORIES_PLAN.md` ("The designer's messages", 5 to 7), for him to paste to GPT in Codex. The
+paragraph below is the state before it, kept as written.
+
 Updated 2026-12-17 at 08:40 Athens time, on the branch `sanitary-product-lock`: **the sanitary product page is
 approved and locked** (D-112), and with it the whole sanitary category (D-102, D-110, D-112). The owner merged #55 at
 08:27 and wrote "Ok merged". This branch pins `docs/locks/sanitary-product.md` at version 1: its document, the
@@ -623,9 +628,7 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
-- **The sanitary product page's lock** (D-112), branch `sanitary-product-lock`: pinned at version 1, for the owner to
-  merge. `npm run check` passes. Nothing on the page changed since #55, so its checks stand (D-111). **Not run on this
-  branch:** `npm run test:wp`, the preview, a host.
+- **Furniture's designer messages**, branch `furniture-briefs`, for the owner to merge or paste as they are.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
 
@@ -834,11 +837,11 @@ one family at a time. Nothing in
 
 ## Next three steps
 
-1. **The owner merges the sanitary product page's lock** (D-112). The points of D-111 (3 and 5) wait for his word: an
-   editorial opening finish (Agave) would be a new field.
-2. **Furniture's three families**, rows 5 to 7 of `docs/design/CATEGORIES_PLAN.md`: GPT designs, Claude builds and
-   locks; the furniture product's pieces by part can take the same `preview` (D-111). On the first host: deploy in the
-   runbook's order, `wp afd import`, `wp afd verify`, measure, and hook the page cache (question 48).
+1. **The owner pastes the furniture messages to GPT** (`docs/design/CATEGORIES_PLAN.md`, 5 to 7): the category, the
+   collection and the product, each on its own branch; he merges the designs he approves. Open for him first: whether
+   Antonio Lupi Street's 44 configurations become products (`docs/design/collect/furniture.md`, proposal 4).
+2. **Claude builds and locks them one at a time**, as sanitary: each build with its preview, then its lock. The points
+   of D-111 (3 and 5) still wait for his word.
 3. **Wall panels**, then the rest of the owner's order (D-092); designs can run ahead of builds.
 
 Also waiting: the open points of the tap collection (D-058, below), the taps category (D-068), the tile product

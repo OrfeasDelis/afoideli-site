@@ -147,3 +147,40 @@ records hold. The look and the layout are the designer's.
 > exists (16 of 1,122 finishes have one today; otherwise the piece's own picture); read its type, size, code, weight,
 > standard and the maker's notes where the record holds them; see what goes with it (its seat, its pair); and ask for it
 > or its files (technical sheet, instructions, 2D and 3D).
+
+### 5. The furniture category page
+
+> Design the bathroom furniture category page. Family: `furniture-category`. Pages: `/categories/furniture/` and
+> `/en/categories/furniture/`. Example: the whole category, with Inda Testadura (`inda-testadura`) as the example
+> collection. Branch: `design/furniture-category-gpt`. What to collect: the page has no records of its own; it shows
+> what `docs/design/collect/furniture.md` collects. Its sanitary sister is locked: `docs/locks/sanitary-category.md`.
+> The page must let a visitor find a piece among 5 collections and 43 products of 4 makers (Inda, Zebis, Ceramica
+> Cielo, Antonio Lupi) by maker and collection, and by what the type line says it is (a top with an integrated
+> washbasin, a cabinet with its washbasin, a composition); then go to the collection or the product, or save it.
+> Antonio Lupi Street has no product: it is shown as a collection only. Sizes are on 2 products of 43 and codes on
+> none: the page must read well without them.
+
+### 6. The furniture collection page
+
+> Design the bathroom furniture collection page. Family: `furniture-collection`. Example: Inda Testadura,
+> `/collections/inda-testadura/` (`content/collections/inda-testadura.json` and its 21 products). Also look at Zebis
+> Smile (`zebis-smile`: 20 photographed compositions, a palette of 53 codes and four charts, no finish per model),
+> Antonio Lupi Street (`antonio-lupi-street`: 44 configurations in a technical table, no product) and Ceramica Cielo Ares
+> (`ceramica-cielo-ares`: one unit). Branch: `design/furniture-collection-gpt`. What to collect:
+> `docs/design/collect/furniture.md`. Its sanitary sister is locked: `docs/locks/sanitary-collection.md`.
+> The page must let a visitor see the series in its rooms, its designer where the records hold one, its finishes with
+> their samples or its charts, and go through its models; where the maker sells configurations instead of models,
+> read them in a table; then ask about the series, a model or a file.
+
+### 7. The furniture product page
+
+> Design the bathroom furniture product page. Family: `furniture-product`. Example: Ceramica Cielo Ares, a cabinet
+> with its washbasin, `/products/ceramica-cielo-ares-cabinet-unit-with-washbasin/`. Check it also with an Inda model
+> (`inda-testadura-alicudi`: finishes with samples, 55 finish photographs across the series, a technical sheet) and a
+> Zebis composition (`zebis-matrix-070`: a photograph and a Greek line naming its parts, no finish list). Branch:
+> `design/furniture-product-gpt`. What to collect: `docs/design/collect/furniture.md`, with its option collection rule.
+> Its sanitary sister is locked: `docs/locks/sanitary-product.md`, which chooses a piece's finishes part by part and
+> paints them on a traced front view (`preview`, D-111).
+> The page must let a visitor choose the finish of each part (washbasin, cabinet, top) from the maker's own list, see
+> its sample and the piece in that finish where a photograph exists, read its type and size where the record holds
+> them, read a composition's parts where it is one; and ask for it or its files.
