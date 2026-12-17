@@ -1,5 +1,12 @@
 # State
 
+Updated 2026-12-17 at 09:10 Athens time, on the branch `furniture-exploration`: the owner asked "Lets do an exploration
+phase first for bathroom furniture to decide the best architecture". It is written:
+`docs/design/explore/furniture.md`, with five decisions for him (what a furniture product is; one bathroom-piece
+engine for sanitary and furniture; a vanity in both categories; Antonio Lupi Street; data first or designs first).
+The designer messages of #57 wait for his answers and will be rewritten. The paragraph below is the state before it,
+kept as written.
+
 Updated 2026-12-17 at 08:40 Athens time, on the branch `sanitary-product-lock`: **the sanitary product page is
 approved and locked** (D-112), and with it the whole sanitary category (D-102, D-110, D-112). The owner merged #55 at
 08:27 and wrote "Ok merged". This branch pins `docs/locks/sanitary-product.md` at version 1: its document, the
