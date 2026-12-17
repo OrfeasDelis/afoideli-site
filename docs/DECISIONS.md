@@ -9,6 +9,36 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-115 · 2026-12-18 · The families share one base; every page's HTML unchanged
+
+**Decided by the owner**, after the audit of 17 December 2026 found that the nine families built from the records each
+carried their own copy of the same plumbing: "Can you spawn a swarm of opus subagents to correct and improve
+everything?" (17 December 2026, 23:30 Athens), choosing the workstream "Shared family base"; asked whether the agents
+may change locked files and pin those locks again under a new entry, he answered "Yes, re-pin as needed".
+
+1. **One base.** `web/wp-content/themes/afoideli/inc/family.php` holds what every family repeated: joining the
+   router's filter `afoideli_family_route` (with the Not found of a page past a sequence's end), the sheet and the
+   script of a family's own pages, the selection kept in the other language's link, the family's cards in the answers
+   of `GET /wp-json/afd/v1/listing/<family>` (`afoideli_family_register()`); finding a record's page by its slug; the
+   page record of the pack's shape and a view printed to a string; the head tags (alternates, Open Graph, preloads,
+   `noindex`); the trail and the structured data's trail and lists; the readers of a record's values, which were the
+   tile collection's (`afoideli_tc_text()` and the rest, now `afoideli_family_text()`; the earlier names stay as one
+   line each for code written before); the request band's island; the selection an address asks for; a listing's
+   sequences and counts. A family's own file keeps its model, its words, its title and description, its structured
+   data's main entity and its request band's answers. Views, sheets and scripts stay each family's own: the design of
+   each category is the owner's (D-019), and nothing of it was merged.
+2. **The base is pinned by the tile collection's lock.** A file belongs to one lock (`docs/locks/README.md`, check 5)
+   and the base reads records (check 6), so it is a layout file of the first family, `tile-collection`. A change to it
+   changes every family's pages; it is proved on all of them before that lock is pinned again.
+3. **No page changed.** The HTML every page sends, in Greek and in English, and every answer of the listing route are
+   byte for byte what they were. Proved on a test site holding all 1,247 records, before and after each family's
+   conversion, on a corpus of PROOF.
+4. **A new family is written on the base** (`docs/architecture.md`, "How a family is built"): it registers itself,
+   builds its page with `afoideli_family_page()` and its head with `afoideli_family_head()`, and adds only what is its
+   own.
+
+Every lock whose files changed is pinned again on this entry: LOCKS.
+
 ## D-113 · 2026-12-17 · Bathroom furniture: four kinds of product, its own template, units in both categories, data first
 
 **Decided by the owner**, after the exploration he asked for ("Lets do an exploration phase first for bathroom
