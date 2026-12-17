@@ -182,7 +182,8 @@ function afoideli_search_page( $hit, $request ) {
 		return null;
 	}
 	$state = afoideli_search_request( $hit['query'] );
-	$batch = function_exists( 'afoideli_listing_budget' ) ? afoideli_listing_budget( 'search', 'batch', 24 ) : 24;
+	$batch = function_exists( 'afoideli_listing_budgets' ) ? (int) ( afoideli_listing_budgets()['page_types']['search']['batch'] ?? 24 ) : 24;
+	$batch = max( 1, min( 48, $batch ) );
 	$kinds = '' !== $state['kind'] ? array( $state['kind'] ) : array_keys( AFOIDELI_SEARCH_GROUPS );
 	$found = afoideli_search_find( $lang, $state['query'], $kinds, ( $state['page'] - 1 ) * $batch, $batch );
 
