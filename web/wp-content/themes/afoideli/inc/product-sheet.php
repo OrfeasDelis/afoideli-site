@@ -4,16 +4,16 @@
  * `category`, or else its collection's, is `tiles`, drawn from its record at /products/<slug>/ and /en/products/<slug>/
  * (D-041). Products of every other kind keep the page they had: the pack's, or WordPress's own post.
  *
- * How it joins the theme: as the tile collection does (D-030). The router's filter `afoideli_family_route` asks
- * afoideli_ps_route() before it looks in the pack (D-042); the answer carries its own builder, afoideli_ps_page(), which
- * returns a page record of the shape of a page of the pack (key, lang, head, css, pre, main, post, islands), and
+ * How it joins the theme: on the shared base (inc/family.php, D-115), which joins it to the router's filter
+ * `afoideli_family_route` before the pack is looked in (D-042), gives it its sheet and script, and keeps the chosen
+ * code in the other language's link. afoideli_ps_page() returns a page record of the shape of a page of the pack, and
  * views/pack-page.php prints it. The frame is the language's /__frame from the pack; `main` is views/product-sheet.php;
  * the request band is views/enquiry-band.php. With the plugin inactive, or no published tile product at the address,
  * nothing here answers.
  *
- * The record is read with the tile collection's helpers (inc/tile-collection.php: text in a language, numbers, units,
- * picture addresses, the posts of a record, the room gallery and the size tables of a collection), which this file
- * calls and never changes.
+ * The record is read with the base's readers (text in a language, numbers, units, picture addresses, the posts of a
+ * record) and the tile collection's own (inc/tile-collection.php: the room gallery and the size tables of a
+ * collection), which this file calls and never changes.
  *
  * The head tags are the theme's (D-031, D-044): title, description, canonical, alternates, Open Graph, robots and the
  * JSON-LD are built here from the record and printed by inc/head.php.
@@ -117,12 +117,7 @@ function afoideli_ps_labels( $lang ) {
  * @return bool
  */
 function afoideli_ps_is_tile( $record ) {
-	$category = $record['category'] ?? null;
-	if ( ! is_string( $category ) || '' === $category ) {
-		$collection = is_string( $record['collection'] ?? null ) ? afoideli_record( 'collection', $record['collection'] ) : null;
-		$category   = is_array( $collection ) ? ( $collection['category'] ?? null ) : null;
-	}
-	return 'tiles' === $category;
+	return 'tiles' === afoideli_family_product_category( $record );
 }
 
 /**
@@ -135,76 +130,17 @@ function afoideli_ps_is_tile( $record ) {
  * @return array|null [ record, langs, page ]: the record, its languages, and this family's page builder.
  */
 function afoideli_ps_route( $request ) {
-	static $found = array();
-	if ( ! function_exists( 'afoideli_record' ) || ! post_type_exists( 'afd_product' ) || ! function_exists( 'afoideli_tc_posts' ) ) {
-		return null;
-	}
-	if ( ! is_array( $request ) || ! preg_match( '#^/products/([a-z0-9][a-z0-9-]*)$#', (string) ( $request['key'] ?? '' ), $match ) ) {
-		return null;
-	}
-	$slug = $match[1];
-	if ( ! array_key_exists( $slug, $found ) ) {
-		$found[ $slug ] = afoideli_ps_find( $slug );
-	}
-	$hit = $found[ $slug ];
-	return null !== $hit && in_array( $request['lang'], $hit['langs'], true ) ? $hit : null;
+	return afoideli_family_record_route( $request, 'product', 'afoideli_ps_is_tile' );
 }
 
-/**
- * The record a slug names and the languages it is published in; null when it is not a published tile product.
- *
- * @param string $slug A product's slug.
- * @return array|null
- */
-function afoideli_ps_find( $slug ) {
-	$posts = get_posts(
-		array(
-			'post_type'              => 'afd_product',
-			'name'                   => $slug,
-			'post_status'            => 'publish',
-			'numberposts'            => 1,
-			'fields'                 => 'ids',
-			'lang'                   => '',
-			'no_found_rows'          => true,
-			'update_post_term_cache' => false,
-		)
-	);
-	if ( array() === $posts ) {
-		return null;
-	}
-	$uid = get_post_meta( (int) $posts[0], '_afd_uid', true );
-	if ( ! is_string( $uid ) || '' === $uid ) {
-		return null;
-	}
-	$record = afoideli_record( 'product', $uid );
-	if ( ! is_array( $record ) || $slug !== ( $record['slug'] ?? null ) || ! afoideli_ps_is_tile( $record ) ) {
-		return null;
-	}
-	$langs = array();
-	foreach ( afoideli_tc_posts( 'afd_product', '_afd_uid', $uid ) as $post_id ) {
-		$lang = get_post_meta( $post_id, '_afd_lang', true );
-		if ( in_array( $lang, array( 'el', 'en' ), true ) && ! in_array( $lang, $langs, true ) ) {
-			$langs[] = $lang;
-		}
-	}
-	return array(
-		'record' => $record,
-		'langs'  => $langs,
-		'page'   => 'afoideli_ps_page',
-	);
-}
-
-/**
- * Hooked on the router's filter: a tile product answers where no other family did.
- *
- * @param array|null $family  What an earlier family answered.
- * @param array      $request afoideli_current_request().
- * @return array|null
- */
-function afoideli_ps_family_route( $family, $request ) {
-	return null !== $family ? $family : afoideli_ps_route( $request );
-}
-add_filter( 'afoideli_family_route', 'afoideli_ps_family_route', 10, 2 );
+afoideli_family_register(
+	AFOIDELI_PS_FAMILY,
+	array(
+		'route' => 'afoideli_ps_route',
+		'page'  => 'afoideli_ps_page',
+		'keep'  => '#sheet',
+	)
+);
 
 // ------------------------------------------------------------------------------------------------- the page
 
@@ -216,30 +152,18 @@ add_filter( 'afoideli_family_route', 'afoideli_ps_family_route', 10, 2 );
  * @return array|null
  */
 function afoideli_ps_page( $hit, $request ) {
-	$lang  = $request['lang'];
-	$frame = afoideli_pack_page( $lang, '/__frame' );
-	if ( null === $frame ) {
-		return null;
-	}
-	$model = afoideli_ps_model( $hit['record'], $lang, $hit['langs'], afoideli_ps_query() );
-
-	ob_start();
-	$afoideli_ps = $model;
-	include get_template_directory() . '/views/product-sheet.php';
-	$main = (string) ob_get_clean();
-
-	return array(
-		'key'     => $request['key'],
-		'lang'    => $lang,
-		'status'  => 200,
-		'head'    => afoideli_ps_head( $model, $frame ),
-		'css'     => $frame['css'],
-		'pre'     => $frame['pre'],
-		'main'    => $main,
-		'post'    => $frame['post'],
-		'islands' => (object) $model['islands'],
-		'family'  => AFOIDELI_PS_FAMILY,
-		'query'   => $model['selection_query'],
+	return afoideli_family_page(
+		AFOIDELI_PS_FAMILY,
+		$request,
+		static function ( $lang, $frame ) use ( $hit ) {
+			$model = afoideli_ps_model( $hit['record'], $lang, $hit['langs'], afoideli_ps_query() );
+			return array(
+				'main'    => afoideli_family_view( 'product-sheet', array( 'afoideli_ps' => $model ) ),
+				'head'    => afoideli_ps_head( $model, $frame ),
+				'islands' => (object) $model['islands'],
+				'query'   => $model['selection_query'],
+			);
+		}
 	);
 }
 
@@ -250,16 +174,7 @@ function afoideli_ps_page( $hit, $request ) {
  * @return string[]
  */
 function afoideli_ps_query() {
-	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared with the record's codes only, never printed.
-	$query = isset( $_SERVER['QUERY_STRING'] ) ? (string) wp_unslash( $_SERVER['QUERY_STRING'] ) : '';
-	$codes = array();
-	foreach ( '' === $query ? array() : explode( '&', $query ) as $pair ) {
-		$parts = explode( '=', $pair, 2 );
-		if ( 'cod' === urldecode( $parts[0] ) ) {
-			$codes[] = isset( $parts[1] ) ? sanitize_text_field( urldecode( $parts[1] ) ) : '';
-		}
-	}
-	return $codes;
+	return afoideli_family_query( array( 'cod' ), false )['cod'] ?? array();
 }
 
 /**
@@ -304,9 +219,9 @@ function afoideli_ps_finishes( $record, $collection, $lang ) {
 		}
 		$list[] = array(
 			'id'     => $id,
-			'name'   => afoideli_tc_text( $finish['name'] ?? $id, $lang ),
-			'group'  => afoideli_tc_text( $finish['group'] ?? '', $lang ),
-			'swatch' => afoideli_tc_media( $finish['swatch'] ?? null ),
+			'name'   => afoideli_family_text( $finish['name'] ?? $id, $lang ),
+			'group'  => afoideli_family_text( $finish['group'] ?? '', $lang ),
+			'swatch' => afoideli_family_media( $finish['swatch'] ?? null ),
 			'status' => in_array( $finish['status'] ?? 'documented', array( 'unavailable', 'unknown' ), true ) ? $finish['status'] : 'documented',
 			'code'   => $code,
 			'row'    => $row,
@@ -336,10 +251,10 @@ function afoideli_ps_finishes( $record, $collection, $lang ) {
  */
 function afoideli_ps_picture( $picture, $lang ) {
 	return array(
-		'url'    => afoideli_tc_media( $picture['src'] ?? null ),
+		'url'    => afoideli_family_media( $picture['src'] ?? null ),
 		'width'  => (int) ( $picture['width'] ?? 0 ),
 		'height' => (int) ( $picture['height'] ?? 0 ),
-		'alt'    => afoideli_tc_text( $picture['alt'] ?? '', $lang ),
+		'alt'    => afoideli_family_text( $picture['alt'] ?? '', $lang ),
 	);
 }
 
@@ -397,11 +312,11 @@ function afoideli_ps_facts( $record, $finishes, $lang ) {
 	$facts = array();
 	foreach ( is_array( $record['keyFacts'] ?? null ) ? $record['keyFacts'] : array() as $fact ) {
 		if ( is_array( $fact ) ) {
-			$key = afoideli_tc_text( $fact['label'] ?? '', 'en' );
+			$key = afoideli_family_text( $fact['label'] ?? '', 'en' );
 			if ( '' !== $key && ! isset( $facts[ $key ] ) ) {
 				$facts[ $key ] = array(
-					'label' => afoideli_tc_text( $fact['label'] ?? '', $lang ),
-					'value' => afoideli_tc_nbsp( afoideli_tc_text( $fact['value'] ?? '', $lang ) ),
+					'label' => afoideli_family_text( $fact['label'] ?? '', $lang ),
+					'value' => afoideli_family_nbsp( afoideli_family_text( $fact['value'] ?? '', $lang ) ),
 				);
 			}
 		}
@@ -416,8 +331,8 @@ function afoideli_ps_facts( $record, $finishes, $lang ) {
 		}
 		$rows[] = array(
 			'index'     => $at,
-			'size'      => afoideli_tc_nbsp( afoideli_tc_text( $format['format'] ?? '', $lang ) ),
-			'thickness' => afoideli_tc_mm( $format['thickness'] ?? null, $lang ),
+			'size'      => afoideli_family_nbsp( afoideli_family_text( $format['format'] ?? '', $lang ) ),
+			'thickness' => afoideli_family_mm( $format['thickness'] ?? null, $lang ),
 			'surface'   => $surface,
 		);
 	}
@@ -568,8 +483,8 @@ function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 		'name'      => $name,
 		'path'      => $path,
 		'brand'     => $brand,
-		'type'      => afoideli_tc_text( $record['type'] ?? '', $lang ),
-		'summary'   => afoideli_tc_text( $record['summary'] ?? '', $lang ),
+		'type'      => afoideli_family_text( $record['type'] ?? '', $lang ),
+		'summary'   => afoideli_family_text( $record['summary'] ?? '', $lang ),
 		'review'    => 'production' !== afoideli_stage(),
 		'coll'      => $coll,
 		'crumbs'    => afoideli_ps_crumbs( $record, $lang, $prefix, $coll ),
@@ -590,7 +505,7 @@ function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 
 	$model['selection_query'] = null !== $chosen && $selection['from_query'] ? afoideli_ps_selection_query( $chosen['code'] ) : '';
 
-	$model['band']    = afoideli_tc_band( $model );
+	$model['band']    = afoideli_family_band( $model );
 	$model['islands'] = array( 'LiveEnquiryForm' => array( $model['band']['props'] ) );
 	return $model;
 }
@@ -637,31 +552,19 @@ function afoideli_ps_selection_query( $code ) {
  * @return array<int, array{label: string, path: string|null}>
  */
 function afoideli_ps_crumbs( $record, $lang, $prefix, $coll ) {
-	$crumbs   = array(
-		array(
-			'label' => afoideli_word( $lang, 'site.common.home', 'en' === $lang ? 'Home' : 'Αρχική' ),
-			'path'  => '' === $prefix ? '/' : '/en',
-		),
-	);
 	$category = is_string( $record['category'] ?? null ) && '' !== $record['category'] ? $record['category'] : ( is_array( $coll['record'] ?? null ) ? (string) ( $coll['record']['category'] ?? '' ) : '' );
-	$label    = '' !== $category ? afoideli_tc_category_name( $category, $lang ) : null;
-	if ( null !== $label ) {
-		$crumbs[] = array(
-			'label' => $label,
-			'path'  => $prefix . '/categories/' . $category,
-		);
-	}
-	if ( null !== $coll && null !== $coll['path'] ) {
-		$crumbs[] = array(
-			'label' => $coll['name'],
-			'path'  => $coll['path'],
-		);
-	}
-	$crumbs[] = array(
-		'label' => (string) $record['name'],
-		'path'  => null,
+	return afoideli_family_trail(
+		$lang,
+		$prefix,
+		array(
+			afoideli_family_category_step( $category, $lang, $prefix ),
+			array(
+				'label' => null !== $coll && null !== $coll['path'] ? $coll['name'] : null,
+				'path'  => null !== $coll ? $coll['path'] : null,
+			),
+		),
+		$record['name']
 	);
-	return $crumbs;
 }
 
 /**
@@ -768,7 +671,7 @@ function afoideli_ps_room( $model, $lang, $prefix ) {
 				'code'   => $code,
 				'swatch' => $colour['swatch'],
 				'title'  => $coll['name'] . ' · ' . $colour['name'],
-				'line'   => implode( ' · ', array_filter( array( afoideli_tc_nbsp( $at['row']['format'] ), (string) ( $range['surfaces'][ $at['surface'] ] ?? '' ), $code ), 'strlen' ) ),
+				'line'   => implode( ' · ', array_filter( array( afoideli_family_nbsp( $at['row']['format'] ), (string) ( $range['surfaces'][ $at['surface'] ] ?? '' ), $code ), 'strlen' ) ),
 			);
 		}
 	}
@@ -820,71 +723,41 @@ function afoideli_ps_row_facts( $facts, $row ) {
 function afoideli_ps_head( $model, $frame ) {
 	$record = $model['record'];
 	$lang   = $model['lang'];
-	$labels = $model['labels'];
 	$seo    = is_array( $record['seo'] ?? null ) ? $record['seo'] : array();
 	$coll   = null !== $model['coll'] ? $model['coll']['name'] : '';
 
-	$title = afoideli_tc_text( $seo['title'] ?? '', $lang );
+	$title = afoideli_family_text( $seo['title'] ?? '', $lang );
 	if ( '' === $title ) {
-		$title = implode( ' · ', array_filter( array( $model['name'], $coll, $model['brand']['name'], $labels['business'] ), 'strlen' ) );
+		$title = implode( ' · ', array_filter( array( $model['name'], $coll, $model['brand']['name'], $model['labels']['business'] ), 'strlen' ) );
 	}
-	$description = afoideli_tc_text( $seo['description'] ?? '', $lang );
+	$description = afoideli_family_text( $seo['description'] ?? '', $lang );
 	if ( '' === $description ) {
 		$description = afoideli_ps_description( $model );
 	}
 
-	$el         = '/products/' . $record['slug'];
-	$alternates = array();
-	if ( in_array( 'el', $model['langs'], true ) ) {
-		$alternates['el'] = $el;
-	}
-	if ( in_array( 'en', $model['langs'], true ) ) {
-		$alternates['en'] = '/en' . $el;
-	}
-	if ( isset( $alternates['el'] ) && count( $alternates ) > 1 ) {
-		$alternates['x-default'] = $el;
-	}
-
 	// The picture of the page without a query: the first selection's, else the product's own.
-	$first   = null !== $model['selection'] ? $model['finishes'][ $model['selection']['first'] ] : null;
-	$picture = null !== $first && null !== $first['photo'] ? $first['photo'] : $model['general'];
-
-	$canonical = afoideli_url( $model['path'] );
-	$og        = array(
-		'og:type'        => 'website',
-		'og:title'       => $title,
-		'og:description' => $description,
-		'og:url'         => $canonical,
-	);
-	if ( null !== $picture ) {
-		$og['og:image'] = $picture['url'];
-		if ( $picture['width'] > 0 && $picture['height'] > 0 ) {
-			$og['og:image:width']  = (string) $picture['width'];
-			$og['og:image:height'] = (string) $picture['height'];
-		}
-		if ( '' !== $picture['alt'] ) {
-			$og['og:image:alt'] = $picture['alt'];
-		}
-	}
-
-	$preload = is_array( $frame['head']['preload'] ?? null ) ? $frame['head']['preload'] : array();
-	if ( null !== $model['picture'] ) {
-		$preload[] = array(
-			'as'   => 'image',
-			'href' => $model['picture']['url'],
-		);
-	}
-
-	$published = 'published' === ( $record['status'] ?? '' ) && array() === (array) ( $record['flags'] ?? array() );
-	return array(
-		'title'       => $title,
-		'description' => $description,
-		'canonical'   => $model['path'],
-		'alternates'  => $alternates,
-		'og'          => $og,
-		'preload'     => $preload,
-		'noindex'     => 'production' !== afoideli_stage() || ! $published,
-		'ld'          => afoideli_ps_structured_data( $model, $description, $canonical, $picture ),
+	$first = null !== $model['selection'] ? $model['finishes'][ $model['selection']['first'] ] : null;
+	$el    = '/products/' . $record['slug'];
+	return afoideli_family_head(
+		$frame,
+		array(
+			'title'       => $title,
+			'description' => $description,
+			'path'        => $model['path'],
+			'alternates'  => afoideli_family_alternates(
+				array(
+					'el' => $el,
+					'en' => '/en' . $el,
+				),
+				$model['langs']
+			),
+			'picture'     => null !== $first && null !== $first['photo'] ? $first['photo'] : $model['general'],
+			'preload'     => null !== $model['picture'] ? $model['picture']['url'] : null,
+			'hidden'      => ! afoideli_family_published( $record ),
+			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {
+				return afoideli_ps_structured_data( $model, $description, $canonical, $picture );
+			},
+		)
 	);
 }
 
@@ -938,57 +811,7 @@ function afoideli_ps_description( $model ) {
  * @return array
  */
 function afoideli_ps_structured_data( $model, $description, $canonical, $picture ) {
-	$product = array(
-		'@type' => 'Product',
-		'@id'   => $canonical . '#product',
-		'name'  => $model['name'],
-		'url'   => $canonical,
-		'brand' => array(
-			'@type' => 'Brand',
-			'name'  => $model['brand']['name'],
-			'url'   => afoideli_url( $model['brand']['path'] ),
-		),
-	);
-	if ( '' !== $model['type'] ) {
-		$product['category'] = $model['type'];
-	}
-	if ( null !== $picture ) {
-		$product['image'] = $picture['url'];
-	}
-	if ( '' !== $model['summary'] ) {
-		$product['description'] = $model['summary'];
-	}
-	$page  = array(
-		'@type'       => 'ItemPage',
-		'@id'         => $canonical . '#page',
-		'url'         => $canonical,
-		'name'        => $model['name'],
-		'description' => $description,
-		'inLanguage'  => $model['lang'],
-		'mainEntity'  => array( '@id' => $canonical . '#product' ),
-		'breadcrumb'  => array( '@id' => $canonical . '#breadcrumb' ),
-	);
-	$items = array();
-	foreach ( $model['crumbs'] as $index => $crumb ) {
-		$items[] = array(
-			'@type'    => 'ListItem',
-			'position' => $index + 1,
-			'name'     => $crumb['label'],
-			'item'     => null === $crumb['path'] ? $canonical : afoideli_url( $crumb['path'] ),
-		);
-	}
-	return array(
-		'@context' => 'https://schema.org',
-		'@graph'   => array(
-			$page,
-			$product,
-			array(
-				'@type'           => 'BreadcrumbList',
-				'@id'             => $canonical . '#breadcrumb',
-				'itemListElement' => $items,
-			),
-		),
-	);
+	return afoideli_family_product_ld( $model, $description, $canonical, $picture, $model['name'], $model['name'] );
 }
 
 // ------------------------------------------------------------------------------------------------- the request band
@@ -1048,61 +871,3 @@ function afoideli_ps_enquiry_resolve( $greek, $query, $english ) {
 	}
 	return false;
 }
-
-// ------------------------------------------------------------------------------------------------- hooks
-
-/**
- * Whether the current page is one of this family.
- *
- * @return bool
- */
-function afoideli_ps_is_current() {
-	$page = afoideli_page();
-	return is_array( $page ) && AFOIDELI_PS_FAMILY === ( $page['family'] ?? null );
-}
-
-/**
- * The family's sheet, after the theme's own, on this family's pages only.
- */
-function afoideli_ps_enqueue() {
-	if ( ! afoideli_ps_is_current() ) {
-		return;
-	}
-	$file = 'assets/css/product-sheet.css';
-	wp_enqueue_style( 'afoideli-product-sheet', get_template_directory_uri() . '/' . $file, array( 'afoideli-menu' ), afoideli_asset_version( $file ) );
-}
-add_action( 'wp_enqueue_scripts', 'afoideli_ps_enqueue', 21 );
-
-/**
- * The family's script, after the theme's own, on this family's pages only.
- *
- * @param string[]   $files  Paths relative to the theme.
- * @param array|null $record The page record.
- * @return string[]
- */
-function afoideli_ps_scripts( $files, $record ) {
-	if ( is_array( $record ) && AFOIDELI_PS_FAMILY === ( $record['family'] ?? null ) ) {
-		$files[] = 'assets/js/product-sheet.js';
-	}
-	return $files;
-}
-add_filter( 'afoideli_page_scripts', 'afoideli_ps_scripts', 10, 2 );
-
-/**
- * The language links of the footer keep the chosen article of the address: /en/products/x/?cod=…#sheet.
- *
- * @param string     $url    The page's address in that language.
- * @param string     $lang   The language.
- * @param array|null $record The page record.
- * @return string
- */
-function afoideli_ps_alt_url( $url, $lang, $record ) {
-	if ( ! is_array( $record ) || AFOIDELI_PS_FAMILY !== ( $record['family'] ?? null ) || '' === ( $record['query'] ?? '' ) ) {
-		return $url;
-	}
-	if ( ! isset( $record['head']['alternates'][ $lang ] ) ) {
-		return $url;
-	}
-	return $url . '?' . $record['query'] . '#sheet';
-}
-add_filter( 'afoideli_alt_url', 'afoideli_ps_alt_url', 10, 3 );
