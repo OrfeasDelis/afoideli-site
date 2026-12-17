@@ -12,7 +12,7 @@
 // which follows a file's modification time. WordPress's own term archives of the taps' makers, which no family draws
 // and which order posts of one date unstably, are compared by status only. The site must not be importing: run
 // `wp afd import` before capturing. Serve the site with several workers (PHP_CLI_SERVER_WORKERS=8) to keep it short.
-import { execFileSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -29,8 +29,16 @@ if (!["capture", "compare"].includes(command) || !args.wp || !args.base || !args
 }
 const CATEGORIES = ["tiles", "taps", "sanitary"];
 const key = (u) => createHash("sha1").update(u).digest("hex").slice(0, 16);
-const wpEval = (php) =>
-  execFileSync("wp", ["--allow-root", `--path=${args.wp}`, "eval", php], { encoding: "utf8", maxBuffer: 512 * 1024 * 1024 });
+// A PHP warning, notice or error printed while the request band's names are worked out fails the comparison.
+let phpProblems = 0;
+const wpEval = (php) => {
+  const run = spawnSync("wp", ["--allow-root", `--path=${args.wp}`, "eval", php], { encoding: "utf8", maxBuffer: 512 * 1024 * 1024 });
+  if (run.status !== 0) throw new Error(`wp eval failed: ${run.stderr}`);
+  const problems = (run.stderr.match(/^(?:PHP )?(?:Warning|Notice|Deprecated|Fatal error):.*$/gm) ?? []);
+  phpProblems += problems.length;
+  for (const line of [...new Set(problems)].slice(0, 5)) console.log(`PHP: ${line}`);
+  return run.stdout;
+};
 
 // What the site holds: the records of the three categories, the category tree, the listing pages and a few choices.
 const SITE_PHP = `
@@ -199,6 +207,6 @@ if (command === "capture") {
     console.log(`DIFFERS ${u}\n  before: ${JSON.stringify(a.slice(Math.max(0, at - 100), at + 160))}\n  now:    ${JSON.stringify(b.slice(Math.max(0, at - 100), at + 160))}`);
   }
   const enquiry = resolutions(list) === readFileSync(join(args.out, "enquiry.json"), "utf8");
-  console.log(`corpus: ${list.length} answers: ${same + versions} the same (${versions} by asset version only), ${statusOnly} WordPress archives by status, ${differ.length} different; the request band's names ${enquiry ? "the same" : "DIFFERENT"}`);
-  process.exitCode = differ.length > 0 || !enquiry ? 1 : 0;
+  console.log(`corpus: ${list.length} answers: ${same + versions} the same (${versions} by asset version only), ${statusOnly} WordPress archives by status, ${differ.length} different; the request band's names ${enquiry ? "the same" : "DIFFERENT"}; ${phpProblems} PHP warning(s)`);
+  process.exitCode = differ.length > 0 || !enquiry || phpProblems > 0 ? 1 : 0;
 }

@@ -1046,8 +1046,8 @@ function afoideli_tc_enquiry_resolve( $greek, $query, $english ) {
 			'code' => '',
 		)
 	);
-	$name   = static function ( $parts ) use ( $plain ) {
-		return implode( ' · ', array_filter( array_map( $plain, $parts ), 'strlen' ) );
+	$name   = static function ( $parts ) {
+		return implode( ' · ', array_filter( array_map( 'afoideli_family_plain', $parts ), 'strlen' ) );
 	};
 	$canon  = static function ( $pairs ) use ( $greek ) {
 		return $greek . '?' . http_build_query( $pairs, '', '&', PHP_QUERY_RFC3986 );
