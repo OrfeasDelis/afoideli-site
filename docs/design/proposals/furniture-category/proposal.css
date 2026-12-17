@@ -1,0 +1,149 @@
+/* Reuse the two approved catalogue sheets. These rules belong to the draft only. */
+/* The shared outbound mark needs a text glyph on systems without an arrow in Manrope. */
+.furniture .ad-card--collection .ad-card__name a::before,
+.furniture + .ad-wrap .ad-assist a.ad-btn::after {
+  font-family: var(--font-manrope), "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", sans-serif;
+}
+.furniture [hidden] { display: none !important; }
+.furniture .ad-grid { --initial-cols: 2; row-gap: var(--s-block); }
+.furniture .ad-card:has(.ad-card__name a:focus-visible) { outline-offset: 2px; }
+.furniture .ad-card__media .ad-savebtn:focus-visible { outline-offset: 2px; }
+.furniture .tiles-head h1 { overflow-wrap: anywhere; }
+.furniture .tiles-head { margin-bottom: var(--space-2); }
+.furniture .tiles-tabs { column-gap: var(--space-5); }
+.furniture .tiles-tabs [aria-disabled=true] { color: var(--color-text-disabled); cursor: default; }
+.furniture .tiles-tools { gap: 0 var(--space-5); }
+.furniture .kinds {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: space-between;
+  column-gap: var(--space-2);
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+}
+.furniture .kinds label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  min-height: var(--size-touch);
+  min-width: var(--size-touch);
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-body);
+}
+.furniture .kinds :is(:checked + span, label:hover span) {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: var(--space-2);
+  text-decoration-thickness: var(--border-strong);
+}
+.furniture .kinds :checked + span { font-weight: var(--weight-semibold); }
+.furniture .kinds label:has(:focus-visible) {
+  outline: var(--border-strong) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+.furniture .tiles-active:has(.ad-chiprow:empty) { display: none; }
+.furniture .tiles-active:not([hidden]):has(.ad-chip) ~ .tiles-panel { margin-top: var(--space-2); }
+.furniture .facet-note { margin-top: var(--space-2); }
+.furniture .tiles-options:has(+ .facet-note + .none:not([hidden])),
+.furniture .facet-note:has(+ .none:not([hidden])) { display: none; }
+.furniture .inline-group .tiles-options { max-height: min(45dvh, 23rem); }
+.furniture .ad-check__n { flex: none; }
+.furniture .inline-group .ad-check { column-gap: var(--space-2); min-height: var(--size-touch); }
+.furniture .inline-group [data-scope] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  column-gap: var(--space-4);
+  grid-column: 1 / -1;
+}
+.furniture [data-scope] .ad-check__text { flex: initial; }
+.furniture [data-scope] legend { margin-bottom: var(--space-1); }
+.furniture [data-scope] + [data-scope] { margin-top: var(--space-2); }
+.furniture .inline-group .none { margin-block: var(--space-2); }
+.furniture [data-systems] { margin-bottom: var(--space-4); }
+.furniture .tiles-panel { margin-bottom: var(--s-section); }
+.furniture .ad-card__body > .range-action {
+  gap: 0 var(--space-2);
+  padding-top: var(--space-1);
+}
+
+/* Trim only verified white margins around overhead product views. The
+   subject, its proportions and the card's original inset are preserved. */
+.furniture .ad-media[data-margin="narrow"] img { scale: 1.2; }
+.furniture .ad-media[data-margin="medium"] img { scale: 1.4; }
+.furniture .ad-media[data-margin="broad"] img { scale: 1.6; }
+.furniture .ad-media[data-margin="wide"] img { scale: 1.9; }
+.furniture .ad-media[data-margin="extra"] img { scale: 2.35; }
+.furniture .ad-media[data-margin="deep"] img { scale: 2.85; }
+.furniture .product-facts { font-variant-numeric: tabular-nums; }
+.furniture .ad-card--model .ad-card__name { text-wrap: balance; }
+.furniture .ad-card--model .ad-card__type { text-wrap: pretty; }
+.furniture .ad-card--model .ad-card__type,
+.furniture .product-facts { line-height: var(--leading-body); }
+@container (max-width: 158px) {
+  .furniture .view-range { font-size: var(--label-size); }
+}
+.furniture .swatches { gap: var(--space-1); }
+@container (max-width: 220px) {
+  .furniture .range-action .swatches { display: none; }
+}
+@container (min-width: 250px) {
+  .furniture .ad-card--model .ad-card__name { font-size: var(--t-card); }
+}
+
+/* A configured series has its own landscape photograph and one collection link. */
+.furniture .ad-grid:not([hidden]) + .system {
+  margin-top: var(--s-block);
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+  padding-top: var(--s-block);
+}
+.furniture .system .ad-media--3x2 { aspect-ratio: var(--aspect-editorial); }
+.furniture .system .ad-card__body { justify-content: center; }
+.furniture .system .ad-card__name { font-size: var(--t-card); }
+.furniture .system .ad-body { margin-top: var(--space-3); }
+.furniture .configuration-count {
+  margin-top: var(--space-4);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+@media (min-width: 761px) {
+  .furniture .ad-grid--models { --initial-cols: 3; }
+  .furniture .tiles-tabs { column-gap: var(--space-6); }
+  .furniture .kinds {
+    width: auto;
+    border-top: 0;
+    column-gap: var(--space-4);
+  }
+  .furniture .system {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    column-gap: var(--s-block);
+  }
+  .furniture .system .ad-card__body { padding-top: 0; }
+  .furniture .system .ad-card__name { font-size: var(--t-section); }
+  .furniture .system .ad-card__name a { justify-content: start; gap: var(--space-4); }
+}
+@media (min-width: 1051px) {
+  .furniture .ad-grid--collections { --initial-cols: 3; }
+  .furniture .ad-grid--models { --initial-cols: 4; }
+  .furniture .kinds { column-gap: var(--space-8); }
+  .furniture .kinds label { font-size: var(--t-lead); }
+}
+
+@media (max-width: 760px) {
+  .furniture .tiles-head { position: relative; }
+  .furniture .tiles-sizes { position: absolute; right: 0; top: calc(100% + var(--space-2)); }
+  .furniture .tiles-tabs { padding-right: calc(2 * var(--size-touch)); }
+}
+@media (max-width: 389px) {
+  .furniture .kinds label { font-size: var(--label-size); }
+  .furniture .tiles-tabs { column-gap: var(--space-3); }
+}
+@media (max-width: 359px) {
+  .furniture .tiles-head h1 { font-size: calc(var(--t-section) * .79); }
+}
