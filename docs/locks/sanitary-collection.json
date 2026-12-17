@@ -2,9 +2,9 @@
   "id": "sanitary-collection",
   "title": "Sanitary collection page",
   "state": "locked",
-  "version": 1,
+  "version": 2,
   "lockedOn": "2026-12-16",
-  "decision": "D-110",
+  "decision": "D-115",
   "specification": "docs/design/pages/SANITARY_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -223,9 +223,9 @@
     "docs/locks/sanitary-collection.md": "f39273117655d89937a3fe7dc1edae0e8d699da9ccd00c9161239e15e8568786",
     "docs/design/pages/SANITARY_COLLECTION.md": "51bdf434e078abf62819a9de63548073cebbd7dc636893bb89a6e897cae1e7a4",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-collection.php": "d8d94a2bd71d77ce218baa3e06d87c29e8ab5cfaf93b78ecd0da7b9822dba512",
-    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "d98870e1371dfa81ef8e3f805d6bcfa17cd8b31a3238747a5741f603e546e2c0",
+    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "62fe5db69194287ee15e3607bff946c9512f8d067647875d1c394b58ee9a1b04",
     "web/wp-content/themes/afoideli/views/sanitary-collection.php": "0ded2af0e22c93aa1ee717191b16fe42152596f67dfddb01620e9ec2cedc816c",
-    "web/wp-content/themes/afoideli/views/sanitary-collection-card.php": "3db514eebee294f366cbdf833e752c570e4846a1e8e534145e32ba0b53397559",
+    "web/wp-content/themes/afoideli/views/sanitary-collection-card.php": "101ace79e0434f70c3840100482dae7040bfdffe509685809ee94a72b76865e2",
     "web/wp-content/themes/afoideli/assets/css/sanitary-collection.css": "861bf58cf3510832a037adf2a881c179432249ff0750b622fac4876ddecb5e69",
     "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js": "50d7ccfce88cd61b0dfe40a9a15d248411f273e316fd7c2e9fc57aef3d7bb5c3"
   },
@@ -235,6 +235,12 @@
       "date": "2026-12-16",
       "decision": "D-110",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "built on the shared base (inc/family.php): route's lookup, page, head, structured data's list, listing helpers and hooks; pages unchanged"
     }
   ]
 }
