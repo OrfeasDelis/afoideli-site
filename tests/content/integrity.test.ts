@@ -216,6 +216,18 @@ describe("rule 3: keys inside a record", () => {
     expect(messages(files)).toEqual(['"0" is not a photograph of this product: its gallery is empty']);
   });
 
+  it("requires a preview's front view to be a position in the product's gallery, and a picture with a file (D-111)", () => {
+    // Product A1's gallery holds two photographs (positions 0 and 1); B1's holds one.
+    const part = (name: string) => ({ part: name, outline: [[0, 0], [50, 0], [50, 50]], sample: { x: 0, y: 0, scale: 1 } });
+    const preview = (image: number) => ({ image, parts: [part("basin"), part("cabinet")] });
+    const own = (files: Files) => checkContent(files).problems.filter((p) => p.rule === "rule-3" && p.path.startsWith("preview"));
+    const withFile = setIn(contentFiles(), PRODUCT, ["gallery", 1, "src"], "/media/brands/brand-a/product-1-b.webp");
+    expect(own(setIn(withFile, PRODUCT, ["preview"], preview(1)))).toEqual([]);
+    expect(own(setIn(contentFiles(), PRODUCT_B, ["preview"], preview(1))).map((p) => p.message)).toEqual(['"1" is not a photograph of this product: its gallery holds 1 (positions 0 to 0)']);
+    const empty = setIn(withFile, PRODUCT, ["gallery", 1, "src"], null);
+    expect(own(setIn(empty, PRODUCT, ["preview"], preview(1))).map((p) => p.message)).toEqual(["photograph 1 has no file: a preview is traced on a picture"]);
+  });
+
   it("lets two finishes show the same photograph, and a finish show none", () => {
     let files = setIn(contentFiles(), PRODUCT, ["finishes", 0, "image"], 1);
     files = setIn(files, PRODUCT, ["finishes", 1, "image"], 1);

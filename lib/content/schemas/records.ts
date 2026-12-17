@@ -1,6 +1,6 @@
 // The record types: one file per record, both languages inside.
 import { z } from "zod";
-import { APPLICATIONS, FORMAT_GROUPS, IMAGE_MODES, MOUNTINGS, PRODUCT_USES, SANITARY_KINDS } from "../constants.ts";
+import { APPLICATIONS, FORMAT_GROUPS, IMAGE_MODES, MOUNTINGS, PREVIEW_PARTS, PRODUCT_USES, SANITARY_KINDS } from "../constants.ts";
 import {
   Download,
   EditorialBlock,
@@ -26,6 +26,36 @@ import {
 
 const Enquiry = z.strictObject({ types: z.array(EnquiryType) });
 const ImagePair = z.tuple([ImageRef, ImageRef]);
+
+/** A share of the front view's width or height, from its left or top edge, in per cent. */
+const Share = z.number().min(0).max(100);
+
+/**
+ * A product's «Try finishes» preview (D-111): Afoi Deli's tracing of the parts of one neutral front view of its own
+ * gallery, so that the samples a visitor chooses are painted over each part in the browser. Editorial: no maker supplies
+ * an outline, and it is traced on that one picture, so a new picture needs a new tracing. An illustration, never a
+ * photograph of the product in those finishes. Every number is a share of the front view, in per cent.
+ */
+export const ProductPreview = z.strictObject({
+  /** The front view: a position in the product's gallery. */
+  image: z.number().int().nonnegative(),
+  parts: z
+    .array(
+      z.strictObject({
+        part: z.enum(PREVIEW_PARTS),
+        /** The part's outline, point by point: [x, y]. */
+        outline: z.array(z.tuple([Share, Share])).min(3, { error: "traces at least three points" }),
+        /** Where the chosen sample's picture sits over the part: its left and top edge, and how much it is enlarged. */
+        sample: z.strictObject({ x: z.number().min(-100).max(100), y: z.number().min(-100).max(100), scale: z.number().positive().max(5) }),
+        /** A wooden finish's panels, left to right (the doors), each with the grain's centre: its width and the centre. */
+        panels: z.array(z.strictObject({ width: Share, x: Share })).min(1).optional(),
+        /** A shadow over the part (a basin's rim): an ellipse's centre and radii. */
+        shade: z.strictObject({ x: Share, y: Share, rx: Share, ry: Share }).optional(),
+      }),
+    )
+    .min(2, { error: "outlines two parts or more: a piece of one part has no preview" })
+    .refine((parts) => new Set(parts.map((entry) => entry.part)).size === parts.length, { error: "outlines each part once" }),
+});
 
 /** A brand: a maker the business carries, with its page's copy and media. */
 export const BrandSchema = z.strictObject({
@@ -189,6 +219,7 @@ export const ProductSchema = z.strictObject({
   statement: Localized.optional(),
   imageMode: z.enum(IMAGE_MODES),
   related: z.array(z.strictObject({ type: z.literal("product"), id: z.string() })).optional(),
+  preview: ProductPreview.optional(),
 });
 
 /** A showroom: its address, phones, email, hours and map link, and its page's copy and media. */

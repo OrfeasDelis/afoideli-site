@@ -7,6 +7,7 @@
 import { z } from "zod";
 import { APPLICATIONS, ENQUIRY_TYPES, FORMAT_GROUPS, IMAGE_MODES, MOUNTINGS, PRODUCT_USES, SANITARY_KINDS, SLUG_PATTERN, STATUSES } from "../../../lib/content/constants.ts";
 import { HttpUrl, NonEmpty } from "../../../lib/content/schemas/shared.ts";
+import { ProductPreview } from "../../../lib/content/schemas/records.ts";
 
 export class DigestError extends Error {
   constructor(message: string) {
@@ -336,6 +337,11 @@ const ProductItem = z.strictObject({
       proof: NonEmpty,
     })
     .optional(),
+  /**
+   * Its «Try finishes» preview (D-111): Afoi Deli's tracing of its parts on one front view it shows, named by file, the
+   * record's `preview` otherwise as it is. Editorial: no maker supplies an outline.
+   */
+  preview: ProductPreview.extend({ image: NonEmpty }).optional(),
   /** The printed type line to show, when the collected one carries more than the source prints: part of it. */
   type: NonEmpty.optional(),
   /** The summary: whole sentences of the printed description in English, and their Greek. */

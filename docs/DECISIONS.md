@@ -9,6 +9,59 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-111 · 2026-12-17 · The sanitary product page, part by part, with Afoi Deli's tracing for «Try finishes»
+
+**Decided by the owner.** He merged GPT's design of the sanitary product page, #50, on 16 December 2026 at 21:35
+Athens time, with his words that the proposal quotes: "use the Itaca wall hung wc as an example"; "Can you show me how
+this would look for an Itaca washbasin with furniture, where we need to select the finish of both the basin and the
+furniture? Also will the color picker switch the image as a configurator as well right?"; "the «save me» ribbon, needs
+to be a + symbol"; "All finished should be round same to the collections before". He had asked that #49, #50 and #51 be
+built and locked one family at a time, the product page last (D-108); after the collection page's lock he wrote "54
+merged", and the session built the page (`docs/page-workflow.md`, steps 2 to 6). Asked how to build the vanity's
+«Δοκιμή χρωμάτων», whose outlines GPT drew by hand on Itaca 128's front photograph, he chose "Outline field
+(Recommended)": "Add an editorial field to the product (front view + outline per part), fill it for Itaca 128 from
+#50, and show the preview only where outlines exist. Other vanities show photos and the two finish choices."
+
+Built in the family's own pull request, from the branch `sanitary-product-build`; its lock,
+`docs/locks/sanitary-product.md`, is a draft until he merges it, and is pinned in a pull request of its own after.
+
+1. **Schema version 4.** A product may hold `preview`: the place in its gallery of a neutral front view, and for each
+   part (`basin`, `cabinet`, `towel-rail`) its outline, point by point in per cent of the picture, where the chosen
+   sample sits over it (left, top, enlargement), a wooden finish's panels (width, the grain's centre) and a shade (a
+   basin's rim). At least two parts, each once. The content check refuses a front view that is not a picture of the
+   gallery with a file. The digest takes it from a sidecar's `products.items.*.preview`, its picture named by file.
+   `schema/VERSION` is 4; the plugin, 0.7.0, reads version 4. Itaca 128's tracing is GPT's from #50, written in its
+   record by hand, as Itaca is kept (D-072).
+2. **Parts.** A finish's part follows from its material, which follows from its heading (the sanitary collection's
+   rule, D-109): ceramic the washbasin's, lacquer and wood the cabinet's, a towel rail's its own. A piece of one part
+   has one palette by its maker's headings and `?fin=`; a piece of several has a palette for each part, by material,
+   and a key for each: `?bas=`, `?cab=`, `?tow=`. The proposal wrote `?basin=` and `?cabinet=`; the request band's
+   rules allow an attached address keys of three letters at most (D-036), so they are shortened. The ceramic part is
+   «Νιπτήρας» for a `vanity` or a `basin`, else «Κεραμικό»; the towel rail is «Πετσετοκρεμάστρα», a word the proposal
+   did not need.
+3. **The opening selection.** The address's; else the gallery's first photographed pair; else the first finish with a
+   photograph of its own; else the first. The proposal opened the WC on Agave, which its notes call "an editorial
+   opening choice"; no field holds one, so the WC opens on Lino, its first finish photographed. **Awaiting the owner**:
+   an editorial opening finish would be a new field.
+4. **A photographed pair** is a picture tied to one part's finish whose caption names exactly one finish of each other
+   part, in words other than the tied finish's own (Itaca 128's «Avena / Rovere sbiancato»; not its «Arenaria», though
+   a lacquer bears that name). Never by the look of a picture.
+5. **Where the build follows the record, not the proposal's words**, each his to change: the heading is the
+   collection's name (where its types tell its products apart) over the record's type, «Itaca» over «Ελεύθερος
+   νιπτήρας με επιδαπέδιο έπιπλο 128», where the proposal wrote «Itaca 128» over a type without the number; the WC's
+   type keeps its comma («Κρεμαστή λεκάνη, rimless»); the summary is printed whole, where the proposal wrote «Με κιτ
+   στερέωσης»; a feature is a line of its own («Δεξιά ή αριστερή πλευρά»), where the proposal made it a fact labelled
+   «Θέση επίπλου», a label no record holds; sizes keep the record's decimal point («65.5 × 45 × 18 cm»).
+6. **Left out of the sheet:** the proposal's rules that framed a photograph by its place in the gallery (the third,
+   the fourth, Itaca 128's first): a picture is framed by its record's `position`, else by the sheet's one rule.
+7. **The files**: the technical sheet first, as the proposal orders them, then the record's order; a file the record
+   holds as available is a download, every other one a request.
+8. **What a request names** for a selection (`inc/enquiry/site.php`, before the sanitary collection's resolver):
+   «Ceramica Cielo Itaca wall-hung - rimless · Agave», a pair «… · Avena / Rovere sbiancato», a finish with its own
+   code «… · Argilla - matt · AP118GARG»; a selection the record does not hold, or one missing a part, names nothing.
+9. **What the page reads**: the product's record, and the collection, maker, designer and related pieces from the
+   sanitary collection's and the sanitary category's cards; the band's showrooms. One record read on the pilot.
+
 ## D-110 · 2026-12-16 · The sanitary collection page is approved as built, and is locked; #53 reaches `main`
 
 **Decided.** The sanitary collection page is approved as it was built: pull request #53, "Sanitary collection page

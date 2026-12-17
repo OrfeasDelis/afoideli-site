@@ -102,3 +102,11 @@ export type SanitaryKind = (typeof SANITARY_KINDS)[number];
  */
 export const MOUNTINGS = ["wall-hung", "floor-standing", "back-to-wall", "freestanding", "countertop", "semi-recessed", "undercounter", "pedestal"] as const;
 export type Mounting = (typeof MOUNTINGS)[number];
+
+/**
+ * The parts of a piece whose finishes are chosen apart, as a product's «Try finishes» preview outlines them (D-111):
+ * the washbasin's ceramic, the cabinet's lacquer or wood, the towel rail's metal. A finish's part follows from the
+ * heading its maker prints over it, as its material does (docs/locks/sanitary-collection.md, part 1).
+ */
+export const PREVIEW_PARTS = ["basin", "cabinet", "towel-rail"] as const;
+export type PreviewPart = (typeof PREVIEW_PARTS)[number];
