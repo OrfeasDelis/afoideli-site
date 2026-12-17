@@ -1,7 +1,7 @@
 # The sanitary product page
 
 **Status.** Built from GPT's design, pull request #50, merged by the owner on 16 December 2026 at 21:35 Athens time
-(D-111). Its lock is the open draft, `docs/locks/sanitary-product.md`, pinned after the owner merges the build.
+(D-111). Built in #55, merged by the owner on 17 December 2026, and locked on D-112 (`docs/locks/sanitary-product.md`).
 
 The approved design is `docs/design/proposals/sanitary-product/` (its `NOTES.md` and four pages: Itaca's wall-hung WC
 and Itaca 128, a washbasin with a cabinet, each in Greek and English). This file says how the template draws it from

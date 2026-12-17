@@ -9,6 +9,23 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-112 · 2026-12-17 · The sanitary product page is approved as built, and is locked; the sanitary category is done
+
+**Decided.** The sanitary product page is approved as it was built: pull request #55, "Sanitary product page from
+#50, part by part (D-111)", from the branch `sanitary-product-build`, into `main`. Its lock,
+`docs/locks/sanitary-product.md`, is completed and pinned on this approval at version 1 (step 7 of
+`docs/page-workflow.md`). With it the sanitary category's three families are locked (D-102, D-110, D-112).
+
+**The owner's words.** GitHub shows #55 merged by him on 17 December 2026 at 06:27:15 UTC, 08:27 Athens time, merge
+commit `6ec6946`, with no comment and no review. He wrote in the session: "Ok merged". Every check had passed on #55,
+the "WordPress" check with 286 checks in 6 suites.
+
+**What the merge approved.** The page as built, with schema version 4's `preview` (D-111, point 1) and the
+differences from the proposal #55 listed for him (D-111, points 3 and 5: the WC opening on Lino where the proposal
+chose Agave; the heading «Itaca» over the record's whole type; the summary printed whole; the feature as a line of its
+own; `?bas=` and `?cab=`). None of them is answered in words, so each stays his to change, by a new decision and a new
+pin. The rules of the lock's part 1 bind every later sanitary product.
+
 ## D-111 · 2026-12-17 · The sanitary product page, part by part, with Afoi Deli's tracing for «Try finishes»
 
 **Decided by the owner.** He merged GPT's design of the sanitary product page, #50, on 16 December 2026 at 21:35
