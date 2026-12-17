@@ -2,7 +2,8 @@
 
 | File | Read it for |
 | --- | --- |
-| [`STATE.md`](STATE.md) | Where things stand, what was checked and what was not, the next three steps, open questions |
+| [`STATE.md`](STATE.md) | Where things stand, the next three steps, what was never checked, the open questions; about a page |
+| [`STATE-LOG.md`](STATE-LOG.md) | Every earlier version of `STATE.md`, whole: what was checked and how, each family's differences from its proposal, answered questions |
 | [`DECISIONS.md`](DECISIONS.md) | What was decided, why and by whom, newest first |
 | [`architecture.md`](architecture.md) | How records become pages: the flow, the data model, how the import decides |
 | [`runbook.md`](runbook.md) | A new machine, the pages without WordPress, the browser preview, the first deploy, changing the catalogue, what to do when something is off |
