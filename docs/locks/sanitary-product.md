@@ -11,7 +11,7 @@ maker (D-108, D-109, D-111).
 | Records | `product`, category `sanitary` (its own, else its collection's) |
 | Pilot | Ceramica Cielo Itaca: the wall-hung WC (`ceramica-cielo-itaca-wall-hung-rimless`) and Itaca 128 (`ceramica-cielo-itaca-washbasin-floor-cabinet-128`); also built on Ceramica Flaminia App and Teseo |
 | Specification | `docs/design/pages/SANITARY_PRODUCT.md` |
-| Approved | Design: pull request #50, merged by the owner on 16 December 2026 at 21:35 Athens time, with his words in the proposal: "use the Itaca wall hung wc as an example", "the color picker switch the image as a configurator", "the «save me» ribbon, needs to be a + symbol", the round samples (D-111). Build: a draft lock until he merges it |
+| Approved | Design: pull request #50, merged by the owner on 16 December 2026 at 21:35 Athens time, with his words in the proposal: "use the Itaca wall hung wc as an example", "the color picker switch the image as a configurator", "the «save me» ribbon, needs to be a + symbol", the round samples (D-111). Build: pull request #55, merged by him on 17 December 2026 at 08:27 Athens time, merge commit `6ec6946`; his word after it, "Ok merged" (D-112) |
 
 ## 1. What to collect
 
