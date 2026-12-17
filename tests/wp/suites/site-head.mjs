@@ -9,7 +9,7 @@ const bodyText = (html) => decode(html.slice(html.indexOf("<body")).replace(/<sc
 const hrefs = (html) => [...html.matchAll(/href="([^"]+)"/g)].map((match) => decode(match[1]));
 const meta = (html, attribute, name) => html.match(new RegExp(`<meta ${attribute}="${name}" content="([^"]*)"`))?.[1];
 
-export default async function siteHead({ check, get, base }) {
+export default async function siteHead({ check, get, base, wp }) {
   // ------------------------------------------------------------------- the business, on the pages that show it
   const pages = ["/", "/contact/", "/showrooms/", "/showrooms/peristeri/", "/showrooms/kolonaki/"];
   for (const lang of ["el", "en"]) {
@@ -58,10 +58,18 @@ export default async function siteHead({ check, get, base }) {
   check("two fonts are preloaded, the weights 400 and 600", fonts.join() === "400,600", fonts.join());
 
   // ------------------------------------------------------------------- the sitemap
-  const index = await get("/wp-sitemap.xml");
-  const listed = [...index.html.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  check("the sitemap lists brands and categories, no users and no filter taxonomy", listed.some((url) => url.includes("taxonomies-afd_brand")) && listed.some((url) => url.includes("taxonomies-afd_category")) && !listed.some((url) => /users|afd_use|afd_format_group|afd_thickness|afd_finish|afd_install|afd_function|post_tag/.test(url)));
-  check("the users' sitemap is Not found", (await get("/wp-sitemap-users-1.xml")).status === 404);
+  // Read through WordPress itself: the test's server (php -S, no router) does not route an address ending .xml to
+  // WordPress, and ?sitemap= is sent on to that address by WordPress's canonical redirect.
+  const sitemap = wp(["eval", 'echo wp_json_encode(array_column(wp_sitemaps_get_server()->index->get_sitemap_list(), "loc"));']);
+  let listed = [];
+  try {
+    listed = JSON.parse(sitemap.out.trim().split("\n").pop());
+  } catch {
+    listed = [];
+  }
+  check("the sitemap lists brands and categories, no users and no filter taxonomy", listed.some((url) => url.includes("taxonomies-afd_brand")) && listed.some((url) => url.includes("taxonomies-afd_category")) && !listed.some((url) => /users|afd_use|afd_format_group|afd_thickness|afd_finish|afd_install|afd_function|post_tag/.test(url)), listed.join(" "));
+  const providers = wp(["eval", 'echo wp_json_encode(array_keys(wp_sitemaps_get_server()->registry->get_providers()));']);
+  check("the sitemap has no users' provider", sitemap.ok && providers.ok && !/"users"/.test(providers.out) && /"taxonomies"/.test(providers.out), providers.out);
 
   // ------------------------------------------------------------------- no user's name to a visitor
   const users = await fetch(`${base}/wp-json/wp/v2/users`);
