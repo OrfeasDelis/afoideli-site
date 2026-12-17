@@ -70,6 +70,11 @@
     products.tab.setAttribute("aria-disabled", String(onlySystems));
     if (onlySystems) view = collections;
     one("[data-systems]").hidden = !(systemSelected && view === products);
+    // Only offer specialist questions when comparing like pieces. Keep
+    // selected groups available for removal even if nothing matches.
+    const kindsLeft = new Set(products.matches.map(card => card.dataset.kind));
+    const scope = kind.value || (kindsLeft.size === 1 ? products.matches[0].dataset.kind : "");
+    const appliesTo = { material: "top", storage: "composition", model: "composition" };
     chips.replaceChildren();
     for (const g of groups) {
       one("small", g.button).textContent = g.selected.length ? "(" + g.selected.length + ")" : "";
@@ -81,10 +86,15 @@
       }
       for (const scope of all("[data-scope]", g.body)) scope.hidden = !one(".ad-check:not([hidden])", scope);
       const available = !!one(".ad-check:not([hidden])", g.body);
+      const relevant = !appliesTo[g.key] || appliesTo[g.key] === scope;
+      const redundant = g.totals.size === 1 && (g.key === "maker" || g.key === "set" ||
+        (g.key === "basin" && scope === "top"));
+      g.node.hidden = !g.selected.length && g !== open && (!relevant || !available || redundant);
       one(".none", g.body).hidden = available;
       const note = one(".facet-note", g.body);
       if (note) note.hidden = !available;
     }
+    one(".filter-extra").dataset.count = groups.filter(g => !g.node.hidden).length;
     one(".tiles-active").hidden = !chips.childElementCount && !kind.value;
   }
 
@@ -102,10 +112,51 @@
     chips.append(chip);
   }
 
+  // Keep the summary with its product in the original HTML. When opened,
+  // span the row below that product, even after a change of grid size.
+  let expanded;
+  function placeSheet() {
+    if (!expanded) return;
+    const cards = products.matches.slice(0, limit);
+    const cols = Number(products.grid.style.getPropertyValue("--ad-cols")) || 2;
+    const row = Math.floor(cards.indexOf(expanded.card) / cols);
+    const last = cards[Math.min(cards.length, (row + 1) * cols) - 1];
+    if (last && last.nextElementSibling !== expanded.sheet) last.after(expanded.sheet);
+  }
+  function closeSheet(restoreFocus = false) {
+    if (!expanded) return;
+    const { card, button, sheet } = expanded;
+    expanded = null;
+    button.setAttribute("aria-expanded", "false");
+    sheet.hidden = true;
+    card.append(sheet);
+    if (restoreFocus) button.focus();
+  }
+  for (const button of all("[data-spec]")) {
+    const card = button.closest("article");
+    const sheet = one("#" + button.getAttribute("aria-controls"), card);
+    const close = one("[data-close]", sheet);
+    sheet.hidden = true;
+    close.addEventListener("click", () => closeSheet(true));
+    button.addEventListener("click", () => {
+      const wasOpen = expanded?.button === button;
+      closeSheet();
+      if (wasOpen) return;
+      expanded = { button, card, sheet };
+      button.setAttribute("aria-expanded", "true");
+      placeSheet();
+      sheet.hidden = false;
+      close.focus({ preventScroll: true });
+      sheet.scrollIntoView({ block: "nearest" });
+    });
+  }
+
   function showBatch() {
     const shown = products.matches.slice(0, limit);
     const visible = new Set(shown);
     for (const card of products.cards) card.hidden = !visible.has(card);
+    placeSheet();
+    products.grid.classList.toggle("single-piece", shown.length === 1);
     more.hidden = shown.length === products.matches.length;
     one("span", more).textContent = shown.length + " / " + products.matches.length;
   }
@@ -134,6 +185,8 @@
       one(".tiles-sizes [role=status]").textContent = root.dataset.columns + " " + count;
     }
     view.grid.style.setProperty("--ad-cols", String(count));
+    view.grid.classList.toggle("one-column", count === 1);
+    placeSheet();
     larger.setAttribute("aria-disabled", String(view.grid.hidden || count === min));
     smaller.setAttribute("aria-disabled", String(view.grid.hidden || count === max));
   }
@@ -144,6 +197,7 @@
   }
 
   function refresh(next = view, reset = true) {
+    closeSheet();
     view = next;
     if (reset) limit = batch;
     match();
@@ -206,7 +260,7 @@
     g.button.addEventListener("click", () => expand(g === open ? null : g));
     one("[data-done]", g.body).addEventListener("click", () => { expand(); g.button.focus(); });
     g.body.addEventListener("change", event => {
-      const toProducts = event.target.checked && (g.key === "mount" || g.key === "width");
+      const toProducts = event.target.checked && g.key !== "maker" && g.key !== "set";
       refresh(toProducts ? products : view);
     });
   }
@@ -214,7 +268,14 @@
     if (open && !open.node.contains(event.target)) expand();
   });
   document.addEventListener("keydown", event => {
-    if (!open || event.key !== "Escape" || event.defaultPrevented) return;
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    if (!open) {
+      if (expanded && products.panel.contains(event.target)) {
+        event.preventDefault();
+        closeSheet(true);
+      }
+      return;
+    }
     event.preventDefault();
     open.button.focus();
     expand();
