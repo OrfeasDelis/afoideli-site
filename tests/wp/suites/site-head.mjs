@@ -1,4 +1,4 @@
-// What the site gives search engines beyond the families' own heads, and what it keeps from visitors (D-114): the
+// What the site gives search engines beyond the families' own heads, and what it keeps from visitors (D-117): the
 // business's JSON-LD on the home, contact and showroom pages, each value checked against the page's own text; the
 // description and Open Graph tags of the pack's pages; two font preloads; the sitemap's providers; no user's name
 // to a visitor who is not signed in. It adds no record.
@@ -27,7 +27,7 @@ export default async function siteHead({ check, get, base, wp }) {
       if (!graph) continue;
       // Every fact a showroom node states is printed on the page: names, street, postal code, place, phones, email,
       // the hours' times, the map's link. The organisation's name is WordPress's Site Title, which the test site does
-      // not set to the shown name; it is left to the owner (D-114).
+      // not set to the shown name; it is left to the owner (D-117).
       const text = bodyText(page.html);
       const links = hrefs(page.html);
       const missing = [];

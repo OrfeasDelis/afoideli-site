@@ -1,5 +1,5 @@
 // The 34 pictures named by the records outside public/media (brand logos, category, landing and showroom pictures) live
-// twice, on purpose (D-114): under public/, where the records name them and `npm run content:check` finds them
+// twice, on purpose (D-117): under public/, where the records name them and `npm run content:check` finds them
 // (integrity rule 4), and under the theme's assets/img/, where WordPress serves them. Neither copy can go without
 // changing one of the two readers, so the two are held identical here: a picture changed in one place fails the run
 // until it is copied to the other.

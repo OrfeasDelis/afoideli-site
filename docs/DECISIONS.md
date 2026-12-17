@@ -9,7 +9,7 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
-## D-114 · 2026-12-17 · Safe fixes from the audit: the business's structured data, the sitemap, no user names, two font preloads, leftovers, a short STATE.md
+## D-117 · 2026-12-17 · Safe fixes from the audit: the business's structured data, the sitemap, no user names, two font preloads, leftovers
 
 **Decided by the owner**, after an audit of the repository and the site. He asked on 17 December 2026 at 23:30 Athens
 time: "Can you spawn a swarm of opus subagents to correct and improve everything?", chose three workstreams ("Safe
@@ -27,8 +27,9 @@ touches no pinned file. The session's choices below are **awaiting the owner**: 
    the page's text (`tests/wp/suites/site-head.mjs`). Not stated, because no record holds it: the country, the
    coordinates (`geo` is null), a picture, the logo, the founding year, the VAT or GEMI number, social profiles. The
    site's settings (`content/site/settings.json`: `company.name` in both languages, `email`, `web`, `since`, `vat`,
-   `gemi`, `footer.social`, `seo.description`, `seo.image`) will add theirs through the filter
-   `afoideli_business_graph` once they are imported (workstream "Frame, home and search").
+   `gemi`, `footer.social`, `seo.description`, `seo.image`) can add theirs through the filter
+   `afoideli_business_graph` once they are imported (workstream "Frame, home and search", D-116, stores them in the
+   option `afd_site`); nothing here reads that option yet.
 2. **A description and Open Graph tags where the pack's pages have none** (the home, contact, the showrooms, the brand
    pages, the brands index, the categories not built): the plugin prints Open Graph's type, title, address and
    description, and a description only from a text that exists: the Tagline on the home, a showroom's `intro` (all
@@ -38,18 +39,16 @@ touches no pinned file. The session's choices below are **awaiting the owner**: 
    WordPress's `category` and `post_tag` only once a post carries one. The full sitemap and `llms.txt` remain Phase 4.
 4. **No user's name to a visitor who is not signed in**: `/wp/v2/users` answers 401, an author archive (`?author=N`,
    `/moodboard/author/<name>/`) is Not found with no redirect, and WordPress's oEmbed answer names no author.
-   Signed-in users keep all of it: wp-admin and the block editor were checked.
+   Signed-in users keep all of it: signed in, the editor's screen loads and its users request (with its nonce)
+   answers 200; a post was not edited in a browser.
 5. **Two font preloads, not five**: Manrope 400 and 600, the weights the first screen reads on every page measured at
    390 and 1440 px (home, a category, a collection, a product, contact, a showroom). 300, 500 and 700 load when a page
-   asks for them. About 91 KB (93,016 bytes) less preloaded on every page. Only `afoideli_preloads()` in `inc/head.php` changed.
+   asks for them. About 91 KB (93,016 bytes) less preloaded on every page. Only `afoideli_preloads()` in
+   `inc/head.php` changed.
 6. **Leftovers.** `woocommerce.php` and the theme's WooCommerce support are removed: the site has no shop. Seven test
    fixtures that nothing imports (left from the Next.js build) are removed, and `npx tsc --noEmit` is clean. `public/`
    and the theme's `assets/img/` keep the same 34 pictures, on purpose: the content check reads the first, WordPress
    serves the second; a test now holds them identical. `README.md` points to `docs/STATE.md` for the status.
-7. **`docs/STATE.md` is short.** Its whole text, unchanged, is `docs/STATE-LOG.md`; `docs/STATE.md` is about one
-   page: the phase, what is done, what is in progress, the next three steps, what was never checked, and the open
-   questions still unanswered, with their numbers. Documents that cite a section of `STATE.md` ("Checked, and how", a
-   family's differences from its proposal) find it in `STATE-LOG.md`.
 
 ## D-113 · 2026-12-17 · Bathroom furniture: four kinds of product, its own template, units in both categories, data first
 

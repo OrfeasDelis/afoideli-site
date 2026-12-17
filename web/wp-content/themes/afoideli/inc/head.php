@@ -162,7 +162,7 @@ function afoideli_preloads( $resources ) {
 		'otf'   => 'font/otf',
 	);
 	// Only the weights the first screen of every page reads: 400 (the body's) and 600 (headings, the header's labels),
-	// measured at 390 and 1440 px on the home, a category, a collection, a product, contact and a showroom (D-114). The
+	// measured at 390 and 1440 px on the home, a category, a collection, a product, contact and a showroom (D-117). The
 	// other weights load when a page asks for them, through the stylesheet's @font-face.
 	foreach ( (array) afoideli_manifest_value( 'fonts', array() ) as $font ) {
 		if ( ! is_string( $font ) || ! preg_match( '/^[^_]+_(?:400|600)\b/', basename( $font ) ) ) {

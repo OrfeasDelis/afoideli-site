@@ -3,7 +3,7 @@
  * Plugins the live site may run. Each measure acts only when its plugin is active and only on the pack's pages (and the
  * site's Not found page), through an API the plugin documents; where the right API is not certain there is a note and
  * no code. NONE OF THIS IS TESTED HERE: Yoast SEO, WPML and WP Rocket are licensed and not installed on the test
- * WordPress. WooCommerce is not among them: the site has no shop (CLAUDE.md, D-114). Try each on a copy of the live
+ * WordPress. WooCommerce is not among them: the site has no shop (CLAUDE.md, D-117). Try each on a copy of the live
  * site before relying on it. To undo a measure, delete its block.
  *
  * @package afoideli

@@ -1,6 +1,6 @@
 <?php
 /**
- * The business's structured data (D-114, afoideli-core/inc/business.php): the pure functions, on the showroom records
+ * The business's structured data (D-117, afoideli-core/inc/business.php): the pure functions, on the showroom records
  * of content/showrooms/ and on small made-up ones.
  */
 

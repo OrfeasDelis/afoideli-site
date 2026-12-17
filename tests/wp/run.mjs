@@ -11,7 +11,7 @@
 //   <family>.mjs    one for each listing family: its workflow (a new maker, collection and product, a change, a move,
 //                   a retirement), its regression cases, every sequence crawled by its plain links, its budgets.
 //   site-head.mjs   the business's JSON-LD against each page's text, the pack's pages' description and Open Graph,
-//                   the font preloads, the sitemap's providers, no user's name to a visitor (D-114).
+//                   the font preloads, the sitemap's providers, no user's name to a visitor (D-117).
 //
 // Usage: node tests/wp/run.mjs --wp=<site folder> [--port=8090] [--only=<family>] [--keep]
 import { spawn, spawnSync } from "node:child_process";

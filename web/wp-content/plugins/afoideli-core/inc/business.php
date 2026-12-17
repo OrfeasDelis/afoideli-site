@@ -1,6 +1,6 @@
 <?php
 /**
- * Who the business is, for search engines (D-114): the organisation and each showroom as JSON-LD, on the pages that
+ * Who the business is, for search engines (D-117): the organisation and each showroom as JSON-LD, on the pages that
  * show them, and the description and Open Graph tags of the site's pages that carry none of their own.
  *
  * Every value comes from a showroom record (content/showrooms/, read from the records table) or from WordPress itself
@@ -362,7 +362,7 @@ add_action( 'wp_head', 'afoideli_business_head', 3 );
 /**
  * The description of a page of the site that carries none of its own, from a text that exists: the Tagline on a home
  * (Settings, General, translated by Polylang's strings), a showroom's `intro` on its page. "" when there is none: then
- * no description is printed, and the page is listed for the owner (D-114).
+ * no description is printed, and the page is listed for the owner (D-117).
  *
  * @param string $key  The page's key.
  * @param string $lang el or en.

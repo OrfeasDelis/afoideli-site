@@ -1,6 +1,6 @@
 <?php
 /**
- * What the site exposes beyond its pages (D-114): the sitemap lists only what has pages, and a visitor who is not signed
+ * What the site exposes beyond its pages (D-117): the sitemap lists only what has pages, and a visitor who is not signed
  * in learns no user's name, neither from the REST API nor from an author archive.
  *
  * Signed-in users keep everything: wp-admin and the block editor read /wp/v2/users with the user's cookie and nonce.
