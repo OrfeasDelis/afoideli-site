@@ -133,14 +133,14 @@ endforeach;
 				<span class="tp-type type-h3"><?php echo esc_html( implode( ' · ', array_filter( array( $afoideli_tpr_m['type'], $afoideli_tpr_m['arrange'] ), 'strlen' ) ) ); ?></span>
 <?php endif; ?>
 <?php if ( null !== $afoideli_tpr_reach ) : ?>
-				<span class="ad-sr"> · <?php echo esc_html( afoideli_tc_nbsp( $afoideli_tpr_reach['value'] ) ); ?></span>
+				<span class="ad-sr"> · <?php echo esc_html( afoideli_family_nbsp( $afoideli_tpr_reach['value'] ) ); ?></span>
 <?php endif; ?>
 			</h1>
 <?php if ( null !== $afoideli_tpr_m['designer'] ) : ?>
 			<p class="tp-by type-body-sm"><?php echo esc_html( $afoideli_tpr_l['designer'] ); ?> <span><?php echo esc_html( $afoideli_tpr_m['designer']['value'] ); ?></span></p>
 <?php endif; ?>
 <?php if ( '' !== $afoideli_tpr_m['summary'] && $afoideli_tpr_m['summary'] !== $afoideli_tpr_m['type'] ) : ?>
-			<p class="tp-summary type-body"><?php echo esc_html( afoideli_tc_nbsp( $afoideli_tpr_m['summary'] ) ); ?></p>
+			<p class="tp-summary type-body"><?php echo esc_html( afoideli_family_nbsp( $afoideli_tpr_m['summary'] ) ); ?></p>
 <?php endif; ?>
 
 <?php if ( null !== $afoideli_tpr_reach ) : ?>
@@ -148,13 +148,13 @@ endforeach;
 				<span class="type-brand-label" id="projection"><?php echo esc_html( $afoideli_tpr_reach['label'] ); ?></span>
 				<div aria-labelledby="projection" role="group">
 	<?php if ( array() === $afoideli_tpr_line ) : ?>
-					<span aria-current="page"><?php echo esc_html( afoideli_tc_nbsp( $afoideli_tpr_reach['value'] ) ); ?></span>
+					<span aria-current="page"><?php echo esc_html( afoideli_family_nbsp( $afoideli_tpr_reach['value'] ) ); ?></span>
 	<?php else : ?>
 		<?php foreach ( $afoideli_tpr_line as $afoideli_tpr_cell ) : ?>
 			<?php if ( $afoideli_tpr_cell['current'] ) : ?>
-					<span aria-current="page"><?php echo esc_html( afoideli_tc_nbsp( $afoideli_tpr_cell['value'] ) ); ?></span>
+					<span aria-current="page"><?php echo esc_html( afoideli_family_nbsp( $afoideli_tpr_cell['value'] ) ); ?></span>
 			<?php else : ?>
-					<a data-model class="ad-link" href="<?php echo esc_url( afoideli_url( $afoideli_tpr_cell['path'] ) ); ?>" data-fins="<?php echo esc_attr( $afoideli_tpr_cell['fins'] ); ?>"><?php echo esc_html( afoideli_tc_nbsp( $afoideli_tpr_cell['value'] ) ); ?></a>
+					<a data-model class="ad-link" href="<?php echo esc_url( afoideli_url( $afoideli_tpr_cell['path'] ) ); ?>" data-fins="<?php echo esc_attr( $afoideli_tpr_cell['fins'] ); ?>"><?php echo esc_html( afoideli_family_nbsp( $afoideli_tpr_cell['value'] ) ); ?></a>
 			<?php endif; ?>
 		<?php endforeach; ?>
 	<?php endif; ?>
@@ -238,26 +238,26 @@ endforeach;
 		<?php if ( array() !== $afoideli_tpr_m['facts'] ) : ?>
 			<dl class="tp-facts type-body">
 			<?php foreach ( $afoideli_tpr_m['facts'] as $afoideli_tpr_fact ) : ?>
-				<div><dt><?php echo esc_html( $afoideli_tpr_fact['label'] ); ?></dt><dd><?php echo esc_html( afoideli_tc_nbsp( $afoideli_tpr_fact['value'] ) ); ?></dd></div>
+				<div><dt><?php echo esc_html( $afoideli_tpr_fact['label'] ); ?></dt><dd><?php echo esc_html( afoideli_family_nbsp( $afoideli_tpr_fact['value'] ) ); ?></dd></div>
 			<?php endforeach; ?>
 			</dl>
 		<?php endif; ?>
 		<?php if ( array() !== $afoideli_tpr_m['features'] ) : ?>
 			<ul class="tp-features type-body">
 			<?php foreach ( $afoideli_tpr_m['features'] as $afoideli_tpr_feature ) : ?>
-				<li><?php echo esc_html( afoideli_tc_nbsp( $afoideli_tpr_feature ) ); ?></li>
+				<li><?php echo esc_html( afoideli_family_nbsp( $afoideli_tpr_feature ) ); ?></li>
 			<?php endforeach; ?>
 			</ul>
 		<?php endif; ?>
 		<?php
 		if ( null !== $afoideli_tpr_tech ) :
 			$afoideli_tpr_cols   = array_values( (array) ( $afoideli_tpr_tech['columns'] ?? array() ) );
-			$afoideli_tpr_source = afoideli_tc_text( $afoideli_tpr_tech['source'] ?? '', $afoideli_tpr_lang );
+			$afoideli_tpr_source = afoideli_family_text( $afoideli_tpr_tech['source'] ?? '', $afoideli_tpr_lang );
 			?>
 			<div class="tp-flow" tabindex="0" role="region" aria-labelledby="flow-title">
 				<table class="ad-table">
 					<caption id="flow-title" class="type-brand-label"><?php echo esc_html( $afoideli_tpr_l['flow'] ); ?></caption>
-					<thead><tr><td></td><?php foreach ( $afoideli_tpr_cols as $afoideli_tpr_col ) : ?><th scope="col"><?php echo esc_html( afoideli_tc_nbsp( afoideli_tc_text( $afoideli_tpr_col, $afoideli_tpr_lang ) ) ); ?></th><?php endforeach; ?></tr></thead>
+					<thead><tr><td></td><?php foreach ( $afoideli_tpr_cols as $afoideli_tpr_col ) : ?><th scope="col"><?php echo esc_html( afoideli_family_nbsp( afoideli_family_text( $afoideli_tpr_col, $afoideli_tpr_lang ) ) ); ?></th><?php endforeach; ?></tr></thead>
 					<tbody>
 			<?php
 			foreach ( (array) $afoideli_tpr_tech['rows'] as $afoideli_tpr_row ) :
@@ -266,7 +266,7 @@ endforeach;
 				}
 				$afoideli_tpr_values = array_values( (array) ( $afoideli_tpr_row['values'] ?? array() ) );
 				?>
-						<tr><th scope="row"><?php echo esc_html( afoideli_tc_text( $afoideli_tpr_row['label'] ?? '', $afoideli_tpr_lang ) ); ?></th><?php foreach ( $afoideli_tpr_cols as $afoideli_tpr_i => $afoideli_tpr_col ) : ?><td><?php echo esc_html( afoideli_tc_nbsp( afoideli_tc_text( $afoideli_tpr_values[ $afoideli_tpr_i ] ?? '', $afoideli_tpr_lang ) ) ); ?></td><?php endforeach; ?></tr>
+						<tr><th scope="row"><?php echo esc_html( afoideli_family_text( $afoideli_tpr_row['label'] ?? '', $afoideli_tpr_lang ) ); ?></th><?php foreach ( $afoideli_tpr_cols as $afoideli_tpr_i => $afoideli_tpr_col ) : ?><td><?php echo esc_html( afoideli_family_nbsp( afoideli_family_text( $afoideli_tpr_values[ $afoideli_tpr_i ] ?? '', $afoideli_tpr_lang ) ) ); ?></td><?php endforeach; ?></tr>
 			<?php endforeach; ?>
 					</tbody>
 				</table>
@@ -326,9 +326,9 @@ endforeach;
 							if ( null === $afoideli_tpr_cell ) {
 								echo '';
 							} elseif ( $afoideli_tpr_cell['current'] ) {
-								echo '<span aria-current="page">' . esc_html( afoideli_tc_nbsp( $afoideli_tpr_cell['value'] ) ) . '</span>';
+								echo '<span aria-current="page">' . esc_html( afoideli_family_nbsp( $afoideli_tpr_cell['value'] ) ) . '</span>';
 							} else {
-								echo '<a class="ad-link" data-model href="' . esc_url( afoideli_url( $afoideli_tpr_cell['path'] ) ) . '" data-fins="' . esc_attr( $afoideli_tpr_cell['fins'] ) . '" aria-label="' . esc_attr( ( '' !== $afoideli_tpr_row['label'] ? $afoideli_tpr_row['label'] . ' · ' : '' ) . $afoideli_tpr_cell['value'] ) . '">' . esc_html( afoideli_tc_nbsp( $afoideli_tpr_cell['value'] ) ) . '</a>';
+								echo '<a class="ad-link" data-model href="' . esc_url( afoideli_url( $afoideli_tpr_cell['path'] ) ) . '" data-fins="' . esc_attr( $afoideli_tpr_cell['fins'] ) . '" aria-label="' . esc_attr( ( '' !== $afoideli_tpr_row['label'] ? $afoideli_tpr_row['label'] . ' · ' : '' ) . $afoideli_tpr_cell['value'] ) . '">' . esc_html( afoideli_family_nbsp( $afoideli_tpr_cell['value'] ) ) . '</a>';
 							}
 							?></td>
 			<?php endforeach; ?>

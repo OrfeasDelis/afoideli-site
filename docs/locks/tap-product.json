@@ -2,9 +2,9 @@
   "id": "tap-product",
   "title": "Tap product page",
   "state": "locked",
-  "version": 1,
+  "version": 2,
   "lockedOn": "2026-12-15",
-  "decision": "D-090",
+  "decision": "D-115",
   "specification": "docs/design/pages/TAP_PRODUCT.md",
   "records": {
     "type": "product",
@@ -130,11 +130,27 @@
       "media.card.alt.en"
     ]
   },
+  "page": {
+    "type": "product",
+    "initial": [
+      "the head tags and structured data",
+      "the trail, the heading, the maker and the save +",
+      "the finish chosen and its photograph, every finish with its code",
+      "the facts, the parts and the files",
+      "the other versions of the model in its collection, each read from its record",
+      "the request band"
+    ],
+    "onDemand": [],
+    "tests": [
+      "tests/wp/corpus.mjs",
+      "tests/content/integrity.test.ts"
+    ]
+  },
   "pins": {
-    "docs/locks/tap-product.md": "887491826be42a704ef1ecd5b256a357d6d472afa3c76bb1d7a83288dfbadd34",
+    "docs/locks/tap-product.md": "b68a8181bbf4752e374f8442619a0b1d04b9578958e98dd72d7c07c9e2f03d48",
     "docs/design/pages/TAP_PRODUCT.md": "080fdc048cf12292192cefd0bee49b170bb4e2828fb6f1a9297dbf43a66f9891",
-    "web/wp-content/themes/afoideli/inc/tap-product.php": "eb78bfc4668fd0a1f846f76c3f445db9922201a380653f797d48dd1058853f4f",
-    "web/wp-content/themes/afoideli/views/tap-product.php": "cf4283559135e0fc7d56f8e39472e7a781113f65b52a5c43c299f0ea55902c09",
+    "web/wp-content/themes/afoideli/inc/tap-product.php": "fed7abbf16cf75c2eeeeaa361d73f69423ecc36893cd2c03d041d5bf186aa0cc",
+    "web/wp-content/themes/afoideli/views/tap-product.php": "36b2afcde3b598d4905cbd538eb8f748859ea06d5ea5c2451c08017eaa55fe5a",
     "web/wp-content/themes/afoideli/assets/css/tap-product.css": "a50c9c7d65cb3325f3870514f302fb339d68220c4564140572cc8f211e3f877f",
     "web/wp-content/themes/afoideli/assets/js/tap-product.js": "9149f7bc7893a9799411155cf189aa53924af5907333515b441c72cf8a6a14ea"
   },
@@ -144,6 +160,12 @@
       "date": "2026-12-15",
       "decision": "D-090",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "built on the shared base (inc/family.php): route, page, head, trail, structured data and hooks; page declared as built; pages unchanged"
     }
   ]
 }

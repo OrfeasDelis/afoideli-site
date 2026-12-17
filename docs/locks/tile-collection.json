@@ -2,7 +2,7 @@
   "id": "tile-collection",
   "title": "Tile collection page",
   "state": "locked",
-  "version": 3,
+  "version": 4,
   "lockedOn": "2026-12-13",
   "decision": "D-115",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
@@ -228,7 +228,7 @@
     "web/wp-content/themes/afoideli/views/tile-collection.php": "5b9aa5433ffb2852a6a49c5ccf648f901daccc2b0b0c2d43ce4ae4be00843550",
     "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "ee80a079916f5afbbb0a1870cd9a9400e423e0c555e3423994fb6ad0612cb30d",
     "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "39df6290943250d8b0eed0e8e6ec466e04107350d2e33ee88763d951e99fb7e2",
-    "web/wp-content/themes/afoideli/inc/family.php": "4f32638a958de1f92e3f9626333e9dd0f7fde86d5ebb2be9705e9e836caa3d38"
+    "web/wp-content/themes/afoideli/inc/family.php": "39514c1b55697f06c94e2bea399bcd0ec7ad5e420afb864612274882d19f4e25"
   },
   "history": [
     {
@@ -248,6 +248,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "the shared base (inc/family.php) joins the lock and is pinned here; the route, page, head and readers moved to it; page declared as built; pages unchanged"
+    },
+    {
+      "version": 4,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "the base gains the product page's structured data, shared by the product families; pages unchanged"
     }
   ]
 }

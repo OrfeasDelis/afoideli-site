@@ -577,6 +577,58 @@ function afoideli_family_collection_ld( $model, $description, $canonical, $pictu
 	return afoideli_family_graph( array( $page, afoideli_family_breadcrumb( $model['crumbs'], $canonical ) ) );
 }
 
+/**
+ * The structured data of a product's page (the tile, tap and sanitary products): an ItemPage whose main entity is the
+ * Product, named with its maker as a Brand, its picture, its type and its summary; and its trail. Nothing sold: no
+ * Offer, price, availability, rating, GTIN, finish code or ProductGroup.
+ *
+ * @param array      $model       { lang, brand: { name, path }, type, summary, crumbs } of the family's model.
+ * @param string     $description The page's description.
+ * @param string     $canonical   The page's address.
+ * @param array|null $picture     The page's picture without a query.
+ * @param string     $product     The product's name.
+ * @param string     $page        The page's name.
+ * @return array
+ */
+function afoideli_family_product_ld( $model, $description, $canonical, $picture, $product, $page ) {
+	$entity = array(
+		'@type' => 'Product',
+		'@id'   => $canonical . '#product',
+		'name'  => $product,
+		'url'   => $canonical,
+		'brand' => array(
+			'@type' => 'Brand',
+			'name'  => $model['brand']['name'],
+			'url'   => afoideli_url( $model['brand']['path'] ),
+		),
+	);
+	if ( '' !== $model['type'] ) {
+		$entity['category'] = $model['type'];
+	}
+	if ( null !== $picture ) {
+		$entity['image'] = $picture['url'];
+	}
+	if ( '' !== $model['summary'] ) {
+		$entity['description'] = $model['summary'];
+	}
+	return afoideli_family_graph(
+		array(
+			array(
+				'@type'       => 'ItemPage',
+				'@id'         => $canonical . '#page',
+				'url'         => $canonical,
+				'name'        => $page,
+				'description' => $description,
+				'inLanguage'  => $model['lang'],
+				'mainEntity'  => array( '@id' => $canonical . '#product' ),
+				'breadcrumb'  => array( '@id' => $canonical . '#breadcrumb' ),
+			),
+			$entity,
+			afoideli_family_breadcrumb( $model['crumbs'], $canonical ),
+		)
+	);
+}
+
 // ------------------------------------------------------------------------------------------------- reading a record
 
 /**
