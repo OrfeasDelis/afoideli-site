@@ -3,15 +3,19 @@
 Where things stand now: the latest session's paragraph, then the sections. What came before is in
 [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-18 at 00:40 Athens time, on the branch `claude-setup`: **Claude's rules are now enforced as well as
-written** (D-114), for the owner, after the article on Claude Code's best practices. Deny rules and a Stop hook in
-`.claude/settings.json`, the skills `verify`, `end-session`, `build-family` and `add-collection`, `REVIEW.md`, a
-shorter CLAUDE.md, a CI step that parses the setup, and this file cut from 146 KB to 47 KB, its past moved unchanged
-to `docs/state/history.md`. `npm run check` passes; the hook was run passing, skipping a tree that had passed, and
-failing on a broken record (exit 2). **Not run:** the deny rules in a fresh session (a session reads them when it
-starts), and the cloud thread case. **The owner's part:** his `~/.claude/settings.json` and the branch rules of
-`main` (`docs/runbook.md`, "Claude Code: what the owner sets up once"). Nothing about the furniture work changed: its
-next step is still the data step below. The paragraphs before it are in `docs/state/history.md`.
+Updated 2026-12-18 at 19:30 Athens time, on the branch `audit/state-after-audit`: **three workstreams of the audit
+of 17 December are merged**, for the owner, who asked "Can you spawn a swarm of opus subagents to correct and improve
+everything?" and merged each. #64 (D-117): the business and its showrooms as JSON-LD, description and Open Graph tags
+on the pack's pages where a text exists, the sitemap without users, no user names to signed-out visitors, two font
+preloads instead of five, leftovers. #65 (D-115): the nine families on one base, `inc/family.php`, every page's HTML
+unchanged, all nine locks pinned again. #63 (D-116): the site search answers from the records through the table
+`{prefix}afd_search`, built by `wp afd import`; the import now stores `content/site/` in the option `afd_site`.
+Checked on the three together, before #63 merged: `npm run check`, `php -l`, and `npm run test:wp` (357 checks in 8
+suites) on a scratch site; CI passed on each pull request. **Not run:** a host, a phone, a structured-data validator,
+the production stage's branches of the family base, a phone-profile measurement of the search. **Not started:** the
+frame and the home page from the records, the category scripts' shared code, pictures in several widths. Next: his
+answers to open question 50, the search's lock, and the furniture data step below. The paragraphs before it are in
+`docs/state/history.md`.
 
 ## Phase
 
@@ -32,6 +36,11 @@ Moved unchanged to [`docs/state/history.md`](state/history.md), under the same h
 
 ## Not checked
 
+- **The audit's three workstreams (D-115, D-116, D-117):** a host; a phone, Safari, Firefox or a screen reader; a
+  structured-data validator on the business's JSON-LD; the block editor by hand with the users route closed; Polylang
+  Pro; the family base's production-stage branches (`noindex`, blanked placeholders: moved unchanged, the test site is
+  at the review stage); the search typed on the phone profile, its LCP and CLS, and a catalogue of 20,000 products;
+  `scripts/perf/measure.mjs` on the pages that gained the business's query.
 - **The sanitary category's build:** a phone, Safari, Firefox or a screen reader; the preview link (it imports no
   sanitary collection); a structured-data validator; Polylang Pro's English addresses; WordPress's sitemap leaving out
   the empty Bathtubs term (the test site's server does not serve it); the digest of Enjoy, Teseo and APP run again with
@@ -136,8 +145,20 @@ Say these plainly to the owner. None of them has run.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
 
+- **The search's lock is a draft** (`docs/locks/search.md`, D-116): #63 is merged, so its lock is pinned next, once the
+  owner has answered the search's points of open question 50. `npm run check` allows one draft at a time, so no other
+  family's draft lock can start before it.
+
 ### What the next session needs to know
 
+- **A family is written on the base** (D-115): `docs/architecture.md`, "How a family is built". The base is pinned by
+  the tile collection's lock, so a change to `inc/family.php` needs that lock pinned again. Ten one-line aliases of
+  earlier names (`afoideli_tc_*`) at its end are called by nothing and can go with the next change to the base.
+  `tests/wp/corpus.mjs` proves a change to the base leaves every page as it was.
+- **The pack still draws** the frame (header, menu, footer; the menu from `data/shell-<lang>.json` through `core.js`),
+  the home page, the brands, contact, showrooms and the unbuilt categories. `navigation.json` and `settings.json` are
+  stored in the option `afd_site` and nothing reads them yet. `npm run preview` has no working header search since
+  D-116: its data files are gone.
 - **The selection's address and the enquiry's rules.** The enquiry's rules allow an attached item's query only keys of
   one to three letters and values of `[A-Za-z0-9._-]` (`inc/enquiry/rules.php`, and its generated twin in
   `assets/js/gen/enquiry.js`). So the page writes `col`, `sur`, `cod`, `siz`, `thk`, `doc` (D-036). `siz` and `thk` are
@@ -427,6 +448,15 @@ Staging does not block the design work.
     its products'; a finish's own code on the card; the other key facts in the collection's list; a maker's choice
     opening its page. Also: the collection page type's budgets, still placeholders (`"measured": false`), to be set
     on staging; a mounting for a built-in bath (`docs/design/collect/sanitary.md`, proposal 5).
+
+50. **The audit's three workstreams** (D-115, D-116, D-117), each built and listed in its pull request, each his to
+    change. Search (#63): whether showrooms are found; a collection card's second count, whose word per category no
+    record states; result groups paged at 24. Business data (#64): the Site Title as the Organization's name
+    («Αφοί Δελή Ε.Ε.» and its English form); a showroom's name and type; a source for the country, the coordinates
+    and a logo; description texts for the home, contact, showrooms, each showroom, the brands index and the unbuilt
+    categories. The base (#65): a lock of its own for `inc/family.php`; when to bound the older pages measured over
+    their budgets (tile collections read up to 10 records, products 5, `zucchetti-veloce` 361 KB and 122 queries).
+    Not chosen yet, from the audit: the frame and the home from the records, pictures in several widths, a host.
 
 ### Questions of the tap collection's build (D-050 to D-057)
 

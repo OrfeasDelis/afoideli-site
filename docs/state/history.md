@@ -7,6 +7,16 @@ What `docs/STATE.md` said before, moved here unchanged so that the state every s
 
 Newest first. Each ends by pointing to the one below it.
 
+Updated 2026-12-18 at 00:40 Athens time, on the branch `claude-setup`: **Claude's rules are now enforced as well as
+written** (D-114), for the owner, after the article on Claude Code's best practices. Deny rules and a Stop hook in
+`.claude/settings.json`, the skills `verify`, `end-session`, `build-family` and `add-collection`, `REVIEW.md`, a
+shorter CLAUDE.md, a CI step that parses the setup, and this file cut from 146 KB to 47 KB, its past moved unchanged
+to `docs/state/history.md`. `npm run check` passes; the hook was run passing, skipping a tree that had passed, and
+failing on a broken record (exit 2). **Not run:** the deny rules in a fresh session (a session reads them when it
+starts), and the cloud thread case. **The owner's part:** his `~/.claude/settings.json` and the branch rules of
+`main` (`docs/runbook.md`, "Claude Code: what the owner sets up once"). Nothing about the furniture work changed: its
+next step is still the data step below. The paragraphs before it are in `docs/state/history.md`.
+
 Updated 2026-12-17 at 09:10 Athens time, on the branch `furniture-exploration`: the owner asked "Lets do an exploration
 phase first for bathroom furniture to decide the best architecture". It is written:
 `docs/design/explore/furniture.md`, with five decisions for him (what a furniture product is; one bathroom-piece
