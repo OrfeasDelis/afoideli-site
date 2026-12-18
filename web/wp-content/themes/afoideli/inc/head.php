@@ -187,10 +187,14 @@ function afoideli_preloads( $resources ) {
 			'href' => afoideli_head_value( $preload['href'] ),
 			'as'   => $preload['as'],
 		);
-		foreach ( array( 'type', 'crossorigin', 'media', 'fetchpriority' ) as $name ) {
+		foreach ( array( 'type', 'crossorigin', 'media', 'fetchpriority', 'imagesizes' ) as $name ) {
 			if ( isset( $preload[ $name ] ) && is_string( $preload[ $name ] ) ) {
 				$resource[ $name ] = $preload[ $name ];
 			}
+		}
+		// A picture's widths (the home's opener, D-120): its addresses are tokens, resolved as the href is.
+		if ( isset( $preload['imagesrcset'] ) && is_string( $preload['imagesrcset'] ) && '' !== $preload['imagesrcset'] ) {
+			$resource['imagesrcset'] = afoideli_head_value( $preload['imagesrcset'] );
 		}
 		$resources[] = $resource;
 	}

@@ -1,0 +1,76 @@
+{
+  "written": "by scripts/theme-pictures.mjs: do not edit",
+  "pictures": {
+    "/categories/enclosures-indissima-walk-in.jpg": {
+      "width": 1600,
+      "height": 1250
+    },
+    "/categories/mirrors-circus.jpg": {
+      "width": 1600,
+      "height": 900
+    },
+    "/categories/parquet-foyles.jpg": {
+      "width": 901,
+      "height": 1200
+    },
+    "/categories/radiators-terre.jpg": {
+      "width": 1224,
+      "height": 1701
+    },
+    "/categories/shading-medes.jpg": {
+      "width": 1600,
+      "height": 1168
+    },
+    "/categories/wellness-yoku-sh.jpg": {
+      "width": 1600,
+      "height": 1160
+    },
+    "/floor-bath/landing-bath.jpg": {
+      "width": 1920,
+      "height": 1080,
+      "widths": [
+        640,
+        960,
+        1280,
+        1600
+      ]
+    },
+    "/floor-bath/landing-kitchen.jpg": {
+      "width": 1600,
+      "height": 918,
+      "widths": [
+        640,
+        960,
+        1280
+      ]
+    },
+    "/floor-bath/landing-kitchens.jpg": {
+      "width": 2000,
+      "height": 1500,
+      "widths": [
+        640,
+        960,
+        1280,
+        1600
+      ]
+    },
+    "/floor-bath/landing-surfaces.jpg": {
+      "width": 1920,
+      "height": 1200,
+      "widths": [
+        640,
+        960,
+        1280,
+        1600
+      ]
+    },
+    "/showrooms/kolonaki.webp": {
+      "width": 1600,
+      "height": 1200
+    },
+    "/showrooms/peristeri.webp": {
+      "width": 1900,
+      "height": 1100
+    }
+  }
+}

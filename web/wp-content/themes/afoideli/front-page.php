@@ -1,7 +1,8 @@
 <?php
 /**
  * WordPress's front page, when WordPress answers the home address itself (a query of its own such as ?paged=2): the
- * site's Home from the pack stays the front page. A preview of a page set as the front page shows that page instead.
+ * site's Home, drawn from the records (inc/home.php, D-120), stays the front page. A preview of a page set as the front
+ * page shows that page instead.
  *
  * @package afoideli
  */
