@@ -68,6 +68,10 @@
 		},
 		{
 			"step": "wp-cli",
+			"command": "wp afd import --type=taxonomy,site,showroom"
+		},
+		{
+			"step": "wp-cli",
 			"command": "wp afd import --collection=florim-sensiterre"
 		},
 		{
