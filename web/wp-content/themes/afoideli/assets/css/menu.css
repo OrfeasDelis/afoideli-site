@@ -838,6 +838,66 @@ html:has(.home-search[open]) {
 /* A minimum height and the wide hero ratio can otherwise push the picture beyond its column. */
 .fb-brand-hero__image { max-width: 100%; }
 
+/* Keep the + on empty cards and confirm a saved choice with the same check as the product sheet. */
+.ad-page .site-savebtn[aria-pressed=true] > .ad-icon { transform: none; }
+.header-count:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--size-icon);
+  min-height: var(--size-icon);
+  padding-inline: var(--space-1);
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+  font-weight: var(--weight-semibold);
+}
+.header--light .header-count:not([hidden]) {
+  background: var(--color-on-selected);
+  color: var(--color-selected);
+}
+.header-count:not([hidden]) + .xplus { display: none; }
+.ad-shortlist__choice {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  min-height: var(--size-touch);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.ad-shortlist__choice .ad-label {
+  font-size: var(--text-base);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+.ad-shortlist__selection { padding-block-start: var(--space-1); }
+.ad-toast:has(.ad-toast__list) {
+  gap: var(--space-2);
+  width: max-content;
+  max-width: min(36rem, 100% - var(--g) * 2);
+  padding: var(--space-2) var(--space-3);
+}
+.ad-toast__list {
+  flex: none;
+  min-height: var(--size-touch);
+  padding-inline: var(--space-1);
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.ad-toast__list:focus-visible { outline: var(--border-strong) solid var(--color-focus-ring-inverse); outline-offset: 2px; }
+body.panel-open .ad-toast, body:has(.ad-drawer:not([hidden]), dialog[open]) .ad-toast { visibility: hidden; }
+#list-drawer:has(.ad-shortlist__empty) .ad-drawer__foot { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .site-savebtn[aria-pressed=true] > .ad-icon,
+  .mobile-actions > [aria-pressed=true] .mobile-in-list .ad-icon,
+  .ad-toast:has(.ad-toast__list) > .ad-icon {
+    animation: ad-pop var(--duration-base) var(--easing-standard);
+  }
+}
+
 /* Phone navigation, selection and feedback (D-122). Use the same controls on every route. */
 @media (max-width: 760px) {
   html { scroll-behavior: auto; }
@@ -866,7 +926,6 @@ html:has(.home-search[open]) {
   .ad-drawer__head { flex-shrink: 0; }
   .ad-drawer__body, .ad-shortlist__item { overflow-wrap: anywhere; }
   .ad-drawer__foot { padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); }
-  #list-drawer:has(.ad-shortlist__empty) .ad-drawer__foot { display: none; }
   #list-drawer .ad-drawer__foot .ad-btn {
     justify-content: center;
     min-height: var(--space-12);
@@ -878,6 +937,7 @@ html:has(.home-search[open]) {
   .ad-toast:not(.ad-toast--inline) {
     inset-inline: var(--g);
     margin-inline: auto;
+    width: auto;
     max-width: 30rem;
     bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
     transform: none;
@@ -886,6 +946,7 @@ html:has(.home-search[open]) {
     overflow-wrap: anywhere;
   }
   .ad-toast:not(.ad-toast--inline) > span {
+    min-width: 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -895,7 +956,6 @@ html:has(.home-search[open]) {
     top: calc(var(--header-h-mobile) + var(--space-2));
     bottom: auto;
   }
-  body.panel-open .ad-toast, body:has(.ad-drawer:not([hidden]), dialog[open]) .ad-toast { visibility: hidden; }
 
   /* The action row stays in normal flow on short screens. Its parent bounds the sticky area. */
   .mobile-actions {

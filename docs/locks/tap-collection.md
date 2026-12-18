@@ -124,6 +124,10 @@ only), and a model given the collection's whole palette where the maker does not
 
 ## 2. How the page is laid out
 
+**Visibility update (D-123).** Use the localised type and model as the card name with the original manufacturer
+reference on its own line. Keep the fitting identifiable in the saved list. Use the shared contrast and action
+hierarchy. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+
 **Interaction update (D-122).** The collection and its model cards keep their own save controls. The frame updates the count and pressed
 state on the first tap, including while interface text is loading. Keep the model choice local to its card.
 A collection with many models has no single product action row.

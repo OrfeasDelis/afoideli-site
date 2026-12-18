@@ -51,6 +51,11 @@ real number for a category's rows").
 
 ## 2. How the page is laid out
 
+**Visibility update (D-123).** Use the shared catalogue hierarchy in both languages on pages drawn from records
+and on existing pack pages. The category invitation reads the title and body from site settings and links to the
+showroom enquiry. Make confirmed selections visible in the header, on their controls and in the saved list. The
+shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+
 **Interaction update (D-122).** The shared rules in `docs/design/pages/FRAME.md` govern phone actions throughout the site. Pin `assets/js/core.js`
 here with the shared stylesheet. Keep only one live control for each action. Keep the saved list and its count in
 step with the visitor's last press. Only a non-empty phone drawer offers the link to Contact.

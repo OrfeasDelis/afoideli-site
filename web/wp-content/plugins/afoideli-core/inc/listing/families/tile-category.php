@@ -83,8 +83,10 @@ function afoideli_ltiles_surface( $value, string $lang, array $greek ): ?array {
 }
 
 /**
- * A size as a choice: its key and the size as printed in a language, a number and its unit joined by a non-breaking
- * space; null when empty.
+ * The size filter indexes a single nominal format in centimetres. A maker may omit cm, repeat the format in inches,
+ * prefix it with a name or append a finish. Only the filter uses this common size. The card line, articles and detail
+ * tables keep the maker's words, and a surface still comes from the same row's documented surface or finish.
+ * Keep axis order, all dimensions and exact decimals. Leave other units, tolerances and ambiguous text as supplied.
  *
  * @param mixed  $value A size as stored: text, or { el, en }.
  * @param string $lang  "el" or "en".
@@ -92,7 +94,34 @@ function afoideli_ltiles_surface( $value, string $lang, array $greek ): ?array {
  */
 function afoideli_ltiles_size( $value, string $lang ): ?array {
 	$text = trim( afoideli_listing_nbsp( afoideli_listing_text( $value, $lang ) ) );
-	return '' === $text ? null : array( afoideli_listing_value_key( $text ), $text );
+	$key  = afoideli_listing_value_key( $text );
+	if ( '' === $key ) {
+		return null;
+	}
+
+	// Match the entire format. In particular, never extract just the first pair from a list of sizes.
+	$axis    = '[0-9]+(?:[.,][0-9]+)?';
+	$join    = ' *[xχ×·] *';
+	$cm      = $axis . '(?: *cm)?';
+	$inch    = $axis . '(?: [0-9]+/[0-9]+|[¼½¾])? *["”″]';
+	$inches  = $inch . '(?:' . $join . $inch . '){1,2}';
+	$second  = '(?: *(?:[-–—/] */? *' . $inches . '|\( *' . $inches . ' *\)))?';
+	$name    = '(?:\p{L}[\p{L}0-9 -]*: *)?';
+	$finish  = '(?: (?:grip|honed|spakko|konfort|heritage|vintage|block)){0,2}';
+	$pattern = '~^' . $name . '(' . $cm . '(?:' . $join . $cm . '){1,2})' . $second . $finish . '$~u';
+	if ( ! preg_match( $pattern, $key, $match ) ) {
+		return array( $key, $text );
+	}
+
+	preg_match_all( '~' . $axis . '~', $match[1], $parts );
+	$axes = array();
+	foreach ( $parts[0] as $part ) {
+		$number = str_replace( ',', '.', $part );
+		$axes[] = false === strpos( $number, '.' ) ? $number : rtrim( rtrim( $number, '0' ), '.' );
+	}
+	$size  = implode( 'x', $axes );
+	$label = 'el' === $lang ? str_replace( '.', ',', $size ) : $size;
+	return array( $size . ' cm', $label . "\u{00A0}cm" );
 }
 
 /**
@@ -807,7 +836,7 @@ function afoideli_ltiles_rank( array $members, string $lang ): array {
 return array(
 	'family'    => 'tile-category',
 	'category'  => AFOIDELI_LTILES_CATEGORY,
-	'version'   => 1,
+	'version'   => 2,
 	'page_type' => 'category',
 	'kinds'     => array(
 		'collection' => 'collection',

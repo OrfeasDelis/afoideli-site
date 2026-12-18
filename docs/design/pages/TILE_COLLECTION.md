@@ -1,5 +1,13 @@
 # Tile collection page
 
+## Visibility update (D-123)
+
+Use the shared catalogue sizes and contrast on comparison details. Keep code, finish, save and enquiry actions
+legible in the chosen range. Retain the range boundaries of the phone action bar and the exact selected article
+when saving.
+
+The shared rules in `FRAME.md` and this update take precedence over earlier layout descriptions.
+
 The page specification of the tile collection family, step 2 of `docs/page-workflow.md`. Rewritten on 13 December 2026
 from the approved proposal, GPT's, in `docs/design/proposals/tile-collection/` (pull request #10, D-027), on the form
 of `docs/design/PAGE_SPEC_TEMPLATE.md`. One template draws every collection whose record has `category: tiles` (148 of

@@ -12,6 +12,31 @@ const examples = [
   ["florim-sensiterre-cubo", ".ps-choice:has(input:not(:checked))", "cod"],
 ];
 
+// Each shortcut describes the actual checked option, even after a language or viewport change.
+async function checkPartLinks(page) {
+  const links = page.locator(".mobile-actions .sp-finish-links a");
+  assert.equal(await links.count(), 2);
+  for (const part of ["basin", "cabinet"]) {
+    const link = page.locator(`.sp-finish-links a[href="#part-${part}"]`);
+    const current = page.locator(`.sp-option:has(input[name=${part}]:checked)`);
+    const name = await current.locator(".sp-name").textContent();
+    assert.equal(await link.locator(".sp-link-value").textContent(), name);
+    const sample = current.locator(".sp-sample:not([hidden]) img");
+    if (await sample.count()) assert.equal(await link.locator("img").getAttribute("src"), await sample.getAttribute("src"));
+    const hit = await link.boundingBox();
+    assert(hit && hit.height >= 44 && hit.width >= 44);
+    const before = page.url();
+    await link.tap();
+    assert.equal(page.url(), before);
+    assert(await current.locator("input").evaluate(radio => {
+      const box = radio.getBoundingClientRect();
+      const top = document.querySelector("header.header").getBoundingClientRect().bottom;
+      const bottom = document.querySelector(".mobile-actions").getBoundingClientRect().top;
+      return document.activeElement === radio && box.top >= top - 1 && box.bottom <= bottom + 1;
+    }));
+  }
+}
+
 export async function checkPhone(page, base, lang) {
   const prefix = base + (lang === "en" ? "/en" : "");
   const errors = [];
@@ -36,13 +61,37 @@ export async function checkPhone(page, base, lang) {
     const before = await saved();
     const line = page.locator(".mobile-selection");
     const initial = await line.innerText();
+    if (key === "bas") await checkPartLinks(page);
+    if (key === "cod") {
+      const choices = page.locator(".ps-choice");
+      assert.equal(await choices.count(), 2);
+      assert(await choices.evaluateAll(options => options.every(option =>
+        option.querySelector(".ps-thumbnail img")?.getAttribute("src") === option.querySelector("input").dataset.photo
+      )));
+    }
     const label = async () => (await button.innerText()).replace(/\s+/g, " ").trim();
     assert.equal(await label(), lang === "en" ? "Add to list" : "Προσθήκη στη λίστα");
     await button.tap();
     assert.equal(await button.getAttribute("aria-pressed"), "true");
     assert.equal(await label(), lang === "en" ? "In your list" : "Στη λίστα");
+    const view = page.getByRole("button", { name: lang === "en" ? "View list" : "Προβολή λίστας", exact: true });
+    const badge = list.locator(".header-count");
+    assert.equal(await badge.innerText(), String(before.length + 1));
+    const hit = await view.boundingBox();
+    assert(hit && hit.height >= 44 && hit.width >= 44);
+    await width();
+    await view.tap();
+    const last = drawer.locator(".ad-shortlist__choice").last();
+    const selected = await page.evaluate(() => window.AFD.saved.items().at(-1));
+    assert(selected.sel && selected.href);
+    assert.equal(await last.locator(".ad-shortlist__selection").textContent(), selected.sel);
+    assert.equal(await last.getAttribute("href"), await page.evaluate(path => window.AFD.url(path), selected.href));
+    assert(await view.isHidden());
+    await page.keyboard.press("Escape");
+    assert(await button.evaluate(node => node === document.activeElement));
     await page.locator(option).first().tap();
     assert.notEqual(await line.innerText(), initial);
+    if (key === "bas") await checkPartLinks(page);
     assert.equal(await button.getAttribute("aria-pressed"), "false");
     const query = new URL(page.url()).searchParams;
     assert(query.has(key));
@@ -82,6 +131,16 @@ export async function checkPhone(page, base, lang) {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await go("/categories/tiles/");
   assert.equal(await button.count(), 0);
+  const card = page.locator(".ad-card:visible .ad-savebtn").first();
+  const mark = card.locator("svg path");
+  const plus = await mark.getAttribute("d");
+  await card.tap();
+  assert.equal(await card.getAttribute("aria-pressed"), "true");
+  assert.notEqual(await mark.getAttribute("d"), plus);
+  assert(await card.locator("svg").evaluate(node => getComputedStyle(node).animationName === "none"));
+  await card.tap();
+  assert.equal(await mark.getAttribute("d"), plus);
+  assert.equal((await saved()).length, examples.length);
   await page.locator("#menu-toggle").tap();
   const exit = page.locator(".menu-panel .exit");
   await exit.waitFor();

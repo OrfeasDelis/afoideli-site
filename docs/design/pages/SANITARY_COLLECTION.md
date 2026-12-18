@@ -1,5 +1,12 @@
 # The sanitary collection page
 
+## Visibility update (D-123)
+
+Use the shared product card hierarchy and keep the selected fit and comparison details readable on phones.
+Retain the collection’s compatibility choices and results when switching between views.
+
+The shared rules in `FRAME.md` and this update take precedence over earlier layout descriptions.
+
 **Status.** Built from GPT's design, pull request #49, merged by the owner on 16 December 2026 (D-109), in pull request
 #53, merged by the owner on 16 December 2026, and locked on D-110 (`docs/locks/sanitary-collection.md`).
 

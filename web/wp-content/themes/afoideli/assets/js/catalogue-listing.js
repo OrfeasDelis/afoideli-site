@@ -80,6 +80,32 @@
       return [...holder.content.children];
     }
 
-    return { ask, later, load, save, nodes };
+    // On the way back through a long grid, bring the actual tabs and removable chips within reach.
+    // No cloned controls. Return to the top of the results when an inline group or a new view opens.
+    const bar = root.querySelector(".listing-bar");
+    if (bar) {
+      const compact = matchMedia("(max-width: 1050px) and (min-height: 480px)");
+      let last = scrollY;
+      addEventListener("scroll", () => {
+        if (!compact.matches || Math.abs(scrollY - last) < 14) return;
+        bar.classList.toggle("is-returning", scrollY < last);
+        last = scrollY;
+      }, { passive: true });
+      bar.addEventListener("click", event => {
+        if (!compact.matches || !event.target.closest("button") || !bar.classList.contains("is-returning")) return;
+        bar.classList.remove("is-returning");
+        if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: "start", behavior: "instant" });
+      }, true);
+      // Keep a keyboard user's focused card clear of the bar as the browser scrolls up to it.
+      root.addEventListener("focusin", event => {
+        if (!bar.contains(event.target) && event.target.matches(":focus-visible")) bar.classList.remove("is-returning");
+      });
+    }
+    function filterCount(number) {
+      const label = bar?.querySelector("[data-filter-count]");
+      if (label) label.textContent = number ? String(number) : "";
+    }
+
+    return { ask, later, load, save, nodes, filterCount };
   };
 })();

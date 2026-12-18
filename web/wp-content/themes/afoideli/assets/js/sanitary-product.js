@@ -47,6 +47,7 @@
   const palettes = sections.map((section) => ({
     part: section.dataset.part || "",
     key: section.dataset.key || "fin",
+    shortcut: one('.sp-finish-links a[href="#' + section.getAttribute("aria-labelledby") + '"]'),
     section,
     radios: all('.sp-option input[type="radio"]', section),
   }));
@@ -123,7 +124,7 @@
         kind: "selection",
         id: [model.id, ...palettes.map((palette) => chosen(palette).value)].join("-"),
         href: model.href + query(),
-        sel: [code === null ? "" : read(code), parted ? chosenNames() : selectionWords()].filter(Boolean).join(" · "),
+        sel: [code === null ? "" : read(code), selectionWords()].filter(Boolean).join(" · "),
         image: own ? own.href : sample ? sample.src : model.image,
       };
     }
@@ -195,10 +196,41 @@
 
   // ---------------------------------------------------------------------------------------------- the selection
 
+  /** Use each part's own sample. The name remains visible even if that sample is unavailable. */
+  function updateShortcut(palette, radio) {
+    const link = palette.shortcut;
+    if (!link) return;
+    one(".sp-link-value", link).textContent = nameOf(radio);
+    const frame = one(".sp-sample", link);
+    const sample = sampleOf(radio);
+    frame.hidden = !sample;
+    if (!sample || one("img", frame)?.src === sample.src) return;
+    const image = sample.cloneNode();
+    image.loading = "eager";
+    image.addEventListener("error", () => { frame.hidden = true; }, { once: true });
+    frame.replaceChildren(image);
+  }
+
+  /** Focus the current finish without selecting it again. Keep it clear of the actual sticky elements,
+   * including the optional preview. Expanded names can put the chosen row well below the heading. */
+  function visitPalette(event, palette) {
+    const radio = chosen(palette);
+    if (!ordinary(event) || !radio) return;
+    event.preventDefault();
+    radio.focus({ preventScroll: true });
+    const stickyHeight = (node) => node && w.getComputedStyle(node).position === "sticky" ? node.offsetHeight : 0;
+    const top = stickyHeight(d.querySelector("header.header")) + stickyHeight(gallery);
+    const bottom = w.innerHeight - stickyHeight(one(".mobile-actions"));
+    const start = palette.section.getBoundingClientRect().top - top;
+    const end = radio.getBoundingClientRect().bottom + 8 - bottom;
+    w.scrollBy({ top: Math.max(start, end), behavior: "instant" });
+  }
+
   /** The words, code, address, links, saved item and request follow the selection. */
   function follow(remember) {
     for (const palette of palettes) {
       const radio = chosen(palette);
+      updateShortcut(palette, radio);
       const words = parted ? all('[data-value="' + palette.part + '"]') : all(".sp-current", palette.section);
       for (const label of words) label.textContent = nameOf(radio);
     }
@@ -392,6 +424,7 @@
   }
 
   for (const palette of palettes) {
+    palette.shortcut?.addEventListener("click", (event) => visitPalette(event, palette));
     for (const radio of palette.radios) {
       radio.hidden = false;
       radio.addEventListener("change", () => choose(true));

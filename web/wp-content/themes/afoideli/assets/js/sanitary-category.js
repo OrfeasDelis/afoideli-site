@@ -307,6 +307,7 @@
       }
     }
     one(".tiles-active").hidden = !chips.childElementCount;
+    client.filterCount(chips.childElementCount);
     countChosen();
   }
 

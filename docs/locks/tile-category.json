@@ -2,9 +2,9 @@
   "id": "tile-category",
   "title": "Tiles category page",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-15",
-  "decision": "D-122",
+  "decision": "D-123",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -39,7 +39,8 @@
     ],
     "tests": [
       "tests/php/tile-category.test.php",
-      "tests/wp/suites/tile-category.mjs"
+      "tests/wp/suites/tile-category.mjs",
+      "tests/browser/phone-filter.mjs"
     ]
   },
   "listing": {
@@ -96,14 +97,14 @@
     }
   },
   "pins": {
-    "docs/locks/tile-category.md": "ce5efe257da81fbe906a413c9b302dbf830bf6c0b032169f037437b0b3025451",
-    "docs/design/pages/TILE_CATEGORY.md": "4fc2861c6aff4df51d24155955008fb96b97ce723a94a8c859ecc1232540f857",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "253862d1c5965a7f5b55898175b782ba9ca0166422c142b38b45a2cd4eb204d9",
-    "web/wp-content/themes/afoideli/inc/tile-category.php": "aa14d6e55a87731a0fdcd3d8b85be3b646d823a5588ff39f17b97a5ad6483d9a",
-    "web/wp-content/themes/afoideli/views/tile-category.php": "ca54497492f5df82a4737bd6a03235f4f579e4157e3ed1b9ae97c421db83b31c",
+    "docs/locks/tile-category.md": "d3e8d3dcc7839ea24faa70492cf609fdb4d947806ca6e813627d74e5bf4c4083",
+    "docs/design/pages/TILE_CATEGORY.md": "dc7c9c77f92fdc444924f989731467d00a783ea8d3016ddc605c3b8c9d79447e",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "8b299b72c718a7cddf7c93d3b30683725befb8706eca3b19845a4de9a3a73dcd",
+    "web/wp-content/themes/afoideli/inc/tile-category.php": "c43e640a6e97759322b06e3872b23999b3d1bb67e28041a5b183187399cfe239",
+    "web/wp-content/themes/afoideli/views/tile-category.php": "83392942255803c1cad94c01486efa7c8de90b6af3d0707d7228187c0d36219b",
     "web/wp-content/themes/afoideli/views/tile-category-card.php": "32ed99e97d4cb07a662b5371ebe61d485951c85d5ba9b746708fdb149fbf9036",
-    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "0da3f6d33d759484685399d06aff1173fa2e3acc65da90635011c894e0b81edd",
-    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "147907d7775c91d36ef1706264cfb72a7f1712b1e1345f0d3af3681aec7b2eac"
+    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "4f714fc7ce93e73c475df9ca8face1d759db2a3388a3d912d01391199735a33b",
+    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "178415db0441f5c1d66e7e5f20d59a97bb6acb8d7f2378f6f2e12da78e20bb4f"
   },
   "history": [
     {
@@ -135,6 +136,12 @@
       "date": "2026-12-18",
       "decision": "D-122",
       "note": "preserve long filter lists, reject superseded results and retry pagination"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-19",
+      "decision": "D-123",
+      "note": "Colour, size and surface shortcuts and equivalent centimetre formats"
     }
   ]
 }

@@ -294,6 +294,9 @@ function afoideli_sancol_size( $size ) {
 function afoideli_sancol_dress( $cards, $lang ) {
 	$prefix = 'en' === $lang ? '/en' : '';
 	foreach ( $cards as $at => $card ) {
+		if ( $card['line'] === $card['name'] ) {
+			$card['line'] = afoideli_sanitary_card_title( $card['name'], $card['type'], $card['set_name'], $lang );
+		}
 		$card['path']           = $prefix . '/products/' . $card['slug'];
 		$card['picture']        = is_array( $card['picture'] ?? null ) ? $card['picture'] : array();
 		$card['picture']['url'] = afoideli_family_media( $card['picture']['src'] ?? null );

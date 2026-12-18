@@ -9,6 +9,19 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-123 · 2026-12-19 · Catalogue visibility and saved selections
+
+The owner asked for the visibility changes across the site. “Ok lets go ahead with all of these site wide. Run + lock, create a PR and refresh the preview so i can browse the changes.” The build and locks go together for his review. The merge stays with him.
+
+This amends the presentation and interaction rules in D-115, D-119, D-120 and D-122 and the corresponding family locks. Keep the existing records, publishing rules, page budgets, stable links and list identities.
+
+- Lead cards with a readable name or product type in the visitor’s language. Keep the maker, reference and facts distinct. Use the same heading scale and action hierarchy across catalogue families. Use the bilingual showroom invitation from site settings on all category pages.
+- Make the most useful filters directly accessible. Show the applied count and removable choices. On phones bring the controls back when the visitor scrolls up. Index tap type, finish and mounting from documented options. Keep compatible tile combinations together while grouping equivalent centimetre sizes.
+- On a paired sanitary product show both selected finishes on the phone and take the visitor to the corresponding control. For tile options missing a sample, prefer the documented article photo and otherwise show the text choice.
+- Keep the signature plus for saving. Confirm a saved item with a check, the list count and a way into the list. Link the saved choice back to the exact configuration.
+
+The shared rules live in `docs/design/pages/FRAME.md`. The frame and the tile and tap category mappings have new versions. Run the normal `wp afd import` and `wp afd verify` on the WordPress host when deploying this build. No new content fields are required. The private preview is a separate snapshot.
+
 ## D-122 · 2026-12-18 · Phone actions, saved selections and catalogue controls
 
 The owner asked for a site-wide phone pass on transitions, selections and the visibility and reach of the main

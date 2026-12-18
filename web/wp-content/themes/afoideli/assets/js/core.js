@@ -723,7 +723,7 @@
   }
 
   // ------------------------------------------------------------------------------------------------------------------
-  // The toast (behaviour/toast.ts, components/ui/Toast): one message for 2.6 s in the page's one region.
+  // One live region. Give an actionable confirmation more time, including a pause to read or use it.
 
   const TOAST_DURATION_MS = 2600;
   const toastState = { timer: undefined, visible: false };
@@ -739,16 +739,34 @@
     const element = toastElement();
     if (element !== null) element.hidden = true;
   }
-  /** Shows the text in the page's toast for the full duration, in place of any message still showing. */
-  function toast(text) {
+  function toast(text, savedFrom = null) {
     if (typeof text !== "string" || text === "") return;
     const element = toastElement();
     if (element === null) return;
     clearTimeout(toastState.timer);
     element.replaceChildren(icon("check"), h("span", {}, text));
+    const list = savedFrom instanceof HTMLElement && AFD.frame?.list?.drawer;
+    if (list) {
+      const view = h("button", { type: "button", class: "ad-toast__list type-label", "aria-haspopup": "dialog", "aria-controls": list.root.id },
+        LANG === "en" ? "View list" : "Προβολή λίστας");
+      view.addEventListener("click", () => {
+        const opener = savedFrom.isConnected && canFocus(savedFrom) ? savedFrom : d.querySelector(".header-count")?.parentElement;
+        list.show(opener);
+      });
+      const pause = () => clearTimeout(toastState.timer);
+      const resume = () => {
+        pause();
+        if (toastState.visible && d.activeElement !== view) toastState.timer = setTimeout(hideToast, TOAST_DURATION_MS);
+      };
+      view.addEventListener("pointerenter", pause);
+      view.addEventListener("pointerleave", resume);
+      view.addEventListener("focus", pause);
+      view.addEventListener("blur", resume);
+      element.append(view);
+    }
     element.hidden = false;
     toastState.visible = true;
-    toastState.timer = setTimeout(hideToast, TOAST_DURATION_MS);
+    toastState.timer = setTimeout(hideToast, list ? 5000 : TOAST_DURATION_MS);
   }
 
   // ------------------------------------------------------------------------------------------------------------------
@@ -775,6 +793,10 @@
   function renderToggle(button, props, items) {
     const saved = items.some((item) => item.id === props.item.id);
     const text = props.variant === "secondary" || props.variant === "ghost";
+    if (saved !== (button.getAttribute("aria-pressed") === "true")) {
+      // Only the direct icon belongs to the desktop control. The phone's label pair has its own icons.
+      button.querySelector(":scope > .ad-icon")?.replaceWith(icon(saved ? "check" : "plus"));
+    }
     setFlag(button, "aria-pressed", saved);
     if (text) {
       const label = button.querySelector(":scope > span:not(.ad-spinner):not(.ad-sr)");
@@ -793,6 +815,10 @@
     if (!(button instanceof HTMLElement) || props === null || typeof props !== "object" || props.item === null || typeof props.item !== "object") return;
     // A picture is optional in storage. PHP records without one may have an explicit null instead.
     if (props.item.image === null || props.item.image === "") props = { ...props, item: { ...props.item, image: undefined } };
+    // Older collection templates supply a bookmark. Use the same mark for any visible save icon.
+    if (!toggles.has(button) && !button.classList.contains("site-savebtn")) {
+      button.querySelector(":scope > .ad-icon")?.replaceWith(icon("plus"));
+    }
     toggles.set(button, props);
     if (button.parentElement?.classList.contains("mobile-actions")) describeSelection(button.parentElement);
     setAttr(button, "aria-description", props.item.sel || null);
@@ -808,7 +834,8 @@
     const message = nowSaved
       ? saveWord("ds.addedToast", "Προστέθηκε στη λίστα επιλογών", "Added to your shortlist")
       : saveWord("ds.removedToast", "Αφαιρέθηκε από τη λίστα επιλογών", "Removed from your shortlist");
-    toast(button.parentElement?.classList.contains("mobile-actions") ? message : `${message}: ${props.item.name}`);
+    const feedback = button.parentElement?.classList.contains("mobile-actions") ? message : `${message}: ${props.item.name}`;
+    toast(feedback, nowSaved ? button : null);
   });
 
   savedRenderers.add((items) => {
@@ -1072,14 +1099,20 @@
     if (listButton !== null) {
       if (list !== null) {
         listButton.addEventListener("click", () => list.drawer.show(listButton));
-        list.drawer.subscribe((open) => setFlag(listButton, "aria-expanded", open));
+        list.drawer.subscribe((open) => {
+          setFlag(listButton, "aria-expanded", open);
+          if (open) hideToast();
+        });
       }
       const short = listButton.firstChild?.textContent.trim() || t("site.shell.listShort");
       const full = listButton.getAttribute("aria-label") || short;
+      const badge = h("span", { class: "header-count type-caption ad-tech", "aria-hidden": "true", hidden: true });
+      listButton.insertBefore(badge, listButton.querySelector(".xplus"));
       savedRenderers.add((items) => {
         const count = items.length > 0 ? ` (${items.length})` : "";
         setAttr(listButton, "aria-label", full + count);
-        setLeadingText(listButton, short + count + " ");
+        badge.hidden = items.length === 0;
+        badge.textContent = items.length > 99 ? "99+" : String(items.length);
       });
     }
 
@@ -1348,7 +1381,10 @@
         "li",
         { class: "ad-shortlist__item" },
         thumb,
-        h("div", {}, h("p", { class: "ad-brand-label" }, item.brand), h("p", { class: "ad-label" }, item.name), item.sel ? h("p", { class: "ad-caption" }, item.sel) : null),
+        h("a", { class: "ad-shortlist__choice", href: url(item.href) },
+          h("span", { class: "ad-brand-label" }, item.brand),
+          h("span", { class: "ad-label" }, item.name),
+          item.sel ? h("span", { class: "ad-shortlist__selection ad-body-sm ad-tech" }, item.sel) : null),
         remove,
       );
     }
@@ -1433,7 +1469,8 @@
     const add = h("span", { class: "mobile-add" }, icon("plus"), LANG === "en" ? "Add to list" : "Προσθήκη στη λίστα");
     const kept = h("span", { class: "mobile-in-list" }, icon("check"), LANG === "en" ? "In your list" : "Στη λίστα");
     const bar = h("div", { class: "mobile-actions type-label" });
-    const selection = h("span", { class: "mobile-selection type-caption ad-tech", "aria-hidden": "true" });
+    const selection = sheet.querySelector(".sp-finish-links") || h("span", { class: "mobile-selection type-caption ad-tech", "aria-hidden": "true" });
+    const selectionAt = d.createComment("finishes");
     const saveAt = d.createComment("save");
     const askAt = d.createComment("enquiry");
 
@@ -1445,6 +1482,7 @@
         ask.before(askAt);
         save.removeAttribute("aria-label");
         save.append(add, kept);
+        if (selection.isConnected) selection.before(selectionAt);
         if (!range) bar.append(selection);
         bar.append(save, ask);
         sheet.append(bar);
@@ -1452,12 +1490,13 @@
       } else if (bar.isConnected) {
         saveAt.replaceWith(save);
         askAt.replaceWith(ask);
+        selectionAt.replaceWith(selection);
         add.remove();
         kept.remove();
         setAttr(save, "aria-label", label);
         bar.remove();
       }
-      if (focused === ask || focused === save) {
+      if (focused === ask || focused === save || selection.contains(focused)) {
         focused.focus({ preventScroll: true });
         if (keyboard) focused.scrollIntoView({ block: "nearest", behavior: "instant" });
       }
@@ -1470,7 +1509,7 @@
   /** Read the same labelled values the family just set, including restores and changes from Compare. */
   function describeSelection(bar) {
     const line = bar.querySelector(".mobile-selection");
-    if (!line) return; // A tile collection already shows its own live article line.
+    if (!line || line.matches(".sp-finish-links")) return; // A range or a paired finish has its own summary.
     const read = selector => Array.from(bar.parentElement.querySelectorAll(selector), node => node.textContent.trim()).filter(Boolean);
     const finishes = read(".sp-current, .tp-picked, .ps-current, .ps-code");
     const references = read(".tp-outer dd, .tp-built dd").join(" + ");

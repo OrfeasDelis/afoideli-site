@@ -27,12 +27,12 @@
   },
   "assist": {
     "title": {
-      "el": "[PLACEHOLDER] Τίτλος του πλαισίου βοήθειας κάτω από τις λίστες, λίγες λέξεις",
-      "en": "[PLACEHOLDER] Help block heading under the listings, a few words"
+      "el": "Δείτε τα υλικά από κοντά",
+      "en": "See the materials in person"
     },
     "body": {
-      "el": "[PLACEHOLDER] Κείμενο του πλαισίου βοήθειας, έως δύο προτάσεις",
-      "en": "[PLACEHOLDER] Help block text, two sentences at most"
+      "el": "Φέρτε την κάτοψη ή τις επιλογές σας στο showroom. Θα συγκρίνουμε μαζί διαστάσεις, χρώματα και υφές για τον χώρο σας.",
+      "en": "Bring your plans or shortlist to the showroom. We’ll compare sizes, colours and textures for your space."
     }
   },
   "enquiry": {

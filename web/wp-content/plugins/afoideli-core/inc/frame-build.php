@@ -378,6 +378,10 @@ final class Afoideli_Frame_Builder {
 			'company'    => self::text( $settings['company']['name'] ?? '', $lang ),
 			'web'        => (string) ( $settings['company']['web'] ?? '' ),
 			'consent'    => $consent,
+			'assist'     => array(
+				'title' => self::text( $settings['assist']['title'] ?? '', $lang ),
+				'body'  => self::text( $settings['assist']['body'] ?? '', $lang ),
+			),
 			'menu'       => array(
 				'allProducts' => self::page_link( $menu['allProducts'] ?? null, $lang ),
 				'library'     => array(

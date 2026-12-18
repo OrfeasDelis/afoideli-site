@@ -1,5 +1,13 @@
 # Product sheet, tile products
 
+## Visibility update (D-123)
+
+For each finish show the official sample when present, then the documented photograph of that article, then a
+readable text choice. Retain the checked state, accessible name and article code through changes and reloads.
+Keep the phone selection readable and link back to the exact saved code.
+
+The shared rules in `FRAME.md` and this update take precedence over earlier layout descriptions.
+
 The page specification of the product sheet family for tile products, step 2 of `docs/page-workflow.md`. Written on
 14 December 2026 from the approved proposal, GPT's, in `docs/design/proposals/product-sheet/` (pull request #16,
 D-040), on the model of `docs/design/pages/TILE_COLLECTION.md`. One template draws every product whose record's

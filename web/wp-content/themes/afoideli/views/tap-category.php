@@ -19,8 +19,6 @@ defined( 'ABSPATH' ) || exit;
 $afoideli_tcat_m = $afoideli_tcat;
 $afoideli_tcat_l = $afoideli_tcat_m['labels'];
 
-$afoideli_tcat_cal = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 4.75h14v12.5H3zM3 8.25h14M6.75 2.5v4M13.25 2.5v4"></path></svg>';
-
 $afoideli_tcat_v = $afoideli_tcat_m['views'];
 
 /**
@@ -71,12 +69,18 @@ foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
 	</div>
 	<?php endif; ?>
 </header>
+<div class="listing-bar">
 <div class="tcat-tools tcat-js">
 	<div class="tcat-views" role="tablist" aria-label="<?php echo esc_attr( $afoideli_tcat_l['views'] ); ?>">
 		<button type="button" id="by-collection" role="tab" aria-selected="true" aria-controls="collections"><?php echo esc_html( $afoideli_tcat_l['collections'] ); ?> <span class="ad-caption"><?php echo esc_html( (string) $afoideli_tcat_v['collection']['total'] ); ?></span></button>
 		<button type="button" id="by-product" role="tab" aria-selected="false" aria-controls="products" tabindex="-1"><?php echo esc_html( $afoideli_tcat_l['products'] ); ?> <span class="ad-caption"><?php echo esc_html( (string) $afoideli_tcat_v['product']['total'] ); ?></span></button>
 	</div>
-	<button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="criteria"><?php echo esc_html( $afoideli_tcat_l['filters'] ); ?></button>
+	<button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="criteria"><?php echo esc_html( $afoideli_tcat_l['filters'] ); ?><small data-filter-count></small></button>
+</div>
+<div class="tcat-active" hidden>
+	<div class="ad-chiprow"></div>
+	<button type="button" class="ad-btn ad-btn--secondary" id="clear" data-remove="<?php echo esc_attr( $afoideli_tcat_l['remove'] ); ?>"><?php echo esc_html( $afoideli_tcat_l['clear'] ); ?></button>
+</div>
 </div>
 <div id="criteria" hidden>
 	<?php if ( ! empty( $afoideli_tcat_m['offered']['maker'] ) ) : ?>
@@ -99,9 +103,21 @@ foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
 	</label>
 	<button type="button" class="ad-btn" id="apply"><?php echo esc_html( $afoideli_tcat_l['apply'] ); ?></button>
 </div>
-<div class="tcat-active" hidden>
-	<div class="ad-chiprow"></div>
-	<button type="button" class="ad-btn ad-btn--secondary" id="clear" data-remove="<?php echo esc_attr( $afoideli_tcat_l['remove'] ); ?>"><?php echo esc_html( $afoideli_tcat_l['clear'] ); ?></button>
+
+<div class="tcat-quick tcat-js listing-quick" role="group" aria-label="<?php echo esc_attr( $afoideli_tcat_l['filters'] ); ?>">
+	<?php foreach ( array( 'type', 'finish', 'mount' ) as $afoideli_tcat_key ) : ?>
+		<?php if ( ! empty( $afoideli_tcat_m['offered'][ $afoideli_tcat_key ] ) ) : ?>
+	<button type="button" id="fold-<?php echo esc_attr( $afoideli_tcat_key ); ?>" data-facet="<?php echo esc_attr( $afoideli_tcat_key ); ?>" aria-expanded="false" aria-controls="tap-options"><?php echo esc_html( $afoideli_tcat_l[ $afoideli_tcat_key ] ); ?><small></small></button>
+		<?php endif; ?>
+	<?php endforeach; ?>
+</div>
+<div id="tap-options" role="group" hidden>
+	<label class="ad-field"><span class="ad-field__label"><?php echo esc_html( $afoideli_tcat_l['search_options'] ); ?></span><input type="search" class="ad-input" autocomplete="off"></label>
+	<div class="tcat-options"></div>
+	<p role="status" class="ad-body-sm" data-none hidden><?php echo esc_html( $afoideli_tcat_l['no_options'] ); ?></p>
+	<p role="status" class="ad-body-sm" data-failed hidden><?php echo esc_html( $afoideli_tcat_l['failed'] ); ?></p>
+	<button type="button" class="ad-btn" data-more hidden><?php echo esc_html( $afoideli_tcat_l['next_options'] ); ?></button>
+	<button type="button" class="ad-btn" data-done><?php echo esc_html( $afoideli_tcat_l['apply'] ); ?></button>
 </div>
 <p role="status" aria-atomic="true" class="ad-sr" id="count"></p>
 <p id="empty" class="ad-body-lg" hidden><?php echo esc_html( $afoideli_tcat_l['empty'] ); ?></p>
@@ -128,5 +144,5 @@ foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
 </section>
 <template id="pending"><span class="ad-media__msg"><?php echo esc_html( $afoideli_tcat_l['pending'] ); ?></span></template>
 </div>
-<div class="ad-wrap"><aside class="ad-assist"><?php if ( '' !== $afoideli_tcat_m['assist']['title'] || '' !== $afoideli_tcat_m['assist']['body'] ) : ?><div class="ad-stack" style="--ad-stack:8px"><?php if ( '' !== $afoideli_tcat_m['assist']['title'] ) : ?><h2 class="ad-h3"><?php echo esc_html( $afoideli_tcat_m['assist']['title'] ); ?></h2><?php endif; ?><?php if ( '' !== $afoideli_tcat_m['assist']['body'] ) : ?><p class="ad-body-sm ad-measure"><?php echo esc_html( $afoideli_tcat_m['assist']['body'] ); ?></p><?php endif; ?></div><?php endif; ?><div class="ad-btnrow"><a class="ad-btn ad-btn--secondary" href="<?php echo esc_url( afoideli_url( $afoideli_tcat_m['assist']['path'] ) ); ?>"><?php echo $afoideli_tcat_cal; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $afoideli_tcat_m['assist']['action'] ); ?></span></a></div></aside></div>
+<div class="ad-wrap"><?php echo afoideli_family_assist_html( $afoideli_tcat_m['assist'] ); ?></div>
 </main>

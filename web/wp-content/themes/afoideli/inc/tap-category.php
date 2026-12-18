@@ -8,8 +8,8 @@
  * afoideli_family_route (after the tile collection and before the pack), gives it its sheet and its scripts, and prints
  * its cards in the listing route's answers; afoideli_tcat_page() builds a page record of the shape of a page of the
  * pack (key, lang, head, css, pre, main, post, islands), which the router hands to views/pack-page.php. The frame is the
- * language's /__frame from the pack; `main` is views/tap-category.php; the assistance band under the lists is the one
- * the pack's own page of this category carries (afoideli_family_assist()). With the plugin inactive, its listing tables
+ * language's /__frame from the pack; `main` is views/tap-category.php; the assistance band under the lists is from
+ * the shared frame settings (afoideli_family_assist()). With the plugin inactive, its listing tables
  * not built, or no term of the category in the language asked, nothing here answers and the pack's page stays.
  *
  * What the page lists is read from the shared listing system (D-103, D-104): the family's mapping in the plugin,
@@ -55,6 +55,9 @@ function afoideli_tcat_labels( $lang ) {
 		'all'            => 'Όλες οι συλλογές',
 		'reference'      => 'Κωδικός ή φινίρισμα',
 		'example'        => 'π.χ. %s',
+		'search_options' => 'Αναζήτηση στις επιλογές',
+		'no_options'     => 'Δεν βρέθηκαν επιλογές.',
+		'next_options'   => 'Περισσότερες επιλογές',
 		'apply'          => 'Εμφάνιση',
 		'clear'          => 'Καθαρισμός',
 		'remove'         => 'Αφαίρεση',
@@ -87,6 +90,9 @@ function afoideli_tcat_labels( $lang ) {
 		'all'            => 'All collections',
 		'reference'      => 'Code or finish',
 		'example'        => 'e.g. %s',
+		'search_options' => 'Search options',
+		'no_options'     => 'No matching options.',
+		'next_options'   => 'More options',
 		'apply'          => 'Show results',
 		'clear'          => 'Clear all',
 		'remove'         => 'Remove',
@@ -116,6 +122,9 @@ function afoideli_tcat_labels( $lang ) {
 		'brand'      => 'maker',
 		'collection' => 'set',
 		'uses'       => 'use',
+		'type'       => 'type',
+		'finish'     => 'finish',
+		'mount'      => 'mount',
 	) as $key => $facet ) {
 		$labels[ $key ] = (string) ( $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ] ?? $facet );
 	}
@@ -237,6 +246,36 @@ function afoideli_tcat_page( $hit, $request ) {
 }
 
 /**
+ * A model can have a descriptive name alongside its code. In that case the printed type
+ * may describe only the fixture served by the tap. Keep any numeric designation as printed.
+ */
+function afoideli_tcat_card_heading( $name, $type, $reference, $lang ) {
+	$fallback = '' !== $type ? $type : $reference;
+	if ( '' === $name || $name === $reference ) {
+		return $fallback;
+	}
+	$name = str_replace( 'bathub mixer', 'bathtub mixer', $name );
+	if ( 'en' === $lang ) {
+		return '4 hole deck-mounted bathtub' === $name ? '4-hole deck-mounted bathtub tap' : $name;
+	}
+	$terms = array(
+		'Washbasin mixer'                            => 'Μπαταρία νιπτήρα',
+		'Bidet mixer'                                => 'Μπαταρία μπιντέ',
+		'Wall-mtd spout'                             => 'Επίτοιχο στόμιο',
+		'4 hole deck-mounted bathtub'                => 'Επιχείλια μπαταρία μπανιέρας τεσσάρων οπών',
+		'Concealed shower-head'                      => 'Χωνευτή κεφαλή ντους',
+		'Floor standing bathtub mixer'               => 'Επιδαπέδια μπαταρία μπανιέρας',
+		'Floor standing washbasin mixer'             => 'Επιδαπέδια μπαταρία νιπτήρα',
+		'Deck mounted control mixer'                 => 'Επιτραπέζιο χειριστήριο ανάμειξης',
+		'Concealed washbasin mixer'                  => 'Εντοιχιζόμενη μπαταρία νιπτήρα',
+		'Concealed bath/shower mixer'                => 'Εντοιχιζόμενη μπαταρία μπανιέρας και ντους',
+		'Concealed thermostatic with 2 ways diverter' => 'Εντοιχιζόμενη θερμοστατική μπαταρία με εκτροπέα δύο εξόδων',
+	);
+	$term = preg_replace( '/ [0-9]+$/', '', $name );
+	return isset( $terms[ $term ] ) ? $terms[ $term ] . substr( $name, strlen( $term ) ) : $fallback;
+}
+
+/**
  * Some cards of the listing tables made ready to print: each with its address, its picture's address, its facts in
  * words and what the save toggle keeps. Under a selection a collection card carries `_n`, how many of its products
  * match: its first fact then reads «N από M προϊόντα» where only some do (the approved script's rule, now the
@@ -274,15 +313,18 @@ function afoideli_tcat_dress( $cards, $kind, $lang ) {
 			if ( $card['options'] > 0 ) {
 				$facts[] = afoideli_family_count( $labels, 'options', (int) $card['options'] );
 			}
-			$card['facts'] = $facts;
-			$name          = $card['reference'];
+			// A code still identifies a specific mixer. Read its type before the reference, both in the
+			// grid and in the shortlist. An uncoded record can still have a meaningful name.
+			$card['facts']   = $facts;
+			$card['heading'] = afoideli_tcat_card_heading( $card['name'], $card['type'], $card['reference'], $lang );
+			$name = $card['heading'] === $card['reference'] ? $card['heading'] : $card['heading'] . ' · ' . $card['reference'];
 		}
 		$card['saved'] = array(
 			'item' => array(
 				'id'    => $card['id'],
 				'kind'  => 'product' === $kind ? 'model' : 'collection',
 				'name'  => $name,
-				'brand' => $card['brand']['name'],
+				'brand' => 'product' === $kind ? $card['line'] : $card['brand']['name'],
 				'href'  => $card['path'],
 				'image' => '' !== $card['picture']['url'] ? $card['picture']['url'] : null,
 			),
@@ -477,7 +519,7 @@ function afoideli_tcat_model( $hit, $lang ) {
 			'build' => (int) $list['build'],
 		),
 		'example' => null !== $first ? sprintf( $labels['example'], $first['reference'] ) : '',
-		'assist'  => afoideli_family_assist( $lang, AFOIDELI_TCAT_CATEGORY ),
+		'assist'  => afoideli_family_assist( $lang ),
 	);
 
 	// The save toggles of the cards this page prints, in the order they stand: the collections, then the products.

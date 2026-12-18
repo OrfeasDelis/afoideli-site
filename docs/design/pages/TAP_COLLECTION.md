@@ -1,5 +1,12 @@
 # Tap collection page
 
+## Visibility update (D-123)
+
+Use the localised type and model as the card name with the original manufacturer reference on its own line. Keep
+the fitting identifiable in the saved list. Use the shared contrast and action hierarchy.
+
+The shared rules in `FRAME.md` and this update take precedence over earlier layout descriptions.
+
 The page specification of the tap collection family, step 2 of `docs/page-workflow.md`. Written on 14 December 2026
 from the approved proposal, GPT's, in `docs/design/proposals/tap-collection/` (pull request #17, D-040), on the form of
 `docs/design/PAGE_SPEC_TEMPLATE.md` and in the shape of `docs/design/pages/TILE_COLLECTION.md`. One template draws every

@@ -86,6 +86,16 @@ export default async function tapCategory({ check, wp, importAll, read, write, g
   check("a final sigma typed as «σ» is not «ς», as main's script compared", sigma.totals?.product === 0, JSON.stringify(sigma.totals));
   const exact = await api("tap-category", { lang: "el", views: "product", q: "Πράσινο δοκιμής" });
   check("a Greek finish is found as written (its final sigma too)", exact.totals?.product === 1 && /zz-test\/uno-verde\.webp/.test(exact.views.product.html), JSON.stringify(exact.totals));
+  for (const lang of ["el", "en"]) {
+    const finish = await api("tap-category", { lang, group: "finish", find: changed.finishes[0].name[lang] });
+    const verde = finish.group?.choices.find(choice => choice.text === changed.finishes[0].name[lang]);
+    check(`${lang}: a documented finish is in the index with its product count`, verde?.n === 1, JSON.stringify(verde));
+    const types = await api("tap-category", { lang, group: "type", finish: verde?.id ?? 0 });
+    const type = types.group?.choices[0];
+    check(`${lang}: the finish leaves only the documented type`, types.group?.total === 1 && type?.text === changed.type[lang], JSON.stringify(type));
+    const matched = await api("tap-category", { lang, views: "collection,product", finish: verde?.id ?? 0, type: type?.id ?? 0 });
+    check(`${lang}: choosing both returns that product and its parent collection`, matched.totals?.product === 1 && matched.totals?.collection === 1 && /zz-test-tapmaker-onda-uno/.test(matched.views.product.html), JSON.stringify(matched.totals));
+  }
   const sheet = await get("/products/zz-test-tapmaker-onda-uno/");
   check("the product's own page holds the changed finish's code", sheet.status === 200 && /ZZT-VERDE/.test(sheet.html), String(sheet.status));
   const byNote = await api("tap-category", { lang: "en", views: "product", q: "zzt-verde" });
