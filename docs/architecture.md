@@ -170,7 +170,7 @@ turns off redirection by browser language, so one address always shows one langu
 | Mapping product fields to `afd_finish`, `afd_install`, `afd_function`; Greek and English labels for filter values | 2 and 3 |
 | Templates that read the records: each page family is ported out of the theme's pack (`docs/page-workflow.md`). The tile collection's is built and locked (D-030, D-037), the taps category's (D-060, D-068), the tile product sheet's (D-041, D-047), and the tap collection's (D-050, D-058). The tiles category's is built (D-093) and locked (D-099) | 3 |
 | The title, description, addresses and structured data of a page family: built with that family's template (D-024). The tile collection's are built (D-031), the taps category's (D-066), the tile product sheet's (D-044), and the tap collection's (D-053), and the tiles category's (D-097) | 3 |
-| Sitemaps, `llms.txt`, consent | 4 |
+| The full sitemap (WordPress's own is trimmed to the pages that exist, D-117), `llms.txt`, consent | 4 |
 
 ## Plugins the design expects
 

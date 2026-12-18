@@ -2,8 +2,9 @@
 /**
  * Plugins the live site may run. Each measure acts only when its plugin is active and only on the pack's pages (and the
  * site's Not found page), through an API the plugin documents; where the right API is not certain there is a note and
- * no code. NONE OF THIS IS TESTED HERE: Yoast SEO, WPML and WP Rocket are licensed and WooCommerce is not installed on
- * the test WordPress. Try each on a copy of the live site before relying on it. To undo a measure, delete its block.
+ * no code. NONE OF THIS IS TESTED HERE: Yoast SEO, WPML and WP Rocket are licensed and not installed on the test
+ * WordPress. WooCommerce is not among them: the site has no shop (CLAUDE.md, D-117). Try each on a copy of the live
+ * site before relying on it. To undo a measure, delete its block.
  *
  * @package afoideli
  */
@@ -34,27 +35,6 @@ if ( defined( 'WPSEO_VERSION' ) ) {
 			}
 		},
 		0
-	);
-}
-
-/*
- * WooCommerce, UNTESTED (not installed on the test WordPress). Measures: the theme declares WooCommerce support, and
- * woocommerce.php wraps woocommerce_content() in the site's frame; on pack pages WooCommerce's documented filter
- * `woocommerce_enqueue_styles` returns no stylesheets, so its general styles do not restyle the site's pages. Its
- * scripts (cart fragments) are left alone.
- */
-if ( class_exists( 'WooCommerce' ) ) {
-	add_action(
-		'after_setup_theme',
-		static function () {
-			add_theme_support( 'woocommerce' );
-		}
-	);
-	add_filter(
-		'woocommerce_enqueue_styles',
-		static function ( $styles ) {
-			return null !== afoideli_page() ? array() : $styles;
-		}
 	);
 }
 
