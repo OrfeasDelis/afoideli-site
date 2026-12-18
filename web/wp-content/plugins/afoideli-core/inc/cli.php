@@ -179,6 +179,8 @@ class Afoideli_CLI {
 		$listings_failed = $dry_run ? array() : $this->build_listings();
 		// The search table follows every import too (D-116), by the same rule: built only when what it holds changed.
 		$search_failed = $dry_run ? false : $this->build_search();
+		// So does the frame's prepared data (D-119): the header's menu, the footer and the enquiry contacts.
+		$frame_failed = $dry_run ? false : $this->build_frame();
 		if ( $stats['failed'] > 0 ) {
 			WP_CLI::error( $line );
 		}
@@ -187,6 +189,9 @@ class Afoideli_CLI {
 		}
 		if ( $search_failed ) {
 			WP_CLI::error( $line . ' The search was not built: it finds the catalogue as it was before this import.' );
+		}
+		if ( $frame_failed ) {
+			WP_CLI::error( $line . ' The frame was not prepared: the menu and the footer show the site as it was before this import.' );
 		}
 		WP_CLI::success( $line );
 	}
@@ -224,6 +229,65 @@ class Afoideli_CLI {
 			WP_CLI::log( 'Search: caches asked to empty: ' . implode( ', ', $asked ) . '.' );
 		}
 		return $builder->failed;
+	}
+
+	/**
+	 * Prepares the frame's data and prints what happened.
+	 *
+	 * @param bool $force Build even when nothing changed.
+	 * @return bool Whether the build failed.
+	 */
+	private function build_frame( bool $force = false ): bool {
+		$builder = new Afoideli_Frame_Builder();
+		$builder->run( $force );
+		foreach ( $builder->log as $entry ) {
+			WP_CLI::log( 'Frame: ' . $entry );
+		}
+		if ( $builder->published ) {
+			/** Fires when the frame's prepared data changed: a host's page cache empties the pages that show it. */
+			do_action( 'afoideli_frame_published' );
+		}
+		return $builder->failed;
+	}
+
+	/**
+	 * The frame's prepared data: what the header's menu, the footer and the enquiry contacts show (D-119).
+	 *
+	 * `wp afd import` and `wp afd retire` prepare it. This command prepares it on its own (after a deploy of the plugin
+	 * that changed what it holds) and says where it stands.
+	 *
+	 * ## OPTIONS
+	 *
+	 * <action>
+	 * : build or status.
+	 *
+	 * [--force]
+	 * : Build even when nothing it reads has changed.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp afd frame status
+	 *     wp afd frame build --force
+	 *
+	 * @when after_wp_load
+	 */
+	public function frame( $args, $assoc ) {
+		$action = $args[0] ?? 'status';
+		if ( 'build' === $action ) {
+			if ( $this->build_frame( ! empty( $assoc['force'] ) ) ) {
+				WP_CLI::error( 'The frame was not prepared.' );
+			}
+			WP_CLI::success( 'The frame is prepared.' );
+			return;
+		}
+		if ( 'status' !== $action ) {
+			WP_CLI::error( 'The action is build or status.' );
+		}
+		$status = ( new Afoideli_Frame_Builder() )->status();
+		WP_CLI::log( 'Frame: ' . $status . ( '' !== afoideli_frame_version() ? ' (' . afoideli_frame_version() . ')' : '' ) );
+		if ( 'current' !== $status ) {
+			WP_CLI::error( 'Run wp afd frame build.' );
+		}
 	}
 
 	/**
@@ -538,6 +602,7 @@ class Afoideli_CLI {
 		}
 		$listings_failed = $this->build_listings();
 		$search_failed   = $this->build_search();
+		$frame_failed    = $this->build_frame();
 		if ( $done < $total ) {
 			WP_CLI::error( "{$done} of {$total} record(s) retired." );
 		}
@@ -546,6 +611,9 @@ class Afoideli_CLI {
 		}
 		if ( $search_failed ) {
 			WP_CLI::error( "{$done} record(s) retired. The search was not built and still finds them: run wp afd search build." );
+		}
+		if ( $frame_failed ) {
+			WP_CLI::error( "{$done} record(s) retired. The frame was not prepared and may still list them: run wp afd frame build." );
 		}
 		WP_CLI::success( "{$done} record(s) retired. Give each address a redirect in content/site/redirects.json, then run wp afd verify." );
 	}

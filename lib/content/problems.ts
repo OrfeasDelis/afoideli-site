@@ -4,7 +4,7 @@
 /**
  * Which check found the problem: a file-level check, a schema, one of the five integrity rules (rule-1 to rule-5:
  * identity, references, keys, files and parity, each a module of integrity/), the placeholder rules, a gate, the
- * redirects' rule or the search synonyms' rule.
+ * redirects' rule, the search synonyms' rule or the frame's rule (D-119).
  */
 export type ProblemRule =
   | "file"
@@ -20,7 +20,8 @@ export type ProblemRule =
   | "gate-published"
   | "gate-hidden"
   | "redirect"
-  | "synonyms";
+  | "synonyms"
+  | "frame";
 
 export interface Problem {
   /** Content-relative and POSIX, e.g. "brands/brand-a.json". */

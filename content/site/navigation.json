@@ -98,5 +98,177 @@
         }
       ]
     }
-  ]
+  ],
+  "frame": {
+    "categories": [
+      "tiles",
+      "natural-materials",
+      "sanitary",
+      "taps",
+      "furniture",
+      "mirrors",
+      "enclosures",
+      "wellness",
+      "radiators",
+      "kitchens",
+      "parquet",
+      "wall-panels",
+      "shading",
+      "accessories"
+    ],
+    "subPages": [
+      "tiles",
+      "sanitary",
+      "natural-materials"
+    ],
+    "menu": {
+      "columns": [
+        [
+          "tiles"
+        ],
+        [
+          "sanitary",
+          "furniture",
+          "mirrors",
+          "enclosures",
+          "accessories"
+        ],
+        [
+          "taps"
+        ],
+        [
+          "natural-materials",
+          "parquet",
+          "wall-panels",
+          "kitchens",
+          "wellness",
+          "radiators",
+          "shading"
+        ]
+      ],
+      "pictures": {
+        "tiles": "florim-sensiterre",
+        "sanitary": "ceramica-cielo-itaca",
+        "furniture": "ceramica-cielo-ares",
+        "mirrors": "antonio-lupi-collage",
+        "accessories": "decor-walther-brownie",
+        "taps": "fantini-nostromo",
+        "natural-materials": "euval-matheria",
+        "parquet": "original-parquet-impregnati",
+        "wall-panels": "4design-arch",
+        "kitchens": "scavolini-poetica",
+        "wellness": "effe-yoku",
+        "radiators": "tubes-terre",
+        "shading": "mutina-emisferi"
+      },
+      "allProducts": {
+        "page": "categories",
+        "words": "ds.allProducts"
+      },
+      "library": {
+        "words": "site.shell.library",
+        "links": [
+          {
+            "page": "collections",
+            "words": "site.nav.collections"
+          },
+          {
+            "page": "brands",
+            "words": "ds.brands"
+          },
+          {
+            "page": "showrooms",
+            "words": "ds.showrooms"
+          },
+          {
+            "page": "contact",
+            "words": "ds.contact"
+          }
+        ]
+      },
+      "spaces": {
+        "words": "site.nav.spaces",
+        "links": [
+          {
+            "space": "bathroom",
+            "words": "site.spaces.bathroom"
+          },
+          {
+            "space": "kitchen",
+            "words": "site.spaces.kitchen"
+          },
+          {
+            "space": "floors-walls",
+            "words": "site.spaces.floorsWalls"
+          },
+          {
+            "space": "outdoor",
+            "words": "site.spaces.outdoor"
+          }
+        ]
+      },
+      "showrooms": {
+        "words": "site.shell.showrooms"
+      },
+      "enquiry": {
+        "page": "enquiry",
+        "words": "site.shell.startEnquiry"
+      }
+    },
+    "footer": [
+      {
+        "words": "site.shell.footerProducts",
+        "links": [
+          {
+            "categories": true
+          },
+          {
+            "page": "categories",
+            "words": "ds.allProducts"
+          }
+        ]
+      },
+      {
+        "words": "site.shell.library",
+        "links": [
+          {
+            "page": "collections",
+            "words": "site.nav.allCollections"
+          },
+          {
+            "page": "brands",
+            "words": "ds.brands"
+          }
+        ]
+      },
+      {
+        "words": "site.shell.footerVisit",
+        "links": [
+          {
+            "showrooms": true
+          },
+          {
+            "page": "contact",
+            "words": "site.shell.planVisit"
+          }
+        ]
+      },
+      {
+        "words": "ds.contact",
+        "links": [
+          {
+            "page": "contact",
+            "words": "site.shell.contactLink"
+          },
+          {
+            "web": true
+          },
+          {
+            "page": "credits",
+            "words": "site.nav.credits"
+          }
+        ]
+      }
+    ]
+  }
 }

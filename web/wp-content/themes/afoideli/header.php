@@ -1,6 +1,7 @@
 <?php
 /**
- * The opening of WordPress's own pages: the site's frame (/__frame of the page's language) up to its opening <main>.
+ * The opening of WordPress's own pages: the site's frame (afoideli_frame(), drawn from the records, D-119) up to its
+ * opening <main>.
  *
  * @package afoideli
  */
@@ -17,6 +18,6 @@ $afoideli_frame = afoideli_frame();
 </head>
 <body <?php body_class(); ?>><?php
 wp_body_open();
-// The pack's own templates, printed through afoideli_render() only (SPEC.md, section 10).
+// The frame's views, printed through afoideli_render() only (SPEC.md, section 10).
 echo afoideli_render( $afoideli_frame['pre'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 echo afoideli_render( $afoideli_frame['main'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

@@ -1,0 +1,114 @@
+# The frame
+
+The page specification of the frame: the header, the menu, the footer, the saved list's drawer and the toast that
+stand around every page. Written on 18 December 2026 for D-119, on the form of `docs/design/PAGE_SPEC_TEMPLATE.md`.
+The frame has no proposal: "The look stays exactly as it is today. No designer step: I want these pages kept as they
+stand" (the owner, 18 December 2026; `docs/page-workflow.md`, step 1). Its look is the frame the theme's pack drew
+until D-119 (`data/frags.pack`, the fragments of the pack's `/__frame` and `/`), and its menu is the panel
+`assets/js/core.js` draws from the data the pack's `data/shell-<lang>.json` held. What changes is where both come
+from: the records, the taxonomy and `content/site/`, prepared by `wp afd import`.
+
+Where it says "pending", the owner has not decided, and the build does what is written here until he does.
+
+## Identity and status
+
+| Item | Entry |
+| --- | --- |
+| Page family and visitor task | The frame: reach any category, sub-category, library page, space or showroom from any page; search; open the saved list; skip to the content; switch language |
+| Routes and languages | Every page of the site, Greek at the root and English under `/en/`: the pack's pages, WordPress's own pages and the nine families built from the records. The menu's data: `GET /wp-json/afd/v1/frame?lang=el|en&v=<version>` |
+| Primary action | Open the menu («Μενού +») and follow a link |
+| Pilot | No pilot: the whole catalogue (1,247 records in each language on 18 December 2026) |
+| Design status | Kept as it stands, by the owner's choice; no proposal |
+| Data status | `content/site/navigation.json` gains `frame` (the rules below); no record schema changes, `schema/VERSION` stays 4 |
+| Implementation status | Built on 18 December 2026 on the branch `frame-from-records` (D-119). Not yet approved |
+| Last reviewed | 18 December 2026 |
+
+### Decided by the owner
+
+- His brief of 18 December 2026: "1. The frame (header, menu, footer) drawn from the records, not the pack. […] The
+  look stays exactly as it is today. No designer step". Asked how the menu's order, columns and spaces go into
+  `content/site/navigation.json`, he answered "whatever you think is best" (19:32 Athens, D-119).
+
+### Not decided, and what the build does meanwhile (pending)
+
+1. **The rules written into `navigation.json`** (below) are the earlier Node site's (`components/pages/nav.ts`,
+   `spaces.ts`, `shell-data.ts`), carried as they were: the order, the four columns, the three categories whose
+   sub-categories have pages (tiles, sanitary, natural materials), the library, the four spaces, the footer's four
+   columns. The menu's pictures are the 13 collections the pack's design build chose (`docs/design/PILOTS.md`).
+2. **The panel's two groups.** `core.js` draws the products panel as two groups, «Επιφάνειες & εξοπλισμός» and «Μπάνιο &
+   θέρμανση», from two lists in its own code; it reads the data's columns for the categories and their sub-links, not
+   for their places. Left as it is (no restyling); moving those lists and their two titles into `navigation.json` is
+   the owner's to ask.
+3. **A sub-category is listed when it holds something published** (the Node site's rule, `subShown`). The pack listed
+   only the pilot subset's (one tile look, two sanitary ones); the records now give eleven tile looks and three
+   sanitary ones. Every link was opened and answers 200.
+
+## Layout and information
+
+| Section in reading order | Visitor question | From | Behaviour when absent |
+| --- | --- | --- | --- |
+| Skip link | Jump to the content | Word `tpl.header.skipLink` | Always printed |
+| Header: logo, «Αναζήτηση +», «Λίστα +», «Μενού +» | Where am I, search, my list, the menu | Words `site.shell.logoLabel`, `ds.search`, `ds.shortlist`, `site.shell.listShort`, `ds.menu`; the logo files of the theme | Always printed. Paper header with the black (Greek) or ink (English) logo; on the home the light header over the opener (`header--over header--light`, white or paper logo), as the Node site's FrameNav chose by the home's path |
+| Menu panel (drawn by `core.js` when opened) | Which categories, sub-categories, spaces, library pages and showrooms there are | The route's `FrameNav.menu`: categories in `frame.categories` order with the taxonomy's labels, sub-links of `frame.subPages` that hold something published, a picture per category from `frame.menu.pictures`, library, spaces, showrooms (their records), enquiry | A category without a picture falls back to `core.js`'s own; with nothing prepared the menu does not open |
+| Footer: headline, four columns | Where can I go, where are the showrooms | `frame.footer`: each column's word and links; every category; every showroom with its address joined by commas; the company's web address from `settings.json` | A column's links missing from the data are left out; nothing prepared prints the headline and the column words only |
+| Footer's bottom row | Who, where, which language | «© <year> <company.name>», `site.shell.location`, the two language links (the page's address in each language, `%%ALT%%`) | The year is the server's current year |
+| Saved list's drawer and toast | What I saved | Words `ds.shortlist`, `ds.close`, `site.enquiry.listEmpty`, `ds.sendList`, `tpl.shortlistDrawer.notAnOrder` | Always printed, hidden until opened |
+
+Every word comes from the theme's `data/messages-<lang>.json` through `afoideli_word()`; every category's and
+showroom's label from its record or the taxonomy; no label is typed in `navigation.json`.
+
+## New or changed fields
+
+| Key | Type | Source | Localized? | Validation |
+| --- | --- | --- | --- | --- |
+| `navigation.json` `frame.categories` | list of category ids | owner | shared | each a category of the taxonomy, once (`npm run content:check`, rule `frame`) |
+| `frame.subPages` | list of category ids | owner | shared | each a category |
+| `frame.menu.columns` | list of lists of category ids | owner | shared | each a category, once in all columns; one no column names joins the last |
+| `frame.menu.pictures` | category id → collection id | owner | shared | where content/ holds the collection, it is of that category and has a card picture; one it does not hold is passed over (the menu's own picture) |
+| `frame.menu.allProducts`, `library`, `spaces`, `showrooms`, `enquiry`; `frame.footer` | page names (`home`, `categories`, `collections`, `brands`, `showrooms`, `contact`, `enquiry`, `credits`), space ids, `{categories}`, `{showrooms}`, `{web}`, and message keys (`words`) | owner | shared | page names from a closed list; a key is a dotted name |
+
+## Relationships and interaction
+
+- A category added to `content/taxonomy/categories.json` appears in the footer and the menu after the next import, after
+  the named ones, in the taxonomy's order (`tests/wp/suites/frame.mjs`).
+- A sub-category appears in the menu with the first published collection or product filed under it.
+- A showroom's record gives its name, address and phones; the enquiry forms' contacts read the same data.
+- Keyboard, focus, the Escape order and reduced motion are `core.js`'s, unchanged.
+
+## Assets and documents
+
+| Slot | Source | Missing |
+| --- | --- | --- |
+| Logo | The theme's `assets/img/floor-bath/logo-*.png` (Greek), `assets/media/afoideli-logo-en-*.svg` (English) | Always present |
+| Menu's category picture | The card picture (`media.card.src`) of the collection `frame.menu.pictures` names, on the picture store | `core.js`'s own fallback for that category |
+
+## Data, loading and budgets
+
+| Item | Entry |
+| --- | --- |
+| Page type | `editorial` (the shared parts of every page; budgets of `afoideli-core/config/budgets.json`) |
+| Reads | At a request: the option `afd_frame` (autoloaded, about 10 KB), the messages, nothing else. At import: the category terms, the records table (showrooms; collections' `category`, `sub`, `media.card.src`; products' `category`, `collection`, `subs`), which pages are published, the option `afd_site` |
+| First HTML | The skip link, the header, the opening `<main>`, the footer with every category and showroom link, the drawer and the toast; the config names the menu's route |
+| On demand | The menu's data, once, when the menu is first opened (or an enquiry form first needs the contacts): `GET /wp-json/afd/v1/frame`, about 8 KB, public, `Cache-Control: public, max-age=300, s-maxage=3600`, its address versioned by the prepared data's fingerprint |
+| Missing data | Before the first import the header prints, the footer prints its headline and column words, the menu does not open; `wp afd verify` fails with "frame: missing" |
+| Caches stale when | A record, a published page, the taxonomy or `content/site/` changes: the import prepares the option again (by its fingerprint), the route's version changes with it, and the action `afoideli_frame_published` fires for a host's page cache |
+| Addresses | The route only; it carries no visitor's data |
+| Tests | `tests/wp/suites/frame.mjs`; `tests/content/frame-navigation.test.ts` |
+
+## Search and publication
+
+| Decision | Requirement |
+| --- | --- |
+| Readable structure | The frame holds no `h1`; the footer's `h2` is its headline. Every category, the library pages and the showrooms are plain links in the first HTML (the footer) |
+| URLs and translations | The language links lead to the page's own address in the other language (the record's alternate), else that language's home |
+| Structured data | None of its own; the business's JSON-LD is the plugin's (`inc/business.php`, D-117) |
+| Media and performance | One logo preloaded on Greek pages, as before; the menu's pictures load only when the menu opens on a wide screen |
+
+## Verification and handoff
+
+| Scenario | Expected | Result |
+| --- | --- | --- |
+| A pack page, a WordPress page, a family's page, the home, in Greek and English | The frame's HTML as the pack's, byte for byte after whitespace | Identical on 16 pages (D-119, the pull request's proof) |
+| The menu's data against `data/shell-<lang>.json` | Differences only where the records moved on | Listed in the pull request |
+| 390 and 1440 px, menu closed and open | No pixel of the frame differs | See the pull request |
+| A real phone, Safari, Firefox, a screen reader, a host | | Not run |

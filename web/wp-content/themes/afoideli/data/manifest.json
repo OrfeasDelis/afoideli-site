@@ -76,14 +76,6 @@
     "redirects.json": {
       "bytes": 4931,
       "sha256": "5a8ad9daae21b590d1bbad06cbd4734c2b2365d76bcf3b1a834b07207a5429b5"
-    },
-    "shell-el.json": {
-      "bytes": 8328,
-      "sha256": "cb05005bc17b40851b501c9babef7220fe893a31decbd6bb1d18b17d0a259b47"
-    },
-    "shell-en.json": {
-      "bytes": 8082,
-      "sha256": "e81cd9b39e3c63b0f6eb1dd11392f2d5cb5b6e6d8d7b4e55a5046a218810ba9c"
     }
   },
   "catalogue": {

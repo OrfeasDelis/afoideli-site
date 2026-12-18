@@ -9,6 +9,65 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-119 · 2026-12-18 · The frame drawn from the records: header, menu and footer leave the pack
+
+**Decided by the owner**, 18 December 2026. His brief: "Three pieces, chosen from the audit of 17 December 2026: 1.
+The frame (header, menu, footer) drawn from the records, not the pack. 2. The home page drawn from the records, not the
+pack. 3. Responsive pictures: several widths per picture, srcset and sizes. The look stays exactly as it is today. No
+designer step: I want these pages kept as they stand (docs/page-workflow.md, step 1, last paragraph)." On locked
+families: "This touches locked families: I approve pinning those locks again under a new decision." Asked (c) about
+the proposed threads and the menu's order, columns and spaces written into `content/site/navigation.json`, he answered
+at 19:32 Athens time: "c) whatever you think is best". This entry is the first piece, on the branch
+`frame-from-records`. The choices below are the session's under that delegation, each **awaiting the owner**.
+
+1. **The rules in `navigation.json`.** `content/site/navigation.json` gains `frame`: the categories' order, the
+   categories whose sub-categories have pages, the menu's four columns, the collection whose card picture the menu
+   shows for each category, the library's links, the four spaces, the menu's showrooms and enquiry, and the footer's
+   four columns. They are the Node site's rules (`components/pages/nav.ts` NAV_ORDER, PANEL_COLUMNS,
+   SUB_PAGE_CATEGORIES; `spaces.ts`; `shell-data.ts`), and the pictures the pack's design build chose
+   (`docs/design/PILOTS.md`), carried as they were. It names ids, page names and the keys of interface words only: a
+   category's label comes from the taxonomy, a showroom's from its record, every other word from the theme's
+   messages. Its schema is `FrameNavigationSchema` (`lib/content/schemas/site.ts`, optional, so the record schemas and
+   `schema/VERSION` do not change); `npm run content:check` holds every id it names (rule `frame`,
+   `lib/content/integrity/frame.ts`). The old `header` and `footer` lists stay as they were: the pipeline's views
+   still read them.
+2. **Prepared at import.** The plugin (0.9.0) prepares the frame's data in both languages into the option `afd_frame`
+   (`inc/frame-build.php`, CLI only), after the listings and the search, on `wp afd import`, `wp afd retire` and `wp afd
+   frame build`, by the search state's rule: built only when its fingerprint changes (the records' hashes and where
+   each is published, the category terms, the hash of `content/site/`, the builder's revision). `wp afd verify` and `wp
+   afd frame status` fail while it is missing or out of date. A request reads that option and never a record. A
+   sub-category is listed in the menu when a published collection or product is filed under it (the Node site's
+   `subShown`); how a link is built (the addresses, a phone's `tel:+30…`, the consent line without its `{privacy}`
+   while there is no Privacy page) stays code, as it was in `nav.ts`, `contact-links.ts` and `enquiry-consent.ts`.
+3. **Drawn by the theme.** `views/frame-header.php` and `views/frame-footer.php`, with `inc/frame.php`, print the
+   header (paper; light over the opener on the home, as the Node site's FrameNav chose by the home's path), the footer,
+   the drawer and the toast in the pack's markup and with its address tokens, so every page prints them as it printed
+   the pack's: `afoideli_pack_page()` gives every pack page this frame in place of its fragments and answers the key
+   `/__frame` with it, so the nine families (which call `afoideli_pack_page( $lang, '/__frame' )` in `inc/family.php`,
+   unchanged) and WordPress's own pages (`header.php`, `footer.php`) get it too. The pack's `/__frame` record and its
+   fragments are no longer read; the pack's files stay as they are.
+4. **The menu's data from a route, on demand.** `core.js` asks `GET /wp-json/afd/v1/frame?lang=…&v=<version>` (public,
+   `Cache-Control: public, max-age=300, s-maxage=3600`) when the menu is first opened or an enquiry form first needs
+   the contacts, as it fetched `data/shell-<lang>.json` before: no request on first paint, and the first HTML does not
+   carry the menu (D-103: what is not on the first screen is fetched when asked). The answer keeps the shell's shape for
+   what is read (`FrameNav.menu`, `EnquirySiteProvider.value`), so `enquiry-form.js` is unchanged. The config's
+   `contacts`, `inc/render.php` and `inc/enquiry/nojs.php` read the same prepared data. `data/shell-el.json` and
+   `shell-en.json` leave `data/`, and their two entries leave `manifest.json`'s `files`, nothing else of it changing
+   (D-116, point 5). `npm run preview` builds the same data from `content/` by the same rules and serves it at
+   `/frame/<lang>.json`, for the pack's pages it shows.
+5. **Nothing looks different.** The frame's HTML of 16 pages (a pack page, WordPress's own page, a family's page, the
+   home, the Not found page and others, each in both languages) is the pack's byte for byte after whitespace. The
+   menu's data differs from the pack's only where the records moved on since the export of 11 December: eleven tile
+   looks and three sanitary sub-categories listed instead of one and two, sanitary's «Λεκάνες – Μπιντέ» now «Λεκάνες»
+   and «Μπιντέ» (D-100); the unread keys of the shell (`homeHref`, `listId`, `search`, and the empty `FooterLanguages`,
+   `SavedCount`, `Toast`, `Shortlist`) are not repeated.
+6. **The frame's lock**, `docs/locks/frame.md`, written and pinned on this entry. The home belongs to it (README: "The
+   frame is the header, the menu, the footer, the home and the contact page") and joins it when it leaves the pack
+   (D-120). The contact page stays a page of the pack, outside it.
+
+**Awaiting the owner:** the rules of point 1 as written; the panel's two groups («Επιφάνειες & εξοπλισμός», «Μπάνιο &
+θέρμανση»), which `core.js` still draws from its own two lists, untouched (moving them into `navigation.json` is his to
+ask); the route rather than printing the menu in every page (point 4).
 ## D-118 · 2026-12-18 · The search finds no showroom; the rest approved as built, and its lock pinned
 
 **Decided by the owner**, on the round of 18 December 2026. His brief for the round: "Three pieces, chosen from the
