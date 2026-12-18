@@ -62,14 +62,15 @@ owner**.
    `inc/head.php` passes the two attributes to WordPress). A script that shows another picture in a slot takes its
    candidates from the data attribute the server printed (`data-picture-srcset`, `data-photo-srcset`,
    `data-general-srcset`, the fifth member of a sanitary card's `data-photos`) and the slot's `data-sizes`; an enlarged
-   view (a viewer, a zoom, a «Try finishes» layer) shows the picture itself, as before.
+   view (a viewer, a zoom, a «Try finishes» layer) shows the picture itself, as before. The search's results page
+   (`inc/search.php`) prints its cards' pictures the same way.
 7. **The test site's store.** `afoideli_family_media()` reads the base through the new filter
    `afoideli_family_media_base` (the pack's `mediaBase` when nothing sets it, which is the site). Only a test site sets
    it, with a must-use plugin of its own, to a local copy of the store. The pack's own pages are unchanged.
 8. **The ten one-line aliases `afoideli_tc_*`** at the end of `inc/family.php` are removed: no file of the repository or
    of a branch on GitHub calls them.
 9. **Not covered:** the pages the pack still draws (the frame, the home, the brands, contact, the showrooms, the
-   categories not built); the search's results (its lock is being pinned on another branch, D-118); the swatches the
+   categories not built); the header's search suggestions, drawn by `search.js`; the swatches the
    tiles and sanitary categories' scripts draw from the listing route's choices (the filters' samples, the sanitary
    Finish heading after a selection): the route's choices carry paths only, and the script makes no address; the tap
    product's comparison swatches, drawn by its script. Each shows the picture itself, as before.
@@ -87,7 +88,10 @@ the pictures transferred are in the pull request.
 
 Every lock is pinned again on this entry: `tile-collection` (which also pins the base, now with `inc/pictures.php` and
 `inc/pictures.json`), `product-sheet`, `tap-category`, `tap-collection`, `tap-product`, `tile-category`,
-`sanitary-category`, `sanitary-collection` and `sanitary-product`.
+`sanitary-category`, `sanitary-collection` and `sanitary-product`; and `search`, whose results page's cards get their
+widths too, after its own pull request (#67, D-118) was merged into this branch: its store pictures' address now comes
+from `afoideli_family_media_base()`, the same address on the site.
+
 ## D-118 · 2026-12-18 · The search finds no showroom; the rest approved as built, and its lock pinned
 
 **Decided by the owner**, on the round of 18 December 2026. His brief for the round: "Three pieces, chosen from the

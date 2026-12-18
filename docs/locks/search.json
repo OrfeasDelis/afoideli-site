@@ -2,9 +2,9 @@
   "id": "search",
   "title": "Site search",
   "state": "locked",
-  "version": 1,
+  "version": 2,
   "lockedOn": "2026-12-18",
-  "decision": "D-118",
+  "decision": "D-121",
   "specification": "docs/design/pages/SEARCH.md",
   "records": null,
   "layout": {
@@ -36,10 +36,10 @@
     ]
   },
   "pins": {
-    "docs/locks/search.md": "f3089d215ce2183d5e975dc78e1b5f199fbd5bd3a39932fe467ad76509776a5b",
+    "docs/locks/search.md": "e23486d4a8930ae4f95ca2bad9eaa4dc90d7a1e8e30a2cfa4590b6cfff19d4e0",
     "docs/design/pages/SEARCH.md": "a2caa1c7e230d92babe21624441da213ac463e78c6899d2623547a2b3d78272f",
     "web/wp-content/plugins/afoideli-core/inc/search/entries.php": "140d2ab49eb1cbaeffdfafbe26580d25ddc0a15a5736480c2780354b6ef79a5d",
-    "web/wp-content/themes/afoideli/inc/search.php": "f3382acadea41394f76bfd3bfa5a65b043efe949bb0110cd5d6cca08f32679ec",
+    "web/wp-content/themes/afoideli/inc/search.php": "646a526cf3858c72ea055d1a892550c82bfdcbaefd13faa0587103dadc889a92",
     "web/wp-content/themes/afoideli/assets/js/search.js": "5e938f7d9baf60aeb99e6dfd613c9bb4dc68389dbabe85b27e1d302813e75429"
   },
   "history": [
@@ -48,6 +48,12 @@
       "date": "2026-12-18",
       "decision": "D-118",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-18",
+      "decision": "D-121",
+      "note": "the result cards' pictures in several widths: srcset and sizes (D-121); results otherwise unchanged"
     }
   ]
 }

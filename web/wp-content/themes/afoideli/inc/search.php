@@ -131,7 +131,7 @@ function afoideli_search_count( $lang, $count, $unit ) {
  */
 function afoideli_search_media( $src ) {
 	if ( str_starts_with( $src, '/media/' ) ) {
-		return afoideli_media_base() . $src;
+		return afoideli_family_media_base() . $src;
 	}
 	return str_starts_with( $src, '/' ) && ! str_starts_with( $src, '//' ) ? get_template_directory_uri() . '/assets/img' . $src : $src;
 }
@@ -375,6 +375,20 @@ function afoideli_search_print_brand( $lang, $entry, $index, $total ) {
 }
 
 /**
+ * What a card's picture asks for (D-121): the `sizes` of the collections' and the products' grids of the results page,
+ * as the sheet draws them for each width of the screen, measured in Chrome from 320 to 1920 px on /search/?q=florim
+ * (docs/locks/search.md, part 4).
+ *
+ * @return array<string, string>
+ */
+function afoideli_search_sizes() {
+	return array(
+		'collections' => '(max-width: 760px) calc(50vw - 27px), (max-width: 1023px) calc(45.4vw + 1px), (max-width: 1553px) calc(29.3vw + 1px), 456px',
+		'models'      => '(max-width: 760px) calc(50vw - 27px), (max-width: 1023px) calc(45.4vw + 1px), (max-width: 1050px) calc(29.3vw + 1px), (max-width: 1542px) 21.4vw, 330px',
+	);
+}
+
+/**
  * Prints the card of a collection or a product, as the Node site's results page drew it: its picture (or
  * «Εικόνα σε αναμονή»), its save toggle, its brand line, its name as the link, its description or type, its facts.
  *
@@ -423,7 +437,8 @@ function afoideli_search_print_card( $lang, $entry, $eager, &$saves ) {
 	echo '<article class="ad-card ad-card--' . ( $product ? 'model' : 'collection' ) . '"><div class="ad-card__media">';
 	if ( null !== $image ) {
 		$size = $image['width'] > 0 && $image['height'] > 0 ? ' width="' . (int) $image['width'] . '" height="' . (int) $image['height'] . '"' : '';
-		echo '<div class="' . esc_attr( $ratio ) . '"><img alt="' . esc_attr( $image['alt'] ) . '" loading="' . ( true === $eager ? 'eager' : 'lazy' ) . '"' . $size . ' decoding="async" data-nimg="1" style="color:transparent" src="' . esc_url( afoideli_search_media( $image['src'] ) ) . '"/></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- whole numbers.
+		$url = afoideli_search_media( $image['src'] );
+		echo '<div class="' . esc_attr( $ratio ) . '"><img alt="' . esc_attr( $image['alt'] ) . '" loading="' . ( true === $eager ? 'eager' : 'lazy' ) . '"' . $size . ' decoding="async" data-nimg="1" style="color:transparent" src="' . esc_url( $url ) . '"' . afoideli_family_srcset_attrs( $url, (int) $image['width'], afoideli_search_sizes()[ $product ? 'models' : 'collections' ], true !== $eager ) . '/></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- whole numbers, and escaped inside.
 	} else {
 		echo '<div class="' . esc_attr( $ratio . ' ad-media--empty' ) . '" role="img" aria-label="' . esc_attr( $pending ) . '"><span class="ad-media__msg"><svg class="ad-icon ad-icon--sm" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.75 3.75h14.5v12.5H2.75z"></path><path d="M2.75 13.25l4-4 3.5 3.5 2.25-2.25 4.75 4.75"></path><circle cx="13" cy="7.25" r="1.25"></circle></svg>' . esc_html( $pending ) . '</span></div>';
 	}
