@@ -1,10 +1,10 @@
-// The site search from the records (D-116): the search table holds every record the import published, in both
-// languages; the route answers any query, bounded; the results page works with script off, every result reached by its
+// The site search from the records (D-116): the search table holds every brand, collection and product the import
+// published, in both languages, and no showroom (D-118); the route answers any query, bounded; the results page works with script off, every result reached by its
 // plain links; a new record is found after the import that adds it and gone after the retirement that removes it; the
 // owner's synonyms are read from content/site/synonyms.json at the import.
 import { readdirSync, readFileSync } from "node:fs";
 
-const KINDS = { brand: "brands", collection: "collections", product: "products", showroom: "showrooms" };
+const KINDS = { brand: "brands", collection: "collections", product: "products" };
 const BATCH = 24;
 
 export default async function search({ check, wp, importAll, read, write, get, dir, join, unlinkSync, lastMetric, gzipSync, ROOT }) {
@@ -39,7 +39,24 @@ export default async function search({ check, wp, importAll, read, write, get, d
   };
   const queue = [...jobs];
   await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await findOne(queue.shift()); }));
-  check(`every record of content/ is found by its name, in both languages (${jobs.length} in ${requests} requests)`, missing.length === 0, JSON.stringify(missing.slice(0, 5)));
+  check(`every brand, collection and product of content/ is found by its name, in both languages (${jobs.length} in ${requests} requests)`, missing.length === 0, JSON.stringify(missing.slice(0, 5)));
+
+  // ------------------------------------------------------------------------------------ no showroom (D-118)
+  const showrooms = readdirSync(join(dir, "showrooms")).filter((f) => f.endsWith(".json")).map((f) => read(`showrooms/${f}`));
+  const roomHits = [];
+  for (const room of showrooms) {
+    for (const lang of ["el", "en"]) {
+      for (const query of new Set([text(room.name, "el"), text(room.name, "en"), ...(room.address?.[lang] ?? [])])) {
+        for (const kind of ["", "showroom"]) {
+          const answer = await route({ lang, q: query, kind, limit: 48 });
+          if ("showroom" in (answer.totals ?? {}) || (answer.entries ?? []).some((entry) => entry.kind === "showroom" || entry.href.includes("/showrooms/"))) roomHits.push({ lang, query, kind });
+        }
+        const html = (await get(`${lang === "en" ? "/en" : ""}/search/?q=${encodeURIComponent(query)}&kind=showroom`)).html;
+        if (html.includes('id="search-showrooms"') || /<h3 class="ad-card__name"><a href="[^"]*\/showrooms\//.test(html)) roomHits.push({ lang, query, page: true });
+      }
+    }
+  }
+  check(`no showroom is found by its name or its address, by the route or on the results page (${showrooms.length} showrooms)`, showrooms.length > 0 && roomHits.length === 0, JSON.stringify(roomHits.slice(0, 5)));
 
   // ---------------------------------------------------------------------------------------- the route, bounded
   const wide = await route({ lang: "el", q: "a", limit: 1000 });
