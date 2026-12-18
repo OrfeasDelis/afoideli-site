@@ -163,8 +163,8 @@
     }
     if (zoomFrame !== null && one(".tp-lightbox") && one(".tp-lightbox").open) showIn(zoomFrame, picture, id);
     for (const caption of all(".tp-shown")) {
-      caption.hidden = !own;
-      caption.textContent = own ? (data.finishOf || "%s").replace("%s", choice.name) : "";
+      caption.hidden = !choice || !picture;
+      caption.textContent = own ? (data.finishOf || "%s").replace("%s", choice.name) : (choice && picture ? data.modelPhoto || "" : "");
     }
     const picked = one(".tp-picked");
     if (picked !== null && choice !== null) picked.textContent = choice.name;

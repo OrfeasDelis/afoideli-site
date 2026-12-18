@@ -546,7 +546,14 @@ function afoideli_ltaps_project( string $kind, array $record, string $lang, arra
 			$translations['finish'][ $at ] = $key;
 			if ( ! empty( $finish['id'] ) ) {
 				$id = afoideli_listing_choice_id( $context['family'], $lang, 'finish', $key );
-				$links[ $id ][ $finish['id'] ] = array( $text, $finish['swatch'] ?? '' );
+				// Only the documented image of this finish can replace a general model photograph.
+				$image = $finish['image'] ?? null;
+				$asset = is_int( $image ) ? ( $record['gallery'][ $image ] ?? null ) : null;
+				$photo = null;
+				if ( is_array( $asset ) && 'cleared' === ( $asset['rights'] ?? '' ) && ! empty( $asset['src'] ) ) {
+					$photo = afoideli_listing_picture( array( 'media' => array( 'card' => $asset ) ), $lang );
+				}
+				$links[ $id ][ $finish['id'] ] = array( $text, $finish['swatch'] ?? '', $photo );
 			}
 		}
 	}
@@ -618,7 +625,7 @@ function afoideli_ltaps_set_order( array $context, string $lang ): array {
 return array(
 	'family'    => 'tap-category',
 	'category'  => AFOIDELI_LTAPS_CATEGORY,
-	'version'   => 3,
+	'version'   => 4,
 	'page_type' => 'category',
 	'kinds'     => array(
 		'collection' => 'collection',
@@ -681,7 +688,7 @@ return array(
 	'reads'     => array(
 		'brand'      => array( 'name', 'slug' ),
 		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'order', 'summary', 'media.card', 'colours[].id', 'media.hero', 'keyFacts[].label', 'keyFacts[].value' ),
-		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'use', 'order', 'imageMode', 'media.card', 'finishes[].name', 'finishes[].note', 'finishes[].status', 'finishes[].id', 'finishes[].swatch', 'finishes[].separate', 'keyFacts[].label', 'keyFacts[].value' ),
+		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'use', 'order', 'imageMode', 'media.card', 'finishes[].name', 'finishes[].note', 'finishes[].status', 'finishes[].id', 'finishes[].swatch', 'finishes[].separate', 'finishes[].image', 'gallery[].src', 'gallery[].alt.el', 'gallery[].alt.en', 'gallery[].rights', 'gallery[].width', 'gallery[].height', 'gallery[].position', 'keyFacts[].label', 'keyFacts[].value' ),
 	),
 	'prepare'   => 'afoideli_ltaps_prepare',
 	'project'   => 'afoideli_ltaps_project',

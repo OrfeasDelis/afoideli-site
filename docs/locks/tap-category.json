@@ -88,16 +88,24 @@
         "finishes[].id",
         "finishes[].swatch",
         "finishes[].separate",
+        "finishes[].image",
+        "gallery[].src",
+        "gallery[].alt.el",
+        "gallery[].alt.en",
+        "gallery[].rights",
+        "gallery[].width",
+        "gallery[].height",
+        "gallery[].position",
         "keyFacts[].label",
         "keyFacts[].value"
       ]
     }
   },
   "pins": {
-    "docs/locks/tap-category.md": "83ae09f7525c8df49e91a4e3b8fc7f9f9c947820f0eddf863a79ba8ca6d76860",
-    "docs/design/pages/TAP_CATEGORY.md": "4d9aa65da28bc0b3ea455538753518fd5904db045f6a0d2627dd197bb1b3189b",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "43d1c59fdd7827a9d7ec10857b031ce6864273fafa0b5c1eaaa31e4657147022",
-    "web/wp-content/themes/afoideli/inc/tap-category.php": "4768cca6a0bbbd9a0f072c76b104cb1eaeeb888bbd3b7eebb463e7c221869511",
+    "docs/locks/tap-category.md": "6faee15c6021fea42acc36b69e5fe6c5dc83663aca639421d700c79f4cdbb20f",
+    "docs/design/pages/TAP_CATEGORY.md": "24a4f695c81c7ce5fb62354f37f7e9d04be4ad178f356a671ca4d30f6dbe2e0c",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "e684ba09d86d13b747f0c7645f0ea33910808d4eadba6311033954fe40ef33a4",
+    "web/wp-content/themes/afoideli/inc/tap-category.php": "acc9e8476ee63467e2712b7f4bb892f9ed7d0a0fcbc9b65e892bda9456ea9e5e",
     "web/wp-content/themes/afoideli/views/tap-category.php": "4dfab63f7b1bc1cf9aa61f21086a8fdde2c8fcc8a57dd0d333d3fe49d96737ef",
     "web/wp-content/themes/afoideli/views/tap-category-card.php": "57492e3027e29cecb58e8cb84ef1c989d4df40de095783cd1930e96ff87165f0",
     "web/wp-content/themes/afoideli/assets/css/tap-category.css": "a5bcff21655cd2f89d3cbb5c9130e7e9bfe7db67e024f7475068c31af01c3bde",

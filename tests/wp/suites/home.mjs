@@ -45,6 +45,19 @@ export default async function home({ check, importAll, read, write, get, join, d
     const landing = await get(prefix + "/categories/enclosures/");
     check(`${address}: the editorial page retains the photograph and the category-specific enquiry`,
       landing.status === 200 && landing.html.includes(navigation.home.pictures.enclosures.src) && decode(landing.html).includes("type=info&category=enclosures#enquiry"));
+    check(address + ": one shared booking action, with no duplicate in the footer",
+      (main.match(/class="book"/g) || []).length === 1 && !between(html, '<footer class="footer">', "</footer>").includes(lang === "en" ? "Book a visit" : "Κλείστε ραντεβού"));
+    const directory = await get(prefix + "/showrooms/");
+    check(address + ": the showroom directory offers the two locations without draft helper copy",
+      directory.status === 200 && !between(directory.html, "<main", "</main>").includes("[PLACEHOLDER]"));
+    for (const room of ["kolonaki", "peristeri"]) {
+      const location = await get(prefix + "/showrooms/" + room + "/");
+      const content = between(location.html, "<main", "</main>");
+      check(address + ": one booking shortcut for " + room + " with addresses and enquiry intact",
+        location.status === 200 && (content.match(/href="#enquiry"/g) || []).length === 1 &&
+        content.includes("<address>") && content.includes('id="enquiry"') &&
+        !between(content, '<section class="page-hero', "</section>").includes("[PLACEHOLDER]"));
+    }
     const furniture = await get(prefix + "/categories/furniture/");
     if ((furniture.html.match(/<article class="ad-card ad-card--model">/g) || []).length === 1) {
       check(`${address}: the one-model grid keeps its choices on the product`,

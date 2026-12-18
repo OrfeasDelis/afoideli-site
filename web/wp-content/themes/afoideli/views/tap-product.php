@@ -71,9 +71,12 @@ $afoideli_tpr_ask     = array_filter(
 		return '' === $file['url'];
 	}
 );
+$afoideli_tpr_caption = null !== $afoideli_tpr_chosen && null !== $afoideli_tpr_pic
+	? ( $afoideli_tpr_m['own'] ? sprintf( $afoideli_tpr_l['finish_of'], $afoideli_tpr_chosen['name'] ) : $afoideli_tpr_l['model_photo'] )
+	: '';
 $afoideli_tpr_general_attr = null !== $afoideli_tpr_general ? ' data-general="' . esc_url( $afoideli_tpr_general['url'] ) . '" data-general-width="' . esc_attr( (string) $afoideli_tpr_general['width'] ) . '" data-general-height="' . esc_attr( (string) $afoideli_tpr_general['height'] ) . '" data-general-alt="' . esc_attr( $afoideli_tpr_general['alt'] ) . '"' : '';
 ?><main id="main" class="site-main tp" data-afd="EnquirySiteProvider" data-afd-i="0">
-<div class="tp-wrap shell" data-model-id="<?php echo esc_attr( $afoideli_tpr_m['id'] ); ?>" data-path="<?php echo esc_attr( $afoideli_tpr_m['path'] ); ?>" data-pending="<?php echo esc_attr( $afoideli_tpr_l['pending'] ); ?>" data-brand="<?php echo esc_attr( $afoideli_tpr_m['brand']['name'] ); ?>" data-title="<?php echo esc_attr( $afoideli_tpr_m['title'] ); ?>" data-chip="<?php echo esc_attr( $afoideli_tpr_m['chip'] ); ?>" data-name="<?php echo esc_attr( $afoideli_tpr_m['ref'] ); ?>" data-built="<?php echo esc_attr( $afoideli_tpr_built ); ?>" data-reach="<?php echo esc_attr( null !== $afoideli_tpr_reach ? $afoideli_tpr_reach['value'] : '' ); ?>" data-finish-of="<?php echo esc_attr( $afoideli_tpr_l['finish_of'] ); ?>"<?php echo $afoideli_tpr_general_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts. ?>>
+<div class="tp-wrap shell" data-model-id="<?php echo esc_attr( $afoideli_tpr_m['id'] ); ?>" data-path="<?php echo esc_attr( $afoideli_tpr_m['path'] ); ?>" data-pending="<?php echo esc_attr( $afoideli_tpr_l['pending'] ); ?>" data-brand="<?php echo esc_attr( $afoideli_tpr_m['brand']['name'] ); ?>" data-title="<?php echo esc_attr( $afoideli_tpr_m['title'] ); ?>" data-chip="<?php echo esc_attr( $afoideli_tpr_m['chip'] ); ?>" data-name="<?php echo esc_attr( $afoideli_tpr_m['ref'] ); ?>" data-built="<?php echo esc_attr( $afoideli_tpr_built ); ?>" data-reach="<?php echo esc_attr( null !== $afoideli_tpr_reach ? $afoideli_tpr_reach['value'] : '' ); ?>" data-model-photo="<?php echo esc_attr( $afoideli_tpr_l['model_photo'] ); ?>" data-finish-of="<?php echo esc_attr( $afoideli_tpr_l['finish_of'] ); ?>"<?php echo $afoideli_tpr_general_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts. ?>>
 	<div class="tp-way">
 		<nav class="crumb" aria-label="<?php echo esc_attr( $afoideli_tpr_trail ); ?>"><ol><li class="crumb-more"><button type="button" class="hbtn" aria-label="<?php echo esc_attr( $afoideli_tpr_more ); ?>">…</button></li>
 <?php
@@ -114,7 +117,7 @@ endforeach;
 			</a>
 <?php endif; ?>
 			<figcaption class="type-caption">
-				<span class="tp-shown"<?php echo $afoideli_tpr_m['own'] ? '' : ' hidden'; ?>><?php echo esc_html( sprintf( $afoideli_tpr_l['finish_of'], null !== $afoideli_tpr_chosen ? $afoideli_tpr_chosen['name'] : '' ) ); ?></span>
+				<span class="tp-shown"<?php echo '' === $afoideli_tpr_caption ? ' hidden' : ''; ?>><?php echo esc_html( $afoideli_tpr_caption ); ?></span>
 <?php if ( null !== $afoideli_tpr_table ) : ?>
 				<a class="ad-link" href="#models"><?php echo esc_html( $afoideli_tpr_l['other'] ); ?></a>
 <?php endif; ?>
@@ -368,7 +371,7 @@ endforeach;
 			<button type="button" class="tp-close" aria-label="<?php echo esc_attr( $afoideli_tpr_l['close'] ); ?>" autofocus><?php echo $afoideli_tpr_icons['close']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 		</div>
 		<div class="tp-zoomed"><span class="tp-product"></span></div>
-		<p class="type-caption tp-shown"<?php echo $afoideli_tpr_m['own'] ? '' : ' hidden'; ?>><?php echo esc_html( sprintf( $afoideli_tpr_l['finish_of'], null !== $afoideli_tpr_chosen ? $afoideli_tpr_chosen['name'] : '' ) ); ?></p>
+		<p class="type-caption tp-shown"<?php echo '' === $afoideli_tpr_caption ? ' hidden' : ''; ?>><?php echo esc_html( $afoideli_tpr_caption ); ?></p>
 	</dialog>
 <?php endif; ?>
 

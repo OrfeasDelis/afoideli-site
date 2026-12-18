@@ -336,12 +336,28 @@ function afoideli_tcat_dress( $cards, $kind, $lang, $filters = array() ) {
 			$id            = (string) array_key_first( $options );
 			$card['path'] .= '?fin=' . rawurlencode( $id );
 			if ( 'product' === $kind ) {
-				list( $label, $sample )        = reset( $options );
+				list( $label, $sample, $photo ) = array_pad( reset( $options ), 3, null );
+				if ( ! empty( $photo['src'] ) ) {
+					$photo['url']                   = afoideli_family_media( $photo['src'] );
+					$card['picture']                = $photo;
+					$card['saved']['item']['image'] = $photo['url'];
+				}
+				// A selected finish replaces the generic option count in a filtered grid.
+				if ( $card['options'] > 0 ) {
+					array_pop( $card['facts'] );
+				}
+				$card['facts'][] = $label;
+				if ( empty( $photo['src'] ) && '' !== $card['picture']['url'] ) {
+					$card['facts'][] = 'en' === $lang ? 'Model photo' : 'Φωτογραφία μοντέλου';
+				}
 				$card['saved']['item']['kind'] = 'selection';
 				$card['saved']['item']['id']  .= '-' . $id;
 				$card['saved']['item']['href'] = $card['path'];
 				$card['saved']['item']['sel']  = $label;
 				if ( $sample ) {
+					if ( empty( $photo['src'] ) ) {
+						$card['saved']['item']['image'] = afoideli_family_media( $sample );
+					}
 					$card['saved']['swatches'] = array( array( 'name' => $label, 'src' => afoideli_family_media( $sample ) ) );
 				}
 			}

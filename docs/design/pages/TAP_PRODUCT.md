@@ -3,7 +3,8 @@
 ## Catalogue update (D-124)
 
 Keep the documented measurement, finish and applicable codes visible. Place secondary technical facts under an
-accessible disclosure. Link to the current finish and include it once in the saved item and request summary.
+accessible disclosure. Distinguish a general model picture from an exact finish picture in the caption and
+enlarged view. Link to the current finish and include it once in the saved item and request summary.
 
 The shared rules in `FRAME.md` and this update govern differences with earlier versions.
 

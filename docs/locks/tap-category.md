@@ -101,7 +101,8 @@ this family also:
 **Catalogue update (D-124).** Use a rights-cleared room photograph on collection cards when available. Keep
 individual references on the product grid. Omit filler copy and redundant options. Restore the active view and
 filters from the address, using the session choice on fresh visits. Carry an unambiguous supported finish to the
-product. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+product. Use its cleared photograph on the filtered card and in the saved list when supplied. Label a general
+model image. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
 
 **Visibility update (D-123).** Offer type, finish and mounting as direct choices alongside the full filters.
 Load values on demand. Only offer documented mounting facts and available finishes, excluding separate

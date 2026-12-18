@@ -654,6 +654,19 @@ function afoideli_pack_page( $lang, $key ) {
 	if ( str_starts_with( $key, '/categories/' ) ) {
 		$record = afoideli_pack_category( $record, $lang, $key );
 	}
+	// One booking action for each address. Preserve genuine copy and the other showroom's link.
+	if ( str_starts_with( $key, '/showrooms/' ) ) {
+		$main = $record['main'];
+		if ( str_contains( $main, '<a class="ad-btn ad-btn--secondary" href="#enquiry">' ) ) {
+			$main = preg_replace( '~(<div class="fb-page-hero__deck">(?:<p>[^<]*</p>)?)<a class="button" href="#enquiry">[^<]*</a>~u', '$1', $main, 1 ) ?? $main;
+		}
+		$main = preg_replace( '~<div class="fb-page-hero__deck">(?:<p>\[PLACEHOLDER\][^<]*</p>)?</div>~u', '', $main, 1 ) ?? $main;
+		$record['main'] = preg_replace( '~<div class="ad-span-6 ad-stack"><p class="ad-body-lg">\[PLACEHOLDER\][^<]*</p></div>~u', '', $main, 1 ) ?? $main;
+	}
+	if ( '/showrooms' === $key ) {
+		// The directory already has the contacts and the two showroom-specific actions.
+		$record['main'] = preg_replace( '~<div class="ad-wrap"><aside class="ad-assist">(?:(?!</aside>).)*\[PLACEHOLDER\].*?</aside></div>~s', '', $record['main'], 1 ) ?? $record['main'];
+	}
 	// The collection and brand directories already label their own filters and links.
 	if ( '/brands' === $key || '/collections' === $key ) {
 		$record['main'] = preg_replace( '~<div class="fb-page-hero__deck"><p>[^<]+</p></div>~u', '', $record['main'], 1 ) ?? $record['main'];

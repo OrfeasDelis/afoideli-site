@@ -8,7 +8,7 @@ request a quote. Use one editable request summary for a preselected enquiry.
 
 These rules govern differences with earlier updates.
 
-- On a category with one collection, feature that collection directly. Give enclosures its own page and a relevant contact action. Retain the full directory, showroom details, universal search and both languages.
+- On a category with one collection, feature that collection directly. Give enclosures its own page and a relevant contact action. Keep one booking action per destination. Remove the repeated appointment link from the footer. Retain the full directory, showroom addresses, contact details, universal search and both languages.
 - The collection view prioritises a documented room image when available. Use the existing product view for individual items. The address takes priority over a remembered view. Keep the canonical path clean. Do not fetch a complete catalogue to restore a filter.
 - A saved item shows the chosen reference, its picture and available swatches. Let the visitor edit it and choose whether to replace it or retain both. Keep local room or project names with the list. A read-only share link uses the URL fragment and neutral numbered groups, leaves the recipient’s list intact and contains no customer details. Limit snapshots to 150 items and 32,000 fragment characters.
 - A quote from the list includes the selected rows, configuration links and group names. Keep the existing limit of 50 attached items with an overflow notice. Keep selections and file details separate from typed text. The visitor can change a preset request type without retyping the message.

@@ -163,7 +163,7 @@ foreach ( $afoideli_home['showrooms'] as $afoideli_home_i => $afoideli_home_room
 		. '</div><div><span>' . $afoideli_home_t( str_replace( '{number}', $afoideli_home_pad( $afoideli_home_i + 1 ), $afoideli_home_w( 'site.common.showroomNumber' ) ) ) . '</span>'
 		. '<h3>' . $afoideli_home_t( $afoideli_home_room['name'] ) . '</h3>'
 		. '<p class="fb-home-showroom__address">' . $afoideli_home_t( implode( ', ', (array) $afoideli_home_room['address'] ) ) . '</p>'
-		. '<b>' . $afoideli_home_t( $afoideli_home_w( 'site.showrooms.planVisit' ) ) . ' ' . $afoideli_home_go . '</b></div></a>';
+		. '<b>' . $afoideli_home_go . '</b></div></a>';
 }
 $afoideli_home_html .= '</div><a class="book" href="' . afoideli_home_href( $afoideli_home['appointment'] ) . '">'
 	. $afoideli_home_t( 'en' === $afoideli_home_lang ? 'Book an appointment' : 'Κλείστε ραντεβού' ) . '</a></div></section></main>';

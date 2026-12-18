@@ -4,7 +4,8 @@
 
 Use a rights-cleared room photograph on collection cards when available. Keep individual references on the
 product grid. Omit filler copy and redundant options. Restore the active view and filters from the address,
-using the session choice on fresh visits. Carry an unambiguous supported finish to the product.
+using the session choice on fresh visits. Carry an unambiguous supported finish to the product. Use its cleared
+photograph on the filtered card and in the saved list when supplied. Label a general model image.
 
 The shared rules in `FRAME.md` and this update govern differences with earlier versions.
 

@@ -152,12 +152,12 @@
     ]
   },
   "pins": {
-    "docs/locks/tap-product.md": "9601e720abcb42cf0a2abfb52797f78f2add917e4610704e9937c3a221b0d838",
-    "docs/design/pages/TAP_PRODUCT.md": "fb949bf2b9590d41e0e2aec066bf879af8b8531f1e673f64064c597c2cdf8921",
-    "web/wp-content/themes/afoideli/inc/tap-product.php": "ebab876badcede4f76da839eab519c47b1d69dd0ca7b56cb66d2468b16bfb15f",
-    "web/wp-content/themes/afoideli/views/tap-product.php": "d52e067f137d828b6cc2b38daa7b7532109ced7f398aa08d81a22f29ce939aaf",
+    "docs/locks/tap-product.md": "54e23f8716169adf22b3c073d5097b9408babe797969fb3655c9e3d5b3a287d0",
+    "docs/design/pages/TAP_PRODUCT.md": "204096631b7afcf1d34e344205f7f68d61442f74b86b565195de3649422769e6",
+    "web/wp-content/themes/afoideli/inc/tap-product.php": "19e4e42bbeb483e5c2cb353d699b54725aa553c4ba08b56e52de64d17f204b9b",
+    "web/wp-content/themes/afoideli/views/tap-product.php": "b97e65bb6262c967b64b314407efa5b7b97f2f1f24267ca5e065f834efd2669a",
     "web/wp-content/themes/afoideli/assets/css/tap-product.css": "f3ac7f83a0c0bd1afca79d327336e8be86df56d05d9faf83579ef64321398982",
-    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "62c8bae0b1ef39b0696430cd1a5970b9ea107cf8c518f8b73afb84d5ea59e2c1"
+    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "bc94b16f01aec60d7c683dcc5033b899fbff9e231eda1e657b1d6148bab2fc28"
   },
   "history": [
     {
