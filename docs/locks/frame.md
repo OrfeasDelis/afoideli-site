@@ -1,20 +1,22 @@
 # Lock: The frame
 
 The frame draws the header, the menu's data, the footer, the saved list's drawer and the toast around every page of the
-site, in Greek and English: the pack's pages, WordPress's own pages and the families built from the records. It was
-not designed on a collection: it is the frame the pack drew until D-119, now drawn from the records.
+site, in Greek and English: the pack's pages, WordPress's own pages and the families built from the records; and the
+home page, `/` and `/en/` (D-120). It was not designed on a collection: it is the frame and the home the pack drew until
+D-119 and D-120, now drawn from the records.
 
 | Item | Entry |
 | --- | --- |
-| Pages | Every address of the site, `/…` and `/en/…`; the route `GET /wp-json/afd/v1/frame?lang=el|en` |
-| Records | None of its own (`records: null`). It reads the taxonomy, the showroom records, the sub-categories and card pictures of collections and products, and `content/site/navigation.json` and `settings.json`, as prepared by `wp afd import` |
+| Pages | Every address of the site, `/…` and `/en/…`; the home, `/` and `/en/`; the route `GET /wp-json/afd/v1/frame?lang=el|en` |
+| Records | None of its own (`records: null`). It reads the taxonomy, the showroom and brand records, the sub-categories, categories, brands and card pictures of collections and products, and `content/site/navigation.json` (`frame`, `home`) and `settings.json`, as prepared by `wp afd import` |
+| Specification | `docs/design/pages/FRAME.md`; the home's, `docs/design/pages/HOME.md` |
 | Pilot | None: the whole catalogue |
-| Specification | `docs/design/pages/FRAME.md` |
 | Approved | Built on D-119 on the owner's brief of 18 December 2026 ("The frame (header, menu, footer) drawn from the records, not the pack. […] The look stays exactly as it is today"); merged before it had a lock, so written and pinned in its own pull request (`docs/locks/README.md`) |
 
 The home belongs to this family (`docs/locks/README.md`: "The frame is the header, the menu, the footer, the home and
-the contact page"). On D-119 the home is still a page of the pack; when it leaves the pack (D-120) its files join this
-lock and it is pinned again. The contact page stays a page of the pack and is not covered here.
+the contact page"). It left the pack on D-120: its files joined this lock and it was pinned again (version 2), on the
+owner's brief of 18 December 2026 ("2. The home page drawn from the records, not the pack. […] The look stays exactly
+as it is today"). The contact page stays a page of the pack and is not covered here.
 
 ## 1. What to collect
 
@@ -28,6 +30,20 @@ The frame shows no record of its own: nothing is collected for it.
 | A showroom's name, address, phones | The showroom's record (`name`, `address`, `phones`), in its `order` | Not listed |
 | The company's name, web address, email, the consent line | `content/site/settings.json` | Left out |
 
+#### The home
+
+| The home shows | From | When it is silent |
+| --- | --- | --- |
+| A category tile: label, link | The taxonomy; a category that holds no published collection or product comes last and leads to `/contact?type=info&category=<id>#enquiry` | The category's id |
+| A category tile's brands | The brands of its published collections and of its published products of no collection, in the line of brands' order | No line |
+| A category tile's picture | The card (`media.card`) of the collection `frame.menu.pictures` names; else its first published collection's card in the listings' order (`order`, Greek name, id) whose rights are cleared, else its first product's; a category that holds nothing, `home.pictures` | The dark ground, no picture |
+| The opener's worlds | `home.worlds`: the category's label and link; the theme's photograph with its description from the messages, or the category tile's picture | A world whose category is missing is left out |
+| A space tile | `home.spaces`: its name (messages), its first three categories' labels, the first of its categories' own pictures (the rule above without the menu's choice) | The dark ground |
+| The line of brands | `home.brands`, the owner's, in his order, then every other brand record in the listings' order; a link where the brand has a record; its logo where the theme holds `assets/img/brands/<id>.svg|png|webp` and the record does not say `logo.onInk: false` | The brand's name, unlinked |
+| The counts | The published showrooms, the categories, the brands of the line | |
+| The showrooms | Their records (name, address), in their `order`; the photograph `assets/img/showrooms/<id>.*` | «Εικόνα σε αναμονή» |
+| Every other word | The theme's messages (`site.home`, `site.nav.worlds`, `site.showrooms`, `site.common`, `ds`) | Empty |
+
 ### Never collected
 
 Prices, stock, delivery times, discounts and ratings; counts (the Node site showed none, "because the site holds no
@@ -36,8 +52,9 @@ real number for a category's rows").
 ## 2. How the page is laid out
 
 One template draws the frame on every page: `views/frame-header.php`, `views/frame-footer.php`, with the theme's
-`inc/frame.php`; the plugin's `inc/frame.php` and `inc/frame-build.php` prepare its data; `assets/css/menu.css` styles
-the menu panel, which `assets/js/core.js` draws.
+`inc/frame.php`; the plugin's `inc/frame.php` and `inc/frame-build.php` prepare its data and the home's; `assets/css/menu.css`
+styles the menu panel, which `assets/js/core.js` draws. One template draws the home: `views/home.php` with `inc/home.php`,
+styled by `assets/css/home.css`, with `assets/js/home.js` for its opener, its two ways in and its line of brands.
 
 ### Sections
 
@@ -48,6 +65,16 @@ the menu panel, which `assets/js/core.js` draws.
 | 3 | Menu panel | When «Μενού» is opened | Sections by buttons, no picture | Two groups and the picture |
 | 4 | Footer | Always | As the pack | As the pack |
 | 5 | Drawer, toast | When opened, when a message is shown | As the pack | As the pack |
+
+#### The home's sections
+
+| Order | Section | Shows when | On a phone | On a wide screen |
+| --- | --- | --- | --- | --- |
+| 1 | The opener: the worlds over their photographs, two links | Always | As the pack | As the pack |
+| 2 | Categories, and spaces behind «Ανά χώρο» | Always; without spaces, the categories alone | As the pack | As the pack |
+| 3 | The company band: text, counts, the line of brands | Always; the line when there is a brand | As the pack | As the pack |
+| 4 | «Τι κάνουμε» | Always | As the pack | As the pack |
+| 5 | The showrooms | Always | As the pack | As the pack |
 
 ### What may differ between two pages of the family
 
@@ -76,20 +103,28 @@ a showroom's record); `npm run content:check` holds every id it names (rule `fra
 | Links to the page and from it | Every category, the library pages and the showrooms are plain links in the footer of every page | The prepared frame | built |
 | Language links | The page's own address in the other language | `%%ALT%%`, the record's alternates | built |
 | Headings | No `h1`; the footer's headline is an `h2` | Words | built |
-| Structured data | None of its own | | decided |
+| Structured data | None of its own; on the home, the business and its showrooms by the plugin's `inc/business.php` (D-117), once | | decided |
+| The home's head | Its title is the company's name (`settings.json`); its canonical `/` or `/en/` and three language links; its description and Open Graph from `inc/business.php`, once | The prepared data, `settings.json` | built |
 
 ## 4. What loads when, and its budgets
 
 ### The data it reads
 
-At a request: the option `afd_frame` (autoloaded) and the theme's messages. No record, no table. At import: the
-category terms, the records table, which pages are published, the option `afd_site`.
+At a request: the option `afd_frame` (autoloaded) and the theme's messages; on the home also its `home` part, the
+theme's `assets/pictures.json` (the sizes and widths of its own pictures, written by `scripts/theme-pictures.mjs`) and
+the list of its logo files. No record, no table. At import: the category terms, the records table (brands,
+collections, products, showrooms), which pages are published, the option `afd_site`.
 
 ### The first HTML, and what comes later
 
 | In the first HTML | Fetched when asked |
 | --- | --- |
 | The skip link, the header, the opening `<main>`, the footer with every category, library page and showroom, the drawer, the toast; the config's `frame`, the route's address | The menu's data (`GET /wp-json/afd/v1/frame`), once, when the menu is first opened or an enquiry form first needs the contacts |
+| On the home: the whole page (five sections, 14 category and 4 space tiles, the line of brands twice) and its islands (Hero, HomeBrowse, BrandLine); the first opener photograph `fetchpriority="high"` with `srcset`/`sizes` and preloaded by `imagesrcset`; the white logo preloaded on Greek pages | Every other picture is `loading="lazy"`; no brand logo is preloaded |
+
+Pictures: the opener's four theme photographs in 640, 960, 1280 and 1600 pixels wide besides the original
+(`scripts/theme-pictures.mjs`, the same crop); the catalogue's pictures (category and space tiles, the wellness world)
+one file each from the picture store until D-121 settles their widths.
 
 ### When data is missing
 
@@ -98,11 +133,14 @@ category terms, the records table, which pages are published, the option `afd_si
 | The option (no import yet) | The header and the footer's words print; the lists are empty; the menu does not open; `wp afd verify` fails ("frame: missing") |
 | A category's picture | `core.js`'s own picture for it |
 | The route fails | The menu does not open; the next click asks again |
+| The home's part (no import since D-120) | The home prints its words and its showrooms; no tile, world or brand; `wp afd verify` fails ("frame: out of date") |
 
 ### Caches
 
-The option is prepared again when its fingerprint changes: the records' hashes and where each is published, the
-category terms, the hash of `content/site/`, the builder's revision. The route's address carries that fingerprint, so a
+The option is prepared again when its fingerprint changes: the records' hashes (brands, collections, products,
+showrooms) and where each is published, the category terms, the hash of `content/site/`, the builder's revision
+(`AFOIDELI_FRAME_ENGINE`, 2 since D-120). A logo file or a theme photograph is the theme's: a deploy of the theme shows
+it. The route's address carries that fingerprint, so a
 kept answer is never the wrong version; `afoideli_frame_published` fires for a host's page cache. Nothing personal
 enters the frame: the saved list's count is drawn in the browser.
 
@@ -114,6 +152,9 @@ The `editorial` page type's budgets. The frame adds no query to a page that has 
 | --- | --- |
 | `tests/wp/suites/frame.mjs` | The frame on a pack page, a WordPress page, a family's page and the home, in both languages; the menu's data; a category added to the taxonomy appears after an import; verify fails while the frame is out of date |
 | `tests/content/frame-navigation.test.ts` | `navigation.json`'s `frame` and the rule that holds its ids |
+| `tests/wp/suites/home.mjs` | The home in both languages: every category, the spaces, worlds and brands of `navigation.json`, the counts, the opener's first photograph fetched first in several widths and preloaded so, each head tag once; a rule and a record changed show after an import |
+| `tests/content/home-navigation.test.ts` | `navigation.json`'s `home`, its pictures under `public/` and its words in the messages |
+| `tests/content/theme-pictures.test.ts` | The opener's widths and `assets/pictures.json` are what `scripts/theme-pictures.mjs` writes |
 
 ## Changing this lock
 

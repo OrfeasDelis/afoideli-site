@@ -11,7 +11,8 @@
  *
  * The rules come from navigation.json's `frame` (the order, the columns, the categories with sub-category pages, the
  * pictures, the library, the spaces, the footer's columns); what is code here is how a link is built, as the Node site's
- * components/pages/nav.ts, shell-data.ts and enquiry-live.ts built it.
+ * components/pages/nav.ts, shell-data.ts and enquiry-live.ts built it. The home page's part (D-120) follows
+ * navigation.json's `home` and reads the brand records too; its rules are written at home() below.
  */
 
 defined( 'ABSPATH' ) || exit;
