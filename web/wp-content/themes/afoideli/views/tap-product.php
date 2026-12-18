@@ -115,7 +115,7 @@ endforeach;
 <?php endif; ?>
 			<figcaption class="type-caption">
 				<span class="tp-shown"<?php echo $afoideli_tpr_m['own'] ? '' : ' hidden'; ?>><?php echo esc_html( sprintf( $afoideli_tpr_l['finish_of'], null !== $afoideli_tpr_chosen ? $afoideli_tpr_chosen['name'] : '' ) ); ?></span>
-<?php if ( $afoideli_tpr_m['more'] ) : ?>
+<?php if ( null !== $afoideli_tpr_table ) : ?>
 				<a class="ad-link" href="#models"><?php echo esc_html( $afoideli_tpr_l['other'] ); ?></a>
 <?php endif; ?>
 			</figcaption>
@@ -136,13 +136,9 @@ endforeach;
 				<span class="ad-sr"> · <?php echo esc_html( afoideli_family_nbsp( $afoideli_tpr_reach['value'] ) ); ?></span>
 <?php endif; ?>
 			</h1>
-<?php if ( null !== $afoideli_tpr_m['designer'] ) : ?>
-			<p class="tp-by type-body-sm"><?php echo esc_html( $afoideli_tpr_l['designer'] ); ?> <span><?php echo esc_html( $afoideli_tpr_m['designer']['value'] ); ?></span></p>
-<?php endif; ?>
-<?php if ( '' !== $afoideli_tpr_m['summary'] && $afoideli_tpr_m['summary'] !== $afoideli_tpr_m['type'] ) : ?>
-			<p class="tp-summary type-body"><?php echo esc_html( afoideli_family_nbsp( $afoideli_tpr_m['summary'] ) ); ?></p>
-<?php endif; ?>
-
+<?php foreach ( $afoideli_tpr_m['measures'] as $afoideli_tpr_measure ) : ?>
+			<p class="tp-dimension tp-line"><span class="type-brand-label"><?php echo esc_html( $afoideli_tpr_measure['label'] ); ?></span> <?php echo esc_html( afoideli_family_nbsp( $afoideli_tpr_measure['value'] ) ); ?></p>
+<?php endforeach; ?>
 <?php if ( null !== $afoideli_tpr_reach ) : ?>
 			<div class="tp-reach tp-line">
 				<span class="type-brand-label" id="projection"><?php echo esc_html( $afoideli_tpr_reach['label'] ); ?></span>
@@ -166,7 +162,7 @@ endforeach;
 			<div class="tp-line tp-finish">
 				<p><span class="type-brand-label" id="finish"><?php echo esc_html( $afoideli_tpr_l['finish'] ); ?></span> <span class="tp-picked" aria-live="polite" hidden><?php echo esc_html( null !== $afoideli_tpr_chosen ? $afoideli_tpr_chosen['name'] : '' ); ?></span></p>
 	<?php if ( $afoideli_tpr_compare ) : ?>
-				<button type="button" class="tp-compare ad-btn ad-btn--secondary" aria-haspopup="dialog" hidden><?php echo esc_html( $afoideli_tpr_l['compare'] ); ?> <span aria-hidden="true">+</span></button>
+				<button type="button" class="tp-compare ad-btn ad-btn--secondary" aria-haspopup="dialog" hidden><?php echo esc_html( $afoideli_tpr_l['compare'] ); ?></button>
 	<?php endif; ?>
 			</div>
 			<fieldset class="tp-palette" aria-labelledby="finish">
@@ -205,18 +201,6 @@ endforeach;
 <?php foreach ( $afoideli_tpr_m['separate'] as $afoideli_tpr_part ) : ?>
 				<p class="type-body-sm tp-separate"><?php echo esc_html( $afoideli_tpr_part ); ?></p>
 <?php endforeach; ?>
-<?php foreach ( $afoideli_tpr_m['extras'] as $afoideli_tpr_extra ) : ?>
-				<div class="tp-extras type-body-sm">
-	<?php if ( '' !== $afoideli_tpr_extra['label'] ) : ?>
-					<p class="tp-separate"><?php echo esc_html( $afoideli_tpr_extra['label'] ); ?></p>
-	<?php endif; ?>
-					<ul>
-	<?php foreach ( $afoideli_tpr_extra['items'] as $afoideli_tpr_item ) : ?>
-						<li><span><?php echo esc_html( $afoideli_tpr_item['name'] ); ?></span><?php echo '' !== $afoideli_tpr_item['code'] && $afoideli_tpr_item['code'] !== $afoideli_tpr_item['name'] ? ' <span class="tp-ref">' . esc_html( $afoideli_tpr_item['code'] ) . '</span>' : ''; ?></li>
-	<?php endforeach; ?>
-					</ul>
-				</div>
-<?php endforeach; ?>
 			</div>
 			<div class="tp-line tp-actions">
 				<a class="ad-btn ad-btn--primary tp-ask" href="#enquiry"><?php echo esc_html( $afoideli_tpr_l['enquire'] ); ?></a>
@@ -224,17 +208,24 @@ endforeach;
 			</div>
 			<div class="tp-copied type-body-sm" role="status" hidden><?php echo $afoideli_tpr_icons['check']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $afoideli_tpr_l['copied'] ); ?></div>
 			<label class="tp-manual type-body-sm" hidden><?php echo esc_html( $afoideli_tpr_l['manual'] ); ?><textarea readonly rows="3"></textarea></label>
+<?php if ( null !== $afoideli_tpr_m['designer'] ) : ?>
+			<p class="tp-by type-body-sm"><?php echo esc_html( $afoideli_tpr_l['designer'] ); ?> <span><?php echo esc_html( $afoideli_tpr_m['designer']['value'] ); ?></span></p>
+<?php endif; ?>
 		</div>
 	</div>
 
 <?php if ( $afoideli_tpr_m['specs'] || array() !== $afoideli_tpr_files ) : ?>
-	<div class="tp-info tp-section">
+	<div class="tp-info">
 	<?php
 	if ( $afoideli_tpr_m['specs'] ) :
 		$afoideli_tpr_tech = $afoideli_tpr_m['technical'];
 		?>
-		<section aria-labelledby="specs">
-			<h2 class="type-h2" id="specs"><?php echo esc_html( $afoideli_tpr_l['specs'] ); ?></h2>
+		<details class="catalogue-fold tp-specs">
+			<summary><h2 class="type-h3"><?php echo esc_html( $afoideli_tpr_l['specs'] ); ?></h2></summary>
+			<div id="specs">
+		<?php if ( '' !== $afoideli_tpr_m['note'] ) : ?>
+			<p class="tp-summary type-body"><?php echo esc_html( afoideli_family_nbsp( $afoideli_tpr_m['note'] ) ); ?></p>
+		<?php endif; ?>
 		<?php if ( array() !== $afoideli_tpr_m['facts'] ) : ?>
 			<dl class="tp-facts type-body">
 			<?php foreach ( $afoideli_tpr_m['facts'] as $afoideli_tpr_fact ) : ?>
@@ -275,12 +266,26 @@ endforeach;
 			<p class="tp-source type-caption"><?php echo esc_html( $afoideli_tpr_l['source'] . ' · ' . $afoideli_tpr_source ); ?></p>
 			<?php endif; ?>
 		<?php endif; ?>
-		</section>
+<?php foreach ( $afoideli_tpr_m['extras'] as $afoideli_tpr_extra ) : ?>
+				<div class="tp-extras type-body-sm">
+	<?php if ( '' !== $afoideli_tpr_extra['label'] ) : ?>
+					<p class="tp-separate"><?php echo esc_html( $afoideli_tpr_extra['label'] ); ?></p>
+	<?php endif; ?>
+					<ul>
+	<?php foreach ( $afoideli_tpr_extra['items'] as $afoideli_tpr_item ) : ?>
+						<li><span><?php echo esc_html( $afoideli_tpr_item['name'] ); ?></span><?php echo '' !== $afoideli_tpr_item['code'] && $afoideli_tpr_item['code'] !== $afoideli_tpr_item['name'] ? ' <span class="tp-ref">' . esc_html( $afoideli_tpr_item['code'] ) . '</span>' : ''; ?></li>
+	<?php endforeach; ?>
+					</ul>
+				</div>
+<?php endforeach; ?>
+			</div>
+		</details>
 	<?php endif; ?>
 	<?php if ( array() !== $afoideli_tpr_files ) : ?>
-		<section aria-labelledby="files">
-			<h2 id="files" class="type-h2"><?php echo esc_html( $afoideli_tpr_l['files'] ); ?> <span class="type-body-sm">(<?php echo esc_html( (string) count( $afoideli_tpr_files ) ); ?>)</span></h2>
-			<fieldset class="tp-files" aria-labelledby="files">
+		<details class="catalogue-fold tp-drawings">
+			<summary><h2 id="files-heading" class="type-h3"><?php echo esc_html( $afoideli_tpr_l['files'] ); ?> <span class="type-body-sm">(<?php echo esc_html( (string) count( $afoideli_tpr_files ) ); ?>)</span></h2></summary>
+			<div id="files">
+			<fieldset class="tp-files" aria-labelledby="files-heading">
 				<ul>
 		<?php foreach ( $afoideli_tpr_files as $afoideli_tpr_i => $afoideli_tpr_file ) : ?>
 					<li>
@@ -301,15 +306,17 @@ endforeach;
 			<?php endif; ?>
 			</div>
 		<?php endif; ?>
-		</section>
+			</div>
+		</details>
 	<?php endif; ?>
 	</div>
 <?php endif; ?>
 
 <?php if ( $afoideli_tpr_m['more'] ) : ?>
-	<section class="tp-models tp-section" aria-labelledby="models">
+	<details class="catalogue-fold tp-versions">
+		<summary><h2 class="type-h3"><?php echo esc_html( null !== $afoideli_tpr_table ? $afoideli_tpr_l['versions'] : sprintf( $afoideli_tpr_l['context'], $afoideli_tpr_coll['name'] ) ); ?></h2></summary>
+	<div id="models" class="tp-models">
 		<div class="tp-family">
-			<h2 id="models" class="type-h2"><?php echo esc_html( $afoideli_tpr_l['versions'] ); ?></h2>
 	<?php if ( null !== $afoideli_tpr_table ) : ?>
 			<div class="tp-chart" role="region" tabindex="0" aria-label="<?php echo esc_attr( sprintf( $afoideli_tpr_l['versions_by'], function_exists( 'mb_strtolower' ) ? mb_strtolower( $afoideli_tpr_table['label'] ) : strtolower( $afoideli_tpr_table['label'] ) ) ); ?>">
 				<table class="ad-table">
@@ -350,7 +357,8 @@ endforeach;
 		<?php endif; ?>
 		</figure>
 	<?php endif; ?>
-	</section>
+	</div>
+	</details>
 <?php endif; ?>
 
 <?php if ( null !== $afoideli_tpr_pic || null !== $afoideli_tpr_general || array() !== array_filter( array_column( $afoideli_tpr_fin, 'photo' ) ) ) : ?>

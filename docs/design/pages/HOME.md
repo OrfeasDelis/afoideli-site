@@ -1,7 +1,7 @@
 # Page specification: the home page
 
 The home page drawn from the records (D-120), on `docs/design/PAGE_SPEC_TEMPLATE.md`. It is a page of the frame's family:
-its lock is `docs/locks/frame.md` (version 2), and the frame's own specification is `FRAME.md`.
+its lock is `docs/locks/frame.md` (D-124), and the frame's own specification is `FRAME.md`.
 
 ## Identity and status
 
@@ -11,25 +11,23 @@ its lock is `docs/locks/frame.md` (version 2), and the frame's own specification
 | Routes and languages | `/` (Greek) and `/en/` (English); WordPress's own front page answers the same (`front-page.php`) |
 | Primary action | A world, a category or a space tile |
 | Pilot collection or content record | None: the whole catalogue, through what `wp afd import` prepares |
-| Design status | The pack's home, kept as it stood on the owner's brief of 18 December 2026 ("No designer step: I want these pages kept as they stand") |
+| Design status | Home page simplified by D-124 |
 | Data status | Versioned: `content/site/navigation.json` (`frame`, `home`), the taxonomy, the brand, collection, product and showroom records |
 | Implementation status | Import verified on a test site (D-120) |
-| Last reviewed date and commit | 18 December 2026, the branch `home-from-records` |
+| Last reviewed date and commit | 19 December 2026, D-124 |
 | Approved decisions and unresolved assumptions | Approved: D-119, D-120. Awaiting the owner: the rules carried into `navigation.json`'s `home` (D-120, point 1); the space pictures by the Node site's rule rather than the menu's (point 2) |
 
 ## Layout and information
 
 | Section in reading order | Visitor question | Field keys | Editing control | Required condition | Behaviour when absent |
 | --- | --- | --- | --- | --- | --- |
-| The opener: five worlds over their photographs, «Όλες οι συλλογές», «Δείτε τις κατηγορίες» | What does the business carry? | `home.worlds`; the taxonomy's labels; `site.home.*`, `site.nav.worlds` | A pull request to `navigation.json` | A world's category in the taxonomy | The world is left out |
-| Categories (14 tiles) and, behind «Ανά χώρο», the spaces (4 tiles) | Where do I start? | The taxonomy; each category's published collections and products, their brands and card pictures; `frame.menu.pictures`; `home.spaces`, `home.pictures` | The records; `navigation.json` | None | A category that holds nothing comes last and leads to the enquiry; a tile without a picture is the dark ground |
-| The company band: text, three counts, the line of brands | Who is the business, which brands? | `site.home.company*`; the counts; `home.brands` and the brand records | The records; `navigation.json` | None | No line without a brand |
+| The opener: five worlds over their photographs, «Δείτε τις κατηγορίες» | What does the business carry? | `home.worlds`; the taxonomy's labels; `site.home.*`, `site.nav.worlds` | A pull request to `navigation.json` | A world's category in the taxonomy | The world is left out |
+| Categories (14 tiles) and, behind «Ανά χώρο», the spaces (4 tiles) | Where do I start? | The taxonomy; each category's published collections and products, their brands and card pictures; `frame.menu.pictures`; `home.spaces`, `home.pictures` | The records; `navigation.json` | None | An empty category can still have an editorial landing page; a tile without a picture is the dark ground |
+| Company heading and counts, up to six static brands and a directory link | Who is the business, which brands? | `site.home.company*`; the counts; `home.brands` and the brand records | The records; `navigation.json` | None | No line without a brand |
 | «Τι κάνουμε» | What does it do? | `site.home.services.*` | The messages | None | |
 | The showrooms | Where can I see it? | The showroom records (name, address), the theme's photographs | The records | None | «Εικόνα σε αναμονή» in place of a photograph |
 
-The layout, its widths and the order on a phone and a wide screen are the pack's, unchanged: `assets/css/home.css` and
-`site.css`, which this build does not touch. `assets/js/home.js` (unchanged) runs the opener's hover, the two ways in,
-the card sizes and the line's pause, and replaces «Τι κάνουμε» and the showrooms with its own block.
+D-124 keeps the five worlds and one link into the categories. The opener, browsing tabs and grid density use `assets/js/home.js`. Brands are static links.
 
 ## New or changed fields
 
@@ -42,11 +40,9 @@ the card sizes and the line's pause, and replaces «Τι κάνουμε» and th
 
 ## Relationships and interaction
 
-- A tile leads to its category (`/categories/<id>`) or, for one that holds nothing, to the contact page's enquiry preset
-  for it; a space to `/spaces/<id>`; a brand with a record to `/brands/<id>`; a showroom to its page.
+- A tile links to its category, including `/categories/enclosures/`. Spaces, brands and showrooms keep their own pages.
 - The two ways in are a radio group with a roving tab stop; without script the categories show.
-- The line of brands pauses on hover, on focus and by its button; under reduced motion it stands still and the button
-  is left out.
+- Up to six brands appear once, in the configured order. One link opens the full directory.
 
 ## Assets and documents
 
@@ -55,7 +51,7 @@ the card sizes and the line's pause, and replaces «Τι κάνουμε» and th
 | Opener photographs 1 to 4 | Theme files `assets/img/floor-bath/landing-*.jpg`, in 640, 960, 1280 and 1600 pixels besides the original | The design package | Cover, as the pack | `site.home.worldAlt.*`, on the active one only | The dark ground |
 | Opener photograph 5 (wellness) | The wellness tile's picture | Picture store | Cover | The record's | The first photograph stays as backdrop (`home.js`) |
 | Category and space tiles | Card pictures | Picture store; the enclosures' a theme file | Cover, the record's or `home.pictures`' position | The record's or `home.pictures`' | The dark ground |
-| Brand logos | Theme files `assets/img/brands/<id>.*` | Supplied by the owner | Contained 140 × 40 | The brand's name (none on the loop's copy) | The name in type |
+| Brand logos | Theme files `assets/img/brands/<id>.*` | Supplied by the owner | Contained 140 × 40 | The brand's name | The name in type |
 | Showroom photographs | Theme files `assets/img/showrooms/<id>.*` | Supplied by the owner | As the pack | `site.common.showroomAlt` | «Εικόνα σε αναμονή» |
 
 ## Data, loading and budgets
@@ -64,7 +60,7 @@ the card sizes and the line's pause, and replaces «Τι κάνουμε» and th
 | --- | --- |
 | Page type | `editorial`: its budgets in `afoideli-core/config/budgets.json` (placeholders, `"measured": false`; measured here, see "Verification") |
 | Reads | At a request: the option `afd_frame` (autoloaded; its `home` part), the theme's messages, `assets/pictures.json`, the list of `assets/img/brands/`. No record, no table, no query of its own. At import: the category terms, the records table (brands, collections, products, showrooms), which pages are published, `afd_site` |
-| First HTML | The whole page: five sections, 14 category tiles and 4 space tiles, 25 brands (twice, for the loop), four services, two showrooms; the islands Hero, HomeBrowse, BrandLine. The first opener photograph with `fetchpriority="high"`, `srcset`, `sizes="100vw"`, `width`, `height`; preloaded by `imagesrcset`/`imagesizes`; on Greek pages the white logo preloaded (the frame's) |
+| First HTML | The whole page: 14 category tiles and 4 space tiles, up to six featured brands and a link to the brand directory, four services, two showrooms; the islands Hero and HomeBrowse. The first opener photograph with `fetchpriority="high"`, `srcset`, `sizes="100vw"`, `width`, `height`; preloaded by `imagesrcset`/`imagesizes`; on Greek pages the white logo preloaded (the frame's) |
 | On demand | Every other picture `loading="lazy"`; the menu's data, as on every page |
 | Missing data | See the lock, part 1, "The home", and part 4 |
 | Caches stale when | The prepared frame's fingerprint changes (brand, collection, product and showroom records and where each is published, the category terms, `content/site/`, the builder's revision): `wp afd import` prepares it again and fires `afoideli_frame_published`; a theme deploy for a logo or photograph |

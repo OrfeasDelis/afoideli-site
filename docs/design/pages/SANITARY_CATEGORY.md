@@ -1,5 +1,13 @@
 # The sanitary category page
 
+## Catalogue update (D-124)
+
+Use room photography for collections where permitted and individual product images for model selection. Restore
+the view and useful filters from a shared address and preserve the session view on return. Carry the selected
+compatible finish into the product when identifiable.
+
+The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+
 ## Visibility update (D-123)
 
 Keep type, finish and mounting directly accessible. Show the active filter count and removable chips and return

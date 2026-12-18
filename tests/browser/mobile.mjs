@@ -162,7 +162,9 @@ export async function checkPhone(page, base, lang) {
   await list.tap();
   const send = drawer.locator(".ad-drawer__foot a");
   await send.tap();
-  await page.waitForURL(/\/contact\/?#enquiry$/);
+  await page.waitForURL(url => /\/contact\/?$/.test(url.pathname) && url.hash === "#enquiry"
+    && url.searchParams.get("type") === "project" && url.searchParams.get("quote") === "1");
+  await page.locator('#enquiry input[name="type"][value="project"]:checked').waitFor({ state: "attached" });
   await page.locator(".ad-chip--context").first().waitFor();
   assert.equal(await page.locator(".ad-chip--context").count(), examples.length);
   await checkFilters(page, prefix);

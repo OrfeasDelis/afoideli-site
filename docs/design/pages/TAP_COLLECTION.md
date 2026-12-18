@@ -1,5 +1,13 @@
 # Tap collection page
 
+## Catalogue update (D-124)
+
+Carry a matching finish through the card, preview, link and save. Use its own photo where supplied. Keep the
+original article when the finish is ambiguous and keep separately sold parts distinct. Leave out redundant
+selectors.
+
+The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+
 ## Visibility update (D-123)
 
 Use the localised type and model as the card name with the original manufacturer reference on its own line. Keep

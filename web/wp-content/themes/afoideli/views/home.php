@@ -2,7 +2,7 @@
 /**
  * The home page's main element (D-120), as the Node site's components/templates/home/ drew it and the pack's `/` record
  * held it: the opener with the product worlds, the categories and the spaces as tiles, the dark company band with its
- * counts and the line of brands, «Τι κάνουμε», and the two showrooms. Printed to a string by afoideli_home_page() and
+ * counts and a static selection of brands, «Τι κάνουμε», and the two showrooms. Printed to a string by afoideli_home_page() and
  * printed through afoideli_render(), so its addresses are the pack's tokens. Every word is the theme's messages
  * (site.home, site.nav, site.showrooms, site.common, ds) or the prepared data's; nothing is written here.
  *
@@ -41,7 +41,7 @@ $afoideli_home_span = static function ( $i, $n ) {
 	return $r < 2 ? 3 : 2;
 };
 // A tile of the six-column grid (CategoriesSection.tsx, Tile): a store picture keeps the size the pack printed.
-$afoideli_home_tile = static function ( $entry, $index, $count, $sized ) use ( $afoideli_home_t, $afoideli_home_a, $afoideli_home_go, $afoideli_home_pad, $afoideli_home_span ) {
+$afoideli_home_tile = static function ( $entry, $index, $count, $sized ) use ( $afoideli_home_t, $afoideli_home_a, $afoideli_home_span ) {
 	$image = $entry['image'];
 	$html  = '<a class="fb-home-tile fb-home-tile--' . $afoideli_home_span( $index, $count ) . '" style="--tile-i:' . (int) $index . '" href="' . afoideli_home_href( $entry['href'] ) . '">';
 	if ( is_array( $image ) ) {
@@ -50,9 +50,8 @@ $afoideli_home_tile = static function ( $entry, $index, $count, $sized ) use ( $
 			. ( isset( $image['position'] ) ? 'object-position:' . $afoideli_home_a( $image['position'] ) . ';' : '' ) . 'color:transparent" src="' . afoideli_home_src( $image['src'] ) . '"'
 			. ( $sized && $store && $image['width'] > 0 && $image['height'] > 0 ? ' width="' . (int) $image['width'] . '" height="' . (int) $image['height'] . '"' : '' ) . '>';
 	}
-	$html .= '<span class="fb-home-tile__veil" aria-hidden="true"></span><span class="fb-home-tile__number" aria-hidden="true">' . $afoideli_home_pad( $index + 1 ) . '</span>'
-		. '<span class="fb-home-tile__plus" aria-hidden="true">' . $afoideli_home_go . '</span>'
-		. '<span class="fb-home-tile__text"><b>' . $afoideli_home_t( $entry['label'] ) . '</b>' . ( '' === (string) $entry['line'] ? '' : '<i>' . $afoideli_home_t( $entry['line'] ) . '</i>' ) . '</span></a>';
+	$html .= '<span class="fb-home-tile__veil" aria-hidden="true"></span>'
+		. '<span class="fb-home-tile__text"><b>' . $afoideli_home_t( $entry['label'] ) . '</b></span></a>';
 	return $html;
 };
 $afoideli_home_grid = static function ( $entries, $sized ) use ( $afoideli_home_tile ) {
@@ -62,20 +61,20 @@ $afoideli_home_grid = static function ( $entries, $sized ) use ( $afoideli_home_
 	}
 	return $html . '</div>';
 };
-// A brand of the line (BrandLine.tsx): its logo where the band can draw one, else its name; a link where it has a page.
-$afoideli_home_brand = static function ( $brand, $copy ) use ( $afoideli_home_t, $afoideli_home_a ) {
+// A single accessible link per brand. Keep the written name when there is no suitable logo.
+$afoideli_home_brand = static function ( $brand ) use ( $afoideli_home_t, $afoideli_home_a ) {
 	$face = isset( $brand['logo'] )
-		? '<img class="fb-home-brand__logo" src="%%THEME%%/assets/img' . $afoideli_home_a( $brand['logo'] ) . '" alt="' . ( $copy ? '' : $afoideli_home_a( $brand['name'] ) ) . '">'
+		? '<img loading="lazy" decoding="async" src="%%THEME%%/assets/img' . $afoideli_home_a( $brand['logo'] ) . '" alt="' . $afoideli_home_a( $brand['name'] ) . '">'
 		: '<span class="fb-home-brand__name">' . $afoideli_home_t( $brand['name'] ) . '</span>';
 	$cell = isset( $brand['href'] )
-		? '<a class="fb-home-brand__cell"' . ( $copy ? ' tabindex="-1"' : '' ) . ' href="' . afoideli_home_href( $brand['href'] ) . '">' . $face . '</a>'
-		: '<span class="fb-home-brand__cell">' . $face . '</span>';
-	return '<li class="fb-home-brand">' . $cell . '</li>';
+		? '<a href="' . afoideli_home_href( $brand['href'] ) . '">' . $face . '</a>'
+		: '<span>' . $face . '</span>';
+	return '<li>' . $cell . '</li>';
 };
 
 $afoideli_home_html = '<main id="main" class="site-main" data-afd="EnquirySiteProvider" data-afd-i="0">';
 
-// The opener (Hero.tsx): the photographs stacked, the worlds as links, the two small links.
+// The opener (Hero.tsx): the photographs stacked, the worlds as links, the category link.
 $afoideli_home_html .= '<section class="fb-home-hero" data-afd="Hero" data-afd-i="0">';
 $afoideli_home_first = true;
 foreach ( $afoideli_home['worlds'] as $afoideli_home_world ) {
@@ -101,17 +100,15 @@ $afoideli_home_html .= '<span class="fb-home-hero__veil" aria-hidden="true"></sp
 foreach ( $afoideli_home['worlds'] as $afoideli_home_i => $afoideli_home_world ) {
 	$afoideli_home_html .= '<a class="fb-home-world" data-active="' . ( 0 === $afoideli_home_i ? 'true' : 'false' ) . '" style="--world-i:' . (int) $afoideli_home_i . '" href="' . afoideli_home_href( $afoideli_home_world['href'] ) . '">' . $afoideli_home_t( $afoideli_home_world['label'] ) . '</a>';
 }
-$afoideli_home_links = $afoideli_home['links'];
+$afoideli_home_link = $afoideli_home['links'][0];
 $afoideli_home_html .= '</nav><div class="fb-home-hero__links">'
-	. '<a class="fb-home-hero__link fb-home-hero__link--first" href="' . afoideli_home_href( $afoideli_home_links[0]['href'] ) . '">' . $afoideli_home_with_go( $afoideli_home_links[0]['label'] ) . '</a>'
-	. '<a href="' . afoideli_home_attr( $afoideli_home_links[1]['href'] ) . '" class="fb-home-hero__link fb-home-hero__link--second">' . $afoideli_home_with_go( $afoideli_home_links[1]['label'] ) . '</a>'
+	. '<a href="' . afoideli_home_attr( $afoideli_home_link['href'] ) . '" class="fb-home-hero__link fb-home-hero__link--second">' . $afoideli_home_with_go( $afoideli_home_link['label'] ) . '</a>'
 	. '</div></div></section>';
 
 // The categories, and the spaces behind «Ανά χώρο» (CategoriesSection.tsx, HomeBrowse.tsx).
 $afoideli_home_id    = AFOIDELI_HOME_BROWSE_ID;
 $afoideli_home_html .= '<section class="home-categories rule fb-home-categories" id="categories" aria-labelledby="home-categories-title"><div class="shell"><div class="fb-home-categories__head">'
-	. '<div><p class="kicker">' . $afoideli_home_t( $afoideli_home_w( 'site.home.categoriesKicker' ) ) . '</p><h2 id="home-categories-title">' . $afoideli_home_t( $afoideli_home_w( 'site.home.categoriesTitle' ) ) . '</h2></div>'
-	. '<div><p>' . $afoideli_home_t( $afoideli_home_w( 'site.home.categoriesText' ) ) . '</p><a href="' . afoideli_home_href( $afoideli_home['collections'] ) . '">' . $afoideli_home_t( $afoideli_home_w( 'site.home.categoriesAll' ) ) . ' ' . $afoideli_home_go . '</a></div></div>';
+	. '<h2 id="home-categories-title">' . $afoideli_home_t( 'en' === $afoideli_home_lang ? 'Categories' : 'Κατηγορίες' ) . '</h2></div>';
 if ( array() === $afoideli_home['spaces'] ) {
 	$afoideli_home_html .= $afoideli_home_grid( $afoideli_home['categories'], true );
 } else {
@@ -123,29 +120,23 @@ if ( array() === $afoideli_home['spaces'] ) {
 }
 $afoideli_home_html .= '</div></section>';
 
-// The company band with its counts and the line of brands (CompanyBand.tsx, BrandLine.tsx).
+// Keep the full catalogue count alongside a static selection in the order set by the owner.
 $afoideli_home_html .= '<section class="company-band fb-home-band" aria-labelledby="home-company-title"><div class="shell company-band-grid">'
 	. '<p class="kicker">' . $afoideli_home_t( $afoideli_home_w( 'site.home.companyKicker' ) ) . '</p>'
-	. '<div><h2 id="home-company-title">' . $afoideli_home_t( $afoideli_home_w( 'site.home.companyTitle' ) ) . '</h2><p>' . $afoideli_home_t( $afoideli_home_w( 'site.home.companyText' ) ) . '</p>'
-	. '<a class="button button-light" href="' . afoideli_home_href( $afoideli_home['brandsPage'] ) . '">' . $afoideli_home_t( $afoideli_home_w( 'site.home.partners' ) ) . '</a></div><dl>';
+	. '<div><h2 id="home-company-title">' . $afoideli_home_t( $afoideli_home_w( 'site.home.companyTitle' ) ) . '</h2></div><dl>';
 foreach ( $afoideli_home['counts'] as $afoideli_home_count ) {
 	$afoideli_home_html .= '<div><dt>' . $afoideli_home_pad( $afoideli_home_count[0] ) . '</dt><dd>' . $afoideli_home_t( $afoideli_home_count[1] ) . '</dd></div>';
 }
 $afoideli_home_html .= '</dl></div>';
 if ( array() !== $afoideli_home['brands'] ) {
-	$afoideli_home_html .= '<div class="fb-home-brands" data-afd="BrandLine" data-afd-i="0"><div class="shell fb-home-brands__head">'
-		. '<p class="kicker" id="home-brands-title">' . $afoideli_home_t( $afoideli_home_w( 'site.common.brands' ) ) . '</p>'
-		. '<button type="button" class="hbtn fb-home-brands__toggle" aria-controls="home-brands-line">' . $afoideli_home_t( $afoideli_home_w( 'site.common.pause' ) ) . '</button></div>'
-		. '<div class="fb-home-brands__viewport"><div class="fb-home-brands__track" style="--fb-brands-count:' . count( $afoideli_home['brands'] ) . '">'
-		. '<ul class="fb-home-brands__line" id="home-brands-line" aria-labelledby="home-brands-title">';
+	$afoideli_home_html .= '<section class="home-makers" aria-labelledby="home-brands-title"><div class="shell">'
+		. '<div class="home-makers__heading"><h2 id="home-brands-title">' . $afoideli_home_t( $afoideli_home_w( 'site.common.brands' ) ) . '</h2>'
+		. '<a href="' . afoideli_home_href( $afoideli_home['brandsPage'] ) . '">' . $afoideli_home_t( $afoideli_home_w( 'ds.allBrands' ) ) . ' ' . $afoideli_home_go . '</a></div>'
+		. '<ul id="home-brands-line">';
 	foreach ( $afoideli_home['brands'] as $afoideli_home_b ) {
-		$afoideli_home_html .= $afoideli_home_brand( $afoideli_home_b, false );
+		$afoideli_home_html .= $afoideli_home_brand( $afoideli_home_b );
 	}
-	$afoideli_home_html .= '</ul><ul class="fb-home-brands__line" aria-hidden="true">';
-	foreach ( $afoideli_home['brands'] as $afoideli_home_b ) {
-		$afoideli_home_html .= $afoideli_home_brand( $afoideli_home_b, true );
-	}
-	$afoideli_home_html .= '</ul></div></div></div>';
+	$afoideli_home_html .= '</ul></div></section>';
 }
 $afoideli_home_html .= '</section>';
 
@@ -174,6 +165,7 @@ foreach ( $afoideli_home['showrooms'] as $afoideli_home_i => $afoideli_home_room
 		. '<p class="fb-home-showroom__address">' . $afoideli_home_t( implode( ', ', (array) $afoideli_home_room['address'] ) ) . '</p>'
 		. '<b>' . $afoideli_home_t( $afoideli_home_w( 'site.showrooms.planVisit' ) ) . ' ' . $afoideli_home_go . '</b></div></a>';
 }
-$afoideli_home_html .= '</div></div></section></main>';
+$afoideli_home_html .= '</div><a class="book" href="' . afoideli_home_href( $afoideli_home['appointment'] ) . '">'
+	. $afoideli_home_t( 'en' === $afoideli_home_lang ? 'Book an appointment' : 'Κλείστε ραντεβού' ) . '</a></div></section></main>';
 
 echo $afoideli_home_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.

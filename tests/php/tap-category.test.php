@@ -67,6 +67,25 @@ $values     = static function ( array $row, string $facet ): array {
 };
 
 return array(
+	'the inspiration view uses the cleared room while the product retains its own image' => static function () use ( $project, $range, $mixer ) {
+		$hero = array(
+			'src'    => '/media/fx/room.webp',
+			'width'  => 1400,
+			'height' => 1000,
+			'alt'    => array( 'en' => 'Room', 'el' => 'Χώρος' ),
+			'rights' => 'cleared',
+		);
+		$range['media']['hero'] = $hero;
+		$card = $project( 'collection', $range, 'el', array( $mixer ) )['card'];
+		afd_same( '/media/fx/room.webp', $card['picture']['src'] );
+		afd_same( 'Χώρος', $card['picture']['alt'] );
+		$mixer['media']['hero'] = $hero;
+		$product = $project( 'product', $mixer, 'el', array( $mixer ) )['card'];
+		afd_same( $mixer['media']['card']['src'], $product['picture']['src'] );
+		unset( $range['media']['hero']['rights'] );
+		$fallback = $project( 'collection', $range, 'en', array( $mixer ) )['card'];
+		afd_same( '/media/fx/linea.webp', $fallback['picture']['src'] );
+	},
 	'a collection card: its maker, its count of products on the page, the designer where no finishes are stated' => static function () use ( $project, $range, $mixer, $loose, $little ) {
 		$card = $project( 'collection', $range, 'el', array( $mixer, $loose, $little ) );
 		afd_same( 'Linea', $card['card']['name'] );

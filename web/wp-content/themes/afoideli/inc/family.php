@@ -1213,3 +1213,28 @@ function afoideli_tc_category_name( $uid, $lang ) {
 	return afoideli_family_category_name( $uid, $lang );
 }
 // phpcs:enable
+
+/**
+ * Keep an original product note only when it adds to the printed identity (D-124).
+ * Match complete lines. A longer line may contain an important exception or a kit reference.
+ * The record's summary still supplies the head and structured data.
+ *
+ * @param string   $note  Product summary for display.
+ * @param string[] $shown Lines already covered by headings and main facts.
+ * @return string
+ */
+function afoideli_family_product_note( $note, $shown ) {
+	$normalise = static function ( $text ) {
+		$text = rtrim( afoideli_family_plain( $text ), '.' );
+		// Treat punctuation between words as spacing. Preserve decimal marks, signs and codes.
+		$text = preg_replace( '/[,·:] +/u', ' ', $text );
+		return function_exists( 'mb_strtolower' ) ? mb_strtolower( $text, 'UTF-8' ) : strtolower( $text );
+	};
+	$key = $normalise( $note );
+	foreach ( $shown as $line ) {
+		if ( $key === $normalise( $line ) ) {
+			return '';
+		}
+	}
+	return trim( $note );
+}

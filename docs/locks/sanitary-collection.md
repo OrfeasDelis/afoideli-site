@@ -93,6 +93,10 @@ Prices, stock, delivery times, discounts and ratings; a maker's own filters; pie
 
 ## 2. How the page is laid out
 
+**Catalogue update (D-124).** Keep fit and finish choices that affect the results. Pass the selected finish to
+the corresponding part on a paired product, leaving any undecided part open. Retain the selected view and usable
+filters in links. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+
 **Visibility update (D-123).** Use the shared product card hierarchy and keep the selected fit and comparison
 details readable on phones. Retain the collection’s compatibility choices and results when switching between
 views. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.

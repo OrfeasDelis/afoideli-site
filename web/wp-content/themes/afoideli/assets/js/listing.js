@@ -9,8 +9,8 @@
  * sort, «Προτεινόμενα» or A–Z, which moves the cards (SortSelect); `hidden` on the cards the filters leave out
  * (useHiddenCards); the empty state (EmptyState); and on a grouped listing a titled section per group with its own
  * grid, count and «Εμφάνιση όλων», and the page index of the groups that have cards showing (GroupedGrids, GroupNav).
- * The rules are the site's own (AFD.lib.listing: filtering.ts, group-first.ts); the filters keep nothing in the
- * address. Classic script, defer, after core.js; nothing throws when an element or its props are missing.
+ * The rules are the site's own (AFD.lib.listing: filtering.ts, group-first.ts); the address only records validated
+ * choices from this listing. Classic script, defer, after core.js; nothing throws when an element or its props are missing.
  */
 (() => {
   "use strict";
@@ -281,6 +281,52 @@
     let acted = false;
     let sorted = items;
 
+    // Expose choices in a copied address, without changing WordPress query variables or fragment links.
+    // Scope keys to their listing where more than one exists. Unrecognised values never enter the state.
+    const scope = "afd-" + (root.dataset.afdI === "0" ? "" : root.dataset.afdI + "-");
+    const usable = facetViews.filter(({ facet, button, accordionButton }) => {
+      const effective = facet.options.some(option => {
+        const n = lib.optionCount(items, lib.NO_SELECTION, facet.id, option.id);
+        return n > 0 && n < items.length;
+      });
+      if (!effective) {
+        setHidden(button.parentElement, true);
+        setHidden(accordionButton.parentElement, true);
+      }
+      return effective;
+    });
+    const canSort = select !== null && lib.sortEntries(items, "az", collator).some((item, i) => item.id !== items[i].id);
+    if (sheetButton && !usable.length) setHidden(sheetButton, true);
+    if (select && !canSort) setHidden(select.parentElement, true);
+    if (!usable.length && !canSort) setHidden(toolbar, true);
+    function writeChoices() {
+      const url = new URL(w.location.href);
+      for (const { facet } of usable) {
+        url.searchParams.delete(scope + facet.id);
+        for (const value of selection[facet.id] || []) url.searchParams.append(scope + facet.id, value);
+      }
+      if (order === "az") url.searchParams.set(scope + "sort", order);
+      else url.searchParams.delete(scope + "sort");
+      if (url.href !== w.location.href) {
+        try { w.history.replaceState(w.history.state, "", url); } catch { /* The choices still work without history. */ }
+      }
+    }
+    function readChoices() {
+      const params = new URLSearchParams(w.location.search);
+      selection = lib.NO_SELECTION;
+      for (const { facet } of usable) {
+        const ids = new Set(params.getAll(scope + facet.id));
+        for (const option of facet.options) {
+          if (ids.has(option.id)) selection = lib.withOption(selection, facet, option.id, true);
+        }
+      }
+      order = canSort && params.get(scope + "sort") === "az" ? "az" : "recommended";
+      if (select) select.value = order === "az" ? "az" : "rec";
+      sorted = lib.sortEntries(items, order, collator);
+      acted = true;
+      render();
+    }
+
     // Chips, one per ticked option, keyed as ListHead keys them; a chip removed is drawn anew if ticked again.
     const chips = new Map();
     function chipFor(facet, option) {
@@ -441,6 +487,7 @@
     function act(change, focusTarget) {
       acted = true;
       change();
+      writeChoices();
       render();
       if (focusTarget) focusTarget.focus();
     }
@@ -504,8 +551,9 @@
     // eight cards.
     if (props.grouped) {
       for (const view of groupViews.values()) view.grid.setAttribute("data-ready", "");
-      placeGroupCards(lib.visibleIds(items, selection), groups);
     }
+    readChoices();
+    w.addEventListener("popstate", readChoices);
     withWords(() => {
       wordsLoaded = true;
       if (acted) render();

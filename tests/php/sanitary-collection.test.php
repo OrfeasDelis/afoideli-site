@@ -119,6 +119,18 @@ return array(
 		afd_same( array( 'ceramic:bianco' => 'Bianco', 'ceramic:nero' => 'Nero' ), $values( $card['rows'], 'finish' ) );
 		afd_same( 'Κεραμικό', $card['rows'][0]['finish'][0][3], 'a series heading is the piece\'s own ceramic' );
 	},
+	'only unique ids within a material may travel from a finish filter to a product' => static function () use ( $definition, $context, $vanity ) {
+		$project = static function ( $product ) use ( $definition, $context ) {
+			$entry = call_user_func( $definition['project'], 'product', $product, 'en', $context( array( $product ) ) );
+			return $entry['card'];
+		};
+		$card = $project( $vanity );
+		afd_same( array( 'ceramic', 'lacquer', 'wood' ), $card['materials'] );
+		afd_same( array( 'c-bianco', 'l-bianco', 'w-rovere' ), array_values( (array) $card['choices'] ) );
+		$vanity['finishes'][] = array( 'id' => 'other-bianco', 'name' => 'Bianco' );
+		$vanity['finishes'][] = array( 'id' => 'handle', 'name' => 'Handle', 'separate' => true );
+		afd_same( array( 'l-bianco', 'w-rovere' ), array_values( (array) $project( $vanity )['choices'] ) );
+	},
 	'a washbasin with its cabinet is «With furniture» and takes no mounting; a basin\'s mountings are installations' => static function () use ( $definition, $context, $vanity, $basin ) {
 		$ctx = $context( array( $vanity, $basin ) );
 		afd_same( array( 'basin', 'basin-furniture' ), call_user_func( $definition['project'], 'product', $vanity, 'en', $ctx )['card']['fits'] );

@@ -17,7 +17,7 @@ $afoideli_frame_light = 'over' === $afoideli_frame_variant;
 $afoideli_frame_w     = static function ( $key ) use ( $afoideli_frame_lang ) {
 	return afoideli_word( $afoideli_frame_lang, $key, '' );
 };
-$afoideli_frame_plus  = ' <i class="xplus" aria-hidden="true">+</i>';
+
 // The Greek lockup is the layouts' own PNG; the English one the supplied Latin SVG (Wordmark.tsx): black or ink on paper,
 // white or paper over a photograph.
 if ( 'en' === $afoideli_frame_lang ) {
@@ -36,7 +36,7 @@ echo '<div class="ad-page"><a class="ad-skip" href="#main">' . afoideli_frame_te
 	. '<a class="' . esc_attr( $afoideli_frame_logo_class ) . '" aria-label="' . esc_attr( $afoideli_frame_w( 'site.shell.logoLabel' ) ) . '" href="' . afoideli_frame_href( 'en' === $afoideli_frame_lang ? '/en' : '/' ) . '">'
 	. '<img alt="" width="' . (int) $afoideli_frame_logo[1] . '" height="' . (int) $afoideli_frame_logo[2] . '" decoding="async" data-nimg="1" style="color:transparent" src="%%THEME%%/' . esc_attr( $afoideli_frame_logo[0] ) . '"/></a>'
 	. '<div class="header-cluster">'
-	. '<button type="button" class="hbtn hbtn--search" aria-expanded="false" aria-controls="header-search">' . afoideli_frame_text( $afoideli_frame_w( 'ds.search' ) ) . $afoideli_frame_plus . '</button>'
-	. '<button type="button" class="hbtn" aria-haspopup="dialog" aria-expanded="false" aria-label="' . esc_attr( $afoideli_frame_w( 'ds.shortlist' ) ) . '">' . afoideli_frame_text( $afoideli_frame_w( 'site.shell.listShort' ) ) . $afoideli_frame_plus . '</button>'
-	. '<button type="button" class="hbtn" id="menu-toggle" aria-expanded="false" aria-controls="menu-panel">' . afoideli_frame_text( $afoideli_frame_w( 'ds.menu' ) ) . $afoideli_frame_plus . '</button>'
+	. '<button type="button" class="hbtn hbtn--search" aria-expanded="false" aria-controls="header-search">' . afoideli_frame_text( $afoideli_frame_w( 'ds.search' ) ) . '</button>'
+	. '<button type="button" class="hbtn" aria-haspopup="dialog" aria-expanded="false" aria-label="' . esc_attr( $afoideli_frame_w( 'ds.shortlist' ) ) . '">' . afoideli_frame_text( $afoideli_frame_w( 'site.shell.listShort' ) ) . '</button>'
+	. '<button type="button" class="hbtn" id="menu-toggle" aria-expanded="false" aria-controls="menu-panel">' . afoideli_frame_text( $afoideli_frame_w( 'ds.menu' ) ) . '</button>'
 	. '</div></div></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.

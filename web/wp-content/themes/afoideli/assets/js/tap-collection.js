@@ -155,17 +155,9 @@
     return url.pathname.replace(/\/$/u, "") + url.search;
   };
 
-  /**
-   * Hands a request to the band: its chips, and a line added to the visitor's own message. Never replaces what the
-   * visitor wrote, never adds the same line twice, never sends.
-   */
+  // Unlinked requests (a finish across the whole collection) are independent, removable notes.
   function enquire(line, context = []) {
-    const enquiry = site().enquiry;
-    if (enquiry && typeof enquiry.prefill === "function") enquiry.prefill({ type: "info", context, focus: true });
-    const field = d.querySelector('#enquiry textarea[name="message"]');
-    if (field === null || !line || field.value.split("\n").includes(line)) return;
-    field.value = field.value ? field.value + "\n" + line : line;
-    field.dispatchEvent(new Event("input", { bubbles: true }));
+    site().enquiry?.prefill({ type: "info", context, notes: context.length ? [] : [line], focus: true });
   }
 
   for (const link of all("[data-file]")) {
@@ -237,8 +229,15 @@
       const builtNode = one(".nt-built", item);
       const builtCode = text(one(".nt-built span", item));
       const builtLabel = builtNode === null ? "" : text(builtNode).replace(builtCode, "").trim();
-      const options = all("tbody tr", item).map((row) => ({ id: row.dataset.finish, name: text(one("th", row)), code: text(one("td", row)) }));
-      state.set(item, { name: text(nameLink), built: builtCode, builtLabel, options, chosen: null, match: true });
+      const media = one(".ad-card__media img", item);
+      const photo = media?.src;
+      const options = all("tbody tr", item).map((row) => ({
+        id: row.dataset.finish, name: text(one("th", row)), code: text(one("td", row)),
+        photo: row.dataset.photo ? site().media(row.dataset.photo) : "",
+      }));
+      const save = one('[data-afd="SaveToggle"]', item);
+      const base = save ? site().island?.(save) : null;
+      state.set(item, { name: text(nameLink), nameLink, media, photo, shown: item.dataset.shown, save, base, built: builtCode, builtLabel, options, chosen: null, match: true });
       const quick = one(".nt-quick", item);
       if (canOpen && dialog !== null && quick !== null && options.length > 0) {
         quick.hidden = false;
@@ -267,6 +266,29 @@
     }
   }
 
+  // Only an explicit finish or an unambiguous article can change the card's destination and saved identity.
+  function carry(record) {
+    const { nameLink, save, base, chosen, built, media, photo } = record;
+    if (media && media.src !== (chosen?.photo || photo)) media.src = chosen?.photo || photo;
+    nameLink.search = chosen ? new URLSearchParams({ fin: chosen.id }).toString() : "";
+    const saved = site().saved;
+    if (!saved?.store || !base?.item) return;
+    if (!chosen) {
+      saved.toggle(save, base);
+      return;
+    }
+    const swatch = one("img", labels.get(chosen.id))?.src;
+    const codes = [chosen.code, built].filter(Boolean).join(" + ");
+    const item = {
+      ...base.item, kind: "selection", id: base.item.id + "-" + chosen.id,
+      name: [collection, codes || record.name].filter(Boolean).join(" · "), brand,
+      sel: [text(one(".nt-type", nameLink.parentElement)), chosen.name].filter(Boolean).join(" · "),
+      href: base.item.href + nameLink.search,
+      image: chosen.photo || (record.shown === chosen.name ? base.item.image : swatch),
+    };
+    saved.toggle(save, { item, swatches: swatch ? [{ name: chosen.name, src: swatch }] : [] });
+  }
+
   function drawGroup(group) {
     const opened = expanded.has(group);
     const more = one(".nt-more", group);
@@ -275,6 +297,7 @@
       const rec = state.get(item);
       if (rec.match) count++;
       item.hidden = !rec.match || (!opened && count > 8);
+      if (!item.hidden) carry(rec);
       const ref = one(".nt-match", item);
       const plain = one(".nt-default", item);
       if (ref !== null) {
@@ -344,7 +367,8 @@
         (!metal || matches.length > 0) &&
         (!ref || byName || !!match) &&
         filters.every((f) => !f.value || f === finishFilter || item.dataset[f.dataset.filter] === f.value);
-      rec.chosen = metal ? matches[0] || null : ref && !byName && match ? match : null;
+      const exact = ref ? matches.filter(f => clean(f.code) === ref || clean(f.code + rec.built) === ref) : [];
+      rec.chosen = metal && matches.length === 1 ? matches[0] : exact.length === 1 ? exact[0] : null;
     }
     const count = groups.reduce((n, group) => n + drawGroup(group), 0);
     for (const node of all(".nt-total")) node.textContent = count;
@@ -396,6 +420,10 @@
     if (e.persisted) restore();
   });
   restore();
+  // Core binds the server's generic save buttons on DOMContentLoaded. Reapply a deep-linked selection afterwards.
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", () => {
+    for (const [item, rec] of state) if (rec.chosen && !item.hidden) carry(rec);
+  }, { once: true });
 
   const ask = one(".nt-ask");
   if (ask !== null) {
@@ -438,10 +466,6 @@
       picture.replaceChildren();
     }
     picture.hidden = image === null;
-    if (inPhoto !== null) {
-      inPhoto.hidden = !(image !== null && item.dataset.shown);
-      inPhoto.textContent = item.dataset.shown ? (inPhoto.dataset.pattern || "%s").replace("%s", item.dataset.shown) : "";
-    }
     title.textContent = text(one(".nt-type", item)) || current.name;
     modelLink.href = one("h4 a", item).href;
     modelLink.textContent = current.name;
@@ -459,6 +483,14 @@
 
   function showVariant() {
     const chosen = current.options.find((f) => f.id === variant.value) || current.options[0];
+    modelLink.search = new URLSearchParams({ fin: chosen.id }).toString();
+    const image = one("img", picture);
+    if (image && image.src !== (chosen.photo || current.photo)) image.src = chosen.photo || current.photo;
+    if (inPhoto !== null) {
+      const shown = chosen.photo ? chosen.name : current.shown;
+      inPhoto.hidden = !image || !shown;
+      inPhoto.textContent = shown ? (inPhoto.dataset.pattern || "%s").replace("%s", shown) : "";
+    }
     const label = labels.get(chosen.id);
     const swatch = label ? one("img", label) : null;
     const holder = one(".nt-pickimg", dialog);
@@ -509,12 +541,12 @@
   });
 
   // A request attaches the model's own page with its finish (?fin=), which the server checks against the record
-  // (D-054), and puts the exact references in the visitor's editable message.
+  // (D-054). Its visible chip distinguishes models and includes their exact references.
   one(".nt-qactions a", dialog).addEventListener("click", (event) => {
     if (!plainClick(event)) return;
     following = true;
     dialog.close();
     const href = itemPath(modelLink.href).replace(/\?.*$/u, "") + "?fin=" + encodeURIComponent(variant.value);
-    enquire(line, [{ id: "choice:" + href, label: requested, href }]);
+    enquire(line, [{ id: "choice:" + href, label: [title.textContent, requested].filter(Boolean).join(" · "), href }]);
   });
 })();

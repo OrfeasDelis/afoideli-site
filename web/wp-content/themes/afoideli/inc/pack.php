@@ -531,6 +531,97 @@ function afoideli_pack_card_labels( $record ) {
 }
 
 /**
+ * Give a sole collection the featured layout.
+ * Only trim a known exported toolbar. Keep the original markup on an unfamiliar
+ * export, and leave the full listing intact as soon as the range grows.
+ */
+function afoideli_pack_category( $record, $lang, $key ) {
+	$main    = $record['main'];
+	$filters = $record['islands']->FilterBar ?? null;
+	if ( is_array( $filters ) && 1 === count( $filters ) && 1 === count( (array) ( $filters[0]->items ?? array() ) ) ) {
+		$start = strpos( $main, '<div class="ad-filterbar" data-afd="FilterBar" data-afd-i="0">' );
+		$grid  = strpos( $main, '<div class="ad-grid ad-grid--models"' );
+		$empty = strpos( $main, '<div class="ad-empty" hidden=' );
+		$end   = false !== $empty ? strpos( $main, '</section>', $empty ) : false;
+		if ( false !== $start && $start < $grid && $grid < $empty && $empty < $end
+			&& 1 === substr_count( $main, '<article class="ad-card ad-card--model">' ) ) {
+			$main              = substr( $main, 0, $start ) . substr( $main, $grid, $empty - $grid ) . substr( $main, $end );
+			$record['islands'] = clone $record['islands'];
+			unset( $record['islands']->FilterBar );
+		}
+	}
+
+	// The editorial image, attribution and product-specific enquiry stay together.
+	$range = '';
+	if ( 1 === substr_count( $main, '<article class="ad-card ad-card--collection">' ) ) {
+		$range = 'single';
+		// With one collection and one subcategory the two tabs lead to the same selection.
+		// Keep the other page reachable as a text link, without presenting a false choice.
+		if ( 2 === substr_count( $main, '<a class="ad-tab"' ) ) {
+			$main = preg_replace(
+				'~<nav class="ad-tabs"[^>]*><ul class="ad-tabs__list">(?:<li><a class="ad-tab" aria-current="page"[^>]*>[^<]*</a></li>)?<li><a class="ad-tab" href="([^"]+)">([^<]+)</a></li>(?:<li><a class="ad-tab" aria-current="page"[^>]*>[^<]*</a></li>)?</ul></nav>~u',
+				'<div class="range-related"><a class="ad-link" href="$1">$2</a></div>',
+				$main,
+				1
+			) ?? $main;
+		}
+	} elseif ( '/categories/enclosures' === $key && ! str_contains( $main, '<article' )
+		&& str_contains( $main, 'enclosures-indissima-walk-in.jpg' ) ) {
+		$range = 'editorial';
+		$lead  = 'en' === $lang
+			? 'Fixed glass or an opening door? Tell us the width of your shower and how much space you have for the entrance.'
+			: 'Σταθερό κρύσταλλο ή ανοιγόμενη πόρτα; Πείτε μας το πλάτος της ντουζιέρας και πόσο χώρο έχετε για την είσοδο.';
+		$main  = preg_replace( '~<p class="ad-body ad-measure">[^<]*</p>~u', '<p class="ad-body ad-measure">' . esc_html( $lead ) . '</p>', $main, 1 ) ?? $main;
+		$main  = str_replace( '/contact%%#enquiry', '/contact%%?type=info&amp;category=enclosures#enquiry', $main );
+		// Avoid repeating the complete category directory just before the footer.
+		$main = preg_replace( '~<section class="ad-wrap" aria-labelledby="also-see">.*?</section>~s', '', $main, 1 ) ?? $main;
+	}
+	if ( '' !== $range ) {
+		$main = str_replace( '<main id="main" class="site-main"', '<main id="main" class="site-main" data-range="' . $range . '"', $main );
+		$main = preg_replace( '~(<div class="fb-page-hero__split"><div>)<p class="kicker">[^<]*</p>~u', '$1', $main, 1 ) ?? $main;
+	}
+	$record['main'] = $main;
+	return $record;
+}
+
+/** Use the card’s Greek name on the matching product and saved selection. Preserve original IDs. */
+function afoideli_pack_product_label( $record ) {
+	$main = $record['main'];
+	$item = $record['islands']->SaveToggle[0]->item ?? null;
+	if ( 'model' !== ( $item->kind ?? '' ) || empty( $item->name )
+		|| ! preg_match( '~<h1>([^<]+)</h1>~u', $main, $heading )
+		|| html_entity_decode( $heading[1], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) !== $item->name ) {
+		return $record;
+	}
+	preg_match( '~<dt>Τύπος</dt><dd>([^<]+)</dd>~u', $main, $type );
+	$name = afoideli_pack_card_title( $item->name, $type[1] ?? '', '' );
+	if ( '' === $name || $name === $item->name || ! preg_match( '/\p{Greek}/u', $name ) ) {
+		return $record;
+	}
+	// Update only complete display labels. Keep codes, image addresses and form values intact.
+	$text = esc_html( $name );
+	$record['main'] = str_replace(
+		array( '>' . $heading[1] . '<', '>Ρωτήστε για το ' . $heading[1] . '<', 'aria-label="Αφαίρεση ' . $heading[1] . '"' ),
+		array( '>' . $text . '<', '>Ρωτήστε για το ' . $text . '<', 'aria-label="Αφαίρεση ' . esc_attr( $name ) . '"' ),
+		$main
+	);
+	$record['islands']             = clone $record['islands'];
+	$saves                         = $record['islands']->SaveToggle;
+	$saves[0]                      = clone $saves[0];
+	$saves[0]->item                = clone $item;
+	$saves[0]->item->name          = $name;
+	$record['islands']->SaveToggle = $saves;
+	$form = $record['islands']->LiveEnquiryForm[0] ?? null;
+	if ( ( $form->context[0]->label ?? '' ) === $item->name ) {
+		$form                                  = clone $form;
+		$form->context[0]                      = clone $form->context[0];
+		$form->context[0]->label               = $name;
+		$record['islands']->LiveEnquiryForm[0] = $form;
+	}
+	return $record;
+}
+
+/**
  * A record ready to print, its frame drawn from the records (D-119): "pre" and "post" hold the frame's HTML
  * (afoideli_frame_record()) in place of the pack's fragments, which are no longer read. The key /__frame answers the
  * frame itself, in the pack's shape, for the families built from the records (afoideli_family_page()) and WordPress's
@@ -556,9 +647,20 @@ function afoideli_pack_page( $lang, $key ) {
 	}
 	if ( 'el' === $lang ) {
 		$record = afoideli_pack_card_labels( $record );
+		if ( str_starts_with( $key, '/products/' ) ) {
+			$record = afoideli_pack_product_label( $record );
+		}
 	}
-	// Keep the pack's layout while using the same current settings as record-backed listings.
-	if ( str_starts_with( $key, '/categories/' ) && str_contains( $record['main'], '<aside class="ad-assist">' ) ) {
+	if ( str_starts_with( $key, '/categories/' ) ) {
+		$record = afoideli_pack_category( $record, $lang, $key );
+	}
+	// The collection and brand directories already label their own filters and links.
+	if ( '/brands' === $key || '/collections' === $key ) {
+		$record['main'] = preg_replace( '~<div class="fb-page-hero__deck"><p>[^<]+</p></div>~u', '', $record['main'], 1 ) ?? $record['main'];
+	}
+	// Keep each catalogue's invitation in step with the shared settings.
+	if ( ( str_starts_with( $key, '/categories/' ) || str_starts_with( $key, '/spaces/' ) || '/brands' === $key || '/collections' === $key )
+		&& str_contains( $record['main'], '<aside class="ad-assist">' ) ) {
 		$record['main'] = preg_replace_callback(
 			'#<aside class="ad-assist">.*?</aside>#s',
 			static function () use ( $lang ) {

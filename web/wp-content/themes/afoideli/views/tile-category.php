@@ -24,6 +24,7 @@ $afoideli_tiles_l = $afoideli_tiles_m['labels'];
 
 $afoideli_tiles_v     = $afoideli_tiles_m['views'];
 $afoideli_tiles_lists = $afoideli_tiles_m['offered'];
+$afoideli_tiles_one   = $afoideli_tiles_v['product']['total'] + $afoideli_tiles_v['collection']['total'] < 2;
 $afoideli_tiles_close = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"></path></svg>';
 $afoideli_tiles_plus  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v13M3.5 10h13"></path></svg>';
 ?><main id="main" class="site-main" data-afd="EnquirySiteProvider" data-afd-i="0"><div class="tiles ad-wrap" data-of="<?php echo esc_attr( $afoideli_tiles_l['of'] ); ?>" data-columns="<?php echo esc_attr( $afoideli_tiles_l['columns'] ); ?>" data-remove="<?php echo esc_attr( $afoideli_tiles_l['remove'] ); ?>" data-failed="<?php echo esc_attr( $afoideli_tiles_l['failed'] ); ?>" data-listing="<?php echo esc_url( $afoideli_tiles_m['listing']['url'] ); ?>" data-build="<?php echo esc_attr( (string) $afoideli_tiles_m['listing']['build'] ); ?>" data-sub="<?php echo esc_attr( $afoideli_tiles_m['listing']['sub'] ); ?>" data-lang="<?php echo esc_attr( $afoideli_tiles_m['lang'] ); ?>" data-batch="<?php echo esc_attr( (string) $afoideli_tiles_m['batch'] ); ?>">
@@ -33,7 +34,7 @@ $afoideli_tiles_plus  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="t
 </ol></nav>
 <header class="tiles-head">
 	<h1 class="type-h1"><?php echo esc_html( $afoideli_tiles_m['name'] ); ?><?php if ( null !== $afoideli_tiles_m['look'] ) : ?> <span><?php echo esc_html( $afoideli_tiles_m['look']['name'] ); ?></span><?php endif; ?></h1>
-	<div class="tiles-sizes tiles-js" role="group" aria-label="<?php echo esc_attr( $afoideli_tiles_l['card_size'] ); ?>">
+	<div class="tiles-sizes tiles-js"<?php echo $afoideli_tiles_one ? ' hidden' : ''; ?> role="group" aria-label="<?php echo esc_attr( $afoideli_tiles_l['card_size'] ); ?>">
 		<button type="button" aria-label="<?php echo esc_attr( $afoideli_tiles_l['larger'] ); ?>" title="<?php echo esc_attr( $afoideli_tiles_l['larger'] ); ?>"></button>
 		<button type="button" aria-label="<?php echo esc_attr( $afoideli_tiles_l['smaller'] ); ?>" title="<?php echo esc_attr( $afoideli_tiles_l['smaller'] ); ?>"></button>
 		<span class="ad-sr" role="status"></span>
@@ -50,11 +51,11 @@ $afoideli_tiles_plus  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="t
 	</nav>
 </div>
 <div class="listing-bar">
-<div class="tiles-tools tiles-js">
+<div class="tiles-tools tiles-js"<?php echo $afoideli_tiles_one ? ' hidden' : ''; ?>>
 	<div class="tiles-tabs" role="tablist" aria-label="<?php echo esc_attr( $afoideli_tiles_l['views'] ); ?>">
-		<button type="button" id="by-collections" role="tab" aria-selected="true" aria-controls="collections" tabindex="0"><?php echo esc_html( $afoideli_tiles_l['collections'] ); ?> <span class="type-caption"><?php echo esc_html( (string) $afoideli_tiles_v['collection']['total'] ); ?></span></button>
+		<button type="button" id="by-collections" role="tab" title="<?php echo esc_attr( 'en' === $afoideli_tiles_m['lang'] ? 'Inspiration · Collections' : 'Έμπνευση · Συλλογές' ); ?>" aria-selected="true" aria-controls="collections" tabindex="0"><?php echo esc_html( $afoideli_tiles_l['collections'] ); ?> <span class="type-caption"><?php echo esc_html( (string) $afoideli_tiles_v['collection']['total'] ); ?></span></button>
 		<?php if ( $afoideli_tiles_v['product']['total'] > 0 ) : ?>
-		<button type="button" id="by-products" role="tab" aria-selected="false" aria-controls="products" tabindex="-1"><?php echo esc_html( $afoideli_tiles_l['products'] ); ?> <span class="type-caption"><?php echo esc_html( (string) $afoideli_tiles_v['product']['total'] ); ?></span></button>
+		<button type="button" id="by-products" role="tab" title="<?php echo esc_attr( 'en' === $afoideli_tiles_m['lang'] ? 'Products · Details' : 'Προϊόντα · Λεπτομέρειες' ); ?>" aria-selected="false" aria-controls="products" tabindex="-1"><?php echo esc_html( $afoideli_tiles_l['products'] ); ?> <span class="type-caption"><?php echo esc_html( (string) $afoideli_tiles_v['product']['total'] ); ?></span></button>
 		<?php endif; ?>
 	</div>
 	<div class="tiles-shortcuts listing-quick">

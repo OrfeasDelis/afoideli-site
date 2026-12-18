@@ -374,7 +374,8 @@
         const saved = site().saved;
         if (save !== null && saved && typeof saved.toggle === "function") {
           const { query: omitted, ...stored } = item;
-          saved.toggle(save, { variant: "secondary", item: stored });
+          const sample = swatchOf(colour);
+          saved.toggle(save, { variant: "secondary", item: stored, swatches: sample ? [{ src: sample, name: colourWords(colour) }] : [] });
         }
       } else item = null;
       if (record) {

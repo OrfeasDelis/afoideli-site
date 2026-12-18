@@ -1,5 +1,13 @@
 # Product sheet, tile products
 
+## Catalogue update (D-124)
+
+Show the model, documented dimensions, reference, choices and use restrictions once. Keep supplier details in a
+keyboard-accessible disclosure with an anchor. Carry the selected article into the list and the editable
+enquiry.
+
+The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+
 ## Visibility update (D-123)
 
 For each finish show the official sample when present, then the documented photograph of that article, then a

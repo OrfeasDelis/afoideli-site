@@ -250,7 +250,7 @@
       enquiry.prefill({ type, focus });
       return;
     }
-    const label = [nameOf(active), groupOf(active), codeOf(active), ...factsOf(active)].filter(Boolean).join(" · ");
+    const label = [model, nameOf(active), groupOf(active), codeOf(active), ...factsOf(active)].filter(Boolean).join(" · ");
     enquiry.prefill({ type, focus, context: [{ id: "choice:" + selection.id, label, href: selection.href }] });
   }
   if (request !== null) {

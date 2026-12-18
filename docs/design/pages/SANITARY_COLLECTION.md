@@ -1,5 +1,12 @@
 # The sanitary collection page
 
+## Catalogue update (D-124)
+
+Keep fit and finish choices that affect the results. Pass the selected finish to the corresponding part on a
+paired product, leaving any undecided part open. Retain the selected view and usable filters in links.
+
+The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+
 ## Visibility update (D-123)
 
 Use the shared product card hierarchy and keep the selected fit and comparison details readable on phones.

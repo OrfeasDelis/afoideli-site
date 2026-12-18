@@ -1,5 +1,13 @@
 # Taps category page
 
+## Catalogue update (D-124)
+
+Use a rights-cleared room photograph on collection cards when available. Keep individual references on the
+product grid. Omit filler copy and redundant options. Restore the active view and filters from the address,
+using the session choice on fresh visits. Carry an unambiguous supported finish to the product.
+
+The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+
 ## Visibility update (D-123)
 
 Offer type, finish and mounting as direct choices alongside the full filters. Load values on demand. Only offer

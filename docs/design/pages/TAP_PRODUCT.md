@@ -1,5 +1,12 @@
 # Tap product page
 
+## Catalogue update (D-124)
+
+Keep the documented measurement, finish and applicable codes visible. Place secondary technical facts under an
+accessible disclosure. Link to the current finish and include it once in the saved item and request summary.
+
+The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+
 ## Visibility update (D-123)
 
 Keep the selected finish and the external and built-in codes visible in the phone summary when both apply. Apply

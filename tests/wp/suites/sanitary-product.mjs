@@ -60,6 +60,19 @@ export default async function sanitaryProduct({ ROOT, check, wp, read, get, last
   const teseo = await get("/products/ceramica-cielo-teseo-140-wall-hung-washbasin/");
   check("a record that holds little: its description is made of what the page shows, and it has no related row", /<meta name="description" content="Teseo 140 Wall-Hung Single-Hole Washbasin · [^"]+">/.test(teseo.html) && !/class="shell sp-related"/.test(teseo.html));
 
+  // The sanitary collection selects one documented component without committing to a matching finish for the other.
+  const path = "/products/ceramica-cielo-itaca-washbasin-floor-cabinet-128";
+  const partial = await get(path + "/?bas=ceramic-av&sel=part");
+  check("the requested basin does not invent a cabinet finish", checked(partial.html, "basin").join() === "ceramic-av" && checked(partial.html, "cabinet").length === 0);
+  const labels = wp(["eval", `echo wp_json_encode( array(
+    afoideli_enquiry_resolve( '${path}?bas=ceramic-av&sel=part' ),
+    afoideli_enquiry_resolve( '${path}?cab=ceramic-av&sel=part' ),
+    afoideli_enquiry_resolve( '${path}?bas=ceramic-av&sel=part&sel=part' )
+  ) );`]);
+  const picked = labels.ok ? JSON.parse(labels.out.trim().split("\n").pop()) : null;
+  check("only the correct part resolves and names its missing partner", picked?.[0]?.href === path + "?bas=ceramic-av&sel=part" &&
+    /Νιπτήρας · Avena \/ Έπιπλο · χωρίς επιλογή/.test(picked[0].label) && picked[1] === null && picked[2] === null, labels.out.slice(-300));
+
   // ---------------------------------------------------------------------------------------------- the request band
   const resolved = wp(["eval", "echo wp_json_encode( array( afoideli_enquiry_resolve( '/products/ceramica-cielo-itaca-wall-hung-rimless?fin=terre-ag' ), afoideli_enquiry_resolve( '/en/products/ceramica-cielo-itaca-washbasin-floor-cabinet-128?bas=ceramic-av&cab=wooden-cabinet-rs' ), afoideli_enquiry_resolve( '/products/ceramica-flaminia-app-ap118g?fin=argilla-matt' ), afoideli_enquiry_resolve( '/products/ceramica-cielo-itaca-wall-hung-rimless?fin=nothing' ), afoideli_enquiry_resolve( '/products/ceramica-cielo-itaca-washbasin-floor-cabinet-128?bas=ceramic-av' ) ) );"]);
   const names = resolved.ok ? JSON.parse(resolved.out.trim().split("\n").pop()) : null;

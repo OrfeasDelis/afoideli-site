@@ -2,9 +2,9 @@
   "id": "sanitary-product",
   "title": "Sanitary product page",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-17",
-  "decision": "D-123",
+  "decision": "D-124",
   "specification": "docs/design/pages/SANITARY_PRODUCT.md",
   "records": {
     "type": "product",
@@ -148,16 +148,20 @@
       "tests/wp/suites/sanitary-product.mjs",
       "tests/content/integrity.test.ts",
       "tests/scripts/digest/digest-products.test.ts",
-      "tests/browser/mobile.mjs"
+      "tests/browser/mobile.mjs",
+      "tests/browser/hierarchy.mjs",
+      "tests/browser/shortlist.mjs",
+      "tests/browser/enquiries.mjs",
+      "tests/browser/selection-flow.mjs"
     ]
   },
   "pins": {
-    "docs/locks/sanitary-product.md": "a4ed7c4ca672328eab4d9f91663850daa838de23c6a9b23daed5a47dd4026ea5",
-    "docs/design/pages/SANITARY_PRODUCT.md": "981ad198202825d223333e567154741c1d214a2d05036489409fcc1b7ff80924",
-    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "8a248640121636a15e4eb403fcd6599ccd171604f3bd5202c344eaecf36d008c",
-    "web/wp-content/themes/afoideli/views/sanitary-product.php": "2f8af902134f64a0c1a5799d85230284ff61410df1583087adbea13b767e2085",
-    "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "33c222693dfaa94334e00787243357fb686498856f0bccfaf0a824228fdc3976",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "576653eb0b245108526b2bc27c4d52825091537398d607936a7b590557e0e114"
+    "docs/locks/sanitary-product.md": "85e36007ce972daa0c1d3fda405d59a0c4b7317d5155e59ba819a385f7220592",
+    "docs/design/pages/SANITARY_PRODUCT.md": "4e801fd1446ea695809af838a29345de0673d5a5cae1a5c275df39d7f5add083",
+    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "b8cb7220c44cdd580f529b8992b3a983c9dace520b14a4625603024a127a33e1",
+    "web/wp-content/themes/afoideli/views/sanitary-product.php": "de8bc6f8cbd63b9cb28fc93e1944b07e3c506048c6e8a359d87f6dcd1c6c958c",
+    "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "1c03d785b8b7748122ea19c221227ae0323fb89fff440fb4bbfe3c8d8be6b486",
+    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "c797243f2a0e4cda101925366276d520fe9da4ee43104d9f70e1b4b075061745"
   },
   "history": [
     {
@@ -189,6 +193,12 @@
       "date": "2026-12-19",
       "decision": "D-123",
       "note": "Paired finish shortcuts and saved configuration labels"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-19",
+      "decision": "D-124",
+      "note": "Preserve each part and put the essential measurements first"
     }
   ]
 }

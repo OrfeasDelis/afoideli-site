@@ -1,0 +1,36 @@
+/* A confirmed request keeps its native controls and a single way to change the selection. */
+.ad-form .ad-intent[hidden], .ad-form .ad-fieldset[hidden] { display: none; }
+.ad-form .ad-intent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  padding-block-end: var(--space-1);
+  font-size: clamp(18px, 1.6vw, 23px);
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+.ad-form .ad-intent .ad-link {
+  min-height: 44px;
+  min-width: 44px;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.ad-form .ad-intent, .ad-form .ad-fieldset, .ad-form .ad-chiprow,
+.ad-form .ad-chiprow li { min-width: 0; max-width: 100%; }
+.ad-form .ad-chip--context {
+  max-width: 100%;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.ad-form .ad-chip--context svg { flex: none; }

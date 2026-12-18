@@ -286,7 +286,8 @@ function afoideli_tcat_card_heading( $name, $type, $reference, $lang ) {
  * @param string $lang  "el" or "en".
  * @return array
  */
-function afoideli_tcat_dress( $cards, $kind, $lang ) {
+function afoideli_tcat_dress( $cards, $kind, $lang, $filters = array() ) {
+	$tones = array_values( $filters['finish'] ?? array() );
 	$labels = afoideli_tcat_labels( $lang );
 	$prefix = 'en' === $lang ? '/en' : '';
 	foreach ( $cards as $at => $card ) {
@@ -329,7 +330,23 @@ function afoideli_tcat_dress( $cards, $kind, $lang ) {
 				'image' => '' !== $card['picture']['url'] ? $card['picture']['url'] : null,
 			),
 		);
-		$cards[ $at ]  = $card;
+		// A choice can cover multiple options. Only an unambiguous one is an orderable selection.
+		$options = 1 === count( $tones ) ? ( $card['links'][ $tones[0] ] ?? array() ) : array();
+		if ( 1 === count( $options ) ) {
+			$id            = (string) array_key_first( $options );
+			$card['path'] .= '?fin=' . rawurlencode( $id );
+			if ( 'product' === $kind ) {
+				list( $label, $sample )        = reset( $options );
+				$card['saved']['item']['kind'] = 'selection';
+				$card['saved']['item']['id']  .= '-' . $id;
+				$card['saved']['item']['href'] = $card['path'];
+				$card['saved']['item']['sel']  = $label;
+				if ( $sample ) {
+					$card['saved']['swatches'] = array( array( 'name' => $label, 'src' => afoideli_family_media( $sample ) ) );
+				}
+			}
+		}
+		$cards[ $at ] = $card;
 	}
 	return $cards;
 }
@@ -366,7 +383,7 @@ function afoideli_tcat_print_cards( $cards, $labels, $first, $eager = false ) {
 function afoideli_tcat_cards_html( $html, $cards, $args ) {
 	unset( $html );
 	$lang  = (string) $args['lang'];
-	$cards = afoideli_tcat_dress( $cards, (string) $args['kind'], $lang );
+	$cards = afoideli_tcat_dress( $cards, (string) $args['kind'], $lang, $args['filters'] ?? array() );
 	ob_start();
 	afoideli_tcat_print_cards( $cards, afoideli_tcat_labels( $lang ), 0 );
 	$json = wp_json_encode( array_column( $cards, 'saved' ), AFOIDELI_JSON_FLAGS );

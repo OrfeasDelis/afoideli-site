@@ -35,6 +35,8 @@
   const lib = AFD.lib.enquiry;
   const { h, setAttr, withWords } = AFD.ui;
   const LANG = AFD.config.lang === "en" ? "en" : "el";
+  const en = LANG === "en";
+  const quoteTitle = en ? "Quote request" : "Αίτημα προσφοράς";
   const ROUTES = AFD.config.enquiry !== null && typeof AFD.config.enquiry === "object" && typeof AFD.config.enquiry.send === "string" ? AFD.config.enquiry : null;
 
   /** Every field the site's form checks (useLiveEnquiryForm.ts, LIVE_CHECKED). */
@@ -114,7 +116,8 @@
   /** An attached item as the form sends it: what it is, and a choice's or a saved item's address (CarriedFields.tsx). */
   function carriedItem(item) {
     const kind = item.kind === undefined || item.kind === "category" ? "page" : item.kind;
-    return JSON.stringify(kind === "page" || item.href === undefined ? { kind } : { kind, href: item.href });
+    if (kind === "page" || item.href === undefined) return JSON.stringify({ kind });
+    return JSON.stringify({ kind, href: item.href, ...(kind === "saved" && item.group ? { group: item.group } : {}) });
   }
   /** A choice or a saved item with no address cannot be named by the server: it is shown, never sent (CarriedFields.tsx). */
   const isSendable = (item) => item.kind === undefined || item.kind === "page" || item.kind === "category" || item.href !== undefined;
@@ -215,6 +218,7 @@
     const label = categoryId !== undefined && categories !== null && Object.hasOwn(categories, categoryId) ? categories[categoryId] : null;
     return {
       ...(type !== undefined && lib.isEnquiryType(type) ? { type } : {}),
+      quote: type === "project" && one("quote") === "1",
       ...(showroom !== undefined && props.showrooms.some((room) => room.id === showroom) ? { showroom } : {}),
       ...(typeof label === "string" ? { category: { id: categoryId, label } } : {}),
     };
@@ -230,11 +234,11 @@
     const summary = form.querySelector(":scope > .ad-notice--error:not([role])");
     const notice = form.querySelector(":scope > .ad-notice[role='status']");
     const chips = form.querySelector(".ad-field > ul.ad-chiprow");
-    const contextField = chips === null ? null : chips.parentElement;
+    const contextField = chips?.parentElement;
     const trap = form.querySelector(":scope > .ad-sr[aria-hidden='true']");
     const tokenInput = form.querySelector(":scope > input[type='hidden'][name='token']");
     const submitButton = form.querySelector(".ad-btnrow > button[type='submit']");
-    if (summary === null || notice === null || chips === null || trap === null || tokenInput === null || submitButton === null) return null;
+    if (summary === null || notice === null || !contextField || trap === null || tokenInput === null || submitButton === null) return null;
 
     // The props the form starts from: the page's, with what Contact's address presets (LiveEnquiryForm.tsx,
     // withCategory; ContactView.tsx: the type, the showroom).
@@ -282,15 +286,70 @@
       if (wanted.length !== summaryList.children.length || wanted.some((element, position) => summaryList.children[position] !== element)) summaryList.replaceChildren(...wanted);
     }
 
-    /** RequestTypes: the chosen type's radio is checked; none is in a compact band before a choice. */
+    // Keep the native radios and validation. Only an explicit choice or a link folds the question.
+    const typeField = form.querySelector("fieldset.ad-fieldset");
+    const typeName = h("span");
+    const changeType = h("button", { type: "button", class: "ad-link" }, en ? "Change" : "Αλλαγή");
+    const intent = h("div", { class: "ad-intent", hidden: true }, typeName, changeType);
+    if (typeField) {
+      if (!typeField.id) typeField.id = formId + "-options";
+      changeType.setAttribute("aria-controls", typeField.id);
+      typeField.before(intent);
+    }
+    let folded = preset.type !== undefined;
     let syncContact;
+    const quoting = () => preset.quote && state.type === "project" && state.context.some(item => item.kind === "saved");
+    const focusType = () => !intent.hidden ? changeType : form.querySelector("input[name=type]:checked") || byId("type");
     function drawTypes() {
       syncContact?.();
       for (const radio of form.querySelectorAll("input[type='radio'][name='type']")) {
         const checked = radio.value === state.type;
         if (radio.checked !== checked) radio.checked = checked;
       }
+      if (!typeField) return;
+      const chosen = lib.ENQUIRY_TYPE_MESSAGES[state.type];
+      const collapse = folded && chosen && !lib.fieldState(state, "type").invalid;
+      typeField.hidden = Boolean(collapse);
+      intent.hidden = !collapse;
+      if (collapse) {
+        typeName.textContent = quoting() ? quoteTitle : t("tpl.enquiryForm." + chosen.title);
+        changeType.setAttribute("aria-label", (en ? "Change request type, " : "Αλλαγή τύπου αιτήματος, ") + typeName.textContent);
+      }
     }
+    changeType.addEventListener("click", () => {
+      folded = false;
+      drawTypes();
+      focusType()?.focus();
+    });
+    function confirmType() {
+      folded = true;
+      render();
+      focusLater(focusType);
+    }
+    // Arrow keys can traverse the whole group. Space or a pointer confirms even the already checked radio.
+    let arrow = false;
+    typeField?.addEventListener("keydown", event => {
+      arrow = event.key.startsWith("Arrow");
+      if ((event.key === "Escape" || event.key === "Enter") && state.type) {
+        event.preventDefault();
+        confirmType();
+      }
+    });
+    typeField?.addEventListener("pointerdown", () => { arrow = false; });
+    typeField?.addEventListener("click", event => {
+      const radio = event.target;
+      if (!(radio instanceof HTMLInputElement) || radio.name !== "type" || !lib.isEnquiryType(radio.value)) return;
+      // Record the checked value before a product's listener attaches its current finish.
+      dispatch({ kind: "type", type: radio.value });
+      if (!arrow) queueMicrotask(confirmType);
+    }, true);
+    typeField?.addEventListener("focusout", event => {
+      if (arrow && event.relatedTarget && !typeField.contains(event.relatedTarget) && state.type) {
+        folded = true;
+        arrow = false;
+        render();
+      }
+    });
 
     /** ContextField: a chip per attached item, or the hint; the note of items left out of the request. */
     const chipsById = new Map();
@@ -348,9 +407,22 @@
         if (sendable[index] !== undefined) carried.set(sendable[index].id, element);
       });
     }
+    // Non-catalogue requests, such as a drawing or an unspecified finish, stay removable and
+    // separate from the visitor's message. The server resolves every product name from its URL.
+    const extra = h("input", { type: "hidden", name: "details", disabled: true });
+    const limit = h("p", { class: "ad-field__hint", role: "alert", tabindex: "-1", hidden: true },
+      en ? "Remove some requests before sending." : "Αφαιρέστε μερικές επιλογές πριν από την αποστολή.");
+    tokenInput.after(extra);
+    contextField.prepend(limit);
     function drawCarried() {
+      const notes = state.context.map(item => item.kind === "note" ? item.label : item.detail).filter(Boolean);
+      if (quoting()) notes.unshift(quoteTitle);
+      extra.value = notes.join("\n");
+      extra.disabled = !extra.value;
       if (tokenInput.value !== token.value) tokenInput.value = token.value;
       const sendable = state.context.filter(isSendable);
+      limit.hidden = lib.textProblem("message", crlf(extra.value)) === null
+        && sendable.filter(item => item.kind !== "category").length <= lib.ATTACHMENT_LIMITS.items;
       const wanted = sendable.map((item) => {
         const name = item.kind === "category" ? "category" : "item";
         const value = item.kind === "category" ? item.ref ?? "" : carriedItem(item);
@@ -408,7 +480,9 @@
       setAttr(submitButton, "aria-busy", state.busy ? "true" : null);
       setAttr(submitButton, "aria-disabled", state.busy ? "true" : null);
       const label = submitButton.querySelector(":scope > span:not(.ad-spinner)");
-      const words = t(state.busy ? "tpl.enquiryForm.sending" : "tpl.enquiryForm.submit");
+      const words = quoting() && !state.busy
+        ? (en ? "Request a quote" : "Ζητήστε προσφορά")
+        : t(state.busy ? "tpl.enquiryForm.sending" : "tpl.enquiryForm.submit");
       if (label !== null && label.textContent !== words) label.textContent = words;
     }
 
@@ -482,8 +556,6 @@
 
     // ---- Behaviour (useLiveEnquiryForm.ts).
 
-    const chosenType = () => form.querySelector("input[type='radio'][name='type']:checked");
-
     function onAnswer(answer, pairs) {
       const { entered, ...rest } = answer;
       result = entered === true && answer.outcome !== "sent" ? { ...rest, values: enteredValues(pairs) } : rest;
@@ -498,6 +570,7 @@
           return;
         }
         if (answer.outcome === "sent") {
+          folded = preset.type !== undefined;
           form.reset();
           dispatch({ kind: "reset", init: resetInit() });
         }
@@ -518,6 +591,10 @@
       if (state.busy) return;
       withWords(() => {
         if (state.busy) return;
+        if (!limit.hidden) {
+          focusLater(() => limit);
+          return;
+        }
         const problems = lib.liveProblems(form);
         if (problems.length > 0) {
           dispatch({ kind: "submit-failed", messages: lib.problemMessages(problems, problemWords) });
@@ -607,12 +684,15 @@
     // The compact band opens at the page's own enquiry links, and on a page opened at #enquiry.
     if (compact) {
       if (w.location.hash === PERMALINK) {
+        folded = true;
         dispatch({ kind: "open", type: pageType });
         render();
       }
       d.addEventListener("click", (event) => {
         const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
         if (!(link instanceof HTMLAnchorElement) || link.hash !== PERMALINK || link.pathname !== w.location.pathname) return;
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === "_blank") return;
+        folded = true;
         dispatch({ kind: "open", type: pageType });
         render();
         // The site's buttons that are links (.ad-btn, components/ui/Button) are Next.js's links: a plain click on one to
@@ -626,13 +706,7 @@
           const band = d.getElementById(PERMALINK.slice(1));
           if (band !== null) band.scrollIntoView();
         }
-        // Focus goes to the chosen type at once, as the site moves it before the link is followed, whether or not the
-        // site's words have come for the draw: the radio is there, drawn checked when they come.
-        const chosen = state.type;
-        queueMicrotask(() => {
-          const radio = Array.from(form.querySelectorAll("input[type='radio'][name='type']")).find((input) => input.value === chosen);
-          if (radio !== undefined) radio.focus();
-        });
+        focusLater(focusType);
       });
     }
 
@@ -640,22 +714,48 @@
     const store = AFD.saved && AFD.saved.store ? AFD.saved.store : null;
     if (live.attachSaved === true && store !== null) {
       const attach = () => {
-        dispatch({ kind: "saved", items: store.getSnapshot().flatMap((item) => lib.savedContextItem(item) ?? []) });
+        const items = store.getSnapshot().flatMap(item => {
+          const row = lib.savedContextItem(item);
+          if (!row) return [];
+          const group = AFD.saved.groupOf?.(item);
+          return group && group.length <= 48 && !lib.hasUnsendableCharacter(group, false)
+            ? [{ ...row, group, label: group + " · " + row.label }]
+            : [row];
+        });
+        dispatch({ kind: "saved", items });
         render();
       };
       store.subscribe(attach);
+      d.addEventListener("afd:shortlist-group", attach);
       attach();
     } else if (preset.type !== undefined || preset.showroom !== undefined || preset.category !== undefined) render();
 
     const controller = {
       prefill(request) {
         if (request === null || typeof request !== "object") return;
-        dispatch({ kind: "prefill", prefill: { ...request, context: asKind(request.context, "choice") }, showrooms: init.showrooms });
+        if (lib.isEnquiryType(request.type) && !arrow) folded = true;
+        const context = asKind(Array.isArray(request.context) ? request.context : [], "choice");
+        const page = form.elements.namedItem("page")?.value;
+        const product = (item) => item?.href?.split("?")[0];
+        // An exact choice replaces its generic page attachment. Samples may keep several articles.
+        for (const item of state.context) {
+          const superseded = item.kind === "page" && context.some(choice => product(choice) === page);
+          const replaced = item.kind === "choice" && request.replace && context.some(choice => product(choice) === product(item));
+          if (superseded || replaced) dispatch({ kind: "remove", id: item.id });
+        }
+        for (const text of request.notes || []) {
+          const label = String(text).replace(/\s+/gu, " ").trim();
+          if (label) context.push({ id: "note:" + label, kind: "note", label });
+        }
+        dispatch({ kind: "prefill", prefill: { ...request, context }, showrooms: init.showrooms });
         render();
-        if (request.focus === true) focusLater(() => (compact ? chosenType() : title));
+        if (request.focus === true && !arrow) focusLater(focusType);
       },
       get state() {
         return state;
+      },
+      get quoting() {
+        return quoting();
       },
       get pending() {
         return timer !== null;
@@ -689,7 +789,6 @@
     const rooms = grid?.querySelector("#showrooms");
     const direct = grid?.querySelector("aside > .site-contactlist");
     if (!heading || !rooms || !direct) return;
-    const en = LANG === "en";
     const quick = h("div", { class: "contact-direct" }, heading, direct,
       h("a", { class: "room-jump", href: "#showrooms" }, en ? "Showrooms & phones ↓" : "Showrooms & τηλέφωνα ↓"));
     grid.prepend(quick);
@@ -711,7 +810,7 @@
       book.addEventListener("click", () => {
         controller.prefill({ type: "showroom", showroom });
         form.scrollIntoView({ block: "start", behavior: w.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-        withWords(() => form.querySelector("input[name=type]:checked")?.focus({ preventScroll: true }));
+        withWords(() => form.querySelector(".ad-intent:not([hidden]) button")?.focus({ preventScroll: true }));
       });
       const query = [...address.childNodes].map(node => node.textContent).join(" ");
       const map = h("a", { href: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(query), target: "_blank", rel: "noopener" },
@@ -724,7 +823,9 @@
       ? { info: "Which product, size or finish are you interested in?", samples: "Which materials or colours would you like to see?", project: "Tell us about the space, dimensions and timeline.", showroom: "Which days and times would suit you?" }
       : { info: "Ποιο προϊόν, διάσταση ή φινίρισμα σας ενδιαφέρει;", samples: "Ποια υλικά ή χρώματα θέλετε να δείτε;", project: "Πείτε μας για τον χώρο, τις διαστάσεις και το χρονοδιάγραμμα.", showroom: "Ποιες ημέρες και ώρες σας εξυπηρετούν;" };
     const sync = () => {
-      if (message) message.placeholder = prompts[controller.state.type] || "";
+      if (message) message.placeholder = controller.quoting
+        ? (en ? "Quantities, delivery location or deadlines (optional)." : "Ποσότητες, τόπος παράδοσης ή προθεσμίες (προαιρετικά).")
+        : prompts[controller.state.type] || "";
     };
     sync();
     return sync;

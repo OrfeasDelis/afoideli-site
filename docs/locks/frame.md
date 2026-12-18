@@ -51,6 +51,11 @@ real number for a category's rows").
 
 ## 2. How the page is laid out
 
+**Catalogue update (D-124).** Keep the plus for saving. Use chevrons to expand sections and grid icons to change
+density. Show six static brand links and one directory link on the home page. Let the visitor group, edit and
+share saved choices and request a quote. Use one editable request summary for a preselected enquiry. The shared
+rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+
 **Visibility update (D-123).** Use the shared catalogue hierarchy in both languages on pages drawn from records
 and on existing pack pages. The category invitation reads the title and body from site settings and links to the
 showroom enquiry. Make confirmed selections visible in the header, on their controls and in the saved list. The

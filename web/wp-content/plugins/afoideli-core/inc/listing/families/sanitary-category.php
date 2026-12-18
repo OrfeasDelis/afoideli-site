@@ -291,6 +291,13 @@ function afoideli_lsan_prepare( $source, string $family ): array {
 			if ( ! $source->published( 'product', $uid, $lang ) || ! afoideli_lsan_is_card( $record, $lang, $context ) ) {
 				continue;
 			}
+			if ( '' !== $set && function_exists( 'afoideli_lscol_finish_key' ) ) {
+				foreach ( afoideli_lsan_finishes( $record ) as $finish ) {
+					$key = afoideli_lsan_finish_key( (string) ( $record['brand'] ?? '' ), $finish );
+					$id  = afoideli_listing_choice_id( $family, $lang, 'finish', $key );
+					$context['links'][ $lang ][ $set ][ $id ][ afoideli_lscol_finish_key( $finish ) ] = true;
+				}
+			}
 			foreach ( array_merge( array( '' ), afoideli_lsan_product_subs( $record, $lang, $context ) ) as $sub ) {
 				$context['counts'][ $lang ][ $set ][ $sub ] = ( $context['counts'][ $lang ][ $set ][ $sub ] ?? 0 ) + 1;
 			}
@@ -308,7 +315,7 @@ function afoideli_lsan_prepare( $source, string $family ): array {
  * @param string $lang   "el" or "en".
  * @param string $maker  The maker's id.
  * @param string $family The family, for the choices' ids.
- * @return array<int, array{0: int, 1: string, 2: string, 3: string, 4: string, 5: string}>
+ * @return array<int, array{0: int, 1: string, 2: string, 3: string, 4: string, 5: string, 6: mixed}>
  */
 function afoideli_lsan_chart( array $record, string $lang, string $maker, string $family ): array {
 	$chart = array();
@@ -321,6 +328,7 @@ function afoideli_lsan_chart( array $record, string $lang, string $maker, string
 			afoideli_lsan_swatch( $finish['swatch'] ?? null ),
 			trim( afoideli_listing_text( $finish['group'] ?? '', $lang ) ),
 			trim( afoideli_listing_text( $finish['note'] ?? '', $lang ) ),
+			$finish['group'] ?? '',
 		);
 	}
 	return $chart;
@@ -346,7 +354,7 @@ function afoideli_lsan_project( string $kind, array $record, string $lang, array
 		'name' => (string) ( $context['brands'][ $brand_id ] ?? $brand_id ),
 	);
 	$name     = (string) ( $record['name'] ?? '' );
-	$picture  = afoideli_listing_picture( $record, $lang );
+	$picture  = 'collection' === $kind ? afoideli_listing_room_picture( $record, $lang ) : afoideli_listing_picture( $record, $lang );
 
 	if ( 'collection' === $kind ) {
 		if ( AFOIDELI_LSAN_CATEGORY !== ( $record['category'] ?? null ) ) {
@@ -377,6 +385,7 @@ function afoideli_lsan_project( string $kind, array $record, string $lang, array
 				'picture'  => $picture,
 				'counts'   => (object) array_map( 'intval', $counts ),
 				'swatches' => afoideli_lsan_spaced( $swatches, AFOIDELI_LSAN_STRIP ),
+				'links'    => $context['links'][ $lang ][ $uid ] ?? array(),
 			),
 			'set'    => $uid,
 			'subs'   => array_values( array_unique( array_filter( array_map( 'strval', $subs ), 'strlen' ) ) ),
@@ -451,6 +460,7 @@ function afoideli_lsan_project( string $kind, array $record, string $lang, array
 		}
 	}
 	return array(
+		'translations' => '' === $type ? array() : array( 'line' => array( $type ) ),
 		'card'   => array(
 			'id'       => $uid,
 			'name'     => $name,
@@ -547,7 +557,7 @@ function afoideli_lsan_rank( array $members, string $lang ): array {
 return array(
 	'family'    => 'sanitary-category',
 	'category'  => AFOIDELI_LSAN_CATEGORY,
-	'version'   => 1,
+	'version'   => 2,
 	'page_type' => 'category',
 	'kinds'     => array(
 		'collection' => 'collection',
@@ -620,7 +630,7 @@ return array(
 	// The record fields the mapping reads: `npm run locks:check` holds them against the schemas and the family's lock.
 	'reads'     => array(
 		'brand'      => array( 'name' ),
-		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'summary', 'media.card', 'colours[].swatch', 'colours[].status', 'keyFacts[].label', 'keyFacts[].value' ),
+		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'summary', 'media.card', 'media.hero', 'colours[].swatch', 'colours[].status', 'keyFacts[].label', 'keyFacts[].value' ),
 		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'order', 'imageMode', 'media.card', 'kind', 'mounting', 'subs', 'finishes[].id', 'finishes[].name', 'finishes[].swatch', 'finishes[].group', 'finishes[].note', 'finishes[].separate', 'keyFacts[].label', 'keyFacts[].value' ),
 	),
 	'prepare'   => 'afoideli_lsan_prepare',

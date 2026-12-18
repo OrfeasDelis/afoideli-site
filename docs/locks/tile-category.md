@@ -108,6 +108,12 @@ this family also:
 
 ## 2. How the page is laid out
 
+**Catalogue update (D-124).** Use the collections and products tabs for room photography and individual
+materials. Recall the current tab on a fresh category visit in the same session. Reflect active choices in the
+address, restore them on return and offer only meaningful refinements. Keep the chosen tile compatible across
+finish and format. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences
+below.
+
 **Visibility update (D-123).** Offer colour, size and surface beside the full filters. Show the applied count
 and removable choices and return the toolbar on upward phone scroll. Group equivalent centimetre formats only in
 the size index. Preserve axis order, decimal precision, tolerances, other units, ambiguous multi-size text and

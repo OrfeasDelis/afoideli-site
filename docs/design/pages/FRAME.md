@@ -1,5 +1,18 @@
 # The frame
 
+## Catalogue update (D-124)
+
+Keep the plus for saving. Use chevrons to expand sections and grid icons to change density. Show six static
+brand links and one directory link on the home page. Let the visitor group, edit and share saved choices and
+request a quote. Use one editable request summary for a preselected enquiry.
+
+These rules govern differences with earlier updates.
+
+- On a category with one collection, feature that collection directly. Give enclosures its own page and a relevant contact action. Retain the full directory, showroom details, universal search and both languages.
+- The collection view prioritises a documented room image when available. Use the existing product view for individual items. The address takes priority over a remembered view. Keep the canonical path clean. Do not fetch a complete catalogue to restore a filter.
+- A saved item shows the chosen reference, its picture and available swatches. Let the visitor edit it and choose whether to replace it or retain both. Keep local room or project names with the list. A read-only share link uses the URL fragment and neutral numbered groups, leaves the recipient’s list intact and contains no customer details. Limit snapshots to 150 items and 32,000 fragment characters.
+- A quote from the list includes the selected rows, configuration links and group names. Keep the existing limit of 50 attached items with an overflow notice. Keep selections and file details separate from typed text. The visitor can change a preset request type without retyping the message.
+
 ## Visibility update (D-123)
 
 Use the shared catalogue hierarchy in both languages on pages drawn from records and on existing pack pages. The

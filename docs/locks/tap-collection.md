@@ -124,6 +124,11 @@ only), and a model given the collection's whole palette where the maker does not
 
 ## 2. How the page is laid out
 
+**Catalogue update (D-124).** Carry a matching finish through the card, preview, link and save. Use its own
+photo where supplied. Keep the original article when the finish is ambiguous and keep separately sold parts
+distinct. Leave out redundant selectors. The shared rules in `docs/design/pages/FRAME.md` and this update govern
+any differences below.
+
 **Visibility update (D-123).** Use the localised type and model as the card name with the original manufacturer
 reference on its own line. Keep the fitting identifiable in the saved list. Use the shared contrast and action
 hierarchy. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.

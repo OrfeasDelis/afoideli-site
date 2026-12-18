@@ -138,6 +138,11 @@ this family also:
 
 ## 2. How the page is laid out
 
+**Catalogue update (D-124).** Use the shared disclosure and grid controls and keep the save plus distinct. Carry
+the selected article and its dimensions into a sample or information request. Show one editable request summary
+and keep the message separate. The shared rules in `docs/design/pages/FRAME.md` and this update govern any
+differences below.
+
 **Visibility update (D-123).** Use the shared catalogue sizes and contrast on comparison details. Keep code,
 finish, save and enquiry actions legible in the chosen range. Retain the range boundaries of the phone action
 bar and the exact selected article when saving. The shared rules in `docs/design/pages/FRAME.md` and this update

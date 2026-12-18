@@ -74,6 +74,13 @@
     const kind = node.classList.contains("ad-card--model") ? "model" : "collection";
     const name = link.textContent;
     const item = { id, kind, name, brand, href: sitePath(link) };
+    const code = new URL(link.href).searchParams.get("cod");
+    if (kind === "model" && code) {
+      item.id += "-" + code;
+      item.kind = "selection";
+      item.name += " " + code;
+      item.sel = [brand, ...chosen.colour.values(), ...chosen.surface.values(), ...chosen.size.values()].join(" · ");
+    }
     const img = one(".ad-media img", node);
     if (img) item.image = img.src;
     const save = one("#save").content.firstElementChild.cloneNode(true);
@@ -304,7 +311,7 @@
       limits: views.map(v => v.shown),
       filtered: filtered,
       y: window.scrollY
-    });
+    }, selection(), view.kind);
   }
 
   // Asks the server for the selection's cards and totals, and for the open group's choices with them. The lists start
@@ -384,6 +391,7 @@
   }
 
   function select(v) {
+    client.prefer(v.kind);
     view = v;
     sizeGrid(view);
     render();
@@ -567,7 +575,7 @@
     for (const f of filters) {
       for (const [id, text] of saved.chosen?.[f.key] || []) chosen[f.key].set(Number(id), String(text));
     }
-    view = views[saved.view] || views[0];
+    view = views.find(v => v.kind === saved.view) || views[saved.view] || views[0];
     views.forEach(v => sizeGrid(v));
     drawChips();
     if (saved.filtered || filters.some(f => chosen[f.key].size) || (query && query.value.trim())) {
@@ -589,15 +597,11 @@
   }
 
   root.classList.add("ready");
-  const saved = client.load();
-  if (saved) {
-    try { history.scrollRestoration = "manual"; } catch { /* The browser places the page itself. */ }
-    restore(saved);
-  } else {
+  client.start(filters.map(f => f.key), views.map(v => v.kind), restore, () => {
     views.forEach(v => sizeGrid(v));
     drawChips();
     render();
-  }
+  }, () => { status.textContent = words.failed; });
   addEventListener("pagehide", remember);
   fitLooks();
   document.fonts?.ready.then(fitLooks);

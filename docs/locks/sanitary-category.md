@@ -62,6 +62,11 @@ print, or one read from a photograph, a code or an address.
 
 ## 2. How the page is laid out
 
+**Catalogue update (D-124).** Use room photography for collections where permitted and individual product images
+for model selection. Restore the view and useful filters from a shared address and preserve the session view on
+return. Carry the selected compatible finish into the product when identifiable. The shared rules in
+`docs/design/pages/FRAME.md` and this update govern any differences below.
+
 **Visibility update (D-123).** Keep type, finish and mounting directly accessible. Show the active filter count
 and removable chips and return the toolbar on upward phone scroll. Show the product type in the visitor’s
 language and retain distinct references and dimensions. The shared rules in `docs/design/pages/FRAME.md` and

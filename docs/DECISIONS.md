@@ -9,6 +9,19 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-124 · 2026-12-19 · A shorter path from browsing to a project enquiry
+
+The owner approved the site-wide changes and removals. “Ok lets go ahead with all of these site wide, including the removals. Run + lock, create a PR and refresh the preview so i can browse the changes.” The build and locks go together for his review. The merge stays with him.
+
+This amends the presentation and interaction rules in D-115, D-119, D-120, D-122 and D-123 and the corresponding family locks. Keep the approved publishing rules, existing catalogue records, stable links and list identities.
+
+- Remove the moving brand strip, repeated descriptions and calls to action, and controls that offer no meaningful choice. Keep every brand accessible from the directory. Use an editorial introduction for a category with little to show. Keep the signature plus for saving. Use chevrons for disclosure and grid icons for card sizes.
+- Let a visitor move between collection photography and individual products using the existing tabs. Remember the choice in the tab session. Make filter selections linkable with the language and browser history intact. Only use documented pictures.
+- Keep the selected variant, reference, dimensions and constraints in view where known. Put secondary specifications in accessible disclosures. Carry choices into the page, the saved item and the enquiry. Preserve incomplete choices as incomplete.
+- Support room or project groups in the local list. A share link contains a read-only snapshot with numbered groups. The group names are included with a direct enquiry when the visitor chooses to send them. Keep one editable request summary on a preselected form.
+
+See `docs/design/pages/FRAME.md` and the affected page specifications for details. Run the normal `wp afd import` and `wp afd verify` when deploying this build to WordPress to regenerate the affected listing indexes. The private preview is a separate snapshot with sending disabled.
+
 ## D-123 · 2026-12-19 · Catalogue visibility and saved selections
 
 The owner asked for the visibility changes across the site. “Ok lets go ahead with all of these site wide. Run + lock, create a PR and refresh the preview so i can browse the changes.” The build and locks go together for his review. The merge stays with him.

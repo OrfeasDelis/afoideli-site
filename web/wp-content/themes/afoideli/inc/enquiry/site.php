@@ -229,7 +229,7 @@ function afoideli_enquiry_attached( $items, $page ) {
 			'kind'  => $item['kind'],
 			'label' => $record['label'],
 			'href'  => $record['key'],
-		);
+		) + ( isset( $item['group'] ) ? array( 'group' => $item['group'] ) : array() );
 	}
 	$seen  = array();
 	$found = array();

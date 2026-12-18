@@ -75,7 +75,7 @@ $afoideli_frame_html     .= '</span></div></div></footer>'
 	. '<div class="ad-drawer__panel"><div class="ad-drawer__head"><span class="ad-h3">' . afoideli_frame_text( $afoideli_frame_shortlist ) . ' (<span data-count="0" data-afd="SavedCount" data-afd-i="0">0</span>)</span>'
 	. '<button type="button" class="ad-iconbtn" aria-label="' . esc_attr( $afoideli_frame_close ) . '"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"></path></svg></button></div>'
 	. '<div class="ad-drawer__body"><div><p class="ad-shortlist__empty">' . afoideli_frame_text( $afoideli_frame_w( 'site.enquiry.listEmpty' ) ) . '</p></div></div>'
-	. '<div class="ad-drawer__foot"><a class="ad-btn ad-btn--primary ad-btn--block" href="' . afoideli_frame_href( 'en' === $afoideli_frame_lang ? '/en/contact#enquiry' : '/contact#enquiry' ) . '">' . afoideli_frame_text( $afoideli_frame_w( 'ds.sendList' ) ) . '</a>'
+	. '<div class="ad-drawer__foot"><a class="ad-btn ad-btn--primary ad-btn--block" href="' . afoideli_frame_href( 'en' === $afoideli_frame_lang ? '/en/contact' : '/contact' ) . '?type=project&amp;quote=1#enquiry">' . afoideli_frame_text( 'en' === $afoideli_frame_lang ? 'Request a quotation' : 'Ζητήστε προσφορά' ) . '</a>'
 	. '<p class="ad-caption" style="margin-top:8px">' . afoideli_frame_text( $afoideli_frame_w( 'tpl.shortlistDrawer.notAnOrder' ) ) . '</p></div></div></div>'
 	. '<div role="status" aria-live="polite" data-afd="Toast" data-afd-i="0"><div class="ad-toast" hidden=""></div></div></div>';
 echo $afoideli_frame_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.

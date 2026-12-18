@@ -311,6 +311,9 @@ function afoideli_sancol_dress( $cards, $lang ) {
 				$photos[ (string) $choice ] = array( afoideli_family_media( (string) $photo[0] ), (int) ( $photo[1] ?? 0 ), (int) ( $photo[2] ?? 0 ), (string) ( $photo[3] ?? '' ) );
 			}
 		}
+		$card['choices'] = (array) ( $card['choices'] ?? array() );
+		$parts = array_map( 'afoideli_sanprod_part_of', (array) ( $card['materials'] ?? array() ) );
+		$card['parts'] = array_values( array_intersect_key( AFOIDELI_SANPROD_KEYS, array_flip( $parts ) ) );
 		$card['photo_map'] = $photos;
 		$card['ref_map']   = array();
 		foreach ( (array) ( $card['refs'] ?? array() ) as $choice => $ref ) {

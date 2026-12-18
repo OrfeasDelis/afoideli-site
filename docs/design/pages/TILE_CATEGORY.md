@@ -1,5 +1,13 @@
 # Tiles category page
 
+## Catalogue update (D-124)
+
+Use the collections and products tabs for room photography and individual materials. Recall the current tab on a
+fresh category visit in the same session. Reflect active choices in the address, restore them on return and
+offer only meaningful refinements. Keep the chosen tile compatible across finish and format.
+
+The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+
 ## Visibility update (D-123)
 
 Offer colour, size and surface beside the full filters. Show the applied count and removable choices and return

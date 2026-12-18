@@ -296,7 +296,7 @@ function afoideli_ps_general_picture( $record, $finishes, $lang ) {
  * @param array  $record   The product record.
  * @param array  $finishes afoideli_ps_finishes().
  * @param string $lang     "el" or "en".
- * @return array{columns: array, rows: array, more: array}
+ * @return array{columns: array, rows: array, uses: array, more: array}
  */
 function afoideli_ps_facts( $record, $finishes, $lang ) {
 	$labels  = afoideli_ps_labels( $lang );
@@ -323,6 +323,12 @@ function afoideli_ps_facts( $record, $finishes, $lang ) {
 	}
 	$surface_key = isset( $facts['Surface'] ) ? 'Surface' : ( isset( $facts['Finish'] ) ? 'Finish' : null );
 	$surface     = null !== $surface_key ? $facts[ $surface_key ]['value'] : '';
+	// Keep longer finish notes in the disclosure and use a printed size even when no format row exists.
+	if ( mb_strlen( $surface, 'UTF-8' ) > 48 ) {
+		$surface     = '';
+		$surface_key = null;
+	}
+	$size_label = $labels['size'];
 
 	$rows = array();
 	foreach ( $formats as $at => $format ) {
@@ -336,9 +342,17 @@ function afoideli_ps_facts( $record, $finishes, $lang ) {
 			'surface'   => $surface,
 		);
 	}
-	$taken = array( 'Size', 'Sizes', 'Surface', 'Finish' );
+	$taken = array( 'Size', 'Sizes', $surface_key );
 	if ( array() === $rows ) {
-		$size      = $facts['Size']['value'] ?? ( $facts['Sizes']['value'] ?? '' );
+		$size = '';
+		foreach ( array( 'Size', 'Sizes', 'Dimensions', 'Real size', 'Nominal size' ) as $key ) {
+			if ( '' !== ( $facts[ $key ]['value'] ?? '' ) ) {
+				$size       = $facts[ $key ]['value'];
+				$size_label = $facts[ $key ]['label'] ?: $labels['size'];
+				$taken[]    = $key;
+				break;
+			}
+		}
 		$thickness = $facts['Thickness']['value'] ?? '';
 		if ( '' !== $size || '' !== $thickness || '' !== $surface ) {
 			$rows[]  = array(
@@ -361,7 +375,7 @@ function afoideli_ps_facts( $record, $finishes, $lang ) {
 
 	$columns = array();
 	foreach ( array(
-		'size'      => $labels['size'],
+		'size'      => $size_label,
 		'thickness' => $labels['thickness'],
 		'surface'   => null !== $surface_key ? $facts[ $surface_key ]['label'] : '',
 	) as $key => $label ) {
@@ -377,14 +391,20 @@ function afoideli_ps_facts( $record, $finishes, $lang ) {
 	}
 
 	$more = array();
+	$uses = array();
 	foreach ( $facts as $key => $fact ) {
 		if ( ! in_array( $key, $taken, true ) && '' !== $fact['label'] && '' !== $fact['value'] ) {
-			$more[] = $fact;
+			if ( in_array( $key, array( 'Use', 'Intended use' ), true ) ) {
+				$uses[] = $fact;
+			} else {
+				$more[] = $fact;
+			}
 		}
 	}
 	return array(
 		'columns' => $columns,
 		'rows'    => $rows,
+		'uses'    => $uses,
 		'more'    => $more,
 	);
 }
@@ -495,6 +515,7 @@ function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 		'legend'    => sprintf( $labels['legend'], $brand['name'] ),
 		'notice'    => null !== $selection && $selection['notice'] && null !== $first ? sprintf( $labels['not_found'], $first['name'] ) : '',
 	);
+	$model['note']   = afoideli_family_product_note( $model['summary'], array( $name, $model['type'], $name . ' ' . $model['type'] ) );
 	$model['guides'] = afoideli_ps_guides( $model );
 	$model['room']   = afoideli_ps_room( $model, $lang, $prefix );
 	$model['files'] = null !== $coll && null !== $coll['path'] && ( array() !== (array) ( $collection['downloads'] ?? array() ) || is_array( $collection['technical'] ?? null ) ) ? $coll['path'] . '#documents' : null;

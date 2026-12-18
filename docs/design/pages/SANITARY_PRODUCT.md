@@ -1,5 +1,13 @@
 # The sanitary product page
 
+## Catalogue update (D-124)
+
+Keep measurements, selected finishes and use constraints near the product. Preserve a part selected before entry
+without silently choosing the other part. Save and reopen the same configuration. Show the full breadcrumb on
+request on a narrow paired product. Put secondary technical facts in an accessible disclosure.
+
+The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+
 ## Visibility update (D-123)
 
 On phones, give each configured part of a paired product its own labelled shortcut. Show the selected sample

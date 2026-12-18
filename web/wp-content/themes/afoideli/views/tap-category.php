@@ -54,9 +54,7 @@ foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
 <header class="tcat-intro">
 	<div class="tcat-heading">
 		<h1 class="ad-h1"><?php echo esc_html( $afoideli_tcat_m['name'] ); ?></h1>
-		<?php if ( '' !== $afoideli_tcat_m['intro'] ) : ?>
-		<p class="ad-body-lg"><?php echo wp_kses( sprintf( esc_html( $afoideli_tcat_m['intro'] ), afoideli_family_series( $afoideli_tcat_brands, $afoideli_tcat_l['and'] ) ), array( 'a' => array( 'href' => true ) ) ); ?></p>
-		<?php endif; ?>
+		<noscript><p><?php echo wp_kses( afoideli_family_series( $afoideli_tcat_brands, $afoideli_tcat_l['and'] ), array( 'a' => array( 'href' => true ) ) ); ?></p></noscript>
 	</div>
 	<?php if ( array() !== $afoideli_tcat_m['uses'] ) : ?>
 	<div class="tcat-uses tcat-js" role="group" aria-label="<?php echo esc_attr( $afoideli_tcat_l['uses'] ); ?>">
@@ -72,8 +70,8 @@ foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
 <div class="listing-bar">
 <div class="tcat-tools tcat-js">
 	<div class="tcat-views" role="tablist" aria-label="<?php echo esc_attr( $afoideli_tcat_l['views'] ); ?>">
-		<button type="button" id="by-collection" role="tab" aria-selected="true" aria-controls="collections"><?php echo esc_html( $afoideli_tcat_l['collections'] ); ?> <span class="ad-caption"><?php echo esc_html( (string) $afoideli_tcat_v['collection']['total'] ); ?></span></button>
-		<button type="button" id="by-product" role="tab" aria-selected="false" aria-controls="products" tabindex="-1"><?php echo esc_html( $afoideli_tcat_l['products'] ); ?> <span class="ad-caption"><?php echo esc_html( (string) $afoideli_tcat_v['product']['total'] ); ?></span></button>
+		<button type="button" id="by-collection" role="tab" title="<?php echo esc_attr( 'en' === $afoideli_tcat_m['lang'] ? 'Inspiration · Collections' : 'Έμπνευση · Συλλογές' ); ?>" aria-selected="true" aria-controls="collections"><?php echo esc_html( $afoideli_tcat_l['collections'] ); ?> <span class="ad-caption"><?php echo esc_html( (string) $afoideli_tcat_v['collection']['total'] ); ?></span></button>
+		<button type="button" id="by-product" role="tab" title="<?php echo esc_attr( 'en' === $afoideli_tcat_m['lang'] ? 'Products · Details' : 'Προϊόντα · Λεπτομέρειες' ); ?>" aria-selected="false" aria-controls="products" tabindex="-1"><?php echo esc_html( $afoideli_tcat_l['products'] ); ?> <span class="ad-caption"><?php echo esc_html( (string) $afoideli_tcat_v['product']['total'] ); ?></span></button>
 	</div>
 	<button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="criteria"><?php echo esc_html( $afoideli_tcat_l['filters'] ); ?><small data-filter-count></small></button>
 </div>

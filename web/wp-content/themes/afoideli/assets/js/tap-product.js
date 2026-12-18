@@ -135,7 +135,7 @@
     img.src = picture.src;
   }
 
-  /** The line a copy, a request and a file request carry: «Fantini Nostromo · <type> · <projection> · <finish> · <codes>». */
+  /** The selection's copyable line: «Fantini Nostromo · <type> · <projection> · <finish> · <codes>». */
   function describe(choice) {
     const code = choice === null ? data.name || "" : choice.code;
     const codes = [code, built].filter(Boolean).join(" + ");
@@ -272,41 +272,16 @@
 
   // ---------------------------------------------------------------------------------------------- the request band
 
-  /**
-   * Attaches the product in its finish to the band and adds the lines to the visitor's own message. One choice per
-   * product: a chip of this product in another finish, and the lines this page wrote for it, are replaced; whatever the
-   * visitor typed stays as it is. The written lines end with a line break, so that typing starts on a line of its own.
-   * Never sends.
-   */
-  const written = new Set();
-  function enquire(lines, focus = true) {
-    const enquiry = site().enquiry;
-    if (!enquiry || typeof enquiry.prefill !== "function") return;
-    const { href, chip, line } = selection;
-    const own = "choice:" + (data.path || "") + "?";
-    for (const form of Array.isArray(enquiry.forms) ? enquiry.forms : []) {
-      const context = form && form.state && Array.isArray(form.state.context) ? form.state.context : [];
-      const stale = context.map((item, index) => ({ item, index })).filter(({ item }) => typeof item.id === "string" && item.id.startsWith(own) && item.id !== "choice:" + href);
-      if (stale.length === 0) continue;
-      const band = d.querySelector('#enquiry [data-afd="LiveEnquiryForm"]');
-      const buttons = band === null ? [] : Array.from(band.querySelectorAll(".site-enquiry__about .ad-chiprow > li > button"));
-      // The band removes a chip when its button is pressed; from the last, so that the places of the others stand.
-      for (const { index } of stale.reverse()) if (buttons[index]) buttons[index].click();
-    }
-    enquiry.prefill({ type: "info", focus, context: [{ id: "choice:" + href, href, label: chip }] });
-    const field = d.querySelector('#enquiry textarea[name="message"]');
-    if (field === null) return;
-    const additions = [line, ...lines].filter(Boolean);
-    const present = field.value.split("\n");
-    // The same request again changes nothing.
-    if (additions.length === written.size && additions.every((text) => written.has(text) && present.includes(text))) return;
-    const kept = present.filter((text) => !written.has(text));
-    written.clear();
-    for (const text of additions) written.add(text);
-    const typed = kept.join("\n").replace(/\n+$/u, "");
-    field.value = (typed ? typed + "\n" : "") + additions.join("\n") + "\n";
-    field.dispatchEvent(new Event("input", { bubbles: true }));
+  // The server identifies the codes from the URL. Requested files have their own removable entries.
+  function enquire(notes, focus = true) {
+    const { href, chip } = selection;
+    site().enquiry?.prefill({ type: focus ? "info" : undefined, focus, replace: true, notes, context: [{ id: "choice:" + href, href, label: chip }] });
   }
+  // Update a request already made for this model. Do not reattach one the visitor removed.
+  for (const radio of radios) radio.addEventListener("change", () => {
+    const attached = site().enquiry?.forms?.some(form => form.state.context.some(item => item.kind === "choice" && item.href?.split("?")[0] === data.path));
+    if (attached) enquire([], false);
+  });
   const ask = one(".tp-ask");
   if (ask !== null) {
     ask.addEventListener("click", (e) => {
@@ -365,7 +340,7 @@
         wanted.map((input) => {
           const row = input.closest("label");
           const kind = read(one(".type-caption", row));
-          return selection.codes + " · " + read(one(".tp-file-name", row)) + (kind ? " (" + kind + ")" : "");
+          return read(one(".tp-file-name", row)) + (kind ? " (" + kind + ")" : "");
         }),
       );
     });

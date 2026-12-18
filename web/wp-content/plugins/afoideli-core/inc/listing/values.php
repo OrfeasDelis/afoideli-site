@@ -135,6 +135,21 @@ function afoideli_listing_picture( array $record, string $lang ): array {
 }
 
 /**
+ * The collection view shows the range in use. Use an approved, localised room photograph
+ * where available. Product cards always use their own pictures, even in the same list.
+ */
+function afoideli_listing_room_picture( array $record, string $lang ): array {
+	$hero = $record['media']['hero'] ?? null;
+	if ( is_array( $hero ) && 'cleared' === ( $hero['rights'] ?? '' )
+		&& is_string( $hero['src'] ?? null ) && '' !== trim( $hero['src'] )
+		&& '' !== trim( afoideli_listing_text( $hero['alt'] ?? '', $lang ) )
+		&& (int) ( $hero['width'] ?? 0 ) > 0 && (int) ( $hero['height'] ?? 0 ) > 0 ) {
+		$record['media']['card'] = $hero;
+	}
+	return afoideli_listing_picture( $record, $lang );
+}
+
+/**
  * The stable id of a choice of a filter group: the same on every page, in every build and for every visitor, so that a
  * selection survives a new import and a saved address. 48 bits of a hash of the family, the language, the group and
  * the value's key.

@@ -269,7 +269,7 @@ endforeach;
 								<thead><tr><th scope="col"><?php echo esc_html( $afoideli_tp_l['finish'] ); ?></th><th scope="col"><?php echo esc_html( $afoideli_tp_item['code_head'] ); ?></th></tr></thead>
 								<tbody>
 					<?php foreach ( $afoideli_tp_item['finishes'] as $afoideli_tp_option ) : ?>
-									<tr data-finish="<?php echo esc_attr( $afoideli_tp_option['id'] ); ?>"><th scope="row"><?php echo esc_html( $afoideli_tp_option['name'] ); ?></th><td><?php echo esc_html( $afoideli_tp_option['code'] ); ?></td></tr>
+									<tr data-finish="<?php echo esc_attr( $afoideli_tp_option['id'] ); ?>"<?php echo '' === $afoideli_tp_option['photo'] ? '' : ' data-photo="' . esc_attr( $afoideli_tp_option['photo'] ) . '"'; ?>><th scope="row"><?php echo esc_html( $afoideli_tp_option['name'] ); ?></th><td><?php echo esc_html( $afoideli_tp_option['code'] ); ?></td></tr>
 					<?php endforeach; ?>
 								</tbody>
 							</table>

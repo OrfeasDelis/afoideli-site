@@ -73,6 +73,7 @@ function afoideli_sanprod_labels( $lang ) {
 		'copy'            => 'Αντιγραφή κωδικού',
 		'copied'          => 'Αντιγράφηκε',
 		'design'          => 'Σχεδιασμός',
+		'specs'           => 'Τεχνικά χαρακτηριστικά',
 		'finish'          => 'Φινίρισμα',
 		'names'           => 'Ονόματα',
 		'not_found'       => 'Δεν βρέθηκε το φινίρισμα του συνδέσμου. Επιλέξτε από τα παρακάτω.',
@@ -109,6 +110,7 @@ function afoideli_sanprod_labels( $lang ) {
 		'copy'            => 'Copy code',
 		'copied'          => 'Copied',
 		'design'          => 'Design',
+		'specs'           => 'Specifications',
 		'finish'          => 'Finish',
 		'names'           => 'Names',
 		'not_found'       => 'The linked finish was not found. Choose a finish below.',
@@ -182,7 +184,7 @@ function afoideli_sanprod_find( $slug ) {
  * @return array<string, string[]> Key → values, for the keys present.
  */
 function afoideli_sanprod_query() {
-	return afoideli_family_query( array_merge( array( 'fin' ), array_values( AFOIDELI_SANPROD_KEYS ) ), true );
+	return afoideli_family_query( array_merge( array( 'fin', 'sel' ), array_values( AFOIDELI_SANPROD_KEYS ) ), true );
 }
 
 // ------------------------------------------------------------------------------------------------- the page
@@ -494,6 +496,10 @@ function afoideli_sanprod_selection( $palettes, $shown, $asked ) {
 			continue;
 		}
 		$values = $asked[ $palette['key'] ] ?? array();
+		// Collection cards can specify one part without selecting its partner on the visitor's behalf.
+		if ( count( $palettes ) > 1 && array( 'part' ) === ( $asked['sel'] ?? null ) && array() === $values ) {
+			continue;
+		}
 		if ( 1 === count( $values ) && in_array( $values[0], $ids, true ) ) {
 			$chosen[ $palette['part'] ] = $values[0];
 			continue;
@@ -652,7 +658,7 @@ function afoideli_sanprod_preview( $record, $parts, $lang ) {
  * @param string $designer The collection's designer, or "".
  * @param string $lang     "el" or "en".
  * @param array  $labels   afoideli_sanprod_labels().
- * @return array{facts: array<int, array>, code: string, notes: string[], features: string[]}
+ * @return array{facts: array, primary: array, technical: array, code: string, notes: string[], features: string[]}
  */
 function afoideli_sanprod_facts( $record, $designer, $lang, $labels ) {
 	if ( function_exists( 'afoideli_listing_family' ) ) {
@@ -686,6 +692,9 @@ function afoideli_sanprod_facts( $record, $designer, $lang, $labels ) {
 			'code'  => true,
 		);
 	}
+	// Keep the full set in record order for the description. At a glance show only sizes and the active code.
+	$primary   = $facts;
+	$technical = array();
 	foreach ( is_array( $record['keyFacts'] ?? null ) ? $record['keyFacts'] : array() as $at => $row ) {
 		if ( in_array( $at, $used, true ) || ! is_array( $row ) ) {
 			continue;
@@ -700,11 +709,17 @@ function afoideli_sanprod_facts( $record, $designer, $lang, $labels ) {
 			$notes[] = $value;
 			continue;
 		}
-		$facts[] = array(
+		$entry = array(
 			'label' => $label,
 			'value' => $value,
 			'code'  => false,
 		);
+		$facts[] = $entry;
+		if ( in_array( $english, array( 'size', 'dimensions', 'cabinet dimensions', 'width', 'height', 'depth', 'diameter', 'length' ), true ) ) {
+			$primary[] = $entry;
+		} else {
+			$technical[] = $entry;
+		}
 	}
 	if ( '' !== $designer ) {
 		$facts[] = array(
@@ -721,10 +736,12 @@ function afoideli_sanprod_facts( $record, $designer, $lang, $labels ) {
 		}
 	}
 	return array(
-		'facts'    => $facts,
-		'code'     => $codes[0],
-		'notes'    => $notes,
-		'features' => $features,
+		'facts'     => $facts,
+		'primary'   => $primary,
+		'technical' => $technical,
+		'code'      => $codes[0],
+		'notes'     => $notes,
+		'features'  => $features,
 	);
 }
 
@@ -910,12 +927,31 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 		if ( isset( $chosen[ $palette['part'] ] ) ) {
 			$query[ $palette['key'] ] = $chosen[ $palette['part'] ];
 			$names[]                  = $by_id[ $chosen[ $palette['part'] ] ]['name'];
+		} else {
+			$names[] = 'el' === $lang ? 'Επιλέξτε' : 'Choose';
 		}
+	}
+	if ( count( $query ) > 0 && count( $query ) < count( $palettes ) ) {
+		$query['sel'] = 'part';
 	}
 	// The code the page opens on: the chosen finish's own, where it has one, else the product's.
 	$facts = afoideli_sanprod_facts( $record, $designer, $lang, $labels );
 	$first = isset( $chosen[''] ) ? $by_id[ $chosen[''] ] : null;
 	$code  = null !== $first && '' !== $first['code'] ? $first['code'] : $facts['code'];
+
+	// A repeated collection credit belongs below the choices. Keep any original note about the piece.
+	$summary = trim( afoideli_family_text( $record['summary'] ?? '', $lang ) );
+	$note    = $summary;
+	if ( '' !== $designer && null !== $coll && '' !== $coll['name'] ) {
+		$credit = 'en' === $lang ? 'from the ' . $coll['name'] . ' collection by ' . $designer : 'της συλλογής ' . $coll['name'] . ' του ' . $designer;
+		$note   = preg_replace( '/,?\s+' . preg_quote( $credit, '/' ) . '\.?$/iu', '.', $note );
+	}
+	if ( count( $finishes ) > 1 ) {
+		$note = preg_replace( '/,?\s+(?:available (?:on|in) different finishes|σε διάφορα φινιρίσματα)\.?$/iu', '.', $note );
+	}
+	$note = afoideli_family_product_note( $note, array_merge( array( $lead, $type, $line ), $facts['features'] ) );
+	// A single short fitting option, such as a left or right cabinet, needs no extra disclosure.
+	$inline_feature = '' === $note && ! $facts['technical'] && 1 === count( $facts['features'] ) && mb_strlen( $facts['features'][0], 'UTF-8' ) <= 80;
 
 	$card_picture = afoideli_sanprod_picture( $record['media']['card'] ?? null, $lang );
 	$model        = array(
@@ -931,12 +967,17 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 		'path'            => $path,
 		'brand'           => $brand,
 		'coll'            => $coll,
-		'summary'         => trim( afoideli_family_text( $record['summary'] ?? '', $lang ) ),
+		'summary'         => $summary,
+		'note'            => $note,
+		'designer'        => $designer,
 		'facts'           => $facts['facts'],
+		'primary'         => $facts['primary'],
+		'technical'       => $facts['technical'],
 		'code'            => $code,
 		'base_code'       => $facts['code'],
 		'notes'           => $facts['notes'],
-		'features'        => $facts['features'],
+		'option'          => $inline_feature ? $facts['features'][0] : '',
+		'features'        => $inline_feature ? array() : $facts['features'],
 		'parted'          => $parted,
 		'parts'           => $parts,
 		'palettes'        => $palettes,
@@ -1111,7 +1152,7 @@ function afoideli_sanprod_structured_data( $model, $description, $canonical, $pi
  * before the sanitary collection's resolver, which names the page without one): the piece in its finish, `?fin=<id>`,
  * «Ceramica Cielo Itaca wall-hung - rimless · Agave», with the finish's own code where it has one; or, of a piece of
  * several parts, in one finish of each, `?bas=…&cab=…`, «… · Avena / Rovere sbiancato», in Greek as the pack's answers
- * are. A query of any other shape names nothing: nothing is repaired.
+ * are. Only an explicit sel=part may leave a component undecided. Resolve all supplied ids against this record.
  *
  * @param string      $greek   The page's Greek path, without query: "/products/<slug>".
  * @param string|null $query   The query as it came, without "?"; null for none.
@@ -1134,8 +1175,13 @@ function afoideli_sanprod_enquiry_resolve( $greek, $query, $english ) {
 		$parts[ $finish['part'] ] = true;
 	}
 	$keys = count( $parts ) > 1 ? array_intersect_key( AFOIDELI_SANPROD_KEYS, $parts ) : array( '' => 'fin' );
-	$given = array();
+	$given   = array();
+	$partial = false;
 	foreach ( explode( '&', $query ) as $pair ) {
+		if ( 'sel=part' === $pair && ! $partial ) {
+			$partial = true;
+			continue;
+		}
 		$bits = explode( '=', $pair, 2 );
 		$key  = urldecode( $bits[0] );
 		$part = array_search( $key, $keys, true );
@@ -1144,13 +1190,18 @@ function afoideli_sanprod_enquiry_resolve( $greek, $query, $english ) {
 		}
 		$given[ $part ] = urldecode( $bits[1] );
 	}
-	if ( count( $given ) !== count( $keys ) ) {
+	if ( array() === $given || $partial !== ( count( $given ) < count( $keys ) ) ) {
 		return false;
 	}
+	$labels = afoideli_sanprod_labels( 'el' );
 	$names = array();
 	$code  = '';
 	$canon = array();
 	foreach ( $keys as $part => $key ) {
+		if ( ! isset( $given[ $part ] ) ) {
+			$names[] = $labels[ $part ] . ' · χωρίς επιλογή';
+			continue;
+		}
 		$hit = null;
 		foreach ( $finishes as $finish ) {
 			if ( $finish['id'] === $given[ $part ] && ( '' === $part || $part === $finish['part'] ) ) {
@@ -1161,11 +1212,14 @@ function afoideli_sanprod_enquiry_resolve( $greek, $query, $english ) {
 		if ( null === $hit ) {
 			return false;
 		}
-		$names[]       = $hit['name'];
+		$names[]       = $partial ? $labels[ $part ] . ' · ' . $hit['name'] : $hit['name'];
 		$canon[ $key ] = $hit['id'];
 		if ( '' === $part ) {
 			$code = $hit['code'];
 		}
+	}
+	if ( $partial ) {
+		$canon['sel'] = 'part';
 	}
 	$maker = function_exists( 'afoideli_sancol_maker_name' ) ? afoideli_sancol_maker_name( (string) ( $record['brand'] ?? '' ) ) : (string) ( $record['brand'] ?? '' );
 	return array(

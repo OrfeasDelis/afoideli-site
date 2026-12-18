@@ -1,5 +1,13 @@
 # Tile collection page
 
+## Catalogue update (D-124)
+
+Use the shared disclosure and grid controls and keep the save plus distinct. Carry the selected article and its
+dimensions into a sample or information request. Show one editable request summary and keep the message
+separate.
+
+The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+
 ## Visibility update (D-123)
 
 Use the shared catalogue sizes and contrast on comparison details. Keep code, finish, save and enquiry actions

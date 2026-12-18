@@ -2,9 +2,9 @@
   "id": "tap-product",
   "title": "Tap product page",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-15",
-  "decision": "D-123",
+  "decision": "D-124",
   "specification": "docs/design/pages/TAP_PRODUCT.md",
   "records": {
     "type": "product",
@@ -144,16 +144,20 @@
     "tests": [
       "tests/wp/corpus.mjs",
       "tests/content/integrity.test.ts",
-      "tests/browser/mobile.mjs"
+      "tests/browser/mobile.mjs",
+      "tests/browser/hierarchy.mjs",
+      "tests/browser/shortlist.mjs",
+      "tests/browser/enquiries.mjs",
+      "tests/browser/selection-flow.mjs"
     ]
   },
   "pins": {
-    "docs/locks/tap-product.md": "6d92cf4a52cf62ed62875a0a020fe4f77bf78f72509d9172ceb51820323d25da",
-    "docs/design/pages/TAP_PRODUCT.md": "d1efc7f5477d3e697a2241998dcd17a78109b05987b04b948c87985509d2fe11",
-    "web/wp-content/themes/afoideli/inc/tap-product.php": "5a6b6a9e340755f07feff596170ee0a9f37ee027e398d97246cf07fda2ec52f1",
-    "web/wp-content/themes/afoideli/views/tap-product.php": "36b2afcde3b598d4905cbd538eb8f748859ea06d5ea5c2451c08017eaa55fe5a",
-    "web/wp-content/themes/afoideli/assets/css/tap-product.css": "a50c9c7d65cb3325f3870514f302fb339d68220c4564140572cc8f211e3f877f",
-    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "9149f7bc7893a9799411155cf189aa53924af5907333515b441c72cf8a6a14ea"
+    "docs/locks/tap-product.md": "9601e720abcb42cf0a2abfb52797f78f2add917e4610704e9937c3a221b0d838",
+    "docs/design/pages/TAP_PRODUCT.md": "fb949bf2b9590d41e0e2aec066bf879af8b8531f1e673f64064c597c2cdf8921",
+    "web/wp-content/themes/afoideli/inc/tap-product.php": "ebab876badcede4f76da839eab519c47b1d69dd0ca7b56cb66d2468b16bfb15f",
+    "web/wp-content/themes/afoideli/views/tap-product.php": "d52e067f137d828b6cc2b38daa7b7532109ced7f398aa08d81a22f29ce939aaf",
+    "web/wp-content/themes/afoideli/assets/css/tap-product.css": "f3ac7f83a0c0bd1afca79d327336e8be86df56d05d9faf83579ef64321398982",
+    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "62c8bae0b1ef39b0696430cd1a5970b9ea107cf8c518f8b73afb84d5ea59e2c1"
   },
   "history": [
     {
@@ -185,6 +189,12 @@
       "date": "2026-12-19",
       "decision": "D-123",
       "note": "Consistent actions and exact saved tap finishes"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-19",
+      "decision": "D-124",
+      "note": "Selected tap finish, measurements and secondary details"
     }
   ]
 }

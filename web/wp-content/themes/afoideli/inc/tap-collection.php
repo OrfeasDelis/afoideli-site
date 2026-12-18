@@ -561,22 +561,24 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 		$images  = is_array( $product['gallery'] ?? null ) ? $product['gallery'] : array();
 		$shown   = '';
 		foreach ( is_array( $product['finishes'] ?? null ) ? $product['finishes'] : array() as $finish ) {
-			if ( ! is_array( $finish ) || ! is_string( $finish['id'] ?? null ) || '' === $finish['id'] ) {
+			if ( ! is_array( $finish ) || ! is_string( $finish['id'] ?? null ) || '' === $finish['id'] || ! empty( $finish['separate'] ) || 'documented' !== ( $finish['status'] ?? 'documented' ) ) {
 				continue;
 			}
 			$label = afoideli_family_text( $finish['name'] ?? '', $lang );
 			if ( isset( $names[ $finish['id'] ] ) ) {
 				$label = $names[ $finish['id'] ];
 			}
+			$image = $finish['image'] ?? null;
+			$photo = is_int( $image ) ? ( $images[ $image ]['src'] ?? '' ) : '';
 			$options[] = array(
 				'id'      => $finish['id'],
+				'photo'   => $photo !== ( $card['src'] ?? '' ) && is_string( $photo ) && str_starts_with( $photo, '/media/' ) ? $photo : '',
 				'name'    => '' !== $label ? $label : $finish['id'],
 				'code'    => afoideli_family_text( $finish['note'] ?? '', $lang ),
 				'code_el' => afoideli_family_text( $finish['note'] ?? '', 'el' ),
 			);
 			// The finish of the card's picture: the finish whose picture is the card's file.
-			$image = $finish['image'] ?? null;
-			if ( is_int( $image ) && isset( $images[ $image ]['src'] ) && isset( $card['src'] ) && $images[ $image ]['src'] === $card['src'] && '' === $shown ) {
+			if ( '' !== $photo && $photo === ( $card['src'] ?? '' ) && '' === $shown ) {
 				$shown = $finish['id'];
 			}
 		}
@@ -916,7 +918,7 @@ function afoideli_tapcoll_enquiry_resolve( $greek, $query, $english ) {
 		$names[ $finish['id'] ] = $finish['name'];
 	}
 	foreach ( is_array( $product['finishes'] ?? null ) ? $product['finishes'] : array() as $finish ) {
-		if ( ! is_array( $finish ) || ( $finish['id'] ?? null ) !== $asked['fin'] ) {
+		if ( ! is_array( $finish ) || ( $finish['id'] ?? null ) !== $asked['fin'] || ! empty( $finish['separate'] ) || 'documented' !== ( $finish['status'] ?? 'documented' ) ) {
 			continue;
 		}
 		$name  = $names[ $finish['id'] ] ?? afoideli_family_text( $finish['name'] ?? '', 'el' );

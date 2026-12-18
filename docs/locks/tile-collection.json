@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Tile collection page",
   "state": "locked",
-  "version": 10,
+  "version": 11,
   "lockedOn": "2026-12-13",
-  "decision": "D-123",
+  "decision": "D-124",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -218,17 +218,19 @@
     "onDemand": [],
     "tests": [
       "tests/wp/corpus.mjs",
-      "tests/content/integrity.test.ts"
+      "tests/content/integrity.test.ts",
+      "tests/browser/shortlist.mjs",
+      "tests/browser/enquiries.mjs"
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "f1957e00e5664f1133bc85b2bd1160e705ef281244f42406b46abc280f40ff91",
-    "docs/design/pages/TILE_COLLECTION.md": "ad446f36c7d37910c763dc62454bd82c624b1d245a35a03de2e93f5a326968a3",
+    "docs/locks/tile-collection.md": "2551bed8c31b5e90eeeb0ce5a4d51d7dcfe81d820fd95d5db263c2432b3f892a",
+    "docs/design/pages/TILE_COLLECTION.md": "4cbbfae680d347903a92dc3af5b27bc97f0e605c78cdcc62f0de16cc0147dd98",
     "web/wp-content/themes/afoideli/inc/tile-collection.php": "4202c3486e11c0103f9e88aebeb201a53ceb4afbb5411c37bc2e40b30e90e7ba",
     "web/wp-content/themes/afoideli/views/tile-collection.php": "5b9aa5433ffb2852a6a49c5ccf648f901daccc2b0b0c2d43ce4ae4be00843550",
     "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "ee80a079916f5afbbb0a1870cd9a9400e423e0c555e3423994fb6ad0612cb30d",
-    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "39df6290943250d8b0eed0e8e6ec466e04107350d2e33ee88763d951e99fb7e2",
-    "web/wp-content/themes/afoideli/inc/family.php": "84b4e38d3dd82d09f288a6c6ad539df4664e4fc794dec2f452d59f87cbbe3d47"
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "af8ab175247c36789fbb97735cc0fe87efa770833daf7cd914f2676f0e9855d9",
+    "web/wp-content/themes/afoideli/inc/family.php": "df6dcf085ce89d5e32310cac1997d19e115fdb99e5c7b2d48d09a8a5546f2548"
   },
   "history": [
     {
@@ -290,6 +292,12 @@
       "date": "2026-12-19",
       "decision": "D-123",
       "note": "Readable specifications, choice feedback and shared actions"
+    },
+    {
+      "version": 11,
+      "date": "2026-12-19",
+      "decision": "D-124",
+      "note": "Carry selected articles to the list and into an enquiry"
     }
   ]
 }

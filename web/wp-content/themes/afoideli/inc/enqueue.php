@@ -205,6 +205,19 @@ function afoideli_catalogue_style() {
 	if ( afoideli_pack_ready() ) {
 		$file = 'assets/css/catalogue.css';
 		wp_enqueue_style( 'afoideli-catalogue', get_template_directory_uri() . '/' . $file, array( 'afoideli-menu' ), afoideli_asset_version( $file ) );
+
+		$record = afoideli_page();
+		$sheets = array();
+		if ( wp_script_is( 'afoideli-enquiry-form', 'enqueued' ) ) {
+			$sheets[] = 'enquiries';
+		}
+		if ( null !== $record && preg_match( '#^/(?:categories|collections|products)(?:/|$)#', $record['key'] ?? '' ) ) {
+			$sheets[] = 'legacy-catalogue';
+		}
+		foreach ( $sheets as $name ) {
+			$file = 'assets/css/' . $name . '.css';
+			wp_enqueue_style( 'afoideli-' . $name, get_template_directory_uri() . '/' . $file, array( 'afoideli-catalogue' ), afoideli_asset_version( $file ) );
+		}
 	}
 }
 add_action( 'wp_enqueue_scripts', 'afoideli_catalogue_style', 24 );

@@ -280,6 +280,15 @@ function afoideli_ltaps_prepare( $source, string $family ): array {
 			if ( ! $source->published( 'product', $uid, $lang ) ) {
 				continue;
 			}
+			// Keep collection links only when the models agree on a single option id.
+			$set = afoideli_ltaps_set( $record, $lang, $context );
+			if ( '' !== $set ) {
+				foreach ( (array) ( $record['finishes'] ?? array() ) as $finish ) {
+					if ( empty( $finish['separate'] ) && 'documented' === ( $finish['status'] ?? '' ) && ! empty( $finish['id'] ) ) {
+						$context['options'][ $lang ][ $set ][] = array( $finish['name'] ?? '', $finish['id'] );
+					}
+				}
+			}
 			// Share an unambiguous Greek translation across makers that print the same finish.
 			// Keep the maker's original words on product pages and in free-text search.
 			if ( 'el' === $lang ) {
@@ -294,7 +303,6 @@ function afoideli_ltaps_prepare( $source, string $family ): array {
 					}
 				}
 			}
-			$set = afoideli_ltaps_set( $record, $lang, $context );
 			if ( '' !== $set ) {
 				$context['counts'][ $lang ][ $set ] = ( $context['counts'][ $lang ][ $set ] ?? 0 ) + 1;
 			}
@@ -422,6 +430,18 @@ function afoideli_ltaps_terms( string $find, string $reference ): array {
 	return array_map( 'strval', array_keys( $terms ) );
 }
 
+/** One finish label for the option index and all its links. */
+function afoideli_ltaps_finish_text( $name, string $lang, array $context ): string {
+	$text = trim( afoideli_listing_text( $name, $lang ) );
+	if ( 'el' === $lang && '' !== $text && ! preg_match( '/\p{Greek}/u', $text ) ) {
+		$names = $context['finish_names'][ afoideli_listing_value_key( $text ) ] ?? array();
+		if ( 1 === count( $names ) ) {
+			$text = (string) array_key_first( $names );
+		}
+	}
+	return $text;
+}
+
 /**
  * A record as a card of the taps category in a language, or null when it is not one of its cards.
  *
@@ -444,8 +464,18 @@ function afoideli_ltaps_project( string $kind, array $record, string $lang, arra
 		if ( AFOIDELI_LTAPS_CATEGORY !== ( $record['category'] ?? null ) ) {
 			return null;
 		}
+		$links   = array();
+		$colours = array_column( (array) ( $record['colours'] ?? array() ), 'id' );
+		foreach ( $context['options'][ $lang ][ $uid ] ?? array() as $pair ) {
+			$text = afoideli_ltaps_finish_text( $pair[0], $lang, $context );
+			$id   = afoideli_listing_choice_id( $context['family'], $lang, 'finish', afoideli_listing_value_key( $text ) );
+			if ( in_array( $pair[1], $colours, true ) ) {
+				$links[ $id ][ $pair[1] ] = array( $text, '' );
+			}
+		}
 		return array(
 			'card'   => array(
+				'links'    => $links,
 				'id'       => $uid,
 				'name'     => $name,
 				'brand'    => array(
@@ -454,7 +484,7 @@ function afoideli_ltaps_project( string $kind, array $record, string $lang, arra
 				),
 				'slug'     => $record['slug'],
 				'summary'  => afoideli_listing_text( $record['summary'] ?? '', $lang ),
-				'picture'  => afoideli_listing_picture( $record, $lang ),
+				'picture'  => afoideli_listing_room_picture( $record, $lang ),
 				'count'    => (int) ( $context['counts'][ $lang ][ $uid ] ?? 0 ),
 				'finishes' => afoideli_ltaps_fact( $record, array( 'finishes' ), $lang ),
 				'designer' => afoideli_ltaps_fact( $record, array( 'designer' ), $lang ),
@@ -492,37 +522,41 @@ function afoideli_ltaps_project( string $kind, array $record, string $lang, arra
 	foreach ( $uses as $use ) {
 		$row['use'][] = array( $use, AFOIDELI_LTAPS_USES[ $use ][ 'en' === $lang ? 'en' : 'el' ], (string) ( $context['uses'][ $lang ][ $use ] ?? '' ) );
 	}
+	$translations = array();
 	// Filter only by a stated value. A wall spout in the title is not a mounting declaration.
 	$type  = trim( afoideli_listing_text( $record['type'] ?? '', $lang ) );
 	$mount = afoideli_ltaps_fact( $record, array( 'mounting', 'installation' ), $lang );
 	foreach ( array( 'type' => $type, 'mount' => $mount ) as $facet => $text ) {
 		if ( '' !== $text ) {
+			$translations[ $facet ][] = afoideli_listing_value_key( $text );
 			$row[ $facet ] = array( array( afoideli_listing_value_key( $text ), $text ) );
 		}
 	}
 	// A maker may repeat a finish for different handle codes. Count the product once for that finish.
 	$finishes = array();
-	foreach ( (array) ( $record['finishes'] ?? array() ) as $finish ) {
+	$links    = array();
+	foreach ( (array) ( $record['finishes'] ?? array() ) as $at => $finish ) {
 		if ( ! empty( $finish['separate'] ) || 'documented' !== ( $finish['status'] ?? '' ) ) {
 			continue;
 		}
-		$text = trim( afoideli_listing_text( $finish['name'] ?? '', $lang ) );
-		if ( 'el' === $lang && '' !== $text && ! preg_match( '/\p{Greek}/u', $text ) ) {
-			$names = $context['finish_names'][ afoideli_listing_value_key( $text ) ] ?? array();
-			if ( 1 === count( $names ) ) {
-				$text = (string) array_key_first( $names );
-			}
-		}
+		$text = afoideli_ltaps_finish_text( $finish['name'] ?? '', $lang, $context );
 		if ( '' !== $text ) {
 			$key              = afoideli_listing_value_key( $text );
 			$finishes[ $key ] = array( $key, $text );
+			$translations['finish'][ $at ] = $key;
+			if ( ! empty( $finish['id'] ) ) {
+				$id = afoideli_listing_choice_id( $context['family'], $lang, 'finish', $key );
+				$links[ $id ][ $finish['id'] ] = array( $text, $finish['swatch'] ?? '' );
+			}
 		}
 	}
 	if ( $finishes ) {
 		$row['finish'] = array_values( $finishes );
 	}
 	return array(
+		'translations' => $translations,
 		'card'   => array(
+			'links'     => $links,
 			'id'        => $uid,
 			'name'      => $name,
 			'reference' => $reference,
@@ -584,7 +618,7 @@ function afoideli_ltaps_set_order( array $context, string $lang ): array {
 return array(
 	'family'    => 'tap-category',
 	'category'  => AFOIDELI_LTAPS_CATEGORY,
-	'version'   => 2,
+	'version'   => 3,
 	'page_type' => 'category',
 	'kinds'     => array(
 		'collection' => 'collection',
@@ -646,8 +680,8 @@ return array(
 	// The record fields the mapping reads: `npm run locks:check` holds them against the schemas and the family's lock.
 	'reads'     => array(
 		'brand'      => array( 'name', 'slug' ),
-		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'order', 'summary', 'media.card', 'keyFacts[].label', 'keyFacts[].value' ),
-		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'use', 'order', 'imageMode', 'media.card', 'finishes[].name', 'finishes[].note', 'finishes[].status', 'finishes[].separate', 'keyFacts[].label', 'keyFacts[].value' ),
+		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'order', 'summary', 'media.card', 'colours[].id', 'media.hero', 'keyFacts[].label', 'keyFacts[].value' ),
+		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'use', 'order', 'imageMode', 'media.card', 'finishes[].name', 'finishes[].note', 'finishes[].status', 'finishes[].id', 'finishes[].swatch', 'finishes[].separate', 'keyFacts[].label', 'keyFacts[].value' ),
 	),
 	'prepare'   => 'afoideli_ltaps_prepare',
 	'project'   => 'afoideli_ltaps_project',

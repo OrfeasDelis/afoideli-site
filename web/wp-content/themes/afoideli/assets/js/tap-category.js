@@ -414,6 +414,7 @@
     panels[i].querySelector("h2").classList.add("ad-sr");
     tab.addEventListener("click", () => {
       view = i;
+      client.prefer(lists[i].kind);
       render();
     });
     tab.addEventListener("keydown", event => {
@@ -511,11 +512,19 @@
       collections: collections.cards.length,
       filtered,
       y: window.scrollY
-    });
+    }, selection(), lists[view].kind);
   }
 
   // Back from a card's page, or a reload: the selection, the view and the opened rows of this history entry.
-  async function restore(saved) {
+  async function restore(saved, fresh) {
+    if (fresh) {
+      const selected = saved.chosen;
+      saved.view = lists.findIndex(list => list.kind === saved.view);
+      saved.uses = uses.filter(button => selected.use?.some(([id]) => id === button.dataset.choice)).map(button => button.dataset.use);
+      saved.makers = selected.maker?.map(([id]) => id);
+      saved.set = selected.set?.[0];
+      saved.facets = selected;
+    }
     for (const button of uses) button.setAttribute("aria-pressed", String((saved.uses || []).includes(button.dataset.use)));
     for (const box of brands) box.checked = (saved.makers || []).includes(box.value);
     if (series && Array.isArray(saved.set)) {
@@ -553,13 +562,9 @@
   }
 
   root.classList.add("is-ready");
-  const saved = client.load();
-  if (saved) {
-    try { history.scrollRestoration = "manual"; } catch { /* The browser places the page itself. */ }
-    restore(saved);
-  } else {
+  client.start(["use", "maker", "set", ...Object.keys(picks)], lists.map(list => list.kind), restore, () => {
     drawChips();
     render();
-  }
+  }, () => { count.textContent = failed; });
   addEventListener("pagehide", remember);
 })();

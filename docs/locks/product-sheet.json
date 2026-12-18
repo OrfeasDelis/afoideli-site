@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-14",
-  "decision": "D-123",
+  "decision": "D-124",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -124,16 +124,19 @@
     "tests": [
       "tests/wp/corpus.mjs",
       "tests/content/integrity.test.ts",
-      "tests/browser/mobile.mjs"
+      "tests/browser/mobile.mjs",
+      "tests/browser/hierarchy.mjs",
+      "tests/browser/shortlist.mjs",
+      "tests/browser/enquiries.mjs"
     ]
   },
   "pins": {
-    "docs/locks/product-sheet.md": "3621c178416cbf87422ca3d794db55919e50373092b4bb98f330c24a9922636e",
-    "docs/design/pages/PRODUCT_SHEET.md": "92df4972a4e80800a90d1f4f77a65904d440c1f2888e6e0ced9415f427c73258",
-    "web/wp-content/themes/afoideli/inc/product-sheet.php": "8bd76f33bd97abad20464377c874abc833edd8fe1a6e4fd71529adc65f9a511e",
-    "web/wp-content/themes/afoideli/views/product-sheet.php": "045385b99aa9cf3d0129fcc3f49582512eb8e1103da0023f4461535152ab547d",
-    "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "3f85c66ea0a68784d39023efe366d9b61eb07f601639c7d634ba2df037f1f9ec",
-    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "848e8f14e83a3bac6028f83eb2126168a03eb547ec1b62938db63223a1b7ab9a"
+    "docs/locks/product-sheet.md": "9fc166853da11ecfe94a140cf59b98a1afd19783fc721e79c463ad5f46a04b92",
+    "docs/design/pages/PRODUCT_SHEET.md": "469b1c0a9f9a7fb1dff8c4e6d4fded7eb03383e818968eaf09ff3166e430ae66",
+    "web/wp-content/themes/afoideli/inc/product-sheet.php": "36be5a51854e38a9eb71c9166352c9a7245c170aeda2821dc44fc508a6ebdca7",
+    "web/wp-content/themes/afoideli/views/product-sheet.php": "7a6e768327ae7b2216c4cb7fcd3a4a496b78257d6776cacb28a8ef224bb74866",
+    "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "971b587e8f29ffb1be5ee839c89cc96286a6fa612c8f8856b54a5f2b8e871906",
+    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "6f9bf11db82372398373073d3595f83ab2c930601953fe8861a59841b40486dd"
   },
   "history": [
     {
@@ -165,6 +168,12 @@
       "date": "2026-12-19",
       "decision": "D-123",
       "note": "Documented photo or text for missing finish samples"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-19",
+      "decision": "D-124",
+      "note": "Key facts first and optional technical details"
     }
   ]
 }

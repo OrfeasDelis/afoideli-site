@@ -64,21 +64,7 @@
   }
   .ad-page .ic-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-4); }
   .ad-page .ic-picks button { grid-column: 1 / -1; }
-  .ad-page .ic-picks .ic-select { padding-bottom: var(--space-2); }
-  .ad-page .ic-picks .ic-select select { font-size: var(--catalogue-detail); text-overflow: ellipsis; }
 }
-@media (min-width: 400px) {
-  /* Distinguish the grid-size pair from the catalogue's save control. */
-  .tiles-sizes { align-items: center; }
-  .tiles-sizes::before {
-    content: "";
-    width: 14px;
-    height: 14px;
-    background: conic-gradient(currentColor 0 0) 0 0 / 6px 6px space;
-    color: var(--catalogue-muted);
-  }
-}
-
 /* The phone bar already groups the save and enquiry actions. Keep inline navigation as text links. */
 .ad-page :is(.ad-btn--primary[href="#enquiry"], .ic-links a[data-ask], .ad-assist .ad-btn,
   .ps-actions .ps-save, .tp-actions .tp-copy, .tc-tools button[aria-pressed], .ps-actions .ps-copy),
@@ -108,9 +94,6 @@
   padding-inline: var(--space-1);
 }
 .ad-page .ad-form .ad-btnrow button.ad-btn--primary[type=submit] { font-size: var(--catalogue-detail); letter-spacing: .04em; }
-.ad-page .sp-actions:has(.sp-files) > a { position: static; }
-.ad-page .sp-actions .sp-files { flex: 1 1 11rem; }
-.ad-page .sp-actions .sp-files[open] { flex-basis: 100%; }
 .ad-page :is(.tc-tools, .ps-actions, .tp-actions, .sp-actions) { gap: var(--space-2) var(--space-3); flex-wrap: wrap; }
 .ad-page .ad-assist .ad-body-sm { font-size: var(--text-base); max-width: 56ch; color: var(--catalogue-muted); }
 .ad-page .ad-assist .ad-btn { font-weight: var(--weight-semibold); }
@@ -218,5 +201,115 @@
   .tiles .listing-quick button[data-open]:not([data-open=maker]), .tcat .tcat-quick button {
     padding-inline: var(--space-1);
     gap: 2px;
+  }
+}
+/* D-124. A chevron opens a choice. The plus on a photograph saves it. */
+.ad-page :is(.menu-panel.concept .line button, .footer-index .footer-col button i, .visit .service-list button i)::before {
+  content: none;
+}
+.ad-page :is(
+  .menu-panel.concept .line button, .footer-index .footer-col button i, .visit .service-list button i,
+  button[id="menu-toggle"], button.ad-btn[aria-expanded], summary.ad-btn, .tiles-fold, .tcat-quick button,
+  .sanitary .facet-toggle, .finishes > summary, .ic-picks button > span:first-child,
+  .ic-bottom [data-more], .ic-details > summary, .ic-about > summary, .tiles-more button,
+  .sp-names, .catalogue-fold > summary, .nt-facts > summary, .nt-quick, .tp-compare
+)::after {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: none;
+  border: solid currentColor;
+  border-width: 0 1.25px 1.25px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transform-origin: center;
+  vertical-align: middle;
+  transition: transform var(--duration-fast) ease;
+}
+.ad-page :is(button[id="menu-toggle"], .ic-picks button > span:first-child, .sp-names, .tp-compare)::after { margin-left: .55em; }
+.ad-page .menu-panel.concept .line button::after,
+.ad-page .footer-index .footer-col button i::after,
+.ad-page .visit .service-list button i::after {
+  width: 10px;
+  height: 10px;
+}
+.ad-page :is(
+  .menu-panel.concept .line button, button[id="menu-toggle"], button.ad-btn, .tiles-fold, .tcat-quick button,
+  .sanitary .facet-toggle, .ic-bottom [data-more], .sp-names
+)[aria-expanded="true"]::after,
+.ad-page :is(.footer-index .footer-col, .visit .service-list) button[aria-expanded="true"] i::after,
+.ad-page .ic-picks button[aria-expanded="true"] > span:first-child::after,
+.ad-page details:is(.finishes, .ic-details, .ic-about, .catalogue-fold, .nt-facts, .fb-rest)[open] > summary::after,
+.ad-page details[open] > summary.ad-btn::after { transform: translateY(2px) rotate(225deg); }
+.ad-page :is(.nt-facts > summary, .nt-quick) > .ad-icon { display: none; }
+.ad-page .site-main :is(.nt-quick, .tp-compare)[aria-haspopup="dialog"]::after { transform: rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .ad-page :is(button[aria-expanded], summary, button[aria-expanded] i)::after { transition: none; }
+}
+
+/* Below the product choices, use the same keyboard-operable disclosure in every family. */
+.catalogue-fold {
+  min-width: 0;
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+}
+.catalogue-fold[open] { padding-bottom: var(--space-4); }
+.ad-page .catalogue-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: max(44px, var(--size-touch));
+  padding: var(--space-3) var(--space-1) var(--space-3) 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(16px, 1.4vw, 21px);
+  font-weight: var(--weight-regular);
+  letter-spacing: -.02em;
+  line-height: 1.35;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.catalogue-fold > summary::-webkit-details-marker { display: none; }
+.catalogue-fold > summary:focus-visible { outline: var(--border-strong) solid var(--color-focus-ring); }
+.ad-page .catalogue-fold > summary::after { margin-left: auto; }
+.ad-page .catalogue-fold > summary > h2 { font: inherit; margin: 0; letter-spacing: inherit; }
+.ad-page .catalogue-fold > summary span { color: var(--catalogue-muted); font-size: var(--catalogue-detail); }
+
+/* Show the actual grid density. Keep both controls at full touch size. */
+.ad-page .tiles-sizes button::before, #categories .sizes button::before {
+  width: 19px;
+  height: 19px;
+  background: linear-gradient(currentColor, currentColor) 0 0 / 5px 5px space;
+}
+.ad-page .tiles-sizes button:first-child::before, #categories .sizes button:first-child::before {
+  background-size: 8px 8px;
+}
+.ad-page .tiles-sizes button:first-child::after, #categories .sizes button:first-child::after { content: none; }
+
+/* Two views on one control. Give the room photographs breathing room. Leave product facts intact. */
+.ad-page [data-listing] #collections .ad-card--collection .ad-card__desc,
+.ad-page [data-listing] #collections .ad-card--collection .designer { display: none; }
+.ad-page :is(.tcat,.sanitary) #collections .ad-media--4x5 { aspect-ratio: 5 / 4; }
+@media (min-width: 640px) {
+  .ad-page [data-listing] #collections .ad-media--4x5 { aspect-ratio: 5 / 4; }
+  .ad-page :is(.tcat,.sanitary) #collections .ad-media--4x5 { aspect-ratio: 3 / 2; }
+}
+@media (min-width: 450px) {
+  .listing-bar [role=tab]::before {
+    content: "";
+    background: currentColor;
+    width: 17px;
+    height: 17px;
+    align-self: center;
+    margin-right: 3px;
+    flex: none;
+    mask: var(--view-icon) center / contain no-repeat;
+  }
+  .listing-bar [role=tab][aria-controls=collections] {
+    --view-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M1.5 3.5h17v13h-17zM2 14l5-5 3 3 3-2 5 5'/%3E%3Ccircle cx='13.7' cy='7.4' r='1' /%3E%3C/svg%3E");
+  }
+  .listing-bar [role=tab][aria-controls=products] {
+    --view-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z'/%3E%3C/svg%3E");
   }
 }
