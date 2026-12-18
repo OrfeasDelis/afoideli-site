@@ -31,6 +31,21 @@ const AFOIDELI_SANCOL_CATEGORY = 'sanitary';
 const AFOIDELI_SANCOL_SHOWN = 8;
 
 /**
+ * What each picture of the page asks for (D-121): the `sizes` of each slot, what the sheet draws it at for each width of
+ * the screen, measured in Chrome from 320 to 1920 px on ceramica-cielo-enjoy (docs/locks/sanitary-collection.md,
+ * part 4). The gallery's is the head's preload's too.
+ *
+ * @return array<string, string>
+ */
+function afoideli_sancol_sizes() {
+	return array(
+		'gallery' => '(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) calc(37.9vw + 1px), (max-width: 1556px) calc(37.8vw + 2px), 590px',
+		'chip'    => '48px',
+		'card'    => '(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px',
+	);
+}
+
+/**
  * The page's words: the approved proposal's wording tables (its notes, section 5) and the site's own messages where it
  * has them. A word the page shows from a record is the record's.
  *
@@ -305,7 +320,8 @@ function afoideli_sancol_dress( $cards, $lang ) {
 		$photos = array();
 		foreach ( (array) ( $card['photos'] ?? array() ) as $choice => $photo ) {
 			if ( is_array( $photo ) && isset( $photo[0] ) && '' !== (string) $photo[0] ) {
-				$photos[ (string) $choice ] = array( afoideli_family_media( (string) $photo[0] ), (int) ( $photo[1] ?? 0 ), (int) ( $photo[2] ?? 0 ), (string) ( $photo[3] ?? '' ) );
+				$url                        = afoideli_family_media( (string) $photo[0] );
+				$photos[ (string) $choice ] = array( $url, (int) ( $photo[1] ?? 0 ), (int) ( $photo[2] ?? 0 ), (string) ( $photo[3] ?? '' ), afoideli_family_srcset( $url, (int) ( $photo[1] ?? 0 ) ) );
 			}
 		}
 		$card['photo_map'] = $photos;
@@ -704,7 +720,9 @@ function afoideli_sancol_head( $model, $frame ) {
 			),
 			'picture'     => afoideli_family_social_picture( $record, $model['lang'] ),
 			// The first photograph of the room is the page's largest picture.
-			'preload'     => array() !== $model['gallery'] ? $model['gallery'][0]['url'] : null,
+			'preload'       => array() !== $model['gallery'] ? $model['gallery'][0]['url'] : null,
+			'preload_width' => array() !== $model['gallery'] ? $model['gallery'][0]['width'] : 0,
+			'preload_sizes' => afoideli_sancol_sizes()['gallery'],
 			'priority'    => true,
 			'hidden'      => ! afoideli_family_published( $record ),
 			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {

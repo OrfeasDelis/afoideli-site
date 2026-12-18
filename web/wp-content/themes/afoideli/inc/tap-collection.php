@@ -18,6 +18,22 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * What each picture of the page asks for (D-121): the `sizes` of each slot, what the sheet draws it at for each width of
+ * the screen, measured in Chrome from 320 to 1920 px on zucchetti-veloce and fantini-nostromo
+ * (docs/locks/tap-collection.md, part 4).
+ *
+ * @return array<string, string>
+ */
+function afoideli_tp_sizes() {
+	return array(
+		'gallery' => '(max-width: 760px) 100vw, (max-width: 1050px) 50vw, (max-width: 1560px) 58.4vw, 910px',
+		'thumb'   => '36px',
+		'disc'    => '64px',
+		'card'    => '(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1542px) 21.4vw, 330px',
+	);
+}
+
 /** The family's name, as the page record carries it. */
 const AFOIDELI_TAPCOLL_FAMILY = 'tap-collection';
 

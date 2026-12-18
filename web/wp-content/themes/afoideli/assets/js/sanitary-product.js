@@ -179,6 +179,9 @@
         if (missing) full.replaceChildren();
         else {
           const image = one("img", shot).cloneNode();
+          // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
+          image.removeAttribute("srcset");
+          image.removeAttribute("sizes");
           image.loading = "eager";
           full.replaceChildren(image);
         }
@@ -275,17 +278,24 @@
       }
       const current = one("img", layer);
       if (current !== null && current.src === sample.src && layer.dataset.wood === String(wood)) continue;
+      // A layer is far larger than the sample's chip: it shows the sample itself, as before D-121, not the chip's width.
+      const own = () => {
+        const copy = sample.cloneNode();
+        copy.removeAttribute("srcset");
+        copy.removeAttribute("sizes");
+        return copy;
+      };
       layer.dataset.wood = String(wood);
       if (wood) {
         layer.replaceChildren(
           ...panels.map((panel) => {
             const span = d.createElement("span");
             span.style.setProperty("--sp-panel-x", panel[1] + "%");
-            span.append(sample.cloneNode());
+            span.append(own());
             return span;
           }),
         );
-      } else layer.replaceChildren(sample.cloneNode());
+      } else layer.replaceChildren(own());
     }
     const base = one(".sp-elevation > img", fit);
     return base !== null && !base.hidden && all(".sp-mask", fit).every((layer) => one("img", layer) !== null);

@@ -23,6 +23,22 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * What each picture of the page asks for (D-121): the `sizes` of each slot, what the sheet draws it at for each width of
+ * the screen, measured in Chrome from 320 to 1920 px on zucchetti-veloce-zve5804 (docs/locks/tap-product.md, part 4).
+ * The product's is the head's preload's too.
+ *
+ * @return array<string, string>
+ */
+function afoideli_tpr_sizes() {
+	return array(
+		'product' => '(max-width: 760px) calc(82vw - 23px), (max-width: 1050px) calc(38.1vw + 2px), (max-width: 1555px) calc(41.1vw - 1px), 637px',
+		'disc'    => '64px',
+		'shape'   => '96px',
+		'room'    => '(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 45.6vw, (max-width: 1555px) calc(52.5vw + 1px), 817px',
+	);
+}
+
 /** The family's name, as the page record carries it. */
 const AFOIDELI_TP_FAMILY = 'tap-product';
 
@@ -874,7 +890,9 @@ function afoideli_tp_head( $model, $frame ) {
 			),
 			// The picture of the page without a query: the opening finish's own, else the product's own.
 			'picture'     => null !== $model['first'] && null !== $model['first']['photo'] ? $model['first']['photo'] : $model['general'],
-			'preload'     => null !== $model['picture'] ? $model['picture']['url'] : null,
+			'preload'       => null !== $model['picture'] ? $model['picture']['url'] : null,
+			'preload_width' => null !== $model['picture'] ? $model['picture']['width'] : 0,
+			'preload_sizes' => afoideli_tpr_sizes()['product'],
 			'hidden'      => ! afoideli_family_published( $record ),
 			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {
 				return afoideli_tp_structured_data( $model, $description, $canonical, $picture );

@@ -102,6 +102,9 @@
       }
       if (viewer && viewer.open) {
         const img = one("img", photos[slide]).cloneNode();
+        // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
         img.loading = "eager";
         img.hidden = false;
         img.removeAttribute("fetchpriority");
@@ -194,7 +197,7 @@
       contain: Boolean(img && img.parentElement.classList.contains("ad-media--contain")),
       photos: parse(node.dataset.photos),
       refs: parse(node.dataset.refs),
-      original: img ? [img.src, Number(img.getAttribute("width")) || 0, Number(img.getAttribute("height")) || 0, img.alt] : null,
+      original: img ? [img.src, Number(img.getAttribute("width")) || 0, Number(img.getAttribute("height")) || 0, img.alt, img.getAttribute("srcset") || ""] : null,
     };
     const save = one(".ad-savebtn", node);
     if (save && store) {
@@ -223,11 +226,14 @@
     const { img, original, photos, refs, node } = card;
     const scene = finish ? photos[String(finish)] : null;
     if (img && original) {
-      const [url, width, height, alt] = scene || original;
+      const [url, width, height, alt, srcset] = scene || original;
       if (img.src !== url) {
         img.removeAttribute("width");
         img.removeAttribute("height");
         if (width && height) Object.assign(img, { width, height });
+        // The widths the server printed for this picture (D-121); the card's sizes stay.
+        if (srcset) img.srcset = srcset;
+        else img.removeAttribute("srcset");
         Object.assign(img, { alt, src: url });
       }
       img.parentElement.classList.toggle("ic-scene", Boolean(scene));

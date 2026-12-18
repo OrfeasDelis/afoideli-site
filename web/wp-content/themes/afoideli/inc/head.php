@@ -187,7 +187,7 @@ function afoideli_preloads( $resources ) {
 			'href' => afoideli_head_value( $preload['href'] ),
 			'as'   => $preload['as'],
 		);
-		foreach ( array( 'type', 'crossorigin', 'media', 'fetchpriority' ) as $name ) {
+		foreach ( array( 'type', 'crossorigin', 'media', 'fetchpriority', 'imagesrcset', 'imagesizes' ) as $name ) {
 			if ( isset( $preload[ $name ] ) && is_string( $preload[ $name ] ) ) {
 				$resource[ $name ] = $preload[ $name ];
 			}

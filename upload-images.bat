@@ -17,6 +17,12 @@ rem The token file must lie outside this folder, where it could end up in a comm
 for %%F in ("%BLOB_ENV%") do set "BLOB_FULL=%%~fF"
 call set "BLOB_REST=%%BLOB_FULL:%~dp0=%%"
 if /i not "%BLOB_REST%"=="%BLOB_FULL%" (echo The token file is inside this folder, where it could end up in a commit: move it out, then try again. & pause & exit /b 1)
+rem The smaller widths of each picture (D-121), made from the pictures of this folder where this computer lacks them;
+rem they are sent with the pictures. The first time takes some minutes; later, only new pictures are worked on.
+echo Making the smaller widths of the pictures that this computer lacks...
+node scripts\media-widths.ts
+if errorlevel 1 (echo Making the widths failed. The lines above say why; nothing was uploaded. & pause & exit /b 1)
+echo.
 echo Checking what would be uploaded; nothing is uploaded yet...
 echo.
 node scripts\media-upload-with-file.ts "%BLOB_ENV%" --dry-run
@@ -45,6 +51,10 @@ if exist .media-upload\latest.txt (echo The report, kept in the .media-upload fo
 set "STOREWIDE=0"
 findstr /c:"the store refuses every upload" .media-upload\latest.txt >nul 2>nul && set "STOREWIDE=1"
 if "%UPLOADED%"=="0" (echo Done: nothing failed, and no picture read back differs from this folder's. The report above says how many were sent and read back, and how many were only compared by size.)
+rem Every width asked for at the store, as a visitor would: the pages that show them may be merged only once it holds all.
+set "CHECKSTORE=0"
+if "%UPLOADED%"=="0" set "CHECKSTORE=1"
+if "%CHECKSTORE%"=="1" (echo. & echo Checking that the store holds every width of every picture... & node scripts\media-widths.ts --check-store)
 if "%UPLOADED%"=="2" (echo Some pictures in the store differ from this folder's. They are in the report above, and running this again will not replace them: a changed picture should get a new name.)
 if not "%UPLOADED%"=="0" if not "%UPLOADED%"=="2" if "%STOREWIDE%"=="0" (echo The upload did not finish. The report above says why: where it stopped on a failure, run this again to take it up where it stopped.)
 if not "%UPLOADED%"=="0" if "%STOREWIDE%"=="1" (echo The store itself refused the upload, so running this again as it is would only fail again. The report above says what it means and what to do first.)

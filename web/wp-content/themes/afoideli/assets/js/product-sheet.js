@@ -44,7 +44,7 @@
   const warning = one(".ps-warning");
   const request = one(".ps-request");
   const general = sheet.dataset.general
-    ? { src: sheet.dataset.general, alt: sheet.dataset.generalAlt || "", width: sheet.dataset.generalWidth || "", height: sheet.dataset.generalHeight || "" }
+    ? { src: sheet.dataset.general, srcset: sheet.dataset.generalSrcset || "", alt: sheet.dataset.generalAlt || "", width: sheet.dataset.generalWidth || "", height: sheet.dataset.generalHeight || "" }
     : null;
   let active = null;
   let selection = null;
@@ -75,7 +75,7 @@
   /** The picture of a finish: its own, else the product's own, else none. */
   function photoOf(input) {
     if (input !== null && input.dataset.photo) {
-      return { src: input.dataset.photo, alt: input.dataset.alt || "", width: input.dataset.width || "", height: input.dataset.height || "" };
+      return { src: input.dataset.photo, srcset: input.dataset.photoSrcset || "", alt: input.dataset.alt || "", width: input.dataset.width || "", height: input.dataset.height || "" };
     }
     return general;
   }
@@ -106,6 +106,11 @@
     if (img.getAttribute("src") !== photo.src) {
       // Keep a slow picture from showing the previous finish beside the new code.
       img.hidden = true;
+      // The widths the server printed for this picture (D-121), with the slot's sizes; none for a picture without.
+      if (photo.srcset) {
+        if (piece.dataset.sizes) img.sizes = piece.dataset.sizes;
+        img.srcset = photo.srcset;
+      } else img.removeAttribute("srcset");
       img.src = photo.src;
       if (photo.width) img.width = Number(photo.width);
       if (photo.height) img.height = Number(photo.height);
@@ -307,6 +312,9 @@
       zoom.replaceChildren(message);
     } else {
       const image = source.cloneNode();
+      // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
+      image.removeAttribute("srcset");
+      image.removeAttribute("sizes");
       image.hidden = false;
       image.loading = "eager";
       zoom.replaceChildren(image);

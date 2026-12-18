@@ -26,6 +26,7 @@ $afoideli_tcat_plus = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="tru
 					echo '<div class="ad-media ' . esc_attr( $afoideli_tcat_box ) . ' ad-media--empty"><span class="ad-media__msg">' . esc_html( $afoideli_tcat_l['pending'] ) . '</span></div>';
 				} else {
 					echo '<div class="ad-media ' . esc_attr( $afoideli_tcat_box ) . '"><img src="' . esc_url( $afoideli_tcat_pic['url'] ) . '"';
+					echo afoideli_family_srcset_attrs( $afoideli_tcat_pic['url'], $afoideli_tcat_pic['width'], afoideli_tcat_sizes()[ $afoideli_tcat_k ? 'product' : 'collection' ], ! $afoideli_tcat_eager ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 					if ( $afoideli_tcat_pic['width'] > 0 && $afoideli_tcat_pic['height'] > 0 ) {
 						echo ' width="' . esc_attr( (string) $afoideli_tcat_pic['width'] ) . '" height="' . esc_attr( (string) $afoideli_tcat_pic['height'] ) . '"';
 					}

@@ -18,6 +18,7 @@ $afoideli_tp_m    = $afoideli_tapcoll;
 $afoideli_tp_l    = $afoideli_tp_m['labels'];
 $afoideli_tp_lang = $afoideli_tp_m['lang'];
 $afoideli_tp_en   = 'en' === $afoideli_tp_lang;
+$afoideli_tp_sizes = afoideli_tp_sizes();
 
 // The theme's icons (the proposal's, which are the design system's).
 $afoideli_tp_icons = array(
@@ -83,7 +84,7 @@ endforeach;
 <?php endif; ?>
 <?php foreach ( $afoideli_tp_gallery as $afoideli_tp_i => $afoideli_tp_photo ) : ?>
 			<a class="nt-photo" href="<?php echo esc_url( $afoideli_tp_photo['url'] ); ?>" aria-haspopup="dialog" data-caption="<?php echo esc_attr( $afoideli_tp_photo['caption'] ); ?>">
-				<img src="<?php echo esc_url( $afoideli_tp_photo['url'] ); ?>"<?php echo $afoideli_tp_photo['width'] > 0 ? ' width="' . esc_attr( (string) $afoideli_tp_photo['width'] ) . '" height="' . esc_attr( (string) $afoideli_tp_photo['height'] ) . '"' : ''; ?> alt="<?php echo esc_attr( $afoideli_tp_photo['alt'] ); ?>" decoding="async"<?php echo 0 === $afoideli_tp_i ? ' fetchpriority="high"' : ' loading="lazy"'; ?><?php echo '' !== $afoideli_tp_photo['position'] ? ' style="object-position:' . esc_attr( $afoideli_tp_photo['position'] ) . '"' : ''; ?>>
+				<img src="<?php echo esc_url( $afoideli_tp_photo['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_tp_photo['url'], $afoideli_tp_photo['width'], $afoideli_tp_sizes['gallery'], 0 !== $afoideli_tp_i ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?><?php echo $afoideli_tp_photo['width'] > 0 ? ' width="' . esc_attr( (string) $afoideli_tp_photo['width'] ) . '" height="' . esc_attr( (string) $afoideli_tp_photo['height'] ) . '"' : ''; ?> alt="<?php echo esc_attr( $afoideli_tp_photo['alt'] ); ?>" decoding="async"<?php echo 0 === $afoideli_tp_i ? ' fetchpriority="high"' : ' loading="lazy"'; ?><?php echo '' !== $afoideli_tp_photo['position'] ? ' style="object-position:' . esc_attr( $afoideli_tp_photo['position'] ) . '"' : ''; ?>>
 				<span class="nt-zoom"><span class="ad-sr"><?php echo esc_html( $afoideli_tp_l['enlarge'] ); ?></span><?php echo $afoideli_tp_icons['enlarge']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a fixed icon. ?></span>
 			</a>
 <?php endforeach; ?>
@@ -91,7 +92,7 @@ endforeach;
 <?php if ( $afoideli_tp_many || '' !== $afoideli_tp_caption ) : ?>
 		<figcaption class="nt-bar">
 	<?php if ( $afoideli_tp_many ) : ?>
-			<div class="nt-thumbs" hidden><?php foreach ( $afoideli_tp_gallery as $afoideli_tp_i => $afoideli_tp_photo ) : ?><button type="button" aria-label="<?php echo esc_attr( '' !== $afoideli_tp_photo['alt'] ? $afoideli_tp_photo['alt'] : sprintf( '%02d', $afoideli_tp_i + 1 ) ); ?>" aria-current="<?php echo 0 === $afoideli_tp_i ? 'true' : 'false'; ?>" data-slide="<?php echo esc_attr( (string) $afoideli_tp_i ); ?>"><img src="<?php echo esc_url( $afoideli_tp_photo['url'] ); ?>"<?php echo $afoideli_tp_photo['width'] > 0 ? ' width="' . esc_attr( (string) $afoideli_tp_photo['width'] ) . '" height="' . esc_attr( (string) $afoideli_tp_photo['height'] ) . '"' : ''; ?> alt="" decoding="async" loading="lazy"></button><?php endforeach; ?></div>
+			<div class="nt-thumbs" hidden><?php foreach ( $afoideli_tp_gallery as $afoideli_tp_i => $afoideli_tp_photo ) : ?><button type="button" aria-label="<?php echo esc_attr( '' !== $afoideli_tp_photo['alt'] ? $afoideli_tp_photo['alt'] : sprintf( '%02d', $afoideli_tp_i + 1 ) ); ?>" aria-current="<?php echo 0 === $afoideli_tp_i ? 'true' : 'false'; ?>" data-slide="<?php echo esc_attr( (string) $afoideli_tp_i ); ?>"><img src="<?php echo esc_url( $afoideli_tp_photo['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_tp_photo['url'], $afoideli_tp_photo['width'], $afoideli_tp_sizes['thumb'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?><?php echo $afoideli_tp_photo['width'] > 0 ? ' width="' . esc_attr( (string) $afoideli_tp_photo['width'] ) . '" height="' . esc_attr( (string) $afoideli_tp_photo['height'] ) . '"' : ''; ?> alt="" decoding="async" loading="lazy"></button><?php endforeach; ?></div>
 	<?php endif; ?>
 			<span class="type-caption nt-subject"><?php echo esc_html( $afoideli_tp_caption ); ?></span>
 	<?php if ( $afoideli_tp_many ) : ?>
@@ -144,7 +145,7 @@ endforeach;
 		<?php if ( $afoideli_tp_fin['filter'] ) : ?>
 					<input type="radio" name="metal" value="<?php echo esc_attr( $afoideli_tp_finish['id'] ); ?>" hidden>
 		<?php endif; ?>
-					<span class="nt-disc<?php echo '' === $afoideli_tp_finish['swatch'] ? ' ad-media--empty' : ''; ?>"><?php if ( '' !== $afoideli_tp_finish['swatch'] ) : ?><img src="<?php echo esc_url( $afoideli_tp_finish['swatch'] ); ?>" width="300" height="300" alt="" decoding="async" loading="lazy"><?php else : ?><span class="ad-media__msg"><?php echo esc_html( $afoideli_tp_l['pending'] ); ?></span><?php endif; ?></span>
+					<span class="nt-disc<?php echo '' === $afoideli_tp_finish['swatch'] ? ' ad-media--empty' : ''; ?>"><?php if ( '' !== $afoideli_tp_finish['swatch'] ) : ?><img src="<?php echo esc_url( $afoideli_tp_finish['swatch'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_tp_finish['swatch'], 0, $afoideli_tp_sizes['disc'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> width="300" height="300" alt="" decoding="async" loading="lazy"><?php else : ?><span class="ad-media__msg"><?php echo esc_html( $afoideli_tp_l['pending'] ); ?></span><?php endif; ?></span>
 					<span class="nt-alias"><?php echo esc_html( $afoideli_tp_finish['name'] ); ?></span>
 		<?php if ( '' !== $afoideli_tp_finish['mark'] ) : ?>
 					<span class="type-caption ad-tech nt-key"><?php echo esc_html( $afoideli_tp_finish['mark'] ); ?></span>
@@ -227,7 +228,7 @@ endforeach;
 					<article class="ad-card ad-card--model">
 			<?php if ( '' !== $afoideli_tp_item['image']['url'] ) : ?>
 						<div class="ad-card__media">
-							<div class="ad-media ad-media--1x1<?php echo $afoideli_tp_item['contain'] ? ' ad-media--contain' : ''; ?>"><img src="<?php echo esc_url( $afoideli_tp_item['image']['url'] ); ?>"<?php echo $afoideli_tp_item['image']['width'] > 0 ? ' width="' . esc_attr( (string) $afoideli_tp_item['image']['width'] ) . '" height="' . esc_attr( (string) $afoideli_tp_item['image']['height'] ) . '"' : ''; ?> alt="<?php echo esc_attr( $afoideli_tp_item['image']['alt'] ); ?>" decoding="async" loading="lazy"></div>
+							<div class="ad-media ad-media--1x1<?php echo $afoideli_tp_item['contain'] ? ' ad-media--contain' : ''; ?>"><img src="<?php echo esc_url( $afoideli_tp_item['image']['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_tp_item['image']['url'], $afoideli_tp_item['image']['width'], $afoideli_tp_sizes['card'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?><?php echo $afoideli_tp_item['image']['width'] > 0 ? ' width="' . esc_attr( (string) $afoideli_tp_item['image']['width'] ) . '" height="' . esc_attr( (string) $afoideli_tp_item['image']['height'] ) . '"' : ''; ?> alt="<?php echo esc_attr( $afoideli_tp_item['image']['alt'] ); ?>" decoding="async" loading="lazy"></div>
 							<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="<?php echo esc_attr( $afoideli_tp_l['save'] . ' · ' . $afoideli_tp_item['name'] ); ?>" data-afd="SaveToggle" data-afd-i="<?php echo esc_attr( (string) $afoideli_tp_item['save'] ); ?>" hidden><?php echo $afoideli_tp_icons['plus']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 						</div>
 			<?php endif; ?>
