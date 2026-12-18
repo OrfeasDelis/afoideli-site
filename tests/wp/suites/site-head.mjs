@@ -1,7 +1,8 @@
 // What the site gives search engines beyond the families' own heads, and what it keeps from visitors (D-117): the
 // business's JSON-LD on the home, contact and showroom pages, each value checked against the page's own text; the
 // description and Open Graph tags of the pack's pages; two font preloads; the sitemap's providers; no user's name
-// to a visitor who is not signed in. It adds no record.
+// to a visitor who is not signed in; each head tag once, the home drawn from the records included (D-120). It adds no
+// record.
 
 const decode = (text) => text.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&#x27;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;|&#160;/g, " ");
 const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
@@ -49,6 +50,7 @@ export default async function siteHead({ check, get, base, wp }) {
     const canonical = page.html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     check(`${address}: Open Graph's title and address, the address the canonical`, page.status === 200 && Boolean(meta(page.html, "property", "og:title")) && meta(page.html, "property", "og:url") === canonical && (page.html.match(/property="og:type"/g) || []).length === 1);
     const description = meta(page.html, "name", "description");
+    check(`${address}: one canonical, one Open Graph title and address`, (page.html.match(/rel="canonical"/g) || []).length === 1 && (page.html.match(/property="og:title"/g) || []).length === 1 && (page.html.match(/property="og:url"/g) || []).length === 1);
     check(`${address}: one description at most, and Open Graph's says the same`, (page.html.match(/name="description"/g) || []).length <= 1 && meta(page.html, "property", "og:description") === description);
   }
   // A built family keeps its own head: one description, its own Open Graph tags, its own structured data alone.

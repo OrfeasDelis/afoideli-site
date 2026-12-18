@@ -8,6 +8,8 @@ until D-119 (`data/frags.pack`, the fragments of the pack's `/__frame` and `/`),
 `assets/js/core.js` draws from the data the pack's `data/shell-<lang>.json` held. What changes is where both come
 from: the records, the taxonomy and `content/site/`, prepared by `wp afd import`.
 
+The home page belongs to the same family and lock since D-120; its own specification is `HOME.md`, beside this file.
+
 Where it says "pending", the owner has not decided, and the build does what is written here until he does.
 
 ## Identity and status

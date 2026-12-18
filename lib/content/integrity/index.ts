@@ -1,11 +1,12 @@
 // The integrity pass, run on a content set whose files all passed their schemas. It collects every problem and fails
-// once: rules 1 to 5, the placeholder rules, the redirects' rule, the search synonyms' rule, the frame's rule and the review gates in every
+// once: rules 1 to 5, the placeholder rules, the redirects' rule, the search synonyms' rule, the frame's and the home's rules and the review gates in every
 // stage, and the publish gates in the production stage only (`npm run content:check -- --stage=production`).
 import type { Stage } from "../constants.ts";
 import type { Problem } from "../problems.ts";
 import type { ContentSet } from "../source.ts";
 import { checkFiles } from "./files.ts";
 import { checkFrame } from "./frame.ts";
+import { checkHome } from "./home.ts";
 import type { PublicFiles } from "./files.ts";
 import { placeholderGate, publishGates, swatchGate } from "./gates.ts";
 import { checkIdentity } from "./identity.ts";
@@ -35,6 +36,7 @@ export function checkIntegrity(content: ContentSet, options: IntegrityOptions): 
     ...checkRedirects(content),
     ...checkSynonyms(content),
     ...checkFrame(content),
+    ...checkHome(content),
     ...placeholderGate(entries),
     ...swatchGate(entries),
     ...(options.stage === "production" ? publishGates(entries, index) : []),

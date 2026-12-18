@@ -7,15 +7,17 @@
  * (docs/rules/performance.md).
  *
  * The option holds, for each language, site paths (Greek at the root, English under /en) and the records' own words; the
- * theme turns paths into addresses and adds the interface words of its messages.
+ * theme turns paths into addresses and adds the interface words of its messages. Since D-120 it also holds the home
+ * page's data (`home`: the categories as tiles, the opener's worlds, the spaces, the line of brands, the counts), by
+ * the same fingerprint, so the home too reads no record at a request.
  *
  * @package afoideli-core
  */
 
 defined( 'ABSPATH' ) || exit;
 
-/** The revision of what the builder writes: a change to inc/frame-build.php that changes the data raises it. */
-const AFOIDELI_FRAME_ENGINE = 1;
+/** The revision of what the builder writes: a change to inc/frame-build.php that changes the data raises it (2: the home, D-120). */
+const AFOIDELI_FRAME_ENGINE = 2;
 
 /**
  * The prepared frame: { engine, fingerprint, built, langs: { el: {…}, en: {…} } }, or an empty array before the first
@@ -32,7 +34,7 @@ function afoideli_frame_state(): array {
  * The frame's data of a language, or null when the import has not prepared it.
  *
  * @param string $lang "el" or "en".
- * @return array|null { categories, columns, pictures, showrooms, email, company, web, consent, menu, footer }
+ * @return array|null { categories, columns, pictures, showrooms, email, company, web, consent, menu, footer, home }
  */
 function afoideli_frame_data( string $lang ): ?array {
 	$state = afoideli_frame_state();

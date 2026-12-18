@@ -11,7 +11,8 @@
  *
  * The rules come from navigation.json's `frame` (the order, the columns, the categories with sub-category pages, the
  * pictures, the library, the spaces, the footer's columns); what is code here is how a link is built, as the Node site's
- * components/pages/nav.ts, shell-data.ts and enquiry-live.ts built it.
+ * components/pages/nav.ts, shell-data.ts and enquiry-live.ts built it. The home page's part (D-120) follows
+ * navigation.json's `home` and reads the brand records too; its rules are written at home() below.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -107,7 +108,7 @@ final class Afoideli_Frame_Builder {
 			'site ' . ( is_array( $site ) ? (string) ( $site['sha256'] ?? '' ) : '' ),
 			wp_json_encode( self::categories() ),
 		);
-		return hash( 'sha256', implode( "\n", $parts ) . "\n" . $this->source->fingerprint( array( 'collection', 'product', 'showroom' ) ) );
+		return hash( 'sha256', implode( "\n", $parts ) . "\n" . $this->source->fingerprint( array( 'brand', 'collection', 'product', 'showroom' ) ) );
 	}
 
 	/**
@@ -221,6 +222,7 @@ final class Afoideli_Frame_Builder {
 	 */
 	private function language( string $lang ): array {
 		$site     = get_option( 'afd_site', array() );
+		$site     = is_array( $site ) ? $site : array();
 		$frame    = is_array( $site['navigation']['frame'] ?? null ) ? $site['navigation']['frame'] : array();
 		$settings = is_array( $site['settings'] ?? null ) ? $site['settings'] : array();
 		$tree     = self::categories();
@@ -390,6 +392,260 @@ final class Afoideli_Frame_Builder {
 				'enquiry'     => self::page_link( $menu['enquiry'] ?? null, $lang ),
 			),
 			'footer'     => $footer,
+			'home'       => $this->home( $lang, $categories, count( $showrooms ), $menu, is_array( $site['navigation']['home'] ?? null ) ? $site['navigation']['home'] : array() ),
+		);
+	}
+
+	// ------------------------------------------------------------------------------------------------ the home (D-120)
+
+	/**
+	 * Two names in the listings' order (the Node site's `recommended`, lib/content/resolve/context.ts): case and accents
+	 * left aside, so that the choice does not hang on a collation the host may lack.
+	 */
+	private static function name_key( string $name ): string {
+		return strtolower( remove_accents( $name ) );
+	}
+
+	/** The listings' order of records: their `order` (none last), their Greek name, their id. */
+	private static function by_order( array $a, array $b ): int {
+		$order_a = is_int( $a['order'] ?? null ) ? $a['order'] : PHP_INT_MAX;
+		$order_b = is_int( $b['order'] ?? null ) ? $b['order'] : PHP_INT_MAX;
+		return array( $order_a, self::name_key( self::text( $a['name'] ?? '', 'el' ) ), (string) ( $a['id'] ?? '' ) )
+			<=> array( $order_b, self::name_key( self::text( $b['name'] ?? '', 'el' ) ), (string) ( $b['id'] ?? '' ) );
+	}
+
+	/**
+	 * A record's card picture in a language, as the home's tiles take it: its address as the record names it, its size,
+	 * its description and caption; null without a file.
+	 */
+	private static function card( ?array $record, string $lang ): ?array {
+		$card = is_array( $record['media']['card'] ?? null ) ? $record['media']['card'] : array();
+		if ( ! is_string( $card['src'] ?? null ) || '' === $card['src'] ) {
+			return null;
+		}
+		$image = array(
+			'src'    => $card['src'],
+			'width'  => (int) ( $card['width'] ?? 0 ),
+			'height' => (int) ( $card['height'] ?? 0 ),
+			'alt'    => self::text( $card['alt'] ?? '', $lang ),
+		);
+		$caption = self::text( $card['caption'] ?? '', $lang );
+		if ( '' !== $caption ) {
+			$image['caption'] = $caption;
+		}
+		if ( is_string( $card['position'] ?? null ) && '' !== $card['position'] ) {
+			$image['position'] = $card['position'];
+		}
+		return $image;
+	}
+
+	/**
+	 * The home page's data in one language (the Node site's components/templates/home/HomePage.tsx and the lists it read):
+	 * the categories as tiles, the opener's worlds, the spaces, the line of brands and the three counts. The rules are
+	 * navigation.json's `home` and `frame`; what is code here is how each is chosen:
+	 *
+	 * - a category holds something when a collection or a product of it is published in the language; those that hold
+	 *   something come first, in the frame's order, then the rest, each leading to the enquiry preset for it
+	 *   (categories.ts, categoryEntries);
+	 * - a category's line names the brands of its published collections and of its published products of no collection,
+	 *   in the order of the line of brands (brands.ts, categoryBrandLine);
+	 * - its picture is the card of the collection the menu names (`frame.menu.pictures`, the pictures the pack's home
+	 *   showed); else its first published collection's card in the listings' order whose rights are cleared, else its
+	 *   first product's (getCategoryPhotograph); a category that holds nothing shows `home.pictures`' picture;
+	 * - a space's line is its first three categories, its picture the first of its categories' own pictures by the rule
+	 *   just named without the menu's choice (HomePage.tsx, spaceTiles, as the pack's home showed it);
+	 * - the line of brands is the owner's brands in his order, then every other brand record in the listings' order; a
+	 *   brand has a page when it has a record, and its logo may be drawn on the ink band unless its record says it cannot
+	 *   (`logo.onInk`: brands.ts, lib/brand-logos.ts). Which logo file exists is the theme's to say.
+	 *
+	 * @param string $lang       "el" or "en".
+	 * @param array  $categories The frame's categories of the language, in its order.
+	 * @param int    $showrooms  How many showrooms are published in the language.
+	 * @param array  $menu       navigation.json's `frame.menu`.
+	 * @param array  $home       navigation.json's `home`.
+	 * @return array
+	 */
+	private function home( string $lang, array $categories, int $showrooms, array $menu, array $home ): array {
+		// What each category lists: its published collections and products, and its products of no collection.
+		$collections = array();
+		$products    = array();
+		$brands_of   = array();
+		$category_of = array();
+		foreach ( $this->source->records( 'collection' ) as $uid => $record ) {
+			$category             = (string) ( $record['category'] ?? '' );
+			$category_of[ $uid ] = $category;
+			if ( '' === $category || ! $this->source->published( 'collection', $uid, $lang ) ) {
+				continue;
+			}
+			$collections[ $category ][]                          = $record;
+			$brands_of[ $category ][ (string) $record['brand'] ] = true;
+		}
+		foreach ( $this->source->records( 'product' ) as $uid => $record ) {
+			if ( ! $this->source->published( 'product', $uid, $lang ) ) {
+				continue;
+			}
+			$parent   = (string) ( $record['collection'] ?? '' );
+			$category = is_string( $record['category'] ?? null ) && '' !== $record['category'] ? $record['category'] : ( $category_of[ $parent ] ?? '' );
+			if ( '' === $category ) {
+				continue;
+			}
+			$products[ $category ][] = $record;
+			if ( '' === $parent ) {
+				$brands_of[ $category ][ (string) ( $record['brand'] ?? '' ) ] = true;
+			}
+		}
+
+		// The line of brands.
+		$records = array();
+		foreach ( $this->source->records( 'brand' ) as $uid => $record ) {
+			$records[ $uid ] = $record;
+		}
+		$brands = array();
+		foreach ( (array) ( $home['brands'] ?? array() ) as $name ) {
+			$id            = sanitize_title( remove_accents( (string) $name ) );
+			$brands[ $id ] = array(
+				'id'   => $id,
+				'name' => (string) $name,
+			);
+		}
+		$others = array_filter(
+			$records,
+			static fn( $record, $uid ) => ! isset( $brands[ $uid ] ) && ! str_contains( self::text( $record['name'] ?? '', 'el' ), '[PLACEHOLDER]' ),
+			ARRAY_FILTER_USE_BOTH
+		);
+		uasort( $others, array( self::class, 'by_order' ) );
+		foreach ( $others as $uid => $record ) {
+			$brands[ $uid ] = array(
+				'id'   => (string) $uid,
+				'name' => self::text( $record['name'] ?? '', $lang ),
+			);
+		}
+		foreach ( $brands as $id => $brand ) {
+			if ( isset( $records[ $id ] ) ) {
+				$brands[ $id ]['href'] = self::path( '/brands/' . (string) ( $records[ $id ]['slug'] ?? $id ), $lang );
+			}
+			$brands[ $id ]['ink'] = false !== ( $records[ $id ]['logo']['onInk'] ?? true );
+		}
+
+		// A category's own picture: its first collection's card in the listings' order whose rights are cleared, else its
+		// first product's.
+		$own = function ( string $id ) use ( $collections, $products, $lang, $home ): ?array {
+			$cleared = static fn( $record ) => 'cleared' === ( $record['media']['card']['rights'] ?? '' ) && null !== self::card( $record, $lang );
+			foreach ( array( $collections[ $id ] ?? array(), $products[ $id ] ?? array() ) as $list ) {
+				usort( $list, array( self::class, 'by_order' ) );
+				foreach ( $list as $record ) {
+					if ( $cleared( $record ) ) {
+						return self::card( $record, $lang );
+					}
+				}
+			}
+			return null;
+		};
+		$fallback = function ( string $id ) use ( $home, $lang ): ?array {
+			$picture = is_array( $home['pictures'][ $id ] ?? null ) ? $home['pictures'][ $id ] : null;
+			if ( null === $picture || ! is_string( $picture['src'] ?? null ) ) {
+				return null;
+			}
+			$image = array(
+				'src'    => $picture['src'],
+				'width'  => (int) ( $picture['width'] ?? 0 ),
+				'height' => (int) ( $picture['height'] ?? 0 ),
+				'alt'    => self::text( $picture['alt'] ?? '', $lang ),
+			);
+			if ( is_string( $picture['position'] ?? null ) ) {
+				$image['position'] = $picture['position'];
+			}
+			return $image;
+		};
+
+		$held     = array();
+		$empty    = array();
+		$pictures = array();
+		foreach ( $categories as $category ) {
+			$id     = $category['id'];
+			$holds  = isset( $collections[ $id ] ) || isset( $products[ $id ] );
+			$line   = array();
+			foreach ( $brands as $brand ) {
+				if ( isset( $brands_of[ $id ][ $brand['id'] ] ) ) {
+					$line[] = $brand['name'];
+				}
+			}
+			$image = null;
+			if ( $holds ) {
+				$named = (string) ( $menu['pictures'][ $id ] ?? '' );
+				$named = '' !== $named ? $this->source->record( 'collection', $named ) : null;
+				$image = is_array( $named ) && $id === ( $named['category'] ?? null ) ? self::card( $named, $lang ) : null;
+				$pictures[ $id ] = $own( $id );
+				$image           = $image ?? $pictures[ $id ];
+			} else {
+				$pictures[ $id ] = $fallback( $id );
+				$image           = $pictures[ $id ];
+			}
+			$entry = array(
+				'id'    => $id,
+				'label' => $category['label'],
+				'href'  => $holds ? $category['href'] : self::path( '/contact', $lang ) . '?type=info&category=' . rawurlencode( $id ) . '#enquiry',
+				'line'  => implode( ' · ', $line ),
+				'image' => $image,
+			);
+			if ( $holds ) {
+				$held[] = $entry;
+			} else {
+				$empty[] = $entry;
+			}
+		}
+		$tiles = array_merge( $held, $empty );
+		$by_id = array_column( $tiles, null, 'id' );
+
+		$worlds = array();
+		foreach ( (array) ( $home['worlds'] ?? array() ) as $world ) {
+			$entry = $by_id[ (string) ( $world['category'] ?? '' ) ] ?? null;
+			if ( null === $entry ) {
+				continue;
+			}
+			$item = array(
+				'id'    => $entry['id'],
+				'label' => $entry['label'],
+				'href'  => $entry['href'],
+			);
+			if ( is_string( $world['picture'] ?? null ) ) {
+				$item['picture'] = $world['picture'];
+				$item['words']   = (string) ( $world['words'] ?? '' );
+			} else {
+				$item['image'] = $entry['image'];
+			}
+			$worlds[] = $item;
+		}
+
+		$spaces = array();
+		foreach ( (array) ( $home['spaces'] ?? array() ) as $space ) {
+			$ids   = array_values( array_filter( array_map( 'strval', (array) ( $space['categories'] ?? array() ) ), static fn( $id ) => isset( $by_id[ $id ] ) ) );
+			$image = null;
+			foreach ( $ids as $id ) {
+				if ( null !== ( $pictures[ $id ] ?? null ) ) {
+					$image = $pictures[ $id ];
+					break;
+				}
+			}
+			$spaces[] = array(
+				'id'    => 'space-' . (string) ( $space['space'] ?? '' ),
+				'words' => (string) ( $space['words'] ?? '' ),
+				'href'  => self::path( '/spaces/' . (string) ( $space['space'] ?? '' ), $lang ),
+				'line'  => implode( ' · ', array_map( static fn( $id ) => $by_id[ $id ]['label'], array_slice( $ids, 0, 3 ) ) ),
+				'image' => $image,
+			);
+		}
+
+		return array(
+			'categories' => $tiles,
+			'worlds'     => $worlds,
+			'spaces'     => $spaces,
+			'brands'     => array_values( $brands ),
+			'counts'     => array(
+				'showrooms'  => $showrooms,
+				'categories' => count( $tiles ),
+				'brands'     => count( $brands ),
+			),
 		);
 	}
 }

@@ -445,8 +445,9 @@ function afoideli_frag( $id ) {
  * A record ready to print, its frame drawn from the records (D-119): "pre" and "post" hold the frame's HTML
  * (afoideli_frame_record()) in place of the pack's fragments, which are no longer read. The key /__frame answers the
  * frame itself, in the pack's shape, for the families built from the records (afoideli_family_page()) and WordPress's
- * own pages; the pack's /__frame record is no longer read. The home (/) takes the light header over its opener
- * photograph, as the Node site's FrameNav gave it; every other page the paper header. Null when the record is missing.
+ * own pages; the pack's /__frame record is no longer read. The home (/) is drawn from the records, with the light
+ * header over its opener photograph (afoideli_home_page(), D-120); the pack's / record is no longer read. Every other
+ * page takes the paper header. Null when the record is missing.
  *
  * @param string $lang "el" or "en".
  * @param string $key  The key.
@@ -456,11 +457,15 @@ function afoideli_pack_page( $lang, $key ) {
 	if ( '/__frame' === $key ) {
 		return in_array( $lang, AFOIDELI_LANGS, true ) ? afoideli_frame_record( $lang, 'plain' ) : null;
 	}
+	// The home is drawn from the records (D-120): the pack's / record is no longer read.
+	if ( '/' === $key ) {
+		return in_array( $lang, AFOIDELI_LANGS, true ) ? afoideli_home_page( $lang ) : null;
+	}
 	$record = afoideli_pack_get( $lang, $key );
 	if ( null === $record ) {
 		return null;
 	}
-	$frame          = afoideli_frame_record( $lang, '/' === $key ? 'over' : 'plain' );
+	$frame          = afoideli_frame_record( $lang, 'plain' );
 	$record['pre']  = $frame['pre'];
 	$record['post'] = $frame['post'];
 	return $record;
@@ -476,6 +481,10 @@ function afoideli_pack_page( $lang, $key ) {
 function afoideli_pack_has( $lang, $key ) {
 	if ( ! in_array( $lang, AFOIDELI_LANGS, true ) || ! in_array( $lang, (array) afoideli_manifest_value( 'langs', array() ), true ) ) {
 		return false;
+	}
+	// The home is a page of every language the site speaks, drawn from the records (D-120), whatever the pack's index holds.
+	if ( '/' === $key ) {
+		return true;
 	}
 	$index = afoideli_index( 'pages-' . $lang );
 	return null !== $index && is_string( $key ) && isset( $index[ $key ] );
