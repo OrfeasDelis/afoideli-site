@@ -3,7 +3,7 @@
 // (site/synonyms.json) and the categories (taxonomy/categories.json).
 import { z } from "zod";
 import { PRIVACY_MARKER, STATUSES } from "../constants.ts";
-import { HttpUrl, ImageRef, LocalId, Localized, NavItem, NonEmpty, Source } from "./shared.ts";
+import { HttpUrl, ImageRef, LocalId, Localized, NavItem, NonEmpty, PublicPath, Source } from "./shared.ts";
 
 const occurrences = (text: string, part: string): number => text.split(part).length - 1;
 
@@ -71,10 +71,44 @@ export const FrameNavigationSchema = z.strictObject({
   footer: z.array(z.strictObject({ words: MessageKey, links: z.array(FrameFooterLink).min(1) })).min(1),
 });
 
+/**
+ * The home page's rules (D-120): what the theme's home shows beside what the frame names, carried from the Node site's
+ * code (components/templates/home/HomePage.tsx, components/pages/brands.ts, spaces.ts, categories.ts) so that the owner
+ * changes them by a pull request. `wp afd import` reads them with the taxonomy and the records into the home's prepared
+ * data. As in `frame`, a word is the key of an interface word; the brands' names and the one picture's description are
+ * the only text, carried verbatim from the pack's home of 11 December. The integrity pass holds the ids and the files
+ * (integrity/frame.ts).
+ */
+const PixelSize = z.number().int().positive();
+const HomePicture = z.strictObject({
+  /** A picture of the theme's assets/img/, named as under public/ (the two folders are held identical, D-117). */
+  src: PublicPath,
+  width: PixelSize,
+  height: PixelSize,
+  alt: Localized,
+  position: z.string().regex(/^[a-z0-9.%\s-]+$/i, { error: "must be a CSS object-position such as 50% 40%" }).optional(),
+});
+export const HomeNavigationSchema = z.strictObject({
+  /** The opener's product worlds, in order: a category, with the theme's picture and the key of its description, or with neither to show the category's own picture. */
+  worlds: z
+    .array(z.strictObject({ category: LocalId, picture: PublicPath.optional(), words: MessageKey.optional() }))
+    .min(1)
+    .refine((worlds) => worlds.every((world) => (world.picture === undefined) === (world.words === undefined)), {
+      error: "a world names a picture and the key of its description together, or neither",
+    }),
+  /** The owner's brands in his order, by name (brands.ts, NAMES); every other brand record follows, in its id's order. */
+  brands: z.array(NonEmpty).min(1),
+  /** The four ways in by space: the space, the key of its name, and the categories it gathers, in order (spaces.ts). */
+  spaces: z.array(z.strictObject({ space: LocalId, words: MessageKey, categories: z.array(LocalId).min(1) })).min(1),
+  /** The picture of a category that holds nothing yet (categories.ts, WEB_PHOTOS): its tile leads to the enquiry. */
+  pictures: z.record(LocalId, HomePicture),
+});
+
 export const SiteNavigationSchema = z.strictObject({
   header: z.array(NavItem),
   footer: z.array(z.strictObject({ title: Localized, items: z.array(NavItem) })),
   frame: FrameNavigationSchema.optional(),
+  home: HomeNavigationSchema.optional(),
 });
 
 /**
