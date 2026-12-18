@@ -2,9 +2,9 @@
   "id": "sanitary-category",
   "title": "Sanitary category page",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-15",
-  "decision": "D-115",
+  "decision": "D-121",
   "specification": "docs/design/pages/SANITARY_CATEGORY.md",
   "records": null,
   "layout": {
@@ -92,12 +92,12 @@
     }
   },
   "pins": {
-    "docs/locks/sanitary-category.md": "b254146e5c406c43eb708bd105ae7ea54aec09ab37f163e47fb42b96acfbdabc",
+    "docs/locks/sanitary-category.md": "c2360ecf76bb37093dd8b9b934e9055640a96f3878f35315a61c2f2993994d58",
     "docs/design/pages/SANITARY_CATEGORY.md": "1bc3508f75fe596bed77c0120e76d0d6217d5795ccba999e28e34086417a6a49",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-category.php": "a28b8bae269c63416c5a407d63a26a2615d73f1baf4e82ff7cc6fb72ea918724",
-    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "5f7262a7111eb58169e140a2792cc31975d7c80159dd12a036491aa569feadea",
+    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "bbf3e388d49e0e54c88a6712fe483006e09a5e0f03adab0331959a9ee7baa314",
     "web/wp-content/themes/afoideli/views/sanitary-category.php": "8fc764c8a7dbb06e031e2557150ad73f08769f378ab6a9c1815ef22984d9f62f",
-    "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "6bc3b6a60658af93fdd3100622585ee35b5020d9f9e18240c02b1d1f88da61a5",
+    "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "889e887c12f1ae400cfb1b71d474e8d462b7a9942b89840d9030c655aab28f6d",
     "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "cddbe3c31344122b9806753a437a333a0495ec39971429d7cb12d8496d308ebe",
     "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "04ed7c678f453c5e2cde646e7995f50e9530666180583e23ad3ec20d78ac778b"
   },
@@ -131,6 +131,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-18",
+      "decision": "D-121",
+      "note": "pictures in several widths: srcset and sizes on every picture, the scripts' swaps, the preloads (D-121); pages otherwise unchanged"
     }
   ]
 }

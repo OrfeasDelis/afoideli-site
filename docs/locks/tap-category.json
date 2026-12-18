@@ -2,9 +2,9 @@
   "id": "tap-category",
   "title": "Taps category page",
   "state": "locked",
-  "version": 4,
+  "version": 5,
   "lockedOn": "2026-12-14",
-  "decision": "D-115",
+  "decision": "D-121",
   "specification": "docs/design/pages/TAP_CATEGORY.md",
   "records": null,
   "layout": {
@@ -82,12 +82,12 @@
     }
   },
   "pins": {
-    "docs/locks/tap-category.md": "0993418947be98e9b3dcb2bad30dd92055b16702bd9aafb6e3a75a9a81e93d5e",
+    "docs/locks/tap-category.md": "2a696d5fd34b43a7188aadc29adecc2e87cd5a5a9b62d7d621ec155a4abbd6cb",
     "docs/design/pages/TAP_CATEGORY.md": "a994e2227e6659a0216a79970a6777cc928a546a6472803b90a7aa585455ecf9",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "a9402b5a823a450e046095127488e1963ff5e5d3cda98032dba6f1253587b6a4",
-    "web/wp-content/themes/afoideli/inc/tap-category.php": "1cc2e8c573fd1bb255cc14e78b7e0840e03a9e04a3b7586f9ed462dd6d48ad20",
-    "web/wp-content/themes/afoideli/views/tap-category.php": "b49b3c2299aee2ba259b937376e820333f77480d6ac6b1a920462c897d09e829",
-    "web/wp-content/themes/afoideli/views/tap-category-card.php": "46ab3c7728088af4f5cd2eec7ac31d09e51604d8286ce7b77e92427b6105a187",
+    "web/wp-content/themes/afoideli/inc/tap-category.php": "36b9ca07c0c08d7947ce91403ff0577685ec3d9505a746c2340860485aed63d9",
+    "web/wp-content/themes/afoideli/views/tap-category.php": "c00e310acf85f20d97596beaaf931fc5c321ace8e75cef637bfe5309cccedfb1",
+    "web/wp-content/themes/afoideli/views/tap-category-card.php": "14e962527ae36025a95541b81aaebfe08abb10414dcb323f81862320afe8b5db",
     "web/wp-content/themes/afoideli/assets/css/tap-category.css": "692256b03b1716f5c2c02f15c4371d43cda484003b36609ed0dc6320ae6dc9be",
     "web/wp-content/themes/afoideli/assets/js/tap-category.js": "8b59203692642ed762a081b1d0dcdad659ac6420f6f6227cd614598a3b48addb"
   },
@@ -115,6 +115,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
+    },
+    {
+      "version": 5,
+      "date": "2026-12-18",
+      "decision": "D-121",
+      "note": "pictures in several widths: srcset and sizes on every picture, the scripts' swaps, the preloads (D-121); pages otherwise unchanged"
     }
   ]
 }

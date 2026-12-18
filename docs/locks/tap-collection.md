@@ -280,6 +280,25 @@ At a request: the collection's record (one read), its maker's record, each produ
 
 The page does not depend on the address's query. The import empties the object cache. Nothing personal enters the page.
 
+### Pictures (D-121)
+
+Every picture of the store is printed with `srcset` (its widths of `inc/pictures.json` and itself) and the `sizes` of
+its slot, by the base's `afoideli_family_srcset_attrs()`; `src`, `width`, `height`, `alt`, the frames and the crops are
+as before. The first picture loads at once (`fetchpriority="high"`, its `sizes` without `auto`); every other is lazy,
+its `sizes` led by `auto`. A swatch named by its path alone, whose width the record does not give, asks for the widths
+every picture has (320 and 640) and the picture itself. The `sizes` below are written in `afoideli_tp_sizes()` (`inc/tap-collection.php`); the widths drawn were
+measured in Chrome at 390, 768 and 1440 px on `/collections/zucchetti-veloce/` on 18 December 2026 (a sweep from 320 to 1920 px holds every
+`sizes` within 2% under and 2% over what is drawn, but a fixed small size, which is a ceiling).
+
+| Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
+| --- | --- | --- |
+| The gallery's photograph (`.nt-photo`) | 390 / 384 / 840 | `(max-width: 760px) 100vw, (max-width: 1050px) 50vw, (max-width: 1560px) 58.4vw, 910px` |
+| A thumbnail (`.nt-thumbs`) | 36 / 36 / 36 | `36px` |
+| A finish's disc (`.nt-disc`), a swatch | 41 / 42 / 64 | `64px` |
+| A model's card | 172 / 356 / 306 | `(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1542px) 21.4vw, 330px` |
+
+The page has no preload of a picture, as before. The viewer, a model's quick view and the finish's picture in the dialog show the picture itself.
+
 ### Budgets and tests
 
 The page type's budgets (`config/budgets.json`, `collection`): 300,000 B of HTML, 75,000 B gzip, 3 queries that read a record, 60 queries. Measured on 18 December 2026 with

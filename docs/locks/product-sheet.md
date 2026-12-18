@@ -270,6 +270,25 @@ At a request: the product's record (one read), its collection's and its maker's 
 
 The page depends on the address's selection (`cod`) only for its opening state; its canonical address is one. The import empties the object cache. Nothing personal enters the page.
 
+### Pictures (D-121)
+
+Every picture of the store is printed with `srcset` (its widths of `inc/pictures.json` and itself) and the `sizes` of
+its slot, by the base's `afoideli_family_srcset_attrs()`; `src`, `width`, `height`, `alt`, the frames and the crops are
+as before. The first picture loads at once (`fetchpriority="high"`, its `sizes` without `auto`); every other is lazy,
+its `sizes` led by `auto`. A swatch named by its path alone, whose width the record does not give, asks for the widths
+every picture has (320 and 640) and the picture itself. The `sizes` below are written in `afoideli_ps_sizes()` (`inc/product-sheet.php`); the widths drawn were
+measured in Chrome at 390, 768 and 1440 px on `/products/florim-sensiterre-modulo-listello/` on 18 December 2026 (a sweep from 320 to 1920 px holds every
+`sizes` within 2% under and 2% over what is drawn, but a fixed small size, which is a ceiling).
+
+| Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
+| --- | --- | --- |
+| The piece (`.ps-piece`); the head's preload | 389 / 577 / 841 | `(max-width: 760px) calc(108vw - 32px), (max-width: 1050px) 75.1vw, (max-width: 1560px) 58.4vw, 910px` |
+| A finish's square (`.ps-square`), a swatch | 81 / 79 / 111 | `(max-width: 760px) calc(24.4vw - 14px), (max-width: 1050px) 10.4vw, (max-width: 1550px) 7.75vw, 120px` |
+| The room's photograph (`.ps-room-photo`) | 354 / 408 / 853 | `(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 53.1vw, (max-width: 1555px) 59.3vw, 922px` |
+| A chip of the room's list (`.ps-chip`), a swatch | 48 / 48 / 48 | `48px` |
+
+A finish's photograph carries `data-photo-srcset`, the product's own `data-general-srcset`, and `.ps-piece` its slot's `data-sizes`; the script sets them with the picture. The enlarged view shows the picture itself.
+
 ### Budgets and tests
 
 The page type's budgets (`config/budgets.json`, `product`): 300,000 B of HTML, 75,000 B gzip, 4 queries that read a record, 60 queries. Measured on 18 December 2026 with

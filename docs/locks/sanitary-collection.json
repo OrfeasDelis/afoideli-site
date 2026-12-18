@@ -2,9 +2,9 @@
   "id": "sanitary-collection",
   "title": "Sanitary collection page",
   "state": "locked",
-  "version": 3,
+  "version": 4,
   "lockedOn": "2026-12-16",
-  "decision": "D-115",
+  "decision": "D-121",
   "specification": "docs/design/pages/SANITARY_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -220,14 +220,14 @@
     }
   },
   "pins": {
-    "docs/locks/sanitary-collection.md": "f39273117655d89937a3fe7dc1edae0e8d699da9ccd00c9161239e15e8568786",
+    "docs/locks/sanitary-collection.md": "edfa8dfe6a294aca4f8550c75c7e3790bf10c16b2ad4509dff6bdbb12d514439",
     "docs/design/pages/SANITARY_COLLECTION.md": "51bdf434e078abf62819a9de63548073cebbd7dc636893bb89a6e897cae1e7a4",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-collection.php": "d8d94a2bd71d77ce218baa3e06d87c29e8ab5cfaf93b78ecd0da7b9822dba512",
-    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "e0d4394cfbb0ff374e247208820ad35441271623c2a356e081ca5241d9980e45",
-    "web/wp-content/themes/afoideli/views/sanitary-collection.php": "0ded2af0e22c93aa1ee717191b16fe42152596f67dfddb01620e9ec2cedc816c",
-    "web/wp-content/themes/afoideli/views/sanitary-collection-card.php": "101ace79e0434f70c3840100482dae7040bfdffe509685809ee94a72b76865e2",
+    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "0ad6b960350d1f74e7ac70c01d95fcc74e725c51bb4a0ed3385742b2beb7ba5f",
+    "web/wp-content/themes/afoideli/views/sanitary-collection.php": "794a7be993f394a766f93c3fb5a24a079c51d63a7b5e090f1fc3ae7bda9582cf",
+    "web/wp-content/themes/afoideli/views/sanitary-collection-card.php": "701d013efc0cf29940972e58689f41d0cfb3305dc6eab2edf1e8478ddbeceeeb",
     "web/wp-content/themes/afoideli/assets/css/sanitary-collection.css": "861bf58cf3510832a037adf2a881c179432249ff0750b622fac4876ddecb5e69",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js": "50d7ccfce88cd61b0dfe40a9a15d248411f273e316fd7c2e9fc57aef3d7bb5c3"
+    "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js": "f68ad6137906a2eb566e736efa084141176fa13705947676400537373f52e57d"
   },
   "history": [
     {
@@ -247,6 +247,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
+    },
+    {
+      "version": 4,
+      "date": "2026-12-18",
+      "decision": "D-121",
+      "note": "pictures in several widths: srcset and sizes on every picture, the scripts' swaps, the preloads (D-121); pages otherwise unchanged"
     }
   ]
 }

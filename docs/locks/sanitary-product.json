@@ -2,9 +2,9 @@
   "id": "sanitary-product",
   "title": "Sanitary product page",
   "state": "locked",
-  "version": 3,
+  "version": 4,
   "lockedOn": "2026-12-17",
-  "decision": "D-115",
+  "decision": "D-121",
   "specification": "docs/design/pages/SANITARY_PRODUCT.md",
   "records": {
     "type": "product",
@@ -151,12 +151,12 @@
     ]
   },
   "pins": {
-    "docs/locks/sanitary-product.md": "8d0efbceb3543b9b40e82b495da7184e31a49050056082a63d6ce21d5ad6fb1b",
+    "docs/locks/sanitary-product.md": "c72f5c46fbd429e890a8793fd7f8d82649ab8d3acf44ffd3984393cf25145513",
     "docs/design/pages/SANITARY_PRODUCT.md": "c24c75472b61ecfb5fc1414df71799e937943a24c924d30d612b64ff02d98e1b",
-    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "b782c786741566d591cfd4321736f0b559ad4cd07ba65b923d4bd28776052502",
-    "web/wp-content/themes/afoideli/views/sanitary-product.php": "07f962690a228c3eb3c008233f65c256ba6f2c44fd32356ba1340576dc6a5ecb",
+    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "67b1d0ce828a2c33e89d658e8ef6b7403fb1db2c298fe305cba33a91d948a5ce",
+    "web/wp-content/themes/afoideli/views/sanitary-product.php": "0b29197b69999dfbc159ce8332ffd99361eae45fca75c86382a18c7317758c6b",
     "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "3c91bfdf19e002afed7ab20c798ff5567a38d11d7c3e9e7961e0b0d6a9d56f25",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "6515be55167ba4f3b1948ab599606a0309268d5cb460b2abd7d3fa3913a6b0bd"
+    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "6915b17dc55494c96998ea1c9e9ffdc29e596c3bb3413d11bd3b22886e2339de"
   },
   "history": [
     {
@@ -176,6 +176,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
+    },
+    {
+      "version": 4,
+      "date": "2026-12-18",
+      "decision": "D-121",
+      "note": "pictures in several widths: srcset and sizes on every picture, the scripts' swaps, the preloads (D-121); pages otherwise unchanged"
     }
   ]
 }

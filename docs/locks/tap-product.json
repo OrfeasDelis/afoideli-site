@@ -2,9 +2,9 @@
   "id": "tap-product",
   "title": "Tap product page",
   "state": "locked",
-  "version": 3,
+  "version": 4,
   "lockedOn": "2026-12-15",
-  "decision": "D-115",
+  "decision": "D-121",
   "specification": "docs/design/pages/TAP_PRODUCT.md",
   "records": {
     "type": "product",
@@ -147,12 +147,12 @@
     ]
   },
   "pins": {
-    "docs/locks/tap-product.md": "b68a8181bbf4752e374f8442619a0b1d04b9578958e98dd72d7c07c9e2f03d48",
+    "docs/locks/tap-product.md": "9b02c3e89d08cc447123fd63935ce04fe7c7ea7f49f6593342fb7e8f0e16ab43",
     "docs/design/pages/TAP_PRODUCT.md": "080fdc048cf12292192cefd0bee49b170bb4e2828fb6f1a9297dbf43a66f9891",
-    "web/wp-content/themes/afoideli/inc/tap-product.php": "5a6b6a9e340755f07feff596170ee0a9f37ee027e398d97246cf07fda2ec52f1",
-    "web/wp-content/themes/afoideli/views/tap-product.php": "36b2afcde3b598d4905cbd538eb8f748859ea06d5ea5c2451c08017eaa55fe5a",
+    "web/wp-content/themes/afoideli/inc/tap-product.php": "655b552cdaba4fc775f084d9f16af7a665eb8d4737b424018038a9c46bf88f4c",
+    "web/wp-content/themes/afoideli/views/tap-product.php": "e367a24d7d3ea15e6b2220e28aa814b596d5070779b2ce33d29aace9a06d8f86",
     "web/wp-content/themes/afoideli/assets/css/tap-product.css": "a50c9c7d65cb3325f3870514f302fb339d68220c4564140572cc8f211e3f877f",
-    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "9149f7bc7893a9799411155cf189aa53924af5907333515b441c72cf8a6a14ea"
+    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "be97328f28d2603024d12b4e7f15629d350fb9540ca5b6fc6bfbb0021c0a33a4"
   },
   "history": [
     {
@@ -172,6 +172,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
+    },
+    {
+      "version": 4,
+      "date": "2026-12-18",
+      "decision": "D-121",
+      "note": "pictures in several widths: srcset and sizes on every picture, the scripts' swaps, the preloads (D-121); pages otherwise unchanged"
     }
   ]
 }

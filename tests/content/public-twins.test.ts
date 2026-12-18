@@ -12,14 +12,17 @@ const ROOT = join(import.meta.dirname, "..", "..");
 const PUBLIC = join(ROOT, "public");
 const THEME = join(ROOT, "web/wp-content/themes/afoideli/assets/img");
 
-/** Every file under a folder, by its path relative to it, with its SHA-256; public/media (the picture store's) left out. */
+/**
+ * Every file under a folder, by its path relative to it, with its SHA-256; public/media (the picture store's) and
+ * public/media-widths (its pictures' widths, D-121) left out.
+ */
 function files(folder: string): Record<string, string> {
   const out: Record<string, string> = {};
   for (const entry of readdirSync(folder, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile()) continue;
     const path = join(entry.parentPath, entry.name);
     const key = relative(folder, path).split("\\").join("/");
-    if (key.startsWith("media/")) continue;
+    if (key.startsWith("media/") || key.startsWith("media-widths/")) continue;
     out[key] = createHash("sha256").update(readFileSync(path)).digest("hex");
   }
   return out;

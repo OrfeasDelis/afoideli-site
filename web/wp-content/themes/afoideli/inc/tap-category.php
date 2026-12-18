@@ -303,7 +303,7 @@ function afoideli_tcat_sizes() {
 	return array(
 		'collection' => '(max-width: 760px) calc(50vw - 23px), (max-width: 1023px) 46.4vw, (max-width: 1553px) calc(30.4vw + 1px), 473px',
 		'product'    => '(max-width: 760px) calc(50vw - 23px), (max-width: 1023px) 46.4vw, (max-width: 1050px) 30.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px',
-		'use'        => '(max-width: 760px) calc(24.5vw - 13px), (max-width: 1050px) 10.4vw, (max-width: 1440px) calc(7.2vw + 34px), 137px',
+		'use'        => '(max-width: 760px) calc(24.5vw - 13px), (max-width: 1320px) 10.4vw, 137px',
 	);
 }
 

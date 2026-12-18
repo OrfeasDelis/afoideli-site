@@ -81,7 +81,12 @@ that reads a field its lock does not list or the record schema does not have; a 
 - Crops, sharpness and proportions are the approved design's. A picture keeps its `width`, `height` and position.
 - The first visible picture is loaded at once (`fetchpriority="high"`); every other is `loading="lazy"`.
 - A card, a swatch, a gallery and a detail view each ask for a size that suits them where the picture store offers
-  one; a thumbnail never downloads an original. Until the picture store is settled (`docs/STATE.md`), a family records
+  one; a thumbnail never downloads an original. The store offers each picture in the widths of
+  `web/wp-content/themes/afoideli/inc/pictures.json` (D-121): a view prints a picture with
+  `afoideli_family_srcset_attrs()` and the `sizes` of its slot, measured on the page from 320 to 1920 px and written in
+  the family's lock (part 4); a script that shows another picture in a slot takes its candidates from the data
+  attribute the server printed (`afoideli_family_srcset_data()`), never by a rule of its own; an enlarged view shows
+  the picture itself. Until the picture store is settled (`docs/STATE.md`), a family records
   the transferred bytes it measured and what size it would ask for.
 
 ## Caches

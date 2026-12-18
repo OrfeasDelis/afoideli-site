@@ -156,6 +156,23 @@ published: after an import or a retirement that changed a sanitary record, a bra
 mapping. The import then empties the caches (`docs/runbook.md`, "The listing tables"). The saved list never reaches the
 server.
 
+### Pictures (D-121)
+
+Every picture of the store is printed with `srcset` (its widths of `inc/pictures.json` and itself) and the `sizes` of
+its slot, by the base's `afoideli_family_srcset_attrs()`; `src`, `width`, `height`, `alt`, the frames and the crops are
+as before. The first picture loads at once (`fetchpriority="high"`, its `sizes` without `auto`); every other is lazy,
+its `sizes` led by `auto`. A swatch named by its path alone, whose width the record does not give, asks for the widths
+every picture has (320 and 640) and the picture itself. The `sizes` below are written in `afoideli_sanitary_sizes()` and `afoideli_sanitary_tone()` (`inc/sanitary-category.php`); the widths drawn were
+measured in Chrome at 390, 768 and 1440 px on `/categories/sanitary/` on 18 December 2026 (a sweep from 320 to 1920 px holds every
+`sizes` within 2% under and 2% over what is drawn, but a fixed small size, which is a ceiling).
+
+| Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
+| --- | --- | --- |
+| A collection's or a product's card; the head's preload | 171 / 233 / 323 | `(max-width: 599px) calc(50vw - 23px), (max-width: 1050px) calc(30.9vw - 5px), (max-width: 1560px) calc(22.4vw + 1px), 350px` |
+| A sample (`.tone`), a swatch: the size it is printed at | 17 / 17 / 21 | the printed size in px (`21px`, `24px`, `32px`, `44px`) |
+
+The cards the listing route sends later are printed by the same card view. The samples the script draws from the route's choices (the finish filter's and the Finish heading's after a selection) show the sample itself, as before (not covered: the route's choices carry no widths).
+
 ### Budgets and tests
 
 The `category` budgets of `config/budgets.json`, with no exception. Measured on 16 December 2026 on a local WordPress

@@ -148,7 +148,10 @@ One template draws every page of this family. Its files, in the data file's `lay
 - `web/wp-content/themes/afoideli/inc/family.php`: the shared base every family is built on (D-115): the route of a
   record's page, the page record, the head tags, the trail, the readers of a record's values, the request band. It is
   pinned here, by the first family, because a file belongs to one lock; a change to it changes every family's pages
-  and is proved on all of them before this lock is pinned again.
+  and is proved on all of them before this lock is pinned again. Since D-121 it also prints every family's pictures'
+  `srcset` and `sizes` (`afoideli_family_srcset_attrs()`) and their preloads' `imagesrcset`;
+- `web/wp-content/themes/afoideli/inc/pictures.php` and `web/wp-content/themes/afoideli/inc/pictures.json`: the
+  pictures' widths (D-121), the rule the theme and `npm run media:widths` both read, and the base's reading of it.
 
 A record with `category: tiles` and a published page takes this layout (D-030). A new collection never brings a
 layout, a style or a script of its own.
@@ -306,6 +309,26 @@ At a request: the collection's record (one read), its maker's record, each produ
 ### Caches
 
 The page depends on the address's selection (`col`, `sur`, `cod`) only for its opening state; its canonical address is one. The import empties the object cache. Nothing personal enters the page.
+
+### Pictures (D-121)
+
+Every picture of the store is printed with `srcset` (its widths of `inc/pictures.json` and itself) and the `sizes` of
+its slot, by the base's `afoideli_family_srcset_attrs()`; `src`, `width`, `height`, `alt`, the frames and the crops are
+as before. The first picture loads at once (`fetchpriority="high"`, its `sizes` without `auto`); every other is lazy,
+its `sizes` led by `auto`. A swatch named by its path alone, whose width the record does not give, asks for the widths
+every picture has (320 and 640) and the picture itself. The `sizes` below are written in `afoideli_tc_sizes()` (`inc/tile-collection.php`); the widths drawn were
+measured in Chrome at 390, 768 and 1440 px on `/collections/florim-sensiterre/` on 18 December 2026 (a sweep from 320 to 1920 px holds every
+`sizes` within 2% under and 2% over what is drawn, but a fixed small size, which is a ceiling).
+
+| Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
+| --- | --- | --- |
+| The gallery's photograph (`.tc-photo`); the head's preload | 390 / 427 / 900 | `(max-width: 760px) 100vw, (max-width: 1050px) 56vw, (max-width: 1560px) 62.5vw, 975px` |
+| A colour's slab (`.tc-cut`), a swatch | 111 / 111 / 209 | `(max-width: 760px) calc(32.5vw - 16px), (max-width: 1560px) 14.5vw, 226px` |
+| The tile picture (`.tc-sample`), its article's own or its colour's swatch | 354 / 262 / 546 | `(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 34.2vw, (max-width: 1560px) 38vw, 590px` |
+| A texture's round (`.tc-round`), a swatch | 44 / 64 / 64 | `(max-width: 760px) 44px, 64px` |
+| A product's card | 172 / 356 / 323 | `(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px` |
+
+The base's picture widths, `inc/pictures.php` and their rule `inc/pictures.json`, which `npm run media:widths` reads too, are pinned with the base by this lock (D-121): a change to the rule changes every family's pages and every file of the store. The tile picture follows the selection (D-038): an article's radio button carries `data-picture-srcset` beside `data-picture`, and the swatch's own `srcset` is read from the swatch's `img`; the script sets both and never makes an address. The viewer and the detail view show the picture itself.
 
 ### Budgets and tests
 
