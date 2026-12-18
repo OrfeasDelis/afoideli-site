@@ -228,7 +228,8 @@ function afoideli_print_data( $record, $key ) {
 		'version' => afoideli_version(),
 		'stage'   => afoideli_stage(),
 		'key'     => $key,
-		'contacts' => afoideli_shell( afoideli_lang() )['EnquirySiteProvider']['value']['contacts'] ?? null,
+		'contacts' => afoideli_frame_contacts( afoideli_lang() ),
+		'frame'    => afoideli_frame_route( afoideli_lang() ),
 	);
 	$islands = is_array( $record ) && isset( $record['islands'] ) && $record['islands'] instanceof \stdClass ? $record['islands'] : new \stdClass();
 	/**

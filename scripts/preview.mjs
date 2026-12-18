@@ -15,6 +15,7 @@
 //   /theme/…                     the theme's files
 //   /wp-content/themes/afoideli/…  the same files at the address WordPress gives them, which a saved page uses
 //   /proposals/                  the list of proposals; /proposals/FAMILY/ is its index.html, and its other files
+//   /frame/el.json, /frame/en.json  the menu's and the enquiry forms' data, as WordPress's /wp-json/afd/v1/frame gives it
 //
 // It shows the pack, so a page family that has left the pack (docs/page-workflow.md) is not here: that one is seen in
 // WordPress. When the pack goes, this file and tests/scripts/preview.test.ts go with it.
@@ -84,6 +85,82 @@ const redirects = new Map(readJson(path.join(DATA, "redirects.json")).map(({ fro
 const genScripts = fs.readdirSync(path.join(THEME, "assets/js/gen")).filter((name) => name.endsWith(".js")).sort();
 
 const fragment = (id) => readRecord(frags.pack, frags.index.get(id));
+
+// ---- The frame's data (D-119) ----
+// WordPress answers the menu's and the enquiry forms' data from what `wp afd import` prepares (the plugin's
+// inc/frame-build.php, the theme's afoideli_frame_shell()). The stand has no WordPress, so it reads the same sources from
+// content/ by the same rules, for the pack's pages it shows: navigation.json's `frame`, the taxonomy, the showrooms, the
+// settings and the records' sub-categories. Every record counts as published here (the review stage).
+
+const CONTENT = path.join(ROOT, "content");
+const contentJson = (file) => readJson(path.join(CONTENT, file));
+const contentFolder = (folder) => fs.readdirSync(path.join(CONTENT, folder)).filter((name) => name.endsWith(".json")).sort().map((name) => contentJson(`${folder}/${name}`));
+const FRAME_PAGES = { home: "/", categories: "/#categories", collections: "/collections", brands: "/brands", showrooms: "/showrooms", contact: "/contact", enquiry: "/contact#enquiry", credits: "/credits" };
+const localize = (sitePath, lang) => (lang !== "en" ? sitePath : sitePath === "/" ? "/en" : `/en${sitePath.startsWith("/#") ? sitePath.slice(1) : sitePath}`);
+const frameShells = new Map();
+
+/** The frame's data of a language, in the shape the route /wp-json/afd/v1/frame answers. */
+function frameShell(lang) {
+  if (frameShells.has(lang)) return frameShells.get(lang);
+  const messages = readJson(path.join(DATA, `messages-${lang}.json`));
+  const word = (key) => String(key ?? "").split(".").reduce((value, part) => (value !== null && typeof value === "object" ? value[part] : undefined), messages) ?? "";
+  const frame = contentJson("site/navigation.json").frame ?? {};
+  const settings = contentJson("site/settings.json");
+  const taxonomy = contentJson("taxonomy/categories.json");
+  const byId = new Map(taxonomy.map((category) => [category.id, category]));
+  const collections = contentFolder("collections");
+  const held = new Set();
+  const placeOf = new Map(collections.map((c) => [c.id, c]));
+  for (const c of collections) if (c.sub) held.add(`${c.category}/${c.sub}`);
+  for (const p of contentFolder("products")) {
+    const parent = placeOf.get(p.collection);
+    const category = p.category || parent?.category;
+    for (const sub of Array.isArray(p.subs) ? p.subs : parent?.sub ? [parent.sub] : []) held.add(`${category}/${sub}`);
+  }
+  const order = [...new Set([...(frame.categories ?? []).filter((id) => byId.has(id)), ...taxonomy.map((c) => c.id)])];
+  const group = (id) => ({
+    id,
+    title: { href: localize(`/categories/${id}`, lang), label: byId.get(id).label[lang] },
+    links: (frame.subPages ?? []).includes(id)
+      ? byId.get(id).subs.filter((sub) => held.has(`${id}/${sub.id}`)).map((sub) => ({ href: localize(`/categories/${id}/${sub.id}`, lang), label: sub.label[lang] }))
+      : [],
+  });
+  const placed = new Set();
+  const columns = (frame.menu?.columns ?? [[]]).map((ids) => ids.filter((id) => byId.has(id) && !placed.has(id) && placed.add(id)));
+  columns[columns.length - 1].push(...order.filter((id) => !placed.has(id)));
+  const link = (entry) => (entry && FRAME_PAGES[entry.page] ? { href: localize(FRAME_PAGES[entry.page], lang), label: word(entry.words) } : null);
+  const showrooms = contentFolder("showrooms").sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  const pictures = {};
+  for (const [id, collection] of Object.entries(frame.menu?.pictures ?? {})) {
+    const src = placeOf.get(collection)?.media?.card?.src;
+    if (byId.has(id) && src) pictures[id] = src.startsWith("/media/") ? `${manifest.mediaBase}${src}` : src;
+  }
+  const consent = (settings.enquiry?.consent?.[lang] ?? "").replaceAll(" ({privacy})", "").replaceAll("{privacy}", "").replace(/ {2,}/gu, " ").trim();
+  const shell = {
+    FrameNav: {
+      menu: {
+        allProducts: link(frame.menu?.allProducts),
+        columns: columns.map((ids) => ids.map(group)),
+        library: { title: word(frame.menu?.library?.words), links: (frame.menu?.library?.links ?? []).map(link).filter(Boolean) },
+        spaces: { title: word(frame.menu?.spaces?.words), links: (frame.menu?.spaces?.links ?? []).map((space) => ({ href: localize(`/spaces/${space.space}`, lang), label: word(space.words) })) },
+        showrooms: { title: word(frame.menu?.showrooms?.words), links: showrooms.map((room) => ({ href: localize(`/showrooms/${room.slug}`, lang), label: `${room.name[lang]} ↗` })) },
+        enquiry: link(frame.menu?.enquiry),
+        categoryImages: pictures,
+      },
+    },
+    EnquirySiteProvider: {
+      value: {
+        contacts: {
+          showrooms: showrooms.map((room) => ({ showroom: room.name[lang], phones: (room.phones ?? []).map((phone) => ({ href: `tel:+30${phone.replace(/\s/gu, "")}`, label: phone })) })),
+          email: { href: `mailto:${settings.company.email}`, label: settings.company.email },
+        },
+        consent: consent === "" ? [] : [consent],
+      },
+    },
+  };
+  frameShells.set(lang, shell);
+  return shell;
+}
 const escapeHtml = (text) => String(text).replace(/[&<>"]/gu, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 /** JSON safe inside a script element, as wp_json_encode leaves it. */
 const scriptJson = (value) => JSON.stringify(value).replace(/[<>&\u2028\u2029]/gu, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
@@ -144,7 +221,8 @@ function page(record, lang, ctx, headEnd = []) {
     version,
     stage: manifest.site.stage,
     key: record.key,
-    contacts: readJson(path.join(DATA, `shell-${lang}.json`)).EnquirySiteProvider?.value?.contacts,
+    contacts: frameShell(lang).EnquirySiteProvider.value.contacts,
+    frame: `${ctx.home}/frame/${lang}.json`,
   };
   const sheets = (record.css ?? []).map((id) => manifest.css.find((sheet) => sheet.id === id)).filter(Boolean);
   const scripts = scriptFiles(record);
@@ -363,6 +441,11 @@ export function handle(req, res) {
     const file = inside(THEME, pathname.slice(prefix.length));
     if (file === null) res.writeHead(403).end();
     else sendFile(res, file);
+    return;
+  }
+  const frameData = /^\/frame\/(el|en)\.json$/u.exec(pathname);
+  if (frameData !== null) {
+    res.writeHead(200, { "content-type": TYPES[".json"], "cache-control": "no-store" }).end(JSON.stringify(frameShell(frameData[1])));
     return;
   }
   if (pathname === "/proposals" || pathname.startsWith("/proposals/")) {

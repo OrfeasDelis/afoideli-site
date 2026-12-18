@@ -16,18 +16,17 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * The notice a refused enquiry shows (ResultNotice, outcome "refused"), in the page's language: the error notice with
- * its alert icon, the title of a request not sent, the refusal, then the ways to reach the business from the shell's
- * EnquirySiteProvider (each showroom's phones and the email address). Every word escaped.
+ * its alert icon, the title of a request not sent, the refusal, then the ways to reach the business from the frame's
+ * prepared data (each showroom's phones and the email address, D-119). Every word escaped.
  *
  * @param string $lang "el" or "en".
  * @return string|null Null when the words or the contacts cannot be read.
  */
 function afoideli_enquiry_refused_notice( $lang ) {
 	$messages = afoideli_messages( $lang );
-	$shell    = afoideli_shell( $lang );
 	$words    = is_array( $messages ) && isset( $messages['site']['enquiry'] ) ? $messages['site']['enquiry'] : null;
 	$form     = is_array( $messages ) && isset( $messages['tpl']['enquiryForm'] ) ? $messages['tpl']['enquiryForm'] : null;
-	$contacts = is_array( $shell ) && isset( $shell['EnquirySiteProvider']['value']['contacts'] ) ? $shell['EnquirySiteProvider']['value']['contacts'] : null;
+	$contacts = afoideli_frame_contacts( $lang );
 	if ( ! is_array( $words ) || ! isset( $words['notSentTitle'], $words['refused'], $words['contactUs'] ) || ! is_array( $form ) || ! isset( $form['email'], $form['submit'] ) ) {
 		return null;
 	}

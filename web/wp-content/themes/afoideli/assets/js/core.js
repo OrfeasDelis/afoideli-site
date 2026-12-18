@@ -5,7 +5,8 @@
  * toggles, the header's count, the drawer: SaveToggle, SavedCount, Shortlist, DrawerFrame, useDrawer), the toast
  * (Toast), the breadcrumb's «…» (Breadcrumb) and what next/image does when a picture fails (its alt text shows).
  * Markup, classes, ARIA attributes, focus moves, the Escape order and the words are the Node site's; where React builds
- * markup only when something opens (the menu panel, the picks), this file builds the same markup from the shell data.
+ * markup only when something opens (the menu panel, the picks), this file builds the same markup from the shell data
+ * (the frame's prepared data, D-119).
  *
  * Classic script, defer, ES2020, no dependency. Nodes are built with DOM calls and textContent, never innerHTML.
  * Missing elements or data are checked and skipped: nothing throws. It initialises once.
@@ -95,7 +96,27 @@
       messagesData = value !== null && typeof value === "object" ? value : {};
       return messagesData;
     });
-  const shell = () => dataFile(`shell-${LANG}.json`).then((value) => (value !== null && typeof value === "object" ? value : {}));
+  /**
+   * The menu's and the enquiry forms' data (FrameNav.menu, EnquirySiteProvider.value), in the shape the pack's
+   * shell-<lang>.json had: since D-119 the theme's route answers it from the frame's prepared data, at the address the
+   * config names (with the prepared data's version). Fetched once, when the menu or a form first needs it.
+   */
+  let shellLoad = null;
+  function shell() {
+    if (shellLoad !== null) return shellLoad;
+    const address = typeof config.frame === "string" && config.frame !== "" ? config.frame : null;
+    if (address === null) return Promise.resolve({});
+    shellLoad = fetch(address, { credentials: "same-origin", headers: { Accept: "application/json" } })
+      .then((response) => {
+        if (!response.ok) throw new Error(`the frame answered ${response.status}`);
+        return response.json();
+      })
+      .then((value) => (value !== null && typeof value === "object" ? value : {}));
+    shellLoad.catch(() => {
+      shellLoad = null;
+    });
+    return shellLoad;
+  }
 
   // The site's words: next-intl's ICU messages, the forms the site uses: {name}, {count, plural, =n {…} one {…} other
   // {…}} with #, apostrophe quoting, and <tag>…</tag> for rich text.
