@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Tile collection page",
   "state": "locked",
-  "version": 8,
+  "version": 9,
   "lockedOn": "2026-12-13",
-  "decision": "D-115",
+  "decision": "D-122",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -222,7 +222,7 @@
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "6e2d9eeb2d0fa90945d9e45bab47995fa5f09c8fcfda5fc6776bca9f3bfea006",
+    "docs/locks/tile-collection.md": "24e66f2b4761289decb132695ed12cc2f5a1ff6c368a1e3bf5a88e57f9974dc7",
     "docs/design/pages/TILE_COLLECTION.md": "2b0c394deb0698487c99ea2b2ec7388256883656be50f121a2e635386fba3d71",
     "web/wp-content/themes/afoideli/inc/tile-collection.php": "59b5a4af1e1913532a30d1992149e13dc84112a554c7defa53ee7fdc3af5a98e",
     "web/wp-content/themes/afoideli/views/tile-collection.php": "5b9aa5433ffb2852a6a49c5ccf648f901daccc2b0b0c2d43ce4ae4be00843550",
@@ -278,6 +278,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "the request band's names read a text on one line through the base again (a warning left by the previous step); pages unchanged"
+    },
+    {
+      "version": 9,
+      "date": "2026-12-18",
+      "decision": "D-122",
+      "note": "phone actions within the selected article area"
     }
   ]
 }

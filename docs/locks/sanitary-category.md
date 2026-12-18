@@ -62,6 +62,10 @@ print, or one read from a photograph, a code or an address.
 
 ## 2. How the page is laid out
 
+**Interaction update (D-122).** Keep the visitor's place and focus in a long group of finishes or types. Only the current selection may
+replace the results. Fetch a pending batch once, let the visitor retry on failure and focus the first new card
+after success.
+
 One template draws every page of this family: the plugin's mapping `inc/listing/families/sanitary-category.php`
 (which records are cards, what they hold, their sub-categories, their filters and their order, run at import), and the
 theme's `inc/sanitary-category.php`, `views/sanitary-category.php`, `views/sanitary-category-card.php` (one card, in

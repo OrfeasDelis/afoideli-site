@@ -2,9 +2,9 @@
   "id": "sanitary-collection",
   "title": "Sanitary collection page",
   "state": "locked",
-  "version": 3,
+  "version": 4,
   "lockedOn": "2026-12-16",
-  "decision": "D-115",
+  "decision": "D-122",
   "specification": "docs/design/pages/SANITARY_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -162,7 +162,8 @@
     ],
     "tests": [
       "tests/php/sanitary-collection.test.php",
-      "tests/wp/suites/sanitary-collection.mjs"
+      "tests/wp/suites/sanitary-collection.mjs",
+      "tests/browser/phone-filter.mjs"
     ]
   },
   "listing": {
@@ -220,14 +221,14 @@
     }
   },
   "pins": {
-    "docs/locks/sanitary-collection.md": "f39273117655d89937a3fe7dc1edae0e8d699da9ccd00c9161239e15e8568786",
+    "docs/locks/sanitary-collection.md": "1c3ff7bcf6094138b0f3ba0b6fdaaad5598080823fff440471c9471313739684",
     "docs/design/pages/SANITARY_COLLECTION.md": "51bdf434e078abf62819a9de63548073cebbd7dc636893bb89a6e897cae1e7a4",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-collection.php": "d8d94a2bd71d77ce218baa3e06d87c29e8ab5cfaf93b78ecd0da7b9822dba512",
-    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "e0d4394cfbb0ff374e247208820ad35441271623c2a356e081ca5241d9980e45",
+    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "c941d3d1bb2e0f7758f3cac0f8a35b782674a5154c492d327040fd1a012dd014",
     "web/wp-content/themes/afoideli/views/sanitary-collection.php": "0ded2af0e22c93aa1ee717191b16fe42152596f67dfddb01620e9ec2cedc816c",
     "web/wp-content/themes/afoideli/views/sanitary-collection-card.php": "101ace79e0434f70c3840100482dae7040bfdffe509685809ee94a72b76865e2",
     "web/wp-content/themes/afoideli/assets/css/sanitary-collection.css": "861bf58cf3510832a037adf2a881c179432249ff0750b622fac4876ddecb5e69",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js": "50d7ccfce88cd61b0dfe40a9a15d248411f273e316fd7c2e9fc57aef3d7bb5c3"
+    "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js": "bd6b15c60a6e0485903ad42c40d20561ec847188891387f8349ff89e9c7a2e8e"
   },
   "history": [
     {
@@ -247,6 +248,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
+    },
+    {
+      "version": 4,
+      "date": "2026-12-18",
+      "decision": "D-122",
+      "note": "working save and enquiry data and a reset that supersedes earlier results"
     }
   ]
 }

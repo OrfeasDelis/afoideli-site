@@ -102,6 +102,10 @@ this family also:
 
 ## 2. How the page is laid out
 
+**Interaction update (D-122).** On phones use the frame's action row. Show the selected colour and code with Save and the existing sample or
+enquiry action. A change of code updates the row, the saved item and the request together. A missing picture
+does not invalidate a saved item. Keep copy and file links in the sheet.
+
 One template draws every page of this family. Its files, in the data file's `layout.files`:
 
 - `web/wp-content/themes/afoideli/inc/product-sheet.php`: the route through the filter `afoideli_family_route`, the

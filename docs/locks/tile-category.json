@@ -2,9 +2,9 @@
   "id": "tile-category",
   "title": "Tiles category page",
   "state": "locked",
-  "version": 4,
+  "version": 5,
   "lockedOn": "2026-12-15",
-  "decision": "D-115",
+  "decision": "D-122",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -96,14 +96,14 @@
     }
   },
   "pins": {
-    "docs/locks/tile-category.md": "50d2e6b0f6e8694ede1a04363f6db4db6b375074cdfff7ed13ec44b15569d291",
+    "docs/locks/tile-category.md": "ce5efe257da81fbe906a413c9b302dbf830bf6c0b032169f037437b0b3025451",
     "docs/design/pages/TILE_CATEGORY.md": "4fc2861c6aff4df51d24155955008fb96b97ce723a94a8c859ecc1232540f857",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "253862d1c5965a7f5b55898175b782ba9ca0166422c142b38b45a2cd4eb204d9",
     "web/wp-content/themes/afoideli/inc/tile-category.php": "aa14d6e55a87731a0fdcd3d8b85be3b646d823a5588ff39f17b97a5ad6483d9a",
     "web/wp-content/themes/afoideli/views/tile-category.php": "ca54497492f5df82a4737bd6a03235f4f579e4157e3ed1b9ae97c421db83b31c",
     "web/wp-content/themes/afoideli/views/tile-category-card.php": "32ed99e97d4cb07a662b5371ebe61d485951c85d5ba9b746708fdb149fbf9036",
     "web/wp-content/themes/afoideli/assets/css/tile-category.css": "0da3f6d33d759484685399d06aff1173fa2e3acc65da90635011c894e0b81edd",
-    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "bdf41cccb5e62ec3967bd10e3834a9f64938ad35aa6c192212e627e3358d6019"
+    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "147907d7775c91d36ef1706264cfb72a7f1712b1e1345f0d3af3681aec7b2eac"
   },
   "history": [
     {
@@ -129,6 +129,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
+    },
+    {
+      "version": 5,
+      "date": "2026-12-18",
+      "decision": "D-122",
+      "note": "preserve long filter lists, reject superseded results and retry pagination"
     }
   ]
 }

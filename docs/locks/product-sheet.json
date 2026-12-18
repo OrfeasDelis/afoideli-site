@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 3,
+  "version": 4,
   "lockedOn": "2026-12-14",
-  "decision": "D-115",
+  "decision": "D-122",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -127,7 +127,7 @@
     ]
   },
   "pins": {
-    "docs/locks/product-sheet.md": "94d30bdd332ccbebf480a0ebf314f9c7fbc86f7a377459acd396bc919f259028",
+    "docs/locks/product-sheet.md": "17fcaa8c0c3331a9687fb86fc5d744a30ebd634fdc570a3afbb11cee58851399",
     "docs/design/pages/PRODUCT_SHEET.md": "be3f7ccbde479ef81bc30344957b7317ceae990a78d1b1e152f98ce9cd6f91e6",
     "web/wp-content/themes/afoideli/inc/product-sheet.php": "8bd76f33bd97abad20464377c874abc833edd8fe1a6e4fd71529adc65f9a511e",
     "web/wp-content/themes/afoideli/views/product-sheet.php": "d8c69c1716ce878b54dab0e478eccafe408b3a59c053e881cd2eaa6bd23fde93",
@@ -152,6 +152,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
+    },
+    {
+      "version": 4,
+      "date": "2026-12-18",
+      "decision": "D-122",
+      "note": "tile code, save and sample request together on phones"
     }
   ]
 }

@@ -23,6 +23,8 @@ export default async function sanitaryProduct({ ROOT, check, wp, read, get, last
 
   // ------------------------------------------------------------------------------- a piece of one part: Itaca's WC
   const wc = await get("/products/ceramica-cielo-itaca-wall-hung-rimless/");
+  const saves = JSON.parse(wc.html.match(/id="afoideli-islands">([\s\S]*?)<\/script>/)?.[1] ?? "{}").SaveToggle ?? [];
+  check("the WC and related pieces use the model kind accepted by the saved list on reload", saves.length > 1 && saves.every(({ item }) => item.kind === "model"));
   check("the WC's one palette holds its 21 finishes in its maker's three groups, each sample the maker's own", radios(wc.html, "finish") === 21 && /<p class="sp-group-name[^"]*"[^>]*>Βασικά χρώματα</.test(wc.html) && /<p class="sp-group-name[^"]*"[^>]*>Le Terre di Cielo</.test(wc.html) && !/class="sp-sample"><img src="(?![^"]*\/media\/ceramica-cielo\/finishes\/)/.test(wc.html));
   check("it opens on its first finish with a photograph of its own, that photograph first", checked(wc.html, "finish").join() === "terre-ln" && /<a class="sp-shot" [^>]*data-finish="terre-ln"/.test(wc.html.slice(wc.html.indexOf('class="sp-track"'))));
   check("its facts: the size as printed, its code, its designer", />\s*53 × 37 × 26 cm\s*</.test(wc.html) && /<span data-code data-base="ITVSK">ITVSK<\/span>/.test(wc.html) && /Luca Cimarra/.test(wc.html));
