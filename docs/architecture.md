@@ -58,7 +58,7 @@ All 1,247 records have the status `review` today. Publishing a record is a chang
 | Table `{prefix}afd_records` | Each record whole: `type`, `uid`, `status`, `sha256`, `json`, `imported_at` | |
 | Option `afd_redirects` | The list of `content/site/redirects.json`, with the file's hash | |
 | Option `afd_site` | `content/site/navigation.json`, `settings.json` and `synonyms.json`, whole, with their hash (D-116) | |
-| Table `{prefix}afd_search` | The search: one row per published record and language (below, "The search table") | |
+| Table `{prefix}afd_search` | The search: one row per published brand, collection and product and language (below, "The search table") | |
 
 A post carries the record's name as its title, its summary as its excerpt, and its intro and facts as plain content,
 so search and feeds work without the theme. It also carries this meta:
@@ -118,7 +118,7 @@ the category names, the synonyms, the engine's revision), beside the build in us
 
 | Table or option | Holds |
 | --- | --- |
-| `{prefix}afd_search` | One row per record and language the import publishes: its kind, its place in the results' order, its name, its line, its address, its text folded as the search compares it and as a skeleton for codes, and the values its result card prints. Unique key (build, lang, pos) |
+| `{prefix}afd_search` | One row per brand, collection and product and per language the import publishes (no showroom: D-118): its kind, its place in the results' order, its name, its line, its address, its text folded as the search compares it and as a skeleton for codes, and the values its result card prints. Unique key (build, lang, pos) |
 | Option `afd_search_state` | The build in use, its languages, its fingerprint, its counts, and each language's synonym groups as the search compares them |
 
 - **What an entry holds** is the plugin's `inc/search/entries.php`; **how a word is read** (accents, stems, codes, the
