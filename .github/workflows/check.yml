@@ -31,6 +31,11 @@ jobs:
         run: node scripts/export-schemas.ts --check
       - name: Records, then the pipeline's tests
         run: npm run check
+      - name: The Claude setup parses (D-114)
+        run: |
+          node -e 'JSON.parse(require("fs").readFileSync(".claude/settings.json","utf8"))'
+          bash -n .claude/hooks/on-stop.sh
+          for f in .claude/skills/*/SKILL.md; do head -1 "$f" | grep -qx -- '---' || { echo "::error::$f has no front matter"; exit 1; }; done
 
   plugin:
     name: Plugin and theme

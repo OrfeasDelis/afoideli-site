@@ -117,23 +117,9 @@ When they disagree and the list above does not settle it, stop and ask the owner
 
 ## Layout
 
-```
-content/      the records: brands, collections, products, showrooms, taxonomy, site
-schema/       JSON Schema of each record type and VERSION; generated, never edited by hand
-scraping/     what was collected from each maker, per brand and collection
-scripts/ lib/ the pipeline: digest, content check, picture list, schema export; and the stand, scripts/preview.mjs
-tests/        the pipeline's tests, and the stand's
-generated/    the picture list; generated, never edited by hand
-web/wp-content/plugins/afoideli-core/   the plugin
-web/wp-content/themes/afoideli/         the theme: the owner's design, with a pack of pilot pages in data/ (D-016)
-docs/         STATE.md, DECISIONS.md, architecture.md, runbook.md, page-workflow.md, rules/, locks/, design/
-docs/design/proposals/                  the designers' proposals, one folder to a page family; theirs, not yours
-AGENTS.md     the designers' rules; CLAUDE.md, this file, is the builder's
-```
-
-The pipeline stays at the root of the repository because its scripts and tests resolve paths from there.
-WordPress core, other plugins, uploads and the database are never in Git: `.gitignore` allows only the two folders
-above under `web/`.
+The pipeline (`scripts/`, `lib/`, `tests/`) stays at the root of the repository because its scripts and tests resolve
+paths from there. Under `web/`, Git holds only the plugin, `web/wp-content/plugins/afoideli-core/`, and the theme,
+`web/wp-content/themes/afoideli/`: WordPress core, other plugins, uploads and the database are never in Git.
 
 ## Commands
 
@@ -188,28 +174,40 @@ With DDEV the WordPress commands are `ddev wp afd …`. `docs/runbook.md` has th
 
 ## Done means
 
-1. `npm run check` passes.
-2. Every PHP file passes `php -l`.
-3. After a change to the plugin: `wp afd import` runs with 0 failed, a second run reports 0 created and
-   0 updated, and `wp afd verify` passes. Then request one Greek and one English address and see a page for each.
-4. After a template is written or changed: the page is set beside its approved proposal at 390 px and 1440 px, in
-   Greek and in English, and every difference is listed in the pull request for the owner.
-5. After a template is written or changed: what it gives a search engine is built and checked with it, on the pilot
-   and on a record that holds little (D-024, D-025). The HTML as the server sends it, with no script run, holds the
-   one `h1`, the headings, the key facts and the links of the specification. The title, the description, the
-   canonical address and the links to the other language are the specification's. The structured data parses and
-   states nothing the page does not show. The pull request lists each for the owner.
-6. `docs/STATE.md` says what changed, what is next and what is open.
-7. Anything decided has a dated entry in `docs/DECISIONS.md`, with the owner's words when he said them.
-8. A page family is done when its lock is merged, not when its page is (step 7 of `docs/page-workflow.md`).
-9. After a template, the importer, a listing mapping or the shared listing code is written or changed:
-   `npm run test:wp` passes, on every family the change reaches; the family's lock declares its `page` (and its
-   `listing`); the page is measured against its budgets with `scripts/perf/measure.mjs` and the numbers are in the
-   pull request, measurements apart from estimates, with what could not be measured named. Every list is crawled by
-   its plain links with script off: each record once, none missing. A budget is never raised to make a check pass
-   (`docs/rules/performance.md`, "Budgets").
+A change is done when the `verify` skill (`.claude/skills/verify/SKILL.md`) passes for everything it reaches, and a
+page family when its lock is merged. Run it before you say a change is done or open its pull request; what you could
+not run is written as not run.
 
 ## Ending a session
 
-Update `docs/STATE.md` (phase, done, in progress, next three steps, open questions), add the decisions, commit, push
-the branch. The next session starts from those two files and knows nothing else.
+Use the `end-session` skill. The next session starts from `docs/STATE.md` and `docs/DECISIONS.md` and knows nothing
+else, so they are written for it before the branch is pushed.
+
+## What is enforced, and why
+
+Some rules above are too costly to break once, so they are also held outside this file (D-114). A rule here is
+something you are asked to follow; these are things the tools will not let happen.
+
+- **`.claude/settings.json` denies** what cannot be taken back or would bypass the owner: reading secret files,
+  destroying uncommitted work (`git reset --hard`, `clean`, `restore`, `stash drop`), force-pushing or pushing to
+  `main`, merging a pull request (merging is his approval), dropping a database, and editing by hand the proposals,
+  the generated files, a lock's pins, this setup and the workflows. When one of them is in your way, the owner does
+  that step; say so instead of looking for another route.
+- **The Stop hook** (`.claude/hooks/on-stop.sh`) runs `npm run check` and `php -l` before you end a turn with a
+  change in the tree, and sends you back when they fail. It gives up after three tries; then say what fails.
+- **CI** (`.github/workflows/check.yml`) runs the same checks, the WordPress test and the design check on every
+  pull request, whoever opened it and wherever the session ran.
+
+A session in the cloud or a thread may not load `.claude/settings.json` or its hook. The rules still hold there as
+written here, and CI still decides what can merge.
+
+## Several sessions at once
+
+The owner may run one session as a coordinator that starts others, each on one task.
+
+- The coordinator proposes the threads and what each will change, and starts them when he agrees.
+- At most three at a time, and no two on the same page family, the same collection or the same files. Each works on
+  a branch of its own and opens its own pull request.
+- Each thread reads `docs/STATE.md` and `docs/DECISIONS.md` first, uses the `verify` skill before it reports, and
+  stops to ask on anything "Who decides" does not settle. Only the coordinator updates `docs/STATE.md`, so two
+  threads never write it at once.
