@@ -188,6 +188,31 @@ pages answer as before the families existed.
 **Rolling back.** Deploy the earlier plugin, theme and `content/` together and run `wp afd import`. An earlier plugin
 that does not know the tables leaves them unused; an earlier theme does not read them.
 
+## The search
+
+**Run on 18 December 2026** on a local WordPress with MariaDB (D-116). **Not run on a host.**
+
+The header's and the menu's fields and the results page `/search/?q=…` read one table the import prepares,
+`{prefix}afd_search` (`docs/architecture.md`, "The search table"). As for the listing tables, nothing is done by hand:
+`wp afd import` and `wp afd retire` build it when a record, a published page, a category's name or the synonyms of
+`content/site/synonyms.json` changed, and empty the caches.
+
+```
+wp afd search status                           where it stands, with its counts by kind; fails when it is out of date
+wp afd search build                            build it when anything it holds changed
+wp afd search build --force                    build it again from nothing
+```
+
+**Order of a deploy.** As for the listing tables: the import (step 2) builds it. Until its first build the results page
+is the pack's `/search` without results, and the fields offer the results page.
+
+**Caches.** The route `/wp-json/afd/v1/search` answers publicly (5 minutes in a browser, an hour in a shared cache);
+every page sends the build number with it, so a new build is never answered from an old copy.
+
+**Recovery.** It is not a source. `wp afd search build --force` makes it again from the records table and the stored
+synonyms; if the table is damaged, drop `{prefix}afd_search` and delete the options `afd_search_state`,
+`afd_search_db_version` and `afd_search_build_seq` first.
+
 ### The WordPress test
 
 **Run on 15 December 2026**, locally: 71 checks passed, twice in a row on the same site.
@@ -350,5 +375,8 @@ environment, and give it no real secrets: the picture store's key stays on your 
 | A record was removed and its page is still there | The import never deletes | `wp afd retire` |
 | `wp afd verify` says a retired record has no redirect | Its old address answers Not found | Add the redirect to `content/site/redirects.json`, deploy |
 | `wp afd verify` says an import did not finish | The site was imported at another stage, or by an older plugin | `wp afd import` |
+| `wp afd verify` says the search is out of date or misses a record | The search table was not built after a change | `wp afd search build` (`--force` when it says a record is missing) |
+| `wp afd verify` says WordPress does not hold the site files | `content/site/navigation.json`, `settings.json` or `synonyms.json` changed and was not imported | `wp afd import` |
+| A record added by the last import is not found by the search | Its build failed, or the import was not run | `wp afd search status`, then `wp afd search build` |
 
 `wp afd import --force` writes every record again, changed or not.

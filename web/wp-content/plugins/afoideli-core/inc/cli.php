@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 
 class Afoideli_CLI {
 
-	const TYPES = array( 'taxonomy', 'brand', 'collection', 'product', 'showroom', 'redirects' );
+	const TYPES = array( 'taxonomy', 'brand', 'collection', 'product', 'showroom', 'redirects', 'site' );
 
 	/**
 	 * Prepares a WordPress for the catalogue: the records table, the two languages and the addresses.
@@ -50,7 +50,8 @@ class Afoideli_CLI {
 	 * ## OPTIONS
 	 *
 	 * [--type=<types>]
-	 * : Comma-separated, of taxonomy, brand, collection, product, showroom, redirects. Default: all, in that order.
+	 * : Comma-separated, of taxonomy, brand, collection, product, showroom, redirects, site (navigation, settings and
+	 * synonyms of content/site/). Default: all, in that order.
 	 *
 	 * [--only=<ids>]
 	 * : Comma-separated record ids: only these, among the types named.
@@ -135,6 +136,13 @@ class Afoideli_CLI {
 					}
 					continue;
 				}
+				if ( 'site' === $type ) {
+					$site = $importer->import_site();
+					if ( null !== $site ) {
+						WP_CLI::log( 'Site: ' . implode( ', ', $site ) . ( $dry_run ? ' read (dry run: not stored)' : ' stored' ) );
+					}
+					continue;
+				}
 				$ids = $importer->ids( $type );
 				$ids = null === $only ? $ids : array_values( array_intersect( $ids, $only ) );
 				if ( ! $ids ) {
@@ -169,11 +177,16 @@ class Afoideli_CLI {
 		// its last build found them is left alone; any other is built beside its last build and published whole. A
 		// family that cannot be built keeps its last build and fails the run.
 		$listings_failed = $dry_run ? array() : $this->build_listings();
+		// The search table follows every import too (D-116), by the same rule: built only when what it holds changed.
+		$search_failed = $dry_run ? false : $this->build_search();
 		if ( $stats['failed'] > 0 ) {
 			WP_CLI::error( $line );
 		}
 		if ( array() !== $listings_failed ) {
 			WP_CLI::error( $line . ' The listings of ' . implode( ', ', $listings_failed ) . ' were not built: their pages show the catalogue as it was before this import.' );
+		}
+		if ( $search_failed ) {
+			WP_CLI::error( $line . ' The search was not built: it finds the catalogue as it was before this import.' );
 		}
 		WP_CLI::success( $line );
 	}
@@ -192,6 +205,83 @@ class Afoideli_CLI {
 			WP_CLI::log( 'Listings: ' . $entry );
 		}
 		return $builder->failed;
+	}
+
+	/**
+	 * Builds the search table and prints what happened.
+	 *
+	 * @param bool $force Build even when nothing changed.
+	 * @return bool Whether the build failed.
+	 */
+	private function build_search( bool $force = false ): bool {
+		$builder = new Afoideli_Search_Builder();
+		$builder->run( $force );
+		foreach ( $builder->log as $entry ) {
+			WP_CLI::log( 'Search: ' . $entry );
+		}
+		if ( $builder->published ) {
+			$asked = afoideli_listing_purge( array( 'search' ) );
+			WP_CLI::log( 'Search: caches asked to empty: ' . implode( ', ', $asked ) . '.' );
+		}
+		return $builder->failed;
+	}
+
+	/**
+	 * The search table: every published record in each language, as the site search finds it (D-116).
+	 *
+	 * `wp afd import` and `wp afd retire` build it. This command builds it on its own (after a deploy of the plugin that
+	 * changed what an entry holds, or to build it again from nothing) and says where it stands.
+	 *
+	 * ## OPTIONS
+	 *
+	 * <action>
+	 * : build or status.
+	 *
+	 * [--force]
+	 * : Build even when the records, the published pages, the categories and the synonyms have not changed.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp afd search status
+	 *     wp afd search build --force
+	 *
+	 * @when after_wp_load
+	 */
+	public function search( $args, $assoc ) {
+		$action = (string) ( $args[0] ?? '' );
+		if ( 'build' === $action ) {
+			if ( $this->build_search( ! empty( $assoc['force'] ) ) ) {
+				WP_CLI::error( 'The search was not built. It keeps its last published build.' );
+			}
+			WP_CLI::success( 'The search is current.' );
+			return;
+		}
+		if ( 'status' !== $action ) {
+			WP_CLI::error( 'The action is build or status.' );
+		}
+		$state  = afoideli_search_state();
+		$status = ( new Afoideli_Search_Builder() )->status();
+		$rows   = array();
+		foreach ( (array) ( $state['counts'] ?? array() ) as $lang => $kinds ) {
+			$rows[] = array_merge(
+				array(
+					'lang'  => $lang,
+					'build' => (int) ( $state['build'] ?? 0 ),
+				),
+				array_map( 'intval', (array) $kinds ),
+				array(
+					'built at' => (string) ( $state['built_at'] ?? '' ),
+					'state'    => $status,
+				)
+			);
+		}
+		if ( array() !== $rows ) {
+			\WP_CLI\Utils\format_items( 'table', $rows, array_keys( $rows[0] ) );
+		}
+		if ( 'current' !== $status ) {
+			WP_CLI::error( "The search is {$status}: run wp afd search build." );
+		}
+		WP_CLI::success( 'The search is current.' );
 	}
 
 	/**
@@ -447,11 +537,15 @@ class Afoideli_CLI {
 			WP_CLI::warning( $line );
 		}
 		$listings_failed = $this->build_listings();
+		$search_failed   = $this->build_search();
 		if ( $done < $total ) {
 			WP_CLI::error( "{$done} of {$total} record(s) retired." );
 		}
 		if ( array() !== $listings_failed ) {
 			WP_CLI::error( "{$done} record(s) retired. The listings of " . implode( ', ', $listings_failed ) . ' were not built and still show them: run wp afd listing build.' );
+		}
+		if ( $search_failed ) {
+			WP_CLI::error( "{$done} record(s) retired. The search was not built and still finds them: run wp afd search build." );
 		}
 		WP_CLI::success( "{$done} record(s) retired. Give each address a redirect in content/site/redirects.json, then run wp afd verify." );
 	}

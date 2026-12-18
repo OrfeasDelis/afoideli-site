@@ -5,7 +5,9 @@
  * It reads the files, the records table, and every catalogue post and term in three queries, then checks, for each
  * record and each language: that it was imported from the file as it stands, that its page exists with the right
  * status and address, that the page carries its brand and category, that what the record points to has a page, and
- * that the two languages are linked. It then checks the redirects, and that each retired record's address has one.
+ * that the two languages are linked. It then checks the redirects, and that each retired record's address has one;
+ * the listing tables; that WordPress holds the site files of content/site/ as they stand; and that the search table
+ * is current and holds every published page of each language (D-116).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -59,6 +61,8 @@ final class Afoideli_Verifier {
 		$this->terms_linked();
 		$this->redirects();
 		$this->listings();
+		$this->site();
+		$this->search();
 		if ( $this->suffixed > 0 ) {
 			$line = "{$this->suffixed} address(es) outside the default language carry a suffix, because Polylang Pro is not active";
 			if ( 'production' === $this->stage ) {
@@ -369,6 +373,52 @@ final class Afoideli_Verifier {
 		foreach ( $builder->status() as $family => $status ) {
 			if ( 'current' !== $status ) {
 				$this->errors[] = "listing {$family}: {$status}. Run wp afd listing build.";
+			}
+		}
+	}
+
+	/** The site files (D-116): WordPress holds navigation.json, settings.json and synonyms.json as they stand. */
+	private function site(): void {
+		$hash = hash_init( 'sha256' );
+		foreach ( Afoideli_Importer::SITE_FILES as $name ) {
+			$file = $this->dir . '/site/' . $name;
+			hash_update( $hash, $name . "\n" . ( is_readable( $file ) ? (string) file_get_contents( $file ) : '' ) . "\n" );
+		}
+		$stored = get_option( 'afd_site', array() );
+		if ( ! is_array( $stored ) || ( $stored['sha256'] ?? '' ) !== hash_final( $hash ) ) {
+			$this->errors[] = 'site: WordPress does not hold content/site/navigation.json, settings.json and synonyms.json as they stand; run wp afd import';
+		}
+	}
+
+	/**
+	 * The search table (D-116): its build is the one the records, the published pages, the categories and the synonyms
+	 * call for, and it holds every published collection, product and showroom of each language. A brand has no post to
+	 * compare with: tests/wp/suites/search.mjs finds every record of content/, brands included, by its name.
+	 */
+	private function search(): void {
+		global $wpdb;
+		$status = ( new Afoideli_Search_Builder() )->status();
+		if ( 'current' !== $status ) {
+			$this->errors[] = "search: {$status}. Run wp afd search build.";
+			return;
+		}
+		$held = array();
+		foreach ( $this->langs as $lang ) {
+			$build = afoideli_search_build( $lang );
+			$table = afoideli_search_table();
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table name is the site's own.
+			foreach ( (array) $wpdb->get_results( $wpdb->prepare( "SELECT kind, uid FROM {$table} WHERE build = %d AND lang = %s", $build, $lang ) ) as $row ) {
+				$held[ $row->kind ][ $row->uid ][ $lang ] = true;
+			}
+		}
+		$missing = 0;
+		foreach ( array( 'collection', 'product', 'showroom' ) as $type ) {
+			foreach ( $this->posts[ 'afd_' . $type ] ?? array() as $uid => $by_lang ) {
+				foreach ( $by_lang as $lang => $post ) {
+					if ( 'publish' === $post->post_status && in_array( $lang, $this->langs, true ) && ! isset( $held[ $type ][ $uid ][ $lang ] ) && ++$missing <= 20 ) {
+						$this->errors[] = "search: {$type} {$uid} ({$lang}) is published and the search does not hold it. Run wp afd search build --force.";
+					}
+				}
 			}
 		}
 	}

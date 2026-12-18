@@ -16,11 +16,13 @@ npm run content:check     schema, references, rights   must pass before a pull r
       ▼
 pull request → merge      the approval
       ▼
-wp afd import             writes WordPress             posts, terms, the records table, the redirects
+wp afd import             writes WordPress             posts, terms, the records table, the redirects, the site
+                                                       files, the listing tables, the search table
 wp afd retire             takes out what was removed   posts to the trash, a tombstone row
 wp afd verify             compares the two             fails when WordPress and content/ disagree
       ▼
-the theme                 prints pages                 pilot pages from its pack; the rest from the records, plain
+the theme                 prints pages                 pilot pages from its pack; the built families and the search
+                                                       from the records
 ```
 
 Nothing flows back. WordPress never writes to `content/`, and nothing in `content/` is edited in wp-admin.
@@ -55,6 +57,8 @@ All 1,247 records have the status `review` today. Publishing a record is a chang
 | Taxonomies `afd_finish`, `afd_install`, `afd_function` | Registered and empty: no record field is mapped to them yet | |
 | Table `{prefix}afd_records` | Each record whole: `type`, `uid`, `status`, `sha256`, `json`, `imported_at` | |
 | Option `afd_redirects` | The list of `content/site/redirects.json`, with the file's hash | |
+| Option `afd_site` | `content/site/navigation.json`, `settings.json` and `synonyms.json`, whole, with their hash (D-116) | |
+| Table `{prefix}afd_search` | The search: one row per published record and language (below, "The search table") | |
 
 A post carries the record's name as its title, its summary as its excerpt, and its intro and facts as plain content,
 so search and feeds work without the theme. It also carries this meta:
@@ -104,6 +108,27 @@ listing shows, and a request reads a bounded slice of it (D-103, D-104; the rule
   any chosen value, across groups one row. `EXPLAIN` of each query is in `docs/perf/` with the measurements.
 - **Not a source.** Dropping the five tables loses nothing: `wp afd listing build --force` makes them again from the
   records table.
+
+## The search table
+
+The header's and the menu's search fields and the results page `/search/?q=…` read one table the import prepares
+(D-116), by the rules of the listing tables: built when its fingerprint changes (the records, where each is published,
+the category names, the synonyms, the engine's revision), beside the build in use, published by one write of the option
+`afd_search_state`, not a source.
+
+| Table or option | Holds |
+| --- | --- |
+| `{prefix}afd_search` | One row per record and language the import publishes: its kind, its place in the results' order, its name, its line, its address, its text folded as the search compares it and as a skeleton for codes, and the values its result card prints. Unique key (build, lang, pos) |
+| Option `afd_search_state` | The build in use, its languages, its fingerprint, its counts, and each language's synonym groups as the search compares them |
+
+- **What an entry holds** is the plugin's `inc/search/entries.php`; **how a word is read** (accents, stems, codes, the
+  keyboard's other layout, synonyms) is `inc/search/text.php`, the rules of the Node site's `lib/search/`.
+- **A query** reads three times whatever its number of words: which reading of each word finds anything, the count of
+  each kind, the page of results in the order. The rows' text is compared in the database, a scan of the prepared
+  table; only the rows of the page are read whole.
+- **`GET /wp-json/afd/v1/search?lang=…&q=…`** answers the fields: the first eight and the count, public, at most 48.
+- **The results page** (the theme's `inc/search.php`) prints each group's first 24 in the first HTML and a plain link to
+  its next page.
 
 ## How a family is built
 
@@ -214,7 +239,7 @@ turns off redirection by browser language, so one address always shows one langu
 | --- | --- |
 | Pictures: copying the 4,945 masters to the server and serving them | 2 |
 | The redirect map from the live site's addresses (the mechanism exists; the list does not) | 4 |
-| Reading `content/site/`: navigation, redirects, settings and search synonyms are in the repository and the plugin does not read them | 2 and 3 |
+| The frame and the home from `content/site/`: the import stores navigation and settings (D-116), and the header, the menu, the footer and the home are still the pack's | 3 |
 | Serving the 34 pictures of `public/` (brand logos, category and showroom pictures) that records point to | 2 |
 | Mapping product fields to `afd_finish`, `afd_install`, `afd_function`; Greek and English labels for filter values | 2 and 3 |
 | Templates that read the records: each page family is ported out of the theme's pack (`docs/page-workflow.md`). The tile collection's is built and locked (D-030, D-037), the taps category's (D-060, D-068), the tile product sheet's (D-041, D-047), and the tap collection's (D-050, D-058). The tiles category's is built (D-093) and locked (D-099) | 3 |

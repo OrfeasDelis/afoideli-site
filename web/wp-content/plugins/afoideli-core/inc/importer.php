@@ -737,6 +737,43 @@ final class Afoideli_Importer {
 		return count( $map );
 	}
 
+	/** The files of content/site/ the site reads beside the redirects (D-116), by the key they are stored under. */
+	const SITE_FILES = array(
+		'navigation' => 'navigation.json',
+		'settings'   => 'settings.json',
+		'synonyms'   => 'synonyms.json',
+	);
+
+	/**
+	 * The site's own files of content/site/ (D-116): the navigation, the settings and the search's synonyms, stored
+	 * whole in the option `afd_site` with the hash of what they held, for the theme's frame and the search to read.
+	 * Nothing is stored when a file is missing or is not a JSON object: the last good copy stays.
+	 *
+	 * @return string[]|null The files stored (or that would be, in a dry run); null when one could not be read.
+	 */
+	public function import_site(): ?array {
+		$site = array();
+		$hash = hash_init( 'sha256' );
+		foreach ( self::SITE_FILES as $key => $name ) {
+			$file = $this->dir . '/site/' . $name;
+			$raw  = is_readable( $file ) ? (string) file_get_contents( $file ) : '';
+			$data = json_decode( $raw, true );
+			if ( ! is_array( $data ) || array_is_list( $data ) ) {
+				$this->fail( "site: {$file} is missing or is not a JSON object; the site files were not stored" );
+				return null;
+			}
+			unset( $data['note'] );
+			$site[ $key ] = $data;
+			hash_update( $hash, $name . "\n" . $raw . "\n" );
+		}
+		$site['sha256'] = hash_final( $hash );
+		$stored         = get_option( 'afd_site', array() );
+		if ( ! $this->dry_run && ( ! is_array( $stored ) || ( $stored['sha256'] ?? '' ) !== $site['sha256'] ) ) {
+			update_option( 'afd_site', $site, true );
+		}
+		return array_values( self::SITE_FILES );
+	}
+
 	/**
 	 * The records WordPress holds whose file is gone and that are not retired yet.
 	 *

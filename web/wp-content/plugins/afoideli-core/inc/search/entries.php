@@ -1,0 +1,220 @@
+<?php
+/**
+ * What the site search holds of a record (D-116): one entry per record and language, projected from the record's JSON
+ * and a small context of names the builder reads once. Pure, like a listing mapping: tests/php/search.test.php runs it
+ * on small records.
+ *
+ * An entry is what the Node site's search document held (lib/content/resolve/indexes.ts, lib/search/words.ts), extended
+ * to every record the import publishes:
+ * - a brand: its name; its summary as the line; no extra words;
+ * - a collection: its name; its brand as the line; its summary, its category and its sub-category as extra words;
+ * - a product: its name (its code); its brand and its type as the line; its collection's name, its summary, its
+ *   category, its sub-categories and the names of the finishes its record documents as extra words;
+ * - a showroom: its name; its address as the line.
+ * Each also carries the few values its result card prints (`card`), so that a results page reads no record.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** The kinds the search finds, in the order its results are grouped and its entries are kept. */
+const AFOIDELI_SEARCH_KINDS = array(
+	'brand'      => 'brand',
+	'collection' => 'collection',
+	'product'    => 'product',
+	'showroom'   => 'showroom',
+);
+
+/** The address folder of each kind. */
+const AFOIDELI_SEARCH_FOLDERS = array(
+	'brand'      => 'brands',
+	'collection' => 'collections',
+	'product'    => 'products',
+	'showroom'   => 'showrooms',
+);
+
+/** The separator of the parts of a line (lib/content/resolve/common.ts, LIST_SEPARATOR). */
+const AFOIDELI_SEARCH_SEPARATOR = ' · ';
+
+/**
+ * A record's site path in a language: /<folder>/<slug>, under /en in English.
+ *
+ * @param string $kind A kind of AFOIDELI_SEARCH_KINDS.
+ * @param string $slug The record's slug.
+ * @param string $lang "el" or "en".
+ */
+function afoideli_search_href( string $kind, string $slug, string $lang ): string {
+	return ( 'en' === $lang ? '/en' : '' ) . '/' . AFOIDELI_SEARCH_FOLDERS[ $kind ] . '/' . $slug;
+}
+
+/**
+ * A picture of a record as a card prints it, or null when it has none.
+ *
+ * @param mixed  $image A record's picture ({ src, width, height, alt }).
+ * @param string $lang  "el" or "en".
+ * @return array{src: string, width: int, height: int, alt: string}|null
+ */
+function afoideli_search_image( $image, string $lang ): ?array {
+	if ( ! is_array( $image ) || ! is_string( $image['src'] ?? null ) || '' === $image['src'] ) {
+		return null;
+	}
+	return array(
+		'src'    => $image['src'],
+		'width'  => (int) ( $image['width'] ?? 0 ),
+		'height' => (int) ( $image['height'] ?? 0 ),
+		'alt'    => afoideli_listing_text( $image['alt'] ?? '', $lang ),
+	);
+}
+
+/**
+ * The labels of a category and of sub-categories, in a language, as they are filed.
+ *
+ * @param array  $context The builder's context (afoideli_search_context's shape).
+ * @param mixed  $category A category id.
+ * @param array  $subs     Sub-category ids of that category.
+ * @param string $lang     "el" or "en".
+ * @return array{category: string, subs: string[]}
+ */
+function afoideli_search_filed( array $context, $category, array $subs, string $lang ): array {
+	$category = is_string( $category ) ? $category : '';
+	$labels   = array();
+	foreach ( $subs as $sub ) {
+		$label = (string) ( $context['categories'][ $category . '/' . $sub ][ $lang ] ?? '' );
+		if ( '' !== $label ) {
+			$labels[] = $label;
+		}
+	}
+	return array(
+		'category' => (string) ( $context['categories'][ $category ][ $lang ] ?? '' ),
+		'subs'     => $labels,
+	);
+}
+
+/**
+ * A record's entry in a language, or null when the record cannot have one (no name or no slug).
+ *
+ * @param string $kind    A kind of AFOIDELI_SEARCH_KINDS.
+ * @param array  $record  The record.
+ * @param string $lang    "el" or "en".
+ * @param array  $context brands: uid → [name, slug, status]; collections: uid → [name, sub]; categories: id or "id/sub" →
+ *                        lang → label; products: collection uid → lang → published products; brand_categories: brand
+ *                        uid → lang → category labels in the tree's order.
+ * @return array{kind: string, uid: string, href: string, name: string, meta: string, hay: string, bones: string, card: array}|null
+ */
+function afoideli_search_entry( string $kind, array $record, string $lang, array $context ): ?array {
+	$uid  = (string) ( $record['id'] ?? '' );
+	$slug = (string) ( $record['slug'] ?? '' );
+	$name = trim( afoideli_listing_text( $record['name'] ?? '', $lang ) );
+	if ( '' === $uid || '' === $slug || '' === $name || ! isset( AFOIDELI_SEARCH_KINDS[ $kind ] ) ) {
+		return null;
+	}
+	$summary = trim( afoideli_listing_text( $record['summary'] ?? '', $lang ) );
+	$brand   = afoideli_listing_text( $context['brands'][ (string) ( $record['brand'] ?? '' ) ]['name'] ?? '', $lang );
+	$more    = array();
+	$card    = array();
+
+	switch ( $kind ) {
+		case 'brand':
+			$meta  = $summary;
+			$extra = '';
+			$card  = array(
+				'categories' => implode( AFOIDELI_SEARCH_SEPARATOR, (array) ( $context['brand_categories'][ $uid ][ $lang ] ?? array() ) ),
+			);
+			break;
+		case 'collection':
+			$filed = afoideli_search_filed( $context, $record['category'] ?? null, is_string( $record['sub'] ?? null ) ? array( $record['sub'] ) : array(), $lang );
+			$meta  = $brand;
+			$extra = $summary;
+			$more  = array_merge( array( $filed['category'] ), $filed['subs'] );
+			$card  = array(
+				'brand'    => $brand,
+				'summary'  => $summary,
+				'image'    => afoideli_search_image( $record['media']['card'] ?? null, $lang ),
+				'products' => (int) ( $context['products'][ $uid ][ $lang ] ?? 0 ),
+			);
+			break;
+		case 'product':
+			$collection = (string) ( $record['collection'] ?? '' );
+			$range      = '' !== $collection ? afoideli_listing_text( $context['collections'][ $collection ]['name'] ?? '', $lang ) : '';
+			$subs       = is_array( $record['subs'] ?? null ) ? $record['subs'] : ( is_string( $context['collections'][ $collection ]['sub'] ?? null ) ? array( $context['collections'][ $collection ]['sub'] ) : array() );
+			$filed      = afoideli_search_filed( $context, $record['category'] ?? null, $subs, $lang );
+			$type       = trim( afoideli_listing_text( $record['type'] ?? '', $lang ) );
+			$finishes   = array();
+			foreach ( (array) ( $record['finishes'] ?? array() ) as $finish ) {
+				if ( is_array( $finish ) && true !== ( $finish['separate'] ?? false ) && 'documented' === ( $finish['status'] ?? '' ) ) {
+					$finishes[] = afoideli_listing_text( $finish['name'] ?? '', $lang );
+				}
+			}
+			$facts = array();
+			foreach ( (array) ( $record['cardFacts'] ?? array() ) as $fact ) {
+				$text = trim( afoideli_listing_text( $fact, $lang ) );
+				if ( '' !== $text ) {
+					$facts[] = $text;
+				}
+			}
+			$meta  = implode( AFOIDELI_SEARCH_SEPARATOR, array_filter( array( $brand, $type ), 'strlen' ) );
+			$extra = trim( $range . ' ' . $summary );
+			$more  = array_merge( array( $filed['category'] ), $filed['subs'], $finishes );
+			$card  = array(
+				'brand'      => $brand,
+				'collection' => $range,
+				'type'       => $type,
+				'image'      => afoideli_search_image( $record['media']['card'] ?? null, $lang ),
+				'mode'       => (string) ( $record['imageMode'] ?? '' ),
+				'facts'      => $facts,
+				'finishes'   => count( $finishes ),
+			);
+			break;
+		default:
+			$address = array();
+			foreach ( (array) ( $record['address'][ $lang ] ?? array() ) as $line ) {
+				if ( is_string( $line ) && '' !== trim( $line ) ) {
+					$address[] = trim( $line );
+				}
+			}
+			$meta  = implode( ', ', $address );
+			$extra = '';
+			$card  = array(
+				'image'   => afoideli_search_image( $record['media']['card'] ?? null, $lang ),
+				'address' => $address,
+			);
+	}
+
+	$text = afoideli_search_haystack( $name, $meta, $extra, $more );
+	return array(
+		'kind'  => $kind,
+		'uid'   => $uid,
+		'href'  => afoideli_search_href( $kind, $slug, $lang ),
+		'name'  => $name,
+		'meta'  => $meta,
+		'hay'   => $text['hay'],
+		'bones' => $text['bones'],
+		'card'  => $card,
+		'order' => is_int( $record['order'] ?? null ) ? $record['order'] : PHP_INT_MAX,
+	);
+}
+
+/**
+ * The order of the entries of one kind (lib/content/resolve/context.ts, recommended): the record's `order` first, then
+ * the name in the language's collation, then the id.
+ *
+ * @param array[] $entries Entries of one kind and language.
+ * @param string  $lang    "el" or "en".
+ * @return array[]
+ */
+function afoideli_search_sort( array $entries, string $lang ): array {
+	$collator = class_exists( 'Collator' ) ? new Collator( 'en' === $lang ? 'en' : 'el' ) : null;
+	$compare  = static function ( string $a, string $b ) use ( $collator ): int {
+		if ( null !== $collator ) {
+			$result = $collator->compare( $a, $b );
+			return is_int( $result ) ? $result : strcmp( $a, $b );
+		}
+		return strcmp( mb_strtolower( $a, 'UTF-8' ), mb_strtolower( $b, 'UTF-8' ) );
+	};
+	usort(
+		$entries,
+		static function ( $a, $b ) use ( $compare ) {
+			return ( $a['order'] <=> $b['order'] ) ?: ( $compare( $a['name'], $b['name'] ) ?: $compare( $a['uid'], $b['uid'] ) );
+		}
+	);
+	return $entries;
+}
