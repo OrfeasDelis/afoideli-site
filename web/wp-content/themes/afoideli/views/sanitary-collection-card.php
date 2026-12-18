@@ -59,7 +59,7 @@ $afoideli_sc_json    = static function ( $value ) {
 		<ul class="type-body-sm">
 	<?php foreach ( $afoideli_sc_files as $afoideli_sc_file ) : ?>
 		<?php if ( '' !== (string) ( $afoideli_sc_file[2] ?? '' ) ) : ?>
-			<li><a href="<?php echo esc_url( afoideli_tc_media( (string) $afoideli_sc_file[2] ) ); ?>" download><span><?php echo esc_html( (string) $afoideli_sc_file[0] ); ?></span> <span class="type-caption"><?php echo esc_html( (string) $afoideli_sc_file[1] ); ?></span></a></li>
+			<li><a href="<?php echo esc_url( afoideli_family_media( (string) $afoideli_sc_file[2] ) ); ?>" download><span><?php echo esc_html( (string) $afoideli_sc_file[0] ); ?></span> <span class="type-caption"><?php echo esc_html( (string) $afoideli_sc_file[1] ); ?></span></a></li>
 		<?php else : ?>
 			<li><a href="#enquiry" data-ask data-file><span><?php echo esc_html( (string) $afoideli_sc_file[0] ); ?></span> <span class="type-caption"><?php echo esc_html( (string) $afoideli_sc_file[1] ); ?></span></a></li>
 		<?php endif; ?>

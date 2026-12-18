@@ -105,6 +105,55 @@ listing shows, and a request reads a bounded slice of it (D-103, D-104; the rule
 - **Not a source.** Dropping the five tables loses nothing: `wp afd listing build --force` makes them again from the
   records table.
 
+## How a family is built
+
+A page family drawn from the records (a category, a collection page, a product page) is one file of
+`web/wp-content/themes/afoideli/inc/`, one view in `views/` (and a card's, for a listing), one sheet and one script.
+What every family needs and none designs is the shared base, `inc/family.php` (D-115), loaded before them:
+
+| The base gives | Function |
+| --- | --- |
+| Joining the router's filter `afoideli_family_route`, the sheet and script on the family's own pages, the selection kept in the other language's link, the family's cards in the answers of `GET /wp-json/afd/v1/listing/<family>`, Not found for a page past a sequence's end | `afoideli_family_register()` |
+| A record's page by its slug, in the languages it is published in | `afoideli_family_record_route()`, `afoideli_family_find()`, `afoideli_family_product_category()` |
+| The page record of the pack's shape, and a view printed to a string | `afoideli_family_page()`, `afoideli_family_view()` |
+| The head tags: alternates, Open Graph, preloads, `noindex` | `afoideli_family_head()`, `afoideli_family_alternates()`, `afoideli_family_published()` |
+| The trail, and the structured data's trail and lists; a collection's and a product's page graph | `afoideli_family_trail()`, `afoideli_family_breadcrumb()`, `afoideli_family_list_items()`, `afoideli_family_collection_list()`, `afoideli_family_collection_ld()`, `afoideli_family_product_ld()` |
+| Reading a record's values: text in a language, numbers, measures, pictures, the maker, the search texts | `afoideli_family_text()`, `_number()`, `_mm()`, `_nbsp()`, `_media()`, `_picture()`, `_brand()`, `_seo()`, `_plain()`, `_series()` |
+| Categories' terms and sub-categories, a listing's definition, batch, sequences and counts, the assistance band | `afoideli_family_term()`, `_subs()`, `_definition()`, `_batch()`, `_sequence_path()`, `_sequence_langs()`, `_count()`, `_assist()` |
+| The request band's island; the selection an address asks for | `afoideli_family_band()`, `afoideli_family_query()` |
+
+A family's own file holds only what is its own: its words, its model, its title and description, its structured
+data's main entity, the answers its request band gives (`inc/enquiry/site.php` asks them). Its view, sheet and script
+are its design, the owner's (D-019): they are never merged with another family's. A new family is written on this
+shape:
+
+```php
+const AFOIDELI_X_FAMILY = 'radiator-category';                 // its lock's id
+
+function afoideli_x_route( $request ) { … }                    // the hit, or null; a record's page: afoideli_family_record_route()
+afoideli_family_register( AFOIDELI_X_FAMILY, array(
+	'route'   => 'afoideli_x_route',
+	'page'    => 'afoideli_x_page',
+	'listing' => true,                                         // a listing: the shared client, and its cards
+	'cards'   => 'afoideli_x_cards_html',
+) );
+
+function afoideli_x_page( $hit, $request ) {
+	return afoideli_family_page( AFOIDELI_X_FAMILY, $request, static function ( $lang, $frame ) use ( $hit ) {
+		$model = afoideli_x_model( $hit, $lang );              // its own: everything the view prints
+		return array(
+			'main'    => afoideli_family_view( 'radiator-category', array( 'afoideli_x' => $model ) ),
+			'head'    => afoideli_x_head( $model, $frame ),    // its title and description, then afoideli_family_head()
+			'islands' => (object) $model['islands'],
+		);
+	} );
+}
+```
+
+The base is pinned by the tile collection's lock (a file belongs to one lock). A change to it changes every family's
+pages, so it is proved on all of them: `tests/wp/corpus.mjs` captures every page of the families, in both languages
+and with the queries their addresses accept, and every listing answer, before the change, and compares them after it.
+
 ## How the import decides
 
 - **Changed or not.** The hash covers the file's bytes, the stage, the importer's revision, the languages and

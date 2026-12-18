@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 1,
+  "version": 3,
   "lockedOn": "2026-12-14",
-  "decision": "D-047",
+  "decision": "D-115",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -109,10 +109,27 @@
       "enquiry.types[]"
     ]
   },
+  "page": {
+    "type": "product",
+    "initial": [
+      "the head tags and structured data",
+      "the trail, the heading, the maker and the save +",
+      "the product's pictures and its collection's room gallery",
+      "the finishes and sizes with their codes, the address's selection chosen",
+      "the facts and the files",
+      "the other articles of the collection the page links to",
+      "the request band"
+    ],
+    "onDemand": [],
+    "tests": [
+      "tests/wp/corpus.mjs",
+      "tests/content/integrity.test.ts"
+    ]
+  },
   "pins": {
-    "docs/locks/product-sheet.md": "38a076816524984a03eeed99a0ebc16e3a20d8f39d004f4401bccf1ab7f9073a",
+    "docs/locks/product-sheet.md": "94d30bdd332ccbebf480a0ebf314f9c7fbc86f7a377459acd396bc919f259028",
     "docs/design/pages/PRODUCT_SHEET.md": "be3f7ccbde479ef81bc30344957b7317ceae990a78d1b1e152f98ce9cd6f91e6",
-    "web/wp-content/themes/afoideli/inc/product-sheet.php": "2cce1118fb7a3ff154c31a5254687a086efc180b593a54a33b810448e08b79bb",
+    "web/wp-content/themes/afoideli/inc/product-sheet.php": "8bd76f33bd97abad20464377c874abc833edd8fe1a6e4fd71529adc65f9a511e",
     "web/wp-content/themes/afoideli/views/product-sheet.php": "d8c69c1716ce878b54dab0e478eccafe408b3a59c053e881cd2eaa6bd23fde93",
     "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "45f56944036cdb50ea2fc1f8f483c9868a38ee3297b8065df48ffaf06a8bed84",
     "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "e70ea7cdae69e6d924dac43c1f0764f04bb3a9ae34393cdcee73f3fa7d83ba21"
@@ -123,6 +140,18 @@
       "date": "2026-12-14",
       "decision": "D-047",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "built on the shared base (inc/family.php): route, page, head, trail, structured data and hooks; page declared as built; pages unchanged"
+    },
+    {
+      "version": 3,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
     }
   ]
 }

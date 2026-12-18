@@ -5,11 +5,12 @@
  * Bidets, Washbasins, Bathtubs), drawn from the collections and products whose category is sanitary. A sub-category added
  * to content/taxonomy/categories.json gets its page and its link.
  *
- * How it joins the theme: as the tiles category does (D-093, D-105). The router asks the filter afoideli_family_route,
- * and afoideli_sanitary_family_route() answers it where the plugin's listing tables hold the family in the request's
- * language and the whole category holds a collection; this file then builds a page record of the shape of a page of
- * the pack and the router hands it to views/pack-page.php. `main` is views/sanitary-category.php, each card
- * views/sanitary-category-card.php.
+ * How it joins the theme: on the shared base (inc/family.php, D-115), as the tiles category does (D-093, D-105). The
+ * base asks afoideli_sanitary_route() for the router's filter afoideli_family_route; it answers where the plugin's
+ * listing tables hold the family in the request's language and the whole category holds a collection, and
+ * afoideli_sanitary_page() then builds a page record of the shape of a page of the pack, which the router hands to
+ * views/pack-page.php. `main` is views/sanitary-category.php, each card views/sanitary-category-card.php; the sheet is
+ * built on the tiles category's.
  *
  * What the page reads (D-103, D-107): only the listing tables (the plugin's inc/listing.php, filled at import by the
  * mapping inc/listing/families/sanitary-category.php, where the rules of cards, membership, filters and order now
@@ -151,7 +152,7 @@ function afoideli_sanitary_labels( $lang ) {
 	$labels = 'en' === $lang ? $en : $el;
 	// The names of the filter groups are the listing mapping's, written once (the plugin's
 	// inc/listing/families/sanitary-category.php).
-	$definition = afoideli_sanitary_definition();
+	$definition = afoideli_family_definition( AFOIDELI_SANITARY_FAMILY );
 	foreach ( array( 'line' => 'line', 'finish' => 'finish', 'kind' => 'kind', 'mount' => 'mount', 'maker' => 'maker', 'set' => 'set' ) as $key => $facet ) {
 		if ( isset( $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ] ) ) {
 			$labels[ $key ] = (string) $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ];
@@ -163,82 +164,7 @@ function afoideli_sanitary_labels( $lang ) {
 	return $labels;
 }
 
-/**
- * A count with its word: «21 φινιρίσματα», «1 προϊόν».
- *
- * @param array  $labels afoideli_sanitary_labels().
- * @param string $key    "finish", "products", "coll".
- * @param int    $count  The count.
- * @return string
- */
-function afoideli_sanitary_count( $labels, $key, $count ) {
-	return sprintf( 1 === $count ? $labels[ $key . '_one' ] : $labels[ $key . '_other' ], $count );
-}
-
 // ------------------------------------------------------------------------------------------------- the route
-
-/**
- * The sub-categories of the category in a language, in the tree's order: each with its id and its name.
- *
- * @param WP_Term $category The category's term in the language.
- * @return array<string, array{id: string, name: string, order: int, term: WP_Term}>
- */
-function afoideli_sanitary_subs( $category ) {
-	$terms = get_terms(
-		array(
-			'taxonomy'   => 'afd_category',
-			'hide_empty' => false,
-			'parent'     => (int) $category->term_id,
-			'lang'       => '',
-		)
-	);
-	$subs = array();
-	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
-		if ( ! $term instanceof WP_Term ) {
-			continue;
-		}
-		$uid = (string) get_term_meta( $term->term_id, '_afd_uid', true );
-		if ( ! str_starts_with( $uid, AFOIDELI_SANITARY_CATEGORY . '/' ) ) {
-			continue;
-		}
-		$id = substr( $uid, strlen( AFOIDELI_SANITARY_CATEGORY ) + 1 );
-		if ( '' === $id || ! preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $id ) ) {
-			continue;
-		}
-		$subs[ $id ] = array(
-			'id'    => $id,
-			'name'  => $term->name,
-			'order' => (int) get_term_meta( $term->term_id, '_afd_order', true ),
-			'term'  => $term,
-		);
-	}
-	uasort(
-		$subs,
-		static function ( $a, $b ) {
-			return $a['order'] <=> $b['order'] ?: strcmp( $a['id'], $b['id'] );
-		}
-	);
-	return $subs;
-}
-
-/**
- * The family's listing definition (the plugin's inc/listing/families/sanitary-category.php), or null without the
- * plugin.
- *
- * @return array|null
- */
-function afoideli_sanitary_definition() {
-	return function_exists( 'afoideli_listing_family' ) ? afoideli_listing_family( AFOIDELI_SANITARY_FAMILY ) : null;
-}
-
-/**
- * How many cards of a list the first HTML and each later request hold: the page type's `batch` of the budgets file.
- *
- * @return int
- */
-function afoideli_sanitary_batch() {
-	return afoideli_listing_budget( AFOIDELI_SANITARY_FAMILY, 'batch', 24 );
-}
 
 /**
  * The page a request asks for, or null: the plugin is active and its listing tables hold the family in the request's
@@ -277,11 +203,11 @@ function afoideli_sanitary_route( $request ) {
 	if ( null === $home || empty( $home['totals']['collection'] ) ) {
 		return null;
 	}
-	$category = afoideli_tiles_term( AFOIDELI_SANITARY_CATEGORY, $lang );
+	$category = afoideli_family_term( AFOIDELI_SANITARY_CATEGORY, $lang );
 	if ( null === $category ) {
 		return null;
 	}
-	$subs = afoideli_sanitary_subs( $category );
+	$subs = afoideli_family_subs( $category, AFOIDELI_SANITARY_CATEGORY );
 	if ( null !== $sub && ! isset( $subs[ $sub ] ) ) {
 		return null;
 	}
@@ -289,14 +215,14 @@ function afoideli_sanitary_route( $request ) {
 	if ( null !== $list && empty( $list['totals']['product'] ) && empty( $list['totals']['collection'] ) ) {
 		$list = null;
 	}
-	if ( $number > 1 && ( null === $list || ( $number - 1 ) * afoideli_sanitary_batch() >= (int) ( $list['totals'][ $view ] ?? 0 ) ) ) {
+	if ( $number > 1 && ( null === $list || ( $number - 1 ) * afoideli_family_batch( AFOIDELI_SANITARY_FAMILY ) >= (int) ( $list['totals'][ $view ] ?? 0 ) ) ) {
 		return null;
 	}
 	// The other language: its term of the page, and a collection in the whole category.
 	$langs = array( $lang );
 	$other = 'el' === $lang ? 'en' : 'el';
 	$there = afoideli_listing_list( AFOIDELI_SANITARY_FAMILY, $other, '' );
-	if ( null !== $there && ! empty( $there['totals']['collection'] ) && null !== afoideli_tiles_term( null === $sub ? AFOIDELI_SANITARY_CATEGORY : AFOIDELI_SANITARY_CATEGORY . '/' . $sub, $other ) ) {
+	if ( null !== $there && ! empty( $there['totals']['collection'] ) && null !== afoideli_family_term( null === $sub ? AFOIDELI_SANITARY_CATEGORY : AFOIDELI_SANITARY_CATEGORY . '/' . $sub, $other ) ) {
 		$langs[] = $other;
 	}
 	$hits[ $key ] = array(
@@ -312,29 +238,21 @@ function afoideli_sanitary_route( $request ) {
 	return $hits[ $key ];
 }
 
-/**
- * The router's filter afoideli_family_route (inc/router.php): the sanitary category where no family before it answered.
- * A path under the category that names no sub-category of the tree, or a page of a list that does not exist (past its
- * end, or the first page under a second address), is Not found, rather than WordPress's own archive of the term.
- *
- * @param array|null $family  What an earlier family answered, or null.
- * @param array      $request afoideli_current_request().
- * @return array|null
- */
-function afoideli_sanitary_family_route( $family, $request ) {
-	if ( null !== $family ) {
-		return $family;
-	}
-	$hit = afoideli_sanitary_route( $request );
-	if ( null === $hit ) {
-		if ( function_exists( 'afoideli_listing_list' ) && preg_match( '#^/categories/' . AFOIDELI_SANITARY_CATEGORY . '(?:/[a-z0-9-]+(?:/products(?:/page/[0-9]+)?|/page/[0-9]+)?|/products(?:/page/[0-9]+)?|/page/[0-9]+)$#', (string) ( $request['key'] ?? '' ) ) ) {
-			add_filter( 'request', 'afoideli_tiles_not_found' );
-		}
-		return null;
-	}
-	return array_merge( $hit, array( 'page' => 'afoideli_sanitary_page' ) );
-}
-add_filter( 'afoideli_family_route', 'afoideli_sanitary_family_route', 10, 2 );
+afoideli_family_register(
+	AFOIDELI_SANITARY_FAMILY,
+	array(
+		'route'   => 'afoideli_sanitary_route',
+		'page'    => 'afoideli_sanitary_page',
+		// A page of a list that does not exist (past its end, or the first page under a second address) is Not found.
+		'missing' => static function ( $request ) {
+			return function_exists( 'afoideli_listing_list' ) && preg_match( '#^/categories/' . AFOIDELI_SANITARY_CATEGORY . '(?:/[a-z0-9-]+(?:/products(?:/page/[0-9]+)?|/page/[0-9]+)?|/products(?:/page/[0-9]+)?|/page/[0-9]+)$#', (string) ( $request['key'] ?? '' ) );
+		},
+		// The tiles category's sheet first: the sanitary pages are built on it.
+		'after'   => 'tile-category',
+		'listing' => true,
+		'cards'   => 'afoideli_sanitary_cards_html',
+	)
+);
 
 // ------------------------------------------------------------------------------------------------- the page
 
@@ -347,46 +265,18 @@ add_filter( 'afoideli_family_route', 'afoideli_sanitary_family_route', 10, 2 );
  * @return array|null
  */
 function afoideli_sanitary_page( $hit, $request ) {
-	$lang  = $request['lang'];
-	$frame = afoideli_pack_page( $lang, '/__frame' );
-	if ( null === $frame ) {
-		return null;
-	}
-	$model = afoideli_sanitary_model( $hit, $lang );
-
-	ob_start();
-	$afoideli_sanitary = $model;
-	include get_template_directory() . '/views/sanitary-category.php';
-	$main = (string) ob_get_clean();
-
-	return array(
-		'key'     => $request['key'],
-		'lang'    => $lang,
-		'status'  => 200,
-		'head'    => afoideli_sanitary_head( $model, $frame ),
-		'css'     => $frame['css'],
-		'pre'     => $frame['pre'],
-		'main'    => $main,
-		'post'    => $frame['post'],
-		'islands' => new \stdClass(),
-		'family'  => AFOIDELI_SANITARY_FAMILY,
+	return afoideli_family_page(
+		AFOIDELI_SANITARY_FAMILY,
+		$request,
+		static function ( $lang, $frame ) use ( $hit ) {
+			$model = afoideli_sanitary_model( $hit, $lang );
+			return array(
+				'main'    => afoideli_family_view( 'sanitary-category', array( 'afoideli_sanitary' => $model ) ),
+				'head'    => afoideli_sanitary_head( $model, $frame ),
+				'islands' => new \stdClass(),
+			);
+		}
 	);
-}
-
-/**
- * The site path of a page of one of the two lists of a page: the page's own path for the first, then …/page/<n> for
- * the collections and …/products/page/<n> for the products.
- *
- * @param string $path   The page's path, with /en in front in English.
- * @param string $view   "collection" or "product".
- * @param int    $number The page of the list, from 1.
- * @return string
- */
-function afoideli_sanitary_sequence_path( $path, $view, $number ) {
-	if ( $number <= 1 ) {
-		return $path;
-	}
-	return $path . ( 'product' === $view ? '/products' : '' ) . '/page/' . $number;
 }
 
 /**
@@ -406,7 +296,7 @@ function afoideli_sanitary_sequence_path( $path, $view, $number ) {
  */
 function afoideli_sanitary_dress( $cards, $kind, $lang, $list, $filters = array(), $term = '' ) {
 	$prefix     = 'en' === $lang ? '/en' : '';
-	$definition = afoideli_sanitary_definition();
+	$definition = afoideli_family_definition( AFOIDELI_SANITARY_FAMILY );
 	$tones      = array_map( 'intval', $filters['finish'] ?? array() );
 	$picked     = array();
 	if ( array() !== $tones && null !== $definition && array() !== $cards ) {
@@ -421,15 +311,15 @@ function afoideli_sanitary_dress( $cards, $kind, $lang, $list, $filters = array(
 		$card['kind_value']     = 'product' === $kind ? (string) ( $card['kind'] ?? '' ) : '';
 		$card['kind']           = $kind;
 		$card['path']           = $prefix . ( 'product' === $kind ? '/products/' : '/collections/' ) . $card['slug'];
-		$card['picture']['url'] = afoideli_tc_media( $card['picture']['src'] );
+		$card['picture']['url'] = afoideli_family_media( $card['picture']['src'] );
 		if ( 'collection' === $kind ) {
 			$counts           = (array) ( $card['counts'] ?? array() );
 			$card['count']    = $filtered ? (int) ( $card['_n'] ?? 0 ) : (int) ( $counts[ (string) $list['sub'] ] ?? 0 );
-			$card['swatches'] = array_values( array_filter( array_map( 'afoideli_tc_media', (array) $card['swatches'] ), 'strlen' ) );
+			$card['swatches'] = array_values( array_filter( array_map( 'afoideli_family_media', (array) $card['swatches'] ), 'strlen' ) );
 			$card['choice']   = afoideli_listing_choice_id( AFOIDELI_SANITARY_FAMILY, $lang, 'set', (string) $card['id'] );
 			$rows             = $picked[ (string) $card['id'] ] ?? array();
 		} else {
-			$card['strip'] = array_values( array_filter( array_map( 'afoideli_tc_media', (array) $card['strip'] ), 'strlen' ) );
+			$card['strip'] = array_values( array_filter( array_map( 'afoideli_family_media', (array) $card['strip'] ), 'strlen' ) );
 			$rows          = array_slice( $picked[ (int) $card['_id'] ] ?? array(), 0, 5 );
 			unset( $card['chart'] );
 		}
@@ -437,7 +327,7 @@ function afoideli_sanitary_dress( $cards, $kind, $lang, $list, $filters = array(
 		if ( array() !== $rows ) {
 			$card['picked'] = array();
 			foreach ( $rows as $row ) {
-				$card['picked'][] = afoideli_tc_media( $row[1] );
+				$card['picked'][] = afoideli_family_media( $row[1] );
 			}
 		}
 		$cards[ $at ] = $card;
@@ -474,9 +364,7 @@ function afoideli_sanitary_print_cards( $cards, $labels, $eager = false ) {
  * @return string|null
  */
 function afoideli_sanitary_cards_html( $html, $cards, $args ) {
-	if ( AFOIDELI_SANITARY_FAMILY !== ( $args['family'] ?? null ) ) {
-		return $html;
-	}
+	unset( $html );
 	$list = afoideli_listing_list( AFOIDELI_SANITARY_FAMILY, (string) $args['lang'], (string) $args['sub'] );
 	if ( null === $list ) {
 		return '';
@@ -485,7 +373,6 @@ function afoideli_sanitary_cards_html( $html, $cards, $args ) {
 	afoideli_sanitary_print_cards( afoideli_sanitary_dress( $cards, (string) $args['kind'], (string) $args['lang'], $list, (array) $args['filters'], (string) ( $args['term'] ?? '' ) ), afoideli_sanitary_labels( (string) $args['lang'] ) );
 	return (string) ob_get_clean();
 }
-add_filter( 'afoideli_listing_cards_html', 'afoideli_sanitary_cards_html', 10, 3 );
 
 /**
  * A product's finish chart, as its card's disclosure and the chart's dialog show it: each finish in the record's order
@@ -512,7 +399,7 @@ function afoideli_sanitary_print_chart( $chart, $collection = '' ) {
 			$open = true;
 		}
 		echo '<li data-tone="' . esc_attr( (string) $finish[0] ) . '" data-option="' . esc_attr( $finish[1] ) . '">';
-		afoideli_sanitary_tone( afoideli_tc_media( $finish[3] ), 44 );
+		afoideli_sanitary_tone( afoideli_family_media( $finish[3] ), 44 );
 		echo '<span>' . esc_html( $finish[2] );
 		if ( '' !== $finish[5] ) {
 			echo '<span class="ad-caption">' . esc_html( $finish[5] ) . '</span>';
@@ -568,13 +455,13 @@ add_filter( 'afoideli_listing_detail_html', 'afoideli_sanitary_detail_html', 10,
  */
 function afoideli_sanitary_model( $hit, $lang ) {
 	$labels     = afoideli_sanitary_labels( $lang );
-	$definition = afoideli_sanitary_definition();
+	$definition = afoideli_family_definition( AFOIDELI_SANITARY_FAMILY );
 	$list       = $hit['list'];
 	$prefix     = 'en' === $lang ? '/en' : '';
 	$base       = $prefix . '/categories/' . AFOIDELI_SANITARY_CATEGORY;
 	$sub        = null !== $hit['sub'] ? $hit['subs'][ $hit['sub'] ] : null;
 	$path       = null === $sub ? $base : $base . '/' . $sub['id'];
-	$batch      = afoideli_sanitary_batch();
+	$batch      = afoideli_family_batch( AFOIDELI_SANITARY_FAMILY );
 	$totals     = array(
 		'collection' => null === $list ? 0 : (int) ( $list['totals']['collection'] ?? 0 ),
 		'product'    => null === $list ? 0 : (int) ( $list['totals']['product'] ?? 0 ),
@@ -594,7 +481,7 @@ function afoideli_sanitary_model( $hit, $lang ) {
 			'total'  => $totals[ $view ],
 			'offset' => $offset,
 			'number' => $number,
-			'next'   => $offset + count( $cards ) < $totals[ $view ] ? afoideli_sanitary_sequence_path( $path, $view, $number + 1 ) : '',
+			'next'   => $offset + count( $cards ) < $totals[ $view ] ? afoideli_family_sequence_path( $path, $view, $number + 1 ) : '',
 		);
 	}
 
@@ -623,7 +510,7 @@ function afoideli_sanitary_model( $hit, $lang ) {
 		}
 		// The Finish heading's samples: four of the page's finishes, spread over its list (the approved script's rule).
 		foreach ( afoideli_listing_spread( $definition, $list, 'finish', array(), '', 4 ) as $choice ) {
-			$hint[] = afoideli_tc_media( $choice['sample'] );
+			$hint[] = afoideli_family_media( $choice['sample'] );
 		}
 	}
 
@@ -640,7 +527,7 @@ function afoideli_sanitary_model( $hit, $lang ) {
 		'path'    => $path,
 		'view'    => $hit['view'],
 		'number'  => (int) $hit['number'],
-		'here'    => afoideli_sanitary_sequence_path( $path, $hit['view'], (int) $hit['number'] ),
+		'here'    => afoideli_family_sequence_path( $path, $hit['view'], (int) $hit['number'] ),
 		'other'   => $hit['other'],
 		'home'    => array(
 			'label' => afoideli_word( $lang, 'site.common.home', 'en' === $lang ? 'Home' : 'Αρχική' ),
@@ -661,7 +548,7 @@ function afoideli_sanitary_model( $hit, $lang ) {
 			'sub'   => null === $sub ? '' : $sub['id'],
 		),
 		'example' => afoideli_sanitary_example( $views, $labels ),
-		'assist'  => afoideli_sanitary_assist( $lang ),
+		'assist'  => afoideli_family_assist( $lang, AFOIDELI_SANITARY_CATEGORY ),
 	);
 }
 
@@ -686,44 +573,6 @@ function afoideli_sanitary_example( $views, $labels ) {
 		}
 	}
 	return array() === $parts ? '' : sprintf( $labels['example'], implode( ', ', $parts ) );
-}
-
-/**
- * The assistance band under the lists, as the pack's own page of this category carries it: its title and sentence are
- * the site's settings (`assist.title`, `assist.body`), which the pack holds and WordPress does not import (D-064). At
- * the production stage a line that is still «[PLACEHOLDER] …» is left out (docs/rules/content.md).
- *
- * @param string $lang "el" or "en".
- * @return array{title: string, body: string, action: string, path: string}
- */
-function afoideli_sanitary_assist( $lang ) {
-	$band = array(
-		'title'  => '',
-		'body'   => '',
-		'action' => afoideli_word( $lang, 'ds.book', 'en' === $lang ? 'Book a visit' : 'Κλείστε ραντεβού' ),
-		'path'   => 'en' === $lang ? '/en/contact' : '/contact',
-	);
-	$page = afoideli_pack_page( $lang, '/categories/' . AFOIDELI_SANITARY_CATEGORY );
-	$main = is_array( $page ) && is_string( $page['main'] ?? null ) ? $page['main'] : '';
-	if ( preg_match( '#<aside class="ad-assist"\s*>(.*?)</aside\s*>#s', $main, $aside ) ) {
-		$plain = static function ( $html ) {
-			return trim( html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
-		};
-		if ( preg_match( '#<h2[^>]*>(.*?)</h2\s*>#s', $aside[1], $match ) ) {
-			$band['title'] = $plain( $match[1] );
-		}
-		if ( preg_match( '#<p[^>]*>(.*?)</p\s*>#s', $aside[1], $match ) ) {
-			$band['body'] = $plain( $match[1] );
-		}
-	}
-	if ( 'production' === afoideli_stage() ) {
-		foreach ( array( 'title', 'body' ) as $key ) {
-			if ( str_starts_with( $band[ $key ], '[PLACEHOLDER]' ) ) {
-				$band[ $key ] = '';
-			}
-		}
-	}
-	return $band;
 }
 
 // ------------------------------------------------------------------------------------------------- the head
@@ -772,8 +621,8 @@ function afoideli_sanitary_description( $model ) {
 		return afoideli_sanitary_none( $model );
 	}
 	$labels = $model['labels'];
-	$counts = array( afoideli_sanitary_count( $labels, 'coll', $model['views']['collection']['total'] ), afoideli_sanitary_count( $labels, 'products', $model['views']['product']['total'] ) );
-	$text   = sprintf( $labels['description'], afoideli_sanitary_heading( $model ), afoideli_tiles_series( $counts, array( 'and' => $labels['and'] ) ), afoideli_tiles_series( $model['makers'], array( 'and' => $labels['and'] ) ) );
+	$counts = array( afoideli_family_count( $labels, 'coll', $model['views']['collection']['total'] ), afoideli_family_count( $labels, 'products', $model['views']['product']['total'] ) );
+	$text   = sprintf( $labels['description'], afoideli_sanitary_heading( $model ), afoideli_family_series( $counts, $labels['and'] ), afoideli_family_series( $model['makers'], $labels['and'] ) );
 	return $model['number'] > 1 ? $text . ' ' . afoideli_sanitary_page_words( $model ) . '.' : $text;
 }
 
@@ -792,25 +641,6 @@ function afoideli_sanitary_head( $model, $frame ) {
 	$title       = ( null === $model['sub'] ? '' : $model['sub']['name'] . ' · ' ) . $model['name'] . ( $model['number'] > 1 ? ' · ' . afoideli_sanitary_page_words( $model ) : '' ) . ' · ' . $labels['business'];
 	$description = afoideli_sanitary_description( $model );
 
-	$el    = '/categories/' . AFOIDELI_SANITARY_CATEGORY . ( null === $model['sub'] ? '' : '/' . $model['sub']['id'] );
-	$there = is_array( $model['other'] ) ? (int) ( $model['other']['totals'][ $model['view'] ] ?? 0 ) : 0;
-	$both  = count( $model['langs'] ) > 1 && ( 1 === $model['number'] || ( $model['number'] - 1 ) * $model['batch'] < $there );
-	$paths = array(
-		'el' => afoideli_sanitary_sequence_path( $el, $model['view'], $model['number'] ),
-		'en' => afoideli_sanitary_sequence_path( '/en' . $el, $model['view'], $model['number'] ),
-	);
-	$alternates = $both ? $paths : array( $model['lang'] => $paths[ $model['lang'] ] );
-	if ( isset( $alternates['el'] ) && count( $alternates ) > 1 ) {
-		$alternates['x-default'] = $alternates['el'];
-	}
-
-	$canonical = afoideli_url( $model['here'] );
-	$og        = array(
-		'og:type'        => 'website',
-		'og:title'       => $title,
-		'og:url'         => $canonical,
-		'og:description' => $description,
-	);
 	// The social picture: the first picture the page shows, in the order of its lists.
 	$picture = null;
 	foreach ( $model['order'] as $view ) {
@@ -820,35 +650,29 @@ function afoideli_sanitary_head( $model, $frame ) {
 			}
 		}
 	}
-	if ( null !== $picture ) {
-		$og['og:image'] = $picture['url'];
-		if ( $picture['width'] > 0 && $picture['height'] > 0 ) {
-			$og['og:image:width']  = (string) $picture['width'];
-			$og['og:image:height'] = (string) $picture['height'];
-		}
-		if ( '' !== $picture['alt'] ) {
-			$og['og:image:alt'] = $picture['alt'];
-		}
-	}
-
-	$preload = is_array( $frame['head']['preload'] ?? null ) ? $frame['head']['preload'] : array();
-	if ( null !== $picture ) {
-		$preload[] = array(
-			'as'            => 'image',
-			'href'          => $picture['url'],
-			'fetchpriority' => 'high',
-		);
-	}
-
-	return array(
-		'title'       => $title,
-		'description' => $description,
-		'canonical'   => $model['here'],
-		'alternates'  => $alternates,
-		'og'          => $og,
-		'preload'     => $preload,
-		'noindex'     => 'production' !== afoideli_stage() || $model['empty'],
-		'ld'          => afoideli_sanitary_structured_data( $model, $description, $canonical, $picture ),
+	$el = '/categories/' . AFOIDELI_SANITARY_CATEGORY . ( null === $model['sub'] ? '' : '/' . $model['sub']['id'] );
+	return afoideli_family_head(
+		$frame,
+		array(
+			'title'       => $title,
+			'description' => $description,
+			'path'        => $model['here'],
+			'alternates'  => afoideli_family_alternates(
+				array(
+					'el' => afoideli_family_sequence_path( $el, $model['view'], $model['number'] ),
+					'en' => afoideli_family_sequence_path( '/en' . $el, $model['view'], $model['number'] ),
+				),
+				afoideli_family_sequence_langs( $model, $model['view'] )
+			),
+			'picture'     => $picture,
+			'og'          => 'list',
+			'preload'     => null !== $picture ? $picture['url'] : null,
+			'priority'    => true,
+			'hidden'      => $model['empty'],
+			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {
+				return afoideli_sanitary_structured_data( $model, $description, $canonical, $picture );
+			},
+		)
 	);
 }
 
@@ -878,98 +702,20 @@ function afoideli_sanitary_structured_data( $model, $description, $canonical, $p
 		$page['image'] = $picture['url'];
 	}
 	if ( ! $model['empty'] ) {
-		$items = array();
-		foreach ( $model['views']['collection']['cards'] as $index => $collection ) {
-			$items[] = array(
-				'@type'    => 'ListItem',
-				'position' => $model['views']['collection']['offset'] + $index + 1,
-				'name'     => $collection['brand']['name'] . ' ' . $collection['name'],
-				'url'      => afoideli_url( $collection['path'] ),
-			);
-		}
-		$page['mainEntity'] = array(
-			'@type'           => 'ItemList',
-			'numberOfItems'   => $model['views']['collection']['total'],
-			'itemListElement' => $items,
-		);
+		$page['mainEntity'] = afoideli_family_collection_list( $model['views']['collection'] );
 	}
-	$trail = array(
+	$crumbs = array(
+		$model['home'],
 		array(
-			'@type'    => 'ListItem',
-			'position' => 1,
-			'name'     => $model['home']['label'],
-			'item'     => afoideli_url( $model['home']['path'] ),
-		),
-		array(
-			'@type'    => 'ListItem',
-			'position' => 2,
-			'name'     => $model['name'],
-			'item'     => afoideli_url( $model['base'] ),
+			'label' => $model['name'],
+			'path'  => $model['base'],
 		),
 	);
 	if ( null !== $model['sub'] ) {
-		$trail[] = array(
-			'@type'    => 'ListItem',
-			'position' => 3,
-			'name'     => $model['sub']['name'],
-			'item'     => afoideli_url( $model['path'] ),
+		$crumbs[] = array(
+			'label' => $model['sub']['name'],
+			'path'  => $model['path'],
 		);
 	}
-	return array(
-		'@context' => 'https://schema.org',
-		'@graph'   => array(
-			$page,
-			array(
-				'@type'           => 'BreadcrumbList',
-				'@id'             => $canonical . '#breadcrumb',
-				'itemListElement' => $trail,
-			),
-		),
-	);
+	return afoideli_family_graph( array( $page, afoideli_family_breadcrumb( $crumbs, $canonical ) ) );
 }
-
-// ------------------------------------------------------------------------------------------------- hooks
-
-/**
- * Whether the current page is one of this family.
- *
- * @return bool
- */
-function afoideli_sanitary_is_current() {
-	$page = afoideli_page();
-	return is_array( $page ) && AFOIDELI_SANITARY_FAMILY === ( $page['family'] ?? null );
-}
-
-/**
- * The family's sheets, after the theme's own, on this family's pages only: the tiles category's, whose header, sizes,
- * tabs and cards the proposal reuses, then its own.
- */
-function afoideli_sanitary_enqueue() {
-	if ( ! afoideli_sanitary_is_current() ) {
-		return;
-	}
-	$tiles = 'assets/css/tile-category.css';
-	$own   = 'assets/css/sanitary-category.css';
-	wp_enqueue_style( 'afoideli-tile-category', get_template_directory_uri() . '/' . $tiles, array( 'afoideli-menu' ), afoideli_asset_version( $tiles ) );
-	wp_enqueue_style( 'afoideli-sanitary-category', get_template_directory_uri() . '/' . $own, array( 'afoideli-tile-category' ), afoideli_asset_version( $own ) );
-}
-add_action( 'wp_enqueue_scripts', 'afoideli_sanitary_enqueue', 21 );
-
-/**
- * The family's scripts, after the theme's own, on this family's pages only (inc/enqueue.php, afoideli_page_scripts):
- * the shared listing client, then the family's own script.
- *
- * @param string[]   $files  Paths relative to the theme.
- * @param array|null $record The page record.
- * @return string[]
- */
-function afoideli_sanitary_scripts( $files, $record ) {
-	if ( is_array( $record ) && AFOIDELI_SANITARY_FAMILY === ( $record['family'] ?? null ) ) {
-		if ( ! in_array( 'assets/js/catalogue-listing.js', $files, true ) ) {
-			$files[] = 'assets/js/catalogue-listing.js';
-		}
-		$files[] = 'assets/js/sanitary-category.js';
-	}
-	return $files;
-}
-add_filter( 'afoideli_page_scripts', 'afoideli_sanitary_scripts', 10, 2 );

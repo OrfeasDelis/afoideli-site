@@ -5,14 +5,14 @@
  * of the collections and products whose category is tiles. Every tile collection and product the plugin holds is on it,
  * and a look added to content/taxonomy/categories.json gets its page with its first collection.
  *
- * How it joins the theme: as the taps category does (D-060). The router asks the filter afoideli_family_route, and
- * afoideli_tiles_family_route() answers it where the plugin holds the category, the look and at least one collection of
- * the page; this file then builds a page record of the shape of a page of the pack (key, lang, head, css, pre, main,
- * post, islands) and the router hands it to views/pack-page.php. The frame is the language's /__frame from the pack;
- * `main` is views/tile-category.php, printed from the records. With the plugin inactive, no term of the category or the
- * look in the language asked, or no collection on the page, nothing here answers: the pack's page stays where it has
- * one, the address of a look with no collection is Not found (afoideli_tiles_family_route()), and WordPress answers the
- * rest.
+ * How it joins the theme: on the shared base (inc/family.php, D-115), as the taps category does (D-060). The base asks
+ * afoideli_tiles_route() for the router's filter afoideli_family_route; it answers where the plugin holds the category,
+ * the look and at least one collection of the page, and afoideli_tiles_page() then builds a page record of the shape of
+ * a page of the pack (key, lang, head, css, pre, main, post, islands), which the router hands to views/pack-page.php.
+ * The frame is the language's /__frame from the pack; `main` is views/tile-category.php, printed from the records. With
+ * the plugin inactive, no term of the category or the look in the language asked, or no collection on the page,
+ * nothing here answers: the pack's page stays where it has one, the address of a look with no collection is Not found,
+ * and WordPress answers the rest.
  *
  * What the filters read is worked out here, never in the script: each card carries its maker and its evidence, one group
  * for each combination of surface and size the record documents with the colours that belong to it (`data-options`),
@@ -24,8 +24,8 @@
  * Graph, robots and the JSON-LD are built here and printed by inc/head.php.
  *
  * Nothing here writes to the database. No record is named: what the page lists comes from the category's records. The
- * small readers of a record's values are the tile collection's (afoideli_tc_text(), afoideli_tc_media(),
- * afoideli_tc_nbsp(), afoideli_tc_mm() in inc/tile-collection.php), called, not copied.
+ * small readers of a record's values are the base's (afoideli_family_text(), afoideli_family_media(),
+ * afoideli_family_nbsp(), afoideli_family_mm()), called, not copied.
  *
  * @package afoideli
  */
@@ -133,7 +133,7 @@ function afoideli_tiles_labels( $lang ) {
 	$labels = 'en' === $lang ? $en : $el;
 	// The names of the filter groups are the listing mapping's, written once (the plugin's
 	// inc/listing/families/tile-category.php).
-	$definition = afoideli_tiles_definition();
+	$definition = afoideli_family_definition( AFOIDELI_TILES_FAMILY );
 	foreach ( AFOIDELI_TILES_FACETS as $facet ) {
 		$labels[ $facet ] = (string) ( $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ] ?? $facet );
 	}
@@ -141,18 +141,6 @@ function afoideli_tiles_labels( $lang ) {
 	$labels['save']    = afoideli_word( $lang, 'ds.save', $labels['save'] );
 	$labels['pending'] = afoideli_word( $lang, 'ds.imagePending', $labels['pending'] );
 	return $labels;
-}
-
-/**
- * A count with its word: «6 χρώματα», «1 χρώμα».
- *
- * @param array  $labels afoideli_tiles_labels().
- * @param string $key    "colours", "sizes", "products", "coll".
- * @param int    $count  The count.
- * @return string
- */
-function afoideli_tiles_count( $labels, $key, $count ) {
-	return sprintf( 1 === $count ? $labels[ $key . '_one' ] : $labels[ $key . '_other' ], $count );
 }
 
 // ------------------------------------------------------------------------------------------------- small readers
@@ -200,7 +188,7 @@ function afoideli_tiles_facts( $record ) {
 		if ( ! is_array( $row ) ) {
 			continue;
 		}
-		$label = afoideli_tiles_key( afoideli_tc_text( $row['label'] ?? '', 'en' ) );
+		$label = afoideli_tiles_key( afoideli_family_text( $row['label'] ?? '', 'en' ) );
 		if ( '' !== $label && ! array_key_exists( $label, $facts ) && null !== ( $row['value'] ?? null ) ) {
 			$facts[ $label ] = $row['value'];
 		}
@@ -219,134 +207,16 @@ function afoideli_tiles_picture( $record, $lang ) {
 	$card = is_array( $record['media']['card'] ?? null ) ? $record['media']['card'] : array();
 	$src  = is_string( $card['src'] ?? null ) ? $card['src'] : '';
 	return array(
-		'url'      => afoideli_tc_media( $src ),
+		'url'      => afoideli_family_media( $src ),
 		'src'      => $src,
 		'width'    => (int) ( $card['width'] ?? 0 ),
 		'height'   => (int) ( $card['height'] ?? 0 ),
-		'alt'      => afoideli_tc_text( $card['alt'] ?? '', $lang ),
+		'alt'      => afoideli_family_text( $card['alt'] ?? '', $lang ),
 		'position' => is_string( $card['position'] ?? null ) && preg_match( '/^[a-z0-9.%\s-]+$/', $card['position'] ) ? $card['position'] : '',
 	);
 }
 
 // ------------------------------------------------------------------------------------------------- the route
-
-/**
- * A term of the category tree in a language, or null: the term of afd_category the importer wrote for an id of the
- * tree, "tiles" or "tiles/<look>".
- *
- * @param string $uid  The id in the tree.
- * @param string $lang "el" or "en".
- * @return WP_Term|null
- */
-function afoideli_tiles_term( $uid, $lang ) {
-	static $found = array();
-	$key = $lang . ':' . $uid;
-	if ( array_key_exists( $key, $found ) ) {
-		return $found[ $key ];
-	}
-	$found[ $key ] = null;
-	if ( ! taxonomy_exists( 'afd_category' ) ) {
-		return null;
-	}
-	$terms = get_terms(
-		array(
-			'taxonomy'   => 'afd_category',
-			'hide_empty' => false,
-			'number'     => 1,
-			'lang'       => '',
-			'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-				array(
-					'key'   => '_afd_uid',
-					'value' => $uid,
-				),
-				array(
-					'key'   => '_afd_lang',
-					'value' => $lang,
-				),
-			),
-		)
-	);
-	$found[ $key ] = is_array( $terms ) && isset( $terms[0] ) && $terms[0] instanceof WP_Term ? $terms[0] : null;
-	return $found[ $key ];
-}
-
-/**
- * The looks of the category in a language, in the tree's order (`_afd_order`): each with its id, its name (the
- * taxonomy's label) and its short name (the taxonomy's `short`, which the importer writes as `_afd_short`; the name
- * where there is none).
- *
- * @param WP_Term $category The category's term in the language.
- * @return array<string, array{id: string, name: string, short: string, term: WP_Term}>
- */
-function afoideli_tiles_looks( $category ) {
-	$terms = get_terms(
-		array(
-			'taxonomy'   => 'afd_category',
-			'hide_empty' => false,
-			'parent'     => (int) $category->term_id,
-			'lang'       => '',
-		)
-	);
-	$looks = array();
-	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
-		if ( ! $term instanceof WP_Term ) {
-			continue;
-		}
-		$uid = (string) get_term_meta( $term->term_id, '_afd_uid', true );
-		if ( ! str_starts_with( $uid, AFOIDELI_TILES_CATEGORY . '/' ) ) {
-			continue;
-		}
-		$id    = substr( $uid, strlen( AFOIDELI_TILES_CATEGORY ) + 1 );
-		$short = trim( (string) get_term_meta( $term->term_id, '_afd_short', true ) );
-		if ( '' === $id || ! preg_match( '/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $id ) ) {
-			continue;
-		}
-		$looks[ $id ] = array(
-			'id'    => $id,
-			'name'  => $term->name,
-			'short' => '' !== $short ? $short : $term->name,
-			'order' => (int) get_term_meta( $term->term_id, '_afd_order', true ),
-			'term'  => $term,
-		);
-	}
-	uasort(
-		$looks,
-		static function ( $a, $b ) {
-			return $a['order'] <=> $b['order'] ?: strcmp( $a['id'], $b['id'] );
-		}
-	);
-	return $looks;
-}
-
-/**
- * Whether a term of the tree has a published collection in its language: the test for the page's other language.
- *
- * @param WP_Term $term A term of afd_category.
- * @return bool
- */
-function afoideli_tiles_has_collection( $term ) {
-	$posts = get_posts(
-		array(
-			'post_type'              => 'afd_collection',
-			'post_status'            => 'publish',
-			'numberposts'            => 1,
-			'fields'                 => 'ids',
-			'lang'                   => '',
-			'no_found_rows'          => true,
-			'update_post_term_cache' => false,
-			'update_post_meta_cache' => false,
-			'tax_query'              => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
-				array(
-					'taxonomy'         => 'afd_category',
-					'field'            => 'term_id',
-					'terms'            => array( (int) $term->term_id ),
-					'include_children' => true,
-				),
-			),
-		)
-	);
-	return array() !== $posts;
-}
 
 /**
  * Whether a request names a look of the tree in its language, whatever it holds: the address of a look.
@@ -358,68 +228,21 @@ function afoideli_tiles_is_look( $request ) {
 	if ( ! function_exists( 'afoideli_record' ) || ! preg_match( '#^/categories/' . AFOIDELI_TILES_CATEGORY . '/([a-z0-9]+(?:-[a-z0-9]+)*)$#', (string) ( $request['key'] ?? '' ), $match ) ) {
 		return false;
 	}
-	$category = afoideli_tiles_term( AFOIDELI_TILES_CATEGORY, (string) ( $request['lang'] ?? '' ) );
+	$category = afoideli_family_term( AFOIDELI_TILES_CATEGORY, (string) ( $request['lang'] ?? '' ) );
 	return null !== $category && isset( afoideli_tiles_looks( $category )[ $match[1] ] );
 }
 
 /**
- * WordPress's request filter for the address of a hidden look: its 404 and nothing else WordPress read from the address.
- * The router's afoideli_request_not_found keeps the term WordPress found, and Polylang would then send an English
- * address to the Greek term's.
+ * The category's looks, its sub-categories, in their order, each with its name in a line of looks (D-095).
  *
- * @param array $vars The query variables WordPress parsed.
- * @return array
+ * @param WP_Term $category The category's term.
+ * @return array<string, array> id → { id, name, short, order, term }.
  */
-function afoideli_tiles_not_found( $vars ) {
-	return array( 'error' => '404' ) + array_intersect_key( (array) $vars, array( 'lang' => true ) );
+function afoideli_tiles_looks( $category ) {
+	return afoideli_family_subs( $category, AFOIDELI_TILES_CATEGORY, true );
 }
-
-/**
- * The router's filter afoideli_family_route (inc/router.php): the tiles category where no family before it answered.
- * A look without a collection is hidden (docs/rules/standing-decisions.md: "empty sub-categories hidden"): the look line
- * leaves it out and its address is Not found, rather than WordPress's archive of the term. A page of the pack at that
- * address still answers before it.
- *
- * @param array|null $family  What an earlier family answered, or null.
- * @param array      $request afoideli_current_request().
- * @return array|null
- */
-function afoideli_tiles_family_route( $family, $request ) {
-	if ( null !== $family ) {
-		return $family;
-	}
-	$hit = afoideli_tiles_route( $request );
-	if ( null === $hit ) {
-		// A page of a sequence that does not exist (past its end, or the first page under a second address) is Not
-		// found too, rather than WordPress's own paged archive of the term.
-		if ( afoideli_tiles_is_look( $request ) || preg_match( '#^/categories/' . AFOIDELI_TILES_CATEGORY . '(?:/[a-z0-9-]+)?(?:/products(?:/page/[0-9]+)?|/page/[0-9]+)$#', (string) ( $request['key'] ?? '' ) ) ) {
-			add_filter( 'request', 'afoideli_tiles_not_found' );
-		}
-		return null;
-	}
-	return array_merge( $hit, array( 'page' => 'afoideli_tiles_page' ) );
-}
-add_filter( 'afoideli_family_route', 'afoideli_tiles_family_route', 10, 2 );
 
 // ------------------------------------------------------------------------------------------------- the listing
-
-/**
- * The family's listing definition (the plugin's inc/listing/families/tile-category.php), or null without the plugin.
- *
- * @return array|null
- */
-function afoideli_tiles_definition() {
-	return function_exists( 'afoideli_listing_family' ) ? afoideli_listing_family( AFOIDELI_TILES_FAMILY ) : null;
-}
-
-/**
- * How many cards of a view the first HTML and each later request hold: the page type's `batch` of the budgets file.
- *
- * @return int
- */
-function afoideli_tiles_batch() {
-	return afoideli_listing_budget( AFOIDELI_TILES_FAMILY, 'batch', 24 );
-}
 
 /**
  * The page a request asks for, or null: the plugin is active and its listing tables hold the family in the request's
@@ -459,7 +282,7 @@ function afoideli_tiles_route( $request ) {
 	if ( null === $list || empty( $list['totals']['collection'] ) ) {
 		return null;
 	}
-	$category = afoideli_tiles_term( AFOIDELI_TILES_CATEGORY, $lang );
+	$category = afoideli_family_term( AFOIDELI_TILES_CATEGORY, $lang );
 	if ( null === $category ) {
 		return null;
 	}
@@ -467,14 +290,14 @@ function afoideli_tiles_route( $request ) {
 	if ( null !== $look && ! isset( $looks[ $look ] ) ) {
 		return null;
 	}
-	if ( $page > 1 && ( $page - 1 ) * afoideli_tiles_batch() >= (int) ( $list['totals'][ $view ] ?? 0 ) ) {
+	if ( $page > 1 && ( $page - 1 ) * afoideli_family_batch( AFOIDELI_TILES_FAMILY ) >= (int) ( $list['totals'][ $view ] ?? 0 ) ) {
 		return null;
 	}
 	// The other language: its term of the page, and a collection on its page.
 	$langs = array( $lang );
 	$other = 'el' === $lang ? 'en' : 'el';
 	$there = afoideli_listing_list( AFOIDELI_TILES_FAMILY, $other, $look ?? '' );
-	if ( null !== $there && ! empty( $there['totals']['collection'] ) && null !== afoideli_tiles_term( null === $look ? AFOIDELI_TILES_CATEGORY : AFOIDELI_TILES_CATEGORY . '/' . $look, $other ) ) {
+	if ( null !== $there && ! empty( $there['totals']['collection'] ) && null !== afoideli_family_term( null === $look ? AFOIDELI_TILES_CATEGORY : AFOIDELI_TILES_CATEGORY . '/' . $look, $other ) ) {
 		$langs[] = $other;
 	}
 	$hits[ $key ] = array(
@@ -490,6 +313,21 @@ function afoideli_tiles_route( $request ) {
 	return $hits[ $key ];
 }
 
+afoideli_family_register(
+	AFOIDELI_TILES_FAMILY,
+	array(
+		'route'   => 'afoideli_tiles_route',
+		'page'    => 'afoideli_tiles_page',
+		// A look that has no page, or a page of a sequence that does not exist (past its end, or the first page under a
+		// second address), is Not found too, rather than WordPress's own paged archive of the term.
+		'missing' => static function ( $request ) {
+			return afoideli_tiles_is_look( $request ) || preg_match( '#^/categories/' . AFOIDELI_TILES_CATEGORY . '(?:/[a-z0-9-]+)?(?:/products(?:/page/[0-9]+)?|/page/[0-9]+)$#', (string) ( $request['key'] ?? '' ) );
+		},
+		'listing' => true,
+		'cards'   => 'afoideli_tiles_cards_html',
+	)
+);
+
 /**
  * Hooks the router calls: the page record, of the shape of a page of the pack. Null when the frame of the language cannot
  * be read: the router then goes on as before.
@@ -499,45 +337,18 @@ function afoideli_tiles_route( $request ) {
  * @return array|null
  */
 function afoideli_tiles_page( $hit, $request ) {
-	$lang  = $request['lang'];
-	$frame = afoideli_pack_page( $lang, '/__frame' );
-	if ( null === $frame ) {
-		return null;
-	}
-	$model = afoideli_tiles_model( $hit, $lang );
-
-	ob_start();
-	afoideli_tiles_print_main( $model );
-	$main = (string) ob_get_clean();
-
-	return array(
-		'key'     => $request['key'],
-		'lang'    => $lang,
-		'status'  => 200,
-		'head'    => afoideli_tiles_head( $model, $frame ),
-		'css'     => $frame['css'],
-		'pre'     => $frame['pre'],
-		'main'    => $main,
-		'post'    => $frame['post'],
-		'islands' => new \stdClass(),
-		'family'  => AFOIDELI_TILES_FAMILY,
+	return afoideli_family_page(
+		AFOIDELI_TILES_FAMILY,
+		$request,
+		static function ( $lang, $frame ) use ( $hit ) {
+			$model = afoideli_tiles_model( $hit, $lang );
+			return array(
+				'main'    => afoideli_family_view( 'tile-category', array( 'afoideli_tiles' => $model ) ),
+				'head'    => afoideli_tiles_head( $model, $frame ),
+				'islands' => new \stdClass(),
+			);
+		}
 	);
-}
-
-/**
- * The site path of a page of one of the two sequences of a page: the page's own path for the first, then
- * …/page/<n> for the collections and …/products/page/<n> for the products.
- *
- * @param string $path   The page's path: /categories/tiles or /categories/tiles/<look>, with /en in front in English.
- * @param string $view   "collection" or "product".
- * @param int    $number The page of the sequence, from 1.
- * @return string
- */
-function afoideli_tiles_sequence_path( $path, $view, $number ) {
-	if ( $number <= 1 ) {
-		return $path;
-	}
-	return $path . ( 'product' === $view ? '/products' : '' ) . '/page/' . $number;
 }
 
 /**
@@ -588,7 +399,7 @@ function afoideli_tiles_dress( $cards, $kind, $lang, $filters, $list ) {
 				$wanted[ (int) $shown[3] ] = true;
 			}
 		}
-		$definition = afoideli_tiles_definition();
+		$definition = afoideli_family_definition( AFOIDELI_TILES_FAMILY );
 		if ( array() !== $chosen && null !== $definition ) {
 			$ask = array( 'colour' => array( $tone ) );
 			if ( array() !== $wanted ) {
@@ -600,16 +411,16 @@ function afoideli_tiles_dress( $cards, $kind, $lang, $filters, $list ) {
 	foreach ( $cards as $at => $card ) {
 		$card['kind']           = $kind;
 		$card['path']           = $prefix . ( 'product' === $kind ? '/products/' : '/collections/' ) . $card['slug'];
-		$card['picture']['url'] = afoideli_tc_media( $card['picture']['src'] );
+		$card['picture']['url'] = afoideli_family_media( $card['picture']['src'] );
 		if ( 'collection' === $kind ) {
 			$facts = array();
 			if ( $card['facts']['colours'] > 0 ) {
-				$facts[] = afoideli_tiles_count( $labels, 'colours', (int) $card['facts']['colours'] );
+				$facts[] = afoideli_family_count( $labels, 'colours', (int) $card['facts']['colours'] );
 			}
 			if ( $card['facts']['sizes'] > 0 ) {
-				$facts[] = afoideli_tiles_count( $labels, 'sizes', (int) $card['facts']['sizes'] );
+				$facts[] = afoideli_family_count( $labels, 'sizes', (int) $card['facts']['sizes'] );
 			} elseif ( $card['facts']['products'] > 0 ) {
-				$facts[] = afoideli_tiles_count( $labels, 'products', (int) $card['facts']['products'] );
+				$facts[] = afoideli_family_count( $labels, 'products', (int) $card['facts']['products'] );
 			}
 			$card['facts'] = $facts;
 		} elseif ( isset( $chosen[ $at ] ) ) {
@@ -621,7 +432,7 @@ function afoideli_tiles_dress( $cards, $kind, $lang, $filters, $list ) {
 				// This model has photographs of other finishes only.
 				$card['picture']['url'] = '';
 			} else {
-				$card['picture']['url'] = afoideli_tc_media( $shown[1] );
+				$card['picture']['url'] = afoideli_family_media( $shown[1] );
 				$card['picture']['alt'] = implode( ' · ', array_filter( array( $card['name'], $words['colour'][ $tone ] ?? '', $shown[3] ? ( $words['surface'][ (int) $shown[3] ] ?? '' ) : '' ), 'strlen' ) );
 				// The photograph of a finish is not the card picture's file: its size is not the card's.
 				$card['picture']['width']    = 0;
@@ -663,9 +474,7 @@ function afoideli_tiles_print_cards( $cards, $labels, $eager = false ) {
  * @return string|null
  */
 function afoideli_tiles_cards_html( $html, $cards, $args ) {
-	if ( AFOIDELI_TILES_FAMILY !== ( $args['family'] ?? null ) ) {
-		return $html;
-	}
+	unset( $html );
 	$list = afoideli_listing_list( AFOIDELI_TILES_FAMILY, (string) $args['lang'], (string) $args['sub'] );
 	if ( null === $list ) {
 		return '';
@@ -674,7 +483,6 @@ function afoideli_tiles_cards_html( $html, $cards, $args ) {
 	afoideli_tiles_print_cards( afoideli_tiles_dress( $cards, (string) $args['kind'], (string) $args['lang'], (array) $args['filters'], $list ), afoideli_tiles_labels( (string) $args['lang'] ) );
 	return (string) ob_get_clean();
 }
-add_filter( 'afoideli_listing_cards_html', 'afoideli_tiles_cards_html', 10, 3 );
 
 /**
  * Everything the template prints: the page's totals, its looks, the first batch of each of its two sequences (or the
@@ -687,13 +495,13 @@ add_filter( 'afoideli_listing_cards_html', 'afoideli_tiles_cards_html', 10, 3 );
  */
 function afoideli_tiles_model( $hit, $lang ) {
 	$labels     = afoideli_tiles_labels( $lang );
-	$definition = afoideli_tiles_definition();
+	$definition = afoideli_family_definition( AFOIDELI_TILES_FAMILY );
 	$list       = $hit['list'];
 	$prefix     = 'en' === $lang ? '/en' : '';
 	$base       = $prefix . '/categories/' . AFOIDELI_TILES_CATEGORY;
 	$look       = null !== $hit['look'] ? $hit['looks'][ $hit['look'] ] : null;
 	$path       = null === $look ? $base : $base . '/' . $look['id'];
-	$batch      = afoideli_tiles_batch();
+	$batch      = afoideli_family_batch( AFOIDELI_TILES_FAMILY );
 	$totals     = array(
 		'collection' => (int) ( $list['totals']['collection'] ?? 0 ),
 		'product'    => (int) ( $list['totals']['product'] ?? 0 ),
@@ -710,8 +518,8 @@ function afoideli_tiles_model( $hit, $lang ) {
 			'total'  => $totals[ $view ],
 			'offset' => $offset,
 			'number' => $number,
-			'next'   => $offset + count( $cards ) < $totals[ $view ] ? afoideli_tiles_sequence_path( $path, $view, $number + 1 ) : '',
-			'prev'   => $number > 1 ? afoideli_tiles_sequence_path( $path, $view, $number - 1 ) : '',
+			'next'   => $offset + count( $cards ) < $totals[ $view ] ? afoideli_family_sequence_path( $path, $view, $number + 1 ) : '',
+			'prev'   => $number > 1 ? afoideli_family_sequence_path( $path, $view, $number - 1 ) : '',
 		);
 	}
 
@@ -759,7 +567,7 @@ function afoideli_tiles_model( $hit, $lang ) {
 		'path'    => $path,
 		'view'    => $hit['view'],
 		'number'  => (int) $hit['number'],
-		'here'    => afoideli_tiles_sequence_path( $path, $hit['view'], (int) $hit['number'] ),
+		'here'    => afoideli_family_sequence_path( $path, $hit['view'], (int) $hit['number'] ),
 		'other'   => $hit['other'],
 		'home'    => array(
 			'label' => afoideli_word( $lang, 'site.common.home', 'en' === $lang ? 'Home' : 'Αρχική' ),
@@ -777,21 +585,11 @@ function afoideli_tiles_model( $hit, $lang ) {
 			'sub'   => null === $look ? '' : $look['id'],
 		),
 		'example' => null !== $first ? sprintf( $labels['example'], $first['name'] ) : '',
-		'assist'  => afoideli_tiles_assist( $lang ),
+		'assist'  => afoideli_family_assist( $lang, AFOIDELI_TILES_CATEGORY ),
 	);
 }
 
 // ------------------------------------------------------------------------------------------------- the page
-
-/**
- * Prints the page's main element from its model (views/tile-category.php).
- *
- * @param array $model afoideli_tiles_model().
- */
-function afoideli_tiles_print_main( $model ) {
-	$afoideli_tiles = $model;
-	include get_template_directory() . '/views/tile-category.php';
-}
 
 /**
  * A maker of the page: its id and its name as its record writes it.
@@ -811,62 +609,7 @@ function afoideli_tiles_brand( $id ) {
 	return $brands[ $id ];
 }
 
-/**
- * The assistance band under the lists, as the pack's own page of this category carries it: its title and sentence are
- * the site's settings (`assist.title`, `assist.body`), which the pack holds and WordPress does not import (D-064). At
- * the production stage a line that is still «[PLACEHOLDER] …» is left out (docs/rules/content.md). The link to the
- * contact page is the site's own words.
- *
- * @param string $lang "el" or "en".
- * @return array{title: string, body: string, action: string, path: string}
- */
-function afoideli_tiles_assist( $lang ) {
-	$band = array(
-		'title'  => '',
-		'body'   => '',
-		'action' => afoideli_word( $lang, 'ds.book', 'en' === $lang ? 'Book a visit' : 'Κλείστε ραντεβού' ),
-		'path'   => 'en' === $lang ? '/en/contact' : '/contact',
-	);
-	$page = afoideli_pack_page( $lang, '/categories/' . AFOIDELI_TILES_CATEGORY );
-	$main = is_array( $page ) && is_string( $page['main'] ?? null ) ? $page['main'] : '';
-	if ( preg_match( '#<aside class="ad-assist"\s*>(.*?)</aside\s*>#s', $main, $aside ) ) {
-		$plain = static function ( $html ) {
-			return trim( html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
-		};
-		if ( preg_match( '#<h2[^>]*>(.*?)</h2\s*>#s', $aside[1], $match ) ) {
-			$band['title'] = $plain( $match[1] );
-		}
-		if ( preg_match( '#<p[^>]*>(.*?)</p\s*>#s', $aside[1], $match ) ) {
-			$band['body'] = $plain( $match[1] );
-		}
-	}
-	if ( 'production' === afoideli_stage() ) {
-		foreach ( array( 'title', 'body' ) as $key ) {
-			if ( str_starts_with( $band[ $key ], '[PLACEHOLDER]' ) ) {
-				$band[ $key ] = '';
-			}
-		}
-	}
-	return $band;
-}
-
 // ------------------------------------------------------------------------------------------------- the head
-
-/**
- * A list joined as a sentence: "a, b και c" / "a, b and c".
- *
- * @param string[] $items  The items.
- * @param array    $labels afoideli_tiles_labels().
- * @return string
- */
-function afoideli_tiles_series( $items, $labels ) {
-	$items = array_values( $items );
-	if ( count( $items ) < 2 ) {
-		return implode( '', $items );
-	}
-	$last = array_pop( $items );
-	return implode( ', ', $items ) . ' ' . $labels['and'] . ' ' . $last;
-}
 
 /**
  * The page's heading as one line: «Πλακάκια», or «Πλακάκια · Όψη terracotta» on a look's page.
@@ -888,11 +631,11 @@ function afoideli_tiles_heading( $model ) {
  */
 function afoideli_tiles_description( $model ) {
 	$labels = $model['labels'];
-	$counts = array( afoideli_tiles_count( $labels, 'coll', $model['views']['collection']['total'] ) );
+	$counts = array( afoideli_family_count( $labels, 'coll', $model['views']['collection']['total'] ) );
 	if ( $model['views']['product']['total'] > 0 ) {
-		$counts[] = afoideli_tiles_count( $labels, 'products', $model['views']['product']['total'] );
+		$counts[] = afoideli_family_count( $labels, 'products', $model['views']['product']['total'] );
 	}
-	$text = sprintf( $labels['description'], afoideli_tiles_heading( $model ), afoideli_tiles_series( $counts, $labels ), afoideli_tiles_series( $model['makers'], $labels ) );
+	$text = sprintf( $labels['description'], afoideli_tiles_heading( $model ), afoideli_family_series( $counts, $labels['and'] ), afoideli_family_series( $model['makers'], $labels['and'] ) );
 	return $model['number'] > 1 ? $text . ' ' . afoideli_tiles_page_words( $model ) . '.' : $text;
 }
 
@@ -918,33 +661,9 @@ function afoideli_tiles_page_words( $model ) {
  * @return array
  */
 function afoideli_tiles_head( $model, $frame ) {
-	$labels      = $model['labels'];
-	$title       = ( null === $model['look'] ? '' : $model['look']['name'] . ' · ' ) . $model['name'] . ( $model['number'] > 1 ? ' · ' . afoideli_tiles_page_words( $model ) : '' ) . ' · ' . $labels['business'];
+	$title       = ( null === $model['look'] ? '' : $model['look']['name'] . ' · ' ) . $model['name'] . ( $model['number'] > 1 ? ' · ' . afoideli_tiles_page_words( $model ) : '' ) . ' · ' . $model['labels']['business'];
 	$description = afoideli_tiles_description( $model );
 
-	$el    = '/categories/' . AFOIDELI_TILES_CATEGORY . ( null === $model['look'] ? '' : '/' . $model['look']['id'] );
-	$there = is_array( $model['other'] ) ? (int) ( $model['other']['totals'][ $model['view'] ] ?? 0 ) : 0;
-	$both  = count( $model['langs'] ) > 1 && ( 1 === $model['number'] || ( $model['number'] - 1 ) * $model['batch'] < $there );
-	$paths = array(
-		'el' => afoideli_tiles_sequence_path( $el, $model['view'], $model['number'] ),
-		'en' => afoideli_tiles_sequence_path( '/en' . $el, $model['view'], $model['number'] ),
-	);
-	$alternates = array( $model['lang'] => $paths[ $model['lang'] ] );
-	if ( $both ) {
-		$alternates = $paths;
-	}
-	ksort( $alternates );
-	if ( isset( $alternates['el'] ) && count( $alternates ) > 1 ) {
-		$alternates['x-default'] = $alternates['el'];
-	}
-
-	$canonical = afoideli_url( $model['here'] );
-	$og        = array(
-		'og:type'        => 'website',
-		'og:title'       => $title,
-		'og:url'         => $canonical,
-		'og:description' => $description,
-	);
 	// The social picture: the first collection's card, the first picture the page shows.
 	$picture = null;
 	foreach ( $model['views']['collection']['cards'] as $collection ) {
@@ -953,35 +672,28 @@ function afoideli_tiles_head( $model, $frame ) {
 			break;
 		}
 	}
-	if ( null !== $picture ) {
-		$og['og:image'] = $picture['url'];
-		if ( $picture['width'] > 0 && $picture['height'] > 0 ) {
-			$og['og:image:width']  = (string) $picture['width'];
-			$og['og:image:height'] = (string) $picture['height'];
-		}
-		if ( '' !== $picture['alt'] ) {
-			$og['og:image:alt'] = $picture['alt'];
-		}
-	}
-
-	$preload = is_array( $frame['head']['preload'] ?? null ) ? $frame['head']['preload'] : array();
-	if ( null !== $picture ) {
-		$preload[] = array(
-			'as'            => 'image',
-			'href'          => $picture['url'],
-			'fetchpriority' => 'high',
-		);
-	}
-
-	return array(
-		'title'       => $title,
-		'description' => $description,
-		'canonical'   => $model['here'],
-		'alternates'  => $alternates,
-		'og'          => $og,
-		'preload'     => $preload,
-		'noindex'     => 'production' !== afoideli_stage(),
-		'ld'          => afoideli_tiles_structured_data( $model, $description, $canonical, $picture ),
+	$el = '/categories/' . AFOIDELI_TILES_CATEGORY . ( null === $model['look'] ? '' : '/' . $model['look']['id'] );
+	return afoideli_family_head(
+		$frame,
+		array(
+			'title'       => $title,
+			'description' => $description,
+			'path'        => $model['here'],
+			'alternates'  => afoideli_family_alternates(
+				array(
+					'el' => afoideli_family_sequence_path( $el, $model['view'], $model['number'] ),
+					'en' => afoideli_family_sequence_path( '/en' . $el, $model['view'], $model['number'] ),
+				),
+				afoideli_family_sequence_langs( $model, $model['view'] )
+			),
+			'picture'     => $picture,
+			'og'          => 'list',
+			'preload'     => null !== $picture ? $picture['url'] : null,
+			'priority'    => true,
+			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {
+				return afoideli_tiles_structured_data( $model, $description, $canonical, $picture );
+			},
+		)
 	);
 }
 
@@ -1011,96 +723,19 @@ function afoideli_tiles_structured_data( $model, $description, $canonical, $pict
 	if ( null !== $picture ) {
 		$page['image'] = $picture['url'];
 	}
-	$items = array();
-	foreach ( $model['views']['collection']['cards'] as $index => $collection ) {
-		$items[] = array(
-			'@type'    => 'ListItem',
-			'position' => $model['views']['collection']['offset'] + $index + 1,
-			'name'     => $collection['brand']['name'] . ' ' . $collection['name'],
-			'url'      => afoideli_url( $collection['path'] ),
-		);
-	}
-	$page['mainEntity'] = array(
-		'@type'           => 'ItemList',
-		'numberOfItems'   => $model['views']['collection']['total'],
-		'itemListElement' => $items,
-	);
-	$trail = array(
+	$page['mainEntity'] = afoideli_family_collection_list( $model['views']['collection'] );
+	$crumbs             = array(
+		$model['home'],
 		array(
-			'@type'    => 'ListItem',
-			'position' => 1,
-			'name'     => $model['home']['label'],
-			'item'     => afoideli_url( $model['home']['path'] ),
-		),
-		array(
-			'@type'    => 'ListItem',
-			'position' => 2,
-			'name'     => $model['name'],
-			'item'     => afoideli_url( $model['base'] ),
+			'label' => $model['name'],
+			'path'  => $model['base'],
 		),
 	);
 	if ( null !== $model['look'] ) {
-		$trail[] = array(
-			'@type'    => 'ListItem',
-			'position' => 3,
-			'name'     => $model['look']['name'],
-			'item'     => afoideli_url( $model['path'] ),
+		$crumbs[] = array(
+			'label' => $model['look']['name'],
+			'path'  => $model['path'],
 		);
 	}
-	return array(
-		'@context' => 'https://schema.org',
-		'@graph'   => array(
-			$page,
-			array(
-				'@type'           => 'BreadcrumbList',
-				'@id'             => $canonical . '#breadcrumb',
-				'itemListElement' => $trail,
-			),
-		),
-	);
+	return afoideli_family_graph( array( $page, afoideli_family_breadcrumb( $crumbs, $canonical ) ) );
 }
-
-// ------------------------------------------------------------------------------------------------- hooks
-
-/**
- * Whether the current page is one of this family.
- *
- * @return bool
- */
-function afoideli_tiles_is_current() {
-	$page = afoideli_page();
-	return is_array( $page ) && AFOIDELI_TILES_FAMILY === ( $page['family'] ?? null );
-}
-
-/**
- * The family's sheet, after the theme's own, on this family's pages only.
- */
-function afoideli_tiles_enqueue() {
-	if ( ! afoideli_tiles_is_current() ) {
-		return;
-	}
-	$file = 'assets/css/tile-category.css';
-	wp_enqueue_style( 'afoideli-tile-category', get_template_directory_uri() . '/' . $file, array( 'afoideli-menu' ), afoideli_asset_version( $file ) );
-}
-add_action( 'wp_enqueue_scripts', 'afoideli_tiles_enqueue', 21 );
-
-add_filter( 'afoideli_page_scripts', 'afoideli_tiles_scripts', 10, 2 );
-
-/**
- * The family's scripts, after the theme's own, on this family's pages only (inc/enqueue.php, afoideli_page_scripts):
- * the shared listing client, then the family's own script.
- *
- * @param string[]   $files  Paths relative to the theme.
- * @param array|null $record The page record.
- * @return string[]
- */
-function afoideli_tiles_scripts( $files, $record ) {
-	if ( is_array( $record ) && AFOIDELI_TILES_FAMILY === ( $record['family'] ?? null ) ) {
-		if ( ! in_array( 'assets/js/catalogue-listing.js', $files, true ) ) {
-			$files[] = 'assets/js/catalogue-listing.js';
-		}
-		$files[] = 'assets/js/tile-category.js';
-	}
-	return $files;
-}
-add_filter( 'afoideli_page_scripts', 'afoideli_tiles_scripts', 10, 2 );

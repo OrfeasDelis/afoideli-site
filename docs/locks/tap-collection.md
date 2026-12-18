@@ -252,6 +252,51 @@ Not settled, as for the tile collection (open question 17 of `docs/STATE.md`). T
 sitemap, once for each new tap collection. No validator has been reached from the build's machine, and the sitemap
 does not exist yet.
 
+## 4. What loads when, and its budgets
+
+Declared on D-115, as the page stood when it was built: this family predates the rules of `docs/rules/performance.md`
+(D-103) and is in its "Older pages to follow up". Bounding what it reads is that follow-up, by the owner's decision in a
+pull request of its own; D-115 changed no page.
+
+### The data it reads
+
+At a request: the collection's record (one read), its maker's record, each product of the collection in the page's language (its post, then its record, one read each: the collection's size bounds them), the category's name from its term, and the band's two showrooms.
+
+### The first HTML, and what comes later
+
+| In the first HTML | Fetched when asked |
+| --- | --- |
+| The head; the trail and heading; the gallery; the facts; the finishes; every model with its codes; the filters; the files; the band | Nothing: the filters, the finish chosen and the request are the page's own script on what the HTML holds |
+
+### When data is missing
+
+| Missing | The page |
+| --- | --- |
+| A picture | The theme's «Εικόνα σε αναμονή» |
+| Facts, files, a group of models | Left out |
+| The plugin inactive | The address falls back to what served it before |
+
+### Caches
+
+The page does not depend on the address's query. The import empties the object cache. Nothing personal enters the page.
+
+### Budgets and tests
+
+The page type's budgets (`config/budgets.json`, `collection`): 300,000 B of HTML, 75,000 B gzip, 3 queries that read a record, 60 queries. Measured on 18 December 2026 with
+`scripts/perf/measure.mjs` on the test site, the catalogue of that day:
+
+| Page | Measured |
+| --- | --- |
+| `/collections/zucchetti-veloce/` | 361,780 B, 22,329 B gzip, 122 queries, 56 that read a record |
+| `/collections/zucchetti-octo-x/` | 147,629 B, 14,769 B gzip, 80 queries, 35 that read a record |
+
+Where a number is over its budget, the page is as it was built; it is the follow-up named above, not a new exception.
+
+| Test | Holds |
+| --- | --- |
+| `tests/wp/corpus.mjs` | Every page of the family, in both languages and with the queries its address accepts, against a capture: a change that must not change a page is proved by it (D-115) |
+| `tests/content/integrity.test.ts` | The records the page reads hold their references |
+
 ## Changing this lock
 
 Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run
