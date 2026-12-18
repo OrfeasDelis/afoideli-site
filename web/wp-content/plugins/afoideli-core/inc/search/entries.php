@@ -4,24 +4,22 @@
  * and a small context of names the builder reads once. Pure, like a listing mapping: tests/php/search.test.php runs it
  * on small records.
  *
- * An entry is what the Node site's search document held (lib/content/resolve/indexes.ts, lib/search/words.ts), extended
- * to every record the import publishes:
+ * An entry is what the Node site's search document held (lib/content/resolve/indexes.ts, lib/search/words.ts), for every
+ * brand, collection and product the import publishes. The showrooms are not found (D-118).
  * - a brand: its name; its summary as the line; no extra words;
  * - a collection: its name; its brand as the line; its summary, its category and its sub-category as extra words;
  * - a product: its name (its code); its brand and its type as the line; its collection's name, its summary, its
- *   category, its sub-categories and the names of the finishes its record documents as extra words;
- * - a showroom: its name; its address as the line.
+ *   category, its sub-categories and the names of the finishes its record documents as extra words.
  * Each also carries the few values its result card prints (`card`), so that a results page reads no record.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-/** The kinds the search finds, in the order its results are grouped and its entries are kept. */
+/** The kinds the search finds, in the order its results are grouped and its entries are kept. Not the showrooms (D-118). */
 const AFOIDELI_SEARCH_KINDS = array(
 	'brand'      => 'brand',
 	'collection' => 'collection',
 	'product'    => 'product',
-	'showroom'   => 'showroom',
 );
 
 /** The address folder of each kind. */
@@ -29,7 +27,6 @@ const AFOIDELI_SEARCH_FOLDERS = array(
 	'brand'      => 'brands',
 	'collection' => 'collections',
 	'product'    => 'products',
-	'showroom'   => 'showrooms',
 );
 
 /** The separator of the parts of a line (lib/content/resolve/common.ts, LIST_SEPARATOR). */
@@ -164,19 +161,6 @@ function afoideli_search_entry( string $kind, array $record, string $lang, array
 				'finishes'   => count( $finishes ),
 			);
 			break;
-		default:
-			$address = array();
-			foreach ( (array) ( $record['address'][ $lang ] ?? array() ) as $line ) {
-				if ( is_string( $line ) && '' !== trim( $line ) ) {
-					$address[] = trim( $line );
-				}
-			}
-			$meta  = implode( ', ', $address );
-			$extra = '';
-			$card  = array(
-				'image'   => afoideli_search_image( $record['media']['card'] ?? null, $lang ),
-				'address' => $address,
-			);
 	}
 
 	$text = afoideli_search_haystack( $name, $meta, $extra, $more );

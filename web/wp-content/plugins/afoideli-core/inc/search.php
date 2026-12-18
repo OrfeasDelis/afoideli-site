@@ -5,7 +5,7 @@
  * entries exported on 11 December), which could never hold a record added after it.
  *
  * - The table `{prefix}afd_search` holds one row per record and language the import publishes: its kind, its place in
- *   the order of the results (brands, collections, products, showrooms, each in the catalogue's order), its name, its
+ *   the order of the results (brands, collections, products, each in the catalogue's order; not the showrooms, D-118), its name, its
  *   line, its address, its text as the search compares it (folded, and as a skeleton for codes) and the few values its
  *   result card prints. It is built by inc/search-build.php, like the listing tables: beside the build in use, checked,
  *   published by one write of the option `afd_search_state`. It is not a source: `wp afd search build --force` makes
@@ -28,8 +28,8 @@ require_once __DIR__ . '/search/entries.php';
 /** The shape of the search table. Rises when the table changes; the next build installs it again. */
 const AFOIDELI_SEARCH_DB_VERSION = '1';
 
-/** The revision of what an entry holds (inc/search/entries.php). Part of every build's fingerprint. */
-const AFOIDELI_SEARCH_ENGINE = 1;
+/** The revision of what an entry holds (inc/search/entries.php). Part of every build's fingerprint. 2: no showrooms (D-118). */
+const AFOIDELI_SEARCH_ENGINE = 2;
 
 /** The longest query read, in characters (the Node site's results page, MAX_QUERY_LENGTH). */
 const AFOIDELI_SEARCH_MAX_QUERY = 100;

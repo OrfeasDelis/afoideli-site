@@ -392,8 +392,9 @@ final class Afoideli_Verifier {
 
 	/**
 	 * The search table (D-116): its build is the one the records, the published pages, the categories and the synonyms
-	 * call for, and it holds every published collection, product and showroom of each language. A brand has no post to
-	 * compare with: tests/wp/suites/search.mjs finds every record of content/, brands included, by its name.
+	 * call for, it holds every published collection and product of each language, and nothing of a kind the search does
+	 * not find (the showrooms, D-118). A brand has no post to compare with: tests/wp/suites/search.mjs finds every
+	 * brand, collection and product of content/ by its name.
 	 */
 	private function search(): void {
 		global $wpdb;
@@ -411,8 +412,11 @@ final class Afoideli_Verifier {
 				$held[ $row->kind ][ $row->uid ][ $lang ] = true;
 			}
 		}
+		foreach ( array_diff( array_keys( $held ), array_keys( AFOIDELI_SEARCH_KINDS ) ) as $kind ) {
+			$this->errors[] = "search: the search holds entries of the kind {$kind}, which it does not find. Run wp afd search build --force.";
+		}
 		$missing = 0;
-		foreach ( array( 'collection', 'product', 'showroom' ) as $type ) {
+		foreach ( array( 'collection', 'product' ) as $type ) {
 			foreach ( $this->posts[ 'afd_' . $type ] ?? array() as $uid => $by_lang ) {
 				foreach ( $by_lang as $lang => $post ) {
 					if ( 'publish' === $post->post_status && in_array( $lang, $this->langs, true ) && ! isset( $held[ $type ][ $uid ][ $lang ] ) && ++$missing <= 20 ) {

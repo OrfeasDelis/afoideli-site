@@ -2,7 +2,7 @@
 /**
  * The site search's reading of words and its entries (the plugin's inc/search/, D-116), with no WordPress: the cases of
  * the Node site's own tests (tests/search/match.test.ts) on the same made-up document, and what an entry holds of a
- * brand, a collection, a product and a showroom.
+ * brand, a collection and a product, and that a showroom has none (D-118).
  */
 
 require_once AFOIDELI_CORE_DIR . '/inc/search/text.php';
@@ -123,9 +123,9 @@ return array(
 		afd_true( ! str_contains( $entry['hay'], 'gold' ) && ! str_contains( $entry['hay'], 'copper' ), 'a finish not documented, or an article sold apart, is not' );
 		afd_same( array( null, 2, 'isolated', 'Linea' ), array( $entry['card']['image'], $entry['card']['finishes'], $entry['card']['mode'], $entry['card']['collection'] ) );
 	},
-	'a showroom: its address as its line'                                    => function () use ( $afd_showroom, $afd_context ) {
-		$entry = afoideli_search_entry( 'showroom', $afd_showroom, 'el', $afd_context );
-		afd_same( array( 'Κολωνάκι', 'Κριεζώτου 7, 106 71 Αθήνα', '/showrooms/kolonaki' ), array( $entry['name'], $entry['meta'], $entry['href'] ) );
+	'a showroom has no entry: the search does not find the showrooms (D-118)' => function () use ( $afd_showroom, $afd_context ) {
+		afd_same( array( null, null ), array( afoideli_search_entry( 'showroom', $afd_showroom, 'el', $afd_context ), afoideli_search_entry( 'showroom', $afd_showroom, 'en', $afd_context ) ) );
+		afd_same( array( 'brand', 'collection', 'product' ), array_keys( AFOIDELI_SEARCH_KINDS ) );
 	},
 	'a record with no name or slug has no entry'                             => function () use ( $afd_context ) {
 		afd_same( null, afoideli_search_entry( 'product', array( 'id' => 'x', 'slug' => 'x' ), 'el', $afd_context ) );

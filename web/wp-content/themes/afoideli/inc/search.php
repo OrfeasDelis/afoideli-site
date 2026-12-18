@@ -18,12 +18,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** The results' kinds, the group each is drawn as, and the id of its heading. */
+/** The results' kinds, the group each is drawn as, and the id of its heading. The showrooms are not found (D-118). */
 const AFOIDELI_SEARCH_GROUPS = array(
 	'brand'      => array( 'grid' => '', 'heading' => 'search-brands' ),
 	'collection' => array( 'grid' => 'collections', 'heading' => 'search-collections' ),
 	'product'    => array( 'grid' => 'models', 'heading' => 'search-products' ),
-	'showroom'   => array( 'grid' => 'collections', 'heading' => 'search-showrooms' ),
 );
 
 /** A group's first cards, before «Εμφάνιση όλων» (the Node site's GROUP_FIRST). */
@@ -288,13 +287,9 @@ function afoideli_search_print_group( $lang, $kind, $entries, $total, $offset, $
 			$title  = afoideli_word( $lang, 'site.common.collections', $en ? 'Collections' : 'Συλλογές' );
 			$kicker = afoideli_search_count( $lang, $total, 'collections' );
 			break;
-		case 'product':
+		default:
 			$title  = afoideli_word( $lang, 'site.common.products', $en ? 'Products' : 'Προϊόντα' );
 			$kicker = afoideli_search_count( $lang, $total, 'products' );
-			break;
-		default:
-			$title  = afoideli_word( $lang, 'site.common.showrooms', 'Showrooms' );
-			$kicker = $total . ' ' . ( 1 === $total ? afoideli_word( $lang, 'site.common.showroom', 'Showroom' ) : $title );
 	}
 	$heading = '<div class="compact-heading fb-section-heading"><div><p class="kicker">' . esc_html( $kicker ) . '</p><h2 id="' . esc_attr( $group['heading'] ) . '">' . esc_html( $title ) . '</h2></div></div>';
 	$more    = '' === $next ? '' : '<p class="fb-search-more"><a class="ad-btn" href="' . esc_url( $next ) . '">' . esc_html( afoideli_search_more_label( $lang, $kind ) ) . '</a></p>';
@@ -343,13 +338,11 @@ function afoideli_search_more_label( $lang, $kind ) {
 			'brand'      => 'Περισσότερα brands',
 			'collection' => 'Περισσότερες συλλογές',
 			'product'    => 'Περισσότερα προϊόντα',
-			'showroom'   => 'Περισσότερα showrooms',
 		),
 		'en' => array(
 			'brand'      => 'More brands',
 			'collection' => 'More collections',
 			'product'    => 'More products',
-			'showroom'   => 'More showrooms',
 		),
 	);
 	return $labels[ 'en' === $lang ? 'en' : 'el' ][ $kind ];
@@ -382,7 +375,7 @@ function afoideli_search_print_brand( $lang, $entry, $index, $total ) {
 }
 
 /**
- * Prints the card of a collection, a product or a showroom, as the Node site's results page drew it: its picture (or
+ * Prints the card of a collection or a product, as the Node site's results page drew it: its picture (or
  * «Εικόνα σε αναμονή»), its save toggle, its brand line, its name as the link, its description or type, its facts.
  *
  * @param string    $lang  "el" or "en".
@@ -406,17 +399,13 @@ function afoideli_search_print_card( $lang, $entry, $eager, &$saves ) {
 		if ( array() === $facts && (int) ( $card['finishes'] ?? 0 ) > 0 ) {
 			$facts[] = afoideli_search_count( $lang, (int) $card['finishes'], 'finishes' );
 		}
-	} elseif ( 'collection' === $kind ) {
+	} else {
 		$line  = (string) ( $card['brand'] ?? '' );
 		$text  = '<p class="ad-card__desc">' . esc_html( (string) ( $card['summary'] ?? '' ) ) . '</p>';
 		$facts = array();
 		if ( (int) ( $card['products'] ?? 0 ) > 0 ) {
 			$facts[] = afoideli_search_count( $lang, (int) $card['products'], 'products' );
 		}
-	} else {
-		$line  = afoideli_word( $lang, 'site.common.showroom', 'Showroom' );
-		$text  = '<p class="ad-card__desc">' . esc_html( implode( ', ', array_filter( (array) ( $card['address'] ?? array() ), 'is_string' ) ) ) . '</p>';
-		$facts = array();
 	}
 
 	$save    = count( $saves );
@@ -438,11 +427,7 @@ function afoideli_search_print_card( $lang, $entry, $eager, &$saves ) {
 	} else {
 		echo '<div class="' . esc_attr( $ratio . ' ad-media--empty' ) . '" role="img" aria-label="' . esc_attr( $pending ) . '"><span class="ad-media__msg"><svg class="ad-icon ad-icon--sm" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.75 3.75h14.5v12.5H2.75z"></path><path d="M2.75 13.25l4-4 3.5 3.5 2.25-2.25 4.75 4.75"></path><circle cx="13" cy="7.25" r="1.25"></circle></svg>' . esc_html( $pending ) . '</span></div>';
 	}
-	if ( 'showroom' !== $kind ) {
-		echo '<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="' . esc_attr( afoideli_word( $lang, 'ds.save', 'en' === $lang ? 'Add to shortlist' : 'Προσθήκη στη λίστα επιλογών' ) . ': ' . $entry['name'] ) . '" data-afd="SaveToggle" data-afd-i="' . (int) $save . '"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13"></path></svg></button>';
-	} else {
-		array_pop( $saves );
-	}
+	echo '<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="' . esc_attr( afoideli_word( $lang, 'ds.save', 'en' === $lang ? 'Add to shortlist' : 'Προσθήκη στη λίστα επιλογών' ) . ': ' . $entry['name'] ) . '" data-afd="SaveToggle" data-afd-i="' . (int) $save . '"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13"></path></svg></button>';
 	echo '</div><div class="ad-card__body"><p class="ad-card__brand">' . esc_html( $line ) . '</p><h3 class="ad-card__name"><a href="' . esc_url( $href ) . '">' . esc_html( $entry['name'] ) . '</a></h3>' . $text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
 	if ( array() !== $facts ) {
 		echo '<ul class="ad-facts"><li>' . implode( '</li><li>', array_map( 'esc_html', $facts ) ) . '</li></ul>';

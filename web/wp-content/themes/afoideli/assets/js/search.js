@@ -66,7 +66,7 @@
   }
 
   const isSitePath = (value) => typeof value === "string" && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\");
-  const KINDS = ["brand", "collection", "product", "showroom"];
+  const KINDS = ["brand", "collection", "product"];
 
   /** The route's answer, checked at the boundary: every pick is a link on this site. */
   function parseAnswer(value) {
