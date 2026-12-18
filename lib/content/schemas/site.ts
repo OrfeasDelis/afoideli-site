@@ -34,9 +34,47 @@ export const SiteSettingsSchema = z.strictObject({
   seo: z.strictObject({ titleTemplate: Localized, description: Localized, image: ImageRef.nullable() }),
 });
 
+/**
+ * The frame's rules (D-119): what the WordPress theme's header menu and footer list, and in which order, written here so
+ * that the owner changes them by a pull request. `wp afd import` reads them with the taxonomy, the showroom records and
+ * the settings into the frame's prepared data. Every name is an id: a category of content/taxonomy/categories.json, a
+ * collection (whose card picture the menu shows beside its category), a page of FRAME_PAGES, a space, or the key of an
+ * interface word of the theme's messages (`words`). Labels are never typed here: a category's comes from the taxonomy,
+ * a showroom's from its record, every other word from the messages. The integrity pass holds the ids (integrity/frame.ts).
+ */
+export const FRAME_PAGES = ["home", "categories", "collections", "brands", "showrooms", "contact", "enquiry", "credits"] as const;
+const MessageKey = z.string().regex(/^[A-Za-z]+(?:\.[A-Za-z]+)+$/u, { error: "must be the dotted key of an interface word, such as ds.brands" });
+const FramePageLink = z.strictObject({ page: z.enum(FRAME_PAGES), words: MessageKey });
+const FrameFooterLink = z.union([
+  FramePageLink,
+  z.strictObject({ categories: z.literal(true) }),
+  z.strictObject({ showrooms: z.literal(true) }),
+  z.strictObject({ web: z.literal(true) }),
+]);
+export const FrameNavigationSchema = z.strictObject({
+  /** The categories in the order the menu, the footer and Home list them; one the taxonomy adds comes after, in its order. */
+  categories: z.array(LocalId).min(1),
+  /** The categories whose sub-categories have pages of their own, so the menu lists those that hold something. */
+  subPages: z.array(LocalId),
+  menu: z.strictObject({
+    /** The products panel's columns; a category no column names joins the last. */
+    columns: z.array(z.array(LocalId)).min(1),
+    /** For a category, the collection whose card picture the menu shows beside it. */
+    pictures: z.record(LocalId, LocalId),
+    allProducts: FramePageLink,
+    library: z.strictObject({ words: MessageKey, links: z.array(FramePageLink) }),
+    spaces: z.strictObject({ words: MessageKey, links: z.array(z.strictObject({ space: LocalId, words: MessageKey })) }),
+    showrooms: z.strictObject({ words: MessageKey }),
+    enquiry: FramePageLink,
+  }),
+  /** The footer's columns, each a title and its links: pages, every category, every showroom, the company's web address. */
+  footer: z.array(z.strictObject({ words: MessageKey, links: z.array(FrameFooterLink).min(1) })).min(1),
+});
+
 export const SiteNavigationSchema = z.strictObject({
   header: z.array(NavItem),
   footer: z.array(z.strictObject({ title: Localized, items: z.array(NavItem) })),
+  frame: FrameNavigationSchema.optional(),
 });
 
 /**
