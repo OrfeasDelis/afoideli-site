@@ -93,6 +93,10 @@ Prices, stock, delivery times, discounts and ratings; a maker's own filters; pie
 
 ## 2. How the page is laid out
 
+**Interaction update (D-122).** Provide the collection save and enquiry data together, including on the first visit. Clearing the last filter
+restores the original list even when an older response arrives later. A request for more pieces keeps the
+current cards on failure and moves focus to the first new piece on success.
+
 One template draws every page of this family: `inc/sanitary-collection.php`, `views/sanitary-collection.php`,
 `views/sanitary-collection-card.php`, `assets/css/sanitary-collection.css`, `assets/js/sanitary-collection.js`, with
 the plugin's mapping `inc/listing/families/sanitary-collection.php`. A new collection never brings a layout, a style or

@@ -58,7 +58,7 @@
   const brand = read(one(".sp-brand"));
   const model = {
     id: page.dataset.id || "",
-    kind: "product",
+    kind: "model",
     name: page.dataset.name || read(one(".sp-head h1")),
     brand: page.dataset.brand || brand,
     href: page.dataset.href || w.location.pathname,

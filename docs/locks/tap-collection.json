@@ -2,9 +2,9 @@
   "id": "tap-collection",
   "title": "Tap collection page",
   "state": "locked",
-  "version": 3,
+  "version": 4,
   "lockedOn": "2026-12-14",
-  "decision": "D-115",
+  "decision": "D-122",
   "specification": "docs/design/pages/TAP_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -170,7 +170,7 @@
     ]
   },
   "pins": {
-    "docs/locks/tap-collection.md": "e16db17b90bbb00cf86ec0e3dd61c0592d1f1a339f5798f413f2b5159bf0013f",
+    "docs/locks/tap-collection.md": "306f4c8d5a9998c64d5b7b67e6b002c51fe11b7ff0d83316fa514803953f3446",
     "docs/design/pages/TAP_COLLECTION.md": "d65b743ca6359cee62777f99eb73f829df5505395a2d576766e53abfd2347cb6",
     "web/wp-content/themes/afoideli/inc/tap-collection.php": "11f6a80cad8a64cb298238027fe3f566d62e325fc9574a4079155c7136009c98",
     "web/wp-content/themes/afoideli/views/tap-collection.php": "01b5e7de939ae52cf9a0730cb415006211be645e19a5ee032f2e4b8ee67eb001",
@@ -195,6 +195,12 @@
       "date": "2026-12-18",
       "decision": "D-115",
       "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
+    },
+    {
+      "version": 4,
+      "date": "2026-12-18",
+      "decision": "D-122",
+      "note": "immediate saves on the collection and individual model cards"
     }
   ]
 }

@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 2,
+  "version": 3,
   "lockedOn": "2026-12-18",
-  "decision": "D-120",
+  "decision": "D-122",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -13,6 +13,7 @@
       "web/wp-content/themes/afoideli/views/frame-footer.php",
       "web/wp-content/themes/afoideli/inc/frame.php",
       "web/wp-content/themes/afoideli/assets/css/menu.css",
+      "web/wp-content/themes/afoideli/assets/js/core.js",
       "web/wp-content/plugins/afoideli-core/inc/frame.php",
       "web/wp-content/plugins/afoideli-core/inc/frame-build.php",
       "web/wp-content/themes/afoideli/views/home.php",
@@ -44,16 +45,18 @@
       "tests/content/frame-navigation.test.ts",
       "tests/wp/suites/home.mjs",
       "tests/content/home-navigation.test.ts",
-      "tests/content/theme-pictures.test.ts"
+      "tests/content/theme-pictures.test.ts",
+      "tests/browser/mobile.mjs"
     ]
   },
   "pins": {
-    "docs/locks/frame.md": "24aee6897089bd994a9b358680a74d9e86f0ec6a3b0e2494002eb98ff04b852e",
-    "docs/design/pages/FRAME.md": "b92bf7b855763dbd005ddb0bcc41701d8940965e4f7e6f9c0ca69ef413a4a541",
+    "docs/locks/frame.md": "b345b24bac59729f3960962ac205b7c166b6e2dabf7f3983909f1af5538080db",
+    "docs/design/pages/FRAME.md": "8400bf26ef09ada40b7f28f13b5fbac8dae5dde1a7788f74fc08a48f72c9b695",
     "web/wp-content/themes/afoideli/views/frame-header.php": "0f1d29d931cd1f1b18900a73ec3d6e110a188f48652bd43a7f9c4577b7d201c6",
     "web/wp-content/themes/afoideli/views/frame-footer.php": "03b6392af1a7d8f51e97dc71b83a32eed55e5431526c956becd23de82f433954",
     "web/wp-content/themes/afoideli/inc/frame.php": "37e36f3df00169bbfbf75a008762e96fac8bcd69a7ca8d9793f3fc19b0b6113f",
-    "web/wp-content/themes/afoideli/assets/css/menu.css": "9671a29807d943dfc86192c58124634d32f2065f7245056cd773d650b07d8d74",
+    "web/wp-content/themes/afoideli/assets/css/menu.css": "7aca3868287d98bb48b49b559b5521d8c98634dc9feee16f3316f682abded0f2",
+    "web/wp-content/themes/afoideli/assets/js/core.js": "65c7ccbf7d5fbf8054815fadfccf5d6db23248fbeab02ce2ab3521e3b59a6b18",
     "web/wp-content/plugins/afoideli-core/inc/frame.php": "309d7027f0582dc8893cf6f7476b5d36cf70fbfe30997dba54e669acd4a37529",
     "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "08d127bfa43b43e8e00c262b7a3179f432ff3346910f49fa431611091553e14b",
     "web/wp-content/themes/afoideli/views/home.php": "1f6f3d5268b8a5b19e370426c5e161a26aad8339f18362936cbe72a5927b6340",
@@ -73,6 +76,12 @@
       "date": "2026-12-18",
       "decision": "D-120",
       "note": "the home page from the records"
+    },
+    {
+      "version": 3,
+      "date": "2026-12-18",
+      "decision": "D-122",
+      "note": "phone actions, immediate list feedback and reduced motion"
     }
   ]
 }

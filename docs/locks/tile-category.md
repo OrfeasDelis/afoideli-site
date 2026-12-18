@@ -108,6 +108,10 @@ this family also:
 
 ## 2. How the page is laid out
 
+**Interaction update (D-122).** Keep the visitor's place and focus in a long list of choices. Changing a filter or typing a new query
+invalidates older responses immediately. A single press for more cards adds one page and focuses its first
+card. Keep existing cards on failure and let the visitor retry.
+
 One template draws every page of the family. Its files, in the data file's `layout.files`:
 
 - `web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php`: the family's listing mapping

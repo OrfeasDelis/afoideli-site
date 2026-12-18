@@ -47,6 +47,9 @@
   let limit = pageSize;
   let view = 0;
   let filtered = false;
+  let revision = 0;
+  let refreshing = false;
+  let stale = false;
 
   // The two lists: each with its grid, its cards on the page, its total for the selection and its «Περισσότερα».
   const lists = ["collection", "product"].map((kind, i) => {
@@ -54,7 +57,7 @@
     const bottom = one(`.tcat-bottom[data-kind="${kind}"]`, panel);
     return {
       kind, panel, bottom, grid: one(".ad-grid", panel), link: one(".ad-btn", bottom), shown: one(".ad-caption", bottom),
-      of: bottom.dataset.of || "", cards: [], total: Number(one("span", tabs[i]).textContent) || 0, start: 0, filling: false
+      of: bottom.dataset.of || "", cards: [], total: Number(one("span", tabs[i]).textContent) || 0, start: 0, filling: null
     };
   });
   const [collections, products] = lists;
@@ -123,13 +126,17 @@
   // How many products show: the limit, never more than the list holds from where it starts.
   const wanted = () => Math.min(products.total - products.start, limit);
 
-  function showProducts() {
+  function showProducts(load = true) {
     const want = wanted();
     products.cards.forEach((card, i) => { card.node.hidden = i >= want; });
     products.bottom.hidden = products.total === 0;
-    products.link.hidden = products.start + limit >= products.total;
-    products.shown.textContent = (products.start + Math.min(Math.max(want, 0), products.cards.length)) + " " + products.of + " " + products.total;
-    if (want > products.cards.length) fill(products);
+    const shown = products.start + Math.min(Math.max(want, 0), products.cards.length);
+    products.link.hidden = shown >= products.total;
+    products.shown.textContent = shown + " " + products.of + " " + products.total;
+    if (load && !refreshing && !stale && want > products.cards.length) {
+      if (!products.filling) products.filling = fill(products);
+      return products.filling;
+    }
   }
   function showCollections() {
     collections.cards.forEach(card => { card.node.hidden = false; });
@@ -140,16 +147,17 @@
 
   // Appends the next batch of a list until it holds what it should show (for the collections: the next batch asked).
   async function fill(list, more = false) {
-    if (list.filling) return;
-    list.filling = true;
+    const current = revision;
     list.grid.setAttribute("aria-busy", "true");
+    let broken = false;
     try {
       while ((list === products ? wanted() > list.cards.length : more) && list.start + list.cards.length < list.total) {
         more = false;
         const answer = await client.ask({ ...selection(), views: list.kind, offset: list.start + list.cards.length, limit: batch }, "more-" + list.kind);
-        const part = answer && answer.views && answer.views[list.kind];
-        if (!part || !part.count) break;
-        const { nodes, saves } = received(part.html);
+        if (current !== revision) return;
+        const part = answer?.views?.[list.kind];
+        const { nodes, saves } = received(part?.html || "");
+        if (!nodes.length) throw new Error("Empty listing batch");
         for (const node of nodes) {
           node.hidden = list === products;
           list.grid.append(node);
@@ -157,12 +165,16 @@
         }
       }
     } catch {
-      count.textContent = failed;
+      broken = true;
     }
-    list.filling = false;
+    if (current !== revision) return;
+    list.filling = null;
     list.grid.removeAttribute("aria-busy");
-    if (list === products) showProducts();
-    else showCollections();
+    if (list === products) {
+      limit = Math.min(limit, Math.max(pageSize, products.cards.length));
+      showProducts(false);
+    } else showCollections();
+    if (broken) count.textContent = list.shown.textContent = failed;
     remember();
   }
 
@@ -189,9 +201,19 @@
 
   // Asks the server for the selection's cards and totals; both lists start again from their first card. Stale answers
   // never arrive here (the client drops them).
-  async function refresh() {
+  async function refresh(typing = false) {
+    // Invalidate pending batches and prior searches on input, before the next request goes out.
+    const current = ++revision;
+    refreshing = true;
+    for (const list of lists) {
+      list.filling = null;
+      list.grid.setAttribute("aria-busy", "true");
+    }
+    if (typing) {
+      client.later("query", () => { if (current === revision) refresh(); });
+      return;
+    }
     const picked = selection();
-    for (const list of lists) list.grid.setAttribute("aria-busy", "true");
     let answer = null;
     let broken = false;
     try {
@@ -199,8 +221,10 @@
     } catch {
       broken = true;
     }
-    if (!answer && !broken) return false;
+    if (current !== revision || (!answer && !broken)) return false;
+    refreshing = false;
     for (const list of lists) list.grid.removeAttribute("aria-busy");
+    stale = broken;
     if (broken) {
       empty.textContent = failed;
       empty.hidden = false;
@@ -223,7 +247,6 @@
   function update(reset = true) {
     if (reset) limit = pageSize;
     drawChips();
-    for (const list of lists) list.grid.setAttribute("aria-busy", "true");
     return refresh();
   }
 
@@ -237,7 +260,6 @@
   function loadSeries() {
     if (!series || seriesLoaded) return seriesLoaded;
     seriesLoaded = (async () => {
-      const chosen = series.value;
       const options = [];
       let total = Infinity;
       while (options.length < total) {
@@ -247,6 +269,7 @@
         if (!answer.group.choices.length) break;
         options.push(...answer.group.choices);
       }
+      const chosen = series.value;
       const first = series.options[0];
       series.replaceChildren(first, ...options.map(choice => new Option(choice.text, String(choice.id))));
       series.value = chosen;
@@ -303,8 +326,7 @@
       if (query.value.trim()) view = 1;
       limit = pageSize;
       drawChips();
-      for (const list of lists) list.grid.setAttribute("aria-busy", "true");
-      client.later("query", refresh);
+      refresh(true);
       return;
     }
     update();
@@ -322,38 +344,32 @@
     tabFocus();
   });
 
-  // «Περισσότερα προϊόντα» is the link to the next page of the list. Here it shows the next twelve in place.
-  async function moreProducts(event) {
-    event.preventDefault();
-    const from = limit;
-    limit += pageSize;
-    showProducts();
-    if (wanted() > products.cards.length) await fill(products);
-    const first = products.cards[from];
-    if (first) {
-      first.link.focus();
-      first.link.scrollIntoView({ block: "center" });
-    }
-    count.textContent = products.shown.textContent;
-    remember();
-  }
-  // «Περισσότερες συλλογές», where the page has more collections than one batch: the next batch in place.
-  async function moreCollections(event) {
-    event.preventDefault();
-    const from = collections.cards.length;
-    await fill(collections, true);
-    const first = collections.cards[from];
-    if (first) {
-      first.link.focus();
-      first.link.scrollIntoView({ block: "center" });
-    }
-    count.textContent = collections.shown.textContent;
-  }
-  for (const [list, run] of [[products, moreProducts], [collections, moreCollections]]) {
+  // Wait for the same batch the grid started. Reveal the first added card only if its view is still active.
+  for (const list of lists) {
+    const more = async event => {
+      event.preventDefault();
+      if (refreshing || list.filling) return;
+      if (stale) return refresh();
+      const current = revision;
+      const from = list === products ? limit : list.cards.length;
+      if (list === products) {
+        limit += pageSize;
+        await showProducts();
+      } else {
+        list.filling = fill(list, true);
+        await list.filling;
+      }
+      if (current !== revision || list !== lists[view] || !list.cards[from]) return;
+      const first = list.cards[from];
+      first.link.focus({ preventScroll: true });
+      first.node.scrollIntoView({ block: "nearest", behavior: "instant" });
+      count.textContent = list.shown.textContent;
+      remember();
+    };
     list.link.setAttribute("role", "button");
-    list.link.addEventListener("click", run);
+    list.link.addEventListener("click", more);
     list.link.addEventListener("keydown", event => {
-      if (event.key === " ") run(event);
+      if (event.key === " ") more(event);
     });
   }
 
@@ -401,11 +417,22 @@
     } else {
       render();
     }
+    const current = revision;
     limit = Math.max(pageSize, Number(saved.limit) || pageSize);
-    if (Number(saved.collections) > collections.cards.length) await fill(collections, true);
-    render();
-    if (wanted() > products.cards.length) await fill(products);
-    if (saved.y) window.scrollTo(0, saved.y);
+    while (Number(saved.collections) > collections.cards.length && collections.cards.length + collections.start < collections.total) {
+      const before = collections.cards.length;
+      collections.filling = fill(collections, true);
+      await collections.filling;
+      if (current !== revision) return;
+      if (collections.cards.length === before) break;
+    }
+    await showProducts();
+    if (saved.y) {
+      // Card labels can reflow as the local typeface arrives.
+      await document.fonts?.ready;
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      if (current === revision) window.scrollTo({ top: saved.y, behavior: "instant" });
+    }
   }
 
   root.classList.add("is-ready");

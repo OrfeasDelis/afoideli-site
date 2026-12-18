@@ -260,7 +260,7 @@ function afoideli_sancol_page( $hit, $request ) {
 			return array(
 				'main'    => afoideli_family_view( 'sanitary-collection', array( 'afoideli_sancol' => $model ) ),
 				'head'    => afoideli_sancol_head( $model, $frame ),
-				'islands' => $model['islands'],
+				'islands' => (object) $model['islands'],
 				'query'   => '',
 			);
 		}

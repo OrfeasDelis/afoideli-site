@@ -98,6 +98,10 @@ this family also:
 
 ## 2. How the page is laid out
 
+**Interaction update (D-122).** A new code, finish or filter supersedes earlier responses even during the typing pause. Ignore repeated
+requests for the same pending batch. Keep cards on a failed load and allow an explicit retry. Focus the first
+new model when it arrives.
+
 One template draws the page. Its files, in the data file's `layout.files`:
 
 - `web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php`: the family's listing mapping (D-104,

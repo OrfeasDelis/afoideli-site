@@ -2,9 +2,9 @@
   "id": "search",
   "title": "Site search",
   "state": "locked",
-  "version": 1,
+  "version": 2,
   "lockedOn": "2026-12-18",
-  "decision": "D-118",
+  "decision": "D-122",
   "specification": "docs/design/pages/SEARCH.md",
   "records": null,
   "layout": {
@@ -36,7 +36,7 @@
     ]
   },
   "pins": {
-    "docs/locks/search.md": "f3089d215ce2183d5e975dc78e1b5f199fbd5bd3a39932fe467ad76509776a5b",
+    "docs/locks/search.md": "126f89f60ba3b82bd178cf27d2c1024016493f5d26708a89af03604bf8353d0f",
     "docs/design/pages/SEARCH.md": "a2caa1c7e230d92babe21624441da213ac463e78c6899d2623547a2b3d78272f",
     "web/wp-content/plugins/afoideli-core/inc/search/entries.php": "140d2ab49eb1cbaeffdfafbe26580d25ddc0a15a5736480c2780354b6ef79a5d",
     "web/wp-content/themes/afoideli/inc/search.php": "f3382acadea41394f76bfd3bfa5a65b043efe949bb0110cd5d6cca08f32679ec",
@@ -48,6 +48,12 @@
       "date": "2026-12-18",
       "decision": "D-118",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-18",
+      "decision": "D-122",
+      "note": "clear superseded picks immediately and respect text composition"
     }
   ]
 }

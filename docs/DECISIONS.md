@@ -9,6 +9,27 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-122 · 2026-12-18 · Phone actions, saved selections and catalogue controls
+
+The owner asked for a site-wide phone pass on transitions, selections and the visibility and reach of the main
+actions. He authorised the build and the pins in one review branch, in his words, “Yes, implement, test and update
+the locks in a build PR”. The merge stays with him. The choices below are the build's, **awaiting the owner**.
+
+This amends the phone layout and interaction rules of D-119 and D-120, the picks of D-118 and the catalogue
+families pinned by D-115. The earlier rules still govern the records, order of content, publishing and budgets.
+
+- Keep the catalogue's saved list as the way to gather choices for a showroom. Use the existing save and request
+  controls together at the foot of the product on phones. Show the selected finishes or code there. Keep the
+  actions inside the product or the selected tile range, clear of the form and unrelated items. See
+  `docs/design/pages/FRAME.md` for the precise limits and the no-script and wide layouts.
+- Save the exact model or configuration immediately, even before interface text arrives. Keep the choice on
+  reload even when a photograph is absent. Carry the saved choices into Contact without submitting the request.
+- Make the phone header, list, search and menu easier to tap and quicker to open. Respect reduced motion.
+  Discard superseded search and filter results. Keep position in long filters and move focus to added results.
+  A failed page fetch can be retried explicitly.
+- Pin the shared script with the frame. Record each family's use of the shared controls in its own lock.
+  No checkout, new service, new data fields or deployment is part of this decision.
+
 ## D-120 · 2026-12-18 · The home page drawn from the records: `/` and `/en/` leave the pack
 
 **Decided by the owner**, 18 December 2026. His brief: "Three pieces, chosen from the audit of 17 December 2026: 1.

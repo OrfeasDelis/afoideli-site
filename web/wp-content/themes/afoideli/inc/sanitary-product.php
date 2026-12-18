@@ -964,7 +964,7 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 			'variant' => 'secondary',
 			'item'    => array(
 				'id'    => $uid,
-				'kind'  => 'product',
+				'kind'  => 'model',
 				'name'  => $line,
 				'brand' => $brand['name'],
 				'href'  => $path,
@@ -976,7 +976,7 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 		$saves[] = array(
 			'item' => array(
 				'id'    => $piece['id'],
-				'kind'  => 'product',
+				'kind'  => 'model',
 				'name'  => '' !== $piece['title'] ? $piece['title'] : $piece['name'],
 				'brand' => $piece['brand'],
 				'href'  => $piece['path'],

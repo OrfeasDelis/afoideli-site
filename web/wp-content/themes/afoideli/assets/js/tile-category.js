@@ -27,6 +27,10 @@
   const words = { of: root.dataset.of || " / ", columns: root.dataset.columns || "", remove: root.dataset.remove || "", failed: root.dataset.failed || "" };
   const client = AFD.listing(root);
   const batch = Number(root.dataset.batch) || 24;
+  // A filter edit supersedes every pending batch immediately, including while typing is debounced.
+  let revision = 0;
+  let refreshing = false;
+  let stale = false;
   const sheet = one("#criteria");
   const query = one("#query");
   const active = one(".tiles-active");
@@ -116,6 +120,8 @@
   // The choices of a group, as the server lists them for the selection: the values the other groups leave possible,
   // and the chosen ones of this group. A long list arrives in pieces as it is scrolled.
   function drawChoices(f, group, add) {
+    const focused = !add && f.list.contains(document.activeElement) ? document.activeElement : null;
+    const top = f.list.scrollTop;
     if (!add) {
       f.list.replaceChildren();
       f.loaded = 0;
@@ -135,14 +141,27 @@
     f.loaded += group.choices.length;
     f.total = group.total;
     f.empty.hidden = f.loaded > 0;
+    if (focused) {
+      const match = all("input", f.list).find(input => input.value === focused.value);
+      (match || f.search || f.button).focus({ preventScroll: true });
+      f.list.scrollTop = top;
+    }
   }
   const opened = () => filters.find(f => !f.body.hidden);
   async function loadChoices(f, add = false) {
+    if (f.body.hidden || (add && f.list.hasAttribute("aria-busy"))) return;
+    const current = revision;
+    const find = f.search?.value.trim() || "";
+    const request = f.request = {};
+    f.list.setAttribute("aria-busy", "true");
     try {
-      const answer = await client.ask({ ...selection(), group: f.key, find: f.search?.value.trim() || "", goff: add ? f.loaded : 0 }, "group");
-      if (answer && answer.group && answer.group.key === f.key) drawChoices(f, answer.group, add);
+      const answer = await client.ask({ ...selection(), group: f.key, find, goff: add ? f.loaded : 0 }, "group-" + f.key);
+      if (current !== revision || f.request !== request || find !== (f.search?.value.trim() || "")) return;
+      if (answer?.group?.key === f.key) drawChoices(f, answer.group, add);
     } catch {
-      status.textContent = words.failed;
+      if (current === revision && f.request === request) status.textContent = words.failed;
+    } finally {
+      if (f.request === request) f.list.removeAttribute("aria-busy");
     }
   }
   function countChosen() {
@@ -191,7 +210,7 @@
   // How many cards a view shows: whole rows, at least one step, never more than the list holds from where it starts.
   const wanted = v => Math.min(v.total - v.start, Math.max(v.step, Math.ceil(v.limit / v.columns) * v.columns));
 
-  function showPage(v) {
+  function showPage(v, load = true) {
     // Round up to full rows without changing the amount requested by Load more.
     const want = wanted(v);
     v.shown = Math.min(want, v.cards.length);
@@ -201,31 +220,39 @@
     v.link.hidden = left <= v.shown;
     one("span", v.more).textContent = (v.start + v.shown) + words.of + v.total;
     // The rest of what this view should show is not on the page yet: ask for it.
-    if (want > v.cards.length) fill(v);
+    if (load && !refreshing && !stale && want > v.cards.length) {
+      if (!v.filling) v.filling = fill(v);
+      return v.filling;
+    }
   }
 
   // Appends the next cards of a view until it holds what it should show.
   async function fill(v) {
-    if (v.filling) return;
-    v.filling = true;
+    const current = revision;
     v.grid.setAttribute("aria-busy", "true");
+    let broken = false;
     try {
       while (wanted(v) > v.cards.length && v.start + v.cards.length < v.total) {
         const answer = await client.ask({ ...selection(), views: v.kind, offset: v.start + v.cards.length, limit: batch }, "more-" + v.kind);
-        const part = answer && answer.views && answer.views[v.kind];
-        if (!part || !part.count) break;
-        for (const node of client.nodes(part.html)) {
+        if (current !== revision) return;
+        const part = answer?.views?.[v.kind];
+        const nodes = part?.count ? client.nodes(part.html) : [];
+        if (!nodes.length) throw new Error("Empty listing batch");
+        for (const node of nodes) {
           node.hidden = true;
           v.grid.append(node);
           v.cards.push(readCard(node));
         }
       }
     } catch {
-      status.textContent = words.failed;
+      broken = true;
     }
-    v.filling = false;
+    if (current !== revision) return;
+    v.filling = null;
     v.grid.removeAttribute("aria-busy");
-    showPage(v);
+    // Keep the link as the retry action instead of recursively asking again after an error.
+    showPage(v, false);
+    if (broken) status.textContent = one("span", v.more).textContent = words.failed;
     remember();
   }
 
@@ -278,20 +305,34 @@
   // Asks the server for the selection's cards and totals, and for the open group's choices with them. The lists start
   // again from their first card. Stale answers never arrive here (the client drops them).
   let filtered = false;
-  async function refresh() {
+  async function refresh(changed, typing = false) {
+    const current = ++revision;
+    refreshing = true;
+    for (const v of views) {
+      v.filling = null;
+      v.grid.setAttribute("aria-busy", "true");
+    }
+    if (typing) {
+      client.later("query", () => { if (current === revision) refresh(); });
+      return;
+    }
     const picked = selection();
     const open = opened();
-    for (const v of views) v.grid.setAttribute("aria-busy", "true");
+    const find = open?.search?.value.trim() || "";
+    // The open group is constrained by the other groups only. Keep its loaded rows and keyboard focus.
+    const group = open && (open !== changed || find) ? open.key : "";
     let answer = null;
     let failed = false;
     try {
       answer = await client.ask({ ...picked, views: views.map(v => v.kind), offset: 0, limit: batch,
-        group: open ? open.key : "", find: open?.search?.value.trim() || "" });
+        group, find });
     } catch {
       failed = true;
     }
-    if (!answer && !failed) return false;
+    if (current !== revision || (!answer && !failed)) return false;
+    refreshing = false;
     for (const v of views) v.grid.removeAttribute("aria-busy");
+    stale = failed;
     if (failed) {
       one("p", empty).textContent = words.failed;
       empty.hidden = false;
@@ -308,7 +349,9 @@
       v.start = 0;
       v.limit = 0;
     }
-    if (open && answer.group) drawChoices(open, answer.group, false);
+    if (open && answer.group && !open.body.hidden && find === (open.search?.value.trim() || "")) {
+      drawChoices(open, answer.group, false);
+    }
     render();
     return true;
   }
@@ -329,9 +372,9 @@
     countChosen();
   }
 
-  function update() {
+  function update(changed) {
     drawChips();
-    return refresh();
+    return refresh(changed);
   }
 
   function select(v) {
@@ -352,15 +395,16 @@
     v.link.setAttribute("role", "button");
     const more = async event => {
       event.preventDefault();
+      if (refreshing || v.filling) return;
+      if (stale) return refresh();
       const from = v.shown;
-      v.limit = v.shown + v.step;
-      showPage(v);
-      if (wanted(v) > v.cards.length) await fill(v);
+      const current = revision;
+      v.limit = from + v.step;
+      await showPage(v);
+      if (current !== revision || v !== view || !v.cards[from]) return;
       const next = v.cards[from];
-      if (next) {
-        next.link.focus({ preventScroll: true });
-        next.node.scrollIntoView({ block: "start" });
-      }
+      next.link.focus({ preventScroll: true });
+      next.node.scrollIntoView({ block: "nearest", behavior: "instant" });
       status.textContent = v.name + " " + one("span", v.more).textContent;
       remember();
     };
@@ -433,13 +477,12 @@
     const id = Number(event.target.value);
     if (event.target.checked) chosen[f.key].set(id, one("span", event.target.closest(".ad-check")).textContent);
     else chosen[f.key].delete(id);
-    update();
+    update(f);
   });
   // Typing waits a moment before it asks; the chip follows the field at once.
   query?.addEventListener("input", () => {
     drawChips();
-    for (const v of views) v.grid.setAttribute("aria-busy", "true");
-    client.later("query", refresh);
+    refresh(null, true);
   });
   // Enter in the name field closes the sheet. Its default is held back: focus returns to the button that opened the
   // sheet, and the same key would press it and open the sheet again (as it does on the proposal's page).
@@ -526,12 +569,17 @@
     } else {
       render();
     }
+    const current = revision;
     await Promise.all(views.map((v, index) => {
       v.limit = Math.max(0, Number(saved.limits?.[index]) || 0);
-      showPage(v);
-      return wanted(v) > v.cards.length ? fill(v) : null;
+      return showPage(v);
     }));
-    if (saved.y) window.scrollTo(0, saved.y);
+    if (saved.y) {
+      // Card labels can reflow as the local typeface arrives.
+      await document.fonts?.ready;
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      if (current === revision) window.scrollTo({ top: saved.y, behavior: "instant" });
+    }
   }
 
   root.classList.add("ready");
