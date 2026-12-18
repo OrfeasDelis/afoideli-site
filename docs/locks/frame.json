@@ -1,0 +1,78 @@
+{
+  "id": "frame",
+  "title": "The frame",
+  "state": "locked",
+  "version": 2,
+  "lockedOn": "2026-12-18",
+  "decision": "D-120",
+  "specification": "docs/design/pages/FRAME.md",
+  "records": null,
+  "layout": {
+    "files": [
+      "web/wp-content/themes/afoideli/views/frame-header.php",
+      "web/wp-content/themes/afoideli/views/frame-footer.php",
+      "web/wp-content/themes/afoideli/inc/frame.php",
+      "web/wp-content/themes/afoideli/assets/css/menu.css",
+      "web/wp-content/plugins/afoideli-core/inc/frame.php",
+      "web/wp-content/plugins/afoideli-core/inc/frame-build.php",
+      "web/wp-content/themes/afoideli/views/home.php",
+      "web/wp-content/themes/afoideli/inc/home.php",
+      "web/wp-content/themes/afoideli/assets/css/home.css",
+      "web/wp-content/themes/afoideli/assets/js/home.js"
+    ],
+    "slots": []
+  },
+  "fields": [],
+  "collect": [],
+  "publish": {
+    "requires": []
+  },
+  "page": {
+    "type": "editorial",
+    "initial": [
+      "the skip link, the header (the light one on the home), the opening main",
+      "the footer with every category, library page and showroom as plain links, the drawer and the toast",
+      "the config's address of the menu's data",
+      "on the home: its five sections, its islands, the first opener photograph with srcset and fetchpriority high, preloaded by imagesrcset"
+    ],
+    "onDemand": [
+      "the menu's data and the enquiry contacts, from GET /wp-json/afd/v1/frame, once, when the menu is first opened",
+      "on the home: every other picture, lazily; no brand logo is preloaded"
+    ],
+    "tests": [
+      "tests/wp/suites/frame.mjs",
+      "tests/content/frame-navigation.test.ts",
+      "tests/wp/suites/home.mjs",
+      "tests/content/home-navigation.test.ts",
+      "tests/content/theme-pictures.test.ts"
+    ]
+  },
+  "pins": {
+    "docs/locks/frame.md": "24aee6897089bd994a9b358680a74d9e86f0ec6a3b0e2494002eb98ff04b852e",
+    "docs/design/pages/FRAME.md": "b92bf7b855763dbd005ddb0bcc41701d8940965e4f7e6f9c0ca69ef413a4a541",
+    "web/wp-content/themes/afoideli/views/frame-header.php": "0f1d29d931cd1f1b18900a73ec3d6e110a188f48652bd43a7f9c4577b7d201c6",
+    "web/wp-content/themes/afoideli/views/frame-footer.php": "03b6392af1a7d8f51e97dc71b83a32eed55e5431526c956becd23de82f433954",
+    "web/wp-content/themes/afoideli/inc/frame.php": "37e36f3df00169bbfbf75a008762e96fac8bcd69a7ca8d9793f3fc19b0b6113f",
+    "web/wp-content/themes/afoideli/assets/css/menu.css": "9671a29807d943dfc86192c58124634d32f2065f7245056cd773d650b07d8d74",
+    "web/wp-content/plugins/afoideli-core/inc/frame.php": "309d7027f0582dc8893cf6f7476b5d36cf70fbfe30997dba54e669acd4a37529",
+    "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "08d127bfa43b43e8e00c262b7a3179f432ff3346910f49fa431611091553e14b",
+    "web/wp-content/themes/afoideli/views/home.php": "1f6f3d5268b8a5b19e370426c5e161a26aad8339f18362936cbe72a5927b6340",
+    "web/wp-content/themes/afoideli/inc/home.php": "6d4fb94223098f9702cc1c5dd370144a21208b953e2a7d2a1ba61873fb73c422",
+    "web/wp-content/themes/afoideli/assets/css/home.css": "00a3c4848815a12ca3a73242fb0f17cf51ecf04fa98e2406430387ed85e9144a",
+    "web/wp-content/themes/afoideli/assets/js/home.js": "b85e085ee7e5b891056e074816c21c6e8438cba87c0bc51483b9433e1e1d7208"
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-18",
+      "decision": "D-119",
+      "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-18",
+      "decision": "D-120",
+      "note": "the home page from the records"
+    }
+  ]
+}

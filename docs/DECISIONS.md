@@ -93,6 +93,132 @@ Every lock is pinned again on this entry: `tile-collection` (which also pins the
 widths too, after its own pull request (#67, D-118) was merged into this branch: its store pictures' address now comes
 from `afoideli_family_media_base()`, the same address on the site.
 
+## D-120 · 2026-12-18 · The home page drawn from the records: `/` and `/en/` leave the pack
+
+**Decided by the owner**, 18 December 2026. His brief: "Three pieces, chosen from the audit of 17 December 2026: 1.
+The frame (header, menu, footer) drawn from the records, not the pack. 2. The home page drawn from the records, not the
+pack. 3. Responsive pictures: several widths per picture, srcset and sizes. The look stays exactly as it is today. No
+designer step: I want these pages kept as they stand (docs/page-workflow.md, step 1, last paragraph)." On locked
+families: "This touches locked families: I approve pinning those locks again under a new decision." Asked (c) about
+the proposed threads and the menu's order, columns and spaces written into `content/site/navigation.json`, he answered
+at 19:32 Athens time: "c) whatever you think is best". This entry is the second piece, on the branch
+`home-from-records`, built on D-118 and D-119 (it contains their branches). The choices below are the session's under
+that delegation, each **awaiting the owner**.
+
+1. **The rules in `navigation.json`.** `content/site/navigation.json` gains `home`: the opener's five worlds (a
+   category, with the theme's photograph and the key of its description, or with neither to show the category's own
+   picture), the owner's seventeen brands in his order, the four spaces with their categories, and the picture of a
+   category that holds nothing (the enclosures', with its size, description and crop). They are the Node site's code,
+   carried as it was (`components/templates/home/HomePage.tsx` WORLDS, `components/pages/brands.ts` NAMES,
+   `spaces.ts` SPACES, `categories.ts` WEB_PHOTOS). The only text it holds is three brand names no record has
+   (Quadro, Nicolazzi, Ceràmica Ferrés, beside the fourteen that also have records) and the enclosures picture's
+   description in both languages, each verbatim from the pack's home; every other word is a key of the theme's
+   messages. Its schema is `HomeNavigationSchema` (`lib/content/schemas/site.ts`, optional; `schema/` does not change);
+   `npm run content:check` holds the categories it names (rule `home`, `lib/content/integrity/home.ts`);
+   `tests/content/home-navigation.test.ts` holds its pictures to `public/` and its words to the messages. Only the
+   enclosures picture is carried of WEB_PHOTOS: it is the one the pack's home showed (the other five categories now
+   hold records).
+2. **Prepared at import, with the frame's.** The plugin's frame builder (`inc/frame-build.php`, engine 2, plugin
+   0.9.0 unchanged) prepares the home's part of the option `afd_frame` in both languages, by the frame's fingerprint
+   rule, the brand records added to it, so `wp afd verify` and `wp afd frame status` fail while it is stale. A request
+   reads that option and never a record. The rules that stay code, from the Node site: a category holds something
+   when a collection or product of it is published in the language; those that hold something come first in the
+   frame's order, the rest after, each leading to `/contact?type=info&category=<id>#enquiry` (`categoryEntries`); a
+   category's line is the brands of its published collections and of its published products of no collection, in the
+   line of brands' order (`categoryBrandLine`); its picture is the card of the collection `frame.menu.pictures` names
+   (the pilots the pack's home showed, as the menu shows them), else its first published collection's card in the
+   listings' order (`order`, Greek name with case and accents set aside, id) whose rights are cleared, else its first
+   product's (`getCategoryPhotograph`); a space's picture is the first of its categories' own pictures by that rule
+   **without** the menu's choice, and its line its first three categories (`spaceTiles`): this is how the pack's
+   home of 11 December has them (Μπάνιο shows APP, not Itaca); the line of brands is the owner's then every other
+   brand record in the listings' order, linked where the brand has a record, its logo drawn where the theme holds
+   `assets/img/brands/<id>.svg|png|webp` and the record does not say `logo.onInk: false` (`linkedBrands`,
+   `inkLogos`); the counts are the published showrooms, the categories and the brands shown.
+3. **Drawn by the theme.** `inc/home.php` and `views/home.php` print the home in the pack's markup and its address
+   tokens, as a page record of the pack's shape that `views/pack-page.php` prints as before, with the frame's light
+   header. `afoideli_pack_page()` answers the key `/` with it and `afoideli_pack_has()` holds `/` for every language
+   the site speaks: the pack's `/` record is no longer read; the pack's files are not edited. Its head keeps the
+   pack's: the company's name as the title, the canonical and three language links, no description of its own, so the
+   plugin's `inc/business.php` prints the description, Open Graph and the business's JSON-LD once (D-117).
+4. **Nothing looks different; what differs on purpose.** The home's HTML is the pack's byte for byte after whitespace
+   in both languages, and its islands key for key, but for the opener's photographs: the four theme photographs are
+   made in 640, 960, 1280 and 1600 pixels besides the original, same crop (`scripts/theme-pictures.mjs`, which also
+   writes `assets/pictures.json`, their sizes, and copies them into `public/`, held identical, D-117), and printed
+   with `srcset`, `sizes="100vw"`, `width` and `height`, the first with `fetchpriority="high"`, the rest lazy as
+   before. The head preloads that first photograph by `imagesrcset`/`imagesizes` (`inc/head.php` passes them on) and
+   no longer the eight to ten brand logos, which lie far below the first screen; the Greek white logo stays
+   preloaded. The catalogue's pictures keep one file each until D-121.
+5. **The frame's lock**, `docs/locks/frame.md`, gains the home: its files (`views/home.php`, `inc/home.php`,
+   `assets/css/home.css`, `assets/js/home.js`), its sections, what it collects and how it loads, its tests
+   (`tests/wp/suites/home.mjs`); it is pinned again (version 2). Its specification is `docs/design/pages/HOME.md`.
+
+**Awaiting the owner:** the rules of point 1 as written; the space pictures by the Node site's rule rather than the
+menu's pilots (point 2), which keeps the pack's look; the three names and the one description carried verbatim into
+`navigation.json` (point 1). For his notice, unchanged here: `assets/js/home.js` holds its own Greek and English
+sentences for «Υπηρεσίες» and the showrooms' block, which it draws over the two sections the server sends (not in any
+record or message); `core.js` keeps an unused word for a search pick of kind "showroom" (D-118, point 5), and the menu
+panel's two group titles are written in `core.js` (D-119). `npm run preview` still shows the pack's home record: it
+does not build the home from the records.
+
+## D-119 · 2026-12-18 · The frame drawn from the records: header, menu and footer leave the pack
+
+**Decided by the owner**, 18 December 2026. His brief: "Three pieces, chosen from the audit of 17 December 2026: 1.
+The frame (header, menu, footer) drawn from the records, not the pack. 2. The home page drawn from the records, not the
+pack. 3. Responsive pictures: several widths per picture, srcset and sizes. The look stays exactly as it is today. No
+designer step: I want these pages kept as they stand (docs/page-workflow.md, step 1, last paragraph)." On locked
+families: "This touches locked families: I approve pinning those locks again under a new decision." Asked (c) about
+the proposed threads and the menu's order, columns and spaces written into `content/site/navigation.json`, he answered
+at 19:32 Athens time: "c) whatever you think is best". This entry is the first piece, on the branch
+`frame-from-records`. The choices below are the session's under that delegation, each **awaiting the owner**.
+
+1. **The rules in `navigation.json`.** `content/site/navigation.json` gains `frame`: the categories' order, the
+   categories whose sub-categories have pages, the menu's four columns, the collection whose card picture the menu
+   shows for each category, the library's links, the four spaces, the menu's showrooms and enquiry, and the footer's
+   four columns. They are the Node site's rules (`components/pages/nav.ts` NAV_ORDER, PANEL_COLUMNS,
+   SUB_PAGE_CATEGORIES; `spaces.ts`; `shell-data.ts`), and the pictures the pack's design build chose
+   (`docs/design/PILOTS.md`), carried as they were. It names ids, page names and the keys of interface words only: a
+   category's label comes from the taxonomy, a showroom's from its record, every other word from the theme's
+   messages. Its schema is `FrameNavigationSchema` (`lib/content/schemas/site.ts`, optional, so the record schemas and
+   `schema/VERSION` do not change); `npm run content:check` holds every id it names (rule `frame`,
+   `lib/content/integrity/frame.ts`). The old `header` and `footer` lists stay as they were: the pipeline's views
+   still read them.
+2. **Prepared at import.** The plugin (0.9.0) prepares the frame's data in both languages into the option `afd_frame`
+   (`inc/frame-build.php`, CLI only), after the listings and the search, on `wp afd import`, `wp afd retire` and `wp afd
+   frame build`, by the search state's rule: built only when its fingerprint changes (the records' hashes and where
+   each is published, the category terms, the hash of `content/site/`, the builder's revision). `wp afd verify` and `wp
+   afd frame status` fail while it is missing or out of date. A request reads that option and never a record. A
+   sub-category is listed in the menu when a published collection or product is filed under it (the Node site's
+   `subShown`); how a link is built (the addresses, a phone's `tel:+30…`, the consent line without its `{privacy}`
+   while there is no Privacy page) stays code, as it was in `nav.ts`, `contact-links.ts` and `enquiry-consent.ts`.
+3. **Drawn by the theme.** `views/frame-header.php` and `views/frame-footer.php`, with `inc/frame.php`, print the
+   header (paper; light over the opener on the home, as the Node site's FrameNav chose by the home's path), the footer,
+   the drawer and the toast in the pack's markup and with its address tokens, so every page prints them as it printed
+   the pack's: `afoideli_pack_page()` gives every pack page this frame in place of its fragments and answers the key
+   `/__frame` with it, so the nine families (which call `afoideli_pack_page( $lang, '/__frame' )` in `inc/family.php`,
+   unchanged) and WordPress's own pages (`header.php`, `footer.php`) get it too. The pack's `/__frame` record and its
+   fragments are no longer read; the pack's files stay as they are.
+4. **The menu's data from a route, on demand.** `core.js` asks `GET /wp-json/afd/v1/frame?lang=…&v=<version>` (public,
+   `Cache-Control: public, max-age=300, s-maxage=3600`) when the menu is first opened or an enquiry form first needs
+   the contacts, as it fetched `data/shell-<lang>.json` before: no request on first paint, and the first HTML does not
+   carry the menu (D-103: what is not on the first screen is fetched when asked). The answer keeps the shell's shape for
+   what is read (`FrameNav.menu`, `EnquirySiteProvider.value`), so `enquiry-form.js` is unchanged. The config's
+   `contacts`, `inc/render.php` and `inc/enquiry/nojs.php` read the same prepared data. `data/shell-el.json` and
+   `shell-en.json` leave `data/`, and their two entries leave `manifest.json`'s `files`, nothing else of it changing
+   (D-116, point 5). `npm run preview` builds the same data from `content/` by the same rules and serves it at
+   `/frame/<lang>.json`, for the pack's pages it shows.
+5. **Nothing looks different.** The frame's HTML of 16 pages (a pack page, WordPress's own page, a family's page, the
+   home, the Not found page and others, each in both languages) is the pack's byte for byte after whitespace. The
+   menu's data differs from the pack's only where the records moved on since the export of 11 December: eleven tile
+   looks and three sanitary sub-categories listed instead of one and two, sanitary's «Λεκάνες – Μπιντέ» now «Λεκάνες»
+   and «Μπιντέ» (D-100); the unread keys of the shell (`homeHref`, `listId`, `search`, and the empty `FooterLanguages`,
+   `SavedCount`, `Toast`, `Shortlist`) are not repeated.
+6. **The frame's lock**, `docs/locks/frame.md`, written and pinned on this entry. The home belongs to it (README: "The
+   frame is the header, the menu, the footer, the home and the contact page") and joins it when it leaves the pack
+   (D-120). The contact page stays a page of the pack, outside it.
+
+**Awaiting the owner:** the rules of point 1 as written; the panel's two groups («Επιφάνειες & εξοπλισμός», «Μπάνιο &
+θέρμανση»), which `core.js` still draws from its own two lists, untouched (moving them into `navigation.json` is his to
+ask); the route rather than printing the menu in every page (point 4).
 ## D-118 · 2026-12-18 · The search finds no showroom; the rest approved as built, and its lock pinned
 
 **Decided by the owner**, on the round of 18 December 2026. His brief for the round: "Three pieces, chosen from the

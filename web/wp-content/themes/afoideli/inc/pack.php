@@ -442,24 +442,32 @@ function afoideli_frag( $id ) {
 }
 
 /**
- * A record with its fragments resolved, ready to print: null when the record or one of its fragments is missing.
+ * A record ready to print, its frame drawn from the records (D-119): "pre" and "post" hold the frame's HTML
+ * (afoideli_frame_record()) in place of the pack's fragments, which are no longer read. The key /__frame answers the
+ * frame itself, in the pack's shape, for the families built from the records (afoideli_family_page()) and WordPress's
+ * own pages; the pack's /__frame record is no longer read. The home (/) is drawn from the records, with the light
+ * header over its opener photograph (afoideli_home_page(), D-120); the pack's / record is no longer read. Every other
+ * page takes the paper header. Null when the record is missing.
  *
  * @param string $lang "el" or "en".
  * @param string $key  The key.
- * @return array|null The record, with "pre" and "post" holding HTML instead of fragment ids.
+ * @return array|null The record, with "pre" and "post" holding HTML.
  */
 function afoideli_pack_page( $lang, $key ) {
+	if ( '/__frame' === $key ) {
+		return in_array( $lang, AFOIDELI_LANGS, true ) ? afoideli_frame_record( $lang, 'plain' ) : null;
+	}
+	// The home is drawn from the records (D-120): the pack's / record is no longer read.
+	if ( '/' === $key ) {
+		return in_array( $lang, AFOIDELI_LANGS, true ) ? afoideli_home_page( $lang ) : null;
+	}
 	$record = afoideli_pack_get( $lang, $key );
 	if ( null === $record ) {
 		return null;
 	}
-	$pre  = afoideli_frag( $record['pre'] );
-	$post = afoideli_frag( $record['post'] );
-	if ( null === $pre || null === $post ) {
-		return null;
-	}
-	$record['pre']  = $pre;
-	$record['post'] = $post;
+	$frame          = afoideli_frame_record( $lang, 'plain' );
+	$record['pre']  = $frame['pre'];
+	$record['post'] = $frame['post'];
 	return $record;
 }
 
@@ -474,6 +482,10 @@ function afoideli_pack_has( $lang, $key ) {
 	if ( ! in_array( $lang, AFOIDELI_LANGS, true ) || ! in_array( $lang, (array) afoideli_manifest_value( 'langs', array() ), true ) ) {
 		return false;
 	}
+	// The home is a page of every language the site speaks, drawn from the records (D-120), whatever the pack's index holds.
+	if ( '/' === $key ) {
+		return true;
+	}
 	$index = afoideli_index( 'pages-' . $lang );
 	return null !== $index && is_string( $key ) && isset( $index[ $key ] );
 }
@@ -481,12 +493,12 @@ function afoideli_pack_has( $lang, $key ) {
 /**
  * One of the pack's JSON files, decoded to arrays, read once per request.
  *
- * @param string $name A file of data/ without ".json": shell-el, shell-en, messages-el, messages-en, redirects.
+ * @param string $name A file of data/ without ".json": messages-el, messages-en, redirects.
  * @return array|null
  */
 function afoideli_data_json( $name ) {
 	static $files = array();
-	if ( ! in_array( $name, array( 'shell-el', 'shell-en', 'messages-el', 'messages-en', 'redirects' ), true ) ) {
+	if ( ! in_array( $name, array( 'messages-el', 'messages-en', 'redirects' ), true ) ) {
 		return null;
 	}
 	if ( array_key_exists( $name, $files ) ) {
@@ -514,13 +526,14 @@ function afoideli_data_json( $name ) {
 }
 
 /**
- * The data of the frame components that is the same on every page of a language (SPEC.md, section 3).
+ * The data of the frame components that is the same on every page of a language (SPEC.md, section 3), in the shape
+ * the pack's data/shell-<lang>.json had: since D-119 drawn from the frame's prepared data (afoideli_frame_shell()).
  *
  * @param string $lang "el" or "en".
  * @return array|null
  */
 function afoideli_shell( $lang ) {
-	return in_array( $lang, AFOIDELI_LANGS, true ) ? afoideli_data_json( 'shell-' . $lang ) : null;
+	return in_array( $lang, AFOIDELI_LANGS, true ) ? afoideli_frame_shell( $lang ) : null;
 }
 
 /**
@@ -574,7 +587,8 @@ function afoideli_redirects() {
 
 /**
  * Checks the whole pack, for the administrators' notice: the manifest, every file the theme reads, the sizes the
- * manifest records, the number of pages per language, and the two special pages of each language.
+ * manifest records, the number of pages per language, and the Not found page of each language (the frame is drawn from
+ * the records since D-119).
  *
  * @return string[] Problems, empty when the pack is complete.
  */
@@ -611,7 +625,7 @@ function afoideli_pack_health() {
 			/* translators: %s: a file of the theme's data folder. */
 			afoideli_pack_problem( sprintf( __( '%s does not list as many pages as the manifest records.', 'afoideli' ), 'data/pages-' . $lang . '.idx.php' ) );
 		}
-		foreach ( array( '/__frame', '/__not-found' ) as $special ) {
+		foreach ( array( '/__not-found' ) as $special ) {
 			if ( null === afoideli_pack_page( $lang, $special ) ) {
 				/* translators: 1: a special page of the pack, 2: a language code. */
 				afoideli_pack_problem( sprintf( __( 'The page %1$s of the language "%2$s" cannot be read.', 'afoideli' ), $special, $lang ) );

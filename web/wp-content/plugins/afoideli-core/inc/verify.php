@@ -63,6 +63,7 @@ final class Afoideli_Verifier {
 		$this->listings();
 		$this->site();
 		$this->search();
+		$this->frame();
 		if ( $this->suffixed > 0 ) {
 			$line = "{$this->suffixed} address(es) outside the default language carry a suffix, because Polylang Pro is not active";
 			if ( 'production' === $this->stage ) {
@@ -387,6 +388,14 @@ final class Afoideli_Verifier {
 		$stored = get_option( 'afd_site', array() );
 		if ( ! is_array( $stored ) || ( $stored['sha256'] ?? '' ) !== hash_final( $hash ) ) {
 			$this->errors[] = 'site: WordPress does not hold content/site/navigation.json, settings.json and synonyms.json as they stand; run wp afd import';
+		}
+	}
+
+	/** The frame's prepared data (D-119): it is the one the taxonomy, the records and the site files call for. */
+	private function frame(): void {
+		$status = ( new Afoideli_Frame_Builder() )->status();
+		if ( 'current' !== $status ) {
+			$this->errors[] = "frame: {$status}. Run wp afd import (or wp afd frame build).";
 		}
 	}
 

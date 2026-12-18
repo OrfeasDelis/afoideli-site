@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Afoi Deli Core
  * Description:       The catalogue's post types, taxonomies and records table, and the importer that loads the records of content/ into WordPress.
- * Version:           0.8.0
+ * Version:           0.9.0
  * Requires at least: 6.8
  * Requires PHP:      8.0
  * Author:            Afoi Deli
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AFOIDELI_CORE_VERSION', '0.8.0' );
+define( 'AFOIDELI_CORE_VERSION', '0.9.0' );
 define( 'AFOIDELI_CORE_DIR', __DIR__ );
 
 /** The version of the record contract this plugin reads: schema/VERSION in the repository. */
@@ -27,6 +27,7 @@ require_once __DIR__ . '/inc/lang.php';
 require_once __DIR__ . '/inc/redirects.php';
 require_once __DIR__ . '/inc/listing.php';
 require_once __DIR__ . '/inc/search.php';
+require_once __DIR__ . '/inc/frame.php';
 require_once __DIR__ . '/inc/business.php';
 require_once __DIR__ . '/inc/exposure.php';
 
@@ -45,6 +46,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once __DIR__ . '/inc/importer.php';
 	require_once __DIR__ . '/inc/listing-build.php';
 	require_once __DIR__ . '/inc/search-build.php';
+	require_once __DIR__ . '/inc/frame-build.php';
 	require_once __DIR__ . '/inc/verify.php';
 	require_once __DIR__ . '/inc/cli.php';
 }
