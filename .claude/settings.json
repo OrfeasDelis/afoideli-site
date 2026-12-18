@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/blob.env*)",
+      "Read(**/*.env.txt)",
+      "Bash(git reset --hard*)",
+      "Bash(git * --hard*)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout .)",
+      "Bash(git restore *)",
+      "Bash(git clean *)",
+      "Bash(git stash drop*)",
+      "Bash(git stash clear*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(git push origin main*)",
+      "Bash(git push origin HEAD:main*)",
+      "Bash(git branch -D *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *merge*)",
+      "Bash(gh api *auto_merge*)",
+      "Bash(wp db drop*)",
+      "Bash(wp db reset*)",
+      "Bash(wp db import*)",
+      "Bash(wp site empty*)",
+      "Bash(ddev wp db drop*)",
+      "Bash(ddev wp db reset*)",
+      "Bash(ddev wp db import*)",
+      "Bash(ddev delete*)",
+      "Edit(/docs/design/proposals/**)",
+      "Edit(/schema/**)",
+      "Edit(/generated/**)",
+      "Edit(/package-lock.json)",
+      "Edit(/docs/locks/*.json)",
+      "Edit(/web/wp-content/themes/afoideli/data/**)",
+      "Edit(/web/wp-content/themes/afoideli/assets/css/site.css)",
+      "Edit(/web/wp-content/themes/afoideli/assets/js/gen/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.github/workflows/**)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/on-stop.sh\"",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}

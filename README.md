@@ -21,4 +21,5 @@ Two kinds of model work here, each by its own rules file. Claude builds the site
 Gemini in Antigravity, designs a page and starts with [`AGENTS.md`](AGENTS.md).
 [`docs/page-workflow.md`](docs/page-workflow.md) says how a page goes from one to the other.
 
-Status: Phase 1 (foundation) in progress, December 2026.
+Where things stand is [`docs/STATE.md`](docs/STATE.md): it is kept current at the end of every session, so this file
+does not repeat it.
