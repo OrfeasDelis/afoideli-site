@@ -59,7 +59,8 @@ owner**.
    `sizes` alone; a lazy one has `sizes="auto, …"`, so a browser that knows its laid-out width uses that (the tiles
    category's cards made larger by the visitor's choice of columns). `src`, `width`, `height`, `alt`, classes, crops and
    positions are unchanged. A preload of a first picture gains `imagesrcset` and `imagesizes` (`afoideli_family_head()`;
-   `inc/head.php` passes the two attributes to WordPress). A script that shows another picture in a slot takes its
+   `inc/head.php` passes the two attributes to WordPress, in the very lines the home's branch writes for the same
+   reason, D-120, so that the two merge cleanly). A script that shows another picture in a slot takes its
    candidates from the data attribute the server printed (`data-picture-srcset`, `data-photo-srcset`,
    `data-general-srcset`, the fifth member of a sanitary card's `data-photos`) and the slot's `data-sizes`; an enlarged
    view (a viewer, a zoom, a «Try finishes» layer) shows the picture itself, as before. The search's results page
