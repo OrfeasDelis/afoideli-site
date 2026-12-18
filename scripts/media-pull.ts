@@ -91,7 +91,7 @@ export const NODE_DISK: PullDisk = {
 /** A public address read as a browser reads it, with a time limit; the network's failures as FetchError. */
 export async function fetchPublic(url: string): Promise<Fetched> {
   try {
-    const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(PULL_TIMEOUT_MS) });
+    const response = await fetch(url, { signal: AbortSignal.timeout(PULL_TIMEOUT_MS) });
     if (response.status !== 200) {
       await response.body?.cancel();
       return { status: response.status, bytes: null };

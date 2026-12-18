@@ -50,7 +50,7 @@ with no listing yet".
 | 3. Draft lock | Claude | `docs/locks/radiator-category.md` and `.json` | From `TEMPLATE.md`; the data file's `page` and `listing` |
 | 4. The mapping | Claude | `afoideli-core/inc/listing/families/radiator-category.php` | Copy `inc/listing/starter-family.php.example`; set the family, the category, the filter groups with their Greek and English labels, the fields it reads, what a card prints, the order |
 | 5. Its tests | Claude | `tests/php/radiator-category.test.php`, `tests/wp/suites/radiator-category.mjs` | A full record, a sparse one, one with many options; the workflow on a WordPress |
-| 6. The template | Claude | The theme: `inc/`, `views/` (the page and one card), `assets/css/`, `assets/js/` | Reads `afoideli_listing_list()`, `afoideli_listing_slice()`, `afoideli_listing_choices()`; prints one batch and a plain link to the next; its script uses `assets/js/catalogue-listing.js` |
+| 6. The template | Claude | The theme: `inc/`, `views/` (the page and one card), `assets/css/`, `assets/js/` | Written on the shared base, `inc/family.php` (`docs/architecture.md`, "How a family is built"): `afoideli_family_register()` with `listing` and `cards`, `afoideli_family_page()`, `afoideli_family_head()`. Reads `afoideli_listing_list()`, `afoideli_listing_slice()`, `afoideli_listing_choices()`; prints one batch and a plain link to the next; its script uses `assets/js/catalogue-listing.js` |
 | 7. Measure | Claude | `node scripts/perf/measure.mjs` | Against the `category` budgets; the numbers go in the pull request |
 | 8. You look and merge | You | The build pull request | |
 | 9. Lock | Claude | `npm run locks:pin -- radiator-category --decision=D-NNN --note="first lock"` | In its own small pull request |

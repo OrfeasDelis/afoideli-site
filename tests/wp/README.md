@@ -21,3 +21,20 @@ What it checks is listed at the top of `run.mjs`. `mu-plugins/afd-test.php` is t
 starter mapping as a family, lets a build be made to fail, and writes each request's query counts. It is never deployed.
 
 Where the site folder is missing the command says the test was NOT RUN and fails.
+
+## The page corpus
+
+`tests/wp/corpus.mjs` proves that a change which must not change any page did not (D-115): a refactor of the
+families' shared base (`web/wp-content/themes/afoideli/inc/family.php`) or of what every family calls. On a site
+holding the catalogue (`wp afd import`), served with several workers (`PHP_CLI_SERVER_WORKERS=8 wp server`):
+
+```
+node tests/wp/corpus.mjs capture --wp=<site folder> --base=http://localhost:<port> --out=<folder>   before the change
+node tests/wp/corpus.mjs compare --wp=<site folder> --base=http://localhost:<port> --out=<folder>   after it
+```
+
+It fetches every category, sub-category, collection and product page of the families built from the records, in both
+languages, with the later pages and the queries their addresses accept (and those the pages link to), every listing
+answer a page asks for, and what the request band names for each address; it fails on any byte that differs, but an
+asset's version. About four minutes each way. It is not part of `npm run test:wp`: it needs the real catalogue, and
+`test:wp` imports a changed copy into its site.

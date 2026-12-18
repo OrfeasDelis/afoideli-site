@@ -241,6 +241,52 @@ Not settled, as for the tile collection (open question 17 of `docs/STATE.md`). T
 sitemap, once for each new tile collection's products. No validator has been reached from the build's machine, and
 the sitemap does not exist yet.
 
+## 4. What loads when, and its budgets
+
+Declared on D-115, as the page stood when it was built: this family predates the rules of `docs/rules/performance.md`
+(D-103) and is in its "Older pages to follow up". Bounding what it reads is that follow-up, by the owner's decision in a
+pull request of its own; D-115 changed no page.
+
+### The data it reads
+
+At a request: the product's record (one read), its collection's and its maker's records, the record of each other article the page links to (bounded by the record's references), the category's name from its term, and the band's two showrooms.
+
+### The first HTML, and what comes later
+
+| In the first HTML | Fetched when asked |
+| --- | --- |
+| The head; the trail and heading; the pictures; the finishes and sizes with every code; the facts; the files; the other articles; the band | Nothing: the selection, the enlarged view and the request are the page's own script on what the HTML holds |
+
+### When data is missing
+
+| Missing | The page |
+| --- | --- |
+| A picture | The theme's «Εικόνα σε αναμονή» |
+| Facts, files, other articles | Left out |
+| A code the record does not hold | The page's own, with the notice |
+| The plugin inactive | The address falls back to what served it before |
+
+### Caches
+
+The page depends on the address's selection (`cod`) only for its opening state; its canonical address is one. The import empties the object cache. Nothing personal enters the page.
+
+### Budgets and tests
+
+The page type's budgets (`config/budgets.json`, `product`): 300,000 B of HTML, 75,000 B gzip, 4 queries that read a record, 60 queries. Measured on 18 December 2026 with
+`scripts/perf/measure.mjs` on the test site, the catalogue of that day:
+
+| Page | Measured |
+| --- | --- |
+| `/products/florim-matrice-trama-3/` | 50,738 B, 8,453 B gzip, 22 queries, 5 that read a record |
+| `/products/kronos-talco-mosaico-tessere-2x2/` | 28,405 B, 7,151 B gzip, 22 queries, 5 that read a record |
+
+Where a number is over its budget, the page is as it was built; it is the follow-up named above, not a new exception.
+
+| Test | Holds |
+| --- | --- |
+| `tests/wp/corpus.mjs` | Every page of the family, in both languages and with the queries its address accepts, against a capture: a change that must not change a page is proved by it (D-115) |
+| `tests/content/integrity.test.ts` | The records the page reads hold their references |
+
 ## Changing this lock
 
 Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run

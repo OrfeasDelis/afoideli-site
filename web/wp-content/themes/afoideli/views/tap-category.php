@@ -57,7 +57,7 @@ foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
 	<div class="tcat-heading">
 		<h1 class="ad-h1"><?php echo esc_html( $afoideli_tcat_m['name'] ); ?></h1>
 		<?php if ( '' !== $afoideli_tcat_m['intro'] ) : ?>
-		<p class="ad-body-lg"><?php echo wp_kses( sprintf( esc_html( $afoideli_tcat_m['intro'] ), afoideli_tcat_series( $afoideli_tcat_brands, $afoideli_tcat_l ) ), array( 'a' => array( 'href' => true ) ) ); ?></p>
+		<p class="ad-body-lg"><?php echo wp_kses( sprintf( esc_html( $afoideli_tcat_m['intro'] ), afoideli_family_series( $afoideli_tcat_brands, $afoideli_tcat_l['and'] ) ), array( 'a' => array( 'href' => true ) ) ); ?></p>
 		<?php endif; ?>
 	</div>
 	<?php if ( array() !== $afoideli_tcat_m['uses'] ) : ?>

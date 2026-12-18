@@ -130,6 +130,55 @@ the category names, the synonyms, the engine's revision), beside the build in us
 - **The results page** (the theme's `inc/search.php`) prints each group's first 24 in the first HTML and a plain link to
   its next page.
 
+## How a family is built
+
+A page family drawn from the records (a category, a collection page, a product page) is one file of
+`web/wp-content/themes/afoideli/inc/`, one view in `views/` (and a card's, for a listing), one sheet and one script.
+What every family needs and none designs is the shared base, `inc/family.php` (D-115), loaded before them:
+
+| The base gives | Function |
+| --- | --- |
+| Joining the router's filter `afoideli_family_route`, the sheet and script on the family's own pages, the selection kept in the other language's link, the family's cards in the answers of `GET /wp-json/afd/v1/listing/<family>`, Not found for a page past a sequence's end | `afoideli_family_register()` |
+| A record's page by its slug, in the languages it is published in | `afoideli_family_record_route()`, `afoideli_family_find()`, `afoideli_family_product_category()` |
+| The page record of the pack's shape, and a view printed to a string | `afoideli_family_page()`, `afoideli_family_view()` |
+| The head tags: alternates, Open Graph, preloads, `noindex` | `afoideli_family_head()`, `afoideli_family_alternates()`, `afoideli_family_published()` |
+| The trail, and the structured data's trail and lists; a collection's and a product's page graph | `afoideli_family_trail()`, `afoideli_family_breadcrumb()`, `afoideli_family_list_items()`, `afoideli_family_collection_list()`, `afoideli_family_collection_ld()`, `afoideli_family_product_ld()` |
+| Reading a record's values: text in a language, numbers, measures, pictures, the maker, the search texts | `afoideli_family_text()`, `_number()`, `_mm()`, `_nbsp()`, `_media()`, `_picture()`, `_brand()`, `_seo()`, `_plain()`, `_series()` |
+| Categories' terms and sub-categories, a listing's definition, batch, sequences and counts, the assistance band | `afoideli_family_term()`, `_subs()`, `_definition()`, `_batch()`, `_sequence_path()`, `_sequence_langs()`, `_count()`, `_assist()` |
+| The request band's island; the selection an address asks for | `afoideli_family_band()`, `afoideli_family_query()` |
+
+A family's own file holds only what is its own: its words, its model, its title and description, its structured
+data's main entity, the answers its request band gives (`inc/enquiry/site.php` asks them). Its view, sheet and script
+are its design, the owner's (D-019): they are never merged with another family's. A new family is written on this
+shape:
+
+```php
+const AFOIDELI_X_FAMILY = 'radiator-category';                 // its lock's id
+
+function afoideli_x_route( $request ) { … }                    // the hit, or null; a record's page: afoideli_family_record_route()
+afoideli_family_register( AFOIDELI_X_FAMILY, array(
+	'route'   => 'afoideli_x_route',
+	'page'    => 'afoideli_x_page',
+	'listing' => true,                                         // a listing: the shared client, and its cards
+	'cards'   => 'afoideli_x_cards_html',
+) );
+
+function afoideli_x_page( $hit, $request ) {
+	return afoideli_family_page( AFOIDELI_X_FAMILY, $request, static function ( $lang, $frame ) use ( $hit ) {
+		$model = afoideli_x_model( $hit, $lang );              // its own: everything the view prints
+		return array(
+			'main'    => afoideli_family_view( 'radiator-category', array( 'afoideli_x' => $model ) ),
+			'head'    => afoideli_x_head( $model, $frame ),    // its title and description, then afoideli_family_head()
+			'islands' => (object) $model['islands'],
+		);
+	} );
+}
+```
+
+The base is pinned by the tile collection's lock (a file belongs to one lock). A change to it changes every family's
+pages, so it is proved on all of them: `tests/wp/corpus.mjs` captures every page of the families, in both languages
+and with the queries their addresses accept, and every listing answer, before the change, and compares them after it.
+
 ## How the import decides
 
 - **Changed or not.** The hash covers the file's bytes, the stage, the importer's revision, the languages and
@@ -195,7 +244,7 @@ turns off redirection by browser language, so one address always shows one langu
 | Mapping product fields to `afd_finish`, `afd_install`, `afd_function`; Greek and English labels for filter values | 2 and 3 |
 | Templates that read the records: each page family is ported out of the theme's pack (`docs/page-workflow.md`). The tile collection's is built and locked (D-030, D-037), the taps category's (D-060, D-068), the tile product sheet's (D-041, D-047), and the tap collection's (D-050, D-058). The tiles category's is built (D-093) and locked (D-099) | 3 |
 | The title, description, addresses and structured data of a page family: built with that family's template (D-024). The tile collection's are built (D-031), the taps category's (D-066), the tile product sheet's (D-044), and the tap collection's (D-053), and the tiles category's (D-097) | 3 |
-| Sitemaps, `llms.txt`, consent | 4 |
+| The full sitemap (WordPress's own is trimmed to the pages that exist, D-117), `llms.txt`, consent | 4 |
 
 ## Plugins the design expects
 

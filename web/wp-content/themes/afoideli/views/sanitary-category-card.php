@@ -69,8 +69,8 @@ $afoideli_san_swatches = static function ( $strip, $picked, $size, $always = fal
 	<div class="ad-card__body"><p class="ad-card__brand" id="brand-<?php echo esc_attr( $afoideli_san_id ); ?>"><?php echo esc_html( $afoideli_san_card['brand']['name'] ); ?></p><h3 class="ad-card__name" id="title-<?php echo esc_attr( $afoideli_san_id ); ?>"><a href="<?php echo esc_url( afoideli_url( $afoideli_san_card['path'] ) ); ?>" aria-describedby="brand-<?php echo esc_attr( $afoideli_san_id ); ?>"><?php echo esc_html( $afoideli_san_card['name'] ); ?></a></h3><?php if ( '' !== $afoideli_san_card['designer'] ) : ?><p class="ad-caption designer"><?php echo esc_html( $afoideli_san_card['designer'] ); ?></p><?php endif; ?><?php if ( '' !== $afoideli_san_card['summary'] ) : ?><p class="ad-card__desc"><?php echo esc_html( $afoideli_san_card['summary'] ); ?></p><?php endif; ?>
 		<div class="range-action">
 	<?php if ( $afoideli_san_card['count'] > 0 ) : ?>
-			<button type="button" class="view-range tiles-js" aria-describedby="title-<?php echo esc_attr( $afoideli_san_id ); ?>" data-choice="<?php echo esc_attr( (string) $afoideli_san_card['choice'] ); ?>"><span><?php echo esc_html( afoideli_sanitary_count( $afoideli_san_l, 'products', $afoideli_san_card['count'] ) ); ?></span></button>
-			<noscript><span class="ad-caption"><?php echo esc_html( afoideli_sanitary_count( $afoideli_san_l, 'products', $afoideli_san_card['count'] ) ); ?></span></noscript>
+			<button type="button" class="view-range tiles-js" aria-describedby="title-<?php echo esc_attr( $afoideli_san_id ); ?>" data-choice="<?php echo esc_attr( (string) $afoideli_san_card['choice'] ); ?>"><span><?php echo esc_html( afoideli_family_count( $afoideli_san_l, 'products', $afoideli_san_card['count'] ) ); ?></span></button>
+			<noscript><span class="ad-caption"><?php echo esc_html( afoideli_family_count( $afoideli_san_l, 'products', $afoideli_san_card['count'] ) ); ?></span></noscript>
 	<?php endif; ?>
 	<?php $afoideli_san_swatches( $afoideli_san_card['swatches'], $afoideli_san_card['picked'], 24 ); ?>
 		</div>
@@ -78,7 +78,7 @@ $afoideli_san_swatches = static function ( $strip, $picked, $size, $always = fal
 <?php else : ?>
 	<div class="ad-card__body"><p class="ad-card__brand" id="brand-<?php echo esc_attr( $afoideli_san_id ); ?>"><?php echo esc_html( $afoideli_san_card['line'] ); ?></p><h3 class="ad-card__name" id="title-<?php echo esc_attr( $afoideli_san_id ); ?>"><a href="<?php echo esc_url( afoideli_url( $afoideli_san_card['path'] ) ); ?>" aria-describedby="brand-<?php echo esc_attr( $afoideli_san_id ); ?>"><?php echo esc_html( $afoideli_san_card['name'] ); ?></a></h3><?php if ( '' !== $afoideli_san_card['type'] ) : ?><p class="ad-card__type"><?php echo esc_html( $afoideli_san_card['type'] ); ?></p><?php endif; ?><?php if ( '' !== $afoideli_san_card['facts'] ) : ?><p class="ad-caption product-facts"><?php echo esc_html( $afoideli_san_card['facts'] ); ?></p><?php endif; ?>
 	<?php if ( $afoideli_san_card['finishes'] > 0 ) : ?>
-		<?php $afoideli_san_n = afoideli_sanitary_count( $afoideli_san_l, 'finish', (int) $afoideli_san_card['finishes'] ); ?>
+		<?php $afoideli_san_n = afoideli_family_count( $afoideli_san_l, 'finish', (int) $afoideli_san_card['finishes'] ); ?>
 		<details class="finishes">
 			<summary aria-label="<?php echo esc_attr( $afoideli_san_n . ' · ' . $afoideli_san_card['name'] ); ?>"><span><?php echo esc_html( $afoideli_san_n ); ?></span><?php $afoideli_san_swatches( $afoideli_san_card['strip'], $afoideli_san_card['picked'], 24, true ); ?></summary>
 			<div class="options"><a class="ad-btn" href="<?php echo esc_url( afoideli_url( $afoideli_san_card['path'] ) ); ?>"><?php echo esc_html( $afoideli_san_l['view_product'] ); ?></a></div>

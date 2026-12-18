@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Tile collection page",
   "state": "locked",
-  "version": 2,
+  "version": 8,
   "lockedOn": "2026-12-13",
-  "decision": "D-038",
+  "decision": "D-115",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -17,7 +17,8 @@
       "web/wp-content/themes/afoideli/inc/tile-collection.php",
       "web/wp-content/themes/afoideli/views/tile-collection.php",
       "web/wp-content/themes/afoideli/assets/css/tile-collection.css",
-      "web/wp-content/themes/afoideli/assets/js/tile-collection.js"
+      "web/wp-content/themes/afoideli/assets/js/tile-collection.js",
+      "web/wp-content/themes/afoideli/inc/family.php"
     ],
     "slots": []
   },
@@ -203,13 +204,31 @@
       "enquiry.types[]"
     ]
   },
+  "page": {
+    "type": "collection",
+    "initial": [
+      "the head tags and structured data",
+      "the trail, the heading, the maker and the save +",
+      "the room gallery",
+      "the facts and the downloads",
+      "the range: every colour, surface and size of the record, with its codes, the address's selection chosen",
+      "every product of the collection as a card, each read from its record",
+      "the request band"
+    ],
+    "onDemand": [],
+    "tests": [
+      "tests/wp/corpus.mjs",
+      "tests/content/integrity.test.ts"
+    ]
+  },
   "pins": {
-    "docs/locks/tile-collection.md": "0ad662b5271f44f3334217d5226ec1e962e6e10d458c2da70944d12f9adc179d",
+    "docs/locks/tile-collection.md": "6e2d9eeb2d0fa90945d9e45bab47995fa5f09c8fcfda5fc6776bca9f3bfea006",
     "docs/design/pages/TILE_COLLECTION.md": "2b0c394deb0698487c99ea2b2ec7388256883656be50f121a2e635386fba3d71",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "0b1c26625deb6d80c79d028ff3cf2d5ccaf7318eac9f1da8c68b1f3d56a13ebb",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "57900a0fda32857cd6c8319cddd12dd79d1b083e602b0aba371a550ce216a006",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "59b5a4af1e1913532a30d1992149e13dc84112a554c7defa53ee7fdc3af5a98e",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "5b9aa5433ffb2852a6a49c5ccf648f901daccc2b0b0c2d43ce4ae4be00843550",
     "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "ee80a079916f5afbbb0a1870cd9a9400e423e0c555e3423994fb6ad0612cb30d",
-    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "39df6290943250d8b0eed0e8e6ec466e04107350d2e33ee88763d951e99fb7e2"
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "39df6290943250d8b0eed0e8e6ec466e04107350d2e33ee88763d951e99fb7e2",
+    "web/wp-content/themes/afoideli/inc/family.php": "8ece8592a65e0cc1058aee7093cc891560f1e661097528d4727dc2b08f463f66"
   },
   "history": [
     {
@@ -223,6 +242,42 @@
       "date": "2026-12-14",
       "decision": "D-038",
       "note": "The tile picture follows the selection on every width and reads material by surface; the link to the material detail is gone (pull request #15)"
+    },
+    {
+      "version": 3,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "the shared base (inc/family.php) joins the lock and is pinned here; the route, page, head and readers moved to it; page declared as built; pages unchanged"
+    },
+    {
+      "version": 4,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "the base gains the product page's structured data, shared by the product families; pages unchanged"
+    },
+    {
+      "version": 5,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "the base gains what the category families share: a category's term and sub-categories, the collections' list in the structured data, a sheet built on another family's; pages unchanged"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "the base gains a list joined as a sentence; pages unchanged"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
+    },
+    {
+      "version": 8,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "the request band's names read a text on one line through the base again (a warning left by the previous step); pages unchanged"
     }
   ]
 }

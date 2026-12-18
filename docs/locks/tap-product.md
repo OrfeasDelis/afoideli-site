@@ -188,6 +188,52 @@ the upload.
 For each new tap collection: a product of it at 390 and 1440 px in both languages, every finish clicked; its title and
 description; its structured data in a validator; the coverage report of the finish collection rule.
 
+## 4. What loads when, and its budgets
+
+Declared on D-115, as the page stood when it was built: this family predates the rules of `docs/rules/performance.md`
+(D-103) and is in its "Older pages to follow up". Bounding what it reads is that follow-up, by the owner's decision in a
+pull request of its own; D-115 changed no page.
+
+### The data it reads
+
+At a request: the product's record (one read), its collection's and its maker's records, each product of its collection in the page's language for its other versions (its post, then its record: the collection's size bounds them), the category's name from its term, and the band's two showrooms.
+
+### The first HTML, and what comes later
+
+| In the first HTML | Fetched when asked |
+| --- | --- |
+| The head; the trail and heading; the finish chosen and its photograph; every finish with its code; the facts; the parts; the files; the other versions; the band | Nothing: the finish chosen, the comparison and the request are the page's own script on what the HTML holds |
+
+### When data is missing
+
+| Missing | The page |
+| --- | --- |
+| A finish's photograph | The product's own picture that no finish names, else the theme's «Εικόνα σε αναμονή» |
+| Facts, parts, files, other versions | Left out |
+| A finish the record does not hold | The opening finish, with the notice |
+| The plugin inactive | The address falls back to what served it before |
+
+### Caches
+
+The page depends on the address's finish (`fin`) only for its opening state; its canonical address is one. The import empties the object cache. Nothing personal enters the page.
+
+### Budgets and tests
+
+The page type's budgets (`config/budgets.json`, `product`): 300,000 B of HTML, 75,000 B gzip, 4 queries that read a record, 60 queries. Measured on 18 December 2026 with
+`scripts/perf/measure.mjs` on the test site, the catalogue of that day:
+
+| Page | Measured |
+| --- | --- |
+| `/products/zucchetti-veloce-zve5804/` | 64,846 B, 10,161 B gzip, 22 queries, 5 that read a record |
+| `/products/treemme-aurelia-it-rtbr-364-cc/` | 30,278 B, 7,419 B gzip, 22 queries, 5 that read a record |
+
+Where a number is over its budget, the page is as it was built; it is the follow-up named above, not a new exception.
+
+| Test | Holds |
+| --- | --- |
+| `tests/wp/corpus.mjs` | Every page of the family, in both languages and with the queries its address accepts, against a capture: a change that must not change a page is proved by it (D-115) |
+| `tests/content/integrity.test.ts` | The records the page reads hold their references |
+
 ## Changing this lock
 
 Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run

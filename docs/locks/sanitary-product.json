@@ -2,9 +2,9 @@
   "id": "sanitary-product",
   "title": "Sanitary product page",
   "state": "locked",
-  "version": 1,
+  "version": 3,
   "lockedOn": "2026-12-17",
-  "decision": "D-112",
+  "decision": "D-115",
   "specification": "docs/design/pages/SANITARY_PRODUCT.md",
   "records": {
     "type": "product",
@@ -153,7 +153,7 @@
   "pins": {
     "docs/locks/sanitary-product.md": "8d0efbceb3543b9b40e82b495da7184e31a49050056082a63d6ce21d5ad6fb1b",
     "docs/design/pages/SANITARY_PRODUCT.md": "c24c75472b61ecfb5fc1414df71799e937943a24c924d30d612b64ff02d98e1b",
-    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "8f69d9e924c5986c4285939cc93190e6c3114781fe745bfcd8a292664e947c2a",
+    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "b782c786741566d591cfd4321736f0b559ad4cd07ba65b923d4bd28776052502",
     "web/wp-content/themes/afoideli/views/sanitary-product.php": "07f962690a228c3eb3c008233f65c256ba6f2c44fd32356ba1340576dc6a5ecb",
     "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "3c91bfdf19e002afed7ab20c798ff5567a38d11d7c3e9e7961e0b0d6a9d56f25",
     "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "6515be55167ba4f3b1948ab599606a0309268d5cb460b2abd7d3fa3913a6b0bd"
@@ -164,6 +164,18 @@
       "date": "2026-12-17",
       "decision": "D-112",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "built on the shared base (inc/family.php): route, page, head, trail, structured data and hooks; pages unchanged"
+    },
+    {
+      "version": 3,
+      "date": "2026-12-18",
+      "decision": "D-115",
+      "note": "what every family still repeated moved to the base too: the maker's name and page, the record's search texts, a text on one line, a list as a sentence, the assistance band; pages unchanged"
     }
   ]
 }

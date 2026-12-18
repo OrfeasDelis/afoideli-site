@@ -287,7 +287,7 @@ export async function vercelBlobClient(token: string): Promise<BlobClient> {
       }),
     read: (url) =>
       guarded(async () => {
-        const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+        const response = await fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
         if (response.status === 429 || response.status >= 500) throw new StoreError("transient", `the store's address answered ${response.status}`);
         if (!response.ok) throw new StoreError("item", `the store's address answered ${response.status}`);
         return { bytes: new Uint8Array(await response.arrayBuffer()), contentType: response.headers.get("content-type"), cacheControl: response.headers.get("cache-control") };

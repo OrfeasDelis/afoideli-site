@@ -27,6 +27,8 @@ require_once __DIR__ . '/inc/lang.php';
 require_once __DIR__ . '/inc/redirects.php';
 require_once __DIR__ . '/inc/listing.php';
 require_once __DIR__ . '/inc/search.php';
+require_once __DIR__ . '/inc/business.php';
+require_once __DIR__ . '/inc/exposure.php';
 
 register_activation_hook( __FILE__, 'afoideli_activate' );
 

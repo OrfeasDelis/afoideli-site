@@ -1,4 +1,4 @@
-/* WordPress's own content (pages, posts, archives, WooCommerce) inside the site's frame: what the block editor and the
+/* WordPress's own content (pages, posts, archives) inside the site's frame: what the block editor and the
    classic editor write, set in the site's type and rhythm. It reads only the site's custom properties
    (styles/tokens.css): no colour and no typeface of its own. Loaded on WordPress's pages only, after the site's sheets;
    the title and the breadcrumb above it are the site's own page hero. */

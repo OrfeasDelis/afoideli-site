@@ -9,6 +9,46 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-117 · 2026-12-17 · Safe fixes from the audit: the business's structured data, the sitemap, no user names, two font preloads, leftovers
+
+**Decided by the owner**, after an audit of the repository and the site. He asked on 17 December 2026 at 23:30 Athens
+time: "Can you spawn a swarm of opus subagents to correct and improve everything?", chose three workstreams ("Safe
+fixes", "Shared family base", "Frame, home and search") with one pull request each, and answered "Yes, re-pin as
+needed" about locked files. This entry is the first workstream, "Safe fixes", on the branch `audit/safe-fixes`. It
+touches no pinned file. The session's choices below are **awaiting the owner**: each is his to change.
+
+1. **The business as JSON-LD.** The plugin (`inc/business.php`, 0.7.1) prints one `@graph` on the home, contact, the
+   showrooms page and each showroom's page, in both languages: an `Organization` (the Site Title of Settings, General,
+   and the language's home address) and a `LocalBusiness` for each showroom, linked to it by `parentOrganization`.
+   Every value comes from the showroom records or from WordPress; a `[PLACEHOLDER]` text is left out; no price, offer
+   or rating. Each page states only what it shows, by a profile per page: the home a showroom's name and address; contact
+   also its phones and email; the showrooms page and a showroom's page also the opening hours (read from the record's
+   English day names and times; a closed day left out) and the map link. The WordPress test checks every value against
+   the page's text (`tests/wp/suites/site-head.mjs`). Not stated, because no record holds it: the country, the
+   coordinates (`geo` is null), a picture, the logo, the founding year, the VAT or GEMI number, social profiles. The
+   site's settings (`content/site/settings.json`: `company.name` in both languages, `email`, `web`, `since`, `vat`,
+   `gemi`, `footer.social`, `seo.description`, `seo.image`) can add theirs through the filter
+   `afoideli_business_graph` once they are imported (workstream "Frame, home and search", D-116, stores them in the
+   option `afd_site`); nothing here reads that option yet.
+2. **A description and Open Graph tags where the pack's pages have none** (the home, contact, the showrooms, the brand
+   pages, the brands index, the categories not built): the plugin prints Open Graph's type, title, address and
+   description, and a description only from a text that exists: the Tagline on the home, a showroom's `intro` (all
+   placeholders today), or the filter `afoideli_page_description`. No copy was written. A page of a built family
+   keeps its own head unchanged.
+3. **The sitemap**, WordPress's own: no users' sitemap; of the taxonomies only `afd_brand` and `afd_category`, and
+   WordPress's `category` and `post_tag` only once a post carries one. The full sitemap and `llms.txt` remain Phase 4.
+4. **No user's name to a visitor who is not signed in**: `/wp/v2/users` answers 401, an author archive (`?author=N`,
+   `/moodboard/author/<name>/`) is Not found with no redirect, and WordPress's oEmbed answer names no author.
+   Signed-in users keep all of it: signed in, the editor's screen loads and its users request (with its nonce)
+   answers 200; a post was not edited in a browser.
+5. **Two font preloads, not five**: Manrope 400 and 600, the weights the first screen reads on every page measured at
+   390 and 1440 px (home, a category, a collection, a product, contact, a showroom). 300, 500 and 700 load when a page
+   asks for them. About 91 KB (93,016 bytes) less preloaded on every page. Only `afoideli_preloads()` in
+   `inc/head.php` changed.
+6. **Leftovers.** `woocommerce.php` and the theme's WooCommerce support are removed: the site has no shop. Seven test
+   fixtures that nothing imports (left from the Next.js build) are removed, and `npx tsc --noEmit` is clean. `public/`
+   and the theme's `assets/img/` keep the same 34 pictures, on purpose: the content check reads the first, WordPress
+   serves the second; a test now holds them identical. `README.md` points to `docs/STATE.md` for the status.
 ## D-116 · 2026-12-18 · The site search answers from the records, on the server
 
 **Decided by the owner**, on the audit of 17 December 2026, which found that the search read a static document of 154
@@ -54,7 +94,88 @@ and "keeping today's look". The search has no proposal: "A page the owner wants 
    «Showroom»; a collection's card counts its products only (the pack's second count, whose word the Node site chose
    by category, is left out rather than guessed); a group longer than 24 is paged.
 
-: four kinds of product, its own template, units in both categories, data first
+## D-115 · 2026-12-18 · The families share one base; every page's HTML unchanged
+
+**Decided by the owner**, after the audit of 17 December 2026 found that the nine families built from the records each
+carried their own copy of the same plumbing: "Can you spawn a swarm of opus subagents to correct and improve
+everything?" (17 December 2026, 23:30 Athens), choosing the workstream "Shared family base"; asked whether the agents
+may change locked files and pin those locks again under a new entry, he answered "Yes, re-pin as needed".
+
+1. **One base.** `web/wp-content/themes/afoideli/inc/family.php` holds what every family repeated: joining the
+   router's filter `afoideli_family_route` (with the Not found of a page past a sequence's end), the sheet and the
+   script of a family's own pages, the selection kept in the other language's link, the family's cards in the answers
+   of `GET /wp-json/afd/v1/listing/<family>` (`afoideli_family_register()`); finding a record's page by its slug; the
+   page record of the pack's shape and a view printed to a string; the head tags (alternates, Open Graph, preloads,
+   `noindex`); the trail and the structured data's trail and lists; the readers of a record's values, which were the
+   tile collection's (`afoideli_tc_text()` and the rest, now `afoideli_family_text()`; the earlier names stay as one
+   line each for code written before); the request band's island; the selection an address asks for; a listing's
+   sequences and counts. A family's own file keeps its model, its words, its title and description, its structured
+   data's main entity and its request band's answers. Views, sheets and scripts stay each family's own: the design of
+   each category is the owner's (D-019), and nothing of it was merged.
+2. **The base is pinned by the tile collection's lock.** A file belongs to one lock (`docs/locks/README.md`, check 5)
+   and the base reads records (check 6), so it is a layout file of the first family, `tile-collection`. A change to it
+   changes every family's pages; it is proved on all of them before that lock is pinned again.
+3. **No page changed.** The HTML every page sends, in Greek and in English, and every answer of the listing route are
+   byte for byte what they were. Proved on a test site holding all 1,247 records: a corpus of 6,784 answers was
+   captured before any change and fetched again after each family's conversion, with no byte different (an asset's
+   version would have been normalised; none changed). It holds every category and sub-category page of tiles, taps and
+   sanitary with their later pages, the queries their addresses accept and pages past their ends; every one of the 158
+   collections and 461 products of those categories; the 2,014 query addresses those pages link to; and 1,288 answers
+   of the listing route, with filters, searches, batches and groups; each in Greek and English. What the request band
+   names for every one of those addresses (7,134 names) was compared too. `tests/wp/corpus.mjs` does the same for the
+   next change of the base. The production stage's branches (`noindex`, a placeholder left out) were not reached: the
+   test site runs at the review stage; they were moved unchanged.
+4. **A new family is written on the base** (`docs/architecture.md`, "How a family is built"): it registers itself,
+   builds its page with `afoideli_family_page()` and its head with `afoideli_family_head()`, and adds only what is its
+   own.
+5. **The older locks declare their `page`.** The tile collection, the tile product sheet, the tap collection and the
+   tap product were locked before D-103, and a lock pinned on a later entry must declare how its page loads. Each now
+   declares its page as it was built and as measured on this day, in its data file and its part 4; bounding what they
+   read remains their follow-up (`docs/rules/performance.md`, "Older pages to follow up"). No budget was changed.
+
+Every lock is pinned again on this entry, its files changed: `tile-collection` (which now also pins the base),
+`product-sheet`, `tap-category`, `tap-collection`, `tap-product`, `tile-category`, `sanitary-category`,
+`sanitary-collection` and `sanitary-product`. A lock pinned more than once on it was pinned at each step of the work,
+each step proved on the corpus.
+## D-114 · 2026-12-18 · Claude's rules are enforced, not only written; the state a session reads stays short
+
+**Decided by the owner.** He shared Anthropic's article "Rethinking Claude Code best practices" (16 December 2026)
+and asked for best practices for this project; to the proposal he answered "Yes do so. Have in mind the best
+practices for the ultimate vision we try to achieve". The vision: one person runs a catalogue that keeps growing,
+designers and a builder working in parallel, each page family locked, every change a pull request he merges.
+
+1. **What must not happen once is held by the tools.** `.claude/settings.json` denies what cannot be taken back or
+   would bypass the owner: reading secret files, destroying uncommitted work, force-pushing or pushing to `main`,
+   merging a pull request, dropping a database, and editing by hand the proposals, the generated files, a lock's
+   pins, the Claude setup and the workflows. A deny rule is checked before auto mode's reviewer, so no answer in a
+   session lifts it; the owner changes the file himself. Deploying and uploading pictures are not denied: they can be
+   undone or repeated, and are left to his `soft_deny` (`docs/runbook.md`, "Claude Code: what the owner sets up once").
+2. **A Stop hook** runs `npm run check` and `php -l` on changed PHP files before a session ends a turn with a change,
+   and sends it back with the failure (exit code 2). It skips a tree that already passed, and gives up after three
+   tries so a check that cannot pass does not loop. CI runs the same checks on every pull request, and now also
+   parses the Claude setup.
+3. **Procedures are skills, CLAUDE.md holds rules.** "Done means" became `.claude/skills/verify/` and "Ending a
+   session" `.claude/skills/end-session/`; two more, `build-family` and `add-collection`, give the order of the two
+   tasks the site will repeat most. Each points to the document that holds the rule (`docs/page-workflow.md`,
+   `docs/runbook.md`, `scraping/README.md`) instead of copying it. CLAUDE.md drops the folder list and gains "What is
+   enforced, and why" and "Several sessions at once".
+4. **Done is defined before a build.** A family's acceptance suite in `tests/wp/suites/`, its specification and draft
+   lock come first, in a draft pull request the owner can read before the template is written (`build-family`).
+5. **Review.** `REVIEW.md` tells a reviewing session what a failure is on this site (an invented fact, a price, a
+   second road into the database, a locked family changed without a decision…), asks for file-and-line evidence, and
+   caps nits at five so reviews do not run to many rounds.
+6. **Several sessions at once.** A coordinator proposes threads and starts them on the owner's word: at most three,
+   none on the same family, collection or files, each on its own branch; only the coordinator writes `docs/STATE.md`.
+7. **The state stays short.** `docs/STATE.md` had grown to 146 KB, read whole at the start of every session. It now
+   holds the latest paragraph and the current sections; the seventeen earlier paragraphs and the sections that only
+   record the past (Done, Checked and how, the five lists of differences from a proposal, The theme) moved unchanged
+   to `docs/state/history.md`, each leaving its heading with a pointer, because pinned locks name them. Each session
+   moves the paragraph it replaces to the history (`end-session`).
+
+**What stays the owner's to do:** his `~/.claude/settings.json` and the branch rules of `main` on GitHub
+(`docs/runbook.md`). Neither can be set from a pull request.
+
+## D-113 · 2026-12-17 · Bathroom furniture: four kinds of product, its own template, units in both categories, data first
 
 **Decided by the owner**, after the exploration he asked for ("Lets do an exploration phase first for bathroom
 furniture to decide the best architecture"; `docs/design/explore/furniture.md`, #58), in answer to four questions:

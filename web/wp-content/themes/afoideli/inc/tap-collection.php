@@ -3,14 +3,12 @@
  * The tap collection page family (docs/design/pages/TAP_COLLECTION.md): every collection whose record has
  * `category: taps`, drawn from its record and its products' records at /collections/<slug>/ and /en/collections/<slug>/.
  *
- * It joins the theme as the tile collection family does (D-030, D-050): the router's filter afoideli_family_route
- * asks afoideli_tapcoll_route() where afoideli_tc_route() found nothing, before the pack; the hit names afoideli_tapcoll_page(), which builds a page record of the
- * pack's shape (key, lang, head, css, pre, main, post, islands), printed by views/pack-page.php. The frame is the
- * language's /__frame; `main` is views/tap-collection.php; the request band is views/enquiry-band.php. The head tags are
- * the theme's, built here (D-031's road, D-053).
- *
- * What the tile collection family already does is called, not copied: the reading helpers, the trail, the head, the
- * request band's island, the file keys (inc/tile-collection.php). That file is locked; nothing here changes it.
+ * It is built on the shared base (inc/family.php, D-115), which joins it to the router's filter afoideli_family_route
+ * (asked where afoideli_tc_route() found nothing, before the pack) and gives it its sheet and script;
+ * afoideli_tapcoll_page() builds a page record of the pack's shape (key, lang, head, css, pre, main, post, islands),
+ * printed by views/pack-page.php. The frame is the language's /__frame; `main` is views/tap-collection.php; the request
+ * band is views/enquiry-band.php. The head tags are the theme's (D-031's road, D-053): the tile collection's head
+ * (inc/tile-collection.php), with this family's list of models in its structured data.
  *
  * Nothing here writes to the database. A template names no record: what differs between two pages comes from the
  * records.
@@ -176,76 +174,16 @@ const AFOIDELI_TAPCOLL_USES = array( 'basin', 'bidet', 'bath', 'shower', 'kitche
  *                    that builds its page record.
  */
 function afoideli_tapcoll_route( $request ) {
-	static $found = array();
-	if ( ! function_exists( 'afoideli_record' ) || ! function_exists( 'afoideli_tc_posts' ) || ! post_type_exists( 'afd_collection' ) ) {
-		return null;
-	}
-	if ( ! is_array( $request ) || ! preg_match( '#^/collections/([a-z0-9][a-z0-9-]*)$#', (string) $request['key'], $match ) ) {
-		return null;
-	}
-	$slug = $match[1];
-	if ( ! array_key_exists( $slug, $found ) ) {
-		$found[ $slug ] = afoideli_tapcoll_find( $slug );
-	}
-	$hit = $found[ $slug ];
-	return null !== $hit && in_array( $request['lang'], $hit['langs'], true ) ? $hit : null;
+	return afoideli_family_record_route( $request, 'collection', 'afoideli_tapcoll_is_family' );
 }
 
-/**
- * The router's filter afoideli_family_route (inc/router.php): a tap collection where no family before it answered.
- *
- * @param array|null $family  The answer so far.
- * @param array      $request afoideli_current_request().
- * @return array|null
- */
-function afoideli_tapcoll_family_route( $family, $request ) {
-	return null !== $family ? $family : afoideli_tapcoll_route( $request );
-}
-add_filter( 'afoideli_family_route', 'afoideli_tapcoll_family_route', 10, 2 );
-
-/**
- * The record a slug names and the languages it is published in; null when it is not a published tap collection.
- *
- * @param string $slug A collection's slug.
- * @return array|null
- */
-function afoideli_tapcoll_find( $slug ) {
-	$posts = get_posts(
-		array(
-			'post_type'              => 'afd_collection',
-			'name'                   => $slug,
-			'post_status'            => 'publish',
-			'numberposts'            => 1,
-			'fields'                 => 'ids',
-			'lang'                   => '',
-			'no_found_rows'          => true,
-			'update_post_term_cache' => false,
-		)
-	);
-	if ( array() === $posts ) {
-		return null;
-	}
-	$uid = get_post_meta( (int) $posts[0], '_afd_uid', true );
-	if ( ! is_string( $uid ) || '' === $uid ) {
-		return null;
-	}
-	$record = afoideli_record( 'collection', $uid );
-	if ( ! afoideli_tapcoll_is_family( $record ) || $slug !== ( $record['slug'] ?? null ) ) {
-		return null;
-	}
-	$langs = array();
-	foreach ( afoideli_tc_posts( 'afd_collection', '_afd_uid', $uid ) as $post_id ) {
-		$lang = get_post_meta( $post_id, '_afd_lang', true );
-		if ( in_array( $lang, array( 'el', 'en' ), true ) && ! in_array( $lang, $langs, true ) ) {
-			$langs[] = $lang;
-		}
-	}
-	return array(
-		'record' => $record,
-		'langs'  => $langs,
-		'page'   => 'afoideli_tapcoll_page',
-	);
-}
+afoideli_family_register(
+	AFOIDELI_TAPCOLL_FAMILY,
+	array(
+		'route' => 'afoideli_tapcoll_route',
+		'page'  => 'afoideli_tapcoll_page',
+	)
+);
 
 /**
  * Whether a collection record is drawn by this family (D-050): its `category` is `taps`.
@@ -268,32 +206,21 @@ function afoideli_tapcoll_is_family( $record ) {
  * @return array|null
  */
 function afoideli_tapcoll_page( $hit, $request ) {
-	$lang  = $request['lang'];
-	$frame = afoideli_pack_page( $lang, '/__frame' );
-	if ( null === $frame ) {
-		return null;
-	}
-	$model = afoideli_tapcoll_model( $hit['record'], $lang, $hit['langs'] );
-
-	ob_start();
-	$afoideli_tapcoll = $model;
-	include get_template_directory() . '/views/tap-collection.php';
-	$main = (string) ob_get_clean();
-
-	$head       = afoideli_tc_head( $model, $frame );
-	$head['ld'] = afoideli_tapcoll_structured_data( $model, $head );
-	return array(
-		'key'     => $request['key'],
-		'lang'    => $lang,
-		'status'  => 200,
-		'head'    => $head,
-		'css'     => $frame['css'],
-		'pre'     => $frame['pre'],
-		'main'    => $main,
-		'post'    => $frame['post'],
-		'islands' => (object) $model['islands'],
-		'family'  => AFOIDELI_TAPCOLL_FAMILY,
-		'query'   => '',
+	return afoideli_family_page(
+		AFOIDELI_TAPCOLL_FAMILY,
+		$request,
+		static function ( $lang, $frame ) use ( $hit ) {
+			$model      = afoideli_tapcoll_model( $hit['record'], $lang, $hit['langs'] );
+			$main       = afoideli_family_view( 'tap-collection', array( 'afoideli_tapcoll' => $model ) );
+			$head       = afoideli_tc_head( $model, $frame );
+			$head['ld'] = afoideli_tapcoll_structured_data( $model, $head );
+			return array(
+				'main'    => $main,
+				'head'    => $head,
+				'islands' => (object) $model['islands'],
+				'query'   => '',
+			);
+		}
 	);
 }
 
@@ -311,12 +238,8 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 	$id        = (string) $record['id'];
 	$prefix    = 'en' === $lang ? '/en' : '';
 	$path      = $prefix . '/collections/' . $record['slug'];
-	$brand_rec = afoideli_record( 'brand', (string) $record['brand'] );
-	$brand     = array(
-		'name' => is_array( $brand_rec ) && isset( $brand_rec['name'] ) ? (string) $brand_rec['name'] : (string) $record['brand'],
-		'path' => $prefix . '/brands/' . ( is_array( $brand_rec ) && isset( $brand_rec['slug'] ) ? $brand_rec['slug'] : $record['brand'] ),
-	);
-	$category = afoideli_tc_category_name( (string) $record['category'], $lang );
+	$brand     = afoideli_family_brand( $record['brand'], $prefix );
+	$category = afoideli_family_category_name( (string) $record['category'], $lang );
 
 	$model = array(
 		'lang'      => $lang,
@@ -331,7 +254,7 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 			'name' => $category,
 			'path' => $prefix . '/categories/' . $record['category'],
 		) : null,
-		'summary'   => afoideli_tc_text( $record['summary'] ?? '', $lang ),
+		'summary'   => afoideli_family_text( $record['summary'] ?? '', $lang ),
 		'review'    => 'production' !== afoideli_stage(),
 		// The trail: Home › the category › the name. A tap collection's sub-category is its maker's name, which the
 		// line above the name already gives; the approved design leaves it out of the trail (D-051).
@@ -411,7 +334,7 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 			),
 		);
 	}
-	$model['band']              = afoideli_tc_band( $model );
+	$model['band']              = afoideli_family_band( $model );
 	$islands['LiveEnquiryForm'] = array( $model['band']['props'] );
 	$model['islands']           = $islands;
 	return $model;
@@ -443,12 +366,12 @@ function afoideli_tapcoll_gallery( $record, $lang ) {
 		}
 		$seen[ $picture['src'] ] = true;
 		$gallery[]               = array(
-			'url'      => afoideli_tc_media( $picture['src'] ),
+			'url'      => afoideli_family_media( $picture['src'] ),
 			'width'    => (int) ( $picture['width'] ?? 0 ),
 			'height'   => (int) ( $picture['height'] ?? 0 ),
-			'alt'      => afoideli_tc_text( $picture['alt'] ?? '', $lang ),
+			'alt'      => afoideli_family_text( $picture['alt'] ?? '', $lang ),
 			'position' => is_string( $picture['position'] ?? null ) && preg_match( '/^[0-9.]+% [0-9.]+%$/', $picture['position'] ) ? $picture['position'] : '',
-			'caption'  => afoideli_tc_text( $picture['caption'] ?? '', $lang ),
+			'caption'  => afoideli_family_text( $picture['caption'] ?? '', $lang ),
 		);
 	}
 	return $gallery;
@@ -464,7 +387,7 @@ function afoideli_tapcoll_gallery( $record, $lang ) {
 function afoideli_tapcoll_facts( $record, $lang ) {
 	$lines = array();
 	foreach ( is_array( $record['facts'] ?? null ) ? $record['facts'] : array() as $fact ) {
-		$line = trim( afoideli_tc_text( $fact, $lang ) );
+		$line = trim( afoideli_family_text( $fact, $lang ) );
 		if ( '' !== $line ) {
 			$lines[] = $line;
 		}
@@ -487,8 +410,8 @@ function afoideli_tapcoll_finishes( $record, $lang ) {
 		}
 		$list[] = array(
 			'id'     => $colour['id'],
-			'name'   => '' !== afoideli_tc_text( $colour['name'] ?? '', $lang ) ? afoideli_tc_text( $colour['name'], $lang ) : $colour['id'],
-			'swatch' => afoideli_tc_media( $colour['swatch'] ?? null ),
+			'name'   => '' !== afoideli_family_text( $colour['name'] ?? '', $lang ) ? afoideli_family_text( $colour['name'], $lang ) : $colour['id'],
+			'swatch' => afoideli_family_media( $colour['swatch'] ?? null ),
 		);
 	}
 	return $list;
@@ -540,15 +463,15 @@ function afoideli_tapcoll_marks( $finishes, $models ) {
  */
 function afoideli_tapcoll_key_fact( $product, $names, $lang ) {
 	foreach ( is_array( $product['keyFacts'] ?? null ) ? $product['keyFacts'] : array() as $fact ) {
-		if ( ! is_array( $fact ) || ! in_array( afoideli_tc_text( $fact['label'] ?? '', 'en' ), $names, true ) ) {
+		if ( ! is_array( $fact ) || ! in_array( afoideli_family_text( $fact['label'] ?? '', 'en' ), $names, true ) ) {
 			continue;
 		}
-		$value = trim( afoideli_tc_text( $fact['value'] ?? '', $lang ) );
+		$value = trim( afoideli_family_text( $fact['value'] ?? '', $lang ) );
 		if ( '' !== $value ) {
 			return array(
-				'label' => afoideli_tc_text( $fact['label'], $lang ),
+				'label' => afoideli_family_text( $fact['label'], $lang ),
 				'value' => $value,
-				'en'    => trim( afoideli_tc_text( $fact['value'], 'en' ) ),
+				'en'    => trim( afoideli_family_text( $fact['value'], 'en' ) ),
 			);
 		}
 	}
@@ -574,7 +497,7 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 	}
 	$models = array();
 	$seen   = array();
-	foreach ( afoideli_tc_posts( 'afd_product', '_afd_collection', (string) $record['id'], $lang ) as $post_id ) {
+	foreach ( afoideli_family_posts( 'afd_product', '_afd_collection', (string) $record['id'], $lang ) as $post_id ) {
 		$uid = get_post_meta( $post_id, '_afd_uid', true );
 		if ( ! is_string( $uid ) || isset( $seen[ $uid ] ) ) {
 			continue;
@@ -585,7 +508,7 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 			continue;
 		}
 		$card    = is_array( $product['media']['card'] ?? null ) ? $product['media']['card'] : array();
-		$type_en = afoideli_tc_text( $product['type'] ?? '', 'en' );
+		$type_en = afoideli_family_text( $product['type'] ?? '', 'en' );
 
 		// The model group: the first use the page groups by, else «Άλλα είδη».
 		$group = 'other';
@@ -617,8 +540,8 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 		$external = null;
 		$built    = null;
 		foreach ( is_array( $product['scope']['included'] ?? null ) ? $product['scope']['included'] : array() as $part ) {
-			$en = afoideli_tc_text( $part, 'en' );
-			$at = afoideli_tc_text( $part, $lang );
+			$en = afoideli_family_text( $part, 'en' );
+			$at = afoideli_family_text( $part, $lang );
 			if ( ! preg_match( '/^(External piece|Built-in piece):\s*(\S.*)$/', $en, $m_en ) || ! preg_match( '/^(.+?):\s*(\S.*)$/u', $at, $m_at ) ) {
 				continue;
 			}
@@ -641,15 +564,15 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 			if ( ! is_array( $finish ) || ! is_string( $finish['id'] ?? null ) || '' === $finish['id'] ) {
 				continue;
 			}
-			$label = afoideli_tc_text( $finish['name'] ?? '', $lang );
+			$label = afoideli_family_text( $finish['name'] ?? '', $lang );
 			if ( isset( $names[ $finish['id'] ] ) ) {
 				$label = $names[ $finish['id'] ];
 			}
 			$options[] = array(
 				'id'      => $finish['id'],
 				'name'    => '' !== $label ? $label : $finish['id'],
-				'code'    => afoideli_tc_text( $finish['note'] ?? '', $lang ),
-				'code_el' => afoideli_tc_text( $finish['note'] ?? '', 'el' ),
+				'code'    => afoideli_family_text( $finish['note'] ?? '', $lang ),
+				'code_el' => afoideli_family_text( $finish['note'] ?? '', 'el' ),
 			);
 			// The finish of the card's picture: the finish whose picture is the card's file.
 			$image = $finish['image'] ?? null;
@@ -668,14 +591,14 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 			'id'         => (string) $product['id'],
 			'name'       => (string) $product['name'],
 			'path'       => $prefix . '/products/' . $product['slug'],
-			'type'       => afoideli_tc_text( $product['type'] ?? '', $lang ),
+			'type'       => afoideli_family_text( $product['type'] ?? '', $lang ),
 			'type_en'    => $type_en,
 			'group'      => $group,
 			'form'       => $form,
 			'kind'       => '',
 			'mount'      => $mount,
 			'projection' => $projection,
-			'reach'      => null !== $projection ? afoideli_tc_key( $projection['value'] ) : '',
+			'reach'      => null !== $projection ? afoideli_family_key( $projection['value'] ) : '',
 			'length'     => $length,
 			'waste'      => $waste,
 			'designer'   => $designer,
@@ -686,10 +609,10 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 			'shown'      => $shown,
 			'shown_name' => $shown_name,
 			'image'      => array(
-				'url'    => afoideli_tc_media( $card['src'] ?? null ),
+				'url'    => afoideli_family_media( $card['src'] ?? null ),
 				'width'  => (int) ( $card['width'] ?? 0 ),
 				'height' => (int) ( $card['height'] ?? 0 ),
-				'alt'    => afoideli_tc_text( $card['alt'] ?? '', $lang ),
+				'alt'    => afoideli_family_text( $card['alt'] ?? '', $lang ),
 			),
 			'contain'    => 'context' !== ( $product['imageMode'] ?? 'isolated' ),
 			'save'       => 0,
@@ -813,7 +736,7 @@ function afoideli_tapcoll_filters( $models, $finishes, $lang ) {
 		if ( null !== $item['projection'] && '' !== $item['reach'] && ! isset( $reach[ $item['reach'] ] ) ) {
 			$reach[ $item['reach'] ] = array(
 				'value' => $item['reach'],
-				'label' => afoideli_tc_nbsp( $item['projection']['value'] ),
+				'label' => afoideli_family_nbsp( $item['projection']['value'] ),
 				'sort'  => (float) str_replace( ',', '.', (string) preg_replace( '/[^0-9,.].*$/u', '', $item['projection']['value'] ) ),
 			);
 		}
@@ -873,7 +796,7 @@ function afoideli_tapcoll_photo_finish( $models ) {
 // ------------------------------------------------------------------------------------------------- the head
 
 /**
- * The structured data (D-053): the tile collection's CollectionPage and BreadcrumbList (afoideli_tc_structured_data()),
+ * The structured data (D-053): the collection page's CollectionPage and BreadcrumbList (afoideli_family_collection_ld()),
  * and an ItemList of the models the page links to, each by its name and its page. Nothing sold: no Product, Offer,
  * price, availability, rating or GTIN, and no finish code.
  *
@@ -883,22 +806,14 @@ function afoideli_tapcoll_photo_finish( $models ) {
  */
 function afoideli_tapcoll_structured_data( $model, $head ) {
 	$canonical = afoideli_url( $model['path'] );
-	$picture   = afoideli_tc_social_picture( $model['record'], $model['lang'] );
-	$ld        = afoideli_tc_structured_data( $model, $head['description'], $canonical, $picture );
+	$ld        = afoideli_family_collection_ld( $model, $head['description'], $canonical, afoideli_family_social_picture( $model['record'], $model['lang'] ) );
 	if ( array() === $model['models'] ) {
 		return $ld;
 	}
-	$items    = array();
-	$position = 0;
+	$entries = array();
 	foreach ( $model['groups'] as $group ) {
 		foreach ( $group['models'] as $index ) {
-			$item    = $model['models'][ $index ];
-			$items[] = array(
-				'@type'    => 'ListItem',
-				'position' => ++$position,
-				'name'     => $item['name'],
-				'url'      => afoideli_url( $item['path'] ),
-			);
+			$entries[] = $model['models'][ $index ];
 		}
 	}
 	$ld['@graph'][0]['mainEntity'] = array( '@id' => $canonical . '#models' );
@@ -906,8 +821,8 @@ function afoideli_tapcoll_structured_data( $model, $head ) {
 		'@type'           => 'ItemList',
 		'@id'             => $canonical . '#models',
 		'name'            => $model['labels']['models'],
-		'numberOfItems'   => $position,
-		'itemListElement' => $items,
+		'numberOfItems'   => count( $entries ),
+		'itemListElement' => afoideli_family_list_items( $entries, 0 ),
 	);
 	return $ld;
 }
@@ -964,11 +879,11 @@ function afoideli_tapcoll_enquiry_resolve( $greek, $query, $english ) {
 		}
 		if ( array( 'doc' ) === array_keys( $asked ) ) {
 			foreach ( (array) ( $record['downloads'] ?? array() ) as $file ) {
-				if ( is_array( $file ) && '' !== $asked['doc'] && afoideli_tc_file_key( $file ) === $asked['doc'] ) {
+				if ( is_array( $file ) && '' !== $asked['doc'] && afoideli_family_file_key( $file ) === $asked['doc'] ) {
 					$type = is_string( $file['type'] ?? null ) && '' !== $file['type'] ? ' (' . $file['type'] . ')' : '';
 					return array(
 						'key'   => $greek . '?' . http_build_query( array( 'doc' => $asked['doc'] ), '', '&', PHP_QUERY_RFC3986 ),
-						'label' => $title . ' · ' . afoideli_tc_text( $file['label'] ?? '', 'el' ) . $type,
+						'label' => $title . ' · ' . afoideli_family_text( $file['label'] ?? '', 'el' ) . $type,
 					);
 				}
 			}
@@ -1000,10 +915,10 @@ function afoideli_tapcoll_enquiry_resolve( $greek, $query, $english ) {
 		if ( ! is_array( $finish ) || ( $finish['id'] ?? null ) !== $asked['fin'] ) {
 			continue;
 		}
-		$name  = $names[ $finish['id'] ] ?? afoideli_tc_text( $finish['name'] ?? '', 'el' );
-		$codes = array( afoideli_tc_text( $finish['note'] ?? '', 'el' ) );
+		$name  = $names[ $finish['id'] ] ?? afoideli_family_text( $finish['name'] ?? '', 'el' );
+		$codes = array( afoideli_family_text( $finish['note'] ?? '', 'el' ) );
 		foreach ( is_array( $product['scope']['included'] ?? null ) ? $product['scope']['included'] : array() as $part ) {
-			if ( preg_match( '/^Built-in piece:\s*(\S.*)$/', afoideli_tc_text( $part, 'en' ), $m ) ) {
+			if ( preg_match( '/^Built-in piece:\s*(\S.*)$/', afoideli_family_text( $part, 'en' ), $m ) ) {
 				$codes[] = trim( $m[1] );
 			}
 		}
@@ -1056,7 +971,7 @@ function afoideli_tapcoll_product( $slug, $lang ) {
 	}
 	$uid     = get_post_meta( (int) $posts[0], '_afd_uid', true );
 	$product = is_string( $uid ) && '' !== $uid ? afoideli_record( 'product', $uid ) : null;
-	if ( ! is_array( $product ) || $slug !== ( $product['slug'] ?? null ) || array() === afoideli_tc_posts( 'afd_product', '_afd_uid', $uid, $lang ) ) {
+	if ( ! is_array( $product ) || $slug !== ( $product['slug'] ?? null ) || array() === afoideli_family_posts( 'afd_product', '_afd_uid', $uid, $lang ) ) {
 		return null;
 	}
 	$record = afoideli_record( 'collection', (string) ( $product['collection'] ?? '' ) );
@@ -1071,42 +986,3 @@ function afoideli_tapcoll_product( $slug, $lang ) {
 	);
 	return null !== $hit ? array( $product, $record ) : null;
 }
-
-// ------------------------------------------------------------------------------------------------- hooks
-
-/**
- * Whether the current page is one of this family.
- *
- * @return bool
- */
-function afoideli_tapcoll_is_current() {
-	$page = afoideli_page();
-	return is_array( $page ) && AFOIDELI_TAPCOLL_FAMILY === ( $page['family'] ?? null );
-}
-
-/**
- * The family's sheet, after the theme's own, on this family's pages only.
- */
-function afoideli_tapcoll_enqueue() {
-	if ( ! afoideli_tapcoll_is_current() ) {
-		return;
-	}
-	$file = 'assets/css/tap-collection.css';
-	wp_enqueue_style( 'afoideli-tap-collection', get_template_directory_uri() . '/' . $file, array( 'afoideli-menu' ), afoideli_asset_version( $file ) );
-}
-add_action( 'wp_enqueue_scripts', 'afoideli_tapcoll_enqueue', 21 );
-
-/**
- * The family's script, after the theme's own, on this family's pages only (inc/enqueue.php, afoideli_page_scripts).
- *
- * @param string[]   $files  Paths relative to the theme.
- * @param array|null $record The page record.
- * @return string[]
- */
-function afoideli_tapcoll_scripts( $files, $record ) {
-	if ( is_array( $record ) && AFOIDELI_TAPCOLL_FAMILY === ( $record['family'] ?? null ) ) {
-		$files[] = 'assets/js/tap-collection.js';
-	}
-	return $files;
-}
-add_filter( 'afoideli_page_scripts', 'afoideli_tapcoll_scripts', 10, 2 );

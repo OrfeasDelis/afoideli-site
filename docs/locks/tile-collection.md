@@ -144,7 +144,11 @@ One template draws every page of this family. Its files, in the data file's `lay
   the structured data, and what the request band names for these pages;
 - `web/wp-content/themes/afoideli/views/tile-collection.php`: the page's main element;
 - `web/wp-content/themes/afoideli/assets/css/tile-collection.css`: its sheet;
-- `web/wp-content/themes/afoideli/assets/js/tile-collection.js`: its script, which reads only the page's HTML.
+- `web/wp-content/themes/afoideli/assets/js/tile-collection.js`: its script, which reads only the page's HTML;
+- `web/wp-content/themes/afoideli/inc/family.php`: the shared base every family is built on (D-115): the route of a
+  record's page, the page record, the head tags, the trail, the readers of a record's values, the request band. It is
+  pinned here, by the first family, because a file belongs to one lock; a change to it changes every family's pages
+  and is proved on all of them before this lock is pinned again.
 
 A record with `category: tiles` and a published page takes this layout (D-030). A new collection never brings a
 layout, a style or a script of its own.
@@ -273,6 +277,52 @@ Not settled. The specification lists the checks run on the template ("Verificati
 for each new collection once it is live. The owner settles it. The form suggests: the page at 390 and 1,440 px in
 both languages, its title and description, its structured data in a validator, and its place in the sitemap. No
 validator has been reached from the build's machine, and the sitemap does not exist yet.
+
+## 4. What loads when, and its budgets
+
+Declared on D-115, as the page stood when it was built: this family predates the rules of `docs/rules/performance.md`
+(D-103) and is in its "Older pages to follow up". Bounding what it reads is that follow-up, by the owner's decision in a
+pull request of its own; D-115 changed no page.
+
+### The data it reads
+
+At a request: the collection's record (one read), its maker's record, each product of the collection in the page's language (its post, then its record, one read each: the collection's size bounds them), the category's and sub-category's names from their terms, and the band's two showrooms.
+
+### The first HTML, and what comes later
+
+| In the first HTML | Fetched when asked |
+| --- | --- |
+| The head; the trail and heading; the gallery; the facts; the range with every code; the products' cards; the files; the band | Nothing: the selection, the enlarged view and the request are the page's own script on what the HTML holds |
+
+### When data is missing
+
+| Missing | The page |
+| --- | --- |
+| A picture | The theme's «Εικόνα σε αναμονή» |
+| Summary, facts, files, products | Left out (part 2, "Sections") |
+| A selection the record does not hold | The page's own, with the notice |
+| The plugin inactive | The address falls back to what served it before |
+
+### Caches
+
+The page depends on the address's selection (`col`, `sur`, `cod`) only for its opening state; its canonical address is one. The import empties the object cache. Nothing personal enters the page.
+
+### Budgets and tests
+
+The page type's budgets (`config/budgets.json`, `collection`): 300,000 B of HTML, 75,000 B gzip, 3 queries that read a record, 60 queries. Measured on 18 December 2026 with
+`scripts/perf/measure.mjs` on the test site, the catalogue of that day:
+
+| Page | Measured |
+| --- | --- |
+| `/collections/florim-sensi/` | 253,264 B, 21,077 B gzip, 30 queries, 10 that read a record |
+| `/collections/kronos-crush/` | 29,611 B, 6,979 B gzip, 18 queries, 4 that read a record |
+
+Where a number is over its budget, the page is as it was built; it is the follow-up named above, not a new exception.
+
+| Test | Holds |
+| --- | --- |
+| `tests/wp/corpus.mjs` | Every page of the family, in both languages and with the queries its address accepts, against a capture: a change that must not change a page is proved by it (D-115) |
+| `tests/content/integrity.test.ts` | The records the page reads hold their references |
 
 ## Changing this lock
 
