@@ -93,6 +93,10 @@ Prices, stock, delivery times, discounts and ratings; a maker's own filters; pie
 
 ## 2. How the page is laid out
 
+**Visibility update (D-123).** Use the shared product card hierarchy and keep the selected fit and comparison
+details readable on phones. Retain the collection’s compatibility choices and results when switching between
+views. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+
 **Interaction update (D-122).** Provide the collection save and enquiry data together, including on the first visit. Clearing the last filter
 restores the original list even when an older response arrives later. A request for more pieces keeps the
 current cards on failure and moves focus to the first new piece on success.

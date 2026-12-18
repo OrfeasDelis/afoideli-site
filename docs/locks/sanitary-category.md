@@ -62,6 +62,11 @@ print, or one read from a photograph, a code or an address.
 
 ## 2. How the page is laid out
 
+**Visibility update (D-123).** Keep type, finish and mounting directly accessible. Show the active filter count
+and removable chips and return the toolbar on upward phone scroll. Show the product type in the visitor’s
+language and retain distinct references and dimensions. The shared rules in `docs/design/pages/FRAME.md` and
+this update govern any differences below.
+
 **Interaction update (D-122).** Keep the visitor's place and focus in a long group of finishes or types. Only the current selection may
 replace the results. Fetch a pending batch once, let the visitor retry on failure and focus the first new card
 after success.

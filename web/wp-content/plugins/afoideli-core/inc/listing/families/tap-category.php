@@ -7,7 +7,7 @@
  * the page reads a bounded slice (D-103, D-106).
  *
  * The filters are the page's approved ones, card-wide: a product has one row holding its maker, its collection and all
- * its uses, so that several uses chosen take any of them, a maker and a use meet on the product, and the collection is
+ * its uses, type, documented finish names and stated mounting, so that several uses chosen take any of them, a maker and a use meet on the product, and the collection is
  * one value. A collection is never matched by its own values: under a selection it shows when a product of it matches
  * (the family's `through`), with how many do. The search keys of a product are its `data-find` terms and its reference,
  * each in the script's own normalisation (afoideli_ltaps_key()).
@@ -280,6 +280,20 @@ function afoideli_ltaps_prepare( $source, string $family ): array {
 			if ( ! $source->published( 'product', $uid, $lang ) ) {
 				continue;
 			}
+			// Share an unambiguous Greek translation across makers that print the same finish.
+			// Keep the maker's original words on product pages and in free-text search.
+			if ( 'el' === $lang ) {
+				foreach ( (array) ( $record['finishes'] ?? array() ) as $finish ) {
+					if ( ! empty( $finish['separate'] ) || 'documented' !== ( $finish['status'] ?? '' ) ) {
+						continue;
+					}
+					$en = afoideli_listing_value_key( afoideli_listing_text( $finish['name'] ?? '', 'en' ) );
+					$el = trim( afoideli_listing_text( $finish['name'] ?? '', 'el' ) );
+					if ( '' !== $en && preg_match( '/\p{Greek}/u', $el ) ) {
+						$context['finish_names'][ $en ][ $el ] = true;
+					}
+				}
+			}
 			$set = afoideli_ltaps_set( $record, $lang, $context );
 			if ( '' !== $set ) {
 				$context['counts'][ $lang ][ $set ] = ( $context['counts'][ $lang ][ $set ] ?? 0 ) + 1;
@@ -478,6 +492,35 @@ function afoideli_ltaps_project( string $kind, array $record, string $lang, arra
 	foreach ( $uses as $use ) {
 		$row['use'][] = array( $use, AFOIDELI_LTAPS_USES[ $use ][ 'en' === $lang ? 'en' : 'el' ], (string) ( $context['uses'][ $lang ][ $use ] ?? '' ) );
 	}
+	// Filter only by a stated value. A wall spout in the title is not a mounting declaration.
+	$type  = trim( afoideli_listing_text( $record['type'] ?? '', $lang ) );
+	$mount = afoideli_ltaps_fact( $record, array( 'mounting', 'installation' ), $lang );
+	foreach ( array( 'type' => $type, 'mount' => $mount ) as $facet => $text ) {
+		if ( '' !== $text ) {
+			$row[ $facet ] = array( array( afoideli_listing_value_key( $text ), $text ) );
+		}
+	}
+	// A maker may repeat a finish for different handle codes. Count the product once for that finish.
+	$finishes = array();
+	foreach ( (array) ( $record['finishes'] ?? array() ) as $finish ) {
+		if ( ! empty( $finish['separate'] ) || 'documented' !== ( $finish['status'] ?? '' ) ) {
+			continue;
+		}
+		$text = trim( afoideli_listing_text( $finish['name'] ?? '', $lang ) );
+		if ( 'el' === $lang && '' !== $text && ! preg_match( '/\p{Greek}/u', $text ) ) {
+			$names = $context['finish_names'][ afoideli_listing_value_key( $text ) ] ?? array();
+			if ( 1 === count( $names ) ) {
+				$text = (string) array_key_first( $names );
+			}
+		}
+		if ( '' !== $text ) {
+			$key              = afoideli_listing_value_key( $text );
+			$finishes[ $key ] = array( $key, $text );
+		}
+	}
+	if ( $finishes ) {
+		$row['finish'] = array_values( $finishes );
+	}
 	return array(
 		'card'   => array(
 			'id'        => $uid,
@@ -490,7 +533,7 @@ function afoideli_ltaps_project( string $kind, array $record, string $lang, arra
 			'set'       => $set,
 			'line'      => '' !== $set ? $brand['name'] . ' · ' . (string) $context['collections'][ $set ]['name'] : $brand['name'],
 			'slug'      => $record['slug'],
-			'type'      => afoideli_listing_text( $record['type'] ?? '', $lang ),
+			'type'      => $type,
 			'uses'      => $uses,
 			'find'      => $find,
 			'reach'     => afoideli_listing_nbsp( afoideli_ltaps_fact( $record, array( 'spout projection' ), $lang ) ),
@@ -541,7 +584,7 @@ function afoideli_ltaps_set_order( array $context, string $lang ): array {
 return array(
 	'family'    => 'tap-category',
 	'category'  => AFOIDELI_LTAPS_CATEGORY,
-	'version'   => 1,
+	'version'   => 2,
 	'page_type' => 'category',
 	'kinds'     => array(
 		'collection' => 'collection',
@@ -581,12 +624,30 @@ return array(
 				'en' => 'Products by use',
 			),
 		),
+		'type'   => array(
+			'id'     => 4,
+			'order'  => 'count',
+			'counts' => true,
+			'label'  => array( 'el' => 'Τύπος', 'en' => 'Type' ),
+		),
+		'finish' => array(
+			'id'     => 5,
+			'order'  => 'count',
+			'counts' => true,
+			'label'  => array( 'el' => 'Φινίρισμα', 'en' => 'Finish' ),
+		),
+		'mount'  => array(
+			'id'     => 6,
+			'order'  => 'text',
+			'counts' => true,
+			'label'  => array( 'el' => 'Τοποθέτηση', 'en' => 'Mounting' ),
+		),
 	),
 	// The record fields the mapping reads: `npm run locks:check` holds them against the schemas and the family's lock.
 	'reads'     => array(
 		'brand'      => array( 'name', 'slug' ),
 		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'order', 'summary', 'media.card', 'keyFacts[].label', 'keyFacts[].value' ),
-		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'use', 'order', 'imageMode', 'media.card', 'finishes[].name', 'finishes[].note', 'keyFacts[].label', 'keyFacts[].value' ),
+		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'use', 'order', 'imageMode', 'media.card', 'finishes[].name', 'finishes[].note', 'finishes[].status', 'finishes[].separate', 'keyFacts[].label', 'keyFacts[].value' ),
 	),
 	'prepare'   => 'afoideli_ltaps_prepare',
 	'project'   => 'afoideli_ltaps_project',

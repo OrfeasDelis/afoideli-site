@@ -1,5 +1,12 @@
 # Tap product page
 
+## Visibility update (D-123)
+
+Keep the selected finish and the external and built-in codes visible in the phone summary when both apply. Apply
+the shared action hierarchy. The list identifies the chosen finish and links back to that choice.
+
+The shared rules in `FRAME.md` and this update take precedence over earlier layout descriptions.
+
 The page specification of the tap product family, step 2 of `docs/page-workflow.md`. Written on 14 and 15 December
 2026 from the approved proposal, GPT's, in `docs/design/proposals/tap-product/` (pull request #32, D-073), on the form of
 `docs/design/PAGE_SPEC_TEMPLATE.md` and in the shape of `docs/design/pages/TAP_COLLECTION.md` and

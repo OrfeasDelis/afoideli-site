@@ -62,13 +62,20 @@ $afoideli_san_extra = ! empty( $afoideli_san_offered['maker'] ) || ! empty( $afo
 	<a class="ad-btn" href="<?php echo esc_url( afoideli_url( $afoideli_san_m['base'] ) ); ?>"><?php echo esc_html( $afoideli_san_l['back_all'] ); ?></a>
 </section>
 <?php else : ?>
+<div class="listing-bar">
 <div class="tiles-tools tiles-js">
 	<div class="tiles-tabs" role="tablist" aria-label="<?php echo esc_attr( $afoideli_san_l['views'] ); ?>">
 	<?php foreach ( $afoideli_san_m['order'] as $afoideli_san_at => $afoideli_san_view ) : ?>
 		<button type="button" id="by-<?php echo esc_attr( $afoideli_san_names[ $afoideli_san_view ] ); ?>" role="tab" aria-selected="<?php echo 0 === $afoideli_san_at ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $afoideli_san_names[ $afoideli_san_view ] ); ?>" tabindex="<?php echo 0 === $afoideli_san_at ? '0' : '-1'; ?>"><?php echo esc_html( $afoideli_san_l[ $afoideli_san_names[ $afoideli_san_view ] ] ); ?> <span class="type-caption"><?php echo esc_html( (string) $afoideli_san_v[ $afoideli_san_view ]['total'] ); ?></span></button>
 	<?php endforeach; ?>
 	</div>
-	<button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="advanced"><?php if ( $afoideli_san_extra ) : ?><span><?php echo esc_html( $afoideli_san_l['more'] ); ?></span><?php echo esc_html( mb_strtolower( $afoideli_san_l['filters'], 'UTF-8' ) ); ?><?php else : ?><?php echo esc_html( $afoideli_san_l['search'] ); ?><?php endif; ?></button>
+	<button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="advanced"><?php if ( $afoideli_san_extra ) : ?><span><?php echo esc_html( $afoideli_san_l['more'] ); ?></span><?php echo esc_html( mb_strtolower( $afoideli_san_l['filters'], 'UTF-8' ) ); ?><?php else : ?><?php echo esc_html( $afoideli_san_l['search'] ); ?><?php endif; ?><small data-filter-count></small></button>
+</div>
+<div class="tiles-active" hidden>
+	<div class="ad-chiprow"></div>
+	<span class="ad-caption finish-note" hidden><?php echo esc_html( $afoideli_san_l['finish_note'] ); ?></span>
+	<button type="button" class="ad-btn" data-clear><?php echo esc_html( $afoideli_san_l['clear'] ); ?></button>
+</div>
 </div>
 <div class="tiles-js" id="criteria" role="region" aria-label="<?php echo esc_attr( $afoideli_san_l['filters'] ); ?>">
 	<div class="filter-main" id="advanced" aria-labelledby="filters" role="group" hidden>
@@ -119,11 +126,7 @@ $afoideli_san_extra = ! empty( $afoideli_san_offered['maker'] ) || ! empty( $afo
 	</div>
 	<?php endif; ?>
 </div>
-<div class="tiles-active" hidden>
-	<div class="ad-chiprow"></div>
-	<span class="ad-caption finish-note" hidden><?php echo esc_html( $afoideli_san_l['finish_note'] ); ?></span>
-	<button type="button" class="ad-btn" data-clear><?php echo esc_html( $afoideli_san_l['clear'] ); ?></button>
-</div>
+
 <p class="ad-sr" id="updates" role="status" aria-atomic="true"></p>
 <div id="empty" hidden><p class="type-body-lg"><?php echo esc_html( $afoideli_san_l['empty'] ); ?></p></div>
 	<?php
@@ -165,5 +168,5 @@ $afoideli_san_extra = ! empty( $afoideli_san_offered['maker'] ) || ! empty( $afo
 <template id="save"><button type="button" class="ad-savebtn site-savebtn" aria-label="<?php echo esc_attr( $afoideli_san_l['save'] ); ?>" aria-pressed="false"><?php echo $afoideli_san_plus; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button></template>
 <?php endif; ?>
 </div>
-<div class="ad-wrap"><aside class="ad-assist"><?php if ( '' !== $afoideli_san_m['assist']['title'] || '' !== $afoideli_san_m['assist']['body'] ) : ?><div class="ad-stack" style="--ad-stack:8px"><?php if ( '' !== $afoideli_san_m['assist']['title'] ) : ?><h2 class="ad-h3"><?php echo esc_html( $afoideli_san_m['assist']['title'] ); ?></h2><?php endif; ?><?php if ( '' !== $afoideli_san_m['assist']['body'] ) : ?><p class="ad-body-sm ad-measure"><?php echo esc_html( $afoideli_san_m['assist']['body'] ); ?></p><?php endif; ?></div><?php endif; ?><div class="ad-btnrow"><a class="ad-btn ad-btn--secondary" href="<?php echo esc_url( afoideli_url( $afoideli_san_m['assist']['path'] ) ); ?>"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 4.75h14v12.5H3zM3 8.25h14M6.75 2.5v4M13.25 2.5v4"></path></svg><span><?php echo esc_html( $afoideli_san_m['assist']['action'] ); ?></span></a></div></aside></div>
+<div class="ad-wrap"><?php echo afoideli_family_assist_html( $afoideli_san_m['assist'] ); ?></div>
 </main>

@@ -75,6 +75,11 @@ crawlers); an editorial opening finish (the design's Agave), which has no field.
 
 ## 2. How the page is laid out
 
+**Visibility update (D-123).** On phones, give each configured part of a paired product its own labelled
+shortcut. Show the selected sample when available. Move focus to the selected option of that part, keep both
+choices current and save both together. The saved row names the selected finishes and opens that configuration.
+The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+
 **Interaction update (D-122).** On phones move the maker row's save button and the request link into the frame's action row. Show each part's
 selected finish there. Keep files in their original section. Store an unconfigured piece or related piece as a
 model. Save a configured piece by its exact selection, including both parts where offered.

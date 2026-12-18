@@ -165,7 +165,12 @@
     }
   }
   function countChosen() {
-    for (const f of filters) one("small", f.button).textContent = chosen[f.key].size ? "(" + chosen[f.key].size + ")" : "";
+    for (const f of filters) {
+      const count = chosen[f.key].size;
+      one("small", f.button).textContent = count ? "(" + count + ")" : "";
+      const quick = one(`[data-open="${f.key}"] small`);
+      if (quick) quick.textContent = count || "";
+    }
   }
 
   // Keep the size for each view and screen width when following a look link.
@@ -369,6 +374,7 @@
       }
     }
     active.hidden = !chips.childElementCount;
+    client.filterCount(chips.childElementCount);
     countChosen();
   }
 

@@ -1,5 +1,13 @@
 # The sanitary product page
 
+## Visibility update (D-123)
+
+On phones, give each configured part of a paired product its own labelled shortcut. Show the selected sample
+when available. Move focus to the selected option of that part, keep both choices current and save both
+together. The saved row names the selected finishes and opens that configuration.
+
+The shared rules in `FRAME.md` and this update take precedence over earlier layout descriptions.
+
 **Status.** Built from GPT's design, pull request #50, merged by the owner on 16 December 2026 at 21:35 Athens time
 (D-111). Built in #55, merged by the owner on 17 December 2026, and locked on D-112 (`docs/locks/sanitary-product.md`).
 

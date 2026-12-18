@@ -30,6 +30,38 @@ export async function checkFilters(page, prefix) {
   assert.equal(await count.innerText(), total, "Clearing the filter supersedes the older result");
 
   await page.goto(prefix + "/categories/taps/", { waitUntil: "domcontentloaded" });
+  // A phone can open any primary group without going through the secondary filters.
+  for (const key of ["type", "finish", "mount"]) {
+    const trigger = page.locator(`[data-facet="${key}"]`);
+    const box = await trigger.boundingBox();
+    assert(box && box.width >= 44 && box.height >= 44 && box.x >= 0 && box.x + box.width <= page.viewportSize().width + 1);
+    await trigger.tap();
+    await page.locator(".tcat-options .ad-check").first().waitFor();
+    assert.equal(await trigger.getAttribute("aria-expanded"), "true");
+  }
+  const first = page.locator(".tcat-options .ad-check").first();
+  const expected = await first.locator("small").textContent();
+  const totalProducts = await page.locator("#by-product span").textContent();
+  await first.tap();
+  await page.waitForFunction(n => document.querySelector("#by-product span").textContent === n, expected);
+  assert.equal(await page.locator("#by-product").getAttribute("aria-selected"), "true");
+  assert.equal(await page.locator("[data-filter-count]").innerText(), "1");
+  await page.locator("#tap-options [data-done]").tap();
+  await page.locator(".listing-bar .ad-chip").tap();
+  await page.waitForFunction(n => document.querySelector("#by-product span").textContent === n, totalProducts);
+  assert.equal(await page.locator(".listing-bar .ad-chip").count(), 0);
+  assert.equal(await page.locator("[data-filter-count]").textContent(), "");
+
+  // Return the same controls when reversing direction without covering the cards on the way down.
+  await page.evaluate(() => window.scrollTo({ top: 1000, behavior: "instant" }));
+  await page.waitForFunction(() => document.querySelector(".listing-bar").getBoundingClientRect().bottom < 0);
+  await page.evaluate(() => window.scrollBy({ top: -160, behavior: "instant" }));
+  await page.waitForFunction(() => {
+    const bar = document.querySelector(".listing-bar").getBoundingClientRect();
+    const header = document.querySelector("header.header").getBoundingClientRect();
+    return bar.top >= header.bottom - 2 && bar.bottom <= innerHeight;
+  });
+  assert.equal(await page.locator(".listing-bar").count(), 1);
   await page.locator("#by-product").tap();
   const more = page.locator("#products .tcat-bottom .ad-btn");
   const cards = page.locator("#products article:visible");
@@ -55,4 +87,20 @@ export async function checkFilters(page, prefix) {
   await cards.nth(held).waitFor();
   assert(await cards.nth(held).evaluate(node => node.contains(document.activeElement)));
   assert.equal(await page.evaluate(() => window.batches), 2);
+
+  await page.goto(prefix + "/categories/tiles/", { waitUntil: "domcontentloaded" });
+  for (const key of ["colour", "size", "surface"]) {
+    const trigger = page.locator(`[data-open="${key}"]`);
+    await trigger.tap();
+    await page.locator(`#options-${key} .ad-check`).first().waitFor();
+    await page.keyboard.press("Escape");
+    await page.locator("dialog#criteria").waitFor({ state: "hidden" });
+    assert(await trigger.evaluate(button => button === document.activeElement));
+  }
+  await page.goto(prefix + "/categories/sanitary/", { waitUntil: "domcontentloaded" });
+  await page.locator("#fold-mount").tap();
+  await page.locator("#options-mount .ad-check").first().tap();
+  assert.equal(await page.locator("[data-filter-count]").innerText(), "1");
+  await page.locator(".listing-bar .ad-chip").tap();
+  assert.equal(await page.locator("[data-filter-count]").textContent(), "");
 }

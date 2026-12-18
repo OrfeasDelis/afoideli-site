@@ -1,5 +1,14 @@
 # Tiles category page
 
+## Visibility update (D-123)
+
+Offer colour, size and surface beside the full filters. Show the applied count and removable choices and return
+the toolbar on upward phone scroll. Group equivalent centimetre formats only in the size index. Preserve axis
+order, decimal precision, tolerances, other units, ambiguous multi-size text and the relationships between
+colour, size and surface. Keep original article data on product pages.
+
+The shared rules in `FRAME.md` and this update take precedence over earlier layout descriptions.
+
 The page specification of the tiles category family, step 2 of `docs/page-workflow.md`. Written on 15 December 2026
 from the approved proposal, GPT's, in `docs/design/proposals/tile-category/` (pull request #37), on the form of
 `docs/design/PAGE_SPEC_TEMPLATE.md` and in the order of `TAP_CATEGORY.md`. One template draws the tiles category,
@@ -162,8 +171,8 @@ The rules of this section are unchanged.
 - **The name field** reads the card's name and maker, and on a product its collection's name. Case, accents,
   spaces and separators are ignored; «×» and «χ» read as «x».
 - **The choices.** A surface is a choice when it is short (40 characters at most: a longer one is a sentence about the
-  finish, «με επικάλυψη από ματ υάλωμα…», not a choice). A size stands as the record prints it, a tolerance included
-  (Parentesi), as in the proposal. Two values that differ only in case or in the kind of
+  finish, «με επικάλυψη από ματ υάλωμα…», not a choice). Equivalent nominal centimetre dimensions share a choice (D-123).
+  Keep a tolerance as printed (Parentesi). Two values that differ only in case or in the kind of
   space are one choice («60x120 cm» with either space; «Ceppo di Grè» however a maker capitalises it). In English a
   surface keeps the maker's spelling. In Greek it takes the record's own Greek, else the Greek the records give the
   same English elsewhere, else the English; there plain Matt and Matte are one choice, and Gloss and Glossy another,
@@ -258,7 +267,7 @@ listed for the owner. Content (names, types, look names, sentences, alt texts) c
 - **A collection's colours and its bases.** SensiTerre lists textures as colours; the card counts distinct bases, so it
   agrees with the collection page (the notes).
 - **A size in a format row and in a key fact.** A row's `format` is a size; a key fact «Size» or «Dimensions» may carry
-  a tolerance. In the size list it stands as printed, as in the proposal; on a card's line a key-fact size or thickness
+  a tolerance. The size list preserves tolerances. On a card's line a key-fact size or thickness
   longer than 40 characters is left off.
 - **A finish's `group` and the key fact «Finish».** The group names a surface; the key fact may describe a glaze in a
   sentence. The second is used only where the first is missing, and only when short.

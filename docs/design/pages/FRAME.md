@@ -1,5 +1,18 @@
 # The frame
 
+## Visibility update (D-123)
+
+Use the shared catalogue hierarchy in both languages on pages drawn from records and on existing pack pages. The
+category invitation reads the title and body from site settings and links to the showroom enquiry. Make
+confirmed selections visible in the header, on their controls and in the saved list.
+
+These rules take precedence over earlier layout descriptions.
+
+- Keep the editorial openers. Use the section scale for catalogue headings, 12 px maker labels, product and collection names starting at 17 and 18 px respectively, and 13–14 px facts. Use the darker stone colour for secondary information. Keep references separate from translated product names where the data permits.
+- Give the primary action a charcoal fill, the secondary action an outline and navigation links an underline. The paired phone bar prioritises saving. Keep the enquiry next to it. On wide product pages emphasise the enquiry.
+- A saved plus becomes a check. Update the header count immediately, show the full count to assistive technology and offer a direct link to the list in the confirmation. Respect reduced motion. A saved configuration carries its label and its selection URL.
+- Return the category controls on upward phone scroll without duplicating them. Keep active choices removable. The full filters remain available.
+
 The page specification of the frame: the header, the menu, the footer, the saved list's drawer and the toast that
 stand around every page. Written on 18 December 2026 for D-119, on the form of `docs/design/PAGE_SPEC_TEMPLATE.md`.
 The frame has no proposal: "The look stays exactly as it is today. No designer step: I want these pages kept as they

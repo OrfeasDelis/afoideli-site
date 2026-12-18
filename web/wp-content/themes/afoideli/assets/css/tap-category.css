@@ -144,3 +144,49 @@
   .tcat #criteria fieldset { grid-column: auto; }
   .tcat .ad-facts { font-size: var(--text-base); }
 }
+
+/* Search only the open group. Long names and their counts stay readable at a phone width. */
+.tcat-quick button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: var(--space-2);
+  min-height: var(--size-touch);
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  background: none;
+  border: var(--border-hairline) solid var(--color-border-control);
+  cursor: pointer;
+  font-size: var(--text-base);
+}
+.tcat-quick button::after { content: "+"; }
+.tcat-quick button[aria-expanded=true]::after { content: "−"; }
+.tcat .tcat-quick button:is([aria-expanded=true],:has(small:not(:empty))) {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 var(--border-hairline) var(--ink);
+}
+.tcat #tap-options {
+  padding-block: var(--space-3);
+  border-bottom: var(--border-hairline) solid var(--color-border-subtle);
+}
+.tcat #tap-options .ad-field { max-width: 24rem; margin-bottom: var(--space-2); }
+.tcat #tap-options button { margin-right: var(--space-3); }
+.tcat-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: min(34dvh, 18rem);
+  gap: var(--space-1) var(--space-6);
+  padding: var(--space-1);
+}
+.tcat-options .ad-check {
+  gap: var(--space-2);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tcat-options .ad-check input { flex: none; }
+.tcat-options .ad-check:has(:checked) { font-weight: var(--weight-semibold); }
+.tcat-options small { margin-left: auto; color: var(--color-text-secondary); }

@@ -199,3 +199,12 @@ function afoideli_enqueue() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'afoideli_enqueue', 20 );
+
+/** One shared hierarchy for the frame, catalogue and enquiry controls, after the family sheets. */
+function afoideli_catalogue_style() {
+	if ( afoideli_pack_ready() ) {
+		$file = 'assets/css/catalogue.css';
+		wp_enqueue_style( 'afoideli-catalogue', get_template_directory_uri() . '/' . $file, array( 'afoideli-menu' ), afoideli_asset_version( $file ) );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'afoideli_catalogue_style', 24 );

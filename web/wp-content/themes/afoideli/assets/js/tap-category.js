@@ -92,8 +92,108 @@
   }
   for (const list of lists) list.cards = all("article", list.grid).map(node => readCard(node, null));
 
+  // Load a single group at a time, keeping long lists searchable and bounded by the listing route.
+  const quick = all("[data-facet]");
+  const picks = Object.fromEntries(quick.map(button => [button.dataset.facet, new Map()]));
+  const options = one("#tap-options");
+  const find = one("input", options);
+  const choices = one(".tcat-options", options);
+  const next = one("[data-more]", options);
+  const none = one("[data-none]", options);
+  const warning = one("[data-failed]", options);
+  let opened = null;
+  let request = 0;
+
+  async function loadOptions(append = false) {
+    if (!opened) return;
+    const token = ++request;
+    const group = opened.dataset.facet;
+    const goff = append ? choices.childElementCount : 0;
+    choices.setAttribute("aria-busy", "true");
+    next.disabled = true;
+    warning.hidden = true;
+    try {
+      const answer = await client.ask({ ...selection(), group, goff, find: find.value.trim() }, "quick");
+      if (token !== request || !answer?.group) return;
+      const rows = document.createDocumentFragment();
+      for (const choice of answer.group.choices) {
+        const label = document.createElement("label");
+        label.className = "ad-check";
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.value = String(choice.id);
+        box.checked = picks[group].has(box.value);
+        const text = document.createElement("span");
+        text.textContent = choice.text;
+        const number = document.createElement("small");
+        number.textContent = choice.n ?? "";
+        label.append(box, text, number);
+        rows.append(label);
+      }
+      if (!append) choices.replaceChildren();
+      choices.append(rows);
+      none.hidden = choices.childElementCount > 0;
+      next.hidden = choices.childElementCount >= answer.group.total;
+      if (append) choices.children[goff]?.querySelector("input").focus();
+    } catch {
+      if (token === request) warning.hidden = false;
+    } finally {
+      if (token === request) {
+        next.disabled = false;
+        choices.removeAttribute("aria-busy");
+      }
+    }
+  }
+
+  function showOptions(button) {
+    ++request;
+    opened = button;
+    for (const control of quick) control.setAttribute("aria-expanded", String(button === control));
+    options.hidden = !button;
+    if (!button) return;
+    expand(false);
+    options.setAttribute("aria-labelledby", button.id);
+    find.value = "";
+    find.closest("label").hidden = button.dataset.facet === "mount";
+    choices.replaceChildren();
+    next.hidden = none.hidden = true;
+    loadOptions();
+  }
+  function closeOptions() {
+    const opener = opened;
+    showOptions(null);
+    opener?.focus();
+  }
+  for (const button of quick) {
+    button.addEventListener("click", () => showOptions(opened === button ? null : button));
+  }
+  choices.addEventListener("change", event => {
+    const box = event.target;
+    if (!opened || box.type !== "checkbox") return;
+    const picked = picks[opened.dataset.facet];
+    if (box.checked) {
+      picked.set(box.value, box.nextElementSibling.textContent);
+      view = 1;
+    } else picked.delete(box.value);
+    update();
+  });
+  find.addEventListener("input", () => {
+    const token = ++request;
+    next.hidden = true;
+    client.later("options", () => { if (token === request) loadOptions(); });
+  });
+  next.addEventListener("click", () => loadOptions(true));
+  one("[data-done]", options).addEventListener("click", closeOptions);
+  root.addEventListener("keydown", event => {
+    if (opened && (event.key === "Escape" || (event.key === "Enter" && event.target === find))) {
+      event.preventDefault();
+      closeOptions();
+    }
+  });
+
   function selection() {
     return {
+      ...Object.fromEntries(Object.entries(picks).map(([key, values]) => [key, [...values.keys()]])),
       use: uses.filter(isOn).map(button => button.dataset.choice),
       maker: brands.filter(box => box.checked).map(box => box.value),
       set: series && series.value ? [series.value] : [],
@@ -108,6 +208,7 @@
     button.textContent = text;
     button.setAttribute("aria-label", removeWord + " " + text);
     button.addEventListener("click", () => {
+      showOptions(null);
       remove();
       update();
       tabFocus();
@@ -120,7 +221,13 @@
     for (const box of brands.filter(box => box.checked)) chip(box.nextElementSibling.textContent, () => { box.checked = false; });
     if (series && series.value) chip(series.selectedOptions[0].textContent, () => { series.value = ""; });
     if (query && query.value.trim()) chip(query.value.trim(), () => { query.value = ""; });
+    for (const button of quick) {
+      const picked = picks[button.dataset.facet];
+      one("small", button).textContent = picked.size || "";
+      for (const [id, label] of picked) chip(label, () => picked.delete(id));
+    }
     active.hidden = !chips.childElementCount;
+    client.filterCount(chips.childElementCount);
   }
 
   // How many products show: the limit, never more than the list holds from where it starts.
@@ -231,7 +338,7 @@
       count.textContent = failed;
       return false;
     }
-    filtered = picked.use.length > 0 || picked.maker.length > 0 || picked.set.length > 0 || picked.q !== "";
+    filtered = Object.values(picked).some(value => value.length);
     for (const list of lists) {
       const part = answer.views[list.kind];
       const { nodes, saves } = received(part ? part.html : "");
@@ -283,13 +390,18 @@
   function expand(open) {
     filters.setAttribute("aria-expanded", String(open));
     criteria.hidden = !open;
-    if (open) loadSeries();
+    if (open) {
+      showOptions(null);
+      loadSeries();
+    }
   }
   function apply() {
     expand(false);
     filters.focus();
   }
   function reset() {
+    showOptions(null);
+    for (const picked of Object.values(picks)) picked.clear();
     for (const button of uses) button.setAttribute("aria-pressed", "false");
     for (const box of brands) box.checked = false;
     if (series) series.value = "";
@@ -314,6 +426,7 @@
   });
   for (const button of uses) {
     button.addEventListener("click", () => {
+      showOptions(null);
       button.setAttribute("aria-pressed", String(!isOn(button)));
       view = 1;
       update();
@@ -388,6 +501,7 @@
   // The selection, the open view and how far each list is open, kept with this history entry.
   function remember() {
     client.save({
+      facets: Object.fromEntries(Object.entries(picks).map(([key, values]) => [key, [...values]])),
       uses: uses.filter(isOn).map(button => button.dataset.use),
       makers: brands.filter(box => box.checked).map(box => box.value),
       set: series && series.value ? [series.value, series.selectedOptions[0].textContent] : null,
@@ -408,11 +522,14 @@
       if (![...series.options].some(option => option.value === saved.set[0])) series.append(new Option(String(saved.set[1]), String(saved.set[0])));
       series.value = String(saved.set[0]);
     }
+    for (const key of Object.keys(picks)) {
+      if (Array.isArray(saved.facets?.[key])) picks[key] = new Map(saved.facets[key]);
+    }
     if (query) query.value = saved.q || "";
     view = saved.view === 1 ? 1 : 0;
     drawChips();
     const picked = selection();
-    if (saved.filtered || picked.use.length || picked.maker.length || picked.set.length || picked.q) {
+    if (saved.filtered || Object.values(picked).some(value => value.length)) {
       if (!await refresh()) return;
     } else {
       render();

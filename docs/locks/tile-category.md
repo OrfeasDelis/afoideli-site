@@ -108,6 +108,12 @@ this family also:
 
 ## 2. How the page is laid out
 
+**Visibility update (D-123).** Offer colour, size and surface beside the full filters. Show the applied count
+and removable choices and return the toolbar on upward phone scroll. Group equivalent centimetre formats only in
+the size index. Preserve axis order, decimal precision, tolerances, other units, ambiguous multi-size text and
+the relationships between colour, size and surface. Keep original article data on product pages. The shared
+rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+
 **Interaction update (D-122).** Keep the visitor's place and focus in a long list of choices. Changing a filter or typing a new query
 invalidates older responses immediately. A single press for more cards adds one page and focuses its first
 card. Keep existing cards on failure and let the visitor retry.

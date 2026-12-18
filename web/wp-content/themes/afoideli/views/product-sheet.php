@@ -29,7 +29,7 @@ $afoideli_ps_icons = array(
 	'enlarge' => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M11.5 3h5.5v5.5M17 3 9 11M9 5H3.5v11.5H15V11"></path></svg>',
 	'info'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"></circle><path d="M10 9v5M10 6.25v.5"></path></svg>',
 	'check'   => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.75 10.25 8 14.5l8.25-8.75"></path></svg>',
-	'save'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.25 2.75h9.5v14.5L10 13.5l-4.75 3.75z"></path></svg>',
+	'save'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13"></path></svg>',
 	'close'   => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"></path></svg>',
 	'prev'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M17 10H3.5M8.5 5l-5 5 5 5"></path></svg>',
 	'next'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13.5M11.5 5l5 5-5 5"></path></svg>',
@@ -122,8 +122,8 @@ endforeach;
 						<input class="ad-sr" type="radio" name="article" value="<?php echo esc_attr( $afoideli_ps_finish['id'] ); ?>" data-code="<?php echo esc_attr( (string) $afoideli_ps_finish['code'] ); ?>" data-row="<?php echo esc_attr( null === $afoideli_ps_finish['row'] ? '' : (string) $afoideli_ps_finish['row'] ); ?>"<?php echo null !== $afoideli_ps_finish['photo'] ? ' data-photo="' . esc_url( $afoideli_ps_finish['photo']['url'] ) . '" data-alt="' . esc_attr( $afoideli_ps_finish['photo']['alt'] ) . '" data-width="' . esc_attr( (string) $afoideli_ps_finish['photo']['width'] ) . '" data-height="' . esc_attr( (string) $afoideli_ps_finish['photo']['height'] ) . '"' : ''; ?><?php echo $afoideli_ps_index === $afoideli_ps_sel['index'] ? ' checked' : ''; ?><?php echo $afoideli_ps_index === $afoideli_ps_sel['first'] ? ' data-first' : ''; ?><?php echo 'unavailable' === $afoideli_ps_finish['status'] ? ' disabled' : ''; ?> hidden>
 		<?php if ( '' !== $afoideli_ps_finish['swatch'] ) : ?>
 						<span class="ps-square"><img src="<?php echo esc_url( $afoideli_ps_finish['swatch'] ); ?>" alt="" width="1600" height="1600" loading="lazy" decoding="async"></span>
-		<?php else : ?>
-						<span class="ps-square ad-media--empty"></span>
+		<?php elseif ( ! empty( $afoideli_ps_finish['photo']['url'] ) ) : ?>
+						<span class="ps-square ps-thumbnail"><img src="<?php echo esc_url( $afoideli_ps_finish['photo']['url'] ); ?>" alt="" width="<?php echo esc_attr( (string) ( $afoideli_ps_finish['photo']['width'] ?: 96 ) ); ?>" height="<?php echo esc_attr( (string) ( $afoideli_ps_finish['photo']['height'] ?: 96 ) ); ?>" loading="lazy" decoding="async"></span>
 		<?php endif; ?>
 						<span class="ps-colour type-body-sm"><?php echo esc_html( $afoideli_ps_finish['name'] ); ?></span>
 		<?php if ( '' !== $afoideli_ps_finish['group'] ) : ?>

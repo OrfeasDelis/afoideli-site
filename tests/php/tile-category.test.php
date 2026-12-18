@@ -157,4 +157,42 @@ return array(
 		afd_same( call_user_func( $definition['term'], '60x120' ), call_user_func( $definition['term'], '60χ120' ) );
 		afd_same( call_user_func( $definition['term'], '60x120' ), call_user_func( $definition['term'], '60×120' ) );
 	},
+	'a nominal tile size has one choice across makers and languages' => static function () {
+		foreach ( array( 'el', 'en' ) as $lang ) {
+			foreach ( array( '60x120', '60X120 CM', '60 χ 120cm', '60 cm × 120 cm', "60x120\u{00A0}cm", '60x120 - 24"x48" Grip', '60x120 - 24”x48”', 'Fine porcelain stoneware: 60x120 cm' ) as $format ) {
+				afd_same( array( '60x120 cm', "60x120\u{00A0}cm" ), afoideli_ltiles_size( $format, $lang ), $format );
+			}
+		}
+		afd_same( array( '7.5x30 cm', "7,5x30\u{00A0}cm" ), afoideli_ltiles_size( '7.50x30 cm / 3"x12"', 'el' ) );
+		afd_same( array( '7.5x30 cm', "7.5x30\u{00A0}cm" ), afoideli_ltiles_size( '7,5x30', 'en' ) );
+		afd_same( '26.5x180 cm', afoideli_ltiles_size( '26,5x180 - 10 1/2"x72"', 'en' )[0] );
+		afd_same( '7.4x7.4 cm', afoideli_ltiles_size( '7,4·7,4 cm (3”·3”)', 'el' )[0] );
+	},
+	'unknown, reversed, multi-axis and non-cm sizes are never guessed into a pair' => static function () {
+		afd_same( null, afoideli_ltiles_size( '', 'el' ) );
+		afd_same( '33x120x3 cm', afoideli_ltiles_size( '33x120x3', 'en' )[0] );
+		foreach ( array( '120x60', '60x120x3', '60x120 mm', '60x120 cm ±2 mm', '60x120 / 30x60', '60x120 - 24x48', '60"x120"', '60x120 special' ) as $format ) {
+			afd_true( '60x120 cm' !== afoideli_ltiles_size( $format, 'en' )[0], $format );
+		}
+	},
+	'normalising sizes preserves each surface and its colours, the card text and the photo choice' => static function () use ( $definition, $context, $collection, $product, $values ) {
+		$collection['formats']['matt'][0]['format']  = '60x120 - 24"x48" Grip';
+		$collection['formats']['gloss'][0]['format'] = '60 × 120 cm';
+		$product['formats'][0]['format']             = '60x120 - 24"x48" Grip';
+		$product['formats'][1]['format']             = '60x120';
+		$ctx  = $context( array( $product ) );
+		$set  = call_user_func( $definition['project'], 'collection', $collection, 'en', $ctx );
+		$item = call_user_func( $definition['project'], 'product', $product, 'en', $ctx );
+		afd_same( 1, $set['card']['facts']['sizes'] );
+		foreach ( array( $set, $item ) as $card ) {
+			afd_same( array( 'Matt' ), $values( $card['rows'][0], 'surface' ) );
+			afd_same( array( 'Rosso' ), $values( $card['rows'][0], 'colour' ) );
+			afd_same( array( 'Glossy' ), $values( $card['rows'][1], 'surface' ) );
+			afd_same( array( 'Bianco' ), $values( $card['rows'][1], 'colour' ) );
+			afd_same( $card['rows'][0]['size'], $card['rows'][1]['size'] );
+		}
+		afd_true( false !== strpos( $item['card']['type'], '60x120 - 24"x48" Grip' ), 'Keep the maker’s original finish' );
+		$choice = afoideli_listing_choice_id( 'tile-category', 'en', 'size', $set['rows'][0]['size'][0][0] );
+		afd_same( array( $choice, $choice ), array_column( $item['card']['photos'], 4 ) );
+	},
 );

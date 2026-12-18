@@ -215,7 +215,7 @@ endforeach;
 			$afoideli_tp_item  = $afoideli_tp_m['models'][ $afoideli_tp_index ];
 			$afoideli_tp_codes = array_filter(
 				array_merge(
-					array( $afoideli_tp_item['name'] ),
+					array( $afoideli_tp_item['reference'] ),
 					null !== $afoideli_tp_item['built'] ? array( $afoideli_tp_item['built']['code'] ) : array()
 				),
 				'strlen'
@@ -228,14 +228,16 @@ endforeach;
 			<?php if ( '' !== $afoideli_tp_item['image']['url'] ) : ?>
 						<div class="ad-card__media">
 							<div class="ad-media ad-media--1x1<?php echo $afoideli_tp_item['contain'] ? ' ad-media--contain' : ''; ?>"><img src="<?php echo esc_url( $afoideli_tp_item['image']['url'] ); ?>"<?php echo $afoideli_tp_item['image']['width'] > 0 ? ' width="' . esc_attr( (string) $afoideli_tp_item['image']['width'] ) . '" height="' . esc_attr( (string) $afoideli_tp_item['image']['height'] ) . '"' : ''; ?> alt="<?php echo esc_attr( $afoideli_tp_item['image']['alt'] ); ?>" decoding="async" loading="lazy"></div>
-							<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="<?php echo esc_attr( $afoideli_tp_l['save'] . ' · ' . $afoideli_tp_item['name'] ); ?>" data-afd="SaveToggle" data-afd-i="<?php echo esc_attr( (string) $afoideli_tp_item['save'] ); ?>" hidden><?php echo $afoideli_tp_icons['plus']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+							<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="<?php echo esc_attr( $afoideli_tp_l['save'] . ' · ' . $afoideli_tp_item['reference'] ); ?>" data-afd="SaveToggle" data-afd-i="<?php echo esc_attr( (string) $afoideli_tp_item['save'] ); ?>" hidden><?php echo $afoideli_tp_icons['plus']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
 						</div>
 			<?php endif; ?>
 						<div class="ad-card__body">
-							<h4 class="ad-card__name ad-tech"><a href="<?php echo esc_url( afoideli_url( $afoideli_tp_item['path'] ) ); ?>"><?php echo $afoideli_tp_name( $afoideli_tp_item['name'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the helper. ?></a></h4>
-			<?php if ( '' !== $afoideli_tp_item['type'] ) : ?>
-							<p class="type-body-sm nt-type"><?php echo esc_html( $afoideli_tp_item['type'] ); ?></p>
+							<h4 class="ad-card__name">
+			<?php if ( '' !== $afoideli_tp_item['heading'] && $afoideli_tp_item['heading'] !== $afoideli_tp_item['reference'] ) : ?>
+								<span class="nt-type"><?php echo esc_html( $afoideli_tp_item['heading'] ); ?></span>
 			<?php endif; ?>
+								<a href="<?php echo esc_url( afoideli_url( $afoideli_tp_item['path'] ) ); ?>" class="ad-tech ad-card__reference"><?php echo $afoideli_tp_name( $afoideli_tp_item['reference'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the helper. ?></a>
+							</h4>
 			<?php if ( null !== $afoideli_tp_item['projection'] ) : ?>
 							<p class="type-caption nt-projection"><?php echo esc_html( $afoideli_tp_item['projection']['label'] ); ?> <span class="ad-tech"><?php echo esc_html( afoideli_family_nbsp( $afoideli_tp_item['projection']['value'] ) ); ?></span></p>
 			<?php elseif ( null !== $afoideli_tp_item['length'] ) : ?>
@@ -261,9 +263,9 @@ endforeach;
 						}
 						?></div>
 				<?php if ( $afoideli_tp_total > 0 ) : ?>
-						<div class="ad-tablewrap" role="region" aria-label="<?php echo esc_attr( $afoideli_tp_item['code_head'] . ' · ' . $afoideli_tp_item['name'] ); ?>" tabindex="0">
+						<div class="ad-tablewrap" role="region" aria-label="<?php echo esc_attr( $afoideli_tp_item['code_head'] . ' · ' . $afoideli_tp_item['reference'] ); ?>" tabindex="0">
 							<table class="ad-table">
-								<caption class="ad-sr"><?php echo esc_html( $afoideli_tp_item['name'] . ' · ' . $afoideli_tp_l['finishes'] ); ?></caption>
+								<caption class="ad-sr"><?php echo esc_html( $afoideli_tp_item['reference'] . ' · ' . $afoideli_tp_l['finishes'] ); ?></caption>
 								<thead><tr><th scope="col"><?php echo esc_html( $afoideli_tp_l['finish'] ); ?></th><th scope="col"><?php echo esc_html( $afoideli_tp_item['code_head'] ); ?></th></tr></thead>
 								<tbody>
 					<?php foreach ( $afoideli_tp_item['finishes'] as $afoideli_tp_option ) : ?>
@@ -276,7 +278,7 @@ endforeach;
 					</details>
 				<?php if ( $afoideli_tp_total > 0 ) : ?>
 					<button type="button" class="nt-quick type-body-sm" aria-haspopup="dialog" aria-controls="quick" hidden>
-						<span class="nt-default"><?php echo esc_html( $afoideli_tp_tally ); ?></span><span class="nt-match ad-tech" hidden></span><span class="ad-sr"> · <?php echo esc_html( $afoideli_tp_item['name'] ); ?></span><?php echo $afoideli_tp_icons['plus']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<span class="nt-default"><?php echo esc_html( $afoideli_tp_tally ); ?></span><span class="nt-match ad-tech" hidden></span><span class="ad-sr"> · <?php echo esc_html( $afoideli_tp_item['reference'] ); ?></span><?php echo $afoideli_tp_icons['plus']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</button>
 				<?php endif; ?>
 			<?php endif; ?>
