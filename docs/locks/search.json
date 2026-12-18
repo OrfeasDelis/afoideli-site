@@ -1,10 +1,10 @@
 {
   "id": "search",
   "title": "Site search",
-  "state": "draft",
-  "version": 0,
-  "lockedOn": null,
-  "decision": null,
+  "state": "locked",
+  "version": 1,
+  "lockedOn": "2026-12-18",
+  "decision": "D-118",
   "specification": "docs/design/pages/SEARCH.md",
   "records": null,
   "layout": {
@@ -24,7 +24,7 @@
     "type": "search",
     "initial": [
       "the pack's hero with the count and the query, the field holding the query",
-      "for each group found (brands, collections, products, showrooms) its first 24 cards (config/budgets.json, batch)",
+      "for each group found (brands, collections, products; not the showrooms, D-118) its first 24 cards (config/budgets.json, batch)",
       "a plain link to the next page of each longer group"
     ],
     "onDemand": [
@@ -35,6 +35,19 @@
       "tests/wp/suites/search.mjs"
     ]
   },
-  "pins": {},
-  "history": []
+  "pins": {
+    "docs/locks/search.md": "f3089d215ce2183d5e975dc78e1b5f199fbd5bd3a39932fe467ad76509776a5b",
+    "docs/design/pages/SEARCH.md": "a2caa1c7e230d92babe21624441da213ac463e78c6899d2623547a2b3d78272f",
+    "web/wp-content/plugins/afoideli-core/inc/search/entries.php": "140d2ab49eb1cbaeffdfafbe26580d25ddc0a15a5736480c2780354b6ef79a5d",
+    "web/wp-content/themes/afoideli/inc/search.php": "f3382acadea41394f76bfd3bfa5a65b043efe949bb0110cd5d6cca08f32679ec",
+    "web/wp-content/themes/afoideli/assets/js/search.js": "5e938f7d9baf60aeb99e6dfd613c9bb4dc68389dbabe85b27e1d302813e75429"
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-18",
+      "decision": "D-118",
+      "note": "first lock"
+    }
+  ]
 }

@@ -88,6 +88,36 @@ the pictures transferred are in the pull request.
 Every lock is pinned again on this entry: `tile-collection` (which also pins the base, now with `inc/pictures.php` and
 `inc/pictures.json`), `product-sheet`, `tap-category`, `tap-collection`, `tap-product`, `tile-category`,
 `sanitary-category`, `sanitary-collection` and `sanitary-product`.
+## D-118 · 2026-12-18 · The search finds no showroom; the rest approved as built, and its lock pinned
+
+**Decided by the owner**, on the round of 18 December 2026. His brief for the round: "Three pieces, chosen from the
+audit of 17 December 2026: 1. The frame (header, menu, footer) drawn from the records, not the pack. 2. The home page
+drawn from the records, not the pack. 3. Responsive pictures: several widths per picture, srcset and sizes. The look
+stays exactly as it is today. No designer step: I want these pages kept as they stand (docs/page-workflow.md, step 1,
+last paragraph)." On locked families: "This touches locked families: I approve pinning those locks again under a new
+decision." Asked (b1) whether showrooms stay in the search results, (b2) whether a collection card's second count is
+left out or the earlier rule ported, (b3) paging at 24, he answered at 19:32 Athens time: "A)yes, b1) no, b2) leave out,
+b3) i agree, keep 24,  c) whatever you think is best". These answer the three points D-116 (point 6) left open, after
+he merged its build, pull request #63, on 18 December 2026 at 19:12 Athens time.
+
+1. **No showroom is found.** The search table holds the brands, collections and products the import publishes, and
+   no showroom: none in the header's and the menu's picks, none on the results page, no showroom group. The plugin's
+   kinds (`inc/search/entries.php`, `AFOIDELI_SEARCH_KINDS`) lose `showroom`, and the route's `totals` with it; the
+   theme's results page (`inc/search.php`) loses the showroom group, its card and its «Περισσότερα showrooms»;
+   `assets/js/search.js` accepts the three kinds. A `?kind=showroom` address is read as no kind, as any unknown kind
+   was. The engine's revision rises to 2, so the next `wp afd import` (or `wp afd search build`) builds the table again;
+   until then the search counts as not built (the pack's `/search`, the route 503). `wp afd verify` fails when the
+   table holds a kind the search does not find, and no longer asks for a published showroom.
+2. **A collection's card counts its products only**, «N προϊόντα», as built: the second count is left out.
+3. **A group is paged at 24**, as built.
+4. **The search is approved as built with that one change**, and its lock (`docs/locks/search.md`) is pinned on this
+   entry, version 1. Every other answer is unchanged: 3,240 answers of the route and 680 results pages for 324
+   queries in both languages were captured on a test site holding the catalogue before the change and again after;
+   with the showrooms' entries, counts and group taken out of the first capture, the two are byte for byte the same
+   (but the build number and the assets' versions).
+5. **Not changed here:** `assets/js/core.js` keeps its word for the kind `showroom` under a pick (`kindWord`). It
+   belongs to the frame, which another thread of this round changes; the branch is never reached now that the route
+   gives no showroom.
 
 ## D-117 · 2026-12-17 · Safe fixes from the audit: the business's structured data, the sitemap, no user names, two font preloads, leftovers
 
