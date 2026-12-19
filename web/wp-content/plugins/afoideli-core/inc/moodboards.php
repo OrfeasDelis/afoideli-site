@@ -147,7 +147,7 @@ function afoideli_moodboards_holds( string $column, array $words ): array {
 /**
  * A page of the index: the entries that hold every word (in their own words or in one of their choices'), of a brand
  * and of a category when asked, in the index's order. An entry found by a choice names its first matching choice
- * (`match`), so that the editor opens on that finish. Four queries at most, whatever the catalogue's size: the count,
+ * (`match`; one whose own name holds the words first), so that the editor opens on that finish. Four queries at most, whatever the catalogue's size: the count,
  * the page's cards, the matching choices of those cards.
  *
  * @param string $lang "el" or "en".
@@ -208,9 +208,20 @@ function afoideli_moodboards_find( string $lang, array $ask ): array {
 				array_merge( array( $build, $lang ), $uids, $by_choice[1] )
 			)
 		);
+		// A choice whose own name holds the words wins over one found by its model or its collection's name.
+		$named = array();
 		foreach ( $matches as $match ) {
-			if ( ! isset( $found[ (string) $match->uid ] ) ) {
-				$found[ (string) $match->uid ] = json_decode( (string) $match->data, true );
+			$uid  = (string) $match->uid;
+			$data = json_decode( (string) $match->data, true );
+			if ( isset( $named[ $uid ] ) || ! is_array( $data ) ) {
+				continue;
+			}
+			$label = afoideli_moodboards_fold( (string) ( $data['label'] ?? '' ) );
+			if ( array() === array_filter( $words, static fn( $word ) => ! str_contains( $label, $word ) ) ) {
+				$named[ $uid ] = true;
+				$found[ $uid ] = $data;
+			} elseif ( ! isset( $found[ $uid ] ) ) {
+				$found[ $uid ] = $data;
 			}
 		}
 	}
