@@ -115,6 +115,21 @@ function afoideli_moodboards_build( string $lang ): int {
 }
 
 /**
+ * The filters' choices of a language, as the build stored them: the makers and the categories the index holds, each
+ * with its count of entries. Bounded by the brands and the categories, never by the collections.
+ *
+ * @param string $lang "el" or "en".
+ * @return array{brands: array[], categories: array[]}
+ */
+function afoideli_moodboards_facets( string $lang ): array {
+	$facets = afoideli_moodboards_build( $lang ) > 0 ? ( afoideli_moodboards_state()['facets'][ $lang ] ?? array() ) : array();
+	return array(
+		'brands'     => array_values( (array) ( $facets['brands'] ?? array() ) ),
+		'categories' => array_values( (array) ( $facets['categories'] ?? array() ) ),
+	);
+}
+
+/**
  * The words of a query as the index compares them: folded, at most twelve, of the first hundred characters.
  *
  * @param mixed $typed What was typed.
@@ -268,8 +283,38 @@ function afoideli_moodboards_choices( string $lang, string $uid, int $offset = 0
 	$out['total']   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE build = %d AND lang = %s AND uid = %s", $build, $lang, $uid ) );
 	$rows           = (array) $wpdb->get_col( $wpdb->prepare( "SELECT data FROM {$table} WHERE build = %d AND lang = %s AND uid = %s AND pos >= %d ORDER BY pos LIMIT %d", $build, $lang, $uid, $offset, $limit ) );
 	$out['choices'] = array_map( static fn( $data ) => json_decode( (string) $data, true ), $rows );
+	// The collection's photograph, labelled, beside its choices: the one picture a photo-only collection has.
+	$card         = json_decode( (string) $wpdb->get_var( $wpdb->prepare( "SELECT card FROM {$entry} WHERE build = %d AND lang = %s AND uid = %s", $build, $lang, $uid ) ), true ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table name is the site's own.
+	$out['cover'] = is_array( $card ) ? afoideli_moodboards_cover_choice( $card ) : null;
+	$out['entry'] = is_array( $card ) ? array_intersect_key( $card, array_flip( array( 'id', 'name', 'brand', 'brandName', 'href', 'photoOnly' ) ) ) : null;
 	// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	return $out;
+}
+
+/**
+ * An entry's photograph as a choice a board can place: always labelled as the collection's photograph, never a
+ * finish and never an article (no product reference). Null when the entry has no photograph.
+ *
+ * @param array $card An entry's card.
+ * @return array|null
+ */
+function afoideli_moodboards_cover_choice( array $card ): ?array {
+	if ( ! is_array( $card['cover'] ?? null ) ) {
+		return null;
+	}
+	$image = $card['cover'];
+	unset( $image['type'], $image['labelled'] );
+	return array(
+		'id'        => 'cover',
+		'label'     => (string) ( $card['name'] ?? '' ),
+		'model'     => null,
+		'component' => null,
+		'image'     => $image,
+		'type'      => 'collection-photo',
+		'labelled'  => true,
+		'exact'     => false,
+		'ref'       => null,
+	);
 }
 
 /**
@@ -299,6 +344,23 @@ function afoideli_moodboards_lookup( string $lang, array $keys ): array {
 	if ( 0 === $build || array() === $pairs ) {
 		return $out;
 	}
+	// A collection's photograph placed on a board: it stands while its entry does.
+	$covers = array_values( array_unique( array_map( static fn( $pair ) => $pair[0], array_filter( $pairs, static fn( $pair ) => 'cover' === $pair[1] ) ) ) );
+	if ( array() !== $covers ) {
+		$entries = afoideli_moodboards_table();
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table name is the site's own.
+		$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT uid, card FROM {$entries} WHERE build = %d AND lang = %s AND uid IN (" . implode( ', ', array_fill( 0, count( $covers ), '%s' ) ) . ')', array_merge( array( $build, $lang ), $covers ) ) );
+		foreach ( $rows as $row ) {
+			$cover = afoideli_moodboards_cover_choice( (array) json_decode( (string) $row->card, true ) );
+			if ( null !== $cover ) {
+				$out['choices'][ $row->uid . '|cover' ] = $cover;
+			}
+		}
+		$pairs = array_values( array_filter( $pairs, static fn( $pair ) => 'cover' !== $pair[1] ) );
+		if ( array() === $pairs ) {
+			return $out;
+		}
+	}
 	$table   = afoideli_moodboards_choices_table();
 	$holders = implode( ' OR ', array_fill( 0, count( $pairs ), '(uid = %s AND choice = %s)' ) );
 	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table name is the site's own.
@@ -318,6 +380,12 @@ function afoideli_moodboards_lookup( string $lang, array $keys ): array {
  * @param int   $status The status when ready.
  */
 function afoideli_moodboards_response( array $body, bool $ready, int $status = 200 ): WP_REST_Response {
+	/**
+	 * Filters an answer before it is sent: the theme gives each picture its address and its widths (D-121).
+	 *
+	 * @param array $body The answer.
+	 */
+	$body     = (array) apply_filters( 'afoideli_moodboards_answer', $body );
 	$response = new WP_REST_Response( $body, $ready ? $status : 503 );
 	$response->header( 'Cache-Control', ( $ready && 200 === $status ) ? 'public, max-age=300, s-maxage=3600' : 'no-store' );
 	$response->header( 'X-AFD-Build', (string) ( $body['build'] ?? 0 ) );

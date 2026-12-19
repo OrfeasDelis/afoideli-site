@@ -94,7 +94,8 @@ return array(
 		$after = afoideli_moodboards_derive( $afd_mb_collection( 'mk-terra', 'mk', 'Terra', 'tiles' ), $afd_mb_brand( 'mk', 'Maker' ), array( 'mk-terra-30' => $product ), 'en', $afd_mb_labels );
 		afd_same( array( 'p:mk-terra-30:sand' ), array_map( static fn( $c ) => $c['id'], $before['choices'] ) );
 		afd_same( array( 'p:mk-terra-30:sand', 'p:mk-terra-30:grey' ), array_map( static fn( $c ) => $c['id'], $after['choices'] ) );
-		afd_same( array( 'product' => 'mk-terra-30', 'finish' => 'grey', 'code' => 'T2' ), $after['choices'][1]['ref'] );
+		afd_same( array( 'product' => 'mk-terra-30', 'finish' => 'grey', 'code' => 'T2', 'href' => '/en/products/mk-terra-30?cod=T2', 'save' => 'mk-terra-30-T2', 'name' => 'Terra 30x30 T2' ), $after['choices'][1]['ref'] );
+		afd_same( null, $after['choices'][1]['model'] );
 		afd_same( 'T2', $after['choices'][1]['internal']['config'] );
 		afd_true( ! isset( $after['choices'][1]['format'] ), 'a choice carries no format' );
 	},
@@ -171,7 +172,7 @@ return array(
 		$d    = afoideli_moodboards_derive( $afd_mb_collection( 'mk-p', 'mk', 'P', 'wall-panels' ), $afd_mb_brand( 'mk', 'Maker' ), array( 'mk-panel' => $panel, 'mk-room' => $room ), 'en', $afd_mb_labels );
 		afd_same( array( 'p:mk-panel' ), array_map( static fn( $c ) => $c['id'], $d['choices'] ) );
 		afd_same( 'tile-sample', $d['choices'][0]['type'] );
-		afd_same( array( 'product' => 'mk-panel', 'finish' => null, 'code' => null ), $d['choices'][0]['ref'] );
+		afd_same( array( 'product' => 'mk-panel', 'finish' => null, 'code' => null, 'href' => '/en/products/mk-panel', 'save' => 'mk-panel', 'name' => 'Panel P1' ), $d['choices'][0]['ref'] );
 	},
 	'a room photograph is never read as a finish: only the record names one' => static function () use ( $afd_mb_brand, $afd_mb_collection, $afd_mb_img, $afd_mb_labels ) {
 		$p = array(

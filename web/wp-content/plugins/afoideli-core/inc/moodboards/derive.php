@@ -24,7 +24,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** The revision of the rule. Part of every build's fingerprint: a change here rebuilds the index. */
-const AFOIDELI_MOODBOARDS_RULE = 1;
+const AFOIDELI_MOODBOARDS_RULE = 2;
 
 /** The kinds of picture a choice or a cover can be. A labelled kind is named as such wherever it is shown. */
 const AFOIDELI_MOODBOARDS_TYPES = array(
@@ -92,7 +92,8 @@ function afoideli_moodboards_fold( string $text ): string {
 		$plain  = class_exists( 'Normalizer' ) ? (string) Normalizer::normalize( $text, Normalizer::FORM_D ) : $text;
 		$folded = str_replace( 'ς', 'σ', mb_strtolower( (string) preg_replace( '/\p{M}/u', '', $plain ), 'UTF-8' ) );
 	}
-	return trim( (string) preg_replace( '/\s+/u', ' ', $folded ) );
+	// A maker's «Desert_Flakes» is found as «desert flakes».
+	return trim( (string) preg_replace( '/[\s_]+/u', ' ', $folded ) );
 }
 
 /**
@@ -242,6 +243,42 @@ function afoideli_moodboards_configuration( array $product, array $finish, int $
 }
 
 /**
+ * What an exact choice gives a saved item and an enquiry: the product page's address with the selection its family
+ * reads (`?cod=` the article code of a tile product's sheet, `?fin=` the finish of a tap or sanitary product), and the
+ * saved item's id as that page writes it (`<product>-<code>` or `<product>-<finish>`), so that the same article saved
+ * from the board and from its page is one item of the list.
+ *
+ * @param array       $product The product's record.
+ * @param string|null $finish  The finish id, or null for a product offered in no finish.
+ * @param string      $code    The article's code, or ''.
+ * @param string      $lang    "el" or "en".
+ * @return array{product: string, finish: string|null, code: string|null, href: string, save: string, name: string}
+ */
+function afoideli_moodboards_ref( array $product, ?string $finish, string $code, string $lang ): array {
+	$pid   = (string) $product['id'];
+	$path  = ( 'en' === $lang ? '/en' : '' ) . '/products/' . (string) ( $product['slug'] ?? $pid );
+	$model = (string) ( $product['name'] ?? $pid );
+	if ( '' !== $code && null !== $finish ) {
+		$query = '?cod=' . rawurlencode( $code );
+		$save  = $pid . '-' . $code;
+	} elseif ( null !== $finish ) {
+		$query = '?fin=' . rawurlencode( $finish );
+		$save  = $pid . '-' . $finish;
+	} else {
+		$query = '';
+		$save  = $pid;
+	}
+	return array(
+		'product' => $pid,
+		'finish'  => $finish,
+		'code'    => '' !== $code ? $code : null,
+		'href'    => $path . $query,
+		'save'    => $save,
+		'name'    => '' !== $code ? $model . ' ' . $code : $model,
+	);
+}
+
+/**
  * One collection's entry in a language, with its choices and what the report needs.
  *
  * @param array  $collection The collection's record.
@@ -352,17 +389,13 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 					'id'        => 'p:' . $pid,
 					'label'     => $model,
 					'labels'    => array( $model ),
-					'model'     => $model,
+					'model'     => $surface ? null : $model,
 					'component' => null,
 					'image'     => $image,
 					'type'      => $type,
 					'labelled'  => false,
 					'exact'     => $exact,
-					'ref'       => $exact ? array(
-						'product' => $pid,
-						'finish'  => null,
-						'code'    => '' !== $config ? $config : null,
-					) : null,
+					'ref'       => $exact ? afoideli_moodboards_ref( $product, null, (string) $config, $lang ) : null,
 					'internal'  => array(
 						'source'    => afoideli_moodboards_source( $product ),
 						'products'  => array( $pid ),
@@ -402,17 +435,14 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 					'id'        => 'p:' . $pid . ':' . $finish['id'],
 					'label'     => $label,
 					'labels'    => afoideli_moodboards_texts( $finish['name'] ?? '' ),
-					'model'     => $model,
+					// A surface's product name holds its size: the picker names its finish alone (the saved item names both).
+					'model'     => $surface ? null : $model,
 					'component' => isset( $finish['group'] ) ? afoideli_moodboards_text( $finish['group'], $lang ) : null,
 					'image'     => $image,
 					'type'      => $type,
 					'labelled'  => AFOIDELI_MOODBOARDS_TYPES[ $type ]['labelled'],
 					'exact'     => $exact,
-					'ref'       => $exact ? array(
-						'product' => $pid,
-						'finish'  => (string) $finish['id'],
-						'code'    => '' !== $config ? $config : null,
-					) : null,
+					'ref'       => $exact ? afoideli_moodboards_ref( $product, (string) $finish['id'], (string) $config, $lang ) : null,
 					'internal'  => array(
 						'source'    => afoideli_moodboards_source( $product ),
 						'products'  => array( $pid ),

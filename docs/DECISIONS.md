@@ -9,6 +9,51 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-149 · 2026-12-19 · A product alone and a finish chip stand on the board without their white ground
+
+**Awaiting the owner.** On the Moodboards board a product photographed alone (`isolated-product`) and a finish chip
+are drawn in their own proportion with their white ground multiplied away, so that the object stands on the board, as
+the proposal's tap and basin cutouts do. Every picture is a rectangle: the proposal's hand-cut outlines of three taps,
+a basin and a door are not built, and no finish is painted on another finish's photograph (D-143). A tile sample, a
+detail and a collection photograph fill their rectangle edge to edge.
+
+## D-148 · 2026-12-19 · What a board sends to the saved list and to a quote
+
+**Awaiting the owner.** «Save products to list» adds a board's exact products (choices with a `ref`, D-142) to the
+site's saved list with the id, address and selection their own product pages save, so that one article is one item.
+«Request a quote» does the same and opens Contact's project request with the list attached
+(`/contact?type=project&quote=1`, the explicit list request of D-125): the server's enquiry, never a mail link. A
+visual reference never enters either; the sentence above the two actions counts both kinds before either is used. The
+picker's «Saved» shows the saved list's products with a picture, placed as exact products.
+
+## D-147 · 2026-12-19 · Pins fix a layer's place; no presets or shuffle
+
+**Awaiting the owner.** The proposal's pins kept a finish through its colour presets and shuffle. Those presets are
+curated pairings that do not exist yet (its notes, section 6), so neither presets nor shuffle are built; a pin fixes a
+layer's place and size instead, and «Arrange» leaves pinned layers where they are. Presets can come back when the owner
+curates them.
+
+## D-146 · 2026-12-19 · The Moodboards page, built from the merged frame proposal
+
+The owner merged the frame proposal (#76) and his brief of 19 December asks for `/moodboards/` and `/en/moodboards/`
+with the board editor. The page is a family of its own (`docs/design/pages/MOODBOARDS.md`, draft lock `moodboards`) on
+the Moodboards index (D-140). The build's choices, **awaiting the owner**:
+
+- The first HTML holds the H1, the explanation and the catalogue of collections a board takes from: a plain form
+  (text, category, maker), one batch of 24 cards as plain links and a plain link to the next page (D-103). The proposal
+  showed that list only inside its picker dialog; the picker is built too.
+- The page and its later pages are indexed at the production stage like every list; a filtered or searched address is
+  never indexed and its canonical is the first page. A board has no address, is never in the HTML and never reaches
+  the server: it lives in `localStorage` under `afoideli:moodboards:1`, one key for both languages, with nothing
+  migrated from the proposal's key.
+- Saved choices are asked of the index again on every visit, in the page's language; a choice it no longer holds is
+  flagged and kept; nothing is substituted.
+- The index gains, for this page: each exact choice's product address, saved-item id and name; each language's
+  filter choices; a collection's labelled photograph in its choices' answer; underscores read as spaces in its search
+  words. The rule's revision is 2.
+- `AFD.moodboards.add()` (`assets/js/moodboards-store.js`) is the entry point «add to board» will use from product
+  pages and brand previews (the next pull request).
+
 ## D-145 · 2026-12-19 · The Moodboards check runs in `npm run check`
 
 **Awaiting the owner.** `npm run moodboards:check` (`scripts/moodboards-check.php`) derives the Moodboards index from

@@ -8,7 +8,7 @@
 // site's stage back and forth re-slugs its pages under the free Polylang, which this suite must not leave behind.
 import { readdirSync } from "node:fs";
 
-export default async function moodboards({ check, wp, importAll, read, write, get, dir, join, unlinkSync }) {
+export default async function moodboards({ check, wp, importAll, read, write, get, dir, join, unlinkSync, budgets, gzipSync, lastMetric, base }) {
   const route = async (path, query = {}) => {
     const response = await get(`/wp-json/afd/v1/moodboards${path}?${new URLSearchParams(query)}`);
     return { status: response.status, ...(response.status === 200 || response.status === 404 ? JSON.parse(response.html) : {}) };
@@ -58,7 +58,38 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
   const opened = await route("/florim-earthtech", { lang: "en", limit: 5 });
   check("a collection's choices are a bounded page, fetched on demand", opened.status === 200 && opened.choices.length <= 5 && opened.total >= opened.choices.length);
   check("a visual reference never carries a product reference", opened.choices.every((c) => c.exact === (c.ref !== null)));
-  check("no internal ids are in an answer", !JSON.stringify(opened).includes('"internal"') && !JSON.stringify(opened).includes("https://"));
+  check("no internal ids are in an answer", !JSON.stringify(opened).includes('"internal"') && !JSON.stringify(opened).includes('"source"') && !JSON.stringify(opened).includes("maker.example"));
+  check("every picture of an answer carries its address on the store", opened.choices.every((c) => typeof c.image.url === "string" && c.image.url.endsWith(c.image.src)));
+  check("an exact choice names its product page and the saved item's id", opened.choices.filter((c) => c.exact).every((c) => /^\/en\/products\/[a-z0-9-]+(\?(cod|fin)=.+)?$/.test(c.ref.href) && c.ref.save.startsWith(c.ref.product)));
+
+  // ------------------------------------------------------------------------------------------- the page
+  const batch = 24;
+  for (const prefix of ["", "/en"]) {
+    const first = await get(`${prefix}/moodboards/`);
+    const cards = [...first.html.matchAll(/<li class="mb-card" data-id="([^"]+)"/g)].map((m) => m[1]);
+    check(`${prefix || "/"}moodboards: 200, one H1, ${batch} cards as plain links`, first.status === 200 && (first.html.match(/<h1\b/g) || []).length === 1 && cards.length === batch && (first.html.match(/class="mb-card-link" href="[^"]+\/collections\//g) || []).length === batch);
+    check(`${prefix || "/"}moodboards: canonical, the other language and no board in the HTML`, first.html.includes(`<link rel="canonical" href="${base}${prefix}/moodboards/">`) && /hreflang="en"/.test(first.html) && /hreflang="el"/.test(first.html) && !first.html.includes("mb-piece") && !first.html.includes("afoideli:moodboards"));
+    const ld = [...first.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => { try { return JSON.parse(m[1]); } catch { return null; } });
+    check(`${prefix || "/"}moodboards: the structured data parses and lists the page's cards`, ld.length > 0 && ld.every(Boolean) && JSON.stringify(ld).includes('"numberOfItems":' + collections.length) && !/price|offer|availability/i.test(JSON.stringify(ld)));
+    // Every collection is reached by the plain next-page links.
+    const seen = [];
+    let url = `${prefix}/moodboards/`;
+    for (let n = 0; url && n < 50; n++) {
+      const page = await get(url);
+      if (page.status !== 200) break;
+      seen.push(...[...page.html.matchAll(/<li class="mb-card" data-id="([^"]+)"/g)].map((m) => m[1]));
+      const next = page.html.match(/<a class="mb-btn" href="([^"]+)" data-mb-next>/);
+      url = next ? new URL(next[1].replace(/&amp;|&#038;/g, "&")).pathname : null;
+    }
+    check(`${prefix || "/"}moodboards: every collection is reached once by plain links (${seen.length})`, seen.length === collections.length && new Set(seen).size === seen.length);
+    check(`${prefix || "/"}moodboards/page/1 and a page past the end are Not found`, (await get(`${prefix}/moodboards/page/1/`)).status === 404 && (await get(`${prefix}/moodboards/page/999/`)).status === 404);
+    const filtered = await get(`${prefix}/moodboards/?brand=fantini&q=chrome`);
+    check(`${prefix || "/"}moodboards?brand=…&q=…: filtered on the server, canonical to the first page`, filtered.status === 200 && filtered.html.includes(`<link rel="canonical" href="${base}${prefix}/moodboards/">`) && [...filtered.html.matchAll(/<span class="mb-card-brand">([^<]+)</g)].every((m) => /fantini/i.test(m[1])));
+  }
+  const html = (await get("/moodboards/")).html;
+  check("the page's HTML is within the list budget", Buffer.byteLength(html) <= budgets.html_bytes && gzipSync(html).length <= budgets.html_gzip_bytes, `${Buffer.byteLength(html)} / ${gzipSync(html).length}`);
+  const metric = lastMetric("/moodboards/");
+  check("the page reads no record and a bounded number of queries", metric !== null && metric.record_queries === 0 && metric.queries <= budgets.queries, JSON.stringify(metric));
   check("an unknown collection is Not found", (await route("/zz-no-such-collection", { lang: "en" })).status === 404);
 
   // ---------------------------------------------------------------------------------------- the workflow

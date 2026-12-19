@@ -169,6 +169,7 @@ final class Afoideli_Moodboards_Builder {
 		$sigs       = array();
 		$report     = array();
 		$indexed    = array();
+		$all_facets = array();
 		foreach ( $langs as $lang ) {
 			$pos    = 0;
 			$rows   = array();
@@ -182,8 +183,24 @@ final class Afoideli_Moodboards_Builder {
 				'unmapped'      => array(),
 				'special'       => array(),
 			);
+			$facets = array(
+				'brands'     => array(),
+				'categories' => array(),
+			);
 			foreach ( $this->derive( $lang, $brands, $products_of, $categories ) as $one ) {
 				$entry                  = $one['entry'];
+				$facets['brands'][ $entry['brand'] ] = array(
+					'id'    => $entry['brand'],
+					'label' => $entry['card']['brandName'],
+					'count' => ( $facets['brands'][ $entry['brand'] ]['count'] ?? 0 ) + 1,
+				);
+				foreach ( $entry['card']['categories'] as $category ) {
+					$facets['categories'][ $category['id'] ] = array(
+						'id'    => $category['id'],
+						'label' => $category['label'],
+						'count' => ( $facets['categories'][ $category['id'] ]['count'] ?? 0 ) + 1,
+					);
+				}
 				$indexed[ $lang ][]     = $entry['uid'];
 				$sigs[ $lang ][ $entry['uid'] ] = $one['sig'];
 				$rows[]                 = array( $build, $lang, $pos++, $entry['uid'], $entry['brand'], ',' . implode( ',', $entry['categories'] ) . ',', ',' . implode( ',', $entry['looks'] ) . ',', $one['sig'], $entry['hay'], (string) wp_json_encode( $entry['card'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );
@@ -224,6 +241,19 @@ final class Afoideli_Moodboards_Builder {
 				throw new RuntimeException( "the build wrote {$picked} choices in {$lang} for {$counts['choices']}" );
 			}
 			$report[ $lang ] = $counts;
+			// The filters' choices: the makers by name, the categories in the tree's order.
+			$brand_list = array_values( $facets['brands'] );
+			usort( $brand_list, static fn( $a, $b ) => strcmp( afoideli_moodboards_fold( $a['label'] ), afoideli_moodboards_fold( $b['label'] ) ) );
+			$category_list = array();
+			foreach ( array_keys( $categories ) as $id ) {
+				if ( isset( $facets['categories'][ $id ] ) ) {
+					$category_list[] = $facets['categories'][ $id ];
+				}
+			}
+			$all_facets[ $lang ] = array(
+				'brands'     => $brand_list,
+				'categories' => $category_list,
+			);
 		}
 		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
@@ -264,6 +294,7 @@ final class Afoideli_Moodboards_Builder {
 				'langs'       => $langs,
 				'fingerprint' => $fingerprint,
 				'report'      => $report,
+				'facets'      => $all_facets,
 				'sigs'        => $sigs,
 				'built_at'    => gmdate( 'Y-m-d H:i:s' ),
 			),
