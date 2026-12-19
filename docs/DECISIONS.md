@@ -9,6 +9,56 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-145 · 2026-12-19 · The Moodboards check runs in `npm run check`
+
+**Awaiting the owner.** `npm run moodboards:check` (`scripts/moodboards-check.php`) derives the Moodboards index from
+`content/` by the plugin's own PHP rule and fails on a collection missing or twice in a language. It joins
+`npm run check`, so CI and the Stop hook run it on every pull request; it needs only PHP, which `npm run test:php`
+already needs. The plugin's main file loads `inc/moodboards.php` (and, for WP-CLI, `inc/moodboards-build.php`) and
+installs the two tables on activation. No dependency and no plugin is added.
+
+## D-144 · 2026-12-19 · Which statuses the Moodboards index holds
+
+**Awaiting the owner.** The index never decides a status: a collection is in it, in a language, when its record is not
+retired, its brand has a record and its page in that language is published by the importer. At the stage `review`
+(staging and disposable sites) that is every record, so the index holds all 180 collections today; at `production`
+only a record whose file says `published`, so the index on a production site stays empty until records are published
+by pull request. The brand pages are to use the same rule (`afoideli_moodboards_shown()`), so that a brand's
+collections and its Moodboards entries are one set.
+
+## D-143 · 2026-12-19 · No illustration is generated for Moodboards yet
+
+**Awaiting the owner.** The index has a labelled `illustration` kind but produces none. The «Try finishes» tracings of
+D-111 and the proposal's simulated tap finishes are not mapped: a model in a finish it was not photographed in is
+shown as that finish's chip, never as a recoloured photograph, until the owner approves an illustration source.
+
+## D-142 · 2026-12-19 · When a Moodboards choice is an exact configuration
+
+**Awaiting the owner.** A choice is an exact configuration, which a saved item, a list or a quote line may take, only
+when the records prove one article: one product, one finish of it, a single group of finishes, and no format or exactly
+one whose code for that finish is printed. A sample shared by several formats, a product with several formats, and a
+finish of one part of a product whose other parts have finishes of their own are visual references, with no product
+reference in any answer (D-125). The product, finish, component, configuration and source ids are kept on the server
+for the specification and the ERP.
+
+## D-141 · 2026-12-19 · What each Moodboards picture is called
+
+**Awaiting the owner.** A sample of tiles, wall panels, parquet or natural materials is a `tile-sample`, placed edge to
+edge; of any other category a `chip`. A product photographed alone in the finish its record names is an
+`isolated-product` (a surface's, a `tile-sample`); in its setting, a `detail`. The collection's photograph is always a
+labelled `collection-photo`. The records do not say whether a sample is cropped edge to edge: that is the maker's
+sample as collected, and a sample that is not is a record to correct.
+
+## D-140 · 2026-12-19 · The Moodboards import rule, built as data
+
+The owner's brief of 19 December authorised implementing now the scraping and import rule of section 6 of the frame
+proposal's notes (#76): “Implement the scraping and import rule in section 6 of the pinned handover now, including
+documentation, validation and tests.” `wp afd import` derives one entry for every collection shown under a brand, in
+each language, from the records table, with its visual choices, into two prepared tables published like the search's;
+a public, bounded route reads them; `wp afd moodboards status` and `verify` and `npm run moodboards:check` hold the
+index to the collections. No list is kept and no page is scraped. The rule is `docs/moodboards.md`. The board editor
+(`/moodboards/`, `/en/moodboards/`) and «add to board» are later pull requests, from the merged design.
+
 ## D-127 · 2026-12-19 · Build catalogue listings in WordPress Playground
 
 The owner reported a failed SensiTerre import and asked to “put the fix in a separate PR against main”.

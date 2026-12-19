@@ -213,6 +213,30 @@ every page sends the build number with it, so a new build is never answered from
 synonyms; if the table is damaged, drop `{prefix}afd_search` and delete the options `afd_search_state`,
 `afd_search_db_version` and `afd_search_build_seq` first.
 
+## The Moodboards index
+
+**Run on 19 December 2026** on a disposable WordPress with SQLite (the SQLite Database Integration plugin; no MariaDB
+on that machine). **Not run on a host.**
+
+The boards' data is prepared by the import (`docs/moodboards.md`). Nothing is done by hand: `wp afd import` and
+`wp afd retire` build it when a brand, collection or product record, a published page or a category's name changed,
+and empty the caches.
+
+```
+wp afd moodboards status                       its counts per language; fails when it is out of date
+wp afd moodboards verify [--list]              one entry per collection shown under a brand, per language; reports
+                                               missing and duplicate ids, unmapped variants, photo-only collections
+wp afd moodboards build [--force]              build it on its own, or again from nothing
+npm run moodboards:check                       the same comparison from content/, without WordPress (in npm run check)
+```
+
+**Order of a deploy.** The import (step 2) builds it; then `wp afd moodboards verify`. Until its first build the
+route answers 503.
+
+**Recovery.** It is not a source. `wp afd moodboards build --force` makes it again from the records table; if a table
+is damaged, drop `{prefix}afd_moodboards` and `{prefix}afd_moodboard_choices` and delete the options
+`afd_moodboards_state`, `afd_moodboards_db_version` and `afd_moodboards_build_seq` first.
+
 ### The WordPress test
 
 **Run on 15 December 2026**, locally: 71 checks passed, twice in a row on the same site.
