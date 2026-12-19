@@ -11,7 +11,8 @@
 <body>
 <div class="ad-page">
 <a class="skip" href="#main">Skip to content</a>
-<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-menu" viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></symbol>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></symbol>
@@ -35,63 +36,86 @@
 <main id="main">
 <h1 class="sr">Afoi Deli Floor + Bath · Tiles, bathrooms and kitchens in Athens</h1>
 <div id="home">
-<section class="hero" aria-label="Featured collections" aria-roledescription="Carousel">
- <article class="slide" data-slide="nostromo" >
-   <div class="scene"><img class="scene-img" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/nostromo/hero.webp" alt="Fantini taps and shower against terracotta walls" fetchpriority="high">
-   <a class="spot" href="#nostromo" aria-label="Taps · Nostromo"><span>Taps · Nostromo</span></a></div>
-   <div class="feature">
-     <p class="eyebrow">Fantini <i></i> Taps</p>
-     <h2>Nostromo</h2>
-     <a class="text-link discover" href="#nostromo">Explore collection</a>
-   </div>
+<section class="hero" aria-label="Product categories" aria-roledescription="Carousel">
+ <article class="slide" data-slide="bath" >
+   <div class="scene"><img class="scene-img" src="/wp-content/themes/afoideli/assets/img/floor-bath/landing-bath-1600.jpg" alt="Blue basin, mirror and timber panelling in a bathroom" fetchpriority="high"></div>
+   <div class="feature"><h2>Bathroom</h2>
+   <a class="text-link discover" href="#collections/bath">Explore category</a></div>
  </article>
-<article class="slide" data-slide="lunaris" aria-hidden="true" inert>
-   <div class="scene"><img class="scene-img" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/apertura-pc-lunaris.webp" alt="Living room with polished Lunaris flooring and green armchairs" loading="lazy">
-   <a class="spot" href="#lunaris" aria-label="Tiles · Lunaris"><span>Tiles · Lunaris</span></a></div>
-   <div class="feature">
-     <p class="eyebrow">Ceramica Sant’Agostino <i></i> Tiles</p>
-     <h2>Lunaris</h2>
-     <a class="text-link discover" href="#lunaris">Explore collection</a>
-   </div>
+<article class="slide" data-slide="tiles" aria-hidden="true" inert>
+   <div class="scene"><img class="scene-img" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/sensiterre/gallery-14.webp" alt="Matt tiles in a living area with a timber ceiling" loading="lazy"></div>
+   <div class="feature"><h2>Tiles</h2>
+   <a class="text-link discover" href="#collections/tiles">Explore category</a></div>
  </article>
-<article class="slide" data-slide="itaca" aria-hidden="true" inert>
-   <div class="scene"><img class="scene-img" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/itaca/hero.webp" alt="A pair of round Itaca basins beneath one mirror" loading="lazy">
-   <a class="spot" href="#itaca" aria-label="Washbasins · Itaca"><span>Washbasins · Itaca</span></a></div>
-   <div class="feature">
-     <p class="eyebrow">Ceramica Cielo <i></i> Washbasins</p>
-     <h2>Itaca</h2>
-     <a class="text-link discover" href="#itaca">Explore collection</a>
-   </div>
+<article class="slide" data-slide="taps" aria-hidden="true" inert>
+   <div class="scene"><img class="scene-img" src="/wp-content/themes/afoideli/assets/img/floor-bath/landing-kitchens-1600.jpg" alt="Wall-mounted taps in a range of finishes" loading="lazy"></div>
+   <div class="feature"><h2>Taps</h2>
+   <a class="text-link discover" href="#collections/taps">Explore category</a></div>
  </article>
-<article class="slide" data-slide="poetica" aria-hidden="true" inert>
-   <div class="scene"><img class="scene-img" src="/wp-content/themes/afoideli/assets/img/floor-bath/landing-kitchen.jpg" alt="Poetica 1: composition with island, Pecan Ash wooden frame doors and Space Black microdecor PET doors" loading="lazy">
-   <a class="spot" href="#poetica" aria-label="Kitchens · Poetica"><span>Kitchens · Poetica</span></a></div>
-   <div class="feature">
-     <p class="eyebrow">Scavolini <i></i> Kitchens</p>
-     <h2>Poetica</h2>
-     <a class="text-link discover" href="#poetica">Explore collection</a>
-   </div>
+<article class="slide" data-slide="kitchens" aria-hidden="true" inert>
+   <div class="scene"><img class="scene-img" src="/wp-content/themes/afoideli/assets/img/floor-bath/landing-kitchen.jpg" alt="Poetica 1: composition with island, Pecan Ash wooden frame doors and Space Black microdecor PET doors" loading="lazy"></div>
+   <div class="feature"><h2>Kitchens</h2>
+   <a class="text-link discover" href="#collections/kitchens">Explore category</a></div>
  </article>
+<article class="slide" data-slide="wellness" aria-hidden="true" inert>
+   <div class="scene"><img class="scene-img" src="/wp-content/themes/afoideli/assets/img/categories/wellness-yoku-sh.jpg" alt="Timber Yoku SH cabin with a glazed front" loading="lazy"></div>
+   <div class="feature"><h2>Wellness</h2>
+   <a class="text-link discover" href="#collections/wellness">Explore category</a></div>
+ </article>
+<article class="slide" data-slide="heating" aria-hidden="true" inert>
+   <div class="scene"><img class="scene-img" src="/wp-content/themes/afoideli/assets/img/categories/radiators-terre.jpg" alt="Vertical Terre radiators on the wall" loading="lazy"></div>
+   <div class="feature"><h2>Radiators</h2>
+   <a class="text-link discover" href="#collections/heating">Explore category</a></div>
+ </article>
+ <a class="scroll-down" href="#collections" aria-label="Collections"><svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></a>
  <div class="pager">
-   <div class="progress" aria-hidden="true"><span>01</span><i></i>04</div>
-   <button data-dir="-1" aria-label="Previous collection"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button>
-   <button data-dir="1" aria-label="Next collection"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button>
+   <div class="progress" aria-hidden="true"><span>01</span><i></i>06</div>
+   <button data-dir="-1" aria-label="Previous category"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+   <button data-dir="1" aria-label="Next category"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button>
  </div>
  <div class="sr" id="announce" aria-live="polite"></div>
 </section>
 <section class="section" id="collections">
  <div class="section-top">
- <h2>Collections</h2>
+ <h2 data-title="Collections">Collections</h2>
  <div class="controls">
  <nav class="filters" aria-label="Categories"><a href="#collections" data-filter="all" aria-current="true">All</a>
 <a href="#collections/tiles" data-filter="tiles" >Tiles</a>
-<a href="#collections/bath" data-filter="bath" >Bath</a>
+<a href="#collections/bath" data-filter="bath" >Sanitary ware</a>
 <a href="#collections/taps" data-filter="taps" >Taps</a>
 <a href="#collections/kitchens" data-filter="kitchens" >Kitchens</a>
 <a href="#collections/wellness" data-filter="wellness" >Wellness</a>
-<a href="#collections/heating" data-filter="heating" >Heating</a></nav>
+<a href="#collections/heating" data-filter="heating" >Radiators</a></nav>
  <div class="modes"><button aria-label="Grid view" aria-pressed="true" data-layout="grid"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg></button><button aria-label="List view" aria-pressed="false" data-layout="rows"><svg class="icon" aria-hidden="true"><use href="#i-rows"></use></svg></button></div>
  </div></div>
+ <nav class="browse" data-browse="tiles" aria-label="Tiles" hidden>
+  <a href="#collections/tiles" data-kind="">Collections</a><span>Look</span>
+  <a href="#collections/tiles/marble" data-kind="marble" data-match="lunaris" >Marble look</a>
+<a href="#collections/tiles/terracotta" data-kind="terracotta" data-match="sensiterre" >Terracotta</a>
+</nav>
+<nav class="browse" data-browse="bath" aria-label="Sanitary ware" hidden>
+  <a href="#collections/bath" data-kind="">Collections</a><span>Installation</span>
+  <a href="#collections/bath/suspended" data-kind="suspended" data-match="itaca" data-index="0">Suspended</a>
+<a href="#collections/bath/floor" data-kind="floor" data-match="itaca" data-index="2">Floor-standing</a>
+</nav>
+<nav class="browse" data-browse="taps" aria-label="Taps" hidden>
+  <a href="#collections/taps" data-kind="">Collections</a><span>Installation</span>
+  <a href="#collections/taps/deck" data-kind="deck" data-match="nostromo" >Deck-mounted</a>
+<a href="#collections/taps/wall" data-kind="wall" data-match="octo" >Wall-mounted</a>
+</nav>
+<nav class="browse" data-browse="kitchens" aria-label="Kitchens" hidden>
+  <a href="#collections/kitchens" data-kind="">Collections</a><span>Layout</span>
+  <a href="#collections/kitchens/island" data-kind="island" data-match="poetica" data-index="0">With island</a>
+<a href="#collections/kitchens/linear" data-kind="linear" data-match="poetica" data-index="1">Linear</a>
+</nav>
+<nav class="browse" data-browse="wellness" aria-label="Wellness" hidden>
+  <a href="#collections/wellness" data-kind="">Collections</a><span>Type</span>
+  <a href="#collections/wellness/combined" data-kind="combined" data-match="yoku" >Sauna and hammam</a>
+</nav>
+<nav class="browse" data-browse="heating" aria-label="Radiators" hidden>
+  <a href="#collections/heating" data-kind="">Collections</a><span>Type</span>
+  <a href="#collections/heating/electric" data-kind="electric" data-match="terre" >Electric</a>
+</nav>
  <div class="cards"><a class="collection " href="#itaca" data-cat="bath" data-card="itaca">
  <div class="cover"><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/itaca/hero.webp" alt="A pair of round Itaca basins beneath one mirror" loading="lazy"></div>
  <div class="caption"><div class="kicker">Ceramica Cielo</div><h3>Itaca</h3></div><span class="type">Washbasins</span>
@@ -135,14 +159,21 @@
  </div>
  <div class="mix">
  <h2>Material pairings</h2>
- <p>Try tile, basin, cabinet and tap finishes together for one bathroom.</p>
+ <p>Lock the finishes you like and try new combinations.</p>
+ <div class="mix-tabs">
+ <button data-board="0" aria-pressed="true">Board A</button>
+ <button data-board="1" aria-pressed="false">Board B</button>
+ <button class="text-link" data-compare>Compare</button></div>
+ <div class="presets"><button data-preset="0"><i></i>Sand</button>
+<button data-preset="1"><i></i>Olive</button>
+<button data-preset="2"><i></i>Graphite</button></div>
  <div data-bind="lunaris"><fieldset class="choices swatch" data-field="colour">
  <legend>Tile <span></span></legend>
  <label class="choice" title="White"><input type="radio" name="pair-colour" value="white" data-name="White"  data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/lunaris-white-nat-90180-s11-sct2-m1-03.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/lunaris-white-nat-90180-s11-sct2-m1-03.webp" alt="" loading="lazy"><b class="sr">White</b></span></label>
 <label class="choice" title="Ivory"><input type="radio" name="pair-colour" value="ivory" data-name="Ivory"  data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/lunaris-ivory-nat-90180-s11-sct2-m1-07.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/lunaris-ivory-nat-90180-s11-sct2-m1-07.webp" alt="" loading="lazy"><b class="sr">Ivory</b></span></label>
 <label class="choice" title="Pearl"><input type="radio" name="pair-colour" value="pearl" data-name="Pearl"  data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/lunaris-pearl-nat-90180-s11-sct2-m1-07.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/lunaris-pearl-nat-90180-s11-sct2-m1-07.webp" alt="" loading="lazy"><b class="sr">Pearl</b></span></label>
 <label class="choice" title="Ocean"><input type="radio" name="pair-colour" value="ocean" data-name="Ocean"  data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/lunaris-ocean-nat-90180-s11-sct2-m1-05.webp" checked><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/lunaris-ocean-nat-90180-s11-sct2-m1-05.webp" alt="" loading="lazy"><b class="sr">Ocean</b></span></label>
- </fieldset></div>
+ </fieldset><button class="lock" aria-pressed="false" aria-label="Lock · Tile" title="Lock · Tile"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></button></div>
 <div data-bind="itaca"><fieldset class="choices swatch" data-field="basin">
  <legend>Basin <span></span></legend>
  <label class="choice" title="Cioccolato"><input type="radio" name="pair-basin" value="ceramic-cl" data-name="Cioccolato"  data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20260604-9132-CL.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20260604-9132-CL.webp" alt="" loading="lazy"><b class="sr">Cioccolato</b></span></label>
@@ -154,7 +185,7 @@
 <label class="choice" title="Avena"><input type="radio" name="pair-basin" value="ceramic-av" data-name="Avena"  data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7303-AV.jpg" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7303-AV.jpg" alt="" loading="lazy"><b class="sr">Avena</b></span></label>
 <label class="choice" title="Muschio"><input type="radio" name="pair-basin" value="ceramic-mu" data-name="Muschio"  data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7304-MU.jpg" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7304-MU.jpg" alt="" loading="lazy"><b class="sr">Muschio</b></span></label>
 <label class="choice" title="Agave"><input type="radio" name="pair-basin" value="ceramic-ag" data-name="Agave"  data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" alt="" loading="lazy"><b class="sr">Agave</b></span></label>
- </fieldset></div>
+ </fieldset><button class="lock" aria-pressed="false" aria-label="Lock · Basin" title="Lock · Basin"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></button></div>
 <div data-bind="itaca"><fieldset class="choices swatch" data-field="cabinet">
  <legend>Cabinet <span></span></legend>
  <label class="choice" title="Talco"><input type="radio" name="pair-cabinet" value="lacquered-cabinet-tl" data-name="Talco"  data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7294-TL.jpg" alt="" loading="lazy"><b class="sr">Talco</b></span></label>
@@ -164,7 +195,7 @@
 <label class="choice" title="Muschio"><input type="radio" name="pair-cabinet" value="lacquered-cabinet-mu" data-name="Muschio"  data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7304-MU.jpg" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7304-MU.jpg" alt="" loading="lazy"><b class="sr">Muschio</b></span></label>
 <label class="choice" title="Agave"><input type="radio" name="pair-cabinet" value="lacquered-cabinet-ag" data-name="Agave"  data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7305-AG.jpg" alt="" loading="lazy"><b class="sr">Agave</b></span></label>
 <label class="choice" title="Rovere naturale"><input type="radio" name="pair-cabinet" value="wooden-cabinet-rn" data-name="Rovere naturale"  data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7325-RN.jpg" checked><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/finishes/20231124-7325-RN.jpg" alt="" loading="lazy"><b class="sr">Rovere naturale</b></span></label>
- </fieldset></div>
+ </fieldset><button class="lock" aria-pressed="false" aria-label="Lock · Cabinet" title="Lock · Cabinet"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></button></div>
 <div data-bind="nostromo"><fieldset class="choices swatch" data-field="finish">
  <legend>Tap <span></span></legend>
  <label class="choice" title="Chrome"><input type="radio" name="pair-finish" value="chrome" data-name="Chrome" data-code="50 02 E904WF" data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/02-chrome.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/02-chrome.webp" alt="" loading="lazy"><b class="sr">Chrome</b></span></label>
@@ -178,17 +209,61 @@
 <label class="choice" title="Pure Brass PVD"><input type="radio" name="pair-finish" value="pure-brass-pvd" data-name="Pure Brass PVD" data-code="50 Q7 E904WF" data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/q7-pure-brass-pvd.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/q7-pure-brass-pvd.webp" alt="" loading="lazy"><b class="sr">Pure Brass PVD</b></span></label>
 <label class="choice" title="Raw Metal PVD"><input type="radio" name="pair-finish" value="raw-metal-pvd" data-name="Raw Metal PVD" data-code="50 Q8 E904WF" data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/q8-raw-metal-pvd.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/q8-raw-metal-pvd.webp" alt="" loading="lazy"><b class="sr">Raw Metal PVD</b></span></label>
 <label class="choice" title="Brushed Stainless Steel"><input type="radio" name="pair-finish" value="brushed-stainless-steel" data-name="Brushed Stainless Steel" data-code="50 93 E904WF" data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/93-brushed-stainless-steel.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/93-brushed-stainless-steel.webp" alt="" loading="lazy"><b class="sr">Brushed Stainless Steel</b></span></label>
- </fieldset></div>
+ </fieldset><button class="lock" aria-pressed="false" aria-label="Lock · Tap" title="Lock · Tap"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></button></div>
  <div class="mix-actions"><button class="btn dark" data-set><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Save 3 products</button><button data-shuffle aria-label="Try another pairing" title="Try another pairing"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"></use></svg></button></div>
  </div></section>
+<section class="section" id="brands">
+ <div class="section-top"><h2>Brands</h2><button class="text-link" data-brand-toggle aria-controls="brand-directory" aria-expanded="false">Index A–Z <svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></button></div>
+ <div class="logos"><a href="#itaca" aria-label="Ceramica Cielo · Itaca"><img class="" src="/wp-content/themes/afoideli/assets/img/brands/ceramica-cielo.svg" alt="" loading="lazy"></a>
+<a href="#sensiterre" aria-label="Florim · SensiTerre"><img class="" src="/wp-content/themes/afoideli/assets/img/brands/florim.png" alt="" loading="lazy"></a>
+<a href="#nostromo" aria-label="Fantini · Nostromo"><img class="" src="/wp-content/themes/afoideli/assets/img/brands/fantini.svg" alt="" loading="lazy"></a>
+<a href="#octo" aria-label="Zucchetti · Octo X"><img class="" src="/wp-content/themes/afoideli/assets/img/brands/zucchetti.svg" alt="" loading="lazy"></a>
+<a href="#lunaris" aria-label="Ceramica Sant’Agostino · Lunaris"><img class="" src="/wp-content/themes/afoideli/assets/img/brands/ceramica-sant-agostino.svg" alt="" loading="lazy"></a>
+<a href="#yoku" aria-label="Effe · Yoku"><img class="" src="/wp-content/themes/afoideli/assets/img/brands/effe.svg" alt="" loading="lazy"></a></div>
+ <div id="brand-directory" hidden><div class="brand-index">
+  <div class="brand-tools">
+    <label class="sr" for="brand-query">Search brands</label>
+    <input type="search" id="brand-query" autocomplete="off" placeholder="Search brands" aria-controls="brand-list">
+    <span id="brand-status" role="status" aria-atomic="true">25 brands</span>
+  </div>
+  <ul id="brand-list" class="brand-list">
+    <li class="brand-row" data-brand-name="4Design"><button type="button" class="brand-action" data-ask="brand" data-brand="4Design" aria-label="Ask about 4Design"><span class="brand-name">4Design</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Antonio Lupi"><button type="button" class="brand-action" data-ask="brand" data-brand="Antonio Lupi" aria-label="Ask about Antonio Lupi"><span class="brand-name">Antonio Lupi</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Ceramica Cielo"><a class="brand-action" href="#itaca"><span class="brand-name">Ceramica Cielo</span><small class="brand-hint">Itaca</small></a></li>
+    <li class="brand-row" data-brand-name="Ceràmica Ferrés"><button type="button" class="brand-action" data-ask="brand" data-brand="Ceràmica Ferrés" aria-label="Ask about Ceràmica Ferrés"><span class="brand-name">Ceràmica Ferrés</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Ceramica Flaminia"><button type="button" class="brand-action" data-ask="brand" data-brand="Ceramica Flaminia" aria-label="Ask about Ceramica Flaminia"><span class="brand-name">Ceramica Flaminia</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Ceramica Sant'Agostino"><a class="brand-action" href="#lunaris"><span class="brand-name">Ceramica Sant'Agostino</span><small class="brand-hint">Lunaris</small></a></li>
+    <li class="brand-row" data-brand-name="Decor Walther"><button type="button" class="brand-action" data-ask="brand" data-brand="Decor Walther" aria-label="Ask about Decor Walther"><span class="brand-name">Decor Walther</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Effe"><a class="brand-action" href="#yoku"><span class="brand-name">Effe</span><small class="brand-hint">Yoku</small></a></li>
+    <li class="brand-row" data-brand-name="Euval"><button type="button" class="brand-action" data-ask="brand" data-brand="Euval" aria-label="Ask about Euval"><span class="brand-name">Euval</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Fantini"><a class="brand-action" href="#nostromo"><span class="brand-name">Fantini</span><small class="brand-hint">Nostromo</small></a></li>
+    <li class="brand-row" data-brand-name="Fima"><button type="button" class="brand-action" data-ask="brand" data-brand="Fima" aria-label="Ask about Fima"><span class="brand-name">Fima</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Florim"><a class="brand-action" href="#sensiterre"><span class="brand-name">Florim</span><small class="brand-hint">SensiTerre</small></a></li>
+    <li class="brand-row" data-brand-name="Inda"><button type="button" class="brand-action" data-ask="brand" data-brand="Inda" aria-label="Ask about Inda"><span class="brand-name">Inda</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Kronos"><button type="button" class="brand-action" data-ask="brand" data-brand="Kronos" aria-label="Ask about Kronos"><span class="brand-name">Kronos</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Mutina"><button type="button" class="brand-action" data-ask="brand" data-brand="Mutina" aria-label="Ask about Mutina"><span class="brand-name">Mutina</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Nicolazzi"><button type="button" class="brand-action" data-ask="brand" data-brand="Nicolazzi" aria-label="Ask about Nicolazzi"><span class="brand-name">Nicolazzi</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Original Parquet"><button type="button" class="brand-action" data-ask="brand" data-brand="Original Parquet" aria-label="Ask about Original Parquet"><span class="brand-name">Original Parquet</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Provenza"><button type="button" class="brand-action" data-ask="brand" data-brand="Provenza" aria-label="Ask about Provenza"><span class="brand-name">Provenza</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Quadro"><button type="button" class="brand-action" data-ask="brand" data-brand="Quadro" aria-label="Ask about Quadro"><span class="brand-name">Quadro</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Scavolini"><a class="brand-action" href="#poetica"><span class="brand-name">Scavolini</span><small class="brand-hint">Poetica</small></a></li>
+    <li class="brand-row" data-brand-name="Treemme"><button type="button" class="brand-action" data-ask="brand" data-brand="Treemme" aria-label="Ask about Treemme"><span class="brand-name">Treemme</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Tubes"><a class="brand-action" href="#terre"><span class="brand-name">Tubes</span><small class="brand-hint">Terre</small></a></li>
+    <li class="brand-row" data-brand-name="WOW Design"><button type="button" class="brand-action" data-ask="brand" data-brand="WOW Design" aria-label="Ask about WOW Design"><span class="brand-name">WOW Design</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Zebis"><button type="button" class="brand-action" data-ask="brand" data-brand="Zebis" aria-label="Ask about Zebis"><span class="brand-name">Zebis</span><small class="brand-hint">Ask</small></button></li>
+    <li class="brand-row" data-brand-name="Zucchetti"><a class="brand-action" href="#octo"><span class="brand-name">Zucchetti</span><small class="brand-hint">Octo X</small></a></li>
+  </ul>
+</div></div>
+ </section>
 </div>
 <div class="products">
 <article class="detail" data-item="itaca" id="itaca" aria-labelledby="name-itaca">
- <nav class="crumbs" aria-label="Breadcrumb"><a href="#collections">Collections</a><span>/</span><a href="#collections/bath">Bath</a><span>/</span>Itaca</nav>
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="#collections">Collections</a><span>/</span><a href="#collections/bath">Sanitary ware</a><span>/</span>Itaca</nav>
  <div class="split">
  <div class="gallery">
   <button class="stage " aria-label="Enlarge image"><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/itaca/hero.webp" alt="A pair of round Itaca basins beneath one mirror" loading="lazy"><span><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></button>
   <div class="thumbs" aria-label="Photographs"><button aria-current="true" data-view="cover"><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/itaca/hero.webp" alt="A pair of round Itaca basins beneath one mirror" loading="lazy"></button><button aria-current="false" data-view="room"><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-cielo/ceramica-cielo-itaca-washbasin-suspended-cabinet-128/20241001-7642-itac10.webp" alt="Ceramica Cielo · Itaca" loading="lazy"></button></div>
+
  </div>
  <div class="configure">
    <p class="eyebrow">Ceramica Cielo <i></i> Washbasins</p>
@@ -240,7 +315,49 @@
  <div class="split">
  <div class="gallery">
   <button class="stage " aria-label="Enlarge image"><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/csa-lunaris-ocean90180-kry-ivory90180-living.webp" alt="A living room in Lunaris Ocean Kry and Lunaris Ivory: a wall of large blue-grey and green marble-look tiles behind a grey sofa, a cream marble-look floor on a raised level and wooden shelves" loading="lazy"><span><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></button>
-  <div class="thumbs" aria-label="Photographs"><button aria-current="true" data-view="cover"><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/csa-lunaris-ocean90180-kry-ivory90180-living.webp" alt="A living room in Lunaris Ocean Kry and Lunaris Ivory: a wall of large blue-grey and green marble-look tiles behind a grey sofa, a cream marble-look floor on a raised level and wooden shelves" loading="lazy"></button><button aria-current="false" data-view="room"><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/apertura-pc-lunaris.webp" alt="Ceramica Sant’Agostino · Lunaris" loading="lazy"></button></div>
+  <div class="thumbs" aria-label="Photographs"><button aria-current="true" data-view="cover"><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/csa-lunaris-ocean90180-kry-ivory90180-living.webp" alt="A living room in Lunaris Ocean Kry and Lunaris Ivory: a wall of large blue-grey and green marble-look tiles behind a grey sofa, a cream marble-look floor on a raised level and wooden shelves" loading="lazy"></button></div>
+  <section class="rooms" aria-labelledby="room-title-lunaris">
+    <div class="rooms-head">
+      <h3 id="room-title-lunaris">In the room</h3>
+      <span>5 photos</span>
+    </div>
+    <div class="room-strip">
+      <button type="button" class="room-thumb" aria-haspopup="dialog" aria-controls="room-viewer-lunaris" aria-label="View · Bathroom · 1 / 5">
+      <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/csa-lunaris-white60120-kry-lunaris-deco01-60120-kry-bathroom.webp" width="1600" height="889" loading="lazy" decoding="async" alt="A bathroom with Lunaris White Kry walls and a Lunaris Deco 01 Kry floor in a cream and beige geometric pattern; a double vanity beyond, a green velvet wing chair with a footstool and a freestanding bath in front">
+      <span class="sr">Bathroom · White Kry walls and Deco 01 Kry floor</span>
+    </button>
+<button type="button" class="room-thumb" aria-haspopup="dialog" aria-controls="room-viewer-lunaris" aria-label="View · Restaurant · 2 / 5">
+      <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/csa-lunaris-pearl90180-detail.webp" width="1280" height="1600" loading="lazy" decoding="async" alt="A restaurant wall in Lunaris Pearl, of large light grey-beige marble-look tiles, with a wall light, a bentwood chair with a cane back and a laid round table">
+      <span class="sr">Restaurant · Wall in Pearl</span>
+    </button>
+<button type="button" class="room-thumb" aria-haspopup="dialog" aria-controls="room-viewer-lunaris" aria-label="View · Living room · 3 / 5">
+      <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/csa-lunaris-ocean90180-kry-ivory90180-living.webp" width="1280" height="1600" loading="lazy" decoding="async" alt="A living room in Lunaris Ocean Kry and Lunaris Ivory: a wall of large blue-grey and green marble-look tiles behind a grey sofa, a cream marble-look floor on a raised level and wooden shelves">
+      <span class="sr">Living room · Ocean Kry wall and Ivory floor</span>
+    </button>
+<button type="button" class="room-thumb" aria-haspopup="dialog" aria-controls="room-viewer-lunaris" aria-label="View · Fitting rooms · 4 / 5">
+      <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/csa-lunaris-white60120-plisse-white60120-store.webp" width="1280" height="1600" loading="lazy" decoding="async" alt="A shop's fitting rooms in Lunaris White and Lunaris Plissè White: walls of light marble-look tiles with fine ribs, a light floor, linen curtains, a wooden stool and a white dress on a rail">
+      <span class="sr">Fitting rooms · White · White Plissè</span>
+    </button>
+<button type="button" class="room-thumb" aria-haspopup="dialog" aria-controls="room-viewer-lunaris" aria-label="View · Lounge · 5 / 5">
+      <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/ceramica-sant-agostino/lunaris/apertura-pc-lunaris.webp" width="1600" height="938" loading="lazy" decoding="async" alt="A rounded living room with tall French windows and a polished Lunaris floor of large cream marble-look tiles, with two green velvet and two beige armchairs around a round metal table">
+      <span class="sr">Lounge · Polished marble-look Lunaris floor</span>
+    </button>
+
+    </div>
+    <dialog class="room-viewer" id="room-viewer-lunaris" aria-label="Lunaris · In the room">
+      <div class="room-bar">
+        <b>Lunaris</b>
+        <span class="room-counter"></span>
+        <button type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="room-frame"><img alt="" draggable="false"></div>
+      <div class="room-controls">
+        <button type="button" data-step="-1" aria-label="Previous photo"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+        <p aria-live="polite" aria-atomic="true"></p>
+        <button type="button" data-step="1" aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button>
+      </div>
+    </dialog>
+  </section>
  </div>
  <div class="configure">
    <p class="eyebrow">Ceramica Sant’Agostino <i></i> Tiles</p>
@@ -393,6 +510,7 @@
  <div class="gallery">
   <button class="stage " aria-label="Enlarge image"><img class="" src="/wp-content/themes/afoideli/assets/img/floor-bath/landing-kitchen.jpg" alt="Poetica 1: composition with island, Pecan Ash wooden frame doors and Space Black microdecor PET doors" loading="lazy"><span><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></button>
   <div class="thumbs" aria-label="Photographs"><button aria-current="true" data-view="cover"><img class="" src="/wp-content/themes/afoideli/assets/img/floor-bath/landing-kitchen.jpg" alt="Poetica 1: composition with island, Pecan Ash wooden frame doors and Space Black microdecor PET doors" loading="lazy"></button></div>
+
  </div>
  <div class="configure">
    <p class="eyebrow">Scavolini <i></i> Kitchens</p>
@@ -423,12 +541,13 @@
  <div class="gallery">
   <button class="stage " aria-label="Enlarge image"><img class="" src="nostromo-p5.jpg" alt="Nostromo basin mixer in Matt Gun Metal PVD" loading="lazy"><span><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></button>
   <div class="thumbs" aria-label="Photographs"><button aria-current="true" data-view="cover"><img class="" src="nostromo-p5.jpg" alt="Nostromo basin mixer in Matt Gun Metal PVD" loading="lazy"></button><button aria-current="false" data-view="room"><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/nostromo/hero.webp" alt="Fantini · Nostromo" loading="lazy"></button></div>
+
  </div>
  <div class="configure">
    <p class="eyebrow">Fantini <i></i> Taps</p>
    <h2 id="name-nostromo" tabindex="-1">Nostromo</h2>
    <p class="desc">Single-hole, deck-mounted basin mixer with an integrated aerator.</p>
-   <fieldset class="choices swatch" data-field="finish">
+   <div hidden><fieldset class="choices swatch" data-field="finish">
  <legend>Finish <span></span></legend>
  <label class="choice" title="Chrome"><input type="radio" name="nostromo-finish" value="chrome" data-name="Chrome" data-code="50 02 E904WF" data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/02-chrome.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/02-chrome.webp" alt="" loading="lazy"><b class="sr">Chrome</b></span></label>
 <label class="choice" title="Matt Black"><input type="radio" name="nostromo-finish" value="matt-black" data-name="Matt Black" data-code="50 13 E904WF" data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/13-matt-black.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/13-matt-black.webp" alt="" loading="lazy"><b class="sr">Matt Black</b></span></label>
@@ -441,11 +560,16 @@
 <label class="choice" title="Pure Brass PVD"><input type="radio" name="nostromo-finish" value="pure-brass-pvd" data-name="Pure Brass PVD" data-code="50 Q7 E904WF" data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/q7-pure-brass-pvd.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/q7-pure-brass-pvd.webp" alt="" loading="lazy"><b class="sr">Pure Brass PVD</b></span></label>
 <label class="choice" title="Raw Metal PVD"><input type="radio" name="nostromo-finish" value="raw-metal-pvd" data-name="Raw Metal PVD" data-code="50 Q8 E904WF" data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/q8-raw-metal-pvd.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/q8-raw-metal-pvd.webp" alt="" loading="lazy"><b class="sr">Raw Metal PVD</b></span></label>
 <label class="choice" title="Brushed Stainless Steel"><input type="radio" name="nostromo-finish" value="brushed-stainless-steel" data-name="Brushed Stainless Steel" data-code="50 93 E904WF" data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/93-brushed-stainless-steel.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/93-brushed-stainless-steel.webp" alt="" loading="lazy"><b class="sr">Brushed Stainless Steel</b></span></label>
- </fieldset>
+ </fieldset></div><button type="button" class="finish-picker" data-open-finishes aria-haspopup="dialog" aria-controls="finishes">
+    <span class="finish-media"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/fantini/finishes/p5-matt-gun-metal-pvd.webp" alt="" loading="lazy"></span>
+    <span class="finish-label">Finish</span>
+    <span class="finish-all">All finishes (11)</span>
+    <span class="finish-name">Matt Gun Metal PVD</span>
+  </button>
 
    <p class="ref" aria-live="polite"></p>
    <div class="actions"><button class="btn save" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Save to list</button><button class="btn dark" data-ask="item">Request a quote</button></div>
-   <details class="spec" open><summary>Specifications<svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></summary><dl><div><dt>Model</dt><dd>E904WF</dd></div>
+   <details class="spec" ><summary>Specifications<svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></summary><dl><div><dt>Model</dt><dd>E904WF</dd></div>
 <div><dt>Spout projection</dt><dd>11.5 cm</dd></div>
 <div><dt>Flow restrictor</dt><dd>5 l/min at 3 bar</dd></div>
 <div><dt>Designer</dt><dd>Davide Mercatali</dd></div>
@@ -459,6 +583,36 @@
  <div class="gallery">
   <button class="stage pack" aria-label="Enlarge image"><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-sensiterre-cubo/781840.webp" alt="Multicoloured SensiTerre Cubo decor" loading="lazy"><span><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></button>
   <div class="thumbs" aria-label="Photographs"><button aria-current="true" data-view="cover"><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-sensiterre-cubo/781840.webp" alt="Multicoloured SensiTerre Cubo decor" loading="lazy"></button></div>
+  <section class="rooms" aria-labelledby="room-title-sensiterre">
+    <div class="rooms-head">
+      <h3 id="room-title-sensiterre">In the room</h3>
+      <span>2 photos</span>
+    </div>
+    <div class="room-strip">
+      <button type="button" class="room-thumb" aria-haspopup="dialog" aria-controls="room-viewer-sensiterre" aria-label="View · Living and dining area · 1 / 2">
+      <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/sensiterre/gallery-14.webp" width="1600" height="1066" loading="lazy" decoding="async" alt="A dining and living room under a timber ceiling, glazed to the garden, with an oval table, a green sofa and a floor in SensiTerre Sabbia 120x120 cm Matte">
+      <span class="sr">Living and dining area · Sabbia Matte 120 × 120 cm · Listel Rosato Matte</span>
+    </button>
+<button type="button" class="room-thumb" aria-haspopup="dialog" aria-controls="room-viewer-sensiterre" aria-label="View · Dining room · 2 / 2">
+      <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/sensiterre/gallery-13.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="A dining room under a pitched timber ceiling, a long table with wooden chairs before a glazed wall to the garden, the floor in SensiTerre Sabbia 120x120 cm Matte">
+      <span class="sr">Dining room · Sabbia Matte 120 × 120 cm · Listel Rosato Matte</span>
+    </button>
+      <p class="room-material">Sabbia Matte 120 × 120 cm<br>Listel Rosato Matte</p>
+    </div>
+    <dialog class="room-viewer" id="room-viewer-sensiterre" aria-label="SensiTerre · In the room">
+      <div class="room-bar">
+        <b>SensiTerre</b>
+        <span class="room-counter"></span>
+        <button type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="room-frame"><img alt="" draggable="false"></div>
+      <div class="room-controls">
+        <button type="button" data-step="-1" aria-label="Previous photo"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+        <p aria-live="polite" aria-atomic="true"></p>
+        <button type="button" data-step="1" aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button>
+      </div>
+    </dialog>
+  </section>
  </div>
  <div class="configure">
    <p class="eyebrow">Florim <i></i> Tiles</p>
@@ -485,6 +639,7 @@
  <div class="gallery">
   <button class="stage " aria-label="Enlarge image"><img class="" src="/wp-content/themes/afoideli/assets/img/categories/wellness-yoku-sh.jpg" alt="Timber Yoku SH cabin with a glazed front" loading="lazy"><span><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></button>
   <div class="thumbs" aria-label="Photographs"><button aria-current="true" data-view="cover"><img class="" src="/wp-content/themes/afoideli/assets/img/categories/wellness-yoku-sh.jpg" alt="Timber Yoku SH cabin with a glazed front" loading="lazy"></button></div>
+
  </div>
  <div class="configure">
    <p class="eyebrow">Effe <i></i> Wellness</p>
@@ -503,11 +658,12 @@
 
  </div></div></article>
 <article class="detail" data-item="terre" id="terre" aria-labelledby="name-terre">
- <nav class="crumbs" aria-label="Breadcrumb"><a href="#collections">Collections</a><span>/</span><a href="#collections/heating">Heating</a><span>/</span>Terre</nav>
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="#collections">Collections</a><span>/</span><a href="#collections/heating">Radiators</a><span>/</span>Terre</nav>
  <div class="split">
  <div class="gallery">
   <button class="stage " aria-label="Enlarge image"><img class="" src="/wp-content/themes/afoideli/assets/img/categories/radiators-terre.jpg" alt="Vertical Terre radiators on the wall" loading="lazy"><span><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></button>
   <div class="thumbs" aria-label="Photographs"><button aria-current="true" data-view="cover"><img class="" src="/wp-content/themes/afoideli/assets/img/categories/radiators-terre.jpg" alt="Vertical Terre radiators on the wall" loading="lazy"></button></div>
+
  </div>
  <div class="configure">
    <p class="eyebrow">Tubes <i></i> Heating</p>
@@ -537,20 +693,26 @@
  <div class="gallery">
   <button class="stage pack" aria-label="Enlarge image"><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/zucchetti/zucchetti-zox5760/zox5760-xp21.webp" alt="Built-in Octo X mixer in PVD Brushed Chocolate" loading="lazy"><span><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></span></button>
   <div class="thumbs" aria-label="Photographs"><button aria-current="true" data-view="cover"><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/zucchetti/zucchetti-zox5760/zox5760-xp21.webp" alt="Built-in Octo X mixer in PVD Brushed Chocolate" loading="lazy"></button></div>
+
  </div>
  <div class="configure">
    <p class="eyebrow">Zucchetti <i></i> Taps</p>
    <h2 id="name-octo" tabindex="-1">Octo X</h2>
    <p class="desc">Three-hole built-in basin mixer with aerator.</p>
-   <fieldset class="choices photo" data-field="finish">
+   <div hidden><fieldset class="choices photo" data-field="finish">
  <legend>Finish <span></span></legend>
  <label class="choice" title="Brushed stainless steel"><input type="radio" name="octo-finish" value="x" data-name="Brushed stainless steel" data-code="ZOX5760.X" data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/zucchetti/zucchetti-zox5760/zox5760-x.webp" ><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/zucchetti/zucchetti-zox5760/zox5760-x.webp" alt="" loading="lazy">Brushed stainless steel</span></label>
 <label class="choice" title="PVD Brushed Chocolate"><input type="radio" name="octo-finish" value="xp21" data-name="PVD Brushed Chocolate" data-code="ZOX5760.XP21" data-image="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/zucchetti/zucchetti-zox5760/zox5760-xp21.webp" checked><span><img class="" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/zucchetti/zucchetti-zox5760/zox5760-xp21.webp" alt="" loading="lazy">PVD Brushed Chocolate</span></label>
- </fieldset>
+ </fieldset></div><button type="button" class="finish-picker" data-open-finishes aria-haspopup="dialog" aria-controls="finishes">
+    <span class="finish-media finish-photo"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/zucchetti/zucchetti-zox5760/zox5760-xp21.webp" alt="" loading="lazy"></span>
+    <span class="finish-label">Finish</span>
+    <span class="finish-all">All finishes (2)</span>
+    <span class="finish-name">PVD Brushed Chocolate</span>
+  </button>
 
    <p class="ref" aria-live="polite"></p>
    <div class="actions"><button class="btn save" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Save to list</button><button class="btn dark" data-ask="item">Request a quote</button></div>
-   <details class="spec" open><summary>Specifications<svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></summary><dl><div><dt>Material</dt><dd>AISI 316L stainless steel</dd></div>
+   <details class="spec" ><summary>Specifications<svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></summary><dl><div><dt>Material</dt><dd>AISI 316L stainless steel</dd></div>
 <div><dt>Spout length</dt><dd>175 mm</dd></div>
 <div><dt>Maximum flow rate</dt><dd>6 l/min</dd></div>
  </dl></details>
@@ -579,22 +741,96 @@
 <div><dt>Saturday</dt><dd>Closed</dd></div></dl></details>
  <button class="text-link" data-ask="kolonaki">Arrange a visit</button></article></div>
 </section>
-<div class="foot"><a href="#home" aria-label="Afoi Deli Floor + Bath"><img class="" src="/wp-content/themes/afoideli/assets/media/afoideli-logo-en-paper.0sr0i8hxuvuqh.svg" alt="" loading="lazy"></a><nav><a href="#collections">Collections</a><a href="#pairings">Material pairings</a><button data-open="saved">Saved</button><button data-ask="general">Contact</button></nav><span>© 2026 Afoi Deli Floor + Bath</span><a class="lang" href="index.html" hreflang="el" aria-label="Ελληνικά">EL</a></div>
+<div class="foot"><a href="#home" aria-label="Afoi Deli Floor + Bath"><img class="" src="/wp-content/themes/afoideli/assets/media/afoideli-logo-en-paper.0sr0i8hxuvuqh.svg" alt="" loading="lazy"></a><nav><a href="#collections">Collections</a><a href="#pairings">Material pairings</a><a href="#brands">Brands</a><button data-open="saved">Saved</button><button data-ask="general">Contact</button></nav><span>© 2026 Afoi Deli Floor + Bath</span><a class="lang" href="index.html" hreflang="el" aria-label="Ελληνικά">EL</a></div>
 </footer>
 <dialog id="menu" aria-label="Menu">
  <div class="dlg-head"><span>Menu</span><button class="x" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
- <nav class="menu-links"><a href="#collections">Collections</a>
- <div class="directory"><a href="#itaca">Itaca<span>Ceramica Cielo</span></a>
-<a href="#lunaris">Lunaris<span>Ceramica Sant’Agostino</span></a>
-<a href="#poetica">Poetica<span>Scavolini</span></a>
-<a href="#nostromo">Nostromo<span>Fantini</span></a>
-<a href="#sensiterre">SensiTerre<span>Florim</span></a>
-<a href="#yoku">Yoku<span>Effe</span></a>
-<a href="#terre">Terre<span>Tubes</span></a>
-<a href="#octo">Octo X<span>Zucchetti</span></a></div>
- <a href="#pairings">Material pairings</a><a href="#showrooms">Showrooms</a><button data-ask="general">Contact</button></nav>
- <div class="menu-end"><a class="lang" href="index.html" hreflang="el" aria-label="Ελληνικά">EL</a><a href="mailto:info@afoideli.gr">info@afoideli.gr</a></div>
+ <div class="drawer-layout">
+ <nav class="menu-links">
+ <div class="menu-tabs"><button data-menu="products" aria-pressed="true">Products</button><button data-menu="spaces" aria-pressed="false">Spaces</button></div>
+ <div data-menu-tab="products">
+ <details name="family" data-family="tiles" open>
+ <summary>Tiles<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+ <div class="subnav">
+ <div><a class="sub-title" href="#collections/tiles">Collections</a><a href="#lunaris">Lunaris</a>
+<a href="#sensiterre">SensiTerre</a></div>
+ <div><span class="sub-title">Look</span><a href="#collections/tiles/marble">Marble look</a>
+<a href="#collections/tiles/terracotta">Terracotta</a></div>
+ </div></details>
+<details name="family" data-family="bath" >
+ <summary>Sanitary ware<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+ <div class="subnav">
+ <div><a class="sub-title" href="#collections/bath">Collections</a><a href="#itaca">Itaca</a></div>
+ <div><span class="sub-title">Installation</span><a href="#collections/bath/suspended">Suspended</a>
+<a href="#collections/bath/floor">Floor-standing</a></div>
+ </div></details>
+<details name="family" data-family="taps" >
+ <summary>Taps<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+ <div class="subnav">
+ <div><a class="sub-title" href="#collections/taps">Collections</a><a href="#nostromo">Nostromo</a>
+<a href="#octo">Octo X</a></div>
+ <div><span class="sub-title">Installation</span><a href="#collections/taps/deck">Deck-mounted</a>
+<a href="#collections/taps/wall">Wall-mounted</a></div>
+ </div></details>
+<details name="family" data-family="kitchens" >
+ <summary>Kitchens<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+ <div class="subnav">
+ <div><a class="sub-title" href="#collections/kitchens">Collections</a><a href="#poetica">Poetica</a></div>
+ <div><span class="sub-title">Layout</span><a href="#collections/kitchens/island">With island</a>
+<a href="#collections/kitchens/linear">Linear</a></div>
+ </div></details>
+<details name="family" data-family="wellness" >
+ <summary>Wellness<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+ <div class="subnav">
+ <div><a class="sub-title" href="#collections/wellness">Collections</a><a href="#yoku">Yoku</a></div>
+ <div><span class="sub-title">Type</span><a href="#collections/wellness/combined">Sauna and hammam</a></div>
+ </div></details>
+<details name="family" data-family="heating" >
+ <summary>Radiators<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+ <div class="subnav">
+ <div><a class="sub-title" href="#collections/heating">Collections</a><a href="#terre">Terre</a></div>
+ <div><span class="sub-title">Type</span><a href="#collections/heating/electric">Electric</a></div>
+ </div></details>
+ <details name="family"><summary>More categories<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+ <div class="more-nav"><button data-ask="category" data-brand="Natural materials">Natural materials<small>Ask us</small></button>
+<button data-ask="category" data-brand="Bathroom furniture">Bathroom furniture<small>Ask us</small></button>
+<button data-ask="category" data-brand="Mirrors">Mirrors<small>Ask us</small></button>
+<button data-ask="category" data-brand="Shower enclosures">Shower enclosures<small>Ask us</small></button>
+<button data-ask="category" data-brand="Parquet">Parquet<small>Ask us</small></button>
+<button data-ask="category" data-brand="Wall panels">Wall panels<small>Ask us</small></button>
+<button data-ask="category" data-brand="Sunbreaks">Sunbreaks<small>Ask us</small></button>
+<button data-ask="category" data-brand="Accessories">Accessories<small>Ask us</small></button></div></details></div>
+ <div data-menu-tab="spaces" hidden><details name="room" open><summary>Bathroom<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+ <div class="more-nav"><a href="#collections/bath">Sanitary ware</a>
+<a href="#collections/taps">Taps</a>
+<button data-ask="category" data-brand="Bathroom furniture">Bathroom furniture<small>Ask us</small></button>
+<button data-ask="category" data-brand="Mirrors">Mirrors<small>Ask us</small></button>
+<button data-ask="category" data-brand="Shower enclosures">Shower enclosures<small>Ask us</small></button>
+<button data-ask="category" data-brand="Accessories">Accessories<small>Ask us</small></button>
+<a href="#collections/wellness">Wellness</a>
+<a href="#collections/heating">Radiators</a></div></details>
+<details name="room" ><summary>Floors and walls<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+ <div class="more-nav"><a href="#collections/tiles">Tiles</a>
+<button data-ask="category" data-brand="Natural materials">Natural materials<small>Ask us</small></button>
+<button data-ask="category" data-brand="Parquet">Parquet<small>Ask us</small></button>
+<button data-ask="category" data-brand="Wall panels">Wall panels<small>Ask us</small></button></div></details>
+<details name="room" ><summary>Kitchen<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+ <div class="more-nav"><a href="#collections/kitchens">Kitchens</a></div></details>
+<details name="room" ><summary>Outdoor<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></summary>
+ <div class="more-nav"><button data-ask="category" data-brand="Sunbreaks">Sunbreaks<small>Ask us</small></button></div></details></div>
+ </nav>
+ <nav class="menu-side">
+ <a href="#collections">Collections</a><a href="#pairings">Material pairings</a><a href="#brands">Brands</a>
+ <button data-open="saved">Saved (<span data-count>0</span>)</button>
+ <div class="menu-stores"><a href="#showrooms">Showrooms</a>
+ <a href="#peristeri">Peristeri <span>210 5772304</span></a>
+<a href="#kolonaki">Kolonaki <span>210 3627691</span></a></div>
+ <button data-ask="general">Contact</button>
+ <a href="mailto:info@afoideli.gr">info@afoideli.gr</a>
+ </nav></div><div class="menu-end"><button data-open="search"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>Search</button><a class="lang" href="index.html" hreflang="el" aria-label="Ελληνικά">EL</a></div>
 </dialog>
+<dialog id="compare" aria-label="Compare pairings"><div class="dlg-head"><span>Compare pairings</span><button class="x" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div><div class="comparisons"></div></dialog>
+<dialog id="finishes" aria-label="Finishes"><div class="dlg-head"><span>Finishes</span><button class="x" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div><div class="finish-panel"></div></dialog>
 <dialog id="search" aria-label="Search">
  <div class="dlg-head"><label for="q">Search</label><button class="x" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
  <div class="searchbar"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><input type="search" id="q" role="combobox" aria-controls="results" aria-expanded="true" aria-autocomplete="list" autocomplete="off" placeholder="Collection, product, finish or code" autofocus></div>
@@ -616,6 +852,7 @@
 <option value="samples">Samples</option>
 <option value="info">Information</option>
 <option value="showroom">Showroom visit</option></select><svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></label>
+ <p id="enquiry-for" hidden></p>
  <label id="where">Showroom<select id="store"><option value="peristeri">Peristeri</option><option value="kolonaki">Kolonaki</option></select><svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></label>
  <label>Message (optional)<textarea id="message" rows="4" maxlength="700" placeholder="How can we help?"></textarea></label>
  <details><summary>Preview email<svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg></summary><pre></pre></details>

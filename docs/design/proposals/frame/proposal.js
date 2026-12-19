@@ -137,6 +137,7 @@
       link.title=heading(p)+' · '+selected.dataset.name;
       link.setAttribute('aria-label',text('legend',g)+' · '+heading(p));
     });
+    rememberPair();
     status();
   }
   function gallery(p,button) {
@@ -195,24 +196,13 @@
     if(!note){note=el('p',null,'note sample-note');$('.ref',p).before(note)}
     note.hidden=!isSwatch;
     note.textContent=t('Για αυτό το φινίρισμα προβάλλεται δείγμα μετάλλου.','A metal sample represents this finish.');
+    updateFinish(p);
     syncPalette();
   }
 
-  // The hero is manual. Pin positions follow the source photograph through cover crops.
+  // The category carousel responds to gestures and explicit controls only.
   const slides=all('.slide'), hero=$('.hero');
   let index=0, startTouch;
-  function placePin() {
-    const scene=$('.scene',slides[index]), pic=$('img',scene), pin=$('.spot',scene);
-    if (!pic.naturalWidth || !scene.clientWidth) return;
-    const css=getComputedStyle(scene), percent=k=>parseFloat(css.getPropertyValue(k))/100;
-    const w=scene.clientWidth,h=scene.clientHeight;
-    const scale=Math.max(w/pic.naturalWidth,h/pic.naturalHeight);
-    const x=(percent('--x')-percent('--align'))*pic.naturalWidth*scale+w*percent('--align');
-    const y=(percent('--y')-.5)*pic.naturalHeight*scale+h*.5;
-    pin.style.setProperty('--px',x+'px');
-    pin.style.setProperty('--py',y+'px');
-    pin.hidden=x<26||x>w-26||y<header.offsetHeight+22||y>h-60;
-  }
   const slideBy = amount => {
     index=(index+slides.length+amount)%slides.length;
     slides.forEach((s,i)=>{
@@ -221,12 +211,9 @@
       else s.removeAttribute('aria-hidden');
     });
     $('.progress span').textContent=String(index+1).padStart(2,'0');
-    $('.progress i').style.setProperty('--from',index*25+'%');
+    $('.progress i').style.setProperty('--from',index*100/slides.length+'%');
     $('#announce').textContent=heading(slides[index])+' · '+(index+1)+' / '+slides.length;
-    placePin();
   };
-  new ResizeObserver(placePin).observe(hero);
-  all('.scene-img').forEach(pic=>pic.addEventListener('load',placePin));
   hero.addEventListener('touchstart',e=>startTouch=e.touches.length===1?e.touches[0]:null,{passive:true});
   hero.addEventListener('touchend',e=>{
     if(!startTouch)return;
@@ -234,30 +221,116 @@
     if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.6) slideBy(dx<0?1:-1);
     startTouch=null;
   });
-  const updateHeader = () => header.classList.toggle('solid',!!active||scrollY>45);
+  const updateHeader = () => header.classList.toggle('solid',!!active||document.body.classList.contains('category')||scrollY>45);
   addEventListener('scroll',updateHeader,{passive:true});
   const languageLinks=()=>all('a.lang').forEach(a=>a.hash=location.hash);
-  function filter(cat) {
-    if(!all('[data-filter]').some(x=>x.dataset.filter===cat)) cat='all';
-    all('[data-filter]').forEach(a=>{
-      if(a.dataset.filter===cat) a.setAttribute('aria-current','true');
+  // A branch link carries the browsing context through configuration and language changes.
+  const pathFor = cat => all('[data-browse]').find(n=>n.dataset.browse===cat);
+  const stepFor = (cat,kind) => all('[data-kind]',pathFor(cat)||document).find(a=>a.dataset.kind===kind);
+  function filter(cat,kind) {
+    const nav=pathFor(cat), section=$('#collections');
+    const step=nav && stepFor(cat,kind);
+    const match=step?.dataset.match;
+    const filterLinks=all('[data-filter]');
+    const link=filterLinks.find(a=>a.dataset.filter===(nav?cat:'all'));
+    for(const a of filterLinks) {
+      if(a===link) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
-    });
-    cards.forEach(c=>c.hidden=cat!=='all' && c.dataset.cat!==cat);
-    $('#matches').textContent=cards.filter(x=>!x.hidden).length+t(' συλλογές',' collections');
+    }
+    const title=$('h2',section);
+    title.textContent=nav?link.textContent:title.dataset.title;
+    document.body.classList.toggle('category',!!nav);
+    for(const n of all('[data-browse]')) n.hidden=n!==nav;
+    if(nav) {
+      for(const a of all('a',nav)) {
+        if(a===(step||$('a',nav))) a.setAttribute('aria-current','page');
+        else a.removeAttribute('aria-current');
+      }
+      document.title=[step?.textContent,title.textContent,baseTitle.split(' · ')[0]].filter(Boolean).join(' · ');
+    }
+    for(const c of cards) {
+      const id=c.dataset.card, p=getPage(id);
+      c.hidden=!!nav && (cat!==c.dataset.cat || (match && id!==match));
+      c.href='#'+id+(match&&!c.hidden?'/'+kind:'');
+      const type=$('.type',c);
+      if(!type.dataset.original)type.dataset.original=type.textContent;
+      type.textContent=type.dataset.original;
+      if(nav&&!c.hidden)type.textContent=match?step.textContent:all('[data-match]',nav)
+        .filter(a=>a.dataset.match===id).map(a=>a.textContent).join(' · ');
+      const source=$('[data-view=cover] img',p), img=$('img',c);
+      const alt=match&&!c.hidden && step.dataset.index!=null ? all('input',groups(p)[0])[step.dataset.index] : null;
+      c.classList.toggle('pack-shot',!!alt&&id==='itaca');
+      img.src=alt?.dataset.image||source.src;
+      img.alt=alt?.dataset.name||source.alt;
+    }
+    const visible=cards.filter(x=>!x.hidden).length;
+    $('.cards',section).classList.toggle('solo',visible===1);
+    $('.brief',section)?.remove();
+    if(visible===1) {
+      const item=cards.find(x=>!x.hidden), detail=getPage(item.dataset.card);
+      const brief=el('span',text('.desc',detail),'brief');
+      brief.append(el('span',t('Δείτε τη συλλογή','Explore collection'),'text-link'));
+      item.append(brief);
+    }
+    $('#matches').textContent=visible+(visible===1?t(' συλλογή',' collection'):t(' συλλογές',' collections'));
+    if(!active) {
+      const rail=$('.filters');
+      rail.scrollLeft=link.getBoundingClientRect().left-rail.getBoundingClientRect().left+rail.scrollLeft-42;
+    }
   }
+  let context='';
+  function breadcrumb(p,kind,config) {
+    const c=getCard(p.id).dataset.cat;
+    const step=stepFor(c,kind), crumbs=$('.crumbs',p);
+    all('[data-trail]',crumbs).forEach(n=>n.remove());
+    context='';
+    if(!step||step.dataset.match!==p.id)return;
+    const link=el('a',step.textContent), separator=el('span','/');
+    link.dataset.trail=separator.dataset.trail='';
+    link.href=step.href;
+    crumbs.lastChild.before(link,separator);
+    context='/'+kind;
+    if(!config && step.dataset.index!=null) {
+      const input=all('input',groups(p)[0])[step.dataset.index];
+      choose(p,[input.value]);
+    }
+  }
+  for(const tab of all('[data-menu]'))tab.addEventListener('click',()=>{
+    for(const b of all('[data-menu]'))b.setAttribute('aria-pressed',String(b===tab));
+    for(const v of all('[data-menu-tab]'))v.hidden=v.dataset.menuTab!==tab.dataset.menu;
+  });
+  const brandToggle=$('[data-brand-toggle]'),brandQuery=$('#brand-query');
+  function showIndex(show) {
+    brandToggle.setAttribute('aria-expanded',String(show));
+    $('#brand-directory').hidden=!show;
+  }
+  brandToggle.addEventListener('click',()=>{
+    const expand=$('#brand-directory').hidden;
+    showIndex(expand);
+    if(expand)brandQuery.focus({preventScroll:true});
+  });
+  brandQuery.addEventListener('input',()=>{
+    const q=normalize(brandQuery.value);
+    const rows=all('.brand-row');
+    for(const row of rows)row.hidden=!normalize(row.dataset.brandName).includes(q);
+    const count=rows.filter(r=>!r.hidden).length;
+    $('#brand-status').textContent=count?count+' brand'+(count===1?'':'s'):t('Δεν βρέθηκε brand','No matching brands');
+  });
+
   function route() {
     closePanels();
     toast.hidden=true;
-    const hash=location.hash.slice(1), [id,cat]=hash.split('/');
-    const config=resolve(hash);
+    const [id,cat,kind]=location.hash.slice(1).split('/');
+    const config=resolve(id);
     active=config?.page || getPage(id);
     document.body.classList.toggle('product',!!active);
     pages.forEach(p=>p.classList.toggle('active',p===active));
     document.title=active?heading(active)+' · '+maker(active)+' | '+baseTitle.split(' · ')[0]:baseTitle;
     if (active) {
+      filter();
       if(config) choose(active,config.parts);
-      paint(active,!!config);
+      breadcrumb(active,cat,config);
+      paint(active,!!config||!!context);
       const related=cards.filter(c=>c.dataset.card!==active.id);
       const selected=getCard(active.id).dataset.cat;
       related.sort((a,b)=>Number(b.dataset.cat===selected)-Number(a.dataset.cat===selected));
@@ -267,11 +340,11 @@
       scrollTo(0,0);
       $('h2',active).focus({preventScroll:true});
     } else {
-      if(id==='collections'||id==='home'||!id)filter(cat);
-      let target=['collections','showrooms','pairings','main','peristeri','kolonaki'].includes(id)?document.getElementById(id):null;
+      filter(id==='collections'?cat:null,kind);
+      if(id==='brands')showIndex(true);
+      let target=['brands','collections','showrooms','pairings','main','peristeri','kolonaki'].includes(id)?document.getElementById(id):null;
       if(target) target.scrollIntoView({block:'start'});
       else scrollTo(0,0);
-      placePin();
     }
     languageLinks();
     updateHeader();
@@ -284,7 +357,11 @@
     const p=input.closest('.detail'), block=input.closest('[data-bind]');
     if(p){
       choose(p,values(p));paint(p,true);
-      history.replaceState(null,'','#'+keyOf(p));
+      if(context && ['itaca','poetica'].includes(p.id)) {
+        const kind=p.id==='itaca'?(values(p)[0].includes('-floor-')?'floor':'suspended'):(values(p)[0].endsWith('-1')?'island':'linear');
+        breadcrumb(p,kind,true);
+      }
+      history.replaceState(null,'','#'+keyOf(p)+context);
       languageLinks();
     } else if(block) {
       const item=getPage(block.dataset.bind);
@@ -324,7 +401,8 @@
   function draft() {
     const visit=request.value==='showroom';
     $('#where').hidden=!visit;
-    const subject=request.selectedOptions[0].textContent+(visit?' · '+store.selectedOptions[0].textContent:'');
+    const topic=text('#enquiry-for');
+    const subject=request.selectedOptions[0].textContent+(topic?' · '+topic:'')+(visit?' · '+store.selectedOptions[0].textContent:'');
     const included=enquirySource==='list'?listText():enquirySource==='item'&&active?lines([current(active)]):'';
     const message=[subject,body.value.trim(),included].filter(Boolean).join('\n\n');
     $('#enquire pre').textContent=message;
@@ -417,6 +495,11 @@
     const panel=document.getElementById(id);
     if(id==='saved')showSaved();
     if(id==='search'){search.value='';findItems()}
+    if(id==='menu') {
+      const c=active?getCard(active.id).dataset.cat:$('[data-filter][aria-current]')?.dataset.filter;
+      const group=all('[data-family]').find(n=>n.dataset.family===c);
+      if(group) group.open=true;
+    }
     panel.showModal();
     panel.scrollTop=0;
     if(id==='search')search.focus();
@@ -451,16 +534,6 @@
       Object.assign($('#zoom img'),{src:src.src,alt:src.alt});
       openPanel('zoom');
     }
-    if('shuffle' in d) {
-      for(const block of all('[data-bind]')){
-        const options=all('input:not(:checked)',block);
-        const selected=options[Math.floor(Math.random()*options.length)];
-        selected.checked=true;
-        const g=groups(getPage(block.dataset.bind)).find(g=>g.dataset.field===$('fieldset',block).dataset.field);
-        option(g,selected.value).checked=true;
-      }
-      syncPalette();
-    }
     if('set' in d) {
       saved=[...new Set([...saved,...trio.map(p=>keyOf(p))])];
       persist();openPanel('saved');
@@ -487,9 +560,12 @@
     if(d.ask) {
       const previous = enquirySource;
       enquirySource=d.ask;
-      if(previous && previous!==d.ask)body.value='';
+      const topic=$('#enquiry-for');
+      if(previous && (previous!==d.ask||topic.textContent!==(d.brand||'')))body.value='';
+      topic.textContent=d.brand||'';
+      topic.hidden=!d.brand;
       const visit=d.ask==='kolonaki'||d.ask==='peristeri';
-      request.value=visit?'showroom':d.ask==='general'?'info':'quote';
+      request.value=visit?'showroom':(d.ask==='general'||d.brand)?'info':'quote';
       if(visit)store.value=d.ask;
       draft();
       openPanel('enquire');
@@ -517,6 +593,284 @@
     e.target.hidden=true;
     frame.append(el('span',t('Εικόνα σε αναμονή','Image pending')));
   },true);
+  // Boards store only validated product keys. Each slot retains its own pinned materials.
+  const surfaces=all('[data-bind]');
+  const presets=[
+    ['ivory','ceramic-av','wooden-cabinet-rn','matt-british-gold-pvd'],
+    ['white','ceramic-mu','lacquered-cabinet-ag','matt-copper-pvd'],
+    ['pearl','ceramic-fn','lacquered-cabinet-an','deep-black-pvd']
+  ];
+  const boardKey=saveKey+':pairs';
+  const snapshot=()=>trio.map(p=>keyOf(p));
+  const alternative=snapshot().map((key,i)=>{
+    const o=resolve(key), [tile,basin,cabinet,tap]=presets[0];
+    const parts=[[tile,...o.parts.slice(1)],[o.parts[0],basin,cabinet],[tap]][i];
+    return keyOf(o.page,parts);
+  });
+  let slot=0;
+  let boards=[snapshot(),alternative];
+  const locks=[new Set(),new Set()];
+  try {
+    const state=JSON.parse(get(boardKey));
+    if(Array.isArray(state?.boards)&&state.boards.length===2&&state.boards.every(arr=>
+      Array.isArray(arr)&&arr.length===3&&arr.every((k,j)=>resolve(k)?.page===trio[j]))) {
+      boards=state.boards;
+      slot=state.slot===1?1:0;
+      for(let i=0;i<2;i++) for(const j of [0,1,2,3]) if(state.locks?.[i]?.includes(j))locks[i].add(j);
+      for(const key of boards[slot]){
+        const obj=resolve(key);
+        choose(obj.page,obj.parts);
+      }
+    }
+  } catch { /* Preserve a usable board with private browsing or damaged storage. */ }
+  function rememberPair() {
+    boards[slot]=snapshot();
+    set(boardKey,JSON.stringify({boards,slot,locks:locks.map(x=>[...x])}));
+    all('[data-board]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===slot)));
+    surfaces.forEach((s,i)=>$('.lock',s).setAttribute('aria-pressed',String(locks[slot].has(i))));
+    for(const b of all('[data-preset],[data-shuffle]')) b.disabled=locks[slot].size===surfaces.length;
+    const finishes=surfaces.map(s=>picked(s).value);
+    for(const b of all('[data-preset]'))b.setAttribute('aria-pressed',String(presets[b.dataset.preset].every((v,i)=>finishes[i]===v)));
+  }
+  function selectBoard(i) {
+    slot=i;
+    for(const key of boards[slot]){
+      const o=resolve(key);
+      choose(o.page,o.parts);
+    }
+    syncPalette();
+  }
+  function styleBoard(preset) {
+    surfaces.forEach((block,i)=>{
+      if(locks[slot].has(i))return;
+      const inputs=all('input:not(:checked)',block);
+      const next=preset?option(block,preset[i]):inputs[Math.floor(Math.random()*inputs.length)];
+      const g=groups(getPage(block.dataset.bind)).find(g=>g.dataset.field===$('fieldset',block).dataset.field);
+      option(g,next.value).checked=true;
+    });
+    syncPalette();
+  }
+  function comparePairs() {
+    const comparison=$('.comparisons');
+    comparison.replaceChildren();
+    boards.forEach((ids,i)=>{
+      const [tile,basin,tap]=ids.map(resolve);
+      const title=t('Σύνθεση ','Board ')+(i?'B':'A');
+      const col=el('section'), art=el('div',null,'composition'), samples=el('div',null,'materials');
+      const dl=el('dl');
+      [[tile,0],[basin,1],[basin,2],[tap,0]].forEach(([obj,n],j)=>{
+        const o=option(groups(obj.page)[n],obj.parts[n]);
+        const chip=el('span'), row=el('div');
+        chip.append(photo(j?o.dataset.image:obj.src));
+        samples.append(chip);
+        const label=$('legend',surfaces[j]).firstChild.textContent.trim();
+        row.append(el('dt',label),el('dd',obj.labels[n]));
+        dl.append(row);
+      });
+      art.append(samples);
+      const edit=el('button',t('Επιλογή ','Choose ')+(i?'B':'A'),'btn'+(slot===i?' dark':''));
+      edit.addEventListener('click',()=>{
+        selectBoard(i);
+        $('#compare').close();
+        $('[data-board="'+i+'"]').focus({preventScroll:true});
+        $('#pairings').scrollIntoView();
+      });
+      col.append(el('h3',title),art,dl,edit);
+      comparison.append(col);
+    });
+    openPanel('compare');
+  }
+  all('[data-board]').forEach((b,i)=>b.addEventListener('click',()=>selectBoard(i)));
+  all('.lock').forEach((b,i)=>b.addEventListener('click',()=>{
+    const s=locks[slot];
+    if(s.has(i))s.delete(i);else s.add(i);
+    rememberPair();
+  }));
+  all('[data-preset]').forEach((b,i)=>b.addEventListener('click',()=>styleBoard(presets[i])));
+  $('[data-compare]').addEventListener('click',comparePairs);
+  $('[data-shuffle]').addEventListener('click',()=>styleBoard());
+
+
+  // Room photographs are independent from the product image and selected finish.
+  for (const section of all('.rooms')) {
+    const thumbs = all('.room-thumb', section);
+    const viewer = $('.room-viewer', section);
+    const frame = $('.room-frame', viewer);
+    const pic = $('img', frame);
+    let at = 0, touch;
+    function showRoom(index) {
+      at = (index + thumbs.length) % thumbs.length;
+      const thumb = thumbs[at], source = $('img', thumb);
+      pic.src = source.src;
+      pic.alt = source.alt;
+      $('.room-counter', viewer).textContent = (at + 1) + ' / ' + thumbs.length;
+      $('.room-controls p', viewer).textContent = text('.sr', thumb);
+    }
+    thumbs.forEach((button, i) => button.addEventListener('click', () => {
+      button.focus({preventScroll:true});
+      showRoom(i);
+      openPanel(viewer.id);
+    }));
+    for (const b of all('[data-step]', viewer)) {
+      b.addEventListener('click', () => showRoom(at + Number(b.dataset.step)));
+    }
+    section.addEventListener('keydown', e => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
+      e.stopPropagation();
+      e.preventDefault();
+      const from = viewer.open ? at : thumbs.indexOf(e.target.closest('.room-thumb'));
+      const to = e.key === 'Home' ? 0 : e.key === 'End' ? thumbs.length - 1 :
+        (from + (e.key === 'ArrowLeft' ? -1 : 1) + thumbs.length) % thumbs.length;
+      if (viewer.open) showRoom(to);
+      else thumbs[to].focus();
+    });
+    frame.addEventListener('touchstart', e => {
+      touch = e.touches.length === 1 ? e.touches[0] : null;
+    }, {passive:true});
+    frame.addEventListener('touchend', e => {
+      if (!touch) return;
+      const dx = e.changedTouches[0].clientX - touch.clientX;
+      const dy = e.changedTouches[0].clientY - touch.clientY;
+      touch = null;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.5) showRoom(at + (dx < 0 ? 1 : -1));
+    }, {passive:true});
+    frame.addEventListener('touchcancel', () => { touch = null }, {passive:true});
+  }
+
+  // The product's radios remain the only source of finish, code and image state.
+  function updateFinish(p) {
+    const trigger = $('[data-open-finishes]', p);
+    if (!trigger) return;
+    const selected = $('[data-field="finish"] input:checked', p);
+    $('.finish-name', trigger).textContent = selected.dataset.name;
+    $('img', trigger).src = selected.dataset.image;
+  }
+
+  function browseFinishes(trigger) {
+    const p = trigger.closest('.detail');
+    const field = $('[data-field="finish"]', p);
+    const dialog = $('#finishes');
+    const panel = $('.finish-panel', dialog);
+    const tools = el('div', null, 'finish-tools');
+    const caption = el('p', maker(p) + ' · ' + current(p).title, 'finish-product');
+    const bar = el('label', null, 'searchbar');
+    const query = el('input');
+    const filters = el('div', null, 'finish-filters');
+    const list = el('div', null, 'finish-list');
+    const count = el('p', null, 'finish-count sr');
+    const clear = el('button', t('Επαναφορά', 'Clear filters'), 'text-link');
+    const icon = id => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      const use = document.createElementNS(svg.namespaceURI, 'use');
+      svg.setAttribute('class', 'icon');
+      svg.setAttribute('aria-hidden', 'true');
+      use.setAttribute('href', '#i-' + id);
+      svg.append(use);
+      return svg;
+    };
+    list.id = 'finish-results';
+    query.type = 'search';
+    query.id = 'finish-query';
+    query.autocomplete = 'off';
+    query.placeholder = t('Όνομα ή κωδικός', 'Finish name or code');
+    query.setAttribute('aria-label', query.placeholder);
+    query.setAttribute('aria-controls', list.id);
+    bar.append(icon('search'), query);
+    filters.setAttribute('role', 'group');
+    filters.setAttribute('aria-label', t('Φίλτρα φινιρισμάτων', 'Finish filters'));
+    count.setAttribute('role', 'status');
+    clear.type = 'button';
+    tools.append(bar, filters);
+    panel.replaceChildren(caption, tools, count, clear, list);
+
+    const entries = all('input[type="radio"]:not(:disabled)', field).map(input => {
+      const { name, code, image } = input.dataset;
+      const item = el('button', null, 'finish-option');
+      const media = el('span', null, 'finish-media');
+      const label = el('span', null, 'finish-copy');
+      const hasPhoto = field.classList.contains('photo') ||
+        (p.id === 'nostromo' && ['chrome', 'matt-gun-metal-pvd'].includes(input.value));
+      const reference = [code, !hasPhoto && t('Μόνο δείγμα', 'Sample only')].filter(Boolean).join(' · ');
+      const img = new Image();
+      img.loading = 'lazy';
+      img.alt = '';
+      img.src = image;
+      media.classList.toggle('finish-photo', field.classList.contains('photo'));
+      media.append(img);
+      label.append(el('span', name), el('small', reference));
+      item.type = 'button';
+      item.dataset.finishValue = input.value;
+      item.setAttribute('aria-pressed', String(input.checked));
+      item.append(media, label, icon('check'));
+      item.addEventListener('click', () => {
+        dialog.close();
+        input.checked = true;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      list.append(item);
+      return { item, pvd: /\bPVD\b/i.test(name), photo: hasPhoto,
+        index: normalize([name, code, input.value].join(' ')) };
+    });
+
+    let mode = 'all';
+    function refresh() {
+      const terms = query.value.trim().split(/\s+/).map(normalize);
+      let visible = 0;
+      for (const entry of entries) {
+        const match = (mode === 'all' || entry[mode]) && terms.every(term => entry.index.includes(term));
+        entry.item.hidden = !match;
+        if (match) visible++;
+      }
+      for (const b of filters.children) b.setAttribute('aria-pressed', String(b.dataset.finishFilter === mode));
+      count.classList.toggle('sr', visible > 0);
+      count.textContent = visible
+        ? t('Αποτελέσματα', 'Results') + ' (' + visible + ')'
+        : t('Δεν βρέθηκε φινίρισμα.', 'No matching finishes.');
+      clear.hidden = visible > 0;
+      dialog.scrollTop = 0;
+    }
+    const modes = [
+      ['all', t('Όλα', 'All')],
+      ['pvd', 'PVD'],
+      ['photo', t('Με φωτογραφία', 'Tap photos')]
+    ];
+    for (const [key, title] of modes) {
+      const n = key === 'all' ? entries.length : entries.filter(e => e[key]).length;
+      if (!n || (key !== 'all' && n === entries.length)) continue;
+      const button = el('button', title + ' (' + n + ')');
+      button.type = 'button';
+      button.dataset.finishFilter = key;
+      button.setAttribute('aria-controls', list.id);
+      button.addEventListener('click', () => { mode = key; refresh(); });
+      filters.append(button);
+    }
+    filters.hidden = filters.childElementCount < 2;
+    clear.addEventListener('click', () => {
+      mode = 'all';
+      query.value = '';
+      refresh();
+      query.focus();
+    });
+    query.addEventListener('input', refresh);
+    query.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && query.value) {
+        e.preventDefault();
+        query.value = '';
+        refresh();
+      }
+      if (e.key !== 'Enter' && e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      const first = $('.finish-option:not([hidden])', list);
+      if (e.key === 'Enter') first?.click();
+      else first?.focus();
+    });
+    refresh();
+    openPanel('finishes');
+  }
+  for (const trigger of all('[data-open-finishes]')) {
+    trigger.addEventListener('click', () => browseFinishes(trigger));
+  }
+
   syncPalette();
   route();
 })();
