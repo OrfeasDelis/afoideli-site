@@ -544,19 +544,26 @@ final class Afoideli_Listing_Builder {
 		}
 		$values = array();
 		$marks  = array();
+		$keys   = array( $build, $family );
 		foreach ( $items as $item ) {
 			$marks[] = '(%d,%s,%s,%s,%s,%s,%s,%s)';
 			array_push( $values, $build, $family, $item['lang'], $item['kind'], $item['uid'], $item['set'], $item['search'], $item['card'] );
+			array_push( $keys, $item['lang'], $item['kind'], $item['uid'] );
 		}
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- placeholders only.
 		if ( false === $wpdb->query( $wpdb->prepare( "INSERT INTO {$t['items']} (build,family,lang,kind,uid,set_uid,search,card) VALUES " . implode( ',', $marks ), $values ) ) ) {
 			throw new RuntimeException( 'cards could not be written: ' . $wpdb->last_error );
 		}
-		$first = (int) $wpdb->insert_id;
-		// One statement of many rows gives consecutive ids under InnoDB's default lock mode; they are read back to be sure.
+		// A bulk insert reports the first id on MySQL and the last on Playground's SQLite.
+		// Read just this batch by the record index, independent of id order or gaps.
+		$in    = implode( ',', array_fill( 0, count( $items ), '(%s,%s,%s)' ) );
 		$found = array();
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table name is the site's own.
-		foreach ( (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, lang, kind, uid FROM {$t['items']} WHERE build = %d AND family = %s AND id >= %d", $build, $family, $first ) ) as $row ) {
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- own table and placeholders only.
+		$batch = $wpdb->get_results( $wpdb->prepare( "SELECT id, lang, kind, uid FROM {$t['items']} WHERE build = %d AND family = %s AND (lang, kind, uid) IN ({$in})", $keys ) );
+		if ( $wpdb->last_error ) {
+			throw new RuntimeException( 'cards could not be read back: ' . $wpdb->last_error );
+		}
+		foreach ( $batch as $row ) {
 			$found[ $row->lang . "\0" . $row->kind . "\0" . $row->uid ] = (int) $row->id;
 		}
 		$rows = array();
@@ -627,9 +634,16 @@ final class Afoideli_Listing_Builder {
 		global $wpdb;
 		$t = afoideli_listing_tables();
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table names are the site's own.
-		$written = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$t['items']} WHERE build = %d AND family = %s", $build, $family ) );
-		$unique  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT lang, kind, uid) FROM {$t['items']} WHERE build = %d AND family = %s", $build, $family ) );
-		if ( $written !== $count || $unique !== $count ) {
+		$written = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$t['items']} WHERE build = %d AND family = %s", $build, $family ) );
+		if ( null === $written ) {
+			throw new RuntimeException( 'cards could not be counted: ' . $wpdb->last_error );
+		}
+		// SQLite accepts DISTINCT over several columns in a SELECT, but not inside COUNT().
+		$unique = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM (SELECT DISTINCT lang, kind, uid FROM {$t['items']} WHERE build = %d AND family = %s) AS distinct_cards", $build, $family ) );
+		if ( null === $unique ) {
+			throw new RuntimeException( 'distinct cards could not be counted: ' . $wpdb->last_error );
+		}
+		if ( (int) $written !== $count || (int) $unique !== $count ) {
 			throw new RuntimeException( "{$count} cards were projected, {$written} written, {$unique} of them distinct" );
 		}
 		$gaps = $wpdb->get_results( $wpdb->prepare( "SELECT l.lang, l.sub, s.kind, COUNT(*) AS n, MIN(s.pos) AS lo, MAX(s.pos) AS hi, COUNT(DISTINCT s.item_id) AS d FROM {$t['lists']} l JOIN {$t['scope']} s ON s.list_id = l.id WHERE l.build = %d AND l.family = %s GROUP BY l.id, s.kind", $build, $family ) );
