@@ -95,6 +95,8 @@ foreach ( $langs as $lang ) {
 		'special'       => array(),
 		'aliases'       => array(),
 		'types'         => array(),
+		'renamed'       => array(),
+		'measures'      => array(),
 	);
 	foreach ( $derived as $d ) {
 		$indexed[ $lang ][] = $d['entry']['uid'];
@@ -112,6 +114,20 @@ foreach ( $langs as $lang ) {
 		}
 		$r['unmapped'] = array_merge( $r['unmapped'], $d['report']['unmapped'] );
 		$r['special']  = array_merge( $r['special'], $d['report']['special'] );
+		$r['renamed']  = array_merge( $r['renamed'], array_map( static fn( $id ) => $d['entry']['uid'] . '|' . $id, $d['report']['renamed'] ) );
+		// Every word a visitor reads: no size and no article code (identifiers and addresses are not read).
+		$visible = array( $d['entry']['card']['name'], $d['entry']['card']['brandName'], (string) ( $d['entry']['card']['cover']['alt'] ?? '' ) );
+		foreach ( array_merge( $d['entry']['card']['categories'], $d['entry']['card']['looks'] ) as $label ) {
+			$visible[] = $label['label'];
+		}
+		foreach ( $d['choices'] as $choice ) {
+			array_push( $visible, $choice['label'], (string) $choice['model'], (string) $choice['component'], $choice['image']['alt'] );
+		}
+		foreach ( $visible as $text ) {
+			if ( afoideli_moodboards_has_measure( $text ) ) {
+				$r['measures'][] = $d['entry']['uid'] . ': ' . $text;
+			}
+		}
 		if ( isset( $redirected[ rtrim( $d['entry']['card']['href'], '/' ) ] ) ) {
 			$r['aliases'][] = $d['entry']['uid'];
 		}
@@ -128,7 +144,7 @@ $compare = afoideli_moodboards_compare( $shown, $indexed );
 $failed = false;
 foreach ( $langs as $lang ) {
 	$c = $compare[ $lang ] ?? array( 'missing' => array(), 'duplicates' => array(), 'extra' => array() );
-	$failed = $failed || array() !== $c['missing'] || array() !== $c['duplicates'] || array() !== $c['extra'] || array() !== $report[ $lang ]['aliases'];
+	$failed = $failed || array() !== $c['missing'] || array() !== $c['duplicates'] || array() !== $c['extra'] || array() !== $report[ $lang ]['aliases'] || array() !== $report[ $lang ]['measures'];
 	$report[ $lang ] = array_merge( $c, $report[ $lang ] );
 }
 
@@ -150,9 +166,11 @@ foreach ( $langs as $lang ) {
 	echo '  collections without a photograph: ' . $list( $r['missing_photo'] ) . "\n";
 	echo '  unmapped variants (no picture in the records): ' . $list( $r['unmapped'] ) . "\n";
 	echo '  special pieces left out: ' . $list( $r['special'] ) . "\n";
+	echo '  finishes named only by a size or a code, shown by their colour or collection name: ' . $list( $r['renamed'] ) . "\n";
+	echo '  shown words holding a size or a code: ' . $list( $r['measures'] ) . "\n";
 }
 if ( $failed ) {
-	fwrite( STDERR, "The Moodboards index omits or repeats a collection: see the lines above.\n" );
+	fwrite( STDERR, "The Moodboards index omits or repeats a collection, or shows a size or a code: see the lines above.\n" );
 	exit( 1 );
 }
 echo "ok: one entry for every collection shown under a brand, in each language.\n";

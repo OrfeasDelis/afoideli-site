@@ -270,4 +270,30 @@ return array(
 		afd_same( 'Χαλκός', $d['choices'][0]['label'] );
 		afd_true( str_contains( $d['choices'][0]['hay'], 'χαλκοσ' ) && str_contains( $d['choices'][0]['hay'], 'copper' ), 'both languages find it' );
 	},
+	'no size and no article code in what a visitor reads; a finish named only by one takes a recorded name' => static function () use ( $afd_mb_brand, $afd_mb_collection, $afd_mb_img, $afd_mb_labels ) {
+		afd_same( 'Decoro Fronds', afoideli_moodboards_clean( 'Decoro Fronds 120x240' ) );
+		afd_same( 'Decoro Fronds', afoideli_moodboards_clean( 'Decoro Fronds 120 × 240 cm' ) );
+		afd_same( '', afoideli_moodboards_clean( '24028436' ) );
+		afd_same( 'APPLIGHT', afoideli_moodboards_clean( 'APPLIGHT 5025' ) );
+		afd_same( 'Aqua Decor Sand', afoideli_moodboards_clean( 'Aqua Decor Sand 11x11 cm / 4.3"x4.3"' ) );
+		afd_same( 'Decoro, decor', afoideli_moodboards_clean( 'Decoro 6mm, decor' ) );
+		afd_same( 'Matte - R10', afoideli_moodboards_clean( 'Matte - R10' ) );
+		afd_true( afoideli_moodboards_has_measure( 'SMILE 170Ε' ) && afoideli_moodboards_has_measure( '9 mm' ) && afoideli_moodboards_has_measure( 'ZOX5760' ), 'sizes and codes are found' );
+		afd_true( ! afoideli_moodboards_has_measure( 'Buildtech 2.0' ) && ! afoideli_moodboards_has_measure( 'Matte - R10' ), 'a name with a figure is not a code' );
+		$p = array(
+			'id'        => 'fx-24028436',
+			'name'      => '24028436',
+			'type'      => array( 'el' => 'Στόμιο νιπτήρα', 'en' => 'Washbasin spout' ),
+			'imageMode' => 'isolated',
+			'formats'   => array(),
+			'gallery'   => array( $afd_mb_img( '/media/t.webp', 'Fx 24028436, chrome, 60x60 cm' ) ),
+			'finishes'  => array( array( 'id' => '9mm', 'name' => '9 mm', 'swatch' => null, 'status' => 'documented', 'image' => 0 ) ),
+		);
+		$d = afoideli_moodboards_derive( $afd_mb_collection( 'fx-linea', 'fx', 'Linea', 'taps' ), $afd_mb_brand( 'fx', 'Fx' ), array( 'fx-24028436' => $p ), 'en', $afd_mb_labels );
+		afd_same( 'Washbasin spout', $d['choices'][0]['model'] );
+		afd_same( 'Linea', $d['choices'][0]['label'] );
+		afd_same( 'Fx chrome', $d['choices'][0]['image']['alt'] );
+		afd_same( array( 'p:fx-24028436:9mm' ), $d['report']['renamed'] );
+		afd_true( null !== $d['choices'][0]['ref'], 'the identifiers stay whole: a saved item still names its article' );
+	},
 );

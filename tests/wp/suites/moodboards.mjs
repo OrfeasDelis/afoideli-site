@@ -8,7 +8,7 @@
 // site's stage back and forth re-slugs its pages under the free Polylang, which this suite must not leave behind.
 import { readdirSync } from "node:fs";
 
-export default async function moodboards({ check, wp, importAll, read, write, get, dir, join, unlinkSync }) {
+export default async function moodboards({ check, wp, importAll, read, write, get, dir, join, unlinkSync, lastMetric }) {
   const route = async (path, query = {}) => {
     const response = await get(`/wp-json/afd/v1/moodboards${path}?${new URLSearchParams(query)}`);
     return { status: response.status, ...(response.status === 200 || response.status === 404 ? JSON.parse(response.html) : {}) };
@@ -59,6 +59,30 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
   check("a collection's choices are a bounded page, fetched on demand", opened.status === 200 && opened.choices.length <= 5 && opened.total >= opened.choices.length);
   check("a visual reference never carries a product reference", opened.choices.every((c) => c.exact === (c.ref !== null)));
   check("no internal ids are in an answer", !JSON.stringify(opened).includes('"internal"') && !JSON.stringify(opened).includes("https://"));
+  // The owner's rule: no size and no article code in a word a visitor reads, in either language.
+  const measure = /\d+(?:[.,]\d+)?\s*["″]?\s*[x×]\s*\d+|\d+(?:[.,]\d+)?\s*(?:mm|cm)(?![\p{L}\p{N}])|(?:^|\s)(?=[\p{L}\p{N}.\-\/]*(?:\p{N}[^\p{N}\s]*){3})[\p{L}\p{N}.\-\/]{4,}/u;
+  const words = (choice) => [choice.label, choice.model, choice.component, choice.image.alt].filter(Boolean);
+  const nostromo = await route("/fantini-nostromo", { lang: "el", limit: 48 });
+  const decoro = await route("/florim-sensi", { lang: "en", limit: 48 });
+  const shownWords = [...nostromo.choices, ...decoro.choices].flatMap(words);
+  check("no size and no article code in a choice's shown words", shownWords.length > 0 && shownWords.every((text) => !measure.test(text)), shownWords.filter((text) => measure.test(text)).slice(0, 5).join(" | "));
+  // An unknown language answers as the plugin's other routes do (the listing and the search): in Greek.
+  check("an unknown language answers as the other routes: in Greek", JSON.stringify(await route("", { lang: "xx", limit: 3 })) === JSON.stringify(await route("", { lang: "el", limit: 3 })));
+  // The routes' own queries, counted by the test's helper against a request the plugin answers with none.
+  await get("/wp-json/afd/v1/moodboards/NOT-A-ROUTE");
+  const baseline = lastMetric("/wp-json/afd/v1/moodboards/NOT-A-ROUTE")?.queries ?? null;
+  const own = async (path) => {
+    await get(path);
+    const metric = lastMetric(path);
+    return metric === null || baseline === null ? null : metric.queries - baseline;
+  };
+  const counts = {
+    list: await own("/wp-json/afd/v1/moodboards?lang=el"),
+    search: await own("/wp-json/afd/v1/moodboards?lang=el&q=chrome&brand=fantini"),
+    entry: await own("/wp-json/afd/v1/moodboards/fantini-nostromo?lang=el"),
+    lookup: await own("/wp-json/afd/v1/moodboards/choices?lang=el&ids=fantini-nostromo%7Cc%3Ax"),
+  };
+  check("the routes' own queries: two for a page, three with words, two for a collection, one for saved choices", counts.list <= 2 && counts.search <= 3 && counts.entry <= 2 && counts.lookup <= 1, JSON.stringify({ baseline, ...counts }));
   check("an unknown collection is Not found", (await route("/zz-no-such-collection", { lang: "en" })).status === 404);
 
   // ---------------------------------------------------------------------------------------- the workflow
@@ -82,15 +106,13 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
   const again = importAll();
   check("an import that changes nothing leaves the index as it was", again.ok && /Moodboards: unchanged/.test(again.out), again.out.slice(-300));
   const after = report();
-  check("the check passes with the new collections", after.ok && after.en.entries === collections.length + 2, JSON.stringify(after).slice(0, 300));
+  // The test's two collections are redirected from the start (00-engine.mjs), so the check names them as entries at a
+  // redirected address while they are live: that is the check working. Nothing else may be named.
+  const live = ["el", "en"].every((lang) => after[lang] && after[lang].missing.length === 0 && after[lang].duplicates.length === 0 && after[lang].extra.length === 0 && after[lang].broken.length === 0 && after[lang].aliases.every((id) => id.startsWith("zz-test-mb-")));
+  check("the check passes with the new collections, naming only the test's own redirected addresses", live && after.en.entries === collections.length + 2 && after.en.aliases.length === 2, JSON.stringify(after).slice(0, 300));
 
-  // A retirement: the collection leaves the index; nothing else changes. Its addresses get their redirects first, as
-  // a real removal's pull request gives them (the tombstone's check in wp afd verify).
-  const redirects = read("site/redirects.json");
-  for (const prefix of ["", "/en"]) {
-    for (const id of ["zz-test-mb-new", "zz-test-mb-twin"]) redirects.push({ from: `${prefix}/collections/${id}`, to: `${prefix}/collections/florim-earthtech` });
-  }
-  write("site/redirects.json", redirects);
+  // A retirement: the collection leaves the index; nothing else changes. Its addresses are redirected from the start
+  // (00-engine.mjs), as a real removal's pull request redirects them.
   unlinkSync(join(dir, "collections/zz-test-mb-new.json"));
   unlinkSync(join(dir, "collections/zz-test-mb-twin.json"));
   write("collections/florim-earthtech.json", base);
