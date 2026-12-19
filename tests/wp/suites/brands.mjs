@@ -65,12 +65,12 @@ export default async function brands({ check, wp, importAll, read, write, get, a
   check(`the route lists the makers of a category (${makers.size} for taps)`, taps.totals?.brand === makers.size, JSON.stringify(taps.totals));
 
   // A new brand appears after the import that adds it, and goes with the retirement.
-  write("brands/zz-test-maker.json", { ...read("brands/fima.json"), id: "zz-test-maker", slug: "zz-test-maker", name: "ZZ Test Maker" });
+  write("brands/zz-test-directory.json", { ...read("brands/fima.json"), id: "zz-test-directory", slug: "zz-test-directory", name: "ZZ Test Directory" });
   check("the import with a new brand succeeds", importAll().ok);
-  check("the new brand is listed, linked, with no category", entries((await get("/en/brands/")).html).some((e) => e.name === "ZZ Test Maker" && e.link === "/en/brands/zz-test-maker/" && e.kinds === ""));
-  unlinkSync(join(dir, "brands/zz-test-maker.json"));
+  check("the new brand is listed, linked, with no category", entries((await get("/en/brands/")).html).some((e) => e.name === "ZZ Test Directory" && e.link === "/en/brands/zz-test-directory/" && e.kinds === ""));
+  unlinkSync(join(dir, "brands/zz-test-directory.json"));
   importAll();
   wp(["afd", "retire", `--dir=${dir}`]);
-  check("after its retirement the new brand is gone", !(await get("/brands/")).html.includes("ZZ Test Maker"));
+  check("after its retirement the new brand is gone", !(await get("/brands/")).html.includes("ZZ Test Directory"));
   check("wp afd verify passes after the brand directory's workflow", wp(["afd", "verify", `--dir=${dir}`]).ok);
 }

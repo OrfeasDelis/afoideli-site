@@ -33,6 +33,8 @@ leaves the pack's `/brands` page for the family `brands` (`docs/design/pages/BRA
 6. **A plain link to the next page** «Περισσότερα brands» / «More brands» under a list longer than 24; a selection
    over a longer list is answered by the listing route. Today 22 brands fit on one page.
 7. **Title and description** keep the pack's title and its existing `site.brandsPage.deck` sentence.
+8. **The category choices are in the first HTML** (at most 60; 13 today), as the design shows them and as the taps
+   category prints its makers: the categories are the taxonomy's short, fixed list, not a growing one.
 
 ## D-127 · 2026-12-19 · Build catalogue listings in WordPress Playground
 
