@@ -1655,3 +1655,69 @@ body.brand-page #home,body.brand-page main>h1{display:none}
   .maker-categories, .maker-look { font-size: var(--t-lead); }
   .maker-filters { width: min(40%, 33rem); }
 }
+
+/* The company section follows the category gallery. */
+.company-band{background:var(--ink);color:var(--page);padding:clamp(44px,6vw,88px) var(--pad)}
+.company-band-grid{display:grid;grid-template-columns:.38fr 1.35fr .62fr;align-items:start;gap:clamp(24px,4vw,70px)}
+.company-band .kicker{color:inherit}
+.company-band h2{max-width:13ch;font-size:clamp(2.4rem,4vw,5rem);letter-spacing:-.039em;font-weight:500;line-height:1.04;text-wrap:balance}
+.company-band dl{border-top:1px solid #eee9df55;margin:0}
+.company-band dl div{border-bottom:1px solid #eee9df55;grid-template-columns:55px 1fr;align-items:baseline;gap:18px;padding:14px 0;display:grid}
+.company-band dt{font-size:27px}
+.company-band dd{color:#d7d1c6;text-transform:uppercase;letter-spacing:.08em;font-size:.73rem;margin:0}
+
+/* Moodboards is a destination in the same bilingual prototype router. */
+.mood-page #home,.mood-page main>h1,.mood-page #showrooms{display:none}
+.mood-page main{padding-top:var(--bar)}
+#pair-title{font-size:clamp(2.15rem,3.35vw,4.8rem);line-height:1.1;letter-spacing:-.04em;font-weight:500}
+.mix>p.board-scope{font-size:.84rem;color:var(--sub)}
+#brand-scene .scene-tools{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+#brand-scene .scene-tools .btn{font-size:.88rem}
+#collections .mood-link{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.mood-link .icon{width:18px}
+.pick-families{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.pick-families select{display:block;width:100%;min-width:0;font:inherit;font-size:.93rem;min-height:44px;background:transparent;color:inherit;border:0;border-radius:0;text-overflow:ellipsis;cursor:pointer;padding:0 1px}
+.pick-families select:focus-visible{outline:2px solid currentColor}
+.pick-head{position:sticky;z-index:2;top:var(--bar);padding-bottom:8px}
+#pick-results{padding-top:16px}
+#pick-results .pick-row{scroll-margin-block-start:calc(var(--bar) + 150px)}
+#pick-message:empty{margin:0}
+.range-field{display:block}
+.range-field .choice{margin:2px 3px}
+.range-field .choice:is(.room,.product,.swatch)>span{border-radius:0;width:38px;height:38px}
+.range-field .choice.room>span{width:53px}
+.range-field .choice:has(.chip-name)>span{height:auto;min-height:36px;width:auto;background:none;border-radius:0;padding:4px 7px;font-size:.84rem}
+.range-field .choice:has(.chip-name){margin:3px 4px}
+.choice .chip-name{overflow-wrap:anywhere}
+.piece .fallback-caption{position:absolute;inset:auto 0 0;background:#1d1c19db;color:var(--paper2);padding:3px;font-size:.7rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.piece.basin:has(.scene-fallback){border-radius:0}
+.piece.product-shot img,.range-field .product img,.sample-product img{object-fit:contain}
+.piece.product-shot{background:var(--paper2)}
+.sample-round:not(:has(.scene-fallback))>img{inset:10%;width:80%;height:80%;border-radius:50%;aspect-ratio:1;max-width:80%;margin:auto}
+@media(max-width:900px){
+  .company-band-grid{grid-template-columns:1fr 1fr}
+  .company-band-grid .kicker{grid-column:1/-1}
+}
+@media(max-width:760px){
+  #categories .section-top .text-link{font-size:.85rem;gap:5px}
+  #categories .section-top .icon{width:17px}
+  .company-band-grid{grid-template-columns:1fr}
+  .company-band h2{max-width:18ch;font-size:clamp(2.15rem,8vw,3rem)}
+  #brand-scene .scene-line{align-items:flex-start;flex-direction:column;gap:10px}
+  #brand-scene .scene-tools{width:100%;justify-content:space-between}
+  #brand-scene>img{max-height:60dvh}
+  #pair-title{font-size:2rem}
+  .pick-families{gap:12px}
+  .pick-families select{font-size:.88rem}
+}
+@media(max-height:520px){.pick-head{position:relative;top:0}}
+
+#pair-title:focus{outline:none}
+.range-field .choice:is(.tap,.detail)>span{width:49px;height:42px;border-radius:0}
+.range-field .choice.tap img{object-fit:contain;mix-blend-mode:multiply}
+.sample-round:not(:has(.scene-fallback)){container-type:size}
+.sample-round:not(:has(.scene-fallback))>img{width:min(80cqw,80cqh);height:min(80cqw,80cqh)}
+@media(max-width:1100px) and (min-width:761px){
+  #collections .controls{max-width:100%;flex-wrap:wrap}
+  #collections .filters{max-width:100%;overflow-x:auto}
+}

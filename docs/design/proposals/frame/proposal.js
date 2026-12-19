@@ -16,8 +16,8 @@
   const getPage = id => pages.find(p=>p.id === id);
   const getCard = id => cards.find(c=>c.dataset.card === id);
   const text = (s,root) => $(s,root).textContent.trim();
-  const heading = p => text('h2',p);
-  const maker = p => text('.kicker',getCard(p.id));
+  const heading = p => p.options ? p.title : text('h2',p);
+  const maker = p => p.brand || text('.kicker',getCard(p.id));
   const photo = (url,alt='') => Object.assign(new Image(), {src:url,alt});
   const header = $('header'), toast = $('#toast');
   const baseTitle = document.title;
@@ -25,7 +25,7 @@
   const closePanels = () => all('dialog[open]').forEach(x=>x.close());
 
   // Read only recognised option values. Links and saved entries carry no HTML or external URLs.
-  const groups = p => all('[data-field]',p);
+  const groups = p => p.options ? [] : all('[data-field]',p);
   const picked = group => $(':checked',group);
   const option = (group,value) => all('input',group).find(x=>x.value === value);
   const values = p => groups(p).map(g=>picked(g).value);
@@ -202,7 +202,7 @@
     if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.6) slideBy(dx<0?1:-1);
     startTouch=null;
   });
-  const updateHeader = () => header.classList.toggle('solid',!!active||document.body.matches('.category,.brand-page')||scrollY>45);
+  const updateHeader = () => header.classList.toggle('solid',!!active||document.body.matches('.category,.brand-page,.mood-page')||scrollY>45);
   addEventListener('scroll',updateHeader,{passive:true});
   const languageLinks=()=>all('a.lang').forEach(a=>a.hash=location.hash);
   // A branch link carries the browsing context through configuration and language changes.
@@ -403,6 +403,10 @@
     $('p',sceneViewer).textContent=brand;
     $('h2',sceneViewer).textContent=title;
     $('[data-ask]',sceneViewer).dataset.brand=brand+' · '+title;
+    const range=ranges.get(link.dataset.scene);
+    const add=$('[data-range-board]',sceneViewer);
+    add.hidden=!range;
+    add.onclick=()=>destination(sampleOf(range));
     openPanel('brand-scene');
   }
   brandContent.addEventListener('click',e=>{
@@ -928,6 +932,9 @@
     toast.hidden=true;
     const path=location.hash.slice(1).split('?')[0];
     const [id,cat,kind]=path.split('/');
+    const mood=id==='moodboards'||id==='pairings';
+    document.body.classList.toggle('mood-page',mood);
+    $('#pairings').hidden=!mood;
     const config=resolve(id);
     active=config?.page || getPage(id);
     document.body.classList.toggle('product',!!active);
@@ -935,6 +942,11 @@
     document.title=active?heading(active)+' · '+maker(active)+' | '+baseTitle.split(' · ')[0]:baseTitle;
     if(brandRoute(path)){
       filter();
+    }else if(mood){
+      filter();
+      document.title='Moodboards | '+baseTitle.split(' · ')[0];
+      scrollTo(0,0);
+      $('#pair-title').focus({preventScroll:true});
     }else if (active) {
       filter();
       if(config) choose(active,config.parts);
@@ -952,7 +964,7 @@
       filter(id==='collections'?cat:null,kind);
       if(id==='feel')filterLook(cat);
       const section=(id==='collections'||id==='feel')?($('#collections').hidden?'categories':'collections'):id;
-      const target=['partners','categories','collections','showrooms','pairings','main','peristeri','kolonaki'].includes(section)?document.getElementById(section):null;
+      const target=['partners','categories','collections','showrooms','main','peristeri','kolonaki'].includes(section)?document.getElementById(section):null;
       if(target) target.scrollIntoView({block:'start'});
       else scrollTo(0,0);
     }
@@ -962,7 +974,7 @@
     }
     languageLinks();
     updateHeader();
-    if(pendingProduct&&id==='pairings'){
+    if(pendingProduct&&mood){
       focusRow(pendingProduct);
       pendingProduct=null;
     }
@@ -1018,7 +1030,7 @@
     $('#where').hidden=!visit;
     const topic=text('#enquiry-for');
     const subject=request.selectedOptions[0].textContent+(topic?' · '+topic:'')+(visit?' · '+store.selectedOptions[0].textContent:'');
-    const included=enquirySource==='board'?lines([...new Set(currentKeys())].map(resolve)):enquirySource==='list'?listText():enquirySource==='item'&&active?lines([current(active)]):'';
+    const included=enquirySource==='board'?lines(productKeys().map(resolve)):enquirySource==='list'?listText():enquirySource==='item'&&active?lines([current(active)]):'';
     const message=[subject,body.value.trim(),included].filter(Boolean).join('\n\n');
     $('#enquire pre').textContent=message;
     $('#draft').href='mailto:info@afoideli.gr?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
@@ -1206,9 +1218,114 @@
     e.target.hidden=true;
     frame.append(el('span',t('Εικόνα σε αναμονή','Image pending')));
   },true);
+  // Brand pages are the source of membership. A sample manifest enriches a range,
+  // but a new range does not need a manifest entry or a standalone product page.
+  const ranges=new Map();
+  const familyNames=new Map(all('input[type="checkbox"]',brandPages.get('brands').content)
+    .map(input=>[input.value,input.parentElement.textContent.trim()]));
+  const photoLabel=t('Φωτογραφία συλλογής','Collection photo');
+  const media=JSON.parse($('#material-finishes').textContent);
+  const stores=new Map();
+  for(const [path,template] of brandPages){
+    if(path==='brands')continue;
+    const root=template.content, brand=text('h1',root);
+    for(const a of all('a[data-scene],a[href*="/brand-"]',root)){
+      const id=a.dataset.scene||a.getAttribute('href').slice(1).split('/')[0];
+      const kind=a.closest('[data-kind]')?.dataset.kind;
+      if(!id||!kind)continue;
+      stores.set(id,{brand,kind});
+      if(!a.dataset.scene)continue;
+      // Prefer the collection grid to the duplicate in the photographic carousel.
+      if(ranges.has(id)&&!a.closest('li'))continue;
+      const title=text('.maker-caption .type-body,h3',a);
+      const img=$('img',a), cover=img.getAttribute('src');
+      const thumb=img.getAttribute('srcset')?.split(' ')[0]||cover;
+      const options=(media[id]||[]).map(([key,name,src,shape='swatch'])=>({key,name,src,shape}));
+      options.push({key:'@scene',name:photoLabel,src:cover,shape:'room'});
+      ranges.set(id,{id,brand,title,kind,look:a.closest('[data-look]')?.dataset.look,
+        href:a.getAttribute('href'),thumb,cover,options});
+    }
+  }
+  function sampleOf(range,finish=range.options[0]){
+    return {key:['range',range.id,finish.key].join('~'),id:range.id,page:range,
+      range,finish,src:finish.src,parts:[finish.key]};
+  }
+  function boardResolve(key){
+    if(typeof key!=='string')return;
+    if(!key.startsWith('range~'))return resolve(key);
+    const [,id,choice,...extra]=key.split('~');
+    const range=ranges.get(id);
+    if(!range||extra.length)return;
+    const finish=range.options.find(x=>x.key===choice);
+    if(finish)return sampleOf(range,finish);
+  }
+  // An unavailable supplier image is never presented as a verified finish.
+  const unavailable=new Set();
+  function sampleImage(o,mode='board'){
+    const {range,finish}=o, img=new Image();
+    img.alt='';
+    img.decoding='async';
+    if(mode==='picker')img.loading='lazy';
+    const isRoom=finish.shape==='room';
+    const cover=mode==='picker'?range.thumb:range.cover;
+    const fallback=()=>{
+      unavailable.add(finish.src);
+      if(mode==='chip'){
+        img.replaceWith(el('span',finish.name,'chip-name'));
+      }else{
+        img.className='scene-fallback';
+        img.src=cover;
+        img.alt=photoLabel;
+        const box=img.parentElement;
+        if(box&&!$('.fallback-caption',box))box.append(el('small',photoLabel,'fallback-caption'));
+      }
+    };
+    if(isRoom)img.src=cover;
+    else if(unavailable.has(finish.src))queueMicrotask(fallback);
+    else{
+      img.addEventListener('error',fallback,{once:true});
+      img.src=finish.src;
+    }
+    return img;
+  }
+  function rangeEditor(o,wide){
+    const wrapper=el('div',null,'board-field range-field');
+    if(o.range.options.length===1){
+      wrapper.append(el('p',t('Η συλλογή είναι διαθέσιμη ως φωτογραφία.','This collection is available as a photo.'),'note'));
+      return wrapper;
+    }
+    const group=el('fieldset',null,'board-choices');
+    group.id=(wide?'wide':'edit')+'-sample-'+o.row.id;
+    const legend=el('legend',t('Δείγμα ','Sample '));
+    legend.append(el('span',o.finish.name));
+    group.append(legend);
+    for(const choice of o.range.options){
+      const label=el('label',null,'choice '+choice.shape);
+      label.title=choice.name;
+      const input=el('input');
+      Object.assign(input,{type:'radio',name:group.id,value:choice.key,checked:choice===o.finish});
+      input.setAttribute('aria-label',choice.name);
+      const next=sampleOf(o.range,choice);
+      input.addEventListener('change',()=>{
+        checkpoint();
+        o.row.key=next.key;
+        focusProduct(o.row,0);
+        drawBoard();
+        $('input:checked',document.getElementById(group.id)).focus({preventScroll:true});
+        announce(o.range.title+' · '+choice.name);
+      });
+      const face=el('span');
+      face.append(sampleImage(next,'chip'));
+      label.append(input,face);
+      group.append(label);
+    }
+    wrapper.append(group);
+    return wrapper;
+  }
+
   const boardKey=saveKey+':pairs';
   const boardName=i=>t('Σύνθεση ','Board ')+(i?'B':'A');
-  const countText=n=>n+(n===1?t(' προϊόν',' product'):t(' προϊόντα',' products'));
+  const countText=n=>n+(n===1?t(' υλικό',' material'):t(' υλικά',' materials'));
   const icons=name=>{
     const svg=$('[data-zoom-board] svg').cloneNode(true);
     $('use',svg).setAttribute('href','#i-'+name);
@@ -1234,7 +1351,7 @@
     'yoku.finish':['aspen-travertino-light','walnut-canaletto-fior-di-bosco','dark-heat-treated-wood-travertino-dark']
   };
   const token=(o,g)=>o.id+'.'+g.dataset.field;
-  const presetKey=(o,preset,pins)=>keyOf(o.page,groups(o.page).map((g,j)=>{
+  const presetKey=(o,preset,pins)=>o.range?o.key:keyOf(o.page,groups(o.page).map((g,j)=>{
     const field=token(o,g);
     if(!palette[field]||pins.has(field))return o.parts[j];
     if(preset!==undefined)return palette[field][preset];
@@ -1248,7 +1365,8 @@
   const rowFor=key=>({id:uid(),key,pins:[]});
   const board=()=>boards[slot];
   const currentKeys=()=>board().rows.map(r=>r.key);
-  const model=row=>({...resolve(row.key),row});
+  const productKeys=()=>[...new Set(currentKeys().filter(resolve))];
+  const model=row=>({...boardResolve(row.key),row});
   const boardItems=(i=slot)=>boards[i].rows.map(model);
   const layerId=p=>p.id+'-'+p.field;
   const selected=()=>board().layers.find(p=>layerId(p)===board().selected);
@@ -1260,9 +1378,10 @@
     'scavolini-poetica-2':'poetica-frame-door-rice-ash.jpg',
     'scavolini-poetica-4':'poetica-frame-door-iron-grey-ash.jpg'
   };
-  const isTap=o=>o.id==='nostromo'||o.id==='octo';
-  const illustrative=o=>o.id==='nostromo'&&o.parts[0]!=='chrome';
-  const tapNotice=t('Ενδεικτική απεικόνιση με το δείγμα φινιρίσματος της Fantini.','Illustration using the Fantini finish sample.');
+  const isTap=o=>o.id==='nostromo'||o.id==='octo'||o.finish?.shape==='tap'||
+    (o.id==='zucchetti-veloce'&&o.finish?.shape==='round');
+  const illustrative=o=>isTap(o)&&['nostromo','zucchetti-veloce'].includes(o.id)&&o.parts[0]!=='chrome';
+  const tapNotice=t('Ενδεικτική απεικόνιση με το δείγμα του κατασκευαστή.','Illustration using the manufacturer’s finish sample.');
   // The board shows finishes. Keep the underlying product key intact for product pages and saved specifications.
   const visibleField=g=>!['size','model'].includes(g.dataset.field);
   function finishName(id,field,choice){
@@ -1275,10 +1394,12 @@
     return text.replace(/\bPVD\b\s*/g,'').trim();
   }
   function finishAt(o,j){
+    if(o.range)return o.finish.name;
     const g=groups(o.page)[j];
     return finishName(o.id,g.dataset.field,option(g,o.parts[j]));
   }
   function materialLabel(o){
+    if(o.range)return o.finish.name;
     return groups(o.page).flatMap((g,j)=>visibleField(g)&&o.parts[j]!=='unspecified'?[finishAt(o,j)]:[]).join(' · ');
   }
   function imageFor(o){
@@ -1293,9 +1414,10 @@
     }
     return photo(o.src);
   }
-  function preview(o){
+  function preview(o,mode){
     const node=el('span',null,'material-image sample-'+o.id);
-    node.append(imageFor(o));
+    if(o.range&&!isTap(o))node.classList.add('sample-'+o.finish.shape);
+    node.append(o.range&&!isTap(o)?sampleImage(o,mode):imageFor(o));
     return node;
   }
   // These are curated combinations of options available in the eight examples.
@@ -1349,6 +1471,7 @@
 
   function samplesFor(o){
     const sample=(field,shape,src=o.src)=>({id:o.row.id,field,shape,src,o,title:heading(o.page)+' · '+finishAt(o,field)});
+    if(o.range)return [sample(0,isTap(o)?'tap':({detail:'room',swatch:'stone',round:'basin',product:'product-shot',room:'room'})[o.finish.shape])];
     const swatch=n=>option(groups(o.page)[n],o.parts[n]).dataset.image;
     if(o.id==='itaca')return [sample(1,'basin',swatch(1)),sample(2,'wood',swatch(2))];
     if(isTap(o))return [sample(0,'tap')];
@@ -1408,15 +1531,17 @@
       });
       return next;
     }
-    const rows=b.rows.map(r=>{
-      if(!Number.isSafeInteger(r.id)||r.id<=0||r.id>1e9||!resolve(r.key))throw Error();
+    // Retired ranges must not invalidate an otherwise usable pair of boards.
+    const retired=new Set(b.rows.filter(r=>typeof r.key==='string'&&r.key.startsWith('range~')&&!boardResolve(r.key)).map(r=>r.id));
+    const rows=b.rows.filter(r=>!retired.has(r.id)).map(r=>{
+      if(!Number.isSafeInteger(r.id)||r.id<=0||r.id>1e9||!boardResolve(r.key))throw Error();
       serial=Math.max(serial,r.id);
       return {id:r.id,key:r.key,pins:r.pins.filter(p=>Object.hasOwn(palette,p))};
     });
     const next={rows,selected:null,edit:rows.find(r=>r.id===b.edit)?.id||0};
     const expected=new Set(samples(next).map(layerId));
     if(new Set(rows.map(r=>r.id)).size!==rows.length)throw Error();
-    next.layers=b.layers.map(({id,field,x,y,w,h})=>{
+    next.layers=b.layers.filter(p=>!retired.has(p.id)).map(({id,field,x,y,w,h})=>{
       if(!Number.isInteger(id)||!Number.isInteger(field)||!expected.delete(layerId({id,field}))||
         ![x,y,w,h].every(Number.isFinite)||x<0||y<0||w<1||h<1||x+w>100.01||y+h>100.01)throw Error();
       return {id,field,x,y,w,h};
@@ -1478,7 +1603,7 @@
     focusProduct(copy,selected()?.field);
     drawBoard();
     if(!large.open)focusRow(copy.id);
-    announce(t('Προστέθηκε αντίγραφο','Copy added')+' · '+heading(resolve(row.key).page));
+    announce(t('Προστέθηκε αντίγραφο','Copy added')+' · '+heading(boardResolve(row.key).page));
   }
   function removeFromBoard(id){
     checkpoint();
@@ -1494,19 +1619,24 @@
   }
   function applyPalette(index){
     const next=boardItems().map(o=>presetKey(o,index,new Set(o.row.pins)));
-    if(!next.every(resolve))return;
+    if(!next.every(boardResolve))return;
     checkpoint();
     board().rows.forEach((row,i)=>row.key=next[i]);
     drawBoard();
     announce(boardItems().map(o=>heading(o.page)+' · '+materialLabel(o)).join('. '));
   }
   function boardState(){
-    const keys=[...new Set(currentKeys())], empty=!keys.length, complete=!empty&&keys.every(k=>saved.includes(k));
+    const keys=productKeys(), empty=!board().rows.length, complete=!!keys.length&&keys.every(k=>saved.includes(k));
     const save=$('[data-set]');
     $('use',save).setAttribute('href',complete?'#i-check':'#i-plus');
     save.lastChild.textContent=complete?t('Δείτε τη λίστα','View list'):t('Στη λίστα','Save to list')+' ('+keys.length+')';
-    $('.mix-actions').hidden=empty;
-    $('.tones').hidden=empty;
+    $('.mix-actions').hidden=!keys.length;
+    $('.tones').hidden=!keys.length;
+    const scope=$('.board-scope');
+    scope.hidden=!boardItems().some(o=>o.range);
+    scope.textContent=keys.length
+      ? t('Η λίστα και η προσφορά περιλαμβάνουν μόνο συγκεκριμένα προϊόντα. Τα δείγματα συλλογών μένουν στη σύνθεση.','Only individual products go into lists and quotes. Collection samples stay on this board.')
+      : t('Τα δείγματα συλλογών αποθηκεύονται σε αυτό το πρόγραμμα περιήγησης.','Collection samples are saved in this browser.');
     $('[data-clear-board]').hidden=empty;
     $('[data-zoom-board]').hidden=empty&&!large.open;
     $('[data-board-label]').textContent=boardName(slot)+'  /  '+countText(board().rows.length);
@@ -1521,6 +1651,20 @@
   // Clip the supplied camera views to the tap outlines, including the two separate Octo handles.
   // Immutable local ids let the same model appear in several finishes and dialogs at once.
   const tapProfiles = {
+    // Each path follows a particular manufacturer's white-background model photo.
+    'zucchetti-veloce':{
+      box:'49 58 244 244',photo:[0,0,400,400],
+      cut:'M106 168L202 118L202 108L164 123L158 122V106Q158 103 166 100L202 82Q207 75 225 73L239 69L242 71V76Q253 78 253 84V118L251 127V263Q258 266 258 271V280Q255 289 228 290Q195 290 195 278V272Q196 266 202 264L202 161L141 187V195Q136 201 122 201Q105 200 106 195Z'
+    },
+    'fima-slide':{
+      box:'-12 20 366 366',photo:[0,0,400,400],
+      cut:'M209 41C209 32 292 31 292 41L293 363C292 379 214 379 214 364L211 176L115 196V204H106V210Q90 215 72 209V202L46 195L45 179Q47 175 60 173L210 141Z'
+    },
+    'fima-snap':{
+      box:'44 34 336 336',photo:[0,0,400,400],
+      cut:'M71 192Q82 170 89 159Q100 140 126 136L237 121Q245 120 246 113V75L161 85Q154 84 153 76L244 63Q245 52 280 52Q315 52 318 61V91L316 97V314Q329 318 329 327V336C323 352 246 352 233 336V325Q234 318 246 315V157L128 172Q119 171 116 180L102 207Q91 206 71 192Z'
+    },
+
     nostromo: {
       box:'-82 0 836 836', photo:[-360,-370,1280,1280],
       cut:'M49 50C49 22 222 22 222 50V243L219 247L222 257V303L498 374Q577 396 615 491L643 565L628 575Q609 598 579 599L547 603L520 530Q501 479 460 469L222 408L223 756Q245 767 245 776C245 816 29 817 29 776Q29 770 52 756L50 257L53 248L49 243Z'
@@ -1551,15 +1695,31 @@
     part(clip,'path',{d:profile.cut});
     const group=part(svg,'g',{'clip-path':'url(#'+clipId+')',style:'isolation:isolate'});
     const [x,y,width,height]=profile.photo;
-    const product={x,y,width,height,href:o.id==='octo'?o.src:'nostromo-chrome.jpg'};
-    if(o.id==='nostromo'&&o.parts[0]!=='chrome'){
+    const product={x,y,width,height,href:o.range?o.range.options[0].src:o.id==='octo'?o.src:'nostromo-chrome.jpg'};
+    if(illustrative(o)){
       // Illustrative finish. Use the centre of the supplier's sample as the material
       // and the chrome photograph as the source of the tap's shading and reflections.
-      const href=option(groups(o.page)[0],o.parts[0]).dataset.image;
-      part(group,'image',{href,x:-303,y:-156,width:1280,height:1280});
+      const href=o.range?o.src:option(groups(o.page)[0],o.parts[0]).dataset.image;
+      const area=o.range?{x:-98,y:-110,width:560,height:560}:{x:-303,y:-156,width:1280,height:1280};
+      part(group,'image',{href,...area});
       part(group,'image',{...product,opacity:0.54,style:'mix-blend-mode:multiply'});
       part(group,'image',{...product,opacity:0.1,style:'mix-blend-mode:screen'});
     }else part(group,'image',product);
+    if(o.range){
+      const onError=()=>{
+        // Keep the visual reference usable if either layer fails to load.
+        if(!svg.isConnected)return;
+        const parent=svg.parentElement;
+        if(parent.classList.contains('piece')){
+          parent.classList.remove('tap');
+          parent.classList.add('room');
+        }
+        const img=photo(o.range.cover,photoLabel);
+        svg.replaceWith(img);
+        parent.append(el('small',photoLabel,'fallback-caption'));
+      };
+      for(const img of all('image',group))img.addEventListener('error',onError,{once:true});
+    }
     return svg;
   }
   // Both SensiTerre Cubo finish photos share this perimeter in the manufacturer's square frame.
@@ -1618,7 +1778,7 @@
         }
         piece.append(svg);
       }else if(o.id==='sensiterre')piece.append(tileArtwork(o));
-      else piece.append(photo(s.src));
+      else piece.append(o.range?sampleImage(o):photo(s.src));
       paintBox(piece,p);
       piece.style.zIndex=z+1;
       piece.dataset.layer=layerId(p);
@@ -1949,15 +2109,16 @@
     const panel=el('div',null,'board-options');
     panel.id=(wide?'large-options-':'options-')+o.id;
     const fields=el('div',null,'fields for-'+o.id);
-    groups(o.page).forEach((g,j)=>{if(visibleField(g))fields.append(configField(o,g,j,wide))});
+    if(o.range)fields.append(rangeEditor(o,wide));
+    else groups(o.page).forEach((g,j)=>{if(visibleField(g))fields.append(configField(o,g,j,wide))});
     panel.append(fields);
     if(['terre','yoku'].includes(o.id))panel.append(el('p',t('Η φωτογραφία δείχνει τη συλλογή και παραμένει ίδια σε όλα τα φινιρίσματα.','The collection photo stays the same for every finish.'),'note'));
     if(illustrative(o))panel.append(el('p',tapNotice,'note'));
     if(wide)return panel;
     const tools=el('div',null,'board-line');
     const clone=button(t('Αντίγραφο','Duplicate'),'text-link',()=>duplicate(o.row));
-    const view=el('a',t('Προϊόν','Product'),'text-link');
-    view.href='#'+o.key;
+    const view=el('a',o.range?t('Συλλογή','Collection'):t('Προϊόν','Product'),'text-link');
+    view.href=o.range?o.range.href:'#'+o.key;
     const swap=button(t('Αντικατάσταση','Replace'),'text-link',()=>showPicker(o.row));
     const remove=button(t('Αφαίρεση','Remove'),'text-link',()=>removeFromBoard(o.row.id));
     tools.append(view,clone,swap,remove);
@@ -2054,13 +2215,13 @@
     closePanels();
     focusProduct(row);
     drawBoard();
-    if(location.hash!=='#pairings'){
+    if(location.hash!=='#moodboards'){
       pendingProduct=row.id;
-      location.hash='pairings';
+      location.hash='moodboards';
     }else focusRow(row.id);
     announce(heading(o.page)+' · '+boardName(slot));
   }
-  const addLabel=(o,i)=>boards[i].rows.some(row=>resolve(row.key).id===o.id)?
+  const addLabel=(o,i)=>boards[i].rows.some(row=>boardResolve(row.key).id===o.id)?
     t('Νέο αντίγραφο','Add another'):t('Προσθήκη','Add');
   function destination(o){
     const summary=el('div',null,'pick-intro');
@@ -2074,10 +2235,10 @@
       target.append(info,el('span',addLabel(o,i),'text-link'));
       box.append(target);
     });
-    box.append(el('p',t('Αλλάξτε το φινίρισμα κάθε αντιγράφου ανεξάρτητα.','Each copy can have a different finish.'),'note'));
+    if(!o.range||o.range.options.length>2)box.append(el('p',t('Αλλάξτε το φινίρισμα κάθε αντιγράφου ανεξάρτητα.','Each copy can have a different finish.'),'note'));
     openPanel('destination');
   }
-  const picker=$('#board-picker'),query=$('#pick-query'), categoryButtons=all('[data-pick-family]');
+  const picker=$('#board-picker'),query=$('#pick-query');
   const names={
     itaca:'νιπτήρας νιπτήρες έπιπλο κεραμικά washbasin basin sink furniture cabinet ceramic',
     lunaris:'πλακάκια πλακάκι όψη μαρμάρου μάρμαρο tiles marble stone porcelain',
@@ -2127,15 +2288,59 @@
       matches=matches.concat(next);
     }
   }
-  let replacing, fromSaved=false, pickFamily='';
+  const familySelect=$('#pick-kind'), brandSelect=$('#pick-brand');
+  const catalogue=()=>[...pages.map(p=>current(p)),...Array.from(ranges.values(),r=>sampleOf(r))];
+  const infoFor=o=>stores.get(o.id)||{kind:getCard(o.id).dataset.cat,brand:maker(o.page)};
+  const brandNames=[...new Set(catalogue().map(o=>infoFor(o).brand))].sort((a,b)=>a.localeCompare(b));
+  const kinds=new Map(familyNames);
+  for(const item of stores.values())if(!kinds.has(item.kind))kinds.set(item.kind,item.kind.replaceAll('-',' '));
+  function optionsFor(select,options,possible){
+    const value=select.value;
+    select.length=1;
+    for(const [key,name] of options){
+      if(possible.has(key))select.add(new Option(name,key));
+    }
+    if(possible.has(value))select.value=value;
+  }
+  function filterOptions(items){
+    const names=new Set(),categories=new Set();
+    for(const o of items){
+      const {brand,kind}=infoFor(o);
+      if(!brandSelect.value||brandSelect.value===brand)categories.add(kind);
+      if(!familySelect.value||familySelect.value===kind)names.add(brand);
+    }
+    optionsFor(familySelect,kinds,categories);
+    optionsFor(brandSelect,brandNames.map(n=>[n,n]),names);
+  }
+  const synonyms={
+    tiles:'πλακάκια πλακάκι tile porcelain',taps:'μπαταρίες βρύσες βρύση faucet taps mixer',
+    furniture:'έπιπλα έπιπλο furniture',sanitary:'είδη υγιεινής sanitary ware',
+    parquet:'ξύλινα δάπεδα parquet wood',mirrors:'καθρέπτες mirrors',
+    accessories:'αξεσουάρ accessories','wall-panels':'πάνελ επενδύσεις wall panels',
+    marble:'μάρμαρο μαρμάρου',stone:'πέτρα πέτρας',wood:'ξύλο ξύλου',
+    concrete:'τσιμέντο τσιμέντου',terrazzo:'μωσαϊκό',terracotta:'τερακότα'
+  };
+  function findSample(o,terms){
+    const r=o.range;
+    const common=normalize([r.brand,r.title,r.kind,familyNames.get(r.kind),synonyms[r.kind],r.look,synonyms[r.look]].join(' '));
+    const needed=terms.filter(q=>!common.includes(q));
+    if(!needed.length)return o;
+    const choice=r.options.find(x=>{
+      const words=normalize([x.name,hints[x.key]].join(' '));
+      return needed.every(q=>words.includes(q));
+    });
+    if(choice)return sampleOf(r,choice);
+  }
+  let replacing, fromSaved=false;
   function resetPicker(){
     fromSaved=false;
-    pickFamily=query.value='';
+    familySelect.value=brandSelect.value=query.value='';
     refreshPicker();
   }
+
   function showPicker(replace){
     replacing=replace;
-    $('#board-picker-title').textContent=replace?t('Αντικατάσταση','Replace')+' · '+heading(resolve(replace.key).page):t('Προσθήκη υλικού','Add material');
+    $('#board-picker-title').textContent=replace?t('Αντικατάσταση','Replace')+' · '+heading(boardResolve(replace.key).page):t('Προσθήκη υλικού','Add material');
     query.placeholder=matchMedia('(max-width:470px)').matches?t('Υλικό ή χρώμα','Material or colour'):t('Υλικό, χρώμα ή brand','Material, colour or brand');
     resetPicker();
     openPanel('board-picker');
@@ -2146,12 +2351,14 @@
     results.replaceChildren();
     const terms=query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
     for(const b of all('[data-source]'))b.setAttribute('aria-pressed',String((b.dataset.source==='saved')===fromSaved));
-    for(const b of categoryButtons)b.setAttribute('aria-pressed',String(b.dataset.pickFamily===pickFamily));
-    const items=fromSaved?entries():pages.map(p=>resolve(keyOf(p)));
+    const items=fromSaved?entries():catalogue();
+    filterOptions(items);
     const shown=new Set();
     for(const candidate of items){
-      if(pickFamily&&getCard(candidate.id).dataset.cat!==pickFamily)continue;
-      const o=findMaterial(candidate,terms,fromSaved);
+      const {brand,kind}=infoFor(candidate);
+      if(familySelect.value&&familySelect.value!==kind)continue;
+      if(brandSelect.value&&brandSelect.value!==brand)continue;
+      const o=candidate.range?findSample(candidate,terms):findMaterial(candidate,terms,fromSaved);
       if(!o||replacing?.key===o.key)continue;
       const identity=o.id+'-'+materialLabel(o);
       if(shown.has(identity))continue;
@@ -2161,9 +2368,12 @@
       const mark=el('span',null,'pick-mark');
       mark.append(icons(replacing?'swap':'plus'),el('span',action,'sr'));
       line.dataset.pickItem=o.id;
-      const art=preview(o);
+      const art=preview(o,'picker');
       if(illustrative(o))art.append(el('small',t('Ενδεικτική απεικόνιση','Illustration')));
-      line.append(art,describe(o),mark);
+      const description=describe(o);
+      const extras=o.range?.options.length-2;
+      if(extras>0&&o.finish.shape!=='room')description.lastChild.append('  +'+extras);
+      line.append(art,description,mark);
       results.append(line);
     }
     const empty=fromSaved&&!saved.length?t('Η λίστα σας είναι άδεια.','Your saved list is empty.'):t('Δεν βρέθηκε υλικό.','No matching materials.');
@@ -2173,13 +2383,10 @@
   }
   query.addEventListener('input',refreshPicker);
   $('#pick-reset').addEventListener('click',()=>{resetPicker();query.focus()});
-  for(const b of categoryButtons)b.addEventListener('click',()=>{
-    pickFamily=pickFamily===b.dataset.pickFamily?'':b.dataset.pickFamily;
-    refreshPicker();
-  });
+  for(const select of [familySelect,brandSelect])select.addEventListener('change',refreshPicker);
   for(const b of all('[data-source]'))b.addEventListener('click',()=>{
     fromSaved=b.dataset.source==='saved';
-    pickFamily='';
+    familySelect.value=brandSelect.value='';
     refreshPicker();
   });
 
@@ -2222,7 +2429,7 @@
   $('[data-compare]').addEventListener('click',comparePairs);
   $('[data-shuffle]').addEventListener('click',()=>applyPalette());
   $('[data-set]').addEventListener('click',()=>{
-    saved=[...new Set([...saved,...currentKeys()])];
+    saved=[...new Set([...saved,...productKeys()])];
     persist();
     openPanel('saved');
   });
