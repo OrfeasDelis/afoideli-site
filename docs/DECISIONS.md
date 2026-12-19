@@ -9,6 +9,14 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-127 · 2026-12-19 · Build catalogue listings in WordPress Playground
+
+The owner reported a failed SensiTerre import and asked to “put the fix in a separate PR against main”.
+The listing builder reads each batch by build, family, language, kind and record ID. This works when a database
+reports either the first or the last ID of a bulk insert. Count distinct cards through a subquery on both SQLite
+and MariaDB. Keep the last published listing if a card is missing or verification fails. The frame lock covers
+the shared builder. Its new pin changes no page layout, content or URL.
+
 ## D-126 · 2026-12-19 · Keep the selected finish consistent across pictures, saves and enquiries
 
 For PR #73 the owner asked to “retain all the changes from both PRs, run + lock and leave it ready for me to merge.”
