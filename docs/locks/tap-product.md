@@ -97,6 +97,14 @@ height and a finish's base metal stay off the page unless the maker prints them 
 
 ## 2. How the page is laid out
 
+**Visibility update (D-123).** Keep the selected finish and the external and built-in codes visible in the phone
+summary when both apply. Apply the shared action hierarchy. The list identifies the chosen finish and links back
+to that choice. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+
+**Interaction update (D-122).** On phones put Save and the request link in the frame's action row. Show the selected finish with the external
+reference and, where recorded, the built-in reference. A new choice refreshes these together. Copy and files
+stay with the product details.
+
 One template draws every page of this family: `inc/tap-product.php`, `views/tap-product.php`,
 `assets/css/tap-product.css`, `assets/js/tap-product.js`. A new tap collection never brings a layout, a style or a script
 of its own.

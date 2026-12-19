@@ -1,5 +1,14 @@
 # Taps category page
 
+## Visibility update (D-123)
+
+Offer type, finish and mounting as direct choices alongside the full filters. Load values on demand. Only offer
+documented mounting facts and available finishes, excluding separate accessories. Preserve matching product
+counts in both views. Show applied filters as removable chips and an active count. Return the toolbar on upward
+phone scroll. Put the translated type before the reference.
+
+The shared rules in `FRAME.md` and this update take precedence over earlier layout descriptions.
+
 The page specification of the taps category family, step 2 of `docs/page-workflow.md`. Written on 14 December 2026 from
 the approved proposal, GPT's, in `docs/design/proposals/tap-category/` (pull request #20, D-040), on the form of
 `docs/design/PAGE_SPEC_TEMPLATE.md` and in the order of `TILE_COLLECTION.md`. One template draws one page, the taps

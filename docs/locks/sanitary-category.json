@@ -2,9 +2,9 @@
   "id": "sanitary-category",
   "title": "Sanitary category page",
   "state": "locked",
-  "version": 6,
+  "version": 7,
   "lockedOn": "2026-12-15",
-  "decision": "D-121",
+  "decision": "D-123",
   "specification": "docs/design/pages/SANITARY_CATEGORY.md",
   "records": null,
   "layout": {
@@ -41,7 +41,8 @@
     ],
     "tests": [
       "tests/php/sanitary-category.test.php",
-      "tests/wp/suites/sanitary-category.mjs"
+      "tests/wp/suites/sanitary-category.mjs",
+      "tests/browser/phone-filter.mjs"
     ]
   },
   "listing": {
@@ -92,14 +93,14 @@
     }
   },
   "pins": {
-    "docs/locks/sanitary-category.md": "c2360ecf76bb37093dd8b9b934e9055640a96f3878f35315a61c2f2993994d58",
-    "docs/design/pages/SANITARY_CATEGORY.md": "1bc3508f75fe596bed77c0120e76d0d6217d5795ccba999e28e34086417a6a49",
+    "docs/locks/sanitary-category.md": "9a0eed4ecdd445cfb66fe46965fefd20b3c3c86031d1a20766d9edeaf889632e",
+    "docs/design/pages/SANITARY_CATEGORY.md": "1772ba523297cdd2088a7a9cecb1c64cdc040422d4f7ff67ab10745526a8ed4d",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-category.php": "a28b8bae269c63416c5a407d63a26a2615d73f1baf4e82ff7cc6fb72ea918724",
-    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "bbf3e388d49e0e54c88a6712fe483006e09a5e0f03adab0331959a9ee7baa314",
-    "web/wp-content/themes/afoideli/views/sanitary-category.php": "8fc764c8a7dbb06e031e2557150ad73f08769f378ab6a9c1815ef22984d9f62f",
-    "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "889e887c12f1ae400cfb1b71d474e8d462b7a9942b89840d9030c655aab28f6d",
+    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "3a9b32b1e04d691fe83b819599b84b11d5a7b7b127de1b35abfb4dd137240448",
+    "web/wp-content/themes/afoideli/views/sanitary-category.php": "48995cab304faf7a98ef8dabc2a6421f117fb437421a83af78760f7c221af1a0",
+    "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "6bc3b6a60658af93fdd3100622585ee35b5020d9f9e18240c02b1d1f88da61a5",
     "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "cddbe3c31344122b9806753a437a333a0495ec39971429d7cb12d8496d308ebe",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "04ed7c678f453c5e2cde646e7995f50e9530666180583e23ad3ec20d78ac778b"
+    "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "1aaa075961fb66104e71ec800965dfe064e95f3af75d6b00f45d31751bfdd460"
   },
   "history": [
     {
@@ -135,8 +136,14 @@
     {
       "version": 6,
       "date": "2026-12-18",
-      "decision": "D-121",
-      "note": "pictures in several widths: srcset and sizes on every picture, the scripts' swaps, the preloads (D-121); pages otherwise unchanged"
+      "decision": "D-122",
+      "note": "keep filter position and focus across choices and result batches"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-19",
+      "decision": "D-123",
+      "note": "Visible type, finish and mounting filters and labelled cards"
     }
   ]
 }

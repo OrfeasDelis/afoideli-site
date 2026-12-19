@@ -276,7 +276,7 @@ html:has(.tiles dialog[open]) { overflow: hidden; }
   .tiles { --initial-cols: 4; }
   .tiles-shortcuts { gap: var(--space-6); }
   .tiles-shortcuts [data-open]:not([data-open=""]) { display: inline-flex; }
-  .tiles-shortcuts [data-open=""] { display: none; }
+  .tiles-tools > [data-open=""] { display: none; }
 }
 @media (min-width: 1320px) {
   .tiles { --initial-cols: 5; }

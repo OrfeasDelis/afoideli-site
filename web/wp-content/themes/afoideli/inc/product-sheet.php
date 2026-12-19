@@ -269,6 +269,7 @@ function afoideli_ps_sizes() {
 	return array(
 		'piece'  => '(max-width: 760px) calc(108vw - 32px), (max-width: 1050px) 75.1vw, (max-width: 1560px) 58.4vw, 910px',
 		'square' => '(max-width: 760px) calc(24.4vw - 14px), (max-width: 1050px) 10.4vw, (max-width: 1550px) 7.75vw, 120px',
+		'thumbnail' => '(max-width: 760px) calc(24.4vw - 14px), (max-width: 1050px) 10.4vw, (max-width: 1550px) 7.75vw, 120px',
 		'room'   => '(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 53.1vw, (max-width: 1555px) 59.3vw, 922px',
 		'chip'   => '48px',
 	);

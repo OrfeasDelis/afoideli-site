@@ -47,6 +47,9 @@
   let limit = pageSize;
   let view = 0;
   let filtered = false;
+  let revision = 0;
+  let refreshing = false;
+  let stale = false;
 
   // The two lists: each with its grid, its cards on the page, its total for the selection and its «Περισσότερα».
   const lists = ["collection", "product"].map((kind, i) => {
@@ -54,7 +57,7 @@
     const bottom = one(`.tcat-bottom[data-kind="${kind}"]`, panel);
     return {
       kind, panel, bottom, grid: one(".ad-grid", panel), link: one(".ad-btn", bottom), shown: one(".ad-caption", bottom),
-      of: bottom.dataset.of || "", cards: [], total: Number(one("span", tabs[i]).textContent) || 0, start: 0, filling: false
+      of: bottom.dataset.of || "", cards: [], total: Number(one("span", tabs[i]).textContent) || 0, start: 0, filling: null
     };
   });
   const [collections, products] = lists;
@@ -89,8 +92,108 @@
   }
   for (const list of lists) list.cards = all("article", list.grid).map(node => readCard(node, null));
 
+  // Load a single group at a time, keeping long lists searchable and bounded by the listing route.
+  const quick = all("[data-facet]");
+  const picks = Object.fromEntries(quick.map(button => [button.dataset.facet, new Map()]));
+  const options = one("#tap-options");
+  const find = one("input", options);
+  const choices = one(".tcat-options", options);
+  const next = one("[data-more]", options);
+  const none = one("[data-none]", options);
+  const warning = one("[data-failed]", options);
+  let opened = null;
+  let request = 0;
+
+  async function loadOptions(append = false) {
+    if (!opened) return;
+    const token = ++request;
+    const group = opened.dataset.facet;
+    const goff = append ? choices.childElementCount : 0;
+    choices.setAttribute("aria-busy", "true");
+    next.disabled = true;
+    warning.hidden = true;
+    try {
+      const answer = await client.ask({ ...selection(), group, goff, find: find.value.trim() }, "quick");
+      if (token !== request || !answer?.group) return;
+      const rows = document.createDocumentFragment();
+      for (const choice of answer.group.choices) {
+        const label = document.createElement("label");
+        label.className = "ad-check";
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.value = String(choice.id);
+        box.checked = picks[group].has(box.value);
+        const text = document.createElement("span");
+        text.textContent = choice.text;
+        const number = document.createElement("small");
+        number.textContent = choice.n ?? "";
+        label.append(box, text, number);
+        rows.append(label);
+      }
+      if (!append) choices.replaceChildren();
+      choices.append(rows);
+      none.hidden = choices.childElementCount > 0;
+      next.hidden = choices.childElementCount >= answer.group.total;
+      if (append) choices.children[goff]?.querySelector("input").focus();
+    } catch {
+      if (token === request) warning.hidden = false;
+    } finally {
+      if (token === request) {
+        next.disabled = false;
+        choices.removeAttribute("aria-busy");
+      }
+    }
+  }
+
+  function showOptions(button) {
+    ++request;
+    opened = button;
+    for (const control of quick) control.setAttribute("aria-expanded", String(button === control));
+    options.hidden = !button;
+    if (!button) return;
+    expand(false);
+    options.setAttribute("aria-labelledby", button.id);
+    find.value = "";
+    find.closest("label").hidden = button.dataset.facet === "mount";
+    choices.replaceChildren();
+    next.hidden = none.hidden = true;
+    loadOptions();
+  }
+  function closeOptions() {
+    const opener = opened;
+    showOptions(null);
+    opener?.focus();
+  }
+  for (const button of quick) {
+    button.addEventListener("click", () => showOptions(opened === button ? null : button));
+  }
+  choices.addEventListener("change", event => {
+    const box = event.target;
+    if (!opened || box.type !== "checkbox") return;
+    const picked = picks[opened.dataset.facet];
+    if (box.checked) {
+      picked.set(box.value, box.nextElementSibling.textContent);
+      view = 1;
+    } else picked.delete(box.value);
+    update();
+  });
+  find.addEventListener("input", () => {
+    const token = ++request;
+    next.hidden = true;
+    client.later("options", () => { if (token === request) loadOptions(); });
+  });
+  next.addEventListener("click", () => loadOptions(true));
+  one("[data-done]", options).addEventListener("click", closeOptions);
+  root.addEventListener("keydown", event => {
+    if (opened && (event.key === "Escape" || (event.key === "Enter" && event.target === find))) {
+      event.preventDefault();
+      closeOptions();
+    }
+  });
+
   function selection() {
     return {
+      ...Object.fromEntries(Object.entries(picks).map(([key, values]) => [key, [...values.keys()]])),
       use: uses.filter(isOn).map(button => button.dataset.choice),
       maker: brands.filter(box => box.checked).map(box => box.value),
       set: series && series.value ? [series.value] : [],
@@ -105,6 +208,7 @@
     button.textContent = text;
     button.setAttribute("aria-label", removeWord + " " + text);
     button.addEventListener("click", () => {
+      showOptions(null);
       remove();
       update();
       tabFocus();
@@ -117,19 +221,29 @@
     for (const box of brands.filter(box => box.checked)) chip(box.nextElementSibling.textContent, () => { box.checked = false; });
     if (series && series.value) chip(series.selectedOptions[0].textContent, () => { series.value = ""; });
     if (query && query.value.trim()) chip(query.value.trim(), () => { query.value = ""; });
+    for (const button of quick) {
+      const picked = picks[button.dataset.facet];
+      one("small", button).textContent = picked.size || "";
+      for (const [id, label] of picked) chip(label, () => picked.delete(id));
+    }
     active.hidden = !chips.childElementCount;
+    client.filterCount(chips.childElementCount);
   }
 
   // How many products show: the limit, never more than the list holds from where it starts.
   const wanted = () => Math.min(products.total - products.start, limit);
 
-  function showProducts() {
+  function showProducts(load = true) {
     const want = wanted();
     products.cards.forEach((card, i) => { card.node.hidden = i >= want; });
     products.bottom.hidden = products.total === 0;
-    products.link.hidden = products.start + limit >= products.total;
-    products.shown.textContent = (products.start + Math.min(Math.max(want, 0), products.cards.length)) + " " + products.of + " " + products.total;
-    if (want > products.cards.length) fill(products);
+    const shown = products.start + Math.min(Math.max(want, 0), products.cards.length);
+    products.link.hidden = shown >= products.total;
+    products.shown.textContent = shown + " " + products.of + " " + products.total;
+    if (load && !refreshing && !stale && want > products.cards.length) {
+      if (!products.filling) products.filling = fill(products);
+      return products.filling;
+    }
   }
   function showCollections() {
     collections.cards.forEach(card => { card.node.hidden = false; });
@@ -140,16 +254,17 @@
 
   // Appends the next batch of a list until it holds what it should show (for the collections: the next batch asked).
   async function fill(list, more = false) {
-    if (list.filling) return;
-    list.filling = true;
+    const current = revision;
     list.grid.setAttribute("aria-busy", "true");
+    let broken = false;
     try {
       while ((list === products ? wanted() > list.cards.length : more) && list.start + list.cards.length < list.total) {
         more = false;
         const answer = await client.ask({ ...selection(), views: list.kind, offset: list.start + list.cards.length, limit: batch }, "more-" + list.kind);
-        const part = answer && answer.views && answer.views[list.kind];
-        if (!part || !part.count) break;
-        const { nodes, saves } = received(part.html);
+        if (current !== revision) return;
+        const part = answer?.views?.[list.kind];
+        const { nodes, saves } = received(part?.html || "");
+        if (!nodes.length) throw new Error("Empty listing batch");
         for (const node of nodes) {
           node.hidden = list === products;
           list.grid.append(node);
@@ -157,12 +272,16 @@
         }
       }
     } catch {
-      count.textContent = failed;
+      broken = true;
     }
-    list.filling = false;
+    if (current !== revision) return;
+    list.filling = null;
     list.grid.removeAttribute("aria-busy");
-    if (list === products) showProducts();
-    else showCollections();
+    if (list === products) {
+      limit = Math.min(limit, Math.max(pageSize, products.cards.length));
+      showProducts(false);
+    } else showCollections();
+    if (broken) count.textContent = list.shown.textContent = failed;
     remember();
   }
 
@@ -189,9 +308,19 @@
 
   // Asks the server for the selection's cards and totals; both lists start again from their first card. Stale answers
   // never arrive here (the client drops them).
-  async function refresh() {
+  async function refresh(typing = false) {
+    // Invalidate pending batches and prior searches on input, before the next request goes out.
+    const current = ++revision;
+    refreshing = true;
+    for (const list of lists) {
+      list.filling = null;
+      list.grid.setAttribute("aria-busy", "true");
+    }
+    if (typing) {
+      client.later("query", () => { if (current === revision) refresh(); });
+      return;
+    }
     const picked = selection();
-    for (const list of lists) list.grid.setAttribute("aria-busy", "true");
     let answer = null;
     let broken = false;
     try {
@@ -199,15 +328,17 @@
     } catch {
       broken = true;
     }
-    if (!answer && !broken) return false;
+    if (current !== revision || (!answer && !broken)) return false;
+    refreshing = false;
     for (const list of lists) list.grid.removeAttribute("aria-busy");
+    stale = broken;
     if (broken) {
       empty.textContent = failed;
       empty.hidden = false;
       count.textContent = failed;
       return false;
     }
-    filtered = picked.use.length > 0 || picked.maker.length > 0 || picked.set.length > 0 || picked.q !== "";
+    filtered = Object.values(picked).some(value => value.length);
     for (const list of lists) {
       const part = answer.views[list.kind];
       const { nodes, saves } = received(part ? part.html : "");
@@ -223,7 +354,6 @@
   function update(reset = true) {
     if (reset) limit = pageSize;
     drawChips();
-    for (const list of lists) list.grid.setAttribute("aria-busy", "true");
     return refresh();
   }
 
@@ -237,7 +367,6 @@
   function loadSeries() {
     if (!series || seriesLoaded) return seriesLoaded;
     seriesLoaded = (async () => {
-      const chosen = series.value;
       const options = [];
       let total = Infinity;
       while (options.length < total) {
@@ -247,6 +376,7 @@
         if (!answer.group.choices.length) break;
         options.push(...answer.group.choices);
       }
+      const chosen = series.value;
       const first = series.options[0];
       series.replaceChildren(first, ...options.map(choice => new Option(choice.text, String(choice.id))));
       series.value = chosen;
@@ -260,13 +390,18 @@
   function expand(open) {
     filters.setAttribute("aria-expanded", String(open));
     criteria.hidden = !open;
-    if (open) loadSeries();
+    if (open) {
+      showOptions(null);
+      loadSeries();
+    }
   }
   function apply() {
     expand(false);
     filters.focus();
   }
   function reset() {
+    showOptions(null);
+    for (const picked of Object.values(picks)) picked.clear();
     for (const button of uses) button.setAttribute("aria-pressed", "false");
     for (const box of brands) box.checked = false;
     if (series) series.value = "";
@@ -291,6 +426,7 @@
   });
   for (const button of uses) {
     button.addEventListener("click", () => {
+      showOptions(null);
       button.setAttribute("aria-pressed", String(!isOn(button)));
       view = 1;
       update();
@@ -303,8 +439,7 @@
       if (query.value.trim()) view = 1;
       limit = pageSize;
       drawChips();
-      for (const list of lists) list.grid.setAttribute("aria-busy", "true");
-      client.later("query", refresh);
+      refresh(true);
       return;
     }
     update();
@@ -322,38 +457,32 @@
     tabFocus();
   });
 
-  // «Περισσότερα προϊόντα» is the link to the next page of the list. Here it shows the next twelve in place.
-  async function moreProducts(event) {
-    event.preventDefault();
-    const from = limit;
-    limit += pageSize;
-    showProducts();
-    if (wanted() > products.cards.length) await fill(products);
-    const first = products.cards[from];
-    if (first) {
-      first.link.focus();
-      first.link.scrollIntoView({ block: "center" });
-    }
-    count.textContent = products.shown.textContent;
-    remember();
-  }
-  // «Περισσότερες συλλογές», where the page has more collections than one batch: the next batch in place.
-  async function moreCollections(event) {
-    event.preventDefault();
-    const from = collections.cards.length;
-    await fill(collections, true);
-    const first = collections.cards[from];
-    if (first) {
-      first.link.focus();
-      first.link.scrollIntoView({ block: "center" });
-    }
-    count.textContent = collections.shown.textContent;
-  }
-  for (const [list, run] of [[products, moreProducts], [collections, moreCollections]]) {
+  // Wait for the same batch the grid started. Reveal the first added card only if its view is still active.
+  for (const list of lists) {
+    const more = async event => {
+      event.preventDefault();
+      if (refreshing || list.filling) return;
+      if (stale) return refresh();
+      const current = revision;
+      const from = list === products ? limit : list.cards.length;
+      if (list === products) {
+        limit += pageSize;
+        await showProducts();
+      } else {
+        list.filling = fill(list, true);
+        await list.filling;
+      }
+      if (current !== revision || list !== lists[view] || !list.cards[from]) return;
+      const first = list.cards[from];
+      first.link.focus({ preventScroll: true });
+      first.node.scrollIntoView({ block: "nearest", behavior: "instant" });
+      count.textContent = list.shown.textContent;
+      remember();
+    };
     list.link.setAttribute("role", "button");
-    list.link.addEventListener("click", run);
+    list.link.addEventListener("click", more);
     list.link.addEventListener("keydown", event => {
-      if (event.key === " ") run(event);
+      if (event.key === " ") more(event);
     });
   }
 
@@ -372,6 +501,7 @@
   // The selection, the open view and how far each list is open, kept with this history entry.
   function remember() {
     client.save({
+      facets: Object.fromEntries(Object.entries(picks).map(([key, values]) => [key, [...values]])),
       uses: uses.filter(isOn).map(button => button.dataset.use),
       makers: brands.filter(box => box.checked).map(box => box.value),
       set: series && series.value ? [series.value, series.selectedOptions[0].textContent] : null,
@@ -392,20 +522,34 @@
       if (![...series.options].some(option => option.value === saved.set[0])) series.append(new Option(String(saved.set[1]), String(saved.set[0])));
       series.value = String(saved.set[0]);
     }
+    for (const key of Object.keys(picks)) {
+      if (Array.isArray(saved.facets?.[key])) picks[key] = new Map(saved.facets[key]);
+    }
     if (query) query.value = saved.q || "";
     view = saved.view === 1 ? 1 : 0;
     drawChips();
     const picked = selection();
-    if (saved.filtered || picked.use.length || picked.maker.length || picked.set.length || picked.q) {
+    if (saved.filtered || Object.values(picked).some(value => value.length)) {
       if (!await refresh()) return;
     } else {
       render();
     }
+    const current = revision;
     limit = Math.max(pageSize, Number(saved.limit) || pageSize);
-    if (Number(saved.collections) > collections.cards.length) await fill(collections, true);
-    render();
-    if (wanted() > products.cards.length) await fill(products);
-    if (saved.y) window.scrollTo(0, saved.y);
+    while (Number(saved.collections) > collections.cards.length && collections.cards.length + collections.start < collections.total) {
+      const before = collections.cards.length;
+      collections.filling = fill(collections, true);
+      await collections.filling;
+      if (current !== revision) return;
+      if (collections.cards.length === before) break;
+    }
+    await showProducts();
+    if (saved.y) {
+      // Card labels can reflow as the local typeface arrives.
+      await document.fonts?.ready;
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      if (current === revision) window.scrollTo({ top: saved.y, behavior: "instant" });
+    }
   }
 
   root.classList.add("is-ready");

@@ -98,14 +98,15 @@
 
 /* One radio per documented article. The four codes stay printed without script. */
 .ps-readout { display: flex; justify-content: space-between; gap: var(--gap-tight); align-items: end; }
-.ps-readout > p { display: grid; gap: var(--space-1); }
-.ps-readout > p:last-child { text-align: right; }
+.ps-readout > p { display: grid; min-width: 0; gap: var(--space-1); overflow-wrap: anywhere; }
+.ps-readout > .ps-code-wrap { text-align: right; flex: none; max-width: 46%; }
+.ps-readout .ps-code { font-size: clamp(17px, 5vw, 21px); }
 .ps-readout .ps-current { font-size: var(--t-card); }
 .ps-readout .ps-code { font-weight: var(--weight-regular); }
 .ps-chooser { min-width: 0; padding: 0; margin: var(--s-row) 0 var(--space-3); border: 0; }
 .ps-chooser legend { padding: 0; margin: 0 0 var(--space-3); }
 .ps-palette { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-tight); }
-.ps-choice { position: relative; display: block; min-width: 0; }
+.ps-choice { position: relative; display: block; min-width: 0; overflow-wrap: anywhere; }
 .ps-choice:has(input:not([hidden])) { cursor: pointer; }
 .ps-square, .ps-chip { display: block; aspect-ratio: var(--aspect-swatch); background: var(--card-media-bg); }
 .ps-colour { display: block; margin-top: var(--space-2); }
@@ -272,6 +273,19 @@ html:has(.ps-viewer[open]) { overflow: hidden; }
 
 /* More than four finishes wrap four across; a palette of many stays a grid, never a slider. */
 .ps-palette { row-gap: var(--space-3); }
+
+/* A documented article view can stand in for its missing sample. Otherwise the printed name, group
+   and code form a wider selection target. Never borrow another article's picture or tint. */
+.ps-thumbnail img { width: 100%; height: 100%; object-fit: contain; padding: 8%; box-sizing: border-box; }
+.ps-choice:not(:has(.ps-square)) {
+  grid-column: span 2;
+  min-height: var(--size-touch);
+  border: var(--border-hairline) solid var(--color-border-control);
+  padding: var(--space-2);
+  padding-inline-end: calc(var(--size-icon-sm) + var(--space-3));
+}
+.ps-choice:not(:has(.ps-square)) .ps-colour { margin-top: 0; }
+.ps-choice:not(:has(.ps-square)):has(:checked) { box-shadow: inset 0 0 0 var(--border-strong) var(--color-selected); }
 
 /* The key facts that are neither size, thickness nor surface: label and value, under the facts table. */
 .ps-more { margin-top: var(--space-2); }

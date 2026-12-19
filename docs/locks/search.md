@@ -50,6 +50,10 @@ is read for the search.
 
 ## 2. How the page is laid out
 
+**Interaction update (D-122).** Editing the header or menu query immediately clears the previous picks and their active option. Only the
+latest response can supply destinations. Keys used to compose a character leave the combobox alone. Keep
+the search field reachable while scrolling the phone panel.
+
 The results are printed by the theme's `inc/search.php`, the picks by `assets/js/core.js` with `assets/js/search.js`,
 in the markup the pack's page and `search-page.js` drew before D-116. What an entry holds is the plugin's
 `inc/search/entries.php`. `core.js` is the frame's: it is not pinned here.

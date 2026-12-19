@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 4,
+  "version": 5,
   "lockedOn": "2026-12-14",
-  "decision": "D-121",
+  "decision": "D-123",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -123,16 +123,17 @@
     "onDemand": [],
     "tests": [
       "tests/wp/corpus.mjs",
-      "tests/content/integrity.test.ts"
+      "tests/content/integrity.test.ts",
+      "tests/browser/mobile.mjs"
     ]
   },
   "pins": {
-    "docs/locks/product-sheet.md": "fd7c6b53ba57e2b28abba151c996c6e7ed330bf43038e57591e03f24661a75d5",
-    "docs/design/pages/PRODUCT_SHEET.md": "be3f7ccbde479ef81bc30344957b7317ceae990a78d1b1e152f98ce9cd6f91e6",
-    "web/wp-content/themes/afoideli/inc/product-sheet.php": "e83c704d53f82627a18bd4dc5c0db8ae4418c8a13d6b808b51a459608b17b9f4",
-    "web/wp-content/themes/afoideli/views/product-sheet.php": "a9ee9bc2de1aac6179d26f2900bf0b3da49852aa40b1f41954f0bcba0df8d567",
-    "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "45f56944036cdb50ea2fc1f8f483c9868a38ee3297b8065df48ffaf06a8bed84",
-    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "bb35b1b2ace7b233bd3284146c6dd1a900e31b5dbfdf6fe696e099fd63cafc9d"
+    "docs/locks/product-sheet.md": "3621c178416cbf87422ca3d794db55919e50373092b4bb98f330c24a9922636e",
+    "docs/design/pages/PRODUCT_SHEET.md": "92df4972a4e80800a90d1f4f77a65904d440c1f2888e6e0ced9415f427c73258",
+    "web/wp-content/themes/afoideli/inc/product-sheet.php": "8bd76f33bd97abad20464377c874abc833edd8fe1a6e4fd71529adc65f9a511e",
+    "web/wp-content/themes/afoideli/views/product-sheet.php": "045385b99aa9cf3d0129fcc3f49582512eb8e1103da0023f4461535152ab547d",
+    "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "3f85c66ea0a68784d39023efe366d9b61eb07f601639c7d634ba2df037f1f9ec",
+    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "848e8f14e83a3bac6028f83eb2126168a03eb547ec1b62938db63223a1b7ab9a"
   },
   "history": [
     {
@@ -156,8 +157,14 @@
     {
       "version": 4,
       "date": "2026-12-18",
-      "decision": "D-121",
-      "note": "pictures in several widths: srcset and sizes on every picture, the scripts' swaps, the preloads (D-121); pages otherwise unchanged"
+      "decision": "D-122",
+      "note": "tile code, save and sample request together on phones"
+    },
+    {
+      "version": 5,
+      "date": "2026-12-19",
+      "decision": "D-123",
+      "note": "Documented photo or text for missing finish samples"
     }
   ]
 }

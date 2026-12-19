@@ -98,6 +98,16 @@ this family also:
 
 ## 2. How the page is laid out
 
+**Visibility update (D-123).** Offer type, finish and mounting as direct choices alongside the full filters.
+Load values on demand. Only offer documented mounting facts and available finishes, excluding separate
+accessories. Preserve matching product counts in both views. Show applied filters as removable chips and an
+active count. Return the toolbar on upward phone scroll. Put the translated type before the reference. The
+shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+
+**Interaction update (D-122).** A new code, finish or filter supersedes earlier responses even during the typing pause. Ignore repeated
+requests for the same pending batch. Keep cards on a failed load and allow an explicit retry. Focus the first
+new model when it arrives.
+
 One template draws the page. Its files, in the data file's `layout.files`:
 
 - `web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php`: the family's listing mapping (D-104,

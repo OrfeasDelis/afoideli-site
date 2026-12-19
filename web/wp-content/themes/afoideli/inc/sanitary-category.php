@@ -280,6 +280,58 @@ function afoideli_sanitary_page( $hit, $request ) {
 }
 
 /**
+ * A Greek card should not repeat its type in English. Keep model tokens, numbers and named systems,
+ * translating only recognisable descriptions. A broad type such as "wall-hung washbasins" cannot
+ * distinguish a basin with a shelf from its sibling. Keep the original name if a phrase is unknown.
+ *
+ * @param string $name Product name.
+ * @param string $type Product's localised type.
+ * @param string $collection Collection already named by the page or the card.
+ * @param string $lang Card language.
+ * @return string
+ */
+function afoideli_sanitary_card_title( $name, $type, $collection, $lang ) {
+	if ( 'el' !== $lang || ! preg_match( '/\p{Greek}/u', $type ) ) {
+		return $name;
+	}
+	$prefix = $collection . ' ';
+	$part   = '' !== $collection && 0 === strpos( $name, $prefix ) ? substr( $name, strlen( $prefix ) ) : $name;
+	$terms  = array(
+		'back to wall one hole bidet'               => 'Επιδαπέδιο μπιντέ μίας οπής',
+		'wall-hung one hole bidet'                  => 'Κρεμαστό μπιντέ μίας οπής',
+		'semi-recessed square washbasin'            => 'Τετράγωνος ημιεντοιχιζόμενος νιπτήρας',
+		'semi-recessed round washbasin'             => 'Στρογγυλός ημιεντοιχιζόμενος νιπτήρας',
+		'undercounter oval washbasin'               => 'Οβάλ υποκαθήμενος νιπτήρας',
+		'undercounter rectangular washbasin'        => 'Ορθογώνιος υποκαθήμενος νιπτήρας',
+		'back to wall toilet'                       => 'Επιδαπέδια λεκάνη',
+		'wall-hung toilet'                          => 'Κρεμαστή λεκάνη',
+		'wall-hung toilet - rimless'                => 'Κρεμαστή λεκάνη χωρίς χείλος',
+		'ceramic shelf with basins'                 => 'Κεραμικό ράφι νιπτήρα',
+		'wall-hung single-hole washbasin'           => 'Κρεμαστός νιπτήρας μίας οπής',
+		'wall-hung single-hole washbasin with shelf' => 'Κρεμαστός νιπτήρας μίας οπής με ράφι',
+		'with floor-standing cabinet'               => 'Με επιδαπέδιο έπιπλο',
+		'with wall-mounted cabinet'                 => 'Με κρεμαστό έπιπλο',
+	);
+	if ( preg_match( '/^(?:(\d+) )?(.+)$/u', $part, $match ) && isset( $terms[ strtolower( $match[2] ) ] ) ) {
+		$label = $terms[ strtolower( $match[2] ) ];
+		return '' === $match[1] ? $label : trim( $collection . ' ' . $match[1] ) . ' · ' . $label;
+	}
+	if ( preg_match( '/^(on top or )?wall-hung rectangular washbasin (\d+)$/i', $part, $match ) ) {
+		return ( '' === $match[1] ? 'Κρεμαστός' : 'Επικαθήμενος ή κρεμαστός' ) . ' ορθογώνιος νιπτήρας ' . $match[2];
+	}
+	if ( preg_match( '/^wall-hung wc (\d+) - rimless$/i', $part, $match ) ) {
+		return 'Κρεμαστή λεκάνη ' . $match[1] . ' χωρίς χείλος';
+	}
+	if ( preg_match( '/^(.+?) (?:back to wall wc|wall[- ]hung (?:wc|bidet)|countertop (?:– wall hung )?basin|kit monoblock wc(?: \w+)?|soft-close cover for urinal|soft-closing (?:wrapping|slim) seat & cover)$/iu', $part, $match ) ) {
+		return $match[1] . ' · ' . $type;
+	}
+	if ( preg_match( '/^(?:(?:integrated )?fitting for |floor module \d+ |freestanding washbasin with |(?:floor-standing|wall-hung) (?:bidet|wc|-)(?: |$)|(?:oval|pedestal|round freestanding) washbasin$)/i', $part ) ) {
+		return $type;
+	}
+	return $name;
+}
+
+/**
  * Some cards of the listing tables made ready to print: each with its address and its pictures' addresses; a
  * collection with the count of its products on the page (or, for a selection, of those that match it); and, while
  * finishes are chosen, the swatches of the chosen ones a card holds: a product's own, in its chart's order, and a
@@ -319,6 +371,13 @@ function afoideli_sanitary_dress( $cards, $kind, $lang, $list, $filters = array(
 			$card['choice']   = afoideli_listing_choice_id( AFOIDELI_SANITARY_FAMILY, $lang, 'set', (string) $card['id'] );
 			$rows             = $picked[ (string) $card['id'] ] ?? array();
 		} else {
+			$parts = explode( ' · ', $card['line'], 2 );
+			$title = afoideli_sanitary_card_title( $card['name'], $card['type'], $parts[1] ?? '', $lang );
+			if ( $title !== $card['name'] ) {
+				$card['name'] = $title;
+				$card['type'] = '';
+			}
+			$card['facts'] = implode( ' · ', array_map( 'afoideli_sancol_size', explode( ' · ', $card['facts'] ) ) );
 			$card['strip'] = array_values( array_filter( array_map( 'afoideli_family_media', (array) $card['strip'] ), 'strlen' ) );
 			$rows          = array_slice( $picked[ (int) $card['_id'] ] ?? array(), 0, 5 );
 			unset( $card['chart'] );
@@ -560,7 +619,7 @@ function afoideli_sanitary_model( $hit, $lang ) {
 			'sub'   => null === $sub ? '' : $sub['id'],
 		),
 		'example' => afoideli_sanitary_example( $views, $labels ),
-		'assist'  => afoideli_family_assist( $lang, AFOIDELI_SANITARY_CATEGORY ),
+		'assist'  => afoideli_family_assist( $lang ),
 	);
 }
 

@@ -138,6 +138,15 @@ this family also:
 
 ## 2. How the page is laid out
 
+**Visibility update (D-123).** Use the shared catalogue sizes and contrast on comparison details. Keep code,
+finish, save and enquiry actions legible in the chosen range. Retain the range boundaries of the phone action
+bar and the exact selected article when saving. The shared rules in `docs/design/pages/FRAME.md` and this update
+govern any differences below.
+
+**Interaction update (D-122).** Where a tile has an article selection, keep its existing summary with Save and the request action in the
+frame's phone row. The row belongs to the sizes area. Hide it in comparison and restore it with the chosen
+article. Leave the opener and collections without article choices as they are.
+
 One template draws every page of this family. Its files, in the data file's `layout.files`:
 
 - `web/wp-content/themes/afoideli/inc/tile-collection.php`: the route, the page's values from the record, the head and

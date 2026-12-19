@@ -86,6 +86,23 @@ return array(
 		afd_same( 2, $card['card']['options'] );
 		afd_same( 'fx-taps-linea', $card['set'] );
 	},
+	'quick filters use the local type, explicit mounting and unique documented finishes' => static function () use ( $project, $mixer, $values ) {
+		$mixer['keyFacts'][] = array( 'label' => 'Mounting', 'value' => array( 'el' => 'Επίτοιχη', 'en' => 'Wall-mount' ) );
+		$mixer['finishes'][0]['status'] = 'documented';
+		$mixer['finishes'][1]['status'] = 'unavailable';
+		$mixer['finishes'][] = array( 'name' => 'CHROME', 'status' => 'documented' );
+		$mixer['finishes'][] = array( 'name' => 'Bronze', 'status' => 'unknown' );
+		$mixer['finishes'][] = array( 'name' => 'Wood handle', 'status' => 'documented', 'separate' => true );
+		$row = $project( 'product', $mixer, 'en', array( $mixer ) )['rows'][0];
+		afd_same( array( 'basin mixer' ), $values( $row, 'type' ) );
+		afd_same( array( 'wall-mount' ), $values( $row, 'mount' ) );
+		afd_same( array( 'chrome' ), $values( $row, 'finish' ) );
+		$el = $project( 'product', $mixer, 'el', array( $mixer ) )['rows'][0];
+		afd_same( 'Επίτοιχη', $el['mount'][0][1] );
+		afd_same( 'Χρώμιο', $el['finish'][0][1] );
+		afd_same( 1, count( $el['finish'] ), 'Chrome and its Greek translation are one finish, separate handles are excluded' );
+		afd_same( 'Μπαταρία νιπτήρα', $el['type'][0][1] );
+	},
 	'several uses are one row with all of them, so any one chosen finds the product' => static function () use ( $project, $mixer, $values ) {
 		$card = $project( 'product', $mixer, 'en', array( $mixer ) );
 		afd_same( 1, count( $card['rows'] ), 'one row: the page\'s rule is card-wide' );

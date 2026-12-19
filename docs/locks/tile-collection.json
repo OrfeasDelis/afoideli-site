@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Tile collection page",
   "state": "locked",
-  "version": 9,
+  "version": 10,
   "lockedOn": "2026-12-13",
-  "decision": "D-121",
+  "decision": "D-123",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -224,15 +224,13 @@
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "00c3dfbcc5771e96e5cfedf1677f3fbcbe1d85d8c2dd15b7cf72b37709583f86",
-    "docs/design/pages/TILE_COLLECTION.md": "2b0c394deb0698487c99ea2b2ec7388256883656be50f121a2e635386fba3d71",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "157298b0fad1fb1180cc4acdc19f3f1ae4d981030957265b3f08c6ef54c8047d",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "657671bb0c4764ff16a6462952b8c64bbdb494f369d86e0980b5fd8ed95f956d",
+    "docs/locks/tile-collection.md": "f1957e00e5664f1133bc85b2bd1160e705ef281244f42406b46abc280f40ff91",
+    "docs/design/pages/TILE_COLLECTION.md": "ad446f36c7d37910c763dc62454bd82c624b1d245a35a03de2e93f5a326968a3",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "4202c3486e11c0103f9e88aebeb201a53ceb4afbb5411c37bc2e40b30e90e7ba",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "5b9aa5433ffb2852a6a49c5ccf648f901daccc2b0b0c2d43ce4ae4be00843550",
     "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "ee80a079916f5afbbb0a1870cd9a9400e423e0c555e3423994fb6ad0612cb30d",
-    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "3a24b4fd49c53fee45142b1c0849df28f5302efedd65c5529a5cf92811d4c1fb",
-    "web/wp-content/themes/afoideli/inc/family.php": "c52cac76c5e8d3b28b6cd3a426658246b74a904fba41e6f595eccf947ab74ac5",
-    "web/wp-content/themes/afoideli/inc/pictures.php": "4eae4e219d28e3907058543117bfc932a22cdf54a7604bb1b274c8a317501354",
-    "web/wp-content/themes/afoideli/inc/pictures.json": "2e3164f9a87e158c5fff88cfcc1e23c347d854494759802761d6519ab9f49203"
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "39df6290943250d8b0eed0e8e6ec466e04107350d2e33ee88763d951e99fb7e2",
+    "web/wp-content/themes/afoideli/inc/family.php": "84b4e38d3dd82d09f288a6c6ad539df4664e4fc794dec2f452d59f87cbbe3d47"
   },
   "history": [
     {
@@ -286,8 +284,14 @@
     {
       "version": 9,
       "date": "2026-12-18",
-      "decision": "D-121",
-      "note": "pictures in several widths: srcset and sizes on every picture, the scripts' swaps, the preloads (D-121); pages otherwise unchanged"
+      "decision": "D-122",
+      "note": "phone actions within the selected article area"
+    },
+    {
+      "version": 10,
+      "date": "2026-12-19",
+      "decision": "D-123",
+      "note": "Readable specifications, choice feedback and shared actions"
     }
   ]
 }

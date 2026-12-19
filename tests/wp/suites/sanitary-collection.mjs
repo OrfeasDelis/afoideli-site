@@ -37,6 +37,10 @@ export default async function sanitaryCollection({ ROOT, check, wp, importAll, r
       const page = await get(`${lang === "en" ? "/en" : ""}/collections/${slug}/`);
       const expected = ofCollection(id);
       const shown = cards(page.html);
+      const islands = JSON.parse(page.html.match(/id="afoideli-islands">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
+      const saved = islands.SaveToggle?.[0]?.item;
+      const enquiry = islands.LiveEnquiryForm?.[0];
+      check(`${lang} ${slug}: the browser receives the collection save and enquiry data`, saved?.kind === "collection" && saved.id === id && enquiry?.live?.lang === lang && enquiry?.context?.[0]?.label === saved.name);
       check(`${lang} ${slug}: the page answers with each of its ${expected.length} products once`, page.status === 200 && new Set(shown).size === shown.length && expected.every((product) => shown.includes(product)) && shown.length === expected.length, `${page.status} ${shown.length}`);
     }
   }

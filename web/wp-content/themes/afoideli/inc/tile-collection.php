@@ -949,6 +949,9 @@ function afoideli_tc_products( $record, $lang, $prefix ) {
 			return $compare( $a['name'], $b['name'] ) ?: strcmp( $a['id'], $b['id'] );
 		}
 	);
+	foreach ( $products as $index => $product ) {
+		list( $products[ $index ]['name'], $products[ $index ]['line'] ) = afoideli_tiles_card_terms( $product['name'], $product['line'], $lang );
+	}
 	return $products;
 }
 

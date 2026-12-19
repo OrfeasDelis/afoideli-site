@@ -1,5 +1,18 @@
 # The frame
 
+## Visibility update (D-123)
+
+Use the shared catalogue hierarchy in both languages on pages drawn from records and on existing pack pages. The
+category invitation reads the title and body from site settings and links to the showroom enquiry. Make
+confirmed selections visible in the header, on their controls and in the saved list.
+
+These rules take precedence over earlier layout descriptions.
+
+- Keep the editorial openers. Use the section scale for catalogue headings, 12 px maker labels, product and collection names starting at 17 and 18 px respectively, and 13–14 px facts. Use the darker stone colour for secondary information. Keep references separate from translated product names where the data permits.
+- Give the primary action a charcoal fill, the secondary action an outline and navigation links an underline. The paired phone bar prioritises saving. Keep the enquiry next to it. On wide product pages emphasise the enquiry.
+- A saved plus becomes a check. Update the header count immediately, show the full count to assistive technology and offer a direct link to the list in the confirmation. Respect reduced motion. A saved configuration carries its label and its selection URL.
+- Return the category controls on upward phone scroll without duplicating them. Keep active choices removable. The full filters remain available.
+
 The page specification of the frame: the header, the menu, the footer, the saved list's drawer and the toast that
 stand around every page. Written on 18 December 2026 for D-119, on the form of `docs/design/PAGE_SPEC_TEMPLATE.md`.
 The frame has no proposal: "The look stays exactly as it is today. No designer step: I want these pages kept as they
@@ -75,7 +88,32 @@ showroom's label from its record or the taxonomy; no label is typed in `navigati
   the named ones, in the taxonomy's order (`tests/wp/suites/frame.mjs`).
 - A sub-category appears in the menu with the first published collection or product filed under it.
 - A showroom's record gives its name, address and phones; the enquiry forms' contacts read the same data.
-- Keyboard, focus, the Escape order and reduced motion are `core.js`'s, unchanged.
+- The header, menu and drawer restore focus without changing the visitor's place. Escape dismisses the active
+  layer. Editing the search clears previous suggestions immediately. A composing keystroke cannot open a pick.
+
+### Phone actions and feedback (D-122)
+
+At widths up to 760 px, where a product already offers Save and a request, move those same two controls together
+at the end of its sheet. Keep their event handlers, focus, exact selection and original request type. The
+first button reads «Προσθήκη στη λίστα» / “Add to list” with a plus. A check and «Στη λίστα» / “In your list”
+confirm the save. A second press removes this choice alone. The other button keeps the page's own enquiry or
+sample wording. Keep copy, downloads and alternative actions alongside their facts.
+
+- Show the current choice just above the controls, including both finishes on a washbasin with furniture and both
+  part numbers on a two-part mixer. A tile range keeps its own article summary and hides the row in comparison.
+- Controls are at least 48 px high. The row stays at the bottom of the viewport within the sheet or article
+  area on screens at least 520 px tall. Leave bottom safe space. Let it scroll away before related products and
+  the form. On shorter screens it stays in normal flow. At 761 px return both controls to their original places.
+  Without script the server's ordinary request links still work.
+- A saved choice updates the button, list count and drawer together, even on a slow first request. The list
+  offers Contact when it contains items. The confirmation stays clear of the actions and open panels.
+- Give the phone header controls and menu close button at least 44 px of space. The menu, search and drawer use
+  the fast motion token. Reduced motion removes transitions, animations and smooth scrolling.
+
+Check both languages after importing the review catalogue. With Playwright and its Chromium available locally,
+run `node tests/browser/mobile.mjs http://localhost:8090` against the review site's root. The optional smoke test
+uses fresh browser contexts and leaves enquiries unsent. Also try real phone rotation and the on-screen keyboard
+before release.
 
 ## Assets and documents
 

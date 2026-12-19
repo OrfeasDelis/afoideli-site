@@ -564,7 +564,7 @@
         d.removeEventListener("keydown", onKeyDown);
         unlockScroll();
         restorePage();
-        if (returnTo && returnTo.isConnected) returnTo.focus();
+        if (returnTo && returnTo.isConnected) returnTo.focus({ preventScroll: true });
         if (fallback && fallback.isConnected && d.activeElement !== returnTo) focusInside(fallback);
       };
     }
@@ -723,7 +723,7 @@
   }
 
   // ------------------------------------------------------------------------------------------------------------------
-  // The toast (behaviour/toast.ts, components/ui/Toast): one message for 2.6 s in the page's one region.
+  // One live region. Give an actionable confirmation more time, including a pause to read or use it.
 
   const TOAST_DURATION_MS = 2600;
   const toastState = { timer: undefined, visible: false };
@@ -739,16 +739,34 @@
     const element = toastElement();
     if (element !== null) element.hidden = true;
   }
-  /** Shows the text in the page's toast for the full duration, in place of any message still showing. */
-  function toast(text) {
+  function toast(text, savedFrom = null) {
     if (typeof text !== "string" || text === "") return;
     const element = toastElement();
     if (element === null) return;
     clearTimeout(toastState.timer);
     element.replaceChildren(icon("check"), h("span", {}, text));
+    const list = savedFrom instanceof HTMLElement && AFD.frame?.list?.drawer;
+    if (list) {
+      const view = h("button", { type: "button", class: "ad-toast__list type-label", "aria-haspopup": "dialog", "aria-controls": list.root.id },
+        LANG === "en" ? "View list" : "Προβολή λίστας");
+      view.addEventListener("click", () => {
+        const opener = savedFrom.isConnected && canFocus(savedFrom) ? savedFrom : d.querySelector(".header-count")?.parentElement;
+        list.show(opener);
+      });
+      const pause = () => clearTimeout(toastState.timer);
+      const resume = () => {
+        pause();
+        if (toastState.visible && d.activeElement !== view) toastState.timer = setTimeout(hideToast, TOAST_DURATION_MS);
+      };
+      view.addEventListener("pointerenter", pause);
+      view.addEventListener("pointerleave", resume);
+      view.addEventListener("focus", pause);
+      view.addEventListener("blur", resume);
+      element.append(view);
+    }
     element.hidden = false;
     toastState.visible = true;
-    toastState.timer = setTimeout(hideToast, TOAST_DURATION_MS);
+    toastState.timer = setTimeout(hideToast, list ? 5000 : TOAST_DURATION_MS);
   }
 
   // ------------------------------------------------------------------------------------------------------------------
@@ -763,40 +781,61 @@
     for (const render of savedRenderers) render(savedItems());
   }
 
+  // The list is local. A tap must work even before the first messages request returns, including a second
+  // tap to undo or a change of finish. The fallbacks use the same words as the two message files.
+  const saveWord = (key, el, en) => messageText(key) ?? (LANG === "en" ? en : el);
+  const addLabel = () => saveWord("ds.save", "Προσθήκη στη λίστα επιλογών", "Add to shortlist");
+  const removeLabel = () => saveWord("ds.removeFrom", "Αφαίρεση από τη λίστα επιλογών", "Remove from shortlist");
+
   /** Save toggles by element: their item and variant (SaveToggle's props). */
   const toggles = new Map();
 
   function renderToggle(button, props, items) {
     const saved = items.some((item) => item.id === props.item.id);
     const text = props.variant === "secondary" || props.variant === "ghost";
+    if (saved !== (button.getAttribute("aria-pressed") === "true")) {
+      // Only the direct icon belongs to the desktop control. The phone's label pair has its own icons.
+      button.querySelector(":scope > .ad-icon")?.replaceWith(icon(saved ? "check" : "plus"));
+    }
     setFlag(button, "aria-pressed", saved);
     if (text) {
       const label = button.querySelector(":scope > span:not(.ad-spinner):not(.ad-sr)");
-      if (label !== null && messagesData !== null) {
-        const words = t(saved ? "ds.saved" : "ds.save");
+      // Some buttons already contain both short labels, switched by aria-pressed. Never flatten that pair.
+      if (label !== null && label.childElementCount === 0) {
+        const words = saved ? saveWord("ds.saved", "Στη λίστα επιλογών", "In your shortlist") : addLabel();
         if (label.textContent !== words) label.textContent = words;
       }
-    } else if (messagesData !== null) {
-      setAttr(button, "aria-label", `${t(saved ? "ds.removeFrom" : "ds.save")}: ${props.item.name}`);
+    } else {
+      setAttr(button, "aria-label", `${saved ? removeLabel() : addLabel()}: ${props.item.name}`);
     }
   }
 
   /** Makes a button a save toggle of `props` ({ item, variant? }): pack toggles at start, others (search page) later. */
   function saveToggle(button, props) {
     if (!(button instanceof HTMLElement) || props === null || typeof props !== "object" || props.item === null || typeof props.item !== "object") return;
+    // A picture is optional in storage. PHP records without one may have an explicit null instead.
+    if (props.item.image === null || props.item.image === "") props = { ...props, item: { ...props.item, image: undefined } };
+    // Older collection templates supply a bookmark. Use the same mark for any visible save icon.
+    if (!toggles.has(button) && !button.classList.contains("site-savebtn")) {
+      button.querySelector(":scope > .ad-icon")?.replaceWith(icon("plus"));
+    }
     toggles.set(button, props);
+    if (button.parentElement?.classList.contains("mobile-actions")) describeSelection(button.parentElement);
+    setAttr(button, "aria-description", props.item.sel || null);
     const items = savedItems();
-    if (items.length > 0) withWords(() => renderToggle(button, props, savedItems()));
+    if (items.length > 0 || button.getAttribute("aria-pressed") === "true") renderToggle(button, props, items);
   }
 
   d.addEventListener("click", (event) => {
     const button = event.target instanceof Element ? event.target.closest("button") : null;
     const props = button === null ? undefined : toggles.get(button);
     if (props === undefined || store === null) return;
-    withWords(() => {
-      const nowSaved = store.toggle(props.item);
-      toast(`${t(nowSaved ? "ds.addedToast" : "ds.removedToast")}: ${props.item.name}`);
-    });
+    const nowSaved = store.toggle(props.item);
+    const message = nowSaved
+      ? saveWord("ds.addedToast", "Προστέθηκε στη λίστα επιλογών", "Added to your shortlist")
+      : saveWord("ds.removedToast", "Αφαιρέθηκε από τη λίστα επιλογών", "Removed from your shortlist");
+    const feedback = button.parentElement?.classList.contains("mobile-actions") ? message : `${message}: ${props.item.name}`;
+    toast(feedback, nowSaved ? button : null);
   });
 
   savedRenderers.add((items) => {
@@ -839,7 +878,7 @@
     let active = -1;
     let destroyed = false;
     let options = [];
-    // What the field shows: the answer to the last query asked, until the answer to the next one comes.
+    // Only the current query may offer a destination, including during the pause before the request.
     let state = { status: "idle", answer: null };
     let asked = 0;
     let pause = 0;
@@ -870,16 +909,16 @@
         lib.ask(query).then(
           (answer) => {
             if (destroyed || ticket !== asked) return;
-            state = { status: "ready", answer, query };
+            state = { status: "ready", answer };
             render();
           },
           () => {
             if (destroyed || ticket !== asked) return;
-            state = { status: "failed", answer: null, query };
+            state = { status: "failed", answer: null };
             render();
           },
         );
-      if (state.status === "idle") state = { status: "loading", answer: null };
+      state = { status: "loading", answer: null };
       pause = w.setTimeout(send, lib.PAUSE_MS);
     }
 
@@ -923,8 +962,6 @@
         list.remove();
         list = null;
       }
-      // While the answer to what is typed now is on its way, the last answer stays and nothing new is announced.
-      if (asking && state.query !== value) return;
       const none = asking && state.status === "ready" && state.answer.total === 0;
       const words = asking && state.status === "ready" ? (none ? t("site.shell.searchNone") : t("site.shell.searchResults", { count: state.answer.total })) : "";
       setAttr(status, "class", none ? "header-picks fb-search-none" : "sr-only");
@@ -942,6 +979,7 @@
 
     input.addEventListener("input", () => change(input.value));
     input.addEventListener("keydown", (event) => {
+      if (event.isComposing) return;
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         if (options.length === 0) return;
         event.preventDefault();
@@ -1061,13 +1099,20 @@
     if (listButton !== null) {
       if (list !== null) {
         listButton.addEventListener("click", () => list.drawer.show(listButton));
-        list.drawer.subscribe((open) => setFlag(listButton, "aria-expanded", open));
+        list.drawer.subscribe((open) => {
+          setFlag(listButton, "aria-expanded", open);
+          if (open) hideToast();
+        });
       }
+      const short = listButton.firstChild?.textContent.trim() || t("site.shell.listShort");
+      const full = listButton.getAttribute("aria-label") || short;
+      const badge = h("span", { class: "header-count type-caption ad-tech", "aria-hidden": "true", hidden: true });
+      listButton.insertBefore(badge, listButton.querySelector(".xplus"));
       savedRenderers.add((items) => {
-        if (messagesData === null) return;
-        const count = items.length;
-        setAttr(listButton, "aria-label", count > 0 ? `${t("ds.shortlist")} (${count})` : t("ds.shortlist"));
-        setLeadingText(listButton, count > 0 ? `${t("site.shell.listShort")} (${count}) ` : `${t("site.shell.listShort")} `);
+        const count = items.length > 0 ? ` (${items.length})` : "";
+        setAttr(listButton, "aria-label", full + count);
+        badge.hidden = items.length === 0;
+        badge.textContent = items.length > 99 ? "99+" : String(items.length);
       });
     }
 
@@ -1084,7 +1129,7 @@
         setFlag(menuButton, "aria-expanded", false);
       }
       const returnTo = d.getElementById(closing.returnFocusTo);
-      if (returnTo !== null) returnTo.focus();
+      if (returnTo !== null) returnTo.focus({ preventScroll: true });
     }
     function openMenu(fromTouch = false) {
       if (menu !== null || opening || header === null) return;
@@ -1315,6 +1360,7 @@
 
   function initShortlist(root) {
     const listWrapper = root.querySelector(".ad-drawer__body > div");
+    const empty = listWrapper?.querySelector(":scope > p.ad-shortlist__empty");
     const control = drawer(root);
     const rows = new Map();
 
@@ -1322,7 +1368,7 @@
       const thumb = item.image
         ? h("img", { alt: "", loading: "lazy", width: "64", height: "64", decoding: "async", "data-nimg": "1", style: "color:transparent", src: media(item.image) })
         : h("span", { class: "ad-shortlist__thumb" });
-      const remove = h("button", { type: "button", class: "ad-iconbtn", "aria-label": `${t("ds.removeFrom")}: ${item.name}` }, icon("close"));
+      const remove = h("button", { type: "button", class: "ad-iconbtn", "aria-label": `${removeLabel()}: ${item.name}`, "aria-description": item.sel }, icon("close"));
       remove.addEventListener("click", () => {
         if (store === null) return;
         const index = savedItems().findIndex((entry) => entry.id === item.id);
@@ -1335,17 +1381,19 @@
         "li",
         { class: "ad-shortlist__item" },
         thumb,
-        h("div", {}, h("p", { class: "ad-brand-label" }, item.brand), h("p", { class: "ad-label" }, item.name), item.sel ? h("p", { class: "ad-caption" }, item.sel) : null),
+        h("a", { class: "ad-shortlist__choice", href: url(item.href) },
+          h("span", { class: "ad-brand-label" }, item.brand),
+          h("span", { class: "ad-label" }, item.name),
+          item.sel ? h("span", { class: "ad-shortlist__selection ad-body-sm ad-tech" }, item.sel) : null),
         remove,
       );
     }
 
     function render(items) {
-      if (listWrapper === null || messagesData === null) return;
+      if (listWrapper === null) return;
       if (items.length === 0) {
         rows.clear();
-        const empty = listWrapper.querySelector(":scope > p.ad-shortlist__empty");
-        if (empty === null || listWrapper.children.length !== 1) listWrapper.replaceChildren(h("p", { class: "ad-shortlist__empty" }, t("site.enquiry.listEmpty")));
+        listWrapper.replaceChildren(empty || h("p", { class: "ad-shortlist__empty" }, t("site.enquiry.listEmpty")));
         return;
       }
       let ul = listWrapper.querySelector(":scope > ul");
@@ -1405,6 +1453,69 @@
 
   // ------------------------------------------------------------------------------------------------------------------
   // Start.
+
+  // On a phone the two original actions travel together. Sticky stops at the end of the product sheet,
+  // so related cards and the enquiry form never sit underneath a different product's save button.
+  function phoneActions() {
+    if (!store || !w.matchMedia) return;
+    const sheet = d.querySelector("main :is(.sp-sheet, .tp-sheet, .ps-sheet, .fb-product-sheet, .tc-order)");
+    if (!sheet) return;
+    const save = sheet.querySelector(".sp-save, .tp-save, .ps-save, .fb-product-action [data-afd=SaveToggle], .tc-save");
+    const ask = sheet.querySelector(".sp-actions > a[data-request], .tp-ask, .ps-request, .fb-product-action > a.ad-btn--primary, a[data-request=tile]");
+    if (!save || !ask || save.hidden) return;
+    const range = sheet.matches(".tc-order");
+    const phone = w.matchMedia("(max-width: 760px)");
+    const label = save.getAttribute("aria-label");
+    const add = h("span", { class: "mobile-add" }, icon("plus"), LANG === "en" ? "Add to list" : "Προσθήκη στη λίστα");
+    const kept = h("span", { class: "mobile-in-list" }, icon("check"), LANG === "en" ? "In your list" : "Στη λίστα");
+    const bar = h("div", { class: "mobile-actions type-label" });
+    const selection = sheet.querySelector(".sp-finish-links") || h("span", { class: "mobile-selection type-caption ad-tech", "aria-hidden": "true" });
+    const selectionAt = d.createComment("finishes");
+    const saveAt = d.createComment("save");
+    const askAt = d.createComment("enquiry");
+
+    function layout() {
+      const focused = d.activeElement;
+      const keyboard = focused?.matches(":focus-visible");
+      if (phone.matches) {
+        save.before(saveAt);
+        ask.before(askAt);
+        save.removeAttribute("aria-label");
+        save.append(add, kept);
+        if (selection.isConnected) selection.before(selectionAt);
+        if (!range) bar.append(selection);
+        bar.append(save, ask);
+        sheet.append(bar);
+        describeSelection(bar);
+      } else if (bar.isConnected) {
+        saveAt.replaceWith(save);
+        askAt.replaceWith(ask);
+        selectionAt.replaceWith(selection);
+        add.remove();
+        kept.remove();
+        setAttr(save, "aria-label", label);
+        bar.remove();
+      }
+      if (focused === ask || focused === save || selection.contains(focused)) {
+        focused.focus({ preventScroll: true });
+        if (keyboard) focused.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
+    }
+
+    layout();
+    phone.addEventListener("change", layout);
+  }
+
+  /** Read the same labelled values the family just set, including restores and changes from Compare. */
+  function describeSelection(bar) {
+    const line = bar.querySelector(".mobile-selection");
+    if (!line || line.matches(".sp-finish-links")) return; // A range or a paired finish has its own summary.
+    const read = selector => Array.from(bar.parentElement.querySelectorAll(selector), node => node.textContent.trim()).filter(Boolean);
+    const finishes = read(".sp-current, .tp-picked, .ps-current, .ps-code");
+    const references = read(".tp-outer dd, .tp-built dd").join(" + ");
+    if (references) finishes.push(references);
+    line.textContent = finishes.join(" · ");
+  }
 
   function initFooter() {
     const footer = d.querySelector("footer.footer");
@@ -1483,6 +1594,9 @@
   function start() {
     initFrame();
     initFooter();
+    // Wait for the deferred family scripts to bind and restore their controls before moving either one.
+    if (d.readyState === "complete") phoneActions();
+    else w.addEventListener("DOMContentLoaded", phoneActions, { once: true });
     for (const button of d.querySelectorAll('[data-afd="SaveToggle"]')) saveToggle(button, island(button));
     // Words are fetched at the visitor's first sign of use, so that the first click finds them, and otherwise once the
     // page has loaded and the browser is idle: the Node site has its words in the page, so a first action there never
@@ -1496,7 +1610,7 @@
     if (d.readyState === "complete") whenIdle();
     else w.addEventListener("load", whenIdle, { once: true });
     if (store !== null) {
-      store.subscribe(() => withWords(renderSaved));
+      store.subscribe(renderSaved);
       store.load();
     }
     AFD.ready = true;

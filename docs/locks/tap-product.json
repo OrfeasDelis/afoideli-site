@@ -2,9 +2,9 @@
   "id": "tap-product",
   "title": "Tap product page",
   "state": "locked",
-  "version": 4,
+  "version": 5,
   "lockedOn": "2026-12-15",
-  "decision": "D-121",
+  "decision": "D-123",
   "specification": "docs/design/pages/TAP_PRODUCT.md",
   "records": {
     "type": "product",
@@ -143,16 +143,17 @@
     "onDemand": [],
     "tests": [
       "tests/wp/corpus.mjs",
-      "tests/content/integrity.test.ts"
+      "tests/content/integrity.test.ts",
+      "tests/browser/mobile.mjs"
     ]
   },
   "pins": {
-    "docs/locks/tap-product.md": "9b02c3e89d08cc447123fd63935ce04fe7c7ea7f49f6593342fb7e8f0e16ab43",
-    "docs/design/pages/TAP_PRODUCT.md": "080fdc048cf12292192cefd0bee49b170bb4e2828fb6f1a9297dbf43a66f9891",
-    "web/wp-content/themes/afoideli/inc/tap-product.php": "655b552cdaba4fc775f084d9f16af7a665eb8d4737b424018038a9c46bf88f4c",
-    "web/wp-content/themes/afoideli/views/tap-product.php": "e367a24d7d3ea15e6b2220e28aa814b596d5070779b2ce33d29aace9a06d8f86",
+    "docs/locks/tap-product.md": "6d92cf4a52cf62ed62875a0a020fe4f77bf78f72509d9172ceb51820323d25da",
+    "docs/design/pages/TAP_PRODUCT.md": "d1efc7f5477d3e697a2241998dcd17a78109b05987b04b948c87985509d2fe11",
+    "web/wp-content/themes/afoideli/inc/tap-product.php": "5a6b6a9e340755f07feff596170ee0a9f37ee027e398d97246cf07fda2ec52f1",
+    "web/wp-content/themes/afoideli/views/tap-product.php": "36b2afcde3b598d4905cbd538eb8f748859ea06d5ea5c2451c08017eaa55fe5a",
     "web/wp-content/themes/afoideli/assets/css/tap-product.css": "a50c9c7d65cb3325f3870514f302fb339d68220c4564140572cc8f211e3f877f",
-    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "be97328f28d2603024d12b4e7f15629d350fb9540ca5b6fc6bfbb0021c0a33a4"
+    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "9149f7bc7893a9799411155cf189aa53924af5907333515b441c72cf8a6a14ea"
   },
   "history": [
     {
@@ -176,8 +177,14 @@
     {
       "version": 4,
       "date": "2026-12-18",
-      "decision": "D-121",
-      "note": "pictures in several widths: srcset and sizes on every picture, the scripts' swaps, the preloads (D-121); pages otherwise unchanged"
+      "decision": "D-122",
+      "note": "phone actions with the finish and the complete part references"
+    },
+    {
+      "version": 5,
+      "date": "2026-12-19",
+      "decision": "D-123",
+      "note": "Consistent actions and exact saved tap finishes"
     }
   ]
 }

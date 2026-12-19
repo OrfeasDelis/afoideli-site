@@ -9,6 +9,40 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-123 · 2026-12-19 · Catalogue visibility and saved selections
+
+The owner asked for the visibility changes across the site. “Ok lets go ahead with all of these site wide. Run + lock, create a PR and refresh the preview so i can browse the changes.” The build and locks go together for his review. The merge stays with him.
+
+This amends the presentation and interaction rules in D-115, D-119, D-120 and D-122 and the corresponding family locks. Keep the existing records, publishing rules, page budgets, stable links and list identities.
+
+- Lead cards with a readable name or product type in the visitor’s language. Keep the maker, reference and facts distinct. Use the same heading scale and action hierarchy across catalogue families. Use the bilingual showroom invitation from site settings on all category pages.
+- Make the most useful filters directly accessible. Show the applied count and removable choices. On phones bring the controls back when the visitor scrolls up. Index tap type, finish and mounting from documented options. Keep compatible tile combinations together while grouping equivalent centimetre sizes.
+- On a paired sanitary product show both selected finishes on the phone and take the visitor to the corresponding control. For tile options missing a sample, prefer the documented article photo and otherwise show the text choice.
+- Keep the signature plus for saving. Confirm a saved item with a check, the list count and a way into the list. Link the saved choice back to the exact configuration.
+
+The shared rules live in `docs/design/pages/FRAME.md`. The frame and the tile and tap category mappings have new versions. Run the normal `wp afd import` and `wp afd verify` on the WordPress host when deploying this build. No new content fields are required. The private preview is a separate snapshot.
+
+## D-122 · 2026-12-18 · Phone actions, saved selections and catalogue controls
+
+The owner asked for a site-wide phone pass on transitions, selections and the visibility and reach of the main
+actions. He authorised the build and the pins in one review branch, in his words, “Yes, implement, test and update
+the locks in a build PR”. The merge stays with him. The choices below are the build's, **awaiting the owner**.
+
+This amends the phone layout and interaction rules of D-119 and D-120, the picks of D-118 and the catalogue
+families pinned by D-115. The earlier rules still govern the records, order of content, publishing and budgets.
+
+- Keep the catalogue's saved list as the way to gather choices for a showroom. Use the existing save and request
+  controls together at the foot of the product on phones. Show the selected finishes or code there. Keep the
+  actions inside the product or the selected tile range, clear of the form and unrelated items. See
+  `docs/design/pages/FRAME.md` for the precise limits and the no-script and wide layouts.
+- Save the exact model or configuration immediately, even before interface text arrives. Keep the choice on
+  reload even when a photograph is absent. Carry the saved choices into Contact without submitting the request.
+- Make the phone header, list, search and menu easier to tap and quicker to open. Respect reduced motion.
+  Discard superseded search and filter results. Keep position in long filters and move focus to added results.
+  A failed page fetch can be retried explicitly.
+- Pin the shared script with the frame. Record each family's use of the shared controls in its own lock.
+  No checkout, new service, new data fields or deployment is part of this decision.
+
 ## D-121 · 2026-12-18 · Responsive pictures: several widths of every picture, srcset and sizes on every family's pictures
 
 **Decided by the owner.** His brief for the round of 18 December 2026: "Three pieces, chosen from the audit of 17

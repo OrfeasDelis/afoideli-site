@@ -56,6 +56,15 @@
     const frame = img.parentElement;
     if (frame === null) return;
     function update(failed) {
+      // A broken sample can use this article's own photo only. If that fails too, the label stands alone.
+      if (failed && frame.matches(".ps-square")) {
+        const photo = one("input", frame.parentElement)?.dataset.photo;
+        if (photo && !frame.matches(".ps-thumbnail") && photo !== img.getAttribute("src")) {
+          frame.classList.add("ps-thumbnail");
+          img.src = photo;
+        } else frame.remove();
+        return;
+      }
       img.hidden = failed;
       frame.classList.toggle("ad-media--empty", failed);
       const message = frame.querySelector(":scope > .ad-media__msg");

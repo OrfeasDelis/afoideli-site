@@ -49,6 +49,7 @@ $afoideli_tiles_plus  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="t
 		<?php endforeach; ?>
 	</nav>
 </div>
+<div class="listing-bar">
 <div class="tiles-tools tiles-js">
 	<div class="tiles-tabs" role="tablist" aria-label="<?php echo esc_attr( $afoideli_tiles_l['views'] ); ?>">
 		<button type="button" id="by-collections" role="tab" aria-selected="true" aria-controls="collections" tabindex="0"><?php echo esc_html( $afoideli_tiles_l['collections'] ); ?> <span class="type-caption"><?php echo esc_html( (string) $afoideli_tiles_v['collection']['total'] ); ?></span></button>
@@ -56,19 +57,21 @@ $afoideli_tiles_plus  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="t
 		<button type="button" id="by-products" role="tab" aria-selected="false" aria-controls="products" tabindex="-1"><?php echo esc_html( $afoideli_tiles_l['products'] ); ?> <span class="type-caption"><?php echo esc_html( (string) $afoideli_tiles_v['product']['total'] ); ?></span></button>
 		<?php endif; ?>
 	</div>
-	<div class="tiles-shortcuts">
+	<div class="tiles-shortcuts listing-quick">
 		<?php foreach ( AFOIDELI_TILES_FACETS as $afoideli_tiles_facet ) : ?>
 			<?php if ( ! empty( $afoideli_tiles_lists[ $afoideli_tiles_facet ] ) ) : ?>
-		<button type="button" class="ad-btn" data-open="<?php echo esc_attr( $afoideli_tiles_facet ); ?>" aria-controls="criteria" aria-expanded="false" aria-haspopup="dialog"><?php echo esc_html( $afoideli_tiles_l[ $afoideli_tiles_facet ] ); ?></button>
+		<button type="button" class="ad-btn" data-open="<?php echo esc_attr( $afoideli_tiles_facet ); ?>" aria-controls="criteria" aria-expanded="false" aria-haspopup="dialog"><?php echo esc_html( $afoideli_tiles_l[ $afoideli_tiles_facet ] ); ?><small></small></button>
 			<?php endif; ?>
 		<?php endforeach; ?>
-		<button type="button" class="ad-btn" data-open="" aria-controls="criteria" aria-haspopup="dialog" aria-expanded="false"><?php echo esc_html( $afoideli_tiles_l['filters'] ); ?></button>
 	</div>
+	<button type="button" class="ad-btn" data-open="" aria-controls="criteria" aria-haspopup="dialog" aria-expanded="false"><?php echo esc_html( $afoideli_tiles_l['filters'] ); ?><small data-filter-count></small></button>
 </div>
 <div class="tiles-active" hidden>
 	<div class="ad-chiprow"></div>
 	<button type="button" class="ad-btn ad-btn--secondary" data-clear><?php echo esc_html( $afoideli_tiles_l['clear'] ); ?></button>
 </div>
+</div>
+
 <p id="updates" role="status" aria-atomic="true" class="ad-sr"></p>
 <div id="empty" hidden>
 	<p class="type-body-lg"><?php echo esc_html( $afoideli_tiles_l['empty'] ); ?></p>
@@ -127,5 +130,5 @@ $afoideli_tiles_plus  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="t
 <template id="pending"><span class="ad-media__msg"><?php echo esc_html( $afoideli_tiles_l['pending'] ); ?></span></template>
 <template id="save"><button type="button" class="ad-savebtn site-savebtn" aria-label="<?php echo esc_attr( $afoideli_tiles_l['save'] ); ?>" aria-pressed="false"><?php echo $afoideli_tiles_plus; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button></template>
 </div>
-<div class="ad-wrap"><aside class="ad-assist"><?php if ( '' !== $afoideli_tiles_m['assist']['title'] || '' !== $afoideli_tiles_m['assist']['body'] ) : ?><div class="ad-stack" style="--ad-stack:8px"><?php if ( '' !== $afoideli_tiles_m['assist']['title'] ) : ?><h2 class="ad-h3"><?php echo esc_html( $afoideli_tiles_m['assist']['title'] ); ?></h2><?php endif; ?><?php if ( '' !== $afoideli_tiles_m['assist']['body'] ) : ?><p class="ad-body-sm ad-measure"><?php echo esc_html( $afoideli_tiles_m['assist']['body'] ); ?></p><?php endif; ?></div><?php endif; ?><div class="ad-btnrow"><a class="ad-btn ad-btn--secondary" href="<?php echo esc_url( afoideli_url( $afoideli_tiles_m['assist']['path'] ) ); ?>"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 4.75h14v12.5H3zM3 8.25h14M6.75 2.5v4M13.25 2.5v4"></path></svg><span><?php echo esc_html( $afoideli_tiles_m['assist']['action'] ); ?></span></a></div></aside></div>
+<div class="ad-wrap"><?php echo afoideli_family_assist_html( $afoideli_tiles_m['assist'] ); ?></div>
 </main>

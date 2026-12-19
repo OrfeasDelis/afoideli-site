@@ -442,6 +442,95 @@ function afoideli_frag( $id ) {
 }
 
 /**
+ * The old pack supplies English descriptions alongside Greek types on some model cards.
+ * Translate recognised descriptions only. Keep the model, every finish name and every numeric token.
+ *
+ * @param string $name Product name.
+ * @param string $type Product's Greek type.
+ * @param string $collection Collection already named on the card.
+ * @return string
+ */
+function afoideli_pack_card_title( $name, $type, $collection ) {
+	if ( preg_match( '/^(.+?) cabinet unit with washbasin$/i', $name, $part ) ) {
+		return $part[1] . ' · Έπιπλο με νιπτήρα';
+	}
+	if ( preg_match( '/^shelf - marble finish (.+)$/i', $name, $part ) ) {
+		return 'Μαρμάρινο ράφι · ' . $part[1];
+	}
+	if ( preg_match( '/^(?:shelf|towel rail with hooks) - (colou?red|galvanic) finish$/i', $name, $part ) ) {
+		return $type . ( 'galvanic' === strtolower( $part[1] ) ? ' · Γαλβανικό φινίρισμα' : ' · Έγχρωμο φινίρισμα' );
+	}
+	if ( preg_match( '/^(wi-fi|wireless) thermostat matt (white|black)$/i', $name, $part ) ) {
+		$label = 'wireless' === strtolower( $part[1] ) ? 'Ασύρματος θερμοστάτης' : 'Θερμοστάτης Wi-Fi';
+		return $label . ( 'white' === strtolower( $part[2] ) ? ' · Ματ λευκό' : ' · Ματ μαύρο' );
+	}
+	if ( preg_match( '/^(.+?) (bathroom )?electric h\.(\d+) colou?red(?: with (colou?red|galvanic) towel rail)?$/i', $name, $part ) ) {
+		$label = $part[1] . ' · Έγχρωμο ηλεκτρικό σώμα' . ( '' === $part[2] ? '' : ' μπάνιου' ) . ' · Ύψος ' . $part[3];
+		if ( isset( $part[4] ) ) {
+			$label .= ' · Πετσετοκρεμάστρα με ' . ( 'galvanic' === strtolower( $part[4] ) ? 'γαλβανικό' : 'έγχρωμο' ) . ' φινίρισμα';
+		}
+		return $label;
+	}
+	$title = afoideli_sanitary_card_title( $name, $type, $collection, 'el' );
+	return $title !== $name ? $title : afoideli_tiles_card_terms( $name, $type, 'el' )[0];
+}
+
+/**
+ * Update only a plain legacy heading with a matching save toggle. The packed record is cached:
+ * copy the changed props rather than changing the originals. No record or database lookups.
+ *
+ * @param array $record Greek page as unpacked.
+ * @return array
+ */
+function afoideli_pack_card_labels( $record ) {
+	$saves = $record['islands']->SaveToggle ?? null;
+	if ( ! is_array( $saves ) || ! str_contains( $record['main'], 'ad-card--model' ) ) {
+		return $record;
+	}
+	$main = preg_replace_callback(
+		'~<article class="ad-card ad-card--model">.*?</article>~s',
+		static function ( $match ) use ( &$saves ) {
+			$html = $match[0];
+			if ( ! preg_match( '~data-afd="SaveToggle" data-afd-i="(\d+)"~', $html, $toggle )
+				|| ! preg_match( '~<p class="ad-card__brand">(?<brand>[^<]+)</p><h([34]) class="ad-card__name"><a href="%%URL:(?<href>/products/[^"]+)%%">(?<name>[^<]+)</a></h\2><p class="ad-card__type">(?<type>[^<]+)</p>~u', $html, $caption ) ) {
+				return $html;
+			}
+			$index = (int) $toggle[1];
+			$item  = $saves[ $index ]->item ?? null;
+			$name  = html_entity_decode( $caption['name'], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			if ( ( $item->href ?? '' ) !== $caption['href'] || ( $item->name ?? '' ) !== $name || ! preg_match( '/\p{Greek}/u', $caption['type'] ) ) {
+				return $html;
+			}
+			$parts = explode( ' · ', $caption['brand'], 2 );
+			$type  = html_entity_decode( $caption['type'], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			$title = afoideli_pack_card_title( $name, $type, $parts[1] ?? '' );
+			$code  = (bool) preg_match( '/^\d[0-9A-Z+.-]{5,}$/', $name );
+			if ( ! $code && $name === $title ) {
+				return $html;
+			}
+			$heading = $code ? $type : $title;
+			$line    = $code ? '<p class="ad-card__type ad-tech ad-card__reference">' . str_replace( '+', '<wbr>+', esc_html( $name ) ) . '</p>' : '';
+			$end     = '</a></h' . $caption[2] . '>';
+			$saves[ $index ]             = clone $saves[ $index ];
+			$saves[ $index ]->item       = clone $item;
+			$saves[ $index ]->item->name = $code ? $heading . ' · ' . $name : $heading;
+			return str_replace(
+				array( ': ' . $caption['name'] . '" data-afd="SaveToggle"', '>' . $caption['name'] . $end . '<p class="ad-card__type">' . $caption['type'] . '</p>' ),
+				array( ': ' . esc_attr( $saves[ $index ]->item->name ) . '" data-afd="SaveToggle"', '>' . esc_html( $heading ) . $end . $line ),
+				$html
+			);
+		},
+		$record['main']
+	);
+	if ( null !== $main && $main !== $record['main'] ) {
+		$record['main']                = $main;
+		$record['islands']             = clone $record['islands'];
+		$record['islands']->SaveToggle = $saves;
+	}
+	return $record;
+}
+
+/**
  * A record ready to print, its frame drawn from the records (D-119): "pre" and "post" hold the frame's HTML
  * (afoideli_frame_record()) in place of the pack's fragments, which are no longer read. The key /__frame answers the
  * frame itself, in the pack's shape, for the families built from the records (afoideli_family_page()) and WordPress's
@@ -464,6 +553,20 @@ function afoideli_pack_page( $lang, $key ) {
 	$record = afoideli_pack_get( $lang, $key );
 	if ( null === $record ) {
 		return null;
+	}
+	if ( 'el' === $lang ) {
+		$record = afoideli_pack_card_labels( $record );
+	}
+	// Keep the pack's layout while using the same current settings as record-backed listings.
+	if ( str_starts_with( $key, '/categories/' ) && str_contains( $record['main'], '<aside class="ad-assist">' ) ) {
+		$record['main'] = preg_replace_callback(
+			'#<aside class="ad-assist">.*?</aside>#s',
+			static function () use ( $lang ) {
+				return afoideli_family_assist_html( afoideli_family_assist( $lang ) );
+			},
+			$record['main'],
+			1
+		) ?? $record['main'];
 	}
 	$frame          = afoideli_frame_record( $lang, 'plain' );
 	$record['pre']  = $frame['pre'];

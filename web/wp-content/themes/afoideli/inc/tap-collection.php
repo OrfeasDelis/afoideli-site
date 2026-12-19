@@ -326,8 +326,8 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 				'item' => array(
 					'id'    => $item['id'],
 					'kind'  => 'model',
-					'name'  => $item['name'],
-					'brand' => $brand['name'],
+					'name'  => $item['heading'] === $item['reference'] ? $item['reference'] : $item['heading'] . ' · ' . $item['reference'],
+					'brand' => $brand['name'] . ' · ' . $name,
 					'href'  => $item['path'],
 					'image' => '' !== $item['image']['url'] ? $item['image']['url'] : null,
 				),
@@ -603,11 +603,15 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 			}
 		}
 
-		$models[] = array(
+		$reference = afoideli_tapcoll_key_fact( $product, array( 'Code' ), $lang )['value'] ?? (string) $product['name'];
+		$type      = afoideli_family_text( $product['type'] ?? '', $lang );
+		$models[]  = array(
 			'id'         => (string) $product['id'],
+			'reference'  => $reference,
+			'heading'    => afoideli_tcat_card_heading( (string) $product['name'], $type, $reference, $lang ),
 			'name'       => (string) $product['name'],
 			'path'       => $prefix . '/products/' . $product['slug'],
-			'type'       => afoideli_family_text( $product['type'] ?? '', $lang ),
+			'type'       => $type,
 			'type_en'    => $type_en,
 			'group'      => $group,
 			'form'       => $form,

@@ -44,9 +44,9 @@ $afoideli_tcat_plus = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="tru
 			<div class="ad-card__body">
 <?php if ( $afoideli_tcat_k ) : ?>
 				<p class="ad-card__brand"><?php echo esc_html( $afoideli_tcat_card['line'] ); ?></p>
-				<h3 class="ad-card__name"><a href="<?php echo esc_url( afoideli_url( $afoideli_tcat_card['path'] ) ); ?>"><?php echo esc_html( $afoideli_tcat_card['reference'] ); ?></a></h3>
-				<?php if ( '' !== $afoideli_tcat_card['type'] ) : ?>
-				<p class="ad-card__desc"><?php echo esc_html( $afoideli_tcat_card['type'] ); ?></p>
+				<h3 class="ad-card__name"><a href="<?php echo esc_url( afoideli_url( $afoideli_tcat_card['path'] ) ); ?>" aria-label="<?php echo esc_attr( $afoideli_tcat_card['saved']['item']['name'] ); ?>"><?php echo esc_html( $afoideli_tcat_card['heading'] ); ?></a></h3>
+				<?php if ( $afoideli_tcat_card['reference'] !== $afoideli_tcat_card['heading'] ) : ?>
+				<p class="ad-card__desc ad-tech ad-card__reference"><?php echo str_replace( '+', '<wbr>+', esc_html( $afoideli_tcat_card['reference'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- only the break is markup. ?></p>
 				<?php endif; ?>
 				<?php if ( array() !== $afoideli_tcat_card['facts'] ) : ?>
 				<ul class="ad-facts"><?php foreach ( $afoideli_tcat_card['facts'] as $afoideli_tcat_f ) : ?><li><?php echo esc_html( $afoideli_tcat_f ); ?></li><?php endforeach; ?></ul>

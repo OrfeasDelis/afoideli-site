@@ -1,0 +1,106 @@
+import assert from "node:assert/strict";
+
+// Exercise the imported Itaca and taps fixtures. Hold a real response and fail a single request
+// in this page only. No test endpoint or change to the catalogue is needed.
+export async function checkFilters(page, prefix) {
+  await page.goto(prefix + "/collections/ceramica-cielo-itaca/", { waitUntil: "domcontentloaded" });
+  const count = page.locator(".ic-toolbar [role=status]");
+  const total = await count.innerText();
+  await page.evaluate(() => {
+    const send = window.fetch;
+    window.fetch = async (...args) => {
+      const url = new URL(args[0], location.href);
+      if (!url.searchParams.has("fit") || !url.searchParams.has("views")) return send(...args);
+      window.fetch = send;
+      const response = await send(...args);
+      const data = await response.json();
+      response.json = () => new Promise(resolve => { window.releaseFilter = () => resolve(data); });
+      return response;
+    };
+  });
+  const basin = page.locator("#by-basin");
+  await basin.tap();
+  await page.waitForFunction(() => typeof window.releaseFilter === "function");
+  await basin.tap();
+  await page.evaluate(() => {
+    window.releaseFilter();
+    return new Promise(resolve => requestAnimationFrame(() => resolve()));
+  });
+  assert.equal(await basin.getAttribute("aria-pressed"), "false");
+  assert.equal(await count.innerText(), total, "Clearing the filter supersedes the older result");
+
+  await page.goto(prefix + "/categories/taps/", { waitUntil: "domcontentloaded" });
+  // A phone can open any primary group without going through the secondary filters.
+  for (const key of ["type", "finish", "mount"]) {
+    const trigger = page.locator(`[data-facet="${key}"]`);
+    const box = await trigger.boundingBox();
+    assert(box && box.width >= 44 && box.height >= 44 && box.x >= 0 && box.x + box.width <= page.viewportSize().width + 1);
+    await trigger.tap();
+    await page.locator(".tcat-options .ad-check").first().waitFor();
+    assert.equal(await trigger.getAttribute("aria-expanded"), "true");
+  }
+  const first = page.locator(".tcat-options .ad-check").first();
+  const expected = await first.locator("small").textContent();
+  const totalProducts = await page.locator("#by-product span").textContent();
+  await first.tap();
+  await page.waitForFunction(n => document.querySelector("#by-product span").textContent === n, expected);
+  assert.equal(await page.locator("#by-product").getAttribute("aria-selected"), "true");
+  assert.equal(await page.locator("[data-filter-count]").innerText(), "1");
+  await page.locator("#tap-options [data-done]").tap();
+  await page.locator(".listing-bar .ad-chip").tap();
+  await page.waitForFunction(n => document.querySelector("#by-product span").textContent === n, totalProducts);
+  assert.equal(await page.locator(".listing-bar .ad-chip").count(), 0);
+  assert.equal(await page.locator("[data-filter-count]").textContent(), "");
+
+  // Return the same controls when reversing direction without covering the cards on the way down.
+  await page.evaluate(() => window.scrollTo({ top: 1000, behavior: "instant" }));
+  await page.waitForFunction(() => document.querySelector(".listing-bar").getBoundingClientRect().bottom < 0);
+  await page.evaluate(() => window.scrollBy({ top: -160, behavior: "instant" }));
+  await page.waitForFunction(() => {
+    const bar = document.querySelector(".listing-bar").getBoundingClientRect();
+    const header = document.querySelector("header.header").getBoundingClientRect();
+    return bar.top >= header.bottom - 2 && bar.bottom <= innerHeight;
+  });
+  assert.equal(await page.locator(".listing-bar").count(), 1);
+  await page.locator("#by-product").tap();
+  const more = page.locator("#products .tcat-bottom .ad-btn");
+  const cards = page.locator("#products article:visible");
+  await more.tap(); // Show the rest of the 24 cards in the initial response.
+  const held = await cards.count();
+  assert.equal(held, 24);
+  await page.evaluate(() => {
+    const send = window.fetch;
+    window.batches = 0;
+    window.fetch = (...args) => {
+      const url = new URL(args[0], location.href);
+      if (Number(url.searchParams.get("offset")) > 0 && ++window.batches === 1) {
+        return Promise.reject(new TypeError("Simulated interruption"));
+      }
+      return send(...args);
+    };
+  });
+  await more.tap();
+  await page.waitForFunction(() => window.batches > 0 && !document.querySelector("#products [aria-busy=true]"));
+  assert.equal(await page.evaluate(() => window.batches), 1, "Only a visitor action retries a failed batch");
+  assert.equal(await cards.count(), held);
+  await more.tap();
+  await cards.nth(held).waitFor();
+  assert(await cards.nth(held).evaluate(node => node.contains(document.activeElement)));
+  assert.equal(await page.evaluate(() => window.batches), 2);
+
+  await page.goto(prefix + "/categories/tiles/", { waitUntil: "domcontentloaded" });
+  for (const key of ["colour", "size", "surface"]) {
+    const trigger = page.locator(`[data-open="${key}"]`);
+    await trigger.tap();
+    await page.locator(`#options-${key} .ad-check`).first().waitFor();
+    await page.keyboard.press("Escape");
+    await page.locator("dialog#criteria").waitFor({ state: "hidden" });
+    assert(await trigger.evaluate(button => button === document.activeElement));
+  }
+  await page.goto(prefix + "/categories/sanitary/", { waitUntil: "domcontentloaded" });
+  await page.locator("#fold-mount").tap();
+  await page.locator("#options-mount .ad-check").first().tap();
+  assert.equal(await page.locator("[data-filter-count]").innerText(), "1");
+  await page.locator(".listing-bar .ad-chip").tap();
+  assert.equal(await page.locator("[data-filter-count]").textContent(), "");
+}

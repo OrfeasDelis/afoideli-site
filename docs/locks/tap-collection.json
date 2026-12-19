@@ -2,9 +2,9 @@
   "id": "tap-collection",
   "title": "Tap collection page",
   "state": "locked",
-  "version": 4,
+  "version": 5,
   "lockedOn": "2026-12-14",
-  "decision": "D-121",
+  "decision": "D-123",
   "specification": "docs/design/pages/TAP_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -170,12 +170,12 @@
     ]
   },
   "pins": {
-    "docs/locks/tap-collection.md": "778705e0f970dad649d5b94380343bd204194d0b33ed0f86b5045d532c55b679",
-    "docs/design/pages/TAP_COLLECTION.md": "d65b743ca6359cee62777f99eb73f829df5505395a2d576766e53abfd2347cb6",
-    "web/wp-content/themes/afoideli/inc/tap-collection.php": "cc2654f7dd2be197b7b8b4e501bdc946ae5557fb6cc1a5b75db7a159505e034c",
-    "web/wp-content/themes/afoideli/views/tap-collection.php": "7703965321ed1e9f405229454e4b1be4ba7c7bb299efd620f4500c5fb7dd9ed4",
+    "docs/locks/tap-collection.md": "7b6b7f5b04afd6c9522e811de55c0ab8659a7b488aa37d0d9ac06eab55a58e79",
+    "docs/design/pages/TAP_COLLECTION.md": "742a77358619af224ea423723f219f26d922450cb6e06bdb0c1619afbf008be0",
+    "web/wp-content/themes/afoideli/inc/tap-collection.php": "e5d2cd3747871fb6a4d3495cd8faad69f90318ce9579a8462bdf7aa1b8fd9752",
+    "web/wp-content/themes/afoideli/views/tap-collection.php": "2a2f46e850b83e44dc94889d61751a3f95beaa1deff7c9bd483e92223ffa31b9",
     "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "5501dc32609c49f4af6c314d0b4d342d2ce31fed2fecb8218f7b1d3ff4b0bf3d",
-    "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "1688316b76518ea35ea5cdcd5612b707341cd8cf31ad22cc031caf7259ceb3fe"
+    "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "6a75359ee1b88bc11153068f4612ab3a57eb414b6a59a32e5d70c46ac097389a"
   },
   "history": [
     {
@@ -199,8 +199,14 @@
     {
       "version": 4,
       "date": "2026-12-18",
-      "decision": "D-121",
-      "note": "pictures in several widths: srcset and sizes on every picture, the scripts' swaps, the preloads (D-121); pages otherwise unchanged"
+      "decision": "D-122",
+      "note": "immediate saves on the collection and individual model cards"
+    },
+    {
+      "version": 5,
+      "date": "2026-12-19",
+      "decision": "D-123",
+      "note": "Readable model names above separate manufacturer references"
     }
   ]
 }

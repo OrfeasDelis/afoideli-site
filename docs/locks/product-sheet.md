@@ -102,6 +102,15 @@ this family also:
 
 ## 2. How the page is laid out
 
+**Visibility update (D-123).** For each finish show the official sample when present, then the documented
+photograph of that article, then a readable text choice. Retain the checked state, accessible name and article
+code through changes and reloads. Keep the phone selection readable and link back to the exact saved code. The
+shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+
+**Interaction update (D-122).** On phones use the frame's action row. Show the selected colour and code with Save and the existing sample or
+enquiry action. A change of code updates the row, the saved item and the request together. A missing picture
+does not invalidate a saved item. Keep copy and file links in the sheet.
+
 One template draws every page of this family. Its files, in the data file's `layout.files`:
 
 - `web/wp-content/themes/afoideli/inc/product-sheet.php`: the route through the filter `afoideli_family_route`, the

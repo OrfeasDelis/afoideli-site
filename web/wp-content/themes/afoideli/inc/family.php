@@ -1205,41 +1205,37 @@ function afoideli_family_series( $items, $and ) {
 }
 
 /**
- * The assistance band under a category's lists: the title and sentence of the band the pack's own page of the category
- * carries, with the action to book a visit. A placeholder is left out at the production stage.
- *
- * @param string $lang     "el" or "en".
- * @param string $category The category's id.
- * @return array{title: string, body: string, action: string, path: string}
+ * The appointment invitation for every catalogue, including categories still served by the pack.
+ * The frame builder translates the two settings once at import. An older import can still show the action.
  */
-function afoideli_family_assist( $lang, $category ) {
+function afoideli_family_assist( $lang ) {
+	$copy = afoideli_frame_prepared( $lang )['assist'] ?? array();
 	$band = array(
-		'title'  => '',
-		'body'   => '',
 		'action' => afoideli_word( $lang, 'ds.book', 'en' === $lang ? 'Book a visit' : 'Κλείστε ραντεβού' ),
 		'path'   => 'en' === $lang ? '/en/contact' : '/contact',
 	);
-	$page = afoideli_pack_page( $lang, '/categories/' . $category );
-	$main = is_array( $page ) && is_string( $page['main'] ?? null ) ? $page['main'] : '';
-	if ( preg_match( '#<aside class="ad-assist"\s*>(.*?)</aside\s*>#s', $main, $aside ) ) {
-		$plain = static function ( $html ) {
-			return trim( html_entity_decode( wp_strip_all_tags( (string) $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
-		};
-		if ( preg_match( '#<h2[^>]*>(.*?)</h2\s*>#s', $aside[1], $match ) ) {
-			$band['title'] = $plain( $match[1] );
-		}
-		if ( preg_match( '#<p[^>]*>(.*?)</p\s*>#s', $aside[1], $match ) ) {
-			$band['body'] = $plain( $match[1] );
-		}
-	}
-	if ( 'production' === afoideli_stage() ) {
-		foreach ( array( 'title', 'body' ) as $key ) {
-			if ( str_starts_with( $band[ $key ], '[PLACEHOLDER]' ) ) {
-				$band[ $key ] = '';
-			}
-		}
+	foreach ( array( 'title', 'body' ) as $key ) {
+		$text         = trim( (string) ( $copy[ $key ] ?? '' ) );
+		$band[ $key ] = str_starts_with( $text, '[PLACEHOLDER]' ) ? '' : $text;
 	}
 	return $band;
+}
+
+/** Escaped HTML, shared by native category views and the existing assistance slot in the pack. */
+function afoideli_family_assist_html( $band ) {
+	$copy = '';
+	if ( '' !== $band['title'] ) {
+		$copy .= '<h2 class="ad-h3">' . esc_html( $band['title'] ) . '</h2>';
+	}
+	if ( '' !== $band['body'] ) {
+		$copy .= '<p class="ad-body-sm ad-measure">' . esc_html( $band['body'] ) . '</p>';
+	}
+	$url = afoideli_url( $band['path'] ) . '?type=showroom#enquiry';
+	return '<aside class="ad-assist">'
+		. ( '' !== $copy ? '<div class="ad-stack" style="--ad-stack:8px">' . $copy . '</div>' : '' )
+		. '<div class="ad-btnrow"><a class="ad-btn ad-btn--secondary" href="' . esc_url( $url ) . '">'
+		. '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 4.75h14v12.5H3zM3 8.25h14M6.75 2.5v4M13.25 2.5v4"></path></svg>'
+		. '<span>' . esc_html( $band['action'] ) . '</span></a></div></aside>';
 }
 
 /**

@@ -51,6 +51,15 @@ real number for a category's rows").
 
 ## 2. How the page is laid out
 
+**Visibility update (D-123).** Use the shared catalogue hierarchy in both languages on pages drawn from records
+and on existing pack pages. The category invitation reads the title and body from site settings and links to the
+showroom enquiry. Make confirmed selections visible in the header, on their controls and in the saved list. The
+shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+
+**Interaction update (D-122).** The shared rules in `docs/design/pages/FRAME.md` govern phone actions throughout the site. Pin `assets/js/core.js`
+here with the shared stylesheet. Keep only one live control for each action. Keep the saved list and its count in
+step with the visitor's last press. Only a non-empty phone drawer offers the link to Contact.
+
 One template draws the frame on every page: `views/frame-header.php`, `views/frame-footer.php`, with the theme's
 `inc/frame.php`; the plugin's `inc/frame.php` and `inc/frame-build.php` prepare its data and the home's; `assets/css/menu.css`
 styles the menu panel, which `assets/js/core.js` draws. One template draws the home: `views/home.php` with `inc/home.php`,
@@ -61,10 +70,10 @@ styled by `assets/css/home.css`, with `assets/js/home.js` for its opener, its tw
 | Order | Section | Shows when | On a phone | On a wide screen |
 | --- | --- | --- | --- | --- |
 | 1 | Skip link | Always, visible on focus | As the pack | As the pack |
-| 2 | Header | Always | As the pack | As the pack |
+| 2 | Header | Always | Touch controls per D-122 | As the pack |
 | 3 | Menu panel | When «Μενού» is opened | Sections by buttons, no picture | Two groups and the picture |
 | 4 | Footer | Always | As the pack | As the pack |
-| 5 | Drawer, toast | When opened, when a message is shown | As the pack | As the pack |
+| 5 | Drawer, toast | When opened, when a message is shown | D-122 | As the pack |
 
 #### The home's sections
 

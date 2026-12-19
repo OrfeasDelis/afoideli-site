@@ -75,6 +75,15 @@ crawlers); an editorial opening finish (the design's Agave), which has no field.
 
 ## 2. How the page is laid out
 
+**Visibility update (D-123).** On phones, give each configured part of a paired product its own labelled
+shortcut. Show the selected sample when available. Move focus to the selected option of that part, keep both
+choices current and save both together. The saved row names the selected finishes and opens that configuration.
+The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+
+**Interaction update (D-122).** On phones move the maker row's save button and the request link into the frame's action row. Show each part's
+selected finish there. Keep files in their original section. Store an unconfigured piece or related piece as a
+model. Save a configured piece by its exact selection, including both parts where offered.
+
 One template draws every page of this family: `inc/sanitary-product.php`, `views/sanitary-product.php`,
 `assets/css/sanitary-product.css`, `assets/js/sanitary-product.js`. A new product never brings a layout, a style or a
 script of its own; a tracing is data.
@@ -84,11 +93,11 @@ script of its own; a tracing is data.
 | Order | Section | Shows when | When it does not show | On a phone | On a wide screen |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Trail | Always | – | Collapsed to the parent | Whole |
-| 2 | Maker, save +, heading, summary | Always; the summary when recorded | The summary | First | Beside the gallery, five and six elevenths |
+| 2 | Maker, save +, heading, summary | Always; the summary when recorded | The summary | First, save in the action row | Beside the gallery, five and six elevenths |
 | 3 | Gallery; «Φωτογραφίες» and «Δοκιμή χρωμάτων» | A picture exists; the views where traced | Left out | Below the heading, swiped | Beside the information, sticky for a piece of several parts |
 | 4 | Facts, features, caution | Any is recorded | Each left out | One row, wrapping | One row |
 | 5 | Palette(s) | A finish exists | Left out | Groups stacked; a piece of several parts, palettes above the facts | Group name beside its samples |
-| 6 | Request and files | Always; the files when recorded | The files | One line | One line |
+| 6 | Request and files | Always; the files when recorded | The files | Request in the action row | One line |
 | 7 | From the collection | A related piece is a card of the category | Left out | Two columns | Three, four from 1051 px |
 | 8 | Request band | Always | – | The frame's | The frame's |
 

@@ -172,6 +172,8 @@
   let finish = 0;
   let expanded = false;
   let available = null;
+  let revision = 0;
+  let stale = false;
 
   const radioOf = id => radios.find(radio => Number(radio.value) === id) || null;
   const finishName = () => {
@@ -284,13 +286,14 @@
   }
 
   // The rest of a list, a bounded batch at a time, when «Εμφάνιση όλων» asks for it.
-  async function loadRest(list) {
-    while (list.cards.length < list.total && list === current()) {
+  async function loadRest(list, request) {
+    const start = list === base ? base.offset : 0;
+    while (start + list.cards.length < list.total && list === current()) {
       const picked = list === base ? { fit: [], finish: [], q: "" } : selection();
-      const body = await client.ask({ views: "product", ...picked, offset: (list === base ? base.offset : 0) + list.cards.length, limit: 2 * batch }, "more");
-      if (!body || list !== current()) return;
+      const body = await client.ask({ views: "product", ...picked, offset: start + list.cards.length, limit: 2 * batch }, "more");
+      if (!body || request !== revision || list !== current()) return;
       const cards = client.nodes(body.views.product && body.views.product.html).map(readCard);
-      if (cards.length === 0) return;
+      if (cards.length === 0) throw new Error("Empty listing batch");
       list.cards.push(...cards);
     }
   }
@@ -375,11 +378,13 @@
     const holds = new Set(choices.filter(choice => choice.n > 0).map(choice => String(choice.id)));
     for (const option of select.options) option.disabled = Boolean(option.value) && option.value !== current && !holds.has(option.value);
   }
-  async function others() {
+  async function others(request) {
+    if (request !== revision) return;
     const ask = (group, picked, channel) => client.ask({ sub: "", limit: 1, group, ...picked }, channel);
     try {
       if (!listed.collection || !listed.brand) {
         const [sets, makers] = await Promise.all([ask("set", {}, "sets-all"), ask("maker", {}, "makers-all")]);
+        if (request !== revision) return;
         if (sets && sets.group) {
           listed.collection = sets.group.choices;
           fill(collection, listed.collection, true);
@@ -396,6 +401,7 @@
       }
       const picked = { fit: [fit].filter(Boolean), finish: [finish].filter(Boolean) };
       const [sets, makers] = await Promise.all([ask("set", picked, "sets"), ask("maker", picked, "makers")]);
+      if (request !== revision) return;
       if (sets && sets.group) fill(collection, sets.group.choices, false);
       if (makers && makers.group) fill(brand, makers.group.choices, false);
     } catch {
@@ -410,7 +416,14 @@
   }
 
   // Draws the page for the selection, asking the server when there is one.
-  async function update() {
+  async function update(typing = false) {
+    // Clearing the last filter does not ask the server, but must still supersede its previous response.
+    const request = ++revision;
+    grid.setAttribute("aria-busy", "true");
+    if (typing) {
+      client.later("code", () => { if (request === revision) update(); }, 250);
+      return;
+    }
     for (const f of fits) f.button.setAttribute("aria-pressed", String(f.id === fit));
     if (!isFiltered()) {
       results = null;
@@ -421,10 +434,14 @@
       try {
         body = await client.ask({ views: "product", ...picked, limit: expanded ? 2 * batch : batch, group: "finish" });
       } catch {
-        status.textContent = page.dataset.failed || "";
+        if (request === revision) {
+          stale = true;
+          status.textContent = page.dataset.failed || "";
+          grid.removeAttribute("aria-busy");
+        }
         return;
       }
-      if (!body) return;
+      if (request !== revision || !body) return;
       const choices = body.group && Array.isArray(body.group.choices) ? body.group.choices : [];
       available = choices.length ? new Set(choices.filter(choice => choice.n > 0).map(choice => Number(choice.id))) : null;
       // A finish the installation does not hold is released, as the proposal releases it.
@@ -438,17 +455,23 @@
     const list = current();
     if (expanded && list.cards.length < list.total) {
       try {
-        await loadRest(list);
+        await loadRest(list, request);
       } catch {
+        if (request !== revision) return;
+        expanded = false;
+        grid.removeAttribute("aria-busy");
         status.textContent = page.dataset.failed || "";
+        return;
       }
-      if (list !== current()) return;
+      if (request !== revision || list !== current()) return;
     }
+    stale = false;
     palette();
     draw(list);
+    grid.removeAttribute("aria-busy");
     links();
     remember();
-    client.later("others", others, 100);
+    client.later("others", () => others(request), 100);
   }
 
   // ------------------------------------------------------------------------------------------------- the two panels
@@ -510,7 +533,7 @@
   });
   code.addEventListener("input", () => {
     expanded = false;
-    client.later("code", update, 250);
+    update(true);
   });
   clear.addEventListener("click", () => {
     fit = finish = 0;
@@ -521,21 +544,33 @@
     (finishButton || more).focus({ preventScroll: true });
   });
   more.addEventListener("click", async () => {
+    if (grid.hasAttribute("aria-busy")) return;
+    if (stale) return update();
+    const request = revision;
+    grid.setAttribute("aria-busy", "true");
     expanded = more.getAttribute("aria-expanded") !== "true";
     const list = current();
     if (expanded && list.cards.length < list.total) {
       try {
-        await loadRest(list);
+        await loadRest(list, request);
       } catch {
+        if (request !== revision) return;
+        expanded = false;
+        grid.removeAttribute("aria-busy");
         status.textContent = page.dataset.failed || "";
+        return;
       }
-      if (list !== current()) return;
+      if (request !== revision || list !== current()) return;
     }
     draw(list);
+    grid.removeAttribute("aria-busy");
     remember();
     if (expanded) {
       const target = list.cards[shown];
-      if (target) one("h3 a", target.node).focus();
+      if (target) {
+        one("h3 a", target.node).focus({ preventScroll: true });
+        target.node.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
     } else {
       one("#products").scrollIntoView();
       (finishButton || more).focus({ preventScroll: true });

@@ -352,6 +352,26 @@ function afoideli_tiles_page( $hit, $request ) {
 }
 
 /**
+ * Where an English name consists only of a piece type and an optional measure, lead with its Greek type.
+ * Keep the maker's distinguishing suffix, every figure and the order of the records. Names of designs stay intact.
+ * The collection's own product grid uses this same pair of lines.
+ *
+ * @param string $name Product name.
+ * @param string $line Type and technical details.
+ * @param string $lang Card language.
+ * @return string[] Heading, then detail line.
+ */
+function afoideli_tiles_card_terms( $name, $line, $lang ) {
+	$terms = explode( ' · ', $line, 2 );
+	if ( 'el' === $lang && preg_match( '/\p{Greek}/u', $terms[0] )
+		&& preg_match( '~^(3D )?(?:Skirting Board|(?:Left |Right |Right/Left )?Corner Step|Step|L-Shaped Element|Mosaic|Rounded Edge(?: Corner)?|Edge(?: Corner)?)( [0-9.,x× ]+(?:mm|cm)?)?$~iu', $name, $match ) ) {
+		$name = ( $match[1] ?? '' ) . $terms[0] . ( $match[2] ?? '' );
+		$line = $terms[1] ?? '';
+	}
+	return array( $name, $line );
+}
+
+/**
  * Some cards of the listing tables made ready to print: each with its address, its picture's address, its facts in
  * words and, for a product while exactly one colour is chosen, the photograph of the piece in that colour, the words
  * of that photograph and the address of the one article the choice names (D-103: worked out here, where it was the
@@ -373,6 +393,16 @@ function afoideli_tiles_dress( $cards, $kind, $lang, $filters, $list ) {
 	$tone   = 1 === count( $filters['colour'] ?? array() ) ? (int) $filters['colour'][0] : 0;
 	$chosen = array();
 	$words  = array();
+	// With a single size every matched collection has that format. Resolve its label once per batch.
+	$format = '';
+	if ( 'collection' === $kind && array() !== $cards && 1 === count( $filters['size'] ?? array() ) ) {
+		$definition = afoideli_family_definition( AFOIDELI_TILES_FAMILY );
+		if ( null !== $definition ) {
+			$size   = (int) $filters['size'][0];
+			$choice = afoideli_listing_choice_words( $definition, $list, array( 'size' => array( $size ) ) );
+			$format = $choice['size'][ $size ] ?? '';
+		}
+	}
 	if ( 'product' === $kind && 0 !== $tone ) {
 		$surfaces = array_flip( $filters['surface'] ?? array() );
 		$sizes    = array_flip( $filters['size'] ?? array() );
@@ -417,7 +447,9 @@ function afoideli_tiles_dress( $cards, $kind, $lang, $filters, $list ) {
 			if ( $card['facts']['colours'] > 0 ) {
 				$facts[] = afoideli_family_count( $labels, 'colours', (int) $card['facts']['colours'] );
 			}
-			if ( $card['facts']['sizes'] > 0 ) {
+			if ( '' !== $format ) {
+				$facts[] = $format;
+			} elseif ( $card['facts']['sizes'] > 0 ) {
 				$facts[] = afoideli_family_count( $labels, 'sizes', (int) $card['facts']['sizes'] );
 			} elseif ( $card['facts']['products'] > 0 ) {
 				$facts[] = afoideli_family_count( $labels, 'products', (int) $card['facts']['products'] );
@@ -440,6 +472,9 @@ function afoideli_tiles_dress( $cards, $kind, $lang, $filters, $list ) {
 				$card['picture']['position'] = '';
 				$card['picture']['finish']   = true;
 			}
+		}
+		if ( 'product' === $kind ) {
+			list( $card['name'], $card['type'] ) = afoideli_tiles_card_terms( $card['name'], $card['type'], $lang );
 		}
 		unset( $card['photos'] );
 		$cards[ $at ] = $card;
@@ -585,7 +620,7 @@ function afoideli_tiles_model( $hit, $lang ) {
 			'sub'   => null === $look ? '' : $look['id'],
 		),
 		'example' => null !== $first ? sprintf( $labels['example'], $first['name'] ) : '',
-		'assist'  => afoideli_family_assist( $lang, AFOIDELI_TILES_CATEGORY ),
+		'assist'  => afoideli_family_assist( $lang ),
 	);
 }
 

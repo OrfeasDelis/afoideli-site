@@ -2,9 +2,9 @@
   "id": "sanitary-product",
   "title": "Sanitary product page",
   "state": "locked",
-  "version": 4,
+  "version": 5,
   "lockedOn": "2026-12-17",
-  "decision": "D-121",
+  "decision": "D-123",
   "specification": "docs/design/pages/SANITARY_PRODUCT.md",
   "records": {
     "type": "product",
@@ -147,16 +147,17 @@
     "tests": [
       "tests/wp/suites/sanitary-product.mjs",
       "tests/content/integrity.test.ts",
-      "tests/scripts/digest/digest-products.test.ts"
+      "tests/scripts/digest/digest-products.test.ts",
+      "tests/browser/mobile.mjs"
     ]
   },
   "pins": {
-    "docs/locks/sanitary-product.md": "c72f5c46fbd429e890a8793fd7f8d82649ab8d3acf44ffd3984393cf25145513",
-    "docs/design/pages/SANITARY_PRODUCT.md": "c24c75472b61ecfb5fc1414df71799e937943a24c924d30d612b64ff02d98e1b",
-    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "67b1d0ce828a2c33e89d658e8ef6b7403fb1db2c298fe305cba33a91d948a5ce",
-    "web/wp-content/themes/afoideli/views/sanitary-product.php": "0b29197b69999dfbc159ce8332ffd99361eae45fca75c86382a18c7317758c6b",
-    "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "3c91bfdf19e002afed7ab20c798ff5567a38d11d7c3e9e7961e0b0d6a9d56f25",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "6915b17dc55494c96998ea1c9e9ffdc29e596c3bb3413d11bd3b22886e2339de"
+    "docs/locks/sanitary-product.md": "a4ed7c4ca672328eab4d9f91663850daa838de23c6a9b23daed5a47dd4026ea5",
+    "docs/design/pages/SANITARY_PRODUCT.md": "981ad198202825d223333e567154741c1d214a2d05036489409fcc1b7ff80924",
+    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "8a248640121636a15e4eb403fcd6599ccd171604f3bd5202c344eaecf36d008c",
+    "web/wp-content/themes/afoideli/views/sanitary-product.php": "2f8af902134f64a0c1a5799d85230284ff61410df1583087adbea13b767e2085",
+    "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "33c222693dfaa94334e00787243357fb686498856f0bccfaf0a824228fdc3976",
+    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "576653eb0b245108526b2bc27c4d52825091537398d607936a7b590557e0e114"
   },
   "history": [
     {
@@ -180,8 +181,14 @@
     {
       "version": 4,
       "date": "2026-12-18",
-      "decision": "D-121",
-      "note": "pictures in several widths: srcset and sizes on every picture, the scripts' swaps, the preloads (D-121); pages otherwise unchanged"
+      "decision": "D-122",
+      "note": "phone actions for the chosen finishes and persistent model saves"
+    },
+    {
+      "version": 5,
+      "date": "2026-12-19",
+      "decision": "D-123",
+      "note": "Paired finish shortcuts and saved configuration labels"
     }
   ]
 }

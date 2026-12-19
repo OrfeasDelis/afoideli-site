@@ -136,6 +136,16 @@ endforeach;
 <?php $afoideli_spsteps(); ?>
 		</dialog>
 	</figure>
+<?php if ( $afoideli_spm['parted'] ) : ?>
+	<div class="mobile-selection sp-finish-links type-caption">
+	<?php foreach ( $afoideli_spm['palettes'] as $afoideli_spp => $afoideli_sppal ) : ?>
+		<a href="#part-<?php echo esc_attr( $afoideli_sppal['part'] ); ?>">
+			<span class="sp-sample" hidden></span>
+			<span><?php echo esc_html( $afoideli_sppal['title'] ); ?> <span class="sp-link-value"><?php echo esc_html( $afoideli_spm['chosen_names'][ $afoideli_spp ] ?? '' ); ?></span></span>
+		</a>
+	<?php endforeach; ?>
+	</div>
+<?php endif; ?>
 	<div class="sp-info">
 <?php if ( array() !== $afoideli_spm['facts'] ) : ?>
 		<dl class="sp-facts">
