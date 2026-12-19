@@ -100,6 +100,29 @@ file's name, `slug` unique and beginning with the brand's slug and a hyphen; `st
 with `collection` set to the record's id. A value the source does not give stays out (null, with a sentence in
 `unknown`); a conflict between sources goes in `flags`.
 
+## Writing the brand introduction
+
+Write the introduction when collecting the first collection for **every new maker**. Review it whenever you
+add or refresh a collection, especially when the maker enters a second category. Keep one paragraph per
+language for the whole brand. Keep the existing text when it still describes the range accurately.
+
+1. Read the maker’s own design notes, collection pages and catalogues gathered during the scrape. Identify
+   the maker’s specialty, the idea behind the work and a specific choice of form, material or use that shows
+   that idea. For example, Ceramica Cielo carries the curve of a ceramic basin into the cabinet beneath it.
+2. Write original, natural Greek and English in `summary.el` and `summary.en` of `scraping/<BRAND>/brand.json`.
+   Aim for one or two short sentences, about 20–30 words in each language. Both versions should tell the
+   same story. Leave the collection list to the range below. Omit sales claims, rankings and unsupported history.
+3. Record the supporting pages or documents in the brand’s `sources`, including the date each was read.
+   When the evidence is specific to one collection, name that example and limit the claim to it. If the
+   evidence is too thin, record the gap in `unknown` and seek better material before publication.
+4. The first collection digest creates a missing brand record. Later collection imports leave it alone.
+   After revising an existing introduction, run `npm run digest -- --brand scraping/<BRAND>` with dated sources.
+   Review the full diff because this command rewrites the brand record. For older hand-maintained records
+   without a brand file, currently Fantini and Scavolini, update `content/brands/<slug>.json` directly.
+5. Check the two summaries against the evidence and the saved record. Run `npm run content:check` and read
+   both language versions on the brand page at phone and desktop widths. Commit the brand file and its
+   matching record together with the collection changes.
+
 ## Collecting tiles · field tiles, mosaics and decors
 
 Apply this rule to every maker and every refresh in the `tiles` category.
@@ -432,7 +455,8 @@ record does not show that `leftOut` does not name (or an entry of `leftOut` that
    robots.txt, wait between requests to one site, fetch each file once. Read the data sheets too, and compare what two
    sources print about the same fact: a conflict goes to the sidecar's `flags` (or `withheld`), never into a choice.
 2. Read the collector's `notes` and the source pages it names; decide what is printed and what is not.
-3. If the brand folder has no `brand.json`, write it.
+3. Create or review the [brand introduction](#writing-the-brand-introduction) in both languages.
+   Write `brand.json` for a new maker and refresh the brand record if the introduction changes.
 4. Write `data/site.json`: slug, category and sub, the copy (English selected from the source, Greek translated), the
    options' mode and any `optionsGroup`, the surfaces with their code keys, the uses, the photographs with their alt text,
    the request types, and `unknown` for what the source does not give.
