@@ -115,13 +115,8 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
   const after = report();
   check("the check passes with the new collections", after.ok && after.en.entries === collections.length + 2, JSON.stringify(after).slice(0, 300));
 
-  // A retirement: the collection leaves the index; nothing else changes. Its addresses get their redirects first, as
-  // a real removal's pull request gives them (the tombstone's check in wp afd verify).
-  const redirects = read("site/redirects.json");
-  for (const prefix of ["", "/en"]) {
-    for (const id of ["zz-test-mb-new", "zz-test-mb-twin"]) redirects.push({ from: `${prefix}/collections/${id}`, to: `${prefix}/collections/florim-earthtech` });
-  }
-  write("site/redirects.json", redirects);
+  // A retirement: the collection leaves the index; nothing else changes. Its addresses are redirected from the start
+  // (00-engine.mjs), as a real removal's pull request redirects them.
   unlinkSync(join(dir, "collections/zz-test-mb-new.json"));
   unlinkSync(join(dir, "collections/zz-test-mb-twin.json"));
   write("collections/florim-earthtech.json", earth);
