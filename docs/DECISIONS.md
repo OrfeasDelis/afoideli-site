@@ -9,6 +9,30 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-150 · 2026-12-19 · The search test counts every kind the route finds
+
+**Awaiting the owner.** Made by the verification session of the v2 build so that GitHub's "WordPress" check can pass
+again. The owner has not said anything on this point.
+
+**What failed.** Since #78 added the brand introductions, Fantini's summary names Nostromo. GitHub's "WordPress" check
+(MariaDB) then failed one of its 565 checks on `main` at `9da0e12`, on `release/v2` and on #80:
+`tests/wp/suites/search.mjs`, "the route gives the first eight and the count by default". The check required the
+total for «nostromo» to equal the collections plus the products. On a disposable site built from `release/v2`
+(`a8ec0b1`), `GET /wp-json/afd/v1/search?lang=el&q=nostromo` answers `total` 44 with `totals` brand 1 (Fantini,
+`/brands/fantini`), collection 1 and product 42. Fantini is found by its summary.
+
+**Why this is the documented behaviour.** A brand's entry is its name, with its summary as its line
+(`docs/design/pages/SEARCH.md`, field map, "Line under a pick"; `inc/search/entries.php`). The search compares each
+word with the row's text: its name, line and extra words (D-116, points 1 and 3). This is how the Node site's document
+worked (`lib/content/resolve/indexes.ts`, `lib/search/words.ts`), and D-116 held the plugin to that document's answers.
+The test's assumption that no brand matches «nostromo» was true of the records until #78 and is no longer true.
+
+**Decided.** The check now states the rule: the first eight entries, and a total equal to the sum of every kind's
+total, with at least one collection and one product. Nothing else in the suite changes. The search lock lists
+the suite among its tests but does not pin it (`docs/locks/search.json`, `pins`), so the lock is not pinned again.
+
+If the owner wants brands found by their name alone, that is a change to the search (D-116), not to this test.
+
 ## D-127 · 2026-12-19 · Build catalogue listings in WordPress Playground
 
 The owner reported a failed SensiTerre import and asked to “put the fix in a separate PR against main”.
