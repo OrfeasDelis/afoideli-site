@@ -1,0 +1,72 @@
+{
+  "id": "brands",
+  "title": "Brand directory",
+  "state": "draft",
+  "version": 0,
+  "lockedOn": null,
+  "decision": null,
+  "specification": "docs/design/pages/BRANDS.md",
+  "records": null,
+  "layout": {
+    "files": [
+      "web/wp-content/plugins/afoideli-core/inc/listing/families/brands.php",
+      "web/wp-content/themes/afoideli/inc/brands.php",
+      "web/wp-content/themes/afoideli/views/brands.php",
+      "web/wp-content/themes/afoideli/views/brands-card.php",
+      "web/wp-content/themes/afoideli/assets/css/brands.css",
+      "web/wp-content/themes/afoideli/assets/js/brands.js"
+    ],
+    "slots": []
+  },
+  "fields": [],
+  "collect": [],
+  "publish": {
+    "requires": []
+  },
+  "page": {
+    "type": "list",
+    "initial": [
+      "the head tags and structured data (an ItemList of the linked makers on the page)",
+      "the trail, the h1 without a total, the opening picture with its caption",
+      "the closed filters: the categories the list offers (a short list, at most 60)",
+      "24 entries of the list (config/budgets.json, batch), and on the first page the owner's names without a record",
+      "a plain link to the next page of the list",
+      "the showroom invitation"
+    ],
+    "onDemand": [
+      "a name or category selection over a list longer than one page, from the listing route",
+      "the opening picture of another maker when previewed"
+    ],
+    "tests": [
+      "tests/php/brands.test.php",
+      "tests/wp/suites/brands.mjs"
+    ]
+  },
+  "listing": {
+    "family": "brands",
+    "category": "all",
+    "reads": {
+      "brand": [
+        "id",
+        "slug",
+        "name",
+        "media.card"
+      ],
+      "collection": [
+        "brand",
+        "category",
+        "order",
+        "name",
+        "media.hero",
+        "media.card"
+      ],
+      "product": [
+        "brand",
+        "category",
+        "collection"
+      ]
+    }
+  },
+  "pins": {},
+  "history": []
+}

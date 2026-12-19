@@ -1,0 +1,322 @@
+/* The brand directory (docs/design/pages/BRANDS.md), carried from the merged design (docs/design/proposals/brands/,
+   #75). The alphabet and the grid are two views of one list of links. The design's per-photograph crops are not
+   carried: a crop comes from the record's `position` (the specification, "Differences"). */
+.makers-page { padding-top: 0; }
+
+.makers {
+  --pin: calc(var(--header-h-mobile) + var(--border-hairline));
+  display: grid;
+  grid-template-areas: "head" "photo" "tools" "results";
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  padding-block: 0 var(--s-row);
+  color: var(--color-text-primary);
+}
+.makers > * { min-width: 0; }
+.makers :where(input, button) { border: 0; background: none; padding: 0; border-radius: 0; }
+.makers button {
+  min-height: var(--size-touch);
+  min-width: var(--size-touch);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.makers button:disabled { color: var(--color-text-disabled); cursor: default; }
+.makers-head { grid-area: head; }
+.makers .crumb { margin: 0; padding: 0; }
+.makers .crumb a { display: flex; align-items: center; min-height: var(--size-touch); }
+.makers-title {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 var(--space-5);
+}
+.makers-title h1 {
+  font-size: var(--t-page);
+  font-weight: var(--weight-regular);
+  letter-spacing: -.055em;
+  margin-left: -.055em;
+}
+.makers-views, .makers-step { display: flex; margin-inline-end: calc(-1 * var(--space-3)); }
+.makers-views { align-self: flex-end; margin-inline-start: auto; }
+.makers-views button {
+  color: var(--color-text-secondary);
+  position: relative;
+  transition: color var(--duration-fast) var(--easing-standard);
+}
+.makers-views button:is(:hover, [aria-pressed=true]) { color: var(--color-text-primary); }
+.makers-views [aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  bottom: var(--space-1);
+  width: var(--size-icon);
+  border-bottom: var(--border-strong) solid;
+}
+
+/* The caption shares a baseline with the two photo controls. */
+.makers-stage { grid-area: photo; position: relative; margin-bottom: var(--space-3); }
+.makers-feature { display: block; }
+.makers-frame, .makers-shot {
+  display: block;
+  background-color: var(--card-media-bg);
+  overflow: hidden;
+  position: relative;
+}
+.makers-frame {
+  aspect-ratio: var(--aspect-editorial);
+  touch-action: pan-y pinch-zoom;
+}
+.makers .ad-media--empty { position: absolute; inset: 0; }
+.makers-frame > img, .makers-shot > img {
+  position: absolute;
+  inset: 0;
+  object-position: 50% 50%;
+  transition: transform var(--hover-scale-duration) var(--ease-image);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .makers-frame > img + img { animation: makers-in var(--duration-base) var(--easing-standard); }
+}
+@keyframes makers-in { from { opacity: 0; } to { opacity: 1; } }
+.makers-credit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-touch);
+  margin-block-start: var(--space-2);
+  margin-inline-end: calc(2 * var(--size-touch) + var(--space-2));
+}
+.makers-mark { width: auto; height: auto; max-width: 35%; max-height: var(--space-6); object-fit: contain; }
+.makers-credit-name, .makers-work { overflow-wrap: anywhere; }
+.makers-work {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-secondary);
+}
+.makers-work::before {
+  content: "";
+  height: var(--space-4);
+  border-left: var(--border-hairline) solid var(--color-border-control);
+}
+.makers-step { position: absolute; inset: auto 0 0 auto; }
+.makers-step .ad-icon { width: var(--space-6); height: var(--space-6); }
+.makers-feature:is(:hover, :focus-visible) .makers-work { text-decoration: underline; text-underline-offset: var(--space-1); }
+@media (hover: hover) {
+  .makers-feature:hover .makers-frame > img, a.makers-entry:hover .makers-shot > img { transform: scale(var(--hover-scale)); }
+}
+
+/* The compact filter remains accessible when returning up a long directory. */
+.makers-tools {
+  grid-area: tools;
+  position: sticky;
+  top: var(--pin);
+  z-index: 3;
+  background-color: var(--color-surface-page);
+  padding-block-start: var(--space-1);
+}
+.makers-bar {
+  position: relative;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  border-bottom: var(--border-control) solid var(--color-border-control);
+}
+.makers-search { flex: 1; min-width: 0; display: flex; align-items: center; position: relative; }
+.makers-search label {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--color-text-secondary);
+  cursor: text;
+}
+.makers-search label span {
+  position: absolute;
+  left: var(--space-8);
+  max-width: calc(100% - var(--space-8));
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  pointer-events: none;
+}
+.makers-search:focus-within label span, .makers-search.has-text label span {
+  clip-path: inset(50%);
+}
+.makers-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding-inline: var(--space-1);
+  margin-inline-start: var(--space-2);
+  min-height: var(--size-touch);
+  appearance: none;
+  font-size: var(--size-icon-sm);
+}
+.makers-search input::-webkit-search-cancel-button { display: none; }
+.makers-filter { gap: var(--space-2); }
+.makers-filter svg { transition: transform var(--duration-base) var(--easing-standard); }
+.makers-filter[aria-expanded=true] svg { transform: rotate(180deg); }
+.makers-options {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  width: min(100%, 30rem);
+  background: var(--color-surface-overlay);
+  box-shadow: var(--shadow-overlay);
+  max-height: min(56dvh, 27rem);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2) var(--space-4) 0;
+}
+.makers-options.above { top: auto; bottom: calc(100% + var(--space-1)); }
+.makers-choices {
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  column-gap: var(--space-2);
+}
+.makers-choices label {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--size-touch);
+  cursor: pointer;
+}
+.makers-choices input {
+  margin: var(--space-1);
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  accent-color: var(--color-selected);
+  flex-shrink: 0;
+}
+.makers-choices label:has(input:checked) { font-weight: var(--weight-semibold); }
+.makers-apply {
+  display: flex;
+  justify-content: space-between;
+  padding-block: var(--space-1);
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+}
+.makers-apply button:enabled, .makers-empty button { text-decoration: underline; text-underline-offset: var(--space-1); }
+.makers-chips { display: flex; overflow: auto; column-gap: var(--space-4); padding-inline: var(--space-1); }
+.makers-chips button { gap: var(--space-2); flex: none; }
+.makers-empty { padding-block: var(--s-block); }
+.makers-empty button { margin-top: var(--space-3); }
+
+/* Index. Only a brand with a destination has the outbound mark. */
+.makers-results { grid-area: results; }
+.makers-chips button:focus-visible { outline-offset: -2px; }
+.makers-entry {
+  display: grid;
+  align-items: center;
+  min-height: var(--size-touch);
+  grid-template-columns: var(--space-4) minmax(0, 1fr) var(--size-icon);
+  grid-template-areas: "initial name go" ". kinds go";
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-4);
+  border-bottom: var(--border-hairline) solid var(--color-border-subtle);
+  scroll-margin-top: calc(var(--space-16) + var(--space-12));
+}
+.makers-name { grid-area: name; overflow-wrap: anywhere; font-weight: var(--weight-regular); }
+.makers-letter { grid-area: initial; color: var(--color-text-secondary); }
+.makers-kinds { grid-area: kinds; color: var(--color-text-secondary); }
+/* Font fallback for the theme’s ↗ symbol only. */
+.makers-entry .fb-go, .makers-page .ad-assist a.ad-btn::after {
+  font-family: var(--font-manrope), "Noto Sans Symbols 2", "DejaVu Sans", sans-serif;
+}
+.makers-entry .fb-go { grid-area: go; justify-self: end; font-size: var(--size-icon); }
+.makers-shot { display: none; }
+.makers :is(a.makers-entry:hover, a.makers-entry:focus-visible) .makers-name,
+.makers[data-view="index"] [data-preview] .makers-name {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-thickness: var(--border-hairline);
+}
+.makers[data-view="index"] [data-preview] .makers-entry { border-color: var(--color-border-strong); }
+.makers[data-view="index"] .makers-results { margin-top: var(--space-2); }
+
+/* Contact sheet. Brands with no page stay together as text below the photographs. */
+.makers[data-view="gallery"] { grid-template-areas: "head" "tools" "results"; }
+.makers[data-view="gallery"] .makers-results { margin-top: var(--space-5); }
+.makers[data-view="gallery"] ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-block) var(--gap-tight);
+}
+.makers[data-view="gallery"] .makers-entry {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "shot shot" "name go" "kinds kinds";
+  column-gap: var(--space-1);
+  padding: 0;
+  border: none;
+  align-items: start;
+}
+.makers[data-view="gallery"] .makers-shot {
+  grid-area: shot;
+  display: block;
+  aspect-ratio: var(--aspect-collection-card);
+  margin-bottom: var(--space-2);
+}
+.makers[data-view="gallery"] .makers-letter { display: none; }
+.makers[data-view="gallery"] .makers-name { font-size: var(--size-icon-sm); font-weight: var(--weight-medium); }
+.makers[data-view="gallery"] .fb-go { font-size: var(--size-icon-sm); line-height: 1; }
+.makers[data-view="gallery"] li:has(> div) { order: 1; grid-column: 1 / -1; }
+.makers[data-view="gallery"] div.makers-entry {
+  border-top: var(--border-hairline) solid var(--color-border-subtle);
+  padding-top: var(--space-4);
+  grid-template-areas: "name kinds";
+}
+@media (min-width: 761px) {
+  .makers {
+    --pin: calc(var(--header-h) + var(--border-hairline));
+    padding-top: var(--s-row);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--gap);
+    grid-template-areas: "head photo" "tools photo" "results photo";
+  }
+  .makers-title { margin: var(--space-4) 0 var(--s-block); gap: var(--space-3); }
+  .makers-stage {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-row));
+    margin-bottom: 0;
+  }
+  .makers-frame {
+    aspect-ratio: var(--aspect-gallery);
+    max-height: max(45vh, calc(100svh - var(--header-h) - 2 * var(--s-row) - var(--space-16)));
+    width: 100%;
+  }
+  .makers-credit { gap: var(--space-4); margin-top: var(--space-3); }
+  .makers-mark { max-width: min(38%, 8rem); max-height: var(--space-8); }
+  .makers[data-view="gallery"] .makers-tools { position: relative; top: 0; }
+  .makers-bar { padding-block: var(--space-2); }
+  .makers[data-view="gallery"] {
+    grid-template-areas: "head tools" "results results";
+    grid-template-rows: auto auto;
+  }
+  .makers[data-view="gallery"] .makers-tools { align-self: end; margin-bottom: var(--s-row); }
+  .makers[data-view="gallery"] .makers-title { margin-bottom: var(--s-row); }
+  .makers[data-view="gallery"] ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .makers[data-view="gallery"] .makers-name { font-size: var(--t-card); }
+  .makers[data-view="gallery"] .fb-go { font-size: var(--size-icon); }
+  .makers[data-view="gallery"] li:has(> div) { grid-column: span 1; }
+}
+@media (min-width: 1051px) {
+  .makers { column-gap: var(--s-block); }
+  .makers-title { margin-block: var(--space-5) var(--s-row); }
+  .makers-entry {
+    grid-template-areas: "initial name kinds go";
+    grid-template-columns: var(--space-5) auto minmax(0, 1fr) var(--size-icon);
+    column-gap: var(--space-4);
+    padding-block: var(--space-6);
+  }
+  .makers-name { max-width: 16em; }
+  .makers-kinds { text-align: right; text-wrap: balance; }
+  .makers[data-view="gallery"] ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .makers[data-view="gallery"] .makers-kinds { text-align: left; }
+}
+
+/* The plain link to the next page of the list (the design shows one page; the build keeps every brand reachable). */
+.makers-next { padding-block: var(--space-6) 0; }
+.makers-next a { display: inline-flex; align-items: center; min-height: var(--size-touch); text-decoration: underline; text-underline-offset: var(--space-1); }
+.makers-shot .ad-media--empty, .makers-frame .ad-media--empty { position: absolute; inset: 0; }

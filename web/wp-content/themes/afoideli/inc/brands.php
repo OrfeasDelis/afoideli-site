@@ -260,6 +260,24 @@ function afoideli_brands_unlinked( $lang ) {
 }
 
 /**
+ * Prints the caption of an entry's picture: the maker's logo where the theme holds one (decorative: the name stays in
+ * the HTML beside it), else its written name; and the name of the collection the picture comes from, where known.
+ *
+ * @param array $entry afoideli_brands_dress().
+ */
+function afoideli_brands_credit( $entry ) {
+	echo '<span class="makers-credit">';
+	if ( '' !== $entry['logo'] ) {
+		echo '<img loading="lazy" src="' . esc_url( $entry['logo'] ) . '" alt="" class="makers-mark">';
+	}
+	echo '<span class="makers-credit-name' . ( '' !== $entry['logo'] ? ' ad-sr' : '' ) . '">' . esc_html( $entry['name'] ) . '</span>';
+	if ( '' !== $entry['work'] ) {
+		echo '<span class="makers-work type-body-sm">' . esc_html( $entry['work'] ) . '</span>';
+	}
+	echo '</span>';
+}
+
+/**
  * Prints some entries (views/brands-card.php): the one markup of an entry, in the first HTML and in later answers.
  * The initial is printed only where it changes from the entry before.
  *
