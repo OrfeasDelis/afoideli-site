@@ -108,7 +108,9 @@ function afoideli_moodboards_state(): array {
  * @param string $lang "el" or "en".
  */
 function afoideli_moodboards_build( string $lang ): int {
-	$state = afoideli_moodboards_state();
+	// The small option every request reads, loaded with the site's options: no query of its own.
+	$state = get_option( 'afd_moodboards_live', array() );
+	$state = is_array( $state ) ? $state : array();
 	if ( (string) ( $state['db'] ?? '' ) !== AFOIDELI_MOODBOARDS_DB_VERSION || (int) ( $state['rule'] ?? 0 ) !== AFOIDELI_MOODBOARDS_RULE ) {
 		return 0;
 	}
@@ -123,7 +125,8 @@ function afoideli_moodboards_build( string $lang ): int {
  * @return array{brands: array[], categories: array[]}
  */
 function afoideli_moodboards_facets( string $lang ): array {
-	$facets = afoideli_moodboards_build( $lang ) > 0 ? ( afoideli_moodboards_state()['facets'][ $lang ] ?? array() ) : array();
+	$live   = get_option( 'afd_moodboards_live', array() );
+	$facets = afoideli_moodboards_build( $lang ) > 0 && is_array( $live ) ? ( $live['facets'][ $lang ] ?? array() ) : array();
 	return array(
 		'brands'     => array_values( (array) ( $facets['brands'] ?? array() ) ),
 		'categories' => array_values( (array) ( $facets['categories'] ?? array() ) ),
@@ -164,7 +167,8 @@ function afoideli_moodboards_holds( string $column, array $words ): array {
  * A page of the index: the entries that hold every word (in their own words or in one of their choices'), of a brand
  * and of a category when asked, in the index's order. An entry found by a choice names its first matching choice
  * (`match`; one whose own name holds the words first), so that the editor opens on that finish. Four queries at most, whatever the catalogue's size: the count,
- * the page's cards, the matching choices of those cards.
+ * the page's cards, the matching choices of those cards: two queries without words, three with them (the build is read
+ * from an option the site loads with its others).
  *
  * @param string $lang "el" or "en".
  * @param array  $ask  q, brand, category, offset, limit.
@@ -277,15 +281,17 @@ function afoideli_moodboards_choices( string $lang, string $uid, int $offset = 0
 	$table  = afoideli_moodboards_choices_table();
 	$entry  = afoideli_moodboards_table();
 	// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table names are the site's own.
-	$out['found'] = (bool) $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$entry} WHERE build = %d AND lang = %s AND uid = %s", $build, $lang, $uid ) );
+	// One query: whether the entry exists, and how many choices it has.
+	$row = $wpdb->get_row( $wpdb->prepare( "SELECT e.card, (SELECT COUNT(*) FROM {$table} c WHERE c.build = e.build AND c.lang = e.lang AND c.uid = e.uid) AS total FROM {$entry} e WHERE e.build = %d AND e.lang = %s AND e.uid = %s", $build, $lang, $uid ) );
+	$out['found'] = null !== $row;
 	if ( ! $out['found'] ) {
 		return $out;
 	}
-	$out['total']   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE build = %d AND lang = %s AND uid = %s", $build, $lang, $uid ) );
+	$out['total']   = (int) $row->total;
 	$rows           = (array) $wpdb->get_col( $wpdb->prepare( "SELECT data FROM {$table} WHERE build = %d AND lang = %s AND uid = %s AND pos >= %d ORDER BY pos LIMIT %d", $build, $lang, $uid, $offset, $limit ) );
 	$out['choices'] = array_map( static fn( $data ) => json_decode( (string) $data, true ), $rows );
 	// The collection's photograph, labelled, beside its choices: the one picture a photo-only collection has.
-	$card         = json_decode( (string) $wpdb->get_var( $wpdb->prepare( "SELECT card FROM {$entry} WHERE build = %d AND lang = %s AND uid = %s", $build, $lang, $uid ) ), true ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table name is the site's own.
+	$card         = json_decode( (string) $row->card, true );
 	$out['cover'] = is_array( $card ) ? afoideli_moodboards_cover_choice( $card ) : null;
 	$out['entry'] = is_array( $card ) ? array_intersect_key( $card, array_flip( array( 'id', 'name', 'brand', 'brandName', 'href', 'photoOnly' ) ) ) : null;
 	// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared

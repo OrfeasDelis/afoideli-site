@@ -37,6 +37,9 @@ A choice is one picture a board can place, read from the records only (`inc/mood
    gives no choice.
 3. **A colour of the collection** with its sample, that no product's choice already shows: a visual reference of the
    range (`tile-sample` or `chip`).
+For a surface (tiles, wall panels, parquet, natural materials) the choices are ordered with the collection's own colour
+samples first, in its order, then decors and mosaics: a search or a card opens on the field tile.
+
 4. **The collection's photograph** (`media.card`) is the entry's cover, always marked `collection-photo` and labelled.
    It is never a finish.
 
@@ -46,7 +49,11 @@ What a choice never is:
 - **One model's finish offered for another.** A choice of a tap, a basin, a cabinet belongs to its one product: two
   models with the same finish sample are two choices. Only a surface material's sample shared by its formats (the same
   colour in 30×60 and 60×60) is one choice, which then names no model and no article.
-- **A dimension, a code or a format** in a label or in the picker's words. The specifications stay whole in the records.
+- **A size or an article code** in anything a visitor reads (D-160): labels, models, components and alternative texts
+  are read without them (a word of four characters or more with three digits is a code). A model named only by its
+  code is shown by its product's type; a finish named only by a size or a code by the colour or collection name its
+  record holds, and the report counts it (`renamed`). The identifiers stay whole. The specifications stay whole in
+  the records.
 - **A special piece** (steps, skirtings, gradone and the like, D-125): left out by the words of
   `lib/content/tile-trims.ts`, as the content check already refuses them; reported if one ever appears.
 - **An illustration.** The kind exists, labelled; none is produced until the owner approves an illustration (D-143).
@@ -75,7 +82,8 @@ record, the product ids, the finish ids, the component, and the configuration id
 | --- | --- |
 | `{prefix}afd_moodboards` | One row per entry and language: order, id, brand, categories (`,tiles,`), looks, signature, words, card |
 | `{prefix}afd_moodboard_choices` | One row per choice: entry, order, choice id, exact, words, the public answer, the internal ids |
-| Option `afd_moodboards_state` | The build in use, its languages, fingerprint, counts and report, each entry's signature |
+| Option `afd_moodboards_state` | The build in use, its languages, fingerprint, counts and report, each entry's signature (not autoloaded) |
+| Option `afd_moodboards_live` | The build a request reads, its languages, the shape and rule revisions (small, autoloaded) |
 
 - **Built** at the end of `wp afd import` and `wp afd retire`, after the listings, the search and the frame, and by
   `wp afd moodboards build [--force]`. Its fingerprint is every brand, collection and product record's hash, where
@@ -92,12 +100,13 @@ record, the product ids, the finish ids, the component, and the configuration id
 
 ## The read route (for the board editor)
 
-Public, read-only, bounded, the same for every visitor: `Cache-Control: public, max-age=300, s-maxage=3600` and the
+Public, read-only, bounded, the same for every visitor; a language other than `en` is answered in Greek, as the
+listing and search routes answer it. The suite counts each route's own queries with the test's helper: `Cache-Control: public, max-age=300, s-maxage=3600` and the
 build in `X-AFD-Build`; 503 with `no-store` before the first build. No board is stored on the server.
 
 | Request | Answer |
 | --- | --- |
-| `GET /wp-json/afd/v1/moodboards?lang=&q=&brand=&category=&offset=&limit=` | `{ build, total, entries }`: a page of cards in the index's order (by maker, then name), 24 by default, 48 at most. A card: `id`, `name`, `brand`, `brandName`, `href`, `cover` (labelled collection photo, or null), `categories` and `looks` (`{ id, label }`), `choices` (count), `exact` (count), `photoOnly`, and `match`: the first choice whose words hold every word of `q`, or null. Four queries at most |
+| `GET /wp-json/afd/v1/moodboards?lang=&q=&brand=&category=&offset=&limit=` | `{ build, total, entries }`: a page of cards in the index's order (by maker, then name), 24 by default, 48 at most. A card: `id`, `name`, `brand`, `brandName`, `href`, `cover` (labelled collection photo, or null), `categories` and `looks` (`{ id, label }`), `choices` (count), `exact` (count), `photoOnly`, and `match`: the first choice whose words hold every word of `q`, or null. Two queries of its own, three with words (the build is read from the autoloaded option `afd_moodboards_live`) |
 | `GET /wp-json/afd/v1/moodboards/<collection>?lang=&offset=&limit=` | `{ build, found, total, choices }`: a page of one entry's choices, fetched when the visitor opens it. A choice: `id`, `label`, `model`, `component`, `image` (`src`, `width`, `height`, `alt`; 0 where a sample's size is not recorded), `type`, `labelled`, `exact`, `ref`. 404 for an id not in the index |
 | `GET /wp-json/afd/v1/moodboards/choices?lang=&ids=<collection>\|<choice>,…` | `{ build, choices }`: each of at most 50 saved choices as it stands now, or null when it is gone, so that a board flags it as retired and keeps its other layers, never putting another finish in its place |
 

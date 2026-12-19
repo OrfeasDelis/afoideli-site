@@ -137,7 +137,8 @@
   /** Where a new layer goes: a cascade from the top left, so that the newest is never under the others. */
   function place(layers, aspect) {
     const n = layers.length;
-    const width = aspect > 1.4 ? 26 : 34;
+    // The reference's starting proportions: a sample about half the board, a tall object about a third.
+    const width = aspect > 1.4 ? 32 : 46;
     return { x: 8 + ((n * 7) % 46), y: 8 + ((n * 5) % 40), w: width, z: layers.reduce((top, layer) => Math.max(top, layer.z), 0) + 1 };
   }
 

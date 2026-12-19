@@ -52,6 +52,16 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
     cielo.every((page) => page.total > 0) && cieloAll.total === cielo[0].total + cielo[1].total && new Set(cieloAll.entries.map((e) => e.id)).size === cieloAll.total,
     JSON.stringify(cielo.map((page) => page.total)),
   );
+  // The catalogue's own same-named ranges of two makers (Marble, Stone, Terre): two entries each, with two ids.
+  for (const name of ["Marble", "Stone", "Terre"]) {
+    const same = collections.filter((c) => c.name.toLowerCase() === name.toLowerCase());
+    const found = [];
+    for (const c of same) {
+      const page = await route("", { lang: "el", q: `${name} ${read(`brands/${c.brand}.json`).name}`, limit: 48 });
+      found.push(...(page.entries || []).filter((e) => e.name.toLowerCase() === name.toLowerCase()).map((e) => e.id));
+    }
+    check(`the same-named «${name}» of ${same.length} makers: one entry each`, same.length >= 2 && same.every((c) => found.includes(c.id)) && new Set(found).size === found.length, JSON.stringify(found));
+  }
   const finish = await route("", { lang: "en", q: "carbon ground" });
   const earthtech = finish.entries?.find((e) => e.id === "florim-earthtech");
   check("a finish's name finds its collection and names that finish", earthtech?.match && /carbon/i.test(earthtech.match.label), JSON.stringify(earthtech?.match ?? finish).slice(0, 300));
@@ -90,6 +100,30 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
   check("the page's HTML is within the list budget", Buffer.byteLength(html) <= budgets.html_bytes && gzipSync(html).length <= budgets.html_gzip_bytes, `${Buffer.byteLength(html)} / ${gzipSync(html).length}`);
   const metric = lastMetric("/moodboards/");
   check("the page reads no record and a bounded number of queries", metric !== null && metric.record_queries === 0 && metric.queries <= budgets.queries, JSON.stringify(metric));
+  // The owner's rule: no size and no article code in a word a visitor reads, in either language.
+  const measure = /\d+(?:[.,]\d+)?\s*["″]?\s*[x×]\s*\d+|\d+(?:[.,]\d+)?\s*(?:mm|cm)(?![\p{L}\p{N}])|(?:^|\s)(?=[\p{L}\p{N}.\-\/]*(?:\p{N}[^\p{N}\s]*){3})[\p{L}\p{N}.\-\/]{4,}/u;
+  const words = (choice) => [choice.label, choice.model, choice.component, choice.image.alt].filter(Boolean);
+  const nostromo = await route("/fantini-nostromo", { lang: "el", limit: 48 });
+  const decoro = await route("/florim-sensi", { lang: "en", limit: 48 });
+  const shownWords = [...nostromo.choices, ...decoro.choices].flatMap(words);
+  check("no size and no article code in a choice's shown words", shownWords.length > 0 && shownWords.every((text) => !measure.test(text)), shownWords.filter((text) => measure.test(text)).slice(0, 5).join(" | "));
+  // An unknown language answers as the plugin's other routes do (the listing and the search): in Greek.
+  check("an unknown language answers as the other routes: in Greek", JSON.stringify(await route("", { lang: "xx", limit: 3 })) === JSON.stringify(await route("", { lang: "el", limit: 3 })));
+  // The routes' own queries, counted by the test's helper against a request the plugin answers with none.
+  await get("/wp-json/afd/v1/moodboards/NOT-A-ROUTE");
+  const baseline = lastMetric("/wp-json/afd/v1/moodboards/NOT-A-ROUTE")?.queries ?? null;
+  const own = async (path) => {
+    await get(path);
+    const metric = lastMetric(path);
+    return metric === null || baseline === null ? null : metric.queries - baseline;
+  };
+  const counts = {
+    list: await own("/wp-json/afd/v1/moodboards?lang=el"),
+    search: await own("/wp-json/afd/v1/moodboards?lang=el&q=chrome&brand=fantini"),
+    entry: await own("/wp-json/afd/v1/moodboards/fantini-nostromo?lang=el"),
+    lookup: await own("/wp-json/afd/v1/moodboards/choices?lang=el&ids=fantini-nostromo%7Cc%3Ax"),
+  };
+  check("the routes' own queries: two for a page, three with words, two for a collection, one for saved choices", counts.list <= 2 && counts.search <= 3 && counts.entry <= 2 && counts.lookup <= 1, JSON.stringify({ baseline, ...counts }));
   check("an unknown collection is Not found", (await route("/zz-no-such-collection", { lang: "en" })).status === 404);
 
   // ---------------------------------------------------------------------------------------- the workflow

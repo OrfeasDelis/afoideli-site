@@ -51,7 +51,7 @@ rule's revision rises to 2.
 ## Relationships and interaction
 
 - **Boards.** Two, A and B, in `localStorage` under `afoideli:moodboards:1`, one key for both languages; nothing
-  migrated from the proposal's own key. Never in the HTML, never sent to the server. A storage refusal keeps the boards
+  migrated from the proposal's own key. Never in the HTML. What leaves the browser is exactly this: GET requests to the index's public routes, never a POST; when the page checks saved choices again, one request per collection naming that collection's public choice ids (`<collection>|<choice>`), as opening that collection in the picker would; no layout, no layer or board id, no position, no order, no cookie (`credentials: omit`). The answers are public and cacheable and carry nothing of a visitor. A storage refusal keeps the boards
   for the page's life and says so.
 - **Layers.** Each placed choice is a layer with its own id: the same finish placed twice is two layers, each with its
   own finish, place, size, order and pin. x, y and width are shares of the square board, the height the picture's own

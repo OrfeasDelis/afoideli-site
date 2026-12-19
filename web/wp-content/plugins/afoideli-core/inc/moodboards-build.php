@@ -182,6 +182,7 @@ final class Afoideli_Moodboards_Builder {
 				'missing_photo' => array(),
 				'unmapped'      => array(),
 				'special'       => array(),
+				'renamed'       => array(),
 			);
 			$facets = array(
 				'brands'     => array(),
@@ -224,6 +225,7 @@ final class Afoideli_Moodboards_Builder {
 				}
 				$counts['unmapped'] = array_merge( $counts['unmapped'], $one['report']['unmapped'] );
 				$counts['special']  = array_merge( $counts['special'], $one['report']['special'] );
+				$counts['renamed']  = array_merge( $counts['renamed'], array_map( static fn( $id ) => $entry['uid'] . '|' . $id, $one['report']['renamed'] ) );
 				if ( count( $rows ) >= 100 ) {
 					$this->insert( $entries, 'pos, uid, brand, cats, looks, sig, hay, card', '%d, %s, %s, %s, %s, %s, %s, %s', $rows, true );
 					$rows = array();
@@ -299,6 +301,18 @@ final class Afoideli_Moodboards_Builder {
 				'built_at'    => gmdate( 'Y-m-d H:i:s' ),
 			),
 			false
+		);
+		// What every request reads, small and loaded with the site's options (the build, its languages, its rule).
+		update_option(
+			'afd_moodboards_live',
+			array(
+				'build' => $build,
+				'db'    => AFOIDELI_MOODBOARDS_DB_VERSION,
+				'rule'   => AFOIDELI_MOODBOARDS_RULE,
+				'langs'  => $langs,
+				'facets' => $all_facets,
+			),
+			true
 		);
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table names are the site's own.
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$entries} WHERE build <> %d", $build ) );
@@ -420,6 +434,7 @@ final class Afoideli_Moodboards_Builder {
 					'missing_photo' => (array) ( $counts['missing_photo'] ?? array() ),
 					'unmapped'      => (array) ( $counts['unmapped'] ?? array() ),
 					'special'       => (array) ( $counts['special'] ?? array() ),
+					'renamed'       => (array) ( $counts['renamed'] ?? array() ),
 				)
 			);
 		}

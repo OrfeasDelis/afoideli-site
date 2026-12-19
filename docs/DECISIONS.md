@@ -9,6 +9,19 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-160 · 2026-12-20 · No size and no article code in the boards' words
+
+The owner's brief, section 5, point 2: “Hide dimensions, codes, duplicate formats and special pieces such as gradone.”
+The independent review of #83 found codes and sizes in the index's shown words (a model named by its code, «24028436»;
+alternative texts with «120x240 cm»; Florim Sensi Decoro's finishes named «6mm» and «9mm»). The rule (revision 3)
+now takes every size and every article code (a word of four characters or more with three digits) out of what a
+visitor reads: a choice's label, model, component and alternative text, and a cover's alternative text. A model named
+only by its code is shown by its product's type («Washbasin spout»); a finish named only by a size or a code is shown by
+the colour or the collection name its record holds, never by an invented one, and each such case is counted
+(`renamed`, in `wp afd moodboards status|verify` and `npm run moodboards:check`). The identifiers (a choice's id, an
+exact choice's `ref`, addresses) stay whole: a saved item still names its article. `npm run moodboards:check` fails
+when any shown word of any entry of the catalogue, in either language, holds a size or a code. **Awaiting the owner**
+for the fallbacks' wording.
 ## D-149 · 2026-12-19 · A product alone and a finish chip keep their own white ground on the board
 
 **Awaiting the owner.** On the Moodboards board every picture is a rectangle in its own proportion, as the records hold
@@ -44,14 +57,19 @@ the Moodboards index (D-140). The build's choices, **awaiting the owner**:
   (text, category, maker), one batch of 24 cards as plain links and a plain link to the next page (D-103). The proposal
   showed that list only inside its picker dialog; the picker is built too.
 - The page and its later pages are indexed at the production stage like every list; a filtered or searched address is
-  never indexed and its canonical is the first page. A board has no address, is never in the HTML and never reaches
-  the server: it lives in `localStorage` under `afoideli:moodboards:1`, one key for both languages, with nothing
-  migrated from the proposal's key.
+  never indexed and its canonical is the first page. A board has no address and is never in the HTML: it lives in
+  `localStorage` under `afoideli:moodboards:1`, one key for both languages, with nothing migrated from the proposal's key;
+  What leaves the browser is exactly this: GET requests to the index's public routes, never a POST; when the page checks saved choices again, one request per collection naming that collection's public choice ids (`<collection>|<choice>`), as opening that collection in the picker would; no layout, no layer or board id, no position, no order, no cookie (`credentials: omit`). The answers are public and cacheable and carry nothing of a visitor.
 - Saved choices are asked of the index again on every visit, in the page's language; a choice it no longer holds is
   flagged and kept; nothing is substituted.
+- Keyboard: focus does not select. Enter or Space selects a layer, F2 opens its finishes; Tab passes over the other
+  layers to the dock with the selection kept; after Pin, Remove, Undo or Redo focus stays on the control or lands on the
+  selected layer, Undo or Add material, never on the page. A new layer starts at about half the board (a tall object at
+  about a third), as the reference does.
 - The index gains, for this page: each exact choice's product address, saved-item id and name; each language's
   filter choices; a collection's labelled photograph in its choices' answer; underscores read as spaces in its search
-  words. The rule's revision is 2.
+  words; a surface's own colour samples (its field tiles) before its decors and mosaics, so that a search or a card
+  opens on the material itself. The rule's revision is 5.
 - `AFD.moodboards.add()` (`assets/js/moodboards-store.js`) is the entry point «add to board» will use from product
   pages and brand previews (the next pull request).
 

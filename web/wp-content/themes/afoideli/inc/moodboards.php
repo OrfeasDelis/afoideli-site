@@ -9,7 +9,8 @@
  * The first HTML holds the heading, the explanation and that batch of collection cards as plain links, with a plain
  * link to the next page (/moodboards/page/2) and a plain form for search, maker and category: everything is reachable
  * without script. The boards themselves are drawn by the page's script (assets/js/moodboards.js) from the visitor's
- * own browser storage (assets/js/moodboards-store.js): they are never in the HTML and never sent to the server; their
+ * own browser storage (assets/js/moodboards-store.js): they are never in the HTML; what reaches the server is GET
+ * requests for public choice ids, one collection at a time, never a layout or a board (docs/design/pages/MOODBOARDS.md); their
  * pictures are fetched from the index's routes when the visitor asks for them.
  *
  * Indexing: the page and its later pages are a catalogue list (their own title, description, canonical address and
@@ -129,7 +130,7 @@ function afoideli_mbpage_script_words( $lang ) {
 		'enlarge'      => 'Μεγέθυνση σύνθεσης',
 		'close'        => 'Κλείσιμο',
 		'help'         => 'Σύρετε τα δείγματα για να τα τακτοποιήσετε',
-		'keys'         => 'Τα βέλη μετακινούν, τα + και − αλλάζουν μέγεθος, οι αγκύλες [ και ] αλλάζουν τη σειρά, το Enter ανοίγει τα φινιρίσματα, το Delete αφαιρεί.',
+		'keys'         => 'Το Enter ή το Space επιλέγει ένα υλικό. Τα βέλη μετακινούν, τα + και − αλλάζουν μέγεθος, οι αγκύλες [ και ] αλλάζουν τη σειρά, το F2 ανοίγει τα φινιρίσματα, το Delete αφαιρεί.',
 		'empty'        => 'Η σύνθεση είναι κενή. Προσθέστε υλικά από τις συλλογές.',
 		'finish'       => 'Φινίρισμα',
 		'editFinish'   => 'Αλλαγή φινιρίσματος',
@@ -201,7 +202,7 @@ function afoideli_mbpage_script_words( $lang ) {
 		'enlarge'      => 'Enlarge board',
 		'close'        => 'Close',
 		'help'         => 'Drag the samples to arrange them',
-		'keys'         => 'Arrow keys move, + and − resize, [ and ] change the stacking order, Enter opens the finishes, Delete removes.',
+		'keys'         => 'Enter or Space selects a material. Arrow keys move, + and − resize, [ and ] change the stacking order, F2 opens the finishes, Delete removes.',
 		'empty'        => 'This board is empty. Add materials from the collections.',
 		'finish'       => 'Finish',
 		'editFinish'   => 'Change finish',
@@ -467,6 +468,17 @@ function afoideli_mbpage_page( $hit, $request ) {
 }
 
 /**
+ * Whether a page of the catalogue may be indexed, the stage apart (inc/family.php adds the stage): the unfiltered list
+ * and its later pages, when they hold anything; never a filtered or searched page.
+ *
+ * @param bool $filtered Whether the address carries ?q=, ?brand= or ?category=.
+ * @param int  $total    The cards the page's list holds.
+ */
+function afoideli_mbpage_indexable( $filtered, $total ) {
+	return ! $filtered && $total > 0;
+}
+
+/**
  * The page's head: a catalogue list's (D-103), each later page its own; a filtered page is never indexed and points
  * to the unfiltered first page.
  *
@@ -515,7 +527,7 @@ function afoideli_mbpage_head( $model, $frame ) {
 			),
 			'picture'     => $picture,
 			'og'          => 'list',
-			'hidden'      => $model['filtered'] || 0 === $model['total'],
+			'hidden'      => ! afoideli_mbpage_indexable( $model['filtered'], $model['total'] ),
 			'ld'          => static function ( $description, $canonical, $picture ) use ( $model, $words, $lang ) {
 				return afoideli_mbpage_structured_data( $model, $words, $lang, $description, $canonical );
 			},
