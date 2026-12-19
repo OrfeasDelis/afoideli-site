@@ -5,8 +5,8 @@
  * brands and pictures, the opener's worlds, the spaces, the line of brands and the counts, by the rules of
  * content/site/navigation.json's `home` and `frame`. A request reads that option, the theme's messages and its own
  * assets/pictures.json, never a record. The page is the pack's record of the same shape (key, head, css, pre, main,
- * post, islands), so views/pack-page.php prints it as it printed the pack's `/`; the frame is the light one over the
- * opener (afoideli_frame_record( $lang, 'over' )).
+ * post, islands), so views/pack-page.php prints it as it printed the pack's `/`. Its frame is the solid paper header
+ * (D-131) until the home's v2 body brings the full-viewport opener the transparent header («over») is drawn for.
  *
  * What differs from the pack's `/` on purpose: the opener's photographs carry width, height, srcset and sizes, the first
  * one fetchpriority="high"; the head preloads that photograph by imagesrcset and imagesizes, and no longer the brand
@@ -313,7 +313,8 @@ function afoideli_home_page( $lang ) {
 	if ( isset( $pages[ $lang ] ) ) {
 		return $pages[ $lang ];
 	}
-	$frame = afoideli_frame_record( $lang, 'over' );
+	// The v2 frame's transparent header belongs over a full-viewport photograph; this opener is half paper (D-131).
+	$frame = afoideli_frame_record( $lang, 'home' );
 	$model = afoideli_home_model( $lang );
 
 	$preload = $frame['head']['preload'];
