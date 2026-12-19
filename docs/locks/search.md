@@ -50,6 +50,9 @@ is read for the search.
 
 ## 2. How the page is laid out
 
+**Product choices (D-125).** Collection results open the collection without a save control. Keep saving on individual product cards.
+Build results from eligible records only, excluding retired tile fittings.
+
 **Interaction update (D-122).** Editing the header or menu query immediately clears the previous picks and their active option. Only the
 latest response can supply destinations. Keys used to compose a character leave the combobox alone. Keep
 the search field reachable while scrolling the phone panel.

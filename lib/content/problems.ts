@@ -17,10 +17,12 @@ export type ProblemRule =
   | "placeholder"
   | "gate-placeholder"
   | "gate-swatch"
+  | "gate-tile-trim"
   | "gate-published"
   | "gate-hidden"
   | "redirect"
   | "synonyms"
+  | "home"
   | "frame";
 
 export interface Problem {

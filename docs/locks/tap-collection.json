@@ -2,9 +2,9 @@
   "id": "tap-collection",
   "title": "Tap collection page",
   "state": "locked",
-  "version": 6,
+  "version": 7,
   "lockedOn": "2026-12-14",
-  "decision": "D-124",
+  "decision": "D-125",
   "specification": "docs/design/pages/TAP_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -173,12 +173,12 @@
     ]
   },
   "pins": {
-    "docs/locks/tap-collection.md": "b5baaec8dea03e4fb9374f0b796cdec05f5d6e28902397108a116d8305bf2ae3",
-    "docs/design/pages/TAP_COLLECTION.md": "1bf1220dc09fc4d7732b8f88b0af32c55e0b70a7726f60023f1ab3d28df890fa",
-    "web/wp-content/themes/afoideli/inc/tap-collection.php": "e90a139c46090563137bba3c9c54cc065cb8c24142ff8507223a1195590be60b",
-    "web/wp-content/themes/afoideli/views/tap-collection.php": "ca0ca709ec32b2e7e1a00845be308cadb72f56a4d2fcf2935e3754472f62acab",
-    "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "5501dc32609c49f4af6c314d0b4d342d2ce31fed2fecb8218f7b1d3ff4b0bf3d",
-    "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "4b3c787bafa6420c7e007b468dff8044e41d1cfee05ab90b0a7b7f6bf6ac34ce"
+    "docs/locks/tap-collection.md": "2bbabb065daf8dde827e2453724d46f941fb42729c5f8bf932bb74fba506cd1c",
+    "docs/design/pages/TAP_COLLECTION.md": "47d76474e3c89584623438b0e4797f8218c28c85f9cb8ff4e753b8e8eb2a0181",
+    "web/wp-content/themes/afoideli/inc/tap-collection.php": "62ac4cc3a13c42857975f278b7c526b9baf35aa7d771540e512b804df47ed41f",
+    "web/wp-content/themes/afoideli/views/tap-collection.php": "0183aee111e6ce0ba1d3bc5ee80a0ef6862752f960f9418b8019652971ea7c54",
+    "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "6da1b4d3ab1e9d7d4438f8c66b8a100ff12223a484f2aa98ca5478b5f5eec4c5",
+    "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "21e1a212f30a760d4a9e744a7d5aa38f28e63a16be21c36104523e1637cb2097"
   },
   "history": [
     {
@@ -216,6 +216,12 @@
       "date": "2026-12-19",
       "decision": "D-124",
       "note": "Finish-specific cards, quick views and saves"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-19",
+      "decision": "D-125",
+      "note": "Keep model actions and remove whole-collection actions and enquiry context."
     }
   ]
 }

@@ -1,5 +1,10 @@
 # The sanitary product page
 
+## Product choices (D-125)
+
+Keep the selection beside each part, including paired finishes. Save and request the configured product
+without repeating the selection above the actions or showing “About” chips in the form.
+
 ## Catalogue update (D-124)
 
 Keep measurements, selected finishes and use constraints near the product. Preserve a part selected before entry
@@ -103,9 +108,9 @@ saved, indexed or shown as a photograph. A tracing belongs to its picture: a new
 ## The selection follows
 
 The address (`history.replaceState`), the footer's other language, the saved item (the piece in its selection, its
-own photograph or sample as picture), the code, the request (a chip of the piece in its selection, replacing an older
-one, and a line naming the maker, the piece, its code, its selection and the files asked for, keeping what the visitor
-wrote) and a related piece's link, where that piece documents the same finishes (same id, same sample).
+own photograph or sample as picture), the code, the request (verified piece, finishes, code and requested files,
+separate from the visitor's message) and a related piece's link, where that piece documents
+the same finishes (same id, same sample).
 
 ## Search and publication
 

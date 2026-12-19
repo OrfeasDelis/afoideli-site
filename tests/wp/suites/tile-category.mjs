@@ -1,9 +1,31 @@
 // The tiles category on a real WordPress (docs/locks/tile-category.md, part 4): its workflow, its sequences, its
 // budgets (tests/wp/run.mjs runs it after 00-engine.mjs, which has imported the copy of content/).
-export default async function tileCategory({ check, wp, importAll, read, write, get, api, ids, tabCounts, lastMetric, manifest, crawl, budgets, gzipSync, join, unlinkSync, dir }) {
+export default async function tileCategory({ base, check, wp, importAll, read, write, get, api, ids, tabCounts, lastMetric, manifest, crawl, budgets, gzipSync, join, unlinkSync, dir }) {
   const before = manifest("tiles");
   const home = await get("/categories/tiles/");
   check("the tiles page counts every tile collection and product", JSON.stringify(tabCounts(home.html)) === JSON.stringify([before.collection.length, before.product.length]), `${tabCounts(home.html)} vs ${before.collection.length},${before.product.length}`);
+  // D-125 applies to both languages, including the fallback pack's old product routes.
+  for (const prefix of ["", "/en"]) {
+    const listing = await get(`${prefix}/categories/tiles/`);
+    const labels = [...listing.html.matchAll(/<button [^>]*role="tab"[^>]*>(.*?)<\/button>/gs)];
+    check(`${prefix}/tiles: the two view labels have no counts`, labels.length === 2 && labels.every(([, label]) => !/[0-9<]/.test(label)));
+    const collectionPanel = listing.html.match(/<section [^>]*id="collections"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    check(`${prefix}/tiles: collections link through without save buttons`, collectionPanel?.includes("/collections/") && !collectionPanel.includes("ad-savebtn"));
+    const slug = "ceramica-sant-agostino-lunaris";
+    const page = await get(`${prefix}/collections/${slug}/`);
+    const islands = JSON.parse(page.html.match(/id="afoideli-islands">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
+    const models = (islands.SaveToggle ?? []).map(({ item }) => item);
+    check(`${prefix}/Lunaris: browse without collection context or duplicate notes`, page.status === 200 && islands.LiveEnquiryForm?.[0]?.context?.length === 0 && !/site-enquiry__about|ad-chiprow|tc-notes|tc-advice|tc-summary|data-request="collection"/.test(page.html));
+    check(`${prefix}/Lunaris: keep specific article and sample actions`, page.html.includes('value="CSALUNWK12"') && page.html.includes('data-article-status role="status"') && page.html.includes('data-request="tile"') && page.html.includes("tc-save"));
+    check(`${prefix}/Lunaris: save the mosaic and decor, never a trim or whole collection`, models.every(({ kind }) => kind === "model") && ["mosaico", "lunaris-deco"].every((suffix) => models.some(({ id }) => id === slug + "-" + suffix)) && !/gradone|battiscopa/i.test(page.html));
+    for (const [product, parent] of [[slug + "-ang-gradone-120-dx", slug], ["florim-sensiterre-step", "florim-sensiterre"]]) {
+      const response = await fetch(`${base}${prefix}/products/${product}/`, { redirect: "manual" });
+      const target = new URL(response.headers.get("location") ?? "/", base).pathname;
+      check(`${prefix}/${product}: a retired piece redirects to the matching collection`, response.status === 301 && target === `${prefix}/collections/${parent}/`, `${response.status} ${target}`);
+      await response.body?.cancel();
+    }
+  }
+
   const untouched = await api("tile-category", { lang: "el", sub: "wood", views: "collection,product", limit: 24 });
 
   // ---------------------------------------------------------------------------- 2. an unseen maker, collection, product

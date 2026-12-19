@@ -1042,7 +1042,8 @@ function afoideli_family_band( $model ) {
 		'props'     => array(
 			'title'     => $title,
 			'type'      => $model['request'],
-			'context'   => array(
+			// A collection is a browsing page. Only a specific article, model or document can be attached.
+			'context'   => str_contains( $model['path'], '/collections/' ) ? array() : array(
 				array(
 					'id'    => $model['name'],
 					'label' => $model['name'],

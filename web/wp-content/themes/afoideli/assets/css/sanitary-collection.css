@@ -97,9 +97,6 @@ body:has(.ic-viewer[open]) { overflow: hidden; }
 .ic-intro { gap: var(--space-1); }
 .ic-story { min-width: 0; }
 .ic-story .type-brand-label { color: var(--color-text-primary); }
-.ic .ic-save { min-width: var(--size-touch); justify-content: center; }
-.ic .ic-save > .ad-icon { display: block; width: var(--size-icon); height: var(--size-icon); }
-.ic-save[aria-pressed=false] .ic-saved, .ic-save[aria-pressed=true] .ic-add { display: none; }
 .ic-title { display: flex; align-items: baseline; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-4); }
 .ic-title p { color: var(--color-text-secondary); }
 .ic-title h1 { font-size: var(--t-section); }

@@ -11,7 +11,8 @@ Target WCAG 2.2 AA, as part of each component, not a later pass.
 - Search is a combobox: up and down arrows move through results, Enter opens, Escape clears, and the result count is announced politely.
 - A skip link is the first focusable element, visible on focus, and jumps to `#main`.
 - Option groups are radio groups with roving tabindex and arrow keys.
-- Cards have one link, on the name, stretched over the card; the save toggle is a separate button with `aria-pressed`.
+- Stretch the name link over the card. Only a product may have a separate Save button with `aria-pressed`. Collection cards have a single focus stop (D-125).
+- Identify the selected article in its table row and announce changes in a live region. Keep duplicate choice text and enquiry chips out of the action row and the form (D-125).
 - Selected, unavailable and unknown states each have a cue that is not colour. Links are underlined.
 - Technical tables keep their structure on narrow screens and scroll inside a labelled region with the first column pinned. They never become cards.
 - Forms: every field has a visible label; optional fields say «(προαιρετικό)»; messages say how to fix the problem; on a failed submit the error summary takes focus and links to each field.

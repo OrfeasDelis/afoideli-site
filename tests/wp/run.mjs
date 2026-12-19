@@ -67,7 +67,8 @@ const ids = (html, panel) => {
   const section = html.match(new RegExp(`<section[^>]*id="${panel}"[\\s\\S]*?</section>`));
   return section ? [...section[0].matchAll(/<article[^>]*\bdata-id="([^"]+)"/g)].map((match) => match[1]) : [];
 };
-const tabCounts = (html) => [...html.matchAll(/role="tab"[^>]*>[^<]*<span[^>]*>(\d+)<\/span>/g)].map((match) => Number(match[1]));
+// The tab labels stay short. Their corresponding panels carry the totals for paging.
+const tabCounts = (html) => [...html.matchAll(/<section\b[^>]*\bid="(?:collections|products)"[^>]*\bdata-total="(\d+)"/g)].map((match) => Number(match[1]));
 const lastMetric = (uri) => {
   const lines = existsSync(metrics) ? readFileSync(metrics, "utf8").trim().split("\n").reverse() : [];
   for (const line of lines) {

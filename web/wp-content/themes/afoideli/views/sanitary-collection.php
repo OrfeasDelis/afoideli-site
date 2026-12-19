@@ -91,7 +91,6 @@ endforeach;
 	<section class="ic-story" aria-labelledby="collection-title">
 		<div class="ic-line">
 			<p class="type-brand-label"><a href="<?php echo esc_url( afoideli_url( $afoideli_scm['brand']['path'] ) ); ?>"><?php echo esc_html( $afoideli_scm['brand']['name'] ); ?></a></p>
-			<button type="button" class="ad-btn ad-btn--secondary ic-save site-savebtn" data-afd="SaveToggle" data-afd-i="0" aria-pressed="false" hidden><span hidden></span><span class="ic-add"><?php echo esc_html( $afoideli_scl['save'] ); ?></span><span class="ic-saved"><?php echo esc_html( $afoideli_scl['saved'] ); ?></span><span class="ad-sr"> <?php echo esc_html( $afoideli_scm['name'] ); ?></span><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13"></path></svg></button>
 		</div>
 		<div class="ic-title"><h1 class="type-h1" id="collection-title"><?php echo esc_html( $afoideli_scm['name'] ); ?></h1><?php if ( null !== $afoideli_scm['designer'] ) : ?><p class="type-body-sm"><?php echo esc_html( $afoideli_scl['design'] . ' · ' . $afoideli_scm['designer']['value'] ); ?></p><?php endif; ?></div>
 <?php if ( array() !== $afoideli_scm['rows'] ) : ?>
@@ -110,7 +109,7 @@ endforeach;
 	<?php endforeach; ?>
 		</div>
 <?php endif; ?>
-		<div class="ic-links"><a href="#enquiry" class="ad-btn" data-ask><?php echo esc_html( $afoideli_scl['enquire'] ); ?></a>
+		<div class="ic-links">
 			<a class="ad-btn ad-btn--secondary" data-compare href="<?php echo esc_url( afoideli_url( $afoideli_scm['base'] ) ); ?>"><?php echo esc_html( $afoideli_scl['all_sanitary'] ); ?></a></div>
 	</section>
 </div>

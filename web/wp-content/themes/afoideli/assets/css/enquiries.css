@@ -24,13 +24,4 @@
   background: transparent;
   cursor: pointer;
 }
-.ad-form .ad-intent, .ad-form .ad-fieldset, .ad-form .ad-chiprow,
-.ad-form .ad-chiprow li { min-width: 0; max-width: 100%; }
-.ad-form .ad-chip--context {
-  max-width: 100%;
-  min-height: 44px;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  text-align: start;
-}
-.ad-form .ad-chip--context svg { flex: none; }
+.ad-form .ad-intent, .ad-form .ad-fieldset { min-width: 0; max-width: 100%; }

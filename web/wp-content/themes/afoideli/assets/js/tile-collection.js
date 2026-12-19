@@ -10,7 +10,7 @@
  *     article's radio button (data-picture, data-picture-alt), else the colour's swatch; hidden while a new one loads
  *     (D-038);
  *   - the size tables in the one-colour view, the comparison of every colour with its size filter;
- *   - the selection line, the notice when a change of colour moves the size or thickness, Reset;
+ *   - an accessible announcement of the selection, the notice when a change of colour moves the size or thickness, Reset;
  *   - the selection in the page's address and in the language links, with the site's short keys: col, sur, cod for an
  *     article, siz and thk for a size and a thickness (keys the server prints into the page), doc for a file;
  *   - handing a chosen article, a question for a missing cell or a request for a file to the theme's request band
@@ -151,7 +151,7 @@
 
   // ---------------------------------------------------------------------------------------------- the request band
 
-  /** Hands a request to the theme's band: its type and what it carries, as chips of «Σχετικά με». */
+  /** Hands a request to the theme's band: its type and what it carries, including its article or document. */
   function prefill(type, context) {
     const enquiry = site().enquiry;
     if (enquiry && typeof enquiry.prefill === "function") enquiry.prefill({ type, context, focus: true });
@@ -185,7 +185,7 @@
     const back = one(".tc-back", range);
     const reset = one(".tc-reset", range);
     const order = one(".tc-order", range);
-    const summary = one(".tc-summary", range);
+    const summary = one("[data-article-status]", range);
     const save = one(".tc-save", range);
     const notice = one(".tc-changed", range);
     const toneTitle = one("#tone-title", range);
@@ -352,7 +352,7 @@
       }
     }
 
-    /** After a change: Reset, the line, the saved list, the address and the language links. */
+    /** After a change: Reset, the announcement, the saved list, the address and the language links. */
     function settle(record) {
       if (reset !== null) reset.hidden = initial !== null ? selected === initial : colour === startColour;
       if (order !== null) order.hidden = selected === null;
@@ -597,7 +597,7 @@
         }).toString();
         context.push({ id: "choice:" + (range ? range.dataset.collection : path) + "-" + query, label: name + " · " + (link.dataset.question || "") + "?", href: itemHref(query) });
       }
-      prefill(kind === "tile" || kind === "collection" ? "samples" : "info", context);
+      prefill(kind === "tile" ? link.dataset.type : "info", context);
     });
   }
 })();

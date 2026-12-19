@@ -763,10 +763,8 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 			'request' => 'info',
 		)
 	);
-	// The page's chip names the product as the email does («Fantini Nostromo 5002E013B+4400M111A»); the title asks about
-	// the collection (D-086).
-	$chip                                  = implode( ' ', array_filter( array( $brand['name'], null !== $coll ? $coll['name'] : '', $name ), 'strlen' ) );
-	$band['chip']                          = $chip;
+	// The product reference travels with the selected finish in the request.
+	$chip = implode( ' ', array_filter( array( $brand['name'], null !== $coll ? $coll['name'] : '', $name ), 'strlen' ) );
 	$band['props']['context'][0]['id']    = $chip;
 	$band['props']['context'][0]['label'] = $chip;
 	$model['chip']                         = $chip;

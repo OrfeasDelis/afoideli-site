@@ -11,43 +11,12 @@ import { isLocalized, walk } from "@/lib/content/integrity/walk";
 import { formatPath } from "@/lib/content/problems";
 import type { Collection, HomePage, Product } from "@/lib/content/schemas";
 import { createMemorySource } from "@/lib/content/sources/memory";
-import { readSeed } from "./seed-files";
+import { redirectsIn } from "@/lib/content/redirects";
+import { CONTENT_DIR, readSeed } from "./seed-files";
 import type { Seed } from "./seed-files";
 
 /** The seed's eight page records: every page key but privacy, which has no record until the owner's notice exists. */
 const SEED_PAGE_KEYS = PAGE_KEYS.filter((key) => key !== "privacy");
-
-/** Where the demo dataset's six Pierre Vive decor pages lead: retired, because the collection is its maker's record. */
-const PIERRE_VIVE_DECOR_REDIRECTS = [
-  ...[
-    ["vestige", "kronos-pierre-vive-vestige"],
-    ["collage", "kronos-pierre-vive-collage-a-b"],
-    ["trace-mix", "kronos-pierre-vive-trace-mix"],
-    ["papillon", "kronos-pierre-vive-papillon"],
-    ["mosaico-35x15", "kronos-pierre-vive-mosaico-3-5x15"],
-  ].flatMap(([old, record]) => [
-    { from: `/products/pierre-vive-${old}`, to: `/products/${record}` },
-    { from: `/en/products/pierre-vive-${old}`, to: `/en/products/${record}` },
-  ]),
-  { from: "/products/pierre-vive-mosaico-3x3", to: "/collections/kronos-pierre-vive" },
-  { from: "/en/products/pierre-vive-mosaico-3x3", to: "/en/collections/kronos-pierre-vive" },
-];
-
-/** The demo collections' and the retired kitchen's former addresses: the list holds every redirect, in one place. */
-const RETIRED_DEMO_REDIRECTS = [
-  ...[
-    ["kore", "kronos-kore"],
-    ["giant", "kronos-giant"],
-    ["crush", "kronos-crush"],
-    ["pierre-vive", "kronos-pierre-vive"],
-    ["sensiterre", "florim-sensiterre"],
-  ].flatMap(([old, record]) => [
-    { from: `/collections/${old}`, to: `/collections/${record}` },
-    { from: `/en/collections/${old}`, to: `/en/collections/${record}` },
-  ]),
-  { from: "/kitchens/kover-kitchen-outdoor", to: "/categories/kitchens" },
-  { from: "/en/kitchens/kover-kitchen-outdoor", to: "/en/categories/kitchens" },
-];
 
 const BRANDS = ["brand-a", "brand-b", "brand-c"] as const;
 
@@ -160,12 +129,8 @@ function home(): HomePage {
 describe("the seed's files", () => {
   it("are the site's own files, the placeholder records in their counts, the showrooms and the stories, with the site's redirects", () => {
     expect(Object.keys(seed.files).sort()).toEqual([...FILES].sort());
-    expect(seed.files["site/redirects.json"]).toEqual([
-      { from: "/collections/decor-walther-accessories", to: "/categories/accessories" },
-      { from: "/en/collections/decor-walther-accessories", to: "/en/categories/accessories" },
-      ...PIERRE_VIVE_DECOR_REDIRECTS,
-      ...RETIRED_DEMO_REDIRECTS,
-    ]);
+    // redirects.test.ts checks every destination. The seed must carry the complete live list.
+    expect(seed.files["site/redirects.json"]).toEqual(redirectsIn(CONTENT_DIR));
   });
 
   it("write each placeholder of a record in Greek and in English, so a page in the wrong language shows", () => {

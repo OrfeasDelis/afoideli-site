@@ -133,7 +133,7 @@ endforeach;
 		</dialog>
 	</figure>
 <?php if ( $afoideli_spm['parted'] ) : ?>
-	<div class="mobile-selection sp-finish-links type-caption">
+	<div class="sp-finish-links type-caption">
 	<?php foreach ( $afoideli_spm['palettes'] as $afoideli_spp => $afoideli_sppal ) : ?>
 		<a href="#part-<?php echo esc_attr( $afoideli_sppal['part'] ); ?>">
 			<span class="sp-sample" hidden></span>

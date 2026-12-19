@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Tile collection page",
   "state": "locked",
-  "version": 11,
+  "version": 12,
   "lockedOn": "2026-12-13",
-  "decision": "D-124",
+  "decision": "D-125",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -224,13 +224,13 @@
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "2551bed8c31b5e90eeeb0ce5a4d51d7dcfe81d820fd95d5db263c2432b3f892a",
-    "docs/design/pages/TILE_COLLECTION.md": "4cbbfae680d347903a92dc3af5b27bc97f0e605c78cdcc62f0de16cc0147dd98",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "4202c3486e11c0103f9e88aebeb201a53ceb4afbb5411c37bc2e40b30e90e7ba",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "5b9aa5433ffb2852a6a49c5ccf648f901daccc2b0b0c2d43ce4ae4be00843550",
-    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "ee80a079916f5afbbb0a1870cd9a9400e423e0c555e3423994fb6ad0612cb30d",
-    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "af8ab175247c36789fbb97735cc0fe87efa770833daf7cd914f2676f0e9855d9",
-    "web/wp-content/themes/afoideli/inc/family.php": "df6dcf085ce89d5e32310cac1997d19e115fdb99e5c7b2d48d09a8a5546f2548"
+    "docs/locks/tile-collection.md": "d2613262e7065bfd04542c57615b4ea0aabc8a63c14899f5580b210b459864cf",
+    "docs/design/pages/TILE_COLLECTION.md": "df10afcdf3349338cef8b11fbc22065883cab31f8e8d20e72b1bdca195c14fe4",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "9438b55d1c18b3710ba46d04740d5953331f7daad3fd0083456b526a55c50b2e",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "9d55757be4a0af8f888429b5317e9d8d0a49155391a022a06a2c74d86f6dd356",
+    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "915bfc85e7c0f3eacb28645cf2e046226ecc320d7c6339244ba79ef29f29f55d",
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "d0bcd5f4ff0704d34309843294764cb1cb7072dcf0d5b26c49c73de63c1ab1b2",
+    "web/wp-content/themes/afoideli/inc/family.php": "1a7db11939d753405ff6731632dba03f4c187b7d46b3f74ee78d6fc4012ad284"
   },
   "history": [
     {
@@ -298,6 +298,12 @@
       "date": "2026-12-19",
       "decision": "D-124",
       "note": "Carry selected articles to the list and into an enquiry"
+    },
+    {
+      "version": 12,
+      "date": "2026-12-19",
+      "decision": "D-125",
+      "note": "Keep labelled facts, product saves and article actions. Remove duplicate lines, advice, special pieces and collection actions."
     }
   ]
 }

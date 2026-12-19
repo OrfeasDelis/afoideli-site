@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-18",
-  "decision": "D-124",
+  "decision": "D-125",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -33,7 +33,10 @@
       "web/wp-content/themes/afoideli/assets/js/listing.js",
       "web/wp-content/themes/afoideli/inc/enquiry/mail.php",
       "web/wp-content/themes/afoideli/inc/enquiry/rules.php",
-      "web/wp-content/themes/afoideli/inc/enquiry/site.php"
+      "web/wp-content/themes/afoideli/inc/enquiry/site.php",
+      "web/wp-content/themes/afoideli/views/enquiry-band.php",
+      "web/wp-content/themes/afoideli/assets/css/contact.css",
+      "web/wp-content/themes/afoideli/inc/router.php"
     ],
     "slots": []
   },
@@ -71,33 +74,36 @@
     ]
   },
   "pins": {
-    "docs/locks/frame.md": "97138976b2af3620d62b77ab1422e52ab236f73d7cf25d88312c6c09c02d9571",
-    "docs/design/pages/FRAME.md": "7f346e7a09d96614d965149c8a8020812ca56c14a0baddb5072ac22382b1cde3",
+    "docs/locks/frame.md": "a25c14406da3d21d26cc151e8d8f4a460265dda6c25236522c5816daf8112616",
+    "docs/design/pages/FRAME.md": "acc5b6ab38956ca0a9e232e78bacbf30f289e728c1cc34dd4909e85a3d28ddce",
     "web/wp-content/themes/afoideli/views/frame-header.php": "6b55096a3fba60619d7ae1b3ce99e283cd09641251c067c4f3bf7e94e6634f42",
     "web/wp-content/themes/afoideli/views/frame-footer.php": "a8f806bd0d0da3ab0110a54b129f49a605c27e7e9f73a4a8baf6efa3d7fd5188",
     "web/wp-content/themes/afoideli/inc/frame.php": "37e36f3df00169bbfbf75a008762e96fac8bcd69a7ca8d9793f3fc19b0b6113f",
-    "web/wp-content/themes/afoideli/assets/css/menu.css": "d975ab6b43946b32d56b63ac3708ac594c9759a038c9eda1d1ec98e83d575fa0",
-    "web/wp-content/themes/afoideli/assets/js/core.js": "c401c830c4d4900d8c148603459daa109d2a813e59bc28b3e27fc16d627facc8",
+    "web/wp-content/themes/afoideli/assets/css/menu.css": "8e75f1443d9c783675a9418275103d453637b63575bd74c02b5aa252af9aba8d",
+    "web/wp-content/themes/afoideli/assets/js/core.js": "d359528c1f9673adcbb66cdad587204b21c1ce1dd39e6d265539657b0f44931e",
     "web/wp-content/plugins/afoideli-core/inc/frame.php": "b9a9f7a847928eaa2eb937530964d78a92984cda551bda60edad4d6a85e91b07",
     "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "47651181acae31bae09e908d4ea477cd81ec1af2ae35ca819967f4df99f7b335",
     "web/wp-content/themes/afoideli/views/home.php": "00b1c956bd152f810f443d87e4992a61a2404bd3eed05e02b9e6c0e412db36bf",
     "web/wp-content/themes/afoideli/inc/home.php": "bf2f6c76bada8c193c03f45396012e7d10b1c853ab2c85211df767dda75c2fcf",
     "web/wp-content/themes/afoideli/assets/css/home.css": "d28ef1c68f4084b78a3d8d11edc47d7d0aebc2de549aab576cc45655e831b292",
     "web/wp-content/themes/afoideli/assets/js/home.js": "c3dd694a8aced1c957a1894e261fb137741e9f0a47c9c55a5cdefc1d0a275c12",
-    "web/wp-content/themes/afoideli/assets/css/catalogue.css": "55d43279bd005b9d9a132d7c7bc618f6ad1af3805f5d0be6e8409afd9ae797b9",
-    "web/wp-content/themes/afoideli/inc/pack.php": "aadbd371e3c1ebe82c1fecd6927bb8ba5d36c209ade80d7756534aff15b46368",
+    "web/wp-content/themes/afoideli/assets/css/catalogue.css": "46c8874ba845f4ada5f387016f81242dccfd1d21bd4479e0a1475abeb4479f03",
+    "web/wp-content/themes/afoideli/inc/pack.php": "04c21e158c5a5f81992f29d5bad196dcce4495e594265d8efb97e7caa903f26f",
     "web/wp-content/themes/afoideli/inc/enqueue.php": "d6d3c85c155212398f4c80ca9a4b7ded88e4e9b0cf22c3acd0d58f8a8094d92a",
     "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "16cd63f749eda4b717057d4d7b871f9843dba0f8028c40d4efc1028afc98dd07",
     "web/wp-content/plugins/afoideli-core/inc/listing/values.php": "097c8660981f258857b8e2c7c7215af9c398d2163fab124b94895946fd2f07b3",
     "web/wp-content/plugins/afoideli-core/inc/listing-build.php": "d22673477a4b11771e54fee81062fcda4820827227e98fc268e7a536be4c224b",
     "web/wp-content/plugins/afoideli-core/inc/listing.php": "5e19b90843e8c1e5d60a3cdac9b7fd1b16d8fed92247d14199e981afc1210b85",
-    "web/wp-content/themes/afoideli/assets/css/enquiries.css": "587e0ddca6c2c0ee4dd96f21f1e837480d11f0d5ee4b91ac1b35dfc714c4f472",
-    "web/wp-content/themes/afoideli/assets/css/legacy-catalogue.css": "eba338155ff0488fb80e28be0ac659aeee4f5af2de3e60303d77f1213e1133ab",
-    "web/wp-content/themes/afoideli/assets/js/enquiry-form.js": "7d79eceec7954d21e71de0b9b8aeb9e20f6dd0bed73df984fdb666b6b0500e63",
+    "web/wp-content/themes/afoideli/assets/css/enquiries.css": "819c03d2e06e75bef03b49ef38713faad4a1a996e152ad85bb2372ece249aeb3",
+    "web/wp-content/themes/afoideli/assets/css/legacy-catalogue.css": "8e08fd3975e167bd744004f42c8dca289634b6294d4edcf53f1b10666fe71727",
+    "web/wp-content/themes/afoideli/assets/js/enquiry-form.js": "aa3773653edce02dccf0b73fdd68f961693c97ae5178e606a5dcd8b68c6a053d",
     "web/wp-content/themes/afoideli/assets/js/listing.js": "de74f8620e632ed2ac63db09cd96adb1af09ce315b3c8ab058747d7eeb167dac",
     "web/wp-content/themes/afoideli/inc/enquiry/mail.php": "d12adadba63213effb80f8a5920bc5ab59af9ab3a3b7f891defe1fc08fb3e7bf",
     "web/wp-content/themes/afoideli/inc/enquiry/rules.php": "3b65bb04eea66695fc47c6566e92911a42e1ed5b3f9e60ed929369ccff5ee33e",
-    "web/wp-content/themes/afoideli/inc/enquiry/site.php": "9a993e714a4d661774b44487bd94c4252fad7ee8c7f0b10d8e844165f3070dce"
+    "web/wp-content/themes/afoideli/inc/enquiry/site.php": "8a2b41fe2af02415d8d5c2b0fd7227b376a1de2e96f76dde001f42e2a7d2d4a9",
+    "web/wp-content/themes/afoideli/views/enquiry-band.php": "87ee62b62fe4405afd52ee1f779a10fc5a82590645f6d194467b87d1ae405cc6",
+    "web/wp-content/themes/afoideli/assets/css/contact.css": "324c6adb9ea5138177f01c15712aaa814963aa2db1cc466e3fa3a62300cd9096",
+    "web/wp-content/themes/afoideli/inc/router.php": "7a4606ad45b4429270f034feab6d609e7cb7a87405bad2d60bdf02ec43eb2118"
   },
   "history": [
     {
@@ -129,6 +135,12 @@
       "date": "2026-12-19",
       "decision": "D-124",
       "note": "Simpler navigation, home, catalogue controls, grouped saves and enquiries"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-19",
+      "decision": "D-125",
+      "note": "Keep list entries and request attachments product-specific, remove About chips and handle retired legacy routes."
     }
   ]
 }

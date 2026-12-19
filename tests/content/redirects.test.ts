@@ -2,11 +2,12 @@
 // website, www.afoideli.gr, or a retired address of this site) and the page that takes its place. An entry matches its
 // path exactly as written, escaped or not; an entry whose address holds a query matches that query alone, and one
 // without matches the path whatever the query. The file is optional, and an invalid one is refused, naming it.
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { redirectTable, redirectsIn } from "@/lib/content/redirects";
+import { CONTENT_DIR } from "./seed-files";
 
 /** Where the demo dataset's six Pierre Vive decor pages lead: retired, because the collection is its maker's record. */
 const PIERRE_VIVE_DECOR_REDIRECTS = [
@@ -114,13 +115,35 @@ describe("redirectsIn", () => {
     expect(() => redirectsIn(write("not json"))).toThrow(/site\/redirects\.json/u);
   });
 
-  it("reads the redirects of the real content/: Decor Walther's accessories address, Pierre Vive's decors and the demo's collections", () => {
+  it("preserves existing redirects and sends both addresses of every retired tile trim to its collection", () => {
     root = mkdtempSync(join(tmpdir(), "redirects-"));
-    expect(redirectsIn(join(import.meta.dirname, "..", "..", "content"))).toEqual([
+    const original = [
       { from: "/collections/decor-walther-accessories", to: "/categories/accessories" },
       { from: "/en/collections/decor-walther-accessories", to: "/en/categories/accessories" },
       ...PIERRE_VIVE_DECOR_REDIRECTS,
       ...RETIRED_DEMO_REDIRECTS,
-    ]);
+    ];
+    const redirects = redirectsIn(CONTENT_DIR);
+    expect(redirects.slice(0, original.length)).toEqual(original);
+
+    // Every removed tile piece has a pair of addresses. Both lead directly to its
+    // own collection. No redirect may mask a product that still has a record.
+    const retired = redirects.slice(original.length);
+    const lookup = redirectTable(retired);
+    const greek = retired.filter(({ from }) => from.startsWith("/products/"));
+    expect(retired).toHaveLength(388);
+    expect(greek).toHaveLength(194);
+    expect(new Set(greek.map(({ from }) => from)).size).toBe(194);
+    expect(new Set(greek.map(({ to }) => to)).size).toBe(88);
+    for (const { from, to } of greek) {
+      expect(to).toMatch(/^\/collections\/[a-z0-9-]+$/);
+      const collection = to.slice("/collections/".length);
+      expect(from).toMatch(/^\/products\/[a-z0-9-]+$/);
+      expect(from.startsWith(`/products/${collection}-`), from).toBe(true);
+      expect(from).toMatch(/-(?:gradone|battiscopa|step|skirting-board|l-shaped-element|edge)(?:-|$)/);
+      expect(existsSync(join(CONTENT_DIR, from + ".json")), from).toBe(false);
+      expect(existsSync(join(CONTENT_DIR, to + ".json")), to).toBe(true);
+      expect(lookup.lookup("/en" + from, "?utm_source=test"), from).toBe("/en" + to);
+    }
   });
 });

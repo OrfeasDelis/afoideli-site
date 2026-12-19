@@ -775,7 +775,23 @@
 
   const savedLib = AFD.lib.savedList;
   const store = savedLib && savedLib.savedList ? savedLib.savedList : null;
-  const savedItems = () => (store === null ? [] : store.getSnapshot());
+  // Older lists and share links can contain whole collections or retired tile trims.
+  // Limit the migration to the old catalogue slugs. Keep product configurations hosted on a collection page.
+  function productItem({ kind, href }) {
+    if (kind === "collection" || !catalogueHref(href)) return false;
+    const url = new URL(href, w.location.origin);
+    const path = url.pathname.replace(/^\/en\//u, "/").replace(/\/$/u, "");
+    if (path.startsWith("/collections/")) {
+      return !!url.searchParams.get("cod") || !!url.searchParams.get("m") || !!url.searchParams.get("t")
+        || (path === "/collections/scavolini-poetica" && /^#scavolini-poetica-\d+(?:-\d+)?$/u.test(url.hash));
+    }
+    const slug = path.slice("/products/".length);
+    return !/^ceramica-sant-agostino-lunaris-(?:ang-gradone-120-(?:dx|sx)|gradone-120|battiscopa-60)$/u.test(slug)
+      && !/^(?:kronos-pierre-vive|provenza-fornace-provenza)-battiscopa$/u.test(slug)
+      && !/^florim-.+-(?:step|l-shaped-element|skirting-board(?:-[69]-mm|-4-6x(?:60|80))?)$/u.test(slug)
+      && !/^wow-design-.+-edge(?:-corner|-xl|-nakama|-hm-1-1x(?:15|25|30)cm)?$/u.test(slug);
+  }
+  const savedItems = () => (store === null ? [] : store.getSnapshot().filter(productItem));
   const savedRenderers = new Set();
   function renderSaved() {
     for (const render of savedRenderers) render(savedItems());
@@ -921,6 +937,11 @@
   /** Makes a button a save toggle of `props` ({ item, variant? }): pack toggles at start, others (search page) later. */
   function saveToggle(button, props) {
     if (!(button instanceof HTMLElement) || props === null || typeof props !== "object" || props.item === null || typeof props.item !== "object") return;
+    if (!productItem(props.item)) {
+      toggles.delete(button);
+      button.remove();
+      return;
+    }
     // A picture is optional in storage. PHP records without one may have an explicit null instead.
     if (props.item.image === null || props.item.image === "") props = { ...props, item: { ...props.item, image: undefined } };
     // Older collection templates supply a bookmark. Use the same mark for any visible save icon.
@@ -928,7 +949,6 @@
       button.querySelector(":scope > .ad-icon")?.replaceWith(icon("plus"));
     }
     toggles.set(button, props);
-    if (button.parentElement?.classList.contains("mobile-actions")) describeSelection(button.parentElement);
     setAttr(button, "aria-description", props.item.sel || null);
     const items = savedItems();
     if (items.length > 0 || button.getAttribute("aria-pressed") === "true") renderToggle(button, props, items);
@@ -1500,13 +1520,14 @@
       const bytes = w.atob(fragment.slice(shareStart.length).replaceAll("_", "/").replaceAll("-", "+"));
       const rows = JSON.parse(decodeURIComponent(Array.from(bytes, c => "%" + c.charCodeAt(0).toString(16).padStart(2, "0")).join("")));
       if (!Array.isArray(rows) || !rows.length || rows.length > 150) return null;
-      return rows.map(([href, brand, name, sel, image, samples, number]) => {
+      const products = rows.map(([href, brand, name, sel, image, samples, number]) => {
         if (!catalogueHref(href) || ![brand, name, sel].every(value => typeof value === "string" && value.length < 700 &&
             !/[\p{Cc}\p{Cf}]/u.test(value)) || !name.trim() || !Number.isInteger(number) || number < 0 ||
             number > rows.length || !Array.isArray(samples)) throw new Error("Invalid shortlist");
         const room = number ? listText("Ομάδα ", "Group ") + number : "";
         return { href, brand, name, sel, image: samplePath(image), samples: samples.slice(0, 3).map(samplePath).filter(Boolean), room };
-      });
+      }).filter(productItem);
+      return products.length ? products : null;
     } catch { return null; }
   }
 
@@ -1741,13 +1762,13 @@
     const save = sheet.querySelector(".sp-save, .tp-save, .ps-save, .fb-product-action [data-afd=SaveToggle], .tc-save");
     const ask = sheet.querySelector(".sp-actions > a[data-request], .tp-ask, .ps-request, .fb-product-action > a.ad-btn--primary, a[data-request=tile]");
     if (!save || !ask || save.hidden) return;
-    const range = sheet.matches(".tc-order");
     const phone = w.matchMedia("(max-width: 760px)");
     const label = save.getAttribute("aria-label");
     const add = h("span", { class: "mobile-add" }, icon("plus"), LANG === "en" ? "Add to list" : "Προσθήκη στη λίστα");
     const kept = h("span", { class: "mobile-in-list" }, icon("check"), LANG === "en" ? "In your list" : "Στη λίστα");
     const bar = h("div", { class: "mobile-actions type-label" });
-    const selection = sheet.querySelector(".sp-finish-links") || h("span", { class: "mobile-selection type-caption ad-tech", "aria-hidden": "true" });
+    // Paired finish links are interactive. Plain readouts stay with their controls in the sheet.
+    const selection = sheet.querySelector(".sp-finish-links");
     const selectionAt = d.createComment("finishes");
     const saveAt = d.createComment("save");
     const askAt = d.createComment("enquiry");
@@ -1760,21 +1781,22 @@
         ask.before(askAt);
         save.removeAttribute("aria-label");
         save.append(add, kept);
-        if (selection.isConnected) selection.before(selectionAt);
-        if (!range) bar.append(selection);
+        if (selection) {
+          selection.before(selectionAt);
+          bar.append(selection);
+        }
         bar.append(save, ask);
         sheet.append(bar);
-        describeSelection(bar);
       } else if (bar.isConnected) {
         saveAt.replaceWith(save);
         askAt.replaceWith(ask);
-        selectionAt.replaceWith(selection);
+        if (selection) selectionAt.replaceWith(selection);
         add.remove();
         kept.remove();
         setAttr(save, "aria-label", label);
         bar.remove();
       }
-      if (focused === ask || focused === save || selection.contains(focused)) {
+      if (focused === ask || focused === save || selection?.contains(focused)) {
         focused.focus({ preventScroll: true });
         if (keyboard) focused.scrollIntoView({ block: "nearest", behavior: "instant" });
       }
@@ -1782,17 +1804,6 @@
 
     layout();
     phone.addEventListener("change", layout);
-  }
-
-  /** Read the same labelled values the family just set, including restores and changes from Compare. */
-  function describeSelection(bar) {
-    const line = bar.querySelector(".mobile-selection");
-    if (!line || line.matches(".sp-finish-links")) return; // A range or a paired finish has its own summary.
-    const read = selector => Array.from(bar.parentElement.querySelectorAll(selector), node => node.textContent.trim()).filter(Boolean);
-    const finishes = read(".sp-current, .tp-picked, .ps-current, .ps-code");
-    const references = read(".tp-outer dd, .tp-built dd").join(" + ");
-    if (references) finishes.push(references);
-    line.textContent = finishes.join(" · ");
   }
 
   function initFooter() {

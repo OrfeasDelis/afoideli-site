@@ -8,14 +8,13 @@ const cards = (html, panel) => {
   const section = html.match(new RegExp(`<section id="${panel}"[\\s\\S]*?</section>`));
   return section ? [...section[0].matchAll(/<article[\s\S]*?<h3 class="ad-card__name"><a href="[^"]*\/(?:collections|products)\/([^"/]+)\/?"/g)].map((match) => match[1]) : [];
 };
-const tabs = (html) => [...html.matchAll(/role="tab"[^>]*>[^<]*<span[^>]*>(\d+)<\/span>/g)].map((match) => Number(match[1]));
 const choices = (html, name) => Object.fromEntries([...html.matchAll(new RegExp(`name="${name}" value="(\\d+)"><span>([^<]*)<`, "g"))].map((match) => [match[2], match[1]]));
 const uses = (html) => Object.fromEntries([...html.matchAll(/data-use="([^"]+)" data-choice="(\d+)"/g)].map((match) => [match[1], match[2]]));
 
-export default async function tapCategory({ check, wp, importAll, read, write, get, api, lastMetric, manifest, budgets, gzipSync, join, unlinkSync, dir }) {
+export default async function tapCategory({ check, wp, importAll, read, write, get, api, tabCounts, lastMetric, manifest, budgets, gzipSync, join, unlinkSync, dir }) {
   const before = manifest("taps");
   const home = await get("/categories/taps/");
-  check("the taps page counts every tap collection and product", JSON.stringify(tabs(home.html)) === JSON.stringify([before.collection.length, before.product.length]), `${tabs(home.html)} vs ${before.collection.length},${before.product.length}`);
+  check("the taps page counts every tap collection and product", JSON.stringify(tabCounts(home.html)) === JSON.stringify([before.collection.length, before.product.length]), `${tabCounts(home.html)} vs ${before.collection.length},${before.product.length}`);
 
   // Every list of a page, by its plain links, without script.
   const crawl = async (path, panel) => {
@@ -51,7 +50,7 @@ export default async function tapCategory({ check, wp, importAll, read, write, g
   for (const lang of ["el", "en"]) {
     const prefix = lang === "en" ? "/en" : "";
     const page = await get(`${prefix}/categories/taps/`);
-    check(`${lang}: the counts rise by one collection and two products, with no purge by hand`, JSON.stringify(tabs(page.html)) === JSON.stringify([before.collection.length + 1, before.product.length + 2]), String(tabs(page.html)));
+    check(`${lang}: the counts rise by one collection and two products, with no purge by hand`, JSON.stringify(tabCounts(page.html)) === JSON.stringify([before.collection.length + 1, before.product.length + 2]), String(tabCounts(page.html)));
     check(`${lang}: the sentence and the description name the new maker`, /<meta name="description" content="[^"]*ZZ Test Tapmaker/.test(page.html) && /ZZ Test Tapmaker<\/a>|ZZ Test Tapmaker[ .,]/.test(page.html));
     const maker = choices(page.html, "maker")["ZZ Test Tapmaker"];
     check(`${lang}: the maker is a choice of the filter`, Boolean(maker));
@@ -62,6 +61,10 @@ export default async function tapCategory({ check, wp, importAll, read, write, g
     check(`${lang}: the collection is a choice of the collection list`, Boolean(set));
     const bySet = await api("tap-category", { lang, views: "collection,product", set: set?.id ?? 0 });
     check(`${lang}: the collection gives its one product`, bySet.totals?.collection === 1 && bySet.totals?.product === 1 && /zz-test-tapmaker-onda-uno/.test(bySet.views.product.html), JSON.stringify(bySet.totals));
+    check(`${lang}: a filtered collection only links, its product has a working save index`,
+      !/SaveToggle|tcat-saves/.test(bySet.views.collection.html) &&
+      /data-afd="SaveToggle" data-afd-i="0"/.test(bySet.views.product.html) &&
+      JSON.parse(bySet.views.product.html.match(/class="tcat-saves">([\s\S]*?)<\/script>/)?.[1] ?? "[]")[0]?.item?.id === "zz-test-tapmaker-onda-uno");
     const byCode = await api("tap-category", { lang, views: "collection,product", q: "zzt77a" });
     check(`${lang}: its code is found however it is typed`, byCode.totals?.product === 1 && /ZZT 77\/A/.test(byCode.views.product.html), JSON.stringify(byCode.totals));
     const loose = await api("tap-category", { lang, views: "collection,product", q: "ZZT 88" });
@@ -138,7 +141,7 @@ export default async function tapCategory({ check, wp, importAll, read, write, g
   check("an import alone retires nothing", /no longer in content/.test(fifth.out) && (await api("tap-category", { lang: "el", views: "product", q: "ZZT 88" })).totals.product === 1);
   const retired = wp(["afd", "retire", `--dir=${dir}`]);
   check("wp afd retire retires the two and builds the listings", retired.ok && /2 record\(s\) retired/.test(retired.out) && /tap-category: build \d+ published/.test(retired.out), retired.out.slice(-400));
-  check("the retired products are gone from the lists, the counts and the search", (await api("tap-category", { lang: "en", views: "product", q: "zzt" })).totals.product === 0 && tabs((await get("/categories/taps/")).html)[1] === before.product.length);
+  check("the retired products are gone from the lists, the counts and the search", (await api("tap-category", { lang: "en", views: "product", q: "zzt" })).totals.product === 0 && tabCounts((await get("/categories/taps/")).html)[1] === before.product.length);
   check("the collection with no product left still shows, counting none", /zz-test-tapmaker-onda[\s\S]*?<li>0 προϊόντα<\/li>/.test((await get("/categories/taps/")).html));
   check("a retired product's address is redirected", (await get("/products/zz-test-tapmaker-solo/")).status === 301);
   check("wp afd verify passes after the retirement", wp(["afd", "verify", `--dir=${dir}`]).ok);
@@ -148,5 +151,5 @@ export default async function tapCategory({ check, wp, importAll, read, write, g
   unlinkSync(join(dir, "brands/zz-test-tapmaker.json"));
   importAll();
   wp(["afd", "retire", `--dir=${dir}`]);
-  check("with the test's records retired the taps page counts what it counted at the start", JSON.stringify(tabs((await get("/categories/taps/")).html)) === JSON.stringify([before.collection.length, before.product.length]));
+  check("with the test's records retired the taps page counts what it counted at the start", JSON.stringify(tabCounts((await get("/categories/taps/")).html)) === JSON.stringify([before.collection.length, before.product.length]));
 }

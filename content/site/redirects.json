@@ -102,5 +102,1557 @@
   {
     "from": "/en/kitchens/kover-kitchen-outdoor",
     "to": "/en/categories/kitchens"
+  },
+  {
+    "from": "/products/ceramica-sant-agostino-lunaris-ang-gradone-120-dx",
+    "to": "/collections/ceramica-sant-agostino-lunaris"
+  },
+  {
+    "from": "/en/products/ceramica-sant-agostino-lunaris-ang-gradone-120-dx",
+    "to": "/en/collections/ceramica-sant-agostino-lunaris"
+  },
+  {
+    "from": "/products/ceramica-sant-agostino-lunaris-ang-gradone-120-sx",
+    "to": "/collections/ceramica-sant-agostino-lunaris"
+  },
+  {
+    "from": "/en/products/ceramica-sant-agostino-lunaris-ang-gradone-120-sx",
+    "to": "/en/collections/ceramica-sant-agostino-lunaris"
+  },
+  {
+    "from": "/products/ceramica-sant-agostino-lunaris-battiscopa-60",
+    "to": "/collections/ceramica-sant-agostino-lunaris"
+  },
+  {
+    "from": "/en/products/ceramica-sant-agostino-lunaris-battiscopa-60",
+    "to": "/en/collections/ceramica-sant-agostino-lunaris"
+  },
+  {
+    "from": "/products/ceramica-sant-agostino-lunaris-gradone-120",
+    "to": "/collections/ceramica-sant-agostino-lunaris"
+  },
+  {
+    "from": "/en/products/ceramica-sant-agostino-lunaris-gradone-120",
+    "to": "/en/collections/ceramica-sant-agostino-lunaris"
+  },
+  {
+    "from": "/products/florim-araldica-skirting-board",
+    "to": "/collections/florim-araldica"
+  },
+  {
+    "from": "/en/products/florim-araldica-skirting-board",
+    "to": "/en/collections/florim-araldica"
+  },
+  {
+    "from": "/products/florim-archeologie-skirting-board",
+    "to": "/collections/florim-archeologie"
+  },
+  {
+    "from": "/en/products/florim-archeologie-skirting-board",
+    "to": "/en/collections/florim-archeologie"
+  },
+  {
+    "from": "/products/florim-ardoise-l-shaped-element",
+    "to": "/collections/florim-ardoise"
+  },
+  {
+    "from": "/en/products/florim-ardoise-l-shaped-element",
+    "to": "/en/collections/florim-ardoise"
+  },
+  {
+    "from": "/products/florim-ardoise-left-corner-step",
+    "to": "/collections/florim-ardoise"
+  },
+  {
+    "from": "/en/products/florim-ardoise-left-corner-step",
+    "to": "/en/collections/florim-ardoise"
+  },
+  {
+    "from": "/products/florim-ardoise-right-corner-step",
+    "to": "/collections/florim-ardoise"
+  },
+  {
+    "from": "/en/products/florim-ardoise-right-corner-step",
+    "to": "/en/collections/florim-ardoise"
+  },
+  {
+    "from": "/products/florim-ardoise-right-left-corner-step",
+    "to": "/collections/florim-ardoise"
+  },
+  {
+    "from": "/en/products/florim-ardoise-right-left-corner-step",
+    "to": "/en/collections/florim-ardoise"
+  },
+  {
+    "from": "/products/florim-ardoise-skirting-board",
+    "to": "/collections/florim-ardoise"
+  },
+  {
+    "from": "/en/products/florim-ardoise-skirting-board",
+    "to": "/en/collections/florim-ardoise"
+  },
+  {
+    "from": "/products/florim-ardoise-step",
+    "to": "/collections/florim-ardoise"
+  },
+  {
+    "from": "/en/products/florim-ardoise-step",
+    "to": "/en/collections/florim-ardoise"
+  },
+  {
+    "from": "/products/florim-artifact-skirting-board",
+    "to": "/collections/florim-artifact"
+  },
+  {
+    "from": "/en/products/florim-artifact-skirting-board",
+    "to": "/en/collections/florim-artifact"
+  },
+  {
+    "from": "/products/florim-atmospheres-left-corner-step",
+    "to": "/collections/florim-atmospheres"
+  },
+  {
+    "from": "/en/products/florim-atmospheres-left-corner-step",
+    "to": "/en/collections/florim-atmospheres"
+  },
+  {
+    "from": "/products/florim-atmospheres-right-corner-step",
+    "to": "/collections/florim-atmospheres"
+  },
+  {
+    "from": "/en/products/florim-atmospheres-right-corner-step",
+    "to": "/en/collections/florim-atmospheres"
+  },
+  {
+    "from": "/products/florim-atmospheres-skirting-board",
+    "to": "/collections/florim-atmospheres"
+  },
+  {
+    "from": "/en/products/florim-atmospheres-skirting-board",
+    "to": "/en/collections/florim-atmospheres"
+  },
+  {
+    "from": "/products/florim-atmospheres-step",
+    "to": "/collections/florim-atmospheres"
+  },
+  {
+    "from": "/en/products/florim-atmospheres-step",
+    "to": "/en/collections/florim-atmospheres"
+  },
+  {
+    "from": "/products/florim-authentic-luxe-skirting-board",
+    "to": "/collections/florim-authentic-luxe"
+  },
+  {
+    "from": "/en/products/florim-authentic-luxe-skirting-board",
+    "to": "/en/collections/florim-authentic-luxe"
+  },
+  {
+    "from": "/products/florim-authentic-luxe-step",
+    "to": "/collections/florim-authentic-luxe"
+  },
+  {
+    "from": "/en/products/florim-authentic-luxe-step",
+    "to": "/en/collections/florim-authentic-luxe"
+  },
+  {
+    "from": "/products/florim-biotech-skirting-board",
+    "to": "/collections/florim-biotech"
+  },
+  {
+    "from": "/en/products/florim-biotech-skirting-board",
+    "to": "/en/collections/florim-biotech"
+  },
+  {
+    "from": "/products/florim-biotech-step",
+    "to": "/collections/florim-biotech"
+  },
+  {
+    "from": "/en/products/florim-biotech-step",
+    "to": "/en/collections/florim-biotech"
+  },
+  {
+    "from": "/products/florim-buildtech20-left-corner-step",
+    "to": "/collections/florim-buildtech20"
+  },
+  {
+    "from": "/en/products/florim-buildtech20-left-corner-step",
+    "to": "/en/collections/florim-buildtech20"
+  },
+  {
+    "from": "/products/florim-buildtech20-right-corner-step",
+    "to": "/collections/florim-buildtech20"
+  },
+  {
+    "from": "/en/products/florim-buildtech20-right-corner-step",
+    "to": "/en/collections/florim-buildtech20"
+  },
+  {
+    "from": "/products/florim-buildtech20-skirting-board-6-mm",
+    "to": "/collections/florim-buildtech20"
+  },
+  {
+    "from": "/en/products/florim-buildtech20-skirting-board-6-mm",
+    "to": "/en/collections/florim-buildtech20"
+  },
+  {
+    "from": "/products/florim-buildtech20-skirting-board-9-mm",
+    "to": "/collections/florim-buildtech20"
+  },
+  {
+    "from": "/en/products/florim-buildtech20-skirting-board-9-mm",
+    "to": "/en/collections/florim-buildtech20"
+  },
+  {
+    "from": "/products/florim-buildtech20-step",
+    "to": "/collections/florim-buildtech20"
+  },
+  {
+    "from": "/en/products/florim-buildtech20-step",
+    "to": "/en/collections/florim-buildtech20"
+  },
+  {
+    "from": "/products/florim-bw-marble-left-corner-step",
+    "to": "/collections/florim-bw-marble"
+  },
+  {
+    "from": "/en/products/florim-bw-marble-left-corner-step",
+    "to": "/en/collections/florim-bw-marble"
+  },
+  {
+    "from": "/products/florim-bw-marble-right-corner-step",
+    "to": "/collections/florim-bw-marble"
+  },
+  {
+    "from": "/en/products/florim-bw-marble-right-corner-step",
+    "to": "/en/collections/florim-bw-marble"
+  },
+  {
+    "from": "/products/florim-bw-marble-skirting-board-4-6x60",
+    "to": "/collections/florim-bw-marble"
+  },
+  {
+    "from": "/en/products/florim-bw-marble-skirting-board-4-6x60",
+    "to": "/en/collections/florim-bw-marble"
+  },
+  {
+    "from": "/products/florim-bw-marble-skirting-board-4-6x80",
+    "to": "/collections/florim-bw-marble"
+  },
+  {
+    "from": "/en/products/florim-bw-marble-skirting-board-4-6x80",
+    "to": "/en/collections/florim-bw-marble"
+  },
+  {
+    "from": "/products/florim-bw-marble-step",
+    "to": "/collections/florim-bw-marble"
+  },
+  {
+    "from": "/en/products/florim-bw-marble-step",
+    "to": "/en/collections/florim-bw-marble"
+  },
+  {
+    "from": "/products/florim-casual-life-skirting-board",
+    "to": "/collections/florim-casual-life"
+  },
+  {
+    "from": "/en/products/florim-casual-life-skirting-board",
+    "to": "/en/collections/florim-casual-life"
+  },
+  {
+    "from": "/products/florim-casual-life-step",
+    "to": "/collections/florim-casual-life"
+  },
+  {
+    "from": "/en/products/florim-casual-life-step",
+    "to": "/en/collections/florim-casual-life"
+  },
+  {
+    "from": "/products/florim-compatta-skirting-board",
+    "to": "/collections/florim-compatta"
+  },
+  {
+    "from": "/en/products/florim-compatta-skirting-board",
+    "to": "/en/collections/florim-compatta"
+  },
+  {
+    "from": "/products/florim-coretech-skirting-board",
+    "to": "/collections/florim-coretech"
+  },
+  {
+    "from": "/en/products/florim-coretech-skirting-board",
+    "to": "/en/collections/florim-coretech"
+  },
+  {
+    "from": "/products/florim-coretech-step",
+    "to": "/collections/florim-coretech"
+  },
+  {
+    "from": "/en/products/florim-coretech-step",
+    "to": "/en/collections/florim-coretech"
+  },
+  {
+    "from": "/products/florim-earthtech-left-corner-step",
+    "to": "/collections/florim-earthtech"
+  },
+  {
+    "from": "/en/products/florim-earthtech-left-corner-step",
+    "to": "/en/collections/florim-earthtech"
+  },
+  {
+    "from": "/products/florim-earthtech-right-corner-step",
+    "to": "/collections/florim-earthtech"
+  },
+  {
+    "from": "/en/products/florim-earthtech-right-corner-step",
+    "to": "/en/collections/florim-earthtech"
+  },
+  {
+    "from": "/products/florim-earthtech-skirting-board-6-mm",
+    "to": "/collections/florim-earthtech"
+  },
+  {
+    "from": "/en/products/florim-earthtech-skirting-board-6-mm",
+    "to": "/en/collections/florim-earthtech"
+  },
+  {
+    "from": "/products/florim-earthtech-skirting-board-9-mm",
+    "to": "/collections/florim-earthtech"
+  },
+  {
+    "from": "/en/products/florim-earthtech-skirting-board-9-mm",
+    "to": "/en/collections/florim-earthtech"
+  },
+  {
+    "from": "/products/florim-earthtech-step",
+    "to": "/collections/florim-earthtech"
+  },
+  {
+    "from": "/en/products/florim-earthtech-step",
+    "to": "/en/collections/florim-earthtech"
+  },
+  {
+    "from": "/products/florim-easy-life-skirting-board",
+    "to": "/collections/florim-easy-life"
+  },
+  {
+    "from": "/en/products/florim-easy-life-skirting-board",
+    "to": "/en/collections/florim-easy-life"
+  },
+  {
+    "from": "/products/florim-easy-life-step",
+    "to": "/collections/florim-easy-life"
+  },
+  {
+    "from": "/en/products/florim-easy-life-step",
+    "to": "/en/collections/florim-easy-life"
+  },
+  {
+    "from": "/products/florim-eccentric-luxe-skirting-board",
+    "to": "/collections/florim-eccentric-luxe"
+  },
+  {
+    "from": "/en/products/florim-eccentric-luxe-skirting-board",
+    "to": "/en/collections/florim-eccentric-luxe"
+  },
+  {
+    "from": "/products/florim-eccentric-luxe-step",
+    "to": "/collections/florim-eccentric-luxe"
+  },
+  {
+    "from": "/en/products/florim-eccentric-luxe-step",
+    "to": "/en/collections/florim-eccentric-luxe"
+  },
+  {
+    "from": "/products/florim-elemental-stone-skirting-board",
+    "to": "/collections/florim-elemental-stone"
+  },
+  {
+    "from": "/en/products/florim-elemental-stone-skirting-board",
+    "to": "/en/collections/florim-elemental-stone"
+  },
+  {
+    "from": "/products/florim-essential-mood-skirting-board",
+    "to": "/collections/florim-essential-mood"
+  },
+  {
+    "from": "/en/products/florim-essential-mood-skirting-board",
+    "to": "/en/collections/florim-essential-mood"
+  },
+  {
+    "from": "/products/florim-euridice-skirting-board",
+    "to": "/collections/florim-euridice"
+  },
+  {
+    "from": "/en/products/florim-euridice-skirting-board",
+    "to": "/en/collections/florim-euridice"
+  },
+  {
+    "from": "/products/florim-flowtech-left-corner-step",
+    "to": "/collections/florim-flowtech"
+  },
+  {
+    "from": "/en/products/florim-flowtech-left-corner-step",
+    "to": "/en/collections/florim-flowtech"
+  },
+  {
+    "from": "/products/florim-flowtech-right-corner-step",
+    "to": "/collections/florim-flowtech"
+  },
+  {
+    "from": "/en/products/florim-flowtech-right-corner-step",
+    "to": "/en/collections/florim-flowtech"
+  },
+  {
+    "from": "/products/florim-flowtech-skirting-board",
+    "to": "/collections/florim-flowtech"
+  },
+  {
+    "from": "/en/products/florim-flowtech-skirting-board",
+    "to": "/en/collections/florim-flowtech"
+  },
+  {
+    "from": "/products/florim-flowtech-step",
+    "to": "/collections/florim-flowtech"
+  },
+  {
+    "from": "/en/products/florim-flowtech-step",
+    "to": "/en/collections/florim-flowtech"
+  },
+  {
+    "from": "/products/florim-formatech-skirting-board",
+    "to": "/collections/florim-formatech"
+  },
+  {
+    "from": "/en/products/florim-formatech-skirting-board",
+    "to": "/en/collections/florim-formatech"
+  },
+  {
+    "from": "/products/florim-formatech-step",
+    "to": "/collections/florim-formatech"
+  },
+  {
+    "from": "/en/products/florim-formatech-step",
+    "to": "/en/collections/florim-formatech"
+  },
+  {
+    "from": "/products/florim-glam-luxe-skirting-board",
+    "to": "/collections/florim-glam-luxe"
+  },
+  {
+    "from": "/en/products/florim-glam-luxe-skirting-board",
+    "to": "/en/collections/florim-glam-luxe"
+  },
+  {
+    "from": "/products/florim-glam-luxe-step",
+    "to": "/collections/florim-glam-luxe"
+  },
+  {
+    "from": "/en/products/florim-glam-luxe-step",
+    "to": "/en/collections/florim-glam-luxe"
+  },
+  {
+    "from": "/products/florim-heritage-luxe-skirting-board-6-mm",
+    "to": "/collections/florim-heritage-luxe"
+  },
+  {
+    "from": "/en/products/florim-heritage-luxe-skirting-board-6-mm",
+    "to": "/en/collections/florim-heritage-luxe"
+  },
+  {
+    "from": "/products/florim-heritage-luxe-skirting-board-9-mm",
+    "to": "/collections/florim-heritage-luxe"
+  },
+  {
+    "from": "/en/products/florim-heritage-luxe-skirting-board-9-mm",
+    "to": "/en/collections/florim-heritage-luxe"
+  },
+  {
+    "from": "/products/florim-heritage-luxe-step",
+    "to": "/collections/florim-heritage-luxe"
+  },
+  {
+    "from": "/en/products/florim-heritage-luxe-step",
+    "to": "/en/collections/florim-heritage-luxe"
+  },
+  {
+    "from": "/products/florim-i-marmi-skirting-board-4-6x60",
+    "to": "/collections/florim-i-marmi"
+  },
+  {
+    "from": "/en/products/florim-i-marmi-skirting-board-4-6x60",
+    "to": "/en/collections/florim-i-marmi"
+  },
+  {
+    "from": "/products/florim-i-marmi-skirting-board-4-6x80",
+    "to": "/collections/florim-i-marmi"
+  },
+  {
+    "from": "/en/products/florim-i-marmi-skirting-board-4-6x80",
+    "to": "/en/collections/florim-i-marmi"
+  },
+  {
+    "from": "/products/florim-i-marmi-step",
+    "to": "/collections/florim-i-marmi"
+  },
+  {
+    "from": "/en/products/florim-i-marmi-step",
+    "to": "/en/collections/florim-i-marmi"
+  },
+  {
+    "from": "/products/florim-iconic-life-skirting-board",
+    "to": "/collections/florim-iconic-life"
+  },
+  {
+    "from": "/en/products/florim-iconic-life-skirting-board",
+    "to": "/en/collections/florim-iconic-life"
+  },
+  {
+    "from": "/products/florim-iconic-life-step",
+    "to": "/collections/florim-iconic-life"
+  },
+  {
+    "from": "/en/products/florim-iconic-life-step",
+    "to": "/en/collections/florim-iconic-life"
+  },
+  {
+    "from": "/products/florim-industrial-l-shaped-element",
+    "to": "/collections/florim-industrial"
+  },
+  {
+    "from": "/en/products/florim-industrial-l-shaped-element",
+    "to": "/en/collections/florim-industrial"
+  },
+  {
+    "from": "/products/florim-industrial-left-corner-step",
+    "to": "/collections/florim-industrial"
+  },
+  {
+    "from": "/en/products/florim-industrial-left-corner-step",
+    "to": "/en/collections/florim-industrial"
+  },
+  {
+    "from": "/products/florim-industrial-right-corner-step",
+    "to": "/collections/florim-industrial"
+  },
+  {
+    "from": "/en/products/florim-industrial-right-corner-step",
+    "to": "/en/collections/florim-industrial"
+  },
+  {
+    "from": "/products/florim-industrial-right-left-corner-step",
+    "to": "/collections/florim-industrial"
+  },
+  {
+    "from": "/en/products/florim-industrial-right-left-corner-step",
+    "to": "/en/collections/florim-industrial"
+  },
+  {
+    "from": "/products/florim-industrial-skirting-board",
+    "to": "/collections/florim-industrial"
+  },
+  {
+    "from": "/en/products/florim-industrial-skirting-board",
+    "to": "/en/collections/florim-industrial"
+  },
+  {
+    "from": "/products/florim-industrial-step",
+    "to": "/collections/florim-industrial"
+  },
+  {
+    "from": "/en/products/florim-industrial-step",
+    "to": "/en/collections/florim-industrial"
+  },
+  {
+    "from": "/products/florim-la-roche-l-shaped-element",
+    "to": "/collections/florim-la-roche"
+  },
+  {
+    "from": "/en/products/florim-la-roche-l-shaped-element",
+    "to": "/en/collections/florim-la-roche"
+  },
+  {
+    "from": "/products/florim-la-roche-left-corner-step",
+    "to": "/collections/florim-la-roche"
+  },
+  {
+    "from": "/en/products/florim-la-roche-left-corner-step",
+    "to": "/en/collections/florim-la-roche"
+  },
+  {
+    "from": "/products/florim-la-roche-right-corner-step",
+    "to": "/collections/florim-la-roche"
+  },
+  {
+    "from": "/en/products/florim-la-roche-right-corner-step",
+    "to": "/en/collections/florim-la-roche"
+  },
+  {
+    "from": "/products/florim-la-roche-skirting-board",
+    "to": "/collections/florim-la-roche"
+  },
+  {
+    "from": "/en/products/florim-la-roche-skirting-board",
+    "to": "/en/collections/florim-la-roche"
+  },
+  {
+    "from": "/products/florim-la-roche-step",
+    "to": "/collections/florim-la-roche"
+  },
+  {
+    "from": "/en/products/florim-la-roche-step",
+    "to": "/en/collections/florim-la-roche"
+  },
+  {
+    "from": "/products/florim-les-origines-skirting-board-6-mm",
+    "to": "/collections/florim-les-origines"
+  },
+  {
+    "from": "/en/products/florim-les-origines-skirting-board-6-mm",
+    "to": "/en/collections/florim-les-origines"
+  },
+  {
+    "from": "/products/florim-les-origines-skirting-board-9-mm",
+    "to": "/collections/florim-les-origines"
+  },
+  {
+    "from": "/en/products/florim-les-origines-skirting-board-9-mm",
+    "to": "/en/collections/florim-les-origines"
+  },
+  {
+    "from": "/products/florim-les-origines-step",
+    "to": "/collections/florim-les-origines"
+  },
+  {
+    "from": "/en/products/florim-les-origines-step",
+    "to": "/en/collections/florim-les-origines"
+  },
+  {
+    "from": "/products/florim-maps-skirting-board",
+    "to": "/collections/florim-maps"
+  },
+  {
+    "from": "/en/products/florim-maps-skirting-board",
+    "to": "/en/collections/florim-maps"
+  },
+  {
+    "from": "/products/florim-match-up-left-corner-step",
+    "to": "/collections/florim-match-up"
+  },
+  {
+    "from": "/en/products/florim-match-up-left-corner-step",
+    "to": "/en/collections/florim-match-up"
+  },
+  {
+    "from": "/products/florim-match-up-right-corner-step",
+    "to": "/collections/florim-match-up"
+  },
+  {
+    "from": "/en/products/florim-match-up-right-corner-step",
+    "to": "/en/collections/florim-match-up"
+  },
+  {
+    "from": "/products/florim-match-up-skirting-board-6-mm",
+    "to": "/collections/florim-match-up"
+  },
+  {
+    "from": "/en/products/florim-match-up-skirting-board-6-mm",
+    "to": "/en/collections/florim-match-up"
+  },
+  {
+    "from": "/products/florim-match-up-skirting-board-9-mm",
+    "to": "/collections/florim-match-up"
+  },
+  {
+    "from": "/en/products/florim-match-up-skirting-board-9-mm",
+    "to": "/en/collections/florim-match-up"
+  },
+  {
+    "from": "/products/florim-match-up-step",
+    "to": "/collections/florim-match-up"
+  },
+  {
+    "from": "/en/products/florim-match-up-step",
+    "to": "/en/collections/florim-match-up"
+  },
+  {
+    "from": "/products/florim-matieres-l-shaped-element",
+    "to": "/collections/florim-matieres"
+  },
+  {
+    "from": "/en/products/florim-matieres-l-shaped-element",
+    "to": "/en/collections/florim-matieres"
+  },
+  {
+    "from": "/products/florim-matieres-left-corner-step",
+    "to": "/collections/florim-matieres"
+  },
+  {
+    "from": "/en/products/florim-matieres-left-corner-step",
+    "to": "/en/collections/florim-matieres"
+  },
+  {
+    "from": "/products/florim-matieres-right-corner-step",
+    "to": "/collections/florim-matieres"
+  },
+  {
+    "from": "/en/products/florim-matieres-right-corner-step",
+    "to": "/en/collections/florim-matieres"
+  },
+  {
+    "from": "/products/florim-matieres-skirting-board-6-mm",
+    "to": "/collections/florim-matieres"
+  },
+  {
+    "from": "/en/products/florim-matieres-skirting-board-6-mm",
+    "to": "/en/collections/florim-matieres"
+  },
+  {
+    "from": "/products/florim-matieres-skirting-board-9-mm",
+    "to": "/collections/florim-matieres"
+  },
+  {
+    "from": "/en/products/florim-matieres-skirting-board-9-mm",
+    "to": "/en/collections/florim-matieres"
+  },
+  {
+    "from": "/products/florim-matieres-step",
+    "to": "/collections/florim-matieres"
+  },
+  {
+    "from": "/en/products/florim-matieres-step",
+    "to": "/en/collections/florim-matieres"
+  },
+  {
+    "from": "/products/florim-matrice-skirting-board",
+    "to": "/collections/florim-matrice"
+  },
+  {
+    "from": "/en/products/florim-matrice-skirting-board",
+    "to": "/en/collections/florim-matrice"
+  },
+  {
+    "from": "/products/florim-natural-stone-skirting-board",
+    "to": "/collections/florim-natural-stone"
+  },
+  {
+    "from": "/en/products/florim-natural-stone-skirting-board",
+    "to": "/en/collections/florim-natural-stone"
+  },
+  {
+    "from": "/products/florim-nature-mood-skirting-board-6-mm",
+    "to": "/collections/florim-nature-mood"
+  },
+  {
+    "from": "/en/products/florim-nature-mood-skirting-board-6-mm",
+    "to": "/en/collections/florim-nature-mood"
+  },
+  {
+    "from": "/products/florim-nature-mood-skirting-board-9-mm",
+    "to": "/collections/florim-nature-mood"
+  },
+  {
+    "from": "/en/products/florim-nature-mood-skirting-board-9-mm",
+    "to": "/en/collections/florim-nature-mood"
+  },
+  {
+    "from": "/products/florim-nature-mood-step",
+    "to": "/collections/florim-nature-mood"
+  },
+  {
+    "from": "/en/products/florim-nature-mood-step",
+    "to": "/en/collections/florim-nature-mood"
+  },
+  {
+    "from": "/products/florim-neutra-60-left-corner-step",
+    "to": "/collections/florim-neutra-60"
+  },
+  {
+    "from": "/en/products/florim-neutra-60-left-corner-step",
+    "to": "/en/collections/florim-neutra-60"
+  },
+  {
+    "from": "/products/florim-neutra-60-right-corner-step",
+    "to": "/collections/florim-neutra-60"
+  },
+  {
+    "from": "/en/products/florim-neutra-60-right-corner-step",
+    "to": "/en/collections/florim-neutra-60"
+  },
+  {
+    "from": "/products/florim-neutra-60-skirting-board-4-6x60",
+    "to": "/collections/florim-neutra-60"
+  },
+  {
+    "from": "/en/products/florim-neutra-60-skirting-board-4-6x60",
+    "to": "/en/collections/florim-neutra-60"
+  },
+  {
+    "from": "/products/florim-neutra-60-skirting-board-4-6x80",
+    "to": "/collections/florim-neutra-60"
+  },
+  {
+    "from": "/en/products/florim-neutra-60-skirting-board-4-6x80",
+    "to": "/en/collections/florim-neutra-60"
+  },
+  {
+    "from": "/products/florim-neutra-60-step",
+    "to": "/collections/florim-neutra-60"
+  },
+  {
+    "from": "/en/products/florim-neutra-60-step",
+    "to": "/en/collections/florim-neutra-60"
+  },
+  {
+    "from": "/products/florim-oaky-life-skirting-board",
+    "to": "/collections/florim-oaky-life"
+  },
+  {
+    "from": "/en/products/florim-oaky-life-skirting-board",
+    "to": "/en/collections/florim-oaky-life"
+  },
+  {
+    "from": "/products/florim-onyxmore-skirting-board",
+    "to": "/collections/florim-onyxmore"
+  },
+  {
+    "from": "/en/products/florim-onyxmore-skirting-board",
+    "to": "/en/collections/florim-onyxmore"
+  },
+  {
+    "from": "/products/florim-plimatech-skirting-board-6-mm",
+    "to": "/collections/florim-plimatech"
+  },
+  {
+    "from": "/en/products/florim-plimatech-skirting-board-6-mm",
+    "to": "/en/collections/florim-plimatech"
+  },
+  {
+    "from": "/products/florim-plimatech-skirting-board-9-mm",
+    "to": "/collections/florim-plimatech"
+  },
+  {
+    "from": "/en/products/florim-plimatech-skirting-board-9-mm",
+    "to": "/en/collections/florim-plimatech"
+  },
+  {
+    "from": "/products/florim-plimatech-step",
+    "to": "/collections/florim-plimatech"
+  },
+  {
+    "from": "/en/products/florim-plimatech-step",
+    "to": "/en/collections/florim-plimatech"
+  },
+  {
+    "from": "/products/florim-rawtech-left-corner-step",
+    "to": "/collections/florim-rawtech"
+  },
+  {
+    "from": "/en/products/florim-rawtech-left-corner-step",
+    "to": "/en/collections/florim-rawtech"
+  },
+  {
+    "from": "/products/florim-rawtech-right-corner-step",
+    "to": "/collections/florim-rawtech"
+  },
+  {
+    "from": "/en/products/florim-rawtech-right-corner-step",
+    "to": "/en/collections/florim-rawtech"
+  },
+  {
+    "from": "/products/florim-rawtech-right-left-corner-step",
+    "to": "/collections/florim-rawtech"
+  },
+  {
+    "from": "/en/products/florim-rawtech-right-left-corner-step",
+    "to": "/en/collections/florim-rawtech"
+  },
+  {
+    "from": "/products/florim-rawtech-skirting-board",
+    "to": "/collections/florim-rawtech"
+  },
+  {
+    "from": "/en/products/florim-rawtech-skirting-board",
+    "to": "/en/collections/florim-rawtech"
+  },
+  {
+    "from": "/products/florim-rawtech-step",
+    "to": "/collections/florim-rawtech"
+  },
+  {
+    "from": "/en/products/florim-rawtech-step",
+    "to": "/en/collections/florim-rawtech"
+  },
+  {
+    "from": "/products/florim-reves-skirting-board-6-mm",
+    "to": "/collections/florim-reves"
+  },
+  {
+    "from": "/en/products/florim-reves-skirting-board-6-mm",
+    "to": "/en/collections/florim-reves"
+  },
+  {
+    "from": "/products/florim-reves-skirting-board-9-mm",
+    "to": "/collections/florim-reves"
+  },
+  {
+    "from": "/en/products/florim-reves-skirting-board-9-mm",
+    "to": "/en/collections/florim-reves"
+  },
+  {
+    "from": "/products/florim-reves-step",
+    "to": "/collections/florim-reves"
+  },
+  {
+    "from": "/en/products/florim-reves-step",
+    "to": "/en/collections/florim-reves"
+  },
+  {
+    "from": "/products/florim-rilievi-skirting-board",
+    "to": "/collections/florim-rilievi"
+  },
+  {
+    "from": "/en/products/florim-rilievi-skirting-board",
+    "to": "/en/collections/florim-rilievi"
+  },
+  {
+    "from": "/products/florim-rinascenza-skirting-board",
+    "to": "/collections/florim-rinascenza"
+  },
+  {
+    "from": "/en/products/florim-rinascenza-skirting-board",
+    "to": "/en/collections/florim-rinascenza"
+  },
+  {
+    "from": "/products/florim-rinascenza-step",
+    "to": "/collections/florim-rinascenza"
+  },
+  {
+    "from": "/en/products/florim-rinascenza-step",
+    "to": "/en/collections/florim-rinascenza"
+  },
+  {
+    "from": "/products/florim-rock-salt-skirting-board-6-mm",
+    "to": "/collections/florim-rock-salt"
+  },
+  {
+    "from": "/en/products/florim-rock-salt-skirting-board-6-mm",
+    "to": "/en/collections/florim-rock-salt"
+  },
+  {
+    "from": "/products/florim-rock-salt-skirting-board-9-mm",
+    "to": "/collections/florim-rock-salt"
+  },
+  {
+    "from": "/en/products/florim-rock-salt-skirting-board-9-mm",
+    "to": "/en/collections/florim-rock-salt"
+  },
+  {
+    "from": "/products/florim-segnature-skirting-board",
+    "to": "/collections/florim-segnature"
+  },
+  {
+    "from": "/en/products/florim-segnature-skirting-board",
+    "to": "/en/collections/florim-segnature"
+  },
+  {
+    "from": "/products/florim-segnature-step",
+    "to": "/collections/florim-segnature"
+  },
+  {
+    "from": "/en/products/florim-segnature-step",
+    "to": "/en/collections/florim-segnature"
+  },
+  {
+    "from": "/products/florim-sensi-l-shaped-element",
+    "to": "/collections/florim-sensi"
+  },
+  {
+    "from": "/en/products/florim-sensi-l-shaped-element",
+    "to": "/en/collections/florim-sensi"
+  },
+  {
+    "from": "/products/florim-sensi-skirting-board-6-mm",
+    "to": "/collections/florim-sensi"
+  },
+  {
+    "from": "/en/products/florim-sensi-skirting-board-6-mm",
+    "to": "/en/collections/florim-sensi"
+  },
+  {
+    "from": "/products/florim-sensi-skirting-board-9-mm",
+    "to": "/collections/florim-sensi"
+  },
+  {
+    "from": "/en/products/florim-sensi-skirting-board-9-mm",
+    "to": "/en/collections/florim-sensi"
+  },
+  {
+    "from": "/products/florim-sensi-step",
+    "to": "/collections/florim-sensi"
+  },
+  {
+    "from": "/en/products/florim-sensi-step",
+    "to": "/en/collections/florim-sensi"
+  },
+  {
+    "from": "/products/florim-sensiterre-l-shaped-element",
+    "to": "/collections/florim-sensiterre"
+  },
+  {
+    "from": "/en/products/florim-sensiterre-l-shaped-element",
+    "to": "/en/collections/florim-sensiterre"
+  },
+  {
+    "from": "/products/florim-sensiterre-skirting-board",
+    "to": "/collections/florim-sensiterre"
+  },
+  {
+    "from": "/en/products/florim-sensiterre-skirting-board",
+    "to": "/en/collections/florim-sensiterre"
+  },
+  {
+    "from": "/products/florim-sensiterre-step",
+    "to": "/collections/florim-sensiterre"
+  },
+  {
+    "from": "/en/products/florim-sensiterre-step",
+    "to": "/en/collections/florim-sensiterre"
+  },
+  {
+    "from": "/products/florim-sensivenezia-l-shaped-element",
+    "to": "/collections/florim-sensivenezia"
+  },
+  {
+    "from": "/en/products/florim-sensivenezia-l-shaped-element",
+    "to": "/en/collections/florim-sensivenezia"
+  },
+  {
+    "from": "/products/florim-sensivenezia-skirting-board",
+    "to": "/collections/florim-sensivenezia"
+  },
+  {
+    "from": "/en/products/florim-sensivenezia-skirting-board",
+    "to": "/en/collections/florim-sensivenezia"
+  },
+  {
+    "from": "/products/florim-sensivenezia-step",
+    "to": "/collections/florim-sensivenezia"
+  },
+  {
+    "from": "/en/products/florim-sensivenezia-step",
+    "to": "/en/collections/florim-sensivenezia"
+  },
+  {
+    "from": "/products/florim-stone-life-skirting-board",
+    "to": "/collections/florim-stone-life"
+  },
+  {
+    "from": "/en/products/florim-stone-life-skirting-board",
+    "to": "/en/collections/florim-stone-life"
+  },
+  {
+    "from": "/products/florim-stone-life-step",
+    "to": "/collections/florim-stone-life"
+  },
+  {
+    "from": "/en/products/florim-stone-life-step",
+    "to": "/en/collections/florim-stone-life"
+  },
+  {
+    "from": "/products/florim-stones-more-20-left-corner-step",
+    "to": "/collections/florim-stones-more-20"
+  },
+  {
+    "from": "/en/products/florim-stones-more-20-left-corner-step",
+    "to": "/en/collections/florim-stones-more-20"
+  },
+  {
+    "from": "/products/florim-stones-more-20-right-corner-step",
+    "to": "/collections/florim-stones-more-20"
+  },
+  {
+    "from": "/en/products/florim-stones-more-20-right-corner-step",
+    "to": "/en/collections/florim-stones-more-20"
+  },
+  {
+    "from": "/products/florim-stones-more-20-skirting-board",
+    "to": "/collections/florim-stones-more-20"
+  },
+  {
+    "from": "/en/products/florim-stones-more-20-skirting-board",
+    "to": "/en/collections/florim-stones-more-20"
+  },
+  {
+    "from": "/products/florim-stones-more-20-step",
+    "to": "/collections/florim-stones-more-20"
+  },
+  {
+    "from": "/en/products/florim-stones-more-20-step",
+    "to": "/en/collections/florim-stones-more-20"
+  },
+  {
+    "from": "/products/florim-stontech40-left-corner-step",
+    "to": "/collections/florim-stontech40"
+  },
+  {
+    "from": "/en/products/florim-stontech40-left-corner-step",
+    "to": "/en/collections/florim-stontech40"
+  },
+  {
+    "from": "/products/florim-stontech40-right-corner-step",
+    "to": "/collections/florim-stontech40"
+  },
+  {
+    "from": "/en/products/florim-stontech40-right-corner-step",
+    "to": "/en/collections/florim-stontech40"
+  },
+  {
+    "from": "/products/florim-stontech40-skirting-board-4-6x60",
+    "to": "/collections/florim-stontech40"
+  },
+  {
+    "from": "/en/products/florim-stontech40-skirting-board-4-6x60",
+    "to": "/en/collections/florim-stontech40"
+  },
+  {
+    "from": "/products/florim-stontech40-skirting-board-4-6x80",
+    "to": "/collections/florim-stontech40"
+  },
+  {
+    "from": "/en/products/florim-stontech40-skirting-board-4-6x80",
+    "to": "/en/collections/florim-stontech40"
+  },
+  {
+    "from": "/products/florim-stontech40-step",
+    "to": "/collections/florim-stontech40"
+  },
+  {
+    "from": "/en/products/florim-stontech40-step",
+    "to": "/en/collections/florim-stontech40"
+  },
+  {
+    "from": "/products/florim-storie-skirting-board",
+    "to": "/collections/florim-storie"
+  },
+  {
+    "from": "/en/products/florim-storie-skirting-board",
+    "to": "/en/collections/florim-storie"
+  },
+  {
+    "from": "/products/florim-tesori-skirting-board",
+    "to": "/collections/florim-tesori"
+  },
+  {
+    "from": "/en/products/florim-tesori-skirting-board",
+    "to": "/en/collections/florim-tesori"
+  },
+  {
+    "from": "/products/florim-timeless-skirting-board",
+    "to": "/collections/florim-timeless"
+  },
+  {
+    "from": "/en/products/florim-timeless-skirting-board",
+    "to": "/en/collections/florim-timeless"
+  },
+  {
+    "from": "/products/florim-trav3rse-life-skirting-board",
+    "to": "/collections/florim-trav3rse-life"
+  },
+  {
+    "from": "/en/products/florim-trav3rse-life-skirting-board",
+    "to": "/en/collections/florim-trav3rse-life"
+  },
+  {
+    "from": "/products/florim-trav3rse-life-step",
+    "to": "/collections/florim-trav3rse-life"
+  },
+  {
+    "from": "/en/products/florim-trav3rse-life-step",
+    "to": "/en/collections/florim-trav3rse-life"
+  },
+  {
+    "from": "/products/florim-walks10-corner-step",
+    "to": "/collections/florim-walks10"
+  },
+  {
+    "from": "/en/products/florim-walks10-corner-step",
+    "to": "/en/collections/florim-walks10"
+  },
+  {
+    "from": "/products/florim-walks10-l-shaped-element",
+    "to": "/collections/florim-walks10"
+  },
+  {
+    "from": "/en/products/florim-walks10-l-shaped-element",
+    "to": "/en/collections/florim-walks10"
+  },
+  {
+    "from": "/products/florim-walks10-skirting-board",
+    "to": "/collections/florim-walks10"
+  },
+  {
+    "from": "/en/products/florim-walks10-skirting-board",
+    "to": "/en/collections/florim-walks10"
+  },
+  {
+    "from": "/products/florim-walks10-step",
+    "to": "/collections/florim-walks10"
+  },
+  {
+    "from": "/en/products/florim-walks10-step",
+    "to": "/en/collections/florim-walks10"
+  },
+  {
+    "from": "/products/florim-wooden-tile-l-shaped-element",
+    "to": "/collections/florim-wooden-tile"
+  },
+  {
+    "from": "/en/products/florim-wooden-tile-l-shaped-element",
+    "to": "/en/collections/florim-wooden-tile"
+  },
+  {
+    "from": "/products/florim-wooden-tile-left-corner-step",
+    "to": "/collections/florim-wooden-tile"
+  },
+  {
+    "from": "/en/products/florim-wooden-tile-left-corner-step",
+    "to": "/en/collections/florim-wooden-tile"
+  },
+  {
+    "from": "/products/florim-wooden-tile-right-corner-step",
+    "to": "/collections/florim-wooden-tile"
+  },
+  {
+    "from": "/en/products/florim-wooden-tile-right-corner-step",
+    "to": "/en/collections/florim-wooden-tile"
+  },
+  {
+    "from": "/products/florim-wooden-tile-skirting-board",
+    "to": "/collections/florim-wooden-tile"
+  },
+  {
+    "from": "/en/products/florim-wooden-tile-skirting-board",
+    "to": "/en/collections/florim-wooden-tile"
+  },
+  {
+    "from": "/products/florim-wooden-tile-step",
+    "to": "/collections/florim-wooden-tile"
+  },
+  {
+    "from": "/en/products/florim-wooden-tile-step",
+    "to": "/en/collections/florim-wooden-tile"
+  },
+  {
+    "from": "/products/florim-woodslate-life-skirting-board-6-mm",
+    "to": "/collections/florim-woodslate-life"
+  },
+  {
+    "from": "/en/products/florim-woodslate-life-skirting-board-6-mm",
+    "to": "/en/collections/florim-woodslate-life"
+  },
+  {
+    "from": "/products/florim-woodslate-life-skirting-board-9-mm",
+    "to": "/collections/florim-woodslate-life"
+  },
+  {
+    "from": "/en/products/florim-woodslate-life-skirting-board-9-mm",
+    "to": "/en/collections/florim-woodslate-life"
+  },
+  {
+    "from": "/products/florim-woodslate-life-step",
+    "to": "/collections/florim-woodslate-life"
+  },
+  {
+    "from": "/en/products/florim-woodslate-life-step",
+    "to": "/en/collections/florim-woodslate-life"
+  },
+  {
+    "from": "/products/kronos-pierre-vive-battiscopa",
+    "to": "/collections/kronos-pierre-vive"
+  },
+  {
+    "from": "/en/products/kronos-pierre-vive-battiscopa",
+    "to": "/en/collections/kronos-pierre-vive"
+  },
+  {
+    "from": "/products/provenza-fornace-provenza-battiscopa",
+    "to": "/collections/provenza-fornace-provenza"
+  },
+  {
+    "from": "/en/products/provenza-fornace-provenza-battiscopa",
+    "to": "/en/collections/provenza-fornace-provenza"
+  },
+  {
+    "from": "/products/wow-design-alchemist-alchemist-rounded-edge",
+    "to": "/collections/wow-design-alchemist"
+  },
+  {
+    "from": "/en/products/wow-design-alchemist-alchemist-rounded-edge",
+    "to": "/en/collections/wow-design-alchemist"
+  },
+  {
+    "from": "/products/wow-design-aquarelle-aquarelle-rounded-edge",
+    "to": "/collections/wow-design-aquarelle"
+  },
+  {
+    "from": "/en/products/wow-design-aquarelle-aquarelle-rounded-edge",
+    "to": "/en/collections/wow-design-aquarelle"
+  },
+  {
+    "from": "/products/wow-design-bits-bits-edge",
+    "to": "/collections/wow-design-bits"
+  },
+  {
+    "from": "/en/products/wow-design-bits-bits-edge",
+    "to": "/en/collections/wow-design-bits"
+  },
+  {
+    "from": "/products/wow-design-casablanca-cb-rounded-edge",
+    "to": "/collections/wow-design-casablanca"
+  },
+  {
+    "from": "/en/products/wow-design-casablanca-cb-rounded-edge",
+    "to": "/en/collections/wow-design-casablanca"
+  },
+  {
+    "from": "/products/wow-design-casbah-casbah-edge",
+    "to": "/collections/wow-design-casbah"
+  },
+  {
+    "from": "/en/products/wow-design-casbah-casbah-edge",
+    "to": "/en/collections/wow-design-casbah"
+  },
+  {
+    "from": "/products/wow-design-colour-notes-cn-rounded-edge",
+    "to": "/collections/wow-design-colour-notes"
+  },
+  {
+    "from": "/en/products/wow-design-colour-notes-cn-rounded-edge",
+    "to": "/en/collections/wow-design-colour-notes"
+  },
+  {
+    "from": "/products/wow-design-crafted-rounded-edge-corner",
+    "to": "/collections/wow-design-crafted"
+  },
+  {
+    "from": "/en/products/wow-design-crafted-rounded-edge-corner",
+    "to": "/en/collections/wow-design-crafted"
+  },
+  {
+    "from": "/products/wow-design-crafted-rounded-edge-hm-1-1x15cm",
+    "to": "/collections/wow-design-crafted"
+  },
+  {
+    "from": "/en/products/wow-design-crafted-rounded-edge-hm-1-1x15cm",
+    "to": "/en/collections/wow-design-crafted"
+  },
+  {
+    "from": "/products/wow-design-crafted-rounded-edge-hm-1-1x25cm",
+    "to": "/collections/wow-design-crafted"
+  },
+  {
+    "from": "/en/products/wow-design-crafted-rounded-edge-hm-1-1x25cm",
+    "to": "/en/collections/wow-design-crafted"
+  },
+  {
+    "from": "/products/wow-design-crafted-rounded-edge-hm-1-1x30cm",
+    "to": "/collections/wow-design-crafted"
+  },
+  {
+    "from": "/en/products/wow-design-crafted-rounded-edge-hm-1-1x30cm",
+    "to": "/en/collections/wow-design-crafted"
+  },
+  {
+    "from": "/products/wow-design-enso-rounded-edge-nakama",
+    "to": "/collections/wow-design-enso"
+  },
+  {
+    "from": "/en/products/wow-design-enso-rounded-edge-nakama",
+    "to": "/en/collections/wow-design-enso"
+  },
+  {
+    "from": "/products/wow-design-faces-faces-rounded-edge",
+    "to": "/collections/wow-design-faces"
+  },
+  {
+    "from": "/en/products/wow-design-faces-faces-rounded-edge",
+    "to": "/en/collections/wow-design-faces"
+  },
+  {
+    "from": "/products/wow-design-fayenza-fayenza-rounded-edge",
+    "to": "/collections/wow-design-fayenza"
+  },
+  {
+    "from": "/en/products/wow-design-fayenza-fayenza-rounded-edge",
+    "to": "/en/collections/wow-design-fayenza"
+  },
+  {
+    "from": "/products/wow-design-fez-rounded-edge",
+    "to": "/collections/wow-design-fez"
+  },
+  {
+    "from": "/en/products/wow-design-fez-rounded-edge",
+    "to": "/en/collections/wow-design-fez"
+  },
+  {
+    "from": "/products/wow-design-gea-gea-rounded-edge",
+    "to": "/collections/wow-design-gea"
+  },
+  {
+    "from": "/en/products/wow-design-gea-gea-rounded-edge",
+    "to": "/en/collections/wow-design-gea"
+  },
+  {
+    "from": "/products/wow-design-glow-glow-edge",
+    "to": "/collections/wow-design-glow"
+  },
+  {
+    "from": "/en/products/wow-design-glow-glow-edge",
+    "to": "/en/collections/wow-design-glow"
+  },
+  {
+    "from": "/products/wow-design-grace-grace-rounded-edge",
+    "to": "/collections/wow-design-grace"
+  },
+  {
+    "from": "/en/products/wow-design-grace-grace-rounded-edge",
+    "to": "/en/collections/wow-design-grace"
+  },
+  {
+    "from": "/products/wow-design-gradient-rounded-edge-corner",
+    "to": "/collections/wow-design-gradient"
+  },
+  {
+    "from": "/en/products/wow-design-gradient-rounded-edge-corner",
+    "to": "/en/collections/wow-design-gradient"
+  },
+  {
+    "from": "/products/wow-design-gradient-rounded-edge",
+    "to": "/collections/wow-design-gradient"
+  },
+  {
+    "from": "/en/products/wow-design-gradient-rounded-edge",
+    "to": "/en/collections/wow-design-gradient"
+  },
+  {
+    "from": "/products/wow-design-mestizaje-rounded-edge",
+    "to": "/collections/wow-design-mestizaje"
+  },
+  {
+    "from": "/en/products/wow-design-mestizaje-rounded-edge",
+    "to": "/en/collections/wow-design-mestizaje"
+  },
+  {
+    "from": "/products/wow-design-nouvelle-nouvelle-rounded-edge",
+    "to": "/collections/wow-design-nouvelle"
+  },
+  {
+    "from": "/en/products/wow-design-nouvelle-nouvelle-rounded-edge",
+    "to": "/en/collections/wow-design-nouvelle"
+  },
+  {
+    "from": "/products/wow-design-potters-potters-rounded-edge",
+    "to": "/collections/wow-design-potters"
+  },
+  {
+    "from": "/en/products/wow-design-potters-potters-rounded-edge",
+    "to": "/en/collections/wow-design-potters"
+  },
+  {
+    "from": "/products/wow-design-pure-pure-rounded-edge",
+    "to": "/collections/wow-design-pure"
+  },
+  {
+    "from": "/en/products/wow-design-pure-pure-rounded-edge",
+    "to": "/en/collections/wow-design-pure"
+  },
+  {
+    "from": "/products/wow-design-rebels-rebels-edge",
+    "to": "/collections/wow-design-rebels"
+  },
+  {
+    "from": "/en/products/wow-design-rebels-rebels-edge",
+    "to": "/en/collections/wow-design-rebels"
+  },
+  {
+    "from": "/products/wow-design-sabil-sabil-rounded-edge",
+    "to": "/collections/wow-design-sabil"
+  },
+  {
+    "from": "/en/products/wow-design-sabil-sabil-rounded-edge",
+    "to": "/en/collections/wow-design-sabil"
+  },
+  {
+    "from": "/products/wow-design-skin-skin-edge",
+    "to": "/collections/wow-design-skin"
+  },
+  {
+    "from": "/en/products/wow-design-skin-skin-edge",
+    "to": "/en/collections/wow-design-skin"
+  },
+  {
+    "from": "/products/wow-design-stripes-edge-corner",
+    "to": "/collections/wow-design-stripes"
+  },
+  {
+    "from": "/en/products/wow-design-stripes-edge-corner",
+    "to": "/en/collections/wow-design-stripes"
+  },
+  {
+    "from": "/products/wow-design-stripes-stripes-edge-xl",
+    "to": "/collections/wow-design-stripes"
+  },
+  {
+    "from": "/en/products/wow-design-stripes-stripes-edge-xl",
+    "to": "/en/collections/wow-design-stripes"
+  },
+  {
+    "from": "/products/wow-design-texiture-texiture-edge",
+    "to": "/collections/wow-design-texiture"
+  },
+  {
+    "from": "/en/products/wow-design-texiture-texiture-edge",
+    "to": "/en/collections/wow-design-texiture"
+  },
+  {
+    "from": "/products/wow-design-twin-peaks-tp-edge-xl",
+    "to": "/collections/wow-design-twin-peaks"
+  },
+  {
+    "from": "/en/products/wow-design-twin-peaks-tp-edge-xl",
+    "to": "/en/collections/wow-design-twin-peaks"
+  },
+  {
+    "from": "/products/wow-design-twister-edge",
+    "to": "/collections/wow-design-twister"
+  },
+  {
+    "from": "/en/products/wow-design-twister-edge",
+    "to": "/en/collections/wow-design-twister"
+  },
+  {
+    "from": "/products/wow-design-vestige-vestige-rounded-edge",
+    "to": "/collections/wow-design-vestige"
+  },
+  {
+    "from": "/en/products/wow-design-vestige-vestige-rounded-edge",
+    "to": "/en/collections/wow-design-vestige"
+  },
+  {
+    "from": "/products/wow-design-yoko-rounded-edge",
+    "to": "/collections/wow-design-yoko"
+  },
+  {
+    "from": "/en/products/wow-design-yoko-rounded-edge",
+    "to": "/en/collections/wow-design-yoko"
+  },
+  {
+    "from": "/products/wow-design-zellige-hexa-zellige-hexa-rounded-edge",
+    "to": "/collections/wow-design-zellige-hexa"
+  },
+  {
+    "from": "/en/products/wow-design-zellige-hexa-zellige-hexa-rounded-edge",
+    "to": "/en/collections/wow-design-zellige-hexa"
   }
 ]

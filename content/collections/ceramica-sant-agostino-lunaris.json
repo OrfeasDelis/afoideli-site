@@ -30,8 +30,6 @@
     "Surface names: the sheet prints «Nat», «Kry» and «Plissè» (with «Natural» and «Krystal» under the first two), the names shown, as its code tables and the decors' names print them; the web page's data prints «Natural (NAT)», «Krystal (KRY)» and «PLISSE’», the catalogue «NATURAL SURFACE», «KRYSTAL SURFACE» and «PLISSÈ SURFACE». Which form the site shows awaits the owner.",
     "Plissè's use: the catalogue's English says the surface is «A texture specifically designed for upholstery applications» (PDF page 7) and «designed exclusively for cladding applications» (PDF page 18); the Italian of both reads «applicazioni a rivestimento». The record states no use for Plissè apart from the collection's; the catalogue's photographs show it on walls only.",
     "The sheet prints no slip resistance for the Kry and Plissè surfaces: their cells are empty, as printed.",
-    "The trims' type lines translate the sheet's Italian names (Battiscopa: skirting board; Gradone: step; Ang. … Sx and Dx: corner, left and right), printed under «Special Trims • Pezzi Speciali»; the sheet prints no English name for them, and no source prints a picture of them.",
-    "The code of «Batt 60 Lunaris Pearl Kry» is printed «CSABLPEHK60» (the sheet's page 2, the catalogue's PDF page 29), with an H that the three other Kry skirting codes lack (CSABLWHK60, CSABLIVK60, CSABLOCK60); it is shown as printed, to be confirmed with the maker.",
     "The Deco's colours: the web pages' data give Deco 01 the colour Ivory and Deco 02 the colour Ocean; the sheet prints each Deco code across two colour rows, with two colours under its picture (Deco 01: White and Ivory; Deco 02: Pearl and Ocean). The record names the finishes «01» and «02», as the sheet prints them after the decor's name («Lunaris Deco 01 60120»; the catalogue's Abstract page lists «Deco 01» and «Deco 02»), and states no colour for them.",
     "The sheet prints the packing (pieces, square metres and kilograms per box, boxes per pallet) and a «Suggestion for laying»; they were not collected, so the record does not show them.",
     "No price, stock or delivery data is shown.",
@@ -42,8 +40,8 @@
   "category": "tiles",
   "sub": "marble",
   "summary": {
-    "el": "Πορσελανάτο όψης μαρμάρου σε τέσσερα χρώματα και τρεις επιφάνειες, πάχους 9 mm, με διακοσμητικό, ψηφιδωτά και ειδικά τεμάχια.",
-    "en": "Marble-look porcelain stoneware in four colours and three surfaces, 9 mm thick, with a decor, mosaics and special trims."
+    "el": "Πορσελανάτο όψης μαρμάρου σε τέσσερα χρώματα και τρεις επιφάνειες, πάχους 9 mm, με διακοσμητικό και ψηφιδωτά.",
+    "en": "Marble-look porcelain stoneware in four colours and three surfaces, 9 mm thick, with a decor and mosaics."
   },
   "intro": {
     "el": "Το Lunaris είναι πορσελανάτο εμπνευσμένο από το μάρμαρο Taj Mahal, για δάπεδα και τοίχους, σε τέσσερα χρώματα: White, Ivory, Pearl και Ocean. Η ματ επιφάνεια Nat και η γυαλισμένη Kry καλύπτουν όλα τα μεγέθη, από 30x60 έως 90x180· η ριγέ Plissè και το γεωμετρικό διακοσμητικό Lunaris Deco έχουν διάσταση 60x120.",

@@ -1,5 +1,10 @@
 # Taps category page
 
+## Product choices (D-125)
+
+Use plain «Συλλογές» / “Collections” and «Προϊόντα» / “Products” tabs without totals. Retain the counts
+needed for filters and paging. The whole collection card opens the range. Only product cards have «+».
+
 ## Catalogue update (D-124)
 
 Use a rights-cleared room photograph on collection cards when available. Keep individual references on the
@@ -31,9 +36,9 @@ not decided, and the build does what is written here until he does.
 
 | Item | Entry |
 | --- | --- |
-| Page family and visitor task | The taps category: see whose taps Afoi Deli offers, browse them by collection or by product, narrow them by use, maker, collection or a code or finish, and open a collection's or a product's page or save it to the list |
+| Page family and visitor task | The taps category: see whose taps Afoi Deli offers, browse them by collection or by product, narrow them by use, maker, collection or a code or finish, and open either page or save a specific product |
 | Routes and languages | `/categories/taps/` in Greek, `/en/categories/taps/` in English |
-| Primary action | Open a card (its name is its link). The «+» saves it to the list |
+| Primary action | Open a card (its name is its link). Only product cards have «+» to save a choice |
 | Pilot | Fantini Nostromo, among the six tap collections and the 31 tap products of no collection the proposal drew |
 | Design status | Approved: pull request #20 merged by the owner on 14 December 2026 (D-040) |
 | Data status | No schema change. Every piece the page shows exists in the records or is derived from them (the field map, below) |
@@ -79,7 +84,7 @@ The proposal's two questions were not answered. They are built as drawn:
 | Today's page (the pack) | The approved page |
 | --- | --- |
 | A page head with the count «42 προϊόντα» over the title | Title and one sentence naming the makers, with four illustrated shortcuts by use beside it |
-| One collection, Nostromo, then its 42 products in groups by use, with the listing's filters (function, finish) | Two views, Collections and Products, with counts; filters by maker, collection and a code or finish; the shortcuts by use |
+| One collection, Nostromo, then its 42 products in groups by use, with the listing's filters (function, finish) | Two views, Collections and Products; filters by maker, collection and a code or finish; the shortcuts by use |
 | Only the pack's pilot | Every tap collection and product the records hold: 6 collections and 256 products today |
 | No structured data | Built with the template (D-024, D-066) |
 
@@ -120,7 +125,7 @@ happens when a piece is missing. The phone layout is the proposal's at 390 px; t
 
 | | |
 | --- | --- |
-| Shows | Two tabs, «Συλλογές N» and «Προϊόντα N», with the counts of what the filters leave; «Φίλτρα» opens, in place: makers (checkboxes), a collection (a list, «Όλες οι συλλογές» first, each «Maker · Name», fetched when the filters first open and never in the first HTML, D-106), «Κωδικός ή φινίρισμα» (text) and «Εμφάνιση». Chosen filters stand as chips, each removing itself, with «Καθαρισμός» |
+| Shows | Two tabs, «Συλλογές» and «Προϊόντα»; «Φίλτρα» opens, in place: makers (checkboxes), a collection (a list, «Όλες οι συλλογές» first, each «Maker · Name», fetched when the filters first open and never in the first HTML, D-106), «Κωδικός ή φινίρισμα» (text) and «Εμφάνιση». Chosen filters stand as chips, each removing itself, with «Καθαρισμός» |
 | Reads | Product `brand`, `collection`, `use[]`, the search text (below); collection `id`, `name`, `brand` |
 | Rules | Worked out on the server, over every record of the page, by the family's mapping and the listing tables (D-106); the rules are unchanged. Any checked maker, and any pressed use, then intersected with the collection and the text. A collection card shows when a product of it matches, its count «N από M προϊόντα» when only some do. Typing a code moves to Products. No match: «Δεν βρέθηκαν αποτελέσματα…». Matches outside any collection while Collections is shown: «Τα προϊόντα που βρέθηκαν δεν ανήκουν σε συλλογή.» with «Δείτε τα προϊόντα» |
 | The text | Ignores case, accents, punctuation, symbols and spaces. It finds a product by its name, its code, and each option's name in both languages and its printed code (`data-find`, D-065) |
@@ -131,7 +136,7 @@ happens when a piece is missing. The phone layout is the proposal's at 390 px; t
 
 | | |
 | --- | --- |
-| Shows | `h2` «Συλλογές» (visually hidden once the script runs), then one card for each collection: picture, «+», maker, `h3` name linked to `/collections/<slug>/`, a line, and two facts |
+| Shows | `h2` «Συλλογές» (visually hidden once the script runs), then one card for each collection: picture, maker, `h3` name linked to `/collections/<slug>/`, a line, and two facts |
 | Picture | `media.card`, 4:5, covering its frame at `media.card.position` where the record holds one, else centred. The first loaded at once, the rest lazily |
 | Line | The record's `summary`, whole (D-061). The theme's sheet hides it below 761 px, as the proposal does |
 | Facts | «N προϊόντα»: the collection's products on this page. Then the record's key fact «Finishes» as «N φινιρίσματα», else its key fact «Designer» (D-061). Today: Nostromo 11 finishes, Octo X 6 finishes; Slide, Snap, Aurelia and Veloce their designer |
@@ -275,7 +280,7 @@ form.
 | --- | --- |
 | Page type | `category`; the budgets of `config/budgets.json`, no exception |
 | Reads | The listing tables only, and the terms of the category and of the makers. The mapping (`inc/listing/families/tap-category.php` in the plugin) reads, at import, the fields of the lock's `listing.reads` |
-| First HTML | The head, the sentence, the shortcuts, the tabs and their counts, the closed filters with the makers (a short list) and no collection option, 24 cards of each list, a plain link to the rest of each list |
+| First HTML | The head, the sentence, the shortcuts, the tabs and per-list totals in the markup, the closed filters with the makers (a short list) and no collection option, 24 cards of each list, a plain link to the rest of each list |
 | On demand | The next 24 of a list; a selection's cards and counts, each collection with how many of its products match; the collection list, 200 at a time |
 | Missing data | The lock's part 4, "When data is missing" |
 | Caches stale when | A build of the family is published |
@@ -312,7 +317,7 @@ says so; **pending** means it awaits him; the build does what is written meanwhi
 | --- | --- | --- | --- |
 | Whose taps does Afoi Deli offer? | The heading and the sentence | Category name, makers | No sentence |
 | What can I choose for a given fixture? | The shortcuts and the product cards' types | `use`, `type` | The product stays in the full list |
-| Does a collection have a matching product? | The tabs and the collection cards' counts | Product `collection` | The match is under Products |
+| Does a collection have a matching product? | The collection cards' matching product counts | Product `collection` | The match is under Products |
 | What distinguishes one range from another? | The collection cards' line and facts | `summary`, `keyFacts` | Left out |
 | Which reference should I ask for? | The product card's heading and its page | Key fact «Code», `name` | Never made up: open the product |
 | Can I order this exact combination? | The product's page and the request | – | No availability claim on this page |

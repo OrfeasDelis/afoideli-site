@@ -20,6 +20,7 @@ import { refuse } from "./schemas.ts";
 import { checkSizeWords, sizeWordsNote } from "./size-words.ts";
 import { mapCodes, mapConfigurations } from "./tables.ts";
 import { mapTechnical, technicalNote } from "./technical.ts";
+import { withoutTileTrims } from "./tile-trims.ts";
 import { checkCopy, checkIntro, checkWords, printedText, textValue, typeset } from "./text.ts";
 import { greekWords, wordsNote } from "./words.ts";
 
@@ -371,7 +372,8 @@ export function digestCollection(input: DigestInput): Digest {
   const chosen = selected(input, relativePaths(input.collected, input.folder, `${input.folder}/data/collected.json`));
   // The products the sidecar leaves out are dropped whole before the record is made (left-out-products.ts).
   const left = leftOutProducts(input, chosen);
-  const ctx = contextOf({ ...input, collected: variantsAsProducts(input, withoutWithheldFormats(input, withoutBrandWide(input, withoutLeftOut(chosen, left)))) });
+  const source = contextOf({ ...input, collected: variantsAsProducts(input, withoutWithheldFormats(input, withoutBrandWide(input, withoutLeftOut(chosen, left)))) });
+  const ctx = withoutTileTrims(source);
   checkPlace(ctx);
   const name = recordName(ctx);
   checkSizeWords(ctx);
@@ -383,10 +385,10 @@ export function digestCollection(input: DigestInput): Digest {
   const technical = mapTechnical(ctx);
   const configurations = mapConfigurations(ctx);
   const codes = mapCodes(ctx);
-  checkLeftOut(ctx);
+  checkLeftOut(source);
   checkSidecarWords(ctx);
   const media = mapMedia(ctx);
-  const sources = collectionSources(ctx);
+  const sources = collectionSources(source);
   const products = mapProducts(ctx, sources);
   const decorProducts = mapDecorProducts(ctx, sources);
   const allProducts = [...products.products, ...decorProducts.products];
@@ -394,7 +396,7 @@ export function digestCollection(input: DigestInput): Digest {
   const twice = slugs.find((slug, index) => slugs.indexOf(slug) !== index);
   if (twice !== undefined) refuse(ctx.files.collected, "products", `two products would both be ${twice}: a product and a decor share a name`);
   const { site, collected } = ctx;
-  checkWithheld(ctx);
+  checkWithheld(source);
   const keyFacts = site.keyFacts.map((fact, at) => sidecarKeyFact(ctx, fact, at));
   const wide = [site.brandWide?.surfaces, site.brandWide?.sizes, site.withheldLists?.finishes, site.withheldLists?.surfaces, site.withheldLists?.sizes].filter((note): note is string => note !== undefined);
   const unknown = [

@@ -12,7 +12,7 @@
  *   showrooms [ { id, name } ]
  *   consent   the consent sentence of the language
  *   title     the form's visually hidden heading
- *   chip      optional: the words of the page's chip, where they are not the name the band asks about
+ *   props     the form state, with a page item for an individual product only
  *
  * It reads no record itself.
  *
@@ -28,7 +28,6 @@ $afoideli_band_w = static function ( $key, $el, $en ) use ( $afoideli_band_l ) {
 $afoideli_band_id    = 'enquiry-form';
 $afoideli_band_alert = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.75 18 16.75H2z"></path><path d="M10 8v4M10 14.25v.5"></path></svg>';
 $afoideli_band_chev  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.75 10 12.75 15 7.75"></path></svg>';
-$afoideli_band_x     = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"></path></svg>';
 $afoideli_band_opt   = $afoideli_band_w( 'tpl.enquiryForm.optional', '(προαιρετικό)', '(optional)' );
 
 /**
@@ -53,10 +52,12 @@ $afoideli_band_roles = array(
 	'hotel'     => array( 'roleHotel', 'Ξενοδοχείο ή developer', 'Hotel or developer' ),
 	'other'     => array( 'roleOther', 'Άλλο', 'Other' ),
 );
-$afoideli_band_chip = isset( $afoideli_band['chip'] ) && is_string( $afoideli_band['chip'] ) && '' !== $afoideli_band['chip'] ? $afoideli_band['chip'] : $afoideli_band['name'];
-$afoideli_band_ask  = str_replace( '{name}', $afoideli_band['name'], $afoideli_band_w( 'site.common.askAbout', 'Ρωτήστε για το {name}', 'Ask about {name}' ) );
+$afoideli_band_product = ! empty( $afoideli_band['props']['context'] );
+$afoideli_band_ask     = $afoideli_band_product
+	? str_replace( '{name}', $afoideli_band['name'], $afoideli_band_w( 'site.common.askAbout', 'Ρωτήστε για το {name}', 'Ask about {name}' ) )
+	: $afoideli_band['title'];
 ?>
-<section class="ad-section site-section--request site-enquiry-band" id="enquiry"><div class="ad-wrap"><div class="ad-enquiry"><div class="ad-stack"><div class="ad-stack site-sechead"><p class="ad-eyebrow"><?php echo esc_html( $afoideli_band_w( 'site.common.enquiry', 'Αίτημα', 'Enquiry' ) ); ?></p><h2 class="ad-h2"><?php echo esc_html( $afoideli_band_ask ); ?></h2></div></div><form class="ad-form site-enquiry--compact" novalidate="" aria-labelledby="<?php echo esc_attr( $afoideli_band_id ); ?>-title" action="#enquiry" enctype="multipart/form-data" method="POST" data-afd-form="enquiry" data-afd="LiveEnquiryForm" data-afd-i="0"><div class="ad-notice ad-notice--error" hidden="" tabindex="-1"><?php echo $afoideli_band_alert; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a fixed icon. ?><div><p class="ad-notice__title"><?php echo esc_html( $afoideli_band_w( 'tpl.enquiryForm.errorSummaryTitle', 'Ελέγξτε τα παρακάτω:', 'Check the following:' ) ); ?></p><ul></ul></div></div><h2 class="ad-sr" id="<?php echo esc_attr( $afoideli_band_id ); ?>-title" tabindex="-1"><?php echo esc_html( $afoideli_band['title'] ); ?></h2><div class="ad-field site-enquiry__about"><p class="ad-field__label"><?php echo esc_html( $afoideli_band_w( 'tpl.enquiryForm.about', 'Σχετικά με', 'About' ) ); ?></p><ul class="ad-chiprow"><li><button type="button" class="ad-chip ad-chip--context" aria-label="<?php echo esc_attr( str_replace( '{item}', $afoideli_band_chip, $afoideli_band_w( 'tpl.enquiryForm.removeItem', 'Αφαίρεση {item}', 'Remove {item}' ) ) ); ?>"><?php echo esc_html( $afoideli_band_chip ); ?><?php echo $afoideli_band_x; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button></li></ul></div><fieldset class="ad-fieldset"><legend><?php echo esc_html( $afoideli_band_w( 'tpl.enquiryForm.typeLegend', 'Τι χρειάζεστε;', 'What do you need?' ) ); ?></legend><div class="ad-choices">
+<section class="ad-section site-section--request site-enquiry-band" id="enquiry"><div class="ad-wrap"><div class="ad-enquiry"><div class="ad-stack"><div class="ad-stack site-sechead"><p class="ad-eyebrow"><?php echo esc_html( $afoideli_band_w( 'site.common.enquiry', 'Αίτημα', 'Enquiry' ) ); ?></p><h2 class="ad-h2"><?php echo esc_html( $afoideli_band_ask ); ?></h2></div></div><form class="ad-form site-enquiry--compact" novalidate="" aria-labelledby="<?php echo esc_attr( $afoideli_band_id ); ?>-title" action="#enquiry" enctype="multipart/form-data" method="POST" data-afd-form="enquiry" data-afd="LiveEnquiryForm" data-afd-i="0"><div class="ad-notice ad-notice--error" hidden="" tabindex="-1"><?php echo $afoideli_band_alert; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a fixed icon. ?><div><p class="ad-notice__title"><?php echo esc_html( $afoideli_band_w( 'tpl.enquiryForm.errorSummaryTitle', 'Ελέγξτε τα παρακάτω:', 'Check the following:' ) ); ?></p><ul></ul></div></div><h2 class="ad-sr" id="<?php echo esc_attr( $afoideli_band_id ); ?>-title" tabindex="-1"><?php echo esc_html( $afoideli_band['title'] ); ?></h2><fieldset class="ad-fieldset"><legend><?php echo esc_html( $afoideli_band_w( 'tpl.enquiryForm.typeLegend', 'Τι χρειάζεστε;', 'What do you need?' ) ); ?></legend><div class="ad-choices">
 <?php
 $afoideli_band_first = true;
 foreach ( $afoideli_band_types as $afoideli_band_value => $afoideli_band_type ) :
@@ -66,7 +67,7 @@ foreach ( $afoideli_band_types as $afoideli_band_value => $afoideli_band_type ) 
 	$afoideli_band_first = false;
 endforeach;
 ?>
-</div></fieldset><input type="hidden" name="lang" value="<?php echo esc_attr( $afoideli_band_l ); ?>"><input type="hidden" name="token" value=""><input type="hidden" name="page" value="<?php echo esc_attr( $afoideli_band['page'] ); ?>"><input type="hidden" name="item" value="<?php echo esc_attr( '{"kind":"page"}' ); ?>"><div class="ad-sr" aria-hidden="true"><label for="<?php echo esc_attr( $afoideli_band_id ); ?>-website"><?php echo esc_html( $afoideli_band_w( 'site.enquiry.trapLabel', 'Αφήστε αυτό το πεδίο κενό', 'Leave this field empty' ) ); ?></label><input type="text" id="<?php echo esc_attr( $afoideli_band_id ); ?>-website" tabindex="-1" autocomplete="off" name="website" value=""></div><div class="site-enquiry__fields"><div class="ad-form__row ad-form__row--2"><div class="ad-field"><label class="ad-field__label" for="<?php echo esc_attr( $afoideli_band_id ); ?>-room"><?php echo esc_html( $afoideli_band_w( 'tpl.enquiryForm.showroom', 'Showroom', 'Showroom' ) ); ?></label><div class="ad-select ad-select--block"><select id="<?php echo esc_attr( $afoideli_band_id ); ?>-room" name="showroom">
+</div></fieldset><input type="hidden" name="lang" value="<?php echo esc_attr( $afoideli_band_l ); ?>"><input type="hidden" name="token" value=""><input type="hidden" name="page" value="<?php echo esc_attr( $afoideli_band['page'] ); ?>"><?php if ( $afoideli_band_product ) : ?><input type="hidden" name="item" value="<?php echo esc_attr( '{"kind":"page"}' ); ?>"><?php endif; ?><div class="ad-sr" aria-hidden="true"><label for="<?php echo esc_attr( $afoideli_band_id ); ?>-website"><?php echo esc_html( $afoideli_band_w( 'site.enquiry.trapLabel', 'Αφήστε αυτό το πεδίο κενό', 'Leave this field empty' ) ); ?></label><input type="text" id="<?php echo esc_attr( $afoideli_band_id ); ?>-website" tabindex="-1" autocomplete="off" name="website" value=""></div><div class="site-enquiry__fields"><div class="ad-form__row ad-form__row--2"><div class="ad-field"><label class="ad-field__label" for="<?php echo esc_attr( $afoideli_band_id ); ?>-room"><?php echo esc_html( $afoideli_band_w( 'tpl.enquiryForm.showroom', 'Showroom', 'Showroom' ) ); ?></label><div class="ad-select ad-select--block"><select id="<?php echo esc_attr( $afoideli_band_id ); ?>-room" name="showroom">
 <?php foreach ( $afoideli_band['showrooms'] as $afoideli_band_room ) : ?>
 <option value="<?php echo esc_attr( $afoideli_band_room['id'] ); ?>"><?php echo esc_html( $afoideli_band_room['name'] ); ?></option>
 <?php endforeach; ?>

@@ -67,9 +67,6 @@
   }
   for (const img of all(".ic-intro img, .ic-info img, .ic-palette img")) watchImage(img);
 
-  // The collection's save +: the theme's island, shown when the saved list can be kept.
-  if (store) for (const button of all(".ic-save")) button.hidden = false;
-
   // ---------------------------------------------------------------------------------------------------- the gallery
   // A native horizontal scroll area with matching captions, as the proposal draws it.
   if (one(".ic-gallery")) {
@@ -576,7 +573,7 @@
     const context = product ? [{ id: "choice:" + href, label, href, detail }] : [];
     AFD.enquiry?.prefill({ type: "info", context, notes: [file, product ? "" : finish], focus: true });
   }
-  for (const link of all(".ic-story [data-ask], .ic-info [data-ask]")) link.addEventListener("click", event => ask(event, link, null));
+  for (const link of all(".ic-info [data-ask]")) link.addEventListener("click", event => ask(event, link, null));
 
   // ------------------------------------------------------------------------------------------------- the start
   for (const element of all(".ic-mounts, [data-clear-finish], .ic-picks, .ic-search")) element.hidden = false;

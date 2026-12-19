@@ -57,16 +57,11 @@
     const bottom = one(`.tcat-bottom[data-kind="${kind}"]`, panel);
     return {
       kind, panel, bottom, grid: one(".ad-grid", panel), link: one(".ad-btn", bottom), shown: one(".ad-caption", bottom),
-      of: bottom.dataset.of || "", cards: [], total: Number(one("span", tabs[i]).textContent) || 0, start: 0, filling: null
+      of: bottom.dataset.of || "", cards: [], total: Number(panel.dataset.total) || 0,
+      start: Number(panel.dataset.offset) || 0, filling: null
     };
   });
   const [collections, products] = lists;
-  // A page of a later list (…/products/page/2/) starts where its address says.
-  lists.forEach(list => {
-    const caption = parseInt(list.shown.textContent, 10);
-    const held = all("article", list.grid).length;
-    list.start = Number.isFinite(caption) ? Math.max(0, caption - held) : 0;
-  });
 
   const isOn = button => button.getAttribute("aria-pressed") === "true";
   const tabFocus = () => tabs[view].focus();
@@ -286,11 +281,10 @@
   }
 
   function render() {
-    const counts = lists.map(list => list.total);
+    const total = lists[view].total;
     tabs.forEach((tab, i) => {
       tab.setAttribute("aria-selected", String(view === i));
       tab.tabIndex = view === i ? 0 : -1;
-      tab.querySelector("span").textContent = counts[i];
       panels[i].hidden = i !== view;
     });
     showProducts();
@@ -300,8 +294,8 @@
     unassigned.hidden = view !== 0 || collections.total > 0 || !products.total;
     count.textContent = [
       ...[...chips.children].map(node => node.textContent),
-      tabs[view].firstChild.textContent.trim() + " " + counts[view],
-      ...(!counts[view] ? [(products.total ? unassigned : empty).firstChild.textContent.trim()] : [])
+      tabs[view].textContent + " " + total,
+      ...(!total ? [(products.total ? unassigned : empty).firstChild.textContent.trim()] : [])
     ].join(" · ");
     remember();
   }

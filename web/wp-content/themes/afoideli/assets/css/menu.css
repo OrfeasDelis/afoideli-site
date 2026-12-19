@@ -968,14 +968,8 @@ body.panel-open .ad-toast, body:has(.ad-drawer:not([hidden]), dialog[open]) .ad-
     margin-inline: calc(-1 * var(--g));
     border-top: var(--border-hairline) solid var(--color-border-subtle);
   }
-  .mobile-selection {
-    grid-column: 1 / -1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-align: center;
-  }
-  .mobile-selection:empty, .ps-actions:not(:has(*)),
+  .mobile-actions .sp-finish-links { grid-column: 1 / -1; }
+  .ps-actions:not(:has(*)),
   .fb-product-action:not(:has(*)), .sp-actions:not(:has(*)), .tc-order .tc-tools:not(:has(*)) { display: none; }
   .ad-page main .mobile-actions > :is(button, a) {
     display: flex;

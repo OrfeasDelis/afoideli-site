@@ -2,9 +2,9 @@
   "id": "sanitary-collection",
   "title": "Sanitary collection page",
   "state": "locked",
-  "version": 6,
+  "version": 7,
   "lockedOn": "2026-12-16",
-  "decision": "D-124",
+  "decision": "D-125",
   "specification": "docs/design/pages/SANITARY_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -226,14 +226,14 @@
     }
   },
   "pins": {
-    "docs/locks/sanitary-collection.md": "4e3fce5d7095f3e85cb5d7f00c8a1e5e32d4a6caa20e4f370e79c797d759d1c4",
-    "docs/design/pages/SANITARY_COLLECTION.md": "9a5ce973ed42d52d7dfa75b42f0ef5188f1a296351dab79a1b9fc4b27fa03f91",
+    "docs/locks/sanitary-collection.md": "d2eee5ae70f6265740e27634937c061d05c003ec3ca3acd7756a2629e5ede1c8",
+    "docs/design/pages/SANITARY_COLLECTION.md": "afda0dc9543a626d5960320891814950411c9734d11aa5e18f868846299c4f5f",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-collection.php": "5efb63d8aedf6ca854d6b432de8462e87721ac5ef015240f7dcc29c85b105c8b",
-    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "2e8eb31609b2fd520f5d6026e82be99fe5c248fb8574f8e956559cd9970bdeb7",
-    "web/wp-content/themes/afoideli/views/sanitary-collection.php": "3db468ea2cafe49fab599ad28b412268102ad167e5a91cc37fee7bdb8f0acbd5",
+    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "a7579f8e3f7a569102046fbb34b0a40eed7d3156e2789a9242ac5ebcd831c0a3",
+    "web/wp-content/themes/afoideli/views/sanitary-collection.php": "ed6136749eceade4a9d782e6f8cfd7ba810f96d4f3e8f8e1d20f5797a3e97abe",
     "web/wp-content/themes/afoideli/views/sanitary-collection-card.php": "e644d2614c479c40f457a23927e99fce21be72ba326ccc17e57563824161fe67",
-    "web/wp-content/themes/afoideli/assets/css/sanitary-collection.css": "fed586c997bdf0b46b33ae5b69ba8f4de9401af92e16346b9bea13a3860e8b2f",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js": "567e43ff7fc9384ec7fe721a1762f96376003e813ac7d572d6e296e0d2c84702"
+    "web/wp-content/themes/afoideli/assets/css/sanitary-collection.css": "3f509850b479f65f81b48fb5c54fdce628468606c90b9e819b048ed7b038e14c",
+    "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js": "56436a5b70eed73e014da4f2ee847cd76d6eea4e43956346d0775ad2fcdd28f9"
   },
   "history": [
     {
@@ -271,6 +271,12 @@
       "date": "2026-12-19",
       "decision": "D-124",
       "note": "Carry compatible choices and omit redundant selectors"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-19",
+      "decision": "D-125",
+      "note": "Browse the range without collection actions or an automatic attachment."
     }
   ]
 }

@@ -3,7 +3,7 @@
 This family draws the tiles category and one page for each of its looks that holds a collection, in Greek and in
 English: every collection and every product whose category is `tiles`, as cards with links to their own pages, with a
 line of looks, a card size, two views and filters by maker, colour, surface, size and a name. It was designed on all
-148 tile collections and 551 tile products, with Florim SensiTerre as the example collection. From version 2 (D-103,
+148 tile collections and 357 tile products, with Florim SensiTerre as the example collection. From version 2 (D-103,
 D-105) it reads the shared listing system: the first HTML holds a bounded batch of each list, and every card is
 reached through plain links; part 4 says what loads when.
 
@@ -34,8 +34,8 @@ is decided in his words, and each stays his to change: by a new decision, then a
 - From version 2, the points D-105 marks as awaiting him: the wording of the plain links and of a later page's title,
   the line a failed request shows, and which of 8 and 9 products he means for Terracotta → Florim → Mattone.
 - The proposal's questions, built as drawn: Collections is the view the page opens on; one line of short look names;
-  the four filters and the name in one sheet, with a shortcut to each group on a wide screen; the card size by + and
-  −, kept for the tab session.
+  the four filters and the name in one sheet, with a shortcut to each group on a wide screen; the card size by grid
+  buttons, kept for the tab session.
 - The preview's imports (D-098).
 
 ## Why the data file lists no fields
@@ -86,8 +86,8 @@ that a record collected for its own page also gives a good card and good filters
 | A finish's photograph | That piece in that finish | The product card's frame, as above | Not settled (below) | One for each finish in `finishes[].image` | «name · colour · surface», the page's words for the choices |
 | A colour's sample | The colour's sample | A small square beside the colour's name in the sheet | – | One for each base | Empty: the name beside it says it |
 
-**Smallest side worth collecting.** Not settled, as for the tile collection (open question 16 of `docs/STATE.md`). With
-+ the cards reach two across on a wide screen, so a collection picture is drawn at most half of the 1,560 px page in a
+**Smallest side worth collecting.** Not settled, as for the tile collection (open question 16 of `docs/STATE.md`). At the largest
+card size the cards reach two across on a wide screen, so a collection picture is drawn at most half of the 1,560 px page in a
 4:5 frame, and one card across on a phone; the digest writes every picture at most 1,600 px on its longest side
 (`scripts/lib/digest/media.ts`).
 
@@ -107,6 +107,9 @@ this family also:
 - Greek names for surfaces: they come from the records' own Greek (D-094); none is added for the filters.
 
 ## 2. How the page is laid out
+
+**Product choices (D-125).** Use plain «Συλλογές» / “Collections” and «Προϊόντα» / “Products” tabs without totals. Retain the counts
+needed for filters and paging. The whole collection card opens the range. Only product cards have «+».
 
 **Catalogue update (D-124).** Use the collections and products tabs for room photography and individual
 materials. Recall the current tab on a fresh category visit in the same session. Reflect active choices in the
@@ -156,9 +159,9 @@ Phone: the proposal's layout at 390 px. Wide screen: from 1,051 px.
 | Order | Section | Shows when | When it does not show | On a phone | On a wide screen |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Breadcrumb: Αρχική › Πλακάκια, and › the look on a look's page | Always | – | One line | One line |
-| 2 | Identity: the one `h1` «Πλακάκια», the look's name beside it; + and − (with script) | Always | Without script no buttons | The look's name under the heading | Beside the heading |
+| 2 | Identity: the one `h1` «Πλακάκια», the look's name beside it; grid buttons (with script) | Always | Without script no buttons | The look's name under the heading | Beside the heading |
 | 3 | Looks: «Όλα» and each look with a collection, the current one marked | Always | A look with no collection | The whole names that fit, All and the current one among them, and a chevron that shows the rest | One line where the names fit, else the chevron |
-| 4 | Views and filters (with script): «Συλλογές N», «Προϊόντα N», the shortcuts, «Φίλτρα», the chips | Always with script | A group with fewer than two values on the page; the Products tab where the page has no product | One «Φίλτρα» button | A shortcut for each offered group, and «Φίλτρα» |
+| 4 | Views and filters (with script): «Συλλογές», «Προϊόντα», the shortcuts, «Φίλτρα», the chips | Always with script | A group with fewer than two values on the page; the Products tab where the page has no product | One «Φίλτρα» button | A shortcut for each offered group, and «Φίλτρα» |
 | 5 | Collections (`#collections`) | Always; the view the page opens on | – | Two across, square pictures; at least eight, then «Περισσότερες συλλογές» | Four from 1,051 px, five from 1,320 px, 4:5 pictures; at least eight, rounded up to whole rows |
 | 6 | Products (`#products`) | Where the page has a product; behind its tab with script | No product (Bricklane) | Two across | As the collections; at least twelve, rounded up to whole rows |
 | 7 | The filter sheet, a `dialog` | Opened by a shortcut or «Φίλτρα» | – | The whole screen | A full-height panel at the right edge, at most 30 rem wide, over a scrim |
@@ -176,8 +179,8 @@ shows. The filters' choices are not in the HTML: they are fetched when a group i
 | --- | --- | --- |
 | Collection card | 4:5, cover; square below 761 px | `aspect-collection-card`, `aspect-model-card`; the theme's `ad-grid--collections` |
 | Product card | Square, contained with an 8% inset unless `imageMode` is `context` | `aspect-model-card`; the theme's `ad-grid--models` |
-| Columns | Two below 600 px, three from 600, four from 1,051, five from 1,320; a view with fewer cards starts with as many, never under four from 600 px; + and − from one to three on a phone, from two to seven wider, as 176 px a column allow (the grid's `--ad-cols`) | `layout-max-width` (1,560 px) |
-| Tabs, shortcuts, chips, + and −, the sheet's rows | At least 44 px high | `size-touch` |
+| Columns | Two below 600 px, three from 600, four from 1,051, five from 1,320; a view with fewer cards starts with as many, never under four from 600 px; grid buttons from one to three on a phone, from two to seven wider, as 176 px a column allow (the grid's `--ad-cols`) | `layout-max-width` (1,560 px) |
+| Tabs, shortcuts, chips, grid buttons, the sheet's rows | At least 44 px high | `size-touch` |
 | Missing picture | The dot-grid frame with «Εικόνα σε αναμονή» | The site's placeholder |
 
 ### What may differ between two states of the page
@@ -227,7 +230,7 @@ D-008). A record that the schema accepts gives a card; a card with less shows le
 | Output | Rule for this family | Built from | State |
 | --- | --- | --- | --- |
 | Title | `{Category} · Αφοί Δελή`, and on a look's page `{Look} · {Category} · Αφοί Δελή` (`· Afoi Deli` in English): «Πλακάκια · Αφοί Δελή», «Όψη terracotta · Πλακάκια · Αφοί Δελή», "Terracotta look · Tiles · Afoi Deli" | The terms of the category and the look | Verified on the build's test site, in both languages, on All, Terracotta and Bricklane (pull request #38). The pattern is not answered in words (D-097, D-099) |
-| Description | The heading, the counts of the two views and the makers: «Πλακάκια: 148 συλλογές και 551 προϊόντα των Ceramica Sant'Agostino, Florim, Kronos, Mutina, Provenza και WOW Design.» | The terms, the records listed | Verified the same way: with one maker and no product, «Πλακάκια · Bricklane: 1 συλλογή των Kronos.» Not answered in words (D-097) |
+| Description | The heading, the counts of the two views and the makers: «Πλακάκια: 148 συλλογές και 357 προϊόντα των Ceramica Sant'Agostino, Florim, Kronos, Mutina, Provenza και WOW Design.» | The terms, the records listed | Verified the same way: with one maker and no product, «Πλακάκια · Bricklane: 1 συλλογή των Kronos.» Not answered in words (D-097) |
 | The one h1 and the headings under it | `h1` the category, with the look's name; `h2` Συλλογές with an `h3` per collection; `h2` Προϊόντα with an `h3` per product, where the page has one; `h2` Φίλτρα in the closed sheet; `h2` the band's title; in the HTML before any script | The terms, the records, the settings | Verified: one `h1` and the outline in both languages, on All, Terracotta and Bricklane |
 | Canonical address and the page's other language | The page's own address, without a query; `hreflang` `el`, `en` and `x-default` (the Greek), for each language whose page holds a collection. A later page of a list is its own page: its own canonical address, the title «{Category} · Συλλογές, σελίδα 2 · Αφοί Δελή», and the same page of the other language where that language's list is as long (D-104, D-105) | The terms and the listing tables in each language | Verified on the test site; the later pages verified on 15 December 2026 (`tests/wp/suites/tile-category.mjs`) |
 | Indexing and the sitemap | `noindex, nofollow` (robots meta and `X-Robots-Tag`) while the theme's stage is not production; filters never in an address. In the sitemap: both languages and every populated look, no query | The theme's stage (`afoideli_stage()`) | `noindex` verified on the test site, at the stage `review`. The production case has not been seen; which setting decides is open question 18. Sitemap decided: it does not exist yet |
@@ -276,7 +279,7 @@ check holds them against the mapping and the record schemas.
 | In the first HTML | Fetched when asked |
 | --- | --- |
 | The page's head tags and structured data | |
-| The line of looks, the tabs with their counts, the shortcut of each group the page offers | |
+| The line of looks, the tabs and per-list totals in the markup, the shortcut of each group the page offers | |
 | The first 24 collections and the first 24 products, each with its picture, words and link | The next 24 of a list, when «Περισσότερα» needs them |
 | A plain link to the next page of each list | |
 | The closed sheet, with each offered group's heading and no choice | A group's choices, 200 at a time, when the group is opened or searched |

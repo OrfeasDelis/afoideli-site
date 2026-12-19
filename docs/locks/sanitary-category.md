@@ -62,6 +62,9 @@ print, or one read from a photograph, a code or an address.
 
 ## 2. How the page is laid out
 
+**Product choices (D-125).** Use plain «Συλλογές» / “Collections” and «Προϊόντα» / “Products” tabs without totals. Retain the counts
+needed for filters and paging. The whole collection card opens the range. Only product cards have «+».
+
 **Catalogue update (D-124).** Use room photography for collections where permitted and individual product images
 for model selection. Restore the view and useful filters from a shared address and preserve the session view on
 return. Carry the selected compatible finish into the product when identifiable. The shared rules in
@@ -142,7 +145,7 @@ of them matches and counts them. The counts next to choices are products. Itaca'
 | In the first HTML | Fetched when asked |
 | --- | --- |
 | The page's head tags and structured data | |
-| The sub-categories, the tabs with their counts, the groups the page offers, with no choice | A group's choices with their counts, 200 at a time, when it is opened or searched (Maker when More filters opens) |
+| The sub-categories, the tabs and per-list totals in the markup, the groups the page offers, with no choice | A group's choices with their counts, 200 at a time, when it is opened or searched (Maker when More filters opens) |
 | The Finish heading's four samples | Its samples for a selection |
 | The first 24 collections and the first 24 products, each with its picture, words, link, finish count and strip | The next 24 of a list, when «Περισσότερα» needs them |
 | A plain link to the next page of each list | |

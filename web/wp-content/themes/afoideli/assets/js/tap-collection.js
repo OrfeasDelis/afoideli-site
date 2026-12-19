@@ -155,9 +155,8 @@
     return url.pathname.replace(/\/$/u, "") + url.search;
   };
 
-  // Unlinked requests (a finish across the whole collection) are independent, removable notes.
-  function enquire(line, context = []) {
-    site().enquiry?.prefill({ type: "info", context, notes: context.length ? [] : [line], focus: true });
+  function enquire(context) {
+    site().enquiry?.prefill({ type: "info", context, focus: true });
   }
 
   for (const link of all("[data-file]")) {
@@ -165,7 +164,7 @@
       if (!plainClick(event)) return;
       event.preventDefault();
       const label = link.dataset.label || "";
-      enquire([brand, collection, label].filter(Boolean).join(" · "), [
+      enquire([
         { id: "choice:" + itemPath(link.href), label: [collection, label].filter(Boolean).join(" · "), href: itemPath(link.href) },
       ]);
       w.history.pushState(w.history.state, "", w.location.pathname + w.location.search + "#enquiry");
@@ -425,13 +424,6 @@
     for (const [item, rec] of state) if (rec.chosen && !item.hidden) carry(rec);
   }, { once: true });
 
-  const ask = one(".nt-ask");
-  if (ask !== null) {
-    ask.addEventListener("click", (event) => {
-      if (plainClick(event) && metal) enquire([brand, collection, readName(labels.get(metal))].filter(Boolean).join(" · "));
-    });
-  }
-
   // ---------------------------------------------------------------------------------------------- a model's details
 
   // The chooser holds only the finishes of this model's own table. Browsing another finish here leaves the filters.
@@ -541,12 +533,12 @@
   });
 
   // A request attaches the model's own page with its finish (?fin=), which the server checks against the record
-  // (D-054). Its visible chip distinguishes models and includes their exact references.
+  // (D-054). Keep the exact reference with the enquiry.
   one(".nt-qactions a", dialog).addEventListener("click", (event) => {
     if (!plainClick(event)) return;
     following = true;
     dialog.close();
     const href = itemPath(modelLink.href).replace(/\?.*$/u, "") + "?fin=" + encodeURIComponent(variant.value);
-    enquire(line, [{ id: "choice:" + href, label: [title.textContent, requested].filter(Boolean).join(" · "), href }]);
+    enquire([{ id: "choice:" + href, label: [title.textContent, requested].filter(Boolean).join(" · "), href }]);
   });
 })();

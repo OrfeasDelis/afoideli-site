@@ -1,4 +1,4 @@
-/* D-124. An editorial opening for small ranges. Preserve the existing card link and save control. */
+/* D-124. An editorial opening for small ranges. Preserve card links and product controls. */
 .site-main[data-range] .fb-page-hero__split { grid-template-columns: minmax(0, 1fr); }
 .site-main[data-range] .range-related a {
   display: inline-flex;

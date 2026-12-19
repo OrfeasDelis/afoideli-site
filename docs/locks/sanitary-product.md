@@ -75,6 +75,9 @@ crawlers); an editorial opening finish (the design's Agave), which has no field.
 
 ## 2. How the page is laid out
 
+**Product choices (D-125).** Keep the selection beside each part, including paired finishes. Save and request the configured product
+without repeating the selection above the actions or showing “About” chips in the form.
+
 **Catalogue update (D-124).** Keep measurements, selected finishes and use constraints near the product.
 Preserve a part selected before entry without silently choosing the other part. Save and reopen the same
 configuration. Show the full breadcrumb on request on a narrow paired product. Put secondary technical facts in

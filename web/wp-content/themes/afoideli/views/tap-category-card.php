@@ -7,7 +7,7 @@
  * approved proposal's, as the page printed them before.
  *
  * Expects $afoideli_tcat_card (the card), $afoideli_tcat_l (the labels), $afoideli_tcat_eager (whether its picture is
- * the page's first) and $afoideli_tcat_save (its save toggle's place among the page's, or the answer's).
+ * the page's first) and $afoideli_tcat_save (the product index in this batch).
  *
  * @package afoideli
  */
@@ -38,7 +38,9 @@ $afoideli_tcat_plus = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="tru
 					echo '></div>';
 				}
 				?>
-				<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="<?php echo esc_attr( $afoideli_tcat_l['save'] . ': ' . ( $afoideli_tcat_k ? $afoideli_tcat_card['reference'] : $afoideli_tcat_card['name'] ) ); ?>" data-afd="SaveToggle" data-afd-i="<?php echo esc_attr( (string) $afoideli_tcat_save ); ?>"><?php echo $afoideli_tcat_plus; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+				<?php if ( $afoideli_tcat_k ) : ?>
+				<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="<?php echo esc_attr( $afoideli_tcat_l['save'] . ': ' . $afoideli_tcat_card['reference'] ); ?>" data-afd="SaveToggle" data-afd-i="<?php echo esc_attr( (string) $afoideli_tcat_save ); ?>"><?php echo $afoideli_tcat_plus; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+				<?php endif; ?>
 			</div>
 			<div class="ad-card__body">
 <?php if ( $afoideli_tcat_k ) : ?>

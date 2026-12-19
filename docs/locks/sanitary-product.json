@@ -2,9 +2,9 @@
   "id": "sanitary-product",
   "title": "Sanitary product page",
   "state": "locked",
-  "version": 6,
+  "version": 7,
   "lockedOn": "2026-12-17",
-  "decision": "D-124",
+  "decision": "D-125",
   "specification": "docs/design/pages/SANITARY_PRODUCT.md",
   "records": {
     "type": "product",
@@ -156,10 +156,10 @@
     ]
   },
   "pins": {
-    "docs/locks/sanitary-product.md": "85e36007ce972daa0c1d3fda405d59a0c4b7317d5155e59ba819a385f7220592",
-    "docs/design/pages/SANITARY_PRODUCT.md": "4e801fd1446ea695809af838a29345de0673d5a5cae1a5c275df39d7f5add083",
+    "docs/locks/sanitary-product.md": "e9b84fe28cdcae539928b833178fd762ebde17377279b2da194cbb62a1df419d",
+    "docs/design/pages/SANITARY_PRODUCT.md": "e2c9bdfc7c0b84e8447c9bed222d4534cbdf11c67682feb53badce161daf75a1",
     "web/wp-content/themes/afoideli/inc/sanitary-product.php": "b8cb7220c44cdd580f529b8992b3a983c9dace520b14a4625603024a127a33e1",
-    "web/wp-content/themes/afoideli/views/sanitary-product.php": "de8bc6f8cbd63b9cb28fc93e1944b07e3c506048c6e8a359d87f6dcd1c6c958c",
+    "web/wp-content/themes/afoideli/views/sanitary-product.php": "a24e6066eaea96eb60ccd9ea51b127d857b743926f4628957bfb2d8f78abdaac",
     "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "1c03d785b8b7748122ea19c221227ae0323fb89fff440fb4bbfe3c8d8be6b486",
     "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "c797243f2a0e4cda101925366276d520fe9da4ee43104d9f70e1b4b075061745"
   },
@@ -199,6 +199,12 @@
       "date": "2026-12-19",
       "decision": "D-124",
       "note": "Preserve each part and put the essential measurements first"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-19",
+      "decision": "D-125",
+      "note": "Keep finish choices and remove the repeated selection line and visible request tags."
     }
   ]
 }

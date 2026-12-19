@@ -1,16 +1,21 @@
 # Tap product page
 
+## Product choices (D-125)
+
+Show the finish and applicable references with the product. Keep the action row free of a second readout.
+Carry the selected model, finish and codes into the enquiry without visible “About” chips.
+
 ## Catalogue update (D-124)
 
 Keep the documented measurement, finish and applicable codes visible. Place secondary technical facts under an
 accessible disclosure. Distinguish a general model picture from an exact finish picture in the caption and
-enlarged view. Link to the current finish and include it once in the saved item and request summary.
+enlarged view. Link to the current finish and include it once in the saved item and enquiry.
 
 The shared rules in `FRAME.md` and this update govern differences with earlier versions.
 
 ## Visibility update (D-123)
 
-Keep the selected finish and the external and built-in codes visible in the phone summary when both apply. Apply
+Keep the selected finish and the external and built-in codes visible in the product details when both apply. Apply
 the shared action hierarchy. The list identifies the chosen finish and links back to that choice.
 
 The shared rules in `FRAME.md` and this update take precedence over earlier layout descriptions.
@@ -220,15 +225,9 @@ the close button return focus to «Σύγκριση». The built-in part under t
 
 ### 11. The request band (`#enquiry`)
 
-The theme's band (`views/enquiry-band.php`), «Ρωτήστε για το <collection>», type «Πληροφορίες». Its page chip names the
-product as the email does («Fantini Nostromo 5002E013B+4400M111A»; the band's optional `chip`, D-086). «Ζητήστε
-πληροφορίες», the file request and the band's «Πληροφορίες» attach the product in its chosen finish
-(`/products/<slug>?fin=<id>`) as a chip «<maker> <collection> <name> · <finish> · <reference> + <built-in>», and add
-the generated line(s) to the visitor's message, each ending with a line break so that typing starts on a line of its
-own. **One choice per product** (D-086): a new finish replaces this product's earlier finish chip and the lines this
-page wrote for it; what the visitor typed, and chips of other products, stay. The same request again changes nothing.
-Never sends. The server names the page and the product in a
-finish from the record and refuses any other query (D-084).
+The shared band carries the model, selected finish (`/products/<slug>?fin=<id>`) and applicable codes as
+verified request data. The server resolves the selection against the record. A new finish replaces the prior
+choice for this product. Keep file references and choices separate from the visitor's message.
 
 ## The finish selection
 
@@ -250,7 +249,8 @@ Rules, in order:
 
 **Acceptance case.** On `/products/fantini-nostromo-5002e013b-4400m111a/`: the page opens on Chrome, its photograph
 (`gallery[0]`), «Φινίρισμα · Chrome», 50 02 E013B and 4400M111A. Choosing P6 gives «Matt British Gold PVD», 50 P6 E013B
-with 4400M111A, the address `?fin=matt-british-gold-pvd`, the English link with the same query, and the request's chip
+with 4400M111A, the address `?fin=matt-british-gold-pvd`, the English link with the same query, and the
+request's verified reference
 «Fantini Nostromo 5002E013B+4400M111A · Matt British Gold PVD · 50 P6 E013B + 4400M111A». Today its picture is the
 placeholder: the record has no photograph of that finish. Once the owner adds the ten photographs (below), the same
 choice shows Fantini's photograph of the gold mixer, with no change of the template.

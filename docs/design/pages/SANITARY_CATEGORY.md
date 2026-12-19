@@ -1,5 +1,10 @@
 # The sanitary category page
 
+## Product choices (D-125)
+
+Use plain «Συλλογές» / “Collections” and «Προϊόντα» / “Products” tabs without totals. Retain the counts
+needed for filters and paging. The whole collection card opens the range. Only product cards have «+».
+
 ## Catalogue update (D-124)
 
 Use room photography for collections where permitted and individual product images for model selection. Restore
@@ -69,7 +74,7 @@ As the proposal's notes, section 3, with these sources.
 | Trail and `h1` | The terms of `sanitary` and of the sub-category in the language | – |
 | Card size | – (script) | Hidden without script and on an empty page |
 | Sub-categories | The tree's terms | – |
-| Two views | The counts of the page's collections and products | Not on an empty page |
+| Two views | «Συλλογές» and «Προϊόντα» | Not on an empty page |
 | Type, Finish, Kind, Mounting | Below | A group with fewer than two choices on the page is left out |
 | More filters | Maker, Collection (each with two choices or more), the search field | The button reads «Αναζήτηση» / "Search" where it holds the search alone |
 | Collection card | `media.card`, `brand` → its name, `name`, the key fact «Designer», `summary`, its products on the page, five samples of `colours[].swatch` spaced in record order | Each part left out when empty; the picture's placeholder |
@@ -147,7 +152,7 @@ lock's form.
 | --- | --- |
 | Page type | `category`; the budgets of `config/budgets.json`, no exception |
 | Reads | The listing tables and the terms of the category and its sub-categories. The mapping reads, at import, the fields of the lock's `listing.reads` |
-| First HTML | The head, the sub-categories, the tabs and their counts, 24 cards of each list, a plain link to the rest of each list, the filter groups without choices, the Finish heading's four samples |
+| First HTML | The head, the sub-categories, the tabs and per-list totals in the markup, 24 cards of each list, a plain link to the rest of each list, the filter groups without choices, the Finish heading's four samples |
 | On demand | The next 24 of a list; a selection's cards, counts, remaining choices with their counts, the Finish heading's samples and the cards' chosen swatches; a group's choices, 200 at a time; a product's finish chart, when it is opened |
 | Empty sub-category | Its page is answered from the terms alone: the listing tables hold no list for it (D-101) |
 | Missing data | The lock's part 4, "When data is missing" |

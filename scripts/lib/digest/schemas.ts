@@ -41,8 +41,10 @@ const Pixels = z.number().int().positive().nullable().optional();
 
 /** A printed paragraph or statement, with its language when the collector names it (features often come without). */
 const PrintedText = z.looseObject({ lang: z.string().nullable().optional(), text: z.string(), sourceUrl: Reference });
-/** A picture as collected; `shown`, where the maker publishes it, is its own list of the articles the picture shows, each by its title. */
-const CollectedImage = z.looseObject({ file: NonEmpty, kind: Maybe, caption: Maybe, width: Pixels, height: Pixels, sourceUrl: Reference, url: Maybe, shown: z.array(NonEmpty).nullable().optional() });
+// Keep earlier tile archives readable. Some store whole items for review in
+// `shown`. Only actual title strings can match a pictured row (media.ts).
+const ShownItem = z.union([NonEmpty, z.looseObject({ kind: NonEmpty, name: NonEmpty, code: NonEmpty.nullish() })]);
+const CollectedImage = z.looseObject({ file: NonEmpty, kind: Maybe, caption: Maybe, width: Pixels, height: Pixels, sourceUrl: Reference, url: Maybe, shown: z.array(ShownItem).nullable().optional() });
 const CollectedDocument = z.looseObject({
   file: Maybe,
   url: Maybe,
@@ -144,8 +146,8 @@ export const CollectedSchema = z.looseObject({
     images: z.array(CollectedImage).default([]),
     documents: z.array(CollectedDocument).default([]),
     materialCharts: z.array(CollectedChart).optional(),
-    /** Every article as the maker prints it, one per code, with its title: what a picture's list names (media.ts). */
-    articles: z.array(z.looseObject({ code: NonEmpty, title: Maybe })).optional(),
+    /** A supplier may list an article without its code (Lunaris, WOW trims). A missing code cannot identify a pictured selection. */
+    articles: z.array(z.looseObject({ code: NonEmpty.nullish(), title: Maybe })).optional(),
     /** The document pages the collection's copy draws on beyond its facts' own (a count of articles read off a price list's blocks): they join its sources. */
     cites: z.array(NonEmpty).optional(),
   }),

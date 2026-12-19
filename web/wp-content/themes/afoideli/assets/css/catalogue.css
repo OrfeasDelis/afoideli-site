@@ -58,10 +58,6 @@
   .ad-page .ad-card__name + .ad-card__type { margin-top: var(--space-1); }
   .ad-page .ad-card .ad-facts { column-gap: var(--space-1); margin-top: var(--space-2); }
   .ad-page :is(.tiles-tabs, .tcat-views) button { letter-spacing: -.02em; }
-  .ad-page :is(.tiles-tabs, .tcat-views) button :is(.type-caption, .ad-caption) {
-    font-size: var(--catalogue-label);
-    color: var(--catalogue-muted);
-  }
   .ad-page .ic-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-4); }
   .ad-page .ic-picks button { grid-column: 1 / -1; }
 }

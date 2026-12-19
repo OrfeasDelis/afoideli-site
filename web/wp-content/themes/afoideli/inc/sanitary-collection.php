@@ -72,8 +72,6 @@ function afoideli_sancol_labels( $lang ) {
 		'visit'           => 'Κλείστε ραντεβού',
 		'reference'       => 'Ενδεικτική φωτογραφία',
 		'pending'         => 'Εικόνα σε αναμονή',
-		'save'            => 'Αποθήκευση',
-		'saved'           => 'Στη λίστα',
 		'save_card'       => 'Προσθήκη στη λίστα επιλογών',
 		'photos'          => 'Φωτογραφίες της συλλογής',
 		'in_context'      => 'Η συλλογή %s',
@@ -120,8 +118,6 @@ function afoideli_sancol_labels( $lang ) {
 		'visit'           => 'Book an appointment',
 		'reference'       => 'Reference photo',
 		'pending'         => 'Image pending',
-		'save'            => 'Save',
-		'saved'           => 'Saved',
 		'save_card'       => 'Add to shortlist',
 		'photos'          => 'Collection photos',
 		'in_context'      => '%s in context',
@@ -636,23 +632,8 @@ function afoideli_sancol_model( $hit, $lang ) {
 		'showrooms' => $prefix . '/showrooms',
 	);
 
-	// The islands the theme's scripts read: the collection's save toggle and the form.
-	$first            = array() !== $model['gallery'] ? $model['gallery'][0]['url'] : ( null !== $model['detail'] ? $model['detail']['url'] : null );
 	$model['band']    = afoideli_family_band( $model );
 	$model['islands'] = array(
-		'SaveToggle'      => array(
-			array(
-				'variant' => 'secondary',
-				'item'    => array(
-					'id'    => $uid,
-					'kind'  => 'collection',
-					'name'  => $name,
-					'brand' => $brand['name'],
-					'href'  => $path,
-					'image' => $first,
-				),
-			),
-		),
 		'LiveEnquiryForm' => array( $model['band']['props'] ),
 	);
 	return $model;

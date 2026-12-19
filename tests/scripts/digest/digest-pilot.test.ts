@@ -1,7 +1,7 @@
 // The pilot's records are what the digest's mapping gives (D-028). Florim SensiTerre's collected.json, its sidecar and
 // Florim's brand file, mapped by scripts/lib/digest without the maker's original pictures (they are not in Git): each
 // picture's pixel size is taken from the picture list, at the path the digest plans for it, where the digest would
-// measure the file. The collection record and its eleven product records must come out byte for byte as they are in
+// measure the file. The collection record and its eight decorative products must come out byte for byte as they are in
 // content/. A record edited by hand, or a mapping changed without the record being written again, fails here.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -53,14 +53,28 @@ describe("the pilot, Florim SensiTerre", () => {
     expect(mapped.pictures.filter((job) => !byPath.has(job.to)).map((job) => job.to)).toEqual([]);
   });
 
+  it("omits trim drawings even when the maker supplied them", () => {
+    const trimDrawings = ["images/gradino.png", "images/battiscopa.png", "images/elemento-elle.png"];
+    expect(mapped.pictures.filter((job) => trimDrawings.includes(job.from))).toEqual([]);
+  });
+
   it("gives the collection record as it is in content/", () => {
     const collection = CollectionSchema.parse(shared.collection);
     expect(text(collection)).toBe(readFileSync(join(ROOT, "content/collections/florim-sensiterre.json"), "utf8"));
   });
 
-  it("gives each of its eleven product records as it is in content/", () => {
+  it("keeps the eight decorative products byte for byte and excludes Step, Skirting Board and L-Shaped Element", () => {
     const products = shared.products.map((product) => ProductSchema.parse(product));
-    expect(products).toHaveLength(11);
+    expect(products.map((product) => product.slug).sort()).toEqual([
+      "florim-sensiterre-cubo",
+      "florim-sensiterre-intreccio",
+      "florim-sensiterre-modulo-listello",
+      "florim-sensiterre-onda-5",
+      "florim-sensiterre-onda-7",
+      "florim-sensiterre-spina",
+      "florim-sensiterre-tappeto",
+      "florim-sensiterre-tavella-e-listello",
+    ]);
     for (const product of products) expect(text(product)).toBe(readFileSync(join(ROOT, `content/products/${product.slug}.json`), "utf8"));
   });
 });

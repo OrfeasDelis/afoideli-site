@@ -97,14 +97,17 @@ height and a finish's base metal stay off the page unless the maker prints them 
 
 ## 2. How the page is laid out
 
+**Product choices (D-125).** Show the finish and applicable references with the product. Keep the action row free of a second readout.
+Carry the selected model, finish and codes into the enquiry without visible “About” chips.
+
 **Catalogue update (D-124).** Keep the documented measurement, finish and applicable codes visible. Place
 secondary technical facts under an accessible disclosure. Distinguish a general model picture from an exact
 finish picture in the caption and enlarged view. Link to the current finish and include it once in the saved
-item and request summary. The shared rules in `docs/design/pages/FRAME.md` and this update govern any
+item and enquiry. The shared rules in `docs/design/pages/FRAME.md` and this update govern any
 differences below.
 
-**Visibility update (D-123).** Keep the selected finish and the external and built-in codes visible in the phone
-summary when both apply. Apply the shared action hierarchy. The list identifies the chosen finish and links back
+**Visibility update (D-123).** Keep the selected finish and the external and built-in codes visible in the product
+details when both apply. Apply the shared action hierarchy. The list identifies the chosen finish and links back
 to that choice. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
 
 **Interaction update (D-122).** On phones put Save and the request link in the frame's action row. Show the selected finish with the external

@@ -9,6 +9,17 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-125 · 2026-12-19 · Save and enquire about products, browse collections
+
+The owner marked six screenshots on PR #73 and asked to “remove the + from collections in general” and “keep inquiries for specific products”. He also asked to “remove gradone or such type of special pieces from tiles, make it a scraping rule as well”. His scope includes desktop. Apply these rules to both languages at every width, including search, later batches, older templates and new families. This updates D-124 and earlier family rules wherever they conflict.
+
+- Keep both browsing tabs without numeric badges. Keep the saved list count, filters, pagination and useful colour and size information. Collection cards and headers lead to products. Only specific products, configurations and tile articles can enter a list or be attached as items.
+- Remove the visible About chips from forms. Keep the chosen product details in the request, including the article code and finish when known. Attach a saved list and its room names only on an explicit list request. Keep general contact, appointments and requests for identified documents available.
+- Show labelled facts in the collection introduction and keep the technical information in its own section. Remove the repeated selection line and advice beneath the tile table. Mark the chosen row, announce changes to assistive technology and keep both article actions.
+- Skip steps, corner steps, skirting, edge profiles and comparable installation pieces when collecting and compiling tiles. Check the records before publishing and preserve raw supplier evidence. Keep field tiles, decors, mosaics and genuine small formats. Retire 194 products in 88 collections and redirect their 388 Greek and English paths to the matching collections.
+
+For an existing WordPress import, run `wp afd import` and inspect `wp afd retire --dry-run --max=194`. Reconcile the proposed retirements against this change before running `wp afd retire --max=194`, then run `wp afd verify`. A fresh import has no old records to retire. The private browsing preview has sending disabled.
+
 ## D-124 · 2026-12-19 · A shorter path from browsing to a project enquiry
 
 The owner approved the site-wide changes and removals. “Ok lets go ahead with all of these site wide, including the removals. Run + lock, create a PR and refresh the preview so i can browse the changes.” The build and locks go together for his review. The merge stays with him.

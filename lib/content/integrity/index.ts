@@ -8,7 +8,7 @@ import { checkFiles } from "./files.ts";
 import { checkFrame } from "./frame.ts";
 import { checkHome } from "./home.ts";
 import type { PublicFiles } from "./files.ts";
-import { placeholderGate, publishGates, swatchGate } from "./gates.ts";
+import { placeholderGate, publishGates, swatchGate, tileTrimGate } from "./gates.ts";
 import { checkIdentity } from "./identity.ts";
 import { checkKeys } from "./keys.ts";
 import { checkParity } from "./parity.ts";
@@ -39,6 +39,7 @@ export function checkIntegrity(content: ContentSet, options: IntegrityOptions): 
     ...checkHome(content),
     ...placeholderGate(entries),
     ...swatchGate(entries),
+    ...tileTrimGate(content, index),
     ...(options.stage === "production" ? publishGates(entries, index) : []),
   ];
 }

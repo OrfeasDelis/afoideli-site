@@ -1,5 +1,10 @@
 # Site search
 
+## Product choices (D-125)
+
+Collection results open the collection without a save control. Keep saving on individual product cards.
+Build results from eligible records only, excluding retired tile fittings.
+
 The page specification of the site search, step 2 of `docs/page-workflow.md`. Written on 18 December 2026 for D-116,
 on the form of `docs/design/PAGE_SPEC_TEMPLATE.md`. The search has no proposal: the owner chose "keeping today's look"
 (17 December 2026), and "A page the owner wants kept as it stands needs no designer" (`docs/page-workflow.md`, step 1).

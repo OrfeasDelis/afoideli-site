@@ -1,7 +1,7 @@
 /*
  * Afoi Deli theme: enquiry-form.js, loaded on pages whose record holds LiveEnquiryForm (SPEC 8.1). The site's enquiry
  * form, which sends (components/ui/EnquiryForm: LiveEnquiryForm.tsx and useLiveEnquiryForm.ts, with the parts they
- * draw: FormErrorSummary, RequestTypes, ContextField, CarriedFields, SelectFields, TextField, ConsentField, SubmitRow,
+ * draw: FormErrorSummary, RequestTypes, CarriedFields, SelectFields, TextField, ConsentField, SubmitRow,
  * ResultNotice), on the pack's markup. Its state is the site's own (form-state.ts, compiled into AFD.lib.enquiry): each
  * action goes through the site's reducer, and the form is drawn from the state as React draws it, the same elements,
  * classes, ARIA attributes and words.
@@ -15,10 +15,9 @@
  *   - The token that dates the form is asked of the route when the visitor first touches the form: a page may come from
  *     a cache, so the pack's form carries none (the Node server writes one into each page it draws).
  *   - An error clears as soon as its field is fixed and is checked again when the field is left.
- *   - What the page attaches stands as removable chips; removing one hands focus on. An enquiry action
- *     (AFD.enquiry.prefill, the site's prefillEnquiry) sets the type, attaches what it carries as a choice made on the
- *     page and chooses an offered showroom, and moves focus when it asks. On Contact the form attaches the saved list and
- *     follows it; Contact's address presets the request type, the showroom and the category (?type=, ?showroom=,
+ *   - The selected article or configuration travels in hidden fields. Visitors edit saved products in the drawer.
+ *     The quote action attaches that list and its room names only while the project request stays selected.
+ *     Contact's address presets the request type, the showroom and the category (?type=, ?showroom=,
  *     ?category=), as the server draws them. The compact band of a record's page opens at the page's own #enquiry links
  *     and on a page opened at #enquiry.
  * What the visitor typed is sent as the browser's multipart encoding would send it (line breaks as CRLF), urlencoded so
@@ -119,7 +118,7 @@
     if (kind === "page" || item.href === undefined) return JSON.stringify({ kind });
     return JSON.stringify({ kind, href: item.href, ...(kind === "saved" && item.group ? { group: item.group } : {}) });
   }
-  /** A choice or a saved item with no address cannot be named by the server: it is shown, never sent (CarriedFields.tsx). */
+  /** Only choices with a resolvable address travel as catalogue items. */
   const isSendable = (item) => item.kind === undefined || item.kind === "page" || item.kind === "category" || item.href !== undefined;
 
   /** Text as the browser's multipart encoding sends it: every line break CRLF (the form's data as the Node server reads it). */
@@ -233,12 +232,10 @@
     const compact = live.compact === true;
     const summary = form.querySelector(":scope > .ad-notice--error:not([role])");
     const notice = form.querySelector(":scope > .ad-notice[role='status']");
-    const chips = form.querySelector(".ad-field > ul.ad-chiprow");
-    const contextField = chips?.parentElement;
     const trap = form.querySelector(":scope > .ad-sr[aria-hidden='true']");
     const tokenInput = form.querySelector(":scope > input[type='hidden'][name='token']");
     const submitButton = form.querySelector(".ad-btnrow > button[type='submit']");
-    if (summary === null || notice === null || !contextField || trap === null || tokenInput === null || submitButton === null) return null;
+    if (summary === null || notice === null || trap === null || tokenInput === null || submitButton === null) return null;
 
     // The props the form starts from: the page's, with what Contact's address presets (LiveEnquiryForm.tsx,
     // withCategory; ContactView.tsx: the type, the showroom).
@@ -351,46 +348,13 @@
       }
     });
 
-    /** ContextField: a chip per attached item, or the hint; the note of items left out of the request. */
-    const chipsById = new Map();
-    function chip(item) {
-      const button = h("button", { type: "button", class: "ad-chip ad-chip--context", "aria-label": t("tpl.enquiryForm.removeItem", { item: item.label }) }, item.label, icon("close"));
-      return h("li", {}, button);
-    }
-    for (const [index, element] of Array.from(chips.children).entries()) {
-      const item = state.context[index];
-      if (item !== undefined && element.querySelector(":scope > button") !== null) chipsById.set(item.id, { element, label: item.label });
-    }
-    function drawContext() {
-      if (state.context.length === 0) {
-        chipsById.clear();
-        const words = t(state.emptied ? "tpl.enquiryForm.noContextShort" : "tpl.enquiryForm.noContext");
-        const only = chips.children.length === 1 ? chips.firstElementChild : null;
-        if (only !== null && only.classList.contains("ad-field__hint")) {
-          if (only.textContent !== words) only.textContent = words;
-        } else chips.replaceChildren(h("li", { class: "ad-field__hint" }, words));
-      } else {
-        const wanted = state.context.map((item) => {
-          let known = chipsById.get(item.id);
-          if (known === undefined || known.label !== item.label) {
-            known = { element: chip(item), label: item.label };
-            chipsById.set(item.id, known);
-          }
-          return known.element;
-        });
-        for (const id of Array.from(chipsById.keys())) if (!state.context.some((item) => item.id === id)) chipsById.delete(id);
-        for (const child of Array.from(chips.children)) if (!wanted.includes(child)) child.remove();
-        wanted.forEach((element, position) => {
-          if (chips.children[position] !== element) chips.insertBefore(element, chips.children[position] || null);
-        });
+    // A long project still reports any products omitted by the attachment limit.
+    const overflow = h("p", { class: "ad-field__hint", role: "status", hidden: true });
+    function drawOverflow() {
+      overflow.hidden = !(quoting() && state.leftOut > 0);
+      if (!overflow.hidden) {
+        overflow.textContent = t("site.enquiry.itemsLeftOut", { max: lib.ATTACHMENT_LIMITS.items, count: state.leftOut });
       }
-      let note = chips.nextElementSibling;
-      if (note !== null && !(note.localName === "p" && note.classList.contains("ad-field__hint"))) note = null;
-      if (state.leftOut > 0) {
-        const words = t("site.enquiry.itemsLeftOut", { max: lib.ATTACHMENT_LIMITS.items, count: state.leftOut });
-        if (note === null) chips.after(h("p", { class: "ad-field__hint" }, words));
-        else if (note.textContent !== words) note.textContent = words;
-      } else if (note !== null) note.remove();
     }
 
     /** CarriedFields: the token, and each sendable item as its hidden input, before the honeypot. */
@@ -407,20 +371,21 @@
         if (sendable[index] !== undefined) carried.set(sendable[index].id, element);
       });
     }
-    // Non-catalogue requests, such as a drawing or an unspecified finish, stay removable and
+    // Non-catalogue requests, such as a drawing or an unspecified finish, stay
     // separate from the visitor's message. The server resolves every product name from its URL.
     const extra = h("input", { type: "hidden", name: "details", disabled: true });
     const limit = h("p", { class: "ad-field__hint", role: "alert", tabindex: "-1", hidden: true },
       en ? "Remove some requests before sending." : "Αφαιρέστε μερικές επιλογές πριν από την αποστολή.");
     tokenInput.after(extra);
-    contextField.prepend(limit);
+    trap.before(overflow, limit);
     function drawCarried() {
       const notes = state.context.map(item => item.kind === "note" ? item.label : item.detail).filter(Boolean);
-      if (quoting()) notes.unshift(quoteTitle);
+      const quote = quoting();
+      if (quote) notes.unshift(quoteTitle);
       extra.value = notes.join("\n");
       extra.disabled = !extra.value;
       if (tokenInput.value !== token.value) tokenInput.value = token.value;
-      const sendable = state.context.filter(isSendable);
+      const sendable = state.context.filter(item => isSendable(item) && (item.kind !== "saved" || quote));
       limit.hidden = lib.textProblem("message", crlf(extra.value)) === null
         && sendable.filter(item => item.kind !== "category").length <= lib.ATTACHMENT_LIMITS.items;
       const wanted = sendable.map((item) => {
@@ -543,7 +508,7 @@
     function draw() {
       drawSummary();
       drawTypes();
-      drawContext();
+      drawOverflow();
       drawCarried();
       drawFields();
       drawSubmit();
@@ -647,22 +612,6 @@
       });
     });
 
-    // An attached item's chip removes it; focus goes to the chip in its place, the one before, or on to the showroom.
-    chips.addEventListener("click", (event) => {
-      const button = event.target instanceof Element ? event.target.closest("button") : null;
-      if (button === null || !chips.contains(button)) return;
-      const items = Array.from(chips.children);
-      const index = items.indexOf(button.parentElement);
-      const item = state.context[index];
-      if (item === undefined) return;
-      dispatch({ kind: "remove", id: item.id });
-      render();
-      focusLater(() => {
-        const buttons = Array.from(chips.querySelectorAll("button"));
-        return buttons[Math.min(index, buttons.length - 1)] || byId("room");
-      });
-    });
-
     // The summary's links move focus to their field and leave the page's address as it is.
     summary.addEventListener("click", (event) => {
       const link = event.target instanceof Element ? event.target.closest("a[href^='#']") : null;
@@ -693,6 +642,11 @@
         if (!(link instanceof HTMLAnchorElement) || link.hash !== PERMALINK || link.pathname !== w.location.pathname) return;
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === "_blank") return;
         folded = true;
+        // A legacy document link carries a file name, not the collection as a product.
+        if (link.matches(".ad-download__action:not([data-request])")) {
+          const file = link.closest(".ad-download")?.querySelector(".ad-download__name")?.textContent;
+          if (file) controller.prefill({ type: "info", notes: [file], focus: true });
+        }
         dispatch({ kind: "open", type: pageType });
         render();
         // The site's buttons that are links (.ad-btn, components/ui/Button) are Next.js's links: a plain click on one to
@@ -710,12 +664,14 @@
       });
     }
 
-    // On Contact, the saved list: attached once read, and followed while the page is open.
+    // The list is private unless the visitor followed the quote action from the drawer.
     const store = AFD.saved && AFD.saved.store ? AFD.saved.store : null;
-    if (live.attachSaved === true && store !== null) {
+    if (live.attachSaved === true && preset.quote && store !== null) {
       const attach = () => {
-        const items = store.getSnapshot().flatMap(item => {
-          const row = lib.savedContextItem(item);
+        const items = AFD.saved.items().flatMap(item => {
+          // A packed Poetica model opens at an anchor, but the mail lookup names it by its product key.
+          const href = item.href.replace(/\/collections\/scavolini-poetica\/?#(scavolini-poetica-\d+(?:-\d+)?)$/u, "/products/$1");
+          const row = lib.savedContextItem({ ...item, href });
           if (!row) return [];
           const group = AFD.saved.groupOf?.(item);
           return group && group.length <= 48 && !lib.hasUnsendableCharacter(group, false)
@@ -737,11 +693,12 @@
         const context = asKind(Array.isArray(request.context) ? request.context : [], "choice");
         const page = form.elements.namedItem("page")?.value;
         const product = (item) => item?.href?.split("?")[0];
-        // An exact choice replaces its generic page attachment. Samples may keep several articles.
+        // A direct request refers to the current choice. Use the shortlist for multi-product quotes.
+        const newRequest = request.focus && (context.length > 0 || request.notes?.length);
         for (const item of state.context) {
           const superseded = item.kind === "page" && context.some(choice => product(choice) === page);
-          const replaced = item.kind === "choice" && request.replace && context.some(choice => product(choice) === product(item));
-          if (superseded || replaced) dispatch({ kind: "remove", id: item.id });
+          const replaced = item.kind === "choice" && (newRequest || (request.replace && context.some(choice => product(choice) === product(item))));
+          if (superseded || replaced || (newRequest && item.kind === "note")) dispatch({ kind: "remove", id: item.id });
         }
         for (const text of request.notes || []) {
           const label = String(text).replace(/\s+/gu, " ").trim();

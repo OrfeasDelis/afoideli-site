@@ -19,7 +19,7 @@ None is decided in his words, and each stays his to change: by a new decision, t
 - The caption under the photographs: the maker's list as printed, with no «Δάπεδο».
 - The opening sentence: the record's `summary`, longer than the proposal's.
 - The order of the product cards.
-- The heading «Διακοσμητικά και ειδικά τεμάχια», on every tile collection.
+- The heading «Προϊόντα», on every tile collection.
 - The structured-data type, `CollectionPage`.
 - The short names in a selection's address (D-036).
 - The shape of the new record fields: the gallery, the base colour and the texture (D-028), and the rows that name
@@ -48,7 +48,6 @@ For every later tile collection. A collector reads this before opening a maker's
 | The trail | `category`, `sub` | – | – | `category` (`tiles`), `sub` | No (the schema requires `category`) | No `sub`: the trail goes from the category to the name |
 | One sentence | `summary` | The introduction | `collection.intro[]`, `collection.features[]` | `copy.summary`, both languages | Yes | Not published |
 | Designer and other key facts | `keyFacts[]` | «Design:», the catalogue | `collection.designer` | `keyFacts` | No | Left out |
-| Fact lines that are sentences | `facts[]` | The maker's pages and documents | – | `facts`, both languages | No | Left out. A line that is a count or a measure is never shown |
 | Thickness | `thickness[]` | The size table | `collection.sizes[].thickness` | – | No | Left out |
 | Uses | `applications[]` | The catalogue's surfaces table, captions | `collection.applications[]` | `applications[].as` | No | Left out |
 | Colours | `colours[]` | The colour cards | `collection.colours[].name`, `.swatch` | `optionImages` with proof | No | The palette is left out |
@@ -60,7 +59,7 @@ For every later tile collection. A collector reads this before opening a maker's
 | Technical results | `technical` | The technical sheet | `collection.technical[]` | `technical` | No | Left out |
 | Files | `downloads[]` | The documents of the page | `collection.documents[]` | `downloads[].label` | No | Left out |
 | The page's actions | `enquiry.types[]` | – | – | `enquiry` | Yes | The digest refuses a sidecar that names none |
-| The cards of decors and special pieces | Product records whose `collection` is this one | The maker's product pages | – | – | No | The section is left out |
+| The product cards for tiles, decors and mosaics | Product records whose `collection` is this one | The maker's product pages | – | – | No | The section is left out |
 
 The cards read the product records: `slug`, `name`, `type`, `formats[0].thickness`, `media.card`, `imageMode`,
 `order`. What to collect for a product is the product sheet's lock, which is not written yet. Until then a product is
@@ -138,9 +137,13 @@ this family also:
 
 ## 2. How the page is laid out
 
+**Product choices (D-125).** Keep the opener to the description and labelled facts. Omit free-text fact notes and collection actions.
+Keep the technical tables. Mark the chosen article in its row and announce the change. Omit the repeated
+selection line and the general advice below the actions. Keep requests specific to an article, product or file.
+Apply the tile exclusions in `docs/locks/product-sheet.md` before building cards or counts. Keep mosaics and decors.
+
 **Catalogue update (D-124).** Use the shared disclosure and grid controls and keep the save plus distinct. Carry
-the selected article and its dimensions into a sample or information request. Show one editable request summary
-and keep the message separate. The shared rules in `docs/design/pages/FRAME.md` and this update govern any
+the selected article and its dimensions into a sample or information request. Keep the request type editable and the message separate. The shared rules in `docs/design/pages/FRAME.md` and this update govern any
 differences below.
 
 **Visibility update (D-123).** Use the shared catalogue sizes and contrast on comparison details. Keep code,
@@ -148,9 +151,9 @@ finish, save and enquiry actions legible in the chosen range. Retain the range b
 bar and the exact selected article when saving. The shared rules in `docs/design/pages/FRAME.md` and this update
 govern any differences below.
 
-**Interaction update (D-122).** Where a tile has an article selection, keep its existing summary with Save and the request action in the
+**Interaction update (D-122).** Where a tile has an article selection, keep Save and the request action in the
 frame's phone row. The row belongs to the sizes area. Hide it in comparison and restore it with the chosen
-article. Leave the opener and collections without article choices as they are.
+article. Keep the opener free of actions.
 
 One template draws every page of this family. Its files, in the data file's `layout.files`:
 
@@ -174,11 +177,11 @@ Phone: the proposal's layout at 390 px. Wide screen: from 1,051 px.
 | Order | Section | Shows when | When it does not show | On a phone | On a wide screen |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Breadcrumb: Αρχική › category › sub-category › name | Always | No `sub`: the trail goes from the category to the name | The shorter trail with «…», above the photographs | The whole trail |
-| 2 | Opener: room gallery and introduction (maker, the one `h1`, one sentence, facts, two actions) | Always | No picture: «Εικόνα σε αναμονή» in the photograph's place. One picture: no count and no arrows. No fact row: no facts list | Photographs first, then the introduction. Swipe or arrows | Photographs and introduction side by side |
+| 2 | Opener: room gallery and introduction (maker, the one `h1`, one sentence and labelled facts) | Always | No picture: «Εικόνα σε αναμονή» in the photograph's place. One picture: no count and no arrows. No fact row: no facts list | Photographs first, then the introduction. Swipe or arrows | Photographs and introduction side by side |
 | 3 | Page links, «Σε αυτή τη σελίδα» | Two or more links remain | Each link goes with its section | The row scrolls sideways | One row |
 | 4 | Colours and textures (`#range`) | At least one colour | Left out, with its link. One colour: shown plainly | Three slabs across; the tile picture under them, then the chosen colour's heading and its textures (D-038) | Six slabs across; the tile picture beside the tables |
-| 5 | Sizes and codes (`#sizes`) | `formats` has a row | The tables, the comparison and the selection are left out; the sentence under them stays | The one-colour view; the comparison scrolls inside a labelled region, the size column pinned | Beside the tile picture |
-| 6 | Decors and special pieces (`#products`) | At least one product | Left out, with its link | Two cards across | Four cards across |
+| 5 | Sizes and codes (`#sizes`) | `formats` has a row | The tables, the comparison and the selection are left out | The one-colour view; the comparison scrolls inside a labelled region, the size column pinned | Beside the tile picture |
+| 6 | Products (`#products`) | At least one product | Left out, with its link | Two cards across | Four cards across |
 | 7 | Technical data and files (`#documents`) | `technical` or `downloads` | Left out, with its link | The property column pinned; the table scrolls inside a labelled region | The same |
 | 8 | Showrooms | Always | – | Under the technical section | Under the technical section |
 | 9 | The request band (`#enquiry`) | Always | – | The theme's | The theme's |
@@ -207,7 +210,7 @@ full: every colour, texture, size row and code is in the HTML, and the disclosur
 | The palette grouped by base colour, the tables split by texture | Every colour has `base` and `texture` | Grouped, or one row of colours and one table |
 | Surface groups in the tables | `surfaces[]` empty or not | Groups, or one group without a heading |
 | The selection the page opens on | The first photograph's first `shown[]` row with a `code` and no `ref` | That article, or the first code in reading order |
-| The opener's action | `enquiry.types` holds `samples` | «Ζητήστε δείγματα», or «Αίτημα» |
+| The selected article's action | `enquiry.types` holds `samples` | «Ζητήστε δείγματα», or «Αίτημα» |
 | A colour's state | `colours[].status` | Plain; «Δεν διατίθεται», crossed out; «Κατόπιν ερωτήματος» |
 | A row's badge and note, the legend | `formats` rows' `label`, `note`; `formatLegend` | Shown, or not |
 | The tile picture by surface (D-038) | `material.<colour>.<surface>.src` of the chosen article's colour and surface, where it is not the colour's swatch's file | That picture, with the surface's name in its alternative text; or the colour's swatch |
@@ -240,7 +243,7 @@ The same for every family (`docs/runbook.md`, "Changing the catalogue"). This fa
 | `name`, `brand` | The `h1`, the maker's link, the title and the structured data |
 | `summary.el`, `summary.en` | The opener's one sentence and the description, in each language |
 | `media.card.src`, `media.card.alt.el`, `media.card.alt.en` | The one picture every record has (the hero may be missing): the room gallery and the social picture fall back to it, and its alternative text goes with it in each language |
-| `enquiry.types[]` | The opener's action and the request band's type |
+| `enquiry.types[]` | The selected article's action and the request band's type |
 
 A record with `flags`, or whose `status` is not `published`, is marked `noindex` whatever it holds. A published record
 is still not enough for its page to be indexed: the theme's stage decides too (below, "Indexing and the sitemap").
@@ -250,7 +253,7 @@ is still not enough for its page to be indexed: the theme's stage decides too (b
 | Output | Rule for this family | Built from | State |
 | --- | --- | --- | --- |
 | Title | `{Name} · {Brand} · Αφοί Δελή`, in English `· Afoi Deli`; `seo.title` replaces it | `name`, the brand's `name`, `seo.title` | Verified: the build's check of all 148 tile collections in both languages, and an independent check on 13 December 2026 (five collections, Greek and English, without script). The owner has not answered the pattern in words: open question 8 |
-| Description | `summary`, then `facts[0]` where that line is a sentence; `seo.description` replaces it | `summary`, `facts[0]`, `seo.description` | Verified for the summary alone: the independent check found the description equal to `summary` on the five, in both languages. No tile record's first fact is a sentence today (147 are a count or a measure, one has none), so the second half of the rule has never been seen. The owner has not answered the pattern in words: open question 8 |
+| Description | `seo.description` when supplied, otherwise `summary` | `summary`, `seo.description` | D-125 |
 | The one h1 and the headings under it | The specification's outline, in the HTML before any script; a section left out takes its heading with it | `name`, the fields of each section | Verified: one `h1` on all 148, in both languages, and kronos-crush, kronos-talco and kronos-giant leave out what they lack with its heading and its page link (the build's checks, `docs/STATE.md`); one `h1` and no heading level skipped on the ten pages of the independent check |
 | Canonical address and the page's other language | The page's own address without a query; `hreflang` `el`, `en` and `x-default` (the Greek), only for a language with a published page | `slug`, the record's published pages | Verified by the independent check: the own address with its final slash and no query, also when a selection's query is given; `el`, `en` and `x-default`, the same set in both languages |
 | Indexing and the sitemap | A page is `noindex, nofollow` (robots meta and `X-Robots-Tag`) unless the theme's stage is `production` and the record is `published` with no `flags`. The theme's stage is `site.stage` of the theme's `data/manifest.json`, `review` today; the server's `WP_ENVIRONMENT_TYPE` does not change it. In the sitemap: published collections in both languages, no address with a query | `status`, `flags`; the theme's stage | `noindex` verified on staging: meta and `X-Robots-Tag` on all ten pages of the independent check. The published case was seen once, on the checker's scratch copies only: the server at production and the record published, still `noindex`; with the manifest's stage also at production, indexable, canonical and alternates unchanged. Which setting decides must be settled before the site goes live: open question 18 of `docs/STATE.md`. Sitemap decided: it does not exist yet |
@@ -279,10 +282,10 @@ language links, the structured data, the headings and the article codes are the 
 | Is this finish right for my pool, wall or floor? | A question to the showroom | – | No claim: the collection's list is never applied to each finish |
 | What colours and textures exist? | The palette and the table headings | `colours` | The maker's names, ungrouped |
 | Which sizes and thicknesses, which code? | The size tables | `surfaces`, `formats` | A question in the cell |
-| Is there a matching decor, step or skirting? | The product cards | Product records | Left out |
+| Is there a matching decor or mosaic? | The product cards | Product records | Left out |
 | Which result belongs to which thickness? | The technical table | `technical` | Blank and unknown cells kept apart |
 | Can I get the catalogue or the technical sheet? | The file list | `downloads` | Left out |
-| Can I save this tile or ask for a sample? | The actions and the request band | `enquiry.types`, the selection | The collection's request stays |
+| Can I save this tile or ask for a sample? | The actions and the request band | `enquiry.types`, the selection | Leave article actions out |
 | How many tiles in a box? | Nothing | Packing is not collected | A question to the showroom |
 
 ### After it is live

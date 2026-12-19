@@ -5,6 +5,7 @@
  */
 
 require_once dirname( __DIR__, 2 ) . '/web/wp-content/themes/afoideli/inc/enquiry/rules.php';
+require_once dirname( __DIR__, 2 ) . '/web/wp-content/themes/afoideli/inc/enquiry/site.php';
 
 $afd_quote_pairs = array(
 	array( 'lang', 'el' ),
@@ -23,6 +24,16 @@ $afd_quote_item = array(
 );
 
 return array(
+	'only a product can attach its own page to an enquiry' => static function () {
+		$request = array( array( 'kind' => 'page', 'href' => null ) );
+		$product = array( 'key' => '/products/florim-sensiterre-cubo', 'label' => 'Cubo' );
+		afd_same( array( array( 'kind' => 'page', 'label' => 'Cubo', 'href' => $product['key'] ) ), afoideli_enquiry_attached( $request, $product ) );
+		foreach ( array( '/collections/florim-sensiterre', '/brands/florim' ) as $key ) {
+			$source = array( 'key' => $key, 'label' => 'Florim' );
+			afd_same( null, afoideli_enquiry_attached( $request, $source ) );
+			afd_same( array(), afoideli_enquiry_attached( array(), $source ) );
+		}
+	},
 	'grouped quote preserves the selected article and the visitor message' => static function () use ( $afd_quote_pairs, $afd_quote_item ) {
 		$item    = $afd_quote_item + array( 'group' => 'Μπάνιο 01' );
 		$pairs   = array_merge( $afd_quote_pairs, array( array( 'item', json_encode( $item ) ), array( 'details', 'Αίτημα προσφοράς' ) ) );

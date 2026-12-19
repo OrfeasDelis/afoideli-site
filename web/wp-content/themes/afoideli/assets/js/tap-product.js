@@ -140,7 +140,7 @@
     const code = choice === null ? data.name || "" : choice.code;
     const codes = [code, built].filter(Boolean).join(" + ");
     const label = choice === null ? codes : [choice.name, codes].filter(Boolean).join(" · ");
-    // The chip names the product in its finish as the email does: «Fantini Nostromo 5002E013B+4400M111A · <finish> · <codes>».
+    // The request names the product in its finish as the email does: «Fantini Nostromo 5002E013B+4400M111A · <finish> · <codes>».
     const chip = [data.chip || "", label].filter(Boolean).join(" · ");
     return { codes, label, chip, line: [[brand, title].filter(Boolean).join(" "), type, reach, label].filter(Boolean).join(" · ") };
   }
@@ -272,12 +272,12 @@
 
   // ---------------------------------------------------------------------------------------------- the request band
 
-  // The server identifies the codes from the URL. Requested files have their own removable entries.
+  // The server identifies the codes from the URL. Requested files stay separate from the message.
   function enquire(notes, focus = true) {
     const { href, chip } = selection;
     site().enquiry?.prefill({ type: focus ? "info" : undefined, focus, replace: true, notes, context: [{ id: "choice:" + href, href, label: chip }] });
   }
-  // Update a request already made for this model. Do not reattach one the visitor removed.
+  // Update an existing request when its finish changes.
   for (const radio of radios) radio.addEventListener("change", () => {
     const attached = site().enquiry?.forms?.some(form => form.state.context.some(item => item.kind === "choice" && item.href?.split("?")[0] === data.path));
     if (attached) enquire([], false);

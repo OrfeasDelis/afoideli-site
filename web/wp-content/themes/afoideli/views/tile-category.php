@@ -53,9 +53,9 @@ $afoideli_tiles_plus  = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="t
 <div class="listing-bar">
 <div class="tiles-tools tiles-js"<?php echo $afoideli_tiles_one ? ' hidden' : ''; ?>>
 	<div class="tiles-tabs" role="tablist" aria-label="<?php echo esc_attr( $afoideli_tiles_l['views'] ); ?>">
-		<button type="button" id="by-collections" role="tab" title="<?php echo esc_attr( 'en' === $afoideli_tiles_m['lang'] ? 'Inspiration · Collections' : 'Έμπνευση · Συλλογές' ); ?>" aria-selected="true" aria-controls="collections" tabindex="0"><?php echo esc_html( $afoideli_tiles_l['collections'] ); ?> <span class="type-caption"><?php echo esc_html( (string) $afoideli_tiles_v['collection']['total'] ); ?></span></button>
+		<button type="button" id="by-collections" role="tab" title="<?php echo esc_attr( 'en' === $afoideli_tiles_m['lang'] ? 'Inspiration · Collections' : 'Έμπνευση · Συλλογές' ); ?>" aria-selected="true" aria-controls="collections" tabindex="0"><?php echo esc_html( $afoideli_tiles_l['collections'] ); ?></button>
 		<?php if ( $afoideli_tiles_v['product']['total'] > 0 ) : ?>
-		<button type="button" id="by-products" role="tab" title="<?php echo esc_attr( 'en' === $afoideli_tiles_m['lang'] ? 'Products · Details' : 'Προϊόντα · Λεπτομέρειες' ); ?>" aria-selected="false" aria-controls="products" tabindex="-1"><?php echo esc_html( $afoideli_tiles_l['products'] ); ?> <span class="type-caption"><?php echo esc_html( (string) $afoideli_tiles_v['product']['total'] ); ?></span></button>
+		<button type="button" id="by-products" role="tab" title="<?php echo esc_attr( 'en' === $afoideli_tiles_m['lang'] ? 'Products · Details' : 'Προϊόντα · Λεπτομέρειες' ); ?>" aria-selected="false" aria-controls="products" tabindex="-1"><?php echo esc_html( $afoideli_tiles_l['products'] ); ?></button>
 		<?php endif; ?>
 	</div>
 	<div class="tiles-shortcuts listing-quick">

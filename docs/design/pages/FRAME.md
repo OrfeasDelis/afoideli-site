@@ -1,10 +1,23 @@
 # The frame
 
+## Product choices (D-125)
+
+Apply these rules across Greek and English pages on desktop and mobile, including the pack. They supersede
+earlier instructions on the same controls.
+
+- Omit totals on the Collections and Products tabs. Keep filter counts, card facts and pagination.
+- Collection cards link to the range. Save and enquiry actions belong to individual products and selected
+  articles. Ignore whole collections and retired tile fittings in old lists and shares.
+- Show a choice in the selector or table, once. Keep the action row free of a duplicate readout.
+- Omit «Σχετικά με» / “About” chips from all forms. Carry verified product or article details separately from
+  the visitor's message. A direct quote from the list includes its choices and group names. An ordinary contact
+  visit must not attach the saved list. Keep general enquiries, showroom bookings and file requests available.
+
 ## Catalogue update (D-124)
 
 Keep the plus for saving. Use chevrons to expand sections and grid icons to change density. Show six static
 brand links and one directory link on the home page. Let the visitor group, edit and share saved choices and
-request a quote. Use one editable request summary for a preselected enquiry.
+request a quote. Keep the preset request type editable.
 
 These rules govern differences with earlier updates.
 
@@ -112,8 +125,8 @@ first button reads «Προσθήκη στη λίστα» / “Add to list” wi
 confirm the save. A second press removes this choice alone. The other button keeps the page's own enquiry or
 sample wording. Keep copy, downloads and alternative actions alongside their facts.
 
-- Show the current choice just above the controls, including both finishes on a washbasin with furniture and both
-  part numbers on a two-part mixer. A tile range keeps its own article summary and hides the row in comparison.
+- Show both finishes on a washbasin with furniture and both part numbers on a two-part mixer in the product
+  details. A tile range hides the action row in comparison.
 - Controls are at least 48 px high. The row stays at the bottom of the viewport within the sheet or article
   area on screens at least 520 px tall. Leave bottom safe space. Let it scroll away before related products and
   the form. On shorter screens it stays in normal flow. At 761 px return both controls to their original places.

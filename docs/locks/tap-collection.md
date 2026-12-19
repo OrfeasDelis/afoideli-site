@@ -124,6 +124,9 @@ only), and a model given the collection's whole palette where the maker does not
 
 ## 2. How the page is laid out
 
+**Product choices (D-125).** Keep the collection and finish controls for browsing. Save or enquire from a specific model with its chosen
+finish. Keep file requests and the general form available without a collection attachment or “About” chips.
+
 **Catalogue update (D-124).** Carry a matching finish through the card, preview, link and save. Use its own
 photo where supplied. Keep the original article when the finish is ambiguous and keep separately sold parts
 distinct. Leave out redundant selectors. The shared rules in `docs/design/pages/FRAME.md` and this update govern
@@ -133,7 +136,7 @@ any differences below.
 reference on its own line. Keep the fitting identifiable in the saved list. Use the shared contrast and action
 hierarchy. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
 
-**Interaction update (D-122).** The collection and its model cards keep their own save controls. The frame updates the count and pressed
+**Interaction update (D-122).** Each model card has its own save control. The frame updates the count and pressed
 state on the first tap, including while interface text is loading. Keep the model choice local to its card.
 A collection with many models has no single product action row.
 
@@ -233,7 +236,7 @@ outline.
 | Output | Rule for this family | Built from | State |
 | --- | --- | --- | --- |
 | Title | `{Name} · {Brand} · Αφοί Δελή`, in English `· Afoi Deli`; `seo.title` replaces it (no tap collection has one). The tile collection's code (`afoideli_tc_head()`, D-053) | `name`, the brand's `name`, `seo.title` | Verified on all six, both languages. Not answered in words: open question 8, D-058 |
-| Description | `summary`, then the first fact where it is a sentence; `seo.description` replaces it. Aurelia's repeats its first fact | `summary`, `facts[0]` | Verified on all six. Not answered in words (D-058) |
+| Description | `seo.description` when supplied, otherwise `summary` | `summary`, `seo.description` | D-125 |
 | The one h1 and the headings under it | `h1` the name; `h2` «Φινιρίσματα (N)», «Μοντέλα N», «Στοιχεία και αρχεία», «Showrooms», the band's; `h3` a group; `h4` a model; in the HTML before any script | `name`, the sections | Verified on all six, both languages |
 | Canonical address and the page's other language | The page's own address without a query, also with a choice's query; `hreflang` `el`, `en` and `x-default` (the Greek) | `slug` | Verified on all six |
 | Indexing and the sitemap | `noindex, nofollow` (robots meta and `X-Robots-Tag`) unless the theme's stage is `production` and the record is `published` with no `flags`. A choice's address never in the sitemap. In the sitemap: published tap collections, both languages, no query | `status`, `flags`; the theme's stage (`afoideli_stage()`) | `noindex` verified on staging. The production case has not been seen; which setting decides is open question 18. Sitemap decided: it does not exist yet |

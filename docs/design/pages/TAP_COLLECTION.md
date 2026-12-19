@@ -1,5 +1,10 @@
 # Tap collection page
 
+## Product choices (D-125)
+
+Keep the collection and finish controls for browsing. Save or enquire from a specific model with its chosen
+finish. Keep file requests and the general form available without a collection attachment or “About” chips.
+
 ## Catalogue update (D-124)
 
 Carry a matching finish through the card, preview, link and save. Use its own photo where supplied. Keep the
@@ -99,16 +104,15 @@ a dialog. The caption bar shows the photograph's `caption` where the record hold
 thumbnails are named by the photograph's alt text. The first photograph loads at once, the rest lazily. No photograph:
 the theme's dot grid with «Εικόνα σε αναμονή».
 
-**Introduction.** The maker (a link to the brand page) and the category on the line above; «Αποθήκευση» (the
-collection, to the saved list); the `name` as `h1`; `summary` as one sentence (left out when empty).
+**Introduction.** Show the maker linked to its brand page and the category above the `name` as `h1`.
+Include `summary` as one sentence when available.
 
 **Finishes (`#finishes`).** «Φινιρίσματα (N)», N the count of `colours[]`. Each finish: its `swatch` in a round frame,
 its `name`, and its mark where the models print one (D-052). «Όλα» first. Choosing one filters the models and is kept in
 step with the finish filter below. Where no model of the collection lists a finish (Treemme Aurelia), the finishes are
 shown as a list of names and cannot be chosen. A finish without a swatch shows the dot grid in its disc.
 
-**Actions.** «Δείτε τα μοντέλα (N)» to `#products`, N the models shown; «Ρωτήστε μας» to `#enquiry`, which with a finish
-chosen adds «Fantini · Nostromo · <finish>» to the visitor's message.
+**Action.** «Δείτε τα μοντέλα (N)» links to `#products`, where N is the number of models shown.
 
 | Absent | What happens |
 | --- | --- |
@@ -118,7 +122,7 @@ chosen adds «Fantini · Nostromo · <finish>» to the visitor's message.
 
 ### 3. Page links
 
-«Σε αυτή τη σελίδα»: Φινιρίσματα, Μοντέλα, Αρχεία, Αίτημα. Each only when its section shows; the row only when two or
+«Σε αυτή τη σελίδα»: Φινιρίσματα, Μοντέλα, Αρχεία. Each only when its section shows; the row only when two or
 more remain. The theme's sticky row (`SectionNav`).
 
 ### 4. Models (`#products`)
@@ -161,18 +165,17 @@ swatch; its code in that finish and its built-in part; «Ζητήστε πληρ
 finish selects that finish. Changing the finish here does not change the filters. Escape or «Κλείσιμο» returns focus to
 the card.
 
-«Ζητήστε πληροφορίες» attaches the model's page with its finish (`/products/<slug>?fin=<finish>`, D-054) as a chip
-«<finish> · <code> + <part>», adds the line «<maker> · <collection> · <type> · <projection> · <waste> · <finish> ·
-<codes>» to the visitor's message (never twice, never replacing what was written) and moves to the band.
-«Αντιγραφή» copies that line; where the clipboard is refused, the line is shown selected in a field.
+«Ζητήστε πληροφορίες» carries the model and finish (`/products/<slug>?fin=<finish>`, D-054) into the
+request band without changing the visitor's message. «Αντιγραφή» copies the model details, finish and
+applicable codes. If the clipboard is unavailable, show the selected text in a field.
 
 ### 6. Details and files (`#documents`)
 
 «Στοιχεία και αρχεία». A disclosure «Τεχνικά στοιχεία» holding every line of `facts[]`, in the record's order, and the
 `technical` table where the record holds one (no tap record does today). Each file of `downloads[]`: its label, its
 type and source; «Αίτημα» for a file on request (`?doc=<key>#enquiry`, the tile collection's key), «Λήψη» where the
-record holds the file. A file request attaches the file as a chip and adds «<maker> · <collection> · <file> (PDF)» to
-the message. Absent: no facts, no table and no file leave the section and its page link out.
+record holds the file. A file request carries the file reference separately from the message.
+Absent: no facts, no table and no file leave the section and its page link out.
 
 ### 7. Showrooms
 
@@ -180,8 +183,8 @@ The tile collection's block, unchanged: «Δύο προορισμοί στην �
 
 ### 8. The request band (`#enquiry`)
 
-The theme's band (`views/enquiry-band.php`), «Ρωτήστε για το <name>», type «Πληροφορίες». It names the page, a model, a
-model in a finish and a file from the records (D-054).
+The shared band reads «Το αίτημά σας» / “Your enquiry”. It accepts a verified model, finish or file from
+a specific request. Opening the form alone attaches nothing.
 
 ## Query parameters of a choice
 
@@ -210,7 +213,7 @@ h1  Nostromo
       h4  one per model: 42021804F, 5002E010B+4400M111A, …
   h2  Στοιχεία και αρχεία / Details and files
   h2  Showrooms
-  h2  Ρωτήστε για το Nostromo / Ask about Nostromo
+  h2  Το αίτημά σας / Your enquiry
   h2  Το αίτημά σας / Your enquiry (visually hidden)
 ```
 
@@ -229,8 +232,8 @@ Content (names, types, codes, facts, finish names, the alt texts) comes from the
 | Missing picture | Εικόνα σε αναμονή | Image pending |
 | Save | Προσθήκη στη λίστα επιλογών / Αποθήκευση / Στη λίστα | Add to shortlist / Save / Saved |
 | Finishes | Φινιρίσματα / Φινίρισμα / Όλα | Finishes / Finish / All |
-| Actions | Δείτε τα μοντέλα (N) / Ρωτήστε μας | Explore models (N) / Ask us |
-| Page links | Σε αυτή τη σελίδα: Φινιρίσματα / Μοντέλα / Αρχεία / Αίτημα | On this page: Finishes / Models / Files / Enquiry |
+| Actions | Δείτε τα μοντέλα (N) | Explore models (N) |
+| Page links | Σε αυτή τη σελίδα: Φινιρίσματα / Μοντέλα / Αρχεία | On this page: Finishes / Models / Files |
 | Finder | Μοντέλα / Αναζήτηση κωδικού / Καθαρισμός | Models / Find a code / Clear filters |
 | Finder | Τύπος / Τοποθέτηση / Προβολή στομίου | Type / Mounting / Spout projection |
 | Types | Μπαταρίες νιπτήρα / Στόμια νιπτήρα (and the same for μπιντέ, μπανιέρας, ντους, κουζίνας) | Basin mixers / Basin spouts (and bidet, bath, shower, kitchen) |
@@ -332,7 +335,7 @@ says so; **pending** means it awaits him; the build does what is written meanwhi
 | --- | --- | --- |
 | Page identity | One maker's collection, named with its maker. Afoi Deli is the distributor | Decided (`SEO_MEDIA.md`) |
 | Title | `{Name} · {Brand} · Αφοί Δελή` (`· Afoi Deli` in English); `seo.title` overrides it. The tile collection's pattern and its code (`afoideli_tc_head()`) | Pending (open question 8); built, D-053 |
-| Description | `summary`, then the first fact where it is a sentence, not a count or a measure; `seo.description` overrides it. The tile collection's rule | Pending (open question 8); built |
+| Description | `seo.description` when supplied, otherwise `summary` | D-125 |
 | The one h1 and the headings | The outline above, in the HTML before any script | Built and verified |
 | Facts in the HTML | Name, maker, sentence, every finish, every model with its type, projection, built-in part, waste, designer and every finish code, the facts and the files are in the HTML the server sends. The disclosures hold their content in the HTML | Built and verified (434 codes for Nostromo) |
 | Canonical | The page's own address in its language, without a query | Built and verified |
@@ -352,9 +355,7 @@ says so; **pending** means it awaits him; the build does what is written meanwhi
 | | Greek | English |
 | --- | --- | --- |
 | Title | Nostromo · Fantini · Αφοί Δελή | Nostromo · Fantini · Afoi Deli |
-| Description | Μπαταρίες και στόμια νιπτήρα από ορείχαλκο ή ανοξείδωτο ατσάλι AISI 316/316 L. Όλες οι μπαταρίες νιπτήρα και μπιντέ διαθέτουν περιοριστές παροχής 5 l/min | Washbasin mixers and spouts in brass or AISI 316/316 L stainless steel. All washbasin and bidet mixers are fitted with 5 l/min flow restrictors |
-
-The record's fact has no final full stop, so neither has the description.
+| Description | Μπαταρίες και στόμια νιπτήρα από ορείχαλκο ή ανοξείδωτο ατσάλι AISI 316/316 L. | Washbasin mixers and spouts in brass or AISI 316/316 L stainless steel. |
 
 **The questions the page answers**, from part 4 of the notes:
 

@@ -38,9 +38,15 @@ export default async function sanitaryCollection({ ROOT, check, wp, importAll, r
       const expected = ofCollection(id);
       const shown = cards(page.html);
       const islands = JSON.parse(page.html.match(/id="afoideli-islands">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
-      const saved = islands.SaveToggle?.[0]?.item;
       const enquiry = islands.LiveEnquiryForm?.[0];
-      check(`${lang} ${slug}: the browser receives the collection save and enquiry data`, saved?.kind === "collection" && saved.id === id && enquiry?.live?.lang === lang && enquiry?.context?.[0]?.label === saved.name);
+      const form = page.html.match(/<form\b[^>]*data-afd="LiveEnquiryForm"[^>]*>[\s\S]*?<\/form>/)?.[0];
+      const models = [...page.html.matchAll(/<article class="ad-card ad-card--model">([\s\S]*?)<\/article>/g)];
+      check(`${lang} ${slug}: save controls belong to products only`,
+        !/\bic-save\b/.test(page.html) && !(islands.SaveToggle ?? []).some(({ item }) => item.kind === "collection") &&
+        models.length === shown.length && models.every(([, card]) => /class="ad-savebtn site-savebtn"/.test(card) && /href="[^"]*\/products\//.test(card)));
+      check(`${lang} ${slug}: the enquiry starts with no attachment or context chips`,
+        enquiry?.live?.lang === lang && Array.isArray(enquiry.context) && enquiry.context.length === 0 &&
+        Boolean(form) && !/site-enquiry__about|ad-chiprow|ad-chip--context|name="item"/.test(form));
       check(`${lang} ${slug}: the page answers with each of its ${expected.length} products once`, page.status === 200 && new Set(shown).size === shown.length && expected.every((product) => shown.includes(product)) && shown.length === expected.length, `${page.status} ${shown.length}`);
     }
   }
@@ -58,9 +64,20 @@ export default async function sanitaryCollection({ ROOT, check, wp, importAll, r
   check("a code typed any way finds its product", code.totals?.product === 1 && /ceramica-cielo-itaca-wall-hung-rimless/.test(code.views.product.html), JSON.stringify(code.totals));
   const sets = await api(family, { lang: "el", group: "set", fit: furnitureId });
   check("the whole category names the collections that hold an installation", (sets.group?.choices ?? []).map((choice) => choice.text).sort().join() === "Itaca,Teseo", JSON.stringify(sets.group?.choices?.map((choice) => choice.text)));
-  const resolved = wp(["eval", "echo wp_json_encode( array( afoideli_enquiry_resolve( '/collections/ceramica-cielo-itaca' ), afoideli_enquiry_resolve( '/en/products/ceramica-cielo-itaca-wall-hung-rimless' ), afoideli_enquiry_resolve( '/collections/ceramica-cielo-itaca?doc=x' ) ) );"]);
+  const resolved = wp(["eval", `
+    $source = afoideli_enquiry_resolve( '/collections/ceramica-cielo-itaca' );
+    $product = '/en/products/ceramica-cielo-itaca-wall-hung-rimless';
+    echo wp_json_encode( array(
+      $source, afoideli_enquiry_resolve( $product ), afoideli_enquiry_resolve( '/collections/ceramica-cielo-itaca?doc=x' ),
+      afoideli_enquiry_attached( array( array( 'kind' => 'page' ) ), $source ),
+      afoideli_enquiry_attached( array( array( 'kind' => 'saved', 'href' => '/en/collections/ceramica-cielo-itaca' ) ), $source ),
+      afoideli_enquiry_attached( array( array( 'kind' => 'saved', 'href' => $product ) ), $source )
+    ) );`]);
   const names = resolved.ok ? JSON.parse(resolved.out.trim().split("\n").pop()) : null;
-  check("an enquiry names the collection and its product, and nothing for an unknown query", names?.[0]?.label === "Ceramica Cielo Itaca" && names?.[1]?.label === "Ceramica Cielo Itaca wall-hung - rimless" && names?.[1]?.href === "/en/products/ceramica-cielo-itaca-wall-hung-rimless" && names?.[2] === null, resolved.out.slice(-300));
+  check("the collection remains a source page and unknown queries are rejected", names?.[0]?.label === "Ceramica Cielo Itaca" && names?.[2] === null, resolved.out.slice(-300));
+  check("only the product can be attached, even through a legacy saved link",
+    names?.[1]?.label === "Ceramica Cielo Itaca wall-hung - rimless" && names[1].href === "/en/products/ceramica-cielo-itaca-wall-hung-rimless" &&
+    names[3] === null && names[4] === null && names[5]?.[0]?.label === names[1].label, resolved.out.slice(-300));
 
   // ------------------------------------------------------- a new collection, more products than one batch
   const collection = read("collections/ceramica-cielo-itaca.json");

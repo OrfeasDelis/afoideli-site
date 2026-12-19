@@ -69,26 +69,26 @@
 
   function readCard(node) {
     const link = one("h3 a", node);
+    const img = one(".ad-media img", node);
+    if (img && img.complete && !img.naturalWidth) pending(img);
+    if (!AFD.saved || !node.classList.contains("ad-card--model")) return { node, link };
+
     const brand = one(".ad-card__brand", node).textContent;
-    const id = node.dataset.id;
-    const kind = node.classList.contains("ad-card--model") ? "model" : "collection";
     const name = link.textContent;
-    const item = { id, kind, name, brand, href: sitePath(link) };
+    const item = { id: node.dataset.id, kind: "model", name, brand, href: sitePath(link) };
     const code = new URL(link.href).searchParams.get("cod");
-    if (kind === "model" && code) {
+    if (code) {
       item.id += "-" + code;
       item.kind = "selection";
       item.name += " " + code;
       item.sel = [brand, ...chosen.colour.values(), ...chosen.surface.values(), ...chosen.size.values()].join(" · ");
     }
-    const img = one(".ad-media img", node);
     if (img) item.image = img.src;
     const save = one("#save").content.firstElementChild.cloneNode(true);
     save.setAttribute("aria-describedby", link.getAttribute("aria-describedby"));
     save.setAttribute("aria-label", save.getAttribute("aria-label") + " · " + name);
     one(".ad-card__media", node).append(save);
-    if (AFD.saved) AFD.saved.toggle(save, { item });
-    if (img && img.complete && !img.naturalWidth) pending(img);
+    AFD.saved.toggle(save, { item });
     return { node, link };
   }
 
@@ -286,7 +286,6 @@
     for (const v of views) {
       v.tab.setAttribute("aria-selected", String(view === v));
       v.tab.tabIndex = view === v ? 0 : -1;
-      one("span", v.tab).textContent = v.total;
       v.panel.hidden = view !== v;
       showPage(v);
     }
@@ -295,7 +294,7 @@
     const other = views.find(v => v !== view && v.total);
     switchView.hidden = !other;
     switchView.textContent = other ? other.tab.textContent : "";
-    const counts = views.map(v => v.tab.textContent).join(" · ");
+    const counts = views.map(v => v.name + " " + v.total).join(" · ");
     const summary = [...chips.children].map(c => c.textContent).join(" · ");
     status.textContent = [summary, counts, !empty.hidden && emptyWords].filter(Boolean).join(" · ");
     one(".tiles-actions p").textContent = counts;

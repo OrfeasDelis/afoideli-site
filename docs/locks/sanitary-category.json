@@ -2,9 +2,9 @@
   "id": "sanitary-category",
   "title": "Sanitary category page",
   "state": "locked",
-  "version": 8,
+  "version": 9,
   "lockedOn": "2026-12-15",
-  "decision": "D-124",
+  "decision": "D-125",
   "specification": "docs/design/pages/SANITARY_CATEGORY.md",
   "records": null,
   "layout": {
@@ -97,14 +97,14 @@
     }
   },
   "pins": {
-    "docs/locks/sanitary-category.md": "fe0637c164adff8c8cbcac5197b003e037914b1f0f58ef61ba973d3b70216191",
-    "docs/design/pages/SANITARY_CATEGORY.md": "9fccdb6080da3caf7293dc0ef05c109605e1b28c997c1be799adbdc44bb881a2",
+    "docs/locks/sanitary-category.md": "1a9ce90487b48cde77901a8b70514c5411ead8da4762e0e14ffd04df5552ba7a",
+    "docs/design/pages/SANITARY_CATEGORY.md": "9b1163040a25c3f9d6ec07ae6421c2c018a4f9e582d17a02a7e4bedc94768c40",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-category.php": "05a1239f137b94b8ede6580ba4a356fc956777b2d3df80e53d4f11935dbcffac",
     "web/wp-content/themes/afoideli/inc/sanitary-category.php": "b56f721135c75a0bbc205f0e9c0ceee653ed2f75eada910a752f4c4bb6fc0c87",
-    "web/wp-content/themes/afoideli/views/sanitary-category.php": "287fcb22dfa58f7ec854bf448cc6d6593d3af034384a7d419113c1815acbf536",
+    "web/wp-content/themes/afoideli/views/sanitary-category.php": "f15483af4f80336758945113987b974384b464e62c6d7ba0c8b05a1f78de65ab",
     "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "6bc3b6a60658af93fdd3100622585ee35b5020d9f9e18240c02b1d1f88da61a5",
     "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "cddbe3c31344122b9806753a437a333a0495ec39971429d7cb12d8496d308ebe",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "6590b88d9e2feebcb4cc91e59798fead7f2353ff5508597e3751c53d5ab9d72c"
+    "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "2c63c7c9b26e38b78938e6fa26f539125a963b5560f523f0e67002201eea0cf0"
   },
   "history": [
     {
@@ -154,6 +154,12 @@
       "date": "2026-12-19",
       "decision": "D-124",
       "note": "Linkable filters and photographic collection view"
+    },
+    {
+      "version": 9,
+      "date": "2026-12-19",
+      "decision": "D-125",
+      "note": "Remove tab counts and collection saves while retaining product actions."
     }
   ]
 }

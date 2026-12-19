@@ -17,6 +17,13 @@ export async function checkSharedFilters(page, base) {
     await page.goto(target, { waitUntil: "domcontentloaded" });
     await link.waitFor();
     assert.equal(await chip.innerText(), label);
+    assert.doesNotMatch((await page.locator(".listing-bar [role=tab]").allTextContents()).join(" "), /\d/);
+    assert.equal(await page.locator(".ad-card--collection .ad-savebtn").count(), 0);
+    const save = link.locator("xpath=ancestor::article").locator(".ad-savebtn");
+    await save.click();
+    assert.equal(await page.evaluate(() => window.AFD.saved.items().at(-1).href), await link.evaluate(a =>
+      a.pathname.replace(/\/$/, "") + a.search));
+    await save.click();
     const href = await link.getAttribute("href");
     await link.click();
     await page.waitForURL(url => url.search.includes(option));

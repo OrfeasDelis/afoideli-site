@@ -98,6 +98,9 @@ this family also:
 
 ## 2. How the page is laid out
 
+**Product choices (D-125).** Use plain «Συλλογές» / “Collections” and «Προϊόντα» / “Products” tabs without totals. Retain the counts
+needed for filters and paging. The whole collection card opens the range. Only product cards have «+».
+
 **Catalogue update (D-124).** Use a rights-cleared room photograph on collection cards when available. Keep
 individual references on the product grid. Omit filler copy and redundant options. Restore the active view and
 filters from the address, using the session choice on fresh visits. Carry an unambiguous supported finish to the
@@ -146,7 +149,7 @@ Phone: the proposal's layout at 390 px. Wide screen: from 1,051 px.
 | 1 | Breadcrumb: Αρχική › Μπαταρίες | Always | – | One line | One line |
 | 2 | Identity: the one `h1`, the sentence naming the makers | Always | No record: no sentence, the heading stays | Above the shortcuts | Beside the shortcuts, two equal columns from 761 px |
 | 3 | Shortcuts by use (with script) | Some product names a use | No use: no row. A use with no picture: its frame without one | One row of four (a fifth use, `kitchen`, starts a second row) | Right-aligned, at most 38 rem wide |
-| 4 | Views and filters (with script): «Συλλογές N», «Προϊόντα N», «Φίλτρα», the chips | Always with script | The maker list with one maker, the collection list with one collection | The filters open in place, one column; makers two across | Two columns from 761 px; one row of four from 1,051 px |
+| 4 | Views and filters (with script): «Συλλογές», «Προϊόντα», «Φίλτρα», the chips | Always with script | The maker list with one maker, the collection list with one collection | The filters open in place, one column; makers two across | Two columns from 761 px; one row of four from 1,051 px |
 | 5 | Collections (`#collections`) | Always; the view the page opens on | A collection with no product on the page still shows before any filter (D-060) | Two cards across, the line hidden; an odd last card across the width | Three across |
 | 6 | Products (`#products`) | Always; behind its tab with script | – | Two cards across | Three from 1,024 px, four from 1,051 px |
 | 7 | Assistance band | Always | At the production stage a line still «[PLACEHOLDER] …» is left out; the link stays | Under the lists | Under the lists |
@@ -233,7 +236,7 @@ page past the end is Not found. Filtering needs the script and changes no addres
 | --- | --- | --- | --- |
 | Whose taps does Afoi Deli offer? | The heading and the sentence | The category's name, the makers | No sentence |
 | What can I choose for a given fixture? | The shortcuts and the product cards' types | `use`, `type` | The product stays in the full list |
-| Does a collection have a matching product? | The tabs and the collection cards' counts | Product `collection` | The match is under Products |
+| Does a collection have a matching product? | The collection cards' matching product counts | Product `collection` | The match is under Products |
 | What distinguishes one range from another? | The collection cards' line and facts | `summary`, `keyFacts` | Left out |
 | Which reference should I ask for? | The product card's heading and its page | Key fact «Code», `name` | Never made up: open the product |
 | Can I order this exact combination? | The product's page and the request | – | No availability claim on this page |
@@ -276,9 +279,9 @@ maker's choice keeps its record's id and slug for its link.
 | In the first HTML | Fetched when asked |
 | --- | --- |
 | The page's head tags and structured data (the collections it shows, each at its place, and the whole list's length) | |
-| The sentence naming the makers, the shortcuts by use, the tabs with their counts | |
+| The sentence naming the makers, the shortcuts by use, the tabs and per-list totals in the markup | |
 | The closed filters: the makers' checkboxes and the field; the collection list holds «Όλες οι συλλογές» only | The collection list, when the filters open, 200 at a time |
-| The first 24 collections and the first 24 products, each with its picture, words, link and save toggle | The next 24 of a list, when «Περισσότερα» needs them |
+| The first 24 collections and the first 24 products, each with its picture, words and link. Only products get a save toggle | The next 24 of a list, when «Περισσότερα» needs them |
 | A plain link to the next page of each list | |
 | | The cards and counts of a selection, each collection with how many of its products match |
 

@@ -272,6 +272,20 @@ function afoideli_parse_request( $parse, $wp, $extra = '' ) {
 	if ( ! $own_page && afoideli_wordpress_query_requested( $wp ) ) {
 		return $parse;
 	}
+	// A retired product may still have a page in the frozen pack. Its imported redirect
+	// must run before that fallback, otherwise WordPress never sees a 404 for it.
+	if ( null === $family && $own_page && str_starts_with( $request['key'], '/products/' ) && function_exists( 'afoideli_redirect_target' ) ) {
+		$target = afoideli_redirect_target( $request['site_path'], $request['query'] );
+		if ( null !== $target ) {
+			if ( ! $safe_method ) {
+				add_filter( 'request', 'afoideli_request_not_found' );
+				return $parse;
+			}
+			afoideli_route_state( array( 'redirect' => afoideli_redirect_address( $target, $request['query'] ) ) );
+			$wp->query_vars = array();
+			return false;
+		}
+	}
 	if ( $safe_method ) {
 		$redirects = afoideli_redirects();
 		if ( isset( $redirects[ $request['site_path'] ] ) ) {

@@ -6,6 +6,7 @@
 // call can check brands, collections and products of any category together. Exits 1 if any record fails.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { isTileTrim } from "../../lib/content/tile-trims.ts";
 import { schemaFor } from "./model.mjs";
 
 function jsonFiles(target) {
@@ -22,7 +23,17 @@ function check(file) {
   }
   try {
     const result = schemaFor(record).safeParse(record);
-    return result.success ? [] : result.error.issues.map((issue) => `${issue.path.join(".") || "(record)"}: ${issue.message}`);
+    if (!result.success) return result.error.issues.map((issue) => `${issue.path.join(".") || "(record)"}: ${issue.message}`);
+    if (record.category === "tiles") {
+      const rows = record.recordType === "collection" ? Object.values(record.formats).flat() : record.formats;
+      if (record.recordType === "product" && isTileTrim(record.name, record.type.el, record.type.en)) {
+        return ["leave tile finishing pieces out of product records (scraping/README.md)"];
+      }
+      if (rows.some((row) => isTileTrim(row.format, row.label))) {
+        return ["leave tile finishing pieces out of size tables (scraping/README.md)"];
+      }
+    }
+    return [];
   } catch (error) {
     return [error.message];
   }

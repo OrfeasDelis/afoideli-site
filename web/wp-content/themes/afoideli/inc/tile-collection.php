@@ -56,7 +56,6 @@ function afoideli_tc_labels( $lang ) {
 		'nav_sizes'     => 'Μεγέθη και κωδικοί',
 		'nav_products'  => 'Προϊόντα',
 		'nav_documents' => 'Τεχνικά στοιχεία',
-		'nav_enquiry'   => 'Αίτημα',
 		'range'         => 'Χρώματα και υφές',
 		'colour'        => 'Χρώμα',
 		'texture'       => 'Υφή',
@@ -73,11 +72,9 @@ function afoideli_tc_labels( $lang ) {
 		'choose'        => 'Επιλέξτε κωδικό για να δείτε το αντίστοιχο πλακάκι.',
 		'changed'       => 'Το μέγεθος ή το πάχος άλλαξε. Ελέγξτε τη νέα επιλογή πριν ζητήσετε δείγμα.',
 		'ask'           => 'Ρωτήστε μας',
-		'advice'        => 'Για άλλους συνδυασμούς μεγέθους, πάχους και επιφάνειας, %s.',
-		'advice_link'   => 'ρωτήστε μας',
 		'unavailable'   => 'Δεν διατίθεται',
 		'on_request'    => 'Κατόπιν ερωτήματος',
-		'products'      => 'Διακοσμητικά και ειδικά τεμάχια',
+		'products'      => 'Προϊόντα',
 		'count_one'     => '%d προϊόν',
 		'count_other'   => '%d προϊόντα',
 		'show_all'      => 'Εμφάνιση όλων (%d)',
@@ -113,7 +110,6 @@ function afoideli_tc_labels( $lang ) {
 		'nav_sizes'     => 'Sizes and codes',
 		'nav_products'  => 'Products',
 		'nav_documents' => 'Technical data',
-		'nav_enquiry'   => 'Enquiry',
 		'range'         => 'Colours and textures',
 		'colour'        => 'Colour',
 		'texture'       => 'Texture',
@@ -130,11 +126,9 @@ function afoideli_tc_labels( $lang ) {
 		'choose'        => 'Choose a code to view the corresponding tile.',
 		'changed'       => 'The size or thickness has changed. Check the new selection before requesting a sample.',
 		'ask'           => 'Ask us',
-		'advice'        => 'For other combinations of size, thickness and surface, %s.',
-		'advice_link'   => 'ask us',
 		'unavailable'   => 'Not available',
 		'on_request'    => 'On request',
-		'products'      => 'Decors and special pieces',
+		'products'      => 'Products',
 		'count_one'     => '%d product',
 		'count_other'   => '%d products',
 		'show_all'      => 'Show all (%d)',
@@ -150,24 +144,6 @@ function afoideli_tc_labels( $lang ) {
 }
 
 // ------------------------------------------------------------------------------------------------- reading the record
-
-/**
- * Whether a line of the record's `facts` is a count («6 χρώματα») or only a measure («6 mm, 9 mm και 20 mm»): the
- * lines the facts list does not show (the specification, "The facts list", point 4).
- *
- * @param string $line A fact line.
- * @return bool
- */
-function afoideli_tc_is_count_or_measure( $line ) {
-	$line = trim( $line );
-	if ( '' === $line ) {
-		return true;
-	}
-	if ( preg_match( '/^\d+(?:[.,]\d+)?\s/u', $line ) ) {
-		return true;
-	}
-	return (bool) preg_match( '#^(?:[\d\s.,x×/]|mm|cm|m|και|and)+$#u', $line );
-}
 
 // ------------------------------------------------------------------------------------------------- the route
 
@@ -307,24 +283,10 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 	if ( null !== $model['technical'] || array() !== $model['downloads'] ) {
 		$nav[] = array( 'documents', $labels['nav_documents'] );
 	}
-	$nav[]        = array( 'enquiry', $labels['nav_enquiry'] );
 	$model['nav'] = count( $nav ) >= 2 ? $nav : array();
 
-	// The islands the theme's scripts read: the save toggles in the order they stand on the page, the page links, the form.
-	$first   = array() !== $model['gallery'] ? $model['gallery'][0]['url'] : '';
-	$saves   = array(
-		array(
-			'variant' => 'secondary',
-			'item'    => array(
-				'id'    => $id,
-				'kind'  => 'collection',
-				'name'  => $name,
-				'brand' => $brand['name'],
-				'href'  => $path,
-				'image' => '' !== $first ? $first : null,
-			),
-		),
-	);
+	// Only the product cards have save buttons. Their indexes follow the rendered order.
+	$saves = array();
 	foreach ( $model['products'] as $index => $product ) {
 		$model['products'][ $index ]['save'] = count( $saves );
 		$saves[]                             = array(
@@ -338,7 +300,7 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 			),
 		);
 	}
-	$islands =array( 'SaveToggle' => $saves );
+	$islands = array( 'SaveToggle' => $saves );
 	if ( array() !== $model['nav'] ) {
 		$islands['SectionNav'] = array(
 			array(
@@ -418,13 +380,12 @@ function afoideli_tc_gallery( $record, $lang ) {
 }
 
 /**
- * The facts list: the key facts (but the sizes row where the size tables say it), the thickness, the uses; and the
- * fact lines that are sentences.
+ * The facts list: the key facts (but the sizes row where the size tables say it), the thickness, and the uses.
  *
  * @param array  $record The record.
  * @param string $lang   "el" or "en".
  * @param bool   $tables Whether the size tables show.
- * @return array{rows: array<int, array{label: string, value: string}>, lines: string[]}
+ * @return array<int, array{label: string, value: string}>
  */
 function afoideli_tc_facts( $record, $lang, $tables ) {
 	$labels = afoideli_tc_labels( $lang );
@@ -487,17 +448,7 @@ function afoideli_tc_facts( $record, $lang, $tables ) {
 		);
 	}
 
-	$lines = array();
-	foreach ( is_array( $record['facts'] ?? null ) ? $record['facts'] : array() as $fact ) {
-		$line = afoideli_family_text( $fact, $lang );
-		if ( ! afoideli_tc_is_count_or_measure( $line ) ) {
-			$lines[] = $line;
-		}
-	}
-	return array(
-		'rows'  => $rows,
-		'lines' => $lines,
-	);
+	return $rows;
 }
 
 /**
@@ -956,11 +907,6 @@ function afoideli_tc_head( $model, $frame ) {
 	$description = afoideli_family_seo( $record, 'description', $lang );
 	if ( '' === $description ) {
 		$description = $model['summary'];
-		$facts       = is_array( $record['facts'] ?? null ) ? $record['facts'] : array();
-		$first       = isset( $facts[0] ) ? afoideli_family_text( $facts[0], $lang ) : '';
-		if ( '' !== $first && ! afoideli_tc_is_count_or_measure( $first ) ) {
-			$description .= ' ' . $first;
-		}
 	}
 
 	$el = '/collections/' . $record['slug'];

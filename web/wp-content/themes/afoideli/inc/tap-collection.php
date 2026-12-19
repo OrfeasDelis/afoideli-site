@@ -36,19 +36,15 @@ function afoideli_tapcoll_labels( $lang ) {
 		'close'        => 'Κλείσιμο',
 		'pending'      => 'Εικόνα σε αναμονή',
 		'save'         => 'Προσθήκη στη λίστα επιλογών',
-		'save_short'   => 'Αποθήκευση',
-		'saved'        => 'Στη λίστα',
 		'finishes'     => 'Φινιρίσματα',
 		'finish'       => 'Φινίρισμα',
 		'all'          => 'Όλα',
 		'explore'      => 'Δείτε τα ',
 		'models_word'  => 'μοντέλα',
-		'ask'          => 'Ρωτήστε μας',
 		'nav'          => 'Σε αυτή τη σελίδα',
 		'nav_finishes' => 'Φινιρίσματα',
 		'nav_models'   => 'Μοντέλα',
 		'nav_files'    => 'Αρχεία',
-		'nav_enquiry'  => 'Αίτημα',
 		'models'       => 'Μοντέλα',
 		'find'         => 'Αναζήτηση κωδικού',
 		'clear'        => 'Καθαρισμός',
@@ -101,19 +97,15 @@ function afoideli_tapcoll_labels( $lang ) {
 		'close'        => 'Close',
 		'pending'      => 'Image pending',
 		'save'         => 'Add to shortlist',
-		'save_short'   => 'Save',
-		'saved'        => 'Saved',
 		'finishes'     => 'Finishes',
 		'finish'       => 'Finish',
 		'all'          => 'All',
 		'explore'      => 'Explore ',
 		'models_word'  => 'models',
-		'ask'          => 'Ask us',
 		'nav'          => 'On this page',
 		'nav_finishes' => 'Finishes',
 		'nav_models'   => 'Models',
 		'nav_files'    => 'Files',
-		'nav_enquiry'  => 'Enquiry',
 		'models'       => 'Models',
 		'find'         => 'Find a code',
 		'clear'        => 'Clear filters',
@@ -285,23 +277,10 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 	if ( array() !== $model['facts'] || null !== $model['technical'] || array() !== $model['downloads'] ) {
 		$nav[] = array( 'documents', $labels['nav_files'] );
 	}
-	$nav[]        = array( 'enquiry', $labels['nav_enquiry'] );
 	$model['nav'] = count( $nav ) >= 2 ? $nav : array();
 
-	// The islands the theme's scripts read: the save toggles in the order they stand on the page, the page links, the form.
-	$saves = array(
-		array(
-			'variant' => 'secondary',
-			'item'    => array(
-				'id'    => $id,
-				'kind'  => 'collection',
-				'name'  => $name,
-				'brand' => $brand['name'],
-				'href'  => $path,
-				'image' => array() !== $model['gallery'] ? $model['gallery'][0]['url'] : null,
-			),
-		),
-	);
+	// Only the product cards have save buttons. Their indexes follow the rendered order.
+	$saves = array();
 	foreach ( $model['groups'] as $group ) {
 		foreach ( $group['models'] as $index ) {
 			$item                                = $model['models'][ $index ];

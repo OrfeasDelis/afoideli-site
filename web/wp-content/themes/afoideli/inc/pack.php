@@ -601,8 +601,8 @@ function afoideli_pack_product_label( $record ) {
 	// Update only complete display labels. Keep codes, image addresses and form values intact.
 	$text = esc_html( $name );
 	$record['main'] = str_replace(
-		array( '>' . $heading[1] . '<', '>Ρωτήστε για το ' . $heading[1] . '<', 'aria-label="Αφαίρεση ' . $heading[1] . '"' ),
-		array( '>' . $text . '<', '>Ρωτήστε για το ' . $text . '<', 'aria-label="Αφαίρεση ' . esc_attr( $name ) . '"' ),
+		array( '>' . $heading[1] . '<', '>Ρωτήστε για το ' . $heading[1] . '<' ),
+		array( '>' . $text . '<', '>Ρωτήστε για το ' . $text . '<' ),
 		$main
 	);
 	$record['islands']             = clone $record['islands'];
@@ -617,6 +617,43 @@ function afoideli_pack_product_label( $record ) {
 		$form->context[0]                      = clone $form->context[0];
 		$form->context[0]->label               = $name;
 		$record['islands']->LiveEnquiryForm[0] = $form;
+	}
+	return $record;
+}
+
+/**
+ * Older brand, space, category and collection pages include a SaveToggle for the collection itself.
+ * Strip it before rendering. Keep each product or selection bound to its own props in the compacted list.
+ * Leave the cached record and generated packs untouched.
+ */
+function afoideli_pack_product_saves( $record ) {
+	$saves = $record['islands']->SaveToggle ?? null;
+	if ( ! is_array( $saves ) ) {
+		return $record;
+	}
+	$kept = array();
+	$map  = array();
+	foreach ( $saves as $index => $props ) {
+		if ( 'collection' !== ( $props->item->kind ?? '' ) ) {
+			$map[ $index ] = count( $kept );
+			$kept[]        = $props;
+		}
+	}
+	if ( count( $kept ) === count( $saves ) ) {
+		return $record;
+	}
+	$main = preg_replace_callback(
+		'~(<button\b[^>]* data-afd="SaveToggle" data-afd-i=")(\d+)("[^>]*>.*?</button>)~s',
+		static function ( $match ) use ( $map ) {
+			$index = (int) $match[2];
+			return isset( $map[ $index ] ) ? $match[1] . $map[ $index ] . $match[3] : '';
+		},
+		$record['main']
+	);
+	if ( null !== $main ) {
+		$record['main']                = $main;
+		$record['islands']             = clone $record['islands'];
+		$record['islands']->SaveToggle = $kept;
 	}
 	return $record;
 }
@@ -645,11 +682,31 @@ function afoideli_pack_page( $lang, $key ) {
 	if ( null === $record ) {
 		return null;
 	}
+	$record = afoideli_pack_product_saves( $record );
 	if ( 'el' === $lang ) {
 		$record = afoideli_pack_card_labels( $record );
 		if ( str_starts_with( $key, '/products/' ) ) {
 			$record = afoideli_pack_product_label( $record );
 		}
+	}
+	// Mirror the native enquiry band for older packed forms. Only a product may attach itself.
+	if ( isset( $record['islands']->LiveEnquiryForm[0] ) ) {
+		$main = preg_replace( '~<div class="ad-field(?: site-enquiry__about)?"><p class="ad-field__label">[^<]*</p><ul class="ad-chiprow">.*?</ul></div>~s', '', $record['main'], 1 ) ?? $record['main'];
+		if ( str_starts_with( $key, '/collections/' ) || str_starts_with( $key, '/brands/' ) ) {
+			$record['islands'] = clone $record['islands'];
+			$form              = clone $record['islands']->LiveEnquiryForm[0];
+			$record['islands']->LiveEnquiryForm[0] = $form;
+			$form->context = array();
+			$main = str_replace( '<input type="hidden" name="item" value="{&quot;kind&quot;:&quot;page&quot;}">', '', $main );
+			$main = preg_replace( '~(<section [^>]*id="enquiry">.*?<h2 class="ad-h2">)[^<]*(</h2>)~s', '$1' . esc_html( $form->title ) . '$2', $main, 1 ) ?? $main;
+			// Keep booking links, file requests and the actions of specific configurations.
+			if ( 'showroom' !== $form->type ) {
+				$form->type = 'info';
+				$main = preg_replace( '~<a class="(?:ad-btn ad-btn--primary|button)" href="#enquiry">[^<]*</a>~', '', $main, 1 ) ?? $main;
+				$main = str_replace( '<div class="fb-actions"></div>', '', $main );
+			}
+		}
+		$record['main'] = $main;
 	}
 	if ( str_starts_with( $key, '/categories/' ) ) {
 		$record = afoideli_pack_category( $record, $lang, $key );

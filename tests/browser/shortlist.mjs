@@ -14,6 +14,15 @@ export async function checkShortlist(page, prefix) {
   const saved = () => page.evaluate(() => window.AFD.saved.items().map(item => item.href));
 
   await go(product);
+  // A pre-existing collection or obsolete trim must not reappear beside real choices.
+  await page.evaluate(() => {
+    localStorage.setItem(window.AFD.lib.savedList.SAVED_LIST_KEY, JSON.stringify([
+      { id: "florim-ardoise", kind: "collection", href: "/collections/florim-ardoise", brand: "Florim", name: "Ardoise" },
+      { id: "old", kind: "model", href: "/en/products/florim-ardoise-step", brand: "Florim", name: "Step" },
+    ]));
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  assert.deepEqual(await saved(), []);
   await save.click();
   const [original] = await saved();
   await open();
@@ -28,6 +37,7 @@ export async function checkShortlist(page, prefix) {
   await drawer.locator(".shortlist-tools button").last().click();
   const address = await drawer.locator(".shortlist-output input").inputValue();
   const payload = JSON.parse(Buffer.from(new URL(address).hash.slice("#shortlist=".length), "base64url").toString("utf8"));
+  assert.equal(payload.length, 1);
   assert.equal(payload[0][0], original);
   assert(!JSON.stringify(payload).includes("Guest bathroom"));
 
@@ -40,6 +50,12 @@ export async function checkShortlist(page, prefix) {
     assert.equal(await shared.locator(".ad-shortlist__item button").count(), 0);
     assert.equal(await shared.locator(".ad-drawer__foot").isVisible(), false);
     assert.equal(await recipient.evaluate(() => window.AFD.saved.items().length), 0);
+    payload.push(["/collections/florim-ardoise", "Florim", "Ardoise", "", "", [], 0]);
+    const old = address.split("#")[0] + "#shortlist=" + Buffer.from(JSON.stringify(payload)).toString("base64url");
+    await recipient.goto(old);
+    await recipient.reload({ waitUntil: "domcontentloaded" });
+    await shared.waitFor();
+    assert.equal(await shared.locator(".ad-shortlist__item").count(), 1);
     payload[0][0] = "//example.invalid";
     await recipient.goto(address.split("#")[0] + "#shortlist=" + Buffer.from(JSON.stringify(payload)).toString("base64url"));
     await recipient.reload({ waitUntil: "domcontentloaded" });
@@ -61,8 +77,20 @@ export async function checkShortlist(page, prefix) {
   }
   await drawer.locator(".ad-drawer__foot a").click();
   await page.waitForURL(/\/contact\/?\?type=project&quote=1#enquiry$/);
-  await page.locator(".ad-chip--context").first().waitFor();
-  assert.equal(await page.locator(".ad-chip--context").count(), 2);
+  const form = page.locator("form[data-afd=LiveEnquiryForm]");
+  const attached = form.locator("input[name=item]");
+  await attached.first().waitFor({ state: "attached" });
+  const items = await attached.evaluateAll(inputs => inputs.map(input => JSON.parse(input.value)));
+  assert.deepEqual(items.map(item => item.href), await saved());
+  assert(items.every(item => item.kind === "saved" && item.group === "Guest bathroom"));
+  assert.equal(await form.locator(".ad-chiprow").count(), 0);
+  await form.locator(".ad-intent button").click();
+  await form.locator("label:has(input[value=showroom])").click();
+  await attached.first().waitFor({ state: "detached" });
+  await go(prefix + "/contact/");
+  await page.waitForFunction(() => window.AFD.enquiry.ready);
+  assert.equal(await attached.count(), 0);
+  assert.equal((await saved()).length, 2);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

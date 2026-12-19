@@ -334,8 +334,8 @@ describe("a technical table's printed words on the Greek page", () => {
 const DECOR_ROWS = [
   { name: "Groove Alba - Rigata", size: "60x120", thickness: "9 mm", surface: "RIGATA", code: "TG01", image: "images/d-groove-alba.jpg", family: "Groove", sourceUrl: "Journal.pdf#page=6" },
   { name: "Groove Notte - Rigata", size: "60x120", thickness: "9 mm", surface: "RIGATA", code: "TG02", image: "images/d-groove-notte.jpg", family: "Groove", sourceUrl: "Journal.pdf#page=6" },
-  { name: "Step Alba - Glossy", size: "33x120x3", thickness: "9 mm", surface: "Glossy", code: "TS11", image: null, family: "Step", sourceUrl: "Journal.pdf#page=6" },
-  { name: "Step Alba - Matte", size: "33x120x3", thickness: "9 mm", surface: "Matte", code: "TS12", image: null, family: "Step", sourceUrl: "Journal.pdf#page=6" },
+  { name: "Mosaic Alba - Glossy", size: "30x30", thickness: "9 mm", surface: "Glossy", code: "TS11", image: null, family: "Mosaic", sourceUrl: "Journal.pdf#page=6" },
+  { name: "Mosaic Alba - Matte", size: "30x30", thickness: "9 mm", surface: "Matte", code: "TS12", image: null, family: "Mosaic", sourceUrl: "Journal.pdf#page=6" },
 ];
 const DECOR_COLLECTED = edited(TILE_COLLECTED, (c) => {
   Object.assign(c.collection, { decors: DECOR_ROWS });
@@ -348,7 +348,7 @@ const DECOR_SIDECAR = edited(TILE_SIDECAR, (s) => {
   Object.assign(s, {
     decorProducts: {
       by: "family",
-      types: { Groove: { el: "Διακοσμητικό", en: "Decor" }, Step: { el: "Σκαλοπάτι", en: "Step" } },
+      types: { Groove: { el: "Διακοσμητικό", en: "Decor" }, Mosaic: { el: "Ψηφιδωτό", en: "Mosaic" } },
       imageMode: "context",
       proof: "The decor table prints each row with its own photograph.",
     },
@@ -362,7 +362,7 @@ describe("decors printed with codes", () => {
   it("become one product of the collection per printed family, every one a valid product record", () => {
     const { products, collection } = decors();
 
-    expect(products.map((product) => product.slug)).toEqual(["brand-test-tessera-groove", "brand-test-tessera-step"]);
+    expect(products.map((product) => product.slug)).toEqual(["brand-test-tessera-groove", "brand-test-tessera-mosaic"]);
     for (const product of products) expect(() => ProductSchema.parse(product)).not.toThrow();
     expect(collection.facts).toEqual([{ el: "2 χρώματα", en: "2 colours" }]);
   });
@@ -391,52 +391,52 @@ describe("decors printed with codes", () => {
   });
 
   it("group a family's finishes by surface when it prints more than one", () => {
-    const step = decors().products[1];
+    const mosaic = decors().products[1];
 
-    expect(step?.finishes).toEqual([
+    expect(mosaic?.finishes).toEqual([
       { id: "alba-glossy", name: "Alba", swatch: "/media/brand-test/tessera/t-p4-1.webp", status: "documented", note: { el: "TS11", en: "TS11" }, group: { el: "Γυαλιστερή", en: "Glossy" } },
       { id: "alba-matte", name: "Alba", swatch: "/media/brand-test/tessera/t-p4-1.webp", status: "documented", note: { el: "TS12", en: "TS12" }, group: { el: "Ματ", en: "Matte" } },
     ]);
-    expect(step?.formats).toEqual([{ format: "33x120x3", thickness: 9, codes: { "alba-glossy": "TS11", "alba-matte": "TS12" } }]);
-    expect(step?.media.card.src).toBeNull();
+    expect(mosaic?.formats).toEqual([{ format: "30x30", thickness: 9, codes: { "alba-glossy": "TS11", "alba-matte": "TS12" } }]);
+    expect(mosaic?.media.card.src).toBeNull();
   });
 
   describe("a family whose rows all print one drawing", () => {
-    const DRAWING = { file: "images/step-drawing.png", url: null, pageUrl: null, sourceUrl: "Journal.pdf#page=6", kind: "detail", caption: "Stylised step", width: 570, height: 148 };
+    const DRAWING = { file: "images/mosaic-drawing.png", url: null, pageUrl: null, sourceUrl: "Journal.pdf#page=6", kind: "detail", caption: "Stylised mosaic", width: 570, height: 570 };
     const collected = edited(DECOR_COLLECTED, (c) => {
-      for (const row of (c.collection.decors as unknown as { family: string; image: string | null }[]).filter((entry) => entry.family === "Step")) row.image = DRAWING.file;
+      for (const row of (c.collection.decors as unknown as { family: string; image: string | null }[]).filter((entry) => entry.family === "Mosaic")) row.image = DRAWING.file;
       c.collection.images.push(DRAWING as never);
     });
     const shared = (reasons: Readonly<Record<string, string>>) =>
       edited(DECOR_SIDECAR, (s) => Object.assign((s as unknown as { decorProducts: object }).decorProducts, { shared: reasons }));
-    const REASON = "Every Step row prints the same stylised drawing: it shows the piece's shape, not its colour.";
+    const REASON = "Every Mosaic row prints the same drawing of the pattern. It gives no colour.";
 
     it("shows the drawing as the product's picture, ties no finish to it and names no colour in its alt text", () => {
-      const step = tile(collected, shared({ Step: REASON })).products[1]!;
+      const mosaic = tile(collected, shared({ Mosaic: REASON })).products[1]!;
 
-      expect(step.gallery).toMatchObject([{ src: "/media/brand-test/brand-test-tessera-step/step-drawing.webp", alt: { el: "Step, σκαλοπάτι", en: "Step, step" } }]);
-      expect(step.finishes.every((finish) => !("image" in finish))).toBe(true);
-      expect(step.unknown).toContain(REASON);
-      expect(step.summary).toBeNull();
-      expect(() => ProductSchema.parse(step)).not.toThrow();
+      expect(mosaic.gallery).toMatchObject([{ src: "/media/brand-test/brand-test-tessera-mosaic/mosaic-drawing.webp", alt: { el: "Mosaic, ψηφιδωτό", en: "Mosaic, mosaic" } }]);
+      expect(mosaic.finishes.every((finish) => !("image" in finish))).toBe(true);
+      expect(mosaic.unknown).toContain(REASON);
+      expect(mosaic.summary).toBeNull();
+      expect(() => ProductSchema.parse(mosaic)).not.toThrow();
     });
 
     it("counts files collected from one address as one drawing", () => {
       const copies = edited(DECOR_COLLECTED, (c) => {
-        const steps = (c.collection.decors as unknown as { family: string; image: string | null }[]).filter((entry) => entry.family === "Step");
-        steps.forEach((row, at) => {
-          row.image = `images/step-${at}.png`;
-          c.collection.images.push({ ...DRAWING, file: row.image, url: "https://example.org/step.png" } as never);
+        const mosaics = (c.collection.decors as unknown as { family: string; image: string | null }[]).filter((entry) => entry.family === "Mosaic");
+        mosaics.forEach((row, at) => {
+          row.image = `images/mosaic-${at}.png`;
+          c.collection.images.push({ ...DRAWING, file: row.image, url: "https://example.org/mosaic.png" } as never);
         });
       });
-      const step = tile(copies, shared({ Step: REASON })).products[1]!;
+      const mosaic = tile(copies, shared({ Mosaic: REASON })).products[1]!;
 
-      expect(step.gallery.map((image) => image.src)).toEqual(["/media/brand-test/brand-test-tessera-step/step-0.webp"]);
+      expect(mosaic.gallery.map((image) => image.src)).toEqual(["/media/brand-test/brand-test-tessera-mosaic/mosaic-0.webp"]);
     });
 
     it("refuses a family whose rows print different photographs, and a family no row prints", () => {
       expect(() => tile(DECOR_COLLECTED, shared({ Groove: REASON }))).toThrow(/site\.json: decorProducts\.shared\["Groove"\]: its rows print 2 different photographs/);
-      expect(() => tile(collected, shared({ Plinth: REASON }))).toThrow(/site\.json: decorProducts\.shared\["Plinth"\]: no decor row prints this family \(Groove, Step\)/);
+      expect(() => tile(collected, shared({ Chevron: REASON }))).toThrow(/site\.json: decorProducts\.shared\["Chevron"\]: no decor row prints this family \(Groove, Mosaic\)/);
     });
   });
 
@@ -459,13 +459,13 @@ describe("decors printed with codes", () => {
 
   it("keep a size the rows print no thickness for unknown, and say so in the product's unknown", () => {
     const collected = edited(DECOR_COLLECTED, (c) => {
-      for (const row of (c.collection.decors as unknown as { family: string; thickness: string | null }[]).filter((entry) => entry.family === "Step")) row.thickness = null;
+      for (const row of (c.collection.decors as unknown as { family: string; thickness: string | null }[]).filter((entry) => entry.family === "Mosaic")) row.thickness = null;
     });
-    const [groove, step] = tile(collected, DECOR_SIDECAR).products;
+    const [groove, mosaic] = tile(collected, DECOR_SIDECAR).products;
 
-    expect(step?.formats).toEqual([{ format: "33x120x3", thickness: null, codes: { "alba-glossy": "TS11", "alba-matte": "TS12" } }]);
-    expect(step?.unknown).toContain(
-      "The source prints no thickness for the size «33x120x3»: the thickness stays null, unknown (the site's placeholder in review), and the record cannot be published until a source prints it.",
+    expect(mosaic?.formats).toEqual([{ format: "30x30", thickness: null, codes: { "alba-glossy": "TS11", "alba-matte": "TS12" } }]);
+    expect(mosaic?.unknown).toContain(
+      "The source prints no thickness for the size «30x30»: the thickness stays null, unknown (the site's placeholder in review), and the record cannot be published until a source prints it.",
     );
     expect(groove?.unknown?.filter((line) => line.includes("thickness"))).toEqual([]);
   });
@@ -492,7 +492,7 @@ describe("decors printed with codes", () => {
       /collected\.json: collection\.decors\[0\]\.name: "Groove Albatros - Rigata" names no colour of the collection/,
     ],
     ["a row with no code", edited(DECOR_COLLECTED, (c) => Object.assign((c.collection.decors as object[])[1]!, { code: null })), DECOR_SIDECAR, /collected\.json: collection\.decors\[1\]\.code: a decor product's row prints a code/],
-    ["a family with no type", DECOR_COLLECTED, edited(DECOR_SIDECAR, (s) => delete (s as unknown as { decorProducts: { types: Record<string, unknown> } }).decorProducts.types.Step), /site\.json: decorProducts\.types: no type for "Step"/],
+    ["a family with no type", DECOR_COLLECTED, edited(DECOR_SIDECAR, (s) => delete (s as unknown as { decorProducts: { types: Record<string, unknown> } }).decorProducts.types.Mosaic), /site\.json: decorProducts\.types: no type for "Mosaic"/],
   ])("refuse %s", (_, collected, site, message) => {
     expect(() => tile(collected, site)).toThrow(message);
   });
@@ -501,13 +501,13 @@ describe("decors printed with codes", () => {
 describe("decors printed without codes", () => {
   it("stay one line each, with their real size and the sidecar's word for them", () => {
     const collected = edited(TILE_COLLECTED, (c) =>
-      Object.assign(c.collection, { decors: [{ name: "A", size: "3,8x3,8x3,8 cm", thickness: null, realSize: "39x39x39 mm +-2 mm", surface: null, colours: [], codes: {}, image: null }] }),
+      Object.assign(c.collection, { decors: [{ name: "A", size: "29,8x29,8 cm", thickness: null, realSize: "297x297 mm +-2 mm", surface: null, colours: [], codes: {}, image: null }] }),
     );
-    const site = { ...TILE_SIDECAR, decorLines: { one: { el: "Ειδικό τεμάχιο", en: "Special piece" }, other: { el: "Ειδικά τεμάχια", en: "Special pieces" } } };
+    const site = { ...TILE_SIDECAR, decorLines: { one: { el: "Ψηφιδωτό", en: "Mosaic module" }, other: { el: "Ψηφιδωτά", en: "Mosaic modules" } } };
 
     expect(tile(collected, site).collection.facts[1]).toEqual({
-      el: `Ειδικό τεμάχιο A: 3,8x3,8x3,8${NBSP}cm, πραγματικό μέγεθος 39x39x39${NBSP}mm +-2${NBSP}mm.`,
-      en: `Special piece A: 3,8x3,8x3,8${NBSP}cm, real size 39x39x39${NBSP}mm +-2${NBSP}mm.`,
+      el: `Ψηφιδωτό A: 29,8x29,8${NBSP}cm, πραγματικό μέγεθος 297x297${NBSP}mm +-2${NBSP}mm.`,
+      en: `Mosaic module A: 29,8x29,8${NBSP}cm, real size 297x297${NBSP}mm +-2${NBSP}mm.`,
     });
   });
 });

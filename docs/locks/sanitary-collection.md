@@ -93,6 +93,9 @@ Prices, stock, delivery times, discounts and ratings; a maker's own filters; pie
 
 ## 2. How the page is laid out
 
+**Product choices (D-125).** Keep the collection for browsing and Save on individual products. Keep the general form, file requests and
+showroom booking available without attaching a collection or showing “About” chips.
+
 **Catalogue update (D-124).** Keep fit and finish choices that affect the results. Pass the selected finish to
 the corresponding part on a paired product, leaving any undecided part open. Retain the selected view and usable
 filters in links. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
@@ -101,9 +104,8 @@ filters in links. The shared rules in `docs/design/pages/FRAME.md` and this upda
 details readable on phones. Retain the collection’s compatibility choices and results when switching between
 views. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
 
-**Interaction update (D-122).** Provide the collection save and enquiry data together, including on the first visit. Clearing the last filter
-restores the original list even when an older response arrives later. A request for more pieces keeps the
-current cards on failure and moves focus to the first new piece on success.
+**Interaction update (D-122).** Clearing the last filter restores the original list even when an older response
+arrives later. A request for more pieces keeps the current cards on failure and moves focus to the first new piece on success.
 
 One template draws every page of this family: `inc/sanitary-collection.php`, `views/sanitary-collection.php`,
 `views/sanitary-collection-card.php`, `assets/css/sanitary-collection.css`, `assets/js/sanitary-collection.js`, with
@@ -116,9 +118,9 @@ a script of its own.
 | --- | --- | --- | --- | --- | --- |
 | 1 | Trail | Always | – | Collapsed to the parent | Whole |
 | 2 | Room | A photograph exists | Left out | First, swiped, 16:9 | Five twelfths beside the identity |
-| 3 | Identity: maker, save +, name, designer | Always; the designer when recorded | The designer line | Below the room | Beside the room |
+| 3 | Identity: maker, name, designer | Always; the designer when recorded | The designer line | Below the room | Beside the room |
 | 4 | Installation rows | Script runs and a product has an installation | Hidden | Labels beside the fixture, stacked below 390 px | A quarter and three quarters |
-| 5 | Two links | Always | – | One line | One line |
+| 5 | Category link | Always | – | One line | One line |
 | 6 | Toolbar and palette | Always; Finish when the collection has a finish | Finish leaves | Count and search, three controls below | One line |
 | 7 | Products | A product exists | «Δεν βρέθηκαν προϊόντα.» | Two columns | Four from 1051 px |
 | 8 | The collection's disclosure | Always | Each part left out when empty | Photo above text | Five and seven twelfths |
@@ -132,7 +134,7 @@ a script of its own.
 | A product's picture | 1:1, contained on a light ground (`data-light`); a finish's photograph covers, bottom-aligned | `ad-media--1x1`, `ad-media--contain` |
 | A finish's sample | A circle, `--space-8` in the palette, `--size-icon-sm` in the strip, scaled 1.05 | D-108 |
 | Products | 2 columns, 4 from 1051 px | `--s-row`, `--gap-tight` |
-| Save | The + of every product card, × when saved, on the collection too | The proposal's "Rules this changes" |
+| Save | The + of every product card, a check when saved | The proposal's "Rules this changes" |
 
 ### What may differ between two pages of the family
 
@@ -189,7 +191,7 @@ tables itself (`sanitary-collection: build n published`); `wp afd listing status
 | What finishes exist, for which part? | The palette by material | The products' `finishes[]`, `group` | No palette |
 | Is the photograph of the chosen finish? | The card's line, «Ενδεικτική φωτογραφία» otherwise | `finishes[].image` | The product's own picture, labelled |
 | Which code, size and files? | The card and its disclosure | `keyFacts[]`, `downloads[]` | Left out |
-| Can I ask about an exact combination? | The form, with the piece, code, finish and file | The cards | The collection alone |
+| Can I ask about an exact combination? | The form, with the piece, code, finish and file | The cards | General contact only |
 
 ### After it is live
 

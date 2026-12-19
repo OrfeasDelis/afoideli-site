@@ -2,9 +2,9 @@
   "id": "tile-category",
   "title": "Tiles category page",
   "state": "locked",
-  "version": 7,
+  "version": 8,
   "lockedOn": "2026-12-15",
-  "decision": "D-124",
+  "decision": "D-125",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -99,14 +99,14 @@
     }
   },
   "pins": {
-    "docs/locks/tile-category.md": "bba0e2d9a11ddf8fce2b3f0164a207405ffb3ed9254f730eda125062000762c3",
-    "docs/design/pages/TILE_CATEGORY.md": "90efe2888dd499584190ea4daaeefb8385ff12daacdbf20842423326be6060cd",
+    "docs/locks/tile-category.md": "c8baf2885e5873e8b2774ddd7dd241052ce8735c9bc388d6598c1d41ac1ecd54",
+    "docs/design/pages/TILE_CATEGORY.md": "098e142ace89305423499142c05012bd1f9857222c5ae67387628b7420908e95",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "c4797d491003a50b5497c68d27948f41e54f1a4f9c82122fd552d6bfa3b3bc7c",
     "web/wp-content/themes/afoideli/inc/tile-category.php": "c43e640a6e97759322b06e3872b23999b3d1bb67e28041a5b183187399cfe239",
-    "web/wp-content/themes/afoideli/views/tile-category.php": "145b99c961c68cc63383c598113fc09216919544f78c3d1cdf78819626648a93",
+    "web/wp-content/themes/afoideli/views/tile-category.php": "790ba394d2fec7a3457907631a3191d9a904114187f22e7cbe188bc6a7eb57f9",
     "web/wp-content/themes/afoideli/views/tile-category-card.php": "32ed99e97d4cb07a662b5371ebe61d485951c85d5ba9b746708fdb149fbf9036",
-    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "4f714fc7ce93e73c475df9ca8face1d759db2a3388a3d912d01391199735a33b",
-    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "7be99dda5d58fe73972cae1fcdc7dafb4a7b15b263900d536260924b540d847c"
+    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "c97b05e28459a8bd795926e9aa6a16ea4879f26a6e7c1a1ed6ea07c255fd6998",
+    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "abec6e023523e859ee2d105d04215bd572388fc7a085f2354e7d2bcb2ae99b7d"
   },
   "history": [
     {
@@ -150,6 +150,12 @@
       "date": "2026-12-19",
       "decision": "D-124",
       "note": "Linkable tile filters and remembered collection or product view"
+    },
+    {
+      "version": 8,
+      "date": "2026-12-19",
+      "decision": "D-125",
+      "note": "Show unnumbered tabs and product-only saves, with installation pieces excluded."
     }
   ]
 }
