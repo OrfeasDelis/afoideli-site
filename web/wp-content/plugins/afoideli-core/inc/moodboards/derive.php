@@ -24,7 +24,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** The revision of the rule. Part of every build's fingerprint: a change here rebuilds the index. */
-const AFOIDELI_MOODBOARDS_RULE = 2;
+const AFOIDELI_MOODBOARDS_RULE = 4;
 
 /** The kinds of picture a choice or a cover can be. A labelled kind is named as such wherever it is shown. */
 const AFOIDELI_MOODBOARDS_TYPES = array(
@@ -94,6 +94,59 @@ function afoideli_moodboards_fold( string $text ): string {
 	}
 	// A maker's «Desert_Flakes» is found as «desert flakes».
 	return trim( (string) preg_replace( '/[\s_]+/u', ' ', $folded ) );
+}
+
+/** A size as makers print it: 60x120, 60 × 120 cm, 4.3"x4.3", 9 mm, 6mm. */
+const AFOIDELI_MOODBOARDS_MEASURE = array(
+	'/\d+(?:[.,]\d+)?\s*["″]?\s*(?:[x×]\s*\d+(?:[.,]\d+)?\s*["″]?\s*)+(?:mm|cm|m)?(?![\p{L}\p{N}])/iu',
+	'/\d+(?:[.,]\d+)?\s*(?:mm|cm)(?![\p{L}\p{N}])/iu',
+	'/\d+(?:[.,]\d+)?\s*["″]/u',
+);
+
+/** Whether a word is an article code: four characters or more, three of them digits («24028436», «ZOX5760», «170Ε»). */
+function afoideli_moodboards_is_code( string $word ): bool {
+	$word = (string) preg_replace( '/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/u', '', $word );
+	return mb_strlen( $word, 'UTF-8' ) >= 4 && preg_match_all( '/\p{N}/u', $word ) >= 3;
+}
+
+/**
+ * Whether a text shows a size or an article code: the test every shown word of the index passes (the owner's rule,
+ * «hide dimensions, codes, duplicate formats and special pieces»).
+ */
+function afoideli_moodboards_has_measure( string $text ): bool {
+	foreach ( AFOIDELI_MOODBOARDS_MEASURE as $pattern ) {
+		if ( preg_match( $pattern, $text ) ) {
+			return true;
+		}
+	}
+	foreach ( preg_split( '/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY ) ?: array() as $word ) {
+		if ( afoideli_moodboards_is_code( $word ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * A shown text without its sizes and article codes, and without the separators they leave: «Decoro Fronds 120x240»
+ * becomes «Decoro Fronds», «24028436» becomes "". The record keeps every word; only the board's words are shorter.
+ */
+function afoideli_moodboards_clean( string $text ): string {
+	foreach ( AFOIDELI_MOODBOARDS_MEASURE as $pattern ) {
+		$text = (string) preg_replace( $pattern, ' ', $text );
+	}
+	$words = array_filter( preg_split( '/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY ) ?: array(), static fn( $word ) => ! afoideli_moodboards_is_code( $word ) );
+	$text  = implode( ' ', $words );
+	$text  = (string) preg_replace( '/\(\s*\)|\[\s*\]/u', ' ', $text );
+	// Separators left with nothing on one side.
+	do {
+		$before = $text;
+		$text   = (string) preg_replace( '/\s*([·,\-–\/+&])\s*(?=[·,\-–\/+&]|$)/u', '', $text );
+		$text   = (string) preg_replace( '/^\s*[·,\-–\/+&:]\s*/u', '', $text );
+		$text   = (string) preg_replace( '/\s+(?:x|×|in|and|και|σε|with|με)\s*$/iu', '', $text );
+	} while ( $before !== $text );
+	$text = (string) preg_replace( '/\s+([,·;:.])/u', '$1', $text );
+	return trim( (string) preg_replace( '/\s+/u', ' ', $text ), " \t\n\r\0\x0B,·-" );
 }
 
 /**
@@ -357,6 +410,12 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 		$choices[ $by_src[ $src ] ] = $kept;
 	};
 
+	$colour_names = array();
+	foreach ( (array) ( $collection['colours'] ?? array() ) as $colour ) {
+		if ( is_array( $colour ) && is_string( $colour['id'] ?? null ) ) {
+			$colour_names[ $colour['id'] ] = afoideli_moodboards_text( $colour['name'] ?? '', $lang );
+		}
+	}
 	foreach ( $products as $pid => $product ) {
 		$pid = (string) $pid;
 		$own = ( is_string( $product['category'] ?? null ) && '' !== $product['category'] ) ? $product['category'] : $category;
@@ -390,6 +449,8 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 					'label'     => $model,
 					'labels'    => array( $model ),
 					'model'     => $surface ? null : $model,
+					'_type'     => afoideli_moodboards_text( $product['type'] ?? '', $lang ),
+					'_names'    => array( afoideli_moodboards_text( $product['type'] ?? '', $lang ), $name ),
 					'component' => null,
 					'image'     => $image,
 					'type'      => $type,
@@ -437,6 +498,8 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 					'labels'    => afoideli_moodboards_texts( $finish['name'] ?? '' ),
 					// A surface's product name holds its size: the picker names its finish alone (the saved item names both).
 					'model'     => $surface ? null : $model,
+					'_type'     => afoideli_moodboards_text( $product['type'] ?? '', $lang ),
+					'_names'    => array( $colour_names[ $finish['id'] ] ?? '', $name ),
 					'component' => isset( $finish['group'] ) ? afoideli_moodboards_text( $finish['group'], $lang ) : null,
 					'image'     => $image,
 					'type'      => $type,
@@ -505,8 +568,36 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 		);
 	}
 
+	// What a visitor reads holds no size and no article code (the owner's rule): the model falls back to the product's
+	// type; a finish named only by a size or a code takes the colour or the collection name its record holds.
+	$renamed = array();
+	foreach ( $choices as $i => $choice ) {
+		$model = null === $choice['model'] ? null : afoideli_moodboards_clean( (string) $choice['model'] );
+		if ( '' === $model ) {
+			$model = afoideli_moodboards_clean( (string) ( $choice['_type'] ?? '' ) );
+		}
+		$label = afoideli_moodboards_clean( (string) $choice['label'] );
+		if ( '' === $label ) {
+			foreach ( (array) ( $choice['_names'] ?? array( $name ) ) as $other ) {
+				$other = afoideli_moodboards_clean( (string) $other );
+				if ( '' !== $other && '' === $label ) {
+					$label = $other;
+				}
+			}
+			$renamed[] = $choice['id'];
+		}
+		$component = null === $choice['component'] ? null : afoideli_moodboards_clean( (string) $choice['component'] );
+		$alt       = afoideli_moodboards_clean( (string) $choice['image']['alt'] );
+		$choices[ $i ]['model']        = '' === (string) $model ? null : $model;
+		$choices[ $i ]['label']        = $label;
+		$choices[ $i ]['component']    = '' === (string) $component ? null : $component;
+		$choices[ $i ]['image']['alt'] = '' !== $alt ? $alt : afoideli_moodboards_clean( trim( $brand_name . ' ' . $name . ' · ' . $label ) );
+		unset( $choices[ $i ]['_type'], $choices[ $i ]['_names'] );
+	}
+
 	$cover = afoideli_moodboards_picture( $collection['media']['card'] ?? null, $lang, trim( $brand_name . ' ' . $name ) );
 	if ( null !== $cover ) {
+		$cover['alt']      = afoideli_moodboards_clean( $cover['alt'] );
 		$cover['type']     = 'collection-photo';
 		$cover['labelled'] = true;
 	}
@@ -553,6 +644,7 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 			'missing_photo' => null === $cover,
 			'unmapped'      => $unmapped,
 			'special'       => $special,
+			'renamed'       => $renamed,
 		),
 	);
 }

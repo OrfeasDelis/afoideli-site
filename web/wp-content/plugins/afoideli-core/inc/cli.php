@@ -333,6 +333,7 @@ class Afoideli_CLI {
 					'exact'         => (int) ( $counts['exact'] ?? 0 ),
 					'photo only'    => count( (array) ( $counts['photo_only'] ?? array() ) ),
 					'unmapped'      => count( (array) ( $counts['unmapped'] ?? array() ) ),
+					'renamed'       => count( (array) ( $counts['renamed'] ?? array() ) ),
 					'built at'      => (string) ( $state['built_at'] ?? '' ),
 					'state'         => $status,
 				);
@@ -370,6 +371,7 @@ class Afoideli_CLI {
 				WP_CLI::log( '  collections without a photograph: ' . $list( $r['missing_photo'] ) );
 				WP_CLI::log( '  unmapped variants: ' . $list( $r['unmapped'] ) );
 				WP_CLI::log( '  special pieces left out: ' . $list( $r['special'] ) );
+				WP_CLI::log( '  finishes named only by a size or a code, shown by a recorded name: ' . $list( $r['renamed'] ) );
 			}
 		}
 		$bad = array_filter( $report, static fn( $r ) => array() !== $r['missing'] || array() !== $r['duplicates'] || array() !== $r['extra'] || array() !== $r['aliases'] || array() !== $r['broken'] );

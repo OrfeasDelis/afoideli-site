@@ -90,6 +90,30 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
   check("the page's HTML is within the list budget", Buffer.byteLength(html) <= budgets.html_bytes && gzipSync(html).length <= budgets.html_gzip_bytes, `${Buffer.byteLength(html)} / ${gzipSync(html).length}`);
   const metric = lastMetric("/moodboards/");
   check("the page reads no record and a bounded number of queries", metric !== null && metric.record_queries === 0 && metric.queries <= budgets.queries, JSON.stringify(metric));
+  // The owner's rule: no size and no article code in a word a visitor reads, in either language.
+  const measure = /\d+(?:[.,]\d+)?\s*["″]?\s*[x×]\s*\d+|\d+(?:[.,]\d+)?\s*(?:mm|cm)(?![\p{L}\p{N}])|(?:^|\s)(?=[\p{L}\p{N}.\-\/]*(?:\p{N}[^\p{N}\s]*){3})[\p{L}\p{N}.\-\/]{4,}/u;
+  const words = (choice) => [choice.label, choice.model, choice.component, choice.image.alt].filter(Boolean);
+  const nostromo = await route("/fantini-nostromo", { lang: "el", limit: 48 });
+  const decoro = await route("/florim-sensi", { lang: "en", limit: 48 });
+  const shownWords = [...nostromo.choices, ...decoro.choices].flatMap(words);
+  check("no size and no article code in a choice's shown words", shownWords.length > 0 && shownWords.every((text) => !measure.test(text)), shownWords.filter((text) => measure.test(text)).slice(0, 5).join(" | "));
+  // An unknown language answers as the plugin's other routes do (the listing and the search): in Greek.
+  check("an unknown language answers as the other routes: in Greek", JSON.stringify(await route("", { lang: "xx", limit: 3 })) === JSON.stringify(await route("", { lang: "el", limit: 3 })));
+  // The routes' own queries, counted by the test's helper against a request the plugin answers with none.
+  await get("/wp-json/afd/v1/moodboards/NOT-A-ROUTE");
+  const baseline = lastMetric("/wp-json/afd/v1/moodboards/NOT-A-ROUTE")?.queries ?? null;
+  const own = async (path) => {
+    await get(path);
+    const metric = lastMetric(path);
+    return metric === null || baseline === null ? null : metric.queries - baseline;
+  };
+  const counts = {
+    list: await own("/wp-json/afd/v1/moodboards?lang=el"),
+    search: await own("/wp-json/afd/v1/moodboards?lang=el&q=chrome&brand=fantini"),
+    entry: await own("/wp-json/afd/v1/moodboards/fantini-nostromo?lang=el"),
+    lookup: await own("/wp-json/afd/v1/moodboards/choices?lang=el&ids=fantini-nostromo%7Cc%3Ax"),
+  };
+  check("the routes' own queries: two for a page, three with words, two for a collection, one for saved choices", counts.list <= 2 && counts.search <= 3 && counts.entry <= 2 && counts.lookup <= 1, JSON.stringify({ baseline, ...counts }));
   check("an unknown collection is Not found", (await route("/zz-no-such-collection", { lang: "en" })).status === 404);
 
   // ---------------------------------------------------------------------------------------- the workflow

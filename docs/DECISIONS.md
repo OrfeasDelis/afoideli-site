@@ -9,6 +9,19 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-160 · 2026-12-20 · No size and no article code in the boards' words
+
+The owner's brief, section 5, point 2: “Hide dimensions, codes, duplicate formats and special pieces such as gradone.”
+The independent review of #83 found codes and sizes in the index's shown words (a model named by its code, «24028436»;
+alternative texts with «120x240 cm»; Florim Sensi Decoro's finishes named «6mm» and «9mm»). The rule (revision 3)
+now takes every size and every article code (a word of four characters or more with three digits) out of what a
+visitor reads: a choice's label, model, component and alternative text, and a cover's alternative text. A model named
+only by its code is shown by its product's type («Washbasin spout»); a finish named only by a size or a code is shown by
+the colour or the collection name its record holds, never by an invented one, and each such case is counted
+(`renamed`, in `wp afd moodboards status|verify` and `npm run moodboards:check`). The identifiers (a choice's id, an
+exact choice's `ref`, addresses) stay whole: a saved item still names its article. `npm run moodboards:check` fails
+when any shown word of any entry of the catalogue, in either language, holds a size or a code. **Awaiting the owner**
+for the fallbacks' wording.
 ## D-149 · 2026-12-19 · A product alone and a finish chip keep their own white ground on the board
 
 **Awaiting the owner.** On the Moodboards board every picture is a rectangle in its own proportion, as the records hold

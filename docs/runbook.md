@@ -235,7 +235,7 @@ route answers 503.
 
 **Recovery.** It is not a source. `wp afd moodboards build --force` makes it again from the records table; if a table
 is damaged, drop `{prefix}afd_moodboards` and `{prefix}afd_moodboard_choices` and delete the options
-`afd_moodboards_state`, `afd_moodboards_db_version` and `afd_moodboards_build_seq` first.
+`afd_moodboards_state`, `afd_moodboards_live`, `afd_moodboards_db_version` and `afd_moodboards_build_seq` first.
 
 ### The WordPress test
 

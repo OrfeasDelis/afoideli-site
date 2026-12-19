@@ -13,7 +13,7 @@ const SCRIPT = join(ROOT, "scripts", "moodboards-check.php");
 const made: string[] = [];
 afterAll(() => made.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
-type Lang = { entries: number; missing: string[]; duplicates: string[]; extra: string[]; photo_only: string[]; missing_photo: string[]; unmapped: string[] };
+type Lang = { measures: string[]; renamed: string[]; entries: number; missing: string[]; duplicates: string[]; extra: string[]; photo_only: string[]; missing_photo: string[]; unmapped: string[] };
 function run(dir: string, ...args: string[]): { status: number; report: { languages: Record<"el" | "en", Lang> } } {
   const out = spawnSync("php", [SCRIPT, `--dir=${dir}`, "--json", ...args], { encoding: "utf8" });
   return { status: out.status ?? 1, report: JSON.parse(out.stdout) };
@@ -36,7 +36,18 @@ describe("the Moodboards check", () => {
       expect(report.languages[lang].entries).toBe(collections);
       expect(report.languages[lang].missing).toEqual([]);
       expect(report.languages[lang].duplicates).toEqual([]);
+      // The owner's rule: no size and no article code in any word a visitor reads, in either language.
+      expect(report.languages[lang].measures).toEqual([]);
     }
+  });
+
+  it("fails on a size or a code a visitor would read", () => {
+    const dir = copy();
+    const base = read(dir, "collections/florim-earthtech.json");
+    write(dir, "collections/florim-earthtech.json", { ...base, name: "Earthtech 60x120" });
+    const { status, report } = run(dir);
+    expect(status).toBe(1);
+    expect(report.languages.en.measures.some((line) => line.startsWith("florim-earthtech"))).toBe(true);
   });
 
   it("adds a brand-new collection by itself, and a renamed one keeps its id", () => {
