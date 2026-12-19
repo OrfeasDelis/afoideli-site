@@ -85,7 +85,7 @@
   let saved = [];
   try {
     const ids = JSON.parse(get(saveKey));
-    if (Array.isArray(ids)) saved=[...new Set(ids.filter(resolve))];
+    if (Array.isArray(ids)) saved=[...new Set(ids.map(k=>k==='yoku'?'yoku~unspecified':k).filter(resolve))];
   } catch { /* A damaged local list cannot prevent browsing. */ }
   const project = $('#project');
   project.value = get(saveKey+':name') || '';
@@ -106,14 +106,10 @@
       b.lastChild.textContent=has?t('Στη λίστα','Saved'):t('Προσθήκη','Save to list');
       b.title=has?t('Αφαίρεση από τη λίστα','Remove from list'):t('Προσθήκη στη λίστα','Save to list');
     }
-    const allSaved=trio.every(p=>saved.includes(keyOf(p)));
-    const b=$('[data-set]');
-    $('use',b).setAttribute('href',allSaved?'#i-check':'#i-plus');
-    b.lastChild.textContent=allSaved?t('Δείτε τη λίστα','View list'):t('Προσθήκη 3 προϊόντων','Save 3 products');
+    boardState();
   }
   function persist() {set(saveKey,JSON.stringify(saved));status()}
-  const trio = ['lunaris','itaca','nostromo'].map(getPage);
-  // Session state keeps the samples in step when the reader switches language.
+  // The product page remembers browsing choices separately from either board.
   try {
     const picks=JSON.parse(sessionStorage.getItem('afd:frame:choices')) || [];
     if(Array.isArray(picks)) for(const key of picks){
@@ -121,23 +117,8 @@
       if(o) choose(o.page,o.parts);
     }
   } catch { /* Start from the marked defaults when storage is disabled. */ }
-  function syncPalette() {
+  function rememberProducts() {
     try {sessionStorage.setItem('afd:frame:choices',JSON.stringify(pages.map(p=>keyOf(p))))} catch {}
-    all('[data-bind]').forEach((block,i)=>{
-      const p=getPage(block.dataset.bind), g=$('fieldset',block);
-      const source=groups(p).find(x=>x.dataset.field===g.dataset.field);
-      const selected=picked(source);
-      option(g,selected.value).checked=true;
-      $('legend span',g).textContent=selected.dataset.name;
-      const link=all('[data-sample]')[i];
-      link.href='#'+keyOf(p);
-      const img=$('img',link);
-      img.src=p.id==='lunaris'?current(p).src:selected.dataset.image;
-      img.alt=selected.dataset.name;
-      link.title=heading(p)+' · '+selected.dataset.name;
-      link.setAttribute('aria-label',text('legend',g)+' · '+heading(p));
-    });
-    rememberPair();
     status();
   }
   function gallery(p,button) {
@@ -197,7 +178,7 @@
     note.hidden=!isSwatch;
     note.textContent=t('Για αυτό το φινίρισμα προβάλλεται δείγμα μετάλλου.','A metal sample represents this finish.');
     updateFinish(p);
-    syncPalette();
+    rememberProducts();
   }
 
   // The category carousel responds to gestures and explicit controls only.
@@ -314,7 +295,7 @@
     const rows=all('.brand-row');
     for(const row of rows)row.hidden=!normalize(row.dataset.brandName).includes(q);
     const count=rows.filter(r=>!r.hidden).length;
-    $('#brand-status').textContent=count?count+' brand'+(count===1?'':'s'):t('Δεν βρέθηκε brand','No matching brands');
+    $('#brand-status').textContent=!q?'':count?count+' brand'+(count===1?'':'s'):t('Δεν βρέθηκε brand','No matching brands');
   });
 
   function route() {
@@ -348,13 +329,17 @@
     }
     languageLinks();
     updateHeader();
+    if(pendingProduct&&id==='pairings'){
+      focusRow(pendingProduct);
+      pendingProduct=null;
+    }
   }
   history.scrollRestoration='manual';
   addEventListener('hashchange',route);
   document.addEventListener('change',e=>{
     const input=e.target;
     if(!input.matches('.choice input')) return;
-    const p=input.closest('.detail'), block=input.closest('[data-bind]');
+    const p=input.closest('.detail');
     if(p){
       choose(p,values(p));paint(p,true);
       if(context && ['itaca','poetica'].includes(p.id)) {
@@ -363,11 +348,6 @@
       }
       history.replaceState(null,'','#'+keyOf(p)+context);
       languageLinks();
-    } else if(block) {
-      const item=getPage(block.dataset.bind);
-      const g=groups(item).find(g=>g.dataset.field===input.closest('fieldset').dataset.field);
-      option(g,input.value).checked=true;
-      syncPalette();
     }
   });
 
@@ -388,7 +368,9 @@
       remove.dataset.remove=o.key;
       remove.setAttribute('aria-label',t('Αφαίρεση','Remove')+' · '+o.title);
       remove.append($('.x svg').cloneNode(true));
-      row.append(link,remove);
+      const add=button(t('Προσθήκη σε σύνθεση','Add to board'),'from-saved',()=>destination(o));
+      add.prepend(icons('boards'));
+      row.append(link,remove,add);
       $('#selections').append(row);
       const item=el('article');
       item.append(photo(o.src),el('div',title+' — '+o.detail));
@@ -403,7 +385,7 @@
     $('#where').hidden=!visit;
     const topic=text('#enquiry-for');
     const subject=request.selectedOptions[0].textContent+(topic?' · '+topic:'')+(visit?' · '+store.selectedOptions[0].textContent:'');
-    const included=enquirySource==='list'?listText():enquirySource==='item'&&active?lines([current(active)]):'';
+    const included=enquirySource==='board'?lines(boardItems()):enquirySource==='list'?listText():enquirySource==='item'&&active?lines([current(active)]):'';
     const message=[subject,body.value.trim(),included].filter(Boolean).join('\n\n');
     $('#enquire pre').textContent=message;
     $('#draft').href='mailto:info@afoideli.gr?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
@@ -534,10 +516,6 @@
       Object.assign($('#zoom img'),{src:src.src,alt:src.alt});
       openPanel('zoom');
     }
-    if('set' in d) {
-      saved=[...new Set([...saved,...trio.map(p=>keyOf(p))])];
-      persist();openPanel('saved');
-    }
     if(b.matches('.save')) {
       const key=keyOf(active),exists=saved.includes(key);
       saved=exists?saved.filter(k=>k!==key):[...saved,key];
@@ -593,102 +571,432 @@
     e.target.hidden=true;
     frame.append(el('span',t('Εικόνα σε αναμονή','Image pending')));
   },true);
-  // Boards store only validated product keys. Each slot retains its own pinned materials.
-  const surfaces=all('[data-bind]');
-  const presets=[
-    ['ivory','ceramic-av','wooden-cabinet-rn','matt-british-gold-pvd'],
-    ['white','ceramic-mu','lacquered-cabinet-ag','matt-copper-pvd'],
-    ['pearl','ceramic-fn','lacquered-cabinet-an','deep-black-pvd']
-  ];
+  // A board owns its product keys. Inspecting a collection never writes back to it.
   const boardKey=saveKey+':pairs';
-  const snapshot=()=>trio.map(p=>keyOf(p));
-  const alternative=snapshot().map((key,i)=>{
-    const o=resolve(key), [tile,basin,cabinet,tap]=presets[0];
-    const parts=[[tile,...o.parts.slice(1)],[o.parts[0],basin,cabinet],[tap]][i];
-    return keyOf(o.page,parts);
-  });
-  let slot=0;
-  let boards=[snapshot(),alternative];
-  const locks=[new Set(),new Set()];
+  const boardName=i=>t('Σύνθεση ','Board ')+(i?'B':'A');
+  const currentKeys=()=>boards[slot];
+  const boardItems=(i=slot)=>boards[i].map(resolve);
+  const position=(id,i=slot)=>boardItems(i).findIndex(o=>o.id===id);
+  const countText=n=>n+(n===1?t(' προϊόν',' product'):t(' προϊόντα',' products'));
+  const icons=name=>{
+    const svg=$('[data-zoom-board] svg').cloneNode(true);
+    $('use',svg).setAttribute('href','#i-'+name);
+    return svg;
+  };
+  const button=(label,cls,callback)=>{
+    const b=el('button',label,cls);
+    b.type='button';
+    b.addEventListener('click',callback);
+    return b;
+  };
+  const productPhoto=o=>$('[data-view=cover] img',o.page).src;
+  const catalogKey=id=>keyOf(getPage(id),groups(getPage(id)).map(g=>$('input[checked]',g).value));
+  const palette={
+    'lunaris.colour':['ivory','white','pearl'],
+    'itaca.basin':['ceramic-av','ceramic-mu','ceramic-fn'],
+    'itaca.cabinet':['wooden-cabinet-rn','lacquered-cabinet-ag','lacquered-cabinet-an'],
+    'nostromo.finish':['matt-british-gold-pvd','matt-copper-pvd','deep-black-pvd'],
+    'octo.finish':['xp21','x','x'],
+    'sensiterre.colour':['cotone-rosato-mattone','cotone-rosato-mattone','rosato-amaranto-carbone'],
+    'poetica.design':['scavolini-poetica-1','scavolini-poetica-2','scavolini-poetica-4'],
+    'terre.finish':['transparent-glazed-terracotta','bark-brown','mineral-grey'],
+    'yoku.finish':['aspen-travertino-light','walnut-canaletto-fior-di-bosco','dark-heat-treated-wood-travertino-dark']
+  };
+  const token=(o,g)=>o.id+'.'+g.dataset.field;
+  const presetKey=(o,preset,pins)=>keyOf(o.page,groups(o.page).map((g,j)=>{
+    const field=token(o,g);
+    if(!palette[field]||pins.has(field))return o.parts[j];
+    if(preset!==undefined)return palette[field][preset];
+    const others=all('input',g).map(x=>x.value).filter(x=>x!==o.parts[j]&&x!=='unspecified');
+    return others[Math.floor(Math.random()*others.length)]||o.parts[j];
+  }));
+  const base=['lunaris','itaca','nostromo'].map(catalogKey);
+  let boards=[base,base.map(k=>presetKey(resolve(k),0,new Set()))];
+  let slot=0, edit=['lunaris','lunaris'];
+  let locks=[new Set(),new Set()], previous=[null,null];
+  // Migrate the original four numeric lock positions to stable product and attribute names.
   try {
-    const state=JSON.parse(get(boardKey));
-    if(Array.isArray(state?.boards)&&state.boards.length===2&&state.boards.every(arr=>
-      Array.isArray(arr)&&arr.length===3&&arr.every((k,j)=>resolve(k)?.page===trio[j]))) {
-      boards=state.boards;
-      slot=state.slot===1?1:0;
-      for(let i=0;i<2;i++) for(const j of [0,1,2,3]) if(state.locks?.[i]?.includes(j))locks[i].add(j);
-      for(const key of boards[slot]){
-        const obj=resolve(key);
-        choose(obj.page,obj.parts);
-      }
-    }
-  } catch { /* Preserve a usable board with private browsing or damaged storage. */ }
-  function rememberPair() {
-    boards[slot]=snapshot();
-    set(boardKey,JSON.stringify({boards,slot,locks:locks.map(x=>[...x])}));
-    all('[data-board]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===slot)));
-    surfaces.forEach((s,i)=>$('.lock',s).setAttribute('aria-pressed',String(locks[slot].has(i))));
-    for(const b of all('[data-preset],[data-shuffle]')) b.disabled=locks[slot].size===surfaces.length;
-    const finishes=surfaces.map(s=>picked(s).value);
-    for(const b of all('[data-preset]'))b.setAttribute('aria-pressed',String(presets[b.dataset.preset].every((v,i)=>finishes[i]===v)));
-  }
-  function selectBoard(i) {
-    slot=i;
-    for(const key of boards[slot]){
-      const o=resolve(key);
-      choose(o.page,o.parts);
-    }
-    syncPalette();
-  }
-  function styleBoard(preset) {
-    surfaces.forEach((block,i)=>{
-      if(locks[slot].has(i))return;
-      const inputs=all('input:not(:checked)',block);
-      const next=preset?option(block,preset[i]):inputs[Math.floor(Math.random()*inputs.length)];
-      const g=groups(getPage(block.dataset.bind)).find(g=>g.dataset.field===$('fieldset',block).dataset.field);
-      option(g,next.value).checked=true;
-    });
-    syncPalette();
-  }
-  function comparePairs() {
-    const comparison=$('.comparisons');
-    comparison.replaceChildren();
-    boards.forEach((ids,i)=>{
-      const [tile,basin,tap]=ids.map(resolve);
-      const title=t('Σύνθεση ','Board ')+(i?'B':'A');
-      const col=el('section'), art=el('div',null,'composition'), samples=el('div',null,'materials');
-      const dl=el('dl');
-      [[tile,0],[basin,1],[basin,2],[tap,0]].forEach(([obj,n],j)=>{
-        const o=option(groups(obj.page)[n],obj.parts[n]);
-        const chip=el('span'), row=el('div');
-        chip.append(photo(j?o.dataset.image:obj.src));
-        samples.append(chip);
-        const label=$('legend',surfaces[j]).firstChild.textContent.trim();
-        row.append(el('dt',label),el('dd',obj.labels[n]));
-        dl.append(row);
+    const data=JSON.parse(get(boardKey));
+    const valid=arr=>Array.isArray(arr)&&arr.every(k=>resolve(k))&&
+      new Set(arr.map(k=>resolve(k).id)).size===arr.length;
+    if(data?.boards?.length===2&&data.boards.every(valid)){
+      boards=data.boards;
+      slot=data.slot===1?1:0;
+      const old=['lunaris.colour','itaca.basin','itaca.cabinet','nostromo.finish'];
+      boards.forEach((keys,i)=>{
+        const pins=Array.isArray(data.locks?.[i])?data.locks[i]:[];
+        locks[i]=new Set(pins.map(x=>typeof x==='number'?old[x]:x).filter(x=>Object.hasOwn(palette,x)));
+        edit[i]=position(data.edit?.[i],i)>=0?data.edit[i]:resolve(keys[0])?.id;
       });
+    }
+  } catch { /* Missing or invalid local data leaves the starter palettes intact. */ }
+  function rememberBoards(){
+    set(boardKey,JSON.stringify({boards,slot,edit,locks:locks.map(pins=>[...pins])}));
+  }
+  function boardState(){
+    const keys=currentKeys(), empty=!keys.length, complete=!empty&&keys.every(k=>saved.includes(k));
+    const save=$('[data-set]');
+    $('use',save).setAttribute('href',complete?'#i-check':'#i-plus');
+    save.lastChild.textContent=complete?t('Δείτε τη λίστα','View list'):t('Στη λίστα','Save to list')+' ('+keys.length+')';
+    $('.mix-actions').hidden=empty;
+    $('.tones').hidden=empty;
+    $('[data-clear-board]').hidden=empty;
+    $('[data-zoom-board]').hidden=empty;
+    $('[data-board-label]').textContent=boardName(slot)+'  /  '+countText(keys.length);
+    all('[data-board]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===slot)));
+    const everyLocked=boardItems().every(o=>groups(o.page).every(g=>!palette[token(o,g)]||locks[slot].has(token(o,g))));
+    for(const b of all('[data-preset],[data-shuffle]')) {
+      const i=b.dataset.preset;
+      b.disabled=everyLocked;
+      if(i!=null)b.setAttribute('aria-pressed',String(!empty&&!everyLocked&&boardItems().every(o=>presetKey(o,i,locks[slot])===o.key)));
+    }
+  }
+  const doorPhotos={
+    'scavolini-poetica-1':'poetica-frame-door-pecan-ash.jpg',
+    'scavolini-poetica-2':'poetica-frame-door-rice-ash.jpg',
+    'scavolini-poetica-4':'poetica-frame-door-iron-grey-ash.jpg'
+  };
+  function samplesFor(o){
+    const sample=(n,shape,src=o.src)=>({id:o.id,src,shape,title:o.title+' · '+o.labels[n],field:n});
+    const swatch=n=>option(groups(o.page)[n],o.parts[n]).dataset.image;
+    if(o.id==='itaca')return [sample(1,'basin',swatch(1)),sample(2,'wood',swatch(2))];
+    if(o.id==='nostromo')return [sample(0,'metal',swatch(0))];
+    if(o.id==='poetica')return [sample(0,'door',doorPhotos[o.parts[0]])];
+    if(o.id==='lunaris')return [sample(0,'stone')];
+    if(o.id==='octo'||o.id==='sensiterre')return [sample(0,'object')];
+    return [sample(0,'room')];
+  }
+  function arrange(canvas,i,interactive=false){
+    canvas.replaceChildren();
+    const samples=boardItems(i).flatMap(samplesFor);
+    const count=samples.length;
+    canvas.dataset.size=count;
+    if(!count) {
+      canvas.append(el('span',t('Κενή σύνθεση','Empty board'),'empty-art'));
+      return;
+    }
+    const sequence=['stone','basin','wood','metal'];
+    const classic=count===4&&sequence.every(shape=>samples.some(s=>s.shape===shape));
+    if(classic)samples.sort((a,b)=>sequence.indexOf(a.shape)-sequence.indexOf(b.shape));
+    canvas.classList.toggle('classic',classic);
+    samples.forEach(s=>{
+      const piece=el(interactive?'button':'span',null,'piece '+s.shape);
+      piece.append(photo(s.src,interactive?'':s.title));
+      piece.title=s.title;
+      piece.dataset.sample=s.id;
+      if(interactive){
+        piece.setAttribute('aria-label',t('Αλλαγή','Edit')+' · '+s.title);
+        piece.addEventListener('click',()=>editProduct(s.id,s.field));
+      }
+      canvas.append(piece);
+    });
+  }
+  function describe(o){
+    const info=el('span',null,'board-info');
+    info.append(el('small',maker(o.page)),el('strong',heading(o.page)),el('span',o.labels.join(' · ')));
+    return info;
+  }
+  const fieldLabel=g=>$('legend',g).firstChild.textContent.trim();
+  function configField(o,g,j){
+    const wrapper=el('div',null,'board-field');
+    const id=token(o,g), title=fieldLabel(g), selected=o.parts[j];
+    const available=all('input',g).filter(x=>!(id==='lunaris.size'&&o.parts[1]==='plisse'&&x.value!=='60x120'));
+    const controlId='edit-'+o.id+'-'+g.dataset.field;
+    const change=value=>{
+      const parts=o.parts.slice();
+      parts[j]=value;
+      if(o.id==='lunaris'&&parts[1]==='plisse')parts[2]='60x120';
+      const next=keyOf(o.page,parts);
+      if(!resolve(next))return;
+      boards[slot][position(o.id)]=next;
+      previous[slot]=null;
+      drawBoard();
+      const nextControl=document.getElementById(controlId);
+      ($('input:checked',nextControl)||nextControl).focus({preventScroll:true});
+      announce(resolve(next).detail);
+    };
+    if(g.classList.contains('swatch')||o.id==='octo'||o.id==='sensiterre') {
+      const group=el('fieldset',null,'board-choices');
+      group.id=controlId;
+      const legend=el('legend',title+' ');
+      legend.append(el('span',o.labels[j]));
+      group.append(legend);
+      for(const x of available) {
+        const label=el('label',null,'choice'+(g.classList.contains('photo')?' shape-choice':''));
+        label.title=x.dataset.name;
+        const radio=el('input');
+        Object.assign(radio,{type:'radio',name:controlId,value:x.value,checked:x.value===selected});
+        radio.setAttribute('aria-label',x.dataset.name);
+        radio.addEventListener('change',()=>change(x.value));
+        const face=el('span');
+        face.append(photo(x.dataset.image));
+        label.append(radio,face);
+        group.append(label);
+      }
+      wrapper.append(group);
+    }else{
+      const label=el('label',title,'board-select'),select=el('select');
+      select.id=controlId;
+      for(const x of available){
+        const opt=el('option',x.dataset.name);
+        opt.value=x.value;
+        opt.selected=x.value===selected;
+        select.append(opt);
+      }
+      select.addEventListener('change',()=>change(select.value));
+      label.append(select,icons('down'));
+      wrapper.append(label);
+    }
+    if(palette[id]){
+      const lock=button('', 'lock',()=>{
+        const pins=locks[slot];
+        if(pins.has(id))pins.delete(id);else pins.add(id);
+        previous[slot]=null;
+        refreshLock();
+        rememberBoards();
+        boardState();
+      });
+      const refreshLock=()=>{
+        const fixed=locks[slot].has(id);
+        lock.replaceChildren(icons(fixed?'lock':'unlock'));
+        lock.setAttribute('aria-pressed',String(fixed));
+        lock.title=t('Κλείδωμα στις προτάσεις','Lock when shuffling')+' · '+title;
+        lock.setAttribute('aria-label',lock.title);
+      };
+      refreshLock();
+      wrapper.append(lock);
+    }
+    return wrapper;
+  }
+  function editor(o) {
+    const panel=el('div',null,'board-options');
+    panel.id='options-'+o.id;
+    const fields=el('div',null,'fields for-'+o.id);
+    groups(o.page).forEach((g,j)=>fields.append(configField(o,g,j)));
+    panel.append(fields);
+    if(['terre','yoku'].includes(o.id))panel.append(el('p',t('Η φωτογραφία δείχνει τη συλλογή και παραμένει ίδια σε όλα τα φινιρίσματα.','The collection photo stays the same for every finish.'),'note'));
+    if(o.id==='poetica')panel.append(el('p',t('Το δείγμα δείχνει την ξύλινη πόρτα της σύνθεσης.','The sample shows the wooden door for this composition.'),'note'));
+    const tools=el('div',null,'board-line');
+    const view=el('a',t('Προϊόν','Product'),'text-link');
+    view.href='#'+o.key;
+    const swap=button(t('Αντικατάσταση','Replace'),'text-link',()=>showPicker(o.id));
+    const remove=button(t('Αφαίρεση','Remove'),'text-link',()=>removeFromBoard(o.id));
+    tools.append(view,swap,remove);
+    panel.append(tools);
+    return panel;
+  }
+  const announce=msg=>$('#board-status').textContent=msg;
+  function drawBoard(){
+    const items=$('#board-items');
+    items.replaceChildren();
+    arrange($('#materials'),slot,true);
+    for(const o of boardItems()){
+      const row=el('div',null,'board-row'), expanded=edit[slot]===o.id;
+      row.dataset.product=o.id;
+      const head=button('', 'board-product',()=>editProduct(expanded?'':o.id,null,o.id));
+      head.setAttribute('aria-expanded',String(expanded));
+      const thumbnail=photo(o.id==='itaca'||o.id==='poetica'||o.id==='octo'||o.id==='sensiterre'?o.src:productPhoto(o));
+      head.append(thumbnail,describe(o),icons('down'));
+      row.append(head);
+      if(expanded) {
+        head.setAttribute('aria-controls','options-'+o.id);
+        row.append(editor(o));
+      }
+      items.append(row);
+    }
+    if(!currentKeys().length)items.append(el('p',t('Προσθέστε ένα προϊόν από τον κατάλογο ή τη λίστα σας.','Add a product from the catalogue or your saved list.'),'first-hint'));
+    if(previous[slot]){
+      const back=button(t('Αναίρεση','Undo'),'text-link',()=>{
+        const prev=previous[slot];
+        boards[slot]=prev.keys;locks[slot]=prev.pins;edit[slot]=prev.edit;
+        previous[slot]=null;
+        drawBoard();focusRow(edit[slot]);
+      });
+      const line=el('div',null,'board-undo');
+      line.append(el('span',previous[slot].label),back);
+      items.prepend(line);
+    }
+    rememberBoards();
+    boardState();
+  }
+  function focusRow(id,field){
+    const row=all('.board-row').find(r=>r.dataset.product===id);
+    const head=row?$('.board-product',row):$('[data-pick]');
+    head.focus({preventScroll:true});
+    const mobile=matchMedia('(max-width:760px) and (min-height:561px)').matches;
+    const top=$('header').offsetHeight+(mobile?$('.pairing>.composition').offsetHeight:0);
+    const rect=(row||head).getBoundingClientRect();
+    const available=innerHeight-top-12;
+    let offset=rect.top-top-6;
+    if(rect.height>available&&field!=null&&row){
+      const target=all('.board-field',row)[field].getBoundingClientRect();
+      if(target.bottom-rect.top>available)offset=target.top-top-12;
+    }
+    if(rect.top<top||rect.bottom>innerHeight-8)scrollBy(0,offset);
+  }
+  function editProduct(id,field,focus=id){
+    edit[slot]=id;
+    drawBoard();
+    focusRow(focus,field);
+  }
+  function checkpoint(label){
+    previous[slot]={keys:currentKeys().slice(),pins:new Set(locks[slot]),edit:edit[slot],label};
+  }
+  function removeFromBoard(id){
+    checkpoint(id?heading(getPage(id))+' · '+t('Αφαιρέθηκε','Removed'):t('Η σύνθεση άδειασε','Board cleared'));
+    boards[slot]=id?currentKeys().filter(k=>resolve(k).id!==id):[];
+    locks[slot]=new Set([...locks[slot]].filter(pin=>id&&!pin.startsWith(id+'.')));
+    edit[slot]=resolve(currentKeys()[0])?.id;
+    drawBoard();
+    $('.board-undo button').focus({preventScroll:true});
+    $('.board-undo').scrollIntoView({block:'nearest'});
+  }
+  function applyPalette(index) {
+    const next=boardItems().map(o=>presetKey(o,index,locks[slot]));
+    if(!next.every(resolve))return;
+    boards[slot]=next;
+    previous[slot]=null;
+    drawBoard();
+    announce(boardItems().map(o=>o.title+' · '+o.labels.join(', ')).join('. '));
+  }
+
+  // Catalogue items and saved variants enter through the same validated product-key path.
+  let pendingProduct;
+  function putOnBoard(o,which,replace){
+    slot=which;
+    const at=position(replace||o.id);
+    if(at>=0&&currentKeys()[at]!==o.key){
+      checkpoint(t('Η σύνθεση ενημερώθηκε','Board updated'));
+      if(replace)locks[slot]=new Set([...locks[slot]].filter(pin=>!pin.startsWith(replace+'.')));
+      boards[slot][at]=o.key;
+    }else if(at<0) {
+      previous[slot]=null;
+      boards[slot].push(o.key);
+    }
+    closePanels();
+    edit[slot]=o.id;
+    drawBoard();
+    if(location.hash!=='#pairings'){
+      pendingProduct=o.id;
+      location.hash='pairings';
+    }else focusRow(o.id);
+    announce(o.title+' · '+boardName(slot));
+  }
+  function destination(o){
+    const summary=el('div',null,'pick-intro');
+    summary.append(photo(o.src),describe(o));
+    const box=$('#destination-body');
+    box.replaceChildren(summary);
+    boards.forEach((keys,i)=>{
+      const existing=keys[position(o.id,i)];
+      const label=existing===o.key?t('Προβολή','View'):existing?t('Ενημέρωση','Update'):t('Προσθήκη','Add');
+      const target=button('','destination-row',()=>putOnBoard(o,i));
+      const info=el('span');
+      info.append(el('strong',boardName(i)),el('small',existing?resolve(existing).labels.join(' · '):countText(keys.length)));
+      target.append(info,el('span',label,'text-link'));
+      box.append(target);
+    });
+    box.append(el('p',t('Μία εκδοχή κάθε προϊόντος ανά σύνθεση. Δοκιμάστε άλλη απόχρωση στη δεύτερη σύνθεση.','Each board holds one version of a product. Use the other board to try a different finish.'),'note'));
+    openPanel('destination');
+  }
+  const query=$('#pick-query'), category=$('#pick-category');
+  for(const a of all('[data-filter]:not([data-filter=all])')){
+    const opt=el('option',a.textContent);
+    opt.value=a.dataset.filter;
+    category.append(opt);
+  }
+  let replacing, fromSaved=false;
+  function showPicker(replace){
+    replacing=replace;
+    fromSaved=false;
+    category.value=query.value='';
+    $('#board-picker-title').textContent=(replace?t('Αντικατάσταση','Replace')+' · '+heading(getPage(replace)):t('Προσθήκη προϊόντος','Add product'))+' / '+boardName(slot);
+    refreshPicker();
+    openPanel('board-picker');
+  }
+  function refreshPicker(){
+    const results=$('#pick-results');
+    results.replaceChildren();
+    const q=query.value.split(/\s+/).map(normalize);
+    all('[data-source]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.source==='saved')===fromSaved)));
+    const items=fromSaved?entries():pages.map(p=>resolve(keyOf(p)));
+    const ordered=items.slice().sort((a,b)=>Number(position(a.id)!==-1)-Number(position(b.id)!==-1));
+    for(const o of ordered){
+      const cat=getCard(o.id).dataset.cat;
+      const search=normalize([o.title,maker(o.page),text('.desc',o.page),o.detail,all('[data-filter]').find(a=>a.dataset.filter===cat)?.textContent].join(' '));
+      if((category.value&&cat!==category.value)||!q.every(w=>search.includes(w)))continue;
+      const old=currentKeys()[position(o.id)];
+      if(replacing&&old)continue;
+      const update=fromSaved&&old&&old!==o.key;
+      const line=button('', 'pick-row',()=>{
+        if(old&&!update){$('#board-picker').close();editProduct(o.id)}
+        else putOnBoard(o,slot,replacing);
+      });
+      const shown=old&&!update?resolve(old):o;
+      const media=photo(fromSaved?shown.src:productPhoto(o));
+      const action=old&&!update?t('Στη σύνθεση','On board'):update?t('Ενημέρωση','Update'):
+        replacing?t('Αλλαγή','Replace'):t('Προσθήκη','Add');
+      line.dataset.pickItem=o.id;
+      const mark=el('span',null,'pick-mark');
+      mark.append(icons(old&&!update?'check':replacing||update?'swap':'plus'),el('small',action));
+      line.append(media,describe(shown),mark);
+      results.append(line);
+    }
+    const empty=fromSaved&&!saved.length?t('Η λίστα σας είναι άδεια.','Your saved list is empty.'):t('Δεν βρέθηκαν διαθέσιμα προϊόντα.','No matching products.');
+    $('#pick-message').textContent=results.childElementCount?'':empty;
+  }
+  query.addEventListener('input',refreshPicker);
+  category.addEventListener('change',refreshPicker);
+  all('[data-source]').forEach(b=>b.addEventListener('click',()=>{
+    fromSaved=b.dataset.source==='saved';refreshPicker();
+  }));
+  function comparePairs(){
+    const target=$('.comparisons');
+    target.replaceChildren();
+    boards.forEach((keys,i)=>{
+      const col=el('section'), art=el('div',null,'composition'), samples=el('div',null,'materials');
+      arrange(samples,i);
       art.append(samples);
-      const edit=el('button',t('Επιλογή ','Choose ')+(i?'B':'A'),'btn'+(slot===i?' dark':''));
-      edit.addEventListener('click',()=>{
-        selectBoard(i);
+      const dl=el('dl');
+      for(const o of boardItems(i)){
+        const row=el('div');
+        row.append(el('dt',maker(o.page)+' · '+heading(o.page)),el('dd',o.labels.join(' · ')));
+        dl.append(row);
+      }
+      const choose=button(t('Επιλογή ','Choose ')+(i?'B':'A'),'btn'+(slot===i?' dark':''),()=>{
         $('#compare').close();
+        selectBoard(i);
         $('[data-board="'+i+'"]').focus({preventScroll:true});
         $('#pairings').scrollIntoView();
       });
-      col.append(el('h3',title),art,dl,edit);
-      comparison.append(col);
+      col.append(el('h3',boardName(i)),art,dl,choose);
+      target.append(col);
     });
     openPanel('compare');
   }
+  function selectBoard(i){
+    slot=i;
+    drawBoard();
+    announce(boardName(i)+' · '+countText(currentKeys().length));
+  }
   all('[data-board]').forEach((b,i)=>b.addEventListener('click',()=>selectBoard(i)));
-  all('.lock').forEach((b,i)=>b.addEventListener('click',()=>{
-    const s=locks[slot];
-    if(s.has(i))s.delete(i);else s.add(i);
-    rememberPair();
-  }));
-  all('[data-preset]').forEach((b,i)=>b.addEventListener('click',()=>styleBoard(presets[i])));
+  all('[data-preset]').forEach((b,i)=>b.addEventListener('click',()=>applyPalette(i)));
+  all('[data-destination]').forEach(b=>b.addEventListener('click',()=>destination(current(b.closest('.detail')))));
+  $('[data-pick]').addEventListener('click',()=>showPicker());
+  $('[data-clear-board]').addEventListener('click',()=>removeFromBoard());
   $('[data-compare]').addEventListener('click',comparePairs);
-  $('[data-shuffle]').addEventListener('click',()=>styleBoard());
+  $('[data-shuffle]').addEventListener('click',()=>applyPalette());
+  $('[data-zoom-board]').addEventListener('click',()=>{
+    $('#board-large-title').textContent=boardName(slot);
+    arrange($('#board-large .materials'),slot);
+    openPanel('board-large');
+  });
+  $('[data-set]').addEventListener('click',()=>{
+    saved=[...new Set([...saved,...currentKeys()])];
+    persist();
+    openPanel('saved');
+  });
+  drawBoard();
 
 
   // Room photographs are independent from the product image and selected finish.
@@ -871,6 +1179,6 @@
     trigger.addEventListener('click', () => browseFinishes(trigger));
   }
 
-  syncPalette();
+  rememberProducts();
   route();
 })();
