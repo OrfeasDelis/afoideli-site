@@ -45,6 +45,11 @@ $afoideli_frame_logo_html = $afoideli_frame_light
 $afoideli_frame_logo_class = trim( 'logo' . ( $afoideli_frame_light ? ' logo--light' : '' ) . ( 'en' === $afoideli_frame_lang ? ' logo--latin' : '' ) );
 
 $afoideli_frame_other  = 'en' === $afoideli_frame_lang ? 'el' : 'en';
+// The saved list's accessible name holds its visible word (WCAG 2.5.3): the full name where it begins with that word
+// («Λίστα επιλογών»), else the word itself («List»).
+$afoideli_frame_short      = $afoideli_frame_w( 'site.shell.listShort' );
+$afoideli_frame_full       = $afoideli_frame_w( 'ds.shortlist' );
+$afoideli_frame_saved_name = '' !== $afoideli_frame_short && 0 !== mb_stripos( $afoideli_frame_full, $afoideli_frame_short ) ? $afoideli_frame_short : $afoideli_frame_full;
 $afoideli_frame_rooms  = '';
 foreach ( (array) ( $afoideli_frame_data['menu']['side'] ?? array() ) as $afoideli_frame_side ) {
 	if ( 'page' === ( $afoideli_frame_side['kind'] ?? '' ) && preg_match( '#^(/en)?/showrooms$#', (string) $afoideli_frame_side['href'] ) ) {
@@ -61,6 +66,6 @@ echo '<div class="ad-page"><a class="ad-skip" href="#main">' . afoideli_frame_te
 	. '<a class="' . esc_attr( $afoideli_frame_logo_class ) . '" aria-label="' . esc_attr( $afoideli_frame_w( 'site.shell.logoLabel' ) ) . '" href="' . afoideli_frame_href( 'en' === $afoideli_frame_lang ? '/en' : '/' ) . '">' . $afoideli_frame_logo_html . '</a>'
 	. '<div class="fh-tools fh-tools--end header-cluster">'
 	. $afoideli_frame_rooms
-	. '<button type="button" class="hbtn fh-saved" aria-haspopup="dialog" aria-expanded="false" aria-label="' . esc_attr( $afoideli_frame_w( 'ds.shortlist' ) ) . '">' . afoideli_frame_icon( 'list' ) . '<span class="fh-label">' . afoideli_frame_text( $afoideli_frame_w( 'site.shell.listShort' ) ) . '</span></button>'
+	. '<button type="button" class="hbtn fh-saved" aria-haspopup="dialog" aria-expanded="false" aria-label="' . esc_attr( $afoideli_frame_saved_name ) . '">' . afoideli_frame_icon( 'list' ) . '<span class="fh-label">' . afoideli_frame_text( $afoideli_frame_w( 'site.shell.listShort' ) ) . '</span></button>'
 	. '<a class="fh-lang" lang="' . $afoideli_frame_other . '" hreflang="' . $afoideli_frame_other . '" aria-label="' . esc_attr( afoideli_frame_lang_name( $afoideli_frame_lang, $afoideli_frame_other ) ) . '" href="%%ALT:' . $afoideli_frame_other . '%%">' . afoideli_frame_text( $afoideli_frame_w( 'tpl.header.langCode' . ucfirst( $afoideli_frame_other ) ) ) . '</a>'
 	. '</div></div></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.

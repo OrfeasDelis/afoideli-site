@@ -67,6 +67,18 @@ static brand links and one directory link on the home page"): the owner's merged
 7. **Data.** `home.families` and `worlds[].decorative` are added to the schema (optional; `schema/` does not change).
    The builder is engine 5.
 
+8. **After review (build decisions, awaiting the owner):**
+   - **Spaces' pages:** the four pages `/spaces/*` (and `/en/spaces/*`) keep answering and stay reachable by plain
+     links. The footer's library column lists them (`frame.footer` gains `{ "spaces": true }`, from the menu's
+     spaces). "Drop" is read as dropping the home's «Ανά χώρο» section only. Whether the pages themselves stay or are
+     retired with redirects is his to say.
+   - **Header scrim:** a restrained dark gradient scrim lies under the transparent header (36% to 26% to 0, over the
+     header and 48 px below). With it every control keeps at least 4.5:1 against the brightest tenth of the pixels
+     beneath it, on every slide at 350, 390, 768 and 1440 px, in both languages (lowest 5.12:1, the taps slide at
+     1440 px; without it 3.13:1).
+   - **Saved list's accessible name:** it holds its visible word (WCAG 2.5.3): «Λίστα επιλογών» in Greek, «List» in
+     English (instead of «Shortlist»).
+
 **Awaiting the owner:**
 - A description for the wellness and radiators slide pictures; until then they are decorative.
 - The Nostromo P5 upload: the file is `docs/design/proposals/frame/nostromo-p5.jpg`, to go into the

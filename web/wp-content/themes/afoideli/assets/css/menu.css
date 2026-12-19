@@ -811,6 +811,18 @@ body.panel-open .ad-toast, body:has(.ad-drawer:not([hidden]), dialog[open]) .ad-
   color: var(--paper);
 }
 .ad-page .header.fh.header--over .fh-bar { border-bottom: 1px solid rgb(255 255 255 / 31%); }
+/* A restrained scrim under the transparent header (D-136), so its words keep 4.5:1 over the brightest part of any
+ * opener photograph; it leaves with the solid header. */
+.ad-page .header.fh.header--over::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: calc(100% + 48px);
+  background: linear-gradient(180deg, rgb(20 16 12 / 36%) 0%, rgb(20 16 12 / 26%) 62%, rgb(20 16 12 / 0%) 100%);
+  pointer-events: none;
+}
+.ad-page .header.fh.header--over.header--solid::before { opacity: 0; }
 .ad-page .header.fh.header--over.header--solid { background: var(--paper); color: var(--ink); border-bottom-color: var(--line); }
 .ad-page .header.fh.header--over.header--solid .fh-bar { border-bottom-color: transparent; }
 @media (prefers-reduced-motion: no-preference) {

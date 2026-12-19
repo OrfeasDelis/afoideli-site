@@ -110,6 +110,12 @@ foreach ( (array) ( $afoideli_frame_data['footer'] ?? array() ) as $afoideli_fra
 					$afoideli_frame_html .= $afoideli_frame_link( (string) $afoideli_frame_room['href'], (string) $afoideli_frame_room['name'] );
 				}
 				break;
+			case 'spaces':
+				// The spaces' pages (D-136): the menu's data names them; the home no longer does.
+				foreach ( (array) ( $afoideli_frame_data['menu']['spaces']['links'] ?? array() ) as $afoideli_frame_space ) {
+					$afoideli_frame_html .= $afoideli_frame_link( (string) $afoideli_frame_space['href'], $afoideli_frame_w( (string) $afoideli_frame_space['words'] ) );
+				}
+				break;
 			case 'web':
 				$afoideli_frame_web = (string) ( $afoideli_frame_data['web'] ?? '' );
 				if ( '' !== $afoideli_frame_web ) {

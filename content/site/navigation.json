@@ -306,6 +306,9 @@
           {
             "page": "brands",
             "words": "ds.brands"
+          },
+          {
+            "spaces": true
           }
         ]
       },

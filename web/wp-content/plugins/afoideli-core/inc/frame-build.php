@@ -450,6 +450,8 @@ final class Afoideli_Frame_Builder {
 					$links[] = array( 'kind' => 'showrooms' );
 				} elseif ( ! empty( $link['web'] ) ) {
 					$links[] = array( 'kind' => 'web' );
+				} elseif ( ! empty( $link['spaces'] ) ) {
+					$links[] = array( 'kind' => 'spaces' );
 				} else {
 					$page = self::page_link( $link, $lang );
 					if ( null !== $page ) {

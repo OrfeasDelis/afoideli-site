@@ -61,6 +61,9 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
       // the home included since its own section left it (D-136).
       check(`${address}: the footer's showrooms with their addresses, from their records`, showrooms.every((room) => footer.includes(room.name[lang]) && footer.includes(room.address[lang].join(", "))));
       check(`${address}: the footer's showrooms: map, phones, email and hours from their records`, (footer.match(/<article class="fx-store">/g) || []).length === showrooms.length && showrooms.every((room) => footer.includes(room.maps) && room.phones.every((phone) => footer.includes(phone)) && footer.includes(`mailto:${room.email}`) && room.hours.every((row) => footer.includes(row.days[lang]) && footer.includes(row.time[lang]))));
+      // D-136: the spaces' pages stay reachable by plain links from the first HTML of every page (the footer).
+      const spaceLinks = [...footer.matchAll(/href="([^"]*\/spaces\/[a-z0-9-]+)\/?"/g)].map((match) => new URL(match[1]).pathname.replace(/\/$/, ""));
+      check(`${address}: every space's page is a plain link in the footer`, navigation.frame.menu.spaces.links.every((space) => spaceLinks.includes(`${lang === "en" ? "/en" : ""}/spaces/${space.space}`)), spaceLinks.join(" "));
       check(`${address}: the footer's language links lead to a page`, (footer.match(/hrefLang="(el|en)"/g) || []).length === 2 && !footer.includes("%%"));
       check(`${address}: the config names the menu's route`, new RegExp(`"frame":"${base.replace(/[/.]/g, "\\$&")}\\/wp-json\\/afd\\/v1\\/frame\\?lang=${lang}`).test(html));
     }
