@@ -29,7 +29,7 @@ $afoideli_sc_json    = static function ( $value ) {
 		<div class="ad-card__media">
 			<div class="ad-media ad-media--1x1<?php echo ! empty( $afoideli_sc_c['contain'] ) ? ' ad-media--contain' : ''; ?><?php echo '' === $afoideli_sc_picture['url'] ? ' ad-media--empty' : ''; ?>"<?php echo ! empty( $afoideli_sc_c['contain'] ) ? ' data-light' : ''; ?>>
 <?php if ( '' !== $afoideli_sc_picture['url'] ) : ?>
-				<img src="<?php echo esc_url( $afoideli_sc_picture['url'] ); ?>" alt="<?php echo esc_attr( (string) ( $afoideli_sc_picture['alt'] ?? '' ) ); ?>"<?php echo (int) ( $afoideli_sc_picture['width'] ?? 0 ) > 0 ? ' width="' . esc_attr( (string) (int) $afoideli_sc_picture['width'] ) . '" height="' . esc_attr( (string) (int) $afoideli_sc_picture['height'] ) . '"' : ''; ?> loading="lazy" decoding="async">
+				<img src="<?php echo esc_url( $afoideli_sc_picture['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_sc_picture['url'], (int) ( $afoideli_sc_picture['width'] ?? 0 ), afoideli_sancol_sizes()['card'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> alt="<?php echo esc_attr( (string) ( $afoideli_sc_picture['alt'] ?? '' ) ); ?>"<?php echo (int) ( $afoideli_sc_picture['width'] ?? 0 ) > 0 ? ' width="' . esc_attr( (string) (int) $afoideli_sc_picture['width'] ) . '" height="' . esc_attr( (string) (int) $afoideli_sc_picture['height'] ) . '"' : ''; ?> loading="lazy" decoding="async">
 <?php else : ?>
 				<span class="ad-media__msg"><?php echo esc_html( $afoideli_sc_l['pending'] ); ?></span>
 <?php endif; ?>

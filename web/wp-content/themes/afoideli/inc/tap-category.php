@@ -335,6 +335,21 @@ function afoideli_tcat_dress( $cards, $kind, $lang ) {
 }
 
 /**
+ * What each picture of the page asks for (D-121): the `sizes` of a collection's card, a product's card and a use's
+ * shortcut, as the sheet draws them for each width of the screen, measured in Chrome from 320 to 1920 px on
+ * /categories/taps/ (docs/locks/tap-category.md, part 4). The collection card's is the head's preload's too.
+ *
+ * @return array<string, string>
+ */
+function afoideli_tcat_sizes() {
+	return array(
+		'collection' => '(max-width: 760px) calc(50vw - 23px), (max-width: 1023px) 46.4vw, (max-width: 1553px) calc(30.4vw + 1px), 473px',
+		'product'    => '(max-width: 760px) calc(50vw - 23px), (max-width: 1023px) 46.4vw, (max-width: 1050px) 30.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px',
+		'use'        => '(max-width: 760px) calc(24.5vw - 13px), (max-width: 1320px) 10.4vw, 137px',
+	);
+}
+
+/**
  * Prints some dressed cards (views/tap-category-card.php): the one markup of a card, in the first HTML and in every
  * later answer. Each card's save toggle names its place in the list of save toggles given, from $first on.
  *
@@ -598,7 +613,9 @@ function afoideli_tcat_head( $model, $frame ) {
 			),
 			'picture'     => $picture,
 			'og'          => 'list-optional',
-			'preload'     => null !== $picture ? $picture['url'] : null,
+			'preload'       => null !== $picture ? $picture['url'] : null,
+			'preload_width' => null !== $picture ? $picture['width'] : 0,
+			'preload_sizes' => afoideli_tcat_sizes()['collection'],
 			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {
 				return afoideli_tcat_structured_data( $model, $description, $canonical, $picture );
 			},

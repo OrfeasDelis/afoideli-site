@@ -647,6 +647,19 @@ function afoideli_tiles_brand( $id ) {
 // ------------------------------------------------------------------------------------------------- the head
 
 /**
+ * What a card's picture asks for (D-121): the `sizes` of the cards at the number of columns the page opens with, as the
+ * sheet draws them for each width of the screen, measured in Chrome from 320 to 1920 px on /categories/tiles/
+ * (docs/locks/tile-category.md, part 4). A card made larger by the visitor's choice of fewer columns is lazy, and a
+ * browser that knows a lazy picture's laid-out width (`sizes="auto"`) asks for that. The first card's is the head's
+ * preload's too.
+ *
+ * @return string
+ */
+function afoideli_tiles_sizes() {
+	return '(max-width: 599px) calc(50vw - 23px), (max-width: 1050px) calc(30.9vw - 5px), (max-width: 1319px) calc(22.4vw + 1px), (max-width: 1550px) calc(18.4vw - 10px), 275px';
+}
+
+/**
  * The page's heading as one line: «Πλακάκια», or «Πλακάκια · Όψη terracotta» on a look's page.
  *
  * @param array $model afoideli_tiles_model().
@@ -723,7 +736,9 @@ function afoideli_tiles_head( $model, $frame ) {
 			),
 			'picture'     => $picture,
 			'og'          => 'list',
-			'preload'     => null !== $picture ? $picture['url'] : null,
+			'preload'       => null !== $picture ? $picture['url'] : null,
+			'preload_width' => null !== $picture ? $picture['width'] : 0,
+			'preload_sizes' => afoideli_tiles_sizes(),
 			'priority'    => true,
 			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {
 				return afoideli_tiles_structured_data( $model, $description, $canonical, $picture );

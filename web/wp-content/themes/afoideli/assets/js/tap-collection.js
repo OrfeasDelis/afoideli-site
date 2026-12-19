@@ -99,6 +99,9 @@
       }
       if (viewer !== null && plate !== null && viewer.open && shown !== current) {
         const image = one("img", current).cloneNode();
+        // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
+        image.removeAttribute("srcset");
+        image.removeAttribute("sizes");
         image.loading = "eager";
         image.hidden = false;
         plate.replaceChildren(image);
@@ -430,6 +433,9 @@
     const image = one(".ad-media img", item);
     if (image !== null) {
       const photo = image.cloneNode();
+      // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
+      photo.removeAttribute("srcset");
+      photo.removeAttribute("sizes");
       photo.hidden = false;
       photo.loading = "eager";
       picture.replaceChildren(photo);
@@ -465,6 +471,9 @@
     if (holder !== null) {
       if (swatch !== null) {
         const copy = swatch.cloneNode();
+        // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
+        copy.removeAttribute("srcset");
+        copy.removeAttribute("sizes");
         copy.hidden = false;
         holder.replaceChildren(copy);
         guard(copy);

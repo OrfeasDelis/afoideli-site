@@ -224,6 +224,25 @@ showrooms. At import, the mapping reads the fields of `listing.reads`. No reques
 A new build changes the page's `data-build`, which every request sends, so no kept answer is read for a newer
 catalogue; the import empties the object cache. Nothing personal enters an answer.
 
+### Pictures (D-121)
+
+Every picture of the store is printed with `srcset` (its widths of `inc/pictures.json` and itself) and the `sizes` of
+its slot, by the base's `afoideli_family_srcset_attrs()`; `src`, `width`, `height`, `alt`, the frames and the crops are
+as before. The first picture loads at once (`fetchpriority="high"`, its `sizes` without `auto`); every other is lazy,
+its `sizes` led by `auto`. A swatch named by its path alone, whose width the record does not give, asks for the widths
+every picture has (320 and 640) and the picture itself. The `sizes` below are written in `afoideli_sancol_sizes()` (`inc/sanitary-collection.php`); the widths drawn were
+measured in Chrome at 390, 768 and 1440 px on `/collections/ceramica-cielo-enjoy/` on 18 December 2026 (a sweep from 320 to 1920 px holds every
+`sizes` within 2% under and 2% over what is drawn, but a fixed small size, which is a ceiling).
+
+| Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
+| --- | --- | --- |
+| The gallery's photograph (`.ic-photo`); the head's preload | 354 / 291 / 546 | `(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) calc(37.9vw + 1px), (max-width: 1556px) calc(37.8vw + 2px), 590px` |
+| The detail's photograph (`.ic-detail`) | 354 / 291 / 546 | `(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) calc(37.9vw + 1px), (max-width: 1556px) calc(37.8vw + 2px), 590px` |
+| A finish's chip (`.ic-chip`), a swatch | 17 / 17 / 17 | `48px` |
+| A model's card | 172 / 356 / 323 | `(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px` |
+
+A card's `data-photos` tuples gain a fifth member, the finish photograph's srcset, which the script sets with the photograph. The viewer shows the picture itself.
+
 ### Budgets and tests
 
 The collection page type's budgets (`config/budgets.json`): HTML 300,000 bytes and 75,000 gzip, 3 record reads, 60

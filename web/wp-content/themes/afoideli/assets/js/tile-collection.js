@@ -71,6 +71,9 @@
       const picture = one("img", slides[current]);
       if (picture !== null) {
         const copy = picture.cloneNode();
+        // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
+        copy.removeAttribute("srcset");
+        copy.removeAttribute("sizes");
         copy.loading = "eager";
         copy.removeAttribute("fetchpriority");
         copy.hidden = false;
@@ -213,17 +216,21 @@
       const base = textOf(slabOf(toneOf(colour)), ".tc-name");
       return grouped ? [base, textOf(textureOf(colour), ".type-caption:not(.tc-state)")].filter(Boolean).join(" · ") : base;
     };
+    // The swatch's own file and the widths the server printed for it (D-121): never the width the swatch shows, which
+    // is far smaller than the tile picture's.
     const swatchOf = (colour) => {
       const img = one("img", (grouped ? textureOf(colour) : slabOf(colour))?.closest("label") ?? null);
-      return img === null ? "" : img.currentSrc || img.src;
+      return img === null ? { src: "", srcset: "" } : { src: img.getAttribute("src") ? img.src : "", srcset: img.getAttribute("srcset") || "" };
     };
     /** The tile picture of colour `id` (D-038): the chosen article's own, where the server printed one on its radio
-     *  button, else the colour's swatch, with its words. */
+     *  button, else the colour's swatch, with its words and the widths the server printed for it. */
     const pictureOf = (id) => {
       const own = selected !== null && selected.dataset.colour === id && selected.dataset.picture ? selected : null;
-      return own === null
-        ? { src: swatchOf(id), alt: colourWords(id) }
-        : { src: own.dataset.picture, alt: own.dataset.pictureAlt || colourWords(id) };
+      if (own === null) {
+        const swatch = swatchOf(id);
+        return { src: swatch.src, srcset: swatch.srcset, alt: colourWords(id) };
+      }
+      return { src: own.dataset.picture, srcset: own.dataset.pictureSrcset || "", alt: own.dataset.pictureAlt || colourWords(id) };
     };
 
     const rowOf = (code) => code.closest("tr");
@@ -286,6 +293,8 @@
         if (picture.src !== new URL(shown.src, w.location.href).href) {
           // The tile chosen before is never shown under the new name: the frame shows its ground until the new one loads.
           sample.classList.add("is-loading");
+          if (shown.srcset !== "") picture.srcset = shown.srcset;
+          else picture.removeAttribute("srcset");
           picture.src = shown.src;
           wanted = picture.src;
         }
@@ -518,6 +527,9 @@
           const picture = one("img", sample);
           if (picture === null) return;
           const copy = picture.cloneNode();
+          // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
+          copy.removeAttribute("srcset");
+          copy.removeAttribute("sizes");
           copy.loading = "eager";
           copy.hidden = false;
           const detailBar = one(".tc-bar > span", detailView);

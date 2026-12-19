@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-14",
-  "decision": "D-123",
+  "decision": "D-121",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -128,12 +128,12 @@
     ]
   },
   "pins": {
-    "docs/locks/product-sheet.md": "3621c178416cbf87422ca3d794db55919e50373092b4bb98f330c24a9922636e",
+    "docs/locks/product-sheet.md": "7f396971c306927cda74253f0e6d78d51f9a63fdb941947d71a438d2db35f965",
     "docs/design/pages/PRODUCT_SHEET.md": "92df4972a4e80800a90d1f4f77a65904d440c1f2888e6e0ced9415f427c73258",
-    "web/wp-content/themes/afoideli/inc/product-sheet.php": "8bd76f33bd97abad20464377c874abc833edd8fe1a6e4fd71529adc65f9a511e",
-    "web/wp-content/themes/afoideli/views/product-sheet.php": "045385b99aa9cf3d0129fcc3f49582512eb8e1103da0023f4461535152ab547d",
+    "web/wp-content/themes/afoideli/inc/product-sheet.php": "8a0dfd5714482a38e69c4f2e5df6fa68a0cbd2192d1eb48fed596da8b5db39d6",
+    "web/wp-content/themes/afoideli/views/product-sheet.php": "85d0892efbb02c348060b682dce0669de9c8256aa5d35782d1a1e88ab71c6d0d",
     "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "3f85c66ea0a68784d39023efe366d9b61eb07f601639c7d634ba2df037f1f9ec",
-    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "848e8f14e83a3bac6028f83eb2126168a03eb547ec1b62938db63223a1b7ab9a"
+    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "cb6a75942937ef6da6a6ca349d575b7979460e9b06dc47d91495efea2634c668"
   },
   "history": [
     {
@@ -165,6 +165,12 @@
       "date": "2026-12-19",
       "decision": "D-123",
       "note": "Documented photo or text for missing finish samples"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-19",
+      "decision": "D-121",
+      "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
     }
   ]
 }

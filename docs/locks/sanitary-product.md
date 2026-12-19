@@ -204,6 +204,26 @@ two showrooms. The collection's and the brand's records are read only where no c
 The page depends on the address's selection only for its opening state; its canonical address is one. The import
 empties the object cache. Nothing personal enters the page.
 
+### Pictures (D-121)
+
+Every picture of the store is printed with `srcset` (its widths of `inc/pictures.json` and itself) and the `sizes` of
+its slot, by the base's `afoideli_family_srcset_attrs()`; `src`, `width`, `height`, `alt`, the frames and the crops are
+as before. The first picture loads at once (`fetchpriority="high"`, its `sizes` without `auto`); every other is lazy,
+its `sizes` led by `auto`. A swatch named by its path alone, whose width the record does not give, asks for the widths
+every picture has (320 and 640) and the picture itself. The `sizes` below are written in `afoideli_sanprod_sizes()` (`inc/sanitary-product.php`); the widths drawn were
+measured in Chrome at 390, 768 and 1440 px on `/products/ceramica-cielo-enjoy-ejla60-wall-hung/` on 18 December 2026 (a sweep from 320 to 1920 px holds every
+`sizes` within 2% under and 2% over what is drawn, but a fixed small size, which is a ceiling).
+
+| Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
+| --- | --- | --- |
+| A shot of the gallery (`.sp-shot`); the head's preload; the «Try finishes» front view | 354 / 318 / 563 | `(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) calc(41.3vw + 1px), (max-width: 1557px) 39.1vw, 609px` |
+| A thumbnail (`.sp-thumb`) | 44 / 44 / 44 | `44px` |
+| A finish's sample (`.sp-option`), a swatch | 38 / 38 / 38 | `50px` |
+| A part's chosen sample in the phone's finish links (`.sp-finish-links .sp-sample`, D-123), measured on `/products/ceramica-cielo-itaca-washbasin-floor-cabinet-128/` on 19 December 2026 | 25 / not shown / not shown | `25px` |
+| A piece's card | not shown on this page | `(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px` |
+
+The sample beside the front view is a copy of the option's sample, with its widths. The sample of a finish link is a copy of the option's sample too, with its widths; the script gives it the link's `sizes`, from the `data-sizes` the server printed on its frame. The viewer and the «Try finishes» layers, far larger than a sample, show the picture itself.
+
 ### Budgets and tests
 
 The product page type's budgets (`config/budgets.json`): HTML 300,000 bytes and 75,000 gzip, 4 record reads, 60

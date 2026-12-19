@@ -25,6 +25,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/pictures.php';
+
 // ------------------------------------------------------------------------------------------------- registration
 
 /**
@@ -353,6 +355,10 @@ function afoideli_family_view( $afoideli_view_name, $afoideli_view_vars ) {
  *     @type string        $og          "page" (type, title, description, address), "list" (type, title, address,
  *                                      description) or "list-optional" (as "list", without an empty description).
  *     @type string|null   $preload     The address of the picture to preload, or null.
+ *     @type int           $preload_width The preloaded picture's own width, 0 where unknown (D-121).
+ *     @type string        $preload_sizes The sizes of the slot it is shown in: with them the preload names the same
+ *                                      candidates as the picture's srcset (imagesrcset, imagesizes), so that the
+ *                                      browser fetches the one the page will show.
  *     @type bool          $priority    Whether that picture is fetched first (fetchpriority high).
  *     @type bool          $hidden      Whether the page is kept from search engines whatever the stage.
  *     @type callable      $ld          ( $description, $canonical, $picture ): array, the structured data.
@@ -363,8 +369,10 @@ function afoideli_family_head( $frame, $head ) {
 	$head      = array_merge(
 		array(
 			'og'       => 'page',
-			'preload'  => null,
-			'priority' => false,
+			'preload'       => null,
+			'preload_width' => 0,
+			'preload_sizes' => '',
+			'priority'      => false,
 			'hidden'   => false,
 		),
 		$head
@@ -395,14 +403,19 @@ function afoideli_family_head( $frame, $head ) {
 
 	$preload = is_array( $frame['head']['preload'] ?? null ) ? $frame['head']['preload'] : array();
 	if ( null !== $head['preload'] ) {
-		$preload[] = $head['priority'] ? array(
-			'as'            => 'image',
-			'href'          => $head['preload'],
-			'fetchpriority' => 'high',
-		) : array(
+		$resource = array(
 			'as'   => 'image',
 			'href' => $head['preload'],
 		);
+		$srcset   = '' !== $head['preload_sizes'] ? afoideli_family_srcset( $head['preload'], (int) $head['preload_width'] ) : '';
+		if ( '' !== $srcset ) {
+			$resource['imagesrcset'] = $srcset;
+			$resource['imagesizes']  = $head['preload_sizes'];
+		}
+		if ( $head['priority'] ) {
+			$resource['fetchpriority'] = 'high';
+		}
+		$preload[] = $resource;
 	}
 
 	return array(
@@ -746,7 +759,69 @@ function afoideli_family_media( $src ) {
 	if ( preg_match( '#^https?://#', $src ) ) {
 		return $src;
 	}
-	return afoideli_media_base() . '/' . ltrim( $src, '/' );
+	return afoideli_family_media_base() . '/' . ltrim( $src, '/' );
+}
+
+/**
+ * The picture store's origin the families print: the pack's `mediaBase` (the one setting that moves the store, D-026,
+ * D-121), through the filter `afoideli_family_media_base`. Nothing of the site sets the filter: a test site points it at
+ * a local copy of the store, so that its pages show the pictures and their widths before they are uploaded.
+ *
+ * @return string The origin, with no trailing slash.
+ */
+function afoideli_family_media_base() {
+	return rtrim( (string) apply_filters( 'afoideli_family_media_base', afoideli_media_base() ), '/' );
+}
+
+// ------------------------------------------------------------------------------------------------- picture widths
+
+/**
+ * The srcset of a picture the page prints (D-121): the widths of inc/pictures.json made from it and the picture itself,
+ * by the rule npm run media:widths makes them with; "" for a picture that is not the store's or has no smaller width.
+ *
+ * @param string $url   The picture's address, as afoideli_family_media() gives it.
+ * @param int    $width The picture's own width, 0 where the record does not give it (a swatch named by its path).
+ * @return string
+ */
+function afoideli_family_srcset( $url, $width ) {
+	$base = afoideli_family_media_base();
+	if ( ! is_string( $url ) || '' === $url || ( '' !== $base && 0 !== strpos( $url, $base . '/' ) ) ) {
+		return '';
+	}
+	return afoideli_picture_srcset( substr( $url, strlen( $base ) ), $url, (int) $width );
+}
+
+/**
+ * A picture's `srcset` and `sizes` as attributes, escaped, with a space first; "" where it has no widths. `sizes` is
+ * what the slot draws at each width of the screen (its view says how it was measured); a lazy picture puts `auto`
+ * before it, so that a browser that knows the picture's laid-out width uses that, and any other the list.
+ *
+ * @param string $url   The picture's address.
+ * @param int    $width The picture's own width, or 0.
+ * @param string $sizes The slot's sizes.
+ * @param bool   $lazy  Whether the picture is loading="lazy".
+ * @return string
+ */
+function afoideli_family_srcset_attrs( $url, $width, $sizes, $lazy = true ) {
+	$srcset = afoideli_family_srcset( $url, $width );
+	if ( '' === $srcset ) {
+		return '';
+	}
+	return ' srcset="' . esc_attr( $srcset ) . '" sizes="' . esc_attr( ( $lazy ? 'auto, ' : '' ) . $sizes ) . '"';
+}
+
+/**
+ * The candidates of a picture a script may show in place of another, as a data attribute (`data-<name>`), escaped,
+ * with a space first; "" where it has none. A script copies it to the picture's srcset and never makes an address.
+ *
+ * @param string $name  The attribute's name after `data-`.
+ * @param string $url   The picture's address.
+ * @param int    $width The picture's own width, or 0.
+ * @return string
+ */
+function afoideli_family_srcset_data( $name, $url, $width ) {
+	$srcset = afoideli_family_srcset( $url, $width );
+	return '' === $srcset ? '' : ' data-' . $name . '="' . esc_attr( $srcset ) . '"';
 }
 
 /**
@@ -1174,42 +1249,3 @@ function afoideli_family_assist_html( $band ) {
 function afoideli_family_count( $labels, $key, $count ) {
 	return sprintf( 1 === $count ? $labels[ $key . '_one' ] : $labels[ $key . '_other' ], $count );
 }
-
-// ------------------------------------------------------------------------------------------------- earlier names
-
-// The readers above were the tile collection's (inc/tile-collection.php) until the base was made (D-115). No file of
-// this repository calls them by their earlier names any more; each is kept, as the base's function under that name,
-// for a branch written before the base, and goes when none is left open.
-// phpcs:disable Squiz.Commenting.FunctionComment.Missing
-
-function afoideli_tc_l10n( $value, $lang ) {
-	return afoideli_family_l10n( $value, $lang );
-}
-function afoideli_tc_text( $value, $lang ) {
-	return afoideli_family_text( $value, $lang );
-}
-function afoideli_tc_number( $value, $lang ) {
-	return afoideli_family_number( $value, $lang );
-}
-function afoideli_tc_mm( $value, $lang ) {
-	return afoideli_family_mm( $value, $lang );
-}
-function afoideli_tc_nbsp( $text ) {
-	return afoideli_family_nbsp( $text );
-}
-function afoideli_tc_media( $src ) {
-	return afoideli_family_media( $src );
-}
-function afoideli_tc_key( $text ) {
-	return afoideli_family_key( $text );
-}
-function afoideli_tc_file_key( $file ) {
-	return afoideli_family_file_key( $file );
-}
-function afoideli_tc_posts( $post_type, $key, $value, $lang = null ) {
-	return afoideli_family_posts( $post_type, $key, $value, $lang );
-}
-function afoideli_tc_category_name( $uid, $lang ) {
-	return afoideli_family_category_name( $uid, $lang );
-}
-// phpcs:enable

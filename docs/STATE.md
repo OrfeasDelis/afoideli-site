@@ -3,19 +3,25 @@
 Where things stand now: the latest session's paragraph, then the sections. What came before is in
 [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-18 at 19:30 Athens time, on the branch `audit/state-after-audit`: **three workstreams of the audit
-of 17 December are merged**, for the owner, who asked "Can you spawn a swarm of opus subagents to correct and improve
-everything?" and merged each. #64 (D-117): the business and its showrooms as JSON-LD, description and Open Graph tags
-on the pack's pages where a text exists, the sitemap without users, no user names to signed-out visitors, two font
-preloads instead of five, leftovers. #65 (D-115): the nine families on one base, `inc/family.php`, every page's HTML
-unchanged, all nine locks pinned again. #63 (D-116): the site search answers from the records through the table
-`{prefix}afd_search`, built by `wp afd import`; the import now stores `content/site/` in the option `afd_site`.
-Checked on the three together, before #63 merged: `npm run check`, `php -l`, and `npm run test:wp` (357 checks in 8
-suites) on a scratch site; CI passed on each pull request. **Not run:** a host, a phone, a structured-data validator,
-the production stage's branches of the family base, a phone-profile measurement of the search. **Not started:** the
-frame and the home page from the records, the category scripts' shared code, pictures in several widths. Next: his
-answers to open question 50, the search's lock, and the furniture data step below. The paragraphs before it are in
-`docs/state/history.md`.
+Updated 2026-12-19 at 12:22 Athens time, on the branch `responsive-pictures`, by the coordinator of the round the owner
+briefed on 18 December ("Three pieces, chosen from the audit of 17 December 2026: 1. The frame (header, menu, footer)
+drawn from the records, not the pack. 2. The home page drawn from the records, not the pack. 3. Responsive pictures"):
+**three of its four pull requests are merged and the fourth, #70, waits for the owner's upload.** Merged on
+18 December: #67 (D-118, the search finds no showroom, its lock pinned), #68 (D-119, header, menu and footer from the
+option `afd_frame` the import prepares, on every page; the frame's lock) and #69 (D-120, the home page from the
+records, its landing photographs in four widths). Other sessions then merged #71 (D-122) and #72 (D-123). #70 (D-121:
+four widths of each of the 4,945 pictures, `srcset` and `sizes` on the nine families' and the search's pictures) was
+brought up to that `main` on 19 December: D-123's two new picture slots got their widths, and the ten locks were
+pinned again on D-121 after D-122 and D-123. **It must not be merged before the store holds every width**
+(`docs/runbook.md`, "The pictures' widths"; `npm run media:widths -- --check-store` said on 19 December at 11:50 that
+it held none: the owner was making them). Checked on the merged branch: `npm run check` (11 locks, 1,505 tests, 87 PHP
+tests), `php -l`, import twice (0 created, 0 updated), `wp afd verify`, `npm run test:wp` (486 checks in 10 suites,
+0 failed), and the page corpus against `main` (7,164 answers; with the picture attributes stripped 7,132 equal
+`main`'s and the other 32 are archive lists compared by status). **Not run:** a host, a phone, Safari, Firefox, a
+screen reader, a structured-data validator, the store's own timing, a real upload from here; Lighthouse and the
+screenshots were not run again after the merge of `main`. Open pull request #73 (D-124, D-125, another session)
+touches the same families: whichever of #70 and #73 merges second must be brought up to date the same way. Next: his
+upload, then #70; then the furniture data step below. The paragraphs before it are in `docs/state/history.md`.
 
 ## Phase
 
@@ -36,6 +42,18 @@ Moved unchanged to [`docs/state/history.md`](state/history.md), under the same h
 
 ## Not checked
 
+- **The round of 18 December (D-118 to D-121), all lab work on one machine:** a host; a phone, Safari, Firefox, touch
+  or a screen reader; a structured-data validator; Polylang Pro; the picture store's own timing (every picture
+  measurement used a local copy of the store); `npm run media:widths` and `upload-images.bat` on Windows; a real
+  upload; the pull-request preview opened by hand; the menu opened by hand under `npm run preview`, which still shows
+  the pack's home; `scripts/perf/measure.mjs` query counts on #70; Lighthouse and the screenshots after `main`
+  (D-122, D-123) was merged into #70.
+  Layout shift on #70: the medians equal `main`'s on all nine pages measured, but the sanitary product page gave
+  0.402 in 2 of 6 runs against 0.292 in 6 of 6 on `main`, and the tile collection's shift (0.103) showed in 6 of 6
+  runs against 4 of 6; both shifts exist on `main` and come from scripts, and neither was traced to its cause.
+  One screenshot pair of the frame's 64 (`categories_sanitary-1440-top`) differed by 123 pixels on a finish swatch
+  with identical HTML; with every picture decoded before a shot the home's pairs showed no such difference, but that
+  page was not shot again.
 - **The audit's three workstreams (D-115, D-116, D-117):** a host; a phone, Safari, Firefox or a screen reader; a
   structured-data validator on the business's JSON-LD; the block editor by hand with the users route closed; Polylang
   Pro; the family base's production-stage branches (`noindex`, blanked placeholders: moved unchanged, the test site is
@@ -145,9 +163,8 @@ Say these plainly to the owner. None of them has run.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
 
-- **The search's lock is a draft** (`docs/locks/search.md`, D-116): #63 is merged, so its lock is pinned next, once the
-  owner has answered the search's points of open question 50. `npm run check` allows one draft at a time, so no other
-  family's draft lock can start before it.
+- **#70 (pictures, D-121) waits for the owner's upload of the widths**, then his merge. #67, #68 and #69 are merged.
+  No lock is a draft.
 
 ### What the next session needs to know
 
@@ -155,10 +172,28 @@ Say these plainly to the owner. None of them has run.
   the tile collection's lock, so a change to `inc/family.php` needs that lock pinned again. Ten one-line aliases of
   earlier names (`afoideli_tc_*`) at its end are called by nothing and can go with the next change to the base.
   `tests/wp/corpus.mjs` proves a change to the base leaves every page as it was.
-- **The pack still draws** the frame (header, menu, footer; the menu from `data/shell-<lang>.json` through `core.js`),
-  the home page, the brands, contact, showrooms and the unbuilt categories. `navigation.json` and `settings.json` are
-  stored in the option `afd_site` and nothing reads them yet. `npm run preview` has no working header search since
-  D-116: its data files are gone.
+- **Since #68 and #69 the pack still draws** the brands, contact, showrooms, the collections index, the spaces and
+  the unbuilt categories; the frame and the home are the theme's (`inc/frame.php`, `inc/home.php`, their views), from
+  the option `afd_frame`, which `wp afd import` builds from the taxonomy, the showrooms, the brands and
+  `content/site/navigation.json` (its `frame` and `home` parts hold the menu's and the home's rules). The families
+  get the frame without a change to `inc/family.php`: `afoideli_pack_page()` answers `/__frame` and `/` itself. The
+  menu's data is fetched from `GET /wp-json/afd/v1/frame` when the menu opens. `core.js` still writes the menu
+  panel's two group titles itself and keeps an unused word for a search pick of kind "showroom"; `home.js` holds its
+  own sentences for «Υπηρεσίες» and the showrooms block. `npm run preview` has no working header search since D-116
+  and still shows the pack's home.
+- **Since #67 the search answers nothing until `wp afd import` has run once**: the engine's revision rose, so the
+  table is built again (D-116's rule).
+- **Pictures (D-121).** The rule is one file, the theme's `inc/pictures.json` (widths 320, 640, 960, 1280; a file
+  `<name>.w<width>.<ext>` beside its picture), read by `inc/pictures.php` and by `scripts/lib/media/widths.ts`; a test
+  holds the two in step over every picture. The widths are made into `public/media-widths/` (not in Git) by
+  `npm run media:widths` and sent by `upload-images.bat`; `npm run media:widths -- --check-store` says whether the
+  store holds them all. Moving the store is a folder copy and `mediaBase`. A picture replaced under the same name
+  keeps its old widths on the disk: delete them first. Not covered: pages the pack draws, the header's search picks,
+  swatches a script builds from the listing route's choices, the tap product's comparison swatches, and the home's
+  category pictures.
+- **A test site here:** `wp server` answers 404 for the theme's assets when the theme is a link; serve it with
+  `php -S` and a router, and restart PHP after switching a link. Stop any other server on the port before
+  `npm run test:wp`: the test's query counts come only from the server it starts itself.
 - **The selection's address and the enquiry's rules.** The enquiry's rules allow an attached item's query only keys of
   one to three letters and values of `[A-Za-z0-9._-]` (`inc/enquiry/rules.php`, and its generated twin in
   `assets/js/gen/enquiry.js`). So the page writes `col`, `sur`, `cod`, `siz`, `thk`, `doc` (D-036). `siz` and `thk` are
@@ -456,7 +491,21 @@ Staging does not block the design work.
     and a logo; description texts for the home, contact, showrooms, each showroom, the brands index and the unbuilt
     categories. The base (#65): a lock of its own for `inc/family.php`; when to bound the older pages measured over
     their budgets (tile collections read up to 10 records, products 5, `zucchetti-veloce` 361 KB and 122 queries).
-    Not chosen yet, from the audit: the frame and the home from the records, pictures in several widths, a host.
+    The search's three points are answered (D-118): no showroom, no second count, paging at 24. The frame, the home
+    and the pictures were chosen on 18 December (question 51). Still not chosen from the audit: a host.
+
+51. **The round of 18 December** (D-119, D-120, D-121), each built and listed in its pull request, each his to
+    change; he said "whatever you think is best" to the coordinator's design. The frame (#68): the menu's rules as
+    written into `navigation.json`; the menu's data fetched when the menu opens rather than printed in every page;
+    the home inside the frame's lock, the contact page outside it; the menu panel's two group titles still in
+    `core.js`. The home (#69): its rules in `navigation.json`; three brand names (Quadro, Nicolazzi, Ceràmica Ferrés)
+    and one picture description carried word for word from the pack, since no record holds them; a space's picture by
+    the earlier site's rule; the brand logos no longer preloaded; `home.js`'s own sentences. The pictures (#70): the
+    ladder of widths and its 0.8 rule, the qualities (WebP 80, JPEG 82), the `sizes` of each slot, enlarged views
+    showing the original; `zucchetti-veloce`, already over its HTML budget on `main` (361 KB), is 414 KB with the
+    `srcset` (no budget was changed); 188 pictures still lack `width` and `height` because their records give no
+    pixel size (44 product cards), as on `main`; the two layout shifts under "Not checked". Where the pictures live
+    for good is still question 6: he chose the Vercel store "for now" (his "yes" to that recommendation).
 
 ### Questions of the tap collection's build (D-050 to D-057)
 
@@ -477,8 +526,6 @@ His merge of #24 approved each as built (D-058); none is answered in words, so e
 - `afd_finish`, `afd_install` and `afd_function` are registered and empty: no record field is mapped to them.
 - Filter values are named by their raw value (`wall`, `slab`), and post type names are English in both languages.
   Greek and English labels come with the theme.
-- The importer reads `content/site/redirects.json` and nothing else of `content/site/` (navigation, settings,
-  synonyms).
 - A category removed from `content/taxonomy/categories.json` keeps its terms. `wp afd retire` handles records only.
 - The theme and the plugin both name their functions `afoideli_…`. No name is declared twice today; nothing
   enforces it yet.
@@ -519,10 +566,8 @@ His merge of #24 approved each as built (D-058); none is answered in words, so e
      article code, so no surface can be chosen on their pages and those pictures never show.
   3. **On a phone the tile picture is not held in view.** A code chosen far down a long table changes a picture that
      is above the screen (open question 22).
-  4. **One file for each picture.** The site holds each picture once, at most 1,600 px on its longest side. A round
-     swatch of 44 px, a slab and the tile picture all load that one file: for SensiTerre's six Grana colours, 0.9 to
-     1.1 MB each. The textures of a base colour are fetched when that colour is chosen. No smaller copy exists, and
-     neither the template nor the picture pipeline makes one.
+  4. **One file for each picture**, until #70 (D-121) is merged: four smaller widths of each then exist and a swatch
+     or a card asks for one that suits it. The textures of a base colour are still fetched when that colour is chosen.
   5. **The Reset button's line** is indented one tab less in the HTML than before, on every page with a range. Space
      only.
 - A proposal can be seen on a phone only as its screenshots. The preview link of a pull request shows the theme,

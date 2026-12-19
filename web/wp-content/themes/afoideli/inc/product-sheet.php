@@ -259,6 +259,23 @@ function afoideli_ps_picture( $picture, $lang ) {
 }
 
 /**
+ * What each picture of the page asks for (D-121): the `sizes` of each slot, what the sheet draws it at for each width of
+ * the screen, measured in Chrome from 320 to 1920 px on florim-sensiterre-modulo-listello (docs/locks/product-sheet.md,
+ * part 4). The piece's is the head's preload's too.
+ *
+ * @return array<string, string>
+ */
+function afoideli_ps_sizes() {
+	return array(
+		'piece'  => '(max-width: 760px) calc(108vw - 32px), (max-width: 1050px) 75.1vw, (max-width: 1560px) 58.4vw, 910px',
+		'square' => '(max-width: 760px) calc(24.4vw - 14px), (max-width: 1050px) 10.4vw, (max-width: 1550px) 7.75vw, 120px',
+		'thumbnail' => '(max-width: 760px) calc(24.4vw - 14px), (max-width: 1050px) 10.4vw, (max-width: 1550px) 7.75vw, 120px',
+		'room'   => '(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 53.1vw, (max-width: 1555px) 59.3vw, 922px',
+		'chip'   => '48px',
+	);
+}
+
+/**
  * The product's own picture, shown where the chosen finish has none, or where there is no finish: the first picture of
  * `gallery` that no finish names as its own, else the card where the gallery is empty. Null when there is none: the
  * page then shows the placeholder. A picture of one finish never stands for another (the proposal's notes).
@@ -747,7 +764,9 @@ function afoideli_ps_head( $model, $frame ) {
 				$model['langs']
 			),
 			'picture'     => null !== $first && null !== $first['photo'] ? $first['photo'] : $model['general'],
-			'preload'     => null !== $model['picture'] ? $model['picture']['url'] : null,
+			'preload'       => null !== $model['picture'] ? $model['picture']['url'] : null,
+			'preload_width' => null !== $model['picture'] ? $model['picture']['width'] : 0,
+			'preload_sizes' => afoideli_ps_sizes()['piece'],
 			'hidden'      => ! afoideli_family_published( $record ),
 			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {
 				return afoideli_ps_structured_data( $model, $description, $canonical, $picture );

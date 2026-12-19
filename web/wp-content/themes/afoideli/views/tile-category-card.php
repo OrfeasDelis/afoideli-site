@@ -25,6 +25,7 @@ $afoideli_tiles_box = $afoideli_tiles_k ? 'ad-media--1x1' . ( $afoideli_tiles_ca
 		echo '<div class="ad-media ' . esc_attr( $afoideli_tiles_box ) . ' ad-media--empty"><span class="ad-media__msg">' . esc_html( $afoideli_tiles_l['pending'] ) . '</span></div>';
 	} else {
 		echo '<div class="ad-media ' . esc_attr( $afoideli_tiles_box ) . '"><img src="' . esc_url( $afoideli_tiles_pic['url'] ) . '"';
+		echo afoideli_family_srcset_attrs( $afoideli_tiles_pic['url'], $afoideli_tiles_pic['width'], afoideli_tiles_sizes(), ! $afoideli_tiles_eager ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 		if ( $afoideli_tiles_pic['width'] > 0 && $afoideli_tiles_pic['height'] > 0 ) {
 			echo ' width="' . esc_attr( (string) $afoideli_tiles_pic['width'] ) . '" height="' . esc_attr( (string) $afoideli_tiles_pic['height'] ) . '"';
 		}

@@ -225,6 +225,25 @@ At a request: the product's record (one read), its collection's and its maker's 
 
 The page depends on the address's finish (`fin`) only for its opening state; its canonical address is one. The import empties the object cache. Nothing personal enters the page.
 
+### Pictures (D-121)
+
+Every picture of the store is printed with `srcset` (its widths of `inc/pictures.json` and itself) and the `sizes` of
+its slot, by the base's `afoideli_family_srcset_attrs()`; `src`, `width`, `height`, `alt`, the frames and the crops are
+as before. The first picture loads at once (`fetchpriority="high"`, its `sizes` without `auto`); every other is lazy,
+its `sizes` led by `auto`. A swatch named by its path alone, whose width the record does not give, asks for the widths
+every picture has (320 and 640) and the picture itself. The `sizes` below are written in `afoideli_tpr_sizes()` (`inc/tap-product.php`); the widths drawn were
+measured in Chrome at 390, 768 and 1440 px on `/products/zucchetti-veloce-zve5804/` on 18 December 2026 (a sweep from 320 to 1920 px holds every
+`sizes` within 2% under and 2% over what is drawn, but a fixed small size, which is a ceiling).
+
+| Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
+| --- | --- | --- |
+| The product (`.tp-product`); the head's preload | 297 / 294 / 590 | `(max-width: 760px) calc(82vw - 23px), (max-width: 1050px) calc(38.1vw + 2px), (max-width: 1555px) calc(41.1vw - 1px), 637px` |
+| A finish's disc (`.tp-disc`), a swatch | 47 / 47 / 46 | `64px` |
+| A shape of the table (`.tp-shape`) | not shown on this page | `96px` |
+| The collection's room (`.tp-room`) | 354 / 349 / 756 | `(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 45.6vw, (max-width: 1555px) calc(52.5vw + 1px), 817px` |
+
+A finish's photograph carries `data-photo-srcset`, the product's own `data-general-srcset`, and the frame `.tp-product` its slot's `data-sizes`; the script sets them with the picture. The comparison's swatches, which the script draws, show the swatch itself, as before.
+
 ### Budgets and tests
 
 The page type's budgets (`config/budgets.json`, `product`): 300,000 B of HTML, 75,000 B gzip, 4 queries that read a record, 60 queries. Measured on 18 December 2026 with
