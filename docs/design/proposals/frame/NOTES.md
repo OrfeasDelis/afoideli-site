@@ -10,9 +10,13 @@ Orfeas then asked for products from different collections and brands with finish
 
 In the fifth pass Orfeas asked for “just plug and play with different materials”, including cutouts for individual tiles. He requested browsing by category or feel, a family gallery below the hero and “Είδη Υγιεινής” as the opening category.
 
+Orfeas asked to “Take the brand section of the home page and the brand page itself from the previous website design” and said “i liked the rolling brand ribbon better.”
+
+Start at the [homepage ribbon](http://localhost:3205/proposals/frame/#partners). Choose a maker directly or open [All brands](http://localhost:3205/proposals/frame/#brands). The A–Z directory and maker pages follow [the directory design](https://github.com/OrfeasDelis/afoideli-site/pull/75) and [brand profiles](https://github.com/OrfeasDelis/afoideli-site/pull/77). The 22 bilingual introductions match [the approved copy](https://github.com/OrfeasDelis/afoideli-site/pull/78). Try [Florim](http://localhost:3205/proposals/frame/#brands/florim) and [Ceramica Cielo](http://localhost:3205/proposals/frame/#brands/ceramica-cielo).
+
 Open [Material pairings](http://localhost:3205/proposals/frame/en.html#pairings), choose Add material and try “copper” or “χαλκός”. The mixer appears in that finish. Add a SensiTerre tile, drag it over the marble and change its colour. Expand the board to compare the edges against the surface below.
 
-This revision uses the theme's original Manrope, paper and ink colours, two original wordmarks, manufacturer imagery and the product-only plus. It keeps eight sample collections, with six category entry points and 25 brands in the index.
+This revision uses the theme's original Manrope, paper and ink colours, two original wordmarks, manufacturer imagery and the product-only plus. The material board has eight configurable collections across six families. The separate brand directory covers 25 names.
 
 Run `npm run preview`, then open [/proposals/frame/](http://localhost:3205/proposals/frame/) or [the English version](http://localhost:3205/proposals/frame/en.html). The standard WordPress preview still shows the existing theme. The separate private preview mirrors the image files locally.
 
@@ -22,7 +26,9 @@ Run `npm run preview`, then open [/proposals/frame/](http://localhost:3205/propo
 
 ![Phone, English](screens/phone-en.jpg)
 
-![Basin and cabinet, English](screens/itaca-en.jpg)
+![Directory and Ares preview, Greek](screens/brands-el.jpg)
+
+![Florim and its collection gallery, Greek](screens/florim-el.jpg)
 
 ![SensiTerre over Lunaris with Itaca and Nostromo, English](screens/studio-en.jpg)
 
@@ -30,7 +36,6 @@ Run `npm run preview`, then open [/proposals/frame/](http://localhost:3205/propo
 
 ![Choose by material, colour, brand or saved finish, English](screens/picker-en.jpg)
 
-![Compare material boards, English](screens/boards-en.jpg)
 
 ## 2. The visitor
 
@@ -49,7 +54,9 @@ Someone furnishing a bathroom can begin with a category, select a look or instal
 | Material pairings | How do these products look together? | Drag and resize material samples, tile faces and tap cutouts. Overlap, reorder and duplicate them on either board. Edit finishes in place or in the expanded view. The product records supply the choices. Each copy owns its finish pins. Compare, save or prepare a quote | Leave the collection photo in place with a note where finish photography is missing. Label simulated tap finishes. An empty board offers the catalogue. A visual pairing makes no claim of installation compatibility | Sticky work surface with size, movement, stacking and copy controls. Expand for a larger canvas and a finish drawer |
 | Layout | Can I rearrange one object without disturbing the rest? | Each layer has its own size, position and stacking order. The basin and cabinet are separate layers belonging to one product. A and B store their layouts in this browser. Undo and redo retain up to 50 actions per board during this session | Earlier local boards retain product selections and pins and receive a starting layout. Arrange distributes items on a grid | The same relative positions and proportions are used at every size |
 | Material picker | How can I compare finishes? | Search across finish options, colours, product names and brands in Greek or English. Narrow by category or saved variants. Each result adds the pictured choice. Add another creates a copy. Replace and Remove target the selected instance | Explain empty results and offer a reset | Six family filters above a two-column image grid |
-| Brands | Do you work with this maker? | Six logos from the theme, an expandable searchable A–Z list from home.brands and the brand records | Eight names link to a preview collection. The other seventeen open a named information draft | Two rows of logos and a single list |
+| Homepage brands | Do you work with this maker? | A continuous ribbon on paper follows the editorial order from home.brands, followed by the remaining partners. The marks come from the theme. Each opens its profile. All brands opens the directory | Set names in Manrope when artwork is absent. Ceràmica Ferrés, Quadro and Nicolazzi open named enquiries | Swipe to browse, or pause. With reduced motion all marks form a still grid |
+| All brands | What does each maker offer? | The alphabetical directory opens with Cielo’s Ares. Hover or focus to change the preview. Switch to a photographic grid or filter by category and name | A search with no matches offers a reset. Names without a profile still offer an enquiry | The preview moves above the search and index |
+| Brand profile | What defines this brand? | A short introduction beside a manually controlled gallery leads to the available collections. Search, switch views, choose a look or filter by family as appropriate for each maker | Single collections use the lead image alone. Eight supported ranges open their product pages. Other collections open a photo and a named enquiry | The introduction precedes the gallery. Browse by swipe or arrows |
 | Showrooms and footer | Where can I see the materials? | Both records under content/showrooms, with name, address, maps, phones, email and hours. Photographs from the theme | Omit unavailable fields in a build | Equal sections, one per showroom, with opening hours disclosures |
 | Saved list and contact | Can I bring the same choices to a conversation? | Browser-local list with optional project name. Reopen, remove, copy, print, or start a draft. General contact and showroom visits do not inherit the list | Empty list links to collections. A copy action is available without a mail client | Full-width native dialog |
 
@@ -68,12 +75,12 @@ Someone furnishing a bathroom can begin with a category, select a look or instal
 
 ## 4. Search and answers
 
-The page has one visually hidden H1 naming Afoi Deli, tiles, bathrooms, kitchens and Athens. The home sequence is H2 category name, H2 Categories with H3 product family names, H2 Material pairings, H2 Brands and H2 Showrooms with H3 Peristeri and Kolonaki. In the detail state the active collection H2, optional room gallery H3 and More collections H2 take the place of the home sections. Dialogs have accessible names.
+The page has one visually hidden H1 naming Afoi Deli, tiles, bathrooms, kitchens and Athens. The home sequence is H2 category name, H2 Categories with H3 product family names, H2 Material pairings, H2 Brands and H2 Showrooms with H3 Peristeri and Kolonaki. In the detail state the active collection H2, optional room gallery H3 and More collections H2 take the place of the home sections. The directory and each individual maker have their own H1. Collections appear beneath a profile H2 when there are several. Dialogs have accessible names.
 
 | Question | Answer location and record | Present before JavaScript? | Missing answer |
 | --- | --- | --- | --- |
 | What can I browse? | Category slides and menu using navigation categories and sample product attributes | Yes, with interactive filtering | Offer a category enquiry where needed |
-| Who makes it? | Brand index, card and product heading, from brand and name | Yes | Omit the record |
+| Who makes it? | Homepage links, directory, maker profiles, cards and product headings | The homepage links and templates are present. Brand routes require script in this proposal | Show the name or a named enquiry |
 | Which combinations did I like? | Material boards from the product finish options and local product keys | The products and options are in HTML. The board and comparison need script | Use validated defaults if local choices cannot be read |
 | Which finishes and sizes are valid? | Finish groups, gallery thumbnails and format table from the product or collection | Yes, in the HTML. Routing, active state and constraints need script | Suppress unavailable combinations |
 | Can I see that exact combination? | Product gallery, images linked to variants and sample labels | Original images and labels are in HTML. Active images change with script | Distinguish sample from product photo. Label the illustrated Nostromo finishes |
@@ -87,6 +94,10 @@ Both documents are noindex. The small catalogue uses fragments, local search and
 
 ## 5. What changed and why
 
+The ribbon keeps the light background, Brands heading and All brands link from the previous homepage. It moves at one mark every 5.8 seconds and pauses on hover or keyboard focus. A visitor can stop it with the pause button. Only one copy of each link is in the keyboard order. Movement stops offscreen.
+
+The earlier directory and profile templates are isolated from the board. Only the active view is mounted. A maker’s images load when that view is opened. The menu and footer point to the directory. Browser Back preserves filter choices and the position in the directory or homepage. Profile photos and filters travel with the language link.
+
 The first screen introduces one category at a time. A centred wordmark keeps browsing and project controls in predictable positions. The first gallery offers six product families. The menu groups browsing under Category and Feel. Detailed collection and installation choices appear inside the relevant category. The tap page keeps the selected finish visible as catalogues grow. Room captions distinguish installation examples from the chosen article. A visitor can place any number of copies of a product on the same board and give each copy its own configuration.
 
 - Opening or configuring a product page leaves both boards alone until the visitor chooses Add or Add another. Opening the product from the board restores its exact choices.
@@ -95,7 +106,7 @@ The first screen introduces one category at a time. A centred wordmark keeps bro
 - The board reuses product options and checks valid references, including the Lunaris surface and size restriction. Itaca has independent basin and cabinet pins. Pins apply to suggested palettes and shuffling. A visitor can still change a pinned material directly.
 - Drag a sample to bring it forward. The lower right handle changes its size proportionally. Use the layer controls for the front or back and the direction pad to reach a precise spot. The keyboard offers arrows for movement, plus and minus for size and square brackets for stacking. The transparent areas around a tap let visitors reach underlying materials.
 - The initial composition combines a Lunaris tile, two Itaca samples and a Nostromo mixer. Adding an item looks for open space. Duplication places a copy near the original. Arrange and Undo let a visitor temporarily separate a complicated overlap. Sand, Olive and Graphite suggest finishes for the current products.
-- Saving and preparing a quote keep different configurations of the same product distinct and list an identical configuration only once. Editing the board later leaves those saved choices intact. The board quote action includes only that board's products. The brand directory shows a result count only during a search.
+- Saving and preparing a quote keep different configurations of the same product distinct and list an identical configuration only once. Editing the board later leaves those saved choices intact. The board quote action includes only that board's products. The directory shows a result count only when searching or filtering.
 
 | Greek | English |
 | --- | --- |
@@ -130,7 +141,9 @@ The first screen introduces one category at a time. A centred wordmark keeps bro
 | Η φωτογραφία δείχνει τη συλλογή και παραμένει ίδια σε όλα τα φινιρίσματα. | The collection photo stays the same for every finish. |
 | Ματ · Γυαλιστερό · Φωτογραφία συλλογής | Matt · Polished · Collection photo |
 | Άμμος · Ελιά · Γραφίτης | Sand · Olive · Graphite |
-| Brands · Ευρετήριο A–Z · Αναζήτηση brand · Ερώτηση | Brands · Index A–Z · Search brands · Ask |
+| Brands · Όλα τα brands · Αναζήτηση brand · Ευρετήριο Α–Ζ | Brands · All brands · Search brands · A–Z index |
+| Παύση κίνησης · Συνέχιση κίνησης · Ρωτήστε μας | Pause motion · Resume motion · Ask us |
+| Αναζήτηση συλλογής · Όλες οι όψεις · Περισσότερες συλλογές | Search collections · All looks · More collections |
 | Συλλογές · Όλες · Πλακάκια · Είδη Υγιεινής · Μπαταρίες · Κουζίνες · Wellness · Καλοριφέρ | Collections · All · Tiles · Sanitary ware · Taps · Kitchens · Wellness · Radiators |
 | Πλέγμα · Σειρές · Άλλες συλλογές | Grid view · List view · More collections |
 | Συνδυασμοί υλικών | Material pairings |
@@ -153,6 +166,7 @@ Afoi Deli would choose the featured categories, their order, focal points, produ
 This is an isolated alternative to the frame lock. No lock is changed or approved by this branch.
 
 - The frame and home sections in D-119, D-120 and D-124 would need review for the centred logo, icon placement, manual category carousel, family gallery, compact menu, reduced collection set, brand index, materials and consolidated showroom footer. Core WordPress directories and services stay unchanged.
+- D-124 replaced the moving track with six static partners. This pass restores the earlier motion at the owner’s request while keeping the later section heading and directory link. The brand files from the earlier proposals remain unchanged.
 - The proposal uses the original Manrope files from 300 to 700, the theme's display tracking and its paper, secondary paper, charcoal, muted, line and image-background values. The previous heading font is removed. It retains experimental section spacing, image proportions, circular carousel controls, sample shadows and a shaded material surface.
 - D-125 remains in force for saving. The board saves each configured product separately. Collection cards remain free of save actions. The prototype uses an isolated storage key and copy/print instead of the full grouping and share workflow. It does not import the existing website list.
 - The separate search, tile, tap, sanitary and product templates stay untouched. Compact in-page selectors test an alternative to navigating among all their pages. The demo uses a draft email in place of server submission. The saved project name and draft stay with the browser until a visitor chooses to share them.
@@ -164,10 +178,12 @@ This is an isolated alternative to the frame lock. No lock is changed or approve
 
 ## 9. Not checked
 
-The prototype was reviewed in Chromium at 350, 390, 768 and 1440 CSS pixel layout widths. Checks included the full-height opening, Greek and English paths, marble and mounting filters, Lunaris size restriction and room navigation, SensiTerre keyboard gallery, both tap selectors, language change after choosing chrome, pinning a finish, switching presets, comparing boards, saving three products and a named brand draft. The phone and desktop home screenshots combine viewport captures with eager image loading and a fixed opener height of 844 and 900 pixels respectively. Both documents have unique IDs and matching local links. This pass also covered adding all eight collections, finding Zucchetti by brand, adding a saved variant to the second board, different tap finishes across A and B, cabinet and basin editing, changing the kitchen door, changing Yoku and Terre, preserving a pin through both preset and shuffle, replacing a mixer with Florim, removing and undoing, clearing and restoring a board, reloading local selections, and checking a five-product quote draft against the chosen references. The private preview includes the 77 original assets, three door details and the local chrome tap cutout.
+The prototype was reviewed in Chromium at 350, 390, 768 and 1440 CSS pixel layout widths. Checks included the full-height opening, Greek and English paths, marble and mounting filters, Lunaris size restriction and room navigation, SensiTerre keyboard gallery, both tap selectors, language change after choosing chrome, pinning a finish, switching presets, comparing boards, saving three products and a named brand draft. The phone and desktop home screenshots combine viewport captures with eager image loading and a fixed opener height of 844 and 900 pixels respectively. Both documents have unique IDs and matching local links. This pass also covered adding all eight collections, finding Zucchetti by brand, adding a saved variant to the second board, different tap finishes across A and B, cabinet and basin editing, changing the kitchen door, changing Yoku and Terre, preserving a pin through both preset and shuffle, replacing a mixer with Florim, removing and undoing, clearing and restoring a board, reloading local selections, and checking a five-product quote draft against the chosen references. The preview includes the original product assets, three door details, the local chrome tap cutout and the earlier brand imagery.
 
 The freeform board was tested with pointer drags, corner resizing, front and back actions, keyboard movement, grid arrangement, undo and redo, full-screen controls, tap cutouts, duplicate finish changes, board switching, previous board migration, reloading, language changes and replacement of one copy with a two-sample Itaca. Two Octo X finishes gave distinct references in the saved list and quote draft. The 36 Lunaris references and all three preset assignments were checked against both language versions.
 
 The fifth pass included the Greek opening slide, the family gallery, both menu tabs, all six aesthetic paths, retaining Wood when changing an Itaca finish, Greek and English copper searches, category filtering, the saved picker, finish controls for all eight examples, comparison, both Cubo finishes, dragging and reloading the tile, and its enlarged editor. The homepage captures loaded without missing images in both languages.
+
+The sixth pass checked the two homepage links, pause, Back, the A–Z directory, category filtering, the gallery, switching language, all 22 profile openings in both languages, Florim pagination and search, the SensiTerre product link, the Earthtech information draft, and Cielo furniture filtering. The earlier collections outside the configurator have 172 photographic previews. The homepage screenshots hold the strip still to capture the first marks. The HTML checks covered image files, responsive variants, unique IDs and internal links in both languages.
 
 Physical touch devices, Safari, Firefox, assistive technology, a full keyboard and reduced-motion review, printing, external mail clients, every possible combination, disabled scripting, remote image delivery from the GitHub version and production performance remain unverified. No email was sent. The existing WordPress theme, data, scripts, locks and production site are unchanged.

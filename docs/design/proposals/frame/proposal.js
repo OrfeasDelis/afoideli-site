@@ -202,7 +202,7 @@
     if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.6) slideBy(dx<0?1:-1);
     startTouch=null;
   });
-  const updateHeader = () => header.classList.toggle('solid',!!active||document.body.classList.contains('category')||scrollY>45);
+  const updateHeader = () => header.classList.toggle('solid',!!active||document.body.matches('.category,.brand-page')||scrollY>45);
   addEventListener('scroll',updateHeader,{passive:true});
   const languageLinks=()=>all('a.lang').forEach(a=>a.hash=location.hash);
   // A branch link carries the browsing context through configuration and language changes.
@@ -269,6 +269,17 @@
     const step=stepFor(c,kind), crumbs=$('.crumbs',p);
     all('[data-trail]',crumbs).forEach(n=>n.remove());
     context='';
+    if(kind?.startsWith('brand-')){
+      const path='brands/'+kind.slice(6);
+      if(brandPages.has(path)){
+        const link=el('a',text('h1',brandPages.get(path).content)),separator=el('span','/');
+        link.dataset.trail=separator.dataset.trail='';
+        link.href='#'+path;
+        crumbs.lastChild.before(link,separator);
+        context='/'+kind;
+        return;
+      }
+    }
     if(kind?.startsWith('feel-')){
       const look=all('#feel [data-look]').find(a=>a.dataset.look===kind.slice(5));
       if(look){
@@ -292,34 +303,639 @@
     }
   }
   for(const tab of all('[data-menu]'))tab.addEventListener('click',()=>selectMenu(tab.dataset.menu));
-  const brandToggle=$('[data-brand-toggle]'),brandQuery=$('#brand-query');
-  function showIndex(show) {
-    brandToggle.setAttribute('aria-expanded',String(show));
-    $('#brand-directory').hidden=!show;
+  // A single accessible list, with one visual repeat on either side for continuous scrolling.
+  function rollingBrands(){
+    const rail=$('.ribbon'), line=$('ul',rail), toggle=$('.ribbon-toggle');
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let paused=false, inside=false, hovering=false, touched=false, frame, last, position=0;
+    let resumeAfter=0, width=0;
+    const copies=[];
+    for(const side of ['before','after']){
+      const copy=line.cloneNode(true);
+      copy.setAttribute('aria-hidden','true');
+      for(const link of all('a,button',copy))link.tabIndex=-1;
+      copies.push(copy);
+      line[side](copy);
+    }
+    function sync(){
+      width=line.offsetWidth;
+      if(reduced.matches||!width){
+        position=0;
+      }else{
+        position=width+(rail.scrollLeft%width+width)%width;
+      }
+      rail.scrollLeft=position;
+    }
+    function tick(now){
+      if(now<resumeAfter){
+        last=now;
+        frame=requestAnimationFrame(tick);
+        return;
+      }
+      if(now-last>140)position=rail.scrollLeft;
+      const elapsed=Math.min(60,now-last);
+      last=now;
+      position+=width*elapsed/(5800*line.children.length);
+      if(position>=2*width)position-=width;
+      rail.scrollLeft=position;
+      frame=requestAnimationFrame(tick);
+    }
+    function run(){
+      cancelAnimationFrame(frame);
+      if(!inside||paused||touched||hovering||reduced.matches||rail.matches(':focus-within')||document.hidden)return;
+      last=performance.now();
+      position=rail.scrollLeft;
+      frame=requestAnimationFrame(tick);
+    }
+    function layout(){
+      toggle.hidden=reduced.matches;
+      for(const copy of copies)copy.hidden=reduced.matches;
+      sync();
+      run();
+    }
+    toggle.onclick=()=>{
+      paused=!paused;
+      toggle.dataset.paused=paused;
+      toggle.title=paused?t('Συνέχιση κίνησης','Resume motion'):t('Παύση κίνησης','Pause motion');
+      toggle.setAttribute('aria-label',toggle.title);
+      run();
+    };
+    toggle.title=toggle.getAttribute('aria-label');
+    rail.addEventListener('pointerenter',e=>{hovering=e.pointerType==='mouse';run()});
+    rail.addEventListener('pointerleave',()=>{hovering=false;run()});
+    rail.addEventListener('touchstart',()=>{touched=true;run()},{passive:true});
+    function resume(){
+      touched=false;
+      resumeAfter=performance.now()+2200;
+      run();
+    }
+    rail.addEventListener('touchend',resume,{passive:true});
+    rail.addEventListener('touchcancel',resume,{passive:true});
+    rail.addEventListener('scroll',()=>{
+      if(!width||reduced.matches)return;
+      if(rail.scrollLeft>=2*width||rail.scrollLeft<width-1)sync();
+      if(Math.abs(rail.scrollLeft-position)>2)position=rail.scrollLeft;
+    },{passive:true});
+    rail.addEventListener('focusin',e=>{
+      run();
+      if(!reduced.matches&&line.contains(e.target))e.target.scrollIntoView({block:'nearest',inline:'nearest'});
+    });
+    rail.addEventListener('focusout',()=>queueMicrotask(run));
+    reduced.addEventListener('change',layout);
+    new ResizeObserver(layout).observe(line);
+    document.addEventListener('visibilitychange',run);
+    new IntersectionObserver(([entry])=>{inside=entry.isIntersecting;run()}).observe(rail);
+    layout();
   }
-  brandToggle.addEventListener('click',()=>{
-    const expand=$('#brand-directory').hidden;
-    showIndex(expand);
-    if(expand)brandQuery.focus({preventScroll:true});
+  rollingBrands();
+
+  // Mount only the selected directory or maker. Other photographs stay inert in templates.
+  const brandContent=$('#brand-content');
+  const brandPages=new Map(all('template[data-brands]').map(n=>[n.dataset.brands,n]));
+  const sceneViewer=$('#brand-scene');
+  const brandState=()=>new URLSearchParams(location.hash.split('?')[1]||'');
+  let brandEvents;
+  function showCollection(link){
+    const photograph=$('img',link);
+    const title=text('.maker-caption .type-body,h3',link);
+    const brand=text('.maker-identity h1',brandContent);
+    Object.assign($('img',sceneViewer),{src:photograph.src,alt:photograph.alt});
+    $('p',sceneViewer).textContent=brand;
+    $('h2',sceneViewer).textContent=title;
+    $('[data-ask]',sceneViewer).dataset.brand=brand+' · '+title;
+    openPanel('brand-scene');
+  }
+  brandContent.addEventListener('click',e=>{
+    const link=e.target.closest('a[data-scene]');
+    if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+    e.preventDefault();
+    e.stopPropagation();
+    showCollection(link);
   });
-  brandQuery.addEventListener('input',()=>{
-    const q=normalize(brandQuery.value);
-    const rows=all('.brand-row');
-    for(const row of rows)row.hidden=!normalize(row.dataset.brandName).includes(q);
-    const count=rows.filter(r=>!r.hidden).length;
-    $('#brand-status').textContent=!q?'':count?count+' brand'+(count===1?'':'s'):t('Δεν βρέθηκε brand','No matching brands');
-  });
+  function brandRoute(path){
+    brandEvents?.abort();
+    brandContent.replaceChildren();
+    const isBrands=path==='brands'||path.startsWith('brands/');
+    document.body.classList.toggle('brand-page',isBrands);
+    brandContent.hidden=!isBrands;
+    if(!isBrands)return false;
+    const key=brandPages.has(path)?path:'brands';
+    const page=brandPages.get(key).content.cloneNode(true);
+    brandEvents=new AbortController();
+    brandContent.append(page);
+    const root=brandContent.firstElementChild;
+    const name=$('h1',root);
+    document.title=name.textContent+' | '+baseTitle.split(' · ')[0];
+    const scene=brandState().get('collection');
+    if(key==='brands')brandDirectory(root,brandEvents.signal);
+    else makerProfile(root,key);
+    scrollTo(0,0);
+    name.tabIndex=-1;
+    name.focus({preventScroll:true});
+    const link=scene&&all('a[data-scene]',root).find(a=>a.dataset.scene===scene);
+    if(link){
+      const params=brandState();
+      params.delete('collection');
+      history.replaceState(null,'','#'+key+(params.size?'?'+params:''));
+      showCollection(link);
+    }
+    return true;
+  }
+
+
+  function brandDirectory(root,signal){
+    const find = (selector) => root.querySelector(selector);
+    const rows = [...find("#maker-list").children];
+    const initial = find("[data-preview]");
+    const stage = find(".makers-stage");
+    const frame = find(".makers-frame");
+    const feature = find(".makers-feature");
+    const sizes = frame.querySelector("img").sizes;
+    const steps = find(".makers-step");
+    const views = find(".makers-views");
+    const input = find("#maker-query");
+    const erase = find(".makers-search button");
+    const toggle = find(".makers-filter");
+    const options = find(".makers-options");
+    const boxes = [...options.querySelectorAll("input")];
+    const chips = find(".makers-chips");
+    const clear = find('[value="clear"]');
+    const empty = find(".makers-empty");
+    const status = find(".makers-status");
+    const mobile = matchMedia("(max-width: 760px)");
+    const fold = (s) => s.normalize("NFD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    const name = (row) => row.querySelector(".makers-name").textContent;
+    let visible = [];
+    let active = initial;
+    let hover;
+    let pending;
+    let typing = false;
+
+    // A missing file never strands a link, leaves a broken logo or changes a card’s size.
+    function missing(image) {
+      if (image.matches(".makers-mark")) {
+        image.nextElementSibling.classList.remove("ad-sr");
+        image.remove();
+      } else if (image.closest(".makers-frame, .makers-shot")) {
+        image.hidden = true;
+        if (!image.nextElementSibling) image.after(find("#maker-pending").content.cloneNode(true));
+      }
+    }
+    root.addEventListener("error", (e) => { if (e.target instanceof HTMLImageElement) missing(e.target); }, true);
+    for (const img of root.querySelectorAll("img")) if (img.complete && !img.naturalWidth) missing(img);
+
+    // Commit photo, caption, wordmark and link together, even after rapid pointer movement.
+    function preview(row, announce = false) {
+      clearTimeout(hover);
+      if (!row || row === active || stage.hidden) return;
+      active.removeAttribute("data-preview");
+      active = row;
+      row.setAttribute("data-preview", "");
+      const image = row.querySelector(".makers-shot img").cloneNode();
+      image.hidden = false;
+      image.sizes = sizes;
+      image.loading = "eager";
+      pending = image;
+      const credit = row.querySelector("template").content.firstElementChild.cloneNode(true);
+      function show() {
+        if (pending !== image) return;
+        const previous = frame.lastElementChild;
+        if (previous instanceof HTMLImageElement && image.naturalWidth &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          previous.alt = "";
+          frame.replaceChildren(previous, image);
+          const discard = () => previous.remove();
+          image.addEventListener("animationend", discard, { once: true });
+          image.addEventListener("animationcancel", discard, { once: true });
+        } else {
+          frame.replaceChildren(image);
+        }
+        feature.setAttribute("href", row.querySelector("a").getAttribute("href"));
+        feature.querySelector(".makers-credit").replaceWith(credit);
+        if (announce) find(".makers-stage [role=status]").textContent =
+          name(row) + " · " + credit.querySelector(".makers-work").textContent;
+      }
+      image.decode().then(show, () => {
+        if (pending !== image) return;
+        show();
+        missing(image);
+      });
+    }
+
+    function step(direction) {
+      const n = visible.length;
+      if (n > 1) preview(visible[(visible.indexOf(active) + direction + n) % n], true);
+    }
+    for (const button of steps.children) button.onclick = () => step(Number(button.value));
+    stage.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        step(e.key === "ArrowRight" ? 1 : -1);
+      }
+    });
+    let start;
+    frame.addEventListener("pointerdown", (e) => {
+      if (e.isPrimary && e.pointerType === "touch") start = e.clientX;
+    });
+    frame.addEventListener("pointercancel", () => { start = undefined; });
+    frame.addEventListener("pointerup", (e) => {
+      if (start !== undefined && Math.abs(e.clientX - start) > 40) {
+        step(e.clientX < start ? 1 : -1);
+        // A horizontal swipe must not also open the maker.
+        const suppress = (click) => click.preventDefault();
+        frame.addEventListener("click", suppress, { once: true });
+        setTimeout(() => frame.removeEventListener("click", suppress), 350);
+      }
+      start = undefined;
+    });
+    for (const row of rows) {
+      const link = row.querySelector("a");
+      if (!link) continue;
+      link.addEventListener("pointerenter", (e) => {
+        if (!mobile.matches && e.pointerType === "mouse" && !stage.hidden) {
+          clearTimeout(hover);
+          hover = setTimeout(() => preview(row), 110);
+        }
+      });
+      link.addEventListener("pointerleave", () => clearTimeout(hover));
+      link.addEventListener("focus", () => { if (!mobile.matches) preview(row); });
+    }
+
+    // Local fragment state keeps filters out of canonical URLs. Both language links
+    // use the same category IDs. A typing burst takes a single history entry.
+    function state() {
+      const params = new URLSearchParams();
+      if (root.dataset.view === "gallery") params.set("view", "gallery");
+      if (input.value) params.set("q", input.value);
+      for (const box of boxes) if (box.checked) params.append("category", box.value);
+      return "#brands" + (params.size ? "?" + params : "");
+    }
+    function update(mode = "push") {
+      clearTimeout(hover);
+      const gallery = root.dataset.view === "gallery";
+      for (const button of views.children) button.setAttribute("aria-pressed", button.value === root.dataset.view);
+      const query = fold(input.value);
+      erase.hidden = !input.value;
+      input.parentElement.classList.toggle("has-text", !erase.hidden);
+      const picked = boxes.filter((box) => box.checked);
+      let last = "";
+      let count = 0;
+      for (const row of rows) {
+        const match = !picked.length || picked.some((box) => row.dataset.kinds.split(" ").includes(box.value));
+        row.hidden = !match || !fold(name(row)).includes(query);
+        if (row.hidden) continue;
+        const letter = name(row)[0];
+        row.querySelector(".makers-letter").textContent = last === letter ? "" : letter;
+        last = letter;
+        count++;
+      }
+      visible = rows.filter((row) => !row.hidden && row.querySelector("a"));
+      stage.hidden = gallery || !visible.length;
+      steps.hidden = visible.length < 2;
+      if (!visible.includes(active) || (!query && !picked.length && mode === "restore")) {
+        preview(visible.includes(initial) ? initial : visible[0]);
+      }
+      // Announce matches while filtering, leaving the directory heading and initial status clear.
+      status.textContent = query || picked.length ? count + (count === 1 ? " brand" : " brands") : "";
+      empty.hidden = count > 0;
+      clear.disabled = !picked.length;
+      toggle.querySelector("span").hidden = !picked.length;
+      toggle.querySelector("span").textContent = picked.length;
+      for (const old of chips.querySelectorAll("button")) old.remove();
+      chips.hidden = !picked.length;
+      for (const box of picked) {
+        const chip = chips.querySelector("template").content.firstElementChild.cloneNode(true);
+        chip.querySelector("span").textContent = box.nextElementSibling.textContent;
+        chip.setAttribute("aria-label", clear.textContent + " · " + chip.textContent);
+        chip.onclick = () => { box.checked = false; update(); toggle.focus({ preventScroll: true }); };
+        chips.append(chip);
+      }
+      if (!options.hidden) popover(true);
+      const hash = state();
+      if (mode !== "restore" && location.hash !== hash) {
+        const method = mode === "type" && typing ? "replaceState" : "pushState";
+        history[method](null, "", location.pathname + location.search + hash);
+      }
+      languageLinks();
+      typing = mode === "type";
+    }
+
+    function popover(open, focus = false) {
+      toggle.setAttribute("aria-expanded", open);
+      options.hidden = !open;
+      if (open) {
+        options.style.removeProperty("max-height");
+        const rect = toggle.getBoundingClientRect();
+        const above = rect.top - header.offsetHeight;
+        const below = window.innerHeight - rect.bottom;
+        const up = below < options.offsetHeight + 16 && above > below;
+        options.classList.toggle("above", up);
+        options.style.maxHeight = Math.min(430, (up ? above : below) - 16) + "px";
+      } else {
+        options.style.removeProperty("max-height");
+        if (focus) toggle.focus();
+      }
+    }
+    toggle.onclick = () => popover(options.hidden);
+    find('[value="done"]').onclick = () => popover(false, true);
+    options.onchange = () => update();
+    clear.onclick = () => {
+      for (const box of boxes) box.checked = false;
+      update();
+      find('[value="done"]').focus();
+    };
+    function dismiss(e) {
+      if (!options.hidden && !options.contains(e.target) && !toggle.contains(e.target)) popover(false);
+    }
+    document.addEventListener("pointerdown", dismiss, {signal});
+    document.addEventListener("focusin", dismiss, {signal});
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !options.hidden) popover(false, true);
+    }, {signal});
+    function reposition() { if (!options.hidden) popover(true); }
+    window.addEventListener("resize", reposition, {signal});
+    window.addEventListener("scroll", reposition, { passive: true, signal });
+
+    erase.onclick = () => { input.value = ""; update(); input.focus(); };
+    input.oninput = () => update("type");
+    input.onblur = () => { typing = false; };
+    find(".makers-empty button").onclick = () => {
+      for (const box of boxes) box.checked = false;
+      erase.click();
+    };
+    root.addEventListener("keydown", (e) => {
+      const from = e.target.closest("li");
+      if (e.target !== input && !from) return;
+      if (e.target.closest(".makers-enquiry"))return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        erase.click();
+      } else if (e.key === "Enter" && e.target === input && !e.isComposing) {
+        if (input.value.trim()) visible[0]?.querySelector("a").click();
+      } else if (visible.length && ["ArrowUp", "ArrowDown"].includes(e.key)) {
+        e.preventDefault();
+        const i = from ? visible.indexOf(from) : e.key === "ArrowUp" ? visible.length : -1;
+        const next = visible[i + (e.key === "ArrowUp" ? -1 : 1)];
+        (next ? next.querySelector("a") : input).focus();
+      }
+    });
+    for (const button of views.children) {
+      button.onclick = () => { root.dataset.view = button.value; update(); };
+    }
+
+    function restore() {
+      const params = brandState();
+      root.dataset.view = params.get("view") === "gallery" ? "gallery" : "index";
+      input.value = (params.get("q") || "").slice(0, input.maxLength);
+      for (const box of boxes) box.checked = params.getAll("category").includes(box.value);
+      popover(false);
+      update("restore");
+    }
+    signal.addEventListener("abort",()=>{clearTimeout(hover);pending=null});
+    views.hidden = find(".makers-tools").hidden = false;
+    restore();
+  }
+
+  function makerProfile(root,key){
+    const find = (selector) => root.querySelector(selector);
+    const all = (selector) => [...root.querySelectorAll(selector)];
+
+    function missing(image) {
+      if (!image.closest(".maker-photo, .maker-tile") || image.hidden) return;
+      image.hidden = true;
+      image.after(find("template").content.cloneNode(true));
+    }
+    root.addEventListener("error", (e) => {
+      if (e.target instanceof HTMLImageElement) missing(e.target);
+    }, true);
+    all("img").forEach((img) => { if (img.complete && !img.naturalWidth) missing(img); });
+
+    const range = find(".maker-range");
+    if (!range) return;
+    const rows = [...range.children];
+    const name = (row) => row.querySelector("h3").textContent;
+    const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
+    const alphabet = rows.slice().sort((a, b) => collator.compare(name(a), name(b)));
+    const fold = (s) => s.normalize("NFD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    const keys = new Map(rows.map((row) => [row, fold(row.textContent)]));
+    const size = 12;
+    const status = find(".maker-collections [role=status]");
+    const more = find(".maker-next");
+    const empty = find(".maker-empty");
+    const input = find(".maker-find input");
+    const erase = find(".maker-find button");
+    const look = find("select");
+    const categories = all(".maker-categories button");
+    const views = all(".maker-views button");
+    const stage = find(".maker-stage");
+    const slides = all(".maker-slide");
+    const arrows = find(".maker-arrows");
+    let kind = "";
+    let view = "gallery";
+    let limit = size;
+    let active = 0;
+    let matches = [];
+    let scenes = [];
+
+    function show(index, announce = true) {
+      active = index;
+      slides.forEach((slide, i) => {
+        slide.hidden = i !== index;
+      });
+      arrows.hidden = scenes.length < 2;
+      if (announce) {
+        stage.dataset.changed = "";
+        find(".maker-stage [role=status]").textContent = slides[index].textContent.trim();
+      }
+    }
+    function selectScenes(index = 0) {
+      scenes = slides.map((_, i) => i).filter((i) => !kind || slides[i].dataset.kind === kind);
+      if (!scenes.length) scenes = slides.map((_, i) => i);
+      show(scenes.includes(index) ? index : scenes[0], false);
+    }
+    function step(delta) {
+      const current = scenes.indexOf(active);
+      show(scenes[(current + delta + scenes.length) % scenes.length]);
+      remember();
+    }
+
+    for (const button of arrows.children) button.addEventListener("click", () => step(Number(button.value)));
+    stage.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      step(e.key === "ArrowRight" ? 1 : -1);
+      if (e.target.closest(".maker-slide")) slides[active].focus();
+    });
+    // One deliberate horizontal trackpad gesture advances one room. Leave page scrolling alone.
+    let distance = 0;
+    let lastWheel = 0;
+    let advanced = false;
+    stage.addEventListener("wheel", (e) => {
+      if (scenes.length < 2 || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      if (e.cancelable) e.preventDefault();
+      if (e.timeStamp - lastWheel > 180) {
+        distance = 0;
+        advanced = false;
+      }
+      lastWheel = e.timeStamp;
+      distance += e.deltaX * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? stage.clientWidth : 1);
+      if (!advanced && Math.abs(distance) >= 48) {
+        advanced = true;
+        const focused = document.activeElement.matches(".maker-slide");
+        step(Math.sign(distance));
+        if (focused) slides[active].focus({ preventScroll: true });
+      }
+    }, { passive: false });
+    let start;
+    stage.addEventListener("touchstart", (e) => {
+      start = e.touches.length === 1 && e.target.closest(".maker-photo") ? e.touches[0] : null;
+    }, { passive: true });
+    stage.addEventListener("touchcancel", () => { start = null; });
+    stage.addEventListener("touchend", (e) => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (e.cancelable) e.preventDefault();
+        step(dx < 0 ? 1 : -1);
+      }
+    }, { passive: false });
+
+    function mark(buttons, value) {
+      for (const button of buttons) {
+        button.setAttribute("aria-checked", String(button.value === value));
+        button.tabIndex = button.value === value ? 0 : -1;
+      }
+    }
+    function radio(buttons, choose) {
+      buttons.forEach((button, i) => {
+        button.addEventListener("click", () => { choose(button.value); update(); });
+        button.addEventListener("keydown", (e) => {
+          if (e.altKey || e.ctrlKey || e.metaKey) return;
+          const offset = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (!offset) return;
+          e.preventDefault();
+          const next = buttons[(i + offset + buttons.length) % buttons.length];
+          next.click();
+          next.focus();
+        });
+      });
+    }
+    function render() {
+      const query = fold(input?.value || "");
+      const sorted = view === "index" ? alphabet : rows;
+      if (range.dataset.view !== view) {
+        range.dataset.view = view;
+        if (sorted.some((row, i) => range.children[i] !== row)) range.replaceChildren(...sorted);
+      }
+      matches = sorted.filter((row) =>
+        (!kind || row.dataset.kind === kind) &&
+        (!look?.value || row.dataset.look === look.value) &&
+        keys.get(row).includes(query)
+      );
+      const visible = new Set(matches.slice(0, view === "index" ? matches.length : limit));
+      for (const row of rows) row.hidden = !visible.has(row);
+      if (erase) erase.hidden = !input.value;
+      if (empty) empty.hidden = matches.length > 0;
+      if (more) {
+        more.hidden = visible.size >= matches.length;
+        more.querySelector("span").textContent = visible.size + " / " + matches.length;
+      }
+      mark(categories, kind);
+      mark(views, view);
+      status.textContent = status.dataset.label + " · " + matches.length;
+    }
+
+    // The fragment preserves filters, view, picture and batch on Back and on language changes.
+    function remember() {
+      const params = new URLSearchParams();
+      if (kind) params.set("category", kind);
+      if (look?.value) params.set("look", look.value);
+      if (input?.value) params.set("q", input.value);
+      if (view === "index") params.set("view", view);
+      if (limit > size) params.set("show", limit);
+      if (active) params.set("photo", active);
+      const hash = "#" + key + (params.size ? "?" + params : "");
+      const path = location.pathname + location.search + hash;
+      if (location.href !== new URL(path, location.href).href) history.replaceState(history.state, "", path);
+      languageLinks();
+    }
+    function update() {
+      limit = size;
+      render();
+      remember();
+    }
+    function restore() {
+      const params = brandState();
+      kind = categories.find((button) => button.value === params.get("category"))?.value || "";
+      view = views.length && params.get("view") === "index" ? "index" : "gallery";
+      limit = Math.max(size, Math.min(rows.length, Math.floor(Number(params.get("show"))) || size));
+      if (input) input.value = (params.get("q") || "").slice(0, input.maxLength);
+      if (look) {
+        look.value = params.get("look") || "";
+        if (look.selectedIndex < 0) look.selectedIndex = 0;
+      }
+      selectScenes(Number(params.get("photo")));
+      render();
+      if (location.hash.includes("=")) remember();
+    }
+    radio(categories, (value) => { kind = value; selectScenes(); });
+    radio(views, (value) => { view = value; });
+    look?.addEventListener("change", update);
+    more?.querySelector("button").addEventListener("click", () => {
+      const next = matches[limit];
+      limit += size;
+      render();
+      remember();
+      next?.querySelector("a").focus();
+    });
+    function clearSearch() {
+      input.value = "";
+      input.focus();
+      update();
+    }
+    erase?.addEventListener("click", clearSearch);
+    empty?.querySelector("button").addEventListener("click", () => {
+      if (look) look.value = "";
+      kind = "";
+      selectScenes();
+      clearSearch();
+    });
+    input?.addEventListener("input", update);
+    input?.addEventListener("keydown", (e) => {
+      if (e.isComposing) return;
+      if (e.key === "Escape") { e.preventDefault(); clearSearch(); }
+      if (e.key === "Enter" && matches.length) matches[0].querySelector("a").click();
+      if (e.key === "ArrowDown" && matches.length) {
+        e.preventDefault();
+        matches[0].querySelector("a").focus();
+      }
+    });
+    range.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || !["ArrowUp", "ArrowDown"].includes(e.key)) return;
+      const next = matches.indexOf(e.target.closest("li")) + (e.key === "ArrowUp" ? -1 : 1);
+      const target = next < 0 ? input : matches[next]?.querySelector("a");
+      if (target && !target.closest("[hidden]")) { e.preventDefault(); target.focus(); }
+    });
+    restore();
+    all(".maker-filters, .maker-views, .maker-categories").forEach((el) => { el.hidden = false; });
+  }
 
   function route() {
     closePanels();
     toast.hidden=true;
-    const [id,cat,kind]=location.hash.slice(1).split('/');
+    const path=location.hash.slice(1).split('?')[0];
+    const [id,cat,kind]=path.split('/');
     const config=resolve(id);
     active=config?.page || getPage(id);
     document.body.classList.toggle('product',!!active);
     pages.forEach(p=>p.classList.toggle('active',p===active));
     document.title=active?heading(active)+' · '+maker(active)+' | '+baseTitle.split(' · ')[0]:baseTitle;
-    if (active) {
+    if(brandRoute(path)){
+      filter();
+    }else if (active) {
       filter();
       if(config) choose(active,config.parts);
       breadcrumb(active,cat,config);
@@ -335,11 +951,14 @@
     } else {
       filter(id==='collections'?cat:null,kind);
       if(id==='feel')filterLook(cat);
-      if(id==='brands')showIndex(true);
       const section=(id==='collections'||id==='feel')?($('#collections').hidden?'categories':'collections'):id;
-      const target=['brands','categories','collections','showrooms','pairings','main','peristeri','kolonaki'].includes(section)?document.getElementById(section):null;
+      const target=['partners','categories','collections','showrooms','pairings','main','peristeri','kolonaki'].includes(section)?document.getElementById(section):null;
       if(target) target.scrollIntoView({block:'start'});
       else scrollTo(0,0);
+    }
+    if(Number.isFinite(history.state?.brandReturn)){
+      scrollTo(0,history.state.brandReturn);
+      history.replaceState(null,'');
     }
     languageLinks();
     updateHeader();
@@ -356,7 +975,7 @@
     const p=input.closest('.detail');
     if(p){
       choose(p,values(p));paint(p,true);
-      if(context && !context.startsWith('/feel-') && ['itaca','poetica'].includes(p.id)) {
+      if(context && !/^\/(feel|brand)-/.test(context) && ['itaca','poetica'].includes(p.id)) {
         const kind=p.id==='itaca'?(values(p)[0].includes('-floor-')?'floor':'suspended'):(values(p)[0].endsWith('-1')?'island':'linear');
         breadcrumb(p,kind,true);
       }
@@ -503,6 +1122,9 @@
     const a=e.target.closest('a[href^="#"]');
     if(a && !e.ctrlKey && !e.metaKey && !e.shiftKey){
       closePanels();
+      if(a.hash!==location.hash && a.closest('#partners,#brand-content')){
+        history.replaceState({...history.state,brandReturn:scrollY},'');
+      }
       if(a.hash===location.hash){e.preventDefault();route()}
       return;
     }
