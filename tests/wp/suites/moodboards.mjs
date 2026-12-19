@@ -113,7 +113,10 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
   const again = importAll();
   check("an import that changes nothing leaves the index as it was", again.ok && /Moodboards: unchanged/.test(again.out), again.out.slice(-300));
   const after = report();
-  check("the check passes with the new collections", after.ok && after.en.entries === collections.length + 2, JSON.stringify(after).slice(0, 300));
+  // The test's two collections are redirected from the start (00-engine.mjs), so the check names them as entries at a
+  // redirected address while they are live: that is the check working. Nothing else may be named.
+  const live = ["el", "en"].every((lang) => after[lang] && after[lang].missing.length === 0 && after[lang].duplicates.length === 0 && after[lang].extra.length === 0 && after[lang].broken.length === 0 && after[lang].aliases.every((id) => id.startsWith("zz-test-mb-")));
+  check("the check passes with the new collections, naming only the test's own redirected addresses", live && after.en.entries === collections.length + 2 && after.en.aliases.length === 2, JSON.stringify(after).slice(0, 300));
 
   // A retirement: the collection leaves the index; nothing else changes. Its addresses are redirected from the start
   // (00-engine.mjs), as a real removal's pull request redirects them.
