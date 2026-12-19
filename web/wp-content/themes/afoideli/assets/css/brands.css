@@ -320,3 +320,23 @@
 .makers-next { padding-block: var(--space-6) 0; }
 .makers-next a { display: inline-flex; align-items: center; min-height: var(--size-touch); text-decoration: underline; text-underline-offset: var(--space-1); }
 .makers-shot .ad-media--empty, .makers-frame .ad-media--empty { position: absolute; inset: 0; }
+
+/* The invitation as the design draws it: the site's text action with its arrow, not the catalogue pages' bordered
+   button (catalogue.css), and the invitation's own small text. 44 px target and the site's focus ring kept. */
+.ad-page .makers-page .ad-assist .ad-body-sm { font-size: 13px; max-width: var(--layout-measure); color: inherit; }
+.ad-page .makers-page .ad-assist .ad-btn {
+  min-height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  background: linear-gradient(currentColor, currentColor) left bottom var(--fb-rule-gap) / 100% 1px no-repeat;
+  color: var(--color-text-secondary);
+  font-size: var(--label-size);
+  line-height: 16px;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  text-align: start;
+  justify-content: flex-start;
+}
+@media (hover: hover) {
+  .ad-page .makers-page .ad-assist .ad-btn:hover { background-color: transparent; color: var(--muted); }
+}
