@@ -2,9 +2,9 @@
   "id": "tap-product",
   "title": "Tap product page",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-15",
-  "decision": "D-123",
+  "decision": "D-121",
   "specification": "docs/design/pages/TAP_PRODUCT.md",
   "records": {
     "type": "product",
@@ -148,12 +148,12 @@
     ]
   },
   "pins": {
-    "docs/locks/tap-product.md": "6d92cf4a52cf62ed62875a0a020fe4f77bf78f72509d9172ceb51820323d25da",
+    "docs/locks/tap-product.md": "09fa1f7ae6632f4e44d461de6778f1a0c88dd3e024999c179613bed360fd0809",
     "docs/design/pages/TAP_PRODUCT.md": "d1efc7f5477d3e697a2241998dcd17a78109b05987b04b948c87985509d2fe11",
-    "web/wp-content/themes/afoideli/inc/tap-product.php": "5a6b6a9e340755f07feff596170ee0a9f37ee027e398d97246cf07fda2ec52f1",
-    "web/wp-content/themes/afoideli/views/tap-product.php": "36b2afcde3b598d4905cbd538eb8f748859ea06d5ea5c2451c08017eaa55fe5a",
+    "web/wp-content/themes/afoideli/inc/tap-product.php": "655b552cdaba4fc775f084d9f16af7a665eb8d4737b424018038a9c46bf88f4c",
+    "web/wp-content/themes/afoideli/views/tap-product.php": "e367a24d7d3ea15e6b2220e28aa814b596d5070779b2ce33d29aace9a06d8f86",
     "web/wp-content/themes/afoideli/assets/css/tap-product.css": "a50c9c7d65cb3325f3870514f302fb339d68220c4564140572cc8f211e3f877f",
-    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "9149f7bc7893a9799411155cf189aa53924af5907333515b441c72cf8a6a14ea"
+    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "be97328f28d2603024d12b4e7f15629d350fb9540ca5b6fc6bfbb0021c0a33a4"
   },
   "history": [
     {
@@ -185,6 +185,12 @@
       "date": "2026-12-19",
       "decision": "D-123",
       "note": "Consistent actions and exact saved tap finishes"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-19",
+      "decision": "D-121",
+      "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
     }
   ]
 }

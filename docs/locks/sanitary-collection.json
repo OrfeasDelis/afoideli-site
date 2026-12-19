@@ -2,9 +2,9 @@
   "id": "sanitary-collection",
   "title": "Sanitary collection page",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-16",
-  "decision": "D-123",
+  "decision": "D-121",
   "specification": "docs/design/pages/SANITARY_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -221,14 +221,14 @@
     }
   },
   "pins": {
-    "docs/locks/sanitary-collection.md": "ed309ad969420effe9db9416e2a6b1bbcd1e16d5384f8350155ebf37683e4fa6",
+    "docs/locks/sanitary-collection.md": "fc22850d15cdd940c8c85a384fc8633e77ee70a3cba7486b24da166dfc26eb5f",
     "docs/design/pages/SANITARY_COLLECTION.md": "9c4f121da830e9252ac3916601d4b301568d6fcf8c2fe97d822856df1c431cca",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-collection.php": "d8d94a2bd71d77ce218baa3e06d87c29e8ab5cfaf93b78ecd0da7b9822dba512",
-    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "a5fa6f4b77ac03c38d924f3b1249880f0cae64e10e20028ce2358004e43d5e9e",
-    "web/wp-content/themes/afoideli/views/sanitary-collection.php": "0ded2af0e22c93aa1ee717191b16fe42152596f67dfddb01620e9ec2cedc816c",
-    "web/wp-content/themes/afoideli/views/sanitary-collection-card.php": "101ace79e0434f70c3840100482dae7040bfdffe509685809ee94a72b76865e2",
+    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "66b6bdf4ae4276ec6fb825a64cd8c3f2becb4d220e9c33f56996de5a8e16ad58",
+    "web/wp-content/themes/afoideli/views/sanitary-collection.php": "794a7be993f394a766f93c3fb5a24a079c51d63a7b5e090f1fc3ae7bda9582cf",
+    "web/wp-content/themes/afoideli/views/sanitary-collection-card.php": "701d013efc0cf29940972e58689f41d0cfb3305dc6eab2edf1e8478ddbeceeeb",
     "web/wp-content/themes/afoideli/assets/css/sanitary-collection.css": "861bf58cf3510832a037adf2a881c179432249ff0750b622fac4876ddecb5e69",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js": "bd6b15c60a6e0485903ad42c40d20561ec847188891387f8349ff89e9c7a2e8e"
+    "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js": "fd745cdbfa1d1ae9e1c99f56a10a75534fc6811b61f0780557747423c33c6165"
   },
   "history": [
     {
@@ -260,6 +260,12 @@
       "date": "2026-12-19",
       "decision": "D-123",
       "note": "Consistent product labels and readable fit selections"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-19",
+      "decision": "D-121",
+      "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
     }
   ]
 }

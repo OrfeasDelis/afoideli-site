@@ -2,9 +2,9 @@
   "id": "tap-category",
   "title": "Taps category page",
   "state": "locked",
-  "version": 6,
+  "version": 7,
   "lockedOn": "2026-12-14",
-  "decision": "D-123",
+  "decision": "D-121",
   "specification": "docs/design/pages/TAP_CATEGORY.md",
   "records": null,
   "layout": {
@@ -87,12 +87,12 @@
     }
   },
   "pins": {
-    "docs/locks/tap-category.md": "3fcf4108b8ec5f3def93d348ee0f5cab55b4efd28cc1266cbc86a7b7e3059d7f",
+    "docs/locks/tap-category.md": "ecebc11e456d8eb2f425102ac450124c43b2a3711376b9f081ef79bd25f16b5d",
     "docs/design/pages/TAP_CATEGORY.md": "2404f0adbce1f2308786d86ccb7b798423055ab3b986eadd5c710186e814e1d4",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "e2ff8f922a9ef3ca6f4a6cb90fc93f192c3efbf1d5218358e5abf5c43bbfeee7",
-    "web/wp-content/themes/afoideli/inc/tap-category.php": "e0418bc4bd233d05c7cbff0cf89cb0e616bf4972f9d607a445ba3d612ba924fb",
-    "web/wp-content/themes/afoideli/views/tap-category.php": "e38e54e15f14aaee14edd85172dde14082619b2309417943af755693886441f1",
-    "web/wp-content/themes/afoideli/views/tap-category-card.php": "57492e3027e29cecb58e8cb84ef1c989d4df40de095783cd1930e96ff87165f0",
+    "web/wp-content/themes/afoideli/inc/tap-category.php": "6d8c985a31d2cdde8f43d33e620cd38f21c02af8426adeee9cbd8593e0f78a33",
+    "web/wp-content/themes/afoideli/views/tap-category.php": "a8d871b0e0c1d9f4c2f3ff25e262591b0d797d08615b20a8d2d0cca8f227a624",
+    "web/wp-content/themes/afoideli/views/tap-category-card.php": "55c2ae3e4f15d0fe9e029d9303c8c4c061723a0298d13a16ea77db57a3a96f9f",
     "web/wp-content/themes/afoideli/assets/css/tap-category.css": "a5bcff21655cd2f89d3cbb5c9130e7e9bfe7db67e024f7475068c31af01c3bde",
     "web/wp-content/themes/afoideli/assets/js/tap-category.js": "f4c4493c89a7f10d3e60aea30148b257566563fb906fab6b7f0ff662d8098a28"
   },
@@ -132,6 +132,12 @@
       "date": "2026-12-19",
       "decision": "D-123",
       "note": "Indexed type, finish and mounting shortcuts with applied counts"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-19",
+      "decision": "D-121",
+      "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
     }
   ]
 }

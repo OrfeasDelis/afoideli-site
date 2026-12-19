@@ -2,9 +2,9 @@
   "id": "tile-category",
   "title": "Tiles category page",
   "state": "locked",
-  "version": 6,
+  "version": 7,
   "lockedOn": "2026-12-15",
-  "decision": "D-123",
+  "decision": "D-121",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -97,12 +97,12 @@
     }
   },
   "pins": {
-    "docs/locks/tile-category.md": "d3e8d3dcc7839ea24faa70492cf609fdb4d947806ca6e813627d74e5bf4c4083",
+    "docs/locks/tile-category.md": "b0160da742183725367bd543278437cf833638d71559d9f1600ef79892be58e1",
     "docs/design/pages/TILE_CATEGORY.md": "dc7c9c77f92fdc444924f989731467d00a783ea8d3016ddc605c3b8c9d79447e",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "8b299b72c718a7cddf7c93d3b30683725befb8706eca3b19845a4de9a3a73dcd",
-    "web/wp-content/themes/afoideli/inc/tile-category.php": "c43e640a6e97759322b06e3872b23999b3d1bb67e28041a5b183187399cfe239",
+    "web/wp-content/themes/afoideli/inc/tile-category.php": "eeba7ad19f06b40fc02eeb74be6883caeaff5a6225eea4d79481ce5c52216482",
     "web/wp-content/themes/afoideli/views/tile-category.php": "83392942255803c1cad94c01486efa7c8de90b6af3d0707d7228187c0d36219b",
-    "web/wp-content/themes/afoideli/views/tile-category-card.php": "32ed99e97d4cb07a662b5371ebe61d485951c85d5ba9b746708fdb149fbf9036",
+    "web/wp-content/themes/afoideli/views/tile-category-card.php": "e4329b36afcbe131de0c84c0d35b5ab80b1cd3861bec0d163594caa77958cd3f",
     "web/wp-content/themes/afoideli/assets/css/tile-category.css": "4f714fc7ce93e73c475df9ca8face1d759db2a3388a3d912d01391199735a33b",
     "web/wp-content/themes/afoideli/assets/js/tile-category.js": "178415db0441f5c1d66e7e5f20d59a97bb6acb8d7f2378f6f2e12da78e20bb4f"
   },
@@ -142,6 +142,12 @@
       "date": "2026-12-19",
       "decision": "D-123",
       "note": "Colour, size and surface shortcuts and equivalent centimetre formats"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-19",
+      "decision": "D-121",
+      "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
     }
   ]
 }

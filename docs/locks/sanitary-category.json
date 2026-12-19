@@ -2,9 +2,9 @@
   "id": "sanitary-category",
   "title": "Sanitary category page",
   "state": "locked",
-  "version": 7,
+  "version": 8,
   "lockedOn": "2026-12-15",
-  "decision": "D-123",
+  "decision": "D-121",
   "specification": "docs/design/pages/SANITARY_CATEGORY.md",
   "records": null,
   "layout": {
@@ -93,12 +93,12 @@
     }
   },
   "pins": {
-    "docs/locks/sanitary-category.md": "9a0eed4ecdd445cfb66fe46965fefd20b3c3c86031d1a20766d9edeaf889632e",
+    "docs/locks/sanitary-category.md": "9a52e348c4d6a6b38d4096ac0751f4a33dd211078931bd6e72cd8c52a1e90bc7",
     "docs/design/pages/SANITARY_CATEGORY.md": "1772ba523297cdd2088a7a9cecb1c64cdc040422d4f7ff67ab10745526a8ed4d",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-category.php": "a28b8bae269c63416c5a407d63a26a2615d73f1baf4e82ff7cc6fb72ea918724",
-    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "3a9b32b1e04d691fe83b819599b84b11d5a7b7b127de1b35abfb4dd137240448",
+    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "6f285f8dd842276276f7d6089e30790d9c3ff823829718c36b6cc20a1f356baf",
     "web/wp-content/themes/afoideli/views/sanitary-category.php": "48995cab304faf7a98ef8dabc2a6421f117fb437421a83af78760f7c221af1a0",
-    "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "6bc3b6a60658af93fdd3100622585ee35b5020d9f9e18240c02b1d1f88da61a5",
+    "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "889e887c12f1ae400cfb1b71d474e8d462b7a9942b89840d9030c655aab28f6d",
     "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "cddbe3c31344122b9806753a437a333a0495ec39971429d7cb12d8496d308ebe",
     "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "1aaa075961fb66104e71ec800965dfe064e95f3af75d6b00f45d31751bfdd460"
   },
@@ -144,6 +144,12 @@
       "date": "2026-12-19",
       "decision": "D-123",
       "note": "Visible type, finish and mounting filters and labelled cards"
+    },
+    {
+      "version": 8,
+      "date": "2026-12-19",
+      "decision": "D-121",
+      "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
     }
   ]
 }
