@@ -7,6 +7,20 @@ What `docs/STATE.md` said before, moved here unchanged so that the state every s
 
 Newest first. Each ends by pointing to the one below it.
 
+Updated 2026-12-18 at 19:30 Athens time, on the branch `audit/state-after-audit`: **three workstreams of the audit
+of 17 December are merged**, for the owner, who asked "Can you spawn a swarm of opus subagents to correct and improve
+everything?" and merged each. #64 (D-117): the business and its showrooms as JSON-LD, description and Open Graph tags
+on the pack's pages where a text exists, the sitemap without users, no user names to signed-out visitors, two font
+preloads instead of five, leftovers. #65 (D-115): the nine families on one base, `inc/family.php`, every page's HTML
+unchanged, all nine locks pinned again. #63 (D-116): the site search answers from the records through the table
+`{prefix}afd_search`, built by `wp afd import`; the import now stores `content/site/` in the option `afd_site`.
+Checked on the three together, before #63 merged: `npm run check`, `php -l`, and `npm run test:wp` (357 checks in 8
+suites) on a scratch site; CI passed on each pull request. **Not run:** a host, a phone, a structured-data validator,
+the production stage's branches of the family base, a phone-profile measurement of the search. **Not started:** the
+frame and the home page from the records, the category scripts' shared code, pictures in several widths. Next: his
+answers to open question 50, the search's lock, and the furniture data step below. The paragraphs before it are in
+`docs/state/history.md`.
+
 Updated 2026-12-18 at 00:40 Athens time, on the branch `claude-setup`: **Claude's rules are now enforced as well as
 written** (D-114), for the owner, after the article on Claude Code's best practices. Deny rules and a Stop hook in
 `.claude/settings.json`, the skills `verify`, `end-session`, `build-family` and `add-collection`, `REVIEW.md`, a

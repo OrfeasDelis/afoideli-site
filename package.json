@@ -16,6 +16,7 @@
     "media:manifest": "node scripts/media-manifest.ts",
     "media:pull": "node scripts/media-pull.ts",
     "media:upload": "node scripts/media-upload.ts",
+    "media:widths": "node scripts/media-widths.ts",
     "preview": "node scripts/preview.mjs",
     "schemas:export": "node scripts/export-schemas.ts",
     "scraping:schemas": "node scraping/schemas/build.mjs",

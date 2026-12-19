@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 7,
+  "version": 8,
   "lockedOn": "2026-12-14",
-  "decision": "D-125",
+  "decision": "D-121",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -131,12 +131,12 @@
     ]
   },
   "pins": {
-    "docs/locks/product-sheet.md": "e66103716fd9587530339a3a281baf46ed5bdd69176133baa96d099b0ca011be",
+    "docs/locks/product-sheet.md": "83bc0c5c9566b4161a2cf5a58f1c2716d0e0895f06ec9831ff0ae70ff027a892",
     "docs/design/pages/PRODUCT_SHEET.md": "51caa926c5282e1a820cd139696a2e239501d04d2b7c1828d279bdf112adb5fe",
-    "web/wp-content/themes/afoideli/inc/product-sheet.php": "36be5a51854e38a9eb71c9166352c9a7245c170aeda2821dc44fc508a6ebdca7",
-    "web/wp-content/themes/afoideli/views/product-sheet.php": "7a6e768327ae7b2216c4cb7fcd3a4a496b78257d6776cacb28a8ef224bb74866",
+    "web/wp-content/themes/afoideli/inc/product-sheet.php": "9bd16a151777db6c26ff8af4cf174e7256effd94e65667e4d6dc6db48de38bb0",
+    "web/wp-content/themes/afoideli/views/product-sheet.php": "6d81ca7b61f807fe3f1b1cb1e2423560ed5fde0d82468ae5f0e5d359a6cec66c",
     "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "971b587e8f29ffb1be5ee839c89cc96286a6fa612c8f8856b54a5f2b8e871906",
-    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "6f9bf11db82372398373073d3595f83ab2c930601953fe8861a59841b40486dd"
+    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "4349cc03d6a8a146231d930545dea7289f76fc7edc3d0024ef65518574504115"
   },
   "history": [
     {
@@ -180,6 +180,12 @@
       "date": "2026-12-19",
       "decision": "D-125",
       "note": "Retain product actions and remove repeated enquiry context. Exclude tile installation pieces at collection and import."
+    },
+    {
+      "version": 8,
+      "date": "2026-12-19",
+      "decision": "D-121",
+      "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
     }
   ]
 }

@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Tile collection page",
   "state": "locked",
-  "version": 12,
+  "version": 14,
   "lockedOn": "2026-12-13",
-  "decision": "D-125",
+  "decision": "D-126",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -18,7 +18,9 @@
       "web/wp-content/themes/afoideli/views/tile-collection.php",
       "web/wp-content/themes/afoideli/assets/css/tile-collection.css",
       "web/wp-content/themes/afoideli/assets/js/tile-collection.js",
-      "web/wp-content/themes/afoideli/inc/family.php"
+      "web/wp-content/themes/afoideli/inc/family.php",
+      "web/wp-content/themes/afoideli/inc/pictures.php",
+      "web/wp-content/themes/afoideli/inc/pictures.json"
     ],
     "slots": []
   },
@@ -220,17 +222,20 @@
       "tests/wp/corpus.mjs",
       "tests/content/integrity.test.ts",
       "tests/browser/shortlist.mjs",
-      "tests/browser/enquiries.mjs"
+      "tests/browser/enquiries.mjs",
+      "tests/browser/selection-flow.mjs"
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "d2613262e7065bfd04542c57615b4ea0aabc8a63c14899f5580b210b459864cf",
+    "docs/locks/tile-collection.md": "fdfe6a71f62a564c1b80c53f6024de195e583fce29a96d273689e660bab74a6c",
     "docs/design/pages/TILE_COLLECTION.md": "df10afcdf3349338cef8b11fbc22065883cab31f8e8d20e72b1bdca195c14fe4",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "9438b55d1c18b3710ba46d04740d5953331f7daad3fd0083456b526a55c50b2e",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "9d55757be4a0af8f888429b5317e9d8d0a49155391a022a06a2c74d86f6dd356",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "014f35d55d9ccaae8d6f8fb51e98b07ce85f19a24fb3302eb8f4e24cab280ef1",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "3098475e4b1352405c8328c9134673948dde7a72d08700264f4a52a9ec32aa92",
     "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "915bfc85e7c0f3eacb28645cf2e046226ecc320d7c6339244ba79ef29f29f55d",
-    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "d0bcd5f4ff0704d34309843294764cb1cb7072dcf0d5b26c49c73de63c1ab1b2",
-    "web/wp-content/themes/afoideli/inc/family.php": "1a7db11939d753405ff6731632dba03f4c187b7d46b3f74ee78d6fc4012ad284"
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "5bc26f724a101766b2cfdc8d9154bce22f86a7cbceac7d1917425aa457f79781",
+    "web/wp-content/themes/afoideli/inc/family.php": "9921108b9faf74420d0d04c89cc84d94ccd9203f9cea6196037b86253e9c1fbc",
+    "web/wp-content/themes/afoideli/inc/pictures.php": "4eae4e219d28e3907058543117bfc932a22cdf54a7604bb1b274c8a317501354",
+    "web/wp-content/themes/afoideli/inc/pictures.json": "2e3164f9a87e158c5fff88cfcc1e23c347d854494759802761d6519ab9f49203"
   },
   "history": [
     {
@@ -304,6 +309,18 @@
       "date": "2026-12-19",
       "decision": "D-125",
       "note": "Keep labelled facts, product saves and article actions. Remove duplicate lines, advice, special pieces and collection actions."
+    },
+    {
+      "version": 13,
+      "date": "2026-12-19",
+      "decision": "D-121",
+      "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
+    },
+    {
+      "version": 14,
+      "date": "2026-12-19",
+      "decision": "D-126",
+      "note": "Save the original colour swatch URL separately from the article photo"
     }
   ]
 }

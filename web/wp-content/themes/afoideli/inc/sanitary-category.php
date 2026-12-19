@@ -515,7 +515,19 @@ function afoideli_sanitary_tone( $src, $size ) {
 	if ( '' === $src ) {
 		return;
 	}
-	echo '<picture class="tone"><img src="' . esc_url( $src ) . '" width="' . esc_attr( (string) $size ) . '" height="' . esc_attr( (string) $size ) . '" alt="" loading="lazy"></picture>';
+	echo '<picture class="tone"><img src="' . esc_url( $src ) . '"' . afoideli_family_srcset_attrs( $src, 0, $size . 'px' ) . ' width="' . esc_attr( (string) $size ) . '" height="' . esc_attr( (string) $size ) . '" alt="" loading="lazy"></picture>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+}
+
+/**
+ * What a card's picture asks for (D-121): the `sizes` of the collections' and the products' cards, the same grid, as the
+ * sheet draws them for each width of the screen, measured in Chrome from 320 to 1920 px on /categories/sanitary/
+ * (docs/locks/sanitary-category.md, part 4). A sample asks for the size it is printed at, which is never less than
+ * what the sheet draws. The first card's is the head's preload's too.
+ *
+ * @return string
+ */
+function afoideli_sanitary_sizes() {
+	return '(max-width: 599px) calc(50vw - 23px), (max-width: 1050px) calc(30.9vw - 5px), (max-width: 1560px) calc(22.4vw + 1px), 350px';
 }
 
 /**
@@ -759,7 +771,9 @@ function afoideli_sanitary_head( $model, $frame ) {
 			),
 			'picture'     => $picture,
 			'og'          => 'list',
-			'preload'     => null !== $picture ? $picture['url'] : null,
+			'preload'       => null !== $picture ? $picture['url'] : null,
+			'preload_width' => null !== $picture ? $picture['width'] : 0,
+			'preload_sizes' => afoideli_sanitary_sizes(),
 			'priority'    => true,
 			'hidden'      => $model['empty'],
 			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {

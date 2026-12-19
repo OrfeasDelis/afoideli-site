@@ -173,6 +173,25 @@ describe("main", () => {
     expect(out).toEqual(["media:upload: cannot start with [the token]"]);
   });
 
+  it("sends the pictures' widths with them, each beside its picture, once every width is on the disk (D-121)", async () => {
+    const store = fakeStore();
+    const { deps, out, root } = project(store);
+    const withRule = { ...deps, root: join(import.meta.dirname, "..", "..", "..") };
+    // Both pictures are narrower than 400 px: their widths 320 and 640 are their own bytes, under the widths' names.
+    mkdirSync(join(root, "public", "media-widths", "brand-a"), { recursive: true });
+    const widths = ["a.w320.webp", "a.w640.webp", "b.w320.webp", "b.w640.webp"];
+    for (const name of widths.slice(0, 3)) writeFileSync(join(root, "public", "media-widths", "brand-a", name), png(4, 3));
+    expect(await main(["--apply"], ENV, withRule)).toBe(1);
+    expect(out.join("\n")).toContain("1 widths of the pictures are not on this disk: run npm run media:widths, then upload");
+    expect(out.join("\n")).toContain("/media/brand-a/b.w640.webp");
+    expect(store.calls.put).toBe(0);
+    writeFileSync(join(root, "public", "media-widths", "brand-a", "b.w640.webp"), png(8, 6));
+    expect(await main(["--apply"], ENV, withRule)).toBe(0);
+    expect(out).toContain("media:upload: the pictures and their 4 widths (public/media-widths)");
+    expect([...store.files.keys()].sort()).toEqual(["media/brand-a/a.w320.webp", "media/brand-a/a.w640.webp", "media/brand-a/a.webp", "media/brand-a/b.w320.webp", "media/brand-a/b.w640.webp", "media/brand-a/b.webp"]);
+    expect(store.files.get("media/brand-a/b.w640.webp")?.bytes).toEqual(new Uint8Array(png(8, 6)));
+  });
+
   it("answers 2 when the store holds a file that differs from the list, and replaces nothing", async () => {
     const store = fakeStore({ "media/brand-a/a.webp": new Uint8Array([1, 2, 3]) });
     const { deps } = project(store);

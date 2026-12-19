@@ -2,9 +2,9 @@
   "id": "search",
   "title": "Site search",
   "state": "locked",
-  "version": 3,
+  "version": 4,
   "lockedOn": "2026-12-18",
-  "decision": "D-125",
+  "decision": "D-121",
   "specification": "docs/design/pages/SEARCH.md",
   "records": null,
   "layout": {
@@ -36,10 +36,10 @@
     ]
   },
   "pins": {
-    "docs/locks/search.md": "53c4c6d347459839f6678558764c7389add7970c9ee917a03e374256d5e5bac7",
+    "docs/locks/search.md": "b0ae4973775a75327a702446e906e717377dba27205840c3b12f80bc0c58f74c",
     "docs/design/pages/SEARCH.md": "a3973fdce391d0b9b0d89da7cbb784458c2147d19e22611093efa16e44bd3624",
     "web/wp-content/plugins/afoideli-core/inc/search/entries.php": "140d2ab49eb1cbaeffdfafbe26580d25ddc0a15a5736480c2780354b6ef79a5d",
-    "web/wp-content/themes/afoideli/inc/search.php": "31dedc513bfd12fadc5d504026f3f5985bd209f08a82949f3e01bf689a321060",
+    "web/wp-content/themes/afoideli/inc/search.php": "08df69fc50fed75fd9ee074503f70a037da215fa892ec2bdc88070e9a72b6cd8",
     "web/wp-content/themes/afoideli/assets/js/search.js": "5e938f7d9baf60aeb99e6dfd613c9bb4dc68389dbabe85b27e1d302813e75429"
   },
   "history": [
@@ -60,6 +60,12 @@
       "date": "2026-12-19",
       "decision": "D-125",
       "note": "Offer saving on product results only, including mixed result batches."
+    },
+    {
+      "version": 4,
+      "date": "2026-12-19",
+      "decision": "D-121",
+      "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
     }
   ]
 }

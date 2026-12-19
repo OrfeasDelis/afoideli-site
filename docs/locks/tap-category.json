@@ -2,9 +2,9 @@
   "id": "tap-category",
   "title": "Taps category page",
   "state": "locked",
-  "version": 8,
+  "version": 9,
   "lockedOn": "2026-12-14",
-  "decision": "D-125",
+  "decision": "D-121",
   "specification": "docs/design/pages/TAP_CATEGORY.md",
   "records": null,
   "layout": {
@@ -102,12 +102,12 @@
     }
   },
   "pins": {
-    "docs/locks/tap-category.md": "20f1147221a34031c804f85c95ebd1ef8511f44bbd047af9dfc1b811f4a3bd4a",
+    "docs/locks/tap-category.md": "767692939c85c527895930504cfd214ae85c303fe39d7dd6d3588f1847b829e6",
     "docs/design/pages/TAP_CATEGORY.md": "d7c685647cdaa7c6cd13a70f2d08d2a6a2d6a5d5e9c8c8cb8d90e15a67b62d57",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "e684ba09d86d13b747f0c7645f0ea33910808d4eadba6311033954fe40ef33a4",
-    "web/wp-content/themes/afoideli/inc/tap-category.php": "f8e80b4763117fcc4075b8bdf7ccbc5305953e582a7173e057add5ec1d13a721",
-    "web/wp-content/themes/afoideli/views/tap-category.php": "6610cddc5eb51b80c3087afe088ff4c9baa750b70a406e227f4499d2523089ed",
-    "web/wp-content/themes/afoideli/views/tap-category-card.php": "39fca7b40c0cb8c7039443c6086d9e4f4d83ac84331e2c52f00caa50e36ac4d5",
+    "web/wp-content/themes/afoideli/inc/tap-category.php": "2783587e4988d3b079f5b1b51ec31bfc0db0e1498210d19b5fa6b94504363cfc",
+    "web/wp-content/themes/afoideli/views/tap-category.php": "0d35b398a852ac1b17cc88b9ff3de787f34aef1d1b6fda6fcc63e41d48518014",
+    "web/wp-content/themes/afoideli/views/tap-category-card.php": "b402021bfe133e4471e0cb1a6138aba2459c09e8937c2ea069a17323b61667f4",
     "web/wp-content/themes/afoideli/assets/css/tap-category.css": "85ebde9ae15375048823187106330b618766d6b5d758d1088d47cfe11a4b61d0",
     "web/wp-content/themes/afoideli/assets/js/tap-category.js": "3132066a9b070e876e869d31c1ae2e7f78d75d5783904deea552f0b784716763"
   },
@@ -159,6 +159,12 @@
       "date": "2026-12-19",
       "decision": "D-125",
       "note": "Remove tab counts and save products only, including filtered pages and later batches."
+    },
+    {
+      "version": 9,
+      "date": "2026-12-19",
+      "decision": "D-121",
+      "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
     }
   ]
 }

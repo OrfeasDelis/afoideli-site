@@ -259,6 +259,41 @@ It never deletes anything in the store, and it never replaces a picture that is 
 your computer, in the `.media-upload` folder. Without the `.bat`: `npm run media:upload` is the same check, and
 `npm run media:upload -- --apply --plan=pro` uploads, with `BLOB_READ_WRITE_TOKEN` set in that window only.
 
+### The pictures' widths (D-121)
+
+Every picture also exists in smaller widths (320, 640, 960 and 1280 px wide, where the picture is wider by a fifth;
+`web/wp-content/themes/afoideli/inc/pictures.json` holds the rule), beside it in the store:
+`media/x/y.webp` has `media/x/y.w640.webp`. The pages ask for the width that fits each place (`srcset` and `sizes`).
+On your computer the widths are kept in `public/media-widths/`, made from `public/media` by `npm run media:widths`,
+which makes only the ones missing. `upload-images.bat` does it first, sends them with the pictures, and after the upload
+asks the store for every one. A page that asks for a width the store lacks shows no picture there, so **a pull request
+that changes the pages' pictures is merged only after the widths are in the store.**
+
+The first time, from the branch `responsive-pictures`, in the repository's folder on your Windows computer:
+
+1. `git fetch` then `git checkout responsive-pictures` and `git pull`. Then `npm ci` (no new package; it does no harm).
+2. `npm run media:widths -- --dry-run`. All is well when it ends with
+   `widths the rule gives them: 13,694 (12,139 resized, 1,555 the picture's own bytes)` and
+   `would be made: 13,694`, and no line `pictures of the list not on this disk`. (If there is one, run
+   `npm run media:pull` first.)
+3. `npm run media:widths`. It takes some minutes (about 19 on the build machine). All is well when it ends with
+   `made now: 13,694, …MB` (about 514 MB on the build machine; your computer's figure may differ by a little) and no
+   `failed` line. Run it again: it must say `already on this disk: 13,694` and `made now: 0`.
+4. Double-click `upload-images.bat`. It runs step 3 again (nothing to make), then the dry run: it says
+   `media:upload: the pictures and their 13,694 widths (public/media-widths)` and that about 13,694 files are not in
+   the store, and how much of the Vercel month that uses. Type `UPLOAD`, then `PRO` (the widths are too many for a
+   Hobby account's month: about 13,700 uploads, and with the pictures about 1.2 GB, past Hobby's 1 GB). Wait: it reads
+   every file back. Its last lines say `Done: nothing failed`, then it asks the store for every width and says
+   `missing from the store: 0` and `The store holds every width: the pages may ask for them.`
+5. To check again at any time, without the token: `npm run media:widths -- --check-store`. It asks the store for each
+   of the 13,694 widths and fails, listing what is missing, unless the store holds every one.
+6. Then merge the pull request.
+
+Later, a collection with new pictures (above): step 3 of that list (`upload-images.bat`) now makes and sends the new
+pictures' widths too; nothing else changes. When the pictures move to the site's own server, `public/media` and
+`public/media-widths` are copied into one folder `media/` (the widths beside their pictures, as in the store), and the
+one setting is `mediaBase` in the theme's `data/manifest.json`.
+
 ## Locking a page family
 
 **Run on four real families**: the tile collection page, on 13 December 2026 (D-037), which printed
@@ -293,7 +328,10 @@ change, then `npm run locks:pin -- <family> --decision=D-NNN --note="what change
    `/en/collections/ITS-COLLECTION`. `npm run check` refuses a redirect that leads nowhere.
 2. Merge and deploy. The import warns that WordPress holds a record `content/` no longer has, and the job's
    `wp afd verify` fails for that reason.
-3. On the server: `wp afd retire --dry-run`, read the list, then `wp afd retire`.
+3. Run `wp afd retire --dry-run` against the same content directory used by the import. It prints every record type
+   and ID. Compare the entire list with the removed files before running `wp afd retire`. For the 194 tile products
+   removed by PR #73, use `--max=194` on both commands. This is a ceiling. Stop if unexpected IDs or record types appear.
+   Fresh installs have no old records to retire.
 4. `wp afd verify` now passes. The old address answers with the redirect.
 
 The posts stay in WordPress's trash for 30 days. To bring a record back, restore its file and import.

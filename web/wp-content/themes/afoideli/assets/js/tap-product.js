@@ -32,7 +32,7 @@
   const built = data.built || "";
   const reach = data.reach || "";
   const type = read(one(".tp-type"));
-  const general = data.general ? { src: data.general, width: data.generalWidth, height: data.generalHeight, alt: data.generalAlt || "" } : null;
+  const general = data.general ? { src: data.general, srcset: data.generalSrcset || "", width: data.generalWidth, height: data.generalHeight, alt: data.generalAlt || "" } : null;
   const save = one(".tp-save");
   const copy = one(".tp-copy");
   const manual = one(".tp-manual");
@@ -54,7 +54,7 @@
           name: read(one(".tp-name", row)),
           code: read(one(".tp-ref", row)),
           swatch: input.dataset.swatch || "",
-          photo: input.dataset.photo ? { src: input.dataset.photo, width: input.dataset.width, height: input.dataset.height, alt: input.dataset.alt || "" } : null,
+          photo: input.dataset.photo ? { src: input.dataset.photo, srcset: input.dataset.photoSrcset || "", width: input.dataset.width, height: input.dataset.height, alt: input.dataset.alt || "" } : null,
         },
       ];
     }),
@@ -131,6 +131,14 @@
     if (picture.width && picture.height) {
       img.width = Number(picture.width);
       img.height = Number(picture.height);
+    }
+    // The main frame uses its measured sizes. Zoom and comparison show the original.
+    if (picture.srcset && holder.dataset.sizes) {
+      img.sizes = holder.dataset.sizes;
+      img.srcset = picture.srcset;
+    } else {
+      img.removeAttribute("srcset");
+      img.removeAttribute("sizes");
     }
     img.src = picture.src;
   }

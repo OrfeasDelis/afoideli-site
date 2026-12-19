@@ -99,6 +99,9 @@
       }
       if (viewer !== null && plate !== null && viewer.open && shown !== current) {
         const image = one("img", current).cloneNode();
+        // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
+        image.removeAttribute("srcset");
+        image.removeAttribute("sizes");
         image.loading = "eager";
         image.hidden = false;
         plate.replaceChildren(image);
@@ -229,10 +232,16 @@
       const builtCode = text(one(".nt-built span", item));
       const builtLabel = builtNode === null ? "" : text(builtNode).replace(builtCode, "").trim();
       const media = one(".ad-card__media img", item);
-      const photo = media?.src;
+      const photo = media && {
+        src: media.src, srcset: media.srcset, sizes: media.sizes, alt: media.alt,
+        width: media.getAttribute("width"), height: media.getAttribute("height"),
+      };
       const options = all("tbody tr", item).map((row) => ({
         id: row.dataset.finish, name: text(one("th", row)), code: text(one("td", row)),
-        photo: row.dataset.photo ? site().media(row.dataset.photo) : "",
+        photo: row.dataset.photo ? {
+          src: row.dataset.photo, srcset: row.dataset.photoSrcset || "", sizes: catalogue.dataset.cardSizes,
+          width: row.dataset.width, height: row.dataset.height, alt: row.dataset.alt || "",
+        } : null,
       }));
       const save = one('[data-afd="SaveToggle"]', item);
       const base = save ? site().island?.(save) : null;
@@ -265,10 +274,30 @@
     }
   }
 
+  // Keep the responsive candidates and the fallback URL on the same finish. Quick view uses the original.
+  function showPhoto(img, photo, full = false) {
+    if (!img || !photo) return;
+    const srcset = full ? "" : photo.srcset;
+    if (img.src === photo.src && img.srcset === srcset) return;
+    img.alt = photo.alt;
+    for (const dimension of ["width", "height"]) {
+      if (Number(photo[dimension]) > 0) img.setAttribute(dimension, photo[dimension]);
+      else img.removeAttribute(dimension);
+    }
+    if (srcset) {
+      img.sizes = photo.sizes;
+      img.srcset = srcset;
+    } else {
+      img.removeAttribute("srcset");
+      img.removeAttribute("sizes");
+    }
+    img.src = photo.src;
+  }
+
   // Only an explicit finish or an unambiguous article can change the card's destination and saved identity.
   function carry(record) {
     const { nameLink, save, base, chosen, built, media, photo } = record;
-    if (media && media.src !== (chosen?.photo || photo)) media.src = chosen?.photo || photo;
+    showPhoto(media, chosen?.photo || photo);
     nameLink.search = chosen ? new URLSearchParams({ fin: chosen.id }).toString() : "";
     const saved = site().saved;
     if (!saved?.store || !base?.item) return;
@@ -283,7 +312,7 @@
       name: [collection, codes || record.name].filter(Boolean).join(" · "), brand,
       sel: [text(one(".nt-type", nameLink.parentElement)), chosen.name].filter(Boolean).join(" · "),
       href: base.item.href + nameLink.search,
-      image: chosen.photo || (record.shown === chosen.name ? base.item.image : swatch),
+      image: chosen.photo?.src || (record.shown === chosen.name ? base.item.image : swatch),
     };
     saved.toggle(save, { item, swatches: swatch ? [{ name: chosen.name, src: swatch }] : [] });
   }
@@ -450,6 +479,9 @@
     const image = one(".ad-media img", item);
     if (image !== null) {
       const photo = image.cloneNode();
+      // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
+      photo.removeAttribute("srcset");
+      photo.removeAttribute("sizes");
       photo.hidden = false;
       photo.loading = "eager";
       picture.replaceChildren(photo);
@@ -477,7 +509,7 @@
     const chosen = current.options.find((f) => f.id === variant.value) || current.options[0];
     modelLink.search = new URLSearchParams({ fin: chosen.id }).toString();
     const image = one("img", picture);
-    if (image && image.src !== (chosen.photo || current.photo)) image.src = chosen.photo || current.photo;
+    showPhoto(image, chosen.photo || current.photo, true);
     if (inPhoto !== null) {
       const shown = chosen.photo ? chosen.name : current.shown;
       inPhoto.hidden = !image || !shown;
@@ -489,6 +521,9 @@
     if (holder !== null) {
       if (swatch !== null) {
         const copy = swatch.cloneNode();
+        // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
+        copy.removeAttribute("srcset");
+        copy.removeAttribute("sizes");
         copy.hidden = false;
         holder.replaceChildren(copy);
         guard(copy);

@@ -57,7 +57,9 @@ export default async function sanitaryCollection({ ROOT, check, wp, importAll, r
   const furnitureId = Number(itaca.html.match(/data-choice="(\d+)" data-key="basin-furniture"/)?.[1] ?? 0);
   const furniture = await api(family, { lang: "el", sub: "ceramica-cielo-itaca", views: "product", fit: furnitureId, group: "finish" });
   check("«Με έπιπλο» gives Itaca's six washbasins with furniture", furniture.totals?.product === 6, JSON.stringify(furniture.totals));
-  const agave = Number(itaca.html.match(/value="(\d+)" data-key="ceramic:agave"/)?.[1] ?? 0);
+  const agave = Number(itaca.html.match(/value="(\d+)" data-part="bas" data-key="ceramic:agave"/)?.[1] ?? 0);
+  check("Itaca identifies ceramic Agave as a basin finish and prints the chip's responsive images",
+    agave > 0 && /data-key="ceramic:agave"[^>]*><span class="ic-chip"><img [^>]+srcset="[^"]+320w/.test(itaca.html));
   const withAgave = await api(family, { lang: "el", sub: "ceramica-cielo-itaca", views: "product", fit: furnitureId, finish: agave });
   check("and in ceramic Agave, all six, one with its own photograph of Agave", withAgave.totals?.product === 6 && (withAgave.views.product.html.match(/data-photos="[^"]*"/g) || []).some((photos) => photos.includes(String(agave))), JSON.stringify(withAgave.totals));
   const code = await api(family, { lang: "el", sub: "ceramica-cielo-itaca", views: "product", q: "it-vsk" });
@@ -144,6 +146,11 @@ export default async function sanitaryCollection({ ROOT, check, wp, importAll, r
   unlinkSync(join(dir, "collections/zz-test-sanicol-aria.json"));
   importAll();
   // More than the command's guard of 25 at once: the number is said, as the command asks.
+  const dry = wp(["afd", "retire", "--dry-run", `--dir=${dir}`, `--max=${SANCOL_TEST_PRODUCTS + 1}`]);
+  const proposed = dry.out.split("\n").map(line => line.trim()).filter(line => /^(product|collection) /.test(line));
+  const expected = Array.from({ length: SANCOL_TEST_PRODUCTS }, (_, i) => `product zz-test-sanicol-aria-${String(i + 1).padStart(2, "0")}`);
+  check("the retirement dry run lists every missing ID, including those after the first 20",
+    dry.ok && proposed.sort().join("\n") === ["collection zz-test-sanicol-aria", ...expected].join("\n"), dry.out.slice(-500));
   const retired = wp(["afd", "retire", `--dir=${dir}`, `--max=${SANCOL_TEST_PRODUCTS + 1}`]);
   check(`wp afd retire retires the ${SANCOL_TEST_PRODUCTS + 1} and builds the listings`, retired.ok && new RegExp(`${SANCOL_TEST_PRODUCTS + 1} record\\(s\\) retired`).test(retired.out) && /sanitary-collection: build \d+ published/.test(retired.out), retired.out.slice(-400));
   check("the retired collection's address is redirected", (await get("/collections/zz-test-sanicol-aria/")).status === 301);

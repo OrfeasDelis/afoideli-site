@@ -1,0 +1,15 @@
+{
+  "about": "The picture widths (D-121): which smaller copies of a catalogue picture exist, under which names, and how they are made. Read by the theme (inc/pictures.php), which prints them as srcset, and by npm run media:widths (scripts/lib/media/widths.ts), which makes them; a test holds the two in step. Change it only by a decision: every page's srcset and every file of the store follow it.",
+  "widths": [320, 640, 960, 1280],
+  "smaller": 0.8,
+  "always": [320, 640],
+  "unknownWidth": 1600,
+  "name": "{stem}.w{width}.{ext}",
+  "quality": { "webp": 80, "jpg": 82, "jpeg": 82 },
+  "rules": [
+    "A width of the list is made from a picture when it is at most `smaller` times the picture's own width: resized to that width, its height in the same proportion (rounded), in the picture's own format at `quality`. A picture is never enlarged.",
+    "A width of `always` that is not made by that rule is the picture's own bytes under that width's name, so that it exists for every picture: a page that does not know a picture's width (a swatch named by its path alone) asks for those two and the picture itself.",
+    "A file is named by inserting .w<width> before the picture's extension, in the picture's own folder: /media/x/y.webp gives /media/x/y.w640.webp.",
+    "Only pictures of the store (an address under /media/) have widths. The picture itself stays the largest candidate, described by its own width, or by `unknownWidth` where the page does not know it."
+  ]
+}

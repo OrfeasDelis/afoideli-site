@@ -9,6 +9,17 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-126 · 2026-12-19 · Keep the selected finish consistent across pictures, saves and enquiries
+
+For PR #73 the owner asked to “retain all the changes from both PRs, run + lock and leave it ready for me to merge.”
+Apply D-121 together with D-124 and D-125 in both languages. The owner retains the merge.
+
+- When a tap finish changes, its photograph, responsive image choices, dimensions, description, link and saved selection must agree. Clearing the choice restores the original card. Only use cleared images. Enlarged and comparison views use the original file.
+- A saved tile article keeps the article photograph and the colour swatch separately. The saved swatch is a URL string. A missing swatch leaves the sample list empty.
+- Sanitary finishes identify the part they configure. Keep the responsive chip and the linked partial selection together. Search keeps responsive images for both types of results and saves only products.
+- In the enquiry form, arrow keys move between request types. Space confirms the checked option even when the browser emits no click.
+- The retirement dry run lists every proposed type and ID for comparison with the removed records. It makes no changes. The limit on actual retirements still applies.
+
 ## D-125 · 2026-12-19 · Save and enquire about products, browse collections
 
 The owner marked six screenshots on PR #73 and asked to “remove the + from collections in general” and “keep inquiries for specific products”. He also asked to “remove gradone or such type of special pieces from tiles, make it a scraping rule as well”. His scope includes desktop. Apply these rules to both languages at every width, including search, later batches, older templates and new families. This updates D-124 and earlier family rules wherever they conflict.
@@ -66,6 +77,90 @@ families pinned by D-115. The earlier rules still govern the records, order of c
   A failed page fetch can be retried explicitly.
 - Pin the shared script with the frame. Record each family's use of the shared controls in its own lock.
   No checkout, new service, new data fields or deployment is part of this decision.
+
+## D-121 · 2026-12-18 · Responsive pictures: several widths of every picture, srcset and sizes on every family's pictures
+
+**Decided by the owner.** His brief for the round of 18 December 2026: "Three pieces, chosen from the audit of 17
+December 2026: 1. The frame (header, menu, footer) drawn from the records, not the pack. 2. The home page drawn from the
+records, not the pack. 3. Responsive pictures: several widths per picture, srcset and sizes. The look stays exactly as
+it is today. No designer step: I want these pages kept as they stand (docs/page-workflow.md, step 1, last paragraph)."
+On locked families: "This touches locked families: I approve pinning those locks again under a new decision." Asked
+whether the picture widths stay on the Vercel store for now, built so the later move is one folder copy and one
+setting, he answered at 19:32 Athens time: "A)yes". This entry is the third piece, on the branch
+`responsive-pictures`. The design below was settled by the coordinating session; each point is **awaiting the
+owner**.
+
+1. **The widths.** 320, 640, 960 and 1280 px wide, the ladder proposed, kept after measuring what the families draw: from
+   a 36 px thumbnail to a 975 px gallery photograph at 1440 px, and up to 1,180 device pixels on a 390 px phone at
+   density 3; a 160 px width would have served only the smallest swatches, which 320 serves at any density up to 4.
+   A width is made where it is at most 0.8 times the picture's width (at least a fifth narrower, at most 64% of its
+   pixels), never enlarged, in the picture's own format and proportions (the height rounded), WebP at quality 80, JPEG
+   at 82 (mozjpeg). The picture itself stays the largest candidate. A width that would not come out smaller in bytes
+   than its picture is made again at 70, 60 and 50, and is otherwise the picture's own bytes (48 files of the list).
+2. **Where a page does not know a picture's width.** A swatch is named in the records by its path alone (`colours[].swatch`,
+   `finishes[].swatch` and the like), and the page may not look its size up. So the two smallest widths, 320 and 640, exist for every picture: where
+   one is not a fifth smaller, it is the picture's own bytes under that name (1,555 files, about 60 MB). Such a picture's
+   `srcset` names those two and the picture itself, described as 1,600 px wide (`unknownWidth`), the store's largest
+   for nearly all; a page whose slot needs more than 640 device pixels then takes the picture itself, as today.
+3. **One rule, read by both sides.** `web/wp-content/themes/afoideli/inc/pictures.json` holds the widths, the 0.8, the
+   two widths every picture has, the name and the qualities. The theme reads it in `inc/pictures.php` (no WordPress, no
+   lookup at a request: a candidate's address comes from the picture's address and width); `npm run media:widths`
+   reads it in `scripts/lib/media/widths.ts`. `tests/scripts/media/widths.test.ts` runs the theme's PHP over all 4,945
+   pictures of the list and holds the widths it names to those the script makes; `tests/php/pictures.test.php` holds
+   the theme's side on small cases. No record, schema or catalogue file changed; the list
+   (`generated/media-manifest.json`) keeps its meaning and was not written.
+4. **The names and the folder.** A width sits beside its picture in the store, `.w<width>` before the extension:
+   `media/x/y.webp` has `media/x/y.w640.webp`. On the computer that makes them they are kept apart, in
+   `public/media-widths/` (git-ignored), so that `public/media`, `npm run media:manifest` and `npm run content:check`
+   are unchanged. The move to the site's server is one folder `media/` holding both, and the one setting `mediaBase`.
+5. **The command and the upload.** `npm run media:widths` makes the widths this disk lacks (idempotent; `--dry-run`),
+   and `--check-store` asks the store for each width at its public address and fails, listing what it lacks.
+   `npm run media:upload` sends the widths with the pictures where `public/media-widths` exists, each hashed from the
+   disk (a width is made on the computer that uploads it, so no list can know its bytes) and read back like a picture;
+   where the folder lacks a width it refuses, naming it. The upload's dry run, journal, read back, plan question and
+   "never deletes" are unchanged. `upload-images.bat` makes the widths first and checks the store after the upload.
+   Made on the build machine: **13,694 files, 514.4 MB** (12,139 resized, 1,555 the picture's own bytes), in about
+   19 minutes on two shared cores; a second run made none.
+6. **The pages.** The base gains `afoideli_family_srcset()`, `afoideli_family_srcset_attrs()` and
+   `afoideli_family_srcset_data()`; every picture of the store that the nine families print carries `srcset` and the
+   `sizes` of its slot, measured in Chrome from 320 to 1920 px and written in each family's file
+   (`afoideli_tc_sizes()` and the like) and its lock's part 4. The first picture keeps `fetchpriority="high"` and its
+   `sizes` alone; a lazy one has `sizes="auto, …"`, so a browser that knows its laid-out width uses that (the tiles
+   category's cards made larger by the visitor's choice of columns). `src`, `width`, `height`, `alt`, classes, crops and
+   positions are unchanged. A preload of a first picture gains `imagesrcset` and `imagesizes` (`afoideli_family_head()`;
+   `inc/head.php` passes the two attributes to WordPress, in the very lines the home's branch writes for the same
+   reason, D-120, so that the two merge cleanly). A script that shows another picture in a slot takes its
+   candidates from the data attribute the server printed (`data-picture-srcset`, `data-photo-srcset`,
+   `data-general-srcset`, the fifth member of a sanitary card's `data-photos`) and the slot's `data-sizes`; an enlarged
+   view (a viewer, a zoom, a «Try finishes» layer) shows the picture itself, as before. The search's results page
+   (`inc/search.php`) prints its cards' pictures the same way.
+7. **The test site's store.** `afoideli_family_media()` reads the base through the new filter
+   `afoideli_family_media_base` (the pack's `mediaBase` when nothing sets it, which is the site). Only a test site sets
+   it, with a must-use plugin of its own, to a local copy of the store. The pack's own pages are unchanged.
+8. **The ten one-line aliases `afoideli_tc_*`** at the end of `inc/family.php` are removed: no file of the repository or
+   of a branch on GitHub calls them.
+9. **Not covered:** the pages the pack still draws (the frame, the home, the brands, contact, the showrooms, the
+   categories not built); the header's search suggestions, drawn by `search.js`; the swatches the
+   tiles and sanitary categories' scripts draw from the listing route's choices (the filters' samples, the sanitary
+   Finish heading after a selection): the route's choices carry paths only, and the script makes no address; the tap
+   product's comparison swatches, drawn by its script. Each shows the picture itself, as before.
+10. **The merge waits for the upload.** A page that asks for a width the store lacks shows no picture there. The owner
+    runs the steps of `docs/runbook.md`, "The pictures' widths", and `npm run media:widths -- --check-store` passes
+    before the pull request is merged.
+
+**Measured** on a local WordPress with all 1,247 records and a local copy of the store (lab numbers, not a host, not
+the store's own timing), in the pull request: the page corpus, 7,140 answers in both languages, identical to `main`'s
+once `srcset`, `sizes`, the candidates' data attributes and the preloads' two attributes are taken out (6 WordPress
+archive pages of unstable order compared by status, as the corpus does); 87,985 `<img>`, 188 without `width` and
+`height`, each a store picture whose record gives no pixel size (44 product cards), as on `main`; 14,129 candidate
+addresses, each on the local store and none larger than its picture. The Lighthouse phone profile's largest paint and
+the pictures transferred are in the pull request.
+
+Every lock is pinned again on this entry: `tile-collection` (which also pins the base, now with `inc/pictures.php` and
+`inc/pictures.json`), `product-sheet`, `tap-category`, `tap-collection`, `tap-product`, `tile-category`,
+`sanitary-category`, `sanitary-collection` and `sanitary-product`; and `search`, whose results page's cards get their
+widths too, after its own pull request (#67, D-118) was merged into this branch: its store pictures' address now comes
+from `afoideli_family_media_base()`, the same address on the site.
 
 ## D-120 · 2026-12-18 · The home page drawn from the records: `/` and `/en/` leave the pack
 

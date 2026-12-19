@@ -2,9 +2,9 @@
   "id": "sanitary-product",
   "title": "Sanitary product page",
   "state": "locked",
-  "version": 7,
+  "version": 8,
   "lockedOn": "2026-12-17",
-  "decision": "D-125",
+  "decision": "D-121",
   "specification": "docs/design/pages/SANITARY_PRODUCT.md",
   "records": {
     "type": "product",
@@ -156,12 +156,12 @@
     ]
   },
   "pins": {
-    "docs/locks/sanitary-product.md": "e9b84fe28cdcae539928b833178fd762ebde17377279b2da194cbb62a1df419d",
+    "docs/locks/sanitary-product.md": "29c47132ec90b34e10bf13a7f2d377cf7068ddfc28c30c646792d08cfcd863d5",
     "docs/design/pages/SANITARY_PRODUCT.md": "e2c9bdfc7c0b84e8447c9bed222d4534cbdf11c67682feb53badce161daf75a1",
-    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "b8cb7220c44cdd580f529b8992b3a983c9dace520b14a4625603024a127a33e1",
-    "web/wp-content/themes/afoideli/views/sanitary-product.php": "a24e6066eaea96eb60ccd9ea51b127d857b743926f4628957bfb2d8f78abdaac",
+    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "b643a261d6446738d12170683e529f0abb680df7946881c57783a21b86671064",
+    "web/wp-content/themes/afoideli/views/sanitary-product.php": "932bd1723162ab21b3990d1ea837052d23117e8ccd02e762c1e5f010accb9d8c",
     "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "1c03d785b8b7748122ea19c221227ae0323fb89fff440fb4bbfe3c8d8be6b486",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "c797243f2a0e4cda101925366276d520fe9da4ee43104d9f70e1b4b075061745"
+    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "70b26b44ffc0b9bd00a02c1385b970722e5d67dbfd4ac9a504101cde3b8adf98"
   },
   "history": [
     {
@@ -205,6 +205,12 @@
       "date": "2026-12-19",
       "decision": "D-125",
       "note": "Keep finish choices and remove the repeated selection line and visible request tags."
+    },
+    {
+      "version": 8,
+      "date": "2026-12-19",
+      "decision": "D-121",
+      "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
     }
   ]
 }

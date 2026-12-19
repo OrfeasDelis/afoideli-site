@@ -617,8 +617,9 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 	// The tile picture the page opens on (D-038): the chosen article's colour in its surface where the record holds that
 	// picture, else the colour's swatch («Εικόνα σε αναμονή» where it has none).
 	$picture = array(
-		'url' => $chosen['swatch'],
-		'alt' => $chosen['alt'],
+		'url'   => $chosen['swatch'],
+		'width' => 0,
+		'alt'   => $chosen['alt'],
 	);
 	if ( null !== $selection && isset( $pictures[ $selection['colour'] ][ $selection['surface'] ] ) ) {
 		$picture = $pictures[ $selection['colour'] ][ $selection['surface'] ];
@@ -637,6 +638,23 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 		'pictures'  => $pictures,
 		'picture'   => $picture,
 		'labels'    => $labels,
+	);
+}
+
+/**
+ * What each picture of the page asks for (D-121): the `sizes` of each slot, what the sheet draws it at for each width of
+ * the screen, measured in Chrome from 320 to 1920 px on florim-sensiterre (docs/locks/tile-collection.md, part 4). The
+ * gallery's is the head's preload's too.
+ *
+ * @return array<string, string>
+ */
+function afoideli_tc_sizes() {
+	return array(
+		'gallery' => '(max-width: 760px) 100vw, (max-width: 1050px) 56vw, (max-width: 1560px) 62.5vw, 975px',
+		'slab'    => '(max-width: 760px) calc(32.5vw - 16px), (max-width: 1560px) 14.5vw, 226px',
+		'sample'  => '(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 34.2vw, (max-width: 1560px) 38vw, 590px',
+		'grain'   => '(max-width: 760px) 44px, 64px',
+		'card'    => '(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px',
 	);
 }
 
@@ -663,8 +681,9 @@ function afoideli_tc_pictures( $record, $colours, $surfaces ) {
 				continue;
 			}
 			$pictures[ (string) $colour_id ][ (string) $surface_id ] = array(
-				'url' => $url,
-				'alt' => implode( ' · ', array_filter( array( $colour['alt'], (string) $surface_name ), 'strlen' ) ),
+				'url'   => $url,
+				'width' => (int) ( $entry['width'] ?? 0 ),
+				'alt'   => implode( ' · ', array_filter( array( $colour['alt'], (string) $surface_name ), 'strlen' ) ),
 			);
 		}
 	}
@@ -924,7 +943,9 @@ function afoideli_tc_head( $model, $frame ) {
 				$model['langs']
 			),
 			'picture'     => afoideli_family_social_picture( $record, $lang ),
-			'preload'     => array() !== $model['gallery'] ? $model['gallery'][0]['url'] : null,
+			'preload'       => array() !== $model['gallery'] ? $model['gallery'][0]['url'] : null,
+			'preload_width' => array() !== $model['gallery'] ? $model['gallery'][0]['width'] : 0,
+			'preload_sizes' => afoideli_tc_sizes()['gallery'],
 			'hidden'      => ! afoideli_family_published( $record ),
 			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {
 				return afoideli_family_collection_ld( $model, $description, $canonical, $picture );

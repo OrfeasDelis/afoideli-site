@@ -327,7 +327,9 @@
     let arrow = false;
     typeField?.addEventListener("keydown", event => {
       arrow = event.key.startsWith("Arrow");
-      if ((event.key === "Escape" || event.key === "Enter") && state.type) {
+      // Space on a checked radio does not always dispatch a click after keyboard navigation.
+      const reselect = event.key === " " && event.target instanceof HTMLInputElement && event.target.name === "type" && event.target.checked;
+      if ((event.key === "Escape" || event.key === "Enter" || reselect) && state.type) {
         event.preventDefault();
         confirmType();
       }

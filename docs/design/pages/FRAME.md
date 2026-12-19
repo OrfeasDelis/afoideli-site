@@ -17,7 +17,7 @@ earlier instructions on the same controls.
 
 Keep the plus for saving. Use chevrons to expand sections and grid icons to change density. Show six static
 brand links and one directory link on the home page. Let the visitor group, edit and share saved choices and
-request a quote. Keep the preset request type editable.
+request a quote. Keep the preset request type editable. Arrow keys move between request types and Space confirms the checked option.
 
 These rules govern differences with earlier updates.
 

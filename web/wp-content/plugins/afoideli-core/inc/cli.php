@@ -543,7 +543,7 @@ class Afoideli_CLI {
 	 * ## OPTIONS
 	 *
 	 * [--dry-run]
-	 * : Lists what would be retired and changes nothing.
+	 * : Lists every type and ID that would be retired and changes nothing.
 	 *
 	 * [--max=<number>]
 	 * : Refuses to retire more records than this: a wrong content folder looks like a cleared catalogue. Default: 25.
@@ -570,16 +570,18 @@ class Afoideli_CLI {
 			WP_CLI::success( 'Nothing to retire: every record WordPress holds has its file.' );
 			return;
 		}
+		// A dry run must identify every proposed retirement, even in a large catalogue update.
+		$limit = $dry_run ? $total : 20;
 		$shown = 0;
 		foreach ( $orphans as $type => $uids ) {
 			foreach ( $uids as $uid ) {
-				if ( ++$shown <= 20 ) {
+				if ( ++$shown <= $limit ) {
 					WP_CLI::log( "  {$type} {$uid}" );
 				}
 			}
 		}
-		if ( $total > 20 ) {
-			WP_CLI::log( '  … and ' . ( $total - 20 ) . ' more.' );
+		if ( $total > $limit ) {
+			WP_CLI::log( '  … and ' . ( $total - $limit ) . ' more.' );
 		}
 		$max = (int) ( $assoc['max'] ?? 25 );
 		if ( $total > $max ) {

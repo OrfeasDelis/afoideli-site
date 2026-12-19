@@ -305,6 +305,24 @@ A page and an answer of the route are the same for every visitor. They are stale
 published: after an import or a retirement that changed a tap record, a brand, a page's publication, or the mapping.
 The import then empties the caches (`docs/runbook.md`, "The listing tables"). The saved list never reaches the server.
 
+### Pictures (D-121)
+
+Every picture of the store is printed with `srcset` (its widths of `inc/pictures.json` and itself) and the `sizes` of
+its slot, by the base's `afoideli_family_srcset_attrs()`; `src`, `width`, `height`, `alt`, the frames and the crops are
+as before. The first picture loads at once (`fetchpriority="high"`, its `sizes` without `auto`); every other is lazy,
+its `sizes` led by `auto`. A swatch named by its path alone, whose width the record does not give, asks for the widths
+every picture has (320 and 640) and the picture itself. The `sizes` below are written in `afoideli_tcat_sizes()` (`inc/tap-category.php`); the widths drawn were
+measured in Chrome at 390, 768 and 1440 px on `/categories/taps/` on 18 December 2026 (a sweep from 320 to 1920 px holds every
+`sizes` within 2% under and 2% over what is drawn, but a fixed small size, which is a ceiling).
+
+| Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
+| --- | --- | --- |
+| A collection's card; the head's preload | 172 / 356 / 438 | `(max-width: 760px) calc(50vw - 23px), (max-width: 1023px) 46.4vw, (max-width: 1553px) calc(30.4vw + 1px), 473px` |
+| A product's card | 172 / 356 / 323 | `(max-width: 760px) calc(50vw - 23px), (max-width: 1023px) 46.4vw, (max-width: 1050px) 30.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px` |
+| A use's shortcut | 83 / 79 / 137 | `(max-width: 760px) calc(24.5vw - 13px), (max-width: 1320px) 10.4vw, 137px` |
+
+The cards the listing route sends later are printed by the same card view, with the same attributes.
+
 ### Budgets and tests
 
 The `category` budgets of `config/budgets.json`, with no exception. Measured on 16 December 2026 on a local WordPress

@@ -162,6 +162,23 @@ A new build changes the state's build number, which the pages send to the route 
 caches (`afoideli_listing_purge()`). The engine's revision is part of the fingerprint, so a plugin that changes what an
 entry holds is built again by the next import. Nothing of a visitor enters an answer.
 
+### Pictures (D-121)
+
+A result card's picture of the store is printed with `srcset` (its widths of `inc/pictures.json` and itself) and the
+`sizes` of its grid, by the base's `afoideli_family_srcset_attrs()`; `src`, `width`, `height`, `alt`, `loading` and
+the frames are as before. The first three collections' pictures load at once, their `sizes` alone; every other is
+lazy, its `sizes` led by `auto`. The `sizes` are written in `afoideli_search_sizes()` (`inc/search.php`); the widths
+drawn were measured in Chrome at 390, 768 and 1440 px on `/search/?q=florim` on 18 December 2026 (a sweep from 320 to
+1920 px holds every `sizes` at most 2% over what is drawn and never under it). The address of a store picture now comes
+from the base's `afoideli_family_media_base()`, the pack's `mediaBase` (the same address on the site; a test site points
+it at a local copy of the store). A brand's logo, the theme's own, and the header's suggestions, drawn by `search.js`,
+are unchanged.
+
+| Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
+| --- | --- | --- |
+| A collection's card | 168 / 349 / 422 | `(max-width: 760px) calc(50vw - 27px), (max-width: 1023px) calc(45.4vw + 1px), (max-width: 1553px) calc(29.3vw + 1px), 456px` |
+| A product's card | 168 / 349 / 306 | `(max-width: 760px) calc(50vw - 27px), (max-width: 1023px) calc(45.4vw + 1px), (max-width: 1050px) calc(29.3vw + 1px), (max-width: 1542px) 21.4vw, 330px` |
+
 ### Budgets and tests
 
 The `search` page type's budgets (`config/budgets.json`: 300,000 bytes, 75,000 gzip, 60 queries, no record read).

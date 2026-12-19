@@ -49,6 +49,23 @@ const AFOIDELI_SANPROD_SET_FAMILY = 'sanitary-collection';
 const AFOIDELI_SANPROD_CAT_FAMILY = 'sanitary-category';
 
 /**
+ * What each picture of the page asks for (D-121): the `sizes` of each slot, what the sheet draws it at for each width of
+ * the screen, measured in Chrome from 320 to 1920 px on ceramica-cielo-enjoy-ejla60-wall-hung
+ * (docs/locks/sanitary-product.md, part 4). The shot's is the head's preload's too, and the «Try finishes» front view's.
+ *
+ * @return array<string, string>
+ */
+function afoideli_sanprod_sizes() {
+	return array(
+		'shot'   => '(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) calc(41.3vw + 1px), (max-width: 1557px) 39.1vw, 609px',
+		'thumb'  => '44px',
+		'option' => '50px',
+		'link'   => '25px',
+		'piece'  => '(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px',
+	);
+}
+
+/**
  * The page's words: the approved proposal's wording table (its notes, section 5) and the site's own messages where it
  * has them. A word the page shows from a record is the record's.
  *
@@ -1098,7 +1115,9 @@ function afoideli_sanprod_head( $model, $frame ) {
 			),
 			'picture'     => $model['picture'],
 			// The opening photograph is the page's largest picture.
-			'preload'     => array() !== $model['gallery'] ? $model['gallery'][0]['url'] : null,
+			'preload'       => array() !== $model['gallery'] ? $model['gallery'][0]['url'] : null,
+			'preload_width' => array() !== $model['gallery'] ? $model['gallery'][0]['width'] : 0,
+			'preload_sizes' => afoideli_sanprod_sizes()['shot'],
 			'priority'    => true,
 			'hidden'      => ! afoideli_family_published( $record ),
 			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {

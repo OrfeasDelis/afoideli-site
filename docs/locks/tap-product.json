@@ -2,9 +2,9 @@
   "id": "tap-product",
   "title": "Tap product page",
   "state": "locked",
-  "version": 7,
+  "version": 9,
   "lockedOn": "2026-12-15",
-  "decision": "D-125",
+  "decision": "D-126",
   "specification": "docs/design/pages/TAP_PRODUCT.md",
   "records": {
     "type": "product",
@@ -152,12 +152,12 @@
     ]
   },
   "pins": {
-    "docs/locks/tap-product.md": "f5a0cfdf1b1eab491b3bb580d402c2743497715fd02319f34498c337c4728f6b",
+    "docs/locks/tap-product.md": "b21c1d380ac27db075442ef58ea06c176154b259bc48f24f2db039c172c7bc75",
     "docs/design/pages/TAP_PRODUCT.md": "25640032d5bd96c0aa6268730ffd5e4769c297c8ed08ad66647ab9ce2f9b040c",
-    "web/wp-content/themes/afoideli/inc/tap-product.php": "1726590f9135befeef48691ce337b2f5cad891d1e4907fcef69ed91b4d974970",
-    "web/wp-content/themes/afoideli/views/tap-product.php": "b97e65bb6262c967b64b314407efa5b7b97f2f1f24267ca5e065f834efd2669a",
+    "web/wp-content/themes/afoideli/inc/tap-product.php": "0679f36cf33f73a58acab698b73cd5d1ff281044c8d59fe470d95915494f2932",
+    "web/wp-content/themes/afoideli/views/tap-product.php": "2b92a82bf04365bad4665aea20a775297746657b71c5272bcec7f9ccc044a7e4",
     "web/wp-content/themes/afoideli/assets/css/tap-product.css": "f3ac7f83a0c0bd1afca79d327336e8be86df56d05d9faf83579ef64321398982",
-    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "4243edfa968a529d1ab2a04ed1c8be33de4943cda5cc14329d385e5e562d4ca9"
+    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "03302d5dfaa0e09b84ac128816f2812a19fe6ff5e8e71df58965d8797a2b3200"
   },
   "history": [
     {
@@ -201,6 +201,18 @@
       "date": "2026-12-19",
       "decision": "D-125",
       "note": "Carry selected finishes without the duplicate summary or visible enquiry tags."
+    },
+    {
+      "version": 8,
+      "date": "2026-12-19",
+      "decision": "D-121",
+      "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
+    },
+    {
+      "version": 9,
+      "date": "2026-12-19",
+      "decision": "D-126",
+      "note": "Retain responsive fallback photos and show full files in zoom and comparison"
     }
   ]
 }

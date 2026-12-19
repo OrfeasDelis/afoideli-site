@@ -8,6 +8,9 @@
 //   npm run media:upload -- --apply            uploads what the store lacks, and reads each file back
 //   npm run media:upload -- --apply --overwrite-changed   also replaces the store's files that differ from the list
 //   npm run media:upload -- --verify-all       reads back every file of the list the store holds (writes nothing)
+//   The pictures' widths (D-121) go with them: every width npm run media:widths made in public/media-widths, each to
+//   the store beside its picture (public/media-widths/x/y.w640.webp is the store's media/x/y.w640.webp). Where that
+//   folder is missing, the pictures go alone; where it lacks a width the rule gives, nothing is sent.
 //   --plan=hobby | --plan=pro                  the Vercel account's plan: its pace, and whether a run may go past a
 //                                              Hobby account's month (Pro's pace, and no run past it, when not stated)
 //   --concurrency=<1-16>                       requests at a time (6 by default)
@@ -25,13 +28,16 @@
 // The report, in the git-ignored folder .media-upload/: report-<time>.json and .txt, the same as latest.json and
 // latest.txt, and the journal of uploads of each store (journal-<store id>.jsonl), from which a stopped run is taken up
 // again. The exit code is 0 when all is well, 2 when the store holds files that differ from the list, 1 on any failure.
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { MEDIA_MANIFEST_PATH, MediaManifestError, readMediaManifest } from "../lib/content/sources/media-manifest.ts";
-import type { MediaManifest } from "../lib/content/sources/media-manifest.ts";
+import type { ManifestEntry, MediaManifest } from "../lib/content/sources/media-manifest.ts";
 import { hasMediaFolder, MediaScanError, scanMediaFolder } from "./lib/media/manifest.ts";
 import { maskTokens } from "./lib/media/token-file.ts";
+import { readWidthsRule, widthFileOnDisk, widthFiles, WIDTHS_FOLDER } from "./lib/media/widths.ts";
 import {
   exitCodeOf,
   runUpload,
@@ -126,6 +132,31 @@ export function diskDifferences(manifest: MediaManifest, publicDir: string): rea
   const listed = new Set(manifest.files.map((entry) => entry.path));
   for (const file of scan.files) if (!listed.has(file.path)) lines.push(`${file.path}: on disk, not in the list`);
   return lines;
+}
+
+/**
+ * The pictures' widths (D-121) as entries of the list, read from public/media-widths, where npm run media:widths made
+ * them: each width the rule gives a picture of the list, with its bytes and SHA-256 as this disk holds it (a width is
+ * made on the computer that uploads it, so the list cannot know its bytes) and its picture's rights. None where the
+ * folder is missing (no width was made on this computer); the widths the folder lacks, named, where it is there.
+ */
+export function widthEntries(manifest: MediaManifest, publicDir: string, root: string): { entries: ManifestEntry[]; missing: string[] } | null {
+  if (!existsSync(join(publicDir, WIDTHS_FOLDER))) return null;
+  const rule = readWidthsRule(root);
+  const entries: ManifestEntry[] = [];
+  const missing: string[] = [];
+  for (const entry of manifest.files) {
+    for (const file of widthFiles(rule, entry)) {
+      const place = widthFileOnDisk(publicDir, file.path);
+      if (!existsSync(place)) {
+        missing.push(file.path);
+        continue;
+      }
+      const bytes = readFileSync(place);
+      entries.push({ path: file.path, bytes: bytes.length, width: file.width, height: file.height, sha256: createHash("sha256").update(bytes).digest("hex"), rights: entry.rights });
+    }
+  }
+  return { entries, missing };
 }
 
 /** The journal of one store's uploads: one JSON line per event; a line a stopped run left half-written is skipped. */
@@ -296,6 +327,8 @@ export async function vercelBlobClient(token: string): Promise<BlobClient> {
 }
 
 export interface MainDeps {
+  /** The project's root, where the widths' rule is read (the project's own where not given). */
+  readonly root?: string;
   readonly manifestFile: string;
   readonly publicDir: string;
   readonly reportDir: string;
@@ -349,11 +382,24 @@ export async function main(
       deps.err(`media:upload: no picture under ${join(deps.publicDir, "media")}: an upload sends the pictures on this disk`);
       return 1;
     }
+    // The pictures' widths go with the pictures (D-121), once npm run media:widths has made every one of them.
+    const widths = widthEntries(manifest, deps.publicDir, deps.root ?? ROOT);
+    if (widths !== null && widths.missing.length > 0) {
+      deps.err(`media:upload: ${widths.missing.length} widths of the pictures are not on this disk: run npm run media:widths, then upload`);
+      for (const path of widths.missing.slice(0, 20)) deps.err(`  ${path}`);
+      return 1;
+    }
+    if (widths !== null) deps.out(`media:upload: the pictures and their ${widths.entries.length} widths (public/${WIDTHS_FOLDER})`);
+    const isWidth = new Set(widths === null ? [] : widths.entries.map((entry) => entry.path));
+    const sent: MediaManifest = widths === null ? manifest : { files: [...manifest.files, ...widths.entries] };
     const client = await deps.client(token);
     const journal = fileJournal(join(deps.reportDir, `journal-${storeIdOf(token) ?? "store"}.jsonl`));
-    const report = await runUpload(manifest, options, {
+    const report = await runUpload(sent, options, {
       client,
-      readFile: async (path) => new Uint8Array(await readFile(join(deps.publicDir, ...path.split("/").filter((segment) => segment !== "")))),
+      readFile: async (path) =>
+        isWidth.has(path)
+          ? new Uint8Array(await readFile(widthFileOnDisk(deps.publicDir, path)))
+          : new Uint8Array(await readFile(join(deps.publicDir, ...path.split("/").filter((segment) => segment !== "")))),
       journal,
       now: deps.now,
       sleep: deps.sleep,

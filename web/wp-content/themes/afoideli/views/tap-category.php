@@ -32,6 +32,7 @@ $afoideli_tcat_media = static function ( $picture ) {
 		return;
 	}
 	echo '<div class="ad-media ad-media--1x1 ad-media--contain"><img src="' . esc_url( $picture['url'] ) . '"';
+	echo afoideli_family_srcset_attrs( $picture['url'], $picture['width'], afoideli_tcat_sizes()['use'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 	if ( $picture['width'] > 0 && $picture['height'] > 0 ) {
 		echo ' width="' . esc_attr( (string) $picture['width'] ) . '" height="' . esc_attr( (string) $picture['height'] ) . '"';
 	}

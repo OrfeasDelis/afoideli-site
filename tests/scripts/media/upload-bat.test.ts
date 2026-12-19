@@ -30,6 +30,17 @@ describe("upload-images.bat", () => {
     for (const line of code.filter((each) => each.includes("(echo") && each.includes("%BLOB_ENV%"))) expect(line, line).toContain('"%BLOB_ENV%" &');
   });
 
+  it("makes the pictures' widths before the dry run, stops if that fails, and checks the store for them after an upload (D-121)", () => {
+    const widths = code.indexOf("node scripts\\media-widths.ts");
+    expect(widths).toBeGreaterThan(code.findIndex((line) => line.includes("inside this folder")));
+    expect(widths).toBeLessThan(code.findIndex((line) => line.includes("--dry-run")));
+    expect(code[widths + 1]).toMatch(/^if errorlevel 1 \(.*exit \/b 1\)$/u);
+    const check = code.findIndex((line) => line.includes("node scripts\\media-widths.ts --check-store"));
+    expect(check).toBeGreaterThan(code.findIndex((line) => line.includes("--apply")));
+    expect(code[check]).toMatch(/^if "%CHECKSTORE%"=="1" \(/u);
+    expect(code[check - 1]).toBe('if "%UPLOADED%"=="0" set "CHECKSTORE=1"');
+  });
+
   it("refuses a token file inside the folder, before anything runs", () => {
     const refusal = code.findIndex((line) => line.includes("inside this folder"));
     expect(refusal).toBeGreaterThan(0);

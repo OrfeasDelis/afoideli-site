@@ -21,6 +21,8 @@ __pycache__/
 
 # The pictures: masters live outside Git; generated/media-manifest.json lists them
 public/media/
+# The pictures' smaller copies (npm run media:widths, D-121): made from public/media by the rule, never listed
+public/media-widths/
 media-masters/
 # The picture upload's journal and reports (npm run media:upload): what each run sent and read back, with the store's
 # address. They stay on the computer that uploads.

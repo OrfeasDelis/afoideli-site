@@ -23,6 +23,7 @@ $afoideli_ps_pic  = $afoideli_ps_m['picture'];
 $afoideli_ps_room = $afoideli_ps_m['room'];
 $afoideli_ps_f    = $afoideli_ps_m['facts'];
 $afoideli_ps_gen  = $afoideli_ps_m['general'];
+$afoideli_ps_sizes = afoideli_ps_sizes();
 
 // The theme's icons (the proposal's, which are the design system's).
 $afoideli_ps_icons = array(
@@ -51,7 +52,7 @@ $afoideli_ps_states = array(
 	'unavailable' => afoideli_word( $afoideli_ps_lang, 'ds.unavailable', 'en' === $afoideli_ps_lang ? 'Not available' : 'Δεν διατίθεται' ),
 	'unknown'     => afoideli_word( $afoideli_ps_lang, 'ds.onRequest', 'en' === $afoideli_ps_lang ? 'On request' : 'Κατόπιν ερωτήματος' ),
 );
-?><main id="main" class="site-main fb-product ps" data-afd="EnquirySiteProvider" data-afd-i="0"><div class="shell ps-wrap" data-product="<?php echo esc_attr( $afoideli_ps_m['id'] ); ?>" data-pending="<?php echo esc_attr( $afoideli_ps_l['pending'] ); ?>" data-collection="<?php echo esc_attr( null !== $afoideli_ps_m['coll'] ? $afoideli_ps_m['coll']['name'] : '' ); ?>"<?php echo null !== $afoideli_ps_gen ? ' data-general="' . esc_url( $afoideli_ps_gen['url'] ) . '" data-general-alt="' . esc_attr( $afoideli_ps_gen['alt'] ) . '" data-general-width="' . esc_attr( (string) $afoideli_ps_gen['width'] ) . '" data-general-height="' . esc_attr( (string) $afoideli_ps_gen['height'] ) . '"' : ''; ?>>
+?><main id="main" class="site-main fb-product ps" data-afd="EnquirySiteProvider" data-afd-i="0"><div class="shell ps-wrap" data-product="<?php echo esc_attr( $afoideli_ps_m['id'] ); ?>" data-pending="<?php echo esc_attr( $afoideli_ps_l['pending'] ); ?>" data-collection="<?php echo esc_attr( null !== $afoideli_ps_m['coll'] ? $afoideli_ps_m['coll']['name'] : '' ); ?>"<?php echo null !== $afoideli_ps_gen ? ' data-general="' . esc_url( $afoideli_ps_gen['url'] ) . '" data-general-alt="' . esc_attr( $afoideli_ps_gen['alt'] ) . '" data-general-width="' . esc_attr( (string) $afoideli_ps_gen['width'] ) . '" data-general-height="' . esc_attr( (string) $afoideli_ps_gen['height'] ) . '"' . afoideli_family_srcset_data( 'general-srcset', $afoideli_ps_gen['url'], $afoideli_ps_gen['width'] ) : ''; ?>>
 <nav class="crumb" aria-label="<?php echo esc_attr( $afoideli_ps_trail ); ?>"><ol><li class="crumb-more"><button type="button" class="hbtn" aria-label="<?php echo esc_attr( $afoideli_ps_more ); ?>">…</button></li>
 <?php
 $afoideli_ps_last = count( $afoideli_ps_m['crumbs'] ) - 2;
@@ -83,8 +84,8 @@ endforeach;
 		<figure class="ps-stage">
 <?php if ( null !== $afoideli_ps_pic ) : ?>
 			<a class="ps-open<?php echo null !== $afoideli_ps_m['guides'] ? ' is-reviewed' : ''; ?>" href="<?php echo esc_url( $afoideli_ps_pic['url'] ); ?>" aria-haspopup="dialog">
-				<span class="ps-piece">
-					<img src="<?php echo esc_url( $afoideli_ps_pic['url'] ); ?>" alt="<?php echo esc_attr( $afoideli_ps_pic['alt'] ); ?>"<?php echo $afoideli_ps_pic['width'] > 0 ? ' width="' . esc_attr( (string) $afoideli_ps_pic['width'] ) . '" height="' . esc_attr( (string) $afoideli_ps_pic['height'] ) . '"' : ''; ?> decoding="async" fetchpriority="high">
+				<span class="ps-piece" data-sizes="<?php echo esc_attr( $afoideli_ps_sizes['piece'] ); ?>">
+					<img src="<?php echo esc_url( $afoideli_ps_pic['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_ps_pic['url'], $afoideli_ps_pic['width'], $afoideli_ps_sizes['piece'], false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> alt="<?php echo esc_attr( $afoideli_ps_pic['alt'] ); ?>"<?php echo $afoideli_ps_pic['width'] > 0 ? ' width="' . esc_attr( (string) $afoideli_ps_pic['width'] ) . '" height="' . esc_attr( (string) $afoideli_ps_pic['height'] ) . '"' : ''; ?> decoding="async" fetchpriority="high">
 				</span>
 	<?php if ( null !== $afoideli_ps_m['guides'] ) : ?>
 				<span class="ps-measure ps-across type-caption ad-tech" aria-hidden="true"><?php echo esc_html( $afoideli_ps_m['guides']['across'] ); ?></span>
@@ -94,7 +95,7 @@ endforeach;
 			</a>
 <?php else : ?>
 			<a class="ps-open" aria-haspopup="dialog">
-				<span class="ps-piece ad-media--empty"><span class="ad-media__msg"><?php echo esc_html( $afoideli_ps_l['pending'] ); ?></span></span>
+				<span class="ps-piece ad-media--empty" data-sizes="<?php echo esc_attr( $afoideli_ps_sizes['piece'] ); ?>"><span class="ad-media__msg"><?php echo esc_html( $afoideli_ps_l['pending'] ); ?></span></span>
 				<span class="ps-expand"><span class="ad-sr"><?php echo esc_html( $afoideli_ps_l['enlarge'] ); ?></span><?php echo $afoideli_ps_icons['enlarge']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 			</a>
 <?php endif; ?>
@@ -116,11 +117,11 @@ endforeach;
 				<div class="ps-palette">
 	<?php foreach ( $afoideli_ps_m['finishes'] as $afoideli_ps_index => $afoideli_ps_finish ) : ?>
 					<label class="ps-choice<?php echo 'documented' !== $afoideli_ps_finish['status'] ? ' is-' . esc_attr( $afoideli_ps_finish['status'] ) : ''; ?>">
-						<input class="ad-sr" type="radio" name="article" value="<?php echo esc_attr( $afoideli_ps_finish['id'] ); ?>" data-code="<?php echo esc_attr( (string) $afoideli_ps_finish['code'] ); ?>" data-row="<?php echo esc_attr( null === $afoideli_ps_finish['row'] ? '' : (string) $afoideli_ps_finish['row'] ); ?>"<?php echo null !== $afoideli_ps_finish['photo'] ? ' data-photo="' . esc_url( $afoideli_ps_finish['photo']['url'] ) . '" data-alt="' . esc_attr( $afoideli_ps_finish['photo']['alt'] ) . '" data-width="' . esc_attr( (string) $afoideli_ps_finish['photo']['width'] ) . '" data-height="' . esc_attr( (string) $afoideli_ps_finish['photo']['height'] ) . '"' : ''; ?><?php echo $afoideli_ps_index === $afoideli_ps_sel['index'] ? ' checked' : ''; ?><?php echo $afoideli_ps_index === $afoideli_ps_sel['first'] ? ' data-first' : ''; ?><?php echo 'unavailable' === $afoideli_ps_finish['status'] ? ' disabled' : ''; ?> hidden>
+						<input class="ad-sr" type="radio" name="article" value="<?php echo esc_attr( $afoideli_ps_finish['id'] ); ?>" data-code="<?php echo esc_attr( (string) $afoideli_ps_finish['code'] ); ?>" data-row="<?php echo esc_attr( null === $afoideli_ps_finish['row'] ? '' : (string) $afoideli_ps_finish['row'] ); ?>"<?php echo null !== $afoideli_ps_finish['photo'] ? ' data-photo="' . esc_url( $afoideli_ps_finish['photo']['url'] ) . '" data-alt="' . esc_attr( $afoideli_ps_finish['photo']['alt'] ) . '" data-width="' . esc_attr( (string) $afoideli_ps_finish['photo']['width'] ) . '" data-height="' . esc_attr( (string) $afoideli_ps_finish['photo']['height'] ) . '"' . afoideli_family_srcset_data( 'photo-srcset', $afoideli_ps_finish['photo']['url'], $afoideli_ps_finish['photo']['width'] ) : ''; ?><?php echo $afoideli_ps_index === $afoideli_ps_sel['index'] ? ' checked' : ''; ?><?php echo $afoideli_ps_index === $afoideli_ps_sel['first'] ? ' data-first' : ''; ?><?php echo 'unavailable' === $afoideli_ps_finish['status'] ? ' disabled' : ''; ?> hidden>
 		<?php if ( '' !== $afoideli_ps_finish['swatch'] ) : ?>
-						<span class="ps-square"><img src="<?php echo esc_url( $afoideli_ps_finish['swatch'] ); ?>" alt="" width="1600" height="1600" loading="lazy" decoding="async"></span>
+						<span class="ps-square"<?php echo null !== $afoideli_ps_finish['photo'] ? ' data-sizes="' . esc_attr( $afoideli_ps_sizes['thumbnail'] ) . '"' : ''; ?>><img src="<?php echo esc_url( $afoideli_ps_finish['swatch'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_ps_finish['swatch'], 0, $afoideli_ps_sizes['square'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> alt="" width="1600" height="1600" loading="lazy" decoding="async"></span>
 		<?php elseif ( ! empty( $afoideli_ps_finish['photo']['url'] ) ) : ?>
-						<span class="ps-square ps-thumbnail"><img src="<?php echo esc_url( $afoideli_ps_finish['photo']['url'] ); ?>" alt="" width="<?php echo esc_attr( (string) ( $afoideli_ps_finish['photo']['width'] ?: 96 ) ); ?>" height="<?php echo esc_attr( (string) ( $afoideli_ps_finish['photo']['height'] ?: 96 ) ); ?>" loading="lazy" decoding="async"></span>
+						<span class="ps-square ps-thumbnail"><img src="<?php echo esc_url( $afoideli_ps_finish['photo']['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_ps_finish['photo']['url'], $afoideli_ps_finish['photo']['width'], $afoideli_ps_sizes['thumbnail'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> alt="" width="<?php echo esc_attr( (string) ( $afoideli_ps_finish['photo']['width'] ?: 96 ) ); ?>" height="<?php echo esc_attr( (string) ( $afoideli_ps_finish['photo']['height'] ?: 96 ) ); ?>" loading="lazy" decoding="async"></span>
 		<?php endif; ?>
 						<span class="ps-colour type-body-sm"><?php echo esc_html( $afoideli_ps_finish['name'] ); ?></span>
 		<?php if ( '' !== $afoideli_ps_finish['group'] ) : ?>
@@ -200,14 +201,14 @@ endforeach;
 	<section class="ps-room" id="room" aria-labelledby="room-title">
 		<h2 class="type-h2" id="room-title"><?php echo esc_html( $afoideli_ps_l['room'] ); ?></h2>
 		<a class="ps-room-photo" aria-haspopup="dialog" href="<?php echo esc_url( $afoideli_ps_room['photo']['url'] ); ?>">
-			<img src="<?php echo esc_url( $afoideli_ps_room['photo']['url'] ); ?>"<?php echo $afoideli_ps_room['photo']['width'] > 0 ? ' width="' . esc_attr( (string) $afoideli_ps_room['photo']['width'] ) . '" height="' . esc_attr( (string) $afoideli_ps_room['photo']['height'] ) . '"' : ''; ?> alt="<?php echo esc_attr( $afoideli_ps_room['photo']['alt'] ); ?>"<?php echo '' !== $afoideli_ps_room['photo']['position'] ? ' style="object-position:' . esc_attr( $afoideli_ps_room['photo']['position'] ) . '"' : ''; ?> loading="lazy" decoding="async">
+			<img src="<?php echo esc_url( $afoideli_ps_room['photo']['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_ps_room['photo']['url'], $afoideli_ps_room['photo']['width'], $afoideli_ps_sizes['room'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?><?php echo $afoideli_ps_room['photo']['width'] > 0 ? ' width="' . esc_attr( (string) $afoideli_ps_room['photo']['width'] ) . '" height="' . esc_attr( (string) $afoideli_ps_room['photo']['height'] ) . '"' : ''; ?> alt="<?php echo esc_attr( $afoideli_ps_room['photo']['alt'] ); ?>"<?php echo '' !== $afoideli_ps_room['photo']['position'] ? ' style="object-position:' . esc_attr( $afoideli_ps_room['photo']['position'] ) . '"' : ''; ?> loading="lazy" decoding="async">
 			<span class="ps-expand"><span class="ad-sr"><?php echo esc_html( $afoideli_ps_l['enlarge'] ); ?></span><?php echo $afoideli_ps_icons['enlarge']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 		</a>
 		<div class="ps-caption">
 			<p class="type-eyebrow"><?php echo esc_html( $afoideli_ps_room['maker'] ); ?></p>
 	<?php foreach ( $afoideli_ps_room['rows'] as $afoideli_ps_row ) : ?>
 			<a<?php echo $afoideli_ps_row['own'] ? ' class="ps-match" data-code="' . esc_attr( $afoideli_ps_row['code'] ) . '"' : ''; ?> href="<?php echo esc_url( $afoideli_ps_row['href'] ); ?>">
-				<span class="ps-chip"><?php if ( '' !== $afoideli_ps_row['swatch'] ) : ?><img src="<?php echo esc_url( $afoideli_ps_row['swatch'] ); ?>" alt="" width="1600" height="1600" loading="lazy" decoding="async"><?php endif; ?></span>
+				<span class="ps-chip"><?php if ( '' !== $afoideli_ps_row['swatch'] ) : ?><img src="<?php echo esc_url( $afoideli_ps_row['swatch'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_ps_row['swatch'], 0, $afoideli_ps_sizes['chip'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> alt="" width="1600" height="1600" loading="lazy" decoding="async"><?php endif; ?></span>
 				<span><span class="ad-link type-body"><?php echo esc_html( $afoideli_ps_row['title'] ); ?></span><span class="type-body-sm ad-tech"><?php echo esc_html( $afoideli_ps_row['line'] ); ?></span></span>
 			</a>
 	<?php endforeach; ?>

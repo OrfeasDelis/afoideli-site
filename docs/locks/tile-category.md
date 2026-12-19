@@ -306,6 +306,22 @@ A page and an answer of the route are the same for every visitor. They are stale
 published: after an import or a retirement that changed a tile record, a brand, a page's publication, or the mapping.
 The import then empties the caches (`docs/runbook.md`, "The listing tables"). The saved list never reaches the server.
 
+### Pictures (D-121)
+
+Every picture of the store is printed with `srcset` (its widths of `inc/pictures.json` and itself) and the `sizes` of
+its slot, by the base's `afoideli_family_srcset_attrs()`; `src`, `width`, `height`, `alt`, the frames and the crops are
+as before. The first picture loads at once (`fetchpriority="high"`, its `sizes` without `auto`); every other is lazy,
+its `sizes` led by `auto`. A swatch named by its path alone, whose width the record does not give, asks for the widths
+every picture has (320 and 640) and the picture itself. The `sizes` below are written in `afoideli_tiles_sizes()` (`inc/tile-category.php`); the widths drawn were
+measured in Chrome at 390, 768 and 1440 px on `/categories/tiles/` on 18 December 2026 (a sweep from 320 to 1920 px holds every
+`sizes` within 2% under and 2% over what is drawn, but a fixed small size, which is a ceiling).
+
+| Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
+| --- | --- | --- |
+| A collection's or a product's card, at the columns the page opens with; the head's preload | 171 / 233 / 255 | `(max-width: 599px) calc(50vw - 23px), (max-width: 1050px) calc(30.9vw - 5px), (max-width: 1319px) calc(22.4vw + 1px), (max-width: 1550px) calc(18.4vw - 10px), 275px` |
+
+A card made larger by the visitor's choice of fewer columns is lazy, so a browser that knows its laid-out width (`sizes="auto"`) asks for that. The cards the listing route sends later are printed by the same card view. The colour filter's samples, which the script draws from the route's choices, show the sample itself, as before (not covered: the route's choices carry no widths).
+
 ### Budgets and tests
 
 The `category` budgets of `config/budgets.json`, with no exception. Measured on 15 December 2026 on a local WordPress
