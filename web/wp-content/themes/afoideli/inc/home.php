@@ -78,7 +78,7 @@ function afoideli_home_theme_picture( $path ) {
 	$width  = (int) ( $info['width'] ?? 0 );
 	$set    = array();
 	foreach ( (array) ( $info['widths'] ?? array() ) as $w ) {
-		$set[] = '%%THEME%%/assets/img' . preg_replace( '/\.jpg$/', '-' . (int) $w . '.jpg', $path ) . ' ' . (int) $w . 'w';
+		$set[] = '%%THEME%%/assets/img' . preg_replace( '/\.(jpe?g|webp)$/', '-' . (int) $w . '.$1', $path ) . ' ' . (int) $w . 'w';
 	}
 	if ( array() !== $set && $width > 0 ) {
 		$set[] = $base . ' ' . $width . 'w';

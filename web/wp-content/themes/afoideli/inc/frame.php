@@ -71,6 +71,21 @@ function afoideli_frame_icon( $name ) {
 }
 
 /**
+ * A language link's accessible name: its visible code, then the language's name («EN · English»), so that the name a
+ * voice user says, the code shown, is in the name (WCAG 2.5.3).
+ *
+ * @param string $lang   The page's language.
+ * @param string $target The link's language.
+ * @return string Plain text.
+ */
+function afoideli_frame_lang_name( $lang, $target ) {
+	$key  = ucfirst( 'en' === $target ? 'en' : 'el' );
+	$code = afoideli_word( $lang, 'tpl.header.langCode' . $key, '' );
+	$name = afoideli_word( $lang, 'tpl.header.langName' . $key, '' );
+	return '' !== $code && '' !== $name ? $code . ' · ' . $name : $code . $name;
+}
+
+/**
  * A word of the v2 menu as the prepared data holds it (D-131): its own text (navigation.json's `label`), or the
  * messages' word for its key.
  *
@@ -193,7 +208,7 @@ function afoideli_frame_menu_html( $lang, $data ) {
 		. ( '' !== $looks ? '<div class="fm-panel" id="fm-panel-feel" role="group" aria-labelledby="fm-tab-feel" hidden>' . $looks . '</div>' : '' )
 		. '</nav><nav class="fm-side" aria-label="' . esc_attr( $w( 'site.shell.library' ) ) . '">' . $side . '</nav></div>'
 		. '<div class="fm-end"><a href="' . afoideli_frame_href( 'en' === $lang ? '/en' : '/' ) . '">' . afoideli_frame_text( $w( 'site.common.home' ) ) . '</a>'
-		. '<a class="fh-lang" lang="' . $other . '" hreflang="' . $other . '" aria-label="' . esc_attr( $w( 'tpl.header.langName' . ucfirst( $other ) ) ) . '" href="%%ALT:' . $other . '%%">' . afoideli_frame_text( $w( 'tpl.header.langCode' . ucfirst( $other ) ) ) . '</a></div>'
+		. '<a class="fh-lang" lang="' . $other . '" hreflang="' . $other . '" aria-label="' . esc_attr( afoideli_frame_lang_name( $lang, $other ) ) . '" href="%%ALT:' . $other . '%%">' . afoideli_frame_text( $w( 'tpl.header.langCode' . ucfirst( $other ) ) ) . '</a></div>'
 		. '</dialog>';
 }
 

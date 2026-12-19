@@ -62,5 +62,5 @@ echo '<div class="ad-page"><a class="ad-skip" href="#main">' . afoideli_frame_te
 	. '<div class="fh-tools fh-tools--end header-cluster">'
 	. $afoideli_frame_rooms
 	. '<button type="button" class="hbtn fh-saved" aria-haspopup="dialog" aria-expanded="false" aria-label="' . esc_attr( $afoideli_frame_w( 'ds.shortlist' ) ) . '">' . afoideli_frame_icon( 'list' ) . '<span class="fh-label">' . afoideli_frame_text( $afoideli_frame_w( 'site.shell.listShort' ) ) . '</span></button>'
-	. '<a class="fh-lang" lang="' . $afoideli_frame_other . '" hreflang="' . $afoideli_frame_other . '" aria-label="' . esc_attr( $afoideli_frame_w( 'tpl.header.langName' . ucfirst( $afoideli_frame_other ) ) ) . '" href="%%ALT:' . $afoideli_frame_other . '%%">' . afoideli_frame_text( $afoideli_frame_w( 'tpl.header.langCode' . ucfirst( $afoideli_frame_other ) ) ) . '</a>'
+	. '<a class="fh-lang" lang="' . $afoideli_frame_other . '" hreflang="' . $afoideli_frame_other . '" aria-label="' . esc_attr( afoideli_frame_lang_name( $afoideli_frame_lang, $afoideli_frame_other ) ) . '" href="%%ALT:' . $afoideli_frame_other . '%%">' . afoideli_frame_text( $afoideli_frame_w( 'tpl.header.langCode' . ucfirst( $afoideli_frame_other ) ) ) . '</a>'
 	. '</div></div></header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.

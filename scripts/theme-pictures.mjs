@@ -19,10 +19,13 @@ const FOLDERS = [join(THEME, "assets/img"), join(ROOT, "public")];
 const LIST = join(THEME, "assets/pictures.json");
 /** The widths made of an opener photograph, those smaller than its own. */
 const WIDTHS = [640, 960, 1280, 1600];
-/** The photographs made in several widths: the opener's, and the categories' (opener slides and families, D-136). */
-const SCALED = /^(?:floor-bath\/landing-[a-z]+|categories\/[a-z0-9-]+(?<!-\d{3,4}))\.jpg$/;
+/**
+ * The photographs made in several widths, in their own format: the opener's, the showrooms' (the footer, D-131) and the
+ * categories' (opener slides and families, D-136).
+ */
+const SCALED = /^(?:floor-bath\/landing-[a-z]+\.jpg|showrooms\/[a-z0-9-]+(?<!-\d{3,4})\.(?:jpe?g|webp)|categories\/[a-z0-9-]+(?<!-\d{3,4})\.jpg)$/;
 /** The theme's other pictures the home prints, listed with their size only. */
-const LISTED = [/^showrooms\/[a-z0-9-]+\.(?:jpe?g|webp|png)$/, /^categories\/[a-z0-9-]+(?<!-\d{3,4})\.jpg$/];
+const LISTED = [/^showrooms\/[a-z0-9-]+(?<!-\d{3,4})\.(?:jpe?g|webp|png)$/, /^categories\/[a-z0-9-]+(?<!-\d{3,4})\.jpg$/];
 const check = process.argv.includes("--check");
 
 const originals = (folder) =>
@@ -39,8 +42,9 @@ for (const path of ["floor-bath", "showrooms", "categories"].flatMap(originals).
   if (SCALED.test(path)) {
     entry.widths = [];
     for (const target of WIDTHS.filter((w) => w < width)) {
-      const name = path.replace(/\.jpg$/, `-${target}.jpg`);
-      const bytes = await sharp(source).resize({ width: target }).jpeg({ quality: 78, mozjpeg: true }).toBuffer();
+      const name = path.replace(/\.(jpe?g|webp)$/, `-${target}.$1`);
+      const resized = sharp(source).resize({ width: target });
+      const bytes = await (path.endsWith(".webp") ? resized.webp({ quality: 80 }) : resized.jpeg({ quality: 78, mozjpeg: true })).toBuffer();
       for (const folder of FOLDERS) {
         const file = join(folder, name);
         if (existsSync(file) && readFileSync(file).equals(bytes)) continue;
