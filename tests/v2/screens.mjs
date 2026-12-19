@@ -4,7 +4,7 @@
 // Greek page names as its `en` alternate, so the tool works on a site whose English slugs differ (free Polylang).
 //
 //   node tests/v2/screens.mjs --base=http://localhost:8093 --out=<folder> [--widths=350,390,768,1440] [--only=home,brands]
-//        [--full=1]
+//        [--full=1] [--extra=name:/path/,…]
 //
 // Chrome: /usr/bin/google-chrome unless CHROME_PATH says otherwise. Pictures from hosts the network refuses are
 // missing; the index lists every failed request's host. Nothing is submitted and nothing is saved on the site.
@@ -38,6 +38,11 @@ const PAGES = {
   contact: "/contact/",
   search: "/search/?q=florim",
 };
+// --extra=name:/path/,name:/path/ adds pages (a pack-drawn page, an unbuilt category) to the set.
+for (const pair of (args.extra ?? "").split(",").filter(Boolean)) {
+  const at = pair.indexOf(":");
+  PAGES[pair.slice(0, at)] = pair.slice(at + 1);
+}
 const only = args.only ? new Set(args.only.split(",")) : null;
 
 async function english(path) {
