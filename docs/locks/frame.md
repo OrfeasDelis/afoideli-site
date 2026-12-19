@@ -175,6 +175,7 @@ The `editorial` page type's budgets. The frame adds no query to a page that has 
 
 | Test | Holds |
 | --- | --- |
+| `tests/wp/playground.sh` | On WordPress with SQLite, the first SensiTerre import and a forced rebuild publish the collection and products in Greek and English (D-127). |
 | `tests/wp/suites/frame.mjs` | The frame on a pack page, a WordPress page, a family's page and the home, in both languages; the menu's data; a category added to the taxonomy appears after an import; verify fails while the frame is out of date |
 | `tests/content/frame-navigation.test.ts` | `navigation.json`'s `frame` and the rule that holds its ids |
 | `tests/wp/suites/home.mjs` | The home in both languages: every category, the spaces, worlds and brands of `navigation.json`, the counts, the opener's first photograph fetched first in several widths and preloaded so, each head tag once; a rule and a record changed show after an import |

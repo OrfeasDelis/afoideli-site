@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 7,
+  "version": 8,
   "lockedOn": "2026-12-18",
-  "decision": "D-126",
+  "decision": "D-127",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -74,7 +74,7 @@
     ]
   },
   "pins": {
-    "docs/locks/frame.md": "164de7790172d402150eaae006dd6d857cd25307894cb82cce511ac9cd2828a1",
+    "docs/locks/frame.md": "1808166831e606ad3cd51116c2c79d79a9988dd03cf89826dae9df665bfe8b43",
     "docs/design/pages/FRAME.md": "0248c7ea2d213fa626c8bb209e2e779c232fd77c8f358c6c0536134b052a907c",
     "web/wp-content/themes/afoideli/views/frame-header.php": "6b55096a3fba60619d7ae1b3ce99e283cd09641251c067c4f3bf7e94e6634f42",
     "web/wp-content/themes/afoideli/views/frame-footer.php": "a8f806bd0d0da3ab0110a54b129f49a605c27e7e9f73a4a8baf6efa3d7fd5188",
@@ -92,7 +92,7 @@
     "web/wp-content/themes/afoideli/inc/enqueue.php": "d6d3c85c155212398f4c80ca9a4b7ded88e4e9b0cf22c3acd0d58f8a8094d92a",
     "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "16cd63f749eda4b717057d4d7b871f9843dba0f8028c40d4efc1028afc98dd07",
     "web/wp-content/plugins/afoideli-core/inc/listing/values.php": "097c8660981f258857b8e2c7c7215af9c398d2163fab124b94895946fd2f07b3",
-    "web/wp-content/plugins/afoideli-core/inc/listing-build.php": "d22673477a4b11771e54fee81062fcda4820827227e98fc268e7a536be4c224b",
+    "web/wp-content/plugins/afoideli-core/inc/listing-build.php": "79458b6ff117271a44914c2f227ce4c66dc972c51e132dff96ee6bafeff699d2",
     "web/wp-content/plugins/afoideli-core/inc/listing.php": "5e19b90843e8c1e5d60a3cdac9b7fd1b16d8fed92247d14199e981afc1210b85",
     "web/wp-content/themes/afoideli/assets/css/enquiries.css": "819c03d2e06e75bef03b49ef38713faad4a1a996e152ad85bb2372ece249aeb3",
     "web/wp-content/themes/afoideli/assets/css/legacy-catalogue.css": "8e08fd3975e167bd744004f42c8dca289634b6294d4edcf53f1b10666fe71727",
@@ -147,6 +147,12 @@
       "date": "2026-12-19",
       "decision": "D-126",
       "note": "Confirm the checked enquiry type with Space after arrow key navigation"
+    },
+    {
+      "version": 8,
+      "date": "2026-12-19",
+      "decision": "D-127",
+      "note": "Read back listing batches and count distinct cards on both SQLite and MariaDB"
     }
   ]
 }
