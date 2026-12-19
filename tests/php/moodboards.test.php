@@ -156,6 +156,7 @@ return array(
 		afd_same( array( 'isolated-product', 'chip', 'isolated-product', 'chip' ), array_column( $d['choices'], 'type' ) );
 		afd_same( '/media/fx-1-chrome.webp', $d['choices'][0]['image']['src'] );
 		afd_same( 'FX-2', $d['choices'][3]['model'] );
+		afd_same( array( 'product' => 'fx-1', 'finish' => 'chrome', 'code' => null, 'href' => '/en/products/fx-1?fin=chrome', 'save' => 'fx-1-chrome', 'name' => 'FX-1' ), $d['choices'][0]['ref'] );
 		afd_same( array( 'fx-2' ), $d['choices'][3]['internal']['products'] );
 		afd_same( array( 'fx-1/gold', 'fx-2/gold' ), $d['report']['unmapped'] );
 	},

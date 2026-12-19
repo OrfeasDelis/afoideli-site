@@ -214,6 +214,10 @@ export async function checkMoodboards(base, options = {}) {
             await p.evaluate(([key, value]) => localStorage.setItem(key, JSON.stringify(value)), [KEY, options.board]);
             await p.reload();
             await p.locator(".mb-piece").first().waitFor();
+            // As the reference: the first material open, with its finishes in its row.
+            await p.locator(".mb-layer-head").last().click();
+            await p.locator(".mb-swatch").first().waitFor({ timeout: 15000 }).catch(() => {});
+            await p.evaluate(() => window.scrollTo(0, 0));
             await p.waitForLoadState("networkidle");
             await p.screenshot({ path: join(options.shots, `moodboards--${lang}--${width}.png`) });
             await shot.close();

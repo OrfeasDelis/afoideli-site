@@ -9,13 +9,14 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
-## D-149 · 2026-12-19 · A product alone and a finish chip stand on the board without their white ground
+## D-149 · 2026-12-19 · A product alone and a finish chip keep their own white ground on the board
 
-**Awaiting the owner.** On the Moodboards board a product photographed alone (`isolated-product`) and a finish chip
-are drawn in their own proportion with their white ground multiplied away, so that the object stands on the board, as
-the proposal's tap and basin cutouts do. Every picture is a rectangle: the proposal's hand-cut outlines of three taps,
-a basin and a door are not built, and no finish is painted on another finish's photograph (D-143). A tile sample, a
-detail and a collection photograph fill their rectangle edge to edge.
+**Awaiting the owner.** On the Moodboards board every picture is a rectangle in its own proportion, as the records hold
+it. A product photographed alone (`isolated-product`) and a finish chip keep the white ground they were photographed
+on: the records hold no cutout, and a blend that hid the white also showed the layers beneath through the object. The
+proposal's hand-cut outlines of three taps, a basin and a door are not built, and no finish is painted on another
+finish's photograph (D-143). A tile sample, a detail and a collection photograph fill their rectangle edge to edge.
+Transparent product pictures, where makers supply them, would make true cutouts possible without a code change.
 
 ## D-148 · 2026-12-19 · What a board sends to the saved list and to a quote
 

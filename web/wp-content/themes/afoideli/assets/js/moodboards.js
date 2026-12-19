@@ -128,6 +128,7 @@
     { past: [], future: [] },
   ];
   let selected = null; // A layer's id on the active board.
+  let nudging = false; // Whether the dock's arrows are open.
   const board = () => state.boards[state.active];
   const layerOf = (id) => board().layers.find((layer) => layer.id === id) || null;
   const snapshot = () => JSON.stringify(board().layers);
@@ -297,19 +298,34 @@
     dock.replaceChildren();
     if (layer === null) return;
     const locked = layer.pinned;
-    dock.append(
-      h("button", { type: "button", class: "mb-tool mb-tool--finish", disabled: layer.retired, onclick: () => openFinishes(layer.id), "aria-label": `${words.editFinish}: ${layer.choice.label}` }, icon("finish"), h("span", { text: layer.choice.label })),
+    // The arrows, a single-pointer alternative to dragging, open above the dock as the proposal's do.
+    const arrows = h("div", { class: "mb-nudge", hidden: !nudging },
       dockButton(words.left, "left", () => nudge(layer.id, -2, 0), locked),
       dockButton(words.up, "up", () => nudge(layer.id, 0, -2), locked),
       dockButton(words.down, "down", () => nudge(layer.id, 0, 2), locked),
       dockButton(words.right, "right", () => nudge(layer.id, 2, 0), locked),
+    );
+    const move = dockButton(words.move, "move", () => {
+      nudging = !nudging;
+      arrows.hidden = !nudging;
+      move.setAttribute("aria-expanded", String(nudging));
+    }, locked);
+    move.setAttribute("aria-expanded", String(nudging));
+    const pinButton = dockButton(layer.pinned ? words.unpin : words.pin, "pin", () => pin(layer.id), false, layer.pinned);
+    const removeButton = dockButton(words.remove, "close", () => remove(layer.id));
+    pinButton.classList.add("mb-tool--wide-only");
+    removeButton.classList.add("mb-tool--wide-only");
+    dock.append(
+      arrows,
+      h("button", { type: "button", class: "mb-tool mb-tool--finish", disabled: layer.retired, onclick: () => openFinishes(layer.id), "aria-label": `${words.editFinish}: ${layer.choice.label}` }, icon("finish"), h("span", { text: layer.choice.label })),
+      move,
       dockButton(words.smaller, "minus", () => resize(layer.id, -4), locked),
       dockButton(words.larger, "plus", () => resize(layer.id, 4), locked),
       dockButton(words.back, "back", () => restack(layer.id, -1)),
       dockButton(words.front, "front", () => restack(layer.id, 1)),
       dockButton(words.duplicate, "copy", () => duplicate(layer.id)),
-      dockButton(layer.pinned ? words.unpin : words.pin, "pin", () => pin(layer.id), false, layer.pinned),
-      dockButton(words.remove, "close", () => remove(layer.id)),
+      pinButton,
+      removeButton,
     );
   }
 
@@ -341,6 +357,7 @@
           h("button", { type: "button", class: "mb-link mb-link--end", onclick: () => remove(layer.id), text: words.remove }),
         );
         if (layer.retired) row.append(h("p", { class: "mb-note", text: words.retiredNote }));
+        else row.append(inlineFinishes(layer));
         row.append(actions);
       }
       list.append(row);
@@ -666,20 +683,46 @@
     return h("div", {}, grid, note, more);
   }
 
-  /** Another finish of the same model, in place: never another model's finish (D-142). */
-  function openFinishes(id) {
-    const layer = layerOf(id);
-    if (!layer || layer.retired) return;
-    const { el, body } = dialog(fmt("finishesOf", [layer.entry.name, layer.choice.model].filter(Boolean).join(" · ")), "mb-dialog--finishes");
+  /** Which choices are this layer's other finishes: the same product's, else the same model's; never another's (D-142). */
+  function sameModel(layer) {
     const model = layer.choice.model;
     const product = layer.choice.ref?.product ?? null;
-    const keep = (choice) => {
-      if (choice.id === layer.choice.id) return false;
+    return (choice) => {
       if (layer.choice.type === "collection-photo") return true;
       if (choice.type === "collection-photo") return false;
       if (product !== null && choice.ref) return choice.ref.product === product;
       return model === null ? choice.model === null : choice.model === model;
     };
+  }
+
+  /** The open layer's finishes, in its row: the first page of them, the chosen one pressed; the rest in the dialog. */
+  function inlineFinishes(layer) {
+    const box = h("div", { class: "mb-finishes", role: "group", "aria-label": `${words.finish}: ${layer.choice.label}` },
+      h("p", { class: "mb-finishes-label" }, h("strong", { text: words.finish }), " ", h("span", { text: layer.choice.label })));
+    const row = h("div", { class: "mb-swatches" });
+    box.append(row);
+    const keep = sameModel(layer);
+    entryChoices(layer.entry.id, 0).then((page) => {
+      const shown = (page.choices || []).filter(keep).slice(0, 12);
+      for (const choice of shown) {
+        const on = choice.id === layer.choice.id;
+        row.append(h("button", { type: "button", class: `mb-swatch mb-swatch--${choice.type}`, "aria-pressed": String(on), "aria-label": [choice.label, choice.component].filter(Boolean).join(", "), title: choice.label, onclick: () => (on ? null : place(layer.entry, choice, layer.id)) }, picture(choice.image, "", "44px")));
+      }
+      if ((page.total || 0) > (page.choices || []).length || (page.choices || []).filter(keep).length > shown.length) {
+        row.append(h("button", { type: "button", class: "mb-link", "aria-haspopup": "dialog", onclick: () => openFinishes(layer.id), text: words.allFinishes }));
+      }
+      if (!shown.length) box.remove();
+    }).catch(() => box.remove());
+    return box;
+  }
+
+  /** Another finish of the same model, in place: never another model's finish (D-142). */
+  function openFinishes(id) {
+    const layer = layerOf(id);
+    if (!layer || layer.retired) return;
+    const { el, body } = dialog(fmt("finishesOf", [layer.entry.name, layer.choice.model].filter(Boolean).join(" · ")), "mb-dialog--finishes");
+    const same = sameModel(layer);
+    const keep = (choice) => choice.id !== layer.choice.id && same(choice);
     body.append(choiceGrid(layer.entry, (choice) => {
       el.close();
       place(layer.entry, choice, id);

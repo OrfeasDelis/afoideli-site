@@ -93,13 +93,13 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
   check("an unknown collection is Not found", (await route("/zz-no-such-collection", { lang: "en" })).status === 404);
 
   // ---------------------------------------------------------------------------------------- the workflow
-  const base = read("collections/florim-earthtech.json");
+  const earth = read("collections/florim-earthtech.json");
   const other = collections.find((c) => c.brand !== "florim" && c.category === "tiles");
-  const card = { ...base.media.card, src: null, width: null, height: null, rights: "none" };
+  const card = { ...earth.media.card, src: null, width: null, height: null, rights: "none" };
   delete card.rightsSource;
-  write("collections/zz-test-mb-new.json", { ...base, id: "zz-test-mb-new", slug: "zz-test-mb-new", name: "Zqmb Twin", colours: [base.colours[0]], media: { card } });
+  write("collections/zz-test-mb-new.json", { ...earth, id: "zz-test-mb-new", slug: "zz-test-mb-new", name: "Zqmb Twin", colours: [earth.colours[0]], media: { card } });
   write("collections/zz-test-mb-twin.json", { ...other, id: "zz-test-mb-twin", slug: "zz-test-mb-twin", name: "Zqmb Twin" });
-  write("collections/florim-earthtech.json", { ...base, name: "Earthtech Zqmb", colours: [...base.colours, { ...base.colours[0], id: "zz-new-finish", name: "Zqmb Finish", swatch: "/media/florim/earthtech/zz-new-finish.webp" }] });
+  write("collections/florim-earthtech.json", { ...earth, name: "Earthtech Zqmb", colours: [...earth.colours, { ...earth.colours[0], id: "zz-new-finish", name: "Zqmb Finish", swatch: "/media/florim/earthtech/zz-new-finish.webp" }] });
   const added = importAll();
   check("an import of new collections builds the index again", added.ok && /Moodboards: build \d+ published/.test(added.out), added.out.slice(-400));
   const twins = await route("", { lang: "el", q: "zqmb twin" });
@@ -124,13 +124,13 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
   write("site/redirects.json", redirects);
   unlinkSync(join(dir, "collections/zz-test-mb-new.json"));
   unlinkSync(join(dir, "collections/zz-test-mb-twin.json"));
-  write("collections/florim-earthtech.json", base);
+  write("collections/florim-earthtech.json", earth);
   const restored = importAll();
   const retired = wp(["afd", "retire", `--dir=${dir}`]);
   check("a retirement builds the index again", restored.ok && retired.ok && /Moodboards: build \d+ published/.test(retired.out), retired.out.slice(-300));
   const gone = await route("", { lang: "el", q: "zqmb" });
-  const lookup = await route("/choices", { lang: "en", ids: "zz-test-mb-new|c:" + base.colours[0].id + ",florim-earthtech|c:" + base.colours[1]?.id });
-  check("a retired collection is gone, and a saved choice of it reads as missing, never another", gone.total === 0 && lookup.choices?.[`zz-test-mb-new|c:${base.colours[0].id}`] === null, JSON.stringify(lookup).slice(0, 300));
+  const lookup = await route("/choices", { lang: "en", ids: "zz-test-mb-new|c:" + earth.colours[0].id + ",florim-earthtech|c:" + earth.colours[1]?.id });
+  check("a retired collection is gone, and a saved choice of it reads as missing, never another", gone.total === 0 && lookup.choices?.[`zz-test-mb-new|c:${earth.colours[0].id}`] === null, JSON.stringify(lookup).slice(0, 300));
   const end = report();
   check("the check passes after the retirement", end.ok && end.el.entries === collections.length, JSON.stringify(end).slice(0, 300));
 

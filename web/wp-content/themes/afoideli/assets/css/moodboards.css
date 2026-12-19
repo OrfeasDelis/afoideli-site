@@ -44,7 +44,7 @@
 .mb-caption-label { margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mb-art { display: grid; place-items: center; min-height: 0; padding: 12px 0; }
 .mb-board {
-  position: relative; isolation: isolate; user-select: none; -webkit-user-select: none; touch-action: pan-y;
+  position: relative; user-select: none; -webkit-user-select: none; touch-action: pan-y;
   width: min(92%, calc(100svh - var(--mb-bar) - 170px)); max-width: 860px; aspect-ratio: 1;
 }
 .mb-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20%; color: #52483e; font-size: 1.05rem; pointer-events: none; }
@@ -58,7 +58,8 @@
 .mb-tool:disabled { opacity: .32; cursor: default; }
 .mb-tool:enabled:hover { background: #fff4; }
 .mb-tool--wide { padding-inline: 10px; }
-.mb-dock { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; max-width: 96%; padding: 1px 5px; background: var(--mb-paper2); box-shadow: 0 5px 20px #4935261f; }
+.mb-nudge { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); display: flex; background: var(--mb-paper2); box-shadow: 0 5px 20px #4935261f; }
+.mb-dock { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; max-width: 96%; padding: 1px 5px; background: var(--mb-paper2); box-shadow: 0 5px 20px #4935261f; }
 .mb-dock .mb-tool:enabled:hover, .mb-dock .mb-tool[aria-pressed=true] { background: var(--mb-soft); }
 .mb-tool--finish { max-width: min(16vw, 208px); padding-inline: 10px; justify-content: flex-start; }
 .mb-tool--finish span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -70,8 +71,9 @@
 }
 .mb-piece img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 /* A product alone and a finish chip are photographed on white: the white goes, the object stands on the board. */
-.mb-piece--isolated-product, .mb-piece--chip { background: transparent; box-shadow: none; overflow: visible; }
-.mb-piece--isolated-product img, .mb-piece--chip img { object-fit: contain; mix-blend-mode: multiply; }
+/* A product alone and a finish chip keep the white ground they were photographed on (D-149): no cutout is invented. */
+.mb-piece--isolated-product, .mb-piece--chip { background: #fff; }
+.mb-piece--isolated-product img, .mb-piece--chip img { object-fit: contain; }
 .mb-piece.is-selected { outline: 1px solid #fffef9; outline-offset: 2px; box-shadow: 0 0 0 4px #30292191, 12px 25px 32px #49372640; overflow: visible; }
 .mb-piece.is-selected img { overflow: hidden; }
 .mb-piece.is-pinned { cursor: default; }
@@ -127,6 +129,15 @@
 .mb-status { align-self: flex-start; font-size: .72rem !important; font-weight: 600; letter-spacing: .04em; padding: 1px 6px; border: 1px solid currentColor; color: var(--mb-sub) !important; }
 .mb-status--exact { color: var(--mb-ink) !important; }
 .mb-status--retired { color: #8a2a1e !important; }
+.mb-finishes { padding: 0 0 6px; }
+.mb-finishes-label { font-size: .885rem; margin: 0 0 6px; }
+.mb-finishes-label span { color: var(--mb-sub); margin-left: 4px; }
+.mb-swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.mb-swatch { width: 44px; height: 44px; padding: 5px; border: 0; background: none; cursor: pointer; }
+.mb-swatch img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: block; background: var(--mb-soft); }
+.mb-swatch--isolated-product img { object-fit: contain; mix-blend-mode: multiply; background: transparent; }
+.mb-swatch[aria-pressed=true] img, .mb-swatch:hover img { outline: 1px solid var(--mb-ink); outline-offset: 3px; }
+.mb-swatch[aria-pressed=true] img { outline-width: 2px; }
 .mb-layer-actions { display: flex; flex-wrap: wrap; column-gap: 22px; padding: 4px 0 10px; }
 .mb-link--end { margin-left: auto; }
 .mb-scope, .mb-note { font-size: .875rem; color: var(--mb-sub); margin: 10px 0; max-width: 60ch; }
@@ -202,7 +213,11 @@
 
 /* ----------------------------------------------------------------------------------------------- widths */
 @media (max-width: 1200px) { .mb-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 1050px) { .mb-studio { grid-template-columns: 1fr 1.1fr; } }
+@media (max-width: 1050px) {
+  .mb-studio { grid-template-columns: 1fr 1.1fr; }
+  .mb-tool--wide span { display: none; }
+  .mb-caption { padding-left: 16px; }
+}
 @media (max-width: 760px) {
   .mb-studio { display: block; }
   .mb-composition { position: sticky; top: var(--mb-bar); z-index: 2; height: auto; min-height: 0; }
@@ -212,6 +227,9 @@
   .mb-tool--wide span, .mb-tool--finish span { display: none; }
   .mb-tool { min-width: 0; width: clamp(38px, 11vw, 44px); padding: 0; }
   .mb-tool--finish { max-width: none; }
+  .mb-tool { width: 44px; }
+  .mb-dock .mb-tool--wide-only { display: none; }
+  .mb-dock { flex-wrap: nowrap; }
   .mb-help { font-size: .8rem; min-height: 36px; }
   .mb-mix { padding: 34px var(--mb-pad) 44px; }
   .mb-title { font-size: 2rem; }
