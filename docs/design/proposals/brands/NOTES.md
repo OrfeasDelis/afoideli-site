@@ -4,7 +4,7 @@
 
 **Family** `brands` · **Pages** `/brands/` and `/en/brands/` · **Designer** GPT · **19 December 2026**
 
-Orfeas asked to “work in a branch and design me the most appealing "brands" page”.
+Orfeas asked to “work in a branch and design me the most appealing "brands" page”. He later asked, “Just remove the "25" as a count of how many brands we have.”
 
 Open with Ceramica Cielo’s Ares cabinet in Corallo. The circular mirror, timber grain and evening light give the catalogue a human scale. The full alphabet stays on the left as visitors move through the photographs. A second view gives every photographed maker the same space.
 
@@ -40,13 +40,13 @@ An architect with a name in a specification wants to go straight to that maker. 
 
 | Section | Visitor’s question | Content and source | When missing | Phone |
 | --- | --- | --- | --- | --- |
-| Breadcrumb, title, count and view buttons | Where am I and how many names match? | The current directory title, distinct matching entries, index and gallery controls. | Show zero with a clear action. Without script, the index is already there. | Keep the count and both view controls beside Brands. |
+| Breadcrumb, title and view buttons | Where am I and how can I browse? | Directory title with index and gallery controls. | Without scripts the index is already there. | Keep both view controls beside Brands. |
 | Collection photograph | What does this maker design? | One cleared image from the maker’s collection with the supplied wordmark and collection name. The whole photo links to the brand. | Use the written name when there is no logo. Use the theme’s image-pending treatment on file failure. Skip entries without a destination. Hide the controls for a single photo and the stage for zero. | Wide crop above the list. Swipe or use the arrows. Vertical swipes still scroll. |
 | Name and category filters | Who supplies tiles, taps or another category? | Match the directory name ignoring accents, case, punctuation and spaces. Use the directory’s associations with localized labels from `content/taxonomy/categories.json`. Results match the name and any chosen category. | Keep an uncategorised name in the unfiltered directory. An empty result offers a reset. | The search and categories stay together under the sticky site header. Chosen categories have individual remove buttons. |
 | A–Z index or photo grid | Which page opens? | Same named links in both views. The pack provides the complete supplier roster and category lines. Brand records provide the 22 existing destinations. In the index, hover or focus changes the adjacent image. Clicking once opens the page. | Ceràmica Ferrés, Nicolazzi and Quadro have no destination. Keep them in the alphabet without arrows and as text after the gallery. | Category under name in the index. Two columns in the gallery, three at tablet width, four from 1051px. |
 | Showroom invitation | Where can I see the materials? | Existing `assist.title` and `assist.body` in `content/site/settings.json` and the shared booking action with `?type=showroom#enquiry`. | Omit any missing copy, retain the shared action. | Standard stacked invitation. |
 
-**Interaction.** A short pointer pause prevents images changing as someone moves across several rows. Keyboard focus updates the picture directly. The previous and next buttons and the left and right arrow keys cycle through matching photographs. Up and down in the name filter move focus to real results. Enter opens the focused link or first matching link from a typed query. Escape clears a query or closes the category panel and restores focus. Changes to the count and manual photo steps are announced. The stage never advances by itself.
+**Interaction.** A short pointer pause prevents images changing as someone moves across several rows. Keyboard focus updates the picture directly. The previous and next buttons and the left and right arrow keys cycle through matching photographs. Up and down in the name filter move focus to real results. Enter opens the focused link or first matching link from a typed query. Escape clears a query or closes the category panel and restores focus. The title stands alone with no total. Screen readers announce matching results during a search or category selection and name each manual photo change. The stage never advances by itself.
 
 **Data and loading.** The stand’s saved directory has 25 names. The 17 entries in `content/site/navigation.json → home.brands` alone miss eight. The 22 brand records alone miss three. Preserve the union and the directory’s existing category assignments across both languages. Filter by IDs. For example, Inda belongs under both shower enclosures and bathroom furniture. The home band keeps its own ordering.
 
@@ -110,7 +110,7 @@ The index is one labelled list. Its links are the names themselves. No additiona
 | Δεν βρέθηκε brand / Καθαρισμός φίλτρων | No brands found / Clear filters |
 | Εικόνα σε αναμονή | Image pending |
 
-The count uses brand or brands in both languages. Removal buttons combine the clear label with the category. Category names, contact copy and the page name are existing strings.
+Removal buttons combine the clear label with the category. Category names, contact copy and the page name are existing strings.
 
 ## 6. Needs a field
 

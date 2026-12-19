@@ -36,7 +36,6 @@
   letter-spacing: -.055em;
   margin-left: -.055em;
 }
-.makers-total { margin-block-start: var(--space-2); font-weight: var(--weight-regular); }
 .makers-views, .makers-step { display: flex; margin-inline-end: calc(-1 * var(--space-3)); }
 .makers-views { align-self: flex-end; margin-inline-start: auto; }
 .makers-views button {
@@ -279,7 +278,6 @@
     grid-template-areas: "head photo" "tools photo" "results photo";
   }
   .makers-title { margin: var(--space-4) 0 var(--s-block); gap: var(--space-3); }
-  .makers-total { margin-top: var(--space-3); }
   .makers-stage {
     position: sticky;
     top: calc(var(--header-h) + var(--s-row));
@@ -309,7 +307,6 @@
 @media (min-width: 1051px) {
   .makers { column-gap: var(--s-block); }
   .makers-title { margin-block: var(--space-5) var(--s-row); }
-  .makers-total { font-size: var(--t-card); margin-top: var(--space-4); }
   .makers-entry {
     grid-template-areas: "initial name kinds go";
     grid-template-columns: var(--space-5) auto minmax(0, 1fr) var(--size-icon);

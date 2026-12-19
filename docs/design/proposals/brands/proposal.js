@@ -19,7 +19,7 @@
   const chips = find(".makers-chips");
   const clear = find('[value="clear"]');
   const empty = find(".makers-empty");
-  const total = find(".makers-total");
+  const status = find(".makers-status");
   const languages = [...document.querySelectorAll("footer a[hreflang]")];
   const mobile = matchMedia("(max-width: 760px)");
   const fold = (s) => s.normalize("NFD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
@@ -154,8 +154,8 @@
     if (!visible.includes(active) || (!query && !picked.length && mode === "restore")) {
       preview(visible.includes(initial) ? initial : visible[0]);
     }
-    total.firstElementChild.textContent = count;
-    total.lastElementChild.textContent = count === 1 ? " brand" : " brands";
+    // Announce matches while filtering, leaving the directory heading and initial status clear.
+    status.textContent = query || picked.length ? count + (count === 1 ? " brand" : " brands") : "";
     empty.hidden = count > 0;
     clear.disabled = !picked.length;
     toggle.querySelector("span").hidden = !picked.length;
