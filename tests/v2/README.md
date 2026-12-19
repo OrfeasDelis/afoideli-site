@@ -17,6 +17,23 @@ crawl fixture is here.
 Playwright comes from the repository if installed there, else from the global npm folder; Chrome from
 `/usr/bin/google-chrome` (or `CHROME_PATH`). Nothing here is part of `npm run check` except `lib.test.ts`.
 
+## The baseline v2 must keep: `fixtures/pre-v2-crawl.json.gz`
+
+The crawl of `release/v2` at `a8ec0b1` (v1 with #74's listing fix and #76's proposal files; no page code of v2 yet),
+built the same way, 20 December 2026: 2,279 addresses (200: 2,269, el 1,135, en 1,134; 301: 9; 404: 1), of which
+1,950 are reached by plain links alone (169 collections and 703 products per language); all 414 redirects pass. The
+listings build here, so this is the fixture a v2 build is compared with:
+
+```
+node tests/v2/parity.mjs --before=tests/v2/fixtures/pre-v2-crawl.json.gz --after=<v2 crawl>
+```
+
+What it already lacks, and v2 must not make worse: 367 pages without a meta description; 7 term pages without
+language alternates and 8 without a canonical; 12 collections and 137 products per language that no plain link
+reaches and that WordPress serves with its generic template (the families not built: 4Design, Decor Walther and
+others); `/categories/tiles/wallpaper/` answers 404; the tap pages' whole-record reads (46 on Nostromo's collection and
+product) and SensiTerre's 12.
+
 ## The v1 fixture
 
 `fixtures/v1-crawl.json.gz`: the crawl of v1 on 19 December 2026, on WordPress 7.2 with SQLite Database Integration
