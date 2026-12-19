@@ -12,6 +12,7 @@ crawl fixture is here.
 | `parity.mjs` | compares a later crawl with the fixture: missing addresses, status and redirect changes, changed canonicals and alternates, lost headings and JSON-LD types; titles and descriptions reported |
 | `screens.mjs` | screenshots in Greek and English at 350, 390, 768 and 1440 px: home, a category, collection and product of each built family, brands, showrooms, contact, search; the home with reduced motion and with script off |
 | `interactions.mjs` | the interaction smoke list (its header lists each check), each in a fresh browser context, recorded pass or fail |
+| `a11y.mjs` | axe-core's WCAG A and AA rules (contrast included) when axe-core is found (`--axe=<axe.min.js>`), the Tab order with visible focus, 44 px targets at 390 px, and animations left running under reduced motion; Greek and English, 390 and 1440 px |
 | `reference.mjs` | the owner's reference (#76, frame proposal at `69dc020`) as `npm run preview` serves it: home, menu (Category, Feel), `#brands`, `#brands/florim`, a product, `#moodboards` (picker, Earthtech in Desert Flakes and Carbon Ground, enlarged) |
 
 Playwright comes from the repository if installed there, else from the global npm folder; Chrome from
