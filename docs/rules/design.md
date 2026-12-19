@@ -7,6 +7,11 @@ These rules hold on every page, the gallery (`/ds-preview`) included. Each comes
 
 **Character.** Layouts are editorial and image-led, in the spirit of Mutina, Cedit, Quadrodesign and Sant'Agostino: photographs lead and text is short. One quiet system: ink, paper, warm stone, one typeface, square geometry. Colour in the interface comes from the products' photographs.
 
+**Product choices (D-125).** Apply these rules in Greek and English at every width, including existing pack pages.
+Collection cards open the collection. Only a product or a selected article can be saved or attached to an enquiry.
+Keep Collections and Products tabs free of totals. Keep details at the point of selection, with no second readout
+above the actions and no «Σχετικά με» / “About” chips on forms. See `docs/design/pages/FRAME.md` for submission rules.
+
 **Principles.** A card is a name, one specific line and two or three facts; colours and sizes are grouped inside one card; a page never repeats what it already states. An editorial module ends by naming the exact products in its photograph, and on catalogue pages it comes after the range (before it, on the collection pages by family). Any collection is reachable from the header in two moves; where the range does not open the page, a page index jumps to it.
 
 **Colour**
@@ -65,7 +70,7 @@ These rules hold on every page, the gallery (`/ds-preview`) included. Each comes
 - Header width `size-logo-header`, and `size-logo-header-sm` below 1024px; never below `size-logo-min`; the header's logo is drawn 38px tall instead, 28px on phones. Keep the clear space the brand book defines.
 - Never redraw, recolour, stretch or animate the logo, never separate its rule, and never typeset the name as a substitute. There is no favicon or compact mark; do not derive one.
 - Use the system's icon set, inline so icons take the text colour, at `size-icon`, and `size-icon-sm` inside chips and captions. Pair icons with words; an icon-only button has an `aria-label`. No emoji, no decorative icons.
-- Text buttons, uppercase over a rule, stand in place of filled buttons and icons, with one mark for "leads elsewhere", drawn from `--fb-go-mark`, and «+» only on buttons that open in place. A form's submit is filled. D-122 also fills the phone's Add to list control and the non-empty list's link to Contact.
+- Text buttons, uppercase over a rule, stand in place of filled buttons and icons, with one mark for "leads elsewhere", drawn from `--fb-go-mark`, and chevrons for disclosures. Reserve «+» for saving a product or article (D-125). A form's submit is filled. D-122 also fills the phone's Add to list control and the non-empty list's link to Contact.
 
 **Pages**
 - **Home** may also take a two-column statement, sideways-scrolling rows and a second photograph to the window's edges. «Ανά είδος / Ανά χώρο» stands over its category tiles.

@@ -1,5 +1,19 @@
 # Tile collection page
 
+## Product choices (D-125)
+
+Keep the opener to the description and labelled facts. Omit free-text fact notes and collection actions.
+Keep the technical tables. Mark the chosen article in its row and announce the change. Omit the repeated
+selection line and the general advice below the actions. Keep requests specific to an article, product or file.
+Apply the tile exclusions in `docs/locks/product-sheet.md` before building cards or counts. Keep mosaics and decors.
+
+## Catalogue update (D-124)
+
+Use the shared disclosure and grid controls and keep the save plus distinct. Carry the selected article and its
+dimensions into a sample or information request. Keep the request type editable and the message separate.
+
+The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+
 ## Visibility update (D-123)
 
 Use the shared catalogue sizes and contrast on comparison details. Keep code, finish, save and enquiry actions
@@ -23,7 +37,7 @@ not decided, and the build does what is written here until he does.
 | --- | --- |
 | Page family and visitor task | A tile collection: see what it is and who makes it, see its colours and textures, find which size, thickness and surface comes in which colour, with the article code, and ask for samples or advice |
 | Routes and languages | `/collections/<slug>/` in Greek, `/en/collections/<slug>/` in English. The pilot: `/collections/florim-sensiterre/` |
-| Primary action | «Ζητήστε δείγματα» / "Request samples": for the collection in the opener, for one article under the size tables |
+| Primary action | «Ζητήστε δείγματα» / "Request samples" for one article under the size tables |
 | Pilot | Florim SensiTerre, `content/collections/florim-sensiterre.json` (`docs/design/PILOTS.md`) |
 | Design status | Approved: pull request #10 merged by the owner on 13 December 2026 (D-027) |
 | Data status | Schema version 2 (D-028, D-029): the room gallery, the colours' base colour and texture, and the article a photograph shows are in the record. The pilot has its base colours and textures and the articles its two photographs show; its gallery is still those two photographs |
@@ -87,7 +101,7 @@ changed it, and the owner approved the change:
 | A range explorer with two tabs, Χρώματα and «Μεγέθη και πάχη», one swatch per colour (16) | Colours grouped by base colour (six slabs), textures as round swatches under the chosen base colour |
 | A size matrix of 9 sizes by 6 surfaces with a dash in 35 cells | Four tables, one per texture, each grouped by surface, with the article code in each cell; a question where a row has no code |
 | 5 of 120 article codes in the HTML; the rest in JSON a script reads | All 120 codes in the HTML as text |
-| Products: the first eight cards, then «Εμφάνιση όλων (11)» | The same, with the eight decors first |
+| Products: the first eight cards, then «Εμφάνιση όλων (N)» | The same, with the eight decors first |
 | «Παρόμοιες συλλογές» over an empty grid | Left out |
 | No structured data | Built with the template (D-024) |
 
@@ -135,7 +149,6 @@ come first.
 | The name, the page's one `h1` | `name` | Always | – |
 | One sentence | `summary.el` / `summary.en` | Always (the schema requires it) | – |
 | Facts list (`dl`) | See below | When it has a row | Left out |
-| «Ζητήστε δείγματα» and «Προσθήκη στη λίστα επιλογών» | `enquiry.types`, `id` | «Ζητήστε δείγματα» when `enquiry.types` holds `samples`; else the action reads «Αίτημα» and opens the request band on `info` | – |
 
 **The facts list**, in this order:
 
@@ -146,13 +159,6 @@ come first.
    thickness stored as text is shown as stored. Left out when `thickness` is empty (10 tile records).
 3. «Χρήσεις συλλογής» / "Collection uses": `applications[]` in the record's order, each as its label (below), joined
    « · ». Left out when empty (11 tile records).
-4. The lines of `facts[]` that are sentences, each as a short line under the list. A line that is a count («6
-   χρώματα») or only a measure («6 mm, 9 mm και 20 mm») is not shown: the palette and the Πάχος row say it. A count is
-   a line that begins with a number and a space; a measure is a line made only of numbers, units (`mm`, `cm`, `m`),
-   «x», «×», «/», commas and «και»/"and". This is the earlier template's rule (`scraping/README.md`, "What the
-   collection page shows from a record"). Build decision, awaiting the owner: the proposal shows no fact line for
-   SensiTerre, whose two lines are a count and a measure; 104 other lines on other tile records are sentences («Every
-   size rectified (single caliber)», Florim's advice on joints), which the page would otherwise lose.
 
 The proposal draws «Πάχος» from the fact line «6 mm, 9 mm και 20 mm». The build reads `thickness[]`, which gives the
 same text for SensiTerre and exists on records whose fact lines say nothing of thickness.
@@ -171,13 +177,13 @@ design, for the owner:** the proposal shows «Δάπεδο · Sabbia 120x120 cm 
 holds none and the page shows none; the entries read as Florim prints them, with « - » before Matte; and the decor in
 the photograph is named too. If he wants roles, they can be written as Afoi Deli's own text in the sidecar.
 
-**On a phone**: the trail, the photographs, then the maker, the name, the sentence, the facts and the two actions.
+**On a phone**: the trail, the photographs, then the maker, the name, the sentence and labelled facts.
 
 ### 3. Page links
 
 | | |
 | --- | --- |
-| Shows | The theme's sticky row «Σε αυτή τη σελίδα»: Χρώματα (`#range`), Μεγέθη και κωδικοί (`#sizes`), Προϊόντα (`#products`), Τεχνικά στοιχεία (`#documents`), Αίτημα (`#enquiry`) |
+| Shows | The theme's sticky row «Σε αυτή τη σελίδα»: Χρώματα (`#range`), Μεγέθη και κωδικοί (`#sizes`), Προϊόντα (`#products`), Τεχνικά στοιχεία (`#documents`) |
 | Shows when | Each link when its section shows; the row when two or more links remain |
 | Phone | The row scrolls sideways |
 
@@ -250,13 +256,12 @@ headed by the texture's name (`h4`). Without textures: one table, with no `h4`.
   and thickness as a question. A null code is treated as no code.
 - **Legend:** where a row has `label`, its badge, and the record's `formatLegend` under the tables. Where a row has
   `note`, the note under the row. Only mutina-din has either today.
-- Under the tables: «Για άλλους συνδυασμούς μεγέθους, πάχους και επιφάνειας, ρωτήστε μας.», with «ρωτήστε μας» a link
-  to the request band.
+
 
 | | |
 | --- | --- |
 | Shows when | `formats` has at least one row |
-| Absent | No rows (10 tile records): the tables, the comparison and the selection are left out; the sentence under them stays, and the palette stays |
+| Absent | No rows (10 tile records): the tables, the comparison and the selection are left out. The palette stays |
 | Without script | All tables show, one per texture, every code as text: all 120 for SensiTerre |
 | Phone | The selected view needs three columns. The comparison keeps the size column pinned and scrolls inside a labelled region (`role="region"`, `aria-label` «Naturale · Μεγέθη και κωδικοί») |
 
@@ -264,24 +269,21 @@ headed by the texture's name (`h4`). Without textures: one table, with no `h4`.
 «Όλα τα μεγέθη» and the distinct printed sizes in the order they first appear), the line «Επιλέξτε κωδικό για να δείτε
 το αντίστοιχο πλακάκι.», and «Πίσω στην επιλογή». A code in the comparison is a button that returns to that selection.
 
-**The selection.** Under the tables, the chosen article as one line, «Sabbia · Naturale · Matte - R10 + PTV ·
-120x120 cm · 9 mm · 781531», with «Ζητήστε δείγματα» and «Προσθήκη στη λίστα επιλογών». Without textures the line
-begins with the colour's name.
+**The selection.** Mark the chosen code in the table and announce the article in a visually hidden status
+region. Below the tables keep Save and «Ζητήστε δείγματα» when samples are offered, otherwise Save and
+«Αίτημα». Hide the actions in comparison mode.
 
-### 6. Decors and special pieces (`#products`)
+### 6. Products (`#products`)
 
 | | |
 | --- | --- |
-| Shows | The heading «Διακοσμητικά και ειδικά τεμάχια» (`h2`), the count «11 προϊόντα», and one card per product whose `collection` is this record: its picture, the brand, its name (`h3`, the card's one link, to `/products/<slug>/`), and the line «type · thickness» |
+| Shows | The heading «Προϊόντα» (`h2`), the count «8 προϊόντα», and one card per product whose `collection` is this record: its picture, the brand, its name (`h3`, the card's one link, to `/products/<slug>/`), and the line «type · thickness» |
 | Reads | Product records: `collection`, `slug`, `name`, `type.el`/`type.en`, `formats[0].thickness`, `media.card` (`src`, `width`, `height`, `alt`), `imageMode`, `order` |
-| Order | Grouped by `type.en`, the largest group first, groups of equal size in name order; inside a group by the earlier site's rule: `order` (smallest first, records without one after), then the name in the page's language's collation, then the id (`lib/content/resolve/context.ts`, `recommended`, used by `productsIn` in `lib/content/resolve/cards.ts`). The grouping is a build decision, awaiting the owner: the earlier rule does not group, and today's pack page shows SensiTerre's products in plain name order (Cubo, Intreccio, L-Shaped Element, Modulo listello, Onda 5, Onda 7, Skirting Board, Spina, Step, Tappeto, Tavella e listello). **The earlier rule does not reproduce the proposal's order of the eight decors** (Cubo, Intreccio, Tappeto, Spina, Modulo listello, Tavella e listello, Onda 5, Onda 7), nor does any order in the records or in Florim's page (its decor rows run Modulo listello, Intreccio, Onda 5, Onda 7, Spina, Tappeto, Cubo, Tavella e listello). No product has `order` today. The build gives the decors Cubo, Intreccio, Modulo listello, Onda 5, Onda 7, Spina, Tappeto, Tavella e listello, then L-Shaped Element, Skirting Board, Step; the owner can have the proposal's order by giving the products `order` |
-| More than eight | The first eight, then the rest under «Εμφάνιση όλων (11)» / «Εμφάνιση λιγότερων» (`details`) |
-| Shows when | At least one product (124 of 148 tile records) |
+| Order | Group by `type.en`, largest group first, then by type name. Within each group sort by `order` (missing last), localised name and id. |
+| More than eight | The first eight, then the rest under «Εμφάνιση όλων (N)» / «Εμφάνιση λιγότερων» (`details`) |
+| Shows when | At least one product (112 of 148 tile records) |
 | Absent | No product: the section and its link are left out. A product without a picture: a line with its name, never an empty frame (`docs/rules/design.md`) |
 | Phone | Two cards across |
-
-The heading names decors and special pieces. 9 tile products have the type «Tile» and 95 «Mosaic»: the owner may want
-another heading for those collections (listed in the pull request).
 
 ### 7. Technical data and files (`#documents`)
 
@@ -301,9 +303,9 @@ it. Not this family's: no record field.
 
 ### 9. The request band (`#enquiry`)
 
-The theme's shared band, «Ρωτήστε για το <name>» / "Ask about <name>". It reads `name`, `id`, `enquiry.types`. A
-request carries the collection, the chosen article, a document, or a question about a missing cell, as a chip of
-«Σχετικά με». The heading of its form, «Το αίτημά σας», is visually hidden.
+The shared band reads «Το αίτημά σας» / “Your enquiry”. An explicit request carries the selected article,
+a file or a question about a specific missing combination. Keep this information separate from the message.
+Opening the form alone attaches nothing.
 
 ## The selection, as rules
 
@@ -323,12 +325,12 @@ request carries the collection, the chosen article, a document, or a question ab
 6. **The notice.** When rule 5 changes the size or the thickness, a notice shows: «Το μέγεθος ή το πάχος άλλαξε.
    Ελέγξτε τη νέα επιλογή πριν ζητήσετε δείγμα.» (`role="status"`). Choosing a code directly shows no notice.
 7. **Only a request attaches.** Changing the selection adds nothing to the request band. «Ζητήστε δείγματα» under the
-   tables adds the chosen article as a chip; the one in the opener adds the collection.
-8. **A missing cell** is never a code. «Ρωτήστε μας» adds a question chip naming colour, surface, size and thickness.
+   tables attaches the chosen article and its reference.
+8. **A missing cell** is never a code. «Ρωτήστε μας» attaches a question naming colour, surface, size and thickness.
 
 **The acceptance case** (from the proposal's notes, checked against today's record):
 
-- Choose Sabbia, texture Grana, then the code in Smart In&Out - R11 + PTV, 60x120 cm, 20 mm. The selection line, the
+- Choose Sabbia, texture Grana, then the code in Smart In&Out - R11 + PTV, 60x120 cm, 20 mm. The selected row, the
   saved list and the sample request carry **781549**.
 - Then choose Carbone. Carbone Grana has no 20 mm code in that row (the cell asks a question). Rule 5 finds no code of
   the same size and thickness and takes the same size: **781494**, Smart In&Out - R11 + PTV, 60x120 cm, 9 mm. The
@@ -383,11 +385,11 @@ h1  SensiTerre
     h3  Sabbia (the chosen base colour, or colour)
     h3  Μεγέθη και κωδικοί / Sizes and codes
       h4  Naturale / Grana / Rigatino / Cannettato (one per texture; none without textures)
-  h2  Διακοσμητικά και ειδικά τεμάχια / Decors and special pieces
+  h2  Προϊόντα / Products
     h3  one per product card
   h2  Τεχνικά στοιχεία και αρχεία / Technical data and files
   h2  Showrooms
-  h2  Ρωτήστε για το SensiTerre / Ask about SensiTerre
+  h2  Το αίτημά σας / Your enquiry
   h2  Το αίτημά σας / Your enquiry (visually hidden)
 ```
 
@@ -409,7 +411,7 @@ the record and is not here.
 | Uses | Δάπεδα / Τοίχοι / Πισίνες / Πάγκοι | Floors / Walls / Pools / Worktops |
 | Uses, not in the proposal | Εξωτερικοί χώροι | Outdoors |
 | Actions | Ζητήστε δείγματα / Προσθήκη στη λίστα επιλογών / Αίτημα | Request samples / Add to shortlist / Enquiry |
-| Page links | Σε αυτή τη σελίδα: Χρώματα / Μεγέθη και κωδικοί / Προϊόντα / Τεχνικά στοιχεία / Αίτημα | On this page: Colours / Sizes and codes / Products / Technical data / Enquiry |
+| Page links | Σε αυτή τη σελίδα: Χρώματα / Μεγέθη και κωδικοί / Προϊόντα / Τεχνικά στοιχεία | On this page: Colours / Sizes and codes / Products / Technical data |
 | Range | Χρώματα και υφές / Χρώμα / Υφή | Colours and textures / Colour / Texture |
 | Range | Λεπτομέρεια υλικού / Επαναφορά | Material detail / Reset |
 | Sizes | Σύγκριση μεγεθών / Μεγέθη και κωδικοί | Compare sizes / Sizes and codes |
@@ -418,12 +420,11 @@ the record and is not here.
 | Sizes | Επιλέξτε κωδικό για να δείτε το αντίστοιχο πλακάκι. | Choose a code to view the corresponding tile. |
 | Sizes | Το μέγεθος ή το πάχος άλλαξε. Ελέγξτε τη νέα επιλογή πριν ζητήσετε δείγμα. | The size or thickness has changed. Check the new selection before requesting a sample. |
 | Sizes | Ρωτήστε μας | Ask us |
-| Sizes | Για άλλους συνδυασμούς μεγέθους, πάχους και επιφάνειας, ρωτήστε μας. | For other combinations of size, thickness and surface, ask us. |
 | Option states | Δεν διατίθεται / Κατόπιν ερωτήματος | Not available / On request |
-| Products | Διακοσμητικά και ειδικά τεμάχια / N προϊόντα / Εμφάνιση όλων (N) / Εμφάνιση λιγότερων | Decors and special pieces / N products / Show all (N) / Show fewer |
+| Products | Προϊόντα / N προϊόντα / Εμφάνιση όλων (N) / Εμφάνιση λιγότερων | Products / N products / Show all (N) / Show fewer |
 | Technical | Τεχνικά στοιχεία και αρχεία / Τεχνικά χαρακτηριστικά / Ιδιότητα | Technical data and files / Technical specifications / Property |
 | Files | Ζητήστε το PDF | Request PDF |
-| Request band | Ρωτήστε για το <name> / Το αίτημά σας | Ask about <name> / Your enquiry |
+| Request band | Το αίτημά σας | Your enquiry |
 
 «Λεπτομέρεια υλικού» / "Material detail" names the tile picture's link and its viewer. The proposal's link
 «Λεπτομέρεια», shown where the picture had no room, is gone (D-038): the picture now stands at every width and is
@@ -464,7 +465,7 @@ Amaranto. That is in the product record, not this page's; it is listed for the o
 
 | Record | What it holds | What it tests |
 | --- | --- | --- |
-| `kronos-crush` | Name, brand, a sentence, two room photographs (card and hero the same file) and two portraits, the use «floor», and `enquiry.types` `info` only. No colour, size, code, fact, key fact, technical table, file or product | Every optional section left out; the gallery's repeated picture; the opener's action as «Αίτημα» |
+| `kronos-crush` | Name, brand, a sentence, two room photographs (card and hero the same file) and two portraits, the use «floor», and `enquiry.types` `info` only. No colour, size, code, fact, key fact, technical table, file or product | Every optional section left out; the gallery's repeated picture; no article actions |
 | `kronos-talco` | One colour, no surfaces (key `_`), one row with one code, six products, no technical table, no files, no uses | One colour shown plainly; the table without surfaces; products without a technical section |
 | `kronos-giant` | Eight colours whose `group` is «Υφές» on each, no surfaces, one row with no code at all, no products, files or technical table | `group` not read as a base colour; a row of questions |
 
@@ -498,7 +499,7 @@ gives at least one value.
 | `material` | 77 | Read since D-038. On 71 every picture is the colour's swatch's own file, so the page is as before. On 6 a picture differs from the swatch: Sant'Agostino Lunaris (12 of 12 pairs), Kronos Le Reverse (8 of 12), Kronos Nativa (3 of 7), Kronos Pierre Vive (4 of 8), Mutina Din (7 of 15) and Mutina Faces & Figures (4 of 8). The first four have codes to choose; Din and Faces & Figures have none, so their picture follows the colour |
 | `technical` | 137 | One column on 65, several on 72 |
 | `downloads` | 139 | All offered on request; none has a file |
-| Products | 124 | 24 have none; up to 15. Types: Decor 204, Mosaic 95, Skirting board 74, Step 40, and 25 others |
+| Products (D-125) | 112 | 36 collections have none. The largest has 10. The 357 products include 204 decors and 95 mosaics under those exact types. |
 | `enquiry.types` | 148 | `samples` and `info` on 146; `info` only on kronos-crush; with `project` on mutina-faces-figures |
 | `flags` | 7 | Held back from publishing until settled |
 | `seo` | 0 | |
@@ -525,8 +526,7 @@ editorial** (Afoi Deli writes it), **Unknown** (no source states it: the page sh
 | Opener | Designer and other key facts | Exists | `keyFacts[]` | Matteo Thun & Partners |
 | Opener | Πάχος | Derived | `thickness[]` | 6, 9 and 20 mm |
 | Opener | Collection uses | Exists | `applications[]` | floor, wall, pool, worktop |
-| Opener | Sentence facts | Exists | `facts[]` | None (a count and a measure) |
-| Opener | Actions | Exists | `enquiry.types`, `id` | samples, info |
+| Selection | Actions | Exists | `enquiry.types`, `id` | samples, info |
 | Range | Base colours | New, the maker states it | `colours[].base` (D-028) | Six: Florim's colour headings |
 | Range | Textures | New, the maker states it | `colours[].texture` (D-028) | Four: the catalogue's surfaces; the tie of the six plain colours to Naturale is read from Florim's article names (below) |
 | Range | Colour names, swatches, states | Exists | `colours[].name`, `.swatch`, `.status` | 16, all documented |
@@ -538,10 +538,10 @@ editorial** (Afoi Deli writes it), **Unknown** (no source states it: the page sh
 | Sizes | Status of a missing combination | Unknown | – | The record cannot tell a documented absence from silence; the page asks |
 | Sizes | Distinct sizes for the filter | Derived | `formats.*[].format` | 9 |
 | Selection | The chosen article | Derived | One cell of `formats` | – |
-| Products | Cards | Exists | Product `collection`, `slug`, `name`, `type`, `formats[0].thickness`, `media.card` | 11 |
+| Products | Cards | Exists | Product `collection`, `slug`, `name`, `type`, `formats[0].thickness`, `media.card` | 8 |
 | Technical | Table and source | Exists | `technical` | 22 rows, 6 columns |
 | Files | Labels, type, source, status | Exists | `downloads[]` | 2, on request |
-| Request | Collection, article, question | Derived | `id`, the selection | – |
+| Request | Article, question or file | Derived | `id`, the selection, `downloads[]` | – |
 | Uses by surface | – | New, the maker states it; not added (not decided) | – | 15 scoped statements in `collected.json` |
 | Packing, GTIN, made sizes, photo credits, stock | – | Unknown | – | Off the page |
 
@@ -576,7 +576,7 @@ says so; **pending** means it awaits him; the build does what is written meanwhi
 | --- | --- | --- |
 | Page identity | The page is the collection: one manufacturer's collection, named with its maker. Afoi Deli is the distributor, never the maker | Decided (`SEO_MEDIA.md`) |
 | Title | Pattern `{Name} · {Brand} · Αφοί Δελή`; `seo.title` overrides it where the pattern reads badly. The blueprint's words: "Title and description are computed from the record by pattern. The record's `seo` is an override, written only where the pattern reads badly." | Pending (open question 8) |
-| Description | `summary` plus the first fact, except where the first fact is a count or a measure (the lines the facts list hides): then `summary` alone. `seo.description` overrides it | Pending (open question 8) |
+| Description | `seo.description` when supplied, otherwise `summary` | D-125 |
 | The one h1 and the headings | The outline above, in the HTML before any script | Decided (proposal, `docs/rules/design.md`) |
 | Facts in the HTML | Name, maker, sentence, facts, all colours and textures, all size rows and all codes, product links, the technical table and the file list are in the HTML the server sends. Disclosures hold their content in the HTML | Decided (D-025, proposal) |
 | Canonical | The page's own address in its language, without a query: `https://afoideli.gr/collections/<slug>/` and `…/en/collections/<slug>/` | Decided (`SEO_MEDIA.md`) |
@@ -598,11 +598,6 @@ says so; **pending** means it awaits him; the build does what is written meanwhi
 | Title | SensiTerre · Florim · Αφοί Δελή | SensiTerre · Florim · Afoi Deli |
 | Description | Πορσελανάτο εμπνευσμένο από τον κόσμο του πηλού, σε έξι ζεστά χρώματα και τέσσερις επιφάνειες, Naturale, Grana, Rigatino και Cannettato. | Porcelain stoneware inspired by the world of clay, in six warm colours and four surfaces, Naturale, Grana, Rigatino and Cannettato. |
 
-"The first fact" is read as `facts[0]`. SensiTerre's is «6 χρώματα» / "6 colours", a count, so the description is the
-summary alone: 136 characters in Greek, 131 in English. A record whose first fact is a sentence («Every size rectified
-(single caliber)») gets the summary, a space and that sentence. The English name of the business, "Afoi Deli", is the build's reading of how the site names
-itself in English; the blueprint gives the Greek only. Today's pack title is «SensiTerre · Αφοί Δελή Ε.Ε.».
-
 **The questions the page answers**, from part 4 of the notes:
 
 | Question | Answered by | Field | If the field is empty |
@@ -614,10 +609,10 @@ itself in English; the blueprint gives the Greek only. Today's pack title is «S
 | Is this finish right for my pool, wall or floor? | A question to the showroom | – | No claim: the collection's list is never applied to each finish |
 | What colours and textures exist? | Palette, table headings | `colours` | The maker's names, ungrouped |
 | Which sizes and thicknesses, which code? | The size tables | `surfaces`, `formats` | A question in the cell |
-| Is there a matching decor, step or skirting? | Product cards | Product records | Left out |
+| Is there a matching decor or mosaic? | Product cards | Product records | Left out |
 | Which result belongs to which thickness? | Technical table | `technical` | Blank and unknown cells kept apart |
 | Can I get the catalogue or the technical sheet? | File list | `downloads` | Left out |
-| Can I save this tile or ask for a sample? | The actions and the request band | `enquiry.types`, the selection | The collection's request stays |
+| Can I save this tile or ask for a sample? | The actions and the request band | `enquiry.types`, the selection | Leave article actions out |
 | How many tiles in a box? | Nothing | Packing is not collected | A question |
 
 ## Verification and handoff

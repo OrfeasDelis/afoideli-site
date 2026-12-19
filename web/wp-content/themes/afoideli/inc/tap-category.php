@@ -276,17 +276,17 @@ function afoideli_tcat_card_heading( $name, $type, $reference, $lang ) {
 }
 
 /**
- * Some cards of the listing tables made ready to print: each with its address, its picture's address, its facts in
- * words and what the save toggle keeps. Under a selection a collection card carries `_n`, how many of its products
- * match: its first fact then reads «N από M προϊόντα» where only some do (the approved script's rule, now the
- * server's).
+ * Prepare the listing cards with links, pictures, facts and, for products, the save data. A filtered collection
+ * carries `_n`, the number of its products matching the selection. Its first fact reads «N από M προϊόντα» when
+ * only some match.
  *
  * @param array  $cards Cards of afoideli_listing_slice().
  * @param string $kind  "collection" or "product".
  * @param string $lang  "el" or "en".
  * @return array
  */
-function afoideli_tcat_dress( $cards, $kind, $lang ) {
+function afoideli_tcat_dress( $cards, $kind, $lang, $filters = array() ) {
+	$tones = array_values( $filters['finish'] ?? array() );
 	$labels = afoideli_tcat_labels( $lang );
 	$prefix = 'en' === $lang ? '/en' : '';
 	foreach ( $cards as $at => $card ) {
@@ -304,7 +304,6 @@ function afoideli_tcat_dress( $cards, $kind, $lang ) {
 				$facts[] = $card['designer'];
 			}
 			$card['facts'] = $facts;
-			$name          = $card['name'];
 		} else {
 			$facts = array();
 			if ( '' !== $card['reach'] ) {
@@ -318,18 +317,50 @@ function afoideli_tcat_dress( $cards, $kind, $lang ) {
 			$card['facts']   = $facts;
 			$card['heading'] = afoideli_tcat_card_heading( $card['name'], $card['type'], $card['reference'], $lang );
 			$name = $card['heading'] === $card['reference'] ? $card['heading'] : $card['heading'] . ' · ' . $card['reference'];
+			$card['saved'] = array(
+				'item' => array(
+					'id'    => $card['id'],
+					'kind'  => 'model',
+					'name'  => $name,
+					'brand' => $card['line'],
+					'href'  => $card['path'],
+					'image' => '' !== $card['picture']['url'] ? $card['picture']['url'] : null,
+				),
+			);
 		}
-		$card['saved'] = array(
-			'item' => array(
-				'id'    => $card['id'],
-				'kind'  => 'product' === $kind ? 'model' : 'collection',
-				'name'  => $name,
-				'brand' => 'product' === $kind ? $card['line'] : $card['brand']['name'],
-				'href'  => $card['path'],
-				'image' => '' !== $card['picture']['url'] ? $card['picture']['url'] : null,
-			),
-		);
-		$cards[ $at ]  = $card;
+		// A choice can cover multiple options. Only an unambiguous one is an orderable selection.
+		$options = 1 === count( $tones ) ? ( $card['links'][ $tones[0] ] ?? array() ) : array();
+		if ( 1 === count( $options ) ) {
+			$id            = (string) array_key_first( $options );
+			$card['path'] .= '?fin=' . rawurlencode( $id );
+			if ( 'product' === $kind ) {
+				list( $label, $sample, $photo ) = array_pad( reset( $options ), 3, null );
+				if ( ! empty( $photo['src'] ) ) {
+					$photo['url']                   = afoideli_family_media( $photo['src'] );
+					$card['picture']                = $photo;
+					$card['saved']['item']['image'] = $photo['url'];
+				}
+				// A selected finish replaces the generic option count in a filtered grid.
+				if ( $card['options'] > 0 ) {
+					array_pop( $card['facts'] );
+				}
+				$card['facts'][] = $label;
+				if ( empty( $photo['src'] ) && '' !== $card['picture']['url'] ) {
+					$card['facts'][] = 'en' === $lang ? 'Model photo' : 'Φωτογραφία μοντέλου';
+				}
+				$card['saved']['item']['kind'] = 'selection';
+				$card['saved']['item']['id']  .= '-' . $id;
+				$card['saved']['item']['href'] = $card['path'];
+				$card['saved']['item']['sel']  = $label;
+				if ( $sample ) {
+					if ( empty( $photo['src'] ) ) {
+						$card['saved']['item']['image'] = afoideli_family_media( $sample );
+					}
+					$card['saved']['swatches'] = array( array( 'name' => $label, 'src' => afoideli_family_media( $sample ) ) );
+				}
+			}
+		}
+		$cards[ $at ] = $card;
 	}
 	return $cards;
 }
@@ -351,18 +382,17 @@ function afoideli_tcat_sizes() {
 
 /**
  * Prints some dressed cards (views/tap-category-card.php): the one markup of a card, in the first HTML and in every
- * later answer. Each card's save toggle names its place in the list of save toggles given, from $first on.
+ * later answer. Only product batches carry saves. Their indices start at zero in each batch.
  *
  * @param array $cards  afoideli_tcat_dress().
  * @param array $labels afoideli_tcat_labels().
- * @param int   $first  The index of the first card's save toggle.
  * @param bool  $eager  Whether the first picture printed is the page's first (loaded at once).
  */
-function afoideli_tcat_print_cards( $cards, $labels, $first, $eager = false ) {
+function afoideli_tcat_print_cards( $cards, $labels, $eager = false ) {
 	foreach ( $cards as $index => $afoideli_tcat_card ) {
 		$afoideli_tcat_l     = $labels;
 		$afoideli_tcat_eager = $eager && '' !== $afoideli_tcat_card['picture']['url'];
-		$afoideli_tcat_save  = $first + $index;
+		$afoideli_tcat_save  = $index;
 		include get_template_directory() . '/views/tap-category-card.php';
 		$eager = $eager && '' === $afoideli_tcat_card['picture']['url'];
 	}
@@ -381,11 +411,13 @@ function afoideli_tcat_print_cards( $cards, $labels, $first, $eager = false ) {
 function afoideli_tcat_cards_html( $html, $cards, $args ) {
 	unset( $html );
 	$lang  = (string) $args['lang'];
-	$cards = afoideli_tcat_dress( $cards, (string) $args['kind'], $lang );
+	$cards = afoideli_tcat_dress( $cards, (string) $args['kind'], $lang, $args['filters'] ?? array() );
 	ob_start();
-	afoideli_tcat_print_cards( $cards, afoideli_tcat_labels( $lang ), 0 );
-	$json = wp_json_encode( array_column( $cards, 'saved' ), AFOIDELI_JSON_FLAGS );
-	echo '<script type="application/json" class="tcat-saves">' . ( false === $json ? '[]' : $json ) . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON with its tags escaped.
+	afoideli_tcat_print_cards( $cards, afoideli_tcat_labels( $lang ) );
+	if ( 'product' === $args['kind'] ) {
+		$json = wp_json_encode( array_column( $cards, 'saved' ), AFOIDELI_JSON_FLAGS );
+		echo '<script type="application/json" class="tcat-saves">' . ( false === $json ? '[]' : $json ) . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON with its tags escaped.
+	}
 	return (string) ob_get_clean();
 }
 
@@ -537,8 +569,7 @@ function afoideli_tcat_model( $hit, $lang ) {
 		'assist'  => afoideli_family_assist( $lang ),
 	);
 
-	// The save toggles of the cards this page prints, in the order they stand: the collections, then the products.
-	$saves = array_merge( array_column( $views['collection']['cards'], 'saved' ), array_column( $views['product']['cards'], 'saved' ) );
+	$saves = array_column( $views['product']['cards'], 'saved' );
 	$model['islands'] = array() !== $saves ? array( 'SaveToggle' => $saves ) : array();
 	return $model;
 }

@@ -92,7 +92,6 @@ endforeach;
 	<section class="ic-story" aria-labelledby="collection-title">
 		<div class="ic-line">
 			<p class="type-brand-label"><a href="<?php echo esc_url( afoideli_url( $afoideli_scm['brand']['path'] ) ); ?>"><?php echo esc_html( $afoideli_scm['brand']['name'] ); ?></a></p>
-			<button type="button" class="ad-btn ad-btn--secondary ic-save site-savebtn" data-afd="SaveToggle" data-afd-i="0" aria-pressed="false" hidden><span hidden></span><span class="ic-add"><?php echo esc_html( $afoideli_scl['save'] ); ?></span><span class="ic-saved"><?php echo esc_html( $afoideli_scl['saved'] ); ?></span><span class="ad-sr"> <?php echo esc_html( $afoideli_scm['name'] ); ?></span><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13"></path></svg></button>
 		</div>
 		<div class="ic-title"><h1 class="type-h1" id="collection-title"><?php echo esc_html( $afoideli_scm['name'] ); ?></h1><?php if ( null !== $afoideli_scm['designer'] ) : ?><p class="type-body-sm"><?php echo esc_html( $afoideli_scl['design'] . ' · ' . $afoideli_scm['designer']['value'] ); ?></p><?php endif; ?></div>
 <?php if ( array() !== $afoideli_scm['rows'] ) : ?>
@@ -111,7 +110,7 @@ endforeach;
 	<?php endforeach; ?>
 		</div>
 <?php endif; ?>
-		<div class="ic-links"><a href="#enquiry" class="ad-btn" data-ask><?php echo esc_html( $afoideli_scl['enquire'] ); ?></a>
+		<div class="ic-links">
 			<a class="ad-btn ad-btn--secondary" data-compare href="<?php echo esc_url( afoideli_url( $afoideli_scm['base'] ) ); ?>"><?php echo esc_html( $afoideli_scl['all_sanitary'] ); ?></a></div>
 	</section>
 </div>
@@ -119,13 +118,11 @@ endforeach;
 	<div class="ic-toolbar">
 		<h2 class="type-nav" id="range-title"><span role="status" aria-atomic="true" data-one="<?php echo esc_attr( $afoideli_scl['single'] ); ?>" data-many="<?php echo esc_attr( $afoideli_scl['plural'] ); ?>"><?php echo esc_html( $afoideli_scm['total'] . ' ' . ( 1 === $afoideli_scm['total'] ? $afoideli_scl['single'] : $afoideli_scl['plural'] ) ); ?></span></h2>
 		<button type="button" class="ic-reset type-body-sm" hidden><?php echo esc_html( $afoideli_scl['clear'] ); ?></button>
-		<div class="ic-picks type-nav" hidden>
 <?php if ( array() !== $afoideli_scm['palette'] ) : ?>
+		<div class="ic-picks type-nav" hidden>
 			<button type="button" data-toggle="finishes" aria-expanded="false" aria-controls="finishes"><span><?php echo esc_html( $afoideli_scl['finish'] ); ?></span><span class="ic-strip" aria-hidden="true"></span><span class="ic-chosen"></span></button>
-<?php endif; ?>
-			<label class="ic-select"><span><?php echo esc_html( $afoideli_scl['set'] ); ?></span><select name="collection" aria-label="<?php echo esc_attr( $afoideli_scl['set'] ); ?>"><option value="" data-path="<?php echo esc_url( afoideli_url( $afoideli_scm['base'] ) ); ?>"><?php echo esc_html( $afoideli_scl['all_sets'] ); ?></option><option value="<?php echo esc_attr( (string) afoideli_listing_choice_id( AFOIDELI_SANCOL_FAMILY, $afoideli_slang, 'set', $afoideli_scm['id'] ) ); ?>" data-path="<?php echo esc_url( afoideli_url( $afoideli_scm['path'] ) ); ?>" selected><?php echo esc_html( $afoideli_scm['name'] ); ?></option></select></label>
-			<label class="ic-select"><span><?php echo esc_html( $afoideli_scl['maker'] ); ?></span><select name="brand" aria-label="<?php echo esc_attr( $afoideli_scl['maker'] ); ?>"><option value="" data-path="<?php echo esc_url( afoideli_url( $afoideli_scm['base'] ) ); ?>"><?php echo esc_html( $afoideli_scl['all_makers'] ); ?></option><option value="<?php echo esc_attr( (string) afoideli_listing_choice_id( AFOIDELI_SANCOL_FAMILY, $afoideli_slang, 'maker', $afoideli_scm['brand']['id'] ) ); ?>" data-path="<?php echo esc_url( afoideli_url( $afoideli_scm['brand']['path'] ) ); ?>" selected><?php echo esc_html( $afoideli_scm['brand']['name'] ); ?></option></select></label>
 		</div>
+<?php endif; ?>
 		<button type="button" class="ic-icon ic-search" data-toggle="by-code" aria-expanded="false" aria-controls="by-code" aria-label="<?php echo esc_attr( $afoideli_scl['by_code'] ); ?>" hidden><?php echo $afoideli_sic['search']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a fixed icon. ?></button>
 	</div>
 	<div id="by-code" hidden><label class="type-body-sm"><?php echo esc_html( $afoideli_scl['by_code'] ); ?><input type="search" name="code" autocomplete="off"></label></div>
@@ -137,7 +134,7 @@ endforeach;
 			<p class="type-brand-label" id="label-<?php echo esc_attr( $afoideli_sgroup['key'] ); ?>"><?php echo esc_html( $afoideli_sgroup['label'] ); ?></p>
 			<div class="ic-palette type-body-sm" role="group" aria-labelledby="label-<?php echo esc_attr( $afoideli_sgroup['key'] ); ?>">
 		<?php foreach ( $afoideli_sgroup['entries'] as $afoideli_sentry ) : ?>
-				<label><input type="radio" name="finish" value="<?php echo esc_attr( (string) $afoideli_sentry['id'] ); ?>" data-key="<?php echo esc_attr( $afoideli_sentry['key'] ); ?>" hidden><span class="ic-chip"><?php if ( '' !== $afoideli_sentry['sample'] ) : ?><img src="<?php echo esc_url( $afoideli_sentry['sample'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_sentry['sample'], 0, $afoideli_ssizes['chip'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> alt="" loading="lazy" decoding="async" width="96" height="96"><?php endif; ?></span><span><?php echo esc_html( $afoideli_sentry['text'] ); ?></span></label>
+				<label><input type="radio" name="finish" value="<?php echo esc_attr( (string) $afoideli_sentry['id'] ); ?>" data-part="<?php echo esc_attr( AFOIDELI_SANPROD_KEYS[ afoideli_sanprod_part_of( $afoideli_sgroup['key'] ) ] ); ?>" data-key="<?php echo esc_attr( $afoideli_sentry['key'] ); ?>" hidden><span class="ic-chip"><?php if ( '' !== $afoideli_sentry['sample'] ) : ?><img src="<?php echo esc_url( $afoideli_sentry['sample'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_sentry['sample'], 0, $afoideli_ssizes['chip'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> alt="" loading="lazy" decoding="async" width="96" height="96"><?php endif; ?></span><span><?php echo esc_html( $afoideli_sentry['text'] ); ?></span></label>
 		<?php endforeach; ?>
 			</div>
 		</div>

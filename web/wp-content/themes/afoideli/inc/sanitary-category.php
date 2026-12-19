@@ -332,6 +332,37 @@ function afoideli_sanitary_card_title( $name, $type, $collection, $lang ) {
 }
 
 /**
+ * A category finish is broader than a product option. Carry a unique match, never assume
+ * an unchosen part of a pair, and only open a collection at a known palette key.
+ *
+ * @param array $card Listing card.
+ * @return array URL suffixes by category choice id.
+ */
+function afoideli_sanitary_variants( $card ) {
+	$links = array();
+	foreach ( $card['links'] ?? array() as $id => $options ) {
+		if ( 1 === count( $options ) ) {
+			$links[ $id ] = '#finish=' . rawurlencode( (string) array_key_first( $options ) );
+		}
+	}
+	$choices = array();
+	$parts   = array();
+	foreach ( $card['chart'] ?? array() as $entry ) {
+		$part = afoideli_sanprod_part_of( afoideli_sanprod_material( array( 'group' => $entry[6] ?? $entry[4] ) ) );
+		$key  = AFOIDELI_SANPROD_KEYS[ $part ];
+		$parts[ $key ]          = true;
+		$choices[ $entry[0] ][] = array( $key, rawurlencode( $entry[1] ) );
+	}
+	foreach ( $choices as $id => $options ) {
+		if ( 1 === count( $options ) ) {
+			list( $key, $option ) = $options[0];
+			$links[ $id ]         = count( $parts ) > 1 ? '?' . $key . '=' . $option . '&sel=part' : '?fin=' . $option;
+		}
+	}
+	return $links;
+}
+
+/**
  * Some cards of the listing tables made ready to print: each with its address and its pictures' addresses; a
  * collection with the count of its products on the page (or, for a selection, of those that match it); and, while
  * finishes are chosen, the swatches of the chosen ones a card holds: a product's own, in its chart's order, and a
@@ -364,6 +395,9 @@ function afoideli_sanitary_dress( $cards, $kind, $lang, $list, $filters = array(
 		$card['kind']           = $kind;
 		$card['path']           = $prefix . ( 'product' === $kind ? '/products/' : '/collections/' ) . $card['slug'];
 		$card['picture']['url'] = afoideli_family_media( $card['picture']['src'] );
+		if ( 1 === count( $tones ) ) {
+			$card['path'] .= afoideli_sanitary_variants( $card )[ reset( $tones ) ] ?? '';
+		}
 		if ( 'collection' === $kind ) {
 			$counts           = (array) ( $card['counts'] ?? array() );
 			$card['count']    = $filtered ? (int) ( $card['_n'] ?? 0 ) : (int) ( $counts[ (string) $list['sub'] ] ?? 0 );

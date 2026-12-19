@@ -51,6 +51,22 @@ real number for a category's rows").
 
 ## 2. How the page is laid out
 
+**Product choices (D-125).** Apply these rules across Greek and English pages on desktop and mobile, including the pack. They supersede
+earlier instructions on the same controls.
+
+- Omit totals on the Collections and Products tabs. Keep filter counts, card facts and pagination.
+- Collection cards link to the range. Save and enquiry actions belong to individual products and selected
+  articles. Ignore whole collections and retired tile fittings in old lists and shares.
+- Show a choice in the selector or table, once. Keep the action row free of a duplicate readout.
+- Omit «Σχετικά με» / “About” chips from all forms. Carry verified product or article details separately from
+  the visitor's message. A direct quote from the list includes its choices and group names. An ordinary contact
+  visit must not attach the saved list. Keep general enquiries, showroom bookings and file requests available.
+
+**Catalogue update (D-124).** Keep the plus for saving. Use chevrons to expand sections and grid icons to change
+density. Show six static brand links and one directory link on the home page. Let the visitor group, edit and
+share saved choices and request a quote. Keep the preset request type editable. Arrow keys move between request types and Space confirms the checked option. The shared
+rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
+
 **Visibility update (D-123).** Use the shared catalogue hierarchy in both languages on pages drawn from records
 and on existing pack pages. The category invitation reads the title and body from site settings and links to the
 showroom enquiry. Make confirmed selections visible in the header, on their controls and in the saved list. The

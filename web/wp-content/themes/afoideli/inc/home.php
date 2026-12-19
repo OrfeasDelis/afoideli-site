@@ -167,7 +167,12 @@ function afoideli_home_model( $lang ) {
 	$categories = array();
 	foreach ( (array) ( $home['categories'] ?? array() ) as $entry ) {
 		$entry['image'] = $picture( $entry['image'] ?? null );
-		$categories[]   = $entry;
+		// Prefer a real editorial page to the direct enquiry when the category has no products yet.
+		$path = '/categories/' . $entry['id'];
+		if ( str_starts_with( $entry['href'], $prefix . '/contact?' ) && afoideli_pack_has( $lang, $path ) ) {
+			$entry['href'] = $prefix . $path;
+		}
+		$categories[] = $entry;
 	}
 	$spaces = array();
 	foreach ( (array) ( $home['spaces'] ?? array() ) as $entry ) {
@@ -226,14 +231,10 @@ function afoideli_home_model( $lang ) {
 		'lang'        => $lang,
 		'title'       => str_replace( '{company}', $company, $w( 'site.home.title' ) ),
 		'company'     => $company,
-		'collections' => $prefix . '/collections',
+		'appointment' => $prefix . '/contact?type=showroom#enquiry',
 		'brandsPage'  => $prefix . '/brands',
 		'worlds'      => $worlds,
 		'links'       => array(
-			array(
-				'label' => $w( 'site.home.allCollections' ),
-				'href'  => $prefix . '/collections',
-			),
 			array(
 				'label' => $w( 'site.home.seeCategories' ),
 				'href'  => '#categories',
@@ -241,7 +242,7 @@ function afoideli_home_model( $lang ) {
 		),
 		'categories'  => $categories,
 		'spaces'      => $spaces,
-		'brands'      => $brands,
+		'brands'      => array_slice( $brands, 0, 6 ),
 		'counts'      => array(
 			array( (int) ( $home['counts']['showrooms'] ?? count( $showrooms ) ), $w( 'site.home.countShowrooms' ) ),
 			array( (int) ( $home['counts']['categories'] ?? count( $categories ) ), $w( 'site.home.countCategories' ) ),
@@ -252,7 +253,7 @@ function afoideli_home_model( $lang ) {
 }
 
 /**
- * The islands the home's script reads (assets/js/home.js), in the pack's shape: Hero, HomeBrowse, BrandLine.
+ * The islands the home's script reads (assets/js/home.js), in the pack's shape: Hero and HomeBrowse.
  *
  * @param array $model afoideli_home_model().
  * @return \stdClass
@@ -295,7 +296,6 @@ function afoideli_home_islands( $model ) {
 			'spaces'     => array_map( $tile, $model['spaces'] ),
 		),
 	);
-	$islands->BrandLine  = array( array( 'brands' => $model['brands'] ) ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName
 	return $islands;
 }
 

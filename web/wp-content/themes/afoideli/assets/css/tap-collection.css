@@ -106,8 +106,6 @@ html:has(.nt dialog[open]) { overflow: hidden; }
 .nt-story { padding: 0 var(--g) var(--s-row); container: intro / inline-size; }
 .nt-maker { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-primary); }
 .nt-maker::before { content: ""; height: var(--border-hairline); width: var(--size-rule-lead); background: currentColor; }
-.nt-story .nt-save { min-width: var(--size-touch); justify-content: center; }
-.nt-story .nt-save :is(.nt-add, .nt-kept) { display: none; }
 .nt-story h1, .nt .nt-heading h2, .nt-end h2 { font-weight: var(--weight-regular); letter-spacing: var(--display-tracking); }
 .nt-story h1 { font-size: var(--t-display); }
 .nt-summary { line-height: var(--leading-body); margin-block: var(--space-3) var(--s-row); max-width: min(41ch, var(--layout-measure)); }
@@ -163,11 +161,6 @@ html:has(.nt dialog[open]) { overflow: hidden; }
 .nt-story .nt-actions { border-top: var(--nt-rule); margin-top: var(--space-4); padding-top: var(--space-2); flex-wrap: wrap; }
 .nt-actions .ad-btn { gap: var(--space-1); }
 .nt-actions .ad-btn::after { margin-left: var(--space-2); }
-.nt-actions .nt-ask { color: var(--color-text-secondary); }
-@container intro (max-width: 26rem) {
-  .nt-story .nt-save span:first-of-type { display: none; }
-  .nt-story .nt-save[aria-pressed=false] .nt-add, .nt-story .nt-save[aria-pressed=true] .nt-kept { display: inline; }
-}
 @container intro (max-width: 20rem) {
   .nt-verb { display: none; }
 }

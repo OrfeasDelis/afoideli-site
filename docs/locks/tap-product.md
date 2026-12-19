@@ -97,8 +97,17 @@ height and a finish's base metal stay off the page unless the maker prints them 
 
 ## 2. How the page is laid out
 
-**Visibility update (D-123).** Keep the selected finish and the external and built-in codes visible in the phone
-summary when both apply. Apply the shared action hierarchy. The list identifies the chosen finish and links back
+**Product choices (D-125).** Show the finish and applicable references with the product. Keep the action row free of a second readout.
+Carry the selected model, finish and codes into the enquiry without visible “About” chips.
+
+**Catalogue update (D-124).** Keep the documented measurement, finish and applicable codes visible. Place
+secondary technical facts under an accessible disclosure. Distinguish a general model picture from an exact
+finish picture in the caption and enlarged view. Link to the current finish and include it once in the saved
+item and enquiry. The shared rules in `docs/design/pages/FRAME.md` and this update govern any
+differences below.
+
+**Visibility update (D-123).** Keep the selected finish and the external and built-in codes visible in the product
+details when both apply. Apply the shared action hierarchy. The list identifies the chosen finish and links back
 to that choice. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
 
 **Interaction update (D-122).** On phones put Save and the request link in the frame's action row. Show the selected finish with the external
@@ -243,6 +252,8 @@ measured in Chrome at 390, 768 and 1440 px on `/products/zucchetti-veloce-zve580
 | The collection's room (`.tp-room`) | 354 / 349 / 756 | `(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 45.6vw, (max-width: 1555px) calc(52.5vw + 1px), 817px` |
 
 A finish's photograph carries `data-photo-srcset`, the product's own `data-general-srcset`, and the frame `.tp-product` its slot's `data-sizes`; the script sets them with the picture. The comparison's swatches, which the script draws, show the swatch itself, as before.
+
+**Finish selection (D-126).** The main product image uses the candidates for the selected finish, or the general photograph and its own candidates when needed. The enlarged view and comparison use full files without a candidate list.
 
 ### Budgets and tests
 

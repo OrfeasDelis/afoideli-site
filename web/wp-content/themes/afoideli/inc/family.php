@@ -1117,7 +1117,8 @@ function afoideli_family_band( $model ) {
 		'props'     => array(
 			'title'     => $title,
 			'type'      => $model['request'],
-			'context'   => array(
+			// A collection is a browsing page. Only a specific article, model or document can be attached.
+			'context'   => str_contains( $model['path'], '/collections/' ) ? array() : array(
 				array(
 					'id'    => $model['name'],
 					'label' => $model['name'],
@@ -1248,4 +1249,29 @@ function afoideli_family_assist_html( $band ) {
  */
 function afoideli_family_count( $labels, $key, $count ) {
 	return sprintf( 1 === $count ? $labels[ $key . '_one' ] : $labels[ $key . '_other' ], $count );
+}
+
+/**
+ * Keep an original product note only when it adds to the printed identity (D-124).
+ * Match complete lines. A longer line may contain an important exception or a kit reference.
+ * The record's summary still supplies the head and structured data.
+ *
+ * @param string   $note  Product summary for display.
+ * @param string[] $shown Lines already covered by headings and main facts.
+ * @return string
+ */
+function afoideli_family_product_note( $note, $shown ) {
+	$normalise = static function ( $text ) {
+		$text = rtrim( afoideli_family_plain( $text ), '.' );
+		// Treat punctuation between words as spacing. Preserve decimal marks, signs and codes.
+		$text = preg_replace( '/[,·:] +/u', ' ', $text );
+		return function_exists( 'mb_strtolower' ) ? mb_strtolower( $text, 'UTF-8' ) : strtolower( $text );
+	};
+	$key = $normalise( $note );
+	foreach ( $shown as $line ) {
+		if ( $key === $normalise( $line ) ) {
+			return '';
+		}
+	}
+	return trim( $note );
 }

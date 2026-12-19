@@ -389,8 +389,8 @@ function afoideli_search_sizes() {
 }
 
 /**
- * Prints the card of a collection or a product, as the Node site's results page drew it: its picture (or
- * «Εικόνα σε αναμονή»), its save toggle, its brand line, its name as the link, its description or type, its facts.
+ * Prints a result's picture, brand line, linked name, description or type, and facts. Only a product
+ * gets a save toggle. Its index is counted among the products, even in mixed search results.
  *
  * @param string    $lang  "el" or "en".
  * @param array     $entry The result.
@@ -422,18 +422,6 @@ function afoideli_search_print_card( $lang, $entry, $eager, &$saves ) {
 		}
 	}
 
-	$save    = count( $saves );
-	$saves[] = array(
-		'item' => array(
-			'id'    => $entry['uid'],
-			'kind'  => $product ? 'model' : $kind,
-			'name'  => $entry['name'],
-			'brand' => (string) ( $card['brand'] ?? '' ),
-			'href'  => $entry['href'],
-			'image' => null !== $image ? afoideli_search_media( $image['src'] ) : null,
-		),
-	);
-
 	echo '<article class="ad-card ad-card--' . ( $product ? 'model' : 'collection' ) . '"><div class="ad-card__media">';
 	if ( null !== $image ) {
 		$size = $image['width'] > 0 && $image['height'] > 0 ? ' width="' . (int) $image['width'] . '" height="' . (int) $image['height'] . '"' : '';
@@ -442,7 +430,20 @@ function afoideli_search_print_card( $lang, $entry, $eager, &$saves ) {
 	} else {
 		echo '<div class="' . esc_attr( $ratio . ' ad-media--empty' ) . '" role="img" aria-label="' . esc_attr( $pending ) . '"><span class="ad-media__msg"><svg class="ad-icon ad-icon--sm" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.75 3.75h14.5v12.5H2.75z"></path><path d="M2.75 13.25l4-4 3.5 3.5 2.25-2.25 4.75 4.75"></path><circle cx="13" cy="7.25" r="1.25"></circle></svg>' . esc_html( $pending ) . '</span></div>';
 	}
-	echo '<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="' . esc_attr( afoideli_word( $lang, 'ds.save', 'en' === $lang ? 'Add to shortlist' : 'Προσθήκη στη λίστα επιλογών' ) . ': ' . $entry['name'] ) . '" data-afd="SaveToggle" data-afd-i="' . (int) $save . '"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13"></path></svg></button>';
+	if ( $product ) {
+		$save    = count( $saves );
+		$saves[] = array(
+			'item' => array(
+				'id'    => $entry['uid'],
+				'kind'  => 'model',
+				'name'  => $entry['name'],
+				'brand' => (string) ( $card['brand'] ?? '' ),
+				'href'  => $entry['href'],
+				'image' => null !== $image ? afoideli_search_media( $image['src'] ) : null,
+			),
+		);
+		echo '<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="' . esc_attr( afoideli_word( $lang, 'ds.save', 'en' === $lang ? 'Add to shortlist' : 'Προσθήκη στη λίστα επιλογών' ) . ': ' . $entry['name'] ) . '" data-afd="SaveToggle" data-afd-i="' . (int) $save . '"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13"></path></svg></button>';
+	}
 	echo '</div><div class="ad-card__body"><p class="ad-card__brand">' . esc_html( $line ) . '</p><h3 class="ad-card__name"><a href="' . esc_url( $href ) . '">' . esc_html( $entry['name'] ) . '</a></h3>' . $text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
 	if ( array() !== $facts ) {
 		echo '<ul class="ad-facts"><li>' . implode( '</li><li>', array_map( 'esc_html', $facts ) ) . '</li></ul>';

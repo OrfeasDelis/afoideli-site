@@ -328,7 +328,10 @@ change, then `npm run locks:pin -- <family> --decision=D-NNN --note="what change
    `/en/collections/ITS-COLLECTION`. `npm run check` refuses a redirect that leads nowhere.
 2. Merge and deploy. The import warns that WordPress holds a record `content/` no longer has, and the job's
    `wp afd verify` fails for that reason.
-3. On the server: `wp afd retire --dry-run`, read the list, then `wp afd retire`.
+3. Run `wp afd retire --dry-run` against the same content directory used by the import. It prints every record type
+   and ID. Compare the entire list with the removed files before running `wp afd retire`. For the 194 tile products
+   removed by PR #73, use `--max=194` on both commands. This is a ceiling. Stop if unexpected IDs or record types appear.
+   Fresh installs have no old records to retire.
 4. `wp afd verify` now passes. The old address answers with the redirect.
 
 The posts stay in WordPress's trash for 30 days. To bring a record back, restore its file and import.

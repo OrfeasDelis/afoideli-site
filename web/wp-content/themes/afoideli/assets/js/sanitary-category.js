@@ -62,7 +62,7 @@
   })();
   const sitePath = link => {
     const path = link.pathname.startsWith(homePath + "/") ? link.pathname.slice(homePath.length) : link.pathname;
-    return path.replace(/\/$/u, "") || "/";
+    return (path.replace(/\/$/u, "") || "/") + link.search;
   };
 
   function readCard(node) {
@@ -71,15 +71,31 @@
     const name = link.textContent;
     const { id, set } = node.dataset;
     const img = one(".ad-media img", node);
-    const kind = node.classList.contains("ad-card--model") ? "model" : "collection";
-    if (AFD.saved) {
+    if (AFD.saved && node.classList.contains("ad-card--model")) {
       const save = one("#save").content.firstElementChild.cloneNode(true);
       save.setAttribute("aria-label", save.getAttribute("aria-label") + " · " + name);
       save.setAttribute("aria-describedby", "brand-" + id);
       one(".ad-card__media", node).append(save);
-      const item = { id, kind, name, brand, href: sitePath(link) };
+      const item = { id, kind: "model", name, brand, href: sitePath(link) };
       if (img) item.image = img.src;
-      AFD.saved.toggle(save, { item });
+      // Resolve the same product option and saved identity as the collection and product pages.
+      const params = new URL(link.href).searchParams;
+      const key = ["fin", "bas", "cab", "tow"].find(k => params.has(k));
+      const swatches = [];
+      if (key && chosen.finish?.size === 1) {
+        const finish = [...chosen.finish.values()][0];
+        const sample = one(".swatches.picked img", node);
+        const partial = key !== "fin";
+        const pending = root.dataset.lang === "en" ? "Partial selection" : "Μερική επιλογή";
+        item.id += (partial ? "-part-" + key + "-" : "-") + params.get(key);
+        item.kind = "selection";
+        item.sel = partial ? finish + " · " + pending : finish;
+        if (sample) {
+          item.image = sample.src;
+          swatches.push({ name: finish, src: sample.src });
+        }
+      }
+      AFD.saved.toggle(save, { item, swatches });
     }
     const card = { node, link, name, id, set };
     const action = one(".view-range", node);
@@ -315,14 +331,13 @@
     for (const v of views) {
       v.tab.setAttribute("aria-selected", String(view === v));
       v.tab.tabIndex = view === v ? 0 : -1;
-      one("span", v.tab).textContent = v.total;
       v.panel.hidden = view !== v;
       showPage(v);
     }
     one("p", empty).textContent = emptyWords;
     empty.hidden = view.total > 0;
     one(".finish-note").hidden = !(chosen.finish && chosen.finish.size) || !products.total;
-    const counts = views.map(v => v.tab.textContent).join(" · ");
+    const counts = views.map(v => v.name + " " + v.total).join(" · ");
     const summary = [...chips.children].map(c => c.textContent).join(" · ");
     status.textContent = [summary, counts, !empty.hidden && emptyWords].filter(Boolean).join(" · ");
     remember();
@@ -339,7 +354,7 @@
       filtered,
       advanced: !advanced.hidden,
       y: window.scrollY
-    });
+    }, selection(), view.kind);
   }
 
   // Asks the server for the selection's cards and totals, the open group's choices and the Finish heading's samples.
@@ -402,6 +417,7 @@
   }
 
   function select(v) {
+    client.prefer(v.kind);
     view = v;
     sizeGrid(view);
     render();
@@ -682,15 +698,11 @@
   }
 
   root.classList.add("ready");
-  const saved = client.load();
-  if (saved) {
-    try { history.scrollRestoration = "manual"; } catch { /* The browser places the page itself. */ }
-    restore(saved);
-  } else {
+  client.start(filters.map(f => f.key), views.map(v => v.kind), restore, () => {
     views.forEach(v => sizeGrid(v));
     drawChips();
     render();
-  }
+  }, () => { status.textContent = words.failed; });
   addEventListener("pagehide", remember);
   let width = root.clientWidth;
   if ("ResizeObserver" in window) new ResizeObserver(() => {

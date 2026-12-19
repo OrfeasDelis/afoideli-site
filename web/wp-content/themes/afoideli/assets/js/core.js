@@ -775,7 +775,23 @@
 
   const savedLib = AFD.lib.savedList;
   const store = savedLib && savedLib.savedList ? savedLib.savedList : null;
-  const savedItems = () => (store === null ? [] : store.getSnapshot());
+  // Older lists and share links can contain whole collections or retired tile trims.
+  // Limit the migration to the old catalogue slugs. Keep product configurations hosted on a collection page.
+  function productItem({ kind, href }) {
+    if (kind === "collection" || !catalogueHref(href)) return false;
+    const url = new URL(href, w.location.origin);
+    const path = url.pathname.replace(/^\/en\//u, "/").replace(/\/$/u, "");
+    if (path.startsWith("/collections/")) {
+      return !!url.searchParams.get("cod") || !!url.searchParams.get("m") || !!url.searchParams.get("t")
+        || (path === "/collections/scavolini-poetica" && /^#scavolini-poetica-\d+(?:-\d+)?$/u.test(url.hash));
+    }
+    const slug = path.slice("/products/".length);
+    return !/^ceramica-sant-agostino-lunaris-(?:ang-gradone-120-(?:dx|sx)|gradone-120|battiscopa-60)$/u.test(slug)
+      && !/^(?:kronos-pierre-vive|provenza-fornace-provenza)-battiscopa$/u.test(slug)
+      && !/^florim-.+-(?:step|l-shaped-element|skirting-board(?:-[69]-mm|-4-6x(?:60|80))?)$/u.test(slug)
+      && !/^wow-design-.+-edge(?:-corner|-xl|-nakama|-hm-1-1x(?:15|25|30)cm)?$/u.test(slug);
+  }
+  const savedItems = () => (store === null ? [] : store.getSnapshot().filter(productItem));
   const savedRenderers = new Set();
   function renderSaved() {
     for (const render of savedRenderers) render(savedItems());
@@ -787,11 +803,119 @@
   const addLabel = () => saveWord("ds.save", "Προσθήκη στη λίστα επιλογών", "Add to shortlist");
   const removeLabel = () => saveWord("ds.removeFrom", "Αφαίρεση από τη λίστα επιλογών", "Remove from shortlist");
 
+  // D-124. Keep the existing saved-item schema and IDs intact. Only the organising and image
+  // metadata lives alongside the list. A storage exception leaves a working in-memory drawer.
+  const listText = (el, en) => LANG === "en" ? en : el;
+  const detailKey = "afoideli:shortlist-details:1";
+  function readDetails() {
+    try { return new Map(JSON.parse(w.localStorage.getItem(detailKey) || "[]")); }
+    catch { return new Map(); }
+  }
+  let details = readDetails();
+  const cleanGroup = name => typeof name === "string" ? name.replace(/[\p{Cc}\p{Cf}]/gu, "").trim().slice(0, 48) : "";
+  const groupOf = item => cleanGroup(details.get(item.id)?.group);
+  function persistDetails() {
+    try { w.localStorage.setItem(detailKey, JSON.stringify([...details])); }
+    catch { /* Private storage may be unavailable. */ }
+  }
+  // Accept known media paths only, including after a shared link is opened on a different host.
+  function samplePath(value) {
+    if (!value || typeof value !== "string") return "";
+    const path = MEDIA && value.startsWith(MEDIA + "/") ? value.slice(MEDIA.length) : value;
+    return path.startsWith("/") && savedLib?.isOptimizableImageAddress(path) ? path : "";
+  }
+  function samplesOf(item) {
+    const samples = details.get(item.id)?.samples;
+    return Array.isArray(samples) ? samples.slice(0, 3).map(samplePath).filter(Boolean) : [];
+  }
+  function recordChoice(button, props, group = "") {
+    let samples = props.swatches;
+    if (!Array.isArray(samples)) {
+      const selector = button.matches(".sp-save") ? ".sp-option"
+        : button.matches(".tp-save") ? ".tp-choice" : button.matches(".ps-save") ? ".ps-choice" : "";
+      samples = selector ? Array.from(d.querySelectorAll(selector + " input:checked"), input =>
+        input.closest(selector).querySelector(".sp-sample img, .tp-disc img, .ps-square img")) : [];
+    }
+    const paths = samples.map(sample => samplePath(sample?.src)).filter(Boolean).slice(0, 3);
+    if (paths.length || group) {
+      details.set(props.item.id, { group, samples: paths });
+      persistDetails();
+    }
+  }
+  w.addEventListener("storage", event => {
+    if (event.key !== detailKey && event.key !== null) return;
+    details = readDetails();
+    renderSaved();
+    d.dispatchEvent(new CustomEvent("afd:shortlist-group"));
+  });
+
+  // Edit is an explicit action, separate from opening an item. Only a choice already in this
+  // browser, for this page and exact address may arm a replacement. A normal + still adds.
+  let editing = null;
+  const editLabel = () => listText("Ενημέρωση λίστας", "Update list");
+  const isEditing = (button, item) => editing && store.has(editing.id)
+    && button.matches(".sp-save, .tp-save, .ps-save, .tc-save, .site-config__actions button, .fb-product-action button")
+    && item.href.split("?")[0] === editing.href.split("?")[0];
+  function beginEdit() {
+    if (w.location.hash !== "#edit-shortlist" || !SITE_PATH) return;
+    const href = SITE_PATH + w.location.search;
+    editing = savedItems().find(item => item.href === href);
+    w.history.replaceState(w.history.state, "", w.location.pathname + w.location.search);
+    if (!editing) return;
+    renderSaved();
+    toast(listText("Αλλάξτε επιλογή και πατήστε «Ενημέρωση λίστας».", "Change your selection, then choose Update list."));
+  }
+  function confirmEdit(button, props) {
+    const prior = editing;
+    const current = props.item;
+    const duplicate = store.has(current.id);
+    const heading = duplicate ? listText("Η επιλογή υπάρχει ήδη στη λίστα", "This choice is already in your list") : editLabel();
+    const modal = h("dialog", { class: "shortlist-edit", "aria-label": heading },
+      h("h2", { class: "ad-h3" }, heading),
+      h("p", { class: "ad-label" }, current.name),
+      h("p", { class: "ad-body-sm" }, current.sel));
+    function action(text, handler, primary = false) {
+      const node = h("button", { type: "button", class: "ad-btn ad-btn--block " + (primary ? "ad-btn--primary" : "ad-btn--secondary") }, text);
+      node.addEventListener("click", () => { modal.close(); handler(); });
+      modal.append(node);
+    }
+    function commit(replace) {
+      editing = null;
+      if (!store.has(prior.id) || store.has(current.id)) { renderSaved(); return; }
+      recordChoice(button, props, groupOf(prior));
+      store.add(current);
+      if (replace) store.remove(prior.id);
+      toast(listText("Η λίστα ενημερώθηκε", "List updated"), button);
+    }
+    if (!duplicate) {
+      action(listText("Αντικατάσταση επιλογής", "Replace saved choice"), () => commit(true), true);
+      action(listText("Διατήρηση και των δύο", "Keep both choices"), () => commit(false));
+    } else {
+      action(listText("Αλλαγή επιλογής", "Change selection"), () => {});
+    }
+    action(listText("Ακύρωση επεξεργασίας", "Cancel editing"), () => { editing = null; renderSaved(); });
+    modal.addEventListener("close", () => modal.remove(), { once: true });
+    d.body.append(modal);
+    modal.showModal();
+  }
+
   /** Save toggles by element: their item and variant (SaveToggle's props). */
   const toggles = new Map();
 
   function renderToggle(button, props, items) {
     const saved = items.some((item) => item.id === props.item.id);
+    const update = isEditing(button, props.item);
+    const indicator = button.querySelector(":scope > .shortlist-updating");
+    if (update && !indicator) {
+      button.append(h("span", { class: "shortlist-updating" }, editLabel()));
+      button.dataset.previousLabel = button.getAttribute("aria-label") || "";
+      button.setAttribute("aria-label", editLabel());
+    }
+    if (!update && indicator) {
+      setAttr(button, "aria-label", button.dataset.previousLabel || null);
+      delete button.dataset.previousLabel;
+      indicator.remove();
+    }
     const text = props.variant === "secondary" || props.variant === "ghost";
     if (saved !== (button.getAttribute("aria-pressed") === "true")) {
       // Only the direct icon belongs to the desktop control. The phone's label pair has its own icons.
@@ -799,7 +923,7 @@
     }
     setFlag(button, "aria-pressed", saved);
     if (text) {
-      const label = button.querySelector(":scope > span:not(.ad-spinner):not(.ad-sr)");
+      const label = button.querySelector(":scope > span:not(.ad-spinner):not(.ad-sr):not(.shortlist-updating)");
       // Some buttons already contain both short labels, switched by aria-pressed. Never flatten that pair.
       if (label !== null && label.childElementCount === 0) {
         const words = saved ? saveWord("ds.saved", "Στη λίστα επιλογών", "In your shortlist") : addLabel();
@@ -813,6 +937,11 @@
   /** Makes a button a save toggle of `props` ({ item, variant? }): pack toggles at start, others (search page) later. */
   function saveToggle(button, props) {
     if (!(button instanceof HTMLElement) || props === null || typeof props !== "object" || props.item === null || typeof props.item !== "object") return;
+    if (!productItem(props.item)) {
+      toggles.delete(button);
+      button.remove();
+      return;
+    }
     // A picture is optional in storage. PHP records without one may have an explicit null instead.
     if (props.item.image === null || props.item.image === "") props = { ...props, item: { ...props.item, image: undefined } };
     // Older collection templates supply a bookmark. Use the same mark for any visible save icon.
@@ -820,7 +949,6 @@
       button.querySelector(":scope > .ad-icon")?.replaceWith(icon("plus"));
     }
     toggles.set(button, props);
-    if (button.parentElement?.classList.contains("mobile-actions")) describeSelection(button.parentElement);
     setAttr(button, "aria-description", props.item.sel || null);
     const items = savedItems();
     if (items.length > 0 || button.getAttribute("aria-pressed") === "true") renderToggle(button, props, items);
@@ -830,6 +958,11 @@
     const button = event.target instanceof Element ? event.target.closest("button") : null;
     const props = button === null ? undefined : toggles.get(button);
     if (props === undefined || store === null) return;
+    if (isEditing(button, props.item)) {
+      confirmEdit(button, props);
+      return;
+    }
+    if (!store.has(props.item.id)) recordChoice(button, props);
     const nowSaved = store.toggle(props.item);
     const message = nowSaved
       ? saveWord("ds.addedToast", "Προστέθηκε στη λίστα επιλογών", "Added to your shortlist")
@@ -1358,68 +1491,234 @@
   // ------------------------------------------------------------------------------------------------------------------
   // The saved list's drawer (components/ui/Shortlist): its rows follow the store; removing a row hands focus on.
 
+  // A read-only snapshot, carried in the fragment (never in a request). Include just catalogue
+  // fields. Give rooms ordinal numbers instead of exporting a customer's private project names.
+  const shareStart = "#shortlist=";
+  function catalogueHref(href) {
+    if (typeof href !== "string" || href.length > 700 ||
+      !/^\/(?:en\/)?(?:products|collections)\/[a-z0-9][a-z0-9-]*\/?(?:\?[a-zA-Z0-9%_&=+.-]+)?(?:#[a-z0-9-]+)?$/u.test(href)) return false;
+    const params = new URL(href, w.location.origin).searchParams;
+    return Array.from(params).every(([key, value]) =>
+      /^(?:fin|cod|bas|cab|tow|sel|col|sur|fn|g|m|f|t|c|w|cc|cf|o|a|af)$/u.test(key)
+      && !/[\p{Cc}\p{Cf}]/u.test(value));
+  }
+  function listAddress(items) {
+    const groups = new Map([["", 0]]);
+    const rows = items.map(item => {
+      const room = groupOf(item);
+      if (!groups.has(room)) groups.set(room, groups.size);
+      return [item.href, item.brand, item.name, item.sel || "", samplePath(item.image), samplesOf(item), groups.get(room)];
+    });
+    const data = encodeURIComponent(JSON.stringify(rows)).replace(/%([0-9A-F]{2})/gu, (_, pair) =>
+      String.fromCharCode(parseInt(pair, 16)));
+    const fragment = shareStart + w.btoa(data).replaceAll("/", "_").replaceAll("+", "-").replace(/=+$/u, "");
+    return readShared(fragment) ? url(LANG === "en" ? "/en" : "/") + fragment : null;
+  }
+  function readShared(fragment) {
+    if (!fragment.startsWith(shareStart) || fragment.length > 32000) return null;
+    try {
+      const bytes = w.atob(fragment.slice(shareStart.length).replaceAll("_", "/").replaceAll("-", "+"));
+      const rows = JSON.parse(decodeURIComponent(Array.from(bytes, c => "%" + c.charCodeAt(0).toString(16).padStart(2, "0")).join("")));
+      if (!Array.isArray(rows) || !rows.length || rows.length > 150) return null;
+      const products = rows.map(([href, brand, name, sel, image, samples, number]) => {
+        if (!catalogueHref(href) || ![brand, name, sel].every(value => typeof value === "string" && value.length < 700 &&
+            !/[\p{Cc}\p{Cf}]/u.test(value)) || !name.trim() || !Number.isInteger(number) || number < 0 ||
+            number > rows.length || !Array.isArray(samples)) throw new Error("Invalid shortlist");
+        const room = number ? listText("Ομάδα ", "Group ") + number : "";
+        return { href, brand, name, sel, image: samplePath(image), samples: samples.slice(0, 3).map(samplePath).filter(Boolean), room };
+      }).filter(productItem);
+      return products.length ? products : null;
+    } catch { return null; }
+  }
+
   function initShortlist(root) {
-    const listWrapper = root.querySelector(".ad-drawer__body > div");
-    const empty = listWrapper?.querySelector(":scope > p.ad-shortlist__empty");
+    const body = root.querySelector(".ad-drawer__body > div");
+    const empty = body?.querySelector(".ad-shortlist__empty");
+    const foot = root.querySelector(".ad-drawer__foot");
+    const title = root.querySelector(".ad-drawer__head .ad-h3");
+    const ownTitle = Array.from(title.childNodes);
     const control = drawer(root);
-    const rows = new Map();
-
-    function row(item) {
-      const thumb = item.image
-        ? h("img", { alt: "", loading: "lazy", width: "64", height: "64", decoding: "async", "data-nimg": "1", style: "color:transparent", src: media(item.image) })
-        : h("span", { class: "ad-shortlist__thumb" });
-      const remove = h("button", { type: "button", class: "ad-iconbtn", "aria-label": `${removeLabel()}: ${item.name}`, "aria-description": item.sel }, icon("close"));
-      remove.addEventListener("click", () => {
-        if (store === null) return;
-        const index = savedItems().findIndex((entry) => entry.id === item.id);
-        store.remove(item.id);
-        const buttons = listWrapper === null ? [] : Array.from(listWrapper.querySelectorAll("button"));
-        const next = buttons[Math.min(index, buttons.length - 1)] || control.closeButton;
-        if (next) next.focus();
-      });
-      return h(
-        "li",
-        { class: "ad-shortlist__item" },
-        thumb,
-        h("a", { class: "ad-shortlist__choice", href: url(item.href) },
-          h("span", { class: "ad-brand-label" }, item.brand),
-          h("span", { class: "ad-label" }, item.name),
-          item.sel ? h("span", { class: "ad-shortlist__selection ad-body-sm ad-tech" }, item.sel) : null),
-        remove,
-      );
-    }
-
-    function render(items) {
-      if (listWrapper === null) return;
-      if (items.length === 0) {
-        rows.clear();
-        listWrapper.replaceChildren(empty || h("p", { class: "ad-shortlist__empty" }, t("site.enquiry.listEmpty")));
+    let organising = false;
+    let shared = null;
+    const ungrouped = listText("Χωρίς ομάδα", "Ungrouped");
+    const newGroup = listText("Νέα ομάδα…", "New group…");
+    const action = (label, run) => {
+      const button = h("button", { type: "button", class: "shortlist-action" }, label);
+      button.addEventListener("click", run);
+      return button;
+    };
+    const tools = h("div", { class: "shortlist-tools" });
+    const output = h("div", { class: "shortlist-output", role: "status", hidden: true });
+    const organise = action("", () => {
+      organising = !organising;
+      render(savedItems());
+    });
+    const share = action(listText("Κοινοποίηση", "Share"), () => {
+      if (!output.hidden) { hideOutput(); return; }
+      const address = listAddress(savedItems());
+      share.setAttribute("aria-expanded", "true");
+      output.hidden = false;
+      if (!address) {
+        output.replaceChildren(listText("Η λίστα δεν χωρά σε έναν σύνδεσμο.", "This list cannot fit in one link."));
         return;
       }
-      let ul = listWrapper.querySelector(":scope > ul");
-      if (ul === null || listWrapper.children.length !== 1) {
-        ul = h("ul");
-        rows.clear();
-        listWrapper.replaceChildren(ul);
-      }
-      const wanted = items.map((item) => {
-        const key = JSON.stringify(item);
-        const known = rows.get(item.id);
-        if (known !== undefined && known.key === key) return known.element;
-        const element = row(item);
-        rows.set(item.id, { key, element });
-        return element;
+      const privacy = listText("Κοινοποιούνται μόνο τα είδη και οι ομάδες με αριθμούς.", "Only the items and numbered groups are shared.");
+      const input = h("input", { type: "text", readonly: true, "aria-label": listText("Σύνδεσμος λίστας", "List link"), value: address });
+      const copy = action(listText("Αντιγραφή", "Copy"), async () => {
+        try {
+          await w.navigator.clipboard.writeText(address);
+          copy.textContent = listText("Αντιγράφηκε", "Copied");
+        } catch { input.focus(); input.select(); }
       });
-      for (const [id, entry] of rows) if (!items.some((item) => item.id === id)) {
-        entry.element.remove();
-        rows.delete(id);
-      }
-      wanted.forEach((element, position) => {
-        if (ul.children[position] !== element) ul.insertBefore(element, ul.children[position] || null);
-      });
+      input.addEventListener("focus", () => input.select());
+      output.replaceChildren(h("p", {}, privacy), input, copy);
+    });
+    function hideOutput() {
+      share.setAttribute("aria-expanded", "false");
+      output.hidden = true;
+      output.replaceChildren();
     }
+    tools.append(organise, share);
+    body.before(tools, output);
+
+    function move(items, name) {
+      for (const item of items) {
+        details.set(item.id, { group: cleanGroup(name), samples: samplesOf(item) });
+      }
+      persistDetails();
+      render(savedItems());
+      d.dispatchEvent(new CustomEvent("afd:shortlist-group"));
+      const target = Array.from(body.querySelectorAll("select")).find(node => node.dataset.entry === items[0].id);
+      (target || organise).focus();
+    }
+    function nameGroup(anchor, items, previous) {
+      const input = h("input", { type: "text", value: previous, maxlength: "48", required: true,
+        placeholder: listText("π.χ. Κύριο μπάνιο", "e.g. Main bathroom"),
+        "aria-label": listText("Χώρος ή έργο", "Room or project") });
+      const cancel = action(listText("Ακύρωση", "Cancel"), () => {
+        editor.remove();
+        if (anchor instanceof HTMLSelectElement) anchor.value = groupOf(items[0]);
+        anchor.focus();
+      });
+      const editor = h("form", { class: "shortlist-editor" },
+        h("label", {}, listText("Χώρος ή έργο", "Room or project"), input),
+        h("button", { class: "shortlist-action", type: "submit" }, listText("Αποθήκευση", "Save")), cancel);
+      editor.addEventListener("submit", event => {
+        event.preventDefault();
+        if (cleanGroup(input.value)) move(items, input.value);
+        else input.focus();
+      });
+      body.querySelector(".shortlist-editor")?.querySelector("button[type=button]")?.click();
+      anchor.closest("li, .shortlist-group").append(editor);
+      input.focus();
+      input.select();
+    }
+    function row(item, rooms) {
+      const thumb = item.image
+        ? h("img", { alt: "", loading: "lazy", width: "112", height: "112", decoding: "async", src: media(item.image) })
+        : h("span", { class: "ad-shortlist__thumb" });
+      const samples = shared ? item.samples : samplesOf(item);
+      const choice = h("a", { class: "ad-shortlist__choice", href: url(item.href) },
+        h("span", { class: "ad-brand-label" }, item.brand),
+        h("span", { class: "ad-label" }, item.name),
+        samples.length ? h("span", { class: "shortlist-samples" }, samples.map(path =>
+          h("img", { src: media(path), width: 26, height: 26, alt: "", loading: "lazy" }))) : null,
+        item.sel ? h("span", { class: "ad-shortlist__selection ad-body-sm ad-tech" }, item.sel) : null);
+      const info = h("div", { class: "shortlist-info" }, choice);
+      const result = h("li", { class: "ad-shortlist__item" }, thumb, info);
+      if (shared) return result;
+      if (item.kind === "selection" && catalogueHref(item.href) && !item.href.includes("#")) {
+        info.append(h("a", { class: "shortlist-action", href: url(item.href) + "#edit-shortlist",
+          "aria-label": listText("Αλλαγή επιλογής", "Edit selection") + " · " + item.name }, listText("Αλλαγή", "Edit")));
+      }
+      if (organising) {
+        const select = h("select", { "data-entry": item.id, "aria-label": listText("Μετακίνηση", "Move") + " · " + item.name },
+          h("option", { value: "" }, ungrouped), rooms.map(room => h("option", { value: room }, room)), h("option", {}, newGroup));
+        select.value = groupOf(item);
+        select.addEventListener("change", () => {
+          if (select.selectedIndex === select.length - 1) nameGroup(select, [item], "");
+          else move([item], select.value);
+        });
+        info.append(select);
+      }
+      const remove = h("button", { type: "button", class: "ad-iconbtn", "aria-label": removeLabel() + " · " + item.name,
+        "aria-description": item.sel }, icon("close"));
+      remove.addEventListener("click", () => {
+        const index = Array.from(body.querySelectorAll(".ad-iconbtn")).indexOf(remove);
+        store.remove(item.id);
+        const buttons = body.querySelectorAll(".ad-iconbtn");
+        (buttons[Math.min(index, buttons.length - 1)] || control.closeButton)?.focus();
+      });
+      result.append(remove);
+      return result;
+    }
+
+    function render(personal) {
+      if (!control.open) return;
+      const items = shared || personal;
+      hideOutput();
+      tools.hidden = Boolean(shared) || !items.length;
+      foot.hidden = Boolean(shared) || !items.length;
+      if (!items.length) {
+        organising = false;
+        body.replaceChildren(empty || h("p", { class: "ad-shortlist__empty" }, t("site.enquiry.listEmpty")));
+        return;
+      }
+      organise.textContent = organising ? listText("Τέλος", "Done") : listText("Οργάνωση", "Organise");
+      setFlag(organise, "aria-pressed", organising);
+      const groups = new Map();
+      for (const item of items) {
+        const group = shared ? item.room : groupOf(item);
+        if (!groups.has(group)) groups.set(group, []);
+        groups.get(group).push(item);
+      }
+      const rooms = Array.from(groups.keys()).filter(Boolean);
+      const fragment = d.createDocumentFragment();
+      for (const [group, entries] of groups) {
+        if (rooms.length) {
+          const label = h("div", { class: "shortlist-group" }, h("h3", {}, group || ungrouped));
+          if (group && organising && !shared) {
+            const rename = action(listText("Μετονομασία", "Rename"), () => nameGroup(rename, entries, group));
+            label.append(rename);
+          }
+          fragment.append(label);
+        }
+        fragment.append(h("ul", {}, entries.map(item => row(item, rooms))));
+      }
+      body.replaceChildren(fragment);
+    }
+    function showShared() {
+      if (!w.location.hash.startsWith(shareStart)) return;
+      shared = readShared(w.location.hash);
+      if (!shared) {
+        toast(listText("Ο σύνδεσμος λίστας δεν είναι έγκυρος.", "This list link is invalid."));
+        return;
+      }
+      const heading = listText("Κοινόχρηστη λίστα", "Shared list") + " (" + shared.length + ")";
+      title.textContent = heading;
+      root.setAttribute("aria-label", heading);
+      if (control.open) render(savedItems());
+      else control.show();
+    }
+    const originalLabel = root.getAttribute("aria-label");
+    control.subscribe(open => {
+      if (open) { render(savedItems()); return; }
+      organising = false;
+      if (shared) {
+        shared = null;
+        title.replaceChildren(...ownTitle);
+        root.setAttribute("aria-label", originalLabel);
+        if (w.location.hash.startsWith(shareStart)) w.history.replaceState(w.history.state, "", w.location.pathname + w.location.search);
+      }
+      renderSaved();
+    });
+    w.addEventListener("hashchange", () => {
+      if (shared && !w.location.hash.startsWith(shareStart)) control.close();
+      showShared();
+      beginEdit();
+    });
     savedRenderers.add(render);
-    return { drawer: control, render };
+    return { drawer: control, render, showShared };
   }
 
   // ------------------------------------------------------------------------------------------------------------------
@@ -1463,13 +1762,13 @@
     const save = sheet.querySelector(".sp-save, .tp-save, .ps-save, .fb-product-action [data-afd=SaveToggle], .tc-save");
     const ask = sheet.querySelector(".sp-actions > a[data-request], .tp-ask, .ps-request, .fb-product-action > a.ad-btn--primary, a[data-request=tile]");
     if (!save || !ask || save.hidden) return;
-    const range = sheet.matches(".tc-order");
     const phone = w.matchMedia("(max-width: 760px)");
     const label = save.getAttribute("aria-label");
     const add = h("span", { class: "mobile-add" }, icon("plus"), LANG === "en" ? "Add to list" : "Προσθήκη στη λίστα");
     const kept = h("span", { class: "mobile-in-list" }, icon("check"), LANG === "en" ? "In your list" : "Στη λίστα");
     const bar = h("div", { class: "mobile-actions type-label" });
-    const selection = sheet.querySelector(".sp-finish-links") || h("span", { class: "mobile-selection type-caption ad-tech", "aria-hidden": "true" });
+    // Paired finish links are interactive. Plain readouts stay with their controls in the sheet.
+    const selection = sheet.querySelector(".sp-finish-links");
     const selectionAt = d.createComment("finishes");
     const saveAt = d.createComment("save");
     const askAt = d.createComment("enquiry");
@@ -1482,21 +1781,22 @@
         ask.before(askAt);
         save.removeAttribute("aria-label");
         save.append(add, kept);
-        if (selection.isConnected) selection.before(selectionAt);
-        if (!range) bar.append(selection);
+        if (selection) {
+          selection.before(selectionAt);
+          bar.append(selection);
+        }
         bar.append(save, ask);
         sheet.append(bar);
-        describeSelection(bar);
       } else if (bar.isConnected) {
         saveAt.replaceWith(save);
         askAt.replaceWith(ask);
-        selectionAt.replaceWith(selection);
+        if (selection) selectionAt.replaceWith(selection);
         add.remove();
         kept.remove();
         setAttr(save, "aria-label", label);
         bar.remove();
       }
-      if (focused === ask || focused === save || selection.contains(focused)) {
+      if (focused === ask || focused === save || selection?.contains(focused)) {
         focused.focus({ preventScroll: true });
         if (keyboard) focused.scrollIntoView({ block: "nearest", behavior: "instant" });
       }
@@ -1504,17 +1804,6 @@
 
     layout();
     phone.addEventListener("change", layout);
-  }
-
-  /** Read the same labelled values the family just set, including restores and changes from Compare. */
-  function describeSelection(bar) {
-    const line = bar.querySelector(".mobile-selection");
-    if (!line || line.matches(".sp-finish-links")) return; // A range or a paired finish has its own summary.
-    const read = selector => Array.from(bar.parentElement.querySelectorAll(selector), node => node.textContent.trim()).filter(Boolean);
-    const finishes = read(".sp-current, .tp-picked, .ps-current, .ps-code");
-    const references = read(".tp-outer dd, .tp-built dd").join(" + ");
-    if (references) finishes.push(references);
-    line.textContent = finishes.join(" · ");
   }
 
   function initFooter() {
@@ -1543,12 +1832,6 @@
     const intro = h("div", { class: "footer-intro" });
     title.before(intro);
     intro.append(title, contact);
-    for (const link of map.querySelectorAll("a[href]")) {
-      if (link.textContent.trim() === (en ? "Book a visit" : "Κλείστε ραντεβού")) {
-        link.search = "?type=showroom";
-        link.hash = "enquiry";
-      }
-    }
     const rows = groups.map((group, index) => {
       const label = group.querySelector(".kicker");
       const id = "afd-footer-" + index;
@@ -1610,8 +1893,17 @@
     if (d.readyState === "complete") whenIdle();
     else w.addEventListener("load", whenIdle, { once: true });
     if (store !== null) {
-      store.subscribe(renderSaved);
+      store.subscribe(() => {
+        let prune = false;
+        for (const id of details.keys()) {
+          if (!store.has(id)) { details.delete(id); prune = true; }
+        }
+        if (prune) persistDetails();
+        renderSaved();
+      });
       store.load();
+      beginEdit();
+      AFD.frame?.list?.showShared();
     }
     AFD.ready = true;
   }
@@ -1642,7 +1934,7 @@
     searchPicks,
     navigate,
   });
-  AFD.saved = Object.freeze({ store, toggle: saveToggle, items: savedItems });
+  AFD.saved = Object.freeze({ store, toggle: saveToggle, items: savedItems, groupOf });
 
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", start, { once: true });
   else start();

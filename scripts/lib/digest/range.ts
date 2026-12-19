@@ -169,7 +169,8 @@ function checkOptionImages(ctx: Context, names: readonly string[], surfaceNames:
  */
 function sidecarSurfaces(ctx: Context, mode: OptionsMode): Context["site"]["surfaces"] {
   const { collection } = ctx.collected;
-  const decorOnly = new Set(collection.decors.flatMap((decor) => (decor.surface == null ? [] : [decor.surface])));
+  // A surface may be printed only on a trim excluded from the catalogue.
+  const decorOnly = new Set(ctx.input.collected.collection.decors.flatMap((decor) => (decor.surface == null ? [] : [decor.surface])));
   const collected = mode === "colours" ? collection.surfaces.map((surface) => surface.name) : [];
   const given = ctx.site.surfaces;
   const missing = collected.find((name) => !given.some((entry) => entry.name === name) && !decorOnly.has(name));

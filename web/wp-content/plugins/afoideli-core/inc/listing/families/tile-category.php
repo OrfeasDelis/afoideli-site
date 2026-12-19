@@ -110,6 +110,10 @@ function afoideli_ltiles_size( $value, string $lang ): ?array {
 	$finish  = '(?: (?:grip|honed|spakko|konfort|heritage|vintage|block)){0,2}';
 	$pattern = '~^' . $name . '(' . $cm . '(?:' . $join . $cm . '){1,2})' . $second . $finish . '$~u';
 	if ( ! preg_match( $pattern, $key, $match ) ) {
+		// Descriptive sizes have localized wording, but one underlying format.
+		if ( is_array( $value ) && ! empty( $value['en'] ) ) {
+			$key = afoideli_listing_value_key( afoideli_listing_text( $value, 'en' ) );
+		}
 		return array( $key, $text );
 	}
 
@@ -863,6 +867,10 @@ return array(
 		),
 		'surface' => array(
 			'id'         => 3,
+			'translations' => array(
+				'el' => AFOIDELI_LTILES_GREEK_GROUPS,
+				'en' => array( 'matte' => array( 'matt' ), 'glossy' => array( 'gloss' ) ),
+			),
 			'order'      => 'count',
 			'count_kind' => 'collection',
 			'label'      => array(

@@ -1,5 +1,17 @@
 # The sanitary collection page
 
+## Product choices (D-125)
+
+Keep the collection for browsing and Save on individual products. Keep the general form, file requests and
+showroom booking available without attaching a collection or showing “About” chips.
+
+## Catalogue update (D-124)
+
+Keep fit and finish choices that affect the results. Pass the selected finish to the corresponding part on a
+paired product, leaving any undecided part open. Retain the selected view and usable filters in links.
+
+The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+
 ## Visibility update (D-123)
 
 Use the shared product card hierarchy and keep the selected fit and comparison details readable on phones.
@@ -37,14 +49,14 @@ not built, the address falls back to what served it before.
 | --- | --- | --- | --- |
 | Trail | Home › the category › its sub-category where it has one › the name | `category`, `sub`, `name` | – |
 | Room | The collection's photographs (`media.hero`, `.portraits`, `.wide`, `.gallery`), then up to three of its products' captioned room photographs (the mapping's rule, below), each caption linking its product; arrows, a count, the viewer | Record; the collection's card in the tables | No gallery; a picture with no caption takes «Η συλλογή …» / «… in context» |
-| Identity | Maker linking its page, the save +, the name as `h1`, «Σχεδιασμός · …» from the key fact «Designer» | `brand`, `name`, `keyFacts[]` | No designer line |
+| Identity | Maker linking its page, the name as `h1`, «Σχεδιασμός · …» from the key fact «Designer» | `brand`, `name`, `keyFacts[]` | No designer line |
 | Installation | One row for each fixture the collection has a product of (WCs, washbasins, bidets, bathtubs), its name choosing all of it, then the installations its products document; hidden without script | The mapping's `fit` choices of the page that count a product | No row; none at all for a collection of complementary pieces only |
-| Two links | «Ρωτήστε μας» to the form; «Όλα τα είδη υγιεινής» to the category, or the chosen fixture's sub-category | – | – |
+| Category link | «Όλα τα είδη υγιεινής» to the category, or the chosen fixture's sub-category | – | – |
 | Toolbar | The count as `h2`, Clear, Finish with four samples, Collection, Brand, search by code | The page's totals; the choices | Finish leaves when the collection has no finish |
 | Palette | The collection's finishes by material, each the maker's round sample and its name | The collection card's `palette`; the `finish` choices | A finish with no sample keeps its name |
 | Products | The batch, eight shown and «Εμφάνιση όλων (n)» for the rest; complementary pieces as a choice of their own; a plain link to the next batch | The product cards | «Δεν βρέθηκαν προϊόντα.» and «Ρωτήστε μας» to Contact |
 | The collection | A disclosure: the close-up (`media.card`), the designer, «Η συλλογή» as `h2`, `intro` (else `summary`), `facts[]` and the other key facts, its files to request, «Κλείστε ραντεβού» | Record | Each part is left out when empty |
-| Request band | The theme's band, «Ρωτήστε για το …» | The frame | – |
+| Request band | The theme's band, «Το αίτημά σας» | The frame | – |
 
 ### A product's card
 

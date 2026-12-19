@@ -732,6 +732,8 @@ function afoideli_lscol_project( string $kind, array $record, string $lang, arra
 	$seen   = array();
 	$photos = array();
 	$refs   = array();
+	$choices   = array();
+	$materials = array();
 	$search = array();
 	foreach ( afoideli_lscol_finishes( $record ) as $finish ) {
 		$key      = afoideli_lscol_finish_key( $finish );
@@ -739,6 +741,9 @@ function afoideli_lscol_project( string $kind, array $record, string $lang, arra
 		$material = afoideli_lscol_material( $finish );
 		$label    = trim( afoideli_listing_text( $finish['name'], $lang ) );
 		$sample   = is_string( $finish['swatch'] ?? null ) ? $finish['swatch'] : '';
+		// A collection groups finishes by material and name. Only a unique article id can travel to a product.
+		$materials[ $material ] = true;
+		$choices[ $choice ] = array_key_exists( $choice, $choices ) && $choices[ $choice ] !== $finish['id'] ? '' : $finish['id'];
 		$photo    = afoideli_lscol_finish_photo( $record, $finish, $lang );
 		if ( null !== $photo && ! isset( $photos[ $choice ] ) ) {
 			$photos[ $choice ] = $photo;
@@ -797,6 +802,8 @@ function afoideli_lscol_project( string $kind, array $record, string $lang, arra
 			'code'      => $code,
 			'codes'     => $code_rows,
 			'files'     => $files,
+			'choices'   => (object) array_filter( $choices, 'strlen' ),
+			'materials' => array_keys( $materials ),
 			'photos'    => (object) $photos,
 			'refs'      => (object) $refs,
 			'fits'      => $fits,
@@ -856,7 +863,7 @@ function afoideli_lscol_rank( array $members, string $lang, array $context, stri
 return array(
 	'family'    => 'sanitary-collection',
 	'category'  => AFOIDELI_LSCOL_CATEGORY,
-	'version'   => 1,
+	'version'   => 2,
 	'page_type' => 'collection',
 	'kinds'     => array(
 		'collection' => 'collection',

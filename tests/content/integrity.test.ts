@@ -477,3 +477,16 @@ describe("production gates", () => {
     expect(found(contentFiles("review"), production).length).toBeGreaterThan(0);
   });
 });
+
+describe("tile trim gate", () => {
+  it("refuses a hand-written special piece even when it inherits the tile category", () => {
+    const files = setIn(removeIn(contentFiles("production"), PRODUCT, ["category"]), PRODUCT, ["name"], "Ang. Gradone 120 Dx");
+    expect(found(files)).toEqual([{ file: PRODUCT, path: "name", rule: "gate-tile-trim" }]);
+  });
+
+  it("refuses a trim in the tile matrix while preserving a genuine rustic edge", () => {
+    const files = setIn(contentFiles("production"), COLLECTION, ["formats", "surface-1", 0, "format"], "Battiscopa 6x60");
+    expect(found(files)).toEqual([{ file: COLLECTION, path: "formats.surface-1[0]", rule: "gate-tile-trim" }]);
+    expect(found(setIn(contentFiles("production"), PRODUCT, ["name"], "Rustic edge 60x60"))).toEqual([]);
+  });
+});

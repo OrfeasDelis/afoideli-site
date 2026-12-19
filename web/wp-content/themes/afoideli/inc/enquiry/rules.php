@@ -3,8 +3,7 @@
  * The enquiry's rules, as the Node site states them (lib/mail/rules.ts) and reads a request with them
  * (lib/mail/request.ts): the fields and what each must be, what travels beside them, and the reading of a request that
  * refuses it whole when it is not one the form makes. Nothing is repaired: a value is taken as it came, or refused.
- * Ported line for line; tools/wp/enquiry-rules-test.mjs runs these functions and the site's own compiled TypeScript on
- * the same inputs and compares every answer.
+ * D-124 adds two optional plain-text fields. Catalogue labels and links still come from the server.
  *
  * Plain PHP, with no WordPress function, so that the test runs it on its own. Lengths count UTF-16 code units, as an
  * input's maxlength and JavaScript's String.length count them; "trim" is JavaScript's trim; every pattern ends at \z,
@@ -325,7 +324,8 @@ function afoideli_enquiry_single( $pairs, $key, $limit = null ) {
 
 /**
  * The attached items (request.ts, items): at most ATTACHMENT_LIMITS items, each the JSON of exactly {kind: "page"} or
- * {kind: "choice" | "saved", href: an item's address}, and the page's own record once.
+ * {kind: "choice" | "saved", href: an item's address}, and the page's own record once. Only a saved item
+ * may also carry a short room or project name. This is visitor text for the plain-text body only.
  *
  * @param array $pairs The request's pairs.
  * @return array<int, array{kind: string, href: string|null}>|null Null when the request is not the form's.
@@ -345,6 +345,14 @@ function afoideli_enquiry_items( $pairs ) {
 		if ( ! is_array( $item ) || ! isset( $item['kind'] ) || ! is_string( $item['kind'] ) ) {
 			return null;
 		}
+		$group = null;
+		if ( 'saved' === $item['kind'] && array_key_exists( 'group', $item ) ) {
+			$group = $item['group'];
+			if ( ! is_string( $group ) || afoideli_enquiry_length( $group ) > 48 || '' === afoideli_enquiry_js_trim( $group ) || afoideli_enquiry_has_unsendable( $group, false ) ) {
+				return null;
+			}
+			unset( $item['group'] );
+		}
 		$keys = array_keys( $item );
 		sort( $keys, SORT_STRING );
 		if ( 'page' === $item['kind'] && array( 'kind' ) === $keys ) {
@@ -357,7 +365,7 @@ function afoideli_enquiry_items( $pairs ) {
 			$items[] = array(
 				'kind' => $item['kind'],
 				'href' => $item['href'],
-			);
+			) + ( null === $group ? array() : array( 'group' => $group ) );
 		} else {
 			return null;
 		}
@@ -380,7 +388,7 @@ function afoideli_enquiry_items( $pairs ) {
  */
 function afoideli_enquiry_read( $pairs, $showrooms, $categories ) {
 	$malformed = array( 'kind' => 'malformed' );
-	$single    = array_merge( AFOIDELI_ENQUIRY_FIELDS, array( 'page', 'lang', 'token', 'website', 'category' ) );
+	$single    = array_merge( AFOIDELI_ENQUIRY_FIELDS, array( 'page', 'lang', 'token', 'website', 'category', 'details' ) );
 	foreach ( $pairs as $pair ) {
 		if ( ! in_array( $pair[0], $single, true ) && AFOIDELI_ENQUIRY_CARRIED['item'] !== $pair[0] && ! str_starts_with( $pair[0], '$ACTION' ) ) {
 			return $malformed;
@@ -404,6 +412,11 @@ function afoideli_enquiry_read( $pairs, $showrooms, $categories ) {
 	}
 	$token = afoideli_enquiry_single( $pairs, 'token', AFOIDELI_ENQUIRY_CARRIED_LIMITS['token'] );
 	$trap  = afoideli_enquiry_single( $pairs, 'website', AFOIDELI_ENQUIRY_CARRIED_LIMITS['trap'] );
+	// Supplemental requests (files and unlinked finishes) use the same checks as a message.
+	$details = afoideli_enquiry_single( $pairs, 'details', AFOIDELI_ENQUIRY_FIELD_LIMITS['message'] );
+	if ( null === $details || null !== afoideli_enquiry_text_problem( 'message', $details ) ) {
+		return $malformed;
+	}
 	$items = afoideli_enquiry_items( $pairs );
 	if ( null === $token || null === $trap || null === $items ) {
 		return $malformed;
@@ -491,7 +504,8 @@ function afoideli_enquiry_read( $pairs, $showrooms, $categories ) {
 				'page'     => '' === $page ? null : $page,
 				'category' => '' === $category ? null : $category,
 				'lang'     => $lang,
-			)
+			),
+			'' === $details ? array() : array( 'details' => $details )
 		),
 		'token'   => $token,
 		'trap'    => $trap,

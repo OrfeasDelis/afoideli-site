@@ -246,10 +246,6 @@
         "links": [
           {
             "showrooms": true
-          },
-          {
-            "page": "contact",
-            "words": "site.shell.planVisit"
           }
         ]
       },

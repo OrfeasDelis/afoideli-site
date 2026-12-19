@@ -53,12 +53,14 @@ function afoideli_tp_labels( $lang ) {
 		'specs'        => 'Τεχνικά χαρακτηριστικά',
 		'files'        => 'Σχέδια και οδηγίες',
 		'versions'     => 'Εκδόσεις',
+		'context'      => 'Η συλλογή %s',
 		'versions_by'  => 'Εκδόσεις ανά %s',
 		'enlarge'      => 'Μεγέθυνση εικόνας',
 		'close'        => 'Κλείσιμο',
 		'pending'      => 'Εικόνα σε αναμονή',
 		'finish'       => 'Φινίρισμα',
 		'finish_of'    => 'Φινίρισμα · %s',
+		'model_photo'  => 'Φωτογραφία μοντέλου · Το φινίρισμα μπορεί να διαφέρει',
 		'other'        => 'Άλλες εκδόσεις',
 		'save'         => 'Προσθήκη στη λίστα επιλογών',
 		'save_short'   => 'Αποθήκευση',
@@ -91,12 +93,14 @@ function afoideli_tp_labels( $lang ) {
 		'specs'        => 'Specifications',
 		'files'        => 'Files',
 		'versions'     => 'Variations',
+		'context'      => 'The %s collection',
 		'versions_by'  => 'Versions by %s',
 		'enlarge'      => 'Enlarge photograph',
 		'close'        => 'Close',
 		'pending'      => 'Image pending',
 		'finish'       => 'Finish',
 		'finish_of'    => 'Shown in %s',
+		'model_photo'  => 'Model photo · Finish may differ',
 		'other'        => 'Other versions',
 		'save'         => 'Add to shortlist',
 		'save_short'   => 'Save',
@@ -619,8 +623,10 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 	$arr       = $siblings['arrangement'];
 
 	// The specifications: every key fact but those the identity shows, then the features that are not the arrangement.
-	$shown = array( 'Designer', 'Spout projection' );
-	$facts = array();
+	$shown     = array( 'Designer', 'Spout projection' );
+	$facts     = array();
+	$measures  = array();
+	$code_fact = afoideli_tp_fact( $record, array( 'Code' ), $lang );
 	foreach ( is_array( $record['keyFacts'] ?? null ) ? $record['keyFacts'] : array() as $fact ) {
 		if ( ! is_array( $fact ) || in_array( afoideli_family_text( $fact['label'] ?? '', 'en' ), $shown, true ) ) {
 			continue;
@@ -628,10 +634,20 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 		$label = trim( afoideli_family_text( $fact['label'] ?? '', $lang ) );
 		$value = trim( afoideli_family_text( $fact['value'] ?? '', $lang ) );
 		if ( '' !== $label && '' !== $value ) {
-			$facts[] = array(
+			$entry = array(
 				'label' => $label,
 				'value' => $value,
 			);
+			$key = strtolower( trim( afoideli_family_text( $fact['label'] ?? '', 'en' ) ) );
+			if ( 'code' === $key && $value === ( $code_fact['value'] ?? '' ) && ! array_filter( array_column( $finishes, 'code' ), static fn( $code ) => '' !== $code && $value !== $code ) ) {
+				// The same reference is printed above the enquiry on every finish.
+				continue;
+			}
+			if ( in_array( $key, array( 'spout length', 'length', 'diameter', 'thickness', 'dimensions', 'size' ), true ) ) {
+				$measures[] = $entry;
+			} else {
+				$facts[] = $entry;
+			}
 		}
 	}
 	$features = array();
@@ -688,7 +704,6 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 
 	$title = null !== $coll && '' !== $coll['name'] ? $coll['name'] : $name;
 	// The product's own reference where no finish prints one: its key fact «Code» (Treemme), else its name.
-	$code_fact = afoideli_tp_fact( $record, array( 'Code' ), $lang );
 	$model = array(
 		'lang'      => $lang,
 		'langs'     => $langs,
@@ -714,6 +729,7 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 		'own'       => null !== $chosen && null !== $chosen['photo'],
 		'parts'     => $parts,
 		'reach'     => $reach,
+		'measures'  => $measures,
 		'designer'  => $designer,
 		'siblings'  => $siblings,
 		'facts'     => $facts,
@@ -730,7 +746,13 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 		$model['picture'] = $general;
 	}
 	$model['crumbs'] = afoideli_tp_crumbs( $record, $lang, $prefix, $coll );
-	$model['specs']  = array() !== $facts || array() !== $features || null !== $technical;
+	$identity = array( $title, $type, $title . ' ' . $type, $type . ' ' . $arr['label'] );
+	foreach ( array_filter( array_merge( array( $reach ), $measures ) ) as $measure ) {
+		$identity[] = $type . ' ' . $measure['label'] . ' ' . $measure['value'];
+		$identity[] = $type . ' ' . $measure['value'];
+	}
+	$model['note']  = afoideli_family_product_note( $model['summary'], $identity );
+	$model['specs'] = '' !== $model['note'] || array() !== $facts || array() !== $features || null !== $technical || array() !== $extras;
 
 	// The page links beside the trail, each where its section shows.
 	$jumps = array();
@@ -757,10 +779,8 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 			'request' => 'info',
 		)
 	);
-	// The page's chip names the product as the email does («Fantini Nostromo 5002E013B+4400M111A»); the title asks about
-	// the collection (D-086).
-	$chip                                  = implode( ' ', array_filter( array( $brand['name'], null !== $coll ? $coll['name'] : '', $name ), 'strlen' ) );
-	$band['chip']                          = $chip;
+	// The product reference travels with the selected finish in the request.
+	$chip = implode( ' ', array_filter( array( $brand['name'], null !== $coll ? $coll['name'] : '', $name ), 'strlen' ) );
 	$band['props']['context'][0]['id']    = $chip;
 	$band['props']['context'][0]['label'] = $chip;
 	$model['chip']                         = $chip;

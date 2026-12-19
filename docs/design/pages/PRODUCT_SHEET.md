@@ -1,5 +1,19 @@
 # Product sheet, tile products
 
+## Product choices (D-125)
+
+Publish individual tiles, mosaics and decors. Exclude steps, corners, skirtings and shaped edge pieces at
+source, including Gradone and Battiscopa. Keep Save and requests tied to the chosen product or article.
+Show the selection once at its control and carry the verified choice into the request without visible chips.
+
+## Catalogue update (D-124)
+
+Show the model, documented dimensions, reference, choices and use restrictions once. Keep supplier details in a
+keyboard-accessible disclosure with an anchor. Carry the selected article into the list and the editable
+enquiry.
+
+The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+
 ## Visibility update (D-123)
 
 For each finish show the official sample when present, then the documented photograph of that article, then a
@@ -21,7 +35,7 @@ not decided, and the build does what is written here until he does.
 
 | Item | Entry |
 | --- | --- |
-| Page family and visitor task | A single tile product (a decor, a step, a skirting, a mosaic, a special piece): recognise the piece and who makes it, see each colour with its article code, check its size, thickness and surface, and ask for a sample of the exact article |
+| Page family and visitor task | A single tile product (a tile, a decor or a mosaic): recognise the piece and who makes it, see each colour with its article code, check its size, thickness and surface, and ask for a sample of the exact article |
 | Routes and languages | `/products/<slug>/` in Greek, `/en/products/<slug>/` in English. The pilot: `/products/florim-sensiterre-modulo-listello/` |
 | Primary action | «Ζητήστε δείγματα» / "Request samples", for the chosen article |
 | Pilot | Florim SensiTerre, Modulo listello, `content/products/florim-sensiterre-modulo-listello.json` |
@@ -150,8 +164,8 @@ stand side by side at equal width; from 1051 px seven columns to five.
 
 ### 8. The request band (`#enquiry`)
 
-The theme's band (`views/enquiry-band.php`), «Ρωτήστε για το Modulo listello», opening on Samples with the model as its
-chip. The chosen article becomes a second chip when the visitor asks for samples; repeating it adds none (D-045).
+The shared band carries the verified product and the selected article when requested. Preserve the visitor's
+message and keep the attachment out of the visible form. Repeating the request must not duplicate the article.
 
 ### The viewer
 
@@ -230,10 +244,7 @@ The facts table's caption is «Στοιχεία για όλα τα χρώματ�
 
 | Record | Holds |
 | --- | --- |
-| `wow-design-glow-glow-edge` | No finish, no row of `formats`, no picture: the placeholder, the key facts' size and finish, no chooser |
 | `mutina-faces-figures-ears` | Two finishes without codes, a summary, six key facts: the second table |
-| `florim-sensiterre-step` | 12 finishes, one picture of the product: the product's own picture for every finish |
-| `florim-heritage-luxe-skirting-board-9-mm` | 18 finishes with a surface each, two sizes: two rows, the surface under each name |
 | `florim-matrice-trama-3` | 24 finishes over three sizes |
 
 ## The other tile products

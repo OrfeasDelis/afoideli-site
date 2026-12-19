@@ -97,9 +97,6 @@ body:has(.ic-viewer[open]) { overflow: hidden; }
 .ic-intro { gap: var(--space-1); }
 .ic-story { min-width: 0; }
 .ic-story .type-brand-label { color: var(--color-text-primary); }
-.ic .ic-save { min-width: var(--size-touch); justify-content: center; }
-.ic .ic-save > .ad-icon { display: block; width: var(--size-icon); height: var(--size-icon); }
-.ic-save[aria-pressed=false] .ic-saved, .ic-save[aria-pressed=true] .ic-add { display: none; }
 .ic-title { display: flex; align-items: baseline; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-4); }
 .ic-title p { color: var(--color-text-secondary); }
 .ic-title h1 { font-size: var(--t-section); }
@@ -111,7 +108,7 @@ body:has(.ic-viewer[open]) { overflow: hidden; }
   grid-template-columns: minmax(0, 31fr) minmax(0, 69fr);
   column-gap: var(--space-2);
 }
-.ic-options, .ic-links, .ic-picks, .ic-toolbar, .ic-select, .ic-bottom, .ic-strip {
+.ic-options, .ic-links, .ic-picks, .ic-toolbar, .ic-bottom, .ic-strip {
   display: flex;
   align-items: center;
 }
@@ -141,31 +138,14 @@ body:has(.ic-viewer[open]) { overflow: hidden; }
 .ic-links { flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-2); padding-top: var(--space-2); }
 .ic-links:empty { display: none; }
 
-/* The palette opens in place. Collection and maker follow it. */
+/* The finish palette opens in place. */
 .ic-range { margin-top: var(--s-row); scroll-margin-top: var(--space-16); }
 .ic-range h2 span { color: var(--color-text-secondary); }
 .ic-toolbar { gap: 0 var(--space-4); flex-wrap: wrap; border-block: var(--ic-rule); margin-bottom: var(--s-row); }
 .ic-toolbar h2 { font-variant-numeric: tabular-nums; min-height: var(--size-touch); display: flex; align-items: center; }
 .ic-search { margin-left: auto; }
 .ic-picks { width: 100%; order: 2; justify-content: space-between; gap: var(--space-2); border-top: var(--ic-rule); }
-.ic-select, .ic-picks button { min-width: 0; min-height: var(--size-touch); gap: var(--space-2); }
-.ic-select { display: grid; position: relative; align-content: center; cursor: pointer; gap: 0; }
-.ic-select > span, .ic-picks button > span:first-child { font-size: var(--text-base); }
-.ic-select select {
-  color: var(--color-text-secondary);
-  padding: 0;
-  font-size: var(--label-size);
-  width: 100%;
-  border: none;
-  background: none;
-  cursor: pointer;
-  min-width: 0;
-  min-height: var(--size-touch);
-  padding-top: var(--space-4);
-  grid-area: 1 / 1;
-}
-.ic-select > span { grid-area: 1 / 1; align-self: start; pointer-events: none; }
-.ic-select:focus-within span { color: var(--color-text-primary); }
+.ic-picks button { min-width: 0; min-height: var(--size-touch); gap: var(--space-2); }
 .ic-picks button { display: flex; flex-wrap: wrap; align-content: center; align-items: center; gap: var(--space-1); }
 .ic-picks button > span:first-child::after { content: " +"; }
 .ic-picks [aria-expanded=true] > span:first-child::after { content: " −"; }
@@ -249,10 +229,8 @@ body:has(.ic-viewer[open]) { overflow: hidden; }
 .ic-info #documents { border-block: var(--ic-rule); padding-block: var(--s-row) var(--space-3); margin-bottom: var(--space-2); }
 .ic-info #documents .ic-line { flex-wrap: wrap; margin-top: var(--space-2); }
 @media (max-width: 760px) {
-  .ic-picks { display: grid; grid-template-columns: 1fr 1fr 1.15fr; padding-block: var(--space-2); }
-  .ic-picks button { display: grid; justify-items: start; }
   .ic-active .ic-strip { display: none; }
-  .ic-picks button > span:first-child, .ic-select > span { font-size: var(--text-base); }
+  .ic-picks button > span:first-child { font-size: var(--text-base); }
   .ic-row .ic-options { font: inherit; }
   .ic-options button { font-size: inherit; }
   .ic-mounts { font-size: var(--text-base); }
@@ -260,7 +238,6 @@ body:has(.ic-viewer[open]) { overflow: hidden; }
   .ic-row { grid-template-columns: minmax(0,29fr) minmax(0,71fr); }
 }
 @media (max-width: 389px) {
-  .ic-picks { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
   .ic-picks button { grid-column: 1 / -1; display: flex; gap: var(--space-2); }
   .ic-active .ic-strip { display: flex; }
   .ic-row { grid-template-columns: 1fr; }
@@ -273,10 +250,9 @@ body:has(.ic-viewer[open]) { overflow: hidden; }
   .ic-photo:nth-child(2) img { object-position: 70% center; }
   .ic-photo:nth-child(3) img { object-position: 65% center; }
   .ic-picks { width: auto; order: 0; flex: 1; justify-content: flex-end; gap: var(--s-row); border: none; }
-  .ic-select { width: 9.5rem; }
   .ic-toolbar { min-height: var(--space-16); }
   .ic-picks button { gap: var(--space-2); }
-  .ic-mounts .ic-options button, .ic-picks select, .ic-chosen { font-size: var(--text-base); }
+  .ic-mounts .ic-options button, .ic-chosen { font-size: var(--text-base); }
   .ic-options { gap: 0 var(--s-row); }
   .ic-title { margin-bottom: var(--s-row); }
   .ic-links { padding-top: var(--space-4); }
@@ -286,9 +262,6 @@ body:has(.ic-viewer[open]) { overflow: hidden; }
   .ic-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ic-row { grid-template-columns: minmax(0,1fr) minmax(0,3fr); padding-block: var(--space-1); }
   .ic-row > button { font-size: var(--t-lead); }
-  .ic-select { display: flex; width: auto; gap: var(--space-2); }
-  .ic-select > span { align-self: center; }
-  .ic-select select { width: auto; padding: 0; }
   .ic-picks { gap: var(--gap); }
   .ic-toolbar { gap: var(--s-row); }
 }

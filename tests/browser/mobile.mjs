@@ -59,8 +59,8 @@ export async function checkPhone(page, base, lang) {
       assert(box && box.width >= 44 && box.height >= 44 && box.y + box.height <= page.viewportSize().height + 1);
     }
     const before = await saved();
-    const line = page.locator(".mobile-selection");
-    const initial = await line.innerText();
+    assert.equal(await page.locator(".mobile-actions > .mobile-selection").count(), 0);
+    const initial = await button.getAttribute("aria-description");
     if (key === "bas") await checkPartLinks(page);
     if (key === "cod") {
       const choices = page.locator(".ps-choice");
@@ -90,7 +90,7 @@ export async function checkPhone(page, base, lang) {
     await page.keyboard.press("Escape");
     assert(await button.evaluate(node => node === document.activeElement));
     await page.locator(option).first().tap();
-    assert.notEqual(await line.innerText(), initial);
+    assert.notEqual(await button.getAttribute("aria-description"), initial);
     if (key === "bas") await checkPartLinks(page);
     assert.equal(await button.getAttribute("aria-pressed"), "false");
     const query = new URL(page.url()).searchParams;
@@ -127,11 +127,14 @@ export async function checkPhone(page, base, lang) {
   await go("/products/fantini-nostromo-5002e010b-4400m111a/");
   const pair = await page.locator(".tp-outer dd, .tp-built dd").allTextContents();
   assert.equal(pair.length, 2);
-  assert((await page.locator(".mobile-selection").innerText()).includes(pair.join(" + ")));
+  assert.equal(await page.locator(".mobile-selection").count(), 0);
+  assert(pair.every(reference => reference.trim()));
   await page.emulateMedia({ reducedMotion: "reduce" });
   await go("/categories/tiles/");
   assert.equal(await button.count(), 0);
-  const card = page.locator(".ad-card:visible .ad-savebtn").first();
+  assert.equal(await page.locator(".ad-card--collection .ad-savebtn").count(), 0);
+  await page.locator("#by-products").tap();
+  const card = page.locator(".ad-card--model:visible .ad-savebtn").first();
   const mark = card.locator("svg path");
   const plus = await mark.getAttribute("d");
   await card.tap();
@@ -162,9 +165,12 @@ export async function checkPhone(page, base, lang) {
   await list.tap();
   const send = drawer.locator(".ad-drawer__foot a");
   await send.tap();
-  await page.waitForURL(/\/contact\/?#enquiry$/);
-  await page.locator(".ad-chip--context").first().waitFor();
-  assert.equal(await page.locator(".ad-chip--context").count(), examples.length);
+  await page.waitForURL(url => /\/contact\/?$/.test(url.pathname) && url.hash === "#enquiry"
+    && url.searchParams.get("type") === "project" && url.searchParams.get("quote") === "1");
+  await page.locator('#enquiry input[name="type"][value="project"]:checked').waitFor({ state: "attached" });
+  await page.locator("#enquiry input[name=item]").first().waitFor({ state: "attached" });
+  assert.equal(await page.locator("#enquiry input[name=item]").count(), examples.length);
+  assert.equal(await page.locator("#enquiry .ad-chiprow").count(), 0);
   await checkFilters(page, prefix);
   assert.deepEqual(errors, []);
 }

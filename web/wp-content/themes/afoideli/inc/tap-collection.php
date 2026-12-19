@@ -52,19 +52,15 @@ function afoideli_tapcoll_labels( $lang ) {
 		'close'        => 'Κλείσιμο',
 		'pending'      => 'Εικόνα σε αναμονή',
 		'save'         => 'Προσθήκη στη λίστα επιλογών',
-		'save_short'   => 'Αποθήκευση',
-		'saved'        => 'Στη λίστα',
 		'finishes'     => 'Φινιρίσματα',
 		'finish'       => 'Φινίρισμα',
 		'all'          => 'Όλα',
 		'explore'      => 'Δείτε τα ',
 		'models_word'  => 'μοντέλα',
-		'ask'          => 'Ρωτήστε μας',
 		'nav'          => 'Σε αυτή τη σελίδα',
 		'nav_finishes' => 'Φινιρίσματα',
 		'nav_models'   => 'Μοντέλα',
 		'nav_files'    => 'Αρχεία',
-		'nav_enquiry'  => 'Αίτημα',
 		'models'       => 'Μοντέλα',
 		'find'         => 'Αναζήτηση κωδικού',
 		'clear'        => 'Καθαρισμός',
@@ -117,19 +113,15 @@ function afoideli_tapcoll_labels( $lang ) {
 		'close'        => 'Close',
 		'pending'      => 'Image pending',
 		'save'         => 'Add to shortlist',
-		'save_short'   => 'Save',
-		'saved'        => 'Saved',
 		'finishes'     => 'Finishes',
 		'finish'       => 'Finish',
 		'all'          => 'All',
 		'explore'      => 'Explore ',
 		'models_word'  => 'models',
-		'ask'          => 'Ask us',
 		'nav'          => 'On this page',
 		'nav_finishes' => 'Finishes',
 		'nav_models'   => 'Models',
 		'nav_files'    => 'Files',
-		'nav_enquiry'  => 'Enquiry',
 		'models'       => 'Models',
 		'find'         => 'Find a code',
 		'clear'        => 'Clear filters',
@@ -301,23 +293,10 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 	if ( array() !== $model['facts'] || null !== $model['technical'] || array() !== $model['downloads'] ) {
 		$nav[] = array( 'documents', $labels['nav_files'] );
 	}
-	$nav[]        = array( 'enquiry', $labels['nav_enquiry'] );
 	$model['nav'] = count( $nav ) >= 2 ? $nav : array();
 
-	// The islands the theme's scripts read: the save toggles in the order they stand on the page, the page links, the form.
-	$saves = array(
-		array(
-			'variant' => 'secondary',
-			'item'    => array(
-				'id'    => $id,
-				'kind'  => 'collection',
-				'name'  => $name,
-				'brand' => $brand['name'],
-				'href'  => $path,
-				'image' => array() !== $model['gallery'] ? $model['gallery'][0]['url'] : null,
-			),
-		),
-	);
+	// Only the product cards have save buttons. Their indexes follow the rendered order.
+	$saves = array();
 	foreach ( $model['groups'] as $group ) {
 		foreach ( $group['models'] as $index ) {
 			$item                                = $model['models'][ $index ];
@@ -577,22 +556,27 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 		$images  = is_array( $product['gallery'] ?? null ) ? $product['gallery'] : array();
 		$shown   = '';
 		foreach ( is_array( $product['finishes'] ?? null ) ? $product['finishes'] : array() as $finish ) {
-			if ( ! is_array( $finish ) || ! is_string( $finish['id'] ?? null ) || '' === $finish['id'] ) {
+			if ( ! is_array( $finish ) || ! is_string( $finish['id'] ?? null ) || '' === $finish['id'] || ! empty( $finish['separate'] ) || 'documented' !== ( $finish['status'] ?? 'documented' ) ) {
 				continue;
 			}
 			$label = afoideli_family_text( $finish['name'] ?? '', $lang );
 			if ( isset( $names[ $finish['id'] ] ) ) {
 				$label = $names[ $finish['id'] ];
 			}
+			$image = $finish['image'] ?? null;
+			$asset = is_int( $image ) ? ( $images[ $image ] ?? null ) : null;
+			$photo = is_array( $asset ) && 'cleared' === ( $asset['rights'] ?? '' ) ? ( $asset['src'] ?? '' ) : '';
+			// A different finish uses its own dimensions and alt text. The default card is already in the HTML.
+			$alternate = is_string( $photo ) && str_starts_with( $photo, '/media/' ) && $photo !== ( $card['src'] ?? '' );
 			$options[] = array(
 				'id'      => $finish['id'],
+				'photo'   => $alternate ? afoideli_family_picture( $asset, $lang ) : null,
 				'name'    => '' !== $label ? $label : $finish['id'],
 				'code'    => afoideli_family_text( $finish['note'] ?? '', $lang ),
 				'code_el' => afoideli_family_text( $finish['note'] ?? '', 'el' ),
 			);
 			// The finish of the card's picture: the finish whose picture is the card's file.
-			$image = $finish['image'] ?? null;
-			if ( is_int( $image ) && isset( $images[ $image ]['src'] ) && isset( $card['src'] ) && $images[ $image ]['src'] === $card['src'] && '' === $shown ) {
+			if ( '' !== $photo && $photo === ( $card['src'] ?? '' ) && '' === $shown ) {
 				$shown = $finish['id'];
 			}
 		}
@@ -932,7 +916,7 @@ function afoideli_tapcoll_enquiry_resolve( $greek, $query, $english ) {
 		$names[ $finish['id'] ] = $finish['name'];
 	}
 	foreach ( is_array( $product['finishes'] ?? null ) ? $product['finishes'] : array() as $finish ) {
-		if ( ! is_array( $finish ) || ( $finish['id'] ?? null ) !== $asked['fin'] ) {
+		if ( ! is_array( $finish ) || ( $finish['id'] ?? null ) !== $asked['fin'] || ! empty( $finish['separate'] ) || 'documented' !== ( $finish['status'] ?? 'documented' ) ) {
 			continue;
 		}
 		$name  = $names[ $finish['id'] ] ?? afoideli_family_text( $finish['name'] ?? '', 'el' );

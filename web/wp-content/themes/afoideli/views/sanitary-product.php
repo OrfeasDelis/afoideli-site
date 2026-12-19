@@ -83,9 +83,6 @@ endforeach;
 			<button type="button" class="sp-save site-savebtn type-label" aria-pressed="false" aria-label="<?php echo esc_attr( $afoideli_spl['save'] . ' · ' . $afoideli_spm['title'] ); ?>" data-afd="SaveToggle" data-afd-i="<?php echo esc_attr( (string) $afoideli_spsave++ ); ?>" hidden><span class="sp-save-word" aria-hidden="true"><span><?php echo esc_html( $afoideli_spl['save'] ); ?></span><span><?php echo esc_html( $afoideli_spl['saved'] ); ?></span></span><?php echo $afoideli_spic['plus']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a fixed icon. ?></button>
 		</div>
 		<h1 id="model-title" class="type-h1"><?php echo esc_html( $afoideli_spm['lead'] ); ?><?php if ( '' !== $afoideli_spm['type'] && $afoideli_spm['type'] !== $afoideli_spm['lead'] ) : ?> <span><?php echo esc_html( $afoideli_spm['type'] ); ?></span><?php endif; ?></h1>
-<?php if ( '' !== $afoideli_spm['summary'] ) : ?>
-		<p class="sp-desc type-body-sm"><?php echo esc_html( $afoideli_spm['summary'] ); ?></p>
-<?php endif; ?>
 	</div>
 	<figure class="sp-gallery" aria-label="<?php echo esc_attr( $afoideli_spl['photos'] ); ?>" data-reference="<?php echo esc_attr( (string) $afoideli_spm['reference'] ); ?>">
 <?php if ( null !== $afoideli_spm['preview'] ) : ?>
@@ -137,7 +134,7 @@ endforeach;
 		</dialog>
 	</figure>
 <?php if ( $afoideli_spm['parted'] ) : ?>
-	<div class="mobile-selection sp-finish-links type-caption">
+	<div class="sp-finish-links type-caption">
 	<?php foreach ( $afoideli_spm['palettes'] as $afoideli_spp => $afoideli_sppal ) : ?>
 		<a href="#part-<?php echo esc_attr( $afoideli_sppal['part'] ); ?>">
 			<span class="sp-sample" data-sizes="<?php echo esc_attr( $afoideli_spsz['link'] ); ?>" hidden></span>
@@ -147,9 +144,9 @@ endforeach;
 	</div>
 <?php endif; ?>
 	<div class="sp-info">
-<?php if ( array() !== $afoideli_spm['facts'] ) : ?>
+<?php if ( array() !== $afoideli_spm['primary'] ) : ?>
 		<dl class="sp-facts">
-	<?php foreach ( $afoideli_spm['facts'] as $afoideli_spfact ) : ?>
+	<?php foreach ( $afoideli_spm['primary'] as $afoideli_spfact ) : ?>
 			<div><dt class="type-brand-label"><?php echo esc_html( $afoideli_spfact['label'] ); ?></dt><dd class="type-product-name ad-tech">
 		<?php if ( $afoideli_spfact['code'] ) : ?>
 				<span data-code data-base="<?php echo esc_attr( $afoideli_spm['base_code'] ); ?>"><?php echo esc_html( $afoideli_spm['code'] ); ?></span><button class="sp-icon" type="button" hidden data-copy aria-label="<?php echo esc_attr( $afoideli_spl['copy'] ); ?>" data-copied="<?php echo esc_attr( $afoideli_spl['copied'] ); ?>"><?php echo $afoideli_spic['copy']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a fixed icon. ?></button><span class="sp-copied type-caption" role="status"></span>
@@ -160,9 +157,9 @@ endforeach;
 	<?php endforeach; ?>
 		</dl>
 <?php endif; ?>
-<?php foreach ( $afoideli_spm['features'] as $afoideli_spfeature ) : ?>
-		<p class="sp-feature type-body-sm"><?php echo esc_html( $afoideli_spfeature ); ?></p>
-<?php endforeach; ?>
+<?php if ( '' !== $afoideli_spm['option'] ) : ?>
+		<p class="sp-feature type-body-sm"><?php echo esc_html( $afoideli_spm['option'] ); ?></p>
+<?php endif; ?>
 <?php foreach ( $afoideli_spm['notes'] as $afoideli_spnote ) : ?>
 		<p class="sp-note type-body-sm"><?php echo esc_html( $afoideli_spnote ); ?></p>
 <?php endforeach; ?>
@@ -221,8 +218,30 @@ endforeach;
 <?php endif; ?>
 		<div class="sp-actions">
 			<a class="ad-btn ad-btn--primary" data-request href="#enquiry"><?php echo esc_html( $afoideli_spl['enquire'] ); ?></a>
+		</div>
+<?php if ( '' !== $afoideli_spm['designer'] ) : ?>
+		<p class="sp-credit type-body-sm"><?php echo esc_html( $afoideli_spl['design'] . ' · ' . $afoideli_spm['designer'] ); ?></p>
+<?php endif; ?>
+<?php if ( '' !== $afoideli_spm['note'] || array() !== $afoideli_spm['technical'] || array() !== $afoideli_spm['features'] ) : ?>
+		<details class="catalogue-fold sp-specs">
+			<summary><h2 class="type-h3"><?php echo esc_html( $afoideli_spl['specs'] ); ?></h2></summary>
+	<?php if ( '' !== $afoideli_spm['note'] ) : ?>
+			<p class="sp-desc type-body-sm"><?php echo esc_html( $afoideli_spm['note'] ); ?></p>
+	<?php endif; ?>
+	<?php if ( array() !== $afoideli_spm['technical'] ) : ?>
+			<dl class="type-body-sm">
+		<?php foreach ( $afoideli_spm['technical'] as $afoideli_spfact ) : ?>
+				<div><dt><?php echo esc_html( $afoideli_spfact['label'] ); ?></dt><dd class="ad-tech"><?php echo esc_html( $afoideli_spfact['value'] ); ?></dd></div>
+		<?php endforeach; ?>
+			</dl>
+	<?php endif; ?>
+	<?php foreach ( $afoideli_spm['features'] as $afoideli_spfeature ) : ?>
+			<p class="sp-feature type-body-sm"><?php echo esc_html( $afoideli_spfeature ); ?></p>
+	<?php endforeach; ?>
+		</details>
+<?php endif; ?>
 <?php if ( array() !== $afoideli_spm['files'] ) : ?>
-			<details class="sp-files">
+			<details class="sp-files catalogue-fold">
 				<summary class="type-nav"><?php echo esc_html( $afoideli_spl['files'] ); ?> <span class="type-caption">(<?php echo esc_html( (string) count( $afoideli_spm['files'] ) ); ?>)</span></summary>
 				<h2 class="type-body-sm"><?php echo esc_html( $afoideli_spl['choose_file'] ); ?></h2>
 				<ul class="type-body">
@@ -236,17 +255,15 @@ endforeach;
 				</ul>
 			</details>
 <?php endif; ?>
-		</div>
 	</div>
 </div>
 <?php if ( array() !== $afoideli_spm['related'] ) : ?>
-<section class="shell sp-related" aria-labelledby="related-title">
-	<div class="sp-line">
-		<h2 class="type-h3" id="related-title"><?php echo esc_html( null !== $afoideli_spm['coll'] && '' !== $afoideli_spm['coll']['name'] ? sprintf( $afoideli_spl['from_collection'], $afoideli_spm['coll']['name'] ) : $afoideli_spl['view_collection'] ); ?></h2>
+<div class="shell sp-related">
+	<details class="catalogue-fold">
+		<summary><h2 class="type-h3" id="related-title"><?php echo esc_html( null !== $afoideli_spm['coll'] && '' !== $afoideli_spm['coll']['name'] ? sprintf( $afoideli_spl['from_collection'], $afoideli_spm['coll']['name'] ) : $afoideli_spl['view_collection'] ); ?> <span class="type-caption">(<?php echo esc_html( (string) count( $afoideli_spm['related'] ) ); ?>)</span></h2></summary>
 	<?php if ( null !== $afoideli_spm['coll'] && null !== $afoideli_spm['coll']['path'] ) : ?>
 		<a class="ad-btn ad-btn--secondary" href="<?php echo esc_url( afoideli_url( $afoideli_spm['coll']['path'] ) ); ?>"><?php echo esc_html( $afoideli_spl['view_collection'] ); ?></a>
 	<?php endif; ?>
-	</div>
 	<ul>
 	<?php foreach ( $afoideli_spm['related'] as $afoideli_sppiece ) : ?>
 		<li>
@@ -266,7 +283,8 @@ endforeach;
 		</li>
 	<?php endforeach; ?>
 	</ul>
-</section>
+	</details>
+</div>
 <?php endif; ?>
 <?php
 $afoideli_band = $afoideli_spm['band'];

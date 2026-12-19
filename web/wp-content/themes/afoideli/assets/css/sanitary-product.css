@@ -66,7 +66,18 @@
   font-weight: var(--weight-regular);
   margin-top: var(--space-1);
 }
-.sp-desc { margin-top: var(--space-1); color: var(--sp-muted); }
+.sp-credit { color: var(--sp-muted); }
+.sp-specs :is(p, dl) { margin-block: var(--space-2); }
+.sp-specs dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-bottom: var(--sp-rule);
+  overflow-wrap: anywhere;
+}
+.sp-specs dt { color: var(--sp-muted); }
+.sp-specs dd { margin: 0; }
 
 /* Scroll snap and direct links still work without the enhanced viewer. */
 .sp-gallery { grid-area: photo; align-self: start; margin: 0; }
@@ -174,8 +185,6 @@ body:has(.sp-dialog[open]) { overflow: hidden; }
 .sp-finishes h2 span { color: var(--sp-muted); }
 .sp-current { overflow-wrap: anywhere; color: var(--sp-muted); }
 .sp-sheet .sp-names { margin-left: auto; gap: var(--space-2); }
-.sp-names::after, .sp-files summary::after { content: "+"; }
-.sp-names[aria-expanded=true]::after, .sp-files[open] summary::after { content: "−"; }
 .sp-group { margin-top: var(--space-2); }
 .sp-group-name { color: var(--sp-muted); padding-block: var(--space-1); }
 .sp-options { display: flex; flex-wrap: wrap; gap: var(--space-1); }
@@ -239,24 +248,17 @@ body:has(.sp-dialog[open]) { overflow: hidden; }
     pointer-events: none;
   }
 }
-.sp-actions { position: relative; border-top: var(--sp-rule); padding-top: var(--space-2); align-items: start; flex-wrap: wrap; }
-.sp-actions:has(.sp-files) > a { position: absolute; left: 0; z-index: 1; }
-.sp-files { width: 100%; }
+.sp-actions { margin-block: var(--space-2) var(--space-3); flex-wrap: wrap; }
 .sp-unavailable { margin-block: var(--space-2); }
 .sp-actions a.ad-btn::after, .sp-related a.ad-btn::after, .sp-files a::after {
   font-family: "DejaVu Sans", "Segoe UI Symbol", "Apple Symbols", sans-serif;
 }
-.sp-files summary { cursor: pointer; list-style: none; gap: var(--space-2); }
-.sp-files summary::-webkit-details-marker { display: none; }
-.sp-files summary span { color: var(--sp-muted); }
-.sp .sp-files summary { display: flex; width: fit-content; margin-left: auto; }
 .sp-files h2 { color: var(--sp-muted); margin: var(--space-2) 0; }
 .sp-files li { border-top: var(--sp-rule); }
 .sp-files a { width: 100%; gap: var(--space-3); padding-block: var(--space-2); }
 .sp-files a .type-caption { margin-left: auto; }
 .sp-files a::after { content: var(--fb-go-mark); }
-.sp-related { margin-block: var(--s-block) var(--s-section); }
-.sp-related .sp-line { border-top: var(--sp-rule); padding-top: var(--space-3); flex-wrap: wrap; }
+.sp-related { margin-block: var(--s-row); }
 .sp-related ul { display: grid; gap: var(--s-row) var(--gap-tight); grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: var(--s-row); }
 .sp-related .ad-card { border: none; padding: 0; }
 .sp-related .ad-card__name { margin: 0; }
@@ -298,12 +300,10 @@ body:has(.sp-dialog[open]) { overflow: hidden; }
     margin-top: var(--space-2);
   }
   .sp-head h1 span { margin-top: var(--space-3); }
-  .sp-desc { margin-top: var(--space-2); }
   .sp-gallery-bar { padding-top: var(--space-4); }
   .sp-related ul { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .sp-finishes { padding-block: var(--space-4) var(--space-6); }
   .sp-group { margin-top: var(--space-3); }
-  .sp-actions { padding-top: var(--space-4); }
 }
 @media (min-width: 1051px) {
   .sp-sheet { grid-template-columns: minmax(0,5fr) minmax(0,6fr); column-gap: var(--s-section); }
@@ -431,7 +431,6 @@ body:has(.sp-dialog[open]) { overflow: hidden; }
   .sp-finish-links a:is(:hover, :focus-visible) .sp-link-value { text-decoration-thickness: var(--border-strong); }
   .sp-vanity .sp-track { aspect-ratio: 1; }
   .sp-vanity .sp-info { display: flex; flex-direction: column; margin-top: var(--space-3); }
-  .sp-vanity #palette { order: -1; }
   .sp-vanity .sp-facts { margin-bottom: var(--space-3); }
   .sp-vanity .sp-fit-bar { flex-wrap: nowrap; }
   .sp-vanity .sp-reset { flex: none; }
@@ -483,4 +482,9 @@ body:has(.sp-dialog[open]) { overflow: hidden; }
   .sp-vanity .sp-finishes { padding-block: var(--space-1) var(--space-2); }
   .sp-vanity .sp-head h1 { font-size: min(var(--t-section), 3rem); }
   .sp-vanity.sp-ready #palette:not(.sp-expanded) .sp-sample { width: calc(var(--size-touch) - var(--space-2)); }
+}
+
+/* The full vanity name follows immediately in the heading. Keep it in the expanded path. */
+@media (max-width: 760px) {
+  .sp-vanity .crumb:not(.expanded) li[aria-current="page"] { display: none; }
 }

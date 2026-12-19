@@ -1,8 +1,10 @@
 // The home page drawn from the records (D-120): `/` and `/en/` print the categories with their brands and pictures, the
-// opener's worlds, the spaces, the line of brands and the counts from the data `wp afd import` prepares with the frame's,
+// opener's worlds, the spaces, the static selection of brands and the counts from the data `wp afd import` prepares with the frame's,
 // by navigation.json's `home` and `frame`; a change to those rules or to a record shows after an import, with no code;
 // the opener's first photograph is the one loaded at once, in several widths, and preloaded so; nothing is printed twice
 // in the head. It changes navigation.json and one collection's `order`, and puts both back.
+
+import { readdirSync } from "node:fs";
 
 const decode = (text) => text.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, "\u00a0");
 const between = (html, start, end) => {
@@ -14,10 +16,15 @@ const islands = (html) => JSON.parse(between(html, '<script type="application/js
 const tileLabels = (html, panel) => [...between(html, `id="${panel}"`, "</div></div>").matchAll(/<b>([^<]*)<\/b>/g)].map((match) => decode(match[1]));
 const brandNames = (html) => [...between(html, 'id="home-brands-line"', "</ul>").matchAll(/(?:alt="([^"]+)"|fb-home-brand__name">([^<]*)<)/g)].map((match) => decode(match[1] ?? match[2]));
 
-export default async function home({ check, importAll, read, write, get }) {
+export default async function home({ check, importAll, read, write, get, join, dir }) {
   const taxonomy = read("taxonomy/categories.json");
   const navigation = read("site/navigation.json");
   const brands = navigation.home.brands;
+  const brandIds = new Set(brands.map(name => name.normalize("NFD").replace(/\p{Mark}/gu, "").toLowerCase().replace(/ +/g, "-")));
+  for (const file of readdirSync(join(dir, "brands")).filter(name => name.endsWith(".json"))) {
+    const record = read("brands/" + file);
+    if (!String(record.name?.el ?? record.name).includes("[PLACEHOLDER]")) brandIds.add(record.id);
+  }
 
   for (const lang of ["el", "en"]) {
     const address = lang === "en" ? "/en/" : "/";
@@ -32,15 +39,40 @@ export default async function home({ check, importAll, read, write, get }) {
     const wanted = taxonomy.map((category) => category.label[lang]);
     check(`${address}: a tile for every category, with the taxonomy's labels`, labels.length === wanted.length && wanted.every((label) => labels.includes(label)), labels.join(" | "));
     const enclosures = data.HomeBrowse?.[0]?.categories?.find((entry) => entry.id === "enclosures");
-    check(`${address}: a category that holds nothing comes last and leads to the enquiry preset for it`, enclosures !== undefined && labels.at(-1) === enclosures.label && /\/contact\?type=info&category=enclosures#enquiry$/.test(enclosures.href) && enclosures.image?.src === navigation.home.pictures.enclosures.src);
+    const prefix = lang === "en" ? "/en" : "";
+    check(`${address}: an empty category with editorial content links to its own page`,
+      enclosures && labels.at(-1) === enclosures.label && enclosures.href === prefix + "/categories/enclosures" && enclosures.image?.src === navigation.home.pictures.enclosures.src);
+    const landing = await get(prefix + "/categories/enclosures/");
+    check(`${address}: the editorial page retains the photograph and the category-specific enquiry`,
+      landing.status === 200 && landing.html.includes(navigation.home.pictures.enclosures.src) && decode(landing.html).includes("type=info&category=enclosures#enquiry"));
+    check(address + ": one shared booking action, with no duplicate in the footer",
+      (main.match(/class="book"/g) || []).length === 1 && !between(html, '<footer class="footer">', "</footer>").includes(lang === "en" ? "Book a visit" : "Κλείστε ραντεβού"));
+    const directory = await get(prefix + "/showrooms/");
+    check(address + ": the showroom directory offers the two locations without draft helper copy",
+      directory.status === 200 && !between(directory.html, "<main", "</main>").includes("[PLACEHOLDER]"));
+    for (const room of ["kolonaki", "peristeri"]) {
+      const location = await get(prefix + "/showrooms/" + room + "/");
+      const content = between(location.html, "<main", "</main>");
+      check(address + ": one booking shortcut for " + room + " with addresses and enquiry intact",
+        location.status === 200 && (content.match(/href="#enquiry"/g) || []).length === 1 &&
+        content.includes("<address>") && content.includes('id="enquiry"') &&
+        !between(content, '<section class="page-hero', "</section>").includes("[PLACEHOLDER]"));
+    }
+    const furniture = await get(prefix + "/categories/furniture/");
+    if ((furniture.html.match(/<article class="ad-card ad-card--model">/g) || []).length === 1) {
+      check(`${address}: the one-model grid keeps its choices on the product`,
+        !furniture.html.includes('data-afd="FilterBar"') && !islands(furniture.html).FilterBar && furniture.html.includes('/products/'));
+    }
     check(`${address}: the spaces of navigation.json, in its order`, (data.HomeBrowse?.[0]?.spaces ?? []).map((space) => space.id).join() === navigation.home.spaces.map((space) => `space-${space.space}`).join());
     check(`${address}: the opener's worlds of navigation.json, in its order`, (data.Hero?.[0]?.worlds ?? []).map((world) => world.id).join() === navigation.home.worlds.map((world) => world.category).join());
 
-    // The line of brands: the owner's, in his order, then the other brand records; the count is its length.
     const names = brandNames(html);
-    check(`${address}: the line of brands starts with the owner's, in his order`, JSON.stringify(names.slice(0, brands.length)) === JSON.stringify(brands), names.join(" | "));
+    check(`${address}: up to six static brands in the owner's order`, names.length === Math.min(6, brandIds.size) &&
+      JSON.stringify(names.slice(0, brands.length)) === JSON.stringify(brands.slice(0, 6)), names.join(" | "));
+    check(`${address}: a single link to the brand directory and no playback control`,
+      (main.match(/href="[^"]*\/brands\/?"/g) || []).length === 1 && !main.includes("fb-home-brands__toggle") && !data.BrandLine);
     const counts = [...between(main, "<dl>", "</dl>").matchAll(/<dt>(\d+)<\/dt>/g)].map((match) => Number(match[1]));
-    check(`${address}: the counts are the showrooms, the categories and the brands shown`, counts.join() === [2, wanted.length, names.length].join(), counts.join());
+    check(`${address}: the counts are the showrooms, the categories and the complete brand directory`, counts.join() === [2, wanted.length, brandIds.size].join(), counts.join());
 
     // The opener's photographs: the first at once and in several widths; the rest lazy.
     const images = [...between(main, '<section class="fb-home-hero"', "</section>").matchAll(/<img [^>]*>/g)].map((match) => match[0]);

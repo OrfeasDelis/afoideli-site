@@ -2,7 +2,7 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 6,
+  "version": 8,
   "lockedOn": "2026-12-14",
   "decision": "D-121",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
@@ -124,16 +124,19 @@
     "tests": [
       "tests/wp/corpus.mjs",
       "tests/content/integrity.test.ts",
-      "tests/browser/mobile.mjs"
+      "tests/browser/mobile.mjs",
+      "tests/browser/hierarchy.mjs",
+      "tests/browser/shortlist.mjs",
+      "tests/browser/enquiries.mjs"
     ]
   },
   "pins": {
-    "docs/locks/product-sheet.md": "7f396971c306927cda74253f0e6d78d51f9a63fdb941947d71a438d2db35f965",
-    "docs/design/pages/PRODUCT_SHEET.md": "92df4972a4e80800a90d1f4f77a65904d440c1f2888e6e0ced9415f427c73258",
-    "web/wp-content/themes/afoideli/inc/product-sheet.php": "8a0dfd5714482a38e69c4f2e5df6fa68a0cbd2192d1eb48fed596da8b5db39d6",
-    "web/wp-content/themes/afoideli/views/product-sheet.php": "85d0892efbb02c348060b682dce0669de9c8256aa5d35782d1a1e88ab71c6d0d",
-    "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "3f85c66ea0a68784d39023efe366d9b61eb07f601639c7d634ba2df037f1f9ec",
-    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "cb6a75942937ef6da6a6ca349d575b7979460e9b06dc47d91495efea2634c668"
+    "docs/locks/product-sheet.md": "83bc0c5c9566b4161a2cf5a58f1c2716d0e0895f06ec9831ff0ae70ff027a892",
+    "docs/design/pages/PRODUCT_SHEET.md": "51caa926c5282e1a820cd139696a2e239501d04d2b7c1828d279bdf112adb5fe",
+    "web/wp-content/themes/afoideli/inc/product-sheet.php": "9bd16a151777db6c26ff8af4cf174e7256effd94e65667e4d6dc6db48de38bb0",
+    "web/wp-content/themes/afoideli/views/product-sheet.php": "6d81ca7b61f807fe3f1b1cb1e2423560ed5fde0d82468ae5f0e5d359a6cec66c",
+    "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "971b587e8f29ffb1be5ee839c89cc96286a6fa612c8f8856b54a5f2b8e871906",
+    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "4349cc03d6a8a146231d930545dea7289f76fc7edc3d0024ef65518574504115"
   },
   "history": [
     {
@@ -168,6 +171,18 @@
     },
     {
       "version": 6,
+      "date": "2026-12-19",
+      "decision": "D-124",
+      "note": "Key facts first and optional technical details"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-19",
+      "decision": "D-125",
+      "note": "Retain product actions and remove repeated enquiry context. Exclude tile installation pieces at collection and import."
+    },
+    {
+      "version": 8,
       "date": "2026-12-19",
       "decision": "D-121",
       "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"

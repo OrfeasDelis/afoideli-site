@@ -10,24 +10,20 @@
   "coloursBySurface": true,
   "copy": {
     "summary": {
-      "el": "Εφυαλωμένα πρεσαριστά πλακίδια σε τέσσερα αρθρωτά μεγέθη, 8 χρώματα και 2 φινιρίσματα, με έξι ειδικά τεμάχια.",
-      "en": "Glazed pressed tiles in four modular sizes, 8 colours and 2 finishes, with six special pieces."
+      "el": "Εφυαλωμένα πρεσαριστά πλακίδια σε τέσσερα αρθρωτά μεγέθη, 8 χρώματα και 2 φινιρίσματα.",
+      "en": "Glazed pressed tiles in four modular sizes, 8 colours and 2 finishes."
     },
     "intro": {
-      "el": "Το DIN, σχέδιο του Konstantin Grcic του 2021, είναι ένα αρθρωτό μωσαϊκό σε τέσσερα μεγέθη, 15x15 cm, 7,4x15 cm, 7,4x7,4 cm και 3,6x7,4 cm, σε 8 χρώματα και 2 φινιρίσματα, ματ και γυαλιστερό. Έξι ειδικά τεμάχια το φέρνουν στην τρίτη διάσταση, για γωνίες και προφίλ.",
-      "en": "DIN, designed by Konstantin Grcic in 2021, is a modular mosaic in four sizes, 15x15 cm, 7,4x15 cm, 7,4x7,4 cm and 3,6x7,4 cm, in 8 colours and 2 finishes, matt and glossy. Six special pieces take it into the third dimension, for angles and profiles."
+      "el": "Το DIN, σχέδιο του Konstantin Grcic του 2021, είναι ένα αρθρωτό μωσαϊκό σε τέσσερα μεγέθη, 15x15 cm, 7,4x15 cm, 7,4x7,4 cm και 3,6x7,4 cm, σε 8 χρώματα και 2 φινιρίσματα, ματ και γυαλιστερό.",
+      "en": "DIN, designed by Konstantin Grcic in 2021, is a modular mosaic in four sizes, 15x15 cm, 7,4x15 cm, 7,4x7,4 cm and 3,6x7,4 cm, in 8 colours and 2 finishes, matt and glossy."
     },
-    "source": "Mutina, DIN collection page (en): its introduction and its features on the sizes, colours, finishes and special pieces, shortened",
+    "source": "Mutina, DIN collection page (en): its introduction and its features on the sizes, colours and finishes, shortened",
     "greek": "translated"
   },
   "facts": [
     {
       "el": "8 χρώματα, ματ και γυαλιστερό",
       "en": "8 colours, matt and glossy"
-    },
-    {
-      "el": "6 ειδικά τεμάχια",
-      "en": "6 special pieces"
     }
   ],
   "glossary": {
@@ -221,8 +217,8 @@
     "card": {
       "file": "images/ambient-10-6900_z_01_Din_Bistrot_Green_mod_2074x2640.jpg",
       "alt": {
-        "el": "Γωνιά καφέ σε DIN Light Green Matt, Light Green Glossy και Dark Green Matt, σε διάφορα μεγέθη και ειδικά τεμάχια, με μαρμάρινο τραπέζι και τσαγιέρα",
-        "en": "A café corner in DIN Light Green Matt, Light Green Glossy and Dark Green Matt, in different sizes and special pieces, with a marble table and a teapot"
+        "el": "Γωνιά καφέ σε DIN Light Green Matt, Light Green Glossy και Dark Green Matt, σε διάφορα μεγέθη, με μαρμάρινο τραπέζι και τσαγιέρα",
+        "en": "A café corner in DIN Light Green Matt, Light Green Glossy and Dark Green Matt, in different sizes, with a marble table and a teapot"
       },
       "caption": "none"
     },
@@ -246,8 +242,8 @@
       {
         "file": "images/ambient-05-6881_z_01_Din_Bagno_White_Black_2074x2640.jpg",
         "alt": {
-          "el": "Μπάνιο σε DIN White Matt και Black Matt, σε διάφορα μεγέθη και ειδικά τεμάχια, με επενδυμένο πάγκο νιπτήρα και καθρέπτη με μαύρο πλαίσιο",
-          "en": "A bathroom in DIN White Matt and Black Matt, in different sizes and special pieces, with a tiled washbasin counter and a black-framed mirror"
+          "el": "Μπάνιο σε DIN White Matt και Black Matt, σε διάφορα μεγέθη, με επενδυμένο πάγκο νιπτήρα και καθρέπτη με μαύρο πλαίσιο",
+          "en": "A bathroom in DIN White Matt and Black Matt, in different sizes, with a tiled washbasin counter and a black-framed mirror"
         },
         "caption": "none"
       }
@@ -255,8 +251,8 @@
     "wide": {
       "file": "images/ambient-02-6869_z_01_Din_Dining_esterno_02_2640x1650.jpg",
       "alt": {
-        "el": "Τραπεζαρία σε DIN Light Green Matt, White Glossy, Red Matt και Dark Blue Matt, σε διάφορα μεγέθη και ειδικά τεμάχια, με στρογγυλό μαρμάρινο τραπέζι μπροστά σε τοξωτά παράθυρα",
-        "en": "A dining room in DIN Light Green Matt, White Glossy, Red Matt and Dark Blue Matt, in different sizes and special pieces, with a round marble table before arched windows"
+        "el": "Τραπεζαρία σε DIN Light Green Matt, White Glossy, Red Matt και Dark Blue Matt, σε διάφορα μεγέθη, με στρογγυλό μαρμάρινο τραπέζι μπροστά σε τοξωτά παράθυρα",
+        "en": "A dining room in DIN Light Green Matt, White Glossy, Red Matt and Dark Blue Matt, in different sizes, with a round marble table before arched windows"
       },
       "caption": "none"
     }

@@ -1,0 +1,103 @@
+/* D-124. An editorial opening for small ranges. Preserve card links and product controls. */
+.site-main[data-range] .fb-page-hero__split { grid-template-columns: minmax(0, 1fr); }
+.site-main[data-range] .range-related a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.site-main[data-range] .fb-page-hero h1 {
+  font-size: var(--t-section);
+  line-height: 1.06;
+  font-weight: var(--weight-regular);
+}
+.site-main[data-range] .fb-page-hero { padding-bottom: clamp(24px, 3.8vw, 56px); }
+.site-main[data-range] .ad-grid--collections,
+.site-main[data-range] .ad-grid--models:has(> article:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.site-main[data-range] .ad-grid > .ad-card:only-child {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 5vw, 88px);
+  border-top: 0;
+  padding-top: 0;
+}
+.site-main[data-range] .ad-card--collection:only-child .ad-media {
+  aspect-ratio: 5 / 4;
+  max-height: 68svh;
+}
+.site-main[data-range] .ad-card:only-child .ad-card__body {
+  padding: 0;
+  min-width: 0;
+  align-items: start;
+}
+.ad-page .site-main[data-range] .ad-card--collection:only-child .ad-card__name {
+  font-size: clamp(30px, 3.5vw, 66px);
+  line-height: 1.12;
+  letter-spacing: -.042em;
+  font-weight: var(--weight-regular);
+  margin-block: 10px 0;
+}
+.site-main[data-range] .ad-card:only-child .ad-card__name a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .17em;
+}
+.site-main[data-range] .ad-card:only-child .ad-card__name:after {
+  content: "";
+  display: inline-block;
+  background: currentColor;
+  width: .44em;
+  height: .44em;
+  margin-inline-start: .45em;
+  vertical-align: .19em;
+  clip-path: polygon(0 0,100% 0,100% 100%,91% 100%,91% 15%,6% 100%,0 94%,85% 9%,0 9%);
+}
+.ad-page .site-main[data-range] .ad-card:only-child .ad-card__desc {
+  max-width: 43ch;
+  font-size: clamp(16px, 1.2vw, 21px);
+  line-height: 1.58;
+  margin-top: clamp(18px, 2vw, 28px);
+  color: var(--ink);
+}
+.site-main[data-range] .ad-card:only-child .ad-facts {
+  margin-top: 18px;
+}
+.site-main[data-range] .ad-grid > .ad-card--model:only-child {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  max-width: 780px;
+}
+.site-main[data-range] .site-listing > section:has(.ad-grid--collections) > .compact-heading {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.site-main[data-range] .site-listing > section > .compact-heading:has(+ .ad-grid--models > article:only-child) .kicker {
+  display: none;
+}
+.site-main[data-range="editorial"] .ad-cols { align-items: center; }
+.site-main[data-range="editorial"] .ad-body {
+  margin-block: 0;
+  font-size: clamp(18px, 1.7vw, 30px);
+  line-height: 1.45;
+  letter-spacing: -.02em;
+  max-width: 34ch;
+}
+.site-main[data-range="editorial"] .ad-cols .ad-btn {
+  color: var(--paper);
+  background: var(--ink);
+}
+@media (max-width: 700px) {
+  .site-main[data-range] .ad-grid > .ad-card--collection:only-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .site-main[data-range] .ad-card--collection:only-child .ad-media { aspect-ratio: 1.12; }
+  .site-main[data-range] .ad-grid > .ad-card--model:only-child {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 16px;
+  }
+}

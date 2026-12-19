@@ -1,6 +1,6 @@
 // The gates of each stage.
 //   Every stage: a placeholder record holds no measured value (every number but an image's pixel size and the listing
-//   order); a swatch is an image path, never a colour value.
+//   order); a swatch is an image path, never a colour value. Tile trims are outside the catalogue.
 //   Production only: the site record is published; a published record names a source, has no flags, has cleared
 //   rights on every image with a file and no null inside a declared row (format rows, technical rows, key facts; a
 //   technical row whose source prints no norm holds "", which passes, and null is a norm no one has read);
@@ -8,6 +8,9 @@
 //   printed, millimetres as numbers) and by lib/format.ts, which never rounds.
 import { problem } from "../problems.ts";
 import type { Problem } from "../problems.ts";
+import type { FormatRow } from "../schemas/index.ts";
+import type { ContentSet } from "../source.ts";
+import { isTileTrim } from "../tile-trims.ts";
 import type { ContentIndex, RecordEntry } from "./records.ts";
 import { describeTarget, referencesOf, targetStatus } from "./references.ts";
 import { isFormatRow, isImageRef, isMaterialImage, isObject, isOption, isSpecRow, isTechRow, walk } from "./walk.ts";
@@ -49,6 +52,32 @@ export function swatchGate(entries: readonly RecordEntry[]): Problem[] {
       ];
     }),
   );
+}
+
+/** Catch manual edits too. A product without its own category inherits its collection's. */
+export function tileTrimGate(content: ContentSet, index: ContentIndex): Problem[] {
+  const issues: Problem[] = [];
+  const check = (file: string, path: (string | number)[], ...values: unknown[]): void => {
+    if (isTileTrim(...values)) issues.push(problem(file, path, "gate-tile-trim", "leave tile steps, skirtings and other finishing pieces out of the catalogue (scraping/README.md)"));
+  };
+  const checkRows = (file: string, rows: readonly FormatRow[], ...surface: string[]): void => {
+    rows.forEach(({ format, label }, i) => {
+      const words = typeof format === "string" ? [format] : [format.en, format.el];
+      check(file, ["formats", ...surface, i], label, ...words);
+    });
+  };
+  for (const { file, data } of content.entities.product) {
+    const category = data.category || (data.collection && index.entities.collection.get(data.collection)?.category);
+    if (category !== "tiles") continue;
+    check(file, ["name"], data.name);
+    check(file, ["type"], data.type.en, data.type.el);
+    checkRows(file, data.formats);
+  }
+  for (const { file, data } of content.entities.collection) {
+    if (data.category !== "tiles") continue;
+    for (const [surface, rows] of Object.entries(data.formats)) checkRows(file, rows, surface);
+  }
+  return issues;
 }
 
 const NULL_IN_ROW = "a published record has no null inside a declared row: state the value as the source prints it, or remove the row";

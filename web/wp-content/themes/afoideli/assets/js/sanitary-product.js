@@ -43,6 +43,9 @@
   const fit = one(".sp-fit");
   const sections = all(".sp-finishes");
   const parted = page.classList.contains("sp-vanity");
+  const english = d.documentElement.lang.startsWith("en");
+  const pickFinish = english ? "Choose finish" : "Επιλέξτε φινίρισμα";
+  const undecided = english ? "Undecided" : "Χωρίς επιλογή";
   // Each palette: its part ("" for a piece of one part), its key in the address and its radios.
   const palettes = sections.map((section) => ({
     part: section.dataset.part || "",
@@ -88,16 +91,13 @@
     return palettes
       .map((palette) => {
         const radio = chosen(palette);
-        if (radio === null) return "";
+        if (radio === null) return [titleOf(palette), undecided].join(" · ");
         const material = palette.part === "basin" ? "" : materialOf(radio);
         return [titleOf(palette), material, nameOf(radio)].filter(Boolean).join(" · ");
       })
       .filter(Boolean)
       .join(" / ");
   }
-  /** The names of the chosen finishes alone: «Avena / Rovere sbiancato». */
-  const chosenNames = () => palettes.map((palette) => nameOf(chosen(palette))).filter(Boolean).join(" / ");
-
   /** The selection as the address writes it. */
   function query() {
     const params = new URLSearchParams();
@@ -105,6 +105,7 @@
       const radio = chosen(palette);
       if (radio !== null) params.set(palette.key, radio.value);
     }
+    if (params.size && params.size < palettes.length) params.set("sel", "part");
     const text = params.toString();
     return text === "" ? "" : "?" + text;
   }
@@ -116,13 +117,15 @@
     const saved = site().saved;
     if (save === null || !saved || !saved.store || typeof saved.toggle !== "function" || model.id === "") return;
     let item = model;
-    if (palettes.length > 0 && palettes.every((palette) => chosen(palette) !== null)) {
+    const picked = palettes.filter((palette) => chosen(palette));
+    if (picked.length) {
+      const partial = picked.length < palettes.length;
       const own = shots.find((shot) => matches(shot) && !empty(shot));
-      const sample = parted ? null : sampleOf(chosen(palettes[0]));
+      const sample = picked.length === 1 ? sampleOf(chosen(picked[0])) : null;
       item = {
         ...model,
         kind: "selection",
-        id: [model.id, ...palettes.map((palette) => chosen(palette).value)].join("-"),
+        id: [model.id, ...picked.map((palette) => (partial ? "part-" + palette.key + "-" : "") + chosen(palette).value)].join("-"),
         href: model.href + query(),
         sel: [code === null ? "" : read(code), selectionWords()].filter(Boolean).join(" · "),
         image: own ? own.href : sample ? sample.src : model.image,
@@ -145,7 +148,7 @@
     for (const label of all("[data-count]")) label.textContent = count;
     const missing = empty(shot);
     const selected = palettes.length > 0 && palettes.every((palette) => chosen(palette) !== null);
-    const fallback = selected && !matches(shot);
+    const fallback = palettes.some((palette) => chosen(palette)) && !matches(shot);
     const fallbackWord = caption === null ? "" : caption.dataset.fallback || "";
     const label = missing ? pending : fallback ? shot.dataset.subject + " · " + fallbackWord : shot.dataset.subject;
     // The maker's sample beside the neutral front view, apart from the photograph.
@@ -203,7 +206,7 @@
   function updateShortcut(palette, radio) {
     const link = palette.shortcut;
     if (!link) return;
-    one(".sp-link-value", link).textContent = nameOf(radio);
+    one(".sp-link-value", link).textContent = nameOf(radio) || pickFinish;
     const frame = one(".sp-sample", link);
     const sample = sampleOf(radio);
     frame.hidden = !sample;
@@ -219,7 +222,7 @@
   /** Focus the current finish without selecting it again. Keep it clear of the actual sticky elements,
    * including the optional preview. Expanded names can put the chosen row well below the heading. */
   function visitPalette(event, palette) {
-    const radio = chosen(palette);
+    const radio = chosen(palette) || palette.radios[0];
     if (!ordinary(event) || !radio) return;
     event.preventDefault();
     radio.focus({ preventScroll: true });
@@ -237,7 +240,7 @@
       const radio = chosen(palette);
       updateShortcut(palette, radio);
       const words = parted ? all('[data-value="' + palette.part + '"]') : all(".sp-current", palette.section);
-      for (const label of words) label.textContent = nameOf(radio);
+      for (const label of words) label.textContent = nameOf(radio) || pickFinish;
     }
     if (code !== null) {
       const radio = !parted && palettes.length > 0 ? chosen(palettes[0]) : null;
@@ -251,6 +254,8 @@
         const radio = chosen(palette);
         if (radio !== null) url.searchParams.set(palette.key, radio.value);
       }
+      if (palettes.some(chosen) && !palettes.every(chosen)) url.searchParams.set("sel", "part");
+      else url.searchParams.delete("sel");
       url.hash = "";
       w.history.replaceState(w.history.state, "", url);
     }
@@ -262,7 +267,8 @@
       link.search = ids.length > 0 && ids.every((id) => documented.includes(id)) ? search : "";
     }
     syncSave();
-    if (generated !== "") request("", false);
+    const attached = site().enquiry?.forms?.some(form => form.state.context.some(item => item.kind === "choice" && item.href?.split("?")[0] === model.href));
+    if (attached) request("", false);
   }
 
   /** A finish chosen: its photograph, else the front view with its sample. */
@@ -346,41 +352,16 @@
 
   // ---------------------------------------------------------------------------------------------- the request band
 
-  /**
-   * Attaches the piece in its selection to the band and adds a line naming it, its code, its selection and the files
-   * asked for to the visitor's own message. One choice per piece: a chip of this piece in another selection, and the
-   * line this page wrote, are replaced; whatever the visitor typed stays as it is. Never sends.
-   */
-  const requested = new Set();
-  let generated = "";
+  // One live configuration per product. Keep requested drawings separate from the visitor's draft.
   function request(file = "", focus = true) {
-    const enquiry = site().enquiry;
-    const field = d.querySelector('#enquiry textarea[name="message"]');
-    if (file) requested.add(file);
     const search = query();
     const href = model.href + search;
-    if (enquiry && typeof enquiry.prefill === "function" && search !== "") {
-      const own = "choice:" + model.href + "?";
-      for (const form of Array.isArray(enquiry.forms) ? enquiry.forms : []) {
-        const context = form && form.state && Array.isArray(form.state.context) ? form.state.context : [];
-        const stale = context.map((item, at) => ({ item, at })).filter(({ item }) => typeof item.id === "string" && item.id.startsWith(own) && item.id !== "choice:" + href);
-        if (stale.length === 0) continue;
-        const band = d.querySelector('#enquiry [data-afd="LiveEnquiryForm"]');
-        const buttons = band === null ? [] : Array.from(band.querySelectorAll(".site-enquiry__about .ad-chiprow > li > button"));
-        // The band removes a chip when its button is pressed; from the last, so that the places of the others stand.
-        for (const { at } of stale.reverse()) if (buttons[at]) buttons[at].click();
-      }
-      enquiry.prefill({ type: "info", focus, context: [{ id: "choice:" + href, href, label: [model.name, chosenNames()].filter(Boolean).join(" · ") }] });
-    } else if (enquiry && typeof enquiry.prefill === "function" && focus) {
-      enquiry.prefill({ type: "info", context: [], focus: true });
-    }
-    if (field === null) return;
-    // Replace only our own untouched line. Keep the visitor's edits.
-    const kept = field.value.split("\n").filter((line) => generated === "" || line !== generated);
-    generated = [brand, model.name, code === null ? "" : read(code), selectionWords(), ...requested].filter(Boolean).join(" · ");
-    const draft = kept.join("\n").replace(/\n+$/u, "");
-    field.value = (draft ? draft + "\n" : "") + generated + "\n";
-    field.dispatchEvent(new Event("input", { bubbles: true }));
+    const label = [model.name, code === null ? "" : read(code), selectionWords()].filter(Boolean).join(" · ");
+    site().enquiry?.prefill({
+      type: focus ? "info" : undefined, focus, replace: true,
+      context: search ? [{ id: "choice:" + href, href, label }] : [],
+      notes: file ? [file] : [],
+    });
   }
   for (const link of all("[data-request]")) {
     link.addEventListener("click", (event) => {
@@ -420,13 +401,17 @@
   /** The address's selection, part by part: one known finish each; else the page's opening one, with the notice. */
   function restore() {
     const params = new URLSearchParams(w.location.search);
-    let unknown = false;
+    const partial = parted && params.getAll("sel").length === 1 && params.get("sel") === "part";
+    let unknown = partial && !palettes.some((palette) => params.has(palette.key));
     for (const palette of palettes) {
       const values = params.getAll(palette.key);
       for (const key of params.keys()) if (key.startsWith(palette.key + "[")) values.push("");
       const radio = values.length === 1 ? palette.radios.find((r) => r.value === values[0]) : undefined;
       if (radio) radio.checked = true;
-      else {
+      else if (partial) {
+        if (values.length > 0) unknown = true;
+        for (const input of palette.radios) input.checked = false;
+      } else {
         if (values.length > 0) unknown = true;
         const opening = palette.radios.find((r) => r.defaultChecked) || palette.radios[0];
         if (opening) opening.checked = true;

@@ -65,7 +65,6 @@
   letter-spacing: var(--display-tracking);
   color: var(--color-text-secondary);
 }
-.tcat-views .ad-caption { align-self: flex-start; font-size: var(--label-size); }
 .tcat-views [aria-selected=true], .tcat-views button:hover { color: var(--color-text-primary); }
 .tcat-views [aria-selected=true]::after {
   content: "";

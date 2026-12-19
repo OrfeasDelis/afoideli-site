@@ -97,9 +97,10 @@
 .tp-save span:first-child, .tp-save .tp-added, .tp-save[aria-pressed=true] .tp-add { display: none; }
 .tp-save[aria-pressed=true] .tp-added { display: inline; }
 .tp-type { display: block; margin-top: var(--space-3); font-weight: var(--weight-regular); text-wrap: balance; }
-.tp-by { margin: var(--space-2) 0 var(--s-row); }
-.tp-by span { color: var(--color-text-primary); }
-.tp-reach { border-block: var(--rule); padding-block: var(--space-1); flex-wrap: wrap; }
+.tp-by { margin-block: var(--space-2); }
+.tp-dimension, .tp-reach { margin-top: var(--space-4); border-block: var(--rule); padding-block: var(--space-1); flex-wrap: wrap; }
+.tp-dimension { min-height: var(--size-touch); }
+.tp-dimension + :is(.tp-dimension, .tp-reach) { border-top: none; margin-top: 0; }
 .tp-reach > div { display: flex; align-items: center; gap: var(--space-3); }
 .tp-wrap :is(.tp-chart, .tp-reach) [aria-current] {
   display: inline-grid;
@@ -187,12 +188,13 @@
 }
 
 /* The technical record and requests share the same baseline. */
-.tp-section { margin-top: var(--s-block); padding-top: var(--s-block); border-top: var(--rule); }
-.tp-section h2 { font-size: var(--t-section); margin-bottom: var(--s-row); }
-.tp-info h2 span { vertical-align: top; }
-.tp-info:lang(el) h2 { font-size: calc(var(--t-section) * .79); }
-.tp-info h2 { text-wrap: balance; }
-.tp-info > section { container: specifications / inline-size; }
+.tp-info, .tp-sheet + .tp-versions { margin-top: var(--s-row); }
+.tp-info { row-gap: 0; align-items: start; }
+.tp-info > details { container: specifications / inline-size; }
+.tp-info > :only-child { grid-column: 1 / -1; }
+.tp-info #specs, .tp-info #files, .tp-versions #models {
+  scroll-margin-block-start: calc(var(--header-h) + var(--size-touch) + var(--space-4));
+}
 .tp-facts > div { padding-block: var(--space-3); align-items: baseline; border-bottom: var(--rule); }
 .tp-facts dd { text-align: right; text-wrap: pretty; }
 @container specifications (max-width: 24rem) {
@@ -240,7 +242,8 @@
 .tp-files .type-caption { margin-left: auto; }
 .tp-send { flex-wrap: wrap; margin-top: var(--space-3); }
 .tp-send .ad-btn { column-gap: var(--space-2); }
-.tp-models { align-items: center; margin-bottom: var(--s-block); }
+.tp-models { align-items: center; row-gap: var(--s-row); }
+.tp-versions { margin-bottom: var(--s-row); }
 .tp-chart .ad-table :is(th,td) { vertical-align: middle; padding-inline: var(--space-1); }
 .tp-chart .ad-table th { white-space: normal; }
 .tp-chart .ad-table td { text-align: center; }

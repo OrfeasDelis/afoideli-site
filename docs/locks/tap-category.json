@@ -2,7 +2,7 @@
   "id": "tap-category",
   "title": "Taps category page",
   "state": "locked",
-  "version": 7,
+  "version": 9,
   "lockedOn": "2026-12-14",
   "decision": "D-121",
   "specification": "docs/design/pages/TAP_CATEGORY.md",
@@ -37,12 +37,15 @@
       "the next batch of a list",
       "the cards and counts of a selection, each collection with how many of its products match",
       "the collection list, 200 at a time, when the filters open",
-      "the indexed choices for type, finish and mounting when opened"
+      "the indexed choices for type, finish and mounting when opened",
+      "the indexed results for a restored or shared selection"
     ],
     "tests": [
       "tests/php/tap-category.test.php",
       "tests/wp/suites/tap-category.mjs",
-      "tests/browser/phone-filter.mjs"
+      "tests/browser/phone-filter.mjs",
+      "tests/browser/filters-share.mjs",
+      "tests/browser/selection-flow.mjs"
     ]
   },
   "listing": {
@@ -62,6 +65,8 @@
         "order",
         "summary",
         "media.card",
+        "colours[].id",
+        "media.hero",
         "keyFacts[].label",
         "keyFacts[].value"
       ],
@@ -80,21 +85,31 @@
         "finishes[].name",
         "finishes[].note",
         "finishes[].status",
+        "finishes[].id",
+        "finishes[].swatch",
         "finishes[].separate",
+        "finishes[].image",
+        "gallery[].src",
+        "gallery[].alt.el",
+        "gallery[].alt.en",
+        "gallery[].rights",
+        "gallery[].width",
+        "gallery[].height",
+        "gallery[].position",
         "keyFacts[].label",
         "keyFacts[].value"
       ]
     }
   },
   "pins": {
-    "docs/locks/tap-category.md": "ecebc11e456d8eb2f425102ac450124c43b2a3711376b9f081ef79bd25f16b5d",
-    "docs/design/pages/TAP_CATEGORY.md": "2404f0adbce1f2308786d86ccb7b798423055ab3b986eadd5c710186e814e1d4",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "e2ff8f922a9ef3ca6f4a6cb90fc93f192c3efbf1d5218358e5abf5c43bbfeee7",
-    "web/wp-content/themes/afoideli/inc/tap-category.php": "6d8c985a31d2cdde8f43d33e620cd38f21c02af8426adeee9cbd8593e0f78a33",
-    "web/wp-content/themes/afoideli/views/tap-category.php": "a8d871b0e0c1d9f4c2f3ff25e262591b0d797d08615b20a8d2d0cca8f227a624",
-    "web/wp-content/themes/afoideli/views/tap-category-card.php": "55c2ae3e4f15d0fe9e029d9303c8c4c061723a0298d13a16ea77db57a3a96f9f",
-    "web/wp-content/themes/afoideli/assets/css/tap-category.css": "a5bcff21655cd2f89d3cbb5c9130e7e9bfe7db67e024f7475068c31af01c3bde",
-    "web/wp-content/themes/afoideli/assets/js/tap-category.js": "f4c4493c89a7f10d3e60aea30148b257566563fb906fab6b7f0ff662d8098a28"
+    "docs/locks/tap-category.md": "767692939c85c527895930504cfd214ae85c303fe39d7dd6d3588f1847b829e6",
+    "docs/design/pages/TAP_CATEGORY.md": "d7c685647cdaa7c6cd13a70f2d08d2a6a2d6a5d5e9c8c8cb8d90e15a67b62d57",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "e684ba09d86d13b747f0c7645f0ea33910808d4eadba6311033954fe40ef33a4",
+    "web/wp-content/themes/afoideli/inc/tap-category.php": "2783587e4988d3b079f5b1b51ec31bfc0db0e1498210d19b5fa6b94504363cfc",
+    "web/wp-content/themes/afoideli/views/tap-category.php": "0d35b398a852ac1b17cc88b9ff3de787f34aef1d1b6fda6fcc63e41d48518014",
+    "web/wp-content/themes/afoideli/views/tap-category-card.php": "b402021bfe133e4471e0cb1a6138aba2459c09e8937c2ea069a17323b61667f4",
+    "web/wp-content/themes/afoideli/assets/css/tap-category.css": "85ebde9ae15375048823187106330b618766d6b5d758d1088d47cfe11a4b61d0",
+    "web/wp-content/themes/afoideli/assets/js/tap-category.js": "3132066a9b070e876e869d31c1ae2e7f78d75d5783904deea552f0b784716763"
   },
   "history": [
     {
@@ -135,6 +150,18 @@
     },
     {
       "version": 7,
+      "date": "2026-12-19",
+      "decision": "D-124",
+      "note": "Linkable facets, room photographs and finish links"
+    },
+    {
+      "version": 8,
+      "date": "2026-12-19",
+      "decision": "D-125",
+      "note": "Remove tab counts and save products only, including filtered pages and later batches."
+    },
+    {
+      "version": 9,
       "date": "2026-12-19",
       "decision": "D-121",
       "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"

@@ -133,7 +133,8 @@
 .ps-square.ad-media--empty .ad-media__msg, .ps-chip.ad-media--empty .ad-media__msg { padding: 0; max-width: 100%; overflow-wrap: anywhere; }
 .ps-spec .ad-table :is(th,td) { width: 33.333%; vertical-align: middle; padding: var(--space-3) var(--space-2) 0 0; }
 .ps-spec .ad-table th { border: 0; }
-.ps-spec .ad-table td { font-size: var(--text-base); padding-block: var(--space-1) var(--space-3); white-space: nowrap; }
+.ps-spec .ad-table td { font-size: var(--text-base); padding-block: var(--space-1) var(--space-3); white-space: normal; overflow-wrap: anywhere; }
+.ps-use { margin-block: var(--space-3); overflow-wrap: anywhere; }
 .ps-spec .ad-table :first-child:is(th,td) { position: sticky; left: 0; background: var(--color-surface-page); }
 .ps-spec .ad-table :last-child:is(th,td) { padding-right: 0; }
 .ps-actions { margin-top: var(--space-3); }
@@ -259,8 +260,9 @@ html:has(.ps-viewer[open]) { overflow: hidden; }
 .ps-open:not([href]) .ps-expand { display: none; }
 
 /* The record's sentence, where the maker prints one (the pilot has none). */
-.ps-lead { max-width: var(--layout-measure, 65ch); color: var(--color-text-primary); margin-top: var(--space-2); }
-@media (min-width: 761px) { .ps-lead { grid-column: 1 / -1; } }
+.ps-lead { max-width: var(--layout-measure, 65ch); }
+.ps-details { margin-top: var(--space-3); }
+.ps-feedback:has(.ps-copied:not([hidden])) { min-height: var(--size-touch); }
 
 /* A finish's surface where the record names one per finish (`finishes[].group`), under its name and in the readout. */
 .ps-group { display: block; color: var(--color-text-secondary); }

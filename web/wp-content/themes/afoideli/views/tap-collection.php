@@ -27,7 +27,6 @@ $afoideli_tp_icons = array(
 	'next'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13.5M11.5 5l5 5-5 5"></path></svg>',
 	'close'   => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"></path></svg>',
 	'check'   => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.75 10.25 8 14.5l8.25-8.75"></path></svg>',
-	'save'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.25 2.75h9.5v14.5L10 13.5l-4.75 3.75z"></path></svg>',
 	'plus'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13"></path></svg>',
 	'info'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"></circle><path d="M10 9v5M10 6.25v.5"></path></svg>',
 	'arrow'   => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13.5M11.5 5l5 5-5 5"></path></svg>',
@@ -121,9 +120,6 @@ endforeach;
 	<div class="nt-story">
 		<div class="nt-bar">
 			<p class="type-brand-label nt-maker"><a href="<?php echo esc_url( afoideli_url( $afoideli_tp_m['brand']['path'] ) ); ?>"><?php echo esc_html( $afoideli_tp_m['brand']['name'] ); ?></a><?php echo null !== $afoideli_tp_m['category'] ? ' · ' . esc_html( $afoideli_tp_m['category']['name'] ) : ''; ?></p>
-			<button type="button" class="ad-btn ad-btn--secondary nt-save" data-afd="SaveToggle" data-afd-i="0" aria-pressed="false" hidden>
-				<?php echo $afoideli_tp_icons['save']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $afoideli_tp_l['save'] ); ?></span><span class="nt-add"><?php echo esc_html( $afoideli_tp_l['save_short'] ); ?></span><span class="nt-kept"><?php echo esc_html( $afoideli_tp_l['saved'] ); ?></span>
-			</button>
 		</div>
 		<h1 class="type-h1" id="collection-title"><?php echo esc_html( $afoideli_tp_m['name'] ); ?></h1>
 <?php if ( '' !== $afoideli_tp_m['summary'] ) : ?>
@@ -156,12 +152,11 @@ endforeach;
 			</fieldset>
 		</section>
 <?php endif; ?>
-		<div class="nt-bar nt-actions">
 <?php if ( array() !== $afoideli_tp_m['models'] ) : ?>
+		<div class="nt-bar nt-actions">
 			<a class="ad-btn ad-btn--primary" href="#products"><span><span class="nt-verb"><?php echo esc_html( $afoideli_tp_l['explore'] ); ?></span><?php echo esc_html( $afoideli_tp_l['models_word'] ); ?> (<span class="nt-total"><?php echo esc_html( (string) $afoideli_tp_m['count'] ); ?></span>)</span></a>
-<?php endif; ?>
-			<a class="ad-arrowlink nt-ask" href="#enquiry"><?php echo esc_html( $afoideli_tp_l['ask'] ); ?></a>
 		</div>
+<?php endif; ?>
 	</div>
 </div>
 <?php if ( array() !== $afoideli_tp_m['nav'] ) : ?>
@@ -172,7 +167,7 @@ endforeach;
 </nav>
 <?php endif; ?>
 <?php if ( array() !== $afoideli_tp_m['models'] ) : ?>
-<section id="products" class="shell nt-catalogue" aria-labelledby="products-title">
+<section id="products" class="shell nt-catalogue" aria-labelledby="products-title" data-card-sizes="auto, <?php echo esc_attr( $afoideli_tp_sizes['card'] ); ?>">
 	<div class="nt-bar nt-heading">
 		<h2 class="type-h2" id="products-title"><?php echo esc_html( $afoideli_tp_l['models'] ); ?> <span class="nt-total ad-tech"><?php echo esc_html( (string) $afoideli_tp_m['count'] ); ?></span></h2>
 		<label class="nt-search" hidden>
@@ -270,7 +265,15 @@ endforeach;
 								<thead><tr><th scope="col"><?php echo esc_html( $afoideli_tp_l['finish'] ); ?></th><th scope="col"><?php echo esc_html( $afoideli_tp_item['code_head'] ); ?></th></tr></thead>
 								<tbody>
 					<?php foreach ( $afoideli_tp_item['finishes'] as $afoideli_tp_option ) : ?>
-									<tr data-finish="<?php echo esc_attr( $afoideli_tp_option['id'] ); ?>"><th scope="row"><?php echo esc_html( $afoideli_tp_option['name'] ); ?></th><td><?php echo esc_html( $afoideli_tp_option['code'] ); ?></td></tr>
+									<tr data-finish="<?php echo esc_attr( $afoideli_tp_option['id'] ); ?>"<?php
+									$afoideli_tp_variant = $afoideli_tp_option['photo'];
+									if ( null !== $afoideli_tp_variant ) {
+										echo ' data-photo="' . esc_url( $afoideli_tp_variant['url'] ) . '"';
+										echo afoideli_family_srcset_data( 'photo-srcset', $afoideli_tp_variant['url'], $afoideli_tp_variant['width'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+										echo ' data-width="' . esc_attr( (string) $afoideli_tp_variant['width'] ) . '" data-height="' . esc_attr( (string) $afoideli_tp_variant['height'] ) . '"';
+										echo ' data-alt="' . esc_attr( $afoideli_tp_variant['alt'] ) . '"';
+									}
+									?>><th scope="row"><?php echo esc_html( $afoideli_tp_option['name'] ); ?></th><td><?php echo esc_html( $afoideli_tp_option['code'] ); ?></td></tr>
 					<?php endforeach; ?>
 								</tbody>
 							</table>

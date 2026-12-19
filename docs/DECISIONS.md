@@ -9,6 +9,41 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-126 · 2026-12-19 · Keep the selected finish consistent across pictures, saves and enquiries
+
+For PR #73 the owner asked to “retain all the changes from both PRs, run + lock and leave it ready for me to merge.”
+Apply D-121 together with D-124 and D-125 in both languages. The owner retains the merge.
+
+- When a tap finish changes, its photograph, responsive image choices, dimensions, description, link and saved selection must agree. Clearing the choice restores the original card. Only use cleared images. Enlarged and comparison views use the original file.
+- A saved tile article keeps the article photograph and the colour swatch separately. The saved swatch is a URL string. A missing swatch leaves the sample list empty.
+- Sanitary finishes identify the part they configure. Keep the responsive chip and the linked partial selection together. Search keeps responsive images for both types of results and saves only products.
+- In the enquiry form, arrow keys move between request types. Space confirms the checked option even when the browser emits no click.
+- The retirement dry run lists every proposed type and ID for comparison with the removed records. It makes no changes. The limit on actual retirements still applies.
+
+## D-125 · 2026-12-19 · Save and enquire about products, browse collections
+
+The owner marked six screenshots on PR #73 and asked to “remove the + from collections in general” and “keep inquiries for specific products”. He also asked to “remove gradone or such type of special pieces from tiles, make it a scraping rule as well”. His scope includes desktop. Apply these rules to both languages at every width, including search, later batches, older templates and new families. This updates D-124 and earlier family rules wherever they conflict.
+
+- Keep both browsing tabs without numeric badges. Keep the saved list count, filters, pagination and useful colour and size information. Collection cards and headers lead to products. Only specific products, configurations and tile articles can enter a list or be attached as items.
+- Remove the visible About chips from forms. Keep the chosen product details in the request, including the article code and finish when known. Attach a saved list and its room names only on an explicit list request. Keep general contact, appointments and requests for identified documents available.
+- Show labelled facts in the collection introduction and keep the technical information in its own section. Remove the repeated selection line and advice beneath the tile table. Mark the chosen row, announce changes to assistive technology and keep both article actions.
+- Skip steps, corner steps, skirting, edge profiles and comparable installation pieces when collecting and compiling tiles. Check the records before publishing and preserve raw supplier evidence. Keep field tiles, decors, mosaics and genuine small formats. Retire 194 products in 88 collections and redirect their 388 Greek and English paths to the matching collections.
+
+For an existing WordPress import, run `wp afd import` and inspect `wp afd retire --dry-run --max=194`. Reconcile the proposed retirements against this change before running `wp afd retire --max=194`, then run `wp afd verify`. A fresh import has no old records to retire. The private browsing preview has sending disabled.
+
+## D-124 · 2026-12-19 · A shorter path from browsing to a project enquiry
+
+The owner approved the site-wide changes and removals. “Ok lets go ahead with all of these site wide, including the removals. Run + lock, create a PR and refresh the preview so i can browse the changes.” The build and locks go together for his review. The merge stays with him.
+
+This amends the presentation and interaction rules in D-115, D-119, D-120, D-122 and D-123 and the corresponding family locks. Keep the approved publishing rules, existing catalogue records, stable links and list identities.
+
+- Remove the moving brand strip, repeated descriptions and calls to action, and controls that offer no meaningful choice. Keep every brand accessible from the directory. Use an editorial introduction for a category with little to show. Keep the signature plus for saving. Use chevrons for disclosure and grid icons for card sizes.
+- Let a visitor move between collection photography and individual products using the existing tabs. Remember the choice in the tab session. Make filter selections linkable with the language and browser history intact. Only use documented pictures.
+- Keep the selected variant, reference, dimensions and constraints in view where known. Put secondary specifications in accessible disclosures. Carry choices into the page, the saved item and the enquiry. Preserve incomplete choices as incomplete.
+- Support room or project groups in the local list. A share link contains a read-only snapshot with numbered groups. The group names are included with a direct enquiry when the visitor chooses to send them. Keep one editable request summary on a preselected form.
+
+See `docs/design/pages/FRAME.md` and the affected page specifications for details. Run the normal `wp afd import` and `wp afd verify` when deploying this build to WordPress to regenerate the affected listing indexes. The private preview is a separate snapshot with sending disabled.
+
 ## D-123 · 2026-12-19 · Catalogue visibility and saved selections
 
 The owner asked for the visibility changes across the site. “Ok lets go ahead with all of these site wide. Run + lock, create a PR and refresh the preview so i can browse the changes.” The build and locks go together for his review. The merge stays with him.

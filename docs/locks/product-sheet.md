@@ -1,7 +1,7 @@
 # Lock: Product sheet, tile products
 
 This family draws the page of every product whose record's `category`, or else its collection's, is `tiles`, in Greek
-and in English (D-041): a decor, a step, a skirting board, a mosaic, a special piece. It was designed and built on
+and in English (D-041): a tile, a decor or a mosaic. It was designed and built on
 Florim SensiTerre's Modulo listello. Products of other categories are not this family's: a tap product's sheet is
 designed anew (D-040).
 
@@ -31,6 +31,11 @@ None is decided in his words, and each stays his to change: by a new decision, t
 
 ## 1. What to collect
 
+**Scope (D-125).** Screen every maker's rows and standalone products before publication. Exclude stair
+treads (Gradone, Gradino), their left and right corners, skirting (Battiscopa), coping, edge profiles and
+L-shaped finishing pieces. Use the documented type and name. A narrow format alone does not disqualify a
+decor, listello or mosaic. This removes 194 of the original 551 products.
+
 For every later tile product. A collector reads this before opening a maker's site. The data file lists the paths:
 "The collector writes" is a path of `data/collected.json` (`collected:`), "The sidecar decides" a path of
 `data/site.json` (`sidecar:`).
@@ -38,13 +43,13 @@ For every later tile product. A collector reads this before opening a maker's si
 A tile product reaches the records by one of two roads, and the collection's collector chooses by how the maker prints
 it:
 
-- **Decor rows** (the pilot, and about 509 of the 551): the maker prints the decors and special pieces as rows of the
+- **Decor rows** (the pilot): the maker prints decors or mosaics as rows of the
   collection, one row per article, each with its code. The collector writes each row in `collection.decors[]`; the
   sidecar's `decorProducts` names the row's key that groups rows into products (`by`, such as `family`), the type of
   each product in both languages, the image mode and the proof that each row's photograph shows that row
   (`scripts/lib/digest/decor-products.ts`). Each group is one product record, and each row one finish of it: the
   collection's colour its name prints as whole words, coded as printed.
-- **Products** (about 42): the maker prints each piece on a page of its own. The collector writes it in `products[]`;
+- **Products**: the maker prints each piece on a page of its own. The collector writes it in `products[]`;
   the sidecar's `products` maps its printed spec labels (`products.specs`), its type, summary and pictures by item
   (`products.items`), and the groups its finishes are printed in (`products.finishGroups`).
 
@@ -54,8 +59,8 @@ it:
 | --- | --- | --- | --- | --- | --- | --- |
 | Name and maker | `name`, `brand` | The row's family or the product's title; the maker's name | `collection.decors[]` (the key `by` names), or `products[].name` | `decorProducts.by` | Yes | Not published |
 | Collection | `collection` | The collection the row or page belongs to | (the collection collected) | – | Yes | Not published |
-| Type | `type.el`, `type.en` | The product's type line («Listel», «Step», «Skirting Board») | `products[].type` | `decorProducts.types`, or `products.items.*.type` | Yes | Not published |
-| One sentence | `summary` | The product's own description | `products[].description` | `products.items.*.summary` | No | Left out; the record's `unknown` says so (542 of 551 today) |
+| Type | `type.el`, `type.en` | The product's type line («Decor», «Mosaic») | `products[].type` | `decorProducts.types`, or `products.items.*.type` | Yes | Not published |
+| One sentence | `summary` | The product's own description | `products[].description` | `products.items.*.summary` | No | Left out when recorded as unknown |
 | Finishes and their codes | `finishes[]`, `formats[].codes` | The decor rows' colour and code; the product's colour list with an article code each | `collection.decors[].name`, `.code`; `products[].finishes[].name`, `.code` | – | No | No chooser; the model once. A finish without a code: no code shown, no `?cod=` |
 | A finish's surface | `finishes[].group` | The surface each decor row prints; the headings a product's finishes stand under | `collection.decors[].surface`; `products[].finishGroups[].heading` | `products.finishGroups.headings` | No | No surface under the name |
 | Size and thickness | `formats[].format`, `.thickness` | The decor row; the product's specs | `collection.decors[].size`, `.thickness`; `products[].specs[]` | `products.specs` | No | The column is left out. A thickness not printed stays unknown |
@@ -102,14 +107,23 @@ this family also:
 
 ## 2. How the page is laid out
 
+**Product choices (D-125).** Publish individual tiles, mosaics and decors. Exclude steps, corners, skirtings and shaped edge pieces at
+source, including Gradone and Battiscopa. Keep Save and requests tied to the chosen product or article.
+Show the selection once at its control and carry the verified choice into the request without visible chips.
+
+**Catalogue update (D-124).** Show the model, documented dimensions, reference, choices and use restrictions
+once. Keep supplier details in a keyboard-accessible disclosure with an anchor. Carry the selected article into
+the list and the editable enquiry. The shared rules in `docs/design/pages/FRAME.md` and this update govern any
+differences below.
+
 **Visibility update (D-123).** For each finish show the official sample when present, then the documented
 photograph of that article, then a readable text choice. Retain the checked state, accessible name and article
 code through changes and reloads. Keep the phone selection readable and link back to the exact saved code. The
 shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
 
-**Interaction update (D-122).** On phones use the frame's action row. Show the selected colour and code with Save and the existing sample or
-enquiry action. A change of code updates the row, the saved item and the request together. A missing picture
-does not invalidate a saved item. Keep copy and file links in the sheet.
+**Interaction update (D-122).** On phones use the frame's action row. Show the colour and code at the selector.
+Use the current code for Save and the sample or enquiry action. A missing picture does not invalidate a saved
+item. Keep copy and file links in the sheet.
 
 One template draws every page of this family. Its files, in the data file's `layout.files`:
 
@@ -218,7 +232,7 @@ the sparse records of the specification looked at in Chrome.
 | Output | Rule for this family | Built from | State |
 | --- | --- | --- | --- |
 | Title | `{Name} · {Collection} · {Brand} · Αφοί Δελή`, in English `· Afoi Deli`; `seo.title` replaces it (no tile product has one) | `name`, the collection's and the brand's `name`, `seo.title` | Verified on the 1,102 pages. The owner has not answered the pattern in words: open question 8, D-044, D-047 |
-| Description | `summary` where the record has one (9 of 551); else a line of what the page shows, «Modulo listello · Διακοσμητικό · SensiTerre · Florim. 30x30 · 9 mm · Ματ. Χρώματα: Rosato, Mattone, Amaranto, Carbone.»; `seo.description` replaces it | `summary`, `name`, `type`, the facts' rows, the finishes' names | Verified: a description on every one of the 1,102 pages. Not answered in words (D-044) |
+| Description | `summary` where the record has one; else a line of what the page shows, «Modulo listello · Διακοσμητικό · SensiTerre · Florim. 30x30 · 9 mm · Ματ. Χρώματα: Rosato, Mattone, Amaranto, Carbone.»; `seo.description` replaces it | `summary`, `name`, `type`, the facts' rows, the finishes' names | Verified: a description on every one of the 1,102 pages. Not answered in words (D-044) |
 | The one h1 and the headings under it | `h1` the name; `h2` «Χρώματα και κωδικοί» (hidden); `h2` «Στον χώρο» with a room; the band's `h2`; in the HTML before any script | `name`, the fields of each section | Verified: one `h1` on each of the 1,102 pages |
 | Canonical address and the page's other language | The page's own address without a query, also with `?cod=`; `hreflang` `el`, `en` and `x-default` (the Greek), for each language with a published page | `slug`, the record's published pages | Verified on the 1,102 pages |
 | Indexing and the sitemap | `noindex, nofollow` (robots meta and `X-Robots-Tag`) unless the theme's stage is `production` and the record is `published` with no `flags`. Selections (`?cod=`) never in the sitemap. In the sitemap: published tile products, both languages, no query | `status`, `flags`; the theme's stage (`afoideli_stage()`) | `noindex` verified on the 1,102 pages at the stage `review`. The production case has not been seen; which setting decides is open question 18. Sitemap decided: it does not exist yet |

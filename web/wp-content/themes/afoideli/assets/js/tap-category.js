@@ -57,16 +57,11 @@
     const bottom = one(`.tcat-bottom[data-kind="${kind}"]`, panel);
     return {
       kind, panel, bottom, grid: one(".ad-grid", panel), link: one(".ad-btn", bottom), shown: one(".ad-caption", bottom),
-      of: bottom.dataset.of || "", cards: [], total: Number(one("span", tabs[i]).textContent) || 0, start: 0, filling: null
+      of: bottom.dataset.of || "", cards: [], total: Number(panel.dataset.total) || 0,
+      start: Number(panel.dataset.offset) || 0, filling: null
     };
   });
   const [collections, products] = lists;
-  // A page of a later list (…/products/page/2/) starts where its address says.
-  lists.forEach(list => {
-    const caption = parseInt(list.shown.textContent, 10);
-    const held = all("article", list.grid).length;
-    list.start = Number.isFinite(caption) ? Math.max(0, caption - held) : 0;
-  });
 
   const isOn = button => button.getAttribute("aria-pressed") === "true";
   const tabFocus = () => tabs[view].focus();
@@ -286,11 +281,10 @@
   }
 
   function render() {
-    const counts = lists.map(list => list.total);
+    const total = lists[view].total;
     tabs.forEach((tab, i) => {
       tab.setAttribute("aria-selected", String(view === i));
       tab.tabIndex = view === i ? 0 : -1;
-      tab.querySelector("span").textContent = counts[i];
       panels[i].hidden = i !== view;
     });
     showProducts();
@@ -300,8 +294,8 @@
     unassigned.hidden = view !== 0 || collections.total > 0 || !products.total;
     count.textContent = [
       ...[...chips.children].map(node => node.textContent),
-      tabs[view].firstChild.textContent.trim() + " " + counts[view],
-      ...(!counts[view] ? [(products.total ? unassigned : empty).firstChild.textContent.trim()] : [])
+      tabs[view].textContent + " " + total,
+      ...(!total ? [(products.total ? unassigned : empty).firstChild.textContent.trim()] : [])
     ].join(" · ");
     remember();
   }
@@ -414,6 +408,7 @@
     panels[i].querySelector("h2").classList.add("ad-sr");
     tab.addEventListener("click", () => {
       view = i;
+      client.prefer(lists[i].kind);
       render();
     });
     tab.addEventListener("keydown", event => {
@@ -511,11 +506,19 @@
       collections: collections.cards.length,
       filtered,
       y: window.scrollY
-    });
+    }, selection(), lists[view].kind);
   }
 
   // Back from a card's page, or a reload: the selection, the view and the opened rows of this history entry.
-  async function restore(saved) {
+  async function restore(saved, fresh) {
+    if (fresh) {
+      const selected = saved.chosen;
+      saved.view = lists.findIndex(list => list.kind === saved.view);
+      saved.uses = uses.filter(button => selected.use?.some(([id]) => id === button.dataset.choice)).map(button => button.dataset.use);
+      saved.makers = selected.maker?.map(([id]) => id);
+      saved.set = selected.set?.[0];
+      saved.facets = selected;
+    }
     for (const button of uses) button.setAttribute("aria-pressed", String((saved.uses || []).includes(button.dataset.use)));
     for (const box of brands) box.checked = (saved.makers || []).includes(box.value);
     if (series && Array.isArray(saved.set)) {
@@ -553,13 +556,9 @@
   }
 
   root.classList.add("is-ready");
-  const saved = client.load();
-  if (saved) {
-    try { history.scrollRestoration = "manual"; } catch { /* The browser places the page itself. */ }
-    restore(saved);
-  } else {
+  client.start(["use", "maker", "set", ...Object.keys(picks)], lists.map(list => list.kind), restore, () => {
     drawChips();
     render();
-  }
+  }, () => { count.textContent = failed; });
   addEventListener("pagehide", remember);
 })();

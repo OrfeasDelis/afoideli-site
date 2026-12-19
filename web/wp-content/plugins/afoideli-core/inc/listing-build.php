@@ -211,6 +211,7 @@ final class Afoideli_Listing_Builder {
 		$held    = array();
 		$sampled = array();
 		$keys    = array();
+		$paired  = array();
 		$grouped = array();
 		$items   = array();
 		$count   = 0;
@@ -221,6 +222,7 @@ final class Afoideli_Listing_Builder {
 
 		foreach ( $definition['kinds'] as $kind => $type ) {
 			foreach ( $this->source->records( $type ) as $uid => $record ) {
+				$translations = array();
 				foreach ( $langs as $lang ) {
 					if ( ! $this->source->published( $type, $uid, $lang ) ) {
 						continue;
@@ -231,6 +233,18 @@ final class Afoideli_Listing_Builder {
 					}
 					$this->check_projection( $family, $kind, $uid, $projected, $facets );
 					++$count;
+					// Translated keys may differ (e.g. tap types). Match only values of the same
+					// source field on the same record, never the positions of two sorted lists.
+					foreach ( $projected['translations'] ?? array() as $facet => $tokens ) {
+						foreach ( $tokens as $token => $local ) {
+							$other = $translations[ $facet ][ $token ] ?? null;
+							if ( null !== $other ) {
+								$paired[ $lang ][ $facet ][ $local ][ $other ] = true;
+								$paired[ 'el' === $lang ? 'en' : 'el' ][ $facet ][ $other ][ $local ] = true;
+							}
+							$translations[ $facet ][ $token ] = $local;
+						}
+					}
 					$item_rows = array();
 					foreach ( array_values( (array) $projected['rows'] ) as $row_no => $row ) {
 						foreach ( $row as $facet => $values ) {
@@ -404,10 +418,35 @@ final class Afoideli_Listing_Builder {
 						}
 					);
 					$offered[ $facet ] = count( $list ) >= (int) ( $settings['offer_min'] ?? 2 ) ? count( $list ) : 0;
+					$category = 'category' === $definition['page_type'];
+					// If every option keeps every candidate, the group can never narrow either grid.
+					$eligible = array_sum( array_diff_key( $kinds, $definition['through'] ?? array() ) );
+					if ( $category && $list && min( array_column( $list, 'n' ) ) >= $eligible && 'set' !== $facet ) {
+						$offered[ $facet ] = 0;
+					}
 					foreach ( $list as $ord => $entry ) {
 						// A group in `group` order, or one that says it is `grouped`, keeps each choice's group with its words.
 						$label     = 'group' === ( $settings['order'] ?? 'text' ) || ! empty( $settings['grouped'] ) ? $entry['group'] . AFOIDELI_LISTING_GROUP_MARK . $entry['text'] : $entry['text'];
 						$choices[] = array( (int) $settings['id'], $entry['choice'], $ord + 1, $entry['n'], $label, afoideli_listing_term( $definition, $entry['text'] ), $entry['sample'] );
+						// Actual facet ids are 1..255. Reserve zero for the language index, keyed
+						// by the same choice id. These rows retire atomically with the listing.
+						if ( $category && $offered[ $facet ] && count( $langs ) > 1 ) {
+							$other = 'el' === $lang ? 'en' : 'el';
+							$key   = $entry['key'];
+							$pair  = $paired[ $lang ][ $facet ][ $key ] ?? array();
+							$names = $pair ? array_keys( $pair ) : ( $settings['translations'][ $lang ][ $key ] ?? array( $key ) );
+							$ids_in_other = array();
+							foreach ( $names as $name ) {
+								$id = afoideli_listing_choice_id( $family, $other, $facet, (string) $name );
+								if ( isset( $keys[ $other ][ $facet ][ $id ] ) ) {
+									$ids_in_other[] = $id;
+								}
+							}
+							$links = implode( ',', $ids_in_other );
+							if ( '' !== $links && strlen( $links ) <= 191 ) {
+								$choices[] = array( 0, $entry['choice'], (int) $settings['id'], 0, $links, '', '' );
+							}
+						}
 					}
 				}
 

@@ -2,9 +2,9 @@
   "id": "sanitary-collection",
   "title": "Sanitary collection page",
   "state": "locked",
-  "version": 6,
+  "version": 9,
   "lockedOn": "2026-12-16",
-  "decision": "D-121",
+  "decision": "D-126",
   "specification": "docs/design/pages/SANITARY_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -158,12 +158,17 @@
     "onDemand": [
       "the cards, count and possible finishes of a selection: installation, finish, code",
       "the rest of a list, at most 48 a request",
-      "every sanitary collection and maker, and those that hold the selection"
+      "every sanitary collection and maker, and those that hold the selection",
+      "the indexed results for a restored or shared selection"
     ],
     "tests": [
       "tests/php/sanitary-collection.test.php",
       "tests/wp/suites/sanitary-collection.mjs",
-      "tests/browser/phone-filter.mjs"
+      "tests/browser/phone-filter.mjs",
+      "tests/browser/filters-share.mjs",
+      "tests/browser/shortlist.mjs",
+      "tests/browser/enquiries.mjs",
+      "tests/browser/selection-flow.mjs"
     ]
   },
   "listing": {
@@ -221,14 +226,14 @@
     }
   },
   "pins": {
-    "docs/locks/sanitary-collection.md": "fc22850d15cdd940c8c85a384fc8633e77ee70a3cba7486b24da166dfc26eb5f",
-    "docs/design/pages/SANITARY_COLLECTION.md": "9c4f121da830e9252ac3916601d4b301568d6fcf8c2fe97d822856df1c431cca",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-collection.php": "d8d94a2bd71d77ce218baa3e06d87c29e8ab5cfaf93b78ecd0da7b9822dba512",
-    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "66b6bdf4ae4276ec6fb825a64cd8c3f2becb4d220e9c33f56996de5a8e16ad58",
-    "web/wp-content/themes/afoideli/views/sanitary-collection.php": "794a7be993f394a766f93c3fb5a24a079c51d63a7b5e090f1fc3ae7bda9582cf",
-    "web/wp-content/themes/afoideli/views/sanitary-collection-card.php": "701d013efc0cf29940972e58689f41d0cfb3305dc6eab2edf1e8478ddbeceeeb",
-    "web/wp-content/themes/afoideli/assets/css/sanitary-collection.css": "861bf58cf3510832a037adf2a881c179432249ff0750b622fac4876ddecb5e69",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js": "fd745cdbfa1d1ae9e1c99f56a10a75534fc6811b61f0780557747423c33c6165"
+    "docs/locks/sanitary-collection.md": "5f9c5d50d7734d9a9e895a4403d0ca28c142b94bf062947eca55369d506a1f01",
+    "docs/design/pages/SANITARY_COLLECTION.md": "afda0dc9543a626d5960320891814950411c9734d11aa5e18f868846299c4f5f",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-collection.php": "5efb63d8aedf6ca854d6b432de8462e87721ac5ef015240f7dcc29c85b105c8b",
+    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "579ee5256706f76ae1308743283d0985a64af9f59e8ee73710dd2ffc7d3d16f4",
+    "web/wp-content/themes/afoideli/views/sanitary-collection.php": "8f1af653625dbcc4f6f37277bd3af329b78c565bc81929c12db457de40a8cbe3",
+    "web/wp-content/themes/afoideli/views/sanitary-collection-card.php": "e4d164cb2e7bb9afb6b5cc37ccf8d758ea697506cdcdf3334f117dd4a433ce1b",
+    "web/wp-content/themes/afoideli/assets/css/sanitary-collection.css": "3f509850b479f65f81b48fb5c54fdce628468606c90b9e819b048ed7b038e14c",
+    "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js": "43b8d1cf412cb2a17027f1616ec3271dc0817725bf793e367d830d8562be48c4"
   },
   "history": [
     {
@@ -264,8 +269,26 @@
     {
       "version": 6,
       "date": "2026-12-19",
+      "decision": "D-124",
+      "note": "Carry compatible choices and omit redundant selectors"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-19",
+      "decision": "D-125",
+      "note": "Browse the range without collection actions or an automatic attachment."
+    },
+    {
+      "version": 8,
+      "date": "2026-12-19",
       "decision": "D-121",
       "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
+    },
+    {
+      "version": 9,
+      "date": "2026-12-19",
+      "decision": "D-126",
+      "note": "Keep the configured part and responsive finish chip together"
     }
   ]
 }

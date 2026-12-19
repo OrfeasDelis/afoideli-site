@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 4,
+  "version": 7,
   "lockedOn": "2026-12-18",
-  "decision": "D-123",
+  "decision": "D-126",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -23,7 +23,20 @@
       "web/wp-content/themes/afoideli/assets/css/catalogue.css",
       "web/wp-content/themes/afoideli/inc/pack.php",
       "web/wp-content/themes/afoideli/inc/enqueue.php",
-      "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js"
+      "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js",
+      "web/wp-content/plugins/afoideli-core/inc/listing/values.php",
+      "web/wp-content/plugins/afoideli-core/inc/listing-build.php",
+      "web/wp-content/plugins/afoideli-core/inc/listing.php",
+      "web/wp-content/themes/afoideli/assets/css/enquiries.css",
+      "web/wp-content/themes/afoideli/assets/css/legacy-catalogue.css",
+      "web/wp-content/themes/afoideli/assets/js/enquiry-form.js",
+      "web/wp-content/themes/afoideli/assets/js/listing.js",
+      "web/wp-content/themes/afoideli/inc/enquiry/mail.php",
+      "web/wp-content/themes/afoideli/inc/enquiry/rules.php",
+      "web/wp-content/themes/afoideli/inc/enquiry/site.php",
+      "web/wp-content/themes/afoideli/views/enquiry-band.php",
+      "web/wp-content/themes/afoideli/assets/css/contact.css",
+      "web/wp-content/themes/afoideli/inc/router.php"
     ],
     "slots": []
   },
@@ -39,11 +52,13 @@
       "the footer with every category, library page and showroom as plain links, the drawer and the toast",
       "the config's address of the menu's data",
       "on the home: its five sections, its islands, the first opener photograph with srcset and fetchpriority high, preloaded by imagesrcset",
-      "on category pages, the showroom invitation from site settings in the page language"
+      "on category pages, the showroom invitation from site settings in the page language",
+      "up to six featured brands on the home page and access to the full brand directory"
     ],
     "onDemand": [
       "the menu's data and the enquiry contacts, from GET /wp-json/afd/v1/frame, once, when the menu is first opened",
-      "on the home: every other picture, lazily; no brand logo is preloaded"
+      "on the home: every other picture, lazily; no brand logo is preloaded",
+      "locally saved configurations, groups and the read-only view of a shared list"
     ],
     "tests": [
       "tests/wp/suites/frame.mjs",
@@ -51,27 +66,44 @@
       "tests/wp/suites/home.mjs",
       "tests/content/home-navigation.test.ts",
       "tests/content/theme-pictures.test.ts",
-      "tests/browser/mobile.mjs"
+      "tests/browser/mobile.mjs",
+      "tests/php/enquiry.test.php",
+      "tests/browser/filters-share.mjs",
+      "tests/browser/shortlist.mjs",
+      "tests/browser/enquiries.mjs"
     ]
   },
   "pins": {
-    "docs/locks/frame.md": "97bc93abd132aaa38b7d018fb51f2c47f26231f082dfd44f5b1a557e9335dea1",
-    "docs/design/pages/FRAME.md": "143af65400046c7a43f60f777a0f8111855649711a091ec56d1e76358bab69d9",
-    "web/wp-content/themes/afoideli/views/frame-header.php": "0f1d29d931cd1f1b18900a73ec3d6e110a188f48652bd43a7f9c4577b7d201c6",
-    "web/wp-content/themes/afoideli/views/frame-footer.php": "03b6392af1a7d8f51e97dc71b83a32eed55e5431526c956becd23de82f433954",
+    "docs/locks/frame.md": "164de7790172d402150eaae006dd6d857cd25307894cb82cce511ac9cd2828a1",
+    "docs/design/pages/FRAME.md": "0248c7ea2d213fa626c8bb209e2e779c232fd77c8f358c6c0536134b052a907c",
+    "web/wp-content/themes/afoideli/views/frame-header.php": "6b55096a3fba60619d7ae1b3ce99e283cd09641251c067c4f3bf7e94e6634f42",
+    "web/wp-content/themes/afoideli/views/frame-footer.php": "a8f806bd0d0da3ab0110a54b129f49a605c27e7e9f73a4a8baf6efa3d7fd5188",
     "web/wp-content/themes/afoideli/inc/frame.php": "37e36f3df00169bbfbf75a008762e96fac8bcd69a7ca8d9793f3fc19b0b6113f",
-    "web/wp-content/themes/afoideli/assets/css/menu.css": "8f93637f89e2015dc9da410a9f740c50e1e5b51727fcf33b63ed315ef4a70262",
-    "web/wp-content/themes/afoideli/assets/js/core.js": "f56dd038ffed7e6576da385a85ca12d2a85100338f29e936b72fdfc7092de862",
+    "web/wp-content/themes/afoideli/assets/css/menu.css": "8e75f1443d9c783675a9418275103d453637b63575bd74c02b5aa252af9aba8d",
+    "web/wp-content/themes/afoideli/assets/js/core.js": "d359528c1f9673adcbb66cdad587204b21c1ce1dd39e6d265539657b0f44931e",
     "web/wp-content/plugins/afoideli-core/inc/frame.php": "b9a9f7a847928eaa2eb937530964d78a92984cda551bda60edad4d6a85e91b07",
     "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "47651181acae31bae09e908d4ea477cd81ec1af2ae35ca819967f4df99f7b335",
-    "web/wp-content/themes/afoideli/views/home.php": "1f6f3d5268b8a5b19e370426c5e161a26aad8339f18362936cbe72a5927b6340",
-    "web/wp-content/themes/afoideli/inc/home.php": "6d4fb94223098f9702cc1c5dd370144a21208b953e2a7d2a1ba61873fb73c422",
-    "web/wp-content/themes/afoideli/assets/css/home.css": "00a3c4848815a12ca3a73242fb0f17cf51ecf04fa98e2406430387ed85e9144a",
-    "web/wp-content/themes/afoideli/assets/js/home.js": "b85e085ee7e5b891056e074816c21c6e8438cba87c0bc51483b9433e1e1d7208",
-    "web/wp-content/themes/afoideli/assets/css/catalogue.css": "31059086e91b1b59a34581c566f31f814b4e29560023e50ba9827671b7e5ec5a",
-    "web/wp-content/themes/afoideli/inc/pack.php": "656ed4ade77efaa9716c7eda7494ae7d27d93f9dd1d957772c4d232b80c1fd90",
-    "web/wp-content/themes/afoideli/inc/enqueue.php": "b8028334efa4f027b5f0f320642e2427ceddf8f44f0567734b5d061e77d3b213",
-    "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "e70511eb5f6fbbe3b16e92b267923b1b2365db4df4575a79d14f09be893da73a"
+    "web/wp-content/themes/afoideli/views/home.php": "00b1c956bd152f810f443d87e4992a61a2404bd3eed05e02b9e6c0e412db36bf",
+    "web/wp-content/themes/afoideli/inc/home.php": "bf2f6c76bada8c193c03f45396012e7d10b1c853ab2c85211df767dda75c2fcf",
+    "web/wp-content/themes/afoideli/assets/css/home.css": "d28ef1c68f4084b78a3d8d11edc47d7d0aebc2de549aab576cc45655e831b292",
+    "web/wp-content/themes/afoideli/assets/js/home.js": "c3dd694a8aced1c957a1894e261fb137741e9f0a47c9c55a5cdefc1d0a275c12",
+    "web/wp-content/themes/afoideli/assets/css/catalogue.css": "46c8874ba845f4ada5f387016f81242dccfd1d21bd4479e0a1475abeb4479f03",
+    "web/wp-content/themes/afoideli/inc/pack.php": "04c21e158c5a5f81992f29d5bad196dcce4495e594265d8efb97e7caa903f26f",
+    "web/wp-content/themes/afoideli/inc/enqueue.php": "d6d3c85c155212398f4c80ca9a4b7ded88e4e9b0cf22c3acd0d58f8a8094d92a",
+    "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "16cd63f749eda4b717057d4d7b871f9843dba0f8028c40d4efc1028afc98dd07",
+    "web/wp-content/plugins/afoideli-core/inc/listing/values.php": "097c8660981f258857b8e2c7c7215af9c398d2163fab124b94895946fd2f07b3",
+    "web/wp-content/plugins/afoideli-core/inc/listing-build.php": "d22673477a4b11771e54fee81062fcda4820827227e98fc268e7a536be4c224b",
+    "web/wp-content/plugins/afoideli-core/inc/listing.php": "5e19b90843e8c1e5d60a3cdac9b7fd1b16d8fed92247d14199e981afc1210b85",
+    "web/wp-content/themes/afoideli/assets/css/enquiries.css": "819c03d2e06e75bef03b49ef38713faad4a1a996e152ad85bb2372ece249aeb3",
+    "web/wp-content/themes/afoideli/assets/css/legacy-catalogue.css": "8e08fd3975e167bd744004f42c8dca289634b6294d4edcf53f1b10666fe71727",
+    "web/wp-content/themes/afoideli/assets/js/enquiry-form.js": "585249c2fc9aa4ba6652e663814cdadadcec4410993f8edc1b1116c273741786",
+    "web/wp-content/themes/afoideli/assets/js/listing.js": "de74f8620e632ed2ac63db09cd96adb1af09ce315b3c8ab058747d7eeb167dac",
+    "web/wp-content/themes/afoideli/inc/enquiry/mail.php": "d12adadba63213effb80f8a5920bc5ab59af9ab3a3b7f891defe1fc08fb3e7bf",
+    "web/wp-content/themes/afoideli/inc/enquiry/rules.php": "3b65bb04eea66695fc47c6566e92911a42e1ed5b3f9e60ed929369ccff5ee33e",
+    "web/wp-content/themes/afoideli/inc/enquiry/site.php": "8a2b41fe2af02415d8d5c2b0fd7227b376a1de2e96f76dde001f42e2a7d2d4a9",
+    "web/wp-content/themes/afoideli/views/enquiry-band.php": "87ee62b62fe4405afd52ee1f779a10fc5a82590645f6d194467b87d1ae405cc6",
+    "web/wp-content/themes/afoideli/assets/css/contact.css": "324c6adb9ea5138177f01c15712aaa814963aa2db1cc466e3fa3a62300cd9096",
+    "web/wp-content/themes/afoideli/inc/router.php": "7a4606ad45b4429270f034feab6d609e7cb7a87405bad2d60bdf02ec43eb2118"
   },
   "history": [
     {
@@ -97,6 +129,24 @@
       "date": "2026-12-19",
       "decision": "D-123",
       "note": "Catalogue hierarchy, category assistance and saved-list feedback"
+    },
+    {
+      "version": 5,
+      "date": "2026-12-19",
+      "decision": "D-124",
+      "note": "Simpler navigation, home, catalogue controls, grouped saves and enquiries"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-19",
+      "decision": "D-125",
+      "note": "Keep list entries and request attachments product-specific, remove About chips and handle retired legacy routes."
+    },
+    {
+      "version": 7,
+      "date": "2026-12-19",
+      "decision": "D-126",
+      "note": "Confirm the checked enquiry type with Space after arrow key navigation"
     }
   ]
 }

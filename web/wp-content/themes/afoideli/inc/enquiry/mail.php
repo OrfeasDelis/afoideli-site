@@ -114,7 +114,8 @@ function afoideli_enquiry_text( $request, $page, $site, $origin, $now ) {
 		}
 		$lines = array( $title . ':' );
 		foreach ( $items as $item ) {
-			$lines[] = '- ' . $item['label'] . ( null === $item['href'] ? '' : ' (' . $address( $item['href'] ) . ')' );
+			$group   = isset( $item['group'] ) ? '[' . $item['group'] . '] ' : '';
+			$lines[] = '- ' . $group . $item['label'] . ( null === $item['href'] ? '' : ' (' . $address( $item['href'] ) . ')' );
 		}
 		return $lines;
 	};
@@ -139,6 +140,9 @@ function afoideli_enquiry_text( $request, $page, $site, $origin, $now ) {
 	$category = null === $request['category'] ? null : ( $site['categories']['el'][ $request['category'] ] ?? null );
 
 	$lines = array( $words['heading'], '', $line( $words['request'], afoideli_enquiry_type_words( $request['type'] ) ) );
+	if ( ! empty( $request['details'] ) ) {
+		$lines[] = $line( 'Λεπτομέρειες αιτήματος', $request['details'] );
+	}
 	if ( null !== $category ) {
 		$lines[] = $line( $words['category'], $category );
 	}

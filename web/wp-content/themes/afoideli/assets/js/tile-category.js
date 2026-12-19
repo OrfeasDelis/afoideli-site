@@ -69,19 +69,26 @@
 
   function readCard(node) {
     const link = one("h3 a", node);
-    const brand = one(".ad-card__brand", node).textContent;
-    const id = node.dataset.id;
-    const kind = node.classList.contains("ad-card--model") ? "model" : "collection";
-    const name = link.textContent;
-    const item = { id, kind, name, brand, href: sitePath(link) };
     const img = one(".ad-media img", node);
+    if (img && img.complete && !img.naturalWidth) pending(img);
+    if (!AFD.saved || !node.classList.contains("ad-card--model")) return { node, link };
+
+    const brand = one(".ad-card__brand", node).textContent;
+    const name = link.textContent;
+    const item = { id: node.dataset.id, kind: "model", name, brand, href: sitePath(link) };
+    const code = new URL(link.href).searchParams.get("cod");
+    if (code) {
+      item.id += "-" + code;
+      item.kind = "selection";
+      item.name += " " + code;
+      item.sel = [brand, ...chosen.colour.values(), ...chosen.surface.values(), ...chosen.size.values()].join(" · ");
+    }
     if (img) item.image = img.src;
     const save = one("#save").content.firstElementChild.cloneNode(true);
     save.setAttribute("aria-describedby", link.getAttribute("aria-describedby"));
     save.setAttribute("aria-label", save.getAttribute("aria-label") + " · " + name);
     one(".ad-card__media", node).append(save);
-    if (AFD.saved) AFD.saved.toggle(save, { item });
-    if (img && img.complete && !img.naturalWidth) pending(img);
+    AFD.saved.toggle(save, { item });
     return { node, link };
   }
 
@@ -279,7 +286,6 @@
     for (const v of views) {
       v.tab.setAttribute("aria-selected", String(view === v));
       v.tab.tabIndex = view === v ? 0 : -1;
-      one("span", v.tab).textContent = v.total;
       v.panel.hidden = view !== v;
       showPage(v);
     }
@@ -288,7 +294,7 @@
     const other = views.find(v => v !== view && v.total);
     switchView.hidden = !other;
     switchView.textContent = other ? other.tab.textContent : "";
-    const counts = views.map(v => v.tab.textContent).join(" · ");
+    const counts = views.map(v => v.name + " " + v.total).join(" · ");
     const summary = [...chips.children].map(c => c.textContent).join(" · ");
     status.textContent = [summary, counts, !empty.hidden && emptyWords].filter(Boolean).join(" · ");
     one(".tiles-actions p").textContent = counts;
@@ -304,7 +310,7 @@
       limits: views.map(v => v.shown),
       filtered: filtered,
       y: window.scrollY
-    });
+    }, selection(), view.kind);
   }
 
   // Asks the server for the selection's cards and totals, and for the open group's choices with them. The lists start
@@ -384,6 +390,7 @@
   }
 
   function select(v) {
+    client.prefer(v.kind);
     view = v;
     sizeGrid(view);
     render();
@@ -567,7 +574,7 @@
     for (const f of filters) {
       for (const [id, text] of saved.chosen?.[f.key] || []) chosen[f.key].set(Number(id), String(text));
     }
-    view = views[saved.view] || views[0];
+    view = views.find(v => v.kind === saved.view) || views[saved.view] || views[0];
     views.forEach(v => sizeGrid(v));
     drawChips();
     if (saved.filtered || filters.some(f => chosen[f.key].size) || (query && query.value.trim())) {
@@ -589,15 +596,11 @@
   }
 
   root.classList.add("ready");
-  const saved = client.load();
-  if (saved) {
-    try { history.scrollRestoration = "manual"; } catch { /* The browser places the page itself. */ }
-    restore(saved);
-  } else {
+  client.start(filters.map(f => f.key), views.map(v => v.kind), restore, () => {
     views.forEach(v => sizeGrid(v));
     drawChips();
     render();
-  }
+  }, () => { status.textContent = words.failed; });
   addEventListener("pagehide", remember);
   fitLooks();
   document.fonts?.ready.then(fitLooks);

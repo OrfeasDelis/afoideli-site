@@ -41,14 +41,16 @@ export async function checkFilters(page, prefix) {
   }
   const first = page.locator(".tcat-options .ad-check").first();
   const expected = await first.locator("small").textContent();
-  const totalProducts = await page.locator("#by-product span").textContent();
+  const totalProducts = await page.locator("#products").getAttribute("data-total");
+  const waitForTotal = total => page.waitForFunction(n =>
+    document.querySelector("#products .tcat-bottom .ad-caption").textContent.endsWith(" " + n), total);
   await first.tap();
-  await page.waitForFunction(n => document.querySelector("#by-product span").textContent === n, expected);
+  await waitForTotal(expected);
   assert.equal(await page.locator("#by-product").getAttribute("aria-selected"), "true");
   assert.equal(await page.locator("[data-filter-count]").innerText(), "1");
   await page.locator("#tap-options [data-done]").tap();
   await page.locator(".listing-bar .ad-chip").tap();
-  await page.waitForFunction(n => document.querySelector("#by-product span").textContent === n, totalProducts);
+  await waitForTotal(totalProducts);
   assert.equal(await page.locator(".listing-bar .ad-chip").count(), 0);
   assert.equal(await page.locator("[data-filter-count]").textContent(), "");
 

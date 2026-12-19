@@ -169,6 +169,11 @@ function afoideli_enquiry_resolve( $path ) {
 			);
 		}
 	}
+	// A retired product may still be named in the legacy pack after its native record is gone.
+	if ( str_starts_with( $greek, '/products/' ) && function_exists( 'afoideli_redirect_target' )
+		&& null !== afoideli_redirect_target( ...explode( '?', $path, 2 ) ) ) {
+		return null;
+	}
 	if ( false !== $cut ) {
 		// The site reads a query in any order, and names nothing when a key comes twice.
 		$pairs = array_map(
@@ -225,11 +230,17 @@ function afoideli_enquiry_attached( $items, $page ) {
 		if ( null === $record || null === $record['label'] ) {
 			return null;
 		}
+		// The source page may be a collection. An attachment must name a product or a resolved
+		// configuration, article, missing cell or document within a collection.
+		$key = $record['key'];
+		if ( ! str_starts_with( $key, '/products/' ) && ! preg_match( '~^/collections/[^?]+\?~', $key ) ) {
+			return null;
+		}
 		$named[] = array(
 			'kind'  => $item['kind'],
 			'label' => $record['label'],
 			'href'  => $record['key'],
-		);
+		) + ( isset( $item['group'] ) ? array( 'group' => $item['group'] ) : array() );
 	}
 	$seen  = array();
 	$found = array();

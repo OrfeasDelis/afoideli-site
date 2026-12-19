@@ -2,9 +2,9 @@
   "id": "tap-collection",
   "title": "Tap collection page",
   "state": "locked",
-  "version": 6,
+  "version": 9,
   "lockedOn": "2026-12-14",
-  "decision": "D-121",
+  "decision": "D-126",
   "specification": "docs/design/pages/TAP_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -166,16 +166,19 @@
     "onDemand": [],
     "tests": [
       "tests/wp/corpus.mjs",
-      "tests/content/integrity.test.ts"
+      "tests/content/integrity.test.ts",
+      "tests/browser/shortlist.mjs",
+      "tests/browser/enquiries.mjs",
+      "tests/browser/selection-flow.mjs"
     ]
   },
   "pins": {
-    "docs/locks/tap-collection.md": "150e34b773f9d2bcf5624a1fb8f70fdd36be890e6f6e63cc4822be517e58c217",
-    "docs/design/pages/TAP_COLLECTION.md": "742a77358619af224ea423723f219f26d922450cb6e06bdb0c1619afbf008be0",
-    "web/wp-content/themes/afoideli/inc/tap-collection.php": "729b53e808379049201c367e509e38239e0d15fe477995d71e816b3544b1cd35",
-    "web/wp-content/themes/afoideli/views/tap-collection.php": "d85189416af7a2de4920b1314ad6c6b3e039db5ed43b40d572da5dcd98098fe7",
-    "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "5501dc32609c49f4af6c314d0b4d342d2ce31fed2fecb8218f7b1d3ff4b0bf3d",
-    "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "1688316b76518ea35ea5cdcd5612b707341cd8cf31ad22cc031caf7259ceb3fe"
+    "docs/locks/tap-collection.md": "6c44ebfcbfb1348e5a3d2a0304625ff59c4c08a1e2c59cd839995100151deea1",
+    "docs/design/pages/TAP_COLLECTION.md": "47d76474e3c89584623438b0e4797f8218c28c85f9cb8ff4e753b8e8eb2a0181",
+    "web/wp-content/themes/afoideli/inc/tap-collection.php": "cbfab47164a8c4770ce074a5773007bda2cdc8b9f6047144d37a1bc26acd2d2c",
+    "web/wp-content/themes/afoideli/views/tap-collection.php": "82715ee0a194ada111d881d332d6eae5c0c21a09fe1f9309fe44947eb0739efd",
+    "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "6da1b4d3ab1e9d7d4438f8c66b8a100ff12223a484f2aa98ca5478b5f5eec4c5",
+    "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "bfef30f175edcf7ef92e705b6204933989d48c4b96471ec8eb26a9c86d357e5c"
   },
   "history": [
     {
@@ -211,8 +214,26 @@
     {
       "version": 6,
       "date": "2026-12-19",
+      "decision": "D-124",
+      "note": "Finish-specific cards, quick views and saves"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-19",
+      "decision": "D-125",
+      "note": "Keep model actions and remove whole-collection actions and enquiry context."
+    },
+    {
+      "version": 8,
+      "date": "2026-12-19",
       "decision": "D-121",
       "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
+    },
+    {
+      "version": 9,
+      "date": "2026-12-19",
+      "decision": "D-126",
+      "note": "Switch and restore responsive tap finish photos, keeping original files in quick view"
     }
   ]
 }

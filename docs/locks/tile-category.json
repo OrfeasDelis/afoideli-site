@@ -2,7 +2,7 @@
   "id": "tile-category",
   "title": "Tiles category page",
   "state": "locked",
-  "version": 7,
+  "version": 9,
   "lockedOn": "2026-12-15",
   "decision": "D-121",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
@@ -35,12 +35,14 @@
     "onDemand": [
       "the next batch of a list",
       "the cards, counts and remaining choices of a selection",
-      "a group's choices, 200 at a time"
+      "a group's choices, 200 at a time",
+      "the indexed results for a restored or shared selection"
     ],
     "tests": [
       "tests/php/tile-category.test.php",
       "tests/wp/suites/tile-category.mjs",
-      "tests/browser/phone-filter.mjs"
+      "tests/browser/phone-filter.mjs",
+      "tests/browser/filters-share.mjs"
     ]
   },
   "listing": {
@@ -97,14 +99,14 @@
     }
   },
   "pins": {
-    "docs/locks/tile-category.md": "b0160da742183725367bd543278437cf833638d71559d9f1600ef79892be58e1",
-    "docs/design/pages/TILE_CATEGORY.md": "dc7c9c77f92fdc444924f989731467d00a783ea8d3016ddc605c3b8c9d79447e",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "8b299b72c718a7cddf7c93d3b30683725befb8706eca3b19845a4de9a3a73dcd",
+    "docs/locks/tile-category.md": "b997dd5cc3eda7427a68e377fa1dc93d50df89d6f747c9fc9013f93e25e9bcd2",
+    "docs/design/pages/TILE_CATEGORY.md": "098e142ace89305423499142c05012bd1f9857222c5ae67387628b7420908e95",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "c4797d491003a50b5497c68d27948f41e54f1a4f9c82122fd552d6bfa3b3bc7c",
     "web/wp-content/themes/afoideli/inc/tile-category.php": "eeba7ad19f06b40fc02eeb74be6883caeaff5a6225eea4d79481ce5c52216482",
-    "web/wp-content/themes/afoideli/views/tile-category.php": "83392942255803c1cad94c01486efa7c8de90b6af3d0707d7228187c0d36219b",
+    "web/wp-content/themes/afoideli/views/tile-category.php": "790ba394d2fec7a3457907631a3191d9a904114187f22e7cbe188bc6a7eb57f9",
     "web/wp-content/themes/afoideli/views/tile-category-card.php": "e4329b36afcbe131de0c84c0d35b5ab80b1cd3861bec0d163594caa77958cd3f",
-    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "4f714fc7ce93e73c475df9ca8face1d759db2a3388a3d912d01391199735a33b",
-    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "178415db0441f5c1d66e7e5f20d59a97bb6acb8d7f2378f6f2e12da78e20bb4f"
+    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "c97b05e28459a8bd795926e9aa6a16ea4879f26a6e7c1a1ed6ea07c255fd6998",
+    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "abec6e023523e859ee2d105d04215bd572388fc7a085f2354e7d2bcb2ae99b7d"
   },
   "history": [
     {
@@ -145,6 +147,18 @@
     },
     {
       "version": 7,
+      "date": "2026-12-19",
+      "decision": "D-124",
+      "note": "Linkable tile filters and remembered collection or product view"
+    },
+    {
+      "version": 8,
+      "date": "2026-12-19",
+      "decision": "D-125",
+      "note": "Show unnumbered tabs and product-only saves, with installation pieces excluded."
+    },
+    {
+      "version": 9,
       "date": "2026-12-19",
       "decision": "D-121",
       "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"

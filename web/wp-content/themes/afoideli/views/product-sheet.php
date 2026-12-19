@@ -78,9 +78,6 @@ endforeach;
 			<a class="ad-arrowlink" href="#room"><?php echo esc_html( $afoideli_ps_l['room_jump'] ); ?></a>
 <?php endif; ?>
 		</div>
-<?php if ( '' !== $afoideli_ps_m['summary'] ) : ?>
-		<p class="ps-lead type-body"><?php echo esc_html( $afoideli_ps_m['summary'] ); ?></p>
-<?php endif; ?>
 	</div>
 
 	<div class="ps-sheet" data-block="sheet" id="sheet">
@@ -158,18 +155,9 @@ endforeach;
 				</table>
 			</div>
 <?php endif; ?>
-<?php if ( array() !== $afoideli_ps_f['more'] ) : ?>
-			<div class="ad-tablewrap ps-more" role="region" aria-labelledby="more-title" tabindex="0">
-				<table class="ad-table">
-					<caption class="ad-sr" id="more-title"><?php echo esc_html( $afoideli_ps_l['more'] ); ?></caption>
-					<tbody>
-	<?php foreach ( $afoideli_ps_f['more'] as $afoideli_ps_fact ) : ?>
-						<tr><th scope="row"><?php echo esc_html( $afoideli_ps_fact['label'] ); ?></th><td><?php echo nl2br( esc_html( $afoideli_ps_fact['value'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped before the breaks. ?></td></tr>
-	<?php endforeach; ?>
-					</tbody>
-				</table>
-			</div>
-<?php endif; ?>
+<?php foreach ( $afoideli_ps_f['uses'] as $afoideli_ps_use ) : ?>
+			<p class="ps-use type-body-sm"><strong><?php echo esc_html( $afoideli_ps_use['label'] ); ?></strong> · <?php echo esc_html( $afoideli_ps_use['value'] ); ?></p>
+<?php endforeach; ?>
 			<div class="ps-actions" data-block="action">
 				<a class="ad-btn ad-btn--primary ps-request" data-request="<?php echo esc_attr( $afoideli_ps_m['request'] ); ?>" href="<?php echo esc_url( afoideli_url( $afoideli_ps_m['path'] ) . ( '' !== $afoideli_ps_query ? '?' . $afoideli_ps_query : '' ) . '#enquiry' ); ?>"><?php echo esc_html( $afoideli_ps_ask ); ?></a>
 				<button type="button" class="ad-btn ad-btn--secondary ps-save" aria-pressed="false" hidden><?php echo $afoideli_ps_icons['save']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $afoideli_ps_l['save'] ); ?></span><span class="ps-add"><?php echo esc_html( $afoideli_ps_l['save_short'] ); ?></span><span class="ps-saved"><?php echo esc_html( $afoideli_ps_l['saved_short'] ); ?></span></button>
@@ -186,6 +174,26 @@ endforeach;
 					<textarea readonly rows="3"></textarea>
 				</label>
 			</div>
+<?php if ( '' !== $afoideli_ps_m['note'] || array() !== $afoideli_ps_f['more'] ) : ?>
+			<details class="catalogue-fold ps-details">
+				<summary><h2 class="type-h3"><?php echo esc_html( $afoideli_ps_l['more'] ); ?></h2></summary>
+	<?php if ( '' !== $afoideli_ps_m['note'] ) : ?>
+				<p class="ps-lead type-body-sm"><?php echo esc_html( $afoideli_ps_m['note'] ); ?></p>
+	<?php endif; ?>
+	<?php if ( array() !== $afoideli_ps_f['more'] ) : ?>
+				<div class="ad-tablewrap ps-more" role="region" aria-labelledby="more-title" tabindex="0">
+					<table class="ad-table">
+						<caption class="ad-sr" id="more-title"><?php echo esc_html( $afoideli_ps_l['more'] ); ?></caption>
+						<tbody>
+		<?php foreach ( $afoideli_ps_f['more'] as $afoideli_ps_fact ) : ?>
+							<tr><th scope="row"><?php echo esc_html( $afoideli_ps_fact['label'] ); ?></th><td><?php echo nl2br( esc_html( $afoideli_ps_fact['value'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped before the breaks. ?></td></tr>
+		<?php endforeach; ?>
+						</tbody>
+					</table>
+				</div>
+	<?php endif; ?>
+			</details>
+<?php endif; ?>
 		</section>
 	</div>
 <?php if ( null !== $afoideli_ps_room ) : ?>

@@ -4,18 +4,9 @@
  * script, docs/design/proposals/sanitary-collection/proposal.js (#49), on the template's markup, with the change the
  * performance rules make (D-103, D-109): the page holds its collection's first batch of products, and the server
  * answers every selection — an installation, a finish, a code — over all of the collection's products, in the page's
- * order, with the finishes the selection leaves possible; it lists the other collections and makers too, with those
- * that hold the selection. This script asks (assets/js/catalogue-listing.js) and draws; it compares no product itself.
- *
- * It holds no word or number of its own: the words it repeats are the page's (the root's data attributes and the
- * markup); every choice is the server's stable id, carried to another collection's page or language by its key.
- *
- * Changes from the proposal, each listed for the owner: «Όλα τα είδη υγιεινής», and «Όλες» or «Όλα» in the two
- * choices, open the category page, or the sub-category of the chosen fixture (the owner's answer of 16 December 2026);
- * choosing another collection opens its page with the installation and the finish kept (#fit=…&finish=…), choosing a
- * maker opens its page; the comparison view is not built. A finish's own code replaces the printed one on the cards of
- * a maker that prints one per finish. The selection and how far the list was opened are kept in the history entry. A
- * request that fails says so and keeps what the page shows.
+ * order, with the finishes the selection leaves possible. The filter keys travel in the address, while a card
+ * carries a unique finish id from the product's own record. A single part of a pair remains explicitly incomplete.
+ * Browse other makers and collections through the category link, without extra requests at every selection.
  */
 (() => {
   "use strict";
@@ -28,7 +19,10 @@
   const client = AFD.listing(page);
   const batch = Number(page.dataset.batch) || 24;
   const shown = Number(page.dataset.shown) || 8;
-  const prefix = page.dataset.prefix || "";
+  const english = page.dataset.lang === "en";
+  const missing = english
+    ? { bas: "Choose washbasin finish", cab: "Choose cabinet finish", tow: "Choose towel rail finish" }
+    : { bas: "Επιλέξτε φινίρισμα νιπτήρα", cab: "Επιλέξτε φινίρισμα επίπλου", tow: "Επιλέξτε φινίρισμα πετσετοκρεμάστρας" };
   const pending = one(".ic-intro").dataset.pending || "";
   // A code's search key, the server's rule: capitals, and nothing but letters and digits.
   const tidy = value => String(value || "").toUpperCase().replace(/[^A-Z0-9]+/g, "");
@@ -50,7 +44,7 @@
   })();
   const sitePath = link => {
     const path = link.pathname.startsWith(homePath + "/") ? link.pathname.slice(homePath.length) : link.pathname;
-    return path.replace(/\/$/u, "") || "/";
+    return (path.replace(/\/$/u, "") || "/") + link.search;
   };
   const store = AFD.saved && AFD.saved.store ? AFD.saved : null;
 
@@ -72,9 +66,6 @@
     if (img.complete) update();
   }
   for (const img of all(".ic-intro img, .ic-info img, .ic-palette img")) watchImage(img);
-
-  // The collection's save +: the theme's island, shown when the saved list can be kept.
-  if (store) for (const button of all(".ic-save")) button.hidden = false;
 
   // ---------------------------------------------------------------------------------------------------- the gallery
   // A native horizontal scroll area with matching captions, as the proposal draws it.
@@ -164,10 +155,7 @@
   const empty = one(".ic-empty");
   const next = one(".ic-next");
   const compare = one("[data-compare]");
-  const collection = one('[name="collection"]');
-  const brand = one('[name="brand"]');
   const finishButton = one('[data-toggle="finishes"]');
-  const own = { collection: collection.value, brand: brand.value };
   let fit = 0;
   let finish = 0;
   let expanded = false;
@@ -201,13 +189,11 @@
       refs: parse(node.dataset.refs),
       original: img ? [img.src, Number(img.getAttribute("width")) || 0, Number(img.getAttribute("height")) || 0, img.alt, img.getAttribute("srcset") || ""] : null,
     };
-    const save = one(".ad-savebtn", node);
-    if (save && store) {
-      const item = { id: node.dataset.id, kind: "model", name: node.dataset.name || link.textContent, brand: page.dataset.brand || "", href: sitePath(link) };
-      if (img) item.image = img.src;
-      store.toggle(save, { item });
-      save.hidden = false;
-    }
+    card.choices = parse(node.dataset.choices);
+    card.parts = (node.dataset.parts || "").split(" ").filter(Boolean);
+    card.save = one(".ad-savebtn", node);
+    card.base = { id: node.dataset.id, kind: "model", name: node.dataset.name || link.textContent,
+      brand: page.dataset.brand || "", href: sitePath(link), image: img?.src };
     if (img) {
       watchImage(img);
       // A finish's photograph that fails gives way to the product's own.
@@ -223,10 +209,48 @@
     return card;
   }
 
+  // The finish row is shared across models. Its choice id is never a substitute for the product's finish id.
+  function carry(card) {
+    const { base, parts, choices, refs } = card;
+    let choice = finish;
+    if (!choice && code.value.trim()) {
+      const hits = Object.keys(refs).filter(key => tidy(refs[key]) === tidy(code.value));
+      if (hits.length === 1) choice = Number(hits[0]);
+    }
+    const radio = radioOf(choice);
+    const id = choices[choice];
+    const part = radio?.dataset.part;
+    const pending = parts.filter(key => key !== part);
+    card.selection = null;
+    card.link.search = "";
+    let swatches = [];
+    if (id && radio && parts.includes(part)) {
+      const name = radio.parentElement.lastElementChild.textContent;
+      const sample = one(".ic-chip img", radio.parentElement);
+      if (sample) swatches = [{ name, src: sample.src }];
+      const params = new URLSearchParams(pending.length ? { [part]: id, sel: "part" } : { fin: id });
+      card.link.search = params.toString();
+      card.selection = {
+        ...base,
+        id: base.id + (pending.length ? "-part-" + part + "-" : "-") + id,
+        kind: "selection",
+        href: sitePath(card.link),
+        sel: [refs[choice] || card.baseCode, name, ...pending.map(key => missing[key])].filter(Boolean).join(" · "),
+        image: (!pending.length && card.photos[choice]?.[0]) || sample?.src || base.image,
+      };
+    }
+    if (card.save && store) {
+      store.toggle(card.save, { item: card.selection || base, swatches });
+      card.save.hidden = false;
+    }
+    return { choice, radio, prompts: card.selection ? pending.map(key => missing[key]) : [] };
+  }
+
   // The finish's own photograph where the record names one; else the product's own, labelled as a reference.
   function displayPhoto(card) {
     const { img, original, photos, refs, node } = card;
-    const scene = finish ? photos[String(finish)] : null;
+    const { choice, radio, prompts } = carry(card);
+    const scene = choice ? photos[String(choice)] : null;
     if (img && original) {
       const [url, width, height, alt, srcset] = scene || original;
       if (img.src !== url) {
@@ -243,12 +267,12 @@
     }
     const match = one(".ic-match", node);
     if (match) {
-      match.hidden = !finish;
-      match.firstElementChild.textContent = finishName();
+      match.hidden = !radio;
+      match.firstElementChild.textContent = radio ? [radio.parentElement.lastElementChild.textContent, ...prompts].join(" · ") : "";
       one("[data-reference]", match).hidden = Boolean(scene);
     }
     if (card.printed) {
-      card.printed.textContent = (finish && refs[String(finish)]) || card.baseCode;
+      card.printed.textContent = (choice && refs[String(choice)]) || card.baseCode;
       card.printed.parentElement.hidden = !card.printed.textContent;
     }
   }
@@ -346,66 +370,15 @@
   function links() {
     compare.href = browse();
     const tail = hash();
+    const url = new URL(location.href);
+    if (!url.hash || /^#(?:fit|finish|code)=/u.test(url.hash) || url.hash === "#products") {
+      url.hash = tail;
+      history.replaceState(history.state, "", url);
+    }
     for (const link of document.querySelectorAll(".fb-footer-lang a")) {
       const url = new URL(link.href, location.href);
       url.hash = tail;
       link.href = url.href;
-    }
-  }
-
-  // The other collections and makers: every one, once, then which of them hold the selection.
-  const listed = { collection: null, brand: null };
-  function fill(select, choices, every) {
-    const current = select.value;
-    if (every) {
-      const kept = new Map([...select.options].map(option => [option.value, option]));
-      const options = [select.options[0]];
-      for (const choice of choices) {
-        let option = kept.get(String(choice.id));
-        if (!option) {
-          option = document.createElement("option");
-          option.value = String(choice.id);
-          option.textContent = choice.text;
-          option.dataset.path = AFD.url(prefix + choice.sample);
-        }
-        options.push(option);
-      }
-      for (const [value, option] of kept) if (value && !options.includes(option)) options.push(option);
-      select.replaceChildren(...options);
-      select.value = current;
-      return;
-    }
-    const holds = new Set(choices.filter(choice => choice.n > 0).map(choice => String(choice.id)));
-    for (const option of select.options) option.disabled = Boolean(option.value) && option.value !== current && !holds.has(option.value);
-  }
-  async function others(request) {
-    if (request !== revision) return;
-    const ask = (group, picked, channel) => client.ask({ sub: "", limit: 1, group, ...picked }, channel);
-    try {
-      if (!listed.collection || !listed.brand) {
-        const [sets, makers] = await Promise.all([ask("set", {}, "sets-all"), ask("maker", {}, "makers-all")]);
-        if (request !== revision) return;
-        if (sets && sets.group) {
-          listed.collection = sets.group.choices;
-          fill(collection, listed.collection, true);
-        }
-        if (makers && makers.group) {
-          listed.brand = makers.group.choices;
-          fill(brand, listed.brand, true);
-        }
-      }
-      if (!fit && !finish) {
-        if (listed.collection) fill(collection, listed.collection, false);
-        if (listed.brand) fill(brand, listed.brand, false);
-        return;
-      }
-      const picked = { fit: [fit].filter(Boolean), finish: [finish].filter(Boolean) };
-      const [sets, makers] = await Promise.all([ask("set", picked, "sets"), ask("maker", picked, "makers")]);
-      if (request !== revision) return;
-      if (sets && sets.group) fill(collection, sets.group.choices, false);
-      if (makers && makers.group) fill(brand, makers.group.choices, false);
-    } catch {
-      // The two choices keep what they show.
     }
   }
 
@@ -471,7 +444,6 @@
     grid.removeAttribute("aria-busy");
     links();
     remember();
-    client.later("others", () => others(request), 100);
   }
 
   // ------------------------------------------------------------------------------------------------- the two panels
@@ -576,24 +548,8 @@
       (finishButton || more).focus({ preventScroll: true });
     }
   });
-  // Another collection opens its page with the installation and the finish; a maker, its page; «Όλες», «Όλα», the
-  // category or the chosen fixture's sub-category.
-  collection.addEventListener("change", () => {
-    const option = collection.selectedOptions[0];
-    remember();
-    if (!option || !option.value) location.assign(browse());
-    else if (option.value !== own.collection) location.assign(option.dataset.path + (hash() ? "#" + hash() : ""));
-  });
-  brand.addEventListener("change", () => {
-    const option = brand.selectedOptions[0];
-    remember();
-    if (!option || !option.value) location.assign(browse());
-    else if (option.value !== own.brand) location.assign(option.dataset.path);
-  });
-
   // ------------------------------------------------------------------------------------------------- the enquiry
-  // The page's collection, and any piece, code, finish and file asked about, go to the form's editable message; only a
-  // deliberate request adds them. No file is a direct download.
+  // Attach a specific item or file only after an explicit request. Preserve the visitor's message.
   function exactCode(card) {
     const tokens = [];
     const add = text => {
@@ -614,20 +570,16 @@
   function ask(event, link, card) {
     if (!ordinary(event)) return;
     const product = card ? card.link : null;
-    const context = product ? [{ id: "choice:" + card.node.id, label: product.textContent, href: sitePath(product) }] : [];
-    if (AFD.enquiry && typeof AFD.enquiry.prefill === "function") AFD.enquiry.prefill({ type: "info", context, focus: true });
     const named = link.hasAttribute("data-catalogue") ? document.getElementById(link.dataset.catalogue) : null;
     const file = named ? named.textContent.trim() : link.hasAttribute("data-file") ? link.textContent.replace(/\s+/g, " ").trim() : "";
-    const parts = [product ? product.textContent : "", card ? exactCode(card) : "", selectedName(), file].filter(Boolean);
-    if (!parts.length) return;
-    const message = document.querySelector('#enquiry textarea[name="message"]');
-    if (!message) return;
-    const line = [page.dataset.brand, page.dataset.name, ...parts].filter(Boolean).join(" · ");
-    if (message.value.split("\n").includes(line)) return;
-    message.value = message.value ? message.value + "\n" + line : line;
-    message.dispatchEvent(new Event("input", { bubbles: true }));
+    const href = card?.selection?.href || (product ? sitePath(product) : "");
+    const finish = card?.selection?.sel || [card && exactCode(card), selectedName()].filter(Boolean).join(" · ");
+    const label = product ? [product.textContent, finish].filter(Boolean).join(" · ") : "";
+    const detail = finish && !href.includes("?") ? label : "";
+    const context = product ? [{ id: "choice:" + href, label, href, detail }] : [];
+    AFD.enquiry?.prefill({ type: "info", context, notes: [file, product ? "" : finish], focus: true });
   }
-  for (const link of all(".ic-story [data-ask], .ic-info [data-ask]")) link.addEventListener("click", event => ask(event, link, null));
+  for (const link of all(".ic-info [data-ask]")) link.addEventListener("click", event => ask(event, link, null));
 
   // ------------------------------------------------------------------------------------------------- the start
   for (const element of all(".ic-mounts, [data-clear-finish], .ic-picks, .ic-search")) element.hidden = false;
@@ -645,8 +597,6 @@
     finish = radio ? Number(radio.value) : 0;
     code.value = state.code || "";
     expanded = Boolean(state.expanded) || base.offset > 0;
-    collection.value = own.collection;
-    brand.value = own.brand;
     panel("by-code", Boolean(code.value));
     update();
   }

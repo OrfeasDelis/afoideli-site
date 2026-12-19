@@ -29,7 +29,6 @@ $afoideli_tc_icons = array(
 	'next'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13.5M11.5 5l5 5-5 5"></path></svg>',
 	'close'   => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"></path></svg>',
 	'check'   => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.75 10.25 8 14.5l8.25-8.75"></path></svg>',
-	'save'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5.25 2.75h9.5v14.5L10 13.5l-4.75 3.75z"></path></svg>',
 	'plus'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13"></path></svg>',
 	'info'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25"></circle><path d="M10 9v5M10 6.25v.5"></path></svg>',
 	'arrow'   => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13.5M11.5 5l5 5-5 5"></path></svg>',
@@ -185,24 +184,13 @@ endforeach;
 		<p class="type-brand-label tc-brand"><a href="<?php echo esc_url( afoideli_url( $afoideli_tc_m['brand']['path'] ) ); ?>"><?php echo esc_html( $afoideli_tc_m['brand']['name'] ); ?></a></p>
 		<h1 class="type-h1" id="collection-title"><?php echo esc_html( $afoideli_tc_m['name'] ); ?></h1>
 		<p class="type-body-lg tc-lead"><?php echo esc_html( $afoideli_tc_m['summary'] ); ?></p>
-<?php if ( array() !== $afoideli_tc_m['facts']['rows'] ) : ?>
+<?php if ( array() !== $afoideli_tc_m['facts'] ) : ?>
 		<dl class="tc-facts ad-tech">
-	<?php foreach ( $afoideli_tc_m['facts']['rows'] as $afoideli_tc_fact ) : ?>
+	<?php foreach ( $afoideli_tc_m['facts'] as $afoideli_tc_fact ) : ?>
 			<div><dt class="type-caption ad-muted"><?php echo esc_html( $afoideli_tc_fact['label'] ); ?></dt><dd class="type-fact"><?php echo esc_html( $afoideli_tc_fact['value'] ); ?></dd></div>
 	<?php endforeach; ?>
 		</dl>
 <?php endif; ?>
-<?php if ( array() !== $afoideli_tc_m['facts']['lines'] ) : ?>
-		<ul class="tc-notes">
-	<?php foreach ( $afoideli_tc_m['facts']['lines'] as $afoideli_tc_line ) : ?>
-			<li class="type-caption"><?php echo esc_html( afoideli_family_nbsp( $afoideli_tc_line ) ); ?></li>
-	<?php endforeach; ?>
-		</ul>
-<?php endif; ?>
-		<div class="fb-actions tc-tools">
-			<a class="ad-btn ad-btn--primary" href="#enquiry" data-request="<?php echo 'samples' === $afoideli_tc_m['request'] ? 'collection' : 'info'; ?>"><?php echo esc_html( $afoideli_tc_ask ); ?></a>
-			<button type="button" class="ad-btn ad-btn--secondary" aria-pressed="false" data-afd="SaveToggle" data-afd-i="0"><?php echo $afoideli_tc_icons['save']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $afoideli_tc_l['save'] ); ?></span></button>
-		</div>
 	</div>
 </section>
 <?php if ( array() !== $afoideli_tc_m['nav'] ) : ?>
@@ -376,9 +364,9 @@ if ( null !== $afoideli_tc_r ) :
 		<?php endif; ?>
 		<?php if ( null !== $afoideli_tc_sel ) : ?>
 				<div class="tc-order" hidden>
-					<p class="type-fact ad-tech tc-summary" role="status" aria-live="polite" aria-atomic="true"><?php echo esc_html( afoideli_tc_selection_line( $afoideli_tc_r, $afoideli_tc_sel ) ); ?></p>
+					<p class="ad-sr" data-article-status role="status" aria-live="polite" aria-atomic="true"><?php echo esc_html( afoideli_tc_selection_line( $afoideli_tc_r, $afoideli_tc_sel ) ); ?></p>
 					<div class="fb-actions tc-tools">
-						<a class="ad-btn ad-btn--primary" href="#enquiry" data-request="tile"><?php echo esc_html( $afoideli_tc_ask ); ?></a>
+						<a class="ad-btn ad-btn--primary" href="#enquiry" data-request="tile" data-type="<?php echo esc_attr( $afoideli_tc_m['request'] ); ?>"><?php echo esc_html( $afoideli_tc_ask ); ?></a>
 						<button class="ad-btn ad-btn--secondary tc-save" type="button" aria-pressed="false"><span><?php echo esc_html( $afoideli_tc_l['save'] ); ?></span></button>
 					</div>
 				</div>
@@ -395,7 +383,6 @@ if ( null !== $afoideli_tc_r ) :
 			<div class="tc-stage"></div>
 		</dialog>
 	<?php endif; ?>
-		<p class="ad-caption tc-advice"><?php echo wp_kses( sprintf( esc_html( $afoideli_tc_l['advice'] ), '<a href="#enquiry" data-request="info">' . esc_html( $afoideli_tc_l['advice_link'] ) . '</a>' ), array( 'a' => array( 'href' => true, 'data-request' => true ) ) ); ?></p>
 	</div>
 </section>
 <?php endif; ?>

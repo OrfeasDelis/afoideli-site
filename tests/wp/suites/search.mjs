@@ -77,6 +77,16 @@ export default async function search({ check, wp, importAll, read, write, get, d
     page.status === 200 && page.html.includes(`<p class="kicker">${picks.total} αποτελέσματα για «nostromo»</p><h1>`) && /id="search-page-query"[^>]*value="nostromo"/.test(page.html) && cards(page.html).length === Math.min(BATCH, picks.totals.product) + picks.totals.collection,
     `${page.status} ${cards(page.html).length}`,
   );
+  const results = [...page.html.matchAll(/<article class="ad-card ad-card--(model|collection)">([\s\S]*?)<\/article>/g)];
+  const saves = JSON.parse(page.html.match(/id="afoideli-islands">([\s\S]*?)<\/script>/)?.[1] ?? "{}").SaveToggle ?? [];
+  check("search keeps saves on products only, in card order",
+    results.length === cards(page.html).length && saves.length === results.filter(m => m[1] === "model").length &&
+    results.every(([, kind, card]) => {
+      const index = card.match(/data-afd="SaveToggle" data-afd-i="(\d+)"/)?.[1];
+      if (kind === "collection") return index === undefined;
+      const item = saves[index]?.item;
+      return item?.kind === "model" && card.includes(item.href);
+    }));
   check("the results page asks search engines not to index it", /<meta name=['"]robots['"] content=['"]noindex/.test(page.html));
   check("the results page is within the search budgets", Buffer.byteLength(page.html) <= budgets.html_bytes && gzipSync(page.html).length <= budgets.html_gzip_bytes, `${Buffer.byteLength(page.html)} B`);
   const pageMetric = lastMetric("/search/?q=nostromo");

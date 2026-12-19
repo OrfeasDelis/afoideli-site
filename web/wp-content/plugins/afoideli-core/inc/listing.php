@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 const AFOIDELI_LISTING_DB_VERSION = '1';
 
 /** The revision of the engine's own rules (ordering of choices, keys). Part of every build's fingerprint. */
-const AFOIDELI_LISTING_ENGINE = 1;
+const AFOIDELI_LISTING_ENGINE = 2;
 
 require_once __DIR__ . '/listing/values.php';
 
@@ -1238,7 +1238,7 @@ function afoideli_listing_rest( $request ) {
 
 	// A selection that is plain enough to come often is kept: nothing typed and at most one choice.
 	$plain = '' === $typed && array_sum( array_map( 'count', $filters ) ) <= 1 && '' === (string) $request->get_param( 'find' );
-	$key   = 'rest:' . $list['id'] . ':' . wp_json_encode( array( $filters, $views, $offset, $limit, $group, (int) $request->get_param( 'goff' ), $spread ) );
+	$key   = 'rest:' . $list['id'] . ':' . wp_json_encode( array( $filters, $views, $offset, $limit, $group, (int) $request->get_param( 'goff' ), $spread, 'chips' === $request->get_param( 'words' ) ) );
 	$body  = $plain ? afoideli_listing_cache_get( $key ) : null;
 	if ( ! is_array( $body ) ) {
 		$body = array(
@@ -1284,6 +1284,18 @@ function afoideli_listing_rest( $request ) {
 		}
 		if ( 'chips' === $request->get_param( 'words' ) ) {
 			$body['words'] = afoideli_listing_choice_words( $definition, $list, $filters );
+			// Only the selected ids, in a single indexed query. These are language-specific
+			// ids, so the language switch must never pass the original ids verbatim.
+			if ( $filters && 'category' === $definition['page_type'] ) {
+				global $wpdb;
+				$t   = afoideli_listing_tables();
+				$ids = implode( ',', array_map( 'intval', array_merge( ...array_values( $filters ) ) ) );
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name and integer ids only.
+				$rows = $wpdb->get_results( $wpdb->prepare( "SELECT choice, label FROM {$t['choices']} WHERE list_id = %d AND facet = 0 AND choice IN ({$ids})", $list['id'] ) );
+				foreach ( (array) $rows as $row ) {
+					$body['alternate'][ (int) $row->choice ] = array_map( 'intval', explode( ',', $row->label ) );
+				}
+			}
 		}
 		if ( $plain ) {
 			afoideli_listing_cache_set( $key, $body );
