@@ -6,7 +6,7 @@
   const all = (selector) => [...root.querySelectorAll(selector)];
 
   function missing(image) {
-    if (!image.closest(".maker-photo, .maker-tile, .maker-thumbs") || image.hidden) return;
+    if (!image.closest(".maker-photo, .maker-tile") || image.hidden) return;
     image.hidden = true;
     image.after(find("#maker-pending").content.cloneNode(true));
   }
@@ -35,7 +35,6 @@
   const languages = [...document.querySelectorAll("footer a[hreflang]")];
   const stage = find(".maker-stage");
   const slides = all(".maker-slide");
-  const thumbs = all(".maker-thumbs button");
   const arrows = find(".maker-arrows");
   let kind = "";
   let view = "gallery";
@@ -48,10 +47,8 @@
     active = index;
     slides.forEach((slide, i) => {
       slide.hidden = i !== index;
-      thumbs[i].hidden = !scenes.includes(i);
-      thumbs[i].setAttribute("aria-current", String(i === index));
     });
-    arrows.hidden = find(".maker-thumbs").hidden = scenes.length < 2;
+    arrows.hidden = scenes.length < 2;
     if (announce) {
       stage.dataset.changed = "";
       find(".maker-stage [role=status]").textContent = slides[index].textContent.trim();
@@ -68,16 +65,34 @@
     remember();
   }
 
-  thumbs.forEach((button, i) => button.addEventListener("click", () => { show(i); remember(); }));
   for (const button of arrows.children) button.addEventListener("click", () => step(Number(button.value)));
-  find(".maker-opening").addEventListener("keydown", (e) => {
-    if (!e.target.closest(".maker-stage, .maker-thumbs") || e.altKey || e.ctrlKey || e.metaKey) return;
+  stage.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.preventDefault();
     step(e.key === "ArrowRight" ? 1 : -1);
-    if (e.target.closest(".maker-thumbs")) thumbs[active].focus();
     if (e.target.closest(".maker-slide")) slides[active].focus();
   });
+  // One deliberate horizontal trackpad gesture advances one room. Leave page scrolling alone.
+  let distance = 0;
+  let lastWheel = 0;
+  let advanced = false;
+  stage.addEventListener("wheel", (e) => {
+    if (scenes.length < 2 || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    if (e.cancelable) e.preventDefault();
+    if (e.timeStamp - lastWheel > 180) {
+      distance = 0;
+      advanced = false;
+    }
+    lastWheel = e.timeStamp;
+    distance += e.deltaX * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? stage.clientWidth : 1);
+    if (!advanced && Math.abs(distance) >= 48) {
+      advanced = true;
+      const focused = document.activeElement.matches(".maker-slide");
+      step(Math.sign(distance));
+      if (focused) slides[active].focus({ preventScroll: true });
+    }
+  }, { passive: false });
   let start;
   stage.addEventListener("touchstart", (e) => {
     start = e.touches.length === 1 && e.target.closest(".maker-photo") ? e.touches[0] : null;
@@ -209,12 +224,6 @@
     const next = matches.indexOf(e.target.closest("li")) + (e.key === "ArrowUp" ? -1 : 1);
     const target = next < 0 ? input : matches[next]?.querySelector("a");
     if (target && !target.closest("[hidden]")) { e.preventDefault(); target.focus(); }
-  });
-  find(".maker-jump").addEventListener("click", (e) => {
-    e.preventDefault();
-    const section = find("#collections");
-    section.focus({ preventScroll: true });
-    section.scrollIntoView();
   });
   addEventListener("hashchange", () => { if (location.hash !== "#collections") restore(); });
   restore();

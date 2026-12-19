@@ -27,7 +27,7 @@
 }
 .maker .crumb { grid-area: crumb; padding: 0; margin: 0; }
 .maker .crumb a { display: inline-flex; min-width: var(--size-touch); min-height: var(--size-touch); align-items: center; }
-.maker-identity { grid-area: identity; margin-block: var(--space-2) var(--space-4); }
+.maker-identity { grid-area: identity; margin-block: var(--space-2) var(--space-6); }
 .maker-identity h1 {
   margin-left: -.05em;
   font-size: var(--t-page);
@@ -39,26 +39,19 @@
 .maker-longest h1 { font-size: var(--t-section); }
 .maker-identity p {
   margin-top: var(--space-4);
-  max-width: 39ch;
+  max-width: 46ch;
   text-wrap: pretty;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
+  line-height: var(--leading-body);
 }
-.maker-jump {
-  display: inline-flex;
-  gap: var(--space-3);
-  min-height: var(--size-touch);
-  align-items: center;
-  margin-top: var(--space-1);
-}
-.maker-jump:is(:hover, :focus-visible), .maker-slide:is(:hover, :focus-visible) .type-body,
+.maker-slide:is(:hover, :focus-visible) .type-body,
 .maker-range a:is(:hover, :focus-visible) h3 {
   text-decoration: underline;
   text-underline-offset: var(--space-1);
   text-decoration-thickness: var(--border-hairline);
 }
 
-/* One filmstrip on wide screens. The photograph, caption and link change together. */
-.maker-thumbs { display: none; }
+/* The photograph, caption and link change together. */
 .maker-stage { grid-area: stage; position: relative; }
 .maker-slide, .maker-photo, .maker-tile { display: block; }
 .maker-photo, .maker-tile {
@@ -212,33 +205,14 @@
 
 @media (min-width: 761px) {
   .maker-opening {
-    grid-template-areas: "crumb stage" "identity stage" "thumbs stage";
+    grid-template-areas: "crumb stage" "identity stage";
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr;
     column-gap: var(--gap);
     padding-block-start: var(--s-row);
   }
-  .maker-identity { align-self: center; margin-block: var(--s-row); }
+  .maker-identity { align-self: center; margin-block: var(--s-row) var(--s-hero); }
   .maker-identity p { margin-top: var(--s-row); }
-  .maker-jump { margin-top: var(--space-4); }
-  .maker-thumbs { display: flex; grid-area: thumbs; gap: var(--space-2); align-self: end; padding-bottom: var(--size-touch); }
-  .maker-thumbs button {
-    display: block;
-    aspect-ratio: var(--aspect-editorial);
-    width: min(21%, var(--space-section));
-    position: relative;
-  }
-  .maker-thumbs img { position: absolute; inset: 0; }
-  .maker-thumbs .ad-media__msg { display: none; }
-  .maker-thumbs button::after {
-    content: "";
-    position: absolute;
-    top: calc(100% + var(--space-1));
-    inset-inline: 0;
-    border-bottom: var(--border-strong) solid transparent;
-  }
-  .maker-thumbs [aria-current=true]::after { border-color: var(--color-text-primary); }
-  .maker-thumbs button:hover::after { border-color: var(--color-text-secondary); }
   .maker-stage { align-self: center; }
   .maker-caption .type-body-sm { display: inline; }
   .maker-toolbar { align-items: end; }

@@ -6,6 +6,10 @@
 
 Orfeas asked, “Ok now design me the individual brand page as well. Use Florim as the main example but make sure it adapts to brands with multiple categories like Ceramica Cielo. Also make sure that the main page brand link, links to this page as well”
 
+Orfeas added, “every time we add a brand we need to create a short description of its philosophy and design intention and area of expertise in its landing page.” He also asked to remove the collection snippet beneath it and keep the large scrollable preview on the right.
+
+The opening now contains only the name and a short paragraph beside the photograph. The collection grid follows directly below. [Review the Greek and English introductions and their sources for all 22 profiles](introductions.md).
+
 ![Florim opening in Greek](screens/opening-el.jpg)
 
 ![Ceramica Cielo opening in Greek](screens/opening-cielo.jpg)
@@ -30,15 +34,21 @@ An architect may know a name like Rêves, a designer like Matteo Thun or a requi
 
 | Section | Visitor’s question | What appears and its source | If absent | Phone |
 | --- | --- | --- | --- | --- |
-| Breadcrumb and identity | Which maker am I looking at and what do they make? | Home and Brands links from the shared frame, maker name from `brands.name`, concise wording from `brands.summary` and the represented categories. A jump to the range. | Omit an unsupported detail. Only link to makers that have a destination. | Shared compact breadcrumb above the title. Long names wrap. |
-| Featured rooms | Which collection is in this room? | Up to four manually selected `collections.media.hero` images, each with a link using `slug`, a caption from `name`, and `keyFacts` Designer or Author where supplied. Category is the fallback caption. | Use the collection card if the hero is missing. A broken image gets the shared labelled placeholder. One image needs no controls. | Same composition at 3:2, with a name, arrows and horizontal swipe. The thumbnails and secondary credit leave the opening. |
+| Breadcrumb and identity | Which maker am I looking at and what do they make? | Home and Brands links from the shared frame, maker name from `brands.name`, one short paragraph from the existing localised `brands.summary`, based on the maker’s own collection material. No thumbnails or shortcut under it. | Omit an unsupported detail. Only link to makers that have a destination. | Shared compact breadcrumb above the title. Long names wrap. |
+| Featured rooms | Which collection is in this room? | Up to four manually selected `collections.media.hero` images, each with a link using `slug`, a caption from `name`, and `keyFacts` Designer or Author where supplied. Category is the fallback caption. | Use the collection card if the hero is missing. A broken image gets the shared labelled placeholder. One image needs no controls. | Same composition at 3:2, with a name, arrows and horizontal swipe. The secondary credit stays on the wider layout. |
 | Collection controls | Can I narrow this maker to the relevant range? | Distinct `category` values of the maker’s visible collections. A single tile category uses the recorded `sub` looks. Names come from the bilingual category taxonomy. Text filtering matches names, looks, lines and credits printed on cards. | Hide category choices for one category, the look selector below two assigned looks, search up to eight collections, and the index switch up to two. | The view control stays beside the heading. Filters sit underneath and can wrap. |
 | Range | Which collection should I open? | One link per `collections.brand` match using `name`, `slug`, `media.card`, category or look, and documented Line, Author or Designer. Twelve at a time in the gallery, or all names in the A–Z index. | Omit missing metadata. Unclassified entries stay in All and search. Empty results offer a reset. With a single collection the opening links directly to it and the duplicate grid is omitted. | Two equal columns, or full-width rows in the index. The first newly revealed link receives focus after More. |
 | Enquiry and footer | How can I ask Afoi Deli or change languages? | Existing compact shared enquiry and frame with language links. | Keep the shared fallbacks. | Existing responsive frame. |
 
 **Entry points.** Keep the routes `/brands/<slug>/` and `/en/brands/<slug>/`. The homepage logo strip, directory rows, directory gallery and its changing preview photograph already use them. The homepage link to all brands remains a link to the directory. Render the new design at those same maker addresses. No redirects, selector in the homepage, or separate route for a maker’s second category are needed. The proposal’s relative language links pair each example for the stand.
 
-**Selection.** Florim’s other three rooms are Earthtech, Archeologie and Rêves. Cielo’s are Ares, Teseo and Ermes. Keep a representative from each populated category when possible. The four images are an introduction. The complete range below includes collections beyond those four. A category change restricts the available rooms and results together. Look and text filters work on the range alone. The address remembers the filters, view, featured image and batch on Back and when changing language. There is no timer.
+**When a brand is added or refreshed.** Apply this editorial rule across every category. At the first collection scrape, read the maker’s own description and design notes. Identify the maker’s field, an idea that informs the work and one concrete design choice that illustrates it. Write one small paragraph in natural Greek and English, usually two sentences of about 20–30 words in total per language. Use the existing `scraping/<BRAND>/brand.json` fields `summary.el` and `summary.en`. Keep the supporting pages or documents in the source trail. One paragraph belongs to the maker across all categories.
+
+Revisit the paragraph with every later collection. Keep it when it still represents the range. If the evidence is limited to one collection, name that example and narrow the claim. Leave unsupported statements out. When evidence is insufficient, flag the gap for review before publication. Avoid generic claims, biographies, totals and strings of product categories. Check both versions against the same source details and review their length on a phone.
+
+The first collection digest creates a missing brand record. Later collection imports preserve it. For revised copy, check the source dates and run `npm run digest -- --brand scraping/<BRAND>` to refresh `content/brands/<slug>.json`. Verify the paired texts in the generated record and the two landing pages. Keep these steps in the collection workflow when building this family.
+
+**Selection.** Florim’s other three rooms are Earthtech, Archeologie and Rêves. Cielo’s are Ares, Teseo and Ermes. Keep a representative from each populated category when possible. The four images are an introduction. The complete range below includes collections beyond those four. A category change restricts the available rooms and results together. Look and text filters work on the range alone. The address remembers the filters, view, featured image and batch on Back and when changing language. The arrows, keyboard, horizontal trackpad gestures and touch swipes move through the photographs. Vertical wheel movement scrolls the page. There is no timer.
 
 ## 4. Search and answers
 
@@ -53,6 +63,7 @@ An architect may know a name like Rêves, a designer like Matteo Thun or a requi
 | Question | Answer on the page | Evidence | Before scripts? | Missing evidence |
 | --- | --- | --- | --- | --- |
 | Who makes these collections? | Heading and introduction | `brands.name`, `summary` | Yes | Retain the name without unsupported biography. |
+| What informs the work? | The single paragraph under the name | `brands.summary` with evidence from collected design notes and documented collection details | Yes | Restrict the wording to the supported example. |
 | Which collection is shown? | Photograph and linked caption | `media.hero.alt`, `name`, `slug` | Yes, the first is visible | Fall back to the card or pending image. |
 | Who designed it? | Caption or credit below the image in the range | `keyFacts` Designer or Author | Yes | Omit credit. |
 | Which categories and looks can I explore? | Category choices, look options and printed card metadata | `category`, `sub`, `taxonomy/categories` | Yes, scripts reveal the controls | Only offer groups with a matching collection. Sixteen Florim records lack a look. |
@@ -60,7 +71,7 @@ An architect may know a name like Rêves, a designer like Matteo Thun or a requi
 | What sizes, finishes and specific products are available? | Follow the named collection link | Collection and product records at the destination | Yes, via links | No inferred specifications or counts. |
 | Can I ask about availability? | Shared enquiry and showroom contacts | Shared frame | Contacts and form markup are present | No promises. Sending is disabled in the private preview. |
 
-**Images.** Use the record’s localised description of the room and visible material or fitting for each featured image. Card descriptions identify what is pictured, with a finish only when supported. Linked text gives the collection name. Thumbnail images use empty alt text inside buttons named for the selection. The lead has high fetch priority. All others use lazy loading with reserved space and the store’s responsive widths. No external images or new media fields are needed.
+**Images.** Use the record’s localised description of the room and visible material or fitting for each featured image. Card descriptions identify what is pictured, with a finish only when supported. Linked text gives the collection name. The lead has high fetch priority. All others use lazy loading with reserved space and the store’s responsive widths. No external images or new media fields are needed.
 
 **Production.** This fixed proposal contains 71 Florim and five Cielo links as readable HTML. With scripts off the full range remains open. The WordPress build should use the existing indexed catalogue and cache the first page by maker and language. Serve further gallery batches through crawlable pagination, keep the index lightweight and apply filters across all pages. The proposal’s local sorting of a finite review set is for judging the interaction. The theme owns canonical links, alternates, metadata and structured data.
 
@@ -74,8 +85,6 @@ An architect may know a name like Rêves, a designer like Matteo Thun or a requi
 | Greek | English |
 | --- | --- |
 | Συλλογές | Collections |
-| Επιλεγμένες συλλογές | Selected collections |
-| Προβολή [όνομα] | Show [name] |
 | Προηγούμενη φωτογραφία / Επόμενη φωτογραφία | Previous photograph / Next photograph |
 | Κατηγορίες / Όλες | Categories / All |
 | Είδη υγιεινής / Έπιπλα μπάνιου | Sanitary ware / Bathroom furniture |
@@ -87,8 +96,6 @@ An architect may know a name like Rêves, a designer like Matteo Thun or a requi
 | Περισσότερες συλλογές | More collections |
 | Δεν βρέθηκαν συλλογές. / Καθαρισμός φίλτρων | No collections found. / Clear filters |
 | Εικόνα σε αναμονή | Image pending |
-| Πλακίδια και πλάκες πορσελάνης από το Fiorano Modenese της Ιταλίας. | Porcelain tiles and slabs from Fiorano Modenese, Italy. |
-| Νιπτήρες, λεκάνες, μπιντέ και έπιπλα μπάνιου. | Washbasins, toilets, bidets and bathroom furniture. |
 
 ## 6. Needs a field
 
@@ -96,7 +103,7 @@ None. The selected rooms and opening order are choices by Afoi Deli from existin
 
 ## 7. Rules this changes
 
-None. The proposal has no existing family lock. The shared frame, homepage, theme, catalogue records and directory are unchanged in this branch.
+At the owner’s request, omit the usual jump link above the range. Keep the range directly after the introduction and featured photograph, with no intermediate section. The proposal has no existing family lock. The shared frame, homepage, theme, catalogue records and directory are unchanged in this branch.
 
 ## 8. Questions for the owner
 
@@ -106,4 +113,4 @@ None required to review the design.
 
 No physical phones, Safari, Firefox, assistive technology or live WordPress performance test. No form submission. The private preview is a static review copy.
 
-Checked with Chromium at widths from 320 to 1920 pixels, including 760/761 and 1050/1051. Both examples passed keyboard, reduced motion, link, filter, language, Back and no-script checks. Touch emulation covered swiping and homepage navigation. The integrated snapshot linked 22 profiles to 180 collections in each language. All six homepage logo destinations per language and both directory layouts were checked.
+Checked with Chromium at widths from 320 to 1920 pixels, including 760/761 and 1050/1051. Both examples passed keyboard, trackpad, reduced motion, link, filter, language, Back and no-script checks. Touch emulation covered swiping and homepage navigation. The integrated snapshot linked 22 profiles to 180 collections in each language. All six homepage logo destinations per language and both directory layouts were checked.
