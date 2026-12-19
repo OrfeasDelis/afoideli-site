@@ -24,6 +24,15 @@
     const bar = hero.querySelector(".hv-progress i");
     if (slides.length < 2 || pager === null) return;
     let active = 0;
+    function load(slide) {
+      const image = slide.querySelector("img[data-src]");
+      if (image === null) return;
+      image.loading = "eager";
+      if (image.dataset.srcset) image.srcset = image.dataset.srcset;
+      image.src = image.dataset.src;
+      image.removeAttribute("data-src");
+      image.removeAttribute("data-srcset");
+    }
     function show(index, moveFocus) {
       const next = (index + slides.length) % slides.length;
       if (next === active) return;
@@ -32,9 +41,9 @@
       slides[active].inert = true;
       active = next;
       const slide = slides[active];
-      // A later slide's picture is lazy: ask for it as it is about to show.
-      const image = slide.querySelector("img[loading=lazy]");
-      if (image !== null) image.loading = "eager";
+      // A later slide's picture waits in data attributes: give it its address as it shows, and the next one's too.
+      load(slide);
+      load(slides[(active + 1) % slides.length]);
       slide.setAttribute("data-active", "true");
       slide.removeAttribute("aria-hidden");
       slide.inert = false;

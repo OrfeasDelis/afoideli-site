@@ -127,7 +127,7 @@
 .ad-page .hv-company h2 { max-width: 13ch; margin: 0; font-size: clamp(2.4rem, 4vw, 5rem); font-weight: 500; letter-spacing: -.039em; line-height: 1.04; color: inherit; }
 .hv-company dl { margin: 0; border-top: 1px solid #eee9df55; }
 .hv-company dl div { display: grid; grid-template-columns: 55px 1fr; align-items: baseline; gap: 18px; padding: 14px 0; border-bottom: 1px solid #eee9df55; }
-.hv-company dt { font-size: 27px; font-weight: 300; }
+.hv-company dt { font-size: 27px; font-weight: 300; color: var(--muted-on-ink); }
 .hv-company dd { margin: 0; color: #d7d1c6; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 
 /* The brand ribbon: it moves by CSS, pauses on hover, focus or the button, stops off screen; a still grid under
@@ -186,7 +186,12 @@
 }
 @media (max-width: 1000px) { .hv-top { flex-wrap: wrap; gap: 8px; } }
 @media (max-width: 900px) {
+  .hv-company { grid-template-columns: 1fr 1fr; }
+  .hv-kicker { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
   .hv-company { grid-template-columns: 1fr; }
+  .ad-page .hv-company h2 { max-width: 16ch; font-size: clamp(1.9rem, 7.2vw, 2.6rem); }
 }
 @media (max-width: 760px) {
   .hv-feature { bottom: 38px; right: var(--fx-pad); pointer-events: none; }

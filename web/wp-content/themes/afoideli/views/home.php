@@ -24,23 +24,29 @@ $afoideli_home_t    = static fn( $text ) => afoideli_frame_text( $text );
 $afoideli_home_a    = static fn( $text ) => afoideli_home_attr( $text );
 $afoideli_home_pad  = static fn( $n ) => str_pad( (string) (int) $n, 2, '0', STR_PAD_LEFT );
 
-/** A picture of the page: its widths and size where known; the first slide's is fetched first, the rest lazily. */
-$afoideli_home_img = static function ( $picture, $class, $sizes, $first ) use ( $afoideli_home_a ) {
+/**
+ * A picture of the page: its widths and size where known. The first slide's is fetched first; a family's lazily; a
+ * later slide's address waits in data attributes until home.js shows that slide (a hidden slide lies inside the
+ * viewport, where a lazy picture would load at once).
+ */
+$afoideli_home_img = static function ( $picture, $class, $sizes, $mode ) use ( $afoideli_home_a ) {
 	if ( ! is_array( $picture ) ) {
 		return '';
 	}
-	$html = '<img class="' . $class . '" alt="' . $afoideli_home_a( (string) $picture['alt'] ) . '"'
+	$first = 'first' === $mode;
+	$later = 'later' === $mode;
+	$html  = '<img class="' . $class . '" alt="' . $afoideli_home_a( (string) $picture['alt'] ) . '"'
 		. ( $first ? ' fetchpriority="high"' : ' loading="lazy"' ) . ' decoding="async"';
 	if ( $picture['width'] > 0 && $picture['height'] > 0 ) {
 		$html .= ' width="' . (int) $picture['width'] . '" height="' . (int) $picture['height'] . '"';
 	}
 	if ( '' !== (string) $picture['srcset'] ) {
-		$html .= ' srcset="' . esc_attr( $picture['srcset'] ) . '" sizes="' . ( $first ? '' : 'auto, ' ) . $sizes . '"';
+		$html .= ' ' . ( $later ? 'data-srcset' : 'srcset' ) . '="' . esc_attr( $picture['srcset'] ) . '" sizes="' . ( $first || $later ? '' : 'auto, ' ) . $sizes . '"';
 	}
 	if ( ! empty( $picture['position'] ) ) {
 		$html .= ' style="object-position:' . $afoideli_home_a( (string) $picture['position'] ) . '"';
 	}
-	return $html . ' src="' . esc_attr( $picture['src'] ) . '">';
+	return $html . ' ' . ( $later ? 'data-src' : 'src' ) . '="' . esc_attr( $picture['src'] ) . '">';
 };
 
 $afoideli_home_html = '<main id="main" class="site-main hv" data-afd="EnquirySiteProvider" data-afd-i="0">'
@@ -54,7 +60,7 @@ foreach ( $afoideli_home_slides as $afoideli_home_i => $afoideli_home_slide ) {
 	$afoideli_home_first = 0 === $afoideli_home_i;
 	$afoideli_home_html .= '<article class="hv-slide" id="home-slide-' . (int) $afoideli_home_i . '" aria-roledescription="slide" aria-label="' . (int) ( $afoideli_home_i + 1 ) . ' / ' . (int) $afoideli_home_count . '"'
 		. ( $afoideli_home_first ? ' data-active="true"' : ' data-active="false" aria-hidden="true" inert' ) . '>'
-		. '<div class="hv-scene">' . $afoideli_home_img( $afoideli_home_slide['picture'], 'hv-scene__img', '100vw', $afoideli_home_first ) . '</div>'
+		. '<div class="hv-scene">' . $afoideli_home_img( $afoideli_home_slide['picture'], 'hv-scene__img', '100vw', $afoideli_home_first ? 'first' : 'later' ) . '</div>'
 		. '<div class="hv-feature"><h2>' . $afoideli_home_t( $afoideli_home_slide['label'] ) . '</h2>'
 		. '<a class="hv-link hv-link--light" href="' . afoideli_home_href( $afoideli_home_slide['href'] ) . '">' . $afoideli_home_t( $afoideli_home_w( 'site.nav.seeCategory' ) ) . '</a></div></article>';
 }
@@ -76,7 +82,7 @@ if ( null !== $afoideli_home['moodboards'] ) {
 $afoideli_home_html .= '</div><div class="hv-gallery">';
 foreach ( $afoideli_home['families'] as $afoideli_home_family ) {
 	$afoideli_home_html .= '<a class="hv-family" href="' . afoideli_home_href( $afoideli_home_family['href'] ) . '">'
-		. $afoideli_home_img( $afoideli_home_family['picture'], 'hv-family__img', '(max-width: 760px) 50vw, 33vw', false )
+		. $afoideli_home_img( $afoideli_home_family['picture'], 'hv-family__img', '(max-width: 760px) 50vw, 33vw', 'lazy' )
 		. '<h3><span>' . $afoideli_home_t( $afoideli_home_family['label'] ) . '</span>' . afoideli_frame_icon( 'next' ) . '</h3></a>';
 }
 $afoideli_home_html .= '</div>';

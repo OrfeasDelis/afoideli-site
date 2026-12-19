@@ -19,10 +19,10 @@ const FOLDERS = [join(THEME, "assets/img"), join(ROOT, "public")];
 const LIST = join(THEME, "assets/pictures.json");
 /** The widths made of an opener photograph, those smaller than its own. */
 const WIDTHS = [640, 960, 1280, 1600];
-/** The photographs made in several widths: the opener's. */
-const SCALED = /^floor-bath\/landing-[a-z]+\.jpg$/;
+/** The photographs made in several widths: the opener's, and the categories' (opener slides and families, D-136). */
+const SCALED = /^(?:floor-bath\/landing-[a-z]+|categories\/[a-z0-9-]+(?<!-\d{3,4}))\.jpg$/;
 /** The theme's other pictures the home prints, listed with their size only. */
-const LISTED = [/^showrooms\/[a-z0-9-]+\.(?:jpe?g|webp|png)$/, /^categories\/[a-z0-9-]+\.jpg$/];
+const LISTED = [/^showrooms\/[a-z0-9-]+\.(?:jpe?g|webp|png)$/, /^categories\/[a-z0-9-]+(?<!-\d{3,4})\.jpg$/];
 const check = process.argv.includes("--check");
 
 const originals = (folder) =>
