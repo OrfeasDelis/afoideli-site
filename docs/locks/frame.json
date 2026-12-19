@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 9,
+  "version": 10,
   "lockedOn": "2026-12-18",
-  "decision": "D-131",
+  "decision": "D-136",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -74,19 +74,19 @@
     ]
   },
   "pins": {
-    "docs/locks/frame.md": "5369c1007c00c492971d22a2ef35433cd1f08c958721f1144be572ec0ff1d929",
+    "docs/locks/frame.md": "b8fc2d025e23e4984fafdd4f4b5478a12d71df7f44ac6e5ecf1df5e05472047d",
     "docs/design/pages/FRAME.md": "bf6629fa516222075e109eae19f1b4d658345b922fec1d47c3e82a23f40fc370",
-    "web/wp-content/themes/afoideli/views/frame-header.php": "f2ffff17ac28d9bbb345a36bbe7f94c2bb14e97c4dc6af4f52b2f6026bb279c1",
-    "web/wp-content/themes/afoideli/views/frame-footer.php": "8014c36d78f27f175d03b9a16b93daa832189b7299756e82ddc078253f550432",
-    "web/wp-content/themes/afoideli/inc/frame.php": "b23a494bc5a83b14e8a2d358367493a933c7e5abaf45c90cfe30735528925540",
+    "web/wp-content/themes/afoideli/views/frame-header.php": "6198a6512769a6ce193a51aa14b00de2385b7f02992e6209ab41d55529593cf3",
+    "web/wp-content/themes/afoideli/views/frame-footer.php": "51c71524f8c182ed95fcab52a334dd18e150a7bc110846853ebf767d993af787",
+    "web/wp-content/themes/afoideli/inc/frame.php": "13ac59754397e239e80c1bcb0d9747be1684ed66d587845e848f746010268b04",
     "web/wp-content/themes/afoideli/assets/css/menu.css": "1678a7f27eedb3d8f33608d9208449cb73c4a7545de589bd3a5cb3f428082e4b",
     "web/wp-content/themes/afoideli/assets/js/core.js": "27b2c79ea08b06c31f42ab858455eb65071126b32ebea5a9c930b84257ed0b56",
-    "web/wp-content/plugins/afoideli-core/inc/frame.php": "53c5391e485551f864b625ed0e95337a09e4c059ccc78e9a868a11066f202df5",
-    "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "cab4144070ef202ac71af495c13ef5d1081451839bb442e4392f632379931726",
-    "web/wp-content/themes/afoideli/views/home.php": "00b1c956bd152f810f443d87e4992a61a2404bd3eed05e02b9e6c0e412db36bf",
-    "web/wp-content/themes/afoideli/inc/home.php": "c5f4032207a56b6eee89ae8be2ab41a08999196472a5c87612b3aeebab894fd5",
-    "web/wp-content/themes/afoideli/assets/css/home.css": "d28ef1c68f4084b78a3d8d11edc47d7d0aebc2de549aab576cc45655e831b292",
-    "web/wp-content/themes/afoideli/assets/js/home.js": "c3dd694a8aced1c957a1894e261fb137741e9f0a47c9c55a5cdefc1d0a275c12",
+    "web/wp-content/plugins/afoideli-core/inc/frame.php": "8e5a7be8a86e0c1af672f8919eb38c88c81978b807ae60a6df88c26f33849163",
+    "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "4fbbbe74cad7dd14dab08751d517140b470190a1959e99cbfeaf22a6f92544c2",
+    "web/wp-content/themes/afoideli/views/home.php": "b54a6445ae659fabfeaaf5bfc156fda5675ea122adbb8b0cd6fafa7383a66c7d",
+    "web/wp-content/themes/afoideli/inc/home.php": "bf0ab22d79916728597d0a18828a2d1ab067b4914c30eaea427c239b9516f9f9",
+    "web/wp-content/themes/afoideli/assets/css/home.css": "17cb24932d983fc56518789890ec5c400d615d4a1b65e9ec48054c21a01ba086",
+    "web/wp-content/themes/afoideli/assets/js/home.js": "f084df63e3416a2ff85cb62b955c73fc994a9d11ddfdbf64c751868361dfa0fd",
     "web/wp-content/themes/afoideli/assets/css/catalogue.css": "c538161dc6629f5de737ad1bcccdea6f01e24c7ef9ec96947f4b4016c84407b3",
     "web/wp-content/themes/afoideli/inc/pack.php": "04c21e158c5a5f81992f29d5bad196dcce4495e594265d8efb97e7caa903f26f",
     "web/wp-content/themes/afoideli/inc/enqueue.php": "d6d3c85c155212398f4c80ca9a4b7ded88e4e9b0cf22c3acd0d58f8a8094d92a",
@@ -159,6 +159,12 @@
       "date": "2026-12-19",
       "decision": "D-131",
       "note": "v2 frame from the merged design of #76: header, menu dialog with Category and Feel, footer led by the showrooms, tokens; the home keeps its body (variant home)"
+    },
+    {
+      "version": 10,
+      "date": "2026-12-20",
+      "decision": "D-136",
+      "note": "v2 home from the merged design of #76: full-viewport opener with a manual sequence of categories, product families, company section, brand ribbon; showrooms in the footer"
     }
   ]
 }

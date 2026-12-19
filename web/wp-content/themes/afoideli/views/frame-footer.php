@@ -35,9 +35,7 @@ $afoideli_frame_link = static function ( $href, $label, $meta = null, $external 
 $afoideli_frame_prefix = 'en' === $afoideli_frame_lang ? '/en' : '';
 $afoideli_frame_html   = '<footer class="footer">';
 $afoideli_frame_rooms  = (array) ( $afoideli_frame_data['showrooms'] ?? array() );
-// The current home draws its own showrooms (D-120) until its v2 body (the next pull request of this lock): there the
-// footer leaves them out, so they are not shown twice.
-if ( array() !== $afoideli_frame_rooms && 'home' !== $afoideli_frame_variant ) {
+if ( array() !== $afoideli_frame_rooms ) {
 	$afoideli_frame_html .= '<section class="fx-rooms" aria-labelledby="fx-rooms-title"><div class="fx-rooms-top"><h2 id="fx-rooms-title">' . afoideli_frame_text( $afoideli_frame_w( 'ds.showrooms' ) ) . '</h2>'
 		. '<a class="fx-text-link" href="' . afoideli_frame_href( $afoideli_frame_prefix . '/contact' ) . '">' . afoideli_frame_text( $afoideli_frame_w( 'ds.contact' ) ) . '</a></div><div class="fx-stores">';
 	foreach ( $afoideli_frame_rooms as $afoideli_frame_room ) {

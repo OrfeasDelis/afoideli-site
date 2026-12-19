@@ -8,8 +8,8 @@
  *
  * Variables:
  *   $afoideli_frame_lang    "el" or "en".
- *   $afoideli_frame_variant "plain" or "home", the paper header, or "over", the transparent header over a full-viewport
- *                           opener photograph.
+ *   $afoideli_frame_variant "plain", the paper header, or "over", the transparent header over the home's full-viewport
+ *                           opener photograph (D-136).
  *   $afoideli_frame_data    The language's prepared data (afoideli_frame_data()), or an empty array.
  *
  * @package afoideli

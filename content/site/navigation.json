@@ -338,14 +338,13 @@
   "home": {
     "worlds": [
       {
-        "category": "tiles",
-        "picture": "/floor-bath/landing-surfaces.jpg",
-        "words": "site.home.worldAlt.tiles"
-      },
-      {
         "category": "sanitary",
         "picture": "/floor-bath/landing-bath.jpg",
         "words": "site.home.worldAlt.sanitary"
+      },
+      {
+        "category": "tiles",
+        "picture": "/media/florim/sensiterre/gallery-14.webp"
       },
       {
         "category": "taps",
@@ -358,9 +357,23 @@
         "words": "site.home.worldAlt.kitchens"
       },
       {
-        "category": "wellness"
+        "category": "wellness",
+        "picture": "/categories/wellness-yoku-sh.jpg",
+        "decorative": true
+      },
+      {
+        "category": "radiators",
+        "picture": "/categories/radiators-terre.jpg",
+        "decorative": true
       }
     ],
+    "families": {
+      "tiles": "/media/ceramica-sant-agostino/lunaris/csa-lunaris-ocean90180-kry-ivory90180-living.webp",
+      "sanitary": "/media/ceramica-cielo/itaca/hero.webp",
+      "kitchens": "/media/scavolini/scavolini-poetica-2/3b69865f-poetica-pag-22-23.webp",
+      "wellness": "/categories/wellness-yoku-sh.jpg",
+      "radiators": "/categories/radiators-terre.jpg"
+    },
     "brands": [
       "Zucchetti",
       "Ceramica Cielo",

@@ -215,14 +215,13 @@ function afoideli_frame_prepared( $lang ) {
  * <main>), post (the footer, the drawer, the toast), islands.
  *
  * @param string $lang    "el" or "en".
- * @param string $variant "plain"; "over" for the transparent header over a full-viewport opener (D-131); "home" for the
- *                        current home: the plain header, and a footer without the showrooms its body already shows.
+ * @param string $variant "plain", or "over" for the transparent header over the home's full-viewport opener (D-131, D-136).
  * @return array
  */
 function afoideli_frame_record( $lang, $variant = 'plain' ) {
 	static $records = array();
 	$lang    = 'en' === $lang ? 'en' : 'el';
-	$variant = in_array( $variant, array( 'over', 'home' ), true ) ? $variant : 'plain';
+	$variant = 'over' === $variant ? 'over' : 'plain';
 	if ( isset( $records[ $lang . ' ' . $variant ] ) ) {
 		return $records[ $lang . ' ' . $variant ];
 	}

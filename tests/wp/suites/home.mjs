@@ -1,8 +1,9 @@
-// The home page drawn from the records (D-120): `/` and `/en/` print the categories with their brands and pictures, the
-// opener's worlds, the spaces, the static selection of brands and the counts from the data `wp afd import` prepares with the frame's,
-// by navigation.json's `home` and `frame`; a change to those rules or to a record shows after an import, with no code;
-// the opener's first photograph is the one loaded at once, in several widths, and preloaded so; nothing is printed twice
-// in the head. It changes navigation.json and one collection's `order`, and puts both back.
+// The home page drawn from the records (D-120; v2 by D-136): `/` and `/en/` print the opener's slides (navigation.json's
+// `home.worlds`, «Είδη Υγιεινής» first), the product families (the frame's featured categories with `home.families`'
+// pictures) and «More categories» for the rest, the company section's figures and the rolling brand ribbon in the
+// owner's order, from the data `wp afd import` prepares with the frame's; the showrooms are the footer's; a change to
+// those rules shows after an import, with no code; the first slide's photograph is the one loaded at once, in several
+// widths, and preloaded so; nothing is printed twice in the head. It changes navigation.json and puts it back.
 
 import { readdirSync } from "node:fs";
 
@@ -13,8 +14,10 @@ const between = (html, start, end) => {
   return from < 0 || to < 0 ? "" : html.slice(from, to + end.length);
 };
 const islands = (html) => JSON.parse(between(html, '<script type="application/json" id="afoideli-islands">', "</script>").replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "") || "{}");
-const tileLabels = (html, panel) => [...between(html, `id="${panel}"`, "</div></div>").matchAll(/<b>([^<]*)<\/b>/g)].map((match) => decode(match[1]));
-const brandNames = (html) => [...between(html, 'id="home-brands-line"', "</ul>").matchAll(/(?:alt="([^"]+)"|fb-home-brand__name">([^<]*)<)/g)].map((match) => decode(match[1] ?? match[2]));
+const familyLabels = (html) => [...between(html, '<div class="hv-gallery">', "</div>").matchAll(/<h3><span>([^<]*)<\/span>/g)].map((match) => decode(match[1]));
+const moreLinks = (html) => [...between(html, '<details class="hv-more">', "</details>").matchAll(/<a href="([^"]*)">([^<]*)</g)].map((match) => ({ href: decode(match[1]), label: decode(match[2]) }));
+const slideLabels = (html) => [...between(html, '<section class="hv-hero"', "</section>").matchAll(/<h2>([^<]*)<\/h2>/g)].map((match) => decode(match[1]));
+const brandNames = (html) => [...between(html, 'id="home-brands-line"', "</ul>").matchAll(/(?:alt="([^"]+)"|hv-brand__name">([^<]*)<)/g)].map((match) => decode(match[1] ?? match[2]));
 
 export default async function home({ check, importAll, read, write, get, join, dir }) {
   const taxonomy = read("taxonomy/categories.json");
@@ -34,19 +37,24 @@ export default async function home({ check, importAll, read, write, get, join, d
     const data = islands(html);
     check(`${address}: the home answers, drawn with no token left and no placeholder`, page.status === 200 && main !== "" && !html.includes("%%") && !main.includes("PLACEHOLDER"));
 
-    // The categories: every one of the taxonomy, those that hold something first, each with its label.
-    const labels = tileLabels(html, "_R_195fjknmivb_-type");
-    const wanted = taxonomy.map((category) => category.label[lang]);
-    check(`${address}: a tile for every category, with the taxonomy's labels`, labels.length === wanted.length && wanted.every((label) => labels.includes(label)), labels.join(" | "));
-    const enclosures = data.HomeBrowse?.[0]?.categories?.find((entry) => entry.id === "enclosures");
+    // The families: the frame's featured categories that hold something, then «More categories» with every other one.
     const prefix = lang === "en" ? "/en" : "";
-    check(`${address}: an empty category with editorial content links to its own page`,
-      enclosures && labels.at(-1) === enclosures.label && enclosures.href === prefix + "/categories/enclosures" && enclosures.image?.src === navigation.home.pictures.enclosures.src);
+    const label = (id) => taxonomy.find((category) => category.id === id)?.label[lang];
+    const families = familyLabels(html);
+    const featured = navigation.frame.menu.featured.map(label).filter((name) => families.includes(name));
+    check(`${address}: the product families are the featured categories, in the menu's order`, families.length > 0 && JSON.stringify(families) === JSON.stringify(featured), families.join(" | "));
+    const more = moreLinks(html);
+    const wanted = taxonomy.map((category) => category.label[lang]);
+    check(`${address}: every category is a plain link, in the families or «More categories»`, wanted.every((name) => families.includes(name) || more.some((link) => link.label === name)) && families.length + more.length === wanted.length, more.map((link) => link.label).join(" | "));
+    const enclosures = more.find((link) => link.label === label("enclosures"));
+    check(`${address}: an empty category with editorial content links to its own page`, enclosures !== undefined && new URL(enclosures.href).pathname.replace(/\/$/, "") === prefix + "/categories/enclosures");
     const landing = await get(prefix + "/categories/enclosures/");
     check(`${address}: the editorial page retains the photograph and the category-specific enquiry`,
       landing.status === 200 && landing.html.includes(navigation.home.pictures.enclosures.src) && decode(landing.html).includes("type=info&category=enclosures#enquiry"));
-    check(address + ": one shared booking action, with no duplicate in the footer",
-      (main.match(/class="book"/g) || []).length === 1 && !between(html, '<footer class="footer">', "</footer>").includes(lang === "en" ? "Book a visit" : "Κλείστε ραντεβού"));
+    // D-136: the home's own showrooms section and booking action are gone; the footer's showrooms lead (D-131).
+    const footer = between(html, '<footer class="footer">', "</footer>");
+    check(address + ": the showrooms are the footer's, each with its visit, and not repeated in the main",
+      !main.includes('class="book"') && !main.includes("home-showrooms") && (footer.match(/<article class="fx-store">/g) || []).length === 2 && (footer.match(/type=showroom&amp;showroom=/g) || []).length === 2);
     const directory = await get(prefix + "/showrooms/");
     check(address + ": the showroom directory offers the two locations without draft helper copy",
       directory.status === 200 && !between(directory.html, "<main", "</main>").includes("[PLACEHOLDER]"));
@@ -63,41 +71,45 @@ export default async function home({ check, importAll, read, write, get, join, d
       check(`${address}: the one-model grid keeps its choices on the product`,
         !furniture.html.includes('data-afd="FilterBar"') && !islands(furniture.html).FilterBar && furniture.html.includes('/products/'));
     }
-    check(`${address}: the spaces of navigation.json, in its order`, (data.HomeBrowse?.[0]?.spaces ?? []).map((space) => space.id).join() === navigation.home.spaces.map((space) => `space-${space.space}`).join());
-    check(`${address}: the opener's worlds of navigation.json, in its order`, (data.Hero?.[0]?.worlds ?? []).map((world) => world.id).join() === navigation.home.worlds.map((world) => world.category).join());
+    // D-136: «Ανά χώρο» and «Τι κάνουμε» are dropped (the owner: "Drop"); the opener is a manual sequence.
+    check(`${address}: no spaces and no «Τι κάνουμε»`, !main.includes("/spaces/") && !main.includes("home-services") && !data.HomeBrowse);
+    const slides = slideLabels(html);
+    check(`${address}: the opener's slides of navigation.json, in its order, «${label("sanitary")}» first`, slides.length === navigation.home.worlds.length && JSON.stringify(slides) === JSON.stringify(navigation.home.worlds.map((world) => label(world.category))) && slides[0] === label("sanitary"), slides.join(" | "));
+    check(`${address}: one slide shown, the others hidden and inert; the pager waits for the script`, (main.match(/class="hv-slide"[^>]*data-active="true"/g) || []).length === 1 && (main.match(/data-active="false" aria-hidden="true" inert/g) || []).length === slides.length - 1 && /<div class="hv-pager" hidden>/.test(main));
 
+    // D-136 reverses D-124 point 1: the rolling ribbon of every brand, in the owner's order, one copy for the keyboard.
     const names = brandNames(html);
-    check(`${address}: up to six static brands in the owner's order`, names.length === Math.min(6, brandIds.size) &&
-      JSON.stringify(names.slice(0, brands.length)) === JSON.stringify(brands.slice(0, 6)), names.join(" | "));
-    check(`${address}: a single link to the brand directory and no playback control`,
-      (main.match(/href="[^"]*\/brands\/?"/g) || []).length === 1 && !main.includes("fb-home-brands__toggle") && !data.BrandLine);
+    check(`${address}: the ribbon holds every brand of the line, the owner's first, in his order`, names.length === brandIds.size && JSON.stringify(names.slice(0, brands.length)) === JSON.stringify(brands), names.join(" | "));
+    check(`${address}: the ribbon's second copy is hidden and inert; a pause control; one link to the brand directory`,
+      /<ul class="hv-marks hv-marks--echo" aria-hidden="true" inert>/.test(main) && /class="hv-pause" aria-pressed="false"/.test(main) && (main.match(/href="[^"]*\/brands\/?"/g) || []).length === 1 && Boolean(data.BrandLine));
     const counts = [...between(main, "<dl>", "</dl>").matchAll(/<dt>(\d+)<\/dt>/g)].map((match) => Number(match[1]));
     check(`${address}: the counts are the showrooms, the categories and the complete brand directory`, counts.join() === [2, wanted.length, brandIds.size].join(), counts.join());
 
     // The opener's photographs: the first at once and in several widths; the rest lazy.
-    const images = [...between(main, '<section class="fb-home-hero"', "</section>").matchAll(/<img [^>]*>/g)].map((match) => match[0]);
+    const images = [...between(main, '<section class="hv-hero"', "</section>").matchAll(/<img [^>]*>/g)].map((match) => match[0]);
     check(`${address}: the first photograph is fetched first, in several widths, with its size`, /fetchpriority="high"/.test(images[0]) && /srcset="[^"]*-640\.jpg 640w/.test(images[0]) && /sizes="100vw"/.test(images[0]) && /width="\d+" height="\d+"/.test(images[0]) && !/loading="lazy"/.test(images[0]));
     check(`${address}: the other photographs wait (loading="lazy") and none is fetched first`, images.slice(1).every((image) => /loading="lazy"/.test(image) && !/fetchpriority/.test(image)));
     const head = between(html, "<head>", "</head>");
     const preloads = head.match(/<link rel='preload'[^>]*as='image'[^>]*>/g) || [];
-    check(`${address}: the head preloads the first photograph by its widths, and no brand logo`, preloads.some((link) => /landing-surfaces\.jpg/.test(link) && /imagesrcset='[^']*640w/.test(link) && /imagesizes='100vw'/.test(link) && /fetchpriority='high'/.test(link)) && !preloads.some((link) => /\/brands\//.test(link)), preloads.join(" "));
+    check(`${address}: the head preloads the first photograph by its widths, and no brand logo`, preloads.some((link) => /landing-bath\.jpg/.test(link) && /imagesrcset='[^']*640w/.test(link) && /imagesizes='100vw'/.test(link) && /fetchpriority='high'/.test(link)) && !preloads.some((link) => /\/brands\//.test(link)), preloads.join(" "));
     check(`${address}: each head tag once: title, canonical, three alternates, Open Graph, one JSON-LD`, (head.match(/<title>/g) || []).length === 1 && (head.match(/rel="canonical"/g) || []).length === 1 && (head.match(/rel="alternate" hreflang=/g) || []).length === 3 && (head.match(/property="og:type"/g) || []).length === 1 && (head.match(/property="og:url"/g) || []).length === 1 && (head.match(/name="description"/g) || []).length <= 1 && (head.match(/application\/ld\+json/g) || []).length === 1);
   }
 
-  // ------------------------------------------------------------------- a rule changed, a record changed
-  const reordered = { ...navigation, home: { ...navigation.home, brands: [brands[1], brands[0], ...brands.slice(2)] } };
+  // ------------------------------------------------------------------- a rule changed
+  const tilesSlide = navigation.home.worlds.findIndex((world) => world.category === "tiles");
+  const worlds = [navigation.home.worlds[tilesSlide], ...navigation.home.worlds.filter((_, i) => i !== tilesSlide)];
+  const { tiles: _tiles, ...families } = navigation.home.families;
+  const reordered = { ...navigation, home: { ...navigation.home, brands: [brands[1], brands[0], ...brands.slice(2)], worlds, families } };
   write("site/navigation.json", reordered);
-  const app = read("collections/ceramica-flaminia-app.json");
-  const itaca = read("collections/ceramica-cielo-itaca.json");
-  write("collections/ceramica-cielo-itaca.json", { ...itaca, order: 1 });
   const imported = importAll();
   const after = await get("/");
-  const bathroom = islands(after.html).HomeBrowse?.[0]?.spaces?.find((space) => space.id === "space-bathroom");
   check("after an import, the owner's order of brands as navigation.json now gives it", imported.ok && brandNames(after.html).slice(0, 2).join() === [brands[1], brands[0]].join(), brandNames(after.html).slice(0, 2).join());
-  check("after an import, a space's picture follows its first category's first collection", bathroom?.image?.src?.endsWith(itaca.media.card.src) === true && app.media.card.src !== itaca.media.card.src, bathroom?.image?.src);
+  const sensiterre = read("collections/florim-sensiterre.json");
+  check("after an import, the opener begins with the slide navigation.json now puts first, its store picture preloaded", slideLabels(after.html)[0] === taxonomy.find((c) => c.id === "tiles").label.el && /<link rel='preload'[^>]*sensiterre\/gallery-14[^>]*fetchpriority='high'/.test(after.html));
+  const tilesFamily = between(after.html, '<div class="hv-gallery">', "</a>");
+  check("after an import, a family navigation.json names no picture for shows its category's own (the menu's collection)", tilesFamily.includes(sensiterre.media.card.src.replace(/\.webp$/, "")), tilesFamily.slice(0, 300));
   write("site/navigation.json", navigation);
-  write("collections/ceramica-cielo-itaca.json", itaca);
   const restored = importAll();
   const back = await get("/");
-  check("put back, the home is as it was", restored.ok && brandNames(back.html).slice(0, 2).join() === brands.slice(0, 2).join() && islands(back.html).HomeBrowse?.[0]?.spaces?.[0]?.image?.src?.endsWith(app.media.card.src) === true);
+  check("put back, the home is as it was", restored.ok && brandNames(back.html).slice(0, 2).join() === brands.slice(0, 2).join() && slideLabels(back.html)[0] === taxonomy.find((c) => c.id === "sanitary").label.el);
 }

@@ -118,13 +118,30 @@ const HomePicture = z.strictObject({
   position: z.string().regex(/^[a-z0-9.%\s-]+$/i, { error: "must be a CSS object-position such as 50% 40%" }).optional(),
 });
 export const HomeNavigationSchema = z.strictObject({
-  /** The opener's product worlds, in order: a category, with the theme's picture and the key of its description, or with neither to show the category's own picture. */
+  /**
+   * The opener's slides, in order (D-120; a manual sequence since D-136): a category, with a picture or without one to
+   * show the category's own. A theme picture (under public/) carries the key of its description, or `decorative` where
+   * no text describes it yet (the slide's heading names the category); a picture of the store (`/media/…`) takes its
+   * description, size and rights from the record that holds it.
+   */
   worlds: z
-    .array(z.strictObject({ category: LocalId, picture: PublicPath.optional(), words: MessageKey.optional() }))
+    .array(z.strictObject({ category: LocalId, picture: PublicPath.optional(), words: MessageKey.optional(), decorative: z.literal(true).optional() }))
     .min(1)
-    .refine((worlds) => worlds.every((world) => (world.picture === undefined) === (world.words === undefined)), {
-      error: "a world names a picture and the key of its description together, or neither",
-    }),
+    .refine(
+      (worlds) =>
+        worlds.every((world) => {
+          if (world.picture === undefined) return world.words === undefined && world.decorative === undefined;
+          if (world.picture.startsWith("/media/")) return world.words === undefined && world.decorative === undefined;
+          return (world.words === undefined) !== (world.decorative === undefined);
+        }),
+      { error: "a world names a theme picture with the key of its description or `decorative`, a store picture alone, or neither" },
+    ),
+  /**
+   * The product families' pictures (D-136): for a featured category, the picture its gallery tile shows, a store
+   * picture a record holds or a theme picture; the tile's text names it, so the picture is decorative. A category it
+   * does not name shows its own picture.
+   */
+  families: z.record(LocalId, PublicPath).optional(),
   /** The owner's brands in his order, by name (brands.ts, NAMES); every other brand record follows, in its id's order. */
   brands: z.array(NonEmpty).min(1),
   /** The four ways in by space: the space, the key of its name, and the categories it gathers, in order (spaces.ts). */

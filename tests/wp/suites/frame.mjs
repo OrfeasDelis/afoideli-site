@@ -40,8 +40,8 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
       const header = between(html, '<div class="ad-page">', "</header>");
       const over = header.includes("header--over header--light");
       check(`${address} (${what}): one header, one footer, the drawer and the toast`, page.status === 200 && (html.match(/<header class="header/g) || []).length === 1 && (html.match(/<footer class="footer">/g) || []).length === 1 && html.includes('id="list-drawer"') && html.includes('data-afd="Toast"'));
-      // D-131: the solid paper header on every page; the transparent one waits for the home's full-viewport opener.
-      check(`${address}: the solid paper header`, !over);
+      // D-136: the transparent header over the home's full-viewport opener; the solid paper header everywhere else (D-131).
+      check(`${address}: the ${address === "/" || address === "/en/" ? "transparent header over the opener" : "solid paper header"}`, over === (address === "/" || address === "/en/"));
       check(`${address}: the v2 header: Menu and Search, the wordmark, Showrooms, the saved list, the other language`, /id="menu-toggle"[^>]*aria-controls="menu-panel"/.test(header) && /class="hbtn hbtn--search"/.test(header) && /class="hbtn fh-saved"/.test(header) && /class="fh-link" href="[^"]*\/showrooms\/?"/.test(header) && new RegExp(`class="fh-lang" lang="${lang === "en" ? "el" : "en"}"`).test(header) && !header.includes("%%"));
       check(`${address}: the logo of its language`, lang === "en" ? /logo--latin/.test(header) && /afoideli-logo-en-(ink|paper)/.test(header) : /floor-bath\/logo-(black|white)\.png/.test(header));
       const dialog = between(html, '<dialog id="menu-panel"', "</dialog>");
@@ -57,15 +57,10 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
       const wanted = order.map((id) => taxonomy.find((c) => c.id === id).label[lang]);
       check(`${address}: the footer lists every category in navigation.json's order, with the taxonomy's labels`, JSON.stringify(labels.slice(0, wanted.length)) === JSON.stringify(wanted), labels.slice(0, wanted.length).join(" | "));
       const footer = decode(between(html, '<footer class="footer">', "</footer>"));
-      const home = address === "/" || address === "/en/";
-      // D-131: the footer is led by both showrooms (name, address with the map, phones, email, hours); on the current
-      // home, whose body draws them (D-120), the footer names them and the page holds their addresses once.
-      check(`${address}: the showrooms with their addresses, from their records`, showrooms.every((room) => footer.includes(room.name[lang]) && decode(html).includes(room.address[lang].join(", "))));
-      if (!home) {
-        check(`${address}: the footer's showrooms: map, phones, email and hours from their records`, (footer.match(/<article class="fx-store">/g) || []).length === showrooms.length && showrooms.every((room) => footer.includes(room.maps) && room.phones.every((phone) => footer.includes(phone)) && footer.includes(`mailto:${room.email}`) && room.hours.every((row) => footer.includes(row.days[lang]) && footer.includes(row.time[lang]))));
-      } else {
-        check(`${address}: the home's footer leaves out the showrooms its body shows`, !footer.includes('<article class="fx-store">'));
-      }
+      // D-131: the footer is led by both showrooms (name, address with the map, phones, email, hours), on every page,
+      // the home included since its own section left it (D-136).
+      check(`${address}: the footer's showrooms with their addresses, from their records`, showrooms.every((room) => footer.includes(room.name[lang]) && footer.includes(room.address[lang].join(", "))));
+      check(`${address}: the footer's showrooms: map, phones, email and hours from their records`, (footer.match(/<article class="fx-store">/g) || []).length === showrooms.length && showrooms.every((room) => footer.includes(room.maps) && room.phones.every((phone) => footer.includes(phone)) && footer.includes(`mailto:${room.email}`) && room.hours.every((row) => footer.includes(row.days[lang]) && footer.includes(row.time[lang]))));
       check(`${address}: the footer's language links lead to a page`, (footer.match(/hrefLang="(el|en)"/g) || []).length === 2 && !footer.includes("%%"));
       check(`${address}: the config names the menu's route`, new RegExp(`"frame":"${base.replace(/[/.]/g, "\\$&")}\\/wp-json\\/afd\\/v1\\/frame\\?lang=${lang}`).test(html));
     }

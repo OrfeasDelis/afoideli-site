@@ -548,6 +548,49 @@ final class Afoideli_Frame_Builder {
 		return $image;
 	}
 
+	/** @var array<string, array>|null A store picture's address → the record's entry for it, its rights cleared. */
+	private $store_pictures = null;
+
+	/**
+	 * A picture of the store as a record holds it (D-136): its address, size and description in a language, from the
+	 * first collection or product that names it with its rights cleared; null when none does.
+	 *
+	 * @param string $src  The picture's path, "/media/…".
+	 * @param string $lang "el" or "en".
+	 * @return array|null { src, width, height, alt }
+	 */
+	private function store_picture( string $src, string $lang ): ?array {
+		if ( null === $this->store_pictures ) {
+			$this->store_pictures = array();
+			$walk                 = function ( $value ) use ( &$walk ) {
+				if ( ! is_array( $value ) ) {
+					return;
+				}
+				if ( is_string( $value['src'] ?? null ) && 'cleared' === ( $value['rights'] ?? '' ) && ! isset( $this->store_pictures[ $value['src'] ] ) ) {
+					$this->store_pictures[ $value['src'] ] = $value;
+				}
+				foreach ( $value as $item ) {
+					$walk( $item );
+				}
+			};
+			foreach ( array( 'collection', 'product' ) as $type ) {
+				foreach ( $this->source->records( $type ) as $record ) {
+					$walk( $record );
+				}
+			}
+		}
+		$entry = $this->store_pictures[ $src ] ?? null;
+		if ( null === $entry ) {
+			return null;
+		}
+		return array(
+			'src'    => $src,
+			'width'  => (int) ( $entry['width'] ?? 0 ),
+			'height' => (int) ( $entry['height'] ?? 0 ),
+			'alt'    => self::text( $entry['alt'] ?? '', $lang ),
+		);
+	}
+
 	/**
 	 * The home page's data in one language (the Node site's components/templates/home/HomePage.tsx and the lists it read):
 	 * the categories as tiles, the opener's worlds, the spaces, the line of brands and the three counts. The rules are
@@ -717,13 +760,41 @@ final class Afoideli_Frame_Builder {
 				'label' => $entry['label'],
 				'href'  => $entry['href'],
 			);
-			if ( is_string( $world['picture'] ?? null ) ) {
-				$item['picture'] = $world['picture'];
+			$picture = is_string( $world['picture'] ?? null ) ? $world['picture'] : '';
+			if ( str_starts_with( $picture, '/media/' ) ) {
+				// A store picture: its record's description, size and rights (D-136); else the category's own.
+				$item['image'] = $this->store_picture( $picture, $lang ) ?? $entry['image'];
+			} elseif ( '' !== $picture ) {
+				$item['picture'] = $picture;
 				$item['words']   = (string) ( $world['words'] ?? '' );
 			} else {
 				$item['image'] = $entry['image'];
 			}
 			$worlds[] = $item;
+		}
+
+		// The product families (D-136): the featured categories that hold something, in the menu's order, each with the
+		// picture navigation.json names (a store picture a record holds, or a theme picture), else its own tile's.
+		$families = array();
+		foreach ( array_map( 'strval', (array) ( $menu['featured'] ?? array() ) ) as $id ) {
+			$entry = $by_id[ $id ] ?? null;
+			if ( null === $entry || ! ( isset( $collections[ $id ] ) || isset( $products[ $id ] ) ) ) {
+				continue;
+			}
+			$item    = array(
+				'id'    => $id,
+				'label' => $entry['label'],
+				'href'  => $entry['href'],
+			);
+			$picture = is_string( $home['families'][ $id ] ?? null ) ? $home['families'][ $id ] : '';
+			if ( str_starts_with( $picture, '/media/' ) ) {
+				$item['image'] = $this->store_picture( $picture, $lang ) ?? $entry['image'];
+			} elseif ( '' !== $picture ) {
+				$item['picture'] = $picture;
+			} else {
+				$item['image'] = $entry['image'];
+			}
+			$families[] = $item;
 		}
 
 		$spaces = array();
@@ -748,6 +819,7 @@ final class Afoideli_Frame_Builder {
 		return array(
 			'categories' => $tiles,
 			'worlds'     => $worlds,
+			'families'   => $families,
 			'spaces'     => $spaces,
 			'brands'     => array_values( $brands ),
 			'counts'     => array(
