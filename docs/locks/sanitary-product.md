@@ -219,9 +219,10 @@ measured in Chrome at 390, 768 and 1440 px on `/products/ceramica-cielo-enjoy-ej
 | A shot of the gallery (`.sp-shot`); the head's preload; the «Try finishes» front view | 354 / 318 / 563 | `(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) calc(41.3vw + 1px), (max-width: 1557px) 39.1vw, 609px` |
 | A thumbnail (`.sp-thumb`) | 44 / 44 / 44 | `44px` |
 | A finish's sample (`.sp-option`), a swatch | 38 / 38 / 38 | `50px` |
+| A part's chosen sample in the phone's finish links (`.sp-finish-links .sp-sample`, D-123), measured on `/products/ceramica-cielo-itaca-washbasin-floor-cabinet-128/` on 19 December 2026 | 25 / not shown / not shown | `25px` |
 | A piece's card | not shown on this page | `(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px` |
 
-The sample beside the front view is a copy of the option's sample, with its widths. The viewer and the «Try finishes» layers, far larger than a sample, show the picture itself.
+The sample beside the front view is a copy of the option's sample, with its widths. The sample of a finish link is a copy of the option's sample too, with its widths; the script gives it the link's `sizes`, from the `data-sizes` the server printed on its frame. The viewer and the «Try finishes» layers, far larger than a sample, show the picture itself.
 
 ### Budgets and tests
 

@@ -60,6 +60,7 @@ function afoideli_sanprod_sizes() {
 		'shot'   => '(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) calc(41.3vw + 1px), (max-width: 1557px) 39.1vw, 609px',
 		'thumb'  => '44px',
 		'option' => '50px',
+		'link'   => '25px',
 		'piece'  => '(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px',
 	);
 }

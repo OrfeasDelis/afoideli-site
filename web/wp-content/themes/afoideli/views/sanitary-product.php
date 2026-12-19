@@ -140,7 +140,7 @@ endforeach;
 	<div class="mobile-selection sp-finish-links type-caption">
 	<?php foreach ( $afoideli_spm['palettes'] as $afoideli_spp => $afoideli_sppal ) : ?>
 		<a href="#part-<?php echo esc_attr( $afoideli_sppal['part'] ); ?>">
-			<span class="sp-sample" hidden></span>
+			<span class="sp-sample" data-sizes="<?php echo esc_attr( $afoideli_spsz['link'] ); ?>" hidden></span>
 			<span><?php echo esc_html( $afoideli_sppal['title'] ); ?> <span class="sp-link-value"><?php echo esc_html( $afoideli_spm['chosen_names'][ $afoideli_spp ] ?? '' ); ?></span></span>
 		</a>
 	<?php endforeach; ?>

@@ -210,6 +210,8 @@
     if (!sample || one("img", frame)?.src === sample.src) return;
     const image = sample.cloneNode();
     image.loading = "eager";
+    // The sample's widths, with this slot's sizes, which the server printed (D-121).
+    if (image.srcset && frame.dataset.sizes) image.sizes = frame.dataset.sizes;
     image.addEventListener("error", () => { frame.hidden = true; }, { once: true });
     frame.replaceChildren(image);
   }

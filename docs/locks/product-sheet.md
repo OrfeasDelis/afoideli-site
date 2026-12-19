@@ -293,10 +293,11 @@ measured in Chrome at 390, 768 and 1440 px on `/products/florim-sensiterre-modul
 | --- | --- | --- |
 | The piece (`.ps-piece`); the head's preload | 389 / 577 / 841 | `(max-width: 760px) calc(108vw - 32px), (max-width: 1050px) 75.1vw, (max-width: 1560px) 58.4vw, 910px` |
 | A finish's square (`.ps-square`), a swatch | 81 / 79 / 111 | `(max-width: 760px) calc(24.4vw - 14px), (max-width: 1050px) 10.4vw, (max-width: 1550px) 7.75vw, 120px` |
+| A finish's square holding its own photograph where it has no swatch (`.ps-thumbnail`, D-123), measured on `/products/ceramica-sant-agostino-lunaris-lunaris-deco/` on 19 December 2026 | 81 / 79 / 111 | the square's: `(max-width: 760px) calc(24.4vw - 14px), (max-width: 1050px) 10.4vw, (max-width: 1550px) 7.75vw, 120px` |
 | The room's photograph (`.ps-room-photo`) | 354 / 408 / 853 | `(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 53.1vw, (max-width: 1555px) 59.3vw, 922px` |
 | A chip of the room's list (`.ps-chip`), a swatch | 48 / 48 / 48 | `48px` |
 
-A finish's photograph carries `data-photo-srcset`, the product's own `data-general-srcset`, and `.ps-piece` its slot's `data-sizes`; the script sets them with the picture. The enlarged view shows the picture itself.
+A finish's photograph carries `data-photo-srcset`, the product's own `data-general-srcset`, and `.ps-piece` its slot's `data-sizes`; the script sets them with the picture. The enlarged view shows the picture itself. Where a swatch fails and the script shows the finish's own photograph in its square instead (D-123), it takes that photograph's `data-photo-srcset` and the square's `data-sizes` (the thumbnail's), or neither where the photograph has no widths.
 
 ### Budgets and tests
 

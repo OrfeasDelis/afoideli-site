@@ -58,9 +58,18 @@
     function update(failed) {
       // A broken sample can use this article's own photo only. If that fails too, the label stands alone.
       if (failed && frame.matches(".ps-square")) {
-        const photo = one("input", frame.parentElement)?.dataset.photo;
+        const input = one("input", frame.parentElement);
+        const photo = input?.dataset.photo;
         if (photo && !frame.matches(".ps-thumbnail") && photo !== img.getAttribute("src")) {
           frame.classList.add("ps-thumbnail");
+          // The photo's own widths, as the server printed them, with the thumbnail's sizes (D-121); none where it has none.
+          if (input.dataset.photoSrcset) {
+            if (frame.dataset.sizes) img.sizes = frame.dataset.sizes;
+            img.srcset = input.dataset.photoSrcset;
+          } else {
+            img.removeAttribute("srcset");
+            img.removeAttribute("sizes");
+          }
           img.src = photo;
         } else frame.remove();
         return;
