@@ -9,17 +9,31 @@
       "url": "https://www.mutina.it/en/collection/din-by-konstantin-grcic",
       "page": "footer: © 2025 Mutina S.p.a. - VAT 00336880364",
       "retrieved": "2026-11-14"
+    },
+    {
+      "label": "Brand introduction · Mutina",
+      "file": null,
+      "url": "https://www.mutina.it/en/collection/din-by-konstantin-grcic",
+      "page": "DIN · modular mosaic by Konstantin Grcic",
+      "retrieved": "2026-11-14"
+    },
+    {
+      "label": "Brand introduction · Mutina",
+      "file": null,
+      "url": "https://www.mutina.it/en/collection/facesfigures-by-faye-toogood",
+      "page": "Faces & Figures · reliefs by Faye Toogood",
+      "retrieved": "2026-11-21"
     }
   ],
   "unknown": [
-    "The brand's description is not collected: only the DIN page, its catalogue and the site's DIN data were read.",
+    "The company profile was not collected. The introduction draws on DIN and Faces & Figures.",
     "The client's brand list does not name Mutina: its page exists and its collection links it, but the Brands index does not list it."
   ],
   "name": "Mutina",
   "legal": "Mutina S.p.a.",
   "website": "https://www.mutina.it",
   "summary": {
-    "el": "Κεραμικά πλακίδια της Mutina S.p.a.",
-    "en": "Ceramic tiles by Mutina S.p.a."
+    "el": "Η Mutina καλεί σχεδιαστές να εξερευνήσουν τις δυνατότητες του κεραμικού. Ο Konstantin Grcic δουλεύει με τον κάνναβο του ψηφιδωτού DIN και η Faye Toogood με ανάγλυφες ανθρώπινες μορφές.",
+    "en": "Mutina invites designers to explore what ceramic can do. Konstantin Grcic works with the grid of a mosaic in DIN, while Faye Toogood models the human figure in relief."
   }
 }

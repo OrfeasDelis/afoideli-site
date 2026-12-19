@@ -5,14 +5,21 @@
   "website": "https://www.tubesradiatori.com",
   "status": "review",
   "summary": {
-    "el": "Θερμαντικά σώματα και θερμαινόμενες κρεμάστρες πετσετών της Tubes Radiatori.",
-    "en": "Radiators and heated towel rails by Tubes Radiatori."
+    "el": "Η Tubes διερευνά πώς το υλικό αλλάζει την όψη ενός θερμαντικού σώματος. Στο ηλεκτρικό TERRE του Sebastian Herkner, οι πόροι της τερακότας διακρίνονται κάτω από το λείο υάλωμα.",
+    "en": "Tubes explores how materials change the character of a radiator. In Sebastian Herkner’s electric TERRE, the tiny pores of terracotta show through a smooth glaze."
   },
   "sources": [
     {
       "label": "Tubes Radiatori, website, TERRE page: menu and footer",
       "url": "https://www.tubesradiatori.com/en/products/terre/",
-      "page": "menu: Products Radiators, Heated Towel rails, Plug&Play, Accessories, valves and thermostats; footer: Tubes Radiatori S.r.l."
+      "page": "menu: Products Radiators, Heated Towel rails, Plug&Play, Accessories, valves and thermostats; footer: Tubes Radiatori S.r.l.",
+      "retrieved": "2026-11-14"
+    },
+    {
+      "label": "Brand introduction · Tubes",
+      "url": "https://www.tubesradiatori.com/en/products/terre/",
+      "page": "TERRE · Sebastian Herkner’s terracotta radiator and its glazed surface",
+      "retrieved": "2026-11-14"
     }
   ],
   "unknown": [

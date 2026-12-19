@@ -16,11 +16,18 @@
       "url": "https://originalparquet.com/legni-impregnati/?lang=en",
       "page": "«2026 © Original Parquet SpA – P.IVA 00604910398»; «SEDE E PRODUZIONE: Via dell’Artigianato 18, 48011 Alfonsine, Ravenna»",
       "retrieved": "2026-11-21"
+    },
+    {
+      "label": "Brand introduction · Original Parquet",
+      "file": null,
+      "url": "https://originalparquet.com/legni-impregnati/?lang=en",
+      "page": "Impregnati · oak colouring inspired by walnut and wenge",
+      "retrieved": "2026-11-21"
     }
   ],
   "unknown": [
     "Written by Records in wave 5 from the brand block of scraping/ORIGINAL-PARQUET/IMPREGNATI/data/collected.json; no collector wrote a brand file for Original Parquet.",
-    "The Company page's «one of the leading companies in Europe in the production of wooden floors» and the tagline «Quality wood from the world» are claims the content rules keep off a page; the summary keeps the place of production only.",
+    "The Company page's «one of the leading companies in Europe in the production of wooden floors» and the tagline «Quality wood from the world» are claims the content rules keep off a page.",
     "The founding year is not printed on the pages read.",
     "The Greek summary translates the English and awaits the owner's review."
   ],
@@ -28,7 +35,7 @@
   "legal": "Original Parquet SpA",
   "website": "https://originalparquet.com",
   "summary": {
-    "el": "Ξύλινα δάπεδα που παράγει η Original Parquet SpA στο εργοστάσιό της στο Alfonsine της Ραβέννας, στην Ιταλία.",
-    "en": "Wooden floors produced by Original Parquet SpA in its manufacturing plant in Alfonsine, Ravenna, Italy."
+    "el": "Η Original Parquet δουλεύει με το χρώμα στα δάπεδα φυσικού ξύλου. Στη σειρά Impregnati δίνει στη δρυ αποχρώσεις εμπνευσμένες από άλλα ξύλα, όπως η καρυδιά και το βέγκε.",
+    "en": "Original Parquet explores colour in natural wood flooring. For Impregnati, it gives oak shades borrowed from other timbers, including walnut and wenge."
   }
 }

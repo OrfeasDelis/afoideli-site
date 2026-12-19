@@ -18,6 +18,13 @@
     {
       "label": "Scavolini's logo file, as the Floor + Bath design gives it: white lettering in a red square (the mark's logo property)",
       "file": "public/brands/scavolini.svg"
+    },
+    {
+      "label": "Brand introduction · Scavolini",
+      "file": null,
+      "url": "https://www.scavolini.com/ww/kitchens/poetica-kitchen",
+      "page": "Poetica · ash frame doors with veneer or ribbed satin glass",
+      "retrieved": "2026-10-08"
     }
   ],
   "unknown": [
@@ -28,8 +35,8 @@
   "legal": "SCAVOLINI S.P.A.",
   "website": "https://www.scavolini.com",
   "summary": {
-    "el": "Κουζίνες της Scavolini S.p.A., Montelabbate (PU), Ιταλία.",
-    "en": "Kitchens by Scavolini S.p.A., Montelabbate (PU), Italy."
+    "el": "Η Scavolini σχεδιάζει κουζίνες με προσοχή στις λεπτομέρειες της ξυλουργικής. Στη σειρά Poetica, το ίδιο λεπτό πλαίσιο από ξύλο φράξου δέχεται καπλαμά ή ραβδωτό σατινέ γυαλί.",
+    "en": "Scavolini brings the details of fine joinery into the kitchen. A slim ash frame on its Poetica cabinet doors can hold either matching veneer or ribbed satin glass."
   },
   "logo": {
     "onInk": false

@@ -23,19 +23,26 @@
       "url": "https://www.4designsrl.it/wp-content/uploads/2026/07/BARK_4DESIGN.pdf",
       "page": "«4 DESIGN SRL Via La Villa 5, Loc. Ghilardino - 61034 Fossombrone (PU) Italy»",
       "retrieved": "2026-11-21"
+    },
+    {
+      "label": "Brand introduction · 4Design",
+      "file": null,
+      "url": "https://www.4designsrl.it/en/decoratives/",
+      "page": "Arch and Bark · flexible panels on curved walls and bark relief in light and shadow",
+      "retrieved": "2026-11-21"
     }
   ],
   "unknown": [
     "The founding year is not printed: the About page says «For over 10 years».",
     "The name is printed «4DESIGN» (logo, site name), «4Design» (text), «4DESIGN SRL» (footer), «4 DESIGN SRL» (Bark sheet) and «4Design srl» (bespoke folder); the record's name is «4Design», as the text writes it, and the footer's form is the legal name.",
-    "The About page's other wording («MASTERS OF COMFORTABLE SPACES», «High-quality materials») is a claim the content rules keep off a page; the summary keeps the meta description's factual words.",
+    "The About page's other wording («MASTERS OF COMFORTABLE SPACES», «High-quality materials») is a claim the content rules keep off a page.",
     "The Greek summary translates the English and awaits the owner's review."
   ],
   "name": "4Design",
   "legal": "4DESIGN SRL",
   "website": "https://www.4designsrl.it",
   "summary": {
-    "el": "Διακοσμητικές επιφάνειες και ηχοαπορροφητικά συστήματα κατασκευασμένα στην Ιταλία, της 4DESIGN SRL από το Fossombrone (PU) της Ιταλίας.",
-    "en": "Made in Italy decorative surfaces and acoustic systems, by 4DESIGN SRL of Fossombrone (PU), Italy."
+    "el": "Η 4Design δίνει βάθος στους τοίχους με ανάγλυφα πάνελ. Το εύκαμπτο Arch ακολουθεί τις καμπύλες τους, ενώ στο Bark το φως τονίζει την ακανόνιστη υφή του φλοιού.",
+    "en": "4Design gives walls depth with sculpted panels. Arch bends to follow a curve, while Bark recreates the ridges of a tree trunk in light and shadow."
   }
 }

@@ -5,13 +5,26 @@
   "website": "https://www.ceramicacielo.it",
   "status": "review",
   "summary": {
-    "el": "Νιπτήρες, λεκάνες και μπιντέ, μπανιέρες και λεκάνες ντους, καθρέπτες και έπιπλα μπάνιου της Ceramica Cielo S.p.A.",
-    "en": "Washbasins, toilets and bidets, bathtubs and shower trays, mirrors and bathroom furnishings by Ceramica Cielo S.p.A."
+    "el": "Η Ceramica Cielo αντιμετωπίζει τα κεραμικά είδη υγιεινής σαν μικρά γλυπτά. Η καμπύλη ενός νιπτήρα μπορεί να δώσει το σχήμα της σε ολόκληρο το έπιπλο που τον στηρίζει.",
+    "en": "Ceramica Cielo approaches bathroom ceramics as sculpture. The curve of a washbasin can shape the entire cabinet beneath it."
   },
   "sources": [
     {
       "label": "Ceramica Cielo S.p.A., website",
-      "url": "https://www.ceramicacielo.it"
+      "url": "https://www.ceramicacielo.it",
+      "retrieved": "2026-10-04"
+    },
+    {
+      "label": "Brand introduction · Ceramica Cielo",
+      "url": "https://www.ceramicacielo.it/en/collections/itaca/42",
+      "page": "Itaca · rounded geometric forms and freestanding ceramic pieces",
+      "retrieved": "2026-10-04"
+    },
+    {
+      "label": "Brand introduction · Ceramica Cielo",
+      "url": "https://www.ceramicacielo.it/en/collections/ares/47",
+      "page": "Ares · the elliptical basin and cabinet following its profile",
+      "retrieved": "2026-11-29"
     }
   ],
   "rights": {
