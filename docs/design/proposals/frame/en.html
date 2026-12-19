@@ -27,7 +27,20 @@
 <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c6 0 6 12 12 12h3M3 18h3c6 0 6-12 12-12h3m-3-3 3 3-3 3m0 6 3 3-3 3"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12s-7-7-7-12a7 7 0 0 1 14 0M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0"/></symbol><symbol id="i-boards" viewBox="0 0 24 24"><path d="M12 2 1.8 7.5 12 13l10.2-5.5L12 2ZM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5"/></symbol>
 <symbol id="i-unlock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0M12 14v3"/></symbol>
-<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8a9 9 0 0 1 15-2l2 3M21 3v6h-6M20 16a9 9 0 0 1-15 2l-2-3M3 21v-6h6"/></symbol></defs></svg>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8a9 9 0 0 1 15-2l2 3M21 3v6h-6M20 16a9 9 0 0 1-15 2l-2-3M3 21v-6h6"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h10q8 0 8 10"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 4l6 6-6 6M21 10H11q-8 0-8 10"/></symbol>
+<symbol id="i-smaller" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="i-bigger" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="i-front" viewBox="0 0 24 24"><path d="M3 9h12v12H3z M9 9V3h12v12h-6 M9 18v-6m-2.5 2.5L9 12l2.5 2.5"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M9 3h12v12H9z M9 9H3v12h12v-6 M15 6v6m-2.5-2.5L15 12l2.5-2.5"/></symbol>
+<symbol id="i-duplicate" viewBox="0 0 24 24"><path d="M9 9h12v12H9z M6 15H3V3h12v3 M12 15h6m-3-3v6"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M2 12h20m-3-3 3 3-3 3M5 9l-3 3 3 3M12 2v20M9 5l3-3 3 3M9 19l3 3 3-3"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+<symbol id="i-downward" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-finish" viewBox="0 0 24 24"><path d="M4 8h6m4 0h6M4 16h10m4 0h2M10 5v6h4V5ZM14 13v6h4v-6Z"/></symbol>
+<symbol id="i-tidy" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol></defs></svg>
 <header>
  <div class="bar">
  <div class="tools"><button data-open="menu" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg><span>Menu</span></button><button data-open="search" aria-label="Search"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><span>Search</span></button></div>
@@ -154,12 +167,28 @@
 </section>
 <section class="pairing" id="pairings" aria-labelledby="pair-title">
  <div class="composition">
-  <div class="art-caption"><span data-board-label></span><button data-zoom-board aria-label="Enlarge board"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></button></div>
-  <div id="materials" class="materials"></div>
+  <div class="art-caption">
+   <span data-board-label></span>
+   <button type="button" aria-label="Undo" data-canvas="undo"><svg class="icon" aria-hidden="true"><use href="#i-undo"></use></svg></button><button type="button" aria-label="Redo" data-canvas="redo"><svg class="icon" aria-hidden="true"><use href="#i-redo"></use></svg></button>
+   <button type="button" aria-label="Arrange in grid" data-canvas="tidy"><svg class="icon" aria-hidden="true"><use href="#i-tidy"></use></svg><span>Arrange</span></button>
+   <button data-zoom-board aria-label="Enlarge board"><svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg></button>
+  </div>
+  <div id="materials" class="materials" role="group" aria-label="Material board"></div>
+  <div class="art-foot">
+   <div class="art-help"><svg class="icon" aria-hidden="true"><use href="#i-move"></use></svg>Drag samples to arrange them</div>
+   <div class="sample-dock" hidden>
+    <div class="nudge" hidden><button type="button" aria-label="Left" data-canvas="left"><svg class="icon" aria-hidden="true"><use href="#i-left"></use></svg></button><button type="button" aria-label="Up" data-canvas="up"><svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg></button><button type="button" aria-label="Down" data-canvas="down"><svg class="icon" aria-hidden="true"><use href="#i-downward"></use></svg></button><button type="button" aria-label="Right" data-canvas="right"><svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></button></div>
+    <button type="button" aria-label="Edit finish" data-canvas="finish"><svg class="icon" aria-hidden="true"><use href="#i-finish"></use></svg><span></span></button>
+    <button type="button" aria-label="Move" data-canvas="move"><svg class="icon" aria-hidden="true"><use href="#i-move"></use></svg></button><button type="button" aria-label="Make smaller" data-canvas="smaller"><svg class="icon" aria-hidden="true"><use href="#i-smaller"></use></svg></button><button type="button" aria-label="Make larger" data-canvas="bigger"><svg class="icon" aria-hidden="true"><use href="#i-bigger"></use></svg></button>
+    <button type="button" aria-label="Send to back" data-canvas="back"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button><button type="button" aria-label="Bring to front" data-canvas="front"><svg class="icon" aria-hidden="true"><use href="#i-front"></use></svg></button><button type="button" aria-label="Duplicate product" data-canvas="duplicate"><svg class="icon" aria-hidden="true"><use href="#i-duplicate"></use></svg></button>
+   </div>
+   <div class="art-note" hidden>Nostromo · Illustrative finish</div>
+  </div>
+  <span class="sr" id="studio-help">Use arrow keys to move, plus and minus to resize, and brackets to change the stacking order.</span>
  </div>
  <div class="mix">
   <h2 id="pair-title">Material pairings</h2>
-  <p>Mix products from different brands. Select a sample to edit its finish.</p>
+  <p>Drag materials over one another. Select a sample to edit its finish or drag its corner to resize it.</p>
   <div class="mix-tabs">
    <button data-board="0" aria-pressed="true">Board A</button>
    <button data-board="1" aria-pressed="false">Board B</button>
@@ -826,8 +855,8 @@
  <div id="destination-body"></div>
 </dialog>
 <dialog id="board-large" aria-labelledby="board-large-title">
- <div class="dlg-head"><span id="board-large-title">Material pairings</span><button class="x" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
- <div class="materials"></div>
+ <span id="board-large-title" class="sr">Board</span>
+ <div class="inspector" hidden></div>
 </dialog>
 <dialog id="compare" aria-label="Compare pairings"><div class="dlg-head"><span>Compare pairings</span><button class="x" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div><div class="comparisons"></div></dialog>
 <dialog id="finishes" aria-label="Finishes"><div class="dlg-head"><span>Finishes</span><button class="x" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button></div><div class="finish-panel"></div></dialog>

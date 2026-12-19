@@ -385,7 +385,7 @@
     $('#where').hidden=!visit;
     const topic=text('#enquiry-for');
     const subject=request.selectedOptions[0].textContent+(topic?' · '+topic:'')+(visit?' · '+store.selectedOptions[0].textContent:'');
-    const included=enquirySource==='board'?lines(boardItems()):enquirySource==='list'?listText():enquirySource==='item'&&active?lines([current(active)]):'';
+    const included=enquirySource==='board'?lines([...new Set(currentKeys())].map(resolve)):enquirySource==='list'?listText():enquirySource==='item'&&active?lines([current(active)]):'';
     const message=[subject,body.value.trim(),included].filter(Boolean).join('\n\n');
     $('#enquire pre').textContent=message;
     $('#draft').href='mailto:info@afoideli.gr?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
@@ -571,12 +571,8 @@
     e.target.hidden=true;
     frame.append(el('span',t('Εικόνα σε αναμονή','Image pending')));
   },true);
-  // A board owns its product keys. Inspecting a collection never writes back to it.
   const boardKey=saveKey+':pairs';
   const boardName=i=>t('Σύνθεση ','Board ')+(i?'B':'A');
-  const currentKeys=()=>boards[slot];
-  const boardItems=(i=slot)=>boards[i].map(resolve);
-  const position=(id,i=slot)=>boardItems(i).findIndex(o=>o.id===id);
   const countText=n=>n+(n===1?t(' προϊόν',' product'):t(' προϊόντα',' products'));
   const icons=name=>{
     const svg=$('[data-zoom-board] svg').cloneNode(true);
@@ -610,106 +606,531 @@
     const others=all('input',g).map(x=>x.value).filter(x=>x!==o.parts[j]&&x!=='unspecified');
     return others[Math.floor(Math.random()*others.length)]||o.parts[j];
   }));
-  const base=['lunaris','itaca','nostromo'].map(catalogKey);
-  let boards=[base,base.map(k=>presetKey(resolve(k),0,new Set()))];
-  let slot=0, edit=['lunaris','lunaris'];
-  let locks=[new Set(),new Set()], previous=[null,null];
-  // Migrate the original four numeric lock positions to stable product and attribute names.
-  try {
-    const data=JSON.parse(get(boardKey));
-    const valid=arr=>Array.isArray(arr)&&arr.every(k=>resolve(k))&&
-      new Set(arr.map(k=>resolve(k).id)).size===arr.length;
-    if(data?.boards?.length===2&&data.boards.every(valid)){
-      boards=data.boards;
-      slot=data.slot===1?1:0;
-      const old=['lunaris.colour','itaca.basin','itaca.cabinet','nostromo.finish'];
-      boards.forEach((keys,i)=>{
-        const pins=Array.isArray(data.locks?.[i])?data.locks[i]:[];
-        locks[i]=new Set(pins.map(x=>typeof x==='number'?old[x]:x).filter(x=>Object.hasOwn(palette,x)));
-        edit[i]=position(data.edit?.[i],i)>=0?data.edit[i]:resolve(keys[0])?.id;
-      });
+  // A product instance owns its configuration and pins. Each of its samples owns a rectangle.
+  // Rectangles use percentages of a square, shared by the inline, expanded and compare views.
+  let serial=0, slot=0;
+  const uid=()=>++serial;
+  const rowFor=key=>({id:uid(),key,pins:[]});
+  const board=()=>boards[slot];
+  const currentKeys=()=>board().rows.map(r=>r.key);
+  const model=row=>({...resolve(row.key),row});
+  const boardItems=(i=slot)=>boards[i].rows.map(model);
+  const layerId=p=>p.id+'-'+p.field;
+  const selected=()=>board().layers.find(p=>layerId(p)===board().selected);
+  const selectedRow=()=>board().rows.find(r=>r.id===selected()?.id);
+  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+  const rect=(s,x,y,w,h=w)=>({id:s.id,field:s.field,x,y,w,h});
+  const doorPhotos={
+    'scavolini-poetica-1':'poetica-frame-door-pecan-ash.jpg',
+    'scavolini-poetica-2':'poetica-frame-door-rice-ash.jpg',
+    'scavolini-poetica-4':'poetica-frame-door-iron-grey-ash.jpg'
+  };
+  const isTap=o=>o.id==='nostromo'||o.id==='octo';
+  const illustrative=o=>o.id==='nostromo'&&o.parts[0]!=='chrome';
+  const tapNotice=t('Ενδεικτική απεικόνιση με το δείγμα φινιρίσματος της Fantini.','Illustration using the Fantini finish sample.');
+  function samplesFor(o){
+    const sample=(field,shape,src=o.src)=>({id:o.row.id,field,shape,src,o,title:o.title+' · '+o.labels[field]});
+    const swatch=n=>option(groups(o.page)[n],o.parts[n]).dataset.image;
+    if(o.id==='itaca')return [sample(1,'basin',swatch(1)),sample(2,'wood',swatch(2))];
+    if(isTap(o))return [sample(0,'tap')];
+    if(o.id==='poetica')return [sample(0,'door',doorPhotos[o.parts[0]])];
+    if(o.id==='lunaris')return [sample(0,'stone')];
+    return [sample(0,o.id==='sensiterre'?'object':'room')];
+  }
+  const samples=b=>b.rows.flatMap(row=>samplesFor(model(row)));
+  function layout(b,starter=false){
+    const all=samples(b), n=all.length;
+    const find=shape=>all.find(s=>s.shape===shape);
+    if(starter&&n===4&&['stone','wood','basin','tap'].every(find)){
+      return [rect(find('stone'),6,8,51,80),rect(find('wood'),51,25,34,55),
+        rect(find('basin'),32,53,33),rect(find('tap'),48,4,48)];
     }
-  } catch { /* Missing or invalid local data leaves the starter palettes intact. */ }
+    const cols=Math.ceil(Math.sqrt(n)), rows=Math.ceil(n/cols), cell=96/cols;
+    return all.map((s,i)=>{
+      const col=i%cols,row=Math.floor(i/cols);
+      const left=Math.min(cols,n-row*cols);
+      const side=Math.min(68,cell*(s.shape==='basin'?.72:.89));
+      return rect(s,50+(col-(left-1)/2)*cell-side/2,50+(row-(rows-1)/2)*cell-side/2,side);
+    });
+  }
+  function newBoard(keys){
+    const rows=keys.map(rowFor), b={rows,edit:rows[0]?.id||0,selected:null};
+    b.layers=layout(b,true);
+    return b;
+  }
+  const base=['lunaris','itaca','nostromo'].map(catalogKey);
+  let boards=[newBoard(base),newBoard(base.map(k=>presetKey(resolve(k),0,new Set())))];
+  const historyStack=[{past:[],future:[]},{past:[],future:[]}];
+  const checkpoint=()=>{
+    const h=historyStack[slot];
+    h.past.push(structuredClone(board()));
+    if(h.past.length>50)h.past.shift();
+    h.future=[];
+  };
+  function travel(direction){
+    const {past,future}=historyStack[slot], undo=direction==='undo';
+    const from=undo?past:future;
+    if(!from.length)return;
+    (undo?future:past).push(board());
+    boards[slot]=from.pop();
+    drawBoard();
+  }
+  function restore(b,i,data){
+    // v1 and v2 used product IDs and shared locks. Preserve those boards on first open.
+    if(Array.isArray(b)){
+      if(!b.every(k=>resolve(k)))throw Error();
+      const next=newBoard(b);
+      const old=['lunaris.colour','itaca.basin','itaca.cabinet','nostromo.finish'];
+      const pins=(data.locks?.[i]||[]).map(x=>typeof x==='number'?old[x]:x);
+      next.rows.forEach(row=>{
+        const product=resolve(row.key).id;
+        row.pins=pins.filter(pin=>Object.hasOwn(palette,pin)&&pin.startsWith(product+'.'));
+        if(product===data.edit?.[i])next.edit=row.id;
+      });
+      return next;
+    }
+    const rows=b.rows.map(r=>{
+      if(!Number.isSafeInteger(r.id)||r.id<=0||r.id>1e9||!resolve(r.key))throw Error();
+      serial=Math.max(serial,r.id);
+      return {id:r.id,key:r.key,pins:r.pins.filter(p=>Object.hasOwn(palette,p))};
+    });
+    const next={rows,selected:null,edit:rows.find(r=>r.id===b.edit)?.id||0};
+    const expected=new Set(samples(next).map(layerId));
+    if(new Set(rows.map(r=>r.id)).size!==rows.length)throw Error();
+    next.layers=b.layers.map(({id,field,x,y,w,h})=>{
+      if(!Number.isInteger(id)||!Number.isInteger(field)||!expected.delete(layerId({id,field}))||
+        ![x,y,w,h].every(Number.isFinite)||x<0||y<0||w<1||h<1||x+w>100.01||y+h>100.01)throw Error();
+      return {id,field,x,y,w,h};
+    });
+    if(expected.size)throw Error();
+    next.selected=next.layers.some(l=>layerId(l)===b.selected)?b.selected:null;
+    return next;
+  }
+  try{
+    const data=JSON.parse(get(boardKey));
+    if(data?.boards?.length===2){
+      boards=data.boards.map((b,i)=>restore(b,i,data));
+      slot=data.slot===1?1:0;
+    }
+  }catch{ /* Invalid local data leaves the starter palettes intact. */ }
   function rememberBoards(){
-    set(boardKey,JSON.stringify({boards,slot,edit,locks:locks.map(pins=>[...pins])}));
+    set(boardKey,JSON.stringify({boards,slot}));
+  }
+  // Score a few open spaces instead of rearranging the visitor's work when adding a product.
+  function addSamples(row,after){
+    for(const s of samplesFor(model(row))){
+      const layers=board().layers;
+      const copy=layers.find(l=>l.id===after&&l.field===s.field);
+      const n=layers.length;
+      const side=n===0?62:n<4?43:n<8?34:27;
+      let p;
+      if(copy){
+        const {x,y}=copy, k=Math.min(1,78/Math.max(copy.w,copy.h));
+        const w=copy.w*k,h=copy.h*k;
+        const offset=(v,size)=>clamp(v+(v+size>80?-1:1)*size*.38,0,100-size);
+        p=rect(s,offset(x,w),offset(y,h),w,h);
+      }else{
+        let min=Infinity;
+        for(let i=0;i<6;i++)for(let j=0;j<6;j++){
+          const x=3+(94-side)*i/5,y=3+(94-side)*j/5;
+          const overlap=(a,b,len)=>Math.max(0,Math.min(a+side,b+len)-Math.max(a,b));
+          let score=Math.hypot(x+side/2-50,y+side/2-50);
+          for(const l of layers)score+=overlap(x,l.x,l.w)*overlap(y,l.y,l.h);
+          if(score<min){min=score;p=rect(s,x,y,side)}
+        }
+        if(!n)p=rect(s,19,19,62);
+      }
+      layers.push(p);
+    }
+  }
+  function selectLayer(p){
+    board().selected=p?layerId(p):null;
+    if(p)board().edit=p.id;
+  }
+  function focusProduct(row,which){
+    const parts=board().layers.filter(p=>p.id===row.id);
+    selectLayer(parts.find(p=>p.field===which)||parts[0]);
+  }
+  function duplicate(row){
+    checkpoint();
+    const copy=rowFor(row.key);
+    board().rows.splice(board().rows.indexOf(row)+1,0,copy);
+    addSamples(copy,row.id);
+    focusProduct(copy,selected()?.field);
+    drawBoard();
+    if(!large.open)focusRow(copy.id);
+    announce(t('Προστέθηκε αντίγραφο','Copy added')+' · '+resolve(row.key).title);
+  }
+  function removeFromBoard(id){
+    checkpoint();
+    const b=board();
+    b.rows=b.rows.filter(r=>id&&r.id!==id);
+    b.layers=b.layers.filter(p=>id&&p.id!==id);
+    b.selected=null;
+    b.edit=b.rows[0]?.id||0;
+    drawBoard();
+    if(!b.rows.length&&large.open)large.close();
+    if(!large.open)focusRow(b.edit);
+    announce(id?t('Το προϊόν αφαιρέθηκε','Product removed'):t('Η σύνθεση άδειασε','Board cleared'));
+  }
+  function applyPalette(index){
+    const next=boardItems().map(o=>presetKey(o,index,new Set(o.row.pins)));
+    if(!next.every(resolve))return;
+    checkpoint();
+    board().rows.forEach((row,i)=>row.key=next[i]);
+    drawBoard();
+    announce(boardItems().map(o=>o.title+' · '+o.labels.join(', ')).join('. '));
   }
   function boardState(){
-    const keys=currentKeys(), empty=!keys.length, complete=!empty&&keys.every(k=>saved.includes(k));
+    const keys=[...new Set(currentKeys())], empty=!keys.length, complete=!empty&&keys.every(k=>saved.includes(k));
     const save=$('[data-set]');
     $('use',save).setAttribute('href',complete?'#i-check':'#i-plus');
     save.lastChild.textContent=complete?t('Δείτε τη λίστα','View list'):t('Στη λίστα','Save to list')+' ('+keys.length+')';
     $('.mix-actions').hidden=empty;
     $('.tones').hidden=empty;
     $('[data-clear-board]').hidden=empty;
-    $('[data-zoom-board]').hidden=empty;
-    $('[data-board-label]').textContent=boardName(slot)+'  /  '+countText(keys.length);
+    $('[data-zoom-board]').hidden=empty&&!large.open;
+    $('[data-board-label]').textContent=boardName(slot)+'  /  '+countText(board().rows.length);
     all('[data-board]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===slot)));
-    const everyLocked=boardItems().every(o=>groups(o.page).every(g=>!palette[token(o,g)]||locks[slot].has(token(o,g))));
+    const everyLocked=boardItems().every(o=>groups(o.page).every(g=>!palette[token(o,g)]||o.row.pins.includes(token(o,g))));
     for(const b of all('[data-preset],[data-shuffle]')) {
       const i=b.dataset.preset;
       b.disabled=everyLocked;
-      if(i!=null)b.setAttribute('aria-pressed',String(!empty&&!everyLocked&&boardItems().every(o=>presetKey(o,i,locks[slot])===o.key)));
+      if(i!=null)b.setAttribute('aria-pressed',String(!empty&&!everyLocked&&boardItems().every(o=>presetKey(o,i,new Set(o.row.pins))===o.key)));
     }
   }
-  const doorPhotos={
-    'scavolini-poetica-1':'poetica-frame-door-pecan-ash.jpg',
-    'scavolini-poetica-2':'poetica-frame-door-rice-ash.jpg',
-    'scavolini-poetica-4':'poetica-frame-door-iron-grey-ash.jpg'
+  // Clip the supplied camera views to the tap outlines, including the two separate Octo handles.
+  // Immutable local ids let the same model appear in several finishes and dialogs at once.
+  const tapProfiles = {
+    nostromo: {
+      box:'-82 0 836 836', photo:[-360,-370,1280,1280],
+      cut:'M49 50C49 22 222 22 222 50V243L219 247L222 257V303L498 374Q577 396 615 491L643 565L628 575Q609 598 579 599L547 603L520 530Q501 479 460 469L222 408L223 756Q245 767 245 776C245 816 29 817 29 776Q29 770 52 756L50 257L53 248L49 243Z'
+    },
+    octo: {
+      box:'15 -47 608 608', photo:[-310,-350,1200,1200],
+      cut:[
+        'M34 88C34 69 47 59 64 64L130 88L148 79C148 54 164 35 184 35C219 35 245 78 245 108C245 147 214 165 180 142L150 157Q141 161 133 158L57 130C43 124 34 107 34 88Z',
+        'M81 470V433C81 355 120 265 186 231L322 159C315 128 329 98 357 98C392 98 421 139 421 173C421 219 380 234 343 197L209 269C160 296 125 369 125 433V470C125 482 81 482 81 470Z',
+        'M461 249Q461 233 474 226L500 212C500 187 515 164 539 164C573 164 605 204 605 238Q605 259 595 270C617 300 597 333 571 323L482 291Q461 279 461 249Z'
+      ].join('')
+    }
   };
-  function samplesFor(o){
-    const sample=(n,shape,src=o.src)=>({id:o.id,src,shape,title:o.title+' · '+o.labels[n],field:n});
-    const swatch=n=>option(groups(o.page)[n],o.parts[n]).dataset.image;
-    if(o.id==='itaca')return [sample(1,'basin',swatch(1)),sample(2,'wood',swatch(2))];
-    if(o.id==='nostromo')return [sample(0,'metal',swatch(0))];
-    if(o.id==='poetica')return [sample(0,'door',doorPhotos[o.parts[0]])];
-    if(o.id==='lunaris')return [sample(0,'stone')];
-    if(o.id==='octo'||o.id==='sensiterre')return [sample(0,'object')];
-    return [sample(0,'room')];
+  let tapSerial=0;
+  function tapArtwork(o){
+    const profile=tapProfiles[o.id],clipId='tap-outline-'+(++tapSerial);
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const part=(parent,tag,attrs)=>{
+      const node=document.createElementNS(svg.namespaceURI,tag);
+      for(const [name,value] of Object.entries(attrs))node.setAttribute(name,value);
+      parent.append(node);
+      return node;
+    };
+    svg.setAttribute('class','tap-artwork');
+    svg.setAttribute('viewBox',profile.box);
+    svg.setAttribute('aria-hidden','true');
+    const clip=part(part(svg,'defs',{}),'clipPath',{id:clipId});
+    part(clip,'path',{d:profile.cut});
+    const group=part(svg,'g',{'clip-path':'url(#'+clipId+')',style:'isolation:isolate'});
+    const [x,y,width,height]=profile.photo;
+    const product={x,y,width,height,href:o.id==='octo'?o.src:'nostromo-chrome.jpg'};
+    if(o.id==='nostromo'&&o.parts[0]!=='chrome'){
+      // Illustrative finish. Use the centre of the supplier's sample as the material
+      // and the chrome photograph as the source of the tap's shading and reflections.
+      const href=option(groups(o.page)[0],o.parts[0]).dataset.image;
+      part(group,'image',{href,x:-303,y:-156,width:1280,height:1280});
+      part(group,'image',{...product,opacity:0.54,style:'mix-blend-mode:multiply'});
+      part(group,'image',{...product,opacity:0.1,style:'mix-blend-mode:screen'});
+    }else part(group,'image',product);
+    return svg;
+  }
+  const stage=$('#materials'), composition=stage.parentElement, large=$('#board-large');
+  const frame=el('span',null,'selection-frame'), handle=el('span',null,'size-handle');
+  const dock=$('.sample-dock'), inspector=$('.inspector');
+  const announce=msg=>$('#board-status').textContent=msg;
+  const control=name=>$('[data-canvas="'+name+'"]');
+  const label=b=>b.getAttribute('aria-label');
+  const setLabel=(b,txt)=>{b.title=txt;b.setAttribute('aria-label',txt)};
+  handle.title=t('Σύρετε για αλλαγή μεγέθους','Drag to resize');
+  frame.setAttribute('aria-hidden','true');
+  frame.append(handle);
+  function paintBox(node,p){
+    Object.assign(node.style,{left:p.x+'%',top:p.y+'%',width:p.w+'%',height:p.h+'%'});
   }
   function arrange(canvas,i,interactive=false){
     canvas.replaceChildren();
-    const samples=boardItems(i).flatMap(samplesFor);
-    const count=samples.length;
-    canvas.dataset.size=count;
-    if(!count) {
-      canvas.append(el('span',t('Κενή σύνθεση','Empty board'),'empty-art'));
-      return;
-    }
-    const sequence=['stone','basin','wood','metal'];
-    const classic=count===4&&sequence.every(shape=>samples.some(s=>s.shape===shape));
-    if(classic)samples.sort((a,b)=>sequence.indexOf(a.shape)-sequence.indexOf(b.shape));
-    canvas.classList.toggle('classic',classic);
-    samples.forEach(s=>{
+    const b=boards[i], map=new Map(samples(b).map(s=>[layerId(s),s]));
+    if(!b.layers.length)canvas.append(el('span',t('Κενή σύνθεση','Empty board'),'empty-art'));
+    b.layers.forEach((p,z)=>{
+      const s=map.get(layerId(p)), o=s.o;
       const piece=el(interactive?'button':'span',null,'piece '+s.shape);
-      piece.append(photo(s.src,interactive?'':s.title));
-      piece.title=s.title;
-      piece.dataset.sample=s.id;
+      if(isTap(o)){
+        const svg=tapArtwork(o);
+        if(interactive){
+          // The clear space between handles lets the visitor reach the material below.
+          const hit=$('path',svg).cloneNode();
+          hit.setAttribute('class','tap-hit');
+          svg.append(hit);
+        }
+        piece.append(svg);
+      }else piece.append(photo(s.src));
+      paintBox(piece,p);
+      piece.style.zIndex=z+1;
+      piece.dataset.layer=layerId(p);
+      piece.dataset.sample=o.id;
+      const title=s.title+(illustrative(o)?' · '+t('Ενδεικτική απεικόνιση','Illustration'):'');
       if(interactive){
-        piece.setAttribute('aria-label',t('Αλλαγή','Edit')+' · '+s.title);
-        piece.addEventListener('click',()=>editProduct(s.id,s.field));
+        setLabel(piece,title);
+        piece.setAttribute('aria-describedby','studio-help');
+        piece.addEventListener('keydown',e=>pieceKey(e,p));
+        piece.addEventListener('click',e=>{
+          if(e.detail&&suppressClick)return;
+          activate(p,true);
+        });
+      }else{
+        piece.setAttribute('role','img');
+        piece.setAttribute('aria-label',title);
       }
       canvas.append(piece);
     });
+    if(interactive)canvas.append(frame);
   }
+  function refreshTools(){
+    const p=selected(), h=historyStack[slot], b=board();
+    control('undo').disabled=!h.past.length;
+    control('redo').disabled=!h.future.length;
+    control('tidy').disabled=!b.layers.length;
+    frame.hidden=dock.hidden=!p;
+    $('.art-help').hidden=!!p||!b.layers.length;
+    $('.art-note').hidden=!boardItems().some(illustrative);
+    for(const node of all('.piece',stage))node.setAttribute('aria-pressed',String(node.dataset.layer===b.selected));
+    if(!p){
+      inspector.hidden=true;
+      return;
+    }
+    const o=model(selectedRow()), s=samplesFor(o).find(item=>item.field===p.field);
+    paintBox(frame,p);
+    frame.style.zIndex=b.layers.length+1;
+    control('back').disabled=b.layers[0]===p;
+    control('front').disabled=b.layers.at(-1)===p;
+    control('smaller').disabled=Math.min(p.w,p.h)<=10.01;
+    control('bigger').disabled=Math.max(p.w,p.h)>=99.99;
+    control('finish').querySelector('span').textContent=o.labels[p.field];
+    setLabel(control('finish'),t('Φινίρισμα','Finish')+' · '+s.title);
+  }
+  function drawInspector(){
+    inspector.replaceChildren();
+    if(inspector.hidden||!large.open||!selected())return;
+    const o=model(selectedRow());
+    const close=button('', 'x',()=>{inspector.hidden=true;control('finish').focus()});
+    close.append(icons('close'));
+    setLabel(close,t('Κλείσιμο','Close'));
+    const head=el('div',null,'inspector-title');
+    head.append(describe(o),close);
+    inspector.append(head,editor(o,true));
+  }
+  function clearDirection(){
+    $('.nudge').hidden=true;
+    control('move').setAttribute('aria-pressed','false');
+  }
+  function activate(p,open){
+    selectLayer(p);
+    clearDirection();
+    refreshTools();
+    drawInspector();
+    drawRows();
+    rememberBoards();
+    if(open&&!large.open)focusRow(p.id,p.field);
+  }
+  function deselect(){
+    selectLayer(null);
+    refreshTools();
+    clearDirection();
+    rememberBoards();
+  }
+  stage.addEventListener('click',e=>{if(e.target===stage&&!suppressClick)deselect()});
+  composition.addEventListener('click',e=>{
+    if(e.target===composition&&!suppressClick)deselect();
+  });
+  const pieceOf=p=>$('[data-layer="'+layerId(p)+'"]',stage);
+  function bring(p,front){
+    const layers=board().layers;
+    layers.splice(layers.indexOf(p),1);
+    if(front)layers.push(p);else layers.unshift(p);
+    layers.forEach((l,i)=>pieceOf(l).style.zIndex=i+1);
+  }
+  function move(p,x,y){
+    p.x=clamp(x,0,100-p.w);
+    p.y=clamp(y,0,100-p.h);
+  }
+  function resize(p,start,scale,centre){
+    const min=10/Math.min(start.w,start.h);
+    const max=centre?100/Math.max(start.w,start.h):Math.min((100-start.x)/start.w,(100-start.y)/start.h);
+    const k=clamp(scale,min,max);
+    p.w=Math.min(100,start.w*k);
+    p.h=Math.min(100,start.h*k);
+    if(centre)move(p,start.x+(start.w-p.w)/2,start.y+(start.h-p.h)/2);
+  }
+  // Pointer capture keeps a layer under the pointer while it crosses other materials.
+  // Change geometry in place, then update the editor and local storage once on release.
+  let drag=null,suppressClick=false;
+  stage.addEventListener('pointerdown',e=>{
+    if(drag||e.button!==0||!e.isPrimary)return;
+    suppressClick=false;
+    const node=e.target.closest('.piece'), sizing=e.target===handle;
+    const p=sizing?selected():board().layers.find(l=>layerId(l)===node?.dataset.layer);
+    if(!p)return;
+    e.preventDefault();
+    const target=sizing?handle:node;
+    target.setPointerCapture(e.pointerId);
+    drag={p,start:{...p},pointer:e.pointerId,x:e.clientX,y:e.clientY,sizing,span:stage.getBoundingClientRect().width};
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!drag||drag.pointer!==e.pointerId)return;
+    const {p,start,sizing,span}=drag;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved){
+      if(Math.hypot(dx,dy)<4)return;
+      drag.moved=true;
+      checkpoint();
+      clearDirection();
+      selectLayer(p);
+      if(!sizing)bring(p,true);
+      stage.classList.add('handling');
+      refreshTools();
+    }
+    const u=100/span;
+    if(sizing){
+      const ratio=(dx*start.w+dy*start.h)/(start.w**2+start.h**2);
+      resize(p,start,1+ratio*u,false);
+    }else move(p,start.x+dx*u,start.y+dy*u);
+    paintBox(pieceOf(p),p);
+    paintBox(frame,p);
+  });
+  function finishGesture(e){
+    if(!drag||e.pointerId!==drag.pointer)return;
+    const {moved,p,sizing}=drag;
+    drag=null;
+    if(!moved)return;
+    suppressClick=true;
+    stage.classList.remove('handling');
+    if(e.type==='pointercancel'){
+      boards[slot]=historyStack[slot].past.pop();
+      drawBoard();
+      return;
+    }
+    activate(p,false);
+    announce(sizing?t('Το μέγεθος άλλαξε','Resized'):t('Η θέση άλλαξε','Moved'));
+  }
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(name,finishGesture);
+  const vectors={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
+  function perform(action,step=3){
+    if(drag)return;
+    const b=board(),p=selected();
+    if(action==='undo'||action==='redo'){
+      travel(action);
+      if(!board().rows.length&&large.open)large.close();
+      return;
+    }
+    if(action==='tidy'){
+      checkpoint();
+      b.layers=layout(b);
+      drawBoard();
+      return;
+    }
+    if(!p)return;
+    if(action==='finish'){
+      clearDirection();
+      if(!large.open)return focusRow(p.id,p.field);
+      inspector.hidden=!inspector.hidden;
+      drawInspector();
+      if(!inspector.hidden)$('.x',inspector).focus({preventScroll:true});
+      return;
+    }
+    if(action==='move'){
+      const d=$('.nudge');
+      d.hidden=!d.hidden;
+      control('move').setAttribute('aria-pressed',String(!d.hidden));
+      return;
+    }
+    if(action==='duplicate')return duplicate(selectedRow());
+    if(action==='delete')return removeFromBoard(p.id);
+    checkpoint();
+    if(action==='front'||action==='back')bring(p,action==='front');
+    else if(action==='smaller'||action==='bigger')resize(p,{...p},action==='bigger'?1.14:1/1.14,true);
+    else if(vectors[action]){
+      const [x,y]=vectors[action];
+      move(p,p.x+x*step,p.y+y*step);
+    }
+    paintBox(pieceOf(p),p);
+    refreshTools();
+    rememberBoards();
+  }
+  function pieceKey(e,p){
+    const action=({ArrowLeft:'left',ArrowRight:'right',ArrowDown:'down',ArrowUp:'up','+':'bigger','=':'bigger','-':'smaller','[':'back',']':'front',Delete:'delete'})[e.key];
+    if(!action||e.metaKey||e.ctrlKey||e.altKey||drag)return;
+    e.preventDefault();
+    if(p!==selected())activate(p,false);
+    perform(action,e.shiftKey?5:1);
+  }
+  for(const b of all('[data-canvas]')){
+    b.title=label(b);
+    b.addEventListener('click',()=>perform(b.dataset.canvas));
+  }
+  composition.addEventListener('keydown',e=>{
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){
+      e.preventDefault();perform(e.shiftKey?'redo':'undo');
+    }else if(e.key==='Escape'&&!large.open)deselect();
+  });
+  const zoom=$('[data-zoom-board]');
+  const zoomLabel=label(zoom);
+  const placeholder=el('div');
+  let sectionY;
+  zoom.addEventListener('click',()=>{
+    if(large.open)return large.close();
+    clearDirection();
+    sectionY=$('#pairings').getBoundingClientRect().top;
+    placeholder.style.height=composition.offsetHeight+'px';
+    composition.before(placeholder);
+    large.prepend(composition);
+    setLabel(zoom,t('Κλείσιμο','Close'));
+    zoom.replaceChildren(icons('close'));
+    $('#board-large-title').textContent=boardName(slot);
+    openPanel('board-large');
+    zoom.focus({preventScroll:true});
+  });
+  large.addEventListener('cancel',e=>{
+    if(!inspector.hidden){e.preventDefault();inspector.hidden=true;control('finish').focus()}
+  });
+  large.addEventListener('close',()=>{
+    placeholder.replaceWith(composition);
+    inspector.hidden=true;
+    setLabel(zoom,zoomLabel);
+    zoom.replaceChildren(icons('expand'));
+    boardState();
+    if(!board().rows.length)return focusRow(0);
+    zoom.focus({preventScroll:true});
+    scrollBy(0,$('#pairings').getBoundingClientRect().top-sectionY);
+  });
   function describe(o){
     const info=el('span',null,'board-info');
     info.append(el('small',maker(o.page)),el('strong',heading(o.page)),el('span',o.labels.join(' · ')));
     return info;
   }
   const fieldLabel=g=>$('legend',g).firstChild.textContent.trim();
-  function configField(o,g,j){
+  function configField(o,g,j,wide){
     const wrapper=el('div',null,'board-field');
     const id=token(o,g), title=fieldLabel(g), selected=o.parts[j];
     const available=all('input',g).filter(x=>!(id==='lunaris.size'&&o.parts[1]==='plisse'&&x.value!=='60x120'));
-    const controlId='edit-'+o.id+'-'+g.dataset.field;
+    const controlId=(wide?'wide-':'edit-')+o.id+'-'+g.dataset.field;
     const change=value=>{
       const parts=o.parts.slice();
       parts[j]=value;
       if(o.id==='lunaris'&&parts[1]==='plisse')parts[2]='60x120';
       const next=keyOf(o.page,parts);
       if(!resolve(next))return;
-      boards[slot][position(o.id)]=next;
-      previous[slot]=null;
+      checkpoint();
+      o.row.key=next;
+      focusProduct(o.row,j);
       drawBoard();
       const nextControl=document.getElementById(controlId);
       ($('input:checked',nextControl)||nextControl).focus({preventScroll:true});
@@ -749,15 +1170,18 @@
     }
     if(palette[id]){
       const lock=button('', 'lock',()=>{
-        const pins=locks[slot];
+        checkpoint();
+        const pins=new Set(o.row.pins);
         if(pins.has(id))pins.delete(id);else pins.add(id);
-        previous[slot]=null;
+        o.row.pins=[...pins];
         refreshLock();
         rememberBoards();
         boardState();
+        refreshTools();
+        if(wide)drawRows();
       });
       const refreshLock=()=>{
-        const fixed=locks[slot].has(id);
+        const fixed=o.row.pins.includes(id);
         lock.replaceChildren(icons(fixed?'lock':'unlock'));
         lock.setAttribute('aria-pressed',String(fixed));
         lock.title=t('Κλείδωμα στις προτάσεις','Lock when shuffling')+' · '+title;
@@ -768,135 +1192,139 @@
     }
     return wrapper;
   }
-  function editor(o) {
+  function editor(o,wide=false) {
     const panel=el('div',null,'board-options');
-    panel.id='options-'+o.id;
+    panel.id=(wide?'large-options-':'options-')+o.id;
     const fields=el('div',null,'fields for-'+o.id);
-    groups(o.page).forEach((g,j)=>fields.append(configField(o,g,j)));
+    groups(o.page).forEach((g,j)=>fields.append(configField(o,g,j,wide)));
     panel.append(fields);
     if(['terre','yoku'].includes(o.id))panel.append(el('p',t('Η φωτογραφία δείχνει τη συλλογή και παραμένει ίδια σε όλα τα φινιρίσματα.','The collection photo stays the same for every finish.'),'note'));
     if(o.id==='poetica')panel.append(el('p',t('Το δείγμα δείχνει την ξύλινη πόρτα της σύνθεσης.','The sample shows the wooden door for this composition.'),'note'));
+    if(illustrative(o))panel.append(el('p',tapNotice,'note'));
+    if(wide)return panel;
     const tools=el('div',null,'board-line');
+    const clone=button(t('Αντίγραφο','Duplicate'),'text-link',()=>duplicate(o.row));
     const view=el('a',t('Προϊόν','Product'),'text-link');
     view.href='#'+o.key;
-    const swap=button(t('Αντικατάσταση','Replace'),'text-link',()=>showPicker(o.id));
-    const remove=button(t('Αφαίρεση','Remove'),'text-link',()=>removeFromBoard(o.id));
-    tools.append(view,swap,remove);
+    const swap=button(t('Αντικατάσταση','Replace'),'text-link',()=>showPicker(o.row));
+    const remove=button(t('Αφαίρεση','Remove'),'text-link',()=>removeFromBoard(o.row.id));
+    tools.append(view,clone,swap,remove);
     panel.append(tools);
     return panel;
   }
-  const announce=msg=>$('#board-status').textContent=msg;
-  function drawBoard(){
+  function drawRows(){
     const items=$('#board-items');
     items.replaceChildren();
-    arrange($('#materials'),slot,true);
     for(const o of boardItems()){
-      const row=el('div',null,'board-row'), expanded=edit[slot]===o.id;
+      const id=o.row.id, expanded=board().edit===id;
+      const row=el('div',null,'board-row');
       row.dataset.product=o.id;
-      const head=button('', 'board-product',()=>editProduct(expanded?'':o.id,null,o.id));
+      row.dataset.instance=id;
+      const head=button('', 'board-product',()=>{
+        if(expanded){board().edit=0;deselect()}
+        else focusProduct(o.row);
+        drawRows();
+        refreshTools();
+        rememberBoards();
+        focusRow(id);
+      });
       head.setAttribute('aria-expanded',String(expanded));
-      const thumbnail=photo(o.id==='itaca'||o.id==='poetica'||o.id==='octo'||o.id==='sensiterre'?o.src:productPhoto(o));
+      const thumbnail=isTap(o)?el('span',null,'tap-thumbnail'):
+        photo(['itaca','poetica','sensiterre'].includes(o.id)?o.src:productPhoto(o));
+      if(isTap(o))thumbnail.append(tapArtwork(o));
       head.append(thumbnail,describe(o),icons('down'));
       row.append(head);
-      if(expanded) {
-        head.setAttribute('aria-controls','options-'+o.id);
-        row.append(editor(o));
+      if(expanded){
+        const body=editor(o);
+        head.setAttribute('aria-controls',body.id);
+        row.append(body);
       }
       items.append(row);
     }
     if(!currentKeys().length)items.append(el('p',t('Προσθέστε ένα προϊόν από τον κατάλογο ή τη λίστα σας.','Add a product from the catalogue or your saved list.'),'first-hint'));
-    if(previous[slot]){
-      const back=button(t('Αναίρεση','Undo'),'text-link',()=>{
-        const prev=previous[slot];
-        boards[slot]=prev.keys;locks[slot]=prev.pins;edit[slot]=prev.edit;
-        previous[slot]=null;
-        drawBoard();focusRow(edit[slot]);
-      });
-      const line=el('div',null,'board-undo');
-      line.append(el('span',previous[slot].label),back);
-      items.prepend(line);
-    }
+  }
+  function drawBoard(){
+    arrange(stage,slot,true);
+    drawRows();
+    refreshTools();
+    clearDirection();
+    drawInspector();
     rememberBoards();
     boardState();
   }
   function focusRow(id,field){
-    const row=all('.board-row').find(r=>r.dataset.product===id);
+    const row=all('.board-row').find(r=>Number(r.dataset.instance)===id);
     const head=row?$('.board-product',row):$('[data-pick]');
     head.focus({preventScroll:true});
-    const mobile=matchMedia('(max-width:760px) and (min-height:561px)').matches;
-    const top=$('header').offsetHeight+(mobile?$('.pairing>.composition').offsetHeight:0);
+    const top=header.offsetHeight+(getComputedStyle(composition).position==='sticky'&&
+      matchMedia('(max-width:760px)').matches?composition.offsetHeight:0);
     const rect=(row||head).getBoundingClientRect();
     const available=innerHeight-top-12;
     let offset=rect.top-top-6;
     if(rect.height>available&&field!=null&&row){
-      const target=all('.board-field',row)[field].getBoundingClientRect();
-      if(target.bottom-rect.top>available)offset=target.top-top-12;
+      const target=all('.board-field',row)[field]?.getBoundingClientRect();
+      if(target&&target.bottom-rect.top>available)offset=target.top-top-12;
     }
-    if(rect.top<top||rect.bottom>innerHeight-8)scrollBy(0,offset);
+    if(rect.top>=top&&rect.bottom<=innerHeight-8)return;
+    const bounds=$('#pairings').getBoundingClientRect();
+    // Keep the entire work surface visible when the final editor opens near the footer.
+    if(getComputedStyle(composition).position==='sticky'){
+      offset=clamp(offset,bounds.top-header.offsetHeight,bounds.bottom-innerHeight);
+    }
+    scrollBy(0,offset);
   }
-  function editProduct(id,field,focus=id){
-    edit[slot]=id;
-    drawBoard();
-    focusRow(focus,field);
-  }
-  function checkpoint(label){
-    previous[slot]={keys:currentKeys().slice(),pins:new Set(locks[slot]),edit:edit[slot],label};
-  }
-  function removeFromBoard(id){
-    checkpoint(id?heading(getPage(id))+' · '+t('Αφαιρέθηκε','Removed'):t('Η σύνθεση άδειασε','Board cleared'));
-    boards[slot]=id?currentKeys().filter(k=>resolve(k).id!==id):[];
-    locks[slot]=new Set([...locks[slot]].filter(pin=>id&&!pin.startsWith(id+'.')));
-    edit[slot]=resolve(currentKeys()[0])?.id;
-    drawBoard();
-    $('.board-undo button').focus({preventScroll:true});
-    $('.board-undo').scrollIntoView({block:'nearest'});
-  }
-  function applyPalette(index) {
-    const next=boardItems().map(o=>presetKey(o,index,locks[slot]));
-    if(!next.every(resolve))return;
-    boards[slot]=next;
-    previous[slot]=null;
-    drawBoard();
-    announce(boardItems().map(o=>o.title+' · '+o.labels.join(', ')).join('. '));
-  }
-
-  // Catalogue items and saved variants enter through the same validated product-key path.
+  // The destination is always a new instance, even for an identical starting finish.
   let pendingProduct;
   function putOnBoard(o,which,replace){
     slot=which;
-    const at=position(replace||o.id);
-    if(at>=0&&currentKeys()[at]!==o.key){
-      checkpoint(t('Η σύνθεση ενημερώθηκε','Board updated'));
-      if(replace)locks[slot]=new Set([...locks[slot]].filter(pin=>!pin.startsWith(replace+'.')));
-      boards[slot][at]=o.key;
-    }else if(at<0) {
-      previous[slot]=null;
-      boards[slot].push(o.key);
+    checkpoint();
+    const b=board(), row=rowFor(o.key), at=b.rows.indexOf(replace);
+    if(at>=0){
+      const old=b.layers.filter(l=>l.id===replace.id);
+      b.rows[at]=row;
+      const next=samplesFor(model(row));
+      if(old.length===next.length){
+        for(const [index,s] of next.entries()){
+          const p=old.find(l=>l.field===s.field)||old[index];
+          p.id=row.id;
+          p.field=s.field;
+          if(isTap(o)&&p.w!==p.h){
+            const w=Math.min(p.w,p.h);
+            Object.assign(p,rect(s,p.x+(p.w-w)/2,p.y+(p.h-w)/2,w));
+          }
+        }
+      }else{
+        b.layers=b.layers.filter(p=>p.id!==replace.id);
+        addSamples(row);
+      }
+    }else{
+      b.rows.push(row);
+      addSamples(row);
     }
     closePanels();
-    edit[slot]=o.id;
+    focusProduct(row);
     drawBoard();
     if(location.hash!=='#pairings'){
-      pendingProduct=o.id;
+      pendingProduct=row.id;
       location.hash='pairings';
-    }else focusRow(o.id);
+    }else focusRow(row.id);
     announce(o.title+' · '+boardName(slot));
   }
+  const addLabel=(o,i)=>boards[i].rows.some(row=>resolve(row.key).id===o.id)?
+    t('Νέο αντίγραφο','Add another'):t('Προσθήκη','Add');
   function destination(o){
     const summary=el('div',null,'pick-intro');
     summary.append(photo(o.src),describe(o));
     const box=$('#destination-body');
     box.replaceChildren(summary);
-    boards.forEach((keys,i)=>{
-      const existing=keys[position(o.id,i)];
-      const label=existing===o.key?t('Προβολή','View'):existing?t('Ενημέρωση','Update'):t('Προσθήκη','Add');
+    boards.forEach((b,i)=>{
       const target=button('','destination-row',()=>putOnBoard(o,i));
       const info=el('span');
-      info.append(el('strong',boardName(i)),el('small',existing?resolve(existing).labels.join(' · '):countText(keys.length)));
-      target.append(info,el('span',label,'text-link'));
+      info.append(el('strong',boardName(i)),el('small',countText(b.rows.length)));
+      target.append(info,el('span',addLabel(o,i),'text-link'));
       box.append(target);
     });
-    box.append(el('p',t('Μία εκδοχή κάθε προϊόντος ανά σύνθεση. Δοκιμάστε άλλη απόχρωση στη δεύτερη σύνθεση.','Each board holds one version of a product. Use the other board to try a different finish.'),'note'));
+    box.append(el('p',t('Κάθε αντίγραφο έχει τις δικές του διαστάσεις και αποχρώσεις.','Each copy has its own size and finish.'),'note'));
     openPanel('destination');
   }
   const query=$('#pick-query'), category=$('#pick-category');
@@ -910,7 +1338,7 @@
     replacing=replace;
     fromSaved=false;
     category.value=query.value='';
-    $('#board-picker-title').textContent=(replace?t('Αντικατάσταση','Replace')+' · '+heading(getPage(replace)):t('Προσθήκη προϊόντος','Add product'))+' / '+boardName(slot);
+    $('#board-picker-title').textContent=(replace?t('Αντικατάσταση','Replace')+' · '+heading(resolve(replace.key).page):t('Προσθήκη προϊόντος','Add product'))+' / '+boardName(slot);
     refreshPicker();
     openPanel('board-picker');
   }
@@ -920,26 +1348,20 @@
     const q=query.value.split(/\s+/).map(normalize);
     all('[data-source]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.source==='saved')===fromSaved)));
     const items=fromSaved?entries():pages.map(p=>resolve(keyOf(p)));
-    const ordered=items.slice().sort((a,b)=>Number(position(a.id)!==-1)-Number(position(b.id)!==-1));
+    const present=new Set(boardItems().map(o=>o.id));
+    const ordered=items.slice().sort((a,b)=>Number(present.has(a.id))-Number(present.has(b.id)));
     for(const o of ordered){
       const cat=getCard(o.id).dataset.cat;
       const search=normalize([o.title,maker(o.page),text('.desc',o.page),o.detail,all('[data-filter]').find(a=>a.dataset.filter===cat)?.textContent].join(' '));
       if((category.value&&cat!==category.value)||!q.every(w=>search.includes(w)))continue;
-      const old=currentKeys()[position(o.id)];
-      if(replacing&&old)continue;
-      const update=fromSaved&&old&&old!==o.key;
-      const line=button('', 'pick-row',()=>{
-        if(old&&!update){$('#board-picker').close();editProduct(o.id)}
-        else putOnBoard(o,slot,replacing);
-      });
-      const shown=old&&!update?resolve(old):o;
-      const media=photo(fromSaved?shown.src:productPhoto(o));
-      const action=old&&!update?t('Στη σύνθεση','On board'):update?t('Ενημέρωση','Update'):
-        replacing?t('Αλλαγή','Replace'):t('Προσθήκη','Add');
+      if(replacing?.key===o.key)continue;
+      const line=button('', 'pick-row',()=>putOnBoard(o,slot,replacing));
+      const media=photo(fromSaved?o.src:productPhoto(o));
+      const action=replacing?t('Αλλαγή','Replace'):addLabel(o,slot);
       line.dataset.pickItem=o.id;
       const mark=el('span',null,'pick-mark');
-      mark.append(icons(old&&!update?'check':replacing||update?'swap':'plus'),el('small',action));
-      line.append(media,describe(shown),mark);
+      mark.append(icons(replacing?'swap':'plus'),el('small',action));
+      line.append(media,describe(o),mark);
       results.append(line);
     }
     const empty=fromSaved&&!saved.length?t('Η λίστα σας είναι άδεια.','Your saved list is empty.'):t('Δεν βρέθηκαν διαθέσιμα προϊόντα.','No matching products.');
@@ -953,7 +1375,7 @@
   function comparePairs(){
     const target=$('.comparisons');
     target.replaceChildren();
-    boards.forEach((keys,i)=>{
+    boards.forEach((b,i)=>{
       const col=el('section'), art=el('div',null,'composition'), samples=el('div',null,'materials');
       arrange(samples,i);
       art.append(samples);
@@ -969,7 +1391,9 @@
         $('[data-board="'+i+'"]').focus({preventScroll:true});
         $('#pairings').scrollIntoView();
       });
-      col.append(el('h3',boardName(i)),art,dl,choose);
+      col.append(el('h3',boardName(i)),art,dl);
+      if(boardItems(i).some(illustrative))col.append(el('p',tapNotice,'note'));
+      col.append(choose);
       target.append(col);
     });
     openPanel('compare');
@@ -986,19 +1410,12 @@
   $('[data-clear-board]').addEventListener('click',()=>removeFromBoard());
   $('[data-compare]').addEventListener('click',comparePairs);
   $('[data-shuffle]').addEventListener('click',()=>applyPalette());
-  $('[data-zoom-board]').addEventListener('click',()=>{
-    $('#board-large-title').textContent=boardName(slot);
-    arrange($('#board-large .materials'),slot);
-    openPanel('board-large');
-  });
   $('[data-set]').addEventListener('click',()=>{
     saved=[...new Set([...saved,...currentKeys()])];
     persist();
     openPanel('saved');
   });
   drawBoard();
-
-
   // Room photographs are independent from the product image and selected finish.
   for (const section of all('.rooms')) {
     const thumbs = all('.room-thumb', section);
