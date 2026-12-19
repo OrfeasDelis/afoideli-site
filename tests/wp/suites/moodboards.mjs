@@ -66,14 +66,14 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
   const other = collections.find((c) => c.brand !== "florim" && c.category === "tiles");
   const card = { ...base.media.card, src: null, width: null, height: null, rights: "none" };
   delete card.rightsSource;
-  write("collections/zz-mb-new.json", { ...base, id: "zz-mb-new", slug: "zz-mb-new", name: "Zqmb Twin", colours: [base.colours[0]], media: { card } });
-  write("collections/zz-mb-twin.json", { ...other, id: "zz-mb-twin", slug: "zz-mb-twin", name: "Zqmb Twin" });
+  write("collections/zz-test-mb-new.json", { ...base, id: "zz-test-mb-new", slug: "zz-test-mb-new", name: "Zqmb Twin", colours: [base.colours[0]], media: { card } });
+  write("collections/zz-test-mb-twin.json", { ...other, id: "zz-test-mb-twin", slug: "zz-test-mb-twin", name: "Zqmb Twin" });
   write("collections/florim-earthtech.json", { ...base, name: "Earthtech Zqmb", colours: [...base.colours, { ...base.colours[0], id: "zz-new-finish", name: "Zqmb Finish", swatch: "/media/florim/earthtech/zz-new-finish.webp" }] });
   const added = importAll();
   check("an import of new collections builds the index again", added.ok && /Moodboards: build \d+ published/.test(added.out), added.out.slice(-400));
   const twins = await route("", { lang: "el", q: "zqmb twin" });
   check("a brand-new collection appears by itself; two same-named ranges of two brands are two entries", twins.total === 2 && new Set(twins.entries.map((e) => e.brand)).size === 2, JSON.stringify(twins).slice(0, 300));
-  const bare = twins.entries?.find((e) => e.id === "zz-mb-new");
+  const bare = twins.entries?.find((e) => e.id === "zz-test-mb-new");
   check("a collection without a photograph keeps its entry, its one sample its one choice", bare && bare.cover === null && bare.choices === 1, JSON.stringify(bare));
   const renamed = await route("", { lang: "en", q: "earthtech zqmb" });
   check("a renamed collection keeps its id", renamed.entries?.[0]?.id === "florim-earthtech");
@@ -84,16 +84,22 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
   const after = report();
   check("the check passes with the new collections", after.ok && after.en.entries === collections.length + 2, JSON.stringify(after).slice(0, 300));
 
-  // A retirement: the collection leaves the index; nothing else changes.
-  unlinkSync(join(dir, "collections/zz-mb-new.json"));
-  unlinkSync(join(dir, "collections/zz-mb-twin.json"));
+  // A retirement: the collection leaves the index; nothing else changes. Its addresses get their redirects first, as
+  // a real removal's pull request gives them (the tombstone's check in wp afd verify).
+  const redirects = read("site/redirects.json");
+  for (const prefix of ["", "/en"]) {
+    for (const id of ["zz-test-mb-new", "zz-test-mb-twin"]) redirects.push({ from: `${prefix}/collections/${id}`, to: `${prefix}/collections/florim-earthtech` });
+  }
+  write("site/redirects.json", redirects);
+  unlinkSync(join(dir, "collections/zz-test-mb-new.json"));
+  unlinkSync(join(dir, "collections/zz-test-mb-twin.json"));
   write("collections/florim-earthtech.json", base);
   const restored = importAll();
   const retired = wp(["afd", "retire", `--dir=${dir}`]);
   check("a retirement builds the index again", restored.ok && retired.ok && /Moodboards: build \d+ published/.test(retired.out), retired.out.slice(-300));
   const gone = await route("", { lang: "el", q: "zqmb" });
-  const lookup = await route("/choices", { lang: "en", ids: "zz-mb-new|c:" + base.colours[0].id + ",florim-earthtech|c:" + base.colours[1]?.id });
-  check("a retired collection is gone, and a saved choice of it reads as missing, never another", gone.total === 0 && lookup.choices?.[`zz-mb-new|c:${base.colours[0].id}`] === null, JSON.stringify(lookup).slice(0, 300));
+  const lookup = await route("/choices", { lang: "en", ids: "zz-test-mb-new|c:" + base.colours[0].id + ",florim-earthtech|c:" + base.colours[1]?.id });
+  check("a retired collection is gone, and a saved choice of it reads as missing, never another", gone.total === 0 && lookup.choices?.[`zz-test-mb-new|c:${base.colours[0].id}`] === null, JSON.stringify(lookup).slice(0, 300));
   const end = report();
   check("the check passes after the retirement", end.ok && end.el.entries === collections.length, JSON.stringify(end).slice(0, 300));
 

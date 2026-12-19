@@ -158,6 +158,21 @@ return array(
 		afd_same( array( 'fx-2' ), $d['choices'][3]['internal']['products'] );
 		afd_same( array( 'fx-1/gold', 'fx-2/gold' ), $d['report']['unmapped'] );
 	},
+	'a product offered in no finish is its own photograph alone, an exact article; in a setting, nothing' => static function () use ( $afd_mb_brand, $afd_mb_collection, $afd_mb_img, $afd_mb_labels ) {
+		$panel = array(
+			'id'        => 'mk-panel',
+			'name'      => 'Panel P1',
+			'imageMode' => 'isolated',
+			'formats'   => array(),
+			'finishes'  => array(),
+			'media'     => array( 'card' => $afd_mb_img( '/media/panel.webp' ) ),
+		);
+		$room = array_merge( $panel, array( 'id' => 'mk-room', 'imageMode' => 'context', 'media' => array( 'card' => $afd_mb_img( '/media/room.webp' ) ) ) );
+		$d    = afoideli_moodboards_derive( $afd_mb_collection( 'mk-p', 'mk', 'P', 'wall-panels' ), $afd_mb_brand( 'mk', 'Maker' ), array( 'mk-panel' => $panel, 'mk-room' => $room ), 'en', $afd_mb_labels );
+		afd_same( array( 'p:mk-panel' ), array_map( static fn( $c ) => $c['id'], $d['choices'] ) );
+		afd_same( 'tile-sample', $d['choices'][0]['type'] );
+		afd_same( array( 'product' => 'mk-panel', 'finish' => null, 'code' => null ), $d['choices'][0]['ref'] );
+	},
 	'a room photograph is never read as a finish: only the record names one' => static function () use ( $afd_mb_brand, $afd_mb_collection, $afd_mb_img, $afd_mb_labels ) {
 		$p = array(
 			'id'        => 'mk-room',

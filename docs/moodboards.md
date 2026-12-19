@@ -31,9 +31,13 @@ A choice is one picture a board can place, read from the records only (`inc/mood
    - else the finish's own sample (`swatch`): `tile-sample` for tiles, wall panels, parquet and natural materials, whose
      sample is the material's face, placed edge to edge; `chip` for any other category;
    - else nothing: the finish is reported as an **unmapped variant**.
-2. **A colour of the collection** with its sample, that no product's choice already shows: a visual reference of the
+2. **A product offered in no finish** (a wall panel, a mixer body): its own card photograph, when the record says it
+   is photographed alone (`imageMode: isolated`): `tile-sample` for a surface, else `isolated-product`. One article,
+   so an exact configuration when it has no format (or one with one code). A product photographed only in a setting
+   gives no choice.
+3. **A colour of the collection** with its sample, that no product's choice already shows: a visual reference of the
    range (`tile-sample` or `chip`).
-3. **The collection's photograph** (`media.card`) is the entry's cover, always marked `collection-photo` and labelled.
+4. **The collection's photograph** (`media.card`) is the entry's cover, always marked `collection-photo` and labelled.
    It is never a finish.
 
 What a choice never is:
@@ -51,7 +55,8 @@ What a choice never is:
 
 A choice is an **exact configuration** only when the records prove one article (D-142):
 
-- one product and one finish of it (a choice standing for several formats or products is not);
+- one product and one finish of it, or a product offered in no finish (a choice standing for several formats or
+  products is not);
 - the product's finishes form a single group (a finish of the basin of a product whose cabinet has finishes of its own
   does not fix the article: such a choice names its `component`);
 - the product has no format, or exactly one, whose code for that finish is printed (then the code is the

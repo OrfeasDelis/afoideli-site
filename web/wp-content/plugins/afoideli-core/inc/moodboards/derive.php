@@ -335,6 +335,46 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 		}
 		$gallery = array_values( (array) ( $product['gallery'] ?? array() ) );
 		$model   = (string) ( $product['name'] ?? $pid );
+		if ( array() === $finishes ) {
+			// A product offered in no finish is one article: its own photograph, where it is photographed alone, is its
+			// choice (a wall panel, a mixer body). A photograph in a setting stays the product page's.
+			$image = 'isolated' === ( $product['imageMode'] ?? '' ) ? afoideli_moodboards_picture( $product['media']['card'] ?? null, $lang, trim( $brand_name . ' ' . $model ) ) : null;
+			if ( null === $image ) {
+				continue;
+			}
+			$type   = $surface ? 'tile-sample' : 'isolated-product';
+			$single = afoideli_moodboards_configuration( $product, array( 'id' => '' ), 1 );
+			$codes  = array_values( array_filter( (array) ( $product['formats'][0]['codes'] ?? array() ), 'is_string' ) );
+			$config = '' === $single ? '' : ( 1 === count( (array) ( $product['formats'] ?? array() ) ) && 1 === count( $codes ) ? $codes[0] : null );
+			$exact  = null !== $config;
+			$add(
+				array(
+					'id'        => 'p:' . $pid,
+					'label'     => $model,
+					'labels'    => array( $model ),
+					'model'     => $model,
+					'component' => null,
+					'image'     => $image,
+					'type'      => $type,
+					'labelled'  => false,
+					'exact'     => $exact,
+					'ref'       => $exact ? array(
+						'product' => $pid,
+						'finish'  => null,
+						'code'    => '' !== $config ? $config : null,
+					) : null,
+					'internal'  => array(
+						'source'    => afoideli_moodboards_source( $product ),
+						'products'  => array( $pid ),
+						'finishes'  => array(),
+						'component' => null,
+						'config'    => $exact ? ( '' !== $config ? $config : $pid ) : null,
+					),
+				),
+				$pid . '|' . $image['src']
+			);
+			continue;
+		}
 		foreach ( $finishes as $finish ) {
 			$label = afoideli_moodboards_text( $finish['name'] ?? '', $lang );
 			$alt   = trim( $brand_name . ' ' . $model . ' · ' . $label );

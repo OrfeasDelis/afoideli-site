@@ -35,8 +35,9 @@ shown as that finish's chip, never as a recoloured photograph, until the owner a
 ## D-142 · 2026-12-19 · When a Moodboards choice is an exact configuration
 
 **Awaiting the owner.** A choice is an exact configuration, which a saved item, a list or a quote line may take, only
-when the records prove one article: one product, one finish of it, a single group of finishes, and no format or exactly
-one whose code for that finish is printed. A sample shared by several formats, a product with several formats, and a
+when the records prove one article: one product, one finish of it (or a product offered in no finish, shown by its own
+photograph taken alone), a single group of finishes, and no format or exactly one whose code for that finish is
+printed. A sample shared by several formats, a product with several formats, and a
 finish of one part of a product whose other parts have finishes of their own are visual references, with no product
 reference in any answer (D-125). The product, finish, component, configuration and source ids are kept on the server
 for the specification and the ERP.
