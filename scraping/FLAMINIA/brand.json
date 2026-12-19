@@ -5,19 +5,27 @@
   "website": "https://www.ceramicaflaminia.it",
   "status": "review",
   "summary": {
-    "el": "Είδη υγιεινής, νιπτήρες και μπαταρίες της Ceramica Flaminia S.p.A.",
-    "en": "Sanitary ware, washbasins and mixers by Ceramica Flaminia S.p.A."
+    "el": "Η Ceramica Flaminia συνδέει τα είδη υγιεινής μέσα από τις αναλογίες τους. Στη σειρά App, η ίδια απαλή καμπύλη διατρέχει νιπτήρες, λεκάνες και μπιντέ.",
+    "en": "Ceramica Flaminia uses proportion to bring bathroom ceramics together. A family of soft curves runs through the washbasins, toilets and bidets of its App collection."
   },
   "sources": [
     {
       "label": "Ceramica Flaminia, website, Company page: footer",
       "url": "https://www.ceramicaflaminia.it/en/company/",
-      "page": "footer: Ceramica Flaminia S.p.A.; 2026 © Copyright Ceramica Flaminia"
+      "page": "footer: Ceramica Flaminia S.p.A.; 2026 © Copyright Ceramica Flaminia",
+      "retrieved": "2026-11-14"
     },
     {
       "label": "Ceramica Flaminia, website, App collection page",
       "url": "https://www.ceramicaflaminia.it/en/collection/app/",
-      "page": "WCs, bidets, urinals, washbasins, and mixers are unified through form and proportion"
+      "page": "WCs, bidets, urinals, washbasins, and mixers are unified through form and proportion",
+      "retrieved": "2026-11-14"
+    },
+    {
+      "label": "Brand introduction · Ceramica Flaminia",
+      "url": "https://www.ceramicaflaminia.it/en/collection/app/",
+      "page": "App · shared proportions and soft lines across the ceramic pieces",
+      "retrieved": "2026-11-14"
     }
   ],
   "unknown": [

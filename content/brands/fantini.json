@@ -13,6 +13,13 @@
       "label": "Fantini product details sheet (PDF), footer",
       "file": "scraping/FANTINI/NOSTROMO/documents/products/24028436/ENG_NOSTROMO_8436_1775897967.pdf",
       "retrieved": "2026-10-07"
+    },
+    {
+      "label": "Brand introduction · Fantini",
+      "file": null,
+      "url": "https://www.fantini.it/en-ww/serie/nostromo/concept",
+      "page": "Nostromo · simplicity of form and a ceiling spout with wall controls",
+      "retrieved": "2026-10-07"
     }
   ],
   "unknown": [
@@ -22,7 +29,7 @@
   "legal": "Fratelli Fantini Spa",
   "website": "https://www.fantini.it",
   "summary": {
-    "el": "Μπαταρίες της Fratelli Fantini Spa, Pella (Novara), Ιταλία.",
-    "en": "Taps by Fratelli Fantini Spa, Pella (Novara), Italy."
+    "el": "Η Fantini σχεδιάζει μπαταρίες με λιτές γραμμές και έμφαση στην κίνηση του χεριού. Στη σειρά Nostromo, το νερό μπορεί να έρχεται από την οροφή και να ρυθμίζεται στον τοίχο.",
+    "en": "Fantini pares its taps back to the simple gesture of controlling water. In one Nostromo configuration, the spout descends from the ceiling and the mixer sits on the wall."
   }
 }

@@ -5,8 +5,8 @@
   "website": "https://euval.com",
   "status": "review",
   "summary": {
-    "el": "Terrazzo EUVAL® της Euragglo s.r.l., από το Lugo di Grezzana της Βερόνας, στην Ιταλία.",
-    "en": "EUVAL® terrazzo by Euragglo s.r.l. of Lugo di Grezzana, Verona, Italy."
+    "el": "Η Euval φτιάχνει terrazzo με μαρμάρινες ψηφίδες και λευκό τσιμέντο. Στη σειρά Matheria οι ψηφίδες μεγαλώνουν και το περίγραμμα κάθε κομματιού μαρμάρου ξεχωρίζει στο σχέδιο.",
+    "en": "Euval makes terrazzo with marble chips and white cement. In Matheria, larger chips bring the individual contours of each piece of marble into focus."
   },
   "documents": {
     "Specification-en.pdf": "MATHERIA/documents/Specification-en.pdf"
@@ -23,6 +23,12 @@
       "document": "Specification-en.pdf",
       "url": "https://euval.com/wp-content/uploads/Specification-en.pdf",
       "page": "«Producer EurAgglo s.r.l. - EUVAL® terrazzo» (page 2, seen rendered on 2026-11-21)",
+      "retrieved": "2026-11-21"
+    },
+    {
+      "label": "Brand introduction · Euval",
+      "url": "https://euval.com/en/collections/matheria/",
+      "page": "Matheria · larger marble chips in white cement",
       "retrieved": "2026-11-21"
     }
   ],

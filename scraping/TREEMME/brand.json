@@ -5,14 +5,21 @@
   "website": "https://www.rubinetterie3m.it",
   "status": "review",
   "summary": {
-    "el": "Μπαταρίες της Rubinetterie Treemme.",
-    "en": "Taps by Rubinetterie Treemme."
+    "el": "Η Treemme δίνει σύγχρονες αναλογίες σε κλασικές φόρμες μπαταριών. Στη σειρά Aurelia του Danilo Fedeli, λεπτές χαράξεις αλλάζουν τον τρόπο που αντανακλάται το φως στον ορείχαλκο.",
+    "en": "Treemme gives classic tap shapes contemporary proportions. On Danilo Fedeli’s Aurelia taps, fine incisions break up reflections on the curved brass surfaces."
   },
   "sources": [
     {
       "label": "Rubinetterie Treemme, website, Aurelia collection page: footer",
       "url": "https://www.rubinetterie3m.it/en/design/aurelia",
-      "page": "footer: Rubinetterie 3M S.r.l.; VAT no. 00109100529; Copyright © 2026 Rubinetterie Treemme. All Rights Reserved"
+      "page": "footer: Rubinetterie 3M S.r.l.; VAT no. 00109100529; Copyright © 2026 Rubinetterie Treemme. All Rights Reserved",
+      "retrieved": "2026-11-14"
+    },
+    {
+      "label": "Brand introduction · Treemme",
+      "url": "https://www.rubinetterie3m.it/en/design/aurelia",
+      "page": "Aurelia · classical proportions and incisions in the curved brass surface",
+      "retrieved": "2026-11-14"
     }
   ],
   "unknown": [

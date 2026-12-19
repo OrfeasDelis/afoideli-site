@@ -5,8 +5,8 @@
   "website": "https://www.florim.com",
   "status": "review",
   "summary": {
-    "el": "Πλακίδια και πλάκες από γρες πορσελανάτο και κεραμικό, της Florim S.p.A. SB από το Fiorano Modenese της Ιταλίας.",
-    "en": "Porcelain stoneware and ceramic tiles and slabs by Florim S.p.A. SB of Fiorano Modenese, Italy."
+    "el": "Η Florim μεταφέρει την ιταλική χειροτεχνία στην κλίμακα της αρχιτεκτονικής. Στα πλακίδια και τις πλάκες πορσελάνης της αποδίδει τη ζεστή υφή του πηλού και τις ψηφίδες του βενετσιάνικου terrazzo.",
+    "en": "Florim brings Italian craft to an architectural scale. Its porcelain tiles and slabs echo the warm textures of worked clay and the scattered chips of Venetian terrazzo."
   },
   "sources": [
     {
@@ -32,6 +32,18 @@
       "url": "https://florim-cdn.thron.com/api/v1/content-delivery/shares/rf8vac/contents/b2c340e6-3b08-480b-894e-ba8f8f7440e7/pdf/Aggiornamento_06_2026_CATALOGO%20SENSI%20TERRE.pdf",
       "page": "Florim Ceramiche S.p.A. SB Via Canaletto, 24 /41042 Fiorano Modenese (MO) / T. +39 0536 840111 / florim.com",
       "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Brand introduction · Florim",
+      "url": "https://www.florim.com/en/products/all-collections/sensiterre",
+      "page": "SensiTerre · the warmth and surface texture of clay",
+      "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Brand introduction · Florim",
+      "url": "https://www.florim.com/en/products/all-collections/sensivenezia",
+      "page": "SensiVenezia · Venetian terrazzo interpreted in large porcelain formats",
+      "retrieved": "2026-12-06"
     }
   ],
   "unknown": [
@@ -39,7 +51,7 @@
     "The maker's name is printed three ways: «Florim S.p.A. SB» on the website's legal notices, «Florim S.p.A. SB a socio unico» in the Glam Luxe technical sheet's footer and «Florim Ceramiche S.p.A. SB» on the SensiTerre catalogue's back cover; the legal name follows the website.",
     "The site writes FLORIM in capitals in its brand line; the client's brand list writes Florim, so the record's name is Florim.",
     "The design system's demo dataset has its own Florim brand page: while the demo data is kept, /brands/florim is the demo's page, which lists this record's collections after its own.",
-    "The home page's description adds «wide range of high-quality» and «Ideal for any setting»; the summary keeps its factual words only.",
+    "The home page's description adds «wide range of high-quality» and «Ideal for any setting».",
     "The Greek summary translates the English and awaits the owner's review."
   ],
   "rights": {

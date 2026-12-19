@@ -5,10 +5,15 @@
   "website": "https://www.zucchettidesign.it",
   "status": "review",
   "summary": {
-    "el": "Μπαταρίες, εξαρτήματα ντους και αξεσουάρ μπάνιου της Zucchetti Rubinetteria S.p.A.",
-    "en": "Taps, shower fittings and bathroom accessories by Zucchetti Rubinetteria S.p.A."
+    "el": "Η Zucchetti δίνει διαφορετική μορφή σε κάθε μέταλλο. Στις μπαταρίες Octo X κυριαρχούν οι οριζόντιες γραμμές του ανοξείδωτου χάλυβα, ενώ στη Veloce ο ορείχαλκος παίρνει απαλές καμπύλες.",
+    "en": "Zucchetti explores the shape of metal through its taps. Octo X draws horizontal lines in stainless steel, while Veloce gives brass a softer, flowing curve."
   },
   "sources": [
+    {
+      "label": "Zucchetti Rubinetteria S.p.A., website",
+      "url": "https://www.zucchettidesign.it",
+      "retrieved": "2026-10-04"
+    },
     {
       "label": "Zucchetti, website, Veloce collection page: its footer, in the page's data",
       "url": "https://www.zucchettidesign.it/en/zucchetti/veloce",
@@ -26,12 +31,24 @@
       "url": "https://www.zucchettidesign.it/en/products/zve546",
       "page": "JSON-LD Product brand «Zucchetti»; JSON-LD WebSite url https://www.zucchettidesign.it",
       "retrieved": "2026-11-28"
+    },
+    {
+      "label": "Brand introduction · Zucchetti",
+      "url": "https://www.zucchettidesign.it/en/zucchetti/octo-x",
+      "page": "Octo X · horizontal lines and stainless steel",
+      "retrieved": "2026-10-04"
+    },
+    {
+      "label": "Brand introduction · Zucchetti",
+      "url": "https://www.zucchettidesign.it/en/zucchetti/veloce",
+      "page": "Veloce · curved brass fittings",
+      "retrieved": "2026-11-28"
     }
   ],
   "unknown": [
-    "The brand's history and description are not collected: only the Veloce pages were read.",
+    "The company history was not collected. The introduction draws on Octo X and Veloce.",
     "The legal name is the footer's, which the saved pages hold only in their data; the company card in the same data writes it «Zucchetti Rubinetteria S. p. A. », spaced. The brand record already names it as the footer does.",
-    "The summary is the brand record's, unchanged (this file must agree with it); the menu's lines and categories are the facts it rests on. The pages' meta description, in Italian on the English pages, describes the company in prestige words and is not used.",
+    "The pages' meta description, in Italian on the English pages, describes the company in prestige words and is not used.",
     "The brand's logo is already on the site (public/brands/zucchetti.svg): no logo line on this import's list."
   ],
   "rights": {

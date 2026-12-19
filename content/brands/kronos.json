@@ -22,21 +22,28 @@
       "url": "https://kronosceramiche.com/collections/pierre-vive/",
       "page": "Title «… - Kronos Ceramiche - Floor coverings in porcelain stoneware.»; footer «KRONOS 2 CERAMICHE SPA, Via Giardini, 62 – 41042 Fiorano Modenese – MO – Italia; Sede legale: Strada delle Fornaci, 20 – 41126 Modena – MO – Italia»",
       "retrieved": "2026-11-20"
+    },
+    {
+      "label": "Brand introduction · Kronos",
+      "file": null,
+      "url": "https://kronosceramiche.com/collections/le-reverse/",
+      "page": "Le Reverse · Antique and Elegance, worn and freshly cut stone",
+      "retrieved": "2026-12-05"
     }
   ],
   "unknown": [
     "The brand's history is not collected: the About us page prints «50 years of history» and no founding year, and the brand file has no field for it.",
     "The journal prints the maker as «Kronos Ceramiche» in its text and logo and «Kronos 2 ceramiche S.p.A.» on its back cover; the site already lists the brand as Kronos, so the record's name is Kronos and the back cover's name is its legal name.",
     "The website prints the name as «Kronos Ceramiche» (its logo's alt text and page titles) and the company as «KRONOS 2 CERAMICHE SPA» in its footer and «Kronos 2 Ceramiche» in its copyright line; the catalogues' back covers print «KRONOS 2 CERAMICHE S.P.A.».",
-    "The footer prints two addresses, Via Giardini, 62 in Fiorano Modenese and the registered office («Sede legale») at Strada delle Fornaci, 20 in Modena; the summary names Fiorano Modenese, as the journal's back cover does.",
-    "The summary keeps the website's factual words; its other descriptions of the company («supreme representatives of Italian excellence», «exclusive, bespoke design services») are prestige wording the content rules exclude.",
+    "The footer prints two addresses, Via Giardini, 62 in Fiorano Modenese and the registered office («Sede legale») at Strada delle Fornaci, 20 in Modena. The journal's back cover names Fiorano Modenese.",
+    "The website’s descriptions of the company («supreme representatives of Italian excellence», «exclusive, bespoke design services») are prestige wording the content rules exclude.",
     "The Greek summary translates the English and awaits the owner's review."
   ],
   "name": "Kronos",
   "legal": "Kronos 2 ceramiche S.p.A.",
   "website": "https://www.kronosceramiche.com",
   "summary": {
-    "el": "Κεραμικές επενδύσεις δαπέδου και τοίχου και πλακοστρώσεις από γρες πορσελανάτο, για εσωτερικούς και εξωτερικούς χώρους, της Kronos 2 ceramiche S.p.A. από το Fiorano Modenese της Ιταλίας.",
-    "en": "Indoor and outdoor ceramic floor and wall coverings and pavings in porcelain stoneware, by Kronos 2 ceramiche S.p.A. of Fiorano Modenese, Italy."
+    "el": "Η Kronos μελετά πώς αφήνει ο χρόνος το αποτύπωμά του στην πέτρα. Στα πλακίδια πορσελάνης Le Reverse αποδίδει τη φρέσκια τομή και την επιφάνεια που λειαίνουν τα βήματα.",
+    "en": "Kronos studies how stone changes with time. Its Le Reverse porcelain tiles capture both a fresh cut and a surface worn smooth by years of footsteps."
   }
 }
