@@ -888,7 +888,7 @@ body.panel-open .ad-toast, body:has(.ad-drawer:not([hidden]), dialog[open]) .ad-
   .fh .fx-icon, .fh .fh-menu .fx-icon { width: 22px; height: 22px; }
   .ad-page .fh .header-count:not([hidden]) { font-size: 13px; margin-left: 2px; }
   .ad-page .fh .header-count:not([hidden])::before, .ad-page .fh .header-count:not([hidden])::after { content: ""; }
-  .ad-page .fh .fh-lang { font-size: 13px; min-width: 36px; }
+  .ad-page .fh .fh-lang { font-size: 13px; min-width: var(--size-touch); }
 }
 @media (max-width: 365px) {
   .ad-page .fh .fh-lang { display: none; }
@@ -1011,8 +1011,8 @@ dialog.fm::backdrop { background: rgb(22 18 14 / 48%); }
 .fx-text-link:hover { text-decoration-thickness: 2px; }
 .fx-stores { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.35vw, 30px); }
 .fx-store img { display: block; width: 100%; height: auto; aspect-ratio: 1.9; object-fit: cover; background: var(--img-placeholder); }
-.fx-store h3 { margin: 24px 0 10px; font: 400 clamp(1.75rem, 2.4vw, 3rem)/1.14 var(--font-sans); letter-spacing: -.035em; }
-.fx-store h3 a { color: inherit; text-decoration: none; }
+.fx-store h3 { margin: 21px 0 7px; font: 400 clamp(1.75rem, 2.4vw, 3rem)/1.14 var(--font-sans); letter-spacing: -.035em; }
+.fx-store h3 a { display: inline-flex; align-items: center; min-height: var(--size-touch); color: inherit; text-decoration: none; }
 .fx-store h3 a:hover, .fx-map:hover, .fx-calls a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .fx-map { display: inline-flex; align-items: center; gap: 9px; min-height: var(--size-touch); margin: 0; color: inherit; text-decoration: none; }
 .fx-map .fx-icon { width: 18px; height: 18px; }
@@ -1043,7 +1043,7 @@ dialog.fm::backdrop { background: rgb(22 18 14 / 48%); }
   .fx-stores { display: block; }
   .fx-store + .fx-store { margin-top: 46px; }
   .fx-store img { aspect-ratio: 1.55; }
-  .fx-store h3 { margin: 20px 0 4px; }
+  .fx-store h3 { margin: 17px 0 1px; }
   .fx-calls { gap: 0 8px; }
   .fx-bar { padding: 32px var(--fx-pad) 20px; gap: 18px; }
   .fx-logo img { width: 120px; }

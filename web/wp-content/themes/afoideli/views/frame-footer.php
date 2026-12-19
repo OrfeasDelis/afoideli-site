@@ -129,7 +129,7 @@ $afoideli_frame_html .= '</nav><div class="fx-bottom footer-bottom">'
 	. '<span>' . afoideli_frame_text( '© ' . wp_date( 'Y' ) . ' ' . (string) ( $afoideli_frame_data['company'] ?? '' ) ) . '</span>'
 	. '<span class="fb-footer-lang" data-afd="FooterLanguages" data-afd-i="0">';
 foreach ( array( 'el' => 'El', 'en' => 'En' ) as $afoideli_frame_code => $afoideli_frame_key ) {
-	$afoideli_frame_html .= '<a lang="' . $afoideli_frame_code . '" hrefLang="' . $afoideli_frame_code . '" aria-label="' . esc_attr( $afoideli_frame_w( 'tpl.header.langName' . $afoideli_frame_key ) ) . '"'
+	$afoideli_frame_html .= '<a lang="' . $afoideli_frame_code . '" hrefLang="' . $afoideli_frame_code . '" aria-label="' . esc_attr( afoideli_frame_lang_name( $afoideli_frame_lang, $afoideli_frame_code ) ) . '"'
 		. ( $afoideli_frame_code === $afoideli_frame_lang ? ' aria-current="true"' : '' ) . ' href="%%ALT:' . $afoideli_frame_code . '%%">'
 		. afoideli_frame_text( $afoideli_frame_w( 'tpl.header.langCode' . $afoideli_frame_key ) ) . '</a>';
 }
