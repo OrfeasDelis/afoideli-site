@@ -3,21 +3,25 @@
 Where things stand now: the latest session's paragraph, then the sections. What came before is in
 [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-18 at 22:31 Athens time, on the branch `responsive-pictures`, by the coordinator of the round the owner
-briefed that day ("Three pieces, chosen from the audit of 17 December 2026: 1. The frame (header, menu, footer) drawn
-from the records, not the pack. 2. The home page drawn from the records, not the pack. 3. Responsive pictures"): **four
-pull requests are open and none is merged**, each built by an Opus thread, chained so that each holds the ones before
-it. #67 (D-118): the search finds no showroom, and its lock is pinned. #68 (D-119): header, menu and footer are drawn
-from data the import prepares (option `afd_frame`), on pack pages, WordPress's pages and the nine families; the frame
-has its lock. #69 (D-120): the home page from the records, its four landing photographs in four widths; the frame's
-lock, version 2, holds it. #70 (D-121): four widths of each of the 4,945 pictures, `srcset` and `sizes` on the nine
-families' and the search's pictures, ten locks pinned again; **it must not be merged before the owner has made and
-uploaded the widths** (`docs/runbook.md`, "The pictures' widths"). Checked on the four together, on this branch:
-`npm run check` (11 locks, 1,505 tests, 83 PHP tests), `php -l`, and `npm run test:wp` (471 checks in 10 suites, 0 failed). Each thread's own
-proof is in its pull request. **Not run:** a host, a phone, Safari, Firefox, a screen reader, a structured-data
-validator, the store's own timing, `media:widths` and `upload-images.bat` on Windows, a real upload, the page corpus on
-the four together (each of #68 and #70 ran it against `main` alone). Next: he merges #67, #68, #69, runs the upload,
-merges #70; then the furniture data step below. The paragraphs before it are in `docs/state/history.md`.
+Updated 2026-12-19 at 12:22 Athens time, on the branch `responsive-pictures`, by the coordinator of the round the owner
+briefed on 18 December ("Three pieces, chosen from the audit of 17 December 2026: 1. The frame (header, menu, footer)
+drawn from the records, not the pack. 2. The home page drawn from the records, not the pack. 3. Responsive pictures"):
+**three of its four pull requests are merged and the fourth, #70, waits for the owner's upload.** Merged on
+18 December: #67 (D-118, the search finds no showroom, its lock pinned), #68 (D-119, header, menu and footer from the
+option `afd_frame` the import prepares, on every page; the frame's lock) and #69 (D-120, the home page from the
+records, its landing photographs in four widths). Other sessions then merged #71 (D-122) and #72 (D-123). #70 (D-121:
+four widths of each of the 4,945 pictures, `srcset` and `sizes` on the nine families' and the search's pictures) was
+brought up to that `main` on 19 December: D-123's two new picture slots got their widths, and the ten locks were
+pinned again on D-121 after D-122 and D-123. **It must not be merged before the store holds every width**
+(`docs/runbook.md`, "The pictures' widths"; `npm run media:widths -- --check-store` said on 19 December at 11:50 that
+it held none: the owner was making them). Checked on the merged branch: `npm run check` (11 locks, 1,505 tests, 87 PHP
+tests), `php -l`, import twice (0 created, 0 updated), `wp afd verify`, `npm run test:wp` (486 checks in 10 suites,
+0 failed), and the page corpus against `main` (7,164 answers; with the picture attributes stripped 7,132 equal
+`main`'s and the other 32 are archive lists compared by status). **Not run:** a host, a phone, Safari, Firefox, a
+screen reader, a structured-data validator, the store's own timing, a real upload from here; Lighthouse and the
+screenshots were not run again after the merge of `main`. Open pull request #73 (D-124, D-125, another session)
+touches the same families: whichever of #70 and #73 merges second must be brought up to date the same way. Next: his
+upload, then #70; then the furniture data step below. The paragraphs before it are in `docs/state/history.md`.
 
 ## Phase
 
@@ -42,7 +46,8 @@ Moved unchanged to [`docs/state/history.md`](state/history.md), under the same h
   or a screen reader; a structured-data validator; Polylang Pro; the picture store's own timing (every picture
   measurement used a local copy of the store); `npm run media:widths` and `upload-images.bat` on Windows; a real
   upload; the pull-request preview opened by hand; the menu opened by hand under `npm run preview`, which still shows
-  the pack's home; the page corpus on the four branches together; `scripts/perf/measure.mjs` query counts on #70.
+  the pack's home; `scripts/perf/measure.mjs` query counts on #70; Lighthouse and the screenshots after `main`
+  (D-122, D-123) was merged into #70.
   Layout shift on #70: the medians equal `main`'s on all nine pages measured, but the sanitary product page gave
   0.402 in 2 of 6 runs against 0.292 in 6 of 6 on `main`, and the tile collection's shift (0.103) showed in 6 of 6
   runs against 4 of 6; both shifts exist on `main` and come from scripts, and neither was traced to its cause.
@@ -158,9 +163,8 @@ Say these plainly to the owner. None of them has run.
 - **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
   question 20), and whether the room photographs should follow the selection too (open question 21).
 
-- **Four pull requests wait for the owner, in this order:** #67 (search, D-118), #68 (frame, D-119), #69 (home,
-  D-120), then his upload of the widths, then #70 (pictures, D-121). Each branch holds the ones before it, so each
-  shows only its own change once the one before is merged. No lock is a draft.
+- **#70 (pictures, D-121) waits for the owner's upload of the widths**, then his merge. #67, #68 and #69 are merged.
+  No lock is a draft.
 
 ### What the next session needs to know
 
@@ -168,7 +172,7 @@ Say these plainly to the owner. None of them has run.
   the tile collection's lock, so a change to `inc/family.php` needs that lock pinned again. Ten one-line aliases of
   earlier names (`afoideli_tc_*`) at its end are called by nothing and can go with the next change to the base.
   `tests/wp/corpus.mjs` proves a change to the base leaves every page as it was.
-- **After #68 and #69 the pack still draws** the brands, contact, showrooms, the collections index, the spaces and
+- **Since #68 and #69 the pack still draws** the brands, contact, showrooms, the collections index, the spaces and
   the unbuilt categories; the frame and the home are the theme's (`inc/frame.php`, `inc/home.php`, their views), from
   the option `afd_frame`, which `wp afd import` builds from the taxonomy, the showrooms, the brands and
   `content/site/navigation.json` (its `frame` and `home` parts hold the menu's and the home's rules). The families
@@ -177,7 +181,7 @@ Say these plainly to the owner. None of them has run.
   panel's two group titles itself and keeps an unused word for a search pick of kind "showroom"; `home.js` holds its
   own sentences for «Υπηρεσίες» and the showrooms block. `npm run preview` has no working header search since D-116
   and still shows the pack's home.
-- **After #67 the search answers nothing until `wp afd import` has run once**: the engine's revision rose, so the
+- **Since #67 the search answers nothing until `wp afd import` has run once**: the engine's revision rose, so the
   table is built again (D-116's rule).
 - **Pictures (D-121).** The rule is one file, the theme's `inc/pictures.json` (widths 320, 640, 960, 1280; a file
   `<name>.w<width>.<ext>` beside its picture), read by `inc/pictures.php` and by `scripts/lib/media/widths.ts`; a test
