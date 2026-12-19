@@ -111,7 +111,7 @@ export async function checkMoodboards(base, options = {}) {
       // Each layer's finish changes alone.
       const second = now[1].id;
       await page.locator(`.mb-piece[data-layer="${second}"]`).focus();
-      await page.keyboard.press("Enter");
+      await page.keyboard.press("F2");
       const finishes = page.locator("dialog.mb-dialog--finishes");
       await finishes.locator(".mb-grid .mb-pick").first().waitFor({ timeout: 15000 });
       const picked = await finishes.locator(".mb-grid .mb-pick strong").first().textContent();
@@ -129,11 +129,12 @@ export async function checkMoodboards(base, options = {}) {
       await page.locator(`.mb-piece[data-layer="${id}"]`).focus();
       for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowRight");
       await page.keyboard.press("ArrowDown");
+      const moved = (await layers(page)).find((l) => l.id === id);
       await page.keyboard.press("+");
       await page.keyboard.press("]");
       const after = (await layers(page)).find((l) => l.id === id);
       const start = before.find((l) => l.id === id);
-      assert(after.x > start.x && after.y > start.y, "moved");
+      assert(moved.x > start.x && moved.y > start.y, `moved ${JSON.stringify([start.x, start.y, moved.x, moved.y])}`);
       assert(after.w > start.w, "resized");
       assert(after.z > start.z || before.length === 1, "restacked");
       assert.match(await page.locator(".mb-panel [role=status]").textContent(), /\S/);
@@ -142,6 +143,73 @@ export async function checkMoodboards(base, options = {}) {
       assert.notDeepEqual([undone.x, undone.y, undone.w, undone.z], [after.x, after.y, after.w, after.z]);
       // Every action has a button of its own, reachable with Tab.
       assert(await page.locator(".mb-dock button").count() >= 10);
+    });
+
+    // ------------------------------------------------------------------------ focus is not selection
+    await step("Tab passes over the other layers to the dock with the selection kept; focus stays after Pin, Undo, Remove", async () => {
+      const before = await layers(page);
+      const first = before[0];
+      await page.locator(`.mb-piece[data-layer="${first.id}"]`).focus();
+      await page.keyboard.press("Space");
+      // Tab past every later layer to the dock's Duplicate.
+      let guard = 0;
+      while ((await page.evaluate(() => document.activeElement?.getAttribute("data-act"))) !== "copy" && guard++ < 40) await page.keyboard.press("Tab");
+      await page.keyboard.press("Enter");
+      const after = await layers(page);
+      const copy = after.find((l) => !before.some((b) => b.id === l.id));
+      assert(copy, "a copy was made");
+      assert.equal(copy.entry.id, first.entry.id, "the dock duplicated the layer selected, not the last one tabbed over");
+      // Pin from the dock: focus stays on Pin.
+      guard = 0;
+      while ((await page.evaluate(() => document.activeElement?.getAttribute("data-act"))) !== "pin" && guard++ < 40) await page.keyboard.press("Tab");
+      await page.keyboard.press("Enter");
+      assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-act")), "pin");
+      assert.equal((await layers(page)).find((l) => l.id === copy.id).pinned, true, "the selected copy is pinned");
+      await page.keyboard.press("Enter");
+      // Undo with focus on the copy: the copy goes, focus lands on a control, not the page.
+      await page.locator(`.mb-piece[data-layer="${copy.id}"]`).focus();
+      await page.keyboard.press("Control+z");
+      await page.keyboard.press("Control+z");
+      await page.keyboard.press("Control+z");
+      assert.equal((await layers(page)).some((l) => l.id === copy.id), false);
+      assert.notEqual(await page.evaluate(() => document.activeElement?.tagName), "BODY");
+      // Redo brings it back; remove it with Delete: focus lands on a control.
+      await page.locator(".mb-caption .mb-tool").nth(1).click();
+      await page.locator(".mb-caption .mb-tool").nth(1).click();
+      const back = (await layers(page)).find((l) => l.id === copy.id);
+      if (back) {
+        await page.locator(`.mb-piece[data-layer="${copy.id}"]`).focus();
+        await page.keyboard.press("Delete");
+        assert.notEqual(await page.evaluate(() => document.activeElement?.tagName), "BODY");
+      }
+      assert.equal(await page.locator(".mb-caption .mb-tool--wide").getAttribute("aria-label") !== null, true, "Arrange keeps its name when its text is hidden");
+    });
+
+    // --------------------------------------------------------------- no size or code on any surface
+    await step("no size and no article code on the board, in the rows, the finish dialog or Compare (tap, tile, sanitary)", async () => {
+      const measure = /\d+(?:[.,]\d+)?\s*["″]?\s*[x×]\s*\d+|\d+(?:[.,]\d+)?\s*(?:mm|cm)(?![\p{L}\p{N}])|(?:^|\s)(?=[\p{L}\p{N}.\-\/]*(?:\p{N}[^\p{N}\s]*){3})[\p{L}\p{N}.\-\/]{4,}/u;
+      await addBySearch(page, "nostromo matt gun metal");
+      await addBySearch(page, "teseo");
+      const texts = [];
+      texts.push(...(await page.locator(".mb-piece").evaluateAll((els) => els.map((el) => el.getAttribute("aria-label") || ""))));
+      texts.push(...(await page.locator(".mb-layer").allTextContents()));
+      for (const which of ["nostromo", "earthtech", "teseo"]) {
+        const id = (await layers(page)).find((l) => l.entry.id.includes(which))?.id;
+        if (!id) continue;
+        await page.locator(`.mb-piece[data-layer="${id}"]`).focus();
+        await page.keyboard.press("F2");
+        const dialog = page.locator("dialog.mb-dialog--finishes");
+        await dialog.locator(".mb-grid .mb-pick, .mb-note").first().waitFor({ timeout: 15000 });
+        await page.waitForTimeout(300);
+        texts.push(...(await dialog.locator(".mb-pick").evaluateAll((els) => els.map((el) => `${el.getAttribute("aria-label")} ${el.textContent}`))));
+        await page.keyboard.press("Escape");
+      }
+      await page.locator(".mb-tabs .mb-link").click();
+      texts.push(await page.locator("dialog.mb-dialog--compare").textContent());
+      texts.push(...(await page.locator("dialog.mb-dialog--compare [aria-label]").evaluateAll((els) => els.map((el) => el.getAttribute("aria-label")))));
+      await page.keyboard.press("Escape");
+      const bad = texts.filter((t) => measure.test(t));
+      assert.deepEqual(bad, []);
     });
 
     // ------------------------------------------------------------------------------- a mixed board
@@ -244,7 +312,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       return { entry: { id: entry.id, name: entry.name, brandName: entry.brandName, href: entry.href }, choice: entry.match };
     };
     const items = [await pick("lunaris ocean"), await pick("itaca"), await pick("nostromo matt gun metal")].filter((item) => item.choice);
-    const place = [[6, 10, 52, 1], [44, 30, 38, 2], [48, 4, 30, 3]];
+    const place = [[6, 12, 56, 1], [42, 34, 44, 2], [52, 4, 32, 3]];
     board = { v: 1, active: 0, boards: [{ layers: items.map((item, i) => ({ id: `shot${i}abcdef`, key: `${item.entry.id}|${item.choice.id}`, ...item, x: place[i][0], y: place[i][1], w: place[i][2], z: place[i][3], pinned: false, retired: false })) }, { layers: [] }] };
   }
   const out = await checkMoodboards(base, { shots: args.shots, board });

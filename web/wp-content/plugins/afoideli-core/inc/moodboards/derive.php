@@ -24,7 +24,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** The revision of the rule. Part of every build's fingerprint: a change here rebuilds the index. */
-const AFOIDELI_MOODBOARDS_RULE = 4;
+const AFOIDELI_MOODBOARDS_RULE = 5;
 
 /** The kinds of picture a choice or a cover can be. A labelled kind is named as such wherever it is shown. */
 const AFOIDELI_MOODBOARDS_TYPES = array(
@@ -566,6 +566,23 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 			),
 			$image['src']
 		);
+	}
+
+	// A surface's field samples first: the collection's own colour samples, in its order, before decors and mosaics, so
+	// that a search or a card opens on the material itself (the order is stored; the ids do not change).
+	if ( $surface ) {
+		$field = array();
+		foreach ( (array) ( $collection['colours'] ?? array() ) as $at => $colour ) {
+			if ( is_array( $colour ) && is_string( $colour['swatch'] ?? null ) && ! isset( $field[ $colour['swatch'] ] ) ) {
+				$field[ $colour['swatch'] ] = $at;
+			}
+		}
+		$order = array();
+		foreach ( $choices as $i => $choice ) {
+			$order[ $i ] = isset( $field[ $choice['image']['src'] ] ) ? $field[ $choice['image']['src'] ] : 100000 + $i;
+		}
+		uksort( $choices, static fn( $a, $b ) => $order[ $a ] <=> $order[ $b ] );
+		$choices = array_values( $choices );
 	}
 
 	// What a visitor reads holds no size and no article code (the owner's rule): the model falls back to the product's

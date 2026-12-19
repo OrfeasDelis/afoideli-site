@@ -38,6 +38,7 @@
     ],
     "tests": [
       "tests/php/moodboards.test.php",
+      "tests/php/moodboards-page.test.php",
       "tests/wp/suites/moodboards.mjs",
       "tests/browser/moodboards.mjs"
     ]

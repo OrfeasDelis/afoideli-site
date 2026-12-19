@@ -52,6 +52,16 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
     cielo.every((page) => page.total > 0) && cieloAll.total === cielo[0].total + cielo[1].total && new Set(cieloAll.entries.map((e) => e.id)).size === cieloAll.total,
     JSON.stringify(cielo.map((page) => page.total)),
   );
+  // The catalogue's own same-named ranges of two makers (Marble, Stone, Terre): two entries each, with two ids.
+  for (const name of ["Marble", "Stone", "Terre"]) {
+    const same = collections.filter((c) => c.name.toLowerCase() === name.toLowerCase());
+    const found = [];
+    for (const c of same) {
+      const page = await route("", { lang: "el", q: `${name} ${read(`brands/${c.brand}.json`).name}`, limit: 48 });
+      found.push(...(page.entries || []).filter((e) => e.name.toLowerCase() === name.toLowerCase()).map((e) => e.id));
+    }
+    check(`the same-named «${name}» of ${same.length} makers: one entry each`, same.length >= 2 && same.every((c) => found.includes(c.id)) && new Set(found).size === found.length, JSON.stringify(found));
+  }
   const finish = await route("", { lang: "en", q: "carbon ground" });
   const earthtech = finish.entries?.find((e) => e.id === "florim-earthtech");
   check("a finish's name finds its collection and names that finish", earthtech?.match && /carbon/i.test(earthtech.match.label), JSON.stringify(earthtech?.match ?? finish).slice(0, 300));

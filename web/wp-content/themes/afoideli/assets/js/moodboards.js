@@ -196,7 +196,7 @@
   const caption = h("span", { class: "mb-caption-label" });
   const undoButton = h("button", { type: "button", class: "mb-tool", "aria-label": words.undo, onclick: undo }, icon("undo"));
   const redoButton = h("button", { type: "button", class: "mb-tool", "aria-label": words.redo, onclick: redo }, icon("redo"));
-  const arrangeButton = h("button", { type: "button", class: "mb-tool mb-tool--wide", onclick: arrange }, icon("grid"), h("span", { text: words.arrange }));
+  const arrangeButton = h("button", { type: "button", class: "mb-tool mb-tool--wide", "aria-label": words.arrange, onclick: arrange }, icon("grid"), h("span", { text: words.arrange, "aria-hidden": "true" }));
   const enlargeButton = h("button", { type: "button", class: "mb-tool", "aria-label": words.enlarge, "aria-haspopup": "dialog", onclick: () => enlarge() }, icon("expand"));
   const art = h("div", { class: "mb-board", role: "group", "aria-label": "", "aria-describedby": "mb-keys" });
   const emptyNote = h("p", { class: "mb-empty" });
@@ -281,16 +281,28 @@
     emptyNote.hidden = layers.length > 0;
     help.hidden = !layers.length;
     storageNote.hidden = store.storable();
-    const focused = d.activeElement instanceof HTMLElement ? d.activeElement.getAttribute("data-layer") : null;
+    // Focus stays where it was: on the same layer, the same control of the dock or the same row; where that is gone (an
+    // undo took the layer away, a remove), on the board's selected layer, else Undo, else Add material.
+    const active = d.activeElement instanceof HTMLElement ? d.activeElement : null;
+    const was = active && (art.contains(active) || dock.contains(active) || list.contains(active))
+      ? { layer: active.getAttribute("data-layer"), act: active.getAttribute("data-act"), row: active.closest("[data-row]")?.getAttribute("data-row"), head: active.classList.contains("mb-layer-head") }
+      : null;
     drawBoard(art, layers, true);
-    if (focused) art.querySelector(`[data-layer="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
     drawDock();
     drawList();
     drawScope();
+    if (was) {
+      const target = (was.layer && art.querySelector(`[data-layer="${CSS.escape(was.layer)}"]`))
+        || (was.act && dock.querySelector(`[data-act="${CSS.escape(was.act)}"]:not(:disabled)`))
+        || (was.row && list.querySelector(`[data-row="${CSS.escape(was.row)}"] ${was.head ? ".mb-layer-head" : "button"}`))
+        || (selected && art.querySelector(`[data-layer="${CSS.escape(selected)}"]`))
+        || (!undoButton.disabled ? undoButton : addButton);
+      target.focus({ preventScroll: true });
+    }
   }
 
   function dockButton(label, name, action, disabled = false, pressed = null) {
-    return h("button", { type: "button", class: "mb-tool", "aria-label": label, title: label, disabled, "aria-pressed": pressed === null ? null : String(pressed), onclick: action }, icon(name));
+    return h("button", { type: "button", class: "mb-tool", "data-act": name, "aria-label": label, title: label, disabled, "aria-pressed": pressed === null ? null : String(pressed), onclick: action }, icon(name));
   }
   function drawDock() {
     const layer = selected ? layerOf(selected) : null;
@@ -335,7 +347,7 @@
     for (const layer of layers) {
       const open = layer.id === selected;
       const badge = h("span", { class: `mb-status mb-status--${statusOf(layer)}`, text: layer.retired ? words.retired : layer.choice.exact ? words.exact : layer.choice.labelled ? (layer.choice.type === "illustration" ? words.illustration : words.photo) : words.reference });
-      const row = h("li", { class: `mb-layer${open ? " is-open" : ""}` },
+      const row = h("li", { class: `mb-layer${open ? " is-open" : ""}`, "data-row": layer.id },
         h("button", { type: "button", class: "mb-layer-head", "aria-expanded": String(open), onclick: () => select(open ? null : layer.id, true) },
           h("span", { class: "mb-thumb" }, picture(layer.choice.image, "", "62px")),
           h("span", { class: "mb-layer-text" },
@@ -564,6 +576,12 @@
   art.addEventListener("pointerup", endDrag);
   art.addEventListener("pointercancel", endDrag);
 
+  // Space or Enter on a layer, as a click: it selects that layer. Moving focus onto a layer selects nothing, so Tab
+  // passes over the other layers to the dock with the selection kept.
+  art.addEventListener("click", (event) => {
+    const piece = event.target instanceof Element ? event.target.closest("[data-layer]") : null;
+    if (piece && event.detail === 0 && selected !== piece.getAttribute("data-layer")) select(piece.getAttribute("data-layer"));
+  });
   art.addEventListener("keydown", (event) => {
     const piece = event.target instanceof Element ? event.target.closest("[data-layer]") : null;
     if (!piece) return;
@@ -580,7 +598,6 @@
       _: () => resize(id, -step * 2),
       "[": () => restack(id, -1),
       "]": () => restack(id, 1),
-      Enter: () => openFinishes(id),
       F2: () => openFinishes(id),
       Delete: () => remove(id),
       Backspace: () => remove(id),
@@ -598,20 +615,6 @@
     if (selected !== id) selected = id;
     action();
   });
-  art.addEventListener("focusin", (event) => {
-    const piece = event.target instanceof Element ? event.target.closest("[data-layer]") : null;
-    if (piece && selected !== piece.getAttribute("data-layer")) {
-      selected = piece.getAttribute("data-layer");
-      drawDock();
-      drawList();
-      art.querySelectorAll("[data-layer]").forEach((el) => {
-        const on = el === piece;
-        el.classList.toggle("is-selected", on);
-        el.setAttribute("aria-pressed", String(on));
-      });
-    }
-  });
-
   // ------------------------------------------------------------------------------------------------ dialogs
 
   function dialog(title, className) {
@@ -941,11 +944,19 @@
   async function validate() {
     const keys = new Map();
     for (const b of state.boards) for (const layer of b.layers) if (layer.entry.id !== "saved") keys.set(layer.key, null);
-    const all = [...keys.keys()];
-    for (let i = 0; i < all.length; i += 50) {
-      const page = await lookup(all.slice(i, i + 50)).catch(() => null);
-      if (!page || !page.ready) return; // The index cannot answer now: nothing is flagged.
-      for (const [key, choice] of Object.entries(page.choices || {})) keys.set(key, choice);
+    // One request per collection, naming only that collection's public choice ids: no layout, no layer or board, no
+    // more than opening that collection in the picker would ask.
+    const byCollection = new Map();
+    for (const key of keys.keys()) {
+      const collection = key.split("|")[0];
+      byCollection.set(collection, [...(byCollection.get(collection) || []), key]);
+    }
+    for (const group of byCollection.values()) {
+      for (let i = 0; i < group.length; i += 50) {
+        const page = await lookup(group.slice(i, i + 50)).catch(() => null);
+        if (!page || !page.ready) return; // The index cannot answer now: nothing is flagged.
+        for (const [key, choice] of Object.entries(page.choices || {})) keys.set(key, choice);
+      }
     }
     let changed = false;
     for (const b of state.boards) {

@@ -37,6 +37,9 @@ A choice is one picture a board can place, read from the records only (`inc/mood
    gives no choice.
 3. **A colour of the collection** with its sample, that no product's choice already shows: a visual reference of the
    range (`tile-sample` or `chip`).
+For a surface (tiles, wall panels, parquet, natural materials) the choices are ordered with the collection's own colour
+samples first, in its order, then decors and mosaics: a search or a card opens on the field tile.
+
 4. **The collection's photograph** (`media.card`) is the entry's cover, always marked `collection-photo` and labelled.
    It is never a finish.
 

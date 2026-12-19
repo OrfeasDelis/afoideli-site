@@ -65,7 +65,7 @@ One template draws every page of this family: `inc/moodboards.php`, `views/moodb
 
 ### What may differ between two pages of the family
 
-The cards and their number; nothing else. A board is the visitor's and never part of a page.
+The cards and their number; nothing else. A board is the visitor's and never part of a page. What leaves the browser is exactly this: GET requests to the index's public routes, never a POST; when the page checks saved choices again, one request per collection naming that collection's public choice ids (`<collection>|<choice>`), as opening that collection in the picker would; no layout, no layer or board id, no position, no order, no cookie (`credentials: omit`). The answers are public and cacheable and carry nothing of a visitor.
 
 ### Shared parts
 
