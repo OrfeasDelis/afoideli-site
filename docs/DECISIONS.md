@@ -9,6 +9,46 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-170 · 2026-12-20 · The brand directory is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the brand directory, pull request #80, into `release/v2` on
+20 December 2026 at 09:53 Athens time, and wrote in the session: "80 merged", then "Done". Merging is his approval
+(`CLAUDE.md`, "Who works here"), so the family `brands` is locked as built: `/brands/` and `/en/brands/`, from the
+design he merged in #75, on the shared listing system (D-130).
+
+The eight points D-130 listed as awaiting him stand as built with this merge and stay his to change: the lock check
+accepting `listing.category` `all` for a list, a maker's categories and picture derived from its records, the opening
+maker, the three names without a record as plain text, paging and server-side filtering beyond 24, the kept title and
+description, and the category choices in the first HTML; and the two differences added after the independent review,
+the invitation drawn as the design's text link, and the tab order left as the design has it.
+
+Not part of this decision: the `brand` profile family (design #77), which is built next, and the v2 frame the
+directory will be drawn inside (D-131, #84).
+
+## D-150 · 2026-12-19 · The search test counts every kind the route finds
+
+**Awaiting the owner.** Made by the verification session of the v2 build so that GitHub's "WordPress" check can pass
+again. The owner has not said anything on this point.
+
+**What failed.** Since #78 added the brand introductions, Fantini's summary names Nostromo. GitHub's "WordPress" check
+(MariaDB) then failed one of its 565 checks on `main` at `9da0e12`, on `release/v2` and on #80:
+`tests/wp/suites/search.mjs`, "the route gives the first eight and the count by default". The check required the
+total for «nostromo» to equal the collections plus the products. On a disposable site built from `release/v2`
+(`a8ec0b1`), `GET /wp-json/afd/v1/search?lang=el&q=nostromo` answers `total` 44 with `totals` brand 1 (Fantini,
+`/brands/fantini`), collection 1 and product 42. Fantini is found by its summary.
+
+**Why this is the documented behaviour.** A brand's entry is its name, with its summary as its line
+(`docs/design/pages/SEARCH.md`, field map, "Line under a pick"; `inc/search/entries.php`). The search compares each
+word with the row's text: its name, line and extra words (D-116, points 1 and 3). This is how the Node site's document
+worked (`lib/content/resolve/indexes.ts`, `lib/search/words.ts`), and D-116 held the plugin to that document's answers.
+The test's assumption that no brand matches «nostromo» was true of the records until #78 and is no longer true.
+
+**Decided.** The check now states the rule: the first eight entries, and a total equal to the sum of every kind's
+total, with at least one collection and one product. Nothing else in the suite changes. The search lock lists
+the suite among its tests but does not pin it (`docs/locks/search.json`, `pins`), so the lock is not pinned again.
+
+If the owner wants brands found by their name alone, that is a change to the search (D-116), not to this test.
+
 ## D-136 · 2026-12-20 · The v2 home: full-viewport opener, product families, company section, brand ribbon
 
 **Decided by the owner.** The design of #76, which he merged, is his decision for the home of the `frame` family
@@ -154,6 +194,33 @@ targets) are kept as they work.
 **Awaiting the owner:** the featured six; the feels offered; Showrooms in the header reading «Showrooms» in Greek
 (the messages' `ds.showrooms`, not the design's «Εκθέσεις»); the count shown only once something is saved; the
 footer's full link columns beside the design's short bar.
+
+## D-130 · 2026-12-19 · The brand directory is built from its merged design, on the shared listing system
+
+**Awaiting the owner.** The owner approved the v2 brief's assignments (“Site design: shared frame, navigation,
+homepage, brand directory and profiles”) and merged the directory's design (#75). The build, on `build/brands`,
+leaves the pack's `/brands` page for the family `brands` (`docs/design/pages/BRANDS.md`, draft lock
+`docs/locks/brands.md`). The choices the design did not make, made by the build:
+
+1. **A list of every category.** The directory belongs to no one category, so its mapping and its lock name
+   `listing.category` `"all"`, page type `list`. `npm run locks:check` accepted only a category of the taxonomy; it now
+   accepts `"all"` for a `list` and for nothing else (`scripts/lib/locks/listing.ts`, with a test). No other check
+   changed.
+2. **The maker's categories are derived** from its published collections and its published products of no
+   collection, in the language. The pack's saved directory held hand-written ones (Inda under shower enclosures and
+   bathroom furniture; Ceràmica Ferrés under sunbreaks); no record holds them, so they are not carried.
+3. **The maker's picture is derived**: `brand.media.card` where cleared, else its first published collection's
+   cleared hero, else card. The proposal's editorial photo choices are not in any record; the owner can hold one in
+   the brand record's `media.card`. The design's per-photograph crops in CSS are not carried (a template names no
+   record): the crop is the picture's own `position`.
+4. **The opening picture** is the first entry of the page with a picture (alphabetical), not the proposal's Cielo.
+5. **The three names without a record** (Quadro, Nicolazzi, Ceràmica Ferrés, `navigation.json → home.brands`) are
+   plain text, without categories, in the alphabet while the list is one page, after it on the first page otherwise.
+6. **A plain link to the next page** «Περισσότερα brands» / «More brands» under a list longer than 24; a selection
+   over a longer list is answered by the listing route. Today 22 brands fit on one page.
+7. **Title and description** keep the pack's title and its existing `site.brandsPage.deck` sentence.
+8. **The category choices are in the first HTML** (at most 60; 13 today), as the design shows them and as the taps
+   category prints its makers: the categories are the taxonomy's short, fixed list, not a growing one.
 
 ## D-127 · 2026-12-19 · Build catalogue listings in WordPress Playground
 
