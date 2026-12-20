@@ -1,0 +1,48 @@
+{
+  "id": "moodboards",
+  "title": "Moodboards",
+  "state": "draft",
+  "version": 0,
+  "lockedOn": null,
+  "decision": null,
+  "specification": "docs/design/pages/MOODBOARDS.md",
+  "records": null,
+  "layout": {
+    "files": [
+      "web/wp-content/plugins/afoideli-core/inc/moodboards/derive.php",
+      "web/wp-content/plugins/afoideli-core/inc/moodboards.php",
+      "web/wp-content/themes/afoideli/inc/moodboards.php",
+      "web/wp-content/themes/afoideli/views/moodboards.php",
+      "web/wp-content/themes/afoideli/assets/css/moodboards.css",
+      "web/wp-content/themes/afoideli/assets/js/moodboards.js",
+      "web/wp-content/themes/afoideli/assets/js/moodboards-store.js"
+    ],
+    "slots": []
+  },
+  "fields": [],
+  "collect": [],
+  "publish": {
+    "requires": []
+  },
+  "page": {
+    "type": "list",
+    "initial": [
+      "the H1 «Moodboards» and its explanation",
+      "the catalogue: the count, a plain form (text, category, maker) with the index's choices, its first 24 collection cards as plain links (config/budgets.json, batch), a plain link to the next page",
+      "no board: the boards live in the visitor's browser only"
+    ],
+    "onDemand": [
+      "the picker's entries: GET /wp-json/afd/v1/moodboards, 24 a page, 48 at most",
+      "a collection's choices and its labelled photograph: GET /wp-json/afd/v1/moodboards/<collection>, 24 a page",
+      "the saved choices of both boards, asked again in the page's language: GET /wp-json/afd/v1/moodboards/choices, 50 at a time"
+    ],
+    "tests": [
+      "tests/php/moodboards.test.php",
+      "tests/php/moodboards-page.test.php",
+      "tests/wp/suites/moodboards.mjs",
+      "tests/browser/moodboards.mjs"
+    ]
+  },
+  "pins": {},
+  "history": []
+}

@@ -37,6 +37,9 @@ A choice is one picture a board can place, read from the records only (`inc/mood
    gives no choice.
 3. **A colour of the collection** with its sample, that no product's choice already shows: a visual reference of the
    range (`tile-sample` or `chip`).
+For a surface (tiles, wall panels, parquet, natural materials) the choices are ordered with the collection's own colour
+samples first, in its order, then decors and mosaics: a search or a card opens on the field tile.
+
 4. **The collection's photograph** (`media.card`) is the entry's cover, always marked `collection-photo` and labelled.
    It is never a finish.
 
@@ -106,6 +109,13 @@ build in `X-AFD-Build`; 503 with `no-store` before the first build. No board is 
 | `GET /wp-json/afd/v1/moodboards?lang=&q=&brand=&category=&offset=&limit=` | `{ build, total, entries }`: a page of cards in the index's order (by maker, then name), 24 by default, 48 at most. A card: `id`, `name`, `brand`, `brandName`, `href`, `cover` (labelled collection photo, or null), `categories` and `looks` (`{ id, label }`), `choices` (count), `exact` (count), `photoOnly`, and `match`: the first choice whose words hold every word of `q`, or null. Two queries of its own, three with words (the build is read from the autoloaded option `afd_moodboards_live`) |
 | `GET /wp-json/afd/v1/moodboards/<collection>?lang=&offset=&limit=` | `{ build, found, total, choices }`: a page of one entry's choices, fetched when the visitor opens it. A choice: `id`, `label`, `model`, `component`, `image` (`src`, `width`, `height`, `alt`; 0 where a sample's size is not recorded), `type`, `labelled`, `exact`, `ref`. 404 for an id not in the index |
 | `GET /wp-json/afd/v1/moodboards/choices?lang=&ids=<collection>\|<choice>,…` | `{ build, choices }`: each of at most 50 saved choices as it stands now, or null when it is gone, so that a board flags it as retired and keeps its other layers, never putting another finish in its place |
+
+An exact choice's `ref` also names `href` (the product page with the selection its family reads: `?cod=<code>` for a
+tile product, `?fin=<finish>` otherwise), `save` (the saved item's id as that page writes it) and `name`; the entry
+route also answers `cover` (the collection's labelled photograph as a choice) and `entry`; the theme adds to every
+picture its address on the store (`url`) and its widths (`srcset`, D-121) through the filter
+`afoideli_moodboards_answer`. A saved choice `<collection>|cover` is the collection's photograph. The page that reads
+all this is `docs/design/pages/MOODBOARDS.md` (D-146).
 
 Choice ids are stable as long as their records are: `p:<product>:<finish>` for a product's finish (for a shared
 sample, the smallest such id), `c:<colour>` for a collection's colour.
