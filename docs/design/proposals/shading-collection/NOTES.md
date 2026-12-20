@@ -161,3 +161,26 @@ The opening image uses eager loading. The other 2 gallery images load on demand 
 The assembled proposal was checked in Chromium at 320, 390, 761, 1051 and 1440 CSS pixels in Greek and English with reduced motion. The opening, language links, gallery, menu, within-page search, selected reference, temporary board and enquiry preview were exercised on desktop and phone layouts. The private HTML review limits external navigation to a destination preview. No form data leaves it.
 
 [Desktop in English](screens/desktop-en.jpg) · [Greek opening](screens/opener-el.jpg) · [Alternative selection](screens/range-en.jpg)
+
+### Owner requirement for Opus · 20 December 2026
+
+Use **Mutina Emisferi** as the reference for future `shading-collection` imports and manual entries. The counts below are regression examples for this snapshot. Derive the range from approved records each time. This is a build and publication requirement. The design draft stays `noindex`.
+
+**Trace both routes in Greek and English.** Apply the `/en` prefix to each English route.
+
+- Start at the home category list and the main menu. Follow `/categories/shading/` to `/collections/mutina-emisferi/`. Test the menu on phone and desktop, including the additional categories when applicable. Return via the breadcrumb. Check the product destination and its return links.
+- Start at `/brands/`. Find Mutina by name and official logo, follow `/brands/mutina/` and reach the collection. Also provide a direct collection link under the maker in the index, reachable through paginated HTML when needed. The home ribbon and maker links go to the profile. Keep the short bilingual profile, official logo, approved images and all published collections across categories. Use the existing `mutina.svg` after checking its source and contrast.
+- Check the collection directory, category filters, footer paths, search by maker and collection, valid model codes and any supported look or installation links. Preserve language and valid selection on navigation. Rebuild affected listings and caches after import, rename or withdrawal. Exclude drafts from public results.
+
+**Answer check in the initial HTML**
+
+- Τι διαστάσεις έχει το στοιχείο Emisferi και σε ποια χρώματα διατίθεται;
+- What are the dimensions and colours of the Emisferi module?
+- Show one 33 × 33 × 10 cm module in Beige, Light Blue and Brown. Keep its three finish links on one product identity. Mutina must retain both its tiles and sunbreaks.
+
+**Make this repeatable.** Carry this into the family specification, collection instructions, shared import checks and tests, then the approved lock. Implement changes to locked brand, directory or navigation templates in their own reviewed scope. This proposal changes no shared template.
+
+- **SEO** · Verify the localized title, descriptive summary, one H1, internal links, canonical, reciprocal language links, social image, accurate structured data, robots decision and sitemap membership against rendered WordPress pages.
+- **AEO** · Put the direct answer and evidence in visible text or labelled tables. Check key choices without scripts, a PDF or a selected swatch.
+- **GEO** · Tie claims to a specific maker, model and source revision. Keep Afoi Deli’s distributor role clear. Reconcile conflicting evidence before exposing it in text, images, search or structured data.
+- For every import, re-import and manual change, report results per entity and language. Block affected releases on missing required links, logo, rights, unsupported facts, conflicting metadata or failed publication tests. Preserve editorial overrides and unrelated collections. Verify the approved public URLs after release. Rankings and AI citations are external outcomes.
