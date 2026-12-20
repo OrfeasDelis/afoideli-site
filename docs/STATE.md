@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. What came before is in
 [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-20 at 15:55 Athens time, on the branch `docs/v2-state`, by the coordinator of the v2 round the owner
+Updated 2026-12-20 at 17:05 Athens time, on the branch `docs/v2-state-final`, by the coordinator of the v2 round the owner
 briefed on 19 December ("I have chosen the design in PR #76 as the new foundation for our website… Call the existing
 WordPress baseline v1 and the new site v2"): **v2 is built on the integration branch `release/v2`; `main` is still
 v1 plus #74 and the design #76, and nothing is deployed.** v1 is `main` at `975d2ed` (branch `archive/v1`; the
@@ -25,11 +25,16 @@ over a budget) and a rehearsed rollback that kept a page, an upload and two enqu
 checks, on MariaDB, passed on every merged pull request. **Not run:** MariaDB locally, Polylang Pro, a host, a
 phone, Safari, Firefox, a screen reader, a structured-data validator, a real upload. Merged after that pass: #93 (the rollback target corrected in `docs/v1-archive.md`) and #94 (D-166: by the owner's
 "Yes" of 20 December, every collection outside the tiles category opens on its collection photograph on a board;
-`moodboards` at version 4). **Open at this writing:** #95 (D-137: `tests/browser/phone-filter.mjs` waits for each
-scroll's event; it failed in some full runs through its own timing, the page is unchanged), ready for his merge.
-Measured for D-137 and left as found: layout shift of 0.16 to 0.20 on the SensiTerre Cubo and Nostromo product pages
-at 1440 px, the same on v1. Next: #95, then the promotion pull request from `release/v2` to `main`, which the owner
-merges; then the tag `v2` on that commit. The paragraph before this one is in `docs/state/history.md`.
+`moodboards` at version 4). and #95 (D-137: `tests/browser/phone-filter.mjs` waits for each scroll's event; it failed in some full runs through
+its own timing, the page is unchanged). Measured for D-137 by the worker that fixed it and left as found: layout
+shift of 0.16 to 0.20 on the SensiTerre Cubo and Nostromo product pages at 1440 px, which it measured the same on a
+v1 site. **The final verification, on `release/v2` at `c51d0cf`** (the same SQLite site method): `npm run check`
+(14 locks, 1,551 tests, 133 PHP tests), import twice (0 and 0), `wp afd verify`, `npm run test:wp` (723 checks,
+0 failed), the ten browser tests three times each (30 of 30), the crawl (2,315 addresses, no difference from the
+pass at `cfe051f` or from the fixtures), all 32 collections outside tiles on their photograph in both languages, axe
+and the budgets unchanged; GitHub's checks passed on #97 at that commit. **Nothing is open on `release/v2`.** Next:
+the owner merges the promotion pull request #97 (`release/v2` into `main`); the session verifies the resulting
+commit; the tag `v2` goes on it. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
