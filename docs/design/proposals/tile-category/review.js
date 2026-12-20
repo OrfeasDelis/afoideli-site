@@ -25,25 +25,6 @@ const grid = svg('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z');
 const dense = svg('M2 2h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4zM2 10h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4zM2 18h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4z');
 const board = svg('M3 3h12v12H3zm6 12v6h12V9h-6');
 
-// Navigation samples, from records belonging to each look. The optional decors give actual
-// pattern details when the base colour chart alone cannot describe the surface.
-const samples = {
-  stone: ['florim-stone-life', 'Shell', 'Haze', 'Graphit'],
-  marble: ['florim-i-marmi', 'Brèche Capraia', 'Étoile Illusion', 'Statuario'],
-  terracotta: ['florim-sensiterre', 'Mattone', 'Rosato', 'Amaranto'],
-  wood: ['florim-oaky-life', 'Rustic Oak', 'Natural Oak', 'Pure Oak'],
-  concrete: ['florim-industrial', 'Steel', 'Sage', 'Plomb'],
-  metal: ['florim-flowtech', 'Russet', 'Aged Bronze', 'Burnished'],
-  terrazzo: ['florim-sensivenezia', 'Arsenale', 'Rialto', 'Fenice'],
-  decorative: ['florim-i-filati', 'Lady Hamilton Turchese', 'Funny Girl Vaniglia', 'Lady Hamilton Amaranto'],
-  patterned: ['florim-tesori', 'Anelli Grigio', 'Broccato Grigio', 'Monile Bianco'],
-  artistic: ['florim-archeologie', 'Archeologie Grigio', 'Archeologie Bianco'],
-  bricklane: ['kronos-kore', 'Canyon', 'Forest', 'Umber']
-};
-const details = {
-  patterned: ['florim-tesori-decoro-broccato-grigio', 'florim-tesori-decoro-monile-bianco', 'florim-tesori-decoro-anelli-grigio'],
-  artistic: ['florim-euridice-decoro', 'florim-archeologie-decoro']
-};
 const derivative = (src, width) => store + src.replace(/(\.\w+)$/, '.w' + width + '$1');
 function image(m, priority, sizes) {
   // Landscape rooms lose both sides in a portrait slot. Keep sufficient pixels for the crop.
@@ -103,16 +84,7 @@ function indexPage(lang, look) {
   }
   const compare = new Intl.Collator(lang, {numeric:true}).compare;
   const catalogues = [...makers].sort((a,b) => compare(a[1],b[1]));
-  const pictures = Object.fromEntries(looks.map(({id}) => {
-    const group = catalogue(lang,id);
-    const [uid,...names] = samples[id] ?? [];
-    const source = group.collections.find(c => c.id === uid);
-    const decors = (details[id] ?? []).map(key => group.products.find(p => p.id === key)?.media?.src);
-    const chosen = distinct([...decors,...names.map(name => source?.swatches[name])]);
-    const available = chosen.length ? chosen : distinct(group.collections.flatMap(c => Object.values(c.swatches)));
-    return [id,{count:group.collections.length, paths:available.slice(0,3)}];
-  }));
-  return {looks,collections,products,codes,match,offered,choices,catalogues,pictures,swatches,compare};
+  return {looks,collections,products,codes,match,offered,choices,catalogues,swatches,compare};
 }
 const pages = new Map();
 for (const lang of ['el','en']) {
@@ -128,7 +100,7 @@ export function preview(address, fragment = '') {
   const lang = en ? 'en' : 'el', tr = (el,english) => en ? english : el;
   const data = pages.get(lang + '/' + look);
   if (!data || n === '1') return null;
-  const {looks,collections,products,codes,match,offered,choices,catalogues,pictures,swatches,compare} = data;
+  const {looks,collections,products,codes,match,offered,choices,catalogues,swatches,compare} = data;
   const root = (en || '') + '/categories/tiles/', base = root + (look ? look + '/' : '');
   const lookName = looks.find(s => s.id === look)?.label;
   const page = Number(n) || 1, start = (page - 1) * batch;
@@ -270,12 +242,9 @@ export function preview(address, fragment = '') {
   const tools = new URLSearchParams(state);
   tools.delete('q');
   const summary = sets(collections.length) + tr(' και ',' and ') + pieces(products.length);
-  const allSamples = looks.map(({id}) => pictures[id].paths[0]).filter(Boolean).slice(0,6);
   const links = [{id:'',short:all}, ...looks].map(({id,short}) => {
-    const paths = id ? pictures[id].paths : allSamples;
-    const count = id ? pictures[id].count : catalogue(lang,'').collections.length;
+    const count = catalogue(lang,id).collections.length;
     return `<a href="${root}${id ? id + '/' : ''}" data-look="${id || 'all'}"${id === look ? ' aria-current="page"' : ''}>
-        <span class="td-samples">${paths.map(path => `<span>${chip(path)}</span>`).join('')}</span>
         <span class="td-name">${esc(short)}</span><span class="ad-sr">, ${sets(count)}</span>
       </a>`;
   }).join('\n      ');

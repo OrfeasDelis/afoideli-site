@@ -31,7 +31,7 @@
     }
   }
 
-  // With the full index in the HTML, the selected material can be brought into view without moving the page.
+  // With the full index in the HTML, the selected look can be brought into view without moving the page.
   const rail = one('.td-looks'), current = one('[aria-current]',rail);
   const expand = one('.td-expand');
   const foldLooks = () => {
@@ -268,11 +268,6 @@
     }
   });
 
-  for (const sample of all('.td-samples img')) {
-    const omit = () => sample.parentElement?.remove();
-    sample.onerror = omit;
-    if (sample.complete && !sample.naturalWidth) omit();
-  }
   // The image shown determines the board finish.
   const dialog = one('#boards');
   function bindCard(card) {
