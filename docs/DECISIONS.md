@@ -9,6 +9,27 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-179 · 2026-12-20 · Research folders under `scraping/_research/`; the six pilots' archive, copy and Nostromo's 93
+
+**Decided by the owner.** He merged GPT's source review #98 (`scraping/_research/2026-12-20/`: Euval Matheria,
+Original Parquet Impregnati, Tubes TERRE, Mutina Emisferi, Fantini Nostromo, Scavolini Poetica) after Claude's review
+on the pull request, and to its three questions (where the private archive is; GPT's bilingual copy, which reaches the
+site only as editorial text he approves; whether to add Nostromo's 93 candidate products to the 42 published) he
+answered: "Merged. Yes yes and yes".
+
+1. **`scraping/_research/<date>/` is research for designers and builders.** The digest never reads it (it takes one
+   named `scraping/<BRAND>/<COLLECTION>` folder). Its facts enter `content/` only through a collection folder, the
+   collection's lock and a reviewed digest, in a pull request. Its files keep their own shapes; no schema binds them.
+2. **The private archive** (1,591 images, 34 PDFs, 3 CAD archives, named under each folder's `assets/`) is on the
+   owner's computer. Its path is to be written here when he gives it; until then a session asks him for it.
+3. **The copy.** Read as his approval of GPT's drafts as the starting text: each family's build carries them into the
+   records' sidecars, checked against the maker's words, and lists them in its pull request, where he can change them.
+4. **Nostromo grows from 42 to 135 products**, by the add-collection road: the 93 candidates from
+   `fantini-nostromo/source.json` collected into `scraping/FANTINI/NOSTROMO/`, their photographs from the archive (the
+   29 held back stay without a finish photograph, as the source says), T904W and G995 kept under review because their
+   sheets name Nostromo Small, and the two Cream White hose codes found only in documents kept out of the selector.
+   The maker's series credit, Davide Mercatali, is added to the collection record. In its own pull request.
+
 ## D-177 · 2026-12-20 · The brand profiles are approved as built, and their lock pinned
 
 **Decided by the owner.** He merged the build of the brand profiles, pull request #89, into `release/v2` on
