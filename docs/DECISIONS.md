@@ -74,6 +74,73 @@ the suite among its tests but does not pin it (`docs/locks/search.json`, `pins`)
 
 If the owner wants brands found by their name alone, that is a change to the search (D-116), not to this test.
 
+## D-131 · 2026-12-19 · The v2 frame: header, menu, footer and tokens from the merged design of #76
+
+**Decided by the owner.** He merged the design of PR #76 (`docs/design/proposals/frame/`, commit 69dc020) into
+`release/v2`; by `CLAUDE.md` ("Who decides", 3) a proposal merged for a locked family is his decision to change that
+lock. His brief for v2: "I have chosen the design in PR #76 as the new foundation for our website", "Match the visual
+design of #76, including Manrope, earthy paper, black contrast, centred wordmark, spacing, restrained motion and image
+crops", and "In navigation, retain the detailed sliding menu with Category and Feel as its two browse paths. Within
+categories support relevant collection, installation and aesthetic paths. Include Moodboards in both the main menu and
+product browsing." Asked four questions on 19 December 2026 (23:35 Athens time), he answered:
+
+1. Who decides which collections belong to each feel: "The collection itself when scrapped."
+2. «Τι κάνουμε» and the «Ανά χώρο» spaces: "Drop" (for the home's pull request; the frame adds no link to them).
+3. The design's own opening and family photographs: "yes" (for the home's pull request).
+4. «Είδη Υγιεινής» or «Είδη υγιεινής», «Καμπίνες ντους» or «Καμπίνες»: "The first and the second", read as
+   «Είδη Υγιεινής» and «Καμπίνες». The taxonomy's Greek label of `sanitary` becomes «Είδη Υγιεινής»; `enclosures`
+   already reads «Καμπίνες». A label changes no address, redirect or test; the category pages, trails, titles and the
+   menu print it from the taxonomy. `scraping/schemas/categories.json` (the collectors' own list) still writes
+   «Είδη υγιεινής» and is not read by the site.
+
+This replaces **D-119 in full for the frame's look** (its records, route, fingerprint and import rules stay) and the
+frame parts of D-122 to D-124 where they conflict; D-124 point 1 (the home) is the home's pull request. D-116 (the
+header search), D-121 (responsive pictures), D-122 to D-126 (saved list, groups and share, enquiries, finishes, 44 px
+targets) are kept as they work.
+
+**What is built** (the frame lock, version 9):
+
+1. **Header.** Menu and Search on the left, the centred wordmark, Showrooms, the saved list with its count and the
+   other language on the right; a solid paper header on every page, sticky, with the design's height. The transparent
+   header over a full-viewport opener (`over`, solid after 45 px of scroll) is built and styled, but no page uses it
+   yet: the current home's opener is half paper, so it gets the paper header (variant `home`) until the home's v2 body.
+   Below 1000 px the words give way to icons with accessible names; below 365 px the language moves into the menu.
+2. **Menu.** A modal `<dialog>` drawn in the first HTML (no longer fetched on first open; the route stays for the
+   enquiry forms). Tabs Category and Feel (arrow keys move between them), every destination a plain link. Category:
+   `frame.menu.featured` (new, **awaiting the owner**: tiles, sanitary, taps, kitchens, wellness, radiators, the six
+   the design shows) where they hold something, each with its sub-category pages in a fold; «More categories» holds
+   every other category, one that holds nothing leading to its enquiry (D-120's rule). Side: `frame.menu.side`
+   (Moodboards, Brands, the saved list, Showrooms, Contact), the email, Home and the language. Moodboards links
+   `/moodboards/` and `/en/moodboards/`, which answer Not found until the Moodboards page is built by its own stream.
+3. **Feel, by the collection's own data.** A collection's feel is its look as collected from its maker (`sub`, the
+   tiles' looks of D-095); no list of collections per feel exists anywhere. `frame.menu.feel` names only which looks
+   the tab offers (marble, terracotta, wood, metal); the builder lists one while a published collection is filed under
+   it, labels it with the taxonomy's short name and shows the card of its first published collection whose rights are
+   cleared, and links its server-rendered page `/categories/tiles/<look>/`. Today: marble 13 collections, terracotta 4,
+   wood 5, metal 4 (26 of 180); 57 tile collections have another look, 65 tile collections have no look, and the 32
+   collections of the other categories have none. **Omitted:** soft neutrals and dark tones (no record states a tone)
+   and cross-category metal or wood (tap and furniture finishes carry names only). The next data step would be a
+   digest-side field, such as a tone or material word per colour and finish from the maker's vocabulary, with a
+   listing filter that can be linked.
+4. **Footer.** Both showrooms lead it: name, address with its map link, phones, email, hours in a disclosure and a
+   visit's enquiry (`?type=showroom&showroom=<id>`), from `content/showrooms`; the theme's photograph, lazily. Then the
+   ink bar: wordmark, the side links, navigation.json's footer columns (every category, the library pages, the
+   showrooms as plain links), the company line and both languages. The current home's footer leaves the showrooms out,
+   since its body draws them.
+5. **Tokens.** Manrope 300 to 700 is the theme's only family (no other heading font was found to remove); paper,
+   ink and their companions are the existing tokens; `--header-h` becomes the design's bar height
+   (76 to 102 px; 68 px on phones), so sticky bars and anchors follow it. Motion: the menu slides in 0.32 s, the header
+   colours 0.26 s; none under reduced motion.
+6. **Data.** `navigation.json`'s `frame.menu` gains `tabs`, `featured`, `feel` and `side`; its schema allows a word
+   as a message key or as `label` in both languages (the owner's words «Αισθητική / Feel», «Άλλες κατηγορίες / More
+   categories», «Moodboards»); the page list gains `moodboards`; the `frame` integrity rule holds the new ids. The
+   schema stays optional, so `schema/` and `schema/VERSION` do not change. The builder (engine 4) adds each showroom's
+   email, map and hours, whether a category holds something, the featured list, the feels and the side links.
+
+**Awaiting the owner:** the featured six; the feels offered; Showrooms in the header reading «Showrooms» in Greek
+(the messages' `ds.showrooms`, not the design's «Εκθέσεις»); the count shown only once something is saved; the
+footer's full link columns beside the design's short bar.
+
 ## D-130 · 2026-12-19 · The brand directory is built from its merged design, on the shared listing system
 
 **Awaiting the owner.** The owner approved the v2 brief's assignments (“Site design: shared frame, navigation,

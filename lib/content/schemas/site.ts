@@ -42,7 +42,7 @@ export const SiteSettingsSchema = z.strictObject({
  * interface word of the theme's messages (`words`). Labels are never typed here: a category's comes from the taxonomy,
  * a showroom's from its record, every other word from the messages. The integrity pass holds the ids (integrity/frame.ts).
  */
-export const FRAME_PAGES = ["home", "categories", "collections", "brands", "showrooms", "contact", "enquiry", "credits"] as const;
+export const FRAME_PAGES = ["home", "categories", "collections", "brands", "showrooms", "contact", "enquiry", "credits", "moodboards"] as const;
 const MessageKey = z.string().regex(/^[A-Za-z]+(?:\.[A-Za-z]+)+$/u, { error: "must be the dotted key of an interface word, such as ds.brands" });
 const FramePageLink = z.strictObject({ page: z.enum(FRAME_PAGES), words: MessageKey });
 const FrameFooterLink = z.union([
@@ -51,6 +51,27 @@ const FrameFooterLink = z.union([
   z.strictObject({ showrooms: z.literal(true) }),
   z.strictObject({ web: z.literal(true) }),
 ]);
+/**
+ * A word of the v2 menu (D-131): the key of an interface word of the theme's messages, or, where the messages hold none,
+ * the word itself in both languages. The owner's brief names these words («Category», «Feel», «More categories»,
+ * «Moodboards»); they are written here, not in a template.
+ */
+const FrameText = Localized.refine((text) => text.el.trim() !== "" && text.en.trim() !== "", { error: "must hold the word in both languages" });
+const FrameWord = z.union([z.strictObject({ words: MessageKey }), z.strictObject({ label: FrameText })]);
+/** A link of the menu's side: a page of the site with its word, or the saved list's button (`saved`). */
+const FrameSideLink = z.union([
+  z.strictObject({ page: z.enum(FRAME_PAGES), words: MessageKey }),
+  z.strictObject({ page: z.enum(FRAME_PAGES), label: FrameText }),
+  z.strictObject({ saved: z.literal(true), words: MessageKey }),
+]);
+/**
+ * A way in by feel (D-131): a look, as a sub-category of the taxonomy whose page is a server-rendered listing (the tiles'
+ * looks, D-095). Which collections have that feel is never written here: it is each collection's own `sub`, as its
+ * maker's data was collected (the owner: "The collection itself when scrapped"). Its label is the sub-category's short
+ * name, else its label; its picture the card of its first published collection in the listings' order whose rights are
+ * cleared. It is listed only while a published collection or product is filed under it.
+ */
+const FrameFeel = z.strictObject({ category: LocalId, sub: LocalId });
 export const FrameNavigationSchema = z.strictObject({
   /** The categories in the order the menu, the footer and Home list them; one the taxonomy adds comes after, in its order. */
   categories: z.array(LocalId).min(1),
@@ -66,6 +87,14 @@ export const FrameNavigationSchema = z.strictObject({
     spaces: z.strictObject({ words: MessageKey, links: z.array(z.strictObject({ space: LocalId, words: MessageKey })) }),
     showrooms: z.strictObject({ words: MessageKey }),
     enquiry: FramePageLink,
+    /** The v2 menu's two browse tabs and the fold of the categories that hold nothing yet (D-131). */
+    tabs: z.strictObject({ category: FrameWord, feel: FrameWord, more: FrameWord }).optional(),
+    /** The categories the Category tab lists first, in order; the others go under «More categories» (D-131). */
+    featured: z.array(LocalId).optional(),
+    /** The Feel tab's ways in, in order (D-131). */
+    feel: z.array(FrameFeel).optional(),
+    /** The v2 menu's side links, in order (D-131): Moodboards, Brands, the saved list, Showrooms, Contact. */
+    side: z.array(FrameSideLink).optional(),
   }),
   /** The footer's columns, each a title and its links: pages, every category, every showroom, the company's web address. */
   footer: z.array(z.strictObject({ words: MessageKey, links: z.array(FrameFooterLink).min(1) })).min(1),

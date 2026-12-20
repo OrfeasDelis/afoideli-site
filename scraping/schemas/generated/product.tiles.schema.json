@@ -34,18 +34,18 @@
         {
           "type": "string",
           "enum": [
-            "concrete",
-            "wood",
             "stone",
             "marble",
-            "metal",
             "terracotta",
+            "wood",
+            "concrete",
+            "metal",
             "terrazzo",
             "wallpaper",
-            "artistic",
-            "bricklane",
             "decorative",
-            "patterned"
+            "patterned",
+            "artistic",
+            "bricklane"
           ]
         },
         {

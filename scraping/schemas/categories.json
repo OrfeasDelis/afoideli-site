@@ -29,7 +29,7 @@
   },
   {
     "id": "sanitary",
-    "label": { "el": "Είδη υγιεινής", "en": "Sanitary ware" },
+    "label": { "el": "Είδη Υγιεινής", "en": "Sanitary ware" },
     "basis": "uploaded",
     "evidence": [
       "Ceramica Cielo Itaca records in content/products: dimensions as printed (cm 53 x 37 x 26 h), article codes, colour finishes with swatches, set scope, 2D/3D drawing ZIP",
