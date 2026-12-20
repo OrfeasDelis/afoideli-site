@@ -9,6 +9,22 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-176 · 2026-12-20 · The Moodboards page is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the Moodboards index, pull request #83, and then the build of the Moodboards
+page, pull request #86, into `release/v2` on 20 December 2026 (#86 at 12:02 Athens time), and wrote in the session:
+"83 merged", then "86 merged". Merging is his approval (`CLAUDE.md`, "Who works here"), so the family `moodboards` is
+locked as built: `/moodboards/` and `/en/moodboards/`, from the frame design he merged in #76, on the index of D-140.
+
+The points earlier entries listed as awaiting him stand as built with these merges and stay his to change: D-140 to
+D-145 and D-160 (the import rule, the picture types, when a choice is exact, no illustration, the statuses the index
+holds, the check in `npm run check`, no size and no article code in the boards' words), and D-146 to D-149 (the page
+as built, pins and no presets or shuffle, what a board sends to the saved list and a quote, products and chips on
+their own white ground).
+
+Not part of this decision: "Add to board" from product pages (#87) and from a brand's collection preview, and
+cut-out or illustrated products, which wait for his word on the source of the outlines (D-143, D-149).
+
 ## D-171 · 2026-12-20 · The brand profiles are built from their merged design, on the shared listing system
 
 **Awaiting the owner.** The owner approved the v2 assignments (“brand directory and profiles”) and merged the profile
@@ -50,6 +66,20 @@ the invitation drawn as the design's text link, and the tab order left as the de
 Not part of this decision: the `brand` profile family (design #77), which is built next, and the v2 frame the
 directory will be drawn inside (D-131, #84).
 
+## D-160 · 2026-12-20 · No size and no article code in the boards' words
+
+The owner's brief, section 5, point 2: “Hide dimensions, codes, duplicate formats and special pieces such as gradone.”
+The independent review of #83 found codes and sizes in the index's shown words (a model named by its code, «24028436»;
+alternative texts with «120x240 cm»; Florim Sensi Decoro's finishes named «6mm» and «9mm»). The rule (revision 3)
+now takes every size and every article code (a word of four characters or more with three digits) out of what a
+visitor reads: a choice's label, model, component and alternative text, and a cover's alternative text. A model named
+only by its code is shown by its product's type («Washbasin spout»); a finish named only by a size or a code is shown by
+the colour or the collection name its record holds, never by an invented one, and each such case is counted
+(`renamed`, in `wp afd moodboards status|verify` and `npm run moodboards:check`). The identifiers (a choice's id, an
+exact choice's `ref`, addresses) stay whole: a saved item still names its article. `npm run moodboards:check` fails
+when any shown word of any entry of the catalogue, in either language, holds a size or a code. **Awaiting the owner**
+for the fallbacks' wording.
+
 ## D-150 · 2026-12-19 · The search test counts every kind the route finds
 
 **Awaiting the owner.** Made by the verification session of the v2 build so that GitHub's "WordPress" check can pass
@@ -73,6 +103,108 @@ total, with at least one collection and one product. Nothing else in the suite c
 the suite among its tests but does not pin it (`docs/locks/search.json`, `pins`), so the lock is not pinned again.
 
 If the owner wants brands found by their name alone, that is a change to the search (D-116), not to this test.
+
+## D-149 · 2026-12-19 · A product alone and a finish chip keep their own white ground on the board
+
+**Awaiting the owner.** On the Moodboards board every picture is a rectangle in its own proportion, as the records hold
+it. A product photographed alone (`isolated-product`) and a finish chip keep the white ground they were photographed
+on: the records hold no cutout, and a blend that hid the white also showed the layers beneath through the object. The
+proposal's hand-cut outlines of three taps, a basin and a door are not built, and no finish is painted on another
+finish's photograph (D-143). A tile sample, a detail and a collection photograph fill their rectangle edge to edge.
+Transparent product pictures, where makers supply them, would make true cutouts possible without a code change.
+
+## D-148 · 2026-12-19 · What a board sends to the saved list and to a quote
+
+**Awaiting the owner.** «Save products to list» adds a board's exact products (choices with a `ref`, D-142) to the
+site's saved list with the id, address and selection their own product pages save, so that one article is one item.
+«Request a quote» does the same and opens Contact's project request with the list attached
+(`/contact?type=project&quote=1`, the explicit list request of D-125): the server's enquiry, never a mail link. A
+visual reference never enters either; the sentence above the two actions counts both kinds before either is used. The
+picker's «Saved» shows the saved list's products with a picture, placed as exact products.
+
+## D-147 · 2026-12-19 · Pins fix a layer's place; no presets or shuffle
+
+**Awaiting the owner.** The proposal's pins kept a finish through its colour presets and shuffle. Those presets are
+curated pairings that do not exist yet (its notes, section 6), so neither presets nor shuffle are built; a pin fixes a
+layer's place and size instead, and «Arrange» leaves pinned layers where they are. Presets can come back when the owner
+curates them.
+
+## D-146 · 2026-12-19 · The Moodboards page, built from the merged frame proposal
+
+The owner merged the frame proposal (#76) and his brief of 19 December asks for `/moodboards/` and `/en/moodboards/`
+with the board editor. The page is a family of its own (`docs/design/pages/MOODBOARDS.md`, draft lock `moodboards`) on
+the Moodboards index (D-140). The build's choices, **awaiting the owner**:
+
+- The first HTML holds the H1, the explanation and the catalogue of collections a board takes from: a plain form
+  (text, category, maker), one batch of 24 cards as plain links and a plain link to the next page (D-103). The proposal
+  showed that list only inside its picker dialog; the picker is built too.
+- The page and its later pages are indexed at the production stage like every list; a filtered or searched address is
+  never indexed and its canonical is the first page. A board has no address and is never in the HTML: it lives in
+  `localStorage` under `afoideli:moodboards:1`, one key for both languages, with nothing migrated from the proposal's key;
+  What leaves the browser is exactly this: GET requests to the index's public routes, never a POST; when the page checks saved choices again, one request per collection naming that collection's public choice ids (`<collection>|<choice>`), as opening that collection in the picker would; no layout, no layer or board id, no position, no order, no cookie (`credentials: omit`). The answers are public and cacheable and carry nothing of a visitor.
+- Saved choices are asked of the index again on every visit, in the page's language; a choice it no longer holds is
+  flagged and kept; nothing is substituted.
+- Keyboard: focus does not select. Enter or Space selects a layer, F2 opens its finishes; Tab passes over the other
+  layers to the dock with the selection kept; after Pin, Remove, Undo or Redo focus stays on the control or lands on the
+  selected layer, Undo or Add material, never on the page. A new layer starts at about half the board (a tall object at
+  about a third), as the reference does.
+- The index gains, for this page: each exact choice's product address, saved-item id and name; each language's
+  filter choices; a collection's labelled photograph in its choices' answer; underscores read as spaces in its search
+  words; a surface's own colour samples (its field tiles) before its decors and mosaics, so that a search or a card
+  opens on the material itself. The rule's revision is 5.
+- `AFD.moodboards.add()` (`assets/js/moodboards-store.js`) is the entry point «add to board» will use from product
+  pages and brand previews (the next pull request).
+
+## D-145 · 2026-12-19 · The Moodboards check runs in `npm run check`
+
+**Awaiting the owner.** `npm run moodboards:check` (`scripts/moodboards-check.php`) derives the Moodboards index from
+`content/` by the plugin's own PHP rule and fails on a collection missing or twice in a language. It joins
+`npm run check`, so CI and the Stop hook run it on every pull request; it needs only PHP, which `npm run test:php`
+already needs. The plugin's main file loads `inc/moodboards.php` (and, for WP-CLI, `inc/moodboards-build.php`) and
+installs the two tables on activation. No dependency and no plugin is added.
+
+## D-144 · 2026-12-19 · Which statuses the Moodboards index holds
+
+**Awaiting the owner.** The index never decides a status: a collection is in it, in a language, when its record is not
+retired, its brand has a record and its page in that language is published by the importer. At the stage `review`
+(staging and disposable sites) that is every record, so the index holds all 180 collections today; at `production`
+only a record whose file says `published`, so the index on a production site stays empty until records are published
+by pull request. The brand pages are to use the same rule (`afoideli_moodboards_shown()`), so that a brand's
+collections and its Moodboards entries are one set.
+
+## D-143 · 2026-12-19 · No illustration is generated for Moodboards yet
+
+**Awaiting the owner.** The index has a labelled `illustration` kind but produces none. The «Try finishes» tracings of
+D-111 and the proposal's simulated tap finishes are not mapped: a model in a finish it was not photographed in is
+shown as that finish's chip, never as a recoloured photograph, until the owner approves an illustration source.
+
+## D-142 · 2026-12-19 · When a Moodboards choice is an exact configuration
+
+**Awaiting the owner.** A choice is an exact configuration, which a saved item, a list or a quote line may take, only
+when the records prove one article: one product, one finish of it (or a product offered in no finish, shown by its own
+photograph taken alone), a single group of finishes, and no format or exactly one whose code for that finish is
+printed. A sample shared by several formats, a product with several formats, and a
+finish of one part of a product whose other parts have finishes of their own are visual references, with no product
+reference in any answer (D-125). The product, finish, component, configuration and source ids are kept on the server
+for the specification and the ERP.
+
+## D-141 · 2026-12-19 · What each Moodboards picture is called
+
+**Awaiting the owner.** A sample of tiles, wall panels, parquet or natural materials is a `tile-sample`, placed edge to
+edge; of any other category a `chip`. A product photographed alone in the finish its record names is an
+`isolated-product` (a surface's, a `tile-sample`); in its setting, a `detail`. The collection's photograph is always a
+labelled `collection-photo`. The records do not say whether a sample is cropped edge to edge: that is the maker's
+sample as collected, and a sample that is not is a record to correct.
+
+## D-140 · 2026-12-19 · The Moodboards import rule, built as data
+
+The owner's brief of 19 December authorised implementing now the scraping and import rule of section 6 of the frame
+proposal's notes (#76): “Implement the scraping and import rule in section 6 of the pinned handover now, including
+documentation, validation and tests.” `wp afd import` derives one entry for every collection shown under a brand, in
+each language, from the records table, with its visual choices, into two prepared tables published like the search's;
+a public, bounded route reads them; `wp afd moodboards status` and `verify` and `npm run moodboards:check` hold the
+index to the collections. No list is kept and no page is scraped. The rule is `docs/moodboards.md`. The board editor
+(`/moodboards/`, `/en/moodboards/`) and «add to board» are later pull requests, from the merged design.
 
 ## D-136 · 2026-12-20 · The v2 home: full-viewport opener, product families, company section, brand ribbon
 
