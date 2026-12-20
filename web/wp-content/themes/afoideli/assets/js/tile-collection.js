@@ -1,23 +1,17 @@
 /*
  * Afoi Deli theme: tile-collection.js, loaded on the tile collection family's pages only, after the theme's own scripts
  * (inc/tile-collection.php, through the filter afoideli_page_scripts). The page is complete without it: every colour,
- * texture, size, thickness and code is in the HTML the server sends (views/tile-collection.php). This adds what the
- * approved proposal (docs/design/proposals/tile-collection/proposal.js) shows and the specification
- * (docs/design/pages/TILE_COLLECTION.md, "The selection, as rules") states:
- *   - the room photographs: count, arrows, the caption of the current photograph, the full-frame viewer;
- *   - the choice of base colour and texture, or of colour where a record has no textures;
- *   - the tile picture: the chosen article's colour in its surface where the server printed that picture on the
- *     article's radio button (data-picture, data-picture-alt), else the colour's swatch; hidden while a new one loads
- *     (D-038);
- *   - the size tables in the one-colour view, the comparison of every colour with its size filter;
- *   - an accessible announcement of the selection, the notice when a change of colour moves the size or thickness, Reset;
- *   - the selection in the page's address and in the language links, with the site's short keys: col, sur, cod for an
- *     article, siz and thk for a size and a thickness (keys the server prints into the page), doc for a file;
- *   - handing a chosen article, a question for a missing cell or a request for a file to the theme's request band
- *     (AFD.enquiry.prefill) and the article to the saved list (AFD.saved.toggle).
- * It reads only what the server sent; it names no record and no word of its own: every word it writes is read from the
- * page. Plain script, no library. Nothing throws when a piece of the page is missing (a record without photographs,
- * colours, textures, surfaces, sizes or codes).
+ * texture, size, thickness and code is in the HTML the server sends (views/tile-collection.php).
+ *
+ * v2 (D-180): the script of the approved proposal of pull request #103 (docs/design/proposals/tile-collection/
+ * proposal.js), carried into the theme. It adds the room photographs' count, arrows, captions and viewer; the choice of
+ * colour, texture and surface, the colour filter of a long palette, the tile picture in proportion or close-up; the
+ * size rows around the choice, the comparison with its size filter; the selection in the page's address and the
+ * language links (col, sur, cod; siz); the saved list (AFD.saved.toggle), the request band (AFD.enquiry.prefill), and
+ * «Add to board», which asks the Moodboards selection route (D-160) what the selection places and places it on board
+ * A or B (AFD.moodboards.add), an exact article or a labelled visual reference.
+ * It reads only what the server sent; every word it writes is read from the page or from the site's configuration.
+ * Plain script, no library. Nothing throws when a piece of the page is missing.
  */
 (() => {
   "use strict";
@@ -29,17 +23,17 @@
 
   const one = (selector, root = page) => (root === null ? null : root.querySelector(selector));
   const all = (selector, root = page) => (root === null ? [] : Array.from(root.querySelectorAll(selector)));
-  const plain = (node) => (node === null ? "" : node.textContent.replace(/\s+/gu, " ").trim());
+  const plain = (node) => (node == null ? "" : node.textContent.replace(/\s+/gu, " ").trim());
   const modified = (event) => event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
   const site = () => w.AFD || {};
-  const path = w.location.pathname;
+  const path = one("input[name=page]")?.value || w.location.pathname;
   const name = plain(one("h1"));
   const brand = plain(one(".tc-brand a"));
   const range = one(".tc-range");
   const room = one(".tc-room");
   const pending = (room && room.dataset.pending) || (range && range.dataset.pending) || "";
 
-  // ---------------------------------------------------------------------------------------------- the room photographs
+  // Room photographs
 
   const track = one(".tc-track", room);
   const slides = all("a.tc-photo", room);
@@ -125,12 +119,12 @@
     });
   }
 
-  // ---------------------------------------------------------------------------------------------- pictures that fail
+  // Failed images
 
   /** A picture that does not load shows the theme's placeholder with «Εικόνα σε αναμονή», as the proposal does. */
   function guard(img) {
     const fallback = () => {
-      const frame = img.parentElement;
+      const frame = img.closest(".tc-sample") || img.parentElement;
       if (frame === null || one(".ad-media__msg", frame) !== null || pending === "") return;
       const text = d.createElement("span");
       text.className = "ad-media__msg";
@@ -142,7 +136,7 @@
     img.addEventListener("error", fallback);
     img.addEventListener("load", () => {
       img.hidden = false;
-      const frame = img.parentElement;
+      const frame = img.closest(".tc-sample") || img.parentElement;
       if (frame === null) return;
       frame.classList.remove("ad-media--empty");
       const text = one(".ad-media__msg", frame);
@@ -152,464 +146,448 @@
   }
   for (const img of all(".tc-photo img, .tc-sample img, .tc-cut img, .tc-round img, .tc-pieces img")) guard(img);
 
-  // ---------------------------------------------------------------------------------------------- the request band
+  const collection = page.dataset.id;
+  const itemName = [brand, name].join(" ");
+  let article = null;
 
-  /** Hands a request to the theme's band: its type and what it carries, including its article or document. */
-  function prefill(type, context) {
-    const enquiry = site().enquiry;
-    if (enquiry && typeof enquiry.prefill === "function") enquiry.prefill({ type, context, focus: true });
-  }
-
-  /** Scrolls to the band without following a link whose address carries a query (it would load the page again). */
-  function toBand(event) {
-    event.preventDefault();
-    const band = d.getElementById("enquiry");
-    w.history.pushState(w.history.state, "", w.location.pathname + w.location.search + "#enquiry");
-    if (band !== null) band.scrollIntoView();
-  }
-
-  /** The address an attached item names: the page's own, with the query that says what is asked. */
-  const itemHref = (query) => path.replace(/\/$/u, "") + (query === "" ? "" : "?" + query);
-
-  // ---------------------------------------------------------------------------------------------- colours and sizes
-
-  let item = null; // The chosen article as the saved list and the band carry it.
-
-  if (range !== null) {
-    const collection = range.dataset.collection || "";
-    const tones = all('input[name="colour"]', range);
-    const textures = all('input[name="texture"]', range);
-    const grouped = textures.length > 0;
-    const codes = all('input[name="article"]', range);
-    const matrices = all(".tc-matrix", range);
-    const sizeFilter = one(".tc-comparetools select", range);
-    const compare = one(".tc-compare", range);
-    const compareTools = one(".tc-comparetools", range);
-    const back = one(".tc-back", range);
-    const reset = one(".tc-reset", range);
-    const order = one(".tc-order", range);
-    const summary = one("[data-article-status]", range);
-    const save = one(".tc-save", range);
-    const notice = one(".tc-changed", range);
-    const toneTitle = one("#tone-title", range);
-    const sizesTitle = one("#sizes-title", range);
-    const sample = one(".tc-sample", range);
-    const detailView = one(".tc-detail-view", range);
-    const initial = range.dataset.first ? codes.find((code) => code.value === range.dataset.first) || null : null;
-
-    // A colour is its id: a texture radio's value where the record has textures, a slab's value where it has not.
-    const textureOf = (colour) => textures.find((input) => input.value === colour) || null;
-    const toneOf = (colour) => {
-      if (!grouped) return colour;
-      const texture = textureOf(colour);
-      const label = texture === null ? null : texture.closest("[data-base]");
-      return label === null ? "" : label.dataset.base;
-    };
-    const patternOf = (colour) => {
-      const texture = textureOf(colour);
-      return texture === null ? "" : texture.dataset.pattern || "";
-    };
-    const slabOf = (tone) => tones.find((input) => input.value === tone) || null;
-    const textOf = (input, selector) => plain(input === null ? null : one(selector, input.closest("label")));
-    // «Sabbia · Naturale», or the colour's name: the tile picture's alternative text and the line's first part.
-    const colourWords = (colour) => {
-      const base = textOf(slabOf(toneOf(colour)), ".tc-name");
-      return grouped ? [base, textOf(textureOf(colour), ".type-caption:not(.tc-state)")].filter(Boolean).join(" · ") : base;
-    };
-    // The swatch's own file and the widths the server printed for it (D-121): never the width the swatch shows, which
-    // is far smaller than the tile picture's.
-    const swatchOf = (colour) => {
-      const img = one("img", (grouped ? textureOf(colour) : slabOf(colour))?.closest("label") ?? null);
-      return img === null ? { src: "", srcset: "" } : { src: img.getAttribute("src") ? img.src : "", srcset: img.getAttribute("srcset") || "" };
-    };
-    /** The tile picture of colour `id` (D-038): the chosen article's own, where the server printed one on its radio
-     *  button, else the colour's swatch, with its words and the widths the server printed for it. */
-    const pictureOf = (id) => {
-      const own = selected !== null && selected.dataset.colour === id && selected.dataset.picture ? selected : null;
-      if (own === null) {
-        const swatch = swatchOf(id);
-        return { src: swatch.src, srcset: swatch.srcset, alt: colourWords(id) };
-      }
-      return { src: own.dataset.picture, srcset: own.dataset.pictureSrcset || "", alt: own.dataset.pictureAlt || colourWords(id) };
-    };
-
-    const rowOf = (code) => code.closest("tr");
-    const formatOf = (code) => rowOf(code).dataset.size;
-    // The thickness as the row prints it, with its non-breaking space, as the server writes the line.
-    const thicknessOf = (code) => rowOf(code).cells[1].textContent.trim();
-    const surfaceOf = (code) => code.closest("tbody").dataset.surface;
-    const surfaceName = (code) => {
-      const heading = one(".tc-finish th > span", code.closest("tbody"));
-      return heading === null || heading.lastChild === null ? "" : heading.lastChild.textContent.trim();
-    };
-    // The size as the row prints it, with its non-breaking space; not the row's badge or note.
-    const printedSize = (code) => {
-      const cell = rowOf(code).cells[0];
-      return cell.firstChild !== null && cell.firstChild.nodeType === Node.TEXT_NODE ? cell.firstChild.textContent.trim() : formatOf(code);
-    };
-
-    /** The selection as one line: «Sabbia · Naturale · Matte - R10 + PTV · 120x120 cm · 9 mm · 781531». */
-    const lineOf = (code) =>
-      [colourWords(code.dataset.colour), surfaceName(code), printedSize(code), thicknessOf(code), code.value].filter(Boolean).join(" · ");
-    // The site's short keys (inc/enquiry/rules.php allows keys of one to three letters): col, sur, cod.
-    const queryOf = (code) => new URLSearchParams({ col: code.dataset.colour, sur: surfaceOf(code), cod: code.value }).toString();
-
-    let colour = "";
-    let selected = null;
-    let wanted = ""; // The address the tile picture is loading.
-    let comparing = false;
-    let activeQuery = w.location.search;
-
-    // The comparison: each code also as a button that returns to that selection (the proposal's .tc-pick).
-    for (const code of codes) {
-      const pick = d.createElement("button");
-      pick.type = "button";
-      pick.className = "tc-pick";
-      pick.setAttribute("aria-label", code.getAttribute("aria-label") || code.value);
-      pick.textContent = code.value;
-      pick.hidden = true;
-      code.closest("td").append(pick);
-      pick.addEventListener("click", () => {
-        comparing = false;
-        choose(code);
-        code.focus({ preventScroll: true });
-        code.scrollIntoView({ block: "center" });
-      });
-    }
-
-    /** The palette, the textures of the base colour, the heading and the tile picture, for colour `id`. */
-    function paint(id) {
-      colour = id;
-      const tone = toneOf(id);
-      const slab = slabOf(tone);
-      if (slab !== null) slab.checked = true;
-      const texture = textureOf(id);
-      if (texture !== null) texture.checked = true;
-      for (const option of textures) option.closest("label").hidden = toneOf(option.value) !== tone;
-      if (toneTitle !== null) toneTitle.textContent = textOf(slab, ".tc-name");
-      const shown = pictureOf(id);
-      const picture = one("img", sample);
-      if (picture !== null && shown.src !== "") {
-        if (picture.src !== new URL(shown.src, w.location.href).href) {
-          // The tile chosen before is never shown under the new name: the frame shows its ground until the new one loads.
-          sample.classList.add("is-loading");
-          if (shown.srcset !== "") picture.srcset = shown.srcset;
-          else picture.removeAttribute("srcset");
-          picture.src = shown.src;
-          wanted = picture.src;
-        }
-        picture.alt = shown.alt;
-        if (sample.localName === "a") sample.href = shown.src;
-      }
-      const detailBar = one(".tc-bar > span", detailView);
-      if (detailBar !== null) detailBar.textContent = shown.alt;
-    }
-
-    // The new tile picture appears once it has loaded; one that fails shows the placeholder (guard, above).
-    const tilePicture = one("img", sample);
-    if (tilePicture !== null) {
-      tilePicture.addEventListener("load", () => {
-        if (tilePicture.src === wanted) sample.classList.remove("is-loading");
-      });
-      tilePicture.addEventListener("error", () => {
-        if (tilePicture.src === wanted) sample.classList.remove("is-loading");
-      });
-    }
-
-    /** The tables: the one-colour view (the chosen colour's column, in its texture's table), or the comparison. */
-    function tables() {
-      range.classList.toggle("is-comparing", comparing);
-      if (compare !== null) compare.setAttribute("aria-pressed", String(comparing));
-      if (back !== null) back.hidden = !comparing;
-      if (compareTools !== null) compareTools.hidden = !comparing;
-      const tone = toneOf(colour);
-      const pattern = patternOf(colour);
-      // A colour with no code at all (a row of questions) shows its questions instead of codes.
-      const coded = codes.some((code) => code.dataset.colour === colour);
-      const size = sizeFilter === null ? "" : sizeFilter.value;
-      for (const block of matrices) {
-        for (const cell of all("[data-tone]", block)) {
-          cell.hidden = !comparing && cell.dataset.tone !== tone;
-          const pick = one(".tc-pick", cell);
-          const label = one("label", cell);
-          if (pick !== null) pick.hidden = !comparing;
-          if (label !== null) label.hidden = comparing;
-        }
-        for (const body of all("tbody", block)) {
-          for (const row of all("tr[data-size]", body)) {
-            row.hidden = comparing
-              ? size !== "" && row.dataset.siz !== size
-              : one(coded ? "td:not([hidden]) input" : "td:not([hidden]) .tc-query", row) === null;
-          }
-          const heading = one("th[scope=rowgroup]", body);
-          if (heading !== null) heading.colSpan = comparing ? one("thead tr", block).cells.length : 3;
-          body.hidden = one("tr[data-size]:not([hidden])", body) === null;
-        }
-        block.hidden = (!comparing && (block.dataset.pattern || "") !== pattern) || one("tbody:not([hidden])", block) === null;
-        const wrap = one(".ad-tablewrap", block);
-        if (!comparing && wrap !== null) wrap.scrollLeft = 0;
-      }
-    }
-
-    /** The language links keep the selection: /en/collections/x/?col=…&sur=…&code=…#range. */
-    function languages(query) {
-      for (const link of d.querySelectorAll(".fb-footer-lang a[lang]")) {
-        const address = new URL(link.href, w.location.href);
-        address.search = query;
-        address.hash = query === "" ? "" : "range";
-        link.href = address.toString();
-      }
-    }
-
-    /** After a change: Reset, the announcement, the saved list, the address and the language links. */
-    function settle(record) {
-      if (reset !== null) reset.hidden = initial !== null ? selected === initial : colour === startColour;
-      if (order !== null) order.hidden = selected === null;
-      const query = selected === null ? "" : queryOf(selected);
-      if (selected !== null) {
-        const line = lineOf(selected);
-        if (summary !== null && summary.textContent !== line) summary.textContent = line;
-        const image = pictureOf(colour).src;
-        item = {
-          id: collection + "-" + selected.value,
-          kind: "selection",
-          brand,
-          name: name + " " + selected.value,
-          sel: line,
-          href: itemHref(query),
-          query,
-        };
-        if (image !== "") item.image = image;
-        const saved = site().saved;
-        if (save !== null && saved && typeof saved.toggle === "function") {
-          const { query: omitted, ...stored } = item;
-          const sample = swatchOf(colour).src;
-          saved.toggle(save, { variant: "secondary", item: stored, swatches: sample ? [{ src: sample, name: colourWords(colour) }] : [] });
-        }
-      } else item = null;
-      if (record) {
-        w.history.replaceState(w.history.state, "", path + (query === "" ? "" : "?" + query) + w.location.hash);
-        activeQuery = w.location.search;
-      }
-      languages(record || activeQuery !== "" ? query : "");
-    }
-
-    /** Selects article `code` (an article radio): its colour, its table, its row. */
-    function choose(code, record = true) {
-      if (notice !== null) notice.hidden = true;
-      selected = code;
-      code.checked = true;
-      paint(code.dataset.colour);
-      tables();
-      settle(record);
-    }
-
-    /** Selects colour `id` and, by rule 5, its code: the same size, thickness and surface; else size and thickness;
-     *  else size; else the first code. A colour with no code is shown with its questions and no article. */
-    function moveTo(id) {
-      const group = codes.filter((code) => code.dataset.colour === id);
-      let next = group[0] || null;
-      if (selected !== null && group.length > 0) {
-        const sameSize = group.filter((code) => formatOf(code) === formatOf(selected));
-        next =
-          sameSize.find((code) => thicknessOf(code) === thicknessOf(selected) && surfaceOf(code) === surfaceOf(selected)) ||
-          sameSize.find((code) => thicknessOf(code) === thicknessOf(selected)) ||
-          sameSize[0] ||
-          group[0];
-      }
-      if (next !== null) {
-        choose(next);
-        return;
-      }
-      if (notice !== null) notice.hidden = true;
-      selected = null;
-      for (const code of codes) code.checked = false;
-      paint(id);
-      tables();
-      settle(true);
-    }
-
-    const startColour = (() => {
-      const checked = codes.find((code) => code.checked);
-      if (checked) return checked.dataset.colour;
-      const texture = textures.find((input) => input.checked);
-      if (texture) return texture.value;
-      const tone = tones.find((input) => input.checked);
-      return tone ? (grouped ? (textures.find((input) => toneOf(input.value) === tone.value) || { value: "" }).value : tone.value) : "";
-    })();
-
-    /** The selection the address names, checked whole (col, sur and code together); else the first selection. A size
-     *  alone opens the comparison filtered to it. */
-    function restore() {
-      const query = new URLSearchParams(w.location.search);
-      const found =
-        codes.find((code) => code.value === query.get("cod") && code.dataset.colour === query.get("col") && surfaceOf(code) === query.get("sur")) ||
-        null;
-      comparing = false;
-      if (found !== null || initial !== null) choose(found || initial, false);
-      else {
-        selected = null;
-        paint(startColour);
-        tables();
-        settle(false);
-      }
-      // The size's key, as the server printed it into the filter's options.
-      const size = query.get("siz");
-      const option = size === null || sizeFilter === null ? undefined : Array.from(sizeFilter.options).find((entry) => entry.value !== "" && entry.value === size);
-      if (found === null && option !== undefined) {
-        sizeFilter.value = option.value;
-        comparing = true;
-        tables();
-      }
-    }
-
-    range.addEventListener("change", (event) => {
-      const input = event.target;
-      if (input === sizeFilter) {
-        tables();
-        return;
-      }
-      if (!(input instanceof HTMLInputElement)) return;
-      comparing = false;
-      if (input.name === "article") {
-        choose(input);
-        return;
-      }
-      const previous = selected;
-      if (input.name === "colour") {
-        if (grouped) {
-          // Rule 4: keep the texture where this base colour has it, else its first texture.
-          const group = textures.filter((option) => toneOf(option.value) === input.value && !option.disabled);
-          const keep = group.find((option) => option.dataset.pattern === patternOf(colour)) || group[0];
-          if (keep) moveTo(keep.value);
-        } else moveTo(input.value);
-      } else if (input.name === "texture") moveTo(input.value);
-      else return;
-      // Rule 6: the notice, when the size or the thickness moved.
-      if (notice !== null) {
-        notice.hidden = previous === null || selected === null || (formatOf(previous) === formatOf(selected) && thicknessOf(previous) === thicknessOf(selected));
-      }
-    });
-
-    if (compare !== null) {
-      compare.addEventListener("click", () => {
-        comparing = !comparing;
-        if (sizeFilter !== null) sizeFilter.value = "";
-        tables();
-        if (comparing && sizesTitle !== null) {
-          sizesTitle.focus({ preventScroll: true });
-          sizesTitle.scrollIntoView({ block: "start" });
-        }
-      });
-    }
-    if (back !== null) {
-      back.addEventListener("click", () => {
-        comparing = false;
-        tables();
-        if (compare !== null) compare.focus();
-      });
-    }
-    if (reset !== null) {
-      reset.addEventListener("click", () => {
-        comparing = false;
-        if (initial !== null) choose(initial);
-        else moveTo(startColour);
-        const focus = one('input[name="texture"]:checked', range) || one('input[name="colour"]:checked', range);
-        if (focus !== null) focus.focus();
-      });
-    }
-
-    // The tile picture opens whole.
-    if (detailView !== null && typeof detailView.showModal === "function") {
-      if (sample !== null && sample.localName === "a") {
-        sample.addEventListener("click", (event) => {
-          if (modified(event)) return;
-          event.preventDefault();
-          const picture = one("img", sample);
-          if (picture === null) return;
-          const copy = picture.cloneNode();
-          // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
-          copy.removeAttribute("srcset");
-          copy.removeAttribute("sizes");
-          copy.loading = "eager";
-          copy.hidden = false;
-          const detailBar = one(".tc-bar > span", detailView);
-          if (detailBar !== null) detailBar.textContent = picture.alt;
-          const detailStage = one(".tc-stage", detailView);
-          if (detailStage !== null) detailStage.replaceChildren(copy);
-          detailView.showModal();
-        });
-      }
-      const close = one(".tc-close", detailView);
-      if (close !== null) close.addEventListener("click", () => detailView.close());
-      detailView.addEventListener("click", (event) => {
-        if (event.target === detailView || (event.target instanceof Element && event.target.classList.contains("tc-stage"))) detailView.close();
-      });
-      detailView.addEventListener("close", () => {
-        const detailStage = one(".tc-stage", detailView);
-        if (detailStage !== null) detailStage.replaceChildren();
-      });
-    }
-
-    // A photograph's caption naming an article of this collection sets the tables to it.
-    for (const link of all("a.tc-floor")) {
-      link.addEventListener("click", (event) => {
-        if (modified(event)) return;
-        const query = new URL(link.href, w.location.href).searchParams;
-        const found = codes.find((code) => code.value === query.get("cod") && code.dataset.colour === query.get("col") && surfaceOf(code) === query.get("sur"));
-        if (found === undefined) return;
-        event.preventDefault();
-        comparing = false;
-        choose(found);
-        if (w.location.hash !== "#sizes") w.location.hash = "sizes";
-        else if (sizesTitle !== null) sizesTitle.scrollIntoView({ block: "start" });
-      });
-    }
-
-    // A jump to a section changes only the fragment: an open comparison stays.
-    w.addEventListener("popstate", () => {
-      if (w.location.search !== activeQuery) {
-        activeQuery = w.location.search;
-        restore();
-      }
-    });
-
-    restore();
-    range.classList.add("is-ready");
-    if (compare !== null) compare.hidden = false;
-    if (order !== null) order.hidden = selected === null;
-  }
-
-  // ---------------------------------------------------------------------------------------------- requests
-
+  // A deliberate request replaces any earlier attachment, preserving the visitor's message.
   for (const link of all("[data-request]")) {
-    link.addEventListener("click", (event) => {
+    link.addEventListener("click", event => {
       if (modified(event)) return;
       const kind = link.dataset.request;
-      const context = [];
-      if (kind === "tile") {
-        if (item === null) return;
-        context.push({ id: "choice:" + item.id, label: [brand, name].filter(Boolean).join(" ") + " · " + item.sel, href: itemHref(item.query) });
+      if (kind === "tile" && !article) return;
+      event.preventDefault();
+      const request = { type: link.dataset.type || "info", focus: true };
+      if (kind === "collection") {
+        // The form already knows its page. The collection is a subject, never a saved item.
+        request.notes = [itemName];
+      } else {
+        const query = new URL(link.href).search;
+        const subject = kind === "tile" ? article.sel : kind === "document"
+          ? plain(one(".ad-download__name", link.closest("li"))) : link.dataset.question + "?";
+        request.context = [{
+          id: "choice:" + (kind === "tile" ? article.id : collection + "-" + query.slice(1)),
+          label: itemName + " · " + subject,
+          href: kind === "tile" ? article.href : path + query
+        }];
       }
-      if (kind === "document") {
-        toBand(event);
-        const label = plain(one(".ad-download__name", link.closest("li")));
-        const key = link.dataset.file || "";
-        const query = new URLSearchParams({ doc: key }).toString();
-        context.push({ id: "choice:" + (range ? range.dataset.collection : path) + "-" + query, label: [name, label].filter(Boolean).join(" · "), href: itemHref(query) });
-      }
-      if (kind === "unknown") {
-        toBand(event);
-        const row = link.closest("tr");
-        const query = new URLSearchParams({
-          col: link.dataset.colour || "",
-          sur: link.closest("tbody").dataset.surface || "",
-          siz: row.dataset.siz || "",
-          thk: row.dataset.thk || "",
-        }).toString();
-        context.push({ id: "choice:" + (range ? range.dataset.collection : path) + "-" + query, label: name + " · " + (link.dataset.question || "") + "?", href: itemHref(query) });
-      }
-      prefill(kind === "tile" ? link.dataset.type : "info", context);
+      site().enquiry?.prefill(request);
+      if (location.hash !== "#enquiry") history.pushState(null, "", "#enquiry");
+      one("#enquiry").scrollIntoView();
     });
   }
+
+  if (!range) return;
+  const sample = one(".tc-sample");
+  const detailView = one(".tc-detail-view");
+  // The tile picture opens whole.
+  if (detailView !== null && typeof detailView.showModal === "function") {
+    if (sample !== null && sample.localName === "a") {
+      sample.addEventListener("click", (event) => {
+        if (modified(event)) return;
+        event.preventDefault();
+        const picture = one("img", sample);
+        if (picture === null) return;
+        const copy = picture.cloneNode();
+        // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
+        copy.removeAttribute("srcset");
+        copy.removeAttribute("sizes");
+        copy.loading = "eager";
+        copy.hidden = false;
+        const detailBar = one(".tc-bar > span", detailView);
+        if (detailBar !== null) detailBar.textContent = picture.alt;
+        const detailStage = one(".tc-stage", detailView);
+        if (detailStage !== null) detailStage.replaceChildren(copy);
+        detailView.showModal();
+      });
+    }
+    const close = one(".tc-close", detailView);
+    if (close !== null) close.addEventListener("click", () => detailView.close());
+    detailView.addEventListener("click", (event) => {
+      if (event.target === detailView || (event.target instanceof Element && event.target.classList.contains("tc-stage"))) detailView.close();
+    });
+    detailView.addEventListener("close", () => {
+      const detailStage = one(".tc-stage", detailView);
+      if (detailStage !== null) detailStage.replaceChildren();
+    });
+  }
+
+  const tones = all('[name="colour"]');
+  const textures = all('[name="texture"]');
+  const surfaces = all('[name="surface"]');
+  const codes = all('[name="article"]');
+  const matrices = all(".tc-matrix");
+  const filter = one(".tc-comparetools select");
+  const reset = one(".tc-reset");
+  const compare = one(".tc-compare");
+  const back = one(".tc-back");
+  const expand = one(".expand-sizes");
+  const notice = one(".tc-changed");
+  const search = one(".find-colour input");
+  const invalid = one(".invalid-link");
+  const row = code => code.closest("tr");
+  const surface = code => code.closest("tbody").dataset.surface;
+  const option = input => input.closest("label");
+  for (const el of tones) {
+    option(el).title = plain(one(".tc-name", option(el)));
+    if (tones.length === 1) el.disabled = true;
+  }
+  const tone = input => input?.closest("label").dataset.base || input?.value;
+  const byId = id => (textures.length ? textures : tones).find(input => input.value === id);
+  const colourOf = code => byId(code.dataset.colour);
+  const initial = codes.find(code => code.value === range.dataset.first);
+  const first = initial ? colourOf(initial) : [...textures, ...tones].find(input => input.checked) || tones[0];
+  const queryFor = code => new URLSearchParams({ col: code.dataset.colour, sur: surface(code), cod: code.value });
+  const findCode = query => codes.find(code => code.value === query.get("cod") &&
+    surface(code) === query.get("sur") && code.dataset.colour === query.get("col"));
+  let choice = first;
+  let selected = initial;
+  let comparing = false;
+  let expanded = false;
+
+  // The drawing only uses unambiguous printed rectangles. A named shape or an
+  // unparsed format stays a close-up. The viewer always opens the entire source.
+  const material = one(".tc-material");
+  const modes = one(".view-modes");
+  const picture = one(".tc-sample img");
+  const boardAction = one(".board-action");
+  let detail = false;
+  function showFormat() {
+    if (!modes || !picture) return;
+    const size = selected ? row(selected).dataset.size : "";
+    const match = /^(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)(?:\s*cm)?(?:\s+-\s+\d+"x\d+"(?:\s+Grip)?)?$/iu.exec(size);
+    const ratio = match && Number(match[1].replace(",", ".")) / Number(match[2].replace(",", "."));
+    modes.hidden = !ratio;
+    material.classList.toggle("proportional", Boolean(ratio && !detail));
+    material.style.setProperty("--ratio", ratio || 1);
+    for (const button of all("[data-view]", modes)) {
+      button.setAttribute("aria-pressed", String(detail === (button.dataset.view === "detail")));
+    }
+  }
+  for (const button of all("[data-view]", modes)) {
+    button.addEventListener("click", () => { detail = button.dataset.view === "detail"; showFormat(); });
+  }
+  function loaded() {
+    sample.classList.remove("is-loading");
+    if (boardAction) boardAction.hidden = !picture.naturalWidth;
+  }
+  picture?.addEventListener("load", loaded);
+  picture?.addEventListener("error", loaded);
+
+  function showColour() {
+    const base = tones.find(input => input.value === tone(choice));
+    if (base) base.checked = true;
+    if (choice) choice.checked = true;
+    for (const texture of textures) option(texture).hidden = tone(texture) !== tone(choice);
+    const title = one("#tone-title");
+    const label = base ? plain(one(".tc-name", option(base))) : "";
+    if (title) title.textContent = label;
+    const texture = choice?.dataset.pattern;
+    const words = [label, texture].filter(Boolean).join(" · ");
+    const chip = choice && one("img", option(choice));
+    const src = selected?.dataset.picture || chip?.src;
+    if (picture && !src) {
+      picture.removeAttribute("srcset");
+      picture.removeAttribute("src");
+      sample.removeAttribute("href");
+      picture.dispatchEvent(new Event("error"));
+    }
+    const alt = selected?.dataset.pictureAlt || words;
+    if (picture && src) {
+      if (picture.src !== src) {
+        sample.classList.add("is-loading");
+        const sources = selected?.dataset.pictureSrcset || chip?.srcset;
+        if (sources) picture.srcset = sources;
+        else picture.removeAttribute("srcset");
+        picture.src = src;
+      }
+      sample.href = src;
+      picture.alt = alt;
+    }
+    if (boardAction) boardAction.hidden = !src || !picture || (picture.complete && !picture.naturalWidth);
+    showFormat();
+    if (reset) reset.hidden = choice === first && selected === initial;
+    const order = one(".tc-order");
+    if (order) order.hidden = !selected;
+    article = null;
+    if (!selected) return;
+    const heading = one(".tc-finish th > span", selected.closest("tbody"));
+    const line = [words, plain(heading?.lastChild),
+      row(selected).dataset.size, plain(row(selected).cells[1]), selected.value].filter(Boolean).join(" · ");
+    one("[data-article-status]").textContent = line;
+    article = { id: collection + "-" + selected.value, kind: "selection", brand, name: name + " " + selected.value,
+      sel: line, href: path + "?" + queryFor(selected) };
+    if (src) article.image = src;
+    site().saved?.toggle(one(".tc-save"), {
+      variant: "secondary", item: article, swatches: chip ? [{src: chip.src, name: words}] : []
+    });
+  }
+
+  // One matrix serves the single-surface view, full comparison and no-script page.
+  function tables() {
+    if (!matrices.length) return;
+    range.classList.toggle("is-comparing", comparing);
+    if (compare) compare.hidden = comparing;
+    if (back) back.hidden = !comparing;
+    one(".tc-comparetools").hidden = !comparing;
+    const available = new Set(codes.filter(code => colourOf(code) === choice).map(surface));
+    const picker = one(".finish-picker");
+    if (picker) picker.hidden = comparing || !selected || !available.size;
+    for (const input of surfaces) {
+      option(input).hidden = !available.has(input.value);
+      input.checked = !!selected && input.value === surface(selected);
+      input.disabled = available.size === 1;
+    }
+    const rows = [];
+    for (const block of matrices) {
+      const match = (block.dataset.pattern || "") === (choice?.dataset.pattern || "");
+      block.hidden = !comparing && !match;
+      if (block.hidden) continue;
+      for (const cell of all("[data-tone]", block)) {
+        cell.hidden = !comparing && cell.dataset.tone !== tone(choice);
+        const label = one("label", cell);
+        if (label) {
+          label.hidden = comparing;
+          one(".tc-pick", cell).hidden = !comparing;
+        }
+      }
+      for (const body of all("tbody", block)) {
+        const sameFinish = !selected || body.dataset.surface === surface(selected);
+        for (const line of all("[data-size]", body)) {
+          line.hidden = comparing ? !!filter.value && filter.value !== line.dataset.siz :
+            !sameFinish || !one(selected ? "td:not([hidden]) input" : "td:not([hidden]) .tc-query", line);
+          if (!line.hidden && !comparing) rows.push(line);
+        }
+        const head = one("th[scope=rowgroup]", body);
+        if (head) head.colSpan = comparing ? one("thead tr", block).cells.length : 3;
+        body.hidden = !one("[data-size]:not([hidden])", body);
+      }
+      block.hidden = !one("tbody:not([hidden])", block);
+      if (!comparing) one(".ad-tablewrap", block).scrollLeft = 0;
+    }
+    expand.hidden = comparing || rows.length <= 6 || !selected;
+    expand.setAttribute("aria-expanded", String(expanded));
+    if (!expand.hidden && !expanded) {
+      const start = Math.max(0, Math.min(rows.length - 6, rows.indexOf(row(selected)) - 2));
+      rows.forEach((tr, i) => { tr.hidden = i < start || i >= start + 6; });
+    }
+  }
+  function address(write = true) {
+    const params = comparing && filter.value ? new URLSearchParams({siz: filter.value}) :
+      selected ? queryFor(selected) : new URLSearchParams();
+    const search = params.size ? "?" + params : "";
+    if (write) {
+      history.replaceState(history.state, "", location.pathname + search + location.hash);
+      lastQuery = search;
+    }
+    for (const link of d.querySelectorAll(".fh-lang, .fb-footer-lang a[lang]")) {
+      const url = new URL(link.href);
+      url.search = search;
+      url.hash = comparing ? "sizes" : search && (write || location.hash) ? "range" : "";
+      link.href = url.href;
+    }
+  }
+  function choose(input, code, automatic = false, write = true) {
+    const prior = selected;
+    if (!prior || !code || choice !== input || surface(prior) !== surface(code)) expanded = false;
+    choice = input;
+    selected = code;
+    comparing = false;
+    if (code) code.checked = true;
+    else for (const el of codes) el.checked = false;
+    if (invalid) invalid.hidden = true;
+    if (notice) notice.hidden = !automatic || !prior || !code ||
+      (row(prior).dataset.size === row(code).dataset.size && row(prior).dataset.thk === row(code).dataset.thk);
+    showColour();
+    tables();
+    address(write);
+  }
+  function closestCode(options) {
+    if (!selected) return options[0];
+    const sameSize = options.filter(code => row(code).dataset.size === row(selected).dataset.size);
+    const sameGauge = sameSize.filter(code => row(code).dataset.thk === row(selected).dataset.thk);
+    return sameGauge.find(code => surface(code) === surface(selected)) || sameGauge[0] || sameSize[0] || options[0];
+  }
+  function filterPalette() {
+    if (!search) return;
+    const term = search.value.toLowerCase().trim();
+    for (const el of tones) option(el).hidden = !plain(one(".tc-name", option(el))).toLowerCase().includes(term);
+    one(".empty-palette").hidden = tones.some(el => !option(el).hidden);
+  }
+  if (search) {
+    search.parentElement.hidden = false;
+    search.addEventListener("input", filterPalette);
+    search.addEventListener("keydown", event => {
+      if (event.shiftKey || !["Tab", "ArrowDown", "Enter"].includes(event.key)) return;
+      const matches = tones.filter(el => !el.disabled && !option(el).hidden);
+      const next = matches.find(el => el.checked) || matches[0];
+      if (!next) return;
+      event.preventDefault();
+      if (event.key === "Enter") next.click();
+      next.focus();
+    });
+  }
+  function clearSearch() {
+    if (search) { search.value = ""; filterPalette(); }
+  }
+  function revealChoice() {
+    const active = one(".tc-slab input:checked");
+    const grid = one(".extended .tc-slabs");
+    if (grid && active) {
+      const bounds = active.getBoundingClientRect();
+      const area = grid.getBoundingClientRect();
+      if (bounds.top < area.top || bounds.bottom > area.bottom) grid.scrollTop += bounds.top - area.top - 8;
+    }
+  }
+  range.addEventListener("change", event => {
+    const input = event.target;
+    if (input === filter) { tables(); address(); return; }
+    if (input.name === "article") { choose(colourOf(input), input); return; }
+    if (input.name === "surface") {
+      const group = codes.filter(code => colourOf(code) === choice && surface(code) === input.value);
+      choose(choice, closestCode(group), true);
+      return;
+    }
+    if (!["colour", "texture"].includes(input.name)) return;
+    let next = input;
+    if (input.name === "colour" && textures.length) {
+      const group = textures.filter(el => tone(el) === input.value && !el.disabled);
+      next = group.find(el => el.dataset.pattern === choice.dataset.pattern) || group[0];
+    }
+    choose(next, closestCode(codes.filter(code => colourOf(code) === next)), true);
+    revealChoice();
+  });
+  reset?.addEventListener("click", () => {
+    detail = false;
+    clearSearch();
+    choose(first, initial);
+    revealChoice();
+    one('.tc-slab input:checked')?.focus();
+  });
+  expand?.addEventListener("click", () => { expanded = !expanded; tables(); });
+  function focusSelection() {
+    revealChoice();
+    selected?.focus({preventScroll:true});
+    selected?.scrollIntoView({block:"center"});
+  }
+  for (const code of codes) {
+    const pick = d.createElement("button");
+    pick.type = "button";
+    pick.className = "tc-pick";
+    pick.textContent = code.value;
+    pick.setAttribute("aria-label", code.getAttribute("aria-label"));
+    code.closest("td").append(pick);
+    pick.addEventListener("click", () => {
+      clearSearch();
+      choose(colourOf(code), code);
+      focusSelection();
+    });
+  }
+  compare?.addEventListener("click", () => {
+    comparing = true;
+    filter.value = "";
+    tables();
+    address();
+    one("#sizes-title").focus({preventScroll:true});
+    one("#sizes").scrollIntoView();
+  });
+  back?.addEventListener("click", () => {
+    comparing = false;
+    tables();
+    address();
+    revealChoice();
+    compare.focus();
+  });
+  for (const link of all(".tc-floor")) {
+    link.addEventListener("click", event => {
+      if (modified(event)) return;
+      const code = findCode(new URL(link.href).searchParams);
+      if (!code) return;
+      event.preventDefault();
+      clearSearch();
+      choose(colourOf(code), code);
+      revealChoice();
+      history.pushState(null, "", "#range");
+      range.scrollIntoView();
+      one(".tc-slab input:checked")?.focus({preventScroll:true});
+    });
+  }
+
+  // «Add to board» (D-180): the Moodboards selection route (D-160) answers what the selection places, an exact article
+  // or a visual reference; the dialog says which before anything is added, then places it on board A or B.
+  const dialog = one(".board-dialog");
+  const openBoard = one(".board-open");
+  // The Moodboards store and its configuration load after this script: both are read when they are used.
+  const config = () => (site().config && site().config.moodboards) || null;
+  if (dialog && openBoard && typeof dialog.showModal === "function") {
+    const status = one("[role=status]", dialog);
+    const link = one(".board-link", dialog);
+    const pair = one(".board-pair", dialog);
+    const note = one(".reference", dialog);
+    let answer = null;
+    openBoard.addEventListener("click", async () => {
+      const settings = config();
+      const words = (settings && settings.words) || {};
+      if (settings && settings.board) link.href = settings.board;
+      const preview = one("img", dialog);
+      preview.src = picture.currentSrc || picture.src;
+      one("b", dialog).textContent = article?.sel || picture.alt;
+      note.hidden = true;
+      pair.hidden = true;
+      link.hidden = true;
+      status.textContent = words.loading || "";
+      dialog.showModal();
+      const params = new URLSearchParams({ lang: settings?.lang || "", sel: selected ? "?" + queryFor(selected) : "", v: String(settings?.build ?? ""), collection });
+      try {
+        if (!settings || !site().moodboards) throw new Error("no boards");
+        const response = await fetch(settings.route + "?" + params, { headers: { Accept: "application/json" }, credentials: "omit" });
+        answer = response.ok ? await response.json() : { found: false };
+      } catch {
+        answer = { found: false };
+      }
+      if (!dialog.open) return;
+      if (!answer.found || !Array.isArray(answer.choices) || !answer.choices.length) {
+        status.textContent = words.none || "";
+        return;
+      }
+      status.textContent = "";
+      note.hidden = !!answer.exact;
+      pair.hidden = false;
+      one("button", pair).focus();
+    });
+    one(".tc-close", dialog).addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+    for (const button of all("[data-board]", dialog)) button.addEventListener("click", () => {
+      if (!answer || !answer.found) return;
+      const board = Number(button.dataset.board);
+      let placed = 0;
+      for (const choice of answer.choices) if (site().moodboards.add({ entry: answer.entry, choice }, { board })) placed++;
+      status.textContent = placed ? status.dataset.added + " " + (board ? "B" : "A") + "." : status.dataset.full;
+      pair.hidden = !!placed;
+      link.hidden = !placed;
+      if (placed) link.focus();
+    });
+  }
+  function restore() {
+    const query = new URLSearchParams(location.search);
+    const requested = ["col", "sur", "cod"].every(key => query.getAll(key).length === 1) && findCode(query);
+    const code = requested || initial;
+    clearSearch();
+    choose(code ? colourOf(code) : first, code, false, false);
+    if (invalid && !requested && (query.has("cod") || (query.has("col") && !query.has("siz")) || (query.has("sur") && !query.has("siz")))) invalid.hidden = false;
+    if (filter && query.size === 1 && query.has("siz") && [...filter.options].some(o => o.value && o.value === query.get("siz"))) {
+      filter.value = query.get("siz");
+      comparing = true;
+      tables();
+      address(false);
+    }
+    revealChoice();
+  }
+  w.addEventListener("popstate", () => {
+    if (location.search !== lastQuery) restore();
+    lastQuery = location.search;
+  });
+  let lastQuery = location.search;
+  range.classList.add("is-ready");
+  restore();
 })();
