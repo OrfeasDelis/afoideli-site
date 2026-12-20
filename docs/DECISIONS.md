@@ -192,6 +192,7 @@ leaves the pack's `/brands` page for the family `brands` (`docs/design/pages/BRA
 8. **The category choices are in the first HTML** (at most 60; 13 today), as the design shows them and as the taps
    category prints its makers: the categories are the taxonomy's short, fixed list, not a growing one.
 
+
 ## D-127 · 2026-12-19 · Build catalogue listings in WordPress Playground
 
 The owner reported a failed SensiTerre import and asked to “put the fix in a separate PR against main”.
@@ -479,7 +480,6 @@ at 19:32 Athens time: "c) whatever you think is best". This entry is the first p
 **Awaiting the owner:** the rules of point 1 as written; the panel's two groups («Επιφάνειες & εξοπλισμός», «Μπάνιο &
 θέρμανση»), which `core.js` still draws from its own two lists, untouched (moving them into `navigation.json` is his to
 ask); the route rather than printing the menu in every page (point 4).
-
 ## D-118 · 2026-12-18 · The search finds no showroom; the rest approved as built, and its lock pinned
 
 **Decided by the owner**, on the round of 18 December 2026. His brief for the round: "Three pieces, chosen from the
@@ -551,7 +551,6 @@ touches no pinned file. The session's choices below are **awaiting the owner**: 
    fixtures that nothing imports (left from the Next.js build) are removed, and `npx tsc --noEmit` is clean. `public/`
    and the theme's `assets/img/` keep the same 34 pictures, on purpose: the content check reads the first, WordPress
    serves the second; a test now holds them identical. `README.md` points to `docs/STATE.md` for the status.
-
 ## D-116 · 2026-12-18 · The site search answers from the records, on the server
 
 **Decided by the owner**, on the audit of 17 December 2026, which found that the search read a static document of 154
@@ -640,7 +639,6 @@ Every lock is pinned again on this entry, its files changed: `tile-collection` (
 `product-sheet`, `tap-category`, `tap-collection`, `tap-product`, `tile-category`, `sanitary-category`,
 `sanitary-collection` and `sanitary-product`. A lock pinned more than once on it was pinned at each step of the work,
 each step proved on the corpus.
-
 ## D-114 · 2026-12-18 · Claude's rules are enforced, not only written; the state a session reads stays short
 
 **Decided by the owner.** He shared Anthropic's article "Rethinking Claude Code best practices" (16 December 2026)
@@ -992,7 +990,6 @@ baths." The lock is pinned again on this entry as version 2.
    A collection with no product on a sub-category's page (none today) shows in its list until a filter is chosen; on
    `main` the script hid it on load. (g) The search field's example reads the products the page prints: on a later page
    of the products it may name another code.
-
 ## D-106 · 2026-12-16 · The taps category reads the listing tables: a bounded first HTML, the same page
 
 **Decided by the owner (D-103), built on the branch `perf/tap-category-listing`; awaiting the owner where marked.**
@@ -2220,7 +2217,6 @@ model's designer and its built-in part show today on Nostromo's hand-kept record
 later shows neither. Whether the digest should learn them is asked of him (`docs/STATE.md`, open questions).
 
 **Who.** The owner, by his merge. How the merge was read, and the correction of the draft, are the lock session's.
-
 ## D-057 · 2026-12-14 · The preview link also imports two tap collections
 
 **Decided.** `blueprint.json` imports `fantini-nostromo`, the tap collection's pilot, and `treemme-aurelia`, the tap
@@ -2383,7 +2379,6 @@ had no designed page in the pack. Its page shows its models as every tap collect
 
 **Who.** The owner chose the design and asked for the build. The reading and the build are the session's, **awaiting
 the owner**.
-
 ## D-047 · 2026-12-14 · The tile product sheet is approved as built, and is locked
 
 **Decided.** The product sheet for tile products is approved as it was built: pull request #23, "Product sheet: built
