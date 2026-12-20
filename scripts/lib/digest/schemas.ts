@@ -447,6 +447,23 @@ export const SiteSidecarSchema = z.strictObject({
     )
     .default([]),
   optionImages: z.array(z.strictObject({ option: NonEmpty, image: NonEmpty, surfaces: z.array(NonEmpty).default([]), proof: NonEmpty })).default([]),
+  /**
+   * What a colour carries beyond its sample (D-188), by its printed name: `desc`, Afoi Deli's short description in both
+   * languages, with `source`, what it was checked against (the maker's colour page); `slab`, the maker's photograph of
+   * its whole slab; `still`, the maker's still life of it. Each picture is one collected.json lists, with its alt text.
+   * Only with the options `colours` (range.ts, optionDetails).
+   */
+  optionDetails: z
+    .array(
+      z.strictObject({
+        option: NonEmpty,
+        desc: Copy.optional(),
+        source: NonEmpty.optional(),
+        slab: Picture.optional(),
+        still: Picture.optional(),
+      }),
+    )
+    .default([]),
   /** Images collected.json ties to an option that no proof backs: they stay untied, for the reason given. */
   untied: z.array(z.strictObject({ image: NonEmpty, note: NonEmpty })).default([]),
   applications: z.array(z.strictObject({ from: NonEmpty, as: z.array(z.enum(APPLICATIONS)) })).default([]),
