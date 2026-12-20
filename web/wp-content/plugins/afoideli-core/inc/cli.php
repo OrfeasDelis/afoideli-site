@@ -367,6 +367,7 @@ class Afoideli_CLI {
 				WP_CLI::log( '  ids not shown under a brand: ' . $list( $r['extra'] ) );
 				WP_CLI::log( '  entries at a redirected address: ' . $list( $r['aliases'] ) );
 				WP_CLI::log( '  broken: ' . ( array() === $r['broken'] ? 'none' : implode( '; ', $r['broken'] ) ) );
+				WP_CLI::log( '  against the brand directory: ' . ( null === $r['directory'] ? 'not on this site' : ( array() === $r['directory'] ? 'the same brand and collection ids' : implode( '; ', $r['directory'] ) ) ) );
 				WP_CLI::log( '  photo-only collections: ' . $list( $r['photo_only'] ) );
 				WP_CLI::log( '  collections without a photograph: ' . $list( $r['missing_photo'] ) );
 				WP_CLI::log( '  unmapped variants: ' . $list( $r['unmapped'] ) );
@@ -374,7 +375,7 @@ class Afoideli_CLI {
 				WP_CLI::log( '  finishes named only by a size or a code, shown by a recorded name: ' . $list( $r['renamed'] ) );
 			}
 		}
-		$bad = array_filter( $report, static fn( $r ) => array() !== $r['missing'] || array() !== $r['duplicates'] || array() !== $r['extra'] || array() !== $r['aliases'] || array() !== $r['broken'] );
+		$bad = array_filter( $report, static fn( $r ) => array() !== $r['missing'] || array() !== $r['duplicates'] || array() !== $r['extra'] || array() !== $r['aliases'] || array() !== $r['broken'] || ( is_array( $r['directory'] ) && array() !== $r['directory'] ) );
 		if ( array() !== $bad ) {
 			WP_CLI::error( 'The Moodboards index does not match the collections shown under a brand in ' . implode( ', ', array_keys( $bad ) ) . '.' );
 		}
