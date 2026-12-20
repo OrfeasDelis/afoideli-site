@@ -782,7 +782,9 @@
     const url = new URL(href, w.location.origin);
     const path = url.pathname.replace(/^\/en\//u, "/").replace(/\/$/u, "");
     if (path.startsWith("/collections/")) {
+      // A parquet collection's article is named by its shade, format and grade (D-192).
       return !!url.searchParams.get("cod") || !!url.searchParams.get("m") || !!url.searchParams.get("t")
+        || (!!url.searchParams.get("col") && !!url.searchParams.get("fmt") && !!url.searchParams.get("grd"))
         || (path === "/collections/scavolini-poetica" && /^#scavolini-poetica-\d+(?:-\d+)?$/u.test(url.hash));
     }
     const slug = path.slice("/products/".length);

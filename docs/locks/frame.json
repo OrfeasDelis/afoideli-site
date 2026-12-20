@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 15,
+  "version": 16,
   "lockedOn": "2026-12-18",
-  "decision": "D-136",
+  "decision": "D-192",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -80,7 +80,7 @@
     "web/wp-content/themes/afoideli/views/frame-footer.php": "34c5dd34d31b73102d4370750882f768704184f2695fddaa0fa485a1400c6889",
     "web/wp-content/themes/afoideli/inc/frame.php": "cdd31e85899666226b6218515ed2160497af61836ff92eef0786e04ec7a16d96",
     "web/wp-content/themes/afoideli/assets/css/menu.css": "8a02fefb414b88b52ed0795675723e685d6abe1dc06ad61aeb3bd31414f16576",
-    "web/wp-content/themes/afoideli/assets/js/core.js": "27b2c79ea08b06c31f42ab858455eb65071126b32ebea5a9c930b84257ed0b56",
+    "web/wp-content/themes/afoideli/assets/js/core.js": "c210a0b2ad377ba9204d849cec1a3c8c5d493821ec4886b04f87035fae55a0b6",
     "web/wp-content/plugins/afoideli-core/inc/frame.php": "8e5a7be8a86e0c1af672f8919eb38c88c81978b807ae60a6df88c26f33849163",
     "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "712e6db95ce42457dc7e225cb65f24fd66fd7cecaf34b4f7d294bbeae96d0d97",
     "web/wp-content/themes/afoideli/views/home.php": "70cd8d98abda9ce7e089b1ebc9a61c8193a7aa50ae6747579ba0bfd6464a789e",
@@ -100,7 +100,7 @@
     "web/wp-content/themes/afoideli/assets/js/listing.js": "de74f8620e632ed2ac63db09cd96adb1af09ce315b3c8ab058747d7eeb167dac",
     "web/wp-content/themes/afoideli/inc/enquiry/mail.php": "d12adadba63213effb80f8a5920bc5ab59af9ab3a3b7f891defe1fc08fb3e7bf",
     "web/wp-content/themes/afoideli/inc/enquiry/rules.php": "3b65bb04eea66695fc47c6566e92911a42e1ed5b3f9e60ed929369ccff5ee33e",
-    "web/wp-content/themes/afoideli/inc/enquiry/site.php": "8a2b41fe2af02415d8d5c2b0fd7227b376a1de2e96f76dde001f42e2a7d2d4a9",
+    "web/wp-content/themes/afoideli/inc/enquiry/site.php": "7beafafbe64163f49e4f9265734a1e6974242f3030a67894eb0476c8e9d2940f",
     "web/wp-content/themes/afoideli/views/enquiry-band.php": "87ee62b62fe4405afd52ee1f779a10fc5a82590645f6d194467b87d1ae405cc6",
     "web/wp-content/themes/afoideli/assets/css/contact.css": "324c6adb9ea5138177f01c15712aaa814963aa2db1cc466e3fa3a62300cd9096",
     "web/wp-content/themes/afoideli/inc/router.php": "7a4606ad45b4429270f034feab6d609e7cb7a87405bad2d60bdf02ec43eb2118"
@@ -195,6 +195,12 @@
       "date": "2026-12-20",
       "decision": "D-136",
       "note": "review of #85: the spaces' pages linked from the footer, a scrim under the transparent header for 4.5:1, the saved list named by its visible word"
+    },
+    {
+      "version": 16,
+      "date": "2026-12-21",
+      "decision": "D-192",
+      "note": "the request band and the saved list name a parquet collection's article, shade and question (one resolver call in inc/enquiry/site.php, one condition in assets/js/core.js); awaiting the owner with the parquet build"
     }
   ]
 }

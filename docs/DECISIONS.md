@@ -14,7 +14,9 @@ still bind were carried into `docs/rules/standing-decisions.md`.
 **Decided by the build, awaiting the owner** (D-190). A request about a parquet article must name the exact article,
 and the server refuses an attachment it cannot name (`afoideli_enquiry_attached()`). The frame's
 `inc/enquiry/site.php` asks each family's resolver in turn and has no hook, so it gains one call, to
-`afoideli_pc_enquiry_resolve()` (`inc/parquet-collection.php`), before the sanitary product's; nothing else of the frame
+`afoideli_pc_enquiry_resolve()` (`inc/parquet-collection.php`), before the sanitary product's. And the saved list keeps
+a collection's address only when it names an article (`productItem()` in `assets/js/core.js`: `cod`, `m` or `t`), so it
+also accepts one that names a shade, a format and a grade together (`col`, `fmt`, `grd`). Nothing else of the frame
 changes.
 
 1. **What it names**, in Greek as every email's words are: the page («Original Parquet Impregnati»); a shade, `?col=`
@@ -24,7 +26,7 @@ changes.
    nothing is repaired. The article is named by its three ids, not by its code: the band's rules allow no «/» in a
    query (`inc/enquiry/rules.php`).
 2. **The frame's lock is pinned again** on this entry (`npm run locks:pin -- frame --decision=D-192`), since
-   `inc/enquiry/site.php` is its file. His merge of the build approves or overturns this.
+   `inc/enquiry/site.php` and `assets/js/core.js` are its files. His merge of the build approves or overturns this.
 
 ## D-191 · 2026-12-21 · A collection's grades of wood, a code per shade, format and grade, and a shade's room photograph
 
