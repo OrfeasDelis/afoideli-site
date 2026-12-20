@@ -82,6 +82,26 @@ the invitation drawn as the design's text link, and the tab order left as the de
 Not part of this decision: the `brand` profile family (design #77), which is built next, and the v2 frame the
 directory will be drawn inside (D-131, #84).
 
+## D-166 · 2026-12-20 · Every collection other than tiles opens on its collection photograph
+
+**Decided by the owner.** Asked in the session on 20 December 2026 at 14:53 Athens time, “Do you want every non-tile
+collection to default to its collection photo?”, having been told that of the 32 collections whose category is not
+tiles, 12 opened on their collection photograph and 20 on a product's chip (Itaca on a matt-black roll-holder
+fitting, Flaminia APP on a WC), he answered: “Yes”.
+
+So an entry's default choice (the card's `default`, rule revision 7) is, for a collection of the category `tiles`, its
+first choice, the field tile's sample edge to edge (D-165, unchanged); for every other collection, wall panels,
+parquet and natural materials included, its labelled collection photograph, a visual reference (a collection
+photograph is never an exact product, and the action says so before adding). A collection other than tiles with no
+cleared collection photograph keeps its first choice: none is borrowed or made, and `wp afd moodboards status`,
+`verify` and `npm run moodboards:check` count and name it (none today).
+
+What changes: what a maker's collection preview places, on a card and in the room action of a maker of one
+collection (D-165). What does not: the catalogue card's picture and the picker's first item (already the collection
+photograph for every collection), the product and finish choices in the picker, «Add to board» on a product page
+(D-160 to D-164), and the layers already on a visitor's boards, which are read again by their own ids and never
+replaced.
+
 ## D-165 · 2026-12-20 · «Add to board» from a maker's collection previews
 
 The owner's brief, section 5, point 4: “Allow a visitor to add the current choice from a product page or a brand's

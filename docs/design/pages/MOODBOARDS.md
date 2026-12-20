@@ -83,12 +83,17 @@ rule's revision rises to 2.
   changes). It opens a small panel: first what the current choice is (an exact product; the parts of one product; a
   visual reference, and why), then «Στη σύνθεση Α / Β», then «Δείτε τη σύνθεση». The current choice is the page's own
   address (D-126), read against the product's record by `GET /wp-json/afd/v1/moodboards/selection`. Without script the
-  action is absent. - **Add to board from a maker's page** (D-165): on `/brands/<slug>/`, each collection card, and below the
+  action is absent.
+- **Add to board from a maker's page** (D-165): on `/brands/<slug>/`, each collection card, and below the
   introduction the room shown (a maker of one collection has rooms only), offer the same action for the collection's
-  index entry and its default choice (`GET …/moodboards/selection?collection=<id>&preview=1`): the first choice the
-  index orders (a tile range's field tile, its sample edge to edge), else a photo-only collection's labelled
-  photograph; said exact or a visual reference before adding, as the index holds it. It adds to a board, never to the
-  saved list.
+  index entry and its default choice (`GET …/moodboards/selection?collection=<id>&preview=1`). It adds to a board,
+  never to the saved list.
+- **The default choice of an entry** (D-166, the card's `default`): a tile collection's is its field tile's sample
+  edge to edge, the index's first choice; every other collection's is its labelled collection photograph, a visual
+  reference; one without a photograph keeps its first choice and is reported. It is what a maker's preview places. The
+  catalogue card already shows the collection photograph and the picker already lists it first, for every
+  collection; the product and finish choices stay in the picker as they are, a product page's «Add to board» is
+  unchanged, and a layer already on a board is never replaced by the new default.
 
 ## Assets and documents
 

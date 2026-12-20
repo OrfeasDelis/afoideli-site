@@ -91,6 +91,7 @@ foreach ( $langs as $lang ) {
 		'with_choices'  => 0,
 		'photo_only'    => array(),
 		'missing_photo' => array(),
+		'default_no_photo' => array(),
 		'unmapped'      => array(),
 		'special'       => array(),
 		'aliases'       => array(),
@@ -111,6 +112,9 @@ foreach ( $langs as $lang ) {
 		}
 		if ( $d['report']['missing_photo'] ) {
 			$r['missing_photo'][] = $d['entry']['uid'];
+		}
+		if ( $d['report']['default_no_photo'] ) {
+			$r['default_no_photo'][] = $d['entry']['uid'];
 		}
 		$r['unmapped'] = array_merge( $r['unmapped'], $d['report']['unmapped'] );
 		$r['special']  = array_merge( $r['special'], $d['report']['special'] );
@@ -164,6 +168,7 @@ foreach ( $langs as $lang ) {
 	echo '  entries at a redirected address: ' . $list( $r['aliases'] ) . "\n";
 	echo '  photo-only collections: ' . $list( $r['photo_only'] ) . "\n";
 	echo '  collections without a photograph: ' . $list( $r['missing_photo'] ) . "\n";
+	echo '  collections other than tiles that open on a choice, for want of a photograph (D-166): ' . $list( $r['default_no_photo'] ) . "\n";
 	echo '  unmapped variants (no picture in the records): ' . $list( $r['unmapped'] ) . "\n";
 	echo '  special pieces left out: ' . $list( $r['special'] ) . "\n";
 	echo '  finishes named only by a size or a code, shown by their colour or collection name: ' . $list( $r['renamed'] ) . "\n";
