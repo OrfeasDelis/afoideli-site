@@ -1,0 +1,1916 @@
+[
+  {
+    "sha256": "ba147bb7c85e03ac886f2a47ae8cd85387e9fceeb65534a1dae65bf65694a0d5",
+    "articles": [
+      "5002E904WF",
+      "5002E904F",
+      "5002E903WF",
+      "5002E903F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b0fa6d8d9a5cc464f5711989a1b024e4321c559eeee17aeff065021038a96760",
+    "articles": [
+      "5013E904WF",
+      "5013E904F",
+      "5013E903WF",
+      "5013E903F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "63165ed9b7640b0ca4e548bfbaab71b8379cd89eea7fa029515eb4d6e688863d",
+    "articles": [
+      "5029E904WF",
+      "5029E904F",
+      "5029E903WF",
+      "5029E903F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b4f3d2a95ec7078340fc00b39853567b5c2516735e8cb8feecd50eea4d974f34",
+    "articles": [
+      "50P5E904WF",
+      "50P5E904F",
+      "50P5E903WF",
+      "50P5E903F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "d0171f2fa30bc73a45e9246a7caf446eeb9167db1892418ee7139e77e0b1403e",
+    "articles": [
+      "50P6E904WF",
+      "50P6E904F",
+      "50P6E903WF",
+      "50P6E903F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "2677647277982f9f51c9ea39a67b1fbee6cd5b3119b82e3eef237de89ff6b740",
+    "articles": [
+      "50P9E904WF",
+      "50P9E904F",
+      "50P9E903WF",
+      "50P9E903F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "828d739efddc4537cfbd548b29871534f908de89675b510218a74a5fab1b5a57",
+    "articles": [
+      "50S5E904WF",
+      "50S5E904F",
+      "50S5E903WF",
+      "50S5E903F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "e6a8c36367592794f8aaafe3588fca6f890d225acad235bd512db6f044af221c",
+    "articles": [
+      "50Q7E904WF",
+      "50Q7E904F",
+      "50Q7E903WF",
+      "50Q7E903F",
+      "50Q72504WF"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c9b57a9217247ef512b6ce756bac7174d0b71b356b1c15f9ef42f9224e8fd389",
+    "articles": [
+      "50Q8E904WF",
+      "50Q8E904F",
+      "50Q8E903WF",
+      "50Q8E903F",
+      "50Q82504WF"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "bcd0556283cdf2137a768b3b596b78e9626db62e14cd1d59297845009a0e3179",
+    "articles": [
+      "50S1E904F",
+      "50S1E903WF",
+      "50S1E903F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "1a0e2265c9599adc0bb96065b9e2a99a711782d735c5026231ff02b1daa96745",
+    "articles": [
+      "5093E904F",
+      "5093E903WF",
+      "5093E903F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "4bd0a2b2e7af3f2ed718d26b32c2c60ca64ebf28229214f9716b9bcee3294466",
+    "articles": [
+      "5002E804WF",
+      "5002E804F",
+      "5002E803WF",
+      "5002E803F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "52ba2f4228a5da2af9d2a263a09677b5ead085f308a2157e4ed467088adeeb03",
+    "articles": [
+      "5013E804WF",
+      "5013E804F",
+      "5013E803WF",
+      "5013E803F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "921e49dc3b5ba5bc7b3f262acb61c52856267c097ef52a60550709eadbcee2fb",
+    "articles": [
+      "5029E804WF",
+      "5029E804F",
+      "5029E803WF",
+      "5029E803F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "d3d9027acd75b7bed78fb4486c8932f22e4db6365282ca43bc538935ea962128",
+    "articles": [
+      "50P5E804WF",
+      "50P5E804F",
+      "50P5E803WF",
+      "50P5E803F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "dd3d663fde8792bb48679112f72efc24d618a8836c3a37df956f859c83ee42b2",
+    "articles": [
+      "50P6E804WF",
+      "50P6E804F",
+      "50P6E803WF",
+      "50P6E803F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "69b940cf717b70172eae4d21dd79fd7a0e4e76ce4cf0fa1626b6f498d7b8775c",
+    "articles": [
+      "50P9E804WF",
+      "50P9E804F",
+      "50P9E803WF",
+      "50P9E803F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "67eb164c7b3e6ced9d4ac859d49bfa1888cf73f883de47b5f9618b8c7696edd6",
+    "articles": [
+      "50S1E804WF",
+      "50S1E804F",
+      "50S1E803WF",
+      "50S1E803F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "543852cba92bcda6b75aa17bce1268ea392ff797e1a56d77d9721da68080c7f1",
+    "articles": [
+      "50S5E804WF",
+      "50S5E804F",
+      "50S5E803WF",
+      "50S5E803F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "743d8922ab6fb5cbd494c202903d917628668710ed546229468f67674d58753c",
+    "articles": [
+      "50Q7E804WF",
+      "50Q7E804F",
+      "50Q7E803WF",
+      "50Q7E803F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "296c7d442ad55abe21cb70703553d9f6e37fcfa364b74d6488eaa54ee7d3ece9",
+    "articles": [
+      "50Q8E804WF",
+      "50Q8E804F",
+      "50Q8E803WF",
+      "50Q8E803F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "cdcf9e4eefb7b3c7d8fa6961a4ee9f06e7e1e0a3ec5605d57e1f558fbafd3340",
+    "articles": [
+      "5093E804WF",
+      "5093E804F",
+      "5093E803WF"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "635660036ccb69fd34cfa006b995c62dcb25252cbfffc089df89f1dc0bba4db2",
+    "articles": [
+      "42021804WF",
+      "42021804F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "03f16f8276ece9b548b216c262c5f8889fd273df90b04a5091530243a02157c9",
+    "articles": [
+      "42P51804WF",
+      "42P51804F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "1a4433d888602e59f75b2ee2a279c098a7ec2811d68cbb665da982c776d6fb4d",
+    "articles": [
+      "42P61804WF",
+      "42P61804F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b818376890a7392b41ed038457400f32493c4611aedb4c9174117beccc7be99e",
+    "articles": [
+      "42P91804WF",
+      "42P91804F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c43934e831a2c691760a726e8495b01985d378b8de5a384a7b1b1dcbb94c7090",
+    "articles": [
+      "42S11804WF",
+      "42S11804F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "d3bbcaa5274b35d5b8cbeec2bd940d9826795d0a5a378d559e45d4ab2a915c55",
+    "articles": [
+      "42S51804WF",
+      "42S51804F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "11b20d7c7f74748e394b20ae55e734046ae5a189755e0d04b856fb40984277aa",
+    "articles": [
+      "50P9E809B+4400M111A",
+      "50P9E811B+4400M111A",
+      "50P9E812B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "85c6ec73645724d7980076edc3b9bacdda6d1b3551f6dc1967c028eb0c9c9deb",
+    "articles": [
+      "50S5E809B+4400M111A",
+      "50S5E811B+4400M111A",
+      "50S5E812B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "9e2eceb1b19eb653f33b1bfedc9d5a3268be52007ccd5ac0f2956942abd70d42",
+    "articles": [
+      "50P9E010B+4400M111A",
+      "50P9E013B+4400M111A",
+      "50P9E014B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "293fca6fef8b78737160be0b2b5b360db88c0046f53da33d45dc2c4b41eb31a7",
+    "articles": [
+      "50S5E010B+4400M111A",
+      "50S5E013B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "19e192980aef48dc347b94e07e63b75d208fc3bf35ebebe67381d5510e88c2dd",
+    "articles": [
+      "5002E811B+4400M111A",
+      "5002E812B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "aa2ac038917fafadcaaf9b18632c1e631041fe46915fa36b35bd5aaab2a91492",
+    "articles": [
+      "5013E811B+4400M111A",
+      "5013E812B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "f50da4834a6663890a88661fdc794c405b1d24ff69bc069ac509fd0c8530814a",
+    "articles": [
+      "5029E811B+4400M111A",
+      "5029E812B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "10d04a5f578c09a3d41d435ed845ffce8a7c516a27d2a6d56040aa632c28cf65",
+    "articles": [
+      "50P5E811B+4400M111A",
+      "50P5E812B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "e879e8d087a04df3fa858950a3998d80b7ef055573399b5d2d98aeaf484f46a0",
+    "articles": [
+      "50P6E811B+4400M111A",
+      "50P6E812B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c2487f5fec6c591606c381492cd03732096b344c221216e3393707f8b6ae74d0",
+    "articles": [
+      "50S1E811B+4400M111A",
+      "50S1E812B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "f03d4bf8a015e27d8686591dc9e74a9105c46a613b27c03852929019ad84d38c",
+    "articles": [
+      "50Q7E811B+4400M111A",
+      "50Q7E812B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "ad9110c882d39dbda227fcebb043dcacd701a42f3951bc9f1341d9cf24ec6989",
+    "articles": [
+      "50Q8E811B+4400M111A",
+      "50Q8E812B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "66da2e69974ad4034d594f07e7f3b1309a5f2459af88861f70a49cc715fafbc8",
+    "articles": [
+      "5093E811B+4400M111A",
+      "5093E812B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "f9c868ae55233d10197d68658acf83597120f948ee72644b32d42b1717e41665",
+    "articles": [
+      "5002E013B+4400M111A",
+      "5002E014B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "7beb1759c6ace1535631c6266b415d9c24bf4338f058699deea16eaf5ed304f2",
+    "articles": [
+      "5013E013B+4400M111A",
+      "5013E014B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "8bede0099c04f28a6db0a17055af58a10a445cb7558e4d7c799af5da9f47981d",
+    "articles": [
+      "5029E013B+4400M111A",
+      "5029E014B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "86ca95302b17897909c9c4ea39473923dd1ee4082e2b27a99dc2605bf908ddd2",
+    "articles": [
+      "50P5E013B+4400M111A",
+      "50P5E014B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "dd8d61bcf6c6a50db4892a34f1b26b3779b37a84739807292edd739c3d17df9c",
+    "articles": [
+      "50P6E013B+4400M111A",
+      "50P6E014B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "691a7eaa261363b4d0a7a07a244e4e5438970c2de8b91261d53be67c1102fbb4",
+    "articles": [
+      "50S1E013B+4400M111A",
+      "50S1E014B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "33a7d5bf539909a81ee29ced2b6761f2d9069caea276d1a7d08f359f676f38d8",
+    "articles": [
+      "50Q7E013B+4400M111A",
+      "50Q7E014B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "05560613779d5b8c90847365af934239430eb14f3f549785941f45a285e7ffb9",
+    "articles": [
+      "50Q8E013B+4400M111A",
+      "50Q8E014B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "e40f9e81ef0a1d5e495407a6ff6861b43e2ae45e6962b7b2ec7205a9691e30da",
+    "articles": [
+      "5093E013B+4400M111A",
+      "5093E014B+4400M111A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "322ba28b965f5a8a2dc281fb31d5bd59b653655cd120a8c6688307e0c702ecac",
+    "articles": [
+      "24028436",
+      "5002Z346"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "0a0ae2bfe4e3cf5e8f1dbb3bf6dab9f9c66c8455f21786719baa8b1c04ab6494",
+    "articles": [
+      "24138436",
+      "5013Z346"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "d83a34493082d651dcd920856752ed57f39737758b15105d01eaed63cd886336",
+    "articles": [
+      "24298436",
+      "5029Z346"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "3343661bddc721655f02577cfd3696387f505bc7da484ab59517303abe4ee7be",
+    "articles": [
+      "24P58436",
+      "50P5Z346"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "44a8e7d04a80cc565f12bf0332a3c6fd67bf4341369decccd7021c0cd7b5cd52",
+    "articles": [
+      "24P68436",
+      "50P6Z346"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "ccbb6599eff90e07fc8a2f58bd7d427336dabf638c0d598980ddce4607e35ab0",
+    "articles": [
+      "24P98436",
+      "50P9Z346"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "893f8e1e389143fad40cdb606ad7ab12c4cf5e827741e40e2d01510f7c8df5c4",
+    "articles": [
+      "24S18436",
+      "50S1Z346"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "dc237444144107d3ce89934ddb9bc9e76e0df5d7bf1d221c69a20722263906d9",
+    "articles": [
+      "24S58436",
+      "50S5Z346"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "438ae618b4a315c7d9ba3aa8c1e1c92fc71aaede6e3570ad1939dfea2267790e",
+    "articles": [
+      "24Q78436",
+      "50Q7Z346"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "68d7179ad5739b8ee9cb3e13003b30523987da3fc211f9a3a49280287c7f47b6",
+    "articles": [
+      "24Q88436",
+      "50Q8Z346"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "a705e1b50622745342994db77072c77d979689f21dd0e7e2c33befc2815254ec",
+    "articles": [
+      "24938436",
+      "5093Z346"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "99d46b3ee346c0f6ca042c09019b4f3e59755c9e9ba3a46bfc787a347f3ad7e6",
+    "articles": [
+      "5002Z294",
+      "50028430",
+      "50028431",
+      "50028432",
+      "50028433",
+      "5002Z334"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c9137f08ccad2cf20d50e5d2abf1ace824cf72dbd74575672b00fac4e4a10b85",
+    "articles": [
+      "5013Z294",
+      "50138430",
+      "50138431",
+      "50138432",
+      "50138433",
+      "5013Z334"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "ee628437a542826dae222446fc73cf6262821987f00e3c4f2e47b17623de54bf",
+    "articles": [
+      "5029Z294",
+      "50298430",
+      "50298431",
+      "50298432",
+      "50298433",
+      "5029Z334"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b2de3bc6e19a59c51d916269579292ac03516b0b895b54a95e05983c391c9a16",
+    "articles": [
+      "50P5Z294",
+      "50P58430",
+      "50P58431",
+      "50P58432",
+      "50P58433",
+      "50P5Z334"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "1eb5a643fd343c9146dc7c883144ce8bb46661c30a6394493027f5b4db693832",
+    "articles": [
+      "50P6Z294",
+      "50P68430",
+      "50P68431",
+      "50P68432",
+      "50P68433",
+      "50P6Z334"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "57fab7b97363da2715213c84605c8a3ae07b0d5546b4c7b8e4e9d8d82969d865",
+    "articles": [
+      "50P9Z294",
+      "50P98430",
+      "50P98431",
+      "50P98432",
+      "50P98433",
+      "50P9Z334"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "bfd254eae4ed50e43544496d93160aea3cc1f7c7b7a92d84ca803e56bf41083e",
+    "articles": [
+      "50S1Z294",
+      "50S18430",
+      "50S18431",
+      "50S18432",
+      "50S18433",
+      "50S1Z334"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "f63eb9f6fd0934fa132cb01e4c19bccb505f283adf44cfe900fa748522b84ee8",
+    "articles": [
+      "50S5Z294",
+      "50S58430",
+      "50S58431"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "f7ea6ab1c9ba816502d9f2d833d8f7cad6f3348ddbb6dda9a14627bda3b0d479",
+    "articles": [
+      "50Q7Z294",
+      "50Q78430",
+      "50Q78431",
+      "50Q78432",
+      "50Q78433",
+      "50Q7Z334"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b2924edf1803176f1097ef2093f3694d9c323d00c37b1422c3632da70f7b5e18",
+    "articles": [
+      "50Q8Z294",
+      "50Q88430",
+      "50Q88431",
+      "50Q88432",
+      "50Q88433",
+      "50Q8Z334"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "dee5b6401863afeac9c376a4c9356a028745d6cc3973d16463dba75bcf161658",
+    "articles": [
+      "5093Z294",
+      "50938430",
+      "50938431",
+      "50938432",
+      "50938433",
+      "5093Z334"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "781b8c74a626dd0513c6b8393e57e6de0f2f07e6cf064eeace7613d53546b369",
+    "articles": [
+      "50029561",
+      "50029350"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c49f75ba196ff3ba67b49c8f774e9fd5828126a008881e47ec9c5ed76e83fbb5",
+    "articles": [
+      "50139561",
+      "50139350"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "f99e28a975ab57c124e717844394d8ec32bc63375e4d96db662181db136bf6ee",
+    "articles": [
+      "50299561",
+      "50299350"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "0910221dcfd53cd12470c351f0d42efa7c55b95373fef4513a6733d7b684a108",
+    "articles": [
+      "50P59561",
+      "50P59350"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "578277e891f6a9de2950f2173dda95828f37cdc13484f689efbe5f7c5f59aedc",
+    "articles": [
+      "50P69561",
+      "50P69350"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "e0fce7c79fff52824b8caf6c0b8c638bf594a3d00d4e9074f892c3ceeec8fb4c",
+    "articles": [
+      "50P99561",
+      "50P99350"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "4678aac879e5fa97647c5bfeae6252c7545a904321df5180e6d7fb8a2d894584",
+    "articles": [
+      "50S19561",
+      "50S19350"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "9b3ba7801b4691a2d6ed2f2a1c200d3bbdac71250f3a0590e75c2167d6b322d6",
+    "articles": [
+      "50Q79561",
+      "50Q79350"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "397e3fcd96705e53a75ed000e99ea0ab39afcc5aad1cc136882357242ad98961",
+    "articles": [
+      "50Q89561",
+      "50Q89350"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c6cbea05ebc8a214190e8b8429288842ef891dc68b552cbd37e9ef7fee721c9f",
+    "articles": [
+      "50939561",
+      "50939350"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "bb7f581ef4bf7414072deaf89b72962b30959a1688815fb1004edd4964de1d21",
+    "articles": [
+      "5002E908WF",
+      "5002E908F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "fdb390f36e793f1367ecc440eae4702f90d9f117a38bf4ea8dc55a129a1725e8",
+    "articles": [
+      "5013E908WF",
+      "5013E908F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "79e9053a162be4e37eab285cf75d1f343cd17544cb9a88e9b57291b4478f4b96",
+    "articles": [
+      "5029E908WF",
+      "5029E908F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "2b862d4fa9f03ae36df54366e590b1fd5112153800c70434477f21cecc472193",
+    "articles": [
+      "50P5E908WF",
+      "50P5E908F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "976d51dca4bc2974c3dce08dd89b8a1f6fed05bae04f11882e4dce5b2b840f63",
+    "articles": [
+      "50P6E908WF",
+      "50P6E908F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c70d5200b10efbd4be40fdda419539a8a819c9ae88e5507dc6eb6d7811e432c6",
+    "articles": [
+      "50P9E908WF",
+      "50P9E908F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "e55552952305c650c0f637196ede685da4ffa38abb204a8bebcab316ad770641",
+    "articles": [
+      "50S1E908WF",
+      "50S1E908F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "27b021dde7288c5d9b7e06873ba887ac4ce5bea6aef9f017f5b73ef80aea629e",
+    "articles": [
+      "50S5E908WF",
+      "50S5E908F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "9c0ba470a4d605b5e581daa0cfd912e288ac1ec662f4be06ca4627755ac3f11f",
+    "articles": [
+      "50Q7E908WF",
+      "50Q7E908F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "644e96cdd0337def7ba2d05e3caffd1f7d24fbc65603272aebd61f85a01d6e6e",
+    "articles": [
+      "50Q8E908WF",
+      "50Q8E908F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "3a4f4ec0558fa434e3a6a5ce250b86dfa03f27ea5a281d49df4fe94f1c5229f4",
+    "articles": [
+      "5093E908WF",
+      "5093E908F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "17da44f397b95ea23412d8abe2d6b26e006a589e86ef8da8f00b35a271119868",
+    "articles": [
+      "5002E808WF",
+      "5002E808F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "2f0f288c68fd840392ea2815ec395ab644b9896a9b051efe172711987c1475b8",
+    "articles": [
+      "5013E808WF",
+      "5013E808F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "6e26ec8820ddeba4ac24f8161ceea047cd97520c4619887c0cb902e8e4fb010d",
+    "articles": [
+      "5029E808WF",
+      "5029E808F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c179be31fe1bc6d69e0d1086b587bd07883551b3a1acdfe0e038406b34afd87b",
+    "articles": [
+      "50P5E808WF",
+      "50P5E808F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b487d3558fa3f5aed8019964878a71161d491df26fc10ac79cde427ffc9f8cfa",
+    "articles": [
+      "50P6E808WF",
+      "50P6E808F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "a2100cfbab2c162faa0603aaf119455ea275777ebaaf1a8d8baf0afa0eae6396",
+    "articles": [
+      "50P9E808WF",
+      "50P9E808F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "9dfc5932e90eca040a16bf27d50a4d0056996881977bcafecf2433c3eca5bd20",
+    "articles": [
+      "50S1E808WF",
+      "50S1E808F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "36f1a4911672d93fe68a70f13d3551637f427a48dfb24e0aefa5a653f12453e1",
+    "articles": [
+      "50S5E808WF",
+      "50S5E808F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "0d9a1bef3c62afc315bc98e5c5774af036002d5318847f5ade84397a433470e3",
+    "articles": [
+      "50Q7E808WF",
+      "50Q7E808F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "da9f93e1b24b350f604aac629e15fa7a80f395a70e5a3eee07e2d8acc06178e8",
+    "articles": [
+      "50Q8E808WF",
+      "50Q8E808F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "8bc4fd70ab9387d67e366f06835203d9f466d78eb8f6864aada027aa3c1e4284",
+    "articles": [
+      "5093E808WF",
+      "5093E808F"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b7911341fa81bef634c7d32afe034c518f6fffd234290ea1c8932ebaaebfaba4",
+    "articles": [
+      "5013E911B+4400M063A",
+      "50S1E911B+4400M063A"
+    ],
+    "sameFinish": false
+  },
+  {
+    "sha256": "ad30ed7ff2a6f92683f1e8c3a9b68fba81d7b73b9202945fff2bcb8982ec4b92",
+    "articles": [
+      "5013Z345",
+      "50S1Z345"
+    ],
+    "sameFinish": false
+  },
+  {
+    "sha256": "10589ec49de9d8b6739e4ef8f97d5e6e819e688e9b89cb95fdc9d9c696d32de9",
+    "articles": [
+      "5002G485B+4400M585A",
+      "5002G487B+4400M587A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "996de84004b262601639aa174fc056f0a0054b43b464c48287b9fb86695e3a1a",
+    "articles": [
+      "5013G485B+4400M585A",
+      "5013G487B+4400M587A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "bffc9ebe0525276d6253a58fe1ca65db4f8d7c9753009a888cac7e5d88938952",
+    "articles": [
+      "5029G485B+4400M585A",
+      "5029G487B+4400M587A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "29fab13208777971b50ecdbc7c98e42ba518ee31689ca71b783289e58db2de3e",
+    "articles": [
+      "50P5G485B+4400M585A",
+      "50P5G487B+4400M587A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "d60d2616d9572354a50172c79aa74514e190049be23202f0bcc582d46bc2c008",
+    "articles": [
+      "50P6G485B+4400M585A",
+      "50P6G487B+4400M587A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "31cb5235a35dfab17d91658349169f96f40cb6f290f1369da938ac5ba00348cf",
+    "articles": [
+      "50P9G485B+4400M585A",
+      "50P9G487B+4400M587A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "170ac9190796dbe819fbff324a6f2466aa856cbb58c94f90f18217ec3794b5f7",
+    "articles": [
+      "50S1G485B+4400M585A",
+      "50S1G487B+4400M587A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "556195cdc429ab43c1a326612288cb6c3be9bd2640fdc358032d1107e0fa7a34",
+    "articles": [
+      "50Q7G485B+4400M585A",
+      "50Q7G487B+4400M587A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "854021a099cdab32e2e4fbc81440e7e0248e91d7ab5551c28a3cda1a30128764",
+    "articles": [
+      "50Q8G485B+4400M585A",
+      "50Q8G487B+4400M587A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "731a7c440693398628d5e4a954d6e71f89af9bb5e5d9904b3ddc1c82e7439f3e",
+    "articles": [
+      "5093G485B+4400M585A",
+      "5093G487B+4400M587A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "fd20982bf28d94f11c47d5ee3b606884ffff6f2e72c5844822a7415175a474ba",
+    "articles": [
+      "5002G482B+4400M685A",
+      "5002G483B+4400M687A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "8cabd1f566c78fe0cd76c598286bedca5f6d197246fab212faca6f16a611c569",
+    "articles": [
+      "5013G482B+4400M685A",
+      "50S1G482B+4400M685A",
+      "5013G483B+4400M687A",
+      "50S1G483B+4400M687A"
+    ],
+    "sameFinish": false
+  },
+  {
+    "sha256": "20261e89e8d8895be7427a42bf41a2888f579151064801d5ac457f5120be9312",
+    "articles": [
+      "5029G482B+4400M685A",
+      "5029G483B+4400M687A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "ff56195beb4c2b934ceaee7938c17399e5cf92a075581d9edf92181f75825d72",
+    "articles": [
+      "50P5G482B+4400M685A",
+      "50P5G483B+4400M687A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b5e7314f0d76b8009432da301333cee5b0c249d4c11faaf19375444e1f4ad825",
+    "articles": [
+      "50P6G482B+4400M685A",
+      "50P6G483B+4400M687A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "f114031e4f4c8646851388da9b54df88b7aec779fb31e8b24f6a229d328671a7",
+    "articles": [
+      "50P9G482B+4400M685A",
+      "50P9G483B+4400M687A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "901e28e37a8fd3a3d120469307830096e6366243054c6e7db52825b2c572e418",
+    "articles": [
+      "50S5G482B+4400M685A",
+      "50S5G483B+4400M687A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "2de5922b7977a4dbe1c61c0123c9e6545e5d3f2b659ae8c96c40829d7e45eb45",
+    "articles": [
+      "50Q7G482B+4400M685A",
+      "50Q7G483B+4400M687A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "a71063652b41c67f1de9fd8757711c01005b702dab66e24a7723ff00274d181b",
+    "articles": [
+      "50Q8G482B+4400M685A",
+      "50Q8G483B+4400M687A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "cbd1cff274aca51e12559ba6b496f96fa0e6baa65ea7549bf7b095bf0a60c471",
+    "articles": [
+      "5093G482B+4400M685A",
+      "5093G483B+4400M687A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "570e34d003241bb601d5929b879c28119c233fdd13aec94ee634012f6e7370e3",
+    "articles": [
+      "8702G572B+1900D372A",
+      "8702G573B+1900D373A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "526bcdc48d0db68753ca6094d47fc8da65f6627ffd5cf3dde6c01fab0c394a2b",
+    "articles": [
+      "8713G572B+1900D372A",
+      "8713G573B+1900D373A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "bd99c81f8eccc198e2668fb7ca48eedc293f058c19238b4e3cee25cbb48b14a7",
+    "articles": [
+      "8729G572B+1900D372A",
+      "8729G573B+1900D373A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "3f465a155f1b68e75b93ee8b098f45c8b48e59f540294d0ec85c334740ffacd0",
+    "articles": [
+      "87P5G572B+1900D372A",
+      "87P5G573B+1900D373A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c9c90f4d8387b8aebb22aa3a08f38d8451cfa1f8dbe2812e91d3129f7e371745",
+    "articles": [
+      "87P6G572B+1900D372A",
+      "87P6G573B+1900D373A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "3fc5ad5e0df945d85958d89b8d27f06cbecca8debf53ed2ed9bffbe8f7ec0d1f",
+    "articles": [
+      "87P9G572B+1900D372A",
+      "87P9G573B+1900D373A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "8f7d7fbfc22198287682a67f63a8b5aa8ef33c3a8ff74ae7a65d9014edbf5c27",
+    "articles": [
+      "87S1G572B+1900D372A",
+      "87S1G573B+1900D373A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "7b6a9054bb6d42f90dd5a7c0af24070c0ed494b386ff97bd584991413f7a8c8d",
+    "articles": [
+      "87Q7G572B+1900D372A",
+      "87Q7G573B+1900D373A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c63d43f637f2019418cc4f2ebd6ccc327824b38f64f6be70376214d29e435e20",
+    "articles": [
+      "87Q8G572B+1900D372A",
+      "87Q8G573B+1900D373A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "a880a6844a3633812276b5f9b6f18a81043a13c4884f4c116c076e6c6b3b309f",
+    "articles": [
+      "8793G572B+1900D372A",
+      "8793G573B+1900D373A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "087c59a6468901919345e9832971b9cf9c3487a2a4970fff17a6914db0ba23e6",
+    "articles": [
+      "8702G490B+1900D491A",
+      "8702G576B+1900D376A",
+      "8702G577B+1900D377A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b35b8fa5a42adcefb3ba4a0a8598d70ee4edba853caa84928d68f7a2a3f30859",
+    "articles": [
+      "8713G490B+1900D491A",
+      "8713G576B+1900D376A",
+      "8713G577B+1900D377A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "daf7b9d1ef3897f3a2a52d1b813fe0cfcac3f30a4492f6ab813825d92ba29270",
+    "articles": [
+      "8729G490B+1900D491A",
+      "8729G576B+1900D376A",
+      "8729G577B+1900D377A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "8d23dff3a7617081519fbd6d0702ee437a64622a9dfd9fd34c134a57cb984313",
+    "articles": [
+      "87P5G490B+1900D491A",
+      "87P5G576B+1900D376A",
+      "87P5G577B+1900D377A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b2bb319633a995792098953186762d3a851d18c3d88f4ad42b03ec5f25736a41",
+    "articles": [
+      "87P6G490B+1900D491A",
+      "87P6G576B+1900D376A",
+      "87P6G577B+1900D377A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "21e76ff2b3585ba869c254d1c6e46841f77c8eb05551eda63e48c4e9ff963edc",
+    "articles": [
+      "87P9G490B+1900D491A",
+      "87P9G576B+1900D376A",
+      "87P9G577B+1900D377A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c2df0d7b4dbfd87a58c85187bedc77e3a47729c5bcd1cac78932665fcc58b107",
+    "articles": [
+      "87S1G490B+1900D491A",
+      "87S1G576B+1900D376A",
+      "87S1G577B+1900D377A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "4165e84c8fc2b756b281a34397de7189af5680cb57cdea26e1fc1698b08c03e9",
+    "articles": [
+      "87Q7G490B+1900D491A",
+      "87Q7G576B+1900D376A",
+      "87Q7G577B+1900D377A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "90c6771c5b3b643d7e1b7b2d862510300239434b48d13f16245ffa89a5b8ba02",
+    "articles": [
+      "87Q8G490B+1900D491A",
+      "87Q8G576B+1900D376A",
+      "87Q8G577B+1900D377A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "8c9c3f76a7d70ce316b5f102d2ee0df0066d09555a3963839468f6039af10f6c",
+    "articles": [
+      "8793G490B+1900D491A",
+      "8793G576B+1900D376A",
+      "8793G577B+1900D377A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "78c53e98764a1cfc6ec4db5024710490bc89f5059942c9bc46c5153ec38123ea",
+    "articles": [
+      "87S5G576B+1900D376A",
+      "87S5G577B+1900D377A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b54e0ed4e872b368122cc97e6a0b71ee78609738ae4bcdcbbc9eff2b6ef3cc10",
+    "articles": [
+      "86138136",
+      "86S18136"
+    ],
+    "sameFinish": false
+  },
+  {
+    "sha256": "f96e8a43d3d744e98c90c0c46a1f4f72c63ca084f7b4b5d6a66eafbf31b9a5a7",
+    "articles": [
+      "86138083",
+      "86S18083"
+    ],
+    "sameFinish": false
+  },
+  {
+    "sha256": "09025032a040a88620fda90237f0f91292bc74155285cb3a12302527774d1937",
+    "articles": [
+      "86028027",
+      "86028137",
+      "86028028"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "a4ac13d69c614deee8a510911e0c332e7600a6a407f560d30bf6f2d78810e8dd",
+    "articles": [
+      "86138027",
+      "86138137",
+      "86138028"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "cc72886a5a6ba9bfbf372f265971d2ad2b886e37854974e00f93fa412c860efc",
+    "articles": [
+      "86298027",
+      "86298137",
+      "86298028"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "2972819868f0cf84baf58baedfdd96daa48ff2b37aaf99f83cfa1c076cc3e33a",
+    "articles": [
+      "86P58027",
+      "86P58137",
+      "86P58028"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "9e73b9bf102a5add88a5ed960bf9395586413397dcf2659047ecba8fe3a7f19d",
+    "articles": [
+      "86P68027",
+      "86P68137",
+      "86P68028"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b1ac95ba6dc54c0ed0bf6d5139c684928bea063204410b8db0851c1874697ea3",
+    "articles": [
+      "86P98027",
+      "86P98137",
+      "86P98028"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "4e3198fb5275e061036054a804959bc804ba0f09686878b2ad4cee859f655ebc",
+    "articles": [
+      "86S18027",
+      "86S18137",
+      "86S18028"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "099c19f22766a4423a1a5fc849ae68d93253c487ff43215ed8a114eabf4cb514",
+    "articles": [
+      "86S58027",
+      "86S58137",
+      "86S58124",
+      "86S58028"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "dc1bb1a3dcc5e4dc23643a753d231846171952c933ab19d7c7955c066c2b9db8",
+    "articles": [
+      "86Q78027",
+      "86Q78137",
+      "86Q78028"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "e596e0a65e5d715374fe60cab6c04b78a81d7bfbcec60420c8949b39641b67a1",
+    "articles": [
+      "86Q88027",
+      "86Q88137",
+      "86Q88028"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "270e2c1980fde497bc6610a16a64a942c30b3bd5d1ed8d99594c19706850e33a",
+    "articles": [
+      "86938027",
+      "86938137",
+      "86938028"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "4104f0bfbdf2d0a3debc52ab7329720c3d563838fd5ce4c1b18408a85af52c43",
+    "articles": [
+      "86029231",
+      "86028123",
+      "86028011"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "110b83d6bea3052b46835424235382b9fd5306ceedd20232d752bb73585334f7",
+    "articles": [
+      "86139231",
+      "86138123",
+      "86138011"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c0a14c37752c23330809a4c5b8932c1e411498aef20d3c606a8d16e94ff701c2",
+    "articles": [
+      "86299231",
+      "86298123",
+      "86298011"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "16d712261b5a02019a33ed49b6363d4254f8d24dfe3c01e734fca51f038d5933",
+    "articles": [
+      "86P59231",
+      "86P58123",
+      "86P58011"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "5a4304107927ca1253d59c22b0e3180cab4ce2bdd8d741c190e1b411771e981d",
+    "articles": [
+      "86P69231",
+      "86P68123",
+      "86P68011"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "31c51526da3c308a3f9aa0bdd063e56f205b8c15199bbb5df791e679e13c6cc2",
+    "articles": [
+      "86P99231",
+      "86P98123",
+      "86P98011"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "6f63a06999890759b48a084d48de7417df56f9622d6f0d8285b6189d8f8390aa",
+    "articles": [
+      "86S19231",
+      "86S18123",
+      "86S18011"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "92ace2421d4d5a0a3fefcd05440f6825f0e49246df833a1802889bc27ad0a660",
+    "articles": [
+      "86S59231",
+      "86S58123",
+      "86S58011"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c4fbd849a974181bf7fd92792c906b56ae427feea3e022dda2ce9c2df5a5ae09",
+    "articles": [
+      "86939231",
+      "86938123",
+      "86938011"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "224bd039db5bed58b6494a9c41e6cc421c68fbaa978e5845d8dc70916196afd5",
+    "articles": [
+      "86028121",
+      "86029236",
+      "86029237"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "8049d61ec7a8f66eb116e11ee30764fc3d55847659f7c5467b4d713eb51349bc",
+    "articles": [
+      "86138121",
+      "86139236",
+      "86139237"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "7fd8e7ec10d42b0a3ef8f693acc6c5109df7ce0c468c19ca5dbe3c1f0b474ff1",
+    "articles": [
+      "86298121",
+      "86299236",
+      "86299237"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "466a1ffcf9ed4b4ffb9c79b58b62a5865979baac3293453d80615ed49d6d9c0a",
+    "articles": [
+      "86P58121",
+      "86P59236",
+      "86P59237"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "9c38399fd7d0f0460125e4db6bebb1dfe7f4013a77dca824bb9359eb53d4cd1c",
+    "articles": [
+      "86P68121",
+      "86P69236",
+      "86P69237"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "1f15ccf0e5b7ee89c58ab4a43de294de0d641f4dc4c1c9f6615e8432cb21e87a",
+    "articles": [
+      "86P98121",
+      "86P99236",
+      "86P99237"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b092e6e7fba4a75db7773ef8643a9ae02dde736fc2270d011da60b7d00b41c84",
+    "articles": [
+      "86S18121",
+      "86S19236",
+      "86S19237"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "55cbf5f17b128a4167256e7461ad60b8587ae6e81fb6a01dee6f12bbfaf6e7d5",
+    "articles": [
+      "86Q78121",
+      "86Q79236",
+      "86Q79237"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "615d46a436d4496396e1edad0728a128df02469173732f826f27c32c030772c5",
+    "articles": [
+      "86Q88121",
+      "86Q89236",
+      "86Q89237"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "159ecd5e8c18169a5baab0a7d9e87740e9dec6cf431679ac8eb42f065e1af05b",
+    "articles": [
+      "86938121",
+      "86939236",
+      "86939237"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b23a6885c992d377a5142bae196f57e68ceca5ca69314afd10ee00d295f39f1d",
+    "articles": [
+      "86S59236",
+      "86S59237"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "afa90b072ac27a137da1a35bacf1129bb5c01589d5a9c5a0503dcb1b74a01ff5",
+    "articles": [
+      "86138148",
+      "86S18148"
+    ],
+    "sameFinish": false
+  },
+  {
+    "sha256": "9182efb7c6491daf0a942ca8e57cca0674ce657871dfbd5b2e59ea085ee9e195",
+    "articles": [
+      "86028145",
+      "86029247"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "0eb6d1e7fc23cd7d93321e95668d7977b12274d1043f0fbace31c668c2e3d493",
+    "articles": [
+      "86138145",
+      "86139247"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "f684f9b9e936882c522e98600f5cafceb7bf211cdef601065549121d7321b1e2",
+    "articles": [
+      "86298145",
+      "86299247"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "a63e3fe3a9e16d9e75340a889d5b8eecbe633c173e122823a0c29e14379deccc",
+    "articles": [
+      "86P58145",
+      "86P59247"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "e8eecbcd420850ebe30cd7987152184639a0b9e4da7a79f9b37e01681842bcfc",
+    "articles": [
+      "86P68145",
+      "86P69247"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "49db474ec1beb27310f86c47fc56480371dab375a94cf579b21ea544c65bfbd3",
+    "articles": [
+      "86P98145",
+      "86P99247"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "1df48b88796bf143d0aec5d6ddf040705d11f2d539646085f1fe3e4c3badad51",
+    "articles": [
+      "86S18145",
+      "86S19247"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "bad5959988bb4d0d60040f4bfc70a0d2a6d2bfcb8a836d7d1ce7ae5d4c4b0042",
+    "articles": [
+      "86S58145",
+      "86S59247"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "897fde113ba852325703cae64abfcbed45d1121669ec4673ea94d5eb7944db2a",
+    "articles": [
+      "86938145",
+      "86939247"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "6084395e4d41ba32fa4a6e26edff464ae6a61ce77035e3fe5386bfa5174ccffe",
+    "articles": [
+      "90029129",
+      "9002Q133"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "cc3bdc6cf3a4d9d41001f247c436cd7ff3ca30d9c2ab153a9545cef9021adc28",
+    "articles": [
+      "90029349",
+      "90029671"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "68ead1c4456912bad19cdb9fc47fe1ed937785ec50b45db612fbb50efca14aba",
+    "articles": [
+      "90139349",
+      "90139671"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "ce40c5ac3520fa2ab71877861e6d69ee975b321420a5928199b08a33472fa145",
+    "articles": [
+      "90P59349",
+      "90P59671"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "f6c5ac428484af3c5b4a739e5320e93cb0c98a15cb550030fd761c316a8f05c3",
+    "articles": [
+      "90P69349",
+      "90P69671"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "6cbc71ca55d4b5d62c3e2eb474c67841ab27f15631ed2338de549420a24f92eb",
+    "articles": [
+      "90P99349",
+      "90P99671"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "42aa87a663e9c7ffcefa84467c25c5c136c415a7129dd87027c48efb023a5928",
+    "articles": [
+      "90S19349",
+      "90S19671"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "4d8fe688f170cb1a3f9a8d7950668cd46d418a95fcb11a97b938dc2b87225fcd",
+    "articles": [
+      "90Q79349",
+      "90Q79671"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b49ac3d8c0ce63a5af656bd239570d57dadf359d1b07248c1f059665e18b4c9a",
+    "articles": [
+      "90Q89349",
+      "90Q89671"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "f428878e4995dab3014f72fe2a41b7fd1bbaa28807892f57545327a6197d79c1",
+    "articles": [
+      "90939349",
+      "90939671"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b2784bf5966f73262f96af9f8e9a6e09b7f45988baac9e22db488e3dda3e5320",
+    "articles": [
+      "90139193",
+      "90S19193"
+    ],
+    "sameFinish": false
+  },
+  {
+    "sha256": "4948aa0091c7bcec0ac8877bfdbe8723b4c716af9aba8b90d2c4195877744623",
+    "articles": [
+      "5002M720B+4400D220A",
+      "5002M721B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "19a9d3dae060482f2548230ac7e8d3ed674bc2fc16f94e486a91b8ff3afb7125",
+    "articles": [
+      "5013M720B+4400D220A",
+      "5013M721B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "37f854a9c46ebcc0005aa1fcf7f8e3f09bc6b3fd08a7e5730e275851bbc24e67",
+    "articles": [
+      "5029M720B+4400D220A",
+      "5029M721B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "66ba4b0b52a88d27a109ef5f20d0089e4d2f6734ff43f8c8ffd3a5e9c13eb78e",
+    "articles": [
+      "50P5M720B+4400D220A",
+      "50P5M721B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "7cdaac9fd47200090387e8610caa14906472e2dd4a05aa518425c7f6f114d6db",
+    "articles": [
+      "50P6M720B+4400D220A",
+      "50P6M721B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "d1f2afd9c4bca9d1e3a7a5c701f25a282d91e83eccd5ada18de1ade95cf90a00",
+    "articles": [
+      "50P9M720B+4400D220A",
+      "50P9M721B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "8d5782ead8ab7c0f588fdfb6b2303d23b4d37b458433a4116c762c2bbe5f19f6",
+    "articles": [
+      "50S1M720B+4400D220A",
+      "50S1M721B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "51b474c9d11542cc14a4d4b4831a393c7e213ba91ffe05d890bfbcaebcc004ee",
+    "articles": [
+      "50Q7M720B+4400D220A",
+      "50Q7M721B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "815bd2e3b35ecbe7115cddd1bef2076c5ee9fadfab709d6a657b5f8766949e1e",
+    "articles": [
+      "50Q8M720B+4400D220A",
+      "50Q8M721B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "c555a9a00415398471d02a782914079b45a72b89cacfe9c29d6cebe3f11c9318",
+    "articles": [
+      "5093M720B+4400D220A",
+      "5093M721B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "741b6558c46defe1bda68d1cfb71546a24435ec2981a502184c0c71a57a2e397",
+    "articles": [
+      "5002E020B+4400D220A",
+      "5002E021B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "7289e28bee33d85cb9f6ec575cbf67d02dac47bae6bd5831d15b565afa8000cd",
+    "articles": [
+      "5013E020B+4400D220A",
+      "5013E021B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "8cd40c75151a6145350bd217b70fb2825bac08dc8fcc0f41159256e320387d92",
+    "articles": [
+      "5029E020B+4400D220A",
+      "5029E021B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "e0c4f322f194a107c80721d4168aff1206cb087e6eee4db65dcebcff50805cab",
+    "articles": [
+      "50P5E020B+4400D220A",
+      "50P5E021B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "44258b2b2eeb1812fc53922aaec19a9a3d0c0f34a3f0bd4c729a2765a06fe047",
+    "articles": [
+      "50P6E020B+4400D220A",
+      "50P6E021B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "5d5b9d395fbee6271dfb89b87d1ca97b9879bef91ac06cda3be78b0e917302d7",
+    "articles": [
+      "50P9E020B+4400D220A",
+      "50P9E021B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "df97c7b423872cc227f2d9236568bfb05b1316d6b8eaf227564e0873787952b5",
+    "articles": [
+      "50S1E020B+4400D220A",
+      "50S1E021B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "412ba2d237b7ccd844d37ea8307f72dc5fdb82296ef560b21d0fd2a1115473d5",
+    "articles": [
+      "50S5E020B+4400D220A",
+      "50S5E021B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "e2e811128305cb22f907b71c006626e48ecd05c34f33f15a8f9e3baf92f00582",
+    "articles": [
+      "50Q7E020B+4400D220A",
+      "50Q7E021B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "b5c88d60bc5690b897a77152c97d211f917f8c72c3d0d9c05c831b6391d67dbb",
+    "articles": [
+      "50Q8E020B+4400D220A",
+      "50Q8E021B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "0b27f3c2f16a3a3cfb6af5544f80782da19cb78ffd1e0eff662df7c01c0dfb07",
+    "articles": [
+      "5093E020B+4400D220A",
+      "5093E021B+4400D220A"
+    ],
+    "sameFinish": true
+  },
+  {
+    "sha256": "fb3aafd79e73889afe42da2c204a093dbb1bd58eb4ca524935ca40f08a424127",
+    "articles": [
+      "5013G995",
+      "50S1G995"
+    ],
+    "sameFinish": false
+  }
+]
