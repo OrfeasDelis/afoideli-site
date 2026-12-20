@@ -9,6 +9,26 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-178 · 2026-12-20 · v2 reaches the catalogue pages: each family redesigned, tiles first, then taps
+
+**Decided by the owner.** After v2 was promoted (#97) he wrote: "Only the starting page is of the new site tho. Tile
+collections and section are still the old one". That is so: the design of #76 covered the frame, the home, the brands
+and Moodboards, and the nine locked families (tile category, collection and product sheet; tap category, collection
+and product; sanitary category, collection and product) kept their v1 bodies inside the v2 frame (D-131). Asked
+whether each should be (a) restyled only, keeping its layout, choices and data, or (b) redesigned within v2, he
+answered: "B and tiles first then faucets".
+
+1. **Each locked family is designed again by a designer**, as a full redesign within the v2 language
+   (`docs/design/proposals/frame/` and what was built from it), through the seven steps of `docs/page-workflow.md`.
+   A merged v2 proposal is his decision to change that family's lock (`CLAUDE.md`, "Who decides", 3): it gets its
+   entry here, is built, and the lock is pinned again.
+2. **Order:** tile collection, tile category, tile product sheet; then the tap product, collection and category;
+   sanitary after them unless he says otherwise. The furniture families and the rest of D-092 are designed in v2 from
+   the start.
+3. **Branches** are `design/<family>-v2-gpt`, since the v1 design branches still exist.
+4. **The messages** for the three tile families are in `docs/design/CATEGORIES_PLAN.md`, "The v2 messages". The tap
+   messages are written when the tiles are under way.
+
 ## D-177 · 2026-12-20 · The brand profiles are approved as built, and their lock pinned
 
 **Decided by the owner.** He merged the build of the brand profiles, pull request #89, into `release/v2` on

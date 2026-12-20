@@ -147,3 +147,60 @@ records hold. The look and the layout are the designer's.
 > exists (16 of 1,122 finishes have one today; otherwise the piece's own picture); read its type, size, code, weight,
 > standard and the maker's notes where the record holds them; see what goes with it (its seat, its pair); and ask for it
 > or its files (technical sheet, instructions, 2D and 3D).
+
+## The v2 messages
+
+For the redesign of the locked families in the v2 language (D-178). The owner pastes one message to GPT in Codex per
+family, tiles first. Each family's v1 proposal folder is replaced by the v2 one.
+
+### v2-1. The tile collection page
+
+> Design the v2 tile collection page. Family: `tile-collection` (locked: `docs/locks/tile-collection.md`). Pages:
+> `/collections/<id>/` and `/en/collections/<id>/` for every tile collection. Example: Florim SensiTerre
+> (`florim-sensiterre`). Check it also on Florim I Filati (`florim-i-filati`, 34 colours), Kronos Rocks
+> (`kronos-rocks`, 2 colours and no surface pictures) and WOW Design Icon (`wow-design-icon`; WOW is the second
+> maker, with 55 collections). Branch: `design/tile-collection-v2-gpt`, from the newest `main`; pull request
+> `Design: tile-collection v2 (GPT)`.
+> This is a full redesign in the site's v2 language: the merged design in `docs/design/proposals/frame/` (Manrope,
+> earthy paper, black contrast, spacing, restrained motion, image crops) and the header, menu, footer, home, brand and
+> Moodboards pages built from it on `main`. Today's page is v1 inside that frame. Rethink how the page works, not only
+> how it looks. Take the look from `docs/design/proposals/frame/` and the current page from
+> `docs/design/proposals/tile-collection/`, and replace that folder's files with yours. The lock was approved: list
+> every part of it your design changes under "Rules this changes".
+> What must still hold: the visitor chooses colour, surface and size, and the tile picture follows the choice (D-038,
+> "When selecting grana/rigatini etc i need the photos to also switch"); Save, «Add to board» for Moodboards, and an
+> enquiry about the collection, an article or a file; the products as cards linking to their pages; the facts (sizes,
+> surfaces, thicknesses, uses, codes) as text and labelled tables in the HTML. What to collect stays part 1 of the
+> lock; a section that needs more is drawn with «ΔΕΙΓΜΑ» / SAMPLE and listed under "Needs a field".
+
+### v2-2. The tiles category page
+
+> Design the v2 tiles category page. Family: `tile-category` (locked: `docs/locks/tile-category.md`). Pages:
+> `/categories/tiles/` and `/en/categories/tiles/`, with each look's page, such as `/categories/tiles/marble/`.
+> Example: the whole category, with Florim SensiTerre (`florim-sensiterre`) as the example collection; check a look's
+> page too. Branch: `design/tile-category-v2-gpt`, from the newest `main`; pull request
+> `Design: tile-category v2 (GPT)`.
+> A full redesign in the site's v2 language, as for the tile collection page: the look from
+> `docs/design/proposals/frame/` and what was built from it, today's page from `docs/design/proposals/tile-category/`,
+> whose files you replace. List every part of the lock your design changes under "Rules this changes".
+> What must still hold: a visitor finds a tile among 148 collections of six makers by look (the looks are the same
+> pages the menu's Feel tab links, D-131), by maker, and by colour, surface and size the records hold, or by a name;
+> then goes to the collection or the product, saves it or adds it to a board. Every card is reached by a plain link,
+> and a long list shows a first batch and a link to the next (`docs/rules/performance.md`), never the whole catalogue
+> at once.
+
+### v2-3. The tile product sheet
+
+> Design the v2 tile product page. Family: `product-sheet` (locked: `docs/locks/product-sheet.md`). Pages:
+> `/products/<id>/` and `/en/products/<id>/` for every tile, decor and mosaic. Example: SensiTerre Modulo listello
+> (`florim-sensiterre-modulo-listello`); check it also with SensiTerre Cubo (`florim-sensiterre-cubo`) and a WOW
+> Design product. Branch: `design/product-sheet-v2-gpt`, from the newest `main`; pull request
+> `Design: product-sheet v2 (GPT)`.
+> A full redesign in the site's v2 language, as for the tile collection page, and of a piece with the v2 tile
+> collection page if it is merged by then: the look from `docs/design/proposals/frame/`, today's page from
+> `docs/design/proposals/product-sheet/`, whose files you replace. List every part of the lock your design changes
+> under "Rules this changes".
+> What must still hold: the visitor chooses the article (colour, surface, size, thickness) and sees the tile in it;
+> reads its facts and codes as text and labelled tables; reaches its collection and maker; saves it, adds it to a
+> board, and asks about it or its files.
+
