@@ -715,3 +715,87 @@ function afoideli_mbpage_add_style() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'afoideli_mbpage_add_style', 22 );
+
+/**
+ * A sanitary product's selection as its own page saves it and its enquiry names it (D-126, D-164): the board asks this
+ * before it decides whether a selection is one exact product, some of its parts, or a finish of a piece of one part.
+ * The answer is afoideli_sanprod_enquiry_resolve()'s, the function the saved list and the enquiry read an item's address
+ * with, so that the board, the page's save and the enquiry never disagree. A part is the page's palette (the basin, the
+ * cabinet, the towel rail): the alternative finishes of one part (a lacquered or a wooden cabinet) are one part.
+ *
+ * @param array|false|null $verdict An earlier answer; null when no family has answered.
+ * @param array            $record  The product's record.
+ * @param array            $pairs   The selection: [key, finish id] in the address's order; a null key is the finish's
+ *                                  own part, as the page would write it. ['sel', 'part'] as the page writes it.
+ * @param string           $lang    "el" or "en".
+ * @return array|false|null { partial, picked (key → finish id, the page's order), query, save, palettes }; false for a
+ *                          selection the page cannot make; null when the product is not of this family.
+ */
+function afoideli_mbpage_sanitary_selection( $verdict, $record, $pairs, $lang ) {
+	if ( null !== $verdict || ! is_array( $record ) || ! function_exists( 'afoideli_sanprod_enquiry_resolve' ) || ! afoideli_sanprod_is_family( $record ) ) {
+		return $verdict;
+	}
+	$finishes = afoideli_sanprod_finishes( $record, 'el' );
+	$parts    = array();
+	foreach ( $finishes as $finish ) {
+		$parts[ $finish['part'] ] = true;
+	}
+	$parted   = count( $parts ) > 1;
+	$palettes = $parted ? count( $parts ) : 1;
+	$asked    = array();
+	$partial  = false;
+	foreach ( $pairs as $pair ) {
+		list( $key, $value ) = $pair;
+		if ( 'sel' === $key ) {
+			$partial = true;
+			continue;
+		}
+		if ( null === $key ) {
+			foreach ( $finishes as $finish ) {
+				if ( $finish['id'] === $value ) {
+					$key = $parted ? AFOIDELI_SANPROD_KEYS[ $finish['part'] ] : 'fin';
+				}
+			}
+			if ( null === $key ) {
+				return false;
+			}
+			$partial = $partial || count( $pairs ) < $palettes;
+		}
+		$asked[] = rawurlencode( (string) $key ) . '=' . rawurlencode( (string) $value );
+	}
+	if ( array() === $asked ) {
+		return false;
+	}
+	if ( $partial ) {
+		$asked[] = 'sel=part';
+	}
+	$found = afoideli_sanprod_enquiry_resolve( '/products/' . (string) ( $record['slug'] ?? '' ), implode( '&', $asked ), 'en' === $lang );
+	if ( ! is_array( $found ) ) {
+		return false;
+	}
+	$cut   = strpos( $found['key'], '?' );
+	$query = false === $cut ? '' : substr( $found['key'], $cut + 1 );
+	$picked = array();
+	$whole  = true;
+	foreach ( explode( '&', $query ) as $pair ) {
+		$bits = explode( '=', $pair, 2 );
+		if ( 'sel' === $bits[0] ) {
+			$whole = false;
+			continue;
+		}
+		$picked[ rawurldecode( $bits[0] ) ] = rawurldecode( $bits[1] ?? '' );
+	}
+	// The saved item's id, as the page writes it (assets/js/sanitary-product.js, syncSave()).
+	$ids = array( (string) ( $record['id'] ?? '' ) );
+	foreach ( $picked as $key => $id ) {
+		$ids[] = ( $whole ? '' : 'part-' . $key . '-' ) . $id;
+	}
+	return array(
+		'partial'  => ! $whole,
+		'picked'   => $picked,
+		'query'    => $query,
+		'save'     => implode( '-', $ids ),
+		'palettes' => $palettes,
+	);
+}
+add_filter( 'afoideli_moodboards_page_selection', 'afoideli_mbpage_sanitary_selection', 10, 4 );

@@ -11,6 +11,8 @@
  *   parts are one exact configuration together only when every group of the product's finishes has a documented finish
  *   chosen (the selection the product page itself saves as one item); the combination's reference is then the page's
  *   own saved item, and each part stays a component of it. Any part missing: each part is a visual reference.
+ * - A family whose page saves its own selections answers for them (D-164, the filter afoideli_moodboards_page_selection):
+ *   a sanitary product's parts are its page's palettes, and whether a selection is whole is its enquiry's resolution.
  * - Never another product's or another finish's picture: a finish the index holds no picture for is not placed.
  *
  * Read by GET /wp-json/afd/v1/moodboards/selection; the same resolution answers a saved choice of the form
@@ -137,10 +139,20 @@ function afoideli_moodboards_resolve( string $lang, string $pid, ?string $fid, ?
 		$choice['exact'] = true;
 		$choice['ref']   = afoideli_moodboards_ref( $product, $fid, $code, $lang );
 	} else {
-		$config          = null === $finish ? afoideli_moodboards_configuration( $product, array( 'id' => '' ), 1 ) : afoideli_moodboards_configuration( $product, $finish, count( $groups ) );
-		$choice['id']    = null === $fid ? 'p:' . $pid : 'p:' . $pid . ':' . $fid;
-		$choice['exact'] = null !== $config;
-		$choice['ref']   = null !== $config ? afoideli_moodboards_ref( $product, $fid, (string) $config, $lang ) : null;
+		$choice['id'] = null === $fid ? 'p:' . $pid : 'p:' . $pid . ':' . $fid;
+		// A family whose page saves its own selections answers for them (D-164): the finish alone, as its page would write it.
+		$page = null === $fid ? null : afoideli_moodboards_page_selection( $product, array( array( null, $fid ) ), $lang );
+		if ( false === $page ) {
+			return null;
+		}
+		if ( is_array( $page ) ) {
+			$choice['exact'] = ! $page['partial'] && 1 === $page['palettes'];
+			$choice['ref']   = $choice['exact'] ? afoideli_moodboards_page_ref( $product, $page, $lang, $fid ) : null;
+		} else {
+			$config          = null === $finish ? afoideli_moodboards_configuration( $product, array( 'id' => '' ), 1 ) : afoideli_moodboards_configuration( $product, $finish, count( $groups ) );
+			$choice['exact'] = null !== $config;
+			$choice['ref']   = null !== $config ? afoideli_moodboards_ref( $product, $fid, (string) $config, $lang ) : null;
+		}
 	}
 	// What a visitor reads, as the index writes it (D-160): no size and no article code.
 	$shown = afoideli_moodboards_clean( $model );
@@ -220,6 +232,15 @@ function afoideli_moodboards_selection( string $lang, string $product, string $c
 		return $out;
 	}
 	$code = $value( 'cod' );
+	if ( null === $code ) {
+		$page = afoideli_moodboards_page_selection( $record, array_map( static fn( $pair ) => array( $pair[0], mb_substr( $pair[1], 0, 120, 'UTF-8' ) ), $params ), $lang );
+		if ( false === $page ) {
+			return $out;
+		}
+		if ( is_array( $page ) ) {
+			return afoideli_moodboards_page_answer( $out, $lang, $record, $page );
+		}
+	}
 	if ( null !== $code ) {
 		foreach ( afoideli_moodboards_finishes( $record ) as $finish ) {
 			foreach ( (array) ( $record['formats'] ?? array() ) as $row ) {
@@ -293,6 +314,83 @@ function afoideli_moodboards_selection( string $lang, string $product, string $c
 			'entry'    => $one['entry'],
 			'choices'  => $choices,
 			'combo'    => $combo,
+		)
+	);
+}
+
+/**
+ * What a product's own page decides about a selection, where its family answers (D-164): one exact product, or some of
+ * its parts. The sanitary family answers with its enquiry's resolution of the address (the theme's inc/moodboards.php),
+ * so that the board's verdict is the page's: alternative finishes of one part are one part.
+ *
+ * @param array  $record The product's record.
+ * @param array  $pairs  [key, value] as the address writes them; a null key is the finish's own part.
+ * @param string $lang   "el" or "en".
+ * @return array|false|null The family's answer; false for a selection its page cannot make; null when no family answers.
+ */
+function afoideli_moodboards_page_selection( array $record, array $pairs, string $lang ) {
+	/**
+	 * Filters a product page's verdict on a selection.
+	 *
+	 * @param array|false|null $verdict Null until a family answers.
+	 * @param array            $record  The product's record.
+	 * @param array            $pairs   The selection.
+	 * @param string           $lang    The language.
+	 */
+	$page = apply_filters( 'afoideli_moodboards_page_selection', null, $record, $pairs, $lang );
+	if ( false === $page || null === $page ) {
+		return $page;
+	}
+	return is_array( $page ) && is_array( $page['picked'] ?? null ) && array() !== $page['picked'] && is_string( $page['query'] ?? null ) && is_string( $page['save'] ?? null ) ? $page : false;
+}
+
+/** The reference a page's own saved selection gives: its address and its saved item's id. */
+function afoideli_moodboards_page_ref( array $record, array $page, string $lang, ?string $finish = null ): array {
+	$pid = (string) $record['id'];
+	return array(
+		'product' => $pid,
+		'finish'  => $finish,
+		'code'    => null,
+		'href'    => ( 'en' === $lang ? '/en' : '' ) . '/products/' . (string) ( $record['slug'] ?? $pid ) . '?' . $page['query'],
+		'save'    => $page['save'],
+		'name'    => (string) ( $record['name'] ?? $pid ),
+	);
+}
+
+/**
+ * The selection route's answer from a page's verdict: one layer per part chosen, each the index's choice of its finish.
+ * A whole selection of one part is one exact product; of several parts, components of one, with the page's saved item
+ * as their reference; anything less, visual references.
+ */
+function afoideli_moodboards_page_answer( array $out, string $lang, array $record, array $page ): array {
+	$pid     = (string) $record['id'];
+	$whole   = ! $page['partial'];
+	$choices = array();
+	$entry   = null;
+	foreach ( $page['picked'] as $fid ) {
+		$one = afoideli_moodboards_resolve( $lang, $pid, (string) $fid );
+		if ( null === $one ) {
+			return $out;
+		}
+		$entry  = $one['entry'];
+		$choice = $one['choice'];
+		if ( $page['palettes'] > 1 ) {
+			$choice['exact'] = false;
+			$choice['ref']   = null;
+		}
+		$choices[] = $choice;
+	}
+	$parts = $page['palettes'] > 1;
+	return array_merge(
+		$out,
+		array(
+			'found'    => true,
+			'exact'    => $parts ? $whole : $choices[0]['exact'],
+			'complete' => $whole,
+			'parts'    => $parts,
+			'entry'    => $entry,
+			'choices'  => $choices,
+			'combo'    => $parts && $whole ? afoideli_moodboards_page_ref( $record, $page, $lang ) : null,
 		)
 	);
 }

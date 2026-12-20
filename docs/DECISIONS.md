@@ -25,6 +25,22 @@ the invitation drawn as the design's text link, and the tab order left as the de
 Not part of this decision: the `brand` profile family (design #77), which is built next, and the v2 frame the
 directory will be drawn inside (D-131, #84).
 
+## D-164 · 2026-12-20 · A sanitary product's selection on a board is what its page saves
+
+**Awaiting the owner.** Replaces, for sanitary products, D-162's reading of a part as one group of finishes. A review
+found the board and the page disagreeing (D-126): an Itaca washbasin with its cabinet in lacquer, fully chosen, was
+saved whole by the page and called «not every part chosen» by the board, because the cabinet's lacquered and wooden
+finishes are two groups of one part; and an Itaca WC in one finish, saved by the page as the product, was a visual
+reference on the board. The board now asks the sanitary family itself: its enquiry's resolution of the address
+(`afoideli_sanprod_enquiry_resolve()`, the function the saved list and the enquiry read an item with) decides whether a
+selection is whole or partial, and the parts are the page's palettes (the basin, the cabinet, the towel rail), so the
+alternative finishes of one part are one part. A whole selection of one part is one exact product; of several parts,
+components of one, saved and quoted as the page's own item (its id and address as the page writes them); a partial
+one, visual references. The index's own choices of a sanitary product (the board's picker, and a placed choice read again
+on a later visit) are built by the same answer, so a WC in one finish stays the exact product after a reload. The
+plugin asks through the filter `afoideli_moodboards_page_selection`; the rule's revision is 6. Other families keep D-142
+and D-163.
+
 ## D-163 · 2026-12-20 · A product page's choice is read from its record, on the server
 
 **Awaiting the owner.** «Add to board» sends the product's id (a tile collection's id) and the page's own selection

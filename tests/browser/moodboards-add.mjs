@@ -138,6 +138,44 @@ export async function checkAdd(base, options = {}) {
       assert.equal(parts[0].combo.ref.href, url.pathname.replace(/\/$/u, "") + url.search.replace(/[?&]sel=part/u, ""));
     });
 
+    await step("a sanitary product's selection is what its page saves: a washbasin with its lacquered cabinet, a WC in one finish, a part missing", async () => {
+      // The page's own Save, read from the saved list, then taken back out.
+      const pageSave = async () => {
+        await page.evaluate(() => localStorage.removeItem(window.AFD.lib.savedList.SAVED_LIST_KEY));
+        await page.reload();
+        await page.locator(".sp-save").first().click();
+        const ids = await page.evaluate(() => window.AFD.saved.items().map((i) => i.id));
+        await page.evaluate(() => localStorage.removeItem(window.AFD.lib.savedList.SAVED_LIST_KEY));
+        await page.reload();
+        assert.equal(ids.length, 1, `saved: ${JSON.stringify(ids)}`);
+        return ids[0];
+      };
+      const itaca = "/products/ceramica-cielo-itaca-washbasin-suspended-cabinet-128";
+      await page.goto(`${base}${itaca}?bas=ceramic-fu&cab=lacquered-cabinet-tl`);
+      const whole = await pageSave();
+      const note = await addTo(page, 1);
+      assert.match(note, /Όλα τα μέρη|Every part/);
+      const parts = (await all(page, 1)).filter((l) => l.combo && l.combo.ref.save === whole);
+      assert.equal(parts.length, 2, `the board's parts carry the page's saved item ${whole}`);
+      assert.equal(parts[0].combo.ref.href, `${itaca}?bas=ceramic-fu&cab=lacquered-cabinet-tl`);
+      // A part missing: the page saves some parts, the board places a visual reference.
+      await page.goto(`${base}${itaca}?bas=ceramic-fu&sel=part`);
+      assert.match(await pageSave(), /-part-bas-ceramic-fu$/u);
+      const partial = await addTo(page, 1);
+      assert.match(partial, /Δεν έχουν επιλεγεί όλα|Not every part/);
+      assert.equal((await all(page, 1)).at(-1).choice.exact, false);
+      // A WC in one finish: the product, exact, the same saved item as its page's.
+      const wc = "/en/products/ceramica-cielo-itaca-wall-hung-rimless";
+      await page.goto(`${base}${wc}?fin=essential-fu`);
+      const wcSave = await pageSave();
+      const wcNote = await addTo(page, 0);
+      assert.doesNotMatch(wcNote, /part|reference/i);
+      const layer = (await all(page, 0)).at(-1);
+      assert.equal(layer.choice.exact, true);
+      assert.equal(layer.choice.ref.save, wcSave);
+      assert.equal(layer.choice.ref.href, `${wc}?fin=essential-fu`);
+    });
+
     await step("reload and the other language keep both boards; a mixed board quotes only its exact products", async () => {
       const before = await boards(page);
       await page.goto(`${base}/en/moodboards/`);
@@ -154,7 +192,7 @@ export async function checkAdd(base, options = {}) {
       await page.locator(".mb-piece").first().waitFor();
       await page.locator(".mb-actions .mb-btn--dark").click();
       const saved = await page.evaluate(() => window.AFD.saved.items().map((i) => i.id));
-      assert.deepEqual(saved.sort(), exact.sort());
+      assert.deepEqual(saved.sort(), exact.sort(), JSON.stringify([saved, exact]));
       assert.match(await page.locator(".mb-scope").textContent(), /\S/);
       // Board B: the parts make one item.
       await page.locator(".mb-tabs .mb-tab").nth(1).click();
