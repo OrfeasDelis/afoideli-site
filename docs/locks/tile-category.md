@@ -15,6 +15,46 @@ reached through plain links; part 4 says what loads when.
 | Specification | `docs/design/pages/TILE_CATEGORY.md` |
 | Approved | The design: GPT's proposal, pull request #37, merged by the owner on 15 December 2026 at 16:46 Athens time (D-092). The build: pull request #38, merged by him on 15 December 2026 at 20:22 Athens time, merge commit `7f2347b`; his words after it, "ok done" (D-099). His words asking for the build are in D-093 |
 
+## v2 (D-185): the redesign of pull request #114
+
+The owner merged GPT's v2 design of this family, pull request #114, on 20 December 2026 (reviewed head `ff4e84f`), and
+asked for its build the same night (D-185). **This section holds over every part below where they differ**; the
+specification's section "v2 (D-185)" is the page as built. Part 1, what to collect, is unchanged: the design needs no
+field. The build is pinned on D-185 while he reviews it; his approval gets its own entry, and the lock is pinned again.
+
+- **What a collector supplies, unchanged.** The exact codes a card answers are the `codes` of `formats` the mapping
+  already reads; a product's finish photograph is `finishes[].image` into `gallery[]`; a maker's profile is its `brand`
+  id. A collection's colour, size and product counts are no longer shown (no field needed them).
+- **Layout.** Trail; one `h1` with the look; the unfiltered scope as a sentence for screen readers; the name-or-code
+  form straight after the heading; the looks as one line of plain text links in taxonomy order (the current one
+  underlined, no picture), swiped on a phone and unfolded by «Όλες οι όψεις»; the views as links the script makes tabs;
+  a shortcut per offered group from 1,051 px and «Φίλτρα (N)»; density buttons; the requested chooser inline before the
+  lists (no dialog); the applied choices; 24 cards a list with a plain link to the next page; the makers' directory; the
+  band; the board dialog. Columns 2 / 3 / 4 at below 761, 761 to 1,050 and from 1,051 px, as the proposal's sheet.
+- **Cards.** A collection: room, maker linked to `/brands/<id>/` (no underline), name linked to its page, the summary on
+  a card at least 360 px wide, an exact code's row; no count line, no Save plus. A product: picture, «Maker ·
+  Collection», name linked to its sheet, type · size · thickness, Save plus, and «Προσθήκη σε πίνακα» where the picture
+  shows one finish (on the Moodboards selection route, D-160). One colour, or an exact code, names the article where
+  exactly one is left (`?cod=…#sheet`; a collection's `?col=&sur=&cod=…#sizes`).
+- **Published and found.** GET is the page's language: `q`, `maker`, `colour`, `surface`, `size` by their words,
+  `view=products`, `choose`, `find`, `offset`. The canonical is the path alone; the sitemap lists no query. A later page
+  holds only its list, keeps the selection, and past the end of the filtered list is Not found. The structured data
+  lists the visible collections by their clean address, and none on a later page of the products.
+- **What loads when.** The first HTML holds everything above for the address asked; the script fetches the same
+  addresses for a chooser (48 choices), its totals and the next page of a list, and the Moodboards route when a visitor
+  opens Add to board. No request reads a record. The listing route keeps answering the family's cards.
+- **Files.** As listed below, with the family's own «Add to board» settings in `inc/tile-category.php` (no file of the
+  Moodboards lock changes). `assets/js/catalogue-listing.js` no longer loads on these pages.
+- **Measured** (`npm run test:wp`, 21 December 2026, the catalogue of that day): Greek All 147,037 B (19,418 B gzip),
+  26 queries, none reading a record; English All 136,050 B; a colour chooser 156,355 B; `?q=781549` 43,717 B. Card
+  `sizes`: `(max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px)
+  calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px`, measured in Chrome from 320 to 1,920 px
+  within half a pixel of what is drawn.
+- **Tests.** `tests/php/tile-category.test.php` (exact codes, their rows and tokens, the shown finish),
+  `tests/wp/suites/tile-category.mjs` (rewritten for v2: every page's first HTML, the design's references, the GET
+  filters, the workflow, every list by plain links, the budgets), `tests/browser/tile-category.mjs` (new), and the tile
+  parts of `tests/browser/phone-filter.mjs`, `filters-share.mjs` and `mobile.mjs`, adapted.
+
 **What rests on his merge, not on his words.** Pull request #38 left these points to him and said that each is built
 as described until he says otherwise. He merged it without answering them, so his merge approved them as built. None
 is decided in his words, and each stays his to change: by a new decision, then a new pin of this lock.

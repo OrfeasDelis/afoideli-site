@@ -2,9 +2,9 @@
   "id": "tile-category",
   "title": "Tiles category page",
   "state": "locked",
-  "version": 9,
+  "version": 10,
   "lockedOn": "2026-12-15",
-  "decision": "D-121",
+  "decision": "D-185",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -27,20 +27,21 @@
     "type": "category",
     "initial": [
       "the head tags and structured data",
-      "the looks, the tabs with their counts, the offered groups' shortcuts",
-      "24 cards of each list (config/budgets.json, batch)",
-      "a plain link to the next page of each list",
-      "the closed sheet without choices"
+      "the trail, the one h1, the unfiltered scope for screen readers and the name-or-code form",
+      "every look link, the views, the offered groups' shortcuts and Filters",
+      "the requested chooser, 48 choices at most, and the applied choices",
+      "24 cards of each list (one list on a later page), the selection's",
+      "a plain link to the next page of each list, keeping the selection",
+      "the makers' directory, the band and the closed board dialog"
     ],
     "onDemand": [
-      "the next batch of a list",
-      "the cards, counts and remaining choices of a selection",
-      "a group's choices, 200 at a time",
-      "the indexed results for a restored or shared selection"
+      "the same addresses, fetched by the script: a chooser, its totals, the next page of a list",
+      "the Moodboards selection route, when the visitor opens Add to board"
     ],
     "tests": [
       "tests/php/tile-category.test.php",
       "tests/wp/suites/tile-category.mjs",
+      "tests/browser/tile-category.mjs",
       "tests/browser/phone-filter.mjs",
       "tests/browser/filters-share.mjs"
     ]
@@ -99,14 +100,14 @@
     }
   },
   "pins": {
-    "docs/locks/tile-category.md": "b997dd5cc3eda7427a68e377fa1dc93d50df89d6f747c9fc9013f93e25e9bcd2",
-    "docs/design/pages/TILE_CATEGORY.md": "098e142ace89305423499142c05012bd1f9857222c5ae67387628b7420908e95",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "c4797d491003a50b5497c68d27948f41e54f1a4f9c82122fd552d6bfa3b3bc7c",
-    "web/wp-content/themes/afoideli/inc/tile-category.php": "eeba7ad19f06b40fc02eeb74be6883caeaff5a6225eea4d79481ce5c52216482",
-    "web/wp-content/themes/afoideli/views/tile-category.php": "790ba394d2fec7a3457907631a3191d9a904114187f22e7cbe188bc6a7eb57f9",
-    "web/wp-content/themes/afoideli/views/tile-category-card.php": "e4329b36afcbe131de0c84c0d35b5ab80b1cd3861bec0d163594caa77958cd3f",
-    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "c97b05e28459a8bd795926e9aa6a16ea4879f26a6e7c1a1ed6ea07c255fd6998",
-    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "abec6e023523e859ee2d105d04215bd572388fc7a085f2354e7d2bcb2ae99b7d"
+    "docs/locks/tile-category.md": "57fb39a34ca9ac9ef7faafcae079ab4f54335ed81e083cf4f60289c26fa319e3",
+    "docs/design/pages/TILE_CATEGORY.md": "84f3b08015d07b7cc298fcaf39eb6bfd43282b64bb88d75fa9b95fd839c069ea",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "1b869e5c16d5a02e07c31e94ce7ffb98cf8691b46ebb0adc40959df9d775af0e",
+    "web/wp-content/themes/afoideli/inc/tile-category.php": "86eadf360d01ec1edf45a634ac600dd609a514a7471bbb197e5cfc72ed763d24",
+    "web/wp-content/themes/afoideli/views/tile-category.php": "518c35c88ce6a219b0907cc2d47a5f12f700132d5ac926cf11394c49b5a2ca95",
+    "web/wp-content/themes/afoideli/views/tile-category-card.php": "c3c5690fd229c04fa496f3da9e7cb691b61f8c29f60514555a5d5544271da87e",
+    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "ef6171e1dc52e2c9f65f0a4898258fa5eaefa05d960c1006a4497a66f943ef1a",
+    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "d5a326b2e6602234e431526034c63cf883a518599ef8ebb9de9adb96f3664904"
   },
   "history": [
     {
@@ -162,6 +163,12 @@
       "date": "2026-12-19",
       "decision": "D-121",
       "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
+    },
+    {
+      "version": 10,
+      "date": "2026-12-21",
+      "decision": "D-185",
+      "note": "v2 build of pull request #114: looks as one line of text links, query after the heading, GET filters with an inline chooser, exact codes, cards without counts and with linked makers, makers directory, Add to board on product cards; data and what to collect unchanged; awaiting the owner's approval of the build"
     }
   ]
 }

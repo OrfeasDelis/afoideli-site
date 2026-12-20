@@ -8,7 +8,6 @@ export async function checkSharedFilters(page, base) {
   const cases = [
     ["taps", "finish", "144975881913738", "Matt Black", "fin=matt-black"],
     ["sanitary", "finish", "106683050709259", "Agave", "fin=terre-ag"],
-    ["tiles", "colour", "279386990647727", "White", "cod=CSAMCLWH34"],
   ];
   const chip = page.locator(".listing-bar .ad-chip");
   for (const [family, group, id, label, option] of cases) {
@@ -51,8 +50,13 @@ export async function checkSharedFilters(page, base) {
   await page.locator("#by-collection").click();
   await page.waitForFunction(() => location.hash.includes("view=collection"));
   await page.locator("#by-product").click();
+  // The tiles category speaks GET since v2 (D-185): a shared address is the selection, and the products view the tab
+  // session last chose opens on a plain return.
+  await page.goto(base + "/en/categories/tiles/?colour=White&view=products", { waitUntil: "domcontentloaded" });
+  assert.equal(await page.locator('.td-tags a[aria-label="Remove · White"]').count(), 1);
+  await page.locator('.td-product h3 a[href*="cod=CSAMCLWH34"]').first().waitFor();
   await page.goto(base + "/en/categories/tiles/", { waitUntil: "domcontentloaded" });
-  await page.locator('#by-products[aria-selected="true"]').waitFor();
+  await page.locator('[data-kind="products"][aria-selected="true"]').waitFor();
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

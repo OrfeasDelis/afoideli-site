@@ -1,282 +1,368 @@
 /*
- * The tiles category page and its looks' pages (docs/design/pages/TILE_CATEGORY.md), loaded on that family's pages only,
- * after the theme's sheets (inc/tile-category.php). It is the approved proposal's sheet,
- * docs/design/proposals/tile-category/proposal.css, with one thing taken out: the review dialog (`.tiles-review`,
- * `.tiles-detail`, `.tiles-picture`, `.tiles-description`), which stood in for the pages the static preview could not
- * serve and is not needed where every card opens its own page (as D-060 for the taps). Nothing is added to it.
+ * The tiles category page and its looks' pages, v2 (docs/design/pages/TILE_CATEGORY.md, "v2 (D-185)"): the approved
+ * proposal's sheet, docs/design/proposals/tile-category/proposal.css (pull request #114), carried into the theme as
+ * the build of the tile collection carried its own (D-180). Its rules are scoped to the family's `.td` root; the frame,
+ * the band and the shared catalogue sheets are the theme's. The build's few additions follow the proposal's rules, under
+ * "Build", each named in the specification for the owner.
  */
-
-/* This family shares the catalogue cards, type and site frame. */
-.site-main:has(> .tiles) { padding-top: var(--space-2); }
-.tiles { font-variant-numeric: tabular-nums; }
-.tiles :is(a, button, input, article, section) { scroll-margin-block: calc(var(--header-h) + var(--space-3)); }
-.tiles:not(.ready) .tiles-js { display: none; }
-.tiles:not(.ready) .tiles-panel { margin-top: var(--s-block); }
-.tiles:not(.ready) .tiles-panel h2 { margin-bottom: var(--s-row); }
-
-.tiles .crumb { padding: 0; margin: 0; }
-.tiles .crumb a {
-  display: inline-flex;
-  min-height: var(--size-touch);
-  min-width: var(--size-touch);
-  align-items: center;
+.ad-page .td {
+  --edge: min(var(--fx-pad),68px);
+  --rule: var(--border-hairline) solid var(--color-border-subtle);
+  --columns: 2;
+  --bar-top: var(--header-h-mobile);
+  --grid-gap: var(--space-3);
+  padding-top: 0;
+  font-variant-numeric: tabular-nums;
 }
-.tiles .crumb a {
+.td [hidden] { display: none !important; }
+.td :is([id],a,button,input,[tabindex]) { scroll-margin-block-start: calc(var(--bar-top) + 82px); }
+.td-in { max-width: var(--max); margin: auto; padding-inline: var(--edge); }
+.td-in a, .td dialog a {
+  color: inherit;
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
   text-underline-offset: var(--space-1);
+  text-decoration-thickness: var(--border-hairline);
 }
-/* Use the home page's card size controls for the active grid. */
-.tiles-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  margin: var(--space-2) 0 var(--space-3);
-}
-.tiles-head h1 { font-size: var(--t-section); font-weight: var(--weight-regular); }
-.tiles-head h1 span {
-  display: block;
-  font-size: var(--t-lead);
-  color: var(--color-text-secondary);
-  margin-top: var(--space-2);
-  letter-spacing: var(--display-tracking);
-}
-.tiles-sizes { display: flex; }
-.tiles-sizes button {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: var(--size-touch);
-  height: var(--size-touch);
-  padding: 0;
-  background: none;
+.td :is(button,input,fieldset,dialog) {
   border: none;
-  cursor: pointer;
-}
-.tiles-sizes button::before,
-.tiles-sizes button:first-child::after {
-  content: "";
-  position: absolute;
-  width: 21px;
-  height: 1.6px;
-  background: currentColor;
-}
-.tiles-sizes button:first-child::after { transform: rotate(90deg); }
-.tiles-sizes button[aria-disabled=true] { opacity: 0.28; cursor: default; }
-.tiles-sizes button:focus-visible { outline: var(--border-strong) solid var(--color-focus-ring); }
-
-/* All looks are regular links. On narrow screens the chevron reveals the full index. */
-.tiles-index {
-  display: flex;
-  align-items: start;
-  border-bottom: var(--border-hairline) solid var(--color-border-subtle);
-  margin-bottom: var(--space-1);
-}
-.tiles-toggle { order: 1; flex-shrink: 0; }
-.tiles-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
-.tiles-looks {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  column-gap: var(--space-5);
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   min-width: 0;
 }
-.tiles.ready .tiles-toggle[aria-expanded=false] + .tiles-looks {
-  flex-wrap: nowrap;
-}
-.tiles-toggle[aria-expanded=true] + .tiles-looks {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-  column-gap: var(--space-1);
-}
-.tiles-looks a {
-  display: inline-flex;
-  flex: none;
+.td button { cursor: pointer; min-width: var(--size-touch); min-height: var(--size-touch); }
+.td :focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.td :is(a,button) .ad-icon { flex-shrink: 0; stroke-width: 1.5; }
+.td-trail, .td-trail a, .td-views, .td-tools, .td-density, .td-head, .td-head :is(a,button),
+.td-tags, .td-tags a, .td-page, .td-page a, .td-makers a, .td-board, .td dialog a, .td-chooser :is(button,a) {
+  display: flex;
   align-items: center;
   min-height: var(--size-touch);
-  min-width: var(--size-touch);
-  font-size: var(--text-base);
-  font-weight: var(--weight-medium);
-  line-height: var(--leading-body);
+  gap: var(--space-2);
+}
+.td-trail { color: var(--color-text-secondary); gap: var(--space-3); flex-wrap: wrap; }
+.td-trail a { min-width: var(--size-touch); }
+.td-trail span:last-child { color: var(--ink); }
+.td-intro { display: grid; align-items: end; gap: var(--space-4) var(--s-row); }
+.td-intro .type-h1 {
+  font-size: var(--t-display);
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--display-tracking);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.td-intro h1 span { display: block; font-size: var(--t-card); letter-spacing: normal; margin-top: var(--space-2); }
+.td-query, .td-tools, .td-makers a, .td-chooser, .td-tags { font-size: var(--catalogue-detail); }
+.td-query, .td-find {
+  display: flex;
+  align-items: center;
+  border-bottom: var(--border-hairline) solid var(--color-border-control);
+}
+.td :is(.td-query,.td-find) label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   color: var(--color-text-secondary);
+  min-width: 0;
+  flex: 1;
+  position: relative;
 }
-.tiles-looks a:focus-visible { outline-offset: calc(-1 * var(--border-strong)); }
-.tiles-looks :is(a:hover, a[aria-current]) {
-  color: var(--color-text-primary);
-  text-decoration: underline;
-  text-underline-offset: var(--space-2);
-  text-decoration-thickness: var(--border-strong);
+.td-query label span { position: absolute; left: var(--space-8); pointer-events: none; }
+.td-query label:has(input:not(:placeholder-shown)) span {
+  top: 0;
+  font-size: var(--catalogue-label);
+  line-height: 1;
 }
-.tiles-looks a[aria-current] { font-weight: var(--weight-semibold); }
+.td-query input:not(:placeholder-shown) { padding-top: var(--space-3); }
+.td-query label svg { flex: none; color: var(--ink); }
+.td :is(.td-query,.td-find) input { width: 100%; color: var(--ink); min-height: var(--size-touch); font-size: 1rem; }
+.td :is(.td-query,.td-find) button { display: grid; justify-items: end; align-items: center; }
 
-.tiles-tools, .tiles-tabs, .tiles-shortcuts, .tiles-active, .tiles-more {
+.td-views :is([aria-selected=true],[aria-current]) { box-shadow: inset 0 -2px var(--ink); }
+
+/* Keep the room / product switch next to the refinements. */
+.td-results { padding-bottom: var(--s-block); }
+.td-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: 0 var(--space-3);
+  background: var(--color-surface-page);
+  border-block: var(--rule);
 }
-.tiles-tools { border-bottom: var(--border-hairline) solid var(--color-border-subtle); }
-.tiles-tabs button, .tiles-fold {
+.td.ready .td-bar { position: sticky; z-index: 4; top: var(--bar-top); }
+.td-views { gap: var(--space-4); }
+.td-views a { padding-block: var(--space-3); font-size: var(--t-lead); letter-spacing: -.02em; }
+.td .td-views a, .td .td-tools a { display: inline-flex; align-items: center; min-height: var(--size-touch); text-decoration: none; }
+.td-views [aria-selected=false] { color: var(--color-text-secondary); }
+.td-tools { margin-left: auto; gap: var(--space-4); }
+.td-tools .td-filter { gap: var(--space-2); }
+.td .td-tools .td-short { display: none; }
+.td-short svg { width: var(--size-icon-sm); margin-left: var(--space-1); }
+.td-density { margin-right: calc(-1 * var(--space-3)); gap: 0; }
+.td-density button { display: grid; place-items: center; }
+.td-density button:disabled { color: var(--color-text-disabled); cursor: default; }
+.td-tags { flex-wrap: wrap; gap: 0 var(--space-4); padding-block-start: var(--space-2); }
+.td-tags span { margin-right: auto; }
+.td-tags svg { width: var(--size-icon-sm); }
+.td-error, .td-empty { padding-block: var(--s-row); }
+.td-set { margin-top: var(--space-4); }
+.td-set > h2 { margin-block: var(--s-row); }
+.td.ready .td-set > h2 { margin: 0; }
+.td-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0,1fr));
+  gap: var(--s-block) var(--grid-gap);
+}
+.td-card { position: relative; container: tile / inline-size; min-width: 0; overflow-wrap: anywhere; }
+.td-picture {
+  position: relative;
+  aspect-ratio: var(--aspect-model-card);
+  background-color: var(--card-media-bg);
+  overflow: hidden;
+}
+.td-picture img { width: 100%; height: 100%; object-fit: cover; }
+.td-position img { object-position: 62% 50%; }
+.td-cutout img { object-fit: contain; padding: 8%; mix-blend-mode: multiply; }
+.td-picture .ad-media__msg { display: grid; place-items: center; position: absolute; inset: 0; text-align: center; }
+.td-owner { display: flex; align-items: center; min-height: var(--size-touch); color: var(--catalogue-muted); }
+.td :is(.td-owner,.td-makers) a { text-decoration: none; }
+.td :is(.td-owner,.td-makers) a:hover { color: var(--ink); }
+.td-owner a { display: inline-flex; min-height: var(--size-touch); min-width: var(--size-touch); align-items: center; position: relative; z-index: 1; }
+.td-card h3 { margin: 0; font-size: var(--catalogue-name); font-weight: var(--weight-regular); }
+.td .td-card h3 a {
   display: flex;
   align-items: baseline;
-  position: relative;
-  min-height: var(--size-touch);
-  cursor: pointer;
-  padding: var(--space-3) 0;
-  border: none;
-  background: none;
-  font-size: var(--t-lead);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--display-tracking);
-  line-height: var(--leading-body);
-  gap: var(--space-1);
-}
-.tiles-tabs button { color: var(--color-text-secondary); }
-.tiles-tabs :is([aria-selected=true], button:hover) { color: var(--color-text-primary); }
-.tiles-tabs [aria-selected=true]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 calc(-1 * var(--border-hairline));
-  height: var(--border-strong);
-  background: var(--color-selected);
-}
-.tiles-shortcuts [data-open]:not([data-open=""]) { display: none; }
-.tiles-shortcuts button { gap: var(--space-2); }
-.tiles-active { margin-top: var(--space-3); }
-.tiles :is(.ad-chiprow, .ad-chip) { min-width: 0; overflow-wrap: anywhere; }
-.tiles .ad-chip { border-radius: var(--radius-xs); text-align: left; }
-.tiles .ad-chip::after { content: "×"; }
-.tiles #empty { margin-block: var(--s-block); }
-
-/* Keep an odd last card in the same grid as its neighbours. */
-.tiles-panel { margin-top: var(--space-4); }
-.tiles .ad-grid { --ad-cols: var(--initial-cols, 2); gap: var(--s-row) var(--gap-tight); }
-.tiles .ad-card { container-type: inline-size; border: 0; padding: 0; }
-.tiles .ad-grid--collections > .ad-card:last-child:nth-child(odd) { display: flex; grid-column: auto; }
-.tiles .ad-grid--collections > .ad-card:last-child:nth-child(odd) .ad-card__body,
-.tiles .ad-card__body { padding-top: var(--space-3); flex-grow: 1; }
-.tiles .ad-card__brand { overflow-wrap: anywhere; }
-.tiles .ad-card__name { hyphens: none; }
-.tiles .ad-card--collection .ad-card__name { font-size: clamp(var(--t-lead), 10cqi, var(--t-card)); }
-.tiles .ad-card--collection .ad-card__name a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-1); }
-.tiles .ad-card--collection .ad-card__name a::before { content: var(--fb-go-mark); font-size: var(--t-lead); order: 1; }
-.tiles .ad-card__desc { flex-grow: 1; }
-.tiles .ad-facts { margin-top: var(--space-2); overflow-wrap: anywhere; }
-.tiles .ad-card--collection .ad-facts { border: 0; padding: 0; margin-top: var(--space-1); }
-
-/* Keep the caption short until there's room for the original summary. */
-@container (max-width: 359px) {
-  .tiles .ad-card__desc { display: none; }
-}
-@container (min-width: 224px) {
-  .tiles .ad-facts, .tiles .ad-card__type { font-size: var(--text-base); }
-}
-@container (max-width: 154px) {
-  .tiles .ad-card--collection .ad-card__name a::before,
-  .tiles .ad-facts > li::after { display: none; }
-  .tiles .ad-facts { flex-direction: column; }
-  .tiles .ad-media .ad-media__msg { overflow-wrap: anywhere; }
-}
-.tiles .ad-card .ad-savebtn {
-  top: var(--space-1);
-  right: var(--space-1);
-  border: var(--space-1) solid transparent;
-  background-clip: padding-box;
-}
-@container (max-width: 180px) {
-  .tiles .ad-card .ad-savebtn { top: 0; right: 0; border-width: 6px; }
-}
-.tiles .ad-media--empty .ad-media__msg { text-align: center; padding-inline: var(--space-1); }
-.tiles-more { justify-content: center; gap: var(--space-4); margin-top: var(--s-block); }
-.tiles-more .ad-btn::after { content: "+"; }
-
-/* The same controls open from any of the four shortcuts or the phone's filter button. */
-html:has(.tiles dialog[open]) { overflow: hidden; }
-.tiles dialog {
-  background: var(--color-surface-page);
-  color: var(--color-text-primary);
-  border: 0;
-  max-width: none;
-  max-height: none;
-  padding: 0 var(--space-5);
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-.tiles dialog::backdrop { background: var(--color-scrim); }
-.tiles-sheet[open] {
-  margin: 0 0 0 auto;
-  width: min(100%, 30rem);
-  height: 100dvh;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-}
-.tiles-bar {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+  text-decoration: none;
+}
+.td-card h3 a::after { content: ''; position: absolute; inset: 0; }
+.td-card h3 a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 2px; }
+.td-card h3 a svg { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.td-info { margin-top: var(--space-2); color: var(--catalogue-muted); font-size: var(--catalogue-detail); }
+.td-info .td-note { display: none; }
+.td-info:has(> .td-note:only-child) { margin-top: 0; }
+.td-info .td-code { color: var(--ink); }
+.td .td-save {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-2);
+  right: var(--space-2);
   background: var(--color-surface-page);
-  padding-block: var(--space-3);
-  border-bottom: var(--border-hairline) solid var(--color-border-subtle);
-}
-.tiles-scroll { min-height: 0; overflow-y: auto; padding: var(--space-5) var(--space-1); overscroll-behavior: contain; }
-.tiles-scroll > label { margin-bottom: var(--space-4); }
-.tiles-group { border-bottom: var(--border-hairline) solid var(--color-border-subtle); }
-.tiles-fold { align-items: center; width: 100%; padding-block: var(--space-4); gap: var(--space-2); letter-spacing: normal; }
-.tiles-fold::after { content: "+"; margin-left: auto; }
-.tiles-fold[aria-expanded=true]::after { content: "−"; }
-.tiles-fold small { color: var(--color-text-secondary); }
-.tiles-group [role=group] { padding-bottom: var(--space-4); }
-.tiles-options { max-height: min(35dvh, 23rem); overflow-y: auto; padding-inline: var(--space-1); }
-.tiles-options span { overflow-wrap: anywhere; }
-.tiles-group .ad-field { margin-bottom: var(--space-2); }
-.tiles-group .ad-check { font-size: var(--text-base); line-height: var(--leading-body); }
-.tiles-group .ad-check img { order: 1; margin-left: auto; width: var(--space-8); height: var(--space-8); flex: none; }
-.tiles-group p { padding: var(--space-2) 0; }
-.tiles-actions {
   display: grid;
-  grid-template-columns: 1fr auto;
-  justify-items: start;
-  gap: var(--space-2);
-  border-top: var(--border-hairline) solid var(--color-border-control);
-  padding: var(--space-4) var(--space-1) max(var(--space-3), env(safe-area-inset-bottom));
+  place-items: center;
+  border-radius: 50%;
 }
-.tiles-actions p { grid-column: 1/-1; }
-.tiles-actions [data-apply] { font-weight: var(--weight-semibold); }
+.td .td-save[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.td .td-board { position: relative; z-index: 1; font-size: var(--catalogue-detail); text-decoration: underline; text-underline-offset: var(--space-1); }
+.td-board svg { width: var(--size-icon-sm); }
+.td-page { margin-top: var(--s-block); flex-direction: column; min-height: 0; }
+.td-page:empty { margin-top: 0; }
+.td-page a { gap: var(--space-4); }
+.td-page span { color: var(--color-text-secondary); }
+.td-makers { padding-block: var(--s-row); display: grid; border-top: var(--rule); gap: var(--space-3); }
+.td-makers > div { display: flex; flex-wrap: wrap; gap: 0 var(--s-row); }
+.td-makers a svg { width: var(--size-icon-sm); }
+.td .ad-assist .ad-stack { --ad-stack: var(--space-2); }
 
+/* One facet at a time, in the flow. Same GET form with or without script. */
+.td-chooser { padding: var(--space-4); background: var(--color-surface-subtle); }
+.td-head, .td-confirm, .td-boundary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.td-head :is(a,button) { justify-content: center; min-width: var(--size-touch); }
+.td-groups { display: flex; gap: 0 var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-2); }
+.td-groups [aria-current] { text-decoration-thickness: 2px; }
+.td-find { max-width: 30rem; }
+.td-find span { white-space: nowrap; }
+.td-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,240px),1fr));
+  gap: 0 var(--space-6);
+  max-height: min(38dvh,22rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-1);
+  margin-block: var(--space-2);
+}
+.td-checks label { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-touch); cursor: pointer; }
+.td-checks label span:last-child { margin-left: auto; }
+.td-checks input { width: var(--size-icon-sm); height: var(--size-icon-sm); flex: none; accent-color: var(--ink); }
+.td-checks img { width: var(--space-8); height: var(--space-8); object-fit: cover; }
+.td-confirm { padding-top: var(--space-3); border-top: var(--rule); }
+.td-confirm button { background: var(--ink); color: var(--paper); padding-inline: var(--space-5); }
+.td #boards { width: min(92vw,28rem); margin: auto; background: var(--color-surface-page); padding: var(--space-5); }
+.td #boards::backdrop { background: var(--site-scrim, rgb(29 28 25 / 50%)); }
+html:has(.td #boards[open]) { overflow: hidden; }
+.td #boards figure { display: flex; gap: var(--space-4); align-items: center; margin-block: var(--space-5); }
+.td #boards img { object-fit: contain; mix-blend-mode: multiply; width: 96px; height: 96px; }
+.td-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-4); }
+.td #boards .td-pair button { border: 1px solid var(--ink); color: var(--ink); }
 
-@media (scripting: enabled) {
-  .tiles:not(.ready) :is(#products, #collections article:nth-child(n+11)) { display: none; }
+@container tile (min-width: 232px) {
+  .td-card h3 { font-size: var(--t-card); }
+  .td-card h3 a svg { width: var(--size-icon); height: var(--size-icon); }
+}
+@container tile (max-width: 145px) {
+  .td-owner, .td .td-board, .td-info { font-size: var(--catalogue-label); }
+  .td-card h3 a svg, .td .td-board svg { display: none; }
+}
+@media (max-width: 370px) {
+  .td-bar { gap: 0; }
+  .td-views { gap: var(--space-3); }
+  .td-tools .td-filter { gap: var(--space-1); }
+  .td-density { margin-right: calc(-1 * var(--space-3)); }
+  .td-tools .td-filter svg { display: none; }
 }
 @media (max-width: 760px) {
-  .tiles .ad-card--collection .ad-media { aspect-ratio: var(--aspect-model-card); }
-  .tiles .ad-grid { column-gap: var(--space-3); }
-  .tiles-tools { gap: var(--space-1); }
-}
-@media (min-width: 600px) {
-  .tiles { --initial-cols: 3; }
+  .td.ready .td-bar.td-away:not(:focus-within) { top: -150px; }
+  .td-density button:first-child { display: none; }
+  .td-density.is-large button:first-child { display: grid; }
+  .td-density.is-large button:last-child { display: none; }
 }
 @media (min-width: 761px) {
-  .site-main:has(> .tiles) { padding-top: var(--space-3); }
-  .tiles-head { margin: var(--space-2) 0 var(--space-4); }
-  .tiles-head h1 span { display: inline; font-size: var(--t-card); margin-left: var(--space-2); }
-  .tiles-sizes button::before, .tiles-sizes button:first-child::after { width: 26px; }
-  .tiles-looks { column-gap: var(--space-6); }
-  .tiles-tabs { gap: var(--space-8); }
-  .tiles-tabs button { font-size: var(--t-card); gap: var(--space-2); }
-  .tiles-panel { margin-top: var(--space-5); }
-  .tiles .ad-card__desc { color: var(--color-text-primary); font-size: var(--text-base); }
-  .tiles dialog { padding-inline: var(--space-8); }
+  .ad-page .td { --columns: 3; --grid-gap: var(--space-4); }
+  .td-top { padding-block: var(--space-3) var(--space-1); }
+  .td-intro { grid-template-columns: 1fr minmax(250px,32%); }
+  .td-query { align-self: center; }
+  .td-views { gap: var(--s-row); }
+  .td-views a { font-size: var(--t-card); padding-block: var(--space-3); }
+  .td-set { margin-top: var(--space-5); }
+  .td-card:not(.td-product) .td-picture { aspect-ratio: var(--aspect-collection-card); }
+  .td-chooser { padding: var(--space-6) var(--s-row); }
+  .td-makers { grid-template-columns: 1fr 3fr; align-items: center; }
+  .td-makers > div { justify-content: flex-end; }
+  @container tile (min-width: 360px) {
+    .td-info .td-note { display: block; margin-top: var(--space-2); }
+  }
 }
 @media (min-width: 1051px) {
-  .tiles { --initial-cols: 4; }
-  .tiles-shortcuts { gap: var(--space-6); }
-  .tiles-shortcuts [data-open]:not([data-open=""]) { display: inline-flex; }
-  .tiles-tools > [data-open=""] { display: none; }
+  .ad-page .td { --columns: 4; --grid-gap: var(--space-5); --bar-top: var(--header-h); }
+  .td-intro { grid-template-columns: 1fr minmax(245px,24%); }
+  .td-intro h1 span { display: inline; font-size: var(--t-section); color: var(--color-text-secondary); letter-spacing: var(--display-tracking); }
+  .td-query { align-self: end; margin-bottom: var(--space-2); }
+  .td-bar { gap: var(--space-6); }
+  .td .td-tools .td-short { display: inline-flex; }
+  .td-tools { gap: var(--s-row); }
+  .td-density { border-left: var(--rule); padding-left: var(--space-3); }
+  .td-makers a { font-size: var(--t-lead); }
 }
-@media (min-width: 1320px) {
-  .tiles { --initial-cols: 5; }
-  .tiles-looks { column-gap: var(--space-8); }
+@media (hover: hover) {
+  .td-in a:hover { text-decoration-thickness: 2px; }
+  .td .td-tools a:hover, .td-card h3 a:hover, .td-views [aria-selected=false]:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+  }
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .td-card:has(h3 a:hover) .td-picture img { transform: scale(1.035); }
+  .td-picture img { transition: transform var(--duration-slow) var(--fx-ease); }
+}
+.td .td-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.td .td-picture .ad-media__msg { margin: auto; width: fit-content; height: fit-content; }
+.td #boards .td-pair button:is(:hover,:focus-visible,:disabled) { background: var(--ink); color: var(--paper); }
+.td .td-chooser .td-groups a { text-decoration: none; color: var(--color-text-secondary); }
+.td .td-chooser .td-groups :is([aria-current],a:hover) { text-decoration: underline; color: var(--ink); text-underline-offset: var(--space-2); }
+.td-checks label { overflow-wrap: anywhere; }
+.td-checks label span:first-of-type { min-width: 0; }
+.td-checks label:has(img) { gap: var(--space-2); }
+.td-checks:has(img) label:not(:has(img)) span:first-of-type { margin-inline-start: var(--space-10); }
+.td-chooser .td-find span { white-space: normal; }
+.td-chooser .td-find input { min-width: var(--space-12); }
+.td #results, .td #filters { scroll-margin-block-start: var(--space-3); }
+.td #filters { scroll-margin-block-start: 78px; }
+.td-views a { justify-content: center; }
+.td .td-tags a { overflow-wrap: anywhere; min-width: var(--size-touch); }
+@media (max-width: 760px) {
+  .td .td-trail { column-gap: var(--space-2); row-gap: 0; }
+  .td .td-trail span:last-child:not(:nth-child(3)) { display: none; }
+  .td .td-trail span:nth-child(4) { display: none; }
+  .td-tags span { flex-basis: 100%; }
+  .td-density button svg { width: var(--size-icon-sm); }
+}
+@media (min-width: 761px) {
+  .ad-page .td { --bar-top: var(--header-h); }
+}
+
+.td-confirm output { text-align: center; }
+.td-chooser .td-find label { display: grid; gap: 0; }
+.td-chooser .td-find button { align-self: end; }
+.td-chooser .td-find { margin-top: var(--space-4); }
+.td #filters:has(.td-chooser) { scroll-margin-block-start: 78px; }
+@media (max-width: 760px) {
+  .td-confirm { flex-wrap: wrap; }
+  .td-confirm output { order: -1; flex-basis: 100%; text-align: left; }
+}
+
+/* Feel uses the short taxonomy names. The same links expand in place on small screens. */
+.td .td-expand {
+  display: inline-flex;
+  min-width: var(--size-touch);
+  min-height: var(--size-touch);
+  align-items: center;
+  font-size: var(--catalogue-detail);
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.td-expand svg { width: var(--size-icon-sm); }
+.td-expand[aria-expanded=true] svg { transform: rotate(180deg); }
+.td-expand:is(:hover,[aria-expanded=true]) { text-decoration: underline; text-underline-offset: var(--space-1); }
+.td-looks {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: var(--space-2) calc(-1 * var(--edge));
+  padding: var(--space-1) var(--edge);
+  overflow-x: auto;
+  scroll-padding-inline: var(--edge);
+  scroll-snap-type: x proximity;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+.td-looks:not(.td-all) {
+  mask-image: linear-gradient(to right,transparent, var(--ink) var(--space-4), var(--ink) calc(100% - var(--space-4)), transparent);
+}
+.td-looks::-webkit-scrollbar { display: none; }
+.td .td-looks a {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  scroll-snap-align: center;
+  min-width: var(--size-touch);
+  min-height: var(--size-touch);
+  font-size: calc((2 * var(--t-lead) + var(--t-card)) / 3);
+  line-height: var(--leading-body);
+  letter-spacing: -.025em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.td-looks a:is([aria-current],:hover,:focus-visible) .td-name {
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: .32em;
+}
+.td-looks [aria-current] .td-name { font-weight: var(--weight-medium); }
+.td-looks.td-all {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(125px,1fr));
+  gap: 0 var(--space-4);
+}
+.td .td-looks.td-all a { white-space: normal; overflow-wrap: anywhere; }
+@media (min-width:761px) {
+  .td-looks { margin-block: var(--s-row) var(--space-5); gap: var(--space-5); }
+}
+
+/* Build (D-185). A failed request keeps the cards and offers its own retry link. */
+.td-error a { display: inline-flex; min-height: var(--size-touch); align-items: center; }
+/* The proposal's reviewer printed the board dialog's result only; the build says first whether the piece goes as an
+   exact article or a visual reference, as the tile collection's dialog does (D-180). */
+.td #boards .td-reference { margin-block: 0 var(--space-4); color: var(--color-text-secondary); }
+@media (prefers-reduced-motion: reduce) {
+  .td-looks { scroll-behavior: auto; }
+  .td-expand[aria-expanded=true] svg { transition: none; }
+}
+/* The Filters link keeps a 44 px target where its icon is hidden (below 371 px). */
+.td .td-tools .td-filter { min-width: var(--size-touch); justify-content: center; }

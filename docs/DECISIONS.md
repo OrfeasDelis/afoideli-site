@@ -9,6 +9,41 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-185 · 2026-12-21 · The tiles category is rebuilt from its v2 design, and its lock changes with it
+
+**Decided by the owner.** He merged GPT's v2 design of the tiles category, pull request #114 (reviewed head
+`ff4e84f`), on 20 December 2026 at 23:55 Athens time (merge commit `d8872f5`), and asked for its build the same night:
+"implement the approved tile-category redesign … Work through to a tested build pull request and a working WordPress
+preview for my review. Leave merging and production deployment to me." His brief fixes the final visual decisions:
+"Set Feel as a single editorial line of plain text links in taxonomy order, with a fine underline for the current look.
+No banners, sample images or swatch stacks. On mobile keep swipe and the expandable All looks list"; "Search follows
+the heading directly. Remove the visible count sentence and maker jump. Keep the unfiltered scope totals in accessible,
+server-rendered HTML. Preserve the counts used for filters and paging"; "Collection cards show the image, linked maker
+and linked collection name. Remove the colour, size and fallback piece counts. Keep the approved wide-card summary and
+exact-code evidence. No Save plus on collections"; "Keep maker profile links on cards and in the brand directory without
+underlines … Keep the brand pages themselves unchanged"; "Keep the inline filter panel, Collections and Products views,
+density controls, product details, Save plus and Add to board. Preserve the selected finish and exact article when
+known."
+
+1. **A merged proposal for a locked family is his decision to change its lock** (`CLAUDE.md`, "Who decides", 3; D-178,
+   1). The changes are those its notes list under "Rules this changes", within his brief above. Part 1 of
+   `docs/locks/tile-category.md`, what to collect, gains nothing ("Needs a field: None"): the exact codes, a row's
+   colour and surface, a maker's profile path and the finish a card's picture shows are read from fields the mapping
+   already reads.
+2. **GET is the page's language** (the notes, §3 "Canonical, indexing and navigation", replacing "filters never in an
+   address" of D-094 and D-124's fragment): `q`, `maker`, `colour`, `surface`, `size` (each choice's words, as the
+   proposal writes them), `view`, and `choose`, `find`, `offset` for the chooser. Every result, chooser and later page
+   is HTML the server prints; the canonical drops every query and fragment. The script enhances the same addresses.
+3. **An exact code takes precedence over a name**, matched whole after trimming, case aside (the notes, "References to
+   try"); its card shows the matched row and links to it (`?col=&sur=&cod=#sizes` on a collection, `?cod=#sheet` on a
+   product). A code alone never makes a card (D-125).
+4. **Add to board** on a product card uses the Moodboards selection route (D-160) with the shown finish (`fin`) or the
+   exact article (`cod`), as the tile collection does (D-180, 3); the boards' settings are given by
+   `inc/tile-category.php` itself, so no file of the Moodboards lock changes.
+5. **The build is one pull request**, `tile-category-v2-build`, pinned under this entry so that `npm run check` holds
+   the files as built while he reviews; his approval of the build gets its own entry after his merge, and the lock is
+   pinned again on it (step 7 of `docs/page-workflow.md`, D-181). Nothing is deployed.
+
 ## D-184 · 2026-12-20 · The tap collection v2 is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the tap collection v2, pull request #112, on 20 December 2026 at 22:31

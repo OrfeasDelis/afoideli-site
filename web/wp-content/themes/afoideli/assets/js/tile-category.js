@@ -1,617 +1,383 @@
 /*
- * The tiles category page and its looks' pages (docs/design/pages/TILE_CATEGORY.md), loaded on that family's pages
- * only, after the theme's scripts and the shared listing client (inc/tile-category.php). It is the approved
- * proposal's script, docs/design/proposals/tile-category/proposal.js, on the template's markup, with one change of
- * 15 December 2026 (D-103): the page no longer holds every card and every choice. The server sends a bounded batch of
- * each list and answers each selection: which cards match, in the page's order, how many there are in each view, and
- * which choices the other groups leave possible. This script asks (assets/js/catalogue-listing.js) and draws; it
- * compares nothing itself, so a selection reaches every record of the page, loaded or not.
+ * The tiles category page and its looks' pages, v2 (docs/design/pages/TILE_CATEGORY.md, "v2 (D-185)"), loaded on that
+ * family's pages only, after the theme's scripts (inc/tile-category.php). It is the approved proposal's script,
+ * docs/design/proposals/tile-category/proposal.js, on the template's markup: the page is two ordinary lists and GET
+ * forms the server answers, and this script enhances only the interactions the design reviewed. It fetches the page's
+ * own addresses and takes the part it needs (`#filters`, `#totals`, a list's next page), so it holds no rule of the
+ * catalogue and no list of cards or choices.
  *
- * It holds no word or number of its own but "×" on a chip: the words it repeats are the page's (the root's data
- * attributes), every choice is the server's stable id, and the saved list is the theme's.
- *
- * Changes from the proposal, each listed for the owner: a card opens its own page (the proposal's review dialog and its
- * «Προϊόντα συλλογής» are not ported, as D-060 for the taps); the photograph of a chosen colour, its words and the
- * article's address are the server's (inc/tile-category.php, afoideli_tiles_dress()); a group of choices the page does
- * not offer (fewer than two values) is no constraint; a saved item carries its record's id and site path; Enter in the
- * name field closes the sheet without opening it again; «Περισσότερα» is a link to the next page of the list, which
- * this script turns into the design's button; a request that fails says so and keeps what the page shows.
+ * Changes from the proposal, each listed for the owner: the words it repeats are the page's (the root's data
+ * attributes and the markup); «Add to board» asks the Moodboards selection route (D-160) what the shown piece places,
+ * an exact article or a labelled visual reference, as the tile collection does (D-180), and says which before anything
+ * is added; a failed request keeps what the page shows and its retry link tries the same request again; the static
+ * stand's links of the proposal are gone.
  */
 (() => {
   "use strict";
-  const root = document.querySelector(".tiles");
-  const AFD = window.AFD;
-  if (!root || !AFD || !AFD.listing) return;
+  const root = document.querySelector(".td");
+  if (!root) return;
+  const w = window;
+  const site = () => w.AFD || {};
   const one = (selector, node = root) => node.querySelector(selector);
-  const all = (selector, node = root) => [...node.querySelectorAll(selector)];
-  const words = { of: root.dataset.of || " / ", columns: root.dataset.columns || "", remove: root.dataset.remove || "", failed: root.dataset.failed || "" };
-  const client = AFD.listing(root);
-  const batch = Number(root.dataset.batch) || 24;
-  // A filter edit supersedes every pending batch immediately, including while typing is debounced.
-  let revision = 0;
-  let refreshing = false;
-  let stale = false;
-  const sheet = one("#criteria");
-  const query = one("#query");
-  const active = one(".tiles-active");
-  const chips = one(".ad-chiprow");
-  const status = one("#updates");
-  const empty = one("#empty");
-  const emptyWords = one("p", empty).textContent;
-  const switchView = one("button", empty);
-  const controls = all("[data-open]");
-  // The site path of a link: its address without the site's own path and the final slash, with its query.
-  const homePath = (() => {
-    try {
-      return new URL(String(AFD.config && AFD.config.home || location.origin)).pathname.replace(/\/+$/u, "");
-    } catch {
-      return "";
-    }
-  })();
-  const sitePath = link => {
-    const path = link.pathname.startsWith(homePath + "/") ? link.pathname.slice(homePath.length) : link.pathname;
-    return (path.replace(/\/$/u, "") || "/") + link.search;
+  const all = (selector, node = root) => Array.from(node.querySelectorAll(selector));
+  const bar = one(".td-bar"), picker = one("#filters"), error = one(".td-error");
+  const announce = text => { one("#announce").textContent = text; };
+  const views = all(".td-set");
+  const tabs = all("[data-kind]");
+  const density = one(".td-density");
+  const [larger, smaller] = all("button", density);
+  const tablet = matchMedia("(min-width:761px)"), desktop = matchMedia("(min-width:1051px)");
+  const session = {
+    read(key) { try { return sessionStorage.getItem("tiles." + key); } catch { return null; } },
+    write(key, value) { try { sessionStorage.setItem("tiles." + key, value); } catch { /* Optional. */ } }
   };
+  const url = new URL(location.href);
 
-  // The chosen values of each group: the server's id of a choice and its words, for the chip.
-  const chosen = { maker: new Map(), colour: new Map(), surface: new Map(), size: new Map() };
-  const filters = all(".tiles-group").map(node => ({
-    node, key: node.dataset.key, button: one(".tiles-fold", node),
-    body: one("[role=group]", node), search: one("input[type=search]", node),
-    list: one(".tiles-options", node), empty: one("p", node), total: 0, loaded: 0
-  }));
-  const facet = key => filters.find(f => f.key === key);
-  const selection = () => {
-    const picked = { q: query ? query.value.trim() : "" };
-    for (const f of filters) picked[f.key] = [...chosen[f.key].keys()];
-    return picked;
+  // The full index is in the HTML: the selected look is brought into view without moving the page.
+  const rail = one(".td-looks"), current = one("[aria-current]", rail);
+  const expand = one(".td-expand");
+  const foldLooks = () => {
+    expand.setAttribute("aria-expanded", "false");
+    rail.classList.remove("td-all");
   };
-
-  function readCard(node) {
-    const link = one("h3 a", node);
-    const img = one(".ad-media img", node);
-    if (img && img.complete && !img.naturalWidth) pending(img);
-    if (!AFD.saved || !node.classList.contains("ad-card--model")) return { node, link };
-
-    const brand = one(".ad-card__brand", node).textContent;
-    const name = link.textContent;
-    const item = { id: node.dataset.id, kind: "model", name, brand, href: sitePath(link) };
-    const code = new URL(link.href).searchParams.get("cod");
-    if (code) {
-      item.id += "-" + code;
-      item.kind = "selection";
-      item.name += " " + code;
-      item.sel = [brand, ...chosen.colour.values(), ...chosen.surface.values(), ...chosen.size.values()].join(" · ");
-    }
-    if (img) item.image = img.src;
-    const save = one("#save").content.firstElementChild.cloneNode(true);
-    save.setAttribute("aria-describedby", link.getAttribute("aria-describedby"));
-    save.setAttribute("aria-label", save.getAttribute("aria-label") + " · " + name);
-    one(".ad-card__media", node).append(save);
-    AFD.saved.toggle(save, { item });
-    return { node, link };
-  }
-
-  const views = all("[role=tab]").map(tab => {
-    const panel = one("#" + tab.getAttribute("aria-controls"));
-    const more = one(".tiles-more", panel);
-    const grid = one(".ad-grid", panel);
-    panel.setAttribute("role", "tabpanel");
-    panel.setAttribute("aria-labelledby", tab.id);
-    one("h2", panel).classList.add("ad-sr");
-    const total = Number(panel.dataset.total) || 0;
-    return { tab, panel, grid, more, link: one(".ad-btn", more), kind: panel.dataset.kind, cards: all("article", panel).map(readCard),
-      total, base: total, start: Number(panel.dataset.offset) || 0, step: 0, limit: 0, shown: 0, name: one("h2", panel).textContent };
+  expand.onclick = () => {
+    if (rail.classList.contains("td-all")) { foldLooks(); centre(); }
+    else { expand.setAttribute("aria-expanded", "true"); rail.classList.add("td-all"); }
+  };
+  root.addEventListener("keydown", e => {
+    if (e.key === "Escape" && rail.classList.contains("td-all")) { foldLooks(); centre(); expand.focus(); }
   });
-  if (!views.length) return;
-  let view = views[0];
+  function centre() {
+    if (rail.classList.contains("td-all")) return;
+    expand.hidden = rail.scrollWidth <= rail.clientWidth;
+    if (current) rail.scrollLeft = current.offsetLeft - rail.offsetLeft - (rail.clientWidth - current.offsetWidth) / 2;
+  }
+  centre();
+  if (document.fonts) document.fonts.ready.then(centre);
+  rail.addEventListener("click", e => {
+    if (e.target.closest("a") && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) session.write("view", "collections");
+  });
+  rail.addEventListener("keydown", e => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    const items = all("a", rail), delta = e.key === "ArrowLeft" ? -1 : 1;
+    e.preventDefault();
+    items[e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 :
+      (items.indexOf(e.target) + delta + items.length) % items.length].focus();
+  });
 
-  // Only request samples that reach the open list. Equal colour names
-  // across different ranges do not imply equal material samples.
-  const colourList = facet("colour")?.list || null;
-  const swatches = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      const sample = target.dataset.sample;
-      if (sample) {
-        const img = new Image();
-        img.alt = "";
-        img.src = AFD.media(sample);
-        img.addEventListener("error", () => img.remove());
-        target.prepend(img);
-      }
-      swatches.unobserve(target);
-    }
-  }, { root: colourList }) : null;
-
-  // The choices of a group, as the server lists them for the selection: the values the other groups leave possible,
-  // and the chosen ones of this group. A long list arrives in pieces as it is scrolled.
-  function drawChoices(f, group, add) {
-    const focused = !add && f.list.contains(document.activeElement) ? document.activeElement : null;
-    const top = f.list.scrollTop;
-    if (!add) {
-      f.list.replaceChildren();
-      f.loaded = 0;
-    }
-    for (const choice of group.choices) {
-      const row = one("#choice").content.firstElementChild.cloneNode(true);
-      const input = one("input", row);
-      input.value = String(choice.id);
-      input.checked = chosen[f.key].has(choice.id);
-      one("span", row).textContent = choice.text;
-      if (f.key === "colour" && choice.sample) {
-        row.dataset.sample = choice.sample;
-        swatches?.observe(row);
-      }
-      f.list.append(row);
-    }
-    f.loaded += group.choices.length;
-    f.total = group.total;
-    f.empty.hidden = f.loaded > 0;
-    if (focused) {
-      const match = all("input", f.list).find(input => input.value === focused.value);
-      (match || f.search || f.button).focus({ preventScroll: true });
-      f.list.scrollTop = top;
+  const active = () => views.find(section => !section.hidden) || views[0];
+  function columns(delta = 0) {
+    if (!active()) return;
+    const group = desktop.matches ? "wide" : tablet.matches ? "middle" : "phone";
+    const key = active().id + "." + group;
+    const initial = desktop.matches ? 4 : tablet.matches ? 3 : 2;
+    const min = tablet.matches ? 2 : 1;
+    const max = tablet.matches ? Math.min(7, Math.max(initial, Math.floor((bar.clientWidth + 16) / 192))) : 2;
+    const count = Math.max(min, Math.min(max, (Number(session.read(key)) || initial) + delta));
+    root.style.setProperty("--columns", count);
+    larger.disabled = count <= min;
+    smaller.disabled = count >= max;
+    density.classList.toggle("is-large", count === 2);
+    if (delta) {
+      session.write(key, count);
+      announce((root.dataset.columns || "") + " " + count);
+      if (!tablet.matches) (count === 1 ? smaller : larger).focus({ preventScroll: true });
     }
   }
-  const opened = () => filters.find(f => !f.body.hidden);
-  async function loadChoices(f, add = false) {
-    if (f.body.hidden || (add && f.list.hasAttribute("aria-busy"))) return;
-    const current = revision;
-    const find = f.search?.value.trim() || "";
-    const request = f.request = {};
-    f.list.setAttribute("aria-busy", "true");
+  larger.onclick = () => columns(-1);
+  smaller.onclick = () => columns(1);
+  w.addEventListener("resize", () => { columns(); centre(); });
+  let y = scrollY;
+  w.addEventListener("scroll", () => {
+    if (Math.abs(scrollY - y) < 6) return;
+    bar.classList.toggle("td-away", scrollY > y && scrollY > 420 && !picker.childElementCount);
+    y = scrollY;
+  }, { passive: true });
+
+  // One request at a time: a newer one cancels the older, and a failure keeps the page as it is.
+  let request, opener, retry = null;
+  function cancel() {
+    request?.abort();
+    request = null;
+    root.removeAttribute("aria-busy");
+    error.hidden = true;
+  }
+  async function load(address, selector, apply) {
+    cancel();
+    const pending = request = new AbortController();
+    retry = () => load(address, selector, apply);
+    root.setAttribute("aria-busy", "true");
     try {
-      const answer = await client.ask({ ...selection(), group: f.key, find, goff: add ? f.loaded : 0 }, "group-" + f.key);
-      if (current !== revision || f.request !== request || find !== (f.search?.value.trim() || "")) return;
-      if (answer?.group?.key === f.key) drawChoices(f, answer.group, add);
+      const response = await fetch(address, { signal: pending.signal, credentials: "same-origin" });
+      if (!response.ok) throw Error(String(response.status));
+      const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+      const fragment = doc.querySelector(selector);
+      if (!fragment) throw Error("missing " + selector);
+      if (pending === request) apply(fragment);
     } catch {
-      if (current === revision && f.request === request) status.textContent = words.failed;
+      if (!pending.signal.aborted) error.hidden = false;
     } finally {
-      if (f.request === request) f.list.removeAttribute("aria-busy");
+      if (pending === request) { root.removeAttribute("aria-busy"); request = null; }
     }
   }
-  function countChosen() {
-    for (const f of filters) {
-      const count = chosen[f.key].size;
-      one("small", f.button).textContent = count ? "(" + count + ")" : "";
-      const quick = one(`[data-open="${f.key}"] small`);
-      if (quick) quick.textContent = count || "";
-    }
+  one("a", error)?.addEventListener("click", e => {
+    if (!retry || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    retry();
+  });
+  function closePicker(focus = true) {
+    cancel();
+    picker.replaceChildren();
+    for (const a of all(".td-tools a")) a.setAttribute("aria-expanded", "false");
+    if (focus) (opener || one(".td-filter"))?.focus({ preventScroll: true });
+    opener = null;
   }
-
-  // Keep the size for each view and screen width when following a look link.
-  const [larger, smaller] = all(".tiles-sizes button");
-  const columns = one(".tiles-sizes [role=status]");
-  const preferences = new Map();
-  function sizeGrid(v, change = 0) {
-    const initial = Number(getComputedStyle(root).getPropertyValue("--initial-cols")) || 2;
-    const min = initial === 2 ? 1 : 2;
-    const max = initial === 2 ? (root.clientWidth >= 330 ? 3 : 2)
-      : Math.min(7, Math.floor((root.clientWidth + 16) / 176));
-    const key = "tiles.columns." + v.panel.id + "." + initial;
-    if (!preferences.has(key)) {
-      try { preferences.set(key, Number(sessionStorage.getItem(key))); }
-      catch { preferences.set(key, 0); }
+  function setView(name, remember) {
+    const panel = one("#" + (name === "products" ? "products" : "collections")) || views[0];
+    if (!panel) return;
+    for (const view of views) view.hidden = view !== panel;
+    for (const tab of tabs) {
+      const on = tab.dataset.kind === panel.id;
+      tab.setAttribute("aria-selected", on);
+      tab.tabIndex = on ? 0 : -1;
     }
-    // Keep small look pages compact, even if a single collection matches.
-    const start = Math.min(initial, Math.max(4, v.base));
-    const clamp = n => Math.max(min, Math.min(max, n));
-    const count = clamp(clamp(preferences.get(key) || start) + change);
-    if (change) {
-      preferences.set(key, count);
-      try { sessionStorage.setItem(key, String(count)); } catch { /* Local preference still applies. */ }
-      columns.textContent = words.columns + count;
+    if (remember) {
+      closePicker(false);
+      session.write("view", panel.id);
+      const target = new URL(location.href);
+      if (panel.id === "products") target.searchParams.set("view", panel.id);
+      else target.searchParams.delete("view");
+      target.hash = "";
+      for (const key of ["choose", "find", "offset"]) target.searchParams.delete(key);
+      history.replaceState(null, "", target);
+      announce(one("h2", panel).textContent + " " + panel.dataset.count);
     }
-    if (v === view) {
-      larger.setAttribute("aria-disabled", String(count === min));
-      smaller.setAttribute("aria-disabled", String(count === max));
-    }
-    v.grid.style.setProperty("--ad-cols", String(count));
-    v.columns = count;
-    v.step = count * Math.ceil((v === views[0] ? 8 : 12) / count);
-  }
-  for (const [button, delta] of [[larger, -1], [smaller, 1]]) {
-    button.addEventListener("click", () => {
-      if (button.getAttribute("aria-disabled") === "true") return;
-      sizeGrid(view, delta);
-      showPage(view);
-    });
-  }
-
-  // How many cards a view shows: whole rows, at least one step, never more than the list holds from where it starts.
-  const wanted = v => Math.min(v.total - v.start, Math.max(v.step, Math.ceil(v.limit / v.columns) * v.columns));
-
-  function showPage(v, load = true) {
-    // Round up to full rows without changing the amount requested by Load more.
-    const want = wanted(v);
-    v.shown = Math.min(want, v.cards.length);
-    v.cards.forEach((card, index) => { card.node.hidden = index >= v.shown; });
-    const left = v.total - v.start;
-    v.more.hidden = left <= v.step;
-    v.link.hidden = left <= v.shown;
-    one("span", v.more).textContent = (v.start + v.shown) + words.of + v.total;
-    // The rest of what this view should show is not on the page yet: ask for it.
-    if (load && !refreshing && !stale && want > v.cards.length) {
-      if (!v.filling) v.filling = fill(v);
-      return v.filling;
-    }
-  }
-
-  // Appends the next cards of a view until it holds what it should show.
-  async function fill(v) {
-    const current = revision;
-    v.grid.setAttribute("aria-busy", "true");
-    let broken = false;
-    try {
-      while (wanted(v) > v.cards.length && v.start + v.cards.length < v.total) {
-        const answer = await client.ask({ ...selection(), views: v.kind, offset: v.start + v.cards.length, limit: batch }, "more-" + v.kind);
-        if (current !== revision) return;
-        const part = answer?.views?.[v.kind];
-        const nodes = part?.count ? client.nodes(part.html) : [];
-        if (!nodes.length) throw new Error("Empty listing batch");
-        for (const node of nodes) {
-          node.hidden = true;
-          v.grid.append(node);
-          v.cards.push(readCard(node));
-        }
+    for (const form of all(".td-query,.td-options,.td-find")) {
+      let input = form.elements.namedItem("view");
+      if (panel.id === "collections") { input?.remove(); continue; }
+      if (!input) {
+        input = document.createElement("input");
+        input.type = "hidden";
+        input.name = "view";
+        form.append(input);
       }
-    } catch {
-      broken = true;
+      input.value = panel.id;
     }
-    if (current !== revision) return;
-    v.filling = null;
-    v.grid.removeAttribute("aria-busy");
-    // Keep the link as the retry action instead of recursively asking again after an error.
-    showPage(v, false);
-    if (broken) status.textContent = one("span", v.more).textContent = words.failed;
-    remember();
+    for (const a of all(".td-tools a,.td-tags a,.td-groups a")) {
+      const target = new URL(a.href);
+      if (panel.id === "products") target.searchParams.set("view", panel.id);
+      else target.searchParams.delete("view");
+      a.href = target;
+    }
+    columns();
   }
+  if (views.length > 1 && views.length === tabs.length) {
+    one(".td-views").setAttribute("role", "tablist");
+    for (const tab of tabs) {
+      const id = tab.dataset.kind;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", id);
+      one("#" + id).setAttribute("role", "tabpanel");
+      tab.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        setView(id, true);
+      };
+      tab.onkeydown = event => {
+        if (!["ArrowRight", "ArrowLeft", "Home", "End", " "].includes(event.key)) return;
+        event.preventDefault();
+        const to = event.key === " " ? tab : event.key === "Home" ? tabs[0] :
+          event.key === "End" ? tabs.at(-1) : tabs.find(t => t !== tab) || tab;
+        to.focus({ preventScroll: true });
+        to.click();
+      };
+    }
+  } else if (views[0]) {
+    one('[data-kind="' + views[0].id + '"]')?.setAttribute("aria-current", "page");
+  }
+  for (const panel of views) {
+    one("h2", panel).classList.add("ad-sr");
+    const other = one('.td-empty a[href^="#"]', panel);
+    if (other) other.onclick = e => {
+      e.preventDefault();
+      const tab = one('[data-kind="' + other.hash.slice(1) + '"]');
+      tab.click(); tab.focus();
+    };
+  }
+  // An explicit link or a single-list result opens its own view; a plain return opens the view of the tab session.
+  const starting = ["#products", "#collections"].includes(location.hash) ? location.hash.slice(1) :
+    (!url.search && !url.hash && session.read("view")) || root.dataset.view;
+  setView(starting, false);
+  // An address that names its view is the tab session's view from now on (D-124).
+  if (url.searchParams.has("view") || ["#products", "#collections"].includes(location.hash)) session.write("view", active().id);
+  density.hidden = false;
+  root.classList.add("ready");
 
-  function chip(text, remove) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "ad-chip";
-    button.textContent = text;
-    button.setAttribute("aria-label", words.remove + text);
-    button.addEventListener("click", () => {
-      remove();
-      update();
-      view.tab.focus();
+  // The chooser: requests for choices are independent of paging. Ticked and unticked draft values survive a search of
+  // the options and another group. Submitting the form is always plain navigation, Enter too.
+  function options(target) {
+    const draft = one(".td-options");
+    if (draft) {
+      const to = new URLSearchParams(new FormData(draft));
+      for (const k of ["choose", "find", "offset"]) if (target.searchParams.has(k)) to.set(k, target.searchParams.get(k));
+      target.search = to;
+    }
+    load(target, "#filters", section => {
+      const holder = section.firstElementChild;
+      if (!holder) throw Error("empty chooser");
+      picker.replaceChildren(holder);
+      for (const link of all(".td-tools a")) link.setAttribute("aria-expanded", link === opener);
+      const first = one("[name=find]", holder) || one("input[type=checkbox]", holder) || one("[aria-current]", holder);
+      if (first) first.focus({ preventScroll: true });
+      for (const swatch of all("img", holder)) swatch.onerror = () => swatch.remove();
+      if (picker.getBoundingClientRect().bottom > innerHeight || picker.getBoundingClientRect().top < 0)
+        picker.scrollIntoView({ block: "start", behavior: "instant" });
     });
-    chips.append(button);
   }
-
-  function render() {
-    for (const v of views) {
-      v.tab.setAttribute("aria-selected", String(view === v));
-      v.tab.tabIndex = view === v ? 0 : -1;
-      v.panel.hidden = view !== v;
-      showPage(v);
+  for (const a of all(".td-tools a")) {
+    a.setAttribute("aria-controls", "filters");
+    a.setAttribute("aria-expanded", "false");
+  }
+  root.addEventListener("keydown", event => {
+    if (event.key === "Escape" && (picker.childElementCount || opener)) {
+      event.preventDefault(); closePicker();
     }
-    one("p", empty).textContent = emptyWords;
-    empty.hidden = view.total > 0;
-    const other = views.find(v => v !== view && v.total);
-    switchView.hidden = !other;
-    switchView.textContent = other ? other.tab.textContent : "";
-    const counts = views.map(v => v.name + " " + v.total).join(" · ");
-    const summary = [...chips.children].map(c => c.textContent).join(" · ");
-    status.textContent = [summary, counts, !empty.hidden && emptyWords].filter(Boolean).join(" · ");
-    one(".tiles-actions p").textContent = counts;
-    remember();
-  }
-
-  // The selection, the open view and how far each list is open, kept with this history entry.
-  function remember() {
-    client.save({
-      q: query ? query.value : "",
-      chosen: Object.fromEntries(Object.entries(chosen).map(([key, map]) => [key, [...map]])),
-      view: views.indexOf(view),
-      limits: views.map(v => v.shown),
-      filtered: filtered,
-      y: window.scrollY
-    }, selection(), view.kind);
-  }
-
-  // Asks the server for the selection's cards and totals, and for the open group's choices with them. The lists start
-  // again from their first card. Stale answers never arrive here (the client drops them).
-  let filtered = false;
-  async function refresh(changed, typing = false) {
-    const current = ++revision;
-    refreshing = true;
-    for (const v of views) {
-      v.filling = null;
-      v.grid.setAttribute("aria-busy", "true");
+  });
+  root.addEventListener("input", e => { if (!e.target.closest(".td-options")) cancel(); });
+  root.addEventListener("change", e => {
+    const form = e.target.closest(".td-options");
+    if (!form) return;
+    const target = new URL(form.action);
+    target.search = new URLSearchParams(new FormData(form));
+    target.hash = "";
+    load(target, "#totals", value => { one("output", form).textContent = value.textContent; });
+  });
+  root.addEventListener("submit", e => {
+    cancel();
+    if (!e.target.matches(".td-find")) return;
+    e.preventDefault();
+    const address = new URL(e.target.action);
+    address.search = new URLSearchParams(new FormData(e.target));
+    options(address);
+  });
+  root.addEventListener("click", e => {
+    const link = e.target.closest("a");
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (link.matches("[data-dismiss]")) { e.preventDefault(); closePicker(); }
+    if (link.matches("[data-options]")) {
+      e.preventDefault();
+      if (link === opener && picker.childElementCount) return closePicker();
+      if (!picker.contains(link)) opener = link;
+      options(new URL(link.href));
     }
-    if (typing) {
-      client.later("query", () => { if (current === revision) refresh(); });
+    if (link.matches(".td-page a")) {
+      e.preventDefault();
+      if (request) return;
+      const panel = link.closest(".td-set");
+      load(link.href, "#" + panel.id, fragment => {
+        const cards = all("article", fragment);
+        if (!cards.length) throw Error("no cards");
+        one(".td-grid", panel).append(...cards);
+        one(".td-page", panel).replaceWith(one(".td-page", fragment));
+        cards.forEach(bindCard);
+        one("h3 a", cards[0]).focus({ preventScroll: true });
+        cards[0].scrollIntoView({ block: "start", behavior: "instant" });
+        announce(one(".td-page", panel).textContent.trim());
+      });
+    }
+  });
+
+  // A card: its picture's failure, its Save plus and its board action. The picture shown is the finish placed.
+  const dialog = one("#boards");
+  const config = () => (site().config && site().config.moodboards) || null;
+  function bindCard(card) {
+    const { id } = card.dataset;
+    const img = one("img", card), save = one(".td-save", card), add = one(".td-board", card);
+    if (img) {
+      const failed = () => {
+        if (img.hasAttribute("srcset")) { img.removeAttribute("srcset"); img.removeAttribute("sizes"); return; }
+        img.hidden = true;
+        img.parentElement.classList.add("ad-media--empty");
+        one(".ad-media__msg", card).hidden = false;
+        if (add) add.hidden = true;
+      };
+      img.onerror = failed;
+      if (img.complete && !img.naturalWidth && img.getAttribute("src")) failed();
+    }
+    if (!save) return;
+    const name = one("h3 a", card).textContent;
+    const link = new URL(one("h3 a", card).href);
+    const code = link.searchParams.get("cod");
+    const href = (link.pathname.replace(/\/$/u, "") || "/") + link.search;
+    const owner = one(".td-owner", card).textContent.trim();
+    const item = { id: code ? id + "-" + code : id, kind: code ? "selection" : "model", name: code ? name + " " + code : name, brand: owner, href };
+    if (img && !img.hidden) item.image = img.src;
+    if (code) item.sel = one(".td-code", card)?.textContent || code;
+    if (site().saved) {
+      save.hidden = false;
+      site().saved.toggle(save, { item });
+    }
+    if (!add || !img || img.hidden || !dialog || typeof dialog.showModal !== "function" || !config()) return;
+    add.hidden = false;
+    add.onclick = () => board(card, img, code);
+  }
+
+  // «Add to board»: the selection route answers what the shown piece places; the dialog says whether it is an exact
+  // article or a visual reference before anything is added, then places it on board A or B.
+  let answer = null;
+  async function board(card, img, code) {
+    const settings = config();
+    const words = (settings && settings.words) || {};
+    const status = one("[role=status]", dialog), pair = one(".td-pair", dialog), note = one(".td-reference", dialog);
+    const link = one("a", dialog);
+    if (settings && settings.board) link.href = settings.board;
+    one("img", dialog)?.remove();
+    const preview = new Image(96, 96);
+    preview.alt = "";
+    preview.src = img.currentSrc || img.src;
+    one("figure", dialog).prepend(preview);
+    one("figcaption", dialog).textContent = [card.dataset.collection, one("h3 a", card).textContent, card.dataset.tone, code].filter(Boolean).join(" · ");
+    answer = null;
+    pair.hidden = true;
+    note.hidden = true;
+    status.textContent = words.loading || "";
+    for (const button of all("[data-board]", dialog)) button.disabled = false;
+    dialog.showModal();
+    const sel = code ? "?cod=" + encodeURIComponent(code) : card.dataset.finish ? "?fin=" + encodeURIComponent(card.dataset.finish) : "";
+    const params = new URLSearchParams({ lang: settings?.lang || "", product: card.dataset.id, sel, v: String(settings?.build ?? "") });
+    try {
+      if (!settings || !site().moodboards) throw Error("no boards");
+      const response = await fetch(settings.route + "?" + params, { headers: { Accept: "application/json" }, credentials: "omit" });
+      answer = response.ok ? await response.json() : { found: false };
+    } catch {
+      answer = { found: false };
+    }
+    if (!dialog.open) return;
+    if (!answer.found || !Array.isArray(answer.choices) || !answer.choices.length) {
+      status.textContent = words.none || "";
       return;
     }
-    const picked = selection();
-    const open = opened();
-    const find = open?.search?.value.trim() || "";
-    // The open group is constrained by the other groups only. Keep its loaded rows and keyboard focus.
-    const group = open && (open !== changed || find) ? open.key : "";
-    let answer = null;
-    let failed = false;
-    try {
-      answer = await client.ask({ ...picked, views: views.map(v => v.kind), offset: 0, limit: batch,
-        group, find });
-    } catch {
-      failed = true;
-    }
-    if (current !== revision || (!answer && !failed)) return false;
-    refreshing = false;
-    for (const v of views) v.grid.removeAttribute("aria-busy");
-    stale = failed;
-    if (failed) {
-      one("p", empty).textContent = words.failed;
-      empty.hidden = false;
-      switchView.hidden = true;
-      status.textContent = words.failed;
-      return false;
-    }
-    filtered = Boolean(picked.q) || filters.some(f => chosen[f.key].size);
-    for (const v of views) {
-      const part = answer.views[v.kind];
-      v.grid.replaceChildren(...client.nodes(part ? part.html : ""));
-      v.cards = all("article", v.grid).map(readCard);
-      v.total = Number(answer.totals[v.kind]) || 0;
-      v.start = 0;
-      v.limit = 0;
-    }
-    if (open && answer.group && !open.body.hidden && find === (open.search?.value.trim() || "")) {
-      drawChoices(open, answer.group, false);
-    }
-    render();
-    return true;
+    status.textContent = "";
+    note.textContent = answer.exact ? (words.exact || "") : (words.reference || "");
+    note.hidden = !note.textContent;
+    pair.hidden = false;
+    one("button", pair).focus();
   }
-
-  function drawChips() {
-    chips.replaceChildren();
-    if (query && query.value.trim()) chip(query.value.trim(), () => { query.value = ""; });
-    for (const f of filters) {
-      for (const [id, text] of chosen[f.key]) {
-        chip(text, () => {
-          chosen[f.key].delete(id);
-          const input = all("input[type=checkbox]", f.list).find(node => Number(node.value) === id);
-          if (input) input.checked = false;
-        });
-      }
-    }
-    active.hidden = !chips.childElementCount;
-    client.filterCount(chips.childElementCount);
-    countChosen();
-  }
-
-  function update(changed) {
-    drawChips();
-    return refresh(changed);
-  }
-
-  function select(v) {
-    client.prefer(v.kind);
-    view = v;
-    sizeGrid(view);
-    render();
-    view.tab.focus();
-  }
-  for (const v of views) {
-    v.tab.addEventListener("click", () => select(v));
-    v.tab.addEventListener("keydown", event => {
-      const keys = { Home: views[0], End: views.at(-1), ArrowLeft: views.find(other => other !== v), ArrowRight: views.find(other => other !== v) };
-      if (!Object.hasOwn(keys, event.key)) return;
-      event.preventDefault();
-      select(keys[event.key] || v);
+  if (dialog) {
+    for (const button of all("[data-board]", dialog)) button.addEventListener("click", () => {
+      if (!answer || !answer.found) return;
+      const board = Number(button.dataset.board);
+      let placed = 0;
+      for (const choice of answer.choices) if (site().moodboards.add({ entry: answer.entry, choice }, { board })) placed++;
+      const status = one("[role=status]", dialog);
+      status.textContent = placed ? (root.dataset.added || "") + " " + (board ? "B" : "A") + "." : (root.dataset.full || "");
+      for (const other of all("[data-board]", dialog)) other.disabled = !!placed;
+      if (placed) one("a", dialog).focus();
     });
-    // «Περισσότερα» is the link to the next page of the list. Here it opens the next rows in place.
-    v.link.setAttribute("role", "button");
-    const more = async event => {
-      event.preventDefault();
-      if (refreshing || v.filling) return;
-      if (stale) return refresh();
-      const from = v.shown;
-      const current = revision;
-      v.limit = from + v.step;
-      await showPage(v);
-      if (current !== revision || v !== view || !v.cards[from]) return;
-      const next = v.cards[from];
-      next.link.focus({ preventScroll: true });
-      next.node.scrollIntoView({ block: "nearest", behavior: "instant" });
-      status.textContent = v.name + " " + one("span", v.more).textContent;
-      remember();
-    };
-    v.link.addEventListener("click", more);
-    v.link.addEventListener("keydown", event => {
-      if (event.key === " ") more(event);
+    dialog.addEventListener("click", e => {
+      const r = dialog.getBoundingClientRect();
+      if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
     });
   }
-  switchView.addEventListener("click", () => select(views.find(v => v !== view)));
-
-  function reset() {
-    if (query) query.value = "";
-    for (const f of filters) {
-      if (f.search) f.search.value = "";
-      chosen[f.key].clear();
-      for (const input of all("input[type=checkbox]", f.list)) input.checked = false;
-    }
-  }
-  for (const button of all("[data-clear]")) {
-    button.addEventListener("click", () => {
-      reset();
-      update();
-      if (!sheet.open) view.tab.focus();
-    });
-  }
-
-  function expand(key) {
-    for (const f of filters) {
-      f.body.hidden = f.key !== key;
-      f.button.setAttribute("aria-expanded", String(!f.body.hidden));
-      if (f.search) f.search.value = "";
-      f.list.scrollTop = 0;
-      if (!f.body.hidden) loadChoices(f);
-    }
-  }
-  for (const f of filters) {
-    f.button.addEventListener("click", () => {
-      expand(f.body.hidden ? f.key : "");
-      f.button.scrollIntoView({ block: "nearest", behavior: "instant" });
-    });
-    f.search?.addEventListener("input", () => {
-      client.later("find", () => {
-        loadChoices(f);
-        f.list.scrollTop = 0;
-      });
-    });
-    // The rest of a long list, as its end comes into view.
-    f.list.addEventListener("scroll", () => {
-      if (f.loaded < f.total && f.list.scrollTop + f.list.clientHeight > f.list.scrollHeight - 200) {
-        client.later("rest-" + f.key, () => loadChoices(f, true), 60);
-      }
-    });
-  }
-  for (const control of controls) {
-    control.addEventListener("click", () => {
-      expand(control.dataset.open);
-      control.setAttribute("aria-expanded", "true");
-      sheet.showModal();
-      one(".tiles-scroll").scrollTop = 0;
-      const group = facet(control.dataset.open);
-      group?.button.focus();
-    });
-  }
-  sheet.addEventListener("close", () => {
-    for (const control of controls) control.setAttribute("aria-expanded", "false");
-  });
-  sheet.addEventListener("change", event => {
-    if (event.target.type !== "checkbox") return;
-    const f = facet(event.target.closest(".tiles-group").dataset.key);
-    const id = Number(event.target.value);
-    if (event.target.checked) chosen[f.key].set(id, one("span", event.target.closest(".ad-check")).textContent);
-    else chosen[f.key].delete(id);
-    update(f);
-  });
-  // Typing waits a moment before it asks; the chip follows the field at once.
-  query?.addEventListener("input", () => {
-    drawChips();
-    refresh(null, true);
-  });
-  // Enter in the name field closes the sheet. Its default is held back: focus returns to the button that opened the
-  // sheet, and the same key would press it and open the sheet again (as it does on the proposal's page).
-  query?.addEventListener("keydown", event => {
-    if (event.key !== "Enter") return;
-    event.preventDefault();
-    sheet.close();
-  });
-  one("[data-apply]").addEventListener("click", () => sheet.close());
-
-  one("[data-close]", sheet).addEventListener("click", () => sheet.close());
-  sheet.addEventListener("click", e => {
-    if (e.target !== sheet) return;
-    const box = sheet.getBoundingClientRect();
-    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) sheet.close();
-  });
-  sheet.addEventListener("keydown", e => {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      sheet.close();
-    }
-    if (e.key !== "Tab") return;
-    const items = all("button, a[href], input", sheet).filter(n => n.getClientRects().length && !n.disabled);
-    const first = items[0], last = items.at(-1);
-    if (e.shiftKey && e.target === first || !e.shiftKey && e.target === last) {
-      e.preventDefault();
-      (e.shiftKey ? last : first).focus();
-    }
-  });
-
-  function pending(img) {
-    const frame = img.closest(".ad-media");
-    if (!frame) return;
-    frame.classList.add("ad-media--empty");
-    frame.replaceChildren(one("#pending").content.cloneNode(true));
-  }
-  root.addEventListener("error", event => {
-    if (event.target instanceof HTMLImageElement && event.target.closest(".ad-card__media")) pending(event.target);
-  }, true);
-
-  const strip = one(".tiles-looks");
-  const toggle = one(".tiles-toggle");
-  const current = one("[aria-current]", strip);
-  const looks = all("a", strip);
-  function expandLooks(open) {
-    toggle.setAttribute("aria-expanded", String(open));
-    for (const link of looks) link.hidden = false;
-    if (open || toggle.hidden) return;
-    // Keep All and the selected look in reach. Show only whole names.
-    const gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
-    const widths = looks.map(link => link.getBoundingClientRect().width);
-    let room = strip.clientWidth - (current ? widths[looks.indexOf(current)] : 0);
-    looks.forEach((link, index) => {
-      if (link === current) return;
-      room -= widths[index] + gap;
-      link.hidden = room < 0;
-    });
-  }
-  toggle.addEventListener("click", () => expandLooks(toggle.getAttribute("aria-expanded") !== "true"));
-  toggle.parentElement.addEventListener("keydown", event => {
-    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-      expandLooks(false);
-      toggle.focus();
-    }
-  });
-  function fitLooks() {
-    toggle.hidden = true;
-    expandLooks(false);
-    toggle.hidden = strip.scrollWidth <= strip.clientWidth;
-    if (!toggle.hidden) expandLooks(false);
-  }
-
-  // Back from a card's page, or a reload: the selection, the view and the opened rows of this history entry.
-  async function restore(saved) {
-    if (query) query.value = saved.q || "";
-    for (const f of filters) {
-      for (const [id, text] of saved.chosen?.[f.key] || []) chosen[f.key].set(Number(id), String(text));
-    }
-    view = views.find(v => v.kind === saved.view) || views[saved.view] || views[0];
-    views.forEach(v => sizeGrid(v));
-    drawChips();
-    if (saved.filtered || filters.some(f => chosen[f.key].size) || (query && query.value.trim())) {
-      if (!await refresh()) return;
-    } else {
-      render();
-    }
-    const current = revision;
-    await Promise.all(views.map((v, index) => {
-      v.limit = Math.max(0, Number(saved.limits?.[index]) || 0);
-      return showPage(v);
-    }));
-    if (saved.y) {
-      // Card labels can reflow as the local typeface arrives.
-      await document.fonts?.ready;
-      await new Promise(resolve => requestAnimationFrame(resolve));
-      if (current === revision) window.scrollTo({ top: saved.y, behavior: "instant" });
-    }
-  }
-
-  root.classList.add("ready");
-  client.start(filters.map(f => f.key), views.map(v => v.kind), restore, () => {
-    views.forEach(v => sizeGrid(v));
-    drawChips();
-    render();
-  }, () => { status.textContent = words.failed; });
-  addEventListener("pagehide", remember);
-  fitLooks();
-  document.fonts?.ready.then(fitLooks);
-  let width = root.clientWidth;
-  if ("ResizeObserver" in window) new ResizeObserver(() => {
-    if (width === root.clientWidth) return;
-    width = root.clientWidth;
-    fitLooks();
-    for (const v of views) {
-      sizeGrid(v);
-      showPage(v);
-    }
-  }).observe(root);
+  all(".td-card").forEach(bindCard);
 })();
