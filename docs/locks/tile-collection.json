@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Tile collection page",
   "state": "locked",
-  "version": 15,
+  "version": 16,
   "lockedOn": "2026-12-13",
-  "decision": "D-180",
+  "decision": "D-181",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -233,7 +233,7 @@
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "6aa97688028537e3646413aa4ce5c654670652dc77e09028d068da507a7781a9",
+    "docs/locks/tile-collection.md": "6d3fd6f525c40120f8924af010c5146059cc4f271be6332de32876b53c65fe5c",
     "docs/design/pages/TILE_COLLECTION.md": "4fba848bea3905c9510774bc138caf3eb63956064180951b8df26aacc790f883",
     "web/wp-content/themes/afoideli/inc/tile-collection.php": "974b15c2dc44b8bd028c9297fa95d99201a2f74105763d3adee40b013aac757a",
     "web/wp-content/themes/afoideli/views/tile-collection.php": "13b36704fe7c75ac8405d30d3e32fa0cdb266f55d73703e939777148e3180d32",
@@ -333,6 +333,12 @@
       "date": "2026-12-20",
       "decision": "D-180",
       "note": "v2 build of pull request #103: opener text then room, static page links with the collection question, palette filter, tile picture in proportion or close-up with Add to board on the Moodboards selection route, surface first and six rows around the choice; data and what to collect unchanged; awaiting the owner's approval of the build"
+    },
+    {
+      "version": 16,
+      "date": "2026-12-20",
+      "decision": "D-181",
+      "note": "the v2 build approved as built: pull request #110 merged by the owner"
     }
   ]
 }
