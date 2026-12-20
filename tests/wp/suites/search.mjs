@@ -62,7 +62,10 @@ export default async function search({ check, wp, importAll, read, write, get, d
   const wide = await route({ lang: "el", q: "a", limit: 1000 });
   check("the route gives at most 48 results however many are asked", (wide.entries ?? []).length === 48 && wide.total > 48, `${wide.entries?.length} of ${wide.total}`);
   const picks = await route({ lang: "el", q: "nostromo" });
-  check("the route gives the first eight and the count by default", picks.entries?.length === 8 && picks.total === picks.totals.collection + picks.totals.product);
+  // The count is every kind's count: a brand is found by its name and by its line, its summary (D-116, D-150), so
+  // «nostromo» also finds Fantini, whose introduction names Nostromo since #78.
+  const counted = Object.values(picks.totals ?? {}).reduce((sum, n) => sum + n, 0);
+  check("the route gives the first eight and the count by default", picks.entries?.length === 8 && picks.total === counted && picks.totals.collection > 0 && picks.totals.product > 0, JSON.stringify(picks.totals));
   const metric = lastMetric("/wp-json/afd/v1/search?lang=el&q=nostromo");
   check("the route reads no record and a bounded number of queries", metric !== null && metric.record_queries === 0 && metric.queries <= budgets.queries, JSON.stringify(metric));
   const typo = await route({ lang: "el", q: "ΝΟΣΤΡΟΜΟ" });
