@@ -67,4 +67,27 @@ describe("the frame's rules in navigation.json", () => {
     expect(FrameNavigationSchema.safeParse(frame({}, { enquiry: page("cart", "ds.cart") })).success).toBe(false);
     expect(FrameNavigationSchema.safeParse(frame({}, { enquiry: page("enquiry", "Send an enquiry") })).success).toBe(false);
   });
+
+  it("passes the v2 menu's tabs, feel and side links (D-131), and refuses a word typed in one language only", () => {
+    const v2 = {
+      tabs: { category: { words: "site.listing.facets.category" }, feel: { label: { el: "Αισθητική", en: "Feel" } }, more: { label: { el: "Άλλες", en: "More" } } },
+      side: [{ page: "moodboards", label: { el: "Moodboards", en: "Moodboards" } }, { saved: true, words: "site.shell.listShort" }, page("contact", "ds.contact")],
+    };
+    expect(FrameNavigationSchema.safeParse(frame({}, v2)).success).toBe(true);
+    expect(FrameNavigationSchema.safeParse(frame({}, { ...v2, tabs: { ...v2.tabs, feel: { label: { el: "Αισθητική", en: "" } } } })).success).toBe(false);
+    expect(FrameNavigationSchema.safeParse(frame({}, { side: [{ page: "cart", label: { el: "Καλάθι", en: "Cart" } }] })).success).toBe(false);
+  });
+
+  it("holds each feel to a sub-category the taxonomy has, named once, and names no collection", () => {
+    const taxonomy = [{ id: "tiles", label: { el: "Πλακάκια", en: "Tiles" }, subs: [{ id: "stone", label: { el: "Όψη πέτρας", en: "Stone look" } }, { id: "wood", label: { el: "Όψη ξύλου", en: "Wood look" } }] }];
+    expect(problemsWith(frame({}, { feel: [{ category: "tiles", sub: "stone" }] }), taxonomy)).toEqual([]);
+    const problems = problemsWith(frame({}, { feel: [{ category: "tiles", sub: "marble" }, { category: "boats", sub: "stone" }, { category: "tiles", sub: "wood" }, { category: "tiles", sub: "wood" }] }), taxonomy);
+    expect(problems.map((item) => item.path).sort()).toEqual(["frame.menu.feel[1].category", "frame.menu.feel[3]", "frame.menu.feel[0].sub"].sort());
+    expect(FrameNavigationSchema.safeParse(frame({}, { feel: [{ category: "tiles", sub: "wood", picture: "florim-oaky-life" }] })).success).toBe(false);
+  });
+
+  it("holds the Category tab's first categories to the taxonomy, each once", () => {
+    expect(problemsWith(frame({}, { featured: ["tiles"] }))).toEqual([]);
+    expect(problemsWith(frame({}, { featured: ["tiles", "boats", "tiles"] })).map((item) => item.path).sort()).toEqual(["frame.menu.featured[1]", "frame.menu.featured[2]"]);
+  });
 });

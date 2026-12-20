@@ -1155,15 +1155,28 @@
   // The header (components/shell/Header) and the menu panel (components/shell/MenuPanel), which share whether the menu
   // is open (FrameNav).
 
-  const ENTRANCE_DELAY_MS = 10;
 
   function initFrame() {
     const header = d.querySelector('header[data-afd="FrameNav"]') || d.querySelector("header.header");
     const cluster = header === null ? null : header.querySelector(".header-cluster");
-    const searchButton = cluster === null ? null : cluster.querySelector(":scope > button.hbtn--search");
-    const listButton = cluster === null ? null : cluster.querySelector(':scope > button[aria-haspopup="dialog"]');
+    // The v2 header (D-131): Menu and Search on one side, Showrooms, the saved list and the language on the other.
+    const searchButton = header === null ? null : header.querySelector("button.hbtn--search");
+    const listButton = header === null ? null : header.querySelector("button.fh-saved") || (cluster === null ? null : cluster.querySelector(':scope > button[aria-haspopup="dialog"]:not(.hbtn--search)'));
     const menuButton = d.getElementById("menu-toggle");
     const light = header !== null && header.classList.contains("header--light");
+    /** A header button's visible word: its label element where it has one, else its leading text. */
+    const setLabel = (button, text) => {
+      const label = button.querySelector(".fh-label");
+      if (label !== null) label.textContent = text.trim();
+      else setLeadingText(button, text);
+    };
+
+    // Over the home's opener the header is transparent; it turns solid once the page scrolls (D-131).
+    if (header !== null && header.classList.contains("header--over")) {
+      const solid = () => header.classList.toggle("header--solid", w.scrollY > 45);
+      w.addEventListener("scroll", solid, { passive: true });
+      solid();
+    }
 
     // Use the same dialog on every route, with inline search for older browsers.
     const dialogSearch = searchButton && typeof HTMLDialogElement !== "undefined" && HTMLDialogElement.prototype.showModal;
@@ -1171,7 +1184,7 @@
     if (dialogSearch) {
       searchButton.setAttribute("aria-haspopup", "dialog");
       searchButton.setAttribute("aria-controls", "home-search");
-      searchButton.setAttribute("aria-label", searchButton.textContent.replace("+", "").trim());
+      if (!searchButton.hasAttribute("aria-label")) searchButton.setAttribute("aria-label", searchButton.textContent.replace("+", "").trim());
     }
     let headerSearch = null;
     function closeSearch() {
@@ -1184,7 +1197,7 @@
       }
       headerSearch.root.remove();
       headerSearch = null;
-      setLeadingText(searchButton, `${t("ds.search")} `);
+      setLabel(searchButton, `${t("ds.search")} `);
       setFlag(searchButton, "aria-expanded", false);
       searchButton.focus();
     }
@@ -1219,7 +1232,7 @@
         searchPanel.showModal();
       } else {
         searchButton.before(headerSearch.root);
-        setLeadingText(searchButton, `${t("ds.close")} `);
+        setLabel(searchButton, `${t("ds.close")} `);
       }
       setFlag(searchButton, "aria-expanded", true);
       headerSearch.input.focus();
@@ -1249,243 +1262,67 @@
       });
     }
 
-    // «Μενού»: the menu panel.
-    let menu = null;
-    let opening = false;
+    // «Μενού»: the menu, a dialog the server drew (D-131): Category and Feel, the side links, the language.
+    const menuDialog = d.getElementById("menu-panel");
+    const canModal = menuDialog !== null && typeof menuDialog.showModal === "function";
     function closeMenu() {
-      if (menu === null) return;
-      const closing = menu;
-      menu = null;
-      closing.close();
-      if (menuButton !== null) {
-        setLeadingText(menuButton, `${t("ds.menu")} `);
+      if (menuDialog === null || !menuDialog.open) return;
+      menuDialog.close();
+    }
+    function openMenu() {
+      if (!canModal || menuDialog.open) return;
+      menuDialog.showModal();
+      setFlag(menuButton, "aria-expanded", true);
+      const pressed = menuDialog.querySelector('.fm-tabs [aria-pressed="true"]');
+      (pressed || menuDialog.querySelector(".fm-x")).focus();
+    }
+    if (canModal) {
+      menuDialog.addEventListener("close", () => {
         setFlag(menuButton, "aria-expanded", false);
-      }
-      const returnTo = d.getElementById(closing.returnFocusTo);
-      if (returnTo !== null) returnTo.focus({ preventScroll: true });
-    }
-    function openMenu(fromTouch = false) {
-      if (menu !== null || opening || header === null) return;
-      opening = true;
-      Promise.all([messages(), shell()]).then(
-        ([, data]) => {
-          opening = false;
-          const nav = data && data.FrameNav;
-          if (menu !== null || !nav || !nav.menu) return;
-          if (menuButton !== null) {
-            setLeadingText(menuButton, `${t("ds.close")} `);
-            setFlag(menuButton, "aria-expanded", true);
+        if (menuButton !== null) menuButton.focus({ preventScroll: true });
+      });
+      // A press on the backdrop (outside the panel) closes it.
+      menuDialog.addEventListener("click", (event) => {
+        if (event.target === menuDialog) {
+          const box = menuDialog.getBoundingClientRect();
+          if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeMenu();
+        }
+      });
+      for (const close of menuDialog.querySelectorAll("[data-close]")) close.addEventListener("click", closeMenu);
+      // The two browse paths: one tab pressed, its panel shown.
+      const tabs = [...menuDialog.querySelectorAll(".fm-tabs button")];
+      for (const tab of tabs) {
+        tab.addEventListener("click", () => {
+          for (const other of tabs) {
+            const on = other === tab;
+            other.setAttribute("aria-pressed", String(on));
+            const panel = d.getElementById(other.getAttribute("aria-controls"));
+            if (panel !== null) panel.hidden = !on;
           }
-          menu = menuPanel(header, nav.menu, closeMenu, menuButton !== null ? menuButton.getAttribute("aria-controls") || "menu-panel" : "menu-panel", fromTouch);
-        },
-        () => {
-          opening = false;
-        },
-      );
+        });
+        tab.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+          event.preventDefault();
+          const next = tabs[(tabs.indexOf(tab) + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+          next.focus();
+          next.click();
+        });
+      }
+      // The saved list's button in the menu: the menu gives way to the drawer.
+      const saved = menuDialog.querySelector(".fm-saved");
+      if (saved !== null && list !== null) {
+        saved.addEventListener("click", () => {
+          closeMenu();
+          list.drawer.show(listButton || saved);
+        });
+        savedRenderers.add((items) => {
+          for (const count of saved.querySelectorAll("[data-count]")) count.textContent = String(items.length);
+        });
+      }
     }
-    if (menuButton !== null) menuButton.addEventListener("click", (event) => (menu !== null ? closeMenu() : openMenu(event.pointerType === "touch")));
+    if (menuButton !== null) menuButton.addEventListener("click", () => (menuDialog !== null && menuDialog.open ? closeMenu() : openMenu()));
 
     AFD.frame = Object.assign(AFD.frame || {}, { openSearch: () => withWords(openSearch), closeSearch, openMenu, closeMenu, list });
-  }
-
-  /** The menu panel, drawn after the header while open (OpenMenuPanel). Returns { close, returnFocusTo }. */
-  function menuPanel(header, data, onClose, panelId, fromTouch) {
-    const current = (href) => (SITE_PATH !== null && href === SITE_PATH ? "page" : null);
-    const link = (href, attributes, ...children) => h("a", { ...attributes, href: url(href) }, ...children);
-
-    const search = searchPicks({
-      id: "panel-search",
-      placeholder: t("site.shell.panelSearch"),
-      onOpen: (target) => {
-        onClose();
-        navigate(target);
-      },
-    });
-    const en = LANG === "en";
-    const groups = data.columns.flat();
-    // Load only the pictured category, from the theme's configured media store.
-    const sources = {
-      tiles: "/media/wow-design/abbey-stone/1-2.webp",
-      sanitary: "/media/ceramica-cielo/enjoy/20260224-8616-enjoy-collection-img-2.webp",
-      furniture: "/media/ceramica-cielo/ares/20260612-9315-ares-vert-3.webp",
-      mirrors: "/media/antonio-lupi/collage/collage-opening-1607350168917-home-page.webp",
-      accessories: "/media/decor-walther/brownie/brownie-sbg-1-06.webp",
-      taps: "/media/treemme/aurelia/aurelia-ambient-02.webp",
-      "natural-materials": "/media/euval/matheria/83-10-koren-still.webp",
-      parquet: "/media/original-parquet/impregnati/tintonocemiele-ambientazione.webp",
-      "wall-panels": "/media/4design/arch/arch-copertina-arch-new.webp",
-      kitchens: "/media/scavolini/poetica/card.webp",
-      wellness: "/media/effe/yoku/sh-gallery-1.webp",
-      radiators: "/media/tubes/terre/tubes-terre-terracotta-trasparente-lr-02.webp",
-      shading: "/media/mutina/emisferi/ambient-02-17497-z-260608-mutina-0359-2640.webp",
-      enclosures: "/img/categories/enclosures-indissima-walk-in.jpg",
-      ...(data.categoryImages || {}),
-    };
-    const wide = w.matchMedia("(min-width: 851px)");
-    const dest = (e) => link(e.href, { "aria-current": current(e.href) }, e.label.replace(/\s*↗$/u, ""));
-    const make = (c, ...nodes) => h("div", { class: c }, ...nodes);
-    const button = (label, fn) => {
-      const b = h("button", { type: "button" }, label);
-      b.onclick = fn;
-      return b;
-    };
-    const scrim = make("panel-scrim");
-    scrim.setAttribute("aria-hidden", "true");
-    const close = button(en ? "Close" : "Κλείσιμο", onClose);
-    close.className = "exit";
-    const shade = h("img", { alt: "" }),
-      caption = h("span", {}),
-      picture = h("a", { class: "still" }, shade, caption);
-    const list = make("directory"),
-      body = make("spread", list, picture);
-    let last, selection;
-    shade.onerror = () => {
-      shade.hidden = true;
-    };
-    shade.onload = () => {
-      shade.hidden = false;
-    };
-    function show(key, e) {
-      if (!e || last === key) return;
-      last = key;
-      selection = e;
-      if (wide.matches && sources[key]) shade.src = media(sources[key]);
-      shade.hidden = !sources[key];
-      caption.textContent = e.label;
-      picture.href = url(e.href);
-      if (wide.matches && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-        shade.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 280 });
-      list.querySelectorAll(".line").forEach((row) => row.classList.toggle("chosen", row.dataset.key === key));
-    }
-    function row(e, key, g) {
-      const a = dest(e),
-        r = make("line", a);
-      r.dataset.key = key;
-      const block = make("branch", r);
-      block.onmouseenter = block.onfocusin = () => show(key, e);
-      if (g?.links.length) {
-        const inner = make("fold-inner", make("choices", ...g.links.map(dest)));
-        const fold = make("fold", inner);
-        fold.id = "options-" + key;
-        fold.setAttribute("inert", "");
-        const more = button("", () => {
-          const open = fold.hasAttribute("inert");
-          more.setAttribute("aria-expanded", String(open));
-          fold.toggleAttribute("inert", !open);
-          show(key, e);
-        });
-        more.setAttribute("aria-label", (en ? "Subcategories · " : "Υποκατηγορίες · ") + e.label);
-        more.setAttribute("aria-controls", fold.id);
-        more.setAttribute("aria-expanded", "false");
-        fold.addEventListener("keydown", (ev) => {
-          if (ev.key === "Escape") {
-            ev.preventDefault();
-            more.focus();
-            more.click();
-          }
-        });
-        r.append(more);
-        block.append(fold);
-      }
-      return block;
-    }
-    const col = (label, rows) => make("column", h("h2", {}, label), ...rows);
-    const group = (title, ids) =>
-      col(
-        title,
-        ids
-          .map((id) => groups.find((g) => g.id === id))
-          .filter(Boolean)
-          .map((g) => row(g.title, g.id, g)),
-      );
-    const products = button(en ? "Products" : "Προϊόντα", () => draw(0)),
-      rooms = button(en ? "Spaces" : "Χώροι", () => draw(1)),
-      info = button(en ? "More" : "Περισσότερα", () => draw(2));
-    close.setAttribute("aria-label", en ? "Close" : "Κλείσιμο");
-    const top = make("top", products, rooms, info, ...data.library.links.map(dest), close);
-    const bottom = make("below", dest(data.allProducts), ...data.showrooms.links.map(dest), dest(data.enquiry));
-    const panel = h(
-      "div",
-      {
-        id: panelId,
-        class: "menu-panel concept",
-        tabindex: "-1",
-        role: "dialog",
-        "aria-modal": "true",
-        "aria-label": en ? "Menu" : "Μενού",
-      },
-      make("inside", top, make("menu-search", search.root), body, bottom),
-    );
-    const first = ["tiles", "natural-materials", "parquet", "wall-panels", "shading", "kitchens", "wellness"];
-    const second = ["sanitary", "taps", "furniture", "mirrors", "enclosures", "accessories", "radiators"];
-    for (const g of groups) if (!first.includes(g.id) && !second.includes(g.id)) first.push(g.id);
-    let activeSection = 0;
-    function draw(i) {
-      activeSection = i;
-      last = null;
-      [products, rooms, info].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
-      if (i === 0)
-        list.replaceChildren(
-          group(en ? "Surfaces & fittings" : "Επιφάνειες & εξοπλισμός", first),
-          group(en ? "Bathroom & heating" : "Μπάνιο & θέρμανση", second),
-        );
-      if (i === 1)
-        list.replaceChildren(
-          col(
-            en ? "By space" : "Ανά χώρο",
-            data.spaces.links.map((e, j) => row(e, ["sanitary", "kitchens", "tiles", "shading"][j])),
-          ),
-          col("Showrooms", data.showrooms.links.map(dest)),
-        );
-      if (i === 2)
-        list.replaceChildren(
-          col(en ? "Explore" : "Ανακαλύψτε", data.library.links.map(dest)),
-          col("Showrooms", data.showrooms.links.map(dest)),
-        );
-      panel.scrollTop = 0;
-      show(
-        i === 1 ? "sanitary" : "tiles",
-        i === 1 ? data.spaces.links[0] : (groups.find((g) => g.id === "tiles")?.title ?? groups[0]?.title),
-      );
-    }
-    function resizeMenu() {
-      if (wide.matches && activeSection === 2) draw(0);
-      else if (wide.matches && selection) {
-        const key = last;
-        last = null;
-        show(key, selection);
-      }
-    }
-    wide.addEventListener("change", resizeMenu);
-    draw(0);
-    scrim.onclick = onClose;
-    panel.addEventListener("click", (ev) => {
-      if (ev.target instanceof Element && ev.target.closest("a") && !ev.defaultPrevented) onClose();
-    });
-    header.after(scrim, panel);
-    const removeLayer = escapeLayer(panel, onClose);
-    const entrance = setTimeout(() => panel.classList.add("open"), ENTRANCE_DELAY_MS);
-    // Touch opens the menu without activating the on-screen keyboard.
-    focusInside(panel, !wide.matches && !fromTouch ? search.input : panel);
-    d.body.classList.add("panel-open");
-    const onKeyDown = (event) => {
-      if (event.key === "Tab") trapTab(event, panel);
-    };
-    d.addEventListener("keydown", onKeyDown);
-
-    return {
-      returnFocusTo: "menu-toggle",
-      close() {
-        clearTimeout(entrance);
-        removeLayer();
-        d.removeEventListener("keydown", onKeyDown);
-        wide.removeEventListener("change", resizeMenu);
-        search.destroy();
-        scrim.remove();
-        panel.remove();
-        d.body.classList.remove("panel-open");
-      },
-    };
   }
 
   // ------------------------------------------------------------------------------------------------------------------
@@ -1806,77 +1643,8 @@
     phone.addEventListener("change", layout);
   }
 
-  function initFooter() {
-    const footer = d.querySelector("footer.footer");
-    const map = footer?.querySelector(".footer-sitemap");
-    const title = map?.querySelector("h2");
-    const groups = [...(map?.querySelectorAll(".footer-col") || [])];
-    if (!title || !groups.length || groups.some((g) => !g.querySelector(".kicker"))) return;
-    const en = LANG === "en";
-    const contact = h("div", { class: "footer-direct" });
-    // Match the localized showroom links to the pack's public contact directory.
-    const directory = config.contacts;
-    for (const link of map.querySelectorAll("a[href]")) {
-      const address = link.querySelector("small");
-      if (!address || !link.pathname.includes("/showrooms/")) continue;
-      const name = link.firstChild.textContent.trim();
-      const room = directory?.showrooms?.find((item) => item.showroom === name);
-      const email = room?.email || directory?.email;
-      contact.append(h("address", {},
-        h("a", { class: "room-name", href: link.href }, name),
-        h("span", {}, address.textContent),
-        (room?.phones || []).map((phone) => h("a", { href: phone.href }, phone.label)),
-        email && h("a", { href: email.href }, email.label),
-      ));
-    }
-    const intro = h("div", { class: "footer-intro" });
-    title.before(intro);
-    intro.append(title, contact);
-    const rows = groups.map((group, index) => {
-      const label = group.querySelector(".kicker");
-      const id = "afd-footer-" + index;
-      const content = h("div", { class: "footer-links" }, [...group.querySelectorAll("a")]);
-      const panel = h("div", { id, class: "footer-fold", inert: true }, content);
-      const button = h(
-        "button",
-        { type: "button", "aria-controls": id, "aria-expanded": "false" },
-        label.textContent,
-        h("i", { "aria-hidden": "true" }),
-      );
-      group.replaceChildren(button, panel);
-      return { button, panel };
-    });
-    function select(item) {
-      for (const row of rows) {
-        row.button.setAttribute("aria-expanded", String(item === row));
-        row.panel.toggleAttribute("inert", item !== row);
-      }
-    }
-    for (const row of rows) {
-      row.button.addEventListener("click", () => select(row.panel.hasAttribute("inert") ? row : null));
-      row.button.parentElement.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !row.panel.hasAttribute("inert")) {
-          event.preventDefault();
-          select(null);
-          row.button.focus();
-        }
-      });
-    }
-    const bottom = footer.querySelector(".footer-bottom");
-    if (bottom) {
-      const up = h("button", { type: "button", class: "footer-up" }, en ? "Back to top" : "Πάνω", h("i", { "aria-hidden": "true" }));
-      up.addEventListener("click", () => {
-        d.querySelector("header a[href], header button")?.focus({ preventScroll: true });
-        w.scrollTo({ top: 0, behavior: w.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-      });
-      bottom.append(up);
-    }
-    footer.classList.add("footer-index");
-  }
-
   function start() {
     initFrame();
-    initFooter();
     // Wait for the deferred family scripts to bind and restore their controls before moving either one.
     if (d.readyState === "complete") phoneActions();
     else w.addEventListener("DOMContentLoaded", phoneActions, { once: true });
