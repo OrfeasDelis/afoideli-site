@@ -1,354 +1,421 @@
-/* Enhance the collection already in the HTML. Each model table is the source
-   for filtering, lookup and the two separate part references in the enquiry. */
+/* Only the proposal's local review state. Nothing here posts to WordPress. */
 (() => {
-  "use strict";
-  const page = document.querySelector("main.nt");
-  const one = (selector, root = page) => root.querySelector(selector);
-  const all = (selector, root = page) => Array.from(root.querySelectorAll(selector));
-  const site = window.AFD;
-  const dialog = one("#quick");
-  const canOpen = typeof dialog.showModal === "function";
-  const plainClick = e => !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
-  const pending = one(".nt-intro").dataset.pending;
-
-  function guard(img) {
-    const frame = img.parentElement;
-    const message = document.createElement("span");
-    message.className = "ad-media__msg";
-    message.textContent = pending;
-    function update() {
-      const failed = img.complete && !img.naturalWidth;
-      img.hidden = failed;
-      frame.classList.toggle("ad-media--empty", failed);
-      if (failed) frame.append(message);
-      else message.remove();
+  const one = (q,root=document) => root.querySelector(q)
+  const all = (q,root=document) => [...root.querySelectorAll(q)]
+  const t = (el,en) => document.documentElement.lang === 'en' ? en : el
+  const menu = one('#menu-panel')
+  const panel = one('#s-tools')
+  const title = one('h2',panel)
+  const content = one('.s-panel',panel)
+  const full = one('#s-full')
+  const opening = one('.s-gallery')
+  const slides = all('figure',opening)
+  const primary = one('.s-view', opening)
+  let current = 0
+  opening.classList.add('is-on')
+  const show = n => {
+    current = (n+slides.length)%slides.length
+    slides.forEach((f,i)=>{
+      f.hidden = i !== current
+      if (i===current) one('img',f).loading='eager'
+    })
+    const cur = slides[current]
+    if (full.open) {
+      one('img',full).src = one('img',cur).src
+      one('img',full).alt = one('img',cur).alt
+      one('.s-line',full).textContent=one('.s-line',cur).textContent
     }
-    img.addEventListener("load", update);
-    img.addEventListener("error", update);
-    if (img.complete) update();
+    all('.s-index').forEach(x=>x.textContent=current+1)
+    one('.s-live').textContent=one('.s-line',cur).textContent
   }
-  for (const img of all(".nt-photo img, .nt-disc img, .nt-item img")) guard(img);
-  if (site?.saved?.store) {
-    for (const save of all('[data-afd="SaveToggle"]')) save.hidden = false;
+  show(0)
+  ;[full,opening].forEach(box=>{
+    let x,y,swiped = false
+    box.addEventListener('touchstart',e=>{
+      x=e.touches[0].clientX; y=e.touches[0].clientY; swiped=false
+    },{passive:true})
+    box.addEventListener('touchend',e=>{
+      const dx=x-e.changedTouches[0].clientX
+      swiped=Math.abs(dx)>50 && Math.abs(dx)>Math.abs(y-e.changedTouches[0].clientY)
+      if(swiped) show(current+(dx>0?1:-1))
+    },{passive:true})
+    box.addEventListener('click',e=>{
+      const step=e.target.closest('[data-step]')
+      if(step) {
+        show(current+Number(step.dataset.step))
+        if(box===opening) one('[data-step="'+step.dataset.step+'"]',slides[current]).focus({preventScroll:true})
+      } else if(e.target.closest('.s-view')&&!swiped) {full.showModal();show(current)}
+      swiped=false
+    })
+    box.addEventListener('keydown',e=>{
+      if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+      e.preventDefault()
+      const origin=e.target.closest('[data-step]')
+      show(current+(e.key==='ArrowRight'?1:-1))
+      if(box===opening)one(origin?'[data-step="'+origin.dataset.step+'"]':'.s-view',slides[current]).focus({preventScroll:true})
+    })
+  })
+  full.addEventListener('close',()=>one('.s-view',slides[current]).focus({preventScroll:true}))
+  ;[full,menu,panel].forEach(d=>{
+    one('[data-close]',d).onclick=()=>d.close()
+    d.addEventListener('click',e=>{
+      const rect=d.getBoundingClientRect()
+      if(e.target===d&&(e.clientX>rect.right||e.clientX<rect.left||e.clientY>rect.bottom||e.clientY<rect.top))d.close()
+    })
+  })
+  const trigger=one('#menu-toggle')
+  trigger.onclick=()=>{menu.showModal();trigger.setAttribute('aria-expanded','true')}
+  menu.addEventListener('close',()=>trigger.setAttribute('aria-expanded','false'))
+  all('.fm-tabs button').forEach(b=>b.onclick=()=>{
+    all('.fm-tabs button').forEach(x=>{
+      x.setAttribute('aria-pressed',x===b)
+      one('#'+x.getAttribute('aria-controls')).hidden=b!==x
+    })
+  })
+  const make=(tag,label='',cls='')=>{
+    const a=document.createElement(tag);a.textContent=label;a.className=cls;return a
   }
-  for (const overlay of all(".nt-gallery dialog, #quick")) {
-    one("[data-close]", overlay).addEventListener("click", () => overlay.close());
-    overlay.addEventListener("click", e => {
-      if (e.target !== overlay) return;
-      const rect = overlay.getBoundingClientRect();
-      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) overlay.close();
+  const open=name=>{
+    title.textContent=name; content.replaceChildren()
+    if(menu.open)menu.close()
+    if(!panel.open)panel.showModal()
+  }
+  const search=one('.hbtn--search')
+  search.setAttribute('aria-controls',panel.id)
+  search.onclick=()=>{
+    open(search.getAttribute('aria-label'))
+    const q=make('input'), list=make('div')
+    q.type='search';q.placeholder=t('Αναζήτηση στη συλλογή','Search this collection')
+    q.setAttribute('aria-label',q.placeholder);content.append(q,list);q.focus()
+    const clean=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
+    const items=all('.study h1,.study h2,.study h3,.study a[href*="/products/"],.study label').filter(x=>x.textContent.trim())
+    const run=()=>{
+      list.replaceChildren()
+      const lines=new Set()
+      items.forEach(el=>{
+        const text=el.textContent.replace(/\s+/g,' ').trim()
+        if(!clean(text).includes(clean(q.value))||lines.has(text)||lines.size>=20)return
+        lines.add(text)
+        const row=make('button',text,'s-row')
+        row.onclick=()=>{
+          panel.close()
+          if(el.matches('label'))el.click()
+          let target=el
+          while(target&&!target.getClientRects().length)target=target.parentElement
+          if(target){target.scrollIntoView({block:'center'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true})}
+        }
+        list.append(row)
+      })
+      if(!lines.size)list.append(make('p',t('Δεν βρέθηκε αποτέλεσμα.','No results.')))
+    }
+    q.oninput=run;run()
+  }
+  const state={save:new Map(),board:new Map()}
+  const saved=t('Λίστα επιλογών','Saved products')
+  const sync=()=>{
+    all('[data-action="save"],[data-action="board"]').forEach(button=>{
+      const active=state[button.dataset.action].has(button.dataset.item)
+      button.setAttribute('aria-pressed',active)
+      const mark=one('[data-icon]',button)
+      if(mark)mark.textContent=active?'✓':'+'
+      else if(button.dataset.action==='save'&&!button.children.length)button.textContent=button.textContent.replace(/^[+✓]/,active?'✓':'+')
+    })
+    all('.fm-saved [data-count],.fh-saved [data-count]').forEach(x=>{x.dataset.count=state.save.size;x.textContent=state.save.size})
+    one('.fh-saved').setAttribute('aria-label',saved+' ('+state.save.size+')')
+  }
+  sync()
+  window.addEventListener('study:selection',sync)
+  new MutationObserver(sync).observe(one('.study'),{attributes:true,subtree:true,attributeFilter:['data-item']})
+  const form=one('#enquiry form'), message=one('textarea',form)
+  const ask=(label,hint='')=>{
+    const type=/δείγμα|δειγμ|sample/i.test(hint+label)?'samples':/ραντεβού|appointment|showroom/i.test(hint+label)?'showroom':'info'
+    one('input[name=type][value='+type+']',form).checked=true
+    const lines=message.value.split('\n').filter(Boolean)
+    if(!lines.includes(label))lines.push(label)
+    message.value=lines.join('\n')
+    one('#enquiry').scrollIntoView({block:'start'})
+    message.focus({preventScroll:true})
+  }
+  const review=()=>{
+    open(t('Προεπισκόπηση αιτήματος','Enquiry preview'))
+    content.append(make('p',message.value||one('h1').textContent,'s-row'),make('p',t('Δεν στάλθηκε μήνυμα.','No message has been sent.')))
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();review()})
+  one('.s-preview',form).onclick=review
+  const view=kind=>{
+    open(kind==='board'?'Moodboard':saved)
+    const items=state[kind]
+    items.forEach((src,item)=>{
+      const row=make('div','','s-row')
+      if(src){const img=make('img');img.src=src;img.alt='';row.append(img)}
+      const remove=make('button','×')
+      remove.setAttribute('aria-label',t('Αφαίρεση','Remove')+' · '+item)
+      remove.onclick=()=>{items.delete(item);sync();view(kind);one('.s-close',panel).focus()}
+      row.append(make('span',item),remove);content.append(row)
+    })
+    if(!items.size)content.append(make('p',t('Δεν έχετε προσθέσει ακόμη επιλογές.','You haven’t added a selection yet.')))
+    if(items.size){
+      const enquire=make('button',t('Ρωτήστε για τις επιλογές','Ask about selections'),'s-link')
+      enquire.onclick=()=>{panel.close();ask([...items.keys()].join('\n'))}
+      content.append(enquire)
+    }
+    const change=make('button',kind==='board'?saved:'Moodboard','s-link')
+    change.onclick=()=>view(kind==='board'?'save':'board')
+    content.append(make('div'))
+    content.lastChild.append(change)
+  }
+  all('.fh-saved,.fm-saved').forEach(b=>b.onclick=()=>view('save'))
+  let timer
+  const alert=one('.s-alert')
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-action]')
+    if(!b||!b.closest('.study'))return
+    const {action,item,image}=b.dataset
+    if(!item)return
+    if(action==='enquire'){ask(item,b.textContent);return}
+    const items=state[action]
+    if(!items)return
+    const removing=items.has(item)
+    if(removing)items.delete(item)
+    else items.set(item,image)
+    sync()
+    if(action==='board'){view('board');return}
+    alert.textContent=removing?t('Αφαιρέθηκε','Removed'):t('Αποθηκεύτηκε','Saved')
+    const link=make('button',saved,'s-link')
+    link.onclick=()=>{alert.replaceChildren();view('save')}
+    alert.append(link)
+    clearTimeout(timer);timer=setTimeout(()=>alert.replaceChildren(),4000)
+  })
+})()
+
+;
+(() => {
+  'use strict';
+  const one = (q, root = document) => root.querySelector(q);
+  const all = (q, root = document) => Array.from(root.querySelectorAll(q));
+  const stage = one('.no-stage'), models = one('.no-models');
+  if (!stage || !models) return;
+
+  const filter = one('.no-search', models);
+  const controls = all('select, input', filter);
+  const fields = Object.fromEntries(controls.map(el => [el.name, el]));
+  const groups = all('.no-group', models);
+  const cards = all('.no-card', models);
+  const data = new Map();
+  const quick = one('.no-quick', models);
+  const ready = typeof quick.showModal === 'function';
+  const finishSelect = one('select', quick);
+  const copy = one('.no-copy', quick);
+  const copyLabel = copy.textContent;
+  const manual = one('textarea', quick);
+  const clean = s => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const gold = one('input[checked]', stage).value;
+  const choices = all('input[type="radio"]', stage);
+  const sync = () => window.dispatchEvent(new Event('study:selection'));
+
+  for (const card of cards) {
+    const link = one('.no-product', card);
+    const button = one('.no-open', card);
+    const rows = all('tbody tr', card).map(row => ({
+      id: row.dataset.finish,
+      name: row.cells[0].textContent,
+      code: row.cells[1].textContent,
+      picture: row.dataset.picture
+    }));
+    data.set(card, {
+      link, button, rows, url: link.getAttribute('href'),
+      label: button.textContent, name: one('h4', card).textContent,
+      initial: one('.no-ref', card).innerHTML,
+      reference: one('caption', card).textContent,
+      prefix: one('[data-item]', card).dataset.item.split(' · ').slice(0, 2).join(' · '),
+      body: one('[data-nobody]', card)?.textContent || '',
+      variant: rows[0]
     });
+    if (ready) {
+      button.hidden = false;
+      one('details', card).hidden = true;
+      button.addEventListener('click', () => show(card));
+    }
   }
 
-  // Native snapping keeps swipe available even without the gallery buttons.
-  const gallery = one(".nt-gallery");
-  const track = one(".nt-track");
-  const photos = all(".nt-photo");
-  const thumbs = all("[data-slide]");
-  const viewer = one(".nt-viewer");
-  const plate = one(".nt-plate");
-  let slide = 0;
-  let lastSlide = null;
-  let shown = null;
-  function show(index, move = true) {
-    slide = (index + photos.length) % photos.length;
-    const current = photos[slide];
-    const label = thumbs[slide].getAttribute("aria-label");
-    if (move) track.scrollLeft = track.clientWidth * slide;
-    photos.forEach((photo, i) => {
-      photo.tabIndex = i === slide ? 0 : -1;
-      thumbs[i].setAttribute("aria-current", String(i === slide));
-    });
-    if (lastSlide !== slide) {
-      for (const title of all(".nt-subject")) title.textContent = label;
-      for (const counter of all(".nt-arrows span")) {
-        counter.textContent = [slide + 1, photos.length].map(n => String(n).padStart(2, "0")).join(" / ");
-        counter.setAttribute("aria-label", label + " · " + counter.textContent);
+  const pilot = cards.find(card => data.get(card).url === one('.no-article', stage).getAttribute('href').split('?')[0]);
+  const example = data.get(pilot);
+  const urlFor = (item, variant) => item.url + '?fin=' + encodeURIComponent(variant.id);
+  const article = (item, variant) => variant.code + (item.body ? ' + ' + item.body : '');
+  function bind(root, item, variant) {
+    for (const btn of all('[data-action]', root)) {
+      btn.dataset.item = [item.prefix, variant.name, article(item, variant)].join(' · ');
+      if (btn.dataset.action !== 'enquire') {
+        if (variant.picture) btn.dataset.image = variant.picture;
+        else delete btn.dataset.image;
       }
-      lastSlide = slide;
-    }
-    if (viewer.open && shown !== current) {
-      const image = one("img", current).cloneNode();
-      image.loading = "eager";
-      image.hidden = false;
-      plate.replaceChildren(image);
-      guard(image);
-      shown = current;
     }
   }
-  for (const arrows of all(".nt-arrows, .nt-thumbs")) arrows.hidden = false;
-  for (const button of all("[data-step]")) button.addEventListener("click", () => show(slide + Number(button.dataset.step)));
-  thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => show(i)));
-  if (canOpen) photos.forEach((photo, i) => photo.addEventListener("click", event => {
-    if (!plainClick(event)) return;
-    event.preventDefault();
-    viewer.showModal();
-    show(i);
-  }));
-  gallery.addEventListener("keydown", event => {
-    if (event.altKey || event.metaKey || event.ctrlKey) return;
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    event.preventDefault();
-    show(slide + (event.key === "ArrowRight" ? 1 : -1));
-    if (track.contains(event.target)) photos[slide].focus({ preventScroll: true });
-    if (thumbs.includes(event.target)) thumbs[slide].focus({ preventScroll: true });
+  function display(root, item, variant) {
+    const image = one('img', root);
+    const pictured = variant.picture ? variant : item.rows[0];
+    if (image.getAttribute('src') !== pictured.picture) image.setAttribute('src', pictured.picture);
+    image.alt = item.name + ' · ' + pictured.name;
+    const caption = one('figcaption', root);
+    if (caption) caption.hidden = !!variant.picture;
+  }
+  function renderExample(id) {
+    const choice = example.rows.find(r => r.id === id);
+    choices.find(input => input.value === id).checked = true;
+    display(one('.no-display', stage), example, choice);
+    one('.no-current', stage).textContent = choice.name;
+    one('dd', stage).textContent = choice.code;
+    one('.no-article', stage).href = urlFor(example, choice);
+    bind(stage, example, choice);
+  }
+  for (const input of choices) input.addEventListener('change', () => renderExample(input.value));
+  one('fieldset', stage).hidden = false;
+  one('.no-see', stage).addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    fields.fin.value = choices.find(input => input.checked).value;
+    refresh();
   });
-  track.addEventListener("scroll", () => {
-    const index = Math.round(track.scrollLeft / track.clientWidth);
-    if (index !== slide && !viewer.open) show(index, false);
-  }, { passive: true });
-  new ResizeObserver(() => show(slide)).observe(track);
-  plate.addEventListener("click", () => viewer.close());
-  viewer.addEventListener("close", () => {
-    plate.replaceChildren();
-    shown = null;
-    photos[slide].focus({ preventScroll: true });
-  });
-  show(0);
 
-  const search = one(".nt-search input");
-  const filters = all(".nt-filters select");
-  const metal = one('[name="finish"]');
-  const radios = all(".nt-metals input");
-  const labels = new Map(radios.map(r => [r.value, r.parentElement]));
-  const status = one(".nt-state p");
-  const clear = one(".nt-clear");
-  const groups = all(".nt-group");
-  const clean = value => value.toUpperCase().replace(/[\s.+\-/]/g, "");
-  const state = new Map();
-  const expanded = new Set();
-  const readName = label => one(".nt-alias", label)?.textContent || "";
-  const currentLabel = () => { one(".nt-metal").textContent = readName(labels.get(metal.value)); };
-  const pick = label => one(".nt-metal").textContent = readName(label);
-  for (const radio of radios) {
-    const label = radio.parentElement;
-    label.hidden = radio.hidden = false;
-    one(".nt-alias", label)?.classList.add("ad-sr");
-    label.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") pick(label); });
-    label.addEventListener("pointerleave", currentLabel);
-    radio.addEventListener("change", () => {
-      metal.value = radio.value;
+  function selectCard(card, item, variant, chosen) {
+    item.variant = variant;
+    item.link.href = chosen ? urlFor(item, variant) : item.url;
+    const ref = one('.no-ref', card);
+    if (chosen) ref.textContent = article(item, variant);
+    else ref.innerHTML = item.initial;
+    one('.no-open', card).textContent = chosen ? variant.name : item.label;
+    one('.no-open', card).setAttribute('aria-label', item.name + ' · ' + one('.no-open', card).textContent);
+    display(card, item, variant);
+    bind(card, item, variant);
+  }
+
+  // Group limits apply after filtering so a match can never hide behind 32 unrelated cards.
+  function limit(group, expanded) {
+    const matches = all('.no-card', group).filter(card => !card.hasAttribute('data-miss'));
+    const count = matches.length;
+    const more = one('.no-more', group);
+    more.hidden = count <= 8;
+    more.setAttribute('aria-expanded', String(expanded));
+    more.textContent = expanded ? models.dataset.less : models.dataset.all + ' (' + count + ')';
+    group.hidden = !count;
+    one('h3 span', group).textContent = count;
+    matches.forEach((card, i) => { card.hidden = !expanded && i >= 8; });
+    return count;
+  }
+  for (const group of groups) {
+    const more = one('.no-more', group);
+    more.addEventListener('click', () => {
+      const expand = more.getAttribute('aria-expanded') !== 'true';
+      limit(group, expand);
+      if (expand) all('.no-card:not([hidden]) a', group)[8]?.focus();
+      else more.focus();
+    });
+  }
+  const parse = () => Object.fromEntries(controls.map(el => [el.name, el.name === 'cod' ? clean(el.value) : el.value]));
+  function refresh(push = true) {
+    const state = parse();
+    if (push) {
+      const url = new URL(location.href);
+      for (const [k,v] of Object.entries(state)) v ? url.searchParams.set(k,v) : url.searchParams.delete(k);
+      if (url.href !== location.href) {
+        try {
+          if (document.activeElement === fields.cod) history.replaceState(null, '', url.href);
+          else history.pushState(null, '', url.href);
+        } catch { /* A local file preview may restrict history. */ }
+      }
+    }
+    for (const card of cards) {
+      const item = data.get(card);
+      const same = ['typ','mnt','prj'].every(k => !state[k] || state[k] === card.dataset[k]);
+      const byFinish = item.rows.filter(row => !state.fin || row.id === state.fin);
+      const match = byFinish.filter(row => clean(article(item,row)).includes(state.cod));
+      const found = same && match.length > 0;
+      card.toggleAttribute('data-miss', !found);
+      card.hidden = !found;
+      if (found) {
+        const picked = !!state.fin || (state.cod && match.length === 1);
+        selectCard(card, item, picked ? match[0] : item.rows[0], picked);
+      }
+    }
+    const count = groups.reduce((n, group) => n + limit(group, false), 0);
+    one('.no-count', models).textContent = count + ' ' + (count === 1 ? models.dataset.one : models.dataset.many);
+    one('.no-count', models).hidden = count === 0;
+    one('.no-miss', models).hidden = count !== 0;
+    sync();
+  }
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    for (const el of controls) {
+      el.value = params.get(el.name) || '';
+      if (el.selectedIndex === -1) el.value = '';
+    }
+    renderExample(fields.fin.value || gold);
+    refresh(false);
+  }
+  for (const el of controls) {
+    el.addEventListener(el === fields.cod ? 'input' : 'change', () => {
+      if (el === fields.fin) renderExample(el.value || gold);
       refresh();
     });
   }
-  one(".nt-search").hidden = one(".nt-filters").hidden = false;
-  page.classList.add("nt-ready");
-  const groupItems = new Map();
-  for (const group of groups) {
-    const items = all(".nt-item", group);
-    const more = one(".nt-more", group);
-    groupItems.set(group, items);
-    for (const item of items) {
-      const name = one("h4 a", item).textContent;
-      const built = one(".nt-built span", item)?.textContent || "";
-      const options = all("tbody tr", item).map(row => ({
-        id: row.dataset.finish, name: one("th", row).textContent, code: one("td", row).textContent
-      }));
-      state.set(item, { name, built, options, chosen: null, match: true });
-      const quick = one(".nt-quick", item);
-      if (canOpen) {
-        quick.hidden = false;
-        one("details", item).hidden = true;
-        quick.addEventListener("click", () => openModel(item));
-      }
-    }
-    more.addEventListener("click", () => {
-      const wasOpen = expanded.has(group);
-      if (wasOpen) expanded.delete(group);
-      else expanded.add(group);
-      drawGroup(group);
-      if (wasOpen) {
-        one("h3", group).scrollIntoView();
-        one("li:not([hidden]) h4 a", group).focus({ preventScroll: true });
-      } else {
-        const firstNew = items.filter(item => state.get(item).match)[8];
-        one("h4 a", firstNew)?.focus({ preventScroll: true });
-        firstNew?.scrollIntoView({ block: "nearest" });
-      }
-    });
-  }
-
-  function drawGroup(group) {
-    const opened = expanded.has(group);
-    const more = one(".nt-more", group);
-    let count = 0;
-    for (const item of groupItems.get(group)) {
-      const rec = state.get(item);
-      if (rec.match) count++;
-      item.hidden = !rec.match || (!opened && count > 8);
-      const ref = one(".nt-match", item);
-      ref.hidden = !rec.chosen;
-      one(".nt-default", item).hidden = !!rec.chosen;
-      ref.textContent = rec.chosen?.code || "";
-    }
-    group.hidden = !count;
-    one("h3 span", group).textContent = count;
-    more.hidden = count <= 8;
-    more.setAttribute("aria-expanded", String(opened));
-    one(".nt-show span", more).textContent = count;
-    return count;
-  }
-
-  function writeURL() {
-    const address = new URL(location.href);
-    for (const control of [...filters, search]) {
-      if (control.value) address.searchParams.set(control.name, control.value);
-      else address.searchParams.delete(control.name);
-    }
-    if (address.hash.startsWith("#fantini-") && document.getElementById(address.hash.slice(1))?.hidden) address.hash = "products";
-    history.replaceState(history.state, "", address);
-    for (const link of document.querySelectorAll(".fb-footer-lang a[lang]")) {
-      link.href = (link.lang === "en" ? "en.html" : "./") + address.search + address.hash;
-    }
-  }
-
-  function refresh(reset = true) {
-    if (reset) expanded.clear();
-    const ref = clean(search.value.trim());
-    const filtered = filters.some(f => f.value) || !!search.value;
-    labels.get(metal.value).querySelector("input").checked = true;
-    currentLabel();
-    for (const [item, rec] of state) {
-      const matches = rec.options.filter(f => !metal.value || f.id === metal.value);
-      // The reference on a finish row can describe just the external piece.
-      // Keep the included piece from the record when matching a complete set.
-      const byRef = f => clean(f.code + rec.built).includes(ref);
-      const byName = clean(rec.name).includes(ref);
-      const match = matches.find(byRef);
-      rec.match = !!matches.length && (byName || !!match) &&
-        filters.every(f => !f.value || f === metal || item.dataset[f.name] === f.value);
-      rec.chosen = metal.value ? matches[0] : (!byName && match ? match : null);
-    }
-    const count = groups.reduce((n, group) => n + drawGroup(group), 0);
-    for (const node of all(".nt-total")) node.textContent = count;
-    one(".nt-count").textContent = filtered ? count + " " + (count === 1 ? status.dataset.one : status.dataset.many) : "";
-    one(".nt-chrome").hidden = !count;
-    one(".nt-empty").hidden = count > 0;
-    clear.hidden = !filtered;
-    writeURL();
-  }
-  function restore() {
-    const url = new URL(location.href);
-    for (const f of filters) {
-      const value = url.searchParams.get(f.name);
-      f.value = Array.from(f.options).some(option => option.value === value) ? value : "";
-    }
-    search.value = url.searchParams.get(search.name) || "";
-    expanded.clear();
-    const target = document.getElementById(location.hash.slice(1));
-    if (state.has(target)) expanded.add(target.closest(".nt-group"));
-    refresh(false);
-  }
-  clear.addEventListener("click", () => {
-    for (const control of [...filters, search]) control.value = "";
+  one('button', filter).addEventListener('click', () => {
+    controls.forEach(el => { el.value = ''; });
+    renderExample(gold);
     refresh();
-    filters[0].focus({ preventScroll: true });
+    fields.cod.focus({preventScroll:true});
   });
-  for (const control of filters) control.addEventListener("change", () => refresh());
-  search.addEventListener("input", () => refresh());
-  window.addEventListener("popstate", restore);
-  window.addEventListener("pageshow", e => { if (e.persisted) restore(); });
-  restore();
+  window.addEventListener('popstate', restore);
 
-  // The chooser only contains finishes listed in this model's own table.
-  // Browsing another finish here leaves the collection filters untouched.
-  const variant = one('[name="variant"]', dialog);
-  const modelLink = one(".nt-product", dialog);
-  const picture = one(".nt-qmedia .ad-media", dialog);
-  const meta = one(".nt-meta", dialog);
-  const [outside, inside] = all(".nt-codes > div", dialog);
-  const done = one(".nt-done", dialog);
-  const manual = one(".nt-manual", dialog);
+  // The dialog keeps its own finish, leaving search and the other model choices intact.
   let current;
-  let previous;
-  let line;
-  let requested;
-  let following = false;
-  let timer;
-
-  function openModel(item) {
-    previous = one(".nt-quick", item);
-    current = state.get(item);
-    const photo = one(".ad-media img", item).cloneNode();
-    photo.hidden = false;
-    photo.loading = "eager";
-    picture.replaceChildren(photo);
-    guard(photo);
-    one("#quick-title").textContent = one(".nt-type", item).textContent;
-    modelLink.href = one("h4 a", item).href;
-    modelLink.textContent = current.name;
-    meta.replaceChildren(...all(".nt-projection, .nt-waste, .nt-design", item).map(node => node.cloneNode(true)));
-    one("dt", outside).textContent = one("thead th:last-child", item).textContent;
-    inside.hidden = !current.built;
-    one("dd", inside).textContent = current.built;
-    variant.replaceChildren(...current.options.map(f => new Option(f.name, f.id)));
-    variant.value = (current.chosen || current.options[0]).id;
-    showVariant();
-    dialog.showModal();
-    dialog.scrollTop = 0;
+  function paint() {
+    const item = data.get(current);
+    const variant = item.rows[finishSelect.selectedIndex];
+    const target = one('.no-quicklink', quick);
+    target.href = urlFor(item, variant);
+    target.textContent = target.dataset.go + " " + one("h4 span", current).textContent;
+    one('.no-order span', quick).textContent = one('thead th:last-child', current).textContent;
+    one('.no-order strong', quick).textContent = variant.code;
+    display(quick, item, variant);
+    bind(quick, item, variant);
+    copy.textContent = copyLabel;
+    manual.parentElement.hidden = true;
+    sync();
   }
-  function showVariant() {
-    const chosen = current.options.find(f => f.id === variant.value);
-    const swatch = one("img", labels.get(chosen.id)).cloneNode();
-    swatch.hidden = false;
-    one(".nt-pickimg").replaceChildren(swatch);
-    guard(swatch);
-    one("dd", outside).textContent = chosen.code;
-    const codes = [chosen.code, current.built].filter(Boolean).join(" + ");
-    requested = chosen.name + " · " + codes;
-    line = ["Fantini", "Nostromo", one("#quick-title").textContent, one(".nt-projection", meta)?.textContent,
-      one(".nt-waste", meta)?.textContent, requested].filter(Boolean).join(" · ");
-    done.hidden = manual.hidden = true;
-    clearTimeout(timer);
+  function show(card) {
+    current = card;
+    const item = data.get(current);
+    one('#no-title', quick).textContent = item.name;
+    one('.no-meta', quick).replaceChildren(one('dl', current).cloneNode(true));
+    one('figure', quick).replaceChildren(...Array.from(one('figure', current).children, node => node.cloneNode(true)));
+    finishSelect.replaceChildren(...item.rows.map(row => new Option(row.name, row.id)));
+    finishSelect.value = item.variant.id;
+    paint();
+    quick.showModal();
+    quick.scrollTop = 0;
   }
-  variant.addEventListener("change", showVariant);
-  dialog.addEventListener("close", () => {
-    if (!following) previous.focus({ preventScroll: true });
-    following = false;
+  finishSelect.addEventListener('change', paint);
+  one('.no-close', quick).addEventListener('click', () => quick.close());
+  quick.addEventListener('click', e => {
+    if (e.target.closest('[data-action]:not([data-action="save"])')) quick.close();
+    if (e.target === quick) {
+      const {top,right,bottom,left} = quick.getBoundingClientRect();
+      if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) quick.close();
+    }
   });
-  one(".nt-copy").addEventListener("click", async () => {
-    const text = line;
-    done.hidden = manual.hidden = true;
-    clearTimeout(timer);
+  copy.addEventListener('click', async () => {
+    const text = [one('[data-item]', quick).dataset.item, ...all('.no-meta dl div', quick).map(el => Array.from(el.children, d => d.textContent).join(' · '))].join('\n');
     try {
       await navigator.clipboard.writeText(text);
-      if (text !== line || !dialog.open) return;
-      done.hidden = false;
-      timer = setTimeout(() => { done.hidden = true; }, 2500);
+      copy.textContent = copy.dataset.done;
     } catch {
-      if (text !== line || !dialog.open) return;
-      manual.hidden = false;
-      const field = one("textarea", manual);
-      field.value = text;
-      field.focus();
-      field.select();
+      manual.parentElement.hidden = false;
+      manual.value = text;
+      manual.focus();
+      manual.select();
     }
   });
-
-  // Attach only known product paths. Put the exact requested references in
-  // the visitor's editable message. Never replace a draft or send the form.
-  function enquire(text, context = []) {
-    const field = one('#enquiry textarea[name="message"]');
-    site?.enquiry?.prefill({ type: "info", context, focus: true });
-    if (!text || field.value.split("\n").includes(text)) return;
-    field.value = field.value ? field.value + "\n" + text : text;
-    field.dispatchEvent(new Event("input", { bubbles: true }));
-  }
-  one(".nt-qactions a").addEventListener("click", event => {
-    if (!plainClick(event)) return;
-    following = true;
-    dialog.close();
-    enquire(line, [{
-      id: "choice:" + current.name + "-" + variant.value, label: requested,
-      href: modelLink.pathname.replace(/\/$/, "")
-    }]);
-  });
-  for (const link of all("[data-file]")) {
-    link.addEventListener("click", event => {
-      if (plainClick(event)) enquire("Fantini · Nostromo · " + link.dataset.file + " (PDF)");
-    });
-  }
-  one(".nt-ask").addEventListener("click", event => {
-    if (plainClick(event) && metal.value) enquire("Fantini · Nostromo · " + readName(labels.get(metal.value)));
-  });
+  restore();
+  filter.hidden = false;
+  models.classList.add('no-ready');
+  stage.classList.add('no-ready');
 })();
