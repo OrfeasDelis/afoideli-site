@@ -25,17 +25,19 @@ const AFOIDELI_SHADECOLL_PRODUCTS = 24;
 
 /**
  * What each picture of the page asks for (D-121): the `sizes` of each slot, what the sheet draws it at for each width of
- * the screen, measured in Chrome from 320 to 1920 px on mutina-emisferi (docs/locks/shading-collection.md, part 4).
+ * the screen, measured in Chrome at 320, 390, 760, 761, 1050, 1051, 1440, 1560 and 1920 px on mutina-emisferi
+ * (docs/locks/shading-collection.md, part 4).
  *
  * @return array<string, string>
  */
 function afoideli_shadecoll_sizes() {
 	return array(
-		'gallery' => '(max-width: 760px) 100vw, (max-width: 1560px) 54vw, 840px',
-		'pair'    => '(max-width: 760px) calc(50vw - 26px), (max-width: 1050px) calc(31vw - 18px), (max-width: 1840px) 30vw, 560px',
-		'chip'    => '(max-width: 760px) calc(33vw - 22px), (max-width: 1050px) calc(12vw - 10px), (max-width: 1840px) 9vw, 170px',
-		'portrait' => '(max-width: 760px) 77vw, (max-width: 1050px) 26vw, 21vw',
-		'wide'    => '(max-width: 760px) 100vw, 63vw',
+		'gallery'  => '(max-width: 760px) 100vw, 54vw',
+		'pair'     => '(max-width: 760px) 46vw, (max-width: 1050px) 28vw, 30vw',
+		'chip'     => '(max-width: 760px) 29vw, (max-width: 1050px) 10vw, 9vw',
+		// The pattern's two slots, from the sheet's rules (no pilot shows a pattern yet, so not measured).
+		'portrait' => '(max-width: 760px) 77vw, (max-width: 1050px) 26vw, 22vw',
+		'wide'     => '(max-width: 760px) 100vw, 63vw',
 	);
 }
 

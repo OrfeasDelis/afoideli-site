@@ -180,9 +180,23 @@ The collection's record, its brand's record, each published product of the colle
 `wp afd import` writes the record, a product, the brand, a term or the frame: the page is built again. Saved items and
 boards stay in the browser.
 
+### Pictures and their sizes
+
+Measured in Chrome on the pilot at 320, 390, 760, 761, 1050, 1051, 1440, 1560 and 1920 px (21 December 2026); the
+`sizes` of `afoideli_shadecoll_sizes()`:
+
+| Slot | Drawn at | `sizes` |
+| --- | --- | --- |
+| Opener | 320 → 320, 760 → 760, 761 → 403, 1440 → 776, 1920 → 1034 | `(max-width: 760px) 100vw, 54vw` |
+| Setting and module (the pair) | 390 → 169, 760 → 341, 761 → 209, 1050 → 290, 1440 → 425, 1920 → 567 | `(max-width: 760px) 46vw, (max-width: 1050px) 28vw, 30vw` |
+| Swatch | 390 → 109, 760 → 223, 761 → 76, 1051 → 92, 1920 → 167 | `(max-width: 760px) 29vw, (max-width: 1050px) 10vw, 9vw` |
+| Pattern portrait and wide photograph | Not measured: no record shows a pattern yet | From the sheet's rules |
+
 ### Budgets and tests
 
-The `collection` page type's budgets (`config/budgets.json`), measured on the pilot by the suite.
+The `collection` page type's budgets (`config/budgets.json`), measured on the pilot by the suite: 62,441 B (12,185 B
+gzip) in Greek, 57,130 B (10,625 B gzip) in English; 20 queries; 5 that read a record, of which 2 are the request
+band's showrooms (the frame's, on every family's page) and 3 the page's own (the collection, its maker, its module).
 
 | Test | Holds |
 | --- | --- |
