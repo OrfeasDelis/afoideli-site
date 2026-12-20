@@ -59,6 +59,7 @@ All 1,247 records have the status `review` today. Publishing a record is a chang
 | Option `afd_redirects` | The list of `content/site/redirects.json`, with the file's hash | |
 | Option `afd_site` | `content/site/navigation.json`, `settings.json` and `synonyms.json`, whole, with their hash (D-116) | |
 | Table `{prefix}afd_search` | The search: one row per published brand, collection and product and language (below, "The search table") | |
+| Tables `{prefix}afd_moodboards`, `{prefix}afd_moodboard_choices` | The Moodboards index: one entry per collection shown under a brand and language, with its choices (below, "The Moodboards index") | |
 
 A post carries the record's name as its title, its summary as its excerpt, and its intro and facts as plain content,
 so search and feeds work without the theme. It also carries this meta:
@@ -129,6 +130,13 @@ the category names, the synonyms, the engine's revision), beside the build in us
 - **`GET /wp-json/afd/v1/search?lang=…&q=…`** answers the fields: the first eight and the count, public, at most 48.
 - **The results page** (the theme's `inc/search.php`) prints each group's first 24 in the first HTML and a plain link to
   its next page.
+
+## The Moodboards index
+
+`wp afd import` also prepares the data of the boards (D-140): one entry for every collection shown under a brand, in
+each language, with its visual choices, in `{prefix}afd_moodboards` and `{prefix}afd_moodboard_choices`, built and
+published like the search table (option `afd_moodboards_state`), read by `GET /wp-json/afd/v1/moodboards`. The rule,
+which choices are exact configurations, the route and the checks are in [`docs/moodboards.md`](moodboards.md).
 
 ## How a family is built
 

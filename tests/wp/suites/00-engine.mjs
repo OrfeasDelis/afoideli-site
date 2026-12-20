@@ -16,8 +16,11 @@ const TEST_ADDRESSES = [
   ["/products/zz-test-sani-onda-bath", "/categories/sanitary"],
   ["/collections/zz-test-sani-onda", "/categories/sanitary"],
   ["/brands/zz-test-sani", "/categories/sanitary"],
+  ["/brands/zz-test-directory", "/brands"],
   ["/collections/zz-test-sanicol-aria", "/categories/sanitary"],
   ["/products/zz-test-search-zqxv9001", "/search"],
+  ["/collections/zz-test-mb-new", "/moodboards"],
+  ["/collections/zz-test-mb-twin", "/moodboards"],
   ...Array.from({ length: SANCOL_TEST_PRODUCTS }, (_, i) => [`/products/zz-test-sanicol-aria-${String(i + 1).padStart(2, "0")}`, "/categories/sanitary"]),
 ];
 

@@ -30,6 +30,7 @@ final class Afoideli_Frame_Builder {
 		'contact'     => '/contact',
 		'enquiry'     => '/contact#enquiry',
 		'credits'     => '/credits',
+		'moodboards'  => '/moodboards',
 	);
 
 	/** @var Afoideli_Listing_Source */
@@ -113,19 +114,20 @@ final class Afoideli_Frame_Builder {
 
 	/**
 	 * The categories and sub-categories the import wrote from content/taxonomy/categories.json, in the tree's order:
-	 * id → { order, labels by language, subs: [ id, … ] }.
+	 * id → { labels by language, subs: { sub → labels by language }, short: { sub → short names by language } (D-095) }.
 	 *
 	 * @return array
 	 */
 	public static function categories(): array {
 		global $wpdb;
 		$rows = $wpdb->get_results(
-			"SELECT t.name, u.meta_value AS uid, l.meta_value AS lang, o.meta_value AS ord
+			"SELECT t.name, u.meta_value AS uid, l.meta_value AS lang, o.meta_value AS ord, s.meta_value AS short
 			 FROM {$wpdb->terms} t
 			 JOIN {$wpdb->term_taxonomy} x ON x.term_id = t.term_id AND x.taxonomy = 'afd_category'
 			 JOIN {$wpdb->termmeta} u ON u.term_id = t.term_id AND u.meta_key = '_afd_uid'
 			 JOIN {$wpdb->termmeta} l ON l.term_id = t.term_id AND l.meta_key = '_afd_lang'
 			 LEFT JOIN {$wpdb->termmeta} o ON o.term_id = t.term_id AND o.meta_key = '_afd_order'
+			 LEFT JOIN {$wpdb->termmeta} s ON s.term_id = t.term_id AND s.meta_key = '_afd_short'
 			 ORDER BY CAST(o.meta_value AS UNSIGNED), u.meta_value, l.meta_value"
 		);
 		$tree = array();
@@ -141,6 +143,9 @@ final class Afoideli_Frame_Builder {
 			$parent = substr( $uid, 0, $at );
 			$sub    = substr( $uid, $at + 1 );
 			$tree[ $parent ]['subs'][ $sub ][ (string) $row->lang ] = $name;
+			if ( is_string( $row->short ) && '' !== $row->short ) {
+				$tree[ $parent ]['short'][ $sub ][ (string) $row->lang ] = $row->short;
+			}
 		}
 		return array_filter(
 			$tree,
@@ -233,6 +238,34 @@ final class Afoideli_Frame_Builder {
 		$order = array_values( array_unique( array_merge( $named, array_keys( $tree ) ) ) );
 		$pages = array_map( 'strval', (array) ( $frame['subPages'] ?? array() ) );
 
+		// What is published in the language, by category and by category and sub-category (D-131): a category that holds
+		// nothing goes under the menu's «More categories» and leads to its enquiry; a feel is listed while its look holds
+		// something, and shows the card of its first published collection whose rights are cleared.
+		$holds   = array();
+		$by_look = array();
+		$where   = array();
+		foreach ( $this->source->records( 'collection' ) as $uid => $record ) {
+			$category      = (string) ( $record['category'] ?? '' );
+			$where[ $uid ] = $category;
+			if ( '' === $category || ! $this->source->published( 'collection', $uid, $lang ) ) {
+				continue;
+			}
+			$holds[ $category ] = true;
+			$sub                = is_string( $record['sub'] ?? null ) ? $record['sub'] : '';
+			if ( '' !== $sub ) {
+				$by_look[ $category . '/' . $sub ][] = $record;
+			}
+		}
+		foreach ( $this->source->records( 'product' ) as $uid => $record ) {
+			if ( ! $this->source->published( 'product', $uid, $lang ) ) {
+				continue;
+			}
+			$category = is_string( $record['category'] ?? null ) && '' !== $record['category'] ? $record['category'] : ( $where[ (string) ( $record['collection'] ?? '' ) ] ?? '' );
+			if ( '' !== $category ) {
+				$holds[ $category ] = true;
+			}
+		}
+
 		$categories = array();
 		foreach ( $order as $id ) {
 			$subs = array();
@@ -252,6 +285,7 @@ final class Afoideli_Frame_Builder {
 				'label' => (string) ( $tree[ $id ]['labels'][ $lang ] ?? $id ),
 				'href'  => self::path( '/categories/' . $id, $lang ),
 				'subs'  => $subs,
+				'holds' => isset( $holds[ $id ] ),
 			);
 		}
 
@@ -303,6 +337,19 @@ final class Afoideli_Frame_Builder {
 					);
 				}
 			}
+			// The footer's showrooms (D-131): the record's email, map link and hours too, each left out when absent.
+			$hours = array();
+			foreach ( (array) ( $record['hours'] ?? array() ) as $row ) {
+				$days = is_array( $row ) ? self::text( $row['days'] ?? '', $lang ) : '';
+				$time = is_array( $row ) ? self::text( $row['time'] ?? '', $lang ) : '';
+				if ( '' !== $days && '' !== $time ) {
+					$hours[] = array(
+						'days' => $days,
+						'time' => $time,
+					);
+				}
+			}
+			$maps        = is_string( $record['maps'] ?? null ) && preg_match( '#^https://#', $record['maps'] ) ? $record['maps'] : '';
 			$showrooms[] = array(
 				'id'      => $uid,
 				'order'   => (int) ( $record['order'] ?? 0 ),
@@ -310,6 +357,9 @@ final class Afoideli_Frame_Builder {
 				'address' => $address,
 				'href'    => self::path( '/showrooms/' . (string) ( $record['slug'] ?? $uid ), $lang ),
 				'phones'  => $phones,
+				'email'   => is_string( $record['email'] ?? null ) && is_email( $record['email'] ) ? $record['email'] : '',
+				'maps'    => $maps,
+				'hours'   => $hours,
 			);
 		}
 		usort(
@@ -339,6 +389,57 @@ final class Afoideli_Frame_Builder {
 				$library[] = $link;
 			}
 		}
+		// The v2 menu (D-131): its tabs' words, its ways in by feel, its side links.
+		$word = static function ( $entry ) use ( $lang ): array {
+			if ( is_array( $entry['label'] ?? null ) ) {
+				return array( 'text' => self::text( $entry['label'], $lang ) );
+			}
+			return array( 'words' => (string) ( $entry['words'] ?? '' ) );
+		};
+		$tabs = array();
+		foreach ( array( 'category', 'feel', 'more' ) as $tab ) {
+			if ( is_array( $menu['tabs'][ $tab ] ?? null ) ) {
+				$tabs[ $tab ] = $word( $menu['tabs'][ $tab ] );
+			}
+		}
+		$feel = array();
+		foreach ( (array) ( $menu['feel'] ?? array() ) as $entry ) {
+			$category = (string) ( $entry['category'] ?? '' );
+			$sub      = (string) ( $entry['sub'] ?? '' );
+			$labels   = $tree[ $category ]['subs'][ $sub ] ?? null;
+			$records  = $by_look[ $category . '/' . $sub ] ?? array();
+			if ( null === $labels || array() === $records ) {
+				continue;
+			}
+			$short = (string) ( $tree[ $category ]['short'][ $sub ][ $lang ] ?? '' );
+			usort( $records, array( self::class, 'by_order' ) );
+			$picture = null;
+			foreach ( $records as $record ) {
+				if ( 'cleared' === ( $record['media']['card']['rights'] ?? '' ) && null !== self::card( $record, $lang ) ) {
+					$picture = (string) $record['media']['card']['src'];
+					break;
+				}
+			}
+			$feel[] = array(
+				'id'      => $category . '-' . $sub,
+				'label'   => '' !== $short ? $short : (string) ( $labels[ $lang ] ?? $sub ),
+				'href'    => self::path( '/categories/' . $category . '/' . $sub, $lang ),
+				'picture' => $picture,
+				'count'   => count( $records ),
+			);
+		}
+		$side = array();
+		foreach ( (array) ( $menu['side'] ?? array() ) as $entry ) {
+			if ( ! empty( $entry['saved'] ) ) {
+				$side[] = array( 'kind' => 'saved' ) + $word( $entry );
+			} elseif ( isset( self::PAGES[ (string) ( $entry['page'] ?? '' ) ] ) ) {
+				$side[] = array(
+					'kind' => 'page',
+					'href' => self::path( self::PAGES[ (string) $entry['page'] ], $lang ),
+				) + $word( $entry );
+			}
+		}
+
 		$footer = array();
 		foreach ( (array) ( $frame['footer'] ?? array() ) as $column ) {
 			$links = array();
@@ -349,6 +450,8 @@ final class Afoideli_Frame_Builder {
 					$links[] = array( 'kind' => 'showrooms' );
 				} elseif ( ! empty( $link['web'] ) ) {
 					$links[] = array( 'kind' => 'web' );
+				} elseif ( ! empty( $link['spaces'] ) ) {
+					$links[] = array( 'kind' => 'spaces' );
 				} else {
 					$page = self::page_link( $link, $lang );
 					if ( null !== $page ) {
@@ -366,6 +469,7 @@ final class Afoideli_Frame_Builder {
 			'home'       => self::path( '/', $lang ),
 			'categories' => $categories,
 			'columns'    => $columns,
+			'featured'   => array_values( array_filter( array_map( 'strval', (array) ( $menu['featured'] ?? array() ) ), static fn( $id ) => isset( $tree[ $id ] ) ) ),
 			'pictures'   => $pictures,
 			'showrooms'  => array_map(
 				static function ( $room ) {
@@ -394,6 +498,9 @@ final class Afoideli_Frame_Builder {
 				),
 				'showrooms'   => array( 'words' => (string) ( $menu['showrooms']['words'] ?? '' ) ),
 				'enquiry'     => self::page_link( $menu['enquiry'] ?? null, $lang ),
+				'tabs'        => $tabs,
+				'feel'        => $feel,
+				'side'        => $side,
 			),
 			'footer'     => $footer,
 			'home'       => $this->home( $lang, $categories, count( $showrooms ), $menu, is_array( $site['navigation']['home'] ?? null ) ? $site['navigation']['home'] : array() ),
@@ -441,6 +548,49 @@ final class Afoideli_Frame_Builder {
 			$image['position'] = $card['position'];
 		}
 		return $image;
+	}
+
+	/** @var array<string, array>|null A store picture's address → the record's entry for it, its rights cleared. */
+	private $store_pictures = null;
+
+	/**
+	 * A picture of the store as a record holds it (D-136): its address, size and description in a language, from the
+	 * first collection or product that names it with its rights cleared; null when none does.
+	 *
+	 * @param string $src  The picture's path, "/media/…".
+	 * @param string $lang "el" or "en".
+	 * @return array|null { src, width, height, alt }
+	 */
+	private function store_picture( string $src, string $lang ): ?array {
+		if ( null === $this->store_pictures ) {
+			$this->store_pictures = array();
+			$walk                 = function ( $value ) use ( &$walk ) {
+				if ( ! is_array( $value ) ) {
+					return;
+				}
+				if ( is_string( $value['src'] ?? null ) && 'cleared' === ( $value['rights'] ?? '' ) && ! isset( $this->store_pictures[ $value['src'] ] ) ) {
+					$this->store_pictures[ $value['src'] ] = $value;
+				}
+				foreach ( $value as $item ) {
+					$walk( $item );
+				}
+			};
+			foreach ( array( 'collection', 'product' ) as $type ) {
+				foreach ( $this->source->records( $type ) as $record ) {
+					$walk( $record );
+				}
+			}
+		}
+		$entry = $this->store_pictures[ $src ] ?? null;
+		if ( null === $entry ) {
+			return null;
+		}
+		return array(
+			'src'    => $src,
+			'width'  => (int) ( $entry['width'] ?? 0 ),
+			'height' => (int) ( $entry['height'] ?? 0 ),
+			'alt'    => self::text( $entry['alt'] ?? '', $lang ),
+		);
 	}
 
 	/**
@@ -612,13 +762,41 @@ final class Afoideli_Frame_Builder {
 				'label' => $entry['label'],
 				'href'  => $entry['href'],
 			);
-			if ( is_string( $world['picture'] ?? null ) ) {
-				$item['picture'] = $world['picture'];
+			$picture = is_string( $world['picture'] ?? null ) ? $world['picture'] : '';
+			if ( str_starts_with( $picture, '/media/' ) ) {
+				// A store picture: its record's description, size and rights (D-136); else the category's own.
+				$item['image'] = $this->store_picture( $picture, $lang ) ?? $entry['image'];
+			} elseif ( '' !== $picture ) {
+				$item['picture'] = $picture;
 				$item['words']   = (string) ( $world['words'] ?? '' );
 			} else {
 				$item['image'] = $entry['image'];
 			}
 			$worlds[] = $item;
+		}
+
+		// The product families (D-136): the featured categories that hold something, in the menu's order, each with the
+		// picture navigation.json names (a store picture a record holds, or a theme picture), else its own tile's.
+		$families = array();
+		foreach ( array_map( 'strval', (array) ( $menu['featured'] ?? array() ) ) as $id ) {
+			$entry = $by_id[ $id ] ?? null;
+			if ( null === $entry || ! ( isset( $collections[ $id ] ) || isset( $products[ $id ] ) ) ) {
+				continue;
+			}
+			$item    = array(
+				'id'    => $id,
+				'label' => $entry['label'],
+				'href'  => $entry['href'],
+			);
+			$picture = is_string( $home['families'][ $id ] ?? null ) ? $home['families'][ $id ] : '';
+			if ( str_starts_with( $picture, '/media/' ) ) {
+				$item['image'] = $this->store_picture( $picture, $lang ) ?? $entry['image'];
+			} elseif ( '' !== $picture ) {
+				$item['picture'] = $picture;
+			} else {
+				$item['image'] = $entry['image'];
+			}
+			$families[] = $item;
 		}
 
 		$spaces = array();
@@ -643,6 +821,7 @@ final class Afoideli_Frame_Builder {
 		return array(
 			'categories' => $tiles,
 			'worlds'     => $worlds,
+			'families'   => $families,
 			'spaces'     => $spaces,
 			'brands'     => array_values( $brands ),
 			'counts'     => array(

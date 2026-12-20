@@ -9,6 +9,351 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-176 · 2026-12-20 · The Moodboards page is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the Moodboards index, pull request #83, and then the build of the Moodboards
+page, pull request #86, into `release/v2` on 20 December 2026 (#86 at 12:02 Athens time), and wrote in the session:
+"83 merged", then "86 merged". Merging is his approval (`CLAUDE.md`, "Who works here"), so the family `moodboards` is
+locked as built: `/moodboards/` and `/en/moodboards/`, from the frame design he merged in #76, on the index of D-140.
+
+The points earlier entries listed as awaiting him stand as built with these merges and stay his to change: D-140 to
+D-145 and D-160 (the import rule, the picture types, when a choice is exact, no illustration, the statuses the index
+holds, the check in `npm run check`, no size and no article code in the boards' words), and D-146 to D-149 (the page
+as built, pins and no presets or shuffle, what a board sends to the saved list and a quote, products and chips on
+their own white ground).
+
+Not part of this decision: "Add to board" from product pages (#87) and from a brand's collection preview, and
+cut-out or illustrated products, which wait for his word on the source of the outlines (D-143, D-149).
+
+## D-170 · 2026-12-20 · The brand directory is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the brand directory, pull request #80, into `release/v2` on
+20 December 2026 at 09:53 Athens time, and wrote in the session: "80 merged", then "Done". Merging is his approval
+(`CLAUDE.md`, "Who works here"), so the family `brands` is locked as built: `/brands/` and `/en/brands/`, from the
+design he merged in #75, on the shared listing system (D-130).
+
+The eight points D-130 listed as awaiting him stand as built with this merge and stay his to change: the lock check
+accepting `listing.category` `all` for a list, a maker's categories and picture derived from its records, the opening
+maker, the three names without a record as plain text, paging and server-side filtering beyond 24, the kept title and
+description, and the category choices in the first HTML; and the two differences added after the independent review,
+the invitation drawn as the design's text link, and the tab order left as the design has it.
+
+Not part of this decision: the `brand` profile family (design #77), which is built next, and the v2 frame the
+directory will be drawn inside (D-131, #84).
+
+## D-160 · 2026-12-20 · No size and no article code in the boards' words
+
+The owner's brief, section 5, point 2: “Hide dimensions, codes, duplicate formats and special pieces such as gradone.”
+The independent review of #83 found codes and sizes in the index's shown words (a model named by its code, «24028436»;
+alternative texts with «120x240 cm»; Florim Sensi Decoro's finishes named «6mm» and «9mm»). The rule (revision 3)
+now takes every size and every article code (a word of four characters or more with three digits) out of what a
+visitor reads: a choice's label, model, component and alternative text, and a cover's alternative text. A model named
+only by its code is shown by its product's type («Washbasin spout»); a finish named only by a size or a code is shown by
+the colour or the collection name its record holds, never by an invented one, and each such case is counted
+(`renamed`, in `wp afd moodboards status|verify` and `npm run moodboards:check`). The identifiers (a choice's id, an
+exact choice's `ref`, addresses) stay whole: a saved item still names its article. `npm run moodboards:check` fails
+when any shown word of any entry of the catalogue, in either language, holds a size or a code. **Awaiting the owner**
+for the fallbacks' wording.
+
+## D-150 · 2026-12-19 · The search test counts every kind the route finds
+
+**Awaiting the owner.** Made by the verification session of the v2 build so that GitHub's "WordPress" check can pass
+again. The owner has not said anything on this point.
+
+**What failed.** Since #78 added the brand introductions, Fantini's summary names Nostromo. GitHub's "WordPress" check
+(MariaDB) then failed one of its 565 checks on `main` at `9da0e12`, on `release/v2` and on #80:
+`tests/wp/suites/search.mjs`, "the route gives the first eight and the count by default". The check required the
+total for «nostromo» to equal the collections plus the products. On a disposable site built from `release/v2`
+(`a8ec0b1`), `GET /wp-json/afd/v1/search?lang=el&q=nostromo` answers `total` 44 with `totals` brand 1 (Fantini,
+`/brands/fantini`), collection 1 and product 42. Fantini is found by its summary.
+
+**Why this is the documented behaviour.** A brand's entry is its name, with its summary as its line
+(`docs/design/pages/SEARCH.md`, field map, "Line under a pick"; `inc/search/entries.php`). The search compares each
+word with the row's text: its name, line and extra words (D-116, points 1 and 3). This is how the Node site's document
+worked (`lib/content/resolve/indexes.ts`, `lib/search/words.ts`), and D-116 held the plugin to that document's answers.
+The test's assumption that no brand matches «nostromo» was true of the records until #78 and is no longer true.
+
+**Decided.** The check now states the rule: the first eight entries, and a total equal to the sum of every kind's
+total, with at least one collection and one product. Nothing else in the suite changes. The search lock lists
+the suite among its tests but does not pin it (`docs/locks/search.json`, `pins`), so the lock is not pinned again.
+
+If the owner wants brands found by their name alone, that is a change to the search (D-116), not to this test.
+
+## D-149 · 2026-12-19 · A product alone and a finish chip keep their own white ground on the board
+
+**Awaiting the owner.** On the Moodboards board every picture is a rectangle in its own proportion, as the records hold
+it. A product photographed alone (`isolated-product`) and a finish chip keep the white ground they were photographed
+on: the records hold no cutout, and a blend that hid the white also showed the layers beneath through the object. The
+proposal's hand-cut outlines of three taps, a basin and a door are not built, and no finish is painted on another
+finish's photograph (D-143). A tile sample, a detail and a collection photograph fill their rectangle edge to edge.
+Transparent product pictures, where makers supply them, would make true cutouts possible without a code change.
+
+## D-148 · 2026-12-19 · What a board sends to the saved list and to a quote
+
+**Awaiting the owner.** «Save products to list» adds a board's exact products (choices with a `ref`, D-142) to the
+site's saved list with the id, address and selection their own product pages save, so that one article is one item.
+«Request a quote» does the same and opens Contact's project request with the list attached
+(`/contact?type=project&quote=1`, the explicit list request of D-125): the server's enquiry, never a mail link. A
+visual reference never enters either; the sentence above the two actions counts both kinds before either is used. The
+picker's «Saved» shows the saved list's products with a picture, placed as exact products.
+
+## D-147 · 2026-12-19 · Pins fix a layer's place; no presets or shuffle
+
+**Awaiting the owner.** The proposal's pins kept a finish through its colour presets and shuffle. Those presets are
+curated pairings that do not exist yet (its notes, section 6), so neither presets nor shuffle are built; a pin fixes a
+layer's place and size instead, and «Arrange» leaves pinned layers where they are. Presets can come back when the owner
+curates them.
+
+## D-146 · 2026-12-19 · The Moodboards page, built from the merged frame proposal
+
+The owner merged the frame proposal (#76) and his brief of 19 December asks for `/moodboards/` and `/en/moodboards/`
+with the board editor. The page is a family of its own (`docs/design/pages/MOODBOARDS.md`, draft lock `moodboards`) on
+the Moodboards index (D-140). The build's choices, **awaiting the owner**:
+
+- The first HTML holds the H1, the explanation and the catalogue of collections a board takes from: a plain form
+  (text, category, maker), one batch of 24 cards as plain links and a plain link to the next page (D-103). The proposal
+  showed that list only inside its picker dialog; the picker is built too.
+- The page and its later pages are indexed at the production stage like every list; a filtered or searched address is
+  never indexed and its canonical is the first page. A board has no address and is never in the HTML: it lives in
+  `localStorage` under `afoideli:moodboards:1`, one key for both languages, with nothing migrated from the proposal's key;
+  What leaves the browser is exactly this: GET requests to the index's public routes, never a POST; when the page checks saved choices again, one request per collection naming that collection's public choice ids (`<collection>|<choice>`), as opening that collection in the picker would; no layout, no layer or board id, no position, no order, no cookie (`credentials: omit`). The answers are public and cacheable and carry nothing of a visitor.
+- Saved choices are asked of the index again on every visit, in the page's language; a choice it no longer holds is
+  flagged and kept; nothing is substituted.
+- Keyboard: focus does not select. Enter or Space selects a layer, F2 opens its finishes; Tab passes over the other
+  layers to the dock with the selection kept; after Pin, Remove, Undo or Redo focus stays on the control or lands on the
+  selected layer, Undo or Add material, never on the page. A new layer starts at about half the board (a tall object at
+  about a third), as the reference does.
+- The index gains, for this page: each exact choice's product address, saved-item id and name; each language's
+  filter choices; a collection's labelled photograph in its choices' answer; underscores read as spaces in its search
+  words; a surface's own colour samples (its field tiles) before its decors and mosaics, so that a search or a card
+  opens on the material itself. The rule's revision is 5.
+- `AFD.moodboards.add()` (`assets/js/moodboards-store.js`) is the entry point «add to board» will use from product
+  pages and brand previews (the next pull request).
+
+## D-145 · 2026-12-19 · The Moodboards check runs in `npm run check`
+
+**Awaiting the owner.** `npm run moodboards:check` (`scripts/moodboards-check.php`) derives the Moodboards index from
+`content/` by the plugin's own PHP rule and fails on a collection missing or twice in a language. It joins
+`npm run check`, so CI and the Stop hook run it on every pull request; it needs only PHP, which `npm run test:php`
+already needs. The plugin's main file loads `inc/moodboards.php` (and, for WP-CLI, `inc/moodboards-build.php`) and
+installs the two tables on activation. No dependency and no plugin is added.
+
+## D-144 · 2026-12-19 · Which statuses the Moodboards index holds
+
+**Awaiting the owner.** The index never decides a status: a collection is in it, in a language, when its record is not
+retired, its brand has a record and its page in that language is published by the importer. At the stage `review`
+(staging and disposable sites) that is every record, so the index holds all 180 collections today; at `production`
+only a record whose file says `published`, so the index on a production site stays empty until records are published
+by pull request. The brand pages are to use the same rule (`afoideli_moodboards_shown()`), so that a brand's
+collections and its Moodboards entries are one set.
+
+## D-143 · 2026-12-19 · No illustration is generated for Moodboards yet
+
+**Awaiting the owner.** The index has a labelled `illustration` kind but produces none. The «Try finishes» tracings of
+D-111 and the proposal's simulated tap finishes are not mapped: a model in a finish it was not photographed in is
+shown as that finish's chip, never as a recoloured photograph, until the owner approves an illustration source.
+
+## D-142 · 2026-12-19 · When a Moodboards choice is an exact configuration
+
+**Awaiting the owner.** A choice is an exact configuration, which a saved item, a list or a quote line may take, only
+when the records prove one article: one product, one finish of it (or a product offered in no finish, shown by its own
+photograph taken alone), a single group of finishes, and no format or exactly one whose code for that finish is
+printed. A sample shared by several formats, a product with several formats, and a
+finish of one part of a product whose other parts have finishes of their own are visual references, with no product
+reference in any answer (D-125). The product, finish, component, configuration and source ids are kept on the server
+for the specification and the ERP.
+
+## D-141 · 2026-12-19 · What each Moodboards picture is called
+
+**Awaiting the owner.** A sample of tiles, wall panels, parquet or natural materials is a `tile-sample`, placed edge to
+edge; of any other category a `chip`. A product photographed alone in the finish its record names is an
+`isolated-product` (a surface's, a `tile-sample`); in its setting, a `detail`. The collection's photograph is always a
+labelled `collection-photo`. The records do not say whether a sample is cropped edge to edge: that is the maker's
+sample as collected, and a sample that is not is a record to correct.
+
+## D-140 · 2026-12-19 · The Moodboards import rule, built as data
+
+The owner's brief of 19 December authorised implementing now the scraping and import rule of section 6 of the frame
+proposal's notes (#76): “Implement the scraping and import rule in section 6 of the pinned handover now, including
+documentation, validation and tests.” `wp afd import` derives one entry for every collection shown under a brand, in
+each language, from the records table, with its visual choices, into two prepared tables published like the search's;
+a public, bounded route reads them; `wp afd moodboards status` and `verify` and `npm run moodboards:check` hold the
+index to the collections. No list is kept and no page is scraped. The rule is `docs/moodboards.md`. The board editor
+(`/moodboards/`, `/en/moodboards/`) and «add to board» are later pull requests, from the merged design.
+
+## D-136 · 2026-12-20 · The v2 home: full-viewport opener, product families, company section, brand ribbon
+
+**Decided by the owner.** The design of #76, which he merged, is his decision for the home of the `frame` family
+(`CLAUDE.md`, "Who decides", 3). In his brief: "On the homepage, the opening image fills the first viewport. Use
+product categories, with “Είδη Υγιεινής” on the Greek opening slide. Show product families below, then the original
+company section, rolling brand ribbon and showroom content. Keep the board editor off the homepage." On 19 December
+2026 he answered: «Τι κάνουμε» and «Ανά χώρο»: "Drop"; the design's own opening and family photographs: "yes".
+
+This replaces the home's look of **D-120** (its data rules stay, extended below) and **D-124 point 1** ("Show six
+static brand links and one directory link on the home page"): the owner's merged design restores the rolling ribbon
+("i liked the rolling brand ribbon better", in the design's notes).
+
+**What is built** (the frame lock, version 10):
+
+1. **Opener.** It is a manual sequence of the categories of `navigation.json` `home.worlds`, in this order: sanitary,
+   tiles, taps, kitchens, wellness, radiators. «Είδη Υγιεινής» comes first in Greek and «Sanitary ware» in English.
+   - It fills the first viewport (`100vh`, then `100svh`; at least 460 px) under the transparent header (`over`, made
+     solid on scroll by D-131).
+   - Previous and next buttons, the arrow keys and a horizontal swipe move it; it has no autoplay. A polite live
+     region announces each change, and progress reads 01–06. Under reduced motion there is no fade.
+   - Without script the first slide shows and the pager stays hidden. The other slides are `aria-hidden` and `inert`.
+   - The first slide's picture is the largest paint: it is preloaded with its widths (D-121), has its size and
+     `fetchpriority="high"`; the others load lazily, and only when shown.
+2. **Product families.** The featured categories of `frame.menu.featured` that hold something, in that order, then
+   «More categories» with every other category as a plain link. A category that holds nothing leads to its own page
+   where one exists, else to its enquiry (D-120). The heading carries the Moodboards link, as the design shows.
+3. **Company section.** The statement (`site.home.companyKicker`, `companyTitle`) and the three figures (published
+   showrooms, categories, brands of the line), where the home already read them.
+4. **Brand ribbon.** Every brand of the line, in the owner's order (`home.brands`), then the other brand records.
+   - Each mark links to its brand page; a name is shown where the theme has no logo.
+   - It moves by CSS. It pauses on hover, on focus and with a pause button (`aria-pressed`), and stops off screen.
+   - The second copy is `aria-hidden` and `inert`, so only one copy is in the keyboard order and the accessibility
+     tree. Under reduced motion it becomes a still grid.
+   - It ends with «All brands».
+5. **Showrooms.** The footer's (D-131); the home's own section and its booking action are removed. «Τι κάνουμε»
+   and the spaces are dropped. The board editor is not on the home.
+6. **Pictures (`home.worlds`, new `home.families`).** A store picture (`/media/…`) takes its description, size and
+   rights from the record that holds it; the integrity rule refuses one that no record holds with cleared rights. A
+   theme picture carries the key of its description, or `decorative: true` where no text describes it yet. The picks
+   are the design's:
+   - **Slides:**
+     - sanitary: `/floor-bath/landing-bath.jpg`
+     - tiles: `/media/florim/sensiterre/gallery-14.webp` (florim-sensiterre's hero)
+     - taps: `/floor-bath/landing-kitchens.jpg`
+     - kitchens: `/floor-bath/landing-kitchen.jpg`
+     - wellness: `/categories/wellness-yoku-sh.jpg` (decorative)
+     - radiators: `/categories/radiators-terre.jpg` (decorative)
+   - **Families:**
+     - tiles: Lunaris's card
+     - sanitary: Itaca's hero
+     - kitchens: Poetica 2's card
+     - wellness and radiators: the two theme pictures
+     - taps: the design's Nostromo P5 detail exists only in the proposal folder, so until it is uploaded and a record
+       holds it, the family shows the category's own picture (fantini-nostromo's card).
+   The family tiles' pictures are decorative: the tile's text names them.
+7. **Data.** `home.families` and `worlds[].decorative` are added to the schema (optional; `schema/` does not change).
+   The builder is engine 5.
+
+8. **After review (build decisions, awaiting the owner):**
+   - **Spaces' pages:** the four pages `/spaces/*` (and `/en/spaces/*`) keep answering and stay reachable by plain
+     links. The footer's library column lists them (`frame.footer` gains `{ "spaces": true }`, from the menu's
+     spaces). "Drop" is read as dropping the home's «Ανά χώρο» section only. Whether the pages themselves stay or are
+     retired with redirects is his to say.
+   - **Header scrim:** a restrained dark gradient scrim lies under the transparent header (36% to 26% to 0, over the
+     header and 48 px below). With it every control keeps at least 4.5:1 against the brightest tenth of the pixels
+     beneath it, on every slide at 350, 390, 768 and 1440 px, in both languages (lowest 5.12:1, the taps slide at
+     1440 px; without it 3.13:1).
+   - **Saved list's accessible name:** it holds its visible word (WCAG 2.5.3): «Λίστα επιλογών» in Greek, «List» in
+     English (instead of «Shortlist»).
+
+**Awaiting the owner:**
+- A description for the wellness and radiators slide pictures; until then they are decorative.
+- The Nostromo P5 upload: the file is `docs/design/proposals/frame/nostromo-p5.jpg`, to go into the
+  fantini-nostromo record with its rights by a catalogue pull request, then `npm run media:manifest`,
+  `npm run media:widths` and the owner's `upload-images.bat`, then `home.families.taps` in `navigation.json`.
+- A meta description for the home: `settings.json`'s `seo.description` is still a placeholder and WordPress's Tagline
+  is empty, so none is printed.
+- `home.spaces` stays in `navigation.json`, unread by the home; the menu's route still lists spaces.
+
+## D-131 · 2026-12-19 · The v2 frame: header, menu, footer and tokens from the merged design of #76
+
+**Decided by the owner.** He merged the design of PR #76 (`docs/design/proposals/frame/`, commit 69dc020) into
+`release/v2`; by `CLAUDE.md` ("Who decides", 3) a proposal merged for a locked family is his decision to change that
+lock. His brief for v2: "I have chosen the design in PR #76 as the new foundation for our website", "Match the visual
+design of #76, including Manrope, earthy paper, black contrast, centred wordmark, spacing, restrained motion and image
+crops", and "In navigation, retain the detailed sliding menu with Category and Feel as its two browse paths. Within
+categories support relevant collection, installation and aesthetic paths. Include Moodboards in both the main menu and
+product browsing." Asked four questions on 19 December 2026 (23:35 Athens time), he answered:
+
+1. Who decides which collections belong to each feel: "The collection itself when scrapped."
+2. «Τι κάνουμε» and the «Ανά χώρο» spaces: "Drop" (for the home's pull request; the frame adds no link to them).
+3. The design's own opening and family photographs: "yes" (for the home's pull request).
+4. «Είδη Υγιεινής» or «Είδη υγιεινής», «Καμπίνες ντους» or «Καμπίνες»: "The first and the second", read as
+   «Είδη Υγιεινής» and «Καμπίνες». The taxonomy's Greek label of `sanitary` becomes «Είδη Υγιεινής»; `enclosures`
+   already reads «Καμπίνες». A label changes no address, redirect or test; the category pages, trails, titles and the
+   menu print it from the taxonomy. `scraping/schemas/categories.json` (the collectors' own list) still writes
+   «Είδη υγιεινής» and is not read by the site.
+
+This replaces **D-119 in full for the frame's look** (its records, route, fingerprint and import rules stay) and the
+frame parts of D-122 to D-124 where they conflict; D-124 point 1 (the home) is the home's pull request. D-116 (the
+header search), D-121 (responsive pictures), D-122 to D-126 (saved list, groups and share, enquiries, finishes, 44 px
+targets) are kept as they work.
+
+**What is built** (the frame lock, version 9):
+
+1. **Header.** Menu and Search on the left, the centred wordmark, Showrooms, the saved list with its count and the
+   other language on the right; a solid paper header on every page, sticky, with the design's height. The transparent
+   header over a full-viewport opener (`over`, solid after 45 px of scroll) is built and styled, but no page uses it
+   yet: the current home's opener is half paper, so it gets the paper header (variant `home`) until the home's v2 body.
+   Below 1000 px the words give way to icons with accessible names; below 365 px the language moves into the menu.
+2. **Menu.** A modal `<dialog>` drawn in the first HTML (no longer fetched on first open; the route stays for the
+   enquiry forms). Tabs Category and Feel (arrow keys move between them), every destination a plain link. Category:
+   `frame.menu.featured` (new, **awaiting the owner**: tiles, sanitary, taps, kitchens, wellness, radiators, the six
+   the design shows) where they hold something, each with its sub-category pages in a fold; «More categories» holds
+   every other category, one that holds nothing leading to its enquiry (D-120's rule). Side: `frame.menu.side`
+   (Moodboards, Brands, the saved list, Showrooms, Contact), the email, Home and the language. Moodboards links
+   `/moodboards/` and `/en/moodboards/`, which answer Not found until the Moodboards page is built by its own stream.
+3. **Feel, by the collection's own data.** A collection's feel is its look as collected from its maker (`sub`, the
+   tiles' looks of D-095); no list of collections per feel exists anywhere. `frame.menu.feel` names only which looks
+   the tab offers (marble, terracotta, wood, metal); the builder lists one while a published collection is filed under
+   it, labels it with the taxonomy's short name and shows the card of its first published collection whose rights are
+   cleared, and links its server-rendered page `/categories/tiles/<look>/`. Today: marble 13 collections, terracotta 4,
+   wood 5, metal 4 (26 of 180); 57 tile collections have another look, 65 tile collections have no look, and the 32
+   collections of the other categories have none. **Omitted:** soft neutrals and dark tones (no record states a tone)
+   and cross-category metal or wood (tap and furniture finishes carry names only). The next data step would be a
+   digest-side field, such as a tone or material word per colour and finish from the maker's vocabulary, with a
+   listing filter that can be linked.
+4. **Footer.** Both showrooms lead it: name, address with its map link, phones, email, hours in a disclosure and a
+   visit's enquiry (`?type=showroom&showroom=<id>`), from `content/showrooms`; the theme's photograph, lazily. Then the
+   ink bar: wordmark, the side links, navigation.json's footer columns (every category, the library pages, the
+   showrooms as plain links), the company line and both languages. The current home's footer leaves the showrooms out,
+   since its body draws them.
+5. **Tokens.** Manrope 300 to 700 is the theme's only family (no other heading font was found to remove); paper,
+   ink and their companions are the existing tokens; `--header-h` becomes the design's bar height
+   (76 to 102 px; 68 px on phones), so sticky bars and anchors follow it. Motion: the menu slides in 0.32 s, the header
+   colours 0.26 s; none under reduced motion.
+6. **Data.** `navigation.json`'s `frame.menu` gains `tabs`, `featured`, `feel` and `side`; its schema allows a word
+   as a message key or as `label` in both languages (the owner's words «Αισθητική / Feel», «Άλλες κατηγορίες / More
+   categories», «Moodboards»); the page list gains `moodboards`; the `frame` integrity rule holds the new ids. The
+   schema stays optional, so `schema/` and `schema/VERSION` do not change. The builder (engine 4) adds each showroom's
+   email, map and hours, whether a category holds something, the featured list, the feels and the side links.
+
+**Awaiting the owner:** the featured six; the feels offered; Showrooms in the header reading «Showrooms» in Greek
+(the messages' `ds.showrooms`, not the design's «Εκθέσεις»); the count shown only once something is saved; the
+footer's full link columns beside the design's short bar.
+
+## D-130 · 2026-12-19 · The brand directory is built from its merged design, on the shared listing system
+
+**Awaiting the owner.** The owner approved the v2 brief's assignments (“Site design: shared frame, navigation,
+homepage, brand directory and profiles”) and merged the directory's design (#75). The build, on `build/brands`,
+leaves the pack's `/brands` page for the family `brands` (`docs/design/pages/BRANDS.md`, draft lock
+`docs/locks/brands.md`). The choices the design did not make, made by the build:
+
+1. **A list of every category.** The directory belongs to no one category, so its mapping and its lock name
+   `listing.category` `"all"`, page type `list`. `npm run locks:check` accepted only a category of the taxonomy; it now
+   accepts `"all"` for a `list` and for nothing else (`scripts/lib/locks/listing.ts`, with a test). No other check
+   changed.
+2. **The maker's categories are derived** from its published collections and its published products of no
+   collection, in the language. The pack's saved directory held hand-written ones (Inda under shower enclosures and
+   bathroom furniture; Ceràmica Ferrés under sunbreaks); no record holds them, so they are not carried.
+3. **The maker's picture is derived**: `brand.media.card` where cleared, else its first published collection's
+   cleared hero, else card. The proposal's editorial photo choices are not in any record; the owner can hold one in
+   the brand record's `media.card`. The design's per-photograph crops in CSS are not carried (a template names no
+   record): the crop is the picture's own `position`.
+4. **The opening picture** is the first entry of the page with a picture (alphabetical), not the proposal's Cielo.
+5. **The three names without a record** (Quadro, Nicolazzi, Ceràmica Ferrés, `navigation.json → home.brands`) are
+   plain text, without categories, in the alphabet while the list is one page, after it on the first page otherwise.
+6. **A plain link to the next page** «Περισσότερα brands» / «More brands» under a list longer than 24; a selection
+   over a longer list is answered by the listing route. Today 22 brands fit on one page.
+7. **Title and description** keep the pack's title and its existing `site.brandsPage.deck` sentence.
+8. **The category choices are in the first HTML** (at most 60; 13 today), as the design shows them and as the taps
+   category prints its makers: the categories are the taxonomy's short, fixed list, not a growing one.
+
 ## D-127 · 2026-12-19 · Build catalogue listings in WordPress Playground
 
 The owner reported a failed SensiTerre import and asked to “put the fix in a separate PR against main”.
