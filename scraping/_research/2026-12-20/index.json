@@ -1,0 +1,359 @@
+{
+  "checked": "2026-12-20",
+  "base": "9da0e12974530c242c71945a56116cd70339dcb4",
+  "status": "source-review",
+  "routesNote": "Existing path conventions for design. A null product route means the detail belongs to the collection. No routes are registered here.",
+  "collections": [
+    {
+      "id": "euval-matheria",
+      "category": "natural-materials",
+      "label": {
+        "el": "Φυσικά υλικά",
+        "en": "Natural materials"
+      },
+      "source": "euval-matheria/source.json",
+      "sha256": "c9f7aa78a2733fd0f28874947b9a96b464afc400de03faa465bdd8ee7f23d8d3",
+      "sourceSections": [
+        "mixes",
+        "technicalScope",
+        "materialReferenceOnly",
+        "pagePlan",
+        "reconciliation"
+      ],
+      "requestedUrls": [
+        "https://euval.com/en/collections/"
+      ],
+      "routes": {
+        "el": {
+          "category": "/categories/natural-materials/",
+          "collection": "/collections/euval-matheria/",
+          "product": null
+        },
+        "en": {
+          "category": "/en/categories/natural-materials/",
+          "collection": "/en/collections/euval-matheria/",
+          "product": null
+        }
+      },
+      "detailKind": "collection-selection",
+      "example": {
+        "productId": null,
+        "selection": {
+          "mix": "koren"
+        }
+      },
+      "layout": "Compare nine chip patterns and switch to the slab photograph and data sheet for the selected mix.",
+      "existingProductIds": [],
+      "privateAssetCounts": {
+        "image": 21,
+        "pdf": 10
+      }
+    },
+    {
+      "id": "original-parquet-impregnati",
+      "category": "parquet",
+      "label": {
+        "el": "Παρκέ",
+        "en": "Wooden floors"
+      },
+      "source": "original-parquet-impregnati/source.json",
+      "sha256": "0b63bd974621bafcdbea4d3309651651e46a1cdb8fcc9fa8563281f5b6a3edf4",
+      "sourceSections": [
+        "colours",
+        "formats",
+        "grades",
+        "variants",
+        "review",
+        "page_guidance"
+      ],
+      "requestedUrls": [
+        "https://originalparquet.com/superfici-e-finiture/?lang=en",
+        "https://originalparquet.com/colours-collections/?lang=en",
+        "https://originalparquet.com/legni-impregnati/?lang=en"
+      ],
+      "routes": {
+        "el": {
+          "category": "/categories/parquet/",
+          "collection": "/collections/original-parquet-impregnati/",
+          "product": null
+        },
+        "en": {
+          "category": "/en/categories/parquet/",
+          "collection": "/en/collections/original-parquet-impregnati/",
+          "product": null
+        }
+      },
+      "detailKind": "collection-selection",
+      "example": {
+        "productId": null,
+        "selection": {
+          "colour": "noce-miele",
+          "format": "doghe-toscane-190",
+          "grade": "SX"
+        }
+      },
+      "layout": "Resolve the selected colour, format and grade against a single documented row. Only a non-null design_code may be shown.",
+      "existingProductIds": [],
+      "privateAssetCounts": {
+        "image": 34,
+        "pdf": 2
+      }
+    },
+    {
+      "id": "tubes-terre",
+      "category": "radiators",
+      "label": {
+        "el": "Καλοριφέρ",
+        "en": "Radiators"
+      },
+      "source": "tubes-terre/source.json",
+      "sha256": "734983e7cd8ede3a6dc41e6b47b57d55489595cc65afb16c87eed2aaf5b126af",
+      "sourceSections": [
+        "products",
+        "options",
+        "design",
+        "gaps"
+      ],
+      "requestedUrls": [
+        "https://www.tubesradiatori.com/en/products/terre/",
+        "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE_EN_.pdf",
+        "https://www.tubesradiatori.com/contrib/uploads/TUBES_INSTALLATION_MANUAL_TERRE_IT_EN-1.pdf",
+        "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE_2026_COLOUR_CHART.pdf"
+      ],
+      "routes": {
+        "el": {
+          "category": "/categories/radiators/",
+          "collection": "/collections/tubes-terre/",
+          "product": "/products/tubes-terre-electric-h140/"
+        },
+        "en": {
+          "category": "/en/categories/radiators/",
+          "collection": "/en/collections/tubes-terre/",
+          "product": "/en/products/tubes-terre-electric-h140/"
+        }
+      },
+      "detailKind": "product",
+      "example": {
+        "productId": "tubes-terre-electric-h140",
+        "selection": {
+          "glaze": "M40S"
+        }
+      },
+      "layout": "Compare Electric and Bathroom. Separate the body glaze from the rail finish, optional shelf and controls.",
+      "existingProductIds": [
+        "tubes-terre-bathroom-electric-h140-coloured-towel-rail",
+        "tubes-terre-bathroom-electric-h140-galvanic-towel-rail",
+        "tubes-terre-electric-h140",
+        "tubes-terre-shelf-coloured",
+        "tubes-terre-shelf-marble-calacatta-carrara-white",
+        "tubes-terre-shelf-marble-marquina-black",
+        "tubes-terre-towel-rail-coloured",
+        "tubes-terre-towel-rail-galvanic",
+        "tubes-terre-wi-fi-thermostat-matt-black",
+        "tubes-terre-wi-fi-thermostat-matt-white",
+        "tubes-terre-wireless-thermostat-matt-white"
+      ],
+      "privateAssetCounts": {
+        "cad": 2,
+        "pdf": 5,
+        "image": 21
+      }
+    },
+    {
+      "id": "mutina-emisferi",
+      "category": "shading",
+      "label": {
+        "el": "Σκίαστρα",
+        "en": "Sunbreaks"
+      },
+      "source": "mutina-emisferi/source.json",
+      "sha256": "808e62db86885ba5435a9f7532c48a6b082f61932012e3c4ac99e41a2a91a3f8",
+      "sourceSections": [
+        "products",
+        "packing",
+        "media",
+        "pagePlan",
+        "reconciliation"
+      ],
+      "requestedUrls": [
+        "https://www.mutina.it/en/3d-elements/emisferi-by-note-design-studio",
+        "https://www.mutina.it/downloads/16863/1808/Mutina_Emisferi.pdf"
+      ],
+      "routes": {
+        "el": {
+          "category": "/categories/shading/",
+          "collection": "/collections/mutina-emisferi/",
+          "product": "/products/mutina-emisferi-element/"
+        },
+        "en": {
+          "category": "/en/categories/shading/",
+          "collection": "/en/collections/mutina-emisferi/",
+          "product": "/en/products/mutina-emisferi-element/"
+        }
+      },
+      "detailKind": "product",
+      "example": {
+        "productId": "mutina-emisferi-element",
+        "selection": {
+          "finish": "beige"
+        }
+      },
+      "layout": "Use installed partitions to set scale and three verified module images for the actual colour selector.",
+      "existingProductIds": [
+        "mutina-emisferi-element"
+      ],
+      "privateAssetCounts": {
+        "image": 11,
+        "cad": 1,
+        "pdf": 2
+      }
+    },
+    {
+      "id": "fantini-nostromo",
+      "category": "taps",
+      "label": {
+        "el": "Μπαταρίες",
+        "en": "Faucets"
+      },
+      "source": "fantini-nostromo/source.json",
+      "sha256": "75414f9d1ad13eb92283010fa06e071bff713f582ec6a457a1eb2d22a32ee778",
+      "sourceSections": [
+        "products",
+        "finishes",
+        "stats",
+        "layout",
+        "review",
+        "dataGuide"
+      ],
+      "requestedUrls": [
+        "https://fantini.it/en-ww/serie/nostromo/concept",
+        "https://fantini.it/en-ww/serie/nostromo/products",
+        "https://res.cloudinary.com/thinking/image/upload/fantiniProduzione/CATALOGO-NOSTROMO_ENG_1770040672.pdf"
+      ],
+      "routes": {
+        "el": {
+          "category": "/categories/taps/",
+          "collection": "/collections/fantini-nostromo/",
+          "product": "/products/fantini-nostromo-5002e013b-4400m111a/"
+        },
+        "en": {
+          "category": "/en/categories/taps/",
+          "collection": "/en/collections/fantini-nostromo/",
+          "product": "/en/products/fantini-nostromo-5002e013b-4400m111a/"
+        }
+      },
+      "detailKind": "product",
+      "example": {
+        "productId": "fantini-nostromo-5002e013b-4400m111a",
+        "selection": {
+          "finish": "P6"
+        }
+      },
+      "layout": "Start with the model and built-in part. Switch the external reference, finish name and confirmed image as one selection.",
+      "existingProductIds": [
+        "fantini-nostromo-24028436",
+        "fantini-nostromo-24028496",
+        "fantini-nostromo-42021804f",
+        "fantini-nostromo-42021804wf",
+        "fantini-nostromo-42021806wf",
+        "fantini-nostromo-50022504wf",
+        "fantini-nostromo-50028430",
+        "fantini-nostromo-50028431",
+        "fantini-nostromo-50029561",
+        "fantini-nostromo-5002e010b-4400m111a",
+        "fantini-nostromo-5002e013b-4400m111a",
+        "fantini-nostromo-5002e014b-4400m111a",
+        "fantini-nostromo-5002e803f",
+        "fantini-nostromo-5002e803wf",
+        "fantini-nostromo-5002e804f",
+        "fantini-nostromo-5002e804wf",
+        "fantini-nostromo-5002e805wf",
+        "fantini-nostromo-5002e806wf",
+        "fantini-nostromo-5002e809b-4400m111a",
+        "fantini-nostromo-5002e811b-4400m111a",
+        "fantini-nostromo-5002e812b-4400m111a",
+        "fantini-nostromo-5002e836b-19003336a",
+        "fantini-nostromo-5002e863b-4400m063a",
+        "fantini-nostromo-5002e895",
+        "fantini-nostromo-5002e903f",
+        "fantini-nostromo-5002e903wf",
+        "fantini-nostromo-5002e904f",
+        "fantini-nostromo-5002e904wf",
+        "fantini-nostromo-5002e905wf",
+        "fantini-nostromo-5002e906wf",
+        "fantini-nostromo-5002e936b-19003336a",
+        "fantini-nostromo-5002g311b-4400m012a",
+        "fantini-nostromo-5002g604wf",
+        "fantini-nostromo-5002g995",
+        "fantini-nostromo-5002t904w",
+        "fantini-nostromo-5002v304w",
+        "fantini-nostromo-5002z294",
+        "fantini-nostromo-5002z346",
+        "fantini-nostromo-8702m611b-4400m612a",
+        "fantini-nostromo-8702w259",
+        "fantini-nostromo-8702y911b-4400m611a",
+        "fantini-nostromo-8702z692b-4400z692a"
+      ],
+      "privateAssetCounts": {
+        "pdf": 15,
+        "image": 1443
+      }
+    },
+    {
+      "id": "scavolini-poetica",
+      "category": "kitchens",
+      "label": {
+        "el": "Κουζίνες",
+        "en": "Kitchens"
+      },
+      "source": "scavolini-poetica/source.json",
+      "sha256": "6d06e9ac49ef92ab7095ac6c28600432573c92a83f1d1ef8461d09fa185278fd",
+      "sourceSections": [
+        "products",
+        "layouts",
+        "doors",
+        "palette",
+        "moduleExamples",
+        "design",
+        "review"
+      ],
+      "requestedUrls": [
+        "https://www.scavolini.com/gr/kouzines/kouzina-poetica"
+      ],
+      "routes": {
+        "el": {
+          "category": "/categories/kitchens/",
+          "collection": "/collections/scavolini-poetica/",
+          "product": "/products/scavolini-poetica-1/"
+        },
+        "en": {
+          "category": "/en/categories/kitchens/",
+          "collection": "/en/collections/scavolini-poetica/",
+          "product": "/en/products/scavolini-poetica-1/"
+        }
+      },
+      "detailKind": "composition",
+      "example": {
+        "productId": "scavolini-poetica-1",
+        "selection": {
+          "composition": "scavolini-poetica-1"
+        }
+      },
+      "layout": "Open an illustrated composition and read its documented fronts and worktop. Offer a design appointment.",
+      "existingProductIds": [
+        "scavolini-poetica-1",
+        "scavolini-poetica-2",
+        "scavolini-poetica-3",
+        "scavolini-poetica-3-1",
+        "scavolini-poetica-4",
+        "scavolini-poetica-4-1",
+        "scavolini-poetica-5",
+        "scavolini-poetica-6",
+        "scavolini-poetica-7"
+      ],
+      "privateAssetCounts": {
+        "image": 61
+      }
+    }
+  ]
+}

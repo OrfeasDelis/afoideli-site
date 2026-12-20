@@ -1,0 +1,719 @@
+{
+  "id": "euval-matheria",
+  "category": "natural-materials",
+  "brand": "euval",
+  "name": "Matheria",
+  "status": "source-review",
+  "checked": "2026-12-20",
+  "sub": "natural-terrazzo",
+  "sources": {
+    "index": "https://euval.com/en/collections/",
+    "range": "https://euval.com/en/collections/matheria/",
+    "material": {
+      "role": "material-reference",
+      "url": "https://euval.com/wp-content/uploads/Specification-en.pdf",
+      "file": "assets/Specification-en.pdf",
+      "bytes": 496445,
+      "sha256": "7a15937fb3c6bcc55b7ae8f285f9542df8e48d5dedd60e8d688c0f9746228a57",
+      "pages": 4
+    }
+  },
+  "copy": {
+    "en": "Euval makes Matheria with large marble chips in a white cement binder. Each of the nine mixes pairs a different ground colour with its own blend of fragments.",
+    "el": "Στη σειρά Matheria της Euval, μεγάλες ψηφίδες μαρμάρου δένονται με λευκό τσιμέντο. Καθεμία από τις εννέα αποχρώσεις συνδυάζει διαφορετική βάση και μείγμα ψηφίδων."
+  },
+  "mixes": [
+    {
+      "id": "sivak",
+      "code": "82.10",
+      "name": "SIVAK",
+      "url": "https://euval.com/en/collections/matheria/82-10-sivak/",
+      "copy": {
+        "en": "Pale Carrara marble fragments in a white ground.",
+        "el": "Λευκή βάση με ανοιχτόχρωμες ψηφίδες μαρμάρου Carrara."
+      },
+      "media": [
+        {
+          "role": "swatch",
+          "url": "https://euval.com/wp-content/uploads/2024/04/82.10-SIVAK.jpg",
+          "file": "assets/82.10-SIVAK.jpg",
+          "bytes": 414530,
+          "sha256": "b5574dc99a573f416bb96b2fb7433cc9a7af2dbc78b7017284c9c1584b14d3da",
+          "width": 2200,
+          "height": 2200,
+          "alt": {
+            "en": "Sivak · Pale Carrara marble fragments in a white ground.",
+            "el": "Sivak · Λευκή βάση με ανοιχτόχρωμες ψηφίδες μαρμάρου Carrara."
+          }
+        },
+        {
+          "role": "full-slab",
+          "url": "https://euval.com/wp-content/uploads/2024/04/82.10-SIVAK-1.jpg",
+          "file": "assets/82.10-SIVAK-1.jpg",
+          "bytes": 196020,
+          "sha256": "bb76b9a86d44938bb97167afd717ccf27f06f133c15dc0d7a86c6ae8687f6313",
+          "width": 1800,
+          "height": 1200,
+          "alt": {
+            "en": "Sivak slab on the factory floor.",
+            "el": "Ολόκληρη πλάκα Sivak στο εργοστάσιο της Euval."
+          }
+        }
+      ],
+      "document": {
+        "role": "mix-data-sheet",
+        "url": "https://euval.com/wp-content/uploads/82.10-Sivak.pdf",
+        "file": "assets/82.10-Sivak.pdf",
+        "bytes": 453346,
+        "sha256": "851209811d920c6445d718e777e322010d224ebcf1dd8a7f3c13864ba07df6e9",
+        "pages": 1
+      },
+      "technical": {
+        "flexion_N_per_mm2": 7.6,
+        "abrasion_cm3_per_50cm2": 16.5,
+        "absorption_percent": 3.5,
+        "density_kg_per_m3": 2600,
+        "slip_classes_listed": [
+          "R9",
+          "R10",
+          "R11"
+        ],
+        "fire_class": "A1fl"
+      }
+    },
+    {
+      "id": "nazan",
+      "code": "82.20",
+      "name": "NAZAN",
+      "url": "https://euval.com/en/collections/matheria/82-20-nazan/",
+      "copy": {
+        "en": "White Carrara marble and grey stone in a light grey ground.",
+        "el": "Λευκό μάρμαρο Carrara και γκρίζα πέτρα σε ανοιχτή γκρι βάση."
+      },
+      "media": [
+        {
+          "role": "swatch",
+          "url": "https://euval.com/wp-content/uploads/2024/04/82.20-NAZAN.jpg",
+          "file": "assets/82.20-NAZAN.jpg",
+          "bytes": 753976,
+          "sha256": "f27356cb35af5508b756921e91237521ac5dac09ca319756474ec189e5c2f30a",
+          "width": 2200,
+          "height": 2200,
+          "alt": {
+            "en": "Nazan · White Carrara marble and grey stone in a light grey ground.",
+            "el": "Nazan · Λευκό μάρμαρο Carrara και γκρίζα πέτρα σε ανοιχτή γκρι βάση."
+          }
+        },
+        {
+          "role": "full-slab",
+          "url": "https://euval.com/wp-content/uploads/2024/04/82.20-NAZAN-1.jpg",
+          "file": "assets/82.20-NAZAN-1.jpg",
+          "bytes": 255364,
+          "sha256": "be036f4e35604585365c64f9afff3b742d03214b6b64699906df1a69e704db18",
+          "width": 1800,
+          "height": 1200,
+          "alt": {
+            "en": "Nazan slab on the factory floor.",
+            "el": "Ολόκληρη πλάκα Nazan στο εργοστάσιο της Euval."
+          }
+        }
+      ],
+      "document": {
+        "role": "mix-data-sheet",
+        "url": "https://euval.com/wp-content/uploads/82.20-Nazan.pdf",
+        "file": "assets/82.20-Nazan.pdf",
+        "bytes": 606911,
+        "sha256": "81dc20e6fda0bac468d0fbe8ac9c5e434c68aaae74f0950da52fa5558cc95347",
+        "pages": 1
+      },
+      "technical": {
+        "flexion_N_per_mm2": 7.2,
+        "abrasion_cm3_per_50cm2": 13.1,
+        "absorption_percent": 4.2,
+        "density_kg_per_m3": 2600,
+        "slip_classes_listed": [
+          "R9",
+          "R10",
+          "R11"
+        ],
+        "fire_class": "A1fl"
+      }
+    },
+    {
+      "id": "medas",
+      "code": "82.30",
+      "name": "MEDAS",
+      "url": "https://euval.com/en/collections/matheria/82-30-medas/",
+      "copy": {
+        "en": "Dark green and grey-brown pieces scattered across pale green terrazzo.",
+        "el": "Σκούρες πράσινες και γκριζοκάστανες ψηφίδες σε ανοιχτό πράσινο terrazzo."
+      },
+      "media": [
+        {
+          "role": "swatch",
+          "url": "https://euval.com/wp-content/uploads/2024/04/82.30-MEDAS.jpg",
+          "file": "assets/82.30-MEDAS.jpg",
+          "bytes": 1153485,
+          "sha256": "3bd8cf0fba951d5254b6cdbf2cb2539e3942d9025912f3e8bfb0ef3b50a9e957",
+          "width": 2200,
+          "height": 2200,
+          "alt": {
+            "en": "Medas · Dark green and grey-brown pieces scattered across pale green terrazzo.",
+            "el": "Medas · Σκούρες πράσινες και γκριζοκάστανες ψηφίδες σε ανοιχτό πράσινο terrazzo."
+          }
+        },
+        {
+          "role": "full-slab",
+          "url": "https://euval.com/wp-content/uploads/2024/04/82.30-MEDAS-1.jpg",
+          "file": "assets/82.30-MEDAS-1.jpg",
+          "bytes": 278657,
+          "sha256": "3ac50ad55170cb9da21373460b289e85cf5f4a5b20aa71c8621714c3c4c0c607",
+          "width": 1800,
+          "height": 1200,
+          "alt": {
+            "en": "Medas slab on the factory floor.",
+            "el": "Ολόκληρη πλάκα Medas στο εργοστάσιο της Euval."
+          }
+        }
+      ],
+      "document": {
+        "role": "mix-data-sheet",
+        "url": "https://euval.com/wp-content/uploads/82.30-Medas.pdf",
+        "file": "assets/82.30-Medas.pdf",
+        "bytes": 684234,
+        "sha256": "d1c57a19694766b47d2e2f599b0ac8892a537702a2b4c64fffb91b2405ecebbc",
+        "pages": 1
+      },
+      "technical": {
+        "flexion_N_per_mm2": 7.2,
+        "abrasion_cm3_per_50cm2": 14.5,
+        "absorption_percent": 4.1,
+        "density_kg_per_m3": 2600,
+        "slip_classes_listed": [
+          "R9",
+          "R10",
+          "R11"
+        ],
+        "fire_class": "A1fl"
+      }
+    },
+    {
+      "id": "kodra",
+      "code": "82.40",
+      "name": "KODRA",
+      "url": "https://euval.com/en/collections/matheria/82-40-kodra/",
+      "copy": {
+        "en": "A mix of fine and coarse chips in warm grey tones.",
+        "el": "Μικρές και μεγάλες ψηφίδες σε θερμές γκρι αποχρώσεις."
+      },
+      "media": [
+        {
+          "role": "swatch",
+          "url": "https://euval.com/wp-content/uploads/2024/04/82.40-KODRA.jpg",
+          "file": "assets/82.40-KODRA.jpg",
+          "bytes": 734378,
+          "sha256": "91e6676bf94ba618e8279d7d4b026e47a7812dff3dece44e702ff244a5b1aa4c",
+          "width": 2200,
+          "height": 2200,
+          "alt": {
+            "en": "Kodra · A mix of fine and coarse chips in warm grey tones.",
+            "el": "Kodra · Μικρές και μεγάλες ψηφίδες σε θερμές γκρι αποχρώσεις."
+          }
+        },
+        {
+          "role": "full-slab",
+          "url": "https://euval.com/wp-content/uploads/Kodra.jpg",
+          "file": "assets/Kodra.jpg",
+          "bytes": 465884,
+          "sha256": "7421bd53f9e930292b134f450f7f6fb87b4f2a67bd324b5b918d1cd4b704d32c",
+          "width": 1800,
+          "height": 1200,
+          "alt": {
+            "en": "Kodra slab on the factory floor.",
+            "el": "Ολόκληρη πλάκα Kodra στο εργοστάσιο της Euval."
+          }
+        }
+      ],
+      "document": {
+        "role": "mix-data-sheet",
+        "url": "https://euval.com/wp-content/uploads/82.40-Kodra.pdf",
+        "file": "assets/82.40-Kodra.pdf",
+        "bytes": 612069,
+        "sha256": "f9ff46bb41b0b97191406b053bf2ffd069c7c568c63f43afd93cb82d302a696c",
+        "pages": 1
+      },
+      "technical": {
+        "flexion_N_per_mm2": 7.3,
+        "abrasion_cm3_per_50cm2": 16.4,
+        "absorption_percent": 3.5,
+        "density_kg_per_m3": 2600,
+        "slip_classes_listed": [
+          "R9",
+          "R10",
+          "R11"
+        ],
+        "fire_class": "A1fl"
+      }
+    },
+    {
+      "id": "argor",
+      "code": "82.50",
+      "name": "ARGOR",
+      "url": "https://euval.com/en/collections/matheria/82-50-argor/",
+      "copy": {
+        "en": "White, black and taupe fragments on an anthracite ground.",
+        "el": "Λευκές, μαύρες και γκριζοκάστανες ψηφίδες σε ανθρακί βάση."
+      },
+      "media": [
+        {
+          "role": "swatch",
+          "url": "https://euval.com/wp-content/uploads/2024/04/82.50-ARGOR.jpg",
+          "file": "assets/82.50-ARGOR.jpg",
+          "bytes": 858670,
+          "sha256": "6534ce172c6ff73894b6fc95c5e67aff0aeeb80bda569048ca73549666370210",
+          "width": 2200,
+          "height": 2200,
+          "alt": {
+            "en": "Argor · White, black and taupe fragments on an anthracite ground.",
+            "el": "Argor · Λευκές, μαύρες και γκριζοκάστανες ψηφίδες σε ανθρακί βάση."
+          }
+        },
+        {
+          "role": "full-slab",
+          "url": "https://euval.com/wp-content/uploads/2024/04/82.50-ARGOR-1.jpg",
+          "file": "assets/82.50-ARGOR-1.jpg",
+          "bytes": 344148,
+          "sha256": "494d9c8ebf56d93b59feee0be529711a6a465c30d4b679381e2f744e9c945d2d",
+          "width": 1800,
+          "height": 1200,
+          "alt": {
+            "en": "Argor slab on the factory floor.",
+            "el": "Ολόκληρη πλάκα Argor στο εργοστάσιο της Euval."
+          }
+        }
+      ],
+      "document": {
+        "role": "mix-data-sheet",
+        "url": "https://euval.com/wp-content/uploads/82.50-Argor.pdf",
+        "file": "assets/82.50-Argor.pdf",
+        "bytes": 692762,
+        "sha256": "07ce85a42c95e73cd90a48dd5bce1269bb0d2b15b7d77998bf19c5eef1699af6",
+        "pages": 1
+      },
+      "technical": {
+        "flexion_N_per_mm2": 7.5,
+        "abrasion_cm3_per_50cm2": 17.5,
+        "absorption_percent": 3.9,
+        "density_kg_per_m3": 2600,
+        "slip_classes_listed": [
+          "R9",
+          "R10",
+          "R11"
+        ],
+        "fire_class": "A1fl"
+      }
+    },
+    {
+      "id": "mavel",
+      "code": "82.60",
+      "name": "MAVEL",
+      "url": "https://euval.com/en/collections/matheria/82-60-mavel/",
+      "copy": {
+        "en": "Bright white fragments among black marble chips on black.",
+        "el": "Λευκές ψηφίδες ανάμεσα σε μαύρα κομμάτια μαρμάρου πάνω σε μαύρη βάση."
+      },
+      "media": [
+        {
+          "role": "swatch",
+          "url": "https://euval.com/wp-content/uploads/2024/04/82.60-MAVEL.jpg",
+          "file": "assets/82.60-MAVEL.jpg",
+          "bytes": 904951,
+          "sha256": "8faf2f0a7848aaabfeed5dcc4e9536663de381f83339eea54a1d1092b3a3270c",
+          "width": 2200,
+          "height": 2200,
+          "alt": {
+            "en": "Mavel · Bright white fragments among black marble chips on black.",
+            "el": "Mavel · Λευκές ψηφίδες ανάμεσα σε μαύρα κομμάτια μαρμάρου πάνω σε μαύρη βάση."
+          }
+        },
+        {
+          "role": "full-slab",
+          "url": "https://euval.com/wp-content/uploads/2024/04/82.60-MAVEL-1.jpg",
+          "file": "assets/82.60-MAVEL-1.jpg",
+          "bytes": 297753,
+          "sha256": "8438f4137121d6ae117bbea31c2e25fbf925fd10add6fdaa5ade671eb5f015dc",
+          "width": 1800,
+          "height": 1200,
+          "alt": {
+            "en": "Mavel slab on the factory floor.",
+            "el": "Ολόκληρη πλάκα Mavel στο εργοστάσιο της Euval."
+          }
+        }
+      ],
+      "document": {
+        "role": "mix-data-sheet",
+        "url": "https://euval.com/wp-content/uploads/82.60-Mavel.pdf",
+        "file": "assets/82.60-Mavel.pdf",
+        "bytes": 630335,
+        "sha256": "3e86668dc8cf68cc649a6e6e2d1f90069ca0662104e2a1f890940269befc0691",
+        "pages": 1
+      },
+      "technical": {
+        "flexion_N_per_mm2": 7.0,
+        "abrasion_cm3_per_50cm2": 14.2,
+        "absorption_percent": 4.5,
+        "density_kg_per_m3": 2600,
+        "slip_classes_listed": [
+          "R9",
+          "R10",
+          "R11"
+        ],
+        "fire_class": "A1fl"
+      }
+    },
+    {
+      "id": "nurek",
+      "code": "83.00",
+      "name": "NUREK",
+      "url": "https://euval.com/en/collections/matheria/83-00-nurek/",
+      "copy": {
+        "en": "White and grey marble mixed with terracotta tones and traces of green.",
+        "el": "Λευκό και γκρι μάρμαρο με αποχρώσεις τερακότας και μικρές πράσινες λεπτομέρειες."
+      },
+      "media": [
+        {
+          "role": "swatch",
+          "url": "https://euval.com/wp-content/uploads/83.00-NUREK-scaled.webp",
+          "file": "assets/83.00-NUREK-scaled.webp",
+          "bytes": 488966,
+          "sha256": "b9840bad19c9c1f1d240033409d071a8631a5b6242c080248afd65ae3ecb75f2",
+          "width": 1920,
+          "height": 1920,
+          "alt": {
+            "en": "Nurek · White and grey marble mixed with terracotta tones and traces of green.",
+            "el": "Nurek · Λευκό και γκρι μάρμαρο με αποχρώσεις τερακότας και μικρές πράσινες λεπτομέρειες."
+          }
+        },
+        {
+          "role": "full-slab",
+          "url": "https://euval.com/wp-content/uploads/83.00-NUREKlastra.jpg",
+          "file": "assets/83.00-NUREKlastra.jpg",
+          "bytes": 569129,
+          "sha256": "30d1eb1f266ea5365132fc510166d20665eafa82fe2d58edc945f97f9439bf50",
+          "width": 1800,
+          "height": 1200,
+          "alt": {
+            "en": "Nurek slab on the factory floor.",
+            "el": "Ολόκληρη πλάκα Nurek στο εργοστάσιο της Euval."
+          }
+        },
+        {
+          "role": "still-life",
+          "url": "https://euval.com/wp-content/uploads/83.00-NUREK-still.jpg",
+          "file": "assets/83.00-NUREK-still.jpg",
+          "bytes": 753693,
+          "sha256": "e85d2acf2621d4832c5208738d63b4f6e635dae9a7568b8a3031dfddfa80fce0",
+          "width": 1800,
+          "height": 1800,
+          "alt": {
+            "en": "Nurek terrazzo sample in a material study.",
+            "el": "Δείγμα terrazzo Nurek σε σύνθεση υλικών."
+          }
+        }
+      ],
+      "document": {
+        "role": "mix-data-sheet",
+        "url": "https://euval.com/wp-content/uploads/83.00-Nurek.pdf",
+        "file": "assets/83.00-Nurek.pdf",
+        "bytes": 152142,
+        "sha256": "903ce9d58eedffd20dd34148a3086edfe1d46c36284e41a0a1086614492cf2d9",
+        "pages": 1
+      },
+      "technical": {
+        "flexion_N_per_mm2": 7.5,
+        "abrasion_cm3_per_50cm2": 16.5,
+        "absorption_percent": 4.2,
+        "density_kg_per_m3": 2600,
+        "slip_classes_listed": [
+          "R9",
+          "R10",
+          "R11"
+        ],
+        "fire_class": "A1fl"
+      }
+    },
+    {
+      "id": "koren",
+      "code": "83.10",
+      "name": "KOREN",
+      "url": "https://euval.com/en/collections/matheria/83-10-koren/",
+      "copy": {
+        "en": "Silver-white marble and warm earth tones on a taupe ground.",
+        "el": "Ασημόλευκο μάρμαρο και γήινες ψηφίδες σε γκριζοκάστανη βάση."
+      },
+      "media": [
+        {
+          "role": "swatch",
+          "url": "https://euval.com/wp-content/uploads/83.10-KOREN-scaled.webp",
+          "file": "assets/83.10-KOREN-scaled.webp",
+          "bytes": 619068,
+          "sha256": "c4f3aac9cf04bc26376ef798f19452755e04e27a9d4953740806d32cfc86c254",
+          "width": 1920,
+          "height": 1920,
+          "alt": {
+            "en": "Koren · Silver-white marble and warm earth tones on a taupe ground.",
+            "el": "Koren · Ασημόλευκο μάρμαρο και γήινες ψηφίδες σε γκριζοκάστανη βάση."
+          }
+        },
+        {
+          "role": "full-slab",
+          "url": "https://euval.com/wp-content/uploads/83.10-KORENlastra.jpg",
+          "file": "assets/83.10-KORENlastra.jpg",
+          "bytes": 528498,
+          "sha256": "4035dd478a3dfe54bf9a72baa990d1da2f74ae63680694afb9d7581bcbb6b91c",
+          "width": 1800,
+          "height": 1200,
+          "alt": {
+            "en": "Koren slab on the factory floor.",
+            "el": "Ολόκληρη πλάκα Koren στο εργοστάσιο της Euval."
+          }
+        },
+        {
+          "role": "still-life",
+          "url": "https://euval.com/wp-content/uploads/83.10-KOREN-still.jpg",
+          "file": "assets/83.10-KOREN-still.jpg",
+          "bytes": 819630,
+          "sha256": "2524d34a085d59ad69015ba39574ba4702d51899792ed7122997ee41406837a1",
+          "width": 1800,
+          "height": 1800,
+          "alt": {
+            "en": "Koren terrazzo sample in a material study.",
+            "el": "Δείγμα terrazzo Koren σε σύνθεση υλικών."
+          }
+        }
+      ],
+      "document": {
+        "role": "mix-data-sheet",
+        "url": "https://euval.com/wp-content/uploads/83.10-Koren.pdf",
+        "file": "assets/83.10-Koren.pdf",
+        "bytes": 150951,
+        "sha256": "d18cc10422d3db8e2e1a2d805f0bff12200966234ea08087a90fb66e9fdda3ee",
+        "pages": 1
+      },
+      "technical": {
+        "flexion_N_per_mm2": 7.7,
+        "abrasion_cm3_per_50cm2": 16.3,
+        "absorption_percent": 3.7,
+        "density_kg_per_m3": 2600,
+        "slip_classes_listed": [
+          "R9",
+          "R10",
+          "R11"
+        ],
+        "fire_class": "A1fl"
+      }
+    },
+    {
+      "id": "takai",
+      "code": "83.20",
+      "name": "TAKAI",
+      "url": "https://euval.com/en/collections/matheria/83-20-takai/",
+      "copy": {
+        "en": "Angular white, silver-grey and charcoal marble fragments on white.",
+        "el": "Γωνιώδεις ψηφίδες λευκού, ασημόγκριζου και ανθρακί μαρμάρου σε λευκή βάση."
+      },
+      "media": [
+        {
+          "role": "swatch",
+          "url": "https://euval.com/wp-content/uploads/83.20-TAKAI-scaled.webp",
+          "file": "assets/83.20-TAKAI-scaled.webp",
+          "bytes": 430900,
+          "sha256": "ae6b9a4cdf47229aeb0da166bf3ec1a78c3e21e5600d07a8d6dc3a342fafee92",
+          "width": 1920,
+          "height": 1920,
+          "alt": {
+            "en": "Takai · Angular white, silver-grey and charcoal marble fragments on white.",
+            "el": "Takai · Γωνιώδεις ψηφίδες λευκού, ασημόγκριζου και ανθρακί μαρμάρου σε λευκή βάση."
+          }
+        },
+        {
+          "role": "full-slab",
+          "url": "https://euval.com/wp-content/uploads/83.20-TAKAIlastra.jpg",
+          "file": "assets/83.20-TAKAIlastra.jpg",
+          "bytes": 544668,
+          "sha256": "607e16f6a0daf442116568786bd8cf5429b87a16bcc2ab9266dd91bc93197c4c",
+          "width": 1800,
+          "height": 1200,
+          "alt": {
+            "en": "Takai slab on the factory floor.",
+            "el": "Ολόκληρη πλάκα Takai στο εργοστάσιο της Euval."
+          }
+        },
+        {
+          "role": "still-life",
+          "url": "https://euval.com/wp-content/uploads/83.20-TAKAI-still.jpg",
+          "file": "assets/83.20-TAKAI-still.jpg",
+          "bytes": 570367,
+          "sha256": "8c627a012217383b969ffc6f4108fbb7521d4bbc823fac5bd2b9974d2b1641d2",
+          "width": 1800,
+          "height": 1800,
+          "alt": {
+            "en": "Takai terrazzo sample in a material study.",
+            "el": "Δείγμα terrazzo Takai σε σύνθεση υλικών."
+          }
+        }
+      ],
+      "document": {
+        "role": "mix-data-sheet",
+        "url": "https://euval.com/wp-content/uploads/83.20-Takai.pdf",
+        "file": "assets/83.20-Takai.pdf",
+        "bytes": 149943,
+        "sha256": "d0a3a1724b940b5bba8ce07fbaa3c7c0e35997afe69f5f50daaf43d9f28b1c97",
+        "pages": 1
+      },
+      "technical": {
+        "flexion_N_per_mm2": 7.7,
+        "abrasion_cm3_per_50cm2": 14.8,
+        "absorption_percent": 3.3,
+        "density_kg_per_m3": 2600,
+        "slip_classes_listed": [
+          "R9",
+          "R10",
+          "R11"
+        ],
+        "fire_class": "A1fl"
+      }
+    }
+  ],
+  "technicalScope": {
+    "source": "Each mix data sheet, PDF page 1. Values checked against the corresponding column of the repository technical table.",
+    "tests": {
+      "EN 13748-1": [
+        "flexion",
+        "abrasion",
+        "water absorption",
+        "fire"
+      ],
+      "DIN 51130": [
+        "slip classes"
+      ]
+    },
+    "caveat": "The sheets list three slip classes without linking them to a finish on a particular mix. Confirm the finish before specifying any class."
+  },
+  "materialReferenceOnly": {
+    "source": "Specification-en.pdf, p. 1 material and p. 2 sizes and finishes. General Euval range. Never join these dimensions to mixes without evidence.",
+    "binding": "white cement",
+    "aggregate": "marble",
+    "slabs_cm": [
+      [
+        305,
+        125
+      ]
+    ],
+    "tiles_cm": [
+      [
+        50,
+        30
+      ],
+      [
+        60,
+        30
+      ],
+      [
+        60,
+        40
+      ],
+      [
+        30,
+        30
+      ],
+      [
+        40,
+        40
+      ],
+      [
+        60,
+        60
+      ],
+      [
+        50,
+        50
+      ],
+      [
+        25,
+        25
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "largeTiles_cm": [
+      [
+        80,
+        40
+      ],
+      [
+        80,
+        60
+      ],
+      [
+        120,
+        60
+      ],
+      [
+        100,
+        100
+      ],
+      [
+        120,
+        120
+      ],
+      [
+        80,
+        80
+      ],
+      [
+        90,
+        90
+      ]
+    ],
+    "thickness_cm": [
+      2,
+      3,
+      4
+    ],
+    "surfaceNames": [
+      "honed R9",
+      "honed R10",
+      "sandblasted R11",
+      "brushed",
+      "polished"
+    ]
+  },
+  "pagePlan": {
+    "category": "Show terrazzo and a sample of the aggregate. Use the Koren still life on the collection card.",
+    "collection": "Compare all nine unframed swatches. Keep the colour name and code available as text.",
+    "detail": "Select a mix in this collection. Pair its material close-up with the full slab, own technical values and own PDF. Include the still life only if it exists.",
+    "example": "koren",
+    "moodboard": "Use the swatch as the material layer. Preserve the mix ID and collection ID.",
+    "enquiry": [
+      "samples",
+      "info"
+    ]
+  },
+  "reconciliation": {
+    "matchedMixes": 9,
+    "matchedTechnicalValues": 54,
+    "officialMedia": 21,
+    "productIds": [],
+    "existingHero": "83.10 KOREN still life is the current card.",
+    "additionalMedia": "Nine full slab references and the Nurek and Takai still lifes supplement the current nine chips and Koren card.",
+    "holds": [
+      "The nine codes identify mixes, with no separate article listed per size or treatment. Keep them on the collection.",
+      "Do not attach a slip class to polished. The general brand sources disagree.",
+      "Do not fill compressive strength from other pages. These sheets do not provide it.",
+      "Treat bilingual editorial copy as a draft."
+    ]
+  }
+}

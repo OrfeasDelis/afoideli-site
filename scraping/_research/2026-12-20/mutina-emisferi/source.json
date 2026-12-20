@@ -1,0 +1,655 @@
+{
+  "id": "mutina-emisferi",
+  "category": "shading",
+  "brand": "mutina",
+  "name": "Emisferi",
+  "status": "source-review",
+  "checked": "2026-12-20",
+  "slug": "mutina-emisferi",
+  "brandName": "Mutina",
+  "categoryLabel": {
+    "el": "Σκίαστρα",
+    "en": "Sunbreaks"
+  },
+  "manufacturerCategory": "Bricks",
+  "designer": "Note (design studio)",
+  "designYear": 2026,
+  "sourceIndexNote": "PDF page numbers count the cover as 1. Paths are relative to this JSON file. The draft copy and page plan are editorial proposals.",
+  "sources": [
+    {
+      "id": "web",
+      "url": "https://www.mutina.it/en/3d-elements/emisferi-by-note-design-studio",
+      "sections": [
+        "Introduction",
+        "Note (design studio)",
+        "Sizes & Colors",
+        "Downloads"
+      ]
+    },
+    {
+      "id": "catalogue",
+      "url": "https://www.mutina.it/downloads/16863/1808/Mutina_Emisferi.pdf",
+      "label": {
+        "el": "Κατάλογος Emisferi",
+        "en": "Emisferi catalogue"
+      },
+      "languages": [
+        "en",
+        "it"
+      ],
+      "edition": "2026-06",
+      "pages": 12,
+      "pageIndex": {
+        "4": "Concept, process and glaze",
+        "10": "Dimensions, colours and applications",
+        "11": "Design studio",
+        "12": "Credits and edition"
+      },
+      "file": "assets/Mutina_Emisferi.pdf",
+      "sizeBytes": 7379646,
+      "sha256": "89468aa512dd234a1c7a2b0a9446d5e9fd81f47fae2ea9f1c9891860850d42c7"
+    },
+    {
+      "id": "technical",
+      "url": "https://www.mutina.it/downloads/16863/1810/TechnicalFeatures_Emisferi.pdf",
+      "label": {
+        "el": "Τεχνικά στοιχεία και τοποθέτηση",
+        "en": "Technical and installation sheet"
+      },
+      "languages": [
+        "it",
+        "en",
+        "es",
+        "fr"
+      ],
+      "pages": 20,
+      "pageIndex": {
+        "8": "EN. Product, profiles, general limits",
+        "9": "EN. Anchoring, tolerance, colours and laying patterns",
+        "10": "EN. Test values and packing",
+        "14": "ES. Compare the third anchoring diagram with page 9"
+      },
+      "file": "assets/TechnicalFeatures_Emisferi.pdf",
+      "sizeBytes": 313866,
+      "sha256": "6ae80f65bc1cd3b167e092d2a28139754bacf0177cc63c85fb08f76aa327b27b"
+    },
+    {
+      "id": "cad",
+      "url": "https://www.mutina.it/downloads/16863/1812/EMISFERI%203D.zip",
+      "label": {
+        "el": "Τρισδιάστατα αρχεία CAD",
+        "en": "3D CAD files"
+      },
+      "modelFormats": [
+        "3dm",
+        "3ds",
+        "dwg",
+        "dxf",
+        "obj",
+        "skp"
+      ],
+      "additionalFiles": [
+        "mtl",
+        "jpg"
+      ],
+      "inspection": "ZIP inventory and integrity check only",
+      "source": "web / Downloads",
+      "file": "assets/EMISFERI-3D.zip",
+      "sizeBytes": 77282,
+      "sha256": "aa0db311d39279a6bad9d34e91d8b58fae39c7e38e30a9e60235c792387af4de"
+    },
+    {
+      "id": "colours",
+      "url": "https://www.mutina.it/api/collection/16854/compositions?lg=2&state=1",
+      "source": "web / View all colors & combinations",
+      "field": "samples[0].items",
+      "note": "The code field identifies a website item. No verified article codes."
+    },
+    {
+      "id": "press-archive",
+      "filename": "IMAGES_EMISFER_HR.zip",
+      "sha256": "68ea1bbfd35dfdcc4ac5ca2df7487ec36d4aa0a7bae4e7e9521a275a5a5390ca",
+      "sizeBytes": 59747823,
+      "url": "https://www.mutina.it/downloads/16863/1809/IMAGES_EMISFER_HR.zip",
+      "source": "Manufacturer download. ZIP and supplied press archive match byte for byte.",
+      "selection": "Six unmodified JPEGs extracted from JPEG/. Thumbs.db omitted."
+    }
+  ],
+  "copy": {
+    "categoryCard": {
+      "el": "Διάτρητο διαχωριστικό από κεραμικά στοιχεία σε τρία χρώματα.",
+      "en": "An openwork screen built from ceramic modules in three colours."
+    },
+    "intro": {
+      "el": "Το Note (design studio) σχεδίασε για τη Mutina ένα κεραμικό στοιχείο με δύο ημικυκλικές εγκοπές. Όταν τα στοιχεία συναντιούνται, οι εγκοπές σχηματίζουν κύκλους που αφήνουν το φως να περάσει.",
+      "en": "Note (design studio) designed a ceramic module for Mutina with two semicircular cut-outs. Where neighbouring curves meet, a circle opens to let light through."
+    },
+    "product": {
+      "el": "Το Emisferi έχει διαστάσεις 33 × 33 × 10 cm. Το ματ υάλωμα εφαρμόζεται στο χέρι και δίνει μικρές τονικές διαφορές από τεμάχιο σε τεμάχιο.",
+      "en": "Each Emisferi module measures 33 × 33 × 10 cm. The matt glaze is applied by hand, so the tone varies slightly from piece to piece."
+    },
+    "sources": [
+      "web",
+      "catalogue pp. 4, 10",
+      "technical pp. 8–9"
+    ]
+  },
+  "products": [
+    {
+      "id": "mutina-emisferi-element",
+      "slug": "mutina-emisferi-element",
+      "name": "Emisferi",
+      "type": {
+        "el": "Κεραμικό στοιχείο διαχωριστικού",
+        "en": "Ceramic screen module"
+      },
+      "manufacturerArticleCode": null,
+      "nominalMm": {
+        "width": 330,
+        "height": 330,
+        "depth": 100
+      },
+      "statedToleranceMm": 5,
+      "material": {
+        "el": "Εφυαλωμένο κεραμικό",
+        "en": "Glazed ceramic"
+      },
+      "production": {
+        "el": "Χύτευση σε καλούπι",
+        "en": "Slip casting"
+      },
+      "finish": {
+        "el": "Ματ υάλωμα στο χέρι",
+        "en": "Hand-applied matt glaze"
+      },
+      "use": {
+        "application": "non-structural wall or partition",
+        "locations": [
+          "indoor",
+          "outdoor"
+        ],
+        "settings": [
+          "residential",
+          "commercial"
+        ]
+      },
+      "finishes": [
+        {
+          "id": "beige",
+          "name": "Beige",
+          "imageId": "element-beige",
+          "existingGalleryIndex": 0,
+          "manufacturerArticleCode": null,
+          "websiteItemId": 16956,
+          "source": "colours"
+        },
+        {
+          "id": "light-blue",
+          "name": "Light Blue",
+          "imageId": "element-light-blue",
+          "existingGalleryIndex": 1,
+          "manufacturerArticleCode": null,
+          "websiteItemId": 16883,
+          "source": "colours"
+        },
+        {
+          "id": "brown",
+          "name": "Brown",
+          "imageId": "element-brown",
+          "existingGalleryIndex": 2,
+          "manufacturerArticleCode": null,
+          "websiteItemId": 16955,
+          "source": "colours"
+        }
+      ],
+      "sources": [
+        "web / Sizes & Colors",
+        "catalogue pp. 4, 10",
+        "technical pp. 8–9",
+        "colours"
+      ]
+    }
+  ],
+  "packing": {
+    "piecesPerM2": 9.18,
+    "piecesPerBox": 1,
+    "boxesPerPallet": 46,
+    "kgPerBox": 5.6,
+    "kgPerPallet": 257.6,
+    "m2PerPallet": 5.01,
+    "source": "technical p. 10 / Packing",
+    "scope": "Manufacturer packing data. No order quantity inferred."
+  },
+  "performance": {
+    "source": "technical p. 10 / Technical features",
+    "tests": [
+      {
+        "property": "dimensional class",
+        "value": "T2 – R2",
+        "standard": "UNI EN 772-16"
+      },
+      {
+        "property": "water absorption",
+        "value": "1%",
+        "standard": "UNI EN 772-21:2011"
+      },
+      {
+        "property": "active soluble salts",
+        "value": "S0",
+        "standard": "UNI EN 772-5:2016"
+      },
+      {
+        "property": "freeze–thaw resistance",
+        "value": "F2",
+        "standard": "UNI EN CEN/TS 772-22:2006"
+      },
+      {
+        "property": "horizontal variable loads",
+        "value": "C2",
+        "standard": "D.M. 1401/2008"
+      }
+    ],
+    "reportedRecycledContentPercent": 5,
+    "availableOnRequest": [
+      "VOC emission",
+      "Declaration of Contents",
+      "SDS",
+      "BPD3",
+      "HPD"
+    ],
+    "displayNote": "Do not infer a project certification or a solar-shading coefficient."
+  },
+  "assemblyReference": {
+    "source": "technical pp. 8–9, drawings visually checked",
+    "scope": "For drawing lookup only. The project designer must confirm conditions, anchoring and local requirements. Do not generate a construction recommendation from these figures.",
+    "profiles": [
+      "Linear profile 300",
+      "Top profile 300"
+    ],
+    "profileMaterial": "painted wood",
+    "profileColourShown": "Beige",
+    "profileDrawingDimensionsCm": [
+      12.5,
+      300,
+      4
+    ],
+    "qualification": "A single dimension caption appears with the profile assembly. Do not assign a per-item size to both profiles without confirmation.",
+    "recommendedAdhesive": "Mutina adhesive",
+    "adhesiveSoldSeparately": true,
+    "patternsShown": [
+      "paired side notches",
+      "paired top and bottom notches"
+    ],
+    "endFaces": "Two flat ends are shown without glaze or finish.",
+    "jointWidthMm": null,
+    "anchoringDrawings": [
+      {
+        "position": "top left",
+        "edgesShown": [
+          "top",
+          "bottom",
+          "left",
+          "right"
+        ],
+        "labelSidesEN": 4,
+        "maxHeightCm": 300,
+        "maxWidthCm": 200,
+        "labelConflict": false
+      },
+      {
+        "position": "top centre",
+        "edgesShown": [
+          "top",
+          "bottom",
+          "left"
+        ],
+        "labelSidesEN": 3,
+        "maxHeightCm": 300,
+        "maxWidthCm": 200,
+        "labelConflict": false
+      },
+      {
+        "position": "top right",
+        "edgesShown": [
+          "left",
+          "right",
+          "bottom"
+        ],
+        "labelSidesEN": 2,
+        "maxHeightCm": 300,
+        "maxWidthCm": 200,
+        "labelConflict": true
+      },
+      {
+        "position": "bottom left",
+        "edgesShown": [
+          "top",
+          "bottom"
+        ],
+        "labelSidesEN": 2,
+        "maxHeightCm": 300,
+        "maxWidthCm": 200,
+        "labelConflict": false
+      },
+      {
+        "position": "bottom centre",
+        "edgesShown": [
+          "left",
+          "bottom"
+        ],
+        "labelSidesEN": 2,
+        "maxHeightCm": 250,
+        "maxWidthCm": 100,
+        "labelConflict": false
+      }
+    ],
+    "conflict": "The top-right diagram on PDF page 9 has arrows on three edges and an English caption for two. Spanish page 14 labels the same drawing as three. Keep the entire chart out of automated sizing. The general orientations on page 8 do not establish limits for every edge arrangement."
+  },
+  "media": [
+    {
+      "id": "wall-beige",
+      "source": "web",
+      "role": "category-card",
+      "colourIds": [
+        "beige"
+      ],
+      "alt": {
+        "el": "Μαύρη καρέκλα μπροστά σε τοίχο Emisferi Beige με σειρές από κυκλικά ανοίγματα.",
+        "en": "Black chair in front of rows of circular openings in an Emisferi Beige wall."
+      },
+      "credit": "© Peter Vinther 2026",
+      "url": "https://www.mutina.it/media/immagini/17497_z_260608_MUTINA_0359_2640.jpg",
+      "width": 2074,
+      "height": 2640,
+      "file": "assets/17497_z_260608_MUTINA_0359_2640.jpg",
+      "sizeBytes": 1075276,
+      "sha256": "577a129980bfbc57376c963be8aa0414ca307c520346283ab7273f963008c658",
+      "existingWebImage": "/media/mutina/emisferi/ambient-02-17497-z-260608-mutina-0359-2640.webp"
+    },
+    {
+      "id": "wall-and-counter",
+      "source": "web",
+      "role": "collection-setting",
+      "colourIds": [
+        "beige",
+        "light-blue"
+      ],
+      "alt": {
+        "el": "Πάγκος με στοιχεία Emisferi Light Blue μπροστά σε τοίχο Emisferi Beige και ξύλινο σκαμνί.",
+        "en": "Emisferi Light Blue counter in front of an Emisferi Beige wall, with a wooden stool."
+      },
+      "credit": "© Peter Vinther 2026",
+      "url": "https://www.mutina.it/media/immagini/17478_z_260608_MUTINA_0324_2640.jpg",
+      "width": 2074,
+      "height": 2640,
+      "file": "assets/17478_z_260608_MUTINA_0324_2640.jpg",
+      "sizeBytes": 1328021,
+      "sha256": "9058631677ecb7300b9e92ac9ca8676c45f70d33eef6ea36dc8fc5fd053322f7"
+    },
+    {
+      "id": "panzeri-1",
+      "source": "press-archive",
+      "role": "collection-hero",
+      "colourIds": [
+        "beige",
+        "brown",
+        "light-blue"
+      ],
+      "alt": {
+        "el": "Στοιχεία Emisferi σε Beige, Brown και Light Blue με τις καμπύλες τους στο πλάι ή στην κορυφή.",
+        "en": "Emisferi in Beige, Brown and Light Blue, with curves facing sideways or upwards."
+      },
+      "credit": "Nicolò Panzeri",
+      "url": "https://www.mutina.it/downloads/16863/1809/IMAGES_EMISFER_HR.zip",
+      "width": 8010,
+      "height": 5342,
+      "file": "assets/Ph.Nicolo_Panzeri_Emisferi_1.jpg",
+      "sizeBytes": 8577927,
+      "sha256": "e39272e11b4370562f63e025e9dbebe2b8a8ac0d641c83756854459f8a81bc1d",
+      "archiveMember": "JPEG/Ph.Nicolo_Panzeri_Emisferi_1.jpg"
+    },
+    {
+      "id": "panzeri-2",
+      "source": "press-archive",
+      "role": "arrangement-detail",
+      "colourIds": [
+        "brown"
+      ],
+      "alt": {
+        "el": "Τέσσερα στοιχεία Emisferi Brown σε δύο σειρές σχηματίζουν δύο κυκλικά ανοίγματα.",
+        "en": "Four Emisferi Brown modules form two circular openings in a two-row arrangement."
+      },
+      "credit": "Nicolò Panzeri",
+      "url": "https://www.mutina.it/downloads/16863/1809/IMAGES_EMISFER_HR.zip",
+      "width": 4372,
+      "height": 5464,
+      "file": "assets/Ph.Nicolo_Panzeri_Emisferi_2.jpg",
+      "sizeBytes": 12332056,
+      "sha256": "c60a319d3f9539f4e84e4bcd60da51834bb54a4a86b87a41bd295e2b56f63466",
+      "archiveMember": "JPEG/Ph.Nicolo_Panzeri_Emisferi_2.jpg"
+    },
+    {
+      "id": "panzeri-3",
+      "source": "press-archive",
+      "role": "arrangement-wide",
+      "colourIds": [
+        "brown"
+      ],
+      "alt": {
+        "el": "Έξι στοιχεία Emisferi Brown σχηματίζουν τέσσερα κυκλικά ανοίγματα.",
+        "en": "Six Emisferi Brown modules form four circular openings."
+      },
+      "credit": "Nicolò Panzeri",
+      "url": "https://www.mutina.it/downloads/16863/1809/IMAGES_EMISFER_HR.zip",
+      "width": 7966,
+      "height": 5312,
+      "file": "assets/Ph.Nicolo_Panzeri_Emisferi_3.jpg",
+      "sizeBytes": 9872252,
+      "sha256": "f1380f9e77c26ac28c90147e02465e8a85b121a347864848faaa1d151efb541d",
+      "archiveMember": "JPEG/Ph.Nicolo_Panzeri_Emisferi_3.jpg"
+    },
+    {
+      "id": "panzeri-4",
+      "source": "press-archive",
+      "role": "scale-and-orientation",
+      "colourIds": [
+        "beige"
+      ],
+      "alt": {
+        "el": "Ένα χέρι ακουμπά δύο στοιβαγμένα Emisferi Beige δίπλα σε τρίτο στοιχείο στραμμένο κατά ένα τέταρτο της στροφής.",
+        "en": "A hand rests on two stacked Emisferi Beige modules beside a third turned through a quarter turn."
+      },
+      "credit": "Nicolò Panzeri",
+      "url": "https://www.mutina.it/downloads/16863/1809/IMAGES_EMISFER_HR.zip",
+      "width": 4000,
+      "height": 5000,
+      "file": "assets/Ph.Nicolo_Panzeri_Emisferi_4.jpg",
+      "sizeBytes": 9985835,
+      "sha256": "7ed23e31ed96ca900be3c5393e05c12acdb1f4dc3ec691b2cd5e8846d4e762bc",
+      "archiveMember": "JPEG/Ph.Nicolo_Panzeri_Emisferi_4.jpg"
+    },
+    {
+      "id": "panzeri-5",
+      "source": "press-archive",
+      "role": "collection-hero-portrait",
+      "colourIds": [
+        "brown",
+        "light-blue",
+        "beige"
+      ],
+      "alt": {
+        "el": "Δύο στοιχεία Emisferi σε Brown και Light Blue το ένα πάνω στο άλλο, δίπλα σε ένα στοιχείο Beige.",
+        "en": "Emisferi Brown stacked above Light Blue beside a Beige module."
+      },
+      "credit": "Nicolò Panzeri",
+      "url": "https://www.mutina.it/downloads/16863/1809/IMAGES_EMISFER_HR.zip",
+      "width": 4000,
+      "height": 5000,
+      "file": "assets/Ph.Nicolo_Panzeri_Emisferi_5.jpg",
+      "sizeBytes": 10282797,
+      "sha256": "781daf48dd28200f88120d1fd812904941dddfb36686796874f2d2d71760fc2e",
+      "archiveMember": "JPEG/Ph.Nicolo_Panzeri_Emisferi_5.jpg"
+    },
+    {
+      "id": "panzeri-6",
+      "source": "press-archive",
+      "role": "surface-detail",
+      "colourIds": [
+        "brown"
+      ],
+      "alt": {
+        "el": "Κοντινή όψη της ματ επιφάνειας και της σκιάς στην καμπύλη του Emisferi Brown.",
+        "en": "Close view of the matt glaze and shadow along the curved edge of Emisferi Brown."
+      },
+      "credit": "Nicolò Panzeri",
+      "url": "https://www.mutina.it/downloads/16863/1809/IMAGES_EMISFER_HR.zip",
+      "width": 4000,
+      "height": 5000,
+      "file": "assets/Ph.Nicolo_Panzeri_Emisferi_6.jpg",
+      "sizeBytes": 9126184,
+      "sha256": "44e7de27c8c123d552390a06076362c543ae3c1a6e9ef55ae5f66287227344e3",
+      "archiveMember": "JPEG/Ph.Nicolo_Panzeri_Emisferi_6.jpg"
+    },
+    {
+      "id": "element-beige",
+      "source": "colours",
+      "role": "selected-product",
+      "colourIds": [
+        "beige"
+      ],
+      "alt": {
+        "el": "Κεραμικό στοιχείο Emisferi σε Beige, με ημικυκλικές εγκοπές πάνω και κάτω.",
+        "en": "Emisferi ceramic module in Beige, with semicircular cut-outs at the top and bottom."
+      },
+      "credit": "ModoFotgrafia.it",
+      "url": "https://www.mutina.it/media/immagini/17575_z_beige-5848_880.jpg",
+      "width": 880,
+      "height": 880,
+      "file": "assets/17575_z_beige-5848_880.jpg",
+      "sizeBytes": 286612,
+      "sha256": "ed30ab4449889a62a646b1216704b5665c2b19601118484c15096764a89c67ed",
+      "existingWebImage": "/media/mutina/emisferi/swatch-16956-17575-z-beige-5848-880.webp"
+    },
+    {
+      "id": "element-light-blue",
+      "source": "colours",
+      "role": "selected-product",
+      "colourIds": [
+        "light-blue"
+      ],
+      "alt": {
+        "el": "Κεραμικό στοιχείο Emisferi σε Light Blue, με ημικυκλικές εγκοπές πάνω και κάτω.",
+        "en": "Emisferi ceramic module in Light Blue, with semicircular cut-outs at the top and bottom."
+      },
+      "credit": "ModoFotgrafia.it",
+      "url": "https://www.mutina.it/media/immagini/17511_z_azzurro-5853_880.jpg",
+      "width": 880,
+      "height": 880,
+      "file": "assets/17511_z_azzurro-5853_880.jpg",
+      "sizeBytes": 306163,
+      "sha256": "a84fc3948dda598a380e31236524accf9574e71e40af002681d8cb4479249c34",
+      "existingWebImage": "/media/mutina/emisferi/swatch-16883-17511-z-azzurro-5853-880.webp"
+    },
+    {
+      "id": "element-brown",
+      "source": "colours",
+      "role": "selected-product",
+      "colourIds": [
+        "brown"
+      ],
+      "alt": {
+        "el": "Κεραμικό στοιχείο Emisferi σε Brown, με ημικυκλικές εγκοπές πάνω και κάτω.",
+        "en": "Emisferi ceramic module in Brown, with semicircular cut-outs at the top and bottom."
+      },
+      "credit": "ModoFotgrafia.it",
+      "url": "https://www.mutina.it/media/immagini/17574_z_marrone-5855_880.jpg",
+      "width": 880,
+      "height": 880,
+      "file": "assets/17574_z_marrone-5855_880.jpg",
+      "sizeBytes": 319470,
+      "sha256": "5704210f23400c67323ae77a62ca7b23056da2f64d1902db44eac24563b9e868",
+      "existingWebImage": "/media/mutina/emisferi/swatch-16955-17574-z-marrone-5855-880.webp"
+    }
+  ],
+  "pagePlan": {
+    "category": {
+      "image": "wall-beige",
+      "link": "mutina-emisferi",
+      "display": [
+        "brandName",
+        "name",
+        "copy.categoryCard"
+      ],
+      "behaviour": "One collection card, with no enquiry control. Keep use and colour available for filtering when the wider category has alternatives."
+    },
+    "collection": {
+      "hero": "panzeri-1",
+      "portraitHero": "panzeri-5",
+      "gallery": [
+        "wall-beige",
+        "wall-and-counter",
+        "panzeri-3",
+        "panzeri-4",
+        "panzeri-2",
+        "panzeri-6"
+      ],
+      "productIds": [
+        "mutina-emisferi-element"
+      ],
+      "behaviour": "Show the installed scale, the two patterns and the three colours. Each colour leads to the same module with its own finish selected."
+    },
+    "product": {
+      "defaultFinishId": "beige",
+      "display": [
+        "selected product photograph",
+        "finish name",
+        "nominal dimensions",
+        "material",
+        "use",
+        "tolerance",
+        "profiles",
+        "packing",
+        "downloads"
+      ],
+      "downloads": [
+        "technical",
+        "catalogue",
+        "cad"
+      ],
+      "enquiryTypes": [
+        "samples",
+        "info",
+        "project"
+      ],
+      "selectionKey": [
+        "product.id",
+        "finish.id"
+      ],
+      "behaviour": "Use the named finish images for the selector and main view. Save or enquire only on the chosen module and finish. Keep dimensions fixed. Profiles are supporting information."
+    }
+  },
+  "reconciliation": {
+    "existingCollection": "content/collections/mutina-emisferi.json",
+    "existingProduct": "content/products/mutina-emisferi-element.json",
+    "reused": "The current product, three finish IDs, gallery order and category card are retained. The source JPEGs are originals for review. Existing site derivatives keep their own dimensions.",
+    "correction": {
+      "obsoleteUrl": "https://www.mutina.it/downloads/16863/1810/TechnicalFeatures__Emisferi.pdf",
+      "observedResult": "Redirect to Mutina English homepage, HTML instead of PDF",
+      "verifiedPdfUrl": "https://www.mutina.it/downloads/16863/1810/TechnicalFeatures_Emisferi.pdf"
+    },
+    "additions": [
+      "Six high-resolution source JPEGs with credits and bilingual alt text",
+      "Two installed photographs and three matched product views",
+      "CAD archive and verified PDFs",
+      "Packing and profile drawing references",
+      "Ambiguous anchoring diagram identified"
+    ],
+    "review": [
+      "No printed manufacturer article codes for the module, colours or profiles. Preserve nulls.",
+      "Individual profile photos, size assignment and the installation video URL are not established by the linked pages.",
+      "Use slip casting as stated on the collection page and in the material field. A conflicting English bullet on technical page 8 mentions tape casting.",
+      "No quantified shading performance is supplied.",
+      "Verify the Greek copy and the availability of public file downloads before changing the current request-only links. The catalogue credits and permissions notice are on page 12."
+    ]
+  }
+}
