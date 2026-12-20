@@ -180,6 +180,7 @@ final class Afoideli_Moodboards_Builder {
 				'exact'         => 0,
 				'photo_only'    => array(),
 				'missing_photo' => array(),
+				'default_no_photo' => array(),
 				'unmapped'      => array(),
 				'special'       => array(),
 				'renamed'       => array(),
@@ -218,7 +219,7 @@ final class Afoideli_Moodboards_Builder {
 				++$counts['entries'];
 				$counts['choices'] += $one['report']['choices'];
 				$counts['exact']   += $one['report']['exact'];
-				foreach ( array( 'photo_only', 'missing_photo' ) as $flag ) {
+				foreach ( array( 'photo_only', 'missing_photo', 'default_no_photo' ) as $flag ) {
 					if ( $one['report'][ $flag ] ) {
 						$counts[ $flag ][] = $entry['uid'];
 					}
@@ -455,6 +456,7 @@ final class Afoideli_Moodboards_Builder {
 					'exact'         => (int) ( $counts['exact'] ?? 0 ),
 					'photo_only'    => (array) ( $counts['photo_only'] ?? array() ),
 					'missing_photo' => (array) ( $counts['missing_photo'] ?? array() ),
+					'default_no_photo' => (array) ( $counts['default_no_photo'] ?? array() ),
 					'unmapped'      => (array) ( $counts['unmapped'] ?? array() ),
 					'special'       => (array) ( $counts['special'] ?? array() ),
 					'renamed'       => (array) ( $counts['renamed'] ?? array() ),

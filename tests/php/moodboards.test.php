@@ -298,4 +298,27 @@ return array(
 		afd_same( array( 'p:fx-24028436:9mm' ), $d['report']['renamed'] );
 		afd_true( null !== $d['choices'][0]['ref'], 'the identifiers stay whole: a saved item still names its article' );
 	},
+	'the default choice (D-166): a tile collection opens on its field tile, any other on its collection photograph, else its first choice, reported' => static function () use ( $afd_mb_brand, $afd_mb_collection, $afd_mb_colour, $afd_mb_img, $afd_mb_labels ) {
+		$tiles = afoideli_moodboards_derive( $afd_mb_collection( 'mk-terra', 'mk', 'Terra', 'tiles', array( $afd_mb_colour( 'sand', '/media/mk/sand.webp' ) ) ), $afd_mb_brand( 'mk', 'Maker' ), array(), 'en', $afd_mb_labels );
+		afd_same( 'c:sand', $tiles['entry']['card']['default'] );
+		afd_same( false, $tiles['report']['default_no_photo'] );
+		$panels = afoideli_moodboards_derive( $afd_mb_collection( 'mk-p', 'mk', 'P', 'wall-panels', array( $afd_mb_colour( 'oak', '/media/mk/oak.webp' ) ) ), $afd_mb_brand( 'mk', 'Maker' ), array(), 'en', $afd_mb_labels );
+		afd_same( 'cover', $panels['entry']['card']['default'] );
+		$tap = array(
+			'id'        => 'fx-1',
+			'name'      => 'FX-1',
+			'imageMode' => 'isolated',
+			'formats'   => array(),
+			'gallery'   => array( $afd_mb_img( '/media/fx-1-chrome.webp' ) ),
+			'finishes'  => array( array( 'id' => 'chrome', 'name' => 'Chrome', 'swatch' => '/media/f/chrome.webp', 'status' => 'documented', 'image' => 0 ) ),
+		);
+		$taps = afoideli_moodboards_derive( $afd_mb_collection( 'fx-linea', 'fx', 'Linea', 'taps' ), $afd_mb_brand( 'fx', 'Fx' ), array( 'fx-1' => $tap ), 'en', $afd_mb_labels );
+		afd_same( 'cover', $taps['entry']['card']['default'] );
+		afd_same( array( 'p:fx-1:chrome' ), array_column( $taps['choices'], 'id' ), 'its product choices stay as they are' );
+		$bare = afoideli_moodboards_derive( $afd_mb_collection( 'fx-bare', 'fx', 'Bare', 'taps', array(), null ), $afd_mb_brand( 'fx', 'Fx' ), array( 'fx-1' => $tap ), 'en', $afd_mb_labels );
+		afd_same( 'p:fx-1:chrome', $bare['entry']['card']['default'] );
+		afd_same( true, $bare['report']['default_no_photo'] );
+		$none = afoideli_moodboards_derive( $afd_mb_collection( 'fx-none', 'fx', 'None', 'taps', array(), null ), $afd_mb_brand( 'fx', 'Fx' ), array(), 'en', $afd_mb_labels );
+		afd_same( null, $none['entry']['card']['default'] );
+	},
 );

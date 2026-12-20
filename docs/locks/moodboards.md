@@ -72,7 +72,8 @@ The cards and their number; nothing else. A board is the visitor's and never par
 The frame (header, menu, footer), the saved list (`AFD.saved`) and the enquiry form on Contact are the theme's own.
 «Add to board» (`assets/js/moodboards-add.js`, `assets/css/moodboards-add.css`) is this family's and is loaded on the
 product pages (D-161 to D-164) and on a maker's page, for its collection previews (D-165); those families' own files
-do not draw it.
+do not draw it. A preview places the entry's default choice (D-166): a tile collection's field sample, any other
+collection's labelled collection photograph.
 
 ## 3. How it is published and found
 

@@ -229,7 +229,7 @@ export default async function moodboards({ ROOT, check, wp, importAll, read, wri
   const product = await get("/products/fantini-nostromo-24028436/");
   check("a product page loads the action's script and words; its HTML holds no board", /moodboards-add\.js/.test(product.html) && /"moodboards":\{/.test(product.html) && !product.html.includes("mb-add-panel"));
 
-  // ------------------------------------------------------------------------- a maker's collection previews (D-165)
+  // ------------------------------------------------------------------------- a maker's collection previews (D-165, D-166)
   const preview = (lang, collection) => sel({ lang, collection, preview: "1" });
   const firstChoice = async (lang, collection) => (await route(`/${collection}`, { lang, limit: "1" })).choices?.[0];
   for (const lang of ["el", "en"]) {
@@ -243,11 +243,23 @@ export default async function moodboards({ ROOT, check, wp, importAll, read, wri
     check(`${lang}: a tile range's preview is its first choice, the field tile's sample, with the index's verdict`, marbles[0].choices[0].id === field?.id && marbles[0].choices[0].type === "tile-sample" && marbles[0].exact === field?.exact);
     const photo = await preview(lang, "fima-slide");
     check(`${lang}: a photo-only collection previews as its labelled collection photograph, a visual reference`, photo.status === 200 && photo.choices[0].type === "collection-photo" && photo.choices[0].labelled === true && !photo.exact && photo.choices[0].image?.url, JSON.stringify(photo).slice(0, 300));
-    const cielo = read("collections/ceramica-cielo-itaca.json");
-    const many = await preview(lang, cielo.id);
-    const own = await firstChoice(lang, cielo.id);
-    check(`${lang}: a maker of several categories: its collection's preview is the index's first choice, exact as the index says`, many.status === 200 && many.choices[0].id === own?.id && many.exact === own?.exact);
+    // Every collection other than tiles opens on its labelled collection photograph (D-166), a visual reference; its
+    // product and finish choices stay as they were, and a saved chip is never substituted.
+    for (const id of ["ceramica-cielo-itaca", "ceramica-flaminia-app", "fantini-nostromo"]) {
+      const answer = await preview(lang, id);
+      const own = await firstChoice(lang, id);
+      check(
+        `${lang}: ${id} previews as its labelled collection photograph, a visual reference; its first finish choice stays`,
+        answer.status === 200 && answer.choices[0].id === "cover" && answer.choices[0].type === "collection-photo" && answer.choices[0].labelled === true && answer.exact === false && answer.choices[0].image?.url && own?.id?.startsWith("p:"),
+        JSON.stringify([answer.choices?.[0]?.id, own?.id]),
+      );
+      const kept = await route("/choices", { lang, ids: `${id}|${own?.id}` });
+      check(`${lang}: ${id}: a board already holding its first finish choice keeps it`, kept.choices?.[`${id}|${own?.id}`]?.id === own?.id);
+    }
   }
+  const listed = (await route("", { lang: "en", q: "itaca" })).entries?.find((e) => e.id === "ceramica-cielo-itaca");
+  check("the catalogue card names its default: the photograph for a collection other than tiles, the field tile for tiles", listed?.default === "cover" && (await route("", { lang: "en", brand: "florim", q: "marble" })).entries?.find((e) => e.id === "florim-marble")?.default?.startsWith("c:"));
+  check("wp afd moodboards status counts the collections other than tiles that open on a choice for want of a photograph", /default without photo/.test(wp(["afd", "moodboards", "status"]).out));
   check("an unknown collection has no preview", (await preview("el", "no-such-collection")).status === 404);
   const makerPage = await get("/brands/florim/");
   check(

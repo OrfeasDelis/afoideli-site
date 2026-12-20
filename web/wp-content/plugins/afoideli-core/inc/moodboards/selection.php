@@ -396,9 +396,9 @@ function afoideli_moodboards_page_answer( array $out, string $lang, array $recor
 }
 
 /**
- * A collection's preview on its maker's page placed on a board (D-165): the entry's default choice, the first the
- * index orders for it (a tile range's field tile, its edge-to-edge sample, before any other piece), else, for a
- * collection whose records give no finish picture, its labelled collection photograph. Exact or a visual reference as
+ * A collection's preview on its maker's page placed on a board (D-165): the entry's default choice (D-166), for a
+ * tile collection the first the index orders for it (its field tile, its edge-to-edge sample), for every other
+ * collection its labelled collection photograph (a visual reference), else, without one, its first choice. Exact or a visual reference as
  * the index holds it, the verdict the Moodboards page shows for the same choice. Two queries: the card, the choice.
  *
  * @param string $lang       "el" or "en".
@@ -429,9 +429,17 @@ function afoideli_moodboards_preview( string $lang, string $collection ): array 
 	if ( ! is_array( $card ) ) {
 		return $out;
 	}
-	$data = $wpdb->get_var( $wpdb->prepare( "SELECT data FROM {$choices} WHERE build = %d AND lang = %s AND uid = %s ORDER BY pos LIMIT 1", $build, $lang, $collection ) );
+	// The entry's default (D-166): its collection photograph, or the choice the build named (a tile collection's field
+	// tile); a card built before the default was named falls back to the first choice, then the photograph.
+	$default = $card['default'] ?? false;
+	$choice  = null;
+	if ( 'cover' !== $default ) {
+		$data   = is_string( $default )
+			? $wpdb->get_var( $wpdb->prepare( "SELECT data FROM {$choices} WHERE build = %d AND lang = %s AND uid = %s AND choice = %s", $build, $lang, $collection, $default ) )
+			: $wpdb->get_var( $wpdb->prepare( "SELECT data FROM {$choices} WHERE build = %d AND lang = %s AND uid = %s ORDER BY pos LIMIT 1", $build, $lang, $collection ) );
+		$choice = is_string( $data ) ? json_decode( $data, true ) : null;
+	}
 	// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-	$choice = is_string( $data ) ? json_decode( $data, true ) : null;
 	if ( ! is_array( $choice ) ) {
 		$choice = afoideli_moodboards_cover_choice( $card );
 	}
