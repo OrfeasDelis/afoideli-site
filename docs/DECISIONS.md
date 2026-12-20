@@ -9,6 +9,22 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-186 · 2026-12-21 · The tiles category v2 is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the tiles category v2, pull request #115, on 21 December 2026 at
+01:10 Athens time (merge commit `f987c61`), and wrote: "Merged".
+
+1. **The build is approved as it stands**: D-185, with the points #115 left to him and listed in
+   `docs/design/pages/TILE_CATEGORY.md`, "v2 (D-185)", "Decided by the build, for the owner": the chooser's order kept
+   from D-094 (most-held first, where the design's screenshot was alphabetical), the record's own size words on a
+   product card, the «Ξανά» / "Retry" link of a failed request, and the board dialog saying exact article or visual
+   reference before Board A and Board B. His merge approves them as built; each stays his to change by a new decision
+   and a new pin.
+2. **The lock is pinned on this entry** (step 7 of `docs/page-workflow.md`): `docs/locks/tile-category.md` records the
+   approval; what to collect, the layout, the files and the budgets are those of pull request #115.
+3. **Left for later, in their own pull requests:** `tests/wp/corpus.mjs` captured again on the v2 pages; the dead tile
+   entry of `assets/js/moodboards-add.js` (D-181).
+
 ## D-185 · 2026-12-21 · The tiles category is rebuilt from its v2 design, and its lock changes with it
 
 **Decided by the owner.** He merged GPT's v2 design of the tiles category, pull request #114 (reviewed head
