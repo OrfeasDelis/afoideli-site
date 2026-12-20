@@ -50,25 +50,27 @@ export async function checkSelectionFlow(page, prefix) {
   await page.goBack();
   await page.locator("#" + product + ' h3 a[href*="bas=ceramic-ag"]').waitFor();
 
-  await page.goto(prefix + "/collections/fantini-nostromo/?fin=matt-black", { waitUntil: "domcontentloaded" });
+  // v2 (D-182): the featured model leads its type, so this one is past the first eight: its address opens its group.
+  await page.goto(prefix + "/collections/fantini-nostromo/?fin=matt-black#fantini-nostromo-5002e010b-4400m111a", { waitUntil: "domcontentloaded" });
   const model = page.locator("#fantini-nostromo-5002e010b-4400m111a");
-  await model.locator(".ad-savebtn").click();
+  await model.locator(".no-save").click();
   const tap = await list();
   assert.match(tap.href, /\?fin=matt-black$/);
   assert.match(tap.name, /4400M111A/);
-  await model.locator(".nt-quick").click();
+  await model.locator(".no-open").click();
   await page.locator('#quick [name="variant"]').selectOption("chrome");
-  assert.match(await page.locator("#quick .nt-product").getAttribute("href"), /\?fin=chrome$/);
+  assert.match(await page.locator("#quick .no-quicklink").getAttribute("href"), /\?fin=chrome$/);
 
   await page.goto(prefix + "/collections/zucchetti-octo-x/", { waitUntil: "domcontentloaded" });
   const octo = page.locator("#zucchetti-zox5760");
-  const photo = octo.locator(".ad-card__media img");
+  const photo = octo.locator(".no-product img");
   const original = await checkCardPhoto(photo, "zox5760-x.webp");
-  await page.locator('.nt-metals label:has(input[value="xp21"])').click();
-  assert.match(await octo.locator("h4 a").getAttribute("href"), /\?fin=xp21$/);
+  // v2 (D-182): the finder's finish choice; the card's whole link carries it.
+  await page.locator('.no-search select[name="fin"]').selectOption("xp21");
+  assert.match(await octo.locator(".no-product").getAttribute("href"), /\?fin=xp21$/);
   await checkCardPhoto(photo, "zox5760-xp21.webp");
-  await page.locator(".nt-clear").click();
-  assert.doesNotMatch(await octo.locator("h4 a").getAttribute("href"), /[?&]fin=/);
+  await page.locator(".no-clear").click();
+  assert.doesNotMatch(await octo.locator(".no-product").getAttribute("href"), /[?&]fin=/);
   assert.deepEqual(await checkCardPhoto(photo, "zox5760-x.webp"), original);
 
   // The chosen Kry article has its own photo. Its saved colour chip uses the white swatch. In v2 (D-180) the size rows
