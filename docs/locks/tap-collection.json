@@ -2,9 +2,9 @@
   "id": "tap-collection",
   "title": "Tap collection page",
   "state": "locked",
-  "version": 11,
+  "version": 12,
   "lockedOn": "2026-12-14",
-  "decision": "D-183",
+  "decision": "D-184",
   "specification": "docs/design/pages/TAP_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -176,7 +176,7 @@
     ]
   },
   "pins": {
-    "docs/locks/tap-collection.md": "3947936cb5b842debc3c33d202371f237d53f01026a4e71e398b669b43a0ac5d",
+    "docs/locks/tap-collection.md": "8d10e2c3aa2ab64a84f7f571390a36ffeb3ac7b409c311a411de85dc5e32e3ac",
     "docs/design/pages/TAP_COLLECTION.md": "cc62f8cbcecd1687b4dc9da7936a9d94066d4368d7fa00fbce1e625c273c5264",
     "web/wp-content/themes/afoideli/inc/tap-collection.php": "35608046dcc5d7c6d2faf2aa8e1178a6f091ba8710933e02379c95399ba43b81",
     "web/wp-content/themes/afoideli/views/tap-collection.php": "b05c98ff80b327792e3977c330f0b53cd4fbbdbd5d236e9d3de3af8d9e6d5390",
@@ -249,6 +249,12 @@
       "date": "2026-12-20",
       "decision": "D-183",
       "note": "the owner on seeing #112: no finish study when the page opens; the finishes are a small row of samples at the head of the models; featured withdrawn"
+    },
+    {
+      "version": 12,
+      "date": "2026-12-20",
+      "decision": "D-184",
+      "note": "the v2 build approved as built: pull request #112 merged by the owner"
     }
   ]
 }

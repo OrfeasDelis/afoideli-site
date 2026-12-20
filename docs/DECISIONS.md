@@ -9,6 +9,20 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-184 · 2026-12-20 · The tap collection v2 is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the tap collection v2, pull request #112, on 20 December 2026 at 22:31
+Athens time (merge commit `1721045`), and wrote: "112 merged".
+
+1. **The build is approved as it stands**: D-182 with his three answers and D-183's change (no finish study; the
+   finishes as a small row of samples at the head of the models), with the points #112 left to him and listed in
+   `docs/design/pages/TAP_COLLECTION.md`, "v2 (D-182, D-183)", "Decided by the build, for the owner". Each stays his
+   to change by a new decision and a new pin.
+2. **The lock is pinned on this entry** (step 7 of `docs/page-workflow.md`).
+3. **Left for later, in their own pull requests:** the data pull request of Nostromo's ten finish photographs and room
+   scenes from his archive; the shared band's heading («Να το δούμε μαζί;», the frame's); `tests/wp/corpus.mjs`
+   captured again on the v2 pages; the dead tile entry of `assets/js/moodboards-add.js` (D-181).
+
 ## D-183 · 2026-12-20 · No finish study on the tap collection: a small row of finishes inside the models
 
 **Decided by the owner**, on seeing the build of D-182 (pull request #112, before merging it): "I dont like the finishes
