@@ -1,7 +1,6 @@
 # Lock: Brand profile
 
-A draft (`docs/locks/README.md`, "The life of a lock"): it is completed and pinned straight after the owner merges the
-build, in a pull request of its own. This family draws each maker's page, `/brands/<slug>/` and `/en/brands/<slug>/`,
+Locked on D-177, after the owner merged the build (#89). This family draws each maker's page, `/brands/<slug>/` and `/en/brands/<slug>/`,
 from the brand's record and its collections through the shared listing system. Pilot: Florim (main), Ceramica Cielo
 (several categories), as the design (#77).
 
@@ -11,7 +10,7 @@ from the brand's record and its collections through the shared listing system. P
 | Records | None of its own: a listing of the brand records and their collections (`listing.category` `all`, D-171) |
 | Pilot | `florim`, `ceramica-cielo` |
 | Specification | `docs/design/pages/BRAND.md` |
-| Approved | Design: #77 (merged). Introductions: #78. Build: awaiting the owner |
+| Approved | Design: #77 (merged). Introductions: #78. Build: #89, merged by the owner on 20 December 2026 (D-177) |
 
 ## 1. What to collect
 
