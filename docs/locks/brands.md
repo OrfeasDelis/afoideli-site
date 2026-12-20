@@ -1,7 +1,6 @@
 # Lock: Brand directory
 
-A draft (`docs/locks/README.md`, "The life of a lock"): it is completed and pinned straight after the owner merges the
-build, in a pull request of its own. This family draws the directory of the makers Afoi Deli presents, `/brands/` and
+Locked on D-170, after the owner merged the build (#80). This family draws the directory of the makers Afoi Deli presents, `/brands/` and
 `/en/brands/`, from the brand records through the shared listing system; it has no pilot collection.
 
 | Item | Entry |
@@ -10,7 +9,7 @@ build, in a pull request of its own. This family draws the directory of the make
 | Records | None of its own: a listing of every brand record (`listing.category` `all`, D-130) |
 | Pilot | None: the whole directory |
 | Specification | `docs/design/pages/BRANDS.md` |
-| Approved | Design: #75 (merged). Build: awaiting the owner |
+| Approved | Design: #75 (merged). Build: #80, merged by the owner on 20 December 2026 (D-170) |
 
 ## 1. What to collect
 

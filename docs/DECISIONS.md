@@ -9,6 +9,22 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-170 · 2026-12-20 · The brand directory is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the brand directory, pull request #80, into `release/v2` on
+20 December 2026 at 09:53 Athens time, and wrote in the session: "80 merged", then "Done". Merging is his approval
+(`CLAUDE.md`, "Who works here"), so the family `brands` is locked as built: `/brands/` and `/en/brands/`, from the
+design he merged in #75, on the shared listing system (D-130).
+
+The eight points D-130 listed as awaiting him stand as built with this merge and stay his to change: the lock check
+accepting `listing.category` `all` for a list, a maker's categories and picture derived from its records, the opening
+maker, the three names without a record as plain text, paging and server-side filtering beyond 24, the kept title and
+description, and the category choices in the first HTML; and the two differences added after the independent review,
+the invitation drawn as the design's text link, and the tab order left as the design has it.
+
+Not part of this decision: the `brand` profile family (design #77), which is built next, and the v2 frame the
+directory will be drawn inside (D-131, #84).
+
 ## D-150 · 2026-12-19 · The search test counts every kind the route finds
 
 **Awaiting the owner.** Made by the verification session of the v2 build so that GitHub's "WordPress" check can pass
