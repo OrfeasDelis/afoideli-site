@@ -59,6 +59,7 @@ export async function checkAdd(base, options = {}) {
       for (const path of ["/products/fantini-nostromo-24028436/", "/products/wow-design-aqua-aqua-decor/?cod=132904", "/collections/florim-sensiterre/"]) {
         await page.goto(base + path);
         assert.equal(await page.locator(".mb-add").count(), 0);
+        assert.equal(await page.locator(".board-open:visible").count(), 0);
       }
       await context.close();
     });
@@ -108,7 +109,15 @@ export async function checkAdd(base, options = {}) {
       await article.evaluate((input) => input.closest("label")?.click() ?? input.click());
       await page.waitForFunction(() => /cod=/.test(location.search));
       const code = new URL(page.url()).searchParams.get("cod");
-      await addTo(page, 1);
+      // v2 (D-180): the tile collection's own action at the tile picture, on the same selection route.
+      assert.equal(await page.locator(".mb-add").count(), 0, "no second board action in the actions row");
+      await page.locator(".board-open").click();
+      const dialog = page.locator(".board-dialog");
+      await dialog.locator(".board-pair button").first().waitFor({ timeout: 15000 });
+      assert.equal(await dialog.locator(".reference").isHidden(), true, "an exact article is not called a visual reference");
+      await dialog.locator('.board-pair button[data-board="1"]').click();
+      await dialog.locator(".board-link").waitFor();
+      await page.keyboard.press("Escape");
       const layer = (await all(page, 1)).at(-1);
       assert.equal(layer.entry.id, "florim-sensiterre");
       assert.equal(layer.choice.exact, true);
