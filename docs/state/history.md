@@ -7,6 +7,26 @@ What `docs/STATE.md` said before, moved here unchanged so that the state every s
 
 Newest first. Each ends by pointing to the one below it.
 
+Updated 2026-12-19 at 12:22 Athens time, on the branch `responsive-pictures`, by the coordinator of the round the owner
+briefed on 18 December ("Three pieces, chosen from the audit of 17 December 2026: 1. The frame (header, menu, footer)
+drawn from the records, not the pack. 2. The home page drawn from the records, not the pack. 3. Responsive pictures"):
+**three of its four pull requests are merged and the fourth, #70, waits for the owner's upload.** Merged on
+18 December: #67 (D-118, the search finds no showroom, its lock pinned), #68 (D-119, header, menu and footer from the
+option `afd_frame` the import prepares, on every page; the frame's lock) and #69 (D-120, the home page from the
+records, its landing photographs in four widths). Other sessions then merged #71 (D-122) and #72 (D-123). #70 (D-121:
+four widths of each of the 4,945 pictures, `srcset` and `sizes` on the nine families' and the search's pictures) was
+brought up to that `main` on 19 December: D-123's two new picture slots got their widths, and the ten locks were
+pinned again on D-121 after D-122 and D-123. **It must not be merged before the store holds every width**
+(`docs/runbook.md`, "The pictures' widths"; `npm run media:widths -- --check-store` said on 19 December at 11:50 that
+it held none: the owner was making them). Checked on the merged branch: `npm run check` (11 locks, 1,505 tests, 87 PHP
+tests), `php -l`, import twice (0 created, 0 updated), `wp afd verify`, `npm run test:wp` (486 checks in 10 suites,
+0 failed), and the page corpus against `main` (7,164 answers; with the picture attributes stripped 7,132 equal
+`main`'s and the other 32 are archive lists compared by status). **Not run:** a host, a phone, Safari, Firefox, a
+screen reader, a structured-data validator, the store's own timing, a real upload from here; Lighthouse and the
+screenshots were not run again after the merge of `main`. Open pull request #73 (D-124, D-125, another session)
+touches the same families: whichever of #70 and #73 merges second must be brought up to date the same way. Next: his
+upload, then #70; then the furniture data step below. The paragraphs before it are in `docs/state/history.md`.
+
 Updated 2026-12-18 at 19:30 Athens time, on the branch `audit/state-after-audit`: **three workstreams of the audit
 of 17 December are merged**, for the owner, who asked "Can you spawn a swarm of opus subagents to correct and improve
 everything?" and merged each. #64 (D-117): the business and its showrooms as JSON-LD, description and Open Graph tags
