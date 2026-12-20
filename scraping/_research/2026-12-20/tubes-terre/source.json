@@ -1,0 +1,2071 @@
+{
+  "id": "tubes-terre",
+  "category": "radiators",
+  "brand": "tubes",
+  "name": "TERRE",
+  "status": "source-review",
+  "checked": "2026-12-20",
+  "designer": "Sebastian Herkner",
+  "year": 2026,
+  "summary": {
+    "el": "Λεπτό ηλεκτρικό θερμαντικό σώμα από εφυαλωμένη τερακότα, με ή χωρίς πετσετοκρεμάστρα.",
+    "en": "A slender electric radiator in glazed terracotta, offered with or without a towel rail."
+  },
+  "intro": {
+    "el": "Ο Sebastian Herkner περιβάλλει έναν πυρήνα αλουμινίου με τερακότα από την Impruneta της Τοσκάνης. Τα πέντε υαλώματα εκτείνονται από το λευκό έως το βαθύ μπλε. Το διάφανο υάλωμα αφήνει να φανεί η φυσική απόχρωση του πηλού.",
+    "en": "Sebastian Herkner wraps an aluminium core in terracotta from Impruneta, Tuscany. The five glazes range from white to deep blue. A clear glaze leaves the colour of the clay visible."
+  },
+  "sources": {
+    "terre": "https://www.tubesradiatori.com/en/products/terre/",
+    "terre-bathroom": "https://www.tubesradiatori.com/en/products/terre-bathroom/",
+    "accessori-terre": "https://www.tubesradiatori.com/en/products/accessori-terre/",
+    "termostato-wi-fi": "https://www.tubesradiatori.com/en/products/termostato-wi-fi/",
+    "timer-thermostat": "https://www.tubesradiatori.com/en/products/timer-thermostat/",
+    "downloads": "https://www.tubesradiatori.com/en/downloads/"
+  },
+  "documents": [
+    {
+      "id": "sheet",
+      "label": "Data sheet",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE_EN_.pdf",
+      "listedOn": [
+        "terre",
+        "terre-bathroom",
+        "accessori-terre"
+      ],
+      "file": "assets/TUBES_TERRE_EN_.pdf",
+      "bytes": 69175733,
+      "sha256": "6b379977209c5fc0ceb8a1a1afea3df95661793441bc76179ac2e71a8f9c8444",
+      "pages": 4,
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "manual",
+      "label": "Radiator installation",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_INSTALLATION_MANUAL_TERRE_IT_EN-1.pdf",
+      "listedOn": [
+        "terre",
+        "terre-bathroom"
+      ],
+      "file": "assets/TUBES_INSTALLATION_MANUAL_TERRE_IT_EN-1.pdf",
+      "bytes": 910098,
+      "sha256": "ed1f1bea9614a5030155ea2709ecce39d98eb65575bd74a822053f8e07fb3b03",
+      "pages": 8,
+      "languages": [
+        "it",
+        "en"
+      ]
+    },
+    {
+      "id": "glazes",
+      "label": "Body glaze chart",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE_2026_COLOUR_CHART.pdf",
+      "listedOn": [
+        "terre",
+        "terre-bathroom"
+      ],
+      "file": "assets/TUBES_TERRE_2026_COLOUR_CHART.pdf",
+      "bytes": 2877915,
+      "sha256": "4e4591ea62a0b3fa1da63b861dd0d3a2c6682855c726947b442b475b00f6db55",
+      "pages": 9,
+      "languages": [
+        "it",
+        "en"
+      ]
+    },
+    {
+      "id": "accessory-manual",
+      "label": "Rail and shelf installation",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_INSTALLATION_MANUAL_TERRE_ACCESSORIES_IT_EN_.pdf",
+      "listedOn": [
+        "accessori-terre"
+      ],
+      "file": "assets/TUBES_INSTALLATION_MANUAL_TERRE_ACCESSORIES_IT_EN_.pdf",
+      "bytes": 1496510,
+      "sha256": "072bee31290c0258c644321049e4148d12fed4919e508e54519dd6821a879fc0",
+      "pages": 5,
+      "languages": [
+        "it",
+        "en"
+      ]
+    },
+    {
+      "id": "wireless-manual",
+      "label": "ZRF007 wireless digital control",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/EN_USER-MANUAL_WIRELESS-THERMOSTAT-ZRF007.pdf",
+      "listedOn": [
+        "timer-thermostat"
+      ],
+      "file": "assets/EN_USER-MANUAL_WIRELESS-THERMOSTAT-ZRF007.pdf",
+      "bytes": 2636875,
+      "sha256": "30c5876edde100f0a88313b5370dc5f95f170153399d79d326dfdcdaca64d7c4",
+      "pages": 13,
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "cad-te",
+      "label": "STEP models, radiator with and without shelf",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/3D_TERRE.zip",
+      "listedOn": [
+        "terre"
+      ],
+      "file": "assets/3D_TERRE.zip",
+      "bytes": 917687,
+      "sha256": "e12a15334808233198cc4872c49d2f695b8200cc89a12d48c0de93e294b77d25",
+      "models": [
+        "TERRE/TERRE 3D +mensola.STEP",
+        "TERRE/TERRE 3D TE#.STEP"
+      ]
+    },
+    {
+      "id": "cad-teb",
+      "label": "STEP models, radiator with towel rail, with and without shelf",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/3D_TERRE-BATHROOM.zip",
+      "listedOn": [
+        "terre-bathroom"
+      ],
+      "file": "assets/3D_TERRE-BATHROOM.zip",
+      "bytes": 1212827,
+      "sha256": "7282ea89b127fa8ae273736df9748eeaa181bfe3b2d356ae6e8b696aa8c9d688",
+      "models": [
+        "TERRE BATHROOM/TERRE 3D +mensola+portasalviette.STEP",
+        "TERRE BATHROOM/TERRE 3D + portasalviette TEB# TEBG#.STEP"
+      ]
+    },
+    {
+      "id": "paint",
+      "label": "General Tubes colour chart, rail reference",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_COLOUR-CHART_2026.pdf",
+      "listedOn": [
+        "downloads"
+      ],
+      "file": null,
+      "bytes": 50850626,
+      "sha256": "34673ff6fdbf155573ed3596f407f165aa8180803b5b1b45f7bfaee68b29ccf5",
+      "pages": 82,
+      "languages": [
+        "it",
+        "en"
+      ]
+    }
+  ],
+  "pageKey": "PDF pages are one-based. Sheet pages 2–4 correspond to printed pages 12–14. The sheet was read visually because the text layer omits several codes.",
+  "collectionFacts": {
+    "installation": "vertical wall mounting",
+    "operation": "electric",
+    "material": [
+      "glazed terracotta",
+      "aluminium core"
+    ],
+    "elementVoltageLabel": "220/240 V",
+    "safetyThermostat": true,
+    "controlsAreSeparate": true,
+    "sources": [
+      "terre",
+      "terre-bathroom",
+      "sheet pp. 2–4",
+      "manual pp. 1, 8"
+    ],
+    "sizeConvention": "Measurements in millimetres converted from sheet diagrams in centimetres. Radiator dimensions exclude shelf, bathroom dimensions include towel rail. The 500 W rating describes the electric element."
+  },
+  "products": [
+    {
+      "id": "tubes-terre-bathroom-electric-h140-coloured-towel-rail",
+      "group": "bathroom",
+      "kind": "radiator",
+      "codePattern": "TEB# 1400 tttt PS xxxx",
+      "source": "sheet",
+      "page": 3,
+      "image": "photo-11",
+      "axes": [
+        "glazes",
+        "paint"
+      ],
+      "documents": [
+        "sheet",
+        "manual",
+        "glazes",
+        "cad-teb",
+        "paint"
+      ],
+      "notes": "The printed table gives the missing code pattern. Rail included. Use the context photo at model level only, plus the small painted rail detail.",
+      "baseline": {
+        "cardPresent": false,
+        "finishCount": 0,
+        "codePresent": false
+      },
+      "heightMm": 1400,
+      "widthMm": 260,
+      "projectionMm": 220,
+      "elementWatts": 500,
+      "approxWeightKg": 30
+    },
+    {
+      "id": "tubes-terre-bathroom-electric-h140-galvanic-towel-rail",
+      "group": "bathroom",
+      "kind": "radiator",
+      "codePattern": "TEBG# 1400 tttt PS yyy",
+      "source": "sheet",
+      "page": 3,
+      "image": "photo-14",
+      "axes": [
+        "glazes",
+        "galvanic"
+      ],
+      "documents": [
+        "sheet",
+        "manual",
+        "glazes",
+        "cad-teb"
+      ],
+      "notes": "The printed table gives the missing code pattern. Rail included. The shelf in the image is optional.",
+      "baseline": {
+        "cardPresent": true,
+        "finishCount": 0,
+        "codePresent": false
+      },
+      "heightMm": 1400,
+      "widthMm": 260,
+      "projectionMm": 220,
+      "elementWatts": 500,
+      "approxWeightKg": 30
+    },
+    {
+      "id": "tubes-terre-electric-h140",
+      "group": "electric",
+      "kind": "radiator",
+      "codePattern": "TE# 1400 tttt",
+      "source": "sheet",
+      "page": 2,
+      "image": "photo-01",
+      "axes": [
+        "glazes"
+      ],
+      "documents": [
+        "sheet",
+        "manual",
+        "glazes",
+        "cad-te"
+      ],
+      "notes": "The image shows three units in a setting. Do not imply the package contains three.",
+      "baseline": {
+        "cardPresent": false,
+        "finishCount": 5,
+        "codePresent": true
+      },
+      "heightMm": 1400,
+      "widthMm": 110,
+      "projectionMm": 140,
+      "elementWatts": 500,
+      "approxWeightKg": 30
+    },
+    {
+      "id": "tubes-terre-shelf-coloured",
+      "group": "shelf",
+      "kind": "accessory",
+      "codePattern": "ZATEL# xxxx",
+      "source": "sheet",
+      "page": 2,
+      "image": "photo-09",
+      "axes": [
+        "shelfPaint"
+      ],
+      "documents": [
+        "sheet",
+        "accessory-manual"
+      ],
+      "notes": "MDF, four dedicated colours.",
+      "baseline": {
+        "cardPresent": true,
+        "finishCount": 4,
+        "codePresent": true
+      },
+      "widthMm": 300,
+      "projectionFromWallMm": 247,
+      "thicknessMm": 30
+    },
+    {
+      "id": "tubes-terre-shelf-marble-calacatta-carrara-white",
+      "group": "shelf",
+      "kind": "accessory",
+      "codePattern": "ZATEM# BCO",
+      "source": "sheet",
+      "page": 2,
+      "image": "photo-08",
+      "axes": [],
+      "documents": [
+        "sheet",
+        "accessory-manual"
+      ],
+      "notes": "Calacatta Carrara White marble.",
+      "baseline": {
+        "cardPresent": true,
+        "finishCount": 0,
+        "codePresent": true
+      },
+      "widthMm": 300,
+      "projectionFromWallMm": 247,
+      "thicknessMm": 30
+    },
+    {
+      "id": "tubes-terre-shelf-marble-marquina-black",
+      "group": "shelf",
+      "kind": "accessory",
+      "codePattern": "ZATEM# NEM",
+      "source": "sheet",
+      "page": 2,
+      "image": "photo-04",
+      "axes": [],
+      "documents": [
+        "sheet",
+        "accessory-manual"
+      ],
+      "notes": "Marquina Black marble.",
+      "baseline": {
+        "cardPresent": true,
+        "finishCount": 0,
+        "codePresent": true
+      },
+      "widthMm": 300,
+      "projectionFromWallMm": 247,
+      "thicknessMm": 30
+    },
+    {
+      "id": "tubes-terre-towel-rail-coloured",
+      "group": "rail",
+      "kind": "accessory",
+      "codePattern": "ZATEPS#P xxxx",
+      "source": "sheet",
+      "page": 2,
+      "image": "painted-rail-thumbnail",
+      "axes": [
+        "paint"
+      ],
+      "documents": [
+        "sheet",
+        "accessory-manual",
+        "paint"
+      ],
+      "notes": "Painted brass rail with hooks. Only a low-resolution detail in the sheet identifies the painted version.",
+      "baseline": {
+        "cardPresent": false,
+        "finishCount": 0,
+        "codePresent": true
+      },
+      "widthMm": 260,
+      "projectionFromWallMm": 220,
+      "heightMm": 35
+    },
+    {
+      "id": "tubes-terre-towel-rail-galvanic",
+      "group": "rail",
+      "kind": "accessory",
+      "codePattern": "ZATEPSG#P yyy",
+      "source": "sheet",
+      "page": 2,
+      "image": "photo-12",
+      "axes": [
+        "galvanic"
+      ],
+      "documents": [
+        "sheet",
+        "accessory-manual"
+      ],
+      "notes": "Galvanic brass rail with hooks.",
+      "baseline": {
+        "cardPresent": true,
+        "finishCount": 8,
+        "codePresent": true
+      },
+      "widthMm": 260,
+      "projectionFromWallMm": 220,
+      "heightMm": 35
+    },
+    {
+      "id": "tubes-terre-wi-fi-thermostat-matt-black",
+      "group": "control",
+      "kind": "thermostat",
+      "code": "ZRF082",
+      "source": "sheet",
+      "page": 4,
+      "image": "ZRF082",
+      "axes": [],
+      "documents": [
+        "sheet"
+      ],
+      "notes": "Wi-Fi, matt black.",
+      "baseline": {
+        "cardPresent": true,
+        "finishCount": 0,
+        "codePresent": true
+      }
+    },
+    {
+      "id": "tubes-terre-wi-fi-thermostat-matt-white",
+      "group": "control",
+      "kind": "thermostat",
+      "code": "ZRF081",
+      "source": "sheet",
+      "page": 4,
+      "image": "ZRF081",
+      "axes": [],
+      "documents": [
+        "sheet"
+      ],
+      "notes": "Wi-Fi, matt white.",
+      "baseline": {
+        "cardPresent": true,
+        "finishCount": 0,
+        "codePresent": true
+      }
+    },
+    {
+      "id": "tubes-terre-wireless-thermostat-matt-white",
+      "group": "control",
+      "kind": "thermostat",
+      "code": "ZRF007",
+      "source": "sheet",
+      "page": 4,
+      "image": "wireless-thumbnail",
+      "axes": [],
+      "documents": [
+        "sheet",
+        "wireless-manual"
+      ],
+      "notes": "Wireless, matt white. Tiny technical illustration only.",
+      "baseline": {
+        "cardPresent": false,
+        "finishCount": 0,
+        "codePresent": true
+      }
+    }
+  ],
+  "options": {
+    "glazes": [
+      {
+        "id": "vitreous-white",
+        "code": "S157",
+        "name": "Vitreous White",
+        "source": "glazes",
+        "page": 3,
+        "chartFillHex": "#DBDDE1",
+        "repoSwatch": "/media/tubes/terre/terre-swatch-chart-s157-vitreous-white.webp"
+      },
+      {
+        "id": "mineral-grey",
+        "code": "S158",
+        "name": "Mineral Grey",
+        "source": "glazes",
+        "page": 4,
+        "chartFillHex": "#A39C8F",
+        "repoSwatch": "/media/tubes/terre/terre-swatch-chart-s158-mineral-grey.webp"
+      },
+      {
+        "id": "bark-brown",
+        "code": "S570",
+        "name": "Bark Brown",
+        "source": "glazes",
+        "page": 5,
+        "chartFillHex": "#7E6B54",
+        "repoSwatch": "/media/tubes/terre/terre-swatch-chart-s570-bark-brown.webp"
+      },
+      {
+        "id": "transparent-glazed-terracotta",
+        "code": "M40S",
+        "name": "Transparent Glazed Terracotta",
+        "source": "glazes",
+        "page": 6,
+        "chartFillHex": "#6B2C17",
+        "repoSwatch": "/media/tubes/terre/terre-swatch-chart-m40s-transparent-glazed-terracotta.webp"
+      },
+      {
+        "id": "ocean-blue",
+        "code": "S758",
+        "name": "Ocean Blue",
+        "source": "glazes",
+        "page": 7,
+        "chartFillHex": "#151D47",
+        "repoSwatch": "/media/tubes/terre/terre-swatch-chart-s758-ocean-blue.webp"
+      }
+    ],
+    "glazeNote": {
+      "el": "Το υάλωμα ενδέχεται να παρουσιάζει μικρές διαφορές στην απόχρωση και την υφή από κομμάτι σε κομμάτι.",
+      "en": "A glaze can vary slightly in colour and texture from piece to piece."
+    },
+    "glazeNoteSource": "glazes p. 8",
+    "paint": [
+      {
+        "code": "9010",
+        "name": "Standard White",
+        "page": 5,
+        "position": "single",
+        "previewHex": "#FAF9F3"
+      },
+      {
+        "code": "910L",
+        "name": "Glossy Pure White",
+        "page": 6,
+        "position": "top",
+        "previewHex": "#F1ECE1"
+      },
+      {
+        "code": "910P",
+        "name": "Matt Pure White",
+        "page": 6,
+        "position": "bottom",
+        "previewHex": "#F1ECE1"
+      },
+      {
+        "code": "9002",
+        "name": "Glossy Grey White",
+        "page": 7,
+        "position": "top",
+        "previewHex": "#E0DFD4"
+      },
+      {
+        "code": "902P",
+        "name": "Matt Grey White",
+        "page": 7,
+        "position": "bottom",
+        "previewHex": "#E0DFD4"
+      },
+      {
+        "code": "9016",
+        "name": "Glossy Traffic White",
+        "page": 8,
+        "position": "top",
+        "previewHex": "#F6F6F6"
+      },
+      {
+        "code": "916P",
+        "name": "Matt White",
+        "page": 8,
+        "position": "bottom",
+        "previewHex": "#F6F6F6"
+      },
+      {
+        "code": "9001",
+        "name": "Glossy Cream",
+        "page": 9,
+        "position": "top",
+        "previewHex": "#F1ECDD"
+      },
+      {
+        "code": "901P",
+        "name": "Matt Cream",
+        "page": 9,
+        "position": "bottom",
+        "previewHex": "#F1ECDD"
+      },
+      {
+        "code": "1013",
+        "name": "Glossy Oyster White",
+        "page": 10,
+        "position": "top",
+        "previewHex": "#ECE4CD"
+      },
+      {
+        "code": "113P",
+        "name": "Matt Oyster White",
+        "page": 10,
+        "position": "bottom",
+        "previewHex": "#ECE4CD"
+      },
+      {
+        "code": "1015",
+        "name": "Glossy Light Ivory",
+        "page": 11,
+        "position": "top",
+        "previewHex": "#EDDFBF"
+      },
+      {
+        "code": "115P",
+        "name": "Matt Light Ivory",
+        "page": 11,
+        "position": "bottom",
+        "previewHex": "#EDDFBF"
+      },
+      {
+        "code": "1014",
+        "name": "Glossy Ivory",
+        "page": 12,
+        "position": "top",
+        "previewHex": "#DDCA9E"
+      },
+      {
+        "code": "114P",
+        "name": "Matt Ivory",
+        "page": 12,
+        "position": "bottom",
+        "previewHex": "#DDCA9E"
+      },
+      {
+        "code": "7032",
+        "name": "Glossy Pebble Grey",
+        "page": 13,
+        "position": "top",
+        "previewHex": "#B7B3A0"
+      },
+      {
+        "code": "732P",
+        "name": "Matt Pebble Grey",
+        "page": 13,
+        "position": "bottom",
+        "previewHex": "#B7B3A0"
+      },
+      {
+        "code": "7030",
+        "name": "Glossy Stone Grey",
+        "page": 14,
+        "position": "top",
+        "previewHex": "#938E83"
+      },
+      {
+        "code": "730P",
+        "name": "Matt Stone Grey",
+        "page": 14,
+        "position": "bottom",
+        "previewHex": "#938E83"
+      },
+      {
+        "code": "7023",
+        "name": "Glossy Concrete Grey",
+        "page": 15,
+        "position": "top",
+        "previewHex": "#807E70"
+      },
+      {
+        "code": "723P",
+        "name": "Matt Concrete Grey",
+        "page": 15,
+        "position": "bottom",
+        "previewHex": "#807E70"
+      },
+      {
+        "code": "9006",
+        "name": "White Aluminium",
+        "page": 16,
+        "position": "top",
+        "previewHex": "#A5A5A5"
+      },
+      {
+        "code": "9007",
+        "name": "Grey Aluminium",
+        "page": 16,
+        "position": "bottom",
+        "previewHex": "#8F8F8F"
+      },
+      {
+        "code": "7011",
+        "name": "Glossy Iron Grey",
+        "page": 17,
+        "position": "top",
+        "previewHex": "#4D5353"
+      },
+      {
+        "code": "7042",
+        "name": "Glossy Traffic Grey A",
+        "page": 17,
+        "position": "bottom",
+        "previewHex": "#8E8F8C"
+      },
+      {
+        "code": "7047",
+        "name": "Glossy Telegrey 4",
+        "page": 18,
+        "position": "top",
+        "previewHex": "#C8C8C5"
+      },
+      {
+        "code": "747P",
+        "name": "Matt Telegrey 4",
+        "page": 18,
+        "position": "bottom",
+        "previewHex": "#C8C8C5"
+      },
+      {
+        "code": "7044",
+        "name": "Glossy Silk Grey",
+        "page": 19,
+        "position": "top",
+        "previewHex": "#BBB8AA"
+      },
+      {
+        "code": "704P",
+        "name": "Matt Silk Grey",
+        "page": 19,
+        "position": "bottom",
+        "previewHex": "#BBB8AA"
+      },
+      {
+        "code": "7038",
+        "name": "Glossy Agate Grey",
+        "page": 20,
+        "position": "top",
+        "previewHex": "#B3B4AA"
+      },
+      {
+        "code": "738P",
+        "name": "Matt Agate Grey",
+        "page": 20,
+        "position": "bottom",
+        "previewHex": "#B3B4AA"
+      },
+      {
+        "code": "7035",
+        "name": "Glossy Light Grey",
+        "page": 21,
+        "position": "top",
+        "previewHex": "#C8CDC8"
+      },
+      {
+        "code": "735P",
+        "name": "Matt Light Grey",
+        "page": 21,
+        "position": "bottom",
+        "previewHex": "#C8CDC8"
+      },
+      {
+        "code": "7037",
+        "name": "Glossy Dusty Grey",
+        "page": 22,
+        "position": "top",
+        "previewHex": "#8F8D86"
+      },
+      {
+        "code": "737P",
+        "name": "Matt Dusty Grey",
+        "page": 22,
+        "position": "bottom",
+        "previewHex": "#8F8D86"
+      },
+      {
+        "code": "7039",
+        "name": "Glossy Quartz Grey",
+        "page": 23,
+        "position": "top",
+        "previewHex": "#6A675E"
+      },
+      {
+        "code": "739P",
+        "name": "Matt Quartz Grey",
+        "page": 23,
+        "position": "bottom",
+        "previewHex": "#6A675E"
+      },
+      {
+        "code": "7022",
+        "name": "Glossy Umbra Grey",
+        "page": 24,
+        "position": "top",
+        "previewHex": "#494942"
+      },
+      {
+        "code": "722P",
+        "name": "Matt Umbra Grey",
+        "page": 24,
+        "position": "bottom",
+        "previewHex": "#494942"
+      },
+      {
+        "code": "7016",
+        "name": "Glossy Anthracite Grey",
+        "page": 25,
+        "position": "top",
+        "previewHex": "#2C3739"
+      },
+      {
+        "code": "716P",
+        "name": "Matt Anthracite Grey",
+        "page": 25,
+        "position": "bottom",
+        "previewHex": "#2C3739"
+      },
+      {
+        "code": "NELC",
+        "name": "Glossy Black",
+        "page": 26,
+        "position": "top",
+        "previewHex": "#0A0E10"
+      },
+      {
+        "code": "9005",
+        "name": "Matt Jet Black",
+        "page": 26,
+        "position": "bottom",
+        "previewHex": "#111619"
+      },
+      {
+        "code": "GRPM",
+        "name": "Metallic Lead Grey",
+        "page": 27,
+        "position": "single",
+        "previewHex": "#1F1F1F"
+      },
+      {
+        "code": "GCST",
+        "name": "Satin Light Grey",
+        "page": 28,
+        "position": "top",
+        "previewHex": "#A7AAA5"
+      },
+      {
+        "code": "GGST",
+        "name": "Satin Graphite Grey",
+        "page": 28,
+        "position": "bottom",
+        "previewHex": "#8E8D8C"
+      },
+      {
+        "code": "GMCH",
+        "name": "Metallic Grey",
+        "page": 29,
+        "position": "top",
+        "previewHex": "#989898"
+      },
+      {
+        "code": "GRCR",
+        "name": "Glossy Grey Chrome",
+        "page": 29,
+        "position": "bottom",
+        "previewHex": "#ADAFAB"
+      },
+      {
+        "code": "BRSC",
+        "name": "Brown Caramel Bronze",
+        "page": 30,
+        "position": "single",
+        "previewHex": "#705A40"
+      },
+      {
+        "code": "NOMC",
+        "name": "Mica Black",
+        "page": 31,
+        "position": "top",
+        "previewHex": "#000000"
+      },
+      {
+        "code": "ECOE",
+        "name": "Mica Brown",
+        "page": 31,
+        "position": "bottom",
+        "previewHex": "#3B2E29"
+      },
+      {
+        "code": "ABRZ",
+        "name": "Anodic Bronze",
+        "page": 32,
+        "position": "single",
+        "previewHex": "#7A694D"
+      },
+      {
+        "code": "ABRS",
+        "name": "Anodic Dark Bronze",
+        "page": 33,
+        "position": "single",
+        "previewHex": "#3F3E44"
+      },
+      {
+        "code": "AORO",
+        "name": "Anodic Gold",
+        "page": 34,
+        "position": "single",
+        "previewHex": "#9F7F42"
+      },
+      {
+        "code": "AORC",
+        "name": "Anodic Light Gold",
+        "page": 35,
+        "position": "single",
+        "previewHex": "#877756"
+      },
+      {
+        "code": "1036",
+        "name": "Pearl Gold",
+        "page": 36,
+        "position": "top",
+        "previewHex": "#A78854"
+      },
+      {
+        "code": "1035",
+        "name": "Pearl Beige",
+        "page": 36,
+        "position": "bottom",
+        "previewHex": "#A39474"
+      },
+      {
+        "code": "7048",
+        "name": "Pearl Mouse Grey",
+        "page": 37,
+        "position": "top",
+        "previewHex": "#8C877F"
+      },
+      {
+        "code": "9022",
+        "name": "Pearl Light Grey",
+        "page": 37,
+        "position": "bottom",
+        "previewHex": "#8D8B89"
+      },
+      {
+        "code": "9023",
+        "name": "Pearl Dark Grey",
+        "page": 38,
+        "position": "top",
+        "previewHex": "#5C5D5E"
+      },
+      {
+        "code": "4012",
+        "name": "Pearl Blackberry",
+        "page": 38,
+        "position": "bottom",
+        "previewHex": "#827891"
+      },
+      {
+        "code": "3032",
+        "name": "Pearl Ruby Red",
+        "page": 39,
+        "position": "single",
+        "previewHex": "#85152F"
+      },
+      {
+        "code": "5025",
+        "name": "Pearl Gentian Blue",
+        "page": 40,
+        "position": "top",
+        "previewHex": "#1A6780"
+      },
+      {
+        "code": "5026",
+        "name": "Pearl Night Blue",
+        "page": 40,
+        "position": "bottom",
+        "previewHex": "#04375D"
+      },
+      {
+        "code": "BARG",
+        "name": "Wrinkled White",
+        "page": 41,
+        "position": "single",
+        "previewHex": "#F4F0ED"
+      },
+      {
+        "code": "AVOR",
+        "name": "Wrinkled Ivory",
+        "page": 42,
+        "position": "top",
+        "previewHex": "#BE9A80"
+      },
+      {
+        "code": "113R",
+        "name": "Wrinkled Oyster White",
+        "page": 42,
+        "position": "bottom",
+        "previewHex": "#DBD3BF"
+      },
+      {
+        "code": "304R",
+        "name": "Wrinkled Purple Red",
+        "page": 43,
+        "position": "top",
+        "previewHex": "#671A20"
+      },
+      {
+        "code": "804R",
+        "name": "Wrinkled Copper Brown",
+        "page": 43,
+        "position": "bottom",
+        "previewHex": "#87452D"
+      },
+      {
+        "code": "609R",
+        "name": "Wrinkled Fir Green",
+        "page": 44,
+        "position": "top",
+        "previewHex": "#263329"
+      },
+      {
+        "code": "133R",
+        "name": "Wrinkled Dahlia Yellow",
+        "page": 44,
+        "position": "bottom",
+        "previewHex": "#EF951A"
+      },
+      {
+        "code": "907R",
+        "name": "Wrinkled Grey Aluminium",
+        "page": 45,
+        "position": "top",
+        "previewHex": "#81807C"
+      },
+      {
+        "code": "GRAN",
+        "name": "Wrinkled Charcoal Metallic Grey",
+        "page": 45,
+        "position": "bottom",
+        "previewHex": "#070707"
+      },
+      {
+        "code": "1019",
+        "name": "Glossy Grey Beige",
+        "page": 46,
+        "position": "top",
+        "previewHex": "#A18F73"
+      },
+      {
+        "code": "119P",
+        "name": "Matt Grey Beige",
+        "page": 46,
+        "position": "bottom",
+        "previewHex": "#A18F73"
+      },
+      {
+        "code": "7006",
+        "name": "Glossy Beige Grey",
+        "page": 47,
+        "position": "top",
+        "previewHex": "#746655"
+      },
+      {
+        "code": "706P",
+        "name": "Matt Beige Grey",
+        "page": 47,
+        "position": "bottom",
+        "previewHex": "#746655"
+      },
+      {
+        "code": "8025",
+        "name": "Glossy Pale Brown",
+        "page": 48,
+        "position": "top",
+        "previewHex": "#75563F"
+      },
+      {
+        "code": "825P",
+        "name": "Matt Pale Brown",
+        "page": 48,
+        "position": "bottom",
+        "previewHex": "#75563F"
+      },
+      {
+        "code": "8028",
+        "name": "Glossy Terra Brown",
+        "page": 49,
+        "position": "top",
+        "previewHex": "#54361A"
+      },
+      {
+        "code": "828P",
+        "name": "Matt Terra Brown",
+        "page": 49,
+        "position": "bottom",
+        "previewHex": "#54361A"
+      },
+      {
+        "code": "8011",
+        "name": "Glossy Nut Brown",
+        "page": 50,
+        "position": "top",
+        "previewHex": "#5C2E15"
+      },
+      {
+        "code": "8019",
+        "name": "Glossy Grey Brown",
+        "page": 50,
+        "position": "bottom",
+        "previewHex": "#3B2E29"
+      },
+      {
+        "code": "823P",
+        "name": "Matt Orange Brown",
+        "page": 51,
+        "position": "single",
+        "previewHex": "#A45729"
+      },
+      {
+        "code": "2004",
+        "name": "Glossy Pure Orange",
+        "page": 52,
+        "position": "top",
+        "previewHex": "#E96522"
+      },
+      {
+        "code": "2003",
+        "name": "Glossy Pastel Orange",
+        "page": 52,
+        "position": "bottom",
+        "previewHex": "#FF7514"
+      },
+      {
+        "code": "1028",
+        "name": "Glossy Melon Yellow",
+        "page": 53,
+        "position": "top",
+        "previewHex": "#F4A900"
+      },
+      {
+        "code": "1017",
+        "name": "Glossy Saffron Yellow",
+        "page": 53,
+        "position": "bottom",
+        "previewHex": "#F8B749"
+      },
+      {
+        "code": "1021",
+        "name": "Glossy Colza Yellow",
+        "page": 54,
+        "position": "top",
+        "previewHex": "#F6B600"
+      },
+      {
+        "code": "121P",
+        "name": "Matt Colza Yellow",
+        "page": 54,
+        "position": "bottom",
+        "previewHex": "#F6B600"
+      },
+      {
+        "code": "1018",
+        "name": "Glossy Zinc Yellow",
+        "page": 55,
+        "position": "top",
+        "previewHex": "#FACA30"
+      },
+      {
+        "code": "118P",
+        "name": "Matt Zinc Yellow",
+        "page": 55,
+        "position": "bottom",
+        "previewHex": "#FACA30"
+      },
+      {
+        "code": "1016",
+        "name": "Glossy Sulfur Yellow",
+        "page": 56,
+        "position": "single",
+        "previewHex": "#F4E646"
+      },
+      {
+        "code": "3020",
+        "name": "Glossy Traffic Red",
+        "page": 57,
+        "position": "top",
+        "previewHex": "#D11423"
+      },
+      {
+        "code": "3017",
+        "name": "Glossy Rose",
+        "page": 57,
+        "position": "bottom",
+        "previewHex": "#CB555D"
+      },
+      {
+        "code": "3000",
+        "name": "Glossy Flame Red",
+        "page": 58,
+        "position": "top",
+        "previewHex": "#B60D20"
+      },
+      {
+        "code": "300P",
+        "name": "Matt Flame Red",
+        "page": 58,
+        "position": "bottom",
+        "previewHex": "#B60D20"
+      },
+      {
+        "code": "3003",
+        "name": "Glossy Ruby Red",
+        "page": 59,
+        "position": "top",
+        "previewHex": "#971024"
+      },
+      {
+        "code": "303P",
+        "name": "Matt Ruby Red",
+        "page": 59,
+        "position": "bottom",
+        "previewHex": "#971024"
+      },
+      {
+        "code": "3009",
+        "name": "Glossy Oxide Red",
+        "page": 60,
+        "position": "top",
+        "previewHex": "#6D342D"
+      },
+      {
+        "code": "3005",
+        "name": "Glossy Wine Red",
+        "page": 60,
+        "position": "bottom",
+        "previewHex": "#600A24"
+      },
+      {
+        "code": "4002",
+        "name": "Glossy Red Violet",
+        "page": 61,
+        "position": "top",
+        "previewHex": "#932740"
+      },
+      {
+        "code": "402P",
+        "name": "Matt Red Violet",
+        "page": 61,
+        "position": "bottom",
+        "previewHex": "#932740"
+      },
+      {
+        "code": "4004",
+        "name": "Glossy Claret Violet",
+        "page": 62,
+        "position": "top",
+        "previewHex": "#651E38"
+      },
+      {
+        "code": "404P",
+        "name": "Matt Claret Violet",
+        "page": 62,
+        "position": "bottom",
+        "previewHex": "#651E38"
+      },
+      {
+        "code": "4009",
+        "name": "Glossy Pastel Violet",
+        "page": 63,
+        "position": "top",
+        "previewHex": "#A0828B"
+      },
+      {
+        "code": "LILL",
+        "name": "Glossy Lilac",
+        "page": 63,
+        "position": "bottom",
+        "previewHex": "#D9CDDA"
+      },
+      {
+        "code": "4005",
+        "name": "Glossy Blue Lilac",
+        "page": 64,
+        "position": "single",
+        "previewHex": "#7D6393"
+      },
+      {
+        "code": "3015",
+        "name": "Glossy Pink",
+        "page": 65,
+        "position": "top",
+        "previewHex": "#EFA5AB"
+      },
+      {
+        "code": "ROS2",
+        "name": "Glossy Light Pink",
+        "page": 65,
+        "position": "bottom",
+        "previewHex": "#F4D2D4"
+      },
+      {
+        "code": "5017",
+        "name": "Glossy Traffic Blue",
+        "page": 66,
+        "position": "top",
+        "previewHex": "#09568A"
+      },
+      {
+        "code": "5002",
+        "name": "Glossy Ultramarine Blue",
+        "page": 66,
+        "position": "bottom",
+        "previewHex": "#06407D"
+      },
+      {
+        "code": "5013",
+        "name": "Glossy Cobalt Blue",
+        "page": 67,
+        "position": "top",
+        "previewHex": "#032D57"
+      },
+      {
+        "code": "513P",
+        "name": "Matt Cobalt Blue",
+        "page": 67,
+        "position": "bottom",
+        "previewHex": "#032D57"
+      },
+      {
+        "code": "5014",
+        "name": "Glossy Pigeon Blue",
+        "page": 68,
+        "position": "top",
+        "previewHex": "#667990"
+      },
+      {
+        "code": "514P",
+        "name": "Matt Pigeon Blue",
+        "page": 68,
+        "position": "bottom",
+        "previewHex": "#667990"
+      },
+      {
+        "code": "5012",
+        "name": "Glossy Light Blue",
+        "page": 69,
+        "position": "top",
+        "previewHex": "#127DAC"
+      },
+      {
+        "code": "CEL2",
+        "name": "Glossy Light Blue",
+        "page": 69,
+        "position": "bottom",
+        "previewHex": "#C4DFE6"
+      },
+      {
+        "code": "5024",
+        "name": "Glossy Pastel Blue",
+        "page": 70,
+        "position": "top",
+        "previewHex": "#6093AC"
+      },
+      {
+        "code": "524P",
+        "name": "Matt Pastel Blue",
+        "page": 70,
+        "position": "bottom",
+        "previewHex": "#6093AC"
+      },
+      {
+        "code": "5020",
+        "name": "Glossy Ocean Blue",
+        "page": 71,
+        "position": "top",
+        "previewHex": "#00414B"
+      },
+      {
+        "code": "520P",
+        "name": "Matt Ocean Blue",
+        "page": 71,
+        "position": "bottom",
+        "previewHex": "#00414B"
+      },
+      {
+        "code": "5018",
+        "name": "Glossy Turquoise Blue",
+        "page": 72,
+        "position": "top",
+        "previewHex": "#3F888F"
+      },
+      {
+        "code": "518P",
+        "name": "Matt Turquoise Blue",
+        "page": 72,
+        "position": "bottom",
+        "previewHex": "#3F888F"
+      },
+      {
+        "code": "6034",
+        "name": "Glossy Pastel Turquoise",
+        "page": 73,
+        "position": "top",
+        "previewHex": "#7AACAC"
+      },
+      {
+        "code": "634P",
+        "name": "Matt Pastel Turquoise",
+        "page": 73,
+        "position": "bottom",
+        "previewHex": "#7AACAC"
+      },
+      {
+        "code": "6029",
+        "name": "Glossy Mint Green",
+        "page": 74,
+        "position": "top",
+        "previewHex": "#0B6633"
+      },
+      {
+        "code": "6018",
+        "name": "Glossy Yellow Green",
+        "page": 74,
+        "position": "bottom",
+        "previewHex": "#5BAA32"
+      },
+      {
+        "code": "6019",
+        "name": "Glossy Pastel Green",
+        "page": 75,
+        "position": "top",
+        "previewHex": "#B3D6AB"
+      },
+      {
+        "code": "619P",
+        "name": "Matt Pastel Green",
+        "page": 75,
+        "position": "bottom",
+        "previewHex": "#B3D6AB"
+      },
+      {
+        "code": "6021",
+        "name": "Glossy Pale Green",
+        "page": 76,
+        "position": "top",
+        "previewHex": "#8E9E6C"
+      },
+      {
+        "code": "621P",
+        "name": "Matt Pale Green",
+        "page": 76,
+        "position": "bottom",
+        "previewHex": "#8E9E6C"
+      },
+      {
+        "code": "6000",
+        "name": "Glossy Patina Green",
+        "page": 77,
+        "position": "top",
+        "previewHex": "#316650"
+      },
+      {
+        "code": "600P",
+        "name": "Matt Patina Green",
+        "page": 77,
+        "position": "bottom",
+        "previewHex": "#316650"
+      },
+      {
+        "code": "6005",
+        "name": "Glossy Moss Green",
+        "page": 78,
+        "position": "top",
+        "previewHex": "#2F4538"
+      },
+      {
+        "code": "605P",
+        "name": "Matt Moss Green",
+        "page": 78,
+        "position": "bottom",
+        "previewHex": "#2F4538"
+      },
+      {
+        "code": "6020",
+        "name": "Glossy Chrome Green",
+        "page": 79,
+        "position": "top",
+        "previewHex": "#2F4128"
+      },
+      {
+        "code": "620P",
+        "name": "Matt Chrome Green",
+        "page": 79,
+        "position": "bottom",
+        "previewHex": "#2F4128"
+      },
+      {
+        "code": "6013",
+        "name": "Glossy Reed Green",
+        "page": 80,
+        "position": "top",
+        "previewHex": "#75714D"
+      },
+      {
+        "code": "613P",
+        "name": "Matt Reed Green",
+        "page": 80,
+        "position": "bottom",
+        "previewHex": "#75714D"
+      }
+    ],
+    "paintSource": "terre-bathroom lists the full 140-colour Tubes chart for the brass rail. See the separate paint PDF, pp. 5–80. The general chart is linked only. Codes 910P and 9001 were read visually on pp. 6 and 9. Labels are shortened for reference. Codes are Tubes codes, not necessarily RAL numbers.",
+    "previewMethod": "Body hex values represent rounded RGB fills from the TERRE chart. Rail previews are median RGB sampled inside each general chart swatch. Digital approximations do not simulate gloss, texture or metallic effects. Use a physical sample for final selection.",
+    "galvanic": [
+      {
+        "code": "CRS",
+        "group": "G1",
+        "name": "Satin Chrome"
+      },
+      {
+        "code": "NIS",
+        "group": "G1",
+        "name": "Satin Nickel"
+      },
+      {
+        "code": "014",
+        "group": "G5",
+        "name": "14K Gold finish"
+      },
+      {
+        "code": "STL",
+        "group": "G2",
+        "name": "Polished Tin"
+      },
+      {
+        "code": "NNO",
+        "group": "G2",
+        "name": "Matt Black Nickel"
+      },
+      {
+        "code": "OTO",
+        "group": "G3",
+        "name": "Matt Brass"
+      },
+      {
+        "code": "NNE",
+        "group": "G2",
+        "name": "Glossy Black Nickel"
+      },
+      {
+        "code": "CRO",
+        "group": "G0",
+        "name": "Polished Chrome"
+      }
+    ],
+    "galvanicSource": "sheet pp. 2–3. The rail accessory list shows the finish group and code. The Bathroom model list uses the three-character suffix only. See unresolved conflict before enabling STL.",
+    "shelfPaint": [
+      {
+        "name": "Matt Shadow Grey",
+        "code": "722P",
+        "ral": 7022,
+        "sourcePage": 24,
+        "status": "listed on TERRE data sheet"
+      },
+      {
+        "name": "Matt Grey-Brown",
+        "code": "819P",
+        "ral": 8019,
+        "sourcePage": null,
+        "status": "listed on TERRE data sheet"
+      },
+      {
+        "name": "Matt Grey White",
+        "code": "902P",
+        "ral": 9002,
+        "sourcePage": 7,
+        "status": "listed on TERRE data sheet"
+      },
+      {
+        "name": "Matt Silk Grey",
+        "code": "704P",
+        "ral": 7044,
+        "sourcePage": 19,
+        "status": "listed on TERRE data sheet"
+      }
+    ],
+    "shelfSource": "The four options follow the TERRE sheet pp. 2–3. The accessory page supplies the four RAL references. General paint chart page numbers are provided only where matching matte codes were found.",
+    "codeKey": {
+      "tttt": "body glaze code",
+      "xxxx": "colour code specific to the rail or shelf",
+      "yyy": "galvanic suffix from the rail finish table",
+      "#": "preserved from the manufacturer pattern. These are templates, not purchase-ready SKUs."
+    }
+  },
+  "media": [
+    {
+      "id": "photo-01",
+      "role": "collection-card",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE_Ph_Omar-Sartor_Terracotta-smaltata-trasparente_LR_02-1.jpg",
+      "sourcePages": [
+        "accessori-terre",
+        "terre",
+        "terre-bathroom"
+      ],
+      "width": 1224,
+      "height": 1701,
+      "alt": {
+        "el": "Τρία κατακόρυφα σώματα TERRE πάνω από πέτρινο τραπέζι σε καθιστικό.",
+        "en": "Three vertical TERRE radiators above a stone table in a living room."
+      },
+      "finishHint": "M40S",
+      "alternateUrls": [],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_TERRE_Ph_Omar-Sartor_Terracotta-smaltata-trasparente_LR_02-1.jpg",
+      "bytes": 464849,
+      "sha256": "8f75ff0affa09a5a4ca3b931d03755492ad3a7a53d48426e9bb98f8321939ebf"
+    },
+    {
+      "id": "photo-02",
+      "role": "collection-hero",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE_Ph_Omar-Sartor_Terracotta-smaltata-trasparente_LR_01-2.jpg",
+      "sourcePages": [
+        "terre"
+      ],
+      "width": 1701,
+      "height": 1276,
+      "alt": {
+        "el": "Τρία σώματα TERRE στον τοίχο ανάμεσα σε δύο πολυθρόνες.",
+        "en": "Three TERRE radiators on the wall between two armchairs."
+      },
+      "finishHint": "M40S",
+      "alternateUrls": [],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_TERRE_Ph_Omar-Sartor_Terracotta-smaltata-trasparente_LR_01-2.jpg",
+      "bytes": 411649,
+      "sha256": "c9cd56a76c713f44e60c3cc7d16a5734efd67534842fa2aa1ff16e57d6d017f9"
+    },
+    {
+      "id": "photo-03",
+      "role": "radiator-with-shelf",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE-con-Mensola_Ph_Omar-Sartor_Blu-Oceano_LR-1.jpg",
+      "sourcePages": [
+        "accessori-terre",
+        "terre"
+      ],
+      "width": 1152,
+      "height": 1701,
+      "alt": {
+        "el": "Μπλε σώμα TERRE με ράφι δίπλα σε κάθισμα.",
+        "en": "A blue TERRE radiator with a shelf beside a seat."
+      },
+      "finishHint": "S758",
+      "alternateUrls": [],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_TERRE-con-Mensola_Ph_Omar-Sartor_Blu-Oceano_LR-1.jpg",
+      "bytes": 403984,
+      "sha256": "48742d0eb04150f248fa1a9a97a403666b696b33e3691a26dd5df25b9ea0db50"
+    },
+    {
+      "id": "photo-04",
+      "role": "shelf-detail",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_-Mensola-TERRE-Marmo-Nero-Marquina_Ph_Omar-Sartor_LR_02-1.jpg",
+      "sourcePages": [
+        "terre"
+      ],
+      "width": 1152,
+      "height": 1701,
+      "alt": {
+        "el": "Σκούρο μαρμάρινο ράφι με λευκά νερά γύρω από μπλε σώμα.",
+        "en": "Dark marble shelf with white veins around a blue radiator."
+      },
+      "finishHint": "NEM",
+      "alternateUrls": [],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_-Mensola-TERRE-Marmo-Nero-Marquina_Ph_Omar-Sartor_LR_02-1.jpg",
+      "bytes": 442782,
+      "sha256": "b1e42601367af2f15de49a733f72fd4cc04356fcea272f37b6f13d69aa16db75"
+    },
+    {
+      "id": "photo-05",
+      "role": "material-detail",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_MDW_2026-48.jpg",
+      "sourcePages": [
+        "terre"
+      ],
+      "width": 1667,
+      "height": 2500,
+      "alt": {
+        "el": "Αντανάκλαση στην εφυαλωμένη ακμή ενός σώματος TERRE.",
+        "en": "Light reflected in the glazed edge of a TERRE radiator."
+      },
+      "finishHint": null,
+      "alternateUrls": [],
+      "credit": null,
+      "file": "assets/TUBES_MDW_2026-48.jpg",
+      "bytes": 2758403,
+      "sha256": "6670aea4179b82c812969c60593127422550ff6df87338f790b9e39e900de8c3"
+    },
+    {
+      "id": "photo-06",
+      "role": "radiator-detail",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE_Ph_Omar-Sartor_Marrone-Corteccia_LR-1.jpg",
+      "sourcePages": [
+        "terre"
+      ],
+      "width": 1152,
+      "height": 1701,
+      "alt": {
+        "el": "Τρία καφέ σώματα TERRE πάνω από ανοιχτό βιβλίο.",
+        "en": "Three brown TERRE radiators above an open book."
+      },
+      "finishHint": "S570",
+      "alternateUrls": [],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_TERRE_Ph_Omar-Sartor_Marrone-Corteccia_LR-1.jpg",
+      "bytes": 594704,
+      "sha256": "e4d277d7c54e016e4520750d72a10edff68073cb2dc48fbcfb919a9a3309a02d"
+    },
+    {
+      "id": "photo-07",
+      "role": "exhibition",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_MDW_2026-45-1.jpg",
+      "sourcePages": [
+        "terre"
+      ],
+      "width": 1667,
+      "height": 2500,
+      "alt": {
+        "el": "Δύο σώματα TERRE δίπλα σε κείμενο έκθεσης.",
+        "en": "Two TERRE radiators beside exhibition text."
+      },
+      "finishHint": null,
+      "alternateUrls": [],
+      "credit": null,
+      "file": "assets/TUBES_MDW_2026-45-1.jpg",
+      "bytes": 1801783,
+      "sha256": "f40cfac836609e53350ecf1282cd38496c0066c4785f6ddf92cd6b1755321781"
+    },
+    {
+      "id": "photo-08",
+      "role": "shelf-detail",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_-Mensola-TERRE-Marmo-Bianco-Calacatta_Ph_Omar-Sartor_LR-1.jpg",
+      "sourcePages": [
+        "accessori-terre",
+        "terre",
+        "terre-bathroom"
+      ],
+      "width": 1152,
+      "height": 1701,
+      "alt": {
+        "el": "Ράφι από λευκό μάρμαρο γύρω από λευκό σώμα TERRE.",
+        "en": "White marble shelf around a white TERRE radiator."
+      },
+      "finishHint": "BCO",
+      "alternateUrls": [],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_-Mensola-TERRE-Marmo-Bianco-Calacatta_Ph_Omar-Sartor_LR-1.jpg",
+      "bytes": 286848,
+      "sha256": "219120cb80f8b98da7a7f3ad39dcbe1008c3b8048073ab1ac6c73427831163c4"
+    },
+    {
+      "id": "photo-09",
+      "role": "shelf-detail",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_Mensola-TERRE_Ph_Omar-Sartor_RAL-7044_LR-1.jpg",
+      "sourcePages": [
+        "accessori-terre",
+        "terre",
+        "terre-bathroom"
+      ],
+      "width": 1152,
+      "height": 1701,
+      "alt": {
+        "el": "Βαμμένο γκρι ράφι σε ανοιχτόχρωμο σώμα TERRE.",
+        "en": "Grey painted shelf on a light TERRE radiator."
+      },
+      "finishHint": "704P",
+      "alternateUrls": [],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_Mensola-TERRE_Ph_Omar-Sartor_RAL-7044_LR-1.jpg",
+      "bytes": 277072,
+      "sha256": "dc4c4c603c6365b56bed55af023d0c8835bc4d8b346a67aec067c4e80b9164aa"
+    },
+    {
+      "id": "photo-10",
+      "role": "radiator-detail",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE_Ph_Omar-Sartor_Terracotta-smaltata-trasparente_LR_03-2.jpg",
+      "sourcePages": [
+        "terre"
+      ],
+      "width": 1151,
+      "height": 1701,
+      "alt": {
+        "el": "Κοντινό πλάνο τριών σωμάτων από τερακότα δίπλα σε πέτρινο τραπεζάκι.",
+        "en": "Close view of three terracotta radiators and a stone side table."
+      },
+      "finishHint": "M40S",
+      "alternateUrls": [],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_TERRE_Ph_Omar-Sartor_Terracotta-smaltata-trasparente_LR_03-2.jpg",
+      "bytes": 572880,
+      "sha256": "4b6c14a701284c3c19a8ea917cbdbe818399d8bed4838a0dedcbf4880fea1392"
+    },
+    {
+      "id": "photo-11",
+      "role": "bathroom-context",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE-Bathroom_Ph_Omar-Sartor_Grigio-Minerale_LR-1.jpg",
+      "sourcePages": [
+        "accessori-terre",
+        "terre",
+        "terre-bathroom"
+      ],
+      "width": 1151,
+      "height": 1701,
+      "alt": {
+        "el": "Άτομο δίπλα σε σώμα TERRE Bathroom με πετσέτα.",
+        "en": "A person standing beside a TERRE Bathroom radiator with a towel."
+      },
+      "finishHint": "S158",
+      "alternateUrls": [
+        "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE-Bathroom_Ph_Omar-Sartor_Grigio-Minerale_LR-2.jpg",
+        "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE-Bathroom_Ph_Omar-Sartor_Grigio-Minerale_LR.jpg"
+      ],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_TERRE-Bathroom_Ph_Omar-Sartor_Grigio-Minerale_LR-1.jpg",
+      "bytes": 321402,
+      "sha256": "f3c5f14227ec8c98cb1df874de66bc47c119854a391c985b07983f6069b6e20b"
+    },
+    {
+      "id": "photo-12",
+      "role": "rail-detail",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_Portasalviette_TERRE-Bathroom_Ph_Omar-Sartor_NIS_LR.jpg",
+      "sourcePages": [
+        "accessori-terre",
+        "terre",
+        "terre-bathroom"
+      ],
+      "width": 1152,
+      "height": 1701,
+      "alt": {
+        "el": "Ράβδος από σατινέ νίκελ και πλαϊνό άγκιστρο σε ανοιχτόχρωμο σώμα.",
+        "en": "A satin nickel rail and side hook on a light radiator."
+      },
+      "finishHint": "NIS",
+      "alternateUrls": [
+        "https://www.tubesradiatori.com/contrib/uploads/TUBES_Portasalviette_TERRE-Bathroom_Ph_Omar-Sartor_NIS_LR-1.jpg"
+      ],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_Portasalviette_TERRE-Bathroom_Ph_Omar-Sartor_NIS_LR.jpg",
+      "bytes": 330982,
+      "sha256": "270e01b1a05348e011a001ef90976dc526f016683eb0668e0b33d61dde3b3d45"
+    },
+    {
+      "id": "photo-13",
+      "role": "radiator-detail-square",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE_Ph_Omar-Sartor_Terracotta-smaltata-trasparente_LR_03-1.jpg",
+      "sourcePages": [
+        "terre-bathroom"
+      ],
+      "width": 1151,
+      "height": 1118,
+      "alt": {
+        "el": "Τρία σώματα από εφυαλωμένη τερακότα δίπλα σε στρογγυλό τραπέζι.",
+        "en": "Three glazed terracotta radiators beside a round table."
+      },
+      "finishHint": "M40S",
+      "alternateUrls": [],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_TERRE_Ph_Omar-Sartor_Terracotta-smaltata-trasparente_LR_03-1.jpg",
+      "bytes": 496741,
+      "sha256": "3e72aa21d8a16356f89db85c747069716d017675fc71b1754c8e664c59d4b65c"
+    },
+    {
+      "id": "photo-14",
+      "role": "bathroom-with-shelf",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE-Bathroom-con-mensola_Ph_Omar-Sartor_Bianco-Vetroso_LR-1.jpg",
+      "sourcePages": [
+        "accessori-terre",
+        "terre-bathroom"
+      ],
+      "width": 1276,
+      "height": 1701,
+      "alt": {
+        "el": "Λευκό σώμα TERRE Bathroom με πετσετοκρεμάστρα και ράφι δίπλα σε ντους.",
+        "en": "A white TERRE Bathroom radiator with a towel rail and shelf by a shower."
+      },
+      "finishHint": "S157",
+      "alternateUrls": [
+        "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE-Bathroom-con-mensola_Ph_Omar-Sartor_Bianco-Vetroso_LR.jpg"
+      ],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_TERRE-Bathroom-con-mensola_Ph_Omar-Sartor_Bianco-Vetroso_LR-1.jpg",
+      "bytes": 321651,
+      "sha256": "b0525375d811bdaf053246ecfc86bd9ad0e752b6244ee280d772f1780f236e18"
+    },
+    {
+      "id": "photo-17",
+      "role": "rail-detail",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_Portasalviette_TERRE-Bathroom_Ph_Omar-Sartor._NNO_LRjpg.jpg",
+      "sourcePages": [
+        "accessori-terre",
+        "terre-bathroom"
+      ],
+      "width": 1151,
+      "height": 1701,
+      "alt": {
+        "el": "Σκούρα ράβδος με πλαϊνό άγκιστρο σε ανοιχτόχρωμο σώμα.",
+        "en": "A dark rail with a side hook on a pale radiator."
+      },
+      "finishHint": "NNO",
+      "alternateUrls": [],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_Portasalviette_TERRE-Bathroom_Ph_Omar-Sartor._NNO_LRjpg.jpg",
+      "bytes": 270078,
+      "sha256": "b58d6b175b6259e92f48becc6da93437656bf363b84eebb497056329cceb5959"
+    },
+    {
+      "id": "photo-18",
+      "role": "shelf-detail",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_-Mensola-TERRE-Marmo-Nero-Marquina_Ph_Omar-Sartor_LR_01.jpg",
+      "sourcePages": [
+        "terre-bathroom"
+      ],
+      "width": 1152,
+      "height": 1701,
+      "alt": {
+        "el": "Γυαλιά σε σκούρο μαρμάρινο ράφι επάνω σε μπλε σώμα TERRE.",
+        "en": "Glasses on a dark marble shelf attached to a blue TERRE radiator."
+      },
+      "finishHint": "NEM",
+      "alternateUrls": [],
+      "credit": "Omar Sartor",
+      "file": "assets/TUBES_-Mensola-TERRE-Marmo-Nero-Marquina_Ph_Omar-Sartor_LR_01.jpg",
+      "bytes": 334166,
+      "sha256": "97ebe6a4bb8ec5929316587a83facaade4841f8c4b61c5b15384a1fe3e0df32d"
+    },
+    {
+      "id": "ZRF082",
+      "role": "thermostat",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/Termostato-Wi-Fi-nero.jpg",
+      "sourcePages": [
+        "termostato-wi-fi"
+      ],
+      "width": 2436,
+      "height": 1500,
+      "alt": {
+        "el": "Μαύρος θερμοστάτης Wi-Fi της Tubes.",
+        "en": "Tubes black Wi-Fi thermostat."
+      },
+      "finishHint": null,
+      "file": "assets/Termostato-Wi-Fi-nero.jpg",
+      "bytes": 781225,
+      "sha256": "06a7066a5b6bfcad11ba92c7798af4fb3157812208c07a2ec8e09d7d4d01a61b"
+    },
+    {
+      "id": "ZRF081",
+      "role": "thermostat",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/Termostato-Wi-Fi-bianco-1-scaled.jpg",
+      "sourcePages": [
+        "termostato-wi-fi"
+      ],
+      "width": 2560,
+      "height": 1487,
+      "alt": {
+        "el": "Λευκός θερμοστάτης Wi-Fi της Tubes.",
+        "en": "Tubes white Wi-Fi thermostat."
+      },
+      "finishHint": null,
+      "file": "assets/Termostato-Wi-Fi-bianco-1-scaled.jpg",
+      "bytes": 57205,
+      "sha256": "4b31e1b2a549d3f0ff4d9e9027cea0c41edbbee703702c4040e2c99f9c829086"
+    },
+    {
+      "id": "painted-rail-thumbnail",
+      "role": "painted-rail-thumbnail",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE_EN_.pdf#page=2",
+      "sourcePages": [
+        "sheet"
+      ],
+      "width": 213,
+      "height": 314,
+      "alt": {
+        "el": "Βαμμένη πετσετοκρεμάστρα με άγκιστρο σε σώμα TERRE.",
+        "en": "Painted rail and hook on a TERRE radiator."
+      },
+      "finishHint": null,
+      "pdfImageObject": 21046,
+      "extraction": "pdfimages, original embedded resolution",
+      "file": "assets/terre-coloured-rail-detail.png",
+      "bytes": 105526,
+      "sha256": "d05b11063ea97918a7cba3d5ae833900dc6f7cba0e0fd6ba71b62f6d79b05fbb"
+    },
+    {
+      "id": "glaze-comparison",
+      "role": "glaze-comparison",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE_EN_.pdf#page=4",
+      "sourcePages": [
+        "sheet"
+      ],
+      "width": 1062,
+      "height": 708,
+      "alt": {
+        "el": "Πέντε καμπύλα δείγματα εφυαλωμένης τερακότας σε λευκό, γκρι, καφέ, φυσικό κεραμιδί και μπλε.",
+        "en": "Five curved samples of glazed terracotta in white, grey, brown, terracotta and blue."
+      },
+      "finishHint": null,
+      "pdfImageObject": 21092,
+      "extraction": "pdfimages, original embedded resolution",
+      "file": "assets/terre-five-glazes.png",
+      "bytes": 203236,
+      "sha256": "228a645405b3774ccf33cb11fd050da2d38eadf0f06089ac597dc0379e900b98"
+    },
+    {
+      "id": "wireless-thumbnail",
+      "role": "wireless-thumbnail",
+      "url": "https://www.tubesradiatori.com/contrib/uploads/TUBES_TERRE_EN_.pdf#page=4",
+      "sourcePages": [
+        "sheet"
+      ],
+      "width": 79,
+      "height": 76,
+      "alt": {
+        "el": "Ασύρματος θερμοστάτης Tubes.",
+        "en": "Wireless Tubes thermostat."
+      },
+      "finishHint": null,
+      "pdfImageObject": 21093,
+      "extraction": "pdfimages, original embedded resolution",
+      "file": "assets/terre-wireless-thermostat-thumbnail.png",
+      "bytes": 5049,
+      "sha256": "6e16a7bbb2b1420496c3ef763de7fefdd45f3d756802bf0ed5fa9fe6c70f7115"
+    }
+  ],
+  "mediaNote": "Gallery photos verified visually. Finish hints derive from supplier filenames and refer to the depicted component only. They are not confirmed combinations. Credit follows the photographer filename when available. PDF extracts are design references subject to review before public reuse.",
+  "design": {
+    "category": {
+      "primaryCards": [
+        "electric",
+        "bathroom"
+      ],
+      "groupBy": "Use one collection and two model cards. Preserve all three radiator records. Filter by radiator or heated towel rail, power source and body glaze. Omit filters with a single value.",
+      "collectionCard": "photo-01"
+    },
+    "collection": {
+      "hero": "photo-02",
+      "glazeComparison": "glaze-comparison",
+      "gallery": [
+        "photo-03",
+        "photo-06",
+        "photo-11",
+        "photo-14"
+      ],
+      "flow": "Lead with the material and five glazes. Compare the plain and bathroom models, then separate the shelves, add-on rails and thermostats from the heating bodies."
+    },
+    "product": {
+      "electric": "Choose a body glaze. The brass rail is optional.",
+      "bathroom": "Choose a body glaze and then the included rail finish. Painted vs galvanic selects one of the two existing Bathroom IDs. Do not offer a second rail.",
+      "both": "Show an optional shelf and separate control choices. Display dimensions and power in text. Keep the matching STEP and installation documents together. Save the product ID and the selected component codes for enquiry.",
+      "mediaRule": "Use a matching photo only when documented. Otherwise show a named swatch beside a labelled generic setting. Never recolour a photo or claim all configurations have exact images."
+    }
+  },
+  "reconciliation": {
+    "collection": "The baseline lists the bathroom page and 3D drawings as uncollected. Both have now been retrieved. The manufacturer currently links the installation manual ending in -1.pdf. The earlier Italian data sheet is outside this review.",
+    "newEvidence": [
+      "The printed TERRE table confirms the two Bathroom model patterns omitted from the repository key facts.",
+      "Both Bathroom versions share the five body glaze options. The rail has its own finish axis.",
+      "The rail paint codes are indexed separately from glazes and the four shelf paints.",
+      "Four repository products have no card image. A model-level scene, one radiator scene and two small technical details are available for review."
+    ]
+  },
+  "gaps": [
+    {
+      "issue": "The sheet calls STL Polished Tin. The accessories web page lists Polished Brunito in its eight finishes.",
+      "action": "Keep the sheet code for reference and confirm the disputed label with Tubes before exposing a selectable option.",
+      "sources": [
+        "sheet pp. 2–3",
+        "accessori-terre"
+      ]
+    },
+    {
+      "issue": "Shelf colour 819P is listed on the TERRE sheet. The general chart prints 8019 glossy only on p. 50.",
+      "action": "Keep 819P on the shelf only. Avoid borrowing the glossy swatch.",
+      "sources": [
+        "sheet pp. 2–3",
+        "accessori-terre",
+        "paint p. 50"
+      ]
+    },
+    {
+      "issue": "The sheet labels the supply lead 150 cm. The manual diagram shows 180 cm cable and a 150 cm maximum.",
+      "action": "Avoid a single unqualified cable-length field. Link the original documents and verify with the supplier.",
+      "sources": [
+        "sheet p. 4",
+        "manual p. 3"
+      ]
+    },
+    {
+      "issue": "No isolated full-height photograph verified for each glaze and rail combination. The coloured rail and ZRF007 sheet extracts are small.",
+      "action": "Keep these as reference thumbnails. Request higher-resolution packshots before relying on them for product cards."
+    }
+  ]
+}

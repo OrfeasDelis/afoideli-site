@@ -1,0 +1,4473 @@
+{
+  "id": "scavolini-poetica",
+  "category": "kitchens",
+  "brand": "scavolini",
+  "name": "Poetica",
+  "status": "source-review",
+  "checked": "2026-12-20",
+  "designer": "Vuesse",
+  "summary": {
+    "el": "Η Scavolini παρουσιάζει την Poetica σε εννέα συνθέσεις. Οι λεπτές κορνίζες από φράξο συνδυάζονται με ριγέ γυαλί, λάκα ή πορσελάνη. Κάθε σύνθεση δείχνει τις προσόψεις, τον πάγκο και τις λεπτομέρειες της λαβής που επέλεξε η ομάδα Vuesse.",
+    "en": "Scavolini presents nine Poetica kitchens designed by Vuesse. Slim ash frames sit alongside ribbed glass, lacquer or porcelain. Explore the doors, worktop and grip finish shown in each setting."
+  },
+  "sources": [
+    {
+      "id": "el",
+      "url": "https://www.scavolini.com/gr/kouzines/kouzina-poetica",
+      "type": "supplier-page",
+      "language": "el",
+      "coverage": "9 photographs, English captions on the first 7 only. Four highlights, two pairings and four swatch references."
+    },
+    {
+      "id": "en",
+      "url": "https://www.scavolini.com/ww/kitchens/poetica-kitchen",
+      "type": "supplier-page",
+      "language": "en",
+      "coverage": "All nine gallery captions and the designer attribution."
+    },
+    {
+      "id": "catalogue",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf",
+      "type": "catalogue",
+      "pages": 71,
+      "sha256": "2a5b522f3fafc47513cb0a5a22cd3226386becbfb6198ba2455055efd2b881e2",
+      "locator": "PDF page is 1-based. Printed pages follow the physical catalogue. This edition differs from POETICA_UA.pdf in the existing record. Use only these locators with this URL."
+    },
+    {
+      "id": "chart",
+      "url": "https://www.scavolini.com/Tools/create_PDF.aspx?p_id=19275",
+      "type": "generated-palette",
+      "pages": 9,
+      "sha256": "3f34dff1ed1c1625d4646a28844775e8ca6a888a11e02c696ee8270cbb410bd6",
+      "locator": "Live download on 2026-12-20. Generated PDF can change between requests. Group and page supplied for every printed entry."
+    },
+    {
+      "id": "repo",
+      "path": "content/collections/scavolini-poetica.json",
+      "products": "content/products/scavolini-poetica-*.json",
+      "coverage": "Existing product IDs, finish IDs and photo permissions."
+    }
+  ],
+  "layouts": {
+    "island": {
+      "el": "Με νησίδα",
+      "en": "Island"
+    },
+    "linear": {
+      "el": "Γραμμική",
+      "en": "Linear"
+    },
+    "corner": {
+      "el": "Γωνιακή",
+      "en": "Corner"
+    },
+    "u": {
+      "el": "Σε σχήμα Π",
+      "en": "U-shaped"
+    }
+  },
+  "products": [
+    {
+      "id": "scavolini-poetica-1",
+      "name": "Poetica 1",
+      "type": "illustrated-composition",
+      "layout": "island",
+      "summary": {
+        "el": "Η νησίδα συνδυάζει τον φράξο Pecan με σκούρο PET και οβάλ πάγκο πρωινού.",
+        "en": "A Pecan Ash island and oval breakfast bench sit against tall Space Black fronts."
+      },
+      "cover": "composition-1",
+      "gallery": [
+        "composition-1",
+        "poetica-1-detail-1",
+        "poetica-1-detail-2"
+      ],
+      "doorIds": [
+        "pecan",
+        "black"
+      ],
+      "worktop": {
+        "name": "Cosmolite Star Green",
+        "profiles": [
+          {
+            "thicknessMm": 20,
+            "profile": "3D59"
+          }
+        ],
+        "sample": "sample-top-1"
+      },
+      "recessedGripAndPlinth": "Titanium",
+      "source": {
+        "cataloguePdfPage": 5,
+        "sectionPrintedPages": [
+          4,
+          17
+        ],
+        "webGalleryPosition": 1,
+        "webCaptions": [
+          "en",
+          "el"
+        ]
+      },
+      "existingFinishIds": [
+        "pecan-ash-scav-1029-wooden-frame-door",
+        "space-black-scav-1031-door",
+        "seagull-grey-scav-380-structure",
+        "delhi-scav-930-drawers-and-baskets"
+      ],
+      "existingCard": "/media/scavolini/scavolini-poetica-1/873a4caa-poetica-pag-8-9.webp",
+      "additionalComponents": [
+        {
+          "role": "carcass",
+          "name": "Seagull Grey",
+          "scav": "SCAV 380",
+          "sample": "sample-carcass"
+        },
+        {
+          "role": "drawers-and-baskets",
+          "name": "Delhi",
+          "scav": "SCAV 930",
+          "material": "Oleomalta",
+          "sample": "sample-drawers"
+        },
+        {
+          "role": "oval-breakfast-bench",
+          "name": "Pecan Ash",
+          "material": "veneer",
+          "thicknessMm": 40,
+          "profile": "1I",
+          "sample": "sample-pecan"
+        }
+      ]
+    },
+    {
+      "id": "scavolini-poetica-2",
+      "name": "Poetica 2",
+      "type": "illustrated-composition",
+      "layout": "linear",
+      "summary": {
+        "el": "Το σατινέ γυαλί αφήνει το φως να περάσει πάνω από τον πάγκο Breccia Medicea με τον ενσωματωμένο νεροχύτη.",
+        "en": "Satin glass softens the light above a Breccia Medicea worktop with an integrated sink."
+      },
+      "cover": "composition-2",
+      "gallery": [
+        "composition-2",
+        "poetica-2-detail-1",
+        "poetica-2-detail-2"
+      ],
+      "doorIds": [
+        "rice",
+        "pecan-glass"
+      ],
+      "worktop": {
+        "name": "Breccia Medicea",
+        "profiles": [
+          {
+            "thicknessMm": 20,
+            "profile": "6G60"
+          },
+          {
+            "profile": "6I60",
+            "depthMm": 650,
+            "assemblyHeightMm": 220
+          }
+        ],
+        "sample": "sample-top-2",
+        "note": "Profile 6I60 is shown with a 220 mm overall height and integrated basin on printed pp. 24–25. The catalogue does not specify the thickness of the stoneware sheet itself."
+      },
+      "recessedGripAndPlinth": "White",
+      "source": {
+        "cataloguePdfPage": 12,
+        "sectionPrintedPages": [
+          18,
+          29
+        ],
+        "webGalleryPosition": 2,
+        "webCaptions": [
+          "en",
+          "el"
+        ]
+      },
+      "existingFinishIds": [
+        "rice-ash-scav-1028-wooden-frame-door",
+        "pecan-ash-scav-1029-wooden-frame-door"
+      ],
+      "existingCard": "/media/scavolini/scavolini-poetica-2/3b69865f-poetica-pag-22-23.webp"
+    },
+    {
+      "id": "scavolini-poetica-3",
+      "name": "Poetica 3",
+      "type": "illustrated-composition",
+      "layout": "corner",
+      "summary": {
+        "el": "Το ανοιχτόχρωμο πλαίσιο Rice Ash συναντά την περλέ λάκα Perlage στη γωνία του πάγκου.",
+        "en": "Rice Ash frames and Perlage lacquer meet around a Travertino Bianco worktop."
+      },
+      "cover": "composition-3",
+      "gallery": [
+        "composition-3",
+        "poetica-3-detail-1"
+      ],
+      "doorIds": [
+        "rice",
+        "perlage"
+      ],
+      "worktop": {
+        "name": "Travertino Bianco",
+        "profiles": [
+          {
+            "thicknessMm": 30,
+            "profile": "6H59",
+            "depthMm": 688
+          }
+        ],
+        "sample": "sample-top-3"
+      },
+      "recessedGripAndPlinth": "Titanium",
+      "source": {
+        "cataloguePdfPage": 18,
+        "sectionPrintedPages": [
+          30,
+          41
+        ],
+        "webGalleryPosition": 3,
+        "webCaptions": [
+          "en",
+          "el"
+        ]
+      },
+      "existingFinishIds": [
+        "rice-ash-scav-1028-wooden-frame-door",
+        "perlage-scav-328-door"
+      ],
+      "existingCard": "/media/scavolini/scavolini-poetica-3/0d1115b4-poetica-pag-34-35.webp"
+    },
+    {
+      "id": "scavolini-poetica-3-1",
+      "name": "Poetica 3.1",
+      "type": "illustrated-composition",
+      "layout": "corner",
+      "summary": {
+        "el": "Η μελαμίνη Dust συνδυάζεται με περλέ λάκα και λεπτό πάγκο Pietra Avorio.",
+        "en": "Dust melamine and Perlage lacquer frame a slim Pietra Avorio worktop."
+      },
+      "cover": "composition-3-1",
+      "gallery": [
+        "composition-3-1",
+        "poetica-3-1-detail-1",
+        "poetica-3-1-detail-2"
+      ],
+      "doorIds": [
+        "dust",
+        "perlage"
+      ],
+      "worktop": {
+        "name": "Pietra Avorio Abitum",
+        "profiles": [
+          {
+            "thicknessMm": 12,
+            "profile": "3M59",
+            "depthMm": 638
+          }
+        ],
+        "sample": "sample-top-3-1"
+      },
+      "recessedGripAndPlinth": "Titanium",
+      "source": {
+        "cataloguePdfPage": 18,
+        "sectionPrintedPages": [
+          42,
+          45
+        ],
+        "webGalleryPosition": 4,
+        "webCaptions": [
+          "en",
+          "el"
+        ]
+      },
+      "existingFinishIds": [
+        "dust-scav-873-door",
+        "perlage-scav-328-door"
+      ],
+      "existingCard": "/media/scavolini/scavolini-poetica-3-1/eaa4883c-poetica-pag-42-43.webp"
+    },
+    {
+      "id": "scavolini-poetica-4",
+      "name": "Poetica 4",
+      "type": "illustrated-composition",
+      "layout": "linear",
+      "summary": {
+        "el": "Το Diamond Cream συνεχίζεται από τον πάγκο στις προσόψεις, πάνω από τον σκούρο φράξο.",
+        "en": "Diamond Cream continues from the worktop onto cabinet fronts above dark ash frames."
+      },
+      "cover": "composition-4",
+      "gallery": [
+        "composition-4",
+        "poetica-4-detail-1",
+        "poetica-4-detail-2"
+      ],
+      "doorIds": [
+        "iron",
+        "diamond"
+      ],
+      "worktop": {
+        "name": "Diamond Cream",
+        "profiles": [
+          {
+            "thicknessMm": 20,
+            "profile": "3D59"
+          }
+        ],
+        "sample": "sample-top-4"
+      },
+      "recessedGripAndPlinth": "Iron Grey",
+      "source": {
+        "cataloguePdfPage": 25,
+        "sectionPrintedPages": [
+          46,
+          55
+        ],
+        "webGalleryPosition": 5,
+        "webCaptions": [
+          "en",
+          "el"
+        ]
+      },
+      "existingFinishIds": [
+        "iron-grey-ash-scav-1030-wooden-frame-door"
+      ],
+      "existingCard": "/media/scavolini/scavolini-poetica-4/daf59857-poetica-pag-48-49.webp"
+    },
+    {
+      "id": "scavolini-poetica-4-1",
+      "name": "Poetica 4.1",
+      "type": "illustrated-composition",
+      "layout": "linear",
+      "summary": {
+        "el": "Οι δύο αποχρώσεις φράξου πλαισιώνουν τον πάγκο και τα ράφια σε Street Beige.",
+        "en": "Two shades of ash flank the Street Beige worktop and shelving."
+      },
+      "cover": "composition-4-1",
+      "gallery": [
+        "composition-4-1",
+        "poetica-4-1-detail-1",
+        "poetica-4-1-detail-2"
+      ],
+      "doorIds": [
+        "rice",
+        "pecan"
+      ],
+      "worktop": {
+        "name": "Street Beige",
+        "profiles": [
+          {
+            "thicknessMm": 40,
+            "profile": "1I59"
+          }
+        ],
+        "sample": "sample-top-4-1"
+      },
+      "recessedGripAndPlinth": "Titanium",
+      "source": {
+        "cataloguePdfPage": 25,
+        "sectionPrintedPages": [
+          56,
+          59
+        ],
+        "webGalleryPosition": 6,
+        "webCaptions": [
+          "en",
+          "el"
+        ]
+      },
+      "existingFinishIds": [
+        "rice-ash-scav-1028-wooden-frame-door",
+        "pecan-ash-scav-1029-wooden-frame-door"
+      ],
+      "existingCard": "/media/scavolini/scavolini-poetica-4-1/bc2e7931-poetica-pag-56-57.webp"
+    },
+    {
+      "id": "scavolini-poetica-5",
+      "name": "Poetica 5",
+      "type": "illustrated-composition",
+      "layout": "corner",
+      "summary": {
+        "el": "Σκούρα κάτω ντουλάπια και ριγέ γυαλί σε ανοιχτόχρωμο πλαίσιο συναντώνται στη γωνία.",
+        "en": "Dark base units and ribbed glass in pale frames meet at the corner."
+      },
+      "cover": "composition-5",
+      "gallery": [
+        "composition-5",
+        "poetica-5-detail-1",
+        "poetica-5-detail-2"
+      ],
+      "doorIds": [
+        "rice",
+        "iron",
+        "rice-glass"
+      ],
+      "worktop": {
+        "name": "Pietra Beige",
+        "profiles": [
+          {
+            "thicknessMm": 20,
+            "profile": "3D59"
+          }
+        ],
+        "sample": "sample-top-5"
+      },
+      "recessedGripAndPlinth": "Iron Grey",
+      "source": {
+        "cataloguePdfPage": 33,
+        "sectionPrintedPages": [
+          60,
+          69
+        ],
+        "webGalleryPosition": 7,
+        "webCaptions": [
+          "en",
+          "el"
+        ]
+      },
+      "existingFinishIds": [
+        "rice-ash-scav-1028-wooden-frame-door",
+        "iron-grey-ash-scav-1030-wooden-frame-door"
+      ],
+      "existingCard": "/media/scavolini/scavolini-poetica-5/b814b8f3-poetica-pag-64-65.webp"
+    },
+    {
+      "id": "scavolini-poetica-6",
+      "name": "Poetica 6",
+      "type": "illustrated-composition",
+      "layout": "island",
+      "summary": {
+        "el": "Το γυαλί Steel Stopsol αντανακλά τον χώρο στην πίσω πλευρά της νησίδας.",
+        "en": "Steel Stopsol glass reflects the room along the back of a Fusion White island."
+      },
+      "cover": "composition-6",
+      "gallery": [
+        "composition-6",
+        "poetica-6-detail-1",
+        "poetica-6-detail-2"
+      ],
+      "doorIds": [
+        "rice",
+        "stopsol"
+      ],
+      "worktop": {
+        "name": "Fusion White",
+        "profiles": [
+          {
+            "thicknessMm": 30,
+            "profile": "5G59"
+          }
+        ],
+        "sample": "sample-top-6"
+      },
+      "recessedGripAndPlinth": "Titanium",
+      "source": {
+        "cataloguePdfPage": 37,
+        "sectionPrintedPages": [
+          70,
+          79
+        ],
+        "webGalleryPosition": 8,
+        "webCaptions": [
+          "en"
+        ]
+      },
+      "existingFinishIds": [
+        "rice-ash-scav-1028-wooden-frame-door",
+        "steel-stopsol-scav-378-v-glass-door"
+      ],
+      "existingCard": "/media/scavolini/scavolini-poetica-6/0e5239bd-poetica-pag-72-73.webp"
+    },
+    {
+      "id": "scavolini-poetica-7",
+      "name": "Poetica 7",
+      "type": "illustrated-composition",
+      "layout": "u",
+      "summary": {
+        "el": "Ο στρογγυλός πάγκος πρωινού από φράξο ολοκληρώνει τη σύνθεση σε σχήμα Π.",
+        "en": "A round ash breakfast bench completes the U-shaped arrangement."
+      },
+      "cover": "composition-7",
+      "gallery": [
+        "composition-7",
+        "poetica-7-detail-1",
+        "poetica-7-detail-2"
+      ],
+      "doorIds": [
+        "gold",
+        "matera",
+        "pecan"
+      ],
+      "worktop": {
+        "name": "Cosmolite Starwhite",
+        "profiles": [
+          {
+            "thicknessMm": 20,
+            "profile": "3D59"
+          }
+        ],
+        "sample": "sample-top-7"
+      },
+      "recessedGripAndPlinth": "Titanium",
+      "source": {
+        "cataloguePdfPage": 42,
+        "sectionPrintedPages": [
+          80,
+          99
+        ],
+        "webGalleryPosition": 9,
+        "webCaptions": [
+          "en"
+        ]
+      },
+      "existingFinishIds": [
+        "pearl-gold-scav-1033-door",
+        "matera-grey-scav-899-door",
+        "pecan-ash-scav-1029-wooden-frame-door"
+      ],
+      "existingCard": "/media/scavolini/scavolini-poetica-7/9c185b5d-poetica-pag-82-83.webp",
+      "additionalComponents": [
+        {
+          "role": "round-breakfast-bench",
+          "name": "Pecan Ash",
+          "material": "veneer",
+          "thicknessMm": 20,
+          "profile": "4N",
+          "sample": "sample-pecan"
+        }
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "pecan",
+      "name": "Pecan Ash",
+      "scav": "SCAV 1029",
+      "kind": "ash",
+      "label": {
+        "el": "Ξύλινο πλαίσιο από φράξο",
+        "en": "Ash frame"
+      },
+      "thicknessMm": 23,
+      "source": "catalogue",
+      "pdfPage": 54,
+      "chartGroupId": "chart-35",
+      "existingCollectionFinishId": "pecan-ash-scav-1029-anta-telaio-legno-sp-2-3-cm",
+      "sample": "sample-pecan"
+    },
+    {
+      "id": "pecan-glass",
+      "name": "Pecan Ash",
+      "scav": "SCAV 1029",
+      "kind": "ash-glass",
+      "label": {
+        "el": "Πλαίσιο από φράξο με ριγέ σατινέ γυαλί",
+        "en": "Ash frame with satin ribbed glass"
+      },
+      "thicknessMm": 23,
+      "source": "catalogue",
+      "pdfPage": 54,
+      "chartGroupId": "chart-36",
+      "existingCollectionFinishId": "pecan-ash-scav-1029-anta-telaio-legno-vetro-millerighe-sp-2-3-cm",
+      "sample": "sample-pecan-glass"
+    },
+    {
+      "id": "rice",
+      "name": "Rice Ash",
+      "scav": "SCAV 1028",
+      "kind": "ash",
+      "label": {
+        "el": "Ξύλινο πλαίσιο από φράξο",
+        "en": "Ash frame"
+      },
+      "thicknessMm": 23,
+      "source": "catalogue",
+      "pdfPage": 54,
+      "chartGroupId": "chart-35",
+      "existingCollectionFinishId": "rice-ash-scav-1028-anta-telaio-legno-sp-2-3-cm",
+      "sample": "sample-rice"
+    },
+    {
+      "id": "rice-glass",
+      "name": "Rice Ash",
+      "scav": "SCAV 1028",
+      "kind": "ash-glass",
+      "label": {
+        "el": "Πλαίσιο από φράξο με ριγέ σατινέ γυαλί",
+        "en": "Ash frame with satin ribbed glass"
+      },
+      "thicknessMm": 23,
+      "source": "catalogue",
+      "pdfPage": 54,
+      "chartGroupId": "chart-36",
+      "existingCollectionFinishId": "rice-ash-scav-1028-anta-telaio-legno-vetro-millerighe-sp-2-3-cm",
+      "sample": "sample-rice-glass"
+    },
+    {
+      "id": "iron",
+      "name": "Iron Grey Ash",
+      "scav": "SCAV 1030",
+      "kind": "ash",
+      "label": {
+        "el": "Ξύλινο πλαίσιο από φράξο",
+        "en": "Ash frame"
+      },
+      "thicknessMm": 23,
+      "source": "catalogue",
+      "pdfPage": 54,
+      "chartGroupId": "chart-35",
+      "existingCollectionFinishId": "iron-grey-ash-scav-1030-anta-telaio-legno-sp-2-3-cm",
+      "sample": "sample-iron"
+    },
+    {
+      "id": "black",
+      "name": "Space Black",
+      "scav": "SCAV 1031",
+      "kind": "pet",
+      "label": {
+        "el": "PET microdecor",
+        "en": "Microdecor PET"
+      },
+      "thicknessMm": 22,
+      "source": "catalogue",
+      "pdfPage": 54,
+      "chartGroupId": "chart-37",
+      "existingCollectionFinishId": "space-black-scav-1031-anta-pet-microdecor-sp-2-2-cm",
+      "sample": "sample-black"
+    },
+    {
+      "id": "gold",
+      "name": "Pearl Gold",
+      "scav": "SCAV 1033",
+      "kind": "pet",
+      "label": {
+        "el": "PET microdecor",
+        "en": "Microdecor PET"
+      },
+      "thicknessMm": 22,
+      "source": "catalogue",
+      "pdfPage": 54,
+      "chartGroupId": "chart-37",
+      "existingCollectionFinishId": "pearl-gold-scav-1033-anta-pet-microdecor-sp-2-2-cm",
+      "sample": "sample-gold"
+    },
+    {
+      "id": "perlage",
+      "name": "Perlage",
+      "scav": "SCAV 328",
+      "kind": "pearl",
+      "label": {
+        "el": "Ματ λάκα με περλέ όψη",
+        "en": "Pearl-effect matt lacquer"
+      },
+      "thicknessMm": 22,
+      "source": "catalogue",
+      "pdfPage": 56,
+      "chartGroupId": "chart-32",
+      "existingCollectionFinishId": "perlage-scav-328-anta-laccato-effetto-perlato-sp-2-2-cm",
+      "sample": "sample-perlage"
+    },
+    {
+      "id": "dust",
+      "name": "Dust",
+      "scav": "SCAV 873",
+      "kind": "decorative",
+      "label": {
+        "el": "Διακοσμητική μελαμίνη",
+        "en": "Decorative melamine"
+      },
+      "thicknessMm": 22,
+      "source": "catalogue",
+      "pdfPage": 58,
+      "chartGroupId": "chart-18",
+      "existingCollectionFinishId": "dust-scav-873-anta-decorativo-sp-2-2-cm",
+      "sample": "sample-dust"
+    },
+    {
+      "id": "diamond",
+      "name": "Diamond Cream",
+      "scav": null,
+      "kind": "porcelain",
+      "label": {
+        "el": "Πορσελανάτη επιφάνεια",
+        "en": "Porcelain stoneware"
+      },
+      "thicknessMm": 22,
+      "source": "catalogue",
+      "pdfPage": 59,
+      "chartGroupId": null,
+      "existingCollectionFinishId": null,
+      "sample": "sample-diamond",
+      "possibleChartGroups": [
+        "chart-21",
+        "chart-22"
+      ],
+      "constraint": "Aluminium support colour unspecified in composition. Leave unset."
+    },
+    {
+      "id": "stopsol",
+      "name": "Steel Stopsol",
+      "scav": "SCAV 378_V",
+      "kind": "glass",
+      "label": {
+        "el": "Επίπεδο γυαλιστερό γυαλί",
+        "en": "Plain polished glass"
+      },
+      "thicknessMm": 22,
+      "source": "catalogue",
+      "pdfPage": 57,
+      "chartGroupId": null,
+      "existingCollectionFinishId": null,
+      "sample": "sample-stopsol",
+      "possibleChartGroups": [
+        "chart-01",
+        "chart-05"
+      ],
+      "constraint": "Aluminium support colour unspecified in composition. Leave unset. SCAV 378_V is limited to plain polished glass doors per catalogue PDF p. 57."
+    },
+    {
+      "id": "matera",
+      "name": "Matera Grey",
+      "scav": "SCAV 899",
+      "kind": "lacquer",
+      "label": {
+        "el": "Ματ λάκα",
+        "en": "Matt lacquer"
+      },
+      "thicknessMm": 22,
+      "source": "catalogue",
+      "pdfPage": 55,
+      "chartGroupId": "chart-10",
+      "existingCollectionFinishId": "matera-grey-scav-899-anta-laccato-sp-2-2-cm",
+      "sample": "sample-matera"
+    }
+  ],
+  "moduleExamples": {
+    "source": "catalogue",
+    "scope": "Selected diagram examples for a technical drawer only. Height and depth refer to side panels. Bottom allowances are separate. Width options are confined to the illustrated row. No dimensions are assigned to a complete composition.",
+    "examples": [
+      {
+        "type": "air-box-wall",
+        "printedPage": 122,
+        "pdfPage": 63,
+        "heightMm": 800,
+        "depthMm": 340,
+        "widthsMm": [
+          450,
+          600,
+          900
+        ],
+        "baseHeightsMm": null
+      },
+      {
+        "type": "air-box-wall",
+        "printedPage": 122,
+        "pdfPage": 63,
+        "heightMm": 1200,
+        "depthMm": 340,
+        "widthsMm": [
+          450,
+          600,
+          900
+        ],
+        "baseHeightsMm": null
+      },
+      {
+        "type": "air-box-tall",
+        "printedPage": 124,
+        "pdfPage": 64,
+        "heightMm": 2200,
+        "depthMm": 563,
+        "widthsMm": [
+          450,
+          600,
+          900
+        ],
+        "baseHeightsMm": [
+          80,
+          100
+        ]
+      },
+      {
+        "type": "air-box-tall",
+        "printedPage": 124,
+        "pdfPage": 64,
+        "heightMm": 2260,
+        "depthMm": 563,
+        "widthsMm": [
+          450,
+          600,
+          900
+        ],
+        "baseHeightsMm": [
+          20
+        ]
+      },
+      {
+        "type": "oven-tall",
+        "printedPage": 126,
+        "pdfPage": 65,
+        "heightMm": 2200,
+        "depthMm": 563,
+        "widthsMm": [
+          600,
+          750
+        ],
+        "baseHeightsMm": [
+          80,
+          100
+        ]
+      },
+      {
+        "type": "oven-tall-short",
+        "printedPage": 126,
+        "pdfPage": 65,
+        "heightMm": 1448,
+        "depthMm": 563,
+        "widthsMm": [
+          600
+        ],
+        "baseHeightsMm": null
+      }
+    ]
+  },
+  "palette": {
+    "source": "chart",
+    "scope": "Reference only. 525 entries in 38 groups with 146 distinct raw labels. These are repeated material and colour memberships, not separate products. IDs are local to this chart snapshot. Group names and labels retain the manufacturer's notation. Do not join to the existing 155 collection entries by name alone.",
+    "groups": [
+      {
+        "group": "POETICA Vetro Lucido sup.Arg.",
+        "headingPage": 1,
+        "entries": [
+          {
+            "label": "Titanium Grey",
+            "page": 1
+          },
+          {
+            "label": "Stopsol Steel",
+            "page": 1
+          },
+          {
+            "label": "Prestige White",
+            "page": 1
+          },
+          {
+            "label": "Stopsol Copper",
+            "page": 1
+          },
+          {
+            "label": "Porcelain Cream",
+            "page": 1
+          },
+          {
+            "label": "Mink",
+            "page": 1
+          },
+          {
+            "label": "Light Grey",
+            "page": 1
+          },
+          {
+            "label": "Iron Grey",
+            "page": 1
+          },
+          {
+            "label": "Slate Black",
+            "page": 1
+          },
+          {
+            "label": "Teal Green",
+            "page": 1
+          },
+          {
+            "label": "Dove Grey",
+            "page": 1
+          },
+          {
+            "label": "Moon Blue",
+            "page": 1
+          },
+          {
+            "label": "Cuvée",
+            "page": 1
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 1
+          },
+          {
+            "label": "Heron Grey",
+            "page": 1
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 1
+          },
+          {
+            "label": "Perlage",
+            "page": 1
+          },
+          {
+            "label": "Rust",
+            "page": 1
+          },
+          {
+            "label": "Mineral Green",
+            "page": 1
+          },
+          {
+            "label": "Pas Dosé",
+            "page": 1
+          },
+          {
+            "label": "Matera Grey",
+            "page": 1
+          },
+          {
+            "label": "Powder Pink",
+            "page": 1
+          },
+          {
+            "label": "Ginger Scav1024_V",
+            "page": 1
+          },
+          {
+            "label": "Mattone Scav1023_V",
+            "page": 1
+          },
+          {
+            "label": "Verde Alga Scav1022_V",
+            "page": 1
+          },
+          {
+            "label": "Morocco Red",
+            "page": 1
+          },
+          {
+            "label": "Mustard Scav1027_V",
+            "page": 1
+          }
+        ],
+        "id": "chart-01"
+      },
+      {
+        "group": "POETICA Vetro Opaco sup.Arg.",
+        "headingPage": 1,
+        "entries": [
+          {
+            "label": "Titanium Grey",
+            "page": 1
+          },
+          {
+            "label": "Prestige White",
+            "page": 1
+          },
+          {
+            "label": "Mink",
+            "page": 1
+          },
+          {
+            "label": "Light Grey",
+            "page": 1
+          },
+          {
+            "label": "Iron Grey",
+            "page": 1
+          },
+          {
+            "label": "Slate Black",
+            "page": 1
+          },
+          {
+            "label": "Porcelain Cream",
+            "page": 1
+          },
+          {
+            "label": "Teal Green",
+            "page": 1
+          },
+          {
+            "label": "Dove Grey",
+            "page": 1
+          },
+          {
+            "label": "Moon Blue",
+            "page": 1
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 1
+          },
+          {
+            "label": "Heron Grey",
+            "page": 1
+          },
+          {
+            "label": "Rust",
+            "page": 1
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 1
+          },
+          {
+            "label": "Perlage",
+            "page": 1
+          },
+          {
+            "label": "Cuvée",
+            "page": 1
+          },
+          {
+            "label": "Mineral Green",
+            "page": 1
+          },
+          {
+            "label": "Pas Dosé",
+            "page": 1
+          },
+          {
+            "label": "Matera Grey",
+            "page": 1
+          },
+          {
+            "label": "Powder Pink",
+            "page": 1
+          },
+          {
+            "label": "Ginger Scav1024_V",
+            "page": 1
+          },
+          {
+            "label": "Mattone Scav1023_V",
+            "page": 1
+          },
+          {
+            "label": "Verde Alga Scav1022_V",
+            "page": 1
+          },
+          {
+            "label": "Morocco Red",
+            "page": 1
+          },
+          {
+            "label": "Mustard Scav1027_V",
+            "page": 1
+          }
+        ],
+        "id": "chart-02"
+      },
+      {
+        "group": "POETICA Vt Dogato Vert.sup.Arg",
+        "headingPage": 1,
+        "entries": [
+          {
+            "label": "Titanium Grey",
+            "page": 1
+          },
+          {
+            "label": "Prestige White",
+            "page": 1
+          },
+          {
+            "label": "Mink",
+            "page": 1
+          },
+          {
+            "label": "Light Grey",
+            "page": 1
+          },
+          {
+            "label": "Iron Grey",
+            "page": 1
+          },
+          {
+            "label": "Slate Black",
+            "page": 1
+          },
+          {
+            "label": "Porcelain Cream",
+            "page": 1
+          },
+          {
+            "label": "Teal Green",
+            "page": 1
+          },
+          {
+            "label": "Dove Grey",
+            "page": 1
+          },
+          {
+            "label": "Moon Blue",
+            "page": 1
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 1
+          },
+          {
+            "label": "Heron Grey",
+            "page": 1
+          },
+          {
+            "label": "Rust",
+            "page": 1
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 1
+          },
+          {
+            "label": "Perlage",
+            "page": 1
+          },
+          {
+            "label": "Cuvée",
+            "page": 1
+          },
+          {
+            "label": "Mineral Green",
+            "page": 1
+          },
+          {
+            "label": "Pas Dosé",
+            "page": 1
+          },
+          {
+            "label": "Matera Grey",
+            "page": 1
+          },
+          {
+            "label": "Powder Pink",
+            "page": 1
+          },
+          {
+            "label": "Ginger Scav1024_V",
+            "page": 1
+          },
+          {
+            "label": "Mattone Scav1023_V",
+            "page": 1
+          },
+          {
+            "label": "Verde Alga Scav1022_V",
+            "page": 1
+          },
+          {
+            "label": "Morocco Red",
+            "page": 1
+          },
+          {
+            "label": "Mustard Scav1027_V",
+            "page": 1
+          }
+        ],
+        "id": "chart-03"
+      },
+      {
+        "group": "POETICA Vt Dogato Oriz.sup.Arg",
+        "headingPage": 2,
+        "entries": [
+          {
+            "label": "Titanium Grey",
+            "page": 2
+          },
+          {
+            "label": "Prestige White",
+            "page": 2
+          },
+          {
+            "label": "Mink",
+            "page": 2
+          },
+          {
+            "label": "Light Grey",
+            "page": 2
+          },
+          {
+            "label": "Slate Black",
+            "page": 2
+          },
+          {
+            "label": "Porcelain Cream",
+            "page": 2
+          },
+          {
+            "label": "Iron Grey",
+            "page": 2
+          },
+          {
+            "label": "Teal Green",
+            "page": 2
+          },
+          {
+            "label": "Dove Grey",
+            "page": 2
+          },
+          {
+            "label": "Moon Blue",
+            "page": 2
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 2
+          },
+          {
+            "label": "Heron Grey",
+            "page": 2
+          },
+          {
+            "label": "Rust",
+            "page": 2
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 2
+          },
+          {
+            "label": "Perlage",
+            "page": 2
+          },
+          {
+            "label": "Cuvée",
+            "page": 2
+          },
+          {
+            "label": "Mineral Green",
+            "page": 2
+          },
+          {
+            "label": "Pas Dosé",
+            "page": 2
+          },
+          {
+            "label": "Powder Pink",
+            "page": 2
+          },
+          {
+            "label": "Matera Grey",
+            "page": 2
+          },
+          {
+            "label": "Ginger Scav1024_V",
+            "page": 2
+          },
+          {
+            "label": "Mattone Scav1023_V",
+            "page": 2
+          },
+          {
+            "label": "Verde Alga Scav1022_V",
+            "page": 2
+          },
+          {
+            "label": "Morocco Red",
+            "page": 2
+          },
+          {
+            "label": "Mustard Scav1027_V",
+            "page": 2
+          }
+        ],
+        "id": "chart-04"
+      },
+      {
+        "group": "POETICA Vetro Lucido sup.Grig.",
+        "headingPage": 2,
+        "entries": [
+          {
+            "label": "Titanium Grey",
+            "page": 2
+          },
+          {
+            "label": "Stopsol Steel",
+            "page": 2
+          },
+          {
+            "label": "Prestige White",
+            "page": 2
+          },
+          {
+            "label": "Stopsol Copper",
+            "page": 2
+          },
+          {
+            "label": "Mink",
+            "page": 2
+          },
+          {
+            "label": "Light Grey",
+            "page": 2
+          },
+          {
+            "label": "Slate Black",
+            "page": 2
+          },
+          {
+            "label": "Porcelain Cream",
+            "page": 2
+          },
+          {
+            "label": "Iron Grey",
+            "page": 2
+          },
+          {
+            "label": "Teal Green",
+            "page": 2
+          },
+          {
+            "label": "Dove Grey",
+            "page": 2
+          },
+          {
+            "label": "Moon Blue",
+            "page": 2
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 2
+          },
+          {
+            "label": "Heron Grey",
+            "page": 2
+          },
+          {
+            "label": "Perlage",
+            "page": 2
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 2
+          },
+          {
+            "label": "Rust",
+            "page": 2
+          },
+          {
+            "label": "Cuvée",
+            "page": 2
+          },
+          {
+            "label": "Mineral Green",
+            "page": 2
+          },
+          {
+            "label": "Pas Dosé",
+            "page": 2
+          },
+          {
+            "label": "Powder Pink",
+            "page": 2
+          },
+          {
+            "label": "Matera Grey",
+            "page": 2
+          },
+          {
+            "label": "Ginger Scav1024_V",
+            "page": 2
+          },
+          {
+            "label": "Mattone Scav1023_V",
+            "page": 2
+          },
+          {
+            "label": "Verde Alga Scav1022_V",
+            "page": 2
+          },
+          {
+            "label": "Morocco Red",
+            "page": 2
+          },
+          {
+            "label": "Mustard Scav1027_V",
+            "page": 2
+          }
+        ],
+        "id": "chart-05"
+      },
+      {
+        "group": "POETICA Vetro Opaco sup.Grig.",
+        "headingPage": 2,
+        "entries": [
+          {
+            "label": "Titanium Grey",
+            "page": 2
+          },
+          {
+            "label": "Prestige White",
+            "page": 2
+          },
+          {
+            "label": "Mink",
+            "page": 2
+          },
+          {
+            "label": "Light Grey",
+            "page": 2
+          },
+          {
+            "label": "Slate Black",
+            "page": 2
+          },
+          {
+            "label": "Porcelain Cream",
+            "page": 2
+          },
+          {
+            "label": "Iron Grey",
+            "page": 2
+          },
+          {
+            "label": "Dove Grey",
+            "page": 2
+          },
+          {
+            "label": "Moon Blue",
+            "page": 2
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 2
+          },
+          {
+            "label": "Heron Grey",
+            "page": 2
+          },
+          {
+            "label": "Teal Green",
+            "page": 2
+          },
+          {
+            "label": "Perlage",
+            "page": 2
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 2
+          },
+          {
+            "label": "Rust",
+            "page": 2
+          },
+          {
+            "label": "Cuvée",
+            "page": 2
+          },
+          {
+            "label": "Mattone Scav1023_V",
+            "page": 2
+          },
+          {
+            "label": "Mineral Green",
+            "page": 2
+          },
+          {
+            "label": "Pas Dosé",
+            "page": 2
+          },
+          {
+            "label": "Matera Grey",
+            "page": 2
+          },
+          {
+            "label": "Powder Pink",
+            "page": 2
+          },
+          {
+            "label": "Verde Alga Scav1022_V",
+            "page": 2
+          },
+          {
+            "label": "Ginger Scav1024_V",
+            "page": 2
+          },
+          {
+            "label": "Morocco Red",
+            "page": 2
+          },
+          {
+            "label": "Mustard Scav1027_V",
+            "page": 2
+          }
+        ],
+        "id": "chart-06"
+      },
+      {
+        "group": "POETICA Vt Dogato Vert.sup.Gr.",
+        "headingPage": 2,
+        "entries": [
+          {
+            "label": "Titanium Grey",
+            "page": 2
+          },
+          {
+            "label": "Prestige White",
+            "page": 2
+          },
+          {
+            "label": "Mink",
+            "page": 2
+          },
+          {
+            "label": "Dove Grey",
+            "page": 2
+          },
+          {
+            "label": "Light Grey",
+            "page": 2
+          },
+          {
+            "label": "Slate Black",
+            "page": 2
+          },
+          {
+            "label": "Porcelain Cream",
+            "page": 2
+          },
+          {
+            "label": "Iron Grey",
+            "page": 2
+          },
+          {
+            "label": "Moon Blue",
+            "page": 2
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 3
+          },
+          {
+            "label": "Heron Grey",
+            "page": 3
+          },
+          {
+            "label": "Teal Green",
+            "page": 3
+          },
+          {
+            "label": "Perlage",
+            "page": 3
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 3
+          },
+          {
+            "label": "Rust",
+            "page": 3
+          },
+          {
+            "label": "Cuvée",
+            "page": 3
+          },
+          {
+            "label": "Mattone Scav1023_V",
+            "page": 3
+          },
+          {
+            "label": "Mineral Green",
+            "page": 3
+          },
+          {
+            "label": "Pas Dosé",
+            "page": 3
+          },
+          {
+            "label": "Matera Grey",
+            "page": 3
+          },
+          {
+            "label": "Powder Pink",
+            "page": 3
+          },
+          {
+            "label": "Verde Alga Scav1022_V",
+            "page": 3
+          },
+          {
+            "label": "Ginger Scav1024_V",
+            "page": 3
+          },
+          {
+            "label": "Morocco Red",
+            "page": 3
+          },
+          {
+            "label": "Mustard Scav1027_V",
+            "page": 3
+          }
+        ],
+        "id": "chart-07"
+      },
+      {
+        "group": "POETICA Vt Dogato Oriz.sup.Gr.",
+        "headingPage": 3,
+        "entries": [
+          {
+            "label": "Titanium Grey",
+            "page": 3
+          },
+          {
+            "label": "Prestige White",
+            "page": 3
+          },
+          {
+            "label": "Mink",
+            "page": 3
+          },
+          {
+            "label": "Porcelain Cream",
+            "page": 3
+          },
+          {
+            "label": "Iron Grey",
+            "page": 3
+          },
+          {
+            "label": "Dove Grey",
+            "page": 3
+          },
+          {
+            "label": "Light Grey",
+            "page": 3
+          },
+          {
+            "label": "Slate Black",
+            "page": 3
+          },
+          {
+            "label": "Moon Blue",
+            "page": 3
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 3
+          },
+          {
+            "label": "Heron Grey",
+            "page": 3
+          },
+          {
+            "label": "Teal Green",
+            "page": 3
+          },
+          {
+            "label": "Perlage",
+            "page": 3
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 3
+          },
+          {
+            "label": "Rust",
+            "page": 3
+          },
+          {
+            "label": "Cuvée",
+            "page": 3
+          },
+          {
+            "label": "Mattone Scav1023_V",
+            "page": 3
+          },
+          {
+            "label": "Mineral Green",
+            "page": 3
+          },
+          {
+            "label": "Pas Dosé",
+            "page": 3
+          },
+          {
+            "label": "Matera Grey",
+            "page": 3
+          },
+          {
+            "label": "Powder Pink",
+            "page": 3
+          },
+          {
+            "label": "Verde Alga Scav1022_V",
+            "page": 3
+          },
+          {
+            "label": "Ginger Scav1024_V",
+            "page": 3
+          },
+          {
+            "label": "Morocco Red",
+            "page": 3
+          },
+          {
+            "label": "Mustard Scav1027_V",
+            "page": 3
+          }
+        ],
+        "id": "chart-08"
+      },
+      {
+        "group": "Glossy lacquered",
+        "headingPage": 3,
+        "entries": [
+          {
+            "label": "Porcelain Cream",
+            "page": 3
+          },
+          {
+            "label": "Light Grey",
+            "page": 3
+          },
+          {
+            "label": "Mink",
+            "page": 3
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 3
+          },
+          {
+            "label": "Slate Black",
+            "page": 3
+          },
+          {
+            "label": "Titanium Grey",
+            "page": 3
+          },
+          {
+            "label": "Mineral Green",
+            "page": 3
+          },
+          {
+            "label": "Iron Grey",
+            "page": 3
+          },
+          {
+            "label": "Dove Grey",
+            "page": 3
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 3
+          },
+          {
+            "label": "Morocco Red",
+            "page": 3
+          },
+          {
+            "label": "Prestige White",
+            "page": 3
+          },
+          {
+            "label": "Heron Grey",
+            "page": 3
+          },
+          {
+            "label": "Powder Pink",
+            "page": 3
+          },
+          {
+            "label": "Moon Blue",
+            "page": 3
+          },
+          {
+            "label": "Rust",
+            "page": 3
+          },
+          {
+            "label": "Verde Alga",
+            "page": 3
+          },
+          {
+            "label": "Mustard",
+            "page": 3
+          },
+          {
+            "label": "Ginger",
+            "page": 3
+          },
+          {
+            "label": "Teal Green",
+            "page": 3
+          },
+          {
+            "label": "Mattone",
+            "page": 3
+          },
+          {
+            "label": "Matera Grey",
+            "page": 3
+          }
+        ],
+        "id": "chart-09"
+      },
+      {
+        "group": "Matt lacquered",
+        "headingPage": 3,
+        "entries": [
+          {
+            "label": "Porcelain Cream",
+            "page": 3
+          },
+          {
+            "label": "Light Grey",
+            "page": 3
+          },
+          {
+            "label": "Mink",
+            "page": 3
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 3
+          },
+          {
+            "label": "Slate Black",
+            "page": 3
+          },
+          {
+            "label": "Titanium Grey",
+            "page": 3
+          },
+          {
+            "label": "Mineral Green",
+            "page": 3
+          },
+          {
+            "label": "Iron Grey",
+            "page": 3
+          },
+          {
+            "label": "Dove Grey",
+            "page": 3
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 3
+          },
+          {
+            "label": "Morocco Red",
+            "page": 3
+          },
+          {
+            "label": "Prestige White",
+            "page": 3
+          },
+          {
+            "label": "Heron Grey",
+            "page": 3
+          },
+          {
+            "label": "Powder Pink",
+            "page": 3
+          },
+          {
+            "label": "Moon Blue",
+            "page": 3
+          },
+          {
+            "label": "Rust",
+            "page": 3
+          },
+          {
+            "label": "Verde Alga",
+            "page": 3
+          },
+          {
+            "label": "Mustard",
+            "page": 3
+          },
+          {
+            "label": "Ginger",
+            "page": 4
+          },
+          {
+            "label": "Teal Green",
+            "page": 4
+          },
+          {
+            "label": "Mattone",
+            "page": 4
+          },
+          {
+            "label": "Matera Grey",
+            "page": 4
+          }
+        ],
+        "id": "chart-10"
+      },
+      {
+        "group": "Glossy lacquered Slat",
+        "headingPage": 4,
+        "entries": [
+          {
+            "label": "Porcelain Cream",
+            "page": 4
+          },
+          {
+            "label": "Light Grey",
+            "page": 4
+          },
+          {
+            "label": "Mink",
+            "page": 4
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 4
+          },
+          {
+            "label": "Slate Black",
+            "page": 4
+          },
+          {
+            "label": "Titanium Grey",
+            "page": 4
+          },
+          {
+            "label": "Mineral Green",
+            "page": 4
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 4
+          },
+          {
+            "label": "Dove Grey",
+            "page": 4
+          },
+          {
+            "label": "Iron Grey",
+            "page": 4
+          },
+          {
+            "label": "Morocco Red",
+            "page": 4
+          },
+          {
+            "label": "Prestige White",
+            "page": 4
+          },
+          {
+            "label": "Heron Grey",
+            "page": 4
+          },
+          {
+            "label": "Powder Pink",
+            "page": 4
+          },
+          {
+            "label": "Moon Blue",
+            "page": 4
+          },
+          {
+            "label": "Rust",
+            "page": 4
+          },
+          {
+            "label": "Verde Alga",
+            "page": 4
+          },
+          {
+            "label": "Mustard",
+            "page": 4
+          },
+          {
+            "label": "Ginger",
+            "page": 4
+          },
+          {
+            "label": "Teal Green",
+            "page": 4
+          },
+          {
+            "label": "Mattone",
+            "page": 4
+          },
+          {
+            "label": "Matera Grey",
+            "page": 4
+          }
+        ],
+        "id": "chart-11"
+      },
+      {
+        "group": "Matt lacquered Slat",
+        "headingPage": 4,
+        "entries": [
+          {
+            "label": "Porcelain Cream",
+            "page": 4
+          },
+          {
+            "label": "Light Grey",
+            "page": 4
+          },
+          {
+            "label": "Mink",
+            "page": 4
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 4
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 4
+          },
+          {
+            "label": "Slate Black",
+            "page": 4
+          },
+          {
+            "label": "Titanium Grey",
+            "page": 4
+          },
+          {
+            "label": "Mineral Green",
+            "page": 4
+          },
+          {
+            "label": "Dove Grey",
+            "page": 4
+          },
+          {
+            "label": "Iron Grey",
+            "page": 4
+          },
+          {
+            "label": "Morocco Red",
+            "page": 4
+          },
+          {
+            "label": "Prestige White",
+            "page": 4
+          },
+          {
+            "label": "Heron Grey",
+            "page": 4
+          },
+          {
+            "label": "Powder Pink",
+            "page": 4
+          },
+          {
+            "label": "Moon Blue",
+            "page": 4
+          },
+          {
+            "label": "Rust",
+            "page": 4
+          },
+          {
+            "label": "Ginger",
+            "page": 4
+          },
+          {
+            "label": "Verde Alga",
+            "page": 4
+          },
+          {
+            "label": "Mustard",
+            "page": 4
+          },
+          {
+            "label": "Mattone",
+            "page": 4
+          },
+          {
+            "label": "Teal Green",
+            "page": 4
+          },
+          {
+            "label": "Matera Grey",
+            "page": 4
+          }
+        ],
+        "id": "chart-12"
+      },
+      {
+        "group": "POETICA Tel.Lac.Lucido Sp.24",
+        "headingPage": 4,
+        "entries": [
+          {
+            "label": "Porcelain Cream",
+            "page": 4
+          },
+          {
+            "label": "Light Grey",
+            "page": 4
+          },
+          {
+            "label": "Mink",
+            "page": 4
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 4
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 4
+          },
+          {
+            "label": "Slate Black",
+            "page": 4
+          },
+          {
+            "label": "Titanium Grey",
+            "page": 4
+          },
+          {
+            "label": "Dove Grey",
+            "page": 4
+          },
+          {
+            "label": "Mineral Green",
+            "page": 4
+          },
+          {
+            "label": "Iron Grey",
+            "page": 4
+          },
+          {
+            "label": "Morocco Red",
+            "page": 4
+          },
+          {
+            "label": "Prestige White",
+            "page": 4
+          },
+          {
+            "label": "Heron Grey",
+            "page": 4
+          },
+          {
+            "label": "Powder Pink",
+            "page": 4
+          },
+          {
+            "label": "Moon Blue",
+            "page": 4
+          },
+          {
+            "label": "Rust",
+            "page": 4
+          },
+          {
+            "label": "Verde Alga",
+            "page": 4
+          },
+          {
+            "label": "Mustard",
+            "page": 4
+          },
+          {
+            "label": "Ginger",
+            "page": 4
+          },
+          {
+            "label": "Mattone",
+            "page": 4
+          },
+          {
+            "label": "Teal Green",
+            "page": 4
+          },
+          {
+            "label": "Matera Grey",
+            "page": 4
+          }
+        ],
+        "id": "chart-13"
+      },
+      {
+        "group": "POETICA Tel.Lac.Opaco Sp.24",
+        "headingPage": 4,
+        "entries": [
+          {
+            "label": "Porcelain Cream",
+            "page": 5
+          },
+          {
+            "label": "Light Grey",
+            "page": 5
+          },
+          {
+            "label": "Mink",
+            "page": 5
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 5
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 5
+          },
+          {
+            "label": "Slate Black",
+            "page": 5
+          },
+          {
+            "label": "Titanium Grey",
+            "page": 5
+          },
+          {
+            "label": "Dove Grey",
+            "page": 5
+          },
+          {
+            "label": "Mineral Green",
+            "page": 5
+          },
+          {
+            "label": "Iron Grey",
+            "page": 5
+          },
+          {
+            "label": "Morocco Red",
+            "page": 5
+          },
+          {
+            "label": "Prestige White",
+            "page": 5
+          },
+          {
+            "label": "Heron Grey",
+            "page": 5
+          },
+          {
+            "label": "Powder Pink",
+            "page": 5
+          },
+          {
+            "label": "Moon Blue",
+            "page": 5
+          },
+          {
+            "label": "Rust",
+            "page": 5
+          },
+          {
+            "label": "Verde Alga",
+            "page": 5
+          },
+          {
+            "label": "Mustard",
+            "page": 5
+          },
+          {
+            "label": "Ginger",
+            "page": 5
+          },
+          {
+            "label": "Mattone",
+            "page": 5
+          },
+          {
+            "label": "Teal Green",
+            "page": 5
+          },
+          {
+            "label": "Matera Grey",
+            "page": 5
+          }
+        ],
+        "id": "chart-14"
+      },
+      {
+        "group": "POETICA Tel.Lac.Luc/Vet.Sp.23",
+        "headingPage": 5,
+        "entries": [
+          {
+            "label": "Porcelain Cream",
+            "page": 5
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 5
+          },
+          {
+            "label": "Light Grey",
+            "page": 5
+          },
+          {
+            "label": "Mink",
+            "page": 5
+          },
+          {
+            "label": "Slate Black",
+            "page": 5
+          },
+          {
+            "label": "Titanium Grey",
+            "page": 5
+          },
+          {
+            "label": "Prestige White",
+            "page": 5
+          },
+          {
+            "label": "Dove Grey",
+            "page": 5
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 5
+          },
+          {
+            "label": "Mineral Green",
+            "page": 5
+          },
+          {
+            "label": "Iron Grey",
+            "page": 5
+          },
+          {
+            "label": "Morocco Red",
+            "page": 5
+          },
+          {
+            "label": "Heron Grey",
+            "page": 5
+          },
+          {
+            "label": "Rust",
+            "page": 5
+          },
+          {
+            "label": "Powder Pink",
+            "page": 5
+          },
+          {
+            "label": "Moon Blue",
+            "page": 5
+          },
+          {
+            "label": "Verde Alga",
+            "page": 5
+          },
+          {
+            "label": "Ginger",
+            "page": 5
+          },
+          {
+            "label": "Mustard",
+            "page": 5
+          },
+          {
+            "label": "Mattone",
+            "page": 5
+          },
+          {
+            "label": "Teal Green",
+            "page": 5
+          },
+          {
+            "label": "Matera Grey",
+            "page": 5
+          }
+        ],
+        "id": "chart-15"
+      },
+      {
+        "group": "POETICA Tel.Lac.Op/Vet.Sp.23",
+        "headingPage": 5,
+        "entries": [
+          {
+            "label": "Porcelain Cream",
+            "page": 5
+          },
+          {
+            "label": "Tundra Grey",
+            "page": 5
+          },
+          {
+            "label": "Light Grey",
+            "page": 5
+          },
+          {
+            "label": "Mink",
+            "page": 5
+          },
+          {
+            "label": "Slate Black",
+            "page": 5
+          },
+          {
+            "label": "Titanium Grey",
+            "page": 5
+          },
+          {
+            "label": "Prestige White",
+            "page": 5
+          },
+          {
+            "label": "Dove Grey",
+            "page": 5
+          },
+          {
+            "label": "Volcano Grey",
+            "page": 5
+          },
+          {
+            "label": "Mineral Green",
+            "page": 5
+          },
+          {
+            "label": "Iron Grey",
+            "page": 5
+          },
+          {
+            "label": "Morocco Red",
+            "page": 5
+          },
+          {
+            "label": "Heron Grey",
+            "page": 5
+          },
+          {
+            "label": "Powder Pink",
+            "page": 5
+          },
+          {
+            "label": "Moon Blue",
+            "page": 5
+          },
+          {
+            "label": "Rust",
+            "page": 5
+          },
+          {
+            "label": "Verde Alga",
+            "page": 5
+          },
+          {
+            "label": "Mustard",
+            "page": 5
+          },
+          {
+            "label": "Ginger",
+            "page": 5
+          },
+          {
+            "label": "Mattone",
+            "page": 5
+          },
+          {
+            "label": "Teal Green",
+            "page": 5
+          },
+          {
+            "label": "Matera Grey",
+            "page": 5
+          }
+        ],
+        "id": "chart-16"
+      },
+      {
+        "group": "Fenix",
+        "headingPage": 5,
+        "entries": [
+          {
+            "label": "Ephesus Grey",
+            "page": 5
+          },
+          {
+            "label": "Orinoco Cocoa",
+            "page": 5
+          },
+          {
+            "label": "Comodoro Green",
+            "page": 5
+          },
+          {
+            "label": "Ottawa Beaver",
+            "page": 5
+          },
+          {
+            "label": "London Grey",
+            "page": 5
+          },
+          {
+            "label": "Kos White",
+            "page": 5
+          },
+          {
+            "label": "Bromine Grey",
+            "page": 5
+          },
+          {
+            "label": "Fez Blue",
+            "page": 5
+          },
+          {
+            "label": "Ingo Black",
+            "page": 5
+          },
+          {
+            "label": "Jaipur Red",
+            "page": 6
+          },
+          {
+            "label": "Antrim grey",
+            "page": 6
+          }
+        ],
+        "id": "chart-17"
+      },
+      {
+        "group": "Decorative melamine",
+        "headingPage": 6,
+        "entries": [
+          {
+            "label": "Oxide Bronze",
+            "page": 6
+          },
+          {
+            "label": "Voyage Oak",
+            "page": 6
+          },
+          {
+            "label": "Oxide Steel",
+            "page": 6
+          },
+          {
+            "label": "Sheet metal",
+            "page": 6
+          },
+          {
+            "label": "Burnt Wood",
+            "page": 6
+          },
+          {
+            "label": "Frassino Lunare",
+            "page": 6
+          },
+          {
+            "label": "Mist",
+            "page": 6
+          },
+          {
+            "label": "Vertigo",
+            "page": 6
+          },
+          {
+            "label": "Bright Oak",
+            "page": 6
+          },
+          {
+            "label": "Fashion Walnut",
+            "page": 6
+          },
+          {
+            "label": "Classic Walnut",
+            "page": 6
+          },
+          {
+            "label": "Abyss Stone",
+            "page": 6
+          },
+          {
+            "label": "Solar Stone",
+            "page": 6
+          },
+          {
+            "label": "Soft Beige",
+            "page": 6
+          },
+          {
+            "label": "Concrete Medium",
+            "page": 6
+          },
+          {
+            "label": "Concrete Dark",
+            "page": 6
+          },
+          {
+            "label": "Land Oak",
+            "page": 6
+          },
+          {
+            "label": "Concrete Light",
+            "page": 6
+          },
+          {
+            "label": "Artic Oak",
+            "page": 6
+          },
+          {
+            "label": "Pinstripe Oak",
+            "page": 6
+          },
+          {
+            "label": "Azimut",
+            "page": 6
+          },
+          {
+            "label": "Neutral Walnut",
+            "page": 6
+          },
+          {
+            "label": "Concrete",
+            "page": 6
+          },
+          {
+            "label": "Dust",
+            "page": 6
+          },
+          {
+            "label": "Ink Black Lavagna",
+            "page": 6
+          },
+          {
+            "label": "Arabica Walnut",
+            "page": 6
+          },
+          {
+            "label": "Bancha Walnut",
+            "page": 6
+          },
+          {
+            "label": "Ink Blue Scav572_Lavagna",
+            "page": 6
+          },
+          {
+            "label": "Cottage",
+            "page": 6
+          },
+          {
+            "label": "Paprika",
+            "page": 6
+          },
+          {
+            "label": "Venus Stone",
+            "page": 6
+          },
+          {
+            "label": "Burnt Wood Grey",
+            "page": 6
+          },
+          {
+            "label": "Grigio Ferro",
+            "page": 6
+          },
+          {
+            "label": "Hemp",
+            "page": 6
+          },
+          {
+            "label": "Selva Scav1014",
+            "page": 6
+          },
+          {
+            "label": "Garden Walnut",
+            "page": 6
+          },
+          {
+            "label": "Oriental",
+            "page": 6
+          },
+          {
+            "label": "Oriental Light",
+            "page": 6
+          },
+          {
+            "label": "Quercia Toffee",
+            "page": 6
+          },
+          {
+            "label": "Lodge",
+            "page": 6
+          },
+          {
+            "label": "Bianco Niveo SCAV1016",
+            "page": 6
+          },
+          {
+            "label": "Juta",
+            "page": 6
+          },
+          {
+            "label": "Gold Oak",
+            "page": 6
+          },
+          {
+            "label": "Quercia Brownie",
+            "page": 6
+          }
+        ],
+        "id": "chart-18"
+      },
+      {
+        "group": "Matt Laminate with ABS edging",
+        "headingPage": 6,
+        "entries": [
+          {
+            "label": "Grey Stone",
+            "page": 6
+          },
+          {
+            "label": "Statuario",
+            "page": 6
+          },
+          {
+            "label": "Calacatta",
+            "page": 6
+          },
+          {
+            "label": "Urban Steel",
+            "page": 6
+          },
+          {
+            "label": "Urban Bronze",
+            "page": 6
+          },
+          {
+            "label": "Urban Gold",
+            "page": 6
+          }
+        ],
+        "id": "chart-19"
+      },
+      {
+        "group": "Oleomalta",
+        "headingPage": 6,
+        "entries": [
+          {
+            "label": "Granada Clay",
+            "page": 6
+          },
+          {
+            "label": "Delhi Clay",
+            "page": 6
+          },
+          {
+            "label": "Shanghai",
+            "page": 6
+          },
+          {
+            "label": "Lima Clay",
+            "page": 6
+          },
+          {
+            "label": "Matera Scav900",
+            "page": 6
+          }
+        ],
+        "id": "chart-20"
+      },
+      {
+        "group": "POETICA Gres sup.Arg.",
+        "headingPage": 6,
+        "entries": [
+          {
+            "label": "Calce Bianco Laminam",
+            "page": 6
+          },
+          {
+            "label": "Calce Nero Laminam",
+            "page": 6
+          },
+          {
+            "label": "Moss Gres Porcellanato",
+            "page": 6
+          },
+          {
+            "label": "Canyon Gres Porcellanato",
+            "page": 6
+          },
+          {
+            "label": "Ossido Bruno Laminam",
+            "page": 6
+          },
+          {
+            "label": "Calce Antracite Laminam",
+            "page": 6
+          },
+          {
+            "label": "Calce Grigio Laminam",
+            "page": 6
+          },
+          {
+            "label": "Nero Greco Gres Porcellanato",
+            "page": 6
+          },
+          {
+            "label": "Diamond Cream",
+            "page": 6
+          }
+        ],
+        "id": "chart-21"
+      },
+      {
+        "group": "POETICA Gres sup.Grig.",
+        "headingPage": 6,
+        "entries": [
+          {
+            "label": "Calce Bianco Laminam",
+            "page": 7
+          },
+          {
+            "label": "Calce Nero Laminam",
+            "page": 7
+          },
+          {
+            "label": "Moss Gres Porcellanato",
+            "page": 7
+          },
+          {
+            "label": "Canyon Gres Porcellanato",
+            "page": 7
+          },
+          {
+            "label": "Ossido Bruno Laminam",
+            "page": 7
+          },
+          {
+            "label": "Calce Antracite Laminam",
+            "page": 7
+          },
+          {
+            "label": "Calce Grigio Laminam",
+            "page": 7
+          },
+          {
+            "label": "Nero Greco Gres Porcellanato",
+            "page": 7
+          },
+          {
+            "label": "Diamond Cream",
+            "page": 7
+          }
+        ],
+        "id": "chart-22"
+      },
+      {
+        "group": "Pet",
+        "headingPage": 7,
+        "entries": [
+          {
+            "label": "Rain",
+            "page": 7
+          },
+          {
+            "label": "Talcum Powder",
+            "page": 7
+          },
+          {
+            "label": "Night",
+            "page": 7
+          },
+          {
+            "label": "Tela",
+            "page": 7
+          },
+          {
+            "label": "Limo scav 1026",
+            "page": 7
+          }
+        ],
+        "id": "chart-23"
+      },
+      {
+        "group": "Veneered Slat",
+        "headingPage": 7,
+        "entries": [
+          {
+            "label": "Berry Oak",
+            "page": 7
+          },
+          {
+            "label": "Rovere Pecan",
+            "page": 7
+          },
+          {
+            "label": "Pepper Oak",
+            "page": 7
+          },
+          {
+            "label": "Barley Oak",
+            "page": 7
+          }
+        ],
+        "id": "chart-24"
+      },
+      {
+        "group": "POETICA Lacc.Matt Tech",
+        "headingPage": 7,
+        "entries": [
+          {
+            "label": "Bianco Polo",
+            "page": 7
+          },
+          {
+            "label": "Soul Blue",
+            "page": 7
+          },
+          {
+            "label": "Etna",
+            "page": 7
+          },
+          {
+            "label": "Soul Black",
+            "page": 7
+          },
+          {
+            "label": "Sahara",
+            "page": 7
+          },
+          {
+            "label": "Timo",
+            "page": 7
+          }
+        ],
+        "id": "chart-25"
+      },
+      {
+        "group": "Veneered",
+        "headingPage": 7,
+        "entries": [
+          {
+            "label": "Saxony Walnut",
+            "page": 7
+          },
+          {
+            "label": "Sunset Walnut",
+            "page": 7
+          },
+          {
+            "label": "Ulster Walnut",
+            "page": 7
+          },
+          {
+            "label": "Coffee Oak",
+            "page": 7
+          },
+          {
+            "label": "Tussah Walnut",
+            "page": 7
+          },
+          {
+            "label": "Dune Oak",
+            "page": 7
+          },
+          {
+            "label": "Wheat Oak",
+            "page": 7
+          },
+          {
+            "label": "Coak Oak",
+            "page": 7
+          },
+          {
+            "label": "Graphite Oak",
+            "page": 7
+          },
+          {
+            "label": "Royal Walnut",
+            "page": 7
+          },
+          {
+            "label": "Eucalyptus",
+            "page": 7
+          }
+        ],
+        "id": "chart-26"
+      },
+      {
+        "group": "Aluminium frame door with Glass",
+        "headingPage": 7,
+        "entries": [
+          {
+            "label": "Fumè Scuro",
+            "page": 7
+          },
+          {
+            "label": "Stopsol Chiaro",
+            "page": 7
+          }
+        ],
+        "id": "chart-27"
+      },
+      {
+        "group": "Aluminium frame door with Glass and built‐in handle",
+        "headingPage": 7,
+        "entries": [
+          {
+            "label": "Fumè Scuro",
+            "page": 7
+          },
+          {
+            "label": "Stopsol Chiaro",
+            "page": 7
+          }
+        ],
+        "id": "chart-28"
+      },
+      {
+        "group": "Pearl‐effect glossy lacquered Slat",
+        "headingPage": 7,
+        "entries": [
+          {
+            "label": "Pas Dosé",
+            "page": 7
+          },
+          {
+            "label": "Cuvée",
+            "page": 7
+          },
+          {
+            "label": "Perlage",
+            "page": 7
+          }
+        ],
+        "id": "chart-29"
+      },
+      {
+        "group": "Pearl‐effect matt lacquered Slat",
+        "headingPage": 7,
+        "entries": [
+          {
+            "label": "Pas Dosé",
+            "page": 8
+          },
+          {
+            "label": "Cuvée",
+            "page": 8
+          },
+          {
+            "label": "Perlage",
+            "page": 8
+          }
+        ],
+        "id": "chart-30"
+      },
+      {
+        "group": "Pearl‐effect glossy lacquered",
+        "headingPage": 8,
+        "entries": [
+          {
+            "label": "Pas Dosé",
+            "page": 8
+          },
+          {
+            "label": "Cuvée",
+            "page": 8
+          },
+          {
+            "label": "Perlage",
+            "page": 8
+          }
+        ],
+        "id": "chart-31"
+      },
+      {
+        "group": "Pearl‐effect matt lacquered",
+        "headingPage": 8,
+        "entries": [
+          {
+            "label": "Pas Dosé",
+            "page": 8
+          },
+          {
+            "label": "Cuvée",
+            "page": 8
+          },
+          {
+            "label": "Perlage",
+            "page": 8
+          }
+        ],
+        "id": "chart-32"
+      },
+      {
+        "group": "POETICA Impiallacc.Eccimeri",
+        "headingPage": 8,
+        "entries": [
+          {
+            "label": "Rovere Spiga Scav1010",
+            "page": 8
+          },
+          {
+            "label": "Rovere Malto",
+            "page": 8
+          }
+        ],
+        "id": "chart-33"
+      },
+      {
+        "group": "Strips Laminate with ABS edging",
+        "headingPage": 8,
+        "entries": [
+          {
+            "label": "Urban Bronze",
+            "page": 8
+          },
+          {
+            "label": "Urban Steel",
+            "page": 8
+          },
+          {
+            "label": "Urban Gold",
+            "page": 8
+          }
+        ],
+        "id": "chart-34"
+      },
+      {
+        "group": "POETICA Telaio Impiall.Sp.23",
+        "headingPage": 8,
+        "entries": [
+          {
+            "label": "Frassino Grigio Ferro",
+            "page": 8
+          },
+          {
+            "label": "Frassino Riso Scav1028",
+            "page": 8
+          },
+          {
+            "label": "Frassino Pecan",
+            "page": 8
+          },
+          {
+            "label": "Rovere Naturale Scav1048",
+            "page": 8
+          }
+        ],
+        "id": "chart-35"
+      },
+      {
+        "group": "POETICA Tel.Legno/Vetro Sp.23",
+        "headingPage": 8,
+        "entries": [
+          {
+            "label": "Frassino Grigio Ferro",
+            "page": 8
+          },
+          {
+            "label": "Frassino Riso Scav1028",
+            "page": 8
+          },
+          {
+            "label": "Frassino Pecan",
+            "page": 8
+          },
+          {
+            "label": "Rovere Naturale Scav1048",
+            "page": 8
+          }
+        ],
+        "id": "chart-36"
+      },
+      {
+        "group": "Pet Microdecor",
+        "headingPage": 8,
+        "entries": [
+          {
+            "label": "Space Black",
+            "page": 8
+          },
+          {
+            "label": "Pearl Bronze Scav1032",
+            "page": 8
+          },
+          {
+            "label": "Pearl Gold Scav1033",
+            "page": 8
+          }
+        ],
+        "id": "chart-37"
+      },
+      {
+        "group": "POETICA Laccato Eff.Metallo",
+        "headingPage": 8,
+        "entries": [
+          {
+            "label": "Stained Umber",
+            "page": 9
+          },
+          {
+            "label": "Acciaio Scuro Scav1046",
+            "page": 9
+          },
+          {
+            "label": "Stained Sienna Scav1045",
+            "page": 9
+          }
+        ],
+        "id": "chart-38"
+      }
+    ]
+  },
+  "media": [
+    {
+      "id": "collection-portrait",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/a355dcf0-9081-4422-b382-16b095a49521/nuctwf/std/1400x0/POETICA_pag_7.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/a355dcf0-9081-4422-b382-16b095a49521/nuctwf/std/0x0/POETICA_pag_7.jpg",
+      "file": "assets/collection-portrait.jpg",
+      "width": 1400,
+      "height": 1868,
+      "sha256": "53452421523b98304be3040a57cac39e5ea64e21e3053bb1b76e2c65a6a39398",
+      "role": "collection",
+      "alt": {
+        "el": "Η ξύλινη νησίδα της Poetica πίσω από τα φυτά της βεράντας.",
+        "en": "The Poetica island seen through planting on the terrace."
+      },
+      "use": "review"
+    },
+    {
+      "id": "collection-interior",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/fa052fd4-b3b1-457d-8700-96679fea7528/nuctwf/std/1200x0/POETICA_pag_26-27.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/fa052fd4-b3b1-457d-8700-96679fea7528/nuctwf/std/0x0/POETICA_pag_26-27.jpg",
+      "file": "assets/collection-interior.jpg",
+      "width": 1200,
+      "height": 1090,
+      "sha256": "753f44a1bfcb972fcbe4c51726d027e26ef9fd1c9790fed25a902652190b6ec0",
+      "role": "collection",
+      "alt": {
+        "el": "Η τραπεζαρία και η ανοιχτόχρωμη κουζίνα ενώνονται με ένα καμπύλο άνοιγμα.",
+        "en": "An arched opening connects the dining area and the pale kitchen."
+      },
+      "use": "review"
+    },
+    {
+      "id": "composition-1",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/873a4caa-b1e8-4edc-81e6-996dfdf2b66a/nuctwf/std/1600x0/POETICA_pag_8-9.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/873a4caa-b1e8-4edc-81e6-996dfdf2b66a/nuctwf/std/0x0/POETICA_pag_8-9.jpg",
+      "file": "assets/composition-1.jpg",
+      "width": 1600,
+      "height": 918,
+      "sha256": "5eaa4e8746e29ff3781c9debab51e894ead8480f8e0206cd6b775a027dc66416",
+      "role": "composition-cover",
+      "alt": {
+        "el": "Νησίδα σε Pecan Ash με στρογγυλεμένο πάγκο πρωινού και σκούρα ντουλάπια στον πίσω τοίχο.",
+        "en": "A Pecan Ash island with a rounded breakfast ledge faces dark wall cabinets."
+      },
+      "use": "review",
+      "product": "scavolini-poetica-1"
+    },
+    {
+      "id": "composition-2",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/3b69865f-7509-41c2-85da-50fdaeb575c6/nuctwf/std/1600x0/POETICA_pag_22-23.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/3b69865f-7509-41c2-85da-50fdaeb575c6/nuctwf/std/0x0/POETICA_pag_22-23.jpg",
+      "file": "assets/composition-2.jpg",
+      "width": 1600,
+      "height": 1199,
+      "sha256": "bb17452a01b8471d105640f0594a6fa5fd12cdb342f65d4710f010d19348e15a",
+      "role": "composition-cover",
+      "alt": {
+        "el": "Γραμμική κουζίνα με μαρμαρόμορφο πάγκο και επάνω ντουλάπια από ριγέ γυαλί.",
+        "en": "A veined worktop runs below ribbed glass cabinets in a linear kitchen."
+      },
+      "use": "review",
+      "product": "scavolini-poetica-2"
+    },
+    {
+      "id": "composition-3",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/0d1115b4-2cbf-4bc7-86d6-cd9ac46641de/nuctwf/std/1600x0/POETICA_pag_34-35.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/0d1115b4-2cbf-4bc7-86d6-cd9ac46641de/nuctwf/std/0x0/POETICA_pag_34-35.jpg",
+      "file": "assets/composition-3.jpg",
+      "width": 1600,
+      "height": 1199,
+      "sha256": "b8f5b51aa8feb71b25dba0dc45627974a5344fd24a1f4032db24e797eaa8dfa3",
+      "role": "composition-cover",
+      "alt": {
+        "el": "Ανοιχτόχρωμη γωνιακή κουζίνα με πόρτες σε Rice Ash και Perlage.",
+        "en": "Pale Rice Ash and Perlage doors follow the corner of the room."
+      },
+      "use": "review",
+      "product": "scavolini-poetica-3"
+    },
+    {
+      "id": "composition-3-1",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/eaa4883c-6037-4be0-b85b-16ebfa0567a7/nuctwf/std/1600x0/POETICA_pag_42-43.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/eaa4883c-6037-4be0-b85b-16ebfa0567a7/nuctwf/std/0x0/POETICA_pag_42-43.jpg",
+      "file": "assets/composition-3-1.jpg",
+      "width": 1600,
+      "height": 866,
+      "sha256": "4e3402a188fcd8d839fe35ed9f58ae3e5e1c468a80c67c074d7a06b0c7f7721f",
+      "role": "composition-cover",
+      "alt": {
+        "el": "Οι προσόψεις Dust και Perlage σχηματίζουν γωνία μπροστά σε τερακότα τοίχο.",
+        "en": "Dust and Perlage fronts wrap around the corner against a terracotta wall."
+      },
+      "use": "review",
+      "product": "scavolini-poetica-3-1"
+    },
+    {
+      "id": "composition-4",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/daf59857-5e73-4e5d-b8d3-711abd02a667/nuctwf/std/1600x0/POETICA_pag_48-49.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/daf59857-5e73-4e5d-b8d3-711abd02a667/nuctwf/std/0x0/POETICA_pag_48-49.jpg",
+      "file": "assets/composition-4.jpg",
+      "width": 1600,
+      "height": 829,
+      "sha256": "9c28b722ae2e656a93f9f505df9107eb0509d27a03331c105be5af8dced24cba",
+      "role": "composition-cover",
+      "alt": {
+        "el": "Ευθύγραμμη σύνθεση με σκούρες κάτω πόρτες και ανοιχτόχρωμες επιφάνειες Diamond Cream.",
+        "en": "Dark base cabinets contrast with Diamond Cream surfaces in a straight run."
+      },
+      "use": "review",
+      "product": "scavolini-poetica-4"
+    },
+    {
+      "id": "composition-4-1",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/bc2e7931-d73b-414c-8a5c-fa4330b268de/nuctwf/std/1600x0/POETICA_pag_56-57.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/bc2e7931-d73b-414c-8a5c-fa4330b268de/nuctwf/std/0x0/POETICA_pag_56-57.jpg",
+      "file": "assets/composition-4-1.jpg",
+      "width": 1600,
+      "height": 1067,
+      "sha256": "74ae9e34bffe3ae028684392e823f4741481bbe308c35dc10191d3fcdf8b4af4",
+      "role": "composition-cover",
+      "alt": {
+        "el": "Ανοιχτόχρωμα κάτω ντουλάπια σε σειρά με ξύλινες προσόψεις και ανοιχτά ράφια ψηλά.",
+        "en": "Pale base units form a single run below timber fronts and open shelving."
+      },
+      "use": "review",
+      "product": "scavolini-poetica-4-1"
+    },
+    {
+      "id": "composition-5",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/b814b8f3-ad15-4e15-a693-0aa11bfab5e9/nuctwf/std/1600x0/POETICA_pag_64-65.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/b814b8f3-ad15-4e15-a693-0aa11bfab5e9/nuctwf/std/0x0/POETICA_pag_64-65.jpg",
+      "file": "assets/composition-5.jpg",
+      "width": 1600,
+      "height": 998,
+      "sha256": "a917969eccac7be7b6ec7eeab3564acc0678628532fe0823c52f45f759dfffab",
+      "role": "composition-cover",
+      "alt": {
+        "el": "Γωνιακή κουζίνα σε Rice Ash και Iron Grey Ash, με οβάλ πάγκο πρωινού.",
+        "en": "Rice Ash and Iron Grey Ash corner kitchen with an oval breakfast bench."
+      },
+      "use": "review",
+      "product": "scavolini-poetica-5"
+    },
+    {
+      "id": "composition-6",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/0e5239bd-901e-432c-ac96-358473d28a92/nuctwf/std/1600x0/POETICA_pag_72-73.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/0e5239bd-901e-432c-ac96-358473d28a92/nuctwf/std/0x0/POETICA_pag_72-73.jpg",
+      "file": "assets/composition-6.jpg",
+      "width": 1600,
+      "height": 1199,
+      "sha256": "a4229c104dc4dff4b0f3182148eb24ed0ec535af2418853f4ca213bdbcc7e7b8",
+      "role": "composition-cover",
+      "alt": {
+        "el": "Η νησίδα με ανακλαστική επιφάνεια από γυαλί Stopsol μπροστά σε ντουλάπια Rice Ash.",
+        "en": "Island with reflective Stopsol glass fronts opposite Rice Ash cabinetry."
+      },
+      "use": "review",
+      "product": "scavolini-poetica-6"
+    },
+    {
+      "id": "composition-7",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/9c185b5d-a2c7-449e-8cc5-27c22d967623/nuctwf/std/1600x0/POETICA_pag_82-83.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/9c185b5d-a2c7-449e-8cc5-27c22d967623/nuctwf/std/0x0/POETICA_pag_82-83.jpg",
+      "file": "assets/composition-7.jpg",
+      "width": 1600,
+      "height": 946,
+      "sha256": "f8efab4222de971fabcf483ba5acba091f50618e06971efc91e5828c6a6019a2",
+      "role": "composition-cover",
+      "alt": {
+        "el": "Σύνθεση σε σχήμα Π με στρογγυλό πάγκο πρωινού σε Pecan Ash.",
+        "en": "A round Pecan Ash breakfast bench extends from a U-shaped kitchen."
+      },
+      "use": "review",
+      "product": "scavolini-poetica-7"
+    },
+    {
+      "id": "detail-pecan-ash",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/96b33446-0a07-464f-afe4-98c808ce4492/nuctwf/std/600x0/POETICA_pag_4-5.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/96b33446-0a07-464f-afe4-98c808ce4492/nuctwf/std/0x0/POETICA_pag_4-5.jpg",
+      "file": "assets/detail-pecan-ash.jpg",
+      "width": 600,
+      "height": 410,
+      "sha256": "42e59a04be5bbdd02970ba290b5fbc9792a8ac829b01c977ce2f542ad13920c1",
+      "role": "door-detail",
+      "alt": {
+        "el": "Ξύλινο πλαίσιο πόρτας σε Pecan Ash.",
+        "en": "The narrow frame of a Pecan Ash door."
+      },
+      "use": "review"
+    },
+    {
+      "id": "detail-ribbed-glass",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/498a6342-215c-48aa-9ffd-2f835239798c/nuctwf/std/600x0/POETICA_pag_18-19.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/498a6342-215c-48aa-9ffd-2f835239798c/nuctwf/std/0x0/POETICA_pag_18-19.jpg",
+      "file": "assets/detail-ribbed-glass.jpg",
+      "width": 600,
+      "height": 531,
+      "sha256": "cffe19499c989c9f99f9f6f68f63e836f8fe51b20d0c3e6b6a3e362b5359e89a",
+      "role": "door-detail",
+      "alt": {
+        "el": "Ξύλινο πλαίσιο με ριγέ σατινέ γυαλί.",
+        "en": "Satin ribbed glass set in a wooden frame."
+      },
+      "use": "review"
+    },
+    {
+      "id": "detail-rice-ash",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/37b5b57c-9237-408a-afaa-a11f6d1cd26d/nuctwf/std/600x0/POETICA_pag_30-31.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/37b5b57c-9237-408a-afaa-a11f6d1cd26d/nuctwf/std/0x0/POETICA_pag_30-31.jpg",
+      "file": "assets/detail-rice-ash.jpg",
+      "width": 600,
+      "height": 479,
+      "sha256": "f4f77a7b8e34e81f770057310f1a69ec59a5681143801ce3f985fee67fbfef82",
+      "role": "door-detail",
+      "alt": {
+        "el": "Λεπτό πλαίσιο πόρτας σε Rice Ash.",
+        "en": "Slender frame of a Rice Ash door."
+      },
+      "use": "review"
+    },
+    {
+      "id": "detail-iron-grey-ash",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/f0416c97-8696-4315-91fa-6544aa3cfbcf/nuctwf/std/600x0/POETICA_pag_60-61.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/f0416c97-8696-4315-91fa-6544aa3cfbcf/nuctwf/std/0x0/POETICA_pag_60-61.jpg",
+      "file": "assets/detail-iron-grey-ash.jpg",
+      "width": 600,
+      "height": 446,
+      "sha256": "52f1da7c361462633eed647e395258589344bbe60d7b5c12adf0be6017249bc2",
+      "role": "door-detail",
+      "alt": {
+        "el": "Γωνία ξύλινης πόρτας με πλαίσιο σε Iron Grey Ash.",
+        "en": "Corner of an Iron Grey Ash framed door."
+      },
+      "use": "review"
+    },
+    {
+      "id": "pair-space-black",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/519363f4-ab71-40e9-a757-7a23280468cb/nuctwf/std/1920x0/POETICA_pag_15.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/519363f4-ab71-40e9-a757-7a23280468cb/nuctwf/std/0x0/POETICA_pag_15.jpg",
+      "file": "assets/pair-space-black.jpg",
+      "width": 1920,
+      "height": 2562,
+      "sha256": "d58a1259d8a1b56559480dff9a7c0ff08b8370dcc0bbca8f23953f318d4a391e",
+      "role": "finish-pair",
+      "alt": {
+        "el": "Φωτισμένο ράφι ανάμεσα στις επιφάνειες Pecan Ash και Space Black.",
+        "en": "An illuminated shelf between Pecan Ash and Space Black cabinetry."
+      },
+      "use": "review"
+    },
+    {
+      "id": "context-page-68",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/90e51957-49c2-4f9d-94db-7548c30c0feb/nuctwf/std/1920x0/POETICA_pag_68.jpg",
+      "source": "el",
+      "original_url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/90e51957-49c2-4f9d-94db-7548c30c0feb/nuctwf/std/0x0/POETICA_pag_68.jpg",
+      "file": "assets/context-page-68.jpg",
+      "width": 1920,
+      "height": 1439,
+      "sha256": "8c553366c4deb6a3e6c3bec3845e5feb41e69b1d6924e933eb69fa5bd16298e3",
+      "role": "context-only",
+      "alt": {
+        "el": "Οβάλ πάγκος δίπλα σε σκούρα κάτω ντουλάπια.",
+        "en": "Oval breakfast bench beside dark base cabinets."
+      },
+      "use": "review",
+      "warning": "Shown for Iron Grey Ash and Diamond Cream on the webpage. Filename and image correspond to catalogue p. 68, composition 5 with Pietra Beige. Do not assign to composition 4 or Diamond Cream."
+    },
+    {
+      "id": "swatch-space-black",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/df739d18-21a4-4a97-9904-11bcadd25394/nuctwf/std/0x0/SCAV1031%20Space%20Black.jpg",
+      "source": "el",
+      "file": "assets/swatch-space-black.jpg",
+      "width": 1181,
+      "height": 1181,
+      "sha256": "3ad26f8cd8f5b15545a92212f516c0b89daa80e2ce0f2177643d88ccabfa1362",
+      "role": "web-swatch",
+      "alt": {
+        "el": "Δείγμα PET microdecor Space Black.",
+        "en": "Space Black microdecor PET swatch."
+      },
+      "use": "review"
+    },
+    {
+      "id": "swatch-pecan-oak",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/a77a4bc4-54c5-422c-8ca4-3116e8c1b2d1/nuctwf/std/0x0/SCAV996%20Rovere%20Pecan.jpg",
+      "source": "el",
+      "file": "assets/swatch-pecan-oak.jpg",
+      "width": 1184,
+      "height": 1184,
+      "sha256": "3e7db529fcd252a7eafac9adf419a911ee4122956c144c6015dce6012ea05b2a",
+      "role": "web-swatch",
+      "alt": {
+        "el": "Δείγμα δρυός Pecan Oak SCAV 996.",
+        "en": "Pecan Oak SCAV 996 swatch."
+      },
+      "use": "review",
+      "warning": "SCAV 996, Pecan Oak. The photo cannot stand for SCAV 1029 Pecan Ash."
+    },
+    {
+      "id": "swatch-iron-grey-ash",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/9ed56f59-85d0-4457-b7a3-73950af1e455/nuctwf/std/0x0/SCAV1030%20Frassino%20Grigio%20Ferro.jpg",
+      "source": "el",
+      "file": "assets/swatch-iron-grey-ash.jpg",
+      "width": 1181,
+      "height": 1181,
+      "sha256": "f6873464d40d3cfd58767ab6c7fb515c8d0ecffff805b5b947ca4b404f80309d",
+      "role": "web-swatch",
+      "alt": {
+        "el": "Δείγμα φράξου Iron Grey Ash.",
+        "en": "Iron Grey Ash swatch."
+      },
+      "use": "review"
+    },
+    {
+      "id": "swatch-diamond-cream",
+      "url": "https://scavolini-cdn.thron.com/delivery/public/image/scavolini/7cfb3a77-95bf-4b0c-9f76-6028e70bfe15/nuctwf/std/0x0/Gres_Porcellanato_Laminam_Diamond_Cream%2010x10.jpg",
+      "source": "el",
+      "file": "assets/swatch-diamond-cream.jpg",
+      "width": 1181,
+      "height": 1181,
+      "sha256": "42733717b67949b23c69cfd62406af147136407812ae14cdee789cf3cd3e8223",
+      "role": "web-swatch",
+      "alt": {
+        "el": "Δείγμα πορσελάνης Diamond Cream.",
+        "en": "Diamond Cream porcelain stoneware swatch."
+      },
+      "use": "review"
+    },
+    {
+      "id": "poetica-1-detail-1",
+      "source": "catalogue",
+      "pdfPage": 8,
+      "printedPages": [
+        12,
+        13
+      ],
+      "xref": 74,
+      "file": "assets/poetica-1-detail-1.jpg",
+      "width": 1964,
+      "height": 1438,
+      "sha256": "0d3922aba2316a0b8baee9fb4a362e5ce032a094aaedab613142a5f224ff723f",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Νησίδα με στρογγυλεμένο πάγκο και στήριγμα Haiku.",
+        "en": "The island with its rounded bench and Haiku support."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=8",
+      "use": "review"
+    },
+    {
+      "id": "poetica-1-detail-2",
+      "source": "catalogue",
+      "pdfPage": 8,
+      "printedPages": [
+        12,
+        13
+      ],
+      "xref": 76,
+      "file": "assets/poetica-1-detail-2.jpg",
+      "width": 751,
+      "height": 892,
+      "sha256": "f189f3ae5c2458bbba64ed8f67e708e9dc23bbc6db2cf7ed45ea2ceec002f3ce",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Νεροχύτης στον πάγκο Cosmolite Star Green επάνω από προσόψεις Pecan Ash.",
+        "en": "Sink in the Cosmolite Star Green top above Pecan Ash fronts."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=8",
+      "use": "review"
+    },
+    {
+      "id": "poetica-2-detail-1",
+      "source": "catalogue",
+      "pdfPage": 14,
+      "printedPages": [
+        24,
+        25
+      ],
+      "xref": 120,
+      "file": "assets/poetica-2-detail-1.jpg",
+      "width": 746,
+      "height": 892,
+      "sha256": "bc1c20d0b0eaccf38824b8729a5a059daa79c64387d82c964c23c1c2b8be634a",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Ενσωματωμένος νεροχύτης σε επιφάνεια Breccia Medicea.",
+        "en": "An integrated sink in the Breccia Medicea surface."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=14",
+      "use": "review"
+    },
+    {
+      "id": "poetica-2-detail-2",
+      "source": "catalogue",
+      "pdfPage": 14,
+      "printedPages": [
+        24,
+        25
+      ],
+      "xref": 122,
+      "file": "assets/poetica-2-detail-2.jpg",
+      "width": 1575,
+      "height": 1824,
+      "sha256": "7260d1f90d0666981e6fc71ebe1694b7ef255269d8886e76509eb307b71a7375",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Ριγέ τζάμι πάνω από τον πάγκο με ενσωματωμένο νεροχύτη.",
+        "en": "Ribbed glass above the sink and worktop."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=14",
+      "use": "review"
+    },
+    {
+      "id": "poetica-3-detail-1",
+      "source": "catalogue",
+      "pdfPage": 20,
+      "printedPages": [
+        36,
+        37
+      ],
+      "xref": 172,
+      "file": "assets/poetica-3-detail-1.jpg",
+      "width": 1576,
+      "height": 1824,
+      "sha256": "90b857334e53d4467ab789c90bddccd5c02cff59d0ac86d4b8d0e9ca67fd5ef0",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Η γωνία του πάγκου με ντουλάπια Rice Ash και Perlage.",
+        "en": "The corner worktop between Rice Ash and Perlage cabinets."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=20",
+      "use": "review"
+    },
+    {
+      "id": "poetica-3-1-detail-1",
+      "source": "catalogue",
+      "pdfPage": 24,
+      "printedPages": [
+        44,
+        45
+      ],
+      "xref": 190,
+      "file": "assets/poetica-3-1-detail-1.jpg",
+      "width": 1574,
+      "height": 1823,
+      "sha256": "903515d6c09df2b4d5a002deab67a4ed57ede0463701002ea2115c0bd1b95779",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Ανοιχτή ψηλή μονάδα αποθήκευσης Maxidoor με ράφια.",
+        "en": "Open Maxidoor storage unit with tall shelving."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=24",
+      "use": "review"
+    },
+    {
+      "id": "poetica-3-1-detail-2",
+      "source": "catalogue",
+      "pdfPage": 24,
+      "printedPages": [
+        44,
+        45
+      ],
+      "xref": 192,
+      "file": "assets/poetica-3-1-detail-2.jpg",
+      "width": 751,
+      "height": 890,
+      "sha256": "66b0090d2ae2a9daef4734d7657f3325e707a1816d5c6c44b894e00a18b34758",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Λεπτομέρεια χωνευτής λαβής στη συνάντηση των προσόψεων.",
+        "en": "Recessed grip between cabinet fronts."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=24",
+      "use": "review"
+    },
+    {
+      "id": "poetica-4-detail-1",
+      "source": "catalogue",
+      "pdfPage": 27,
+      "printedPages": [
+        50,
+        51
+      ],
+      "xref": 236,
+      "file": "assets/poetica-4-detail-1.jpg",
+      "width": 1576,
+      "height": 1824,
+      "sha256": "d7b8216ff875e06c117fd1675cf5740ac615bfcfcdac6e4c75ff43522710143d",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Γραμμική κουζίνα με επιφάνειες Diamond Cream και ντουλάπια Iron Grey Ash.",
+        "en": "Diamond Cream surfaces above Iron Grey Ash cabinets."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=27",
+      "use": "review"
+    },
+    {
+      "id": "poetica-4-detail-2",
+      "source": "catalogue",
+      "pdfPage": 27,
+      "printedPages": [
+        50,
+        51
+      ],
+      "xref": 238,
+      "file": "assets/poetica-4-detail-2.jpg",
+      "width": 751,
+      "height": 890,
+      "sha256": "bddde409e09d6d81dbeacbedd5cc8c1930776421deb4269c137bfbc88bea585d",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Ένθετο συρταριού από Diamond Cream δίπλα σε πλαίσιο Iron Grey Ash.",
+        "en": "Diamond Cream drawer insert above an Iron Grey Ash frame."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=27",
+      "use": "review"
+    },
+    {
+      "id": "poetica-4-1-detail-1",
+      "source": "catalogue",
+      "pdfPage": 31,
+      "printedPages": [
+        58,
+        59
+      ],
+      "xref": 257,
+      "file": "assets/poetica-4-1-detail-1.jpg",
+      "width": 750,
+      "height": 892,
+      "sha256": "e5b30461803dcbefe98e4e1ffa4ab17a78ff04753d06b2851e3b794b6e356aa6",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Λεπτομέρεια της ανοιχτόχρωμης κορνίζας Rice Ash.",
+        "en": "Close-up of the pale Rice Ash frame."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=31",
+      "use": "review"
+    },
+    {
+      "id": "poetica-4-1-detail-2",
+      "source": "catalogue",
+      "pdfPage": 31,
+      "printedPages": [
+        58,
+        59
+      ],
+      "xref": 259,
+      "file": "assets/poetica-4-1-detail-2.jpg",
+      "width": 1573,
+      "height": 1824,
+      "sha256": "84576a1014a5b37af03d220581f7942493be2a9b713b8bad012e6a7df836cfbe",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Πάγκος Street Beige και επιτοίχιο σύστημα με ράφια.",
+        "en": "Street Beige worktop and wall-mounted storage."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=31",
+      "use": "review"
+    },
+    {
+      "id": "poetica-5-detail-1",
+      "source": "catalogue",
+      "pdfPage": 35,
+      "printedPages": [
+        66,
+        67
+      ],
+      "xref": 290,
+      "file": "assets/poetica-5-detail-1.jpg",
+      "width": 1135,
+      "height": 1435,
+      "sha256": "2508df304ac708d69481d63025de28b44096212d6017e40e0e1d5d398bda80ce",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Δύο σειρές ντουλαπιών ενώνονται στη γωνία δίπλα στο παράθυρο.",
+        "en": "Two runs of cabinetry meet at the corner by the window."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=35",
+      "use": "review"
+    },
+    {
+      "id": "poetica-5-detail-2",
+      "source": "catalogue",
+      "pdfPage": 35,
+      "printedPages": [
+        66,
+        67
+      ],
+      "xref": 292,
+      "file": "assets/poetica-5-detail-2.jpg",
+      "width": 746,
+      "height": 892,
+      "sha256": "0a0432c7b51c8cba38ce02741de0de3653e473a634c46d7d26bed420c040a592",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Ανοιχτό γωνιακό ντουλάπι με δύο κινητούς δίσκους.",
+        "en": "Open corner unit with two pull-out shelves."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=35",
+      "use": "review"
+    },
+    {
+      "id": "poetica-6-detail-1",
+      "source": "catalogue",
+      "pdfPage": 39,
+      "printedPages": [
+        74,
+        75
+      ],
+      "xref": 324,
+      "file": "assets/poetica-6-detail-1.jpg",
+      "width": 1574,
+      "height": 1824,
+      "sha256": "9f3822777c5aee4817231da004326c340040f16888e9179bbe2b6032bccba872",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Πίσω όψη της νησίδας με γυαλί Steel Stopsol και πάγκο Fusion White.",
+        "en": "Rear of the island with Steel Stopsol glass and a Fusion White top."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=39",
+      "use": "review"
+    },
+    {
+      "id": "poetica-6-detail-2",
+      "source": "catalogue",
+      "pdfPage": 39,
+      "printedPages": [
+        74,
+        75
+      ],
+      "xref": 326,
+      "file": "assets/poetica-6-detail-2.jpg",
+      "width": 746,
+      "height": 893,
+      "sha256": "109e8662e5022b8d5b0bda7949e28cfcd3aa05810044075e26e95e93688cba02",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Λεπτομέρεια πάγκου με ανοιχτό ράφι στην άκρη της νησίδας.",
+        "en": "Worktop and open storage at the end of the island."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=39",
+      "use": "review"
+    },
+    {
+      "id": "poetica-7-detail-1",
+      "source": "catalogue",
+      "pdfPage": 45,
+      "printedPages": [
+        86,
+        87
+      ],
+      "xref": 371,
+      "file": "assets/poetica-7-detail-1.jpg",
+      "width": 751,
+      "height": 892,
+      "sha256": "f4d212dc393706e761ddbc9705002d39faefb0f63813b2123db1eba8979666b9",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Ανοιχτή πόρτα με πλαίσιο και ξύλινη επιφάνεια Pecan Ash.",
+        "en": "Open Pecan Ash framed door."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=45",
+      "use": "review"
+    },
+    {
+      "id": "poetica-7-detail-2",
+      "source": "catalogue",
+      "pdfPage": 45,
+      "printedPages": [
+        86,
+        87
+      ],
+      "xref": 373,
+      "file": "assets/poetica-7-detail-2.jpg",
+      "width": 1743,
+      "height": 1438,
+      "sha256": "f409570cfcfcd6a44874c66ee1782b49987dada5e5863a3d833949f9fa17f5d4",
+      "role": "composition-detail",
+      "alt": {
+        "el": "Στρογγυλή προέκταση σε Pecan Ash με στήριγμα Haiku.",
+        "en": "A circular Pecan Ash extension rests on a Haiku support."
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=45",
+      "use": "review"
+    },
+    {
+      "id": "sample-pecan",
+      "source": "catalogue",
+      "pdfPage": 5,
+      "printedPages": [
+        6,
+        7
+      ],
+      "xref": 1112,
+      "file": "assets/sample-pecan.jpg",
+      "width": 175,
+      "height": 164,
+      "sha256": "bb2ac0cfc07552bc92c0b524e1e53e905712ffe63c5fef28703a28a9dbffc013",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Pecan Ash · Ash frame",
+        "en": "Sample · Pecan Ash · Ash frame"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=5",
+      "use": "review"
+    },
+    {
+      "id": "sample-pecan-glass",
+      "source": "catalogue",
+      "pdfPage": 12,
+      "printedPages": [
+        20,
+        21
+      ],
+      "xref": 111,
+      "file": "assets/sample-pecan-glass.jpg",
+      "width": 173,
+      "height": 162,
+      "sha256": "d1da29619606f9596fcbf185fe7f365d596d4b44a35d14debf6671255d4f1040",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Pecan Ash · Ash frame with satin ribbed glass",
+        "en": "Sample · Pecan Ash · Ash frame with satin ribbed glass"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=12",
+      "use": "review"
+    },
+    {
+      "id": "sample-rice",
+      "source": "catalogue",
+      "pdfPage": 12,
+      "printedPages": [
+        20,
+        21
+      ],
+      "xref": 107,
+      "file": "assets/sample-rice.png",
+      "width": 173,
+      "height": 164,
+      "sha256": "41643552e02e65e5f4a77c10a8ac7a98590a3e9f91a9225dfbb7cd524d036811",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Rice Ash · Ash frame",
+        "en": "Sample · Rice Ash · Ash frame"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=12",
+      "use": "review"
+    },
+    {
+      "id": "sample-rice-glass",
+      "source": "catalogue",
+      "pdfPage": 33,
+      "printedPages": [
+        62,
+        63
+      ],
+      "xref": 279,
+      "file": "assets/sample-rice-glass.jpg",
+      "width": 172,
+      "height": 162,
+      "sha256": "9045f08c72744e972a9a6aba26678546600440d8aa3c3769408088e535855a75",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Rice Ash · Ash frame with satin ribbed glass",
+        "en": "Sample · Rice Ash · Ash frame with satin ribbed glass"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=33",
+      "use": "review"
+    },
+    {
+      "id": "sample-iron",
+      "source": "catalogue",
+      "pdfPage": 25,
+      "printedPages": [
+        46,
+        47
+      ],
+      "xref": 214,
+      "file": "assets/sample-iron.png",
+      "width": 174,
+      "height": 165,
+      "sha256": "13df74658d490e1e0c94a557385584e2b07e03cff718f7cf2abfb4ec56e8190e",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Iron Grey Ash · Ash frame",
+        "en": "Sample · Iron Grey Ash · Ash frame"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=25",
+      "use": "review"
+    },
+    {
+      "id": "sample-black",
+      "source": "catalogue",
+      "pdfPage": 5,
+      "printedPages": [
+        6,
+        7
+      ],
+      "xref": 57,
+      "file": "assets/sample-black.jpg",
+      "width": 174,
+      "height": 164,
+      "sha256": "ca79cd3d5ec61dd48361fe8540088c878fee58e916d50992cf41268a5171be5c",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Space Black · Microdecor PET",
+        "en": "Sample · Space Black · Microdecor PET"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=5",
+      "use": "review"
+    },
+    {
+      "id": "sample-gold",
+      "source": "catalogue",
+      "pdfPage": 42,
+      "printedPages": [
+        80,
+        81
+      ],
+      "xref": 350,
+      "file": "assets/sample-gold.jpg",
+      "width": 175,
+      "height": 165,
+      "sha256": "612ce9ca2641d96d490c4ad17d518abe0d38801ca618d15f4e0d2e183a4ec382",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Pearl Gold · Microdecor PET",
+        "en": "Sample · Pearl Gold · Microdecor PET"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=42",
+      "use": "review"
+    },
+    {
+      "id": "sample-perlage",
+      "source": "catalogue",
+      "pdfPage": 18,
+      "printedPages": [
+        32,
+        33
+      ],
+      "xref": 153,
+      "file": "assets/sample-perlage.jpg",
+      "width": 174,
+      "height": 164,
+      "sha256": "0c19b41d8050145d28b36cd269b9ead6c0f599dff83fd5fa6c0887acd8c7311d",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Perlage · Pearl-effect matt lacquer",
+        "en": "Sample · Perlage · Pearl-effect matt lacquer"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=18",
+      "use": "review"
+    },
+    {
+      "id": "sample-dust",
+      "source": "catalogue",
+      "pdfPage": 18,
+      "printedPages": [
+        32,
+        33
+      ],
+      "xref": 155,
+      "file": "assets/sample-dust.png",
+      "width": 175,
+      "height": 164,
+      "sha256": "1d72fac8b1f64a57feb8c853dc9235b3d056eec7db1d40abe4a6561b12348ba3",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Dust · Decorative melamine",
+        "en": "Sample · Dust · Decorative melamine"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=18",
+      "use": "review"
+    },
+    {
+      "id": "sample-diamond",
+      "source": "catalogue",
+      "pdfPage": 25,
+      "printedPages": [
+        46,
+        47
+      ],
+      "xref": 222,
+      "file": "assets/sample-diamond.jpg",
+      "width": 174,
+      "height": 165,
+      "sha256": "22e91917bfd07bba4c552a2fe6124046b734fea573cb1cf234c87f7a44661f45",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Diamond Cream · Porcelain stoneware",
+        "en": "Sample · Diamond Cream · Porcelain stoneware"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=25",
+      "use": "review"
+    },
+    {
+      "id": "sample-stopsol",
+      "source": "catalogue",
+      "pdfPage": 37,
+      "printedPages": [
+        70,
+        71
+      ],
+      "xref": 308,
+      "file": "assets/sample-stopsol.jpg",
+      "width": 174,
+      "height": 164,
+      "sha256": "b5074249177693f183f501489d6704813ac6df9bc8c256825a63e0c03f504069",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Steel Stopsol · Plain polished glass",
+        "en": "Sample · Steel Stopsol · Plain polished glass"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=37",
+      "use": "review"
+    },
+    {
+      "id": "sample-matera",
+      "source": "catalogue",
+      "pdfPage": 42,
+      "printedPages": [
+        80,
+        81
+      ],
+      "xref": 352,
+      "file": "assets/sample-matera.png",
+      "width": 174,
+      "height": 164,
+      "sha256": "2baeacff9bcb0cc022a1dac18a4e80f77a927fb2d8e09615d626ab3693bf1791",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Matera Grey · Matt lacquer",
+        "en": "Sample · Matera Grey · Matt lacquer"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=42",
+      "use": "review"
+    },
+    {
+      "id": "sample-top-1",
+      "source": "catalogue",
+      "pdfPage": 5,
+      "printedPages": [
+        6,
+        7
+      ],
+      "xref": 59,
+      "file": "assets/sample-top-1.jpg",
+      "width": 174,
+      "height": 164,
+      "sha256": "b522dddd720a4c31305c0becebdccfc246971312c2accab0f427782770f516d8",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Cosmolite Star Green",
+        "en": "Sample · Cosmolite Star Green"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=5",
+      "use": "review"
+    },
+    {
+      "id": "sample-carcass",
+      "source": "catalogue",
+      "pdfPage": 5,
+      "printedPages": [
+        6,
+        7
+      ],
+      "xref": 55,
+      "file": "assets/sample-carcass.png",
+      "width": 164,
+      "height": 170,
+      "sha256": "afd04ba3fa318411056e835454ef1bc4daa859b70ab254d05f69b447eef39857",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Seagull Grey",
+        "en": "Sample · Seagull Grey"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=5",
+      "use": "review"
+    },
+    {
+      "id": "sample-drawers",
+      "source": "catalogue",
+      "pdfPage": 5,
+      "printedPages": [
+        6,
+        7
+      ],
+      "xref": 53,
+      "file": "assets/sample-drawers.jpg",
+      "width": 171,
+      "height": 164,
+      "sha256": "0c8a0af5be4fc47a0b0839ec7d05285306e05c3a956d0a094824f91cd18de42b",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Delhi",
+        "en": "Sample · Delhi"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=5",
+      "use": "review"
+    },
+    {
+      "id": "sample-top-2",
+      "source": "catalogue",
+      "pdfPage": 12,
+      "printedPages": [
+        20,
+        21
+      ],
+      "xref": 109,
+      "file": "assets/sample-top-2.jpg",
+      "width": 174,
+      "height": 164,
+      "sha256": "ae755f562c87040c5ef4a731e9e1711ba587734e116a48edd2ad9697fc15157b",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Breccia Medicea",
+        "en": "Sample · Breccia Medicea"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=12",
+      "use": "review"
+    },
+    {
+      "id": "sample-top-3",
+      "source": "catalogue",
+      "pdfPage": 18,
+      "printedPages": [
+        32,
+        33
+      ],
+      "xref": 163,
+      "file": "assets/sample-top-3.jpg",
+      "width": 174,
+      "height": 164,
+      "sha256": "c1727b82f210be07bc60b809f97caaef9a71d0f0697919b2b086d9b239645b74",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Travertino Bianco",
+        "en": "Sample · Travertino Bianco"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=18",
+      "use": "review"
+    },
+    {
+      "id": "sample-top-3-1",
+      "source": "catalogue",
+      "pdfPage": 18,
+      "printedPages": [
+        32,
+        33
+      ],
+      "xref": 157,
+      "file": "assets/sample-top-3-1.jpg",
+      "width": 174,
+      "height": 165,
+      "sha256": "609c40e8f6322d64bf9c47c850638bebb9ec120e88d0957fb7edd73b8ebb9a9d",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Pietra Avorio Abitum",
+        "en": "Sample · Pietra Avorio Abitum"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=18",
+      "use": "review"
+    },
+    {
+      "id": "sample-top-4",
+      "source": "catalogue",
+      "pdfPage": 25,
+      "printedPages": [
+        46,
+        47
+      ],
+      "xref": 224,
+      "file": "assets/sample-top-4.jpg",
+      "width": 174,
+      "height": 164,
+      "sha256": "338f8bf8236921256d9ac6c284bbb27629759b34c7623e8ecc3d0c2066c4dcb5",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Diamond Cream",
+        "en": "Sample · Diamond Cream"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=25",
+      "use": "review"
+    },
+    {
+      "id": "sample-top-4-1",
+      "source": "catalogue",
+      "pdfPage": 25,
+      "printedPages": [
+        46,
+        47
+      ],
+      "xref": 216,
+      "file": "assets/sample-top-4-1.jpg",
+      "width": 174,
+      "height": 165,
+      "sha256": "e5280b25c49234d98ca1f01d3cb0d3cd143e2eb5fbd4d564d25e9ab18a774660",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Street Beige",
+        "en": "Sample · Street Beige"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=25",
+      "use": "review"
+    },
+    {
+      "id": "sample-top-5",
+      "source": "catalogue",
+      "pdfPage": 33,
+      "printedPages": [
+        62,
+        63
+      ],
+      "xref": 281,
+      "file": "assets/sample-top-5.jpg",
+      "width": 175,
+      "height": 164,
+      "sha256": "671c1be0a58ad049a0b41bab217a37308017b650d960db6b679284b21af3e44e",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Pietra Beige",
+        "en": "Sample · Pietra Beige"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=33",
+      "use": "review"
+    },
+    {
+      "id": "sample-top-6",
+      "source": "catalogue",
+      "pdfPage": 37,
+      "printedPages": [
+        70,
+        71
+      ],
+      "xref": 312,
+      "file": "assets/sample-top-6.jpg",
+      "width": 174,
+      "height": 165,
+      "sha256": "8492ba88804f97859ff4a97ad2c4324ea8b4974f9afe85fb49a8b67545788910",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Fusion White",
+        "en": "Sample · Fusion White"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=37",
+      "use": "review"
+    },
+    {
+      "id": "sample-top-7",
+      "source": "catalogue",
+      "pdfPage": 42,
+      "printedPages": [
+        80,
+        81
+      ],
+      "xref": 356,
+      "file": "assets/sample-top-7.jpg",
+      "width": 174,
+      "height": 165,
+      "sha256": "8fa9e84df545dc549e31c0589753f3fce36124586817412416b8482ef03095dc",
+      "role": "catalogue-swatch",
+      "alt": {
+        "el": "Δείγμα · Cosmolite Starwhite",
+        "en": "Sample · Cosmolite Starwhite"
+      },
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf#page=42",
+      "use": "review"
+    }
+  ],
+  "design": {
+    "category": {
+      "title": {
+        "el": "Κουζίνες",
+        "en": "Kitchens"
+      },
+      "facets": [
+        "layout",
+        "door kind",
+        "door finish",
+        "brand",
+        "collection"
+      ],
+      "card": "Use the existing collection card. In composition view, filter the nine reference scenes by the doors shown. Count each scene once, even if it matches several finishes."
+    },
+    "collection": {
+      "title": {
+        "el": "Κουζίνες Poetica της Scavolini",
+        "en": "Poetica kitchens by Scavolini"
+      },
+      "hero": "composition-1",
+      "portrait": "collection-portrait",
+      "sections": [
+        {
+          "el": "Συνθέσεις",
+          "en": "Compositions"
+        },
+        {
+          "el": "Πόρτες και υλικά",
+          "en": "Doors and materials"
+        },
+        {
+          "el": "Ενδεικτικές διαστάσεις μονάδων",
+          "en": "Example cabinet dimensions"
+        }
+      ],
+      "interaction": "Group by layout. Use the four door details to explain construction. Keep catalogue finishes separate from the illustrated scene choices."
+    },
+    "product": {
+      "example": "scavolini-poetica-2",
+      "sections": [
+        {
+          "el": "Η σύνθεση",
+          "en": "The composition"
+        },
+        {
+          "el": "Προσόψεις και πάγκος",
+          "en": "Fronts and worktop"
+        },
+        {
+          "el": "Λεπτομέρειες",
+          "en": "Details"
+        }
+      ],
+      "action": {
+        "el": "Ζητήστε μελέτη κουζίνας",
+        "en": "Request a kitchen design"
+      },
+      "interaction": "Use the cover and detail gallery. Selecting a door highlights its actual sample and related compositions. Preserve the chosen composition ID and selected component IDs for enquiry. Only switch the room image when a sourced alternative exists. Display the project as an example with dimensions to be confirmed."
+    }
+  },
+  "review": {
+    "enrichments": [
+      "All nine existing IDs match the live gallery by asset UUID. Do not create new product records.",
+      "Composition 2 adds the two Breccia Medicea worktop profiles missing in the existing key facts.",
+      "Composition 4 identifies Diamond Cream as a separate front without an invented SCAV code. Composition 5 keeps the solid and glazed Rice Ash fronts separate.",
+      "The catalogue supplies a Pecan Ash sample on printed p. 6. The website's SCAV 996 image represents Pecan Oak, confirmed on printed pp. 106–107. Never map this image to SCAV 1029.",
+      "The webpage's second palette image depicts composition 5. Use the composition 4 cover and detail for Iron Grey Ash and Diamond Cream."
+    ],
+    "rights": "Internal source material for review. Existing photos are marked cleared by the owner's 2026-11-20 decision D-02 and I-01. The supplier footer restricts reuse. Review the additional catalogue samples and images before publishing. Retain the current by-request PDF behaviour.",
+    "limits": [
+      "Overall room or composition dimensions, appliance inclusions and ordering codes remain unspecified.",
+      "A shared chart membership does not establish a valid door, grip, carcass or worktop combination.",
+      "The generated chart and printed catalogue have different groupings. Keep chart-only entries in review until reconciled.",
+      "Measurements use millimetres. Original catalogue values in centimetres were multiplied by ten.",
+      "Greek and English descriptive copy is editorial. The Greek manufacturer's gallery captions are in English for the first seven images, and absent for the last two."
+    ]
+  }
+}

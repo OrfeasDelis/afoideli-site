@@ -1,0 +1,2854 @@
+{
+  "id": "original-parquet-impregnati",
+  "category": "parquet",
+  "brand": "original-parquet",
+  "name": "Impregnati",
+  "status": "source-review",
+  "checked": "2026-12-20",
+  "slug": "original-parquet-impregnati",
+  "maker": "Original Parquet",
+  "repository": {
+    "record": "content/collections/original-parquet-impregnati.json",
+    "prior_status": "review",
+    "preserve": "Use existing collection and colour IDs. Match swatches by colour ID. Keep the existing Noce Miele card and hero. No new supplier record is needed.",
+    "additional_material": "One setting per colour, one alternate layout, grade comparison, brand terminology and the complete two-source article matrix."
+  },
+  "sources": {
+    "collection": {
+      "url": "https://originalparquet.com/legni-impregnati/?lang=en",
+      "scope": "Impregnati, colour galleries, formats, grading and technical symbols"
+    },
+    "palette": {
+      "url": "https://originalparquet.com/colours-collections/?lang=en",
+      "scope": "Impregnati group in the general index"
+    },
+    "finishing": {
+      "url": "https://originalparquet.com/superfici-e-finiture/?lang=en",
+      "scope": "Brand treatment glossary only"
+    },
+    "collection_it": {
+      "url": "https://originalparquet.com/legni-impregnati/",
+      "scope": "Italian names, format dimensions and footnotes"
+    },
+    "formats": {
+      "url": "https://originalparquet.com/formati/?lang=en",
+      "scope": "Corporate format illustrations and English text"
+    },
+    "grading": {
+      "url": "https://originalparquet.com/grading-criteria/?lang=en",
+      "scope": "Corporate grade chart and sample panels, first two grades only"
+    },
+    "gallery": {
+      "url": "https://originalparquet.com/ambientazioni/?lang=en",
+      "scope": "Jumbo Spina – Milano Eleganza caption only"
+    },
+    "sheet": {
+      "url": "https://originalparquet.com/PDF/impregnati.pdf",
+      "scope": "Technical matrix. One page per colour. Ignore the unlabeled figures below the codes.",
+      "bytes": 1205129,
+      "sha256": "13ddcc7affab4e0c2999668114de3677bb04a29827959f8383834707c78d2a75",
+      "file": "assets/impregnati.pdf",
+      "date": "2025-10-02",
+      "pages": 9
+    },
+    "catalogue": {
+      "url": "https://originalparquet.com/PDF/corporate.pdf",
+      "scope": "PDF page 8 for drawings, 20–21 for introduction and colour index, 22–30 for codes. Printed pages 43–60 for product tables and photographs.",
+      "bytes": 107930758,
+      "sha256": "ffe90435cae4ac215f2d6a4bb1565c12193a2f5560d99dc8f2e678fabd91b912",
+      "file": "assets/corporate.pdf",
+      "date": "2026-09-30",
+      "pages": 147
+    },
+    "synoptic": {
+      "url": "https://originalparquet.com/PDF/sinottica.pdf",
+      "scope": "Older brand overview. Top drawings and the lower table in the colour section disagree on long board lengths.",
+      "bytes": 8261213,
+      "sha256": "204f72faa9c0321ac80f999640e2791a114e79d8c69ea556f27323b2016a8b45",
+      "date": "2025-10-13"
+    }
+  },
+  "summary": {
+    "el": "Η Impregnati της Original Parquet δίνει στη δρυ εννέα αποχρώσεις. Δείτε πώς αλλάζουν τα νερά του ξύλου από το Noce Miele στο Fumo di Londra.",
+    "en": "Original Parquet makes Impregnati in nine shades of oak. Compare the grain in Noce Miele and Fumo di Londra, then choose a plank or a patterned floor."
+  },
+  "category_label": {
+    "el": "Ξύλινα δάπεδα",
+    "en": "Wooden floors"
+  },
+  "species": {
+    "el": "Δρυς",
+    "en": "Oak"
+  },
+  "species_note": "Walnut and wenge are colour references only.",
+  "construction": {
+    "thickness_mm": 15,
+    "nominal_oak_layer_mm": 4,
+    "oak_layer_tolerance_mm": 0.5,
+    "plank_note": {
+      "el": "Περίπου το 15% των σανίδων παραδίδεται κομμένο σε δύο κομμάτια.",
+      "en": "About 15% of the boards are supplied in two pieces."
+    },
+    "sources": [
+      "collection",
+      "collection_it",
+      "catalogue p. 8",
+      "sheet pp. 1–9"
+    ]
+  },
+  "grades": [
+    {
+      "id": "SX",
+      "name": "Standard Prime",
+      "symbol": "△",
+      "reference": "grade-sx",
+      "sound_knot_diameter_max_mm": 8,
+      "filled_unsound_knot_diameter_max_mm": 2,
+      "label": {
+        "el": "Πιο ομοιόμορφη όψη, με μικρούς ρόζους.",
+        "en": "A more even look with small knots."
+      }
+    },
+    {
+      "id": "RX",
+      "name": "Rustic Select",
+      "symbol": "□",
+      "reference": "grade-rx",
+      "sound_knot_diameter_max_mm": 50,
+      "filled_unsound_knot_diameter_max_mm": 50,
+      "label": {
+        "el": "Πιο έντονη όψη, με μεγαλύτερους ρόζους.",
+        "en": "Larger knots give the boards a more pronounced character."
+      }
+    }
+  ],
+  "grade_notes": {
+    "source": [
+      "collection",
+      "sheet",
+      "catalogue",
+      "grading",
+      "grade-table"
+    ],
+    "standard": "UNI EN 13489",
+    "reference_only": "The supplier allows up to 5% of boards outside the grading criteria. The photos illustrate the grade, not a particular Impregnati shade. The supplier uses Rustic Select, Rustica Select and Select Rustico for the square-marked grade."
+  },
+  "technical_evidence": {
+    "source": "technical-symbols",
+    "collection_symbols": [
+      "underfloor heating",
+      "E1 formaldehyde",
+      "A+ indoor air emissions"
+    ],
+    "limits": "Keep request-only performance claims and certification logos off product cards. FSC and PEFC cannot both be assigned to one product. Confirm the exact specification before quoting."
+  },
+  "colours": [
+    {
+      "id": "noce-miele",
+      "name": "Noce Miele",
+      "swatch": "noce-miele-swatch",
+      "setting": "noce-miele-setting",
+      "existing_swatch": "/media/original-parquet/impregnati/corporateimprtintonocemiele.webp",
+      "index_listed": true,
+      "supplier_captions": [
+        "Tinto Noce Miele",
+        "Noce Miele"
+      ],
+      "sheet_page": 1,
+      "catalogue_page": 22
+    },
+    {
+      "id": "noce-chiaro",
+      "name": "Noce Chiaro",
+      "swatch": "noce-chiaro-swatch",
+      "setting": "noce-chiaro-setting",
+      "existing_swatch": "/media/original-parquet/impregnati/doga-impregnato-nocechiaro.webp",
+      "index_listed": true,
+      "supplier_captions": [
+        "Noce Chiaro",
+        "Noce chiaro"
+      ],
+      "sheet_page": 2,
+      "catalogue_page": 23
+    },
+    {
+      "id": "terra-di-siena",
+      "name": "Terra di Siena",
+      "swatch": "terra-di-siena-swatch",
+      "setting": "terra-di-siena-setting",
+      "existing_swatch": "/media/original-parquet/impregnati/tintoterradisiena-doga.webp",
+      "index_listed": true,
+      "supplier_captions": [
+        "Terra di Siena",
+        "Terra di Siena"
+      ],
+      "sheet_page": 3,
+      "catalogue_page": 24
+    },
+    {
+      "id": "cognac",
+      "name": "Cognac",
+      "swatch": "cognac-swatch",
+      "setting": "cognac-setting",
+      "existing_swatch": "/media/original-parquet/impregnati/corporateimprtintocognac.webp",
+      "index_listed": true,
+      "supplier_captions": [
+        "Cognac",
+        "Cognac"
+      ],
+      "sheet_page": 4,
+      "catalogue_page": 25
+    },
+    {
+      "id": "fumo-di-londra-light",
+      "name": "Fumo di Londra Light",
+      "swatch": "fumo-di-londra-light-swatch",
+      "setting": "fumo-di-londra-light-setting",
+      "existing_swatch": "/media/original-parquet/impregnati/fumodilondralight-doga.webp",
+      "index_listed": true,
+      "supplier_captions": [
+        "Fumo di Londra Light",
+        "Fumo di Londra light"
+      ],
+      "sheet_page": 5,
+      "catalogue_page": 26
+    },
+    {
+      "id": "fumo-di-londra",
+      "name": "Fumo di Londra",
+      "swatch": "fumo-di-londra-swatch",
+      "setting": "fumo-di-londra-setting",
+      "existing_swatch": "/media/original-parquet/impregnati/corporateimprtintofumodilondra.webp",
+      "index_listed": true,
+      "supplier_captions": [
+        "Fumo di Londra",
+        "Fumo di Londra"
+      ],
+      "sheet_page": 6,
+      "catalogue_page": 27
+    },
+    {
+      "id": "milano-eleganza",
+      "name": "Milano Eleganza",
+      "swatch": "milano-eleganza-swatch",
+      "setting": "milano-eleganza-setting",
+      "existing_swatch": "/media/original-parquet/impregnati/jumbospina-milanoeleganza.webp",
+      "index_listed": true,
+      "supplier_captions": [
+        "Milano Eleganza",
+        "Milano Eleganza"
+      ],
+      "sheet_page": 7,
+      "catalogue_page": 28
+    },
+    {
+      "id": "noce-scuro",
+      "name": "Noce Scuro",
+      "swatch": "noce-scuro-swatch",
+      "setting": "noce-scuro-setting",
+      "existing_swatch": "/media/original-parquet/impregnati/doga-nocescuro.webp",
+      "index_listed": false,
+      "supplier_captions": [
+        "Noce Scuro",
+        "Noce Scuro"
+      ],
+      "sheet_page": 8,
+      "catalogue_page": 29
+    },
+    {
+      "id": "noce-coffee",
+      "name": "Noce Coffee",
+      "swatch": "noce-coffee-swatch",
+      "setting": "noce-coffee-setting",
+      "existing_swatch": "/media/original-parquet/impregnati/doga-impregnato-nocecoffee-1.webp",
+      "index_listed": true,
+      "supplier_captions": [
+        "Noce Coffee",
+        "Noce coffee"
+      ],
+      "sheet_page": 9,
+      "catalogue_page": 30
+    }
+  ],
+  "formats": [
+    {
+      "id": "superdoghe-260",
+      "name": "Superdoghe 260",
+      "pattern": "plank",
+      "widths_mm": [
+        260
+      ],
+      "lengths_mm": [
+        1900,
+        2200
+      ],
+      "angle_deg": null,
+      "plank_note": true,
+      "source": "collection, collection_it, catalogue p. 8 and sheet pp. 1–9",
+      "display": false,
+      "hold": "superdoghe-length"
+    },
+    {
+      "id": "doghe-toscane-190",
+      "name": "Doghe Toscane 190",
+      "pattern": "plank",
+      "widths_mm": [
+        190
+      ],
+      "lengths_mm": [
+        1900
+      ],
+      "angle_deg": null,
+      "plank_note": true,
+      "source": "collection, collection_it, catalogue p. 8 and sheet pp. 1–9",
+      "display": true,
+      "hold": null
+    },
+    {
+      "id": "doghe-toscane-90",
+      "name": "Doghe Toscane 90",
+      "pattern": "plank",
+      "widths_mm": [
+        90
+      ],
+      "lengths_mm": [
+        1900
+      ],
+      "angle_deg": null,
+      "plank_note": true,
+      "source": "collection, collection_it, catalogue p. 8 and sheet pp. 1–9",
+      "display": true,
+      "hold": null
+    },
+    {
+      "id": "tre-formati",
+      "name": "Tre Formati 260–90–190",
+      "pattern": "mixed-planks",
+      "widths_mm": [
+        260,
+        90,
+        190
+      ],
+      "lengths_mm": [
+        1900,
+        2200
+      ],
+      "angle_deg": null,
+      "plank_note": true,
+      "source": "collection, collection_it, catalogue p. 8 and sheet pp. 1–9",
+      "display": true,
+      "hold": null
+    },
+    {
+      "id": "spina-italiana",
+      "name": "Spina Italiana 90°",
+      "pattern": "herringbone",
+      "widths_mm": [
+        90
+      ],
+      "lengths_mm": [
+        620
+      ],
+      "angle_deg": 90,
+      "plank_note": false,
+      "source": "collection, collection_it, catalogue p. 8 and sheet pp. 1–9",
+      "display": true,
+      "hold": null
+    },
+    {
+      "id": "spina-francese",
+      "name": "Spina Francese 45°",
+      "pattern": "chevron",
+      "widths_mm": [
+        90
+      ],
+      "lengths_mm": [
+        580
+      ],
+      "angle_deg": 45,
+      "plank_note": false,
+      "source": "collection, collection_it, catalogue p. 8 and sheet pp. 1–9",
+      "display": true,
+      "hold": null
+    },
+    {
+      "id": "spina-ungherese",
+      "name": "Spina Ungherese 30°",
+      "pattern": "chevron",
+      "widths_mm": [
+        90
+      ],
+      "lengths_mm": [
+        590
+      ],
+      "angle_deg": 30,
+      "plank_note": false,
+      "source": "collection, collection_it, catalogue p. 8 and sheet pp. 1–9",
+      "display": true,
+      "hold": null
+    },
+    {
+      "id": "jumbo-spina",
+      "name": "Jumbo Spina",
+      "pattern": "chevron",
+      "widths_mm": [
+        190
+      ],
+      "lengths_mm": [
+        650
+      ],
+      "angle_deg": null,
+      "plank_note": false,
+      "source": "collection, collection_it, catalogue p. 8 and sheet pp. 1–9",
+      "display": false,
+      "hold": "jumbo-angle"
+    },
+    {
+      "id": "jumbo-small",
+      "name": "Jumbo Small",
+      "pattern": "chevron",
+      "widths_mm": [
+        190
+      ],
+      "lengths_mm": [
+        380
+      ],
+      "angle_deg": 38,
+      "plank_note": false,
+      "source": "collection, collection_it, catalogue p. 8 and sheet pp. 1–9",
+      "display": true,
+      "hold": null
+    }
+  ],
+  "variants": [
+    {
+      "colour": "noce-miele",
+      "format": "superdoghe-260",
+      "grade": "SX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "SD/RO/2/SX",
+      "catalogue_code": "SD/RO/2/SX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "noce-miele",
+      "format": "superdoghe-260",
+      "grade": "RX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "SD/RO/2/RX",
+      "catalogue_code": "SD/RO/2/RX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "noce-miele",
+      "format": "doghe-toscane-190",
+      "grade": "SX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "DT/RO/2/SX",
+      "catalogue_code": "DT/RO/2/SX",
+      "design_code": "DT/RO/2/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-miele",
+      "format": "doghe-toscane-190",
+      "grade": "RX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "DT/RO/2/RX",
+      "catalogue_code": "DT/RO/2/RX",
+      "design_code": "DT/RO/2/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-miele",
+      "format": "doghe-toscane-90",
+      "grade": "SX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "D90/RO/2/SX",
+      "catalogue_code": "D90/RO/2/SX",
+      "design_code": "D90/RO/2/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-miele",
+      "format": "doghe-toscane-90",
+      "grade": "RX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "D90/RO/2/RX",
+      "catalogue_code": "D90/RO/2/RX",
+      "design_code": "D90/RO/2/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-miele",
+      "format": "tre-formati",
+      "grade": "SX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "TR/RO/2/SX",
+      "catalogue_code": "TR/RO/2/SX",
+      "design_code": "TR/RO/2/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-miele",
+      "format": "tre-formati",
+      "grade": "RX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "TR/RO/2/RX",
+      "catalogue_code": "TR/RO/2/RX",
+      "design_code": "TR/RO/2/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-miele",
+      "format": "spina-italiana",
+      "grade": "SX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "SPIT/RO/S90/2/SX",
+      "catalogue_code": "SPIT/RO/S90/2/SX",
+      "design_code": "SPIT/RO/S90/2/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-miele",
+      "format": "spina-italiana",
+      "grade": "RX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "SPIT/RO/S90/2/RX",
+      "catalogue_code": "SPIT/RO/S90/2/RX",
+      "design_code": "SPIT/RO/S90/2/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-miele",
+      "format": "spina-francese",
+      "grade": "SX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "SPFR/RO/S45/2/SX",
+      "catalogue_code": "SPFR/RO/S45/2/SX",
+      "design_code": "SPFR/RO/S45/2/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-miele",
+      "format": "spina-francese",
+      "grade": "RX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "SPFR/RO/S45/2/RX",
+      "catalogue_code": "SPFR/RO/S45/2/RX",
+      "design_code": "SPFR/RO/S45/2/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-miele",
+      "format": "spina-ungherese",
+      "grade": "SX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "SPUN/RO/S30/2/SX",
+      "catalogue_code": "SPUN/RO/S30/2/SX",
+      "design_code": "SPUN/RO/S30/2/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-miele",
+      "format": "spina-ungherese",
+      "grade": "RX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "SPUN/RO/S30/2/RX",
+      "catalogue_code": "SPUN/RO/S30/2/RX",
+      "design_code": "SPUN/RO/S30/2/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-miele",
+      "format": "jumbo-spina",
+      "grade": "SX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "JS38/RO/2/SX",
+      "catalogue_code": "JS38/RO/2/SX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "noce-miele",
+      "format": "jumbo-spina",
+      "grade": "RX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "JS38/RO/2/RX",
+      "catalogue_code": "JS38/RO/2/RX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "noce-miele",
+      "format": "jumbo-small",
+      "grade": "SX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "JSLL/RO/2/SX",
+      "catalogue_code": "JSLL/RO/2/SX",
+      "design_code": "JSLL/RO/2/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-miele",
+      "format": "jumbo-small",
+      "grade": "RX",
+      "sheet_page": 1,
+      "catalogue_page": 22,
+      "sheet_code": "JSLL/RO/2/RX",
+      "catalogue_code": "JSLL/RO/2/RX",
+      "design_code": "JSLL/RO/2/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "superdoghe-260",
+      "grade": "SX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "SD/RO/H/SX",
+      "catalogue_code": "SD/RO/H/SX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "superdoghe-260",
+      "grade": "RX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "SD/RO/H/RX",
+      "catalogue_code": "SD/RO/H/RX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "doghe-toscane-190",
+      "grade": "SX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "DT/RO/H/SX",
+      "catalogue_code": "DT/RO/H/SX",
+      "design_code": "DT/RO/H/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "doghe-toscane-190",
+      "grade": "RX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "DT/RO/H/RX",
+      "catalogue_code": "DT/RO/H/RX",
+      "design_code": "DT/RO/H/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "doghe-toscane-90",
+      "grade": "SX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "D90/RO/H/SX",
+      "catalogue_code": "D90/RO/H/SX",
+      "design_code": "D90/RO/H/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "doghe-toscane-90",
+      "grade": "RX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "D90/RO/H/RX",
+      "catalogue_code": "D90/RO/H/RX",
+      "design_code": "D90/RO/H/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "tre-formati",
+      "grade": "SX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "TR/RO/H/SX",
+      "catalogue_code": "TR/RO/H/SX",
+      "design_code": "TR/RO/H/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "tre-formati",
+      "grade": "RX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "TR/RO/H/RX",
+      "catalogue_code": "TR/RO/H/RX",
+      "design_code": "TR/RO/H/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "spina-italiana",
+      "grade": "SX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "SPIT/RO/S90/H/SX",
+      "catalogue_code": "SPIT/RO/S90/H/SX",
+      "design_code": "SPIT/RO/S90/H/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "spina-italiana",
+      "grade": "RX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "SPIT/RO/S90/H/RX",
+      "catalogue_code": "SPIT/RO/S90/H/RX",
+      "design_code": "SPIT/RO/S90/H/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "spina-francese",
+      "grade": "SX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "SPFR/RO/S45/H/SX",
+      "catalogue_code": "SPFR/RO/S45/H/SX",
+      "design_code": "SPFR/RO/S45/H/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "spina-francese",
+      "grade": "RX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "SPFR/RO/S45/H/RX",
+      "catalogue_code": "SPFR/RO/S45/H/RX",
+      "design_code": "SPFR/RO/S45/H/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "spina-ungherese",
+      "grade": "SX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "SPUN/RO/S30/H/SX",
+      "catalogue_code": "SPUN/RO/S30/H/SX",
+      "design_code": "SPUN/RO/S30/H/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "spina-ungherese",
+      "grade": "RX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "SPUN/RO/S30/H/RX",
+      "catalogue_code": "SPUN/RO/S30/H/RX",
+      "design_code": "SPUN/RO/S30/H/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "jumbo-spina",
+      "grade": "SX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "JS38/RO/H/SX",
+      "catalogue_code": "JS38/RO/H/SX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "jumbo-spina",
+      "grade": "RX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "JS38/RO/H/RX",
+      "catalogue_code": "JS38/RO/H/RX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "jumbo-small",
+      "grade": "SX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "JSLL/RO/H/SX",
+      "catalogue_code": "JSLL/RO/H/SX",
+      "design_code": "JSLL/RO/H/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-chiaro",
+      "format": "jumbo-small",
+      "grade": "RX",
+      "sheet_page": 2,
+      "catalogue_page": 23,
+      "sheet_code": "JSLL/RO/H/RX",
+      "catalogue_code": "JSLL/RO/H/RX",
+      "design_code": "JSLL/RO/H/RX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "superdoghe-260",
+      "grade": "SX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "SD/RO/TDS/SX",
+      "catalogue_code": "SD/RO/TDS/SX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "superdoghe-260",
+      "grade": "RX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "SD/RO/TDS/RX",
+      "catalogue_code": "SD/RO/TDS/RX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "doghe-toscane-190",
+      "grade": "SX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "DT/RO/TDS/SX",
+      "catalogue_code": "DT/RO/TDS/SX",
+      "design_code": "DT/RO/TDS/SX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "doghe-toscane-190",
+      "grade": "RX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "DT/RO/TDS/RX",
+      "catalogue_code": "DT/RO/TDS/RX",
+      "design_code": "DT/RO/TDS/RX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "doghe-toscane-90",
+      "grade": "SX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "D90/RO/TDS/SX",
+      "catalogue_code": "D90/RO/TDS/SX",
+      "design_code": "D90/RO/TDS/SX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "doghe-toscane-90",
+      "grade": "RX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "D90/RO/TDS/RX",
+      "catalogue_code": "D90/RO/TDS/RX",
+      "design_code": "D90/RO/TDS/RX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "tre-formati",
+      "grade": "SX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "TR/RO/TDS/SX",
+      "catalogue_code": "TR/RO/TDS/SX",
+      "design_code": "TR/RO/TDS/SX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "tre-formati",
+      "grade": "RX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "TR/RO/TDS/RX",
+      "catalogue_code": "TR/RO/TDS/RX",
+      "design_code": "TR/RO/TDS/RX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "spina-italiana",
+      "grade": "SX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "SPIT/RO/S90/TDS/SX",
+      "catalogue_code": "SPIT/RO/S90/TDS/SX",
+      "design_code": "SPIT/RO/S90/TDS/SX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "spina-italiana",
+      "grade": "RX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "SPIT/RO/S90/TDS/RX",
+      "catalogue_code": "SPIT/RO/S90/TDS/RX",
+      "design_code": "SPIT/RO/S90/TDS/RX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "spina-francese",
+      "grade": "SX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "SPFR/RO/S45/TDS/SX",
+      "catalogue_code": "SPFR/RO/S45/TDS/SX",
+      "design_code": "SPFR/RO/S45/TDS/SX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "spina-francese",
+      "grade": "RX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "SPFR/RO/S45/TDS/RX",
+      "catalogue_code": "SPFR/RO/S45/TDS/RX",
+      "design_code": "SPFR/RO/S45/TDS/RX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "spina-ungherese",
+      "grade": "SX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "SPUN/RO/S30/TDS/SX",
+      "catalogue_code": "SPUN/RO/S30/TDS/SX",
+      "design_code": "SPUN/RO/S30/TDS/SX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "spina-ungherese",
+      "grade": "RX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "SPUN/RO/S30/TDS/RX",
+      "catalogue_code": "SPUN/RO/S30/TDS/RX",
+      "design_code": "SPUN/RO/S30/TDS/RX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "jumbo-spina",
+      "grade": "SX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "JS38/RO/TDS/SX",
+      "catalogue_code": "JS38/RO/TDS/SX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "jumbo-spina",
+      "grade": "RX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "JS38/RO/TDS/RX",
+      "catalogue_code": "JS38/RO/TDS/RX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "jumbo-small",
+      "grade": "SX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "JSLL/RO/TDS/SX",
+      "catalogue_code": "JSLL/RO/TDS/SX",
+      "design_code": "JSLL/RO/TDS/SX",
+      "hold": null
+    },
+    {
+      "colour": "terra-di-siena",
+      "format": "jumbo-small",
+      "grade": "RX",
+      "sheet_page": 3,
+      "catalogue_page": 24,
+      "sheet_code": "JSLL/RO/TDS/RX",
+      "catalogue_code": "JSLL/RO/TDS/RX",
+      "design_code": "JSLL/RO/TDS/RX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "superdoghe-260",
+      "grade": "SX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "SD/RO/Q/SX",
+      "catalogue_code": "SD/RO/Q/SX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "cognac",
+      "format": "superdoghe-260",
+      "grade": "RX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "SD/RO/Q/RX",
+      "catalogue_code": "SD/RO/Q/RX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "cognac",
+      "format": "doghe-toscane-190",
+      "grade": "SX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "DT/RO/Q/SX",
+      "catalogue_code": "DT/RO/Q/SX",
+      "design_code": "DT/RO/Q/SX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "doghe-toscane-190",
+      "grade": "RX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "DT/RO/Q/RX",
+      "catalogue_code": "DT/RO/Q/RX",
+      "design_code": "DT/RO/Q/RX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "doghe-toscane-90",
+      "grade": "SX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "D90/RO/Q/SX",
+      "catalogue_code": "D90/RO/Q/SX",
+      "design_code": "D90/RO/Q/SX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "doghe-toscane-90",
+      "grade": "RX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "D90/RO/Q/RX",
+      "catalogue_code": "D90/RO/Q/RX",
+      "design_code": "D90/RO/Q/RX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "tre-formati",
+      "grade": "SX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "TR/RO/Q/SX",
+      "catalogue_code": "TR/RO/Q/SX",
+      "design_code": "TR/RO/Q/SX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "tre-formati",
+      "grade": "RX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "TR/RO/Q/RX",
+      "catalogue_code": "TR/RO/Q/RX",
+      "design_code": "TR/RO/Q/RX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "spina-italiana",
+      "grade": "SX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "SPIT/RO/S90/Q/SX",
+      "catalogue_code": "SPIT/RO/S90/Q/SX",
+      "design_code": "SPIT/RO/S90/Q/SX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "spina-italiana",
+      "grade": "RX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "SPIT/RO/S90/Q/RX",
+      "catalogue_code": "SPIT/RO/S90/Q/RX",
+      "design_code": "SPIT/RO/S90/Q/RX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "spina-francese",
+      "grade": "SX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "SPFR/RO/S45/Q/SX",
+      "catalogue_code": "SPFR/RO/S45/Q/SX",
+      "design_code": "SPFR/RO/S45/Q/SX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "spina-francese",
+      "grade": "RX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "SPFR/RO/S45/Q/RX",
+      "catalogue_code": "SPFR/RO/S45/Q/RX",
+      "design_code": "SPFR/RO/S45/Q/RX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "spina-ungherese",
+      "grade": "SX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "SPUN/RO/S30/Q/SX",
+      "catalogue_code": "SPUN/RO/S30/Q/SX",
+      "design_code": "SPUN/RO/S30/Q/SX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "spina-ungherese",
+      "grade": "RX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "SPUN/RO/S30/Q/RX",
+      "catalogue_code": "SPUN/RO/S30/Q/RX",
+      "design_code": "SPUN/RO/S30/Q/RX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "jumbo-spina",
+      "grade": "SX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "JS38/RO/Q/SX",
+      "catalogue_code": "JS38/RO/Q/SX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "cognac",
+      "format": "jumbo-spina",
+      "grade": "RX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "JS38/RO/Q/RX",
+      "catalogue_code": "JS38/RO/Q/RX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "cognac",
+      "format": "jumbo-small",
+      "grade": "SX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "JSLL/RO/Q/SX",
+      "catalogue_code": "JSLL/RO/Q/SX",
+      "design_code": "JSLL/RO/Q/SX",
+      "hold": null
+    },
+    {
+      "colour": "cognac",
+      "format": "jumbo-small",
+      "grade": "RX",
+      "sheet_page": 4,
+      "catalogue_page": 25,
+      "sheet_code": "JSLL/RO/Q/RX",
+      "catalogue_code": "JSLL/RO/Q/RX",
+      "design_code": "JSLL/RO/Q/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "superdoghe-260",
+      "grade": "SX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "SD/RO/FLL/SX",
+      "catalogue_code": "SD/RO/FLL/SX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "superdoghe-260",
+      "grade": "RX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "SD/RO/FLL/RX",
+      "catalogue_code": "SD/RO/FLL/RX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "doghe-toscane-190",
+      "grade": "SX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "DT/RO/FLL/SX",
+      "catalogue_code": "DT/RO/FLL/SX",
+      "design_code": "DT/RO/FLL/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "doghe-toscane-190",
+      "grade": "RX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "DT/RO/FLL/RX",
+      "catalogue_code": "DT/RO/FLL/RX",
+      "design_code": "DT/RO/FLL/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "doghe-toscane-90",
+      "grade": "SX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "D90/RO/FLL/SX",
+      "catalogue_code": "D90/RO/FLL/SX",
+      "design_code": "D90/RO/FLL/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "doghe-toscane-90",
+      "grade": "RX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "D90/RO/FLL/RX",
+      "catalogue_code": "D90/RO/FLL/RX",
+      "design_code": "D90/RO/FLL/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "tre-formati",
+      "grade": "SX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "TR/RO/FLL/SX",
+      "catalogue_code": "TR/RO/FLL/SX",
+      "design_code": "TR/RO/FLL/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "tre-formati",
+      "grade": "RX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "TR/RO/FLL/RX",
+      "catalogue_code": "TR/RO/FLL/RX",
+      "design_code": "TR/RO/FLL/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "spina-italiana",
+      "grade": "SX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "SPIT/RO/S90/FLL/SX",
+      "catalogue_code": "SPIT/RO/S90/FLL/SX",
+      "design_code": "SPIT/RO/S90/FLL/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "spina-italiana",
+      "grade": "RX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "SPIT/RO/S90/FLL/RX",
+      "catalogue_code": "SPIT/RO/S90/FLL/RX",
+      "design_code": "SPIT/RO/S90/FLL/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "spina-francese",
+      "grade": "SX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "SPFR/RO/S45/FLL/SX",
+      "catalogue_code": "SPFR/RO/S45/FLL/SX",
+      "design_code": "SPFR/RO/S45/FLL/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "spina-francese",
+      "grade": "RX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "SPFR/RO/S45/FLL/RX",
+      "catalogue_code": "SPFR/RO/S45/FLL/RX",
+      "design_code": "SPFR/RO/S45/FLL/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "spina-ungherese",
+      "grade": "SX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "SPUN/RO/S30/FLL/SX",
+      "catalogue_code": "SPUN/RO/S30/FLL/SX",
+      "design_code": "SPUN/RO/S30/FLL/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "spina-ungherese",
+      "grade": "RX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "SPUN/RO/S30/FLL/RX",
+      "catalogue_code": "SPUN/RO/S30/FLL/RX",
+      "design_code": "SPUN/RO/S30/FLL/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "jumbo-spina",
+      "grade": "SX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "JS38/RO/FLL/SX",
+      "catalogue_code": "JS38/RO/FLL/SX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "jumbo-spina",
+      "grade": "RX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "JS38/RO/FLL/RX",
+      "catalogue_code": "JS38/RO/FLL/RX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "jumbo-small",
+      "grade": "SX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "JSLL/RO/FLL/SX",
+      "catalogue_code": "JSLL/RO/FLL/SX",
+      "design_code": "JSLL/RO/FLL/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra-light",
+      "format": "jumbo-small",
+      "grade": "RX",
+      "sheet_page": 5,
+      "catalogue_page": 26,
+      "sheet_code": "JSLL/RO/FLL/RX",
+      "catalogue_code": "JSLL/RO/FLL/RX",
+      "design_code": "JSLL/RO/FLL/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "superdoghe-260",
+      "grade": "SX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "SD/RO/F/SX",
+      "catalogue_code": "SD/RO/F/SX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "superdoghe-260",
+      "grade": "RX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "SD/RO/F/RX",
+      "catalogue_code": "SD/RO/F/RX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "doghe-toscane-190",
+      "grade": "SX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "DT/RO/F/SX",
+      "catalogue_code": "DT/RO/F/SX",
+      "design_code": "DT/RO/F/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "doghe-toscane-190",
+      "grade": "RX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "DT/RO/F/RX",
+      "catalogue_code": "DT/RO/F/RX",
+      "design_code": "DT/RO/F/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "doghe-toscane-90",
+      "grade": "SX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "D90/RO/F/SX",
+      "catalogue_code": "D90/RO/F/SX",
+      "design_code": "D90/RO/F/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "doghe-toscane-90",
+      "grade": "RX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "D90/RO/F/RX",
+      "catalogue_code": "D90/RO/F/RX",
+      "design_code": "D90/RO/F/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "tre-formati",
+      "grade": "SX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "TR/RO/F/SX",
+      "catalogue_code": "TR/RO/F/SX",
+      "design_code": "TR/RO/F/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "tre-formati",
+      "grade": "RX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "TR/RO/F/RX",
+      "catalogue_code": "TR/RO/F/RX",
+      "design_code": "TR/RO/F/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "spina-italiana",
+      "grade": "SX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "SPIT/RO/S90/F/SX",
+      "catalogue_code": "SPIT/RO/S90/F/SX",
+      "design_code": "SPIT/RO/S90/F/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "spina-italiana",
+      "grade": "RX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "SPIT/RO/S90/F/RX",
+      "catalogue_code": "SPIT/RO/S90/F/RX",
+      "design_code": "SPIT/RO/S90/F/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "spina-francese",
+      "grade": "SX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "SPFR/RO/S45/F/SX",
+      "catalogue_code": "SPFR/RO/S45/F/SX",
+      "design_code": "SPFR/RO/S45/F/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "spina-francese",
+      "grade": "RX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "SPFR/RO/S45/F/RX",
+      "catalogue_code": "SPFR/RO/S45/F/RX",
+      "design_code": "SPFR/RO/S45/F/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "spina-ungherese",
+      "grade": "SX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "SPUN/RO/S30/F/SX",
+      "catalogue_code": "SPUN/RO/S30/F/SX",
+      "design_code": "SPUN/RO/S30/F/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "spina-ungherese",
+      "grade": "RX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "SPUN/RO/S30/F/RX",
+      "catalogue_code": "SPUN/RO/S30/F/RX",
+      "design_code": "SPUN/RO/S30/F/RX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "jumbo-spina",
+      "grade": "SX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "JS38/RO/F/SX",
+      "catalogue_code": "JS38/RO/F/SX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "jumbo-spina",
+      "grade": "RX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "JS38/RO/F/RX",
+      "catalogue_code": "JS38/RO/F/RX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "jumbo-small",
+      "grade": "SX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "JSLL/RO/F/SX",
+      "catalogue_code": "JSLL/RO/F/SX",
+      "design_code": "JSLL/RO/F/SX",
+      "hold": null
+    },
+    {
+      "colour": "fumo-di-londra",
+      "format": "jumbo-small",
+      "grade": "RX",
+      "sheet_page": 6,
+      "catalogue_page": 27,
+      "sheet_code": "JSLL/RO/F/RX",
+      "catalogue_code": "JSLL/RO/F/RX",
+      "design_code": "JSLL/RO/F/RX",
+      "hold": null
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "superdoghe-260",
+      "grade": "SX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "SD/RO/MIL/SX",
+      "catalogue_code": "SD/RO/MIL/SX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "superdoghe-260",
+      "grade": "RX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "SD/RO/MIL/RX",
+      "catalogue_code": "SD/RO/MIL/RX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "doghe-toscane-190",
+      "grade": "SX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "DT/RO/MIL/SX",
+      "catalogue_code": "DT/RO/MIL/SX",
+      "design_code": "DT/RO/MIL/SX",
+      "hold": null
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "doghe-toscane-190",
+      "grade": "RX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "DT/RO/MIL/RX",
+      "catalogue_code": "DT/RO/MIL/RX",
+      "design_code": "DT/RO/MIL/RX",
+      "hold": null
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "doghe-toscane-90",
+      "grade": "SX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "D90/RO/MIL/SX",
+      "catalogue_code": "D90/RO/MIL/SX",
+      "design_code": "D90/RO/MIL/SX",
+      "hold": null
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "doghe-toscane-90",
+      "grade": "RX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "D90/RO/MIL/RX",
+      "catalogue_code": "D90/RO/MIL/RX",
+      "design_code": "D90/RO/MIL/RX",
+      "hold": null
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "tre-formati",
+      "grade": "SX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "TR/RO/MIL/SX",
+      "catalogue_code": "TR/RO/MIL/SX",
+      "design_code": "TR/RO/MIL/SX",
+      "hold": null
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "tre-formati",
+      "grade": "RX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "TR/RO/MIL/RX",
+      "catalogue_code": "TR/RO/MIL/RX",
+      "design_code": "TR/RO/MIL/RX",
+      "hold": null
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "spina-italiana",
+      "grade": "SX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "SPIT/RO/S90/MIL/SX",
+      "catalogue_code": "SPIT/RO/S90/MIL/SX",
+      "design_code": "SPIT/RO/S90/MIL/SX",
+      "hold": null
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "spina-italiana",
+      "grade": "RX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "SPIT/RO/S90/MIL/RX",
+      "catalogue_code": "SPIT/RO/S90/MIL/RX",
+      "design_code": "SPIT/RO/S90/MIL/RX",
+      "hold": null
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "spina-francese",
+      "grade": "SX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "SPUN/RO/S45/MIL/SX",
+      "catalogue_code": "SPUN/RO/S45/MIL/SX",
+      "design_code": null,
+      "hold": "milano-prefix"
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "spina-francese",
+      "grade": "RX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "SPUN/RO/S45/MIL/RX",
+      "catalogue_code": "SPUN/RO/S45/MIL/RX",
+      "design_code": null,
+      "hold": "milano-prefix"
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "spina-ungherese",
+      "grade": "SX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "SPFR/RO/S30/MIL/SX",
+      "catalogue_code": "SPFR/RO/S30/MIL/SX",
+      "design_code": null,
+      "hold": "milano-prefix"
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "spina-ungherese",
+      "grade": "RX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "SPFR/RO/S30/MIL/RX",
+      "catalogue_code": "SPFR/RO/S30/MIL/RX",
+      "design_code": null,
+      "hold": "milano-prefix"
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "jumbo-spina",
+      "grade": "SX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "JS38/RO/MIL/SX",
+      "catalogue_code": "JS38/RO/MIL/SX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "jumbo-spina",
+      "grade": "RX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "JS38/RO/MIL/RX",
+      "catalogue_code": "JS38/RO/MIL/RX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "jumbo-small",
+      "grade": "SX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "JSLL/RO/MIL/SX",
+      "catalogue_code": "JSLL/RO/MIL/SX",
+      "design_code": "JSLL/RO/MIL/SX",
+      "hold": null
+    },
+    {
+      "colour": "milano-eleganza",
+      "format": "jumbo-small",
+      "grade": "RX",
+      "sheet_page": 7,
+      "catalogue_page": 28,
+      "sheet_code": "JSLL/RO/MIL/RX",
+      "catalogue_code": "JSLL/RO/MIL/RX",
+      "design_code": "JSLL/RO/MIL/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "superdoghe-260",
+      "grade": "SX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "SD/RO/U/SX",
+      "catalogue_code": "SD/RO/U/SX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "superdoghe-260",
+      "grade": "RX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "SD/RO/U/RX",
+      "catalogue_code": "SD/RO/U/RX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "doghe-toscane-190",
+      "grade": "SX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "DT/RO/U/SX",
+      "catalogue_code": "DT/RO/U/SX",
+      "design_code": "DT/RO/U/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "doghe-toscane-190",
+      "grade": "RX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "DT/RO/U/RX",
+      "catalogue_code": "DT/RO/U/RX",
+      "design_code": "DT/RO/U/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "doghe-toscane-90",
+      "grade": "SX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "D90/RO/U/SX",
+      "catalogue_code": "D90/RO/U/SX",
+      "design_code": "D90/RO/U/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "doghe-toscane-90",
+      "grade": "RX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "D90/RO/U/RX",
+      "catalogue_code": "D90/RO/U/RX",
+      "design_code": "D90/RO/U/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "tre-formati",
+      "grade": "SX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "TR/RO/EU/SX",
+      "catalogue_code": "TR/RO/U/SX",
+      "design_code": null,
+      "hold": "noce-scuro-code"
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "tre-formati",
+      "grade": "RX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "TR/RO/U/RX",
+      "catalogue_code": "TR/RO/U/RX",
+      "design_code": "TR/RO/U/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "spina-italiana",
+      "grade": "SX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "SPIT/RO/S90/U/SX",
+      "catalogue_code": "SPIT/RO/S90/U/SX",
+      "design_code": "SPIT/RO/S90/U/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "spina-italiana",
+      "grade": "RX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "SPIT/RO/S90/U/RX",
+      "catalogue_code": "SPIT/RO/S90/U/RX",
+      "design_code": "SPIT/RO/S90/U/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "spina-francese",
+      "grade": "SX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "SPFR/RO/S45/U/SX",
+      "catalogue_code": "SPFR/RO/S45/U/SX",
+      "design_code": "SPFR/RO/S45/U/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "spina-francese",
+      "grade": "RX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "SPFR/RO/S45/U/RX",
+      "catalogue_code": "SPFR/RO/S45/U/RX",
+      "design_code": "SPFR/RO/S45/U/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "spina-ungherese",
+      "grade": "SX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "SPUN/RO/S30/U/SX",
+      "catalogue_code": "SPUN/RO/S30/U/SX",
+      "design_code": "SPUN/RO/S30/U/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "spina-ungherese",
+      "grade": "RX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "SPUN/RO/S30/U/RX",
+      "catalogue_code": "SPUN/RO/S30/U/RX",
+      "design_code": "SPUN/RO/S30/U/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "jumbo-spina",
+      "grade": "SX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "JS38/RO/U/SX",
+      "catalogue_code": "JS38/RO/U/SX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "jumbo-spina",
+      "grade": "RX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "JS38/RO/U/RX",
+      "catalogue_code": "JS38/RO/U/RX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "jumbo-small",
+      "grade": "SX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "JSLL/RO/U/SX",
+      "catalogue_code": "JSLL/RO/U/SX",
+      "design_code": "JSLL/RO/U/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-scuro",
+      "format": "jumbo-small",
+      "grade": "RX",
+      "sheet_page": 8,
+      "catalogue_page": 29,
+      "sheet_code": "JSLL/RO/U/RX",
+      "catalogue_code": "JSLL/RO/U/RX",
+      "design_code": "JSLL/RO/U/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "superdoghe-260",
+      "grade": "SX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "SD/RO/E/SX",
+      "catalogue_code": "SD/RO/E/SX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "superdoghe-260",
+      "grade": "RX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "SD/RO/E/RX",
+      "catalogue_code": "SD/RO/E/RX",
+      "design_code": null,
+      "hold": "superdoghe-length"
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "doghe-toscane-190",
+      "grade": "SX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "DT/RO/E/SX",
+      "catalogue_code": "DT/RO/E/SX",
+      "design_code": "DT/RO/E/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "doghe-toscane-190",
+      "grade": "RX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "DT/RO/E/RX",
+      "catalogue_code": "DT/RO/E/RX",
+      "design_code": "DT/RO/E/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "doghe-toscane-90",
+      "grade": "SX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "D90/RO/E/SX",
+      "catalogue_code": "D90/RO/E/SX",
+      "design_code": "D90/RO/E/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "doghe-toscane-90",
+      "grade": "RX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "D90/RO/E/RX",
+      "catalogue_code": "D90/RO/E/RX",
+      "design_code": "D90/RO/E/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "tre-formati",
+      "grade": "SX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "TR/RO/E/SX",
+      "catalogue_code": "TR/RO/E/SX",
+      "design_code": "TR/RO/E/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "tre-formati",
+      "grade": "RX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "TR/RO/E/RX",
+      "catalogue_code": "TR/RO/E/RX",
+      "design_code": "TR/RO/E/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "spina-italiana",
+      "grade": "SX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "SPIT/RO/S90/E/SX",
+      "catalogue_code": "SPIT/RO/S90/E/SX",
+      "design_code": "SPIT/RO/S90/E/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "spina-italiana",
+      "grade": "RX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "SPIT/RO/S90/E/RX",
+      "catalogue_code": "SPIT/RO/S90/E/RX",
+      "design_code": "SPIT/RO/S90/E/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "spina-francese",
+      "grade": "SX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "SPFR/RO/S45/E/SX",
+      "catalogue_code": "SPFR/RO/S45/E/SX",
+      "design_code": "SPFR/RO/S45/E/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "spina-francese",
+      "grade": "RX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "SPFR/RO/S45/E/RX",
+      "catalogue_code": "SPFR/RO/S45/E/RX",
+      "design_code": "SPFR/RO/S45/E/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "spina-ungherese",
+      "grade": "SX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "SPUN/RO/S30/E/SX",
+      "catalogue_code": "SPUN/RO/S30/E/SX",
+      "design_code": "SPUN/RO/S30/E/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "spina-ungherese",
+      "grade": "RX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "SPUN/RO/S30/E/RX",
+      "catalogue_code": "SPUN/RO/S30/E/RX",
+      "design_code": "SPUN/RO/S30/E/RX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "jumbo-spina",
+      "grade": "SX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "JS38/RO/E/SX",
+      "catalogue_code": "JS38/RO/E/SX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "jumbo-spina",
+      "grade": "RX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "JS38/RO/E/RX",
+      "catalogue_code": "JS38/RO/E/RX",
+      "design_code": null,
+      "hold": "jumbo-angle"
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "jumbo-small",
+      "grade": "SX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "JSLL/RO/E/SX",
+      "catalogue_code": "JSLL/RO/E/SX",
+      "design_code": "JSLL/RO/E/SX",
+      "hold": null
+    },
+    {
+      "colour": "noce-coffee",
+      "format": "jumbo-small",
+      "grade": "RX",
+      "sheet_page": 9,
+      "catalogue_page": 30,
+      "sheet_code": "JSLL/RO/E/RX",
+      "catalogue_code": "JSLL/RO/E/RX",
+      "design_code": "JSLL/RO/E/RX",
+      "hold": null
+    }
+  ],
+  "media": {
+    "collection-wide": {
+      "url": "https://originalparquet.com/wp-content/uploads/2016/09/impregnati_top.jpg",
+      "file": "assets/collection-wide.jpg",
+      "width": 1400,
+      "height": 388,
+      "bytes": 171627,
+      "sha256": "dd6770076f03a65079d7f65c6861fdeee87363a472e4f3ae4686e09b26bc0f40",
+      "role": "wide-hero",
+      "source": "collection",
+      "alt": {
+        "el": "Δρύινο δάπεδο Impregnati με πήλινο αγγείο",
+        "en": "Impregnati oak boards beside a pottery vessel"
+      }
+    },
+    "noce-miele-swatch": {
+      "url": "https://originalparquet.com/wp-content/uploads/2016/06/CorporateImprTintoNoceMiele.jpg",
+      "file": "assets/noce-miele-swatch.jpg",
+      "width": 1000,
+      "height": 227,
+      "bytes": 51868,
+      "sha256": "47146a36da2e73f68699a188a791741944369b50dfd2d3df36f1d53ecb0c515f",
+      "role": "board-swatch",
+      "source": "collection",
+      "colour": "noce-miele",
+      "alt": {
+        "el": "Νερά δρυός στην απόχρωση Noce Miele",
+        "en": "Oak grain in Noce Miele"
+      }
+    },
+    "noce-chiaro-swatch": {
+      "url": "https://originalparquet.com/wp-content/uploads/2022/02/doga_impregnato-nocechiaro.jpg",
+      "file": "assets/noce-chiaro-swatch.jpg",
+      "width": 1000,
+      "height": 227,
+      "bytes": 38168,
+      "sha256": "90c7e02ba6ef32f6bd27e530a4f790e03e8f0f98fe0a60cd0b1b40ba8e08a290",
+      "role": "board-swatch",
+      "source": "collection",
+      "colour": "noce-chiaro",
+      "alt": {
+        "el": "Νερά δρυός στην απόχρωση Noce Chiaro",
+        "en": "Oak grain in Noce Chiaro"
+      }
+    },
+    "terra-di-siena-swatch": {
+      "url": "https://originalparquet.com/wp-content/uploads/2016/09/tintoterradisiena_doga.jpg",
+      "file": "assets/terra-di-siena-swatch.jpg",
+      "width": 1000,
+      "height": 227,
+      "bytes": 100397,
+      "sha256": "59e3a09692ce4dc135f4464909880b122eef7b8db338760005a482799757e5a0",
+      "role": "board-swatch",
+      "source": "collection",
+      "colour": "terra-di-siena",
+      "alt": {
+        "el": "Νερά δρυός στην απόχρωση Terra di Siena",
+        "en": "Oak grain in Terra di Siena"
+      }
+    },
+    "cognac-swatch": {
+      "url": "https://originalparquet.com/wp-content/uploads/2016/06/CorporateImprTintoCognac.jpg",
+      "file": "assets/cognac-swatch.jpg",
+      "width": 1000,
+      "height": 227,
+      "bytes": 120645,
+      "sha256": "4ac35725f1cf175d0e06b46fd1fefd3a17371670e3177f6c632705e5ad7eb91e",
+      "role": "board-swatch",
+      "source": "collection",
+      "colour": "cognac",
+      "alt": {
+        "el": "Νερά δρυός στην απόχρωση Cognac",
+        "en": "Oak grain in Cognac"
+      }
+    },
+    "fumo-di-londra-light-swatch": {
+      "url": "https://originalparquet.com/wp-content/uploads/2016/06/fumodilondralight_doga.jpg",
+      "file": "assets/fumo-di-londra-light-swatch.jpg",
+      "width": 1000,
+      "height": 227,
+      "bytes": 93332,
+      "sha256": "6348a9a2846d052b0154db7c39166791cdadc50aa7af7d56dbff2cbc6f7a66e9",
+      "role": "board-swatch",
+      "source": "collection",
+      "colour": "fumo-di-londra-light",
+      "alt": {
+        "el": "Νερά δρυός στην απόχρωση Fumo di Londra Light",
+        "en": "Oak grain in Fumo di Londra Light"
+      }
+    },
+    "fumo-di-londra-swatch": {
+      "url": "https://originalparquet.com/wp-content/uploads/2016/06/CorporateImprTintoFumodiLondra.jpg",
+      "file": "assets/fumo-di-londra-swatch.jpg",
+      "width": 1000,
+      "height": 227,
+      "bytes": 61123,
+      "sha256": "f05aa22939288bc4ed189da69c37c01c1325c1d1c5b3aeadca68ce178852e461",
+      "role": "board-swatch",
+      "source": "collection",
+      "colour": "fumo-di-londra",
+      "alt": {
+        "el": "Νερά δρυός στην απόχρωση Fumo di Londra",
+        "en": "Oak grain in Fumo di Londra"
+      }
+    },
+    "milano-eleganza-swatch": {
+      "url": "https://originalparquet.com/wp-content/uploads/2018/10/JumboSpina_milanoeleganza.jpg",
+      "file": "assets/milano-eleganza-swatch.jpg",
+      "width": 1000,
+      "height": 227,
+      "bytes": 89886,
+      "sha256": "c05b098c5ce0170afbacb655992d3c73609651529bdccfc01fd908da76559995",
+      "role": "board-swatch",
+      "source": "collection",
+      "colour": "milano-eleganza",
+      "alt": {
+        "el": "Νερά δρυός στην απόχρωση Milano Eleganza",
+        "en": "Oak grain in Milano Eleganza"
+      }
+    },
+    "noce-scuro-swatch": {
+      "url": "https://originalparquet.com/wp-content/uploads/2025/10/doga-nocescuro.jpg",
+      "file": "assets/noce-scuro-swatch.jpg",
+      "width": 1000,
+      "height": 227,
+      "bytes": 77692,
+      "sha256": "d4f7e6fb197612d0ab694ba072d7021c75873afc5a7393a88d4a88187c74f45f",
+      "role": "board-swatch",
+      "source": "collection",
+      "colour": "noce-scuro",
+      "alt": {
+        "el": "Νερά δρυός στην απόχρωση Noce Scuro",
+        "en": "Oak grain in Noce Scuro"
+      }
+    },
+    "noce-coffee-swatch": {
+      "url": "https://originalparquet.com/wp-content/uploads/2022/02/doga_impregnato-nocecoffee-1.jpg",
+      "file": "assets/noce-coffee-swatch.jpg",
+      "width": 1000,
+      "height": 227,
+      "bytes": 51753,
+      "sha256": "839f1a7529de84d3a71fce73cf13e08bd967f17897f03af78400d2d2c4ac3efb",
+      "role": "board-swatch",
+      "source": "collection",
+      "colour": "noce-coffee",
+      "alt": {
+        "el": "Νερά δρυός στην απόχρωση Noce Coffee",
+        "en": "Oak grain in Noce Coffee"
+      }
+    },
+    "noce-miele-setting": {
+      "url": "https://originalparquet.com/wp-content/uploads/2019/10/tintonocemiele-ambientazione.jpg",
+      "file": "assets/noce-miele-setting.jpg",
+      "width": 900,
+      "height": 1200,
+      "bytes": 109211,
+      "sha256": "e08d9820c8f50ad50152c629a92444dcf52f23d7af7524a08765fbdde4685d44",
+      "role": "floor-setting",
+      "source": "collection",
+      "colour": "noce-miele",
+      "alt": {
+        "el": "Δρύινο δάπεδο Noce Miele με πήλινο αγγείο και ποτιστήρια",
+        "en": "Noce Miele oak flooring with a clay vessel and watering cans"
+      }
+    },
+    "noce-chiaro-setting": {
+      "url": "https://originalparquet.com/wp-content/uploads/2023/03/impregnati-nocechiaro.jpg",
+      "file": "assets/noce-chiaro-setting.jpg",
+      "width": 901,
+      "height": 1200,
+      "bytes": 377668,
+      "sha256": "2b0805db574ef00290d55e800b70d470daf12f137dfa8538c340968509f2911a",
+      "role": "floor-setting",
+      "source": "collection",
+      "colour": "noce-chiaro",
+      "alt": {
+        "el": "Δρύινο δάπεδο Noce Chiaro με ηλεκτρικό μπάσο και μικρόφωνο",
+        "en": "Noce Chiaro oak flooring with a bass guitar and microphone"
+      }
+    },
+    "terra-di-siena-setting": {
+      "url": "https://originalparquet.com/wp-content/uploads/2020/04/tintoterradisiena.jpg",
+      "file": "assets/terra-di-siena-setting.jpg",
+      "width": 901,
+      "height": 1200,
+      "bytes": 256475,
+      "sha256": "56ac557c7574c084c97fb43b69253411c5e6cdd8d5aabddf0f63c2f4e93fcfb5",
+      "role": "floor-setting",
+      "source": "collection",
+      "colour": "terra-di-siena",
+      "alt": {
+        "el": "Δρύινο δάπεδο Terra di Siena με μεταλλικό σιφόνι και βιβλίο",
+        "en": "Terra di Siena oak flooring with a metal soda siphon and a book"
+      }
+    },
+    "cognac-setting": {
+      "url": "https://originalparquet.com/wp-content/uploads/2025/10/cognac.jpg",
+      "file": "assets/cognac-setting.jpg",
+      "width": 1000,
+      "height": 1333,
+      "bytes": 323889,
+      "sha256": "1706d4bb65420296cccfb65f0974f47c945fb59933067216a4b0755b32e402ff",
+      "role": "floor-setting",
+      "source": "collection",
+      "colour": "cognac",
+      "alt": {
+        "el": "Δρύινο δάπεδο Cognac με γραφομηχανή και μαύρη καρέκλα",
+        "en": "Cognac oak flooring with a typewriter and black chair"
+      }
+    },
+    "fumo-di-londra-light-setting": {
+      "url": "https://originalparquet.com/wp-content/uploads/2025/10/FUMO-DI-LONDRA-LIGHT.jpg",
+      "file": "assets/fumo-di-londra-light-setting.jpg",
+      "width": 901,
+      "height": 1200,
+      "bytes": 369567,
+      "sha256": "dbbd6760da8802481307bc1dfd02548294b76cbc8d2b4f76b226fd70fb4c83f0",
+      "role": "floor-setting",
+      "source": "collection",
+      "colour": "fumo-di-londra-light",
+      "alt": {
+        "el": "Δρύινο δάπεδο Fumo di Londra Light με κόκκινο γλυπτό και γυάλινα σκεύη",
+        "en": "Fumo di Londra Light oak flooring with a red ornament and glassware"
+      }
+    },
+    "fumo-di-londra-setting": {
+      "url": "https://originalparquet.com/wp-content/uploads/2016/09/tintofumodilondra-1.jpg",
+      "file": "assets/fumo-di-londra-setting.jpg",
+      "width": 901,
+      "height": 1200,
+      "bytes": 183378,
+      "sha256": "a8eb55dcd73c2159311c2e20d9ba35b9e02346c0e64b8b4e484613be437e95b8",
+      "role": "floor-setting",
+      "source": "collection",
+      "colour": "fumo-di-londra",
+      "alt": {
+        "el": "Δρύινο δάπεδο Fumo di Londra με βαλίτσα και κόκκινο σιφόνι",
+        "en": "Fumo di Londra oak flooring with a suitcase and a red soda siphon"
+      }
+    },
+    "milano-eleganza-setting": {
+      "url": "https://originalparquet.com/wp-content/uploads/2019/12/milanoeleganza.jpg",
+      "file": "assets/milano-eleganza-setting.jpg",
+      "width": 742,
+      "height": 994,
+      "bytes": 138300,
+      "sha256": "d61959719f38ffe85435492407fa6c5d56298a7eedf2c59ed2e09593c819e1e4",
+      "role": "floor-setting",
+      "source": "collection",
+      "colour": "milano-eleganza",
+      "alt": {
+        "el": "Δρύινο δάπεδο Milano Eleganza με πολυθρόνα και αστερία",
+        "en": "Milano Eleganza oak flooring with an armchair and starfish"
+      }
+    },
+    "noce-scuro-setting": {
+      "url": "https://originalparquet.com/wp-content/uploads/2025/10/impregnati-nocescuro.jpg",
+      "file": "assets/noce-scuro-setting.jpg",
+      "width": 901,
+      "height": 1200,
+      "bytes": 426898,
+      "sha256": "f1240cf19c731a6ee685da1c399f1fc064ce10cd05cda340ad691c958f0aea07",
+      "role": "floor-setting",
+      "source": "collection",
+      "colour": "noce-scuro",
+      "alt": {
+        "el": "Δρύινο δάπεδο Noce Scuro με μικρές κορνίζες",
+        "en": "Noce Scuro oak flooring with small picture frames"
+      }
+    },
+    "noce-coffee-setting": {
+      "url": "https://originalparquet.com/wp-content/uploads/2022/02/impregnato-nocecoffee.jpg",
+      "file": "assets/noce-coffee-setting.jpg",
+      "width": 901,
+      "height": 1200,
+      "bytes": 192390,
+      "sha256": "c098d3c75dbb0bf6236073750726ad8a7921f31b584dcfefd67b4a280965f604",
+      "role": "floor-setting",
+      "source": "collection",
+      "colour": "noce-coffee",
+      "alt": {
+        "el": "Δρύινο δάπεδο Noce Coffee με βιβλία και ριγέ ύφασμα",
+        "en": "Noce Coffee oak flooring with books and striped fabric"
+      }
+    },
+    "technical-symbols": {
+      "url": "https://originalparquet.com/wp-content/uploads/2025/10/simboli-impregnati.png",
+      "file": "assets/technical-symbols.png",
+      "width": 782,
+      "height": 134,
+      "bytes": 119765,
+      "sha256": "81fe050485a3f6e3e0f043f37c0ac6b86ed7b1fc43c7247cc5244b5b157f7dba",
+      "role": "evidence-only",
+      "source": "collection"
+    },
+    "brand-antique": {
+      "url": "https://originalparquet.com/wp-content/uploads/2018/10/corporateAntico.jpg",
+      "file": "assets/brand-antique.jpg",
+      "width": 1178,
+      "height": 552,
+      "bytes": 164623,
+      "sha256": "30c03289cd99015a1c02ba6120c9a34da3c405e22dc697fdd3e0433550c832c4",
+      "role": "brand-guide-only",
+      "source": "finishing",
+      "alt": {
+        "el": "Παλαιωμένη επιφάνεια",
+        "en": "Antique"
+      }
+    },
+    "brand-sawn-total": {
+      "url": "https://originalparquet.com/wp-content/uploads/2018/10/corporateVissuto.jpg",
+      "file": "assets/brand-sawn-total.jpg",
+      "width": 1178,
+      "height": 552,
+      "bytes": 278969,
+      "sha256": "c8cb447da640acf62935308df4a3d5322361d8a093b5738e5f725754983d50e3",
+      "role": "brand-guide-only",
+      "source": "finishing",
+      "alt": {
+        "el": "Ίχνη πριονιού σε όλες τις σανίδες",
+        "en": "Total sawn cut"
+      }
+    },
+    "brand-sawn-partial": {
+      "url": "https://originalparquet.com/wp-content/uploads/2016/06/corporateTaglioSega-300x141.jpg",
+      "file": "assets/brand-sawn-partial.jpg",
+      "width": 300,
+      "height": 141,
+      "bytes": 11478,
+      "sha256": "f126f3bee4bb9d4c40b9643a9d39cda668418ebca038d542d722c1e875a3a8b2",
+      "role": "brand-guide-only",
+      "source": "finishing",
+      "alt": {
+        "el": "Ίχνη πριονιού σε μέρος των σανίδων",
+        "en": "Partial sawn cut"
+      }
+    },
+    "brand-handscraped": {
+      "url": "https://originalparquet.com/wp-content/uploads/2016/06/corporatePiallato-300x141.jpg",
+      "file": "assets/brand-handscraped.jpg",
+      "width": 300,
+      "height": 141,
+      "bytes": 9065,
+      "sha256": "b17a28c57da95a593a766e684d5ee8941cfa239895201f38e4b2c2ebb5d29e04",
+      "role": "brand-guide-only",
+      "source": "finishing",
+      "alt": {
+        "el": "Χειροποίητο πλάνισμα",
+        "en": "Handscraped"
+      }
+    },
+    "brand-brushed": {
+      "url": "https://originalparquet.com/wp-content/uploads/2016/06/spazzolato.jpg",
+      "file": "assets/brand-brushed.jpg",
+      "width": 800,
+      "height": 375,
+      "bytes": 149588,
+      "sha256": "416af287bdbcebd1793ced4738123073f2f1701692055b3789ad0e6595aeafaf",
+      "role": "brand-guide-only",
+      "source": "finishing",
+      "alt": {
+        "el": "Βουρτσισμένη επιφάνεια",
+        "en": "Brushed"
+      }
+    },
+    "brand-uv-oil": {
+      "url": "https://originalparquet.com/wp-content/uploads/2016/06/corporateOliatoUV.jpg",
+      "file": "assets/brand-uv-oil.jpg",
+      "width": 1178,
+      "height": 552,
+      "bytes": 122992,
+      "sha256": "002736377b4dfcad688afd8fb42dfc78a68c288d3fd9a9265785beb7513314de",
+      "role": "brand-guide-only",
+      "source": "finishing",
+      "alt": {
+        "el": "Λάδι UV",
+        "en": "UV oil"
+      }
+    },
+    "brand-natural-oxidative-oil": {
+      "url": "https://originalparquet.com/wp-content/uploads/2018/10/corporateOliatoNat.jpg",
+      "file": "assets/brand-natural-oxidative-oil.jpg",
+      "width": 1178,
+      "height": 552,
+      "bytes": 91060,
+      "sha256": "bd6bf7bb588481458ddf47d546a861ea883128b79c1e49b2a2373076b63ad0d6",
+      "role": "brand-guide-only",
+      "source": "finishing",
+      "alt": {
+        "el": "Φυσικό λάδι οξειδωτικής σκλήρυνσης",
+        "en": "Natural oxidative oil"
+      }
+    },
+    "brand-uv-varnish-satin": {
+      "url": "https://originalparquet.com/wp-content/uploads/2018/10/corporateVerniciatoUVsatinato.jpg",
+      "file": "assets/brand-uv-varnish-satin.jpg",
+      "width": 1178,
+      "height": 552,
+      "bytes": 186423,
+      "sha256": "51b3cc8fe2515258e11285387ea6acb532bdc2596defc08cd9b82a4c7883e337",
+      "role": "brand-guide-only",
+      "source": "finishing",
+      "alt": {
+        "el": "Σατινέ βερνίκι UV",
+        "en": "UV varnish, satin"
+      }
+    },
+    "brand-uv-varnish-semi-gloss": {
+      "url": "https://originalparquet.com/wp-content/uploads/2018/10/corporateVerniciatoUVsemilucido.jpg",
+      "file": "assets/brand-uv-varnish-semi-gloss.jpg",
+      "width": 1178,
+      "height": 552,
+      "bytes": 153661,
+      "sha256": "1d2ec26faef46dfcb7adfc7c6b454b30be9a41167cd9c898a124a784b7fe3ff1",
+      "role": "brand-guide-only",
+      "source": "finishing",
+      "alt": {
+        "el": "Ημιγυαλιστερό βερνίκι UV",
+        "en": "UV varnish, semi-gloss"
+      }
+    },
+    "grade-table": {
+      "url": "https://originalparquet.com/wp-content/uploads/2019/10/grading-criteria.jpg",
+      "file": "assets/grade-table.jpg",
+      "width": 1000,
+      "height": 838,
+      "bytes": 231152,
+      "sha256": "677a34c20ff9e06a4b9e41eade8770d8fea3e1a633e984ac1cfe15f4b60f5e65",
+      "role": "evidence-only",
+      "source": "grading"
+    },
+    "grade-sx": {
+      "url": "https://originalparquet.com/wp-content/uploads/2019/10/standardprime.jpg",
+      "file": "assets/grade-sx.jpg",
+      "width": 400,
+      "height": 908,
+      "bytes": 65093,
+      "sha256": "bad83568b7973677d682b0afe24fb00e442f4dd80a7d63e77973ed2e7ca02558",
+      "role": "grade-reference",
+      "source": "grading",
+      "alt": {
+        "el": "Δείγμα διαλογής Standard Prime",
+        "en": "Standard Prime grade sample"
+      }
+    },
+    "grade-rx": {
+      "url": "https://originalparquet.com/wp-content/uploads/2019/10/rusticaselect.jpg",
+      "file": "assets/grade-rx.jpg",
+      "width": 400,
+      "height": 908,
+      "bytes": 61755,
+      "sha256": "01fe8f866943d176898446b2d83223facd4a0c4a57e25a7885a15e6edba96ae4",
+      "role": "grade-reference",
+      "source": "grading",
+      "alt": {
+        "el": "Δείγμα διαλογής Rustic Select",
+        "en": "Rustic Select grade sample"
+      }
+    },
+    "format-drawing": {
+      "url": "https://originalparquet.com/wp-content/uploads/2025/10/OP-formati-CORPORATE.jpg",
+      "file": "assets/format-drawing.jpg",
+      "width": 1800,
+      "height": 2341,
+      "bytes": 437134,
+      "sha256": "565416f1587267f587f5a66c5d319f38d828e513c0f84ece17b5fc7ce493fa0c",
+      "role": "evidence-only",
+      "source": "formats"
+    },
+    "milano-eleganza-alternate": {
+      "url": "https://originalparquet.com/wp-content/uploads/2019/10/jumbospina_milanoeleganza-ambientazione.jpg",
+      "file": "assets/milano-eleganza-alternate.jpg",
+      "width": 900,
+      "height": 1200,
+      "bytes": 113552,
+      "sha256": "db95e70b6f8fcb4281b4dc941c9cbe496d48180c44416762e489d53dd1088c21",
+      "role": "layout-reference-only",
+      "source": "gallery",
+      "colour": "milano-eleganza",
+      "alt": {
+        "el": "Δάπεδο Milano Eleganza σε σχέδιο Jumbo Spina",
+        "en": "Milano Eleganza in the Jumbo Spina pattern"
+      }
+    }
+  },
+  "labels": {
+    "colour": {
+      "el": "Απόχρωση",
+      "en": "Colour"
+    },
+    "format": {
+      "el": "Διάσταση και σχέδιο τοποθέτησης",
+      "en": "Format and pattern"
+    },
+    "grade": {
+      "el": "Διαλογή ξύλου",
+      "en": "Wood grade"
+    },
+    "sample": {
+      "el": "Ζητήστε δείγμα",
+      "en": "Request a sample"
+    },
+    "detail": {
+      "el": "Νερά ξύλου",
+      "en": "Grain detail"
+    },
+    "setting": {
+      "el": "Στον χώρο",
+      "en": "In context"
+    },
+    "request": {
+      "el": "Ρωτήστε για το προϊόν",
+      "en": "Ask about this product"
+    }
+  },
+  "page_guidance": {
+    "category": "Show one Impregnati collection card. In product view, show one card per shade with its board detail. Filter by species, pattern, grade and maker. Count each colour once.",
+    "collection": "Begin with Noce Miele and an overview of the nine colours. Pair each full-width wood strip with its own floor photograph. Keep Fumo di Londra and its Light variant visibly distinct. Group straight planks, mixed widths and patterns separately. Treat the drawing as a reference only.",
+    "product": "Open Noce Miele with the paired setting and grain detail. Let visitors choose a documented format and then compare grades. Link the selected colour, format and grade to the matching row only. Show the code under technical details, outside the main selector. Keep the image labelled by colour. A grade or format change has no dedicated composite render.",
+    "example": {
+      "colour": "noce-miele",
+      "format": "doghe-toscane-190",
+      "grade": "SX",
+      "code": "DT/RO/2/SX",
+      "setting": "noce-miele-setting",
+      "swatch": "noce-miele-swatch",
+      "actions": [
+        "samples",
+        "info"
+      ]
+    },
+    "fallback": "Offer colour samples without requiring a format. For rows with holds, show an information request and do not send a code to the order system. Brand examples of surface treatments and finishes do not supply a configuration matrix."
+  },
+  "review": {
+    "colour_coverage": "The brand colour index lists eight. The collection, technical sheet and catalogue also document Noce Scuro. Tinto Noce Miele is a caption alias for Noce Miele.",
+    "superdoghe-length": "English collection text gives 2200 mm. The Italian page, sheet and 2026 catalogue give 1900/2200 mm. The older synoptic table includes 2400 mm. Keep this format off the selector pending confirmation.",
+    "jumbo-angle": "For 190 × 650 mm the English text gives 45°. The Italian page, sheet, 2026 catalogue and format diagram give 38°. Keep the row out of the selector.",
+    "milano-prefix": "On sheet p. 7 and catalogue p. 28, the prefixes for the two grades of Spina Francese and Spina Ungherese reverse the convention seen in the other eight colours. Withhold all four codes.",
+    "noce-scuro-code": "The 2025 sheet p. 8 prints TR/RO/EU/SX. The 2026 catalogue p. 29 prints TR/RO/U/SX. Keep both readings on file and withhold the code until confirmed.",
+    "tre-formati": "The 2025 synoptic table includes a 2400 mm length that contradicts its own drawing. Use the collection-specific and 2026 catalogue value of 1900/2200 mm in design. Do not infer individual width to length pairings from the mixed set.",
+    "finish-compatibility": "The maker describes surface treatments and finishes across its Corporate range. Neither the Impregnati pages nor its tables assign them to individual combinations.",
+    "publication": "Article numbers are transcribed for design and reconciliation. Neither a code nor a photo establishes stock or commercial availability. Do not auto-publish the supplier PDFs, symbols or reference charts."
+  },
+  "brand_glossary": {
+    "source": "finishing",
+    "selectable_for_impregnati": false,
+    "surfaces": [
+      {
+        "id": "antique",
+        "label": {
+          "el": "Παλαιωμένη επιφάνεια",
+          "en": "Antique"
+        },
+        "image": "brand-antique",
+        "method": "antique"
+      },
+      {
+        "id": "sawn-total",
+        "label": {
+          "el": "Ίχνη πριονιού σε όλες τις σανίδες",
+          "en": "Total sawn cut"
+        },
+        "image": "brand-sawn-total",
+        "method": "sawn-total"
+      },
+      {
+        "id": "sawn-partial",
+        "label": {
+          "el": "Ίχνη πριονιού σε μέρος των σανίδων",
+          "en": "Partial sawn cut"
+        },
+        "image": "brand-sawn-partial",
+        "method": "sawn-partial"
+      },
+      {
+        "id": "handscraped",
+        "label": {
+          "el": "Χειροποίητο πλάνισμα",
+          "en": "Handscraped"
+        },
+        "image": "brand-handscraped",
+        "method": "handscraped"
+      },
+      {
+        "id": "brushed",
+        "label": {
+          "el": "Βουρτσισμένη επιφάνεια",
+          "en": "Brushed"
+        },
+        "image": "brand-brushed",
+        "method": "brushed"
+      }
+    ],
+    "finishes": [
+      {
+        "id": "uv-oil",
+        "label": {
+          "el": "Λάδι UV",
+          "en": "UV oil"
+        },
+        "image": "brand-uv-oil",
+        "method": "uv-oil"
+      },
+      {
+        "id": "natural-oxidative-oil",
+        "label": {
+          "el": "Φυσικό λάδι οξειδωτικής σκλήρυνσης",
+          "en": "Natural oxidative oil"
+        },
+        "image": "brand-natural-oxidative-oil",
+        "method": "natural-oxidative-oil"
+      },
+      {
+        "id": "uv-varnish-satin",
+        "label": {
+          "el": "Σατινέ βερνίκι UV",
+          "en": "UV varnish, satin"
+        },
+        "image": "brand-uv-varnish-satin",
+        "method": "uv-varnish"
+      },
+      {
+        "id": "uv-varnish-semi-gloss",
+        "label": {
+          "el": "Ημιγυαλιστερό βερνίκι UV",
+          "en": "UV varnish, semi-gloss"
+        },
+        "image": "brand-uv-varnish-semi-gloss",
+        "method": "uv-varnish"
+      }
+    ]
+  },
+  "counts": {
+    "colours": 9,
+    "formats_documented": 9,
+    "formats_for_design": 7,
+    "grades": 2,
+    "rows_extracted": 162,
+    "codes_for_design": 121,
+    "hold_counts": {
+      "superdoghe-length": 18,
+      "jumbo-angle": 18,
+      "milano-prefix": 4,
+      "noce-scuro-code": 1
+    },
+    "images": 34
+  }
+}
