@@ -20,7 +20,9 @@ reached through plain links; part 4 says what loads when.
 The owner merged GPT's v2 design of this family, pull request #114, on 20 December 2026 (reviewed head `ff4e84f`), and
 asked for its build the same night (D-185). **This section holds over every part below where they differ**; the
 specification's section "v2 (D-185)" is the page as built. Part 1, what to collect, is unchanged: the design needs no
-field. The build is pinned on D-185 while he reviews it; his approval gets its own entry, and the lock is pinned again.
+field. **Approved:** he merged the build, pull request #115, on 21 December 2026 at 01:10 Athens time (merge commit
+`f987c61`), and wrote "Merged" (D-186). His merge approves the points the build left to him ("Decided by the build, for
+the owner" in the specification); each stays his to change by a new decision and a new pin.
 
 - **What a collector supplies, unchanged.** The exact codes a card answers are the `codes` of `formats` the mapping
   already reads; a product's finish photograph is `finishes[].image` into `gallery[]`; a maker's profile is its `brand`

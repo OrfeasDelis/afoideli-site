@@ -2,9 +2,9 @@
   "id": "tile-category",
   "title": "Tiles category page",
   "state": "locked",
-  "version": 10,
+  "version": 11,
   "lockedOn": "2026-12-15",
-  "decision": "D-185",
+  "decision": "D-186",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -100,7 +100,7 @@
     }
   },
   "pins": {
-    "docs/locks/tile-category.md": "57fb39a34ca9ac9ef7faafcae079ab4f54335ed81e083cf4f60289c26fa319e3",
+    "docs/locks/tile-category.md": "15b0c0cba454491a2231e1530dd3e944deb308e3f6357151c8c8d322b8000492",
     "docs/design/pages/TILE_CATEGORY.md": "84f3b08015d07b7cc298fcaf39eb6bfd43282b64bb88d75fa9b95fd839c069ea",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "1b869e5c16d5a02e07c31e94ce7ffb98cf8691b46ebb0adc40959df9d775af0e",
     "web/wp-content/themes/afoideli/inc/tile-category.php": "86eadf360d01ec1edf45a634ac600dd609a514a7471bbb197e5cfc72ed763d24",
@@ -169,6 +169,12 @@
       "date": "2026-12-21",
       "decision": "D-185",
       "note": "v2 build of pull request #114: looks as one line of text links, query after the heading, GET filters with an inline chooser, exact codes, cards without counts and with linked makers, makers directory, Add to board on product cards; data and what to collect unchanged; awaiting the owner's approval of the build"
+    },
+    {
+      "version": 11,
+      "date": "2026-12-21",
+      "decision": "D-186",
+      "note": "the owner approved the v2 build as merged in pull request #115"
     }
   ]
 }
