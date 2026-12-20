@@ -24,7 +24,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** The revision of the rule. Part of every build's fingerprint: a change here rebuilds the index. */
-const AFOIDELI_MOODBOARDS_RULE = 5;
+const AFOIDELI_MOODBOARDS_RULE = 6;
 
 /** The kinds of picture a choice or a cover can be. A labelled kind is named as such wherever it is shown. */
 const AFOIDELI_MOODBOARDS_TYPES = array(
@@ -491,6 +491,15 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 			}
 			$config = afoideli_moodboards_configuration( $product, $finish, count( $groups ) );
 			$exact  = null !== $config;
+			$ref    = $exact ? afoideli_moodboards_ref( $product, (string) $finish['id'], (string) $config, $lang ) : null;
+			// A family whose page saves its own selections decides (D-164), inside WordPress: a sanitary product's finish
+			// alone is the product its page saves where the piece is one part, and a part of it where it has several.
+			$page = function_exists( 'afoideli_moodboards_page_selection' ) && function_exists( 'apply_filters' ) ? afoideli_moodboards_page_selection( $product, array( array( null, (string) $finish['id'] ) ), $lang ) : null;
+			if ( is_array( $page ) ) {
+				$exact  = ! $page['partial'] && 1 === $page['palettes'];
+				$ref    = $exact ? afoideli_moodboards_page_ref( $product, $page, $lang, (string) $finish['id'] ) : null;
+				$config = $exact ? '' : null;
+			}
 			$add(
 				array(
 					'id'        => 'p:' . $pid . ':' . $finish['id'],
@@ -505,7 +514,7 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 					'type'      => $type,
 					'labelled'  => AFOIDELI_MOODBOARDS_TYPES[ $type ]['labelled'],
 					'exact'     => $exact,
-					'ref'       => $exact ? afoideli_moodboards_ref( $product, (string) $finish['id'], (string) $config, $lang ) : null,
+					'ref'       => $ref,
 					'internal'  => array(
 						'source'    => afoideli_moodboards_source( $product ),
 						'products'  => array( $pid ),

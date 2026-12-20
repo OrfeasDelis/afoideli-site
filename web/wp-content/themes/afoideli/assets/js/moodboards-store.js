@@ -5,10 +5,13 @@
  * window.AFD.moodboards is the entry point other pages use to add to a board (pull request 3: «add to board» from a
  * product page and a brand's collection preview):
  *
- *   AFD.moodboards.add({ entry, choice }, { board })   → the new layer, or null when the board is full or the choice
- *       entry:  { id, name, brandName, href }            is not valid
- *       choice: an item of GET /wp-json/afd/v1/moodboards/<collection> (or its `cover`), as the route gives it
+ *   AFD.moodboards.add({ entry, choice }, { board, combo })  → the new layer, or null when the board is full or the
+ *       entry:  { id, name, brandName, href }                  choice is not valid
+ *       choice: an item of GET /wp-json/afd/v1/moodboards/<collection> (or its `cover`), or of /moodboards/selection
  *       board:  0 (A) or 1 (B); default the board last open
+ *       combo:  { id, ref, sel, parts } for the parts of one product placed together (D-162), else left out
+ *   assets/js/moodboards-add.js draws the «Add to board» action of the product pages on it (D-160); a brand page's
+ *   collection preview will call it the same way, with an entry and its `cover` or a choice of the collection.
  *   AFD.moodboards.read() / write(state) / subscribe(fn) / KEY
  *
  * A layer is { id, key: "<collection>|<choice>", entry, choice, x, y, w, z, pinned, retired }: x, y and w are shares of
@@ -33,13 +36,26 @@
   const address = (value) => (typeof value === "string" && /^(https?:\/\/|\/)[^\s]*$/u.test(value) ? value.slice(0, 900) : "");
 
   /** A choice as stored: what the route gave, read again, so that nothing else rides in storage. */
+  /** An article reference as stored: the product page's address and the saved item's id. */
+  function cleanRef(ref) {
+    return ref && typeof ref === "object" && path(ref.href) && text(ref.save, 200)
+      ? { product: text(ref.product, 120), finish: ref.finish === null || ref.finish === undefined ? null : text(ref.finish, 120), code: ref.code === null || ref.code === undefined ? null : text(ref.code, 120), href: path(ref.href), save: text(ref.save, 200), name: text(ref.name, 200) }
+      : null;
+  }
+
+  /** Parts placed together from a product page (D-162): one id, and the configuration they make together. */
+  function cleanCombo(combo) {
+    if (!combo || typeof combo !== "object" || !/^[a-z0-9]{6,32}$/u.test(combo.id || "")) return null;
+    const ref = cleanRef(combo.ref);
+    const parts = Number(combo.parts) | 0;
+    return ref === null || parts < 2 || parts > 8 ? null : { id: combo.id, ref, sel: text(combo.sel, 300), parts };
+  }
+
   function cleanChoice(choice) {
     if (!choice || typeof choice !== "object" || !TYPES.has(choice.type)) return null;
     const image = choice.image && typeof choice.image === "object" ? choice.image : null;
     if (image === null || !path(image.src)) return null;
-    const ref = choice.ref && typeof choice.ref === "object" && path(choice.ref.href) && text(choice.ref.save, 200)
-      ? { product: text(choice.ref.product, 120), finish: choice.ref.finish === null ? null : text(choice.ref.finish, 120), code: choice.ref.code === null ? null : text(choice.ref.code, 120), href: path(choice.ref.href), save: text(choice.ref.save, 200), name: text(choice.ref.name, 200) }
-      : null;
+    const ref = cleanRef(choice.ref);
     return {
       id: text(choice.id, 191),
       label: text(choice.label, 200),
@@ -74,6 +90,7 @@
       z: share(layer.z, 0, 1000, 0),
       pinned: layer.pinned === true,
       retired: layer.retired === true,
+      combo: cleanCombo(layer.combo),
     };
   }
 
@@ -135,7 +152,7 @@
     const layers = state.boards[board].layers;
     if (layers.length >= MAX_LAYERS) return null;
     const aspect = choice.image.width > 0 && choice.image.height > 0 ? choice.image.height / choice.image.width : 1;
-    const layer = { id: uid(), key: `${entry.id}|${choice.id}`, entry, choice, ...place(layers, aspect), pinned: false, retired: false };
+    const layer = { id: uid(), key: `${entry.id}|${choice.id}`, entry, choice, ...place(layers, aspect), pinned: false, retired: false, combo: cleanCombo(options.combo) };
     layers.push(layer);
     state.active = board;
     write(state);
@@ -163,6 +180,7 @@
     add,
     clean,
     cleanChoice,
+    cleanCombo,
     uid,
     subscribe,
     storable: () => storable,

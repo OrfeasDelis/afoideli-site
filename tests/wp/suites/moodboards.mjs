@@ -8,7 +8,7 @@
 // site's stage back and forth re-slugs its pages under the free Polylang, which this suite must not leave behind.
 import { readdirSync } from "node:fs";
 
-export default async function moodboards({ check, wp, importAll, read, write, get, dir, join, unlinkSync, budgets, gzipSync, lastMetric, base }) {
+export default async function moodboards({ ROOT, check, wp, importAll, read, write, get, dir, join, unlinkSync, budgets, gzipSync, lastMetric, base }) {
   const route = async (path, query = {}) => {
     const response = await get(`/wp-json/afd/v1/moodboards${path}?${new URLSearchParams(query)}`);
     return { status: response.status, ...(response.status === 200 || response.status === 404 ? JSON.parse(response.html) : {}) };
@@ -171,6 +171,63 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
   check("a retired collection is gone, and a saved choice of it reads as missing, never another", gone.total === 0 && lookup.choices?.[`zz-test-mb-new|c:${earth.colours[0].id}`] === null, JSON.stringify(lookup).slice(0, 300));
   const end = report();
   check("the check passes after the retirement", end.ok && end.el.entries === collections.length, JSON.stringify(end).slice(0, 300));
+
+  // ------------------------------------------------------------------------- add to board (D-161 to D-163)
+  const sel = (query) => route("/selection", query);
+  const tap = await sel({ lang: "en", product: "fantini-nostromo-24028436", sel: "?fin=matt-black" });
+  check("a tap product's finish: one exact choice, its address the page's", tap.status === 200 && tap.exact && tap.choices.length === 1 && tap.choices[0].ref.href === "/en/products/fantini-nostromo-24028436?fin=matt-black", JSON.stringify(tap).slice(0, 300));
+  const sheet = await sel({ lang: "el", product: "wow-design-aqua-aqua-decor", sel: "?cod=132904" });
+  check("a tile product sheet's article: exact, with its code and the page's saved id", sheet.exact && sheet.choices[0].ref.code === "132904" && sheet.choices[0].ref.save === "wow-design-aqua-aqua-decor-132904");
+  const sensiterre = read("collections/florim-sensiterre.json");
+  const [surface, rows] = Object.entries(sensiterre.formats).find(([, list]) => list.some((row) => Object.values(row.codes).some(Boolean)));
+  const [colour, code] = Object.entries(rows.find((row) => Object.values(row.codes).some(Boolean)).codes).find(([, c]) => c);
+  const article = await sel({ lang: "el", collection: "florim-sensiterre", sel: `?col=${colour}&sur=${surface}&cod=${encodeURIComponent(code)}` });
+  check("a tile collection's article: exact, saved as the collection page saves it", article.exact && article.choices[0].ref.code === code && article.choices[0].ref.save === `florim-sensiterre-${code}` && article.choices[0].ref.href.startsWith("/collections/florim-sensiterre?"), JSON.stringify(article).slice(0, 200));
+  const articleAgain = await route("/choices", { lang: "el", ids: `florim-sensiterre|${article.choices[0].id}` });
+  check("a collection's article is found again on a later visit", articleAgain.choices?.[`florim-sensiterre|${article.choices[0].id}`]?.ref?.code === code);
+  const teseo = read("products/ceramica-cielo-teseo-140-ceramic-shelf-with-basins.json");
+  const groups = [...new Map(teseo.finishes.filter((f) => !f.separate).map((f) => [JSON.stringify(f.group), f.id])).values()];
+  const partial = await sel({ lang: "el", product: teseo.id, sel: `?bas=${groups[0]}&sel=part` });
+  check("one part of a product of parts: a visual reference, no combination", partial.status === 200 && !partial.exact && partial.choices.length === 1 && partial.combo === null && partial.choices[0].ref === null);
+  const whole = await sel({ lang: "el", product: teseo.id, sel: `?bas=${groups[0]}&tow=${groups[1]}` });
+  check("every part chosen: the parts, and the one item they make together", whole.exact && whole.choices.length === 2 && whole.combo.save === `${teseo.id}-${groups[0]}-${groups[1]}` && whole.choices.every((c) => c.ref === null));
+  // A sanitary product's selection is what its page saves (D-164): the parts are the page's palettes, so the lacquered
+  // and the wooden cabinet are one part; a WC in one finish is the product.
+  const itaca = read("products/ceramica-cielo-itaca-washbasin-suspended-cabinet-128.json");
+  const cabinet = await sel({ lang: "el", product: itaca.id, sel: "?bas=ceramic-fu&cab=lacquered-cabinet-tl" });
+  check(
+    "a washbasin and its lacquered cabinet, both chosen: one exact product of two parts, saved as its page saves it",
+    cabinet.status === 200 && cabinet.exact && cabinet.parts && cabinet.choices.length === 2 && cabinet.combo?.save === `${itaca.id}-ceramic-fu-lacquered-cabinet-tl` && cabinet.combo?.href === `/products/${itaca.slug}?bas=ceramic-fu&cab=lacquered-cabinet-tl`,
+    JSON.stringify(cabinet).slice(0, 300),
+  );
+  const basinOnly = await sel({ lang: "el", product: itaca.id, sel: "?bas=ceramic-fu&sel=part" });
+  check("the washbasin alone, its cabinet not chosen: a visual reference of some parts", basinOnly.status === 200 && !basinOnly.exact && basinOnly.parts && basinOnly.combo === null && basinOnly.choices.length === 1, JSON.stringify(basinOnly).slice(0, 300));
+  check("a whole selection that says it is partial is not one the page makes", (await sel({ lang: "el", product: itaca.id, sel: "?bas=ceramic-fu&cab=lacquered-cabinet-tl&sel=part" })).status === 404);
+  const wc = read("products/ceramica-cielo-itaca-wall-hung-rimless.json");
+  const wcFinish = wc.finishes.find((f) => !f.separate).id;
+  const wcAnswer = await sel({ lang: "en", product: wc.id, sel: `?fin=${wcFinish}` });
+  check(
+    "a wall-hung WC in one finish: the exact product its page saves",
+    wcAnswer.status === 200 && wcAnswer.exact && !wcAnswer.parts && wcAnswer.choices[0].ref?.save === `${wc.id}-${wcFinish}` && wcAnswer.choices[0].ref?.href === `/en/products/${wc.slug}?fin=${wcFinish}`,
+    JSON.stringify(wcAnswer).slice(0, 300),
+  );
+  const wcAgain = await route("/choices", { lang: "en", ids: `${wc.collection}|${wcAnswer.choices[0].id}` });
+  check("the WC placed so is exact again on a later visit", wcAgain.choices?.[`${wc.collection}|${wcAnswer.choices[0].id}`]?.exact === true);
+  const scan = wp(["eval-file", join(ROOT, "tests/wp/scripts/sanitary-boards.php")]);
+  let scanned = null;
+  try {
+    scanned = JSON.parse(scan.out.slice(scan.out.indexOf("{"), scan.out.lastIndexOf("}") + 1));
+  } catch {}
+  check(
+    `every selection of every sanitary product: the board's verdict is the page's (${scanned?.selections ?? 0} selections, ${scanned?.disagree?.length ?? "?"} disagreeing)`,
+    scan.ok && scanned !== null && scanned.selections > 0 && scanned.disagree.length === 0,
+    JSON.stringify(scanned?.disagree ?? scan.out).slice(0, 400),
+  );
+  check("an unknown finish is not placed", (await sel({ lang: "el", product: "fantini-nostromo-24028436", sel: "?fin=no-such-finish" })).status === 404);
+  const coded = await route("/choices", { lang: "en", ids: `wow-design-aqua|${sheet.choices[0].id}` });
+  check("an article placed by its code is found again on a later visit", coded.choices?.[`wow-design-aqua|${sheet.choices[0].id}`]?.ref?.code === "132904", JSON.stringify(coded).slice(0, 200));
+  const product = await get("/products/fantini-nostromo-24028436/");
+  check("a product page loads the action's script and words; its HTML holds no board", /moodboards-add\.js/.test(product.html) && /"moodboards":\{/.test(product.html) && !product.html.includes("mb-add-panel"));
 
   check("wp afd verify passes after the Moodboards workflow", wp(["afd", "verify", `--dir=${dir}`]).ok);
 }

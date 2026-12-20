@@ -20,6 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/moodboards/derive.php';
+require_once __DIR__ . '/moodboards/selection.php';
 
 /** The shape of the tables. Rises when they change; the next build installs them again. */
 const AFOIDELI_MOODBOARDS_DB_VERSION = '1';
@@ -374,6 +375,24 @@ function afoideli_moodboards_lookup( string $lang, array $keys ): array {
 	foreach ( $rows as $row ) {
 		$out['choices'][ $row->uid . '|' . $row->choice ] = json_decode( (string) $row->data, true );
 	}
+	// A product's finish placed from its page (D-160) that the index stores under another id (one sample of several
+	// formats, or an article named by its code): resolved again from its record, never replaced by another finish.
+	foreach ( $pairs as $pair ) {
+		$key = $pair[0] . '|' . $pair[1];
+		if ( null === $out['choices'][ $key ] && preg_match( '/^k:([a-z0-9-]+):([a-z0-9_-]+):(.+)$/', $pair[1], $k ) ) {
+			$one = afoideli_moodboards_article( $lang, $pair[0], $k[3] );
+			if ( null !== $one && $one['choice']['id'] === $pair[1] ) {
+				$out['choices'][ $key ] = $one['choice'];
+			}
+			continue;
+		}
+		if ( null === $out['choices'][ $key ] && preg_match( '/^p:([a-z0-9-]+)(?::([a-z0-9-]+))?(?::(.+))?$/', $pair[1], $m ) ) {
+			$one = afoideli_moodboards_resolve( $lang, $m[1], isset( $m[2] ) && '' !== $m[2] ? $m[2] : null, isset( $m[3] ) && '' !== $m[3] ? $m[3] : null );
+			if ( null !== $one && $one['entry']['id'] === $pair[0] && $one['choice']['id'] === $pair[1] ) {
+				$out['choices'][ $key ] = $one['choice'];
+			}
+		}
+	}
 	return $out;
 }
 
@@ -425,6 +444,17 @@ function afoideli_moodboards_rest_lookup( $request ): WP_REST_Response {
 	return afoideli_moodboards_response( $answer, $answer['ready'] );
 }
 
+/** Answers GET /moodboards/selection: what a product page's selection places on a board (D-160). */
+function afoideli_moodboards_rest_selection( $request ): WP_REST_Response {
+	$answer = afoideli_moodboards_selection(
+		afoideli_moodboards_lang( $request ),
+		sanitize_key( (string) $request->get_param( 'product' ) ),
+		sanitize_key( (string) $request->get_param( 'collection' ) ),
+		mb_substr( (string) $request->get_param( 'sel' ), 0, 400, 'UTF-8' )
+	);
+	return afoideli_moodboards_response( $answer, $answer['ready'], $answer['found'] ? 200 : 404 );
+}
+
 /** Answers GET /moodboards/<collection>. */
 function afoideli_moodboards_rest_choices( $request ): WP_REST_Response {
 	$answer = afoideli_moodboards_choices( afoideli_moodboards_lang( $request ), (string) $request->get_param( 'collection' ), (int) $request->get_param( 'offset' ), (int) ( $request->get_param( 'limit' ) ?? AFOIDELI_MOODBOARDS_LIMIT ) );
@@ -465,6 +495,21 @@ function afoideli_moodboards_register_routes(): void {
 			'args'                => array(
 				'lang' => array( 'type' => 'string' ),
 				'ids'  => array( 'type' => 'string' ),
+			),
+		)
+	);
+	register_rest_route(
+		'afd/v1',
+		'/moodboards/selection',
+		array(
+			'methods'             => 'GET',
+			'callback'            => 'afoideli_moodboards_rest_selection',
+			'permission_callback' => '__return_true',
+			'args'                => array(
+				'lang'       => array( 'type' => 'string' ),
+				'product'    => array( 'type' => 'string' ),
+				'collection' => array( 'type' => 'string' ),
+				'sel'        => array( 'type' => 'string' ),
 			),
 		)
 	);

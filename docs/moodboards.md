@@ -69,6 +69,13 @@ A choice is an **exact configuration** only when the records prove one article (
 - the product has no format, or exactly one, whose code for that finish is printed (then the code is the
   configuration's).
 
+A sanitary product is the exception (D-164): its own page decides, as it saves and requests it. Inside WordPress the
+build and the selection route ask the theme (the filter `afoideli_moodboards_page_selection`, answered with the sanitary
+family's `afoideli_sanprod_enquiry_resolve()`): the parts are the page's palettes (the basin, the cabinet, the towel rail;
+a lacquered and a wooden cabinet are one part), a finish of a piece of one part is the exact product (`?fin=`), and the
+parts of a piece of several are exact together only when every part is chosen. A change to that family's rule changes
+no record, so it rebuilds the index with `wp afd moodboards build --force`, or with a new revision of the rule.
+
 Its answer carries `exact: true` and `ref: { product, finish, code }`: what a saved item, a list or a quote line will
 need. Every other choice is a **visual reference**: `exact: false`, `ref: null`. With no product reference it cannot
 become a list or quote line; the editor will say so before saving or requesting a quote (the UI pull request).

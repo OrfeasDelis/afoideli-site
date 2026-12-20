@@ -242,10 +242,11 @@
   const layerLabel = (layer) => {
     const parts = [layer.entry.brandName, layer.entry.name, layer.choice.model, layer.choice.component, layer.choice.label].filter(Boolean);
     const unique = parts.filter((part, i) => parts.indexOf(part) === i);
-    const kind = layer.retired ? words.retired : layer.choice.type === "collection-photo" ? words.photo : layer.choice.type === "illustration" ? words.illustration : layer.choice.exact ? words.exact : words.reference;
+    const kind = layer.retired ? words.retired : layer.choice.type === "collection-photo" ? words.photo : layer.choice.type === "illustration" ? words.illustration : isExact(layer) ? words.exact : words.reference;
     return `${unique.join(", ")} (${kind})`;
   };
-  const statusOf = (layer) => (layer.retired ? "retired" : layer.choice.exact ? "exact" : "reference");
+  const isExact = (layer) => !layer.retired && ((layer.choice.exact && layer.choice.ref) || comboWhole(layer, board().layers));
+  const statusOf = (layer) => (layer.retired ? "retired" : isExact(layer) ? "exact" : "reference");
   const aspectOf = (layer) => (layer.choice.image.width > 0 && layer.choice.image.height > 0 ? layer.choice.image.height / layer.choice.image.width : 1);
 
   function drawBoard(target, layers, live) {
@@ -346,7 +347,7 @@
     const layers = [...board().layers].sort((a, b) => b.z - a.z);
     for (const layer of layers) {
       const open = layer.id === selected;
-      const badge = h("span", { class: `mb-status mb-status--${statusOf(layer)}`, text: layer.retired ? words.retired : layer.choice.exact ? words.exact : layer.choice.labelled ? (layer.choice.type === "illustration" ? words.illustration : words.photo) : words.reference });
+      const badge = h("span", { class: `mb-status mb-status--${statusOf(layer)}`, text: layer.retired ? words.retired : isExact(layer) ? (layer.combo && !layer.choice.exact ? words.part : words.exact) : layer.choice.labelled ? (layer.choice.type === "illustration" ? words.illustration : words.photo) : words.reference });
       const row = h("li", { class: `mb-layer${open ? " is-open" : ""}`, "data-row": layer.id },
         h("button", { type: "button", class: "mb-layer-head", "aria-expanded": String(open), onclick: () => select(open ? null : layer.id, true) },
           h("span", { class: "mb-thumb" }, picture(layer.choice.image, "", "62px")),
@@ -376,7 +377,13 @@
     }
   }
 
-  const exactLayers = (layers) => layers.filter((layer) => layer.choice.exact && layer.choice.ref && !layer.retired);
+  /** Whether every part placed with this layer is still on the board and in the catalogue (D-162). */
+  const comboWhole = (layer, layers) => {
+    if (!layer.combo) return false;
+    const parts = layers.filter((other) => other.combo && other.combo.id === layer.combo.id);
+    return parts.length > 0 && parts.every((part) => !part.retired) && parts.length === parts[0].combo.parts;
+  };
+  const exactLayers = (layers) => layers.filter((layer) => !layer.retired && ((layer.choice.exact && layer.choice.ref) || comboWhole(layer, layers)));
   function drawScope() {
     const layers = board().layers;
     const exact = exactLayers(layers).length;
@@ -443,7 +450,7 @@
   function duplicate(id) {
     const source = layerOf(id);
     if (!source || board().layers.length >= store.MAX_LAYERS) return;
-    const copy = { ...JSON.parse(JSON.stringify(source)), id: store.uid(), pinned: false, x: source.x + 5, y: source.y + 5, z: Math.max(...board().layers.map((l) => l.z)) + 1 };
+    const copy = { ...JSON.parse(JSON.stringify(source)), id: store.uid(), pinned: false, combo: null, x: source.x + 5, y: source.y + 5, z: Math.max(...board().layers.map((l) => l.z)) + 1 };
     clampLayer(copy);
     commit((b) => b.layers.push(copy), fmt("added", boardName(state.active), copy.choice.label));
     select(copy.id);
@@ -498,6 +505,8 @@
         layer.choice = clean;
         layer.key = `${entry.id}|${clean.id}`;
         layer.retired = false;
+        // Another finish of a part is no longer the configuration it was placed with: its parts become references.
+        if (layer.combo) for (const other of b.layers) if (other.combo && other.combo.id === layer.combo.id) other.combo = null;
         layer.w = Math.min(100, Math.max(6, height / aspectOf(layer)));
         clampLayer(layer);
       }, fmt("replaced", clean.label));
@@ -877,6 +886,10 @@
   // ------------------------------------------------------------------------------------------------ the list and a quote
 
   function savedItem(layer) {
+    if (layer.combo && !(layer.choice.exact && layer.choice.ref)) {
+      const ref = layer.combo.ref;
+      return { id: ref.save, kind: "selection", name: ref.name, brand: layer.entry.brandName, href: ref.href, sel: layer.combo.sel || layer.entry.name, image: layer.choice.image.src };
+    }
     const ref = layer.choice.ref;
     return {
       id: ref.save,
@@ -896,6 +909,7 @@
     for (const layer of exactLayers(board().layers)) {
       const item = savedItem(layer);
       if (!listStore.has(item.id)) {
+        // The parts of one product are one item: the first part adds it.
         listStore.add(item);
         added++;
       }

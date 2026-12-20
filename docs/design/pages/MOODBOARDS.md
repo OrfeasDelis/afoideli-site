@@ -77,8 +77,14 @@ rule's revision rises to 2.
   dialog closes.
 - **Pointer and touch.** Drag a layer; drag the corner handle of the selected layer to resize it in proportion.
 - **Reduced motion.** No transition or smooth scroll.
-- **Add to board from other pages** (pull request 3): `AFD.moodboards.add({ entry, choice }, { board })` from
-  `assets/js/moodboards-store.js`, documented at its top.
+- **Add to board from the product pages** (D-161 to D-163): on a tile product sheet, a tile collection's chosen
+  article, a tap product and a sanitary product, «Προσθήκη σε σύνθεση» / «Add to board» sits with the page's own
+  actions (`assets/js/moodboards-add.js`, loaded on those families' pages by this family's file; nothing of theirs
+  changes). It opens a small panel: first what the current choice is (an exact product; the parts of one product; a
+  visual reference, and why), then «Στη σύνθεση Α / Β», then «Δείτε τη σύνθεση». The current choice is the page's own
+  address (D-126), read against the product's record by `GET /wp-json/afd/v1/moodboards/selection`. Without script the
+  action is absent. A brand profile's collection preview will call `AFD.moodboards.add({ entry, choice }, { board })`
+  the same way when the brand family is built.
 
 ## Assets and documents
 

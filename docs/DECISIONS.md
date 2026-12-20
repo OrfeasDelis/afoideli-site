@@ -82,6 +82,56 @@ the invitation drawn as the design's text link, and the tab order left as the de
 Not part of this decision: the `brand` profile family (design #77), which is built next, and the v2 frame the
 directory will be drawn inside (D-131, #84).
 
+## D-164 · 2026-12-20 · A sanitary product's selection on a board is what its page saves
+
+**Awaiting the owner.** Replaces, for sanitary products, D-162's reading of a part as one group of finishes. A review
+found the board and the page disagreeing (D-126): an Itaca washbasin with its cabinet in lacquer, fully chosen, was
+saved whole by the page and called «not every part chosen» by the board, because the cabinet's lacquered and wooden
+finishes are two groups of one part; and an Itaca WC in one finish, saved by the page as the product, was a visual
+reference on the board. The board now asks the sanitary family itself: its enquiry's resolution of the address
+(`afoideli_sanprod_enquiry_resolve()`, the function the saved list and the enquiry read an item with) decides whether a
+selection is whole or partial, and the parts are the page's palettes (the basin, the cabinet, the towel rail), so the
+alternative finishes of one part are one part. A whole selection of one part is one exact product; of several parts,
+components of one, saved and quoted as the page's own item (its id and address as the page writes them); a partial
+one, visual references. The index's own choices of a sanitary product (the board's picker, and a placed choice read again
+on a later visit) are built by the same answer, so a WC in one finish stays the exact product after a reload. The
+plugin asks through the filter `afoideli_moodboards_page_selection`; the rule's revision is 6. Other families keep D-142
+and D-163.
+
+## D-163 · 2026-12-20 · A product page's choice is read from its record, on the server
+
+**Awaiting the owner.** «Add to board» sends the product's id (a tile collection's id) and the page's own selection
+(its address's query: `?cod=`, `?fin=`, one key per part) to `GET /wp-json/afd/v1/moodboards/selection`, which reads
+them against the product's record and answers the index's choices with their pictures. An article code places that
+article, exact, with its code; a finish places that finish, exact by D-142; a finish the index holds no picture for is
+not placed. A saved choice placed this way that the index stores under another id (an article by its code, one sample of
+several formats) is checked again on later visits by the same reading (`p:<product>:<finish>[:<code>]`), never replaced.
+No board, layer or position is sent.
+
+## D-162 · 2026-12-20 · The parts of one product on a board
+
+**Awaiting the owner.** The owner's brief, section 5, point 4: sanitary and furniture parts that are independently
+configurable go as «separate layers belonging to one product». A product whose finishes form several groups (a basin
+and its cabinet, a shelf and its towel rail) is placed as one layer per chosen part, each the index's component choice.
+The parts are one exact configuration together only when every group has a documented finish chosen, which is the
+selection the product's page itself saves as one item: the board then saves and quotes them as that one item (its id
+and address as the page writes them) and marks each layer «Part of an exact product». A part missing, a part removed
+or retired, or another finish given to one part: every part is a visual reference.
+
+## D-161 · 2026-12-20 · «Add to board» on the product pages
+
+The owner's brief, section 5, point 4: “Allow a visitor to add the current choice from a product page or a brand's
+collection preview directly to either board.” Built for the tile product sheet, a tile collection's chosen article,
+the tap product and the sanitary product, as the frame proposal's product view shows it (#76): «Προσθήκη σε σύνθεση» /
+«Add to board» with the page's Save and Request actions, then the board, then «Δείτε τη σύνθεση» / «View board». The
+build's choices, **awaiting the owner**: the action is drawn by its own script and sheet, which the Moodboards family
+loads on those pages, so no file of the four locked families changes and no lock is pinned again; it says before
+adding whether the choice is an exact product, the parts of one, or a visual reference; without script it is absent
+(the page's own Save and Request stay). A tile collection's article (one of the collection's own formats: its colour,
+surface and code) is saved from the board as the collection page saves it (`<collection>-<code>`,
+`/collections/…?col=…&sur=…&cod=…`), on that colour's sample; a product's article as its product page saves it. The brand profile's preview
+waits for the brand family: it will call `AFD.moodboards.add()` (documented in `assets/js/moodboards-store.js`).
+
 ## D-160 · 2026-12-20 · No size and no article code in the boards' words
 
 The owner's brief, section 5, point 2: “Hide dimensions, codes, duplicate formats and special pieces such as gradone.”
@@ -682,6 +732,7 @@ at 19:32 Athens time: "c) whatever you think is best". This entry is the first p
 **Awaiting the owner:** the rules of point 1 as written; the panel's two groups («Επιφάνειες & εξοπλισμός», «Μπάνιο &
 θέρμανση»), which `core.js` still draws from its own two lists, untouched (moving them into `navigation.json` is his to
 ask); the route rather than printing the menu in every page (point 4).
+
 ## D-118 · 2026-12-18 · The search finds no showroom; the rest approved as built, and its lock pinned
 
 **Decided by the owner**, on the round of 18 December 2026. His brief for the round: "Three pieces, chosen from the
@@ -753,6 +804,7 @@ touches no pinned file. The session's choices below are **awaiting the owner**: 
    fixtures that nothing imports (left from the Next.js build) are removed, and `npx tsc --noEmit` is clean. `public/`
    and the theme's `assets/img/` keep the same 34 pictures, on purpose: the content check reads the first, WordPress
    serves the second; a test now holds them identical. `README.md` points to `docs/STATE.md` for the status.
+
 ## D-116 · 2026-12-18 · The site search answers from the records, on the server
 
 **Decided by the owner**, on the audit of 17 December 2026, which found that the search read a static document of 154
@@ -841,6 +893,7 @@ Every lock is pinned again on this entry, its files changed: `tile-collection` (
 `product-sheet`, `tap-category`, `tap-collection`, `tap-product`, `tile-category`, `sanitary-category`,
 `sanitary-collection` and `sanitary-product`. A lock pinned more than once on it was pinned at each step of the work,
 each step proved on the corpus.
+
 ## D-114 · 2026-12-18 · Claude's rules are enforced, not only written; the state a session reads stays short
 
 **Decided by the owner.** He shared Anthropic's article "Rethinking Claude Code best practices" (16 December 2026)
@@ -1192,6 +1245,7 @@ baths." The lock is pinned again on this entry as version 2.
    A collection with no product on a sub-category's page (none today) shows in its list until a filter is chosen; on
    `main` the script hid it on load. (g) The search field's example reads the products the page prints: on a later page
    of the products it may name another code.
+
 ## D-106 · 2026-12-16 · The taps category reads the listing tables: a bounded first HTML, the same page
 
 **Decided by the owner (D-103), built on the branch `perf/tap-category-listing`; awaiting the owner where marked.**
@@ -2419,6 +2473,7 @@ model's designer and its built-in part show today on Nostromo's hand-kept record
 later shows neither. Whether the digest should learn them is asked of him (`docs/STATE.md`, open questions).
 
 **Who.** The owner, by his merge. How the merge was read, and the correction of the draft, are the lock session's.
+
 ## D-057 · 2026-12-14 · The preview link also imports two tap collections
 
 **Decided.** `blueprint.json` imports `fantini-nostromo`, the tap collection's pilot, and `treemme-aurelia`, the tap
@@ -2581,6 +2636,7 @@ had no designed page in the pack. Its page shows its models as every tap collect
 
 **Who.** The owner chose the design and asked for the build. The reading and the build are the session's, **awaiting
 the owner**.
+
 ## D-047 · 2026-12-14 · The tile product sheet is approved as built, and is locked
 
 **Decided.** The product sheet for tile products is approved as it was built: pull request #23, "Product sheet: built
