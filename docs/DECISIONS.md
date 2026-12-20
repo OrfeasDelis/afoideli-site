@@ -33,6 +33,33 @@ the suite among its tests but does not pin it (`docs/locks/search.json`, `pins`)
 
 If the owner wants brands found by their name alone, that is a change to the search (D-116), not to this test.
 
+## D-130 · 2026-12-19 · The brand directory is built from its merged design, on the shared listing system
+
+**Awaiting the owner.** The owner approved the v2 brief's assignments (“Site design: shared frame, navigation,
+homepage, brand directory and profiles”) and merged the directory's design (#75). The build, on `build/brands`,
+leaves the pack's `/brands` page for the family `brands` (`docs/design/pages/BRANDS.md`, draft lock
+`docs/locks/brands.md`). The choices the design did not make, made by the build:
+
+1. **A list of every category.** The directory belongs to no one category, so its mapping and its lock name
+   `listing.category` `"all"`, page type `list`. `npm run locks:check` accepted only a category of the taxonomy; it now
+   accepts `"all"` for a `list` and for nothing else (`scripts/lib/locks/listing.ts`, with a test). No other check
+   changed.
+2. **The maker's categories are derived** from its published collections and its published products of no
+   collection, in the language. The pack's saved directory held hand-written ones (Inda under shower enclosures and
+   bathroom furniture; Ceràmica Ferrés under sunbreaks); no record holds them, so they are not carried.
+3. **The maker's picture is derived**: `brand.media.card` where cleared, else its first published collection's
+   cleared hero, else card. The proposal's editorial photo choices are not in any record; the owner can hold one in
+   the brand record's `media.card`. The design's per-photograph crops in CSS are not carried (a template names no
+   record): the crop is the picture's own `position`.
+4. **The opening picture** is the first entry of the page with a picture (alphabetical), not the proposal's Cielo.
+5. **The three names without a record** (Quadro, Nicolazzi, Ceràmica Ferrés, `navigation.json → home.brands`) are
+   plain text, without categories, in the alphabet while the list is one page, after it on the first page otherwise.
+6. **A plain link to the next page** «Περισσότερα brands» / «More brands» under a list longer than 24; a selection
+   over a longer list is answered by the listing route. Today 22 brands fit on one page.
+7. **Title and description** keep the pack's title and its existing `site.brandsPage.deck` sentence.
+8. **The category choices are in the first HTML** (at most 60; 13 today), as the design shows them and as the taps
+   category prints its makers: the categories are the taxonomy's short, fixed list, not a growing one.
+
 ## D-127 · 2026-12-19 · Build catalogue listings in WordPress Playground
 
 The owner reported a failed SensiTerre import and asked to “put the fix in a separate PR against main”.
