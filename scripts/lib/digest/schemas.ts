@@ -180,6 +180,8 @@ const Picture = z.strictObject({
   position: Position.optional(),
   fixes: z.array(Fix).default([]),
   caption: z.enum(["rows", "none"]).default("rows"),
+  /** The photographer or studio, as the maker credits the picture (D-194): written to the picture's `credit`. */
+  credit: NonEmpty.optional(),
   /**
    * What the picture shows, named as collected.json prints it («83.10 KOREN»), with the proof that ties the picture to it:
    * the picture's caption, the same in both languages.
@@ -484,6 +486,38 @@ export const SiteSidecarSchema = z.strictObject({
        * another row («WITHIN WALLS»); the note, saying which pages print what, goes to the record's unknown.
        */
       fixes: z.array(z.strictObject({ value: NonEmpty, printed: NonEmpty, use: NonEmpty, note: NonEmpty })).default([]),
+    })
+    .optional(),
+  /**
+   * Shading collections (D-194). `finishSettings`: Afoi Deli's choice of the photograph of the collection that shows a
+   * product in a finish, beside the product itself: the product by its printed code (else name), the finish by its
+   * printed name, the picture by its slot ("card", "hero", "wide" or a position of `media.gallery`). `patterns`: a heading
+   * and a short text saying what the maker's laying scheme shows, with one or two such pictures. `packing`: the maker's
+   * packing table, its columns' labels and each row's cells as printed (figures, units and decimal marks unchanged).
+   * Each is written to the collection record as given; integrity rule 3 holds the references.
+   */
+  finishSettings: z
+    .array(
+      z.strictObject({
+        product: NonEmpty,
+        finish: NonEmpty,
+        picture: z.union([z.enum(["card", "hero", "wide"]), z.number().int().nonnegative()]),
+      }),
+    )
+    .min(1, { error: "names at least one setting, or is left out" })
+    .optional(),
+  patterns: z
+    .strictObject({
+      title: Copy,
+      body: Copy,
+      pictures: z.array(z.union([z.enum(["card", "hero", "wide"]), z.number().int().nonnegative()])).min(1).max(2),
+    })
+    .optional(),
+  packing: z
+    .strictObject({
+      source: Copy,
+      columns: z.array(z.strictObject({ key: NonEmpty, label: Copy })).min(1, { error: "names at least one column" }),
+      rows: z.array(z.record(z.string(), NonEmpty)).min(1, { error: "prints at least one row" }),
     })
     .optional(),
   /**

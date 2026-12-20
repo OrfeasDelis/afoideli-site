@@ -14,7 +14,8 @@ import { checkLeftOut } from "./leftout.ts";
 import { checkUnnamed, leftOutProducts, withoutLeftOut } from "./left-out-products.ts";
 import { mapMedia, uniqueJobs, type PictureJob } from "./media.ts";
 import { relativePaths } from "./paths.ts";
-import { mapProducts, requestDownload } from "./products.ts";
+import { mapProducts, productSlug, requestDownload } from "./products.ts";
+import { mapShading } from "./shading.ts";
 import { checkOptionNames, decorFacts, mapApplications, mapRange, optionNamesNote, printedFinishesDocument, sizeFact } from "./range.ts";
 import { refuse } from "./schemas.ts";
 import { checkSizeWords, sizeWordsNote } from "./size-words.ts";
@@ -416,6 +417,12 @@ export function digestCollection(input: DigestInput): Digest {
     ...wordsNote("the key facts give", [...new Set(keyFacts.flatMap((fact) => fact.words))]),
   ];
   const designer = collected.collection.designer ?? null;
+  const shownMedia = tieShownCodes(ctx, media.media, range.formats, allProducts);
+  const printed = collected.products.flatMap((entry) => {
+    const record = allProducts.find((product) => product.slug === productSlug(ctx, entry));
+    return record === undefined ? [] : [{ record, code: entry.code ?? null, name: entry.name }];
+  });
+  const shading = mapShading(ctx, shownMedia, printed);
   const collection: SiteCollection = {
     id: site.slug,
     slug: site.slug,
@@ -443,11 +450,12 @@ export function digestCollection(input: DigestInput): Digest {
     applications,
     thickness: [...range.thickness],
     formatGroups: [...site.formatGroups],
-    media: tieShownCodes(ctx, media.media, range.formats, allProducts),
+    media: shownMedia,
     ...(technical === undefined ? {} : { technical: technical.table }),
     ...(configurations === undefined ? {} : { configurations: configurations.table }),
     ...(codes === undefined ? {} : { codes }),
     ...(charts.charts === undefined ? {} : { charts: [...charts.charts] }),
+    ...shading,
     downloads: downloads(ctx),
     enquiry: { types: [...site.enquiry] },
   };

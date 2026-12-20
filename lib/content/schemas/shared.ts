@@ -127,6 +127,8 @@ export const ImageRef = z
     rights: z.enum(IMAGE_RIGHTS),
     /** Who cleared the rights, and when; required with, and only with, cleared. */
     rightsSource: NonEmpty.optional(),
+    /** The photographer or studio, as the maker credits the picture (D-194); left out where no source credits it. */
+    credit: NonEmpty.optional(),
     shown: z.array(ShownRow).optional(),
   })
   .superRefine((image, ctx) => {
