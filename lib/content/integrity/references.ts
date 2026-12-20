@@ -118,24 +118,6 @@ function checkProductSubs(content: ContentSet, index: ContentIndex, categories: 
   });
 }
 
-/**
- * A collection's featured model (D-182): a product of this collection, in one of its own finishes.
- */
-function checkFeatured(content: ContentSet, index: ContentIndex): Problem[] {
-  return content.entities.collection.flatMap(({ file, data }) => {
-    const featured = data.featured;
-    if (featured === undefined) return [];
-    const product = index.entities.product.get(featured.product) as Product | undefined;
-    if (product === undefined || product.collection !== data.id) {
-      return [problem(file, ["featured", "product"], "rule-2", `"${featured.product}" is not a product of this collection`)];
-    }
-    if (!product.finishes.some((finish) => finish.id === featured.finish)) {
-      return [problem(file, ["featured", "finish"], "rule-2", `"${featured.finish}" is not a finish of "${featured.product}"`)];
-    }
-    return [];
-  });
-}
-
 export function checkReferences(content: ContentSet, entries: readonly RecordEntry[], index: ContentIndex): Problem[] {
   const categories = content.categories?.data ?? null;
   return [
@@ -144,6 +126,5 @@ export function checkReferences(content: ContentSet, entries: readonly RecordEnt
     ...content.entities.collection.flatMap(({ file, data }) => checkCategory(file, data, categories)),
     ...content.entities.product.flatMap(({ file, data }) => checkCategory(file, data, categories)),
     ...checkProductSubs(content, index, categories),
-    ...checkFeatured(content, index),
   ];
 }
