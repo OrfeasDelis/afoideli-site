@@ -81,6 +81,7 @@ foreach ( $afoideli_brand_m['rooms'] as $afoideli_brand_i => $afoideli_brand_roo
 <?php endforeach; ?>
 			</div>
 <?php endif; ?>
+<?php if ( $afoideli_brand_m['total'] > 8 || array() !== $afoideli_brand_m['looks'] ) : // The design hides the search up to eight collections. ?>
 			<div class="maker-filters" hidden>
 				<div class="maker-find">
 					<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75"/><path d="M13 13l4.25 4.25"/></svg>
@@ -100,10 +101,13 @@ foreach ( $afoideli_brand_m['rooms'] as $afoideli_brand_i => $afoideli_brand_roo
 				</label>
 <?php endif; ?>
 			</div>
+<?php endif; ?>
+<?php if ( $afoideli_brand_m['total'] > 2 ) : // And the index switch up to two. ?>
 			<div class="maker-views" role="radiogroup" aria-label="<?php echo esc_attr( $afoideli_brand_l['views'] ); ?>" hidden>
 				<button type="button" value="gallery" role="radio" aria-checked="true" aria-label="<?php echo esc_attr( $afoideli_brand_l['gallery'] ); ?>" title="<?php echo esc_attr( $afoideli_brand_l['gallery'] ); ?>"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path stroke="none" fill="currentColor" d="M2 2h6.5v6.5H2zm9.5 0H18v6.5h-6.5zM2 11.5h6.5V18H2zm9.5 0H18V18h-6.5z"/></svg></button>
 				<button type="button" value="index" role="radio" aria-checked="false" aria-label="<?php echo esc_attr( $afoideli_brand_l['index'] ); ?>" title="<?php echo esc_attr( $afoideli_brand_l['index'] ); ?>"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 4h16M2 10h16M2 16h16"/></svg></button>
 			</div>
+<?php endif; ?>
 		</div>
 		<div class="ad-sr" role="status" data-label="<?php echo esc_attr( $afoideli_brand_l['collections'] ); ?>"></div>
 		<ul class="maker-range" id="range-list">

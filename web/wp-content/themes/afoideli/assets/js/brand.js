@@ -268,8 +268,10 @@
     });
   }
   function clearSearch() {
-    input.value = "";
-    input.focus();
+    if (input) {
+      input.value = "";
+      input.focus();
+    }
     update();
   }
   if (erase) erase.addEventListener("click", clearSearch);
