@@ -685,6 +685,11 @@ export const SiteSidecarSchema = z.strictObject({
    */
   thickness: z.strictObject({ use: NonEmpty, note: NonEmpty }).optional(),
   enquiry: z.array(z.enum(ENQUIRY_TYPES)).min(1, { error: "names at least one request type" }),
+  /**
+   * The model and finish the collection's page opens its finish study on (D-182): Afoi Deli's choice, by the product's
+   * id and the finish's id. Written to the record's `featured`; content:check holds both.
+   */
+  featured: z.strictObject({ product: NonEmpty, finish: NonEmpty }).optional(),
   unknown: z.array(NonEmpty).default([]),
   flags: z.array(NonEmpty).default([]),
   /** For the person who keeps the sidecar: never written to the record. */

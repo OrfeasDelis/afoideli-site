@@ -1870,6 +1870,24 @@
       ],
       "additionalProperties": false
     },
+    "featured": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "type": "string",
+          "minLength": 1
+        },
+        "finish": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "product",
+        "finish"
+      ],
+      "additionalProperties": false
+    },
     "technical": {
       "type": "object",
       "properties": {

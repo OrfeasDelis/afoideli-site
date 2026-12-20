@@ -444,6 +444,7 @@ export function digestCollection(input: DigestInput): Digest {
     thickness: [...range.thickness],
     formatGroups: [...site.formatGroups],
     media: tieShownCodes(ctx, media.media, range.formats, allProducts),
+    ...(site.featured === undefined ? {} : { featured: { ...site.featured } }),
     ...(technical === undefined ? {} : { technical: technical.table }),
     ...(configurations === undefined ? {} : { configurations: configurations.table }),
     ...(codes === undefined ? {} : { codes }),

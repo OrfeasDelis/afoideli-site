@@ -147,6 +147,12 @@ export const CollectionSchema = z.strictObject({
     gallery: z.array(ImageRef).min(1, { error: "holds at least one photograph, or is left out" }).optional(),
   }),
   editorial: EditorialBlock.optional(),
+  /**
+   * The model and finish a collection's page opens its finish study on (D-182): Afoi Deli's choice, written in the
+   * sidecar, never the maker's. `product` is a product of this collection and `finish` one of that product's finishes
+   * (integrity rule 2). Left out, the page shows the collection's finishes without a featured model.
+   */
+  featured: z.strictObject({ product: z.string().min(1), finish: z.string().min(1) }).optional(),
   technical: TechTable.optional(),
   configurations: ConfigurationTable.optional(),
   codes: CodeList.optional(),
