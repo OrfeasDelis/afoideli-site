@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Tile collection page",
   "state": "locked",
-  "version": 14,
+  "version": 15,
   "lockedOn": "2026-12-13",
-  "decision": "D-126",
+  "decision": "D-180",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -210,29 +210,35 @@
     "type": "collection",
     "initial": [
       "the head tags and structured data",
-      "the trail, the heading, the maker and the save +",
+      "the trail, the maker and the heading",
       "the room gallery",
+      "the page links with the question about the collection",
       "the facts and the downloads",
       "the range: every colour, surface and size of the record, with its codes, the address's selection chosen",
       "every product of the collection as a card, each read from its record",
+      "the board dialog, closed",
       "the request band"
     ],
-    "onDemand": [],
+    "onDemand": [
+      "the Moodboards selection route, when the visitor opens Add to board"
+    ],
     "tests": [
       "tests/wp/corpus.mjs",
       "tests/content/integrity.test.ts",
       "tests/browser/shortlist.mjs",
       "tests/browser/enquiries.mjs",
-      "tests/browser/selection-flow.mjs"
+      "tests/browser/selection-flow.mjs",
+      "tests/wp/suites/tile-collection.mjs",
+      "tests/browser/moodboards-add.mjs"
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "fdfe6a71f62a564c1b80c53f6024de195e583fce29a96d273689e660bab74a6c",
-    "docs/design/pages/TILE_COLLECTION.md": "df10afcdf3349338cef8b11fbc22065883cab31f8e8d20e72b1bdca195c14fe4",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "014f35d55d9ccaae8d6f8fb51e98b07ce85f19a24fb3302eb8f4e24cab280ef1",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "3098475e4b1352405c8328c9134673948dde7a72d08700264f4a52a9ec32aa92",
-    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "915bfc85e7c0f3eacb28645cf2e046226ecc320d7c6339244ba79ef29f29f55d",
-    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "5bc26f724a101766b2cfdc8d9154bce22f86a7cbceac7d1917425aa457f79781",
+    "docs/locks/tile-collection.md": "6aa97688028537e3646413aa4ce5c654670652dc77e09028d068da507a7781a9",
+    "docs/design/pages/TILE_COLLECTION.md": "4fba848bea3905c9510774bc138caf3eb63956064180951b8df26aacc790f883",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "974b15c2dc44b8bd028c9297fa95d99201a2f74105763d3adee40b013aac757a",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "13b36704fe7c75ac8405d30d3e32fa0cdb266f55d73703e939777148e3180d32",
+    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "9c72eca1d159760bc5236fd912cc8aa309b90a067fb1a6c1ca3fadc7473dc573",
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "f6f9bacc25d7116dd20d4b2db6f0dcc25e9947b82b64b19fc78d1559ec0c258c",
     "web/wp-content/themes/afoideli/inc/family.php": "9921108b9faf74420d0d04c89cc84d94ccd9203f9cea6196037b86253e9c1fbc",
     "web/wp-content/themes/afoideli/inc/pictures.php": "4eae4e219d28e3907058543117bfc932a22cdf54a7604bb1b274c8a317501354",
     "web/wp-content/themes/afoideli/inc/pictures.json": "2e3164f9a87e158c5fff88cfcc1e23c347d854494759802761d6519ab9f49203"
@@ -321,6 +327,12 @@
       "date": "2026-12-19",
       "decision": "D-126",
       "note": "Save the original colour swatch URL separately from the article photo"
+    },
+    {
+      "version": 15,
+      "date": "2026-12-20",
+      "decision": "D-180",
+      "note": "v2 build of pull request #103: opener text then room, static page links with the collection question, palette filter, tile picture in proportion or close-up with Add to board on the Moodboards selection route, surface first and six rows around the choice; data and what to collect unchanged; awaiting the owner's approval of the build"
     }
   ]
 }

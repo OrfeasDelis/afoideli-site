@@ -9,7 +9,7 @@ designed and built on Florim SensiTerre.
 | Records | Collection records with `category: tiles` (148 on 13 December 2026), and the product records whose `collection` is one of them, for their cards |
 | Pilot | Florim SensiTerre, `florim-sensiterre` |
 | Specification | `docs/design/pages/TILE_COLLECTION.md` |
-| Approved | The design: pull request #10, merged 13 December 2026, "I'd go with gpt's approach. So go with that" (D-027). The build: pull request #12, merged by the owner on 13 December 2026 at 21:06 Athens time; his words, "Ok i merged the last pull request" (D-037). Changed: the tile picture follows the selection on every screen, his words "When selecting grana/rigatini etc i need the photos to also switch" (D-038), pull request #15 |
+| Approved | The design: pull request #10, merged 13 December 2026, "I'd go with gpt's approach. So go with that" (D-027). The build: pull request #12, merged by the owner on 13 December 2026 at 21:06 Athens time; his words, "Ok i merged the last pull request" (D-037). Changed: the tile picture follows the selection on every screen, his words "When selecting grana/rigatini etc i need the photos to also switch" (D-038), pull request #15. Redesigned in v2: the design, pull request #103, merged 20 December 2026, built in pull request `tile-collection-v2-build` (D-180); his approval of that build is recorded after his merge |
 
 **What rests on his merge, not on his words.** Pull request #12 left these points to him and said that the build does
 what it describes until he says otherwise. He merged it without answering them, so his merge approved them as built.
@@ -137,6 +137,10 @@ this family also:
 
 ## 2. How the page is laid out
 
+**v2 (D-180).** The layout below is the v2 design of pull request #103. Where an update further down (D-122 to D-125)
+says otherwise, v2 holds: the question about the collection stands in the page links (page context only: no Save
+plus, no attachment), Add to board sits under the tile picture, the actions row is `.tc-actions` under the size rows.
+
 **Product choices (D-125).** Keep the opener to the description and labelled facts. Omit free-text fact notes and collection actions.
 Keep the technical tables. Mark the chosen article in its row and announce the change. Omit the repeated
 selection line and the general advice below the actions. Keep requests specific to an article, product or file.
@@ -179,13 +183,13 @@ Phone: the proposal's layout at 390 px. Wide screen: from 1,051 px.
 
 | Order | Section | Shows when | When it does not show | On a phone | On a wide screen |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Breadcrumb: Αρχική › category › sub-category › name | Always | No `sub`: the trail goes from the category to the name | The shorter trail with «…», above the photographs | The whole trail |
-| 2 | Opener: room gallery and introduction (maker, the one `h1`, one sentence and labelled facts) | Always | No picture: «Εικόνα σε αναμονή» in the photograph's place. One picture: no count and no arrows. No fact row: no facts list | Photographs first, then the introduction. Swipe or arrows | Photographs and introduction side by side |
-| 3 | Page links, «Σε αυτή τη σελίδα» | Two or more links remain | Each link goes with its section | The row scrolls sideways | One row |
-| 4 | Colours and textures (`#range`) | At least one colour | Left out, with its link. One colour: shown plainly | Three slabs across; the tile picture under them, then the chosen colour's heading and its textures (D-038) | Six slabs across; the tile picture beside the tables |
-| 5 | Sizes and codes (`#sizes`) | `formats` has a row | The tables, the comparison and the selection are left out | The one-colour view; the comparison scrolls inside a labelled region, the size column pinned | Beside the tile picture |
+| 1 | Breadcrumb: Αρχική › category › sub-category › name, in the opener's text column | Always | No `sub`: the trail goes from the category to the name | The shorter trail with «…», above the name | The whole trail, above the name |
+| 2 | Opener: maker and the one `h1`, room gallery, one sentence, labelled facts | Always | No picture: «Εικόνα σε αναμονή». One picture: no count and no arrows. No fact row: no facts list | Name, room, sentence, facts. Swipe or arrows; count before the arrows | Text 5 : room 7 from 761 px |
+| 3 | Page links, «Σε αυτή τη σελίδα», and «Ρωτήστε για τη συλλογή» | Always (the question stands alone where no section link remains) | Each link goes with its section | The row wraps; with four links the question takes its own line | One row, the question at its end |
+| 4 | Colours and textures (`#range`): the chosen colour's `h3`, the palette (a name filter above eight), the textures, the tile picture with Proportions · Close-up and Add to board | At least one colour | Left out, with its link. One colour: shown plainly | Name, palette, the tile picture full width, textures | Picture 5 : controls 7, then halves from 1,051 px, the picture kept in view |
+| 5 | Sizes and codes (`#sizes`): the surface, six rows around the choice, All sizes, Compare beside the heading, the actions | `formats` has a row | The tables, the comparison, the surface and the selection are left out; the picture shows the whole piece | The one-colour view; the comparison scrolls inside a labelled region, the size column pinned | Under the colour controls |
 | 6 | Products (`#products`) | At least one product | Left out, with its link | Two cards across | Four cards across |
-| 7 | Technical data and files (`#documents`) | `technical` or `downloads` | Left out, with its link | The property column pinned; the table scrolls inside a labelled region | The same |
+| 7 | Technical data and files (`#documents`) | `technical` or `downloads` | Left out, with its link | Heading, disclosure, files | Heading 5 : files 7; the open table takes the full width |
 | 8 | Showrooms | Always | – | Under the technical section | Under the technical section |
 | 9 | The request band (`#enquiry`) | Always | – | The theme's | The theme's |
 
@@ -196,15 +200,16 @@ full: every colour, texture, size row and code is in the HTML, and the disclosur
 
 | Element | Frame or grid | Token or rule of `docs/rules/design.md` |
 | --- | --- | --- |
-| Opener | One column; two from 761 px (1.25 : 1); 7.5 : 4.5 from 1,051 px, at most the page width | `layout-max-width` (1,560 px) |
-| Room gallery | 3:2 on phones and from 1,051 px; 4:5 from 761 to 1,050 px; one photograph per frame, side by side | `aspect-editorial`, `aspect-gallery` |
+| Opener | One column; two from 761 px, 5 : 7, the room centred | `layout-max-width` (1,560 px) |
+| Room gallery | 3:2 on phones and from 1,051 px; 4:5 from 761 to 1,050 px; one photograph per frame; no corner mark | `aspect-editorial`, `aspect-gallery` |
 | Viewer | The whole screen; the photograph whole inside it | – |
-| Base-colour slab | 4:5; three across, six from 761 px | `aspect-collection-card`; "collection pages by family draw colours as 4:5 slabs" |
-| Texture swatch | Round; 44 px, 64 px from 761 px | `aspect-swatch`, `size-touch`, `size-swatch-lg`; "round finish swatches" |
-| Tile picture | 4:5, cover. Below 761 px the content's width and at most `50svh` tall (flatter than 4:5 where that is less), `--s-row` above the colour's heading, not kept in view (D-038); beside the tables from 761 px (3 : 5, then 5 : 7 from 1,051 px), kept in view. Hidden in the comparison. While a new picture loads its frame shows its ground; it appears over `duration-base`, at once under reduced motion | `aspect-collection-card`, `--s-row`, `duration-base`, `easing-standard` |
-| Size tables | Rows at least 44 px high; each table scrolls inside its region | `size-touch` |
+| Base-colour slab | 4:5; a flexible grid on phones, four across from 761 px, six (at most 80 px) from 1,051 px; above eight, a scrolling grid of 80 px slabs | `aspect-collection-card` |
+| Texture swatch | Round; 44 px, 52 px from 761 px | `aspect-swatch`, `size-touch` |
+| Tile picture | A panel `clamp(240px, 37svh, 390px)` tall on a phone, full width; from 761 px beside the controls, kept in view, as tall as the controls or the screen. «Αναλογίες»: the swatch cropped around its centre to the chosen size's printed proportion, with an edge shadow; «Κοντινό»: the material close. No sizes: the whole piece, contained, taller panel. Hidden in the comparison | `--photo-height`, `duration-base` |
+| Size tables | Rows at least 44 px high; each table scrolls inside its region; six rows around the choice until «Όλα τα μεγέθη» | `size-touch` |
 | Product cards | Square picture; two across, four from 1,051 px | `aspect-*` 1:1 for model cards |
-| Technical table | At least 64 rem wide; the property column pinned | – |
+| Technical table | At least 64 rem wide; the property column pinned; the full width when open | – |
+| Board dialog | At most 29 rem wide, the picture 80 px, boards A and B side by side | – |
 
 ### What may differ between two pages of the family
 
@@ -213,6 +218,10 @@ full: every colour, texture, size row and code is in the HTML, and the disclosur
 | The palette grouped by base colour, the tables split by texture | Every colour has `base` and `texture` | Grouped, or one row of colours and one table |
 | Surface groups in the tables | `surfaces[]` empty or not | Groups, or one group without a heading |
 | The selection the page opens on | The first photograph's first `shown[]` row with a `code` and no `ref` | That article, or the first code in reading order |
+| The colour filter | More than eight colours | Shown, with the scrolling grid; or not |
+| Proportions · Close-up | The chosen size is two explicit dimensions | Shown; or the close-up only |
+| The surface choice | `surfaces[]` | A choice; a lone surface as text; none |
+| Add to board's answer | The Moodboards selection route (D-160) | An exact article, or a visual reference said before adding |
 | The selected article's action | `enquiry.types` holds `samples` | «Ζητήστε δείγματα», or «Αίτημα» |
 | A colour's state | `colours[].status` | Plain; «Δεν διατίθεται», crossed out; «Κατόπιν ερωτήματος» |
 | A row's badge and note, the legend | `formats` rows' `label`, `note`; `formatLegend` | Shown, or not |
@@ -339,11 +348,14 @@ measured in Chrome at 390, 768 and 1440 px on `/collections/florim-sensiterre/` 
 
 | Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
 | --- | --- | --- |
-| The gallery's photograph (`.tc-photo`); the head's preload | 390 / 427 / 900 | `(max-width: 760px) 100vw, (max-width: 1050px) 56vw, (max-width: 1560px) 62.5vw, 975px` |
-| A colour's slab (`.tc-cut`), a swatch | 111 / 111 / 209 | `(max-width: 760px) calc(32.5vw - 16px), (max-width: 1560px) 14.5vw, 226px` |
-| The tile picture (`.tc-sample`), its article's own or its colour's swatch | 354 / 262 / 546 | `(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 34.2vw, (max-width: 1560px) 38vw, 590px` |
-| A texture's round (`.tc-round`), a swatch | 44 / 64 / 64 | `(max-width: 760px) 44px, 64px` |
-| A product's card | 172 / 356 / 323 | `(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px` |
+| The gallery's photograph (`.tc-photo`); the head's preload | 390 / 396 / 730 | `(max-width: 760px) 100vw, (max-width: 1560px) 51.5vw, 800px` |
+| A colour's slab (`.tc-cut`), a swatch | 52 / 88 / 80 | `(max-width: 760px) 25vw, (max-width: 1050px) 12vw, 80px` |
+| The tile picture (`.tc-sample`), its panel in close-up | 390 / 312 / 689 | `(max-width: 760px) 100vw, (max-width: 1050px) 40.6vw, (max-width: 1560px) 47.9vw, 750px` |
+| A texture's round (`.tc-round`), a swatch | 44 / 52 / 52 | `(max-width: 760px) 44px, 52px` |
+| A product's card | 170 / 345 / 314 | `(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px` |
+
+v2 (D-180): measured again in Chrome at 320, 390, 760, 761, 768, 1050, 1051, 1280, 1440, 1560 and 1920 px on the pilot,
+20 December 2026.
 
 The base's picture widths, `inc/pictures.php` and their rule `inc/pictures.json`, which `npm run media:widths` reads too, are pinned with the base by this lock (D-121): a change to the rule changes every family's pages and every file of the store. The tile picture follows the selection (D-038): an article's radio button carries `data-picture-srcset` beside `data-picture`, and the swatch's own `srcset` is read from the swatch's `img`; the script sets both and never makes an address. The viewer and the detail view show the picture itself.
 
@@ -359,12 +371,22 @@ The page type's budgets (`config/budgets.json`, `collection`): 300,000 B of HTML
 | `/collections/florim-sensi/` | 253,264 B, 21,077 B gzip, 30 queries, 10 that read a record |
 | `/collections/kronos-crush/` | 29,611 B, 6,979 B gzip, 18 queries, 4 that read a record |
 
+v2 (D-180), 20 December 2026, the catalogue of that day, five runs, on a local MariaDB site:
+
+| Page | `main` at `9302c96` | v2 |
+| --- | --- | --- |
+| `/collections/florim-sensiterre/` | 137,242 B, 18,380 B gzip, 38 queries, 12 that read a record | 139,709 B, 19,084 B gzip, 38 queries, 12 that read a record |
+| `/en/collections/florim-sensiterre/` | 129,087 B, 16,598 B gzip, 38, 12 | 131,308 B, 17,149 B gzip, 38, 12 |
+| `/collections/florim-i-filati/` | 118,429 B, 16,400 B gzip, 22, 4 | 119,638 B, 17,029 B gzip, 22, 4 |
+| `/collections/kronos-crush/` | 44,860 B, 9,184 B gzip, 18, 4 | 44,494 B, 9,198 B gzip, 18, 4 |
+
 Where a number is over its budget, the page is as it was built; it is the follow-up named above, not a new exception.
 
 | Test | Holds |
 | --- | --- |
 | `tests/wp/corpus.mjs` | Every page of the family, in both languages and with the queries its address accepts, against a capture: a change that must not change a page is proved by it (D-115) |
 | `tests/content/integrity.test.ts` | The records the page reads hold their references |
+| `tests/wp/suites/tile-collection.mjs` | v2 (D-180): the pilot's server HTML in both languages, the design's regression records, every tile collection in both languages, the budgets |
 
 ## Changing this lock
 
