@@ -65,6 +65,8 @@ new collection templates. Delegate to opus 5.5 subagents".
    `unknown`); the slabs section titled by what it holds.
 4. **The request band** names a colour (`?col=<id>`) and a file (`?doc=<key>`) of such a collection from its record
    (`afoideli_nm_enquiry_resolve()`, asked by `inc/enquiry/site.php`); any other query names nothing.
+   `inc/enquiry/site.php` is a file of the frame's lock: it gains one block, as for every family before (the tap and
+   sanitary collections), and the frame's lock is pinned again on this entry. Nothing else of the frame changes.
 
 ## D-186 · 2026-12-21 · The tiles category v2 is approved as built, and its lock pinned
 
