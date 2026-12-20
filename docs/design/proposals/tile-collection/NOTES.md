@@ -1,147 +1,174 @@
-# Tile collection · SensiTerre
+# Tile collection v2 · Florim SensiTerre
 
 ## 1. Summary
 
-**tile-collection** · Florim SensiTerre · GPT (Codex) · 13 December 2026
-Owner request — “design the tile collection page”
+**tile-collection** · GPT (Codex) · 20 December 2026 · [SensiTerre](../../../../content/collections/florim-sensiterre.json)
 
-Start with the room. Its floor caption takes you to Sabbia. If you already have a size in mind, choose **Σύγκριση μεγεθών** to see which colours, textures and thicknesses Florim lists for it. Choosing a code brings up that exact tile for a sample request.
+> Design the v2 tile collection page.
+>
+> Rethink how the page works, not only how it looks.
+>
+> When selecting grana/rigatini etc i need the photos to also switch
 
-[Opening view](screens/opener-el.jpg) · [Phone palette](screens/palette-el.jpg) · [60x120 cm comparison](screens/compare-el.jpg) · [Mattone Cannettato](screens/cannettato-el.jpg) · [Sample request](screens/enquiry-el.jpg)
+Start with the tile in the room. Follow its caption to the exact article, change the texture and see the material change. Switch between a close view of the grain and a crop in the proportions of the selected size. Take the choice to a board, keep the code on the shortlist or ask for a sample.
 
-| Phone, Greek | Phone, English |
+| Phone · Greek | Phone · English |
 | --- | --- |
 | ![Phone, Greek](screens/phone-el.jpg) | ![Phone, English](screens/phone-en.jpg) |
 
 ![Desktop, Greek](screens/desktop-el.jpg)
 
-Run `npm run preview` from the repository root. Open [Greek](http://localhost:3205/proposals/tile-collection/) or [English](http://localhost:3205/proposals/tile-collection/en.html). The WordPress Playground link on the pull request shows the existing theme. The design lives entirely in this folder.
+### Try the design
+
+Run `npm run preview` on this branch. Open the proposal in [Greek](http://localhost:3205/proposals/tile-collection/) or [English](http://localhost:3205/proposals/tile-collection/en.html). The PR's WordPress preview serves the existing theme. This folder contains the interactive SensiTerre example, with the shared v2 frame from main. The same layout is intended for every tile record at `/collections/<id>/` and `/en/collections/<id>/`.
+
+| Detail | What to look for |
+| --- | --- |
+| [Sabbia on a phone](screens/chooser-el.jpg) | The six colours, tile, textures and surface choices fit together. |
+| [Mattone Cannettato](screens/cannettato-el.jpg) | The ribs, 60 × 120 cm proportions and single remaining code change together. |
+| [Florim I Filati](screens/i-filati-en.jpg) | 34 named colours, 102 codes. Filter by part of a name such as “Op Art”. No product section where there are no linked products. |
+| [Kronos Rocks](screens/rocks-en.jpg) | Two swatches and 16 codes. No surface photos. Keep the printed metric and imperial sizes and the word “Grip”. |
+| [WOW Design Icon](screens/icon-el.jpg) | Show the complete piece in Sand or Cotto. Both products have their own links and Save controls. The collection has no size matrix. The board accepts a visual reference only. The same rules cover all 55 WOW Design tile collections. |
 
 ## 2. The visitor
 
-A homeowner might start with “Which tile is on that floor?” An architect might start with “Which 60x120 cm tiles come in 20 mm, and which article should I specify?” Both can reach the same selection.
+A homeowner recognises a floor in a photograph. An architect may already have the size and need to compare thicknesses and finishes. Both need to leave with an unambiguous choice.
 
-The main action is **Request samples**. The introduction asks about the collection. The action under a size carries that exact article. The shortlist lets a visitor keep more than one choice.
+The main action is **Request samples** for the selected article, or an information request where the maker's record offers no samples. Save keeps the exact reference. Add to board is for trying materials together. Someone still considering the whole collection can ask about it without choosing a code.
 
 ## 3. Sections, in reading order
 
-Field names below refer to [the collection](../../../../content/collections/florim-sensiterre.json) unless stated otherwise. The proposal uses the current review records. All copy and data edits for the build belong in Git.
-
-| Section | Visitor question | Content and source | When missing | Phone |
+| Section | Visitor's question | What appears and where it comes from | If absent | Phone |
 | --- | --- | --- | --- | --- |
-| Breadcrumb and introduction | What is this, who makes it and where does it fit? | Category and subcategory links from `category` and `sub`. `brand` links to Florim. `name`, a short edit of `summary`, designer from `keyFacts`, thickness from `facts`, collection uses from `applications`. Afoi Deli handles enquiries. | Hold for review if identity is unresolved. Omit absent facts. | The existing shorter path stays above the photograph. The name and facts follow it. |
-| Room gallery, beside the introduction | What is on the floor? | `media.hero` then `media.card`. Both alt texts and the record's first evidence note identify Sabbia 120x120 cm Matte. The caption restores that choice. Full-size viewer, count, previous and next. More photographs need the gallery field below. | With one view omit controls. With none, omit the gallery or use a verified detail with its actual role. A failed asset uses the theme placeholder. | Swipe the row or use the arrows. Open either photo to see the entire frame. |
-| Page links | Can I go straight to the specifications? | Links follow the sections present. | Remove links to absent sections. No empty similar-collections heading. | The theme's sticky row scrolls horizontally. |
-| Colours and textures | Which combinations can I see? | Six base names from `colours[].name`, 16 actual colour and texture images from `colours[].swatch` and `material`. The unqualified names form the Naturale group from `summary` and the product finish groups. | Show a single value plainly. Leave an undocumented grouping flat. Mark a confirmed unavailable option explicitly. | Three slabs across and two rows. A detail link opens the full swatch. Larger screens carry the detail beside the table. |
-| Sizes and codes | Which size, thickness, surface and article belong together? | Four tables group the cells in `formats[surface][].codes[colour]` by texture. `format`, `thickness` and `surfaces[].name` remain attached. The comparison filter uses the nine distinct printed sizes. | No code is inferred. Missing entries in an otherwise documented row invite a question. Empty groups drop out. | The selected tile needs three columns. Comparison keeps the size column pinned inside each named scrolling region. |
-| Decors and special pieces | Which other items belong to the collection? | Eleven product records whose `collection` matches. Product `name`, `slug`, `type`, `formats[].thickness` and `media.card` or `gallery`. Eight decors first, then the step, skirting and L-shaped element. | Skip the section if empty. Use a linked name line for an item with no image. | Two cards across. Native disclosure for the last three. |
-| Technical data and files | What did Florim test? Can I get the documents? | `technical.columns`, `technical.rows`, `technical.source`, and `downloads` labels, type, source and status. Both PDFs are available on request in this record. | Omit absent files or table. Keep printed dashes distinct from blank cells. No substitute for an unresolved value. | Native disclosure. The test property stays pinned. Each PDF request sits beside its title. |
-| Showrooms and enquiry | Where can I see the material or request a sample? | Existing showroom link, shared enquiry band and `enquiry.types`. The selection uses the collection ID, colour ID, surface ID and article code. | A general collection enquiry remains possible. | The shared form opens when a request type is chosen. |
+| Trail | Where am I? | Home, category, subcategory, collection from `category`, `sub`, `name` and their links | Skip a missing subcategory | Short trail above the name |
+| Introduction | What is it and who made it? | Linked maker from `brand`, one `name`, localised `summary`, designer and other labelled `keyFacts`, `thickness` and collection-wide `applications` | Name, maker and summary remain publication requirements. Drop empty fact rows | Maker and name first, summary and facts below the room |
+| Room gallery | Which article is shown? | Distinct `media.hero`, `card`, `portraits`, `wide`, `gallery[]` in order. Caption from each picture's `shown[]`. A resolved `code` selects the article, a `ref` opens its product | One picture needs no arrows or count. Keep printed words without a link if ambiguous. Omit an empty caption. Use the shared placeholder for a missing image | Full width. Swipe, use arrows or tap for the whole picture. Count before arrows |
+| Page links | Can I go straight to sizes or ask a general question? | Existing sections and an enquiry link using this page's name, maker and `enquiry.types` | Drop missing destinations. Keep the collection question even on a short page | Links wrap. The question has its own line on a full index |
+| Colours and tile | What would a different finish look like? | Named `colours[]` and `swatch`. Group only with complete `base` and `texture`. Picture from `material[colour][surface].src` then the chosen swatch. Labelled `surfaces[]` come from the size table | No palette without colours. A single option reads as a fact. Omit absent texture and surface controls. No picture means the dot grid and no board action | Selected name, palette, tile with board action, round textures, surface, sizes. Long palettes have a name filter |
+| Sizes and codes | Which size, thickness and code match? | `formats` grouped by texture and surface, including row labels, notes and `formatLegend`. Read the chosen row or compare all colours by size | No table without rows. A question replaces an uncertain combination in comparison. A colour with no codes keeps its questions. No invented stock state | Six matching rows at a time then All sizes. Full comparison scrolls inside its labelled region with the size pinned |
+| Actions | Can I keep or ask for this exact choice? | Use the checked article, dimensions, image, original chip and `enquiry.types`. The board chooser offers A and B. Use the existing shortlist and request band | Without a code omit article Save and article request. A picture alone can be added as a labelled visual reference | Board below tile. Shared two-button row in sizes, hidden in comparison |
+| Products | Is there a matching decor or mosaic? | Related product `collection`, `slug`, `order`, `name`, `type`, `formats[0].thickness`, `media.card`, `imageMode`. Apply product-sheet exclusions before counting. First eight then the shared disclosure. Name links across the card, plus saves only that product | Omit missing facts. Placeholder if needed. No cards means no section or link | Two per row, four from 1051 px |
+| Technical data and files | What has been tested and can I get the sheet? | `technical` table in a disclosure, then `downloads[]` with label, metadata and link or file-specific request | Keep unknown results distinct from blanks. Omit a missing part or the whole empty section | Stack title, disclosure and files. Pin the property when scrolling the table |
+| Showrooms | Where can I see it? | Existing showroom link and the frame's two locations, from site settings | No implied local availability | Keep the shared arrangement |
+| Enquiry | What will I be asking about? | Shared band with editable type. Collection uses page context and details. An article, unresolved cell or document uses its own reference. Preserve the visitor's message when changing subject | No item attachment for a collection. Omit unsupported actions | Open the same form and focus it |
 
-**Selection behaviour.** The opening image identifies Sabbia 120x120 cm Matte. Its corresponding Naturale entry is code 781531. The default and Reset use that entry. A colour change keeps the texture where it exists. If it does not, the first documented texture is shown. Within that texture, prefer the existing format, thickness and surface, then format and thickness, then format, then the first listed row. Display a notice when the size or thickness changes, with the exact selection repeated above the request action. Only a deliberate request adds a choice to the form.
+### Selection and picture behaviour
 
-**A useful acceptance case.** Select Sabbia Grana, Smart In&Out - R11 + PTV, 60x120 cm, 20 mm. The shortlist and sample form should carry **781549**. For the same size in Carbone Grana, the 20 mm cell asks a question. The 9 mm code is **781494**. The two must never be treated as interchangeable.
+- Open on a valid `col`, `sur`, `cod` link. Otherwise use the first room's first resolved collection article, then the first code, then the first colour. A bad article link gives a notice. Reset returns to the opening choice.
+- Keep the texture when changing base if possible. Prefer the same size, thickness and surface, then size and thickness, then size, then the first valid option. Warn about a forced size or thickness change. The checked row and polite announcement identify the exact result. Expose only surfaces with codes in the current selection.
+- Proportions uses the ratio of two explicit dimensions. It crops the source around its centre. It does not simulate the print at physical scale or predict a particular cut. Close-up enlarges the material. Omit the toggle for an ambiguous format. Show the whole isolated piece where there are no formats. Tapping the image always opens the uncropped source.
+- In comparison keep the existing selection, allow one size filter and make each printed code a way back to its row. The same tables supply both views and remain readable without scripts. No duplicate table or fetched catalogue.
+- Try **Sabbia → Grana → Smart In&Out → 60 × 120 cm → 20 mm**. Save, board and sample request should refer to **781549**. Change to Carbone. The new choice is **781494**, 9 mm, with a warning. A request for either file must replace the article. The general question must clear the file.
 
 ## 4. Search and answers
 
-### Heading outline
+### Heading outline for SensiTerre
 
 - H1 SensiTerre
-  - H2 Χρώματα και υφές / Colours and textures
-    - H3 Current colour, initially Sabbia (selection view)
+  - H2 Χρώματα και υφές / Colours and textures, visually hidden. Use Χρώματα / Colours when ungrouped.
+    - H3 Sabbia, follows the chosen colour
     - H3 Μεγέθη και κωδικοί / Sizes and codes
-      - H4 Naturale, Grana, Rigatino, Cannettato (comparison and script-free views)
-  - H2 Διακοσμητικά και ειδικά τεμάχια / Decors and special pieces
-    - H3 Cubo, Intreccio, Tappeto, Spina, Modulo listello, Tavella e listello, Onda 5, Onda 7
-    - H3 Step, Skirting Board, L-Shaped Element (inside the disclosure)
+      - H4 Naturale, Grana, Rigatino and Cannettato, one per matrix, visible in comparison and without scripts
+    - H3 Προσθήκη σε σύνθεση / Add to board, inside the closed dialog
+  - H2 Προϊόντα / Products
+    - H3 Cubo, Intreccio, Modulo listello, Onda 5, Onda 7, Spina, Tappeto and Tavella e listello, one per card
   - H2 Τεχνικά στοιχεία και αρχεία / Technical data and files
   - H2 Showrooms
-  - H2 Ρωτήστε για το SensiTerre / Ask about SensiTerre
-  - H2 Το αίτημά σας / Your enquiry (visually hidden form title)
+  - H2 Το αίτημά σας / Your enquiry, followed by the shared form's visually hidden heading of the same name
+
+Skip missing sections and their jump links. Keep the one collection name as H1 even for very long names.
 
 ### Answers in the initial document
 
-| Visitor question | Where answered | Evidence | Before script? | If missing |
+| Visitor's question | Where to look | Source | In HTML before scripts? | If silent |
 | --- | --- | --- | --- | --- |
-| What is SensiTerre and who makes it? | Opener and path | `name`, `brand`, `category`, `summary` | Yes | Hold unresolved identity. |
-| Which floor is pictured? | Caption and alt text | `media.hero.alt`, `media.card.alt`, `unknown[0]` | Yes | Omit the product association when unverified. |
-| Who designed it? | Facts | `keyFacts` | Yes | Omit. |
-| What uses does the collection list? | Facts | `applications` | Yes | Omit. |
-| Is this particular finish right for my pool, wall or floor? | Ask the showroom | No scoped claim in the record | No claim | Seek advice. Never apply the collection list to every finish. |
-| What colours and textures exist? | Palette and table headings | `colours`, `summary`, `material` | Yes | Use the maker's documented names. |
-| Which sizes and thicknesses come in this finish? What is the code? | Size tables, including the comparison view | `surfaces`, `formats` | Yes, all 120 codes | Ask about a gap. The six disputed brick codes stay out. |
-| Is there a matching decor, step or skirting? | Eleven linked products | Product `collection`, `name`, `type`, `slug`, `formats` | Yes | Omit empty groups. Individual product codes belong on the linked sheets. |
-| Which result belongs to a given thickness? | Technical disclosure | `technical`, 22 rows and six test columns with the printed source | Yes | Preserve blank or unknown cells, including deep abrasion at 20 mm. |
-| Can I download the catalogue or technical sheet? | Two PDF request links | `downloads[].status`, `file` | Yes | Supply a download only when the file is confirmed. |
-| Can I save this tile or ask for a sample? | Collection and selected article actions, showroom and form | `enquiry.types`, `id`, selected code | Collection link and facts yes. Attaching the exact choice uses script. | Keep the collection contact route. |
-| Can I order a specified box quantity? | No claim | Packing is absent | No | Leave it for an enquiry. |
+| What is this and who makes it? | Trail, introduction and maker link | `category`, `sub`, `name`, `brand`, `summary` | Yes | Hold publication for missing essentials |
+| What floor is pictured? | Caption, picture alternative and direct links | `media.*.shown[]`, `alt` | Yes | Describe the room only. Never assign a role without evidence |
+| Who designed it? | Facts | `keyFacts` | Yes | Omit |
+| What uses does the collection list? | Facts | `applications` | Yes | Omit |
+| Is this particular finish right for my pool, wall or floor? | Ask about the collection or a selected code | No finish-specific uses collected | No claim. Question link in HTML | Ask the showroom |
+| What colours, textures and surfaces exist? | Palette, legends, headings and tables | `colours`, `surfaces` | Yes | Keep the maker's names without inferred groups. Omit empty controls |
+| How does this finish look? | Tile and viewer | `material`, `swatch` | Source images and opening selection yes. Switching uses script | Use swatch then placeholder. No synthetic finish |
+| What sizes, thicknesses and codes match? | Facts, chosen row and comparison tables | `thickness`, `formats`, `surfaces` | Yes, all 120 pilot codes | Offer a question for an uncertain cell. Omit an empty matrix |
+| Can I keep the choice or order a sample? | Tile board action and article actions | Article, original swatch, `enquiry.types` | Codes and form yes. Saving and board placement need script | Omit exact actions without a code. Offer information if samples are absent |
+| Are there matching products or mosaics? | Linked product cards | Related product records | Yes | Omit |
+| Which result belongs to which thickness? | Technical disclosure and labelled table | `technical` | Yes, 22 pilot rows | Preserve the source's qualifiers and missing cells. Omit absent table |
+| Can I get the catalogue or technical sheet? | File rows | `downloads` | Yes | No file listing without a record. Request only where indicated |
+| How many tiles are in a box? | Enquiry | Packing is outside part 1 | No quantity claim | Ask the showroom |
+| How can I see it or ask about it? | Showrooms and request band | Shared locations, page identity and `enquiry.types` | Yes. The specific prefill is interactive | No promise that a sample is on display |
 
-### Pictures
+### Picture alternatives
 
-- Room images describe the scene and the verified floor. Use the actual photograph's alt text in each language. Never apply this room's identification to later views without evidence.
-- The six base swatches and the round textures have empty alternatives beside real labels. The enlarged detail identifies the selected colour and texture. The adjacent specification supplies the article facts.
-- Product cut-outs and drawings name the item, kind and documented finish where present. The Onda 5 photograph uses the Carbone gallery entry. The card image filename suggests Carbone while its alt says Amaranto. Review the source pairing before building.
-- Decorative images and logo images inside named links keep empty alternatives.
-
-### Publication handoff
-
-Preserve `/collections/florim-sensiterre/` and `/en/collections/florim-sensiterre/`, their separate language canonicals, reciprocal language links and related category, brand and product routes. Use the collection as the page entity. Keep the approved selection on the same URL with query parameters, outside the sitemap as a separate entity. Keep review pages out of indexing. Derive the title, description and representative photo from the approved identity, summary and hero. Metadata, publication status and structured data remain build work.
-
-The preview uses its own paths to reopen a saved choice and the matching language. For WordPress, validate `col`, `sur` and `code` together against the current record. Resolve the file key or a size-and-thickness question against the collection on the server. Preserve the human-readable selection in the outgoing message. The preview demonstrates the chips and form fields. Server resolution and sending require the build.
+- Room images use the reviewed local description of the room and a tile only when the maker identifies it. Keep the printed caption separate. The viewer repeats the same alternative.
+- Slabs and texture chips have empty alternatives. Their radio labels carry the names. The selected image names the colour or base and texture. Append the printed surface only for its own distinct photograph. Changing an aspect ratio never changes the identity of the source.
+- The board preview repeats the adjacent selection, so its alternative is empty. Product cards use the record's local description of the pictured item and finish. Keep the shared showroom alternatives. Icons next to words are decorative.
 
 ## 5. What changed from the page as it stands, and why
 
-- The photograph and a short material description share the opening view. The second room view sits in the same row. This removes a second facts block and its repeated thicknesses.
-- Start with six base colours. A visitor can see which textures belong to each without a wall of crossed-out swatches. A size-first comparison uses the same four HTML tables.
-- Keep supplier surface names separate from the four texture names. The terms Cannettato and Canneté identify different fields. Supplier dimensions retain their printed notation.
-- A code is a selectable row in the short view and a return button in the comparison. Selection, shortlist and request share one article. Four missing 20 mm cells invite a question.
-- The first eight product cards now show the eight decors together. The final three are grouped under the existing disclosure. Technical data and requests use a single column of ruled rows.
-- The proposal scopes its CSS to the page and its sections, including the trail, section index, cards, tables and download links. It reuses the shared frame and form. The symbol fallback applies only to the theme's outgoing link mark.
+- The name and the room share the opening view. The maker is a direct route to the brand. Captions connect inspiration to a specific choice.
+- The large picture, colour, texture, surface and available sizes form one selector. The crop makes a square and a long slab distinguishable even with the same swatch. Someone looking up a code can still open the full comparison.
+- A long palette has its own text filter once there are more than eight choices. A small palette needs no search. A single available finish stays visible as text.
+- The board action stays with the picture. The exact shortlist and sample actions stay with the code. A question about the whole collection sits beside the page links. Each document keeps its own request.
+- Product names link directly to their sheets. The technical table gets the full width when opened. File rows keep their metadata and lose the repeated PDF badge.
 
-### Wording for approval
+### Added or repurposed wording
 
 | Greek | English |
 | --- | --- |
-| Πορσελανάτα πλακάκια εμπνευσμένα από τον πηλό, σε έξι ζεστές αποχρώσεις. | Porcelain stoneware tiles inspired by clay, in six warm colours. |
-| Χρήσεις συλλογής · Δάπεδα · Τοίχοι · Πισίνες · Πάγκοι | Collection uses · Floors · Walls · Pools · Worktops |
-| Δάπεδο · Sabbia 120x120 cm Matte | Floor · Sabbia 120x120 cm Matte |
-| Φωτογραφίες της συλλογής / Προβολή φωτογραφίας | Collection photography / View photograph |
-| Προηγούμενη φωτογραφία / Επόμενη φωτογραφία / Κλείσιμο | Previous photograph / Next photograph / Close |
-| Χρώματα και υφές / Χρώμα / Υφή | Colours and textures / Colour / Texture |
-| Λεπτομέρεια / Λεπτομέρεια υλικού / Επαναφορά | Material detail / Material detail / Reset |
-| Σύγκριση μεγεθών / Μεγέθη και κωδικοί | Compare sizes / Sizes and codes |
-| Μέγεθος / Όλα τα μεγέθη / Πάχος / Επιφάνεια / Κωδικός | Size / All sizes / Thickness / Surface / Code |
-| Κωδικός · Χρώμα / Πίσω στην επιλογή | Code · Colour / Back to selection |
-| Επιλέξτε κωδικό για να δείτε το αντίστοιχο πλακάκι. | Choose a code to view the corresponding tile. |
-| Το μέγεθος ή το πάχος άλλαξε. Ελέγξτε τη νέα επιλογή πριν ζητήσετε δείγμα. | The size or thickness has changed. Check the new selection before requesting a sample. |
-| Ρωτήστε μας | Ask us |
-| Για άλλους συνδυασμούς μεγέθους, πάχους και επιφάνειας, ρωτήστε μας. | For other combinations of size, thickness and surface, ask us. |
-| Διακοσμητικά και ειδικά τεμάχια / Εμφάνιση λιγότερων | Decors and special pieces / Show fewer |
-| Τεχνικά στοιχεία / Ζητήστε το PDF / Αίτημα | Technical data / Request PDF / Enquiry |
+| Χρώματα · Μεγέθη · Προϊόντα · Τεχνικά στοιχεία | Colours · Sizes · Products · Technical data |
+| Ρωτήστε για τη συλλογή | Ask about the collection |
+| Χρώμα · Υφή · Επιφάνεια | Colour · Texture · Surface |
+| Αναζήτηση χρώματος | Find a colour |
+| Δεν βρέθηκε χρώμα. | No matching colour. |
+| Αναλογίες · Κοντινό | Proportions · Close-up |
+| Όλα τα μεγέθη · Λιγότερα μεγέθη | All sizes · Fewer sizes |
+| Σύγκριση μεγεθών · Πίσω στην επιλογή · Επαναφορά | Compare sizes · Back to selection · Reset |
+| Προσθήκη σε σύνθεση | Add to board |
+| Σύνθεση Α · Σύνθεση Β | Board A · Board B |
+| Οπτική αναφορά χωρίς κωδικό προϊόντος. | Visual reference without a product code. |
+| Προστέθηκε στη σύνθεση A/B. | Added to board A/B. |
+| Η σύνθεση είναι γεμάτη. | This board is full. |
+| Δείτε τη σύνθεση · Κλείσιμο | View board · Close |
+| Η επιλογή του συνδέσμου δεν βρέθηκε. Εμφανίζεται η αρχική επιλογή. | We couldn’t find the linked tile. The original selection is shown. |
+
+Keep the existing bilingual Save, sample, file, comparison filter, changed-size warning and shared form strings.
 
 ## 6. Needs a field
 
-| Information | Who supplies it | Build decision |
-| --- | --- | --- |
-| Ordered room gallery, dimensions, contextual alt text, rights and pictured items per photo | Florim images and product lists, checked and described by Afoi Deli | D-023 calls for all 51. The record currently exposes only two. Import the remaining 49, verify the 46 collected item associations, and avoid guessing the rest. Reserve dimensions, lazy-load later views and omit the pager for one photo. |
-| Base colour and texture grouping across future makers | Manufacturer group headings and Afoi Deli review | Use stable group references, including the unqualified Naturale mapping. Never rely on splitting a manufacturer's names by spaces in production. |
-| Explicit status for a missing combination | Manufacturer evidence | Distinguish a documented absence from a gap. The pilot treats unconfirmed combinations as questions. |
-| Use by surface, if published | Florim's scoped application statements | Keep the scope from the collected source before giving advice by finish. |
-
-No sample product facts were added. Packing, certificates as files and availability claims stay outside this proposal.
+**None.** [Lock part 1](../../../locks/tile-collection.md#1-what-to-collect) stays intact. The ratios come from existing size text, the search uses names and the two boards are browser state. No new maker or Afoi Deli fields, sample facts or SAMPLE / ΔΕΙΓΜΑ sections. Do not infer use by finish, packing, commercial availability or a missing article from an image.
 
 ## 7. Rules this changes
 
-None. There is no tile-collection lock on the starting revision. No theme, plugin, record or shared stylesheet changes.
+These are proposed changes to [the approved tile lock](../../../locks/tile-collection.md) for a later build. This PR changes no pins, policy, content, shared component or template. Numbers below refer to the lock.
+
+| Rule | Proposed change and boundary |
+| --- | --- |
+| Approval notes, D-037, D-038 and §1 picture frames | Change the approved placement and framing of the selected tile and the room widths described under “Smallest side worth collecting”. The phone title precedes the tile. The tile has its own ground, proportions and close-up. The whole picture remains the link. Retain the source hierarchy, alt rule, loading ground, reduced motion and saved picture. No change to **what to collect**, minimum resolution, proof, sidecars, intro, documents or exclusions. |
+| §2 D-125 and design rule “Product choices” | Allow a question about the **collection** in the page index, outside the introduction. Keep it as page context only. A collection never gets a Save plus, item attachment or enquiry chip. Article requests still carry the selected code and dimensions. File requests and questions about unknown cells retain their specific context. |
+| §2 D-122, D-123 and D-124 | Keep the shared Save and enquiry pair in the sizes area. In compact mode let it follow the rows in flow. Use the existing bounded phone stickiness only on expansion where the frame permits. Hide it in comparison. Add to board moves to the picture and opens a separate A/B choice with the exact reference or a clearly labelled visual. The existing form, editable type, message, shortlist and card controls stay shared. |
+| §2 rows 1–2 and opener grid | Trail joins the title column. Wide layout becomes text left and room right, 5 to 7 with an inset gutter from 761 px, replacing both image-first splits. On phones the identity comes before the room. Summary and labelled facts follow it. Keep 3:2 rooms on phones and wide screens and 4:5 on tablets. Bias the crop towards the floor, remove the corner mark from rooms and place the count before the arrows. Keep whole-screen viewers. |
+| §2 row 2 and D-032 caption destination | A resolved room link now lands at the updated colour and picture at `#range` with script. Its underlying article URL still reaches `#sizes`. Preserve the maker's words, room order, first selection and direct product links. |
+| §2 row 3 | Replace the scrolling, section-tracking strip with a static, shorter index that wraps on phones. Include the collection question even if fewer than two section links survive. |
+| §2 row 4, slabs and rounds | Move the colour heading before the palette. Replace the fixed three/six slab layout with a flexible phone grid, four columns at intermediate widths and up to six on wide screens. For five to eight options on phones show the chosen name once, keeping radio labels. Above eight add a bounded, searchable palette with visible names. Keep 4:5 slabs and round textures, 44 px on phones and 52 instead of 64 px above. |
+| §2 rows 4–5, D-038 tile frame | Replace fixed 4:5 cover and the half-screen phone cap with a full-width panel using `clamp(240px, 37svh, 390px)`, taller for isolated pieces. Keep it in view beside the controls from 761 px. Change the split to 5 to 7, then equal halves at 1051 px. The selected rectangle uses the printed ratio. Omit the shape choice if unclear. Comparison hides the picture. |
+| §2 row 5 and “What may differ” | Instead of showing all the selected colour's surface groups together, select a valid surface first. A lone finish reads as text. No recorded surfaces means no finish control. Limit compact mode to six rows around the choice and disclose the rest. Move Compare alongside the size heading. Hide the palette and actions while comparing. Keep full, labelled HTML matrices, pinned column, size filter, 44 px rows, unknown-cell questions and no-script access. |
+| §2 row 6 and shared parts | Retain square product cards, record order, exclusion rules, product count, first-eight disclosure and grid. Add the frame arrow to names and adjust caption spacing and weight. Keep the Save plus separate from the stretched name link. |
+| §2 row 7 | Split heading and files 5 to 7 on wide screens. Expand the technical table across the page. Omit the second PDF badge when the format is already printed. Keep the pinned property, scroll region and original table. Rows 8–9, showrooms and shared enquiry, stay as built. |
+| §3 headings, links and answers | The range H2 becomes visually hidden, with the selected colour as the visible H3. Add an H3 inside the board dialog and shorten index links. The collection question and visual board choice add routes to act. Preserve the one H1, facts and article coverage, maker and product links, bilingual short keys including `siz`, canonical policy, description, indexing and structured data. No new search claims. |
+| §4 HTML, scripts and selection | Keep all evidence in the response. Scripts now filter colour names, crop to size, narrow surfaces, expand rows and place on A/B. The dialog's image is populated on demand. In WordPress use the existing Moodboards selection resolver at placement and retain its exact/visual distinction. Keep board contents in the browser. No new collection reads, cache variation or budget exception requested. |
+| §4 D-121, D-126 and verification | Update gallery preload and image slot hints for the narrower room, smaller slabs, new rounds and larger tile stage. Re-measure those and the inherited product card hint at build time. Keep the store width rule, image priority, original viewer files, surface-specific source sets and separate saved swatch. Recheck the new DOM against the corpus before repinning. |
+| Design rules for type, detail, imagery and layout | Use frame-sized long titles, tighter selection headings, sentence-case text controls, a small layer icon and a subtle edge shadow only on the proportional tile, as on a board. Allow variable image ratios and the contained, uncropped piece for an unformatted range. Keep Manrope, paper, ink, square edges and restrained motion. |
+| Accessibility rules for links, focus and feedback | Card titles use an arrow at rest and underline on hover or focus. The image link shows focus on its enlarge mark and code controls use an inset ring. The colour filter narrows existing radios inline, with an empty-result message, separate from global combobox search. Board messages use a live text status. No change requested to the AA target, language, keyboard, touch, accessible labels or reduced motion. |
+
+The build should scope these changes to the tile family. The original D-028/D-029 evidence, D-030 routing, D-031 metadata, D-033 request validation, D-034 preview coverage, D-035 language mapping, D-036 query vocabulary and D-126 chip rule still apply. Keep the current WordPress checks and remeasure the performance budgets on the built template.
 
 ## 8. Questions for the owner
 
-- Is the pictured Sabbia tile the right default for this collection?
-- Should a change in size or thickness keep the proposed notice, or require the visitor to pick a new row before asking for a sample?
-- Should unconfirmed combinations continue to offer a direct question to the showroom?
+No missing data or decision blocks review. The two choices worth trying are the proportional crop as the default and the general question beside the page links. Both are shown in the proposal.
 
 ## 9. Not checked
 
-The two room photographs and all pictured products and swatches rendered from the current store's assets. The other 49 room views, live email, WordPress server validation, physical touch devices, Safari, Firefox, assistive technology and supplier re-verification remain untested. The Greek wording awaits approval. The proposal is a review of the design, with no claim of launch readiness.
-
-Checked in Chromium at 320, 360, 390, 600, 760, 761, 840, 1024, 1050, 1051, 1100, 1280, 1440 and 1920 px in both languages. Checked keyboard selection, gallery arrows and Escape, reduced motion, resets, comparison, shortlist, language switching, document and sample prefill, and both languages without script. Verified each of the 120 code, colour, surface, size and thickness combinations against the record, all nine size filters, eleven product links and 22 technical rows. Automated accessibility spot checks covered the proposed content in the Greek selected view and English comparison. They do not establish full WCAG conformance.
+- **Checked locally.** Chromium in Greek and English at 320, 360, 390, 600, 760, 761, 768, 1024, 1050, 1051, 1280, 1440 and 1920 px for page overflow and selected actions where applicable. Interaction checks at 390 and 1440 on the four requested collections and Sant’Agostino Lunaris. On Lunaris, White Kry **CSALUNWK12** changes the article photograph and keeps the separate original White chip.
+- **SensiTerre.** Tested colour, texture, surface, size, comparison filters, keyboard arrows and Escape, both viewers, reset, invalid and valid article links, language change, shortlist, board and request prefills. Checked reduced motion and both phone pages with scripts disabled. The technical table and all 120 codes remain in the document.
+- **Family coverage.** Temporary renders of 148 tile records in both languages preserved colour IDs and all 5,165 code entries per language. Checked H1 count, table labels, image dimensions and alternatives, selection defaults and local section targets. Only the two SensiTerre pages belong in this folder.
+- **Limits.** Screenshots used a local cache of the store originals. No live CDN speed or responsive derivative quality measurement. The preview pack has different coverage from WordPress. The saved pages use the current frame and local board store, with sending disabled. Did not check live delivery, server resolution of a saved board, every linked destination, a deployed import, performance or search validation. No physical iPhone, touch gestures, Safari, Firefox, assistive technology or full accessibility audit.
