@@ -33,6 +33,12 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
     JSON.stringify(first).slice(0, 400),
   );
 
+  check(
+    "the index and the brand directory (/brands/) hold the same brand ids and, under each, the same collection ids",
+    ["el", "en"].every((lang) => Array.isArray(first[lang]?.directory) && first[lang].directory.length === 0),
+    JSON.stringify(["el", "en"].map((lang) => first[lang]?.directory)).slice(0, 400),
+  );
+
   // ------------------------------------------------------------------------------------------------ the route
   const all = [];
   for (let offset = 0; ; offset += 48) {
