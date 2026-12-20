@@ -57,7 +57,8 @@ const CollectedDocument = z.looseObject({
   retrieved: z.iso.date({ error: "must be a date written YYYY-MM-DD" }).optional(),
 });
 /** An option as printed; `group`, where the page prints its options under headings, is the heading it stands under. */
-const CollectedOption = z.looseObject({ name: NonEmpty, code: Maybe, codes: Codes.optional(), swatch: Maybe, group: Maybe, sourceUrl: Reference });
+/** An option as printed; a parquet colour's own room photograph is its `roomPhoto` (D-191). */
+const CollectedOption = z.looseObject({ name: NonEmpty, code: Maybe, codes: Codes.optional(), swatch: Maybe, group: Maybe, roomPhoto: Maybe, sourceUrl: Reference });
 const CollectedSurface = z.looseObject({ name: NonEmpty, description: Maybe, swatch: Maybe, sourceUrl: Reference });
 const CollectedSize = z.looseObject({
   /** The row's own name, where the maker names its formats («SUPERDOGHE 260»): shown before the row's size, as no legend badge. */
@@ -68,6 +69,11 @@ const CollectedSize = z.looseObject({
   surfaces: z.array(NonEmpty).default([]),
   colours: z.array(NonEmpty).default([]),
   codes: Codes.default({}),
+  /**
+   * The codes a parquet sheet prints for this format under each grade's column, by colour (Impregnati's «STANDARD
+   * PRIME», «SELECT RUSTICO»), read by the digest when the sidecar names the grades (D-191).
+   */
+  sheetCodes: z.looseObject({ grades: z.record(z.string(), Codes) }).optional(),
   sourceUrl: Reference,
 });
 const CollectedDecor = z.looseObject({
@@ -150,6 +156,8 @@ export const CollectedSchema = z.looseObject({
     articles: z.array(z.looseObject({ code: NonEmpty.nullish(), title: Maybe })).optional(),
     /** The document pages the collection's copy draws on beyond its facts' own (a count of articles read off a price list's blocks): they join its sources. */
     cites: z.array(NonEmpty).optional(),
+    /** The grades of wood a parquet maker prints, each with the mark beside it (D-191). */
+    grades: z.looseObject({ standard: Maybe, grades: z.array(z.looseObject({ name: NonEmpty, symbol: Maybe })) }).optional(),
   }),
   products: z.array(CollectedProduct).default([]),
   notes: z.array(z.string()).default([]),
@@ -447,6 +455,21 @@ export const SiteSidecarSchema = z.strictObject({
     )
     .default([]),
   optionImages: z.array(z.strictObject({ option: NonEmpty, image: NonEmpty, surfaces: z.array(NonEmpty).default([]), proof: NonEmpty })).default([]),
+  /**
+   * Each colour's room photograph (a parquet colour's floor in a room, D-191): the colour as printed, the collected file
+   * collected.json gives as that colour's roomPhoto, its alternative text and position. A colour left out shows the
+   * page's pending frame; collected.json's other room photographs wait here for their files.
+   */
+  settings: z.array(z.strictObject({ option: NonEmpty, file: NonEmpty, alt: Copy, position: Position.optional() })).default([]),
+  /**
+   * The grades of wood the sheet prints its codes under (D-191), in the maker's order: each as collected.json's
+   * collection.grades names it, the sheet's column it reads the codes of (sizes[].sheetCodes.grades), the record's id,
+   * and the maker's photograph of the grade where one is on file. With grades, each size gives one row per grade.
+   */
+  grades: z
+    .array(z.strictObject({ id: Slug, name: NonEmpty, column: NonEmpty, image: z.strictObject({ file: NonEmpty, alt: Copy }).optional() }))
+    .min(1)
+    .optional(),
   /** Images collected.json ties to an option that no proof backs: they stay untied, for the reason given. */
   untied: z.array(z.strictObject({ image: NonEmpty, note: NonEmpty })).default([]),
   applications: z.array(z.strictObject({ from: NonEmpty, as: z.array(z.enum(APPLICATIONS)) })).default([]),

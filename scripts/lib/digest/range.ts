@@ -187,9 +187,43 @@ interface RowContext {
   readonly surfaces: readonly SidecarSurface[];
 }
 
+/**
+ * With the sidecar's grades (D-191): one size row per grade, each with the codes the sheet prints for its options under
+ * that grade's column (sizes[].sheetCodes.grades), withheld codes left out; a grade whose every code is withheld has no
+ * row. The record has no surfaces then, and the row's own codes are empty: the sheet's columns are its only codes.
+ */
+function gradeRowsOf(rc: RowContext, row: Row, index: number): readonly (readonly [string, FormatRow])[] {
+  const { ctx, mode, optionIds, surfaces } = rc;
+  const grades = ctx.site.grades ?? [];
+  const field = `collection.sizes[${index}]`;
+  if (mode !== "colours" || surfaces.length > 0) refuse(ctx.files.site, "grades", "grades read a sheet's codes by colour: only with the options colours and no surfaces");
+  if (Object.keys(row.codes).length > 0) refuse(ctx.files.collected, `${field}.codes`, "with grades a size's codes are its sheet's columns (sheetCodes.grades): its own codes stay empty");
+  if (row.thickness === null) refuse(ctx.files.collected, `${field}.thickness`, "a size row without a thickness is not mapped yet: the page would show a placeholder");
+  const thickness = printedThickness(ctx, `${field}.thickness`, row.thickness);
+  const columns = row.sheetCodes?.grades ?? {};
+  const stray = Object.keys(columns).find((column) => !grades.some((grade) => grade.column === column));
+  if (stray !== undefined) refuse(ctx.files.collected, `${field}.sheetCodes.grades`, `"${stray}" is no grade's column in data/site.json (${listed(grades.map((grade) => grade.column))})`);
+  const withheld = new Set(ctx.site.withheld.map((entry) => entry.code));
+  const format = typesetText(formatText(ctx, row, field));
+  return grades.flatMap((grade) => {
+    const printed = columns[grade.column];
+    if (printed === undefined) refuse(ctx.files.collected, `${field}.sheetCodes.grades`, `the sheet prints no column "${grade.column}" for this size`);
+    const unknown = Object.keys(printed).find((name) => !optionIds.has(name) || !row.colours.includes(name));
+    if (unknown !== undefined) refuse(ctx.files.collected, `${field}.sheetCodes.grades["${grade.column}"]`, `"${unknown}" is not a colour this size lists (${listed(row.colours)})`);
+    const codes = Object.fromEntries(
+      row.colours.flatMap((name) => {
+        const code = printed[name];
+        return code === undefined || withheld.has(code) ? [] : [[optionIds.get(name) ?? name, code] as const];
+      }),
+    );
+    return Object.keys(codes).length === 0 ? [] : [[NO_SURFACE, { format, thickness, codes, grade: grade.id }] as const];
+  });
+}
+
 /** One size row per surface it lists, each with the codes printed for its options in that surface. */
 function rowsOf(rc: RowContext, row: Row, index: number): readonly (readonly [string, FormatRow])[] {
   const { ctx, mode, optionIds, surfaces } = rc;
+  if (ctx.site.grades !== undefined) return gradeRowsOf(rc, row, index);
   const field = `collection.sizes[${index}]`;
   if (row.thickness === null) refuse(ctx.files.collected, `${field}.thickness`, "a size row without a thickness is not mapped yet: the page would show a placeholder");
   const thickness = printedThickness(ctx, `${field}.thickness`, row.thickness);

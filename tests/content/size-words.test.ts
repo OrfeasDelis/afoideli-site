@@ -23,7 +23,9 @@ const stored = read(`content/collections/${SLUG}.json`) as StoredRecord;
 describe("Impregnati's printed English words in its sizes", () => {
   it("stores each shown row as the printed name and size in English, and the same with Greek words in Greek, each figure joined to its unit", () => {
     const rows = rowsOf(stored);
-    expect(rows).toHaveLength(7);
+    // Seven formats shown, each once per grade its codes are printed under (D-191).
+    expect(rows).toHaveLength(14);
+    expect(new Set(rows.map(({ format }) => (typeof format === "string" ? format : format.en))).size).toBe(7);
     for (const { format } of rows) {
       if (typeof format === "string") throw new Error(`${format} has no Greek`);
       expect(collected.collection.sizes.some((row) => nbsp(`${row.name}: ${row.size}`) === format.en), format.en).toBe(true);

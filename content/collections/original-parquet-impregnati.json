@@ -35,12 +35,15 @@
     }
   ],
   "unknown": [
-    "The technical sheet prints an article code for every colour, format and grade (for example «SD/RO/2/SX», Superdoghe 260 in Noce Miele, Standard Prime); the record has no place for the grade, so no code is shown here: they are in the technical specifications.",
-    "Five of the sheet's codes break its own pattern, so they would be withheld if the codes were shown: on the Milano Eleganza page, Spina Francese 45° prints «SPUN/RO/S45/MIL/SX» and «SPUN/RO/S45/MIL/RX» and Spina Ungherese 30° prints «SPFR/RO/S30/MIL/SX» and «SPFR/RO/S30/MIL/RX», where the other eight colours print SPFR for the first and SPUN for the second; on the Noce Scuro page, Tre Formati prints «TR/RO/EU/SX» beside «TR/RO/U/RX».",
     "Each code on the sheet has a two-digit figure beside it (54 to 73), the same for every colour, printed under no heading; it may be a list price and is neither recorded nor shown.",
     "No finish is stated: the page says «different finishes» and names none; the brand's Surfaces & Finishes page lists surface aspects and finishes without tying them to Impregnati.",
     "The page's symbols picture also prints a fire reaction class «Cfl-s1» and resistance to chemical agents, each «a richiesta» (on request), the FSC® C106780 and PEFC/18-31-932 marks, which the page says cannot both be attributed to one product, and «normativa 11622-1» with its three classes unmarked: none of them is stated here.",
     "The English page captions one slat «Tinto Noce Miele»; the Italian page, the room photograph's caption and the technical sheet (its page 1, seen rendered) name the colour «Noce Miele», the name the record uses.",
+    "On the Milano Eleganza page (page 7) the sheet prints «SPUN/RO/S45/MIL/SX» for Spina Francese 45° in Standard Prime, where the other eight colours print SPFR for Spina Francese 45° and SPUN for Spina Ungherese 30°, and the 2026 catalogue (page 28) prints the same: the code is not shown until Original Parquet confirms it.",
+    "On the Milano Eleganza page (page 7) the sheet prints «SPUN/RO/S45/MIL/RX» for Spina Francese 45° in Select Rustico, where the other eight colours print SPFR for Spina Francese 45° and SPUN for Spina Ungherese 30°, and the 2026 catalogue (page 28) prints the same: the code is not shown until Original Parquet confirms it.",
+    "On the Milano Eleganza page (page 7) the sheet prints «SPFR/RO/S30/MIL/SX» for Spina Ungherese 30° in Standard Prime, where the other eight colours print SPFR for Spina Francese 45° and SPUN for Spina Ungherese 30°, and the 2026 catalogue (page 28) prints the same: the code is not shown until Original Parquet confirms it.",
+    "On the Milano Eleganza page (page 7) the sheet prints «SPFR/RO/S30/MIL/RX» for Spina Ungherese 30° in Select Rustico, where the other eight colours print SPFR for Spina Francese 45° and SPUN for Spina Ungherese 30°, and the 2026 catalogue (page 28) prints the same: the code is not shown until Original Parquet confirms it.",
+    "On the Noce Scuro page (page 8) the sheet prints «TR/RO/EU/SX» for Tre Formati in Standard Prime beside «TR/RO/U/RX» in Select Rustico, where every other Noce Scuro code carries «U», and the 2026 catalogue (page 29) prints «TR/RO/U/SX»: the code is not shown until Original Parquet confirms it.",
     "The 650 mm herringbone is «JUMBO SPINA 45°» in the text of the English Impregnati and Formats pages, but «JUMBO SPINA 38°» on the Italian page, on every page of the technical sheet, in the synoptic sheet and in the formats drawing the English Formats page shows: the format is not shown until Original Parquet confirms its angle.",
     "SUPERDOGHE 260 is «length 2.200 mm» on the English pages, but «lungh. 1.900/2.200 mm» on the Italian page, «260 x 1.900/2.200» on every page of the technical sheet and «lungh. 2.200/1.900 mm» in the synoptic sheet: the format is not shown until Original Parquet confirms its length.",
     "The English page prints the plank formats' thickness «mm. 15 (nobile 4 mm.)*» and the herringbones' «mm. 15 (nobile 4 mm.)», without the asterisk; the Italian page prints «(nobile 4 mm.)*» for all nine formats and the technical sheet «mm. sp. 15/4*» for all nine (impregnati.pdf, page 1, seen rendered): the collection's thickness is stated once, with the asterisk, whose note («* Nominal top layer +/- 0.5 mm») the legend under the sizes gives. Each format's row keeps the English page's own line.",
@@ -91,16 +94,6 @@
         "el": "Δρυς (Oak)",
         "en": "Oak"
       }
-    },
-    {
-      "label": {
-        "el": "Κωδικοί",
-        "en": "Codes"
-      },
-      "value": {
-        "el": "Ανά χρώμα, μέγεθος και ποιότητα, στις τεχνικές προδιαγραφές",
-        "en": "Per colour, format and grade, in the technical specifications"
-      }
     }
   ],
   "colours": [
@@ -112,6 +105,17 @@
       "group": {
         "el": "Χρώματα",
         "en": "Colours"
+      },
+      "setting": {
+        "src": "/media/original-parquet/impregnati/tintonocemiele-ambientazione.webp",
+        "width": 900,
+        "height": 1200,
+        "alt": {
+          "el": "Δρύινο δάπεδο Noce Miele με πήλινο αγγείο και ποτιστήρια",
+          "en": "Noce Miele oak flooring with a clay vessel and watering cans"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
       }
     },
     {
@@ -204,7 +208,37 @@
           "en": "DOGHE TOSCANE 190: width 190 mm. – length 1.900 mm**"
         },
         "thickness": "mm. 15 (nobile 4 mm.)*",
-        "codes": {}
+        "codes": {
+          "noce-miele": "DT/RO/2/SX",
+          "noce-chiaro": "DT/RO/H/SX",
+          "terra-di-siena": "DT/RO/TDS/SX",
+          "cognac": "DT/RO/Q/SX",
+          "fumo-di-londra-light": "DT/RO/FLL/SX",
+          "fumo-di-londra": "DT/RO/F/SX",
+          "milano-eleganza": "DT/RO/MIL/SX",
+          "noce-scuro": "DT/RO/U/SX",
+          "noce-coffee": "DT/RO/E/SX"
+        },
+        "grade": "standard-prime"
+      },
+      {
+        "format": {
+          "el": "DOGHE TOSCANE 190: πλάτος 190 mm. – μήκος 1.900 mm**",
+          "en": "DOGHE TOSCANE 190: width 190 mm. – length 1.900 mm**"
+        },
+        "thickness": "mm. 15 (nobile 4 mm.)*",
+        "codes": {
+          "noce-miele": "DT/RO/2/RX",
+          "noce-chiaro": "DT/RO/H/RX",
+          "terra-di-siena": "DT/RO/TDS/RX",
+          "cognac": "DT/RO/Q/RX",
+          "fumo-di-londra-light": "DT/RO/FLL/RX",
+          "fumo-di-londra": "DT/RO/F/RX",
+          "milano-eleganza": "DT/RO/MIL/RX",
+          "noce-scuro": "DT/RO/U/RX",
+          "noce-coffee": "DT/RO/E/RX"
+        },
+        "grade": "rustic-select"
       },
       {
         "format": {
@@ -212,7 +246,37 @@
           "en": "DOGHE TOSCANE 90: width 90 mm.* – length 1.900 mm.**"
         },
         "thickness": "mm. 15 (nobile 4 mm.)*",
-        "codes": {}
+        "codes": {
+          "noce-miele": "D90/RO/2/SX",
+          "noce-chiaro": "D90/RO/H/SX",
+          "terra-di-siena": "D90/RO/TDS/SX",
+          "cognac": "D90/RO/Q/SX",
+          "fumo-di-londra-light": "D90/RO/FLL/SX",
+          "fumo-di-londra": "D90/RO/F/SX",
+          "milano-eleganza": "D90/RO/MIL/SX",
+          "noce-scuro": "D90/RO/U/SX",
+          "noce-coffee": "D90/RO/E/SX"
+        },
+        "grade": "standard-prime"
+      },
+      {
+        "format": {
+          "el": "DOGHE TOSCANE 90: πλάτος 90 mm.* – μήκος 1.900 mm.**",
+          "en": "DOGHE TOSCANE 90: width 90 mm.* – length 1.900 mm.**"
+        },
+        "thickness": "mm. 15 (nobile 4 mm.)*",
+        "codes": {
+          "noce-miele": "D90/RO/2/RX",
+          "noce-chiaro": "D90/RO/H/RX",
+          "terra-di-siena": "D90/RO/TDS/RX",
+          "cognac": "D90/RO/Q/RX",
+          "fumo-di-londra-light": "D90/RO/FLL/RX",
+          "fumo-di-londra": "D90/RO/F/RX",
+          "milano-eleganza": "D90/RO/MIL/RX",
+          "noce-scuro": "D90/RO/U/RX",
+          "noce-coffee": "D90/RO/E/RX"
+        },
+        "grade": "rustic-select"
       },
       {
         "format": {
@@ -220,7 +284,36 @@
           "en": "TRE FORMATI 260 – 90 – 190: width 260 – 90 – 190 mm. – length 1.900/2.200 mm.**"
         },
         "thickness": "mm. 15 (nobile 4 mm.)*",
-        "codes": {}
+        "codes": {
+          "noce-miele": "TR/RO/2/SX",
+          "noce-chiaro": "TR/RO/H/SX",
+          "terra-di-siena": "TR/RO/TDS/SX",
+          "cognac": "TR/RO/Q/SX",
+          "fumo-di-londra-light": "TR/RO/FLL/SX",
+          "fumo-di-londra": "TR/RO/F/SX",
+          "milano-eleganza": "TR/RO/MIL/SX",
+          "noce-coffee": "TR/RO/E/SX"
+        },
+        "grade": "standard-prime"
+      },
+      {
+        "format": {
+          "el": "TRE FORMATI 260 – 90 – 190: πλάτος 260 – 90 – 190 mm. – μήκος 1.900/2.200 mm.**",
+          "en": "TRE FORMATI 260 – 90 – 190: width 260 – 90 – 190 mm. – length 1.900/2.200 mm.**"
+        },
+        "thickness": "mm. 15 (nobile 4 mm.)*",
+        "codes": {
+          "noce-miele": "TR/RO/2/RX",
+          "noce-chiaro": "TR/RO/H/RX",
+          "terra-di-siena": "TR/RO/TDS/RX",
+          "cognac": "TR/RO/Q/RX",
+          "fumo-di-londra-light": "TR/RO/FLL/RX",
+          "fumo-di-londra": "TR/RO/F/RX",
+          "milano-eleganza": "TR/RO/MIL/RX",
+          "noce-scuro": "TR/RO/U/RX",
+          "noce-coffee": "TR/RO/E/RX"
+        },
+        "grade": "rustic-select"
       },
       {
         "format": {
@@ -228,7 +321,37 @@
           "en": "SPINA ITALIANA 90°: width 90 mm. – length 620 mm"
         },
         "thickness": "mm. 15 (nobile 4 mm.)",
-        "codes": {}
+        "codes": {
+          "noce-miele": "SPIT/RO/S90/2/SX",
+          "noce-chiaro": "SPIT/RO/S90/H/SX",
+          "terra-di-siena": "SPIT/RO/S90/TDS/SX",
+          "cognac": "SPIT/RO/S90/Q/SX",
+          "fumo-di-londra-light": "SPIT/RO/S90/FLL/SX",
+          "fumo-di-londra": "SPIT/RO/S90/F/SX",
+          "milano-eleganza": "SPIT/RO/S90/MIL/SX",
+          "noce-scuro": "SPIT/RO/S90/U/SX",
+          "noce-coffee": "SPIT/RO/S90/E/SX"
+        },
+        "grade": "standard-prime"
+      },
+      {
+        "format": {
+          "el": "SPINA ITALIANA 90°: πλάτος 90 mm. – μήκος 620 mm",
+          "en": "SPINA ITALIANA 90°: width 90 mm. – length 620 mm"
+        },
+        "thickness": "mm. 15 (nobile 4 mm.)",
+        "codes": {
+          "noce-miele": "SPIT/RO/S90/2/RX",
+          "noce-chiaro": "SPIT/RO/S90/H/RX",
+          "terra-di-siena": "SPIT/RO/S90/TDS/RX",
+          "cognac": "SPIT/RO/S90/Q/RX",
+          "fumo-di-londra-light": "SPIT/RO/S90/FLL/RX",
+          "fumo-di-londra": "SPIT/RO/S90/F/RX",
+          "milano-eleganza": "SPIT/RO/S90/MIL/RX",
+          "noce-scuro": "SPIT/RO/S90/U/RX",
+          "noce-coffee": "SPIT/RO/S90/E/RX"
+        },
+        "grade": "rustic-select"
       },
       {
         "format": {
@@ -236,7 +359,35 @@
           "en": "SPINA FRANCESE 45°: width 90 mm. – length 580 mm"
         },
         "thickness": "mm. 15 (nobile 4 mm.)",
-        "codes": {}
+        "codes": {
+          "noce-miele": "SPFR/RO/S45/2/SX",
+          "noce-chiaro": "SPFR/RO/S45/H/SX",
+          "terra-di-siena": "SPFR/RO/S45/TDS/SX",
+          "cognac": "SPFR/RO/S45/Q/SX",
+          "fumo-di-londra-light": "SPFR/RO/S45/FLL/SX",
+          "fumo-di-londra": "SPFR/RO/S45/F/SX",
+          "noce-scuro": "SPFR/RO/S45/U/SX",
+          "noce-coffee": "SPFR/RO/S45/E/SX"
+        },
+        "grade": "standard-prime"
+      },
+      {
+        "format": {
+          "el": "SPINA FRANCESE 45°: πλάτος 90 mm. – μήκος 580 mm",
+          "en": "SPINA FRANCESE 45°: width 90 mm. – length 580 mm"
+        },
+        "thickness": "mm. 15 (nobile 4 mm.)",
+        "codes": {
+          "noce-miele": "SPFR/RO/S45/2/RX",
+          "noce-chiaro": "SPFR/RO/S45/H/RX",
+          "terra-di-siena": "SPFR/RO/S45/TDS/RX",
+          "cognac": "SPFR/RO/S45/Q/RX",
+          "fumo-di-londra-light": "SPFR/RO/S45/FLL/RX",
+          "fumo-di-londra": "SPFR/RO/S45/F/RX",
+          "noce-scuro": "SPFR/RO/S45/U/RX",
+          "noce-coffee": "SPFR/RO/S45/E/RX"
+        },
+        "grade": "rustic-select"
       },
       {
         "format": {
@@ -244,7 +395,35 @@
           "en": "SPINA UNGHERESE 30°: width 90 mm. – length 590 mm"
         },
         "thickness": "mm. 15 (nobile 4 mm.)",
-        "codes": {}
+        "codes": {
+          "noce-miele": "SPUN/RO/S30/2/SX",
+          "noce-chiaro": "SPUN/RO/S30/H/SX",
+          "terra-di-siena": "SPUN/RO/S30/TDS/SX",
+          "cognac": "SPUN/RO/S30/Q/SX",
+          "fumo-di-londra-light": "SPUN/RO/S30/FLL/SX",
+          "fumo-di-londra": "SPUN/RO/S30/F/SX",
+          "noce-scuro": "SPUN/RO/S30/U/SX",
+          "noce-coffee": "SPUN/RO/S30/E/SX"
+        },
+        "grade": "standard-prime"
+      },
+      {
+        "format": {
+          "el": "SPINA UNGHERESE 30°: πλάτος 90 mm. – μήκος 590 mm",
+          "en": "SPINA UNGHERESE 30°: width 90 mm. – length 590 mm"
+        },
+        "thickness": "mm. 15 (nobile 4 mm.)",
+        "codes": {
+          "noce-miele": "SPUN/RO/S30/2/RX",
+          "noce-chiaro": "SPUN/RO/S30/H/RX",
+          "terra-di-siena": "SPUN/RO/S30/TDS/RX",
+          "cognac": "SPUN/RO/S30/Q/RX",
+          "fumo-di-londra-light": "SPUN/RO/S30/FLL/RX",
+          "fumo-di-londra": "SPUN/RO/S30/F/RX",
+          "noce-scuro": "SPUN/RO/S30/U/RX",
+          "noce-coffee": "SPUN/RO/S30/E/RX"
+        },
+        "grade": "rustic-select"
       },
       {
         "format": {
@@ -252,7 +431,37 @@
           "en": "JUMBO SPINA SMALL 38°: width 190 mm. – length 380 mm"
         },
         "thickness": "mm. 15 (nobile 4 mm.)",
-        "codes": {}
+        "codes": {
+          "noce-miele": "JSLL/RO/2/SX",
+          "noce-chiaro": "JSLL/RO/H/SX",
+          "terra-di-siena": "JSLL/RO/TDS/SX",
+          "cognac": "JSLL/RO/Q/SX",
+          "fumo-di-londra-light": "JSLL/RO/FLL/SX",
+          "fumo-di-londra": "JSLL/RO/F/SX",
+          "milano-eleganza": "JSLL/RO/MIL/SX",
+          "noce-scuro": "JSLL/RO/U/SX",
+          "noce-coffee": "JSLL/RO/E/SX"
+        },
+        "grade": "standard-prime"
+      },
+      {
+        "format": {
+          "el": "JUMBO SPINA SMALL 38°: πλάτος 190 mm. – μήκος 380 mm",
+          "en": "JUMBO SPINA SMALL 38°: width 190 mm. – length 380 mm"
+        },
+        "thickness": "mm. 15 (nobile 4 mm.)",
+        "codes": {
+          "noce-miele": "JSLL/RO/2/RX",
+          "noce-chiaro": "JSLL/RO/H/RX",
+          "terra-di-siena": "JSLL/RO/TDS/RX",
+          "cognac": "JSLL/RO/Q/RX",
+          "fumo-di-londra-light": "JSLL/RO/FLL/RX",
+          "fumo-di-londra": "JSLL/RO/F/RX",
+          "milano-eleganza": "JSLL/RO/MIL/RX",
+          "noce-scuro": "JSLL/RO/U/RX",
+          "noce-coffee": "JSLL/RO/E/RX"
+        },
+        "grade": "rustic-select"
       }
     ]
   },
@@ -270,6 +479,18 @@
         "el": "Ονομαστικό πάχος ευγενούς στρώσης +/- 0,5 mm",
         "en": "Nominal top layer +/- 0.5 mm"
       }
+    }
+  ],
+  "grades": [
+    {
+      "id": "standard-prime",
+      "name": "Standard Prime",
+      "symbol": "▵"
+    },
+    {
+      "id": "rustic-select",
+      "name": "Rustic Select",
+      "symbol": "□"
     }
   ],
   "material": {},
