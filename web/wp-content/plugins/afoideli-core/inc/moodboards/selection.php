@@ -395,6 +395,66 @@ function afoideli_moodboards_page_answer( array $out, string $lang, array $recor
 	);
 }
 
+/**
+ * A collection's preview on its maker's page placed on a board (D-165): the entry's default choice, the first the
+ * index orders for it (a tile range's field tile, its edge-to-edge sample, before any other piece), else, for a
+ * collection whose records give no finish picture, its labelled collection photograph. Exact or a visual reference as
+ * the index holds it, the verdict the Moodboards page shows for the same choice. Two queries: the card, the choice.
+ *
+ * @param string $lang       "el" or "en".
+ * @param string $collection A collection's id.
+ * @return array The selection route's answer.
+ */
+function afoideli_moodboards_preview( string $lang, string $collection ): array {
+	global $wpdb;
+	$build = afoideli_moodboards_build( $lang );
+	$out   = array(
+		'ready'    => $build > 0,
+		'build'    => $build,
+		'found'    => false,
+		'exact'    => false,
+		'complete' => false,
+		'parts'    => false,
+		'entry'    => null,
+		'choices'  => array(),
+		'combo'    => null,
+	);
+	if ( $build <= 0 || '' === $collection ) {
+		return $out;
+	}
+	$entries = afoideli_moodboards_table();
+	$choices = afoideli_moodboards_choices_table();
+	// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table names are the site's own.
+	$card = json_decode( (string) $wpdb->get_var( $wpdb->prepare( "SELECT card FROM {$entries} WHERE build = %d AND lang = %s AND uid = %s", $build, $lang, $collection ) ), true );
+	if ( ! is_array( $card ) ) {
+		return $out;
+	}
+	$data = $wpdb->get_var( $wpdb->prepare( "SELECT data FROM {$choices} WHERE build = %d AND lang = %s AND uid = %s ORDER BY pos LIMIT 1", $build, $lang, $collection ) );
+	// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	$choice = is_string( $data ) ? json_decode( $data, true ) : null;
+	if ( ! is_array( $choice ) ) {
+		$choice = afoideli_moodboards_cover_choice( $card );
+	}
+	if ( ! is_array( $choice ) ) {
+		return $out;
+	}
+	return array_merge(
+		$out,
+		array(
+			'found'    => true,
+			'exact'    => true === ( $choice['exact'] ?? null ),
+			'complete' => true === ( $choice['exact'] ?? null ),
+			'entry'    => array(
+				'id'        => (string) $card['id'],
+				'name'      => (string) $card['name'],
+				'brandName' => (string) $card['brandName'],
+				'href'      => (string) $card['href'],
+			),
+			'choices'  => array( $choice ),
+		)
+	);
+}
+
 /** The product of a collection whose format prints a code, or null. Bounded: a handful of candidate records. */
 function afoideli_moodboards_product_of_code( string $collection, string $code ): ?string {
 	global $wpdb;

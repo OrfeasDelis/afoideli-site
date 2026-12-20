@@ -2,9 +2,9 @@
   "id": "moodboards",
   "title": "Moodboards",
   "state": "locked",
-  "version": 2,
+  "version": 3,
   "lockedOn": "2026-12-20",
-  "decision": "D-161",
+  "decision": "D-165",
   "specification": "docs/design/pages/MOODBOARDS.md",
   "records": null,
   "layout": {
@@ -45,22 +45,23 @@
       "tests/php/moodboards-page.test.php",
       "tests/wp/suites/moodboards.mjs",
       "tests/browser/moodboards.mjs",
-      "tests/browser/moodboards-add.mjs"
+      "tests/browser/moodboards-add.mjs",
+      "tests/browser/moodboards-brand.mjs"
     ]
   },
   "pins": {
-    "docs/locks/moodboards.md": "e66e0e08e76a499532981d73a5f9ff9f0eebb5d5da2f6bd483fd6ad1329a52f2",
-    "docs/design/pages/MOODBOARDS.md": "4bf8052b5895a8088290c918892c5ff8d1b661e0d9815ec15e56b644dc51ea81",
+    "docs/locks/moodboards.md": "c2f5114818e4ee409e902aa28bff8f21941fcea31850dbd44d0688a4f6840bf0",
+    "docs/design/pages/MOODBOARDS.md": "6ea9ba2a278ab6c843b18929119d2ac78f995ab63a16c9799d92210580e4f8af",
     "web/wp-content/plugins/afoideli-core/inc/moodboards/derive.php": "b0b9eb1d583bbb990137ef03a58ad411851a0c16cc16b4fd550024a7dadcbd80",
-    "web/wp-content/plugins/afoideli-core/inc/moodboards.php": "7615a0d4d1a6bc3f02f99dbe1e812ea59942b3dcc7133305af3c1d851f52990d",
-    "web/wp-content/themes/afoideli/inc/moodboards.php": "aa34271ac2fb8e683adfa84d7952759bef7258d4bcbe70c7dd838937dc7b8e5e",
+    "web/wp-content/plugins/afoideli-core/inc/moodboards.php": "dee1a4c990ebf35df43a8d8aa710c122f48503a9bcb48b2079c8e6291eedd3fa",
+    "web/wp-content/themes/afoideli/inc/moodboards.php": "d57f5b3f5f129760c380b52ac9882c3bc4ebda953eeff363201a7fc5e8cccf0c",
     "web/wp-content/themes/afoideli/views/moodboards.php": "b25b0c960f78c09ab1048cbf196174aad2ac30614551469b36038860207735d7",
     "web/wp-content/themes/afoideli/assets/css/moodboards.css": "005904b7b4ade17085104d47cf32914cf17eeab5da01fb1e438790ec980b2ae6",
     "web/wp-content/themes/afoideli/assets/js/moodboards.js": "64b9c1aeee548c2059f4c583546860b73ffb20511b077fe98865aa779bc93491",
     "web/wp-content/themes/afoideli/assets/js/moodboards-store.js": "2948ee7ac5a2a455037216dee8832bc8d6ae7fd2b586eb88ad03366bc6a5efc2",
-    "web/wp-content/plugins/afoideli-core/inc/moodboards/selection.php": "3f6b93c6878780fc6ad369d28224d23a42074c3746a5cdabc22b845a1e03d3dd",
-    "web/wp-content/themes/afoideli/assets/js/moodboards-add.js": "6a7d263d3a6feee32421231389ab2ba3480cae116978fd2566bccc5ed5826fb4",
-    "web/wp-content/themes/afoideli/assets/css/moodboards-add.css": "3e73d3778ff219f9e7499966fa4f73c915331bd3f02f227edd1ae74f18a0375c"
+    "web/wp-content/plugins/afoideli-core/inc/moodboards/selection.php": "b459fa015e10d6abf26bc0e42cc277101f9d27f1cc17b499dbbda28b65aa6ab6",
+    "web/wp-content/themes/afoideli/assets/js/moodboards-add.js": "caa5658ce9c7807ae3c9f7d41e84c07e3a3b8af1f4fbbf7ae1bac0ef0f5608b3",
+    "web/wp-content/themes/afoideli/assets/css/moodboards-add.css": "0a8e18b9355bafe93449d5f5874779403a0ac07ea9206f0c79ca0f6a32b4fd66"
   },
   "history": [
     {
@@ -74,6 +75,12 @@
       "date": "2026-12-20",
       "decision": "D-161",
       "note": "Add to board from the product pages (#87): the selection route, its script and sheet, and the sanitary verdict of D-164"
+    },
+    {
+      "version": 3,
+      "date": "2026-12-20",
+      "decision": "D-165",
+      "note": "Add to board from a maker's collection previews: the preview route, the card and room action, the brand browser test"
     }
   ]
 }

@@ -2,9 +2,9 @@
   "id": "brand",
   "title": "Brand profile",
   "state": "locked",
-  "version": 1,
+  "version": 2,
   "lockedOn": "2026-12-20",
-  "decision": "D-177",
+  "decision": "D-165",
   "specification": "docs/design/pages/BRAND.md",
   "records": null,
   "layout": {
@@ -69,8 +69,8 @@
     }
   },
   "pins": {
-    "docs/locks/brand.md": "f65246b982333f354ce343e72a7d526f856103e7ddebccc720ca4127894eb000",
-    "docs/design/pages/BRAND.md": "6c3943b27d6644539e7086a8c69eaf9085f1da9cdc1273b2d207d303c84bfd09",
+    "docs/locks/brand.md": "93829ddc00922046618baa92c023a3e295734baf1b2b81f2628f5a70d5d68c90",
+    "docs/design/pages/BRAND.md": "22c58e6831c2ec5cb1df6512e4aafe199a6f1f02433e08aa736eef263282c611",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/brand.php": "c6fa91355b02fa7f4e8fad31a0a85e908485808091e00e83152a65dae92ea071",
     "web/wp-content/themes/afoideli/inc/brand.php": "dd7a9bd50141d772a64f5b2a7a1f6748f7be46220344372e3d8f1d8243415ddb",
     "web/wp-content/themes/afoideli/views/brand.php": "cdcaecb3a0f223a5ba4c96595ad839fd73aa4dfae197c655926944c8b1f138dd",
@@ -84,6 +84,12 @@
       "date": "2026-12-20",
       "decision": "D-177",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-20",
+      "decision": "D-165",
+      "note": "The specification and lock name the Moodboards family's Add to board on the collection cards and below the introduction; no layout file changed"
     }
   ]
 }

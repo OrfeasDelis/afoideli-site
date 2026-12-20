@@ -229,5 +229,31 @@ export default async function moodboards({ ROOT, check, wp, importAll, read, wri
   const product = await get("/products/fantini-nostromo-24028436/");
   check("a product page loads the action's script and words; its HTML holds no board", /moodboards-add\.js/.test(product.html) && /"moodboards":\{/.test(product.html) && !product.html.includes("mb-add-panel"));
 
+  // ------------------------------------------------------------------------- a maker's collection previews (D-165)
+  const preview = (lang, collection) => sel({ lang, collection, preview: "1" });
+  const firstChoice = async (lang, collection) => (await route(`/${collection}`, { lang, limit: "1" })).choices?.[0];
+  for (const lang of ["el", "en"]) {
+    const marbles = await Promise.all(["florim-marble", "wow-design-marble"].map((id) => preview(lang, id)));
+    check(
+      `${lang}: the two Marble ranges of two makers preview as two entries, each its own default choice`,
+      marbles.every((m, i) => m.status === 200 && m.entry.id === ["florim-marble", "wow-design-marble"][i] && m.choices.length === 1) && marbles[0].choices[0].image.src !== marbles[1].choices[0].image.src,
+      JSON.stringify(marbles.map((m) => [m.entry?.id, m.choices?.[0]?.id])),
+    );
+    const field = await firstChoice(lang, "florim-marble");
+    check(`${lang}: a tile range's preview is its first choice, the field tile's sample, with the index's verdict`, marbles[0].choices[0].id === field?.id && marbles[0].choices[0].type === "tile-sample" && marbles[0].exact === field?.exact);
+    const photo = await preview(lang, "fima-slide");
+    check(`${lang}: a photo-only collection previews as its labelled collection photograph, a visual reference`, photo.status === 200 && photo.choices[0].type === "collection-photo" && photo.choices[0].labelled === true && !photo.exact && photo.choices[0].image?.url, JSON.stringify(photo).slice(0, 300));
+    const cielo = read("collections/ceramica-cielo-itaca.json");
+    const many = await preview(lang, cielo.id);
+    const own = await firstChoice(lang, cielo.id);
+    check(`${lang}: a maker of several categories: its collection's preview is the index's first choice, exact as the index says`, many.status === 200 && many.choices[0].id === own?.id && many.exact === own?.exact);
+  }
+  check("an unknown collection has no preview", (await preview("el", "no-such-collection")).status === 404);
+  const makerPage = await get("/brands/florim/");
+  check(
+    "a maker's page loads the action and its words, never the board editor; its HTML holds no board and no action",
+    /moodboards-add\.js/.test(makerPage.html) && !/assets\/js\/moodboards\.js/.test(makerPage.html) && /"moodboards":\{/.test(makerPage.html) && !/class="mb-add/.test(makerPage.html),
+  );
+
   check("wp afd verify passes after the Moodboards workflow", wp(["afd", "verify", `--dir=${dir}`]).ok);
 }
