@@ -24,7 +24,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** The revision of the rule. Part of every build's fingerprint: a change here rebuilds the index. */
-const AFOIDELI_MOODBOARDS_RULE = 6;
+const AFOIDELI_MOODBOARDS_RULE = 7;
 
 /** The kinds of picture a choice or a cover can be. A labelled kind is named as such wherever it is shown. */
 const AFOIDELI_MOODBOARDS_TYPES = array(
@@ -38,6 +38,9 @@ const AFOIDELI_MOODBOARDS_TYPES = array(
 
 /** Categories whose finish samples are the material's face: a sample is placed edge to edge (D-141). */
 const AFOIDELI_MOODBOARDS_SURFACES = array( 'tiles', 'wall-panels', 'parquet', 'natural-materials' );
+
+/** The tile collections (D-166): their default choice is the field tile's sample; every other collection's, its photograph. */
+const AFOIDELI_MOODBOARDS_TILES = 'tiles';
 
 /**
  * The tile trims of lib/content/tile-trims.ts (D-125), word for word: steps, skirtings and other finishing pieces.
@@ -629,6 +632,12 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 	}
 	$exact = count( array_filter( array_column( $choices, 'exact' ) ) );
 
+	// The entry's default choice (D-166): a tile collection's first choice, its field tile's sample edge to edge; for
+	// every other collection its labelled collection photograph, where it has one. One that has none keeps its first
+	// choice and is reported (`default_no_photo`): a photograph is never borrowed.
+	$tiles   = AFOIDELI_MOODBOARDS_TILES === $category;
+	$default = array() === $choices ? ( null !== $cover ? 'cover' : null ) : ( ! $tiles && null !== $cover ? 'cover' : (string) $choices[0]['id'] );
+
 	// The words that find the entry, in both languages: its name, its maker, its categories and looks.
 	$words = array( $name, $brand_name );
 	foreach ( array_merge( $cats, $looks ) as $id ) {
@@ -660,6 +669,7 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 				'choices'    => count( $choices ),
 				'exact'      => $exact,
 				'photoOnly'  => array() === $choices,
+				'default'    => $default,
 			),
 		),
 		'choices' => $choices,
@@ -668,6 +678,7 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 			'exact'         => $exact,
 			'photo_only'    => array() === $choices,
 			'missing_photo' => null === $cover,
+			'default_no_photo' => ! $tiles && null === $cover && array() !== $choices,
 			'unmapped'      => $unmapped,
 			'special'       => $special,
 			'renamed'       => $renamed,

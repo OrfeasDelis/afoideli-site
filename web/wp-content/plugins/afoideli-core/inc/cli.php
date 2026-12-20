@@ -332,6 +332,7 @@ class Afoideli_CLI {
 					'choices'       => (int) ( $counts['choices'] ?? 0 ),
 					'exact'         => (int) ( $counts['exact'] ?? 0 ),
 					'photo only'    => count( (array) ( $counts['photo_only'] ?? array() ) ),
+					'default without photo' => count( (array) ( $counts['default_no_photo'] ?? array() ) ),
 					'unmapped'      => count( (array) ( $counts['unmapped'] ?? array() ) ),
 					'renamed'       => count( (array) ( $counts['renamed'] ?? array() ) ),
 					'built at'      => (string) ( $state['built_at'] ?? '' ),
@@ -370,6 +371,7 @@ class Afoideli_CLI {
 				WP_CLI::log( '  against the brand directory: ' . ( null === $r['directory'] ? 'not on this site' : ( array() === $r['directory'] ? 'the same brand and collection ids' : implode( '; ', $r['directory'] ) ) ) );
 				WP_CLI::log( '  photo-only collections: ' . $list( $r['photo_only'] ) );
 				WP_CLI::log( '  collections without a photograph: ' . $list( $r['missing_photo'] ) );
+				WP_CLI::log( '  collections other than tiles that open on a choice, for want of a photograph (D-166): ' . $list( $r['default_no_photo'] ) );
 				WP_CLI::log( '  unmapped variants: ' . $list( $r['unmapped'] ) );
 				WP_CLI::log( '  special pieces left out: ' . $list( $r['special'] ) );
 				WP_CLI::log( '  finishes named only by a size or a code, shown by a recorded name: ' . $list( $r['renamed'] ) );
