@@ -24,67 +24,71 @@
   if (snapshot) {
     for (const a of document.querySelectorAll('a[href]')) {
       const match = /^(\/en)?\/categories\/tiles\/(?:([a-z-]+)\/)?$/.exec(a.pathname);
-      if (match && !a.search && !a.hash) {
+      if (match && !a.search && (!a.hash || a.matches('.td-look'))) {
         const [,en,look] = match;
-        a.href = (look || (en ? 'en' : 'index')) + (look && en ? '-en' : '') + '.html';
+        a.href = (look || (en ? 'en' : 'index')) + (look && en ? '-en' : '') + '.html' + a.hash;
       }
     }
   }
 
-  const rail = one('.td-looks');
-  // A hover or keyboard focus previews a material. Touch follows the real link on the first tap.
-  // Wait for every changed face before revealing it. A slower earlier preview can never take over.
-  const mural = one('.td-mural');
-  if (mural) {
-    const index = one('.td-index'), current = one('[aria-current]',index);
-    const faces = all('[data-slot]',mural);
-    let intent = 0, target = current;
-    for (const img of all('img',mural)) {
-      img.onerror = () => { mural.hidden = true; };
-      if (img.complete && !img.naturalWidth) mural.hidden = true;
-    }
-    function preview(link) {
-      if (!link || link === target || mural.hidden) return;
-      target = link;
-      const version = ++intent;
-      const palette = link.dataset.palette.split(' ');
-      const swaps = faces.map(face => {
-        const src = palette[face.dataset.slot] || face.dataset.original;
-        const old = one('img',face);
-        if (src === old.src) return null;
-        const next = new Image(320,320);
-        next.alt = '';
-        next.src = src;
-        return {old,next};
-      }).filter(Boolean);
-      Promise.all(swaps.map(({next}) => next.decode())).then(() => {
-        if (version !== intent) return;
-        for (const {old,next} of swaps) {
-          one('.td-previous',old.parentElement)?.remove();
-          old.replaceWith(next);
-          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            const previous = old;
-            previous.className = 'td-previous';
-            next.after(previous);
-            for (const event of ['animationend','animationcancel']) previous.addEventListener(event,() => previous.remove(),{once:true});
-          }
-        }
-      }).catch(() => { if (version === intent) target = null; });
-    }
-    index.addEventListener('pointerover',e => {
-      if (e.pointerType === 'mouse') preview(e.target.closest('a'));
-    });
-    index.addEventListener('pointerleave',() => preview(one('a:focus-visible',index) || current));
-    index.addEventListener('focusin',e => preview(e.target.closest('a')));
-    index.addEventListener('focusout',e => { if (!index.contains(e.relatedTarget)) preview(current); });
+  // Keep the full set of links with scripts off. On small screens, seven secondary links
+  // can be revealed without needing to swipe through a row of cropped names.
+  const looks = one('.td-looks');
+  const expand = one('.td-extra',looks);
+  const rest = one('.td-rest',looks);
+  const folder = one('.td-switch',looks);
+  if (expand && rest) {
+    const sync = () => {
+      expand.hidden = tablet.matches;
+      rest.hidden = !tablet.matches && expand.getAttribute('aria-expanded') !== 'true';
+    };
+    expand.onclick = () => {
+      expand.setAttribute('aria-expanded',String(rest.hidden));
+      sync();
+      if (!rest.hidden) {
+        one('a',rest).focus({preventScroll:true});
+        rest.scrollIntoView({block:'nearest',behavior:'instant'});
+      }
+    };
+    tablet.addEventListener('change',sync);
+    sync();
   }
-  rail.addEventListener('keydown', e => {
-    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
-    const items = all('a',rail), delta = e.key === 'ArrowLeft' ? -1 : 1;
+  // A link promising collections explicitly selects that view, including after a Products visit.
+  looks.addEventListener('click',e => {
+    const link = e.target.closest('.td-look');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
+    session.write('view','collections');
+    if (link.pathname === location.pathname && link.search === location.search) {
+      if (folder) folder.open = false;
+      setView('collections',false);
+    }
+  });
+  looks.addEventListener('keydown',e => {
+    if (e.key === 'Escape') {
+      if (folder?.open) {
+        folder.open = false;
+        one('summary',folder).focus();
+      } else if (expand && !expand.hidden && !rest.hidden) {
+        expand.click();
+        expand.focus();
+      }
+    }
+    if (!e.target.matches('.td-look') || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    const items = all('.td-look',looks).filter(el => el.getClientRects().length);
+    const delta = e.key === 'ArrowLeft' ? -1 : 1;
     e.preventDefault();
     items[e.key === 'Home' ? 0 : e.key === 'End' ? items.length-1 :
       (items.indexOf(e.target) + delta + items.length) % items.length].focus();
   });
+  for (const img of all('.td-scene img',looks)) {
+    const failed = () => {
+      if (img.hasAttribute('srcset')) { img.removeAttribute('srcset'); return; }
+      img.closest('.td-room')?.classList.remove('td-room');
+      img.parentElement.hidden = true;
+    };
+    img.onerror = failed;
+    if (img.complete && !img.naturalWidth) failed();
+  }
   const active = () => views.find(section => !section.hidden);
   function columns(delta = 0) {
     const group = desktop.matches ? 'wide' : tablet.matches ? 'middle' : 'phone';

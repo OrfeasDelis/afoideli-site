@@ -25,21 +25,13 @@ const grid = svg('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z');
 const dense = svg('M2 2h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4zM2 10h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4zM2 18h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4z');
 const board = svg('M3 3h12v12H3zm6 12v6h12V9h-6');
 
-// The same drawing is re-laid with the selected look's own chart. Names identify real samples.
-// No colour value is painted in. First available samples cover a changed or newly added look.
-const samples = {
-  stone: ['florim-stone-life', 'Shell', 'Graphit', 'Haze'],
-  marble: ['florim-i-marmi', 'Étoile Illusion', 'Brèche Capraia', 'Statuario'],
-  terracotta: ['florim-sensiterre', 'Mattone', 'Amaranto', 'Cotone'],
-  wood: ['kronos-wood-side', 'Oak', 'Nut'],
-  concrete: ['florim-industrial', 'Steel', 'Plomb', 'Sage'],
-  metal: ['florim-flowtech', 'Burnished', 'Russet', 'Aged Bronze'],
-  terrazzo: ['florim-sensivenezia', 'Fenice', 'Arsenale', 'Rialto'],
-  decorative: ['florim-araldica', 'Base Blu', 'Base Corallo', 'Base Azzurro'],
-  patterned: ['florim-tesori', 'Broccato Grigio', 'Anelli Grigio', 'Anelli Bianco'],
-  artistic: ['florim-archeologie', 'Archeologie Grigio', 'Archeologie Bianco'],
-  bricklane: ['kronos-kore', 'Canyon', 'Forest', 'Umber']
+// Four opening photographs in the taxonomy's order. Source only from a member of that look.
+// This choice of crop never changes membership, counts or the order of the results.
+const rooms = {
+  stone: 'kronos-carriere-du-kronos', marble: 'florim-bw-marble',
+  terracotta: 'provenza-fornace-provenza', wood: 'kronos-wood-side'
 };
+const leadLooks = 4;
 const derivative = (src, width) => store + src.replace(/(\.\w+)$/, '.w' + width + '$1');
 function image(m, priority, sizes) {
   // Landscape rooms lose both sides in a portrait slot. Keep sufficient pixels for the crop.
@@ -99,13 +91,10 @@ function indexPage(lang, look) {
   }
   const compare = new Intl.Collator(lang, {numeric:true}).compare;
   const catalogues = [...makers].sort((a,b) => compare(a[1],b[1]));
-  const pictures = Object.fromEntries(looks.map(({id}) => {
+  const pictures = Object.fromEntries(looks.map(({id},index) => {
     const sets = catalogue(lang,id).collections;
-    const [uid,...names] = samples[id] ?? [];
-    const source = sets.find(c => c.id === uid);
-    const chosen = names.map(name => source?.swatches[name]).filter(Boolean);
-    const available = chosen.length ? chosen : sets.flatMap(c => Object.values(c.swatches)).slice(0,3);
-    return [id, {count:sets.length, swatches:available.map(path => derivative(path,320))}];
+    const photo = index < leadLooks && (sets.find(c => c.id === rooms[id])?.media || sets.find(c => c.media)?.media);
+    return [id,{count:sets.length,photo}];
   }));
   return {looks,collections,products,codes,match,offered,choices,catalogues,pictures,swatches,compare};
 }
@@ -265,26 +254,42 @@ export function preview(address, fragment = '') {
   const tools = new URLSearchParams(state);
   tools.delete('q');
   const summary = sets(collections.length) + tr(' και ',' and ') + pieces(products.length);
-  // The drawing is decorative. All navigation, including script-free use, is through named links.
-  // The last number, where present, picks the local swatch for that face of the courtyard.
-  const layout = [
-    ['sky','artistic'], ['sea','marble'], ['sun','bricklane'], ['wall','terracotta',0],
-    ['vault','metal'], ['opening','patterned'], ['tower','wood'], ['edge','decorative',1],
-    ['ground','terrazzo',2], ['return','concrete',1], ['steps','stone']
-  ];
-  const fallback = Object.values(pictures).flatMap(p => p.swatches)[0];
-  const links = [{id:'',short:all}, ...looks].map(({id,short}) => {
-    const count = id ? pictures[id].count : catalogue(lang,'').collections.length;
-    return `<a href="${root}${id ? id + '/' : ''}"${id === look ? ' aria-current="page"' : ''}
-        data-palette="${esc(pictures[id]?.swatches.join(' '))}">
-        <span>${esc(short)}</span><sup class="type-caption" aria-hidden="true">${count}</sup><span class="ad-sr">, ${sets(count)}</span></a>`;
-  }).join('\n        ');
-  const mural = !fallback ? '' : layout.map(([plane,id,slot]) => {
-    const base = pictures[id]?.swatches[0] || fallback;
-    const source = pictures[look]?.swatches[slot] || base;
-    const target = slot == null ? '' : ` data-slot="${slot}" data-original="${esc(base)}"`;
-    return `<span class="td-${plane}"${target}><img width="320" height="320" loading="lazy" decoding="async" alt="" src="${esc(source)}"></span>`;
-  }).join('\n        ');
+  // Every destination is an anchor in the response. A look opens straight onto its results.
+  const compact = !!(look || n || applied || activeField);
+  const titleLooks = look ? tr('Αλλαγή όψης','Change look') : tr('Επιλέξτε όψη','Choose a look');
+  const moreCount = looks.length - leadLooks;
+  const moreLooks = moreCount === 1 ? tr('1 ακόμη όψη','1 more look') : moreCount + tr(' ακόμη όψεις',' more looks');
+  const browseAll = tr('Όλα τα πλακάκια','All tiles');
+  const direct = (item, opening) => {
+    const {id,short} = item;
+    const {count,photo} = pictures[id];
+    const current = id === look;
+    const action = current ? tr('Στις συλλογές','Go to collections') : tr('Δείτε ','View ') + sets(count);
+    const href = current ? base + '#collections' : root + id + '/';
+    const sizes = '(max-width: 760px) 46vw, (max-width: 1560px) 23vw, 350px';
+    const img = opening && photo ? image({...photo,alt:''},false,sizes) : '';
+    return `<a href="${href}" class="td-look${img ? ' td-room' : ''}" data-look="${id}"${current ? ' aria-current="page"' : ''}>
+          ${img ? `<span class="td-scene">${img}</span>` : ''}
+          <span class="td-caption"><span class="td-look-title">${esc(short)}</span>
+            <span class="td-look-cta">${opening ? esc(action) : sets(count)}</span>${go}</span>
+        </a>`;
+  };
+  const roomsNav = `<div class="td-choices">
+      <div class="td-openers">
+        ${looks.slice(0,leadLooks).map(item => direct(item,true)).join('\n        ')}
+      </div>
+      ${moreCount > 0 ? `<div class="td-rest" id="more-looks">
+        ${looks.slice(leadLooks).map(item => direct(item,false)).join('\n        ')}
+      </div>` : ''}
+    </div>`;
+  const moreButton = moreCount > 0 ? `<button hidden class="td-extra" aria-expanded="false" aria-controls="more-looks"><span>${moreLooks}</span>${down}</button>` : '';
+  const pickLooks = compact ? `<details class="td-switch">
+      <summary>${titleLooks} ${down}</summary>
+      ${roomsNav}
+    </details>
+    <a class="td-every" href="${root}">${browseAll} ${go}</a>`
+    : `<div class="td-pick"><span>${titleLooks}</span>${moreButton}</div>
+    ${roomsNav}`;
   if (fragment === '#totals') return `<span id="totals">${filterStatus}</span>`;
   if (fragment === '#filters') return `<div id="filters">${picker(activeField)}</div>`;
   if (n && fragment === '#' + active) return section(active);
@@ -305,10 +310,7 @@ export function preview(address, fragment = '') {
       </form>
     </div>
     <nav class="td-looks" id="looks" aria-label="${tr('Πλακάκια ανά όψη','Tiles by look')}">
-      ${mural ? `<div class="td-mural" aria-hidden="true">\n        ${mural}\n      </div>` : ''}
-      <div class="td-index">
-        ${links}
-      </div>
+      ${pickLooks}
     </nav>
     <div class="td-results" id="results">
       <div class="td-bar">
