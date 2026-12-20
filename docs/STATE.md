@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. What came before is in
 [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-20 at 15:10 Athens time, on the branch `docs/v2-state`, by the coordinator of the v2 round the owner
+Updated 2026-12-20 at 15:55 Athens time, on the branch `docs/v2-state`, by the coordinator of the v2 round the owner
 briefed on 19 December ("I have chosen the design in PR #76 as the new foundation for our website… Call the existing
 WordPress baseline v1 and the new site v2"): **v2 is built on the integration branch `release/v2`; `main` is still
 v1 plus #74 and the design #76, and nothing is deployed.** v1 is `main` at `975d2ed` (branch `archive/v1`; the
@@ -23,12 +23,13 @@ fixtures of `tests/v2/fixtures/` (no address lost, 414 redirects pass, no canoni
 changed), the owner's named cases of his brief's section 6, axe on 19 pages, `scripts/perf/measure.mjs` (no page newly
 over a budget) and a rehearsed rollback that kept a page, an upload and two enquiries made after promotion. GitHub's
 checks, on MariaDB, passed on every merged pull request. **Not run:** MariaDB locally, Polylang Pro, a host, a
-phone, Safari, Firefox, a screen reader, a structured-data validator, a real upload. **Open at this writing:** #93
-(the rollback target corrected in `docs/v1-archive.md`), a fix for `tests/browser/mobile.mjs` failing in some full
-runs (the phone listing bar under the v2 header) with a look at layout shift on two product pages, and the owner's
-"Yes" of 20 December to a non-tile collection's default board choice being its photograph (D-166). Next: those three,
-then the promotion pull request from `release/v2` to `main`, which the owner merges; then the tag `v2` on that commit.
-The paragraph before this one is in `docs/state/history.md`.
+phone, Safari, Firefox, a screen reader, a structured-data validator, a real upload. Merged after that pass: #93 (the rollback target corrected in `docs/v1-archive.md`) and #94 (D-166: by the owner's
+"Yes" of 20 December, every collection outside the tiles category opens on its collection photograph on a board;
+`moodboards` at version 4). **Open at this writing:** #95 (D-137: `tests/browser/phone-filter.mjs` waits for each
+scroll's event; it failed in some full runs through its own timing, the page is unchanged), ready for his merge.
+Measured for D-137 and left as found: layout shift of 0.16 to 0.20 on the SensiTerre Cubo and Nostromo product pages
+at 1440 px, the same on v1. Next: #95, then the promotion pull request from `release/v2` to `main`, which the owner
+merges; then the tag `v2` on that commit. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
@@ -568,6 +569,16 @@ His merge of #24 approved each as built (D-058); none is answered in words, so e
 - **The facts' order**, the caption under the photographs and the build's five look decisions of D-055.
 
 ## Known gaps in what exists
+
+- **Found by the v2 verification and left for later**, none made worse by v2 (measured on SQLite with free
+  Polylang): 365 pages without a meta description, both home pages among them (`settings.json` `seo.description` is a
+  placeholder); 21 pages with a head-tag gap (7 term pages without hreflang, 8 `/categories/taps/<brand>/` pages
+  without a canonical, 6 language links not mutual); `/categories/tiles/wallpaper/` answers Not found; 12 collections
+  and 137 products per language whose families are not built yet are drawn by WordPress's generic template; Nostromo's
+  collection and product pages run 102 to 105 queries with 46 whole-record reads and SensiTerre's collection 12,
+  against budgets not enforced yet; layout shift of 0.16 to 0.20 on two product pages at 1440 px (D-137); finish names
+  with underscores as the records spell them («Desert_Flakes») on a board; 1,271 finishes without a picture are not
+  offered by the Moodboards picker (Fima alone 750).
 
 - `afd_finish`, `afd_install` and `afd_function` are registered and empty: no record field is mapped to them.
 - Filter values are named by their raw value (`wall`, `slab`), and post type names are English in both languages.
