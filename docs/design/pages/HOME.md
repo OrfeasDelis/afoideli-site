@@ -1,5 +1,23 @@
 # Page specification: the home page
 
+## v2 (D-136)
+
+Built from the merged design of #76; where this section and an older one below differ, this one holds. The
+sections, their sources and behaviour are in `docs/locks/frame.md` ("The home", "The home's sections") and D-136.
+
+| Section | From | Without script / when absent |
+| --- | --- | --- |
+| Opener (first viewport, transparent header) | `home.worlds`: label and link (taxonomy), picture (theme with `words` or `decorative`, or store via its record) | First slide only, pager hidden; a slide whose category is missing is left out |
+| Product families, «More categories», Moodboards link | `frame.menu.featured` (holding something), `home.families`, `frame.menu.tabs.more`, `frame.menu.side` | Plain links; a family without a picture shows the category's own |
+| Company section | `site.home.companyKicker`, `companyTitle`; the prepared counts | Always |
+| Brand ribbon, pause, «All brands» | `home.brands` then the other brand records; theme logos | CSS motion; still grid under reduced motion; pause needs script |
+| Showrooms | The footer (D-131) | |
+
+Search and publication: unchanged (D-117, D-120): the title is the company's name; canonical `/` or `/en/`; three
+language links; the business's JSON-LD once. No meta description: `settings.json`'s `seo.description` is a placeholder
+(a question for the owner). Headings: one visually hidden `h1` (`site.home.title`), an `h2` per slide (the category),
+`h2` Categories with `h3` families, `h2` the company statement, `h2` Brands.
+
 The home page drawn from the records (D-120), on `docs/design/PAGE_SPEC_TEMPLATE.md`. It is a page of the frame's family:
 its lock is `docs/locks/frame.md` (D-124), and the frame's own specification is `FRAME.md`.
 
