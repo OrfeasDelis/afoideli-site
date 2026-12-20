@@ -86,8 +86,7 @@ function prepare(lang) {
     for (const [sur, label] of surfaces) if (!item.rows.some(r => r.sur === sur)) item.rows.push({sur, surface: label});
     if (!item.rows.length) item.rows.push({});
     bases.set(c.id, swatches);
-    return { ...item, sub: c.sub ?? '', line: local(c.summary), swatches, colours: unique([...colours.values()].map(key)).length,
-      sizes: unique(item.rows.map(row => key(row.size))).length, products: bySet[c.id]?.length ?? 0 };
+    return { ...item, sub: c.sub ?? '', line: local(c.summary), swatches };
   }
 
   function product(p) {

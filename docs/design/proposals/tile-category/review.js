@@ -201,10 +201,10 @@ export function preview(address, fragment = '') {
     }
     if (code) query.set('cod',code);
     const dest = url((en || '') + (product ? '/products/' : '/collections/') + c.slug + '/',query,code ? (product ? '#sheet' : '#sizes') : '');
-    const facts = [c.colours ? noun(c.colours,'χρώμα','χρώματα','colour','colours') : '',
-      c.sizes ? noun(c.sizes,'διάσταση','διαστάσεις','size','sizes') : c.products ? pieces(c.products) : ''].filter(Boolean).join(' · ');
     const picked = variant ? [variant.colour,variant.surface,code && !product ? variant.size : '',code].filter(Boolean).join(' · ') : '';
     const description = code && product ? [c.type, variant.size || c.dimensions, variant.thickness || c.thickness].filter(Boolean).join(' · ') : c.line;
+    const details = (picked ? `<p class="td-code">${esc(picked)}</p>` : '') +
+      (product ? esc(description) : c.line ? `<p class="td-note">${esc(c.line)}</p>` : '');
     const identity = product ? `${esc(c.maker)} · ${esc(c.collection)}` : `<a href="${en||''}/brands/${c.brand}/">${esc(c.maker)}</a>`;
     const finish = product && imageData ? variant || c.rows.find(r => r.media?.src === imageData.src) : null;
     const alt = product && variant && imageData ? [c.name,variant.colour,variant.surface].filter(Boolean).join(' · ') : imageData?.alt;
@@ -214,10 +214,8 @@ export function preview(address, fragment = '') {
         ${imageData ? image({...imageData,alt},first,widths) : ''}<span class="ad-media__msg"${imageData ? ' hidden' : ''}>${pending}</span>
       </div>
       <div class="td-owner type-brand-label" id="owner-${c.id}">${identity}</div>
-      <h3 class="type-h3"><a href="${dest}" aria-describedby="owner-${c.id} facts-${c.id}">${esc(c.name)}${go}</a></h3>
-      <div class="td-info type-body-sm" id="facts-${c.id}">${picked ? `<p class="td-code">${esc(picked)}</p>` : ''}
-        ${!product && c.line ? `<p class="td-note">${esc(c.line)}</p>` : ''}
-        ${esc(product ? description : !picked ? facts : '')}</div>
+      <h3 class="type-h3"><a href="${dest}" aria-describedby="owner-${c.id}${details ? ` facts-${c.id}` : ''}">${esc(c.name)}${go}</a></h3>
+      ${details ? `<div class="td-info type-body-sm" id="facts-${c.id}">${details}</div>` : ''}
       ${product ? `<button hidden class="td-save" type="button" aria-label="${tr('Προσθήκη στη λίστα επιλογών','Add to shortlist')} · ${esc(c.name)}" aria-pressed="false">${svg('M12 3v18M3 12h18')}</button>
       ${finish?.media ? `<button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards">${board}${boardLabel}</button>` : ''}` : ''}
     </article>`;
@@ -261,7 +259,7 @@ export function preview(address, fragment = '') {
     </div>
     <div class="td-intro">
       <h1 class="type-h1">${category}${look ? ` <span>${esc(lookName)}</span>` : ''}</h1>
-      <p class="td-totals">${summary} ${tr('από','from')} <a href="#makers">${manufacturers} ${svg('M12 3v18m-7-7 7 7 7-7')}</a></p>
+      <p class="td-totals ad-sr">${summary} ${tr('από','from')} ${manufacturers}.</p>
       ${products.length && !look ? `<p id="td-help" class="ad-sr">${tr('Δείτε τα πλακάκια σε χώρους στις Συλλογές. Στα Προϊόντα θα βρείτε ντεκόρ, ψηφίδες και μεμονωμένα τεμάχια.','Browse Collections to see tiles in rooms. Open Products for decors, mosaics and individual pieces.')}</p>` : ''}
       <form class="td-query" action="${base}#results" method="get" role="search" aria-label="${category}">
         <label>${svg('M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0')}<span>${search}</span><input type="search" name="q" maxlength="120" value="${esc(q)}" placeholder=" " autocomplete="off"></label>
