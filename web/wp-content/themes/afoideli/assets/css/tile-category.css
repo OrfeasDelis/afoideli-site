@@ -364,3 +364,5 @@ html:has(.td #boards[open]) { overflow: hidden; }
   .td-looks { scroll-behavior: auto; }
   .td-expand[aria-expanded=true] svg { transition: none; }
 }
+/* The Filters link keeps a 44 px target where its icon is hidden (below 371 px). */
+.td .td-tools .td-filter { min-width: var(--size-touch); justify-content: center; }

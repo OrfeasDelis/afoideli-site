@@ -97,14 +97,17 @@ export async function checkFilters(page, prefix) {
   assert(await cards.nth(held).evaluate(node => node.contains(document.activeElement)));
   assert.equal(await page.evaluate(() => window.batches), 2);
 
-  await page.goto(prefix + "/categories/tiles/", { waitUntil: "domcontentloaded" });
+  // v2 (D-185): one Filters entry on a phone opens the chooser in place; Escape closes it and returns focus.
+  await page.goto(prefix + "/categories/tiles/", { waitUntil: "networkidle" });
+  const trigger = page.locator(".td-filter");
   for (const key of ["colour", "size", "surface"]) {
-    const trigger = page.locator(`[data-open="${key}"]`);
     await trigger.tap();
-    await page.locator(`#options-${key} .ad-check`).first().waitFor();
+    await page.locator(".td-chooser").waitFor();
+    await page.locator(`.td-groups a[href*="choose=${key}"]`).tap();
+    await page.locator(`.td-chooser input[name="${key}"]`).first().waitFor();
     await page.keyboard.press("Escape");
-    await page.locator("dialog#criteria").waitFor({ state: "hidden" });
-    assert(await trigger.evaluate(button => button === document.activeElement));
+    await page.locator(".td-chooser").waitFor({ state: "detached" });
+    assert(await trigger.evaluate(link => link === document.activeElement));
   }
   await page.goto(prefix + "/categories/sanitary/", { waitUntil: "domcontentloaded" });
   await page.locator("#fold-mount").tap();

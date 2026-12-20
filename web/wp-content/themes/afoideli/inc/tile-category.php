@@ -532,10 +532,14 @@ function afoideli_tiles_dress( $cards, $kind, $lang, $filters, $list, $exact = '
 			}
 		}
 		$definition = afoideli_family_definition( AFOIDELI_TILES_FAMILY );
-		if ( array() !== $chosen && null !== $definition ) {
+		if ( null !== $definition ) {
 			$ask = array( 'colour' => array( $tone ) );
-			if ( array() !== $wanted ) {
-				$ask['surface'] = array_keys( $wanted );
+			$own = array_values( array_unique( array_merge( array_keys( $wanted ), $filters['surface'] ?? array() ) ) );
+			if ( array() !== $own ) {
+				$ask['surface'] = $own;
+			}
+			if ( ! empty( $filters['size'] ) ) {
+				$ask['size'] = $filters['size'];
 			}
 			$words = afoideli_listing_choice_words( $definition, $list, $ask );
 		}
@@ -581,11 +585,22 @@ function afoideli_tiles_dress( $cards, $kind, $lang, $filters, $list, $exact = '
 				$card['picture']['url'] = '';
 				$card['finish']         = '';
 			}
-		} elseif ( isset( $chosen[ $at ] ) ) {
-			list( $options, $shown ) = $chosen[ $at ];
-			if ( 1 === count( $options ) && '' !== (string) $options[0][2] ) {
-				$card['path'] .= '?cod=' . rawurlencode( (string) $options[0][2] );
+		}
+		if ( 'product' === $kind && 0 !== $tone && ! is_array( $row ) ) {
+			// One colour chosen (the proposal's rule): the card names the article of the colour in the chosen surfaces
+			// and sizes where exactly one is left, with that row's size and thickness.
+			$rows = afoideli_tiles_rows_of( $card['codes'] ?? array(), $words, $filters, $tone, $lang );
+			if ( 1 === count( array_unique( array_column( $rows, 6 ) ) ) ) {
+				$one          = $rows[0];
+				$card['code'] = implode( ' · ', array_filter( array( $one[1], $one[2], $one[6] ), 'strlen' ) );
+				$card['type'] = implode( ' · ', array_filter( array( (string) ( $card['piece'] ?? '' ), $one[3], $one[4] ), 'strlen' ) );
+				$card['path'] .= '?cod=' . rawurlencode( $one[6] ) . '#sheet';
+				$card['finish'] = '' !== $card['finish'] ? $card['finish'] : $one[0];
+				$card['tone']   = $one[1];
 			}
+		}
+		if ( ! is_array( $row ) && isset( $chosen[ $at ] ) ) {
+			list( , $shown ) = $chosen[ $at ];
 			if ( null === $shown ) {
 				// This model has photographs of other finishes only.
 				$card['picture']['url'] = '';
@@ -611,6 +626,48 @@ function afoideli_tiles_dress( $cards, $kind, $lang, $filters, $list, $exact = '
 		$cards[ $at ] = $card;
 	}
 	return $cards;
+}
+
+/**
+ * The articles of a product card that a single chosen colour leaves, with the chosen surfaces and sizes: the rows of the
+ * card's codes (afoideli_ltiles_product_codes()) whose colour, surface and size are those words. Compared as the page's
+ * choices compare them (case and spaces aside; a size by its choice's key).
+ *
+ * @param array  $codes   The card's codes.
+ * @param array  $words   afoideli_listing_choice_words() of the chosen colour, surfaces and sizes.
+ * @param array  $filters The chosen ids by group.
+ * @param int    $tone    The chosen colour's id.
+ * @param string $lang    "el" or "en".
+ * @return array<int, array> The rows, in the record's order.
+ */
+function afoideli_tiles_rows_of( $codes, $words, $filters, $tone, $lang ) {
+	$colour   = afoideli_listing_value_key( (string) ( $words['colour'][ $tone ] ?? '' ) );
+	$surfaces = array();
+	foreach ( $filters['surface'] ?? array() as $id ) {
+		$surfaces[ afoideli_listing_value_key( (string) ( $words['surface'][ $id ] ?? '' ) ) ] = true;
+	}
+	$sizes = array();
+	foreach ( $filters['size'] ?? array() as $id ) {
+		$size = afoideli_ltiles_size( (string) ( $words['size'][ $id ] ?? '' ), $lang );
+		if ( null !== $size ) {
+			$sizes[ $size[0] ] = true;
+		}
+	}
+	$rows = array();
+	foreach ( $codes as $row ) {
+		if ( '' === $colour || afoideli_listing_value_key( (string) $row[1] ) !== $colour ) {
+			continue;
+		}
+		if ( array() !== $surfaces && ! isset( $surfaces[ afoideli_listing_value_key( (string) $row[2] ) ] ) ) {
+			continue;
+		}
+		$size = afoideli_ltiles_size( (string) $row[3], $lang );
+		if ( array() !== $sizes && ( null === $size || ! isset( $sizes[ $size[0] ] ) ) ) {
+			continue;
+		}
+		$rows[] = $row;
+	}
+	return $rows;
 }
 
 /**

@@ -208,6 +208,8 @@
   const starting = ["#products", "#collections"].includes(location.hash) ? location.hash.slice(1) :
     (!url.search && !url.hash && session.read("view")) || root.dataset.view;
   setView(starting, false);
+  // An address that names its view is the tab session's view from now on (D-124).
+  if (url.searchParams.has("view") || ["#products", "#collections"].includes(location.hash)) session.write("view", active().id);
   density.hidden = false;
   root.classList.add("ready");
 
