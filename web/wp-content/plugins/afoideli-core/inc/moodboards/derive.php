@@ -144,7 +144,7 @@ function afoideli_moodboards_clean( string $text ): string {
 		$text   = (string) preg_replace( '/^\s*[·,\-–\/+&:]\s*/u', '', $text );
 		$text   = (string) preg_replace( '/\s+(?:x|×|in|and|και|σε|with|με)\s*$/iu', '', $text );
 	} while ( $before !== $text );
-	$text = (string) preg_replace( '/\s+([,·;:.])/u', '$1', $text );
+	$text = (string) preg_replace( '/\s+([,;:.])/u', '$1', $text );
 	return trim( (string) preg_replace( '/\s+/u', ' ', $text ), " \t\n\r\0\x0B,·-" );
 }
 
