@@ -9,6 +9,63 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-189 · 2026-12-21 · Add to board on a natural material colour reads the Moodboards choices route
+
+**Awaiting the owner.** Decided by the build of D-187 so that the proposal's «Στο moodboard» under each colour works
+without changing a file of the Moodboards lock.
+
+1. **What is placed** is the colour's own sample as a visual reference: the choice `c:<colour id>` that the Moodboards
+   index already derives for every documented colour of a natural material collection (the plugin's
+   `inc/moodboards/derive.php`), never an exact article (the family has no products and its codes are colours').
+2. **How it is read**: one `GET /wp-json/afd/v1/moodboards/choices?ids=<collection>|c:<colour>` per action, the route
+   the Moodboards page already answers. The entry (the collection's id, name, maker and address) is printed by the
+   page. The selection route (D-160) answers products only and is not changed.
+3. **No action** where the colour has no sample, or the language's Moodboards build does not exist.
+
+## D-188 · 2026-12-21 · A colour of a collection may carry a short description, a whole slab and a still life
+
+**Awaiting the owner.** Decided by the build of D-187: the proposal's "Needs a field" (section 6) asks for a short
+localized description per colour, a whole-slab photograph and an optional still life.
+
+1. **The record** (`lib/content/schemas/shared.ts`, `ColourOption`): `desc` (Localized, Afoi Deli's text), `slab` and
+   `still` (ImageRef, the maker's photographs). Optional, so `schema/VERSION` stays 4.
+2. **The sidecar** (`scripts/lib/digest/schemas.ts`): `optionDetails`, one entry per colour by its printed name, with
+   `desc` and its `source` (what it was checked against), and `slab` and `still` as pictures of `collected.json`, each
+   with its alt text. The digest writes them onto the colour (`scripts/lib/digest/range.ts`); a name no colour has, an
+   entry named twice or an empty entry is refused.
+3. **The pilot**: Euval Matheria's nine descriptions are GPT's drafts from `scraping/_research/2026-12-20/euval-matheria/`,
+   which the owner approved as the starting text on #98 ("Merged. Yes yes and yes", D-179 in pull request #102), checked
+   against each colour's page on euval.com as `collected.json` holds it; the record's `unknown` says they await his
+   review. Two differ in a word from the maker's: KODRA's «warm grey» where Euval prints «taupe», and TAKAI's
+   «Angular» and «charcoal», which Euval does not print (it prints «anthracite»). They are carried as drafted, for him
+   to change. The record was written by hand as the digest writes it: the digest cannot run here, because the
+   collection's pictures are on the owner's computer.
+4. **The nine slabs and the NUREK and TAKAI still lifes are not added**: their files are in the private archive
+   (D-179, 2) and not in the picture store, and only the owner can upload them (D-026). The page shows its behaviour
+   when absent until then; adding them is a sidecar entry each and a digest run on his computer.
+
+## D-187 · 2026-12-21 · The natural material collection page is built from its v2 design, as a new family
+
+**Decided by the owner.** He merged GPT's v2 design `natural-material-collection`, pull request #106, on 20 December
+2026 (merge commit `dcc87f2`), within his brief for the seven v2 collection designs: "Orfeas has approved the designs.
+No further design confirmation is needed for these seven collection templates. Each build, its lock and any production
+release still follow the repository's review process." (D-180). On 21 December 2026 he asked: "Start building the 5
+new collection templates. Delegate to opus 5.5 subagents".
+
+1. **A new family**, `natural-material-collection`, for every collection record with `category: natural-materials`
+   (Euval Matheria today), on the shared base (`inc/family.php`, D-115): `inc/natural-material-collection.php`, its
+   view, sheet and script, joined to the router before the pack. The pack no longer draws these pages.
+2. **The build is one pull request**, `natural-material-collection-build`, with its specification
+   (`docs/design/pages/NATURAL_MATERIAL_COLLECTION.md`) and a draft lock; the lock is pinned after his merge (step 7 of
+   `docs/page-workflow.md`). Nothing is deployed.
+3. **What the build decided where the proposal and the rules are silent** is listed in the specification, "Decided by
+   the build, for the owner", each **awaiting the owner**: the record's word «χρώματα» kept over the proposal's
+   «αποχρώσεις»; the colour opened first read from the card's caption; a colour's column and sheet tied by its printed
+   code and name; the values printed as the record holds them; no slip or catalogue note (they are only in
+   `unknown`); the slabs section titled by what it holds.
+4. **The request band** names a colour (`?col=<id>`) and a file (`?doc=<key>`) of such a collection from its record
+   (`afoideli_nm_enquiry_resolve()`, asked by `inc/enquiry/site.php`); any other query names nothing.
+
 ## D-186 · 2026-12-21 · The tiles category v2 is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the tiles category v2, pull request #115, on 21 December 2026 at
