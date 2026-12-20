@@ -70,6 +70,9 @@ The cards and their number; nothing else. A board is the visitor's and never par
 ### Shared parts
 
 The frame (header, menu, footer), the saved list (`AFD.saved`) and the enquiry form on Contact are the theme's own.
+«Add to board» (`assets/js/moodboards-add.js`, `assets/css/moodboards-add.css`) is this family's and is loaded on the
+product pages (D-161 to D-164) and on a maker's page, for its collection previews (D-165); those families' own files
+do not draw it.
 
 ## 3. How it is published and found
 
@@ -126,7 +129,8 @@ A published build of the index purges page caches; the route's answers name the 
 ### Budgets and tests
 
 The `list` page type's budgets (`config/budgets.json`). Tests: `tests/php/moodboards.test.php`,
-`tests/wp/suites/moodboards.mjs`, `tests/browser/moodboards.mjs`.
+`tests/wp/suites/moodboards.mjs`, `tests/browser/moodboards.mjs`, `tests/browser/moodboards-add.mjs`,
+`tests/browser/moodboards-brand.mjs`.
 
 ## Changing this lock
 

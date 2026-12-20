@@ -10,3 +10,7 @@
 .mb-add-note.is-reference { border-left: 2px solid currentColor; padding-left: 10px; }
 .mb-add-view { display: inline-flex; align-items: center; min-height: 44px; }
 .mb-add-panel [hidden] { display: none !important; }
+/* On a maker's page (D-165): below each collection's card, a quiet action that does not compete with the link. */
+.mb-add-card { display: grid; gap: 8px; margin-top: 10px; }
+.mb-add-card .mb-add { justify-self: start; }
+.maker-range[data-view=index] .mb-add-card { margin: 0 0 var(--space-2, 12px); }

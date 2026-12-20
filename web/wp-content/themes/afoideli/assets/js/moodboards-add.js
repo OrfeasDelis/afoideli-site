@@ -2,7 +2,8 @@
  * «Add to board» on the product pages (D-160, the owner's brief of 19 December 2026, section 5, point 4): the current
  * choice of a tile product sheet, a tile collection's chosen article, a tap product or a sanitary product, placed on
  * board A or B of the visitor's Moodboards (assets/js/moodboards-store.js), beside the page's own Save and Request
- * actions. Loaded on those families' pages after the store; nothing in their own files changes.
+ * actions; and from each collection's card on a maker's page (D-165), its index entry's default choice. Loaded on
+ * those families' pages after the store; nothing in their own files changes.
  *
  * The current choice is the one the page's address writes (D-126: the picture, its sources, the link, the saved item
  * and the enquiry agree on it): `?cod=`, `?fin=`, or one key per part. The server reads it against the product's record
@@ -69,6 +70,13 @@
 
   function attach(family, host) {
     const toggle = h("button", { type: "button", class: "ad-btn ad-btn--secondary mb-add", "aria-expanded": "false" }, h("span", { text: words.add }));
+    const label = () => {
+      const name = typeof family.name === "function" ? family.name() : family.name;
+      if (name) toggle.setAttribute("aria-label", `${words.add} · ${name}`);
+      // Below the rooms' introduction the action names the room it adds: a card's own name is beside it already.
+      if (name && family.named) toggle.firstChild.textContent = `${words.add} · ${name}`;
+    };
+    label();
     const note = h("p", { class: "mb-add-note type-body-sm", hidden: true });
     const boardsRow = h("div", { class: "mb-add-boards", role: "group", "aria-label": words.add, hidden: true });
     const status = h("p", { class: "mb-add-status type-body-sm", role: "status", "aria-live": "polite" });
@@ -82,6 +90,7 @@
       const params = new URLSearchParams({ lang: config.lang, sel: query, v: String(config.build) });
       if (family.product) params.set("product", family.product() || "");
       if (family.collection) params.set("collection", family.collection() || "");
+      if (family.preview) params.set("preview", "1");
       asked = params.toString();
       const response = await fetch(`${config.route}?${params}`, { headers: { Accept: "application/json" }, credentials: "omit" });
       return response.ok ? response.json() : { found: false };
@@ -141,6 +150,8 @@
 
     toggle.addEventListener("click", () => (toggle.getAttribute("aria-expanded") === "true" ? close() : open()));
     // A new selection on the page is a new choice: the open action asks again.
+    host.append(toggle, panel);
+    if (family.preview) return { close, label }; // A collection's preview names no selection of the page.
     w.addEventListener("popstate", close);
     const watch = new MutationObserver(() => {
       if (panel.hidden || !asked) return;
@@ -148,10 +159,41 @@
       if (!asked.includes(new URLSearchParams({ sel: query }).toString())) close();
     });
     watch.observe(d.querySelector("main") || d.body, { subtree: true, attributes: true, attributeFilter: ["aria-checked", "aria-pressed", "checked", "href"] });
-    host.append(toggle, panel);
   }
 
   for (const family of families) {
     for (const host of d.querySelectorAll(family.actions)) attach(family, host);
+  }
+
+  // A maker's page (D-165): each collection's card offers its own action, below its link, for the index entry's default
+  // choice. The card stays a link for browsing, with no save (D-125): this adds to a board, never to the saved list.
+  // Cards the page draws later (a search, a category, «More») get theirs as they arrive.
+  const range = d.querySelector(".maker .maker-range");
+  if (range && AFD.brand && typeof AFD.brand.entry === "function") {
+    const dress = () => {
+      for (const card of range.querySelectorAll(":scope > li[data-collection]")) {
+        if (card.querySelector(":scope > .mb-add-card")) continue;
+        const entry = AFD.brand.entry(card);
+        if (!entry || !entry.id) continue;
+        const host = h("div", { class: "mb-add-card" });
+        card.append(host);
+        attach({ collection: () => entry.id, query: () => "", preview: true, name: entry.name }, host);
+      }
+    };
+    dress();
+    new MutationObserver(dress).observe(range, { childList: true });
+  }
+  // The rooms (a maker of one collection has no card): one action below them, for the room shown.
+  const stage = d.querySelector(".maker .maker-stage");
+  if (stage && stage.querySelector(".maker-slide[data-collection]") && AFD.brand && typeof AFD.brand.entry === "function") {
+    const shown = () => AFD.brand.entry(stage.querySelector(".maker-slide[data-collection]:not([hidden])") || stage.querySelector(".maker-slide[data-collection]")) || {};
+    const host = h("div", { class: "mb-add-card mb-add-room" });
+    // In the introduction's column: the rooms' grid is the locked page's own.
+    (d.querySelector(".maker .maker-identity") || stage.parentElement).append(host);
+    const room = attach({ collection: () => shown().id || "", query: () => "", preview: true, named: true, name: () => shown().name }, host);
+    new MutationObserver(() => {
+      room.label();
+      room.close();
+    }).observe(stage, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
   }
 })();

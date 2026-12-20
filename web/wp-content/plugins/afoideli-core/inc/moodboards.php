@@ -444,8 +444,13 @@ function afoideli_moodboards_rest_lookup( $request ): WP_REST_Response {
 	return afoideli_moodboards_response( $answer, $answer['ready'] );
 }
 
-/** Answers GET /moodboards/selection: what a product page's selection places on a board (D-160). */
+/** Answers GET /moodboards/selection: what a product page's selection places on a board (D-160), or a collection's preview (D-165, `preview=1`). */
 function afoideli_moodboards_rest_selection( $request ): WP_REST_Response {
+	if ( '1' === (string) $request->get_param( 'preview' ) ) {
+		// A collection's preview on its maker's page (D-165): the entry's default choice.
+		$answer = afoideli_moodboards_preview( afoideli_moodboards_lang( $request ), sanitize_key( (string) $request->get_param( 'collection' ) ) );
+		return afoideli_moodboards_response( $answer, $answer['ready'], $answer['found'] ? 200 : 404 );
+	}
 	$answer = afoideli_moodboards_selection(
 		afoideli_moodboards_lang( $request ),
 		sanitize_key( (string) $request->get_param( 'product' ) ),
@@ -510,6 +515,7 @@ function afoideli_moodboards_register_routes(): void {
 				'product'    => array( 'type' => 'string' ),
 				'collection' => array( 'type' => 'string' ),
 				'sel'        => array( 'type' => 'string' ),
+				'preview'    => array( 'type' => 'string' ),
 			),
 		)
 	);

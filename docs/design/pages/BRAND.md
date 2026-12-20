@@ -43,8 +43,9 @@ None. No schema change.
 ## Relationships and interaction
 
 - Every collection card is a plain link to `/collections/<slug>/`; cards carry `data-collection` (the record id, the
-  id the Moodboards index uses). `AFD.brand.entry(element)` gives the entry `AFD.moodboards.add` expects; no «Add to
-  board» is built here.
+  id the Moodboards index uses). `AFD.brand.entry(element)` gives the entry `AFD.moodboards.add` expects. «Add to board»
+  (D-165) is drawn on each card, and below the introduction for the room shown, by the Moodboards family's own
+  script (`assets/js/moodboards-add.js`): no file of this family draws it. A card stays a link with no save (D-125).
 - Filters and view live in the fragment (`#category=…&look=…&q=…&view=index&photo=n`), are carried to the other
   language's link, and are never links, canonicals or sitemap addresses.
 - While all of a maker's collections are in the page, the choices narrow in place; otherwise the listing route answers

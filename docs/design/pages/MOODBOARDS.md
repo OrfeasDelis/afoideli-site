@@ -83,8 +83,12 @@ rule's revision rises to 2.
   changes). It opens a small panel: first what the current choice is (an exact product; the parts of one product; a
   visual reference, and why), then «Στη σύνθεση Α / Β», then «Δείτε τη σύνθεση». The current choice is the page's own
   address (D-126), read against the product's record by `GET /wp-json/afd/v1/moodboards/selection`. Without script the
-  action is absent. A brand profile's collection preview will call `AFD.moodboards.add({ entry, choice }, { board })`
-  the same way when the brand family is built.
+  action is absent. - **Add to board from a maker's page** (D-165): on `/brands/<slug>/`, each collection card, and below the
+  introduction the room shown (a maker of one collection has rooms only), offer the same action for the collection's
+  index entry and its default choice (`GET …/moodboards/selection?collection=<id>&preview=1`): the first choice the
+  index orders (a tile range's field tile, its sample edge to edge), else a photo-only collection's labelled
+  photograph; said exact or a visual reference before adding, as the index holds it. It adds to a board, never to the
+  saved list.
 
 ## Assets and documents
 
