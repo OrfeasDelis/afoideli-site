@@ -205,7 +205,7 @@
 }
 .ad-page :is(
   .menu-panel.concept .line button, .footer-index .footer-col button i, .visit .service-list button i,
-  button[id="menu-toggle"], button.ad-btn[aria-expanded], summary.ad-btn, .tiles-fold, .tcat-quick button,
+  button.ad-btn[aria-expanded], summary.ad-btn, .tiles-fold, .tcat-quick button,
   .sanitary .facet-toggle, .finishes > summary, .ic-picks button > span:first-child,
   .ic-bottom [data-more], .ic-details > summary, .ic-about > summary, .tiles-more button,
   .sp-names, .catalogue-fold > summary, .nt-facts > summary, .nt-quick, .tp-compare
@@ -224,7 +224,7 @@
   vertical-align: middle;
   transition: transform var(--duration-fast) ease;
 }
-.ad-page :is(button[id="menu-toggle"], .ic-picks button > span:first-child, .sp-names, .tp-compare)::after { margin-left: .55em; }
+.ad-page :is(.ic-picks button > span:first-child, .sp-names, .tp-compare)::after { margin-left: .55em; }
 .ad-page .menu-panel.concept .line button::after,
 .ad-page .footer-index .footer-col button i::after,
 .ad-page .visit .service-list button i::after {
@@ -232,7 +232,7 @@
   height: 10px;
 }
 .ad-page :is(
-  .menu-panel.concept .line button, button[id="menu-toggle"], button.ad-btn, .tiles-fold, .tcat-quick button,
+  .menu-panel.concept .line button, button.ad-btn, .tiles-fold, .tcat-quick button,
   .sanitary .facet-toggle, .ic-bottom [data-more], .sp-names
 )[aria-expanded="true"]::after,
 .ad-page :is(.footer-index .footer-col, .visit .service-list) button[aria-expanded="true"] i::after,

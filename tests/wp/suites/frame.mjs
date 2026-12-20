@@ -1,4 +1,4 @@
-// The frame drawn from the records (D-119): the header, the footer, the saved list's drawer and the toast on every kind
+// The frame drawn from the records (D-119; v2 by D-131): the header, the menu's dialog, the footer led by the showrooms, the saved list's drawer and the toast on every kind
 // of page (a page of the pack, WordPress's own page, a family built from the records, the home with its light header),
 // in both languages; the menu's data from GET /wp-json/afd/v1/frame; a category added to the taxonomy appears in the
 // footer and the menu after an import, with no code; `wp afd verify` fails while the prepared frame is out of date.
@@ -40,13 +40,32 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
       const header = between(html, '<div class="ad-page">', "</header>");
       const over = header.includes("header--over header--light");
       check(`${address} (${what}): one header, one footer, the drawer and the toast`, page.status === 200 && (html.match(/<header class="header/g) || []).length === 1 && (html.match(/<footer class="footer">/g) || []).length === 1 && html.includes('id="list-drawer"') && html.includes('data-afd="Toast"'));
-      check(`${address}: the ${address === "/" || address === "/en/" ? "light header over the opener" : "paper header"}`, over === (address === "/" || address === "/en/"));
+      // D-131: the solid paper header on every page; the transparent one waits for the home's full-viewport opener.
+      check(`${address}: the solid paper header`, !over);
+      check(`${address}: the v2 header: Menu and Search, the wordmark, Showrooms, the saved list, the other language`, /id="menu-toggle"[^>]*aria-controls="menu-panel"/.test(header) && /class="hbtn hbtn--search"/.test(header) && /class="hbtn fh-saved"/.test(header) && /class="fh-link" href="[^"]*\/showrooms\/?"/.test(header) && new RegExp(`class="fh-lang" lang="${lang === "en" ? "el" : "en"}"`).test(header) && !header.includes("%%"));
       check(`${address}: the logo of its language`, lang === "en" ? /logo--latin/.test(header) && /afoideli-logo-en-(ink|paper)/.test(header) : /floor-bath\/logo-(black|white)\.png/.test(header));
+      const dialog = between(html, '<dialog id="menu-panel"', "</dialog>");
+      const featured = navigation.frame.menu.featured.filter((id) => taxonomy.some((c) => c.id === id));
+      const rows = [...dialog.matchAll(/<div class="fm-row"><a class="fm-cat" href="[^"]*\/categories\/([a-z-]+)\/?">/g)].map((match) => match[1]);
+      check(`${address}: the menu is a dialog in the first HTML, its Category tab the featured categories in order`, dialog !== "" && JSON.stringify(rows) === JSON.stringify(featured.filter((id) => rows.includes(id))) && rows.length > 0, rows.join(","));
+      const named = [...dialog.matchAll(/\/categories\/([a-z-]+)\/?"|category=([a-z-]+)#enquiry/g)].map((match) => match[1] ?? match[2]);
+      check(`${address}: the menu reaches every category, by its page or its enquiry`, order.every((id) => named.includes(id)), order.filter((id) => !named.includes(id)).join(","));
+      const looks = [...dialog.matchAll(/<a class="fm-cat fm-look" href="([^"]+)"/g)].map((match) => new URL(decode(match[1])).pathname);
+      check(`${address}: the Feel tab links only looks of navigation.json at their pages`, looks.length > 0 && looks.every((path) => navigation.frame.menu.feel.some((feel) => path.replace(/\/$/, "").endsWith(`/categories/${feel.category}/${feel.sub}`))), looks.join(" "));
+      check(`${address}: the menu's side: Moodboards, Brands, the saved list, Showrooms, Contact`, new RegExp(`href="[^"]*${lang === "en" ? "/en" : ""}/moodboards/?"`).test(dialog) && /class="fm-saved"/.test(dialog) && /\/brands\/?"/.test(dialog) && /\/contact\/?"/.test(dialog) && !/href="#/.test(dialog) && !dialog.includes("%%"));
       const labels = footerLabels(html);
       const wanted = order.map((id) => taxonomy.find((c) => c.id === id).label[lang]);
       check(`${address}: the footer lists every category in navigation.json's order, with the taxonomy's labels`, JSON.stringify(labels.slice(0, wanted.length)) === JSON.stringify(wanted), labels.slice(0, wanted.length).join(" | "));
       const footer = decode(between(html, '<footer class="footer">', "</footer>"));
-      check(`${address}: the footer's showrooms with their addresses, from their records`, showrooms.every((room) => footer.includes(room.name[lang]) && footer.includes(room.address[lang].join(", "))));
+      const home = address === "/" || address === "/en/";
+      // D-131: the footer is led by both showrooms (name, address with the map, phones, email, hours); on the current
+      // home, whose body draws them (D-120), the footer names them and the page holds their addresses once.
+      check(`${address}: the showrooms with their addresses, from their records`, showrooms.every((room) => footer.includes(room.name[lang]) && decode(html).includes(room.address[lang].join(", "))));
+      if (!home) {
+        check(`${address}: the footer's showrooms: map, phones, email and hours from their records`, (footer.match(/<article class="fx-store">/g) || []).length === showrooms.length && showrooms.every((room) => footer.includes(room.maps) && room.phones.every((phone) => footer.includes(phone)) && footer.includes(`mailto:${room.email}`) && room.hours.every((row) => footer.includes(row.days[lang]) && footer.includes(row.time[lang]))));
+      } else {
+        check(`${address}: the home's footer leaves out the showrooms its body shows`, !footer.includes('<article class="fx-store">'));
+      }
       check(`${address}: the footer's language links lead to a page`, (footer.match(/hrefLang="(el|en)"/g) || []).length === 2 && !footer.includes("%%"));
       check(`${address}: the config names the menu's route`, new RegExp(`"frame":"${base.replace(/[/.]/g, "\\$&")}\\/wp-json\\/afd\\/v1\\/frame\\?lang=${lang}`).test(html));
     }
@@ -84,6 +103,7 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
   const menu = await (await fetch(`${base}/wp-json/afd/v1/frame?lang=el`)).json();
   const columns = menu.FrameNav.menu.columns;
   check("the added category joins the menu's last column", columns[columns.length - 1].at(-1)?.id === added.id && columns[columns.length - 1].at(-1)?.title.label === added.label.el);
+  check("the added category, which holds nothing, is under «More categories» and leads to its enquiry", /<details class="fm-more">[\s\S]*category=zz-test-frame#enquiry[\s\S]*<\/details>/.test(between(after.html, '<dialog id="menu-panel"', "</dialog>")));
   write("taxonomy/categories.json", taxonomy);
   const terms = wp(["term", "list", "afd_category", "--field=term_id", "--meta_key=_afd_uid", `--meta_value=${added.id}`, "--lang="]).out.trim().split(/\s+/).filter((id) => /^\d+$/.test(id));
   for (const id of terms) wp(["term", "delete", "afd_category", id]);

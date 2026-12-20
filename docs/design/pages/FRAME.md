@@ -1,5 +1,28 @@
 # The frame
 
+## v2 (D-131)
+
+Built from the merged design of #76; where this section and an older one below differ, this one holds.
+
+| Section in reading order | Visitor question | From | Behaviour when absent |
+| --- | --- | --- | --- |
+| Header: «Μενού», «Αναζήτηση», the centred wordmark, Showrooms, «Λίστα» (count), the other language | Where can I go, search, my list | Words `ds.menu`, `ds.search`, `ds.shortlist`, `site.shell.listShort`, `tpl.header.langCode*`; Showrooms from `frame.menu.side` (`ds.showrooms`) | Paper header, sticky (`plain`, and `home` on the current home); `over`, transparent and solid after 45 px of scroll, waits for a full-viewport opener. The count shows once something is saved (D-123) |
+| Menu dialog | Which categories, looks and pages there are | `frame.menu.tabs` (Category, Feel, More categories), `featured` (holding something, in its order, each with its sub-category pages), every other category under «More categories» (enquiry when it holds nothing), `feel` (looks with a published collection, the taxonomy's short name, the first cleared card at 320 px), `side` (Moodboards, Brands, the saved list, Showrooms, Contact), the company email, Home, the language | No Feel tab when no look holds anything; no fold when every category is featured; nothing prepared: the dialog holds its head and the language only |
+| Footer: both showrooms | Where can I see the materials | Each showroom's record: name (its page), address with `maps`, phones, `email`, `hours` (disclosure), a visit's enquiry; the theme's photograph `assets/img/showrooms/<id>.*`, lazily, with its size and its widths (D-121; made by `scripts/theme-pictures.mjs`) | A field the record lacks is left out; on the current home the section is left out (its body draws the showrooms) |
+| Footer: ink bar | Where else, which language | Wordmark, `frame.menu.side`'s pages, `frame.footer`'s columns (every category, the library pages, the showrooms), «© <year> <company>», both language links | As before |
+
+Interaction: the dialog opens modally (`showModal`), focus goes to the pressed tab; ←/→ move between the tabs; Tab stays
+in the dialog; Escape, the close button or a press outside close it and return focus to «Μενού». Under reduced motion
+nothing slides or fades. Every destination is a plain link, reachable without script through the footer.
+
+Data: `frame.menu.tabs`, `featured`, `feel` (`{category, sub}`, never a collection: a collection's feel is its own
+`sub`, as collected, the owner's "The collection itself when scrapped"), `side` (`{page, words|label}` or
+`{saved, words}`); a word is a message key or `label` in both languages. The page list gains `moodboards`
+(`/moodboards`, `/en/moodboards`).
+
+Loading: the dialog is in the first HTML (about 4 KB of markup per page before compression); the route
+`GET /wp-json/afd/v1/frame` now serves the enquiry contacts (its `FrameNav.menu` part stays for compatibility).
+
 ## Product choices (D-125)
 
 Apply these rules across Greek and English pages on desktop and mobile, including the pack. They supersede
@@ -154,8 +177,8 @@ before release.
 | --- | --- |
 | Page type | `editorial` (the shared parts of every page; budgets of `afoideli-core/config/budgets.json`) |
 | Reads | At a request: the option `afd_frame` (autoloaded, about 10 KB), the messages, nothing else. At import: the category terms, the records table (showrooms; collections' `category`, `sub`, `media.card.src`; products' `category`, `collection`, `subs`), which pages are published, the option `afd_site` |
-| First HTML | The skip link, the header, the opening `<main>`, the footer with every category and showroom link, the drawer and the toast; the config names the menu's route |
-| On demand | The menu's data, once, when the menu is first opened (or an enquiry form first needs the contacts): `GET /wp-json/afd/v1/frame`, about 8 KB, public, `Cache-Control: public, max-age=300, s-maxage=3600`, its address versioned by the prepared data's fingerprint |
+| First HTML | The skip link, the header, the opening `<main>`, the footer with both showrooms and every category and showroom link, the menu's dialog (D-131), the drawer and the toast; the config names the route |
+| On demand | The enquiry contacts, once, when an enquiry form first needs them: `GET /wp-json/afd/v1/frame`, about 8 KB, public, `Cache-Control: public, max-age=300, s-maxage=3600`, its address versioned by the prepared data's fingerprint |
 | Missing data | Before the first import the header prints, the footer prints its headline and column words, the menu does not open; `wp afd verify` fails with "frame: missing" |
 | Caches stale when | A record, a published page, the taxonomy or `content/site/` changes: the import prepares the option again (by its fingerprint), the route's version changes with it, and the action `afoideli_frame_published` fires for a host's page cache |
 | Addresses | The route only; it carries no visitor's data |
