@@ -134,6 +134,39 @@ export async function checkBrand(base, options = {}) {
       assert.match(note, answer.exact ? /συγκεκριμένο προϊόν/ : /οπτική αναφορά/);
     });
 
+    await step("a collection other than tiles opens on its labelled collection photograph, said to be a visual reference (D-166)", async () => {
+      for (const [path, id] of [["/brands/ceramica-cielo/#q=itaca", "ceramica-cielo-itaca"], ["/en/brands/ceramica-flaminia/", "ceramica-flaminia-app"], ["/brands/fantini/", "fantini-nostromo"]]) {
+        await page.goto(`${base}${path}`);
+        const holder = page.locator(`.maker-range > li[data-collection="${id}"] .mb-add, .mb-add-room .mb-add`).first();
+        await holder.waitFor();
+        const inCard = await card(page, id).count();
+        let note;
+        if (inCard) {
+          note = await addCard(page, id, 1);
+        } else {
+          await holder.click();
+          const panel = page.locator(".mb-add-room .mb-add-panel");
+          await panel.locator(".mb-add-boards button").first().waitFor();
+          note = await panel.locator(".mb-add-note").textContent();
+          await panel.locator(".mb-add-boards button").nth(1).click();
+          await panel.locator(".mb-add-view").waitFor();
+        }
+        assert.match(note, /αναφορά|reference/i, `${id}: ${note}`);
+        const layer = (await all(page, 1)).at(-1);
+        assert.equal(layer.entry.id, id);
+        assert.equal(layer.choice.id, "cover");
+        assert.equal(layer.choice.type, "collection-photo");
+        assert.equal(layer.choice.labelled, true);
+        assert.equal(layer.choice.exact, false);
+      }
+      // A tile collection is unchanged: its field tile's sample.
+      await page.goto(`${base}/brands/florim/#q=marble`);
+      await card(page, "florim-marble").locator(".mb-add").waitFor();
+      await addCard(page, "florim-marble", 1);
+      assert.equal((await all(page, 1)).at(-1).choice.type, "tile-sample");
+      assert.equal(await saved(page), 0);
+    });
+
     await step("a photo-only collection: its labelled collection photograph, as a visual reference", async () => {
       await page.goto(`${base}/en/brands/fima/`);
       const note = await addCard(page, "fima-slide", 1);

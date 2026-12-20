@@ -122,10 +122,12 @@ A complete restore of a running site also needs the following. None of it is in 
 
 ## Rolling back to v1 later
 
-These are notes for after v2 is promoted to `main`; nothing here has been run.
+Step 2 was rehearsed on a disposable site on 20 December 2026 (below). No host was involved.
 
 1. **Before promoting v2**, record the exact `main` commit it replaces (the pre-promotion SHA) beside `v1` in this
-   file, and take the host's backup or snapshot of the database and uploads.
+   file, and take the host's backup or snapshot of the database and uploads. On 20 December 2026 that commit is
+   `9da0e12974530c242c71945a56116cd70339dcb4` (v1 plus #74 and #76, which changed no page). Roll back to it rather
+   than to `975d2ed`: it is the code the site ran last, and it carries #74's listing fix for SQLite.
 2. **Code and records.** Deploy the plugin, theme, `content/` and `schema/` of the rollback commit together, from one
    commit (the deploy job), then `wp afd import`, then the theme, then `wp afd verify` (`docs/runbook.md`, "Rolling
    back"). The import overwrites catalogue posts from the records and never deletes, so editorial pages, uploads and
@@ -141,3 +143,27 @@ These are notes for after v2 is promoted to `main`; nothing here has been run.
 5. **Visitors' saved lists and boards** live in their browsers (`localStorage`); a rollback does not touch them. Keys
    v1 does not know are ignored.
 6. **Caches.** Purge the page cache after the import (the import empties the known ones itself).
+
+### The rollback, as rehearsed
+
+**Run on 20 December 2026** on a disposable WordPress 7.2 with SQLite Database Integration 3.2.1 and free Polylang
+3.9.3; no host was involved.
+
+1. Promotion: a site built from nothing on `release/v2` at `cfe051f`, `wp afd import` (1,053 created, 0 failed).
+2. Newer content after the promotion: a page written in the block editor (published, with its own meta), a picture
+   uploaded to the media library, and two enquiries sent through the contact form in Greek and English, delivered
+   to a capture file instead of email (`tests/v2/mu-plugins/afd-mail-capture.php`).
+3. Rollback by step 2 above: the plugin and theme of v1 (`975d2ed`) and v1's `content/` put in place, then
+   `wp afd import` (0 created, 0 updated, 1,053 skipped, 0 failed; the frame was built again from v1's navigation) and
+   `wp afd verify` (passed).
+
+What survived: the editorial page (published, its meta intact) and its address, the uploaded picture, both enquiries
+(they are emails; nothing about them is in the database), every catalogue page that v1 has (home, brand, collection,
+product and category pages answered 200 in both languages), v1's plugin 0.9.0 and theme 0.3.0 active.
+
+What did not: the pages v2 added answer 404 again (`/moodboards/`, `/en/moodboards/`); boards
+that visitors keep in their browsers stay there but have no page to open them until v2 returns. v2's tables
+(`afd_moodboards`, `afd_moodboard_choices`) and the rows of v2's listing families (`brand`, `brands`) in the shared
+listing tables stay in the database, unused by v1; they are not a source and can be left there. The listing tables v2 built were kept by v1's import, which found
+nothing changed; on MySQL or MariaDB v1 builds them itself, and on SQLite only the code of `9da0e12` can.
+
