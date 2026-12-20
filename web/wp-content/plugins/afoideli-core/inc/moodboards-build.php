@@ -357,6 +357,7 @@ final class Afoideli_Moodboards_Builder {
 		$aliases = array();
 		$broken  = array();
 		$redirected = array();
+		$by_brand   = array();
 		foreach ( array_keys( afoideli_redirect_map() ) as $from ) {
 			$redirected[ (string) $from ] = true;
 		}
@@ -370,6 +371,7 @@ final class Afoideli_Moodboards_Builder {
 					$last                = (int) $row->pos;
 					$indexed[ $lang ][]  = (string) $row->uid;
 					$card                = json_decode( (string) $row->card, true );
+					$by_brand[ $lang ][ (string) ( $card['brand'] ?? '' ) ][] = (string) $row->uid;
 					if ( isset( $redirected[ afoideli_redirect_key( (string) ( $card['href'] ?? '' ) ) ] ) ) {
 						$aliases[ $lang ][] = (string) $row->uid;
 					}
@@ -386,13 +388,34 @@ final class Afoideli_Moodboards_Builder {
 				$broken[ $lang ][] = "{$leaks} visual reference(s) carrying a product reference";
 			}
 		}
-		$out = array();
+		$directory = $this->directory();
+		$out       = array();
 		foreach ( afoideli_moodboards_compare( array_map( 'array_keys', $shown ), $indexed ) as $lang => $diff ) {
+			// The brand directory (/brands/, D-130): the same brand ids, and under each the same collection ids.
+			$against = array();
+			if ( null !== $directory ) {
+				$mine   = $by_brand[ $lang ] ?? array();
+				$theirs = $directory[ $lang ] ?? array();
+				foreach ( array_unique( array_merge( array_keys( $mine ), array_keys( $theirs ) ) ) as $brand ) {
+					$a = $mine[ $brand ] ?? array();
+					$b = $theirs[ $brand ] ?? null;
+					sort( $a );
+					if ( null === $b ) {
+						$against[] = "brand {$brand}: in the index, not a brand of the directory";
+						continue;
+					}
+					sort( $b );
+					if ( $a !== $b ) {
+						$against[] = "brand {$brand}: the index holds " . implode( ',', array_diff( $a, $b ) ) . ' that the directory does not; the directory ' . implode( ',', array_diff( $b, $a ) ) . ' that the index does not';
+					}
+				}
+			}
 			$counts       = (array) ( $state['report'][ $lang ] ?? array() );
 			$out[ $lang ] = array_merge(
 				$diff,
 				array(
 					'aliases'       => $aliases[ $lang ] ?? array(),
+					'directory'     => null === $directory ? null : $against,
 					'broken'        => $broken[ $lang ] ?? array(),
 					'shown'         => count( $shown[ $lang ] ?? array() ),
 					'entries'       => count( $indexed[ $lang ] ?? array() ),
@@ -405,6 +428,46 @@ final class Afoideli_Moodboards_Builder {
 					'renamed'       => (array) ( $counts['renamed'] ?? array() ),
 				)
 			);
+		}
+		return $out;
+	}
+
+	/**
+	 * What the brand directory's mapping (inc/listing/families/brands.php, D-130) holds: in each language, each brand it
+	 * draws a card for, by id, with the ids of the collections it reads for that brand (its published collections).
+	 * Null where the directory is not part of this site.
+	 *
+	 * @return array<string, array<string, string[]>>|null
+	 */
+	public function directory(): ?array {
+		if ( ! function_exists( 'afoideli_lbrands_project' ) || ! function_exists( 'afoideli_lbrands_prepare' ) ) {
+			return null;
+		}
+		$context = afoideli_lbrands_prepare( $this->source, 'brands' );
+		$out     = array();
+		foreach ( $this->source->langs() as $lang ) {
+			$out[ $lang ] = array();
+			foreach ( $this->source->records( 'brand' ) as $uid => $brand ) {
+				if ( null !== afoideli_lbrands_project( 'brand', $brand, $lang, $context ) ) {
+					$out[ $lang ][ (string) $uid ] = array();
+				}
+			}
+		}
+		foreach ( $this->source->records( 'collection' ) as $uid => $collection ) {
+			$brand = (string) ( $collection['brand'] ?? '' );
+			foreach ( $this->source->langs() as $lang ) {
+				if ( '' !== $brand && $this->source->published( 'collection', (string) $uid, $lang ) ) {
+					if ( isset( $out[ $lang ][ $brand ] ) ) {
+						$out[ $lang ][ $brand ][] = (string) $uid;
+					} else {
+						$out[ $lang ]['(no card) ' . $brand][] = (string) $uid;
+					}
+				}
+			}
+		}
+		// A directory card without a collection draws no entry here: only brands with collections are compared.
+		foreach ( $out as $lang => $brands ) {
+			$out[ $lang ] = array_filter( $brands, static fn( $ids ) => array() !== $ids );
 		}
 		return $out;
 	}
