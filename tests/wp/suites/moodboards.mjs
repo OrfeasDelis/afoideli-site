@@ -166,5 +166,27 @@ export default async function moodboards({ check, wp, importAll, read, write, ge
   const end = report();
   check("the check passes after the retirement", end.ok && end.el.entries === collections.length, JSON.stringify(end).slice(0, 300));
 
+  // ------------------------------------------------------------------------- add to board (D-161 to D-163)
+  const sel = (query) => route("/selection", query);
+  const tap = await sel({ lang: "en", product: "fantini-nostromo-24028436", sel: "?fin=matt-black" });
+  check("a tap product's finish: one exact choice, its address the page's", tap.status === 200 && tap.exact && tap.choices.length === 1 && tap.choices[0].ref.href === "/en/products/fantini-nostromo-24028436?fin=matt-black", JSON.stringify(tap).slice(0, 300));
+  const sheet = await sel({ lang: "el", product: "wow-design-aqua-aqua-decor", sel: "?cod=132904" });
+  check("a tile product sheet's article: exact, with its code and the page's saved id", sheet.exact && sheet.choices[0].ref.code === "132904" && sheet.choices[0].ref.save === "wow-design-aqua-aqua-decor-132904");
+  const sensi = read("products/" + readdirSync(join(dir, "products")).find((f) => f.startsWith("florim-sensiterre-") && read(`products/${f}`).formats?.length === 1));
+  const [colour, code] = Object.entries(sensi.formats[0].codes).find(([, c]) => c) || [];
+  const article = await sel({ lang: "el", collection: "florim-sensiterre", sel: `?col=${colour}&sur=x&cod=${encodeURIComponent(code)}` });
+  check("a tile collection's article: its product's article, exact", article.exact && article.choices[0].ref.product === sensi.id && article.choices[0].ref.code === code, JSON.stringify(article).slice(0, 200));
+  const teseo = read("products/ceramica-cielo-teseo-140-ceramic-shelf-with-basins.json");
+  const groups = [...new Map(teseo.finishes.filter((f) => !f.separate).map((f) => [JSON.stringify(f.group), f.id])).values()];
+  const partial = await sel({ lang: "el", product: teseo.id, sel: `?bas=${groups[0]}&sel=part` });
+  check("one part of a product of parts: a visual reference, no combination", partial.status === 200 && !partial.exact && partial.choices.length === 1 && partial.combo === null && partial.choices[0].ref === null);
+  const whole = await sel({ lang: "el", product: teseo.id, sel: `?bas=${groups[0]}&tow=${groups[1]}` });
+  check("every part chosen: the parts, and the one item they make together", whole.exact && whole.choices.length === 2 && whole.combo.save === `${teseo.id}-${groups[0]}-${groups[1]}` && whole.choices.every((c) => c.ref === null));
+  check("an unknown finish is not placed", (await sel({ lang: "el", product: "fantini-nostromo-24028436", sel: "?fin=no-such-finish" })).status === 404);
+  const coded = await route("/choices", { lang: "en", ids: `wow-design-aqua|${sheet.choices[0].id}` });
+  check("an article placed by its code is found again on a later visit", coded.choices?.[`wow-design-aqua|${sheet.choices[0].id}`]?.ref?.code === "132904", JSON.stringify(coded).slice(0, 200));
+  const product = await get("/products/fantini-nostromo-24028436/");
+  check("a product page loads the action's script and words; its HTML holds no board", /moodboards-add\.js/.test(product.html) && /"moodboards":\{/.test(product.html) && !product.html.includes("mb-add-panel"));
+
   check("wp afd verify passes after the Moodboards workflow", wp(["afd", "verify", `--dir=${dir}`]).ok);
 }

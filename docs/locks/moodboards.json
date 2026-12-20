@@ -15,7 +15,10 @@
       "web/wp-content/themes/afoideli/views/moodboards.php",
       "web/wp-content/themes/afoideli/assets/css/moodboards.css",
       "web/wp-content/themes/afoideli/assets/js/moodboards.js",
-      "web/wp-content/themes/afoideli/assets/js/moodboards-store.js"
+      "web/wp-content/themes/afoideli/assets/js/moodboards-store.js",
+      "web/wp-content/plugins/afoideli-core/inc/moodboards/selection.php",
+      "web/wp-content/themes/afoideli/assets/js/moodboards-add.js",
+      "web/wp-content/themes/afoideli/assets/css/moodboards-add.css"
     ],
     "slots": []
   },
@@ -34,13 +37,15 @@
     "onDemand": [
       "the picker's entries: GET /wp-json/afd/v1/moodboards, 24 a page, 48 at most",
       "a collection's choices and its labelled photograph: GET /wp-json/afd/v1/moodboards/<collection>, 24 a page",
-      "the saved choices of both boards, asked again in the page's language: GET /wp-json/afd/v1/moodboards/choices, 50 at a time"
+      "the saved choices of both boards, asked again in the page's language: GET /wp-json/afd/v1/moodboards/choices, 50 at a time",
+      "on a tile product sheet, a tile collection, a tap or a sanitary product: «Add to board» asks GET /wp-json/afd/v1/moodboards/selection for the page's current choice when the visitor opens it"
     ],
     "tests": [
       "tests/php/moodboards.test.php",
       "tests/php/moodboards-page.test.php",
       "tests/wp/suites/moodboards.mjs",
-      "tests/browser/moodboards.mjs"
+      "tests/browser/moodboards.mjs",
+      "tests/browser/moodboards-add.mjs"
     ]
   },
   "pins": {},

@@ -142,10 +142,17 @@ function afoideli_moodboards_resolve( string $lang, string $pid, ?string $fid, ?
 		$choice['exact'] = null !== $config;
 		$choice['ref']   = null !== $config ? afoideli_moodboards_ref( $product, $fid, (string) $config, $lang ) : null;
 	}
-	$choice['model']     = $surface ? null : $model;
-	$choice['component'] = null !== $finish && isset( $finish['group'] ) ? afoideli_moodboards_text( $finish['group'], $lang ) : null;
+	// What a visitor reads, as the index writes it (D-160): no size and no article code.
+	$shown = afoideli_moodboards_clean( $model );
+	if ( '' === $shown ) {
+		$shown = afoideli_moodboards_clean( afoideli_moodboards_text( $product['type'] ?? '', $lang ) );
+	}
+	$choice['model']     = $surface || '' === $shown ? null : $shown;
+	$component           = null !== $finish && isset( $finish['group'] ) ? afoideli_moodboards_clean( afoideli_moodboards_text( $finish['group'], $lang ) ) : '';
+	$choice['component'] = '' === $component ? null : $component;
 	if ( null !== $finish ) {
-		$choice['label'] = afoideli_moodboards_text( $finish['name'] ?? '', $lang );
+		$label           = afoideli_moodboards_clean( afoideli_moodboards_text( $finish['name'] ?? '', $lang ) );
+		$choice['label'] = '' !== $label ? $label : (string) ( $stored['label'] ?? '' );
 	}
 	return array(
 		'entry'  => $entry,

@@ -9,6 +9,39 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-163 · 2026-12-20 · A product page's choice is read from its record, on the server
+
+**Awaiting the owner.** «Add to board» sends the product's id (a tile collection's id) and the page's own selection
+(its address's query: `?cod=`, `?fin=`, one key per part) to `GET /wp-json/afd/v1/moodboards/selection`, which reads
+them against the product's record and answers the index's choices with their pictures. An article code places that
+article, exact, with its code; a finish places that finish, exact by D-142; a finish the index holds no picture for is
+not placed. A saved choice placed this way that the index stores under another id (an article by its code, one sample of
+several formats) is checked again on later visits by the same reading (`p:<product>:<finish>[:<code>]`), never replaced.
+No board, layer or position is sent.
+
+## D-162 · 2026-12-20 · The parts of one product on a board
+
+**Awaiting the owner.** The owner's brief, section 5, point 4: sanitary and furniture parts that are independently
+configurable go as «separate layers belonging to one product». A product whose finishes form several groups (a basin
+and its cabinet, a shelf and its towel rail) is placed as one layer per chosen part, each the index's component choice.
+The parts are one exact configuration together only when every group has a documented finish chosen, which is the
+selection the product's page itself saves as one item: the board then saves and quotes them as that one item (its id
+and address as the page writes them) and marks each layer «Part of an exact product». A part missing, a part removed
+or retired, or another finish given to one part: every part is a visual reference.
+
+## D-161 · 2026-12-20 · «Add to board» on the product pages
+
+The owner's brief, section 5, point 4: “Allow a visitor to add the current choice from a product page or a brand's
+collection preview directly to either board.” Built for the tile product sheet, a tile collection's chosen article,
+the tap product and the sanitary product, as the frame proposal's product view shows it (#76): «Προσθήκη σε σύνθεση» /
+«Add to board» with the page's Save and Request actions, then the board, then «Δείτε τη σύνθεση» / «View board». The
+build's choices, **awaiting the owner**: the action is drawn by its own script and sheet, which the Moodboards family
+loads on those pages, so no file of the four locked families changes and no lock is pinned again; it says before
+adding whether the choice is an exact product, the parts of one, or a visual reference; without script it is absent
+(the page's own Save and Request stay). From a tile collection the board saves the article as its product page does
+(`<product>-<code>`, `/products/…?cod=`), not as the collection page's own save names it. The brand profile's preview
+waits for the brand family: it will call `AFD.moodboards.add()` (documented in `assets/js/moodboards-store.js`).
+
 ## D-160 · 2026-12-20 · No size and no article code in the boards' words
 
 The owner's brief, section 5, point 2: “Hide dimensions, codes, duplicate formats and special pieces such as gradone.”
