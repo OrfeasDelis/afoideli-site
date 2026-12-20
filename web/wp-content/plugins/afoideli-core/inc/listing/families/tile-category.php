@@ -163,6 +163,27 @@ function afoideli_ltiles_add( array &$groups, ?array $surface, ?array $size, arr
 }
 
 /**
+ * The key of an article code for an exact match (D-185): the whole reference, trimmed, in lower case; punctuation and
+ * leading zeroes kept. Two codes with one key are one reference.
+ *
+ * @param string $code A printed code, or what a visitor typed.
+ */
+function afoideli_ltiles_code_key( string $code ): string {
+	return mb_strtolower( trim( str_replace( "\u{00A0}", ' ', $code ) ), 'UTF-8' );
+}
+
+/**
+ * A code as a line of a card's search keys: its characters apart («{7|8|1}»), so that a name typed (letters and digits
+ * only, afoideli_ltiles_key()) never meets two characters of a code together, and between a mark of its start and one
+ * of its end, so that only the whole code, written the same way, matches it: «{7|8|1}» is not part of «{7|8|1|5}».
+ *
+ * @param string $key afoideli_ltiles_code_key().
+ */
+function afoideli_ltiles_code_token( string $key ): string {
+	return '' === $key ? '' : '{' . implode( '|', mb_str_split( $key, 1, 'UTF-8' ) ) . '}';
+}
+
+/**
  * The evidence of a collection: one group for each surface and size its format tables document, with the base colours
  * of the codes of that row (`colours[].base`, else `name`); the colours no row names, together, with no surface and no
  * size; each surface with no row, alone; and, where the record has no row at all, each size its key facts list, alone.
@@ -200,6 +221,7 @@ function afoideli_ltiles_collection_rows( array $record, string $lang, array $gr
 	$linked    = array();
 	$sizes     = array();
 	$with_rows = array();
+	$codes     = array();
 	foreach ( is_array( $record['formats'] ?? null ) ? $record['formats'] : array() as $surface_id => $rows ) {
 		$surface = '_' === (string) $surface_id || ! isset( $names[ $surface_id ] ) ? null : afoideli_ltiles_surface( $names[ $surface_id ], $lang, $greek );
 		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
@@ -212,10 +234,16 @@ function afoideli_ltiles_collection_rows( array $record, string $lang, array $gr
 				$sizes[ $size[0] ] = true;
 			}
 			$colours = array();
-			foreach ( array_keys( is_array( $row['codes'] ?? null ) ? $row['codes'] : array() ) as $colour_id ) {
+			foreach ( is_array( $row['codes'] ?? null ) ? $row['codes'] : array() as $colour_id => $code ) {
 				if ( isset( $bases[ $colour_id ] ) ) {
 					$colours[]                     = $bases[ $colour_id ];
 					$linked[ (string) $colour_id ] = true;
+				}
+				// The row an exact code names (D-185): its colour and surface as the collection page's address writes
+				// them, and their words as the page's choices print them.
+				$key = is_string( $code ) ? afoideli_ltiles_code_key( $code ) : '';
+				if ( '' !== $key && ! isset( $codes[ $key ] ) ) {
+					$codes[ $key ] = array( (string) $colour_id, '_' === (string) $surface_id ? '' : (string) $surface_id, $bases[ $colour_id ][1] ?? '', null === $surface ? '' : $surface[1], null === $size ? '' : $size[1], trim( $code ) );
 				}
 			}
 			afoideli_ltiles_add( $groups, $surface, $size, $colours );
@@ -258,6 +286,7 @@ function afoideli_ltiles_collection_rows( array $record, string $lang, array $gr
 	}
 	return array(
 		'rows'     => array_values( $groups ),
+		'codes'    => $codes,
 		'bases'    => count( $distinct ),
 		'swatches' => $swatches,
 		'sizes'    => count( $sizes ),
@@ -449,7 +478,7 @@ function afoideli_ltiles_type_line( array $record, string $lang ): string {
 /**
  * The finishes of a product that have photographs of their own, each row of the format table that holds the finish
  * once: its colour, its photograph (0 where it has none), its code, its surface and its size, the last two and the
- * colour as the stable ids of the page's choices (0 where unknown). Empty where no finish has a photograph: the card
+ * colour as the stable ids of the page's choices (0 where unknown), and the finish's id. Empty where no finish has a photograph: the card
  * then keeps its own picture whatever is chosen. The card keeps this small list; a chosen colour's photograph, its
  * alternative text and the article's address are worked out when the card is printed, never in the visitor's browser.
  *
@@ -457,7 +486,7 @@ function afoideli_ltiles_type_line( array $record, string $lang ): string {
  * @param string $lang   "el" or "en".
  * @param array  $greek  English key → Greek.
  * @param string $family The family, for the choices' ids.
- * @return array<int, array{0: int, 1: string|int, 2: string, 3: int, 4: int}>
+ * @return array<int, array{0: int, 1: string|int, 2: string, 3: int, 4: int, 5: string}>
  */
 function afoideli_ltiles_photos( array $record, string $lang, array $greek, string $family ): array {
 	$gallery  = is_array( $record['gallery'] ?? null ) ? $record['gallery'] : array();
@@ -492,15 +521,74 @@ function afoideli_ltiles_photos( array $record, string $lang, array $greek, stri
 		foreach ( $rows as $row ) {
 			$code = $row['codes'][ $finish_id ] ?? null;
 			if ( is_string( $code ) && '' !== $code ) {
-				$list[] = array( $id( 'colour', $colour ), $source( $finish ), $code, $id( 'surface', $surface ), $id( 'size', afoideli_ltiles_size( $row['format'] ?? '', $lang ) ) );
+				$list[] = array( $id( 'colour', $colour ), $source( $finish ), $code, $id( 'surface', $surface ), $id( 'size', afoideli_ltiles_size( $row['format'] ?? '', $lang ) ), (string) $finish_id );
 				$found  = true;
 			}
 		}
 		if ( ! $found ) {
-			$list[] = array( $id( 'colour', $colour ), $source( $finish ), '', $id( 'surface', $surface ), 0 );
+			$list[] = array( $id( 'colour', $colour ), $source( $finish ), '', $id( 'surface', $surface ), 0, (string) $finish_id );
 		}
 	}
 	return $list;
+}
+
+/**
+ * The articles of a product by their exact code (D-185): for each code its finish, the finish's words, surface, size and
+ * thickness as the page's choices and card print them, and the finish's own photograph where it has one. Separate
+ * articles are not the product's finishes and are left out (D-125).
+ *
+ * @param array  $record A product record.
+ * @param string $lang   "el" or "en".
+ * @param array  $greek  English key → Greek.
+ * @return array<string, array{0: string, 1: string, 2: string, 3: string, 4: string, 5: string, 6: string}>
+ */
+function afoideli_ltiles_product_codes( array $record, string $lang, array $greek ): array {
+	$gallery  = is_array( $record['gallery'] ?? null ) ? $record['gallery'] : array();
+	$finishes = afoideli_ltiles_finishes( $record );
+	$fallback = afoideli_ltiles_fact_surface( afoideli_listing_facts( $record ), $lang, $greek );
+	$codes    = array();
+	foreach ( is_array( $record['formats'] ?? null ) ? $record['formats'] : array() as $row ) {
+		if ( ! is_array( $row ) ) {
+			continue;
+		}
+		$size = trim( afoideli_listing_nbsp( afoideli_listing_text( $row['format'] ?? '', $lang ) ) );
+		$mm   = afoideli_listing_mm( $row['thickness'] ?? null, $lang );
+		foreach ( is_array( $row['codes'] ?? null ) ? $row['codes'] : array() as $finish_id => $code ) {
+			$key = is_string( $code ) ? afoideli_ltiles_code_key( $code ) : '';
+			if ( '' === $key || isset( $codes[ $key ] ) || ! isset( $finishes[ $finish_id ] ) ) {
+				continue;
+			}
+			$finish  = $finishes[ $finish_id ];
+			$colour  = afoideli_ltiles_colour( $finish['name'] ?? '', $lang );
+			$surface = null !== ( $finish['group'] ?? null ) ? afoideli_ltiles_surface( $finish['group'], $lang, $greek ) : $fallback;
+			$image   = $finish['image'] ?? null;
+			$photo   = is_int( $image ) && is_string( $gallery[ $image ]['src'] ?? null ) ? $gallery[ $image ]['src'] : '';
+			$codes[ $key ] = array( (string) $finish_id, null === $colour ? '' : $colour[1], null === $surface ? '' : $surface[1], $size, $mm, $photo, trim( $code ) );
+		}
+	}
+	return $codes;
+}
+
+/**
+ * The finish a product's card picture shows: the finish whose own photograph is the card's picture, else the one finish
+ * of a product that has one; "" where the picture shows no single finish. «Add to board» places this finish (D-185, 4).
+ *
+ * @param array $record A product record.
+ */
+function afoideli_ltiles_shown_finish( array $record ): string {
+	$src      = is_string( $record['media']['card']['src'] ?? null ) ? $record['media']['card']['src'] : '';
+	$gallery  = is_array( $record['gallery'] ?? null ) ? $record['gallery'] : array();
+	$finishes = afoideli_ltiles_finishes( $record );
+	if ( '' === $src ) {
+		return '';
+	}
+	foreach ( $finishes as $finish_id => $finish ) {
+		$image = $finish['image'] ?? null;
+		if ( is_int( $image ) && ( $gallery[ $image ]['src'] ?? null ) === $src ) {
+			return (string) $finish_id;
+		}
+	}
+	return 1 === count( $finishes ) ? (string) array_key_first( $finishes ) : '';
 }
 
 /**
@@ -606,7 +694,7 @@ function afoideli_ltiles_prepare( $source, string $family ): array {
 }
 
 /**
- * The rows of the listing tables from a card's groups of evidence: the maker on every row, and a colour's sample where
+ * The rows of the listing tables from a card's groups of evidence: the maker on every row (its id as its sample), and a colour's sample where
  * the card's collection documents one. A card that documents nothing has one row with its maker alone: it shows until
  * a colour, a surface or a size is chosen.
  *
@@ -616,7 +704,10 @@ function afoideli_ltiles_prepare( $source, string $family ): array {
  * @return array<int, array<string, array>>
  */
 function afoideli_ltiles_rows( array $groups, array $maker, array $swatches ): array {
-	$rows = array();
+	// The maker's sample is its id, the address of its profile (/brands/<id>/): the page's directory of makers reads it
+	// from the choices (D-185).
+	$maker = array( $maker[0], $maker[1], $maker[0] );
+	$rows  = array();
 	foreach ( $groups as $group ) {
 		$row = array( 'maker' => array( $maker ) );
 		if ( null !== $group['surface'] ) {
@@ -671,15 +762,11 @@ function afoideli_ltiles_project( string $kind, array $record, string $lang, arr
 				'slug'    => $record['slug'],
 				'summary' => trim( afoideli_listing_text( $record['summary'] ?? '', $lang ) ),
 				'picture' => $picture,
-				'facts'   => array(
-					'colours'  => $evidence['bases'],
-					'sizes'    => $evidence['sizes'],
-					'products' => (int) ( $context['counts'][ $lang ][ $uid ] ?? 0 ),
-				),
+				'codes'   => $evidence['codes'],
 			),
 			'set'    => $uid,
 			'subs'   => '' !== $sub ? array( $sub ) : array(),
-			'search' => array( afoideli_ltiles_key( $brand['name'] . ' ' . $name ) ),
+			'search' => array_merge( array( afoideli_ltiles_key( $brand['name'] . ' ' . $name ) ), array_map( 'afoideli_ltiles_code_token', array_keys( $evidence['codes'] ) ) ),
 			'rows'   => afoideli_ltiles_rows( $evidence['rows'], array( $brand['id'], $brand['name'] ), $context['swatches'][ $lang ][ $uid ] ?? array() ),
 			'sort'   => array(
 				'brand'    => $brand,
@@ -698,6 +785,7 @@ function afoideli_ltiles_project( string $kind, array $record, string $lang, arr
 	$on     = '' !== $set && ! empty( $parent['on'][ $lang ] );
 	$line   = $on && '' !== (string) $parent['name'] ? $brand['name'] . ' · ' . $parent['name'] : $brand['name'];
 	$order  = $record['order'] ?? null;
+	$codes  = afoideli_ltiles_product_codes( $record, $lang, $greek );
 	return array(
 		'card'   => array(
 			'id'      => $uid,
@@ -707,13 +795,16 @@ function afoideli_ltiles_project( string $kind, array $record, string $lang, arr
 			'line'    => $line,
 			'slug'    => $record['slug'],
 			'type'    => afoideli_ltiles_type_line( $record, $lang ),
+			'piece'   => trim( afoideli_listing_text( $record['type'] ?? '', $lang ) ),
 			'picture' => $picture,
 			'contain' => 'context' !== ( $record['imageMode'] ?? 'isolated' ),
 			'photos'  => '' !== $picture['src'] ? afoideli_ltiles_photos( $record, $lang, $greek, (string) $context['family'] ) : array(),
+			'finish'  => afoideli_ltiles_shown_finish( $record ),
+			'codes'   => $codes,
 		),
 		'set'    => $set,
 		'subs'   => $on && '' !== (string) ( $parent['sub'] ?? '' ) ? array( (string) $parent['sub'] ) : array(),
-		'search' => array( afoideli_ltiles_key( $line . ' ' . $name ) ),
+		'search' => array_merge( array( afoideli_ltiles_key( $line . ' ' . $name ) ), array_map( 'afoideli_ltiles_code_token', array_keys( $codes ) ) ),
 		'rows'   => afoideli_ltiles_rows( afoideli_ltiles_product_rows( $record, $lang, $greek ), array( $brand['id'], $brand['name'] ), $on ? ( $context['swatches'][ $lang ][ $set ] ?? array() ) : array() ),
 		'sort'   => array(
 			'set'      => $on ? $set : '',
@@ -840,7 +931,7 @@ function afoideli_ltiles_rank( array $members, string $lang ): array {
 return array(
 	'family'    => 'tile-category',
 	'category'  => AFOIDELI_LTILES_CATEGORY,
-	'version'   => 2,
+	'version'   => 3,
 	'page_type' => 'category',
 	'kinds'     => array(
 		'collection' => 'collection',

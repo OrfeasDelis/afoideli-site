@@ -63,13 +63,32 @@ $values     = static function ( array $row, string $facet ): array {
 };
 
 return array(
-	'a collection becomes a card with its look, its counts and its search key' => static function () use ( $definition, $context, $collection, $product ) {
+	'a collection becomes a card with its look, its search keys and no count line (D-185)' => static function () use ( $definition, $context, $collection, $product ) {
 		$card = call_user_func( $definition['project'], 'collection', $collection, 'en', $context( array( $product ) ) );
 		afd_same( 'Terra', $card['card']['name'] );
-		afd_same( array( 'colours' => 3, 'sizes' => 2, 'products' => 1 ), $card['card']['facts'] );
+		afd_true( ! isset( $card['card']['facts'] ), 'v2 cards carry no colour, size or product count' );
 		afd_same( array( 'terracotta' ), $card['subs'] );
-		afd_same( array( 'fxmakerterra' ), $card['search'] );
+		afd_same( array( 'fxmakerterra', '{a|1}', '{b|1}' ), $card['search'] );
 		afd_same( 'Summary', $card['card']['summary'] );
+	},
+	'an exact code names its row: colour, surface, size and the address keys (D-185)' => static function () use ( $definition, $context, $collection, $product ) {
+		$ctx  = $context( array( $product ) );
+		$set  = call_user_func( $definition['project'], 'collection', $collection, 'en', $ctx );
+		afd_same( 'rosso', $set['card']['codes']['a1'][0] );
+		afd_same( 'matt', $set['card']['codes']['a1'][1] );
+		afd_same( 'A1', $set['card']['codes']['a1'][5] );
+		$item = call_user_func( $definition['project'], 'product', $product, 'en', $ctx );
+		afd_same( array( 'rosso', 'Rosso', 'Matt', "60x60\u{00A0}cm", "8.5\u{00A0}mm" ), array_slice( $item['card']['codes']['700001'], 0, 5 ) );
+		afd_true( ! isset( $item['card']['codes']['trim'] ), 'a separate article is not a code of the product' );
+		afd_same( '', $item['card']['finish'], 'a card picture that is no finish\'s photograph shows no single finish' );
+		$product['media']['card']['src'] = '/media/fx/decor-rosso.webp';
+		afd_same( 'rosso', afoideli_ltiles_shown_finish( $product ) );
+		afd_true( in_array( '{7|0|0|0|0|2}', $item['search'], true ), 'the code is a search key' );
+	},
+	'a name typed never meets a code, and a code key keeps punctuation and leading zeroes' => static function () {
+		afd_same( '007-ab.1', afoideli_ltiles_code_key( '  007-AB.1 ' ) );
+		afd_true( false === strpos( afoideli_ltiles_code_token( '781549' ), afoideli_ltiles_key( '7815' ) ), 'a name key of digits is not part of a code token' );
+		afd_true( false === strpos( afoideli_ltiles_code_token( '7815490' ), afoideli_ltiles_code_token( '781549' ) ), 'a code is matched whole' );
 	},
 	'a colour and a size that exist only on different variants are never one row' => static function () use ( $definition, $context, $collection, $product, $values ) {
 		foreach ( array( 'collection' => $collection, 'product' => $product ) as $kind => $record ) {
@@ -127,7 +146,7 @@ return array(
 	},
 	'a record that documents nothing still has a card, one row with its maker, and no invented value' => static function () use ( $definition, $context, $bare, $product ) {
 		$card = call_user_func( $definition['project'], 'product', $bare, 'en', $context( array( $product, $bare ) ) );
-		afd_same( array( array( 'maker' => array( array( 'fx-maker', 'Fx Maker' ) ) ) ), $card['rows'] );
+		afd_same( array( array( 'maker' => array( array( 'fx-maker', 'Fx Maker', 'fx-maker' ) ) ) ), $card['rows'] );
 		afd_same( '', $card['card']['type'] );
 		afd_same( '', $card['card']['picture']['src'] );
 		afd_same( array(), $card['card']['photos'] );
@@ -183,7 +202,7 @@ return array(
 		$ctx  = $context( array( $product ) );
 		$set  = call_user_func( $definition['project'], 'collection', $collection, 'en', $ctx );
 		$item = call_user_func( $definition['project'], 'product', $product, 'en', $ctx );
-		afd_same( 1, $set['card']['facts']['sizes'] );
+		afd_same( 1, count( array_unique( array_map( static fn( $row ) => $row['size'][0][0] ?? '', array_filter( $set['rows'], static fn( $row ) => isset( $row['size'] ) ) ) ) ) );
 		foreach ( array( $set, $item ) as $card ) {
 			afd_same( array( 'Matt' ), $values( $card['rows'][0], 'surface' ) );
 			afd_same( array( 'Rosso' ), $values( $card['rows'][0], 'colour' ) );
