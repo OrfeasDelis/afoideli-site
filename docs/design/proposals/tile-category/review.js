@@ -25,14 +25,20 @@ const grid = svg('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z');
 const dense = svg('M2 2h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4zM2 10h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4zM2 18h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4z');
 const board = svg('M3 3h12v12H3zm6 12v6h12V9h-6');
 
-// Review crops from the actual colour charts. No taxonomy or collection edits.
+// The same drawing is re-laid with the selected look's own chart. Names identify real samples.
+// No colour value is painted in. First available samples cover a changed or newly added look.
 const samples = {
-  stone: ['florim-stone-life', 'Shell'], marble: ['florim-heritage-luxe', 'Heritage Cloud'],
-  terracotta: ['florim-sensiterre', 'Mattone'], wood: ['kronos-wood-side', 'Nut'],
-  concrete: ['florim-industrial', 'Taupe'], metal: ['florim-flowtech', 'Russet'],
-  terrazzo: ['florim-sensivenezia', 'Arsenale'], decorative: ['florim-i-filati', 'Lady Hamilton Turchese'],
-  patterned: ['florim-tesori', 'Monile Grigio'], artistic: ['florim-euridice', 'Tela'],
-  bricklane: ['kronos-kore', 'Desert']
+  stone: ['florim-stone-life', 'Shell', 'Graphit', 'Haze'],
+  marble: ['florim-i-marmi', 'Étoile Illusion', 'Brèche Capraia', 'Statuario'],
+  terracotta: ['florim-sensiterre', 'Mattone', 'Amaranto', 'Cotone'],
+  wood: ['kronos-wood-side', 'Oak', 'Nut'],
+  concrete: ['florim-industrial', 'Steel', 'Plomb', 'Sage'],
+  metal: ['florim-flowtech', 'Burnished', 'Russet', 'Aged Bronze'],
+  terrazzo: ['florim-sensivenezia', 'Fenice', 'Arsenale', 'Rialto'],
+  decorative: ['florim-araldica', 'Base Blu', 'Base Corallo', 'Base Azzurro'],
+  patterned: ['florim-tesori', 'Broccato Grigio', 'Anelli Grigio', 'Anelli Bianco'],
+  artistic: ['florim-archeologie', 'Archeologie Grigio', 'Archeologie Bianco'],
+  bricklane: ['kronos-kore', 'Canyon', 'Forest', 'Umber']
 };
 const derivative = (src, width) => store + src.replace(/(\.\w+)$/, '.w' + width + '$1');
 function image(m, priority, sizes) {
@@ -93,11 +99,14 @@ function indexPage(lang, look) {
   }
   const compare = new Intl.Collator(lang, {numeric:true}).compare;
   const catalogues = [...makers].sort((a,b) => compare(a[1],b[1]));
-  const pictures = looks.map(({id}) => {
+  const pictures = Object.fromEntries(looks.map(({id}) => {
     const sets = catalogue(lang,id).collections;
-    const [uid,base] = samples[id] ?? [];
-    return sets.find(c => c.id === uid)?.swatches[base] ?? sets.flatMap(c => Object.values(c.swatches))[0];
-  });
+    const [uid,...names] = samples[id] ?? [];
+    const source = sets.find(c => c.id === uid);
+    const chosen = names.map(name => source?.swatches[name]).filter(Boolean);
+    const available = chosen.length ? chosen : sets.flatMap(c => Object.values(c.swatches)).slice(0,3);
+    return [id, {count:sets.length, swatches:available.map(path => derivative(path,320))}];
+  }));
   return {looks,collections,products,codes,match,offered,choices,catalogues,pictures,swatches,compare};
 }
 const pages = new Map();
@@ -256,10 +265,26 @@ export function preview(address, fragment = '') {
   const tools = new URLSearchParams(state);
   tools.delete('q');
   const summary = sets(collections.length) + tr(' και ',' and ') + pieces(products.length);
-  const links = [{id:'',short:all}, ...looks].map(({id,short},i) =>
-    `<a href="${root}${id ? id + '/' : ''}"${id === look ? ' aria-current="page"' : ''}>
-        <span class="td-chip">${i ? chip(pictures[i-1]) : [0,1,2,3].map(j => chip(pictures[j])).join('')}</span>
-        <span>${esc(short)}</span></a>`).join('\n      ');
+  // The drawing is decorative. All navigation, including script-free use, is through named links.
+  // The last number, where present, picks the local swatch for that face of the courtyard.
+  const layout = [
+    ['sky','artistic'], ['sea','marble'], ['sun','bricklane'], ['wall','terracotta',0],
+    ['vault','metal'], ['opening','patterned'], ['tower','wood'], ['edge','decorative',1],
+    ['ground','terrazzo',2], ['return','concrete',1], ['steps','stone']
+  ];
+  const fallback = Object.values(pictures).flatMap(p => p.swatches)[0];
+  const links = [{id:'',short:all}, ...looks].map(({id,short}) => {
+    const count = id ? pictures[id].count : catalogue(lang,'').collections.length;
+    return `<a href="${root}${id ? id + '/' : ''}"${id === look ? ' aria-current="page"' : ''}
+        data-palette="${esc(pictures[id]?.swatches.join(' '))}">
+        <span>${esc(short)}</span><sup class="type-caption" aria-hidden="true">${count}</sup><span class="ad-sr">, ${sets(count)}</span></a>`;
+  }).join('\n        ');
+  const mural = !fallback ? '' : layout.map(([plane,id,slot]) => {
+    const base = pictures[id]?.swatches[0] || fallback;
+    const source = pictures[look]?.swatches[slot] || base;
+    const target = slot == null ? '' : ` data-slot="${slot}" data-original="${esc(base)}"`;
+    return `<span class="td-${plane}"${target}><img width="320" height="320" loading="lazy" decoding="async" alt="" src="${esc(source)}"></span>`;
+  }).join('\n        ');
   if (fragment === '#totals') return `<span id="totals">${filterStatus}</span>`;
   if (fragment === '#filters') return `<div id="filters">${picker(activeField)}</div>`;
   if (n && fragment === '#' + active) return section(active);
@@ -269,7 +294,6 @@ export function preview(address, fragment = '') {
       <a href="${en||''}/">${tr('Αρχική','Home')}</a> <span aria-hidden="true">/</span>
       ${look ? `<a href="${root}">${category}</a> <span aria-hidden="true">/</span>` : ''}<span aria-current="page">${lookName || category}</span>
     </nav>
-      <button hidden class="td-expand type-body-sm" type="button" aria-controls="looks" aria-expanded="false">${tr('Όλες οι όψεις','All looks')} ${down}</button>
     </div>
     <div class="td-intro">
       <h1 class="type-h1">${category}${look ? ` <span>${esc(lookName)}</span>` : ''}</h1>
@@ -281,7 +305,10 @@ export function preview(address, fragment = '') {
       </form>
     </div>
     <nav class="td-looks" id="looks" aria-label="${tr('Πλακάκια ανά όψη','Tiles by look')}">
-      ${links}
+      ${mural ? `<div class="td-mural" aria-hidden="true">\n        ${mural}\n      </div>` : ''}
+      <div class="td-index">
+        ${links}
+      </div>
     </nav>
     <div class="td-results" id="results">
       <div class="td-bar">

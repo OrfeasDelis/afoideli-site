@@ -31,27 +31,53 @@
     }
   }
 
-  // With the full index in the HTML, the selected material can be brought into view without moving the page.
-  const rail = one('.td-looks'), current = one('[aria-current]',rail);
-  const expand = one('.td-expand');
-  const foldLooks = () => {
-    expand.setAttribute('aria-expanded','false');
-    rail.classList.remove('td-all');
-  };
-  expand.onclick = () => {
-    if (rail.classList.contains('td-all')) { foldLooks(); centre(); }
-    else { expand.setAttribute('aria-expanded','true'); rail.classList.add('td-all'); }
-  };
-  root.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && rail.classList.contains('td-all')) { foldLooks(); centre(); expand.focus(); }
-  });
-  function centre() {
-    if (rail.classList.contains('td-all')) return;
-    expand.hidden = rail.scrollWidth <= rail.clientWidth;
-    rail.scrollLeft = current.offsetLeft - rail.offsetLeft - (rail.clientWidth - current.offsetWidth) / 2;
+  const rail = one('.td-looks');
+  // A hover or keyboard focus previews a material. Touch follows the real link on the first tap.
+  // Wait for every changed face before revealing it. A slower earlier preview can never take over.
+  const mural = one('.td-mural');
+  if (mural) {
+    const index = one('.td-index'), current = one('[aria-current]',index);
+    const faces = all('[data-slot]',mural);
+    let intent = 0, target = current;
+    for (const img of all('img',mural)) {
+      img.onerror = () => { mural.hidden = true; };
+      if (img.complete && !img.naturalWidth) mural.hidden = true;
+    }
+    function preview(link) {
+      if (!link || link === target || mural.hidden) return;
+      target = link;
+      const version = ++intent;
+      const palette = link.dataset.palette.split(' ');
+      const swaps = faces.map(face => {
+        const src = palette[face.dataset.slot] || face.dataset.original;
+        const old = one('img',face);
+        if (src === old.src) return null;
+        const next = new Image(320,320);
+        next.alt = '';
+        next.src = src;
+        return {old,next};
+      }).filter(Boolean);
+      Promise.all(swaps.map(({next}) => next.decode())).then(() => {
+        if (version !== intent) return;
+        for (const {old,next} of swaps) {
+          one('.td-previous',old.parentElement)?.remove();
+          old.replaceWith(next);
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const previous = old;
+            previous.className = 'td-previous';
+            next.after(previous);
+            for (const event of ['animationend','animationcancel']) previous.addEventListener(event,() => previous.remove(),{once:true});
+          }
+        }
+      }).catch(() => { if (version === intent) target = null; });
+    }
+    index.addEventListener('pointerover',e => {
+      if (e.pointerType === 'mouse') preview(e.target.closest('a'));
+    });
+    index.addEventListener('pointerleave',() => preview(one('a:focus-visible',index) || current));
+    index.addEventListener('focusin',e => preview(e.target.closest('a')));
+    index.addEventListener('focusout',e => { if (!index.contains(e.relatedTarget)) preview(current); });
   }
-  centre();
-  document.fonts.ready.then(centre);
   rail.addEventListener('keydown', e => {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
     const items = all('a',rail), delta = e.key === 'ArrowLeft' ? -1 : 1;
@@ -79,7 +105,7 @@
   }
   larger.onclick = () => columns(-1);
   smaller.onclick = () => columns(1);
-  window.addEventListener('resize', () => { columns(); centre(); });
+  window.addEventListener('resize', () => columns());
   let y = scrollY;
   window.addEventListener('scroll', () => {
     if (Math.abs(scrollY-y) < 6) return;
@@ -266,11 +292,6 @@
   });
 
   // Use the shared saved-list and Moodboards stores. The image shown determines the board finish.
-  for (const sample of all('.td-chip img')) {
-    const omit = () => sample.remove();
-    sample.onerror = omit;
-    if (sample.complete && !sample.naturalWidth) omit();
-  }
   const dialog = one('#boards');
   function bindCard(card) {
     const {id,maker,parent,collection,finish,tone} = card.dataset;
