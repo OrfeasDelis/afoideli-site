@@ -25,6 +25,20 @@ the invitation drawn as the design's text link, and the tab order left as the de
 Not part of this decision: the `brand` profile family (design #77), which is built next, and the v2 frame the
 directory will be drawn inside (D-131, #84).
 
+## D-160 · 2026-12-20 · No size and no article code in the boards' words
+
+The owner's brief, section 5, point 2: “Hide dimensions, codes, duplicate formats and special pieces such as gradone.”
+The independent review of #83 found codes and sizes in the index's shown words (a model named by its code, «24028436»;
+alternative texts with «120x240 cm»; Florim Sensi Decoro's finishes named «6mm» and «9mm»). The rule (revision 3)
+now takes every size and every article code (a word of four characters or more with three digits) out of what a
+visitor reads: a choice's label, model, component and alternative text, and a cover's alternative text. A model named
+only by its code is shown by its product's type («Washbasin spout»); a finish named only by a size or a code is shown by
+the colour or the collection name its record holds, never by an invented one, and each such case is counted
+(`renamed`, in `wp afd moodboards status|verify` and `npm run moodboards:check`). The identifiers (a choice's id, an
+exact choice's `ref`, addresses) stay whole: a saved item still names its article. `npm run moodboards:check` fails
+when any shown word of any entry of the catalogue, in either language, holds a size or a code. **Awaiting the owner**
+for the fallbacks' wording.
+
 ## D-150 · 2026-12-19 · The search test counts every kind the route finds
 
 **Awaiting the owner.** Made by the verification session of the v2 build so that GitHub's "WordPress" check can pass
@@ -48,6 +62,57 @@ total, with at least one collection and one product. Nothing else in the suite c
 the suite among its tests but does not pin it (`docs/locks/search.json`, `pins`), so the lock is not pinned again.
 
 If the owner wants brands found by their name alone, that is a change to the search (D-116), not to this test.
+
+## D-145 · 2026-12-19 · The Moodboards check runs in `npm run check`
+
+**Awaiting the owner.** `npm run moodboards:check` (`scripts/moodboards-check.php`) derives the Moodboards index from
+`content/` by the plugin's own PHP rule and fails on a collection missing or twice in a language. It joins
+`npm run check`, so CI and the Stop hook run it on every pull request; it needs only PHP, which `npm run test:php`
+already needs. The plugin's main file loads `inc/moodboards.php` (and, for WP-CLI, `inc/moodboards-build.php`) and
+installs the two tables on activation. No dependency and no plugin is added.
+
+## D-144 · 2026-12-19 · Which statuses the Moodboards index holds
+
+**Awaiting the owner.** The index never decides a status: a collection is in it, in a language, when its record is not
+retired, its brand has a record and its page in that language is published by the importer. At the stage `review`
+(staging and disposable sites) that is every record, so the index holds all 180 collections today; at `production`
+only a record whose file says `published`, so the index on a production site stays empty until records are published
+by pull request. The brand pages are to use the same rule (`afoideli_moodboards_shown()`), so that a brand's
+collections and its Moodboards entries are one set.
+
+## D-143 · 2026-12-19 · No illustration is generated for Moodboards yet
+
+**Awaiting the owner.** The index has a labelled `illustration` kind but produces none. The «Try finishes» tracings of
+D-111 and the proposal's simulated tap finishes are not mapped: a model in a finish it was not photographed in is
+shown as that finish's chip, never as a recoloured photograph, until the owner approves an illustration source.
+
+## D-142 · 2026-12-19 · When a Moodboards choice is an exact configuration
+
+**Awaiting the owner.** A choice is an exact configuration, which a saved item, a list or a quote line may take, only
+when the records prove one article: one product, one finish of it (or a product offered in no finish, shown by its own
+photograph taken alone), a single group of finishes, and no format or exactly one whose code for that finish is
+printed. A sample shared by several formats, a product with several formats, and a
+finish of one part of a product whose other parts have finishes of their own are visual references, with no product
+reference in any answer (D-125). The product, finish, component, configuration and source ids are kept on the server
+for the specification and the ERP.
+
+## D-141 · 2026-12-19 · What each Moodboards picture is called
+
+**Awaiting the owner.** A sample of tiles, wall panels, parquet or natural materials is a `tile-sample`, placed edge to
+edge; of any other category a `chip`. A product photographed alone in the finish its record names is an
+`isolated-product` (a surface's, a `tile-sample`); in its setting, a `detail`. The collection's photograph is always a
+labelled `collection-photo`. The records do not say whether a sample is cropped edge to edge: that is the maker's
+sample as collected, and a sample that is not is a record to correct.
+
+## D-140 · 2026-12-19 · The Moodboards import rule, built as data
+
+The owner's brief of 19 December authorised implementing now the scraping and import rule of section 6 of the frame
+proposal's notes (#76): “Implement the scraping and import rule in section 6 of the pinned handover now, including
+documentation, validation and tests.” `wp afd import` derives one entry for every collection shown under a brand, in
+each language, from the records table, with its visual choices, into two prepared tables published like the search's;
+a public, bounded route reads them; `wp afd moodboards status` and `verify` and `npm run moodboards:check` hold the
+index to the collections. No list is kept and no page is scraped. The rule is `docs/moodboards.md`. The board editor
+(`/moodboards/`, `/en/moodboards/`) and «add to board» are later pull requests, from the merged design.
 
 ## D-136 · 2026-12-20 · The v2 home: full-viewport opener, product families, company section, brand ribbon
 

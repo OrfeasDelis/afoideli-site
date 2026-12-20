@@ -27,6 +27,7 @@ require_once __DIR__ . '/inc/lang.php';
 require_once __DIR__ . '/inc/redirects.php';
 require_once __DIR__ . '/inc/listing.php';
 require_once __DIR__ . '/inc/search.php';
+require_once __DIR__ . '/inc/moodboards.php';
 require_once __DIR__ . '/inc/frame.php';
 require_once __DIR__ . '/inc/business.php';
 require_once __DIR__ . '/inc/exposure.php';
@@ -38,6 +39,7 @@ function afoideli_activate() {
 	afoideli_install_records_table();
 	afoideli_install_listing_tables();
 	afoideli_install_search_table();
+	afoideli_install_moodboards_tables();
 	afoideli_register_model();
 	flush_rewrite_rules();
 }
@@ -46,6 +48,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once __DIR__ . '/inc/importer.php';
 	require_once __DIR__ . '/inc/listing-build.php';
 	require_once __DIR__ . '/inc/search-build.php';
+	require_once __DIR__ . '/inc/moodboards-build.php';
 	require_once __DIR__ . '/inc/frame-build.php';
 	require_once __DIR__ . '/inc/verify.php';
 	require_once __DIR__ . '/inc/cli.php';
