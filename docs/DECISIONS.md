@@ -9,6 +9,77 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-192 · 2026-12-21 · The request band names a parquet article, a shade and a question: the frame's resolver asks the family
+
+**Decided by the build, awaiting the owner** (D-190). A request about a parquet article must name the exact article,
+and the server refuses an attachment it cannot name (`afoideli_enquiry_attached()`). The frame's
+`inc/enquiry/site.php` asks each family's resolver in turn and has no hook, so it gains one call, to
+`afoideli_pc_enquiry_resolve()` (`inc/parquet-collection.php`), before the sanitary product's; nothing else of the frame
+changes.
+
+1. **What it names**, in Greek as every email's words are: the page («Original Parquet Impregnati»); a shade, `?col=`
+   («… · Noce Miele»: a sample); an exact article, `?col&fmt&grd` («… · Noce Miele · DOGHE TOSCANE 190 · Standard Prime
+   · DT/RO/2/SX»); a pair the record holds for other shades but not this one, the same keys («… · Milano Eleganza ·
+   SPINA FRANCESE 45° · Standard Prime · Ερώτηση»), with no code; a file, `?doc=`. Any other query names nothing;
+   nothing is repaired. The article is named by its three ids, not by its code: the band's rules allow no «/» in a
+   query (`inc/enquiry/rules.php`).
+2. **The frame's lock is pinned again** on this entry (`npm run locks:pin -- frame --decision=D-192`), since
+   `inc/enquiry/site.php` is its file. His merge of the build approves or overturns this.
+
+## D-191 · 2026-12-21 · A collection's grades of wood, a code per shade, format and grade, and a shade's room photograph
+
+**Decided by the build, awaiting the owner** (D-190): "New, the maker states it" of step 3 of `docs/page-workflow.md`.
+Original Parquet prints one code per shade, format and grade; the record had no place for a grade, so its sheet's codes
+(collected on 2026-11-21 into `collected.json`, `sizes[].sheetCodes`) were not shown, and its key fact sent visitors to
+the sheet.
+
+1. **The schema** (`lib/content/schemas/`): a collection's `grades` (id, name as printed, the mark printed beside it,
+   an optional photograph), a size row's `grade`, and a colour's `setting`, its own room photograph. All optional, so
+   `schema/VERSION` stays 4, as for D-182's optional field. Integrity rule 3: grade ids once; with grades every size
+   row names one of them and each format and grade is one row; a product's rows name none.
+2. **The digest** reads the sheet's columns when the sidecar names the grades (`grades`: id, name, column), one row per
+   format and grade, withheld codes left out; and a colour's room photograph where the sidecar's `settings` names the
+   file collected.json gives as that colour's `roomPhoto`. `tests/scripts/digest/digest-impregnati.test.ts` holds the
+   pilot's record to the digest's mapping, byte for byte.
+3. **Impregnati** shows 121 codes: 7 formats × 2 grades × 9 shades, less the five the sheet prints against its own
+   pattern or the 2026 catalogue prints otherwise (Milano Eleganza's two chevrons in both grades; Noce Scuro's Tre
+   Formati in Standard Prime), now `withheld` with their conflicts in `unknown`. They agree code for code with the 162
+   rows transcribed independently in `scraping/_research/2026-12-20/original-parquet-impregnati/source.json` (D-179,
+   #102). SUPERDOGHE 260 and JUMBO SPINA 45° stay withheld whole, as before. The «Codes» key fact is removed.
+4. **Photographs.** Only Noce Miele's room photograph is in the picture store (the card's and the hero's file); the
+   other eight and the two grade photographs are in the owner's archive and are added, with their sidecar entries, in
+   a data pull request. Until then the page shows their pending frame.
+5. **Not taken from the research folder:** the grades' criteria (knot diameters, the 5 % allowance) and GPT's
+   descriptive lines; they are not in collected.json. GPT's alternative text of Noce Miele's room photograph is used,
+   as D-179, 3 (#102, the owner's "yes") allows.
+
+## D-190 · 2026-12-21 · The parquet collection is built from its merged design, on the shared base
+
+**Decided by the owner.** He merged GPT's design of the parquet collection, pull request #105 (Original Parquet
+Impregnati), on 20 December 2026 at 20:24 Athens time (merge `1e3c167`), with his brief of that evening for the seven
+merged collection designs: "Orfeas has approved the designs. No further design confirmation is needed for these seven
+collection templates. Each build, its lock and any production release still follow the repository's review process."
+(D-180). On 21 December 2026 he asked: "Start building the 5 new collection templates."
+
+1. **The family** `parquet-collection` draws every collection with `category: parquet`, in a family of its own on
+   `inc/family.php` (D-115), with its specification `docs/design/pages/PARQUET_COLLECTION.md` and a draft lock
+   `docs/locks/parquet-collection.md`. It replaces the pack's page of Impregnati. It is one pull request,
+   `parquet-collection-build`; his approval of the build gets its own entry after his merge, and the lock is pinned on
+   it (step 7).
+2. **What the page does**: the shades with their strip and room photograph and the sample request; the formats and
+   grades as radio groups; every code of the record in the first HTML, the chosen row with its save and its question;
+   the pairs without a code named as questions; the facts and files; the frame's request band. The choice has an
+   address, `?col&fmt&grd`, canonical without it.
+3. **Decided by the build, awaiting the owner**, each listed in the specification's last section and the pull request:
+   the opener's facts line (shade and grade counts, not a rewritten thickness); the opener shows the record's
+   photographs, not the proposal's editorial three; the formats are not grouped by laying pattern (no field; the maker
+   prints none); names and sizes as printed; grades without criteria or photographs until collected; the technical
+   details as the record's facts; the frame's band and heading; the record's summary, not GPT's.
+4. **No «Στο moodboard»**: the Moodboards selection route (D-160) places a product's selection; a collection's article
+   with no product record is not one of its kinds, and changing the route is the Moodboards lock's scope. Asked of the
+   owner.
+5. **Nothing is deployed.**
+
 ## D-186 · 2026-12-21 · The tiles category v2 is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the tiles category v2, pull request #115, on 21 December 2026 at
