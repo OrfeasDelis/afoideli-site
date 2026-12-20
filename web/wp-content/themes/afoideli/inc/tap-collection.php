@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * What each picture of the page asks for (D-121): the `sizes` of each slot, what the sheet draws it at for each width of
  * the screen, measured in Chrome from 320 to 1920 px on zucchetti-veloce and fantini-nostromo
- * (docs/locks/tap-collection.md, part 4); the gallery and the finish study's picture measured again for v2 (D-182).
+ * (docs/locks/tap-collection.md, part 4); the gallery measured again for v2 (D-182), the finish discs for D-183.
  *
  * @return array<string, string>
  */
@@ -29,8 +29,7 @@ function afoideli_tp_sizes() {
 	return array(
 		'gallery' => '(max-width: 760px) 100vw, (max-width: 1560px) 54vw, 840px',
 		'thumb'   => '36px',
-		'disc'    => '55px',
-		'display' => '(max-width: 760px) calc(100vw - 40px), (max-width: 1560px) 45.2vw, 710px',
+		'disc'    => '36px',
 		'card'    => '(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1542px) 21.4vw, 330px',
 	);
 }
@@ -105,16 +104,12 @@ function afoideli_tapcoll_labels( $lang ) {
 		'property'     => 'Ιδιότητα',
 		'request'      => 'Αίτημα',
 		'business'     => 'Αφοί Δελή',
-		'explore_fin'  => 'Δείτε τα φινιρίσματα',
-		'view_model'   => 'Δείτε το %s',
-		'apply_fin'    => 'Μοντέλα με αυτό το φινίρισμα',
 		'board'        => 'Στο moodboard',
 		'save_short'   => 'Αποθήκευση',
 		'open_model'   => 'Δείτε το μοντέλο',
 		'request_pdf'  => 'Ζητήστε το PDF',
 		'count'        => '%d μοντέλα',
 		'count_one'    => '%d μοντέλο',
-		'sample'       => 'Δείγμα φινιρίσματος · %s',
 	);
 	$en = array(
 		'gallery'      => 'Collection photographs',
@@ -176,16 +171,12 @@ function afoideli_tapcoll_labels( $lang ) {
 		'property'     => 'Property',
 		'request'      => 'Enquiry',
 		'business'     => 'Afoi Deli',
-		'explore_fin'  => 'Explore finishes',
-		'view_model'   => 'View %s',
-		'apply_fin'    => 'Models in this finish',
 		'board'        => 'Add to board',
 		'save_short'   => 'Save',
 		'open_model'   => 'View model',
 		'request_pdf'  => 'Request PDF',
 		'count'        => '%d models',
 		'count_one'    => '%d model',
-		'sample'       => 'Finish sample · %s',
 	);
 	return 'en' === $lang ? $en : $el;
 }
@@ -298,9 +289,7 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 	$finishes          = afoideli_tapcoll_finishes( $record, $lang );
 	$model['models']   = afoideli_tapcoll_models( $record, $lang, $prefix, $brand['name'], $finishes );
 	$model['finishes'] = afoideli_tapcoll_marks( $finishes, $model['models'] );
-	$featured          = is_array( $record['featured'] ?? null ) ? (string) ( $record['featured']['product'] ?? '' ) : '';
-	$model['groups']   = afoideli_tapcoll_groups( $model['models'], $lang, $featured );
-	$model['study']    = afoideli_tapcoll_study( $record, $model, $lang );
+	$model['groups']   = afoideli_tapcoll_groups( $model['models'], $lang );
 	$model['lead']     = afoideli_tapcoll_lead( $record, $model, $lang );
 	$model['filters']  = afoideli_tapcoll_filters( $model['models'], $model['finishes'], $lang );
 	$model['photo']    = afoideli_tapcoll_photo_finish( $model['models'] );
@@ -666,7 +655,7 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
  * @param string $lang   "el" or "en".
  * @return array<int, array{id: string, name: string, models: int[]}>
  */
-function afoideli_tapcoll_groups( $models, $lang, $featured = '' ) {
+function afoideli_tapcoll_groups( $models, $lang ) {
 	$collator = class_exists( 'Collator' ) ? new Collator( 'en' === $lang ? 'en' : 'el' ) : null;
 	$compare  = static function ( $a, $b ) use ( $collator ) {
 		return null !== $collator ? (int) $collator->compare( $a, $b ) : strnatcasecmp( $a, $b );
@@ -685,10 +674,8 @@ function afoideli_tapcoll_groups( $models, $lang, $featured = '' ) {
 		foreach ( $types as $type => $indexes ) {
 			usort(
 				$indexes,
-				static function ( $a, $b ) use ( $models, $compare, $featured ) {
-					// The featured model (D-182) leads its own printed type.
-					$first = (int) ( $models[ $b ]['id'] === $featured ) <=> (int) ( $models[ $a ]['id'] === $featured );
-					return $first ?: ( $compare( $models[ $a ]['name'], $models[ $b ]['name'] ) ?: strcmp( $models[ $a ]['id'], $models[ $b ]['id'] ) );
+				static function ( $a, $b ) use ( $models, $compare ) {
+					return $compare( $models[ $a ]['name'], $models[ $b ]['name'] ) ?: strcmp( $models[ $a ]['id'], $models[ $b ]['id'] );
 				}
 			);
 			$types[ $type ] = $indexes;
@@ -1014,93 +1001,8 @@ function afoideli_tapcoll_product( $slug, $lang ) {
 }
 
 /**
- * The finish study (v2, D-182): the collection's finishes, each with the featured model's code, picture and link in
- * that finish. The featured model is the record's `featured` (Afoi Deli's choice); without one, or where it is not a
- * model of the page, the study shows the finishes alone. A finish whose photograph of the featured model the record
- * does not hold shows the finish's own sample: never another finish's photograph.
- *
- * @param array  $record The collection's record.
- * @param array  $model  The page's model so far: models, finishes.
- * @param string $lang   "el" or "en".
- * @return array{model: array|null, finish: string, list: array}
- */
-function afoideli_tapcoll_study( $record, $model, $lang ) {
-	$labels   = afoideli_tapcoll_labels( $lang );
-	$featured = is_array( $record['featured'] ?? null ) ? $record['featured'] : array();
-	$item     = null;
-	foreach ( $model['models'] as $candidate ) {
-		if ( $candidate['id'] === ( $featured['product'] ?? null ) ) {
-			$item = $candidate;
-		}
-	}
-	$list  = array();
-	$first = '';
-	foreach ( $model['finishes']['list'] as $finish ) {
-		$entry = array(
-			'id'     => $finish['id'],
-			'name'   => $finish['name'],
-			'mark'   => $finish['mark'],
-			'swatch' => $finish['swatch'],
-			'code'   => '',
-			'photo'  => null,
-			'href'   => '',
-		);
-		if ( null !== $item ) {
-			$option = null;
-			foreach ( $item['finishes'] as $candidate ) {
-				if ( $candidate['id'] === $finish['id'] ) {
-					$option = $candidate;
-				}
-			}
-			if ( null === $option ) {
-				continue;
-			}
-			$entry['code'] = $option['code'];
-			$entry['href'] = $item['path'] . '?' . http_build_query( array( 'fin' => $finish['id'] ), '', '&', PHP_QUERY_RFC3986 );
-			if ( null !== $option['photo'] ) {
-				$entry['photo'] = $option['photo'];
-			} elseif ( $item['shown'] === $finish['id'] && '' !== $item['image']['url'] ) {
-				$entry['photo'] = $item['image'];
-			}
-		}
-		if ( null === $entry['photo'] && '' !== $entry['swatch'] ) {
-			$entry['sample'] = sprintf( $labels['sample'], $finish['name'] );
-		}
-		$list[] = $entry;
-	}
-	// The finish it opens on: the record's, where the study holds it; else the first.
-	foreach ( $list as $entry ) {
-		if ( $entry['id'] === ( $featured['finish'] ?? null ) ) {
-			$first = $entry['id'];
-		}
-	}
-	if ( '' === $first && array() !== $list ) {
-		$first = $list[0]['id'];
-	}
-	$title = '';
-	if ( null !== $item ) {
-		$title = implode(
-			' · ',
-			array_filter(
-				array(
-					trim( $item['type'] . ' ' . $item['mark'] ),
-					null !== $item['projection'] ? afoideli_family_nbsp( $item['projection']['value'] ) : '',
-				),
-				'strlen'
-			)
-		);
-	}
-	return array(
-		'model'  => $item,
-		'title'  => $title,
-		'finish' => $first,
-		'list'   => $list,
-	);
-}
-
-/**
  * The opener's short facts line (v2): the collection's material, as its key fact prints it, and how many finishes it
- * has. The collection's designer is left out of the opener: the products credit their own (D-182).
+ * has. The collection's designer is left out of the opener: the products credit their own (D-182, D-183).
  *
  * @param array  $record The collection's record.
  * @param array  $model  The page's model so far.
@@ -1126,7 +1028,7 @@ function afoideli_tapcoll_lead( $record, $model, $lang ) {
 
 /**
  * Whether this page is a tap collection that offers «Add to board» (D-182): the Moodboards build of the language exists.
- * The action is the page's own (assets/js/tap-collection.js), on the Moodboards selection route (D-160); the store and
+ * The action is the model dialog's own (assets/js/tap-collection.js), on the Moodboards selection route (D-160); the store and
  * the route's settings are those inc/moodboards.php gives the product pages, so nothing of the Moodboards lock changes.
  *
  * @param array|null $record The page record.

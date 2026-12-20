@@ -19,7 +19,7 @@ $afoideli_tp_l     = $afoideli_tp_m['labels'];
 $afoideli_tp_lang  = $afoideli_tp_m['lang'];
 $afoideli_tp_en    = 'en' === $afoideli_tp_lang;
 $afoideli_tp_sizes = afoideli_tp_sizes();
-$afoideli_tp_study = $afoideli_tp_m['study'];
+$afoideli_tp_fin   = $afoideli_tp_m['finishes'];
 $afoideli_tp_lead  = $afoideli_tp_m['lead'];
 
 $afoideli_tp_icons = array(
@@ -72,7 +72,7 @@ $afoideli_tp_counter = static function ( $index, $total ) use ( $afoideli_tp_l, 
 		. '<span><span class="s-index">' . esc_html( (string) ( $index + 1 ) ) . '</span> / ' . esc_html( (string) $total ) . '</span>'
 		. '<button type="button" data-step="1" aria-label="' . esc_attr( $afoideli_tp_l['next'] ) . '">' . $afoideli_tp_icons['next'] . '</button></span>';
 };
-$afoideli_tp_jump = array() !== $afoideli_tp_study['list'] ? array( '#range', $afoideli_tp_l['explore_fin'] ) : ( array() !== $afoideli_tp_m['models'] ? array( '#products', $afoideli_tp_l['explore'] . $afoideli_tp_l['models_word'] ) : null );
+$afoideli_tp_jump = array() !== $afoideli_tp_m['models'] ? array( '#products', $afoideli_tp_l['explore'] . $afoideli_tp_l['models_word'] ) : null;
 ?><main id="main" class="site-main fb-collection fb-collection--fittings nt" data-afd="EnquirySiteProvider" data-afd-i="0" data-brand="<?php echo esc_attr( $afoideli_tp_m['brand']['name'] ); ?>" data-id="<?php echo esc_attr( $afoideli_tp_m['id'] ); ?>">
 <div class="study">
 	<div class="s-opening" data-pending="<?php echo esc_attr( $afoideli_tp_l['pending'] ); ?>">
@@ -131,82 +131,8 @@ endforeach;
 		<button type="button" class="s-close" aria-label="<?php echo esc_attr( $afoideli_tp_l['close'] ); ?>" data-close autofocus><?php echo $afoideli_tp_icons['close']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button><div class="s-plate"></div><div class="s-caption"><span class="s-line" aria-live="polite"></span><?php echo $afoideli_tp_many ? $afoideli_tp_counter( 0, count( $afoideli_tp_gallery ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts. ?></div>
 	</dialog>
 <?php endif; ?>
-<?php
-if ( array() !== $afoideli_tp_study['list'] ) :
-	$afoideli_tp_item   = $afoideli_tp_study['model'];
-	$afoideli_tp_chosen = null;
-	foreach ( $afoideli_tp_study['list'] as $afoideli_tp_entry ) {
-		if ( $afoideli_tp_entry['id'] === $afoideli_tp_study['finish'] ) {
-			$afoideli_tp_chosen = $afoideli_tp_entry;
-		}
-	}
-	?>
-	<section id="range" class="s-section no-study" aria-labelledby="finishes-title">
-	<?php if ( array() !== $afoideli_tp_m['nav'] ) : ?>
-		<nav class="no-jumps" aria-label="<?php echo esc_attr( $afoideli_tp_l['nav'] ); ?>"><?php foreach ( $afoideli_tp_m['nav'] as $afoideli_tp_link ) : ?><a href="#<?php echo esc_attr( $afoideli_tp_link[0] ); ?>"><?php echo esc_html( $afoideli_tp_link[1] ); ?></a><?php endforeach; ?></nav>
-	<?php endif; ?>
-		<div class="no-stage<?php echo null === $afoideli_tp_item ? ' no-plain' : ''; ?>" id="finishes">
-			<div class="no-name"><h2 id="finishes-title"><?php echo esc_html( $afoideli_tp_l['finishes'] ); ?></h2><?php echo '' !== $afoideli_tp_study['title'] ? '<p>' . esc_html( $afoideli_tp_study['title'] ) . '</p>' : ''; ?></div>
-	<?php if ( null !== $afoideli_tp_item ) : ?>
-			<div class="no-display" data-sizes="<?php echo esc_attr( $afoideli_tp_sizes['display'] ); ?>">
-		<?php
-		if ( null !== $afoideli_tp_chosen['photo'] ) {
-			echo $afoideli_tp_img( $afoideli_tp_chosen['photo'], $afoideli_tp_sizes['display'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
-		} elseif ( '' !== $afoideli_tp_chosen['swatch'] ) {
-			echo '<span class="no-sample">' . $afoideli_tp_img( array( 'url' => $afoideli_tp_chosen['swatch'] ), $afoideli_tp_sizes['display'], true, $afoideli_tp_chosen['sample'] ?? '' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
-		}
-		?>
-			</div>
-	<?php endif; ?>
-			<div class="no-tools">
-	<?php if ( null === $afoideli_tp_item ) : ?>
-				<ul class="no-swatches">
-		<?php foreach ( $afoideli_tp_study['list'] as $afoideli_tp_entry ) : ?>
-					<li data-finish="<?php echo esc_attr( $afoideli_tp_entry['id'] ); ?>"><?php if ( '' !== $afoideli_tp_entry['swatch'] ) : ?><img src="<?php echo esc_url( $afoideli_tp_entry['swatch'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_tp_entry['swatch'], 0, $afoideli_tp_sizes['disc'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> width="300" height="300" alt="" decoding="async" loading="lazy"><?php else : ?><span class="no-disc ad-media--empty"></span><?php endif; ?><span><?php echo esc_html( $afoideli_tp_entry['name'] ); ?><?php echo '' !== $afoideli_tp_entry['mark'] ? ' <small>' . esc_html( $afoideli_tp_entry['mark'] ) . '</small>' : ''; ?></span></li>
-		<?php endforeach; ?>
-				</ul>
-	<?php else : ?>
-				<fieldset><legend><?php echo esc_html( $afoideli_tp_l['finish'] ); ?></legend>
-	<?php
-	foreach ( $afoideli_tp_study['list'] as $afoideli_tp_entry ) :
-		$afoideli_tp_photo = $afoideli_tp_entry['photo'];
-		$afoideli_tp_data  = '';
-		if ( null !== $afoideli_tp_item ) {
-			$afoideli_tp_data .= ' data-code="' . esc_attr( $afoideli_tp_entry['code'] ) . '" data-href="' . esc_url( afoideli_url( $afoideli_tp_entry['href'] ) ) . '"';
-			if ( null !== $afoideli_tp_photo ) {
-				$afoideli_tp_data .= ' data-photo="' . esc_url( $afoideli_tp_photo['url'] ) . '"' . afoideli_family_srcset_data( 'photo-srcset', $afoideli_tp_photo['url'], (int) $afoideli_tp_photo['width'] ) . ' data-width="' . esc_attr( (string) (int) $afoideli_tp_photo['width'] ) . '" data-height="' . esc_attr( (string) (int) $afoideli_tp_photo['height'] ) . '" data-alt="' . esc_attr( $afoideli_tp_photo['alt'] ) . '"';
-			} else {
-				$afoideli_tp_data .= ' data-sample="' . esc_attr( $afoideli_tp_entry['sample'] ?? '' ) . '"';
-			}
-		}
-		?>
-					<label title="<?php echo esc_attr( $afoideli_tp_entry['name'] ); ?>"><input type="radio" name="no-finish" value="<?php echo esc_attr( $afoideli_tp_entry['id'] ); ?>" aria-label="<?php echo esc_attr( $afoideli_tp_entry['name'] . ( '' !== $afoideli_tp_entry['mark'] ? ' · ' . $afoideli_tp_entry['mark'] : '' ) ); ?>"<?php echo $afoideli_tp_entry['id'] === $afoideli_tp_study['finish'] ? ' checked' : ''; ?><?php echo $afoideli_tp_data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>>
-		<?php if ( '' !== $afoideli_tp_entry['swatch'] ) : ?>
-						<img src="<?php echo esc_url( $afoideli_tp_entry['swatch'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_tp_entry['swatch'], 0, $afoideli_tp_sizes['disc'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> width="300" height="300" alt="" decoding="async" loading="lazy">
-		<?php else : ?>
-						<span class="no-disc ad-media--empty"></span>
-		<?php endif; ?>
-						<span><?php echo esc_html( '' !== $afoideli_tp_entry['mark'] ? $afoideli_tp_entry['mark'] : $afoideli_tp_entry['name'] ); ?></span></label>
-	<?php endforeach; ?>
-				</fieldset>
-	<?php endif; ?>
-	<?php if ( null !== $afoideli_tp_item ) : ?>
-				<div role="status" aria-atomic="true">
-					<p class="no-current"><?php echo esc_html( $afoideli_tp_chosen['name'] ); ?></p>
-					<dl class="no-spec"><div><dt><?php echo esc_html( null !== $afoideli_tp_item['external'] ? $afoideli_tp_item['external']['label'] : $afoideli_tp_item['code_head'] ); ?></dt><dd class="no-code"><?php echo esc_html( $afoideli_tp_chosen['code'] ); ?></dd></div><?php if ( null !== $afoideli_tp_item['built'] ) : ?><div><dt><?php echo esc_html( $afoideli_tp_item['built']['label'] ); ?></dt><dd><?php echo esc_html( $afoideli_tp_item['built']['code'] ); ?></dd></div><?php endif; ?></dl>
-				</div>
-				<div class="no-actions">
-					<a class="s-link no-article" href="<?php echo esc_url( afoideli_url( $afoideli_tp_chosen['href'] ) ); ?>" data-product="<?php echo esc_attr( $afoideli_tp_item['id'] ); ?>"><?php echo esc_html( sprintf( $afoideli_tp_l['view_model'], $afoideli_tp_item['mark'] ) ); ?></a>
-					<button type="button" class="s-link no-board" hidden><?php echo esc_html( $afoideli_tp_l['board'] ); ?></button>
-					<a class="s-link no-see" href="<?php echo esc_url( afoideli_url( $afoideli_tp_m['path'] . '?' . http_build_query( array( 'fin' => $afoideli_tp_study['finish'] ), '', '&', PHP_QUERY_RFC3986 ) . '#products' ) ); ?>"><?php echo esc_html( $afoideli_tp_l['apply_fin'] ); ?></a>
-				</div>
-				<p class="no-board-status type-body-sm" role="status" hidden></p>
-	<?php endif; ?>
-			</div>
-		</div>
-	</section>
-<?php elseif ( array() !== $afoideli_tp_m['nav'] ) : ?>
-	<nav class="no-jumps s-section" aria-label="<?php echo esc_attr( $afoideli_tp_l['nav'] ); ?>"><?php foreach ( $afoideli_tp_m['nav'] as $afoideli_tp_link ) : ?><a href="#<?php echo esc_attr( $afoideli_tp_link[0] ); ?>"><?php echo esc_html( $afoideli_tp_link[1] ); ?></a><?php endforeach; ?></nav>
+<?php if ( array() !== $afoideli_tp_m['nav'] ) : ?>
+	<div class="s-section no-index"><nav class="no-jumps" aria-label="<?php echo esc_attr( $afoideli_tp_l['nav'] ); ?>"><?php foreach ( $afoideli_tp_m['nav'] as $afoideli_tp_link ) : ?><a href="#<?php echo esc_attr( $afoideli_tp_link[0] ); ?>"><?php echo esc_html( $afoideli_tp_link[1] ); ?></a><?php endforeach; ?></nav></div>
 <?php endif; ?>
 <?php
 if ( array() !== $afoideli_tp_m['models'] ) :
@@ -215,10 +141,23 @@ if ( array() !== $afoideli_tp_m['models'] ) :
 	<section id="products" class="s-section no-models" aria-labelledby="products-title" data-card-sizes="auto, <?php echo esc_attr( $afoideli_tp_sizes['card'] ); ?>">
 		<div class="no-head"><h2 id="products-title"><?php echo esc_html( $afoideli_tp_l['models'] ); ?></h2>
 			<p role="status" aria-atomic="true" data-one="<?php echo esc_attr( $afoideli_tp_l['count_one'] ); ?>" data-many="<?php echo esc_attr( $afoideli_tp_l['count'] ); ?>"><span class="no-count"><?php echo esc_html( sprintf( 1 === $afoideli_tp_total ? $afoideli_tp_l['count_one'] : $afoideli_tp_l['count'], $afoideli_tp_total ) ); ?></span><span class="no-miss" hidden><?php echo esc_html( $afoideli_tp_l['empty'] ); ?></span></p></div>
+	<?php if ( array() !== $afoideli_tp_fin['list'] ) : ?>
+		<fieldset class="no-finishes" id="finishes"<?php echo $afoideli_tp_fin['filter'] ? '' : ' disabled'; ?>>
+			<legend><?php echo esc_html( $afoideli_tp_l['finishes'] ); ?> <span class="no-finish-name" aria-live="polite"></span></legend>
+			<div>
+		<?php if ( $afoideli_tp_fin['filter'] ) : ?>
+				<label class="no-all" title="<?php echo esc_attr( $afoideli_tp_l['all'] ); ?>"><input type="radio" name="fin" value="" checked><span><?php echo esc_html( $afoideli_tp_l['all'] ); ?></span></label>
+		<?php endif; ?>
+		<?php foreach ( $afoideli_tp_fin['list'] as $afoideli_tp_finish ) : ?>
+				<label title="<?php echo esc_attr( $afoideli_tp_finish['name'] ); ?>"><?php if ( $afoideli_tp_fin['filter'] ) : ?><input type="radio" name="fin" value="<?php echo esc_attr( $afoideli_tp_finish['id'] ); ?>" aria-label="<?php echo esc_attr( $afoideli_tp_finish['name'] . ( '' !== $afoideli_tp_finish['mark'] ? ' · ' . $afoideli_tp_finish['mark'] : '' ) ); ?>"><?php endif; ?><?php if ( '' !== $afoideli_tp_finish['swatch'] ) : ?><img src="<?php echo esc_url( $afoideli_tp_finish['swatch'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_tp_finish['swatch'], 0, $afoideli_tp_sizes['disc'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> width="300" height="300" alt="" decoding="async" loading="lazy"><?php else : ?><span class="no-disc ad-media--empty"></span><?php endif; ?><span class="no-mark"><?php echo esc_html( '' !== $afoideli_tp_finish['mark'] ? $afoideli_tp_finish['mark'] : $afoideli_tp_finish['name'] ); ?></span></label>
+		<?php endforeach; ?>
+			</div>
+		</fieldset>
+	<?php endif; ?>
 		<div class="no-search" hidden>
 			<label><?php echo esc_html( $afoideli_tp_l['find'] ); ?><input type="search" name="cod" autocomplete="off" spellcheck="false" aria-controls="nt-results"></label>
 	<?php
-	foreach ( array( 'kind' => 'typ', 'mount' => 'mnt', 'reach' => 'prj', 'finish' => 'fin' ) as $afoideli_tp_filter => $afoideli_tp_key ) :
+	foreach ( array( 'kind' => 'typ', 'mount' => 'mnt', 'reach' => 'prj' ) as $afoideli_tp_filter => $afoideli_tp_key ) :
 		if ( array() === $afoideli_tp_filters[ $afoideli_tp_filter ] ) {
 			continue;
 		}

@@ -231,17 +231,6 @@ body:has(.s-dialog[open],.no-quick[open]) {overflow:hidden}
 /* The page's measure: the frame's width, as every page of the theme. */
 .nt .study {max-width:var(--max);margin-inline:auto;background:transparent}
 .ad-page main.nt {padding-top:0}
-/* The finish study without a photograph of the model in that finish shows the finish's own sample, whole and round
-   (D-182: never another finish's photograph). */
-.no-display .no-sample {position:absolute;inset:0;display:grid;place-items:center}
-.no-display .no-sample img {position:static;width:min(56%,22rem);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;mix-blend-mode:normal;padding:0}
-.no-display.is-loading img {opacity:0}
-.no-display img {transition:opacity var(--duration-base) var(--easing-standard)}
-.no-tools .no-disc {display:block;width:calc(100% - 9px);max-width:55px;aspect-ratio:1;border-radius:50%}
-/* A collection without a featured model: its finishes and their names, as a list. */
-.no-stage.no-plain {grid-template-columns:minmax(0,1fr)}
-.no-names {list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--sub)}
-.no-board-status {margin-top:8px;font-size:14px}
 /* The card's link is the picture and the names; the save is a button beside the finish count. */
 .no-product figure div.no-context img {object-fit:cover;padding:0;mix-blend-mode:normal}
 .no-product .ad-media__msg {font-size:13px;color:var(--sub)}
@@ -269,11 +258,21 @@ body:has(.s-dialog[open],.no-quick[open]) {overflow:hidden}
   .no-group:not(:first-child):has(li:nth-child(2)) {grid-column:1/-1}
   .no-group:not(:first-child):has(li:nth-child(2)) ul {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-/* A finish named by its words, not a short mark, wraps under its sample (Fima's and Zucchetti's long names). */
-.no-tools label span {max-width:100%;overflow-wrap:anywhere;text-align:center;line-height:1.3}
-/* Without a featured model the finishes are a list: each sample with its name, nothing to choose (D-182). */
-.no-swatches {list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:20px 10px;align-items:start}
-.no-swatches li {display:grid;justify-items:center;row-gap:8px;text-align:center;font-size:13px;line-height:1.35;color:var(--sub);overflow-wrap:anywhere}
-.no-swatches img, .no-swatches .no-disc {width:55px;height:55px;border-radius:50%;object-fit:cover}
-.no-swatches small {display:block;font-size:12px;letter-spacing:.04em}
-.no-stage.no-plain .no-tools {max-width:none}
+/* The finishes (D-183): a small row of samples at the head of the models, which picks the finish the cards show. */
+.no-finishes {border:0;padding:0;margin:26px 0 0;min-width:0}
+.no-finishes legend {padding:0;margin-bottom:10px;font-size:13px;color:var(--sub)}
+.no-finishes legend .no-finish-name {color:var(--ink);margin-left:8px}
+.no-finishes > div {display:flex;flex-wrap:wrap;gap:6px 4px;align-items:flex-start}
+.no-finishes label {position:relative;display:grid;justify-items:center;row-gap:3px;min-width:44px;max-width:7.5rem;cursor:pointer}
+.no-finishes[disabled] label {cursor:default}
+.no-finishes input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
+.no-finishes img, .no-finishes .no-disc {width:32px;height:32px;border-radius:50%;object-fit:cover;outline-offset:2px}
+.no-finishes .no-mark {font-size:11px;letter-spacing:.04em;color:var(--sub);text-align:center;line-height:1.3;overflow-wrap:anywhere}
+.no-finishes .no-all span {display:grid;place-items:center;min-height:32px;padding:0 6px;font-size:12px;border:1px solid var(--line)}
+.no-finishes label:hover img, .no-finishes input:checked ~ img {outline:2px solid var(--ink)}
+.no-finishes input:checked ~ .no-mark {color:var(--ink);font-weight:700}
+.no-finishes .no-all:has(input:checked) span {border-color:var(--ink);font-weight:700}
+.no-finishes label:has(:focus-visible) {outline:2px solid var(--ink);outline-offset:3px}
+/* The page links stand alone between the opener and the models (D-183): no section of their own above them. */
+.no-index {margin-bottom:0}
+.no-index + .no-models {margin-top:0}

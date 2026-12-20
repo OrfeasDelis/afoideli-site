@@ -1,18 +1,18 @@
 /*
  * Afoi Deli theme: tap-collection.js, loaded on the tap collection family's pages only, after the theme's own scripts
- * (inc/tap-collection.php, through the filter afoideli_page_scripts). The page is complete without it: the finishes
- * with the featured model's codes, every model with its facts and its table of finishes and codes, and the files are in
- * the HTML the server sends (views/tap-collection.php).
+ * (inc/tap-collection.php, through the filter afoideli_page_scripts). The page is complete without it: the finishes,
+ * every model with its facts and its table of finishes and codes, and the files are in the HTML the server sends
+ * (views/tap-collection.php).
  *
  * v2 (D-182): the approved proposal's behaviour (docs/design/proposals/tap-collection/proposal.js, pull request #109)
  * on the template's markup, with the theme's own services in place of the prototype's review state:
  *   - the photographs: one at a time, arrows, swipe, keys, the count, the full-frame viewer;
- *   - the finish study: a finish changes the featured model's picture (its own photograph, else the finish's sample),
- *     its external code, its link (?fin=) and «Add to board», which asks the Moodboards selection route (D-160) what the
- *     selection places; «Models in this finish» applies it to the finder;
- *   - the finder: code search, type, mounting, spout projection and finish; «Clear»; the first eight of each group and
+ *   - the finishes (D-183): a small row of samples at the head of the models; a choice shows every model that has it in
+ *     that finish, its photograph where the record holds one, its code, its link (?fin=) and its save;
+ *   - the finder: code search, type, mounting and spout projection; «Clear»; the first eight of each group and
  *     «Show all»; the choices in the page's address (fin, typ, mnt, prj, cod; D-056) and in the language links;
- *   - a model's details in a dialog: its finishes, the code of each with the built-in part, a request, a board and a copy;
+ *   - a model's details in a dialog: its finishes, the code of each with the built-in part, a request, «Add to board» on
+ *     the Moodboards selection route (D-160) and a copy;
  *   - requests handed to the theme's band (AFD.enquiry.prefill), saves to its list (AFD.saved.toggle).
  * It reads only what the server sent; every word it writes is read from the page or the site's configuration. Plain
  * script, no library. Nothing throws when a piece of the page is missing.
@@ -56,7 +56,7 @@
     img.addEventListener("error", update);
     if (img.complete) update();
   }
-  for (const img of all(".s-view img, .no-display img, .no-product img")) guard(img);
+  for (const img of all(".s-view img, .no-product img")) guard(img);
   if (site().saved && site().saved.store) for (const save of all('[data-afd="SaveToggle"]')) save.hidden = false;
   for (const overlay of all("dialog")) {
     const close = one("[data-close]", overlay);
@@ -247,77 +247,6 @@
     });
   }
 
-  // ---------------------------------------------------------------------------------------------- the finish study
-
-  const study = one(".no-stage");
-  const studyRadios = all('input[name="no-finish"]');
-  const display = one(".no-display");
-  const article = one(".no-article");
-  const see = one(".no-see");
-  let applyFinish = null; // Set by the finder below.
-  if (study !== null) {
-    study.classList.add("no-ready");
-    const current = one(".no-current", study);
-    const code = one(".no-code", study);
-    const sample = (radio) => ({
-      src: one("img", radio.closest("label"))?.getAttribute("src") || "",
-      srcset: "",
-      alt: radio.dataset.sample || "",
-    });
-    const paint = (radio) => {
-      if (!radio || display === null) return;
-      const photo = radio.dataset.photo
-        ? { src: radio.dataset.photo, srcset: radio.dataset.photoSrcset || "", sizes: display.dataset.sizes || "", width: radio.dataset.width, height: radio.dataset.height, alt: radio.dataset.alt || "" }
-        : null;
-      let img = one("img", display);
-      const wantSample = photo === null;
-      const holder = one(".no-sample", display);
-      if (wantSample && holder === null) {
-        display.replaceChildren();
-        const span = d.createElement("span");
-        span.className = "no-sample";
-        img = d.createElement("img");
-        img.decoding = "async";
-        span.append(img);
-        display.append(span);
-      } else if (!wantSample && holder !== null) {
-        display.replaceChildren();
-        img = d.createElement("img");
-        img.decoding = "async";
-        display.append(img);
-      }
-      if (img) showPhoto(img, photo || sample(radio));
-    };
-    const choose = (radio) => {
-      if (!radio) return;
-      paint(radio);
-      if (current) current.textContent = radio.closest("label")?.title || "";
-      if (code) code.textContent = radio.dataset.code || "";
-      if (article && radio.dataset.href) article.href = radio.dataset.href;
-      if (see) {
-        const url = new URL(see.href, w.location.href);
-        url.searchParams.set("fin", radio.value);
-        see.href = url.toString();
-      }
-    };
-    for (const radio of studyRadios) radio.addEventListener("change", () => choose(radio));
-    if (see) {
-      see.addEventListener("click", (e) => {
-        if (!plainClick(e) || applyFinish === null) return;
-        e.preventDefault();
-        const radio = studyRadios.find((input) => input.checked);
-        if (radio) applyFinish(radio.value);
-        w.history.replaceState(w.history.state, "", w.location.pathname + w.location.search + "#products");
-        one("#products")?.scrollIntoView();
-        one("#products-title")?.focus?.({ preventScroll: true });
-      });
-    }
-    boardAction(one(".no-board", study), one(".no-board-status", study), () => {
-      const radio = studyRadios.find((input) => input.checked);
-      return { product: article?.dataset.product || "", query: radio ? "?" + new URLSearchParams({ fin: radio.value }) : "" };
-    });
-  }
-
   // ---------------------------------------------------------------------------------------------- the finder
 
   const catalogue = one("#products");
@@ -325,18 +254,18 @@
   catalogue.classList.add("no-ready");
   const search = one('.no-search input[name="cod"]');
   const filters = all(".no-search select");
-  const finishFilter = filters.find((select) => select.dataset.filter === "finish") || null;
+  // The finishes (D-183): a small row of samples at the head of the models; a choice shows every model in that finish.
+  const finishRadios = all('.no-finishes input[name="fin"]');
+  const finishName = one(".no-finish-name");
+  const metal = () => (finishRadios.find((radio) => radio.checked) || { value: "" }).value;
   const status = one(".no-head p");
   const clear = one(".no-clear");
   const groups = all(".no-group");
   const clean = (value) => value.toUpperCase().replace(/[\s.+\-/]/gu, "");
   const state = new Map();
   const expanded = new Set();
-  // A finish's sample, for the saved list: the study's choice, or its entry in the plain list of finishes.
-  const finishLabels = new Map([
-    ...studyRadios.map((radio) => [radio.value, radio.closest("label")]),
-    ...all(".no-swatches li[data-finish]").map((li) => [li.dataset.finish, li]),
-  ]);
+  // A finish's sample, for the saved list.
+  const finishLabels = new Map(finishRadios.map((radio) => [radio.value, radio.closest("label")]));
   for (const node of all(".no-search")) node.hidden = false;
   const dialog = one("#quick");
 
@@ -453,6 +382,8 @@
       if (control.value) address.searchParams.set(control.name, control.value);
       else address.searchParams.delete(control.name);
     }
+    if (metal()) address.searchParams.set("fin", metal());
+    else address.searchParams.delete("fin");
     if (search !== null) {
       const ref = clean(search.value.trim());
       if (ref) address.searchParams.set(search.name, ref);
@@ -473,19 +404,20 @@
   function refresh(reset = true) {
     if (reset) expanded.clear();
     const ref = search === null ? "" : clean(search.value.trim());
-    const metal = finishFilter !== null ? finishFilter.value : "";
-    const filtered = filters.some((f) => f.value) || !!ref;
+    const chosen = metal();
+    const filtered = filters.some((f) => f.value) || !!ref || !!chosen;
+    if (finishName !== null) finishName.textContent = chosen ? finishLabels.get(chosen)?.title || "" : "";
     for (const [item, rec] of state) {
-      const matches = rec.options.filter((f) => !metal || f.id === metal);
+      const matches = rec.options.filter((f) => !chosen || f.id === chosen);
       // The code on a finish row can name only the external piece: the built-in part is matched with it.
       const byRef = (f) => clean(f.code + rec.built).includes(ref) || clean(f.code).includes(ref);
       const byName = clean(rec.name).includes(ref) || clean(rec.built).includes(ref);
       rec.match =
-        (!metal || matches.length > 0) &&
+        (!chosen || matches.length > 0) &&
         (!ref || byName || matches.some(byRef)) &&
-        filters.every((f) => !f.value || f === finishFilter || item.dataset[f.dataset.filter] === f.value);
+        filters.every((f) => !f.value || item.dataset[f.dataset.filter] === f.value);
       const exact = ref ? matches.filter((f) => clean(f.code) === ref || clean(f.code + rec.built) === ref) : [];
-      rec.chosen = metal && matches.length === 1 ? matches[0] : exact.length === 1 ? exact[0] : null;
+      rec.chosen = chosen && matches.length === 1 ? matches[0] : exact.length === 1 ? exact[0] : null;
     }
     const count = groups.reduce((n, group) => n + drawGroup(group), 0);
     if (status !== null) {
@@ -501,18 +433,14 @@
     writeURL();
   }
 
-  applyFinish = (id) => {
-    if (finishFilter === null || !Array.from(finishFilter.options).some((option) => option.value === id)) return;
-    finishFilter.value = id;
-    refresh();
-  };
-
   function restore() {
     const url = new URL(w.location.href);
     for (const f of filters) {
       const value = url.searchParams.get(f.name);
       f.value = Array.from(f.options).some((option) => option.value === value) ? value : "";
     }
+    const asked = url.searchParams.get("fin") || "";
+    for (const radio of finishRadios) radio.checked = radio.value === (finishRadios.some((r) => r.value === asked) ? asked : "");
     if (search !== null) search.value = url.searchParams.get(search.name) || "";
     expanded.clear();
     const target = d.getElementById(decodeURIComponent(w.location.hash.slice(1)));
@@ -523,12 +451,13 @@
   if (clear !== null) {
     clear.addEventListener("click", () => {
       for (const control of filters) control.value = "";
+      for (const radio of finishRadios) radio.checked = radio.value === "";
       if (search !== null) search.value = "";
       refresh();
       (search || filters[0])?.focus({ preventScroll: true });
     });
   }
-  for (const control of filters) control.addEventListener("change", () => refresh());
+  for (const control of [...filters, ...finishRadios]) control.addEventListener("change", () => refresh());
   if (search !== null) search.addEventListener("input", () => refresh());
   w.addEventListener("popstate", restore);
   w.addEventListener("pageshow", (e) => {
