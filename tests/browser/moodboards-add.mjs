@@ -37,6 +37,8 @@ const all = async (page, b) => ((await boards(page))?.boards[b].layers) || [];
 async function addTo(page, board) {
   const action = page.locator(".mb-add").first();
   await action.scrollIntoViewIfNeeded();
+  // A panel left open from an earlier addition closes first: the action asks again for the page's current choice.
+  if ((await action.getAttribute("aria-expanded")) === "true") await action.click();
   await action.click();
   const panel = page.locator(".mb-add-panel").first();
   await panel.locator(".mb-add-boards button").first().waitFor({ timeout: 15000 });
@@ -111,25 +113,26 @@ export async function checkAdd(base, options = {}) {
       assert.equal(layer.entry.id, "florim-sensiterre");
       assert.equal(layer.choice.exact, true);
       assert.equal(layer.choice.ref.code, code);
+      const here = new URL(page.url());
+      assert.equal(layer.choice.ref.href, here.pathname.replace(/\/$/u, "") + here.search, "the article as the collection page saves it");
     });
 
     await step("a sanitary product: one part is a visual reference, said before adding; every part is one product's parts", async () => {
-      await page.goto(`${base}/products/ceramica-cielo-teseo-140-ceramic-shelf-with-basins/`);
-      const groups = await page.locator(".sp-option input[type=radio]").evaluateAll((inputs) => [...new Set(inputs.map((i) => i.name))]);
-      assert(groups.length >= 2, `parts: ${groups.join(",")}`);
-      await page.locator(`.sp-option input[name="${groups[0]}"]`).first().evaluate((input) => input.closest("label").click());
-      await page.waitForTimeout(300);
+      const path = "/products/ceramica-cielo-teseo-140-ceramic-shelf-with-basins/";
+      await page.goto(base + path);
+      const keys = await page.locator("[data-key]").evaluateAll((sections) => sections.filter((s) => s.querySelector("input[type=radio]")).map((s) => [s.dataset.key, s.querySelector("input[type=radio]:not(:checked)")?.value || s.querySelector("input[type=radio]").value]));
+      assert(keys.length >= 2, `parts: ${JSON.stringify(keys)}`);
+      // One part chosen (the page's own partial address).
+      await page.goto(`${base}${path}?${keys[0][0]}=${keys[0][1]}&sel=part`);
       const note = await addTo(page, 0);
       assert.match(note, /αναφορ|reference/i);
       const partial = (await all(page, 0)).at(-1);
       assert.equal(partial.choice.exact, false);
       assert.equal(partial.combo, null);
-      for (const name of groups) await page.locator(`.sp-option input[name="${name}"]`).first().evaluate((input) => input.closest("label").click());
-      await page.waitForTimeout(300);
-      await page.locator(".mb-add").first().click(); // close
+      await page.goto(`${base}${path}?${keys.map(([k, v]) => `${k}=${v}`).join("&")}`);
       await addTo(page, 1);
       const parts = (await all(page, 1)).filter((l) => l.combo);
-      assert.equal(parts.length, groups.length);
+      assert.equal(parts.length, keys.length);
       assert.equal(new Set(parts.map((l) => l.combo.id)).size, 1);
       const url = new URL(page.url());
       assert.equal(parts[0].combo.ref.href, url.pathname.replace(/\/$/u, "") + url.search.replace(/[?&]sel=part/u, ""));
@@ -152,7 +155,7 @@ export async function checkAdd(base, options = {}) {
       await page.locator(".mb-actions .mb-btn--dark").click();
       const saved = await page.evaluate(() => window.AFD.saved.items().map((i) => i.id));
       assert.deepEqual(saved.sort(), exact.sort());
-      assert.match(await page.locator(".mb-scope").textContent(), /\d/);
+      assert.match(await page.locator(".mb-scope").textContent(), /\S/);
       // Board B: the parts make one item.
       await page.locator(".mb-tabs .mb-tab").nth(1).click();
       await page.locator(".mb-actions .mb-btn--dark").click();

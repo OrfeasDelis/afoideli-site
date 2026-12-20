@@ -203,8 +203,13 @@ function afoideli_moodboards_selection( string $lang, string $product, string $c
 		return null;
 	};
 
-	// A tile collection's article: the product of the collection whose format prints the code.
+	// A tile collection's article: one of the collection's own formats (its colour, surface and code), else the product of
+	// the collection whose format prints the code.
 	if ( '' === $product && '' !== $collection && null !== $value( 'cod' ) ) {
+		$own = afoideli_moodboards_article( $lang, $collection, (string) $value( 'cod' ) );
+		if ( null !== $own ) {
+			return array_merge( $out, array( 'found' => true, 'exact' => true, 'complete' => true, 'entry' => $own['entry'], 'choices' => array( $own['choice'] ) ) );
+		}
 		$product = (string) afoideli_moodboards_product_of_code( $collection, (string) $value( 'cod' ) );
 	}
 	if ( '' === $product ) {
@@ -309,6 +314,63 @@ function afoideli_moodboards_product_of_code( string $collection, string $code )
 		foreach ( (array) ( $record['formats'] ?? array() ) as $format ) {
 			if ( in_array( $code, array_values( (array) ( $format['codes'] ?? array() ) ), true ) ) {
 				return (string) $row->uid;
+			}
+		}
+	}
+	return null;
+}
+
+/**
+ * A tile collection's own article (its formats, by surface, print a code per colour), as a board's exact choice: the
+ * collection's sample of that colour, and the article as the collection's page saves it (`<collection>-<code>`,
+ * `/collections/<slug>?col=…&sur=…&cod=…`, D-126). Null when the collection prints no such code or the index holds no
+ * picture of that colour.
+ *
+ * @param string $lang       "el" or "en".
+ * @param string $collection The collection's id.
+ * @param string $code       The article's code.
+ * @return array{entry: array, choice: array}|null
+ */
+function afoideli_moodboards_article( string $lang, string $collection, string $code ): ?array {
+	global $wpdb;
+	$build  = afoideli_moodboards_build( $lang );
+	$record = $build > 0 ? afoideli_record( 'collection', $collection ) : null;
+	$entry  = null !== $record ? afoideli_moodboards_entry_of( $build, $lang, $collection ) : null;
+	if ( null === $entry ) {
+		return null;
+	}
+	foreach ( (array) ( $record['formats'] ?? array() ) as $surface => $rows ) {
+		foreach ( (array) $rows as $row ) {
+			foreach ( (array) ( $row['codes'] ?? array() ) as $colour => $printed ) {
+				if ( $printed !== $code ) {
+					continue;
+				}
+				$table = afoideli_moodboards_choices_table();
+				// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table name is the site's own.
+				$data = $wpdb->get_var( $wpdb->prepare( "SELECT data FROM {$table} WHERE build = %d AND lang = %s AND uid = %s AND choice = %s", $build, $lang, $collection, 'c:' . $colour ) );
+				if ( null === $data ) {
+					$data = $wpdb->get_var( $wpdb->prepare( "SELECT data FROM {$table} WHERE build = %d AND lang = %s AND uid = %s AND internal LIKE %s ORDER BY pos LIMIT 1", $build, $lang, $collection, '%"finishes":[%"' . $wpdb->esc_like( (string) $colour ) . '"%' ) );
+				}
+				// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$choice = is_string( $data ) ? json_decode( $data, true ) : null;
+				if ( ! is_array( $choice ) ) {
+					return null;
+				}
+				$query           = http_build_query( array( 'col' => (string) $colour, 'sur' => (string) $surface, 'cod' => $code ) );
+				$choice['id']    = 'k:' . $colour . ':' . $surface . ':' . $code;
+				$choice['exact'] = true;
+				$choice['ref']   = array(
+					'product' => null,
+					'finish'  => (string) $colour,
+					'code'    => $code,
+					'href'    => ( 'en' === $lang ? '/en' : '' ) . '/collections/' . (string) ( $record['slug'] ?? $collection ) . '?' . $query,
+					'save'    => $collection . '-' . $code,
+					'name'    => (string) ( $record['name'] ?? $collection ) . ' ' . $code,
+				);
+				return array(
+					'entry'  => $entry,
+					'choice' => $choice,
+				);
 			}
 		}
 	}

@@ -36,11 +36,34 @@
     return el;
   };
 
+  /**
+   * The page's current choice where its address does not write it yet (the finish a page opens on): the address's own
+   * when it holds the key, else the checked option, written as the page would write it.
+   */
+  function checked(key) {
+    const own = new URLSearchParams(w.location.search);
+    if (own.has(key)) return w.location.search;
+    const radio = d.querySelector(`input[type=radio][name="${key}"]:checked`);
+    return radio ? `?${new URLSearchParams({ [key]: radio.value })}` : "";
+  }
+  /** A product of parts: each part's checked option under its key, in the page's order; `sel=part` when some are not. */
+  function parts() {
+    const sections = [...d.querySelectorAll("[data-key]")].filter((section) => section.querySelector("input[type=radio]"));
+    if (!sections.length) return checked("fin");
+    const params = new URLSearchParams();
+    for (const section of sections) {
+      const radio = section.querySelector("input[type=radio]:checked");
+      if (radio) params.set(section.dataset.key || "fin", radio.value);
+    }
+    if (params.size && params.size < sections.length) params.set("sel", "part");
+    return params.size ? `?${params}` : "";
+  }
+
   /** Where each family keeps its actions, and what names its product (or, for a tile collection, the collection). */
   const families = [
     { actions: ".ps-actions", product: () => d.querySelector(".ps-wrap[data-product]")?.dataset.product, query: () => new URL(d.querySelector(".ps-request")?.href || w.location.href).search || w.location.search },
-    { actions: ".tp-actions", product: () => d.querySelector(".tp-wrap[data-model-id]")?.dataset.modelId, query: () => w.location.search },
-    { actions: ".sp-actions", product: () => d.querySelector("main[data-id]")?.dataset.id, query: () => w.location.search },
+    { actions: ".tp-actions", product: () => d.querySelector(".tp-wrap[data-model-id]")?.dataset.modelId, query: () => checked("fin") },
+    { actions: ".sp-actions", product: () => d.querySelector("main[data-id]")?.dataset.id, query: parts },
     { actions: ".tc-tools", collection: () => d.querySelector("#range[data-collection]")?.dataset.collection, query: () => w.location.search },
   ];
 

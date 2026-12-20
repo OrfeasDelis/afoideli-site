@@ -38,8 +38,9 @@ the tap product and the sanitary product, as the frame proposal's product view s
 build's choices, **awaiting the owner**: the action is drawn by its own script and sheet, which the Moodboards family
 loads on those pages, so no file of the four locked families changes and no lock is pinned again; it says before
 adding whether the choice is an exact product, the parts of one, or a visual reference; without script it is absent
-(the page's own Save and Request stay). From a tile collection the board saves the article as its product page does
-(`<product>-<code>`, `/products/…?cod=`), not as the collection page's own save names it. The brand profile's preview
+(the page's own Save and Request stay). A tile collection's article (one of the collection's own formats: its colour,
+surface and code) is saved from the board as the collection page saves it (`<collection>-<code>`,
+`/collections/…?col=…&sur=…&cod=…`), on that colour's sample; a product's article as its product page saves it. The brand profile's preview
 waits for the brand family: it will call `AFD.moodboards.add()` (documented in `assets/js/moodboards-store.js`).
 
 ## D-160 · 2026-12-20 · No size and no article code in the boards' words

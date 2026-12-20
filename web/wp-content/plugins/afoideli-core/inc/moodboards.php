@@ -379,6 +379,13 @@ function afoideli_moodboards_lookup( string $lang, array $keys ): array {
 	// formats, or an article named by its code): resolved again from its record, never replaced by another finish.
 	foreach ( $pairs as $pair ) {
 		$key = $pair[0] . '|' . $pair[1];
+		if ( null === $out['choices'][ $key ] && preg_match( '/^k:([a-z0-9-]+):([a-z0-9_-]+):(.+)$/', $pair[1], $k ) ) {
+			$one = afoideli_moodboards_article( $lang, $pair[0], $k[3] );
+			if ( null !== $one && $one['choice']['id'] === $pair[1] ) {
+				$out['choices'][ $key ] = $one['choice'];
+			}
+			continue;
+		}
 		if ( null === $out['choices'][ $key ] && preg_match( '/^p:([a-z0-9-]+)(?::([a-z0-9-]+))?(?::(.+))?$/', $pair[1], $m ) ) {
 			$one = afoideli_moodboards_resolve( $lang, $m[1], isset( $m[2] ) && '' !== $m[2] ? $m[2] : null, isset( $m[3] ) && '' !== $m[3] ? $m[3] : null );
 			if ( null !== $one && $one['entry']['id'] === $pair[0] && $one['choice']['id'] === $pair[1] ) {
