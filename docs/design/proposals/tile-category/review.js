@@ -25,13 +25,25 @@ const grid = svg('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z');
 const dense = svg('M2 2h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4zM2 10h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4zM2 18h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4z');
 const board = svg('M3 3h12v12H3zm6 12v6h12V9h-6');
 
-// Four opening photographs in the taxonomy's order. Source only from a member of that look.
-// This choice of crop never changes membership, counts or the order of the results.
-const rooms = {
-  stone: 'kronos-carriere-du-kronos', marble: 'florim-bw-marble',
-  terracotta: 'provenza-fornace-provenza', wood: 'kronos-wood-side'
+// Navigation samples, from records belonging to each look. The optional decors give actual
+// pattern details when the base colour chart alone cannot describe the surface.
+const samples = {
+  stone: ['florim-stone-life', 'Shell', 'Haze', 'Graphit'],
+  marble: ['florim-i-marmi', 'Brèche Capraia', 'Étoile Illusion', 'Statuario'],
+  terracotta: ['florim-sensiterre', 'Mattone', 'Rosato', 'Amaranto'],
+  wood: ['florim-oaky-life', 'Rustic Oak', 'Natural Oak', 'Pure Oak'],
+  concrete: ['florim-industrial', 'Steel', 'Sage', 'Plomb'],
+  metal: ['florim-flowtech', 'Russet', 'Aged Bronze', 'Burnished'],
+  terrazzo: ['florim-sensivenezia', 'Arsenale', 'Rialto', 'Fenice'],
+  decorative: ['florim-i-filati', 'Lady Hamilton Turchese', 'Funny Girl Vaniglia', 'Lady Hamilton Amaranto'],
+  patterned: ['florim-tesori', 'Anelli Grigio', 'Broccato Grigio', 'Monile Bianco'],
+  artistic: ['florim-archeologie', 'Archeologie Grigio', 'Archeologie Bianco'],
+  bricklane: ['kronos-kore', 'Canyon', 'Forest', 'Umber']
 };
-const leadLooks = 4;
+const details = {
+  patterned: ['florim-tesori-decoro-broccato-grigio', 'florim-tesori-decoro-monile-bianco', 'florim-tesori-decoro-anelli-grigio'],
+  artistic: ['florim-euridice-decoro', 'florim-archeologie-decoro']
+};
 const derivative = (src, width) => store + src.replace(/(\.\w+)$/, '.w' + width + '$1');
 function image(m, priority, sizes) {
   // Landscape rooms lose both sides in a portrait slot. Keep sufficient pixels for the crop.
@@ -91,10 +103,14 @@ function indexPage(lang, look) {
   }
   const compare = new Intl.Collator(lang, {numeric:true}).compare;
   const catalogues = [...makers].sort((a,b) => compare(a[1],b[1]));
-  const pictures = Object.fromEntries(looks.map(({id},index) => {
-    const sets = catalogue(lang,id).collections;
-    const photo = index < leadLooks && (sets.find(c => c.id === rooms[id])?.media || sets.find(c => c.media)?.media);
-    return [id,{count:sets.length,photo}];
+  const pictures = Object.fromEntries(looks.map(({id}) => {
+    const group = catalogue(lang,id);
+    const [uid,...names] = samples[id] ?? [];
+    const source = group.collections.find(c => c.id === uid);
+    const decors = (details[id] ?? []).map(key => group.products.find(p => p.id === key)?.media?.src);
+    const chosen = distinct([...decors,...names.map(name => source?.swatches[name])]);
+    const available = chosen.length ? chosen : distinct(group.collections.flatMap(c => Object.values(c.swatches)));
+    return [id,{count:group.collections.length, paths:available.slice(0,3)}];
   }));
   return {looks,collections,products,codes,match,offered,choices,catalogues,pictures,swatches,compare};
 }
@@ -254,42 +270,15 @@ export function preview(address, fragment = '') {
   const tools = new URLSearchParams(state);
   tools.delete('q');
   const summary = sets(collections.length) + tr(' και ',' and ') + pieces(products.length);
-  // Every destination is an anchor in the response. A look opens straight onto its results.
-  const compact = !!(look || n || applied || activeField);
-  const titleLooks = look ? tr('Αλλαγή όψης','Change look') : tr('Επιλέξτε όψη','Choose a look');
-  const moreCount = looks.length - leadLooks;
-  const moreLooks = moreCount === 1 ? tr('1 ακόμη όψη','1 more look') : moreCount + tr(' ακόμη όψεις',' more looks');
-  const browseAll = tr('Όλα τα πλακάκια','All tiles');
-  const direct = (item, opening) => {
-    const {id,short} = item;
-    const {count,photo} = pictures[id];
-    const current = id === look;
-    const action = current ? tr('Στις συλλογές','Go to collections') : tr('Δείτε ','View ') + sets(count);
-    const href = current ? base + '#collections' : root + id + '/';
-    const sizes = '(max-width: 760px) 46vw, (max-width: 1560px) 23vw, 350px';
-    const img = opening && photo ? image({...photo,alt:''},false,sizes) : '';
-    return `<a href="${href}" class="td-look${img ? ' td-room' : ''}" data-look="${id}"${current ? ' aria-current="page"' : ''}>
-          ${img ? `<span class="td-scene">${img}</span>` : ''}
-          <span class="td-caption"><span class="td-look-title">${esc(short)}</span>
-            <span class="td-look-cta">${opening ? esc(action) : sets(count)}</span>${go}</span>
-        </a>`;
-  };
-  const roomsNav = `<div class="td-choices">
-      <div class="td-openers">
-        ${looks.slice(0,leadLooks).map(item => direct(item,true)).join('\n        ')}
-      </div>
-      ${moreCount > 0 ? `<div class="td-rest" id="more-looks">
-        ${looks.slice(leadLooks).map(item => direct(item,false)).join('\n        ')}
-      </div>` : ''}
-    </div>`;
-  const moreButton = moreCount > 0 ? `<button hidden class="td-extra" aria-expanded="false" aria-controls="more-looks"><span>${moreLooks}</span>${down}</button>` : '';
-  const pickLooks = compact ? `<details class="td-switch">
-      <summary>${titleLooks} ${down}</summary>
-      ${roomsNav}
-    </details>
-    <a class="td-every" href="${root}">${browseAll} ${go}</a>`
-    : `<div class="td-pick"><span>${titleLooks}</span>${moreButton}</div>
-    ${roomsNav}`;
+  const allSamples = looks.map(({id}) => pictures[id].paths[0]).filter(Boolean).slice(0,6);
+  const links = [{id:'',short:all}, ...looks].map(({id,short}) => {
+    const paths = id ? pictures[id].paths : allSamples;
+    const count = id ? pictures[id].count : catalogue(lang,'').collections.length;
+    return `<a href="${root}${id ? id + '/' : ''}" data-look="${id || 'all'}"${id === look ? ' aria-current="page"' : ''}>
+        <span class="td-samples">${paths.map(path => `<span>${chip(path)}</span>`).join('')}</span>
+        <span class="td-name">${esc(short)}</span><span class="ad-sr">, ${sets(count)}</span>
+      </a>`;
+  }).join('\n      ');
   if (fragment === '#totals') return `<span id="totals">${filterStatus}</span>`;
   if (fragment === '#filters') return `<div id="filters">${picker(activeField)}</div>`;
   if (n && fragment === '#' + active) return section(active);
@@ -299,6 +288,7 @@ export function preview(address, fragment = '') {
       <a href="${en||''}/">${tr('Αρχική','Home')}</a> <span aria-hidden="true">/</span>
       ${look ? `<a href="${root}">${category}</a> <span aria-hidden="true">/</span>` : ''}<span aria-current="page">${lookName || category}</span>
     </nav>
+      <button hidden class="td-expand type-body-sm" type="button" aria-controls="looks" aria-expanded="false">${tr('Όλες οι όψεις','All looks')} ${down}</button>
     </div>
     <div class="td-intro">
       <h1 class="type-h1">${category}${look ? ` <span>${esc(lookName)}</span>` : ''}</h1>
@@ -310,7 +300,7 @@ export function preview(address, fragment = '') {
       </form>
     </div>
     <nav class="td-looks" id="looks" aria-label="${tr('Πλακάκια ανά όψη','Tiles by look')}">
-      ${pickLooks}
+      ${links}
     </nav>
     <div class="td-results" id="results">
       <div class="td-bar">

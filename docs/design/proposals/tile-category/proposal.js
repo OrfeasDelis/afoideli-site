@@ -24,71 +24,44 @@
   if (snapshot) {
     for (const a of document.querySelectorAll('a[href]')) {
       const match = /^(\/en)?\/categories\/tiles\/(?:([a-z-]+)\/)?$/.exec(a.pathname);
-      if (match && !a.search && (!a.hash || a.matches('.td-look'))) {
+      if (match && !a.search && !a.hash) {
         const [,en,look] = match;
-        a.href = (look || (en ? 'en' : 'index')) + (look && en ? '-en' : '') + '.html' + a.hash;
+        a.href = (look || (en ? 'en' : 'index')) + (look && en ? '-en' : '') + '.html';
       }
     }
   }
 
-  // Keep the full set of links with scripts off. On small screens, seven secondary links
-  // can be revealed without needing to swipe through a row of cropped names.
-  const looks = one('.td-looks');
-  const expand = one('.td-extra',looks);
-  const rest = one('.td-rest',looks);
-  const folder = one('.td-switch',looks);
-  if (expand && rest) {
-    const sync = () => {
-      expand.hidden = tablet.matches;
-      rest.hidden = !tablet.matches && expand.getAttribute('aria-expanded') !== 'true';
-    };
-    expand.onclick = () => {
-      expand.setAttribute('aria-expanded',String(rest.hidden));
-      sync();
-      if (!rest.hidden) {
-        one('a',rest).focus({preventScroll:true});
-        rest.scrollIntoView({block:'nearest',behavior:'instant'});
-      }
-    };
-    tablet.addEventListener('change',sync);
-    sync();
-  }
-  // A link promising collections explicitly selects that view, including after a Products visit.
-  looks.addEventListener('click',e => {
-    const link = e.target.closest('.td-look');
-    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
-    session.write('view','collections');
-    if (link.pathname === location.pathname && link.search === location.search) {
-      if (folder) folder.open = false;
-      setView('collections',false);
-    }
+  // With the full index in the HTML, the selected material can be brought into view without moving the page.
+  const rail = one('.td-looks'), current = one('[aria-current]',rail);
+  const expand = one('.td-expand');
+  const foldLooks = () => {
+    expand.setAttribute('aria-expanded','false');
+    rail.classList.remove('td-all');
+  };
+  expand.onclick = () => {
+    if (rail.classList.contains('td-all')) { foldLooks(); centre(); }
+    else { expand.setAttribute('aria-expanded','true'); rail.classList.add('td-all'); }
+  };
+  root.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && rail.classList.contains('td-all')) { foldLooks(); centre(); expand.focus(); }
   });
-  looks.addEventListener('keydown',e => {
-    if (e.key === 'Escape') {
-      if (folder?.open) {
-        folder.open = false;
-        one('summary',folder).focus();
-      } else if (expand && !expand.hidden && !rest.hidden) {
-        expand.click();
-        expand.focus();
-      }
-    }
-    if (!e.target.matches('.td-look') || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
-    const items = all('.td-look',looks).filter(el => el.getClientRects().length);
-    const delta = e.key === 'ArrowLeft' ? -1 : 1;
+  function centre() {
+    if (rail.classList.contains('td-all')) return;
+    expand.hidden = rail.scrollWidth <= rail.clientWidth;
+    rail.scrollLeft = current.offsetLeft - rail.offsetLeft - (rail.clientWidth - current.offsetWidth) / 2;
+  }
+  centre();
+  document.fonts.ready.then(centre);
+  rail.addEventListener('click', e => {
+    if (e.target.closest('a') && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) session.write('view','collections');
+  });
+  rail.addEventListener('keydown', e => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    const items = all('a',rail), delta = e.key === 'ArrowLeft' ? -1 : 1;
     e.preventDefault();
     items[e.key === 'Home' ? 0 : e.key === 'End' ? items.length-1 :
       (items.indexOf(e.target) + delta + items.length) % items.length].focus();
   });
-  for (const img of all('.td-scene img',looks)) {
-    const failed = () => {
-      if (img.hasAttribute('srcset')) { img.removeAttribute('srcset'); return; }
-      img.closest('.td-room')?.classList.remove('td-room');
-      img.parentElement.hidden = true;
-    };
-    img.onerror = failed;
-    if (img.complete && !img.naturalWidth) failed();
-  }
   const active = () => views.find(section => !section.hidden);
   function columns(delta = 0) {
     const group = desktop.matches ? 'wide' : tablet.matches ? 'middle' : 'phone';
@@ -109,7 +82,7 @@
   }
   larger.onclick = () => columns(-1);
   smaller.onclick = () => columns(1);
-  window.addEventListener('resize', () => columns());
+  window.addEventListener('resize', () => { columns(); centre(); });
   let y = scrollY;
   window.addEventListener('scroll', () => {
     if (Math.abs(scrollY-y) < 6) return;
@@ -295,7 +268,12 @@
     }
   });
 
-  // Use the shared saved-list and Moodboards stores. The image shown determines the board finish.
+  for (const sample of all('.td-samples img')) {
+    const omit = () => sample.parentElement?.remove();
+    sample.onerror = omit;
+    if (sample.complete && !sample.naturalWidth) omit();
+  }
+  // The image shown determines the board finish.
   const dialog = one('#boards');
   function bindCard(card) {
     const {id,maker,parent,collection,finish,tone} = card.dataset;
