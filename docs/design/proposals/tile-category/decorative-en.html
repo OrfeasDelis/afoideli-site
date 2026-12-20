@@ -1,497 +1,316 @@
-<!DOCTYPE html><html lang="en" class="FQ64Ua_variable"
-  ><head
-    ><meta charset="utf-8"
-    /><meta name="viewport" content="width=device-width, initial-scale=1"
-    /><title
-      >Tiles · Decorative · Afoi Deli Co.</title
-    ><link rel="stylesheet" href="/wp-content/themes/afoideli/assets/css/site.css"
-    /><link rel="stylesheet" href="/wp-content/themes/afoideli/assets/css/menu.css"
-    /><!-- The page /categories/tiles in English, as the theme's pack held it (version 241fcdc4-pilots-7b40b7b9), saved by the stand. Its addresses start at the site's root, so open it through "npm run preview", under /proposals/. Styles go in proposal.css. --><link rel="stylesheet" href="proposal.css"
-    /></head
-  ><body
-    ><div class="ad-page"
-      ><a class="ad-skip" href="#main"
-        >Skip to content</a
-      ><header class="header" data-afd="FrameNav" data-afd-i="0"
-        ><div class="shell header-in"
-          ><a class="logo logo--latin" aria-label="AFOI DELI · Floor + Bath · Home" href="/en/"
-            ><img alt="" width="874" height="227" decoding="async" data-nimg="1" style="color:transparent" src="/wp-content/themes/afoideli/assets/media/afoideli-logo-en-ink.11frwe-jontiz.svg"
-            /></a
-          ><div class="header-cluster"
-            ><button type="button" class="hbtn hbtn--search" aria-expanded="false" aria-controls="header-search"
-              >Search <i class="xplus" aria-hidden="true"
-                >+</i
-              ></button
-            ><button type="button" class="hbtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Shortlist"
-              >List <i class="xplus" aria-hidden="true"
-                >+</i
-              ></button
-            ><button type="button" class="hbtn" id="menu-toggle" aria-expanded="false" aria-controls="menu-panel"
-              >Menu <i class="xplus" aria-hidden="true"
-                >+</i
-              ></button
-            ></div
-          ></div
-        ></header
-      ><main id="main" class="site-main" data-afd="EnquirySiteProvider" data-afd-i="0"
-        ><div class="tiles ad-wrap">
-<nav class="crumb" aria-label="Breadcrumb"><ol>
-  <li class="crumb-parent"><a href="/en/">Home</a></li><li class="crumb-parent"><a href="en.html">Tiles</a></li>
-  <li aria-current="page"><span>Decorative</span></li>
-</ol></nav>
-<header class="tiles-head">
-  <h1 class="type-h1">Tiles <span>Decorative</span></h1>
-  <div class="tiles-sizes tiles-js" role="group" aria-label="Card size">
-    <button type="button" aria-label="Larger cards" title="Larger cards"></button>
-    <button type="button" aria-label="Smaller cards" title="Smaller cards"></button>
-    <span class="ad-sr" role="status"></span>
-  </div>
-</header>
-<div class="tiles-index">
-  <button class="tiles-toggle ad-iconbtn tiles-js" aria-label="All looks" aria-expanded="false" aria-controls="looks" hidden>
-    <svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"></path></svg>
-  </button>
-  <nav class="tiles-looks" id="looks" aria-label="Tiles by look">
-    <a class="type-caption" href="en.html" aria-label="All tiles">All</a>
-    <a class="type-caption" href="stone-en.html">Stone</a>
-    <a class="type-caption" href="marble-en.html">Marble</a>
-    <a class="type-caption" href="terracotta-en.html">Terracotta</a>
-    <a class="type-caption" href="wood-en.html">Wood</a>
-    <a class="type-caption" href="concrete-en.html">Concrete</a>
-    <a class="type-caption" href="metal-en.html">Metal</a>
-    <a class="type-caption" href="terrazzo-en.html">Terrazzo</a>
-    <a class="type-caption" href="decorative-en.html" aria-current="page">Decorative</a>
-    <a class="type-caption" href="patterned-en.html">Patterned</a>
-    <a class="type-caption" href="artistic-en.html">Artistic</a>
-    <a class="type-caption" href="bricklane-en.html">Bricklane</a>
-  </nav>
-</div>
-<div class="tiles-tools tiles-js">
-  <div class="tiles-tabs" role="tablist" aria-label="Catalogue view">
-    <button id="by-collections" role="tab" aria-selected="true" aria-controls="collections" tabindex="0">Collections <span class="type-caption">4</span></button>
-    <button id="by-products" role="tab" aria-selected="false" aria-controls="products" tabindex="-1">Products <span class="type-caption">15</span></button>
-  </div>
-  <div class="tiles-shortcuts">
-    <button class="ad-btn" data-open="colour" aria-controls="criteria" aria-expanded="false" aria-haspopup="dialog">Colour</button>
-    <button class="ad-btn" data-open="surface" aria-controls="criteria" aria-expanded="false" aria-haspopup="dialog">Surface</button>
-    <button class="ad-btn" data-open="size" aria-controls="criteria" aria-expanded="false" aria-haspopup="dialog">Size</button>
-    <button class="ad-btn" data-open="" aria-controls="criteria" aria-haspopup="dialog" aria-expanded="false">Filters</button>
-  </div>
-</div>
-<div class="tiles-active" hidden>
-  <div class="ad-chiprow"></div>
-  <button class="ad-btn ad-btn--secondary" data-clear>Clear all</button>
-</div>
-<p id="updates" role="status" aria-atomic="true" class="ad-sr"></p>
-<div id="empty" hidden>
-  <p class="type-body-lg">No results for this selection.</p>
-  <button class="ad-btn" hidden></button>
-</div>
-<section class="tiles-panel" id="collections" aria-labelledby="collections-heading">
-  <h2 class="ad-h3" id="collections-heading">Collections</h2>
-  <div class="ad-grid ad-grid--collections">
-<article class="ad-card ad-card--collection" data-set="florim-chimera" data-maker="1" data-options="2,3,16,17;2,2,16,17;2,1,16,17;1,3,11,12,16,17,39,40,41,42;1,2,11,12,16,17,39,40,41,42;1,1,11,12,16,17,39,40,41,42" data-samples="16:/media/florim/chimera/769460-01.webp 17:/media/florim/chimera/769462-01.webp 39:/media/florim/chimera/769464-01.webp 40:/media/florim/chimera/769465-01.webp 42:/media/florim/chimera/769466-01.webp 41:/media/florim/chimera/769467-01.webp 11:/media/florim/chimera/769468-01.webp 12:/media/florim/chimera/769469-01.webp">
-  <div class="ad-card__media"><div class="ad-media ad-media--4x5"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/chimera/cedit-barberia-001-3.webp" width="1600" height="1131" alt="A barber's shop with barber chairs around a counter in Chimera Decoro Colore Bianco 120x240 and 60x120 cm, the floor in Colore Bianco 120x240 cm Matte" fetchpriority="high" loading="eager" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-chimera">Florim</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-chimera" href="/en/collections/florim-chimera/">Chimera</a></h3><p class="ad-card__desc">Large slabs of fine porcelain stoneware in four graphic themes, Empatia, Radici, Ritmo and Colore, each with its decors.</p><ul class="ad-facts"><li>8 colours</li><li>3 sizes</li></ul></div>
-</article>
-<article class="ad-card ad-card--collection" data-set="florim-i-filati" data-maker="1" data-options="1,2,5,6,7,8,13,14,15,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,36,37,38,45,46,47,48,50,51,52,53;1,4,5,6,7,8,13,14,15,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,36,37,38,45,46,47,48,50,51,52,53;1,1,5,6,7,8,13,14,15,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,36,37,38,45,46,47,48,50,51,52,53" data-samples="33:/media/florim/i-filati/767075.webp 31:/media/florim/i-filati/767076.webp 32:/media/florim/i-filati/767077.webp 30:/media/florim/i-filati/767078.webp 21:/media/florim/i-filati/767079.webp 18:/media/florim/i-filati/767080.webp 20:/media/florim/i-filati/767081.webp 19:/media/florim/i-filati/767083.webp 15:/media/florim/i-filati/767084.webp 14:/media/florim/i-filati/767085.webp 13:/media/florim/i-filati/767086.webp 6:/media/florim/i-filati/767087.webp 5:/media/florim/i-filati/767088.webp 8:/media/florim/i-filati/767089.webp 7:/media/florim/i-filati/767090.webp 25:/media/florim/i-filati/767099.webp 23:/media/florim/i-filati/767100.webp 22:/media/florim/i-filati/767101.webp 24:/media/florim/i-filati/767102.webp 46:/media/florim/i-filati/767095.webp 45:/media/florim/i-filati/767096.webp 48:/media/florim/i-filati/767097.webp 47:/media/florim/i-filati/767098.webp 53:/media/florim/i-filati/767106.webp 50:/media/florim/i-filati/767107.webp 51:/media/florim/i-filati/767108.webp 52:/media/florim/i-filati/767109.webp 29:/media/florim/i-filati/767217.webp 26:/media/florim/i-filati/767218.webp 27:/media/florim/i-filati/767219.webp 28:/media/florim/i-filati/767220.webp 38:/media/florim/i-filati/767103.webp 36:/media/florim/i-filati/767104.webp 37:/media/florim/i-filati/767105.webp">
-  <div class="ad-card__media"><div class="ad-media ad-media--4x5"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/i-filati/2016-009.webp" width="1040" height="1600" alt="A bedroom wall in I Filati Dorian Gray Fiordaliso 120x280 cm Matte behind a bed with a green velvet headboard and a globe pendant lamp" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-i-filati">Florim</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-i-filati" href="/en/collections/florim-i-filati/">I Filati</a></h3><p class="ad-card__desc">Large decorated porcelain stoneware slabs, created by Florim in collaboration with Rubelli, that evoke the centuries-old art of silk.</p><ul class="ad-facts"><li>34 colours</li><li>3 sizes</li></ul></div>
-</article>
-<article class="ad-card ad-card--collection" data-set="florim-araldica" data-maker="1" data-options="2,2,1,2,3,4;1,3,9;1,2,9;1,1,9" data-samples="9:/media/florim/araldica/763525-01.webp 3:/media/florim/araldica/763509-01.webp 4:/media/florim/araldica/763508-01.webp 1:/media/florim/araldica/763507-01.webp 2:/media/florim/araldica/763506-01.webp">
-  <div class="ad-card__media"><div class="ad-media ad-media--4x5"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/araldica/1864-009.webp" width="1600" height="1132" alt="A loft with brick arches, a kitchen counter, a sofa and an armchair, a wall in Araldica Base Azzurro 120x240 cm Glossy with Blasone Azzurro, the floor in Cemento 120x240 cm Matte" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-araldica">Florim</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-araldica" href="/en/collections/florim-araldica/">Araldica</a></h3><p class="ad-card__desc">Large porcelain stoneware slabs in a chromatic mixture inspired by traditional marbled paper, with heraldic graphics, and the plain Cemento.</p><ul class="ad-facts"><li>5 colours</li><li>3 sizes</li></ul></div>
-</article>
-<article class="ad-card ad-card--collection" data-set="florim-rilievi" data-maker="1" data-options="1,3,10,34,35,43,44,49;1,2,10,34,35,43,44,49;1,1,10,34,35,43,44,49" data-samples="35:/media/florim/rilievi/760343.webp 43:/media/florim/rilievi/760344.webp 44:/media/florim/rilievi/760345.webp 49:/media/florim/rilievi/760347.webp 34:/media/florim/rilievi/760346.webp 10:/media/florim/rilievi/760348.webp">
-  <div class="ad-card__media"><div class="ad-media ad-media--4x5"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/rilievi/016-amb.webp" width="1600" height="1131" alt="A counter with a lamp and vases before a wall in Rilievi Sabbia 120x240 cm Matte with a composition of Rilievo #1 Tortora" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-rilievi">Florim</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-rilievi" href="/en/collections/florim-rilievi/">Rilievi</a></h3><p class="ad-card__desc">Large slabs of fine porcelain stoneware in six colours, with three-dimensional relief tiles overlaid on them.</p><ul class="ad-facts"><li>6 colours</li><li>3 sizes</li></ul></div>
-</article>
-  </div>
-  <div class="tiles-more" hidden><button class="ad-btn">More collections</button><span class="ad-caption"></span></div>
-</section>
-<section class="tiles-panel" id="products" aria-labelledby="products-heading">
-  <h2 class="ad-h3" id="products-heading">Products</h2>
-  <div class="ad-grid ad-grid--models">
-<article class="ad-card ad-card--model" data-set="florim-chimera" data-maker="1" data-options="1,9,11,12">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-colore-120x240/769443.webp" width="800" height="1600" alt="Decoro colore 120x240 Colore Bianco, decor" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-chimera-decoro-colore-120x240">Florim · Chimera</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-chimera-decoro-colore-120x240" href="/en/products/florim-chimera-decoro-colore-120x240/">Decoro colore 120x240</a></h3><p class="ad-card__type ad-tech">Decor · 120x240 · 6 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-araldica" data-maker="1" data-options="2,9,55,56,65,66">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-blasone/763511-03.webp" width="800" height="1600" alt="Blasone Azzurro, decor" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-araldica-blasone">Florim · Araldica</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-araldica-blasone" href="/en/products/florim-araldica-blasone/">Blasone</a></h3><p class="ad-card__type ad-tech">Decor · 120x240 · 6 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-rilievi" data-maker="1" data-options="1,6,54,57,58,64,67,68,73">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-rilievi-rilievo-1/760358.webp" width="1063" height="1063" alt="Rilievo #1 Ardesia, decor" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-rilievi-rilievo-1">Florim · Rilievi</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-rilievi-rilievo-1" href="/en/products/florim-rilievi-rilievo-1/">Rilievo #1</a></h3><p class="ad-card__type ad-tech">Decor · 36x35 · 50 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-chimera" data-maker="1" data-options="1,8,11,12">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-colore-60x120/769494-01.webp" width="710" height="1417" alt="Decoro colore 60x120 Colore Bianco, decor" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-chimera-decoro-colore-60x120">Florim · Chimera</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-chimera-decoro-colore-60x120" href="/en/products/florim-chimera-decoro-colore-60x120/">Decoro colore 60x120</a></h3><p class="ad-card__type ad-tech">Decor · 60x120 · 6 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-araldica" data-maker="1" data-options="1,9,59,60,61,62,63">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-cemento-blasone/763522.webp" width="801" height="1600" alt="Cemento Blasone Cemento - Blasone Perla, decor" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-araldica-cemento-blasone">Florim · Araldica</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-araldica-cemento-blasone" href="/en/products/florim-araldica-cemento-blasone/">Cemento Blasone</a></h3><p class="ad-card__type ad-tech">Decor · 120x240 · 6 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-rilievi" data-maker="1" data-options="1,7,54,57,58,64,67,68,73">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-rilievi-rilievo-3/760372.webp" width="1063" height="1063" alt="Rilievo #3 Ardesia, decor" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-rilievi-rilievo-3">Florim · Rilievi</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-rilievi-rilievo-3" href="/en/products/florim-rilievi-rilievo-3/">Rilievo #3</a></h3><p class="ad-card__type ad-tech">Decor · 36x36 · 50 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-chimera" data-maker="1" data-options="2,9,16,17;1,9,16,17">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-empatia-120x240/769434.webp" width="800" height="1600" alt="Decoro empatia 120x240 Empatia Bianco Matte, decor" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-chimera-decoro-empatia-120x240">Florim · Chimera</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-chimera-decoro-empatia-120x240" href="/en/products/florim-chimera-decoro-empatia-120x240/">Decoro empatia 120x240</a></h3><p class="ad-card__type ad-tech">Decor · 120x240 · 6 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-araldica" data-maker="1" data-options="3,5,9">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-skirting-board/battiscopa.webp" width="399" height="272" alt="Skirting Board, skirting board" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-araldica-skirting-board">Florim · Araldica</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-araldica-skirting-board" href="/en/products/florim-araldica-skirting-board/">Skirting Board</a></h3><p class="ad-card__type ad-tech">Skirting board · 4,6x60 · 6 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-rilievi" data-maker="1" data-options="3,5,35,43">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-rilievi-skirting-board/battiscopa.webp" width="399" height="272" alt="Skirting Board, skirting board" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-rilievi-skirting-board">Florim · Rilievi</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-rilievi-skirting-board" href="/en/products/florim-rilievi-skirting-board/">Skirting Board</a></h3><p class="ad-card__type ad-tech">Skirting board · 4,6x60 · 6 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-chimera" data-maker="1" data-options="2,8,16,17;1,8,16,17">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-empatia-60x120/769480-01.webp" width="710" height="1417" alt="Decoro empatia 60x120 Empatia Bianco Glossy, decor" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-chimera-decoro-empatia-60x120">Florim · Chimera</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-chimera-decoro-empatia-60x120" href="/en/products/florim-chimera-decoro-empatia-60x120/">Decoro empatia 60x120</a></h3><p class="ad-card__type ad-tech">Decor · 60x120 · 6 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-araldica" data-maker="1" data-options="2,9,55,56,65,66">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-triangoli/763515-01.webp" width="800" height="1600" alt="Triangoli Azzurro, decor" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-araldica-triangoli">Florim · Araldica</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-araldica-triangoli" href="/en/products/florim-araldica-triangoli/">Triangoli</a></h3><p class="ad-card__type ad-tech">Decor · 120x240 · 6 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-chimera" data-maker="1" data-options="1,9,39,40">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-radici-120x240/769439.webp" width="800" height="1600" alt="Decoro radici 120x240 Radici Beige, decor" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-chimera-decoro-radici-120x240">Florim · Chimera</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-chimera-decoro-radici-120x240" href="/en/products/florim-chimera-decoro-radici-120x240/">Decoro radici 120x240</a></h3><p class="ad-card__type ad-tech">Decor · 120x240 · 6 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-chimera" data-maker="1" data-options="1,8,39,40">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-radici-60x120/769484-01.webp" width="710" height="1417" alt="Decoro radici 60x120 Radici Beige, decor" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-chimera-decoro-radici-60x120">Florim · Chimera</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-chimera-decoro-radici-60x120" href="/en/products/florim-chimera-decoro-radici-60x120/">Decoro radici 60x120</a></h3><p class="ad-card__type ad-tech">Decor · 60x120 · 6 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-chimera" data-maker="1" data-options="1,9,41,42">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-ritmo-120x240/769442.webp" width="800" height="1600" alt="Decoro ritmo 120x240 Ritmo Azzurro, decor" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-chimera-decoro-ritmo-120x240">Florim · Chimera</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-chimera-decoro-ritmo-120x240" href="/en/products/florim-chimera-decoro-ritmo-120x240/">Decoro ritmo 120x240</a></h3><p class="ad-card__type ad-tech">Decor · 120x240 · 6 mm</p></div>
-</article>
-<article class="ad-card ad-card--model" data-set="florim-chimera" data-maker="1" data-options="1,8,69,70,71,72">
-  <div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--contain"><img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-ritmo-60x120/769492.webp" width="711" height="1419" alt="Decoro ritmo 60x120 Ritmo Azzurro A, decor" loading="lazy" decoding="async"></div></div>
-  <div class="ad-card__body"><p class="ad-card__brand" id="brand-florim-chimera-decoro-ritmo-60x120">Florim · Chimera</p><h3 class="ad-card__name"><a aria-describedby="brand-florim-chimera-decoro-ritmo-60x120" href="/en/products/florim-chimera-decoro-ritmo-60x120/">Decoro ritmo 60x120</a></h3><p class="ad-card__type ad-tech">Decor · 60x120 · 6 mm</p></div>
-</article>
-  </div>
-  <div class="tiles-more" hidden><button class="ad-btn">More products</button><span class="ad-caption"></span></div>
-</section>
-<dialog class="tiles-sheet" id="criteria" aria-modal="true" aria-labelledby="filters-title">
-  <div class="tiles-bar">
-    <h2 class="type-h3" id="filters-title">Filters</h2>
-    <button class="ad-iconbtn" data-close aria-label="Close" autofocus><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"></path></svg></button>
-  </div>
-  <div class="tiles-scroll">
-    <label class="ad-field"><span class="ad-field__label">Collection or product</span>
-      <input id="query" type="search" class="ad-input" autocomplete="off" placeholder="e.g. Chimera">
-    </label>
-    <div class="tiles-group" data-key="maker" hidden>
-      <button class="tiles-fold" aria-expanded="false" aria-controls="options-maker"><span>Brand</span><small class="type-caption"></small></button>
-      <div id="options-maker" role="group" aria-label="Brand" hidden>
+<!DOCTYPE html>
+<html class="FQ64Ua_variable" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Decorative · Tiles · Afoi Deli</title>
+<link rel="canonical" href="/en/categories/tiles/decorative/">
+<link as="font" crossorigin="anonymous" href="/wp-content/themes/afoideli/assets/fonts/Manrope_400-s.p.0vhn1v_kruahw.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="anonymous" href="/wp-content/themes/afoideli/assets/fonts/Manrope_600-s.p.3_lta9aisipqx.woff2" rel="preload" type="font/woff2"/>
+<meta content="noindex, nofollow" name="robots"/>
+<link href="/wp-content/themes/afoideli/assets/css/site.css" media="all" rel="stylesheet"/>
+<link href="/wp-content/themes/afoideli/assets/css/menu.css" media="all" rel="stylesheet"/>
+<link href="/wp-content/themes/afoideli/assets/css/catalogue.css" media="all" rel="stylesheet"/>
+<script defer="" src="/wp-content/themes/afoideli/assets/js/gen/enquiry.js"></script>
+<script defer="" src="/wp-content/themes/afoideli/assets/js/gen/saved-list.js"></script>
+<script defer="" src="/wp-content/themes/afoideli/assets/js/search.js"></script>
+<script defer="" src="/wp-content/themes/afoideli/assets/js/core.js"></script>
+<script defer="" src="/wp-content/themes/afoideli/assets/js/gen/pictures.js"></script>
+<script defer="" src="/wp-content/themes/afoideli/assets/js/pictures.js"></script>
+<script defer="" src="/wp-content/themes/afoideli/assets/js/moodboards-store.js"></script>
+<link href="/proposals/tile-category/proposal.css" rel="stylesheet"/>
+<script defer="" src="/proposals/tile-category/proposal.js"></script>
+</head>
+<body class="wp-theme-afoideli"><div class="ad-page"><a class="ad-skip" href="#main">Skip to content</a><header class="header fh" data-afd="FrameNav" data-afd-i="0"><div class="fh-bar"><div class="fh-tools fh-tools--start"><button aria-controls="menu-panel" aria-expanded="false" aria-haspopup="dialog" aria-label="Menu" class="hbtn fh-menu" id="menu-toggle" type="button"><svg aria-hidden="true" class="fx-icon fx-icon--menu" focusable="false" viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"></path></svg><span class="fh-label">Menu</span></button><button aria-controls="header-search" aria-expanded="false" aria-label="Search" class="hbtn hbtn--search" type="button"><svg aria-hidden="true" class="fx-icon fx-icon--search" focusable="false" viewBox="0 0 24 24"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"></path></svg><span class="fh-label">Search</span></button></div><a aria-label="AFOI DELI · Floor + Bath · Home" class="logo logo--latin" href="/en/"><img alt="" class="logo-ink" decoding="async" height="227" src="/wp-content/themes/afoideli/assets/media/afoideli-logo-en-ink.11frwe-jontiz.svg" width="874"/></a><div class="fh-tools fh-tools--end header-cluster"><a class="fh-link" href="/en/showrooms/">Showrooms</a><button aria-expanded="false" aria-haspopup="dialog" aria-label="List" class="hbtn fh-saved" type="button"><svg aria-hidden="true" class="fx-icon fx-icon--list" focusable="false" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"></path></svg><span class="fh-label">List</span></button><a aria-label="EL · Ελληνικά" class="fh-lang" href="/categories/tiles/decorative/" hreflang="el" lang="el">EL</a></div></div></header><main id="main" class="site-main td" data-view="collections" data-afd="EnquirySiteProvider" data-afd-i="0">
+  <div class="td-in">
+    <div class="td-top"><nav class="td-trail type-body-sm" aria-label="Breadcrumb">
+      <a href="/en/">Home</a> <span aria-hidden="true">/</span>
+      <a href="/en/categories/tiles/">Tiles</a> <span aria-hidden="true">/</span><span aria-current="page">Decorative</span>
+    </nav>
+      <button hidden class="td-expand type-body-sm" type="button" aria-controls="looks" aria-expanded="false">All looks <svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+    </div>
+    <div class="td-intro">
+      <h1 class="type-h1">Tiles <span>Decorative</span></h1>
+      <p class="td-totals ad-sr">4 collections and 13 products from 1 brand.</p>
 
-        <div class="tiles-options">
-        <label class="ad-check"><input type="checkbox" value="1"><span>Florim</span></label>
-        </div>
-        <p class="ad-body-sm" hidden>No options found.</p>
-      </div>
+      <form class="td-query" action="/en/categories/tiles/decorative/#results" method="get" role="search" aria-label="Tiles">
+        <label><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><span>Name or code</span><input type="search" name="q" maxlength="120" value="" placeholder=" " autocomplete="off"></label>
+        <button aria-label="Search"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </form>
     </div>
-    <div class="tiles-group" data-key="colour">
-      <button class="tiles-fold" aria-expanded="false" aria-controls="options-colour"><span>Colour</span><small class="type-caption"></small></button>
-      <div id="options-colour" role="group" aria-label="Colour" hidden>
-        <label class="ad-field"><span class="ad-field__label">Search options</span><input class="ad-input" type="search" autocomplete="off"></label>
-        <div class="tiles-options">
-        <label class="ad-check"><input type="checkbox" value="1"><span>Base Azzurro</span></label>
-        <label class="ad-check"><input type="checkbox" value="2"><span>Base Blu</span></label>
-        <label class="ad-check"><input type="checkbox" value="3"><span>Base Corallo</span></label>
-        <label class="ad-check"><input type="checkbox" value="4"><span>Base Grigio</span></label>
-        <label class="ad-check"><input type="checkbox" value="5"><span>Bestegui Ambra</span></label>
-        <label class="ad-check"><input type="checkbox" value="6"><span>Bestegui Avorio Antico</span></label>
-        <label class="ad-check"><input type="checkbox" value="7"><span>Bestegui Blu di Prussia</span></label>
-        <label class="ad-check"><input type="checkbox" value="8"><span>Bestegui Granata</span></label>
-        <label class="ad-check"><input type="checkbox" value="9"><span>Cemento</span></label>
-        <label class="ad-check"><input type="checkbox" value="10"><span>Cielo</span></label>
-        <label class="ad-check"><input type="checkbox" value="11"><span>Colore Bianco</span></label>
-        <label class="ad-check"><input type="checkbox" value="12"><span>Colore Grigio</span></label>
-        <label class="ad-check"><input type="checkbox" value="13"><span>Dorian Gray Fiordaliso</span></label>
-        <label class="ad-check"><input type="checkbox" value="14"><span>Dorian Gray Glicine</span></label>
-        <label class="ad-check"><input type="checkbox" value="15"><span>Dorian Gray Rugiada</span></label>
-        <label class="ad-check"><input type="checkbox" value="16"><span>Empatia Bianco</span></label>
-        <label class="ad-check"><input type="checkbox" value="17"><span>Empatia Nero</span></label>
-        <label class="ad-check"><input type="checkbox" value="18"><span>Funny Girl Cipria</span></label>
-        <label class="ad-check"><input type="checkbox" value="19"><span>Funny Girl Granata</span></label>
-        <label class="ad-check"><input type="checkbox" value="20"><span>Funny Girl Turchese</span></label>
-        <label class="ad-check"><input type="checkbox" value="21"><span>Funny Girl Vaniglia</span></label>
-        <label class="ad-check"><input type="checkbox" value="22"><span>Goldfinger Acquamarina</span></label>
-        <label class="ad-check"><input type="checkbox" value="23"><span>Goldfinger Glicine</span></label>
-        <label class="ad-check"><input type="checkbox" value="24"><span>Goldfinger Granata</span></label>
-        <label class="ad-check"><input type="checkbox" value="25"><span>Goldfinger Rugiada</span></label>
-        <label class="ad-check"><input type="checkbox" value="26"><span>Happy Hour Cipria</span></label>
-        <label class="ad-check"><input type="checkbox" value="27"><span>Happy Hour Giada</span></label>
-        <label class="ad-check"><input type="checkbox" value="28"><span>Happy Hour Scarlatto</span></label>
-        <label class="ad-check"><input type="checkbox" value="29"><span>Happy Hour Vaniglia</span></label>
-        <label class="ad-check"><input type="checkbox" value="30"><span>Lady Hamilton Amaranto</span></label>
-        <label class="ad-check"><input type="checkbox" value="31"><span>Lady Hamilton Cipria</span></label>
-        <label class="ad-check"><input type="checkbox" value="32"><span>Lady Hamilton Turchese</span></label>
-        <label class="ad-check"><input type="checkbox" value="33"><span>Lady Hamilton Vaniglia</span></label>
-        <label class="ad-check"><input type="checkbox" value="34"><span>Lido</span></label>
-        <label class="ad-check"><input type="checkbox" value="35"><span>Nebbia</span></label>
-        <label class="ad-check"><input type="checkbox" value="36"><span>Op Art Cipria</span></label>
-        <label class="ad-check"><input type="checkbox" value="37"><span>Op Art Tè Verde</span></label>
-        <label class="ad-check"><input type="checkbox" value="38"><span>Op Art Vaniglia</span></label>
-        <label class="ad-check"><input type="checkbox" value="39"><span>Radici Beige</span></label>
-        <label class="ad-check"><input type="checkbox" value="40"><span>Radici Grigio</span></label>
-        <label class="ad-check"><input type="checkbox" value="41"><span>Ritmo Azzurro</span></label>
-        <label class="ad-check"><input type="checkbox" value="42"><span>Ritmo Beige</span></label>
-        <label class="ad-check"><input type="checkbox" value="43"><span>Sabbia</span></label>
-        <label class="ad-check"><input type="checkbox" value="44"><span>Salvia</span></label>
-        <label class="ad-check"><input type="checkbox" value="45"><span>San Marco Ambra</span></label>
-        <label class="ad-check"><input type="checkbox" value="46"><span>San Marco Avorio Antico</span></label>
-        <label class="ad-check"><input type="checkbox" value="47"><span>San Marco Blu di Prussia</span></label>
-        <label class="ad-check"><input type="checkbox" value="48"><span>San Marco Granata</span></label>
-        <label class="ad-check"><input type="checkbox" value="49"><span>Terra</span></label>
-        <label class="ad-check"><input type="checkbox" value="50"><span>Vague Cipria</span></label>
-        <label class="ad-check"><input type="checkbox" value="51"><span>Vague Giada</span></label>
-        <label class="ad-check"><input type="checkbox" value="52"><span>Vague Scarlatto</span></label>
-        <label class="ad-check"><input type="checkbox" value="53"><span>Vague Vaniglia</span></label>
-        <label class="ad-check"><input type="checkbox" value="54"><span>Ardesia</span></label>
-        <label class="ad-check"><input type="checkbox" value="55"><span>Azzurro</span></label>
-        <label class="ad-check"><input type="checkbox" value="56"><span>Blu</span></label>
-        <label class="ad-check"><input type="checkbox" value="57"><span>Bosco</span></label>
-        <label class="ad-check"><input type="checkbox" value="58"><span>Cadmio</span></label>
-        <label class="ad-check"><input type="checkbox" value="59"><span>Cemento - Blasone Perla</span></label>
-        <label class="ad-check"><input type="checkbox" value="60"><span>Cemento - Blasone Rosa</span></label>
-        <label class="ad-check"><input type="checkbox" value="61"><span>Cemento - Blasone Senape</span></label>
-        <label class="ad-check"><input type="checkbox" value="62"><span>Cemento - Blasone Smeraldo</span></label>
-        <label class="ad-check"><input type="checkbox" value="63"><span>Cemento - Blasone Zaffiro</span></label>
-        <label class="ad-check"><input type="checkbox" value="64"><span>Ciliegia</span></label>
-        <label class="ad-check"><input type="checkbox" value="65"><span>Corallo</span></label>
-        <label class="ad-check"><input type="checkbox" value="66"><span>Grigio</span></label>
-        <label class="ad-check"><input type="checkbox" value="67"><span>Oltremare</span></label>
-        <label class="ad-check"><input type="checkbox" value="68"><span>Ombra</span></label>
-        <label class="ad-check"><input type="checkbox" value="69"><span>Ritmo Azzurro A</span></label>
-        <label class="ad-check"><input type="checkbox" value="70"><span>Ritmo Azzurro B</span></label>
-        <label class="ad-check"><input type="checkbox" value="71"><span>Ritmo Beige A</span></label>
-        <label class="ad-check"><input type="checkbox" value="72"><span>Ritmo Beige B</span></label>
-        <label class="ad-check"><input type="checkbox" value="73"><span>Tortora</span></label>
-        </div>
-        <p class="ad-body-sm" hidden>No options found.</p>
+    <nav class="td-looks" id="looks" aria-label="Tiles by look">
+      <a href="/en/categories/tiles/" data-look="all">
+        <span class="td-name">All</span><span class="ad-sr">, 148 collections</span>
+      </a>
+      <a href="/en/categories/tiles/stone/" data-look="stone">
+        <span class="td-name">Stone</span><span class="ad-sr">, 34 collections</span>
+      </a>
+      <a href="/en/categories/tiles/marble/" data-look="marble">
+        <span class="td-name">Marble</span><span class="ad-sr">, 13 collections</span>
+      </a>
+      <a href="/en/categories/tiles/terracotta/" data-look="terracotta">
+        <span class="td-name">Terracotta</span><span class="ad-sr">, 4 collections</span>
+      </a>
+      <a href="/en/categories/tiles/wood/" data-look="wood">
+        <span class="td-name">Wood</span><span class="ad-sr">, 5 collections</span>
+      </a>
+      <a href="/en/categories/tiles/concrete/" data-look="concrete">
+        <span class="td-name">Concrete</span><span class="ad-sr">, 13 collections</span>
+      </a>
+      <a href="/en/categories/tiles/metal/" data-look="metal">
+        <span class="td-name">Metal</span><span class="ad-sr">, 4 collections</span>
+      </a>
+      <a href="/en/categories/tiles/terrazzo/" data-look="terrazzo">
+        <span class="td-name">Terrazzo</span><span class="ad-sr">, 2 collections</span>
+      </a>
+      <a href="/en/categories/tiles/decorative/" data-look="decorative" aria-current="page">
+        <span class="td-name">Decorative</span><span class="ad-sr">, 4 collections</span>
+      </a>
+      <a href="/en/categories/tiles/patterned/" data-look="patterned">
+        <span class="td-name">Patterned</span><span class="ad-sr">, 1 collection</span>
+      </a>
+      <a href="/en/categories/tiles/artistic/" data-look="artistic">
+        <span class="td-name">Artistic</span><span class="ad-sr">, 2 collections</span>
+      </a>
+      <a href="/en/categories/tiles/bricklane/" data-look="bricklane">
+        <span class="td-name">Bricklane</span><span class="ad-sr">, 1 collection</span>
+      </a>
+    </nav>
+    <div class="td-results" id="results">
+      <div class="td-bar">
+        <nav class="td-views" aria-label="Catalogue view">
+          <a data-kind="collections" href="#collections">Collections</a><a data-kind="products" href="#products">Products</a>
+        </nav>
+        <nav class="td-tools" aria-label="Filters">
+          <a data-options class="td-short" href="/en/categories/tiles/decorative/?choose=colour#filters">Colour <svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a><a data-options class="td-short" href="/en/categories/tiles/decorative/?choose=surface#filters">Surface <svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a><a data-options class="td-short" href="/en/categories/tiles/decorative/?choose=size#filters">Size <svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></a>
+          <a data-options class="td-filter" href="/en/categories/tiles/decorative/?choose=colour#filters"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7h5m5 0h10M2 17h10m5 0h5M7 4h5v6H7zm5 10h5v6h-5z"/></svg>Filters</a>
+        </nav>
+        <div class="td-density" hidden><button type="button" aria-label="Larger cards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button><button type="button" aria-label="Smaller cards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4zM2 10h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4zM2 18h4v4H2zm8 0h4v4h-4zm8 0h4v4h-4z"/></svg></button></div>
       </div>
-    </div>
-    <div class="tiles-group" data-key="surface">
-      <button class="tiles-fold" aria-expanded="false" aria-controls="options-surface"><span>Surface</span><small class="type-caption"></small></button>
-      <div id="options-surface" role="group" aria-label="Surface" hidden>
+      <div id="filters"></div>
 
-        <div class="tiles-options">
-        <label class="ad-check"><input type="checkbox" value="1"><span>Matte</span></label>
-        <label class="ad-check"><input type="checkbox" value="2"><span>Glossy</span></label>
-        <label class="ad-check"><input type="checkbox" value="3"><span>Matte - Naturale</span></label>
-        </div>
-        <p class="ad-body-sm" hidden>No options found.</p>
+      <p role="status" class="ad-sr" id="announce"></p>
+      <p class="td-error" role="alert" hidden>Could not load results. Please try again.</p>
+      <section id="collections" class="td-set" aria-labelledby="collections-title" data-count="4">
+      <h2 id="collections-title" class="type-h3">Collections</h2>
+      <div class="td-grid"><article class="td-card" data-id="florim-araldica">
+      <div class="td-picture">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/araldica/1864-009.webp" width="1600" height="1132" alt="A loft with brick arches, a kitchen counter, a sofa and an armchair, a wall in Araldica Base Azzurro 120x240 cm Glossy with Blasone Azzurro, the floor in Cemento 120x240 cm Matte"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/araldica/1864-009.w640.webp 640w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/araldica/1864-009.w960.webp 960w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/araldica/1864-009.w1280.webp 1280w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/araldica/1864-009.webp 1600w" sizes="(max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" fetchpriority="high"><span class="ad-media__msg" hidden>Image pending</span>
       </div>
-    </div>
-    <div class="tiles-group" data-key="size">
-      <button class="tiles-fold" aria-expanded="false" aria-controls="options-size"><span>Size</span><small class="type-caption"></small></button>
-      <div id="options-size" role="group" aria-label="Size" hidden>
+      <div class="td-owner type-brand-label" id="owner-florim-araldica"><a href="/en/brands/florim/">Florim</a></div>
+      <h3 class="type-h3"><a href="/en/collections/florim-araldica/" aria-describedby="owner-florim-araldica facts-florim-araldica">Araldica<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-araldica"><p class="td-note">Large porcelain stoneware slabs in a chromatic mixture inspired by traditional marbled paper, with heraldic graphics, and the plain Cemento.</p></div>
 
-        <div class="tiles-options">
-        <label class="ad-check"><input type="checkbox" value="1"><span>60x120 cm</span></label>
-        <label class="ad-check"><input type="checkbox" value="2"><span>120x240 cm</span></label>
-        <label class="ad-check"><input type="checkbox" value="3"><span>120x120 cm</span></label>
-        <label class="ad-check"><input type="checkbox" value="4"><span>120x280 cm</span></label>
-        <label class="ad-check"><input type="checkbox" value="5"><span>4,6x60</span></label>
-        <label class="ad-check"><input type="checkbox" value="6"><span>36x35</span></label>
-        <label class="ad-check"><input type="checkbox" value="7"><span>36x36</span></label>
-        <label class="ad-check"><input type="checkbox" value="8"><span>60x120</span></label>
-        <label class="ad-check"><input type="checkbox" value="9"><span>120x240</span></label>
-        </div>
-        <p class="ad-body-sm" hidden>No options found.</p>
+    </article>
+<article class="td-card" data-id="florim-chimera">
+      <div class="td-picture">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/chimera/cedit-barberia-001-3.webp" width="1600" height="1131" alt="A barber's shop with barber chairs around a counter in Chimera Decoro Colore Bianco 120x240 and 60x120 cm, the floor in Colore Bianco 120x240 cm Matte"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/chimera/cedit-barberia-001-3.w640.webp 640w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/chimera/cedit-barberia-001-3.w960.webp 960w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/chimera/cedit-barberia-001-3.w1280.webp 1280w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/chimera/cedit-barberia-001-3.webp 1600w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
       </div>
+      <div class="td-owner type-brand-label" id="owner-florim-chimera"><a href="/en/brands/florim/">Florim</a></div>
+      <h3 class="type-h3"><a href="/en/collections/florim-chimera/" aria-describedby="owner-florim-chimera facts-florim-chimera">Chimera<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-chimera"><p class="td-note">Large slabs of fine porcelain stoneware in four graphic themes, Empatia, Radici, Ritmo and Colore, each with its decors.</p></div>
+
+    </article>
+<article class="td-card" data-id="florim-i-filati">
+      <div class="td-picture">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/i-filati/2016-009.webp" width="1040" height="1600" alt="A bedroom wall in I Filati Dorian Gray Fiordaliso 120x280 cm Matte behind a bed with a green velvet headboard and a globe pendant lamp"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/i-filati/2016-009.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/i-filati/2016-009.w640.webp 640w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/i-filati/2016-009.webp 1040w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-i-filati"><a href="/en/brands/florim/">Florim</a></div>
+      <h3 class="type-h3"><a href="/en/collections/florim-i-filati/" aria-describedby="owner-florim-i-filati facts-florim-i-filati">I Filati<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-i-filati"><p class="td-note">Large decorated porcelain stoneware slabs, created by Florim in collaboration with Rubelli, that evoke the centuries-old art of silk.</p></div>
+
+    </article>
+<article class="td-card" data-id="florim-rilievi">
+      <div class="td-picture">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/rilievi/016-amb.webp" width="1600" height="1131" alt="A counter with a lamp and vases before a wall in Rilievi Sabbia 120x240 cm Matte with a composition of Rilievo #1 Tortora"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/rilievi/016-amb.w640.webp 640w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/rilievi/016-amb.w960.webp 960w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/rilievi/016-amb.w1280.webp 1280w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/rilievi/016-amb.webp 1600w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-rilievi"><a href="/en/brands/florim/">Florim</a></div>
+      <h3 class="type-h3"><a href="/en/collections/florim-rilievi/" aria-describedby="owner-florim-rilievi facts-florim-rilievi">Rilievi<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-rilievi"><p class="td-note">Large slabs of fine porcelain stoneware in six colours, with three-dimensional relief tiles overlaid on them.</p></div>
+
+    </article></div>
+      <div class="td-page">
+        </div>
+    </section>
+      <section id="products" class="td-set" aria-labelledby="products-title" data-count="13">
+      <h2 id="products-title" class="type-h3">Products</h2>
+      <div class="td-grid"><article class="td-card td-product" data-id="florim-araldica-blasone" data-parent="florim-araldica" data-collection="Araldica" data-maker="Florim" data-finish="azzurro" data-tone="Azzurro">
+      <div class="td-picture td-cutout">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-blasone/763511-03.webp" width="800" height="1600" alt="Blasone Azzurro, decor"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-blasone/763511-03.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-blasone/763511-03.w640.webp 640w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-blasone/763511-03.webp 800w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-araldica-blasone">Florim · Araldica</div>
+      <h3 class="type-h3"><a href="/en/products/florim-araldica-blasone/" aria-describedby="owner-florim-araldica-blasone facts-florim-araldica-blasone">Blasone<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-araldica-blasone">Decor · 120x240 cm · 6 mm</div>
+      <button hidden class="td-save" type="button" aria-label="Add to shortlist · Blasone" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+      <button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h12v12H3zm6 12v6h12V9h-6"/></svg>Add to board</button>
+    </article>
+<article class="td-card td-product" data-id="florim-chimera-decoro-colore-60x120" data-parent="florim-chimera" data-collection="Chimera" data-maker="Florim" data-finish="colore-bianco" data-tone="Colore Bianco">
+      <div class="td-picture td-cutout">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-colore-60x120/769494-01.webp" width="710" height="1417" alt="Decoro colore 60x120 Colore Bianco, decor"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-colore-60x120/769494-01.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-colore-60x120/769494-01.webp 710w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-chimera-decoro-colore-60x120">Florim · Chimera</div>
+      <h3 class="type-h3"><a href="/en/products/florim-chimera-decoro-colore-60x120/" aria-describedby="owner-florim-chimera-decoro-colore-60x120 facts-florim-chimera-decoro-colore-60x120">Decoro colore 60x120<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-chimera-decoro-colore-60x120">Decor · 60x120 cm · 6 mm</div>
+      <button hidden class="td-save" type="button" aria-label="Add to shortlist · Decoro colore 60x120" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+      <button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h12v12H3zm6 12v6h12V9h-6"/></svg>Add to board</button>
+    </article>
+<article class="td-card td-product" data-id="florim-rilievi-rilievo-1" data-parent="florim-rilievi" data-collection="Rilievi" data-maker="Florim" data-finish="ardesia" data-tone="Ardesia">
+      <div class="td-picture td-cutout">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-rilievi-rilievo-1/760358.webp" width="1063" height="1063" alt="Rilievo #1 Ardesia, decor"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-rilievi-rilievo-1/760358.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-rilievi-rilievo-1/760358.w640.webp 640w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-rilievi-rilievo-1/760358.webp 1063w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-rilievi-rilievo-1">Florim · Rilievi</div>
+      <h3 class="type-h3"><a href="/en/products/florim-rilievi-rilievo-1/" aria-describedby="owner-florim-rilievi-rilievo-1 facts-florim-rilievi-rilievo-1">Rilievo #1<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-rilievi-rilievo-1">Decor · 36x35 cm · 50 mm</div>
+      <button hidden class="td-save" type="button" aria-label="Add to shortlist · Rilievo #1" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+      <button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h12v12H3zm6 12v6h12V9h-6"/></svg>Add to board</button>
+    </article>
+<article class="td-card td-product" data-id="florim-araldica-cemento-blasone" data-parent="florim-araldica" data-collection="Araldica" data-maker="Florim" data-finish="cemento-blasone-perla" data-tone="Cemento - Blasone Perla">
+      <div class="td-picture td-cutout">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-cemento-blasone/763522.webp" width="801" height="1600" alt="Cemento Blasone Cemento - Blasone Perla, decor"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-cemento-blasone/763522.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-cemento-blasone/763522.w640.webp 640w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-cemento-blasone/763522.webp 801w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-araldica-cemento-blasone">Florim · Araldica</div>
+      <h3 class="type-h3"><a href="/en/products/florim-araldica-cemento-blasone/" aria-describedby="owner-florim-araldica-cemento-blasone facts-florim-araldica-cemento-blasone">Cemento Blasone<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-araldica-cemento-blasone">Decor · 120x240 cm · 6 mm</div>
+      <button hidden class="td-save" type="button" aria-label="Add to shortlist · Cemento Blasone" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+      <button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h12v12H3zm6 12v6h12V9h-6"/></svg>Add to board</button>
+    </article>
+<article class="td-card td-product" data-id="florim-chimera-decoro-colore-120x240" data-parent="florim-chimera" data-collection="Chimera" data-maker="Florim" data-finish="colore-bianco" data-tone="Colore Bianco">
+      <div class="td-picture td-cutout">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-colore-120x240/769443.webp" width="800" height="1600" alt="Decoro colore 120x240 Colore Bianco, decor"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-colore-120x240/769443.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-colore-120x240/769443.w640.webp 640w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-colore-120x240/769443.webp 800w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-chimera-decoro-colore-120x240">Florim · Chimera</div>
+      <h3 class="type-h3"><a href="/en/products/florim-chimera-decoro-colore-120x240/" aria-describedby="owner-florim-chimera-decoro-colore-120x240 facts-florim-chimera-decoro-colore-120x240">Decoro colore 120x240<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-chimera-decoro-colore-120x240">Decor · 120x240 cm · 6 mm</div>
+      <button hidden class="td-save" type="button" aria-label="Add to shortlist · Decoro colore 120x240" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+      <button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h12v12H3zm6 12v6h12V9h-6"/></svg>Add to board</button>
+    </article>
+<article class="td-card td-product" data-id="florim-rilievi-rilievo-3" data-parent="florim-rilievi" data-collection="Rilievi" data-maker="Florim" data-finish="ardesia" data-tone="Ardesia">
+      <div class="td-picture td-cutout">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-rilievi-rilievo-3/760372.webp" width="1063" height="1063" alt="Rilievo #3 Ardesia, decor"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-rilievi-rilievo-3/760372.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-rilievi-rilievo-3/760372.w640.webp 640w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-rilievi-rilievo-3/760372.webp 1063w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-rilievi-rilievo-3">Florim · Rilievi</div>
+      <h3 class="type-h3"><a href="/en/products/florim-rilievi-rilievo-3/" aria-describedby="owner-florim-rilievi-rilievo-3 facts-florim-rilievi-rilievo-3">Rilievo #3<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-rilievi-rilievo-3">Decor · 36x36 cm · 50 mm</div>
+      <button hidden class="td-save" type="button" aria-label="Add to shortlist · Rilievo #3" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+      <button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h12v12H3zm6 12v6h12V9h-6"/></svg>Add to board</button>
+    </article>
+<article class="td-card td-product" data-id="florim-araldica-triangoli" data-parent="florim-araldica" data-collection="Araldica" data-maker="Florim" data-finish="azzurro" data-tone="Azzurro">
+      <div class="td-picture td-cutout">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-triangoli/763515-01.webp" width="800" height="1600" alt="Triangoli Azzurro, decor"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-triangoli/763515-01.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-triangoli/763515-01.w640.webp 640w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-araldica-triangoli/763515-01.webp 800w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-araldica-triangoli">Florim · Araldica</div>
+      <h3 class="type-h3"><a href="/en/products/florim-araldica-triangoli/" aria-describedby="owner-florim-araldica-triangoli facts-florim-araldica-triangoli">Triangoli<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-araldica-triangoli">Decor · 120x240 cm · 6 mm</div>
+      <button hidden class="td-save" type="button" aria-label="Add to shortlist · Triangoli" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+      <button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h12v12H3zm6 12v6h12V9h-6"/></svg>Add to board</button>
+    </article>
+<article class="td-card td-product" data-id="florim-chimera-decoro-empatia-60x120" data-parent="florim-chimera" data-collection="Chimera" data-maker="Florim" data-finish="empatia-bianco-glossy" data-tone="Empatia Bianco">
+      <div class="td-picture td-cutout">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-empatia-60x120/769480-01.webp" width="710" height="1417" alt="Decoro empatia 60x120 Empatia Bianco Glossy, decor"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-empatia-60x120/769480-01.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-empatia-60x120/769480-01.webp 710w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-chimera-decoro-empatia-60x120">Florim · Chimera</div>
+      <h3 class="type-h3"><a href="/en/products/florim-chimera-decoro-empatia-60x120/" aria-describedby="owner-florim-chimera-decoro-empatia-60x120 facts-florim-chimera-decoro-empatia-60x120">Decoro empatia 60x120<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-chimera-decoro-empatia-60x120">Decor · 60x120 cm · 6 mm</div>
+      <button hidden class="td-save" type="button" aria-label="Add to shortlist · Decoro empatia 60x120" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+      <button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h12v12H3zm6 12v6h12V9h-6"/></svg>Add to board</button>
+    </article>
+<article class="td-card td-product" data-id="florim-chimera-decoro-empatia-120x240" data-parent="florim-chimera" data-collection="Chimera" data-maker="Florim" data-finish="empatia-bianco-matte" data-tone="Empatia Bianco">
+      <div class="td-picture td-cutout">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-empatia-120x240/769434.webp" width="800" height="1600" alt="Decoro empatia 120x240 Empatia Bianco Matte, decor"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-empatia-120x240/769434.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-empatia-120x240/769434.w640.webp 640w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-empatia-120x240/769434.webp 800w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-chimera-decoro-empatia-120x240">Florim · Chimera</div>
+      <h3 class="type-h3"><a href="/en/products/florim-chimera-decoro-empatia-120x240/" aria-describedby="owner-florim-chimera-decoro-empatia-120x240 facts-florim-chimera-decoro-empatia-120x240">Decoro empatia 120x240<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-chimera-decoro-empatia-120x240">Decor · 120x240 cm · 6 mm</div>
+      <button hidden class="td-save" type="button" aria-label="Add to shortlist · Decoro empatia 120x240" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+      <button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h12v12H3zm6 12v6h12V9h-6"/></svg>Add to board</button>
+    </article>
+<article class="td-card td-product" data-id="florim-chimera-decoro-radici-60x120" data-parent="florim-chimera" data-collection="Chimera" data-maker="Florim" data-finish="radici-beige" data-tone="Radici Beige">
+      <div class="td-picture td-cutout">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-radici-60x120/769484-01.webp" width="710" height="1417" alt="Decoro radici 60x120 Radici Beige, decor"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-radici-60x120/769484-01.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-radici-60x120/769484-01.webp 710w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-chimera-decoro-radici-60x120">Florim · Chimera</div>
+      <h3 class="type-h3"><a href="/en/products/florim-chimera-decoro-radici-60x120/" aria-describedby="owner-florim-chimera-decoro-radici-60x120 facts-florim-chimera-decoro-radici-60x120">Decoro radici 60x120<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-chimera-decoro-radici-60x120">Decor · 60x120 cm · 6 mm</div>
+      <button hidden class="td-save" type="button" aria-label="Add to shortlist · Decoro radici 60x120" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+      <button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h12v12H3zm6 12v6h12V9h-6"/></svg>Add to board</button>
+    </article>
+<article class="td-card td-product" data-id="florim-chimera-decoro-radici-120x240" data-parent="florim-chimera" data-collection="Chimera" data-maker="Florim" data-finish="radici-beige" data-tone="Radici Beige">
+      <div class="td-picture td-cutout">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-radici-120x240/769439.webp" width="800" height="1600" alt="Decoro radici 120x240 Radici Beige, decor"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-radici-120x240/769439.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-radici-120x240/769439.w640.webp 640w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-radici-120x240/769439.webp 800w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-chimera-decoro-radici-120x240">Florim · Chimera</div>
+      <h3 class="type-h3"><a href="/en/products/florim-chimera-decoro-radici-120x240/" aria-describedby="owner-florim-chimera-decoro-radici-120x240 facts-florim-chimera-decoro-radici-120x240">Decoro radici 120x240<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-chimera-decoro-radici-120x240">Decor · 120x240 cm · 6 mm</div>
+      <button hidden class="td-save" type="button" aria-label="Add to shortlist · Decoro radici 120x240" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+      <button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h12v12H3zm6 12v6h12V9h-6"/></svg>Add to board</button>
+    </article>
+<article class="td-card td-product" data-id="florim-chimera-decoro-ritmo-60x120" data-parent="florim-chimera" data-collection="Chimera" data-maker="Florim" data-finish="ritmo-azzurro-a" data-tone="Ritmo Azzurro A">
+      <div class="td-picture td-cutout">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-ritmo-60x120/769492.webp" width="711" height="1419" alt="Decoro ritmo 60x120 Ritmo Azzurro A, decor"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-ritmo-60x120/769492.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-ritmo-60x120/769492.webp 711w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-chimera-decoro-ritmo-60x120">Florim · Chimera</div>
+      <h3 class="type-h3"><a href="/en/products/florim-chimera-decoro-ritmo-60x120/" aria-describedby="owner-florim-chimera-decoro-ritmo-60x120 facts-florim-chimera-decoro-ritmo-60x120">Decoro ritmo 60x120<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-chimera-decoro-ritmo-60x120">Decor · 60x120 cm · 6 mm</div>
+      <button hidden class="td-save" type="button" aria-label="Add to shortlist · Decoro ritmo 60x120" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+      <button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h12v12H3zm6 12v6h12V9h-6"/></svg>Add to board</button>
+    </article>
+<article class="td-card td-product" data-id="florim-chimera-decoro-ritmo-120x240" data-parent="florim-chimera" data-collection="Chimera" data-maker="Florim" data-finish="ritmo-azzurro" data-tone="Ritmo Azzurro">
+      <div class="td-picture td-cutout">
+        <img src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-ritmo-120x240/769442.webp" width="800" height="1600" alt="Decoro ritmo 120x240 Ritmo Azzurro, decor"
+          srcset="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-ritmo-120x240/769442.w320.webp 320w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-ritmo-120x240/769442.w640.webp 640w, https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/florim-chimera-decoro-ritmo-120x240/769442.webp 800w" sizes="auto, (max-width: 459px) calc(50vw - 26px), (max-width: 760px) calc(45.65vw - 6px), (max-width: 1050px) calc(30.43vw - 11px), (max-width: 1560px) calc(22.825vw - 15px), 341px" decoding="async" loading="lazy"><span class="ad-media__msg" hidden>Image pending</span>
+      </div>
+      <div class="td-owner type-brand-label" id="owner-florim-chimera-decoro-ritmo-120x240">Florim · Chimera</div>
+      <h3 class="type-h3"><a href="/en/products/florim-chimera-decoro-ritmo-120x240/" aria-describedby="owner-florim-chimera-decoro-ritmo-120x240 facts-florim-chimera-decoro-ritmo-120x240">Decoro ritmo 120x240<svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <div class="td-info type-body-sm" id="facts-florim-chimera-decoro-ritmo-120x240">Decor · 120x240 cm · 6 mm</div>
+      <button hidden class="td-save" type="button" aria-label="Add to shortlist · Decoro ritmo 120x240" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></button>
+      <button hidden type="button" class="td-board type-body-sm" aria-haspopup="dialog" aria-controls="boards"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h12v12H3zm6 12v6h12V9h-6"/></svg>Add to board</button>
+    </article></div>
+      <div class="td-page">
+        </div>
+    </section>
     </div>
+    <section class="td-makers" id="makers">
+      <h2 class="type-h3">Brands</h2>
+      <div><a href="/en/brands/florim/">Florim <svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    </section>
   </div>
-  <div class="tiles-actions">
-    <p class="type-body-sm" role="status" aria-atomic="true"></p>
-    <button class="ad-btn ad-btn--secondary" data-clear>Clear all</button>
-    <button class="ad-btn" data-apply>Show results</button>
-  </div>
-</dialog>
-<dialog id="detail" class="tiles-review" aria-modal="true" aria-labelledby="detail-title">
-  <div class="tiles-bar">
-    <p class="ad-card__brand"></p>
-    <button class="ad-iconbtn" data-close aria-label="Close" autofocus><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"></path></svg></button>
-  </div>
-  <div class="tiles-detail">
-    <div class="tiles-picture"></div>
-    <div class="tiles-description">
-      <h2 class="type-h3" id="detail-title"></h2>
-      <p class="type-body"></p>
-      <dl><div><dt class="ad-field__label">Colour</dt><dd class="type-body-sm"></dd></div><div><dt class="ad-field__label">Surface</dt><dd class="type-body-sm"></dd></div><div><dt class="ad-field__label">Size</dt><dd class="type-body-sm"></dd></div></dl>
-      <button class="ad-btn" data-pieces>Collection products</button>
-      <a class="ad-btn" href="/en/contact/">Contact us</a>
-    </div>
-  </div>
-</dialog>
-<template id="pending"><span class="ad-media__msg">Image pending</span></template>
-<template id="save"><button type="button" class="ad-savebtn site-savebtn" aria-label="Add to shortlist" aria-pressed="false"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v13M3.5 10h13"></path></svg></button></template>
-</div>
-<div class="ad-wrap"
-          ><aside class="ad-assist"
-            ><div class="ad-stack" style="--ad-stack:8px"
-              ><h2 class="ad-h3"
-                >See the tiles in person</h2
-              ><p class="ad-body-sm ad-measure"
-                >Compare colours and surfaces at our showrooms in Peristeri and Kolonaki.</p
-              ></div
-            ><div class="ad-btnrow"
-              ><a class="ad-btn ad-btn--secondary" href="/en/contact/"
-                ><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"
-                  ><path d="M3 4.75h14v12.5H3zM3 8.25h14M6.75 2.5v4M13.25 2.5v4"
-                    ></path
-                  ></svg
-                ><span
-                  >Book a visit</span
-                ></a
-              ></div
-            ></aside
-          ></div
-        ></main
-      ><footer class="footer"
-        ><div class="shell"
-          ><div class="footer-top footer-sitemap"
-            ><h2
-              >Begin with the material. Build the atmosphere.</h2
-            ><nav class="footer-cols" aria-label="Site map"
-              ><div class="footer-col"
-                ><p class="kicker"
-                  >Products</p
-                ><a href="/en/categories/tiles/"
-                  >Tiles</a
-                ><a href="/en/categories/natural-materials/"
-                  >Natural materials</a
-                ><a href="/en/categories/sanitary/"
-                  >Sanitary ware</a
-                ><a href="/en/categories/taps/"
-                  >Taps</a
-                ><a href="/en/categories/furniture/"
-                  >Bathroom furniture</a
-                ><a href="/en/categories/mirrors/"
-                  >Mirrors</a
-                ><a href="/en/categories/enclosures/"
-                  >Shower enclosures</a
-                ><a href="/en/categories/wellness/"
-                  >Wellness</a
-                ><a href="/en/categories/radiators/"
-                  >Radiators</a
-                ><a href="/en/categories/kitchens/"
-                  >Kitchens</a
-                ><a href="/en/categories/parquet/"
-                  >Parquet</a
-                ><a href="/en/categories/wall-panels/"
-                  >Wall panels</a
-                ><a href="/en/categories/shading/"
-                  >Sunbreaks</a
-                ><a href="/en/categories/accessories/"
-                  >Accessories</a
-                ><a href="/en/#categories"
-                  >All products</a
-                ></div
-              ><div class="footer-col"
-                ><p class="kicker"
-                  >Library</p
-                ><a href="/en/collections/"
-                  >All collections</a
-                ><a href="/en/brands/"
-                  >Brands</a
-                ></div
-              ><div class="footer-col"
-                ><p class="kicker"
-                  >Visit</p
-                ><a href="/en/showrooms/peristeri/"
-                  >Peristeri<small
-                    >196 Thivon Ave &amp; Ag. Vasiliou, Peristeri, Athens 121 34</small
-                  ></a
-                ><a href="/en/showrooms/kolonaki/"
-                  >Kolonaki<small
-                    >7 Kriezotou St, Athens 106 71</small
-                  ></a
-                ><a href="/en/contact/"
-                  >Book a visit <i class="fb-go" aria-hidden="true"
-                    ></i
-                  ></a
-                ></div
-              ><div class="footer-col"
-                ><p class="kicker"
-                  >Contact</p
-                ><a href="/en/contact/"
-                  >Contact <i class="fb-go" aria-hidden="true"
-                    ></i
-                  ></a
-                ><a href="https://www.afoideli.gr" target="_blank" rel="noopener"
-                  >www.afoideli.gr</a
-                ><a href="/en/credits/"
-                  >Photograph credits</a
-                ></div
-              ></nav
-            ></div
-          ><div class="footer-bottom"
-            ><span
-              >© 2026 Afoi Deli Co.</span
-            ><span
-              >Athens · Greece</span
-            ><span class="fb-footer-lang" data-afd="FooterLanguages" data-afd-i="0"
-              ><a lang="el" hrefLang="el" aria-label="Ελληνικά" href="decorative.html"
-                >EL</a
-              ><a lang="en" hrefLang="en" aria-label="English" aria-current="true" href="decorative-en.html"
-                >EN</a
-              ></span
-            ></div
-          ></div
-        ></footer
-      ><div class="ad-drawer" aria-label="Shortlist" id="list-drawer" role="dialog" aria-modal="true" hidden="" data-afd="Shortlist" data-afd-i="0"
-        ><button type="button" class="ad-drawer__scrim" aria-label="Close" tabindex="-1"
-          ></button
-        ><div class="ad-drawer__panel"
-          ><div class="ad-drawer__head"
-            ><span class="ad-h3"
-              >Shortlist (<span data-count="0" data-afd="SavedCount" data-afd-i="0"
-                >0</span
-              >)</span
-            ><button type="button" class="ad-iconbtn" aria-label="Close"
-              ><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"
-                ><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"
-                  ></path
-                ></svg
-              ></button
-            ></div
-          ><div class="ad-drawer__body"
-            ><div
-              ><p class="ad-shortlist__empty"
-                >Your shortlist is empty. Add collections or models with the “+” on their cards or with “Add to shortlist”, and send them together in one enquiry.</p
-              ></div
-            ></div
-          ><div class="ad-drawer__foot"
-            ><a class="ad-btn ad-btn--primary ad-btn--block" href="/en/contact/#enquiry"
-              >Enquire about these</a
-            ><p class="ad-caption" style="margin-top:8px"
-              >A shortlist is not an order: no prices, no checkout.</p
-            ></div
-          ></div
-        ></div
-      ><div role="status" aria-live="polite" data-afd="Toast" data-afd-i="0"
-        ><div class="ad-toast" hidden=""
-          ></div
-        ></div
-      ></div
-    ><script type="application/json" id="afoideli-config"
-      >{"lang":"en","home":"","theme":"/wp-content/themes/afoideli","media":"https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com","slash":true,"data":"/wp-content/themes/afoideli/data","version":"241fcdc4-pilots-7b40b7b9","stage":"review","key":"/categories/tiles/decorative","contacts":{"showrooms":[{"showroom":"Peristeri","phones":[{"href":"tel:+302105772304","label":"210 5772304"},{"href":"tel:+302105766509","label":"210 5766509"}]},{"showroom":"Kolonaki","phones":[{"href":"tel:+302103627691","label":"210 3627691"},{"href":"tel:+302103627736","label":"210 3627736"}]}],"email":{"href":"mailto:info@afoideli.gr","label":"info@afoideli.gr"}}}</script
-    ><script type="application/json" id="afoideli-islands"
-      >{}</script
-    ><script defer src="/wp-content/themes/afoideli/assets/js/gen/enquiry.js?v=241fcdc4-pilots-7b40b7b9"
-      ></script
-    ><script defer src="/wp-content/themes/afoideli/assets/js/gen/saved-list.js?v=241fcdc4-pilots-7b40b7b9"
-      ></script
-    ><script defer src="/wp-content/themes/afoideli/assets/js/gen/search.js?v=241fcdc4-pilots-7b40b7b9"
-      ></script
-    ><script defer src="/wp-content/themes/afoideli/assets/js/core.js?v=241fcdc4-pilots-7b40b7b9"
-      ></script
-    ><script defer src="proposal.js"></script>
-  </body>
+  <div class="ad-wrap"><aside class="ad-assist">
+    <div class="ad-stack"><h2 class="ad-h3">See the materials in person</h2><p class="ad-body-sm ad-measure">Bring your plans or shortlist to the showroom. We’ll compare sizes, colours and textures for your space.</p></div>
+    <div class="ad-btnrow"><a class="ad-btn ad-btn--secondary" href="/en/contact/?type=showroom#enquiry">
+      <svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 4.75h14v12.5H3zM3 8.25h14M6.75 2.5v4M13.25 2.5v4"></path></svg>
+      <span>Book a visit</span></a></div>
+  </aside></div>
+  <dialog id="boards" aria-modal="true" aria-labelledby="board-title">
+    <div class="td-head"><h2 class="type-h3" id="board-title">Add to board</h2><form method="dialog"><button aria-label="Close"><svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></form></div>
+    <figure><figcaption></figcaption></figure>
+    <div class="td-pair"><button data-board="0">Board A</button><button data-board="1">Board B</button></div>
+    <p role="status" class="type-body-sm"></p><a href="/en/moodboards/">Moodboards <svg class="ad-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </dialog>
+</main>
+<footer class="footer"><section aria-labelledby="fx-rooms-title" class="fx-rooms"><div class="fx-rooms-top"><h2 id="fx-rooms-title">Showrooms</h2><a class="fx-text-link" href="/en/contact/">Contact</a></div><div class="fx-stores"><article class="fx-store"><img alt="Afoi Deli Co., Peristeri" decoding="async" height="1100" loading="lazy" sizes="auto, (max-width: 760px) 100vw, 50vw" src="/wp-content/themes/afoideli/assets/img/showrooms/peristeri.webp" srcset="/wp-content/themes/afoideli/assets/img/showrooms/peristeri-640.webp 640w, /wp-content/themes/afoideli/assets/img/showrooms/peristeri-960.webp 960w, /wp-content/themes/afoideli/assets/img/showrooms/peristeri-1280.webp 1280w, /wp-content/themes/afoideli/assets/img/showrooms/peristeri-1600.webp 1600w, /wp-content/themes/afoideli/assets/img/showrooms/peristeri.webp 1900w" width="1900"/><h3><a href="/en/showrooms/peristeri/">Peristeri</a></h3><a class="fx-map" href="https://maps.google.com/?q=Thivon+196+Peristeri+12134" rel="noopener" target="_blank">196 Thivon Ave &amp; Ag. Vasiliou, Peristeri, Athens 121 34<svg aria-hidden="true" class="fx-icon fx-icon--pin" focusable="false" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12s-7-7-7-12a7 7 0 0 1 14 0M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0"></path></svg></a><p class="fx-calls"><a href="tel:+302105772304">210 5772304</a><span aria-hidden="true">·</span><a href="tel:+302105766509">210 5766509</a><span aria-hidden="true">·</span><a href="mailto:info@afoideli.gr">info@afoideli.gr</a></p><details class="fx-hours"><summary>Opening hours<svg aria-hidden="true" class="fx-icon fx-icon--down" focusable="false" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"></path></svg></summary><dl><div><dt>Monday – Friday</dt><dd>09:00 – 18:00</dd></div><div><dt>Saturday</dt><dd>09:00 – 15:00</dd></div></dl>
+</details><a class="fx-text-link" href="/en/contact/?type=showroom&amp;showroom=peristeri#enquiry">Book a visit</a></article>
+<article class="fx-store"><img alt="Afoi Deli Co., Kolonaki" decoding="async" height="1200" loading="lazy" sizes="auto, (max-width: 760px) 100vw, 50vw" src="/wp-content/themes/afoideli/assets/img/showrooms/kolonaki.webp" srcset="/wp-content/themes/afoideli/assets/img/showrooms/kolonaki-640.webp 640w, /wp-content/themes/afoideli/assets/img/showrooms/kolonaki-960.webp 960w, /wp-content/themes/afoideli/assets/img/showrooms/kolonaki-1280.webp 1280w, /wp-content/themes/afoideli/assets/img/showrooms/kolonaki.webp 1600w" width="1600"/><h3><a href="/en/showrooms/kolonaki/">Kolonaki</a></h3><a class="fx-map" href="https://maps.google.com/?q=Kriezotou+7+Athens+10671" rel="noopener" target="_blank">7 Kriezotou St, Athens 106 71<svg aria-hidden="true" class="fx-icon fx-icon--pin" focusable="false" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12s-7-7-7-12a7 7 0 0 1 14 0M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0"></path></svg></a><p class="fx-calls"><a href="tel:+302103627691">210 3627691</a><span aria-hidden="true">·</span><a href="tel:+302103627736">210 3627736</a><span aria-hidden="true">·</span><a href="mailto:info@afoideli.gr">info@afoideli.gr</a></p><details class="fx-hours"><summary>Opening hours<svg aria-hidden="true" class="fx-icon fx-icon--down" focusable="false" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"></path></svg></summary><dl><div><dt>Monday – Friday</dt><dd>10:00 – 18:00</dd></div><div><dt>Saturday</dt><dd>Closed</dd></div></dl>
+</details><a class="fx-text-link" href="/en/contact/?type=showroom&amp;showroom=kolonaki#enquiry">Book a visit</a></article>
+</div></section>
+<div class="fx-bar"><a aria-label="AFOI DELI · Floor + Bath · Home" class="fx-logo" href="/en/"><img alt="" decoding="async" height="227" loading="lazy" src="/wp-content/themes/afoideli/assets/media/afoideli-logo-en-paper.0sr0i8hxuvuqh.svg" width="874"/></a><nav aria-label="Library" class="fx-nav"><a href="/en/moodboards/">Moodboards</a><a href="/en/brands/">Brands</a><a href="/en/showrooms/">Showrooms</a><a href="/en/contact/">Contact</a></nav><nav aria-label="Site map" class="fx-map-links footer-cols"><div class="footer-col"><p class="kicker">Products</p><a href="/en/categories/tiles/">Tiles</a><a href="/en/categories/natural-materials/">Natural materials</a><a href="/en/categories/sanitary/">Sanitary ware</a><a href="/en/categories/taps/">Taps</a><a href="/en/categories/furniture/">Bathroom furniture</a><a href="/en/categories/mirrors/">Mirrors</a><a href="/en/categories/enclosures/">Shower enclosures</a><a href="/en/categories/wellness/">Wellness</a><a href="/en/categories/radiators/">Radiators</a><a href="/en/categories/kitchens/">Kitchens</a><a href="/en/categories/parquet/">Parquet</a><a href="/en/categories/wall-panels/">Wall panels</a><a href="/en/categories/shading/">Sunbreaks</a><a href="/en/categories/accessories/">Accessories</a><a href="/en/#categories">All products</a></div><div class="footer-col"><p class="kicker">Library</p><a href="/en/collections/">All collections</a><a href="/en/brands/">Brands</a><a href="/en/spaces/bathroom/">Bathroom</a><a href="/en/spaces/kitchen/">Kitchen</a><a href="/en/spaces/floors-walls/">Floors and walls</a><a href="/en/spaces/outdoor/">Outdoors</a></div><div class="footer-col"><p class="kicker">Visit</p><a href="/en/showrooms/peristeri/">Peristeri</a><a href="/en/showrooms/kolonaki/">Kolonaki</a></div><div class="footer-col"><p class="kicker">Contact</p><a href="/en/contact/">Contact <i aria-hidden="true" class="fb-go"></i></a><a href="https://www.afoideli.gr" rel="noopener" target="_blank">www.afoideli.gr</a><a href="/en/credits/">Photograph credits</a></div></nav><div class="fx-bottom footer-bottom"><span>© 2026 Afoi Deli Co.</span><span class="fb-footer-lang" data-afd="FooterLanguages" data-afd-i="0"><a aria-label="EL · Ελληνικά" href="/categories/tiles/decorative/" hreflang="el" lang="el">EL</a><a aria-current="true" aria-label="EN · English" href="/en/categories/tiles/decorative/" hreflang="en" lang="en">EN</a></span></div></div></footer><dialog aria-label="Menu" class="fm" id="menu-panel"><div class="fm-head"><span aria-hidden="true">Menu</span><button aria-label="Close" class="fm-x" data-close="" type="button"><svg aria-hidden="true" class="fx-icon fx-icon--close" focusable="false" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"></path></svg></button></div><div class="fm-layout"><nav aria-label="Products menu" class="fm-links"><div class="fm-tabs"><button aria-controls="fm-panel-category" aria-pressed="true" id="fm-tab-category" type="button">Category</button><button aria-controls="fm-panel-feel" aria-pressed="false" id="fm-tab-feel" type="button">Feel</button></div><div aria-labelledby="fm-tab-category" class="fm-panel" id="fm-panel-category" role="group"><div class="fm-row"><a class="fm-cat" href="/en/categories/tiles/"><span>Tiles</span><svg aria-hidden="true" class="fx-icon fx-icon--next" focusable="false" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a><details class="fm-sub"><summary aria-label="Subcategories · Tiles"><svg aria-hidden="true" class="fx-icon fx-icon--plus" focusable="false" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"></path></svg></summary><ul><li><a href="/en/categories/tiles/stone/">Stone look</a></li><li><a href="/en/categories/tiles/marble/">Marble look</a></li><li><a href="/en/categories/tiles/terracotta/">Terracotta look</a></li><li><a href="/en/categories/tiles/wood/">Wood look</a></li><li><a href="/en/categories/tiles/concrete/">Concrete look</a></li><li><a href="/en/categories/tiles/metal/">Metal look</a></li><li><a href="/en/categories/tiles/terrazzo/">Terrazzo look</a></li><li><a href="/en/categories/tiles/decorative/">Decorative</a></li><li><a href="/en/categories/tiles/patterned/">Patterned</a></li><li><a href="/en/categories/tiles/artistic/">Artistic surfaces</a></li><li><a href="/en/categories/tiles/bricklane/">Bricklane</a></li></ul></details></div><div class="fm-row"><a class="fm-cat" href="/en/categories/sanitary/"><span>Sanitary ware</span><svg aria-hidden="true" class="fx-icon fx-icon--next" focusable="false" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a><details class="fm-sub"><summary aria-label="Subcategories · Sanitary ware"><svg aria-hidden="true" class="fx-icon fx-icon--plus" focusable="false" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"></path></svg></summary><ul><li><a href="/en/categories/sanitary/wc/">Toilets</a></li><li><a href="/en/categories/sanitary/bidets/">Bidets</a></li><li><a href="/en/categories/sanitary/washbasins/">Washbasins</a></li></ul></details></div><div class="fm-row"><a class="fm-cat" href="/en/categories/taps/"><span>Taps</span><svg aria-hidden="true" class="fx-icon fx-icon--next" focusable="false" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a></div><div class="fm-row"><a class="fm-cat" href="/en/categories/kitchens/"><span>Kitchens</span><svg aria-hidden="true" class="fx-icon fx-icon--next" focusable="false" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a></div><div class="fm-row"><a class="fm-cat" href="/en/categories/wellness/"><span>Wellness</span><svg aria-hidden="true" class="fx-icon fx-icon--next" focusable="false" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a></div><div class="fm-row"><a class="fm-cat" href="/en/categories/radiators/"><span>Radiators</span><svg aria-hidden="true" class="fx-icon fx-icon--next" focusable="false" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a></div><details class="fm-more"><summary>More categories<svg aria-hidden="true" class="fx-icon fx-icon--plus" focusable="false" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"></path></svg></summary><ul><li><a href="/en/categories/natural-materials/">Natural materials</a></li><li><a href="/en/categories/furniture/">Bathroom furniture</a></li><li><a href="/en/categories/mirrors/">Mirrors</a></li><li><a aria-label="Ask us about Shower enclosures" href="/en/contact/?type=info&amp;category=enclosures#enquiry">Shower enclosures<small>Contact</small></a></li><li><a href="/en/categories/parquet/">Parquet</a></li><li><a href="/en/categories/wall-panels/">Wall panels</a></li><li><a href="/en/categories/shading/">Sunbreaks</a></li><li><a href="/en/categories/accessories/">Accessories</a></li></ul></details></div><div aria-labelledby="fm-tab-feel" class="fm-panel" hidden="" id="fm-panel-feel" role="group"><a class="fm-cat fm-look" href="/en/categories/tiles/marble/"><img alt="" decoding="async" height="34" loading="lazy" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/bw-marble/0193-014.w320.webp" width="34"/><span>Marble</span><svg aria-hidden="true" class="fx-icon fx-icon--next" focusable="false" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a><a class="fm-cat fm-look" href="/en/categories/tiles/terracotta/"><img alt="" decoding="async" height="34" loading="lazy" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/wow-design/cottage/7-45.w320.webp" width="34"/><span>Terracotta</span><svg aria-hidden="true" class="fx-icon fx-icon--next" focusable="false" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a><a class="fm-cat fm-look" href="/en/categories/tiles/wood/"><img alt="" decoding="async" height="34" loading="lazy" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/kronos/essence/essence-11.w320.webp" width="34"/><span>Wood</span><svg aria-hidden="true" class="fx-icon fx-icon--next" focusable="false" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a><a class="fm-cat fm-look" href="/en/categories/tiles/metal/"><img alt="" decoding="async" height="34" loading="lazy" src="https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/florim/flowtech/007-amb.w320.webp" width="34"/><span>Metal</span><svg aria-hidden="true" class="fx-icon fx-icon--next" focusable="false" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a></div></nav><nav aria-label="Library" class="fm-side"><a href="/en/moodboards/">Moodboards</a><a href="/en/brands/">Brands</a><button aria-haspopup="dialog" class="fm-saved" type="button">List (<span data-count="0">0</span>)</button><a href="/en/showrooms/">Showrooms</a><a href="/en/contact/">Contact</a><a class="fm-mail" href="mailto:info@afoideli.gr">info@afoideli.gr</a></nav></div><div class="fm-end"><a href="/en/">Home</a><a aria-label="EL · Ελληνικά" class="fh-lang" href="/categories/tiles/decorative/" hreflang="el" lang="el">EL</a></div></dialog>
+<div aria-label="Shortlist" aria-modal="true" class="ad-drawer" data-afd="Shortlist" data-afd-i="0" hidden="" id="list-drawer" role="dialog"><button aria-label="Close" class="ad-drawer__scrim" tabindex="-1" type="button"></button><div class="ad-drawer__panel"><div class="ad-drawer__head"><span class="ad-h3">Shortlist (<span data-afd="SavedCount" data-afd-i="0" data-count="0">0</span>)</span><button aria-label="Close" class="ad-iconbtn" type="button"><svg aria-hidden="true" class="ad-icon" focusable="false" viewBox="0 0 20 20"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"></path></svg></button></div><div class="ad-drawer__body"><div><p class="ad-shortlist__empty">Your shortlist is empty. Add collections or models with the “+” on their cards or with “Add to shortlist”, and send them together in one enquiry.</p></div></div><div class="ad-drawer__foot"><a class="ad-btn ad-btn--primary ad-btn--block" href="/en/contact/?type=project&amp;quote=1#enquiry">Request a quotation</a><p class="ad-caption" style="margin-top:8px">A shortlist is not an order: no prices, no checkout.</p></div></div></div><div aria-live="polite" data-afd="Toast" data-afd-i="0" role="status"><div class="ad-toast" hidden=""></div></div></div>
+<script id="afoideli-config" type="application/json">{"lang":"en","home":"","theme":"/wp-content/themes/afoideli","media":"https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com","slash":true,"data":"/wp-content/themes/afoideli/data","version":"241fcdc4-pilots-7b40b7b9","stage":"review","key":"/categories/tiles","contacts":{"showrooms":[{"showroom":"Peristeri","phones":[{"href":"tel:+302105772304","label":"210 5772304"},{"href":"tel:+302105766509","label":"210 5766509"}]},{"showroom":"Kolonaki","phones":[{"href":"tel:+302103627691","label":"210 3627691"},{"href":"tel:+302103627736","label":"210 3627736"}]}],"email":{"href":"mailto:info@afoideli.gr","label":"info@afoideli.gr"}},"frame":"/frame/en.json"}</script>
+<script id="afoideli-islands" type="application/json">{}</script>
+</body>
 </html>
