@@ -9,6 +9,22 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-177 · 2026-12-20 · The brand profiles are approved as built, and their lock pinned
+
+**Decided by the owner.** He merged the build of the brand profiles, pull request #89, into `release/v2` on
+20 December 2026 at 12:31 Athens time, and wrote in the session: "89 merged". Merging is his approval (`CLAUDE.md`,
+"Who works here"), so the family `brand` is locked as built: `/brands/<slug>/` and `/en/brands/<slug>/` for every
+brand record, from the design he merged in #77 and the introductions of #78, on the shared listing system (D-171).
+
+The points D-171 listed as awaiting him stand as built with this merge and stay his to change: the lock check
+accepting `listing.category` `all` for a brand page, the rooms chosen by rule (Florim opens on Araldica), collections
+in batches of 24, looks offered for tiles only, the enquiry band from the frame's data, the heading's size by the
+name's length; and the differences declared after the independent review: no product list on a profile, as the
+design shows, collections by `collection.order` then name (no record holds an order today, so alphabetical), and the
+English collection addresses of families not built yet.
+
+Not part of this decision: «Add to board» from a collection preview, which is built next on `AFD.brand.entry`.
+
 ## D-176 · 2026-12-20 · The Moodboards page is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the Moodboards index, pull request #83, and then the build of the Moodboards
