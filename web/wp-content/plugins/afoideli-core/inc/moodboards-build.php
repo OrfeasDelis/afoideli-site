@@ -440,6 +440,9 @@ final class Afoideli_Moodboards_Builder {
 	 * @return array<string, array<string, string[]>>|null
 	 */
 	public function directory(): ?array {
+		if ( function_exists( 'afoideli_listing_families' ) ) {
+			afoideli_listing_families(); // Loads the mappings, the directory's among them.
+		}
 		if ( ! function_exists( 'afoideli_lbrands_project' ) || ! function_exists( 'afoideli_lbrands_prepare' ) ) {
 			return null;
 		}
