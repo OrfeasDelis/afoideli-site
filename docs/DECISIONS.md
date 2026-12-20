@@ -9,6 +9,28 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-180 · 2026-12-20 · The tile collection is rebuilt from its v2 design, and its lock changes with it
+
+**Decided by the owner.** He merged the v2 design of the tile collection, pull request #103 (Florim SensiTerre), on
+20 December 2026 at 20:23 Athens time, and in his brief of the same evening for the builds of the seven merged v2
+collection designs he wrote: "Orfeas has approved the designs. No further design confirmation is needed for these seven
+collection templates. Each build, its lock and any production release still follow the repository's review process."
+and "Begin the WordPress build of tile-collection now, using Florim SensiTerre."
+
+1. **A merged proposal for a locked family is his decision to change its lock** (`CLAUDE.md`, "Who decides", 3; D-178,
+   1). The changes are the ones the proposal's notes list under "Rules this changes" (section 7), and only those: part 1
+   of `docs/locks/tile-collection.md`, what to collect, is unchanged ("Needs a field: None").
+2. **The build is one pull request**, `tile-collection-v2-build`, in the existing WordPress family on the shared base,
+   inside the v2 frame. It is pinned under this entry so that `npm run check` holds the files as built while he
+   reviews; his approval of the build is recorded in its own entry after his merge, and the lock is pinned again on
+   it (step 7 of `docs/page-workflow.md`).
+3. **Add to board uses the Moodboards selection route** (`GET /wp-json/afd/v1/moodboards/selection`, D-160): the
+   tile picture's action asks the route for the page's selection and places what it answers, an exact article or a
+   labelled visual reference. The action of `assets/js/moodboards-add.js` no longer appears on the tile collection,
+   because the page's actions row is no longer `.tc-tools`; that file, which the Moodboards lock pins, is not changed
+   here, and its tile entry is left for a later clean-up of that lock.
+4. **Nothing is deployed** from this build.
+
 ## D-178 · 2026-12-20 · v2 reaches the catalogue pages: each family redesigned, tiles first, then taps
 
 **Decided by the owner.** After v2 was promoted (#97) he wrote: "Only the starting page is of the new site tho. Tile

@@ -53,7 +53,22 @@ function afoideli_tc_labels( $lang ) {
 		'enquiry'       => 'Αίτημα',
 		'nav'           => 'Σε αυτή τη σελίδα',
 		'nav_range'     => 'Χρώματα',
-		'nav_sizes'     => 'Μεγέθη και κωδικοί',
+		'nav_sizes'     => 'Μεγέθη',
+		'ask_collection' => 'Ρωτήστε για τη συλλογή',
+		'range_plain'   => 'Χρώματα',
+		'find'          => 'Αναζήτηση χρώματος',
+		'no_match'      => 'Δεν βρέθηκε χρώμα.',
+		'view_format'   => 'Αναλογίες',
+		'view_detail'   => 'Κοντινό',
+		'fewer_sizes'   => 'Λιγότερα μεγέθη',
+		'board_add'     => 'Προσθήκη σε σύνθεση',
+		'board_a'       => 'Σύνθεση Α',
+		'board_b'       => 'Σύνθεση Β',
+		'board_visual'  => 'Οπτική αναφορά χωρίς κωδικό προϊόντος.',
+		'board_added'   => 'Προστέθηκε στη σύνθεση',
+		'board_full'    => 'Η σύνθεση είναι γεμάτη.',
+		'board_view'    => 'Δείτε τη σύνθεση',
+		'invalid'       => 'Η επιλογή του συνδέσμου δεν βρέθηκε. Εμφανίζεται η αρχική επιλογή.',
 		'nav_products'  => 'Προϊόντα',
 		'nav_documents' => 'Τεχνικά στοιχεία',
 		'range'         => 'Χρώματα και υφές',
@@ -107,7 +122,22 @@ function afoideli_tc_labels( $lang ) {
 		'enquiry'       => 'Enquiry',
 		'nav'           => 'On this page',
 		'nav_range'     => 'Colours',
-		'nav_sizes'     => 'Sizes and codes',
+		'nav_sizes'     => 'Sizes',
+		'ask_collection' => 'Ask about the collection',
+		'range_plain'   => 'Colours',
+		'find'          => 'Find a colour',
+		'no_match'      => 'No matching colour.',
+		'view_format'   => 'Proportions',
+		'view_detail'   => 'Close-up',
+		'fewer_sizes'   => 'Fewer sizes',
+		'board_add'     => 'Add to board',
+		'board_a'       => 'Board A',
+		'board_b'       => 'Board B',
+		'board_visual'  => 'Visual reference without a product code.',
+		'board_added'   => 'Added to board',
+		'board_full'    => 'This board is full.',
+		'board_view'    => 'View board',
+		'invalid'       => 'We couldn’t find the linked tile. The original selection is shown.',
 		'nav_products'  => 'Products',
 		'nav_documents' => 'Technical data',
 		'range'         => 'Colours and textures',
@@ -269,7 +299,8 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 	$selection               = null !== $model['range'] ? $model['range']['selection'] : null;
 	$model['selection_query'] = null !== $selection && $selection['from_query'] ? $selection['query'] : '';
 
-	// The page links: each when its section shows; the row when two or more remain.
+	// The page links (v2, D-180): each when its section shows, and the question about the collection always, so the
+	// index stands even where fewer than two section links remain. A static row: no section tracking.
 	$nav = array();
 	if ( null !== $model['range'] ) {
 		$nav[] = array( 'range', $labels['nav_range'] );
@@ -283,7 +314,7 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 	if ( null !== $model['technical'] || array() !== $model['downloads'] ) {
 		$nav[] = array( 'documents', $labels['nav_documents'] );
 	}
-	$model['nav'] = count( $nav ) >= 2 ? $nav : array();
+	$model['nav'] = $nav;
 
 	// Only the product cards have save buttons. Their indexes follow the rendered order.
 	$saves = array();
@@ -301,21 +332,6 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 		);
 	}
 	$islands = array( 'SaveToggle' => $saves );
-	if ( array() !== $model['nav'] ) {
-		$islands['SectionNav'] = array(
-			array(
-				'sections' => array_map(
-					static function ( $link ) {
-						return array(
-							'id'    => $link[0],
-							'label' => $link[1],
-						);
-					},
-					$model['nav']
-				),
-			),
-		);
-	}
 	$model['band']                 = afoideli_family_band( $model );
 	$islands['LiveEnquiryForm']    = array( $model['band']['props'] );
 	$model['islands']              = $islands;
@@ -650,10 +666,10 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
  */
 function afoideli_tc_sizes() {
 	return array(
-		'gallery' => '(max-width: 760px) 100vw, (max-width: 1050px) 56vw, (max-width: 1560px) 62.5vw, 975px',
-		'slab'    => '(max-width: 760px) calc(32.5vw - 16px), (max-width: 1560px) 14.5vw, 226px',
-		'sample'  => '(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 34.2vw, (max-width: 1560px) 38vw, 590px',
-		'grain'   => '(max-width: 760px) 44px, 64px',
+		'gallery' => '(max-width: 760px) 100vw, (max-width: 1560px) 51.5vw, 800px',
+		'slab'    => '(max-width: 760px) 25vw, (max-width: 1050px) 12vw, 80px',
+		'sample'  => '(max-width: 760px) 100vw, (max-width: 1050px) 40.6vw, (max-width: 1560px) 47.9vw, 750px',
+		'grain'   => '(max-width: 760px) 44px, 52px',
 		'card'    => '(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px',
 	);
 }

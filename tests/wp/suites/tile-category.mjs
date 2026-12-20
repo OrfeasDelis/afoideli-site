@@ -15,7 +15,9 @@ export default async function tileCategory({ base, check, wp, importAll, read, w
     const page = await get(`${prefix}/collections/${slug}/`);
     const islands = JSON.parse(page.html.match(/id="afoideli-islands">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
     const models = (islands.SaveToggle ?? []).map(({ item }) => item);
-    check(`${prefix}/Lunaris: browse without collection context or duplicate notes`, page.status === 200 && islands.LiveEnquiryForm?.[0]?.context?.length === 0 && !/site-enquiry__about|ad-chiprow|tc-notes|tc-advice|tc-summary|data-request="collection"/.test(page.html));
+    check(`${prefix}/Lunaris: browse without collection context or duplicate notes`, page.status === 200 && islands.LiveEnquiryForm?.[0]?.context?.length === 0 && !/site-enquiry__about|ad-chiprow|tc-notes|tc-advice|tc-summary/.test(page.html)
+      // v2 (D-180): one question about the collection, in the page links only, as page context; never a collection action.
+      && (page.html.match(/data-request="collection"/g) || []).length === 1 && /<a class="ask-collection" href="#enquiry" data-request="collection">/.test(page.html));
     check(`${prefix}/Lunaris: keep specific article and sample actions`, page.html.includes('value="CSALUNWK12"') && page.html.includes('data-article-status role="status"') && page.html.includes('data-request="tile"') && page.html.includes("tc-save"));
     check(`${prefix}/Lunaris: save the mosaic and decor, never a trim or whole collection`, models.every(({ kind }) => kind === "model") && ["mosaico", "lunaris-deco"].every((suffix) => models.some(({ id }) => id === slug + "-" + suffix)) && !/gradone|battiscopa/i.test(page.html));
     for (const [product, parent] of [[slug + "-ang-gradone-120-dx", slug], ["florim-sensiterre-step", "florim-sensiterre"]]) {

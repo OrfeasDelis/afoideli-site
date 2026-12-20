@@ -71,9 +71,11 @@ export async function checkSelectionFlow(page, prefix) {
   assert.doesNotMatch(await octo.locator("h4 a").getAttribute("href"), /[?&]fin=/);
   assert.deepEqual(await checkCardPhoto(photo, "zox5760-x.webp"), original);
 
-  // The chosen Kry article has its own photo. Its saved colour chip uses the white swatch.
+  // The chosen Kry article has its own photo. Its saved colour chip uses the white swatch. In v2 (D-180) the size rows
+  // are those of the chosen surface: the Kry surface is chosen first.
   await page.goto(prefix + "/collections/ceramica-sant-agostino-lunaris/", { waitUntil: "domcontentloaded" });
   const range = page.locator(".tc-range.is-ready");
+  await range.locator('.finish-picker label:has(input[name="surface"][value="kry"])').click();
   await range.locator('label:has(input[name="article"][value="CSALUNWK12"])').click();
   const sample = await range.locator(".tc-slab:has(input:checked) img").evaluate(img => img.src);
   const article = await range.locator('input[name="article"]:checked').getAttribute("data-picture");
