@@ -10,7 +10,7 @@ family's: the tap product sheet is designed later (D-040), and each model links 
 | Records | Collection records with `category: taps` (6 on 14 December 2026: Fantini Nostromo, Fima Slide, Fima Snap, Treemme Aurelia, Zucchetti Octo X, Zucchetti Veloce, all `status: review`), and, as its models, the product records whose `collection` is one of them (225: 42, 59, 29, 12, 31, 52) |
 | Pilot | Fantini Nostromo, `fantini-nostromo` |
 | Specification | `docs/design/pages/TAP_COLLECTION.md` |
-| Approved | The design: GPT's proposal, pull request #17, merged on the owner's instruction on 14 December 2026; his words, "I need the product merge from the gpt suggestion for the single tile product, and the faucets from the gpt as well merged" (D-040). The build: pull request #24, merged by the owner on 14 December 2026 at 21:09 Athens time, merge commit `3efedc3`; his words, "merged" (D-058) |
+| Approved | The design: GPT's proposal, pull request #17, merged on the owner's instruction on 14 December 2026; his words, "I need the product merge from the gpt suggestion for the single tile product, and the faucets from the gpt as well merged" (D-040). The build: pull request #24, merged by the owner on 14 December 2026 at 21:09 Athens time, merge commit `3efedc3`; his words, "merged" (D-058). Redesigned in v2: the design, pull request #109, merged 20 December 2026; built in pull request #112 with his three answers of D-182 and, on seeing it, without the finish study (D-183); his approval of that build is recorded after his merge |
 
 **What rests on his merge, not on his words.** Pull request #24 left these points to him, and the specification says
 that the build does what it describes until he decides. He merged it without answering them, so his merge approved
@@ -123,6 +123,25 @@ lists as page content. Also, for this family: a finish read out of a photograph'
 only), and a model given the collection's whole palette where the maker does not list the finish for it.
 
 ## 2. How the page is laid out
+
+**v2 (D-182, D-183).** The layout below is the v2 design of pull request #109, without its finish study (D-183). Where an update further down (D-122 to D-125)
+or the sections' table of v1 says otherwise, v2 holds:
+
+| Order | Section | Shows when | When it does not show | On a phone | On a wide screen |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Trail: Αρχική / the category / the name | Always | – | One line, wrapping | The same |
+| 2 | Opener: the maker's link and the one `h1`, the photographs (the room first), the summary, the material and the finish count, «Δείτε τα μοντέλα» | Always | No photograph: the placeholder. One: no counter. No model: no jump | Name, photograph, text | Name and text 36%, photograph beside them |
+| 3 | Page links, in the flow | Two or more sections | Left out | Wrapping row | One row |
+| 4 | Models (`#products`): the count; the finishes (`#finishes`), a small row of samples, «Όλα» and each with its mark, which shows every model in the chosen finish (D-183); the finder (code, type, mounting, projection, clear); the groups of D-051, each card a link (picture, type and mark, reference, projection), its finish count opening the details dialog and its own save | At least one model | Left out with its link | Two cards across; later groups two across | Four across; a later group of two takes two columns |
+| 5 | Details and files (`#documents`): the facts in the open, a technical table where the record has one, each file with its request | Facts, a table or a file | Left out with its link | Stacked | One column, at most 62 rem |
+| 6 | Request band (`#enquiry`) | Always | – | The theme's | The theme's |
+
+The finishes' row: samples of 32 px with their marks; without a model that lists a finish of the collection, the row
+is a preview with nothing to choose. The standalone «Showrooms» block is gone (the frame's showrooms section follows the band). The model's details dialog
+(`#quick`) holds its picture, type, mark, facts, its own finishes, the code and built-in part, «Ζητήστε πληροφορίες»,
+«Στο moodboard» and «Αντιγραφή». A card in a chosen finish shows that finish's photograph only where the record holds
+it, else its own photograph with «Στη φωτογραφία · …» in the HTML (D-052). Without script every model, finish and code
+is in the HTML, in each card's disclosure.
 
 **Product choices (D-125).** Keep the collection and finish controls for browsing. Save or enquire from a specific model with its chosen
 finish. Keep file requests and the general form available without a collection attachment or “About” chips.
@@ -308,9 +327,8 @@ measured in Chrome at 390, 768 and 1440 px on `/collections/zucchetti-veloce/` o
 
 | Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
 | --- | --- | --- |
-| The gallery's photograph (`.nt-photo`) | 390 / 384 / 840 | `(max-width: 760px) 100vw, (max-width: 1050px) 50vw, (max-width: 1560px) 58.4vw, 910px` |
-| A thumbnail (`.nt-thumbs`) | 36 / 36 / 36 | `36px` |
-| A finish's disc (`.nt-disc`), a swatch | 41 / 42 / 64 | `64px` |
+| The gallery's photograph (`.s-view`), v2 | 390 / 407 / 776 | `(max-width: 760px) 100vw, (max-width: 1560px) 54vw, 840px` |
+| A finish's disc (`.no-finishes`), a swatch, D-183 | 32 / 32 / 32 | `36px` |
 | A model's card | 172 / 356 / 306 | `(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1542px) 21.4vw, 330px` |
 
 The page has no preload of a picture, as before. The viewer, a model's quick view and the finish's picture in the dialog show the picture itself.
@@ -327,12 +345,22 @@ The page type's budgets (`config/budgets.json`, `collection`): 300,000 B of HTML
 | `/collections/zucchetti-veloce/` | 361,780 B, 22,329 B gzip, 122 queries, 56 that read a record |
 | `/collections/zucchetti-octo-x/` | 147,629 B, 14,769 B gzip, 80 queries, 35 that read a record |
 
+v2 (D-182), 20 December 2026, the catalogue of that day, five runs, on a local MariaDB site:
+
+| Page | `main` at `95b1490` | v2 |
+| --- | --- | --- |
+| `/collections/fantini-nostromo/` | 268,072 B, 22,525 B gzip, 102 queries, 46 that read a record | 257,604 B, 22,757 B gzip, 102, 46 |
+| `/en/collections/fantini-nostromo/` | 253,794 B, 20,598 B gzip, 102, 46 | 238,689 B, 20,766 B gzip, 102, 46 |
+| `/collections/zucchetti-veloce/` | 432,435 B, 26,782 B gzip, 122, 56 | 397,448 B, 25,883 B gzip, 122, 56 |
+| `/collections/treemme-aurelia/` | 91,395 B, 13,818 B gzip, 42, 16 | 83,010 B, 13,188 B gzip, 42, 16 |
+
 Where a number is over its budget, the page is as it was built; it is the follow-up named above, not a new exception.
 
 | Test | Holds |
 | --- | --- |
 | `tests/wp/corpus.mjs` | Every page of the family, in both languages and with the queries its address accepts, against a capture: a change that must not change a page is proved by it (D-115) |
 | `tests/content/integrity.test.ts` | The records the page reads hold their references |
+| `tests/wp/suites/tap-collection.mjs` | v2 (D-182, D-183): the pilot's server HTML in both languages (no finish study, the finishes' row inside the models, E013B's codes, every model and finish row, the finder's keys, the saves, the files, the head), every tap collection in both languages, the budgets |
 
 ## Changing this lock
 

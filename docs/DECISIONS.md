@@ -9,6 +9,56 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-183 · 2026-12-20 · No finish study on the tap collection: a small row of finishes inside the models
+
+**Decided by the owner**, on seeing the build of D-182 (pull request #112, before merging it): "I dont like the finishes
+section. It shouldnt be there when you open the collection page. Picking the finishes when inside the collection, and
+a small preview of them would suffice".
+
+1. **The finish study is gone** (D-182's section 4 of the layout): no featured model's large picture, codes and actions
+   between the opener and the models.
+2. **The finishes are a small row of samples at the head of the models** (`#finishes`, inside `#products`): «Όλα» and
+   each finish with its mark. Choosing one shows every model that has it in that finish, with its code, its photograph
+   where the record holds one, its link (`?fin=`) and its save, as the finder's finish did (D-052, D-124); it replaces
+   the finder's finish select and keeps its key `fin`.
+3. **`featured` is withdrawn** (D-182, 2): it served the study only. No schema, sidecar, digest or record change remains;
+   the models keep the order of D-051.
+4. «Add to board» stays in the model's details dialog, on the Moodboards selection route (D-182, 4). The opener's jump
+   now goes to the models.
+5. The rest of D-182 stands: the photographs with fallbacks, the two Nostromo Small references in the grid, the opener's
+   credit. The lock is pinned on this entry.
+
+## D-182 · 2026-12-20 · The tap collection is rebuilt from its v2 design, with a featured model chosen by Afoi Deli
+
+**Decided by the owner.** He merged the v2 design of the tap collection, pull request #109 (Fantini Nostromo), on 20
+December 2026, and his brief for the seven merged v2 collection designs asks for each to be built in turn ("Tiles first,
+then faucets"; "Apply this same cycle to every family"). After the tile collection's lock (D-181) the build session
+asked him three questions; his answers:
+
+- The finish study's photographs: "Build now with fallbacks (Recommended)": the records hold only E013B's Chrome photo;
+  the other ten finish photographs and the new room scenes come in a separate data pull request once he uploads them
+  from his computer. Until then a finish shows its own sample, never another finish's photograph.
+- The model and finish the study opens on: "Editorial choice in sidecar (Recommended)": a new Afoi Deli field names
+  them; Nostromo gets E013B in Matt British Gold PVD.
+- 5002T904W and 5002G995, which Fantini's data sheets list under Nostromo Small: "Keep them in the grid": all 42 stay in
+  the finder until Fantini answers; the proposal's separate note is not built.
+
+1. **A merged proposal for a locked family is his decision to change its lock** (`CLAUDE.md`, "Who decides", 3): the
+   changes are the proposal's notes' section 7, within his three answers above.
+2. **`featured`** (`lib/content/schemas/records.ts`): `{ product, finish }` on a collection record, Afoi Deli's choice;
+   the sidecar's `featured` writes it (`scripts/lib/digest`); integrity rule 2 holds that the product is one of the
+   collection's and the finish one of the product's. Optional, so `schema/VERSION` stays 4. Nostromo's record, which no
+   sidecar in this repository makes (it came from the Next.js pipeline), holds it directly. A collection without it
+   shows its finishes as a list, with nothing to choose.
+3. **The designer credit**: the opener names no designer; each model keeps its own (Davide Mercatali), as before
+   (the proposal's "Needs a field", 3). The collection's `keyFacts` credit is not changed until Fantini's credit is
+   reconciled.
+4. **Add to board** is the page's own action, on the Moodboards selection route (D-160) for the chosen model and finish;
+   the boards' store and the route's settings are given to this family by `inc/tap-collection.php` itself, so no file
+   of the Moodboards lock changes.
+5. **The build is one pull request**, `tap-collection-v2-build`, pinned under this entry; his approval of it gets its
+   own entry after his merge. Nothing is deployed.
+
 ## D-181 · 2026-12-20 · The tile collection v2 is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the tile collection v2, pull request #110, on 20 December 2026 at

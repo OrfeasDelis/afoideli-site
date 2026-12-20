@@ -1,5 +1,38 @@
 # Tap collection page
 
+## v2 (D-182, D-183): the redesign of pull request #109
+
+The owner merged GPT's v2 design of this family, pull request #109 (Fantini Nostromo), answered three questions for its
+build (D-182), and, on seeing it, had the finish study taken out (D-183). **This section holds over every section below
+where they differ.** The approved design is `docs/design/proposals/tap-collection/`; the lock's part 2 holds the layout
+as built.
+
+### Field map, v2
+
+| Field | Outcome | Where it comes from |
+| --- | --- | --- |
+| The finishes' row | Exists | The collection's `colours[]` (name, swatch) and the marks of D-052 |
+| A model in a chosen finish: code, photograph, link | Exists | Its product's `finishes[]` (`note`, `image`), as before |
+| The model's short mark (E013B, 1804F) | Derived | The last part of its finish codes, where every code prints three parts with the same last part; else the reference |
+| The opener's facts line | Exists, derived | The collection's `keyFacts` «Material», and the count of its finishes |
+| The new room scenes, captions and linked installation photographs | Unknown here | In the owner's archive; a data pull request with their rights, captions and links. Until then the record's own photographs, the room first |
+| The two Nostromo Small references | Not built | The owner chose to keep them in the grid until Fantini answers (D-182) |
+
+No new field: `featured` of D-182 was withdrawn with the study (D-183).
+
+### Decided by the build, for the owner
+
+- The finishes' row: 32 px samples with their marks, «Όλα» first, the chosen finish's name beside the row's label.
+- A later model group of two or more takes two columns (Nostromo's «Άλλα είδη» holds E895 and G995).
+- The card's photograph caption («Στη φωτογραφία · Chrome») stays in the HTML, hidden, as the proposal draws it.
+- The model dialog keeps request, board and copy; the save stays on the card (product-only Save).
+- The shared request band keeps its heading «Το αίτημά σας»: the proposal's «Να το δούμε μαζί;» is the frame's
+  band, another lock's scope.
+
+### Tests that stand for the family, v2
+
+`tests/wp/suites/tap-collection.mjs`, and `tests/browser/selection-flow.mjs` adapted to the v2 markup.
+
 ## Product choices (D-125)
 
 Keep the collection and finish controls for browsing. Save or enquire from a specific model with its chosen

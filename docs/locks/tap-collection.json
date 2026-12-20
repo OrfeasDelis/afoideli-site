@@ -2,9 +2,9 @@
   "id": "tap-collection",
   "title": "Tap collection page",
   "state": "locked",
-  "version": 9,
+  "version": 11,
   "lockedOn": "2026-12-14",
-  "decision": "D-126",
+  "decision": "D-183",
   "specification": "docs/design/pages/TAP_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -156,29 +156,32 @@
     "type": "collection",
     "initial": [
       "the head tags and structured data",
-      "the trail, the heading, the maker and the save +",
-      "the gallery and the facts",
-      "the finishes",
+      "the trail, the maker and the heading",
+      "the photographs, the summary and the facts line",
+      "the page links",
       "every model of the collection, grouped by use, each read from its record, with its finishes and codes",
-      "the filters over those models",
+      "the finishes' row and the finder over those models",
       "the files and the request band"
     ],
-    "onDemand": [],
+    "onDemand": [
+      "the Moodboards selection route, when the visitor adds a model in a finish to a board from its details"
+    ],
     "tests": [
       "tests/wp/corpus.mjs",
       "tests/content/integrity.test.ts",
       "tests/browser/shortlist.mjs",
       "tests/browser/enquiries.mjs",
-      "tests/browser/selection-flow.mjs"
+      "tests/browser/selection-flow.mjs",
+      "tests/wp/suites/tap-collection.mjs"
     ]
   },
   "pins": {
-    "docs/locks/tap-collection.md": "6c44ebfcbfb1348e5a3d2a0304625ff59c4c08a1e2c59cd839995100151deea1",
-    "docs/design/pages/TAP_COLLECTION.md": "47d76474e3c89584623438b0e4797f8218c28c85f9cb8ff4e753b8e8eb2a0181",
-    "web/wp-content/themes/afoideli/inc/tap-collection.php": "cbfab47164a8c4770ce074a5773007bda2cdc8b9f6047144d37a1bc26acd2d2c",
-    "web/wp-content/themes/afoideli/views/tap-collection.php": "82715ee0a194ada111d881d332d6eae5c0c21a09fe1f9309fe44947eb0739efd",
-    "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "6da1b4d3ab1e9d7d4438f8c66b8a100ff12223a484f2aa98ca5478b5f5eec4c5",
-    "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "bfef30f175edcf7ef92e705b6204933989d48c4b96471ec8eb26a9c86d357e5c"
+    "docs/locks/tap-collection.md": "3947936cb5b842debc3c33d202371f237d53f01026a4e71e398b669b43a0ac5d",
+    "docs/design/pages/TAP_COLLECTION.md": "cc62f8cbcecd1687b4dc9da7936a9d94066d4368d7fa00fbce1e625c273c5264",
+    "web/wp-content/themes/afoideli/inc/tap-collection.php": "35608046dcc5d7c6d2faf2aa8e1178a6f091ba8710933e02379c95399ba43b81",
+    "web/wp-content/themes/afoideli/views/tap-collection.php": "b05c98ff80b327792e3977c330f0b53cd4fbbdbd5d236e9d3de3af8d9e6d5390",
+    "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "56058130742d00fd5091ef3283ef7ea2f1a368a6f2fd8ea54c0f82a20d122891",
+    "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "833708f8350ddf3adef3a9195b5403be9220327c1d64ab10c0b93ce28a0f9110"
   },
   "history": [
     {
@@ -234,6 +237,18 @@
       "date": "2026-12-19",
       "decision": "D-126",
       "note": "Switch and restore responsive tap finish photos, keeping original files in quick view"
+    },
+    {
+      "version": 10,
+      "date": "2026-12-20",
+      "decision": "D-182",
+      "note": "v2 build of pull request #109: opener with the room first, page links in the flow, the finish study on the featured model (new editorial field featured), the finder and cards of the proposal, details and files in the open, Add to board on the Moodboards selection route; awaiting the owner's approval of the build"
+    },
+    {
+      "version": 11,
+      "date": "2026-12-20",
+      "decision": "D-183",
+      "note": "the owner on seeing #112: no finish study when the page opens; the finishes are a small row of samples at the head of the models; featured withdrawn"
     }
   ]
 }
