@@ -7,6 +7,39 @@ What `docs/STATE.md` said before, moved here unchanged so that the state every s
 
 Newest first. Each ends by pointing to the one below it.
 
+Updated 2026-12-20 at 17:05 Athens time, on the branch `docs/v2-state-final`, by the coordinator of the v2 round the owner
+briefed on 19 December ("I have chosen the design in PR #76 as the new foundation for our website… Call the existing
+WordPress baseline v1 and the new site v2"): **v2 is built on the integration branch `release/v2`; `main` is still
+v1 plus #74 and the design #76, and nothing is deployed.** v1 is `main` at `975d2ed` (branch `archive/v1`; the
+annotated tag `v1` is the owner's to push: the session's connection refuses tag pushes; `docs/v1-archive.md`). Merged
+by the owner into `release/v2`, each built by an Opus worker and reviewed by an independent one: #82 (D-150, the
+search check), #80 and #88 (the brand directory, lock `brands`, D-130, D-170), #84 (D-131, the v2 frame: header,
+sliding menu with Category and Feel, footer, Manrope, the paper and ink tokens), #85 (D-136, the v2 home: a
+full-viewport opener with «Είδη Υγιεινής» first, the families, the company section, the rolling brand ribbon), #83,
+#86 and #90 (the Moodboards index every import derives, the page `/moodboards/` and its board editor, lock
+`moodboards`, D-140 to D-149, D-160, D-176), #89 and #91 (the brand profiles, lock `brand`, D-171, D-177), #87 and #92
+(«Add to board» from the tile, tap and sanitary product pages and from a brand's collection previews, D-161 to
+D-165), and #81 (`docs/v1-archive.md` and the tools of `tests/v2/`). Checked on `release/v2` at `cfe051f` by the
+verification worker, on a disposable SQLite site with free Polylang: `npm run check` (14 locks, 1,551 tests, 132 PHP
+tests, the Moodboards check), `php -l`, import twice (1,053 created, then 0 and 0), `wp afd verify`, `wp afd listing
+status`, `wp afd moodboards verify`, `npm run test:wp` (701 checks, 0 failed), the crawl without script against the
+fixtures of `tests/v2/fixtures/` (no address lost, 414 redirects pass, no canonical, hreflang, robots or JSON-LD
+changed), the owner's named cases of his brief's section 6, axe on 19 pages, `scripts/perf/measure.mjs` (no page newly
+over a budget) and a rehearsed rollback that kept a page, an upload and two enquiries made after promotion. GitHub's
+checks, on MariaDB, passed on every merged pull request. **Not run:** MariaDB locally, Polylang Pro, a host, a
+phone, Safari, Firefox, a screen reader, a structured-data validator, a real upload. Merged after that pass: #93 (the rollback target corrected in `docs/v1-archive.md`) and #94 (D-166: by the owner's
+"Yes" of 20 December, every collection outside the tiles category opens on its collection photograph on a board;
+`moodboards` at version 4). and #95 (D-137: `tests/browser/phone-filter.mjs` waits for each scroll's event; it failed in some full runs through
+its own timing, the page is unchanged). Measured for D-137 by the worker that fixed it and left as found: layout
+shift of 0.16 to 0.20 on the SensiTerre Cubo and Nostromo product pages at 1440 px, which it measured the same on a
+v1 site. **The final verification, on `release/v2` at `c51d0cf`** (the same SQLite site method): `npm run check`
+(14 locks, 1,551 tests, 133 PHP tests), import twice (0 and 0), `wp afd verify`, `npm run test:wp` (723 checks,
+0 failed), the ten browser tests three times each (30 of 30), the crawl (2,315 addresses, no difference from the
+pass at `cfe051f` or from the fixtures), all 32 collections outside tiles on their photograph in both languages, axe
+and the budgets unchanged; GitHub's checks passed on #97 at that commit. **Nothing is open on `release/v2`.** Next:
+the owner merges the promotion pull request #97 (`release/v2` into `main`); the session verifies the resulting
+commit; the tag `v2` goes on it. The paragraph before this one is in `docs/state/history.md`.
+
 Updated 2026-12-19 at 12:22 Athens time, on the branch `responsive-pictures`, by the coordinator of the round the owner
 briefed on 18 December ("Three pieces, chosen from the audit of 17 December 2026: 1. The frame (header, menu, footer)
 drawn from the records, not the pack. 2. The home page drawn from the records, not the pack. 3. Responsive pictures"):
