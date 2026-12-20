@@ -1,0 +1,92 @@
+{
+  "id": "moodboards",
+  "title": "Moodboards",
+  "state": "locked",
+  "version": 4,
+  "lockedOn": "2026-12-20",
+  "decision": "D-166",
+  "specification": "docs/design/pages/MOODBOARDS.md",
+  "records": null,
+  "layout": {
+    "files": [
+      "web/wp-content/plugins/afoideli-core/inc/moodboards/derive.php",
+      "web/wp-content/plugins/afoideli-core/inc/moodboards.php",
+      "web/wp-content/themes/afoideli/inc/moodboards.php",
+      "web/wp-content/themes/afoideli/views/moodboards.php",
+      "web/wp-content/themes/afoideli/assets/css/moodboards.css",
+      "web/wp-content/themes/afoideli/assets/js/moodboards.js",
+      "web/wp-content/themes/afoideli/assets/js/moodboards-store.js",
+      "web/wp-content/plugins/afoideli-core/inc/moodboards/selection.php",
+      "web/wp-content/themes/afoideli/assets/js/moodboards-add.js",
+      "web/wp-content/themes/afoideli/assets/css/moodboards-add.css"
+    ],
+    "slots": []
+  },
+  "fields": [],
+  "collect": [],
+  "publish": {
+    "requires": []
+  },
+  "page": {
+    "type": "list",
+    "initial": [
+      "the H1 «Moodboards» and its explanation",
+      "the catalogue: the count, a plain form (text, category, maker) with the index's choices, its first 24 collection cards as plain links (config/budgets.json, batch), a plain link to the next page",
+      "no board: the boards live in the visitor's browser only"
+    ],
+    "onDemand": [
+      "the picker's entries: GET /wp-json/afd/v1/moodboards, 24 a page, 48 at most",
+      "a collection's choices and its labelled photograph: GET /wp-json/afd/v1/moodboards/<collection>, 24 a page",
+      "the saved choices of both boards, asked again in the page's language: GET /wp-json/afd/v1/moodboards/choices, 50 at a time",
+      "on a tile product sheet, a tile collection, a tap or a sanitary product: «Add to board» asks GET /wp-json/afd/v1/moodboards/selection for the page's current choice when the visitor opens it"
+    ],
+    "tests": [
+      "tests/php/moodboards.test.php",
+      "tests/php/moodboards-page.test.php",
+      "tests/wp/suites/moodboards.mjs",
+      "tests/browser/moodboards.mjs",
+      "tests/browser/moodboards-add.mjs",
+      "tests/browser/moodboards-brand.mjs"
+    ]
+  },
+  "pins": {
+    "docs/locks/moodboards.md": "39b11ee46332c5fa52715e72c1c86b105b293c7552c7a0fc4c745e5d0cf85169",
+    "docs/design/pages/MOODBOARDS.md": "f15369f018e54d845d399b8760c0b3b303bd435d267068763faef69300eb4282",
+    "web/wp-content/plugins/afoideli-core/inc/moodboards/derive.php": "dac00910399039ca6fb84d999df5d6ba83f4176ccc5003f07bb2859a995c90df",
+    "web/wp-content/plugins/afoideli-core/inc/moodboards.php": "dee1a4c990ebf35df43a8d8aa710c122f48503a9bcb48b2079c8e6291eedd3fa",
+    "web/wp-content/themes/afoideli/inc/moodboards.php": "d57f5b3f5f129760c380b52ac9882c3bc4ebda953eeff363201a7fc5e8cccf0c",
+    "web/wp-content/themes/afoideli/views/moodboards.php": "b25b0c960f78c09ab1048cbf196174aad2ac30614551469b36038860207735d7",
+    "web/wp-content/themes/afoideli/assets/css/moodboards.css": "005904b7b4ade17085104d47cf32914cf17eeab5da01fb1e438790ec980b2ae6",
+    "web/wp-content/themes/afoideli/assets/js/moodboards.js": "64b9c1aeee548c2059f4c583546860b73ffb20511b077fe98865aa779bc93491",
+    "web/wp-content/themes/afoideli/assets/js/moodboards-store.js": "2948ee7ac5a2a455037216dee8832bc8d6ae7fd2b586eb88ad03366bc6a5efc2",
+    "web/wp-content/plugins/afoideli-core/inc/moodboards/selection.php": "2ee7997b1832f21212af2909825b716790b665fa8802d8a209ddf24d1fdf6255",
+    "web/wp-content/themes/afoideli/assets/js/moodboards-add.js": "caa5658ce9c7807ae3c9f7d41e84c07e3a3b8af1f4fbbf7ae1bac0ef0f5608b3",
+    "web/wp-content/themes/afoideli/assets/css/moodboards-add.css": "0a8e18b9355bafe93449d5f5874779403a0ac07ea9206f0c79ca0f6a32b4fd66"
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-20",
+      "decision": "D-176",
+      "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-20",
+      "decision": "D-161",
+      "note": "Add to board from the product pages (#87): the selection route, its script and sheet, and the sanitary verdict of D-164"
+    },
+    {
+      "version": 3,
+      "date": "2026-12-20",
+      "decision": "D-165",
+      "note": "Add to board from a maker's collection previews: the preview route, the card and room action, the brand browser test"
+    },
+    {
+      "version": 4,
+      "date": "2026-12-20",
+      "decision": "D-166",
+      "note": "An entry's default choice: the field tile for tiles, the collection photograph for every other collection (rule revision 7)"
+    }
+  ]
+}

@@ -181,6 +181,8 @@ class Afoideli_CLI {
 		$search_failed = $dry_run ? false : $this->build_search();
 		// So does the frame's prepared data (D-119): the header's menu, the footer and the enquiry contacts.
 		$frame_failed = $dry_run ? false : $this->build_frame();
+		// And the Moodboards index (D-140): one entry for every collection shown under a brand, by the same rule.
+		$moodboards_failed = $dry_run ? false : $this->build_moodboards();
 		if ( $stats['failed'] > 0 ) {
 			WP_CLI::error( $line );
 		}
@@ -192,6 +194,9 @@ class Afoideli_CLI {
 		}
 		if ( $frame_failed ) {
 			WP_CLI::error( $line . ' The frame was not prepared: the menu and the footer show the site as it was before this import.' );
+		}
+		if ( $moodboards_failed ) {
+			WP_CLI::error( $line . ' The Moodboards index was not built: the boards find the catalogue as it was before this import.' );
 		}
 		WP_CLI::success( $line );
 	}
@@ -248,6 +253,138 @@ class Afoideli_CLI {
 			do_action( 'afoideli_frame_published' );
 		}
 		return $builder->failed;
+	}
+
+	/**
+	 * Builds the Moodboards index and prints what happened; asks the caches to empty when a build was published.
+	 *
+	 * @param bool $force Build even when nothing changed.
+	 * @return bool Whether the build failed.
+	 */
+	private function build_moodboards( bool $force = false ): bool {
+		$builder = new Afoideli_Moodboards_Builder();
+		$builder->run( $force );
+		foreach ( $builder->log as $entry ) {
+			WP_CLI::log( 'Moodboards: ' . $entry );
+		}
+		if ( $builder->published ) {
+			$asked = afoideli_listing_purge( array( 'moodboards' ) );
+			/**
+			 * Fires when a build of the Moodboards index was published: the entries it added, changed and removed.
+			 *
+			 * @param array $changes added, changed, removed: collection ids.
+			 */
+			do_action( 'afoideli_moodboards_published', $builder->changes );
+			WP_CLI::log( 'Moodboards: caches asked to empty: ' . implode( ', ', $asked ) . '.' );
+		}
+		return $builder->failed;
+	}
+
+	/**
+	 * The Moodboards index: one entry for every collection shown under a brand, in each language, with its visual
+	 * choices (D-140, docs/moodboards.md).
+	 *
+	 * `wp afd import` and `wp afd retire` build it. `build` builds it on its own; `status` says where it stands and
+	 * counts it; `verify` compares it with the collections WordPress shows under a brand and reports, per language,
+	 * missing and duplicate ids, unmapped variants and photo-only collections: it fails on an omission or a duplicate.
+	 *
+	 * ## OPTIONS
+	 *
+	 * <action>
+	 * : build, status or verify.
+	 *
+	 * [--force]
+	 * : Build even when the records, the published pages and the categories have not changed.
+	 *
+	 * [--list]
+	 * : Name every id the report counts.
+	 *
+	 * [--format=<format>]
+	 * : table (default) or json, for verify.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp afd moodboards status
+	 *     wp afd moodboards verify --list
+	 *     wp afd moodboards build --force
+	 *
+	 * @when after_wp_load
+	 */
+	public function moodboards( $args, $assoc ) {
+		$action = (string) ( $args[0] ?? 'status' );
+		if ( 'build' === $action ) {
+			if ( $this->build_moodboards( ! empty( $assoc['force'] ) ) ) {
+				WP_CLI::error( 'The Moodboards index was not built. It keeps its last published build.' );
+			}
+			WP_CLI::success( 'The Moodboards index is current.' );
+			return;
+		}
+		$builder = new Afoideli_Moodboards_Builder();
+		if ( 'status' === $action ) {
+			$state  = afoideli_moodboards_state();
+			$status = $builder->status();
+			$rows   = array();
+			foreach ( (array) ( $state['report'] ?? array() ) as $lang => $counts ) {
+				$rows[] = array(
+					'lang'          => $lang,
+					'build'         => (int) ( $state['build'] ?? 0 ),
+					'entries'       => (int) ( $counts['entries'] ?? 0 ),
+					'choices'       => (int) ( $counts['choices'] ?? 0 ),
+					'exact'         => (int) ( $counts['exact'] ?? 0 ),
+					'photo only'    => count( (array) ( $counts['photo_only'] ?? array() ) ),
+					'default without photo' => count( (array) ( $counts['default_no_photo'] ?? array() ) ),
+					'unmapped'      => count( (array) ( $counts['unmapped'] ?? array() ) ),
+					'renamed'       => count( (array) ( $counts['renamed'] ?? array() ) ),
+					'built at'      => (string) ( $state['built_at'] ?? '' ),
+					'state'         => $status,
+				);
+			}
+			if ( array() !== $rows ) {
+				\WP_CLI\Utils\format_items( 'table', $rows, array_keys( $rows[0] ) );
+			}
+			if ( 'current' !== $status ) {
+				WP_CLI::error( "The Moodboards index is {$status}: run wp afd moodboards build." );
+			}
+			WP_CLI::success( 'The Moodboards index is current.' );
+			return;
+		}
+		if ( 'verify' !== $action ) {
+			WP_CLI::error( 'The action is build, status or verify.' );
+		}
+		$report = $builder->verify();
+		if ( 'json' === ( $assoc['format'] ?? '' ) ) {
+			WP_CLI::line( (string) wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );
+		} else {
+			$list = static function ( array $ids ) use ( $assoc ): string {
+				if ( array() === $ids ) {
+					return 'none';
+				}
+				return count( $ids ) . ( ! empty( $assoc['list'] ) || count( $ids ) <= 12 ? ' (' . implode( ', ', $ids ) . ')' : ' (--list names them)' );
+			};
+			foreach ( $report as $lang => $r ) {
+				WP_CLI::log( "{$lang}: {$r['entries']} entries for {$r['shown']} collections shown under a brand; {$r['choices']} visual choices, {$r['exact']} exact configurations." );
+				WP_CLI::log( '  missing ids: ' . $list( $r['missing'] ) );
+				WP_CLI::log( '  duplicate ids: ' . $list( $r['duplicates'] ) );
+				WP_CLI::log( '  ids not shown under a brand: ' . $list( $r['extra'] ) );
+				WP_CLI::log( '  entries at a redirected address: ' . $list( $r['aliases'] ) );
+				WP_CLI::log( '  broken: ' . ( array() === $r['broken'] ? 'none' : implode( '; ', $r['broken'] ) ) );
+				WP_CLI::log( '  against the brand directory: ' . ( null === $r['directory'] ? 'not on this site' : ( array() === $r['directory'] ? 'the same brand and collection ids' : implode( '; ', $r['directory'] ) ) ) );
+				WP_CLI::log( '  photo-only collections: ' . $list( $r['photo_only'] ) );
+				WP_CLI::log( '  collections without a photograph: ' . $list( $r['missing_photo'] ) );
+				WP_CLI::log( '  collections other than tiles that open on a choice, for want of a photograph (D-166): ' . $list( $r['default_no_photo'] ) );
+				WP_CLI::log( '  unmapped variants: ' . $list( $r['unmapped'] ) );
+				WP_CLI::log( '  special pieces left out: ' . $list( $r['special'] ) );
+				WP_CLI::log( '  finishes named only by a size or a code, shown by a recorded name: ' . $list( $r['renamed'] ) );
+			}
+		}
+		$bad = array_filter( $report, static fn( $r ) => array() !== $r['missing'] || array() !== $r['duplicates'] || array() !== $r['extra'] || array() !== $r['aliases'] || array() !== $r['broken'] || ( is_array( $r['directory'] ) && array() !== $r['directory'] ) );
+		if ( array() !== $bad ) {
+			WP_CLI::error( 'The Moodboards index does not match the collections shown under a brand in ' . implode( ', ', array_keys( $bad ) ) . '.' );
+		}
+		if ( 'current' !== $builder->status() ) {
+			WP_CLI::error( 'The Moodboards index is ' . $builder->status() . ': run wp afd moodboards build.' );
+		}
+		WP_CLI::success( 'One Moodboards entry for every collection shown under a brand, in each language.' );
 	}
 
 	/**
@@ -605,6 +742,7 @@ class Afoideli_CLI {
 		$listings_failed = $this->build_listings();
 		$search_failed   = $this->build_search();
 		$frame_failed    = $this->build_frame();
+		$boards_failed   = $this->build_moodboards();
 		if ( $done < $total ) {
 			WP_CLI::error( "{$done} of {$total} record(s) retired." );
 		}
@@ -616,6 +754,9 @@ class Afoideli_CLI {
 		}
 		if ( $frame_failed ) {
 			WP_CLI::error( "{$done} record(s) retired. The frame was not prepared and may still list them: run wp afd frame build." );
+		}
+		if ( $boards_failed ) {
+			WP_CLI::error( "{$done} record(s) retired. The Moodboards index was not built and still offers them: run wp afd moodboards build." );
 		}
 		WP_CLI::success( "{$done} record(s) retired. Give each address a redirect in content/site/redirects.json, then run wp afd verify." );
 	}

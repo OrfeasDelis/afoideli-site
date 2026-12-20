@@ -1,7 +1,7 @@
 // content/site/navigation.json's `home` (D-120): the home page's rules, carried from the Node site's code. Its schema
 // holds the shape; the integrity pass holds every category it names (rule `home`); this test holds its pictures to the
 // files under public/ (which the theme's assets/img/ equals, D-117) and its words to the theme's messages.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
@@ -39,8 +39,12 @@ describe("the home's rules in navigation.json", () => {
 
   it("names pictures that are files under public/, of the size it records", async () => {
     const parsed = HomeNavigationSchema.parse(own);
+    // A store picture (/media/…) is not a file of the theme: the integrity pass holds it to a record (D-136).
     for (const world of parsed.worlds) {
-      if (world.picture !== undefined) expect((await sharp(join(ROOT, "public", world.picture)).metadata()).width).toBeGreaterThan(0);
+      if (world.picture !== undefined && !world.picture.startsWith("/media/")) expect((await sharp(join(ROOT, "public", world.picture)).metadata()).width).toBeGreaterThan(0);
+    }
+    for (const src of Object.values(parsed.families ?? {})) {
+      if (!src.startsWith("/media/")) expect((await sharp(join(ROOT, "public", src)).metadata()).width).toBeGreaterThan(0);
     }
     for (const image of Object.values(parsed.pictures)) {
       const meta = await sharp(join(ROOT, "public", image.src)).metadata();
@@ -72,5 +76,36 @@ describe("the home's rules in navigation.json", () => {
 
   it("refuses a world with a picture and no description", () => {
     expect(HomeNavigationSchema.safeParse(home({ worlds: [{ category: "tiles", picture: "/floor-bath/landing-surfaces.jpg" }] })).success).toBe(false);
+  });
+
+  it("allows a theme picture marked decorative, a store picture alone, and refuses a store picture with a description", () => {
+    expect(HomeNavigationSchema.safeParse(home({ worlds: [{ category: "tiles", picture: "/floor-bath/landing-surfaces.jpg", decorative: true }] })).success).toBe(true);
+    expect(HomeNavigationSchema.safeParse(home({ worlds: [{ category: "tiles", picture: "/media/a/b.webp" }] })).success).toBe(true);
+    expect(HomeNavigationSchema.safeParse(home({ worlds: [{ category: "tiles", picture: "/media/a/b.webp", words: "site.home.worldAlt.tiles" }] })).success).toBe(false);
+    expect(HomeNavigationSchema.safeParse(home({ worlds: [{ category: "tiles", picture: "/floor-bath/landing-surfaces.jpg", words: "site.home.worldAlt.tiles", decorative: true }] })).success).toBe(false);
+  });
+
+  it("refuses a family of a category the taxonomy does not hold, and passes over a store picture no record of the set holds", () => {
+    const problems = problemsWith(home({ worlds: [{ category: "tiles", picture: "/media/nobody/holds.webp" }], families: { tiles: "/media/nobody/either.webp", boats: "/floor-bath/landing-surfaces.jpg" } }));
+    expect(problems.map((item) => item.path).sort()).toEqual(["home.families.boats"]);
+  });
+
+  it("names store pictures the repository's own records hold with their rights cleared", () => {
+    const parsed = HomeNavigationSchema.parse(own);
+    const held = new Map<string, unknown>();
+    const walk = (value: unknown): void => {
+      if (Array.isArray(value)) value.forEach(walk);
+      else if (value !== null && typeof value === "object") {
+        const item = value as Record<string, unknown>;
+        if (typeof item.src === "string" && item.rights === "cleared") held.set(item.src, item);
+        Object.values(item).forEach(walk);
+      }
+    };
+    for (const folder of ["collections", "products"]) {
+      for (const file of readdirSync(join(ROOT, "content", folder)).filter((name) => name.endsWith(".json"))) walk(JSON.parse(readFileSync(join(ROOT, "content", folder, file), "utf8")));
+    }
+    const picks = [...parsed.worlds.map((world) => world.picture), ...Object.values(parsed.families ?? {})].filter((src): src is string => src !== undefined && src.startsWith("/media/"));
+    expect(picks.length).toBeGreaterThan(0);
+    for (const src of picks) expect(held.has(src), src).toBe(true);
   });
 });

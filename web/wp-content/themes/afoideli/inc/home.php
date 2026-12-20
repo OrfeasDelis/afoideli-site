@@ -2,11 +2,12 @@
 /**
  * The home page (D-120), drawn from the records: `/` and `/en/` leave the pack. Its data is prepared by `wp afd import`
  * with the frame's (the plugin's inc/frame-build.php, the option `afd_frame`, `home`): the categories as tiles with their
- * brands and pictures, the opener's worlds, the spaces, the line of brands and the counts, by the rules of
+ * brands and pictures, the opener's slides, the product families, the line of brands and the counts, by the rules of
  * content/site/navigation.json's `home` and `frame`. A request reads that option, the theme's messages and its own
  * assets/pictures.json, never a record. The page is the pack's record of the same shape (key, head, css, pre, main,
- * post, islands), so views/pack-page.php prints it as it printed the pack's `/`; the frame is the light one over the
- * opener (afoideli_frame_record( $lang, 'over' )).
+ * post, islands), so views/pack-page.php prints it as it printed the pack's `/`. Since D-136 it is the v2 home of the
+ * merged design of #76: the full-viewport opener under the transparent header («over»), the product families, the company
+ * section, the brand ribbon; the showrooms are the footer's.
  *
  * What differs from the pack's `/` on purpose: the opener's photographs carry width, height, srcset and sizes, the first
  * one fetchpriority="high"; the head preloads that photograph by imagesrcset and imagesizes, and no longer the brand
@@ -17,12 +18,6 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-
-/** The id React's useId gave the two ways in on the pack's home, kept so that the page's HTML is unchanged. */
-const AFOIDELI_HOME_BROWSE_ID = '_R_195fjknmivb_';
-
-/** The services of «Τι κάνουμε», in order: keys of site.home.services (ServicesSection.tsx). */
-const AFOIDELI_HOME_SERVICES = array( 'selection', 'samples', 'specification', 'coordination' );
 
 /** A fill picture's inline style, as next/image wrote it. */
 const AFOIDELI_HOME_FILL = 'position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;';
@@ -83,7 +78,7 @@ function afoideli_home_theme_picture( $path ) {
 	$width  = (int) ( $info['width'] ?? 0 );
 	$set    = array();
 	foreach ( (array) ( $info['widths'] ?? array() ) as $w ) {
-		$set[] = '%%THEME%%/assets/img' . preg_replace( '/\.jpg$/', '-' . (int) $w . '.jpg', $path ) . ' ' . (int) $w . 'w';
+		$set[] = '%%THEME%%/assets/img' . preg_replace( '/\.(jpe?g|webp)$/', '-' . (int) $w . '.$1', $path ) . ' ' . (int) $w . 'w';
 	}
 	if ( array() !== $set && $width > 0 ) {
 		$set[] = $base . ' ' . $width . 'w';
@@ -174,25 +169,74 @@ function afoideli_home_model( $lang ) {
 		}
 		$categories[] = $entry;
 	}
-	$spaces = array();
-	foreach ( (array) ( $home['spaces'] ?? array() ) as $entry ) {
-		$entry['label'] = $w( (string) ( $entry['words'] ?? '' ) );
-		$entry['image'] = $picture( $entry['image'] ?? null );
-		$spaces[]       = $entry;
-	}
+	// A picture as a slide or a family tile prints it: the theme's with its widths, or the store's with its widths
+	// (D-121) and the record's size and description.
+	$shown = static function ( $theme_path, $image, $alt ) {
+		if ( is_string( $theme_path ) && '' !== $theme_path ) {
+			$theme = afoideli_home_theme_picture( $theme_path );
+			return array(
+				'src'    => $theme['src'],
+				'srcset' => $theme['srcset'],
+				'width'  => $theme['width'],
+				'height' => $theme['height'],
+				'alt'    => $alt,
+			);
+		}
+		if ( ! is_array( $image ) || ! is_string( $image['src'] ?? null ) ) {
+			return null;
+		}
+		$src = (string) $image['src'];
+		if ( str_starts_with( $src, '/media/' ) ) {
+			$url = afoideli_family_media_base() . $src;
+			return array(
+				'src'      => $url,
+				'srcset'   => afoideli_picture_srcset( $src, $url, (int) ( $image['width'] ?? 0 ) ),
+				'width'    => (int) ( $image['width'] ?? 0 ),
+				'height'   => (int) ( $image['height'] ?? 0 ),
+				'alt'      => afoideli_family_nbsp( (string) ( $image['alt'] ?? '' ) ),
+				'position' => $image['position'] ?? null,
+			);
+		}
+		$theme = afoideli_home_theme_picture( $src );
+		return array(
+			'src'      => $theme['src'],
+			'srcset'   => $theme['srcset'],
+			'width'    => $theme['width'] > 0 ? $theme['width'] : (int) ( $image['width'] ?? 0 ),
+			'height'   => $theme['height'] > 0 ? $theme['height'] : (int) ( $image['height'] ?? 0 ),
+			'alt'      => afoideli_family_nbsp( (string) ( $image['alt'] ?? '' ) ),
+			'position' => $image['position'] ?? null,
+		);
+	};
 	$worlds = array();
 	foreach ( (array) ( $home['worlds'] ?? array() ) as $world ) {
-		if ( isset( $world['picture'] ) ) {
-			$world['theme'] = afoideli_home_theme_picture( $world['picture'] );
-			$world['alt']   = $w( (string) $world['words'] );
-			$world['src']   = '/' . ltrim( (string) $world['picture'], '/' );
-		} else {
-			$image          = $picture( $world['image'] ?? null );
-			$world['src']   = null === $image ? null : $image['src'];
-			$world['alt']   = null === $image ? '' : $image['alt'];
-			$world['theme'] = null;
+		$theme_path = isset( $world['picture'] ) ? (string) $world['picture'] : null;
+		$alt        = null !== $theme_path && '' !== (string) ( $world['words'] ?? '' ) ? $w( (string) $world['words'] ) : '';
+		$worlds[]   = array(
+			'id'      => (string) $world['id'],
+			'label'   => (string) $world['label'],
+			'href'    => (string) $world['href'],
+			'picture' => $shown( $theme_path, $world['image'] ?? null, $alt ),
+		);
+	}
+	$families = array();
+	foreach ( (array) ( $home['families'] ?? array() ) as $family ) {
+		$picture = $shown( isset( $family['picture'] ) ? (string) $family['picture'] : null, $family['image'] ?? null, '' );
+		if ( is_array( $picture ) ) {
+			$picture['alt'] = ''; // The tile's text names it.
 		}
-		$worlds[] = $world;
+		$families[] = array(
+			'id'      => (string) $family['id'],
+			'label'   => (string) $family['label'],
+			'href'    => (string) $family['href'],
+			'picture' => $picture,
+		);
+	}
+	$featured = array_column( $families, 'id' );
+	$more     = array();
+	foreach ( $categories as $entry ) {
+		if ( ! in_array( (string) $entry['id'], $featured, true ) ) {
+			$more[] = $entry;
+		}
 	}
 	$logos  = afoideli_home_logos();
 	$brands = array();
@@ -204,98 +248,53 @@ function afoideli_home_model( $lang ) {
 		if ( isset( $brand['href'] ) ) {
 			$entry['href'] = (string) $brand['href'];
 		}
-		if ( ! empty( $brand['ink'] ) && isset( $logos[ $entry['id'] ] ) ) {
+		// The ribbon is on paper (D-136): a brand's logo shows wherever the theme holds it.
+		if ( isset( $logos[ $entry['id'] ] ) ) {
 			$entry['logo'] = '/brands/' . $logos[ $entry['id'] ];
 		}
 		$brands[] = $entry;
 	}
-	$showrooms = array();
-	foreach ( (array) ( $frame['showrooms'] ?? array() ) as $room ) {
-		$photo = null;
-		foreach ( array( 'jpg', 'jpeg', 'webp', 'png' ) as $extension ) {
-			$info = afoideli_home_pictures()[ '/showrooms/' . $room['id'] . '.' . $extension ] ?? null;
-			if ( is_array( $info ) ) {
-				$photo = array(
-					'src'    => '/showrooms/' . $room['id'] . '.' . $extension,
-					'width'  => (int) $info['width'],
-					'height' => (int) $info['height'],
-				);
-				break;
-			}
+
+	$side = array();
+	foreach ( (array) ( $frame['menu']['side'] ?? array() ) as $entry ) {
+		if ( 'page' === ( $entry['kind'] ?? '' ) ) {
+			$side[ (string) preg_replace( '#^/en#', '', (string) $entry['href'] ) ] = $entry;
 		}
-		$room['photo'] = $photo;
-		$showrooms[]   = $room;
 	}
 
 	return array(
-		'lang'        => $lang,
-		'title'       => str_replace( '{company}', $company, $w( 'site.home.title' ) ),
-		'company'     => $company,
-		'appointment' => $prefix . '/contact?type=showroom#enquiry',
-		'brandsPage'  => $prefix . '/brands',
-		'worlds'      => $worlds,
-		'links'       => array(
-			array(
-				'label' => $w( 'site.home.seeCategories' ),
-				'href'  => '#categories',
-			),
-		),
-		'categories'  => $categories,
-		'spaces'      => $spaces,
-		'brands'      => array_slice( $brands, 0, 6 ),
-		'counts'      => array(
-			array( (int) ( $home['counts']['showrooms'] ?? count( $showrooms ) ), $w( 'site.home.countShowrooms' ) ),
+		'lang'       => $lang,
+		'title'      => str_replace( '{company}', $company, $w( 'site.home.title' ) ),
+		'company'    => $company,
+		'brandsPage' => $prefix . '/brands',
+		'worlds'     => $worlds,
+		'families'   => $families,
+		'more'       => $more,
+		'moreWord'   => afoideli_frame_word( $lang, $frame['menu']['tabs']['more'] ?? null ),
+		'moodboards' => isset( $side['/moodboards'] ) ? array(
+			'href'  => (string) $side['/moodboards']['href'],
+			'label' => afoideli_frame_word( $lang, $side['/moodboards'] ),
+		) : null,
+		'brands'     => $brands,
+		'counts'     => array(
+			array( (int) ( $home['counts']['showrooms'] ?? count( (array) ( $frame['showrooms'] ?? array() ) ) ), $w( 'site.home.countShowrooms' ) ),
 			array( (int) ( $home['counts']['categories'] ?? count( $categories ) ), $w( 'site.home.countCategories' ) ),
 			array( (int) ( $home['counts']['brands'] ?? count( $brands ) ), $w( 'site.home.countBrands' ) ),
 		),
-		'showrooms'   => $showrooms,
 	);
 }
 
 /**
- * The islands the home's script reads (assets/js/home.js), in the pack's shape: Hero and HomeBrowse.
+ * The islands that load the home's script (assets/js/home.js, by the scripts map): the opener's sequence and the brand
+ * ribbon. The script reads the page's own markup; the islands carry only their counts.
  *
  * @param array $model afoideli_home_model().
  * @return \stdClass
  */
 function afoideli_home_islands( $model ) {
-	$tile = static function ( $entry ) {
-		$image = $entry['image'];
-		if ( is_array( $image ) ) {
-			$image['src'] = afoideli_home_island_src( $image['src'] );
-		}
-		return array(
-			'id'    => $entry['id'],
-			'label' => $entry['label'],
-			'href'  => $entry['href'],
-			'line'  => $entry['line'],
-			'image' => $image,
-		);
-	};
-	$worlds = array();
-	foreach ( $model['worlds'] as $world ) {
-		$worlds[] = array(
-			'id'    => $world['id'],
-			'label' => $world['label'],
-			'href'  => $world['href'],
-			'src'   => null === $world['src'] ? null : afoideli_home_island_src( $world['src'] ),
-			'alt'   => $world['alt'],
-		);
-	}
-	$islands             = new \stdClass();
-	$islands->Hero       = array( // phpcs:ignore WordPress.NamingConventions.ValidVariableName -- the island's name.
-		array(
-			'title'  => $model['title'],
-			'worlds' => $worlds,
-			'links'  => $model['links'],
-		),
-	);
-	$islands->HomeBrowse = array( // phpcs:ignore WordPress.NamingConventions.ValidVariableName
-		array(
-			'categories' => array_map( $tile, $model['categories'] ),
-			'spaces'     => array_map( $tile, $model['spaces'] ),
-		),
-	);
+	$islands            = new \stdClass();
+	$islands->Hero      = array( array( 'slides' => count( $model['worlds'] ) ) ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName -- the island's name.
+	$islands->BrandLine = array( array( 'brands' => count( $model['brands'] ) ) ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName
 	return $islands;
 }
 
@@ -313,11 +312,13 @@ function afoideli_home_page( $lang ) {
 	if ( isset( $pages[ $lang ] ) ) {
 		return $pages[ $lang ];
 	}
+	// The v2 opener fills the first viewport, under the transparent header (D-136).
 	$frame = afoideli_frame_record( $lang, 'over' );
 	$model = afoideli_home_model( $lang );
 
+	// The first slide's picture is the page's largest paint: preloaded at its widths.
 	$preload = $frame['head']['preload'];
-	$first   = $model['worlds'][0]['theme'] ?? null;
+	$first   = $model['worlds'][0]['picture'] ?? null;
 	if ( is_array( $first ) ) {
 		$hero = array(
 			'as'            => 'image',

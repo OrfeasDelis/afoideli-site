@@ -1,0 +1,95 @@
+{
+  "id": "brand",
+  "title": "Brand profile",
+  "state": "locked",
+  "version": 2,
+  "lockedOn": "2026-12-20",
+  "decision": "D-165",
+  "specification": "docs/design/pages/BRAND.md",
+  "records": null,
+  "layout": {
+    "files": [
+      "web/wp-content/plugins/afoideli-core/inc/listing/families/brand.php",
+      "web/wp-content/themes/afoideli/inc/brand.php",
+      "web/wp-content/themes/afoideli/views/brand.php",
+      "web/wp-content/themes/afoideli/views/brand-card.php",
+      "web/wp-content/themes/afoideli/assets/css/brand.css",
+      "web/wp-content/themes/afoideli/assets/js/brand.js"
+    ],
+    "slots": []
+  },
+  "fields": [],
+  "collect": [],
+  "publish": {
+    "requires": []
+  },
+  "page": {
+    "type": "brand",
+    "initial": [
+      "the head tags and structured data (a Brand, the ItemList of the page's collections, the trail)",
+      "the trail, the maker's name and introduction, the first room with its caption (up to three more, hidden, lazy)",
+      "the closed controls: the categories or the tile looks the page offers (short lists, at most 60)",
+      "24 collection cards (config/budgets.json, batch), each a plain link, no save",
+      "a plain link to the next page of the maker's collections",
+      "the shared request band"
+    ],
+    "onDemand": [
+      "the next batch of collections, from the listing route",
+      "a search, category or look over a maker's collections longer than one page, from the listing route",
+      "the other rooms' pictures when shown"
+    ],
+    "tests": [
+      "tests/php/brand.test.php",
+      "tests/wp/suites/brand.mjs"
+    ]
+  },
+  "listing": {
+    "family": "brand",
+    "category": "all",
+    "reads": {
+      "brand": [
+        "id",
+        "slug",
+        "name",
+        "summary"
+      ],
+      "collection": [
+        "id",
+        "slug",
+        "name",
+        "brand",
+        "category",
+        "sub",
+        "order",
+        "media.card",
+        "media.hero",
+        "keyFacts[].label",
+        "keyFacts[].value"
+      ]
+    }
+  },
+  "pins": {
+    "docs/locks/brand.md": "93829ddc00922046618baa92c023a3e295734baf1b2b81f2628f5a70d5d68c90",
+    "docs/design/pages/BRAND.md": "22c58e6831c2ec5cb1df6512e4aafe199a6f1f02433e08aa736eef263282c611",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/brand.php": "c6fa91355b02fa7f4e8fad31a0a85e908485808091e00e83152a65dae92ea071",
+    "web/wp-content/themes/afoideli/inc/brand.php": "dd7a9bd50141d772a64f5b2a7a1f6748f7be46220344372e3d8f1d8243415ddb",
+    "web/wp-content/themes/afoideli/views/brand.php": "cdcaecb3a0f223a5ba4c96595ad839fd73aa4dfae197c655926944c8b1f138dd",
+    "web/wp-content/themes/afoideli/views/brand-card.php": "c576d7e1a477f6f3e32ceff30a620d1a2d088011b5719ec8fc434c736ffb8b02",
+    "web/wp-content/themes/afoideli/assets/css/brand.css": "c0089d2342914c9ec9c9a078296af7706b42b56070f1721536598cc6553ef38d",
+    "web/wp-content/themes/afoideli/assets/js/brand.js": "53f0e484edbeb8ba0f8f8a9c16b35e05d122dc59eb5f901447a1973119154cdf"
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-20",
+      "decision": "D-177",
+      "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-20",
+      "decision": "D-165",
+      "note": "The specification and lock name the Moodboards family's Add to board on the collection cards and below the introduction; no layout file changed"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+/*
+ * «Add to board» on the product pages (assets/js/moodboards-add.js, D-160): the action sits with the page's own Save
+ * and Request actions and takes their button style; its panel opens below them. Every control is 44 px or more.
+ */
+.mb-add { min-height: 44px; }
+.mb-add-panel { flex-basis: 100%; width: 100%; display: grid; gap: 8px; margin-top: 8px; }
+.mb-add-boards { display: flex; flex-wrap: wrap; gap: 8px; }
+.mb-add-boards .ad-btn { min-height: 44px; flex: 1 1 140px; }
+.mb-add-note, .mb-add-status { margin: 0; }
+.mb-add-note.is-reference { border-left: 2px solid currentColor; padding-left: 10px; }
+.mb-add-view { display: inline-flex; align-items: center; min-height: 44px; }
+.mb-add-panel [hidden] { display: none !important; }
+/* On a maker's page (D-165): below each collection's card, a quiet action that does not compete with the link. */
+.mb-add-card { display: grid; gap: 8px; margin-top: 10px; }
+.mb-add-card .mb-add { justify-self: start; }
+.maker-range[data-view=index] .mb-add-card { margin: 0 0 var(--space-2, 12px); }

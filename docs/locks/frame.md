@@ -13,6 +13,9 @@ D-119 and D-120, now drawn from the records.
 | Pilot | None: the whole catalogue |
 | Approved | Built on D-119 on the owner's brief of 18 December 2026 ("The frame (header, menu, footer) drawn from the records, not the pack. […] The look stays exactly as it is today"); merged before it had a lock, so written and pinned in its own pull request (`docs/locks/README.md`) |
 
+**v2 (D-131, D-136).** The owner merged the design of #76 for this family: the header, the menu and the footer follow it
+since version 9, the home since version 10. Its look replaces D-119's; the records, the route, the fingerprint and the import's rules stay.
+
 The home belongs to this family (`docs/locks/README.md`: "The frame is the header, the menu, the footer, the home and
 the contact page"). It left the pack on D-120: its files joined this lock and it was pinned again (version 2), on the
 owner's brief of 18 December 2026 ("2. The home page drawn from the records, not the pack. […] The look stays exactly
@@ -28,6 +31,9 @@ The frame shows no record of its own: nothing is collected for it.
 | A sub-category in the menu | The taxonomy's sub-category, listed when a published collection (`sub`) or product (`subs`, else its collection's `sub`) is filed under it, for the categories of `frame.subPages` | Not listed |
 | A category's menu picture | `media.card.src` of the collection named in `frame.menu.pictures` | `core.js`'s own picture |
 | A showroom's name, address, phones | The showroom's record (`name`, `address`, `phones`), in its `order` | Not listed |
+| A showroom's email, map link and hours (the footer, D-131) | The showroom's record (`email`, `maps`, `hours[].days`, `hours[].time`) | That line is left out |
+| The menu's featured categories, tabs and side links (D-131) | `frame.menu.featured`, `tabs`, `side`; a category is featured while it holds a published collection or product | Under «More categories»; a category that holds nothing leads to its enquiry |
+| A way in by feel (D-131) | `frame.menu.feel` names the looks; a collection has a feel by its own `sub`, as collected; the label is the taxonomy's `short`, else `label`; the picture the card of its first published collection with cleared rights | Not listed while no published collection is filed under it |
 | The company's name, web address, email, the consent line | `content/site/settings.json` | Left out |
 
 #### The home
@@ -37,11 +43,11 @@ The frame shows no record of its own: nothing is collected for it.
 | A category tile: label, link | The taxonomy; a category that holds no published collection or product comes last and leads to `/contact?type=info&category=<id>#enquiry` | The category's id |
 | A category tile's brands | The brands of its published collections and of its published products of no collection, in the line of brands' order | No line |
 | A category tile's picture | The card (`media.card`) of the collection `frame.menu.pictures` names; else its first published collection's card in the listings' order (`order`, Greek name, id) whose rights are cleared, else its first product's; a category that holds nothing, `home.pictures` | The dark ground, no picture |
-| The opener's worlds | `home.worlds`: the category's label and link; the theme's photograph with its description from the messages, or the category tile's picture | A world whose category is missing is left out |
-| A space tile | `home.spaces`: its name (messages), its first three categories' labels, the first of its categories' own pictures (the rule above without the menu's choice) | The dark ground |
-| The line of brands | `home.brands`, the owner's, in his order, then every other brand record in the listings' order; a link where the brand has a record; its logo where the theme holds `assets/img/brands/<id>.svg|png|webp` and the record does not say `logo.onInk: false` | The brand's name, unlinked |
+| The opener's slides (D-136) | `home.worlds`, in order: the category's label and link; a theme photograph with its description from the messages (or `decorative`), a store photograph with the description, size and rights of the record that holds it, or the category tile's picture | A slide whose category is missing is left out; a store picture no record holds: the category's own |
+| The product families (D-136) | `frame.menu.featured` that hold something, in order; `home.families`' picture (store or theme, decorative), else the category tile's picture; every other category under «More categories» (`frame.menu.tabs.more`) | Not listed; «More categories» left out when empty |
+| The brand ribbon (D-136) | `home.brands`, the owner's, in his order, then every other brand record in the listings' order; a link where the brand has a record; its logo where the theme holds `assets/img/brands/<id>.svg|png|webp` (on paper since D-136) | The brand's name, unlinked |
 | The counts | The published showrooms, the categories, the brands of the line | |
-| The showrooms | Their records (name, address), in their `order`; the photograph `assets/img/showrooms/<id>.*` | «Εικόνα σε αναμονή» |
+| The showrooms | The footer's (D-131); the home has no section of its own since D-136 | |
 | Every other word | The theme's messages (`site.home`, `site.nav.worlds`, `site.showrooms`, `site.common`, `ds`) | Empty |
 
 ### Never collected
@@ -77,8 +83,9 @@ here with the shared stylesheet. Keep only one live control for each action. Kee
 step with the visitor's last press. Only a non-empty phone drawer offers the link to Contact.
 
 One template draws the frame on every page: `views/frame-header.php`, `views/frame-footer.php`, with the theme's
-`inc/frame.php`; the plugin's `inc/frame.php` and `inc/frame-build.php` prepare its data and the home's; `assets/css/menu.css`
-styles the menu panel, which `assets/js/core.js` draws. One template draws the home: `views/home.php` with `inc/home.php`,
+`inc/frame.php`, which also draws the menu's dialog; the plugin's `inc/frame.php` and `inc/frame-build.php` prepare its
+data and the home's; `assets/css/menu.css` styles the header, the menu and the footer (D-131), and `assets/js/core.js`
+opens the menu, switches its tabs and turns the transparent header solid on scroll. One template draws the home: `views/home.php` with `inc/home.php`,
 styled by `assets/css/home.css`, with `assets/js/home.js` for its opener, its two ways in and its line of brands.
 
 ### Sections
@@ -86,26 +93,26 @@ styled by `assets/css/home.css`, with `assets/js/home.js` for its opener, its tw
 | Order | Section | Shows when | On a phone | On a wide screen |
 | --- | --- | --- | --- | --- |
 | 1 | Skip link | Always, visible on focus | As the pack | As the pack |
-| 2 | Header | Always | Touch controls per D-122 | As the pack |
-| 3 | Menu panel | When «Μενού» is opened | Sections by buttons, no picture | Two groups and the picture |
-| 4 | Footer | Always | As the pack | As the pack |
+| 2 | Header: Menu and Search, the centred wordmark, Showrooms, the saved list (count), the language | Always | Icons with names; the language in the menu below 365 px | Words and icons |
+| 3 | Menu dialog: Category and Feel, «More categories», the side links | When «Μενού» is opened | Full width, one column | 810 px from the left, two columns |
+| 4 | Footer: both showrooms, then the ink bar with the links and languages | Always (the current home: without the showrooms its body shows) | One showroom under the other | Side by side |
 | 5 | Drawer, toast | When opened, when a message is shown | D-122 | As the pack |
 
 #### The home's sections
 
 | Order | Section | Shows when | On a phone | On a wide screen |
 | --- | --- | --- | --- | --- |
-| 1 | The opener: the worlds over their photographs, two links | Always | As the pack | As the pack |
-| 2 | Categories, and spaces behind «Ανά χώρο» | Always; without spaces, the categories alone | As the pack | As the pack |
-| 3 | The company band: text, counts, the line of brands | Always; the line when there is a brand | As the pack | As the pack |
-| 4 | «Τι κάνουμε» | Always | As the pack | As the pack |
-| 5 | The showrooms | Always | As the pack | As the pack |
+| 1 | The opener: one slide per category over its photograph, the first viewport, the transparent header; previous, next, swipe, arrow keys | Always; the pager with script | Pager without progress | Progress 01–0n and the arrow down |
+| 2 | The product families and «More categories», the Moodboards link | Always | Two columns | Three columns |
+| 3 | The company section: kicker, statement, three figures | Always | Stacked | Three columns |
+| 4 | The brand ribbon, its pause and «All brands» | When there is a brand | Narrower marks | As the design |
+| 5 | The footer's showrooms (the frame) | Always | | |
 
 ### What may differ between two pages of the family
 
 | Difference | Decided by | Values |
 | --- | --- | --- |
-| The header's variant | The page's address: the home (`/`, `/en/`) | `header--over header--light` with the white (Greek) or paper (English) logo; elsewhere the paper header |
+| The header's variant | The page's address: the home (`/`, `/en/`) | `over`, transparent over the opener and solid on scroll (D-136); elsewhere the paper header (D-131) |
 | The logo | The page's language | Greek lockup (PNG), Latin lockup (SVG) |
 | The language links | The page's alternates | The page in each language, else that language's home |
 
@@ -144,8 +151,8 @@ collections, products, showrooms), which pages are published, the option `afd_si
 
 | In the first HTML | Fetched when asked |
 | --- | --- |
-| The skip link, the header, the opening `<main>`, the footer with every category, library page and showroom, the drawer, the toast; the config's `frame`, the route's address | The menu's data (`GET /wp-json/afd/v1/frame`), once, when the menu is first opened or an enquiry form first needs the contacts |
-| On the home: the whole page (five sections, 14 category and 4 space tiles, the line of brands twice) and its islands (Hero, HomeBrowse, BrandLine); the first opener photograph `fetchpriority="high"` with `srcset`/`sizes` and preloaded by `imagesrcset`; the white logo preloaded on Greek pages | Every other picture is `loading="lazy"`; no brand logo is preloaded |
+| The skip link, the header, the opening `<main>`, the footer with both showrooms, every category, library page and showroom, the menu's dialog (closed; since D-131), the drawer, the toast; the config's `frame`, the route's address | The enquiry contacts (`GET /wp-json/afd/v1/frame`), once, when an enquiry form first needs them; the showroom photographs and the feels' 320 px thumbnails, lazily |
+| On the home (D-136): the whole page (six slides, six families, «More categories», the company section, the ribbon's two copies) and its islands (Hero, BrandLine, counts only); the first slide's photograph `fetchpriority="high"` with `srcset`/`sizes` and preloaded by `imagesrcset`; the white logo preloaded on Greek pages | Every other picture is `loading="lazy"` (a later slide's when it is about to show); no brand logo is preloaded |
 
 Pictures: the opener's four theme photographs in 640, 960, 1280 and 1600 pixels wide besides the original
 (`scripts/theme-pictures.mjs`, the same crop); the catalogue's pictures (category and space tiles, the wellness world)
@@ -164,7 +171,7 @@ one file each from the picture store until D-121 settles their widths.
 
 The option is prepared again when its fingerprint changes: the records' hashes (brands, collections, products,
 showrooms) and where each is published, the category terms, the hash of `content/site/`, the builder's revision
-(`AFOIDELI_FRAME_ENGINE`, 2 since D-120). A logo file or a theme photograph is the theme's: a deploy of the theme shows
+(`AFOIDELI_FRAME_ENGINE`, 4 since D-131). A logo file or a theme photograph is the theme's: a deploy of the theme shows
 it. The route's address carries that fingerprint, so a
 kept answer is never the wrong version; `afoideli_frame_published` fires for a host's page cache. Nothing personal
 enters the frame: the saved list's count is drawn in the browser.
@@ -176,9 +183,9 @@ The `editorial` page type's budgets. The frame adds no query to a page that has 
 | Test | Holds |
 | --- | --- |
 | `tests/wp/playground.sh` | On WordPress with SQLite, the first SensiTerre import and a forced rebuild publish the collection and products in Greek and English (D-127). |
-| `tests/wp/suites/frame.mjs` | The frame on a pack page, a WordPress page, a family's page and the home, in both languages; the menu's data; a category added to the taxonomy appears after an import; verify fails while the frame is out of date |
+| `tests/wp/suites/frame.mjs` | The frame on a pack page, a WordPress page, a family's page and the home, in both languages: the v2 header, the menu's dialog (featured categories in order, every category reachable, the looks at their pages, the side links, no `#` route), the footer's showrooms from their records; the menu's data; a category added to the taxonomy appears after an import, under «More categories»; verify fails while the frame is out of date |
 | `tests/content/frame-navigation.test.ts` | `navigation.json`'s `frame` and the rule that holds its ids |
-| `tests/wp/suites/home.mjs` | The home in both languages: every category, the spaces, worlds and brands of `navigation.json`, the counts, the opener's first photograph fetched first in several widths and preloaded so, each head tag once; a rule and a record changed show after an import |
+| `tests/wp/suites/home.mjs` | The home in both languages (D-136): the slides of `home.worlds` in order, «Είδη Υγιεινής» first, one shown and the rest inert; the featured families and «More categories» reaching every category; no spaces and no «Τι κάνουμε»; the ribbon of every brand in the owner's order with its inert copy and pause; the counts; the showrooms in the footer only; the first slide's photograph fetched first in several widths and preloaded so; each head tag once; a changed order of slides and brands and a family without a picture show after an import |
 | `tests/content/home-navigation.test.ts` | `navigation.json`'s `home`, its pictures under `public/` and its words in the messages |
 | `tests/content/theme-pictures.test.ts` | The opener's widths and `assets/pictures.json` are what `scripts/theme-pictures.mjs` writes |
 

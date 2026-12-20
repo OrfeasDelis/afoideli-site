@@ -42,7 +42,7 @@ export const SiteSettingsSchema = z.strictObject({
  * interface word of the theme's messages (`words`). Labels are never typed here: a category's comes from the taxonomy,
  * a showroom's from its record, every other word from the messages. The integrity pass holds the ids (integrity/frame.ts).
  */
-export const FRAME_PAGES = ["home", "categories", "collections", "brands", "showrooms", "contact", "enquiry", "credits"] as const;
+export const FRAME_PAGES = ["home", "categories", "collections", "brands", "showrooms", "contact", "enquiry", "credits", "moodboards"] as const;
 const MessageKey = z.string().regex(/^[A-Za-z]+(?:\.[A-Za-z]+)+$/u, { error: "must be the dotted key of an interface word, such as ds.brands" });
 const FramePageLink = z.strictObject({ page: z.enum(FRAME_PAGES), words: MessageKey });
 const FrameFooterLink = z.union([
@@ -50,7 +50,30 @@ const FrameFooterLink = z.union([
   z.strictObject({ categories: z.literal(true) }),
   z.strictObject({ showrooms: z.literal(true) }),
   z.strictObject({ web: z.literal(true) }),
+  /** Every space of `menu.spaces`, as plain links (D-136: the home no longer links them). */
+  z.strictObject({ spaces: z.literal(true) }),
 ]);
+/**
+ * A word of the v2 menu (D-131): the key of an interface word of the theme's messages, or, where the messages hold none,
+ * the word itself in both languages. The owner's brief names these words («Category», «Feel», «More categories»,
+ * «Moodboards»); they are written here, not in a template.
+ */
+const FrameText = Localized.refine((text) => text.el.trim() !== "" && text.en.trim() !== "", { error: "must hold the word in both languages" });
+const FrameWord = z.union([z.strictObject({ words: MessageKey }), z.strictObject({ label: FrameText })]);
+/** A link of the menu's side: a page of the site with its word, or the saved list's button (`saved`). */
+const FrameSideLink = z.union([
+  z.strictObject({ page: z.enum(FRAME_PAGES), words: MessageKey }),
+  z.strictObject({ page: z.enum(FRAME_PAGES), label: FrameText }),
+  z.strictObject({ saved: z.literal(true), words: MessageKey }),
+]);
+/**
+ * A way in by feel (D-131): a look, as a sub-category of the taxonomy whose page is a server-rendered listing (the tiles'
+ * looks, D-095). Which collections have that feel is never written here: it is each collection's own `sub`, as its
+ * maker's data was collected (the owner: "The collection itself when scrapped"). Its label is the sub-category's short
+ * name, else its label; its picture the card of its first published collection in the listings' order whose rights are
+ * cleared. It is listed only while a published collection or product is filed under it.
+ */
+const FrameFeel = z.strictObject({ category: LocalId, sub: LocalId });
 export const FrameNavigationSchema = z.strictObject({
   /** The categories in the order the menu, the footer and Home list them; one the taxonomy adds comes after, in its order. */
   categories: z.array(LocalId).min(1),
@@ -66,8 +89,16 @@ export const FrameNavigationSchema = z.strictObject({
     spaces: z.strictObject({ words: MessageKey, links: z.array(z.strictObject({ space: LocalId, words: MessageKey })) }),
     showrooms: z.strictObject({ words: MessageKey }),
     enquiry: FramePageLink,
+    /** The v2 menu's two browse tabs and the fold of the categories that hold nothing yet (D-131). */
+    tabs: z.strictObject({ category: FrameWord, feel: FrameWord, more: FrameWord }).optional(),
+    /** The categories the Category tab lists first, in order; the others go under «More categories» (D-131). */
+    featured: z.array(LocalId).optional(),
+    /** The Feel tab's ways in, in order (D-131). */
+    feel: z.array(FrameFeel).optional(),
+    /** The v2 menu's side links, in order (D-131): Moodboards, Brands, the saved list, Showrooms, Contact. */
+    side: z.array(FrameSideLink).optional(),
   }),
-  /** The footer's columns, each a title and its links: pages, every category, every showroom, the company's web address. */
+  /** The footer's columns, each a title and its links: pages, every category, every showroom, every space, the company's web address. */
   footer: z.array(z.strictObject({ words: MessageKey, links: z.array(FrameFooterLink).min(1) })).min(1),
 });
 
@@ -89,13 +120,30 @@ const HomePicture = z.strictObject({
   position: z.string().regex(/^[a-z0-9.%\s-]+$/i, { error: "must be a CSS object-position such as 50% 40%" }).optional(),
 });
 export const HomeNavigationSchema = z.strictObject({
-  /** The opener's product worlds, in order: a category, with the theme's picture and the key of its description, or with neither to show the category's own picture. */
+  /**
+   * The opener's slides, in order (D-120; a manual sequence since D-136): a category, with a picture or without one to
+   * show the category's own. A theme picture (under public/) carries the key of its description, or `decorative` where
+   * no text describes it yet (the slide's heading names the category); a picture of the store (`/media/…`) takes its
+   * description, size and rights from the record that holds it.
+   */
   worlds: z
-    .array(z.strictObject({ category: LocalId, picture: PublicPath.optional(), words: MessageKey.optional() }))
+    .array(z.strictObject({ category: LocalId, picture: PublicPath.optional(), words: MessageKey.optional(), decorative: z.literal(true).optional() }))
     .min(1)
-    .refine((worlds) => worlds.every((world) => (world.picture === undefined) === (world.words === undefined)), {
-      error: "a world names a picture and the key of its description together, or neither",
-    }),
+    .refine(
+      (worlds) =>
+        worlds.every((world) => {
+          if (world.picture === undefined) return world.words === undefined && world.decorative === undefined;
+          if (world.picture.startsWith("/media/")) return world.words === undefined && world.decorative === undefined;
+          return (world.words === undefined) !== (world.decorative === undefined);
+        }),
+      { error: "a world names a theme picture with the key of its description or `decorative`, a store picture alone, or neither" },
+    ),
+  /**
+   * The product families' pictures (D-136): for a featured category, the picture its gallery tile shows, a store
+   * picture a record holds or a theme picture; the tile's text names it, so the picture is decorative. A category it
+   * does not name shows its own picture.
+   */
+  families: z.record(LocalId, PublicPath).optional(),
   /** The owner's brands in his order, by name (brands.ts, NAMES); every other brand record follows, in its id's order. */
   brands: z.array(NonEmpty).min(1),
   /** The four ways in by space: the space, the key of its name, and the categories it gathers, in order (spaces.ts). */
