@@ -26,6 +26,8 @@ export const DEFINITIONS_BIN = `${PLUGIN_DIR}bin/listing-definitions.php`;
 export const FAMILIES_DIR = `${PLUGIN_DIR}inc/listing/families/`;
 /** The category of a list that lists the records of every category, such as the brand directory (D-130). */
 export const ALL_CATEGORIES = "all";
+/** The page types that may name every category (D-130, D-171). */
+export const ALL_CATEGORY_TYPES: ReadonlySet<string> = new Set(["list", "brand"]);
 /** The decision from which a lock must declare its page. */
 export const PAGE_RULE_FROM = 103;
 /**
@@ -187,8 +189,9 @@ export function checkPagesAndListings(input: ListingCheckInput): ListingProblem[
     if (!lock.layout.files.includes(file)) problems.push({ file: lockPath, message: `layout.files must hold the family's mapping, ${file}` });
     if (lock.page && lock.page.type !== definition.page_type) problems.push({ file: lockPath, message: `page.type is "${lock.page.type}" and the mapping's page_type is "${String(definition.page_type)}"` });
     if (lock.listing!.category !== definition.category) problems.push({ file: lockPath, message: `listing.category is "${lock.listing!.category}" and the mapping's is "${String(definition.category)}"` });
-    // A list of every category's records (the brand directory, D-130) names no one category: "all", and only for a list.
-    const everyCategory = lock.listing!.category === ALL_CATEGORIES && lock.page?.type === "list" && definition.page_type === "list";
+    // A list of every category's records names no one category: "all", only for a list (the brand directory, D-130) or a
+    // maker's page (the brand profiles, D-171).
+    const everyCategory = lock.listing!.category === ALL_CATEGORIES && ALL_CATEGORY_TYPES.has(lock.page?.type ?? "") && lock.page?.type === definition.page_type;
     if (!everyCategory && !input.categories.has(lock.listing!.category)) problems.push({ file: lockPath, message: `listing.category "${lock.listing!.category}" is not a category of content/taxonomy/categories.json` });
     const reads = isObject(definition.reads) ? definition.reads : {};
     for (const type of RECORD_TYPES) {
