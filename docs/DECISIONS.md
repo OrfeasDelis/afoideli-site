@@ -9,6 +9,21 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-181 · 2026-12-20 · The tile collection v2 is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the tile collection v2, pull request #110, on 20 December 2026 at
+21:30 Athens time (merge commit `7bc294d`), and wrote: "Merged".
+
+1. **The build is approved as it stands**, with the points pull request #110 left to him and listed in
+   `docs/design/pages/TILE_COLLECTION.md`, "v2 (D-180)", "Decided by the build, for the owner": the long-name sizes
+   at 16 and 28 characters, the board dialog's loading and empty states, the actions row renamed `.tc-actions` so that
+   `assets/js/moodboards-add.js` adds no second board action, and the measured `sizes`. His merge approves them as
+   built; each stays his to change by a new decision and a new pin.
+2. **The lock is pinned on this entry** (step 7 of `docs/page-workflow.md`): `docs/locks/tile-collection.md` records
+   the approval; what to collect, the layout, the files and the budgets are those of pull request #110.
+3. **Left for later, in their own pull requests:** the dead tile entry of `assets/js/moodboards-add.js` (the Moodboards
+   lock's file), and `tests/wp/corpus.mjs` captured again on the v2 pages.
+
 ## D-180 · 2026-12-20 · The tile collection is rebuilt from its v2 design, and its lock changes with it
 
 **Decided by the owner.** He merged the v2 design of the tile collection, pull request #103 (Florim SensiTerre), on
