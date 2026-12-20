@@ -9,6 +9,25 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-183 · 2026-12-20 · No finish study on the tap collection: a small row of finishes inside the models
+
+**Decided by the owner**, on seeing the build of D-182 (pull request #112, before merging it): "I dont like the finishes
+section. It shouldnt be there when you open the collection page. Picking the finishes when inside the collection, and
+a small preview of them would suffice".
+
+1. **The finish study is gone** (D-182's section 4 of the layout): no featured model's large picture, codes and actions
+   between the opener and the models.
+2. **The finishes are a small row of samples at the head of the models** (`#finishes`, inside `#products`): «Όλα» and
+   each finish with its mark. Choosing one shows every model that has it in that finish, with its code, its photograph
+   where the record holds one, its link (`?fin=`) and its save, as the finder's finish did (D-052, D-124); it replaces
+   the finder's finish select and keeps its key `fin`.
+3. **`featured` is withdrawn** (D-182, 2): it served the study only. No schema, sidecar, digest or record change remains;
+   the models keep the order of D-051.
+4. «Add to board» stays in the model's details dialog, on the Moodboards selection route (D-182, 4). The opener's jump
+   now goes to the models.
+5. The rest of D-182 stands: the photographs with fallbacks, the two Nostromo Small references in the grid, the opener's
+   credit. The lock is pinned on this entry.
+
 ## D-182 · 2026-12-20 · The tap collection is rebuilt from its v2 design, with a featured model chosen by Afoi Deli
 
 **Decided by the owner.** He merged the v2 design of the tap collection, pull request #109 (Fantini Nostromo), on 20

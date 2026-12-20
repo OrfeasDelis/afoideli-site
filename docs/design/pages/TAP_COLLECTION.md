@@ -1,32 +1,28 @@
 # Tap collection page
 
-## v2 (D-182): the redesign of pull request #109
+## v2 (D-182, D-183): the redesign of pull request #109
 
-The owner merged GPT's v2 design of this family, pull request #109 (Fantini Nostromo), and answered three questions
-for its build (D-182). **This section holds over every section below where they differ.** The approved design is
-`docs/design/proposals/tap-collection/`; its notes' section 3 is the section table of v2, and the lock's part 2 holds
-the layout as built.
+The owner merged GPT's v2 design of this family, pull request #109 (Fantini Nostromo), answered three questions for its
+build (D-182), and, on seeing it, had the finish study taken out (D-183). **This section holds over every section below
+where they differ.** The approved design is `docs/design/proposals/tap-collection/`; the lock's part 2 holds the layout
+as built.
 
 ### Field map, v2
 
 | Field | Outcome | Where it comes from |
 | --- | --- | --- |
-| The featured model and finish | New, editorial | `featured: { product, finish }` on the collection record, written by the sidecar's `featured`; integrity rule 2 holds both. Nostromo: E013B in Matt British Gold PVD |
-| The featured model's code in each finish | Exists | Its product's `finishes[].note` |
-| Its built-in part | Exists | Its product's `scope.included` («Built-in piece») |
-| Its photograph in a finish | Exists where the product's `finishes[].image` names a cleared picture of its gallery; Unknown otherwise | Only Chrome for E013B today: the other ten come in a data pull request from the owner's archive (D-182). Until then the finish's own sample |
+| The finishes' row | Exists | The collection's `colours[]` (name, swatch) and the marks of D-052 |
+| A model in a chosen finish: code, photograph, link | Exists | Its product's `finishes[]` (`note`, `image`), as before |
 | The model's short mark (E013B, 1804F) | Derived | The last part of its finish codes, where every code prints three parts with the same last part; else the reference |
 | The opener's facts line | Exists, derived | The collection's `keyFacts` «Material», and the count of its finishes |
-| The new room scenes and their captions, the linked installation photographs | Unknown here | In the owner's archive; a data pull request with their rights, captions and links. Until then the record's own photographs, the room first |
+| The new room scenes, captions and linked installation photographs | Unknown here | In the owner's archive; a data pull request with their rights, captions and links. Until then the record's own photographs, the room first |
 | The two Nostromo Small references | Not built | The owner chose to keep them in the grid until Fantini answers (D-182) |
+
+No new field: `featured` of D-182 was withdrawn with the study (D-183).
 
 ### Decided by the build, for the owner
 
-- A finish without a photograph of the featured model shows the finish's sample as a large round, with the alternative
-  text «Δείγμα φινιρίσματος · …»; the board places the route's answer for that model and finish (the finish chip,
-  exact).
-- A collection without `featured` shows its finishes as samples with their names, with no choice (Zucchetti, Fima,
-  Treemme today).
+- The finishes' row: 32 px samples with their marks, «Όλα» first, the chosen finish's name beside the row's label.
 - A later model group of two or more takes two columns (Nostromo's «Άλλα είδη» holds E895 and G995).
 - The card's photograph caption («Στη φωτογραφία · Chrome») stays in the HTML, hidden, as the proposal draws it.
 - The model dialog keeps request, board and copy; the save stays on the card (product-only Save).

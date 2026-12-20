@@ -10,7 +10,7 @@ family's: the tap product sheet is designed later (D-040), and each model links 
 | Records | Collection records with `category: taps` (6 on 14 December 2026: Fantini Nostromo, Fima Slide, Fima Snap, Treemme Aurelia, Zucchetti Octo X, Zucchetti Veloce, all `status: review`), and, as its models, the product records whose `collection` is one of them (225: 42, 59, 29, 12, 31, 52) |
 | Pilot | Fantini Nostromo, `fantini-nostromo` |
 | Specification | `docs/design/pages/TAP_COLLECTION.md` |
-| Approved | The design: GPT's proposal, pull request #17, merged on the owner's instruction on 14 December 2026; his words, "I need the product merge from the gpt suggestion for the single tile product, and the faucets from the gpt as well merged" (D-040). The build: pull request #24, merged by the owner on 14 December 2026 at 21:09 Athens time, merge commit `3efedc3`; his words, "merged" (D-058). Redesigned in v2: the design, pull request #109, merged 20 December 2026; built in pull request `tap-collection-v2-build` with his three answers of D-182; his approval of that build is recorded after his merge |
+| Approved | The design: GPT's proposal, pull request #17, merged on the owner's instruction on 14 December 2026; his words, "I need the product merge from the gpt suggestion for the single tile product, and the faucets from the gpt as well merged" (D-040). The build: pull request #24, merged by the owner on 14 December 2026 at 21:09 Athens time, merge commit `3efedc3`; his words, "merged" (D-058). Redesigned in v2: the design, pull request #109, merged 20 December 2026; built in pull request #112 with his three answers of D-182 and, on seeing it, without the finish study (D-183); his approval of that build is recorded after his merge |
 
 **What rests on his merge, not on his words.** Pull request #24 left these points to him, and the specification says
 that the build does what it describes until he decides. He merged it without answering them, so his merge approved
@@ -124,24 +124,24 @@ only), and a model given the collection's whole palette where the maker does not
 
 ## 2. How the page is laid out
 
-**v2 (D-182).** The layout below is the v2 design of pull request #109. Where an update further down (D-122 to D-125)
+**v2 (D-182, D-183).** The layout below is the v2 design of pull request #109, without its finish study (D-183). Where an update further down (D-122 to D-125)
 or the sections' table of v1 says otherwise, v2 holds:
 
 | Order | Section | Shows when | When it does not show | On a phone | On a wide screen |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Trail: Αρχική / the category / the name | Always | – | One line, wrapping | The same |
-| 2 | Opener: the maker's link and the one `h1`, the photographs (the room first), the summary, the material and the finish count, «Δείτε τα φινιρίσματα» | Always | No photograph: the placeholder. One: no counter. No finish: the jump goes to the models | Name, photograph, text | Name and text 36%, photograph beside them |
+| 2 | Opener: the maker's link and the one `h1`, the photographs (the room first), the summary, the material and the finish count, «Δείτε τα μοντέλα» | Always | No photograph: the placeholder. One: no counter. No model: no jump | Name, photograph, text | Name and text 36%, photograph beside them |
 | 3 | Page links, in the flow | Two or more sections | Left out | Wrapping row | One row |
-| 4 | The finish study (`#range`, `#finishes`): the featured model's picture in the chosen finish, its finishes, its external code and built-in part, «Δείτε το …», «Στο moodboard», «Μοντέλα με αυτό το φινίρισμα» | The record's `featured` names a model of the page; without it, the finishes as a list of samples and names | No finish: left out with its link | Picture, then six finishes across, then the codes and actions | Picture 1.1 : controls 1 |
-| 5 | Models (`#products`): the count, the finder (code, type, mounting, projection, finish, clear), the groups of D-051 with the featured model first in its type, each card a link (picture, type and mark, reference, projection), its finish count opening the details dialog and its own save | At least one model | Left out with its link | Two cards across; later groups two across | Four across; a later group of two takes two columns |
-| 6 | Details and files (`#documents`): the facts in the open, a technical table where the record has one, each file with its request | Facts, a table or a file | Left out with its link | Stacked | One column, at most 62 rem |
-| 7 | Request band (`#enquiry`) | Always | – | The theme's | The theme's |
+| 4 | Models (`#products`): the count; the finishes (`#finishes`), a small row of samples, «Όλα» and each with its mark, which shows every model in the chosen finish (D-183); the finder (code, type, mounting, projection, clear); the groups of D-051, each card a link (picture, type and mark, reference, projection), its finish count opening the details dialog and its own save | At least one model | Left out with its link | Two cards across; later groups two across | Four across; a later group of two takes two columns |
+| 5 | Details and files (`#documents`): the facts in the open, a technical table where the record has one, each file with its request | Facts, a table or a file | Left out with its link | Stacked | One column, at most 62 rem |
+| 6 | Request band (`#enquiry`) | Always | – | The theme's | The theme's |
 
-The standalone «Showrooms» block is gone (the frame's showrooms section follows the band). The model's details dialog
+The finishes' row: samples of 32 px with their marks; without a model that lists a finish of the collection, the row
+is a preview with nothing to choose. The standalone «Showrooms» block is gone (the frame's showrooms section follows the band). The model's details dialog
 (`#quick`) holds its picture, type, mark, facts, its own finishes, the code and built-in part, «Ζητήστε πληροφορίες»,
-«Στο moodboard» and «Αντιγραφή». A finish of the study without a photograph of the featured model in that finish shows
-the finish's own sample, never another finish's photograph (D-182). Without script every model, finish and code is in
-the HTML, in each card's disclosure, and the study's eleven finishes carry the featured model's codes.
+«Στο moodboard» and «Αντιγραφή». A card in a chosen finish shows that finish's photograph only where the record holds
+it, else its own photograph with «Στη φωτογραφία · …» in the HTML (D-052). Without script every model, finish and code
+is in the HTML, in each card's disclosure.
 
 **Product choices (D-125).** Keep the collection and finish controls for browsing. Save or enquire from a specific model with its chosen
 finish. Keep file requests and the general form available without a collection attachment or “About” chips.
@@ -328,8 +328,7 @@ measured in Chrome at 390, 768 and 1440 px on `/collections/zucchetti-veloce/` o
 | Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
 | --- | --- | --- |
 | The gallery's photograph (`.s-view`), v2 | 390 / 407 / 776 | `(max-width: 760px) 100vw, (max-width: 1560px) 54vw, 840px` |
-| The finish study's picture (`.no-display`), v2 | 350 / 338 / 651 | `(max-width: 760px) calc(100vw - 40px), (max-width: 1560px) 45.2vw, 710px` |
-| A finish's disc (`.no-tools`), a swatch, v2 | 47 / 43 / 55 | `55px` |
+| A finish's disc (`.no-finishes`), a swatch, D-183 | 32 / 32 / 32 | `36px` |
 | A model's card | 172 / 356 / 306 | `(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1542px) 21.4vw, 330px` |
 
 The page has no preload of a picture, as before. The viewer, a model's quick view and the finish's picture in the dialog show the picture itself.
@@ -361,7 +360,7 @@ Where a number is over its budget, the page is as it was built; it is the follow
 | --- | --- |
 | `tests/wp/corpus.mjs` | Every page of the family, in both languages and with the queries its address accepts, against a capture: a change that must not change a page is proved by it (D-115) |
 | `tests/content/integrity.test.ts` | The records the page reads hold their references |
-| `tests/wp/suites/tap-collection.mjs` | v2 (D-182): the pilot's server HTML in both languages (the study on E013B in P6, its codes and links, every model and finish row, the finder's keys, the saves, the files, the head), every tap collection in both languages, the budgets |
+| `tests/wp/suites/tap-collection.mjs` | v2 (D-182, D-183): the pilot's server HTML in both languages (no finish study, the finishes' row inside the models, E013B's codes, every model and finish row, the finder's keys, the saves, the files, the head), every tap collection in both languages, the budgets |
 
 ## Changing this lock
 
