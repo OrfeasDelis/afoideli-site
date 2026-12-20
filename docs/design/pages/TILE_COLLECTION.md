@@ -1,5 +1,77 @@
 # Tile collection page
 
+## v2 (D-180): the redesign of pull request #103
+
+The owner merged GPT's v2 design of this family, pull request #103 (Florim SensiTerre), on 20 December 2026, and
+asked for it to be built in the same WordPress family (D-180). **This section holds over every section below where
+they differ**; what it does not change stays as written there. The approved design is
+`docs/design/proposals/tile-collection/` (its notes, section 7, list the lock rules it changes); its notes' section 3
+is the section table of v2.
+
+**Data: no new field** (the proposal's "Needs a field: None"). Part 1 of the lock, what to collect, is unchanged. The
+field map below ("Field map") stands: every v2 control reads fields the record already holds. The proportion of the
+tile picture is derived in the browser from the printed size (`formats.*[].format`, two explicit dimensions); the
+colour filter reads the colours' names; the two boards are the visitor's browser state (D-146).
+
+### Layout and information, v2
+
+| Order | Section | What changes from the sections below |
+| --- | --- | --- |
+| 1 | Trail | Joins the title column of the opener (inside `.tc-intro`) |
+| 2 | Opener | Text then room: trail, maker and the one `h1`, the room, the summary, the labelled facts. From 761 px two columns, text 5 : room 7, the room vertically centred. On a phone the identity comes before the room. The room photographs lose their corner mark; the count stands before the arrows. A long name keeps its one `h1` at a smaller size (`long-name` over 16 characters, `very-long` over 28: a build decision) |
+| 2 | Captions | A room caption's article link keeps its address and `#sizes` without script; with script it selects the article in place and lands on `#range` (the proposal's notes, rule "§2 row 2") |
+| 3 | Page links | A static row (no section tracking, `SectionNav` gone), shorter labels («Μεγέθη» / "Sizes"), and «Ρωτήστε για τη συλλογή» / "Ask about the collection" always, even where fewer than two section links remain. The question is page context only: it clears an attached article or file, keeps the visitor's message, and saves nothing |
+| 4 | Colours and textures | The range's `h2` is visually hidden («Χρώματα» when the palette is not grouped); the chosen colour is the visible `h3` above the palette. A flexible slab grid: four columns from 761 px, six from 1,051 px, at most 80 px each; on a phone five to eight slabs show the chosen name once. More than eight colours: a name filter («Αναζήτηση χρώματος») and a bounded, scrolling grid, with «Δεν βρέθηκε χρώμα.» when nothing matches. Texture rounds 44 px, 52 px from 761 px |
+| 4 | The tile picture | A full-width panel on a phone (`clamp(240px, 37svh, 390px)`); from 761 px beside the controls, kept in view, 5 : 7, then halves from 1,051 px. «Αναλογίες» crops the swatch around its centre to the printed proportion of the chosen size; «Κοντινό» shows the material close; the toggle is left out where the size is not two explicit dimensions. A record with no sizes shows the whole isolated piece (`no-formats`). Tapping the picture opens the uncropped source. «Προσθήκη σε σύνθεση» sits under the picture |
+| 4 | Add to board | A dialog with the picture, the selection's words, and boards A and B. It asks the Moodboards selection route (D-160) what the selection places: an exact article, or a visual reference, which it says before anything is added («Οπτική αναφορά χωρίς κωδικό προϊόντος.») |
+| 5 | Sizes and codes | A surface is chosen first (a lone surface reads as text); the rows are the chosen colour's in that surface, six around the choice, then «Όλα τα μεγέθη» / «Λιγότερα μεγέθη». «Σύγκριση μεγεθών» sits beside the heading; comparison hides the palette, the picture and the actions. Every table, row and code stays in the HTML, and the comparison reads the same tables |
+| 5 | Actions | «Ζητήστε δείγματα» / «Αίτημα» and Save stay under the rows (the frame's phone row, D-122); the row's class is `tc-actions` |
+| 6 | Products | The name link carries the frame's arrow; the Save plus stays apart |
+| 7 | Technical data and files | Heading 5 : 7 with the files from 1,051 px; the opened technical table takes the full width; the file rows lose the repeated PDF badge |
+| 8, 9 | Showrooms, request band | Unchanged |
+
+### Heading outline, v2
+
+`h1` the name; `h2` (visually hidden) «Χρώματα και υφές» / «Χρώματα»; `h3` the chosen colour; `h3` «Μεγέθη και κωδικοί»;
+`h4` each texture's table (visible in comparison and without script); `h3` «Προσθήκη σε σύνθεση» inside the closed
+dialog; `h2` «Προϊόντα», an `h3` per card; `h2` «Τεχνικά στοιχεία και αρχεία»; `h2` Showrooms; `h2` «Το αίτημά σας».
+
+### Labels added in v2
+
+The proposal's table, "Added or repurposed wording", in `afoideli_tc_labels()`: the page links, the collection
+question, Colour · Texture · Surface, the colour filter and its empty message, Proportions · Close-up, All sizes ·
+Fewer sizes, Add to board, Board A · Board B, the visual reference, added and full, View board, and the notice for a
+link whose tile is not found.
+
+### Data, loading and budgets, v2
+
+What the page reads, its first HTML and its caches are unchanged (the lock's part 4): v2 reads no new data and adds
+no request of its own but the board's, which is the Moodboards route's, made only when the visitor asks. Measured on
+20 December 2026 on a local site with the catalogue of that day (`scripts/perf/measure.mjs`, five runs): the pilot
+139,709 B (19,084 B gzip), 38 queries, 12 reading a record, against 137,242 B (18,380 B gzip) and the same queries on
+`main` at `9302c96`. The record reads were over the page type's budget before v2; v2 adds none.
+
+### Tests that stand for the family, v2
+
+`tests/wp/suites/tile-collection.mjs`: the pilot's server HTML in both languages (one `h1`, the opener's order, the
+caption's `#sizes` link, the static index with the question, all 120 codes once, 781549 and 781494 in their rows, the
+six surfaces, the hidden range heading and the colour's `h3`, the picture and its dialog, the actions row, no
+collection save, eight product links, 22 technical rows and two files, canonical and languages, structured data with
+nothing sold, `noindex` at the review stage, a deep link and an unknown link); I Filati, Kronos Rocks, WOW Design Icon
+and Lunaris as the design's regression cases; every tile collection in both languages; the budgets.
+`tests/browser/moodboards-add.mjs` and `tests/browser/selection-flow.mjs` were adapted: the tile's board action is the
+picture's, and Lunaris's Kry article is reached by choosing its surface first.
+
+### Decided by the build, for the owner
+
+- `long-name` and `very-long` at 16 and 28 characters of the name.
+- The board dialog asks the selection route when it opens; until it answers it says «Φόρτωση…», and where the route
+  finds nothing it says the Moodboards words' «none». The A and B buttons appear only after the answer.
+- `assets/js/moodboards-add.js` keeps its tile entry (it is the Moodboards lock's file); it finds no `.tc-tools` on
+  the page and adds nothing (D-180, 3).
+- The `sizes` of the gallery, slabs, tile picture and rounds were measured again in Chrome from 320 to 1,920 px on the
+  pilot and written in `afoideli_tc_sizes()`.
+
 ## Product choices (D-125)
 
 Keep the opener to the description and labelled facts. Omit free-text fact notes and collection actions.
