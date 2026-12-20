@@ -157,5 +157,7 @@
       "tests/scripts/digest/digest-impregnati.test.ts",
       "tests/content/integrity.test.ts"
     ]
-  }
+  },
+  "pins": {},
+  "history": []
 }

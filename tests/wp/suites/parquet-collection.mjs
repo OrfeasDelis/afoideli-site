@@ -54,7 +54,7 @@ export default async function parquetCollection({ ROOT, check, wp, importAll, re
     check(`${lang}: every format once (${formats}), as printed, and both grades with their marks`,
       count(options, /<input type="radio" name="fmt"/g) === formats && /value="doghe-toscane-190" checked/.test(options) && options.includes("DOGHE TOSCANE 190") &&
       count(options, /<input type="radio" name="grd"/g) === pilot.grades.length && /Standard Prime <span class="wood-mark"[^>]*>▵<\/span>/.test(options) && /Rustic Select/.test(options));
-    check(`${lang}: the format legend is under the formats`, pilot.formatLegend.every((entry) => options.includes(entry.meaning[lang])));
+    check(`${lang}: the format legend is under the formats`, pilot.formatLegend.every((entry) => options.includes(entry.meaning[lang].replace(/\u00a0/g, " "))));
     check(`${lang}: no format the maker's sources disagree on`, !/SUPERDOGHE|JUMBO SPINA 45/.test(html));
 
     const details = section(html, "details");
