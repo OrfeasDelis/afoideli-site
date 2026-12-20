@@ -314,6 +314,42 @@ a public, bounded route reads them; `wp afd moodboards status` and `verify` and 
 index to the collections. No list is kept and no page is scraped. The rule is `docs/moodboards.md`. The board editor
 (`/moodboards/`, `/en/moodboards/`) and «add to board» are later pull requests, from the merged design.
 
+## D-137 · 2026-12-20 · The phone listing bar's test waits for each scroll; product-page CLS is as on v1
+
+**Found by the verification of `release/v2` (cfe051f).** `tests/browser/mobile.mjs` failed in 2 of 3 full runs at the
+phone filter step (`tests/browser/phone-filter.mjs`): after a chip is removed, the listing bar did not come back under
+the header when the page scrolled back up.
+
+**Cause: the test's timing, not the page.**
+- The bar returns when a scroll event finds the page higher than at the last event (`catalogue-listing.js`, D-123).
+- The test scrolled down to 1,000 px and back up by 160 px with no frame between the two. Chrome sends one scroll event
+  per frame, so when both moves fell into one frame the page saw a single event at 840 px, the direction between them
+  was lost, and the bar stayed in place.
+- Deterministic demonstration: both scrolls in one frame never bring the bar back; with a frame between them it
+  returns every time.
+- A visitor's two movements never fall into the same frame, so the page is unchanged.
+
+**Decided by the build, awaiting the owner.**
+- The test now waits for the scroll event of each move before the next one.
+- What it asserts is unchanged: the bar returns under the header, within the viewport, with the same controls.
+
+**Results.**
+- Before: 3 of 10 runs of `mobile.mjs` failed on this machine, each with only the 840 px scroll event recorded.
+- After: 120 of 120 runs of the filter check pass (20 runs at 320, 350 and 390 px in both languages, CPU slowed ×2),
+  and 20 of 20 runs of the whole `mobile.mjs` (320 and 390 px, both languages).
+
+**Product-page CLS.** The lab CLS of 0.16 to 0.20 at 1440 px on two product pages was measured on v1 by the same
+method: 10 fresh contexts each, on a v1 site built from `975d2ed`.
+
+| Page | v1 | v2 |
+| --- | --- | --- |
+| `/products/florim-sensiterre-cubo/` | 0.165 in 8 of 10 runs (0 in 2) | 0.163 in 10 of 10 |
+| `/products/fantini-nostromo-24028436/` | 0.194 in 7 of 10 runs (0 in 3) | 0.196 to 0.198 in 8 of 10 (0 in 2) |
+
+The shifting elements are the families' own (`ps-open`, `ps-panel`, the request band; `tp-info`, `tp-versions`,
+`tp-order`, the finish choices). v2 adds only the header cluster as a minor source on the first page. v1 has the shift,
+so v2 did not introduce it. It is left as it is and is reported for the owner as a question for those families.
+
 ## D-136 · 2026-12-20 · The v2 home: full-viewport opener, product families, company section, brand ribbon
 
 **Decided by the owner.** The design of #76, which he merged, is his decision for the home of the `frame` family
