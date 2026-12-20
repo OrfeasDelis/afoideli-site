@@ -1,10 +1,10 @@
 {
   "id": "moodboards",
   "title": "Moodboards",
-  "state": "draft",
-  "version": 0,
-  "lockedOn": null,
-  "decision": null,
+  "state": "locked",
+  "version": 1,
+  "lockedOn": "2026-12-20",
+  "decision": "D-176",
   "specification": "docs/design/pages/MOODBOARDS.md",
   "records": null,
   "layout": {
@@ -43,6 +43,23 @@
       "tests/browser/moodboards.mjs"
     ]
   },
-  "pins": {},
-  "history": []
+  "pins": {
+    "docs/locks/moodboards.md": "e66e0e08e76a499532981d73a5f9ff9f0eebb5d5da2f6bd483fd6ad1329a52f2",
+    "docs/design/pages/MOODBOARDS.md": "8a7a34ec0a41a194a98c105a304c18354805dd823746a5d31fbf7f248f08449c",
+    "web/wp-content/plugins/afoideli-core/inc/moodboards/derive.php": "6216abf59c5ac420a00471c8ac6366b8022a7c793098fc74030383af8ce10657",
+    "web/wp-content/plugins/afoideli-core/inc/moodboards.php": "579c78805870db0710c6b892e72b79fde9e77bf2bdc65bdc4dfa76469c3bfa8b",
+    "web/wp-content/themes/afoideli/inc/moodboards.php": "b661a82e5848d528cbc4081ebf826963ad52a23214192f6a9b60c86d77c41d41",
+    "web/wp-content/themes/afoideli/views/moodboards.php": "b25b0c960f78c09ab1048cbf196174aad2ac30614551469b36038860207735d7",
+    "web/wp-content/themes/afoideli/assets/css/moodboards.css": "005904b7b4ade17085104d47cf32914cf17eeab5da01fb1e438790ec980b2ae6",
+    "web/wp-content/themes/afoideli/assets/js/moodboards.js": "5a94a6cd06b6a734ecd88ddf3a9ad41124c21a7ae3502b241f8d36301fe3454c",
+    "web/wp-content/themes/afoideli/assets/js/moodboards-store.js": "28fa6c83c76d229f45409d4379734a7d47e5ab0a8d126d2d8edf3f92d5c928fc"
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-20",
+      "decision": "D-176",
+      "note": "first lock"
+    }
+  ]
 }
