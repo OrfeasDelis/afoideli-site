@@ -7,6 +7,8 @@ What `docs/STATE.md` said before, moved here unchanged so that the state every s
 
 Newest first. Each ends by pointing to the one below it.
 
+Updated 2026-12-20 at 17:20 Athens time, on the branch `docs/v2-promoted`, by a session the owner started with "97 merged": **v2 is on `main`.** The owner merged the promotion pull request #97 (`release/v2` into `main`) as `ef53536`; nothing is deployed. Checked on `ef53536`: its tree is the same as `release/v2` at `ceb3eba` (`4d70cf7`), and the only change since the final verification at `c51d0cf` is this file (#99); `npm run check` (14 locks, the pipeline's tests, 133 PHP tests) and `php -l` on every PHP file of `web/`, both passed; GitHub's checks on the merge commit passed (Records and pipeline, Plugin and theme, and WordPress on MariaDB). **Not run on `ef53536`:** the WordPress test, the browser tests, the crawl, axe and the budgets on a local site: the tree is the one the final verification ran them on. **The tag `v2` is not pushed:** it goes on `ef53536` and is the owner's to push, as is `v1` on `975d2ed` (the session's connection refuses tag pushes; `docs/v1-archive.md`). Next: the owner's open points of v2 and the furniture data step ("Next three steps"). The paragraph before this one is in `docs/state/history.md`.
+
 Updated 2026-12-20 at 17:05 Athens time, on the branch `docs/v2-state-final`, by the coordinator of the v2 round the owner
 briefed on 19 December ("I have chosen the design in PR #76 as the new foundation for our website… Call the existing
 WordPress baseline v1 and the new site v2"): **v2 is built on the integration branch `release/v2`; `main` is still
