@@ -25,6 +25,31 @@ their own white ground).
 Not part of this decision: "Add to board" from product pages (#87) and from a brand's collection preview, and
 cut-out or illustrated products, which wait for his word on the source of the outlines (D-143, D-149).
 
+## D-171 · 2026-12-20 · The brand profiles are built from their merged design, on the shared listing system
+
+**Awaiting the owner.** The owner approved the v2 assignments (“brand directory and profiles”) and merged the profile
+design (#77) and the introductions (#78). The build, on `build/brand`, takes `/brands/<slug>/` and
+`/en/brands/<slug>/` out of the pack for the family `brand` (`docs/design/pages/BRAND.md`, draft lock
+`docs/locks/brand.md`). The choices the design did not make, made by the build:
+
+1. **One listing family, one page per maker.** Its mapping (page type `brand`) lists two kinds on each maker's page
+   (`sub` = the slug): the maker itself (name, introduction, rooms) and its collections. It names `listing.category`
+   `"all"`; `npm run locks:check`, which allowed `"all"` for a `list` (D-130), now allows it for a `brand` page too
+   (`scripts/lib/locks/listing.ts`, with a test). The page reads no record, under the `brand` budget's one.
+2. **The four rooms are derived**: the maker's published collections in the listings' order (`order`, name, id), the
+   first of each category first, each with its cleared, described hero, else card. The proposal's editorial picks and
+   opening order (Florim on SensiColore, then SensiTerre, Tonalia, La Roche) are in no record; with no `order` in the
+   records Florim opens alphabetically (Araldica). A future editorial order can be held in `collection.order`.
+3. **The range is paged by 24** (the `brand` budget's batch), not 12 as the design's stand: a plain link
+   «Περισσότερες συλλογές» for a page opened without script, the design's button with script. A search, category or
+   look over a longer range is answered by the listing route over every collection. The A–Z view sorts what is loaded.
+4. **Looks are the tiles' `sub` only** and are offered to a maker of one category; a sanitary `sub` (Teseo's
+   washbasins) is not a look.
+5. **The request band's showrooms** are named from the frame's prepared data rather than their records, so that the
+   page stays at no record query; nothing is attached (a maker's page is for browsing, D-125).
+6. **The h1's size steps** (`maker-long` above 11 characters, `maker-longest` above 18), the design's two classes,
+   by a length rule.
+
 ## D-170 · 2026-12-20 · The brand directory is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the brand directory, pull request #80, into `release/v2` on

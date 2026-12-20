@@ -1,0 +1,73 @@
+{
+  "id": "brand",
+  "title": "Brand profile",
+  "state": "draft",
+  "version": 0,
+  "lockedOn": null,
+  "decision": null,
+  "specification": "docs/design/pages/BRAND.md",
+  "records": null,
+  "layout": {
+    "files": [
+      "web/wp-content/plugins/afoideli-core/inc/listing/families/brand.php",
+      "web/wp-content/themes/afoideli/inc/brand.php",
+      "web/wp-content/themes/afoideli/views/brand.php",
+      "web/wp-content/themes/afoideli/views/brand-card.php",
+      "web/wp-content/themes/afoideli/assets/css/brand.css",
+      "web/wp-content/themes/afoideli/assets/js/brand.js"
+    ],
+    "slots": []
+  },
+  "fields": [],
+  "collect": [],
+  "publish": {
+    "requires": []
+  },
+  "page": {
+    "type": "brand",
+    "initial": [
+      "the head tags and structured data (a Brand, the ItemList of the page's collections, the trail)",
+      "the trail, the maker's name and introduction, the first room with its caption (up to three more, hidden, lazy)",
+      "the closed controls: the categories or the tile looks the page offers (short lists, at most 60)",
+      "24 collection cards (config/budgets.json, batch), each a plain link, no save",
+      "a plain link to the next page of the maker's collections",
+      "the shared request band"
+    ],
+    "onDemand": [
+      "the next batch of collections, from the listing route",
+      "a search, category or look over a maker's collections longer than one page, from the listing route",
+      "the other rooms' pictures when shown"
+    ],
+    "tests": [
+      "tests/php/brand.test.php",
+      "tests/wp/suites/brand.mjs"
+    ]
+  },
+  "listing": {
+    "family": "brand",
+    "category": "all",
+    "reads": {
+      "brand": [
+        "id",
+        "slug",
+        "name",
+        "summary"
+      ],
+      "collection": [
+        "id",
+        "slug",
+        "name",
+        "brand",
+        "category",
+        "sub",
+        "order",
+        "media.card",
+        "media.hero",
+        "keyFacts[].label",
+        "keyFacts[].value"
+      ]
+    }
+  },
+  "pins": {},
+  "history": []
+}
