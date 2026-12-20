@@ -9,6 +9,22 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-176 · 2026-12-20 · The Moodboards page is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the Moodboards index, pull request #83, and then the build of the Moodboards
+page, pull request #86, into `release/v2` on 20 December 2026 (#86 at 12:02 Athens time), and wrote in the session:
+"83 merged", then "86 merged". Merging is his approval (`CLAUDE.md`, "Who works here"), so the family `moodboards` is
+locked as built: `/moodboards/` and `/en/moodboards/`, from the frame design he merged in #76, on the index of D-140.
+
+The points earlier entries listed as awaiting him stand as built with these merges and stay his to change: D-140 to
+D-145 and D-160 (the import rule, the picture types, when a choice is exact, no illustration, the statuses the index
+holds, the check in `npm run check`, no size and no article code in the boards' words), and D-146 to D-149 (the page
+as built, pins and no presets or shuffle, what a board sends to the saved list and a quote, products and chips on
+their own white ground).
+
+Not part of this decision: "Add to board" from product pages (#87) and from a brand's collection preview, and
+cut-out or illustrated products, which wait for his word on the source of the outlines (D-143, D-149).
+
 ## D-170 · 2026-12-20 · The brand directory is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the brand directory, pull request #80, into `release/v2` on

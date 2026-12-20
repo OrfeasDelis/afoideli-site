@@ -10,7 +10,7 @@ no pilot: it was designed in the frame proposal (#76) and built on the whole cat
 | Records | None of its own (`records: null`): every collection the index holds, 180 in each language on 19 December 2026 |
 | Pilot | None: the whole index. Representative: Florim Earthtech, Fantini Nostromo, Antonio Lupi Collage (photo only) |
 | Specification | `docs/design/pages/MOODBOARDS.md` |
-| Approved | Draft. The design: #76, merged by the owner on 19 December 2026. The build: this family's pull request, awaiting the owner (D-146) |
+| Approved | The design: #76, merged by the owner on 19 December 2026. The build: #86, merged by the owner on 20 December 2026 (D-176) |
 
 ## 1. What to collect
 
