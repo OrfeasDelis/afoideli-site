@@ -82,6 +82,28 @@ the invitation drawn as the design's text link, and the tab order left as the de
 Not part of this decision: the `brand` profile family (design #77), which is built next, and the v2 frame the
 directory will be drawn inside (D-131, #84).
 
+## D-165 · 2026-12-20 · «Add to board» from a maker's collection previews
+
+The owner's brief, section 5, point 4: “Allow a visitor to add the current choice from a product page or a brand's
+collection preview directly to either board.” Built on the brand profiles (`/brands/<slug>/`, `/en/brands/<slug>/`,
+D-171, locked by D-177). The build's choices, **awaiting the owner**:
+
+- **Where.** Every collection card offers «Προσθήκη σε σύνθεση» / «Add to board» below its link, and cards drawn later
+  (a search, a category, «More») get it as they arrive. A maker of one collection has no card, only its rooms: the
+  action then sits below the introduction and names the room shown (it does for any maker with rooms). It is drawn
+  by the Moodboards family's script and sheet, loaded on brand pages by the Moodboards file (`inc/moodboards.php`), as
+  on the product pages (D-161): no file of the locked `brand` family changes, and brand pages never load the board
+  editor.
+- **What is added.** The collection's index entry and its default choice, answered by
+  `GET /wp-json/afd/v1/moodboards/selection?collection=<id>&preview=1` from the index itself: the first choice the
+  index orders for the collection (a tile range's field tile, its sample edge to edge, before decors; for other
+  products the first the index lists), else, for a collection whose records give no finish picture, its labelled
+  collection photograph. Exact or a visual reference as the index holds that choice, the verdict the Moodboards page
+  shows for it, and said before anything is added. The request names the collection only; nothing about a board.
+- **A board action, not a save.** A collection card stays for browsing, with no plus and no save (D-125). «Add to
+  board» puts a picture on one of the visitor's two boards in this browser; it adds nothing to the saved list, and a
+  quote still takes only a board's exact products, through the board's own «Save to list» (D-125).
+
 ## D-164 · 2026-12-20 · A sanitary product's selection on a board is what its page saves
 
 **Awaiting the owner.** Replaces, for sanitary products, D-162's reading of a part as one group of finishes. A review

@@ -113,6 +113,10 @@ fingerprint). A category's or look's name is read from its term at the build: af
 
 The `brand` page type's budgets. Tests: `tests/php/brand.test.php`, `tests/wp/suites/brand.mjs`.
 
+«Add to board» on the collection cards and below the introduction (D-165) is the Moodboards family's: its script and
+sheet are loaded on these pages by `inc/moodboards.php` and tested by `tests/browser/moodboards-brand.mjs`; no file
+of this family draws it, and the cards keep no save (D-125).
+
 ## Changing this lock
 
 By the owner's decision only: a dated entry in `docs/DECISIONS.md`, then `npm run locks:pin`.
