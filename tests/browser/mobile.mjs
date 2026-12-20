@@ -49,7 +49,7 @@ export async function checkPhone(page, base, lang) {
     await width();
   };
   const button = page.locator(".mobile-actions > button");
-  const list = page.locator(".header-cluster button[aria-haspopup=dialog]:not(.hbtn--search)");
+  const list = page.locator("header button.fh-saved");
   const drawer = page.locator("#list-drawer");
   for (const [id, option, key] of examples) {
     await go("/products/" + id + "/");
@@ -144,13 +144,17 @@ export async function checkPhone(page, base, lang) {
   await card.tap();
   assert.equal(await mark.getAttribute("d"), plus);
   assert.equal((await saved()).length, examples.length);
+  // The v2 menu (D-131): a modal dialog, opened without animation under reduced motion, closed by its button.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.locator("#menu-toggle").tap();
-  const exit = page.locator(".menu-panel .exit");
+  const exit = page.locator("#menu-panel .fm-x");
   await exit.waitFor();
-  assert.equal(await page.locator(".menu-panel").evaluate(node => getComputedStyle(node).transitionDuration), "0s");
+  assert.equal(await page.locator("#menu-panel").evaluate(node => node.open && getComputedStyle(node).animationName), "none");
   assert((await exit.boundingBox()).width >= 44);
   await width();
   await exit.tap();
+  assert.equal(await page.locator("#menu-panel").evaluate(node => node.open), false);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.locator(".hbtn--search").tap();
   const search = page.locator("#header-search");
   await search.fill("Florim");
