@@ -66,7 +66,12 @@
   position: relative;
 }
 .td-query label span { position: absolute; left: var(--space-8); pointer-events: none; }
-.td-query label:has(input:not(:placeholder-shown)) span { opacity: 0; }
+.td-query label:has(input:not(:placeholder-shown)) span {
+  top: 0;
+  font-size: var(--catalogue-label);
+  line-height: 1;
+}
+.td-query input:not(:placeholder-shown) { padding-top: var(--space-3); }
 .td-query label svg { flex: none; color: var(--ink); }
 .td :is(.td-query,.td-find) input { width: 100%; color: var(--ink); min-height: var(--size-touch); font-size: 1rem; }
 .td :is(.td-query,.td-find) button { display: grid; justify-items: end; align-items: center; }
@@ -279,14 +284,14 @@ html:has(.td #boards[open]) { overflow: hidden; }
 }
 @media (hover: hover) {
   .td-in a:hover { text-decoration-thickness: 2px; }
-  .td-card:has(h3 a:hover) .td-picture img, .td-looks a:hover img { transform: scale(1.035); }
   .td-looks a:hover > span + span, .td .td-tools a:hover, .td-card h3 a:hover, .td-views [aria-selected=false]:hover {
     color: var(--ink);
     text-decoration: underline;
     text-underline-offset: var(--space-1);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .td-card:has(h3 a:hover) .td-picture img, .td-looks a:hover img { transform: scale(1.035); }
   .td-picture img, .td-chip img { transition: transform var(--duration-slow) var(--fx-ease); }
 }
 .td .td-looks a { white-space: nowrap; }

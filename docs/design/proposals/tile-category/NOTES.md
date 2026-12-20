@@ -1,165 +1,203 @@
-# Tiles
+# Tiles · v2 design proposal
 
-## 1. Summary
+## Summary
 
-**tile-category** · GPT · 15 December 2026 · Afoi Deli Floor + Bath
+**Family** `tile-category` · **Pilot** [Πλακάκια](index.html) / [Tiles](en.html), with Florim SensiTerre on [Terracotta](terracotta.html) · **Model** GPT-6, Codex · **20 December 2026** · from `main` at `b77bd12`.
 
-> Design the tiles category page. Family: tile-category. Pages: /categories/tiles/ and /en/categories/tiles/, with its sub-category pages such as /categories/tiles/terracotta/. Example: the whole category, with Florim SensiTerre (florim-sensiterre) as the example collection. Branch: design/tile-category-gpt. Read docs/design/CATEGORIES_PLAN.md for the full brief.
-
-> I'd like a more conscise preview of the categories. I am not sure I want the images as preview for the categories. I definitely want the images of each tile collection smaller, I feel it is too bloated. Also add the +- future of the home screen categories. Remove the upper right text of afoi deli presenting materials, I don't care. Instead of "ΚΑΤΑΣΚΕΥΑΣΤΗΣ" write "ΕΡΓΟΣΤΑΣΙΟ".
+> Design the v2 tiles category page.
 >
-> Use your free insipiration to improve the user experience and visibility there, retaining the editorial approach but functionality as well.
+> Rethink how the page works, not only how it looks.
+>
+> Every card is reached by a plain link, and a long list shows a first batch and a link to the next
+>
+> (`docs/rules/performance.md`), never the whole catalogue at once. Filters work without script as links or a form;
+>
+> a filtered address keeps the page's own canonical.
 
-Choose a look by name, then compare rooms. The first screen at 1440 px shows five collections with their names, makers, colours and sizes. The controls beside the title enlarge or shrink the cards. Try **Terracotta → Florim → Mattone**, then switch from Collections to Products.
-
-![Phone, Greek](screens/phone-el.jpg)
-
-![Phone, English with all looks open](screens/phone-en.jpg)
+**Greek · desktop · 1440 px**
 
 ![Desktop, Greek](screens/desktop-el.jpg)
 
-[First screen](screens/opener-el.jpg) · [Terracotta](screens/terracotta-el.jpg) · [Terracotta products, six per row](screens/products-el.jpg) · [Colour filter](screens/filters-en.jpg) · [Mattone and a saved tile](screens/filtered-en.jpg)
+**Greek · phone · 390 px**
 
-Run `npm run preview` from the repository root and open [Greek](http://localhost:3205/proposals/tile-category/) or [English](http://localhost:3205/proposals/tile-category/en.html). The same preview serves [Terracotta in Greek](http://localhost:3205/proposals/tile-category/terracotta.html) and [in English](http://localhost:3205/proposals/tile-category/terracotta-en.html). All 11 populated looks have both pages. The language switch links the matching preview files. GitHub’s automatic WordPress preview shows the existing theme.
+![Phone, Greek](screens/phone-el.jpg)
 
-## 2. The visitor
+**English · phone · 390 px**
 
-A homeowner might start with the grain of wood or the colour of fired clay. An architect might already know the maker, size and surface. The main action is to **open a matching collection or product**. The round plus on a photograph saves it to the shared list for a showroom visit.
+![Phone, English](screens/phone-en.jpg)
 
-## 3. Sections, in reading order
+### A shorter tour
 
-| Section | Visitor question | What appears and where it comes from | Missing information | On a phone |
+| Find a look | Narrow the choice | Check a piece |
+| --- | --- | --- |
+| [First screen · 1440](screens/opener-el.jpg) | [Terracotta · 1440](screens/terracotta-el.jpg) | [Mattone products · 1440](screens/products-el.jpg) |
+| [Marble · 390](screens/marble-en.jpg) | [Florim and Mattone · 390](screens/filters-en.jpg) | [English Terracotta](terracotta-en.html) |
+
+**Walk through the design.** From the repository root in Node 22 run `node docs/design/proposals/tile-category/review.js`. Open [Greek](http://127.0.0.1:3215/categories/tiles/), [English](http://127.0.0.1:3215/en/categories/tiles/), [Terracotta](http://127.0.0.1:3215/categories/tiles/terracotta/) or [Marble](http://127.0.0.1:3215/en/categories/tiles/marble/). Turn JavaScript off and reload to try the links and forms. The local reader prepares an index from the checkout once at startup. It uses the repository preview for shared assets and the approved #103 proposal for the SensiTerre collection. No installation, build step or external service for queries.
+
+The 24 HTML files show the first pages. The ordinary `npm run preview` stand at `/proposals/tile-category/` can display them. Use the command above for filters, search, numbered pages and their no-script equivalents. The automated WordPress preview still shows the existing theme.
+
+## The visitor
+
+An architect with a material in mind can start with a sample and compare rooms. Someone holding a reference can enter the range, maker, piece or exact article code immediately. **The main action is to open the matching collection or piece.** Save and Moodboards stay with individual pieces.
+
+The questions are which looks and makers are here, how broad the choice is, what comes in a specific finish and size, which article a code identifies, how to keep a choice and where to see it in person. The design keeps these answers close to the decision they support.
+
+## Sections, in reading order
+
+The v2 frame surrounds the same main element on every route. The proportions, Manrope, paper ground, fine rules, black actions, warm photography and small maker labels follow the frame, #103 and #109. The catalogue itself starts with a working index. No campaign image pushes the first choices off a phone.
+
+| Section | Visitor's question | What appears and its source | If absent | Phone |
 | --- | --- | --- | --- | --- |
-| Identity | Where am I? | Breadcrumb, category and optional full look name from `taxonomy/categories.json`. The current cards identify the makers. | A look without any collections gets no page. | The name of the look sits below the category. |
-| Card size | Can I compare more tiles at once? | The homepage + and − controls beside the heading resize the active grid by one column. The status announces the column count. | Use the default grid without script. Disable the relevant button at each bound. | Two columns at 390 px, adjustable to one or three. |
-| Looks | Can I browse by appearance? | All and each populated `tiles.subs[].id` link to the corresponding pages. Membership comes from `collection.sub` and `product.collection`. Underline the current label. | Unclassified collections stay in All. No look photographs are required. | Show whole names including All and the current look. The chevron reveals every link. Escape closes the list. With scripts off the links wrap. |
-| Two views | Do I want to compare rooms or individual pieces? | Counts of unique collection and product IDs. Collections open first. Switching preserves filters and the number revealed in each list. | Omit Products where there are no products. A zero-result view offers its sibling if there are matches there. | Same tabs and counts. Arrows, Home and End work on the tabs. |
-| Filters | Which records meet my requirements? | A single sheet with a name field and checkbox groups for maker, colour, surface and size. The evidence and comparison rules appear below. Choices, counts and removable chips update as the visitor selects. | Hide facets with fewer than two distinct values on this page. Offer Clear all and a zero-result message. A name with no reliable sample is text only. | One Filters button. The sheet takes the screen, with totals and actions at the bottom. Wide screens have direct links into the same four groups. |
-| Collections | What distinguishes these ranges? | `media.card` in 4:5, maker, linked `name`, two facts and the full `summary` on cards at least 360 px wide on desktop. Count distinct base colours and size labels, with the number of child records as a fallback. | Show only known facts. A series without children still opens. | Square photos with concise captions. Reveal at least eight at a time, rounded up to whole rows. |
-| Products | Which piece and which finish? | Square `media.card`, maker and collection, linked `name`, translated `type`, printed size and thickness from `formats[]` or key facts. Contain isolated pieces with the theme’s inset. See the finish rule below. | Keep an uncropped drawing when supplied. For 21 products without card imagery use the labelled dot grid. Missing measurements stay off the card. | Use the same size controls. Reveal at least twelve at a time, rounded up to whole rows. Focus goes to the first added link. |
-| Shortlist | Can I keep this choice? | Each card has one stretched link and a separate pressed-state button registered with the theme’s saved list. Use the record ID, name, maker, destination and current picture. | The ID still works without a picture. The button requires the theme script. | The same 44 px target and shared drawer. |
-| Review detail | What lies beyond the static pilot? | SensiTerre and its 11 products use their actual pack destinations. For the other records an ordinary click opens a review dialog with the picture, card copy and separate lists from that record. A collection can open its own products by exact ID. | Hide absent lists and the product action for a childless collection. Use the actual card link for every destination in WordPress. Remove this dialog at build time. | Stacked image and details, with a sticky close action. |
-| Visit | Where can I compare materials in person? | Existing listing assistance block. Proposed wording for the two `site/settings.assist` text slots. The contact link and both showrooms use the existing frame. | Retain the contact action when copy is missing. | Existing stacked layout. |
+| Trail | Where am I? | Home, `tiles` and the current `subs[].label` from `content/taxonomy/categories.json`. The current term is text. | No look on All. No route without a populated term. | Home and Tiles on one line. The look moves to the heading. All looks sits on the right when needed. |
+| Heading and totals | What can I find here? | One category heading with the full look name when relevant. Count distinct collection and product IDs and distinct `brand` values in this language and scope. The maker count leads to the directory. | Zero is a real count. An empty look has no link or page. | Look below the heading, counts below both. |
+| Name or code | Do you have this reference? | GET field `q` tests `formats…codes`, maker `name`, collection `name` and product `name`. | No speculative matches for a missing code. An empty result offers the other list or Clear all. | Full width above the samples, submit arrow and Enter. |
+| Looks | Which materials resemble what I have in mind? | All plus taxonomy `subs[].short` or `label` in taxonomy order, linked via `id` to the same pages as Feel. A crop from a member's `colours[].swatch` accompanies each name. All combines the first four. | First available member swatch, then text alone. A collection without `sub` stays in All. | Swipe the strip or open the full set in place. The selected look is brought into view with script. Links can be scrolled and tabbed to without it. |
+| Views and controls | Rooms or pieces? How much can I compare? | Collections and Products links become tabs. Maker, colour, surface, size, Filters and the grid controls follow. The scope determines what is offered. | Omit Products on Bricklane and any group with fewer than two values. Hide grid controls without script. | One Filters entry, one size toggle. The bar returns on upward scroll. |
+| Inline choices and applied filters | Which combinations work? | One group, checkboxes, counts, option search where useful, Show results, removable choices and Clear all. The evidence is in the rows described below. | Omit unknown values. Keep a way to undo a zero result. A failed enhanced request leaves the cards and retry link in place. | In the flow, with the same four groups, no full-screen layer. |
+| Collections | What does this look like installed? | `media.card`, separate maker link from `brand`, range link from `slug`, `name`, distinct colour bases and sizes, else piece count. Show the full local `summary` when the card is at least 360 px wide. A code hit shows the matching row in place of broad counts. | Dot grid for a missing image. Omit unknown copy and counts. | Two square rooms, or one large card by choice. |
+| Products | Which separate piece can I use? | Product `media.card`, `name`, `brand`, parent `collection`, `slug`, `type`, sizes and thickness. One chosen colour or exact code can show the corresponding `finishes[].image` in `gallery`. Save uses the shared list. A pictured finish offers Add to board. | Omit missing facts. Where other finishes have photos but this one lacks one, show Image pending. No image to place means no board action. Save still works. | Two squares. The plus sits on the picture. The board action has its own line. |
+| End of each list | Is there more? | A real next link and progress from the slice and list total. Page size 24 per list. | No link after the last page. No progress for a single page. | Same count, one centred action. |
+| Maker directory | Who produces these tiles? | Distinct `brand` IDs and `content/brands/*.json` names link to the corresponding profiles, in the page language. | Only makers represented in this scope. | Wraps below the results. |
+| Showroom help | Where can I see the material? | `content/site/settings.json` → `assist.title` and `assist.body`, then the showroom enquiry link. | Suppress missing or production placeholder copy. Keep the link. | Stacked above the frame's two showrooms. |
+| Board chooser, on request | Where should this go? | The pictured piece, collection, finish and code if known. Board A or B writes through the frame's Moodboards store. The link opens Moodboards. | Hide without a usable image or board service. A full board reports its state. | Native dialog with close, Escape and return focus. |
 
-### Page membership
+### Catalogue evidence
 
-Review snapshot from `content/`. The builder should derive the totals from the records published in each language. The two sets of figures below each count unique records.
+| Scope | Collections | Products | Scope | Collections | Products |
+| --- | ---: | ---: | --- | ---: | ---: |
+| All | 148 | 357 | Metal | 4 | 11 |
+| Stone | 34 | 94 | Terrazzo | 2 | 1 |
+| Marble | 13 | 44 | Decorative | 4 | 13 |
+| Terracotta | 4 | 13 | Patterned | 1 | 6 |
+| Wood | 5 | 17 | Artistic | 2 | 2 |
+| Concrete | 13 | 61 | Bricklane | 1 | 0 |
 
-| Page | Collections | Products |
-| --- | ---: | ---: |
-| All | 148 | 551 |
-| Stone | 34 | 152 |
-| Marble | 13 | 73 |
-| Terracotta | 4 | 17 |
-| Wood | 5 | 23 |
-| Concrete | 13 | 87 |
-| Metal | 4 | 15 |
-| Terrazzo | 2 | 4 |
-| Decorative | 4 | 15 |
-| Patterned | 1 | 7 |
-| Artistic | 2 | 4 |
-| Bricklane | 1 | 0 |
-| No look assigned, included in All only | 65 | 154 |
+Both languages use the same review set. All includes 65 collections and 95 pieces without an assigned look. Wallpaper has no collection and returns 404. The six makers are Ceramica Sant'Agostino, Florim, Kronos, Mutina, Provenza and WOW Design. The counts come from the records on this branch. Production must count the posts actually published for each language.
 
-Wallpaper has no entries. Terracotta contains Florim SensiTerre with 11 products, Provenza Fornace Provenza with 6, and WOW Design Cottage and Roots with none.
+- **Eligibility.** Start with `category = tiles` and an existing slug. For products require a matching parent collection and a product sheet. Follow the [product-sheet exclusions](../../../locks/product-sheet.md). Count each surviving decor, mosaic or individual piece once. Never expand colours, article rows or removed special pieces into product cards.
+- **Order.** D-096 for the scope, rotating makers for ranges and parent collections for pieces, using the record order and tie breaks. Unpictured cards follow pictured ones. A query keeps the relative order of the surviving cards. SensiTerre gets no pinned position.
+- **Compatibility.** A collection row uses its surface key, `surfaces[].name`, `format` and the colour IDs in that row's `codes` matched to `colours[].base` or `.name`. A piece uses its own `formats[].codes`, `finishes[].name` and `.group`, excluding separate finishes. The alternative surface comes from the Surface or Finish key fact. Ignore long descriptive sentences. Use record translations, then the record fallback. Size key facts fill a gap only where there is no format row. A lone colour with no row cannot acquire a size from another colour.
+- **Grouping.** Combine alternatives in one group with OR. Require every selected group on the same row. Group equivalent centimetre sizes only for discovery. Preserve axes, meaningful decimals, tolerances, other units, compound text and the original article values. Counts beside a checkbox refer to distinct cards across both lists compatible with the other groups. Applied totals distinguish collections and products. The heading always describes the unfiltered scope.
+- **Interaction.** A GET submission applies a group and preserves earlier choices. With script, selections can be staged across groups and option pages before Show results. The submitted URL is authoritative. The grid density stays in the tab session. The last view applies on a fresh visit, with explicit links and single-list results taking priority. Switching looks starts a new scope.
 
-### Order and pictures
+## Search and answers
 
-The opening six are an editorial choice for this review. SensiTerre, DIN, Lunaris, Nativa, Fayenza and Fornace Provenza put a different maker in each position. Follow with a mix of makers and ranges. On a look page keep their relative order. Start the products with photographed pieces of different shapes and makers, then take one from each series in turn, placing missing pictures last. Use any explicit record order in the build. No new ordering field is required.
+### Heading outline inside main
 
-### Comparing more collections
+1. `h1` Πλακάκια / Tiles, including the full current look when present.
+2. `h2` Φίλτρα / Filters, only in a requested chooser. The group is a fieldset with a visually hidden legend.
+3. `h2` Συλλογές / Collections, visually hidden when tabs are enhanced, followed by an `h3` for each range in this slice.
+4. `h2` Προϊόντα / Products and its `h3` piece names, on scopes with products. Same heading treatment. The inactive panel remains in the first HTML. A later page has only the requested list.
+5. `h2` Εργοστάσια / Brands.
+6. `h2` Δείτε τα υλικά από κοντά / See the materials in person.
+7. `h2` Προσθήκη σε πίνακα / Add to board, hidden inside the closed chooser until requested.
 
-- Default to two columns below 600 px, three from 600 px, four from 1051 px and five from 1320 px. At 1440 px the first photograph is 255 × 318 px. Small categories such as Terracotta start with four columns on a wide screen. Keep the chosen size when a filter leaves a single result.
-- Plus enlarges the cards and minus fits more across, up to seven on a wide screen. Store the preference for this tab session by view and screen width group. Keep it when following a look link or changing language. If storage is unavailable, keep the selection on the current page.
-- Reserve a 44 px target for the round save button even when the visible circle is smaller. Keep room photographs separate from the colour samples in the filter sheet.
+The trail, look index, views and shortcuts are named navigation regions. The short explanation of rooms versus pieces is an accessible description of the views on All. The facts, names, samples, links and scope totals are visible without interaction.
 
-### How matching works
+### What the HTML can answer
 
-- Name search reads the card name and maker, including the parent collection on a product. Case, accents and separators are ignored. An additional search field narrows long lists of choices. It accepts a multiplication sign or an x in a dimension. The more frequently documented collection values come first.
-- Any checked value within a group can match. All active groups must agree. Each group offers values compatible with the **other** groups. Chips remove a single choice. Closing the sheet keeps live changes. A different look opens its own unfiltered page.
-- Collections and products match independently. A large floor tile in a collection gives no size, slip class or colour to a related skirting. A product can match even when the collection’s base tiles do not. This is why the two counts can differ.
-- In a collection, read the surface by the key of `formats`, the dimension from the row’s `format`, and the colours from the IDs in that row’s `codes`. Use `colours[].base` where given, otherwise `name`. Separate palette entries or unlinked sizes support individual choices only. SensiTerre has six bases across 16 entries. Its Canneté surface at 60x120 cm matches Mattone and Sabbia.
-- In a product, join the same format row’s code keys to `finishes[].id`. Use the printed finish name and `group`, otherwise its own Surface or Finish key fact. Where no format table exists, use the product’s own size fact, preferring Nominal size to a tolerance paragraph. Preserve printed units. A unitless size stays as printed under the product-sheet lock. A numeric thickness carries mm.
-- Greek filter labels group plain Matt and Matte as Ματ and plain Gloss and Glossy as Γυαλιστερό. Preserve qualified surfaces such as Ματ - R10 and Ματ - R10 + PTV separately. English keeps the maker spellings, combining case variants. Parentesi uses the short phrase “Matt glaze” from its longer finish description.
-- Show a small material image beside a colour only when the matching ranges identify one common sample. Use the first documented swatch of a base. The room on a collection card always represents the collection.
-- For one selected colour, use a matching `finishes[].image` into that product’s `gallery[]`, respecting surface group and size. Where more than one matches, show the first pictured match. Only a single matching coded row adds `?cod=` to the product address. For example, Onda 5 Mattone links to `?cod=787177`. A product with a shared drawing keeps it. If other finishes have photographs but this choice has none, show Image pending. The shortlist stores the picture and link as they were when saved.
-- The compact `data-options` on each card holds one group per evidenced combination of surface and size, with the colour IDs that belong to it. IDs point to the respective checkbox lists in that file. Zero marks an unknown value. The shared gallery lookup at the end of `proposal.js` covers the 345 products with finish pictures. Build both from the imported records. No second catalogue or scraping step is needed.
-
-## 4. Search and answers
-
-### Heading outline
-
-- H1 Πλακάκια / Tiles, followed within the same heading by the full taxonomy name on a look page, for example Όψη terracotta / Terracotta look.
-  - H2 Συλλογές / Collections, visually hidden after enhancement. H3 for every collection name.
-  - H2 Προϊόντα / Products when present, visually hidden after enhancement. H3 for every model name.
-  - H2 Φίλτρα / Filters when the sheet opens. H2 for the record name in the review-only dialog.
-  - H2 Δείτε τα πλακάκια από κοντά / See the tiles in person.
-
-### Answers and evidence
-
-| Question | Where | Source | In the initial HTML? | If absent |
+| Question | Where | Evidence | Before script? | If unknown |
 | --- | --- | --- | --- | --- |
-| Who distributes these tiles and who makes them? | Site header and maker above each card name | Category and brand labels, site identity | Yes | Leave unknown maker information out |
-| Which looks are represented? | Text links and dedicated pages | Taxonomy and collection `sub` | Yes | Keep the collection in All |
-| Can I see more cards at once? | Size controls by the heading | Available width, active view and visitor preference | Both controls are in the HTML. Changing size needs script. | Leave the default size in place |
-| How do I compare rooms and pieces? | Two grids with their own links | Category, collection, product IDs, maker and name | Yes, both full grids | Omit an empty grid |
-| Is the colour, surface or size documented? | Choices, summaries, facts and the linked sheets | Palette, format codes, surface groups, finishes and key facts | Yes for labels and card facts. Intersections require script. | No inferred combinations |
-| Does this particular piece have that finish? | Product view, card picture and product link | Finish ID, gallery index, group, format codes | Default image and link, yes. Selected state requires script. | Shared drawing or labelled placeholder |
-| How do I keep or discuss a tile? | Plus button, list and visit action | Record ID, link, shared contact and showroom records | Contact and links, yes. Saving requires script. | Keep contact |
-| Can I order this exact combination or use it in a specific project? | Collection or product sheet, then enquiry | Maker evidence on those pages | No guarantee on the listing | Leave for the showroom to confirm |
+| What is here, how many ranges and how many pieces? | Trail, heading, totals, section names | Category and look terms, distinct IDs of eligible records | Yes, scope totals even on a filtered request | No empty look. Zero pieces is explicit. |
+| Which looks and makers can I browse? | Sample index, maker count, directory and maker links | `subs`, `sub`, `brand`, brand name | Yes, all populated look names and all six makers on All | Unclassified entries stay on All. No empty terms. |
+| What does it look like in a room? | Range grid | `media.card`, `summary` | Yes, on each linked batch | Dot grid or omitted summary |
+| Which range or piece matches my name or code? | Search form, result links and matching lines | Brand, collection and piece names, full values of `formats…codes` | Yes, in the GET response | Clear the search, or follow the other list. Never guess a code. |
+| Which colours, sizes and surfaces go together? | Choices, result counts, exact row, then the linked range or sheet | The compatible rows above, with key facts as fallback | Yes, the requested group and results are HTML. The full matrix belongs on the destination. | No inferred match. Suppress unsupported groups. |
+| Which piece, finish and thickness is this? | Product caption, selected image and sheet | `type`, `finishes`, `formats`, `thickness`, `gallery`, `keyFacts` | Yes, on this batch or a filtered response | Omit the missing value, keep the link. |
+| How do I reach more or compare choices? | Progress, next link, sibling lists | Scope, filtered totals and list positions | Yes for lists and links. Density changes require script. | At the end, omit the next link. |
+| Can I keep this piece? | Product plus and pictured finish's board action | Record ID, site path, photograph, identified finish and exact code if known | The product link works without script. Personal actions need the browser stores. | Hide unsupported actions. No collection plus. |
+| Can I order it and when? | Product or collection enquiry | No availability evidence in this family | No | Make no supply, price or delivery claim. |
+| Where can I see it? | Assistance band and showrooms | `settings.assist` and shared showroom records | Yes | Retain the contact route. |
 
-### Alternative text
+### References to try
 
-- The look index is text only. Colour samples beside filter labels are decorative and take empty alt text.
-- A collection photograph uses the localized `media.card.alt` describing the room and documented material. Use the supplied focal position, as for Fornace Provenza.
-- A product uses its own picture’s alt text, identifying drawings as such. A selected front view names the model, colour and applicable group. A missing image has a visible label.
+Names ignore case and accents. An exact code takes precedence over a name in the current scope. Trim surrounding spaces and match the complete reference, preserving punctuation and leading zeroes. The checkout has 5,165 collection code cells and 1,756 product code cells, with 6,904 distinct codes. Seventeen repeat. Return each matching card once, even when two makers use the same code. Keep both list counts visible when a code crosses lists.
 
-### Publication handover
-
-Use a stable pair of routes per page, `/categories/tiles/` and `/en/categories/tiles/`, with `<sub>/` appended for each published look. The local filenames model these routes. The H1, look links, maker labels and all cards exist before script runs. In WordPress use published records, real bilingual child links and corresponding reciprocal language links. Use the page’s own language URL as canonical. Do not add filter combinations or review pages to the sitemap. Keep review indexing restrictions.
-
-Proposed for the build are the category and optional look name with the site name as title, a description drawn from the visible heading, maker names and counts, the first card as social image and a CollectionPage with the visible collection ItemList and breadcrumb trail. Metadata, canonical and language tags, structured data, sitemap and responsive image derivatives belong to the build. Validate them on staging. No product offers or ratings. The first collection photograph has high priority. Other images are lazy with reserved frames.
-
-## 5. What changed from the page as it stands, and why
-
-The pack shows one collection and one look. The proposed catalogue reads the full record set, opens with a single line of look names, and keeps separate routes for real looks. The old count treated SensiTerre textures as colours. Counting bases makes the card agree with the collection. Direct product access and the shared list let a visitor compare pieces without opening several series first. The filter drawer replaces the pack’s sort and filter bar. The header, search, footer and assistance layout stay shared.
-
-### Wording for approval
-
-| Greek | English |
+| Input | Expected result |
 | --- | --- |
-| Πλακάκια ανά όψη · Όλα · Όλα τα πλακάκια · Όλες οι όψεις | Tiles by look · All · All tiles · All looks |
-| Μέγεθος καρτών · Μεγαλύτερες κάρτες · Μικρότερες κάρτες · Στήλες | Card size · Larger cards · Smaller cards · Columns |
-| Πέτρα · Μάρμαρο · Terracotta · Ξύλο · Τσιμέντο · Μέταλλο · Terrazzo | Stone · Marble · Terracotta · Wood · Concrete · Metal · Terrazzo |
-| Διακοσμητικά · Μοτίβα · Καλλιτεχνικά · Bricklane | Decorative · Patterned · Artistic · Bricklane |
-| Προβολή καταλόγου · Συλλογές · Προϊόντα · Φίλτρα | Catalogue view · Collections · Products · Filters |
-| Συλλογή ή προϊόν · π.χ. · Αναζήτηση στις επιλογές | Collection or product · e.g. · Search options |
-| Εργοστάσιο · Χρώμα · Επιφάνεια · Διάσταση | Brand · Colour · Surface · Size |
-| Ματ · Γυαλιστερό · Σατινέ · Ματ υάλωμα | Matt or Matte · Gloss or Glossy · Satin · Matt glaze |
-| Καθαρισμός · Αφαίρεση · Εμφάνιση · Κλείσιμο | Clear all · Remove · Show results · Close |
-| Δεν βρέθηκαν επιλογές. · Δεν βρέθηκαν αποτελέσματα για αυτές τις επιλογές. | No options found. · No results for this selection. |
-| Περισσότερες συλλογές · Περισσότερα προϊόντα · Ν από Μ | More collections · More products · N of M |
-| χρώμα / χρώματα · διάσταση / διαστάσεις · προϊόν / προϊόντα | colour / colours · size / sizes · product / products |
-| Εικόνα σε αναμονή · Προσθήκη στη λίστα επιλογών | Image pending · Add to shortlist |
-| Προϊόντα συλλογής · Επικοινωνήστε μαζί μας | Collection products · Contact us |
-| Δείτε τα πλακάκια από κοντά | See the tiles in person |
-| Συγκρίνετε χρώματα και επιφάνειες στις εκθέσεις μας στο Περιστέρι και στο Κολωνάκι. | Compare colours and surfaces at our showrooms in Peristeri and Kolonaki. |
+| Terracotta → Florim → Mattone | SensiTerre and five matching standalone pieces. The range itself has six colour bases, nine sizes and eight piece pages. |
+| [781549](http://127.0.0.1:3215/en/categories/tiles/?q=781549) | Range link ending in `/collections/florim-sensiterre/?col=sabbia-grana&sur=smart-in-out-r11-ptv&cod=781549#sizes`. A format row belongs to its collection. |
+| [787177](http://127.0.0.1:3215/categories/tiles/?q=787177) | Onda 5, Mattone, Matte Silk. Link to `/products/florim-sensiterre-onda-5/?cod=787177#sheet`. Save and the board layer keep the exact article. |
+| [BL001](http://127.0.0.1:3215/categories/tiles/?q=BL001) | Kronos Block and Carrière du Kronos. Keep both links. |
+| [128206](http://127.0.0.1:3215/en/categories/tiles/?q=128206) | WOW Design matches in both lists. A collection hit cannot hide a separate product hit. |
 
-## 6. Needs a field
+**Picture alternatives.** Use the local `media.card.alt` for the room or piece, describing what is shown. For a known finish use the piece, colour and surface in page language. Repeat neither a caption nor a filename on decorative images. The look samples, All montage, option samples and board thumbnail have empty alt text because the adjacent words identify them. The dot grid has a visible Image pending label. Shared logos and showroom photographs keep the frame's alternatives.
 
-None for this proposal. Maker data comes from the two existing tile locks. The visit copy fills existing assistance slots for review. Afoi Deli can decide the missing look assignments in the existing `sub` field. Only a maker can supply missing measurements or evidence for additional combinations.
+**Publication handoff.** The preview models clean relative canonicals for checking navigation. Build the production head from the published terms and counts. Keep the existing category and look titles, the list name and page number for later pages, a factual description naming counts and makers, the clean self-canonical for each path, paired Greek and English pages where both exist, and Greek as x-default. Never give a query, picker or board its own index entry. Retain staging robots restrictions. Include eligible category and populated look URLs in the site sitemap. Keep `CollectionPage`, `BreadcrumbList` and a collection `ItemList` for the visible slice, with absolute positions and total length. Omit a collection list where there are no collection links. No product schema, FAQ, offer, rating or hidden inventory. Validate the built output separately.
 
-## 7. Rules this changes
+## What changed from the page as it stands, and why
 
-The owner's revision changes the standard catalogue grid for this family. Allow smaller cards, the homepage size controls and a square collection crop on phones. Use the heading and maker line on each card to identify the category and its makers. Remove the introductory sentence and brand links at the top. Greek uses Εργοστάσιο for the brand filter. These changes apply only to this proposal. The existing collection and product locks stay unchanged.
+- A strip of actual materials lets someone recognise a look before knowing the maker's terminology. It also exposes the destinations shared with Feel. The sample for Terracotta is Mattone from SensiTerre.
+- Counts explain the scope next to the heading. The maker count takes the visitor straight to six profiles on All. Each room retains a separate maker link.
+- The name and code field is always within reach at the start. A reference can bypass the visual browse entirely. A shared code gives a choice of correctly named destinations.
+- Larger room crops at desktop width and two compact square cards on a phone keep adjacent ranges comparable. A visitor can enlarge a piece without losing their other view's density.
+- The filter panel opens next to the results. A visitor can see the effect on both lists before applying, remove just one choice, or use ordinary links and forms without script.
+- A plus saves a product. Add to board shows the pictured finish and asks which board to use. Only an unambiguous article adds an exact reference. An image without a confirmed article remains a labelled visual reference.
 
-## 8. Questions for the owner
+### Local wording for approval
 
-- Keep the first six collections in this order, with one from each maker?
-- Keep the short look labels, Greek surface wording and showroom copy above?
+The table includes visible words, action names, feedback and accessible descriptions. Terms, short look names, makers, article values and shared frame strings remain record or site copy.
 
-## 9. Not checked
+| Ελληνικά | English |
+| --- | --- |
+| Διαδρομή πλοήγησης · Αρχική · Πλακάκια | Breadcrumb · Home · Tiles |
+| Όλα · Όλες οι όψεις · Πλακάκια ανά όψη | All · All looks · Tiles by look |
+| Προβολή καταλόγου · Συλλογές · Προϊόντα | Catalogue view · Collections · Products |
+| Δείτε τα πλακάκια σε χώρους στις Συλλογές. Στα Προϊόντα θα βρείτε ντεκόρ, ψηφίδες και μεμονωμένα τεμάχια. | Browse Collections to see tiles in rooms. Open Products for decors, mosaics and individual pieces. |
+| 1 συλλογή / Ν συλλογές και 1 προϊόν / Ν προϊόντα από 1 εργοστάσιο / Ν εργοστάσια | 1 collection / N collections and 1 product / N products from 1 brand / N brands |
+| Όνομα ή κωδικός · Αναζήτηση | Name or code · Search |
+| Φίλτρα · Εργοστάσιο · Χρώμα · Επιφάνεια · Διάσταση | Filters · Brand · Colour · Surface · Size |
+| Αναζήτηση στις επιλογές · Δεν βρέθηκαν επιλογές. | Search options · No options found. |
+| Προηγούμενες · Επόμενες επιλογές · Εμφάνιση | Previous · More options · Show results |
+| Καθαρισμός · Αφαίρεση · Κλείσιμο | Clear all · Remove · Close |
+| Δεν βρέθηκαν αποτελέσματα για αυτές τις επιλογές. | No results for this selection. |
+| Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά. | Could not load results. Please try again. |
+| Μεγαλύτερες κάρτες · Μικρότερες κάρτες · Στήλες | Larger cards · Smaller cards · Columns |
+| χρώμα / χρώματα · διάσταση / διαστάσεις · Εικόνα σε αναμονή | colour / colours · size / sizes · Image pending |
+| Περισσότερες συλλογές · Περισσότερα προϊόντα · Ν από Μ · σελίδα | More collections · More products · N of M · page |
+| Εργοστάσια · Κλείστε ραντεβού | Brands · Book a visit |
+| Προσθήκη στη λίστα επιλογών · Προσθήκη σε πίνακα | Add to shortlist · Add to board |
+| Πίνακας Α · Πίνακας Β · Moodboards | Board A · Board B · Moodboards |
+| Προστέθηκε στον πίνακα A/B. · Ο πίνακας είναι γεμάτος. | Added to board A/B. · This board is full. |
 
-Chromium checked all 24 pages at 320, 390, 760, 761, 980, 1050, 1051, 1250 and 1440 px for page overflow and checked list membership and tab totals. Exercised both languages, the 390 px look navigation, keyboard tabs, dialog focus, Escape and backdrop, filters, clearing, empty results, more results, shortlist persistence, the pilot links and the full Greek lists without scripts. Additional checks covered size limits, separate view preferences, switching widths and looks, expanding all looks, keyboard dismissal and reduced motion. The screenshots use the original picture-store files cached for this browser session.
+## Needs a field
 
-Still to verify on physical phones, Safari, Firefox and a screen reader. No exhaustive visual review of all 699 card photos or every finish. The static server cannot test native WordPress detail routing beyond the pilot, real email delivery, publication settings or production speed.
+None. There are no sample specifications or invented images. The `samples` map in [review.js](review.js) identifies the real chart crops used for this review. A new look can use the first eligible swatch in listing order, or just its name. No new editorial field, maker statement, upload or manually ordered card is needed.
+
+## Rules this changes
+
+The following is a request to revise the approved [tile-category lock](../../../locks/tile-category.md) and [specification](../../pages/TILE_CATEGORY.md) at build time. This proposal changes no lock, mapping, record or shared file.
+
+| Approved part | Proposed change and boundary |
+| --- | --- |
+| Opening table and approval notes, D-093 to D-099, D-105 | The older Records line and historic link counts use 551 products. The current surviving sheets give 357. Terracotta → Florim → Mattone now yields one collection and five pieces. Keep the 11 populated routes per language, All membership, D-095 order and D-096 rotation. The full review uses this checkout instead of the smaller WordPress preview import. |
+| §1 Facts, maker and search | Read the brand profile path alongside the name. The name field gains exact lookup of existing code values and evidence for the matched article link. Show the matched row on an exact result. Do not assign new product IDs or expose a speculative combination. Surface names, support for missing values and relationships remain D-094 and D-123. |
+| §1 Pictures and choices | Reuse chart swatches in the look navigation as well as the chooser. An exact code can select a finish image just like a colour. The board preview repeats the identified image, separate from the record's card and social photo. No new photography or documents. |
+| §2.1–2.2 Trail and identity | On a phone the trail stops visually at Tiles. The look remains in the heading. Add scope counts, maker jump and visible query. Grid controls move into the toolbar. |
+| §2.3 Looks and variation table | Replace the text row and overflow chevron with named sample links, swipe and an expandable grid. Show all the destinations in HTML. The current sample can be centred, so All need not be visible at the same time. D-131 routes and the short names stay intact. |
+| §2.4 and §2.7 Views, visibility and sheet | Replace the right drawer, scrim and full-screen phone dialog with one inline group before the lists. Move the query out of the sheet. Use ordinary anchors and GET forms. Enter submits the query. A wide screen gets the four offered shortcuts, smaller screens get one Filters entry with the same choices inside. This qualifies D-093 and the shortcut wording of D-123. Maintain applied count, chips, upward recall, focus, cancellation of stale responses, retry, session view and compatible formats under D-122–124. |
+| §2.5–2.6 Lists, frames and starting columns | Default 2 below 761, 3 at 761–1050 and 4 from 1051, including 1320 and wider. Keep that grid even for a sparse look. No stretch to fill a row. Density is 1–2 on phones and 2–7 as width allows elsewhere, per view and breakpoint. Use 24 per list instead of a separate visual 8/12 minimum and row rounding. Room ratios, 8% product inset, context cover, 360 px summary threshold, touch targets and placeholder remain. |
+| §2 Product choices, D-125, and shared parts | The room's stretched range link excludes a separately focusable maker profile. A range remains link-only. A picture-backed product gains an explicit board action beside the existing Save behaviour, with a board destination dialog only. No card preview dialog. Reuse shared storage and keep personal data in the browser. |
+| §2.8 and section order | Add the linked maker directory after the lists. Keep the shared assistance copy, link and footer after it. The optional board dialog follows the band in document order. |
+| §3 Outline, answers and links | Move the optional Filters heading before the lists. Add the directory, optional dialog heading, name and code answers, linked brands and explicit scope counts. The visible batch and linked pages replace the historical all-at-once link totals. Page titles keep the list and page number on later pages. The prototype uses a compact separator. Preserve the published metadata pattern and social image policy. |
+| §3 Canonical, indexing and navigation | Replace “filters never in an address” and the script requirement. GET makes the filtered selection shareable. Tabs can record the view. Grid size remains local. Strip all query and fragment state from the canonical, retaining the exact category, look or numbered path. Continue omitting queries from the sitemap. Retain the publication stage and empty-look rules. |
+| §4 Reads, first HTML and on demand | At import, make existing code values, row references, brand paths, scope totals and look swatches available through the listing mapping. Include the query, look crops, maker directory, links and optional board shell in the first HTML. Replace the closed sheet with an inline chooser on request. Request up to 48 options instead of 200. Return a selected photo only in the relevant answer. Preserve the 24-card limit, independent plain pagination, same-row counts and empty-state fallbacks. |
+| §4 Pictures, D-121 | Default card widths are approximately 169 / 223 / 314 px at 390 / 768 / 1440. Update the slot sizes and matching preload in the build. Prioritise the first card of the requested view, normally the first collection. Other cards use lazy loading with auto sizes. Wide room photographs need enough source pixels for a portrait crop. The preview uses 320 px derivatives for small chart crops. Reuse real available widths and each record's own position in production. |
+| §4 Caches and verification | Keep category budgets, listing-table fallback, catalogue versioning and invalidation on import or retirement. Include scope, language, selection, view, page and response type in cache keys. Extend build checks to cover both new GET paths and the existing enhanced behaviour. No budget exception. |
+
+### Shared rules affected
+
+- **Design.** The family grid above supersedes the generic listing counts in `docs/rules/design.md`. The rectangular samples navigate between looks, unlike the square colour choices. Use the v2 frame's sentence-case controls, underlined maker links, directional marks and compact search arrows. Reserve the plus for Save. Keep the shared header, menu, global search, assistance and footer unchanged.
+- **Accessibility.** The owner's maker link changes the single focus stop for collections in `docs/rules/accessibility.md`. Use sibling links, never nested anchors. Products can have an additional board stop. The local query is a labelled search form with explicit submission. The shared search retains its combobox. Filter shortcuts are links with expanded state when enhanced. The inline region has no focus trap. Escape closes it and restores focus. Use checkboxes for multiple choices. Current, hover and focus cues identify active tabs, groups, look links and card titles where continuous underlining is absent. The actual board dialog remains modal.
+- **Performance and search.** The arbitrary-filter URL prohibition in `docs/rules/performance.md` yields to GET links and forms and D-124. They provide useful navigation while the canonical remains clean. Keep plain links and the visible evidence required by `docs/design/SEO_MEDIA.md`. The prototype's local record reader and HTML responses are for review only. The build should extend the existing indexed listing family and shared readers. Never scan records on a live request or send the catalogue to the browser. Recheck PHP mapping tests, all affected WordPress listing suites, budgets, head tags, image sizes and keyboard behaviour before a build lock is updated.
+
+## Questions for the owner
+
+None required to review the design. The two visible choices to judge are four rooms across at 1440 px and the inline filter panel on a phone.
+
+## Not checked
+
+- **Checked here.** A no-script crawl made 100 requests through both languages, all 24 initial pages, 54 later batches, filtered references and missing routes. Each list matched its eligible records exactly once. Chromium followed the no-script forms in both languages and verified a second product page and its language link. With script, tests covered the Feel link, keyboard tabs, Escape and focus return, an interrupted request and retry, saving Onda 5 and adding its Mattone article to Board B. Both category languages were checked for horizontal overflow at 14 widths from 320 to 1920 px, including 390, 761, 1051 and 1440. Captures used reduced motion and record media. Thirteen products have no card image.
+- **Still to check in the build.** Physical iPhone and Android devices, Safari, Firefox, assistive technologies, complete WCAG conformance, production language redirects, every linked detail page and the full Moodboards destination. Some destinations are outside the static preview pack. The local tests cover the link targets and stored selections.
+- **Outside this proposal.** Live WordPress import and retirement, cache invalidation, actual server and CDN performance, media rights, production indexing, sitemap, metadata, structured data validation and search-engine results. No claim about live speed or visibility follows from a design preview.
