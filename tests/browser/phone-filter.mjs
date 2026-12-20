@@ -55,9 +55,16 @@ export async function checkFilters(page, prefix) {
   assert.equal(await page.locator("[data-filter-count]").textContent(), "");
 
   // Return the same controls when reversing direction without covering the cards on the way down.
-  await page.evaluate(() => window.scrollTo({ top: 1000, behavior: "instant" }));
+  // Each scroll waits for its scroll event, as a visitor's two movements arrive in different frames: two programmatic
+  // scrolls inside one frame reach the page as a single event and the direction between them is lost.
+  const scrolled = move => page.evaluate(move => new Promise(resolve => {
+    addEventListener("scroll", () => resolve(), { once: true, passive: true });
+    if (move.to !== undefined) window.scrollTo({ top: move.to, behavior: "instant" });
+    else window.scrollBy({ top: move.by, behavior: "instant" });
+  }), move);
+  await scrolled({ to: 1000 });
   await page.waitForFunction(() => document.querySelector(".listing-bar").getBoundingClientRect().bottom < 0);
-  await page.evaluate(() => window.scrollBy({ top: -160, behavior: "instant" }));
+  await scrolled({ by: -160 });
   await page.waitForFunction(() => {
     const bar = document.querySelector(".listing-bar").getBoundingClientRect();
     const header = document.querySelector("header.header").getBoundingClientRect();
