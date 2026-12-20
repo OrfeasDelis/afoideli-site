@@ -9,6 +9,37 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-182 · 2026-12-20 · The tap collection is rebuilt from its v2 design, with a featured model chosen by Afoi Deli
+
+**Decided by the owner.** He merged the v2 design of the tap collection, pull request #109 (Fantini Nostromo), on 20
+December 2026, and his brief for the seven merged v2 collection designs asks for each to be built in turn ("Tiles first,
+then faucets"; "Apply this same cycle to every family"). After the tile collection's lock (D-181) the build session
+asked him three questions; his answers:
+
+- The finish study's photographs: "Build now with fallbacks (Recommended)": the records hold only E013B's Chrome photo;
+  the other ten finish photographs and the new room scenes come in a separate data pull request once he uploads them
+  from his computer. Until then a finish shows its own sample, never another finish's photograph.
+- The model and finish the study opens on: "Editorial choice in sidecar (Recommended)": a new Afoi Deli field names
+  them; Nostromo gets E013B in Matt British Gold PVD.
+- 5002T904W and 5002G995, which Fantini's data sheets list under Nostromo Small: "Keep them in the grid": all 42 stay in
+  the finder until Fantini answers; the proposal's separate note is not built.
+
+1. **A merged proposal for a locked family is his decision to change its lock** (`CLAUDE.md`, "Who decides", 3): the
+   changes are the proposal's notes' section 7, within his three answers above.
+2. **`featured`** (`lib/content/schemas/records.ts`): `{ product, finish }` on a collection record, Afoi Deli's choice;
+   the sidecar's `featured` writes it (`scripts/lib/digest`); integrity rule 2 holds that the product is one of the
+   collection's and the finish one of the product's. Optional, so `schema/VERSION` stays 4. Nostromo's record, which no
+   sidecar in this repository makes (it came from the Next.js pipeline), holds it directly. A collection without it
+   shows its finishes as a list, with nothing to choose.
+3. **The designer credit**: the opener names no designer; each model keeps its own (Davide Mercatali), as before
+   (the proposal's "Needs a field", 3). The collection's `keyFacts` credit is not changed until Fantini's credit is
+   reconciled.
+4. **Add to board** is the page's own action, on the Moodboards selection route (D-160) for the chosen model and finish;
+   the boards' store and the route's settings are given to this family by `inc/tap-collection.php` itself, so no file
+   of the Moodboards lock changes.
+5. **The build is one pull request**, `tap-collection-v2-build`, pinned under this entry; his approval of it gets its
+   own entry after his merge. Nothing is deployed.
+
 ## D-181 · 2026-12-20 · The tile collection v2 is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the tile collection v2, pull request #110, on 20 December 2026 at
