@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. What came before is in
 [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-20 at 22:40 Athens time, on the branch `tap-collection-v2-lock`, by the session that built it: **the tap collection v2 is on `main`** (the owner merged #112 as `1721045`, "112 merged"), and this branch is its lock step: D-184 records his approval and the lock is pinned on it. The tile collection v2 is on `main` and locked (D-181). Nothing is deployed. What was checked on the build, and what was not run, is in the paragraph before this one (`docs/state/history.md`); on this branch `npm run check` passed. Next: the owner merges this lock; then the tile category v2 when its design is merged (D-178), and the five new collection templates (#104 to #108), one build pull request and one draft lock at a time. Waiting on the owner: Nostromo's ten finish photographs and room scenes from his archive, for a data pull request. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-21 at 01:30 Athens time, on the branch `tile-category-v2-build`, by the session that built it: **the tiles category v2 is built** from the design the owner merged, #114 (D-185), in pull request #115, for his review. The lock `tile-category` is pinned on D-185 (version 10); after his merge his approval gets its own entry and the lock is pinned again, in a small pull request (as D-181). Nothing is deployed. On this branch: `npm run check` passed; `npm run test:wp` passed (889 checks in 15 suites, on a disposable WordPress with MariaDB 10.11 and PHP 8.3); `tests/browser/tile-category.mjs` (15 steps at 390 and 1,440 px) and the adapted `phone-filter.mjs`, `filters-share.mjs` and `mobile.mjs` passed in Chrome without a window; 98 page-widths from 320 to 1,920 px without sideways scroll or a target under 44 px. Not run: a phone, Safari, Firefox, touch by finger, a screen reader, a structured-data validator, Polylang Pro, the other browser tests. Next: the owner reviews #115; then its lock pull request; then the five new collection templates (#104 to #108). Waiting on the owner: Nostromo's ten finish photographs. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
@@ -41,6 +41,11 @@ Moved unchanged to [`docs/state/history.md`](state/history.md), under the same h
   Pro; the family base's production-stage branches (`noindex`, blanked placeholders: moved unchanged, the test site is
   at the review stage); the search typed on the phone profile, its LCP and CLS, and a catalogue of 20,000 products;
   `scripts/perf/measure.mjs` on the pages that gained the business's query.
+- **The tiles category v2 (D-185, #115):** a phone, Safari, Firefox, touch by finger or a screen reader; the pull
+  request's preview opened on a phone (it was opened once by the build session in a cloud browser, below); a
+  structured-data validator; Polylang Pro's English addresses; `tests/browser/` other than the four named above; the
+  page's script on a slow network. The scope counts on the preview are those of its ten imported collections, not the
+  catalogue's.
 - **The sanitary category's build:** a phone, Safari, Firefox or a screen reader; the preview link (it imports no
   sanitary collection); a structured-data validator; Polylang Pro's English addresses; WordPress's sitemap leaving out
   the empty Bathtubs term (the test site's server does not serve it); the digest of Enjoy, Teseo and APP run again with
@@ -217,11 +222,14 @@ Say these plainly to the owner. None of them has run.
   the script reads them and otherwise the swatch of the colour's own label. The server prints the opening picture by
   the same rule, so the two must stay in step. While a new picture loads, `.tc-sample` has the class `is-loading`.
   The picture is lazy, so one changed while it is off the screen loads when it comes near.
-- **The tiles category's hooks.** The server prints every card with `data-id`, `data-maker` and `data-options`
-  (groups `surface,size,colour…` joined by `;`, numbers into the sheet's lists, 0 where unknown) and a collection's
-  `data-samples`; a product's finish photographs are in the JSON block `tiles-photos`. The interface words the script
-  repeats are the root's data attributes. Change a rule in `inc/tile-category.php`, never in the script. The card size
-  is kept under `tiles.columns.<view>.<initial columns>` in `sessionStorage`.
+- **The tiles category v2 (D-185) speaks GET.** `q`, `maker`, `colour`, `surface`, `size` (a choice's own words,
+  resolved by `afoideli_tiles_resolve()` against the page's choices table), `view=products`, `choose`, `find`, `offset`.
+  Every result, chooser and later page is printed by the server; `assets/js/tile-category.js` fetches the same addresses
+  and takes `#filters`, `#totals` or a list's section. An exact code is a search key `{7|8|1|5|4|9}` written by the
+  mapping (version 3), so a name typed never meets part of a code; each card keeps its codes with their rows. A maker's
+  choice carries its brand id as its sample (the directory's links). The view and the columns are kept in
+  `sessionStorage` under `tiles.view` and `tiles.<list>.<width group>`. The listing route still answers the family's
+  cards; the page no longer loads `catalogue-listing.js`.
 - **An empty look is Not found** through WordPress's `request` filter (`afoideli_tiles_not_found()`), which drops what
   WordPress read from the address: otherwise Polylang sends the English address to the Greek term's.
 - **A second test site with only the preview's records** shows what a pull request's preview will: the setup script with

@@ -87,6 +87,38 @@ plain links, each record once; the budgets. `tests/browser/tile-category.mjs`: t
 chooser in place, a failed request and retry, Save and Add to board with the selected article, density and reduced
 motion, at 390 and 1440 px.
 
+### Decided by the build, for the owner
+
+Where the proposal left a point open, or its review server did something the notes do not ask, the build chose as
+follows; each is his to change.
+
+1. **The order of a chooser's choices** keeps D-094 (the values more collections hold first, then by name). The
+   proposal's reviewer listed them by name (its `filters-en.jpg`); its notes do not name this as a rule it changes.
+2. **A product card's size** keeps the record's own words («30x30», «5,7x23,2»), as v1 did (D-123: original article
+   data); the reviewer printed its normalised index words («30x30 cm»).
+3. **A failed request** shows the notes' sentence with a link «Ξανά» / "Retry", which repeats the same request with
+   script and reloads the address without it.
+4. **The board dialog** asks the Moodboards selection route (D-160) with the shown finish (`?fin=`) or the article
+   (`?cod=`), as the tile collection does (D-180); until it answers it says the Moodboards words' «Φόρτωση…», then whether
+   the piece goes as an exact article or a visual reference, and only then shows Board A and Board B. The result is the
+   proposal's «Προστέθηκε στον πίνακα B.» / «Ο πίνακας είναι γεμάτος.».
+5. **Words the page does not hold** in an address (a colour no card has, a group not offered) are ignored, never
+   matched; a choice's words are compared as the lists compare them (case and spaces aside).
+6. **An address that names its view** (`?view=products`, `#products`) becomes the tab session's view (D-124).
+7. **«Φίλτρα» keeps a 44 px target** below 371 px, where the proposal's sheet hides its icon.
+8. **The colour samples** in a chooser are the 320 px width of the swatch (as the reviewer's), with no `srcset`.
+9. **The listing route** (`/wp-json/afd/v1/listing/tile-category`) keeps answering the family's cards for JSON
+   clients; the page's own script no longer uses it, so `assets/js/catalogue-listing.js` is not loaded here.
+10. **The title, the description and the band** are unchanged from v1 (D-097, D-064).
+
+### Differences from the proposal, as built
+
+Compared at 390 and 1,440 px in both languages with the proposal's eight screenshots (pull request #115 has them side
+by side): the layout, the type, the looks line, the cards, the chooser and the directory match. Differences: the
+chooser's order (1, above); the product line's sizes (2); the proposal's catalogue counts were made from this
+branch's records by its reviewer and agree with the WordPress counts (148 collections, 357 products, 6 makers, 11
+looks); its first six collections are the rule's (D-096), as v1.
+
 ## Product choices (D-125)
 
 Use plain «Συλλογές» / “Collections” and «Προϊόντα» / “Products” tabs without totals. Retain the counts
