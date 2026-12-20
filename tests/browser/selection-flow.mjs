@@ -50,7 +50,7 @@ export async function checkSelectionFlow(page, prefix) {
   await page.goBack();
   await page.locator("#" + product + ' h3 a[href*="bas=ceramic-ag"]').waitFor();
 
-  // v2 (D-182): the featured model leads its type, so this one is past the first eight: its address opens its group.
+  // Past the first eight of its group: its address opens the group.
   await page.goto(prefix + "/collections/fantini-nostromo/?fin=matt-black#fantini-nostromo-5002e010b-4400m111a", { waitUntil: "domcontentloaded" });
   const model = page.locator("#fantini-nostromo-5002e010b-4400m111a");
   await model.locator(".no-save").click();
@@ -65,8 +65,8 @@ export async function checkSelectionFlow(page, prefix) {
   const octo = page.locator("#zucchetti-zox5760");
   const photo = octo.locator(".no-product img");
   const original = await checkCardPhoto(photo, "zox5760-x.webp");
-  // v2 (D-182): the finder's finish choice; the card's whole link carries it.
-  await page.locator('.no-search select[name="fin"]').selectOption("xp21");
+  // v2 (D-182, D-183): the finishes' small row at the head of the models; the card's whole link carries the choice.
+  await page.locator('.no-finishes label:has(input[value="xp21"])').click();
   assert.match(await octo.locator(".no-product").getAttribute("href"), /\?fin=xp21$/);
   await checkCardPhoto(photo, "zox5760-xp21.webp");
   await page.locator(".no-clear").click();

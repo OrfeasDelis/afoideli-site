@@ -29,29 +29,25 @@ export default async function tapCollection({ ROOT, check, read, get, lastMetric
     check(`${lang}: one h1, the collection's name, with the maker's link`,
       count(html, /<h1\b/g) === 1 && /<h1 id="collection-title">Nostromo<\/h1>/.test(html) && new RegExp(`class="s-maker s-label" href="[^"]*${prefix}/brands/fantini/"`).test(html));
     check(`${lang}: the trail goes to the category`, new RegExp(`<nav class="s-crumb"[\\s\\S]*?href="[^"]*${prefix}/categories/taps/"`).test(html));
-    check(`${lang}: the opener: name, the room first, the summary, the material and the finish count, the jump to the finishes`,
-      /class="s-name"[\s\S]*class="s-gallery"[\s\S]*class="s-description"[\s\S]*class="s-facts"[\s\S]*class="s-jump" href="#range"/.test(html) &&
+    check(`${lang}: the opener: name, the room first, the summary, the material and the finish count, the jump to the models`,
+      /class="s-name"[\s\S]*class="s-gallery"[\s\S]*class="s-description"[\s\S]*class="s-facts"[\s\S]*class="s-jump" href="#products"/.test(html) &&
       /hero\.webp/.test((html.match(/<div class="s-gallery"[\s\S]*?<\/figure>/) || [""])[0]));
     check(`${lang}: the designer's credit is not in the opener (the products credit their own)`, !/Matteo Thun/.test((html.match(/<div class="s-opening"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/) || [""])[0]));
-    const study = (html.match(/<section id="range"[\s\S]*?<\/section>/) || [""])[0];
-    check(`${lang}: the page links in the flow, no section tracking`, /<nav class="no-jumps"/.test(study) && !/SectionNav/.test(html));
-    check(`${lang}: the finish study opens on E013B in Matt British Gold PVD: 50 P6 E013B and the built-in 4400M111A, apart`,
-      /<p class="no-current">Matt British Gold PVD<\/p>/.test(study) && /<dd class="no-code">50 P6 E013B<\/dd>/.test(study) && /<dd>4400M111A<\/dd>/.test(study));
-    check(`${lang}: eleven finishes, each with the featured model's own code`,
-      count(study, /name="no-finish"/g) === 11 && /value="matt-white"[^>]*data-code="50 29 E013B"/.test(study) && /value="chrome"[^>]*data-code="50 02 E013B"/.test(study));
-    check(`${lang}: a finish without a photograph of the model shows its own sample, never another finish's photograph`,
-      /value="matt-british-gold-pvd"[^>]*data-sample="/.test(study) && !/value="matt-british-gold-pvd"[^>]*data-photo=/.test(study) && /class="no-sample"><img src="[^"]*p6-matt-british-gold-pvd/.test(study));
-    check(`${lang}: the model link carries the finish, and «Models in this finish» applies it`,
-      /class="s-link no-article" href="[^"]*\/products\/fantini-nostromo-5002e013b-4400m111a\/\?fin=matt-british-gold-pvd"/.test(study) && /class="s-link no-see" href="[^"]*\?fin=matt-british-gold-pvd#products"/.test(study));
+    check(`${lang}: no finish study when the page opens (D-183), the page links in the flow, no section tracking`,
+      !/id="range"|class="no-stage|class="no-display/.test(html) && /<nav class="no-jumps"/.test(html) && !/SectionNav/.test(html));
+    const picker = (html.match(/<fieldset class="no-finishes" id="finishes"[\s\S]*?<\/fieldset>/) || [""])[0];
+    check(`${lang}: the finishes are a small row of samples at the head of the models: «all» and the eleven, with their marks`,
+      count(picker, /name="fin"/g) === 12 && /value="matt-british-gold-pvd" aria-label="Matt British Gold PVD · P6"/.test(picker) &&
+      html.indexOf('id="finishes"') > html.indexOf('<section id="products"'));
     const models = between(html, '<section id="products"', '<dialog id="quick"');
     check(`${lang}: every product of the collection is a card linking to its page (${pilotProducts.length})`,
       count(models, /<li class="no-card"/g) === pilotProducts.length && pilotProducts.every((product) => models.includes(`/products/${product.slug}/"`)));
-    check(`${lang}: the featured model leads its printed type`, (models.match(/<li class="no-card" id="([^"]+)"/) || [])[1] !== undefined &&
-      models.indexOf('id="fantini-nostromo-5002e013b-4400m111a"') < models.indexOf('id="fantini-nostromo-5002e010b-4400m111a"'));
     const pairs = pilotProducts.reduce((n, product) => n + product.finishes.filter((finish) => finish.status === "documented" && !finish.separate).length, 0);
     check(`${lang}: every model's finish and code is in the HTML (${pairs} rows)`, count(models, /<tr data-finish="/g) === pairs);
     check(`${lang}: an H4 names each card's type and mark`, /<h4>[^<]+ <span>E013B<\/span><\/h4>/.test(models));
     check(`${lang}: the finder's five keys are offered`, /name="cod"/.test(models) && /name="typ"/.test(models) && /name="mnt"/.test(models) && /name="prj"/.test(models) && /name="fin"/.test(models));
+    check(`${lang}: E013B's codes, the external piece apart from the built-in 4400M111A, are in the HTML`,
+      /<tr data-finish="matt-british-gold-pvd"[^>]*><th scope="row">Matt British Gold PVD<\/th><td>50 P6 E013B<\/td>/.test(models) && /<dd>4400M111A<\/dd>/.test(models));
     check(`${lang}: only individual models have a save`, count(html, /data-afd="SaveToggle"/g) === pilotProducts.length);
     const files = (html.match(/<section id="documents"[\s\S]*?<\/section>/) || [""])[0];
     check(`${lang}: details and files: the facts in the open and a request for each file`, /<ul><li>/.test(files) && count(files, /data-file="/g) === pilot.downloads.length);
@@ -72,11 +68,11 @@ export default async function tapCollection({ ROOT, check, read, get, lastMetric
     for (const prefix of ["", "/en"]) {
       const page = await get(`${prefix}/collections/${record.slug}/`);
       const ok = page.status === 200 && count(page.html, /<h1\b/g) === 1 && count(page.html, /<li class="no-card"/g) === mine.length &&
-        (record.featured !== undefined || !/name="no-finish"/.test(page.html));
+        (!(record.colours || []).length || /<fieldset class="no-finishes" id="finishes"/.test(page.html));
       if (!ok) broken.push(`${prefix || "/el"} ${record.slug} ${page.status}`);
     }
   }
-  check(`all ${taps.length} tap collections answer in both languages with one h1 and every model; without a featured model the finishes are a list`, taps.length >= 5 && broken.length === 0, broken.join("; "));
+  check(`all ${taps.length} tap collections answer in both languages with one h1, every model and its finishes' row`, taps.length >= 5 && broken.length === 0, broken.join("; "));
 
   // ---------------------------------------------------------------------------------------------- budgets
   for (const path of ["/collections/fantini-nostromo/", "/en/collections/fantini-nostromo/"]) {
