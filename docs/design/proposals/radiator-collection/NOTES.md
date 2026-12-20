@@ -170,3 +170,26 @@ The opening image uses eager loading. The other 3 gallery images load on demand 
 The assembled proposal was checked in Chromium at 320, 390, 761, 1051 and 1440 CSS pixels in Greek and English with reduced motion. The opening, language links, gallery, menu, within-page search, selected reference, temporary board and enquiry preview were exercised on desktop and phone layouts. The private HTML review limits external navigation to a destination preview. No form data leaves it.
 
 [Desktop in English](screens/desktop-en.jpg) · [Greek opening](screens/opener-el.jpg) · [Alternative selection](screens/range-en.jpg)
+
+### Owner requirement for Opus · 20 December 2026
+
+Use **Tubes TERRE** as the reference for future `radiator-collection` imports and manual entries. The counts below are regression examples for this snapshot. Derive the range from approved records each time. This is a build and publication requirement. The design draft stays `noindex`.
+
+**Trace both routes in Greek and English.** Apply the `/en` prefix to each English route.
+
+- Start at the home category list and the main menu. Follow `/categories/radiators/` to `/collections/tubes-terre/`. Test the menu on phone and desktop, including the additional categories when applicable. Return via the breadcrumb. Check all 11 current product destinations and their return links.
+- Start at `/brands/`. Find Tubes by name and official logo, follow `/brands/tubes/` and reach the collection. Also provide a direct collection link under the maker in the index, reachable through paginated HTML when needed. The home ribbon and maker links go to the profile. Keep the short bilingual profile, official logo, approved images and all published collections across categories. Use the existing `tubes.svg` after checking its source and contrast.
+- Check the collection directory, category filters, footer paths, search by maker and collection, valid model codes and any supported look or installation links. Preserve language and valid selection on navigation. Rebuild affected listings and caches after import, rename or withdrawal. Exclude drafts from public results.
+
+**Answer check in the initial HTML**
+
+- Ποια έκδοση του TERRE διαθέτει πετσετοκρεμάστρα;
+- Which TERRE model includes a towel rail?
+- Distinguish TERRE Bathroom from Electric. Keep the three radiator configurations separate from the five accessory and three control records. Do not infer cross-compatibility.
+
+**Make this repeatable.** Carry this into the family specification, collection instructions, shared import checks and tests, then the approved lock. Implement changes to locked brand, directory or navigation templates in their own reviewed scope. This proposal changes no shared template.
+
+- **SEO** · Verify the localized title, descriptive summary, one H1, internal links, canonical, reciprocal language links, social image, accurate structured data, robots decision and sitemap membership against rendered WordPress pages.
+- **AEO** · Put the direct answer and evidence in visible text or labelled tables. Check key choices without scripts, a PDF or a selected swatch.
+- **GEO** · Tie claims to a specific maker, model and source revision. Keep Afoi Deli’s distributor role clear. Reconcile conflicting evidence before exposing it in text, images, search or structured data.
+- For every import, re-import and manual change, report results per entity and language. Block affected releases on missing required links, logo, rights, unsupported facts, conflicting metadata or failed publication tests. Preserve editorial overrides and unrelated collections. Verify the approved public URLs after release. Rankings and AI citations are external outcomes.
