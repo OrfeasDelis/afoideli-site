@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. What came before is in
 [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-20 at 21:40 Athens time, on the branch `tile-collection-v2-lock`, by the session that built it: **the tile collection v2 is on `main`** (the owner merged #110 as `7bc294d`, "Merged"), and this branch is its lock step: D-181 records his approval, `docs/locks/tile-collection.md` names it, and the lock is pinned on D-181 (version 16). Nothing is deployed. What was checked on the build, and what was not run, is in the paragraph before this one (`docs/state/history.md`); on this branch `npm run check` passed. Next: the owner merges this lock; then the next v2 family by D-178 (tile category, then tile product sheet), and the six other collection designs (#104 to #109) in the queue, one build pull request and one draft lock at a time. Left for their own pull requests: the dead tile entry of `assets/js/moodboards-add.js` and a new capture of `tests/wp/corpus.mjs` on the v2 pages.
+Updated 2026-12-20 at 23:10 Athens time, on the branch `tap-collection-v2-build`, by the session that built the tile collection v2: **the tap collection v2 is built, awaiting the owner's review in its pull request; nothing is deployed.** The tile collection v2 is on `main` and locked (#110, #111, D-181). The owner answered three questions for the tap build (D-182): build with fallbacks while the ten finish photographs and the room scenes wait in his archive; a new editorial field `featured` (`{ product, finish }`, integrity rule 2, sidecar and digest, `schema/VERSION` unchanged) with Nostromo on E013B in Matt British Gold PVD; 5002T904W and 5002G995 kept in the grid. The lock is pinned on D-182 (version 10). Checked on a local MariaDB site with the whole catalogue: `npm run check`, `php -l`, the whole `npm run test:wp` (825 of 825, with the new `tests/wp/suites/tap-collection.mjs`), the browser tests `selection-flow` (adapted to v2), `shortlist`, `enquiries`, `mobile`, `moodboards-add`, `hierarchy`; the brief's flow (P6 gives 50 P6 E013B with 4400M111A apart, Matt White 50 29 E013B; board B exact; «Models in this finish»; gold, basin mixers, wall, 20 cm gives five models; the code «50 P6 E013B» finds one, «4400M111A» six); no overflow from 320 to 1,920 px on the six tap collections in both languages. Measured: the pilot 257,604 B against 268,072 B on `main`, the same 102 queries and 46 record reads. **Not run:** the preview link, a phone, Safari, Firefox, a screen reader, axe, a structured-data validator, Polylang Pro, `tests/wp/corpus.mjs`, the digest end to end with a sidecar holding `featured` (no tap sidecar is in the repository). **Waiting on the owner:** the data pull request of E013B's ten finish photographs and the scenes, from his archive. Next: his review; then the lock step; then the tile category v2 when its design is merged, and the five new collection templates (#104 to #108). The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
@@ -262,9 +262,11 @@ Moved unchanged to [`docs/state/history.md`](state/history.md), under the same h
 
 ## Next three steps
 
-**The tile collection v2** is built and approved (D-180, D-181); its lock is pinned on D-181. Next by D-178: the tile
-category and the tile product sheet v2 designs, then the taps; the other six v2 collection designs (#104 to #109) wait
-in the queue, one family per build pull request, one draft lock at a time.
+**The tile collection v2** is built and locked (D-180, D-181). **The tap collection v2** is built (D-182), in its pull
+request; after his merge its approval entry and a new pin. Then by D-178 the tile category and tile product sheet v2
+designs, then the tap product and category; the five new collection templates (#104 to #108) wait in the queue, one
+family per build pull request, one draft lock at a time. A data pull request for Nostromo's ten finish photographs and
+room scenes waits on the owner's archive.
 
 Of the v2 round, before the furniture steps below:
 

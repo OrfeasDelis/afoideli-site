@@ -2,9 +2,9 @@
   "id": "tap-collection",
   "title": "Tap collection page",
   "state": "locked",
-  "version": 9,
+  "version": 10,
   "lockedOn": "2026-12-14",
-  "decision": "D-126",
+  "decision": "D-182",
   "specification": "docs/design/pages/TAP_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -80,7 +80,9 @@
     "seo.title.el",
     "seo.title.en",
     "seo.description.el",
-    "seo.description.en"
+    "seo.description.en",
+    "featured.product",
+    "featured.finish"
   ],
   "collect": [
     "collected:collection.name",
@@ -139,7 +141,9 @@
     "specs:taps.mounting",
     "specs:taps.spoutProjection",
     "specs:taps.waste",
-    "brand:name"
+    "brand:name",
+    "sidecar:featured.product",
+    "sidecar:featured.finish"
   ],
   "publish": {
     "requires": [
@@ -156,29 +160,33 @@
     "type": "collection",
     "initial": [
       "the head tags and structured data",
-      "the trail, the heading, the maker and the save +",
-      "the gallery and the facts",
-      "the finishes",
+      "the trail, the maker and the heading",
+      "the photographs, the summary and the facts line",
+      "the page links",
+      "the finish study: the featured model in every finish, with its codes and links",
       "every model of the collection, grouped by use, each read from its record, with its finishes and codes",
-      "the filters over those models",
+      "the finder over those models",
       "the files and the request band"
     ],
-    "onDemand": [],
+    "onDemand": [
+      "the Moodboards selection route, when the visitor asks to add a model in a finish to a board"
+    ],
     "tests": [
       "tests/wp/corpus.mjs",
       "tests/content/integrity.test.ts",
       "tests/browser/shortlist.mjs",
       "tests/browser/enquiries.mjs",
-      "tests/browser/selection-flow.mjs"
+      "tests/browser/selection-flow.mjs",
+      "tests/wp/suites/tap-collection.mjs"
     ]
   },
   "pins": {
-    "docs/locks/tap-collection.md": "6c44ebfcbfb1348e5a3d2a0304625ff59c4c08a1e2c59cd839995100151deea1",
-    "docs/design/pages/TAP_COLLECTION.md": "47d76474e3c89584623438b0e4797f8218c28c85f9cb8ff4e753b8e8eb2a0181",
-    "web/wp-content/themes/afoideli/inc/tap-collection.php": "cbfab47164a8c4770ce074a5773007bda2cdc8b9f6047144d37a1bc26acd2d2c",
-    "web/wp-content/themes/afoideli/views/tap-collection.php": "82715ee0a194ada111d881d332d6eae5c0c21a09fe1f9309fe44947eb0739efd",
-    "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "6da1b4d3ab1e9d7d4438f8c66b8a100ff12223a484f2aa98ca5478b5f5eec4c5",
-    "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "bfef30f175edcf7ef92e705b6204933989d48c4b96471ec8eb26a9c86d357e5c"
+    "docs/locks/tap-collection.md": "9c4f262c33dffccde7d821f7ef5cf0d3f9774b6b3802b2f53ce69cb0551bd27b",
+    "docs/design/pages/TAP_COLLECTION.md": "928da6e3b7bb898c79fe2e20896be97ce29e68f16fa20ee92aabffa4069f63ff",
+    "web/wp-content/themes/afoideli/inc/tap-collection.php": "6b5cc70b88086a06a3fb3f4a37bfd16b72fb00016606ef92331b67bbbb986778",
+    "web/wp-content/themes/afoideli/views/tap-collection.php": "af47d9eee4bb8ad637f6a1e99db166db1b63ea2eaabd6252cf46ce633a12d18f",
+    "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "ea1bca3d0d240c6185f0d8fa2174a549d0266f18df3a2d23c2311ae5f78ead03",
+    "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "4eb86f2a81313431c9e9907003da7adbbbf1759735f1d1dfa959f275fc435aff"
   },
   "history": [
     {
@@ -234,6 +242,12 @@
       "date": "2026-12-19",
       "decision": "D-126",
       "note": "Switch and restore responsive tap finish photos, keeping original files in quick view"
+    },
+    {
+      "version": 10,
+      "date": "2026-12-20",
+      "decision": "D-182",
+      "note": "v2 build of pull request #109: opener with the room first, page links in the flow, the finish study on the featured model (new editorial field featured), the finder and cards of the proposal, details and files in the open, Add to board on the Moodboards selection route; awaiting the owner's approval of the build"
     }
   ]
 }
