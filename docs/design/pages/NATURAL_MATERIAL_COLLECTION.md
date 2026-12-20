@@ -75,7 +75,8 @@ readable. With script, only the chosen one or two show.
 
 ## Behaviour
 
-- **Choosing.** The samples are one radio group (`role="radiogroup"`, each `role="radio"`, `aria-checked`): arrows move
+- **Choosing.** Without script each sample is a plain link to its view. The script makes the samples one radio group
+  (`role="radiogroup"`, each `role="radio"`, `aria-checked`), as the proposal's script does: arrows move
   by column and row, Home and End go to the ends, Space or Enter chooses; focus stays on the sample. The chosen sample
   carries an outline and an underline; in a comparison the kept one a double rule. A polite announcement names the
   shown colour or colours.
@@ -86,7 +87,8 @@ readable. With script, only the chosen one or two show.
   so the language link and a request carry it back. A comparison is not in the address.
 - **Requests.** «Ζητήστε δείγμα» / "Request a sample" hands the band the type `samples` and the colour as
   `/collections/<slug>?col=<colour id>`; a sheet's request hands it `info` and the file as `?doc=<key>`. Without script
-  each is a link to the same address with `#enquiry`. The server names each from the record (D-187); a comparison
+  each is a link to the same address with `#enquiry` (so the proposal's rule hiding `[data-action]` without script is
+  narrowed to the script's buttons). The server names each from the record (D-187); a comparison
   partner is never sent by implication.
 - **Add to board** (D-189): the colour's sample, as a visual reference, on board A or B.
 
@@ -135,7 +137,7 @@ with «χρώμα» for «απόχρωση» (above, 1). **Awaiting the owner.**
 | --- | --- | --- |
 | Opener | `media.card`, `media.hero`, `colours[].still` | The record's `alt`: the colour and what lies around it |
 | Sample | `colours[].swatch` | Empty: the name and code beside it say it |
-| Large view | `colours[].swatch` | «{maker} {name} · {code} {colour}», then the colour's `desc` where it has one |
+| Large view | `colours[].swatch` | «{maker} {collection} · {code} {name}», then « · » and the colour's `desc` where it has one |
 | Slab | `colours[].slab` | The record's `alt`; never a size read from the picture |
 
 The first photograph of the opener is `fetchpriority="high"`; every other picture is lazy, with the store's widths

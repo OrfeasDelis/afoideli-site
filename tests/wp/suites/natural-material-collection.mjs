@@ -30,8 +30,8 @@ export default async function naturalMaterialCollection({ ROOT, check, wp, impor
       html.includes(`<p class="s-description">${text(pilot.summary, lang)}</p>`) && html.includes(text(pilot.facts[0], lang)) && /class="s-jump" href="#range"/.test(html));
     const range = section(html, "range");
     check(`${lang}: the colours' heading is the record's group`, range.includes(`<h2 id="mt-choices">${text(colours[0].group, lang)}</h2>`));
-    check(`${lang}: one sample per colour, a radio of one group, each linking to its view (${colours.length})`,
-      count(range, /<a href="#mt-[a-z0-9-]+" class="mt-chip"/g) === colours.length && /role="radiogroup"/.test(range) && colours.every((colour) => range.includes(`href="#mt-${colour.id}"`)));
+    check(`${lang}: one sample per colour, each a plain link to its view (${colours.length}); the script makes them one radio group`,
+      count(range, /<a href="#mt-[a-z0-9-]+" class="mt-chip"/g) === colours.length && /class="mt-grid"/.test(range) && colours.every((colour) => range.includes(`href="#mt-${colour.id}"`)));
     check(`${lang}: every colour's view is in the HTML with its code and name as an H3, and its description`,
       colours.every((colour) => range.includes(`<figure id="mt-${colour.id}"`) && range.includes(`<h3><span>${text(colour.note, lang)}</span> ${colour.name}</h3>`) && (!colour.desc || range.includes(`<p>${text(colour.desc, lang)}</p>`))));
     check(`${lang}: KOREN opens first (the card's caption names it)`, /<section id="range"[^>]*data-first="koren"/.test(html));
