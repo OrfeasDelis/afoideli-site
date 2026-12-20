@@ -74,6 +74,85 @@ the suite among its tests but does not pin it (`docs/locks/search.json`, `pins`)
 
 If the owner wants brands found by their name alone, that is a change to the search (D-116), not to this test.
 
+## D-136 · 2026-12-20 · The v2 home: full-viewport opener, product families, company section, brand ribbon
+
+**Decided by the owner.** The design of #76, which he merged, is his decision for the home of the `frame` family
+(`CLAUDE.md`, "Who decides", 3). In his brief: "On the homepage, the opening image fills the first viewport. Use
+product categories, with “Είδη Υγιεινής” on the Greek opening slide. Show product families below, then the original
+company section, rolling brand ribbon and showroom content. Keep the board editor off the homepage." On 19 December
+2026 he answered: «Τι κάνουμε» and «Ανά χώρο»: "Drop"; the design's own opening and family photographs: "yes".
+
+This replaces the home's look of **D-120** (its data rules stay, extended below) and **D-124 point 1** ("Show six
+static brand links and one directory link on the home page"): the owner's merged design restores the rolling ribbon
+("i liked the rolling brand ribbon better", in the design's notes).
+
+**What is built** (the frame lock, version 10):
+
+1. **Opener.** It is a manual sequence of the categories of `navigation.json` `home.worlds`, in this order: sanitary,
+   tiles, taps, kitchens, wellness, radiators. «Είδη Υγιεινής» comes first in Greek and «Sanitary ware» in English.
+   - It fills the first viewport (`100vh`, then `100svh`; at least 460 px) under the transparent header (`over`, made
+     solid on scroll by D-131).
+   - Previous and next buttons, the arrow keys and a horizontal swipe move it; it has no autoplay. A polite live
+     region announces each change, and progress reads 01–06. Under reduced motion there is no fade.
+   - Without script the first slide shows and the pager stays hidden. The other slides are `aria-hidden` and `inert`.
+   - The first slide's picture is the largest paint: it is preloaded with its widths (D-121), has its size and
+     `fetchpriority="high"`; the others load lazily, and only when shown.
+2. **Product families.** The featured categories of `frame.menu.featured` that hold something, in that order, then
+   «More categories» with every other category as a plain link. A category that holds nothing leads to its own page
+   where one exists, else to its enquiry (D-120). The heading carries the Moodboards link, as the design shows.
+3. **Company section.** The statement (`site.home.companyKicker`, `companyTitle`) and the three figures (published
+   showrooms, categories, brands of the line), where the home already read them.
+4. **Brand ribbon.** Every brand of the line, in the owner's order (`home.brands`), then the other brand records.
+   - Each mark links to its brand page; a name is shown where the theme has no logo.
+   - It moves by CSS. It pauses on hover, on focus and with a pause button (`aria-pressed`), and stops off screen.
+   - The second copy is `aria-hidden` and `inert`, so only one copy is in the keyboard order and the accessibility
+     tree. Under reduced motion it becomes a still grid.
+   - It ends with «All brands».
+5. **Showrooms.** The footer's (D-131); the home's own section and its booking action are removed. «Τι κάνουμε»
+   and the spaces are dropped. The board editor is not on the home.
+6. **Pictures (`home.worlds`, new `home.families`).** A store picture (`/media/…`) takes its description, size and
+   rights from the record that holds it; the integrity rule refuses one that no record holds with cleared rights. A
+   theme picture carries the key of its description, or `decorative: true` where no text describes it yet. The picks
+   are the design's:
+   - **Slides:**
+     - sanitary: `/floor-bath/landing-bath.jpg`
+     - tiles: `/media/florim/sensiterre/gallery-14.webp` (florim-sensiterre's hero)
+     - taps: `/floor-bath/landing-kitchens.jpg`
+     - kitchens: `/floor-bath/landing-kitchen.jpg`
+     - wellness: `/categories/wellness-yoku-sh.jpg` (decorative)
+     - radiators: `/categories/radiators-terre.jpg` (decorative)
+   - **Families:**
+     - tiles: Lunaris's card
+     - sanitary: Itaca's hero
+     - kitchens: Poetica 2's card
+     - wellness and radiators: the two theme pictures
+     - taps: the design's Nostromo P5 detail exists only in the proposal folder, so until it is uploaded and a record
+       holds it, the family shows the category's own picture (fantini-nostromo's card).
+   The family tiles' pictures are decorative: the tile's text names them.
+7. **Data.** `home.families` and `worlds[].decorative` are added to the schema (optional; `schema/` does not change).
+   The builder is engine 5.
+
+8. **After review (build decisions, awaiting the owner):**
+   - **Spaces' pages:** the four pages `/spaces/*` (and `/en/spaces/*`) keep answering and stay reachable by plain
+     links. The footer's library column lists them (`frame.footer` gains `{ "spaces": true }`, from the menu's
+     spaces). "Drop" is read as dropping the home's «Ανά χώρο» section only. Whether the pages themselves stay or are
+     retired with redirects is his to say.
+   - **Header scrim:** a restrained dark gradient scrim lies under the transparent header (36% to 26% to 0, over the
+     header and 48 px below). With it every control keeps at least 4.5:1 against the brightest tenth of the pixels
+     beneath it, on every slide at 350, 390, 768 and 1440 px, in both languages (lowest 5.12:1, the taps slide at
+     1440 px; without it 3.13:1).
+   - **Saved list's accessible name:** it holds its visible word (WCAG 2.5.3): «Λίστα επιλογών» in Greek, «List» in
+     English (instead of «Shortlist»).
+
+**Awaiting the owner:**
+- A description for the wellness and radiators slide pictures; until then they are decorative.
+- The Nostromo P5 upload: the file is `docs/design/proposals/frame/nostromo-p5.jpg`, to go into the
+  fantini-nostromo record with its rights by a catalogue pull request, then `npm run media:manifest`,
+  `npm run media:widths` and the owner's `upload-images.bat`, then `home.families.taps` in `navigation.json`.
+- A meta description for the home: `settings.json`'s `seo.description` is still a placeholder and WordPress's Tagline
+  is empty, so none is printed.
+- `home.spaces` stays in `navigation.json`, unread by the home; the menu's route still lists spaces.
+
 ## D-131 · 2026-12-19 · The v2 frame: header, menu, footer and tokens from the merged design of #76
 
 **Decided by the owner.** He merged the design of PR #76 (`docs/design/proposals/frame/`, commit 69dc020) into
