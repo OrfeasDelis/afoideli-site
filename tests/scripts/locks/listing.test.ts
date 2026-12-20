@@ -123,13 +123,15 @@ describe("a listing's mapping is its lock's", () => {
     expect(found.join(" ")).not.toMatch(/a listing has no records of its own/);
   });
 
-  it("lets a list name every category as \"all\", and nothing else (D-130)", () => {
+  it("lets a list or a maker\'s page name every category as \"all\", and nothing else (D-130, D-171)", () => {
     const base = lock();
     const all = { ...base.listing!, category: "all" };
     const list = { ...base.page!, type: "list" as const };
     const category = (found: string[]) => found.filter((message) => /is not a category of content\/taxonomy/.test(message));
     expect(category(problems([lock({ listing: all, page: list })], { budgets: null, families: [{ ...definition, category: "all", page_type: "list" }] }))).toEqual([]);
     expect(category(problems([lock({ listing: all })], { budgets: null, families: [{ ...definition, category: "all" }] }))).toHaveLength(1);
+    const brand = { ...base.page!, type: "brand" as const };
+    expect(category(problems([lock({ listing: all, page: brand })], { budgets: null, families: [{ ...definition, category: "all", page_type: "brand" }] }))).toEqual([]);
   });
 
   it("says so, as a problem, when PHP cannot read the mappings", () => {
