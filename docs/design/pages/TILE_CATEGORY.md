@@ -1,5 +1,92 @@
 # Tiles category page
 
+## v2 (D-185): the redesign of pull request #114
+
+The owner merged GPT's v2 design of this family, pull request #114 (reviewed head `ff4e84f`), on 20 December 2026 and
+asked for it to be built in the same WordPress family, on the shared listing system (D-185). **This section holds over
+every section below where they differ**; what it does not change stays as written there. The approved design is
+`docs/design/proposals/tile-category/`; its notes' "Sections, in reading order" is the section table of v2, and their
+"Rules this changes" the list of what changes here. The proposal's Node reviewer (`review.js`) was its server for the
+review only: the rules it applies are built in `inc/tile-category.php` on the listing tables, never by scanning records.
+
+**Data: no new field** ("Needs a field: None"). Part 1 of the lock, what to collect, is unchanged. Three things the
+cards did not carry are now derived at import by the mapping (`inc/listing/families/tile-category.php`, version 3),
+from fields it already reads: each card's printed article codes with the row each belongs to (colour id, surface id and
+words, size, thickness, the finish's photograph), the finish whose picture is a product's card picture, and the maker's
+profile path. The counts of the scope (collections, products, makers) and of each look come from the listing tables.
+
+### Layout and information, v2
+
+| Order | Section | v2 |
+| --- | --- | --- |
+| 1 | Trail | Home › Tiles › the look, one line; on a phone it stops at Tiles visually (the look is in the heading). «Όλες οι όψεις» / "All looks" sits at its right, with script, only while the line of looks overflows |
+| 2 | Heading and scope | One `h1`: «Πλακάκια», and the look's full name in a `span`. Then a paragraph for screen readers only, in the first HTML, with the unfiltered scope: «N συλλογές και N προϊόντα από N εργοστάσια.» (one maker: «1 εργοστάσιο»). No visible count sentence, no jump to the makers. On All, a hidden sentence describes the two views |
+| 3 | Name or code | A GET search form right under the heading: «Όνομα ή κωδικός», `q`, submit arrow and Enter, keeping the page's other choices. An exact article code takes precedence over a name (D-185, 3) |
+| 4 | Looks | «Όλα» and each look holding a collection in the language, in the taxonomy's order, each a plain link to its Feel address with «, N συλλογές» for screen readers; the current one medium weight with a fine underline and `aria-current="page"`. One line of text names, no picture; it swipes on a phone, and «Όλες οι όψεις» unfolds the same links in place (two columns at 390 px); Escape folds it; arrows, Home and End move along it. A look link starts on Collections |
+| 5 | Views and tools | «Συλλογές» and «Προϊόντα» links that the script makes tabs (no Products where the scope has none, Bricklane); a shortcut link for each offered group (Εργοστάσιο, Χρώμα, Επιφάνεια, Διάσταση) from 1,051 px, and «Φίλτρα (N)» on every width; the density buttons with script. The bar returns on upward scroll |
+| 6 | Inline chooser | `?choose=<group>#filters`: one section in the flow before the lists (no drawer, scrim or full-screen dialog): `h2` «Φίλτρα», the group links, a GET option search (`find`, not for makers), a fieldset of checkboxes, 48 at a time with «Προηγούμενες» / «Επόμενες επιλογές», a count of the distinct cards each choice keeps (both lists), a colour's sample, «Καθαρισμός», the live totals and «Εμφάνιση». Ticks survive option search and paging. With script it opens in place, Escape closes it and focus returns |
+| 7 | Applied choices | With a query or a choice: «N συλλογές · N προϊόντα», a removable link for each, «Καθαρισμός» |
+| 8 | Collections | Room photograph (`media.card`), the maker as a link to its profile (no underline), the `h3` name linked to the collection, the summary on a card at least 360 px wide. **No colour, size or product count line.** An exact code adds the matched row («Sabbia · Grana · 60x120 cm · 781549») and links to `?col=&sur=&cod=#sizes`. No Save plus |
+| 9 | Products | Picture, «Maker · Collection», the `h3` name linked to the sheet, type · size · thickness, the Save plus on the picture and «Προσθήκη σε πίνακα» where the picture is a finish's own photograph. One colour or an exact code shows that finish's photograph and, with one article, `?cod=#sheet` |
+| 10 | End of each list | 24 cards per list; a plain link to the next page (`…/page/<n>/`, `…/products/page/<n>/`) keeping the choices, and «24 από 148» where the list is longer than one page. With script it adds the next 24 in place |
+| 11 | Empty result | «Δεν βρέθηκαν αποτελέσματα για αυτές τις επιλογές.» with a link to the other list where it has results, else «Καθαρισμός» |
+| 12 | Makers | `h2` «Εργοστάσια»: the makers of the scope, by name, each a link to its profile, no underline |
+| 13 | Assistance band | The shared band, unchanged |
+| 14 | Board chooser | A native dialog after the band, `h2` «Προσθήκη σε πίνακα», the piece's picture and words, Board A and Board B, the result, a link to Moodboards; asks the selection route (D-160) what it places |
+
+### Grid and density, v2
+
+Two columns below 761 px, three from 761 to 1,050 and four from 1,051, even on a sparse look. With script, «Μεγαλύτερες
+κάρτες» and «Μικρότερες κάρτες» set one to two columns on a phone and two to seven elsewhere as the width allows, per
+view and width group, for the tab session. Room photographs 4:5 (square below 761 px); products square with the 8%
+inset unless `imageMode` is `context`.
+
+### Heading outline, v2
+
+`h1` «Πλακάκια» [look]; `h2` «Φίλτρα» (only in a requested chooser); `h2` «Συλλογές» (visually hidden once the tabs are
+enhanced), an `h3` per card; `h2` «Προϊόντα», an `h3` per card (not where the scope has none; a later page holds only
+its own list); `h2` «Εργοστάσια»; `h2` the band's title; `h2` «Προσθήκη σε πίνακα» inside the closed dialog.
+
+### Addresses, v2
+
+| Address | Answers |
+| --- | --- |
+| `/categories/tiles/[<look>/]` | The scope; `?q=`, `?maker=`, `?colour=`, `?surface=`, `?size=` (repeatable, a choice's own words), `?view=products`, `?choose=<group>[&find=&offset=]` |
+| `…/page/<n>/`, `…/products/page/<n>/` | That page of one list, with the same query; past the end of the filtered list, Not found |
+| Canonical | The path alone: no query, no fragment (the sitemap lists no query) |
+| Unknown words or a group the scope does not offer | Ignored, as a choice that is not there |
+
+### Labels added in v2
+
+«Όνομα ή κωδικός» / "Name or code"; «Αναζήτηση» / "Search"; the scope sentence («από N εργοστάσια» / "from N
+brands"); the views' description; «Προηγούμενες» / "Previous", «Επόμενες επιλογές» / "More options"; «Εργοστάσια» /
+"Brands"; «Προσθήκη σε πίνακα» / "Add to board", «Πίνακας Α» / "Board A", «Πίνακας Β» / "Board B", the added and full
+messages; «Αφαίρεση» / "Remove". The rest are the labels below.
+
+### Data, loading and budgets, v2
+
+| Item | Entry |
+| --- | --- |
+| Page type | `category`; the budgets of `config/budgets.json`, no exception |
+| Reads | The listing tables only (a choice's words resolved to its id by the choices table; the maker directory from the scope's choices) |
+| First HTML | The head, trail, heading, the hidden scope sentence, the query form, every look link, the views and the tools, the requested chooser (48 choices at most), the applied choices, 24 cards of each list (one list on a later page), a plain link to the next page of each, the makers, the band and the closed board dialog |
+| On demand | The same addresses, fetched by the script: a chooser, its totals, the next page of a list; the Moodboards selection route when a visitor opens Add to board |
+| Missing data | As below ("Absent" rows), and the notes' table: an unknown value is never matched; a code never guessed |
+| Caches stale when | A build of the family is published |
+| Tests | `tests/php/tile-category.test.php`, `tests/wp/suites/tile-category.mjs`, `tests/browser/tile-category.mjs` |
+
+### Tests that stand for the family, v2
+
+`tests/wp/suites/tile-category.mjs`: on Greek and English All and on every populated look: one `h1`, the hidden scope
+sentence with the counts the records give, the query form after the heading, every look link in the taxonomy's order
+with its count, the views, no visible count line on a collection card, the maker links, the directory, the canonical
+without a query; Terracotta → Florim → Mattone gives one collection and five pieces; 781549 gives the SensiTerre format
+row and its link; 787177 gives Onda 5 in Mattone with `?cod=787177#sheet`; BL001 keeps both links; 128206 in both
+lists; Bricklane without Products; Wallpaper Not found; a chooser with 48 choices at most; every list crawled by its
+plain links, each record once; the budgets. `tests/browser/tile-category.mjs`: the looks line, keyboard and Escape, the
+chooser in place, a failed request and retry, Save and Add to board with the selected article, density and reduced
+motion, at 390 and 1440 px.
+
 ## Product choices (D-125)
 
 Use plain «Συλλογές» / “Collections” and «Προϊόντα» / “Products” tabs without totals. Retain the counts
