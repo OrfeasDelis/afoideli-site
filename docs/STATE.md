@@ -3,25 +3,33 @@
 Where things stand now: the latest session's paragraph, then the sections. What came before is in
 [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-19 at 12:22 Athens time, on the branch `responsive-pictures`, by the coordinator of the round the owner
-briefed on 18 December ("Three pieces, chosen from the audit of 17 December 2026: 1. The frame (header, menu, footer)
-drawn from the records, not the pack. 2. The home page drawn from the records, not the pack. 3. Responsive pictures"):
-**three of its four pull requests are merged and the fourth, #70, waits for the owner's upload.** Merged on
-18 December: #67 (D-118, the search finds no showroom, its lock pinned), #68 (D-119, header, menu and footer from the
-option `afd_frame` the import prepares, on every page; the frame's lock) and #69 (D-120, the home page from the
-records, its landing photographs in four widths). Other sessions then merged #71 (D-122) and #72 (D-123). #70 (D-121:
-four widths of each of the 4,945 pictures, `srcset` and `sizes` on the nine families' and the search's pictures) was
-brought up to that `main` on 19 December: D-123's two new picture slots got their widths, and the ten locks were
-pinned again on D-121 after D-122 and D-123. **It must not be merged before the store holds every width**
-(`docs/runbook.md`, "The pictures' widths"; `npm run media:widths -- --check-store` said on 19 December at 11:50 that
-it held none: the owner was making them). Checked on the merged branch: `npm run check` (11 locks, 1,505 tests, 87 PHP
-tests), `php -l`, import twice (0 created, 0 updated), `wp afd verify`, `npm run test:wp` (486 checks in 10 suites,
-0 failed), and the page corpus against `main` (7,164 answers; with the picture attributes stripped 7,132 equal
-`main`'s and the other 32 are archive lists compared by status). **Not run:** a host, a phone, Safari, Firefox, a
-screen reader, a structured-data validator, the store's own timing, a real upload from here; Lighthouse and the
-screenshots were not run again after the merge of `main`. Open pull request #73 (D-124, D-125, another session)
-touches the same families: whichever of #70 and #73 merges second must be brought up to date the same way. Next: his
-upload, then #70; then the furniture data step below. The paragraphs before it are in `docs/state/history.md`.
+Updated 2026-12-20 at 15:55 Athens time, on the branch `docs/v2-state`, by the coordinator of the v2 round the owner
+briefed on 19 December ("I have chosen the design in PR #76 as the new foundation for our website… Call the existing
+WordPress baseline v1 and the new site v2"): **v2 is built on the integration branch `release/v2`; `main` is still
+v1 plus #74 and the design #76, and nothing is deployed.** v1 is `main` at `975d2ed` (branch `archive/v1`; the
+annotated tag `v1` is the owner's to push: the session's connection refuses tag pushes; `docs/v1-archive.md`). Merged
+by the owner into `release/v2`, each built by an Opus worker and reviewed by an independent one: #82 (D-150, the
+search check), #80 and #88 (the brand directory, lock `brands`, D-130, D-170), #84 (D-131, the v2 frame: header,
+sliding menu with Category and Feel, footer, Manrope, the paper and ink tokens), #85 (D-136, the v2 home: a
+full-viewport opener with «Είδη Υγιεινής» first, the families, the company section, the rolling brand ribbon), #83,
+#86 and #90 (the Moodboards index every import derives, the page `/moodboards/` and its board editor, lock
+`moodboards`, D-140 to D-149, D-160, D-176), #89 and #91 (the brand profiles, lock `brand`, D-171, D-177), #87 and #92
+(«Add to board» from the tile, tap and sanitary product pages and from a brand's collection previews, D-161 to
+D-165), and #81 (`docs/v1-archive.md` and the tools of `tests/v2/`). Checked on `release/v2` at `cfe051f` by the
+verification worker, on a disposable SQLite site with free Polylang: `npm run check` (14 locks, 1,551 tests, 132 PHP
+tests, the Moodboards check), `php -l`, import twice (1,053 created, then 0 and 0), `wp afd verify`, `wp afd listing
+status`, `wp afd moodboards verify`, `npm run test:wp` (701 checks, 0 failed), the crawl without script against the
+fixtures of `tests/v2/fixtures/` (no address lost, 414 redirects pass, no canonical, hreflang, robots or JSON-LD
+changed), the owner's named cases of his brief's section 6, axe on 19 pages, `scripts/perf/measure.mjs` (no page newly
+over a budget) and a rehearsed rollback that kept a page, an upload and two enquiries made after promotion. GitHub's
+checks, on MariaDB, passed on every merged pull request. **Not run:** MariaDB locally, Polylang Pro, a host, a
+phone, Safari, Firefox, a screen reader, a structured-data validator, a real upload. Merged after that pass: #93 (the rollback target corrected in `docs/v1-archive.md`) and #94 (D-166: by the owner's
+"Yes" of 20 December, every collection outside the tiles category opens on its collection photograph on a board;
+`moodboards` at version 4). **Open at this writing:** #95 (D-137: `tests/browser/phone-filter.mjs` waits for each
+scroll's event; it failed in some full runs through its own timing, the page is unchanged), ready for his merge.
+Measured for D-137 and left as found: layout shift of 0.16 to 0.20 on the SensiTerre Cubo and Nostromo product pages
+at 1440 px, the same on v1. Next: #95, then the promotion pull request from `release/v2` to `main`, which the owner
+merges; then the tag `v2` on that commit. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
@@ -157,6 +165,14 @@ Say these plainly to the owner. None of them has run.
 
 ## In progress
 
+- **The v2 round (owner's brief of 19 December).** `release/v2` holds v2; a session starts from it until the owner
+  merges the promotion pull request, and from `main` afterwards. Every pull request of the round targets
+  `release/v2`. The evidence of the round (screenshots, crawls, measurements) was kept outside Git, in the
+  coordinator's workspace, and is summarised in the pull requests.
+- **Rollback of the promotion** is written in `docs/v1-archive.md`: back to `main` as it stood before the promotion
+  (`9da0e12`), not to `975d2ed`; newer editorial content, uploads and enquiries are kept; only `/moodboards/` and
+  `/en/moodboards/` stop answering.
+
 - **The sanitary product page's lock** (D-112), branch `sanitary-product-lock`: pinned at version 1, for the owner to
   merge. `npm run check` passes. Nothing on the page changed since #55, so its checks stand (D-111). **Not run on this
   branch:** `npm run test:wp`, the preview, a host.
@@ -167,6 +183,25 @@ Say these plainly to the owner. None of them has run.
   No lock is a draft.
 
 ### What the next session needs to know
+
+- **v2 in one paragraph.** The frame is drawn by `inc/frame.php` and `views/frame-*.php` with the tokens of
+  `assets/css/frame.css`; the menu's tabs, featured categories, feels and side links are `frame.menu` of
+  `content/site/navigation.json`; a collection's feel is its own collected look (D-131: marble 13, terracotta 4,
+  wood 5, metal 4 of 180; the rest have none until a tone or material word is collected per finish). The home reads
+  `home.worlds` and `home.families`. Moodboards is a derived index (`docs/moodboards.md`): `wp afd import` builds one
+  entry per collection shown under a brand, `npm run moodboards:check` and `wp afd moodboards verify` fail on a
+  missing or duplicate id and on a size or article code in a visitor's words, and a board lives only in the
+  browser (`afoideli:moodboards:1`). Only a choice the records prove to be one article can enter the saved list or an
+  enquiry.
+- **`docs/DECISIONS.md` conflicts on every second merge**, because each pull request adds its entry at the top. Keep
+  every entry of both sides, in descending number. Decision numbers of this round are not contiguous: D-128, D-129,
+  D-132 to D-135, D-137 to D-139, D-151 to D-159, D-167 to D-169 and D-172 to D-175 were reserved for workers and may
+  be unused.
+- **A change to a file a lock pins needs `npm run locks:pin` in the same pull request**: «Add to board» re-pinned
+  `moodboards` twice and `brand` once this way.
+- **Test sites on SQLite with free Polylang** (`tests/v2/sqlite-site.sh`) show two things a Polylang Pro site should
+  not: twelve English collection addresses of families not built yet redirecting to the Greek page, and English
+  duplicate addresses ending in `-2`. Both are to be checked again on a site with the Pro licence.
 
 - **A family is written on the base** (D-115): `docs/architecture.md`, "How a family is built". The base is pinned by
   the tile collection's lock, so a change to `inc/family.php` needs that lock pinned again. Ten one-line aliases of
@@ -252,6 +287,18 @@ Moved unchanged to [`docs/state/history.md`](state/history.md), under the same h
 Moved unchanged to [`docs/state/history.md`](state/history.md), under the same heading (D-114).
 
 ## Next three steps
+
+Of the v2 round, before the furniture steps below:
+
+- **Promote v2**: the owner merges the promotion pull request (`release/v2` into `main`); the session then verifies
+  the resulting commit, and the tag `v2` is pushed on it (by the owner if tag pushes are still refused).
+- **The owner's open points of v2**, each built one way and his to change: keep or retire the `/spaces/` pages (now
+  linked from the footer only); the Greek feel labels («Μάρμαρο», «Terracotta») against the design's; cut-out or
+  illustrated taps on a board (D-143, D-149); the home's meta description and the alternative text of two slide
+  photographs; the upload of the Nostromo detail photograph for the home's taps family (D-136); Greek «Showrooms» in
+  the header; an `order` on collection records where he wants a maker's ranges in the design's order (D-171).
+- **Propagating v2 to the families not built yet** (furniture, wall panels and the rest of D-092): they are drawn by
+  the pack inside the v2 frame until their designs are merged (#59 to #61 are open drafts).
 
 1. **The furniture data step** (D-113): schema version 5 (furniture `kind` and `mounting`, a second category, a part's
    codes, what is included, a collection's configurations and its palette by part); the digest taught Inda's code
@@ -522,6 +569,16 @@ His merge of #24 approved each as built (D-058); none is answered in words, so e
 - **The facts' order**, the caption under the photographs and the build's five look decisions of D-055.
 
 ## Known gaps in what exists
+
+- **Found by the v2 verification and left for later**, none made worse by v2 (measured on SQLite with free
+  Polylang): 365 pages without a meta description, both home pages among them (`settings.json` `seo.description` is a
+  placeholder); 21 pages with a head-tag gap (7 term pages without hreflang, 8 `/categories/taps/<brand>/` pages
+  without a canonical, 6 language links not mutual); `/categories/tiles/wallpaper/` answers Not found; 12 collections
+  and 137 products per language whose families are not built yet are drawn by WordPress's generic template; Nostromo's
+  collection and product pages run 102 to 105 queries with 46 whole-record reads and SensiTerre's collection 12,
+  against budgets not enforced yet; layout shift of 0.16 to 0.20 on two product pages at 1440 px (D-137); finish names
+  with underscores as the records spell them («Desert_Flakes») on a board; 1,271 finishes without a picture are not
+  offered by the Moodboards picker (Fima alone 750).
 
 - `afd_finish`, `afd_install` and `afd_function` are registered and empty: no record field is mapped to them.
 - Filter values are named by their raw value (`wall`, `slab`), and post type names are English in both languages.
