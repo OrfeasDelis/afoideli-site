@@ -9,6 +9,25 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-202 · 2026-12-21 · The natural material collection is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the natural material collection page, pull request #117, on
+21 December 2026 at 17:14 Athens time (merge commit `1716342`), and wrote: "117 merged". Asked whether to write its
+lock, he answered: "go".
+
+1. **The build is approved as it stands**: D-187 to D-189, with the points #117 left to him and listed in
+   `docs/design/pages/NATURAL_MATERIAL_COLLECTION.md`, "Decided by the build, for the owner": the record's word
+   «χρώματα» / "colours" kept over the proposal's «αποχρώσεις» / "mixes"; the colour opened first read from the card
+   photograph's caption; a colour's column and sheet tied by its printed code and name; the table's values printed as
+   the record holds them; no slip note and no catalogue note (they are only in `unknown[]`); the slabs section titled
+   by what it holds. His merge approves them as built; each stays his to change by a new decision and a new pin.
+2. **The lock is pinned on this entry** (step 7 of `docs/page-workflow.md`): `docs/locks/natural-material-collection.md`
+   records the approval; what to collect, the layout, the files and the budgets are those of pull request #117.
+3. **Still open, in their own pull requests:** the nine colour descriptions are D-179's draft copy, for his reading;
+   the whole slabs and the two other still lifes wait for their upload to the picture store.
+4. **Numbers.** D-190 to D-201 are held by the four other collection builds of the round (parquet D-190 to D-192,
+   shading D-193 to D-195, kitchen D-196 to D-198, radiator D-199 to D-201), not merged when this entry was written.
+
 ## D-189 · 2026-12-21 · Add to board on a natural material colour reads the Moodboards choices route
 
 **Awaiting the owner.** Decided by the build of D-187 so that the proposal's «Στο moodboard» under each colour works
