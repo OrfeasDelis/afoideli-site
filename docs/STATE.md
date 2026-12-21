@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-22 at 01:00 Athens time, on the branch `rules-without-contradictions`, by the session that wrote it: **the rules and this file were brought in line with each other** (D-210), after an audit the owner asked for; the details of this file moved to `docs/state/`, and `npm run site` is brought to `main`. No page, record or lock changed. Before it, the owner merged the five new collection templates with their locks (#117 to #127), the preview of `main` (#128) and three working rules (#130, D-209). Nothing is deployed. Checked: `npm run check`; `npm run site` once on Linux (`docs/runbook.md`). Not run: `npm run test:wp`, the pull request's preview, a browser, a phone, a host. Next: "Next three steps". Open beside it: #129, a shared look for the collection and product pages (D-208), a draft for his review; #102 (D-179); #122, out of date. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-22 at 01:00 Athens time, on the branch `rules-without-contradictions`, by the session that wrote it: **the rules and this file were brought in line with each other** (D-210), after an audit the owner asked for; the details of this file moved to `docs/state/`, and `npm run site` is brought to `main`. No page, record or lock changed. Before it, the owner merged the five new collection templates with their locks (#117 to #127), the preview of `main` (#128) and three working rules (#130, D-209). Nothing is deployed. Checked: `npm run check`; `npm run site` once on Linux (`docs/runbook.md`). Not run: `npm run test:wp`, the pull request's preview, a browser, a phone, a host. Next: "Next three steps". Open beside it: #129, a shared look for the collection and product pages (D-208), a draft for his review. The owner closed #59 to #61, #102 and #122 unmerged on 22 December, so D-179 (his answers of 20 December on #98) is not in `docs/DECISIONS.md`. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
@@ -160,11 +160,13 @@ Moved unchanged to [`docs/state/history.md`](state/history.md), under the same h
    second category, a part's codes, what is included, a collection's configurations and its palette by part); the digest
    taught Inda's code tables, Cielo's parts, Zebis's parts lines and Street's configurations; the four series digested
    again; the categories listing a unit in both. Then the designer messages are rewritten on that data, and the three
-   furniture families are designed, built and locked one at a time (#59 to #61 are open drafts from before it).
+   furniture families are designed, built and locked one at a time (the drafts from before it, #59 to #61, are closed).
 3. **Wall panels**, then the rest of the owner's order (D-092). Designs can run ahead of builds.
 
 **Waiting on the owner:**
 
+- Whether D-179 is to be recorded after all: #102, closed unmerged, held it (Nostromo from 42 to 135 products, GPT's
+  copy as the starting text, his archive).
 - Nostromo's ten finish photographs and room scenes, from his archive (question 37), and the detail photograph for the
   home's taps family (D-136).
 - The tags: `git tag -a v2 ef53536 -m v2`, `git tag -a v1 975d2ed -m v1`, `git push origin v1 v2`.
