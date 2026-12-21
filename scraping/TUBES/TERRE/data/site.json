@@ -29,6 +29,29 @@
       "en": "5 glazes"
     }
   ],
+  "bodies": [
+    {
+      "name": "TERRE Electric",
+      "note": {
+        "el": "Χωρίς πετσετοκρεμάστρα",
+        "en": "Without towel rail"
+      },
+      "products": [
+        "electric-h140"
+      ]
+    },
+    {
+      "name": "TERRE Bathroom",
+      "note": {
+        "el": "Με πετσετοκρεμάστρα",
+        "en": "Towel rail included"
+      },
+      "products": [
+        "bathroom-electric-h140-coloured-towel-rail",
+        "bathroom-electric-h140-galvanic-towel-rail"
+      ]
+    }
+  ],
   "glossary": {
     "Electric DESIGN radiator in ALUMINIUM and TERRACOTTA": "Ηλεκτρικό θερμαντικό σώμα design από αλουμίνιο και τερακότα",
     "Shelf": "Ράφι",

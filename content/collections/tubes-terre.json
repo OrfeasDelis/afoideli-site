@@ -201,6 +201,29 @@
       }
     ]
   },
+  "bodies": [
+    {
+      "name": "TERRE Electric",
+      "note": {
+        "el": "Χωρίς πετσετοκρεμάστρα",
+        "en": "Without towel rail"
+      },
+      "products": [
+        "tubes-terre-electric-h140"
+      ]
+    },
+    {
+      "name": "TERRE Bathroom",
+      "note": {
+        "el": "Με πετσετοκρεμάστρα",
+        "en": "Towel rail included"
+      },
+      "products": [
+        "tubes-terre-bathroom-electric-h140-coloured-towel-rail",
+        "tubes-terre-bathroom-electric-h140-galvanic-towel-rail"
+      ]
+    }
+  ],
   "downloads": [
     {
       "label": {
