@@ -58,7 +58,11 @@ export function unmappedFields(ctx: Context): readonly string[] {
   const pictured = [card, hero, ...(portraits ?? []), wide, ...(gallery ?? [])].some((choice) => choice?.pictured !== undefined);
   const option = ["name", "codes", "swatch", "sourceUrl", ...(ctx.site.coloursBySurface ? [] : ["code"]), ...(charts ? ["group"] : [])];
   // The heading a colour is printed under is shown as its base colour when the sidecar asks (range.ts, colourGroups).
-  const colour = ctx.site.bases === undefined || option.includes("group") ? option : [...option, "group"];
+  const grouped = ctx.site.bases === undefined || option.includes("group") ? option : [...option, "group"];
+  // A colour's room photograph, when the sidecar gives the colours theirs (grades.ts, D-191).
+  const colour = ctx.site.settings.length === 0 ? grouped : [...grouped, "roomPhoto"];
+  // The sheet's codes by grade, and the grades they are printed under, when the sidecar names the grades (D-191).
+  const graded = ctx.site.grades !== undefined;
   const decor = [...DECOR, ...(ctx.site.decorProducts === undefined ? [] : [ctx.site.decorProducts.by])];
   const products = Array.isArray(raw.products) ? raw.products : [];
   // A product's own technical table and its printed features, shown where the sidecar says so (product-extras.ts).
@@ -76,7 +80,7 @@ export function unmappedFields(ctx: Context): readonly string[] {
     // Street's configurations and Collage's codes and builds, when the sidecar maps them (tables.ts).
     ...extra(
       collection,
-      [...COLLECTION, ...(ctx.site.configurations === undefined ? [] : ["configurations"]), ...(ctx.site.codes === undefined ? [] : ["models", "versions"]), ...(charts ? ["materialCharts"] : [])],
+      [...COLLECTION, ...(graded ? ["grades"] : []), ...(ctx.site.configurations === undefined ? [] : ["configurations"]), ...(ctx.site.codes === undefined ? [] : ["models", "versions"]), ...(charts ? ["materialCharts"] : [])],
       "collection.",
     ),
     ...extraIn(collection.intro, TEXT, "collection.intro"),
@@ -84,7 +88,7 @@ export function unmappedFields(ctx: Context): readonly string[] {
     ...extraIn(collection.colours, colour, "collection.colours"),
     ...extraIn(collection.finishes, option, "collection.finishes"),
     ...extraIn(collection.surfaces, SURFACE, "collection.surfaces"),
-    ...extraIn(collection.sizes, SIZE, "collection.sizes"),
+    ...extraIn(collection.sizes, graded ? [...SIZE, "sheetCodes"] : SIZE, "collection.sizes"),
     ...extraIn(collection.decors, decor, "collection.decors"),
     ...extraIn(collection.technical, ["label", "norm", "sourceUrl", ...technicalKeys(ctx.site.technical)], "collection.technical"),
     ...extraIn(collection.applications, APPLICATION, "collection.applications"),
