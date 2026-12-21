@@ -118,6 +118,18 @@ function checkProductSubs(content: ContentSet, index: ContentIndex, categories: 
   });
 }
 
+/** A kitchen composition's `doors` are colours of its collection (D-197). */
+function checkProductDoors(content: ContentSet, index: ContentIndex): Problem[] {
+  return content.entities.product.flatMap(({ file, data }) => {
+    if (data.doors === undefined) return [];
+    const collection = data.collection === null ? undefined : index.entities.collection.get(data.collection);
+    const colours = new Set((collection?.colours ?? []).map((colour) => colour.id));
+    return data.doors.flatMap((door, i) =>
+      colours.has(door) ? [] : [problem(file, ["doors", i], "rule-2", `"${door}" is not a colour of its collection "${data.collection}" (D-197)`)],
+    );
+  });
+}
+
 export function checkReferences(content: ContentSet, entries: readonly RecordEntry[], index: ContentIndex): Problem[] {
   const categories = content.categories?.data ?? null;
   return [
@@ -126,5 +138,6 @@ export function checkReferences(content: ContentSet, entries: readonly RecordEnt
     ...content.entities.collection.flatMap(({ file, data }) => checkCategory(file, data, categories)),
     ...content.entities.product.flatMap(({ file, data }) => checkCategory(file, data, categories)),
     ...checkProductSubs(content, index, categories),
+    ...checkProductDoors(content, index),
   ];
 }
