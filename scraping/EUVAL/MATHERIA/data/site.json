@@ -81,6 +81,80 @@
       "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/matheria/83-20-takai/) holds this picture under the heading «83.20 TAKAI»; the colour page shows the same file as its card."
     }
   ],
+  "optionDetails": [
+    {
+      "option": "SIVAK",
+      "desc": {
+        "el": "Λευκή βάση με ανοιχτόχρωμες ψηφίδες μαρμάρου Carrara.",
+        "en": "Pale Carrara marble fragments in a white ground."
+      },
+      "source": "Afoi Deli's draft (D-179, scraping/_research/2026-12-20/euval-matheria/source.json, mixes[].copy), checked against Euval's page of the colour (https://euval.com/en/collections/matheria/82-10-sivak/), as collected.json holds it"
+    },
+    {
+      "option": "NAZAN",
+      "desc": {
+        "el": "Λευκό μάρμαρο Carrara και γκρίζα πέτρα σε ανοιχτή γκρι βάση.",
+        "en": "White Carrara marble and grey stone in a light grey ground."
+      },
+      "source": "Afoi Deli's draft (D-179, scraping/_research/2026-12-20/euval-matheria/source.json, mixes[].copy), checked against Euval's page of the colour (https://euval.com/en/collections/matheria/82-20-nazan/), as collected.json holds it"
+    },
+    {
+      "option": "MEDAS",
+      "desc": {
+        "el": "Σκούρες πράσινες και γκριζοκάστανες ψηφίδες σε ανοιχτό πράσινο terrazzo.",
+        "en": "Dark green and grey-brown pieces scattered across pale green terrazzo."
+      },
+      "source": "Afoi Deli's draft (D-179, scraping/_research/2026-12-20/euval-matheria/source.json, mixes[].copy), checked against Euval's page of the colour (https://euval.com/en/collections/matheria/82-30-medas/), as collected.json holds it"
+    },
+    {
+      "option": "KODRA",
+      "desc": {
+        "el": "Μικρές και μεγάλες ψηφίδες σε θερμές γκρι αποχρώσεις.",
+        "en": "A mix of fine and coarse chips in warm grey tones."
+      },
+      "source": "Afoi Deli's draft (D-179, scraping/_research/2026-12-20/euval-matheria/source.json, mixes[].copy), checked against Euval's page of the colour (https://euval.com/en/collections/matheria/82-40-kodra/), as collected.json holds it"
+    },
+    {
+      "option": "ARGOR",
+      "desc": {
+        "el": "Λευκές, μαύρες και γκριζοκάστανες ψηφίδες σε ανθρακί βάση.",
+        "en": "White, black and taupe fragments on an anthracite ground."
+      },
+      "source": "Afoi Deli's draft (D-179, scraping/_research/2026-12-20/euval-matheria/source.json, mixes[].copy), checked against Euval's page of the colour (https://euval.com/en/collections/matheria/82-50-argor/), as collected.json holds it"
+    },
+    {
+      "option": "MAVEL",
+      "desc": {
+        "el": "Λευκές ψηφίδες ανάμεσα σε μαύρα κομμάτια μαρμάρου πάνω σε μαύρη βάση.",
+        "en": "Bright white fragments among black marble chips on black."
+      },
+      "source": "Afoi Deli's draft (D-179, scraping/_research/2026-12-20/euval-matheria/source.json, mixes[].copy), checked against Euval's page of the colour (https://euval.com/en/collections/matheria/82-60-mavel/), as collected.json holds it"
+    },
+    {
+      "option": "NUREK",
+      "desc": {
+        "el": "Λευκό και γκρι μάρμαρο με αποχρώσεις τερακότας και μικρές πράσινες λεπτομέρειες.",
+        "en": "White and grey marble mixed with terracotta tones and traces of green."
+      },
+      "source": "Afoi Deli's draft (D-179, scraping/_research/2026-12-20/euval-matheria/source.json, mixes[].copy), checked against Euval's page of the colour (https://euval.com/en/collections/matheria/83-00-nurek/), as collected.json holds it"
+    },
+    {
+      "option": "KOREN",
+      "desc": {
+        "el": "Ασημόλευκο μάρμαρο και γήινες ψηφίδες σε γκριζοκάστανη βάση.",
+        "en": "Silver-white marble and warm earth tones on a taupe ground."
+      },
+      "source": "Afoi Deli's draft (D-179, scraping/_research/2026-12-20/euval-matheria/source.json, mixes[].copy), checked against Euval's page of the colour (https://euval.com/en/collections/matheria/83-10-koren/), as collected.json holds it"
+    },
+    {
+      "option": "TAKAI",
+      "desc": {
+        "el": "Γωνιώδεις ψηφίδες λευκού, ασημόγκριζου και ανθρακί μαρμάρου σε λευκή βάση.",
+        "en": "Angular white, silver-grey and charcoal marble fragments on white."
+      },
+      "source": "Afoi Deli's draft (D-179, scraping/_research/2026-12-20/euval-matheria/source.json, mixes[].copy), checked against Euval's page of the colour (https://euval.com/en/collections/matheria/83-20-takai/), as collected.json holds it"
+    }
+  ],
   "applications": [
     {
       "from": "floor tiles, stairs, windowsills, Facades and wallcoverings",
@@ -575,7 +649,8 @@
     "No article code is printed for a size, thickness or surface: the codes 82.10 to 83.20 are the colours' (mixes').",
     "Euval's 2025 catalogue prints six Matheria colours (the 82.xx); the three 83.xx colours were published on the site after it.",
     "The colour pages print a compressive strength («from 70 to 100 N/mm²») that no sheet prints; it is not shown.",
-    "The collection page has no opening photograph: it shows its title, one sentence and the nine colours' cards. The record's photograph is the still life of the 83.10 KOREN colour page; each colour page also shows its slab standing in Euval's production hall, which the record does not use."
+    "The collection page has no opening photograph: it shows its title, one sentence and the nine colours' cards. The record's photograph is the still life of the 83.10 KOREN colour page; each colour page also shows its slab standing in Euval's production hall, which the record does not use.",
+    "The nine colours' short descriptions are Afoi Deli's draft (GPT's, scraping/_research/2026-12-20/euval-matheria/, approved as starting text on #98, D-179), checked against each colour's page on euval.com and awaiting the owner's review (D-188): KODRA's «warm grey» where Euval prints «taupe», and TAKAI's «Angular» and «charcoal», which Euval does not print (it prints «anthracite»)."
   ],
   "notes": [
     "Built by /tmp/r17/build/w5/matheria.py in wave 5, before any picture or PDF was on this machine; revised by Records D on 2026-11-21 after the download (scripts in /home/claude/round17/tools-w5e-woodstone/).",

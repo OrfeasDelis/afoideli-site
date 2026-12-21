@@ -92,6 +92,30 @@ function checkColourGroups(file: string, data: Collection): Problem[] {
   });
 }
 
+/**
+ * A collection's grades of wood (D-191): each id once; with grades, every size row names one of them, and each format
+ * and grade is one row; without, no row names a grade.
+ */
+function checkGrades(file: string, data: Collection): Problem[] {
+  const grades = data.grades ?? [];
+  const ids = new Set(grades.map((grade) => grade.id));
+  const rows = Object.entries(data.formats).flatMap(([key, list]) => list.map((row, i) => ({ key, i, row })));
+  const seen = new Set<string>();
+  return [
+    ...duplicates(file, grades, "grades"),
+    ...rows.flatMap(({ key, i, row }) => {
+      const path = ["formats", key, i, "grade"];
+      if (row.grade === undefined) return grades.length === 0 ? [] : [problem(file, path, "rule-3", `the record has grades (${list(ids)}): every size row names the grade its codes are printed under`)];
+      if (!ids.has(row.grade)) return [problem(file, path, "rule-3", `"${row.grade}" is not a grade of this record (${list(ids)})`)];
+      const format = typeof row.format === "string" ? row.format : row.format.en;
+      const pair = `${key} ${format} ${row.grade}`;
+      if (seen.has(pair)) return [problem(file, path, "rule-3", `${format} in "${row.grade}" is already an earlier row: one row per format and grade`)];
+      seen.add(pair);
+      return [];
+    }),
+  ];
+}
+
 /** The gallery's photographs follow the hero and the card: none repeats a picture of another slot, or of the gallery. */
 function checkGallery(file: string, data: Collection): Problem[] {
   const { card, hero, portraits, wide, gallery } = data.media;
@@ -125,6 +149,7 @@ function checkCollection(file: string, data: Collection): Problem[] {
     ...checkCharts(file, data),
     ...checkColourGroups(file, data),
     ...checkGallery(file, data),
+    ...checkGrades(file, data),
   ];
 }
 
@@ -156,6 +181,8 @@ function checkProduct(file: string, data: Product): Problem[] {
   return [
     ...duplicates(file, data.finishes, "finishes"),
     ...checkRows(file, ["formats"], data.formats, finishes, data.formatLegend, "finish"),
+    // Grades are a collection's (D-191): a product's size row names none.
+    ...data.formats.flatMap((row, i) => (row.grade === undefined ? [] : [problem(file, ["formats", i, "grade"], "rule-3", "a product has no grades: its size rows name none")])),
     ...checkFinishImages(file, data),
     ...checkPreview(file, data),
     ...checkTechnical(file, data.technical),

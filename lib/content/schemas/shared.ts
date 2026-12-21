@@ -163,6 +163,21 @@ export const Option = z.strictObject({
 export const ColourOption = Option.extend({
   base: Text.optional(),
   texture: Text.optional(),
+  /**
+   * A short description of the colour in both languages (D-188): Afoi Deli's text, written by the digest from the
+   * sidecar's `optionDetails`, checked against the maker's own words for the colour. Absent where none is written.
+   */
+  desc: Localized.optional(),
+  /** The maker's photograph of the colour's whole slab (D-188): absent where the maker prints none. */
+  slab: ImageRef.optional(),
+  /** The maker's still life of the colour (D-188): absent where the maker prints none. */
+  still: ImageRef.optional(),
+  /**
+   * The colour's own room photograph (a parquet colour's floor laid in a room, D-191): the maker's photograph whose
+   * caption names this colour, never another colour's, and never a picture of one exact format or grade. Absent where
+   * no such photograph is on file; the page then shows its pending frame.
+   */
+  setting: ImageRef.optional(),
 });
 
 /**
@@ -206,6 +221,24 @@ export const FormatRow = z.strictObject({
   grip: z.boolean().optional(),
   label: NonEmpty.optional(),
   note: Localized.optional(),
+  /**
+   * The grade of wood the row's codes are printed under (a parquet sheet's «STANDARD PRIME» column, D-191): an id of the
+   * collection's `grades`. A maker that prints one code per colour, format and grade gives one row per format and grade.
+   * Absent where the record has no grades (integrity rule 3).
+   */
+  grade: LocalId.optional(),
+});
+
+/**
+ * A grade of wood a parquet maker prints (D-191): its name as printed, the mark its documents print beside it, and the
+ * maker's photograph of the grade, which shows the grade and never one colour or format. Its code letters stay in the
+ * codes, as printed.
+ */
+export const WoodGrade = z.strictObject({
+  id: LocalId,
+  name: NonEmpty,
+  symbol: NonEmpty.optional(),
+  image: ImageRef.optional(),
 });
 
 export const FormatLegend = z.strictObject({ badge: NonEmpty, meaning: Localized });

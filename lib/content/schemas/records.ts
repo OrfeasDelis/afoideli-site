@@ -15,6 +15,7 @@ import {
   MaterialImage,
   Thickness,
   NonEmpty,
+  WoodGrade,
   ColourOption,
   ProductOption,
   SetScope,
@@ -154,6 +155,8 @@ export const CollectionSchema = z.strictObject({
   surfaces: z.array(Surface),
   formats: z.record(z.string(), z.array(FormatRow)),
   formatLegend: z.array(FormatLegend),
+  /** The grades of wood the maker prints its codes under (parquet, D-191), in its order; absent where it prints none. */
+  grades: z.array(WoodGrade).min(1, { error: "lists at least one grade, or is left out" }).optional(),
   material: z.record(z.string(), z.record(z.string(), MaterialImage)),
   applications: z.array(z.enum(APPLICATIONS)),
   thickness: z.array(Thickness),

@@ -125,6 +125,21 @@ function afoideli_enquiry_resolve( $path ) {
 			);
 		}
 	}
+	// A parquet collection's page, a shade, an article, a pair with no code and a file are answered from its record
+	// (inc/parquet-collection.php, D-192).
+	if ( function_exists( 'afoideli_pc_enquiry_resolve' ) ) {
+		$found = afoideli_pc_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
+		if ( false === $found ) {
+			return null;
+		}
+		if ( is_array( $found ) ) {
+			return array(
+				'href'  => $english ? '/en' . $found['key'] : $found['key'],
+				'key'   => $found['key'],
+				'label' => $found['label'],
+			);
+		}
+	}
 	// A sanitary product in a finish, or in one finish of each of its parts, is answered from its record
 	// (inc/sanitary-product.php, D-111), before the sanitary collection's resolver, which names the page without one.
 	if ( function_exists( 'afoideli_sanprod_enquiry_resolve' ) ) {
@@ -144,6 +159,21 @@ function afoideli_enquiry_resolve( $path ) {
 	// D-109).
 	if ( function_exists( 'afoideli_sancol_enquiry_resolve' ) ) {
 		$found = afoideli_sancol_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
+		if ( false === $found ) {
+			return null;
+		}
+		if ( is_array( $found ) ) {
+			return array(
+				'href'  => $english ? '/en' . $found['key'] : $found['key'],
+				'key'   => $found['key'],
+				'label' => $found['label'],
+			);
+		}
+	}
+	// A natural material collection's page, a colour of it and a file of it are answered from its record
+	// (inc/natural-material-collection.php, D-187).
+	if ( function_exists( 'afoideli_nm_enquiry_resolve' ) ) {
+		$found = afoideli_nm_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
 		if ( false === $found ) {
 			return null;
 		}

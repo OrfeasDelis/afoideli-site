@@ -9,7 +9,7 @@ import type { z } from "zod";
 import type { CollectionSchema } from "../../../lib/content/schemas/records.ts";
 import { slugify } from "./names.ts";
 import { greek, isCollectedFile, listed, ownEntry, picturePath, type Context } from "./context.ts";
-import { pictureJob, type PictureJob } from "./media.ts";
+import { imageRef, pictureJob, type PictureJob } from "./media.ts";
 import type { Collected } from "./schemas.ts";
 import { refuse } from "./schemas.ts";
 import { formatText, sizeText } from "./size-words.ts";
@@ -187,9 +187,43 @@ interface RowContext {
   readonly surfaces: readonly SidecarSurface[];
 }
 
+/**
+ * With the sidecar's grades (D-191): one size row per grade, each with the codes the sheet prints for its options under
+ * that grade's column (sizes[].sheetCodes.grades), withheld codes left out; a grade whose every code is withheld has no
+ * row. The record has no surfaces then, and the row's own codes are empty: the sheet's columns are its only codes.
+ */
+function gradeRowsOf(rc: RowContext, row: Row, index: number): readonly (readonly [string, FormatRow])[] {
+  const { ctx, mode, optionIds, surfaces } = rc;
+  const grades = ctx.site.grades ?? [];
+  const field = `collection.sizes[${index}]`;
+  if (mode !== "colours" || surfaces.length > 0) refuse(ctx.files.site, "grades", "grades read a sheet's codes by colour: only with the options colours and no surfaces");
+  if (Object.keys(row.codes).length > 0) refuse(ctx.files.collected, `${field}.codes`, "with grades a size's codes are its sheet's columns (sheetCodes.grades): its own codes stay empty");
+  if (row.thickness === null) refuse(ctx.files.collected, `${field}.thickness`, "a size row without a thickness is not mapped yet: the page would show a placeholder");
+  const thickness = printedThickness(ctx, `${field}.thickness`, row.thickness);
+  const columns = row.sheetCodes?.grades ?? {};
+  const stray = Object.keys(columns).find((column) => !grades.some((grade) => grade.column === column));
+  if (stray !== undefined) refuse(ctx.files.collected, `${field}.sheetCodes.grades`, `"${stray}" is no grade's column in data/site.json (${listed(grades.map((grade) => grade.column))})`);
+  const withheld = new Set(ctx.site.withheld.map((entry) => entry.code));
+  const format = typesetText(formatText(ctx, row, field));
+  return grades.flatMap((grade) => {
+    const printed = columns[grade.column];
+    if (printed === undefined) refuse(ctx.files.collected, `${field}.sheetCodes.grades`, `the sheet prints no column "${grade.column}" for this size`);
+    const unknown = Object.keys(printed).find((name) => !optionIds.has(name) || !row.colours.includes(name));
+    if (unknown !== undefined) refuse(ctx.files.collected, `${field}.sheetCodes.grades["${grade.column}"]`, `"${unknown}" is not a colour this size lists (${listed(row.colours)})`);
+    const codes = Object.fromEntries(
+      row.colours.flatMap((name) => {
+        const code = printed[name];
+        return code === undefined || withheld.has(code) ? [] : [[optionIds.get(name) ?? name, code] as const];
+      }),
+    );
+    return Object.keys(codes).length === 0 ? [] : [[NO_SURFACE, { format, thickness, codes, grade: grade.id }] as const];
+  });
+}
+
 /** One size row per surface it lists, each with the codes printed for its options in that surface. */
 function rowsOf(rc: RowContext, row: Row, index: number): readonly (readonly [string, FormatRow])[] {
   const { ctx, mode, optionIds, surfaces } = rc;
+  if (ctx.site.grades !== undefined) return gradeRowsOf(rc, row, index);
   const field = `collection.sizes[${index}]`;
   if (row.thickness === null) refuse(ctx.files.collected, `${field}.thickness`, "a size row without a thickness is not mapped yet: the page would show a placeholder");
   const thickness = printedThickness(ctx, `${field}.thickness`, row.thickness);
@@ -339,6 +373,36 @@ export function colourGroups(ctx: Context, mode: OptionsMode, names: readonly st
   );
 }
 
+/** What the sidecar's optionDetails (D-188) gives a colour: its short description, its whole slab and its still life. */
+type OptionDetails = Pick<Option, "desc" | "slab" | "still">;
+
+/**
+ * The sidecar's optionDetails (D-188), by the colour's printed name, and the pictures they need written. Refused: an
+ * entry while the options are not colours, a name no colour of the record has, a colour named twice, an entry that
+ * gives nothing, and a description without its source (or a source without a description).
+ */
+export function optionDetails(ctx: Context, mode: OptionsMode, names: readonly string[]): { readonly byName: ReadonlyMap<string, OptionDetails>; readonly jobs: readonly PictureJob[] } {
+  const entries = ctx.site.optionDetails;
+  if (entries.length === 0) return { byName: new Map(), jobs: [] };
+  if (mode !== "colours") refuse(ctx.files.site, "optionDetails", "describes colours: the record's options must be its colours");
+  const byName = new Map<string, OptionDetails>();
+  const jobs: PictureJob[] = [];
+  entries.forEach((entry, index) => {
+    const at = `optionDetails[${index}]`;
+    if (!names.includes(entry.option)) refuse(ctx.files.site, `${at}.option`, `"${entry.option}" is no colour of the record`);
+    if (byName.has(entry.option)) refuse(ctx.files.site, `${at}.option`, `"${entry.option}" is named twice`);
+    if (entry.desc === undefined && entry.slab === undefined && entry.still === undefined) refuse(ctx.files.site, at, "gives no desc, slab or still");
+    if ((entry.desc === undefined) !== (entry.source === undefined)) refuse(ctx.files.site, `${at}.source`, "a desc names what it was checked against, and only a desc has a source");
+    byName.set(entry.option, {
+      ...(entry.desc === undefined ? {} : { desc: entry.desc }),
+      ...(entry.slab === undefined ? {} : { slab: imageRef(ctx, entry.slab, `${at}.slab`) }),
+      ...(entry.still === undefined ? {} : { still: imageRef(ctx, entry.still, `${at}.still`) }),
+    });
+    for (const picture of [entry.slab, entry.still]) if (picture !== undefined) jobs.push(pictureJob(ctx, picture.file));
+  });
+  return { byName, jobs };
+}
+
 export function mapRange(ctx: Context): RangeParts {
   const mode = optionsMode(ctx);
   const printed = printedOptions(ctx, mode);
@@ -360,7 +424,8 @@ export function mapRange(ctx: Context): RangeParts {
     return { ...byOption, [id]: { ...(byOption[id] ?? {}), ...bySurface } };
   }, {});
   const swatches = names.map((name) => provedImage(ctx, name));
-  const jobs = unique([...swatches.flatMap((image) => (image === null ? [] : [image])), ...materials.map((entry) => entry.image)]).map((image) => pictureJob(ctx, image));
+  const details = optionDetails(ctx, mode, names);
+  const jobs = [...unique([...swatches.flatMap((image) => (image === null ? [] : [image])), ...materials.map((entry) => entry.image)]).map((image) => pictureJob(ctx, image)), ...details.jobs];
   // One thickness printed with and without a legend mark is stated once, in the form the sidecar names.
   const stated = statedThickness(ctx);
   const thicknesses = (list: readonly (number | string | null)[]): (number | string)[] => {
@@ -380,6 +445,7 @@ export function mapRange(ctx: Context): RangeParts {
         ...(code === null || code === name ? {} : { note: { el: code, en: code } }),
         ...(ctx.site.optionsGroup === undefined ? {} : { group: ctx.site.optionsGroup }),
         ...groups.get(name),
+        ...details.byName.get(name),
       };
     }),
     // A surface printed only on rows whose every code is withheld (SensiTerre's brick, Matte Silk) has no row to show.

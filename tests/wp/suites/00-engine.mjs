@@ -18,10 +18,12 @@ const TEST_ADDRESSES = [
   ["/brands/zz-test-sani", "/categories/sanitary"],
   ["/brands/zz-test-directory", "/brands"],
   ["/brands/zz-test-bare", "/brands"],
+  ["/collections/zz-test-parquet-bare", "/categories/parquet"],
   ["/collections/zz-test-sanicol-aria", "/categories/sanitary"],
   ["/products/zz-test-search-zqxv9001", "/search"],
   ["/collections/zz-test-mb-new", "/moodboards"],
   ["/collections/zz-test-mb-twin", "/moodboards"],
+  ["/collections/zz-test-natural-sparse", "/categories/natural-materials"],
   ["/collections/zz-test-shading-bare", "/categories/shading"],
   ...Array.from({ length: SANCOL_TEST_PRODUCTS }, (_, i) => [`/products/zz-test-sanicol-aria-${String(i + 1).padStart(2, "0")}`, "/categories/sanitary"]),
 ];
