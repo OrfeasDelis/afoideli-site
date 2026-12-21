@@ -70,11 +70,11 @@ describe("the frame's rules in navigation.json", () => {
 
   it("passes the v2 menu's tabs, feel and side links (D-131), and refuses a word typed in one language only", () => {
     const v2 = {
-      tabs: { category: { words: "site.listing.facets.category" }, feel: { label: { el: "Αισθητική", en: "Feel" } }, more: { label: { el: "Άλλες", en: "More" } } },
+      tabs: { more: { label: { el: "Άλλες", en: "More" } } },
       side: [{ page: "moodboards", label: { el: "Moodboards", en: "Moodboards" } }, { saved: true, words: "site.shell.listShort" }, page("contact", "ds.contact")],
     };
     expect(FrameNavigationSchema.safeParse(frame({}, v2)).success).toBe(true);
-    expect(FrameNavigationSchema.safeParse(frame({}, { ...v2, tabs: { ...v2.tabs, feel: { label: { el: "Αισθητική", en: "" } } } })).success).toBe(false);
+    expect(FrameNavigationSchema.safeParse(frame({}, { ...v2, tabs: { more: { label: { el: "Άλλες", en: "" } } } })).success).toBe(false);
     expect(FrameNavigationSchema.safeParse(frame({}, { side: [{ page: "cart", label: { el: "Καλάθι", en: "Cart" } }] })).success).toBe(false);
   });
 

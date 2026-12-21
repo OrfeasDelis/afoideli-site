@@ -349,3 +349,9 @@
 @media (max-width: 760px) {
   .ad-page .sp-vanity .sp-head { margin-bottom: var(--space-4); }
 }
+
+/* D-209: a piece's colour leads; its code is a quiet line, once. Its photograph carries no measures. */
+.ad-page .ps .ps-choice .ps-number { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ad-page .ps .ps-code-wrap .ps-code { font-size: var(--catalogue-detail); letter-spacing: normal; color: var(--catalogue-muted); }
+.ad-page .ps .ps-tools :is(.ps-copy, .ad-arrowlink), .ad-page .ps .ps-caption .ad-link { text-decoration: none; border-bottom-color: transparent; }
+.ad-page .ps .ps-tools :is(.ps-copy, .ad-arrowlink):hover, .ad-page .ps .ps-caption a:hover .ad-link { text-decoration: underline; text-underline-offset: 4px; }

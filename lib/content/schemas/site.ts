@@ -66,14 +66,8 @@ const FrameSideLink = z.union([
   z.strictObject({ page: z.enum(FRAME_PAGES), label: FrameText }),
   z.strictObject({ saved: z.literal(true), words: MessageKey }),
 ]);
-/**
- * A way in by feel (D-131): a look, as a sub-category of the taxonomy whose page is a server-rendered listing (the tiles'
- * looks, D-095). Which collections have that feel is never written here: it is each collection's own `sub`, as its
- * maker's data was collected (the owner: "The collection itself when scrapped"). Its label is the sub-category's short
- * name, else its label; its picture the card of its first published collection in the listings' order whose rights are
- * cleared. It is listed only while a published collection or product is filed under it.
- */
-const FrameFeel = z.strictObject({ category: LocalId, sub: LocalId });
+/** A part of the menu (D-209): its heading and the categories under it, in order. */
+const FrameGroup = z.strictObject({ label: FrameText, categories: z.array(LocalId).min(1) });
 export const FrameNavigationSchema = z.strictObject({
   /** The categories in the order the menu, the footer and Home list them; one the taxonomy adds comes after, in its order. */
   categories: z.array(LocalId).min(1),
@@ -89,12 +83,12 @@ export const FrameNavigationSchema = z.strictObject({
     spaces: z.strictObject({ words: MessageKey, links: z.array(z.strictObject({ space: LocalId, words: MessageKey })) }),
     showrooms: z.strictObject({ words: MessageKey }),
     enquiry: FramePageLink,
-    /** The v2 menu's two browse tabs and the fold of the categories that hold nothing yet (D-131). */
-    tabs: z.strictObject({ category: FrameWord, feel: FrameWord, more: FrameWord }).optional(),
-    /** The categories the Category tab lists first, in order; the others go under «More categories» (D-131). */
+    /** The word of the fold of the categories that hold nothing yet (D-131). */
+    tabs: z.strictObject({ more: FrameWord }).optional(),
+    /** The menu's parts, by the place a visitor is making (D-209); a category that holds something and that no part names joins the last. */
+    groups: z.array(FrameGroup).optional(),
+    /** The categories the home's families show, in order (D-136). */
     featured: z.array(LocalId).optional(),
-    /** The Feel tab's ways in, in order (D-131). */
-    feel: z.array(FrameFeel).optional(),
     /** The v2 menu's side links, in order (D-131): Moodboards, Brands, the saved list, Showrooms, Contact. */
     side: z.array(FrameSideLink).optional(),
   }),

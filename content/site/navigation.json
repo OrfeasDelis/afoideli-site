@@ -215,22 +215,53 @@
         "words": "site.shell.startEnquiry"
       },
       "tabs": {
-        "category": {
-          "words": "site.listing.facets.category"
-        },
-        "feel": {
-          "label": {
-            "el": "Αισθητική",
-            "en": "Feel"
-          }
-        },
         "more": {
           "label": {
-            "el": "Άλλες κατηγορίες",
-            "en": "More categories"
+            "el": "Κατόπιν ζήτησης",
+            "en": "On request"
           }
         }
       },
+      "groups": [
+        {
+          "label": {
+            "el": "Δάπεδα και τοίχοι",
+            "en": "Floors and walls"
+          },
+          "categories": [
+            "tiles",
+            "natural-materials",
+            "parquet",
+            "wall-panels"
+          ]
+        },
+        {
+          "label": {
+            "el": "Μπάνιο",
+            "en": "Bathroom"
+          },
+          "categories": [
+            "sanitary",
+            "taps",
+            "furniture",
+            "mirrors",
+            "enclosures",
+            "accessories",
+            "radiators",
+            "wellness"
+          ]
+        },
+        {
+          "label": {
+            "el": "Κουζίνα και εξωτερικός χώρος",
+            "en": "Kitchen and outdoors"
+          },
+          "categories": [
+            "kitchens",
+            "shading"
+          ]
+        }
+      ],
       "featured": [
         "tiles",
         "sanitary",
@@ -238,24 +269,6 @@
         "kitchens",
         "wellness",
         "radiators"
-      ],
-      "feel": [
-        {
-          "category": "tiles",
-          "sub": "marble"
-        },
-        {
-          "category": "tiles",
-          "sub": "terracotta"
-        },
-        {
-          "category": "tiles",
-          "sub": "wood"
-        },
-        {
-          "category": "tiles",
-          "sub": "metal"
-        }
       ],
       "side": [
         {

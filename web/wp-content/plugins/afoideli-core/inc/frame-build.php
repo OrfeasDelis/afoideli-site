@@ -239,10 +239,8 @@ final class Afoideli_Frame_Builder {
 		$pages = array_map( 'strval', (array) ( $frame['subPages'] ?? array() ) );
 
 		// What is published in the language, by category and by category and sub-category (D-131): a category that holds
-		// nothing goes under the menu's «More categories» and leads to its enquiry; a feel is listed while its look holds
-		// something, and shows the card of its first published collection whose rights are cleared.
+		// nothing goes under the menu's «More categories» and leads to its enquiry.
 		$holds   = array();
-		$by_look = array();
 		$where   = array();
 		foreach ( $this->source->records( 'collection' ) as $uid => $record ) {
 			$category      = (string) ( $record['category'] ?? '' );
@@ -251,10 +249,6 @@ final class Afoideli_Frame_Builder {
 				continue;
 			}
 			$holds[ $category ] = true;
-			$sub                = is_string( $record['sub'] ?? null ) ? $record['sub'] : '';
-			if ( '' !== $sub ) {
-				$by_look[ $category . '/' . $sub ][] = $record;
-			}
 		}
 		foreach ( $this->source->records( 'product' ) as $uid => $record ) {
 			if ( ! $this->source->published( 'product', $uid, $lang ) ) {
@@ -275,6 +269,7 @@ final class Afoideli_Frame_Builder {
 						$subs[] = array(
 							'id'    => (string) $sub,
 							'label' => (string) $labels[ $lang ],
+							'short' => (string) ( $tree[ $id ]['short'][ $sub ][ $lang ] ?? $labels[ $lang ] ),
 							'href'  => self::path( '/categories/' . $id . '/' . $sub, $lang ),
 						);
 					}
@@ -389,7 +384,7 @@ final class Afoideli_Frame_Builder {
 				$library[] = $link;
 			}
 		}
-		// The v2 menu (D-131): its tabs' words, its ways in by feel, its side links.
+		// The v2 menu (D-131): its fold's word, its parts by place (D-209), its side links.
 		$word = static function ( $entry ) use ( $lang ): array {
 			if ( is_array( $entry['label'] ?? null ) ) {
 				return array( 'text' => self::text( $entry['label'], $lang ) );
@@ -397,35 +392,16 @@ final class Afoideli_Frame_Builder {
 			return array( 'words' => (string) ( $entry['words'] ?? '' ) );
 		};
 		$tabs = array();
-		foreach ( array( 'category', 'feel', 'more' ) as $tab ) {
+		foreach ( array( 'more' ) as $tab ) {
 			if ( is_array( $menu['tabs'][ $tab ] ?? null ) ) {
 				$tabs[ $tab ] = $word( $menu['tabs'][ $tab ] );
 			}
 		}
-		$feel = array();
-		foreach ( (array) ( $menu['feel'] ?? array() ) as $entry ) {
-			$category = (string) ( $entry['category'] ?? '' );
-			$sub      = (string) ( $entry['sub'] ?? '' );
-			$labels   = $tree[ $category ]['subs'][ $sub ] ?? null;
-			$records  = $by_look[ $category . '/' . $sub ] ?? array();
-			if ( null === $labels || array() === $records ) {
-				continue;
-			}
-			$short = (string) ( $tree[ $category ]['short'][ $sub ][ $lang ] ?? '' );
-			usort( $records, array( self::class, 'by_order' ) );
-			$picture = null;
-			foreach ( $records as $record ) {
-				if ( 'cleared' === ( $record['media']['card']['rights'] ?? '' ) && null !== self::card( $record, $lang ) ) {
-					$picture = (string) $record['media']['card']['src'];
-					break;
-				}
-			}
-			$feel[] = array(
-				'id'      => $category . '-' . $sub,
-				'label'   => '' !== $short ? $short : (string) ( $labels[ $lang ] ?? $sub ),
-				'href'    => self::path( '/categories/' . $category . '/' . $sub, $lang ),
-				'picture' => $picture,
-				'count'   => count( $records ),
+		$groups = array();
+		foreach ( (array) ( $menu['groups'] ?? array() ) as $group ) {
+			$groups[] = array(
+				'label'      => self::text( $group['label'] ?? '', $lang ),
+				'categories' => array_values( array_filter( array_map( 'strval', (array) ( $group['categories'] ?? array() ) ), static fn( $id ) => isset( $tree[ $id ] ) ) ),
 			);
 		}
 		$side = array();
@@ -499,7 +475,7 @@ final class Afoideli_Frame_Builder {
 				'showrooms'   => array( 'words' => (string) ( $menu['showrooms']['words'] ?? '' ) ),
 				'enquiry'     => self::page_link( $menu['enquiry'] ?? null, $lang ),
 				'tabs'        => $tabs,
-				'feel'        => $feel,
+				'groups'      => $groups,
 				'side'        => $side,
 			),
 			'footer'     => $footer,
