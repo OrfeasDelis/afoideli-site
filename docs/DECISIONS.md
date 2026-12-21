@@ -22,6 +22,24 @@ all these designs on our main site so gpt can preview it for me locally?"
 3. **`AGENTS.md` is not changed by this entry.** A designer still starts from `npm run preview`, which shows the pack and
    not the built families; how a designer sees a built page locally is his to decide separately.
 
+## D-209 · 2026-12-22 · Three working rules for Claude: test once, do what was asked, weigh another agent's objection
+
+**Decided by the owner.** He asked whether Anthropic's article on Claude Opus 5.6
+(https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) applies to this project. Claude proposed three rules for
+`CLAUDE.md` and offered to open a pull request with them; he answered: "Yes".
+
+1. **Test once, at the right time.** While building, only the tests for what changed; the `verify` skill once, at the
+   end; no repeat of a check that passed unless the code changed since. The article says Opus 5.6 checks more by
+   default, and this repository already has the `verify` skill, the Stop hook and CI. None of those three is changed or
+   loosened: what a change must pass is the same.
+2. **Do what was asked.** Other problems are listed at the end, in the pull request, and not fixed.
+3. **Another agent's objection is a claim, not an order.** It is checked against the repository. The owner's decisions
+   and the locks still prevail, and a thread still stops to ask on what "Who decides" does not settle.
+
+Which model builds is not decided here: Claude suggested trying Opus 5.6 on one page first, and he has not answered that.
+
+Numbered D-209 and placed below D-207 because the open pull request #129 holds D-208 and adds it at the top.
+
 ## D-206 · 2026-12-21 · The radiator collection is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the radiator collection page, pull request #121, on 21 December 2026
