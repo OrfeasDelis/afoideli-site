@@ -9,6 +9,20 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-205 · 2026-12-21 · The kitchen collection is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the kitchen collection page, pull request #120, on 21 December 2026
+at 19:37 Athens time (merge commit `2df8ff7`), and wrote: "120 merged".
+
+1. **The build is approved as it stands**: D-196 to D-198, with the nine points #120 left to him and listed in
+   `docs/design/pages/KITCHEN_COLLECTION.md`, "Decided by the build, for the owner": the compositions read from the
+   listing tables; the layout read from the maker's caption; the page opening on the first layout; doors and worktop as
+   the legend prints them; the maker's four doors close up; the summary, then the maker's introduction; no «Add to
+   board» on a composition; the appointment naming the composition's own page; the documents requested by their key.
+   His merge approves them as built; each stays his to change by a new decision and a new pin.
+2. **The lock is pinned on this entry** (step 7 of `docs/page-workflow.md`): `docs/locks/kitchen-collection.md` records
+   the approval; what to collect, the layout, the files and the budgets are those of pull request #120.
+
 ## D-204 · 2026-12-21 · The shading collection is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the shading collection page, pull request #119, on 21 December 2026
