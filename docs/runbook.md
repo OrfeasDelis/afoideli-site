@@ -73,7 +73,9 @@ tap collection pages, among them `fantini-nostromo` and `treemme-aurelia` (D-057
 (`/products/fantini-nostromo-5002e013b-4400m111a/`, the pilot, D-074). It imports the four sanitary collections,
 `ceramica-cielo-itaca`, `ceramica-cielo-enjoy`, `ceramica-cielo-teseo` and `ceramica-flaminia-app`, with their 51
 products, for `/categories/sanitary/` and its sub-categories' pages and for the sanitary collection and product pages
-(D-108). Any of
+(D-108). It imports the five collections of the v2 collection templates, each the pilot of its family (D-207):
+`euval-matheria` (natural materials), `original-parquet-impregnati` (parquet), `mutina-emisferi` (shading),
+`scavolini-poetica` (kitchens, with its compositions) and `tubes-terre` (radiators). Any of
 them opens by typing its address in the bar at the bottom of the preview; add `/en` in front for English. Pages of
 collections that were not imported fall back to the theme's pack or to "Not found". Nothing is saved: closing the tab
 ends it. The pictures come from the picture store, so it needs the internet. It works only while this repository is

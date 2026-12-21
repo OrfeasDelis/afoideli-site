@@ -9,6 +9,19 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-207 · 2026-12-21 · The preview of `main` shows the five new collection families
+
+**Decided by the owner.** After the five new collection templates were locked (D-202 to D-206) he asked: "can we deploy
+all these designs on our main site so gpt can preview it for me locally?"
+
+1. **There is no site to deploy to yet** (open question 2: no host). The site of `main` that anyone can open is the
+   Playground preview of `docs/runbook.md`, "Preview in the browser", built from `blueprint.json`.
+2. **`blueprint.json` imports the five pilots** after the collections it already held: `euval-matheria`,
+   `original-parquet-impregnati`, `mutina-emisferi`, `scavolini-poetica` and `tubes-terre`. Every built family of
+   `main` then has a page in the preview. It opens a little later than before (five more imports).
+3. **`AGENTS.md` is not changed by this entry.** A designer still starts from `npm run preview`, which shows the pack and
+   not the built families; how a designer sees a built page locally is his to decide separately.
+
 ## D-206 · 2026-12-21 · The radiator collection is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the radiator collection page, pull request #121, on 21 December 2026
