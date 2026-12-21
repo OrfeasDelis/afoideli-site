@@ -1,7 +1,5 @@
 # Lock: Kitchen collection page
 
-**Draft** (D-196): written with the build, pinned only after the owner merges it (step 7 of `docs/page-workflow.md`).
-
 This family draws the page of every collection whose record has `category: kitchens`, in Greek and in English: the
 maker's compositions grouped by layout, each with its photograph, doors, worktop and legend; the doors the maker shows
 close up, each leading back to the compositions that use it; the finishes, example cabinets and documents; a showroom
@@ -13,7 +11,7 @@ appointment for one composition. It was designed (v2, D-180) and built on Scavol
 | Records | Collection records with `category: kitchens` (one on 21 December 2026: Scavolini Poetica, `status: review`), and their products, read through the listing tables |
 | Pilot | Scavolini Poetica, `scavolini-poetica` |
 | Specification | `docs/design/pages/KITCHEN_COLLECTION.md` |
-| Approved | The design: merged by the owner within his brief for the seven v2 collection designs (D-180). The build: awaiting his merge |
+| Approved | The design: merged by the owner within his brief for the seven v2 collection designs (D-180). The build: pull request #120, merged by the owner on 21 December 2026 (`2df8ff7`); locked on D-205 |
 
 ## 1. What to collect
 
