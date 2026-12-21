@@ -22,6 +22,8 @@ const TEST_ADDRESSES = [
   ["/products/zz-test-search-zqxv9001", "/search"],
   ["/collections/zz-test-mb-new", "/moodboards"],
   ["/collections/zz-test-mb-twin", "/moodboards"],
+  ["/collections/zz-test-kitchen-sparse", "/categories/kitchens"],
+  ["/products/zz-test-kitchen-sparse-1", "/categories/kitchens"],
   ...Array.from({ length: SANCOL_TEST_PRODUCTS }, (_, i) => [`/products/zz-test-sanicol-aria-${String(i + 1).padStart(2, "0")}`, "/categories/sanitary"]),
 ];
 
