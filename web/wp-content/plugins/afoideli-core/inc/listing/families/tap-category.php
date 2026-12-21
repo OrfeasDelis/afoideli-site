@@ -467,9 +467,10 @@ function afoideli_ltaps_project( string $kind, array $record, string $lang, arra
 		$links   = array();
 		$colours = array_column( (array) ( $record['colours'] ?? array() ), 'id' );
 		foreach ( $context['options'][ $lang ][ $uid ] ?? array() as $pair ) {
-			$text = afoideli_ltaps_finish_text( $pair[0], $lang, $context );
-			$id   = afoideli_listing_choice_id( $context['family'], $lang, 'finish', afoideli_listing_value_key( $text ) );
-			if ( in_array( $pair[1], $colours, true ) ) {
+			$text  = afoideli_ltaps_finish_text( $pair[0], $lang, $context );
+			$metal = afoideli_listing_worded_family( AFOIDELI_LISTING_METALS, $pair[0] );
+			$id    = afoideli_listing_choice_id( $context['family'], $lang, 'finish', $metal );
+			if ( '' !== $metal && in_array( $pair[1], $colours, true ) ) {
 				$links[ $id ][ $pair[1] ] = array( $text, '' );
 			}
 		}
@@ -522,30 +523,25 @@ function afoideli_ltaps_project( string $kind, array $record, string $lang, arra
 	foreach ( $uses as $use ) {
 		$row['use'][] = array( $use, AFOIDELI_LTAPS_USES[ $use ][ 'en' === $lang ? 'en' : 'el' ], (string) ( $context['uses'][ $lang ][ $use ] ?? '' ) );
 	}
-	$translations = array();
-	// Filter only by a stated value. A wall spout in the title is not a mounting declaration.
-	$type  = trim( afoideli_listing_text( $record['type'] ?? '', $lang ) );
-	$mount = afoideli_ltaps_fact( $record, array( 'mounting', 'installation' ), $lang );
-	foreach ( array( 'type' => $type, 'mount' => $mount ) as $facet => $text ) {
-		if ( '' !== $text ) {
-			$translations[ $facet ][] = afoideli_listing_value_key( $text );
-			$row[ $facet ] = array( array( afoideli_listing_value_key( $text ), $text ) );
-		}
+	// The type and the finish are offered in their general families (D-209); the maker's words stay on the card and in
+	// what the search matches.
+	$type = trim( afoideli_listing_text( $record['type'] ?? '', $lang ) );
+	foreach ( afoideli_listing_tap_families( $record ) as $piece ) {
+		$row['type'][] = afoideli_listing_group( AFOIDELI_LISTING_PIECES['taps'], $piece, $lang );
 	}
-	// A maker may repeat a finish for different handle codes. Count the product once for that finish.
+	// A product counts once for a family, however many of its finishes belong to it.
 	$finishes = array();
 	$links    = array();
-	foreach ( (array) ( $record['finishes'] ?? array() ) as $at => $finish ) {
+	foreach ( (array) ( $record['finishes'] ?? array() ) as $finish ) {
 		if ( ! empty( $finish['separate'] ) || 'documented' !== ( $finish['status'] ?? '' ) ) {
 			continue;
 		}
 		$text = afoideli_ltaps_finish_text( $finish['name'] ?? '', $lang, $context );
-		if ( '' !== $text ) {
-			$key              = afoideli_listing_value_key( $text );
-			$finishes[ $key ] = array( $key, $text );
-			$translations['finish'][ $at ] = $key;
+		$metal = afoideli_listing_worded_family( AFOIDELI_LISTING_METALS, $finish['name'] ?? '' );
+		if ( '' !== $text && '' !== $metal ) {
+			$finishes[ $metal ] = afoideli_listing_group( AFOIDELI_LISTING_METALS, $metal, $lang );
 			if ( ! empty( $finish['id'] ) ) {
-				$id = afoideli_listing_choice_id( $context['family'], $lang, 'finish', $key );
+				$id = afoideli_listing_choice_id( $context['family'], $lang, 'finish', $metal );
 				// Only the documented image of this finish can replace a general model photograph.
 				$image = $finish['image'] ?? null;
 				$asset = is_int( $image ) ? ( $record['gallery'][ $image ] ?? null ) : null;
@@ -561,7 +557,6 @@ function afoideli_ltaps_project( string $kind, array $record, string $lang, arra
 		$row['finish'] = array_values( $finishes );
 	}
 	return array(
-		'translations' => $translations,
 		'card'   => array(
 			'links'     => $links,
 			'id'        => $uid,
@@ -625,7 +620,7 @@ function afoideli_ltaps_set_order( array $context, string $lang ): array {
 return array(
 	'family'    => 'tap-category',
 	'category'  => AFOIDELI_LTAPS_CATEGORY,
-	'version'   => 4,
+	'version'   => 5,
 	'page_type' => 'category',
 	'kinds'     => array(
 		'collection' => 'collection',
@@ -667,21 +662,17 @@ return array(
 		),
 		'type'   => array(
 			'id'     => 4,
-			'order'  => 'count',
+			'order'  => 'given',
+			'values' => array_keys( AFOIDELI_LISTING_PIECES['taps'] ),
 			'counts' => true,
 			'label'  => array( 'el' => 'Τύπος', 'en' => 'Type' ),
 		),
 		'finish' => array(
 			'id'     => 5,
-			'order'  => 'count',
+			'order'  => 'given',
+			'values' => array_keys( AFOIDELI_LISTING_METALS ),
 			'counts' => true,
 			'label'  => array( 'el' => 'Φινίρισμα', 'en' => 'Finish' ),
-		),
-		'mount'  => array(
-			'id'     => 6,
-			'order'  => 'text',
-			'counts' => true,
-			'label'  => array( 'el' => 'Τοποθέτηση', 'en' => 'Mounting' ),
 		),
 	),
 	// The record fields the mapping reads: `npm run locks:check` holds them against the schemas and the family's lock.

@@ -173,10 +173,7 @@
 .tcat #tap-options button { margin-right: var(--space-3); }
 .tcat-options {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  max-height: min(34dvh, 18rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
   gap: var(--space-1) var(--space-6);
   padding: var(--space-1);
 }
@@ -188,4 +185,6 @@
 }
 .tcat-options .ad-check input { flex: none; }
 .tcat-options .ad-check:has(:checked) { font-weight: var(--weight-semibold); }
+.tcat-options .ad-dot { margin-right: var(--space-2); vertical-align: middle; }
+@media (min-width: 761px) { .tcat-options { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); } }
 .tcat-options small { margin-left: auto; color: var(--color-text-secondary); }

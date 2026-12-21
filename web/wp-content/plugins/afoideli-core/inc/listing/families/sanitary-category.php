@@ -7,12 +7,14 @@
  * them once and the page reads a bounded slice (D-103, D-107).
  *
  * The filters are card-wide, as the approved script compared them: within a group any chosen value, across groups one
- * product must hold them all. A product's rows are one for each of its finishes (each distinct name within its maker,
- * in the record's order), and every row holds all its other values: maker, collection, type line, kind and mountings.
+ * product must hold them all. A product's rows are one for each family of colour its finishes hold (D-209), and every
+ * row holds all its other values: maker, collection and kinds of piece.
  * So one row holds a finish together with everything else of the card, which is the card-wide rule, and the rows keep
  * the order of the record's finishes for the swatches a selection shows. A product with no finish has one row. A
  * collection has no row of its own: it is matched through its products (the definition's `through`), as the approved
  * script showed a collection while one of its products matched, with the count of those.
+ *
+ * The same functions make the bathroom furniture page's cards (furniture-category.php), by the context's `category`.
  *
  * Membership of a sub-category (D-100): a product's own `subs` first; where it has none, its collection's `sub`. A
  * collection is on a sub-category's page when one of its products is, or its own `sub` is the sub-category.
@@ -30,47 +32,11 @@ if ( ! defined( 'ABSPATH' ) && ! defined( 'AFOIDELI_LISTING_TEST' ) ) {
 /** The category this family lists: an id of content/taxonomy/categories.json. */
 const AFOIDELI_LSAN_CATEGORY = 'sanitary';
 
-/** The kinds of piece, in the filter's order (lib/content/constants.ts, SANITARY_KINDS). */
-const AFOIDELI_SANITARY_KINDS = array( 'wc', 'bidet', 'basin', 'seat', 'vanity', 'fitting', 'bath' );
-
-/** The mountings, in the filter's order (lib/content/constants.ts, MOUNTINGS). */
-const AFOIDELI_SANITARY_MOUNTINGS = array( 'wall-hung', 'floor-standing', 'back-to-wall', 'freestanding', 'countertop', 'semi-recessed', 'undercounter', 'pedestal' );
-
 /** The key facts that state a product's code, by their English label in lower case, the first found winning. */
 const AFOIDELI_LSAN_CODE_FACTS = array( 'code', 'article codes' );
 
 /** How many samples a card's strip shows, spread over its list. */
 const AFOIDELI_LSAN_STRIP = 5;
-
-/**
- * The words of the kinds and mountings, the approved ones (the proposal's "Interface wording for approval", with the
- * values D-100 added).
- *
- * @return array{kinds: array<string, array{el: string, en: string}>, mountings: array<string, array{el: string, en: string}>}
- */
-function afoideli_lsan_words(): array {
-	return array(
-		'kinds'     => array(
-			'wc'      => array( 'el' => 'Λεκάνη', 'en' => 'WC' ),
-			'bidet'   => array( 'el' => 'Μπιντέ', 'en' => 'Bidet' ),
-			'basin'   => array( 'el' => 'Νιπτήρας', 'en' => 'Washbasin' ),
-			'seat'    => array( 'el' => 'Κάθισμα', 'en' => 'Seat' ),
-			'vanity'  => array( 'el' => 'Νιπτήρας με έπιπλο', 'en' => 'Washbasin with cabinet' ),
-			'fitting' => array( 'el' => 'Αξεσουάρ', 'en' => 'Fitting' ),
-			'bath'    => array( 'el' => 'Μπανιέρα', 'en' => 'Bathtub' ),
-		),
-		'mountings' => array(
-			'wall-hung'      => array( 'el' => 'Κρεμαστή', 'en' => 'Wall-hung' ),
-			'floor-standing' => array( 'el' => 'Δαπέδου', 'en' => 'Floor-standing' ),
-			'back-to-wall'   => array( 'el' => 'Σε επαφή με τον τοίχο', 'en' => 'Back to wall' ),
-			'freestanding'   => array( 'el' => 'Ελεύθερη', 'en' => 'Freestanding' ),
-			'countertop'     => array( 'el' => 'Επικαθήμενη', 'en' => 'On top' ),
-			'semi-recessed'  => array( 'el' => 'Ημιεντοιχισμένη', 'en' => 'Semi-recessed' ),
-			'undercounter'   => array( 'el' => 'Κάτω από πάγκο', 'en' => 'Undercounter' ),
-			'pedestal'       => array( 'el' => 'Με κολώνα', 'en' => 'Pedestal' ),
-		),
-	);
-}
 
 /**
  * The search key of a text, the approved script's rule (`norm`): lower case, accents dropped, nothing but letters and
@@ -159,14 +125,15 @@ function afoideli_lsan_finishes( array $record ): array {
 }
 
 /**
- * A finish's key in the page's finish list: its maker and its English name folded (the proposal: complete names
- * compared case folded within a maker, one string being both languages when untranslated).
+ * A finish as the filter offers it: the family of its colour (D-209), or null where neither its sample nor its name
+ * says one.
  *
- * @param string $maker  The maker's id.
  * @param array  $finish A finish of a record.
+ * @param string $lang   "el" or "en".
+ * @return array{0: string, 1: string, 2: string}|null
  */
-function afoideli_lsan_finish_key( string $maker, array $finish ): string {
-	return $maker . "\0" . afoideli_listing_value_key( afoideli_listing_text( $finish['name'] ?? '', 'en' ) );
+function afoideli_lsan_tone( array $finish, string $lang ): ?array {
+	return afoideli_listing_group( AFOIDELI_LISTING_COLOURS, afoideli_listing_colour_family( $finish['swatch'] ?? null, $finish['name'] ?? '' ), $lang );
 }
 
 /**
@@ -201,7 +168,8 @@ function afoideli_lsan_has_code( array $record ): bool {
 }
 
 /**
- * The parent of a product in the context: its collection's entry where that collection is a sanitary collection, or
+ * The parent of a product in the context: its collection's entry where that collection is of the page's category or a
+ * sanitary one, or
  * an empty array.
  *
  * @param array $record  A product record.
@@ -209,12 +177,12 @@ function afoideli_lsan_has_code( array $record ): bool {
  */
 function afoideli_lsan_parent( array $record, array $context ): array {
 	$set = is_string( $record['collection'] ?? null ) ? $record['collection'] : '';
-	return '' !== $set && is_array( $context['collections'][ $set ] ?? null ) && ! empty( $context['collections'][ $set ]['sanitary'] ) ? $context['collections'][ $set ] : array();
+	return '' !== $set && is_array( $context['collections'][ $set ] ?? null ) && ! empty( $context['collections'][ $set ]['known'] ) ? $context['collections'][ $set ] : array();
 }
 
 /**
- * Whether a product is one of the category's cards in a language: its `category` is sanitary, or it has none and its
- * collection is a sanitary collection published in that language (Itaca's fittings: the proposal's "Which records
+ * Whether a product is one of the category's cards in a language: its `category` is the page's, or it has none and its
+ * collection is one of the page's, published in that language (Itaca's fittings: the proposal's "Which records
  * count"). It needs a slug.
  *
  * @param array  $record  A product record.
@@ -226,11 +194,15 @@ function afoideli_lsan_is_card( array $record, string $lang, array $context ): b
 		return false;
 	}
 	$category = $record['category'] ?? null;
-	if ( is_string( $category ) && '' !== $category ) {
-		return AFOIDELI_LSAN_CATEGORY === $category;
+	$parent   = afoideli_lsan_parent( $record, $context );
+	if ( ! is_string( $category ) || '' === $category ) {
+		$category = array() !== $parent && ! empty( $parent['on'][ $lang ] ) ? $parent['category'] : '';
 	}
-	$parent = afoideli_lsan_parent( $record, $context );
-	return array() !== $parent && ! empty( $parent['on'][ $lang ] );
+	if ( $context['category'] === $category ) {
+		return true;
+	}
+	// A washbasin with its cabinet is sanitary ware and bathroom furniture: it is on both pages (D-113).
+	return 'furniture' === $context['category'] && AFOIDELI_LSAN_CATEGORY === $category && in_array( 'basin-cabinet', afoideli_listing_piece_families( $record, $category ), true );
 }
 
 /**
@@ -257,12 +229,14 @@ function afoideli_lsan_product_subs( array $record, string $lang, array $context
  * sub-category's), and the sub-categories its products are listed under.
  *
  * @param object $source The builder's source: records(), published(), langs().
- * @param string $family The family.
+ * @param string $family   The family.
+ * @param string $category The category it lists: "sanitary" or "furniture" (furniture-category.php).
  * @return array
  */
-function afoideli_lsan_prepare( $source, string $family ): array {
+function afoideli_lsan_prepare( $source, string $family, string $category = AFOIDELI_LSAN_CATEGORY ): array {
 	$context = array(
 		'family'      => $family,
+		'category'    => $category,
 		'brands'      => array(),
 		'collections' => array(),
 		'counts'      => array(),
@@ -271,8 +245,10 @@ function afoideli_lsan_prepare( $source, string $family ): array {
 		$context['brands'][ $uid ] = is_string( $record['name'] ?? null ) && '' !== $record['name'] ? $record['name'] : $uid;
 	}
 	foreach ( $source->records( 'collection' ) as $uid => $record ) {
-		$entry = array( 'sanitary' => AFOIDELI_LSAN_CATEGORY === ( $record['category'] ?? null ) && is_string( $record['slug'] ?? null ) && '' !== $record['slug'] );
-		if ( $entry['sanitary'] ) {
+		$own   = (string) ( is_string( $record['category'] ?? null ) ? $record['category'] : '' );
+		$entry = array( 'known' => in_array( $own, array( $category, AFOIDELI_LSAN_CATEGORY ), true ) && is_string( $record['slug'] ?? null ) && '' !== $record['slug'] );
+		if ( $entry['known'] ) {
+			$entry['category'] = $own;
 			$entry['name'] = (string) ( $record['name'] ?? '' );
 			$entry['sub']  = is_string( $record['sub'] ?? null ) ? $record['sub'] : '';
 			$entry['slug'] = (string) $record['slug'];
@@ -291,11 +267,21 @@ function afoideli_lsan_prepare( $source, string $family ): array {
 			if ( ! $source->published( 'product', $uid, $lang ) || ! afoideli_lsan_is_card( $record, $lang, $context ) ) {
 				continue;
 			}
-			if ( '' !== $set && function_exists( 'afoideli_lscol_finish_key' ) ) {
+			if ( '' !== $set ) {
 				foreach ( afoideli_lsan_finishes( $record ) as $finish ) {
-					$key = afoideli_lsan_finish_key( (string) ( $record['brand'] ?? '' ), $finish );
-					$id  = afoideli_listing_choice_id( $family, $lang, 'finish', $key );
-					$context['links'][ $lang ][ $set ][ $id ][ afoideli_lscol_finish_key( $finish ) ] = true;
+					$tone = afoideli_lsan_tone( $finish, $lang );
+					if ( null === $tone ) {
+						continue;
+					}
+					$id = afoideli_listing_choice_id( $family, $lang, 'finish', $tone[0] );
+					if ( function_exists( 'afoideli_lscol_finish_key' ) ) {
+						$context['links'][ $lang ][ $set ][ $id ][ afoideli_lscol_finish_key( $finish ) ] = true;
+					}
+					// The makers' own samples of a family that a chosen family shows on the collection's card.
+					$swatch = afoideli_lsan_swatch( $finish['swatch'] ?? null );
+					if ( '' !== $swatch && count( $context['tones'][ $lang ][ $set ][ $id ] ?? array() ) < AFOIDELI_LSAN_STRIP ) {
+						$context['tones'][ $lang ][ $set ][ $id ][ $swatch ] = true;
+					}
 				}
 			}
 			foreach ( array_merge( array( '' ), afoideli_lsan_product_subs( $record, $lang, $context ) ) as $sub ) {
@@ -313,16 +299,16 @@ function afoideli_lsan_prepare( $source, string $family ): array {
  *
  * @param array  $record The product record.
  * @param string $lang   "el" or "en".
- * @param string $maker  The maker's id.
  * @param string $family The family, for the choices' ids.
  * @return array<int, array{0: int, 1: string, 2: string, 3: string, 4: string, 5: string, 6: mixed}>
  */
-function afoideli_lsan_chart( array $record, string $lang, string $maker, string $family ): array {
+function afoideli_lsan_chart( array $record, string $lang, string $family ): array {
 	$chart = array();
 	foreach ( afoideli_lsan_finishes( $record ) as $finish ) {
 		$name    = trim( afoideli_listing_text( $finish['name'], $lang ) );
+		$tone    = afoideli_lsan_tone( $finish, $lang );
 		$chart[] = array(
-			afoideli_listing_choice_id( $family, $lang, 'finish', afoideli_lsan_finish_key( $maker, $finish ) ),
+			null === $tone ? 0 : afoideli_listing_choice_id( $family, $lang, 'finish', $tone[0] ),
 			(string) $finish['id'],
 			'' !== $name ? $name : trim( afoideli_listing_text( $finish['name'], 'en' ) ),
 			afoideli_lsan_swatch( $finish['swatch'] ?? null ),
@@ -357,7 +343,7 @@ function afoideli_lsan_project( string $kind, array $record, string $lang, array
 	$picture  = 'collection' === $kind ? afoideli_listing_room_picture( $record, $lang ) : afoideli_listing_picture( $record, $lang );
 
 	if ( 'collection' === $kind ) {
-		if ( AFOIDELI_LSAN_CATEGORY !== ( $record['category'] ?? null ) ) {
+		if ( $context['category'] !== ( $record['category'] ?? null ) ) {
 			return null;
 		}
 		$facts    = afoideli_listing_facts( $record );
@@ -386,6 +372,7 @@ function afoideli_lsan_project( string $kind, array $record, string $lang, array
 				'counts'   => (object) array_map( 'intval', $counts ),
 				'swatches' => afoideli_lsan_spaced( $swatches, AFOIDELI_LSAN_STRIP ),
 				'links'    => $context['links'][ $lang ][ $uid ] ?? array(),
+				'tones'    => array_map( 'array_keys', $context['tones'][ $lang ][ $uid ] ?? array() ),
 			),
 			'set'    => $uid,
 			'subs'   => array_values( array_unique( array_filter( array_map( 'strval', $subs ), 'strlen' ) ) ),
@@ -402,47 +389,37 @@ function afoideli_lsan_project( string $kind, array $record, string $lang, array
 	if ( ! afoideli_lsan_is_card( $record, $lang, $context ) ) {
 		return null;
 	}
-	$words  = afoideli_lsan_words();
 	$set    = is_string( $record['collection'] ?? null ) ? $record['collection'] : '';
 	$parent = afoideli_lsan_parent( $record, $context );
 	$on     = array() !== $parent && ! empty( $parent['on'][ $lang ] ) && '' !== $parent['slug'];
 	$line   = $on && '' !== $parent['name'] ? $brand['name'] . ' · ' . $parent['name'] : $brand['name'];
 	$type   = trim( afoideli_listing_text( $record['type'] ?? '', $lang ) );
 	$facts  = afoideli_lsan_facts_line( $record, $lang );
-	$kind_v = is_string( $record['kind'] ?? null ) && in_array( $record['kind'], AFOIDELI_SANITARY_KINDS, true ) ? $record['kind'] : '';
-	$mounts = array();
-	foreach ( is_array( $record['mounting'] ?? null ) ? $record['mounting'] : array() as $value ) {
-		if ( is_string( $value ) && in_array( $value, AFOIDELI_SANITARY_MOUNTINGS, true ) && ! in_array( $value, $mounts, true ) ) {
-			$mounts[] = $value;
-		}
+	$pieces = AFOIDELI_LISTING_PIECES[ $context['category'] ];
+	$own    = is_string( $record['category'] ?? null ) && '' !== $record['category'] ? $record['category'] : (string) ( $parent['category'] ?? $context['category'] );
+	$kinds  = afoideli_listing_piece_families( $record, $own );
+	if ( 'furniture' === $context['category'] && AFOIDELI_LSAN_CATEGORY === $own ) {
+		$kinds = array( 'cabinet' );
 	}
-	$chart = afoideli_lsan_chart( $record, $lang, $brand_id, (string) $context['family'] );
+	$chart = afoideli_lsan_chart( $record, $lang, (string) $context['family'] );
 
 	// The values every row holds: the card-wide ones.
 	$base = '' !== $brand['id'] ? array( 'maker' => array( array( $brand['id'], $brand['name'] ) ) ) : array();
 	if ( $on && '' !== $parent['name'] ) {
 		$base['set'] = array( array( $set, $parent['name'] ) );
 	}
-	if ( '' !== $type ) {
-		$base['line'] = array( array( $type, $type ) );
+	foreach ( $kinds as $id ) {
+		$base['line'][] = afoideli_listing_group( $pieces, $id, $lang );
 	}
-	if ( '' !== $kind_v ) {
-		$base['kind'] = array( array( $kind_v, $words['kinds'][ $kind_v ][ $lang ] ) );
-	}
-	foreach ( $mounts as $value ) {
-		$base['mount'][] = array( $value, $words['mountings'][ $value ][ $lang ] );
-	}
-	// One row for each distinct finish, in the record's order, with the first swatch the record gives it.
+	// One row for each family of colour its finishes hold, in the record's order.
 	$rows = array();
-	$seen = array();
-	foreach ( afoideli_lsan_finishes( $record ) as $at => $finish ) {
-		$key = afoideli_lsan_finish_key( $brand_id, $finish );
-		if ( isset( $seen[ $key ] ) ) {
-			continue;
+	foreach ( afoideli_lsan_finishes( $record ) as $finish ) {
+		$tone = afoideli_lsan_tone( $finish, $lang );
+		if ( null !== $tone && ! isset( $rows[ $tone[0] ] ) ) {
+			$rows[ $tone[0] ] = $base + array( 'finish' => array( $tone ) );
 		}
-		$seen[ $key ] = true;
-		$rows[]       = $base + array( 'finish' => array( array( $key, $chart[ $at ][2], $chart[ $at ][3], $brand['name'] ) ) );
 	}
+	$rows = array_values( $rows );
 	if ( array() === $rows ) {
 		$rows[] = $base;
 	}
@@ -460,7 +437,6 @@ function afoideli_lsan_project( string $kind, array $record, string $lang, array
 		}
 	}
 	return array(
-		'translations' => '' === $type ? array() : array( 'line' => array( $type ) ),
 		'card'   => array(
 			'id'       => $uid,
 			'name'     => $name,
@@ -473,8 +449,7 @@ function afoideli_lsan_project( string $kind, array $record, string $lang, array
 			'facts'    => $facts,
 			'picture'  => $picture,
 			'contain'  => 'context' !== ( $record['imageMode'] ?? 'isolated' ),
-			'kind'     => $kind_v,
-			'mounting' => $mounts,
+			'kinds'    => $kinds,
 			'finishes' => count( $chart ),
 			'strip'    => afoideli_lsan_spaced( $strip, AFOIDELI_LSAN_STRIP ),
 			'chart'    => $chart,
@@ -557,7 +532,7 @@ function afoideli_lsan_rank( array $members, string $lang ): array {
 return array(
 	'family'    => 'sanitary-category',
 	'category'  => AFOIDELI_LSAN_CATEGORY,
-	'version'   => 2,
+	'version'   => 3,
 	'page_type' => 'category',
 	'kinds'     => array(
 		'collection' => 'collection',
@@ -565,13 +540,14 @@ return array(
 	),
 	// A collection is matched through its products: it shows while one of its products on the page matches.
 	'through'   => array( 'collection' => 'product' ),
-	// The groups of the filters, as the page shows them: Type, Finish, Kind and Mounting above the cards, Maker and
-	// Collection under More filters. A group is offered where a page has at least two of its values. Each shows the
-	// number of products that hold a choice under the other groups' selection.
+	// The groups of the filters, as the page shows them: Type and Colour above the cards, Maker and Collection beside
+	// them, each of general families (D-209: groups.php). A group is offered where a page has at least two of its
+	// values. Each shows the number of products that hold a choice under the other groups' selection.
 	'facets'    => array(
 		'line'   => array(
 			'id'     => 1,
-			'order'  => 'text',
+			'order'  => 'given',
+			'values' => array_keys( AFOIDELI_LISTING_PIECES['sanitary'] ),
 			'counts' => true,
 			'label'  => array(
 				'el' => 'Τύπος',
@@ -580,32 +556,12 @@ return array(
 		),
 		'finish' => array(
 			'id'     => 2,
-			'order'  => 'group',
-			'first'  => true,
-			'counts' => true,
-			'label'  => array(
-				'el' => 'Φινίρισμα',
-				'en' => 'Finish',
-			),
-		),
-		'kind'   => array(
-			'id'     => 3,
 			'order'  => 'given',
-			'values' => AFOIDELI_SANITARY_KINDS,
+			'values' => array_keys( AFOIDELI_LISTING_COLOURS ),
 			'counts' => true,
 			'label'  => array(
-				'el' => 'Είδος',
-				'en' => 'Kind',
-			),
-		),
-		'mount'  => array(
-			'id'     => 4,
-			'order'  => 'given',
-			'values' => AFOIDELI_SANITARY_MOUNTINGS,
-			'counts' => true,
-			'label'  => array(
-				'el' => 'Τοποθέτηση',
-				'en' => 'Mounting',
+				'el' => 'Χρώμα',
+				'en' => 'Colour',
 			),
 		),
 		'maker'  => array(

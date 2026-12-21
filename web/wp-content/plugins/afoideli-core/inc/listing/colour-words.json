@@ -1,0 +1,16 @@
+{
+ "words": {
+  "white": "white|bianc|blanc|snow|talco|calacatta|statuario|carrara",
+  "black": "black|nero|noir|onix",
+  "grey": "gr[ea]y|grigi|\\bgris|cemento|cenere|graphit|grafite|fumo|plomb|charcoal|silver",
+  "red": "\\bred\\b|burgundy|bordo|crimson|carmin|scarl|granata|garnet|claret|wine|vino|amaranto|rosso|corallo?$",
+  "pink": "\\bpink|\\brose\\b|\\brosa\\b|blush|fuchsia|glicine",
+  "orange": "terracotta|cotto\\b|arancio|mattone",
+  "yellow": "\\bgold(?:en)?\\b|\\boro\\b|mustard|senape|lemon|yellow|giallo|ocra",
+  "green": "green|verde|emerald|smerald|sage|salvia|olive|oliva|moss|muschio|mint|menta|jade|giada|eucalip|basil|kiwi|fern|forest|evergreen|jungle|viridian|juniper|pine|bottle|agave|alga",
+  "blue": "blue|\\bblu|azur|azzurr|indigo|navy|cobalt|sapphire|saphire|marino|oltremare|ultramarine|ocean|denim|sky|cielo|ceruleo|avio|fiordaliso|petrolio|teal|ottanio|turq|turches|aqua|acquamarina|celadon|midnight|blunotte|peacock",
+  "purple": "purple|viola|violet|melanzana|malva|lilac|uva",
+  "brown": "brown|brun\\b|marron|moka|mokka|walnut|noce|nut\\b|chocolat|cioccolat|choco|coffee|cacao|barrique|chestnut|caramel|toffee|bronz",
+  "beige": "beige|cream|crema|ivory|avorio|ivoire|sand\\b|sabbia|greige|vanil|biscuit|bone|linen|lino|taupe|tortora|almond"
+ }
+}

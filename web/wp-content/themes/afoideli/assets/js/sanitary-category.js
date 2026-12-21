@@ -151,10 +151,9 @@
       one(".ad-check__text", row).textContent = choice.text;
       one(".ad-check__n", row).textContent = choice.n ?? "";
       if (f.key === "finish") {
-        const samples = one("#sample").content.firstElementChild.cloneNode(true);
-        if (choice.sample) one("img", samples).src = AFD.media(choice.sample);
-        else samples.replaceChildren();
-        one(".ad-check__n", row).before(samples);
+        const dot = one("#sample").content.firstElementChild.cloneNode(true);
+        dot.style.setProperty("--dot", choice.sample || "transparent");
+        one(".ad-check__n", row).before(dot);
       }
       f.list.append(row);
     }
@@ -195,19 +194,6 @@
       }
     }
   }
-  // The Finish heading's samples: a few of the chosen finishes, or of those the selection leaves possible.
-  function drawHint(spread) {
-    const strip = one(".hint");
-    if (!strip || !spread) return;
-    strip.replaceChildren();
-    for (const choice of spread.choices) {
-      if (!choice.sample) continue;
-      const tone = one("#sample").content.firstElementChild.firstElementChild.cloneNode(true);
-      one("img", tone).src = AFD.media(choice.sample);
-      strip.append(tone);
-    }
-  }
-
   // Keep the size for each view and screen width when following a subcategory link.
   const [larger, smaller] = all(".tiles-sizes button");
   const columns = one(".tiles-sizes [role=status]");
@@ -379,7 +365,7 @@
     let failed = false;
     try {
       answer = await client.ask({ ...picked, views: views.map(v => v.kind), offset: 0, limit: batch,
-        group, find, spread: facet("finish") ? "finish" : "" });
+        group, find });
     } catch {
       failed = true;
     }
@@ -405,7 +391,6 @@
     if (open && answer.group && !open.body.hidden && find === (open.search?.value.trim() || "")) {
       drawChoices(open, answer.group, false);
     }
-    drawHint(answer.spread);
     const maker = makerShown();
     if (maker && maker !== changed) loadChoices(maker);
     render();
@@ -544,7 +529,7 @@
     const id = Number(e.target.value);
     if (e.target.checked) chosen[f.key].set(id, one(".ad-check__text", e.target.closest(".ad-check")).textContent);
     else chosen[f.key].delete(id);
-    if (e.target.checked && ["line", "kind", "mount"].includes(f.key)) showPieces();
+    if (e.target.checked && f.key === "line") showPieces();
     update(f);
   });
   // Typing waits a moment before it asks; the chip follows the field at once.

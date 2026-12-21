@@ -153,8 +153,7 @@
         root.setAttribute("aria-busy", "true");
         try {
           const answer = await ask({ ...picked, q: state.q.trim(), words: "chips", views: kinds,
-            offset: 0, limit: Number(root.dataset.batch) || 24,
-            spread: root.matches(".sanitary") && groups.includes("finish") ? "finish" : "" }, "shared");
+            offset: 0, limit: Number(root.dataset.batch) || 24 }, "shared");
           if (revision !== changed || !answer) {
             first = null;
             return;

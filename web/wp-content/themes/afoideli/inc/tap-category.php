@@ -124,7 +124,6 @@ function afoideli_tcat_labels( $lang ) {
 		'uses'       => 'use',
 		'type'       => 'type',
 		'finish'     => 'finish',
-		'mount'      => 'mount',
 	) as $key => $facet ) {
 		$labels[ $key ] = (string) ( $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ] ?? $facet );
 	}

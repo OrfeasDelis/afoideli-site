@@ -71,8 +71,8 @@ foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
 <div class="listing-bar">
 <div class="tcat-tools tcat-js">
 	<div class="tcat-views" role="tablist" aria-label="<?php echo esc_attr( $afoideli_tcat_l['views'] ); ?>">
-		<button type="button" id="by-collection" role="tab" title="<?php echo esc_attr( 'en' === $afoideli_tcat_m['lang'] ? 'Inspiration · Collections' : 'Έμπνευση · Συλλογές' ); ?>" aria-selected="true" aria-controls="collections"><?php echo esc_html( $afoideli_tcat_l['collections'] ); ?></button>
-		<button type="button" id="by-product" role="tab" title="<?php echo esc_attr( 'en' === $afoideli_tcat_m['lang'] ? 'Products · Details' : 'Προϊόντα · Λεπτομέρειες' ); ?>" aria-selected="false" aria-controls="products" tabindex="-1"><?php echo esc_html( $afoideli_tcat_l['products'] ); ?></button>
+		<button type="button" id="by-collection" role="tab" aria-selected="true" aria-controls="collections"><?php echo esc_html( $afoideli_tcat_l['collections'] ); ?></button>
+		<button type="button" id="by-product" role="tab" aria-selected="false" aria-controls="products" tabindex="-1"><?php echo esc_html( $afoideli_tcat_l['products'] ); ?></button>
 	</div>
 	<button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="criteria"><?php echo esc_html( $afoideli_tcat_l['filters'] ); ?><small data-filter-count></small></button>
 </div>
@@ -104,14 +104,14 @@ foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
 </div>
 
 <div class="tcat-quick tcat-js listing-quick" role="group" aria-label="<?php echo esc_attr( $afoideli_tcat_l['filters'] ); ?>">
-	<?php foreach ( array( 'type', 'finish', 'mount' ) as $afoideli_tcat_key ) : ?>
+	<?php foreach ( array( 'type', 'finish' ) as $afoideli_tcat_key ) : ?>
 		<?php if ( ! empty( $afoideli_tcat_m['offered'][ $afoideli_tcat_key ] ) ) : ?>
 	<button type="button" id="fold-<?php echo esc_attr( $afoideli_tcat_key ); ?>" data-facet="<?php echo esc_attr( $afoideli_tcat_key ); ?>" aria-expanded="false" aria-controls="tap-options"><?php echo esc_html( $afoideli_tcat_l[ $afoideli_tcat_key ] ); ?><small></small></button>
 		<?php endif; ?>
 	<?php endforeach; ?>
 </div>
 <div id="tap-options" role="group" hidden>
-	<label class="ad-field"><span class="ad-field__label"><?php echo esc_html( $afoideli_tcat_l['search_options'] ); ?></span><input type="search" class="ad-input" autocomplete="off"></label>
+	<label class="ad-field" hidden><span class="ad-field__label"><?php echo esc_html( $afoideli_tcat_l['search_options'] ); ?></span><input type="search" class="ad-input" autocomplete="off"></label>
 	<div class="tcat-options"></div>
 	<p role="status" class="ad-body-sm" data-none hidden><?php echo esc_html( $afoideli_tcat_l['no_options'] ); ?></p>
 	<p role="status" class="ad-body-sm" data-failed hidden><?php echo esc_html( $afoideli_tcat_l['failed'] ); ?></p>

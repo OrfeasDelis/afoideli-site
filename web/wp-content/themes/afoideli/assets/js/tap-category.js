@@ -120,6 +120,13 @@
         box.checked = picks[group].has(box.value);
         const text = document.createElement("span");
         text.textContent = choice.text;
+        if (/^#/u.test(choice.sample || "")) {
+          const dot = document.createElement("span");
+          dot.className = "ad-dot";
+          dot.setAttribute("aria-hidden", "true");
+          dot.style.setProperty("--dot", choice.sample);
+          text.prepend(dot);
+        }
         const number = document.createElement("small");
         number.textContent = choice.n ?? "";
         label.append(box, text, number);
@@ -149,7 +156,6 @@
     expand(false);
     options.setAttribute("aria-labelledby", button.id);
     find.value = "";
-    find.closest("label").hidden = button.dataset.facet === "mount";
     choices.replaceChildren();
     next.hidden = none.hidden = true;
     loadOptions();
