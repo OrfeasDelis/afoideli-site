@@ -9,6 +9,22 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-206 · 2026-12-21 · The radiator collection is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the radiator collection page, pull request #121, on 21 December 2026
+at 19:44 Athens time (merge commit `2b96953`), and wrote: "121 merged".
+
+1. **The build is approved as it stands**: D-199 to D-201, with the eight points #121 left to him and listed in
+   `docs/design/pages/RADIATOR_COLLECTION.md`, "Decided by the build, for the owner": the family's headings rather than
+   TERRE's; the finish the page opens on; a finish's setting photograph by its printed code and name; the heating bodies
+   as an editorial field (`bodies`); the other products grouped by their printed type; the research not mapped further;
+   Add to board placing the product that carries the finish; no counts written by the page. His merge approves them as
+   built; each stays his to change by a new decision and a new pin.
+2. **The lock is pinned on this entry** (step 7 of `docs/page-workflow.md`): `docs/locks/radiator-collection.md` records
+   the approval; what to collect, the layout, the files and the budgets are those of pull request #121.
+3. **The round of the five new collection templates (#104 to #108) is complete**: natural material (D-202), parquet
+   (D-203), shading (D-204), kitchen (D-205) and radiator (this entry) are built and locked.
+
 ## D-205 · 2026-12-21 · The kitchen collection is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the kitchen collection page, pull request #120, on 21 December 2026

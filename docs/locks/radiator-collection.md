@@ -1,7 +1,5 @@
 # Lock: Radiator collection page
 
-**Draft** (D-199): written with the build, pinned only after the owner merges it (step 7 of `docs/page-workflow.md`).
-
 This family draws the page of every collection whose record has `category: radiators`, in Greek and in English: its
 photographs, its finishes one at a time, its heating bodies side by side with a link to each version's page, its other
 products by their printed type, every printed code and its files. It was designed and built on Tubes TERRE.
@@ -12,7 +10,7 @@ products by their printed type, every printed code and its files. It was designe
 | Records | Collection records with `category: radiators` (one on 21 December 2026: Tubes TERRE, `status: review`), and their products, read on the page |
 | Pilot | Tubes TERRE, `tubes-terre` (11 products) |
 | Specification | `docs/design/pages/RADIATOR_COLLECTION.md` |
-| Approved | The design: the v2 proposal `docs/design/proposals/radiator-collection/`, merged by the owner within his brief "Orfeas has approved the designs. No further design confirmation is needed for these seven collection templates" (D-180). The build: awaiting his merge |
+| Approved | The design: the v2 proposal `docs/design/proposals/radiator-collection/`, merged by the owner within his brief "Orfeas has approved the designs. No further design confirmation is needed for these seven collection templates" (D-180). The build: pull request #121, merged by the owner on 21 December 2026 (`2b96953`); locked on D-206 |
 
 ## 1. What to collect
 
