@@ -1,14 +1,12 @@
 <?php
 /**
- * One card of the tiles category page, v2 (docs/design/pages/TILE_CATEGORY.md, "v2 (D-185)"): a collection's or a
- * product's, printed from a card of the listing tables made ready by afoideli_tiles_dress() (inc/tile-category.php). The
- * one markup of a card, in the first HTML, on every later page and in every listing answer. The class names are the
- * approved proposal's (`.td-card`).
+ * One card of the tiles category page (docs/design/pages/TILE_CATEGORY.md): a collection's, printed from a card of the
+ * listing tables made ready by afoideli_tiles_dress() (inc/tile-category.php). The one markup of a card, in the first
+ * HTML, on every later page and in every listing answer.
  *
- * A collection: its room, its maker linked to the maker's profile and its name linked to its page, two links side by
- * side (never one inside the other), the summary, and an exact code's row. No count line, no Save plus. A product: its
- * picture, «Maker · Collection», its name linked to its sheet, its line, the Save plus and «Add to board» where the
- * picture shows one finish; both are buttons the script reveals.
+ * Its picture, its maker linked to the maker's profile and its name linked to its page, two links side by side (never
+ * one inside the other), and, when an exact code was typed, that code's row. A tile product has no card: it is shown on
+ * its collection's page (D-209).
  *
  * Expects $afoideli_tiles_card (the card), $afoideli_tiles_l (the labels) and $afoideli_tiles_eager (whether its
  * picture is the page's first).

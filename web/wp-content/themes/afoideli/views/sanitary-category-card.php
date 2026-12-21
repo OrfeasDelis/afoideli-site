@@ -47,7 +47,7 @@ $afoideli_san_swatches = static function ( $strip, $picked, $size, $always = fal
 	}
 };
 ?>
-<article class="ad-card <?php echo $afoideli_san_k ? 'ad-card--model' : 'ad-card--collection'; ?>" data-id="<?php echo esc_attr( $afoideli_san_id ); ?>" data-set="<?php echo esc_attr( $afoideli_san_k ? (string) $afoideli_san_card['set'] : $afoideli_san_id ); ?>" data-maker="<?php echo esc_attr( (string) $afoideli_san_card['brand']['id'] ); ?>">
+<article class="ad-card <?php echo $afoideli_san_k ? 'ad-card--model' : 'ad-card--collection'; ?>" data-id="<?php echo esc_attr( $afoideli_san_id ); ?>"<?php echo '' !== ( $afoideli_san_card['finish'] ?? '' ) ? ' data-finish="' . esc_attr( $afoideli_san_card['finish'] ) . '"' : ''; ?> data-set="<?php echo esc_attr( $afoideli_san_k ? (string) $afoideli_san_card['set'] : $afoideli_san_id ); ?>" data-maker="<?php echo esc_attr( (string) $afoideli_san_card['brand']['id'] ); ?>">
 	<div class="ad-card__media"><?php
 	if ( '' === $afoideli_san_pic['url'] ) {
 		echo '<div class="ad-media ' . esc_attr( $afoideli_san_box ) . ' ad-media--empty"><span class="ad-media__msg">' . esc_html( $afoideli_san_l['pending'] ) . '</span></div>';

@@ -83,8 +83,8 @@ export const FrameNavigationSchema = z.strictObject({
     spaces: z.strictObject({ words: MessageKey, links: z.array(z.strictObject({ space: LocalId, words: MessageKey })) }),
     showrooms: z.strictObject({ words: MessageKey }),
     enquiry: FramePageLink,
-    /** The word of the fold of the categories that hold nothing yet (D-131). */
-    tabs: z.strictObject({ more: FrameWord }).optional(),
+    /** The word of the home's fold of the other categories (D-136), and of the menu's fold of those that hold nothing yet (D-209). */
+    tabs: z.strictObject({ more: FrameWord, request: FrameWord }).optional(),
     /** The menu's parts, by the place a visitor is making (D-209); a category that holds something and that no part names joins the last. */
     groups: z.array(FrameGroup).optional(),
     /** The categories the home's families show, in order (D-136). */

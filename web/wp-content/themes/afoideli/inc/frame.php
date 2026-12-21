@@ -166,7 +166,7 @@ function afoideli_frame_menu_html( $lang, $data ) {
 		$rows .= '</section>';
 	}
 	if ( array() !== $more ) {
-		$rows .= '<details class="fm-more"><summary>' . afoideli_frame_text( afoideli_frame_word( $lang, $tabs['more'] ?? null ) ) . afoideli_frame_icon( 'plus' ) . '</summary><ul>';
+		$rows .= '<details class="fm-more"><summary>' . afoideli_frame_text( afoideli_frame_word( $lang, $tabs['request'] ?? null ) ) . afoideli_frame_icon( 'plus' ) . '</summary><ul>';
 		foreach ( $more as $category ) {
 			$label = (string) $category['label'];
 			$rows .= '<li><a href="' . afoideli_frame_href( $prefix . '/contact' ) . '?type=info&amp;category=' . rawurlencode( (string) $category['id'] ) . '#enquiry" aria-label="' . esc_attr( str_replace( '{label}', $label, $w( 'site.listing.askUs' ) ) ) . '">' . afoideli_frame_text( $label ) . '</a></li>';

@@ -76,14 +76,15 @@
       save.setAttribute("aria-label", save.getAttribute("aria-label") + " · " + name);
       save.setAttribute("aria-describedby", "brand-" + id);
       one(".ad-card__media", node).append(save);
-      const item = { id, kind: "model", name, brand, href: sitePath(link) };
+      // Of several finishes in the chosen family the visitor chose none: the plus saves the model (D-209).
+      const finish = node.dataset.finish;
+      const item = { id, kind: "model", name, brand, href: finish ? sitePath(link) : sitePath(link).split("?")[0] };
       if (img) item.image = img.src;
       // Resolve the same product option and saved identity as the collection and product pages.
       const params = new URL(link.href).searchParams;
       const key = ["fin", "bas", "cab", "tow"].find(k => params.has(k));
       const swatches = [];
-      if (key && chosen.finish?.size === 1) {
-        const finish = [...chosen.finish.values()][0];
+      if (key && finish) {
         const sample = one(".swatches.picked img", node);
         const partial = key !== "fin";
         const pending = root.dataset.lang === "en" ? "Partial selection" : "Μερική επιλογή";

@@ -33,15 +33,15 @@ export default async function sanitaryCategory({ check, wp, importAll, read, wri
     check(`${lang}: the maker is a choice, with its one product`, maker?.n === 1, JSON.stringify(maker));
     const filtered = await api(family, { lang, sub: "wc", views: "collection,product", maker: maker?.id ?? 0 });
     check(`${lang}: choosing the maker gives its collection, matched through its product, and the product`, filtered.totals?.collection === 1 && filtered.totals?.product === 1 && /data-id="zz-test-sani-onda"/.test(filtered.views.collection.html), JSON.stringify(filtered.totals));
-    const kinds = await api(family, { lang, group: "kind" });
-    const wc = kinds.group.choices.find((choice) => choice.text === (lang === "en" ? "WC" : "Λεκάνη"));
-    const mounts = await api(family, { lang, group: "mount" });
-    const floor = mounts.group.choices.find((choice) => choice.text === (lang === "en" ? "Floor-standing" : "Δαπέδου"));
-    const hung = mounts.group.choices.find((choice) => choice.text === (lang === "en" ? "Wall-hung" : "Κρεμαστή"));
-    const both = await api(family, { lang, views: "product", kind: wc?.id ?? 0, mount: `${floor?.id ?? 0},${hung?.id ?? 0}`, q: "onda" });
-    check(`${lang}: kind × mounting: a wall-hung WC is found by WC and floor-standing or wall-hung`, both.totals?.product === 1, JSON.stringify(both.totals));
-    const notFloor = await api(family, { lang, views: "product", kind: wc?.id ?? 0, mount: floor?.id ?? 0, q: "onda" });
-    check(`${lang}: and not by WC and floor-standing`, notFloor.totals?.product === 0, JSON.stringify(notFloor.totals));
+    const types = await api(family, { lang, group: "line" });
+    const named = (word) => types.group.choices.find((choice) => choice.text === word)?.id ?? 0;
+    const hung = named(lang === "en" ? "Wall-hung WCs" : "Κρεμαστές λεκάνες");
+    const floor = named(lang === "en" ? "Floor-standing WCs" : "Επιδαπέδιες λεκάνες");
+    check(`${lang}: Type offers at most 12 general kinds, and no kind or mounting filter stands beside it (D-209)`, types.group.total <= 12 && !/data-group="(?:kind|mount)"/.test(page.html), String(types.group.total));
+    const both = await api(family, { lang, views: "product", line: `${floor},${hung}`, q: "onda" });
+    check(`${lang}: a wall-hung WC is found by floor-standing or wall-hung WCs`, hung > 0 && floor > 0 && both.totals?.product === 1, JSON.stringify(both.totals));
+    const notFloor = await api(family, { lang, views: "product", line: floor, q: "onda" });
+    check(`${lang}: and not by floor-standing ones`, notFloor.totals?.product === 0, JSON.stringify(notFloor.totals));
     const search = await api(family, { lang, views: "collection,product", q: "onda prova" });
     check(`${lang}: its collection's name finds its product and, through it, the collection`, search.totals?.collection === 1 && search.totals?.product === 1, JSON.stringify(search.totals));
   }
@@ -56,10 +56,10 @@ export default async function sanitaryCategory({ check, wp, importAll, read, wri
   write("products/zz-test-sani-onda-wc.json", changed);
   const third = importAll();
   check("a changed product is the one record updated", /Success: 0 created, 1 updated/.test(third.out), third.out.slice(-300));
-  const finishes = await api(family, { lang: "en", sub: "wc", group: "finish", find: "verde prova" });
-  const verde = finishes.group.choices.find((choice) => choice.text === "Verde Prova");
-  check("the new finish is a choice, under its maker, with its sample", verde?.group === "ZZ Test Sani" && verde?.sample === "/media/zz-test/verde-swatch.webp", JSON.stringify(verde));
-  const byFinish = await api(family, { lang: "en", sub: "wc", views: "collection,product", finish: verde?.id ?? 0 });
+  const finishes = await api(family, { lang: "en", sub: "wc", group: "finish" });
+  const verde = finishes.group.choices.find((choice) => choice.text === "Green");
+  check("the new finish is offered by its colour, with the family's dot (D-209)", verde?.sample === "#4f7a5b" && finishes.group.total <= 13, JSON.stringify(verde));
+  const byFinish = await api(family, { lang: "en", sub: "wc", views: "collection,product", finish: verde?.id ?? 0, q: "onda" });
   check("the finish finds the product, and shows its swatch on the product and on its collection", byFinish.totals?.product === 1 && /zz-test-sani-onda-wc/.test(byFinish.views.product.html) && /swatches picked[^>]*><picture class="tone"><img src="[^"]*verde-swatch\.webp/.test(byFinish.views.product.html) && /verde-swatch\.webp/.test(byFinish.views.collection.html), JSON.stringify(byFinish.totals));
   check("its card shows the new photograph", /zz-test\/onda-verde\.webp/.test(byFinish.views.product.html));
   const chart = await api(family, { lang: "en", sub: "wc", views: "product", card: "zz-test-sani-onda-wc" });
@@ -116,6 +116,22 @@ export default async function sanitaryCategory({ check, wp, importAll, read, wri
     check(`${path}: no query reads a whole record, ${metric?.queries} queries in all`, metric !== null && metric.record_queries <= budgets.record_queries && metric.queries <= budgets.queries, JSON.stringify(metric));
     check(`${path}: no filter choice is in the first HTML`, (page.html.match(/type="checkbox"/g) || []).length <= 1 + budgets.choices_in_html);
     check(`${path}: at most one batch of each list`, ids(page.html, "collections").length <= budgets.batch && ids(page.html, "products").length <= budgets.batch);
+  }
+
+  // ------------------------------------------------- the bathroom furniture category, by the same template (D-209)
+  const furniture = manifest("furniture");
+  for (const lang of ["el", "en"]) {
+    const path = `${lang === "en" ? "/en" : ""}/categories/furniture/`;
+    const page = await get(path);
+    check(`${lang}: the furniture category is drawn from the records, one h1`, page.status === 200 && (page.html.match(/<h1\b/g) || []).length === 1 && ids(page.html, "collections").length > 0);
+    const found = [...(await crawl(path, "products")).found];
+    check(`${lang}: it lists each furniture product once`, new Set(found).size === found.length && furniture.product.every((id) => found.includes(id)), furniture.product.filter((id) => !found.includes(id)).slice(0, 3).join(","));
+    check(`${lang}: beyond them only washbasins with their cabinet`, found.filter((id) => !furniture.product.includes(id)).every((id) => { const record = read(`products/${id}.json`); return record.kind === "vanity" || /cabinet/i.test(typeof record.type === "object" ? record.type.en : record.type ?? ""); }));
+    const types = await api("furniture-category", { lang, group: "line" });
+    check(`${lang}: its Type filter has at most three general kinds`, types.group.total >= 2 && types.group.total <= 3, String(types.group?.total));
+    const gzip = gzipSync(page.html).length;
+    const metric = lastMetric(path);
+    check(`${lang}: within the category's budget, no record read`, Buffer.byteLength(page.html) <= budgets.html_bytes && gzip <= budgets.html_gzip_bytes && metric?.record_queries <= budgets.record_queries && metric?.queries <= budgets.queries, JSON.stringify(metric));
   }
 
   // ---------------------------------------------------------------------------------------------- retirement

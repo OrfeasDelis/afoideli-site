@@ -110,7 +110,7 @@ return array(
 	// The record fields the mapping reads: `npm run locks:check` holds them against the schemas and the family's lock.
 	'reads'     => array(
 		'brand'      => array( 'name' ),
-		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'summary', 'media.card', 'media.hero', 'colours[].swatch', 'colours[].status', 'keyFacts[].label', 'keyFacts[].value' ),
+		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'media.card', 'media.hero', 'colours[].swatch', 'colours[].status' ),
 		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'order', 'imageMode', 'media.card', 'kind', 'mounting', 'subs', 'finishes[].id', 'finishes[].name', 'finishes[].swatch', 'finishes[].group', 'finishes[].note', 'finishes[].separate', 'keyFacts[].label', 'keyFacts[].value' ),
 	),
 	'prepare'   => 'afoideli_lfurn_prepare',

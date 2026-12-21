@@ -188,3 +188,8 @@
 .tcat-options .ad-dot { margin-right: var(--space-2); vertical-align: middle; }
 @media (min-width: 761px) { .tcat-options { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); } }
 .tcat-options small { margin-left: auto; color: var(--color-text-secondary); }
+
+/* D-209: a family keeps its dot, its words and its count on one row. */
+.tcat-options .ad-check small { flex: none; white-space: nowrap; }
+.tcat-options .ad-check > span:has(.ad-dot) { display: flex; align-items: center; min-width: 0; }
+@media (max-width: 760px) { .tcat-options { column-gap: var(--space-4); } }

@@ -24,6 +24,12 @@ export default async function search({ check, wp, importAll, read, write, get, d
   for (const [kind, folder] of Object.entries(KINDS)) {
     for (const file of readdirSync(join(dir, folder)).filter((f) => f.endsWith(".json"))) {
       const record = read(`${folder}/${file}`);
+      // A tile product is no result: its name finds its collection (D-209), so the job asks for the collection.
+      const set = kind === "product" && record.collection ? read(`collections/${record.collection}.json`) : null;
+      if (set && (record.category ?? set.category) === "tiles") {
+        for (const lang of ["el", "en"]) jobs.push({ kind: "collection", lang, name: text(record.name, lang), href: `${lang === "en" ? "/en" : ""}/collections/${set.slug}` });
+        continue;
+      }
       for (const lang of ["el", "en"]) jobs.push({ kind, lang, name: text(record.name, lang), href: `${lang === "en" ? "/en" : ""}/${folder}/${record.slug}` });
     }
   }
@@ -39,7 +45,7 @@ export default async function search({ check, wp, importAll, read, write, get, d
   };
   const queue = [...jobs];
   await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await findOne(queue.shift()); }));
-  check(`every brand, collection and product of content/ is found by its name, in both languages (${jobs.length} in ${requests} requests)`, missing.length === 0, JSON.stringify(missing.slice(0, 5)));
+  check(`every brand, collection and product of content/ is found by its name, a tile product through its collection, in both languages (${jobs.length} in ${requests} requests)`, missing.length === 0, JSON.stringify(missing.slice(0, 5)));
 
   // ------------------------------------------------------------------------------------ no showroom (D-118)
   const showrooms = readdirSync(join(dir, "showrooms")).filter((f) => f.endsWith(".json")).map((f) => read(`showrooms/${f}`));

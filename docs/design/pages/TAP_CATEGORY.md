@@ -1,5 +1,14 @@
 # Taps category page
 
+## Compacting (D-209)
+
+**Type** offers nine general kinds (basin, wall basin, floor basin, shower, shower heads and hand showers, bath, bidet,
+accessories, parts) and says wall or floor itself, so the Mounting filter is gone. **Finish** offers eight metals and
+colours (chrome, stainless steel, nickel and platinum, gold and brass, copper, bronze and brown, black, white), each with
+a dot. A finish whose name says none of them is left out of the filter. The product's page keeps the maker's names.
+
+This update governs where the sections below differ.
+
 ## Product choices (D-125)
 
 Use plain «Συλλογές» / “Collections” and «Προϊόντα» / “Products” tabs without totals. Retain the counts

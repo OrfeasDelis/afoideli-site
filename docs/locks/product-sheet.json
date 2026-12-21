@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 8,
+  "version": 9,
   "lockedOn": "2026-12-14",
-  "decision": "D-121",
+  "decision": "D-209",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -131,10 +131,10 @@
     ]
   },
   "pins": {
-    "docs/locks/product-sheet.md": "83bc0c5c9566b4161a2cf5a58f1c2716d0e0895f06ec9831ff0ae70ff027a892",
-    "docs/design/pages/PRODUCT_SHEET.md": "51caa926c5282e1a820cd139696a2e239501d04d2b7c1828d279bdf112adb5fe",
+    "docs/locks/product-sheet.md": "6464a1898ba1f413878852f3d2ec8cb18af9c0eff3d38054b79092c51a183da9",
+    "docs/design/pages/PRODUCT_SHEET.md": "bb6cdd263126970c23a5ed2e9090e339b374b03d0688926cfa881049bbd1c688",
     "web/wp-content/themes/afoideli/inc/product-sheet.php": "9bd16a151777db6c26ff8af4cf174e7256effd94e65667e4d6dc6db48de38bb0",
-    "web/wp-content/themes/afoideli/views/product-sheet.php": "6d81ca7b61f807fe3f1b1cb1e2423560ed5fde0d82468ae5f0e5d359a6cec66c",
+    "web/wp-content/themes/afoideli/views/product-sheet.php": "35d837b448baf918114443a2ef603e32640ca5a428f005e2ccee10516617c253",
     "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "971b587e8f29ffb1be5ee839c89cc96286a6fa612c8f8856b54a5f2b8e871906",
     "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "4349cc03d6a8a146231d930545dea7289f76fc7edc3d0024ef65518574504115"
   },
@@ -186,6 +186,12 @@
       "date": "2026-12-19",
       "decision": "D-121",
       "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
+    },
+    {
+      "version": 9,
+      "date": "2026-12-22",
+      "decision": "D-209",
+      "note": "quieter: no measuring lines, jump link, codes under swatches or underlines"
     }
   ]
 }

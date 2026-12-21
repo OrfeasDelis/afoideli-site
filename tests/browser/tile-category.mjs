@@ -1,7 +1,7 @@
 // node tests/browser/tile-category.mjs http://localhost:8090
-// The tiles category v2 with its script (docs/design/pages/TILE_CATEGORY.md, "v2 (D-185)") on a site holding the
-// catalogue: the looks line, keyboard and Escape, the views and density, the chooser in place, a failed request and its
-// retry, More in place, Save and Add to board with the selected article, at 390 and 1440 px, with reduced motion.
+// The tiles category with its script (docs/design/pages/TILE_CATEGORY.md, "v2 (D-185)") on a site holding the
+// catalogue: the looks line, keyboard and Escape, the density, the chooser in place, a failed request and its
+// retry, More in place, a decor's code, at 390 and 1440 px, with reduced motion.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
@@ -39,14 +39,6 @@ export async function checkTileCategory(browser, base) {
         assert.ok(await page.evaluate(() => document.activeElement.classList.contains("td-expand")));
       });
     }
-    await step(`${width}: the views are tabs; Products shows the products only`, async () => {
-      await page.locator('[data-kind="products"]').click();
-      assert.equal(await page.locator('[data-kind="products"]').getAttribute("aria-selected"), "true");
-      assert.ok(await page.locator("#products").isVisible());
-      assert.ok(await page.locator("#collections").isHidden());
-      assert.match(page.url(), /view=products/);
-      await page.locator('[data-kind="collections"]').click();
-    });
     await step(`${width}: density changes the columns within the bounds and says so`, async () => {
       const before = await page.evaluate(() => getComputedStyle(document.querySelector(".td")).getPropertyValue("--columns"));
       await page.locator(".td-density button:visible").last().click();
@@ -85,24 +77,10 @@ export async function checkTileCategory(browser, base) {
       assert.ok(await page.locator(".td-error").isHidden());
       await page.unroute(/\/categories\/tiles\/page\/2\//);
     });
-    await step(`${width}: 787177: Save keeps the exact article, Add to board places it`, async () => {
+    await step(`${width}: a decor's code finds its collection, with no save or board on the card (D-209)`, async () => {
       await page.goto(base + "/categories/tiles/?q=787177", { waitUntil: "networkidle" });
-      const card = page.locator('article[data-id="florim-sensiterre-onda-5"]');
-      const save = card.locator(".td-save");
-      await save.click();
-      assert.equal(await save.getAttribute("aria-pressed"), "true");
-      const saved = await page.evaluate(() => JSON.stringify(window.AFD.saved.items ? window.AFD.saved.items() : localStorage));
-      assert.match(saved, /florim-sensiterre-onda-5-787177/);
-      await card.locator(".td-board").click();
-      const dialog = page.locator("#boards");
-      await dialog.locator(".td-pair").waitFor({ state: "visible" });
-      assert.match(await dialog.locator("figcaption").innerText(), /787177/);
-      await dialog.locator('[data-board="1"]').click();
-      assert.match(await dialog.locator("[role=status]").innerText(), /B\./);
-      const boards = await page.evaluate(() => localStorage.getItem("afoideli:moodboards:1"));
-      assert.match(boards, /787177/);
-      await page.keyboard.press("Escape");
-      await save.click();
+      assert.deepEqual(await page.locator("#collections article").evaluateAll((all) => all.map((one) => one.dataset.id)), ["florim-sensiterre"]);
+      assert.equal(await page.locator(".td-save, .td-board, #boards").count(), 0);
     });
     assert.deepEqual(errors, []);
     await context.close();

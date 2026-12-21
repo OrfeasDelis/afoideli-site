@@ -110,11 +110,17 @@ return array(
 		afd_same( array( 'brand', 'Fx', 'Taps by Fx.', '/en/brands/fx' ), array( $entry['kind'], $entry['name'], $entry['meta'], $entry['href'] ) );
 		afd_same( array( 'categories' => 'Taps' ), $entry['card'] );
 	},
-	'a collection: found by its category, its card counts its products'     => function () use ( $afd_collection, $afd_context ) {
+	'a collection: found by its category, its card is its picture'          => function () use ( $afd_collection, $afd_context ) {
 		$entry = afoideli_search_entry( 'collection', $afd_collection, 'el', $afd_context );
 		afd_same( array( 'Linea', 'Fx', '/collections/fx-linea' ), array( $entry['name'], $entry['meta'], $entry['href'] ) );
 		afd_true( str_contains( $entry['hay'], 'μπαταριεσ' ), 'its category is among its words' );
-		afd_same( array( 1, '/media/fx/linea.webp', 'Εικόνα' ), array( $entry['card']['products'], $entry['card']['image']['src'], $entry['card']['image']['alt'] ) );
+		afd_same( array( false, '/media/fx/linea.webp', 'Εικόνα' ), array( isset( $entry['card']['products'] ), $entry['card']['image']['src'], $entry['card']['image']['alt'] ) );
+	},
+	'a tile product has no entry: its name finds its collection (D-209)'     => function () use ( $afd_product, $afd_collection, $afd_context ) {
+		$afd_product['category'] = 'tiles';
+		afd_same( null, afoideli_search_entry( 'product', $afd_product, 'el', $afd_context ) );
+		$afd_context['pieces'] = array( 'fx-linea' => array( 'el' => array( 'Κρύσταλλο' => true ) ) );
+		afd_true( str_contains( afoideli_search_entry( 'collection', $afd_collection, 'el', $afd_context )['hay'], 'κρυσταλλο' ), 'a piece is among its collection\'s words' );
 	},
 	'a product: brand and type as its line, its documented finishes found'  => function () use ( $afd_product, $afd_context ) {
 		$entry = afoideli_search_entry( 'product', $afd_product, 'en', $afd_context );

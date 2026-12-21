@@ -1,5 +1,18 @@
 # The sanitary category page
 
+## Compacting (D-209)
+
+**One Type filter** takes the place of Type, Kind and Mounting: wall-hung or floor-standing WCs, wall-hung or
+floor-standing bidets, wall-hung, countertop, inset or freestanding washbasins, washbasins with cabinet, bathtubs, seats
+and covers, fittings. It is read from `kind` and `mounting`, else from the type line. **Finish** offers the same colour
+families as the tiles, each with a dot; a card shows the maker's own samples of the chosen family. Cards leave out
+the code, the summary and the designer: they are on the collection's and the product's pages, and a code typed in the
+search still finds its product.
+
+The same template draws the bathroom furniture category (`docs/locks/furniture-category.md`).
+
+This update governs where the sections below differ.
+
 ## Product choices (D-125)
 
 Use plain «Συλλογές» / “Collections” and «Προϊόντα» / “Products” tabs without totals. Retain the counts

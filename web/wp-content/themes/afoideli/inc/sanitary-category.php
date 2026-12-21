@@ -339,17 +339,18 @@ function afoideli_sanitary_card_title( $name, $type, $collection, $lang ) {
 }
 
 /**
- * A category finish is broader than a product option. Carry a unique match, never assume
- * an unchosen part of a pair, and only open a collection at a known palette key.
+ * What a card opens when one colour family is chosen (D-209): the product's first finish of that family, or the
+ * collection at the one finish it holds of it. `name` is that finish's own name where the product has a single one: only
+ * then is it a selection the visitor made, which the plus may save. A piece of several parts opens at the one part.
  *
  * @param array $card Listing card.
- * @return array URL suffixes by category choice id.
+ * @return array<int, array{path: string, name: string}> By category choice id.
  */
 function afoideli_sanitary_variants( $card ) {
 	$links = array();
 	foreach ( $card['links'] ?? array() as $id => $options ) {
 		if ( 1 === count( $options ) ) {
-			$links[ $id ] = '#finish=' . rawurlencode( (string) array_key_first( $options ) );
+			$links[ $id ] = array( 'path' => '#finish=' . rawurlencode( (string) array_key_first( $options ) ), 'name' => '' );
 		}
 	}
 	$choices = array();
@@ -358,13 +359,15 @@ function afoideli_sanitary_variants( $card ) {
 		$part = afoideli_sanprod_part_of( afoideli_sanprod_material( array( 'group' => $entry[6] ?? $entry[4] ) ) );
 		$key  = AFOIDELI_SANPROD_KEYS[ $part ];
 		$parts[ $key ]          = true;
-		$choices[ $entry[0] ][] = array( $key, rawurlencode( $entry[1] ) );
+		$choices[ $entry[0] ][] = array( $key, rawurlencode( $entry[1] ), $entry[2] );
 	}
+	unset( $choices[0] );
 	foreach ( $choices as $id => $options ) {
-		if ( 1 === count( $options ) ) {
-			list( $key, $option ) = $options[0];
-			$links[ $id ]         = count( $parts ) > 1 ? '?' . $key . '=' . $option . '&sel=part' : '?fin=' . $option;
-		}
+		list( $key, $option, $name ) = $options[0];
+		$links[ $id ]                = array(
+			'path' => count( $parts ) > 1 ? '?' . $key . '=' . $option . '&sel=part' : '?fin=' . $option,
+			'name' => 1 === count( $options ) ? $name : '',
+		);
 	}
 	return $links;
 }
@@ -393,7 +396,9 @@ function afoideli_sanitary_dress( $cards, $kind, $lang, $list, $filters = array(
 		$card['path']           = $prefix . ( 'product' === $kind ? '/products/' : '/collections/' ) . $card['slug'];
 		$card['picture']['url'] = afoideli_family_media( $card['picture']['src'] );
 		if ( 1 === count( $tones ) ) {
-			$card['path'] .= afoideli_sanitary_variants( $card )[ reset( $tones ) ] ?? '';
+			$variant        = afoideli_sanitary_variants( $card )[ reset( $tones ) ] ?? array( 'path' => '', 'name' => '' );
+			$card['path']  .= $variant['path'];
+			$card['finish'] = $variant['name'];
 		}
 		if ( 'collection' === $kind ) {
 			$counts           = (array) ( $card['counts'] ?? array() );

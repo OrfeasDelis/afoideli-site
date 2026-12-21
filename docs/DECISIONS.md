@@ -9,6 +9,48 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-209 · 2026-12-22 · The site is compacted: choices before codes, general filters, a menu by place
+
+**Asked by the owner; how each point was built is awaiting him.** He wrote:
+
+> Can you do some information compacting in the pages? Some examples:
+> 1. The table with codes on tiles; i dont care that much, i prefer the user to have a more configuration-centered approach than product codes.
+> 2. Separate tile products shouldnt be a seperate category or browsing ability; they are nested under each tile collection.
+> 3. Compact the colors on the filters, ie burgundy red -> red, emerald-> green.
+> 4. Compact the furniture type filters and the sanitary ones as well; dont list each and every description saved, rather implement general families (wall mounted wc, floor mounted wc, etc.)
+> 5. In the home page remove the "pause" from the brands rotating banner section.
+> 6. Dont "adjust" tile photo sizes and dimensions based on the dimension picked. Keep the same base photo, and change colors and textures and decors, not the dimensions shown itself.
+> 7. Adjust the menu accordingly for the best user navigation and user experience.
+> 8. Remove redundant descriptions, underlined text etc where you deem necessary.
+> Do a site wide pass, both for mobile and the desktop version and provide me photo samples of the changes at the end.
+
+It replaces, where they differ, the two lists and the board dialog of D-185, the scaled views and the visible code table
+of D-180, the filters by kind and mounting of D-100 and D-123, and the menu's tabs and `feel` of D-131. The rules are in
+"Compacting (D-209)" of each page's specification.
+
+1. **Tile collection:** colour, texture, surface, size, thickness and decor are choices beside one picture; every code is
+   under a closed fold. A code typed in a search still finds its collection.
+2. **Tile products** are shown on their collection's page only. The tiles page and the search no longer list them; the
+   listing's old addresses redirect (301); the products' own pages and addresses stay.
+3. **Colours are 13 families** (`inc/listing/groups.php`). A family is measured on the maker's own sample
+   (`npm run colours`), else read from the name; one that neither says is left out, not guessed. No record is changed,
+   and the maker's names stay on the pages. A tap or sanitary product found by a family opens in its first finish of that
+   family; the plus saves a finish only where the product has a single one of it.
+4. **Types are general:** 12 for sanitary ware, 3 for bathroom furniture, 9 for taps, which say wall or floor themselves.
+5. **The brand ribbon has no pause button.** It holds under the pointer or the keyboard and does not move for a visitor who
+   asked their device for less motion. WCAG 2.2.2 asks for a way to stop motion that touch has not got here: the owner's
+   word wins over `docs/rules/accessibility.md` on this ribbon.
+6. **The tile picture has one frame,** whatever the size chosen.
+7. **The menu has three parts by place** (floors and walls; bathroom; kitchen and outdoors), and what has no page yet is
+   under «Κατόπιν ζήτησης».
+8. **Removed as redundant:** summaries and codes on cards, numbered search results, lines under secondary links, measuring
+   lines on tile products, a second showrooms block on tile collections, the repeated «Προσθήκη σε σύνθεση» text.
+
+**Decided by the build, beyond his examples, for the owner:** tile surfaces (5) and sizes (5) and tap finishes (8) are
+grouped as well; terracotta and wood are colours of their own; the bathroom furniture category is now drawn from the
+records with the sanitary template (`docs/locks/furniture-category.md`, a draft), because its old page was a frozen
+export with nothing to filter; the mirrors and the other categories with no built family keep the pack's page.
+
 ## D-208 · 2026-12-21 · One shared look for the collection and product pages, for the owner's review
 
 **Asked by the owner; the look itself is awaiting the owner.** He wrote: "Can you do visual improvements on the

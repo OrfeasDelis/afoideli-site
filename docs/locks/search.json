@@ -2,9 +2,9 @@
   "id": "search",
   "title": "Site search",
   "state": "locked",
-  "version": 4,
+  "version": 5,
   "lockedOn": "2026-12-18",
-  "decision": "D-121",
+  "decision": "D-209",
   "specification": "docs/design/pages/SEARCH.md",
   "records": null,
   "layout": {
@@ -36,10 +36,10 @@
     ]
   },
   "pins": {
-    "docs/locks/search.md": "b0ae4973775a75327a702446e906e717377dba27205840c3b12f80bc0c58f74c",
-    "docs/design/pages/SEARCH.md": "a3973fdce391d0b9b0d89da7cbb784458c2147d19e22611093efa16e44bd3624",
-    "web/wp-content/plugins/afoideli-core/inc/search/entries.php": "140d2ab49eb1cbaeffdfafbe26580d25ddc0a15a5736480c2780354b6ef79a5d",
-    "web/wp-content/themes/afoideli/inc/search.php": "08df69fc50fed75fd9ee074503f70a037da215fa892ec2bdc88070e9a72b6cd8",
+    "docs/locks/search.md": "03dee9889438a178fb66a4d830e1f501cfe7f0eff391750e86ae2dc0d505b723",
+    "docs/design/pages/SEARCH.md": "1434a8bc727f086a0386f260a61853fa44a90cd6c96116766b36b22d0e6110ed",
+    "web/wp-content/plugins/afoideli-core/inc/search/entries.php": "035d3a358a0fc476ccd1d8e3aa46532e7bc9bf445c67a1467fa88678ecba8505",
+    "web/wp-content/themes/afoideli/inc/search.php": "549b5602663f77ca163d1ff75d63ea6bb4a779f6983cbbedaa8bd61f3e54b48e",
     "web/wp-content/themes/afoideli/assets/js/search.js": "5e938f7d9baf60aeb99e6dfd613c9bb4dc68389dbabe85b27e1d302813e75429"
   },
   "history": [
@@ -66,6 +66,12 @@
       "date": "2026-12-19",
       "decision": "D-121",
       "note": "pictures in several widths, on top of D-122 and D-123: srcset and sizes on every picture, the scripts' swaps (with the swatch's thumbnail fallback and the phone's finish links added by D-123), the preloads; pages otherwise unchanged"
+    },
+    {
+      "version": 5,
+      "date": "2026-12-22",
+      "decision": "D-209",
+      "note": "no tile products, no numbers, summaries or counts"
     }
   ]
 }

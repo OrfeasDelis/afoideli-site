@@ -68,22 +68,22 @@ describe("the frame's rules in navigation.json", () => {
     expect(FrameNavigationSchema.safeParse(frame({}, { enquiry: page("enquiry", "Send an enquiry") })).success).toBe(false);
   });
 
-  it("passes the v2 menu's tabs, feel and side links (D-131), and refuses a word typed in one language only", () => {
+  it("passes the v2 menu's tabs and side links (D-131), and refuses a word typed in one language only", () => {
     const v2 = {
-      tabs: { more: { label: { el: "Άλλες", en: "More" } } },
+      tabs: { more: { label: { el: "Άλλες", en: "More" } }, request: { label: { el: "Κατόπιν ζήτησης", en: "On request" } } },
       side: [{ page: "moodboards", label: { el: "Moodboards", en: "Moodboards" } }, { saved: true, words: "site.shell.listShort" }, page("contact", "ds.contact")],
     };
     expect(FrameNavigationSchema.safeParse(frame({}, v2)).success).toBe(true);
-    expect(FrameNavigationSchema.safeParse(frame({}, { ...v2, tabs: { more: { label: { el: "Άλλες", en: "" } } } })).success).toBe(false);
+    expect(FrameNavigationSchema.safeParse(frame({}, { ...v2, tabs: { ...v2.tabs, more: { label: { el: "Άλλες", en: "" } } } })).success).toBe(false);
     expect(FrameNavigationSchema.safeParse(frame({}, { side: [{ page: "cart", label: { el: "Καλάθι", en: "Cart" } }] })).success).toBe(false);
   });
 
-  it("holds each feel to a sub-category the taxonomy has, named once, and names no collection", () => {
-    const taxonomy = [{ id: "tiles", label: { el: "Πλακάκια", en: "Tiles" }, subs: [{ id: "stone", label: { el: "Όψη πέτρας", en: "Stone look" } }, { id: "wood", label: { el: "Όψη ξύλου", en: "Wood look" } }] }];
-    expect(problemsWith(frame({}, { feel: [{ category: "tiles", sub: "stone" }] }), taxonomy)).toEqual([]);
-    const problems = problemsWith(frame({}, { feel: [{ category: "tiles", sub: "marble" }, { category: "boats", sub: "stone" }, { category: "tiles", sub: "wood" }, { category: "tiles", sub: "wood" }] }), taxonomy);
-    expect(problems.map((item) => item.path).sort()).toEqual(["frame.menu.feel[1].category", "frame.menu.feel[3]", "frame.menu.feel[0].sub"].sort());
-    expect(FrameNavigationSchema.safeParse(frame({}, { feel: [{ category: "tiles", sub: "wood", picture: "florim-oaky-life" }] })).success).toBe(false);
+  it("holds each part of the menu to categories the taxonomy has, each in one part (D-209)", () => {
+    const part = (...categories: string[]) => ({ label: { el: "Μπάνιο", en: "Bathroom" }, categories });
+    expect(problemsWith(frame({}, { groups: [part("tiles")] }))).toEqual([]);
+    expect(problemsWith(frame({}, { groups: [part("tiles", "boats"), part("tiles")] })).map((item) => item.path)).toEqual(expect.arrayContaining(["frame.menu.groups[0].categories[1]"]));
+    expect(problemsWith(frame({}, { groups: [part("tiles"), part("tiles")] })).map((item) => item.message)).toEqual(["names «tiles» twice"]);
+    expect(FrameNavigationSchema.safeParse(frame({}, { groups: [{ label: { el: "Μπάνιο", en: "" }, categories: ["tiles"] }] })).success).toBe(false);
   });
 
   it("holds the Category tab's first categories to the taxonomy, each once", () => {

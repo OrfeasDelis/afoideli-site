@@ -346,7 +346,6 @@ function afoideli_lsan_project( string $kind, array $record, string $lang, array
 		if ( $context['category'] !== ( $record['category'] ?? null ) ) {
 			return null;
 		}
-		$facts    = afoideli_listing_facts( $record );
 		$swatches = array();
 		foreach ( is_array( $record['colours'] ?? null ) ? $record['colours'] : array() as $colour ) {
 			$src = is_array( $colour ) && 'unavailable' !== ( $colour['status'] ?? '' ) ? afoideli_lsan_swatch( $colour['swatch'] ?? null ) : '';
@@ -366,8 +365,6 @@ function afoideli_lsan_project( string $kind, array $record, string $lang, array
 				'name'     => $name,
 				'brand'    => $brand,
 				'slug'     => $record['slug'],
-				'designer' => array_key_exists( 'designer', $facts ) ? trim( afoideli_listing_text( $facts['designer'], $lang ) ) : '',
-				'summary'  => trim( afoideli_listing_text( $record['summary'] ?? '', $lang ) ),
 				'picture'  => $picture,
 				'counts'   => (object) array_map( 'intval', $counts ),
 				'swatches' => afoideli_lsan_spaced( $swatches, AFOIDELI_LSAN_STRIP ),
@@ -586,7 +583,7 @@ return array(
 	// The record fields the mapping reads: `npm run locks:check` holds them against the schemas and the family's lock.
 	'reads'     => array(
 		'brand'      => array( 'name' ),
-		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'summary', 'media.card', 'media.hero', 'colours[].swatch', 'colours[].status', 'keyFacts[].label', 'keyFacts[].value' ),
+		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'media.card', 'media.hero', 'colours[].swatch', 'colours[].status' ),
 		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'order', 'imageMode', 'media.card', 'kind', 'mounting', 'subs', 'finishes[].id', 'finishes[].name', 'finishes[].swatch', 'finishes[].group', 'finishes[].note', 'finishes[].separate', 'keyFacts[].label', 'keyFacts[].value' ),
 	),
 	'prepare'   => 'afoideli_lsan_prepare',

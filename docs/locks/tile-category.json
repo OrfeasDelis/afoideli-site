@@ -2,9 +2,9 @@
   "id": "tile-category",
   "title": "Tiles category page",
   "state": "locked",
-  "version": 11,
+  "version": 13,
   "lockedOn": "2026-12-15",
-  "decision": "D-186",
+  "decision": "D-209",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -27,16 +27,15 @@
     "type": "category",
     "initial": [
       "the head tags and structured data",
-      "the trail, the one h1, the unfiltered scope for screen readers and the name-or-code form",
-      "every look link, the views, the offered groups' shortcuts and Filters",
-      "the requested chooser, 48 choices at most, and the applied choices",
-      "24 cards of each list (one list on a later page), the selection's",
-      "a plain link to the next page of each list, keeping the selection",
-      "the makers' directory, the band and the closed board dialog"
+      "the trail, the one h1 and the name-or-code form",
+      "every look link, the offered groups' shortcuts and Filters",
+      "the requested chooser and the applied choices",
+      "the first 24 collections of the selection",
+      "a plain link to the next page, keeping the selection",
+      "the makers' directory and the band"
     ],
     "onDemand": [
-      "the same addresses, fetched by the script: a chooser, its totals, the next page of a list",
-      "the Moodboards selection route, when the visitor opens Add to board"
+      "the same addresses, fetched by the script: a chooser, its totals, the next page"
     ],
     "tests": [
       "tests/php/tile-category.test.php",
@@ -61,13 +60,11 @@
         "category",
         "sub",
         "order",
-        "summary",
         "media.card",
         "colours[].id",
         "colours[].base",
         "colours[].name",
         "colours[].swatch",
-        "colours[].status",
         "surfaces[].id",
         "surfaces[].name",
         "formats",
@@ -78,36 +75,24 @@
         "id",
         "slug",
         "name",
-        "brand",
         "category",
         "collection",
-        "type",
-        "order",
-        "imageMode",
-        "media.card",
-        "finishes[].id",
-        "finishes[].name",
         "finishes[].group",
-        "finishes[].image",
-        "finishes[].separate",
-        "formats[].format",
-        "formats[].thickness",
         "formats[].codes",
-        "gallery[].src",
         "keyFacts[].label",
         "keyFacts[].value"
       ]
     }
   },
   "pins": {
-    "docs/locks/tile-category.md": "15b0c0cba454491a2231e1530dd3e944deb308e3f6357151c8c8d322b8000492",
-    "docs/design/pages/TILE_CATEGORY.md": "84f3b08015d07b7cc298fcaf39eb6bfd43282b64bb88d75fa9b95fd839c069ea",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "1b869e5c16d5a02e07c31e94ce7ffb98cf8691b46ebb0adc40959df9d775af0e",
-    "web/wp-content/themes/afoideli/inc/tile-category.php": "86eadf360d01ec1edf45a634ac600dd609a514a7471bbb197e5cfc72ed763d24",
-    "web/wp-content/themes/afoideli/views/tile-category.php": "518c35c88ce6a219b0907cc2d47a5f12f700132d5ac926cf11394c49b5a2ca95",
-    "web/wp-content/themes/afoideli/views/tile-category-card.php": "c3c5690fd229c04fa496f3da9e7cb691b61f8c29f60514555a5d5544271da87e",
-    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "ef6171e1dc52e2c9f65f0a4898258fa5eaefa05d960c1006a4497a66f943ef1a",
-    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "d5a326b2e6602234e431526034c63cf883a518599ef8ebb9de9adb96f3664904"
+    "docs/locks/tile-category.md": "488c1f484d15140c03746a363193a5b5a8f5789c268ba4c1bb91a43f6c7a530e",
+    "docs/design/pages/TILE_CATEGORY.md": "d9cd2abe4b7ea429e3477c5fd7737bae276481e42fecced1b99da8b3c869a6df",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "df0e5006e63637e8afc10214db999b894dbbdfe414cb9560a1cc4c2799154eb2",
+    "web/wp-content/themes/afoideli/inc/tile-category.php": "009eb33b6b6b3dafa57cb99c05c1639d7ecfe8c667548d29e82870a933b14204",
+    "web/wp-content/themes/afoideli/views/tile-category.php": "1c1c07e77c261fc87f1ed06fa5a3b2414b24eae093724a15c42d1bc2dec28bbe",
+    "web/wp-content/themes/afoideli/views/tile-category-card.php": "a31796d74211834d06da7599889067d16a5eda2939edb21abee393669d7ce8af",
+    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "7b95c580528807168263f374c4f247b770f47ee8537137e898f56acc5ccae922",
+    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "80f8302769bbd8a775884a9b76f663aacd1fd18d3bb23a6c1370dd579033552a"
   },
   "history": [
     {
@@ -175,6 +160,18 @@
       "date": "2026-12-21",
       "decision": "D-186",
       "note": "the owner approved the v2 build as merged in pull request #115"
+    },
+    {
+      "version": 12,
+      "date": "2026-12-22",
+      "decision": "D-209",
+      "note": "collections only, general filter families"
+    },
+    {
+      "version": 13,
+      "date": "2026-12-22",
+      "decision": "D-209",
+      "note": "the filters' options on a phone keep each word and count whole"
     }
   ]
 }

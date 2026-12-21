@@ -298,7 +298,7 @@ function afoideli_search_print_group( $lang, $kind, $entries, $total, $offset, $
 		echo '<div class="shell fb-brand-section">' . $heading . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
 		echo '<section class="shell brand-directory fb-brand-directory" aria-label="' . esc_attr( $title ) . '">';
 		foreach ( $entries as $at => $entry ) {
-			afoideli_search_print_brand( $lang, $entry, $offset + $at, $total );
+			afoideli_search_print_brand( $entry );
 		}
 		echo '</section>';
 		if ( '' !== $more ) {
@@ -352,12 +352,9 @@ function afoideli_search_more_label( $lang, $kind ) {
  * Prints a brand's cell of the brand directory: its logo when the theme has one, its number among the brands found,
  * its categories, its name and «Δείτε τη σελίδα».
  *
- * @param string $lang  "el" or "en".
  * @param array  $entry The result.
- * @param int    $index Its place among the brands found.
- * @param int    $total How many brands were found.
  */
-function afoideli_search_print_brand( $lang, $entry, $index, $total ) {
+function afoideli_search_print_brand( $entry ) {
 	$slug = basename( $entry['href'] );
 	$logo = '';
 	foreach ( array( 'svg', 'png', 'webp' ) as $extension ) {
@@ -366,12 +363,11 @@ function afoideli_search_print_brand( $lang, $entry, $index, $total ) {
 			break;
 		}
 	}
-	$number = str_pad( (string) ( $index + 1 ), 2, '0', STR_PAD_LEFT ) . ' / ' . str_pad( (string) $total, 2, '0', STR_PAD_LEFT );
 	echo '<a class="brand-card fb-brand-card" href="' . esc_url( afoideli_url( $entry['href'] ) ) . '">';
 	if ( '' !== $logo ) {
 		echo '<div class="brand-card-logo fb-brand-logo" aria-hidden="true"><img alt="" loading="lazy" src="' . esc_url( $logo ) . '"/></div>';
 	}
-	echo '<div class="brand-card-copy"><div class="brand-card-meta"><span>' . esc_html( $number ) . '</span><span>' . esc_html( (string) ( $entry['card']['categories'] ?? '' ) ) . '</span></div><h2>' . esc_html( $entry['name'] ) . '</h2><span class="brand-card-link">' . esc_html( afoideli_word( $lang, 'site.common.viewPage', 'en' === $lang ? 'See the page' : 'Δείτε τη σελίδα' ) ) . ' <b><i class="fb-go" aria-hidden="true"></i></b></span></div></a>';
+	echo '<div class="brand-card-copy"><div class="brand-card-meta"><span>' . esc_html( (string) ( $entry['card']['categories'] ?? '' ) ) . '</span></div><h2>' . esc_html( $entry['name'] ) . '</h2></div></a>';
 }
 
 /**
@@ -415,11 +411,8 @@ function afoideli_search_print_card( $lang, $entry, $eager, &$saves ) {
 		}
 	} else {
 		$line  = (string) ( $card['brand'] ?? '' );
-		$text  = '<p class="ad-card__desc">' . esc_html( (string) ( $card['summary'] ?? '' ) ) . '</p>';
+		$text  = '';
 		$facts = array();
-		if ( (int) ( $card['products'] ?? 0 ) > 0 ) {
-			$facts[] = afoideli_search_count( $lang, (int) $card['products'], 'products' );
-		}
 	}
 
 	echo '<article class="ad-card ad-card--' . ( $product ? 'model' : 'collection' ) . '"><div class="ad-card__media">';

@@ -217,6 +217,12 @@
       "tabs": {
         "more": {
           "label": {
+            "el": "Άλλες κατηγορίες",
+            "en": "More categories"
+          }
+        },
+        "request": {
+          "label": {
             "el": "Κατόπιν ζήτησης",
             "en": "On request"
           }

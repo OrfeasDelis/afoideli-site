@@ -28,7 +28,7 @@ export default async function tileCollection({ ROOT, check, read, get, lastMetri
     check(`${lang}: a room caption's article link still reaches #sizes without script`, /<a class="tc-floor" href="[^"]*\?col=[^"]*&(?:amp|#038);sur=[^"]*&(?:amp|#038);cod=\d+#sizes"/.test(html));
     const index = (html.match(/<nav class="tc-index shell"[\s\S]*?<\/nav>/) || [""])[0];
     check(`${lang}: a static page index with the question about the collection`,
-      index !== "" && !/SectionNav/.test(index) && /href="#range"/.test(index) && /href="#sizes"/.test(index) && /href="#products"/.test(index) && /href="#documents"/.test(index) && /class="ask-collection" href="#enquiry" data-request="collection"/.test(index));
+      index !== "" && !/SectionNav/.test(index) && !/href="#(?:range|sizes)"/.test(index) && /href="#products"/.test(index) && /href="#documents"/.test(index) && /class="ask-collection" href="#enquiry" data-request="collection"/.test(index));
     const all = codesOf(pilot);
     const range = section(html, "range");
     check(`${lang}: every article code of the record is a radio of the range, once (${all.length})`,
@@ -38,8 +38,10 @@ export default async function tileCollection({ ROOT, check, read, get, lastMetri
     check(`${lang}: the surfaces are a choice, the six of the record`, count(range, /<input type="radio" name="surface"/g) === pilot.surfaces.length);
     check(`${lang}: the colour heading follows the choice, the range heading is visually hidden`,
       /<h2 class="ad-sr" id="range-title">/.test(range) && /<h3 class="type-h2" id="tone-title">Sabbia<\/h3>/.test(range));
-    check(`${lang}: the tile picture, its two views and its board action, with its dialog`,
-      /class="view-modes type-label" hidden/.test(range) && /<a class="tc-sample"[^>]*>\s*<span class="cutout"><img/.test(range) && /class="board-open"/.test(range) && /<dialog class="board-dialog"/.test(range));
+    check(`${lang}: every code is under one closed fold, after the choices (D-209)`, /<details class="tc-codes[^"]*"(?![^>]*\bopen\b)[^>]*>/.test(range) && range.indexOf("tc-codes") > range.indexOf('id="sizes"') && range.indexOf("tc-codes") < range.indexOf('name="article"'));
+    check(`${lang}: the size is a choice of its own`, /<fieldset[^>]*id="sizes"/.test(range));
+    check(`${lang}: one picture, not drawn to size, and its board action, with its dialog`,
+      !/view-modes|tc-compare/.test(range) && /<a class="tc-sample"[^>]*>\s*<span class="cutout"><img/.test(range) && /class="board-open"/.test(range) && /<dialog class="board-dialog"/.test(range));
     check(`${lang}: the actions row is the family's own, not .tc-tools (no second board action)`, /class="fb-actions tc-actions"/.test(range) && !/tc-tools/.test(html));
     check(`${lang}: the action carries the request type of the record`, /data-request="tile" data-type="samples"/.test(range));
     const intro = (html.match(/<section class="tc-intro[\s\S]*?<\/section>/) || [""])[0];

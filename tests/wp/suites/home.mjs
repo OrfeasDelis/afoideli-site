@@ -80,8 +80,8 @@ export default async function home({ check, importAll, read, write, get, join, d
     // D-136 reverses D-124 point 1: the rolling ribbon of every brand, in the owner's order, one copy for the keyboard.
     const names = brandNames(html);
     check(`${address}: the ribbon holds every brand of the line, the owner's first, in his order`, names.length === brandIds.size && JSON.stringify(names.slice(0, brands.length)) === JSON.stringify(brands), names.join(" | "));
-    check(`${address}: the ribbon's second copy is hidden and inert; a pause control; one link to the brand directory`,
-      /<ul class="hv-marks hv-marks--echo" aria-hidden="true" inert>/.test(main) && /class="hv-pause" aria-pressed="false"/.test(main) && (main.match(/href="[^"]*\/brands\/?"/g) || []).length === 1 && Boolean(data.BrandLine));
+    check(`${address}: the ribbon's second copy is hidden and inert; no pause control (D-209); one link to the brand directory`,
+      /<ul class="hv-marks hv-marks--echo" aria-hidden="true" inert>/.test(main) && !/hv-pause/.test(main) && (main.match(/href="[^"]*\/brands\/?"/g) || []).length === 1 && Boolean(data.BrandLine));
     const counts = [...between(main, "<dl>", "</dl>").matchAll(/<dt>(\d+)<\/dt>/g)].map((match) => Number(match[1]));
     check(`${address}: the counts are the showrooms, the categories and the complete brand directory`, counts.join() === [2, wanted.length, brandIds.size].join(), counts.join());
 

@@ -1,5 +1,20 @@
 # Tiles category page
 
+## Compacting (D-209)
+
+The page lists **collections only**. A tile product is part of its collection and is shown on that page: it has no tab,
+no list, no card, no board button and no result of its own here. Its name and its article codes are search keys of the
+collection. The former addresses `/categories/tiles/products`, `/categories/tiles/<look>/products` and their later pages
+answer 301 to the collections; `?view=products` is ignored. The products' own pages stay.
+
+The filters offer **general families**, not each maker's words: Brand; Colour (white, beige, brown, grey, black, red,
+pink, terracotta, yellow, green, blue, purple, wood), each with a dot; Surface (matte, glossy, satin, textured,
+anti-slip); Size (up to 20 cm, 20 to 60, 60 to 120, planks, over 120). A colour's family is measured on the maker's own
+sample, else read from its name; a value no family holds is left out of the filter. An exact code still names the
+maker's own colour, surface and size.
+
+This update governs where v2 (D-185) and the sections below differ.
+
 ## v2 (D-185): the redesign of pull request #114
 
 The owner merged GPT's v2 design of this family, pull request #114 (reviewed head `ff4e84f`), on 20 December 2026 and

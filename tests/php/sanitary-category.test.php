@@ -89,27 +89,23 @@ return array(
 	'the mapping is valid and matches a collection through its products' => static function () use ( $definition ) {
 		afd_same( array(), afoideli_listing_definition_problems( $definition ) );
 		afd_same( array( 'collection' => 'product' ), $definition['through'] );
-		afd_same( 'given', $definition['facets']['kind']['order'] );
-		afd_same( AFOIDELI_SANITARY_KINDS, $definition['facets']['kind']['values'] );
-		afd_same( AFOIDELI_SANITARY_MOUNTINGS, $definition['facets']['mount']['values'] );
-		afd_same( array( 'el' => 'Τοποθέτηση', 'en' => 'Mounting' ), $definition['facets']['mount']['label'] );
+		afd_same( array( 'line', 'finish', 'maker', 'set' ), array_keys( $definition['facets'] ), 'one Type filter, no separate kind and mounting (D-209)' );
+		afd_same( array_keys( AFOIDELI_LISTING_PIECES['sanitary'] ), $definition['facets']['line']['values'] );
 	},
-	'kind and mountings are on every row of the card, with the finish of each row' => static function () use ( $definition, $context, $wc ) {
+	'the general type is on every row of the card, with the colour of each row (D-209)' => static function () use ( $definition, $context, $wc ) {
 		$card = call_user_func( $definition['project'], 'product', $wc, 'el', $context( array( $wc ) ) );
 		afd_same( 2, count( $card['rows'] ), 'one row for each finish' );
 		foreach ( $card['rows'] as $row ) {
-			afd_same( array( array( 'wc', 'Λεκάνη' ) ), $row['kind'] );
-			afd_same( array( array( 'wall-hung', 'Κρεμαστή' ), array( 'back-to-wall', 'Σε επαφή με τον τοίχο' ) ), $row['mount'] );
 			afd_same( array( array( 'fx-sani', 'Fx Sani' ) ), $row['maker'] );
 			afd_same( array( array( 'fx-sani-aria', 'Aria' ) ), $row['set'] );
-			afd_same( array( array( 'Κρεμαστή λεκάνη', 'Κρεμαστή λεκάνη' ) ), $row['line'] );
+			afd_same( array( array( 'wc-wall', 'Κρεμαστές λεκάνες', '' ) ), $row['line'] );
 			afd_same( 1, count( $row['finish'] ) );
 		}
 	},
-	'a product-specific finish carries its own sample, its maker as its group, and the Greek name' => static function () use ( $definition, $context, $wc ) {
+	'a finish is offered by its colour, and the card keeps the maker\'s own samples' => static function () use ( $definition, $context, $wc ) {
 		$card = call_user_func( $definition['project'], 'product', $wc, 'el', $context( array( $wc ) ) );
-		afd_same( array( "fx-sani\0bianco", 'Bianco', '/media/fx/wc-bianco.webp', 'Fx Sani' ), $card['rows'][0]['finish'][0] );
-		afd_same( array( "fx-sani\0agave", 'Αγαύη', '/media/fx/wc-agave.webp', 'Fx Sani' ), $card['rows'][1]['finish'][0] );
+		afd_same( array( 'white', 'Λευκό', '#f7f5f0' ), $card['rows'][0]['finish'][0] );
+		afd_same( array( 'green', 'Πράσινο', '#4f7a5b' ), $card['rows'][1]['finish'][0] );
 		afd_same( 2, $card['card']['finishes'], 'the article sold separately is not a finish' );
 		afd_same( array( '/media/fx/wc-bianco.webp', '/media/fx/wc-agave.webp' ), $card['card']['strip'] );
 		afd_same( 'ARWC · 36x55 cm', $card['card']['facts'] );
@@ -141,20 +137,18 @@ return array(
 	},
 	'a finish heading in group is kept for the chart, and two parts of one name are one choice' => static function () use ( $definition, $context, $bidet, $values ) {
 		$card = call_user_func( $definition['project'], 'product', $bidet, 'en', $context( array( $bidet ) ) );
-		afd_same( 1, count( $card['rows'] ), 'BIANCO and Bianco are one finish of the maker' );
-		afd_same( '/media/fx/c-bianco.webp', $card['rows'][0]['finish'][0][2], 'the first part gives the row its sample' );
+		afd_same( 1, count( $card['rows'] ), 'BIANCO and Bianco are one colour' );
 		afd_same( 2, count( $card['card']['chart'] ), 'the chart keeps both parts' );
 		afd_same( array( 'Ceramic', 'Cabinet' ), array_column( $card['card']['chart'], 4 ) );
 		afd_same( $card['card']['chart'][0][0], $card['card']['chart'][1][0], 'both rows of the chart name the same choice' );
-		afd_same( afoideli_listing_choice_id( 'sanitary-category', 'en', 'finish', "fx-sani\0bianco" ), $card['card']['chart'][0][0] );
-		afd_same( array( 'floor-standing' => 'Floor-standing' ), $values( $card['rows'], 'mount' ) );
+		afd_same( afoideli_listing_choice_id( 'sanitary-category', 'en', 'finish', 'white' ), $card['card']['chart'][0][0] );
+		afd_same( array( 'bidet-floor' => 'Floor-standing bidets' ), $values( $card['rows'], 'line' ) );
 	},
 	'a record that documents little has a card, one row with its maker and collection, and no invented value' => static function () use ( $definition, $context, $fitting ) {
 		$card = call_user_func( $definition['project'], 'product', $fitting, 'en', $context( array( $fitting ) ) );
 		afd_same( array( array( 'maker' => array( array( 'fx-sani', 'Fx Sani' ) ), 'set' => array( array( 'fx-sani-aria', 'Aria' ) ) ) ), $card['rows'] );
 		afd_same( '', $card['card']['type'] );
-		afd_same( '', $card['card']['kind'] );
-		afd_same( array(), $card['card']['mounting'] );
+		afd_same( array(), $card['card']['kinds'] );
 		afd_same( 0, $card['card']['finishes'] );
 		afd_same( '', $card['card']['picture']['src'] );
 		afd_same( 'Fx Sani · Aria', $card['card']['line'] );
@@ -168,10 +162,9 @@ return array(
 		unset( $unslugged['slug'] );
 		afd_same( null, call_user_func( $definition['project'], 'product', $unslugged, 'en', $context( array( $wc ) ) ) );
 	},
-	'a collection card: designer, summary, five samples of its available colours, no rows of its own' => static function () use ( $definition, $context, $set, $wc ) {
+	'a collection card: five samples of its available colours, no rows of its own' => static function () use ( $definition, $context, $set, $wc ) {
 		$card = call_user_func( $definition['project'], 'collection', $set, 'el', $context( array( $wc ) ) );
-		afd_same( 'Studio Fx', $card['card']['designer'] );
-		afd_same( 'Περίληψη', $card['card']['summary'] );
+		afd_true( ! isset( $card['card']['designer'] ) && ! isset( $card['card']['summary'] ), 'its designer and summary are on its page' );
 		afd_same( array( '/media/fx/bianco.webp' ), $card['card']['swatches'], 'an unavailable colour gives no sample' );
 		afd_same( array(), $card['rows'] );
 	},

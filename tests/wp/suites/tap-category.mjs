@@ -90,14 +90,17 @@ export default async function tapCategory({ check, wp, importAll, read, write, g
   const exact = await api("tap-category", { lang: "el", views: "product", q: "Πράσινο δοκιμής" });
   check("a Greek finish is found as written (its final sigma too)", exact.totals?.product === 1 && /zz-test\/uno-verde\.webp/.test(exact.views.product.html), JSON.stringify(exact.totals));
   for (const lang of ["el", "en"]) {
-    const finish = await api("tap-category", { lang, group: "finish", find: changed.finishes[0].name[lang] });
-    const verde = finish.group?.choices.find(choice => choice.text === changed.finishes[0].name[lang]);
-    check(`${lang}: a documented finish is in the index with its product count`, verde?.n === 1, JSON.stringify(verde));
-    const types = await api("tap-category", { lang, group: "type", finish: verde?.id ?? 0 });
-    const type = types.group?.choices[0];
-    check(`${lang}: the finish leaves only the documented type`, types.group?.total === 1 && type?.text === changed.type[lang], JSON.stringify(type));
-    const matched = await api("tap-category", { lang, views: "collection,product", finish: verde?.id ?? 0, type: type?.id ?? 0 });
-    check(`${lang}: choosing both returns that product and its parent collection`, matched.totals?.product === 1 && matched.totals?.collection === 1 && /zz-test-tapmaker-onda-uno/.test(matched.views.product.html), JSON.stringify(matched.totals));
+    const finish = await api("tap-category", { lang, group: "finish" });
+    check(`${lang}: Finish offers at most 8 general families, each with its dot (D-209)`, finish.group.total <= 8 && finish.group.choices.every((choice) => /^#[0-9a-f]{6}$/.test(choice.sample)), JSON.stringify(finish.group.choices));
+    const black = finish.group.choices.find((choice) => choice.text === (lang === "en" ? "Black" : "Μαύρο"));
+    const blacks = await api("tap-category", { lang, views: "product", finish: black.id, limit: 24 });
+    const opened = (blacks.views.product.html.match(/<h3[^>]*><a href="[^"]*"/g) || []);
+    check(`${lang}: a product of a chosen family opens in a finish of that family`, opened.length > 0 && opened.every((link) => /\?fin=[a-z0-9-]+"/.test(link)), opened.filter((link) => !/fin=/.test(link)).slice(0, 2).join(" "));
+    const types = await api("tap-category", { lang, group: "type" });
+    check(`${lang}: Type offers at most 9 general kinds`, types.group.total > 1 && types.group.total <= 9, String(types.group.total));
+    const type = types.group.choices[0];
+    const chosen = await api("tap-category", { lang, views: "product", type: type.id });
+    check(`${lang}: a type finds as many products as its count says`, chosen.totals?.product === type.n, `${chosen.totals?.product} vs ${type.n}`);
   }
   const sheet = await get("/products/zz-test-tapmaker-onda-uno/");
   check("the product's own page holds the changed finish's code", sheet.status === 200 && /ZZT-VERDE/.test(sheet.html), String(sheet.status));

@@ -229,7 +229,9 @@
 .td .td-picture .ad-media__msg { margin: auto; width: fit-content; height: fit-content; }
 .td .td-chooser .td-groups a { text-decoration: none; color: var(--color-text-secondary); }
 .td .td-chooser .td-groups :is([aria-current],a:hover) { text-decoration: underline; color: var(--ink); text-underline-offset: var(--space-2); }
-.td-checks label { overflow-wrap: anywhere; }
+.td-checks label { overflow-wrap: break-word; }
+.td-checks label .type-caption { flex: none; }
+@media (max-width: 760px) { .td-checks { column-gap: var(--space-4); } .td-checks label { gap: var(--space-2); } }
 .td-checks label span:first-of-type { min-width: 0; }
 .td #results, .td #filters { scroll-margin-block-start: var(--space-3); }
 .td #filters { scroll-margin-block-start: 78px; }

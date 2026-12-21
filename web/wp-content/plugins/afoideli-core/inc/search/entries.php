@@ -7,8 +7,9 @@
  * An entry is what the Node site's search document held (lib/content/resolve/indexes.ts, lib/search/words.ts), for every
  * brand, collection and product the import publishes. The showrooms are not found (D-118).
  * - a brand: its name; its summary as the line; no extra words;
- * - a collection: its name; its brand as the line; its summary, its category and its sub-category as extra words;
- * - a product: its name (its code); its brand and its type as the line; its collection's name, its summary, its
+ * - a collection: its name; its brand as the line; its summary, its category, its sub-category and, for tiles, the names
+ *   of its decors and pieces as extra words;
+ * - a product, but not a tile product, which is part of its collection and is found there (D-209): its name (its code); its brand and its type as the line; its collection's name, its summary, its
  *   category, its sub-categories and the names of the finishes its record documents as extra words.
  * Each also carries the few values its result card prints (`card`), so that a results page reads no record.
  */
@@ -63,6 +64,16 @@ function afoideli_search_image( $image, string $lang ): ?array {
 }
 
 /**
+ * Whether a product is found through its collection only and is no result of its own: a tile product (D-209).
+ *
+ * @param array $product A product record.
+ * @param mixed $parent  Its collection's category, or null.
+ */
+function afoideli_search_nested( array $product, $parent ): bool {
+	return 'tiles' === ( $product['category'] ?? $parent );
+}
+
+/**
  * The labels of a category and of sub-categories, in a language, as they are filed.
  *
  * @param array  $context The builder's context (afoideli_search_context's shape).
@@ -92,8 +103,9 @@ function afoideli_search_filed( array $context, $category, array $subs, string $
  * @param string $kind    A kind of AFOIDELI_SEARCH_KINDS.
  * @param array  $record  The record.
  * @param string $lang    "el" or "en".
- * @param array  $context brands: uid → [name, slug, status]; collections: uid → [name, sub]; categories: id or "id/sub" →
- *                        lang → label; products: collection uid → lang → published products; brand_categories: brand
+ * @param array  $context brands: uid → [name, slug, status]; collections: uid → [name, sub, category]; categories: id or
+ *                        "id/sub" → lang → label; pieces: tile collection uid → lang → its products' names as keys;
+ *                        brand_categories: brand
  *                        uid → lang → category labels in the tree's order.
  * @return array{kind: string, uid: string, href: string, name: string, meta: string, hay: string, bones: string, card: array}|null
  */
@@ -121,16 +133,17 @@ function afoideli_search_entry( string $kind, array $record, string $lang, array
 			$filed = afoideli_search_filed( $context, $record['category'] ?? null, is_string( $record['sub'] ?? null ) ? array( $record['sub'] ) : array(), $lang );
 			$meta  = $brand;
 			$extra = $summary;
-			$more  = array_merge( array( $filed['category'] ), $filed['subs'] );
+			$more  = array_merge( array( $filed['category'] ), $filed['subs'], array_keys( (array) ( $context['pieces'][ $uid ][ $lang ] ?? array() ) ) );
 			$card  = array(
 				'brand'    => $brand,
-				'summary'  => $summary,
 				'image'    => afoideli_search_image( $record['media']['card'] ?? null, $lang ),
-				'products' => (int) ( $context['products'][ $uid ][ $lang ] ?? 0 ),
 			);
 			break;
 		case 'product':
 			$collection = (string) ( $record['collection'] ?? '' );
+			if ( afoideli_search_nested( $record, $context['collections'][ $collection ]['category'] ?? null ) ) {
+				return null;
+			}
 			$range      = '' !== $collection ? afoideli_listing_text( $context['collections'][ $collection ]['name'] ?? '', $lang ) : '';
 			$subs       = is_array( $record['subs'] ?? null ) ? $record['subs'] : ( is_string( $context['collections'][ $collection ]['sub'] ?? null ) ? array( $context['collections'][ $collection ]['sub'] ) : array() );
 			$filed      = afoideli_search_filed( $context, $record['category'] ?? null, $subs, $lang );

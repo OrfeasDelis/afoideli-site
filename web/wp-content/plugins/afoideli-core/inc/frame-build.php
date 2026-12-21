@@ -392,7 +392,7 @@ final class Afoideli_Frame_Builder {
 			return array( 'words' => (string) ( $entry['words'] ?? '' ) );
 		};
 		$tabs = array();
-		foreach ( array( 'more' ) as $tab ) {
+		foreach ( array( 'more', 'request' ) as $tab ) {
 			if ( is_array( $menu['tabs'][ $tab ] ?? null ) ) {
 				$tabs[ $tab ] = $word( $menu['tabs'][ $tab ] );
 			}

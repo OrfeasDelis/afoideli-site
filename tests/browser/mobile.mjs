@@ -132,18 +132,15 @@ export async function checkPhone(page, base, lang) {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await go("/categories/tiles/");
   assert.equal(await button.count(), 0);
-  // v2 (D-185): no Save plus on a collection; the product's plus on its picture.
-  assert.equal(await page.locator(".td-card:not(.td-product) .td-save").count(), 0);
-  await page.locator('[data-kind="products"]').tap();
-  const card = page.locator(".td-product:visible .td-save").first();
-  const mark = card.locator("svg path");
-  const plus = await mark.getAttribute("d");
+  // One list of collections, with no Save plus (D-209). The decors' plus is on their collection's page.
+  assert.equal(await page.locator(".td-save, [data-kind]").count(), 0);
+  await go("/collections/florim-sensiterre/");
+  const card = page.locator("#products .ad-savebtn:visible").first();
+  await card.scrollIntoViewIfNeeded();
   await card.tap();
   assert.equal(await card.getAttribute("aria-pressed"), "true");
-  assert.notEqual(await mark.getAttribute("d"), plus);
-  assert(await card.locator("svg").evaluate(node => getComputedStyle(node).animationName === "none"));
   await card.tap();
-  assert.equal(await mark.getAttribute("d"), plus);
+  assert.equal(await card.getAttribute("aria-pressed"), "false");
   assert.equal((await saved()).length, examples.length);
   // The v2 menu (D-131): a modal dialog, opened without animation under reduced motion, closed by its button.
   await page.emulateMedia({ reducedMotion: "reduce" });

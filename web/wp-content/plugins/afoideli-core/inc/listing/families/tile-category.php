@@ -445,7 +445,6 @@ function afoideli_ltiles_project( string $kind, array $record, string $lang, arr
 			'name'    => $name,
 			'brand'   => $brand,
 			'slug'    => $record['slug'],
-			'summary' => trim( afoideli_listing_text( $record['summary'] ?? '', $lang ) ),
 			'picture' => $picture,
 			'codes'   => $evidence['codes'],
 		),
@@ -572,7 +571,7 @@ return array(
 	// The record fields the mapping reads: `npm run locks:check` holds them against the schemas and the family's lock.
 	'reads'     => array(
 		'brand'      => array( 'name' ),
-		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'summary', 'media.card', 'colours[].id', 'colours[].base', 'colours[].name', 'colours[].swatch', 'colours[].status', 'surfaces[].id', 'surfaces[].name', 'formats', 'keyFacts[].label', 'keyFacts[].value' ),
+		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'media.card', 'colours[].id', 'colours[].base', 'colours[].name', 'colours[].swatch', 'surfaces[].id', 'surfaces[].name', 'formats', 'keyFacts[].label', 'keyFacts[].value' ),
 		'product'    => array( 'id', 'slug', 'name', 'category', 'collection', 'finishes[].group', 'formats[].codes', 'keyFacts[].label', 'keyFacts[].value' ),
 	),
 	'prepare'   => 'afoideli_ltiles_prepare',

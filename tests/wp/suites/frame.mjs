@@ -45,13 +45,12 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
       check(`${address}: the v2 header: Menu and Search, the wordmark, Showrooms, the saved list, the other language`, /id="menu-toggle"[^>]*aria-controls="menu-panel"/.test(header) && /class="hbtn hbtn--search"/.test(header) && /class="hbtn fh-saved"/.test(header) && /class="fh-link" href="[^"]*\/showrooms\/?"/.test(header) && new RegExp(`class="fh-lang" lang="${lang === "en" ? "el" : "en"}"`).test(header) && !header.includes("%%"));
       check(`${address}: the logo of its language`, lang === "en" ? /logo--latin/.test(header) && /afoideli-logo-en-(ink|paper)/.test(header) : /floor-bath\/logo-(black|white)\.png/.test(header));
       const dialog = between(html, '<dialog id="menu-panel"', "</dialog>");
-      const featured = navigation.frame.menu.featured.filter((id) => taxonomy.some((c) => c.id === id));
+      const placed = navigation.frame.menu.groups.flatMap((group) => group.categories).filter((id) => taxonomy.some((c) => c.id === id));
       const rows = [...dialog.matchAll(/<div class="fm-row"><a class="fm-cat" href="[^"]*\/categories\/([a-z-]+)\/?">/g)].map((match) => match[1]);
-      check(`${address}: the menu is a dialog in the first HTML, its Category tab the featured categories in order`, dialog !== "" && JSON.stringify(rows) === JSON.stringify(featured.filter((id) => rows.includes(id))) && rows.length > 0, rows.join(","));
+      check(`${address}: the menu is a dialog in the first HTML, its categories in the order of its three parts (D-209)`, dialog !== "" && JSON.stringify(rows) === JSON.stringify(placed.filter((id) => rows.includes(id))) && rows.length > 0, rows.join(","));
       const named = [...dialog.matchAll(/\/categories\/([a-z-]+)\/?"|category=([a-z-]+)#enquiry/g)].map((match) => match[1] ?? match[2]);
       check(`${address}: the menu reaches every category, by its page or its enquiry`, order.every((id) => named.includes(id)), order.filter((id) => !named.includes(id)).join(","));
-      const looks = [...dialog.matchAll(/<a class="fm-cat fm-look" href="([^"]+)"/g)].map((match) => new URL(decode(match[1])).pathname);
-      check(`${address}: the Feel tab links only looks of navigation.json at their pages`, looks.length > 0 && looks.every((path) => navigation.frame.menu.feel.some((feel) => path.replace(/\/$/, "").endsWith(`/categories/${feel.category}/${feel.sub}`))), looks.join(" "));
+      check(`${address}: the menu's parts are headed as navigation.json names them, with no tab`, navigation.frame.menu.groups.every((group) => dialog.includes(group.label[lang])) && !/role="tab"/.test(dialog));
       check(`${address}: the menu's side: Moodboards, Brands, the saved list, Showrooms, Contact`, new RegExp(`href="[^"]*${lang === "en" ? "/en" : ""}/moodboards/?"`).test(dialog) && /class="fm-saved"/.test(dialog) && /\/brands\/?"/.test(dialog) && /\/contact\/?"/.test(dialog) && !/href="#/.test(dialog) && !dialog.includes("%%"));
       const labels = footerLabels(html);
       const wanted = order.map((id) => taxonomy.find((c) => c.id === id).label[lang]);
