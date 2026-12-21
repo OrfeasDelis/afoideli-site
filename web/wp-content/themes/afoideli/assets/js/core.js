@@ -1264,7 +1264,7 @@
       });
     }
 
-    // «Μενού»: the menu, a dialog the server drew (D-131, D-209): the categories by place, the side links, the language.
+    // «Μενού»: the menu, a dialog the server drew (D-131, D-211): the categories by place, the side links, the language.
     const menuDialog = d.getElementById("menu-panel");
     const canModal = menuDialog !== null && typeof menuDialog.showModal === "function";
     function closeMenu() {

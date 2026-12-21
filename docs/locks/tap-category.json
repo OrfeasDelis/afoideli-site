@@ -2,9 +2,9 @@
   "id": "tap-category",
   "title": "Taps category page",
   "state": "locked",
-  "version": 11,
+  "version": 10,
   "lockedOn": "2026-12-14",
-  "decision": "D-209",
+  "decision": "D-211",
   "specification": "docs/design/pages/TAP_CATEGORY.md",
   "records": null,
   "layout": {
@@ -102,13 +102,13 @@
     }
   },
   "pins": {
-    "docs/locks/tap-category.md": "fc9452781c8d8c542900131f97bbad5240c9870f7f754fcdaed9c607b6926084",
-    "docs/design/pages/TAP_CATEGORY.md": "5d39eb9dfeb2faa9b6fa1459633906ec3c44c9808489cd853079051879921f96",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "eef72d045884a65211ce0abeead584719ccd773b572b1fb5bcfc2146e4f7ffd6",
-    "web/wp-content/themes/afoideli/inc/tap-category.php": "f07c97fd4db9ac327d07b63ae74feab4a1d2c56445d1c264309527f270507912",
+    "docs/locks/tap-category.md": "e63b494b23bf8439dc02049b9c95b360402f066edbe891275dc7f1a6cf2e7ba8",
+    "docs/design/pages/TAP_CATEGORY.md": "01a35b9fc529b8f3d92d7560423dc2b0e6807f5d057e0b2fc0963d8cf9d637d8",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "dc429186136eeeecac33323a09530fc186532f662bf4bc42f8958382f2ee1e68",
+    "web/wp-content/themes/afoideli/inc/tap-category.php": "72c48c28110dd3a39676815ccaee9d13c6f1853183e11368dca9beef6338ed5a",
     "web/wp-content/themes/afoideli/views/tap-category.php": "76cf2ea03cce5e5d1b87dfe775c70850b65727c3088605e49e1428e4a4597d94",
     "web/wp-content/themes/afoideli/views/tap-category-card.php": "b402021bfe133e4471e0cb1a6138aba2459c09e8937c2ea069a17323b61667f4",
-    "web/wp-content/themes/afoideli/assets/css/tap-category.css": "a3a66e30cc8d790f7ad7533673c64bdcc43ec548a263c57cf66828117d07e62f",
+    "web/wp-content/themes/afoideli/assets/css/tap-category.css": "e00336d7811c7ff3275d34a2f3ea6ad5964a7698eca4a944fc8faba02cecbe3b",
     "web/wp-content/themes/afoideli/assets/js/tap-category.js": "70855ce6f7c2c0cfb42c9b04268e80ef49687c65d1eb9b094c9fa32d8e1243d9"
   },
   "history": [
@@ -169,14 +169,8 @@
     {
       "version": 10,
       "date": "2026-12-22",
-      "decision": "D-209",
+      "decision": "D-211",
       "note": "type and finish by general families, no mounting filter"
-    },
-    {
-      "version": 11,
-      "date": "2026-12-22",
-      "decision": "D-209",
-      "note": "the filters' options on a phone keep each word and count whole"
     }
   ]
 }

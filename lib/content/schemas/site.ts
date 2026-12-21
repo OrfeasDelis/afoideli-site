@@ -66,7 +66,7 @@ const FrameSideLink = z.union([
   z.strictObject({ page: z.enum(FRAME_PAGES), label: FrameText }),
   z.strictObject({ saved: z.literal(true), words: MessageKey }),
 ]);
-/** A part of the menu (D-209): its heading and the categories under it, in order. */
+/** A part of the menu (D-211): its heading and the categories under it, in order. */
 const FrameGroup = z.strictObject({ label: FrameText, categories: z.array(LocalId).min(1) });
 export const FrameNavigationSchema = z.strictObject({
   /** The categories in the order the menu, the footer and Home list them; one the taxonomy adds comes after, in its order. */
@@ -83,9 +83,9 @@ export const FrameNavigationSchema = z.strictObject({
     spaces: z.strictObject({ words: MessageKey, links: z.array(z.strictObject({ space: LocalId, words: MessageKey })) }),
     showrooms: z.strictObject({ words: MessageKey }),
     enquiry: FramePageLink,
-    /** The word of the home's fold of the other categories (D-136), and of the menu's fold of those that hold nothing yet (D-209). */
+    /** The word of the home's fold of the other categories (D-136), and of the menu's fold of those that hold nothing yet (D-211). */
     tabs: z.strictObject({ more: FrameWord, request: FrameWord }).optional(),
-    /** The menu's parts, by the place a visitor is making (D-209); a category that holds something and that no part names joins the last. */
+    /** The menu's parts, by the place a visitor is making (D-211); a category that holds something and that no part names joins the last. */
     groups: z.array(FrameGroup).optional(),
     /** The categories the home's families show, in order (D-136). */
     featured: z.array(LocalId).optional(),

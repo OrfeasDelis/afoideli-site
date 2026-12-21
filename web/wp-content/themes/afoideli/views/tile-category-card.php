@@ -6,7 +6,7 @@
  *
  * Its picture, its maker linked to the maker's profile and its name linked to its page, two links side by side (never
  * one inside the other), and, when an exact code was typed, that code's row. A tile product has no card: it is shown on
- * its collection's page (D-209).
+ * its collection's page (D-211).
  *
  * Expects $afoideli_tiles_card (the card), $afoideli_tiles_l (the labels) and $afoideli_tiles_eager (whether its
  * picture is the page's first).

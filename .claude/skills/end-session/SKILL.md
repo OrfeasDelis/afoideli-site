@@ -5,7 +5,7 @@ description: Hand the work to the next session. Use before ending any session th
 
 # End a session
 
-The next session starts from `docs/STATE.md` and `docs/DECISIONS.md` and knows nothing else. Write them for it.
+The next session reads `docs/STATE.md`, searches `docs/DECISIONS.md` and knows nothing else. Write them for it.
 
 A thread started by a coordinator session does steps 1, 4 and 5, and reports the rest to the coordinator, which alone
 writes `docs/STATE.md` (CLAUDE.md, "Several sessions at once").
@@ -19,6 +19,11 @@ writes `docs/STATE.md` (CLAUDE.md, "Several sessions at once").
    a fresh session would otherwise rediscover the hard way), "Next three steps", "Not checked", "Open questions for
    the owner" and "Known gaps". Take out what is no longer true. A section that has grown past what a session needs
    to read moves to `docs/state/history.md`, with a one-line pointer left behind.
+   - **The details live in `docs/state/`** (D-210): a check not run in `not-checked.md`, a question in
+     `open-questions.md` under the next free number with one row in the table of `docs/STATE.md`, a gap in
+     `known-gaps.md`. When one is settled, change its row and take it out of the lists that name it as waiting.
+   - **Read the whole of `docs/STATE.md` once more before you commit.** No section may contradict the top paragraph: what
+     was merged is no longer "next" or "in progress". Keep the file under 25 KB (`wc -c docs/STATE.md`).
 4. **Add the decisions** to `docs/DECISIONS.md`, newest first, with the owner's words when he gave them. Old entries
    are not edited.
 5. **Commit and push the branch**, and open or update its pull request. Before pushing, fetch and look at `main` and

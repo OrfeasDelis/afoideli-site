@@ -137,8 +137,8 @@ this family also:
 
 ## 2. How the page is laid out
 
-**Compacting (D-209).** The choices lead beside one fixed picture that a size never changes; the codes are under a closed fold; decors are
-chosen in the same place. "Compacting (D-209)" of `docs/design/pages/TILE_COLLECTION.md` holds the
+**Compacting (D-211).** The choices lead beside one fixed picture that a size never changes; the codes are under a closed fold; decors are
+chosen in the same place. "Compacting (D-211)" of `docs/design/pages/TILE_COLLECTION.md` holds the
 rules, and governs any differences below.
 
 **v2 (D-180).** The layout below is the v2 design of pull request #103. Where an update further down (D-122 to D-125)

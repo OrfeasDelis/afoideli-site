@@ -4,7 +4,7 @@
   "state": "locked",
   "version": 22,
   "lockedOn": "2026-12-18",
-  "decision": "D-209",
+  "decision": "D-211",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -76,25 +76,25 @@
     ]
   },
   "pins": {
-    "docs/locks/frame.md": "0050a19a2e0330a83c6c90b13da1c3a1faa51ec0f66ef1f55b126bfa1a75d737",
-    "docs/design/pages/FRAME.md": "74edd932e44ab5b4ad98e711b0a5f30682e49fe5000c9ef7b6a03274fc20dfcd",
+    "docs/locks/frame.md": "59b2a4773a3f8faccfdd7facedfc2d3b47c8f7000e395a3db47cec340de28077",
+    "docs/design/pages/FRAME.md": "2ca68dcc010c3a938b653d752c8072441ba74e0611fc7946a60bdcf6c2140979",
     "web/wp-content/themes/afoideli/views/frame-header.php": "db6234965b2fa947f71b8a5f809ae0d0e0b8d5fbabd40ba7d883be1e72a8f736",
     "web/wp-content/themes/afoideli/views/frame-footer.php": "34c5dd34d31b73102d4370750882f768704184f2695fddaa0fa485a1400c6889",
-    "web/wp-content/themes/afoideli/inc/frame.php": "ebd8155c15f62b1bab5f4e0b90b8a64338410f5543cadf39ba6a1e6a1657434a",
+    "web/wp-content/themes/afoideli/inc/frame.php": "99e612622ce40e4893380c89b8d2577a391e05d70d8d08c80d03d8b2b18a98db",
     "web/wp-content/themes/afoideli/assets/css/menu.css": "754858d73d5307b265cf7d0b06bf7f058c4503620f5246b24d144628a7ca1dfd",
-    "web/wp-content/themes/afoideli/assets/js/core.js": "da06072c26e25294239cad09757e501af7f5b7c8c40b154fc8fd20ef4f2fa57f",
+    "web/wp-content/themes/afoideli/assets/js/core.js": "f9b2df0046978f86f6c126e9a75a4e2219b32067fd31ce8916ba1f366261dcd6",
     "web/wp-content/plugins/afoideli-core/inc/frame.php": "6577a0baa40b496540c6858f95be9958cd8f133fe2795f9390988f1946de3a49",
-    "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "be6c3677b5e0638db0c36de20c74cb040ee32a779771e04bb5b989072de7c398",
+    "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "19c926a2b805ac2c380683aae58e5ef904fc6df7be4f40729669e2ea2cf2e25c",
     "web/wp-content/themes/afoideli/views/home.php": "fe31c4a7dd5a5c9abab767846f7c6d2c44dde981a8f60da38f1df556c18738b9",
     "web/wp-content/themes/afoideli/inc/home.php": "4c3dbf775b4329790f14e515b3b84c2bd075ab26bbecf22d9d60e11d8c1eed64",
     "web/wp-content/themes/afoideli/assets/css/home.css": "51e863d5d32d62f92749f034a8a9a33915139d07bf5dd0ee7f5583d89544ecd6",
     "web/wp-content/themes/afoideli/assets/js/home.js": "7e2099d2205c7cdd3703818755f39931b1cca72b671297a03b9f01cbd030fafc",
-    "web/wp-content/themes/afoideli/assets/css/catalogue.css": "333103999e7bff0ac4a768b0b3c66b7b6d39da68c7ff828f9fcf15cc70641913",
+    "web/wp-content/themes/afoideli/assets/css/catalogue.css": "c5554b32fb11786ceac2010f6d077878c05bf72d1eb716b0410a03370d874a5b",
     "web/wp-content/themes/afoideli/inc/pack.php": "04c21e158c5a5f81992f29d5bad196dcce4495e594265d8efb97e7caa903f26f",
     "web/wp-content/themes/afoideli/inc/enqueue.php": "59d2f8493bd16c7a04a5b8aab1665fc62b34858c5d810fa3e664b8947831e7e1",
     "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "e5dc77d0b79e519f688340d6d3db28dcd0e98267c7a63353a13c9bae4ee0207b",
     "web/wp-content/plugins/afoideli-core/inc/listing/values.php": "097c8660981f258857b8e2c7c7215af9c398d2163fab124b94895946fd2f07b3",
-    "web/wp-content/plugins/afoideli-core/inc/listing/groups.php": "5c03104048afced2083243078e761d7c542ba60610a93563a67045d2f5b25b23",
+    "web/wp-content/plugins/afoideli-core/inc/listing/groups.php": "d0bc2ff1a151b51c8c309a4a446c11c3b51541623844e494899cd26446a7e986",
     "web/wp-content/plugins/afoideli-core/inc/listing-build.php": "79458b6ff117271a44914c2f227ce4c66dc972c51e132dff96ee6bafeff699d2",
     "web/wp-content/plugins/afoideli-core/inc/listing.php": "863bd3d96540fba3a6c6df0509ac55af86788bdaa15a3dd813048826ebea78b3",
     "web/wp-content/themes/afoideli/assets/css/enquiries.css": "819c03d2e06e75bef03b49ef38713faad4a1a996e152ad85bb2372ece249aeb3",
@@ -238,7 +238,7 @@
     {
       "version": 22,
       "date": "2026-12-22",
-      "decision": "D-209",
+      "decision": "D-211",
       "note": "menu by place, no pause on the brand ribbon, shared filter families pinned"
     }
   ]

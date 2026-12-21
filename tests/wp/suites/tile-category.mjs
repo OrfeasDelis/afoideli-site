@@ -1,4 +1,4 @@
-// The tiles category (docs/locks/tile-category.md, D-185, D-209), on a real WordPress: what the server's HTML holds before
+// The tiles category (docs/locks/tile-category.md, D-185, D-211), on a real WordPress: what the server's HTML holds before
 // any script on every page of the family in both languages, the design's references (the notes, "References to try"),
 // the GET language of its filters, its workflow when records come, change, move and leave, every list by plain links,
 // and its budgets. tests/wp/run.mjs runs it after 00-engine.mjs, which has imported the copy of content/.
@@ -71,7 +71,7 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
     check(`${lang}: each look link names its collections for screen readers`, count(looks, /<span class="ad-sr">, \d+ (?:συλλογ|collection)/g) === links.length);
     check(`${lang}: no look without a collection (Wallpaper)`, !links.includes("wallpaper"));
     populated.push(...links.slice(1).map((look) => [lang, look]));
-    check(`${lang}: one list: no views, no products, no save and no board (D-209)`, !/td-views|data-kind=|id="products"|td-save|td-board|id="boards"/.test(html));
+    check(`${lang}: one list: no views, no products, no save and no board (D-211)`, !/td-views|data-kind=|id="products"|td-save|td-board|id="boards"/.test(html));
     check(`${lang}: no chooser and no choice in the first HTML`, /<div id="filters"><\/div>/.test(html) && !/type="checkbox"/.test(html));
     const collections = section(html, "collections");
     check(`${lang}: 24 collection cards and a plain link to the next 24`, cardIds(html, "collections").length === 24 && /\/categories\/tiles\/page\/2\//.test(nextOf(html, "collections") ?? ""));

@@ -1,6 +1,6 @@
 <?php
 /**
- * The listing mapping of the bathroom furniture category (docs/locks/furniture-category.md, D-209): the furniture
+ * The listing mapping of the bathroom furniture category (docs/locks/furniture-category.md, D-211): the furniture
  * collections and products, and the washbasins with their cabinet that are sanitary ware too (D-113). Its cards, search
  * and order are the sanitary category's (sanitary-category.php, whose functions it calls for its own category); its
  * types are the three general kinds of groups.php: bathroom sets, cabinets with a washbasin and tops with a washbasin.

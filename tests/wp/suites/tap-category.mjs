@@ -91,7 +91,7 @@ export default async function tapCategory({ check, wp, importAll, read, write, g
   check("a Greek finish is found as written (its final sigma too)", exact.totals?.product === 1 && /zz-test\/uno-verde\.webp/.test(exact.views.product.html), JSON.stringify(exact.totals));
   for (const lang of ["el", "en"]) {
     const finish = await api("tap-category", { lang, group: "finish" });
-    check(`${lang}: Finish offers at most 8 general families, each with its dot (D-209)`, finish.group.total <= 8 && finish.group.choices.every((choice) => /^#[0-9a-f]{6}$/.test(choice.sample)), JSON.stringify(finish.group.choices));
+    check(`${lang}: Finish offers at most 8 general families, each with its dot (D-211)`, finish.group.total <= 8 && finish.group.choices.every((choice) => /^#[0-9a-f]{6}$/.test(choice.sample)), JSON.stringify(finish.group.choices));
     const black = finish.group.choices.find((choice) => choice.text === (lang === "en" ? "Black" : "Μαύρο"));
     const blacks = await api("tap-category", { lang, views: "product", finish: black.id, limit: 24 });
     const opened = (blacks.views.product.html.match(/<h3[^>]*><a href="[^"]*"/g) || []);

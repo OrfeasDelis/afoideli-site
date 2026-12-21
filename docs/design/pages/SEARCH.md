@@ -1,6 +1,6 @@
 # Site search
 
-## Compacting (D-209)
+## Compacting (D-211)
 
 A tile product is not a result: its name is among the words that find its collection. Results are not numbered, repeat no
 «Δείτε τη σελίδα» link, and a collection's card has its picture, maker and name, with no summary and no count.

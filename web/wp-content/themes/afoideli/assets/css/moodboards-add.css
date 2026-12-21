@@ -14,7 +14,7 @@
 .mb-add-card { display: grid; gap: 8px; margin-top: 10px; }
 .mb-add-card .mb-add { justify-self: start; }
 .maker-range[data-view=index] .mb-add-card { margin: 0 0 var(--space-2, 12px); }
-/* D-209: on a maker's cards the action is one small button on the photograph, its words for assistive technology and on
+/* D-211: on a maker's cards the action is one small button on the photograph, its words for assistive technology and on
    the panel it opens; a line of the same words under every card said nothing a visitor had not read. */
 .maker-range:not([data-view=index]) > li { position: relative; }
 .maker-range:not([data-view=index]) .mb-add-card { margin: 0; }

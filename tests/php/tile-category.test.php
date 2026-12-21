@@ -63,14 +63,14 @@ $values     = static function ( array $row, string $facet ): array {
 };
 
 return array(
-	'a collection becomes a card with its look; its products and their codes find it (D-185, D-209)' => static function () use ( $definition, $context, $collection, $product ) {
+	'a collection becomes a card with its look; its products and their codes find it (D-185, D-211)' => static function () use ( $definition, $context, $collection, $product ) {
 		$card = call_user_func( $definition['project'], 'collection', $collection, 'en', $context( array( $product ) ) );
 		afd_same( 'Terra', $card['card']['name'] );
 		afd_true( ! isset( $card['card']['facts'] ) && ! isset( $card['card']['summary'] ), 'a card carries no count and no summary' );
 		afd_same( array( 'terracotta' ), $card['subs'] );
 		afd_same( array( 'fxmakerterra', '{a|1}', '{b|1}', 'decor', '{7|0|0|0|0|1}', '{7|0|0|0|0|2}' ), $card['search'] );
 	},
-	'a tile product is no card of its own, and no kind of the family (D-209)' => static function () use ( $definition, $context, $product ) {
+	'a tile product is no card of its own, and no kind of the family (D-211)' => static function () use ( $definition, $context, $product ) {
 		afd_same( array( 'collection' ), array_keys( $definition['kinds'] ) );
 		afd_same( null, call_user_func( $definition['project'], 'product', $product, 'en', $context( array( $product ) ) ) );
 	},
@@ -83,7 +83,7 @@ return array(
 		afd_true( false === strpos( afoideli_ltiles_code_token( '781549' ), afoideli_ltiles_key( '7815' ) ), 'a name key of digits is not part of a code token' );
 		afd_true( false === strpos( afoideli_ltiles_code_token( '7815490' ), afoideli_ltiles_code_token( '781549' ) ), 'a code is matched whole' );
 	},
-	'the filters hold general families: Rosso is red, Matt is matte, 60x60 is a medium size (D-209)' => static function () use ( $definition, $context, $collection ) {
+	'the filters hold general families: Rosso is red, Matt is matte, 60x60 is a medium size (D-211)' => static function () use ( $definition, $context, $collection ) {
 		$rows = call_user_func( $definition['project'], 'collection', $collection, 'el', $context( array() ) )['rows'];
 		afd_same( array( array( 'red', 'Κόκκινο', '#9e2b2b' ) ), $rows[0]['colour'] );
 		afd_same( 'matt', $rows[0]['surface'][0][0] );

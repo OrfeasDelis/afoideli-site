@@ -1,6 +1,6 @@
 <?php
 /**
- * The general families of the category filters (the plugin's inc/listing/groups.php, D-209).
+ * The general families of the category filters (the plugin's inc/listing/groups.php, D-211).
  */
 
 return array(

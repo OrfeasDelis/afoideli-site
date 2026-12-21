@@ -150,8 +150,8 @@ this family also:
 
 ## 2. How the page is laid out
 
-**Compacting (D-209).** Collections only; a tile product is found through its collection. Brand, Colour, Surface and Size filter by general
-families. "Compacting (D-209)" of `docs/design/pages/TILE_CATEGORY.md` holds the
+**Compacting (D-211).** Collections only; a tile product is found through its collection. Brand, Colour, Surface and Size filter by general
+families. "Compacting (D-211)" of `docs/design/pages/TILE_CATEGORY.md` holds the
 rules, and governs any differences below.
 
 **Product choices (D-125).** Use plain «Συλλογές» / “Collections” and «Προϊόντα» / “Products” tabs without totals. Retain the counts

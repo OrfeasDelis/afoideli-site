@@ -1,6 +1,6 @@
 /**
  * Puts every maker's sample of a tile, sanitary or furniture colour in one of the general colour families the filters
- * offer (D-209), and writes web/wp-content/plugins/afoideli-core/inc/listing/colour-families.json: sample → family.
+ * offer (D-211), and writes web/wp-content/plugins/afoideli-core/inc/listing/colour-families.json: sample → family.
  *
  *   node scripts/colour-families.mjs            measures the samples the file does not hold yet
  *   node scripts/colour-families.mjs --all      measures every sample again

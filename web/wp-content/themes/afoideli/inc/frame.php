@@ -105,7 +105,7 @@ function afoideli_frame_word( $lang, $entry ) {
 
 /**
  * The menu (D-131): an accessible dialog drawn in the first HTML from the prepared data, as the merged design of #76
- * draws it, in one list (D-209): the categories that hold something, in navigation.json's parts by place (floors and
+ * draws it, in one list (D-211): the categories that hold something, in navigation.json's parts by place (floors and
  * walls, bathroom, kitchen and outdoors), each with its sub-category pages in a fold; then the categories that hold
  * nothing yet, each leading to its enquiry (D-120); the side holds navigation.json's side links and the saved list's
  * button. Every destination is a plain link; core.js opens the dialog and closes it. Without script the footer carries

@@ -2,9 +2,9 @@
   "id": "tile-category",
   "title": "Tiles category page",
   "state": "locked",
-  "version": 13,
+  "version": 12,
   "lockedOn": "2026-12-15",
-  "decision": "D-209",
+  "decision": "D-211",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -85,14 +85,14 @@
     }
   },
   "pins": {
-    "docs/locks/tile-category.md": "488c1f484d15140c03746a363193a5b5a8f5789c268ba4c1bb91a43f6c7a530e",
-    "docs/design/pages/TILE_CATEGORY.md": "d9cd2abe4b7ea429e3477c5fd7737bae276481e42fecced1b99da8b3c869a6df",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "df0e5006e63637e8afc10214db999b894dbbdfe414cb9560a1cc4c2799154eb2",
-    "web/wp-content/themes/afoideli/inc/tile-category.php": "009eb33b6b6b3dafa57cb99c05c1639d7ecfe8c667548d29e82870a933b14204",
-    "web/wp-content/themes/afoideli/views/tile-category.php": "1c1c07e77c261fc87f1ed06fa5a3b2414b24eae093724a15c42d1bc2dec28bbe",
-    "web/wp-content/themes/afoideli/views/tile-category-card.php": "a31796d74211834d06da7599889067d16a5eda2939edb21abee393669d7ce8af",
-    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "7b95c580528807168263f374c4f247b770f47ee8537137e898f56acc5ccae922",
-    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "80f8302769bbd8a775884a9b76f663aacd1fd18d3bb23a6c1370dd579033552a"
+    "docs/locks/tile-category.md": "2c828fe8516ffde0f5fc2a5df5d5971e07d15cad4aab6edad48e7bf0149bd7be",
+    "docs/design/pages/TILE_CATEGORY.md": "28a556af44dd20edac24e182c65da6cc63ef9ba391e3adb91eaa2dd7522a87dd",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "34f1079bb5b87b5e5866988795fa9ed23db796919ae280cab574ae193413b2c6",
+    "web/wp-content/themes/afoideli/inc/tile-category.php": "ca2bb7c942edcef126246488ce411316de2bdbced5399600d9891ef11eb9dfa9",
+    "web/wp-content/themes/afoideli/views/tile-category.php": "50679b743c06eda774b5cc277fa13f45532c6465afdef2a76c33068868f2c531",
+    "web/wp-content/themes/afoideli/views/tile-category-card.php": "39b8791a12e16109dc38ed56f941faeafdf5940d13398883d3a4c0d6f454f9e6",
+    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "a8e70987f15ef7673ad95f120baf1dc4c473d9b93a3475c00ec6d26d5fef0612",
+    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "756c4ac8a8b4fde45c8fe347d1043b58cfd25ca90cee71ae700cff67a7c273d4"
   },
   "history": [
     {
@@ -164,14 +164,8 @@
     {
       "version": 12,
       "date": "2026-12-22",
-      "decision": "D-209",
+      "decision": "D-211",
       "note": "collections only, general filter families"
-    },
-    {
-      "version": 13,
-      "date": "2026-12-22",
-      "decision": "D-209",
-      "note": "the filters' options on a phone keep each word and count whole"
     }
   ]
 }

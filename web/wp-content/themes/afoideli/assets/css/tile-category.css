@@ -80,7 +80,7 @@
 .td .td-query button { display: grid; justify-items: end; align-items: center; }
 
 
-/* The count, next to the refinements (D-209: one list, the collections). */
+/* The count, next to the refinements (D-211: one list, the collections). */
 .td-results { padding-bottom: var(--s-block); }
 .td-bar {
   display: flex;

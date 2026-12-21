@@ -330,7 +330,7 @@ function afoideli_tcat_dress( $cards, $kind, $lang, $filters = array() ) {
 		// A family can cover several of a product's finishes. Only a single one is an orderable selection.
 		$options = 1 === count( $tones ) ? ( $card['links'][ $tones[0] ] ?? array() ) : array();
 		if ( 'product' === $kind && count( $options ) > 1 ) {
-			// Of several, the card shows and opens the first, a photographed one before the rest (D-209). What the plus saves
+			// Of several, the card shows and opens the first, a photographed one before the rest (D-211). What the plus saves
 			// stays the model: the visitor has not chosen between them.
 			$pictured      = array_filter( $options, static fn( $option ) => ! empty( $option[2]['src'] ) );
 			$first         = array() !== $pictured ? $pictured : $options;

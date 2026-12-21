@@ -98,7 +98,7 @@ this family also:
 
 ## 2. How the page is laid out
 
-**Compacting (D-209).** Type and Finish by general families; no Mounting filter. "Compacting (D-209)" of `docs/design/pages/TAP_CATEGORY.md` holds the
+**Compacting (D-211).** Type and Finish by general families; no Mounting filter. "Compacting (D-211)" of `docs/design/pages/TAP_CATEGORY.md` holds the
 rules, and governs any differences below.
 
 **Product choices (D-125).** Use plain «Συλλογές» / “Collections” and «Προϊόντα» / “Products” tabs without totals. Retain the counts

@@ -5,7 +5,7 @@
  *
  * v2 (D-180): the script of the approved proposal of pull request #103 (docs/design/proposals/tile-collection/
  * proposal.js), carried into the theme. It adds the room photographs' count, arrows, captions and viewer; the choice of
- * colour, texture, surface, size, thickness and decor (D-209), the colour filter of a long palette; one fixed picture
+ * colour, texture, surface, size, thickness and decor (D-211), the colour filter of a long palette; one fixed picture
  * that follows the colour, the texture and the decor and never the size; the table of codes under its fold with a size
  * filter; the selection in the page's address and the
  * language links (col, sur, cod; siz); the saved list (AFD.saved.toggle), the request band (AFD.enquiry.prefill), and

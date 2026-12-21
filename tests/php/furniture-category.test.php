@@ -1,6 +1,6 @@
 <?php
 /**
- * The bathroom furniture category's mapping (the plugin's inc/listing/families/furniture-category.php, D-209): its own
+ * The bathroom furniture category's mapping (the plugin's inc/listing/families/furniture-category.php, D-211): its own
  * records, the washbasins with a cabinet that are sanitary ware too, and nothing else of the sanitary category.
  */
 

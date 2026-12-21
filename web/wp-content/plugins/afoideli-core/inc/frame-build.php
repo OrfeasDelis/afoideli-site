@@ -384,7 +384,7 @@ final class Afoideli_Frame_Builder {
 				$library[] = $link;
 			}
 		}
-		// The v2 menu (D-131): its fold's word, its parts by place (D-209), its side links.
+		// The v2 menu (D-131): its fold's word, its parts by place (D-211), its side links.
 		$word = static function ( $entry ) use ( $lang ): array {
 			if ( is_array( $entry['label'] ?? null ) ) {
 				return array( 'text' => self::text( $entry['label'], $lang ) );

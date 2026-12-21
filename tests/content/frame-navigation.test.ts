@@ -78,7 +78,7 @@ describe("the frame's rules in navigation.json", () => {
     expect(FrameNavigationSchema.safeParse(frame({}, { side: [{ page: "cart", label: { el: "Καλάθι", en: "Cart" } }] })).success).toBe(false);
   });
 
-  it("holds each part of the menu to categories the taxonomy has, each in one part (D-209)", () => {
+  it("holds each part of the menu to categories the taxonomy has, each in one part (D-211)", () => {
     const part = (...categories: string[]) => ({ label: { el: "Μπάνιο", en: "Bathroom" }, categories });
     expect(problemsWith(frame({}, { groups: [part("tiles")] }))).toEqual([]);
     expect(problemsWith(frame({}, { groups: [part("tiles", "boats"), part("tiles")] })).map((item) => item.path)).toEqual(expect.arrayContaining(["frame.menu.groups[0].categories[1]"]));

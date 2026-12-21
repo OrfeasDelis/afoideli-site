@@ -77,7 +77,7 @@ export async function checkTileCategory(browser, base) {
       assert.ok(await page.locator(".td-error").isHidden());
       await page.unroute(/\/categories\/tiles\/page\/2\//);
     });
-    await step(`${width}: a decor's code finds its collection, with no save or board on the card (D-209)`, async () => {
+    await step(`${width}: a decor's code finds its collection, with no save or board on the card (D-211)`, async () => {
       await page.goto(base + "/categories/tiles/?q=787177", { waitUntil: "networkidle" });
       assert.deepEqual(await page.locator("#collections article").evaluateAll((all) => all.map((one) => one.dataset.id)), ["florim-sensiterre"]);
       assert.equal(await page.locator(".td-save, .td-board, #boards").count(), 0);

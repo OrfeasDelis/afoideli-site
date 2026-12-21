@@ -2,7 +2,7 @@
  * The sanitary category page and its sub-categories' pages (docs/design/pages/SANITARY_CATEGORY.md), after the tiles
  * category's sheet, whose header, sizes, tabs and cards the proposal reuses (inc/sanitary-category.php). It is the
  * approved proposal's sheet, docs/design/proposals/sanitary-category/proposal.css, with the header and the controls
- * drawn here (D-209); the bathroom furniture page uses it too.
+ * drawn here (D-211); the bathroom furniture page uses it too.
  */
 .sanitary { font-variant-numeric: tabular-nums; }
 .site-main:has(> .sanitary) { padding-top: var(--space-2); }
@@ -13,7 +13,7 @@
 .sanitary .tiles-head h1 { min-width: 0; }
 .sanitary .tiles-head h1 span { display: block; margin-top: var(--space-2); font-size: var(--t-card); letter-spacing: normal; color: var(--color-text-secondary); }
 
-/* The sub-categories, the views and the tools, as the tiles page draws its own (D-209). */
+/* The sub-categories, the views and the tools, as the tiles page draws its own (D-211). */
 .sanitary .tiles-looks {
   display: flex;
   gap: var(--space-5);

@@ -1,6 +1,6 @@
 # Tiles category page
 
-## Compacting (D-209)
+## Compacting (D-211)
 
 The page lists **collections only**. A tile product is part of its collection and is shown on that page: it has no tab,
 no list, no card, no board button and no result of its own here. Its name and its article codes are search keys of the

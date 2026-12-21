@@ -1,6 +1,6 @@
 # The frame
 
-## Compacting (D-209)
+## Compacting (D-211)
 
 **The menu goes by place.** Its categories stand in three parts, «Δάπεδα και τοίχοι», «Μπάνιο», «Κουζίνα και εξωτερικός χώρος»
 (`frame.menu.groups` of `content/site/navigation.json`), each category in one part. A category with no page yet waits in

@@ -310,7 +310,7 @@
   }
 }
 
-/* D-209. A colour family's dot beside its name, in every filter. */
+/* D-211. A colour family's dot beside its name, in every filter. */
 .ad-dot {
   display: inline-block;
   flex: none;

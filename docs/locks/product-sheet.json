@@ -4,7 +4,7 @@
   "state": "locked",
   "version": 9,
   "lockedOn": "2026-12-14",
-  "decision": "D-209",
+  "decision": "D-211",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -131,8 +131,8 @@
     ]
   },
   "pins": {
-    "docs/locks/product-sheet.md": "6464a1898ba1f413878852f3d2ec8cb18af9c0eff3d38054b79092c51a183da9",
-    "docs/design/pages/PRODUCT_SHEET.md": "bb6cdd263126970c23a5ed2e9090e339b374b03d0688926cfa881049bbd1c688",
+    "docs/locks/product-sheet.md": "db0038b5da3747b32edc122b812e835fb9db8d067a14470b8c137fc529efb07c",
+    "docs/design/pages/PRODUCT_SHEET.md": "fcb62a254fd854f97af39a56a6c14b3a924271ada8be7e6a989e900006448ca0",
     "web/wp-content/themes/afoideli/inc/product-sheet.php": "9bd16a151777db6c26ff8af4cf174e7256effd94e65667e4d6dc6db48de38bb0",
     "web/wp-content/themes/afoideli/views/product-sheet.php": "35d837b448baf918114443a2ef603e32640ca5a428f005e2ccee10516617c253",
     "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "971b587e8f29ffb1be5ee839c89cc96286a6fa612c8f8856b54a5f2b8e871906",
@@ -190,7 +190,7 @@
     {
       "version": 9,
       "date": "2026-12-22",
-      "decision": "D-209",
+      "decision": "D-211",
       "note": "quieter: no measuring lines, jump link, codes under swatches or underlines"
     }
   ]

@@ -1,6 +1,6 @@
 # Tile collection page
 
-## Compacting (D-209)
+## Compacting (D-211)
 
 **The choices lead, not the codes.** The configurator is a column of choices, Colour, Texture, Surface, Size, Thickness and
 Decor, beside one picture. Every size and code of the range is under a closed fold, «Όλα τα μεγέθη και οι κωδικοί».

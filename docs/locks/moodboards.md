@@ -43,7 +43,7 @@ owner approves one (D-143).
 
 ## 2. How the page is laid out
 
-**Compacting (D-209).** On a maker's page the add button is an icon on the photograph. "Compacting (D-209)" of `docs/design/pages/MOODBOARDS.md` holds the
+**Compacting (D-211).** On a maker's page the add button is an icon on the photograph. "Compacting (D-211)" of `docs/design/pages/MOODBOARDS.md` holds the
 rules, and governs any differences below.
 
 One template draws every page of this family: `inc/moodboards.php`, `views/moodboards.php`, `assets/css/moodboards.css`,

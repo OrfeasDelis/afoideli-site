@@ -868,7 +868,7 @@ function afoideli_tc_products( $record, $lang, $prefix ) {
 		$thickness = is_array( $product['formats'][0] ?? null ) ? afoideli_family_mm( $product['formats'][0]['thickness'] ?? null, $lang ) : '';
 		$type      = afoideli_family_text( $product['type'] ?? '', $lang );
 		// The decor's own photograph in each colour of the collection, by the colour's name: what the page's picture shows
-		// when a visitor tries the decor on the chosen colour (D-209).
+		// when a visitor tries the decor on the chosen colour (D-211).
 		$tones = array();
 		foreach ( is_array( $product['finishes'] ?? null ) ? $product['finishes'] : array() as $finish ) {
 			$photo = is_int( $finish['image'] ?? null ) ? ( $product['gallery'][ $finish['image'] ] ?? null ) : null;

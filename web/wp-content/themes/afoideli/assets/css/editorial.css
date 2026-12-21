@@ -350,10 +350,10 @@
   .ad-page .sp-vanity .sp-head { margin-bottom: var(--space-4); }
 }
 
-/* D-209: a piece's colour leads; its code is a quiet line, once. Its photograph carries no measures. */
+/* D-211: a piece's colour leads; its code is a quiet line, once. Its photograph carries no measures. */
 .ad-page .ps .ps-choice .ps-number { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ad-page .ps .ps-code-wrap .ps-code { font-size: var(--catalogue-detail); letter-spacing: normal; color: var(--catalogue-muted); }
-/* The quiet actions beside a page's main two read as links without a line under each (D-209). */
+/* The quiet actions beside a page's main two read as links without a line under each (D-211). */
 .ad-page main :is(.ps-panel, .tp-panel, .sp-info, .tp-line) :is(.mb-add, .ps-copy, .ad-arrowlink, .tp-compare, .tp-save) { background-image: none; }
 .ad-page main :is(.ps-panel, .tp-panel, .sp-info, .tp-line) :is(.mb-add, .ps-copy, .ad-arrowlink, .tp-compare, .tp-save):is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 5px; }
 .ad-page .ps .ps-caption .ad-link { text-decoration: none; background-image: none; }

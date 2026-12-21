@@ -4,7 +4,7 @@
   "state": "locked",
   "version": 11,
   "lockedOn": "2026-12-15",
-  "decision": "D-209",
+  "decision": "D-211",
   "specification": "docs/design/pages/SANITARY_CATEGORY.md",
   "records": null,
   "layout": {
@@ -93,14 +93,14 @@
     }
   },
   "pins": {
-    "docs/locks/sanitary-category.md": "7ababa634daa8a4b9cb1fc143f130f60599632f975751ca82780d06268fcc3f6",
-    "docs/design/pages/SANITARY_CATEGORY.md": "0333405de654ab524f5e3441d9e247af6a89f5646ced6af3e327e630cf012929",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-category.php": "f21855184400e6007b9e577805b2d37ac6258572338af0e2e0d76805cf7fd17d",
-    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "e2d7f01b861ed14899cc335216942a5fef8d897a73d80e8d08561975393343f9",
+    "docs/locks/sanitary-category.md": "833a7112eac6c4210bc81f316de9e77adc1c239ee4f35b78edd288e42ffbd165",
+    "docs/design/pages/SANITARY_CATEGORY.md": "44e03352490635b35db82e39959812efb6940cba2b8859df3bc6fe0c8bde591f",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-category.php": "421396000b73f171c1c1c7a3f337ce907d3e3fb5167450d2b8478088a08d5ccf",
+    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "42961b61cf1a3d85fb8a0473afc907866218af12c42a8bc49fee7c1811d853e6",
     "web/wp-content/themes/afoideli/views/sanitary-category.php": "dc99ae1884f27d87c0a7bd82417d40e8b66252c9a700b8d45cce98ac1d490e97",
     "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "aef0c19c8306063f4f5f19d6f48e24c58e3d7d090c16d788a7458febe96d1f52",
-    "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "fdc347857eccaa65609daeb84cece968330a26bd419f86cec0945f584cef368a",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "1548ee8c94e781dbf9824b85320a95ccefb5cb4377b455a1bb6bf2097f9ea722"
+    "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "c8712a68f85e557fd7967bc6e71b5471a9ed45e1bad74289ed27340fe62892b4",
+    "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "84aaef72ba6e7b0467022c794310cdefeec0024ff9f42ae4f2eece8599f9691b"
   },
   "history": [
     {
@@ -166,7 +166,7 @@
     {
       "version": 11,
       "date": "2026-12-22",
-      "decision": "D-209",
+      "decision": "D-211",
       "note": "one Type filter of general kinds, colour families, quieter cards; also draws furniture"
     }
   ]

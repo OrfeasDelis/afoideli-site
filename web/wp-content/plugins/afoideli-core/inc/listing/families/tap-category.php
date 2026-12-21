@@ -523,7 +523,7 @@ function afoideli_ltaps_project( string $kind, array $record, string $lang, arra
 	foreach ( $uses as $use ) {
 		$row['use'][] = array( $use, AFOIDELI_LTAPS_USES[ $use ][ 'en' === $lang ? 'en' : 'el' ], (string) ( $context['uses'][ $lang ][ $use ] ?? '' ) );
 	}
-	// The type and the finish are offered in their general families (D-209); the maker's words stay on the card and in
+	// The type and the finish are offered in their general families (D-211); the maker's words stay on the card and in
 	// what the search matches.
 	$type = trim( afoideli_listing_text( $record['type'] ?? '', $lang ) );
 	foreach ( afoideli_listing_tap_families( $record ) as $piece ) {

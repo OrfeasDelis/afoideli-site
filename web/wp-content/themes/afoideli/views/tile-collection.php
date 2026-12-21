@@ -283,7 +283,7 @@ if ( null !== $afoideli_tc_r ) :
 	<?php endif; ?>
 			</div>
 	<?php
-	// The choices below the colour (D-209): the surface, the size, the thickness and the decor. Each is a list of plain
+	// The choices below the colour (D-211): the surface, the size, the thickness and the decor. Each is a list of plain
 	// choices the script narrows to the chosen colour; the codes stay in the table under the page's fold.
 	$afoideli_tc_gauges = array();
 	foreach ( $afoideli_tc_r['tables'] as $afoideli_tc_t ) {

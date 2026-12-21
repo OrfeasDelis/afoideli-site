@@ -132,7 +132,7 @@ export async function checkPhone(page, base, lang) {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await go("/categories/tiles/");
   assert.equal(await button.count(), 0);
-  // One list of collections, with no Save plus (D-209). The decors' plus is on their collection's page.
+  // One list of collections, with no Save plus (D-211). The decors' plus is on their collection's page.
   assert.equal(await page.locator(".td-save, [data-kind]").count(), 0);
   await go("/collections/florim-sensiterre/");
   const card = page.locator("#products .ad-savebtn:visible").first();

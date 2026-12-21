@@ -50,7 +50,7 @@ export async function checkSharedFilters(page, base) {
   await page.locator("#by-collection").click();
   await page.waitForFunction(() => location.hash.includes("view=collection"));
   await page.locator("#by-product").click();
-  // The tiles category speaks GET since v2 (D-185): a shared address is the selection. One list of collections (D-209).
+  // The tiles category speaks GET since v2 (D-185): a shared address is the selection. One list of collections (D-211).
   await page.goto(base + "/en/categories/tiles/?colour=White&view=products", { waitUntil: "domcontentloaded" });
   assert.equal(await page.locator('.td-tags a[aria-label="Remove · White"]').count(), 1);
   assert.equal(await page.locator('[data-kind="products"], .td-product').count(), 0);

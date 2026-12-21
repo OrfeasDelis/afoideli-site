@@ -643,7 +643,7 @@ html:has(.board-dialog[open]) { overflow: hidden; }
 }
 
 /* ------------------------------------------------------------------------------------------------------------------
-   D-209: the choices lead, the codes wait under a fold. One picture in one frame: the colour, the texture and the decor
+   D-211: the choices lead, the codes wait under a fold. One picture in one frame: the colour, the texture and the decor
    change what it shows; a size never changes its shape.
    ------------------------------------------------------------------------------------------------------------------ */
 .tc .tc-range.is-ready .tc-material { display: block; }
@@ -714,7 +714,7 @@ html:has(.board-dialog[open]) { overflow: hidden; }
 .tc .tc-matrix label:has(:focus-visible) { outline: var(--border-strong) solid var(--color-focus-ring); outline-offset: -2px; }
 .tc .tc-matrix .tc-rownote { display: block; font-weight: var(--weight-regular); }
 
-/* Links of the page's furniture read as links by place, not by a line under each (D-209). */
+/* Links of the page's furniture read as links by place, not by a line under each (D-211). */
 .tc .tc-index a, .tc .tc-floor, .tc .tc-shown-link { text-decoration: none; }
 .tc :is(.tc-index a, .tc-floor, .tc-shown-link):is(:hover, :focus-visible) { text-decoration: underline; }
 @media (max-width: 760px) {

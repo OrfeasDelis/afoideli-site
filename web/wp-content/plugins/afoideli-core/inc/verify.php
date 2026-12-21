@@ -44,7 +44,7 @@ final class Afoideli_Verifier {
 	private $carried     = array(); // Post id: the brand and category terms it carries.
 	private $retired     = array(); // Retired records: type and id.
 	private $filed       = array(); // Collection id: its category.
-	private $nested      = array(); // Products the search finds through their collection only (D-209).
+	private $nested      = array(); // Products the search finds through their collection only (D-211).
 	private $suffixed    = 0;
 
 	public function __construct( Afoideli_Importer $importer, string $dir, string $stage ) {

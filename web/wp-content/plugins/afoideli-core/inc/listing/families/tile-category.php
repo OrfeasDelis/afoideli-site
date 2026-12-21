@@ -3,7 +3,7 @@
  * The listing mapping of the tiles category (docs/locks/tile-category.md, docs/design/pages/TILE_CATEGORY.md): what a
  * tile collection's record gives its card, its search keys, its look and its filters (D-093 to D-099, D-103). The page
  * lists collections only: a tile product is part of its collection and is shown on that page, and its name and codes
- * find the collection (D-209). The filters offer general families of colour, surface and size, not each maker's words.
+ * find the collection (D-211). The filters offer general families of colour, surface and size, not each maker's words.
  *
  * The filters keep what a record documents together: a row is one surface with one size and the colours of the codes of
  * that row. Within a group any chosen value will do; across groups one row must hold them all, so a colour that exists
@@ -181,7 +181,7 @@ function afoideli_ltiles_code_token( string $key ): string {
 }
 
 /**
- * A size as the filter offers it: its family (D-209); null where it is not a format in centimetres.
+ * A size as the filter offers it: its family (D-211); null where it is not a format in centimetres.
  *
  * @param array|null $size afoideli_ltiles_size().
  * @param string     $lang "el" or "en".
@@ -192,7 +192,7 @@ function afoideli_ltiles_size_choice( ?array $size, string $lang ): ?array {
 }
 
 /**
- * The evidence of a collection, every colour, surface and size in its general family (D-209): one group for each surface and size its format tables document, with the base colours
+ * The evidence of a collection, every colour, surface and size in its general family (D-211): one group for each surface and size its format tables document, with the base colours
  * of the codes of that row (`colours[].base`, else `name`); the colours no row names, together, with no surface and no
  * size; each surface with no row, alone; and, where the record has no row at all, each size its key facts list, alone.
  *
@@ -213,7 +213,7 @@ function afoideli_ltiles_collection_rows( array $record, string $lang, array $gr
 			continue;
 		}
 		$bases[ $colour['id'] ] = $base;
-		// The filter offers the colour's family (D-209); the maker's name stays with the article's code.
+		// The filter offers the colour's family (D-211); the maker's name stays with the article's code.
 		$shade = afoideli_listing_group( AFOIDELI_LISTING_COLOURS, afoideli_listing_colour_family( $colour['swatch'] ?? null, null !== ( $colour['base'] ?? null ) ? $colour['base'] : ( $colour['name'] ?? '' ) ), $lang );
 		if ( null !== $shade ) {
 			$shades[ $colour['id'] ] = array( $shade[0], $shade[1] );
@@ -315,7 +315,7 @@ function afoideli_ltiles_product_category( array $record, array $context ): stri
 /**
  * What every projection needs of the whole catalogue, read once: each maker's name; the tile collections; what each
  * collection's card is also found by, the names and exact article codes of its own products, which have no card here
- * (D-209); and the Greek the records give an English surface, from every surface the Greek pages' tile products print
+ * (D-211); and the Greek the records give an English surface, from every surface the Greek pages' tile products print
  * in both languages (a finish's `group`, the key facts «Surface» and «Finish»), the most frequent winning.
  *
  * @param object $source The builder's source: records(), published(), langs().
@@ -529,7 +529,7 @@ return array(
 	'kinds'     => array(
 		'collection' => 'collection',
 	),
-	// The groups of the filter sheet, in their order, each of general families (D-209: groups.php). A group is offered
+	// The groups of the filter sheet, in their order, each of general families (D-211: groups.php). A group is offered
 	// where a page has at least two of its values.
 	'facets'    => array(
 		'maker'   => array(

@@ -4,7 +4,7 @@
  * /en/categories/tiles/, and one page for each look of the category that has a collection, /categories/tiles/<look>/,
  * drawn from the listing tables of the collections whose category is tiles. Every tile collection the plugin holds is
  * on it. A decor, a mosaic or a trim is part of its collection: it is shown on the collection's page and has no list
- * of its own (D-209). A look added to content/taxonomy/categories.json gets its page with its first
+ * of its own (D-211). A look added to content/taxonomy/categories.json gets its page with its first
  * collection.
  *
  * How it joins the theme: on the shared base (inc/family.php, D-115). The base asks afoideli_tiles_route() for the
@@ -244,7 +244,7 @@ afoideli_family_register(
 );
 
 /**
- * The tiles category had a second list, of its products, until D-209: an address of it leads to the collections.
+ * The tiles category had a second list, of its products, until D-211: an address of it leads to the collections.
  */
 function afoideli_tiles_old_products() {
 	$request = afoideli_current_request();

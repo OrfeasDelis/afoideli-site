@@ -24,7 +24,7 @@ export default async function search({ check, wp, importAll, read, write, get, d
   for (const [kind, folder] of Object.entries(KINDS)) {
     for (const file of readdirSync(join(dir, folder)).filter((f) => f.endsWith(".json"))) {
       const record = read(`${folder}/${file}`);
-      // A tile product is no result: its name finds its collection (D-209), so the job asks for the collection.
+      // A tile product is no result: its name finds its collection (D-211), so the job asks for the collection.
       const set = kind === "product" && record.collection ? read(`collections/${record.collection}.json`) : null;
       if (set && (record.category ?? set.category) === "tiles") {
         for (const lang of ["el", "en"]) jobs.push({ kind: "collection", lang, name: text(record.name, lang), href: `${lang === "en" ? "/en" : ""}/collections/${set.slug}` });

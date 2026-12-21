@@ -107,7 +107,7 @@ this family also:
 
 ## 2. How the page is laid out
 
-**Compacting (D-209).** No measuring lines, no jump link, no code under each swatch, no underlined secondary action. "Compacting (D-209)" of `docs/design/pages/PRODUCT_SHEET.md` holds the
+**Compacting (D-211).** No measuring lines, no jump link, no code under each swatch, no underlined secondary action. "Compacting (D-211)" of `docs/design/pages/PRODUCT_SHEET.md` holds the
 rules, and governs any differences below.
 
 **Product choices (D-125).** Publish individual tiles, mosaics and decors. Exclude steps, corners, skirtings and shaped edge pieces at

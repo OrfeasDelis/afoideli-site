@@ -1,6 +1,6 @@
 # The sanitary category page
 
-## Compacting (D-209)
+## Compacting (D-211)
 
 **One Type filter** takes the place of Type, Kind and Mounting: wall-hung or floor-standing WCs, wall-hung or
 floor-standing bidets, wall-hung, countertop, inset or freestanding washbasins, washbasins with cabinet, bathtubs, seats

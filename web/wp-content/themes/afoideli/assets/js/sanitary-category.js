@@ -76,7 +76,7 @@
       save.setAttribute("aria-label", save.getAttribute("aria-label") + " · " + name);
       save.setAttribute("aria-describedby", "brand-" + id);
       one(".ad-card__media", node).append(save);
-      // Of several finishes in the chosen family the visitor chose none: the plus saves the model (D-209).
+      // Of several finishes in the chosen family the visitor chose none: the plus saves the model (D-211).
       const finish = node.dataset.finish;
       const item = { id, kind: "model", name, brand, href: finish ? sitePath(link) : sitePath(link).split("?")[0] };
       if (img) item.image = img.src;

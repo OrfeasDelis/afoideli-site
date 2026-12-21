@@ -47,7 +47,7 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
       const dialog = between(html, '<dialog id="menu-panel"', "</dialog>");
       const placed = navigation.frame.menu.groups.flatMap((group) => group.categories).filter((id) => taxonomy.some((c) => c.id === id));
       const rows = [...dialog.matchAll(/<div class="fm-row"><a class="fm-cat" href="[^"]*\/categories\/([a-z-]+)\/?">/g)].map((match) => match[1]);
-      check(`${address}: the menu is a dialog in the first HTML, its categories in the order of its three parts (D-209)`, dialog !== "" && JSON.stringify(rows) === JSON.stringify(placed.filter((id) => rows.includes(id))) && rows.length > 0, rows.join(","));
+      check(`${address}: the menu is a dialog in the first HTML, its categories in the order of its three parts (D-211)`, dialog !== "" && JSON.stringify(rows) === JSON.stringify(placed.filter((id) => rows.includes(id))) && rows.length > 0, rows.join(","));
       const named = [...dialog.matchAll(/\/categories\/([a-z-]+)\/?"|category=([a-z-]+)#enquiry/g)].map((match) => match[1] ?? match[2]);
       check(`${address}: the menu reaches every category, by its page or its enquiry`, order.every((id) => named.includes(id)), order.filter((id) => !named.includes(id)).join(","));
       check(`${address}: the menu's parts are headed as navigation.json names them, with no tab`, navigation.frame.menu.groups.every((group) => dialog.includes(group.label[lang])) && !/role="tab"/.test(dialog));

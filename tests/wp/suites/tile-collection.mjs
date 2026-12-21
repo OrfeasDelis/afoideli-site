@@ -38,7 +38,7 @@ export default async function tileCollection({ ROOT, check, read, get, lastMetri
     check(`${lang}: the surfaces are a choice, the six of the record`, count(range, /<input type="radio" name="surface"/g) === pilot.surfaces.length);
     check(`${lang}: the colour heading follows the choice, the range heading is visually hidden`,
       /<h2 class="ad-sr" id="range-title">/.test(range) && /<h3 class="type-h2" id="tone-title">Sabbia<\/h3>/.test(range));
-    check(`${lang}: every code is under one closed fold, after the choices (D-209)`, /<details class="tc-codes[^"]*"(?![^>]*\bopen\b)[^>]*>/.test(range) && range.indexOf("tc-codes") > range.indexOf('id="sizes"') && range.indexOf("tc-codes") < range.indexOf('name="article"'));
+    check(`${lang}: every code is under one closed fold, after the choices (D-211)`, /<details class="tc-codes[^"]*"(?![^>]*\bopen\b)[^>]*>/.test(range) && range.indexOf("tc-codes") > range.indexOf('id="sizes"') && range.indexOf("tc-codes") < range.indexOf('name="article"'));
     check(`${lang}: the size is a choice of its own`, /<fieldset[^>]*id="sizes"/.test(range));
     check(`${lang}: one picture, not drawn to size, and its board action, with its dialog`,
       !/view-modes|tc-compare/.test(range) && /<a class="tc-sample"[^>]*>\s*<span class="cutout"><img/.test(range) && /class="board-open"/.test(range) && /<dialog class="board-dialog"/.test(range));

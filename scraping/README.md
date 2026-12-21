@@ -198,7 +198,7 @@ id> <folder>` (`docs/design/pages/TAP_PRODUCT.md`, "The pilot's ten finish photo
 ## After every collection: the coverage report
 
 After new pictures are in the picture store, run `npm run colours`: it measures the new colour samples and files each
-under its general colour for the filters (D-209). Commit the file it writes.
+under its general colour for the filters (D-211). Commit the file it writes.
 
 For every category, after the digest of a new collection or a refresh (D-091):
 

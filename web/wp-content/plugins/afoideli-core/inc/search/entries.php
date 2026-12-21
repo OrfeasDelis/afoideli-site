@@ -9,7 +9,7 @@
  * - a brand: its name; its summary as the line; no extra words;
  * - a collection: its name; its brand as the line; its summary, its category, its sub-category and, for tiles, the names
  *   of its decors and pieces as extra words;
- * - a product, but not a tile product, which is part of its collection and is found there (D-209): its name (its code); its brand and its type as the line; its collection's name, its summary, its
+ * - a product, but not a tile product, which is part of its collection and is found there (D-211): its name (its code); its brand and its type as the line; its collection's name, its summary, its
  *   category, its sub-categories and the names of the finishes its record documents as extra words.
  * Each also carries the few values its result card prints (`card`), so that a results page reads no record.
  */
@@ -64,7 +64,7 @@ function afoideli_search_image( $image, string $lang ): ?array {
 }
 
 /**
- * Whether a product is found through its collection only and is no result of its own: a tile product (D-209).
+ * Whether a product is found through its collection only and is no result of its own: a tile product (D-211).
  *
  * @param array $product A product record.
  * @param mixed $parent  Its collection's category, or null.

@@ -7,7 +7,7 @@
  * them once and the page reads a bounded slice (D-103, D-107).
  *
  * The filters are card-wide, as the approved script compared them: within a group any chosen value, across groups one
- * product must hold them all. A product's rows are one for each family of colour its finishes hold (D-209), and every
+ * product must hold them all. A product's rows are one for each family of colour its finishes hold (D-211), and every
  * row holds all its other values: maker, collection and kinds of piece.
  * So one row holds a finish together with everything else of the card, which is the card-wide rule, and the rows keep
  * the order of the record's finishes for the swatches a selection shows. A product with no finish has one row. A
@@ -125,7 +125,7 @@ function afoideli_lsan_finishes( array $record ): array {
 }
 
 /**
- * A finish as the filter offers it: the family of its colour (D-209), or null where neither its sample nor its name
+ * A finish as the filter offers it: the family of its colour (D-211), or null where neither its sample nor its name
  * says one.
  *
  * @param array  $finish A finish of a record.
@@ -538,7 +538,7 @@ return array(
 	// A collection is matched through its products: it shows while one of its products on the page matches.
 	'through'   => array( 'collection' => 'product' ),
 	// The groups of the filters, as the page shows them: Type and Colour above the cards, Maker and Collection beside
-	// them, each of general families (D-209: groups.php). A group is offered where a page has at least two of its
+	// them, each of general families (D-211: groups.php). A group is offered where a page has at least two of its
 	// values. Each shows the number of products that hold a choice under the other groups' selection.
 	'facets'    => array(
 		'line'   => array(

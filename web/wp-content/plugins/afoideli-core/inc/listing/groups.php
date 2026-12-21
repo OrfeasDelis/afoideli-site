@@ -1,6 +1,6 @@
 <?php
 /**
- * The general families the category filters offer in place of every name a maker prints (D-209): a colour («Burgundy»
+ * The general families the category filters offer in place of every name a maker prints (D-211): a colour («Burgundy»
  * is red, «Emerald» is green), a tap's metal, and a kind of sanitary, furniture or tap piece («Κρεμαστή λεκάνη»). A
  * listing mapping puts a record's value in its family at import; the maker's own words stay on the collection's and the
  * product's pages and in what the search matches.

@@ -1,5 +1,5 @@
 // node tests/browser/tile-configurator.mjs http://localhost:8090
-// The tile collection's choices (docs/design/pages/TILE_COLLECTION.md, "Compacting (D-209)"), at 390 and 1440 px: a size
+// The tile collection's choices (docs/design/pages/TILE_COLLECTION.md, "Compacting (D-211)"), at 390 and 1440 px: a size
 // never changes the picture or its frame; a colour, a texture and a decor do; the codes stay under a closed fold.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";

@@ -114,7 +114,7 @@ return array(
 		afd_same( 2, $card['card']['options'] );
 		afd_same( 'fx-taps-linea', $card['set'] );
 	},
-	'the filters offer general types and metals, each once (D-209)' => static function () use ( $project, $mixer, $values ) {
+	'the filters offer general types and metals, each once (D-211)' => static function () use ( $project, $mixer, $values ) {
 		$mixer['keyFacts'][] = array( 'label' => 'Mounting', 'value' => array( 'el' => 'Επίτοιχη', 'en' => 'Wall-mount' ) );
 		$mixer['finishes'][0]['status'] = 'documented';
 		$mixer['finishes'][1]['status'] = 'unavailable';

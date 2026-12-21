@@ -38,7 +38,7 @@ export function checkFrame(content: ContentSet): Problem[] {
   }
   (frame.menu.featured ?? []).forEach((id, index) => category(["menu", "featured", index], id));
   once(["menu", "featured"], frame.menu.featured ?? []);
-  // The menu's parts (D-209): each category of the taxonomy, in one part.
+  // The menu's parts (D-211): each category of the taxonomy, in one part.
   (frame.menu.groups ?? []).forEach((group, at) => group.categories.forEach((id, index) => category(["menu", "groups", at, "categories", index], id)));
   once(["menu", "groups"], (frame.menu.groups ?? []).flatMap((group) => group.categories));
   return problems;

@@ -37,7 +37,7 @@ export default async function sanitaryCategory({ check, wp, importAll, read, wri
     const named = (word) => types.group.choices.find((choice) => choice.text === word)?.id ?? 0;
     const hung = named(lang === "en" ? "Wall-hung WCs" : "Κρεμαστές λεκάνες");
     const floor = named(lang === "en" ? "Floor-standing WCs" : "Επιδαπέδιες λεκάνες");
-    check(`${lang}: Type offers at most 12 general kinds, and no kind or mounting filter stands beside it (D-209)`, types.group.total <= 12 && !/data-group="(?:kind|mount)"/.test(page.html), String(types.group.total));
+    check(`${lang}: Type offers at most 12 general kinds, and no kind or mounting filter stands beside it (D-211)`, types.group.total <= 12 && !/data-group="(?:kind|mount)"/.test(page.html), String(types.group.total));
     const both = await api(family, { lang, views: "product", line: `${floor},${hung}`, q: "onda" });
     check(`${lang}: a wall-hung WC is found by floor-standing or wall-hung WCs`, hung > 0 && floor > 0 && both.totals?.product === 1, JSON.stringify(both.totals));
     const notFloor = await api(family, { lang, views: "product", line: floor, q: "onda" });
@@ -58,7 +58,7 @@ export default async function sanitaryCategory({ check, wp, importAll, read, wri
   check("a changed product is the one record updated", /Success: 0 created, 1 updated/.test(third.out), third.out.slice(-300));
   const finishes = await api(family, { lang: "en", sub: "wc", group: "finish" });
   const verde = finishes.group.choices.find((choice) => choice.text === "Green");
-  check("the new finish is offered by its colour, with the family's dot (D-209)", verde?.sample === "#4f7a5b" && finishes.group.total <= 13, JSON.stringify(verde));
+  check("the new finish is offered by its colour, with the family's dot (D-211)", verde?.sample === "#4f7a5b" && finishes.group.total <= 13, JSON.stringify(verde));
   const byFinish = await api(family, { lang: "en", sub: "wc", views: "collection,product", finish: verde?.id ?? 0, q: "onda" });
   check("the finish finds the product, and shows its swatch on the product and on its collection", byFinish.totals?.product === 1 && /zz-test-sani-onda-wc/.test(byFinish.views.product.html) && /swatches picked[^>]*><picture class="tone"><img src="[^"]*verde-swatch\.webp/.test(byFinish.views.product.html) && /verde-swatch\.webp/.test(byFinish.views.collection.html), JSON.stringify(byFinish.totals));
   check("its card shows the new photograph", /zz-test\/onda-verde\.webp/.test(byFinish.views.product.html));
@@ -118,7 +118,7 @@ export default async function sanitaryCategory({ check, wp, importAll, read, wri
     check(`${path}: at most one batch of each list`, ids(page.html, "collections").length <= budgets.batch && ids(page.html, "products").length <= budgets.batch);
   }
 
-  // ------------------------------------------------- the bathroom furniture category, by the same template (D-209)
+  // ------------------------------------------------- the bathroom furniture category, by the same template (D-211)
   const furniture = manifest("furniture");
   for (const lang of ["el", "en"]) {
     const path = `${lang === "en" ? "/en" : ""}/categories/furniture/`;

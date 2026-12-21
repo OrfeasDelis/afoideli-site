@@ -36,7 +36,7 @@ const AFOIDELI_SANITARY_FAMILY = 'sanitary-category';
 /** The category this family draws: an id of content/taxonomy/categories.json, not a record. */
 const AFOIDELI_SANITARY_CATEGORY = 'sanitary';
 
-/** The bathroom furniture category's page is the same page of another category (D-209): its family and its category. */
+/** The bathroom furniture category's page is the same page of another category (D-211): its family and its category. */
 const AFOIDELI_FURNITURE_FAMILY   = 'furniture-category';
 const AFOIDELI_FURNITURE_CATEGORY = 'furniture';
 
@@ -339,7 +339,7 @@ function afoideli_sanitary_card_title( $name, $type, $collection, $lang ) {
 }
 
 /**
- * What a card opens when one colour family is chosen (D-209): the product's first finish of that family, or the
+ * What a card opens when one colour family is chosen (D-211): the product's first finish of that family, or the
  * collection at the one finish it holds of it. `name` is that finish's own name where the product has a single one: only
  * then is it a selection the visitor made, which the plus may save. A piece of several parts opens at the one part.
  *
@@ -416,7 +416,7 @@ function afoideli_sanitary_dress( $cards, $kind, $lang, $list, $filters = array(
 				$card['name'] = $title;
 				$card['type'] = '';
 			}
-			// The card names the piece and its size; its code is on its own page and in what the search matches (D-209).
+			// The card names the piece and its size; its code is on its own page and in what the search matches (D-211).
 			$facts         = explode( ' · ', $card['facts'] );
 			$card['facts'] = implode( ' · ', array_map( 'afoideli_sancol_size', array_filter( $facts, static fn( $fact ) => (bool) preg_match( '/\d\s*(?:x|×|cm|mm)/iu', $fact ) ) ) );
 			$card['strip'] = array_values( array_filter( array_map( 'afoideli_family_media', (array) $card['strip'] ), 'strlen' ) );

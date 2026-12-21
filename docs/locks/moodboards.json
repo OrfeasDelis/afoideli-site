@@ -4,7 +4,7 @@
   "state": "locked",
   "version": 5,
   "lockedOn": "2026-12-20",
-  "decision": "D-209",
+  "decision": "D-211",
   "specification": "docs/design/pages/MOODBOARDS.md",
   "records": null,
   "layout": {
@@ -50,8 +50,8 @@
     ]
   },
   "pins": {
-    "docs/locks/moodboards.md": "5c8660ad65e39d4a5c730a800f92231701fc2e22a2bb4473b8ba56e3e701dcbb",
-    "docs/design/pages/MOODBOARDS.md": "4e4f80da8d55c4e57a983faea44f7a04d2280c95d46b98fe5d5294c0d3159450",
+    "docs/locks/moodboards.md": "6c06f6f7054628e0c30216cbc7c42a7e10dfd6ea9620762ef77550a10338d4c4",
+    "docs/design/pages/MOODBOARDS.md": "71b015c955fabf288dba39b2c458dd6b4625cd21f7db85d0f66f6046302b0abe",
     "web/wp-content/plugins/afoideli-core/inc/moodboards/derive.php": "dac00910399039ca6fb84d999df5d6ba83f4176ccc5003f07bb2859a995c90df",
     "web/wp-content/plugins/afoideli-core/inc/moodboards.php": "dee1a4c990ebf35df43a8d8aa710c122f48503a9bcb48b2079c8e6291eedd3fa",
     "web/wp-content/themes/afoideli/inc/moodboards.php": "d57f5b3f5f129760c380b52ac9882c3bc4ebda953eeff363201a7fc5e8cccf0c",
@@ -61,7 +61,7 @@
     "web/wp-content/themes/afoideli/assets/js/moodboards-store.js": "2948ee7ac5a2a455037216dee8832bc8d6ae7fd2b586eb88ad03366bc6a5efc2",
     "web/wp-content/plugins/afoideli-core/inc/moodboards/selection.php": "2ee7997b1832f21212af2909825b716790b665fa8802d8a209ddf24d1fdf6255",
     "web/wp-content/themes/afoideli/assets/js/moodboards-add.js": "caa5658ce9c7807ae3c9f7d41e84c07e3a3b8af1f4fbbf7ae1bac0ef0f5608b3",
-    "web/wp-content/themes/afoideli/assets/css/moodboards-add.css": "da5a29896007c0ae98f7c0a8075233542ab0919a92cb4de56427796f945b96d3"
+    "web/wp-content/themes/afoideli/assets/css/moodboards-add.css": "c7fef042775de606e42efa942d5c5fd2cdc9dce85865276099455fa4ba2144cb"
   },
   "history": [
     {
@@ -91,7 +91,7 @@
     {
       "version": 5,
       "date": "2026-12-22",
-      "decision": "D-209",
+      "decision": "D-211",
       "note": "the add button on a maker page is an icon"
     }
   ]

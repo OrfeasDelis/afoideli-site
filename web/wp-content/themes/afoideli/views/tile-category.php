@@ -3,7 +3,7 @@
  * The main element of the tiles category page and of each look's page, v2 (docs/design/pages/TILE_CATEGORY.md,
  * "v2 (D-185)"), printed from its model (afoideli_tiles_model() in inc/tile-category.php). The structure, class names
  * and data attributes are those of the approved proposal (docs/design/proposals/tile-category/), with one list, the
- * collections (D-209); every text and number comes from the listing tables, every interface word from
+ * collections (D-211); every text and number comes from the listing tables, every interface word from
  * afoideli_tiles_labels().
  *
  * Without script the page is complete: the looks, the filters and their chooser, the query, the paging and

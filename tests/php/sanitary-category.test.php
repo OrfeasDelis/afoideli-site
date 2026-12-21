@@ -89,10 +89,10 @@ return array(
 	'the mapping is valid and matches a collection through its products' => static function () use ( $definition ) {
 		afd_same( array(), afoideli_listing_definition_problems( $definition ) );
 		afd_same( array( 'collection' => 'product' ), $definition['through'] );
-		afd_same( array( 'line', 'finish', 'maker', 'set' ), array_keys( $definition['facets'] ), 'one Type filter, no separate kind and mounting (D-209)' );
+		afd_same( array( 'line', 'finish', 'maker', 'set' ), array_keys( $definition['facets'] ), 'one Type filter, no separate kind and mounting (D-211)' );
 		afd_same( array_keys( AFOIDELI_LISTING_PIECES['sanitary'] ), $definition['facets']['line']['values'] );
 	},
-	'the general type is on every row of the card, with the colour of each row (D-209)' => static function () use ( $definition, $context, $wc ) {
+	'the general type is on every row of the card, with the colour of each row (D-211)' => static function () use ( $definition, $context, $wc ) {
 		$card = call_user_func( $definition['project'], 'product', $wc, 'el', $context( array( $wc ) ) );
 		afd_same( 2, count( $card['rows'] ), 'one row for each finish' );
 		foreach ( $card['rows'] as $row ) {

@@ -116,7 +116,7 @@ return array(
 		afd_true( str_contains( $entry['hay'], 'μπαταριεσ' ), 'its category is among its words' );
 		afd_same( array( false, '/media/fx/linea.webp', 'Εικόνα' ), array( isset( $entry['card']['products'] ), $entry['card']['image']['src'], $entry['card']['image']['alt'] ) );
 	},
-	'a tile product has no entry: its name finds its collection (D-209)'     => function () use ( $afd_product, $afd_collection, $afd_context ) {
+	'a tile product has no entry: its name finds its collection (D-211)'     => function () use ( $afd_product, $afd_collection, $afd_context ) {
 		$afd_product['category'] = 'tiles';
 		afd_same( null, afoideli_search_entry( 'product', $afd_product, 'el', $afd_context ) );
 		$afd_context['pieces'] = array( 'fx-linea' => array( 'el' => array( 'Κρύσταλλο' => true ) ) );

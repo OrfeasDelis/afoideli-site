@@ -78,7 +78,7 @@ export async function checkSelectionFlow(page, prefix) {
   await page.goto(prefix + "/collections/ceramica-sant-agostino-lunaris/", { waitUntil: "domcontentloaded" });
   const range = page.locator(".tc-range.is-ready");
   await range.locator('.finish-picker label:has(input[name="surface"][value="kry"])').click();
-  // Every code is under a closed fold (D-209).
+  // Every code is under a closed fold (D-211).
   await range.locator(".tc-codes > summary").click();
   await range.locator('label:has(input[name="article"][value="CSALUNWK12"])').click();
   const sample = await range.locator(".tc-slab:has(input:checked) img").evaluate(img => img.src);

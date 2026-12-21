@@ -8,7 +8,7 @@
  *
  * Changes from the proposal, each listed for the owner: the words it repeats are the page's (the root's data
  * attributes and the markup); a failed request keeps what the page shows and its retry link tries the same request
- * again; the products' list, its saves and its boards are gone (D-209): a piece is saved and placed from its
+ * again; the products' list, its saves and its boards are gone (D-211): a piece is saved and placed from its
  * collection's page or its own.
  */
 (() => {

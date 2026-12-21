@@ -20,6 +20,7 @@
     "media:widths": "node scripts/media-widths.ts",
     "moodboards:check": "php scripts/moodboards-check.php",
     "preview": "node scripts/preview.mjs",
+    "site": "bash scripts/site.sh",
     "schemas:export": "node scripts/export-schemas.ts",
     "scraping:schemas": "node scraping/schemas/build.mjs",
     "scraping:validate": "node scraping/schemas/validate.mjs",
