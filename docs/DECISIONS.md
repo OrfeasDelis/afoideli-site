@@ -9,18 +9,25 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
-## D-207 · 2026-12-21 · The preview of `main` shows the five new collection families
+## D-207 · 2026-12-21 · `main` is the website, and the live site can be seen on demand
 
 **Decided by the owner.** After the five new collection templates were locked (D-202 to D-206) he asked: "can we deploy
-all these designs on our main site so gpt can preview it for me locally?"
+all these designs on our main site so gpt can preview it for me locally?", then: "i want whatever we designed to be
+the main website and final pages (of course we can change them later). But when I ask you or gpt to preview the
+"live" currently designed website I want to be able to preview it somehow".
 
-1. **There is no site to deploy to yet** (open question 2: no host). The site of `main` that anyone can open is the
-   Playground preview of `docs/runbook.md`, "Preview in the browser", built from `blueprint.json`.
-2. **`blueprint.json` imports the five pilots** after the collections it already held: `euval-matheria`,
-   `original-parquet-impregnati`, `mutina-emisferi`, `scavolini-poetica` and `tubes-terre`. Every built family of
-   `main` then has a page in the preview. It opens a little later than before (five more imports).
-3. **`AGENTS.md` is not changed by this entry.** A designer still starts from `npm run preview`, which shows the pack and
-   not the built families; how a designer sees a built page locally is his to decide separately.
+1. **`main` is the website.** Every family merged there, from its merged design, is the site's final page until he
+   decides a change. There is no host to deploy to yet (open question 2), so "the live site" means `main` as built.
+2. **Two ways to see it, for him, Claude and the designers:**
+   - **The preview link of `main`** (`docs/runbook.md`, "Preview in the browser"), nothing to install. `blueprint.json`
+     now also imports the five pilots of the new families: `euval-matheria`, `original-parquet-impregnati`,
+     `mutina-emisferi`, `scavolini-poetica` and `tubes-terre`.
+   - **`npm run site`**: the whole catalogue of a checkout as a WordPress on the computer, at `http://localhost:8088/`
+     (`scripts/site.sh`, on `tests/v2/sqlite-site.sh`). Not run by the session that wrote it (no WP-CLI, no
+     wordpress.org on its machine).
+3. **`AGENTS.md`, on his instruction**, tells a designer both ways under step 6, "The site as built", and that a
+   designer looks at the built site and does not change it. `CLAUDE.md` gains "The live site" and the command.
+   `npm run preview` is unchanged: it still shows the pages not built yet and the proposals.
 
 ## D-206 · 2026-12-21 · The radiator collection is approved as built, and its lock pinned
 

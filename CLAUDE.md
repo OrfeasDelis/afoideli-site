@@ -141,6 +141,8 @@ npm run digest                 turn a collected collection into records (see scr
 npm run media:pull             fetch the pictures of the list from the picture store (--dry-run lists what is missing)
 npm run media:upload           send the pictures of the list the store lacks to it (a dry run; --apply uploads, D-026)
 npm run preview                the theme's pack pages and the proposals at http://localhost:3205, without WordPress
+npm run site                   the whole site of this checkout as a WordPress at http://localhost:8088 (D-207);
+                               needs PHP 8 with pdo_sqlite and WP-CLI; rebuilt from the checkout on every run
 
 wp afd setup                   the records table, Greek and English in Polylang, permalinks
 wp afd import --dry-run        what an import would create, update and skip
@@ -155,6 +157,12 @@ wp afd listing build           build the listing tables (import and retire do it
 ```
 
 With DDEV the WordPress commands are `ddev wp afd …`. `docs/runbook.md` has the steps for a new machine.
+
+## The live site
+
+`main` is the website: what is merged there is the site, and each family stays changeable by a new decision. Until a
+host exists (open question 2), "preview the live site" means `main` as built: `npm run site` on `main`, or the preview
+link of `main` (`docs/runbook.md`, "Preview in the browser"). Give the owner the link; say which commit it shows.
 
 ## Working rules
 

@@ -96,6 +96,18 @@ Greek pilot in 64 seconds and the English one, typed in the preview's bar, in 70
 
 In Local, as before: zip the folder `web/wp-content/themes/afoideli` and upload it under Appearance, Themes.
 
+## The site as built, on your computer
+
+`npm run site` builds the whole site of the checkout (every built family, the frame, the home, Brands, Moodboards and
+every record of `content/`) as a WordPress on SQLite and serves it at `http://localhost:8088/` (`PORT=9000 npm run
+site` for another port). Switch to `main` first to see the site as merged. It needs PHP 8 with pdo_sqlite and WP-CLI;
+the site lives in `~/afoideli-local-site` (or `AFD_SITE_DIR`) and is built again on every run, so it never shows an
+older checkout. Pictures come from the picture store. Ctrl+C stops it. On Windows, run it in WSL. Free Polylang:
+English addresses whose Greek twin has the same slug end in `-2` (Polylang Pro, open question 5, removes this).
+
+**Not run by the session that wrote it** (D-207): its machine reaches neither wordpress.org nor WP-CLI. It is
+`tests/v2/sqlite-site.sh`, which the v2 round ran, followed by `wp afd import` and `wp server`.
+
 ## The first deploy to a server
 
 **Not run yet.** The host is not known and `.github/workflows/deploy.yml` has never run.

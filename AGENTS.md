@@ -62,6 +62,17 @@ it is: a line break put between two tags can open a gap on the page.
 If `npm run preview` does not have the page, its family was already built. Start from the files of the merged
 proposal in your folder. If there are none, stop and tell the owner.
 
+**The site as built.** `main` is the website: every family built from a merged design, with its lock. `npm run preview`
+shows only the pages not built yet. When the owner asks to see the live site, or you need a built page, use one of:
+
+- `npm run site`: the whole site of your checkout as a WordPress on your computer, at `http://localhost:8088/`
+  (`/en/` for English). Switch to `main` first. It needs PHP 8 with pdo_sqlite and WP-CLI; it takes a few minutes and
+  is built again on every run.
+- The preview link of `main`, with nothing to install: `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/OrfeasDelis/afoideli-site/main/blueprint.json`.
+  It opens in about a minute, with the pilot of each family; type an address in the bar at the bottom.
+
+You look at the built site; you do not change it. Your design still goes in your proposal folder.
+
 ## The proposal
 
 | File | Holds |
