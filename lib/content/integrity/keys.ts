@@ -3,7 +3,8 @@
 // inner keys of `material` are surface ids, or the single key "_" without surfaces; `material`'s outer keys are colour
 // ids; every row label is a badge of the record's legend; a technical row has one value per column. Option and
 // surface ids are unique within the record, so that each key names one option. A collection's colours carry a base
-// colour and a texture all or none, and its gallery repeats no picture.
+// colour and a texture all or none, and its gallery repeats no picture. A shading collection's settings and pattern
+// name its own products, finishes and pictures (D-194).
 import { NO_SURFACE } from "../constants.ts";
 import { problem } from "../problems.ts";
 import type { PathSegment, Problem } from "../problems.ts";
@@ -224,10 +225,50 @@ function checkShownCodes(content: ContentSet): Problem[] {
   );
 }
 
+/** A picture a shading collection names by its slot (D-194): the slot holds a picture with a file. */
+function slotProblem(file: string, path: readonly PathSegment[], data: Collection, slot: "card" | "hero" | "wide" | number): Problem[] {
+  const gallery = data.media.gallery ?? [];
+  const picture = typeof slot === "number" ? gallery[slot] : data.media[slot];
+  if (picture === undefined) {
+    const where = typeof slot === "number" ? (gallery.length === 0 ? "the record has no gallery" : `its gallery holds ${gallery.length} (positions 0 to ${gallery.length - 1})`) : `the record has no ${slot}`;
+    return [problem(file, path, "rule-3", `"${slot}" is not a picture of this collection: ${where}`)];
+  }
+  return picture.src === null ? [problem(file, path, "rule-3", `"${slot}" has no file: a setting or a pattern shows a photograph`)] : [];
+}
+
+/**
+ * A shading collection's settings and pattern (D-194): each setting names a product of the collection, one of its
+ * documented finishes and a picture of the collection, each product and finish once; the pattern's pictures exist and
+ * are not the hero, which the page already opens on.
+ */
+function checkShading(content: ContentSet): Problem[] {
+  const products = new Map(content.entities.product.map(({ data }) => [data.id, data]));
+  return content.entities.collection.flatMap(({ file, data }) => {
+    const settings = (data.finishSettings ?? []).flatMap((setting, i) => {
+      const path = ["finishSettings", i];
+      const product = products.get(setting.product);
+      const problems: Problem[] = [];
+      if (product === undefined || product.collection !== data.id) problems.push(problem(file, [...path, "product"], "rule-3", `"${setting.product}" is not a product of this collection`));
+      else if (!product.finishes.some((finish) => finish.id === setting.finish && finish.status === "documented" && finish.separate !== true)) {
+        problems.push(problem(file, [...path, "finish"], "rule-3", `"${setting.finish}" is not a documented finish of ${setting.product}`));
+      }
+      const first = (data.finishSettings ?? []).findIndex((other) => other.product === setting.product && other.finish === setting.finish);
+      if (first < i) problems.push(problem(file, path, "rule-3", `${setting.product} in ${setting.finish} is already setting ${first}`));
+      return [...problems, ...slotProblem(file, [...path, "picture"], data, setting.picture)];
+    });
+    const pattern = (data.patterns?.pictures ?? []).flatMap((slot, i) => [
+      ...slotProblem(file, ["patterns", "pictures", i], data, slot),
+      ...(slot === "hero" ? [problem(file, ["patterns", "pictures", i], "rule-3", "the hero opens the page: a pattern shows another photograph")] : []),
+    ]);
+    return [...settings, ...pattern];
+  });
+}
+
 export function checkKeys(content: ContentSet): Problem[] {
   return [
     ...content.entities.collection.flatMap(({ file, data }) => checkCollection(file, data)),
     ...content.entities.product.flatMap(({ file, data }) => checkProduct(file, data)),
     ...checkShownCodes(content),
+    ...checkShading(content),
   ];
 }

@@ -44,6 +44,68 @@ lock, he answered: "go".
 4. **Numbers.** D-190 to D-201 are held by the four other collection builds of the round (parquet D-190 to D-192,
    shading D-193 to D-195, kitchen D-196 to D-198, radiator D-199 to D-201), not merged when this entry was written.
 
+## D-195 · 2026-12-21 · A shading collection's requests are named from its records, in the frame's resolver
+
+**Decided by the build, awaiting the owner**, for D-193. The proposal's «Ζητήστε δείγμα» and «Ζητήστε το αρχείο» name
+the module in its colour and the exact file (#107, NOTES.md §3: "Each request names the exact document"; "bind sample
+actions to the chosen product's samples flow"). The pack names only the page and the module without a colour, and the
+request band names an attachment only through `afoideli_enquiry_resolve()` (`inc/enquiry/site.php`), which asks each
+family's resolver in turn and has no filter.
+
+1. **`afoideli_shadecoll_enquiry_resolve()`** (`inc/shading-collection.php`) answers for a shading collection's page,
+   its files (`?doc=`), each of its products and each product in one of its documented finishes (`?fin=`), from the
+   records, as the tap collection's does (D-054). Any other query names nothing.
+2. **`inc/enquiry/site.php` asks it**, after the sanitary resolvers and before the tile product's, in one block of the
+   same shape as the others. That file is the frame lock's: the frame lock is pinned again on this entry, its pages
+   otherwise unchanged. Reversible: without the block the band attaches the module without its colour.
+3. When a `shading-product` family is built, it takes the products' answers over, as the tap product did from the tap
+   collection (D-074).
+
+## D-194 · 2026-12-21 · Emisferi's mapping for the shading collection page: three record fields, a credit, the maker's packing
+
+**Decided by the build, awaiting the owner**, for D-193, from the proposal's "Needs a field" (#107, NOTES.md §6) and
+GPT's source review (`scraping/_research/2026-12-20/mutina-emisferi/source.json`, #98). Each value entered was read
+again in Mutina's own documents on 21 December 2026 (the technical sheet at the single-underscore address the review
+gives, and the catalogue).
+
+1. **New, optional record fields** (`lib/content/schemas/`), each written by the sidecar through the digest
+   (`scripts/lib/digest/shading.ts`) and held by integrity rule 3: a collection's `finishSettings` (Afoi Deli's choice
+   of the photograph that shows a product in a finish, the picture named by its slot: card, hero, wide or a position of
+   the gallery), `patterns` (a heading, a text and one or two such pictures) and `packing` (the maker's packing table,
+   in the shape of `configurations`, cells as printed); and a picture's `credit`. Optional, so `schema/VERSION` stays 4
+   (D-182's rule); the plugin needs no change.
+2. **Entered for Emisferi**, in its sidecar and its record: the packing row as printed on the technical sheet, English
+   part, p. 10 (9,18 pieces per m², 1 per box, 46 boxes per pallet, 5,60 kg, 257,60 kg, 5,01 m²); the key fact
+   «Εφαρμογές» / "Applications" from the sheet's specification («Non structural artisanal partition elements»;
+   «Suitable for both residential and commercial areas»), placed before the adhesive so that the complementary pieces
+   stay beside it; the glaze line as the collection's fact, GPT's `copy.product` checked against the catalogue p. 4;
+   Beige's setting, the card's photograph (the Beige wall). Its `unknown` gains the English sheet's «tape casting»
+   (its other parts and the catalogue say slip casting), the anchoring drawing whose labels do not match its arrows, and
+   where the glaze line and the setting come from; it loses "the packing table is not shown".
+3. **Not entered, until the owner decides:** GPT's introduction (the record keeps Mutina's own); the five photographs of
+   Nicolò Panzeri and the Light Blue counter the design shows, which are not in the picture store (four of the maker's
+   page, `ambient-03` to `ambient-06`, are already listed in `collected.json`; the press archive is on his computer); every
+   photograph credit, whose spelling the review flags («ModoFotgrafia.it»); the CAD archive; the corrected address of
+   the technical sheet in the record's sources; the files' languages. Until then the page shows each part's behaviour
+   when absent: Light Blue and Brown show the module alone, and the pattern is left out.
+4. D-179 (pull request #102, open) reads the owner's "Yes yes and yes" as approving GPT's copy as starting text; this
+   build uses one sentence of it, and lists it for him.
+
+## D-193 · 2026-12-21 · The shading collection page is built from its merged design
+
+**Decided by the owner.** He merged GPT's design of the shading collection page, pull request #107 (Mutina Emisferi),
+on 20 December 2026 at 20:24 Athens time, with the other merged collection designs ("Orfeas has approved the designs.
+No further design confirmation is needed for these seven collection templates", D-180), and on 21 December asked:
+"Start building the 5 new collection templates."
+
+1. **A new family**, `shading-collection`, for every collection record with `category: shading`, on the shared base
+   (`inc/family.php`): `inc/shading-collection.php`, `views/shading-collection.php`, its sheet and its script. Its
+   specification is `docs/design/pages/SHADING_COLLECTION.md`, its lock `docs/locks/shading-collection.md`, a draft
+   until he merges the build; its suite `tests/wp/suites/shading-collection.mjs`.
+2. **What the proposal left open** is decided by the build and listed in the specification, "Decided by the build",
+   for him; each is reversible.
+3. **The data** the page needs is D-194; the request band's names are D-195. Nothing is deployed.
+
 ## D-192 · 2026-12-21 · The request band names a parquet article, a shade and a question: the frame's resolver asks the family
 
 **Decided by the build, awaiting the owner** (D-190). A request about a parquet article must name the exact article,

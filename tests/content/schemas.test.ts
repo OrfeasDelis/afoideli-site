@@ -58,12 +58,13 @@ describe("content files", () => {
 });
 
 describe("schemas", () => {
+  // A picture now holds `credit` (D-194): the unknown key at depth is another name.
   it("reject an unknown key at any depth, one problem per key", () => {
-    let files = setIn(contentFiles(), COLLECTION, ["media", "hero", "credit"], "x");
+    let files = setIn(contentFiles(), COLLECTION, ["media", "hero", "photographer"], "x");
     files = setIn(files, "brands/brand-b.json", ["kind"], "brand");
     expect(checkContent(files).problems).toEqual([
       { file: "brands/brand-b.json", path: "kind", rule: "schema", message: "unknown key" },
-      { file: COLLECTION, path: "media.hero.credit", rule: "schema", message: "unknown key" },
+      { file: COLLECTION, path: "media.hero.photographer", rule: "schema", message: "unknown key" },
     ]);
   });
 

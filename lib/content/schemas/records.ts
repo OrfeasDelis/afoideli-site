@@ -115,6 +115,31 @@ export const ColourChart = z.strictObject({ id: LocalId, image: ImageRef }).supe
   if (chart.image.caption === undefined) ctx.addIssue({ code: "custom", path: ["image", "caption"], message: "a chart is captioned with its printed heading" });
 });
 
+/**
+ * A picture of a collection named by where the record holds it (D-194): its card, its hero, its wide photograph, or a
+ * position in its `media.gallery`. Integrity rule 3 holds that it exists.
+ */
+export const MediaSlot = z.union([z.enum(["card", "hero", "wide"]), z.number().int().nonnegative()], {
+  error: 'must be "card", "hero", "wide" or a position in media.gallery',
+});
+
+/**
+ * The setting a module's colour is shown in beside the module itself, on a shading collection's page (D-194): Afoi
+ * Deli's choice of a photograph of the collection that shows that product in that finish. Integrity rule 3 holds that
+ * the product is one of the collection's, the finish one of its documented finishes, and each pair is named once.
+ */
+export const FinishSetting = z.strictObject({ product: NonEmpty, finish: LocalId, picture: MediaSlot });
+
+/**
+ * How a collection's modules form a pattern (D-194): a heading and a short text that say what the maker's laying scheme
+ * shows, and one or two photographs of the collection that show it. Editorial, from the maker's drawing.
+ */
+export const PatternStudy = z.strictObject({
+  title: Localized,
+  body: Localized,
+  pictures: z.array(MediaSlot).min(1, { error: "shows at least one photograph" }).max(2, { error: "shows two photographs at most" }),
+});
+
 /** A collection. `formats` and `material` are keyed by surface id, or "_" when there are no surfaces. */
 export const CollectionSchema = z.strictObject({
   ...metaShape,
@@ -154,6 +179,10 @@ export const CollectionSchema = z.strictObject({
   configurations: ConfigurationTable.optional(),
   codes: CodeList.optional(),
   charts: z.array(ColourChart).min(1, { error: "holds at least one chart, or is left out" }).optional(),
+  /** Shading collections (D-194): the setting of each module's colour, the pattern, the maker's packing table as printed. */
+  finishSettings: z.array(FinishSetting).min(1, { error: "names at least one setting, or is left out" }).optional(),
+  patterns: PatternStudy.optional(),
+  packing: ConfigurationTable.optional(),
   downloads: z.array(Download),
   enquiry: Enquiry,
 });
