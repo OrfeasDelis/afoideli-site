@@ -2,7 +2,7 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 16,
+  "version": 17,
   "lockedOn": "2026-12-18",
   "decision": "D-192",
   "specification": "docs/design/pages/FRAME.md",
@@ -80,7 +80,7 @@
     "web/wp-content/themes/afoideli/views/frame-footer.php": "34c5dd34d31b73102d4370750882f768704184f2695fddaa0fa485a1400c6889",
     "web/wp-content/themes/afoideli/inc/frame.php": "cdd31e85899666226b6218515ed2160497af61836ff92eef0786e04ec7a16d96",
     "web/wp-content/themes/afoideli/assets/css/menu.css": "8a02fefb414b88b52ed0795675723e685d6abe1dc06ad61aeb3bd31414f16576",
-    "web/wp-content/themes/afoideli/assets/js/core.js": "c210a0b2ad377ba9204d849cec1a3c8c5d493821ec4886b04f87035fae55a0b6",
+    "web/wp-content/themes/afoideli/assets/js/core.js": "7a9d70bfa161b7df49ba28dda8c6f265fbbb4585dee13df54d8f951c0066f101",
     "web/wp-content/plugins/afoideli-core/inc/frame.php": "8e5a7be8a86e0c1af672f8919eb38c88c81978b807ae60a6df88c26f33849163",
     "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "712e6db95ce42457dc7e225cb65f24fd66fd7cecaf34b4f7d294bbeae96d0d97",
     "web/wp-content/themes/afoideli/views/home.php": "70cd8d98abda9ce7e089b1ebc9a61c8193a7aa50ae6747579ba0bfd6464a789e",
@@ -201,6 +201,12 @@
       "date": "2026-12-21",
       "decision": "D-192",
       "note": "the request band and the saved list name a parquet collection's article, shade and question (one resolver call in inc/enquiry/site.php, one condition in assets/js/core.js); awaiting the owner with the parquet build"
+    },
+    {
+      "version": 17,
+      "date": "2026-12-21",
+      "decision": "D-192",
+      "note": "the saved list accepts a parquet article's address keys (fmt, grd) beside col"
     }
   ]
 }

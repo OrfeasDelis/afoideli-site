@@ -16,7 +16,8 @@ and the server refuses an attachment it cannot name (`afoideli_enquiry_attached(
 `inc/enquiry/site.php` asks each family's resolver in turn and has no hook, so it gains one call, to
 `afoideli_pc_enquiry_resolve()` (`inc/parquet-collection.php`), before the sanitary product's. And the saved list keeps
 a collection's address only when it names an article (`productItem()` in `assets/js/core.js`: `cod`, `m` or `t`), so it
-also accepts one that names a shade, a format and a grade together (`col`, `fmt`, `grd`). Nothing else of the frame
+also accepts one that names a shade, a format and a grade together (`col`, `fmt`, `grd`), and its list of an
+address's allowed keys (`catalogueHref()`) gains `fmt` and `grd`. Nothing else of the frame
 changes.
 
 1. **What it names**, in Greek as every email's words are: the page («Original Parquet Impregnati»); a shade, `?col=`

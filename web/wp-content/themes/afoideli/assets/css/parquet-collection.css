@@ -291,3 +291,9 @@ body:has(.s-dialog[open]) {overflow:hidden}
 }
 /* The save button carries its words in a span the frame's toggle rewrites. */
 .wood-actions [data-action="save"] span {pointer-events:none}
+/* The sizes stand as printed («πλάτος 190 mm. – μήκος 1.900 mm**»), longer than the proposal's «190 × 1900 mm»: below
+   1051 px each stands on its own line under the format's name, as the proposal sets Tre Formati's. */
+@media (max-width: 1050px) {
+  .wood-format > span > span:last-child {grid-column:1/-1;margin-top:4px}
+  .is-wood-ready .wood-format > span > span:last-child {grid-column:2/-1}
+}

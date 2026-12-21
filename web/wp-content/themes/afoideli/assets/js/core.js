@@ -1338,7 +1338,7 @@
       !/^\/(?:en\/)?(?:products|collections)\/[a-z0-9][a-z0-9-]*\/?(?:\?[a-zA-Z0-9%_&=+.-]+)?(?:#[a-z0-9-]+)?$/u.test(href)) return false;
     const params = new URL(href, w.location.origin).searchParams;
     return Array.from(params).every(([key, value]) =>
-      /^(?:fin|cod|bas|cab|tow|sel|col|sur|fn|g|m|f|t|c|w|cc|cf|o|a|af)$/u.test(key)
+      /^(?:fin|cod|bas|cab|tow|sel|col|sur|fmt|grd|fn|g|m|f|t|c|w|cc|cf|o|a|af)$/u.test(key)
       && !/[\p{Cc}\p{Cf}]/u.test(value));
   }
   function listAddress(items) {
