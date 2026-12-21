@@ -58,6 +58,67 @@ lock, he answered: "go".
 4. **Numbers.** D-190 to D-201 are held by the four other collection builds of the round (parquet D-190 to D-192,
    shading D-193 to D-195, kitchen D-196 to D-198, radiator D-199 to D-201), not merged when this entry was written.
 
+## D-198 · 2026-12-21 · No «Add to board» on a kitchen composition yet
+
+**Awaiting the owner.** The kitchen collection's proposal puts «Στο moodboard» beside each composition. The Moodboards
+index holds no composition photograph (Poetica's choices there are three finish swatches and two colours), and the
+selection route answers a product's finish, not a room. Placing a composition's photograph on a board means adding it
+to the index, a change to the Moodboards lock, which is not this build's. So the composition offers «Ζητήστε ραντεβού»
+and «+ Αποθήκευση» only. If the owner wants the board action, the composition's photograph becomes a visual-reference
+choice of the index in a pull request of its own, then the page gains the button.
+
+The same index still offers the SCAV 996 swatch, which the research shows is Pecan Oak and not Pecan Ash SCAV 1029 (the
+collection's colour `pecan-oak-scav-996-…` is itself correct); nothing in this build changes it.
+
+## D-197 · 2026-12-21 · A kitchen composition's doors, the maker's door close-ups and example cabinets
+
+**Awaiting the owner** for the wording; the facts are the maker's. Three optional fields, so `schema/VERSION` stays 4:
+
+- `product.doors[]`: the ids of the collection's `colours` a composition's legend names, a glazed door apart from its
+  solid twin (Poetica 2 has Pecan Ash with ribbed glass, not solid Pecan Ash). A door the collection's colours do not
+  list (Diamond Cream, Steel Stopsol) is named by the legend only.
+- `collection.doorDetails[]`: the doors the maker shows close up (Scavolini's four «must-haves»), each with its name, the
+  maker's words (from `facts`), the colours it stands for and its close-up where the store holds one. The ribbed-glass
+  door stands for the three glazed ash frames.
+- `collection.moduleExamples`: example cabinets read from the catalogue's drawings, height and depth of the side
+  panels, the widths and base heights of that row, in millimetres, with a note that they are not a kitchen's size. The
+  row names («Κρεμαστό Air Box», «Στήλη φούρνου», …) are Afoi Deli's words and await the owner.
+
+`npm run content:check` refuses a `doors` or `doorDetails[].colours` entry that is not a colour of the collection.
+
+Poetica's records were filled from the reviewed research of 20 December
+(`scraping/_research/2026-12-20/scavolini-poetica/source.json`), which cites the 2026 edition of the catalogue
+(`Poetica.pdf`, added as a source): the nine compositions' `doors`, the four close-ups (their photographs are in the
+owner's private archive, not in the store: the page shows the pending frame), the six cabinet rows (printed pages 122,
+124, 126), and Poetica 2's worktop, which the older edition's legend did not print: Breccia Medicea, profile 6G60 2 cm
+thick; profile 6I60 with an integrated sink, 65 cm deep, 22 cm overall height; the sheet's own thickness unknown. No
+text of GPT's draft copy (D-179, in the unmerged #102) was taken: the summary, the introduction and the door words are
+the records' own.
+
+## D-196 · 2026-12-21 · The kitchen collection page is built from its v2 design, on the listing tables
+
+The owner: "Start building the 5 new collection templates" (21 December 2026), on the designs he merged (D-180). The
+kitchen collection (`kitchen-collection`, pilot Scavolini Poetica) is a new family on the shared base:
+`inc/kitchen-collection.php`, its view, sheet and script, and a listing mapping in the plugin
+(`inc/listing/families/kitchen-collection.php`). Its specification is `docs/design/pages/KITCHEN_COLLECTION.md` and its
+draft lock `docs/locks/kitchen-collection.{md,json}`.
+
+- **The compositions come from the listing tables.** A collection page reads at most three records (D-103); a kitchen's
+  compositions are products, so the import projects each into a card (name, layout, photograph, legend, doors) and the
+  page reads one slice: one batch of 24, a plain link to the next.
+- **The layout is read from the maker's caption** (`type.en`), never from a picture; the filter runs in the browser on
+  the compositions the page holds, offered only when it holds them all.
+- **Doors and worktop are printed as the legend prints them**, not shortened (the short form would drop the fronts no
+  colour lists).
+- **The appointment** hands the request band the type `showroom` and the composition's own page, which the band already
+  names; no booking system.
+- **The request band names a kitchen collection's page and its files** (`?doc=`): `inc/enquiry/site.php` asks the
+  family's resolver in one block, so the frame's lock is pinned again on this decision, as the sibling builds of this
+  round do.
+
+Every choice the proposal left open is listed in the specification under "Decided by the build", **awaiting the
+owner**.
+
 ## D-195 · 2026-12-21 · A shading collection's requests are named from its records, in the frame's resolver
 
 **Decided by the build, awaiting the owner**, for D-193. The proposal's «Ζητήστε δείγμα» and «Ζητήστε το αρχείο» name

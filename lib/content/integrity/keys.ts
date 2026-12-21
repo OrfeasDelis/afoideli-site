@@ -149,6 +149,12 @@ function checkCollection(file: string, data: Collection): Problem[] {
     ...checkCharts(file, data),
     ...checkColourGroups(file, data),
     ...checkGallery(file, data),
+    ...(data.doorDetails ?? []).flatMap((door, i) => [
+      ...door.colours.flatMap((colour, j) =>
+        colours.has(colour) ? [] : [problem(file, ["doorDetails", i, "colours", j], "rule-3", `"${colour}" is not a colour of this collection (D-197)`)],
+      ),
+    ]),
+    ...duplicates(file, data.doorDetails ?? [], "doorDetails"),
     ...checkGrades(file, data),
   ];
 }
