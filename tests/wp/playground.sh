@@ -35,9 +35,9 @@ if ( ! defined( "DB_ENGINE" ) || "sqlite" !== DB_ENGINE ) {
 }
 foreach ( array( "el", "en" ) as $lang ) {
     $list = afoideli_listing_list( "tile-category", $lang );
-    if ( ! $list || 1 !== $list["totals"]["collection"] || empty( $list["totals"]["product"] )
+    if ( ! $list || 1 !== $list["totals"]["collection"] || ! empty( $list["totals"]["product"] )
         || ! afoideli_listing_card( "tile-category", $list, $lang, "collection", "florim-sensiterre" ) ) {
         WP_CLI::error( "Missing SensiTerre listing in " . $lang );
     }
 }
-WP_CLI::success( "SensiTerre and its products are listed in Greek and English." );'
+WP_CLI::success( "SensiTerre is listed in Greek and English, its products through it (D-211)." );'
