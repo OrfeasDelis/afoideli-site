@@ -147,6 +147,22 @@ export const CollectionSchema = z.strictObject({
     gallery: z.array(ImageRef).min(1, { error: "holds at least one photograph, or is left out" }).optional(),
   }),
   editorial: EditorialBlock.optional(),
+  /**
+   * The heating bodies of a radiator collection (D-200): Afoi Deli's grouping of the products that are one radiator,
+   * each body under the name its maker prints for it, with a short note of what sets it apart, and its products in
+   * order (the versions of one body, which differ by a part the maker includes). Integrity: each product is one of the
+   * collection's, and in one body only. Absent on any other collection.
+   */
+  bodies: z
+    .array(
+      z.strictObject({
+        name: NonEmpty,
+        note: Localized.optional(),
+        products: z.array(NonEmpty).min(1, { error: "names at least one product" }),
+      }),
+    )
+    .min(1, { error: "names at least one body, or is left out" })
+    .optional(),
   technical: TechTable.optional(),
   configurations: ConfigurationTable.optional(),
   codes: CodeList.optional(),
