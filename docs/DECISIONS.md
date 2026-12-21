@@ -72,6 +72,70 @@ lock, he answered: "go".
 4. **Numbers.** D-190 to D-201 are held by the four other collection builds of the round (parquet D-190 to D-192,
    shading D-193 to D-195, kitchen D-196 to D-198, radiator D-199 to D-201), not merged when this entry was written.
 
+## D-201 · 2026-12-21 · Add to board on a radiator collection's finish reads the Moodboards selection route
+
+**Awaiting the owner.** Decided by the build of D-199 so that the proposal's «Στο moodboard» on each glaze works
+without changing a file of the Moodboards lock.
+
+1. **What is placed** is the product that carries the finish, in that finish: the first product, in the page's order,
+   whose documented finishes hold the finish's id (TERRE: TERRE Electric, which lists the five glazes). The Moodboards
+   index has no choice of the collection's own colour (`c:<id>`) when a product's finishes show the same samples, so the
+   natural material collection's road (D-189) answers nothing here.
+2. **How it is read**: one `GET /wp-json/afd/v1/moodboards/selection?product=<id>&sel=?fin=<finish>` per action (D-160),
+   the route the tile and tap pages already ask; then board A or B. No board action where no product carries the
+   finish, the finish has no sample, or the language's Moodboards build does not exist.
+
+## D-200 · 2026-12-21 · A radiator collection names its heating bodies; the research is not mapped further yet
+
+**Awaiting the owner.** Decided by the build of D-199. The proposal compares "two bodies" (TERRE Electric; TERRE
+Bathroom, whose two products differ by the rail's finish) and its "Needs a field" asks for the radiator group.
+
+1. **The record** (`lib/content/schemas/records.ts`): a collection's optional `bodies[]`, each `{ name, note?,
+   products[] }`: the name the maker prints for the radiator, Afoi Deli's short note in both languages, the product ids
+   of its versions in order. Integrity (`lib/content/integrity/bodies.ts`): each product is one of the collection's,
+   in one body, once. Optional, so `schema/VERSION` stays 4.
+2. **The sidecar** (`scripts/lib/digest/schemas.ts`): `bodies[]` with the products by slug; the digest writes their ids
+   (`scripts/lib/digest/bodies.ts`) and refuses a slug no product has or one named twice. TERRE's: «TERRE Electric»,
+   «Χωρίς πετσετοκρεμάστρα» / "Without towel rail", `electric-h140`; «TERRE Bathroom», «Με πετσετοκρεμάστρα» / "Towel
+   rail included", the coloured and the galvanic rail versions. The names are the data sheet's tables' and Tubes's
+   pages'; the notes are the build's, from the sheet's «TOWEL RAIL for TERRE Electric model supplied as an accessory»
+   and the Bathroom products' printed names. The record was written by hand as the digest writes it (the digest needs
+   the collection's pictures, on the owner's computer).
+3. **Nothing else of `scraping/_research/2026-12-20/tubes-terre/` is mapped** (status `source-review`; D-179 is in
+   pull request #102, not merged, and #117 treated GPT's research the same way, as a draft for the owner): not the
+   projection from the wall (140 and 220 mm, read from the sheet's diagrams), the two Bathroom code patterns
+   («TEB# 1400 tttt PS xxxx», «TEBG# 1400 tttt PS yyy», which the records hold back until checked against the printed
+   sheet; the sidecar's road is `code.confirmed`, the owner's own check), the accessories' dimensions, the
+   glaze-to-photograph associations (by Tubes's file names, which the research calls "not confirmed combinations"),
+   the further photographs (not in the picture store; only the owner uploads, D-026) or the document ids and 3D files.
+   Each is a sidecar entry or a picture upload once he approves it; the page already shows each when it arrives.
+
+## D-199 · 2026-12-21 · The radiator collection page is built from its v2 design, as a new family
+
+**Decided by the owner.** He merged GPT's v2 design `radiator-collection` (Tubes TERRE), one of pull requests #104 to
+#108, within his brief for the seven v2 collection designs: "Orfeas has approved the designs. No further design
+confirmation is needed for these seven collection templates. Each build, its lock and any production release still
+follow the repository's review process." (D-180). On 21 December 2026 he asked: "Start building the 5 new collection
+templates. Delegate to opus 5.5 subagents".
+
+1. **A new family**, `radiator-collection`, for every collection record with `category: radiators` (Tubes TERRE
+   today), on the shared base (`inc/family.php`, D-115): `inc/radiator-collection.php`, its view, sheet and script,
+   joined to the router before the pack. The pack no longer draws these pages. Its products are read on the page in
+   one query of the records table (at most 60), within the collection's budget of record reads.
+2. **No product page is built.** There is no radiator product family yet; each product links to its page as it stands
+   (the pack's).
+3. **The build is one pull request**, `radiator-collection-build`, with its specification
+   (`docs/design/pages/RADIATOR_COLLECTION.md`) and a draft lock; the lock is pinned after his merge (step 7 of
+   `docs/page-workflow.md`). Nothing is deployed.
+4. **What the build decided where the proposal and the rules are silent** is listed in the specification, "Decided by
+   the build, for the owner", each **awaiting the owner**: the family's headings in place of TERRE's; the finish opened
+   first; a finish's setting photograph only by a caption, so TERRE shows its samples; the bodies' facts as printed and
+   Electric's pending picture; the accessories by printed type; the research not mapped (D-200).
+5. **The request band** names a finish (`?col=<id>`) and a file (`?doc=<key>`) of such a collection from its record
+   (`afoideli_rc_enquiry_resolve()`, asked by `inc/enquiry/site.php`); any other query names nothing.
+   `inc/enquiry/site.php` is a file of the frame's lock: it gains one block, as for every family before, and the
+   frame's lock is pinned again on this entry. Nothing else of the frame changes.
+
 ## D-198 · 2026-12-21 · No «Add to board» on a kitchen composition yet
 
 **Awaiting the owner.** The kitchen collection's proposal puts «Στο moodboard» beside each composition. The Moodboards

@@ -2560,6 +2560,48 @@
       ],
       "additionalProperties": false
     },
+    "bodies": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "note": {
+            "type": "object",
+            "properties": {
+              "el": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "el",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "products": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "products"
+        ],
+        "additionalProperties": false
+      }
+    },
     "technical": {
       "type": "object",
       "properties": {

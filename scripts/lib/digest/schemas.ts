@@ -423,6 +423,14 @@ export const SiteSidecarSchema = z.strictObject({
     .optional(),
   /** Each collected colour is one colour in one surface, named by that surface's codeKey («White Matt»): the record's colours are the names it wraps. */
   coloursBySurface: z.boolean().default(false),
+  /**
+   * A radiator collection's heating bodies (D-200): each by the name its maker prints, with Afoi Deli's short note in
+   * both languages, and its products by their slugs (bodies.ts), in order. The record's `bodies`.
+   */
+  bodies: z
+    .array(z.strictObject({ name: NonEmpty, note: Copy.optional(), products: z.array(Slug).min(1, { error: "names at least one product" }) }))
+    .min(1, { error: "names at least one body, or is left out" })
+    .optional(),
   /** What the source calls the options when it is not the family's word («Υφές» for textures): each option's group. */
   optionsGroup: Copy.optional(),
   /**

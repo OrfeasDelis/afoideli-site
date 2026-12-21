@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 19,
+  "version": 20,
   "lockedOn": "2026-12-18",
-  "decision": "D-196",
+  "decision": "D-199",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -100,7 +100,7 @@
     "web/wp-content/themes/afoideli/assets/js/listing.js": "de74f8620e632ed2ac63db09cd96adb1af09ce315b3c8ab058747d7eeb167dac",
     "web/wp-content/themes/afoideli/inc/enquiry/mail.php": "d12adadba63213effb80f8a5920bc5ab59af9ab3a3b7f891defe1fc08fb3e7bf",
     "web/wp-content/themes/afoideli/inc/enquiry/rules.php": "3b65bb04eea66695fc47c6566e92911a42e1ed5b3f9e60ed929369ccff5ee33e",
-    "web/wp-content/themes/afoideli/inc/enquiry/site.php": "216ef23225774eb1faff493bd90e6107eb339c173e6ed441d64baeb0f74c4ca9",
+    "web/wp-content/themes/afoideli/inc/enquiry/site.php": "1f9d2892b6b74ffb6eeb50da9121d6ab3dae75aed3045e994710786569d62019",
     "web/wp-content/themes/afoideli/views/enquiry-band.php": "87ee62b62fe4405afd52ee1f779a10fc5a82590645f6d194467b87d1ae405cc6",
     "web/wp-content/themes/afoideli/assets/css/contact.css": "324c6adb9ea5138177f01c15712aaa814963aa2db1cc466e3fa3a62300cd9096",
     "web/wp-content/themes/afoideli/inc/router.php": "7a4606ad45b4429270f034feab6d609e7cb7a87405bad2d60bdf02ec43eb2118"
@@ -219,6 +219,12 @@
       "date": "2026-12-21",
       "decision": "D-196",
       "note": "kitchen's request resolver, over main after #119 (natural material, parquet and shading resolvers kept)"
+    },
+    {
+      "version": 20,
+      "date": "2026-12-21",
+      "decision": "D-199",
+      "note": "radiator's request resolver, over main after #120 (the four other collection resolvers kept)"
     }
   ]
 }

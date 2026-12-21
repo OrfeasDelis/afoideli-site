@@ -8,6 +8,7 @@ import type { BrandSchema, CollectionSchema, ProductSchema } from "../../../lib/
 import { contextOf, documentName, documentPath, listed, pageReference, type Context, type DigestInput } from "./context.ts";
 import { brandRecordOf } from "./brand.ts";
 import { distinct, sharedName } from "./cites.ts";
+import { mapBodies } from "./bodies.ts";
 import { CHART_CAPTIONS_NOTE, mapCharts } from "./charts.ts";
 import { mapDecorProducts } from "./decor-products.ts";
 import { checkLeftOut } from "./leftout.ts";
@@ -398,6 +399,7 @@ export function digestCollection(input: DigestInput): Digest {
   const products = mapProducts(ctx, sources);
   const decorProducts = mapDecorProducts(ctx, sources);
   const allProducts = [...products.products, ...decorProducts.products];
+  const bodies = mapBodies(ctx, allProducts.map((product) => product.id));
   const slugs = allProducts.map((product) => product.slug);
   const twice = slugs.find((slug, index) => slugs.indexOf(slug) !== index);
   if (twice !== undefined) refuse(ctx.files.collected, "products", `two products would both be ${twice}: a product and a decor share a name`);
@@ -457,6 +459,7 @@ export function digestCollection(input: DigestInput): Digest {
     thickness: [...range.thickness],
     formatGroups: [...site.formatGroups],
     media: shownMedia,
+    ...(bodies === undefined ? {} : { bodies }),
     ...(technical === undefined ? {} : { technical: technical.table }),
     ...(configurations === undefined ? {} : { configurations: configurations.table }),
     ...(codes === undefined ? {} : { codes }),
