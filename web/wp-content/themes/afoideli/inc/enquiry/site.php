@@ -80,6 +80,21 @@ function afoideli_enquiry_resolve( $path ) {
 	$english = '/en' === $path || str_starts_with( $path, '/en/' );
 	$greek   = $english ? ( '/en' === $path ? '/' : substr( $path, 3 ) ) : $path;
 	$cut     = strpos( $greek, '?' );
+	// A radiator collection's page, a finish of it and a file of it are answered from its record
+	// (inc/radiator-collection.php, D-199).
+	if ( function_exists( 'afoideli_rc_enquiry_resolve' ) ) {
+		$found = afoideli_rc_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
+		if ( false === $found ) {
+			return null;
+		}
+		if ( is_array( $found ) ) {
+			return array(
+				'href'  => $english ? '/en' . $found['key'] : $found['key'],
+				'key'   => $found['key'],
+				'label' => $found['label'],
+			);
+		}
+	}
 	// A tile collection's page is answered from its record (inc/tile-collection.php), not from the pack: the page, a
 	// chosen article, a question about a missing cell, a file. A query it does not hold whole names nothing.
 	if ( function_exists( 'afoideli_tc_enquiry_resolve' ) ) {
