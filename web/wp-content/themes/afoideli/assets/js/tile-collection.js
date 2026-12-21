@@ -5,8 +5,9 @@
  *
  * v2 (D-180): the script of the approved proposal of pull request #103 (docs/design/proposals/tile-collection/
  * proposal.js), carried into the theme. It adds the room photographs' count, arrows, captions and viewer; the choice of
- * colour, texture and surface, the colour filter of a long palette, the tile picture in proportion or close-up; the
- * size rows around the choice, the comparison with its size filter; the selection in the page's address and the
+ * colour, texture, surface, size, thickness and decor (D-209), the colour filter of a long palette; one fixed picture
+ * that follows the colour, the texture and the decor and never the size; the table of codes under its fold with a size
+ * filter; the selection in the page's address and the
  * language links (col, sur, cod; siz); the saved list (AFD.saved.toggle), the request band (AFD.enquiry.prefill), and
  * «Add to board», which asks the Moodboards selection route (D-160) what the selection places and places it on board
  * A or B (AFD.moodboards.add), an exact article or a labelled visual reference.
@@ -215,13 +216,13 @@
   const tones = all('[name="colour"]');
   const textures = all('[name="texture"]');
   const surfaces = all('[name="surface"]');
+  const sizes = all('[name="size"]');
+  const gauges = all('[name="gauge"]');
+  const decors = all('[name="decor"]');
   const codes = all('[name="article"]');
-  const matrices = all(".tc-matrix");
-  const filter = one(".tc-comparetools select");
+  const table = one(".tc-codes");
+  const filter = one("select", table);
   const reset = one(".tc-reset");
-  const compare = one(".tc-compare");
-  const back = one(".tc-back");
-  const expand = one(".expand-sizes");
   const notice = one(".tc-changed");
   const search = one(".find-colour input");
   const invalid = one(".invalid-link");
@@ -242,38 +243,29 @@
     surface(code) === query.get("sur") && code.dataset.colour === query.get("col"));
   let choice = first;
   let selected = initial;
-  let comparing = false;
-  let expanded = false;
+  let decor = null;
 
-  // The drawing only uses unambiguous printed rectangles. A named shape or an
-  // unparsed format stays a close-up. The viewer always opens the entire source.
+  // One picture in one frame: a colour, a texture or a decor changes what it shows, a size never changes its shape.
   const material = one(".tc-material");
-  const modes = one(".view-modes");
   const picture = one(".tc-sample img");
   const boardAction = one(".board-action");
-  let detail = false;
-  function showFormat() {
-    if (!modes || !picture) return;
-    const size = selected ? row(selected).dataset.size : "";
-    const match = /^(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)(?:\s*cm)?(?:\s+-\s+\d+"x\d+"(?:\s+Grip)?)?$/iu.exec(size);
-    const ratio = match && Number(match[1].replace(",", ".")) / Number(match[2].replace(",", "."));
-    modes.hidden = !ratio;
-    material.classList.toggle("proportional", Boolean(ratio && !detail));
-    material.style.setProperty("--ratio", ratio || 1);
-    for (const button of all("[data-view]", modes)) {
-      button.setAttribute("aria-pressed", String(detail === (button.dataset.view === "detail")));
-    }
-  }
-  for (const button of all("[data-view]", modes)) {
-    button.addEventListener("click", () => { detail = button.dataset.view === "detail"; showFormat(); });
-  }
   function loaded() {
     sample.classList.remove("is-loading");
-    if (boardAction) boardAction.hidden = !picture.naturalWidth;
+    if (boardAction) boardAction.hidden = Boolean(decor) || !picture.naturalWidth;
   }
   picture?.addEventListener("load", loaded);
   picture?.addEventListener("error", loaded);
 
+  // The decor tried on: its photograph in the chosen colour where its record holds one, else its own photograph.
+  function decorPicture(label) {
+    if (!decor) return null;
+    let tones = {};
+    try { tones = JSON.parse(decor.dataset.tones || "{}"); } catch { /* Its own photograph. */ }
+    const keys = [label + " " + (choice?.dataset.pattern || ""), label].map(text => text.toLowerCase().replace(/[^a-z0-9.]+/gu, "-").replace(/^-|-$/gu, ""));
+    const toned = keys.map(key => tones[key]).find(Boolean);
+    const thumb = one("img", option(decor));
+    return { src: toned || thumb.src, exact: Boolean(toned), alt: [plain(one(".ad-sr", option(decor))), toned && label].filter(Boolean).join(" · ") };
+  }
   function showColour() {
     const base = tones.find(input => input.value === tone(choice));
     if (base) base.checked = true;
@@ -285,18 +277,19 @@
     const texture = choice?.dataset.pattern;
     const words = [label, texture].filter(Boolean).join(" · ");
     const chip = choice && one("img", option(choice));
-    const src = selected?.dataset.picture || chip?.src;
+    const worn = decorPicture(label);
+    const src = worn?.src || selected?.dataset.picture || chip?.src;
     if (picture && !src) {
       picture.removeAttribute("srcset");
       picture.removeAttribute("src");
       sample.removeAttribute("href");
       picture.dispatchEvent(new Event("error"));
     }
-    const alt = selected?.dataset.pictureAlt || words;
+    const alt = worn ? worn.alt : selected?.dataset.pictureAlt || words;
     if (picture && src) {
       if (picture.src !== src) {
         sample.classList.add("is-loading");
-        const sources = selected?.dataset.pictureSrcset || chip?.srcset;
+        const sources = worn ? "" : selected?.dataset.pictureSrcset || chip?.srcset;
         if (sources) picture.srcset = sources;
         else picture.removeAttribute("srcset");
         picture.src = src;
@@ -304,11 +297,19 @@
       sample.href = src;
       picture.alt = alt;
     }
-    if (boardAction) boardAction.hidden = !src || !picture || (picture.complete && !picture.naturalWidth);
-    showFormat();
-    if (reset) reset.hidden = choice === first && selected === initial;
+    material?.classList.toggle("shows-decor", Boolean(worn));
+    if (boardAction) boardAction.hidden = Boolean(worn) || !src || !picture || (picture.complete && !picture.naturalWidth);
+    if (reset) reset.hidden = choice === first && selected === initial && !decor;
     const order = one(".tc-order");
-    if (order) order.hidden = !selected;
+    if (order) order.hidden = !selected || Boolean(worn);
+    const shows = one(".tc-shows");
+    if (shows) {
+      shows.hidden = !worn;
+      if (worn) {
+        one("span", shows).textContent = worn.alt + (worn.exact ? "" : " · " + shows.dataset.other);
+        one("a", shows).href = decor.dataset.href;
+      }
+    }
     article = null;
     if (!selected) return;
     const heading = one(".tc-finish th > span", selected.closest("tbody"));
@@ -317,64 +318,40 @@
     one("[data-article-status]").textContent = line;
     article = { id: collection + "-" + selected.value, kind: "selection", brand, name: name + " " + selected.value,
       sel: line, href: path + "?" + queryFor(selected) };
-    if (src) article.image = src;
+    const own = selected.dataset.picture || chip?.src;
+    if (own) article.image = own;
     site().saved?.toggle(one(".tc-save"), {
       variant: "secondary", item: article, swatches: chip ? [{src: chip.src, name: words}] : []
     });
   }
 
-  // One matrix serves the single-surface view, full comparison and no-script page.
-  function tables() {
-    if (!matrices.length) return;
-    range.classList.toggle("is-comparing", comparing);
-    if (compare) compare.hidden = comparing;
-    if (back) back.hidden = !comparing;
-    one(".tc-comparetools").hidden = !comparing;
-    const available = new Set(codes.filter(code => colourOf(code) === choice).map(surface));
-    const picker = one(".finish-picker");
-    if (picker) picker.hidden = comparing || !selected || !available.size;
-    for (const input of surfaces) {
-      option(input).hidden = !available.has(input.value);
-      input.checked = !!selected && input.value === surface(selected);
-      input.disabled = available.size === 1;
+  /** Narrows a list of choices to the values a set holds, marks the chosen one, and hides a list of one or none. */
+  function narrow(inputs, held, value, least = 2) {
+    const picker = inputs[0]?.closest("fieldset");
+    if (!picker) return;
+    for (const input of inputs) {
+      option(input).hidden = !held.has(input.value);
+      input.checked = input.value === value;
     }
-    const rows = [];
-    for (const block of matrices) {
-      const match = (block.dataset.pattern || "") === (choice?.dataset.pattern || "");
-      block.hidden = !comparing && !match;
-      if (block.hidden) continue;
-      for (const cell of all("[data-tone]", block)) {
-        cell.hidden = !comparing && cell.dataset.tone !== tone(choice);
-        const label = one("label", cell);
-        if (label) {
-          label.hidden = comparing;
-          one(".tc-pick", cell).hidden = !comparing;
-        }
-      }
-      for (const body of all("tbody", block)) {
-        const sameFinish = !selected || body.dataset.surface === surface(selected);
-        for (const line of all("[data-size]", body)) {
-          line.hidden = comparing ? !!filter.value && filter.value !== line.dataset.siz :
-            !sameFinish || !one(selected ? "td:not([hidden]) input" : "td:not([hidden]) .tc-query", line);
-          if (!line.hidden && !comparing) rows.push(line);
-        }
-        const head = one("th[scope=rowgroup]", body);
-        if (head) head.colSpan = comparing ? one("thead tr", block).cells.length : 3;
-        body.hidden = !one("[data-size]:not([hidden])", body);
-      }
-      block.hidden = !one("tbody:not([hidden])", block);
-      if (!comparing) one(".ad-tablewrap", block).scrollLeft = 0;
-    }
-    expand.hidden = comparing || rows.length <= 6 || !selected;
-    expand.setAttribute("aria-expanded", String(expanded));
-    if (!expand.hidden && !expanded) {
-      const start = Math.max(0, Math.min(rows.length - 6, rows.indexOf(row(selected)) - 2));
-      rows.forEach((tr, i) => { tr.hidden = i < start || i >= start + 6; });
-    }
+    picker.hidden = !selected || held.size < least;
+  }
+  // The choices the chosen colour leaves: its surfaces, its sizes, and the thicknesses of the size in the surface.
+  function choices() {
+    const own = codes.filter(code => colourOf(code) === choice);
+    const at = selected ? row(selected).dataset : {};
+    narrow(surfaces, new Set(own.map(surface)), selected ? surface(selected) : "", 1);
+    narrow(sizes, new Set(own.map(code => row(code).dataset.siz)), at.siz, 1);
+    narrow(gauges, new Set(own.filter(code => surface(code) === (selected && surface(selected)) && row(code).dataset.siz === at.siz)
+      .map(code => row(code).dataset.thk)), at.thk);
+    for (const code of codes) code.closest("tr").classList.toggle("is-chosen", code === selected);
+  }
+  function filterTable() {
+    for (const line of all("[data-siz]", table)) line.hidden = Boolean(filter.value) && filter.value !== line.dataset.siz;
+    for (const body of all("tbody", table)) body.hidden = !one("[data-siz]:not([hidden])", body);
+    for (const block of all(".tc-matrix", table)) block.hidden = !one("tbody:not([hidden])", block);
   }
   function address(write = true) {
-    const params = comparing && filter.value ? new URLSearchParams({siz: filter.value}) :
-      selected ? queryFor(selected) : new URLSearchParams();
+    const params = selected ? queryFor(selected) : new URLSearchParams();
     const search = params.size ? "?" + params : "";
     if (write) {
       history.replaceState(history.state, "", location.pathname + search + location.hash);
@@ -383,23 +360,21 @@
     for (const link of d.querySelectorAll(".fh-lang, .fb-footer-lang a[lang]")) {
       const url = new URL(link.href);
       url.search = search;
-      url.hash = comparing ? "sizes" : search && (write || location.hash) ? "range" : "";
+      url.hash = search && (write || location.hash) ? "range" : "";
       link.href = url.href;
     }
   }
   function choose(input, code, automatic = false, write = true) {
     const prior = selected;
-    if (!prior || !code || choice !== input || surface(prior) !== surface(code)) expanded = false;
     choice = input;
     selected = code;
-    comparing = false;
     if (code) code.checked = true;
     else for (const el of codes) el.checked = false;
     if (invalid) invalid.hidden = true;
     if (notice) notice.hidden = !automatic || !prior || !code ||
       (row(prior).dataset.size === row(code).dataset.size && row(prior).dataset.thk === row(code).dataset.thk);
     showColour();
-    tables();
+    choices();
     address(write);
   }
   function closestCode(options) {
@@ -441,8 +416,21 @@
   }
   range.addEventListener("change", event => {
     const input = event.target;
-    if (input === filter) { tables(); address(); return; }
-    if (input.name === "article") { choose(colourOf(input), input); return; }
+    if (input === filter) { filterTable(); return; }
+    if (input.name === "article") { clearSearch(); choose(colourOf(input), input); return; }
+    if (input.name === "decor") {
+      decor = input.value ? input : null;
+      showColour();
+      return;
+    }
+    if (input.name === "size" || input.name === "gauge") {
+      const key = input.name === "size" ? "siz" : "thk";
+      const group = codes.filter(code => colourOf(code) === choice && row(code).dataset[key] === input.value &&
+        (key === "siz" || row(code).dataset.siz === row(selected).dataset.siz));
+      const near = group.filter(code => surface(code) === surface(selected));
+      choose(choice, near.find(code => row(code).dataset.thk === row(selected).dataset.thk) || near[0] || group[0]);
+      return;
+    }
     if (input.name === "surface") {
       const group = codes.filter(code => colourOf(code) === choice && surface(code) === input.value);
       choose(choice, closestCode(group), true);
@@ -458,45 +446,12 @@
     revealChoice();
   });
   reset?.addEventListener("click", () => {
-    detail = false;
+    decor = null;
+    if (decors.length) decors[0].checked = true;
     clearSearch();
     choose(first, initial);
     revealChoice();
     one('.tc-slab input:checked')?.focus();
-  });
-  expand?.addEventListener("click", () => { expanded = !expanded; tables(); });
-  function focusSelection() {
-    revealChoice();
-    selected?.focus({preventScroll:true});
-    selected?.scrollIntoView({block:"center"});
-  }
-  for (const code of codes) {
-    const pick = d.createElement("button");
-    pick.type = "button";
-    pick.className = "tc-pick";
-    pick.textContent = code.value;
-    pick.setAttribute("aria-label", code.getAttribute("aria-label"));
-    code.closest("td").append(pick);
-    pick.addEventListener("click", () => {
-      clearSearch();
-      choose(colourOf(code), code);
-      focusSelection();
-    });
-  }
-  compare?.addEventListener("click", () => {
-    comparing = true;
-    filter.value = "";
-    tables();
-    address();
-    one("#sizes-title").focus({preventScroll:true});
-    one("#sizes").scrollIntoView();
-  });
-  back?.addEventListener("click", () => {
-    comparing = false;
-    tables();
-    address();
-    revealChoice();
-    compare.focus();
   });
   for (const link of all(".tc-floor")) {
     link.addEventListener("click", event => {
@@ -575,11 +530,11 @@
     clearSearch();
     choose(code ? colourOf(code) : first, code, false, false);
     if (invalid && !requested && (query.has("cod") || (query.has("col") && !query.has("siz")) || (query.has("sur") && !query.has("siz")))) invalid.hidden = false;
+    // An address that names a size alone opens the table of codes on that size.
     if (filter && query.size === 1 && query.has("siz") && [...filter.options].some(o => o.value && o.value === query.get("siz"))) {
       filter.value = query.get("siz");
-      comparing = true;
-      tables();
-      address(false);
+      table.open = true;
+      filterTable();
     }
     revealChoice();
   }
@@ -588,6 +543,8 @@
     lastQuery = location.search;
   });
   let lastQuery = location.search;
+  if (filter) filter.closest("label").hidden = false;
+  if (decors.length) decors[0].closest("fieldset").hidden = false;
   range.classList.add("is-ready");
   restore();
 })();

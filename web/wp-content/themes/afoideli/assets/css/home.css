@@ -130,23 +130,10 @@
 .hv-company dt { font-size: 27px; font-weight: 300; color: var(--muted-on-ink); }
 .hv-company dd { margin: 0; color: #d7d1c6; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 
-/* The brand ribbon: it moves by CSS, pauses on hover, focus or the button, stops off screen; a still grid under
+/* The brand ribbon: it moves by CSS, pauses on hover and focus, stops off screen; a still grid under
  * reduced motion. The second copy is hidden and inert. */
 .hv-brands { border-bottom: 1px solid var(--line); padding-inline: 0; }
 .hv-brands .hv-top { padding-inline: var(--fx-pad); }
-.hv-pause {
-  display: grid;
-  place-items: center;
-  min-width: var(--size-touch);
-  min-height: var(--size-touch);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-}
-.hv-pause::before { content: ""; width: 10px; height: 12px; box-sizing: border-box; border-inline: 3px solid; }
-.hv-pause[aria-pressed="true"]::before { border: 6px solid transparent; border-left: 10px solid; border-right: 0; }
 .hv-ribbon { overflow: hidden; margin-top: clamp(18px, 2.4vw, 36px); padding-block: 10px; }
 .hv-track { display: flex; width: max-content; }
 .hv-marks { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
@@ -166,7 +153,7 @@
 .hv-brand__name { max-width: 145px; text-align: center; }
 @media (prefers-reduced-motion: no-preference) {
   .hv-track { animation: hv-roll calc(var(--hv-brands, 17) * 5.8s) linear infinite; }
-  .hv-ribbon:is(:hover, :focus-within, .is-paused, .is-offscreen) .hv-track { animation-play-state: paused; }
+  .hv-ribbon:is(:hover, :focus-within, .is-offscreen) .hv-track { animation-play-state: paused; }
   .hv-marks a { transition: transform .32s ease; }
   .hv-marks a:is(:hover, :focus-visible) { transform: translateY(-5px); }
   @keyframes hv-roll { to { transform: translateX(-50%); } }
