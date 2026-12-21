@@ -9,6 +9,22 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-203 · 2026-12-21 · The parquet collection is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the parquet collection page, pull request #118, on 21 December 2026
+at 18:50 Athens time (merge commit `fdddb5d`), and wrote: "118 merged".
+
+1. **The build is approved as it stands**: D-190 to D-192, with the nine points #118 left to him and listed in
+   `docs/design/pages/PARQUET_COLLECTION.md`, "Decided by the build, for the owner": the facts line counting shades and
+   grades; the record's photographs in the opener; the formats in the maker's order, ungrouped; formats and sizes as
+   printed; the grades by name and mark only; the technical details as the record holds them; the frame's request
+   band; no «Στο moodboard»; the record's summary over GPT's drafts. His merge approves them as built; each stays his
+   to change by a new decision and a new pin.
+2. **The lock is pinned on this entry** (step 7 of `docs/page-workflow.md`): `docs/locks/parquet-collection.md` records
+   the approval; what to collect, the layout, the files and the budgets are those of pull request #118.
+3. **Still open, in their own pull requests:** the grades' criteria and photographs, and the editorial opening photographs
+   of Noce Chiaro and Noce Coffee, wait for their data and files.
+
 ## D-202 · 2026-12-21 · The natural material collection is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the natural material collection page, pull request #117, on
