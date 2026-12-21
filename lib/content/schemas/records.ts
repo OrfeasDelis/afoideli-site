@@ -11,10 +11,12 @@ import {
   HttpUrl,
   ImageRef,
   LocalId,
+  Measure,
   Localized,
   MaterialImage,
   Thickness,
   NonEmpty,
+  WoodGrade,
   ColourOption,
   ProductOption,
   SetScope,
@@ -114,6 +116,69 @@ export const ColourChart = z.strictObject({ id: LocalId, image: ImageRef }).supe
   if (chart.image.caption === undefined) ctx.addIssue({ code: "custom", path: ["image", "caption"], message: "a chart is captioned with its printed heading" });
 });
 
+/**
+ * A door the maker singles out in a kitchen collection (D-197): one of the doors its page shows close up (Scavolini's
+ * four «must-haves» of Poetica), its name, the maker's words about it, its close-up where the picture store holds one,
+ * and the collection's `colours` it stands for (ids), which its compositions' `doors` name. A ribbed-glass close-up
+ * stands for every glazed colour of that door; a solid door never for its glazed twin.
+ */
+export const DoorDetail = z.strictObject({
+  id: LocalId,
+  name: Localized,
+  colours: z
+    .array(LocalId)
+    .min(1, { error: "stands for at least one colour of the collection" })
+    .refine((list) => new Set(list).size === list.length, { error: "lists each colour once" }),
+  text: Localized.optional(),
+  image: ImageRef.optional(),
+});
+
+/**
+ * A kitchen maker's example cabinets (D-197): rows read from its catalogue's drawings, each a cabinet's name in Afoi
+ * Deli's words, its height and depth (the side panels), the widths that row is drawn in and, where the drawing gives
+ * them, the base heights; all in millimetres. `note` says what the numbers are and are not (never a kitchen's size).
+ */
+export const ModuleExamples = z.strictObject({
+  source: Localized,
+  note: Localized,
+  rows: z
+    .array(
+      z.strictObject({
+        name: Localized,
+        heightMm: Measure,
+        depthMm: Measure,
+        widthsMm: z.array(Measure).min(1),
+        baseHeightsMm: z.array(Measure).min(1).optional(),
+      }),
+    )
+    .min(1),
+});
+
+/**
+ * A picture of a collection named by where the record holds it (D-194): its card, its hero, its wide photograph, or a
+ * position in its `media.gallery`. Integrity rule 3 holds that it exists.
+ */
+export const MediaSlot = z.union([z.enum(["card", "hero", "wide"]), z.number().int().nonnegative()], {
+  error: 'must be "card", "hero", "wide" or a position in media.gallery',
+});
+
+/**
+ * The setting a module's colour is shown in beside the module itself, on a shading collection's page (D-194): Afoi
+ * Deli's choice of a photograph of the collection that shows that product in that finish. Integrity rule 3 holds that
+ * the product is one of the collection's, the finish one of its documented finishes, and each pair is named once.
+ */
+export const FinishSetting = z.strictObject({ product: NonEmpty, finish: LocalId, picture: MediaSlot });
+
+/**
+ * How a collection's modules form a pattern (D-194): a heading and a short text that say what the maker's laying scheme
+ * shows, and one or two photographs of the collection that show it. Editorial, from the maker's drawing.
+ */
+export const PatternStudy = z.strictObject({
+  title: Localized,
+  body: Localized,
+  pictures: z.array(MediaSlot).min(1, { error: "shows at least one photograph" }).max(2, { error: "shows two photographs at most" }),
+});
+
 /** A collection. `formats` and `material` are keyed by surface id, or "_" when there are no surfaces. */
 export const CollectionSchema = z.strictObject({
   ...metaShape,
@@ -129,6 +194,8 @@ export const CollectionSchema = z.strictObject({
   surfaces: z.array(Surface),
   formats: z.record(z.string(), z.array(FormatRow)),
   formatLegend: z.array(FormatLegend),
+  /** The grades of wood the maker prints its codes under (parquet, D-191), in its order; absent where it prints none. */
+  grades: z.array(WoodGrade).min(1, { error: "lists at least one grade, or is left out" }).optional(),
   material: z.record(z.string(), z.record(z.string(), MaterialImage)),
   applications: z.array(z.enum(APPLICATIONS)),
   thickness: z.array(Thickness),
@@ -167,6 +234,14 @@ export const CollectionSchema = z.strictObject({
   configurations: ConfigurationTable.optional(),
   codes: CodeList.optional(),
   charts: z.array(ColourChart).min(1, { error: "holds at least one chart, or is left out" }).optional(),
+  /** A kitchen collection's doors shown close up (D-197); left out where the maker singles out none. */
+  doorDetails: z.array(DoorDetail).min(1, { error: "holds at least one door, or is left out" }).optional(),
+  /** A kitchen collection's example cabinets (D-197); left out where none is read. */
+  moduleExamples: ModuleExamples.optional(),
+  /** Shading collections (D-194): the setting of each module's colour, the pattern, the maker's packing table as printed. */
+  finishSettings: z.array(FinishSetting).min(1, { error: "names at least one setting, or is left out" }).optional(),
+  patterns: PatternStudy.optional(),
+  packing: ConfigurationTable.optional(),
   downloads: z.array(Download),
   enquiry: Enquiry,
 });
@@ -236,6 +311,16 @@ export const ProductSchema = z.strictObject({
   imageMode: z.enum(IMAGE_MODES),
   related: z.array(z.strictObject({ type: z.literal("product"), id: z.string() })).optional(),
   preview: ProductPreview.optional(),
+  /**
+   * The doors a kitchen composition shows (D-197): ids of its collection's `colours`, as the maker's legend names them,
+   * a glazed door apart from its solid twin. A door the collection's colours do not list (a porcelain or glass front)
+   * is named by the legend only. Left out where the legend names none.
+   */
+  doors: z
+    .array(LocalId)
+    .min(1, { error: "names at least one door, or is left out" })
+    .refine((list) => new Set(list).size === list.length, { error: "names each door once" })
+    .optional(),
 });
 
 /** A showroom: its address, phones, email, hours and map link, and its page's copy and media. */

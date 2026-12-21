@@ -373,6 +373,10 @@
               "type": "string",
               "pattern": "\\S"
             },
+            "credit": {
+              "type": "string",
+              "pattern": "\\S"
+            },
             "shown": {
               "type": "array",
               "items": {
@@ -520,6 +524,10 @@
               ]
             },
             "rightsSource": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "credit": {
               "type": "string",
               "pattern": "\\S"
             },
@@ -676,6 +684,10 @@
                   "type": "string",
                   "pattern": "\\S"
                 },
+                "credit": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
                 "shown": {
                   "type": "array",
                   "items": {
@@ -823,6 +835,10 @@
                   ]
                 },
                 "rightsSource": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "credit": {
                   "type": "string",
                   "pattern": "\\S"
                 },
@@ -978,6 +994,10 @@
               ]
             },
             "rightsSource": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "credit": {
               "type": "string",
               "pattern": "\\S"
             },

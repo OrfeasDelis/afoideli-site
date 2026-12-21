@@ -9,6 +9,55 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-204 · 2026-12-21 · The shading collection is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the shading collection page, pull request #119, on 21 December 2026
+at 19:19 Athens time (merge commit `17bb673`), and wrote: "119 merged".
+
+1. **The build is approved as it stands**: D-193 to D-195, with the ten points #119 left to him and listed in
+   `docs/design/pages/SHADING_COLLECTION.md`, "Decided by the build, for the owner": the range's heading written from
+   the counts; its line from `facts[]`; the setting beside a colour as Afoi Deli's choice (`finishSettings[]`); the
+   opener's gallery; the technical sub-heading «Το στοιχείο»; the tests table as printed; packing as a list or a table;
+   the caution under the files; the sample and file requests naming the module in its colour; every panel shown past
+   twelve colours. His merge approves them as built; each stays his to change by a new decision and a new pin.
+2. **The lock is pinned on this entry** (step 7 of `docs/page-workflow.md`): `docs/locks/shading-collection.md` records
+   the approval; what to collect, the layout, the files and the budgets are those of pull request #119.
+
+## D-203 · 2026-12-21 · The parquet collection is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the parquet collection page, pull request #118, on 21 December 2026
+at 18:50 Athens time (merge commit `fdddb5d`), and wrote: "118 merged".
+
+1. **The build is approved as it stands**: D-190 to D-192, with the nine points #118 left to him and listed in
+   `docs/design/pages/PARQUET_COLLECTION.md`, "Decided by the build, for the owner": the facts line counting shades and
+   grades; the record's photographs in the opener; the formats in the maker's order, ungrouped; formats and sizes as
+   printed; the grades by name and mark only; the technical details as the record holds them; the frame's request
+   band; no «Στο moodboard»; the record's summary over GPT's drafts. His merge approves them as built; each stays his
+   to change by a new decision and a new pin.
+2. **The lock is pinned on this entry** (step 7 of `docs/page-workflow.md`): `docs/locks/parquet-collection.md` records
+   the approval; what to collect, the layout, the files and the budgets are those of pull request #118.
+3. **Still open, in their own pull requests:** the grades' criteria and photographs, and the editorial opening photographs
+   of Noce Chiaro and Noce Coffee, wait for their data and files.
+
+## D-202 · 2026-12-21 · The natural material collection is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the natural material collection page, pull request #117, on
+21 December 2026 at 17:14 Athens time (merge commit `1716342`), and wrote: "117 merged". Asked whether to write its
+lock, he answered: "go".
+
+1. **The build is approved as it stands**: D-187 to D-189, with the points #117 left to him and listed in
+   `docs/design/pages/NATURAL_MATERIAL_COLLECTION.md`, "Decided by the build, for the owner": the record's word
+   «χρώματα» / "colours" kept over the proposal's «αποχρώσεις» / "mixes"; the colour opened first read from the card
+   photograph's caption; a colour's column and sheet tied by its printed code and name; the table's values printed as
+   the record holds them; no slip note and no catalogue note (they are only in `unknown[]`); the slabs section titled
+   by what it holds. His merge approves them as built; each stays his to change by a new decision and a new pin.
+2. **The lock is pinned on this entry** (step 7 of `docs/page-workflow.md`): `docs/locks/natural-material-collection.md`
+   records the approval; what to collect, the layout, the files and the budgets are those of pull request #117.
+3. **Still open, in their own pull requests:** the nine colour descriptions are D-179's draft copy, for his reading;
+   the whole slabs and the two other still lifes wait for their upload to the picture store.
+4. **Numbers.** D-190 to D-201 are held by the four other collection builds of the round (parquet D-190 to D-192,
+   shading D-193 to D-195, kitchen D-196 to D-198, radiator D-199 to D-201), not merged when this entry was written.
+
 ## D-201 · 2026-12-21 · Add to board on a radiator collection's finish reads the Moodboards selection route
 
 **Awaiting the owner.** Decided by the build of D-199 so that the proposal's «Στο moodboard» on each glaze works
@@ -72,6 +121,262 @@ templates. Delegate to opus 5.5 subagents".
    (`afoideli_rc_enquiry_resolve()`, asked by `inc/enquiry/site.php`); any other query names nothing.
    `inc/enquiry/site.php` is a file of the frame's lock: it gains one block, as for every family before, and the
    frame's lock is pinned again on this entry. Nothing else of the frame changes.
+
+## D-198 · 2026-12-21 · No «Add to board» on a kitchen composition yet
+
+**Awaiting the owner.** The kitchen collection's proposal puts «Στο moodboard» beside each composition. The Moodboards
+index holds no composition photograph (Poetica's choices there are three finish swatches and two colours), and the
+selection route answers a product's finish, not a room. Placing a composition's photograph on a board means adding it
+to the index, a change to the Moodboards lock, which is not this build's. So the composition offers «Ζητήστε ραντεβού»
+and «+ Αποθήκευση» only. If the owner wants the board action, the composition's photograph becomes a visual-reference
+choice of the index in a pull request of its own, then the page gains the button.
+
+The same index still offers the SCAV 996 swatch, which the research shows is Pecan Oak and not Pecan Ash SCAV 1029 (the
+collection's colour `pecan-oak-scav-996-…` is itself correct); nothing in this build changes it.
+
+## D-197 · 2026-12-21 · A kitchen composition's doors, the maker's door close-ups and example cabinets
+
+**Awaiting the owner** for the wording; the facts are the maker's. Three optional fields, so `schema/VERSION` stays 4:
+
+- `product.doors[]`: the ids of the collection's `colours` a composition's legend names, a glazed door apart from its
+  solid twin (Poetica 2 has Pecan Ash with ribbed glass, not solid Pecan Ash). A door the collection's colours do not
+  list (Diamond Cream, Steel Stopsol) is named by the legend only.
+- `collection.doorDetails[]`: the doors the maker shows close up (Scavolini's four «must-haves»), each with its name, the
+  maker's words (from `facts`), the colours it stands for and its close-up where the store holds one. The ribbed-glass
+  door stands for the three glazed ash frames.
+- `collection.moduleExamples`: example cabinets read from the catalogue's drawings, height and depth of the side
+  panels, the widths and base heights of that row, in millimetres, with a note that they are not a kitchen's size. The
+  row names («Κρεμαστό Air Box», «Στήλη φούρνου», …) are Afoi Deli's words and await the owner.
+
+`npm run content:check` refuses a `doors` or `doorDetails[].colours` entry that is not a colour of the collection.
+
+Poetica's records were filled from the reviewed research of 20 December
+(`scraping/_research/2026-12-20/scavolini-poetica/source.json`), which cites the 2026 edition of the catalogue
+(`Poetica.pdf`, added as a source): the nine compositions' `doors`, the four close-ups (their photographs are in the
+owner's private archive, not in the store: the page shows the pending frame), the six cabinet rows (printed pages 122,
+124, 126), and Poetica 2's worktop, which the older edition's legend did not print: Breccia Medicea, profile 6G60 2 cm
+thick; profile 6I60 with an integrated sink, 65 cm deep, 22 cm overall height; the sheet's own thickness unknown. No
+text of GPT's draft copy (D-179, in the unmerged #102) was taken: the summary, the introduction and the door words are
+the records' own.
+
+## D-196 · 2026-12-21 · The kitchen collection page is built from its v2 design, on the listing tables
+
+The owner: "Start building the 5 new collection templates" (21 December 2026), on the designs he merged (D-180). The
+kitchen collection (`kitchen-collection`, pilot Scavolini Poetica) is a new family on the shared base:
+`inc/kitchen-collection.php`, its view, sheet and script, and a listing mapping in the plugin
+(`inc/listing/families/kitchen-collection.php`). Its specification is `docs/design/pages/KITCHEN_COLLECTION.md` and its
+draft lock `docs/locks/kitchen-collection.{md,json}`.
+
+- **The compositions come from the listing tables.** A collection page reads at most three records (D-103); a kitchen's
+  compositions are products, so the import projects each into a card (name, layout, photograph, legend, doors) and the
+  page reads one slice: one batch of 24, a plain link to the next.
+- **The layout is read from the maker's caption** (`type.en`), never from a picture; the filter runs in the browser on
+  the compositions the page holds, offered only when it holds them all.
+- **Doors and worktop are printed as the legend prints them**, not shortened (the short form would drop the fronts no
+  colour lists).
+- **The appointment** hands the request band the type `showroom` and the composition's own page, which the band already
+  names; no booking system.
+- **The request band names a kitchen collection's page and its files** (`?doc=`): `inc/enquiry/site.php` asks the
+  family's resolver in one block, so the frame's lock is pinned again on this decision, as the sibling builds of this
+  round do.
+
+Every choice the proposal left open is listed in the specification under "Decided by the build", **awaiting the
+owner**.
+
+## D-195 · 2026-12-21 · A shading collection's requests are named from its records, in the frame's resolver
+
+**Decided by the build, awaiting the owner**, for D-193. The proposal's «Ζητήστε δείγμα» and «Ζητήστε το αρχείο» name
+the module in its colour and the exact file (#107, NOTES.md §3: "Each request names the exact document"; "bind sample
+actions to the chosen product's samples flow"). The pack names only the page and the module without a colour, and the
+request band names an attachment only through `afoideli_enquiry_resolve()` (`inc/enquiry/site.php`), which asks each
+family's resolver in turn and has no filter.
+
+1. **`afoideli_shadecoll_enquiry_resolve()`** (`inc/shading-collection.php`) answers for a shading collection's page,
+   its files (`?doc=`), each of its products and each product in one of its documented finishes (`?fin=`), from the
+   records, as the tap collection's does (D-054). Any other query names nothing.
+2. **`inc/enquiry/site.php` asks it**, after the sanitary resolvers and before the tile product's, in one block of the
+   same shape as the others. That file is the frame lock's: the frame lock is pinned again on this entry, its pages
+   otherwise unchanged. Reversible: without the block the band attaches the module without its colour.
+3. When a `shading-product` family is built, it takes the products' answers over, as the tap product did from the tap
+   collection (D-074).
+
+## D-194 · 2026-12-21 · Emisferi's mapping for the shading collection page: three record fields, a credit, the maker's packing
+
+**Decided by the build, awaiting the owner**, for D-193, from the proposal's "Needs a field" (#107, NOTES.md §6) and
+GPT's source review (`scraping/_research/2026-12-20/mutina-emisferi/source.json`, #98). Each value entered was read
+again in Mutina's own documents on 21 December 2026 (the technical sheet at the single-underscore address the review
+gives, and the catalogue).
+
+1. **New, optional record fields** (`lib/content/schemas/`), each written by the sidecar through the digest
+   (`scripts/lib/digest/shading.ts`) and held by integrity rule 3: a collection's `finishSettings` (Afoi Deli's choice
+   of the photograph that shows a product in a finish, the picture named by its slot: card, hero, wide or a position of
+   the gallery), `patterns` (a heading, a text and one or two such pictures) and `packing` (the maker's packing table,
+   in the shape of `configurations`, cells as printed); and a picture's `credit`. Optional, so `schema/VERSION` stays 4
+   (D-182's rule); the plugin needs no change.
+2. **Entered for Emisferi**, in its sidecar and its record: the packing row as printed on the technical sheet, English
+   part, p. 10 (9,18 pieces per m², 1 per box, 46 boxes per pallet, 5,60 kg, 257,60 kg, 5,01 m²); the key fact
+   «Εφαρμογές» / "Applications" from the sheet's specification («Non structural artisanal partition elements»;
+   «Suitable for both residential and commercial areas»), placed before the adhesive so that the complementary pieces
+   stay beside it; the glaze line as the collection's fact, GPT's `copy.product` checked against the catalogue p. 4;
+   Beige's setting, the card's photograph (the Beige wall). Its `unknown` gains the English sheet's «tape casting»
+   (its other parts and the catalogue say slip casting), the anchoring drawing whose labels do not match its arrows, and
+   where the glaze line and the setting come from; it loses "the packing table is not shown".
+3. **Not entered, until the owner decides:** GPT's introduction (the record keeps Mutina's own); the five photographs of
+   Nicolò Panzeri and the Light Blue counter the design shows, which are not in the picture store (four of the maker's
+   page, `ambient-03` to `ambient-06`, are already listed in `collected.json`; the press archive is on his computer); every
+   photograph credit, whose spelling the review flags («ModoFotgrafia.it»); the CAD archive; the corrected address of
+   the technical sheet in the record's sources; the files' languages. Until then the page shows each part's behaviour
+   when absent: Light Blue and Brown show the module alone, and the pattern is left out.
+4. D-179 (pull request #102, open) reads the owner's "Yes yes and yes" as approving GPT's copy as starting text; this
+   build uses one sentence of it, and lists it for him.
+
+## D-193 · 2026-12-21 · The shading collection page is built from its merged design
+
+**Decided by the owner.** He merged GPT's design of the shading collection page, pull request #107 (Mutina Emisferi),
+on 20 December 2026 at 20:24 Athens time, with the other merged collection designs ("Orfeas has approved the designs.
+No further design confirmation is needed for these seven collection templates", D-180), and on 21 December asked:
+"Start building the 5 new collection templates."
+
+1. **A new family**, `shading-collection`, for every collection record with `category: shading`, on the shared base
+   (`inc/family.php`): `inc/shading-collection.php`, `views/shading-collection.php`, its sheet and its script. Its
+   specification is `docs/design/pages/SHADING_COLLECTION.md`, its lock `docs/locks/shading-collection.md`, a draft
+   until he merges the build; its suite `tests/wp/suites/shading-collection.mjs`.
+2. **What the proposal left open** is decided by the build and listed in the specification, "Decided by the build",
+   for him; each is reversible.
+3. **The data** the page needs is D-194; the request band's names are D-195. Nothing is deployed.
+
+## D-192 · 2026-12-21 · The request band names a parquet article, a shade and a question: the frame's resolver asks the family
+
+**Decided by the build, awaiting the owner** (D-190). A request about a parquet article must name the exact article,
+and the server refuses an attachment it cannot name (`afoideli_enquiry_attached()`). The frame's
+`inc/enquiry/site.php` asks each family's resolver in turn and has no hook, so it gains one call, to
+`afoideli_pc_enquiry_resolve()` (`inc/parquet-collection.php`), before the sanitary product's. And the saved list keeps
+a collection's address only when it names an article (`productItem()` in `assets/js/core.js`: `cod`, `m` or `t`), so it
+also accepts one that names a shade, a format and a grade together (`col`, `fmt`, `grd`), and its list of an
+address's allowed keys (`catalogueHref()`) gains `fmt` and `grd`. Nothing else of the frame
+changes.
+
+1. **What it names**, in Greek as every email's words are: the page («Original Parquet Impregnati»); a shade, `?col=`
+   («… · Noce Miele»: a sample); an exact article, `?col&fmt&grd` («… · Noce Miele · DOGHE TOSCANE 190 · Standard Prime
+   · DT/RO/2/SX»); a pair the record holds for other shades but not this one, the same keys («… · Milano Eleganza ·
+   SPINA FRANCESE 45° · Standard Prime · Ερώτηση»), with no code; a file, `?doc=`. Any other query names nothing;
+   nothing is repaired. The article is named by its three ids, not by its code: the band's rules allow no «/» in a
+   query (`inc/enquiry/rules.php`).
+2. **The frame's lock is pinned again** on this entry (`npm run locks:pin -- frame --decision=D-192`), since
+   `inc/enquiry/site.php` and `assets/js/core.js` are its files. His merge of the build approves or overturns this.
+
+## D-191 · 2026-12-21 · A collection's grades of wood, a code per shade, format and grade, and a shade's room photograph
+
+**Decided by the build, awaiting the owner** (D-190): "New, the maker states it" of step 3 of `docs/page-workflow.md`.
+Original Parquet prints one code per shade, format and grade; the record had no place for a grade, so its sheet's codes
+(collected on 2026-11-21 into `collected.json`, `sizes[].sheetCodes`) were not shown, and its key fact sent visitors to
+the sheet.
+
+1. **The schema** (`lib/content/schemas/`): a collection's `grades` (id, name as printed, the mark printed beside it,
+   an optional photograph), a size row's `grade`, and a colour's `setting`, its own room photograph. All optional, so
+   `schema/VERSION` stays 4, as for D-182's optional field. Integrity rule 3: grade ids once; with grades every size
+   row names one of them and each format and grade is one row; a product's rows name none.
+2. **The digest** reads the sheet's columns when the sidecar names the grades (`grades`: id, name, column), one row per
+   format and grade, withheld codes left out; and a colour's room photograph where the sidecar's `settings` names the
+   file collected.json gives as that colour's `roomPhoto`. `tests/scripts/digest/digest-impregnati.test.ts` holds the
+   pilot's record to the digest's mapping, byte for byte.
+3. **Impregnati** shows 121 codes: 7 formats × 2 grades × 9 shades, less the five the sheet prints against its own
+   pattern or the 2026 catalogue prints otherwise (Milano Eleganza's two chevrons in both grades; Noce Scuro's Tre
+   Formati in Standard Prime), now `withheld` with their conflicts in `unknown`. They agree code for code with the 162
+   rows transcribed independently in `scraping/_research/2026-12-20/original-parquet-impregnati/source.json` (D-179,
+   #102). SUPERDOGHE 260 and JUMBO SPINA 45° stay withheld whole, as before. The «Codes» key fact is removed.
+4. **Photographs.** Only Noce Miele's room photograph is in the picture store (the card's and the hero's file); the
+   other eight and the two grade photographs are in the owner's archive and are added, with their sidecar entries, in
+   a data pull request. Until then the page shows their pending frame.
+5. **Not taken from the research folder:** the grades' criteria (knot diameters, the 5 % allowance) and GPT's
+   descriptive lines; they are not in collected.json. GPT's alternative text of Noce Miele's room photograph is used,
+   as D-179, 3 (#102, the owner's "yes") allows.
+
+## D-190 · 2026-12-21 · The parquet collection is built from its merged design, on the shared base
+
+**Decided by the owner.** He merged GPT's design of the parquet collection, pull request #105 (Original Parquet
+Impregnati), on 20 December 2026 at 20:24 Athens time (merge `1e3c167`), with his brief of that evening for the seven
+merged collection designs: "Orfeas has approved the designs. No further design confirmation is needed for these seven
+collection templates. Each build, its lock and any production release still follow the repository's review process."
+(D-180). On 21 December 2026 he asked: "Start building the 5 new collection templates."
+
+1. **The family** `parquet-collection` draws every collection with `category: parquet`, in a family of its own on
+   `inc/family.php` (D-115), with its specification `docs/design/pages/PARQUET_COLLECTION.md` and a draft lock
+   `docs/locks/parquet-collection.md`. It replaces the pack's page of Impregnati. It is one pull request,
+   `parquet-collection-build`; his approval of the build gets its own entry after his merge, and the lock is pinned on
+   it (step 7).
+2. **What the page does**: the shades with their strip and room photograph and the sample request; the formats and
+   grades as radio groups; every code of the record in the first HTML, the chosen row with its save and its question;
+   the pairs without a code named as questions; the facts and files; the frame's request band. The choice has an
+   address, `?col&fmt&grd`, canonical without it.
+3. **Decided by the build, awaiting the owner**, each listed in the specification's last section and the pull request:
+   the opener's facts line (shade and grade counts, not a rewritten thickness); the opener shows the record's
+   photographs, not the proposal's editorial three; the formats are not grouped by laying pattern (no field; the maker
+   prints none); names and sizes as printed; grades without criteria or photographs until collected; the technical
+   details as the record's facts; the frame's band and heading; the record's summary, not GPT's.
+4. **No «Στο moodboard»**: the Moodboards selection route (D-160) places a product's selection; a collection's article
+   with no product record is not one of its kinds, and changing the route is the Moodboards lock's scope. Asked of the
+   owner.
+5. **Nothing is deployed.**
+
+## D-189 · 2026-12-21 · Add to board on a natural material colour reads the Moodboards choices route
+
+**Awaiting the owner.** Decided by the build of D-187 so that the proposal's «Στο moodboard» under each colour works
+without changing a file of the Moodboards lock.
+
+1. **What is placed** is the colour's own sample as a visual reference: the choice `c:<colour id>` that the Moodboards
+   index already derives for every documented colour of a natural material collection (the plugin's
+   `inc/moodboards/derive.php`), never an exact article (the family has no products and its codes are colours').
+2. **How it is read**: one `GET /wp-json/afd/v1/moodboards/choices?ids=<collection>|c:<colour>` per action, the route
+   the Moodboards page already answers. The entry (the collection's id, name, maker and address) is printed by the
+   page. The selection route (D-160) answers products only and is not changed.
+3. **No action** where the colour has no sample, or the language's Moodboards build does not exist.
+
+## D-188 · 2026-12-21 · A colour of a collection may carry a short description, a whole slab and a still life
+
+**Awaiting the owner.** Decided by the build of D-187: the proposal's "Needs a field" (section 6) asks for a short
+localized description per colour, a whole-slab photograph and an optional still life.
+
+1. **The record** (`lib/content/schemas/shared.ts`, `ColourOption`): `desc` (Localized, Afoi Deli's text), `slab` and
+   `still` (ImageRef, the maker's photographs). Optional, so `schema/VERSION` stays 4.
+2. **The sidecar** (`scripts/lib/digest/schemas.ts`): `optionDetails`, one entry per colour by its printed name, with
+   `desc` and its `source` (what it was checked against), and `slab` and `still` as pictures of `collected.json`, each
+   with its alt text. The digest writes them onto the colour (`scripts/lib/digest/range.ts`); a name no colour has, an
+   entry named twice or an empty entry is refused.
+3. **The pilot**: Euval Matheria's nine descriptions are GPT's drafts from `scraping/_research/2026-12-20/euval-matheria/`,
+   which the owner approved as the starting text on #98 ("Merged. Yes yes and yes", D-179 in pull request #102), checked
+   against each colour's page on euval.com as `collected.json` holds it; the record's `unknown` says they await his
+   review. Two differ in a word from the maker's: KODRA's «warm grey» where Euval prints «taupe», and TAKAI's
+   «Angular» and «charcoal», which Euval does not print (it prints «anthracite»). They are carried as drafted, for him
+   to change. The record was written by hand as the digest writes it: the digest cannot run here, because the
+   collection's pictures are on the owner's computer.
+4. **The nine slabs and the NUREK and TAKAI still lifes are not added**: their files are in the private archive
+   (D-179, 2) and not in the picture store, and only the owner can upload them (D-026). The page shows its behaviour
+   when absent until then; adding them is a sidecar entry each and a digest run on his computer.
+
+## D-187 · 2026-12-21 · The natural material collection page is built from its v2 design, as a new family
+
+**Decided by the owner.** He merged GPT's v2 design `natural-material-collection`, pull request #106, on 20 December
+2026 (merge commit `dcc87f2`), within his brief for the seven v2 collection designs: "Orfeas has approved the designs.
+No further design confirmation is needed for these seven collection templates. Each build, its lock and any production
+release still follow the repository's review process." (D-180). On 21 December 2026 he asked: "Start building the 5
+new collection templates. Delegate to opus 5.5 subagents".
+
+1. **A new family**, `natural-material-collection`, for every collection record with `category: natural-materials`
+   (Euval Matheria today), on the shared base (`inc/family.php`, D-115): `inc/natural-material-collection.php`, its
+   view, sheet and script, joined to the router before the pack. The pack no longer draws these pages.
+2. **The build is one pull request**, `natural-material-collection-build`, with its specification
+   (`docs/design/pages/NATURAL_MATERIAL_COLLECTION.md`) and a draft lock; the lock is pinned after his merge (step 7 of
+   `docs/page-workflow.md`). Nothing is deployed.
+3. **What the build decided where the proposal and the rules are silent** is listed in the specification, "Decided by
+   the build, for the owner", each **awaiting the owner**: the record's word «χρώματα» kept over the proposal's
+   «αποχρώσεις»; the colour opened first read from the card's caption; a colour's column and sheet tied by its printed
+   code and name; the values printed as the record holds them; no slip or catalogue note (they are only in
+   `unknown`); the slabs section titled by what it holds.
+4. **The request band** names a colour (`?col=<id>`) and a file (`?doc=<key>`) of such a collection from its record
+   (`afoideli_nm_enquiry_resolve()`, asked by `inc/enquiry/site.php`); any other query names nothing.
+   `inc/enquiry/site.php` is a file of the frame's lock: it gains one block, as for every family before (the tap and
+   sanitary collections), and the frame's lock is pinned again on this entry. Nothing else of the frame changes.
 
 ## D-186 · 2026-12-21 · The tiles category v2 is approved as built, and its lock pinned
 

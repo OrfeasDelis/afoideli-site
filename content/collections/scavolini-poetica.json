@@ -26,6 +26,13 @@
       "file": "scraping/SCAVOLINI/POETICA/documents/colour-chart.pdf",
       "url": "https://www.scavolini.com/Tools/create_PDF.aspx?p_id=19275",
       "retrieved": "2026-10-08"
+    },
+    {
+      "label": "Scavolini Poetica catalogue, 2026 edition (PDF, seven languages, no Greek)",
+      "file": null,
+      "url": "https://scavolini-cdn.thron.com/delivery/public/document/scavolini/ccb09ae5-5e11-42f8-9fd7-ff1e48b6144c/nuctwf/WEB/Poetica.pdf",
+      "retrieved": "2026-12-20",
+      "page": "catalogue printed pages 122, 124 and 126; the four must-haves on the maker's page"
     }
   ],
   "unknown": [
@@ -2345,6 +2352,164 @@
     "types": [
       "info",
       "showroom"
+    ]
+  },
+  "doorDetails": [
+    {
+      "id": "pecan-ash",
+      "name": {
+        "el": "Pecan Ash",
+        "en": "Pecan Ash"
+      },
+      "colours": [
+        "pecan-ash-scav-1029-anta-telaio-legno-sp-2-3-cm"
+      ],
+      "text": {
+        "el": "Φυσική αισθητική. Πόρτα (πάχους 23 mm): λεπτό πλαίσιο από ξύλο φράξου και κεντρικό πάνελ με καπλαμά στο ίδιο φινίρισμα ξύλου. Η απόχρωση αυτού του βαμμένου ξύλου τυλίγει την κουζίνα με γοητεία: η παρουσία των νερών μισής φλόγας επιτρέπει να εκτιμηθούν πλήρως η ζεστασιά του φινιρίσματος και η απτική γοητεία της σύνθεσης.",
+        "en": "Natural Aesthetics. Door (23 mm thick): slim Ash wood frame and central panel veneered in the same wood finish. The hue of this stained wood envelops the kitchen in charm: the presence of the half flame grain allows the warmth of the wood finish and the textured appeal of the composition to be appreciated fully."
+      }
+    },
+    {
+      "id": "ribbed-glass",
+      "name": {
+        "el": "Ριγέ σατινέ γυαλί",
+        "en": "Satin finish Ribbed glass"
+      },
+      "colours": [
+        "pecan-ash-scav-1029-anta-telaio-legno-vetro-millerighe-sp-2-3-cm",
+        "rice-ash-scav-1028-anta-telaio-legno-vetro-millerighe-sp-2-3-cm",
+        "iron-grey-ash-scav-1030-anta-telaio-legno-vetro-millerighe-sp-2-3-cm"
+      ],
+      "text": {
+        "el": "Φύση και αρχιτεκτονική. Πόρτα (πάχους 23 mm): λεπτό πλαίσιο από μασίφ ξύλο φράξου και ριγέ γυαλί με σατινέ φινίρισμα. Ο συνδυασμός τόσο απροσδόκητων υλικών δημιουργεί ένα απολύτως εκπληκτικό και ταυτόχρονα οικείο περιβάλλον στο σπίτι: η ημιδιαφάνεια και η φωτεινότητα του γυαλιού αναμειγνύονται με τη ζεστασιά του ξύλου.",
+        "en": "Nature and Architecture. Door (23 mm thick): slim solid Ash wood frame and Satin finish Ribbed glass. The combination of such unexpected materials creates an absolutely surprising, yet familiar, home environment: the semi-transparency and luminosity of glass blend with the warmth of wood."
+      }
+    },
+    {
+      "id": "rice-ash",
+      "name": {
+        "el": "Rice Ash",
+        "en": "Rice Ash"
+      },
+      "colours": [
+        "rice-ash-scav-1028-anta-telaio-legno-sp-2-3-cm"
+      ],
+      "text": {
+        "el": "Σύγχρονη φωτεινότητα. Πόρτα (πάχους 23 mm): λεπτό πλαίσιο από ξύλο φράξου και κεντρικό πάνελ με καπλαμά στο ίδιο φινίρισμα ξύλου. Βρίσκει την τέλεια ισορροπία ανάμεσα στην παράδοση και το εκλεπτυσμένο σύγχρονο στυλ: αυτή η απόχρωση ξύλου χαρακτηρίζει φιλόξενους χώρους λουσμένους στον ήλιο, απόλυτα σύμφωνους με την απλότητα των σχημάτων.",
+        "en": "Contemporary brightness. Door (23 mm thick): slim Ash wood frame and central panel veneered in the same wood finish. Striking the perfect balance between tradition and sophisticated contemporary style: this wood tone defines welcoming, sun-kissed spaces, perfectly in keeping with the simplicity of the shapes."
+      }
+    },
+    {
+      "id": "iron-grey-ash",
+      "name": {
+        "el": "Iron Grey Ash",
+        "en": "Iron Grey Ash"
+      },
+      "colours": [
+        "iron-grey-ash-scav-1030-anta-telaio-legno-sp-2-3-cm"
+      ],
+      "text": {
+        "el": "Εκλεπτυσμένη αισθητική. Πόρτα (πάχους 23 mm): λεπτό πλαίσιο από ξύλο φράξου και κεντρικό πάνελ με καπλαμά στο ίδιο φινίρισμα ξύλου. Ένα στυλ με ισχυρή εντύπωση: η σκούρα απόχρωση του ξύλου τονίζει την αρρενωπή γοητεία αυτού του σχεδίου, δημιουργώντας ένα αποφασιστικά εκλεπτυσμένο περιβάλλον.",
+        "en": "Sophisticated aesthetics. Door (23 mm thick): slim Ash wood frame and central panel veneered in the same wood finish. A style with a powerful impact: the dark hue of the wood enhances the masculine allure of this design, creating a decidedly sophisticated environment."
+      }
+    }
+  ],
+  "moduleExamples": {
+    "source": {
+      "el": "Κατάλογος Scavolini Poetica, έκδοση 2026, σελίδες 122, 124 και 126",
+      "en": "Scavolini Poetica catalogue, 2026 edition, pages 122, 124 and 126"
+    },
+    "note": {
+      "el": "Το ύψος και το βάθος αφορούν τα πλαϊνά κάθε μονάδας· το ύψος της βάσης δίνεται χωριστά, όπου ο κατάλογος το αναφέρει. Είναι παραδείγματα μονάδων, όχι οι διαστάσεις μιας κουζίνας.",
+      "en": "Height and depth are those of each unit's side panels; the base height is given separately, where the catalogue states it. These are example units, not the size of a kitchen."
+    },
+    "rows": [
+      {
+        "name": {
+          "el": "Κρεμαστό Air Box",
+          "en": "Air Box wall unit"
+        },
+        "heightMm": 800,
+        "depthMm": 340,
+        "widthsMm": [
+          450,
+          600,
+          900
+        ]
+      },
+      {
+        "name": {
+          "el": "Κρεμαστό Air Box",
+          "en": "Air Box wall unit"
+        },
+        "heightMm": 1200,
+        "depthMm": 340,
+        "widthsMm": [
+          450,
+          600,
+          900
+        ]
+      },
+      {
+        "name": {
+          "el": "Στήλη Air Box",
+          "en": "Air Box tall unit"
+        },
+        "heightMm": 2200,
+        "depthMm": 563,
+        "widthsMm": [
+          450,
+          600,
+          900
+        ],
+        "baseHeightsMm": [
+          80,
+          100
+        ]
+      },
+      {
+        "name": {
+          "el": "Στήλη Air Box",
+          "en": "Air Box tall unit"
+        },
+        "heightMm": 2260,
+        "depthMm": 563,
+        "widthsMm": [
+          450,
+          600,
+          900
+        ],
+        "baseHeightsMm": [
+          20
+        ]
+      },
+      {
+        "name": {
+          "el": "Στήλη φούρνου",
+          "en": "Oven tower"
+        },
+        "heightMm": 2200,
+        "depthMm": 563,
+        "widthsMm": [
+          600,
+          750
+        ],
+        "baseHeightsMm": [
+          80,
+          100
+        ]
+      },
+      {
+        "name": {
+          "el": "Χαμηλή στήλη φούρνου",
+          "en": "Low oven tower"
+        },
+        "heightMm": 1448,
+        "depthMm": 563,
+        "widthsMm": [
+          600
+        ]
+      }
     ]
   }
 }

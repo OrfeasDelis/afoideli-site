@@ -111,6 +111,7 @@
     "Euval's 2025 catalogue prints six Matheria colours (the 82.xx); the three 83.xx colours were published on the site after it.",
     "The colour pages print a compressive strength («from 70 to 100 N/mm²») that no sheet prints; it is not shown.",
     "The collection page has no opening photograph: it shows its title, one sentence and the nine colours' cards. The record's photograph is the still life of the 83.10 KOREN colour page; each colour page also shows its slab standing in Euval's production hall, which the record does not use.",
+    "The nine colours' short descriptions are Afoi Deli's draft (GPT's, scraping/_research/2026-12-20/euval-matheria/, approved as starting text on #98, D-179), checked against each colour's page on euval.com and awaiting the owner's review (D-188): KODRA's «warm grey» where Euval prints «taupe», and TAKAI's «Angular» and «charcoal», which Euval does not print (it prints «anthracite»).",
     "Euval prints its surfaces (honed R9, honed R10, sandblasted R11, brushed, polished) for all its terrazzo; no page or sheet read ties one to a Matheria colour, so the record shows none. Its own sources also disagree on the slip class of «polished»: the specification (page 2) and the catalogue (page 38), seen rendered, and the Slabs page give it no class and pair R10 with «honed R10», while the Terrazzo technical specifications page prints «polished R10».",
     "Euval prints its slab, tile, stair and skirting sizes and thicknesses (in cm) for all its terrazzo; no page or sheet read ties one to a Matheria colour, so the record shows none, and its own pages disagree on several of them.",
     "The source prints no Greek: the Greek copy of this record translates its English text (Euval, Matheria collection page (en), its sentence without «innovative» and «modern concept of design», with the colours it lists; and the Care and maintainance page's first sentence on EUVAL® terrazzo) and awaits the owner's review.",
@@ -148,6 +149,10 @@
       "group": {
         "el": "Χρώματα",
         "en": "Colours"
+      },
+      "desc": {
+        "el": "Λευκή βάση με ανοιχτόχρωμες ψηφίδες μαρμάρου Carrara.",
+        "en": "Pale Carrara marble fragments in a white ground."
       }
     },
     {
@@ -162,6 +167,10 @@
       "group": {
         "el": "Χρώματα",
         "en": "Colours"
+      },
+      "desc": {
+        "el": "Λευκό μάρμαρο Carrara και γκρίζα πέτρα σε ανοιχτή γκρι βάση.",
+        "en": "White Carrara marble and grey stone in a light grey ground."
       }
     },
     {
@@ -176,6 +185,10 @@
       "group": {
         "el": "Χρώματα",
         "en": "Colours"
+      },
+      "desc": {
+        "el": "Σκούρες πράσινες και γκριζοκάστανες ψηφίδες σε ανοιχτό πράσινο terrazzo.",
+        "en": "Dark green and grey-brown pieces scattered across pale green terrazzo."
       }
     },
     {
@@ -190,6 +203,10 @@
       "group": {
         "el": "Χρώματα",
         "en": "Colours"
+      },
+      "desc": {
+        "el": "Μικρές και μεγάλες ψηφίδες σε θερμές γκρι αποχρώσεις.",
+        "en": "A mix of fine and coarse chips in warm grey tones."
       }
     },
     {
@@ -204,6 +221,10 @@
       "group": {
         "el": "Χρώματα",
         "en": "Colours"
+      },
+      "desc": {
+        "el": "Λευκές, μαύρες και γκριζοκάστανες ψηφίδες σε ανθρακί βάση.",
+        "en": "White, black and taupe fragments on an anthracite ground."
       }
     },
     {
@@ -218,6 +239,10 @@
       "group": {
         "el": "Χρώματα",
         "en": "Colours"
+      },
+      "desc": {
+        "el": "Λευκές ψηφίδες ανάμεσα σε μαύρα κομμάτια μαρμάρου πάνω σε μαύρη βάση.",
+        "en": "Bright white fragments among black marble chips on black."
       }
     },
     {
@@ -232,6 +257,10 @@
       "group": {
         "el": "Χρώματα",
         "en": "Colours"
+      },
+      "desc": {
+        "el": "Λευκό και γκρι μάρμαρο με αποχρώσεις τερακότας και μικρές πράσινες λεπτομέρειες.",
+        "en": "White and grey marble mixed with terracotta tones and traces of green."
       }
     },
     {
@@ -246,6 +275,10 @@
       "group": {
         "el": "Χρώματα",
         "en": "Colours"
+      },
+      "desc": {
+        "el": "Ασημόλευκο μάρμαρο και γήινες ψηφίδες σε γκριζοκάστανη βάση.",
+        "en": "Silver-white marble and warm earth tones on a taupe ground."
       }
     },
     {
@@ -260,6 +293,10 @@
       "group": {
         "el": "Χρώματα",
         "en": "Colours"
+      },
+      "desc": {
+        "el": "Γωνιώδεις ψηφίδες λευκού, ασημόγκριζου και ανθρακί μαρμάρου σε λευκή βάση.",
+        "en": "Angular white, silver-grey and charcoal marble fragments on white."
       }
     }
   ],

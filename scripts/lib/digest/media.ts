@@ -150,6 +150,7 @@ export function imageRef(ctx: Context, choice: PictureChoice, field: string): Im
     ...namedCaption(ctx, choice, field),
     ...(choice.position === undefined ? {} : { position: choice.position }),
     ...imageRights(ctx, image),
+    ...(choice.credit === undefined ? {} : { credit: choice.credit }),
     ...(shown.length === 0 ? {} : { shown: [...shown] }),
   };
 }

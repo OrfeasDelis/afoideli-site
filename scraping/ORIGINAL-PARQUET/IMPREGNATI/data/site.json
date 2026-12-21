@@ -51,16 +51,6 @@
         "el": "Δρυς (Oak)",
         "en": "Oak"
       }
-    },
-    {
-      "label": {
-        "el": "Κωδικοί",
-        "en": "Codes"
-      },
-      "value": {
-        "el": "Ανά χρώμα, μέγεθος και ποιότητα, στις τεχνικές προδιαγραφές",
-        "en": "Per colour, format and grade, in the technical specifications"
-      }
     }
   ],
   "optionImages": [
@@ -110,6 +100,16 @@
       "proof": "The page's gallery captions the thumbnail that links this file with the colour's name («Noce Coffee» on the English page), and the Italian page captions it with the same name."
     }
   ],
+  "settings": [
+    {
+      "option": "Noce Miele",
+      "file": "images/tintonocemiele-ambientazione.jpg",
+      "alt": {
+        "el": "Δρύινο δάπεδο Noce Miele με πήλινο αγγείο και ποτιστήρια",
+        "en": "Noce Miele oak flooring with a clay vessel and watering cans"
+      }
+    }
+  ],
   "formatGroups": [],
   "withheldFormats": [
     {
@@ -135,6 +135,18 @@
         "el": "Ονομαστικό πάχος ευγενούς στρώσης +/- 0,5 mm",
         "en": "Nominal top layer +/- 0.5 mm"
       }
+    }
+  ],
+  "grades": [
+    {
+      "id": "standard-prime",
+      "name": "Standard Prime",
+      "column": "STANDARD PRIME"
+    },
+    {
+      "id": "rustic-select",
+      "name": "Rustic Select",
+      "column": "SELECT RUSTICO"
     }
   ],
   "sizeWords": true,
@@ -183,10 +195,8 @@
     "collection.pageUrlIt": "The Italian page, compared by the collector; the record cites the English page.",
     "collection.productLine": "The menu group the page sits in (CORPORATE PRODUCTS), not a fact of the floor.",
     "collection.woodSpecies": "Shown as the key fact «Είδος ξύλου / Wood species».",
-    "collection.grades": "Shown as a fact: the two grades and their norm.",
     "collection.formatNotes": "Shown as the format legend («*», «**»).",
     "collection.brandSurfacesAndFinishes": "The brand's surfaces and finishes, not tied to Impregnati (unknown).",
-    "collection.colours[].roomPhoto": "Each colour's room photograph; the card uses Noce Miele's.",
     "collection.colours[].printed": "The collector's record of where each colour's name is printed.",
     "collection.colours[].technicalSheetPage": "Each colour's page of the sheet, which is offered whole.",
     "collection.sizes[].nameIt": "The Italian name of the format; the record shows the English page's.",
@@ -199,16 +209,13 @@
     "collection.documents[].languages": "The languages each document prints.",
     "collection.documents[].notOnDownloadList": "The collector's note on the catalogue over the download limit, which is not offered.",
     "collection.symbolsImage": "The page's symbols picture as read on it: the record states three of its marks as facts (underfloor heating, formaldehyde class E1, indoor-air emission class A+) and names the others in unknown.",
-    "collection.sizes[].printedSheet": "The sheet's own line for each format; the row shows the English page's line, and the two the sheet contradicts are withheld.",
-    "collection.sizes[].sheetCodes": "The sheet's article codes by grade and colour: the record has no place for a grade, so it shows none and its key fact says where they are printed (unknown)."
+    "collection.sizes[].printedSheet": "The sheet's own line for each format; the row shows the English page's line, and the two the sheet contradicts are withheld."
   },
   "enquiry": [
     "samples",
     "info"
   ],
   "unknown": [
-    "The technical sheet prints an article code for every colour, format and grade (for example «SD/RO/2/SX», Superdoghe 260 in Noce Miele, Standard Prime); the record has no place for the grade, so no code is shown here: they are in the technical specifications.",
-    "Five of the sheet's codes break its own pattern, so they would be withheld if the codes were shown: on the Milano Eleganza page, Spina Francese 45° prints «SPUN/RO/S45/MIL/SX» and «SPUN/RO/S45/MIL/RX» and Spina Ungherese 30° prints «SPFR/RO/S30/MIL/SX» and «SPFR/RO/S30/MIL/RX», where the other eight colours print SPFR for the first and SPUN for the second; on the Noce Scuro page, Tre Formati prints «TR/RO/EU/SX» beside «TR/RO/U/RX».",
     "Each code on the sheet has a two-digit figure beside it (54 to 73), the same for every colour, printed under no heading; it may be a list price and is neither recorded nor shown.",
     "No finish is stated: the page says «different finishes» and names none; the brand's Surfaces & Finishes page lists surface aspects and finishes without tying them to Impregnati.",
     "The page's symbols picture also prints a fire reaction class «Cfl-s1» and resistance to chemical agents, each «a richiesta» (on request), the FSC® C106780 and PEFC/18-31-932 marks, which the page says cannot both be attributed to one product, and «normativa 11622-1» with its three classes unmarked: none of them is stated here.",
@@ -222,6 +229,29 @@
     "Brand-wide pictures not used: OP-formati-CORPORATE.jpg (1800×2341, the nine formats drawn as laid, natural oak), grading-criteria.jpg (1000×838, the grade criteria table) and standardprime.jpg and rusticaselect.jpg (400×908, natural oak floors illustrating the two grades).",
     "The two size rows withheld by name carry printedElsewhere in collected.json (what the sheet, the synoptic sheet and the formats drawing print for them); the digest drops withheld rows before it checks leftOut, so leftOut does not name it.",
     "The hero is the same photograph as the card, framed on the floor and the amphora (the head's frame is 3:2, the photograph 3:4), so its alt text names what that frame shows; the card's names the whole scene.",
-    "Round 17, wave 6: the head states no «Μεγέθη» key fact (sizeFact false), since the band's sizes tab lists the seven formats by name and the key fact repeated them as one long line; the thickness is stated once (thickness), the English page, the Italian page and the sheet having been compared on 2026-11-22 (raw/originalparquet.com_legni-impregnati_lang_en.html, raw/originalparquet.com_legni-impregnati.md, impregnati.pdf page 1 rendered)."
+    "Round 17, wave 6: the head states no «Μεγέθη» key fact (sizeFact false), since the band's sizes tab lists the seven formats by name and the key fact repeated them as one long line; the thickness is stated once (thickness), the English page, the Italian page and the sheet having been compared on 2026-11-22 (raw/originalparquet.com_legni-impregnati_lang_en.html, raw/originalparquet.com_legni-impregnati.md, impregnati.pdf page 1 rendered).",
+    "Parquet collection build (D-190, D-191), 2026-12-21: the sheet's codes by grade (collected.json's sizes[].sheetCodes, read by Records on 2026-11-21) are now the record's size rows, one per format and grade; they agree code for code with the 162 rows transcribed independently in scraping/_research/2026-12-20/original-parquet-impregnati/source.json (checked by script). The five irregular codes are withheld. Only Noce Miele's room photograph is in the picture store (it is the card's and the hero's); the other eight colours' room photographs (collected.json's colours[].roomPhoto) are on the owner's computer and get their settings entries when they are added to the store, as do the grades' two photographs (standardprime.jpg, rusticaselect.jpg of the research folder), which collected.json does not list yet."
+  ],
+  "withheld": [
+    {
+      "code": "SPUN/RO/S45/MIL/SX",
+      "note": "On the Milano Eleganza page (page 7) the sheet prints «SPUN/RO/S45/MIL/SX» for Spina Francese 45° in Standard Prime, where the other eight colours print SPFR for Spina Francese 45° and SPUN for Spina Ungherese 30°, and the 2026 catalogue (page 28) prints the same: the code is not shown until Original Parquet confirms it."
+    },
+    {
+      "code": "SPUN/RO/S45/MIL/RX",
+      "note": "On the Milano Eleganza page (page 7) the sheet prints «SPUN/RO/S45/MIL/RX» for Spina Francese 45° in Select Rustico, where the other eight colours print SPFR for Spina Francese 45° and SPUN for Spina Ungherese 30°, and the 2026 catalogue (page 28) prints the same: the code is not shown until Original Parquet confirms it."
+    },
+    {
+      "code": "SPFR/RO/S30/MIL/SX",
+      "note": "On the Milano Eleganza page (page 7) the sheet prints «SPFR/RO/S30/MIL/SX» for Spina Ungherese 30° in Standard Prime, where the other eight colours print SPFR for Spina Francese 45° and SPUN for Spina Ungherese 30°, and the 2026 catalogue (page 28) prints the same: the code is not shown until Original Parquet confirms it."
+    },
+    {
+      "code": "SPFR/RO/S30/MIL/RX",
+      "note": "On the Milano Eleganza page (page 7) the sheet prints «SPFR/RO/S30/MIL/RX» for Spina Ungherese 30° in Select Rustico, where the other eight colours print SPFR for Spina Francese 45° and SPUN for Spina Ungherese 30°, and the 2026 catalogue (page 28) prints the same: the code is not shown until Original Parquet confirms it."
+    },
+    {
+      "code": "TR/RO/EU/SX",
+      "note": "On the Noce Scuro page (page 8) the sheet prints «TR/RO/EU/SX» for Tre Formati in Standard Prime beside «TR/RO/U/RX» in Select Rustico, where every other Noce Scuro code carries «U», and the 2026 catalogue (page 29) prints «TR/RO/U/SX»: the code is not shown until Original Parquet confirms it."
+    }
   ]
 }

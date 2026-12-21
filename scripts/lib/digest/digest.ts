@@ -13,9 +13,11 @@ import { CHART_CAPTIONS_NOTE, mapCharts } from "./charts.ts";
 import { mapDecorProducts } from "./decor-products.ts";
 import { checkLeftOut } from "./leftout.ts";
 import { checkUnnamed, leftOutProducts, withoutLeftOut } from "./left-out-products.ts";
+import { mapGrades, withSettings } from "./grades.ts";
 import { mapMedia, uniqueJobs, type PictureJob } from "./media.ts";
 import { relativePaths } from "./paths.ts";
-import { mapProducts, requestDownload } from "./products.ts";
+import { mapProducts, productSlug, requestDownload } from "./products.ts";
+import { mapShading } from "./shading.ts";
 import { checkOptionNames, decorFacts, mapApplications, mapRange, optionNamesNote, printedFinishesDocument, sizeFact } from "./range.ts";
 import { refuse } from "./schemas.ts";
 import { checkSizeWords, sizeWordsNote } from "./size-words.ts";
@@ -116,7 +118,9 @@ const extensionOf = (address: string): string => /\.([a-z0-9]+)$/i.exec(address)
 /** Each withheld code is one a size or decor row prints. */
 function checkWithheld(ctx: Context): void {
   const { sizes, decors } = ctx.collected.collection;
-  const printed = new Set([...sizes.flatMap((row) => Object.values(row.codes)), ...decors.flatMap((decor) => [decor.code, ...Object.values(decor.codes)])]);
+  // A parquet sheet's codes by grade count as printed (D-191).
+  const sheet = sizes.flatMap((row) => Object.values(row.sheetCodes?.grades ?? {}).flatMap((codes) => Object.values(codes)));
+  const printed = new Set([...sizes.flatMap((row) => Object.values(row.codes)), ...sheet, ...decors.flatMap((decor) => [decor.code, ...Object.values(decor.codes)])]);
   ctx.site.withheld.forEach((entry, at) => {
     if (!printed.has(entry.code)) refuse(ctx.files.site, `withheld[${at}].code`, `"${entry.code}" is printed in no size or decor row`);
   });
@@ -381,6 +385,8 @@ export function digestCollection(input: DigestInput): Digest {
   checkOptionNames(ctx);
   const range = mapRange(ctx);
   const charts = mapCharts(ctx, range.colours);
+  const grades = mapGrades(ctx);
+  const settings = withSettings(ctx, charts.colours);
   const decors = decorFacts(ctx);
   const applications = mapApplications(ctx);
   const technical = mapTechnical(ctx);
@@ -418,6 +424,12 @@ export function digestCollection(input: DigestInput): Digest {
     ...wordsNote("the key facts give", [...new Set(keyFacts.flatMap((fact) => fact.words))]),
   ];
   const designer = collected.collection.designer ?? null;
+  const shownMedia = tieShownCodes(ctx, media.media, range.formats, allProducts);
+  const printed = collected.products.flatMap((entry) => {
+    const record = allProducts.find((product) => product.slug === productSlug(ctx, entry));
+    return record === undefined ? [] : [{ record, code: entry.code ?? null, name: entry.name }];
+  });
+  const shading = mapShading(ctx, shownMedia, printed);
   const collection: SiteCollection = {
     id: site.slug,
     slug: site.slug,
@@ -437,24 +449,26 @@ export function digestCollection(input: DigestInput): Digest {
       ...sizeFact(ctx),
       ...keyFacts.map((fact) => fact.value),
     ],
-    colours: [...charts.colours],
+    colours: [...settings.colours],
     surfaces: [...range.surfaces],
     formats: Object.fromEntries(Object.entries(range.formats).map(([key, rows]) => [key, [...rows]])),
     formatLegend: [...formatLegendOf(ctx)],
+    ...(grades.grades === undefined ? {} : { grades: [...grades.grades] }),
     material: range.material,
     applications,
     thickness: [...range.thickness],
     formatGroups: [...site.formatGroups],
-    media: tieShownCodes(ctx, media.media, range.formats, allProducts),
+    media: shownMedia,
     ...(bodies === undefined ? {} : { bodies }),
     ...(technical === undefined ? {} : { technical: technical.table }),
     ...(configurations === undefined ? {} : { configurations: configurations.table }),
     ...(codes === undefined ? {} : { codes }),
     ...(charts.charts === undefined ? {} : { charts: [...charts.charts] }),
+    ...shading,
     downloads: downloads(ctx),
     enquiry: { types: [...site.enquiry] },
   };
-  const digest: Digest = { collection, brand: brandRecord(ctx), products: allProducts, pictures: uniqueJobs(ctx, [...media.jobs, ...range.jobs, ...charts.jobs, ...products.jobs, ...decorProducts.jobs]) };
+  const digest: Digest = { collection, brand: brandRecord(ctx), products: allProducts, pictures: uniqueJobs(ctx, [...media.jobs, ...range.jobs, ...charts.jobs, ...grades.jobs, ...settings.jobs, ...products.jobs, ...decorProducts.jobs]) };
   checkUnnamed(ctx.files.site, left, digest);
   return digest;
 }

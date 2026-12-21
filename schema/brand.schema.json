@@ -289,6 +289,10 @@
               "type": "string",
               "pattern": "\\S"
             },
+            "credit": {
+              "type": "string",
+              "pattern": "\\S"
+            },
             "shown": {
               "type": "array",
               "items": {
@@ -551,6 +555,10 @@
               "type": "string",
               "pattern": "\\S"
             },
+            "credit": {
+              "type": "string",
+              "pattern": "\\S"
+            },
             "shown": {
               "type": "array",
               "items": {
@@ -698,6 +706,10 @@
               ]
             },
             "rightsSource": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "credit": {
               "type": "string",
               "pattern": "\\S"
             },
