@@ -782,7 +782,9 @@
     const url = new URL(href, w.location.origin);
     const path = url.pathname.replace(/^\/en\//u, "/").replace(/\/$/u, "");
     if (path.startsWith("/collections/")) {
+      // A parquet collection's article is named by its shade, format and grade (D-192).
       return !!url.searchParams.get("cod") || !!url.searchParams.get("m") || !!url.searchParams.get("t")
+        || (!!url.searchParams.get("col") && !!url.searchParams.get("fmt") && !!url.searchParams.get("grd"))
         || (path === "/collections/scavolini-poetica" && /^#scavolini-poetica-\d+(?:-\d+)?$/u.test(url.hash));
     }
     const slug = path.slice("/products/".length);
@@ -1336,7 +1338,7 @@
       !/^\/(?:en\/)?(?:products|collections)\/[a-z0-9][a-z0-9-]*\/?(?:\?[a-zA-Z0-9%_&=+.-]+)?(?:#[a-z0-9-]+)?$/u.test(href)) return false;
     const params = new URL(href, w.location.origin).searchParams;
     return Array.from(params).every(([key, value]) =>
-      /^(?:fin|cod|bas|cab|tow|sel|col|sur|fn|g|m|f|t|c|w|cc|cf|o|a|af)$/u.test(key)
+      /^(?:fin|cod|bas|cab|tow|sel|col|sur|fmt|grd|fn|g|m|f|t|c|w|cc|cf|o|a|af)$/u.test(key)
       && !/[\p{Cc}\p{Cf}]/u.test(value));
   }
   function listAddress(items) {

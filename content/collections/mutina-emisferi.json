@@ -31,8 +31,10 @@
   "unknown": [
     "No article code is printed for the element, its colours or its complementary pieces.",
     "The two profiles have no picture and no record; their sizes are printed only beside a drawing whose numbers the text does not explain.",
-    "The wall anchoring schemes and their maximum sizes are drawings; their pairing is not shown until the rendered sheet is seen.",
-    "The packing table is printed in the technical sheet and not shown.",
+    "The wall anchoring schemes and their maximum sizes are drawings (technical sheet, English part, p. 9); the labels of the top-right drawing name two anchored sides where its arrows mark three, and the Spanish part labels it otherwise: not shown until Mutina clarifies them.",
+    "The English technical sheet's specification calls the elements «tape casting ceramic»; its material line, its Italian and Spanish parts and the catalogue say slip casting, which the record states.",
+    "The glaze line of the facts is GPT's draft copy (scraping/_research/2026-12-20/mutina-emisferi, copy.product), checked against the catalogue (p. 4: the glazing is carried out by hand, with subtle tonal variations); its Greek translates it and awaits the owner's review.",
+    "The setting beside each colour is Afoi Deli's choice (finishSettings): Beige is the card's photograph (a Beige wall). Light Blue and Brown have none until the photographs collected from Mutina's page (ambient-04, ambient-03) are digested.",
     "The source prints no Greek: the Greek copy of this record translates its English text (Mutina, Emisferi page (en): its introduction without «new» and «vibrant», and its feature on the material and dimensions without «generous» and «larger than most ceramic bricks currently available on the market») and awaits the owner's review.",
     "The source prints no Greek: on the Greek page the technical table gives the printed words «Value required» as «Απαιτούμενη τιμή», through the site's word list (scripts/lib/digest/words.ts); figures, units, classes, codes, norms and names stay as printed, and the English page shows the table as printed. The Greek awaits the owner's review."
   ],
@@ -48,7 +50,12 @@
     "el": "Το Emisferi είναι τρισδιάστατο στοιχείο που σχεδίασε το Note (design studio) για τη Mutina και μετατρέπει τον τοίχο σε ρυθμική και διαπερατή επιφάνεια. Κατασκευάζεται από εφυαλωμένο κεραμικό με την τεχνική της χύτευσης (slip casting), σε διαστάσεις 33×33×10 cm.",
     "en": "Emisferi is the three-dimensional element designed by Note (design studio) for Mutina, transforming the wall into a rhythmic and permeable surface. It is made of glazed ceramic using the slip-casting technique, in 33×33×10 cm."
   },
-  "facts": [],
+  "facts": [
+    {
+      "el": "Το ματ υάλωμα εφαρμόζεται στο χέρι και δίνει μικρές τονικές διαφορές από τεμάχιο σε τεμάχιο.",
+      "en": "The matt glaze is applied by hand, so the tone varies slightly from piece to piece."
+    }
+  ],
   "keyFacts": [
     {
       "label": {
@@ -63,6 +70,16 @@
         "en": "Size"
       },
       "value": "33·33·10 cm (13’’·13’’·4’’)"
+    },
+    {
+      "label": {
+        "el": "Εφαρμογές",
+        "en": "Applications"
+      },
+      "value": {
+        "el": "Μη φέροντα χειροποίητα στοιχεία διαχωριστικών, για κατοικίες και επαγγελματικούς χώρους",
+        "en": "Non structural artisanal partition elements; suitable for both residential and commercial areas"
+      }
     },
     {
       "label": {
@@ -316,6 +333,84 @@
             "en": "available upon request"
           }
         ]
+      }
+    ]
+  },
+  "finishSettings": [
+    {
+      "product": "mutina-emisferi-element",
+      "finish": "beige",
+      "picture": "card"
+    }
+  ],
+  "packing": {
+    "source": {
+      "el": "Mutina, Emisferi, Technical Features (TechnicalFeatures_Emisferi.pdf), αγγλικό μέρος, Packing",
+      "en": "Mutina, Emisferi, Technical Features (TechnicalFeatures_Emisferi.pdf), English part, Packing"
+    },
+    "complete": true,
+    "columns": [
+      {
+        "key": "size",
+        "label": {
+          "el": "Μέγεθος",
+          "en": "Size"
+        }
+      },
+      {
+        "key": "pcsSqm",
+        "label": {
+          "el": "Τεμάχια ανά m²",
+          "en": "Pieces per m²"
+        }
+      },
+      {
+        "key": "pcsBox",
+        "label": {
+          "el": "Τεμάχια ανά κιβώτιο",
+          "en": "Pieces per box"
+        }
+      },
+      {
+        "key": "boxPal",
+        "label": {
+          "el": "Κιβώτια ανά παλέτα",
+          "en": "Boxes per pallet"
+        }
+      },
+      {
+        "key": "kgBox",
+        "label": {
+          "el": "kg ανά κιβώτιο",
+          "en": "kg per box"
+        }
+      },
+      {
+        "key": "kgPal",
+        "label": {
+          "el": "kg ανά παλέτα",
+          "en": "kg per pallet"
+        }
+      },
+      {
+        "key": "sqmPal",
+        "label": {
+          "el": "m² ανά παλέτα",
+          "en": "m² per pallet"
+        }
+      }
+    ],
+    "rows": [
+      {
+        "cells": {
+          "size": "33·33·10 cm",
+          "pcsSqm": "9,18",
+          "pcsBox": "1",
+          "boxPal": "46",
+          "kgBox": "5,60",
+          "kgPal": "257,60",
+          "sqmPal": "5,01"
+        }
       }
     ]
   },

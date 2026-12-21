@@ -352,7 +352,7 @@ function confirmedCode(ctx: Context, product: CollectedProductEntry, key: string
 }
 
 /** A product's address after the collection's (or the sidecar's prefix): its item's slug, else its shown code, else its name. */
-function productSlug(ctx: Context, product: CollectedProductEntry): string {
+export function productSlug(ctx: Context, product: CollectedProductEntry): string {
   const item = itemOf(ctx, product);
   const entry = item.item?.code;
   const code = entry !== undefined && "confirmed" in entry ? entry.confirmed.code : entry !== undefined && "leaveOut" in entry ? null : (product.code ?? null);

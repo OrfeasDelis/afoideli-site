@@ -1,7 +1,7 @@
 // Mutina Emisferi's record, as the owner settled it: the required values Mutina's sheet prints empty are blank, not
 // unknown (page 10, seen rendered), so the table reads no «[PLACEHOLDER]»; the complementary pieces stand beside the
 // adhesive among the collection's key facts; the size row's Greek note is Greek; and no fact line repeats the colour
-// band.
+// band (D-194 adds the glaze line, which names none).
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
@@ -44,8 +44,11 @@ describe("Emisferi's record", () => {
     });
   });
 
+  // D-194: the glaze line under the range's heading is a fact line; none names a colour of the band.
   it("has no fact line that repeats the colour band", async () => {
-    expect(record.facts).toEqual([]);
-    expect((await getCollection("el", SLUG))?.facts.some((fact) => fact.includes("Beige"))).toBe(false);
+    for (const locale of ["el", "en"] as const) {
+      const facts = (await getCollection(locale, SLUG))?.facts ?? [];
+      expect(facts.some((fact) => ["Beige", "Light Blue", "Brown"].some((colour) => fact.includes(colour)))).toBe(false);
+    }
   });
 });
