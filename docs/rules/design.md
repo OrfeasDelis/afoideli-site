@@ -2,6 +2,10 @@
 
 > Carried over unchanged from `afoideli-web/CLAUDE.md` (section 3), as frozen on 2026-11-26. Where a rule names a folder of the Node site (`components/`, `styles/`, `messages/`, `app/`), read it as the reference implementation; `docs/architecture.md` says where the same thing lives in WordPress. A rule changes only on the owner's instruction.
 
+> **v2 comes first (D-131, D-178, D-210).** The site's look is the merged design in `docs/design/proposals/frame/`, the
+> locks and the merged v2 proposals. Where a rule below differs from them (the header and its text buttons, Home's
+> opener, the layouts under "Pages"), they hold. What they do not settle, this file does.
+
 
 These rules hold on every page, the gallery (`/ds-preview`) included. Each comes from the first system's brand book, accessibility document or decision register, or from the owner's later instructions, except where it is marked as the client's decision. An exception holds only where its rule names it.
 

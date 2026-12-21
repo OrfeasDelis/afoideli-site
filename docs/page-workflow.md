@@ -18,8 +18,8 @@ the lock straight after the build's merge.
    - **He asks a designer.** He opens this repository in Codex or in Antigravity and names the page family and what
      he wants of it. "Design the tile collection page" is enough to start; what must change and what must stay go
      in the same message. To compare the two models he asks both: each works on its own branch.
-   - **The designer makes a proposal** on a branch named `design/<family>-gpt` or `design/<family>-gemini`: the
-     folder `docs/design/proposals/<family>/`, holding the page in Greek and in English on the pilot's own content,
+   - **The designer makes a proposal** on a branch named `design/<family>-gpt` or `design/<family>-gemini`
+     (`design/<family>-v2-gpt` for the v2 redesign of a family, D-178): the folder `docs/design/proposals/<family>/`, holding the page in Greek and in English on the pilot's own content,
      the styles it adds, screenshots, and `NOTES.md`, which says section by section what the page shows, where each
      piece comes from and what the design still needs. The notes also say what the page gives a search engine or an
      answer engine: its headings, the questions it answers and from which field, and what each picture's
@@ -116,8 +116,6 @@ the lock straight after the build's merge.
 
 ## Order
 
-The frame is done: it is the theme's own. The tile collection (`florim-sensiterre`) is built and locked (D-037), and
-so are the taps category (D-068), the product sheet for tile products (`florim-sensiterre-modulo-listello`, D-047) and
-the tap collection (`fantini-nostromo`, D-058). Then the other families in the order the owner chooses. Each
-category has page families of its own: its category page, its collection page and its product page, named after the
-category and the kind, such as `tap-product` (D-071).
+Which families are done and which comes next is in `docs/STATE.md` ("In progress", "Next three steps"), and the plan of
+every family in `docs/design/CATEGORIES_PLAN.md`. Each category has page families of its own: its category page, its
+collection page and its product page, named after the category and the kind, such as `tap-product` (D-071).

@@ -7,6 +7,8 @@ What `docs/STATE.md` said before, moved here unchanged so that the state every s
 
 Newest first. Each ends by pointing to the one below it.
 
+Updated 2026-12-21 at 19:50 Athens time, on the branch `radiator-collection-lock`, by the session that wrote it: **the five new collection templates are on `main`**: natural material (#117, D-202), parquet (#118, D-203), shading (#119, D-204) and kitchen (#120, D-205) are locked, and this branch is radiator's lock step (the owner merged #121 as `2b96953`, "121 merged"; D-206, version 1). Nothing is deployed. On this branch `npm run check` passed. Not run on this branch: `npm run test:wp`, the preview, a phone, a host. Next: the owner merges this lock; then the v2 redesigns of D-178: the tile product sheet, then the tap product and the tap category, each designed by GPT, merged by him, built and locked (no v2 design of these is merged yet); then the furniture data step (D-113). #122 (a state-only pull request) is out of date and can be closed. Waiting on the owner: Nostromo's ten finish photographs; his reading of Matheria's nine draft colour descriptions; the tags v1 and v2. The paragraph before this one is in `docs/state/history.md`.
+
 Updated 2026-12-21 at 19:45 Athens time, on the branch `kitchen-collection-lock`, by the session that wrote it: **the kitchen collection is on `main`** (the owner merged #120 as `2df8ff7`, "120 merged"), and this branch is its lock step: D-205 records his approval and the lock `kitchen-collection` is pinned on it (version 1). Natural material (D-202), parquet (D-203) and shading (D-204) are on `main` and locked. Nothing is deployed. On this branch `npm run check` passed. Not run on this branch: `npm run test:wp`, the preview, a phone, a host. Next: the owner merges this lock; then radiator (#121, D-199 to D-201), brought up to date with `main` by a merge commit, reviewed, merged and locked; then the v2 redesigns of D-178 (the tile product sheet, then the tap product and category). #122 (a state-only pull request) is out of date and can be closed. Waiting on the owner: Nostromo's ten finish photographs; his reading of Matheria's nine draft colour descriptions. The paragraph before this one is in `docs/state/history.md`.
 
 Updated 2026-12-21 at 19:30 Athens time, on the branch `shading-collection-lock`, by the session that wrote it: **the shading collection is on `main`** (the owner merged #119 as `17bb673`, "119 merged"), and this branch is its lock step: D-204 records his approval and the lock `shading-collection` is pinned on it (version 1). Natural material (#117, D-202) and parquet (#118, D-203) are on `main` and locked. Nothing is deployed. On this branch `npm run check` passed. Not run on this branch: `npm run test:wp`, the preview, a phone, a host. Next: the owner merges this lock; then kitchen (#120, D-196 to D-198) and radiator (#121, D-199 to D-201), each brought up to date with `main` by a merge commit (both sides kept, the frame's lock pinned again), reviewed, merged and locked one at a time. #122 (a state-only pull request) is out of date and can be closed. Waiting on the owner: Nostromo's ten finish photographs; his reading of Matheria's nine draft colour descriptions. The paragraph before this one is in `docs/state/history.md`.
@@ -801,3 +803,73 @@ merged). The tap product page is built (D-074) and locked (D-090). The tiles cat
 (D-093) and locked (D-099). The rest is the work of `docs/page-workflow.md`,
 one family at a time. Nothing in
 `afoideli-wp-theme` was changed, and from now on nothing is: all work happens here (D-018).
+
+## In progress and Next three steps, as they stood until 22 December 2026 (D-210)
+
+Unchanged. Replaced because they still described work that had been merged.
+
+### In progress
+
+- **The v2 round (owner's brief of 19 December).** `release/v2` holds v2; a session starts from it until the owner
+  merges the promotion pull request, and from `main` afterwards. Every pull request of the round targets
+  `release/v2`. The evidence of the round (screenshots, crawls, measurements) was kept outside Git, in the
+  coordinator's workspace, and is summarised in the pull requests.
+- **Rollback of the promotion** is written in `docs/v1-archive.md`: back to `main` as it stood before the promotion
+  (`9da0e12`), not to `975d2ed`; newer editorial content, uploads and enquiries are kept; only `/moodboards/` and
+  `/en/moodboards/` stop answering.
+
+- **The sanitary product page's lock** (D-112), branch `sanitary-product-lock`: pinned at version 1, for the owner to
+  merge. `npm run check` passes. Nothing on the page changed since #55, so its checks stand (D-111). **Not run on this
+  branch:** `npm run test:wp`, the preview, a host.
+- **Asked of him in #15, not built:** a picture for each article, so that each size shows as itself (open
+  question 20), and whether the room photographs should follow the selection too (open question 21).
+
+- **#70 (pictures, D-121) waits for the owner's upload of the widths**, then his merge. #67, #68 and #69 are merged.
+  No lock is a draft.
+
+### Next three steps
+
+**The tile collection v2 and the tap collection v2** are built and locked (D-180 to D-184). Next by D-178 the tile
+category and tile product sheet v2 designs, then the tap product and category; the five new collection templates (#104
+to #108) wait in the queue, one family per build pull request, one draft lock at a time. A data pull request for
+Nostromo's ten finish photographs and room scenes waits on the owner's archive.
+
+Of the v2 round, before the furniture steps below:
+
+- **Tag the releases** (the owner, while the session's connection refuses tag pushes): `git tag -a v2 ef53536 -m v2`
+  and `git tag -a v1 975d2ed -m v1`, then `git push origin v1 v2`. v2 is on `main` since #97, verified (above).
+- **The owner's open points of v2**, each built one way and his to change: keep or retire the `/spaces/` pages (now
+  linked from the footer only); the Greek feel labels («Μάρμαρο», «Terracotta») against the design's; cut-out or
+  illustrated taps on a board (D-143, D-149); the home's meta description and the alternative text of two slide
+  photographs; the upload of the Nostromo detail photograph for the home's taps family (D-136); Greek «Showrooms» in
+  the header; an `order` on collection records where he wants a maker's ranges in the design's order (D-171).
+- **Propagating v2 to the families not built yet** (furniture, wall panels and the rest of D-092): they are drawn by
+  the pack inside the v2 frame until their designs are merged (#59 to #61 are open drafts).
+
+1. **The furniture data step** (D-113): schema version 5 (furniture `kind` and `mounting`, a second category, a part's
+   codes, what is included, a collection's configurations and its palette by part); the digest taught Inda's code
+   tables, Cielo's parts, Zebis's parts lines and Street's configurations; the four series digested again; the
+   categories listing a unit in both. In its own pull request.
+2. **The designer messages rewritten** on that data (#57 closed or replaced), then GPT designs, Claude builds and locks
+   the three furniture families one at a time. The points of D-111 (3 and 5) still wait for his word.
+3. **Wall panels**, then the rest of the owner's order (D-092); designs can run ahead of builds.
+
+Also waiting: the open points of the tap collection (D-058, below), the taps category (D-068), the tile product
+sheet (D-047) and the tiles category (D-099, question 46), each approved as built and his to change. For the tiles
+category the visible one is the design's opening six collections: `order` 1 to 6 on six records, if he wants them.
+
+Before launch, the owner answers which setting decides that a page may be indexed (open question 18).
+
+Staging does not block the design work.
+
+### One item of "What the next session needs to know"
+
+- **Since #68 and #69 the pack still draws** the brands, contact, showrooms, the collections index, the spaces and
+  the unbuilt categories; the frame and the home are the theme's (`inc/frame.php`, `inc/home.php`, their views), from
+  the option `afd_frame`, which `wp afd import` builds from the taxonomy, the showrooms, the brands and
+  `content/site/navigation.json` (its `frame` and `home` parts hold the menu's and the home's rules). The families
+  get the frame without a change to `inc/family.php`: `afoideli_pack_page()` answers `/__frame` and `/` itself. The
+  menu's data is fetched from `GET /wp-json/afd/v1/frame` when the menu opens. `core.js` still writes the menu
+  panel's two group titles itself and keeps an unused word for a search pick of kind "showroom"; `home.js` holds its
+  own sentences for «Υπηρεσίες» and the showrooms block. `npm run preview` has no working header search since D-116
+  and still shows the pack's home.
