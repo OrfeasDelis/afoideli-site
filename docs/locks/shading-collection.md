@@ -1,8 +1,5 @@
 # Lock: shading collection page
 
-**Draft** (D-193): written with the build, `shading-collection-build`; it is pinned after the owner merges the build
-(step 7 of `docs/page-workflow.md`).
-
 This family draws the page of every collection whose record has `category: shading` («Σκίαστρα», "Sunbreaks"). It was
 designed on Mutina Emisferi, one ceramic module in three colours.
 
@@ -12,7 +9,7 @@ designed on Mutina Emisferi, one ceramic module in three colours.
 | Records | Collection records with `category: shading`; the products of each, read for its range |
 | Pilot | `mutina-emisferi` |
 | Specification | `docs/design/pages/SHADING_COLLECTION.md` |
-| Approved | Design: pull request #107, merged by the owner on 20 December 2026. Build: awaiting his merge (D-193) |
+| Approved | Design: pull request #107, merged by the owner on 20 December 2026. Build: pull request #119, merged by the owner on 21 December 2026 (`17bb673`); locked on D-204 |
 
 ## 1. What to collect
 

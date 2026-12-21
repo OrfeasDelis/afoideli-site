@@ -1,10 +1,10 @@
 {
   "id": "shading-collection",
   "title": "Shading collection page",
-  "state": "draft",
-  "version": 0,
-  "lockedOn": null,
-  "decision": null,
+  "state": "locked",
+  "version": 1,
+  "lockedOn": "2026-12-21",
+  "decision": "D-204",
   "specification": "docs/design/pages/SHADING_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -208,6 +208,20 @@
       "tests/scripts/digest/digest-shading.test.ts"
     ]
   },
-  "pins": {},
-  "history": []
+  "pins": {
+    "docs/locks/shading-collection.md": "512de5f0117ed9625275db18da5a7d772638e389a5ac1a2810e069e1c5898ace",
+    "docs/design/pages/SHADING_COLLECTION.md": "adc5db6b82bba87e549ad2a66bb08c9b6c15c56b0e08762105ff2c30b6ce5bae",
+    "web/wp-content/themes/afoideli/inc/shading-collection.php": "f256a65f40946cf78c67c923b7b7adac7b8674e9b65d2089aaaf857b4da58422",
+    "web/wp-content/themes/afoideli/views/shading-collection.php": "4ea2ff517d1bef53e2a77bcf357317f8df5c1592419ee027edb01040c7f6bd66",
+    "web/wp-content/themes/afoideli/assets/css/shading-collection.css": "b5b071e1452f1bcee7dbd6ebc935489cfa2b0f8e28f6ac0e340231fc8fbc9529",
+    "web/wp-content/themes/afoideli/assets/js/shading-collection.js": "c343882b6a1290825f491fb61c87dc9af740b2dc97437434b1c0f649de399480"
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "decision": "D-204",
+      "note": "first lock"
+    }
+  ]
 }
