@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 20,
+  "version": 21,
   "lockedOn": "2026-12-18",
-  "decision": "D-199",
+  "decision": "D-208",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -89,7 +89,7 @@
     "web/wp-content/themes/afoideli/assets/js/home.js": "52c7b90a3ae54f425bc06145ab294b1c39ced1d2550cc5ca063e3dd6ad57be27",
     "web/wp-content/themes/afoideli/assets/css/catalogue.css": "c538161dc6629f5de737ad1bcccdea6f01e24c7ef9ec96947f4b4016c84407b3",
     "web/wp-content/themes/afoideli/inc/pack.php": "04c21e158c5a5f81992f29d5bad196dcce4495e594265d8efb97e7caa903f26f",
-    "web/wp-content/themes/afoideli/inc/enqueue.php": "d6d3c85c155212398f4c80ca9a4b7ded88e4e9b0cf22c3acd0d58f8a8094d92a",
+    "web/wp-content/themes/afoideli/inc/enqueue.php": "59d2f8493bd16c7a04a5b8aab1665fc62b34858c5d810fa3e664b8947831e7e1",
     "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "16cd63f749eda4b717057d4d7b871f9843dba0f8028c40d4efc1028afc98dd07",
     "web/wp-content/plugins/afoideli-core/inc/listing/values.php": "097c8660981f258857b8e2c7c7215af9c398d2163fab124b94895946fd2f07b3",
     "web/wp-content/plugins/afoideli-core/inc/listing-build.php": "79458b6ff117271a44914c2f227ce4c66dc972c51e132dff96ee6bafeff699d2",
@@ -225,6 +225,12 @@
       "date": "2026-12-21",
       "decision": "D-199",
       "note": "radiator's request resolver, over main after #120 (the four other collection resolvers kept)"
+    },
+    {
+      "version": 21,
+      "date": "2026-12-21",
+      "decision": "D-208",
+      "note": "the shared look of the collection and product pages (editorial.css), for the owner's review"
     }
   ]
 }

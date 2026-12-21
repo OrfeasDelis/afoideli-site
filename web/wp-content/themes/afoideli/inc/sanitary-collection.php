@@ -39,7 +39,7 @@ const AFOIDELI_SANCOL_SHOWN = 8;
  */
 function afoideli_sancol_sizes() {
 	return array(
-		'gallery' => '(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) calc(37.9vw + 1px), (max-width: 1556px) calc(37.8vw + 2px), 590px',
+		'gallery' => '(max-width: 760px) 100vw, (max-width: 1050px) 38vw, 58vw',
 		'chip'    => '48px',
 		'card'    => '(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px',
 	);

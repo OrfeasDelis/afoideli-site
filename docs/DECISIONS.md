@@ -9,6 +9,27 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-208 · 2026-12-21 · One shared look for the collection and product pages, for the owner's review
+
+**Asked by the owner; the look itself is awaiting the owner.** He wrote: "Can you do visual improvements on the
+collection pages and the specific product pages as well and then create me a preview site to review them?" That is his
+request to restyle these pages in a build session (`CLAUDE.md`, "You do not design a page family … unless he asks you
+to"). It opens the locks it touches. Merging the pull request approves the look; closing it leaves `main` as it was.
+
+1. **One sheet, `assets/css/editorial.css`,** loads after the family's own on every built `/collections/…` and
+   `/products/…` page (`inc/enqueue.php`). Without that one line in `inc/enqueue.php` the pages are as before. No text, record, control,
+   address, heading or structured data changes, and no template.
+2. **Collections open alike:** trail, maker, name and facts at the left; the photograph to the window's right edge and
+   nearly its height. On a phone: maker, name, a 4:5 photograph, then the facts. Sanitary now follows the others.
+3. **Products are the opener's mirror:** the piece on a stage at the left edge, the choices in one column at the right.
+   On a phone the piece comes first, then its name, except on pieces chosen part by part (basin with cabinet).
+4. **Shared:** one page margin, also past 1560px; the trail in sentence case with "/"; section headings smaller than the
+   name; labels in sentence case; one filled action per product; one request band.
+5. **Smaller corrections:** sanitary cards are 4:3, so the maker's studio pictures fill them; the parquet swatches are
+   taller; the strip of paper over each radiator glaze is trimmed.
+6. **Sizes:** the sanitary opener and product photographs ask for wider files (`sizes`), as they are drawn larger.
+7. D-178 stays: GPT may still redesign the tile and tap product pages. This is the look until then.
+
 ## D-207 · 2026-12-21 · The preview of `main` shows the five new collection families
 
 **Decided by the owner.** After the five new collection templates were locked (D-202 to D-206) he asked: "can we deploy
