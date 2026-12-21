@@ -1,8 +1,5 @@
 # Lock: Parquet collection page
 
-**Draft** (D-190): written with the build, pull request `parquet-collection-build`, and locked only after the owner
-merges it (step 7 of `docs/page-workflow.md`).
-
 This family draws the page of every collection whose record has `category: parquet`, in Greek and in English: its
 shades of wood with their grain and their floor, its formats and grades, and every article code the maker prints by
 shade, format and grade. It was designed and built on Original Parquet Impregnati, the only parquet collection.
@@ -13,7 +10,7 @@ shade, format and grade. It was designed and built on Original Parquet Impregnat
 | Records | Collection records with `category: parquet` (1 on 21 December 2026: `original-parquet-impregnati`, `status: review`). A parquet collection has no product records |
 | Pilot | Original Parquet Impregnati, `original-parquet-impregnati` |
 | Specification | `docs/design/pages/PARQUET_COLLECTION.md` |
-| Approved | The design: GPT's proposal, pull request #105, merged by the owner on 20 December 2026 (merge `1e3c167`), with his brief "Orfeas has approved the designs. No further design confirmation is needed for these seven collection templates. Each build, its lock and any production release still follow the repository's review process." (D-180). The build: pending (D-190) |
+| Approved | The design: GPT's proposal, pull request #105, merged by the owner on 20 December 2026 (merge `1e3c167`), with his brief "Orfeas has approved the designs. No further design confirmation is needed for these seven collection templates. Each build, its lock and any production release still follow the repository's review process." (D-180). The build: pull request #118, merged by the owner on 21 December 2026 (`fdddb5d`); locked on D-203 |
 
 ## 1. What to collect
 
