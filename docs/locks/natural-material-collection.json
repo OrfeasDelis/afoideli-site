@@ -1,10 +1,10 @@
 {
   "id": "natural-material-collection",
   "title": "Natural material collection page",
-  "state": "draft",
-  "version": 0,
-  "lockedOn": null,
-  "decision": null,
+  "state": "locked",
+  "version": 1,
+  "lockedOn": "2026-12-21",
+  "decision": "D-202",
   "specification": "docs/design/pages/NATURAL_MATERIAL_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -169,6 +169,20 @@
       "tests/scripts/digest/digest-option-details.test.ts"
     ]
   },
-  "pins": {},
-  "history": []
+  "pins": {
+    "docs/locks/natural-material-collection.md": "25405cb2ef851cf26541b9079200b89c200d2feac9320f91f0638223f6623fa9",
+    "docs/design/pages/NATURAL_MATERIAL_COLLECTION.md": "253e0d4da10c0e2ac418cb768e55cbc74b5f9322b756b2cf6126f3b34f3120cb",
+    "web/wp-content/themes/afoideli/inc/natural-material-collection.php": "37394ad850d6fb1c2e53a332fd8da2facc6572b2dc35dddcb372f7e0e0a893d8",
+    "web/wp-content/themes/afoideli/views/natural-material-collection.php": "53b021defdd9a14a59a76339dca0645da7e7e532497dee1942f3b9e9d7260980",
+    "web/wp-content/themes/afoideli/assets/css/natural-material-collection.css": "470ec9fd7f7ea8052260f98ba48ef5c33274d76089dea85c5e959354ae3a88e0",
+    "web/wp-content/themes/afoideli/assets/js/natural-material-collection.js": "55b270484af126422a350c57bf356fc144c03fd5c78a39e8a2b43df1e47afd0f"
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-21",
+      "decision": "D-202",
+      "note": "first lock"
+    }
+  ]
 }

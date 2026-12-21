@@ -1,7 +1,5 @@
 # Lock: Natural material collection page
 
-**Draft** (D-187): written with the build, pinned only after the owner merges it (step 7 of `docs/page-workflow.md`).
-
 This family draws the page of every collection whose record has `category: natural-materials`, in Greek and in
 English: a range of named colours, each a code and a name, with their samples, a comparison of two, the maker's
 measured values per colour, the whole slabs and the sheets. It was designed (pull request #106) and built on Euval
@@ -13,7 +11,7 @@ Matheria.
 | Records | Collection records with `category: natural-materials` (one on 21 December 2026: Euval Matheria, `status: review`). The family has no products |
 | Pilot | Euval Matheria, `euval-matheria` |
 | Specification | `docs/design/pages/NATURAL_MATERIAL_COLLECTION.md` |
-| Approved | The design: pull request #106, merged by the owner on 20 December 2026 (`dcc87f2`), within his brief "Orfeas has approved the designs. No further design confirmation is needed for these seven collection templates" (D-180). The build: awaiting his merge |
+| Approved | The design: pull request #106, merged by the owner on 20 December 2026 (`dcc87f2`), within his brief "Orfeas has approved the designs. No further design confirmation is needed for these seven collection templates" (D-180). The build: pull request #117, merged by the owner on 21 December 2026 (`1716342`); locked on D-202 |
 
 ## 1. What to collect
 
