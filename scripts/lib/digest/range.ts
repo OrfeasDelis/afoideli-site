@@ -9,7 +9,7 @@ import type { z } from "zod";
 import type { CollectionSchema } from "../../../lib/content/schemas/records.ts";
 import { slugify } from "./names.ts";
 import { greek, isCollectedFile, listed, ownEntry, picturePath, type Context } from "./context.ts";
-import { pictureJob, type PictureJob } from "./media.ts";
+import { imageRef, pictureJob, type PictureJob } from "./media.ts";
 import type { Collected } from "./schemas.ts";
 import { refuse } from "./schemas.ts";
 import { formatText, sizeText } from "./size-words.ts";
@@ -373,6 +373,36 @@ export function colourGroups(ctx: Context, mode: OptionsMode, names: readonly st
   );
 }
 
+/** What the sidecar's optionDetails (D-188) gives a colour: its short description, its whole slab and its still life. */
+type OptionDetails = Pick<Option, "desc" | "slab" | "still">;
+
+/**
+ * The sidecar's optionDetails (D-188), by the colour's printed name, and the pictures they need written. Refused: an
+ * entry while the options are not colours, a name no colour of the record has, a colour named twice, an entry that
+ * gives nothing, and a description without its source (or a source without a description).
+ */
+export function optionDetails(ctx: Context, mode: OptionsMode, names: readonly string[]): { readonly byName: ReadonlyMap<string, OptionDetails>; readonly jobs: readonly PictureJob[] } {
+  const entries = ctx.site.optionDetails;
+  if (entries.length === 0) return { byName: new Map(), jobs: [] };
+  if (mode !== "colours") refuse(ctx.files.site, "optionDetails", "describes colours: the record's options must be its colours");
+  const byName = new Map<string, OptionDetails>();
+  const jobs: PictureJob[] = [];
+  entries.forEach((entry, index) => {
+    const at = `optionDetails[${index}]`;
+    if (!names.includes(entry.option)) refuse(ctx.files.site, `${at}.option`, `"${entry.option}" is no colour of the record`);
+    if (byName.has(entry.option)) refuse(ctx.files.site, `${at}.option`, `"${entry.option}" is named twice`);
+    if (entry.desc === undefined && entry.slab === undefined && entry.still === undefined) refuse(ctx.files.site, at, "gives no desc, slab or still");
+    if ((entry.desc === undefined) !== (entry.source === undefined)) refuse(ctx.files.site, `${at}.source`, "a desc names what it was checked against, and only a desc has a source");
+    byName.set(entry.option, {
+      ...(entry.desc === undefined ? {} : { desc: entry.desc }),
+      ...(entry.slab === undefined ? {} : { slab: imageRef(ctx, entry.slab, `${at}.slab`) }),
+      ...(entry.still === undefined ? {} : { still: imageRef(ctx, entry.still, `${at}.still`) }),
+    });
+    for (const picture of [entry.slab, entry.still]) if (picture !== undefined) jobs.push(pictureJob(ctx, picture.file));
+  });
+  return { byName, jobs };
+}
+
 export function mapRange(ctx: Context): RangeParts {
   const mode = optionsMode(ctx);
   const printed = printedOptions(ctx, mode);
@@ -394,7 +424,8 @@ export function mapRange(ctx: Context): RangeParts {
     return { ...byOption, [id]: { ...(byOption[id] ?? {}), ...bySurface } };
   }, {});
   const swatches = names.map((name) => provedImage(ctx, name));
-  const jobs = unique([...swatches.flatMap((image) => (image === null ? [] : [image])), ...materials.map((entry) => entry.image)]).map((image) => pictureJob(ctx, image));
+  const details = optionDetails(ctx, mode, names);
+  const jobs = [...unique([...swatches.flatMap((image) => (image === null ? [] : [image])), ...materials.map((entry) => entry.image)]).map((image) => pictureJob(ctx, image)), ...details.jobs];
   // One thickness printed with and without a legend mark is stated once, in the form the sidecar names.
   const stated = statedThickness(ctx);
   const thicknesses = (list: readonly (number | string | null)[]): (number | string)[] => {
@@ -414,6 +445,7 @@ export function mapRange(ctx: Context): RangeParts {
         ...(code === null || code === name ? {} : { note: { el: code, en: code } }),
         ...(ctx.site.optionsGroup === undefined ? {} : { group: ctx.site.optionsGroup }),
         ...groups.get(name),
+        ...details.byName.get(name),
       };
     }),
     // A surface printed only on rows whose every code is withheld (SensiTerre's brick, Matte Silk) has no row to show.

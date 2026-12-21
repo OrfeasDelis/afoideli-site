@@ -456,6 +456,23 @@ export const SiteSidecarSchema = z.strictObject({
     .default([]),
   optionImages: z.array(z.strictObject({ option: NonEmpty, image: NonEmpty, surfaces: z.array(NonEmpty).default([]), proof: NonEmpty })).default([]),
   /**
+   * What a colour carries beyond its sample (D-188), by its printed name: `desc`, Afoi Deli's short description in both
+   * languages, with `source`, what it was checked against (the maker's colour page); `slab`, the maker's photograph of
+   * its whole slab; `still`, the maker's still life of it. Each picture is one collected.json lists, with its alt text.
+   * Only with the options `colours` (range.ts, optionDetails).
+   */
+  optionDetails: z
+    .array(
+      z.strictObject({
+        option: NonEmpty,
+        desc: Copy.optional(),
+        source: NonEmpty.optional(),
+        slab: Picture.optional(),
+        still: Picture.optional(),
+      }),
+    )
+    .default([]),
+  /**
    * Each colour's room photograph (a parquet colour's floor in a room, D-191): the colour as printed, the collected file
    * collected.json gives as that colour's roomPhoto, its alternative text and position. A colour left out shows the
    * page's pending frame; collected.json's other room photographs wait here for their files.

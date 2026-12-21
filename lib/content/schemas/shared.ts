@@ -162,6 +162,15 @@ export const ColourOption = Option.extend({
   base: Text.optional(),
   texture: Text.optional(),
   /**
+   * A short description of the colour in both languages (D-188): Afoi Deli's text, written by the digest from the
+   * sidecar's `optionDetails`, checked against the maker's own words for the colour. Absent where none is written.
+   */
+  desc: Localized.optional(),
+  /** The maker's photograph of the colour's whole slab (D-188): absent where the maker prints none. */
+  slab: ImageRef.optional(),
+  /** The maker's still life of the colour (D-188): absent where the maker prints none. */
+  still: ImageRef.optional(),
+  /**
    * The colour's own room photograph (a parquet colour's floor laid in a room, D-191): the maker's photograph whose
    * caption names this colour, never another colour's, and never a picture of one exact format or grade. Absent where
    * no such photograph is on file; the page then shows its pending frame.
