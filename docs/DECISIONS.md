@@ -9,6 +9,20 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-204 · 2026-12-21 · The shading collection is approved as built, and its lock pinned
+
+**Decided by the owner.** He merged the build of the shading collection page, pull request #119, on 21 December 2026
+at 19:19 Athens time (merge commit `17bb673`), and wrote: "119 merged".
+
+1. **The build is approved as it stands**: D-193 to D-195, with the ten points #119 left to him and listed in
+   `docs/design/pages/SHADING_COLLECTION.md`, "Decided by the build, for the owner": the range's heading written from
+   the counts; its line from `facts[]`; the setting beside a colour as Afoi Deli's choice (`finishSettings[]`); the
+   opener's gallery; the technical sub-heading «Το στοιχείο»; the tests table as printed; packing as a list or a table;
+   the caution under the files; the sample and file requests naming the module in its colour; every panel shown past
+   twelve colours. His merge approves them as built; each stays his to change by a new decision and a new pin.
+2. **The lock is pinned on this entry** (step 7 of `docs/page-workflow.md`): `docs/locks/shading-collection.md` records
+   the approval; what to collect, the layout, the files and the budgets are those of pull request #119.
+
 ## D-203 · 2026-12-21 · The parquet collection is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the parquet collection page, pull request #118, on 21 December 2026
