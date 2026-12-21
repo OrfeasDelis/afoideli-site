@@ -3,6 +3,7 @@
 | File | Read it for |
 | --- | --- |
 | [`STATE.md`](STATE.md) | Where things stand, what was checked and what was not, the next three steps, open questions |
+| [`state/`](state/) | The details of the state, opened only for the part you work on: `open-questions.md`, `not-checked.md`, `known-gaps.md`, and `history.md` |
 | [`DECISIONS.md`](DECISIONS.md) | What was decided, why and by whom, newest first |
 | [`architecture.md`](architecture.md) | How records become pages: the flow, the data model, how the import decides |
 | [`runbook.md`](runbook.md) | A new machine, the pages without WordPress, the browser preview, the first deploy, changing the catalogue, what to do when something is off |

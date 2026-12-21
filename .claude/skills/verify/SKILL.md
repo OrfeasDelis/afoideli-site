@@ -7,14 +7,16 @@ description: Check a change in this repository before calling it done or opening
 
 "Done" in this repository is what this file lists (D-114; it was CLAUDE.md's "Done means" until then). Run the points
 the change reaches, in order, and put what you ran, what it printed and what you could not run into the pull
-request. A step that was not run is written as not run, in the pull request and in `docs/STATE.md`. Never raise a
+request. A step that was not run is written as not run there, and in `docs/STATE.md` by the session that writes it
+(point 3). Never raise a
 budget, loosen a lock or change a test to make a check pass: fix the cause, or stop and tell the owner.
 
 ## Every change
 
 1. `npm run check` passes. The Stop hook runs it too, but run it yourself before you push.
 2. Every PHP file passes `php -l` (CI: `find web/wp-content -name '*.php' -print0 | xargs -0 -n1 php -l`).
-3. `docs/STATE.md` says what changed, what is next and what is open (the `end-session` skill).
+3. `docs/STATE.md` says what changed, what is next and what is open (the `end-session` skill). A thread started by a
+   coordinator does not touch it: it reports these to the coordinator, which writes them.
 4. Anything decided has a dated entry in `docs/DECISIONS.md`, with the owner's words when he said them.
 
 ## A change to records

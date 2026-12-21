@@ -2,7 +2,16 @@
 
 > Carried over unchanged from `afoideli-web/CLAUDE.md` (section 7), as frozen on 2026-11-26. Where a rule names a folder of the Node site (`components/`, `styles/`, `messages/`, `app/`), read it as the reference implementation; `docs/architecture.md` says where the same thing lives in WordPress. A rule changes only on the owner's instruction.
 
-Decisions taken since the move to WordPress are in `docs/DECISIONS.md`, which prevails where the two differ: the agent API, the Node server and the picture store named below are retired.
+Decisions taken since the move to WordPress are in `docs/DECISIONS.md`, which prevails where the two differ: the agent API and the Node server named below are retired, and the picture store is used only until the site has a
+server (D-026).
+
+**No longer as written below** (D-210):
+
+- **Moodboards** is built and locked (D-176). It is not deferred, and its links are in the menu.
+- **Navigation and the home** are those of the v2 frame (D-131, D-136).
+- **Long listings** have pages with plain links (D-103, D-104).
+- **"The repository stays private"** is not how things are: it is public. Which it should be is the owner's to say (open
+  question 4).
 
 
 - Greek and English; Greek at the root, English under `/en`.

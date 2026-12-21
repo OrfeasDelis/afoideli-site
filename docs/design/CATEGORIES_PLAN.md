@@ -28,7 +28,7 @@ families go category page, collection page, product page, as the taps went.
 | (not named) | `enclosures` | No record: no family until it has one (D-071) |
 
 **Family slugs** follow D-071, the category's name in the singular as `tile-` and `tap-`. Every family's proposal is
-`docs/design/proposals/<family>/` on the branch `design/<family>-gpt`; its lock is `docs/locks/<family>.md`.
+`docs/design/proposals/<family>/` on the branch `design/<family>-gpt` (`design/<family>-v2-gpt` for a v2 redesign, D-178); its lock is `docs/locks/<family>.md`.
 
 ## What draws these pages today
 
@@ -62,16 +62,16 @@ proposal merged); **built** (its build merged); **locked** (its lock merged).
 | 9 | `wall-panel-collection` | 7 collections | `4design-arch`: 18 patterns, every line fact (substrates, sizes, radius, finish types, how supplied), room photographs; the pack's pilot | Pack: Arch. Post: 6 | [`collect/wall-panels.md`](collect/wall-panels.md) | collect defined |
 | 10 | `wall-panel-product` | 88 products | `4design-arch-s15p28`: all three key facts, card facts, its own sheet and drawing, as 16 of Arch's 18 | Pack: Arch's 18. Post: 70 | [`collect/wall-panels.md`](collect/wall-panels.md) | collect defined |
 | 11 | `natural-material-category` | None of its own; 1 collection | The category, with Euval Matheria | Pack: `/categories/natural-materials/`, `/natural-terrazzo/` | None of its own | – |
-| 12 | `natural-material-collection` | 1 collection (Euval Matheria) | `euval-matheria`, the only one: 9 colours, a technical table, 11 files | Pack | Not yet | – |
+| 12 | `natural-material-collection` | 1 collection (Euval Matheria) | `euval-matheria`, the only one: 9 colours, a technical table, 11 files | The template | The lock's part 1 | locked (design #106, build #117, lock D-202) |
 | – | `natural-material-product` | No product: no family until it has one (D-071) | – | – | – | – |
 | 13 | `parquet-category` | None of its own; 1 collection | The category, with Original Parquet Impregnati | Pack: `/categories/parquet/` | None of its own | – |
-| 14 | `parquet-collection` | 1 collection | `original-parquet-impregnati`, the only one: 9 colours, formats | Pack | Not yet | – |
+| 14 | `parquet-collection` | 1 collection | `original-parquet-impregnati`, the only one: 9 colours, formats | The template | The lock's part 1 | locked (design #105, build #118, lock D-203) |
 | – | `parquet-product` | No product: no family until it has one | – | – | – | – |
 | 15 | `shading-category` | None of its own; 1 collection, 1 product | The category, with Mutina Emisferi | Pack: `/categories/shading/` | None of its own | – |
-| 16 | `shading-collection` | 1 collection | `mutina-emisferi`, the only one: colours, formats, a technical table | Pack | Not yet | – |
+| 16 | `shading-collection` | 1 collection | `mutina-emisferi`, the only one: colours, formats, a technical table | The template | The lock's part 1 | locked (design #107, build #119, lock D-204) |
 | 17 | `shading-product` | 1 product | `mutina-emisferi-element`, the only one: 7 key facts, 3 finishes each with its photograph | Pack | Not yet | – |
 | 18 | `kitchen-category` | None of its own; 1 collection, 9 products | The category, with Scavolini Poetica | Pack: `/categories/kitchens/` | None of its own | – |
-| 19 | `kitchen-collection` | 1 collection | `scavolini-poetica`, the only one: 155 finishes of 15 door types and the structure, compositions | Pack | Not yet | – |
+| 19 | `kitchen-collection` | 1 collection | `scavolini-poetica`, the only one: 155 finishes of 15 door types and the structure, compositions | The template | The lock's part 1 | locked (design #108, build #120, lock D-205) |
 | 20 | `kitchen-product` | 9 compositions | `scavolini-poetica-1`: the most key facts (5) and finishes (4) of the nine | Pack | Not yet | – |
 | 21 | `wellness-category` | None of its own; 1 collection, 4 products | The category, with Effe Yoku | Pack: `/categories/wellness/` | None of its own | – |
 | 22 | `wellness-collection` | 1 collection | `effe-yoku`, the only one | Pack | Not yet | – |
@@ -80,7 +80,7 @@ proposal merged); **built** (its build merged); **locked** (its lock merged).
 | 25 | `accessory-collection` | 3 collections | `decor-walther-brownie`: the pack's pilot, the most products of the three (4) | Pack: Brownie. Post: Crystal, Stone | Not yet | – |
 | 26 | `accessory-product` | 29 products | `zucchetti-z95340`: 27 finishes, each with its own photograph, 4 files | Pack: Brownie's 4. Post: 25 | Not yet | – |
 | 27 | `radiator-category` | None of its own; 1 collection, 11 products | The category, with Tubes Terre | Pack: `/categories/radiators/` | None of its own | – |
-| 28 | `radiator-collection` | 1 collection | `tubes-terre`, the only one | Pack | Not yet | – |
+| 28 | `radiator-collection` | 1 collection | `tubes-terre`, the only one | The template | The lock's part 1 | locked (design #104, build #121, lock D-206) |
 | 29 | `radiator-product` | 11 products | `tubes-terre-electric-h140`: the radiator itself, 7 key facts, 5 finishes | Pack | Not yet | – |
 | 30 | `mirror-category` | None of its own; 1 collection | The category, with Antonio Lupi Collage | Pack: `/categories/mirrors/` | None of its own | – |
 | 31 | `mirror-collection` | 1 collection | `antonio-lupi-collage`, the only one | Pack | Not yet | – |

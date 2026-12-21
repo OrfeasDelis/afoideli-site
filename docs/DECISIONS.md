@@ -56,6 +56,34 @@ at 19:44 Athens time (merge commit `2b96953`), and wrote: "121 merged".
 3. **The round of the five new collection templates (#104 to #108) is complete**: natural material (D-202), parquet
    (D-203), shading (D-204), kitchen (D-205) and radiator (this entry) are built and locked.
 
+## D-210 · 2026-12-22 · One reading of the rules: contradictions removed, the state short again, and `npm run site` on `main`
+
+**Decided by the owner.** He asked for an audit of the prompts and rules. It listed the contradictions, and Claude asked
+to open one pull request that fixes them, `AGENTS.md` included. He answered: "Yes suggest fixes to improve efficiency,
+speed and implementation accuracy with no contradictions". The merge approves the wording, which is the session's.
+
+1. **`docs/STATE.md` says what is true now.** "In progress" and "Next three steps" still described merged work
+   (`release/v2`, #70, the five new collection templates, the tiles category). They are written again; the old text is in
+   `docs/state/history.md`.
+2. **The state is short again, continuing D-114, point 7.** The full text of the open questions, the checks not run and
+   the known gaps moved unchanged to `docs/state/`. Every question keeps its number and a row in `docs/STATE.md`, because
+   locks and decisions name them. `end-session` asks for one last reading for contradictions and a file under 25 KB.
+3. **`docs/DECISIONS.md` is searched, never read whole.** `CLAUDE.md` said both.
+4. **A thread does not write `docs/STATE.md`.** The `verify` skill now says so too, as `CLAUDE.md` does.
+5. **Designers are told that the look is v2** (`AGENTS.md`), that it holds where `docs/rules/design.md` or an older
+   proposal differs, and D-178's branch names. `docs/rules/design.md` and `docs/rules/standing-decisions.md` say at their
+   top what no longer holds; their rules are not edited.
+6. **`npm run site` reaches `main`.** Its commit `7c7bd6a` was pushed to #128's branch after #128 was merged, so the
+   command, "The site as built" in `AGENTS.md` and "The live site" in `CLAUDE.md` were lost. They are brought in here.
+   This carries out what he asked on 21 December: "when I ask you or gpt to preview the \"live\" currently designed
+   website I want to be able to preview it somehow". It replaces D-207, point 3. The script now serves with PHP's own
+   server: with `wp server` the theme's styles and scripts answered 404.
+7. **The Vercel picture store is named in `CLAUDE.md`** beside the "No Vercel" constraint, as the exception of D-026.
+
+Not decided here: whether the repository is to be private (open question 4). No page, record, lock or check changes.
+
+Placed below D-206 because the open pull request #129 adds D-208 at the top.
+
 ## D-205 · 2026-12-21 · The kitchen collection is approved as built, and its lock pinned
 
 **Decided by the owner.** He merged the build of the kitchen collection page, pull request #120, on 21 December 2026
