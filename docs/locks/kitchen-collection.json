@@ -1,0 +1,161 @@
+{
+  "id": "kitchen-collection",
+  "title": "Kitchen collection page",
+  "state": "draft",
+  "version": 0,
+  "lockedOn": null,
+  "decision": null,
+  "specification": "docs/design/pages/KITCHEN_COLLECTION.md",
+  "records": {
+    "type": "collection",
+    "categories": [
+      "kitchens"
+    ]
+  },
+  "layout": {
+    "files": [
+      "web/wp-content/plugins/afoideli-core/inc/listing/families/kitchen-collection.php",
+      "web/wp-content/themes/afoideli/inc/kitchen-collection.php",
+      "web/wp-content/themes/afoideli/views/kitchen-collection.php",
+      "web/wp-content/themes/afoideli/assets/css/kitchen-collection.css",
+      "web/wp-content/themes/afoideli/assets/js/kitchen-collection.js"
+    ],
+    "slots": []
+  },
+  "fields": [
+    "id",
+    "slug",
+    "status",
+    "name",
+    "brand",
+    "category",
+    "sub",
+    "summary.el",
+    "summary.en",
+    "intro.el",
+    "intro.en",
+    "colours[].id",
+    "colours[].name",
+    "colours[].status",
+    "colours[].note.el",
+    "colours[].note.en",
+    "colours[].group.el",
+    "colours[].group.en",
+    "media.card.src",
+    "media.card.width",
+    "media.card.height",
+    "media.card.alt.el",
+    "media.card.alt.en",
+    "media.card.caption",
+    "media.card.position",
+    "media.hero.src",
+    "media.hero.width",
+    "media.hero.height",
+    "media.hero.alt.el",
+    "media.hero.alt.en",
+    "media.hero.caption",
+    "media.hero.position",
+    "media.portraits",
+    "media.wide.src",
+    "media.wide.width",
+    "media.wide.height",
+    "media.wide.alt.el",
+    "media.wide.alt.en",
+    "media.wide.caption",
+    "media.gallery[].src",
+    "media.gallery[].width",
+    "media.gallery[].height",
+    "media.gallery[].alt.el",
+    "media.gallery[].alt.en",
+    "media.gallery[].caption",
+    "editorial.image.src",
+    "editorial.image.width",
+    "editorial.image.height",
+    "editorial.image.alt.el",
+    "editorial.image.alt.en",
+    "doorDetails[].id",
+    "doorDetails[].name.el",
+    "doorDetails[].name.en",
+    "doorDetails[].colours[]",
+    "doorDetails[].text.el",
+    "doorDetails[].text.en",
+    "doorDetails[].image.src",
+    "doorDetails[].image.width",
+    "doorDetails[].image.height",
+    "doorDetails[].image.alt.el",
+    "doorDetails[].image.alt.en",
+    "moduleExamples.source.el",
+    "moduleExamples.source.en",
+    "moduleExamples.note.el",
+    "moduleExamples.note.en",
+    "moduleExamples.rows[].name.el",
+    "moduleExamples.rows[].name.en",
+    "moduleExamples.rows[].heightMm",
+    "moduleExamples.rows[].depthMm",
+    "moduleExamples.rows[].widthsMm[]",
+    "moduleExamples.rows[].baseHeightsMm[]",
+    "downloads[].label",
+    "downloads[].type",
+    "downloads[].languages[]",
+    "downloads[].status",
+    "downloads[].file",
+    "enquiry.types[]",
+    "flags[]",
+    "seo.title.el",
+    "seo.title.en",
+    "seo.description.el",
+    "seo.description.en"
+  ],
+  "collect": [],
+  "publish": {
+    "requires": [
+      "name",
+      "brand",
+      "summary.el",
+      "summary.en",
+      "media.card.src",
+      "media.card.alt.el",
+      "media.card.alt.en"
+    ]
+  },
+  "page": {
+    "type": "collection",
+    "initial": [
+      "the head tags and structured data, with the page's compositions as an ItemList",
+      "the trail, the maker, the heading, the opening photographs (the first eager), the summary, the introduction and the counts",
+      "one batch of compositions (24, the page type's default), each with its photograph, layout, doors, worktop, legend, appointment link and save",
+      "a plain link to the next batch where there is one",
+      "the doors close up with the compositions each is shown in, the finishes by group, the example cabinets, the files and the request band"
+    ],
+    "onDemand": [],
+    "tests": [
+      "tests/php/kitchen-collection.test.php",
+      "tests/wp/suites/kitchen-collection.mjs",
+      "tests/content/kitchen-doors.test.ts"
+    ]
+  },
+  "listing": {
+    "family": "kitchen-collection",
+    "category": "kitchens",
+    "reads": {
+      "collection": [
+        "slug",
+        "category"
+      ],
+      "product": [
+        "id",
+        "slug",
+        "name",
+        "collection",
+        "type",
+        "media.card",
+        "keyFacts[].label",
+        "keyFacts[].value",
+        "features[]",
+        "doors[]"
+      ]
+    }
+  },
+  "pins": {},
+  "history": []
+}
