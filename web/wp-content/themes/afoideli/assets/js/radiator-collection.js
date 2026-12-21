@@ -21,7 +21,7 @@
 
   const w = window;
   const d = document;
-  const page = d.querySelector("main.nm");
+  const page = d.querySelector("main.rc");
   if (page === null) return;
 
   const one = (selector, root = page) => (root === null || root === undefined ? null : root.querySelector(selector));
