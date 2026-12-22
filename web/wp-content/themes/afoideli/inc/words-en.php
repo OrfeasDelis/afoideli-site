@@ -1,6 +1,6 @@
 <?php
 /**
- * The English interface words decided since the messages were built (D-217): they replace the same keys of
+ * The English interface words decided since the messages were built (D-218): they replace the same keys of
  * data/messages-en.json. The keys are those of inc/words-el.php.
  *
  * @package afoideli

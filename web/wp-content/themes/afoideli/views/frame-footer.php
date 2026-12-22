@@ -1,6 +1,6 @@
 <?php
 /**
- * The frame's end (D-119, v2 by D-131, D-217): the footer's bar with every destination as a plain link and the showrooms'
+ * The frame's end (D-119, v2 by D-131, D-218): the footer's bar with every destination as a plain link and the showrooms'
  * lines (on the home, the showrooms with their photographs before it); the menu's dialog; the saved list's drawer and the
  * toast, as the Node site's components/shell/Footer, components/ui/Shortlist and Toast drew them and the
  * pack's fragments held them. What it lists comes from the frame's prepared data (the plugin's inc/frame.php: the
@@ -27,7 +27,7 @@ $afoideli_frame_link = static function ( $href, $label ) {
 
 // The showrooms: each record's name, address with its map, phones and hours. A field the record lacks is left out. The
 // home shows them on paper with their photographs and a visit's enquiry (D-131); every other page as lines of the bar;
-// a page about the showrooms holds them itself and has none here (D-217).
+// a page about the showrooms holds them itself and has none here (D-218).
 $afoideli_frame_photos = 'home' === $afoideli_frame_variant;
 $afoideli_frame_stores = 'bare' === $afoideli_frame_variant ? '' : afoideli_rooms_html(
 	$afoideli_frame_lang,

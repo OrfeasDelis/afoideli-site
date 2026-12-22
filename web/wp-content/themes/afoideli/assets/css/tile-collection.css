@@ -641,7 +641,7 @@ html:has(.board-dialog[open]) { overflow: hidden; }
   .tc .tc-range.is-ready .tc-material { position: relative; top: auto; height: 100%; }
   .tc .tc-material.shows-decor .tc-sample img { padding: 14%; }
 }
-/* The opener (D-217): the arrows stand on the photograph, so its frame has no line of its own under it. */
+/* The opener (D-218): the arrows stand on the photograph, so its frame has no line of its own under it. */
 .ad-page main.tc .tc-intro { padding-bottom: 0; }
 .ad-page main.tc .tc-notes { border-top: 0; }
 @media (min-width: 1051px) {

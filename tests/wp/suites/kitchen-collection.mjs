@@ -30,12 +30,12 @@ export default async function kitchenCollection({ ROOT, check, wp, importAll, re
     check(`${lang}: one h1, the collection's name, with the maker's link`,
       count(html, /<h1\b/g) === 1 && /<h1 id="collection-title">Poetica<\/h1>/.test(html) && new RegExp(`</h1>\\s*<a class="s-maker" href="[^"]*${prefix}/brands/scavolini/"`).test(html));
     check(`${lang}: the trail goes to the category`, new RegExp(`<nav class="trail"[^>]*><ol><li><a href="[^"]*${prefix}/categories/kitchens/"`).test(html));
-    check(`${lang}: the opener: the first photograph eager, the summary once, no count (D-217)`,
+    check(`${lang}: the opener: the first photograph eager, the summary once, no count (D-218)`,
       /class="s-gallery"[\s\S]*?<img [^>]*fetchpriority="high"/.test(html) && html.includes(`<p class="s-description">${text(pilot.summary, lang)}</p>`) &&
       !/class="s-(intro|facts|jump)"/.test(html));
     const range = section(html, "po-range");
     const heads = [...range.matchAll(/<h3 id="po-([a-z0-9-]+)">([^<]*)<\/h3>/g)].map((match) => match[1]);
-    check(`${lang}: the nine compositions in the layout order, each an H3, with no link that leads back to this page (D-217)`,
+    check(`${lang}: the nine compositions in the layout order, each an H3, with no link that leads back to this page (D-218)`,
       JSON.stringify(heads) === JSON.stringify(order) && !/\shref="[^"]*\/products\//.test(range), heads.join(","));
     check(`${lang}: each composition's layout and its doors (data-colours) for the filter`,
       /id="scavolini-poetica-1" data-layout="island" data-colours="pecan-ash-scav-1029-anta-telaio-legno-sp-2-3-cm space-black/.test(range) &&

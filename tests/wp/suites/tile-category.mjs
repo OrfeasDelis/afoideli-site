@@ -68,7 +68,7 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
     const subs = tiles.subs.map((sub) => sub.id);
     const inOrder = links.slice(1).every((id, at, list) => at === 0 || subs.indexOf(list[at - 1]) < subs.indexOf(id));
     check(`${lang}: the looks are plain text links in the taxonomy's order, All first and current, no picture`, links[0] === "all" && inOrder && links.length >= 2 && !/<img|<picture|background-image/.test(looks) && /data-look="all" aria-current="page"/.test(looks), links.join(","));
-    check(`${lang}: no count beside a look (D-217)`, !/\d+ (?:συλλογ|collection)/.test(looks));
+    check(`${lang}: no count beside a look (D-218)`, !/\d+ (?:συλλογ|collection)/.test(looks));
     check(`${lang}: no look without a collection (Wallpaper)`, !links.includes("wallpaper"));
     populated.push(...links.slice(1).map((look) => [lang, look]));
     check(`${lang}: one list: no views, no products, no save and no board (D-211)`, !/td-views|data-kind=|id="products"|td-save|td-board|id="boards"/.test(html));
@@ -76,7 +76,7 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
     const collections = section(html, "collections");
     check(`${lang}: 24 collection cards and a plain link to the next 24`, cardIds(html, "collections").length === 24 && /\/categories\/tiles\/page\/2\//.test(nextOf(html, "collections") ?? ""));
     check(`${lang}: no colour, size or product count line on a collection card`, !/ad-facts|χρώματα<|διαστάσεις<|colours<|sizes</.test(collections));
-    check(`${lang}: each collection card is one link, its name, with its brand under it in words (D-217)`, count(collections, /<\/h3>\s*<div class="td-info"[^>]*><p class="td-owner">[^<]+<\/p>/g) === 24 && !/\/brands\//.test(collections) && count(collections, /<h3 class="type-h3"><a href="[^"]*\/collections\/[a-z0-9-]+\/"/g) === 24);
+    check(`${lang}: each collection card is one link, its name, with its brand under it in words (D-218)`, count(collections, /<\/h3>\s*<div class="td-info"[^>]*><p class="td-owner">[^<]+<\/p>/g) === 24 && !/\/brands\//.test(collections) && count(collections, /<h3 class="type-h3"><a href="[^"]*\/collections\/[a-z0-9-]+\/"/g) === 24);
     check(`${lang}: no Save plus on a collection`, !/td-save|savebtn/.test(collections));
     const makers = section(html, "makers");
     check(`${lang}: the maker directory links every maker of the scope`, count(makers, /<a href="[^"]*\/brands\/[a-z0-9-]+\/">/g) === brands.size && /<h2[^>]*>Brands<\/h2>/.test(makers));

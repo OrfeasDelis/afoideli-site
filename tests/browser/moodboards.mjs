@@ -205,7 +205,7 @@ export async function checkMoodboards(base, options = {}) {
         texts.push(...(await dialog.locator(".mb-pick").evaluateAll((els) => els.map((el) => `${el.getAttribute("aria-label")} ${el.textContent}`))));
         await page.keyboard.press("Escape");
       }
-      // Compare is offered once both boards hold something (D-217): board B holds board A's materials for a moment.
+      // Compare is offered once both boards hold something (D-218): board B holds board A's materials for a moment.
       assert.equal(await page.locator(".mb-tabs .mb-link").isVisible(), false);
       const fill = (from) => page.evaluate(([key, b]) => {
         const all = JSON.parse(localStorage.getItem(key));
@@ -251,7 +251,7 @@ export async function checkMoodboards(base, options = {}) {
       const listAfter = await page.evaluate(() => window.AFD.saved.items().map((i) => i.id));
       const added = listAfter.filter((id) => !listBefore.includes(id));
       assert.deepEqual(added, [exact[0].choice.ref.save]);
-      // A photograph is the ordinary case and wears no badge (D-217).
+      // A photograph is the ordinary case and wears no badge (D-218).
       assert.equal(await page.locator(".mb-piece--collection-photo .mb-badge").count(), 0);
       const quote = await page.locator(".mb-actions a.mb-btn").getAttribute("href");
       assert.match(quote, /\/contact\/?\?type=project&quote=1$/);

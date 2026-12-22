@@ -9,7 +9,7 @@
  *   - the photographs: one at a time, arrows, swipe, keys, the position read aloud, the full-frame viewer;
  *   - the compositions by layout: one radio group of native radios (arrow keys), «All», a polite count; a door's
  *     «See the compositions» adds that door to the group for the time it is chosen and moves focus to it; the choice
- *     stands in the address (?layout=, ?door=) and in the language links (D-217);
+ *     stands in the address (?layout=, ?door=) and in the language links (D-218);
  *   - «Book a visit»: the band's type «showroom» with the composition's own page attached (AFD.enquiry.prefill); a
  *     file's request: the band's type «info» with the file (?doc=);
  *   - the «+» is the theme's SaveToggle, shown once the saved list can be used.

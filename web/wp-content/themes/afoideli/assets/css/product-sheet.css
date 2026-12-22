@@ -237,7 +237,7 @@ html:has(.ps-viewer[open]) { overflow: hidden; }
 .ad-page main.ps .ps-files li + li { border-top: var(--hairline); }
 .ad-page main.ps .ps-files a > :last-child { flex: none; font-size: 14px; color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
 
-/* The name, what it is, then its brand (D-217). */
+/* The name, what it is, then its brand (D-218). */
 .ad-page main.ps .ps-wrap > .ps-title { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
 .ad-page main.ps .ps-intro { max-width: none; }
 

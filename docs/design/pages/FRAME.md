@@ -1,6 +1,6 @@
 # The frame
 
-## The interface rules (D-217)
+## The interface rules (D-218)
 
 `docs/rules/design.md`, "The owner's interface rules", holds them. Where this section and an older one below differ, this one holds.
 

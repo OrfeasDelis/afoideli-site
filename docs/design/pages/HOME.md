@@ -1,6 +1,6 @@
 # Page specification: the home page
 
-## The interface rules (D-217)
+## The interface rules (D-218)
 
 - **The opener** is what the header leaves of the first screen: the photograph at its own colours, and under it a band of paper with the category's
   name, its link and the two buttons. No gradient, no number, no arrow down.

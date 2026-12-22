@@ -51,7 +51,7 @@ export default async function home({ check, importAll, read, write, get, join, d
     const landing = await get(prefix + "/categories/enclosures/");
     check(`${address}: the editorial page retains the photograph and the category-specific enquiry`,
       landing.status === 200 && landing.html.includes(navigation.home.pictures.enclosures.src) && decode(landing.html).includes("type=info&category=enclosures#enquiry"));
-    // The home's showrooms are the footer's, with their photographs (D-131, D-217).
+    // The home's showrooms are the footer's, with their photographs (D-131, D-218).
     const footer = between(html, '<footer class="footer">', "</footer>");
     check(address + ": the showrooms are the footer's, each with its visit, and not repeated in the main",
       !main.includes('class="book"') && !main.includes("home-showrooms") && (footer.match(/<article class="fx-store">/g) || []).length === 2 && (footer.match(/type=showroom&amp;showroom=/g) || []).length === 2);
@@ -81,7 +81,7 @@ export default async function home({ check, importAll, read, write, get, join, d
     check(`${address}: the ribbon holds every brand of the line, the owner's first, in his order`, names.length === brandIds.size && JSON.stringify(names.slice(0, brands.length)) === JSON.stringify(brands), names.join(" | "));
     check(`${address}: the ribbon's second copy is hidden and inert; no pause control (D-211); one link to the brand directory`,
       /<ul class="hv-marks hv-marks--echo" aria-hidden="true" inert>/.test(main) && !/hv-pause/.test(main) && (main.match(/href="[^"]*\/brands\/?"/g) || []).length === 1 && Boolean(data.BrandLine));
-    check(`${address}: no company band, no figures (D-217)`, !main.includes("hv-company") && !main.includes("<dl>"));
+    check(`${address}: no company band, no figures (D-218)`, !main.includes("hv-company") && !main.includes("<dl>"));
 
     // The opener's photographs: the first at once and in several widths; the rest lazy.
     const images = [...between(main, '<section class="hv-hero"', "</section>").matchAll(/<img [^>]*>/g)].map((match) => match[0]);

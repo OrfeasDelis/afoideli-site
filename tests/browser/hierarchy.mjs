@@ -35,7 +35,7 @@ export async function checkHierarchy(page, prefix) {
   await atAGlance(".tp-outer");
   await openWithKeyboard(".tp-specs", ".tp-facts");
   await openWithKeyboard(".tp-drawings", ".tp-files");
-  // A row of the product's measures holds its value (D-217).
+  // A row of the product's measures holds its value (D-218).
   assert.match(await page.locator(".tp-reach dd").innerText(), /\d/);
 
   await product("zucchetti-z93230");

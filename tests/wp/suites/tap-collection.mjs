@@ -29,11 +29,11 @@ export default async function tapCollection({ ROOT, check, read, get, lastMetric
     check(`${lang}: one h1, the collection's name, then the brand's logo, a link`,
       count(html, /<h1\b/g) === 1 && /<h1 id="collection-title">Nostromo<\/h1>/.test(html) && new RegExp(`</h1>\\s*<a class="s-maker" href="[^"]*${prefix}/brands/fantini/"[^>]*><span class="brand-mark"><img [^>]*alt="Fantini"`).test(html));
     check(`${lang}: the trail goes to the category`, new RegExp(`<nav class="trail"[^>]*><ol><li><a href="[^"]*${prefix}/categories/taps/"[^>]*>[^<]*</a></li></ol></nav>`).test(html));
-    check(`${lang}: the opener: name, the room first, the summary, and nothing it repeats (D-217)`,
+    check(`${lang}: the opener: name, the room first, the summary, and nothing it repeats (D-218)`,
       /class="s-name"[\s\S]*class="s-gallery"[\s\S]*class="s-description"/.test(html) && !/class="s-facts"|class="s-jump"/.test(html) &&
       /hero\.webp/.test((html.match(/<div class="s-gallery"[\s\S]*?<\/figure>/) || [""])[0]));
     check(`${lang}: the designer's credit is not in the opener (the products credit their own)`, !/Matteo Thun/.test((html.match(/<div class="s-opening"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/) || [""])[0]));
-    check(`${lang}: no finish study when the page opens (D-183), no row of page links (D-217)`,
+    check(`${lang}: no finish study when the page opens (D-183), no row of page links (D-218)`,
       !/id="range"|class="no-stage|class="no-display/.test(html) && !/class="no-jumps"|SectionNav/.test(html));
     const picker = (html.match(/<fieldset class="no-finishes" id="finishes"[\s\S]*?<\/fieldset>/) || [""])[0];
     check(`${lang}: the finishes are a small row of samples at the head of the models: «all» and the eleven, by their official names (D-212)`,
@@ -46,7 +46,7 @@ export default async function tapCollection({ ROOT, check, read, get, lastMetric
       count(models, /<li class="no-card"/g) === pilotProducts.length && pilotProducts.every((product) => models.includes(`/products/${product.slug}/"`)));
     const pairs = pilotProducts.reduce((n, product) => n + product.finishes.filter((finish) => finish.status === "documented" && !finish.separate).length, 0);
     check(`${lang}: every model's finish and code is in the HTML (${pairs})`, count(models, /<li data-finish="/g) === pairs);
-    check(`${lang}: a card holds one link, its name and its code once, and no fold (D-217)`,
+    check(`${lang}: a card holds one link, its name and its code once, and no fold (D-218)`,
       /<h4>[^<]+<\/h4>\s*<span class="no-ref">5002E013B<wbr> \+ 4400M111A<\/span>/.test(models) && !/<details|no-open|id="quick"/.test(models) && !/<h3[^>]*>[^<]*<span>\d/.test(models));
     check(`${lang}: the finder's five keys are offered`, /name="cod"/.test(models) && /name="typ"/.test(models) && /name="mnt"/.test(models) && /name="prj"/.test(models) && /name="fin"/.test(models));
     check(`${lang}: E013B's codes, the external piece apart from the built-in 4400M111A, are in the HTML`,

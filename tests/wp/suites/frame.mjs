@@ -54,7 +54,7 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
       check(`${address}: the footer lists every category in navigation.json's order, with the taxonomy's labels`, JSON.stringify(labels.slice(0, wanted.length)) === JSON.stringify(wanted), labels.slice(0, wanted.length).join(" | "));
       const footer = decode(between(html, '<footer class="footer">', "</footer>"));
       // The footer names both showrooms on every page (address with the map, phones, hours) and the email once; the home
-      // shows their photographs too (D-131, D-217).
+      // shows their photographs too (D-131, D-218).
       check(`${address}: the footer's showrooms with their addresses, from their records`, showrooms.every((room) => footer.includes(room.name[lang]) && footer.replace(/\u00a0/g, " ").includes(room.address[lang].join(", "))));
       check(`${address}: the footer's showrooms: map, phones and hours from their records, the email once`, (footer.match(/mailto:/g) || []).length === 1 && (footer.match(/<article class="fx-store">/g) || []).length === showrooms.length && showrooms.every((room) => footer.includes(room.maps) && room.phones.every((phone) => footer.includes(phone)) && room.hours.every((row) => footer.includes(row.days[lang]) && footer.includes(row.time[lang]))));
       // D-136: the spaces' pages stay reachable by plain links from the first HTML of every page (the footer).

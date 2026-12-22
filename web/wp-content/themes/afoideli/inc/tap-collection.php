@@ -320,7 +320,7 @@ function afoideli_tapcoll_gallery( $record, $lang ) {
 
 /**
  * What the page says of the collection beside its summary: its material and the record's facts, but for a line the
- * summary already says and one that lists the finishes, which stand by name over the products (D-217).
+ * summary already says and one that lists the finishes, which stand by name over the products (D-218).
  *
  * @param array  $record The record.
  * @param string $lang   "el" or "en".

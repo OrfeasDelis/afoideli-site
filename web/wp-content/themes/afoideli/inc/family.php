@@ -491,7 +491,7 @@ function afoideli_family_trail( $lang, $prefix, $steps, $current ) {
 }
 
 /**
- * The trail as the page prints it (D-217): the page's parents only. Home is the logo and the page names itself in its
+ * The trail as the page prints it (D-218): the page's parents only. Home is the logo and the page names itself in its
  * heading, so neither is printed; the structured data keeps both (afoideli_family_breadcrumb()). A page without a parent
  * prints nothing.
  *
@@ -508,7 +508,7 @@ function afoideli_trail_html( $crumbs, $lang ) {
 }
 
 /**
- * A brand's mark (D-217): its logo where the theme holds one, else its name in words. The box has one height, so that
+ * A brand's mark (D-218): its logo where the theme holds one, else its name in words. The box has one height, so that
  * marks side by side stand on one line.
  *
  * @param string $id   The brand's id.

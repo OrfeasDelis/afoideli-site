@@ -1,7 +1,7 @@
 /*
  * Afoi Deli theme: tap-collection.css, the tap collection family's sheet (docs/design/pages/TAP_COLLECTION.md), loaded
  * after the theme's own on this family's pages only: the opener, the finishes and the finder, the products by use, the
- * technical details and the files (D-182, D-217).
+ * technical details and the files (D-182, D-218).
  */
 .study,.s-dialog {
   --sub:var(--color-text-secondary); --page:var(--paper); --line:var(--color-border-subtle);

@@ -47,7 +47,7 @@ export async function checkTileCategory(browser, base) {
       assert.match(await page.locator("#announce").innerText(), /\d/);
     });
     await step(`${width}: Filters opens the chooser in place; Escape closes it and focus returns`, async () => {
-      // One control at a phone; a group's own at a desktop, where all four stand on the line (D-217).
+      // One control at a phone; a group's own at a desktop, where all four stand on the line (D-218).
       const filter = page.locator(".td-tools a:visible").first();
       await filter.click();
       await page.locator(".td-chooser").waitFor();

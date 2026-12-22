@@ -51,7 +51,7 @@ export default async function tapCategory({ check, wp, importAll, read, write, g
     const page = await get(`${prefix}/categories/taps/`);
     check(`${lang}: the counts rise by one collection and two products, with no purge by hand`, JSON.stringify(tabCounts(page.html)) === JSON.stringify([before.collection.length + 1, before.product.length + 2]), String(tabCounts(page.html)));
     check(`${lang}: the description names the new maker`, /<meta name="description" content="[^"]*ZZ Test Tapmaker/.test(page.html));
-    check(`${lang}: one row of filters, with no second fold and no count (D-217)`, /data-facet="maker"/.test(page.html) && /id="reference"/.test(page.html) && !/id="criteria"|data-filter-count|class="ad-caption"/.test(page.html));
+    check(`${lang}: one row of filters, with no second fold and no count (D-218)`, /data-facet="maker"/.test(page.html) && /id="reference"/.test(page.html) && !/id="criteria"|data-filter-count|class="ad-caption"/.test(page.html));
     const maker = (await api("tap-category", { lang, group: "maker" })).group?.choices.find((choice) => choice.text === "ZZ Test Tapmaker")?.id;
     check(`${lang}: the maker is a choice of the filter`, Boolean(maker));
     const byMaker = await api("tap-category", { lang, views: "collection,product", maker });

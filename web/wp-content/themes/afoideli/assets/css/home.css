@@ -15,7 +15,7 @@
 }
 .hv-link:hover { text-decoration-thickness: 2px; }
 
-/* The opener: what the header leaves of the first screen. The photograph, then its category's name on paper (D-217). */
+/* The opener: what the header leaves of the first screen. The photograph, then its category's name on paper (D-218). */
 .hv-hero {
   --hv-band: clamp(104px, 9.4vw, 168px);
   position: relative;

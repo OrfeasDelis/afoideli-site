@@ -34,7 +34,7 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
   await page.locator("#products .td-page a").click();
   await page.waitForFunction(() => document.querySelectorAll("#products article").length === 29);
   assert.equal(new Set(await page.locator("#products article").evaluateAll((cards) => cards.map((card) => card.dataset.id))).size, 29, "each product once");
-  // A group in a list (D-217): it opens, Escape closes it, a choice names itself on the closed list and keeps the focus.
+  // A group in a list (D-218): it opens, Escape closes it, a choice names itself on the closed list and keeps the focus.
   const menu = page.locator('.cc-menu[aria-label="Συλλογή"]');
   await menu.locator("summary").click();
   await page.keyboard.press("Escape");
@@ -77,7 +77,7 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
   const page = await open("/collections/original-parquet-impregnati/");
   await page.locator(".tc-slab", { hasText: "Cognac" }).click();
   await page.locator(".finish-picker label", { hasText: "Rustic Select" }).click();
-  // The choices say what is chosen; the line under them only its code (D-217). The request still names all of it.
+  // The choices say what is chosen; the line under them only its code (D-218). The request still names all of it.
   assert.equal(await text(page, "[data-article-status]"), "DT/RO/Q/RX");
   assert.match(await page.locator(".tc-save").getAttribute("aria-description"), /^Cognac, Rustic Select, DOGHE TOSCANE 190, .*DT\/RO\/Q\/RX$/);
   await page.locator(".size-picker label", { hasText: "SPINA ITALIANA" }).click();
@@ -86,7 +86,7 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
   await page.close();
 }
 
-// Tiles for which the maker prints no code (D-217): their sizes are a list, once, and a colour is asked for by itself.
+// Tiles for which the maker prints no code (D-218): their sizes are a list, once, and a colour is asked for by itself.
 {
   const page = await open("/collections/mutina-din/");
   assert.equal(await page.locator(".tc-query, .tc-codes input").count(), 0);

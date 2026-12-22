@@ -198,7 +198,7 @@ function afoideli_tc_words( $labels, $record, $lang ) {
 // ------------------------------------------------------------------------------------------------- reading the record
 
 /**
- * A printed list as the page writes it (D-217): its items, which a record joins with a raised dot, stand between commas.
+ * A printed list as the page writes it (D-218): its items, which a record joins with a raised dot, stand between commas.
  * A dot inside a value («15·15 cm») is the maker's and stays.
  *
  * @param string $text A value of a record.
@@ -1267,7 +1267,7 @@ function afoideli_tc_enquiry_resolve( $greek, $query, $english ) {
 		return $greek . '?' . http_build_query( $pairs, '', '&', PHP_QUERY_RFC3986 );
 	};
 
-	// A colour by itself: where the maker prints no code to choose, and everywhere but on the tiles (D-216, D-217): «Euval Matheria · 83.10 KOREN».
+	// A colour by itself: where the maker prints no code to choose, and everywhere but on the tiles (D-216, D-218): «Euval Matheria · 83.10 KOREN».
 	if ( array( 'col' ) === $keys && null !== $range && isset( $range['colours'][ $asked['col'] ] ) && ( 'tiles' !== $record['category'] || $range['by_colour'] ) && 'unavailable' !== $range['colours'][ $asked['col'] ]['status'] ) {
 		$colour = array_values( array_filter( $record['colours'], static fn( $entry ) => $asked['col'] === ( $entry['id'] ?? null ) ) )[0];
 		return array(

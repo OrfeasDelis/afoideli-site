@@ -178,7 +178,7 @@ $afoideli_kc_band  = '#enquiry';
 <?php endif; ?>
 
 <?php
-// A door shown close up is a card of its photograph; one the record only describes is a row that opens (D-217).
+// A door shown close up is a card of its photograph; one the record only describes is a row that opens (D-218).
 $afoideli_kc_shown = array_filter( $afoideli_kc_doors, static fn( $door ) => null !== $door['image'] );
 $afoideli_kc_told  = array_filter( $afoideli_kc_doors, static fn( $door ) => null === $door['image'] );
 $afoideli_kc_words = static function ( $door ) use ( $afoideli_kc_m, $afoideli_kc_l, $afoideli_kc_rooms ) {

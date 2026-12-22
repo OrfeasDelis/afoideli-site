@@ -9,7 +9,7 @@
  *
  * Twelve products show, then «Περισσότερα προϊόντα» adds twelve, focus on the first added; a pressed use, a chosen type,
  * finish or brand and a typed code move to Products; the chips name what is chosen; Escape closes an open filter
- * (D-217: one row of filters, no second fold). It holds no word or number of its own but "×" on a chip: the words it
+ * (D-218: one row of filters, no second fold). It holds no word or number of its own but "×" on a chip: the words it
  * repeats are the page's, every choice is the server's stable id, and the saved list is the theme's.
  *
  * «Περισσότερα» is a link to the next page of the list, which this script turns into the design's button; the selection

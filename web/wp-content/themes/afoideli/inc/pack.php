@@ -796,7 +796,7 @@ function afoideli_shell( $lang ) {
 
 /**
  * The site's interface words of a language: messages/<lang>.json of the site, with the words decided since in
- * inc/words-<lang>.php (D-217).
+ * inc/words-<lang>.php (D-218).
  *
  * @param string $lang "el" or "en".
  * @return array|null

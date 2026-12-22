@@ -1,7 +1,7 @@
 /*
  * Afoi Deli theme: tap-product.css, the tap product page family (docs/design/pages/TAP_PRODUCT.md), loaded on its pages
  * only (inc/tap-product.php): the product on its stage, its name and brand, its finishes, its codes, one request; then
- * its technical details, its files and its versions, each in a fold (D-217).
+ * its technical details, its files and its versions, each in a fold (D-218).
  */
 .site-main.tp { padding-top: 0; }
 .tp-wrap {

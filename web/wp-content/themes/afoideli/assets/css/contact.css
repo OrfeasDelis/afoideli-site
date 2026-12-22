@@ -1,4 +1,4 @@
-/* Contact and the showrooms (D-217): the showrooms' facts of inc/pages.php beside a form or a photograph. */
+/* Contact and the showrooms (D-218): the showrooms' facts of inc/pages.php beside a form or a photograph. */
 .ad-page .site-main:has(> :is(.room-page, .room-open)) { padding: 0; }
 .room-page { padding: clamp(36px, 4.4vw, 72px) var(--fx-pad) clamp(65px, 7vw, 138px); }
 .ad-page :is(.room-page, .room-open) h1 { margin: 0 0 clamp(20px, 2.4vw, 40px); font-size: clamp(44px, 6.1vw, 124px); font-weight: 400; letter-spacing: -.06em; line-height: 1.04; }

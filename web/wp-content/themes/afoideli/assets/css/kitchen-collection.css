@@ -1,7 +1,7 @@
 /*
  * Afoi Deli theme: kitchen-collection.css, the kitchen collection family's sheet (docs/design/pages/KITCHEN_COLLECTION.md),
  * loaded after the theme's own on this family's pages only: the opener (as the tap collection's), the compositions by
- * layout or door, the doors and materials, the files (D-196, D-217).
+ * layout or door, the doors and materials, the files (D-196, D-218).
  */
 .study,.s-dialog {
   --sub:var(--color-text-secondary); --page:var(--paper); --line:var(--color-border-subtle);

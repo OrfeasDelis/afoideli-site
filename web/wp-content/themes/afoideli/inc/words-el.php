@@ -1,6 +1,6 @@
 <?php
 /**
- * The Greek interface words decided since the messages were built (D-217): they replace the same keys of
+ * The Greek interface words decided since the messages were built (D-218): they replace the same keys of
  * data/messages-el.json, which is a build's output and is not edited. One word for one thing on every surface.
  *
  * @package afoideli

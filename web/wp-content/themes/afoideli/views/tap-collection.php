@@ -5,7 +5,7 @@
  * approved v2 proposal (docs/design/proposals/tap-collection/, pull request #109); every text and number comes from the
  * records, every interface word from afoideli_tapcoll_labels() or the site's messages. Without script the page is
  * complete: the finishes, every product with its type, its code and its link, the files and their requests are in this
- * HTML. Each product carries its finishes and their codes for the finish row and the code search (D-217: a card is one
+ * HTML. Each product carries its finishes and their codes for the finish row and the code search (D-218: a card is one
  * link and a «+»; what a product's own page says is said there).
  *
  * Expects $afoideli_tapcoll, the model.

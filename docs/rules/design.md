@@ -7,7 +7,7 @@
 > opener, the layouts under "Pages"), they hold. What they do not settle, this file does.
 
 
-## The owner's interface rules (D-217)
+## The owner's interface rules (D-218)
 
 He gave them on 22 December 2026, for every page. They come before everything below, before the locks and before the merged
 proposals. A page built or changed later follows them from the start.

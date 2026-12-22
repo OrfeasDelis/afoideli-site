@@ -78,7 +78,7 @@ export async function checkAdd(base, options = {}) {
       await page.waitForFunction(() => /fin=/.test(location.search));
       const first = new URL(page.url());
       const note = await addTo(page, 0);
-      assert.equal(note, "", "an ordinary choice needs no words before adding (D-217)");
+      assert.equal(note, "", "an ordinary choice needs no words before adding (D-218)");
       const a = await all(page, 0);
       assert.equal(a.length, 1);
       assert.equal(a[0].choice.exact, true);

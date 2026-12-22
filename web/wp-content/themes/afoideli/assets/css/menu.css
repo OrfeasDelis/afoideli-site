@@ -655,7 +655,7 @@ dialog.fm::backdrop { background: rgb(22 18 14 / 48%); }
   .fm-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; padding-top: 18px; }
 }
 
-/* The footer: the ink bar with every destination and the showrooms' lines; on the home, the showrooms before it (D-217) */
+/* The footer: the ink bar with every destination and the showrooms' lines; on the home, the showrooms before it (D-218) */
 .ad-page footer.footer { padding: 0; background: none; color: var(--ink); }
 .fx-rooms h2 { margin: 0; }
 .fx-stores { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.35vw, 30px); }

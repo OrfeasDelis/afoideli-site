@@ -211,7 +211,7 @@ function afoideli_frame_prepared( $lang ) {
  * <main>), post (the footer, the drawer, the toast), islands.
  *
  * @param string $lang    "el" or "en".
- * @param string $variant What the footer says of the showrooms (D-217): "plain", their lines; "home", their photographs too;
+ * @param string $variant What the footer says of the showrooms (D-218): "plain", their lines; "home", their photographs too;
  *                        "bare", nothing, on a page about the showrooms.
  * @return array
  */

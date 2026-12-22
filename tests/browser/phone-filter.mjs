@@ -113,7 +113,7 @@ export async function checkFilters(page, prefix) {
   await page.goto(prefix + "/categories/sanitary/", { waitUntil: "domcontentloaded" });
   await page.locator("#fold-line").tap();
   await page.locator("#options-line .ad-check").first().tap();
-  // One removable chip for the choice, no number beside it (D-217); the address keeps the selection.
+  // One removable chip for the choice, no number beside it (D-218); the address keeps the selection.
   assert.equal(await page.locator(".listing-bar .ad-chip").count(), 1);
   await page.waitForFunction(() => /[#&]line=/.test(location.hash));
   await page.locator(".listing-bar .ad-chip").tap();

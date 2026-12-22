@@ -59,7 +59,7 @@ export async function checkSelectionFlow(page, prefix) {
   const tap = await list();
   assert.match(tap.href, /\?fin=matt-black$/);
   assert.match(tap.name, /4400M111A/);
-  // The card is one link, to the product in the finish chosen (D-217).
+  // The card is one link, to the product in the finish chosen (D-218).
   assert.match(await model.locator("a").getAttribute("href"), /\?fin=matt-black$/);
   assert.equal(await model.locator("a").count(), 1);
 

@@ -2,7 +2,7 @@
 /**
  * The frame's opening (D-119, v2 by D-131): the page's wrapper, the skip link and the header of the merged design of
  * #76: Menu and Search on the left, the centred wordmark, Showrooms, the saved list with its count and the other
- * language on the right, on paper on every page (D-217). Printed to a string by
+ * language on the right, on paper on every page (D-218). Printed to a string by
  * afoideli_frame_record() and printed through afoideli_render(), so its addresses are the pack's tokens.
  *
  * Variables:

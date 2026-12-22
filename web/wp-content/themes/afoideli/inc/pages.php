@@ -1,6 +1,6 @@
 <?php
 /**
- * The pages the pack still draws, under the interface rules of D-217: Contact and the showrooms are printed again from
+ * The pages the pack still draws, under the interface rules of D-218: Contact and the showrooms are printed again from
  * the frame's prepared data with the pack's own form; the collections index, the spaces, a category without products,
  * the credits and Not found keep the pack's markup without its eyebrows, counts, numbers and repeated lines.
  *
@@ -92,7 +92,7 @@ function afoideli_page_form( $main ) {
 }
 
 /**
- * A page of the pack without what D-217 takes off every page.
+ * A page of the pack without what D-218 takes off every page.
  *
  * @param array  $record The pack's record.
  * @param string $lang   "el" or "en".

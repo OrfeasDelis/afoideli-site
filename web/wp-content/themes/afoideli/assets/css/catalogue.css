@@ -212,7 +212,7 @@
   box-shadow: inset 0 0 0 1px rgb(29 28 25 / 18%);
 }
 
-/* D-217. The interface rules every page shares: no capitals, no tracked labels, no mark on a link inside the site. */
+/* D-218. The interface rules every page shares: no capitals, no tracked labels, no mark on a link inside the site. */
 .ad-page { --kicker-tracking: 0; --label-tracking: 0; --fb-go-mark: none; }
 .ad-page :is( .type-brand-label, .kicker, .button, .ad-eyebrow, .ad-btn,
   .ad-pagenav__label, .ad-pagenav a, .ad-tab, .ad-filterbtn, .ad-resultcount, .ad-clear, .ad-card__brand,
