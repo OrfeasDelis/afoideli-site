@@ -289,6 +289,14 @@
   [data-afd-look~="plus"] .ad-page main .crumb .crumb-more { margin-right: -6px; }
 }
 
+/* notes: the quieter pages follow the same hand: headings are never bold, captions are read, a form's name is level with its page's */
+[data-afd-look~="notes"] .ad-page main .site-sechead .ad-h2 { font-weight: 400; }
+[data-afd-look~="notes"] .ad-page main .ad-figcaption .ad-caption { font-size: 14px; line-height: 1.5; }
+[data-afd-look~="notes"] .ad-page main .ad-figcaption .ad-caption:first-child { font-size: 17px; }
+[data-afd-look~="notes"] .ad-page main .ad-figcaption .ad-caption:first-child a { text-decoration: none; }
+[data-afd-look~="notes"] .ad-page main .contact-studio .ad-form > .ad-h2 { font-weight: 400; margin-top: 0; }
+[data-afd-look~="notes"] .ad-page main .contact-studio .ad-contactlist, [data-afd-look~="notes"] .ad-page main .contact-studio .site-contactgroup { letter-spacing: 0; }
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it
