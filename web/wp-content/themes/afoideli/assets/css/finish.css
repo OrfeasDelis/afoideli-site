@@ -217,6 +217,25 @@
 [data-afd-look~="visit"] .ad-page main .site-section--request .ad-eyebrow { display: none; }
 [data-afd-look~="visit"] .ad-page main .site-section--request .site-sechead { padding-top: 0; margin-top: 0; }
 
+/* lists: the collections index and the search print their cards as the category pages do: picture, maker, name, one line */
+[data-afd-look~="lists"] .ad-page main :is(.ad-grid--collections, .ad-grid--models):not(.ic *, .tc *, .tcat *, .sanitary *) { column-gap: var(--gap-tight, 20px); row-gap: clamp(30px, 3.2vw, 56px); }
+[data-afd-look~="lists"] .ad-page main :is(.ad-grid--collections, .ad-grid--models):not(.ic *, .tc *, .tcat *, .sanitary *) > .ad-card { padding: 0; border: 0; }
+[data-afd-look~="lists"] .ad-page main .ad-grid--collections > .ad-card .ad-card__name { font-size: clamp(20px, 2vw, 34px); font-weight: 400; letter-spacing: -.03em; line-height: 1.14; }
+[data-afd-look~="lists"] .ad-page main :is(.ad-grid--collections, .ad-grid--models) > .ad-card .ad-card__brand { font-size: 11px; letter-spacing: .06em; }
+[data-afd-look~="lists"] .ad-page main .ad-grid--collections > .ad-card .ad-card__desc { max-width: 40ch; }
+[data-afd-look~="lists"] .ad-page main :is(.ad-grid--collections, .ad-grid--models) > .ad-card .ad-facts { border: 0; padding: 0; margin-top: 6px; color: var(--color-text-secondary); }
+[data-afd-look~="lists"] .ad-page main .ad-filterbar { border-top: 0; padding-top: 0; gap: 0 28px; }
+[data-afd-look~="lists"] .ad-page main .ad-filterbar .ad-filterbtn { padding: 0; border: 0; border-radius: 0; background: none; font-size: 15px; font-weight: 500; }
+[data-afd-look~="lists"] .ad-page main .ad-filterbar__facets { gap: 28px; }
+[data-afd-look~="lists"] .ad-page main .ad-listhead { padding-block: 0 14px; margin: 0; border: 0; }
+[data-afd-look~="lists"] .ad-page main .fb-brand-section > .fb-section-heading { padding: 0; border: 0; margin-bottom: clamp(18px, 1.8vw, 30px); }
+[data-afd-look~="lists"] .ad-page main .fb-brand-section > .fb-section-heading > div { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 14px; }
+[data-afd-look~="lists"] .ad-page main .fb-brand-section > .fb-section-heading h2 { font-size: clamp(30px, 3.2vw, 56px); font-weight: 400; letter-spacing: -.045em; line-height: 1.1; }
+@media (min-width: 761px) {
+  [data-afd-look~="lists"] .ad-page main .fb-page-hero__split > .fb-page-hero__deck:has(> .ad-form) { align-self: end; justify-self: stretch; }
+  [data-afd-look~="lists"] .ad-page main .fb-page-hero__deck > .ad-form { width: 100%; max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
+}
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it
