@@ -1,18 +1,15 @@
 /*
  * Afoi Deli theme: tap-collection.js, loaded on the tap collection family's pages only, after the theme's own scripts
  * (inc/tap-collection.php, through the filter afoideli_page_scripts). The page is complete without it: the finishes,
- * every model with its facts and its table of finishes and codes, and the files are in the HTML the server sends
- * (views/tap-collection.php).
+ * every product with its finishes and codes, and the files are in the HTML the server sends (views/tap-collection.php).
  *
  * v2 (D-182): the approved proposal's behaviour (docs/design/proposals/tap-collection/proposal.js, pull request #109)
  * on the template's markup, with the theme's own services in place of the prototype's review state:
- *   - the photographs: one at a time, arrows, swipe, keys, the count, the full-frame viewer;
- *   - the finishes (D-183): a small row of samples at the head of the models; a choice shows every model that has it in
- *     that finish, its photograph where the record holds one, its code, its link (?fin=) and its save;
- *   - the finder: code search, type, mounting and spout projection; «Clear»; the first eight of each group and
- *     «Show all»; the choices in the page's address (fin, typ, mnt, prj, cod; D-056) and in the language links;
- *   - a model's details in a dialog: its finishes, the code of each with the built-in part, a request, «Add to board» on
- *     the Moodboards selection route (D-160) and a copy;
+ *   - the photographs: one at a time, arrows, swipe, keys, the position read aloud, the full-frame viewer;
+ *   - the finishes (D-183): a small row of samples at the head of the products; a choice shows every product that has it
+ *     in that finish, its photograph where the record holds one, its code, its link (?fin=) and its save;
+ *   - the finder: code, type, mounting and spout projection; «Clear»; the first eight of each group and «Show all»; the
+ *     choices in the page's address (fin, typ, mnt, prj, cod; D-056) and in the language links;
  *   - requests handed to the theme's band (AFD.enquiry.prefill), saves to its list (AFD.saved.toggle).
  * It reads only what the server sent; every word it writes is read from the page or the site's configuration. Plain
  * script, no library. Nothing throws when a piece of the page is missing.
@@ -79,10 +76,10 @@
     d.getElementById("enquiry")?.scrollIntoView();
   }
 
-  // Keep the responsive candidates and the fallback address on the same picture. The enlarged views use the original.
-  function showPhoto(img, photo, full = false) {
+  // Keep the responsive candidates and the fallback address on the same picture.
+  function showPhoto(img, photo) {
     if (!img || !photo) return;
-    const srcset = full ? "" : photo.srcset || "";
+    const srcset = photo.srcset || "";
     if (img.getAttribute("src") === photo.src && (img.getAttribute("srcset") || "") === srcset) return;
     img.alt = photo.alt || "";
     for (const dimension of ["width", "height"]) {
@@ -97,68 +94,6 @@
       img.removeAttribute("sizes");
     }
     img.src = photo.src;
-  }
-
-  /**
-   * «Add to board» (D-182): the Moodboards selection route (D-160) answers what a product's selection places, an exact
-   * choice or a visual reference, which the status says; then boards A and B are offered as two buttons in its place.
-   */
-  function boardAction(button, status, ask) {
-    const config = () => (site().config && site().config.moodboards) || null;
-    if (!button || !status || !config()) return;
-    button.hidden = false;
-    let choices = null;
-    button.addEventListener("click", async () => {
-      const settings = config();
-      const store = site().moodboards;
-      if (!settings || !store) return;
-      const words = settings.words || {};
-      status.hidden = false;
-      status.replaceChildren(d.createTextNode(words.loading || ""));
-      const { product, query } = ask();
-      let answer = { found: false };
-      try {
-        const params = new URLSearchParams({ lang: settings.lang || "", sel: query, v: String(settings.build ?? ""), product });
-        const response = await fetch(settings.route + "?" + params, { headers: { Accept: "application/json" }, credentials: "omit" });
-        if (response.ok) answer = await response.json();
-      } catch {
-        answer = { found: false };
-      }
-      if (!answer.found || !Array.isArray(answer.choices) || !answer.choices.length) {
-        status.replaceChildren(d.createTextNode(words.none || ""));
-        return;
-      }
-      choices = answer;
-      const note = d.createElement("span");
-      note.textContent = answer.exact ? words.exact || "" : words.reference || "";
-      const pick = (board) => {
-        let placed = 0;
-        for (const choice of choices.choices) if (store.add({ entry: choices.entry, choice }, { board })) placed++;
-        const name = board === 1 ? "B" : "A";
-        const fmt = (key) => String(words[key] || "").replace(/%(?:1\$)?s/u, name);
-        status.replaceChildren(d.createTextNode(placed ? fmt(choices.exact ? "added" : "addedReference") : words.full || ""));
-        if (placed && settings.board) {
-          const view = d.createElement("a");
-          view.className = "s-link";
-          view.href = settings.board;
-          view.textContent = words.view || "";
-          status.append(" ", view);
-          view.focus();
-        }
-      };
-      const row = d.createElement("span");
-      row.className = "no-actions";
-      for (const board of [0, 1]) {
-        const target = d.createElement("button");
-        target.type = "button";
-        target.className = "s-link";
-        target.textContent = String(words.to || "%s").replace(/%(?:1\$)?s/u, board ? "B" : "A");
-        target.addEventListener("click", () => pick(board));
-        row.append(target);
-      }
-      status.replaceChildren(note, row);
-      row.querySelector("button")?.focus();
-    });
   }
 
   // ---------------------------------------------------------------------------------------------- the photographs
@@ -243,7 +178,7 @@
       if (!plainClick(e)) return;
       e.preventDefault();
       const label = link.dataset.label || "";
-      enquire([{ id: "choice:" + itemPath(link.href), label: [collection, label].filter(Boolean).join(" · "), href: itemPath(link.href) }]);
+      enquire([{ id: "choice:" + itemPath(link.href), label: [collection, label].filter(Boolean).join(", "), href: itemPath(link.href) }]);
     });
   }
 
@@ -256,9 +191,9 @@
   const filters = all(".no-search select");
   // The finishes (D-183): a small row of samples at the head of the models; a choice shows every model in that finish.
   const finishRadios = all('.no-finishes input[name="fin"]');
-  const finishName = one(".no-finish-name");
   const metal = () => (finishRadios.find((radio) => radio.checked) || { value: "" }).value;
-  const status = one(".no-head p");
+  const status = one(".no-status");
+  const miss = one(".no-miss");
   const clear = one(".no-clear");
   const groups = all(".no-group");
   const clean = (value) => value.toUpperCase().replace(/[\s.+\-/]/gu, "");
@@ -267,7 +202,6 @@
   // A finish's sample, for the saved list.
   const finishLabels = new Map(finishRadios.map((radio) => [radio.value, radio.closest("label")]));
   for (const node of all(".no-search")) node.hidden = false;
-  const dialog = one("#quick");
 
   const groupItems = new Map();
   for (const group of groups) {
@@ -276,15 +210,13 @@
     groupItems.set(group, items);
     for (const item of items) {
       const nameLink = one(".no-product", item);
-      const builtCode = text(one(".nt-built dd", item));
-      const builtLabel = text(one(".nt-built dt", item));
       const media = one(".no-product img", item);
       const photo = media && {
         src: media.getAttribute("src"), srcset: media.getAttribute("srcset") || "", sizes: media.getAttribute("sizes") || "", alt: media.alt,
         width: media.getAttribute("width"), height: media.getAttribute("height"),
       };
-      const options = all("tbody tr", item).map((row) => ({
-        id: row.dataset.finish, name: text(one("th", row)), code: text(one("td", row)),
+      const options = all(".no-codes li", item).map((row) => ({
+        id: row.dataset.finish, name: row.dataset.name, code: text(row),
         photo: row.dataset.photo ? {
           src: row.dataset.photo, srcset: row.dataset.photoSrcset || "", sizes: catalogue.dataset.cardSizes,
           width: row.dataset.width, height: row.dataset.height, alt: row.dataset.alt || "",
@@ -292,16 +224,8 @@
       }));
       const save = one('[data-afd="SaveToggle"]', item);
       const base = save ? site().island?.(save) : null;
-      const head = one("h4", item);
-      state.set(item, { name: text(one(".no-ref", item)), title: text(head), nameLink, media, photo, shown: item.dataset.shown, save, base, built: builtCode, builtLabel, options, chosen: null, match: true });
-      const open = one(".no-open", item);
-      if (canOpen && dialog !== null && open !== null && options.length > 0) {
-        open.hidden = false;
-        // The dialog shows the table and the facts: the disclosure stays for a page without script.
-        const details = one("details", item);
-        if (details !== null) details.hidden = true;
-        open.addEventListener("click", () => openModel(item));
-      }
+      const code = one(".no-ref", item);
+      state.set(item, { name: text(code || one("h4", item)), title: text(one("h4", item)), nameLink, media, photo, code, shown: item.dataset.shown, save, base, built: item.dataset.built || "", options, chosen: null, match: true });
     }
     if (more !== null) {
       more.addEventListener("click", () => {
@@ -338,8 +262,8 @@
     const codes = [chosen.code, built].filter(Boolean).join(" + ");
     const item = {
       ...base.item, kind: "selection", id: base.item.id + "-" + chosen.id,
-      name: [collection, codes || record.name].filter(Boolean).join(" · "), brand,
-      sel: [record.title, chosen.name].filter(Boolean).join(" · "),
+      name: [collection, codes || record.name].filter(Boolean).join(", "), brand,
+      sel: [record.title, chosen.name].filter(Boolean).join(", "),
       href: base.item.href + url.search,
       image: chosen.photo?.src || (record.shown === chosen.name ? base.item.image : swatch),
     };
@@ -355,22 +279,13 @@
       if (rec.match) count++;
       item.hidden = !rec.match || (!opened && count > 8);
       if (!item.hidden) carry(rec);
-      const match = one(".nt-match", item);
-      const plain = one(".nt-default", item);
-      if (match !== null) {
-        match.hidden = !rec.chosen;
-        match.textContent = rec.chosen ? rec.chosen.code : "";
-      }
-      if (plain !== null) plain.hidden = !!rec.chosen;
+      // The one code of the card: the chosen finish's, else the product's own.
+      if (rec.code !== null) rec.code.textContent = (rec.chosen && [rec.chosen.code, rec.built].filter(Boolean).join(" + ")) || rec.name;
     }
     group.hidden = !count;
-    const tally = one("h3 span", group);
-    if (tally !== null) tally.textContent = count;
     if (more !== null) {
       more.hidden = count <= 8;
       more.setAttribute("aria-expanded", String(opened));
-      const shown = one(".nt-show span", more);
-      if (shown !== null) shown.textContent = count;
     }
     return count;
   }
@@ -392,7 +307,7 @@
     const target = address.hash ? d.getElementById(decodeURIComponent(address.hash.slice(1))) : null;
     if (target !== null && state.has(target) && target.hidden) address.hash = "products";
     w.history.replaceState(w.history.state, "", address);
-    for (const link of d.querySelectorAll(".fh-lang, .fb-footer-lang a[lang]")) {
+    for (const link of d.querySelectorAll(".fh-lang")) {
       if (link.getAttribute("aria-current") === "true") continue;
       const other = new URL(link.href, w.location.href);
       other.search = address.search;
@@ -406,7 +321,6 @@
     const ref = search === null ? "" : clean(search.value.trim());
     const chosen = metal();
     const filtered = filters.some((f) => f.value) || !!ref || !!chosen;
-    if (finishName !== null) finishName.textContent = chosen ? finishLabels.get(chosen)?.title || "" : "";
     for (const [item, rec] of state) {
       const matches = rec.options.filter((f) => !chosen || f.id === chosen);
       // The code on a finish row can name only the external piece: the built-in part is matched with it.
@@ -420,16 +334,11 @@
       rec.chosen = chosen && matches.length === 1 ? matches[0] : exact.length === 1 ? exact[0] : null;
     }
     const count = groups.reduce((n, group) => n + drawGroup(group), 0);
-    if (status !== null) {
-      const tally = one(".no-count", status);
-      const miss = one(".no-miss", status);
-      if (tally !== null) {
-        tally.hidden = count === 0;
-        tally.textContent = String(count === 1 ? status.dataset.one : status.dataset.many).replace("%d", String(count));
-      }
-      if (miss !== null) miss.hidden = count > 0;
-    }
-    if (clear !== null) clear.hidden = !filtered;
+    if (miss !== null) miss.hidden = count > 0;
+    // Only a visitor's choice is read aloud.
+    if (status !== null && filtered) status.textContent = count === 0 ? text(miss) : String(count === 1 ? status.dataset.one : status.dataset.many).replace("%d", String(count));
+    else if (status !== null) status.textContent = "";
+    if (clear !== null) clear.disabled = !filtered;
     writeURL();
   }
 
@@ -468,120 +377,4 @@
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", () => {
     for (const [item, rec] of state) if (rec.chosen && !item.hidden) carry(rec);
   }, { once: true });
-
-  // ---------------------------------------------------------------------------------------------- a model's details
-
-  // The chooser holds only the finishes of this model's own table. Browsing another finish here leaves the filters.
-  if (dialog === null || !canOpen) return;
-  const variant = one('select[name="variant"]', dialog);
-  const modelLink = one(".no-quicklink", dialog);
-  const picture = one(".no-pane figure > div", dialog);
-  const inPhoto = one(".no-pane figcaption", dialog);
-  const meta = one(".no-meta", dialog);
-  const [outside, inside] = all(".no-codes > div", dialog);
-  const done = one(".no-done", dialog);
-  const manual = one(".no-manual", dialog);
-  const title = one("#no-title", dialog);
-  let current = null;
-  let previous = null;
-  let line = "";
-  let requested = "";
-  let following = false;
-  let timer;
-
-  function openModel(item) {
-    previous = one(".no-open", item);
-    current = state.get(item);
-    current.item = item;
-    const image = one(".no-product img", item);
-    if (image !== null) {
-      const photo = image.cloneNode();
-      photo.removeAttribute("srcset");
-      photo.removeAttribute("sizes");
-      photo.hidden = false;
-      photo.loading = "eager";
-      picture.replaceChildren(photo);
-      guard(photo);
-    } else {
-      picture.replaceChildren();
-    }
-    title.textContent = current.title || current.name;
-    modelLink.dataset.product = item.id;
-    meta.replaceChildren(...all(".no-spec > div", item).filter((row) => !row.classList.contains("nt-built")).map((row) => row.cloneNode(true)));
-    one("dt", outside).textContent = text(one("thead th:last-child", item));
-    inside.hidden = !current.built;
-    one("dt", inside).textContent = current.builtLabel;
-    one("dd", inside).textContent = current.built;
-    variant.replaceChildren(...current.options.map((f) => new Option(f.name, f.id)));
-    variant.value = (current.chosen || current.options[0]).id;
-    showVariant();
-    const status = one(".no-board-status", dialog);
-    if (status) {
-      status.hidden = true;
-      status.replaceChildren();
-    }
-    dialog.showModal();
-    dialog.scrollTop = 0;
-  }
-
-  function showVariant() {
-    const chosen = current.options.find((f) => f.id === variant.value) || current.options[0];
-    const url = new URL(current.nameLink.href, w.location.href);
-    url.search = new URLSearchParams({ fin: chosen.id }).toString();
-    modelLink.href = url.toString();
-    const image = one("img", picture);
-    showPhoto(image, chosen.photo || current.photo, true);
-    if (inPhoto !== null) {
-      const shown = chosen.photo ? chosen.name : current.shown;
-      inPhoto.hidden = !image || !shown;
-      inPhoto.textContent = shown ? (inPhoto.dataset.pattern || "%s").replace("%s", shown) : "";
-    }
-    one("dd", outside).textContent = chosen.code;
-    const codes = [chosen.code, current.built].filter(Boolean).join(" + ");
-    requested = [chosen.name, codes].filter(Boolean).join(" · ");
-    line = [brand, collection, title.textContent, ...all("div", meta).map((row) => text(row)), requested].filter(Boolean).join(" · ");
-    done.hidden = manual.hidden = true;
-    clearTimeout(timer);
-  }
-
-  variant.addEventListener("change", showVariant);
-  dialog.addEventListener("close", () => {
-    if (!following && previous !== null) previous.focus({ preventScroll: true });
-    following = false;
-  });
-  one(".no-copy", dialog).addEventListener("click", async () => {
-    const copied = line;
-    done.hidden = manual.hidden = true;
-    clearTimeout(timer);
-    try {
-      await w.navigator.clipboard.writeText(copied);
-      if (copied !== line || !dialog.open) return;
-      done.hidden = false;
-      timer = setTimeout(() => {
-        done.hidden = true;
-      }, 2500);
-    } catch {
-      if (copied !== line || !dialog.open) return;
-      manual.hidden = false;
-      const field = one("textarea", manual);
-      field.value = copied;
-      field.focus();
-      field.select();
-    }
-  });
-  boardAction(one(".no-board", dialog), one(".no-board-status", dialog), () => ({
-    product: modelLink.dataset.product || "",
-    query: "?" + new URLSearchParams({ fin: variant.value }),
-  }));
-
-  // A request attaches the model's own page with its finish (?fin=), which the server checks against the record
-  // (D-054). Keep the exact reference with the enquiry.
-  one(".no-ask", dialog).addEventListener("click", (e) => {
-    if (!plainClick(e)) return;
-    e.preventDefault();
-    following = true;
-    dialog.close();
-    const href = itemPath(modelLink.href).replace(/\?.*$/u, "") + "?fin=" + encodeURIComponent(variant.value);
-    enquire([{ id: "choice:" + href, label: [title.textContent, requested].filter(Boolean).join(" · "), href }]);
-  });
 })();

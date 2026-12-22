@@ -3,8 +3,8 @@
  * One card of the taps category page (docs/design/pages/TAP_CATEGORY.md): a collection's or a product's, printed from a
  * card of the listing tables made ready by afoideli_tcat_dress() (inc/tap-category.php). The one markup of a card:
  * views/tap-category.php prints the first batch with it, and every batch the page's script asks for later is printed
- * with it too (D-106), so a card is the same whenever it arrives. The markup, class names and data attributes are the
- * approved proposal's, as the page printed them before.
+ * with it too (D-106), so a card is the same whenever it arrives. The whole card is its link; a product's «+» stands over
+ * its picture.
  *
  * Expects $afoideli_tcat_card (the card), $afoideli_tcat_l (the labels), $afoideli_tcat_eager (whether its picture is
  * the page's first) and $afoideli_tcat_save (the product index in this batch).
@@ -45,21 +45,16 @@ $afoideli_tcat_plus = '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="tru
 			</div>
 			<div class="ad-card__body">
 <?php if ( $afoideli_tcat_k ) : ?>
-				<p class="ad-card__brand"><?php echo esc_html( $afoideli_tcat_card['line'] ); ?></p>
 				<h3 class="ad-card__name"><a href="<?php echo esc_url( afoideli_url( $afoideli_tcat_card['path'] ) ); ?>" aria-label="<?php echo esc_attr( $afoideli_tcat_card['saved']['item']['name'] ); ?>"><?php echo esc_html( $afoideli_tcat_card['heading'] ); ?></a></h3>
 				<?php if ( $afoideli_tcat_card['reference'] !== $afoideli_tcat_card['heading'] ) : ?>
-				<p class="ad-card__desc ad-tech ad-card__reference"><?php echo str_replace( '+', '<wbr>+', esc_html( $afoideli_tcat_card['reference'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- only the break is markup. ?></p>
+				<p class="ad-card__reference"><?php echo str_replace( '+', '<wbr>+', esc_html( $afoideli_tcat_card['reference'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- only the break is markup. ?></p>
 				<?php endif; ?>
-				<?php if ( array() !== $afoideli_tcat_card['facts'] ) : ?>
-				<ul class="ad-facts"><?php foreach ( $afoideli_tcat_card['facts'] as $afoideli_tcat_f ) : ?><li><?php echo esc_html( $afoideli_tcat_f ); ?></li><?php endforeach; ?></ul>
+				<?php if ( isset( $afoideli_tcat_card['finish'] ) ) : ?>
+				<p class="ad-card__type tcat-finish"><?php if ( '' !== $afoideli_tcat_card['finish']['swatch'] ) : ?><img src="<?php echo esc_url( $afoideli_tcat_card['finish']['swatch'] ); ?>" width="20" height="20" alt="" loading="lazy" decoding="async"><?php endif; ?><?php echo esc_html( $afoideli_tcat_card['finish']['name'] ); ?></p>
 				<?php endif; ?>
 <?php else : ?>
-				<p class="ad-card__brand"><?php echo esc_html( $afoideli_tcat_card['brand']['name'] ); ?></p>
 				<h3 class="ad-card__name"><a href="<?php echo esc_url( afoideli_url( $afoideli_tcat_card['path'] ) ); ?>"><?php echo esc_html( $afoideli_tcat_card['name'] ); ?></a></h3>
-				<?php if ( '' !== $afoideli_tcat_card['summary'] ) : ?>
-				<p class="ad-card__desc"><?php echo esc_html( $afoideli_tcat_card['summary'] ); ?></p>
-				<?php endif; ?>
-				<ul class="ad-facts"><?php foreach ( $afoideli_tcat_card['facts'] as $afoideli_tcat_f ) : ?><li><?php echo esc_html( $afoideli_tcat_f ); ?></li><?php endforeach; ?></ul>
 <?php endif; ?>
+				<p class="ad-card__brand"><?php if ( $afoideli_tcat_k && '' !== $afoideli_tcat_card['of'] ) : ?><span><?php echo esc_html( $afoideli_tcat_card['of'] ); ?></span> <?php endif; ?><span><?php echo esc_html( $afoideli_tcat_card['brand']['name'] ); ?></span></p>
 			</div>
 		</article>

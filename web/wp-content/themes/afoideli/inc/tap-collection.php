@@ -51,18 +51,9 @@ function afoideli_tapcoll_labels( $lang ) {
 		'next'         => 'Επόμενη φωτογραφία',
 		'close'        => 'Κλείσιμο',
 		'pending'      => 'Εικόνα σε αναμονή',
-		'save'         => 'Προσθήκη στη λίστα επιλογών',
 		'finishes'     => 'Φινιρίσματα',
-		'finish'       => 'Φινίρισμα',
 		'all'          => 'Όλα',
-		'explore'      => 'Δείτε τα ',
-		'models_word'  => 'μοντέλα',
-		'nav'          => 'Σε αυτή τη σελίδα',
-		'nav_finishes' => 'Φινιρίσματα',
-		'nav_models'   => 'Μοντέλα',
-		'nav_files'    => 'Αρχεία',
-		'models'       => 'Μοντέλα',
-		'find'         => 'Αναζήτηση κωδικού',
+		'find'         => 'Κωδικός',
 		'clear'        => 'Καθαρισμός',
 		'type'         => 'Τύπος',
 		'mount'        => 'Τοποθέτηση',
@@ -85,31 +76,21 @@ function afoideli_tapcoll_labels( $lang ) {
 			'kitchen-mixer' => 'Μπαταρίες κουζίνας',
 			'kitchen-spout' => 'Στόμια κουζίνας',
 		),
-		'one'          => 'μοντέλο',
-		'many'         => 'μοντέλα',
-		'finish_one'   => '%d φινίρισμα',
-		'finish_many'  => '%d φινιρίσματα',
-		'photo_finish' => 'Οι φωτογραφίες των μοντέλων δείχνουν το φινίρισμα %s.',
-		'empty'        => 'Δεν βρέθηκε μοντέλο με αυτές τις επιλογές.',
 		'show_all'     => 'Εμφάνιση όλων',
 		'show_fewer'   => 'Εμφάνιση λιγότερων',
-		'in_photo'     => 'Στη φωτογραφία · %s',
-		'maker_code'   => 'Κωδικός %s',
-		'enquire'      => 'Ζητήστε πληροφορίες',
-		'copy'         => 'Αντιγραφή',
-		'copied'       => 'Τα στοιχεία αντιγράφηκαν.',
-		'manual'       => 'Επιλέξτε το κείμενο για αντιγραφή.',
-		'details'      => 'Στοιχεία και αρχεία',
+		'business'     => 'Αφοί Δελή',
+		'of'           => 'από',
+		'products'     => 'Προϊόντα',
+		'save'         => 'Προσθήκη στη λίστα',
+		'empty'        => 'Δεν βρέθηκαν προϊόντα για αυτές τις επιλογές.',
+		'count'        => '%d προϊόντα',
+		'count_one'    => '%d προϊόν',
 		'technical'    => 'Τεχνικά στοιχεία',
 		'property'     => 'Ιδιότητα',
-		'request'      => 'Αίτημα',
-		'business'     => 'Αφοί Δελή',
-		'board'        => 'Στο moodboard',
-		'save_short'   => 'Αποθήκευση',
-		'open_model'   => 'Δείτε το μοντέλο',
-		'request_pdf'  => 'Ζητήστε το PDF',
-		'count'        => '%d μοντέλα',
-		'count_one'    => '%d μοντέλο',
+		'files'        => 'Αρχεία',
+		'download'     => 'Λήψη',
+		'request'      => 'Ζητήστε το αρχείο',
+		'request_file' => 'Ζητήστε το %s',
 	);
 	$en = array(
 		'gallery'      => 'Collection photographs',
@@ -118,19 +99,10 @@ function afoideli_tapcoll_labels( $lang ) {
 		'next'         => 'Next photograph',
 		'close'        => 'Close',
 		'pending'      => 'Image pending',
-		'save'         => 'Add to shortlist',
 		'finishes'     => 'Finishes',
-		'finish'       => 'Finish',
 		'all'          => 'All',
-		'explore'      => 'Explore ',
-		'models_word'  => 'models',
-		'nav'          => 'On this page',
-		'nav_finishes' => 'Finishes',
-		'nav_models'   => 'Models',
-		'nav_files'    => 'Files',
-		'models'       => 'Models',
-		'find'         => 'Find a code',
-		'clear'        => 'Clear filters',
+		'find'         => 'Code',
+		'clear'        => 'Clear',
 		'type'         => 'Type',
 		'mount'        => 'Mounting',
 		'projection'   => 'Spout projection',
@@ -152,31 +124,21 @@ function afoideli_tapcoll_labels( $lang ) {
 			'kitchen-mixer' => 'Kitchen mixers',
 			'kitchen-spout' => 'Kitchen spouts',
 		),
-		'one'          => 'model',
-		'many'         => 'models',
-		'finish_one'   => '%d finish',
-		'finish_many'  => '%d finishes',
-		'photo_finish' => 'Model photographs show the %s finish.',
-		'empty'        => 'No models match these choices.',
 		'show_all'     => 'Show all',
 		'show_fewer'   => 'Show fewer',
-		'in_photo'     => 'Shown in %s',
-		'maker_code'   => '%s code',
-		'enquire'      => 'Enquire',
-		'copy'         => 'Copy details',
-		'copied'       => 'Details copied.',
-		'manual'       => 'Select the text to copy.',
-		'details'      => 'Details and files',
-		'technical'    => 'Technical data',
-		'property'     => 'Property',
-		'request'      => 'Enquiry',
 		'business'     => 'Afoi Deli',
-		'board'        => 'Add to board',
-		'save_short'   => 'Save',
-		'open_model'   => 'View model',
-		'request_pdf'  => 'Request PDF',
-		'count'        => '%d models',
-		'count_one'    => '%d model',
+		'of'           => 'of',
+		'products'     => 'Products',
+		'save'         => 'Add to list',
+		'empty'        => 'No products match these choices.',
+		'count'        => '%d products',
+		'count_one'    => '%d product',
+		'technical'    => 'Technical details',
+		'property'     => 'Property',
+		'files'        => 'Files',
+		'download'     => 'Download',
+		'request'      => 'Request the file',
+		'request_file' => 'Request the %s',
 	);
 	return 'en' === $lang ? $en : $el;
 }
@@ -287,27 +249,10 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 	);
 
 	$finishes          = afoideli_tapcoll_finishes( $record );
-	$model['models']   = afoideli_tapcoll_models( $record, $lang, $prefix, $brand['name'], $finishes );
+	$model['models']   = afoideli_tapcoll_models( $record, $lang, $prefix, $finishes );
 	$model['finishes'] = afoideli_tapcoll_choices( $finishes, $model['models'] );
 	$model['groups']   = afoideli_tapcoll_groups( $model['models'], $lang );
-	$model['lead']     = afoideli_tapcoll_lead( $record, $model, $lang );
-	$model['filters']  = afoideli_tapcoll_filters( $model['models'], $model['finishes'], $lang );
-	$model['photo']    = afoideli_tapcoll_photo_finish( $model['models'] );
-	$model['count']    = count( $model['models'] );
-
-	// The page links: each when its section shows; the row when two or more remain.
-	$nav = array();
-	if ( array() !== $model['finishes']['list'] ) {
-		$nav[] = array( 'finishes', $labels['nav_finishes'] );
-	}
-	if ( array() !== $model['models'] ) {
-		$nav[] = array( 'products', $labels['nav_models'] );
-	}
-	if ( array() !== $model['facts'] || null !== $model['technical'] || array() !== $model['downloads'] ) {
-		$nav[] = array( 'documents', $labels['nav_files'] );
-	}
-	// v2 (D-182): a static row in the flow of the page, no section tracking.
-	$model['nav'] = count( $nav ) >= 2 ? $nav : array();
+	$model['filters']  = afoideli_tapcoll_filters( $model['models'], $lang );
 
 	// Only the product cards have save buttons. Their indexes follow the rendered order.
 	$saves = array();
@@ -319,8 +264,8 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 				'item' => array(
 					'id'    => $item['id'],
 					'kind'  => 'model',
-					'name'  => $item['heading'] === $item['reference'] ? $item['reference'] : $item['heading'] . ' · ' . $item['reference'],
-					'brand' => $brand['name'] . ' · ' . $name,
+					'name'  => $item['heading'] === $item['reference'] ? $item['reference'] : $item['heading'] . ', ' . $item['reference'],
+					'brand' => $brand['name'] . ' ' . $name,
 					'href'  => $item['path'],
 					'image' => '' !== $item['image']['url'] ? $item['image']['url'] : null,
 				),
@@ -374,21 +319,31 @@ function afoideli_tapcoll_gallery( $record, $lang ) {
 }
 
 /**
- * The collection's fact lines, every one, in the record's order (the disclosure «Τεχνικά στοιχεία»).
+ * What the page says of the collection beside its summary: its material and the record's facts, but for a line the
+ * summary already says and one that lists the finishes, which stand by name over the products (D-217).
  *
  * @param array  $record The record.
  * @param string $lang   "el" or "en".
  * @return string[]
  */
 function afoideli_tapcoll_facts( $record, $lang ) {
+	// Words by their first six letters: a Greek ending does not make another word.
+	$words = static function ( $text ) {
+		preg_match_all( '/[\p{L}\p{N}\/.]+/u', mb_strtolower( $text, 'UTF-8' ), $found );
+		return array_map( static fn( $word ) => mb_substr( rtrim( $word, './' ), 0, 6, 'UTF-8' ), $found[0] );
+	};
+	$said  = $words( afoideli_family_text( $record['summary'] ?? '', $lang ) );
 	$lines = array();
+	$main  = afoideli_tapcoll_key_fact( $record, array( 'Material' ), $lang );
+	if ( null !== $main ) {
+		$lines[] = str_replace( ' · ', ', ', $main['value'] );
+	}
 	foreach ( is_array( $record['facts'] ?? null ) ? $record['facts'] : array() as $fact ) {
-		$line = trim( afoideli_family_text( $fact, $lang ) );
-		if ( '' !== $line ) {
-			$lines[] = $line;
+		if ( array() === ( $record['colours'] ?? array() ) || ! preg_match( '/\bfinish(es)?\b/i', afoideli_family_text( $fact, 'en' ) ) ) {
+			$lines[] = trim( afoideli_family_text( $fact, $lang ) );
 		}
 	}
-	return $lines;
+	return array_values( array_filter( $lines, static fn( $line ) => array() !== array_diff( $words( $line ), $said ) ) );
 }
 
 /**
@@ -464,12 +419,10 @@ function afoideli_tapcoll_key_fact( $product, $names, $lang ) {
  * @param array  $record   The collection's record.
  * @param string $lang     "el" or "en".
  * @param string $prefix   "" or "/en".
- * @param string $brand    The maker's name.
  * @param array  $finishes afoideli_tapcoll_finishes().
  * @return array<int, array>
  */
-function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
-	$labels = afoideli_tapcoll_labels( $lang );
+function afoideli_tapcoll_models( $record, $lang, $prefix, $finishes ) {
 	$names  = array();
 	foreach ( $finishes as $finish ) {
 		$names[ $finish['id'] ] = $finish['name'];
@@ -512,26 +465,12 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 
 		$projection = afoideli_tapcoll_key_fact( $product, array( 'Spout projection' ), $lang );
 		$length     = afoideli_tapcoll_key_fact( $product, array( 'Spout length' ), $lang );
-		$waste      = afoideli_tapcoll_key_fact( $product, array( 'Waste' ), $lang );
-		$designer   = afoideli_tapcoll_key_fact( $product, array( 'Designer' ), $lang );
 
-		// The parts the product includes: «Εξωτερικό τμήμα: 5002E013B», «Εντοιχιζόμενο τμήμα: 4400M111A».
-		$external = null;
-		$built    = null;
+		// The built-in part the product includes: «Εντοιχιζόμενο τμήμα: 4400M111A».
+		$built = null;
 		foreach ( is_array( $product['scope']['included'] ?? null ) ? $product['scope']['included'] : array() as $part ) {
-			$en = afoideli_family_text( $part, 'en' );
-			$at = afoideli_family_text( $part, $lang );
-			if ( ! preg_match( '/^(External piece|Built-in piece):\s*(\S.*)$/', $en, $m_en ) || ! preg_match( '/^(.+?):\s*(\S.*)$/u', $at, $m_at ) ) {
-				continue;
-			}
-			$entry = array(
-				'label' => $m_at[1],
-				'code'  => trim( $m_en[2] ),
-			);
-			if ( 'External piece' === $m_en[1] ) {
-				$external = $entry;
-			} else {
-				$built = $entry;
+			if ( preg_match( '/^Built-in piece:\s*(\S.*)$/', afoideli_family_text( $part, 'en' ), $found ) ) {
+				$built = array( 'code' => trim( $found[1] ) );
 			}
 		}
 
@@ -557,7 +496,6 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 				'photo'   => $alternate ? afoideli_family_picture( $asset, $lang ) : null,
 				'name'    => '' !== $label ? $label : $finish['id'],
 				'code'    => afoideli_family_text( $finish['note'] ?? '', $lang ),
-				'code_el' => afoideli_family_text( $finish['note'] ?? '', 'el' ),
 			);
 			// The finish of the card's picture: the finish whose picture is the card's file.
 			if ( '' !== $photo && $photo === ( $card['src'] ?? '' ) && '' === $shown ) {
@@ -572,23 +510,13 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 		}
 
 		$reference = afoideli_tapcoll_key_fact( $product, array( 'Code' ), $lang )['value'] ?? (string) $product['name'];
-		// The model's short mark (v2): the last part its finish codes share («50 P6 E013B», «42 02 1804F»: E013B, 1804F),
-		// where every code prints three parts with the same last part; else the reference.
-		$tails = array();
-		foreach ( $options as $option ) {
-			$parts                    = preg_split( '/\s+/u', trim( $option['code_el'] ) );
-			$tails[ 3 === count( $parts ) ? $parts[2] : '' ] = true;
-		}
-		$mark = 1 === count( $tails ) && '' !== (string) array_key_first( $tails ) ? (string) array_key_first( $tails ) : $reference;
 		$type      = afoideli_family_text( $product['type'] ?? '', $lang );
 		$models[]  = array(
 			'id'         => (string) $product['id'],
 			'reference'  => $reference,
-			'mark'       => $mark,
 			'heading'    => afoideli_tcat_card_heading( (string) $product['name'], $type, $reference, $lang ),
 			'name'       => (string) $product['name'],
 			'path'       => $prefix . '/products/' . $product['slug'],
-			'type'       => $type,
 			'type_en'    => $type_en,
 			'group'      => $group,
 			'form'       => $form,
@@ -597,11 +525,7 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 			'projection' => $projection,
 			'reach'      => null !== $projection ? afoideli_family_key( $projection['value'] ) : '',
 			'length'     => $length,
-			'waste'      => $waste,
-			'designer'   => $designer,
-			'external'   => $external,
 			'built'      => $built,
-			'code_head'  => null !== $external ? $external['label'] : sprintf( $labels['maker_code'], $brand ),
 			'finishes'   => $options,
 			'shown'      => $shown,
 			'shown_name' => $shown_name,
@@ -692,12 +616,11 @@ function afoideli_tapcoll_groups( $models, $lang ) {
  * The finder's choices. A filter is offered only where the models hold at least two of its values
  * (docs/rules/content.md, filters).
  *
- * @param array  $models   afoideli_tapcoll_models().
- * @param array  $finishes afoideli_tapcoll_choices().
- * @param string $lang     "el" or "en".
- * @return array<string, array<int, array{value: string, label: string}>> kind, mount, reach, finish.
+ * @param array  $models afoideli_tapcoll_models().
+ * @param string $lang   "el" or "en".
+ * @return array<string, array<int, array{value: string, label: string}>> kind, mount, reach.
  */
-function afoideli_tapcoll_filters( $models, $finishes, $lang ) {
+function afoideli_tapcoll_filters( $models, $lang ) {
 	$labels = afoideli_tapcoll_labels( $lang );
 
 	$kinds = array();
@@ -745,21 +668,10 @@ function afoideli_tapcoll_filters( $models, $finishes, $lang ) {
 		}
 	);
 
-	$finish = array();
-	if ( $finishes['filter'] ) {
-		foreach ( $finishes['list'] as $entry ) {
-			$finish[] = array(
-				'value' => $entry['id'],
-				'label' => $entry['name'],
-			);
-		}
-	}
-
 	$filters = array(
 		'kind'   => array_values( $kinds ),
 		'mount'  => $mounts,
 		'reach'  => array_values( $reach ),
-		'finish' => $finish,
 	);
 	foreach ( $filters as $name => $options ) {
 		if ( count( $options ) < 2 ) {
@@ -767,27 +679,6 @@ function afoideli_tapcoll_filters( $models, $finishes, $lang ) {
 		}
 	}
 	return $filters;
-}
-
-/**
- * The finish every model's picture shows, where it is one and the same (D-052): «Οι φωτογραφίες των μοντέλων δείχνουν
- * το φινίρισμα Chrome.» Else "".
- *
- * @param array $models afoideli_tapcoll_models().
- * @return string The finish's name.
- */
-function afoideli_tapcoll_photo_finish( $models ) {
-	$names = array();
-	foreach ( $models as $item ) {
-		if ( '' === $item['image']['url'] ) {
-			continue;
-		}
-		if ( '' === $item['shown_name'] ) {
-			return '';
-		}
-		$names[ $item['shown_name'] ] = true;
-	}
-	return 1 === count( $names ) ? (string) array_key_first( $names ) : '';
 }
 
 // ------------------------------------------------------------------------------------------------- the head
@@ -817,7 +708,7 @@ function afoideli_tapcoll_structured_data( $model, $head ) {
 	$ld['@graph'][]                = array(
 		'@type'           => 'ItemList',
 		'@id'             => $canonical . '#models',
-		'name'            => $model['labels']['models'],
+		'name'            => $model['labels']['products'],
 		'numberOfItems'   => count( $entries ),
 		'itemListElement' => afoideli_family_list_items( $entries, 0 ),
 	);
@@ -983,78 +874,3 @@ function afoideli_tapcoll_product( $slug, $lang ) {
 	);
 	return null !== $hit ? array( $product, $record ) : null;
 }
-
-/**
- * The opener's short facts line (v2): the collection's material, as its key fact prints it, and how many finishes it
- * has. The collection's designer is left out of the opener: the products credit their own (D-182, D-183).
- *
- * @param array  $record The collection's record.
- * @param array  $model  The page's model so far.
- * @param string $lang   "el" or "en".
- * @return string[]
- */
-function afoideli_tapcoll_lead( $record, $model, $lang ) {
-	$labels   = afoideli_tapcoll_labels( $lang );
-	$material = afoideli_tapcoll_key_fact( $record, array( 'Material' ), $lang );
-	$count    = count( $model['finishes']['list'] );
-	return array_values(
-		array_filter(
-			array(
-				null !== $material ? $material['value'] : '',
-				$count > 0 ? sprintf( 1 === $count ? $labels['finish_one'] : $labels['finish_many'], $count ) : '',
-			),
-			'strlen'
-		)
-	);
-}
-
-// ------------------------------------------------------------------------------------------------- Add to board (v2)
-
-/**
- * Whether this page is a tap collection that offers «Add to board» (D-182): the Moodboards build of the language exists.
- * The action is the model dialog's own (assets/js/tap-collection.js), on the Moodboards selection route (D-160); the store and
- * the route's settings are those inc/moodboards.php gives the product pages, so nothing of the Moodboards lock changes.
- *
- * @param array|null $record The page record.
- * @return bool
- */
-function afoideli_tapcoll_board_here( $record = null ) {
-	$record = null === $record ? afoideli_page() : $record;
-	return is_array( $record ) && AFOIDELI_TAPCOLL_FAMILY === ( $record['family'] ?? null ) && function_exists( 'afoideli_moodboards_build' ) && function_exists( 'afoideli_mbpage_add_words' ) && afoideli_moodboards_build( (string) ( $record['lang'] ?? 'el' ) ) > 0;
-}
-
-/**
- * The boards' storage on those pages, after the family's own script.
- *
- * @param string[]   $files  The page's scripts.
- * @param array|null $record The page record.
- * @return string[]
- */
-function afoideli_tapcoll_board_scripts( $files, $record ) {
-	if ( afoideli_tapcoll_board_here( $record ) ) {
-		$files[] = 'assets/js/moodboards-store.js';
-	}
-	return $files;
-}
-add_filter( 'afoideli_page_scripts', 'afoideli_tapcoll_board_scripts', 30, 2 );
-
-/**
- * What the action reads: the Moodboards words, the route, the build, the board's address.
- *
- * @param array $config The config.
- * @return array
- */
-function afoideli_tapcoll_board_config( $config ) {
-	if ( afoideli_tapcoll_board_here() ) {
-		$lang                 = afoideli_lang();
-		$config['moodboards'] = array(
-			'lang'  => $lang,
-			'build' => afoideli_moodboards_build( $lang ),
-			'route' => rest_url( 'afd/v1/moodboards/selection' ),
-			'board' => afoideli_url( ( 'en' === $lang ? '/en' : '' ) . '/moodboards' ),
-			'words' => afoideli_mbpage_add_words( $lang ),
-		);
-	}
-	return $config;
-}
-add_filter( 'afoideli_config', 'afoideli_tapcoll_board_config' );

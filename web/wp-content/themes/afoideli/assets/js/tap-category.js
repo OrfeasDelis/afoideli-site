@@ -7,16 +7,14 @@
  * maker, any pressed use, the collection, the typed code or finish), which collections hold one and how many, and the
  * counts. This script asks (assets/js/catalogue-listing.js) and draws; it compares nothing itself.
  *
- * What it keeps of the approved script: twelve products, then «Περισσότερα προϊόντα» adds twelve, focus on the first
- * added; a pressed use and a typed code move to Products; «Τα προϊόντα που βρέθηκαν δεν ανήκουν σε συλλογή.» while
- * Collections shows none; the chips; Escape and Enter close the filters. It holds no word or number of its own but "×"
- * on a chip: the words it repeats are the page's, every choice is the server's stable id, and the saved list is the
- * theme's.
+ * Twelve products show, then «Περισσότερα προϊόντα» adds twelve, focus on the first added; a pressed use, a chosen type,
+ * finish or brand and a typed code move to Products; the chips name what is chosen; Escape closes an open filter
+ * (D-217: one row of filters, no second fold). It holds no word or number of its own but "×" on a chip: the words it
+ * repeats are the page's, every choice is the server's stable id, and the saved list is the theme's.
  *
- * Changes, each listed for the owner: «Περισσότερα» is a link to the next page of the list, which this script turns
- * into the design's button; the collection list is fetched when the filters open; the selection, the open view and how
- * far each list was opened are kept in the history entry, so Back returns to them; a request that fails says so and
- * keeps what the page shows.
+ * «Περισσότερα» is a link to the next page of the list, which this script turns into the design's button; the selection
+ * and the open view stand in the address, how far each list was opened in the history entry, so Back returns to them; a
+ * request that fails says so and keeps what the page shows.
  */
 (() => {
   "use strict";
@@ -32,11 +30,7 @@
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
   const uses = all(".tcat-use");
   const every = one("[data-every]");
-  const brands = all("[name=maker]");
-  const series = one("#series");
   const query = one("#reference");
-  const filters = one("#filters");
-  const criteria = one("#criteria");
   const active = one(".tcat-active");
   const chips = one(".ad-chiprow");
   const count = one("#count");
@@ -57,8 +51,8 @@
     const panel = panels[i];
     const bottom = one(`.tcat-bottom[data-kind="${kind}"]`, panel);
     return {
-      kind, panel, bottom, grid: one(".ad-grid", panel), link: one(".ad-btn", bottom), shown: one(".ad-caption", bottom),
-      of: bottom.dataset.of || "", cards: [], total: Number(panel.dataset.total) || 0,
+      kind, panel, bottom, grid: one(".ad-grid", panel), link: one(".ad-btn", bottom), failed: one(".tcat-failed", bottom),
+      cards: [], total: Number(panel.dataset.total) || 0,
       start: Number(panel.dataset.offset) || 0, filling: null
     };
   });
@@ -92,7 +86,6 @@
   const quick = all("[data-facet]");
   const picks = Object.fromEntries(quick.map(button => [button.dataset.facet, new Map()]));
   const options = one("#tap-options");
-  const find = one("input", options);
   const choices = one(".tcat-options", options);
   const next = one("[data-more]", options);
   const none = one("[data-none]", options);
@@ -109,7 +102,7 @@
     next.disabled = true;
     warning.hidden = true;
     try {
-      const answer = await client.ask({ ...selection(), group, goff, find: find.value.trim() }, "quick");
+      const answer = await client.ask({ ...selection(), group, goff }, "quick");
       if (token !== request || !answer?.group) return;
       const rows = document.createDocumentFragment();
       for (const choice of answer.group.choices) {
@@ -128,9 +121,7 @@
           dot.style.setProperty("--dot", choice.sample);
           text.prepend(dot);
         }
-        const number = document.createElement("small");
-        number.textContent = choice.n ?? "";
-        label.append(box, text, number);
+        label.append(box, text);
         rows.append(label);
       }
       if (!append) choices.replaceChildren();
@@ -154,9 +145,7 @@
     for (const control of quick) control.setAttribute("aria-expanded", String(button === control));
     options.hidden = !button;
     if (!button) return;
-    expand(false);
     options.setAttribute("aria-labelledby", button.id);
-    find.value = "";
     choices.replaceChildren();
     next.hidden = none.hidden = true;
     loadOptions();
@@ -179,15 +168,9 @@
     } else picked.delete(box.value);
     update();
   });
-  find.addEventListener("input", () => {
-    const token = ++request;
-    next.hidden = true;
-    client.later("options", () => { if (token === request) loadOptions(); });
-  });
   next.addEventListener("click", () => loadOptions(true));
-  one("[data-done]", options).addEventListener("click", closeOptions);
   root.addEventListener("keydown", event => {
-    if (opened && (event.key === "Escape" || (event.key === "Enter" && event.target === find))) {
+    if (opened && event.key === "Escape") {
       event.preventDefault();
       closeOptions();
     }
@@ -197,9 +180,7 @@
     return {
       ...Object.fromEntries(Object.entries(picks).map(([key, values]) => [key, [...values.keys()]])),
       use: uses.filter(isOn).map(button => button.dataset.choice),
-      maker: brands.filter(box => box.checked).map(box => box.value),
-      set: series && series.value ? [series.value] : [],
-      q: query ? query.value.trim() : ""
+      q: query.value.trim()
     };
   }
 
@@ -221,16 +202,11 @@
     chips.replaceChildren();
     if (every) every.setAttribute("aria-pressed", String(!uses.some(isOn)));
     for (const button of uses.filter(isOn)) chip(button.innerText.trim(), () => button.setAttribute("aria-pressed", "false"));
-    for (const box of brands.filter(box => box.checked)) chip(box.nextElementSibling.textContent, () => { box.checked = false; });
-    if (series && series.value) chip(series.selectedOptions[0].textContent, () => { series.value = ""; });
-    if (query && query.value.trim()) chip(query.value.trim(), () => { query.value = ""; });
-    for (const button of quick) {
-      const picked = picks[button.dataset.facet];
-      one("small", button).textContent = picked.size || "";
+    if (query.value.trim()) chip(query.value.trim(), () => { query.value = ""; });
+    for (const picked of Object.values(picks)) {
       for (const [id, label] of picked) chip(label, () => picked.delete(id));
     }
     active.hidden = !chips.childElementCount;
-    client.filterCount(chips.childElementCount);
   }
 
   // How many products show: the limit, never more than the list holds from where it starts.
@@ -239,10 +215,8 @@
   function showProducts(load = true) {
     const want = wanted();
     products.cards.forEach((card, i) => { card.node.hidden = i >= want; });
-    products.bottom.hidden = products.total === 0;
-    const shown = products.start + Math.min(Math.max(want, 0), products.cards.length);
-    products.link.hidden = shown >= products.total;
-    products.shown.textContent = shown + " " + products.of + " " + products.total;
+    products.panel.dataset.total = products.total;
+    products.bottom.hidden = products.start + Math.min(Math.max(want, 0), products.cards.length) >= products.total;
     if (load && !refreshing && !stale && want > products.cards.length) {
       if (!products.filling) products.filling = fill(products);
       return products.filling;
@@ -250,15 +224,15 @@
   }
   function showCollections() {
     collections.cards.forEach(card => { card.node.hidden = false; });
-    const held = collections.start + collections.cards.length;
-    collections.bottom.hidden = held >= collections.total;
-    collections.shown.textContent = held + " " + collections.of + " " + collections.total;
+    collections.panel.dataset.total = collections.total;
+    collections.bottom.hidden = collections.start + collections.cards.length >= collections.total;
   }
 
   // Appends the next batch of a list until it holds what it should show (for the collections: the next batch asked).
   async function fill(list, more = false) {
     const current = revision;
     list.grid.setAttribute("aria-busy", "true");
+    list.failed.hidden = true;
     let broken = false;
     try {
       while ((list === products ? wanted() > list.cards.length : more) && list.start + list.cards.length < list.total) {
@@ -284,7 +258,10 @@
       limit = Math.min(limit, Math.max(pageSize, products.cards.length));
       showProducts(false);
     } else showCollections();
-    if (broken) count.textContent = list.shown.textContent = failed;
+    if (broken) {
+      list.failed.hidden = false;
+      count.textContent = failed;
+    }
     remember();
   }
 
@@ -304,7 +281,7 @@
       ...[...chips.children].map(node => node.textContent),
       tabs[view].textContent + " " + total,
       ...(!total ? [(products.total ? unassigned : empty).firstChild.textContent.trim()] : [])
-    ].join(" · ");
+    ].join(", ");
     remember();
   }
 
@@ -316,6 +293,7 @@
     refreshing = true;
     for (const list of lists) {
       list.filling = null;
+      list.failed.hidden = true;
       list.grid.setAttribute("aria-busy", "true");
     }
     if (typing) {
@@ -364,50 +342,11 @@
     tabFocus();
   });
 
-  // The collection list, fetched once, when the filters first open: every collection of the page, a page at a time.
-  let seriesLoaded = null;
-  function loadSeries() {
-    if (!series || seriesLoaded) return seriesLoaded;
-    seriesLoaded = (async () => {
-      const options = [];
-      let total = Infinity;
-      while (options.length < total) {
-        const answer = await client.ask({ group: "set", goff: options.length }, "series");
-        if (!answer || !answer.group) throw new Error("no list");
-        total = answer.group.total;
-        if (!answer.group.choices.length) break;
-        options.push(...answer.group.choices);
-      }
-      const chosen = series.value;
-      const first = series.options[0];
-      series.replaceChildren(first, ...options.map(choice => new Option(choice.text, String(choice.id))));
-      series.value = chosen;
-    })().catch(() => {
-      seriesLoaded = null;
-      count.textContent = failed;
-    });
-    return seriesLoaded;
-  }
-
-  function expand(open) {
-    filters.setAttribute("aria-expanded", String(open));
-    criteria.hidden = !open;
-    if (open) {
-      showOptions(null);
-      loadSeries();
-    }
-  }
-  function apply() {
-    expand(false);
-    filters.focus();
-  }
   function reset() {
     showOptions(null);
     for (const picked of Object.values(picks)) picked.clear();
     for (const button of uses) button.setAttribute("aria-pressed", "false");
-    for (const box of brands) box.checked = false;
-    if (series) series.value = "";
-    if (query) query.value = "";
+    query.value = "";
   }
 
   tabs.forEach((tab, i) => {
@@ -440,25 +379,14 @@
     for (const button of uses) button.setAttribute("aria-pressed", "false");
     update();
   });
-  filters.addEventListener("click", () => expand(criteria.hidden));
-  criteria.addEventListener("input", event => {
-    if (event.target === query) {
-      // Typing waits a moment before it asks; the view and the chip follow the field at once.
-      if (query.value.trim()) view = 1;
-      limit = pageSize;
-      drawChips();
-      refresh(true);
-      return;
-    }
-    update();
+  query.addEventListener("input", () => {
+    // Typing waits a moment before it asks; the view and the chip follow the field at once.
+    showOptions(null);
+    if (query.value.trim()) view = 1;
+    limit = pageSize;
+    drawChips();
+    refresh(true);
   });
-  criteria.addEventListener("keydown", event => {
-    if (event.key === "Escape" || (event.key === "Enter" && event.target === query)) {
-      event.preventDefault();
-      apply();
-    }
-  });
-  one("#apply").addEventListener("click", apply);
   one("#clear").addEventListener("click", () => {
     reset();
     update();
@@ -484,7 +412,6 @@
       const first = list.cards[from];
       first.link.focus({ preventScroll: true });
       first.node.scrollIntoView({ block: "nearest", behavior: "instant" });
-      count.textContent = list.shown.textContent;
       remember();
     };
     list.link.setAttribute("role", "button");
@@ -511,9 +438,7 @@
     client.save({
       facets: Object.fromEntries(Object.entries(picks).map(([key, values]) => [key, [...values]])),
       uses: uses.filter(isOn).map(button => button.dataset.use),
-      makers: brands.filter(box => box.checked).map(box => box.value),
-      set: series && series.value ? [series.value, series.selectedOptions[0].textContent] : null,
-      q: query ? query.value : "",
+      q: query.value,
       view,
       limit,
       collections: collections.cards.length,
@@ -528,20 +453,13 @@
       const selected = saved.chosen;
       saved.view = lists.findIndex(list => list.kind === saved.view);
       saved.uses = uses.filter(button => selected.use?.some(([id]) => id === button.dataset.choice)).map(button => button.dataset.use);
-      saved.makers = selected.maker?.map(([id]) => id);
-      saved.set = selected.set?.[0];
       saved.facets = selected;
     }
     for (const button of uses) button.setAttribute("aria-pressed", String((saved.uses || []).includes(button.dataset.use)));
-    for (const box of brands) box.checked = (saved.makers || []).includes(box.value);
-    if (series && Array.isArray(saved.set)) {
-      if (![...series.options].some(option => option.value === saved.set[0])) series.append(new Option(String(saved.set[1]), String(saved.set[0])));
-      series.value = String(saved.set[0]);
-    }
     for (const key of Object.keys(picks)) {
       if (Array.isArray(saved.facets?.[key])) picks[key] = new Map(saved.facets[key]);
     }
-    if (query) query.value = saved.q || "";
+    query.value = saved.q || "";
     view = saved.view === 1 ? 1 : 0;
     drawChips();
     const picked = selection();
@@ -569,7 +487,7 @@
   }
 
   root.classList.add("is-ready");
-  client.start(["use", "maker", "set", ...Object.keys(picks)], lists.map(list => list.kind), restore, () => {
+  client.start(["use", ...Object.keys(picks)], lists.map(list => list.kind), restore, () => {
     drawChips();
     render();
   }, () => { count.textContent = failed; });

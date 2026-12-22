@@ -34,7 +34,7 @@ const AFOIDELI_TCAT_FAMILY = 'tap-category';
 /** The category this family draws: an id of content/taxonomy/categories.json, not a record. */
 const AFOIDELI_TCAT_CATEGORY = 'taps';
 
-/** The most makers and uses the page prints whole: short lists by nature, bounded here all the same. */
+/** The most makers and uses the page reads whole: short lists by nature, bounded here all the same. */
 const AFOIDELI_TCAT_SHORT_LIST = 60;
 
 /**
@@ -53,32 +53,20 @@ function afoideli_tcat_labels( $lang ) {
 		'products'       => 'Προϊόντα',
 		'filters'        => 'Φίλτρα',
 		'every'          => 'Όλα',
-		'all'            => 'Όλες οι συλλογές',
 		'reference'      => 'Κωδικός ή φινίρισμα',
-		'example'        => 'π.χ. %s',
-		'search_options' => 'Αναζήτηση στις επιλογές',
 		'no_options'     => 'Δεν βρέθηκαν επιλογές.',
 		'next_options'   => 'Περισσότερες επιλογές',
-		'apply'          => 'Εμφάνιση',
 		'clear'          => 'Καθαρισμός',
 		'remove'         => 'Αφαίρεση',
 		'more'           => 'Περισσότερα προϊόντα',
 		'more_c'         => 'Περισσότερες συλλογές',
-		'of'             => 'από',
-		'projection'     => 'Προβολή',
-		'options_one'    => '%d επιλογή',
-		'options_other'  => '%d επιλογές',
-		'finishes_one'   => '%s φινίρισμα',
-		'finishes_other' => '%s φινιρίσματα',
-		'products_one'   => '%d προϊόν',
-		'products_other' => '%d προϊόντα',
-		'empty'          => 'Δεν βρέθηκαν αποτελέσματα. Αφαιρέστε ένα φίλτρο ή αλλάξτε τον κωδικό.',
+		'empty'          => 'Δεν βρέθηκαν προϊόντα για αυτές τις επιλογές.',
 		'unassigned'     => 'Τα προϊόντα που βρέθηκαν δεν ανήκουν σε συλλογή.',
 		'see_products'   => 'Δείτε τα προϊόντα',
 		'pending'        => 'Εικόνα σε αναμονή',
 		'page'           => 'σελίδα %d',
 		'failed'         => 'Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.',
-		'save'           => 'Προσθήκη στη λίστα επιλογών',
+		'save'           => 'Προσθήκη στη λίστα',
 		'business'       => 'Αφοί Δελή',
 	);
 	$en = array(
@@ -89,46 +77,33 @@ function afoideli_tcat_labels( $lang ) {
 		'products'       => 'Products',
 		'filters'        => 'Filters',
 		'every'          => 'All',
-		'all'            => 'All collections',
 		'reference'      => 'Code or finish',
-		'example'        => 'e.g. %s',
-		'search_options' => 'Search options',
 		'no_options'     => 'No matching options.',
 		'next_options'   => 'More options',
-		'apply'          => 'Show results',
-		'clear'          => 'Clear all',
+		'clear'          => 'Clear',
 		'remove'         => 'Remove',
 		'more'           => 'More products',
 		'more_c'         => 'More collections',
-		'of'             => 'of',
-		'projection'     => 'Projection',
-		'options_one'    => '%d option',
-		'options_other'  => '%d options',
-		'finishes_one'   => '%s finish',
-		'finishes_other' => '%s finishes',
-		'products_one'   => '%d product',
-		'products_other' => '%d products',
-		'empty'          => 'No matches. Remove a filter or change the code.',
-		'unassigned'     => 'The matching products are listed individually.',
-		'see_products'   => 'View products',
+		'empty'          => 'No products match these choices.',
+		'unassigned'     => 'The products found do not belong to a collection.',
+		'see_products'   => 'See the products',
 		'pending'        => 'Image pending',
 		'page'           => 'page %d',
 		'failed'         => 'Loading did not finish. Try again.',
-		'save'           => 'Add to shortlist',
+		'save'           => 'Add to list',
 		'business'       => 'Afoi Deli',
 	);
 	$labels = 'en' === $lang ? $en : $el;
 	// The names of the filter groups: the listing mapping's (the plugin's inc/listing/families/tap-category.php).
 	$definition = afoideli_family_definition( AFOIDELI_TCAT_FAMILY );
 	foreach ( array(
-		'brand'      => 'maker',
-		'collection' => 'set',
-		'uses'       => 'use',
-		'type'       => 'type',
-		'finish'     => 'finish',
+		'uses'   => 'use',
+		'type'   => 'type',
+		'finish' => 'finish',
 	) as $key => $facet ) {
 		$labels[ $key ] = (string) ( $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ] ?? $facet );
 	}
+	$labels['maker'] = 'Brand';
 	// The site's own words where the theme already has them.
 	$labels['save']    = afoideli_word( $lang, 'ds.save', $labels['save'] );
 	$labels['pending'] = afoideli_word( $lang, 'ds.imagePending', $labels['pending'] );
@@ -277,53 +252,35 @@ function afoideli_tcat_card_heading( $name, $type, $reference, $lang ) {
 }
 
 /**
- * Prepare the listing cards with links, pictures, facts and, for products, the save data. A filtered collection
- * carries `_n`, the number of its products matching the selection. Its first fact reads «N από M προϊόντα» when
- * only some match.
+ * Prepare the listing cards with links, pictures and, for products, their collection, the finish a filter chose and the
+ * save data.
  *
- * @param array  $cards Cards of afoideli_listing_slice().
- * @param string $kind  "collection" or "product".
- * @param string $lang  "el" or "en".
+ * @param array  $cards   Cards of afoideli_listing_slice().
+ * @param string $kind    "collection" or "product".
+ * @param string $lang    "el" or "en".
+ * @param array  $filters The chosen ids by group; empty on a page as first sent.
  * @return array
  */
 function afoideli_tcat_dress( $cards, $kind, $lang, $filters = array() ) {
-	$tones = array_values( $filters['finish'] ?? array() );
-	$labels = afoideli_tcat_labels( $lang );
+	$tones  = array_values( $filters['finish'] ?? array() );
 	$prefix = 'en' === $lang ? '/en' : '';
 	foreach ( $cards as $at => $card ) {
 		$card['kind']           = $kind;
 		$card['path']           = $prefix . ( 'product' === $kind ? '/products/' : '/collections/' ) . $card['slug'];
 		$card['picture']['url'] = afoideli_family_media( $card['picture']['src'] );
-		if ( 'collection' === $kind ) {
-			$total = (int) $card['count'];
-			$first = afoideli_family_count( $labels, 'products', $total );
-			$n     = (int) ( $card['_n'] ?? 0 );
-			$facts = array( $n > 0 && $n < $total ? $n . ' ' . $labels['of'] . ' ' . $first : $first );
-			if ( '' !== $card['finishes'] ) {
-				$facts[] = sprintf( '1' === $card['finishes'] ? $labels['finishes_one'] : $labels['finishes_other'], $card['finishes'] );
-			} elseif ( '' !== $card['designer'] ) {
-				$facts[] = $card['designer'];
-			}
-			$card['facts'] = $facts;
-		} else {
-			$facts = array();
-			if ( '' !== $card['reach'] ) {
-				$facts[] = $labels['projection'] . ' ' . $card['reach'];
-			}
-			if ( $card['options'] > 0 ) {
-				$facts[] = afoideli_family_count( $labels, 'options', (int) $card['options'] );
-			}
+		if ( 'product' === $kind ) {
+			// The collection's name, apart from its brand's.
+			$card['of'] = explode( ' · ', $card['line'], 2 )[1] ?? '';
 			// A code still identifies a specific mixer. Read its type before the reference, both in the
-			// grid and in the shortlist. An uncoded record can still have a meaningful name.
-			$card['facts']   = $facts;
+			// grid and in the list. An uncoded record can still have a meaningful name.
 			$card['heading'] = afoideli_tcat_card_heading( $card['name'], $card['type'], $card['reference'], $lang );
-			$name = $card['heading'] === $card['reference'] ? $card['heading'] : $card['heading'] . ' · ' . $card['reference'];
+			$name = $card['heading'] === $card['reference'] ? $card['heading'] : $card['heading'] . ', ' . $card['reference'];
 			$card['saved'] = array(
 				'item' => array(
 					'id'    => $card['id'],
 					'kind'  => 'model',
 					'name'  => $name,
-					'brand' => $card['line'],
+					'brand' => trim( $card['brand']['name'] . ' ' . $card['of'] ),
 					'href'  => $card['path'],
 					'image' => '' !== $card['picture']['url'] ? $card['picture']['url'] : null,
 				),
@@ -353,14 +310,11 @@ function afoideli_tcat_dress( $cards, $kind, $lang, $filters = array() ) {
 					$card['picture']                = $photo;
 					$card['saved']['item']['image'] = $photo['url'];
 				}
-				// A selected finish replaces the generic option count in a filtered grid.
-				if ( $card['options'] > 0 ) {
-					array_pop( $card['facts'] );
-				}
-				$card['facts'][] = $label;
-				if ( empty( $photo['src'] ) && '' !== $card['picture']['url'] ) {
-					$card['facts'][] = 'en' === $lang ? 'Model photo' : 'Φωτογραφία μοντέλου';
-				}
+				// The finish by its own name and sample: the picture may be of another one.
+				$card['finish'] = array(
+					'name'   => $label,
+					'swatch' => afoideli_family_media( $sample ),
+				);
 				$card['saved']['item']['kind'] = 'selection';
 				$card['saved']['item']['id']  .= '-' . $id;
 				$card['saved']['item']['href'] = $card['path'];
@@ -434,67 +388,8 @@ function afoideli_tcat_cards_html( $html, $cards, $args ) {
 }
 
 /**
- * The makers of the page, by name: each with its choice's id, its record's id and, where its brand's term exists in the
- * language, the path of its page. One query for the terms of all of them.
- *
- * @param array  $choices afoideli_listing_all_choices() of the group `maker`.
- * @param string $lang    "el" or "en".
- * @return array<int, array{choice: int, id: string, name: string, path: string|null}>
- */
-function afoideli_tcat_makers( $choices, $lang ) {
-	$makers = array();
-	foreach ( $choices as $choice ) {
-		$facts    = afoideli_tcat_sample( $choice['sample'] );
-		$makers[] = array(
-			'choice' => (int) $choice['id'],
-			'id'     => (string) ( $facts['id'] ?? '' ),
-			'slug'   => (string) ( $facts['slug'] ?? '' ),
-			'name'   => (string) $choice['text'],
-			'path'   => null,
-		);
-	}
-	$ids = array_values( array_filter( array_column( $makers, 'id' ), 'strlen' ) );
-	if ( array() === $ids || ! taxonomy_exists( 'afd_brand' ) ) {
-		return $makers;
-	}
-	// A brand is a term of afd_brand, not a post: its page is linked where the term exists in the language.
-	$terms = get_terms(
-		array(
-			'taxonomy'   => 'afd_brand',
-			'hide_empty' => false,
-			'lang'       => '',
-			'number'     => count( $ids ),
-			'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-				array(
-					'key'     => '_afd_uid',
-					'value'   => $ids,
-					'compare' => 'IN',
-				),
-				array(
-					'key'   => '_afd_lang',
-					'value' => $lang,
-				),
-			),
-		)
-	);
-	$there = array();
-	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
-		if ( $term instanceof WP_Term ) {
-			$there[ (string) get_term_meta( $term->term_id, '_afd_uid', true ) ] = true;
-		}
-	}
-	$prefix = 'en' === $lang ? '/en' : '';
-	foreach ( $makers as $at => $maker ) {
-		if ( '' !== $maker['slug'] && isset( $there[ $maker['id'] ] ) ) {
-			$makers[ $at ]['path'] = $prefix . '/brands/' . $maker['slug'];
-		}
-	}
-	return $makers;
-}
-
-/**
- * Everything the template prints: the page's totals, the makers, the shortcuts by use, which filters the page offers
- * and the first batch of each of its two lists (or the page of a list the address asks for). Read from the listing
+ * Everything the template prints: the page's totals, the makers its description names, the shortcuts by use, which filters
+ * the page offers and the first batch of each of its two lists (or the page of a list the address asks for). Read from the listing
  * tables: no record is read, and what is read does not grow with the catalogue.
  *
  * @param array  $hit  afoideli_tcat_route().
@@ -525,7 +420,7 @@ function afoideli_tcat_model( $hit, $lang ) {
 		);
 	}
 
-	$makers = afoideli_tcat_makers( afoideli_listing_all_choices( $definition, $list, 'maker', AFOIDELI_TCAT_SHORT_LIST ), $lang );
+	$makers = array_map( 'strval', array_column( afoideli_listing_all_choices( $definition, $list, 'maker', AFOIDELI_TCAT_SHORT_LIST ), 'text' ) );
 
 	// The shortcuts: each use some product names, in the given order, as words (D-212).
 	$uses = array();
@@ -535,12 +430,6 @@ function afoideli_tcat_model( $hit, $lang ) {
 			'choice' => (int) $choice['id'],
 			'label'  => (string) $choice['text'],
 		);
-	}
-
-	// The field's example: the reference of the products' first card.
-	$first = $views['product']['cards'][0] ?? null;
-	if ( 1 !== $views['product']['number'] && $views['product']['total'] > 0 ) {
-		$first = afoideli_tcat_dress( afoideli_listing_slice( $definition, $list, 'product', 0, 1 ), 'product', $lang )[0] ?? null;
 	}
 
 	$model = array(
@@ -558,7 +447,6 @@ function afoideli_tcat_model( $hit, $lang ) {
 			'label' => afoideli_word( $lang, 'site.common.home', 'en' === $lang ? 'Home' : 'Αρχική' ),
 			'path'  => '' === $prefix ? '/' : '/en',
 		),
-		'trail'   => afoideli_word( $lang, 'site.shell.breadcrumb', 'en' === $lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ),
 		'brands'  => $makers,
 		'intro'   => array() !== $makers ? $labels['intro'] : '',
 		'uses'    => $uses,
@@ -568,7 +456,6 @@ function afoideli_tcat_model( $hit, $lang ) {
 			'url'   => rest_url( 'afd/v1/listing/' . AFOIDELI_TCAT_FAMILY ),
 			'build' => (int) $list['build'],
 		),
-		'example' => null !== $first ? sprintf( $labels['example'], $first['reference'] ) : '',
 		'assist'  => afoideli_family_assist( $lang ),
 	);
 
@@ -578,7 +465,7 @@ function afoideli_tcat_model( $hit, $lang ) {
 }
 
 /**
- * The sentence under the h1, without its links: «Οι Αφοί Δελή παρουσιάζουν συλλογές μπάνιου των Fantini, Fima, Treemme
+ * The page's description: «Οι Αφοί Δελή παρουσιάζουν συλλογές μπάνιου των Fantini, Fima, Treemme
  * και Zucchetti.» "" when the page lists no maker.
  *
  * @param array $model afoideli_tcat_model().
@@ -588,7 +475,7 @@ function afoideli_tcat_intro_text( $model ) {
 	if ( '' === $model['intro'] ) {
 		return '';
 	}
-	return sprintf( $model['intro'], afoideli_family_series( array_column( $model['brands'], 'name' ), $model['labels']['and'] ) );
+	return sprintf( $model['intro'], afoideli_family_series( $model['brands'], $model['labels']['and'] ) );
 }
 
 // ------------------------------------------------------------------------------------------------- the head

@@ -1,17 +1,18 @@
 /*
  * Afoi Deli theme: kitchen-collection.js, loaded on the kitchen collection family's pages only, after the theme's own
  * scripts (inc/kitchen-collection.php, through the shared base). The page is complete without it: every composition of
- * the page with its legend, its link and its appointment link, every door close-up with the compositions it is shown in,
+ * the page with its legend and its appointment link, every door with the compositions it is shown in,
  * the finishes, the cabinets and the files are in the HTML the server sends (views/kitchen-collection.php).
  *
  * The approved proposal's behaviour (docs/design/proposals/kitchen-collection/proposal.js) on the template's markup, with
  * the theme's own services in place of the prototype's review state:
- *   - the photographs: one at a time, arrows, swipe, keys, the count, the full-frame viewer;
+ *   - the photographs: one at a time, arrows, swipe, keys, the position read aloud, the full-frame viewer;
  *   - the compositions by layout: one radio group of native radios (arrow keys), «All», a polite count; a door's
- *     «See compositions (n)» adds that door to the group for the time it is chosen and moves focus to it;
- *   - «Request an appointment»: the band's type «showroom» with the composition's own page attached
- *     (AFD.enquiry.prefill); a file's request: the band's type «info» with the file (?doc=);
- *   - «+ Save» is the theme's SaveToggle, shown once the saved list can be used.
+ *     «See the compositions» adds that door to the group for the time it is chosen and moves focus to it; the choice
+ *     stands in the address (?layout=, ?door=) and in the language links (D-217);
+ *   - «Book a visit»: the band's type «showroom» with the composition's own page attached (AFD.enquiry.prefill); a
+ *     file's request: the band's type «info» with the file (?doc=);
+ *   - the «+» is the theme's SaveToggle, shown once the saved list can be used.
  * It reads only what the server sent; every word it writes is read from the page. Plain script, no library. Nothing
  * throws when a piece of the page is missing.
  */
@@ -190,21 +191,46 @@
         if (match) count++;
       }
       rooms.classList.toggle("po-single", count === 1);
-      if (status && announce) status.textContent = text(choice.nextElementSibling) + " · " + count + " " + (count === 1 ? status.dataset.one : status.dataset.more);
+      // The chosen layout is named over the cards: a card repeats it only among others.
+      rooms.classList.toggle("po-by-layout", colours === null && key !== "all");
+      if (status && announce) status.textContent = text(choice.nextElementSibling) + ", " + count + " " + (count === 1 ? status.dataset.one : status.dataset.more);
+    };
+    const opening = choices.find((item) => item.checked) || choices[0];
+    /** The choice in the page's address and in the language links; the opening one needs no words there. */
+    const write = (choice) => {
+      const door = choice.value.startsWith("door:");
+      const links = Array.from(d.querySelectorAll(".fh-lang"));
+      for (const node of [w.location, ...links]) {
+        const url = new URL(node.href);
+        url.searchParams.delete("layout");
+        url.searchParams.delete("door");
+        if (choice !== opening) url.searchParams.set(door ? "door" : "layout", door ? choice.value.slice(5) : choice.value);
+        if (node === w.location) w.history.replaceState(w.history.state, "", url);
+        else node.href = url.toString();
+      }
+    };
+    const pick = (choice) => {
+      choice.checked = true;
+      filter(choice);
+      write(choice);
     };
     group.addEventListener("change", (e) => {
-      if (e.target instanceof HTMLInputElement) filter(e.target);
+      if (e.target instanceof HTMLInputElement) pick(e.target);
     });
     group.hidden = false;
     materials?.classList.add("po-filtering");
-    filter(choices.find((item) => item.checked) || choices[0], false);
+    const asked = new URLSearchParams(w.location.search);
+    const wanted = asked.has("door") ? "door:" + asked.get("door") : asked.get("layout");
+    const first = choices.find((item) => item.value === wanted) || opening;
+    first.checked = true;
+    filter(first, false);
+    write(first);
     for (const button of all(".po-door [data-door-filter]", materials || page)) {
       const choice = choices.find((item) => item.value === button.dataset.doorFilter);
       if (!choice) continue;
       button.hidden = false;
       button.addEventListener("click", () => {
-        choice.checked = true;
-        filter(choice);
+        pick(choice);
         section.scrollIntoView({ block: "start" });
         choice.focus({ preventScroll: true });
       });
@@ -215,8 +241,7 @@
       if (target === null || !target.classList.contains("po-room") || !target.hidden) return;
       const everything = choices.find((item) => item.value === "all");
       if (everything) {
-        everything.checked = true;
-        filter(everything);
+        pick(everything);
         target.scrollIntoView({ block: "start" });
       }
     };

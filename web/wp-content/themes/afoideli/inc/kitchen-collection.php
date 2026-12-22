@@ -53,96 +53,88 @@ function afoideli_kc_sizes() {
  */
 function afoideli_kc_labels( $lang ) {
 	$el = array(
-		'gallery'     => 'Φωτογραφίες της συλλογής',
-		'enlarge'     => 'Μεγέθυνση εικόνας',
-		'prev'        => 'Προηγούμενη φωτογραφία',
-		'next'        => 'Επόμενη φωτογραφία',
-		'close'       => 'Κλείσιμο',
-		'pending'     => 'Εικόνα σε αναμονή',
-		'explore'     => 'Δείτε τις συνθέσεις',
-		'one'         => 'σύνθεση',
-		'many'        => 'συνθέσεις',
-		'layout_one'  => 'διάταξη',
-		'layout_many' => 'διατάξεις',
-		'range'       => 'Συνθέσεις',
-		'by'          => 'Συνθέσεις ανά διάταξη ή πόρτα',
-		'layouts'     => array(
+		'gallery'      => 'Φωτογραφίες της συλλογής',
+		'enlarge'      => 'Μεγέθυνση εικόνας',
+		'prev'         => 'Προηγούμενη φωτογραφία',
+		'next'         => 'Επόμενη φωτογραφία',
+		'close'        => 'Κλείσιμο',
+		'pending'      => 'Εικόνα σε αναμονή',
+		'one'          => 'σύνθεση',
+		'many'         => 'συνθέσεις',
+		'range'        => 'Συνθέσεις',
+		'by'           => 'Συνθέσεις ανά διάταξη ή πόρτα',
+		'layouts'      => array(
 			'island' => 'Με νησίδα',
 			'linear' => 'Γραμμική',
 			'corner' => 'Γωνιακή',
 			'u'      => 'Σε σχήμα Π',
 		),
-		'all'         => 'Όλες',
-		'doors'       => 'Πόρτες',
-		'top'         => 'Πάγκος',
-		'specific'    => 'Υλικά και προφίλ',
-		'appointment' => 'Ζητήστε ραντεβού',
-		'showroom'    => 'Ραντεβού στην έκθεση',
-		'save'        => 'Προσθήκη στη λίστα επιλογών',
-		'save_short'  => '+ Αποθήκευση',
-		'materials'   => 'Πόρτες και υλικά',
-		'see'         => 'Δείτε τις συνθέσεις (%d)',
-		'finishes'    => 'Φινιρίσματα πόρτας και σκελετού',
-		'dimensions'  => 'Ενδεικτικές διαστάσεις μονάδων',
-		'all_mm'      => 'Όλες οι διαστάσεις σε mm',
-		'unit'        => 'Μονάδα',
-		'height'      => 'Ύψος',
-		'depth'       => 'Βάθος',
-		'widths'      => 'Πλάτη',
-		'base'        => 'Βάση',
-		'documents'   => 'Έντυπα της %s',
-		'request_pdf' => 'Ζητήστε το PDF',
-		'request'     => 'Αίτημα',
-		'more'        => 'Περισσότερες συνθέσεις',
-		'previous'    => 'Προηγούμενες συνθέσεις',
-		'page'        => 'σελίδα %d',
-		'business'    => 'Αφοί Δελή',
+		'all'          => 'Όλες',
+		'doors'        => 'Πόρτες',
+		'top'          => 'Πάγκος',
+		'specific'     => 'Υλικά και προφίλ',
+		'appointment'  => 'Κλείστε ραντεβού',
+		'save'         => 'Προσθήκη στη λίστα',
+		'materials'    => 'Πόρτες και υλικά',
+		'see'          => 'Δείτε τις συνθέσεις',
+		'finishes'     => 'Φινιρίσματα πόρτας και σκελετού',
+		'dimensions'   => 'Ενδεικτικές διαστάσεις μονάδων σε mm',
+		'unit'         => 'Μονάδα',
+		'height'       => 'Ύψος',
+		'depth'        => 'Βάθος',
+		'widths'       => 'Πλάτη',
+		'base'         => 'Βάση',
+		'files'        => 'Αρχεία',
+		'download'     => 'Λήψη',
+		'request'      => 'Ζητήστε το αρχείο',
+		'request_file' => 'Ζητήστε το %s',
+		'of'           => 'από',
+		'more'         => 'Περισσότερες συνθέσεις',
+		'previous'     => 'Προηγούμενες συνθέσεις',
+		'page'         => 'σελίδα %d',
+		'business'     => 'Αφοί Δελή',
 	);
 	$en = array(
-		'gallery'     => 'Collection photographs',
-		'enlarge'     => 'Enlarge photograph',
-		'prev'        => 'Previous photograph',
-		'next'        => 'Next photograph',
-		'close'       => 'Close',
-		'pending'     => 'Image pending',
-		'explore'     => 'Explore compositions',
-		'one'         => 'composition',
-		'many'        => 'compositions',
-		'layout_one'  => 'layout',
-		'layout_many' => 'layouts',
-		'range'       => 'Compositions',
-		'by'          => 'Compositions by layout or door',
-		'layouts'     => array(
+		'gallery'      => 'Collection photographs',
+		'enlarge'      => 'Enlarge photograph',
+		'prev'         => 'Previous photograph',
+		'next'         => 'Next photograph',
+		'close'        => 'Close',
+		'pending'      => 'Image pending',
+		'one'          => 'composition',
+		'many'         => 'compositions',
+		'range'        => 'Compositions',
+		'by'           => 'Compositions by layout or door',
+		'layouts'      => array(
 			'island' => 'Island',
 			'linear' => 'Linear',
 			'corner' => 'Corner',
 			'u'      => 'U-shaped',
 		),
-		'all'         => 'All',
-		'doors'       => 'Doors',
-		'top'         => 'Worktop',
-		'specific'    => 'Materials and profiles',
-		'appointment' => 'Request an appointment',
-		'showroom'    => 'Showroom appointment',
-		'save'        => 'Add to shortlist',
-		'save_short'  => '+ Save',
-		'materials'   => 'Doors and materials',
-		'see'         => 'See compositions (%d)',
-		'finishes'    => 'Door and cabinet finishes',
-		'dimensions'  => 'Example cabinet dimensions',
-		'all_mm'      => 'All measurements in mm',
-		'unit'        => 'Cabinet',
-		'height'      => 'Height',
-		'depth'       => 'Depth',
-		'widths'      => 'Widths',
-		'base'        => 'Base',
-		'documents'   => '%s documents',
-		'request_pdf' => 'Request the PDF',
-		'request'     => 'Request',
-		'more'        => 'More compositions',
-		'previous'    => 'Earlier compositions',
-		'page'        => 'page %d',
-		'business'    => 'Afoi Deli',
+		'all'          => 'All',
+		'doors'        => 'Doors',
+		'top'          => 'Worktop',
+		'specific'     => 'Materials and profiles',
+		'appointment'  => 'Book a visit',
+		'save'         => 'Add to list',
+		'materials'    => 'Doors and materials',
+		'see'          => 'See the compositions',
+		'finishes'     => 'Door and cabinet finishes',
+		'dimensions'   => 'Example cabinet dimensions in mm',
+		'unit'         => 'Cabinet',
+		'height'       => 'Height',
+		'depth'        => 'Depth',
+		'widths'       => 'Widths',
+		'base'         => 'Base',
+		'files'        => 'Files',
+		'download'     => 'Download',
+		'request'      => 'Request the file',
+		'request_file' => 'Request the %s',
+		'of'           => 'of',
+		'more'         => 'More compositions',
+		'previous'     => 'Earlier compositions',
+		'page'         => 'page %d',
+		'business'     => 'Afoi Deli',
 	);
 	$labels            = 'en' === $lang ? $en : $el;
 	$labels['pending'] = afoideli_word( $lang, 'ds.imagePending', $labels['pending'] );
@@ -287,7 +279,6 @@ function afoideli_kc_model( $hit, $lang ) {
 		'offset'   => $offset,
 		'brand'    => $brand,
 		'summary'  => afoideli_family_text( $record['summary'] ?? '', $lang ),
-		'intro'    => afoideli_family_text( $record['intro'] ?? '', $lang ),
 		'crumbs'   => afoideli_tc_crumbs( $record, $lang, $prefix ),
 		'request'  => array() !== $types ? $types[0] : 'info',
 		'showroom' => in_array( 'showroom', $types, true ),
@@ -302,7 +293,6 @@ function afoideli_kc_model( $hit, $lang ) {
 	// The filter works on the compositions the HTML holds: offered only when it holds them all, and two layouts or more.
 	$model['whole']   = $total > 0 && $total <= $batch;
 	$model['layouts'] = afoideli_kc_layouts( $model['rooms'] );
-	$model['lead']    = afoideli_kc_lead( $model, $labels );
 	$model['doors']   = afoideli_kc_doors( $record, $model['rooms'], $model['whole'], $lang );
 	$model['filter']  = $model['whole'] && ( count( $model['layouts'] ) >= 2 || array() !== array_filter( array_column( $model['doors'], 'count' ) ) );
 	$model['first']   = $model['filter'] && array() !== $model['layouts'] ? $model['layouts'][0]['key'] : 'all';
@@ -322,8 +312,8 @@ function afoideli_kc_model( $hit, $lang ) {
 			'item' => array(
 				'id'    => $room['id'],
 				'kind'  => 'model',
-				'name'  => $room['name'] . ( '' !== $room['layout_word'] ? ' · ' . $room['layout_word'] : '' ),
-				'brand' => $brand['name'] . ' · ' . $model['name'],
+				'name'  => $room['name'] . ( '' !== $room['layout_word'] ? ', ' . $room['layout_word'] : '' ),
+				'brand' => $brand['name'] . ' ' . $model['name'],
 				'href'  => $room['path'],
 				'image' => '' !== $room['picture']['url'] ? $room['picture']['url'] : null,
 			),
@@ -491,25 +481,6 @@ function afoideli_kc_layouts( $rooms ) {
 }
 
 /**
- * The opener's facts line: how many compositions, how many layouts («9 συνθέσεις», «4 διατάξεις»), from the tables.
- *
- * @param array $model  The model so far.
- * @param array $labels afoideli_kc_labels().
- * @return string[]
- */
-function afoideli_kc_lead( $model, $labels ) {
-	$lines = array();
-	if ( $model['total'] > 0 ) {
-		$lines[] = $model['total'] . ' ' . ( 1 === $model['total'] ? $labels['one'] : $labels['many'] );
-	}
-	$count = count( $model['layouts'] );
-	if ( $model['whole'] && $count > 0 ) {
-		$lines[] = $count . ' ' . ( 1 === $count ? $labels['layout_one'] : $labels['layout_many'] );
-	}
-	return $lines;
-}
-
-/**
  * The doors the maker shows close up (`doorDetails`, D-197), each with the compositions of the page whose `doors` name
  * one of its colours. The count and the filter only when the page holds every composition.
  *
@@ -583,7 +554,7 @@ function afoideli_kc_finishes( $record, $lang ) {
  *
  * @param array  $record The record.
  * @param string $lang   "el" or "en".
- * @return array|null { note, source, rows: [ { name, height, depth, widths, base } ] }
+ * @return array<int, array>|null [ { name, height, depth, widths, base } ]
  */
 function afoideli_kc_modules( $record, $lang ) {
 	$table = is_array( $record['moduleExamples'] ?? null ) ? $record['moduleExamples'] : null;
@@ -606,24 +577,20 @@ function afoideli_kc_modules( $record, $lang ) {
 			'name'   => $name,
 			'height' => isset( $row['heightMm'] ) ? $number( $row['heightMm'] ) : '—',
 			'depth'  => isset( $row['depthMm'] ) ? $number( $row['depthMm'] ) : '—',
-			'widths' => implode( ' / ', array_map( $number, (array) ( $row['widthsMm'] ?? array() ) ) ),
-			'base'   => array() !== (array) ( $row['baseHeightsMm'] ?? array() ) ? implode( ' / ', array_map( $number, (array) $row['baseHeightsMm'] ) ) : '—',
+			'widths' => implode( ', ', array_map( $number, (array) ( $row['widthsMm'] ?? array() ) ) ),
+			'base'   => array() !== (array) ( $row['baseHeightsMm'] ?? array() ) ? implode( ', ', array_map( $number, (array) $row['baseHeightsMm'] ) ) : '—',
 		);
 	}
-	return array() === $rows ? null : array(
-		'note'   => afoideli_family_text( $table['note'] ?? '', $lang ),
-		'source' => afoideli_family_text( $table['source'] ?? '', $lang ),
-		'rows'   => $rows,
-	);
+	return array() === $rows ? null : $rows;
 }
 
 /**
- * The record's files as the page offers them: label, type, languages, key (`?doc=`) and, where one is published, its
+ * The record's files as the page offers them: label, type, key (`?doc=`) and, where one is published, its
  * address; else it is requested.
  *
  * @param array  $record The record.
  * @param string $lang   "el" or "en".
- * @return array<int, array{label: string, type: string, languages: string, key: string, url: string}>
+ * @return array<int, array{label: string, type: string, key: string, url: string}>
  */
 function afoideli_kc_files( $record, $lang ) {
 	$files = array();
@@ -634,7 +601,6 @@ function afoideli_kc_files( $record, $lang ) {
 		$files[] = array(
 			'label'     => afoideli_family_text( $file['label'] ?? '', $lang ),
 			'type'      => is_string( $file['type'] ?? null ) ? $file['type'] : '',
-			'languages' => implode( ', ', array_map( 'strtoupper', array_filter( (array) ( $file['languages'] ?? array() ), 'is_string' ) ) ),
 			'key'       => afoideli_family_file_key( $file ),
 			'url'       => is_string( $file['file'] ?? null ) && '' !== $file['file'] && 'request' !== ( $file['status'] ?? '' ) ? afoideli_family_media( $file['file'] ) : '',
 		);

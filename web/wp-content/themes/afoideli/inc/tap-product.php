@@ -35,7 +35,6 @@ function afoideli_tpr_sizes() {
 		'product' => '(max-width: 760px) calc(82vw - 23px), (max-width: 1050px) calc(38.1vw + 2px), (max-width: 1555px) calc(41.1vw - 1px), 637px',
 		'disc'    => '64px',
 		'shape'   => '96px',
-		'room'    => '(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) 45.6vw, (max-width: 1555px) calc(52.5vw + 1px), 817px',
 	);
 }
 
@@ -50,82 +49,56 @@ const AFOIDELI_TP_FAMILY = 'tap-product';
  */
 function afoideli_tp_labels( $lang ) {
 	$el = array(
-		'specs'        => 'Τεχνικά χαρακτηριστικά',
-		'files'        => 'Σχέδια και οδηγίες',
+		'specs'        => 'Τεχνικά στοιχεία',
+		'files'        => 'Αρχεία',
 		'versions'     => 'Εκδόσεις',
-		'context'      => 'Η συλλογή %s',
-		'versions_by'  => 'Εκδόσεις ανά %s',
 		'enlarge'      => 'Μεγέθυνση εικόνας',
 		'close'        => 'Κλείσιμο',
 		'pending'      => 'Εικόνα σε αναμονή',
 		'finish'       => 'Φινίρισμα',
-		'finish_of'    => 'Φινίρισμα · %s',
-		'model_photo'  => 'Φωτογραφία μοντέλου · Το φινίρισμα μπορεί να διαφέρει',
-		'other'        => 'Άλλες εκδόσεις',
-		'save'         => 'Προσθήκη στη λίστα επιλογών',
-		'save_short'   => 'Αποθήκευση',
+		'other_finish' => 'Η φωτογραφία μπορεί να δείχνει άλλο φινίρισμα',
+		'save'         => 'Προσθήκη στη λίστα',
 		'saved'        => 'Στη λίστα',
-		'designer'     => 'Σχεδιασμός',
 		'compare'      => 'Σύγκριση',
 		'compare_t'    => 'Σύγκριση φινιρισμάτων',
 		'first'        => 'Πρώτο φινίρισμα',
 		'second'       => 'Δεύτερο φινίρισμα',
 		'select'       => 'Επιλογή',
 		'maker_code'   => 'Κωδικός %s',
-		'both'         => 'Το σετ περιλαμβάνει και τα δύο μέρη.',
 		'per_finish'   => '%s: ο κωδικός δίπλα σε κάθε φινίρισμα.',
 		'enquire'      => 'Ζητήστε πληροφορίες',
-		'copy'         => 'Αντιγραφή κωδικών',
-		'copied'       => 'Οι κωδικοί αντιγράφηκαν.',
-		'manual'       => 'Αντιγράψτε τους κωδικούς από εδώ',
 		'not_found'    => 'Το φινίρισμα του συνδέσμου δεν αναγνωρίστηκε. Εμφανίζεται το φινίρισμα %s.',
 		'flow'         => 'Παροχή νερού σε διαφορετικές πιέσεις',
-		'source'       => 'Πηγή',
 		'ask_all'      => 'Ζητήστε όλα τα αρχεία',
-		'ask_some'     => 'Ζητήστε αρχεία',
-		'select_all'   => 'Επιλογή όλων',
+		'ask_some'     => 'Ζητήστε τα επιλεγμένα αρχεία',
 		'download'     => 'Λήψη',
-		'collection'   => 'Όλη η συλλογή %s',
 		'business'     => 'Αφοί Δελή',
 		'finishes'     => 'Φινιρίσματα',
 	);
 	$en = array(
-		'specs'        => 'Specifications',
+		'specs'        => 'Technical details',
 		'files'        => 'Files',
-		'versions'     => 'Variations',
-		'context'      => 'The %s collection',
-		'versions_by'  => 'Versions by %s',
+		'versions'     => 'Versions',
 		'enlarge'      => 'Enlarge photograph',
 		'close'        => 'Close',
 		'pending'      => 'Image pending',
 		'finish'       => 'Finish',
-		'finish_of'    => 'Shown in %s',
-		'model_photo'  => 'Model photo · Finish may differ',
-		'other'        => 'Other versions',
-		'save'         => 'Add to shortlist',
-		'save_short'   => 'Save',
-		'saved'        => 'Saved',
-		'designer'     => 'Design by',
+		'other_finish' => 'The photograph may show another finish',
+		'save'         => 'Add to list',
+		'saved'        => 'In your list',
 		'compare'      => 'Compare',
 		'compare_t'    => 'Compare finishes',
 		'first'        => 'First finish',
 		'second'       => 'Second finish',
 		'select'       => 'Select',
 		'maker_code'   => '%s code',
-		'both'         => 'Both pieces are included.',
-		'per_finish'   => '%s: the reference beside each finish.',
-		'enquire'      => 'Enquire',
-		'copy'         => 'Copy references',
-		'copied'       => 'References copied.',
-		'manual'       => 'Copy the references from here',
-		'not_found'    => 'This finish link is invalid. The %s finish is shown.',
+		'per_finish'   => '%s: the code beside each finish.',
+		'enquire'      => 'Request information',
+		'not_found'    => 'The finish in the link was not found. The %s finish is shown.',
 		'flow'         => 'Flow rate by pressure',
-		'source'       => 'Source',
 		'ask_all'      => 'Request all files',
-		'ask_some'     => 'Request files',
-		'select_all'   => 'Select all',
+		'ask_some'     => 'Request the selected files',
 		'download'     => 'Download',
-		'collection'   => 'Explore the %s collection',
 		'business'     => 'Afoi Deli',
 		'finishes'     => 'Finishes',
 	);
@@ -579,19 +552,16 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 	$collection = is_string( $record['collection'] ?? null ) ? afoideli_record( 'collection', $record['collection'] ) : null;
 	$coll       = null;
 	if ( is_array( $collection ) ) {
-		$hit  = function_exists( 'afoideli_tapcoll_route' ) ? afoideli_tapcoll_route(
+		$hit = function_exists( 'afoideli_tapcoll_route' ) ? afoideli_tapcoll_route(
 			array(
 				'key'  => '/collections/' . ( $collection['slug'] ?? '' ),
 				'lang' => $lang,
 			)
 		) : null;
-		$room = afoideli_family_picture( $collection['media']['hero'] ?? null, $lang );
 		$coll = array(
-			'record'  => $collection,
-			'name'    => (string) ( $collection['name'] ?? '' ),
-			'path'    => null !== $hit ? $prefix . '/collections/' . $collection['slug'] : null,
-			'room'    => $room,
-			'caption' => afoideli_family_text( $collection['media']['hero']['caption'] ?? '', $lang ),
+			'record' => $collection,
+			'name'   => (string) ( $collection['name'] ?? '' ),
+			'path'   => null !== $hit ? $prefix . '/collections/' . $collection['slug'] : null,
 		);
 	}
 
@@ -603,17 +573,15 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 	$parts     = afoideli_tp_parts( $record, $lang );
 	$type      = afoideli_family_text( $record['type'] ?? '', $lang );
 	$reach     = afoideli_tp_fact( $record, array( 'Spout projection' ), $lang );
-	$designer  = afoideli_tp_fact( $record, array( 'Designer' ), $lang );
-	$siblings  = afoideli_tp_siblings( $record, $lang, $prefix );
-	$arr       = $siblings['arrangement'];
+	$versions  = afoideli_tp_siblings( $record, $lang, $prefix );
+	$arr       = $versions['arrangement'];
 
 	// The specifications: every key fact but those the identity shows, then the features that are not the arrangement.
-	$shown     = array( 'Designer', 'Spout projection' );
 	$facts     = array();
 	$measures  = array();
 	$code_fact = afoideli_tp_fact( $record, array( 'Code' ), $lang );
 	foreach ( is_array( $record['keyFacts'] ?? null ) ? $record['keyFacts'] : array() as $fact ) {
-		if ( ! is_array( $fact ) || in_array( afoideli_family_text( $fact['label'] ?? '', 'en' ), $shown, true ) ) {
+		if ( ! is_array( $fact ) || 'Spout projection' === afoideli_family_text( $fact['label'] ?? '', 'en' ) ) {
 			continue;
 		}
 		$label = trim( afoideli_family_text( $fact['label'] ?? '', $lang ) );
@@ -624,8 +592,8 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 				'value' => $value,
 			);
 			$key = strtolower( trim( afoideli_family_text( $fact['label'] ?? '', 'en' ) ) );
-			if ( 'code' === $key && $value === ( $code_fact['value'] ?? '' ) && ! array_filter( array_column( $finishes, 'code' ), static fn( $code ) => '' !== $code && $value !== $code ) ) {
-				// The same reference is printed above the enquiry on every finish.
+			if ( 'code' === $key ) {
+				// The code stands over the enquiry, in the finish chosen.
 				continue;
 			}
 			if ( in_array( $key, array( 'spout length', 'length', 'diameter', 'thickness', 'dimensions', 'size' ), true ) ) {
@@ -689,6 +657,7 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 
 	$title = null !== $coll && '' !== $coll['name'] ? $coll['name'] : $name;
 	// The product's own reference where no finish prints one: its key fact «Code» (Treemme), else its name.
+	$ref   = null !== $code_fact ? $code_fact['value'] : $name;
 	$model = array(
 		'lang'      => $lang,
 		'langs'     => $langs,
@@ -697,11 +666,12 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 		'id'        => $id,
 		'name'      => $name,
 		'title'     => $title,
-		'ref'       => null !== $code_fact ? $code_fact['value'] : $name,
+		'ref'       => $ref,
 		'path'      => $path,
 		'brand'     => $brand,
+		// What the product is, as its card names it, and its arrangement where that tells it from its siblings.
+		'kind'      => implode( ', ', array_filter( array( afoideli_tcat_card_heading( $name, $type, $ref, $lang ), mb_strtolower( mb_substr( $arr['label'], 0, 1, 'UTF-8' ), 'UTF-8' ) . mb_substr( $arr['label'], 1, null, 'UTF-8' ) ), 'strlen' ) ),
 		'type'      => $type,
-		'arrange'   => $arr['label'],
 		'summary'   => afoideli_family_text( $record['summary'] ?? '', $lang ),
 		'review'    => 'production' !== afoideli_stage(),
 		'coll'      => $coll,
@@ -715,8 +685,7 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 		'parts'     => $parts,
 		'reach'     => $reach,
 		'measures'  => $measures,
-		'designer'  => $designer,
-		'siblings'  => $siblings,
+		'versions'  => $versions,
 		'facts'     => $facts,
 		'features'  => $features,
 		'technical' => $technical,
@@ -739,20 +708,9 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 	$model['note']  = afoideli_family_product_note( $model['summary'], $identity );
 	$model['specs'] = '' !== $model['note'] || array() !== $facts || array() !== $features || null !== $technical || array() !== $extras;
 
-	// The page links beside the trail, each where its section shows.
-	$jumps = array();
-	if ( $model['specs'] ) {
-		$jumps[] = array( 'specs', $labels['specs'] );
-	}
-	if ( array() !== $downloads ) {
-		$jumps[] = array( 'files', $labels['files'] );
-	}
-	$model['jumps'] = $jumps;
-	// The collection's room closes the page, in view (D-215); the fold keeps the other versions.
-	$model['more']  = null !== $siblings['table'];
 	$photos         = array_filter( array_merge( array_column( $finishes, 'photo' ), array( $general ) ) );
 	$model['stage'] = afoideli_look_stage( $model['picture'], $photos );
-	$model['siblings'] = afoideli_browse_products( $record, $lang );
+	$model['related'] = afoideli_browse_products( $record, $lang );
 	$model['closing'] = afoideli_look_room( $collection, $lang, $prefix, array_column( $photos, 'url' ) );
 
 	$model['selection_query'] = null !== $chosen && $selection['from_query'] ? http_build_query( array( 'fin' => $chosen['id'] ), '', '&', PHP_QUERY_RFC3986 ) : '';
@@ -803,12 +761,12 @@ function afoideli_tp_save_item( $model, $finish ) {
 	$item = array(
 		'id'    => null !== $finish ? $model['id'] . '-' . $finish['id'] : $model['id'],
 		'kind'  => null !== $finish ? 'selection' : 'model',
-		'name'  => $model['title'] . ' · ' . $codes,
+		'name'  => $model['title'] . ', ' . $codes,
 		'brand' => $model['brand']['name'],
 		'href'  => $model['path'] . ( null !== $finish ? '?' . http_build_query( array( 'fin' => $finish['id'] ), '', '&', PHP_QUERY_RFC3986 ) : '' ),
 	);
 	if ( null !== $finish ) {
-		$item['sel'] = implode( ' · ', array_filter( array( $model['type'], null !== $model['reach'] ? $model['reach']['value'] : '', $finish['name'] ), 'strlen' ) );
+		$item['sel'] = implode( ', ', array_filter( array( $model['kind'], null !== $model['reach'] ? $model['reach']['value'] : '', $finish['name'] ), 'strlen' ) );
 	}
 	if ( null !== $image ) {
 		$item['image'] = $image;

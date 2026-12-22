@@ -6,8 +6,8 @@
  * text and number comes from the records, every interface word from afoideli_tcat_labels() or the site's messages.
  * Without script the page is complete: the first HTML holds a bounded batch of each list (the budgets file's `batch`),
  * each card with a link to its own page, and under each list a plain link to its next page, …/page/2 and on, which the
- * script turns into the design's «Περισσότερα» (D-103, D-106). The collection filter's list is fetched when the filters
- * open: none of its options is in this HTML.
+ * script turns into the design's «Περισσότερα» (D-103, D-106). A filter's choices are fetched when it opens: none is in
+ * this HTML.
  *
  * Expects $afoideli_tcat, the model.
  *
@@ -21,20 +21,10 @@ $afoideli_tcat_l = $afoideli_tcat_m['labels'];
 
 $afoideli_tcat_v = $afoideli_tcat_m['views'];
 
-$afoideli_tcat_brands = array();
-foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
-	$afoideli_tcat_brands[] = null !== $afoideli_tcat_b['path']
-		? '<a href="' . esc_url( afoideli_url( $afoideli_tcat_b['path'] ) ) . '">' . esc_html( $afoideli_tcat_b['name'] ) . '</a>'
-		: esc_html( $afoideli_tcat_b['name'] );
-}
 ?><main id="main" class="site-main" data-afd="EnquirySiteProvider" data-afd-i="0">
 <div class="tcat ad-wrap" data-listing="<?php echo esc_url( $afoideli_tcat_m['listing']['url'] ); ?>" data-build="<?php echo esc_attr( (string) $afoideli_tcat_m['listing']['build'] ); ?>" data-sub="" data-lang="<?php echo esc_attr( $afoideli_tcat_m['lang'] ); ?>" data-batch="<?php echo esc_attr( (string) $afoideli_tcat_m['batch'] ); ?>" data-failed="<?php echo esc_attr( $afoideli_tcat_l['failed'] ); ?>">
-<nav class="crumb" aria-label="<?php echo esc_attr( $afoideli_tcat_m['trail'] ); ?>"><ol><li class="crumb-parent"><a href="<?php echo esc_url( afoideli_url( $afoideli_tcat_m['home']['path'] ) ); ?>"><?php echo esc_html( $afoideli_tcat_m['home']['label'] ); ?></a></li><li aria-current="page"><span><?php echo esc_html( $afoideli_tcat_m['name'] ); ?></span></li></ol></nav>
 <header class="tcat-intro">
-	<div class="tcat-heading">
-		<h1 class="ad-h1"><?php echo esc_html( $afoideli_tcat_m['name'] ); ?></h1>
-		<noscript><p><?php echo wp_kses( afoideli_family_series( $afoideli_tcat_brands, $afoideli_tcat_l['and'] ), array( 'a' => array( 'href' => true ) ) ); ?></p></noscript>
-	</div>
+	<h1 class="ad-h1"><?php echo esc_html( $afoideli_tcat_m['name'] ); ?></h1>
 	<?php if ( array() !== $afoideli_tcat_m['uses'] ) : ?>
 	<div class="tcat-uses tcat-js" role="group" aria-label="<?php echo esc_attr( $afoideli_tcat_l['uses'] ); ?>">
 		<button type="button" data-every aria-pressed="true"><?php echo esc_html( $afoideli_tcat_l['every'] ); ?></button>
@@ -50,49 +40,25 @@ foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
 		<button type="button" id="by-collection" role="tab" aria-selected="true" aria-controls="collections"><?php echo esc_html( $afoideli_tcat_l['collections'] ); ?></button>
 		<button type="button" id="by-product" role="tab" aria-selected="false" aria-controls="products" tabindex="-1"><?php echo esc_html( $afoideli_tcat_l['products'] ); ?></button>
 	</div>
-	<button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="criteria"><?php echo esc_html( $afoideli_tcat_l['filters'] ); ?><small data-filter-count></small></button>
+</div>
+</div>
+<div class="tcat-filters tcat-js" role="group" aria-label="<?php echo esc_attr( $afoideli_tcat_l['filters'] ); ?>">
+	<?php foreach ( array( 'type', 'finish', 'maker' ) as $afoideli_tcat_key ) : ?>
+		<?php if ( ! empty( $afoideli_tcat_m['offered'][ $afoideli_tcat_key ] ) ) : ?>
+	<button type="button" id="fold-<?php echo esc_attr( $afoideli_tcat_key ); ?>" data-facet="<?php echo esc_attr( $afoideli_tcat_key ); ?>" aria-expanded="false" aria-controls="tap-options"><?php echo esc_html( $afoideli_tcat_l[ $afoideli_tcat_key ] ); ?></button>
+		<?php endif; ?>
+	<?php endforeach; ?>
+	<input id="reference" type="search" autocomplete="off" spellcheck="false" aria-label="<?php echo esc_attr( $afoideli_tcat_l['reference'] ); ?>" placeholder="<?php echo esc_attr( $afoideli_tcat_l['reference'] ); ?>">
+</div>
+<div id="tap-options" role="group" hidden>
+	<div class="tcat-options"></div>
+	<p role="status" data-none hidden><?php echo esc_html( $afoideli_tcat_l['no_options'] ); ?></p>
+	<p role="status" data-failed hidden><?php echo esc_html( $afoideli_tcat_l['failed'] ); ?></p>
+	<button type="button" class="ad-btn" data-more hidden><?php echo esc_html( $afoideli_tcat_l['next_options'] ); ?></button>
 </div>
 <div class="tcat-active" hidden>
 	<div class="ad-chiprow"></div>
-	<button type="button" class="ad-btn ad-btn--secondary" id="clear" data-remove="<?php echo esc_attr( $afoideli_tcat_l['remove'] ); ?>"><?php echo esc_html( $afoideli_tcat_l['clear'] ); ?></button>
-</div>
-</div>
-<div id="criteria" hidden>
-	<?php if ( ! empty( $afoideli_tcat_m['offered']['maker'] ) ) : ?>
-	<fieldset class="ad-fieldset">
-		<legend><?php echo esc_html( $afoideli_tcat_l['brand'] ); ?></legend>
-		<div class="tcat-makers">
-			<?php foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) : ?>
-			<label class="ad-check"><input type="checkbox" name="maker" value="<?php echo esc_attr( (string) $afoideli_tcat_b['choice'] ); ?>"><span><?php echo esc_html( $afoideli_tcat_b['name'] ); ?></span></label>
-			<?php endforeach; ?>
-		</div>
-	</fieldset>
-	<?php endif; ?>
-	<?php if ( ! empty( $afoideli_tcat_m['offered']['set'] ) ) : ?>
-	<label class="ad-field"><span class="ad-field__label"><?php echo esc_html( $afoideli_tcat_l['collection'] ); ?></span>
-		<select class="ad-input" id="series"><option value=""><?php echo esc_html( $afoideli_tcat_l['all'] ); ?></option></select>
-	</label>
-	<?php endif; ?>
-	<label class="ad-field"><span class="ad-field__label"><?php echo esc_html( $afoideli_tcat_l['reference'] ); ?></span>
-		<input id="reference" type="text" class="ad-input" autocomplete="off" spellcheck="false"<?php echo '' !== $afoideli_tcat_m['example'] ? ' placeholder="' . esc_attr( $afoideli_tcat_m['example'] ) . '"' : ''; ?>>
-	</label>
-	<button type="button" class="ad-btn" id="apply"><?php echo esc_html( $afoideli_tcat_l['apply'] ); ?></button>
-</div>
-
-<div class="tcat-quick tcat-js listing-quick" role="group" aria-label="<?php echo esc_attr( $afoideli_tcat_l['filters'] ); ?>">
-	<?php foreach ( array( 'type', 'finish' ) as $afoideli_tcat_key ) : ?>
-		<?php if ( ! empty( $afoideli_tcat_m['offered'][ $afoideli_tcat_key ] ) ) : ?>
-	<button type="button" id="fold-<?php echo esc_attr( $afoideli_tcat_key ); ?>" data-facet="<?php echo esc_attr( $afoideli_tcat_key ); ?>" aria-expanded="false" aria-controls="tap-options"><?php echo esc_html( $afoideli_tcat_l[ $afoideli_tcat_key ] ); ?><small></small></button>
-		<?php endif; ?>
-	<?php endforeach; ?>
-</div>
-<div id="tap-options" role="group" hidden>
-	<label class="ad-field" hidden><span class="ad-field__label"><?php echo esc_html( $afoideli_tcat_l['search_options'] ); ?></span><input type="search" class="ad-input" autocomplete="off"></label>
-	<div class="tcat-options"></div>
-	<p role="status" class="ad-body-sm" data-none hidden><?php echo esc_html( $afoideli_tcat_l['no_options'] ); ?></p>
-	<p role="status" class="ad-body-sm" data-failed hidden><?php echo esc_html( $afoideli_tcat_l['failed'] ); ?></p>
-	<button type="button" class="ad-btn" data-more hidden><?php echo esc_html( $afoideli_tcat_l['next_options'] ); ?></button>
-	<button type="button" class="ad-btn" data-done><?php echo esc_html( $afoideli_tcat_l['apply'] ); ?></button>
+	<button type="button" class="ad-btn" id="clear" data-remove="<?php echo esc_attr( $afoideli_tcat_l['remove'] ); ?>"><?php echo esc_html( $afoideli_tcat_l['clear'] ); ?></button>
 </div>
 <p role="status" aria-atomic="true" class="ad-sr" id="count"></p>
 <p id="empty" class="ad-body-lg" hidden><?php echo esc_html( $afoideli_tcat_l['empty'] ); ?></p>
@@ -102,9 +68,9 @@ foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
 	<div class="ad-grid ad-grid--collections">
 <?php afoideli_tcat_print_cards( $afoideli_tcat_v['collection']['cards'], $afoideli_tcat_l, true ); ?>
 	</div>
-	<div class="tcat-bottom" data-kind="collection" data-of="<?php echo esc_attr( $afoideli_tcat_l['of'] ); ?>"<?php echo '' === $afoideli_tcat_v['collection']['next'] ? ' hidden' : ''; ?>>
+	<div class="tcat-bottom" data-kind="collection"<?php echo '' === $afoideli_tcat_v['collection']['next'] ? ' hidden' : ''; ?>>
 		<a class="ad-btn" <?php echo '' !== $afoideli_tcat_v['collection']['next'] ? 'href="' . esc_url( afoideli_url( $afoideli_tcat_v['collection']['next'] ) ) . '"' : 'role="button" tabindex="0"'; ?>><?php echo esc_html( $afoideli_tcat_l['more_c'] ); ?></a>
-		<span class="ad-caption"><?php echo esc_html( ( $afoideli_tcat_v['collection']['offset'] + count( $afoideli_tcat_v['collection']['cards'] ) ) . ' ' . $afoideli_tcat_l['of'] . ' ' . $afoideli_tcat_v['collection']['total'] ); ?></span>
+		<span class="tcat-failed" hidden><?php echo esc_html( $afoideli_tcat_l['failed'] ); ?></span>
 	</div>
 </section>
 <section id="products" class="tcat-panel" data-total="<?php echo esc_attr( (string) $afoideli_tcat_v['product']['total'] ); ?>" data-offset="<?php echo esc_attr( (string) $afoideli_tcat_v['product']['offset'] ); ?>" aria-labelledby="products-name">
@@ -112,9 +78,9 @@ foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
 	<div class="ad-grid ad-grid--models">
 <?php afoideli_tcat_print_cards( $afoideli_tcat_v['product']['cards'], $afoideli_tcat_l ); ?>
 	</div>
-	<div class="tcat-bottom" data-kind="product" data-of="<?php echo esc_attr( $afoideli_tcat_l['of'] ); ?>"<?php echo '' === $afoideli_tcat_v['product']['next'] ? ' hidden' : ''; ?>>
+	<div class="tcat-bottom" data-kind="product"<?php echo '' === $afoideli_tcat_v['product']['next'] ? ' hidden' : ''; ?>>
 		<a class="ad-btn" id="more" <?php echo '' !== $afoideli_tcat_v['product']['next'] ? 'href="' . esc_url( afoideli_url( $afoideli_tcat_v['product']['next'] ) ) . '"' : 'role="button" tabindex="0"'; ?>><?php echo esc_html( $afoideli_tcat_l['more'] ); ?></a>
-		<span class="ad-caption"><?php echo esc_html( ( $afoideli_tcat_v['product']['offset'] + count( $afoideli_tcat_v['product']['cards'] ) ) . ' ' . $afoideli_tcat_l['of'] . ' ' . $afoideli_tcat_v['product']['total'] ); ?></span>
+		<span class="tcat-failed" hidden><?php echo esc_html( $afoideli_tcat_l['failed'] ); ?></span>
 	</div>
 </section>
 <template id="pending"><span class="ad-media__msg"><?php echo esc_html( $afoideli_tcat_l['pending'] ); ?></span></template>

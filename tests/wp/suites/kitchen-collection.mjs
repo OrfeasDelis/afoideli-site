@@ -28,15 +28,15 @@ export default async function kitchenCollection({ ROOT, check, wp, importAll, re
     const html = decode(page.html);
     check(`${lang}: the pilot answers 200, drawn by this family`, page.status === 200 && /<main id="main" class="site-main kc"/.test(html), String(page.status));
     check(`${lang}: one h1, the collection's name, with the maker's link`,
-      count(html, /<h1\b/g) === 1 && /<h1 id="collection-title">Poetica<\/h1>/.test(html) && new RegExp(`class="s-maker s-label" href="[^"]*${prefix}/brands/scavolini/"`).test(html));
-    check(`${lang}: the trail goes to the category`, new RegExp(`<nav class="s-crumb"[\\s\\S]*?href="[^"]*${prefix}/categories/kitchens/"`).test(html));
-    check(`${lang}: the opener: the first photograph eager, the summary, the counts, the jump to the compositions`,
+      count(html, /<h1\b/g) === 1 && /<h1 id="collection-title">Poetica<\/h1>/.test(html) && new RegExp(`</h1>\\s*<a class="s-maker" href="[^"]*${prefix}/brands/scavolini/"`).test(html));
+    check(`${lang}: the trail goes to the category`, new RegExp(`<nav class="trail"[^>]*><ol><li><a href="[^"]*${prefix}/categories/kitchens/"`).test(html));
+    check(`${lang}: the opener: the first photograph eager, the summary once, no count (D-217)`,
       /class="s-gallery"[\s\S]*?<img [^>]*fetchpriority="high"/.test(html) && html.includes(`<p class="s-description">${text(pilot.summary, lang)}</p>`) &&
-      html.includes(lang === "en" ? "<span>9 compositions</span><span>4 layouts</span>" : "<span>9 συνθέσεις</span><span>4 διατάξεις</span>") && /class="s-jump" href="#range"/.test(html));
+      !/class="s-(intro|facts|jump)"/.test(html));
     const range = section(html, "po-range");
     const heads = [...range.matchAll(/<h3 id="po-([a-z0-9-]+)">([^<]*)<\/h3>/g)].map((match) => match[1]);
-    check(`${lang}: the nine compositions in the layout order, each an H3 linking to its own page`,
-      JSON.stringify(heads) === JSON.stringify(order) && order.every((id) => new RegExp(`href="[^"]*${prefix}/products/${id}/"`).test(range)), heads.join(","));
+    check(`${lang}: the nine compositions in the layout order, each an H3, with no link that leads back to this page (D-217)`,
+      JSON.stringify(heads) === JSON.stringify(order) && !/\shref="[^"]*\/products\//.test(range), heads.join(","));
     check(`${lang}: each composition's layout and its doors (data-colours) for the filter`,
       /id="scavolini-poetica-1" data-layout="island" data-colours="pecan-ash-scav-1029-anta-telaio-legno-sp-2-3-cm space-black/.test(range) &&
       /id="scavolini-poetica-7" data-layout="u"/.test(range) && /id="scavolini-poetica-3-1" data-layout="corner"/.test(range));
@@ -50,21 +50,21 @@ export default async function kitchenCollection({ ROOT, check, wp, importAll, re
       count(range, /data-action="appointment" data-href="\/products\/scavolini-poetica-[0-9-]+"/g) === 9 && count(range, /data-afd="SaveToggle"/g) === 9);
     check(`${lang}: no price, stock or board action`, !/data-action="board"|€|price/i.test(range));
     const materials = section(html, "po-materials");
-    const doors = [...materials.matchAll(/<div class="po-door" id="door-([a-z-]+)">/g)].map((match) => match[1]);
-    check(`${lang}: the four doors close up, each with the maker's words and the pending frame (no close-up in the store)`,
-      JSON.stringify(doors) === JSON.stringify(["pecan-ash", "ribbed-glass", "rice-ash", "iron-grey-ash"]) && count(materials, /ad-media--empty/g) === 4 &&
+    const doors = [...materials.matchAll(/<details class="po-fold po-door" id="door-([a-z-]+)">/g)].map((match) => match[1]);
+    check(`${lang}: the four doors, each a row that opens on the maker's words, with no empty frame (no close-up in the store)`,
+      JSON.stringify(doors) === JSON.stringify(["pecan-ash", "ribbed-glass", "rice-ash", "iron-grey-ash"]) && count(materials, /ad-media--empty/g) === 0 &&
       pilot.doorDetails.every((door) => materials.includes(text(door.text, lang))));
     const uses = (id) => [...((materials.match(new RegExp(`id="door-${id}"[\\s\\S]*?</ul>`)) || [""])[0]).matchAll(/href="#(scavolini-poetica-[0-9-]+)"/g)].map((match) => match[1]);
     check(`${lang}: each door links the compositions it is shown in, a glazed door apart from its solid twin`,
       JSON.stringify(uses("pecan-ash")) === JSON.stringify(["scavolini-poetica-4-1", "scavolini-poetica-1", "scavolini-poetica-7"].sort((a, b) => order.indexOf(a) - order.indexOf(b))) &&
       JSON.stringify(uses("ribbed-glass")) === JSON.stringify(["scavolini-poetica-2", "scavolini-poetica-5"]) && uses("rice-ash").length === 5 && uses("iron-grey-ash").length === 2 &&
-      /data-door-filter="door:ribbed-glass" aria-label="[^"]*\(2\)"/.test(materials));
+      /data-door-filter="door:ribbed-glass"/.test(materials));
     const documented = pilot.colours.filter((colour) => colour.status === "documented");
     check(`${lang}: the finishes by group, every documented name (${documented.length})`,
       count(materials, /<li><span>[^<]*<\/span><span>[^<]*<\/span><\/li>/g) === documented.length && materials.includes(text(documented[0].group, lang)));
-    check(`${lang}: the example cabinets: six rows, the base «—» where none is given, the note`,
-      count(materials, /<tr><th scope="row">/g) === 6 && materials.includes("<td>2200</td><td>563</td><td>600 / 750</td><td>80 / 100</td>") && materials.includes(text(pilot.moduleExamples.note, lang)) && /<td>—<\/td><\/tr>/.test(materials));
-    check(`${lang}: the two documents are requested by their keys`, count(materials, /\?doc=[a-z0-9-]+#enquiry/g) === 2 && !/\.pdf"/.test(materials));
+    check(`${lang}: the example cabinets: six rows, the base «—» where none is given`,
+      count(materials, /<tr><th scope="row">/g) === 6 && materials.includes("<td>2200</td><td>563</td><td>600, 750</td><td>80, 100</td>") && /<td>—<\/td><\/tr>/.test(materials));
+    check(`${lang}: the two documents are requested by their keys`, count(section(html, "po-docs"), /\?doc=[a-z0-9-]+#enquiry/g) === 2 && !/\.pdf"/.test(html));
     check(`${lang}: canonical without a query, the two languages and x-default`,
       new RegExp(`<link rel="canonical" href="http://localhost:\\d+${prefix}/collections/scavolini-poetica/"`).test(html) && /hreflang="el"/.test(html) && /hreflang="en"/.test(html) && /hreflang="x-default"/.test(html));
     const ld = jsonLd(page.html);

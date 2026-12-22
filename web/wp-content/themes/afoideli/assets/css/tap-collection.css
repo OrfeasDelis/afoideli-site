@@ -1,9 +1,7 @@
 /*
  * Afoi Deli theme: tap-collection.css, the tap collection family's sheet (docs/design/pages/TAP_COLLECTION.md), loaded
- * after the theme's own on this family's pages only. v2 (D-182): the approved proposal's sheet
- * (docs/design/proposals/tap-collection/proposal.css, pull request #109), carried over rule for rule with its colours
- * mapped to the theme's tokens and the prototype's own panels left out; the build's own rules are at the end, each
- * with its reason.
+ * after the theme's own on this family's pages only: the opener, the finishes and the finder, the products by use, the
+ * technical details and the files (D-182, D-217).
  */
 .study,.s-dialog {
   --sub:var(--color-text-secondary); --page:var(--paper); --line:var(--color-border-subtle);
@@ -23,24 +21,13 @@
 :where(.study,.s-dialog) :focus-visible {outline:2px solid currentColor;outline-offset:3px}
 .study [id], #enquiry {scroll-margin-top:calc(var(--header-h) + 18px)}
 .s-section {margin-block:var(--section);padding-inline:var(--pad)}
-.s-label {font-size:12px;line-height:1.45;letter-spacing:.11em;text-transform:uppercase;font-weight:600}
 .s-link {display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;font-size:15px;line-height:1.4;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-align:left}
 .s-link:hover {text-decoration-thickness:2px}
 .s-opening {padding:0 var(--pad)}
-.s-crumb {display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;color:var(--sub);font-size:13px;font-weight:500;min-height:60px}
-.s-crumb a,.s-maker {display:inline-flex;align-items:center;min-height:44px}
-.s-crumb a:hover,.s-maker:hover {text-decoration:underline;text-underline-offset:4px}
-.s-crumb span:last-child {color:var(--ink)}
 .s-hero {display:grid;grid-template-columns:100%;align-items:center}
-.s-maker {gap:8px}
-.s-maker svg {width:14px;height:14px}
-.s-name h1 {font-weight:400;letter-spacing:-.065em;font-size:clamp(48px,12.4vw,82px);line-height:1.03;margin:0 0 24px}
-.s-description {padding-top:12px;font-size:clamp(17px,1.4vw,23px);line-height:1.54;letter-spacing:-.018em;max-width:38ch;text-wrap:pretty}
-.s-facts {margin:20px 0 13px;display:flex;align-items:baseline;gap:5px 13px;flex-wrap:wrap;font-size:14px;color:var(--sub);font-weight:500}
-.s-facts span+span::before {content:"/";opacity:.7;margin-right:13px}
-.s-jump {display:inline-flex;min-height:48px;align-items:center;gap:26px;font-size:16px;line-height:1.3;font-weight:500;border-bottom:1px solid;transition:gap .25s var(--ease)}
-.s-jump:hover {gap:39px}
-.s-jump svg {width:20px;height:20px}
+.s-maker {display:inline-flex;align-items:center;min-height:44px;margin-block:12px}
+.s-name h1 {font-weight:400;letter-spacing:-.065em;font-size:clamp(48px,12.4vw,82px);line-height:1.03;margin:0}
+.s-description {padding-top:12px;font-size:clamp(17px,1.4vw,23px);line-height:1.5;letter-spacing:-.018em;text-wrap:pretty}
 .s-gallery {grid-row:2;margin-inline:calc(-1 * var(--pad));min-width:0}
 .s-view {position:relative;display:block;width:100%;aspect-ratio:1.1;overflow:hidden;background:var(--soft);cursor:zoom-in;touch-action:pan-y pinch-zoom}
 .s-view img {position:absolute;inset:0;transition:transform .65s var(--ease)}
@@ -57,7 +44,7 @@
 .s-gallery.is-on figure+figure {margin:0}
 .s-dialog {position:fixed;inset:0;margin:auto;padding:24px;border:0;width:min(600px,95vw);max-width:100%;max-height:90dvh;overscroll-behavior:contain}
 .s-dialog::backdrop {background:var(--color-scrim)}
-body:has(.s-dialog[open],.no-quick[open]) {overflow:hidden}
+body:has(.s-dialog[open]) {overflow:hidden}
 .s-dialog.s-full {width:100%;height:100dvh;max-height:100dvh;background:var(--site-fb-photo-ground);color:var(--site-fb-on-photo);padding:0}
 .s-full .s-close {position:absolute;top:10px;right:12px;z-index:2;background:var(--site-fb-photo-ground);color:var(--site-fb-on-photo-strong)}
 .s-full img {height:calc(100dvh - 106px);object-fit:contain;touch-action:pan-y pinch-zoom}
@@ -65,214 +52,121 @@ body:has(.s-dialog[open],.no-quick[open]) {overflow:hidden}
 .s-full .s-caption {padding-inline:var(--pad);color:inherit}
 .s-full .s-counter {color:inherit}
 @media(min-width:761px) {
-  .s-crumb {min-height:clamp(72px,6.1vw,114px)}
   .s-hero {grid-template-columns:38% 1fr;column-gap:4%;grid-template-rows:auto 1fr;align-items:start}
   .s-name {align-self:end;margin-top:clamp(28px,6vw,120px)}
-  .s-name h1 {font-size:clamp(42px,6.05vw,128px);margin:7px 0 22px}
+  .s-name h1 {font-size:clamp(42px,6.05vw,128px);margin:0}
   .s-gallery {grid-column:2;grid-row:1/3;margin-inline:0}
   .s-caption {padding:8px 0}
   .s-view {aspect-ratio:.86}
-  .s-description {padding:0;max-width:34ch}
-  .s-facts {margin:24px 0 22px}
+  .s-description {padding:0}
 }
 @media(min-width:1051px) {
   .s-view {aspect-ratio:1.32}
   .s-hero {grid-template-columns:36% 1fr;column-gap:5%}
   .s-name h1 {font-size:clamp(60px,5.75vw,117px)}
   .s-name {margin-top:clamp(28px,4vw,92px)}
-  .s-facts {margin:28px 0 32px}
 }
 @media(min-width:1450px) {.s-name {margin-top:5vw}}
-@media(max-width:370px) {.s-name h1 {font-size:44px}.s-caption {font-size:12px;gap:6px}.s-crumb {gap:0 8px;font-size:12px}}
+@media(max-width:370px) {.s-name h1 {font-size:44px}.s-caption {font-size:12px;gap:6px}}
 @media(prefers-reduced-motion:reduce) {
   .study *,.s-dialog * {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
-/* The breadcrumb supplies the opening measure on these six pages. */
+/* The trail supplies the opening measure. */
 .site-main:has(> .study) {padding-top:0}
-@media(max-width:500px){
-  .s-facts {font-size:13px;gap:3px 9px}
-  .s-facts span+span::before {margin-right:9px}
-}
 @media(scripting:none) {
-  .study .s-counter,.study .s-expand,.study [data-action],.study .s-preview {display:none}
+  .study .s-counter,.study .s-expand {display:none}
   .study .s-view {pointer-events:none}
 }
 
-.no-study [hidden], .no-models [hidden], .no-doc [hidden],
-.no-models:not(.no-ready) .no-options, .no-stage:not(.no-ready) .no-actions button,
-.no-stage:not(.no-ready) .no-see { display:none !important }
-.no-study, .no-models, .no-doc { font-variant-numeric:tabular-nums }
-.no-stage, .no-models, .no-doc { scroll-margin-block-start:100px }
-.no-jumps, .no-actions, .no-related { display:flex; flex-wrap:wrap; align-items:center; gap:4px clamp(15px,2vw,34px) }
-.no-jumps { padding:5px 0; border-block:1px solid var(--line); margin-bottom:clamp(24px,3vw,54px); gap:8vw; font-size:14px }
-.no-jumps a { display:inline-flex; align-items:center; min-height:44px }
-.no-jumps a:is(:hover,:focus-visible), .no-product:hover h4 { text-decoration:underline; text-underline-offset:.2em }
-.no-stage { display:grid; gap:24px }
-.no-name p { margin-top:12px; color:var(--sub); line-height:1.55 }
-.no-display, .no-product figure div, .no-pane figure div { background:var(--paper2); display:grid; place-items:center; overflow:hidden; position:relative }
-.no-display { aspect-ratio:1.3; width:100% }
-.no-display img, .no-product img, .no-pane figure img { object-fit:contain; mix-blend-mode:multiply; width:100%; height:100%; position:absolute }
-.no-display img { padding:0 6% }
-.no-tools, .no-stage fieldset, .no-search label, .no-group, .no-group li, .no-actions, .no-pane>* { min-width:0 }
-.no-tools fieldset { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:13px 3px; border:0; padding:0; margin:0 }
-.no-tools legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-.no-tools label { cursor:pointer; position:relative; display:grid; justify-items:center; align-items:center; min-width:0; padding:0; row-gap:4px }
-.no-tools input[type="radio"] { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer }
-.no-tools label img { width:calc(100% - 9px); height:auto; max-width:55px; border-radius:50%; aspect-ratio:1; object-fit:contain }
-.no-tools label span { font-size:13px; letter-spacing:.04em; color:var(--sub); border-bottom:2px solid transparent }
-.no-tools label:hover img, .no-tools input:checked + img { outline:2px solid var(--ink); outline-offset:2px }
-.no-tools label:focus-within { outline:2px solid var(--ink); outline-offset:3px }
-.no-tools input:checked ~ span { color:var(--ink); border-color:currentColor; font-weight:700 }
-.no-current { margin:22px 0 15px; font-size:clamp(22px,2vw,32px); line-height:1.2; letter-spacing:-.03em }
-.no-spec>div, .no-order, .no-file { display:flex; align-items:baseline; gap:8px 14px; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line); font-size:14px }
-.no-spec dt, .no-order span, .no-head p, .no-file small, .no-group h3 span { color:var(--sub); font-weight:400 }
-.no-spec dd { text-align:end; max-width:60% }
-.no-actions { margin-top:17px }
-.no-actions .s-link { white-space:normal; text-align:start }
-.no-head { display:flex; align-items:baseline; gap:10px 22px; flex-wrap:wrap }
-.no-head p { font-size:15px }
-.no-search { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px var(--gap); align-items:end; margin-top:25px }
+/* The trail stands over the opener's name, in the photograph's row on a wide screen. */
+@media(min-width:1051px) {.ad-page .s-opening > .trail {grid-area:1/1}}
+
+.no-models, .no-doc { font-variant-numeric:tabular-nums }
+/* The finishes (D-183): a row of samples at the head of the products, which picks the finish the cards show. */
+.no-finishes { border:0; padding:0; margin:26px 0 0; min-width:0 }
+p.no-finishes > span { display:block }
+.no-finishes legend, p.no-finishes > span, .no-search label { padding:0; font-size:14px; color:var(--sub) }
+.no-finishes legend { margin-bottom:12px }
+.no-finishes > div { display:grid; grid-template-columns:repeat(auto-fill,minmax(80px,1fr)); gap:16px 6px; align-items:start }
+.no-finishes label { position:relative; display:grid; justify-items:center; row-gap:6px; min-width:0; min-height:44px; cursor:pointer }
+.no-finishes[disabled] label { cursor:default }
+.no-finishes input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:inherit }
+.no-finishes img, .no-finishes .no-disc { width:36px; height:36px; border-radius:50%; object-fit:cover; outline-offset:2px }
+.no-finishes .no-mark { max-width:100%; font-size:13px; color:var(--sub); text-align:center; line-height:1.3; overflow-wrap:break-word; hyphens:auto }
+.no-finishes .no-all span { display:grid; place-items:center; min-height:36px; padding:0 10px; font-size:14px; outline-offset:2px }
+.no-finishes label:hover img, .no-finishes input:checked ~ :is(img,.no-disc), .no-finishes .no-all input:checked + span { outline:2px solid var(--ink) }
+.no-finishes input:checked ~ .no-mark { color:var(--ink) }
+.no-finishes label:has(:focus-visible) { outline:2px solid var(--ink); outline-offset:3px }
+/* A maker without samples: the names alone, the chosen one underlined in space it always keeps. */
+.no-finishes.is-named > div { display:flex; flex-wrap:wrap; gap:4px 24px }
+.no-finishes.is-named .no-disc { display:none }
+.no-finishes.is-named .no-all span { color:var(--sub) }
+.no-finishes.is-named :is(.no-mark,.no-all span) { display:grid; align-items:center; min-height:44px; padding:0; font-size:15px; border-bottom:2px solid transparent; outline:0 }
+.no-finishes.is-named input:checked ~ :is(.no-mark,span) { border-color:currentColor; outline:0; color:var(--ink) }
+/* The finder: one label over each field, the clearing action in a place of its own. */
+.no-search { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px var(--gap); align-items:end; margin-top:28px }
+.no-search label { display:block; min-width:0 }
 .no-search label:first-child { grid-column:1/-1 }
-.no-search label, .no-quick label { display:block; font-size:13px; color:var(--sub) }
-.no-search select, .no-search input, .no-quick select, .no-quick textarea { display:block; background:transparent; color:var(--ink); font-family:inherit; font-size:16px; border:0; border-bottom:1px solid var(--sub); width:100%; min-width:0; text-align:start; border-radius:0; padding:7px 0; min-height:46px; appearance:auto; text-overflow:ellipsis }
+.no-search :is(select,input) { display:block; width:100%; min-width:0; min-height:46px; padding:7px 0; border:0; border-bottom:1px solid var(--sub); border-radius:0; background:transparent; color:var(--ink); font-size:16px; text-overflow:ellipsis }
+.no-search select { appearance:auto }
 .no-search input { cursor:text }
-.no-search button { justify-self:start }
-.no-groups { display:grid; gap:42px var(--gap); margin-top:30px }
-.no-group h3 { margin-bottom:20px; font-weight:400; letter-spacing:-.035em }
-.no-group h3 span { font-size:.65em; margin-inline-start:.35em; letter-spacing:0 }
-.no-group ul { list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:0; margin:0; gap:32px var(--gap) }
-.no-group .no-card { display:flex; flex-direction:column; padding:0; margin:0 }
-.no-product { display:block; flex:1; overflow-wrap:anywhere }
-.no-product figure { position:relative; margin-bottom:14px }
-.no-product figure div, .no-pane figure div { aspect-ratio:1 }
-.no-product img, .no-pane figure img { padding:8% }
-.no-product figcaption, .no-pane figcaption { color:var(--sub); font-size:12px; padding-top:6px; line-height:1.5 }
-.no-product h4 { font-size:clamp(16px,1.42vw,24px); font-weight:500; line-height:1.33; margin:0; letter-spacing:-.022em }
-.no-product h4 span { white-space:nowrap; display:inline-block }
-.no-product .no-ref, .no-product .no-proj { display:block; font-size:13px; line-height:1.55; color:var(--sub); margin-top:6px }
-.no-product .no-proj { margin-top:2px }
-.no-group .no-options { display:flex; align-items:center; flex-wrap:wrap; gap:0 10px; justify-content:space-between; margin-top:14px; border-block-start:1px solid var(--line) }
-.no-group .no-options button { display:inline-flex; align-items:center; gap:6px; font-size:13px; letter-spacing:0; text-transform:none; text-align:left; padding:6px 0; line-height:1.4; min-height:44px; text-decoration:none; border:0; margin:0 }
-.no-group .no-open::after, .no-more::after { content:""; display:block; flex:none; width:7px; height:7px; margin:-3px 4px 0; border-right:1px solid currentColor; border-bottom:1px solid currentColor; transform:rotate(45deg) }
+/* Beside the heading, in a place of its own, so that nothing moves when it shows. */
+.no-models { position:relative }
+.study .no-clear { position:absolute; top:4px; right:var(--pad) }
+.no-clear[disabled] { visibility:hidden }
+.no-miss { margin-top:36px; font-size:17px }
+
+.no-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px var(--gap); margin-top:36px }
+.no-group { min-width:0 }
+.no-group:first-child, .no-group:has(.no-card:nth-child(2)) { grid-column:1/-1 }
+.no-group h3 { margin-bottom:20px }
+.no-group ul { list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px var(--gap); margin:0; padding:0 }
+.no-group:not(:first-child):not(:has(.no-card:nth-child(2))) ul { grid-template-columns:minmax(0,1fr) }
+/* The card is one link; the «+» stands over its picture. */
+.no-group .no-card { position:relative; min-width:0; margin:0; padding:0 }
+.no-product { display:block; overflow-wrap:anywhere }
+.no-product figure div { position:relative; display:grid; place-items:center; aspect-ratio:1; overflow:hidden; background:var(--paper2) }
+.no-product img { position:absolute; width:100%; height:100%; padding:8%; object-fit:contain; mix-blend-mode:multiply }
+.no-product .no-context img { padding:0; object-fit:cover; mix-blend-mode:normal }
+.no-product .ad-media__msg { font-size:13px; color:var(--sub) }
+.no-product h4 { margin:14px 0 0; font-size:clamp(16px,1.42vw,24px); font-weight:500; line-height:1.33; letter-spacing:-.022em }
+.no-product:hover h4 { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em }
+.no-product :is(.no-ref,.no-proj) { display:block; margin-top:4px; font-size:14px; line-height:1.5; color:var(--sub) }
+.no-proj > span { margin-right:6px }
+.no-group .no-save { position:absolute; z-index:1; top:10px; right:10px }
+.no-more { width:max-content; max-width:100%; margin:28px auto 0 }
+.no-more:not([hidden]) { display:flex }
+.no-more::after { content:""; flex:none; width:7px; height:7px; margin:-3px 4px 0; border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg) }
 .no-more[aria-expanded=true]::after { transform:rotate(225deg); margin-top:3px }
-.no-group .no-options button:hover, .no-card summary:hover { text-decoration:underline; text-underline-offset:3px }
-.no-group .no-more { display:flex; align-items:center; gap:10px; width:max-content; max-width:100%; margin:25px auto 0 }
-.no-card details { margin-top:14px }
-.no-card summary { min-height:44px; cursor:pointer }
-.no-card:has(details[open]) { grid-column:1/-1 }
-.no-card:has(details[open]) .no-product { max-width:330px }
-.no-scroll { overflow-x:auto; margin-top:12px }
-.no-scroll table { width:100%; border-collapse:collapse; text-align:start; font-size:14px }
-.no-scroll :is(td,th) { text-align:start; font-weight:400; padding:9px; border-bottom:1px solid var(--line); white-space:nowrap }
-.no-scroll tr>*:first-child { position:sticky; left:0; background:var(--page) }
-.no-scroll td { min-width:11ch }
-.no-related { font-size:14px; line-height:1.6; margin-top:36px; border-top:1px solid var(--line); padding-top:18px }
-.no-quick { margin:auto; padding:0 20px 24px; width:min(940px,calc(100vw - 24px)); max-width:none; max-height:90dvh; border:0; color:var(--ink); background:var(--page); overflow-y:auto; overscroll-behavior:contain }
-.no-quick::backdrop { background:var(--color-scrim) }
-.no-quick .no-close { position:sticky; top:0; z-index:2; margin-left:auto; width:max-content; display:flex; align-items:center; background:var(--page) }
-.no-pane { display:grid; gap:18px }
-.no-pane figure div { aspect-ratio:1.5; width:100% }
-.no-pane #no-title { font-size:clamp(22px,2vw,33px); line-height:1.25; letter-spacing:-.035em }
-.no-quick label { margin-top:15px }
-.no-quick textarea { font-size:15px; min-height:9em }
-.no-quick .no-order { margin-top:6px; border-top:0 }
-.no-quick .no-actions { margin-top:8px }
-.no-doc { display:grid; gap:30px; align-items:center }
-.no-doc img { aspect-ratio:4/5; height:auto; width:100%; display:block }
-.no-doc figure { order:1 }
-.no-doc ul { list-style:none; padding:0; margin:22px 0 32px }
-.no-doc li { line-height:1.6; margin-bottom:12px; max-width:51ch }
-.no-file { font-size:16px; align-items:center; flex-wrap:wrap; padding-block:15px }
-.no-file small { display:block; font-size:13px; margin-top:2px }
-.no-file:last-child { border-bottom:1px solid var(--line) }
+.no-more .nt-less, .no-more[aria-expanded=true] .nt-show { display:none }
+.no-more[aria-expanded=true] .nt-less { display:inline }
+
+/* The technical details beside the files. */
+.no-doc { display:grid; gap:48px var(--gap) }
+.no-doc h2 { margin-bottom:18px }
+.no-doc ul { list-style:none; margin:0; padding:0 }
+.no-doc li { padding:12px 0; line-height:1.55 }
+.no-doc li:first-child { padding-top:0 }
+.no-file { display:flex; align-items:center; justify-content:space-between; gap:8px 24px; min-height:56px; padding:6px 0 }
+.no-file + .no-file { border-top:1px solid var(--line) }
+.no-file .s-link { flex:none }
+.no-scroll { overflow-x:auto }
+.no-scroll table { width:100%; border-collapse:collapse; text-align:start; font-size:15px }
+.no-scroll :is(td,th) { text-align:start; font-weight:400; padding:10px 10px 10px 0 }
+.no-scroll tr + tr { border-top:1px solid var(--line) }
 @media(min-width:761px) {
-  .no-jumps { gap:48px }
-  .no-stage { grid-template-columns:minmax(0,1.1fr) minmax(325px,1fr); grid-template-rows:auto auto; gap:27px clamp(24px,5vw,110px); align-content:center }
-  .no-display { aspect-ratio:auto; align-self:stretch; grid-area:1/1/3/2; min-height:42vw }
-  .no-name { align-self:end; padding-top:15px }
-  .no-tools { align-self:start; max-width:537px; padding-bottom:15px }
-  .no-name p { font-size:17px }
-  .no-search { grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:32px }
-  .no-search label:first-child { grid-column:1/4; grid-row:1 }
-  .no-search button { grid-column:4; grid-row:1; justify-self:end }
-  .no-groups { margin-top:44px; grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .no-group:first-child { grid-column:1/-1 }
-  .no-group ul { row-gap:42px }
-  .no-product .no-ref, .no-product .no-proj, .no-group .no-options button { font-size:14px }
-  .no-quick { padding:0 32px 32px }
-  .no-pane { grid-template-columns:1fr 1fr; gap:32px; align-items:center }
-  .no-pane figure div { aspect-ratio:1 }
-  .no-doc { grid-template-columns:5fr 6fr; gap:8vw }
-  .no-doc figure { order:0 }
+  .no-search { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .no-search label:first-child { grid-column:auto }
+  .no-doc:has(section + section) { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
-@media(min-width:1051px) {
-  .no-search { grid-template-columns:1.1fr 1.15fr 1fr 1fr 1.2fr auto; gap:var(--gap) }
-  .no-search label:first-child, .no-search button { grid-area:auto }
-  .no-group:first-child ul { grid-template-columns:repeat(4,minmax(0,1fr)) }
-  .no-tools fieldset { gap:18px 6px }
-  .no-current { margin-top:32px }
-}
-.no-groups { grid-template-columns:repeat(2,minmax(0,1fr)) }
-.no-group:first-child, .no-pair { grid-column:1/-1 }
-.no-group:not(:first-child) ul { grid-template-columns:minmax(0,1fr) }
-.no-pair>div { position:relative; aspect-ratio:4/5 }
-.no-pair img { position:absolute; inset:0; object-position:50% 54% }
-.no-pair figcaption { display:flex; gap:0 20px; align-items:center; flex-wrap:wrap; color:var(--sub); font-size:14px }
-.no-pair a { color:var(--ink) }
-.no-groups:has(.no-group[hidden]) .no-pair { display:none }
-.no-models:has(.no-search select option:checked:not([value=""])) .no-pair, .no-models:has(.no-search input:not(:placeholder-shown)) .no-pair { display:none }
 @media(min-width:1051px) {
   .no-groups { grid-template-columns:repeat(4,minmax(0,1fr)) }
-  .no-pair { grid-column:span 2; display:flex; flex-direction:column; padding-top:5px }
-  .no-pair>div { flex:1; min-height:340px; aspect-ratio:auto }
+  .no-group:is(:first-child,:has(.no-card:nth-child(3))) ul { grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:42px }
+  .no-group:not(:first-child):has(.no-card:nth-child(2)):not(:has(.no-card:nth-child(3))) { grid-column:span 2 }
 }
 
-/* ------------------------------------------------------------------------------------------------ the build's rules */
-/* The page's measure: the frame's width, as every page of the theme. */
-.nt .study {max-width:var(--max);margin-inline:auto;background:transparent}
+/* The page's measure: the frame's, as every page of the theme. */
+.nt .study {background:transparent}
 .ad-page main.nt {padding-top:0}
-/* The card's link is the picture and the names; the save is a button beside the finish count. */
-.no-product figure div.no-context img {object-fit:cover;padding:0;mix-blend-mode:normal}
-.no-product .ad-media__msg {font-size:13px;color:var(--sub)}
-.no-group .no-save {margin-left:auto}
-.no-group .no-save[aria-pressed=true] {font-weight:700}
-.no-group .no-save::before {content:"+";margin-right:6px}
-.no-group .no-save[aria-pressed=true]::before {content:"✓"}
-.no-more .nt-less, .no-more[aria-expanded=true] .nt-show {display:none}
-.no-more[aria-expanded=true] .nt-less {display:inline}
-.no-open .nt-match {font-variant-numeric:tabular-nums}
-.no-quick .no-codes > div:empty, .no-quick .no-meta:empty {display:none}
-.no-quick .no-done, .no-quick .no-board-status {margin-top:10px}
-.no-quick .no-manual textarea {margin-top:8px}
-.no-tech summary {min-height:44px;display:flex;align-items:center;cursor:pointer;border-top:1px solid var(--line)}
-.no-doc:not(:has(figure)) {grid-template-columns:minmax(0,1fr)}
-@media(min-width:761px) {
-  .no-doc:not(:has(figure)) > div {max-width:62rem}
-}
-/* A later group of two or more models takes two columns (the pilot keeps the two disputed models in its grid, D-182). */
-@media(min-width:1051px) {
-  .no-group:not(:first-child):has(li:nth-child(2)) {grid-column:span 2}
-  .no-group:not(:first-child):has(li:nth-child(2)) ul {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:1050px) {
-  .no-group:not(:first-child):has(li:nth-child(2)) {grid-column:1/-1}
-  .no-group:not(:first-child):has(li:nth-child(2)) ul {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-/* The finishes (D-183): a small row of samples at the head of the models, which picks the finish the cards show. */
-.no-finishes {border:0;padding:0;margin:26px 0 0;min-width:0}
-.no-finishes legend {padding:0;margin-bottom:10px;font-size:13px;color:var(--sub)}
-.no-finishes legend .no-finish-name {color:var(--ink);margin-left:8px}
-.no-finishes > div {display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:14px 6px;align-items:start;max-width:1160px}
-.no-finishes label {position:relative;display:grid;justify-items:center;row-gap:5px;min-width:0;cursor:pointer}
-.no-finishes[disabled] label {cursor:default}
-.no-finishes input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}
-.no-finishes img, .no-finishes .no-disc {width:32px;height:32px;border-radius:50%;object-fit:cover;outline-offset:2px}
-.no-finishes .no-mark {max-width:100%;font-size:12px;color:var(--sub);text-align:center;line-height:1.3;overflow-wrap:break-word;hyphens:auto}
-.no-finishes .no-all span {display:grid;place-items:center;min-height:32px;padding:0 6px;font-size:12px;border:1px solid var(--line)}
-.no-finishes label:hover img, .no-finishes input:checked ~ img {outline:2px solid var(--ink)}
-.no-finishes input:checked ~ .no-mark {color:var(--ink);font-weight:700}
-.no-finishes .no-all:has(input:checked) span {border-color:var(--ink);font-weight:700}
-.no-finishes label:has(:focus-visible) {outline:2px solid var(--ink);outline-offset:3px}
-/* The page links stand alone between the opener and the models (D-183): no section of their own above them. */
-.no-index {margin-bottom:0}
-.no-index + .no-models {margin-top:0}
+/* What follows brings its own space. */
+.ad-page main.nt .study > .s-section:last-child {margin-bottom:0}

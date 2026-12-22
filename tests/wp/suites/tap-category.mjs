@@ -8,7 +8,6 @@ const cards = (html, panel) => {
   const section = html.match(new RegExp(`<section id="${panel}"[\\s\\S]*?</section>`));
   return section ? [...section[0].matchAll(/<article[\s\S]*?<h3 class="ad-card__name"><a href="[^"]*\/(?:collections|products)\/([^"/]+)\/?"/g)].map((match) => match[1]) : [];
 };
-const choices = (html, name) => Object.fromEntries([...html.matchAll(new RegExp(`name="${name}" value="(\\d+)"><span>([^<]*)<`, "g"))].map((match) => [match[2], match[1]]));
 const uses = (html) => Object.fromEntries([...html.matchAll(/data-use="([^"]+)" data-choice="(\d+)"/g)].map((match) => [match[1], match[2]]));
 
 export default async function tapCategory({ check, wp, importAll, read, write, get, api, tabCounts, lastMetric, manifest, budgets, gzipSync, join, unlinkSync, dir }) {
@@ -51,8 +50,9 @@ export default async function tapCategory({ check, wp, importAll, read, write, g
     const prefix = lang === "en" ? "/en" : "";
     const page = await get(`${prefix}/categories/taps/`);
     check(`${lang}: the counts rise by one collection and two products, with no purge by hand`, JSON.stringify(tabCounts(page.html)) === JSON.stringify([before.collection.length + 1, before.product.length + 2]), String(tabCounts(page.html)));
-    check(`${lang}: the sentence and the description name the new maker`, /<meta name="description" content="[^"]*ZZ Test Tapmaker/.test(page.html) && /ZZ Test Tapmaker<\/a>|ZZ Test Tapmaker[ .,]/.test(page.html));
-    const maker = choices(page.html, "maker")["ZZ Test Tapmaker"];
+    check(`${lang}: the description names the new maker`, /<meta name="description" content="[^"]*ZZ Test Tapmaker/.test(page.html));
+    check(`${lang}: one row of filters, with no second fold and no count (D-217)`, /data-facet="maker"/.test(page.html) && /id="reference"/.test(page.html) && !/id="criteria"|data-filter-count|class="ad-caption"/.test(page.html));
+    const maker = (await api("tap-category", { lang, group: "maker" })).group?.choices.find((choice) => choice.text === "ZZ Test Tapmaker")?.id;
     check(`${lang}: the maker is a choice of the filter`, Boolean(maker));
     const byMaker = await api("tap-category", { lang, views: "collection,product", maker });
     check(`${lang}: the maker gives its collection and its two products`, byMaker.totals?.collection === 1 && byMaker.totals?.product === 2, JSON.stringify(byMaker.totals));
@@ -136,7 +136,7 @@ export default async function tapCategory({ check, wp, importAll, read, write, g
     const gzip = gzipSync(page.html).length;
     check(`${path}: ${Buffer.byteLength(page.html)} B, ${gzip} B gzip, within the budget`, Buffer.byteLength(page.html) <= budgets.html_bytes && gzip <= budgets.html_gzip_bytes);
     check(`${path}: no query reads a whole record, ${metric?.queries} queries in all`, metric !== null && metric.record_queries <= budgets.record_queries && metric.queries <= budgets.queries, JSON.stringify(metric));
-    check(`${path}: no collection option is in the first HTML`, !/<option value="[a-z0-9]/.test(page.html) && (page.html.match(/<option /g) || []).length <= 1);
+    check(`${path}: no filter option is in the first HTML`, !/<option /.test(page.html));
     check(`${path}: at most one batch of each list`, cards(page.html, "collections").length <= budgets.batch && cards(page.html, "products").length <= budgets.batch);
   }
 
@@ -147,7 +147,7 @@ export default async function tapCategory({ check, wp, importAll, read, write, g
   const retired = wp(["afd", "retire", `--dir=${dir}`]);
   check("wp afd retire retires the two and builds the listings", retired.ok && /2 record\(s\) retired/.test(retired.out) && /tap-category: build \d+ published/.test(retired.out), retired.out.slice(-400));
   check("the retired products are gone from the lists, the counts and the search", (await api("tap-category", { lang: "en", views: "product", q: "zzt" })).totals.product === 0 && tabCounts((await get("/categories/taps/")).html)[1] === before.product.length);
-  check("the collection with no product left still shows, counting none", /zz-test-tapmaker-onda[\s\S]*?<li>0 προϊόντα<\/li>/.test((await get("/categories/taps/")).html));
+  check("the collection with no product left still shows", cards((await get("/categories/taps/")).html, "collections").includes("zz-test-tapmaker-onda"));
   check("a retired product's address is redirected", (await get("/products/zz-test-tapmaker-solo/")).status === 301);
   check("wp afd verify passes after the retirement", wp(["afd", "verify", `--dir=${dir}`]).ok);
 

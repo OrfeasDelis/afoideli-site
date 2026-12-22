@@ -53,13 +53,15 @@ export async function checkSelectionFlow(page, prefix) {
   // Past the first eight of its group: its address opens the group.
   await page.goto(prefix + "/collections/fantini-nostromo/?fin=matt-black#fantini-nostromo-5002e010b-4400m111a", { waitUntil: "domcontentloaded" });
   const model = page.locator("#fantini-nostromo-5002e010b-4400m111a");
+  // The card's one code is the chosen finish's, with the built-in part.
+  assert.match(await model.locator(".no-ref").innerText(), / \+ 4400M111A$/);
   await model.locator(".no-save").click();
   const tap = await list();
   assert.match(tap.href, /\?fin=matt-black$/);
   assert.match(tap.name, /4400M111A/);
-  await model.locator(".no-open").click();
-  await page.locator('#quick [name="variant"]').selectOption("chrome");
-  assert.match(await page.locator("#quick .no-quicklink").getAttribute("href"), /\?fin=chrome$/);
+  // The card is one link, to the product in the finish chosen (D-217).
+  assert.match(await model.locator("a").getAttribute("href"), /\?fin=matt-black$/);
+  assert.equal(await model.locator("a").count(), 1);
 
   await page.goto(prefix + "/collections/zucchetti-octo-x/", { waitUntil: "domcontentloaded" });
   const octo = page.locator("#zucchetti-zox5760");

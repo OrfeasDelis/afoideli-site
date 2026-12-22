@@ -1,16 +1,12 @@
 /*
- * The taps category page (docs/design/pages/TAP_CATEGORY.md), loaded on that family's pages only, after the theme's
- * sheets (inc/tap-category.php). It is the approved proposal's sheet, docs/design/proposals/tap-category/proposal.css,
- * with its prefix `tc` written `tcat` and three things taken out: the in-page previews (`.tc-preview`, `.tc-content`,
- * `.tc-links`, `.tc-details`), which stood in for pages the pack could not serve and are not needed where every card
- * opens its own page; and the rule that framed one named collection's photograph, which a record's
- * `media.card.position` now does for any collection. Each is listed for the owner.
+ * The taps category page (docs/design/pages/TAP_CATEGORY.md), loaded on that family's pages only, before the shared
+ * catalogue sheet (inc/tap-category.php): the name, the uses, two views, one row of filters and the cards (D-217).
  */
 
-/* Tap category. The frame, shortlist and assistance band retain the theme styles. */
+/* The frame, the list and the assistance band retain the theme's styles. */
 .site-main:has(> .tcat) { padding-top: var(--space-3); }
 .tcat { font-variant-numeric: tabular-nums; }
-.tcat :is(button, a, input, select, summary, [role=tabpanel]) {
+.tcat :is(button, a, input, [role=tabpanel]) {
   scroll-margin-block: calc(var(--header-h) + var(--space-3));
 }
 .tcat:not(.is-ready) .tcat-js { display: none; }
@@ -18,20 +14,8 @@
 .tcat:not(.is-ready) .tcat-panel h2 { margin-bottom: var(--s-row); }
 .tcat:not(.is-ready) .ad-savebtn { display: none; }
 
-.tcat .crumb { margin: 0; padding: 0; }
-.tcat .crumb a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--size-touch);
-  min-width: var(--size-touch);
-  text-decoration: underline;
-  text-underline-offset: var(--space-1);
-}
 .tcat-intro { display: grid; gap: var(--space-5); margin: var(--space-2) 0 var(--space-6); }
-.tcat-heading h1 { font-weight: var(--weight-regular); }
-.tcat-heading p { max-width: 46ch; margin-top: var(--space-3); text-wrap: pretty; }
-.tcat-heading a { text-decoration-line: underline; text-underline-offset: var(--space-1); text-decoration-thickness: var(--border-hairline); }
-.tcat-heading a:hover { color: var(--color-text-secondary); }
+.tcat-intro h1 { font-weight: var(--weight-regular); }
 /* The uses are words on one line, as the sub-categories of the other category pages (D-212). */
 .tcat-uses { display: flex; gap: var(--space-5); overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: none; }
 .tcat-uses::-webkit-scrollbar { display: none; }
@@ -50,145 +34,95 @@
 }
 .tcat-uses button:is([aria-pressed=true], :hover) { text-decoration: underline; text-decoration-thickness: var(--border-hairline); text-underline-offset: .32em; }
 .tcat-uses button:focus-visible { outline-offset: calc(-1 * var(--border-strong)); }
+
+/* The two views: words, the open one underlined in space it always keeps. */
+.tcat-views { display: flex; align-items: center; gap: var(--space-4); }
 .tcat-views button {
   min-height: var(--size-touch);
-  cursor: pointer;
-  position: relative;
-  padding: 0;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-bottom: var(--border-strong) solid transparent;
   background: none;
-  border: none;
-  transition: color var(--duration-fast) var(--easing-standard);
-}
-
-.tcat-tools, .tcat-views { display: flex; align-items: center; }
-.tcat-tools { border-bottom: var(--border-hairline) solid var(--color-border-subtle); justify-content: space-between; }
-.tcat-views { gap: var(--space-4); }
-.tcat-views button {
-  display: inline-flex;
-  gap: var(--space-1);
-  align-items: baseline;
-  padding-block: var(--space-3);
-  font-size: var(--t-lead);
-  line-height: var(--leading-body);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--display-tracking);
   color: var(--color-text-secondary);
+  font-size: var(--t-lead);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-body);
+  letter-spacing: var(--display-tracking);
+  cursor: pointer;
 }
-.tcat-views [aria-selected=true], .tcat-views button:hover { color: var(--color-text-primary); }
-.tcat-views [aria-selected=true]::after {
+.tcat-views button:is([aria-selected=true], :hover) { color: var(--color-text-primary); }
+.tcat-views [aria-selected=true] { border-bottom-color: var(--color-selected); }
+.tcat .listing-bar [role=tab]::before { content: none; }
+
+/* The filters: one row of equal fields, each with a line of its own; the choices of the open one stand under them. */
+.tcat-filters { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-top: var(--space-3); }
+.tcat-filters :is(button, input) {
+  min-width: 0;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-bottom: var(--border-hairline) solid var(--color-border-control);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: var(--weight-medium);
+}
+.tcat-filters button { flex: 1 1 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); text-align: left; cursor: pointer; }
+.tcat-filters button::after {
   content: "";
-  position: absolute;
-  inset: auto 0 calc(-1 * var(--border-hairline));
-  height: var(--border-strong);
-  background: var(--color-selected);
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.25px 1.25px 0;
+  transform: translateY(-2px) rotate(45deg);
 }
-.tcat #filters { gap: var(--space-2); padding-inline-end: var(--space-2); }
-.tcat #criteria {
-  padding-block: var(--space-5);
-  display: grid;
-  gap: var(--space-4) var(--gap);
-  align-items: end;
-  border-bottom: var(--border-hairline) solid var(--color-border-subtle);
-}
-.tcat-makers { display: grid; grid-template-columns: 1fr 1fr; }
-.tcat .ad-input, .tcat .ad-field { min-width: 0; }
-.tcat #apply { justify-self: start; }
-.tcat-active {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
-}
+.tcat-filters button[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
+.tcat-filters :is(button:hover, [aria-expanded=true], input:focus) { border-bottom-color: var(--ink); }
+.tcat-filters input { flex: 1 1 100%; font-size: 16px; }
+.tcat-filters input::placeholder { color: var(--color-text-secondary); opacity: 1; }
+.tcat #tap-options { padding-block: var(--space-4) var(--space-2); }
+.tcat #tap-options > :is(p, button) { margin: var(--space-2) 0 0; }
+.tcat-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1) var(--space-4); }
+.tcat-options .ad-check { display: flex; align-items: center; gap: var(--space-2); min-width: 0; line-height: var(--leading-body); overflow-wrap: anywhere; }
+.tcat-options .ad-check input { flex: none; }
+.tcat-options .ad-check > span:has(.ad-dot) { display: flex; align-items: center; min-width: 0; }
+.tcat-options .ad-dot { margin-right: var(--space-2); }
+
+.tcat-active { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-3); }
 .tcat .ad-chiprow, .tcat .ad-chip { min-width: 0; overflow-wrap: anywhere; }
 .tcat .ad-chip { border-radius: var(--radius-xs); }
 .tcat .ad-chip::after { content: "×"; }
-.tcat #empty, .tcat #unassigned { margin-block: var(--s-block); }
-.tcat-panel { margin-top: var(--space-4); }
+.tcat :is(#empty, #unassigned) { margin-block: var(--s-block); }
+
+.tcat-panel { margin-top: var(--space-5); }
 .tcat .ad-grid { column-gap: var(--gap-tight); }
-.tcat .ad-card { border: none; padding: 0; }
-.tcat .ad-savebtn { top: var(--space-2); right: var(--space-2); border-color: var(--color-border-control); }
-.tcat .ad-card__name a { display: flex; gap: var(--space-2); justify-content: space-between; align-items: center; }
-.tcat .ad-card--collection .ad-card__name a::before { content: var(--fb-go-mark); order: 1; font-size: var(--t-lead); }
-.tcat .ad-card--model .ad-card__name { font-variant-numeric: tabular-nums; hyphens: none; }
-.tcat .ad-card--model .ad-card__desc { display: block; color: var(--color-text-primary); }
-.tcat .ad-card__body { flex-grow: 1; }
-.tcat .ad-facts { margin-top: 14px; }
-.tcat .ad-card--model .ad-card__body { display: grid; grid-template-rows: auto auto 1fr auto; }
+/* The whole card is its link; a product's «+» stands over it. */
+.tcat .ad-card { position: relative; border: 0; padding: 0; }
+.tcat .ad-card__name a::after { content: ""; position: absolute; inset: 0; }
+.tcat .ad-card__name a:focus-visible { outline: 0; }
+.tcat .ad-card__name a:focus-visible::after { outline: var(--border-strong) solid var(--color-focus-ring); outline-offset: 2px; }
+.tcat .ad-card__media { z-index: 2; pointer-events: none; }
+.tcat .ad-savebtn { top: var(--space-2); right: var(--space-2); pointer-events: auto; }
+.tcat .ad-card--model .ad-card__name { hyphens: none; }
+.tcat .ad-card__body > p { margin: var(--space-1) 0 0; }
+.tcat .ad-card__brand span + span { margin-left: var(--space-2); }
+.tcat-finish { display: flex; align-items: center; gap: var(--space-2); }
+.tcat-finish img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
 .tcat .ad-card--model .ad-media img { padding: 8%; }
+.tcat .ad-media--empty .ad-media__msg { text-align: center; padding-inline: var(--space-1); }
 /* «Περισσότερα» is a link to the next page of its list (D-106); it keeps the design's button, without a link's mark. */
 .tcat .tcat-bottom a.ad-btn::after { content: none; }
-.tcat .tcat-bottom { display: flex; gap: var(--space-4); justify-content: center; align-items: center; margin-top: var(--s-block); }
-.tcat .ad-media--empty .ad-media__msg { text-align: center; padding-inline: var(--space-1); }
+.tcat .tcat-bottom { display: flex; flex-direction: column; gap: var(--space-2); align-items: center; margin-top: var(--s-block); }
 
 @media (min-width: 761px) {
-  .tcat-intro {
-    gap: var(--space-3);
-    margin: var(--space-3) 0 var(--space-4);
-  }
-  .tcat-heading p { margin-top: var(--space-5); }
+  .tcat-intro { gap: var(--space-3); margin: var(--space-3) 0 var(--space-4); }
   .tcat-views { gap: var(--space-8); }
-  .tcat-views button { font-size: var(--t-card); gap: var(--space-2); }
-  .tcat-panel { margin-top: var(--space-6); }
-  .tcat #criteria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tcat-makers { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
-  .tcat #criteria fieldset { grid-column: 1 / -1; }
+  .tcat-views button { font-size: var(--t-card); }
+  .tcat-filters { gap: 0 clamp(20px, 2.8vw, 44px); margin-top: var(--space-2); }
+  .tcat-filters input { flex-basis: 0; font-size: 15px; }
+  .tcat-options { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--space-1) var(--space-6); }
   .tcat .ad-savebtn { top: var(--space-4); right: var(--space-4); }
-  .tcat .ad-card__desc { font-size: var(--text-base); color: var(--color-text-primary); }
 }
-@media (min-width: 1051px) {
-  .tcat #criteria { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-6); }
-  .tcat #criteria fieldset { grid-column: auto; }
-  .tcat .ad-facts { font-size: var(--text-base); }
-}
-
-/* Search only the open group. Long names and their counts stay readable at a phone width. */
-.tcat-quick button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex: 1;
-  gap: var(--space-2);
-  min-height: var(--size-touch);
-  min-width: 0;
-  padding: var(--space-2) var(--space-3);
-  background: none;
-  border: var(--border-hairline) solid var(--color-border-control);
-  cursor: pointer;
-  font-size: var(--text-base);
-}
-.tcat-quick button::after { content: "+"; }
-.tcat-quick button[aria-expanded=true]::after { content: "−"; }
-.tcat .tcat-quick button:is([aria-expanded=true],:has(small:not(:empty))) {
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 var(--border-hairline) var(--ink);
-}
-.tcat #tap-options {
-  padding-block: var(--space-3);
-  border-bottom: var(--border-hairline) solid var(--color-border-subtle);
-}
-.tcat #tap-options .ad-field { max-width: 24rem; margin-bottom: var(--space-2); }
-.tcat #tap-options button { margin-right: var(--space-3); }
-.tcat-options {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
-  gap: var(--space-1) var(--space-6);
-  padding: var(--space-1);
-}
-.tcat-options .ad-check {
-  gap: var(--space-2);
-  line-height: var(--leading-body);
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-.tcat-options .ad-check input { flex: none; }
-.tcat-options .ad-check:has(:checked) { font-weight: var(--weight-semibold); }
-.tcat-options .ad-dot { margin-right: var(--space-2); vertical-align: middle; }
-@media (min-width: 761px) { .tcat-options { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); } }
-.tcat-options small { margin-left: auto; color: var(--color-text-secondary); }
-
-/* D-211: a family keeps its dot, its words and its count on one row. */
-.tcat-options .ad-check small { flex: none; white-space: nowrap; }
-.tcat-options .ad-check > span:has(.ad-dot) { display: flex; align-items: center; min-width: 0; }
-@media (max-width: 760px) { .tcat-options { column-gap: var(--space-4); } }

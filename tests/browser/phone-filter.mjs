@@ -30,8 +30,8 @@ export async function checkFilters(page, prefix) {
   assert.equal(await count.innerText(), total, "Clearing the filter supersedes the older result");
 
   await page.goto(prefix + "/categories/taps/", { waitUntil: "domcontentloaded" });
-  // A phone can open any primary group without going through the secondary filters.
-  for (const key of ["type", "finish"]) {
+  // Every group of filters stands on the page: a phone opens any of them at once.
+  for (const key of ["type", "finish", "maker"]) {
     const trigger = page.locator(`[data-facet="${key}"]`);
     const box = await trigger.boundingBox();
     assert(box && box.width >= 44 && box.height >= 44 && box.x >= 0 && box.x + box.width <= page.viewportSize().width + 1);
@@ -40,19 +40,20 @@ export async function checkFilters(page, prefix) {
     assert.equal(await trigger.getAttribute("aria-expanded"), "true");
   }
   const first = page.locator(".tcat-options .ad-check").first();
-  const expected = await first.locator("small").textContent();
-  const totalProducts = await page.locator("#products").getAttribute("data-total");
-  const waitForTotal = total => page.waitForFunction(n =>
-    document.querySelector("#products .tcat-bottom .ad-caption").textContent.endsWith(" " + n), total);
+  const totalProducts = Number(await page.locator("#products").getAttribute("data-total"));
+  const box = await first.boundingBox();
   await first.tap();
-  await waitForTotal(expected);
+  await page.waitForFunction(n => Number(document.querySelector("#products").dataset.total) < n, totalProducts);
+  assert(Number(await page.locator("#products").getAttribute("data-total")) > 0);
   assert.equal(await page.locator("#by-product").getAttribute("aria-selected"), "true");
-  assert.equal(await page.locator("[data-filter-count]").innerText(), "1");
-  await page.locator("#tap-options [data-done]").tap();
-  await page.locator(".listing-bar .ad-chip").tap();
-  await waitForTotal(totalProducts);
-  assert.equal(await page.locator(".listing-bar .ad-chip").count(), 0);
-  assert.equal(await page.locator("[data-filter-count]").textContent(), "");
+  assert.deepEqual(await first.boundingBox(), box, "A choice does not move under the finger");
+  const chip = page.locator(".tcat-active .ad-chip");
+  assert.equal((await chip.innerText()).trim(), (await first.innerText()).trim());
+  await page.locator('[data-facet="maker"]').tap();
+  assert.equal(await page.locator("#tap-options").isVisible(), false);
+  await chip.tap();
+  await page.waitForFunction(n => Number(document.querySelector("#products").dataset.total) === n, totalProducts);
+  assert.equal(await chip.count(), 0);
 
   // Return the same controls when reversing direction without covering the cards on the way down.
   // Each scroll waits for its scroll event, as a visitor's two movements arrive in different frames: two programmatic
@@ -112,7 +113,9 @@ export async function checkFilters(page, prefix) {
   await page.goto(prefix + "/categories/sanitary/", { waitUntil: "domcontentloaded" });
   await page.locator("#fold-line").tap();
   await page.locator("#options-line .ad-check").first().tap();
-  assert.equal(await page.locator("[data-filter-count]").innerText(), "1");
+  // One removable chip for the choice, no number beside it (D-217); the address keeps the selection.
+  assert.equal(await page.locator(".listing-bar .ad-chip").count(), 1);
+  await page.waitForFunction(() => /[#&]line=/.test(location.hash));
   await page.locator(".listing-bar .ad-chip").tap();
-  assert.equal(await page.locator("[data-filter-count]").textContent(), "");
+  assert.equal(await page.locator(".listing-bar .ad-chip").count(), 0);
 }

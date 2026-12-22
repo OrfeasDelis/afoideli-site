@@ -4,11 +4,11 @@
  * its name and reference, the parts, the specifications and the files are in the HTML the server sends, which also
  * opens on the finish of the address (`?fin=`). This is the approved proposal's script
  * (docs/design/proposals/tap-product/proposal.js) ported to the template's markup:
- *   - the finish chooser: the photograph, its alternative text, the caption, the enlarged view, the external reference,
+ *   - the finish chooser: the photograph, its alternative text, the enlarged view, the external reference,
  *     the address (`?fin=`), the other language's link, the sibling links, the saved item and the request follow it;
  *   - a finish's own photograph, else the product's own picture, else the placeholder: never another finish's photograph;
  *   - the comparison of two finishes, applied only by «Επιλογή»;
- *   - copy the references; enquire about the product in its finish; request several files at once.
+ *   - enquire about the product in its finish; request several files at once.
  * It reads only what the server sent; it names no record and no word of its own: every word it writes is read from the
  * page. Plain script, no library. Nothing throws when a piece of the page is missing.
  */
@@ -34,9 +34,6 @@
   const type = read(one(".tp-type"));
   const general = data.general ? { src: data.general, srcset: data.generalSrcset || "", width: data.generalWidth, height: data.generalHeight, alt: data.generalAlt || "" } : null;
   const save = one(".tp-save");
-  const copy = one(".tp-copy");
-  const manual = one(".tp-manual");
-  const done = one(".tp-copied");
   const warning = one(".tp-alert");
   const view = one(".tp-view");
   const frame = one(".tp-product", view);
@@ -60,7 +57,6 @@
     }),
   );
   let selection = null;
-  let timer;
 
   /** A picture that fails shows the theme's placeholder in its frame. */
   function guard(img) {
@@ -91,7 +87,7 @@
     img.addEventListener("error", update);
     if (img.complete) update();
   }
-  for (const img of all(".tp-product img, .tp-disc img, .tp-shape img, .tp-room img")) guard(img);
+  for (const img of all(".tp-product img, .tp-disc img, .tp-shape img")) guard(img);
 
   /** The picture of a finish: its own photograph, else the product's own picture, else none. */
   const pictureOf = (choice) => (choice === null ? general : choice.photo || general);
@@ -143,14 +139,12 @@
     img.src = picture.src;
   }
 
-  /** The selection's copyable line: «Fantini Nostromo · <type> · <projection> · <finish> · <codes>». */
+  /** The codes of the product in a finish, and the name its request carries. */
   function describe(choice) {
     const code = choice === null ? data.name || "" : choice.code;
     const codes = [code, built].filter(Boolean).join(" + ");
-    const label = choice === null ? codes : [choice.name, codes].filter(Boolean).join(" · ");
-    // The request names the product in its finish as the email does: «Fantini Nostromo 5002E013B+4400M111A · <finish> · <codes>».
-    const chip = [data.chip || "", label].filter(Boolean).join(" · ");
-    return { codes, label, chip, line: [[brand, title].filter(Boolean).join(" "), type, reach, label].filter(Boolean).join(" · ") };
+    // The request names the product in its finish: «Fantini Nostromo 5002E013B+4400M111A, <finish>, <codes>».
+    return { codes, chip: [data.chip || "", choice === null ? "" : choice.name, codes].filter(Boolean).join(", ") };
   }
 
   // ---------------------------------------------------------------------------------------------- the finish
@@ -159,8 +153,8 @@
     const choice = choices.get(id) || null;
     const query = choice === null ? "" : "?" + new URLSearchParams({ fin: id }).toString();
     const href = (data.path || "") + query;
-    const { codes, label, line, chip } = describe(choice);
-    selection = { id, href, label, line, codes, choice, chip };
+    const { codes, chip } = describe(choice);
+    selection = { id, href, codes, choice, chip };
     if (choice !== null) choice.input.checked = true;
     const picture = pictureOf(choice);
     const own = choice !== null && choice.photo !== null;
@@ -170,17 +164,10 @@
       else view.removeAttribute("href");
     }
     if (zoomFrame !== null && one(".tp-lightbox") && one(".tp-lightbox").open) showIn(zoomFrame, picture, id);
-    for (const caption of all(".tp-shown")) {
-      caption.hidden = !choice || !picture;
-      caption.textContent = own ? (data.finishOf || "%s").replace("%s", choice.name) : (choice && picture ? data.modelPhoto || "" : "");
-    }
-    const picked = one(".tp-picked");
-    if (picked !== null && choice !== null) picked.textContent = choice.name;
+    // The note stands only where the picture is not known to show the chosen finish.
+    for (const caption of all(".tp-shown")) caption.hidden = own || choice === null || picture === null;
     if (outer !== null) outer.textContent = choice === null ? data.name || "" : choice.code || data.name || "";
     if (warning !== null && write) warning.hidden = true;
-    if (manual !== null) manual.hidden = true;
-    if (done !== null) done.hidden = true;
-    clearTimeout(timer);
     if (write && choice !== null) {
       const current = new URL(w.location.href);
       current.searchParams.delete("fin");
@@ -189,7 +176,7 @@
       w.history.replaceState(w.history.state, "", current);
     }
     // The finish travels to the sibling links, the collection and the other language, as a selection on those pages.
-    for (const link of all("a[data-model], .fb-footer-lang a[lang]", d)) {
+    for (const link of all("a[data-model], .fh-lang", d)) {
       if (link.getAttribute("aria-current") === "true") continue;
       // A sibling keeps the finish only where its own record lists it.
       const keeps = link.dataset.fins === undefined || link.dataset.fins.split(" ").includes(id);
@@ -202,8 +189,8 @@
         id: (data.modelId || "") + "-" + id,
         href,
         brand,
-        name: title + " · " + codes,
-        sel: [type, reach, choice.name].filter(Boolean).join(" · "),
+        name: title + ", " + codes,
+        sel: [type, reach, choice.name].filter(Boolean).join(", "),
       };
       // The saved list shows the finish's own photograph, else its swatch: never another finish's photograph.
       const image = choice.photo ? choice.photo.src : choice.swatch;
@@ -239,8 +226,6 @@
         if (ref !== null) ref.classList.add("ad-sr");
       } else description.classList.add("ad-sr");
     }
-    const picked = one(".tp-picked");
-    if (picked !== null) picked.hidden = false;
     restore();
     w.addEventListener("popstate", restore);
     w.addEventListener("pageshow", (e) => {
@@ -250,33 +235,6 @@
     selection = { id: "", href: data.path || "", ...describe(null) };
   }
   sheet.classList.add("tp-enhanced");
-  if (copy !== null) copy.hidden = false;
-
-  // ---------------------------------------------------------------------------------------------- copy
-
-  if (copy !== null) {
-    copy.addEventListener("click", async () => {
-      const { line } = selection;
-      if (done !== null) done.hidden = true;
-      if (manual !== null) manual.hidden = true;
-      clearTimeout(timer);
-      try {
-        await w.navigator.clipboard.writeText(line);
-        if (line !== selection.line || done === null) return;
-        done.hidden = false;
-        timer = setTimeout(() => {
-          done.hidden = true;
-        }, 2500);
-      } catch {
-        if (line !== selection.line || manual === null) return;
-        const field = one("textarea", manual);
-        manual.hidden = false;
-        field.value = line;
-        field.focus();
-        field.select();
-      }
-    });
-  }
 
   // ---------------------------------------------------------------------------------------------- the request band
 
@@ -310,36 +268,20 @@
   // ---------------------------------------------------------------------------------------------- the files
 
   const files = all(".tp-files input[type=checkbox]");
-  const toggleAll = one(".tp-all input");
   const request = one(".tp-files-ask");
   const selected = () => files.filter((input) => input.checked);
-  function showCount() {
+  function showRequest() {
     if (request === null) return;
-    const n = selected().length;
-    if (toggleAll !== null) {
-      toggleAll.checked = n === files.length;
-      toggleAll.indeterminate = n > 0 && !toggleAll.checked;
-    }
-    const [plain, counted] = all(":scope > span", request);
-    if (plain) plain.hidden = n > 0;
-    if (counted) {
-      counted.hidden = !n;
-      const number = one("span", counted);
-      if (number !== null) number.textContent = String(n);
-    }
-  }
-  if (toggleAll !== null) {
-    one(".tp-all").hidden = false;
-    toggleAll.addEventListener("change", () => {
-      for (const input of files) input.checked = toggleAll.checked;
-      showCount();
-    });
+    const some = selected().length > 0;
+    const [every, chosen] = all(":scope > span", request);
+    if (every) every.hidden = some;
+    if (chosen) chosen.hidden = !some;
   }
   for (const input of files) {
     input.hidden = false;
-    input.addEventListener("change", showCount);
+    input.addEventListener("change", showRequest);
   }
-  showCount();
+  showRequest();
   if (request !== null) {
     request.addEventListener("click", (e) => {
       if (!plainClick(e)) return;
