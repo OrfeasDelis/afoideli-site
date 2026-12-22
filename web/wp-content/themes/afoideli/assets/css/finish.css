@@ -266,6 +266,12 @@
   [data-afd-look~="heads"] .ad-page main .tcat .listing-quick.tcat-quick > button, [data-afd-look~="heads"] .ad-page main .sanitary .filter-extra > .inline-group > .facet-toggle { flex: none; width: clamp(200px, 19vw, 320px); }
 }
 
+/* makers: the photograph of the makers' list runs to the header and the window's edge */
+@media (min-width: 1051px) {
+  [data-afd-look~="makers"] .ad-page .makers .makers-stage { margin-right: calc(-1 * var(--fx-pad)); margin-top: calc(-1 * var(--s-row)); }
+  [data-afd-look~="makers"] .ad-page .makers .makers-step { right: calc(var(--fx-pad) - 12px); margin: 0; }
+}
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it
