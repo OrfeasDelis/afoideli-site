@@ -80,7 +80,7 @@ add_filter( 'pre_get_document_title', 'afoideli_document_title', 99 );
 /**
  * Whether a page is kept from search engines: every page while the site's stage is not "production"; a page whose record
  * says so (`noindex` in its head: drawn from a record that is not published, D-031); and a catalogue page the pack still
- * draws, which nobody's record vouches for (D-218).
+ * draws, which nobody's record vouches for (D-220).
  *
  * @param array $page afoideli_page().
  * @return bool

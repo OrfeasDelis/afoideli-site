@@ -43,7 +43,7 @@
   const HOME = String(config.home || w.location.origin).replace(/\/+$/u, "");
   const THEME = String(config.theme || "").replace(/\/+$/u, "");
   const MEDIA = String(config.media || "").replace(/\/+$/u, "");
-  /** A picture's address as the records write it, /media/…: the store's origin, or this site's own where it serves the pictures itself (D-218), taken off. */
+  /** A picture's address as the records write it, /media/…: the store's origin, or this site's own where it serves the pictures itself (D-220), taken off. */
   const recordPath = (value) => (value.startsWith(`${MEDIA || w.location.origin}/media/`) ? value.slice((MEDIA || w.location.origin).length) : value);
   const DATA = String(config.data || `${THEME}/data`).replace(/\/+$/u, "");
   const VERSION = String(config.version || "");

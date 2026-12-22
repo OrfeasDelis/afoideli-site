@@ -1,4 +1,4 @@
-// npm run media:server (scripts/media-server.ts, scripts/lib/media/server.ts, D-218): what the server's folder must hold,
+// npm run media:server (scripts/media-server.ts, scripts/lib/media/server.ts, D-220): what the server's folder must hold,
 // what it lacks, and that no address or name can become a command there. The commands themselves are run here in sh, on
 // folders of this computer in place of the server's.
 import { execFileSync } from "node:child_process";

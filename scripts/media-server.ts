@@ -1,4 +1,4 @@
-// npm run media:server: the site's pictures on its own server (D-218). Says what the server's folder media/ lacks of the
+// npm run media:server: the site's pictures on its own server (D-220). Says what the server's folder media/ lacks of the
 // picture list and its smaller widths, and sends it, over ssh. scripts/lib/media/server.ts holds the rules.
 //
 //   npm run media:server -- --to=afoideli:/home/site/public_html/media             a dry run: what the server lacks

@@ -1,4 +1,4 @@
-// The pictures on the site's own server (npm run media:server, scripts/media-server.ts, D-218): what the server's folder
+// The pictures on the site's own server (npm run media:server, scripts/media-server.ts, D-220): what the server's folder
 // media/ must hold, what it lacks, and how the missing files are sent. Git holds the list, never a picture; the pictures
 // go from the computer that made them (or, once, from the old picture store) straight to the server.
 //

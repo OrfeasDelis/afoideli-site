@@ -9,7 +9,7 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
-## D-218 · 2026-12-23 · The pictures live on the site's server, and one setting opens the site to search engines
+## D-220 · 2026-12-23 · The pictures live on the site's server, and one setting opens the site to search engines
 
 **Decided by the owner.** "After all collection data, photos etc need to live on the server." On building the copying of the
 pictures and one setting for search engines: "Yes do it. But also github cant store countless stuff. Of course we scrape in a session,

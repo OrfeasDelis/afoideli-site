@@ -1,5 +1,5 @@
 @echo off
-rem Sends the site's new pictures from this computer straight to the site's own server (D-218). Double-click it after the
+rem Sends the site's new pictures from this computer straight to the site's own server (D-220). Double-click it after the
 rem digest, once the list is committed. Nothing goes through GitHub or Vercel. It needs Node.js 22, version 22.18 or later, the
 rem packages (npm ci installs them), and ssh, which Windows has.
 rem Once, on this computer (docs/runbook.md, "The pictures on the server"): the server's name and key in the file .ssh\config

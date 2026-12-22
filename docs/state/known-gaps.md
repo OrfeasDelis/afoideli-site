@@ -25,7 +25,7 @@ The detail behind "Known gaps in what exists" in [`docs/STATE.md`](../STATE.md),
   by the build's checks on all 148, or by the independent check of 13 December 2026 on five collections. No
   structured-data validator has been reached.
 - Found by the independent check of 13 December 2026 (its numbering):
-  1 and 2, which setting lets a page be indexed and old pages of draft records: settled by D-218.
+  1 and 2, which setting lets a page be indexed and old pages of draft records: settled by D-220.
   3. `/en/collections/<id>-2/`, the English post's own slug without Polylang Pro, answers 200 from WordPress's own
      template, with no `noindex` even on staging, its canonical to itself.
   4. `/collections/Florim-Sensiterre/`, in mixed case, answers 200 from WordPress's own template; its canonical points

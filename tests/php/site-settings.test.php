@@ -1,6 +1,6 @@
 <?php
 /**
- * The two settings a server gives the site (D-218): its stage, which decides whether search engines may list it, and
+ * The two settings a server gives the site (D-220): its stage, which decides whether search engines may list it, and
  * whether it serves the pictures itself.
  */
 

@@ -207,7 +207,7 @@ function afoideli_version() {
  * The site's stage: "production" only where the server says so in words (WP_ENVIRONMENT_TYPE, in wp-config.php or in the
  * server's environment), else "review", which hides every page from search engines. WordPress itself takes a site nobody
  * labelled for production, and so does the import, which then publishes no unapproved record (D-008); here the same
- * silence keeps the site hidden. One setting decides both (D-218); the pack's own `site.stage` is no longer read.
+ * silence keeps the site hidden. One setting decides both (D-220); the pack's own `site.stage` is no longer read.
  *
  * @return string
  */
@@ -218,7 +218,7 @@ function afoideli_stage() {
 
 /**
  * The picture store's origin, with no trailing slash, or "" when the site serves the pictures itself, from the folder
- * media/ beside wp-load.php: `define( 'AFD_MEDIA_LOCAL', true );` in the server's wp-config.php (D-218). Their addresses
+ * media/ beside wp-load.php: `define( 'AFD_MEDIA_LOCAL', true );` in the server's wp-config.php (D-220). Their addresses
  * are then the records' own paths, /media/….
  *
  * @return string

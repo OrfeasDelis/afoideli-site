@@ -175,7 +175,7 @@ function afoideli_render( $html ) {
 }
 
 /**
- * A head's picture addresses with the site's own address before them, where the site serves the pictures itself (D-218):
+ * A head's picture addresses with the site's own address before them, where the site serves the pictures itself (D-220):
  * a search engine or a message preview reads them without the page. One address, or a srcset's list.
  *
  * @param string $value A path /media/…, a srcset of them, or anything else, which is returned as it is.

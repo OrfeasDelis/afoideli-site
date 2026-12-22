@@ -4,7 +4,7 @@
   "state": "locked",
   "version": 27,
   "lockedOn": "2026-12-18",
-  "decision": "D-218",
+  "decision": "D-220",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -85,7 +85,7 @@
     "web/wp-content/themes/afoideli/views/frame-footer.php": "34c5dd34d31b73102d4370750882f768704184f2695fddaa0fa485a1400c6889",
     "web/wp-content/themes/afoideli/inc/frame.php": "99e612622ce40e4893380c89b8d2577a391e05d70d8d08c80d03d8b2b18a98db",
     "web/wp-content/themes/afoideli/assets/css/menu.css": "ad924dc08d831093460169d9c84a8a1416cc9590258b20e84a92d7e71ed1006d",
-    "web/wp-content/themes/afoideli/assets/js/core.js": "207bfefbd79da940c91abd7b10dedbdcc45fd8d7c2f513fa54209e95057bb2f5",
+    "web/wp-content/themes/afoideli/assets/js/core.js": "c8d4c5ecb301200aec20025f4f7b509b9c558a81634552e9a3f7c7ade5a39ce0",
     "web/wp-content/plugins/afoideli-core/inc/frame.php": "6577a0baa40b496540c6858f95be9958cd8f133fe2795f9390988f1946de3a49",
     "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "19c926a2b805ac2c380683aae58e5ef904fc6df7be4f40729669e2ea2cf2e25c",
     "web/wp-content/themes/afoideli/views/home.php": "3708104cbccc765c318fd60a37229fc492910376009d7548c8fcbb1bb869d274",
@@ -93,7 +93,7 @@
     "web/wp-content/themes/afoideli/assets/css/home.css": "51e863d5d32d62f92749f034a8a9a33915139d07bf5dd0ee7f5583d89544ecd6",
     "web/wp-content/themes/afoideli/assets/js/home.js": "7e2099d2205c7cdd3703818755f39931b1cca72b671297a03b9f01cbd030fafc",
     "web/wp-content/themes/afoideli/assets/css/catalogue.css": "0500b63c00d02a5910a1232e3bd2035ea172a076cf8a36d16da440dba491e0bb",
-    "web/wp-content/themes/afoideli/inc/pack.php": "1e1aed8783a7540ea70fe38df1253a1a569e753957ddfc1323d773b5bd01b1b7",
+    "web/wp-content/themes/afoideli/inc/pack.php": "3fe24b2a224ccc71acbcfdd94637e88a93c33e7af890079615dd9134663252ea",
     "web/wp-content/themes/afoideli/inc/enqueue.php": "59d2f8493bd16c7a04a5b8aab1665fc62b34858c5d810fa3e664b8947831e7e1",
     "web/wp-content/themes/afoideli/inc/finish.php": "a5b41e7c3ea25d2127d0a52a72b3336370db3796cd0e8edc9cad030e9c793c16",
     "web/wp-content/themes/afoideli/assets/css/finish.css": "c7d67d377c4baf734e9a4437aaed2afdedd3293d88968bca672fe73ee45b9e1a",
@@ -274,7 +274,7 @@
     {
       "version": 27,
       "date": "2026-12-23",
-      "decision": "D-218",
+      "decision": "D-220",
       "note": "The site may serve its pictures itself; its stage is the server's"
     }
   ]

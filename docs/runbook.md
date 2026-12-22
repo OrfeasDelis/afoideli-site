@@ -115,7 +115,7 @@ a Mac.
 **Run on 23 December 2026** against a test ssh server on one Linux machine: all 18,639 files, 1.2 GB, fetched from the Vercel store and
 sent in 9 minutes, after a run stopped half-way. **Not run on a host, nor on Windows.**
 
-GitHub holds records and the list of the pictures, never a picture (D-218). The pictures live on the server in `media/`,
+GitHub holds records and the list of the pictures, never a picture (D-220). The pictures live on the server in `media/`,
 beside `wp-load.php`. The server needs `sh`, `tar`, `find` and `sha256sum` (every Linux host has them) and about 0.25 MB of disk a picture,
 its smaller widths included.
 
@@ -148,7 +148,7 @@ has them.
 
 ## Opening the site to search engines
 
-In the server's `wp-config.php`: `define( 'WP_ENVIRONMENT_TYPE', 'production' );` (D-218). Then `wp afd import`. At production only
+In the server's `wp-config.php`: `define( 'WP_ENVIRONMENT_TYPE', 'production' );` (D-220). Then `wp afd import`. At production only
 records whose status is `published` are pages. **On 23 December 2026 all 1,054 records are still `review`**: switched today, the
 site would have no catalogue. Approving them is the owner's step before launch.
 
