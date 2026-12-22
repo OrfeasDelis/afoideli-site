@@ -9,6 +9,15 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-213 · 2026-12-22 · The compacted site is merged, and the bathroom furniture category is locked
+
+**Decided by the owner.** He merged #132 («132 merged»), which held #129 as well. The shared look (D-208), the compacting
+(D-211) and the taps corrections (D-212) are the site. The points those entries list as awaiting him stand as built with
+this merge and stay his to change.
+
+The bathroom furniture category page is locked as it stands (`docs/locks/furniture-category.md`, D-017). The entries
+themselves are not edited; this one is what changed for them.
+
 ## D-212 · 2026-12-22 · Taps: the uses are words, and a collection shows its finishes by name
 
 **Asked by the owner**, on the photographs of D-211. He crossed out the pictures of the uses on the taps page and wrote:

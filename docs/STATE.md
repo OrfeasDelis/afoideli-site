@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-22, night Athens time, on the branch `compact-site-pass`, by the session that wrote it: **the site is compacted, for the owner's review** (D-211), in one pull request that also holds the shared look of #129 (D-208): merging it brings both. Tile collections are configured by choices beside one fixed picture, with the codes under a fold; tile products live in their collection only; the category filters offer general families; the menu goes by place; the bathroom furniture category is drawn from the records (`docs/locks/furniture-category.md`, a draft to pin after his merge). On his first remarks (D-212) the taps page offers its uses as words, and a tap collection and product name each finish in its maker's own words, in both languages. He approved the result on 22 December and asked for the pull request (#132) to be made final. Ran on one machine: `npm run check`, `npm run test:wp` on MariaDB (every suite), and every file of `tests/browser/` in Chrome without a window at 320 to 1440 px. Not run: a phone, Safari, Firefox, touch by finger, a screen reader, `tests/v2/`, `npm run test:wp` in one run after the last change to the tap and sanitary cards (their suites were run again, with the tap collection's and product's), a host. Next: his answer on the photographs and the preview; the mirrors page and the other categories with no built family are still the pack's; `npm run colours` after any new pictures. `main` was merged in at `6c72fa2`. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-22 at 14:20 Athens time, on the branch `lock-furniture-category`, by the session that wrote it: **the owner merged #132** (D-213): the shared look (D-208), the compacting (D-211) and the taps corrections (D-212) are on `main` at `e9c0912`. The bathroom furniture category is locked with this pull request; no page changes. Ran: `npm run check`. Not run: anything in WordPress, since no code changes; and still, from the work before: a phone, Safari, Firefox, a screen reader, a host. Next: his remarks after using the site on his phone; the mirrors page and the other categories with no built family are still the pack's; `npm run colours` after any new pictures. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
@@ -35,7 +35,7 @@ on (D-210).
 
 ## In progress
 
-One lock is a draft: `furniture-category`, to pin after the owner merges `compact-site-pass` (D-211). What is being built is in the open pull requests on GitHub, not here: look at them first.
+No lock is a draft. What is being built is in the open pull requests on GitHub, not here: look at them first.
 
 - **v2 is on `main`** (#97). Work starts from `main`; `release/v2` is finished. Its rollback is in `docs/v1-archive.md`.
 - **Redesigned in v2 and locked:** the frame, home, brand pages, Moodboards, tile collection (D-181), tap collection
@@ -43,7 +43,7 @@ One lock is a draft: `furniture-category`, to pin after the owner merges `compac
   radiator (D-202 to D-206).
 - **Locked, still with a v1 body in the v2 frame:** the tile product sheet, the tap product and category, and the
   sanitary category, collection and product.
-- **Built from the records, awaiting his merge:** the bathroom furniture category, on the sanitary template (D-211).
+- **Built from the records and locked:** the bathroom furniture category, on the sanitary template (D-211, D-213).
 - **Not built:** the furniture collection and product, the wall panel families and the rest of `docs/design/CATEGORIES_PLAN.md`; the pack or
   a plain post draws them.
 
