@@ -327,6 +327,14 @@
 [data-afd-look~="doors"] .ad-page .po-doors:not(:has(.po-detail img)) .po-detail { display: none; }
 [data-afd-look~="doors"] .ad-page .po-doors:not(:has(.po-detail img)) .po-door { padding-top: 14px; border-top: 1px solid var(--line); }
 
+/* room: a category with one collection opens on its room: the photograph from the window's edge, its name at its foot */
+@media (min-width: 1051px) {
+  [data-afd-look~="room"] .ad-page main.cc:has(.cc-sets--one) .td-intro { border-bottom: 0; }
+  [data-afd-look~="room"] .ad-page main.cc .cc-sets--one { margin-top: clamp(18px, 1.8vw, 32px); margin-left: calc(-1 * var(--fx-pad)); }
+  [data-afd-look~="room"] .ad-page main.cc .cc-sets--one .td-card { grid-template-columns: minmax(0, 8.4fr) minmax(0, 4fr); gap: clamp(28px, 3vw, 60px); }
+  [data-afd-look~="room"] .ad-page main.cc .cc-sets--one .td-picture { aspect-ratio: 1.5; }
+}
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it
