@@ -3,7 +3,7 @@
 This family draws the bathroom furniture category, in Greek and in English, from the records. It uses the sanitary
 category's template unchanged (`sanitary-category.md`) with a mapping of its own. It has no proposal: the owner asked for
 general furniture types in the filters (D-211), and the page they stood on was the old frozen one, drawn from no record.
-It stays a draft until he merges it.
+He merged it with #132 (D-213).
 
 | Item | Entry |
 | --- | --- |
@@ -11,7 +11,7 @@ It stays a draft until he merges it.
 | Records | None of its own (`records: null`, D-062): it lists the collections whose `category` is `furniture` with their products, and the washbasins with a cabinet of the sanitary collections, which are on both pages (D-113) |
 | Pilot | The category as it stands on 22 December 2026 |
 | Specification | None. "Compacting (D-211)" of `docs/design/pages/SANITARY_CATEGORY.md` and the rest of that document |
-| Approved | Awaiting the owner (D-211) |
+| Approved | By the owner's merge of #132 on 22 December 2026 (D-213) |
 
 ## 1. What to collect
 

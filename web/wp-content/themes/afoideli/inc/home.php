@@ -327,7 +327,7 @@ function afoideli_home_page( $lang ) {
 		);
 		if ( '' !== $first['srcset'] ) {
 			$hero['imagesrcset'] = $first['srcset'];
-			$hero['imagesizes']  = '100vw';
+			$hero['imagesizes']  = 'max(100vw, 160vh)';
 		}
 		$preload[] = $hero;
 	}

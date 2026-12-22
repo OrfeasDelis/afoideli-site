@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 23,
+  "version": 24,
   "lockedOn": "2026-12-18",
-  "decision": "D-212",
+  "decision": "D-214",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -23,6 +23,9 @@
       "web/wp-content/themes/afoideli/assets/css/catalogue.css",
       "web/wp-content/themes/afoideli/inc/pack.php",
       "web/wp-content/themes/afoideli/inc/enqueue.php",
+      "web/wp-content/themes/afoideli/inc/finish.php",
+      "web/wp-content/themes/afoideli/assets/css/finish.css",
+      "web/wp-content/themes/afoideli/assets/js/finish.js",
       "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js",
       "web/wp-content/plugins/afoideli-core/inc/listing/values.php",
       "web/wp-content/plugins/afoideli-core/inc/listing/groups.php",
@@ -76,8 +79,8 @@
     ]
   },
   "pins": {
-    "docs/locks/frame.md": "59b2a4773a3f8faccfdd7facedfc2d3b47c8f7000e395a3db47cec340de28077",
-    "docs/design/pages/FRAME.md": "2ca68dcc010c3a938b653d752c8072441ba74e0611fc7946a60bdcf6c2140979",
+    "docs/locks/frame.md": "b853ae6c711ce7fa40b126d1652188c1adaf24625b42b9f83caa9a3dc55cf488",
+    "docs/design/pages/FRAME.md": "e68b629dc70afacffbfbbb03c9678bf239ef54b601a5389d4712482beaf318d7",
     "web/wp-content/themes/afoideli/views/frame-header.php": "db6234965b2fa947f71b8a5f809ae0d0e0b8d5fbabd40ba7d883be1e72a8f736",
     "web/wp-content/themes/afoideli/views/frame-footer.php": "34c5dd34d31b73102d4370750882f768704184f2695fddaa0fa485a1400c6889",
     "web/wp-content/themes/afoideli/inc/frame.php": "99e612622ce40e4893380c89b8d2577a391e05d70d8d08c80d03d8b2b18a98db",
@@ -85,13 +88,16 @@
     "web/wp-content/themes/afoideli/assets/js/core.js": "f9b2df0046978f86f6c126e9a75a4e2219b32067fd31ce8916ba1f366261dcd6",
     "web/wp-content/plugins/afoideli-core/inc/frame.php": "6577a0baa40b496540c6858f95be9958cd8f133fe2795f9390988f1946de3a49",
     "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "19c926a2b805ac2c380683aae58e5ef904fc6df7be4f40729669e2ea2cf2e25c",
-    "web/wp-content/themes/afoideli/views/home.php": "fe31c4a7dd5a5c9abab767846f7c6d2c44dde981a8f60da38f1df556c18738b9",
-    "web/wp-content/themes/afoideli/inc/home.php": "4c3dbf775b4329790f14e515b3b84c2bd075ab26bbecf22d9d60e11d8c1eed64",
+    "web/wp-content/themes/afoideli/views/home.php": "3708104cbccc765c318fd60a37229fc492910376009d7548c8fcbb1bb869d274",
+    "web/wp-content/themes/afoideli/inc/home.php": "6c3b994ab3cda1c5d66a5768fb47f36e8ef0f5c6c908568c5d429679b6505179",
     "web/wp-content/themes/afoideli/assets/css/home.css": "51e863d5d32d62f92749f034a8a9a33915139d07bf5dd0ee7f5583d89544ecd6",
     "web/wp-content/themes/afoideli/assets/js/home.js": "7e2099d2205c7cdd3703818755f39931b1cca72b671297a03b9f01cbd030fafc",
     "web/wp-content/themes/afoideli/assets/css/catalogue.css": "0500b63c00d02a5910a1232e3bd2035ea172a076cf8a36d16da440dba491e0bb",
     "web/wp-content/themes/afoideli/inc/pack.php": "04c21e158c5a5f81992f29d5bad196dcce4495e594265d8efb97e7caa903f26f",
     "web/wp-content/themes/afoideli/inc/enqueue.php": "59d2f8493bd16c7a04a5b8aab1665fc62b34858c5d810fa3e664b8947831e7e1",
+    "web/wp-content/themes/afoideli/inc/finish.php": "a5b41e7c3ea25d2127d0a52a72b3336370db3796cd0e8edc9cad030e9c793c16",
+    "web/wp-content/themes/afoideli/assets/css/finish.css": "1b1d941e20d57cdb734ae1d01b462cee6eb2e08e833ba1a56d3c9f2564351e17",
+    "web/wp-content/themes/afoideli/assets/js/finish.js": "8305dc9aef34ea450c097b1827422b648571f595882a3eae63b0a9bd3b048df8",
     "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "e5dc77d0b79e519f688340d6d3db28dcd0e98267c7a63353a13c9bae4ee0207b",
     "web/wp-content/plugins/afoideli-core/inc/listing/values.php": "097c8660981f258857b8e2c7c7215af9c398d2163fab124b94895946fd2f07b3",
     "web/wp-content/plugins/afoideli-core/inc/listing/groups.php": "d0bc2ff1a151b51c8c309a4a446c11c3b51541623844e494899cd26446a7e986",
@@ -246,6 +252,12 @@
       "date": "2026-12-22",
       "decision": "D-212",
       "note": "styles of the taps page's former picture strip removed"
+    },
+    {
+      "version": 24,
+      "date": "2026-12-22",
+      "decision": "D-214",
+      "note": "the finish and motion layer over every page; Home's opening photograph asks for a window-tall frame's width"
     }
   ]
 }

@@ -9,6 +9,42 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-214 · 2026-12-22 · One finish and one motion over every page
+
+**Decided by the owner.** He asked: "can you make visuals & animations look better overall in the website? Prepare me a
+draft preview of everything to review and fine tune." That is his request to restyle built pages in a build session, as in
+D-208. On the draft, 23 pages with a switch for each part, he wrote: "Looks amazing, lets make the pr compelete". The parts
+that were on in the draft are the site; the two that were off are not built.
+
+1. **One layer, loaded last:** `inc/finish.php`, `assets/css/finish.css`, `assets/js/finish.js`. The constant
+   `AFOIDELI_FINISH` lists the parts, one word each, printed on `<html data-afd-look>`. Taking a word out returns that part
+   to what it was. No text, record, control, address or structured data changes, and no family's own sheet. The pace of all
+   motion is one number (`--mv`), and the size of the page titles another (`--fin-title`).
+2. **The look:** every page keeps the header's margin (`edges`); one title and one trail (`titles`); a category's
+   choices on a line, not in boxes (`filters`); Contact and Showrooms do not end on the showrooms again, and the Showrooms
+   page sets each one's facts side by side (`rooms`); the footer's products stand in columns (`footer`).
+3. **The motion has one idea: a picture is laid, as a slab is,** behind a straight edge. The photograph tapped becomes the
+   next page's opener (`pages`, view transitions, none where the browser lacks them); Home's rooms and each page's opener
+   (`open`); a new colour, finish or gallery picture over the last (`lay`); photographs below the first screen, once
+   (`photos`); cards, links and buttons (`hover`); the menu and folds (`folds`).
+4. **Offered and left out:** collection cards at 4:5 on the category pages, and photographs that move in their frames while
+   the page scrolls.
+5. **A rule changes with it** (`docs/rules/design.md`, "Detail and motion"): photographs may be laid as they come into
+   view. He was told that keeping this part changes the rule. Parallax and autoplay stay excluded, and under reduced
+   motion nothing here moves.
+6. **Home's opening photograph is sharp on phones:** it is shown as tall as the window, so it asks for
+   `max(100vw, 160vh)` instead of the window's width.
+7. **The layer is locked with the frame,** which is on every page: its three files joined `docs/locks/frame.json`.
+
+## D-213 · 2026-12-22 · The compacted site is merged, and the bathroom furniture category is locked
+
+**Decided by the owner.** He merged #132 («132 merged»), which held #129 as well. The shared look (D-208), the compacting
+(D-211) and the taps corrections (D-212) are the site. The points those entries list as awaiting him stand as built with
+this merge and stay his to change.
+
+The bathroom furniture category page is locked as it stands (`docs/locks/furniture-category.md`, D-017). The entries
+themselves are not edited; this one is what changed for them.
+
 ## D-212 · 2026-12-22 · Taps: the uses are words, and a collection shows its finishes by name
 
 **Asked by the owner**, on the photographs of D-211. He crossed out the pictures of the uses on the taps page and wrote:

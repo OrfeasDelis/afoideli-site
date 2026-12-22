@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 $afoideli_frame = afoideli_frame();
 ?><!DOCTYPE html>
-<html lang="<?php echo esc_attr( afoideli_lang() ); ?>" class="<?php echo esc_attr( afoideli_html_class() ); ?>">
+<html lang="<?php echo esc_attr( afoideli_lang() ); ?>" class="<?php echo esc_attr( afoideli_html_class() ); ?>"<?php echo afoideli_finish_attribute(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the function. ?>>
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">

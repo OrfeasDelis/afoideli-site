@@ -57,6 +57,11 @@ real number for a category's rows").
 
 ## 2. How the page is laid out
 
+**The finish and the motion (D-214).** One layer over every page: `inc/finish.php`, `assets/css/finish.css` and
+`assets/js/finish.js`, pinned here because it is on every page. "The finish and the motion (D-214)" of
+`docs/design/pages/FRAME.md` holds the rules, and governs any differences below. Where it differs from another family's
+lock on margins, titles, trails, filters or motion, it holds there too.
+
 **Compacting (D-211).** The menu stands in three parts by place; the brand ribbon has no pause button; the shared families of the filters
 (`inc/listing/groups.php`) are pinned here. "Compacting (D-211)" of `docs/design/pages/FRAME.md` holds the
 rules, and governs any differences below.
@@ -189,6 +194,7 @@ The `editorial` page type's budgets. The frame adds no query to a page that has 
 | `tests/wp/playground.sh` | On WordPress with SQLite, the first SensiTerre import and a forced rebuild publish the collection and products in Greek and English (D-127). |
 | `tests/wp/suites/frame.mjs` | The frame on a pack page, a WordPress page, a family's page and the home, in both languages: the v2 header, the menu's dialog (featured categories in order, every category reachable, the looks at their pages, the side links, no `#` route), the footer's showrooms from their records; the menu's data; a category added to the taxonomy appears after an import, under «More categories»; verify fails while the frame is out of date |
 | `tests/content/frame-navigation.test.ts` | `navigation.json`'s `frame` and the rule that holds its ids |
+| `tests/browser/finish.mjs` (by hand, on an imported site) | The layer: every photograph is laid after a scroll; a changed colour and a gallery leave no copy of the old picture; the opener's name stands once; the photograph tapped leads to the opener; under reduced motion and without script nothing waits |
 | `tests/wp/suites/home.mjs` | The home in both languages (D-136): the slides of `home.worlds` in order, «Είδη Υγιεινής» first, one shown and the rest inert; the featured families and «More categories» reaching every category; no spaces and no «Τι κάνουμε»; the ribbon of every brand in the owner's order with its inert copy and pause; the counts; the showrooms in the footer only; the first slide's photograph fetched first in several widths and preloaded so; each head tag once; a changed order of slides and brands and a family without a picture show after an import |
 | `tests/content/home-navigation.test.ts` | `navigation.json`'s `home`, its pictures under `public/` and its words in the messages |
 | `tests/content/theme-pictures.test.ts` | The opener's widths and `assets/pictures.json` are what `scripts/theme-pictures.mjs` writes |

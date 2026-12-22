@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-22, night Athens time, on the branch `compact-site-pass`, by the session that wrote it: **the site is compacted, for the owner's review** (D-211), in one pull request that also holds the shared look of #129 (D-208): merging it brings both. Tile collections are configured by choices beside one fixed picture, with the codes under a fold; tile products live in their collection only; the category filters offer general families; the menu goes by place; the bathroom furniture category is drawn from the records (`docs/locks/furniture-category.md`, a draft to pin after his merge). On his first remarks (D-212) the taps page offers its uses as words, and a tap collection and product name each finish in its maker's own words, in both languages. He approved the result on 22 December and asked for the pull request (#132) to be made final. Ran on one machine: `npm run check`, `npm run test:wp` on MariaDB (every suite), and every file of `tests/browser/` in Chrome without a window at 320 to 1440 px. Not run: a phone, Safari, Firefox, touch by finger, a screen reader, `tests/v2/`, `npm run test:wp` in one run after the last change to the tap and sanitary cards (their suites were run again, with the tap collection's and product's), a host. Next: his answer on the photographs and the preview; the mirrors page and the other categories with no built family are still the pack's; `npm run colours` after any new pictures. `main` was merged in at `6c72fa2`. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-22, evening Athens time, on the branch `finish-and-motion`, by the session that wrote it: **one finish and one motion over every page** (D-214), approved by the owner on a draft of 23 pages, wait for his merge in #134. It is one layer, `inc/finish.php` with `finish.css` and `finish.js`, pinned in the frame's lock; `docs/design/pages/FRAME.md`, "The finish and the motion (D-214)", holds its rules. The branch holds #133 (D-213) too, so either can be merged first. Ran on one machine, on the whole catalogue on SQLite: `npm run check`; every file of `tests/browser/`, all passing but `hierarchy.mjs`, which fails the same way on `main` (it expects no `.sp-desc` on an Itaca basin); `scripts/perf/measure.mjs` on nine pages, all within budget; LCP and layout shift beside `main` on seven pages at two widths, no worse; the pages by eye in Greek and English at 390 and 1440 px. `npm run test:wp` runs in the pull request's checks. Not run: a phone, Safari, Firefox, touch by finger, a screen reader, a host. Noticed, not touched: Contact's layout shift is 0.64 on a phone and 0.36 on a wide screen, on `main` as well. Next: his remarks after using the site on his phone; the mirrors page and the other categories with no built family are still the pack's; `npm run colours` after any new pictures. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
@@ -35,7 +35,7 @@ on (D-210).
 
 ## In progress
 
-One lock is a draft: `furniture-category`, to pin after the owner merges `compact-site-pass` (D-211). What is being built is in the open pull requests on GitHub, not here: look at them first.
+No lock is a draft. What is being built is in the open pull requests on GitHub, not here: look at them first.
 
 - **v2 is on `main`** (#97). Work starts from `main`; `release/v2` is finished. Its rollback is in `docs/v1-archive.md`.
 - **Redesigned in v2 and locked:** the frame, home, brand pages, Moodboards, tile collection (D-181), tap collection
@@ -43,7 +43,7 @@ One lock is a draft: `furniture-category`, to pin after the owner merges `compac
   radiator (D-202 to D-206).
 - **Locked, still with a v1 body in the v2 frame:** the tile product sheet, the tap product and category, and the
   sanitary category, collection and product.
-- **Built from the records, awaiting his merge:** the bathroom furniture category, on the sanitary template (D-211).
+- **Built from the records and locked:** the bathroom furniture category, on the sanitary template (D-211, D-213).
 - **Not built:** the furniture collection and product, the wall panel families and the rest of `docs/design/CATEGORIES_PLAN.md`; the pack or
   a plain post draws them.
 
@@ -68,6 +68,9 @@ One lock is a draft: `furniture-category`, to pin after the owner merges `compac
   not: twelve English collection addresses of families not built yet redirecting to the Greek page, and English
   duplicate addresses ending in `-2`. Both are to be checked again on a site with the Pro licence.
 
+- **The finish layer is over every page** (D-214): a family built or redesigned later adds its opener to the list in `finish.css` (`afd-photo`,
+  once on a page) and its picture frames to `FRAMES`, `SLIDES` or `PHOTOS` in `finish.js`. To see a page without the
+  layer, empty `AFOIDELI_FINISH`. `tests/browser/finish.mjs` holds it.
 - **A family is written on the base** (D-115): `docs/architecture.md`, "How a family is built". The base is pinned by
   the tile collection's lock, so a change to `inc/family.php` needs that lock pinned again. Ten one-line aliases of
   earlier names (`afoideli_tc_*`) at its end are called by nothing and can go with the next change to the base.

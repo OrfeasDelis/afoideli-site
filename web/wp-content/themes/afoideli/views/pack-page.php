@@ -15,7 +15,7 @@ if ( null === $afoideli_record ) {
 }
 afoideli_prepare_pack_head();
 ?><!DOCTYPE html>
-<html lang="<?php echo esc_attr( $afoideli_record['lang'] ); ?>" class="<?php echo esc_attr( afoideli_html_class() ); ?>">
+<html lang="<?php echo esc_attr( $afoideli_record['lang'] ); ?>" class="<?php echo esc_attr( afoideli_html_class() ); ?>"<?php echo afoideli_finish_attribute(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the function. ?>>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

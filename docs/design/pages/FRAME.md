@@ -1,5 +1,22 @@
 # The frame
 
+## The finish and the motion (D-214)
+
+One layer over every page, loaded after the families' sheets: `inc/finish.php` holds the list of its parts,
+`assets/css/finish.css` and `assets/js/finish.js` draw them. It changes how a page looks and moves and nothing it holds.
+
+- **Look.** Every page keeps the header's margin; one title and one trail; a category's choices stand on a line; Contact and
+  Showrooms do not end on the showrooms; the footer's products stand in columns.
+- **Motion.** A picture is laid behind a straight edge, over what was there. The old picture stays until the new one is
+  loaded, so a frame is never bare. A photograph below the first screen is laid once, when it is loaded and in view.
+- **Page to page.** The photograph a visitor taps is named `afd-photo`, as the next page's opener is: a family's opener needs
+  its selector in the list in `finish.css`, and the name may stand once on a page.
+- **A new family** joins by its frames' selectors: `FRAMES`, `SLIDES` and `PHOTOS` in `finish.js`. Without them its pages work
+  and its pictures change as before.
+- **Without script** every photograph is in place. **Under reduced motion** nothing moves and nothing waits.
+
+This section governs where the ones below differ.
+
 ## Compacting (D-211)
 
 **The menu goes by place.** Its categories stand in three parts, «Δάπεδα και τοίχοι», «Μπάνιο», «Κουζίνα και εξωτερικός χώρος»

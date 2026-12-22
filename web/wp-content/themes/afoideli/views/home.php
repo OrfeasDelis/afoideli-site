@@ -60,7 +60,7 @@ foreach ( $afoideli_home_slides as $afoideli_home_i => $afoideli_home_slide ) {
 	$afoideli_home_first = 0 === $afoideli_home_i;
 	$afoideli_home_html .= '<article class="hv-slide" id="home-slide-' . (int) $afoideli_home_i . '" aria-roledescription="slide" aria-label="' . (int) ( $afoideli_home_i + 1 ) . ' / ' . (int) $afoideli_home_count . '"'
 		. ( $afoideli_home_first ? ' data-active="true"' : ' data-active="false" aria-hidden="true" inert' ) . '>'
-		. '<div class="hv-scene">' . $afoideli_home_img( $afoideli_home_slide['picture'], 'hv-scene__img', '100vw', $afoideli_home_first ? 'first' : 'later' ) . '</div>'
+		. '<div class="hv-scene">' . $afoideli_home_img( $afoideli_home_slide['picture'], 'hv-scene__img', 'max(100vw, 160vh)', $afoideli_home_first ? 'first' : 'later' ) . '</div>'
 		. '<div class="hv-feature"><h2>' . $afoideli_home_t( $afoideli_home_slide['label'] ) . '</h2>'
 		. '<a class="hv-link hv-link--light" href="' . afoideli_home_href( $afoideli_home_slide['href'] ) . '">' . $afoideli_home_t( $afoideli_home_w( 'site.nav.seeCategory' ) ) . '</a></div></article>';
 }
