@@ -47,11 +47,14 @@ add_action( 'wp_enqueue_scripts', 'afoideli_finish_enqueue', 40 );
 
 /**
  * The page's word that it takes part in the move from page to page. It stands in the page: a browser asks for it before
- * the first drawing, and read from the sheet it came too late now and then.
+ * the first drawing, and read from the sheet it came too late now and then. A visitor who comes from another page of the
+ * site also keeps that page on the screen until this one's opener is read, so that the photograph has somewhere to land; a
+ * first visit waits for nothing.
  */
 function afoideli_finish_move() {
 	if ( afoideli_pack_ready() && in_array( 'pages', explode( ' ', AFOIDELI_FINISH ), true ) ) {
 		echo "<style>@view-transition{navigation:auto}</style>\n";
+		echo "<script>if(self.navigation?.activation?.from?.url&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const l=document.createElement('link');l.rel='expect';l.href='#main';l.blocking='render';document.head.append(l)}</script>\n";
 	}
 }
 add_action( 'wp_head', 'afoideli_finish_move', 1 );
