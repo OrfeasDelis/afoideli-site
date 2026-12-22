@@ -368,7 +368,7 @@
 .ad-page main:is(.ps, .tp, .sp) { --card-media-bg: var(--paper2); }
 .ad-page :is(.ps-stage .ps-open, .tp-studio .tp-view, .sp-shot, .ps-shot) { container-type: size; }
 .ad-page :is(.ps-stage.is-cut .ps-open .ps-piece > img, .tp-studio.is-cut .tp-view .tp-product > img, .sp-shot.is-cut > img, .ps-shot.is-cut > img) {
-  --x: min(82cqw * var(--pl-fill, 1) / var(--bw), 74cqh * var(--pl-fill, 1) * var(--ra) / var(--bh), var(--nw) * 1.2px);
+  --x: min(82cqw / var(--bw), 74cqh * var(--ra) / var(--bh), var(--nw) * 1.2px);
   position: absolute;
   inset: auto;
   left: calc(50cqw - (var(--bx) + var(--bw) / 2) * var(--x));
