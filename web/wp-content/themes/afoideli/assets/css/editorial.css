@@ -6,6 +6,7 @@
  *   1. One margin, one trail, one rhythm.
  *   2. Collections: one opener. The name on paper at the left, the photograph to the window's right edge.
  *   3. Collections: what follows the opener.
+ *   5. Products: the piece, its photographs, its facts and the room that closes the page (D-215).
  *   4. Products: one sheet, the opener's mirror. The piece on a stage at the window's left edge, the choices at the right.
  *
  * Sizes come from the theme's tokens. The widths are the theme's: phones to 760px, wide layouts from 1051px.
@@ -358,3 +359,120 @@
 .ad-page main :is(.ps-panel, .tp-panel, .sp-info, .tp-line) :is(.mb-add, .ps-copy, .ad-arrowlink, .tp-compare, .tp-save):is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 5px; }
 .ad-page .ps .ps-caption .ad-link { text-decoration: none; background-image: none; }
 .ad-page .ps .ps-caption a:hover .ad-link { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---- 5. Products: the piece (D-215) ---- */
+
+/* The stage is the lightest ground of the page. A cut-out is as large as its stage allows, whatever margin its maker left:
+   inc/product-look.php prints where the piece stands in its picture (--bx --by --bw --bh), the picture's shape (--ra) and its
+   width in pixels (--nw), past which it is not enlarged by more than a fifth. */
+.ad-page main:is(.ps, .tp, .sp) { --card-media-bg: var(--paper2); }
+.ad-page :is(.ps-stage .ps-open, .tp-studio .tp-view, .sp-shot, .ps-shot) { container-type: size; }
+.ad-page :is(.ps-stage.is-cut .ps-open .ps-piece > img, .tp-studio.is-cut .tp-view .tp-product > img, .sp-shot.is-cut > img, .ps-shot.is-cut > img) {
+  --x: min(82cqw * var(--pl-fill, 1) / var(--bw), 74cqh * var(--pl-fill, 1) * var(--ra) / var(--bh), var(--nw) * 1.2px);
+  position: absolute;
+  inset: auto;
+  left: calc(50cqw - (var(--bx) + var(--bw) / 2) * var(--x));
+  top: calc(50cqh - (var(--by) + var(--bh) / 2) * var(--x) / var(--ra));
+  width: var(--x);
+  height: calc(var(--x) / var(--ra));
+  max-width: none;
+  padding: 0;
+  transform: none;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+/* A studio photograph fills its stage as far as the piece stays whole (--bx --bw); where it cannot, the stage goes on with
+   the photograph's own wall above it and floor below. */
+.ad-page :is(.ps-stage.is-studio .ps-open, .sp-shot.is-studio, .ps-shot.is-studio) { background: linear-gradient(var(--wall) 50%, var(--floor) 50%); }
+.ad-page :is(.ps-stage.is-studio .ps-open .ps-piece > img, .ps-shot.is-studio > img),
+.ad-page main:not(.sp-vanity) .sp-studio.is-studio > img {
+  --x: max(100cqw, min(88cqw / var(--bw), 100cqh * var(--ra)));
+  position: absolute;
+  inset: auto;
+  left: clamp(100cqw - var(--x), 50cqw - (var(--bx) + var(--bw) / 2) * var(--x), 0px);
+  top: calc(50cqh - var(--x) / var(--ra) / 2);
+  width: var(--x);
+  height: calc(var(--x) / var(--ra));
+  max-width: none;
+  padding: 0;
+  transform: none;
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+.ad-page .ps-stage.is-studio { background: var(--floor); }
+/* Without a photograph the placeholder stays small. */
+.ad-page .ps-stage:has(.ps-piece.ad-media--empty) { background: none; }
+.ad-page .ps-stage .ps-open:has(.ad-media--empty) { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
+.ad-page .sp-vanity .sp-gallery figcaption > p { padding-inline: var(--ed-pad); }
+/* A photograph of the piece in a room stands at its own shape, whole. */
+.ad-page .ps-stage.is-photo { background: none; }
+.ad-page .ps-stage.is-photo .ps-open { height: auto; min-height: 0; aspect-ratio: var(--ra); }
+.ad-page .ps-stage.is-photo .ps-open .ps-piece > img { inset: 0; width: 100%; height: 100%; padding: 0; object-fit: cover; mix-blend-mode: normal; }
+
+/* The photographs no finish names follow the first, two across. */
+.ps-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.ps-shot { position: relative; display: block; overflow: hidden; aspect-ratio: 1; background: var(--card-media-bg); }
+.ps-shot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ps-shot:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+
+/* A long name is set smaller, so that the choices stay on the first screen. */
+.ad-page main:is(.ps, .tp, .sp) h1.is-long { font-size: clamp(34px, 3.5vw, 68px); letter-spacing: -.05em; line-height: 1.04; }
+.ad-page main:is(.ps, .tp, .sp) h1.is-longer { font-size: clamp(28px, 2.5vw, 48px); letter-spacing: -.04em; line-height: 1.1; }
+
+/* The facts are read, not searched for. */
+.ad-page .ps-panel .ps-spec td { font-size: 17px; line-height: 1.4; }
+.ad-page .ps .ps-intro { max-width: 58ch; margin: 0 0 var(--space-6); }
+.ad-page .ps .ps-facts { margin: 0; border-top: var(--ed-line); }
+.ad-page .ps .ps-facts > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-4); padding: 13px 0; border-bottom: var(--ed-line); }
+.ad-page .ps .ps-facts dt { font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
+.ad-page .ps .ps-facts dd { margin: 0; font-size: 16px; line-height: 1.4; }
+.ad-page .ps .ps-spec + .ps-facts { border-top: 0; }
+.ad-page .ps .ps-files { list-style: none; margin: var(--space-5) 0 0; padding: 0; border-top: var(--ed-line); }
+.ad-page .ps .ps-files a { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: 52px; border-bottom: var(--ed-line); color: inherit; font-size: 15px; font-weight: var(--weight-medium); text-decoration: none; }
+.ad-page .ps .ps-files a > :last-child { font-size: 13px; font-weight: var(--weight-regular); color: var(--color-text-secondary); }
+.ad-page .ps .ps-files a:hover > :first-child { text-decoration: underline; text-underline-offset: 5px; }
+
+/* Finishes whose maker gives no sample are words to choose from, not empty circles. */
+.ad-page .tp-enhanced .tp-palette:not(:has(.tp-disc img)) { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ad-page .tp-enhanced .tp-palette:not(:has(.tp-disc img)) .tp-choice { display: inline-flex; align-items: center; align-content: center; width: auto; min-height: var(--size-touch); padding: 0 16px; border: var(--border-hairline) solid var(--color-border-control); }
+.ad-page .tp-enhanced .tp-palette:not(:has(.tp-disc img)) :is(.tp-disc, .tp-check) { display: none; }
+.ad-page .tp-enhanced .tp-palette:not(:has(.tp-disc img)) .tp-choice:has(:checked:not([hidden])) { background: var(--ink); color: var(--paper); border-color: var(--ink); outline: 0; }
+.ad-page .tp-enhanced .tp-palette:not(:has(.tp-disc img)) .tp-choice:has(:checked) :is(.tp-description, .tp-name) { color: inherit; }
+
+.ad-page .tp-enhanced .tp-palette:not(:has(.tp-disc img)) .tp-description { margin: 0; text-align: left; }
+.ad-page .ps .ps-palette:not(:has(.ps-square)) { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ad-page .ps .ps-palette:not(:has(.ps-square)) .ps-choice { display: inline-flex; align-items: center; min-height: var(--size-touch); padding: 0 16px; }
+.ad-page .ps .ps-palette:not(:has(.ps-square)) .ps-tick { display: none; }
+.ad-page .ps .ps-palette:not(:has(.ps-square)) .ps-choice:has(:checked:not([hidden])) { background: var(--ink); color: var(--paper); }
+.ad-page .ps .ps-thumbnail img { mix-blend-mode: multiply; }
+
+/* The collection's room closes the page, from edge to edge. */
+.pl-room { margin-top: clamp(64px, 6.6vw, 124px); }
+.ad-page :is(.ps-wrap, .tp-wrap) > .pl-room { margin-inline: calc(-1 * var(--ed-pad)); }
+.ad-page :is(.ps-wrap, .tp-wrap):has(> .pl-room) { padding-bottom: 0; margin-bottom: 0; }
+.ad-page .pl-room a { display: block; color: inherit; text-decoration: none; }
+.pl-room__photo { display: block; overflow: hidden; height: clamp(320px, 46vw, 820px); background: var(--img-placeholder); }
+.pl-room__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pl-room__line { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); padding: clamp(18px, 1.9vw, 32px) var(--ed-pad); }
+.pl-room__maker { display: block; margin-bottom: 4px; font-size: 14px; color: var(--color-text-secondary); }
+.ad-page .pl-room h2 { margin: 0; font-size: var(--ed-head); font-weight: var(--weight-regular); letter-spacing: -.045em; line-height: 1.1; }
+.pl-room__go { display: inline-flex; align-items: center; gap: 14px; min-height: var(--size-touch); flex: none; font-size: 15px; font-weight: var(--weight-medium); border-bottom: 1px solid; }
+.pl-room a:hover .pl-room__go { border-bottom-width: 2px; }
+.ad-page main:is(.ps, .tp, .sp) > .pl-room + .site-enquiry-band, .ad-page main:is(.ps, .tp, .sp) > .pl-room ~ .site-enquiry-band { margin-top: clamp(24px, 2.6vw, 48px); }
+/* The request names the product in one or two lines. */
+.ad-page main:is(.ps, .tp, .sp) > .site-enquiry-band .ad-h2 { font-size: clamp(26px, 2.3vw, 42px); line-height: 1.15; }
+
+@media (min-width: 1051px) {
+  .ad-page .ps-stage:is(.is-photo, .is-studio, .is-cut):has(.ps-shots) { background: none; }
+  .ad-page .ps-stage:not(:has(.ps-shots)) .ps-open { position: sticky; top: var(--header-h); }
+  .ad-page .ps-wrap:has(.ps-shots) > :is(.crumb, .ps-title, .ps-panel) { position: relative; }
+}
+@media (max-width: 760px) {
+  .ad-page .ps-stage.is-photo .ps-open { aspect-ratio: var(--ra); }
+  .pl-room__photo { height: auto; aspect-ratio: 4 / 3; }
+  .pl-room__line { align-items: flex-end; }
+  .pl-room__go { font-size: 14px; gap: 8px; }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .ad-page .ps-sheet { align-items: start; }
+}

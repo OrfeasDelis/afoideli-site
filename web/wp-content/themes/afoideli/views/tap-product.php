@@ -106,7 +106,7 @@ endforeach;
 	</div>
 
 	<div class="tp-sheet">
-		<figure class="tp-studio">
+		<figure class="tp-studio<?php echo esc_attr( $afoideli_tpr_m['stage']['class'] ); ?>"<?php echo '' !== $afoideli_tpr_m['stage']['style'] ? ' style="' . esc_attr( $afoideli_tpr_m['stage']['style'] ) . '"' : ''; ?>>
 <?php if ( null !== $afoideli_tpr_pic ) : ?>
 			<a class="tp-view" href="<?php echo esc_url( $afoideli_tpr_pic['url'] ); ?>" aria-haspopup="dialog">
 				<span class="tp-product" data-finish="<?php echo esc_attr( null !== $afoideli_tpr_chosen ? $afoideli_tpr_chosen['id'] : '' ); ?>" data-sizes="<?php echo esc_attr( $afoideli_tpr_sizes['product'] ); ?>"><?php echo $afoideli_tpr_img( $afoideli_tpr_pic, ' fetchpriority="high"', null, $afoideli_tpr_sizes['product'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts. ?></span>
@@ -133,7 +133,7 @@ endforeach;
 					<span><?php echo esc_html( $afoideli_tpr_l['save'] ); ?></span><span class="tp-add"><?php echo esc_html( $afoideli_tpr_l['save_short'] ); ?></span><span class="tp-added"><?php echo esc_html( $afoideli_tpr_l['saved'] ); ?></span>
 				</button>
 			</div>
-			<h1 class="type-h1"><?php echo esc_html( $afoideli_tpr_m['title'] ); ?>
+			<h1 class="type-h1<?php echo esc_attr( afoideli_look_name( $afoideli_tpr_m['title'] ) ); ?>"><?php echo esc_html( $afoideli_tpr_m['title'] ); ?>
 <?php if ( '' !== $afoideli_tpr_m['type'] || '' !== $afoideli_tpr_m['arrange'] ) : ?>
 				<span class="tp-type type-h3"><?php echo esc_html( implode( ' · ', array_filter( array( $afoideli_tpr_m['type'], $afoideli_tpr_m['arrange'] ), 'strlen' ) ) ); ?></span>
 <?php endif; ?>
@@ -316,7 +316,7 @@ endforeach;
 
 <?php if ( $afoideli_tpr_m['more'] ) : ?>
 	<details class="catalogue-fold tp-versions">
-		<summary><h2 class="type-h3"><?php echo esc_html( null !== $afoideli_tpr_table ? $afoideli_tpr_l['versions'] : sprintf( $afoideli_tpr_l['context'], $afoideli_tpr_coll['name'] ) ); ?></h2></summary>
+		<summary><h2 class="type-h3"><?php echo esc_html( $afoideli_tpr_l['versions'] ); ?></h2></summary>
 	<div id="models" class="tp-models">
 		<div class="tp-family">
 	<?php if ( null !== $afoideli_tpr_table ) : ?>
@@ -347,21 +347,12 @@ endforeach;
 				</table>
 			</div>
 	<?php endif; ?>
-	<?php if ( null !== $afoideli_tpr_coll && null !== $afoideli_tpr_coll['path'] ) : ?>
-			<a class="ad-btn tp-collection" href="<?php echo esc_url( afoideli_url( $afoideli_tpr_coll['path'] ) ); ?>"><?php echo esc_html( sprintf( $afoideli_tpr_l['collection'], $afoideli_tpr_coll['name'] ) ); ?></a>
-	<?php endif; ?>
 		</div>
-	<?php if ( null !== $afoideli_tpr_coll && null !== $afoideli_tpr_coll['room'] ) : ?>
-		<figure>
-			<div class="tp-room"><?php echo $afoideli_tpr_img( $afoideli_tpr_coll['room'], ' loading="lazy"', null, $afoideli_tpr_sizes['room'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-		<?php if ( '' !== $afoideli_tpr_coll['caption'] ) : ?>
-			<figcaption class="type-caption"><?php echo esc_html( $afoideli_tpr_coll['caption'] ); ?></figcaption>
-		<?php endif; ?>
-		</figure>
-	<?php endif; ?>
 	</div>
 	</details>
 <?php endif; ?>
+
+<?php echo afoideli_look_room_html( $afoideli_tpr_m['closing'], $afoideli_tpr_lang ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 
 <?php if ( null !== $afoideli_tpr_pic || null !== $afoideli_tpr_general || array() !== array_filter( array_column( $afoideli_tpr_fin, 'photo' ) ) ) : ?>
 	<dialog class="tp-lightbox" aria-label="<?php echo esc_attr( $afoideli_tpr_l['enlarge'] ); ?>" aria-modal="true">

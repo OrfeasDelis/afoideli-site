@@ -1030,6 +1030,7 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 			),
 		),
 	);
+	$model['closing'] = '' !== $set ? afoideli_look_room( afoideli_record( 'collection', $set ), $lang, $prefix, array_column( $gallery, 'url' ) ) : null;
 	foreach ( $model['related'] as $piece ) {
 		$saves[] = array(
 			'item' => array(

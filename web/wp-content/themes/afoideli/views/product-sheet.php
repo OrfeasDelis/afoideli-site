@@ -71,14 +71,14 @@ endforeach;
 </ol></nav>
 
 	<div class="ps-title" data-block="title">
-		<h1 class="type-h1"><?php echo esc_html( $afoideli_ps_m['name'] ); ?></h1>
+		<h1 class="type-h1<?php echo esc_attr( afoideli_look_name( $afoideli_ps_m['name'] ) ); ?>"><?php echo esc_html( $afoideli_ps_m['name'] ); ?></h1>
 		<div class="ps-credit">
 			<p class="type-brand-label ps-maker"><a class="ad-link" href="<?php echo esc_url( afoideli_url( $afoideli_ps_m['brand']['path'] ) ); ?>"><?php echo esc_html( $afoideli_ps_m['brand']['name'] ); ?></a><?php echo '' !== $afoideli_ps_m['type'] ? ' · ' . esc_html( $afoideli_ps_m['type'] ) : ''; ?></p>
 		</div>
 	</div>
 
 	<div class="ps-sheet" data-block="sheet" id="sheet">
-		<figure class="ps-stage">
+		<figure class="ps-stage<?php echo esc_attr( $afoideli_ps_m['stage']['class'] ); ?>"<?php echo '' !== $afoideli_ps_m['stage']['style'] ? ' style="' . esc_attr( $afoideli_ps_m['stage']['style'] ) . '"' : ''; ?>>
 <?php if ( null !== $afoideli_ps_pic ) : ?>
 			<a class="ps-open<?php echo null !== $afoideli_ps_m['guides'] ? ' is-reviewed' : ''; ?>" href="<?php echo esc_url( $afoideli_ps_pic['url'] ); ?>" aria-haspopup="dialog">
 				<span class="ps-piece" data-sizes="<?php echo esc_attr( $afoideli_ps_sizes['piece'] ); ?>">
@@ -95,11 +95,21 @@ endforeach;
 <?php if ( count( $afoideli_ps_photos ) > 1 ) : ?>
 			<figcaption><noscript><span class="ps-originals type-body-sm"><?php foreach ( $afoideli_ps_photos as $afoideli_ps_finish ) : ?><a class="ad-link" href="<?php echo esc_url( $afoideli_ps_finish['photo']['url'] ); ?>"><?php echo esc_html( implode( ' · ', array_filter( array( $afoideli_ps_finish['name'], $afoideli_ps_finish['group'] ), 'strlen' ) ) ); ?></a><?php endforeach; ?></span></noscript></figcaption>
 <?php endif; ?>
+<?php if ( array() !== $afoideli_ps_m['shots'] ) : ?>
+			<div class="ps-shots">
+	<?php foreach ( $afoideli_ps_m['shots'] as $afoideli_ps_shot ) : ?>
+				<span class="ps-shot<?php echo esc_attr( $afoideli_ps_shot['stage']['class'] ); ?>" style="<?php echo esc_attr( $afoideli_ps_shot['stage']['style'] ); ?>"><img src="<?php echo esc_url( $afoideli_ps_shot['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_ps_shot['url'], $afoideli_ps_shot['width'], '(max-width: 760px) 100vw, 50vw' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> alt="<?php echo esc_attr( $afoideli_ps_shot['alt'] ); ?>" width="<?php echo esc_attr( (string) $afoideli_ps_shot['width'] ); ?>" height="<?php echo esc_attr( (string) $afoideli_ps_shot['height'] ); ?>" loading="lazy" decoding="async"></span>
+	<?php endforeach; ?>
+			</div>
+<?php endif; ?>
 		</figure>
 
 		<section class="ps-panel" aria-labelledby="options">
 			<h2 class="ad-sr" id="options"><?php echo esc_html( $afoideli_ps_l['options'] ); ?></h2>
 			<p role="status" class="ps-warning type-body-sm"<?php echo '' === $afoideli_ps_m['notice'] ? ' hidden' : ''; ?> data-text="<?php echo esc_attr( $afoideli_ps_l['not_found'] ); ?>"><?php echo $afoideli_ps_icons['info']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $afoideli_ps_m['notice'] ); ?></span></p>
+<?php if ( ! $afoideli_ps_m['tile'] && '' !== $afoideli_ps_m['note'] ) : ?>
+			<p class="ps-intro type-body"><?php echo esc_html( $afoideli_ps_m['note'] ); ?></p>
+<?php endif; ?>
 <?php if ( null !== $afoideli_ps_ch ) : ?>
 			<div class="ps-readout" role="status" aria-atomic="true" hidden>
 				<p><span class="type-eyebrow"><?php echo esc_html( $afoideli_ps_l['colour'] ); ?></span><span class="ps-current type-h2"><?php echo esc_html( $afoideli_ps_ch['name'] ); ?></span><span class="ps-current-group type-body-sm"<?php echo '' === $afoideli_ps_ch['group'] ? ' hidden' : ''; ?>><?php echo esc_html( $afoideli_ps_ch['group'] ); ?></span></p>
@@ -148,6 +158,16 @@ endforeach;
 				</table>
 			</div>
 <?php endif; ?>
+<?php if ( ! $afoideli_ps_m['tile'] && array() !== $afoideli_ps_f['more'] ) : ?>
+			<dl class="ps-facts">
+	<?php foreach ( $afoideli_ps_f['more'] as $afoideli_ps_fact ) : ?>
+				<div><dt><?php echo esc_html( $afoideli_ps_fact['label'] ); ?></dt><dd><?php echo nl2br( esc_html( $afoideli_ps_fact['value'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped before the breaks. ?></dd></div>
+	<?php endforeach; ?>
+			</dl>
+<?php endif; ?>
+<?php foreach ( $afoideli_ps_m['features'] as $afoideli_ps_feature ) : ?>
+			<p class="ps-use type-body-sm"><?php echo esc_html( $afoideli_ps_feature ); ?></p>
+<?php endforeach; ?>
 <?php foreach ( $afoideli_ps_f['uses'] as $afoideli_ps_use ) : ?>
 			<p class="ps-use type-body-sm"><strong><?php echo esc_html( $afoideli_ps_use['label'] ); ?></strong> · <?php echo esc_html( $afoideli_ps_use['value'] ); ?></p>
 <?php endforeach; ?>
@@ -167,7 +187,14 @@ endforeach;
 					<textarea readonly rows="3"></textarea>
 				</label>
 			</div>
-<?php if ( '' !== $afoideli_ps_m['note'] || array() !== $afoideli_ps_f['more'] ) : ?>
+<?php if ( array() !== $afoideli_ps_m['downloads'] ) : ?>
+			<ul class="ps-files" id="files">
+	<?php foreach ( $afoideli_ps_m['downloads'] as $afoideli_ps_file ) : ?>
+				<li><a class="ps-request" data-request="info" href="#enquiry"><span><?php echo esc_html( $afoideli_ps_file['label'] ); ?></span><span><?php echo esc_html( $afoideli_ps_file['type'] . ' · ' . ( 'en' === $afoideli_ps_lang ? 'on request' : 'κατόπιν αιτήματος' ) ); ?></span></a></li>
+	<?php endforeach; ?>
+			</ul>
+<?php endif; ?>
+<?php if ( $afoideli_ps_m['tile'] && ( '' !== $afoideli_ps_m['note'] || array() !== $afoideli_ps_f['more'] ) ) : ?>
 			<details class="catalogue-fold ps-details">
 				<summary><h2 class="type-h3"><?php echo esc_html( $afoideli_ps_l['more'] ); ?></h2></summary>
 	<?php if ( '' !== $afoideli_ps_m['note'] ) : ?>
@@ -208,6 +235,8 @@ endforeach;
 		</div>
 	</section>
 <?php endif; ?>
+
+	<?php echo afoideli_look_room_html( $afoideli_ps_m['closing'], $afoideli_ps_lang ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 
 	<dialog class="ps-viewer" aria-modal="true" aria-labelledby="view-title">
 		<div class="ps-bar">

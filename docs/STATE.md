@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-22, evening Athens time, on the branch `finish-and-motion`, by the session that wrote it: **one finish and one motion over every page** (D-214), approved by the owner on a draft of 23 pages, wait for his merge in #134. It is one layer, `inc/finish.php` with `finish.css` and `finish.js`, pinned in the frame's lock; `docs/design/pages/FRAME.md`, "The finish and the motion (D-214)", holds its rules. The branch holds #133 (D-213) too, so either can be merged first. Ran on one machine, on the whole catalogue on SQLite: `npm run check`; every file of `tests/browser/`, all passing but `hierarchy.mjs`, which fails the same way on `main` (it expects no `.sp-desc` on an Itaca basin); `scripts/perf/measure.mjs` on nine pages, all within budget; LCP and layout shift beside `main` on seven pages at two widths, no worse; the pages by eye in Greek and English at 390 and 1440 px. `npm run test:wp` runs in the pull request's checks. Not run: a phone, Safari, Firefox, touch by finger, a screen reader, a host. Noticed, not touched: Contact's layout shift is 0.64 on a phone and 0.36 on a wide screen, on `main` as well. Next: his remarks after using the site on his phone; the mirrors page and the other categories with no built family are still the pack's; `npm run colours` after any new pictures. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-22, night Athens time, on the branch `product-visuals`, by the session that wrote it: **the product pages' look waits for the owner's review** (D-215): the piece fills its stage, 176 products of six categories without a design of their own are drawn on the tile product's sheet, and the collection's room closes every page. #134 (D-214) and #133 (D-213) are merged. Ran on one machine, on the whole catalogue on SQLite: every product page in both languages answered with no PHP message; `npm run check`; `tests/browser/`. Not run: `npm run test:wp` here (the pull request's checks run it), a phone, Safari, Firefox, touch by finger, a screen reader, a host. Next: his remarks; `npm run frames` after collecting products, as `npm run colours`; the furniture product design (D-113) replaces the stand-in for its category. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
@@ -44,7 +44,7 @@ No lock is a draft. What is being built is in the open pull requests on GitHub, 
 - **Locked, still with a v1 body in the v2 frame:** the tile product sheet, the tap product and category, and the
   sanitary category, collection and product.
 - **Built from the records and locked:** the bathroom furniture category, on the sanitary template (D-211, D-213).
-- **Not built:** the furniture collection and product, the wall panel families and the rest of `docs/design/CATEGORIES_PLAN.md`; the pack or
+- **Not built:** the furniture collection and product (its products use the tile product's sheet meanwhile, D-215), the wall panel families and the rest of `docs/design/CATEGORIES_PLAN.md`; the pack or
   a plain post draws them.
 
 ### What the next session needs to know

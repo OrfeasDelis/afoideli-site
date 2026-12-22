@@ -1,5 +1,17 @@
 # Product sheet, tile products
 
+## The piece, the room and the other products (D-215)
+
+- **The stage** frames the piece by what `npm run frames` measured of its photographs (`inc/product-look.php`, `inc/piece-frames.php`): a
+  cut-out whole and large, the same for every finish; a studio photograph filling the stage; for the other products, a
+  photograph in a room at its own shape. A picture not measured keeps the system's 8% inset. Run it after collecting products.
+- **The room** of the collection closes the page (`afoideli_look_room()`), unless «Στον χώρο» already shows one.
+- **Other products.** The categories of `AFOIDELI_PS_OTHERS` use the sheet until each has its own design. There the choice is a
+  «Φινίρισμα», a maker's code is read from the finish's `note`, the photographs no finish names stand under the first, the
+  key facts and the files are in view, and a file is asked for through the request.
+
+This update governs where the sections below differ.
+
 ## Compacting (D-211)
 
 Quieter: the measuring lines around the photograph and the «Στον χώρο» jump link are gone, the codes under the swatches are

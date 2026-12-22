@@ -2,7 +2,7 @@
 
 This family draws the page of every product whose record's `category`, or else its collection's, is `tiles`, in Greek
 and in English (D-041): a tile, a decor or a mosaic. It was designed and built on
-Florim SensiTerre's Modulo listello. Products of other categories are not this family's: a tap product's sheet is
+Florim SensiTerre's Modulo listello. The products of the categories of `AFOIDELI_PS_OTHERS` use the sheet until each has its own (D-215); taps and sanitary ware are not this family's: a tap product's sheet is
 designed anew (D-040).
 
 | Item | Entry |

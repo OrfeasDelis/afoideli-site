@@ -12,6 +12,7 @@
     "colours": "node scripts/colour-families.mjs",
     "coverage": "node scripts/coverage.ts",
     "digest": "node scripts/digest-collected.ts",
+    "frames": "node scripts/piece-frames.mjs",
     "locks:check": "node scripts/locks-check.ts",
     "locks:pin": "node scripts/locks-pin.ts",
     "media:manifest": "node scripts/media-manifest.ts",

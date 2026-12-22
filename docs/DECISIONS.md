@@ -9,6 +9,28 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-215 · 2026-12-22 · Product pages: the piece fills its stage, every product has a page, a room closes it
+
+**Asked by the owner; the look is awaiting him.** After merging D-214 he wrote: "Can you make product pages look visually
+better? Not animations, only visuals". That is his request to restyle built pages in a build session, as in D-208. Merging the
+pull request approves it.
+
+1. **Every product has a page.** 176 products (furniture, wall panels, accessories, radiators, wellness, shading) are drawn on
+   the tile product's sheet: photograph, finishes, facts, files, saving and the request. 160 of them had only WordPress's
+   own post: a name, the day of the import and a line. **It stands in until each category has a design of its own**: the owner's
+   word that every category has its own product page (D-092, D-113) holds, and taking a category out of `AFOIDELI_PS_OTHERS` is
+   all its own family needs.
+2. **The piece fills its stage.** Makers leave very different margins: in 156 of 256 taps the piece took less than 60% of its
+   picture's width. `npm run frames` measures where it stands in each photograph (`inc/piece-frames.php`), and the
+   stage shows it whole at one size, the same for every finish. A studio photograph fills the stage as far as the piece stays
+   whole; a photograph in a room stands at its own shape. The stage's ground is the light paper (`--paper2`).
+3. **The collection's room closes the page,** from edge to edge, with its name and a link. On taps it replaces the fold that
+   held the same photograph. Left out where the collection has none, or none that the page does not show already.
+4. **Finishes with no sample are words to choose from,** not empty circles (`docs/rules/design.md`: never a painted square).
+5. **Smaller:** facts are larger; a long name is set smaller; the request's title takes less room; a product without a
+   photograph has a small placeholder.
+6. **A slip of D-214 corrected:** its `edges` had moved the sanitary product's trail onto the photograph.
+
 ## D-214 · 2026-12-22 · One finish and one motion over every page
 
 **Decided by the owner.** He asked: "can you make visuals & animations look better overall in the website? Prepare me a

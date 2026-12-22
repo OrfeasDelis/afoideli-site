@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 24,
+  "version": 25,
   "lockedOn": "2026-12-18",
-  "decision": "D-214",
+  "decision": "D-215",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -96,7 +96,7 @@
     "web/wp-content/themes/afoideli/inc/pack.php": "04c21e158c5a5f81992f29d5bad196dcce4495e594265d8efb97e7caa903f26f",
     "web/wp-content/themes/afoideli/inc/enqueue.php": "59d2f8493bd16c7a04a5b8aab1665fc62b34858c5d810fa3e664b8947831e7e1",
     "web/wp-content/themes/afoideli/inc/finish.php": "a5b41e7c3ea25d2127d0a52a72b3336370db3796cd0e8edc9cad030e9c793c16",
-    "web/wp-content/themes/afoideli/assets/css/finish.css": "1b1d941e20d57cdb734ae1d01b462cee6eb2e08e833ba1a56d3c9f2564351e17",
+    "web/wp-content/themes/afoideli/assets/css/finish.css": "c7d67d377c4baf734e9a4437aaed2afdedd3293d88968bca672fe73ee45b9e1a",
     "web/wp-content/themes/afoideli/assets/js/finish.js": "8305dc9aef34ea450c097b1827422b648571f595882a3eae63b0a9bd3b048df8",
     "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "e5dc77d0b79e519f688340d6d3db28dcd0e98267c7a63353a13c9bae4ee0207b",
     "web/wp-content/plugins/afoideli-core/inc/listing/values.php": "097c8660981f258857b8e2c7c7215af9c398d2163fab124b94895946fd2f07b3",
@@ -258,6 +258,12 @@
       "date": "2026-12-22",
       "decision": "D-214",
       "note": "the finish and motion layer over every page; Home's opening photograph asks for a window-tall frame's width"
+    },
+    {
+      "version": 25,
+      "date": "2026-12-22",
+      "decision": "D-215",
+      "note": "finish.css: the sanitary product's trail keeps its place"
     }
   ]
 }

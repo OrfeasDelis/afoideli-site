@@ -748,7 +748,11 @@ function afoideli_tp_model( $record, $lang, $langs, $asked ) {
 		$jumps[] = array( 'files', $labels['files'] );
 	}
 	$model['jumps'] = $jumps;
-	$model['more']  = null !== $siblings['table'] || ( null !== $coll && ( null !== $coll['path'] || null !== $coll['room'] ) );
+	// The collection's room closes the page, in view (D-215); the fold keeps the other versions.
+	$model['more']  = null !== $siblings['table'];
+	$photos         = array_filter( array_merge( array_column( $finishes, 'photo' ), array( $general ) ) );
+	$model['stage'] = afoideli_look_stage( $model['picture'], $photos );
+	$model['closing'] = afoideli_look_room( $collection, $lang, $prefix, array_column( $photos, 'url' ) );
 
 	$model['selection_query'] = null !== $chosen && $selection['from_query'] ? http_build_query( array( 'fin' => $chosen['id'] ), '', '&', PHP_QUERY_RFC3986 ) : '';
 
