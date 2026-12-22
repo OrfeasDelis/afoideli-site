@@ -266,12 +266,6 @@
   [data-afd-look~="heads"] .ad-page main .tcat .listing-quick.tcat-quick > button, [data-afd-look~="heads"] .ad-page main .sanitary .filter-extra > .inline-group > .facet-toggle { flex: none; width: clamp(200px, 19vw, 320px); }
 }
 
-/* makers: the photograph of the makers' list runs to the header and the window's edge */
-@media (min-width: 1051px) {
-  [data-afd-look~="makers"] .ad-page .makers .makers-stage { margin-right: calc(-1 * var(--fx-pad)); margin-top: calc(-1 * var(--s-row)); }
-  [data-afd-look~="makers"] .ad-page .makers .makers-step { right: calc(var(--fx-pad) - 12px); margin: 0; }
-}
-
 /* draws: a maker's drawing stands whole on its product's stage, on the page's own light ground */
 [data-afd-look~="draws"] .ad-page .ps-stage.is-flat, [data-afd-look~="draws"] .ad-page .ps-stage.is-flat .ps-open, [data-afd-look~="draws"] .ad-page .ps-shot.is-flat { background: var(--card-media-bg); }
 [data-afd-look~="draws"] .ad-page :is(.ps-stage.is-flat .ps-open .ps-piece > img, .ps-shot.is-flat > img) {
@@ -296,6 +290,13 @@
 [data-afd-look~="notes"] .ad-page main .ad-figcaption .ad-caption:first-child a { text-decoration: none; }
 [data-afd-look~="notes"] .ad-page main .contact-studio .ad-form > .ad-h2 { font-weight: 400; margin-top: 0; }
 [data-afd-look~="notes"] .ad-page main .contact-studio .ad-contactlist, [data-afd-look~="notes"] .ad-page main .contact-studio .site-contactgroup { letter-spacing: 0; }
+
+/* makers: the photograph of the makers' list runs to the header and the window's edge */
+@media (min-width: 1051px) {
+  [data-afd-look~="makers"] .ad-page .makers { padding-top: 0; }
+  [data-afd-look~="makers"] .ad-page .makers .makers-stage { margin-right: calc(-1 * var(--fx-pad)); top: var(--header-h); }
+  [data-afd-look~="makers"] .ad-page .makers .makers-step { right: calc(var(--fx-pad) - 12px); margin: 0; }
+}
 
 /* ==== The motion ==== */
 
