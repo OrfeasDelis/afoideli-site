@@ -10,7 +10,7 @@ browsability … user experience editorial yet straightforward. All should share
 | --- | --- | --- |
 | Trail, name, counts | The counts link their sections: «3 συλλογές», «29 προϊόντα» | – |
 | Collections | One: a large photograph beside its name and summary. Two or three: tall photographs side by side. Four or more: the tiles category's grid | The category has none |
-| Colours | Each colour of its collections, opening the collection on that colour (`?col=<id>#range`) | The category has more than three products, or no sample |
+| Colours | Each colour of its collections, opening the collection on that colour (`?col=<id>#range`). Several collections: each under its supplier and name, those of one supplier together, up to 12 colours, then «Όλα τα χρώματα (n)» (D-217) | No sample; or more than three products, except in natural materials and parquet |
 | Products | Every product, 24 at a time, one collection after another in turn; the filters above them | None |
 | Makers | A link to each maker's profile | – |
 | The showroom invitation | As every category's | – |
@@ -31,7 +31,7 @@ that the other lines leave without a product is not offered. The collections abo
 
 ## Heading outline
 
-H1 the category; H2 collections, colours, products, makers; H3 each card's name.
+H1 the category; H2 collections, colours, products, makers; H3 each card's name, and each collection's over its colours.
 
 ## States
 

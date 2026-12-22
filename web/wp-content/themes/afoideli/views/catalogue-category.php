@@ -37,9 +37,18 @@ $afoideli_cc_shape = 1 === $afoideli_cc_n ? 'one' : ( $afoideli_cc_n < 4 ? 'few'
 <?php if ( array() !== $afoideli_cc['colours'] ) : ?>
 	<section id="colours" class="td-set cc-colours" aria-labelledby="colours-title">
 		<h2 id="colours-title" class="cc-title type-h2"><?php echo esc_html( $afoideli_cc_l['colours'] ); ?></h2>
-		<div class="td-grid"<?php echo 0 === count( $afoideli_cc['colours'] ) % 3 && 0 !== count( $afoideli_cc['colours'] ) % 4 ? ' data-threes' : ''; ?>>
-<?php afoideli_catpage_print( $afoideli_cc['colours'], $afoideli_cc_l, afoideli_tiles_sizes() ); ?>
+	<?php foreach ( $afoideli_cc['colours'] as $afoideli_cc_t ) : ?>
+		<?php if ( count( $afoideli_cc['colours'] ) > 1 ) : ?>
+		<div class="cc-tone">
+			<div class="td-owner type-brand-label"><a href="<?php echo esc_url( afoideli_url( $afoideli_cc_t['brand']['path'] ) ); ?>"><?php echo esc_html( $afoideli_cc_t['brand']['name'] ); ?></a></div>
+			<h3 class="type-h3"><a href="<?php echo esc_url( afoideli_url( $afoideli_cc_t['path'] ) ); ?>"><?php echo esc_html( $afoideli_cc_t['name'] ); ?></a></h3>
+			<?php if ( $afoideli_cc_t['total'] > count( $afoideli_cc_t['cards'] ) ) : ?><a class="cc-every" aria-label="<?php echo esc_attr( $afoideli_cc_l['every'] . ' (' . $afoideli_cc_t['total'] . '), ' . $afoideli_cc_t['name'] ); ?>" href="<?php echo esc_url( afoideli_url( $afoideli_cc_t['path'] . '#range' ) ); ?>"><?php echo esc_html( $afoideli_cc_l['every'] . ' (' . $afoideli_cc_t['total'] . ')' ); ?></a><?php else : ?><p><?php echo esc_html( afoideli_family_count( $afoideli_cc_l, 'colour', $afoideli_cc_t['total'] ) ); ?></p><?php endif; ?>
 		</div>
+		<?php endif; ?>
+		<div class="td-grid"<?php echo 0 === count( $afoideli_cc_t['cards'] ) % 3 && 0 !== count( $afoideli_cc_t['cards'] ) % 4 ? ' data-threes' : ''; ?>>
+<?php afoideli_catpage_print( $afoideli_cc_t['cards'], $afoideli_cc_l, afoideli_tiles_sizes() ); ?>
+		</div>
+	<?php endforeach; ?>
 	</section>
 <?php endif; ?>
 <?php if ( $afoideli_cc_p['scope'] > 0 ) : ?>
