@@ -298,25 +298,6 @@
   [data-afd-look~="makers"] .ad-page .makers .makers-step { right: calc(var(--fx-pad) - 12px); margin: 0; }
 }
 
-/* taps: the index of a tap collection is one strip under its photograph, the finishes begin at the page's edge, larger, and the
- * facts stand beside their heading */
-[data-afd-look~="taps"] .ad-page .study .no-index { margin-block: 0; padding-block: 0; }
-[data-afd-look~="taps"] .ad-page .study .no-jumps { margin: 0; border-top: 0; gap: 0 clamp(24px, 3vw, 48px); }
-[data-afd-look~="taps"] .ad-page .study .no-index + .no-models { margin-top: clamp(40px, 4.4vw, 76px); }
-[data-afd-look~="taps"] .ad-page .study .no-finishes > div { gap: 14px 10px; }
-@media (min-width: 761px) {
-  [data-afd-look~="taps"] .ad-page .study .no-finishes > div { grid-template-columns: 58px repeat(auto-fill, minmax(84px, 1fr)); max-width: none; }
-  [data-afd-look~="taps"] .ad-page .study .no-finishes :is(img, .no-disc) { width: 44px; height: 44px; }
-  [data-afd-look~="taps"] .ad-page .study .no-finishes .no-all { justify-items: start; }
-  [data-afd-look~="taps"] .ad-page .study .no-finishes .no-all span { min-height: 44px; min-width: 44px; }
-}
-@media (min-width: 1051px) {
-  [data-afd-look~="taps"] .ad-page .study .no-doc:not(:has(figure)) > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--fx-pad); max-width: none; align-items: start; }
-  [data-afd-look~="taps"] .ad-page .study .no-doc:not(:has(figure)) > div > * { grid-column: 2; }
-  [data-afd-look~="taps"] .ad-page .study .no-doc:not(:has(figure)) > div > h2 { grid-column: 1; grid-row: 1 / span 9; }
-  [data-afd-look~="taps"] .ad-page .study .no-doc:not(:has(figure)) > div > ul { margin-top: 6px; }
-}
-
 /* names: a card's name has one weight on every page, and a line under it only when pointed at */
 [data-afd-look~="names"] .ad-page main :is(.ad-card .ad-card__name, .no-product h4, .no-product h4 span) { font-weight: 400; }
 [data-afd-look~="names"] .ad-page main .ad-card--model .ad-card__name { letter-spacing: -.025em; }
@@ -334,6 +315,29 @@
   [data-afd-look~="room"] .ad-page main.cc .cc-sets--one .td-card { grid-template-columns: minmax(0, 8.4fr) minmax(0, 4fr); gap: clamp(28px, 3vw, 60px); }
   [data-afd-look~="room"] .ad-page main.cc .cc-sets--one .td-picture { aspect-ratio: 1.5; }
 }
+
+/* taps: the index of a tap collection is one strip under its photograph, the finishes begin at the page's edge, larger, and the
+ * facts stand beside their heading */
+[data-afd-look~="taps"] .ad-page .study .no-index { margin-block: 0; padding-block: 0; }
+[data-afd-look~="taps"] .ad-page .study .no-jumps { margin: 0; border-top: 0; gap: 0 clamp(24px, 3vw, 48px); }
+[data-afd-look~="taps"] .ad-page .study .no-index + .no-models { margin-top: clamp(40px, 4.4vw, 76px); }
+[data-afd-look~="taps"] .ad-page .study .no-finishes > div { gap: 14px 10px; }
+@media (min-width: 761px) {
+  [data-afd-look~="taps"] .ad-page .study .no-finishes > div { grid-template-columns: 58px repeat(auto-fill, minmax(76px, 1fr)); max-width: none; }
+  [data-afd-look~="taps"] .ad-page .study .no-finishes :is(img, .no-disc) { width: 44px; height: 44px; }
+  [data-afd-look~="taps"] .ad-page .study .no-finishes .no-all { justify-items: start; }
+  [data-afd-look~="taps"] .ad-page .study .no-finishes .no-all span { min-height: 44px; min-width: 44px; }
+}
+@media (min-width: 1051px) {
+  [data-afd-look~="taps"] .ad-page .study .no-doc:not(:has(figure)) > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--fx-pad); max-width: none; align-items: start; }
+  [data-afd-look~="taps"] .ad-page .study .no-doc:not(:has(figure)) > div > * { grid-column: 2; }
+  [data-afd-look~="taps"] .ad-page .study .no-doc:not(:has(figure)) > div > h2 { grid-column: 1; grid-row: 1 / span 9; }
+  [data-afd-look~="taps"] .ad-page .study .no-doc:not(:has(figure)) > div > ul { margin-top: 6px; }
+}
+
+/* wide: on a wide monitor every page runs to the header's edges, not to 1560px of it, and Contact's name stays on one line */
+[data-afd-look~="wide"] .ad-page main:not(.hv, .tc, .ic, .ps, .tp, .sp) > .shell, [data-afd-look~="wide"] .ad-page main:not(.hv) > :is(.fb-page-hero, .contact-studio) > .shell { width: 100%; max-width: none; }
+@media (min-width: 761px) { [data-afd-look~="wide"] .ad-page main:not(.hv) .contact-studio .contact-direct h1:not(.sr-only) { font-size: clamp(44px, 5.4vw, 104px); } }
 
 /* ==== The motion ==== */
 
