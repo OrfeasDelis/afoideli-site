@@ -146,36 +146,6 @@
 }
 [data-afd-look~="pieces"] .ad-page .pf-flat > img { width: 100%; height: 100%; padding: 6%; object-fit: contain; mix-blend-mode: multiply; filter: brightness(var(--lift)); }
 
-/* stores: the two showrooms close a page in half the height: the photograph at the side of its facts. Home, whose last word
- * they are, keeps them large. */
-@media (min-width: 1051px) {
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms { padding-block: clamp(36px, 3.6vw, 64px) clamp(44px, 4.6vw, 84px); }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms-top { margin-bottom: clamp(18px, 1.8vw, 30px); }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms h2 { font-size: clamp(28px, 2.9vw, 46px); }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-stores { gap: var(--gap); }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: clamp(20px, 2vw, 36px); align-items: start; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > * { grid-column: 2; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > img { grid-area: 1 / 1 / span 7 / 2; aspect-ratio: 1.16; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store h3 { margin: 0 0 2px; font-size: clamp(1.5rem, 1.8vw, 2.25rem); line-height: 1.1; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls { display: flex; flex-wrap: wrap; gap: 0 14px; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls > span { display: none; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-hours { width: 100%; margin-top: 8px; }
-}
-@media (max-width: 760px) {
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms { padding-block: 34px 44px; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms h2 { font-size: 30px; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms-top { margin-bottom: 16px; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 16px; align-items: start; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > * { grid-column: 2; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > img { grid-area: 1 / 1 / span 7 / 2; height: auto; aspect-ratio: .68; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store h3 { margin: -8px 0 0; font-size: 22px; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-map { gap: 6px; font-size: 14px; line-height: 1.4; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 14px; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls > span { display: none; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-hours { width: 100%; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store + .fx-store { margin-top: 26px; }
-}
-
 /* foot: the logo stands on the column under it, its file's own margin left out, and an arrow keeps off its word */
 [data-afd-look~="foot"] .ad-page .fx-bar .fx-logo img { translate: -9.5% 0; }
 [data-afd-look~="foot"] .ad-page .fx-map-links .footer-col a { gap: 5px; }
@@ -217,25 +187,6 @@
 [data-afd-look~="visit"] .ad-page main .site-section--request .ad-eyebrow { display: none; }
 [data-afd-look~="visit"] .ad-page main .site-section--request .site-sechead { padding-top: 0; margin-top: 0; }
 
-/* lists: the collections index and the search print their cards as the category pages do: picture, maker, name, one line */
-[data-afd-look~="lists"] .ad-page main :is(.ad-grid--collections, .ad-grid--models):not(.ic *, .tc *, .tcat *, .sanitary *) { column-gap: var(--gap-tight, 20px); row-gap: clamp(30px, 3.2vw, 56px); }
-[data-afd-look~="lists"] .ad-page main :is(.ad-grid--collections, .ad-grid--models):not(.ic *, .tc *, .tcat *, .sanitary *) > .ad-card { padding: 0; border: 0; }
-[data-afd-look~="lists"] .ad-page main .ad-grid--collections > .ad-card .ad-card__name { font-size: clamp(20px, 2vw, 34px); font-weight: 400; letter-spacing: -.03em; line-height: 1.14; }
-[data-afd-look~="lists"] .ad-page main :is(.ad-grid--collections, .ad-grid--models) > .ad-card .ad-card__brand { font-size: 11px; letter-spacing: .06em; }
-[data-afd-look~="lists"] .ad-page main .ad-grid--collections > .ad-card .ad-card__desc { max-width: 40ch; }
-[data-afd-look~="lists"] .ad-page main :is(.ad-grid--collections, .ad-grid--models) > .ad-card .ad-facts { border: 0; padding: 0; margin-top: 6px; color: var(--color-text-secondary); }
-[data-afd-look~="lists"] .ad-page main .ad-filterbar { border-top: 0; padding-top: 0; gap: 0 28px; }
-[data-afd-look~="lists"] .ad-page main .ad-filterbar .ad-filterbtn { padding: 0; border: 0; border-radius: 0; background: none; font-size: 15px; font-weight: 500; }
-[data-afd-look~="lists"] .ad-page main .ad-filterbar__facets { gap: 28px; }
-[data-afd-look~="lists"] .ad-page main .ad-listhead { padding-block: 0 14px; margin: 0; border: 0; }
-[data-afd-look~="lists"] .ad-page main .fb-brand-section > .fb-section-heading { padding: 0; border: 0; margin-bottom: clamp(18px, 1.8vw, 30px); }
-[data-afd-look~="lists"] .ad-page main .fb-brand-section > .fb-section-heading > div { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 14px; }
-[data-afd-look~="lists"] .ad-page main .fb-brand-section > .fb-section-heading h2 { font-size: clamp(30px, 3.2vw, 56px); font-weight: 400; letter-spacing: -.045em; line-height: 1.1; }
-@media (min-width: 761px) {
-  [data-afd-look~="lists"] .ad-page main .fb-page-hero__split > .fb-page-hero__deck:has(> .ad-form) { align-self: end; justify-self: stretch; }
-  [data-afd-look~="lists"] .ad-page main .fb-page-hero__deck > .ad-form { width: 100%; max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
-}
-
 /* lost: Not found stands clear of the header, and its two ways out are the site's own buttons */
 [data-afd-look~="lost"] .ad-page:is(.error404 *) main .fb-page-hero .shell { padding-top: clamp(48px, 7vw, 120px); }
 [data-afd-look~="lost"] .ad-page:is(.error404 *) main .ad-btnrow { padding-bottom: clamp(60px, 8vw, 150px); gap: 12px; }
@@ -247,24 +198,6 @@
 [data-afd-look~="marks"] .ad-page .hv-company :is(h2, .hv-statement) { font-weight: 400; }
 [data-afd-look~="marks"] .ad-page .hv-company dd { font-size: 15px; letter-spacing: 0; text-transform: none; }
 [data-afd-look~="marks"] .ad-page .hv-company .hv-kicker { font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted-on-ink); }
-
-/* heads: the three category pages with two lists open at the height of the others, and their lists are words under the name */
-[data-afd-look~="heads"] .ad-page main > :is(.tcat, .tiles.sanitary) { padding-top: 0; margin-top: 0; }
-[data-afd-look~="heads"] .ad-page main > :is(.tcat, .tiles.sanitary) > :is(.tcat-intro, .tiles-head) { margin-top: 0; padding-top: 0; }
-[data-afd-look~="heads"] .ad-page main :is(.tcat-uses button, .sanitary .tiles-looks a) { font-size: clamp(16px, 1.4vw, 24px); letter-spacing: -.025em; }
-[data-afd-look~="heads"] .ad-page main .tcat-uses { gap: 0 clamp(18px, 2.3vw, 40px); }
-[data-afd-look~="heads"] .ad-page main .sanitary .tiles-looks { gap: 0 clamp(18px, 2.3vw, 40px); }
-[data-afd-look~="heads"] .ad-page main :is(.tcat-views, .tiles-tabs) button { font-size: clamp(17px, 1.5vw, 26px); font-weight: 400; letter-spacing: -.025em; }
-[data-afd-look~="heads"] .ad-page main :is(.tcat-views, .tiles-tabs) button > :is(svg, .ad-icon, i) { display: none; }
-[data-afd-look~="heads"] .ad-page main :is(.tcat-views, .tiles-tabs) button::before { display: none; }
-[data-afd-look~="heads"] .ad-page main .td-trail a { text-decoration: none; }
-[data-afd-look~="heads"] .ad-page main .td-trail a:hover { text-decoration: underline; text-underline-offset: 4px; }
-[data-afd-look~="heads"] .ad-page main .ad-card--collection .ad-card__media { margin-top: 0; padding-top: 0; }
-[data-afd-look~="heads"] .ad-page main .sanitary .ad-grid--collections > .ad-card, [data-afd-look~="heads"] .ad-page main .tcat .ad-grid--collections > .ad-card { padding-top: 0; border-top: 0; }
-@media (min-width: 761px) {
-  [data-afd-look~="heads"] .ad-page main .tcat .listing-quick.tcat-quick, [data-afd-look~="heads"] .ad-page main .sanitary .filter-extra { display: flex; justify-content: flex-start; }
-  [data-afd-look~="heads"] .ad-page main .tcat .listing-quick.tcat-quick > button, [data-afd-look~="heads"] .ad-page main .sanitary .filter-extra > .inline-group > .facet-toggle { flex: none; width: clamp(200px, 19vw, 320px); }
-}
 
 /* draws: a maker's drawing stands whole on its product's stage, on the page's own light ground */
 [data-afd-look~="draws"] .ad-page .ps-stage.is-flat, [data-afd-look~="draws"] .ad-page .ps-stage.is-flat .ps-open, [data-afd-look~="draws"] .ad-page .ps-shot.is-flat { background: var(--card-media-bg); }
@@ -338,6 +271,77 @@
 /* wide: on a wide monitor every page runs to the header's edges, not to 1560px of it, and Contact's name stays on one line */
 [data-afd-look~="wide"] .ad-page main:not(.hv, .tc, .ic, .ps, .tp, .sp) > .shell, [data-afd-look~="wide"] .ad-page main:not(.hv) > :is(.fb-page-hero, .contact-studio) > .shell { width: 100%; max-width: none; }
 @media (min-width: 761px) { [data-afd-look~="wide"] .ad-page main:not(.hv) .contact-studio .contact-direct h1:not(.sr-only) { font-size: clamp(44px, 5.4vw, 104px); } }
+
+/* heads: the three category pages with two lists open at the height of the others, and their lists are words under the name */
+[data-afd-look~="heads"] .ad-page main > :is(.tcat, .tiles.sanitary) { padding-top: 0; margin-top: 0; }
+[data-afd-look~="heads"] .ad-page main > :is(.tcat, .tiles.sanitary) > :is(.tcat-intro, .tiles-head) { margin-top: 0; padding-top: 0; }
+[data-afd-look~="heads"] .ad-page main :is(.tcat-uses button, .sanitary .tiles-looks a) { font-size: clamp(16px, 1.4vw, 24px); letter-spacing: -.025em; }
+[data-afd-look~="heads"] .ad-page main .tcat-uses { gap: 0 clamp(18px, 2.3vw, 40px); }
+[data-afd-look~="heads"] .ad-page main .sanitary .tiles-looks { gap: 0 clamp(18px, 2.3vw, 40px); }
+[data-afd-look~="heads"] .ad-page main :is(.tcat-views, .tiles-tabs) button { font-size: clamp(17px, 1.5vw, 26px); font-weight: 400; letter-spacing: -.025em; }
+[data-afd-look~="heads"] .ad-page main :is(.tcat-views, .tiles-tabs) button > :is(svg, .ad-icon, i) { display: none; }
+[data-afd-look~="heads"] .ad-page main :is(.tcat-views, .tiles-tabs) button::before { display: none; }
+[data-afd-look~="heads"] .ad-page main .td-trail a { text-decoration: none; }
+[data-afd-look~="heads"] .ad-page main .td-trail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+[data-afd-look~="heads"] .ad-page main .ad-card--collection .ad-card__media { margin-top: 0; padding-top: 0; }
+[data-afd-look~="heads"] .ad-page main .sanitary .ad-grid--collections > .ad-card, [data-afd-look~="heads"] .ad-page main .tcat .ad-grid--collections > .ad-card { padding-top: 0; border-top: 0; }
+@media (min-width: 761px) {
+  [data-afd-look~="heads"] .ad-page main .tcat .listing-quick.tcat-quick { display: flex; justify-content: flex-start; }
+  [data-afd-look~="heads"] .ad-page main .tiles.sanitary .filter-extra { grid-template-columns: repeat(2, clamp(200px, 19vw, 320px)) minmax(0, 1fr); }
+  [data-afd-look~="heads"] .ad-page main .tcat .listing-quick.tcat-quick > button { flex: none; width: clamp(200px, 19vw, 320px); }
+}
+
+/* stores: the two showrooms close a page in half the height: the photograph at the side of its facts. Home, whose last word
+ * they are, keeps them large. */
+@media (min-width: 1051px) {
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms { padding-block: clamp(36px, 3.6vw, 64px) clamp(44px, 4.6vw, 84px); }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms-top { margin-bottom: clamp(18px, 1.8vw, 30px); }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms h2 { font-size: clamp(28px, 2.9vw, 46px); }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-stores { gap: var(--gap); }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: clamp(20px, 2vw, 36px); align-items: start; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > * { grid-column: 2; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > img { grid-area: 1 / 1 / span 7 / 2; aspect-ratio: 1.16; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store h3 { margin: 0 0 2px; font-size: clamp(1.5rem, 1.8vw, 2.25rem); line-height: 1.1; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls { display: flex; flex-wrap: wrap; gap: 0 14px; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls > span { display: none; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-hours { width: 100%; margin-top: 8px; }
+}
+@media (max-width: 760px) {
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms { padding-block: 34px 44px; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms h2 { font-size: 30px; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms-top { margin-bottom: 16px; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 16px; align-items: start; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > * { grid-column: 2; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > img { grid-area: 1 / 1 / span 7 / 2; height: auto; aspect-ratio: .68; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store h3 { margin: -8px 0 0; font-size: 22px; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-map { gap: 6px; font-size: 14px; line-height: 1.4; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 14px; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls > span { display: none; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-hours { width: 100%; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store + .fx-store { margin-top: 26px; }
+}
+[data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-hours dd { white-space: nowrap; }
+[data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-hours :is(dt, dd) { font-size: 14px; }
+
+/* lists: the collections index and the search print their cards as the category pages do: picture, maker, name, one line */
+[data-afd-look~="lists"] .ad-page main :is(.ad-grid--collections, .ad-grid--models):not(.ic *, .tc *, .tcat *, .sanitary *) { column-gap: var(--gap-tight, 20px); row-gap: clamp(30px, 3.2vw, 56px); }
+[data-afd-look~="lists"] .ad-page main :is(.ad-grid--collections, .ad-grid--models):not(.ic *, .tc *, .tcat *, .sanitary *) > .ad-card { padding: 0; border: 0; }
+[data-afd-look~="lists"] .ad-page main .ad-grid--collections > .ad-card .ad-card__name { font-size: clamp(20px, 2vw, 34px); font-weight: 400; letter-spacing: -.03em; line-height: 1.14; }
+[data-afd-look~="lists"] .ad-page main :is(.ad-grid--collections, .ad-grid--models) > .ad-card .ad-card__brand { font-size: 11px; letter-spacing: .06em; }
+[data-afd-look~="lists"] .ad-page main .ad-grid--collections > .ad-card .ad-card__desc { max-width: 40ch; }
+[data-afd-look~="lists"] .ad-page main :is(.ad-grid--collections, .ad-grid--models) > .ad-card .ad-facts { border: 0; padding: 0; margin-top: 6px; color: var(--color-text-secondary); }
+[data-afd-look~="lists"] .ad-page main .ad-filterbar { border-top: 0; padding-top: 0; gap: 0 28px; }
+[data-afd-look~="lists"] .ad-page main .ad-filterbar .ad-filterbtn { color: var(--ink); padding: 0; border: 0; border-radius: 0; background: none; font-size: 15px; font-weight: 500; }
+[data-afd-look~="lists"] .ad-page main .ad-filterbar__facets { gap: 28px; }
+[data-afd-look~="lists"] .ad-page main .ad-listhead { padding-block: 0 14px; margin: 0; border: 0; }
+[data-afd-look~="lists"] .ad-page main .fb-brand-section > .fb-section-heading { padding: 0; border: 0; margin-bottom: clamp(18px, 1.8vw, 30px); }
+[data-afd-look~="lists"] .ad-page main .fb-brand-section > .fb-section-heading > div { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 14px; }
+[data-afd-look~="lists"] .ad-page main .fb-brand-section > .fb-section-heading h2 { font-size: clamp(30px, 3.2vw, 56px); font-weight: 400; letter-spacing: -.045em; line-height: 1.1; }
+@media (min-width: 761px) {
+  [data-afd-look~="lists"] .ad-page main .fb-page-hero__split > .fb-page-hero__deck:has(> .ad-form) { align-self: end; justify-self: stretch; }
+  [data-afd-look~="lists"] .ad-page main .fb-page-hero__deck > .ad-form { width: 100%; max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
+}
+[data-afd-look~="lists"] .ad-page main .ad-filterbar .ad-filterbtn:is([aria-expanded="true"], [data-active="true"], .is-active) { text-decoration: underline; text-underline-offset: 6px; }
 
 /* ==== The motion ==== */
 
