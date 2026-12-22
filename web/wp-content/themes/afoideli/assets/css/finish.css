@@ -236,6 +236,12 @@
   [data-afd-look~="lists"] .ad-page main .fb-page-hero__deck > .ad-form { width: 100%; max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
 }
 
+/* lost: Not found stands clear of the header, and its two ways out are the site's own buttons */
+[data-afd-look~="lost"] .ad-page:is(.error404 *) main .fb-page-hero .shell { padding-top: clamp(48px, 7vw, 120px); }
+[data-afd-look~="lost"] .ad-page:is(.error404 *) main .ad-btnrow { padding-bottom: clamp(60px, 8vw, 150px); gap: 12px; }
+[data-afd-look~="lost"] .ad-page:is(.error404 *) main .ad-btnrow .ad-btn { padding-inline: 22px; justify-content: center; }
+[data-afd-look~="lost"] .ad-page:is(.error404 *) main .ad-btnrow .ad-btn--secondary { border: 1px solid var(--ink); }
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it

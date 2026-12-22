@@ -720,8 +720,8 @@ function afoideli_pack_page( $lang, $key ) {
 		$main = preg_replace( '~<div class="fb-page-hero__deck">(?:<p>\[PLACEHOLDER\][^<]*</p>)?</div>~u', '', $main, 1 ) ?? $main;
 		$record['main'] = preg_replace( '~<div class="ad-span-6 ad-stack"><p class="ad-body-lg">\[PLACEHOLDER\][^<]*</p></div>~u', '', $main, 1 ) ?? $main;
 	}
-	if ( '/showrooms' === $key ) {
-		// The directory already has the contacts and the two showroom-specific actions.
+	if ( '/showrooms' === $key || '/__not-found' === $key ) {
+		// The directory already has the contacts and the two showroom-specific actions; Not found has the footer's.
 		$record['main'] = preg_replace( '~<div class="ad-wrap"><aside class="ad-assist">(?:(?!</aside>).)*\[PLACEHOLDER\].*?</aside></div>~s', '', $record['main'], 1 ) ?? $record['main'];
 	}
 	// The collection and brand directories already label their own filters and links.
