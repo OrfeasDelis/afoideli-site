@@ -2,7 +2,7 @@
   "id": "tap-category",
   "title": "Taps category page",
   "state": "locked",
-  "version": 11,
+  "version": 12,
   "lockedOn": "2026-12-14",
   "decision": "D-212",
   "specification": "docs/design/pages/TAP_CATEGORY.md",
@@ -104,7 +104,7 @@
   "pins": {
     "docs/locks/tap-category.md": "8b7d565bc2e187759c36b947d0d822c03a3d9451ae7310fe6c0cb0b54b3dccc6",
     "docs/design/pages/TAP_CATEGORY.md": "9255e98034e1485c9a789e7eea5980ee2a228c1fa426cf25b0c5b06cad452bcf",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "682f41c9698d869476ad86208d2c3e1125722c1ad759fec169aa93b5e733a812",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "94e5dc2c1965f38fc43ae8c287bd8d5ebd269096a6b905bfc2d9f88bd0f8655c",
     "web/wp-content/themes/afoideli/inc/tap-category.php": "af2079b2d63de3a959ae986f3ca2ec2e754cee78a435985706235a31d074e849",
     "web/wp-content/themes/afoideli/views/tap-category.php": "7daeab1f155d14f267b3414dc408724f8069da9a474ae19c987e199ae700ef7b",
     "web/wp-content/themes/afoideli/views/tap-category-card.php": "b402021bfe133e4471e0cb1a6138aba2459c09e8937c2ea069a17323b61667f4",
@@ -177,6 +177,12 @@
       "date": "2026-12-22",
       "decision": "D-212",
       "note": "uses as words; finishes by their official names"
+    },
+    {
+      "version": 12,
+      "date": "2026-12-22",
+      "decision": "D-212",
+      "note": "a finish in its maker's own words, in both languages"
     }
   ]
 }

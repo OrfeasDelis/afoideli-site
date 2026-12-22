@@ -286,7 +286,7 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 		'downloads' => array_values( array_filter( (array) ( $record['downloads'] ?? array() ), 'is_array' ) ),
 	);
 
-	$finishes          = afoideli_tapcoll_finishes( $record, $lang );
+	$finishes          = afoideli_tapcoll_finishes( $record );
 	$model['models']   = afoideli_tapcoll_models( $record, $lang, $prefix, $brand['name'], $finishes );
 	$model['finishes'] = afoideli_tapcoll_choices( $finishes, $model['models'] );
 	$model['groups']   = afoideli_tapcoll_groups( $model['models'], $lang );
@@ -391,13 +391,13 @@ function afoideli_tapcoll_facts( $record, $lang ) {
 }
 
 /**
- * The collection's finishes, in the record's order: `colours[]` with an id.
+ * The collection's finishes, in the record's order: `colours[]` with an id. A finish has its maker's own name in both
+ * languages, never a translation of it (D-212).
  *
- * @param array  $record The record.
- * @param string $lang   "el" or "en".
+ * @param array $record The record.
  * @return array<int, array{id: string, name: string, swatch: string}>
  */
-function afoideli_tapcoll_finishes( $record, $lang ) {
+function afoideli_tapcoll_finishes( $record ) {
 	$list = array();
 	foreach ( is_array( $record['colours'] ?? null ) ? $record['colours'] : array() as $colour ) {
 		if ( ! is_array( $colour ) || ! is_string( $colour['id'] ?? null ) || '' === $colour['id'] ) {
@@ -405,7 +405,7 @@ function afoideli_tapcoll_finishes( $record, $lang ) {
 		}
 		$list[] = array(
 			'id'     => $colour['id'],
-			'name'   => '' !== afoideli_family_text( $colour['name'] ?? '', $lang ) ? afoideli_family_text( $colour['name'], $lang ) : $colour['id'],
+			'name'   => '' !== afoideli_family_text( $colour['name'] ?? '', 'en' ) ? afoideli_family_text( $colour['name'], 'en' ) : $colour['id'],
 			'swatch' => afoideli_family_media( $colour['swatch'] ?? null ),
 		);
 	}
@@ -542,7 +542,7 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 			if ( ! is_array( $finish ) || ! is_string( $finish['id'] ?? null ) || '' === $finish['id'] || ! empty( $finish['separate'] ) || 'documented' !== ( $finish['status'] ?? 'documented' ) ) {
 				continue;
 			}
-			$label = afoideli_family_text( $finish['name'] ?? '', $lang );
+			$label = afoideli_family_text( $finish['name'] ?? '', 'en' ); // The maker's own words (D-212).
 			if ( isset( $names[ $finish['id'] ] ) ) {
 				$label = $names[ $finish['id'] ];
 			}
@@ -904,14 +904,14 @@ function afoideli_tapcoll_enquiry_resolve( $greek, $query, $english ) {
 		return false;
 	}
 	$names = array();
-	foreach ( afoideli_tapcoll_finishes( $record, 'el' ) as $finish ) {
+	foreach ( afoideli_tapcoll_finishes( $record ) as $finish ) {
 		$names[ $finish['id'] ] = $finish['name'];
 	}
 	foreach ( is_array( $product['finishes'] ?? null ) ? $product['finishes'] : array() as $finish ) {
 		if ( ! is_array( $finish ) || ( $finish['id'] ?? null ) !== $asked['fin'] || ! empty( $finish['separate'] ) || 'documented' !== ( $finish['status'] ?? 'documented' ) ) {
 			continue;
 		}
-		$name  = $names[ $finish['id'] ] ?? afoideli_family_text( $finish['name'] ?? '', 'el' );
+		$name  = $names[ $finish['id'] ] ?? afoideli_family_text( $finish['name'] ?? '', 'en' );
 		$codes = array( afoideli_family_text( $finish['note'] ?? '', 'el' ) );
 		foreach ( is_array( $product['scope']['included'] ?? null ) ? $product['scope']['included'] : array() as $part ) {
 			if ( preg_match( '/^Built-in piece:\s*(\S.*)$/', afoideli_family_text( $part, 'en' ), $m ) ) {

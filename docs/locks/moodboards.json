@@ -2,9 +2,9 @@
   "id": "moodboards",
   "title": "Moodboards",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-20",
-  "decision": "D-211",
+  "decision": "D-212",
   "specification": "docs/design/pages/MOODBOARDS.md",
   "records": null,
   "layout": {
@@ -52,7 +52,7 @@
   "pins": {
     "docs/locks/moodboards.md": "6c06f6f7054628e0c30216cbc7c42a7e10dfd6ea9620762ef77550a10338d4c4",
     "docs/design/pages/MOODBOARDS.md": "71b015c955fabf288dba39b2c458dd6b4625cd21f7db85d0f66f6046302b0abe",
-    "web/wp-content/plugins/afoideli-core/inc/moodboards/derive.php": "dac00910399039ca6fb84d999df5d6ba83f4176ccc5003f07bb2859a995c90df",
+    "web/wp-content/plugins/afoideli-core/inc/moodboards/derive.php": "8c2dac96ad93068b4c4ce47389a82be03c3a17d3b8f52a170e8db55e378b1304",
     "web/wp-content/plugins/afoideli-core/inc/moodboards.php": "dee1a4c990ebf35df43a8d8aa710c122f48503a9bcb48b2079c8e6291eedd3fa",
     "web/wp-content/themes/afoideli/inc/moodboards.php": "d57f5b3f5f129760c380b52ac9882c3bc4ebda953eeff363201a7fc5e8cccf0c",
     "web/wp-content/themes/afoideli/views/moodboards.php": "b25b0c960f78c09ab1048cbf196174aad2ac30614551469b36038860207735d7",
@@ -93,6 +93,12 @@
       "date": "2026-12-22",
       "decision": "D-211",
       "note": "the add button on a maker page is an icon"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-22",
+      "decision": "D-212",
+      "note": "a finish in its maker's own words, in both languages"
     }
   ]
 }

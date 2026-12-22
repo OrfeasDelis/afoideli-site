@@ -24,7 +24,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** The revision of the rule. Part of every build's fingerprint: a change here rebuilds the index. */
-const AFOIDELI_MOODBOARDS_RULE = 7;
+const AFOIDELI_MOODBOARDS_RULE = 8;
 
 /** The kinds of picture a choice or a cover can be. A labelled kind is named as such wherever it is shown. */
 const AFOIDELI_MOODBOARDS_TYPES = array(
@@ -413,10 +413,12 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 		$choices[ $by_src[ $src ] ] = $kept;
 	};
 
+	// A tap's finish has its maker's own name in both languages (D-212).
+	$words        = 'taps' === $category ? 'en' : $lang;
 	$colour_names = array();
 	foreach ( (array) ( $collection['colours'] ?? array() ) as $colour ) {
 		if ( is_array( $colour ) && is_string( $colour['id'] ?? null ) ) {
-			$colour_names[ $colour['id'] ] = afoideli_moodboards_text( $colour['name'] ?? '', $lang );
+			$colour_names[ $colour['id'] ] = afoideli_moodboards_text( $colour['name'] ?? '', $words );
 		}
 	}
 	foreach ( $products as $pid => $product ) {
@@ -473,7 +475,7 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 			continue;
 		}
 		foreach ( $finishes as $finish ) {
-			$label = afoideli_moodboards_text( $finish['name'] ?? '', $lang );
+			$label = afoideli_moodboards_text( $finish['name'] ?? '', $words );
 			$alt   = trim( $brand_name . ' ' . $model . ' · ' . $label );
 			$image = null;
 			$type  = '';
@@ -545,7 +547,7 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 		if ( ! is_array( $colour ) || 'documented' !== ( $colour['status'] ?? '' ) || ! is_string( $colour['id'] ?? null ) ) {
 			continue;
 		}
-		$label = afoideli_moodboards_text( $colour['name'] ?? '', $lang );
+		$label = afoideli_moodboards_text( $colour['name'] ?? '', $words );
 		$image = afoideli_moodboards_picture( $colour['swatch'] ?? null, $lang, trim( $brand_name . ' ' . $name . ' · ' . $label ) );
 		if ( null === $image ) {
 			if ( ! isset( $covered[ $colour['id'] ] ) ) {

@@ -39,6 +39,8 @@ export default async function tapCollection({ ROOT, check, read, get, lastMetric
     check(`${lang}: the finishes are a small row of samples at the head of the models: «all» and the eleven, by their official names (D-212)`,
       count(picker, /name="fin"/g) === 12 && /value="matt-british-gold-pvd" aria-label="Matt British Gold PVD"/.test(picker) && /class="no-mark">Matt British Gold PVD</.test(picker) &&
       html.indexOf('id="finishes"') > html.indexOf('<section id="products"'));
+    const fima = await get(`${lang === "en" ? "/en" : ""}/collections/fima-snap/`);
+    check(`${lang}: a finish the record translates is named in its maker's words (D-212)`, />BRUSHED CHAMPAGNE PVD</.test(fima.html) && !/class="no-mark">[^<]*[Α-Ωα-ω]/.test(fima.html));
     const models = between(html, '<section id="products"', '<dialog id="quick"');
     check(`${lang}: every product of the collection is a card linking to its page (${pilotProducts.length})`,
       count(models, /<li class="no-card"/g) === pilotProducts.length && pilotProducts.every((product) => models.includes(`/products/${product.slug}/"`)));

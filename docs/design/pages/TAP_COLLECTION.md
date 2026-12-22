@@ -2,7 +2,7 @@
 
 ## Uses and finish names (D-212)
 
-Each finish has its name under its sample, as the record holds it, in place of the code's middle part. The samples stand in
+Each finish has its name under its sample, in the maker's own words in both languages, in place of the code's middle part. The samples stand in
 even columns, four on a phone.
 
 This update governs where the sections below differ.

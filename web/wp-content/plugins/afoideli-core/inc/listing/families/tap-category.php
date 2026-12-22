@@ -287,20 +287,6 @@ function afoideli_ltaps_prepare( $source, string $family ): array {
 					}
 				}
 			}
-			// Share an unambiguous Greek translation across makers that print the same finish.
-			// Keep the maker's original words on product pages and in free-text search.
-			if ( 'el' === $lang ) {
-				foreach ( (array) ( $record['finishes'] ?? array() ) as $finish ) {
-					if ( ! empty( $finish['separate'] ) || 'documented' !== ( $finish['status'] ?? '' ) ) {
-						continue;
-					}
-					$en = afoideli_listing_value_key( afoideli_listing_text( $finish['name'] ?? '', 'en' ) );
-					$el = trim( afoideli_listing_text( $finish['name'] ?? '', 'el' ) );
-					if ( '' !== $en && preg_match( '/\p{Greek}/u', $el ) ) {
-						$context['finish_names'][ $en ][ $el ] = true;
-					}
-				}
-			}
 			if ( '' !== $set ) {
 				$context['counts'][ $lang ][ $set ] = ( $context['counts'][ $lang ][ $set ] ?? 0 ) + 1;
 			}
@@ -402,16 +388,9 @@ function afoideli_ltaps_terms( string $find, string $reference ): array {
 	return array_map( 'strval', array_keys( $terms ) );
 }
 
-/** One finish label for the option index and all its links. */
-function afoideli_ltaps_finish_text( $name, string $lang, array $context ): string {
-	$text = trim( afoideli_listing_text( $name, $lang ) );
-	if ( 'el' === $lang && '' !== $text && ! preg_match( '/\p{Greek}/u', $text ) ) {
-		$names = $context['finish_names'][ afoideli_listing_value_key( $text ) ] ?? array();
-		if ( 1 === count( $names ) ) {
-			$text = (string) array_key_first( $names );
-		}
-	}
-	return $text;
+/** A finish's label on a card, a link and a saved item: its maker's own words, in both languages (D-212). */
+function afoideli_ltaps_finish_text( $name ): string {
+	return trim( afoideli_listing_text( $name, 'en' ) );
 }
 
 /**
@@ -439,7 +418,7 @@ function afoideli_ltaps_project( string $kind, array $record, string $lang, arra
 		$links   = array();
 		$colours = array_column( (array) ( $record['colours'] ?? array() ), 'id' );
 		foreach ( $context['options'][ $lang ][ $uid ] ?? array() as $pair ) {
-			$text  = afoideli_ltaps_finish_text( $pair[0], $lang, $context );
+			$text  = afoideli_ltaps_finish_text( $pair[0] );
 			$metal = afoideli_listing_worded_family( AFOIDELI_LISTING_METALS, $pair[0] );
 			$id    = afoideli_listing_choice_id( $context['family'], $lang, 'finish', $metal );
 			if ( '' !== $metal && in_array( $pair[1], $colours, true ) ) {
@@ -508,7 +487,7 @@ function afoideli_ltaps_project( string $kind, array $record, string $lang, arra
 		if ( ! empty( $finish['separate'] ) || 'documented' !== ( $finish['status'] ?? '' ) ) {
 			continue;
 		}
-		$text = afoideli_ltaps_finish_text( $finish['name'] ?? '', $lang, $context );
+		$text = afoideli_ltaps_finish_text( $finish['name'] ?? '' );
 		$metal = afoideli_listing_worded_family( AFOIDELI_LISTING_METALS, $finish['name'] ?? '' );
 		if ( '' !== $text && '' !== $metal ) {
 			$finishes[ $metal ] = afoideli_listing_group( AFOIDELI_LISTING_METALS, $metal, $lang );
@@ -592,7 +571,7 @@ function afoideli_ltaps_set_order( array $context, string $lang ): array {
 return array(
 	'family'    => 'tap-category',
 	'category'  => AFOIDELI_LTAPS_CATEGORY,
-	'version'   => 6,
+	'version'   => 7,
 	'page_type' => 'category',
 	'kinds'     => array(
 		'collection' => 'collection',

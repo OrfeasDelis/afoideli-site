@@ -2,7 +2,7 @@
   "id": "tap-collection",
   "title": "Tap collection page",
   "state": "locked",
-  "version": 13,
+  "version": 14,
   "lockedOn": "2026-12-14",
   "decision": "D-212",
   "specification": "docs/design/pages/TAP_COLLECTION.md",
@@ -176,9 +176,9 @@
     ]
   },
   "pins": {
-    "docs/locks/tap-collection.md": "62478fae7af899ba91f5d8b03e099e89919d628fc327ac571371dc5f8bc10484",
-    "docs/design/pages/TAP_COLLECTION.md": "a1f6bd29623d54dc2acf7a7334f376e17e4215b62358c9192b477d1055f60607",
-    "web/wp-content/themes/afoideli/inc/tap-collection.php": "812ef37b0f2a2c53df4337a5010bd3d431a71d5f01cc5e6086a22afb4e43600e",
+    "docs/locks/tap-collection.md": "8438107c693978af99f9494e61fde8e392453cbd3a05ad853472e279ef1713ae",
+    "docs/design/pages/TAP_COLLECTION.md": "ef4d1a5995aaa77a5d25e17ea72b7d831a2bdf07e3cf10e3dd83c08d101ba09f",
+    "web/wp-content/themes/afoideli/inc/tap-collection.php": "f803606d5194135f650792f1586556f76ceaa5e2a6d9f1d38ed4bc83dc2e6e15",
     "web/wp-content/themes/afoideli/views/tap-collection.php": "52e5e4e289acbde3a5d711109bda6a9d82d5aa83a065a1769b70ef2819c6b23e",
     "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "39aa7b3ef0b0edec3cd4cdd2fc23dfde80ce2575e9c79b464f0ccbe9833ef387",
     "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "833708f8350ddf3adef3a9195b5403be9220327c1d64ab10c0b93ce28a0f9110"
@@ -261,6 +261,12 @@
       "date": "2026-12-22",
       "decision": "D-212",
       "note": "uses as words; finishes by their official names"
+    },
+    {
+      "version": 14,
+      "date": "2026-12-22",
+      "decision": "D-212",
+      "note": "a finish in its maker's own words, in both languages"
     }
   ]
 }

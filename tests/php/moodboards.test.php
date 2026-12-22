@@ -269,7 +269,7 @@ return array(
 			'finishes' => array( array( 'id' => 'copper', 'name' => array( 'el' => 'Χαλκός', 'en' => 'Copper' ), 'swatch' => '/media/cu.webp', 'status' => 'documented' ) ),
 		);
 		$d = afoideli_moodboards_derive( $afd_mb_collection( 'mk-c', 'mk', 'C', 'taps' ), $afd_mb_brand( 'mk', 'Maker' ), array( 'mk-c' => $p ), 'el', $afd_mb_labels );
-		afd_same( 'Χαλκός', $d['choices'][0]['label'] );
+		afd_same( 'Copper', $d['choices'][0]['label'], 'a tap finish keeps its maker\'s own name (D-212)' );
 		afd_true( str_contains( $d['choices'][0]['hay'], 'χαλκοσ' ) && str_contains( $d['choices'][0]['hay'], 'copper' ), 'both languages find it' );
 	},
 	'no size and no article code in what a visitor reads; a finish named only by one takes a recorded name' => static function () use ( $afd_mb_brand, $afd_mb_collection, $afd_mb_img, $afd_mb_labels ) {

@@ -19,12 +19,15 @@ still bind were carried into `docs/rules/standing-decisions.md`.
 1. **The taps category** offers its uses as words on one line, «Όλα» first, as the other category pages offer their
    sub-categories. The import no longer chooses a picture for each use (D-063).
 2. **General outside, official inside.** The category's Finish filter keeps the general families (D-211). A tap
-   collection and a tap product name each finish under its sample as its record holds it («Matt Gun Metal PVD»), in place
+   collection and a tap product name each finish under its sample («Matt Gun Metal PVD»), in place
    of the middle part of the article code («P5», D-052). The codes stay in each model's table and beside the choice.
 
-**Decided by the build:** samples stand in even columns so that a long name stays whole. Where a record holds a Greek
-translation of the maker's name (Fima, part of Zucchetti), the Greek page keeps showing it; whether it should show the
-maker's own words there too is open for the owner.
+3. **The maker's own words on the Greek pages too.** Asked whether every finish should have them, in place of the Greek
+   translations some Fima and Zucchetti records hold, he answered «correct». The collection, the product, the saved list,
+   an enquiry and a moodboard name a tap's finish as its maker prints it. The records keep both names, and a search finds
+   either. A handle sold separately is a described part, not a finish, and keeps its Greek.
+
+**Decided by the build:** samples stand in even columns so that a long name stays whole.
 
 ## D-211 · 2026-12-22 · The site is compacted: choices before codes, general filters, a menu by place
 

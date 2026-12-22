@@ -2,7 +2,7 @@
   "id": "tap-product",
   "title": "Tap product page",
   "state": "locked",
-  "version": 11,
+  "version": 12,
   "lockedOn": "2026-12-15",
   "decision": "D-212",
   "specification": "docs/design/pages/TAP_PRODUCT.md",
@@ -152,9 +152,9 @@
     ]
   },
   "pins": {
-    "docs/locks/tap-product.md": "26b3edb0ba70d72ed44cfb6f7aecc0a64d96164a55fd28f1402ea51dcd09cb77",
-    "docs/design/pages/TAP_PRODUCT.md": "64f9ca467638f96364325ef73d6c5c1d9c4db0c05ebc1fe8e9572b36073ca209",
-    "web/wp-content/themes/afoideli/inc/tap-product.php": "bc42c02b7d951e34813c8499a8393a07a81f5a077b4112f77e6aa8837c4b2b32",
+    "docs/locks/tap-product.md": "be3ce36d5da71d8fd892eeaec1d361b059e64d62eb1078b14b001f80e260d8e6",
+    "docs/design/pages/TAP_PRODUCT.md": "77faa1d42ef644e8953ba29f365f5e86a281cb9cd3185b47204ec3e29331e0cb",
+    "web/wp-content/themes/afoideli/inc/tap-product.php": "efc648b18cabaa3a27f755bbad0a4b3c113e7d66743e23772f86ff9281ecf568",
     "web/wp-content/themes/afoideli/views/tap-product.php": "bdf1c85b90d40f7fc4950d5bb00af94bf9801236fe47e60885ea71c1db1c3014",
     "web/wp-content/themes/afoideli/assets/css/tap-product.css": "70267a14c910b35565572dcb16e69cb5f622c81db3a4f5dde1a1df12c0845e52",
     "web/wp-content/themes/afoideli/assets/js/tap-product.js": "03302d5dfaa0e09b84ac128816f2812a19fe6ff5e8e71df58965d8797a2b3200"
@@ -225,6 +225,12 @@
       "date": "2026-12-22",
       "decision": "D-212",
       "note": "a finish without a sample takes one column"
+    },
+    {
+      "version": 12,
+      "date": "2026-12-22",
+      "decision": "D-212",
+      "note": "a finish in its maker's own words, in both languages"
     }
   ]
 }
