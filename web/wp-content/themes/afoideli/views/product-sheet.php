@@ -39,7 +39,7 @@ $afoideli_ps_icons = array(
 $afoideli_ps_trail = afoideli_word( $afoideli_ps_lang, 'site.shell.breadcrumb', 'en' === $afoideli_ps_lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' );
 $afoideli_ps_more  = afoideli_word( $afoideli_ps_lang, 'site.shell.breadcrumbMore', 'en' === $afoideli_ps_lang ? 'Show full path' : 'Εμφάνιση πλήρους διαδρομής' );
 $afoideli_ps_ask   = 'samples' === $afoideli_ps_m['request'] ? $afoideli_ps_l['samples'] : $afoideli_ps_l['enquiry'];
-$afoideli_ps_query = null !== $afoideli_ps_ch ? afoideli_ps_selection_query( $afoideli_ps_ch['code'] ) : '';
+$afoideli_ps_query = null !== $afoideli_ps_ch ? afoideli_ps_finish_query( $afoideli_ps_ch ) : '';
 $afoideli_ps_photos = array_values(
 	array_filter(
 		$afoideli_ps_m['finishes'],
@@ -120,7 +120,7 @@ endforeach;
 				<div class="ps-palette">
 	<?php foreach ( $afoideli_ps_m['finishes'] as $afoideli_ps_index => $afoideli_ps_finish ) : ?>
 					<label class="ps-choice<?php echo 'documented' !== $afoideli_ps_finish['status'] ? ' is-' . esc_attr( $afoideli_ps_finish['status'] ) : ''; ?>">
-						<input class="ad-sr" type="radio" name="article" value="<?php echo esc_attr( $afoideli_ps_finish['id'] ); ?>" data-code="<?php echo esc_attr( (string) $afoideli_ps_finish['code'] ); ?>" data-row="<?php echo esc_attr( null === $afoideli_ps_finish['row'] ? '' : (string) $afoideli_ps_finish['row'] ); ?>"<?php echo null !== $afoideli_ps_finish['photo'] ? ' data-photo="' . esc_url( $afoideli_ps_finish['photo']['url'] ) . '" data-alt="' . esc_attr( $afoideli_ps_finish['photo']['alt'] ) . '" data-width="' . esc_attr( (string) $afoideli_ps_finish['photo']['width'] ) . '" data-height="' . esc_attr( (string) $afoideli_ps_finish['photo']['height'] ) . '"' . afoideli_family_srcset_data( 'photo-srcset', $afoideli_ps_finish['photo']['url'], $afoideli_ps_finish['photo']['width'] ) : ''; ?><?php echo $afoideli_ps_index === $afoideli_ps_sel['index'] ? ' checked' : ''; ?><?php echo $afoideli_ps_index === $afoideli_ps_sel['first'] ? ' data-first' : ''; ?><?php echo 'unavailable' === $afoideli_ps_finish['status'] ? ' disabled' : ''; ?> hidden>
+						<input class="ad-sr" type="radio" name="article" value="<?php echo esc_attr( $afoideli_ps_finish['id'] ); ?>" data-code="<?php echo esc_attr( (string) $afoideli_ps_finish['code'] ); ?>"<?php echo '' !== $afoideli_ps_finish['fin'] ? ' data-fin="' . esc_attr( $afoideli_ps_finish['fin'] ) . '"' : ''; ?> data-row="<?php echo esc_attr( null === $afoideli_ps_finish['row'] ? '' : (string) $afoideli_ps_finish['row'] ); ?>"<?php echo null !== $afoideli_ps_finish['photo'] ? ' data-photo="' . esc_url( $afoideli_ps_finish['photo']['url'] ) . '" data-alt="' . esc_attr( $afoideli_ps_finish['photo']['alt'] ) . '" data-width="' . esc_attr( (string) $afoideli_ps_finish['photo']['width'] ) . '" data-height="' . esc_attr( (string) $afoideli_ps_finish['photo']['height'] ) . '"' . afoideli_family_srcset_data( 'photo-srcset', $afoideli_ps_finish['photo']['url'], $afoideli_ps_finish['photo']['width'] ) : ''; ?><?php echo $afoideli_ps_index === $afoideli_ps_sel['index'] ? ' checked' : ''; ?><?php echo $afoideli_ps_index === $afoideli_ps_sel['first'] ? ' data-first' : ''; ?><?php echo 'unavailable' === $afoideli_ps_finish['status'] ? ' disabled' : ''; ?> hidden>
 		<?php if ( '' !== $afoideli_ps_finish['swatch'] ) : ?>
 						<span class="ps-square"<?php echo null !== $afoideli_ps_finish['photo'] ? ' data-sizes="' . esc_attr( $afoideli_ps_sizes['thumbnail'] ) . '"' : ''; ?>><img src="<?php echo esc_url( $afoideli_ps_finish['swatch'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_ps_finish['swatch'], 0, $afoideli_ps_sizes['square'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> alt="" width="1600" height="1600" loading="lazy" decoding="async"></span>
 		<?php elseif ( ! empty( $afoideli_ps_finish['photo']['url'] ) ) : ?>
@@ -236,6 +236,7 @@ endforeach;
 	</section>
 <?php endif; ?>
 
+	<?php echo afoideli_browse_html( $afoideli_ps_m['siblings'], $afoideli_ps_lang ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 	<?php echo afoideli_look_room_html( $afoideli_ps_m['closing'], $afoideli_ps_lang ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 
 	<dialog class="ps-viewer" aria-modal="true" aria-labelledby="view-title">

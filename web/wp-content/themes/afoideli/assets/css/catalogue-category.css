@@ -1,0 +1,60 @@
+/*
+ * The catalogue category pages (docs/design/pages/CATALOGUE_CATEGORY.md, D-216), on the tiles category's sheet
+ * (tile-category.css, loaded first). Here: how few collections stand as large rooms, a product's piece on its ground,
+ * the colours, and the filters as one line of links.
+ */
+.cc .td-intro { padding-bottom: var(--space-5); border-bottom: var(--rule); }
+.cc-jump { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+.cc .cc-jump a { display: inline-flex; align-items: center; min-height: var(--size-touch); font-size: 15px; text-decoration: none; }
+.cc .cc-jump a:hover { text-decoration: underline; }
+.cc .td-set { margin-top: clamp(28px, 2.8vw, 52px); }
+.cc .td-set + .td-set { margin-top: clamp(64px, 6.2vw, 116px); }
+.cc .cc-title { margin: 0 0 clamp(18px, 1.7vw, 30px); font-size: var(--ed-head, clamp(28px, 2.6vw, 48px)); font-weight: var(--weight-regular); letter-spacing: -.045em; line-height: 1.1; }
+.cc .cc-sets > .cc-title { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+.cc .td-line { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--color-text-secondary); }
+.cc .td-summary { display: none; }
+
+/* A few collections are rooms, not thumbnails. */
+.cc-sets--few .td-grid { grid-template-columns: minmax(0, 1fr); }
+.cc-sets--few .td-picture { aspect-ratio: 4 / 3; }
+.cc-sets--one .td-grid { grid-template-columns: minmax(0, 1fr); }
+.cc-sets--one .td-picture { aspect-ratio: 4 / 3; }
+.cc-sets--one .td-summary { display: block; margin: var(--space-4) 0 0; font-size: 17px; line-height: 1.5; max-width: 38ch; }
+.cc .cc-sets--one h3 { font-size: clamp(34px, 3.6vw, 68px); letter-spacing: -.05em; line-height: 1.04; }
+
+/* A piece cut out on white stands on the ground; a photograph fills its frame. */
+.cc .td-contain { background: var(--card-media-bg); }
+.cc .td-contain img { object-fit: contain; padding: 9%; mix-blend-mode: multiply; }
+.cc :is(.td-card--product, .td-card--colour) h3 { font-size: 17px; line-height: 1.3; }
+.cc .td-card--colour .td-picture { aspect-ratio: 4 / 3; }
+.cc .td-card--colour h3 { margin-top: var(--space-3); }
+.cc .td-card--product .td-owner { min-height: 0; margin-top: var(--space-3); margin-bottom: 2px; }
+.cc .td-card--product .td-owner a { min-height: 24px; }
+.cc :is(.cc-products, .cc-colours) .td-grid { gap: clamp(28px, 2.6vw, 48px) var(--grid-gap); }
+
+.cc-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+.cc-count { margin: 0; font-size: 14px; color: var(--color-text-secondary); }
+.cc-filters { margin-bottom: clamp(20px, 1.9vw, 34px); border-top: var(--rule); }
+.cc-group { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: var(--rule); }
+.cc-label { padding-top: 10px; font-size: 13px; color: var(--color-text-secondary); }
+.cc-chips { display: flex; gap: 0 var(--space-5); overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); }
+.cc-chips::-webkit-scrollbar { display: none; }
+.cc .cc-chips a { display: inline-flex; flex: none; align-items: center; min-height: var(--size-touch); font-size: 15px; text-decoration: none; color: var(--color-text-secondary); box-shadow: inset 0 0 0 0 var(--ink); }
+.cc .cc-chips a:hover { color: var(--ink); }
+.cc .cc-chips [aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 0 var(--ink); }
+.cc[aria-busy="true"] .cc-products .td-grid { opacity: .45; }
+
+@media (min-width: 761px) {
+  .cc .td-grid[data-threes] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cc .td-grid[data-threes] .td-picture { aspect-ratio: 3 / 2; }
+  .cc .td-intro { grid-template-columns: minmax(0, 1fr) auto; }
+  .cc-sets--few .td-grid { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .cc-sets--few .td-picture { aspect-ratio: 4 / 5; }
+  .cc-sets--one .td-card { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 76px); align-items: end; }
+  .cc-sets--one .td-picture { aspect-ratio: 5 / 4; }
+  .cc-sets--one .td-words { padding-bottom: var(--space-2); }
+  .cc-group { grid-template-columns: 116px minmax(0, 1fr); align-items: start; }
+  .cc-label { padding-top: 0; line-height: var(--size-touch); }
+  .cc-chips { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
+}
+.cc .td-makers { margin-top: clamp(48px, 4.6vw, 86px); }

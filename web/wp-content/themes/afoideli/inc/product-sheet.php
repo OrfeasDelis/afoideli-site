@@ -183,12 +183,14 @@ function afoideli_ps_page( $hit, $request ) {
 
 /**
  * The codes the address asks for: every value of `cod` in the query as it came (a key given twice is two values).
- * Read only to be compared with the record's codes.
+ * Read only to be compared with the record's codes. A finish whose maker prints no code is named by its id, `fin`
+ * (D-216), and stands here as "fin:<id>".
  *
  * @return string[]
  */
 function afoideli_ps_query() {
-	return afoideli_family_query( array( 'cod' ), false )['cod'] ?? array();
+	$asked = afoideli_family_query( array( 'cod', 'fin' ), false );
+	return array_merge( $asked['cod'] ?? array(), array_map( static fn( $id ) => 'fin:' . $id, $asked['fin'] ?? array() ) );
 }
 
 /**
@@ -210,6 +212,7 @@ function afoideli_ps_finishes( $record, $collection, $lang ) {
 			$place[ $colour['id'] ] = $index;
 		}
 	}
+	$tile = afoideli_ps_is_tile( $record );
 	$list = array();
 	foreach ( is_array( $record['finishes'] ?? null ) ? $record['finishes'] : array() as $index => $finish ) {
 		if ( ! is_array( $finish ) || ! is_string( $finish['id'] ?? null ) || '' === $finish['id'] || true === ( $finish['separate'] ?? null ) ) {
@@ -243,6 +246,7 @@ function afoideli_ps_finishes( $record, $collection, $lang ) {
 			'swatch' => afoideli_family_media( $finish['swatch'] ?? null ),
 			'status' => in_array( $finish['status'] ?? 'documented', array( 'unavailable', 'unknown' ), true ) ? $finish['status'] : 'documented',
 			'code'   => $code,
+			'fin'    => null === $code && ! $tile ? $id : '',
 			'row'    => $row,
 			'image'  => is_int( $image ) ? $image : null,
 			'photo'  => $photo,
@@ -464,6 +468,8 @@ function afoideli_ps_selection( $finishes, $lead, $id, $asked ) {
 	foreach ( $finishes as $index => $finish ) {
 		if ( null !== $finish['code'] && ! isset( $by_code[ $finish['code'] ] ) ) {
 			$by_code[ $finish['code'] ] = $index;
+		} elseif ( '' !== $finish['fin'] ) {
+			$by_code[ 'fin:' . $finish['fin'] ] = $index;
 		}
 	}
 	$named = array();
@@ -581,6 +587,7 @@ function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 			$model['shots'][] = $picture + array( 'stage' => afoideli_look_stage( $picture ) );
 		}
 	}
+	$model['siblings'] = afoideli_browse_products( $record, $lang );
 	$model['closing'] = null === $model['room'] ? afoideli_look_room( $collection, $lang, $prefix, $seen ) : null;
 
 	// What the maker states of a product outside the tiles is read at once, and its files are named.
@@ -599,7 +606,7 @@ function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 	}
 	$model['files'] = $tile && null !== $coll && null !== $coll['path'] && ( array() !== (array) ( $collection['downloads'] ?? array() ) || is_array( $collection['technical'] ?? null ) ) ? $coll['path'] . '#documents' : null;
 
-	$model['selection_query'] = null !== $chosen && $selection['from_query'] ? afoideli_ps_selection_query( $chosen['code'] ) : '';
+	$model['selection_query'] = null !== $chosen && $selection['from_query'] ? afoideli_ps_finish_query( $chosen ) : '';
 
 	$model['band']    = afoideli_family_band( $model );
 	$model['islands'] = array( 'LiveEnquiryForm' => array( $model['band']['props'] ) );
@@ -636,6 +643,16 @@ function afoideli_ps_guides( $model ) {
  */
 function afoideli_ps_selection_query( $code ) {
 	return is_string( $code ) && '' !== $code ? http_build_query( array( 'cod' => $code ), '', '&', PHP_QUERY_RFC3986 ) : '';
+}
+
+/**
+ * The query of a finish's address: its code, or its id where the maker prints no code.
+ *
+ * @param array $finish A finish of afoideli_ps_finishes().
+ * @return string Without "?"; "" for a tile's finish without a code.
+ */
+function afoideli_ps_finish_query( $finish ) {
+	return '' !== $finish['fin'] ? http_build_query( array( 'fin' => $finish['fin'] ), '', '&', PHP_QUERY_RFC3986 ) : afoideli_ps_selection_query( $finish['code'] );
 }
 
 /**
@@ -945,18 +962,19 @@ function afoideli_ps_enquiry_resolve( $greek, $query, $english ) {
 		);
 	}
 	$parts = explode( '=', $query, 2 );
-	if ( str_contains( $query, '&' ) || 'cod' !== urldecode( $parts[0] ) || ! isset( $parts[1] ) ) {
+	if ( str_contains( $query, '&' ) || ! in_array( urldecode( $parts[0] ), array( 'cod', 'fin' ), true ) || ! isset( $parts[1] ) ) {
 		return false;
 	}
 	$code       = urldecode( $parts[1] );
+	$held       = 'fin' === urldecode( $parts[0] ) ? 'fin' : 'code';
 	$collection = is_string( $record['collection'] ?? null ) ? afoideli_record( 'collection', $record['collection'] ) : null;
 	$finishes   = afoideli_ps_finishes( $record, $collection, 'el' );
 	foreach ( $finishes as $finish ) {
-		if ( '' !== $code && $code === $finish['code'] ) {
+		if ( '' !== $code && $code === $finish[ $held ] ) {
 			$fact  = afoideli_ps_row_facts( afoideli_ps_facts( $record, $finishes, 'el' ), $finish['row'] );
 			return array(
-				'key'   => $greek . '?' . afoideli_ps_selection_query( $code ),
-				'label' => implode( ' · ', array_filter( array_map( 'afoideli_family_plain', array( $title, $finish['name'], $finish['group'], $fact['size'], $fact['thickness'], $fact['surface'], $code ) ), 'strlen' ) ),
+				'key'   => $greek . '?' . afoideli_ps_finish_query( $finish ),
+				'label' => implode( ' · ', array_filter( array_map( 'afoideli_family_plain', array( $title, $finish['name'], $finish['group'], $fact['size'], $fact['thickness'], $fact['surface'], (string) $finish['code'] ) ), 'strlen' ) ),
 			);
 		}
 	}

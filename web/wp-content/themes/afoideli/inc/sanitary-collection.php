@@ -648,6 +648,7 @@ function afoideli_sancol_model( $hit, $lang ) {
 		'showrooms' => $prefix . '/showrooms',
 	);
 
+	$model['related'] = afoideli_browse_collections( $record, $lang );
 	$model['band']    = afoideli_family_band( $model );
 	$model['islands'] = array(
 		'LiveEnquiryForm' => array( $model['band']['props'] ),

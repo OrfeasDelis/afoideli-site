@@ -226,6 +226,7 @@
   const notice = one(".tc-changed");
   const search = one(".find-colour input");
   const invalid = one(".invalid-link");
+  const byColour = range.hasAttribute("data-by-colour");
   const row = code => code.closest("tr");
   const surface = code => code.closest("tbody").dataset.surface;
   const option = input => input.closest("label");
@@ -298,10 +299,14 @@
       picture.alt = alt;
     }
     material?.classList.toggle("shows-decor", Boolean(worn));
+    // Elsewhere than tiles (D-216): a plank's strip is laid in courses, and a colour says its code and its few words.
+    if (range.hasAttribute("data-strip") && src) one(".specimen").style.setProperty("--strip", "url(" + JSON.stringify(src) + ")");
+    const about = one(".tc-about");
+    if (about) about.textContent = base?.dataset.about || "";
     if (boardAction) boardAction.hidden = Boolean(worn) || !src || !picture || (picture.complete && !picture.naturalWidth);
     if (reset) reset.hidden = choice === first && selected === initial && !decor;
     const order = one(".tc-order");
-    if (order) order.hidden = !selected || Boolean(worn);
+    if (order) order.hidden = (!selected && !byColour) || Boolean(worn);
     const shows = one(".tc-shows");
     if (shows) {
       shows.hidden = !worn;
@@ -311,6 +316,8 @@
       }
     }
     article = null;
+    // Where the maker prints no code, the colour is what a visitor asks for.
+    if (byColour && choice) article = { id: collection + "-" + choice.value, sel: words, href: path + "?" + new URLSearchParams({ col: choice.value }) };
     if (!selected) return;
     const heading = one(".tc-finish th > span", selected.closest("tbody"));
     const line = [words, plain(heading?.lastChild),
@@ -351,7 +358,7 @@
     for (const block of all(".tc-matrix", table)) block.hidden = !one("tbody:not([hidden])", block);
   }
   function address(write = true) {
-    const params = selected ? queryFor(selected) : new URLSearchParams();
+    const params = selected ? queryFor(selected) : new URLSearchParams(byColour && choice && (choice !== first || location.search) ? { col: choice.value } : {});
     const search = params.size ? "?" + params : "";
     if (write) {
       history.replaceState(history.state, "", location.pathname + search + location.hash);
@@ -480,6 +487,20 @@
     const pair = one(".board-pair", dialog);
     const note = one(".reference", dialog);
     let answer = null;
+    const json = { headers: { Accept: "application/json" }, credentials: "omit" };
+    // What a tile's selection places: an exact article, or a visual reference.
+    async function selectionChoice(settings) {
+      const params = new URLSearchParams({ lang: settings.lang || "", sel: selected ? "?" + queryFor(selected) : "", v: String(settings.build ?? ""), collection });
+      const response = await fetch(settings.route + "?" + params, json);
+      return response.ok ? response.json() : { found: false };
+    }
+    // A colour by itself (D-189, D-216): the sample the Moodboards index holds for it, a visual reference.
+    async function colourChoice(settings) {
+      const key = collection + "|c:" + choice.value;
+      const response = await fetch(settings.choices + "?" + new URLSearchParams({ lang: settings.lang || "", ids: key, v: String(settings.build ?? "") }), json);
+      const held = response.ok ? (await response.json()).choices?.[key] : null;
+      return held ? { found: true, exact: false, choices: [held], entry: { id: collection, name, brand, href: path } } : { found: false };
+    }
     openBoard.addEventListener("click", async () => {
       const settings = config();
       const words = (settings && settings.words) || {};
@@ -492,11 +513,9 @@
       link.hidden = true;
       status.textContent = words.loading || "";
       dialog.showModal();
-      const params = new URLSearchParams({ lang: settings?.lang || "", sel: selected ? "?" + queryFor(selected) : "", v: String(settings?.build ?? ""), collection });
       try {
         if (!settings || !site().moodboards) throw new Error("no boards");
-        const response = await fetch(settings.route + "?" + params, { headers: { Accept: "application/json" }, credentials: "omit" });
-        answer = response.ok ? await response.json() : { found: false };
+        answer = byColour ? await colourChoice(settings) : await selectionChoice(settings);
       } catch {
         answer = { found: false };
       }
@@ -526,10 +545,13 @@
   function restore() {
     const query = new URLSearchParams(location.search);
     const requested = ["col", "sur", "cod"].every(key => query.getAll(key).length === 1) && findCode(query);
-    const code = requested || initial;
+    // A colour alone: that colour, in the article nearest the page's own.
+    const alone = query.size === 1 && query.has("col") ? byId(query.get("col")) : null;
+    const own = alone && codes.filter(code => colourOf(code) === alone);
+    const code = requested || (alone ? (own.includes(initial) ? initial : own[0]) : initial);
     clearSearch();
-    choose(code ? colourOf(code) : first, code, false, false);
-    if (invalid && !requested && (query.has("cod") || (query.has("col") && !query.has("siz")) || (query.has("sur") && !query.has("siz")))) invalid.hidden = false;
+    choose(alone || (code ? colourOf(code) : first), code, false, false);
+    if (invalid && !requested && !alone && (query.has("cod") || (query.has("col") && !query.has("siz")) || (query.has("sur") && !query.has("siz")))) invalid.hidden = false;
     // An address that names a size alone opens the table of codes on that size.
     if (filter && query.size === 1 && query.has("siz") && [...filter.options].some(o => o.value && o.value === query.get("siz"))) {
       filter.value = query.get("siz");

@@ -1,0 +1,573 @@
+<?php
+/**
+ * The catalogue category pages (docs/design/pages/CATALOGUE_CATEGORY.md, D-216): /categories/<category>/ and
+ * /en/categories/<category>/ for every category without a listing of its own, natural materials, parquet, shading,
+ * accessories, wall panels, radiators, wellness, mirrors and kitchens. One template on the tiles category's cards and
+ * sheet: the collections first, then every product of the category on the same page. A category whose makers sell no
+ * separate product (a floor, a terrazzo) shows its colours there instead, each opening its collection on that colour.
+ *
+ * How it joins the theme: on the shared base (inc/family.php). Everything listed comes from the listing tables the
+ * import prepares (the plugin's inc/listing/families/catalogue-category.php); no record is read (D-103).
+ *
+ * The filters are plain links (`line`, `set`, `maker`, one choice in each, by its words): the server answers them, and
+ * assets/js/catalogue-category.js fetches the same addresses. The canonical is the path alone. Later products have
+ * their own address, …/products/page/2.
+ *
+ * @package afoideli
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** The family's name, as the page record and the listing mapping carry it. */
+const AFOIDELI_CATPAGE_FAMILY = 'catalogue-category';
+
+/** The groups of the filters, in their order. */
+const AFOIDELI_CATPAGE_FACETS = array( 'line', 'set', 'maker' );
+
+/** Up to how many products a category still shows its colours too. */
+const AFOIDELI_CATPAGE_FEW = 3;
+
+/**
+ * The family's interface words. Content never comes from here.
+ *
+ * @param string $lang "el" or "en".
+ * @return array<string, string>
+ */
+function afoideli_catpage_labels( $lang ) {
+	$el = array(
+		'collections'   => 'Συλλογές',
+		'collection'    => 'Η συλλογή',
+		'products'      => 'Προϊόντα',
+		'colours'       => 'Χρώματα',
+		'all'           => 'Όλα',
+		'filters'       => 'Φίλτρα',
+		'see'           => 'Δείτε τη συλλογή',
+		'more'          => 'Περισσότερα προϊόντα',
+		'of'            => 'από',
+		'brands'        => 'Εργοστάσια',
+		'empty'         => 'Δεν βρέθηκαν προϊόντα για αυτές τις επιλογές.',
+		'clear'         => 'Καθαρισμός',
+		'failed'        => 'Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.',
+		'coll_one'      => '%d συλλογή',
+		'coll_other'    => '%d συλλογές',
+		'prod_one'      => '%d προϊόν',
+		'prod_other'    => '%d προϊόντα',
+		'colour_one'    => '%d χρώμα',
+		'colour_other'  => '%d χρώματα',
+		'and'           => 'και',
+		'page'          => 'σελίδα %d',
+		'pending'       => 'Εικόνα σε αναμονή',
+		'business'      => 'Αφοί Δελή',
+	);
+	$en = array(
+		'collections'   => 'Collections',
+		'collection'    => 'The collection',
+		'products'      => 'Products',
+		'colours'       => 'Colours',
+		'all'           => 'All',
+		'filters'       => 'Filters',
+		'see'           => 'See the collection',
+		'more'          => 'More products',
+		'of'            => 'of',
+		'brands'        => 'Brands',
+		'empty'         => 'No products for this selection.',
+		'clear'         => 'Clear all',
+		'failed'        => 'Could not load results. Please try again.',
+		'coll_one'      => '%d collection',
+		'coll_other'    => '%d collections',
+		'prod_one'      => '%d product',
+		'prod_other'    => '%d products',
+		'colour_one'    => '%d colour',
+		'colour_other'  => '%d colours',
+		'and'           => 'and',
+		'page'          => 'page %d',
+		'pending'       => 'Image pending',
+		'business'      => 'Afoi Deli',
+	);
+	$labels     = 'en' === $lang ? $en : $el;
+	$definition = afoideli_family_definition( AFOIDELI_CATPAGE_FAMILY );
+	foreach ( AFOIDELI_CATPAGE_FACETS as $facet ) {
+		$labels[ $facet ] = (string) ( $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ] ?? $facet );
+	}
+	$labels['pending'] = afoideli_word( $lang, 'ds.imagePending', $labels['pending'] );
+	return $labels;
+}
+
+// ------------------------------------------------------------------------------------------------- the route
+
+/**
+ * The page a request asks for, or null: a category of the family, or a sub-category one of its collections names, with
+ * a term in the language and something to list; alone, or followed by a later page of its products.
+ *
+ * @param array $request afoideli_current_request().
+ * @return array|null
+ */
+function afoideli_catpage_route( $request ) {
+	static $hits = array();
+	if ( ! function_exists( 'afoideli_listing_list' ) || ! defined( 'AFOIDELI_LCAT_CATEGORIES' ) && null === afoideli_family_definition( AFOIDELI_CATPAGE_FAMILY ) || ! is_array( $request ) ) {
+		return null;
+	}
+	if ( ! preg_match( '#^/categories/([a-z0-9-]+)(?:/(?!products(?:/|$)|page(?:/|$))([a-z0-9-]+))?(?:/products/page/([1-9][0-9]{0,3}))?$#', (string) ( $request['key'] ?? '' ), $match ) || ! in_array( $match[1], AFOIDELI_LCAT_CATEGORIES, true ) ) {
+		return null;
+	}
+	$lang = (string) $request['lang'];
+	$sub  = $match[2] ?? '';
+	$page = isset( $match[3] ) && '' !== $match[3] ? (int) $match[3] : 1;
+	if ( isset( $match[3] ) && '' !== $match[3] && 1 === $page ) {
+		return null;
+	}
+	$key = $lang . ':' . $match[1] . '/' . $sub . ':' . $page;
+	if ( array_key_exists( $key, $hits ) ) {
+		return $hits[ $key ];
+	}
+	$hits[ $key ] = null;
+	$at           = $match[1] . ( '' !== $sub ? '-' . $sub : '' );
+	$list         = afoideli_listing_list( AFOIDELI_CATPAGE_FAMILY, $lang, $at );
+	$category     = afoideli_family_term( $match[1], $lang );
+	$term         = '' === $sub ? $category : afoideli_family_term( $match[1] . '/' . $sub, $lang );
+	if ( null === $list || null === $category || null === $term || 0 === array_sum( $list['totals'] ) ) {
+		return null;
+	}
+	$state = afoideli_catpage_state( $list );
+	if ( $page > 1 && ( $page - 1 ) * afoideli_family_batch( AFOIDELI_CATPAGE_FAMILY ) >= $state['total'] ) {
+		return null;
+	}
+	$other = 'el' === $lang ? 'en' : 'el';
+	$there = afoideli_listing_list( AFOIDELI_CATPAGE_FAMILY, $other, $at );
+	$both  = null !== $there && array_sum( $there['totals'] ) > 0 && null !== afoideli_family_term( $match[1] . ( '' !== $sub ? '/' . $sub : '' ), $other );
+
+	$hits[ $key ] = array(
+		'id'       => $match[1],
+		'category' => $category,
+		'sub'      => '' === $sub ? null : array(
+			'id'   => $sub,
+			'name' => $term->name,
+		),
+		'list'     => $list,
+		'state'    => $state,
+		'number'   => $page,
+		'langs'    => $both ? array( $lang, $other ) : array( $lang ),
+		'other'    => $there,
+	);
+	return $hits[ $key ];
+}
+
+afoideli_family_register(
+	AFOIDELI_CATPAGE_FAMILY,
+	array(
+		'route'   => 'afoideli_catpage_route',
+		'page'    => 'afoideli_catpage_page',
+		'missing' => static function ( $request ) {
+			return defined( 'AFOIDELI_LCAT_CATEGORIES' ) && preg_match( '#^/categories/([a-z0-9-]+)(?:/[a-z0-9-]+)?/(?:products|page)(?:/|$)#', (string) ( $request['key'] ?? '' ), $match ) && in_array( $match[1], AFOIDELI_LCAT_CATEGORIES, true );
+		},
+		'after'   => 'tile-category',
+		'cards'   => 'afoideli_catpage_cards_html',
+	)
+);
+
+/**
+ * The filters of the address: one choice in each group the page offers, by its words. Words the page does not hold are
+ * ignored. With them, how many products the selection leaves.
+ *
+ * @param array $list afoideli_listing_list().
+ * @return array{words: array<string, string>, filters: array<string, int[]>, total: int}
+ */
+function afoideli_catpage_state( $list ) {
+	$definition = afoideli_family_definition( AFOIDELI_CATPAGE_FAMILY );
+	$asked      = afoideli_family_query( AFOIDELI_CATPAGE_FACETS, false );
+	$words      = array();
+	$filters    = array();
+	foreach ( AFOIDELI_CATPAGE_FACETS as $facet ) {
+		$text = trim( (string) ( $asked[ $facet ][0] ?? '' ) );
+		if ( '' === $text || empty( $list['offered'][ $facet ] ) ) {
+			continue;
+		}
+		foreach ( afoideli_listing_all_choices( $definition, $list, $facet, 60 ) as $choice ) {
+			if ( afoideli_listing_value_key( $choice['text'] ) === afoideli_listing_value_key( $text ) ) {
+				$words[ $facet ]   = $choice['text'];
+				$filters[ $facet ] = array( (int) $choice['id'] );
+				break;
+			}
+		}
+	}
+	return array(
+		'words'   => $words,
+		'filters' => $filters,
+		'total'   => array() === $filters ? (int) ( $list['totals']['product'] ?? 0 ) : (int) ( afoideli_listing_totals( $definition, $list, $filters, '' )['product'] ?? 0 ),
+	);
+}
+
+/**
+ * A path with a selection.
+ *
+ * @param string                $path  A site path.
+ * @param array<string, string> $words The choice of each group.
+ * @param string                $hash  A fragment, with "#".
+ * @return string
+ */
+function afoideli_catpage_at( $path, $words, $hash = '' ) {
+	$pairs = array();
+	foreach ( AFOIDELI_CATPAGE_FACETS as $facet ) {
+		if ( isset( $words[ $facet ] ) && '' !== $words[ $facet ] ) {
+			$pairs[] = $facet . '=' . rawurlencode( $words[ $facet ] );
+		}
+	}
+	return $path . ( array() === $pairs ? '' : '?' . implode( '&', $pairs ) ) . $hash;
+}
+
+// ------------------------------------------------------------------------------------------------- the page
+
+/**
+ * The page record.
+ *
+ * @param array $hit     afoideli_catpage_route().
+ * @param array $request afoideli_current_request().
+ * @return array|null
+ */
+function afoideli_catpage_page( $hit, $request ) {
+	return afoideli_family_page(
+		AFOIDELI_CATPAGE_FAMILY,
+		$request,
+		static function ( $lang, $frame ) use ( $hit ) {
+			$model = afoideli_catpage_model( $hit, $lang );
+			return array(
+				'main'    => afoideli_family_view( 'catalogue-category', array( 'afoideli_cc' => $model ) ),
+				'head'    => afoideli_catpage_head( $model, $frame ),
+				'islands' => new \stdClass(),
+			);
+		}
+	);
+}
+
+/**
+ * Cards of the listing tables made ready to print (views/catalogue-card.php): the address, the picture and the words.
+ *
+ * @param array  $cards  Cards of afoideli_listing_slice().
+ * @param string $kind   "collection" or "product".
+ * @param string $lang   "el" or "en".
+ * @param array  $labels afoideli_catpage_labels().
+ * @param bool   $set    Whether a product's line names its collection.
+ * @return array
+ */
+function afoideli_catpage_dress( $cards, $kind, $lang, $labels, $set = true ) {
+	$prefix = 'en' === $lang ? '/en' : '';
+	$ready  = array();
+	foreach ( $cards as $card ) {
+		$picture        = $card['picture'];
+		$picture['url'] = afoideli_family_media( $picture['src'] );
+		$line           = '';
+		if ( 'collection' === $kind ) {
+			$line = $card['products'] > 0 ? afoideli_family_count( $labels, 'prod', $card['products'] )
+				: ( array() !== $card['colours'] ? afoideli_family_count( $labels, 'colour', count( $card['colours'] ) ) : '' );
+		} else {
+			$line = implode( ' · ', array_filter( array( $card['type'], $set && ! str_contains( $card['type'], $card['set'] ) ? $card['set'] : '' ), 'strlen' ) );
+		}
+		$ready[] = array(
+			'id'      => $card['id'],
+			'kind'    => $kind,
+			'name'    => $card['name'],
+			'path'    => $prefix . ( 'collection' === $kind ? '/collections/' : '/products/' ) . $card['slug'],
+			'brand'   => array(
+				'name' => $card['brand']['name'],
+				'path' => $prefix . '/brands/' . $card['brand']['id'],
+			),
+			'line'    => $line,
+			'summary' => $card['summary'] ?? '',
+			'contain' => ! empty( $card['contain'] ),
+			'picture' => $picture,
+		);
+	}
+	return $ready;
+}
+
+/**
+ * Prints dressed cards.
+ *
+ * @param array  $cards  afoideli_catpage_dress().
+ * @param array  $labels The labels.
+ * @param string $sizes  The `sizes` of their pictures.
+ * @param bool   $eager  Whether the first picture is the page's first.
+ */
+function afoideli_catpage_print( $cards, $labels, $sizes, $eager = false ) {
+	foreach ( $cards as $afoideli_card ) {
+		$afoideli_card_l     = $labels;
+		$afoideli_card_sizes = $sizes;
+		$afoideli_card_eager = $eager;
+		include get_template_directory() . '/views/catalogue-card.php';
+		$eager = false;
+	}
+}
+
+/**
+ * The plugin's filter afoideli_listing_cards_html: the cards the listing route answers, by the same template.
+ *
+ * @param string|null $html  What an earlier family answered.
+ * @param array       $cards The cards.
+ * @param array       $args  family, lang, sub, kind, filters, offset, term.
+ * @return string
+ */
+function afoideli_catpage_cards_html( $html, $cards, $args ) {
+	unset( $html );
+	$labels = afoideli_catpage_labels( (string) $args['lang'] );
+	ob_start();
+	afoideli_catpage_print( afoideli_catpage_dress( $cards, (string) $args['kind'], (string) $args['lang'], $labels ), $labels, afoideli_tiles_sizes() );
+	return (string) ob_get_clean();
+}
+
+/**
+ * Everything the template prints, from the listing tables.
+ *
+ * @param array  $hit  afoideli_catpage_route().
+ * @param string $lang "el" or "en".
+ * @return array
+ */
+function afoideli_catpage_model( $hit, $lang ) {
+	$labels     = afoideli_catpage_labels( $lang );
+	$definition = afoideli_family_definition( AFOIDELI_CATPAGE_FAMILY );
+	$list       = $hit['list'];
+	$state      = $hit['state'];
+	$prefix     = 'en' === $lang ? '/en' : '';
+	$base       = $prefix . '/categories/' . $hit['id'];
+	$path       = null === $hit['sub'] ? $base : $base . '/' . $hit['sub']['id'];
+	$batch      = afoideli_family_batch( AFOIDELI_CATPAGE_FAMILY );
+	$number     = (int) $hit['number'];
+	$offset     = ( $number - 1 ) * $batch;
+	$scope      = (int) ( $list['totals']['product'] ?? 0 );
+
+	$sets  = 1 === $number ? afoideli_listing_slice( $definition, $list, 'collection', 0, 24 ) : array();
+	$cards = $state['total'] > $offset ? afoideli_listing_slice( $definition, $list, 'product', $offset, $batch, $state['filters'] ) : array();
+
+	// The colours, where the category has few products or none: each opens its collection on that colour.
+	$colours = array();
+	if ( $scope <= AFOIDELI_CATPAGE_FEW ) {
+		foreach ( $sets as $set ) {
+			foreach ( $set['colours'] as $colour ) {
+				$colours[] = array(
+					'id'      => $set['id'] . '-' . $colour['id'],
+					'kind'    => 'colour',
+					'name'    => $colour['name'],
+					'path'    => $prefix . '/collections/' . $set['slug'] . '?col=' . rawurlencode( $colour['id'] ) . '#range',
+					'brand'   => null,
+					'line'    => implode( ' · ', array_filter( array( $colour['note'], count( $sets ) > 1 ? $set['name'] : '' ), 'strlen' ) ),
+					'summary' => '',
+					'contain' => false,
+					'picture' => array(
+						'url'      => afoideli_family_media( $colour['swatch'] ),
+						'width'    => 0,
+						'height'   => 0,
+						'alt'      => '',
+						'position' => '',
+					),
+				);
+			}
+		}
+	}
+
+	// The filters: one line of links for each group, the chosen one marked, and «Όλα» to leave it.
+	$groups = array();
+	foreach ( AFOIDELI_CATPAGE_FACETS as $facet ) {
+		if ( empty( $list['offered'][ $facet ] ) ) {
+			continue;
+		}
+		$words = $state['words'];
+		unset( $words[ $facet ] );
+		$rest    = $state['filters'];
+		unset( $rest[ $facet ] );
+		$choices = array(
+			array(
+				'text'    => $labels['all'],
+				'n'       => null,
+				'path'    => afoideli_catpage_at( $path, $words, '#products' ),
+				'current' => ! isset( $state['words'][ $facet ] ),
+			),
+		);
+		$found   = afoideli_listing_choices( $definition, $list, $facet, $rest, '', '', 0, 60 )['choices'];
+		foreach ( $found as $choice ) {
+			$choices[] = array(
+				'text'    => $choice['text'],
+				'path'    => afoideli_catpage_at( $path, array_merge( $words, array( $facet => $choice['text'] ) ), '#products' ),
+				'current' => ( $state['words'][ $facet ] ?? null ) === $choice['text'],
+			);
+		}
+		if ( count( $choices ) > 2 || isset( $state['words'][ $facet ] ) ) {
+			$groups[] = array(
+				'id'      => $facet,
+				'label'   => $labels[ $facet ],
+				'choices' => $choices,
+			);
+		}
+	}
+
+	$makers = array();
+	foreach ( $sets as $set ) {
+		$makers[ $set['brand']['id'] ] = $set['brand']['name'];
+	}
+	foreach ( afoideli_listing_all_choices( $definition, $list, 'maker', 60 ) as $maker ) {
+		if ( ! in_array( $maker['text'], $makers, true ) ) {
+			$makers[ '' !== $maker['sample'] ? $maker['sample'] : $maker['text'] ] = $maker['text'];
+		}
+	}
+	uasort( $makers, static fn( $a, $b ) => afoideli_listing_compare( $a, $b, $lang ) );
+
+	return array(
+		'lang'        => $lang,
+		'langs'       => $hit['langs'],
+		'labels'      => $labels,
+		'id'          => $hit['id'],
+		'name'        => $hit['category']->name,
+		'sub'         => $hit['sub'],
+		'base'        => $base,
+		'path'        => $path,
+		'number'      => $number,
+		'here'        => afoideli_family_sequence_path( $path, 'product', $number ),
+		'other'       => $hit['other'],
+		'batch'       => $batch,
+		'home'        => array(
+			'label' => afoideli_word( $lang, 'site.common.home', 'en' === $lang ? 'Home' : 'Αρχική' ),
+			'path'  => '' === $prefix ? '/' : '/en',
+		),
+		'trail'       => afoideli_word( $lang, 'site.shell.breadcrumb', 'en' === $lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ),
+		'collections' => afoideli_catpage_dress( $sets, 'collection', $lang, $labels ),
+		'products'    => array(
+			'cards'  => afoideli_catpage_dress( $cards, 'product', $lang, $labels, (int) ( $list['totals']['collection'] ?? 0 ) !== 1 ),
+			'total'  => $state['total'],
+			'scope'  => $scope,
+			'offset' => $offset,
+			'next'   => $offset + count( $cards ) < $state['total'] ? afoideli_catpage_at( afoideli_family_sequence_path( $path, 'product', $number + 1 ), $state['words'] ) : '',
+		),
+		'colours'     => $colours,
+		'counts'      => array(
+			'coll' => (int) ( $list['totals']['collection'] ?? 0 ),
+			'prod' => $scope,
+		),
+		'groups'      => $groups,
+		'filtered'    => array() !== $state['words'],
+		'makers'      => array_map(
+			static function ( $id, $name ) use ( $prefix ) {
+				return array(
+					'name' => $name,
+					'path' => $prefix . '/brands/' . $id,
+				);
+			},
+			array_keys( $makers ),
+			$makers
+		),
+		'assist'      => afoideli_family_assist( $lang ),
+	);
+}
+
+/**
+ * «3 συλλογές · 29 προϊόντα», or the colours where there is no product.
+ *
+ * @param array $model afoideli_catpage_model().
+ * @return string[]
+ */
+function afoideli_catpage_counts( $model ) {
+	$labels = $model['labels'];
+	return array_values(
+		array_filter(
+			array(
+				$model['counts']['coll'] > 0 ? afoideli_family_count( $labels, 'coll', $model['counts']['coll'] ) : '',
+				$model['counts']['prod'] > 0 ? afoideli_family_count( $labels, 'prod', $model['counts']['prod'] ) : '',
+				0 === $model['counts']['prod'] && array() !== $model['colours'] ? afoideli_family_count( $labels, 'colour', count( $model['colours'] ) ) : '',
+			),
+			'strlen'
+		)
+	);
+}
+
+// ------------------------------------------------------------------------------------------------- the head
+
+/**
+ * The `sizes` of a category's first picture by how many collections the page has (assets/css/catalogue-category.css).
+ *
+ * @param int $count The collections.
+ * @return string
+ */
+function afoideli_catpage_sizes( $count ) {
+	if ( 1 === $count ) {
+		return '(max-width: 760px) 100vw, (max-width: 1560px) 58vw, 900px';
+	}
+	return $count < 4 ? '(max-width: 760px) 100vw, (max-width: 1560px) ' . ( 2 === $count ? '46vw, 710px' : '31vw, 470px' ) : afoideli_tiles_sizes();
+}
+
+/**
+ * The page's head: as the tiles category's.
+ *
+ * @param array $model afoideli_catpage_model().
+ * @param array $frame The language's /__frame record.
+ * @return array
+ */
+function afoideli_catpage_head( $model, $frame ) {
+	$labels      = $model['labels'];
+	$heading     = $model['name'] . ( null !== $model['sub'] ? ' · ' . $model['sub']['name'] : '' );
+	$later       = $model['number'] > 1 ? $labels['products'] . ', ' . sprintf( $labels['page'], $model['number'] ) : '';
+	$title       = implode( ' · ', array_filter( array( $heading, $later, $labels['business'] ), 'strlen' ) );
+	$description = $heading . ': ' . afoideli_family_series( afoideli_catpage_counts( $model ), $labels['and'] ) . '. ' . afoideli_family_series( array_column( $model['makers'], 'name' ), $labels['and'] ) . '.' . ( '' !== $later ? ' ' . $later . '.' : '' );
+
+	$picture = null;
+	foreach ( array_merge( $model['collections'], $model['products']['cards'] ) as $card ) {
+		if ( '' !== $card['picture']['url'] ) {
+			$picture = $card['picture'];
+			break;
+		}
+	}
+	$el = '/categories/' . $model['id'] . ( null !== $model['sub'] ? '/' . $model['sub']['id'] : '' );
+	return afoideli_family_head(
+		$frame,
+		array(
+			'title'         => $title,
+			'description'   => $description,
+			'path'          => $model['here'],
+			'alternates'    => afoideli_family_alternates(
+				array(
+					'el' => afoideli_family_sequence_path( $el, 'product', $model['number'] ),
+					'en' => afoideli_family_sequence_path( '/en' . $el, 'product', $model['number'] ),
+				),
+				afoideli_family_sequence_langs( $model, 'product' )
+			),
+			'picture'       => $picture,
+			'og'            => 'list',
+			'preload'       => null !== $picture ? $picture['url'] : null,
+			'preload_width' => null !== $picture ? $picture['width'] : 0,
+			'preload_sizes' => afoideli_catpage_sizes( count( $model['collections'] ) ),
+			'priority'      => true,
+			'ld'            => static function ( $description, $canonical, $picture ) use ( $model, $heading ) {
+				$page = array(
+					'@type'       => 'CollectionPage',
+					'@id'         => $canonical . '#page',
+					'url'         => $canonical,
+					'name'        => $heading,
+					'description' => $description,
+					'inLanguage'  => $model['lang'],
+					'breadcrumb'  => array( '@id' => $canonical . '#breadcrumb' ),
+				);
+				if ( null !== $picture ) {
+					$page['image'] = $picture['url'];
+				}
+				$view = array() !== $model['collections'] ? array(
+					'cards'  => $model['collections'],
+					'total'  => $model['counts']['coll'],
+					'offset' => 0,
+				) : $model['products'];
+				if ( array() !== $view['cards'] ) {
+					$page['mainEntity'] = afoideli_family_collection_list( $view );
+				}
+				$crumbs = array(
+					$model['home'],
+					array(
+						'label' => $model['name'],
+						'path'  => $model['base'],
+					),
+				);
+				if ( null !== $model['sub'] ) {
+					$crumbs[] = array(
+						'label' => $model['sub']['name'],
+						'path'  => $model['path'],
+					);
+				}
+				return afoideli_family_graph( array( $page, afoideli_family_breadcrumb( $crumbs, $canonical ) ) );
+			},
+		)
+	);
+}

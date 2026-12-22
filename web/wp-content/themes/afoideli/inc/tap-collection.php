@@ -328,6 +328,7 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 		}
 	}
 	$islands = array( 'SaveToggle' => $saves );
+	$model['related']           = afoideli_browse_collections( $record, $lang );
 	$model['band']              = afoideli_family_band( $model );
 	$islands['LiveEnquiryForm'] = array( $model['band']['props'] );
 	$model['islands']           = $islands;
