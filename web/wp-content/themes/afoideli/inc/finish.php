@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const AFOIDELI_FINISH = 'edges titles filters footer rooms pages open lay photos hover folds';
+const AFOIDELI_FINISH = 'edges titles filters footer rooms words pages open lay photos hover folds';
 
 /** The attribute of <html> the sheet and the script read. */
 function afoideli_finish_attribute() {

@@ -111,6 +111,21 @@
   [data-afd-look~="footer"] .ad-page .fx-map-links .footer-col:first-child { columns: 2; }
 }
 
+/* ==== The second pass over the look (D-218) ==== */
+
+/* words: labels, small links and form names are read, not deciphered: sentence case, never under 13px. A maker's line over a
+ * name keeps its capitals. */
+[data-afd-look~="words"] .ad-page :is(.ad-btn, .ad-btn > span, .ad-arrowlink > span, .ad-filterbtn, .ad-resultcount, .ad-resultcount strong, .ad-field__label, .ad-field__opt, .ad-fieldset > legend, .ad-eyebrow, .ad-table caption, .ad-table th, .ic-info > .kicker, .fb-section-heading .kicker) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-afd-look~="words"] .ad-page main :is(.ad-btn:not(.ad-btn--primary, .mb-add) > span, .ad-btnrow > .ad-btn, .ad-btn.fb-rest__summary, .ic-info > .ad-btn, .ic-links > .ad-btn, .ic-details > .ad-btn, .tcat-tools > .ad-btn, .tiles-tools > .ad-btn, .ad-arrowlink > span, .ad-download__action, .ad-form > .ad-btn--primary) { font-size: 14px; font-weight: 500; }
+[data-afd-look~="words"] .ad-page main .maker .mb-add-room .mb-add > span { font-size: 14px; font-weight: 500; }
+[data-afd-look~="words"] .ad-page main :is(.ad-field__label, .ad-field__opt, .ad-fieldset > legend, .ad-eyebrow, .ad-resultcount, .ad-resultcount strong, .ad-filterbtn, .ic-info > .kicker, .fb-section-heading .kicker, .ad-table caption, .ad-table th, .ad-caption) { font-size: 13px; }
+[data-afd-look~="words"] .ad-page main :is(.ad-fieldset > legend, .ad-eyebrow, .ic-info > .kicker, .fb-section-heading .kicker) { font-weight: 500; color: var(--color-text-secondary); }
+[data-afd-look~="words"] .ad-page main :is(.td-owner a, .mb-card-brand, .ps-maker) { font-size: 11px; letter-spacing: .06em; }
+[data-afd-look~="words"] .ad-page main .ps-credit > .ps-maker:not(:first-child) { font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it
