@@ -84,7 +84,7 @@ export async function checkPhone(page, base, lang) {
     const last = drawer.locator(".ad-shortlist__choice").last();
     const selected = await page.evaluate(() => window.AFD.saved.items().at(-1));
     assert(selected.sel && selected.href);
-    assert.equal(await last.locator(".ad-shortlist__selection").textContent(), selected.sel);
+    assert.equal(await last.locator(".ad-shortlist__selection").textContent(), selected.sel.split(" · ").join(", "));
     assert.equal(await last.getAttribute("href"), await page.evaluate(path => window.AFD.url(path), selected.href));
     assert(await view.isHidden());
     await page.keyboard.press("Escape");

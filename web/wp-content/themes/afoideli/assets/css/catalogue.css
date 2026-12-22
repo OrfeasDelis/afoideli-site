@@ -6,7 +6,7 @@
   --catalogue-muted: var(--base-stone-700);
 }
 .site-main:has(> .tcat) { padding-top: var(--space-2); }
-.ad-page :is(.tiles-head, .tcat-heading) h1,
+.ad-page :is(.tiles-head) h1,
 .ad-page .site-main:has(.site-listing) > .fb-page-hero h1 {
   font-size: var(--t-section);
   line-height: 1.06;
@@ -16,7 +16,7 @@
 }
 .tcat-intro { margin-block-start: var(--space-2); }
 .ad-page .ad-card__brand,
-.ad-page :is(.nt-maker, .tp-maker, .sp-brand, .ic-maker, .tc-maker) {
+.ad-page :is( .tp-maker) {
   font-size: var(--catalogue-label);
   letter-spacing: .075em;
   color: var(--catalogue-muted);
@@ -30,8 +30,7 @@
   text-wrap: pretty;
 }
 .ad-page .ad-card.ad-card--collection .ad-card__name { font-size: clamp(18px, 1.75vw, 26px); }
-.ad-page .ad-card :is(.ad-card__desc, .ad-card__type, .ad-facts, .product-facts),
-.ad-page .nt-projection, .ad-page .ic-options button, .ad-page .ic-chosen {
+.ad-page .ad-card :is(.ad-card__desc, .ad-card__type, .ad-facts), .ad-page .ic-options button, .ad-page .ic-chosen {
   font-size: var(--catalogue-detail);
   line-height: 1.45;
   color: var(--catalogue-muted);
@@ -47,12 +46,10 @@
   overflow-wrap: anywhere;
   margin-top: var(--space-1);
 }
-.ad-page .nt-item .ad-card__name .nt-type { font: inherit; margin: 0; }
 .ad-card__body, .ad-card__name a, .ad-facts li { min-width: 0; }
 .ad-page .ad-card .ad-facts { row-gap: var(--space-1); }
 @media (max-width: 760px) {
   .tcat-intro { gap: var(--space-3); margin-bottom: var(--space-3); }
-  .tcat-heading p { margin-top: var(--space-2); }
   .ad-page .ad-card .ad-card__body { padding-top: var(--space-3); }
   .ad-page .ad-card__name + .ad-card__type { margin-top: var(--space-1); }
   .ad-page .ad-card .ad-facts { column-gap: var(--space-1); margin-top: var(--space-2); }
@@ -61,8 +58,8 @@
   .ad-page .ic-picks button { grid-column: 1 / -1; }
 }
 /* The phone bar already groups the save and enquiry actions. Keep inline navigation as text links. */
-.ad-page :is(.ad-btn--primary[href="#enquiry"], .ic-links a[data-ask], .ad-assist .ad-btn,
-  .ps-actions .ps-save, .tp-actions .tp-copy, .tc-tools button[aria-pressed], .ps-actions .ps-copy),
+.ad-page :is(.ad-btn--primary[href="#enquiry"], .ad-assist .ad-btn,
+  .ps-actions .ps-save, .sp-actions .sp-save, .tp-actions .tp-save, .tc-tools button[aria-pressed]),
 #list-drawer .ad-drawer__foot .ad-btn {
   padding: var(--space-2) var(--space-4);
   border: var(--border-control) solid var(--ink);
@@ -77,45 +74,24 @@
   max-width: 100%;
   overflow-wrap: anywhere;
 }
-.ad-page :is(.ad-btn--primary[href="#enquiry"], .ic-links a[data-ask]),
+.ad-page a.ad-btn--primary[href="#enquiry"],
 #list-drawer .ad-drawer__foot .ad-btn {
   color: var(--color-on-action-primary);
   background: var(--color-action-primary);
-}
-.ad-page .mobile-actions > a.ad-btn--primary[href="#enquiry"] {
-  color: var(--ink);
-  background: transparent;
-  font-size: inherit;
-  padding-inline: var(--space-1);
 }
 .ad-page .ad-form .ad-btnrow button.ad-btn--primary[type=submit] { font-size: var(--catalogue-detail); letter-spacing: .04em; }
 .ad-page :is(.tc-tools, .ps-actions, .tp-actions, .sp-actions) { gap: var(--space-2) var(--space-3); flex-wrap: wrap; }
 .ad-page .ad-assist .ad-btn { font-weight: var(--weight-semibold); }
 @media (hover: hover) {
-  .ad-page :is(.ad-btn--primary[href="#enquiry"], .ic-links a[data-ask]):hover,
+  .ad-page a.ad-btn--primary[href="#enquiry"]:hover,
   #list-drawer .ad-drawer__foot .ad-btn:hover { background: var(--ink-panel-hover); color: var(--paper); }
-  .ad-page :is(.ad-assist .ad-btn, .ps-actions .ps-save, .tp-actions .tp-copy, .tc-tools button[aria-pressed]):hover {
+  .ad-page :is(.ad-assist .ad-btn, .ps-actions .ps-save, .sp-actions .sp-save, .tp-actions .tp-save, .tc-tools button[aria-pressed]):hover {
     background: var(--paper2);
   }
 }
 @media (max-width: 369px) {
   .sanitary .tiles-looks { column-gap: var(--space-2); justify-content: flex-start; }
   .ad-page .sanitary .tiles-head h1 { font-size: clamp(30px, 9.5vw, 35px); }
-}
-
-/* The same live controls reappear on upward scroll. Chips stay reachable in their own row. */
-.listing-bar [data-filter-count]:empty, .listing-quick small:empty { display: none; }
-.listing-bar [data-filter-count]:not(:empty), .listing-quick small:not(:empty) {
-  display: inline-grid;
-  place-items: center;
-  min-width: 1.4em;
-  padding-inline: 2px;
-  color: var(--paper);
-  background: var(--ink);
-  font-size: 12px;
-  font-weight: var(--weight-semibold);
-  line-height: 1.45;
-  letter-spacing: normal;
 }
 @media (max-width: 1050px) and (min-height: 480px) {
   .listing-bar.is-returning {
@@ -133,7 +109,6 @@
     margin-top: var(--space-1);
     gap: var(--space-2);
   }
-  .listing-bar .finish-note { grid-column: 1 / -1; }
   .listing-bar .ad-chiprow {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -148,63 +123,11 @@
 @media (max-width: 369px) {
   .listing-bar :is(.tiles-tabs, .tcat-views) { gap: var(--space-2); }
   .listing-bar [role=tab] { font-size: 14px; gap: 2px; }
-  .listing-bar :is(#filters, [data-open=""]):has([data-filter-count]:not(:empty))::after { content: none; }
-}
-
-/* Three short, explicitly named entry points, alongside the full filters. */
-.tcat .tcat-quick, .tiles .listing-quick { gap: var(--space-2); }
-.tcat .tcat-quick { display: flex; padding-top: var(--space-3); }
-.tcat .tcat-quick:empty, .tcat .tcat-quick:not(:has(button)) { display: none; }
-@media (max-width: 1050px) {
-  .tiles .listing-quick { order: 1; flex-basis: 100%; flex-wrap: nowrap; padding-bottom: var(--space-2); }
-  .tiles .listing-quick:not(:has(button:not([data-open="maker"]))) { display: none; }
-  .tiles .listing-quick [data-open=surface] { order: 1; }
-}
-@media (max-width: 1050px) {
-  .tiles .listing-quick button[data-open]:not([data-open=maker]), .tcat .tcat-quick button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex: 1 1 auto;
-    gap: var(--space-1);
-    min-width: 0;
-    min-height: var(--size-touch);
-    padding: var(--space-2);
-    border: var(--border-hairline) solid var(--color-border-control);
-    background: transparent;
-    color: var(--ink);
-    text-transform: none;
-    letter-spacing: normal;
-    font-family: inherit;
-    font-size: clamp(13px, 3.65vw, 15px);
-    font-weight: var(--weight-medium);
-    line-height: 1.25;
-    cursor: pointer;
-    overflow-wrap: anywhere;
-  }
-  :is(.tcat, .tiles) .listing-quick button:has(small:not(:empty))::after { display: none; }
-  .tiles .listing-quick button[data-open]:is(:focus-visible, :has(small:not(:empty))) {
-    border-color: var(--ink);
-    box-shadow: inset 0 0 0 1px var(--ink);
-  }
-}
-@media (max-width: 369px) {
-  .tiles .listing-quick, .tcat .tcat-quick { gap: var(--space-1); }
-  .tiles .listing-quick button[data-open]:not([data-open=maker]), .tcat .tcat-quick button {
-    padding-inline: var(--space-1);
-    gap: 2px;
-  }
-}
-/* D-124. A chevron opens a choice. The plus on a photograph saves it. */
-.ad-page :is(.menu-panel.concept .line button, .footer-index .footer-col button i, .visit .service-list button i)::before {
-  content: none;
 }
 .ad-page :is(
-  .menu-panel.concept .line button, .footer-index .footer-col button i, .visit .service-list button i,
-  button.ad-btn[aria-expanded], summary.ad-btn, .tiles-fold, .tcat-quick button,
+  button.ad-btn[aria-expanded], summary.ad-btn,
   .sanitary .facet-toggle, .finishes > summary, .ic-picks button > span:first-child,
-  .ic-bottom [data-more], .ic-details > summary, .ic-about > summary, .tiles-more button,
-  .sp-names, .catalogue-fold > summary, .nt-facts > summary, .nt-quick, .tp-compare
+  .ic-bottom [data-more], .tiles-more button, .catalogue-fold > summary, .tp-compare
 )::after {
   content: "";
   display: inline-block;
@@ -220,23 +143,13 @@
   vertical-align: middle;
   transition: transform var(--duration-fast) ease;
 }
-.ad-page :is(.ic-picks button > span:first-child, .sp-names, .tp-compare)::after { margin-left: .55em; }
-.ad-page .menu-panel.concept .line button::after,
-.ad-page .footer-index .footer-col button i::after,
-.ad-page .visit .service-list button i::after {
-  width: 10px;
-  height: 10px;
-}
-.ad-page :is(
-  .menu-panel.concept .line button, button.ad-btn, .tiles-fold, .tcat-quick button,
-  .sanitary .facet-toggle, .ic-bottom [data-more], .sp-names
-)[aria-expanded="true"]::after,
-.ad-page :is(.footer-index .footer-col, .visit .service-list) button[aria-expanded="true"] i::after,
+.ad-page :is(.ic-picks button > span:first-child, .tp-compare)::after { margin-left: .55em; }
+.ad-page :is( button.ad-btn,
+  .sanitary .facet-toggle, .ic-bottom [data-more])[aria-expanded="true"]::after,
 .ad-page .ic-picks button[aria-expanded="true"] > span:first-child::after,
-.ad-page details:is(.finishes, .ic-details, .ic-about, .catalogue-fold, .nt-facts, .fb-rest)[open] > summary::after,
+.ad-page details:is(.finishes, .catalogue-fold, .fb-rest)[open] > summary::after,
 .ad-page details[open] > summary.ad-btn::after { transform: translateY(2px) rotate(225deg); }
-.ad-page :is(.nt-facts > summary, .nt-quick) > .ad-icon { display: none; }
-.ad-page .site-main :is(.nt-quick, .tp-compare)[aria-haspopup="dialog"]::after { transform: rotate(-45deg); }
+.ad-page .site-main :is( .tp-compare)[aria-haspopup="dialog"]::after { transform: rotate(-45deg); }
 @media (prefers-reduced-motion: reduce) {
   .ad-page :is(button[aria-expanded], summary, button[aria-expanded] i)::after { transition: none; }
 }
@@ -287,24 +200,6 @@
   .ad-page [data-listing] #collections .ad-media--4x5 { aspect-ratio: 5 / 4; }
   .ad-page :is(.tcat,.sanitary) #collections .ad-media--4x5 { aspect-ratio: 3 / 2; }
 }
-@media (min-width: 450px) {
-  .listing-bar [role=tab]::before {
-    content: "";
-    background: currentColor;
-    width: 17px;
-    height: 17px;
-    align-self: center;
-    margin-right: 3px;
-    flex: none;
-    mask: var(--view-icon) center / contain no-repeat;
-  }
-  .listing-bar [role=tab][aria-controls=collections] {
-    --view-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M1.5 3.5h17v13h-17zM2 14l5-5 3 3 3-2 5 5'/%3E%3Ccircle cx='13.7' cy='7.4' r='1' /%3E%3C/svg%3E");
-  }
-  .listing-bar [role=tab][aria-controls=products] {
-    --view-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z'/%3E%3C/svg%3E");
-  }
-}
 
 /* D-211. A colour family's dot beside its name, in every filter. */
 .ad-dot {
@@ -319,19 +214,16 @@
 
 /* D-217. The interface rules every page shares: no capitals, no tracked labels, no mark on a link inside the site. */
 .ad-page { --kicker-tracking: 0; --label-tracking: 0; --fb-go-mark: none; }
-.ad-page :is(
-  .type-eyebrow, .type-brand-label, .ad-brand-label, .kicker, .button, .editorial-link, .ad-eyebrow, .ad-btn, .ad-arrowlink,
-  .ad-pagenav__label, .ad-pagenav a, .ad-tab, .ad-filterbtn, .ad-resultcount, .ad-clear, .ad-card__brand, .ad-explorer__tag,
-  .ad-badge, .ad-scope__title, .ad-field__label, .ad-toast--inline, .hbtn, .header-picks small, .footer-bottom,
-  .section-nav a, .config-readout small, .fb-collection-subhead, .fb-product-subhead
-),
+.ad-page :is( .type-brand-label, .kicker, .button, .ad-eyebrow, .ad-btn,
+  .ad-pagenav__label, .ad-pagenav a, .ad-tab, .ad-filterbtn, .ad-resultcount, .ad-clear, .ad-card__brand,
+  .ad-badge, .ad-field__label, .ad-toast--inline, .hbtn, .header-picks small, .footer-bottom,
+  .section-nav a, .config-readout small),
 .ad-page :is(.ad-optiongroup, .ad-fieldset) > legend,
-.ad-page .ad-table thead th,
-.ad-page :is(.fb-collection-facts, .fb-product-facts, .brand-fact-rail) dt {
+.ad-page .ad-table thead th {
   text-transform: none;
   letter-spacing: 0;
 }
-.ad-page :is(.type-eyebrow, .type-brand-label, .ad-brand-label, .kicker, .ad-card__brand, .ad-field__label, .ad-btn, .ad-arrowlink, .ad-filterbtn, .ad-clear) { font-size: 14px; }
+.ad-page :is( .type-brand-label, .kicker, .ad-card__brand, .ad-field__label, .ad-btn, .ad-filterbtn, .ad-clear) { font-size: 14px; }
 
 /* The trail: the page's parents, a chevron between them. */
 .ad-page .trail { margin: 0; }
@@ -348,7 +240,8 @@ a:hover > .brand-mark { text-decoration: underline; text-underline-offset: 4px; 
 /* The invitation to a visit: one line and its button. */
 .ad-page .ad-assist { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
 .ad-page .ad-assist .ad-h3 { margin: 0; }
-.brand-mark img[src*="scavolini"], .hv-marks img[src*="scavolini"] { filter: grayscale(1); }
+/* A logo with paper inside a filled shape keeps its own tones: the ink filter would close it. */
+:is(.brand-mark, .hv-marks) .is-filled { filter: grayscale(1); }
 
 /* No line above a card, a heading or a bar of filters: the gaps keep the groups apart. */
 .ad-page .ad-card { border-top: 0; padding-top: 0; }
@@ -362,3 +255,8 @@ a:hover > .brand-mark { text-decoration: underline; text-underline-offset: 4px; 
 .ad-page .ad-btnrow { gap: var(--space-3) var(--space-6); }
 .ad-page .ad-btnrow > a.ad-btn--primary { padding: var(--space-2) var(--space-6); border: var(--border-control) solid var(--ink); background: var(--color-action-primary); color: var(--color-on-action-primary); justify-content: center; line-height: 1.35; }
 .ad-page .ad-btnrow > a.ad-btn--primary:hover { background: var(--ink-panel-hover); color: var(--paper); }
+
+/* One space above the title of every list page: a sub-category's trail takes it instead. */
+.ad-page main:is(.td, .makers-page):not(:has(.trail)),
+.ad-page main:has(> :is(.tcat, .tiles)):not(:has(.trail)) { padding-top: clamp(8px, 2vw, 32px); }
+.ad-page main.sr { padding-top: clamp(16px, 3.2vw, 48px); }

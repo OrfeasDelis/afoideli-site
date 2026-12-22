@@ -1,0 +1,39 @@
+/* The search page (inc/search.php): one field, then the brands, the collections and the products found. */
+.sr { padding-top: var(--space-5); }
+.sr-open { padding-bottom: var(--space-8); }
+.sr-form { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-4); }
+.sr-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  border-bottom: var(--border-hairline) solid var(--color-border-control);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(18px, 1.7vw, 26px);
+  letter-spacing: -.02em;
+}
+.sr-form input::placeholder { color: var(--color-text-secondary); opacity: 1; }
+.sr-form input:focus-visible { outline: var(--border-strong) solid var(--color-focus-ring); outline-offset: 2px; }
+.sr-form .ad-btn { flex: none; min-height: 52px; }
+.sr-group { padding-bottom: clamp(48px, 5vw, 88px); }
+.sr-group h2 { margin: 0 0 var(--space-4); font-size: var(--ed-head, clamp(30px, 3.2vw, 56px)); font-weight: var(--weight-regular); letter-spacing: -.045em; line-height: 1.1; }
+.sr-group > p + p { margin-top: var(--space-4); }
+.sr-brands { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-10); margin: 0; padding: 0; list-style: none; }
+.sr-brands a { display: flex; align-items: center; min-height: 60px; color: inherit; text-decoration: none; }
+.sr .ad-grid { gap: clamp(28px, 3.4vw, 58px) var(--gap-tight); }
+.ad-page .sr .ad-card { border: 0; padding: 0; }
+.ad-page .sr .ad-grid > .ad-card:last-child:nth-child(odd) { grid-column: auto; display: block; }
+.ad-page .sr .ad-grid > .ad-card .ad-card__body { display: flex; flex-direction: column; gap: 2px; padding-top: var(--space-3); }
+.ad-page .sr .ad-card .ad-card__body > * { margin: 0; }
+.sr .ad-card__brand { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); }
+.sr .ad-card--collection .ad-media { aspect-ratio: 5 / 4; }
+.sr .ad-card--model .ad-media img { padding: 0; }
+.sr-rest { margin-top: var(--space-8); }
+.sr-rest > summary { width: fit-content; list-style: none; cursor: pointer; }
+.sr-rest > summary::-webkit-details-marker { display: none; }
+.sr-rest[open] > summary { display: none; }
+.sr-more { margin-top: var(--space-8); }

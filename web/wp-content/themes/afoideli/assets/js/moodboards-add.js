@@ -8,8 +8,8 @@
  * The current choice is the one the page's address writes (D-126: the picture, its sources, the link, the saved item
  * and the enquiry agree on it): `?cod=`, `?fin=`, or one key per part. The server reads it against the product's record
  * (GET /wp-json/afd/v1/moodboards/selection) and answers the index's choices: an exact configuration, the parts of one
- * product (one layer each, one configuration together when every part is chosen, D-162), or a visual reference, which
- * the action says before anything is added. Nothing about a board is sent: the request names the product and the
+ * product (one layer each, one configuration together when every part is chosen, D-162), or a visual reference; a
+ * product with a part still unchosen says so before anything is added. Nothing about a board is sent: the request names the product and the
  * page's selection only. Without script the action is absent.
  */
 (() => {
@@ -72,9 +72,7 @@
     const toggle = h("button", { type: "button", class: "ad-btn ad-btn--secondary mb-add", "aria-expanded": "false" }, h("span", { text: words.add }));
     const label = () => {
       const name = typeof family.name === "function" ? family.name() : family.name;
-      if (name) toggle.setAttribute("aria-label", `${words.add} · ${name}`);
-      // Below the rooms' introduction the action names the room it adds: a card's own name is beside it already.
-      if (name && family.named) toggle.firstChild.textContent = `${words.add} · ${name}`;
+      if (name) toggle.setAttribute("aria-label", `${words.add}: ${name}`);
     };
     label();
     const note = h("p", { class: "mb-add-note type-body-sm", hidden: true });
@@ -113,12 +111,12 @@
         return;
       }
       status.textContent = "";
-      // Before anything is added: what kind of choice this is.
-      note.textContent = answer.exact ? (answer.parts ? words.whole : words.exact) : answer.parts ? words.partial : words.reference;
-      note.hidden = false;
-      note.classList.toggle("is-reference", !answer.exact);
+      // Said before anything is added: a part of the product has no finish yet.
+      const partial = Boolean(answer.parts) && !answer.exact;
+      note.textContent = partial ? words.partial : "";
+      note.hidden = !partial;
       boardsRow.replaceChildren(
-        ...[0, 1].map((board) => h("button", { type: "button", class: "ad-btn ad-btn--secondary", onclick: () => add(board), text: fmt("to", board === 1 ? "B" : "A") })),
+        ...[0, 1].map((board) => h("button", { type: "button", class: "ad-btn ad-btn--secondary", onclick: () => add(board), text: `Moodboard ${board === 1 ? "B" : "A"}` })),
       );
       boardsRow.hidden = false;
       boardsRow.querySelector("button")?.focus();
@@ -132,7 +130,7 @@
     function add(board) {
       if (!answer || !answer.found) return;
       const entry = answer.entry;
-      const combo = answer.combo && answer.choices.length > 1 ? { id: AFD.moodboards.uid(), ref: answer.combo, sel: answer.choices.map((c) => [c.component, c.label].filter(Boolean).join(": ")).join(" · "), parts: answer.choices.length } : null;
+      const combo = answer.combo && answer.choices.length > 1 ? { id: AFD.moodboards.uid(), ref: answer.combo, sel: answer.choices.map((c) => [c.component, c.label].filter(Boolean).join(": ")).join(", "), parts: answer.choices.length } : null;
       let placed = 0;
       for (const choice of answer.choices) {
         if (AFD.moodboards.add({ entry, choice }, { board, combo })) placed++;
@@ -142,8 +140,7 @@
         status.textContent = words.full;
         return;
       }
-      const name = board === 1 ? "B" : "A";
-      status.textContent = answer.exact ? fmt("added", name) : fmt("addedReference", name);
+      status.textContent = fmt("added", board === 1 ? "B" : "A");
       view.hidden = false;
       view.focus();
     }
@@ -183,14 +180,14 @@
     dress();
     new MutationObserver(dress).observe(range, { childList: true });
   }
-  // The rooms (a maker of one collection has no card): one action below them, for the room shown.
-  const stage = d.querySelector(".maker .maker-stage");
+  // A maker of one collection has no cards: one action, for the room shown.
+  const stage = range ? null : d.querySelector(".maker .maker-stage");
   if (stage && stage.querySelector(".maker-slide[data-collection]") && AFD.brand && typeof AFD.brand.entry === "function") {
     const shown = () => AFD.brand.entry(stage.querySelector(".maker-slide[data-collection]:not([hidden])") || stage.querySelector(".maker-slide[data-collection]")) || {};
     const host = h("div", { class: "mb-add-card mb-add-room" });
     // In the introduction's column: the rooms' grid is the locked page's own.
     (d.querySelector(".maker .maker-identity") || stage.parentElement).append(host);
-    const room = attach({ collection: () => shown().id || "", query: () => "", preview: true, named: true, name: () => shown().name }, host);
+    const room = attach({ collection: () => shown().id || "", query: () => "", preview: true, name: () => shown().name }, host);
     new MutationObserver(() => {
       room.label();
       room.close();

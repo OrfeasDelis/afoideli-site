@@ -79,7 +79,6 @@ body:has(.s-dialog[open]) {overflow:hidden}
 }
 
 /* The trail stands over the opener's name, in the photograph's row on a wide screen. */
-@media(min-width:1051px) {.ad-page .s-opening > .trail {grid-area:1/1}}
 
 .po-range {scroll-margin-top:106px}
 .po-status,.po-layout input {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}

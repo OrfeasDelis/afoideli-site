@@ -1,15 +1,13 @@
 <?php
 /**
- * The search results page from the records (D-116): /search?q=… (and /en/search?q=…) prints what the plugin's search
- * table finds (afoideli_search_find(), the plugin's inc/search.php) in the first HTML, with plain links, so that it works
- * with script off. The page around the results is the pack's /search (its hero, its form); the results are printed in
- * the markup assets/js/search-page.js drew in the browser until D-116 (the Node site's SearchResultsView): the count and
- * the query as the hero's kicker, the field holding the query, then a section per kind, each group's first eight and
- * the rest of its first batch behind «Εμφάνιση όλων (n)», or the words that say nothing was found.
+ * The search page from the records (D-116): /search and /search?q=… (and /en/search) prints its field and what the
+ * plugin's search table finds (afoideli_search_find(), the plugin's inc/search.php) in the first HTML, with plain links,
+ * so that it works with script off: the brands found by their logos, then the collections and the products, each group's
+ * first eight and the rest of its first batch behind «Εμφάνιση όλων», or the words that say nothing was found.
  *
  * Bounded (docs/rules/performance.md): a group prints one batch (the budgets' `search` batch, 24 today); a longer group
  * ends with a plain link to its next page, ?q=…&kind=<kind>&pg=2, which prints that group alone, a batch at a time. The
- * page reads no record: each card prints the few values the import prepared for it.
+ * page reads no record: each card prints the few values the import prepared for it. The head is the pack's /search's.
  *
  * Without the plugin's search, or before its first build, the page is the pack's /search as it stands.
  *
@@ -25,15 +23,14 @@ const AFOIDELI_SEARCH_GROUPS = array(
 	'product'    => array( 'grid' => 'models', 'heading' => 'search-products' ),
 );
 
-/** A group's first cards, before «Εμφάνιση όλων» (the Node site's GROUP_FIRST). */
+/** A group's first cards, before «Εμφάνιση όλων». */
 const AFOIDELI_SEARCH_FIRST = 8;
 
 /** The collection cards that load their picture at once. */
 const AFOIDELI_SEARCH_EAGER = 3;
 
 /**
- * The router's filter afoideli_family_route (inc/router.php): the search page, when it is asked a query and the
- * plugin's search is built.
+ * The router's filter afoideli_family_route (inc/router.php): the search page, when the plugin's search is built.
  *
  * @param array|null $family  What an earlier family answered, or null.
  * @param array      $request afoideli_current_request().
@@ -44,7 +41,7 @@ function afoideli_search_family_route( $family, $request ) {
 		return $family;
 	}
 	$query = afoideli_search_clean_query( isset( $_GET['q'] ) ? wp_unslash( $_GET['q'] ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput -- read as text, printed escaped.
-	if ( '' === $query || 0 === afoideli_search_build( $request['lang'] ) ) {
+	if ( 0 === afoideli_search_build( $request['lang'] ) ) {
 		return null;
 	}
 	return array(
@@ -53,6 +50,17 @@ function afoideli_search_family_route( $family, $request ) {
 	);
 }
 add_filter( 'afoideli_family_route', 'afoideli_search_family_route', 10, 2 );
+
+/** The page's own sheet, after the theme's. */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( afoideli_family_is_current( 'search' ) ) {
+			wp_enqueue_style( 'afoideli-search', get_template_directory_uri() . '/assets/css/search.css', array( 'afoideli-menu' ), afoideli_asset_version( 'assets/css/search.css' ) );
+		}
+	},
+	21
+);
 
 /**
  * The config the scripts read: the search route and the build it answers for (assets/js/search.js).
@@ -110,17 +118,6 @@ function afoideli_search_words( $lang, $key, $fallback, $values = array() ) {
 		$text = str_replace( '{' . $name . '}', (string) $value, $text );
 	}
 	return $text;
-}
-
-/**
- * A count with its unit (site.units.<unit>.one or .other), as the site writes it: «42 προϊόντα».
- *
- * @param string $lang  "el" or "en".
- * @param int    $count The count.
- * @param string $unit  A unit of site.units.
- */
-function afoideli_search_count( $lang, $count, $unit ) {
-	return $count . ' ' . afoideli_word( $lang, 'site.units.' . $unit . '.' . ( 1 === $count ? 'one' : 'other' ), $unit );
 }
 
 /**
@@ -184,35 +181,16 @@ function afoideli_search_page( $hit, $request ) {
 	$batch = function_exists( 'afoideli_listing_budgets' ) ? (int) ( afoideli_listing_budgets()['page_types']['search']['batch'] ?? 24 ) : 24;
 	$batch = max( 1, min( 48, $batch ) );
 	$kinds = '' !== $state['kind'] ? array( $state['kind'] ) : array_keys( AFOIDELI_SEARCH_GROUPS );
-	$found = afoideli_search_find( $lang, $state['query'], $kinds, ( $state['page'] - 1 ) * $batch, $batch );
+	$found = '' === $state['query'] ? null : afoideli_search_find( $lang, $state['query'], $kinds, ( $state['page'] - 1 ) * $batch, $batch );
 
 	$saves = array();
 	ob_start();
-	afoideli_search_print_results( $lang, $state, $found, $batch, $saves );
-	$results = (string) ob_get_clean();
-
-	// The hero: the count and the query as the kicker over the h1, and the field holding the query.
-	$kicker = afoideli_search_words(
-		$lang,
-		'site.searchPage.kicker',
-		'en' === $lang ? '{count} results for «{query}»' : '{count} αποτελέσματα για «{query}»',
-		array(
-			'count' => $found['total'],
-			'query' => $state['query'],
-		)
-	);
-	$main = (string) preg_replace( '#<h1>#', '<p class="kicker">' . esc_html( $kicker ) . '</p><h1>', $base['main'], 1 );
-	$main = (string) preg_replace_callback(
-		'#<input\b[^>]*\bid="search-page-query"[^>]*>#',
-		static function ( $match ) use ( $state ) {
-			return (string) preg_replace( '#\bvalue="[^"]*"#', 'value="' . esc_attr( $state['query'] ) . '"', $match[0], 1 );
-		},
-		$main
-	);
-	// The results follow the hero, inside main. A %% in a record's text is printed as it is, never read as a token.
-	$results = str_replace( '%%', '%&#37;', $results );
-	$at      = strrpos( $main, '</main>' );
-	$main    = false === $at ? $main . $results : substr( $main, 0, $at ) . $results . substr( $main, $at );
+	afoideli_search_print_field( $lang, $state['query'], $found );
+	if ( null !== $found ) {
+		afoideli_search_print_results( $lang, $state, $found, $batch, $saves );
+	}
+	// A %% in a record's text is printed as it is, never read as a token.
+	$main = '<main id="main" class="site-main sr" data-afd="EnquirySiteProvider" data-afd-i="0">' . str_replace( '%%', '%&#37;', (string) ob_get_clean() ) . '</main>';
 
 	$islands = $base['islands'] instanceof \stdClass ? clone $base['islands'] : new \stdClass();
 	if ( array() !== $saves ) {
@@ -224,6 +202,7 @@ function afoideli_search_page( $hit, $request ) {
 		$base,
 		array(
 			'key'     => $request['key'],
+			'family'  => 'search',
 			'main'    => $main,
 			'head'    => $head,
 			'islands' => $islands,
@@ -232,7 +211,37 @@ function afoideli_search_page( $hit, $request ) {
 }
 
 /**
- * Prints the results after the hero.
+ * Prints the page's name and its one field, holding the query; the number of results is said to a screen reader.
+ *
+ * @param string     $lang  "el" or "en".
+ * @param string     $query The query, or "".
+ * @param array|null $found afoideli_search_find(), or null without a query.
+ */
+function afoideli_search_print_field( $lang, $query, $found ) {
+	$en    = 'en' === $lang;
+	$label = $en ? 'Search products, collections and brands' : 'Αναζήτηση προϊόντων, συλλογών και brands';
+	echo '<section class="shell sr-open"><h1>' . esc_html( $en ? 'Search' : 'Αναζήτηση' ) . '</h1>'
+		. '<form class="sr-form" role="search" method="get" action="' . esc_url( afoideli_url( $en ? '/en/search' : '/search' ) ) . '">'
+		. '<input type="search" name="q" id="search-page-query" value="' . esc_attr( $query ) . '" aria-label="' . esc_attr( $label ) . '" placeholder="' . esc_attr( $label ) . '" autocomplete="off" maxlength="200">'
+		. '<button type="submit" class="ad-btn">' . esc_html( $en ? 'Search' : 'Αναζήτηση' ) . '</button></form>';
+	if ( null !== $found ) {
+		echo '<p class="ad-sr" role="status">' . esc_html(
+			afoideli_search_words(
+				$lang,
+				'site.searchPage.kicker',
+				$en ? '{count} results for «{query}»' : '{count} αποτελέσματα για «{query}»',
+				array(
+					'count' => $found['total'],
+					'query' => $query,
+				)
+			)
+		) . '</p>';
+	}
+	echo '</section>';
+}
+
+/**
+ * Prints the results after the field.
  *
  * @param string $lang  "el" or "en".
  * @param array  $state afoideli_search_request().
@@ -242,15 +251,8 @@ function afoideli_search_page( $hit, $request ) {
  */
 function afoideli_search_print_results( $lang, $state, $found, $batch, &$saves ) {
 	if ( 0 === $found['total'] ) {
-		$contact = afoideli_url( 'en' === $lang ? '/en/contact' : '/contact' );
-		$help    = afoideli_word( $lang, 'tpl.searchPanel.noResultsHelp', 'en' === $lang ? 'Check the spelling or search by brand or category. Or <link>ask an adviser</link>.' : 'Ελέγξτε την ορθογραφία ή αναζητήστε brand ή κατηγορία. Ή <link>ρωτήστε έναν σύμβουλο</link>.' );
-		$help    = preg_split( '#<link>(.*?)</link>#u', $help, 2, PREG_SPLIT_DELIM_CAPTURE );
-		echo '<section class="shell fb-brand-section"><p>' . esc_html( afoideli_search_words( $lang, 'tpl.searchPanel.noResults', 'en' === $lang ? 'No results for «{query}».' : 'Κανένα αποτέλεσμα για «{query}».', array( 'query' => $state['query'] ) ) ) . '</p><p>';
-		echo esc_html( $help[0] ?? '' );
-		if ( isset( $help[1] ) ) {
-			echo '<a class="ad-link" href="' . esc_url( $contact ) . '">' . esc_html( $help[1] ) . '</a>' . esc_html( $help[2] ?? '' );
-		}
-		echo '</p></section>';
+		echo '<section class="shell sr-group"><p>' . esc_html( afoideli_search_words( $lang, 'tpl.searchPanel.noResults', 'en' === $lang ? 'No results for «{query}».' : 'Κανένα αποτέλεσμα για «{query}».', array( 'query' => $state['query'] ) ) ) . '</p>';
+		echo '<p><a class="ad-btn" href="' . esc_url( afoideli_url( 'en' === $lang ? '/en/contact' : '/contact' ) ) . '">' . esc_html( 'en' === $lang ? 'Request information' : 'Ζητήστε πληροφορίες' ) . '</a></p></section>';
 		return;
 	}
 	foreach ( $found['groups'] as $kind => $entries ) {
@@ -259,51 +261,38 @@ function afoideli_search_print_results( $lang, $state, $found, $batch, &$saves )
 		}
 		$total = (int) $found['totals'][ $kind ];
 		$next  = $state['page'] * $batch < $total ? afoideli_search_page_url( $lang, $state['query'], $kind, $state['page'] + 1 ) : '';
-		afoideli_search_print_group( $lang, $kind, $entries, $total, ( $state['page'] - 1 ) * $batch, '' === $state['kind'], $next, $saves );
+		afoideli_search_print_group( $lang, $kind, $entries, ( $state['page'] - 1 ) * $batch, '' === $state['kind'], $next, $saves );
 	}
 }
 
 /**
- * Prints one group: its heading (the count over the h2) and its cards.
+ * Prints one group: its heading and its cards.
  *
  * @param string  $lang    "el" or "en".
  * @param string  $kind    The kind.
  * @param array[] $entries Its page of results.
- * @param int     $total   How many it has in all.
  * @param int     $offset  The place of the first.
  * @param bool    $split   The first eight in a grid and the rest behind «Εμφάνιση όλων» (the page of every group).
  * @param string  $next    The address of its next page, or "".
  * @param array   $saves   The save toggles' props (filled).
  */
-function afoideli_search_print_group( $lang, $kind, $entries, $total, $offset, $split, $next, &$saves ) {
+function afoideli_search_print_group( $lang, $kind, $entries, $offset, $split, $next, &$saves ) {
 	$group = AFOIDELI_SEARCH_GROUPS[ $kind ];
 	$en    = 'en' === $lang;
-	switch ( $kind ) {
-		case 'brand':
-			$title  = afoideli_word( $lang, 'site.common.brands', 'Brands' );
-			$kicker = afoideli_search_count( $lang, $total, 'brands' );
-			break;
-		case 'collection':
-			$title  = afoideli_word( $lang, 'site.common.collections', $en ? 'Collections' : 'Συλλογές' );
-			$kicker = afoideli_search_count( $lang, $total, 'collections' );
-			break;
-		default:
-			$title  = afoideli_word( $lang, 'site.common.products', $en ? 'Products' : 'Προϊόντα' );
-			$kicker = afoideli_search_count( $lang, $total, 'products' );
-	}
-	$heading = '<div class="compact-heading fb-section-heading"><div><p class="kicker">' . esc_html( $kicker ) . '</p><h2 id="' . esc_attr( $group['heading'] ) . '">' . esc_html( $title ) . '</h2></div></div>';
-	$more    = '' === $next ? '' : '<p class="fb-search-more"><a class="ad-btn" href="' . esc_url( $next ) . '">' . esc_html( afoideli_search_more_label( $lang, $kind ) ) . '</a></p>';
+	$title = array(
+		'brand'      => 'Brands',
+		'collection' => $en ? 'Collections' : 'Συλλογές',
+		'product'    => $en ? 'Products' : 'Προϊόντα',
+	)[ $kind ];
+	$more  = '' === $next ? '' : '<p class="sr-more"><a class="ad-btn" href="' . esc_url( $next ) . '">' . esc_html( afoideli_search_more_label( $lang, $kind ) ) . '</a></p>';
+	echo '<section class="shell sr-group" aria-labelledby="' . esc_attr( $group['heading'] ) . '"><h2 id="' . esc_attr( $group['heading'] ) . '">' . esc_html( $title ) . '</h2>';
 
 	if ( 'brand' === $kind ) {
-		echo '<div class="shell fb-brand-section">' . $heading . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
-		echo '<section class="shell brand-directory fb-brand-directory" aria-label="' . esc_attr( $title ) . '">';
-		foreach ( $entries as $at => $entry ) {
-			afoideli_search_print_brand( $entry );
+		echo '<ul class="sr-brands">';
+		foreach ( $entries as $entry ) {
+			echo '<li><a href="' . esc_url( afoideli_url( $entry['href'] ) ) . '">' . afoideli_brand_mark( (string) $entry['uid'], $entry['name'] ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 		}
-		echo '</section>';
-		if ( '' !== $more ) {
-			echo '<div class="shell fb-brand-section">' . $more . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
-		}
+		echo '</ul>' . $more . '</section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
 		return;
 	}
 
@@ -314,12 +303,10 @@ function afoideli_search_print_group( $lang, $kind, $entries, $total, $offset, $
 		$cards[] = (string) ob_get_clean();
 	}
 	$grid = 'ad-grid ad-grid--' . $group['grid'];
-	echo '<section class="shell fb-brand-section" aria-labelledby="' . esc_attr( $group['heading'] ) . '">' . $heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
 	$first = $split ? array_slice( $cards, 0, AFOIDELI_SEARCH_FIRST ) : $cards;
 	echo '<div class="' . esc_attr( $grid ) . '">' . implode( '', $first ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- printed escaped by afoideli_search_print_card().
 	if ( $split && count( $cards ) > AFOIDELI_SEARCH_FIRST ) {
-		$label = afoideli_search_words( $lang, 'tpl.swatchGroup.showAll', $en ? 'Show all ({count})' : 'Εμφάνιση όλων ({count})', array( 'count' => $total ) );
-		echo '<details class="fb-rest"><summary class="ad-btn ad-btn--ghost fb-rest__summary">' . esc_html( $label ) . '</summary><div class="' . esc_attr( $grid ) . '">' . implode( '', array_slice( $cards, AFOIDELI_SEARCH_FIRST ) ) . '</div>' . $more . '</details>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- as above.
+		echo '<details class="sr-rest"><summary class="ad-btn">' . esc_html( $en ? 'Show all' : 'Εμφάνιση όλων' ) . '</summary><div class="' . esc_attr( $grid ) . '">' . implode( '', array_slice( $cards, AFOIDELI_SEARCH_FIRST ) ) . '</div>' . $more . '</details>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- as above.
 	} else {
 		echo $more; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
 	}
@@ -349,28 +336,6 @@ function afoideli_search_more_label( $lang, $kind ) {
 }
 
 /**
- * Prints a brand's cell of the brand directory: its logo when the theme has one, its number among the brands found,
- * its categories, its name and «Δείτε τη σελίδα».
- *
- * @param array  $entry The result.
- */
-function afoideli_search_print_brand( $entry ) {
-	$slug = basename( $entry['href'] );
-	$logo = '';
-	foreach ( array( 'svg', 'png', 'webp' ) as $extension ) {
-		if ( is_file( get_template_directory() . '/assets/img/brands/' . $slug . '.' . $extension ) ) {
-			$logo = get_template_directory_uri() . '/assets/img/brands/' . $slug . '.' . $extension;
-			break;
-		}
-	}
-	echo '<a class="brand-card fb-brand-card" href="' . esc_url( afoideli_url( $entry['href'] ) ) . '">';
-	if ( '' !== $logo ) {
-		echo '<div class="brand-card-logo fb-brand-logo" aria-hidden="true"><img alt="" loading="lazy" src="' . esc_url( $logo ) . '"/></div>';
-	}
-	echo '<div class="brand-card-copy"><div class="brand-card-meta"><span>' . esc_html( (string) ( $entry['card']['categories'] ?? '' ) ) . '</span></div><h2>' . esc_html( $entry['name'] ) . '</h2></div></a>';
-}
-
-/**
  * What a card's picture asks for (D-121): the `sizes` of the collections' and the products' grids of the results page,
  * as the sheet draws them for each width of the screen, measured in Chrome from 320 to 1920 px on /search/?q=florim
  * (docs/locks/search.md, part 4).
@@ -385,7 +350,7 @@ function afoideli_search_sizes() {
 }
 
 /**
- * Prints a result's picture, brand line, linked name, description or type, and facts. Only a product
+ * Prints a result's picture, linked name, type and facts, then its collection and brand. Only a product
  * gets a save toggle. Its index is counted among the products, even in mixed search results.
  *
  * @param string    $lang  "el" or "en".
@@ -400,28 +365,22 @@ function afoideli_search_print_card( $lang, $entry, $eager, &$saves ) {
 	$image   = is_array( $card['image'] ?? null ) ? $card['image'] : null;
 	$ratio   = $product ? 'ad-media ad-media--1x1' . ( 'isolated' === ( $card['mode'] ?? '' ) || null === $image ? ' ad-media--contain' : '' ) : 'ad-media ad-media--4x5';
 	$href    = afoideli_url( $entry['href'] );
-	$pending = afoideli_word( $lang, 'ds.imagePending', 'en' === $lang ? 'Image pending' : 'Εικόνα σε αναμονή' );
 
+	$lines   = array();
+	$of      = array();
 	if ( $product ) {
-		$line  = implode( ' · ', array_filter( array( (string) ( $card['brand'] ?? '' ), (string) ( $card['collection'] ?? '' ) ), 'strlen' ) );
-		$text  = '<p class="ad-card__type">' . esc_html( (string) ( $card['type'] ?? '' ) ) . '</p>';
-		$facts = array_values( array_filter( (array) ( $card['facts'] ?? array() ), 'is_string' ) );
-		if ( array() === $facts && (int) ( $card['finishes'] ?? 0 ) > 0 ) {
-			$facts[] = afoideli_search_count( $lang, (int) $card['finishes'], 'finishes' );
-		}
-	} else {
-		$line  = (string) ( $card['brand'] ?? '' );
-		$text  = '';
-		$facts = array();
+		$facts = array_filter( (array) ( $card['facts'] ?? array() ), 'is_string' );
+		$lines = array_filter( array( (string) ( $card['type'] ?? '' ), implode( ', ', $facts ) ), 'strlen' );
+		$of[]  = (string) ( $card['collection'] ?? '' );
 	}
+	$of[] = (string) ( $card['brand'] ?? '' );
+	$of   = array_filter( $of, static fn( $text ) => '' !== $text && $text !== $entry['name'] );
 
 	echo '<article class="ad-card ad-card--' . ( $product ? 'model' : 'collection' ) . '"><div class="ad-card__media">';
 	if ( null !== $image ) {
 		$size = $image['width'] > 0 && $image['height'] > 0 ? ' width="' . (int) $image['width'] . '" height="' . (int) $image['height'] . '"' : '';
 		$url = afoideli_search_media( $image['src'] );
 		echo '<div class="' . esc_attr( $ratio ) . '"><img alt="' . esc_attr( $image['alt'] ) . '" loading="' . ( true === $eager ? 'eager' : 'lazy' ) . '"' . $size . ' decoding="async" data-nimg="1" style="color:transparent" src="' . esc_url( $url ) . '"' . afoideli_family_srcset_attrs( $url, (int) $image['width'], afoideli_search_sizes()[ $product ? 'models' : 'collections' ], true !== $eager ) . '/></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- whole numbers, and escaped inside.
-	} else {
-		echo '<div class="' . esc_attr( $ratio . ' ad-media--empty' ) . '" role="img" aria-label="' . esc_attr( $pending ) . '"><span class="ad-media__msg"><svg class="ad-icon ad-icon--sm" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.75 3.75h14.5v12.5H2.75z"></path><path d="M2.75 13.25l4-4 3.5 3.5 2.25-2.25 4.75 4.75"></path><circle cx="13" cy="7.25" r="1.25"></circle></svg>' . esc_html( $pending ) . '</span></div>';
 	}
 	if ( $product ) {
 		$save    = count( $saves );
@@ -435,11 +394,12 @@ function afoideli_search_print_card( $lang, $entry, $eager, &$saves ) {
 				'image' => null !== $image ? afoideli_search_media( $image['src'] ) : null,
 			),
 		);
-		echo '<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="' . esc_attr( afoideli_word( $lang, 'ds.save', 'en' === $lang ? 'Add to shortlist' : 'Προσθήκη στη λίστα επιλογών' ) . ': ' . $entry['name'] ) . '" data-afd="SaveToggle" data-afd-i="' . (int) $save . '"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13"></path></svg></button>';
+		echo '<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="' . esc_attr( afoideli_word( $lang, 'ds.save', 'en' === $lang ? 'Add to list' : 'Προσθήκη στη λίστα' ) . ': ' . $entry['name'] ) . '" data-afd="SaveToggle" data-afd-i="' . (int) $save . '"><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13"></path></svg></button>';
 	}
-	echo '</div><div class="ad-card__body"><p class="ad-card__brand">' . esc_html( $line ) . '</p><h3 class="ad-card__name"><a href="' . esc_url( $href ) . '">' . esc_html( $entry['name'] ) . '</a></h3>' . $text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
-	if ( array() !== $facts ) {
-		echo '<ul class="ad-facts"><li>' . implode( '</li><li>', array_map( 'esc_html', $facts ) ) . '</li></ul>';
+	echo '</div><div class="ad-card__body"><h3 class="ad-card__name"><a href="' . esc_url( $href ) . '">' . esc_html( $entry['name'] ) . '</a></h3>';
+	foreach ( $lines as $text ) {
+		echo '<p class="ad-card__type">' . esc_html( $text ) . '</p>';
 	}
+	echo '<p class="ad-card__brand"><span>' . implode( '</span> <span>', array_map( 'esc_html', $of ) ) . '</span></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each escaped.
 	echo '</div></article>';
 }

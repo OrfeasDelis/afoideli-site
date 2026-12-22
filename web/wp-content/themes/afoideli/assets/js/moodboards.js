@@ -9,8 +9,7 @@
  * Every picture comes from the plugin's Moodboards index (GET /wp-json/afd/v1/moodboards…), fetched when the visitor
  * opens the picker or a collection. On load, the saved choices are asked of the index again in the page's language: a
  * choice the catalogue no longer holds is flagged and kept, never replaced by another finish. Only a choice with an
- * article reference (`ref`) can enter the saved list or a quote; the board says which of its layers are visual
- * references before either.
+ * article reference (`ref`) can enter the saved list or a quote; an action that cannot be used on the board is hidden.
  */
 (() => {
   "use strict";
@@ -39,7 +38,9 @@
       .replace(/%%/gu, "%");
   };
   const boardName = (b) => (b === 1 ? "B" : "A");
-  const plural = (n, base) => (n === 1 ? words[`${base}_one`] : fmt(`${base}_other`, n));
+
+  /** An action is there only while it can be used. */
+  const offer = (el, on) => { el.hidden = !on; };
 
   /** An element: h("button", { class, onclick, … }, ...children). */
   function h(tag, attrs = {}, ...children) {
@@ -74,6 +75,7 @@
       swap: "M4 7h13l-3-3M20 17H7l3 3",
       finish: "M12 3a9 9 0 1 0 0 18c1.7 0 2-1.5 1-2.5-.9-1-.4-2.5 1-2.5h2a4 4 0 0 0 4-4c0-5-4-9-8-9z",
       move: "M12 3v18M3 12h18M12 3l-3 3m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3",
+      layers: "m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5",
     };
     const svg = d.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("class", "mb-icon");
@@ -128,6 +130,7 @@
     { past: [], future: [] },
   ];
   let selected = null; // A layer's id on the active board.
+  let enlarged = false; // Whether the board stands in its large dialog.
   let nudging = false; // Whether the dock's arrows are open.
   const board = () => state.boards[state.active];
   const layerOf = (id) => board().layers.find((layer) => layer.id === id) || null;
@@ -193,38 +196,38 @@
     status.textContent = lastSaid;
   }
 
-  const caption = h("span", { class: "mb-caption-label" });
   const undoButton = h("button", { type: "button", class: "mb-tool", "aria-label": words.undo, onclick: undo }, icon("undo"));
   const redoButton = h("button", { type: "button", class: "mb-tool", "aria-label": words.redo, onclick: redo }, icon("redo"));
   const arrangeButton = h("button", { type: "button", class: "mb-tool mb-tool--wide", "aria-label": words.arrange, onclick: arrange }, icon("grid"), h("span", { text: words.arrange, "aria-hidden": "true" }));
   const enlargeButton = h("button", { type: "button", class: "mb-tool", "aria-label": words.enlarge, "aria-haspopup": "dialog", onclick: () => enlarge() }, icon("expand"));
   const art = h("div", { class: "mb-board", role: "group", "aria-label": "", "aria-describedby": "mb-keys" });
   const emptyNote = h("p", { class: "mb-empty" });
-  const help = h("p", { class: "mb-help" }, icon("move"), h("span", { text: words.help }));
   const keys = h("p", { class: "mb-sr", id: "mb-keys", text: words.keys });
   const dock = h("div", { class: "mb-dock", hidden: true });
   const stage = h("div", { class: "mb-stage" },
-    h("div", { class: "mb-caption" }, caption, undoButton, redoButton, arrangeButton, enlargeButton),
+    h("div", { class: "mb-caption" }, undoButton, redoButton, arrangeButton, enlargeButton),
     h("div", { class: "mb-art" }, art, emptyNote),
-    h("div", { class: "mb-foot" }, dock, help, keys),
+    h("div", { class: "mb-foot" }, dock, keys),
   );
   composition.append(stage);
 
   const tabs = [0, 1].map((b) => h("button", { type: "button", class: "mb-tab", "aria-pressed": "false", onclick: () => switchBoard(b) }, fmt("board", boardName(b))));
   const compareButton = h("button", { type: "button", class: "mb-link", "aria-haspopup": "dialog", onclick: compare, text: words.compare });
   const addButton = h("button", { type: "button", class: "mb-btn mb-btn--dark", "aria-haspopup": "dialog", onclick: () => openPicker(null) }, icon("plus"), words.add);
-  const freshButton = h("button", { type: "button", class: "mb-link mb-link--quiet", onclick: fresh, text: words.fresh });
+  const freshButton = h("button", { type: "button", class: "mb-link", onclick: fresh, text: words.fresh });
   const list = h("ul", { class: "mb-layers" });
-  const scope = h("p", { class: "mb-scope" });
-  const saveButton = h("button", { type: "button", class: "mb-btn mb-btn--dark", onclick: saveProducts }, icon("plus"), words.save);
-  const quoteLink = h("a", { class: "mb-btn", href: data.contact, onclick: (event) => quote(event), text: words.quote });
+  const scope = h("p", { class: "mb-note", text: words.scopeSome });
+  const saveButton = h("button", { type: "button", class: "mb-btn", onclick: saveProducts }, words.save);
+  // Only the exact products go into the list the quote attaches (D-125); the others stay on the board.
+  const quoteLink = h("a", { class: "mb-btn", href: data.contact, onclick: () => addToList(), text: words.quote });
+  const actions = h("div", { class: "mb-actions" }, saveButton, quoteLink);
   const storageNote = h("p", { class: "mb-note", hidden: true, text: words.storage });
   panel.append(
     h("div", { class: "mb-tabs" }, ...tabs, compareButton),
     h("div", { class: "mb-tools" }, addButton, freshButton),
     list,
+    actions,
     scope,
-    h("div", { class: "mb-actions" }, saveButton, quoteLink),
     storageNote,
     status,
   );
@@ -242,11 +245,8 @@
   const layerLabel = (layer) => {
     const parts = [layer.entry.brandName, layer.entry.name, layer.choice.model, layer.choice.component, layer.choice.label].filter(Boolean);
     const unique = parts.filter((part, i) => parts.indexOf(part) === i);
-    const kind = layer.retired ? words.retired : layer.choice.type === "collection-photo" ? words.photo : layer.choice.type === "illustration" ? words.illustration : isExact(layer) ? words.exact : words.reference;
-    return `${unique.join(", ")} (${kind})`;
+    return unique.join(", ") + (layer.retired ? ` (${words.retired})` : "");
   };
-  const isExact = (layer) => !layer.retired && ((layer.choice.exact && layer.choice.ref) || comboWhole(layer, board().layers));
-  const statusOf = (layer) => (layer.retired ? "retired" : isExact(layer) ? "exact" : "reference");
   const aspectOf = (layer) => (layer.choice.image.width > 0 && layer.choice.image.height > 0 ? layer.choice.image.height / layer.choice.image.width : 1);
 
   function drawBoard(target, layers, live) {
@@ -262,7 +262,7 @@
       const piece = live
         ? h("button", { ...attrs, type: "button", "aria-label": layerLabel(layer), "aria-pressed": layer.id === selected ? "true" : "false" }, img)
         : h("figure", { ...attrs, role: "img", "aria-label": layerLabel(layer) }, img);
-      if (layer.choice.labelled || layer.retired) piece.append(h("span", { class: "mb-badge", "aria-hidden": "true", text: layer.retired ? words.retired : layer.choice.type === "illustration" ? words.illustration : words.photo }));
+      if (layer.retired) piece.append(h("span", { class: "mb-badge", "aria-hidden": "true", text: words.retired }));
       if (live && layer.id === selected && !layer.pinned) piece.append(h("span", { class: "mb-handle", "data-handle": "", "aria-hidden": "true" }));
       target.append(piece);
     }
@@ -271,16 +271,16 @@
   function render() {
     const layers = board().layers;
     tabs.forEach((tab, b) => tab.setAttribute("aria-pressed", b === state.active ? "true" : "false"));
-    caption.textContent = `${fmt("board", boardName(state.active))} / ${plural(layers.length, "layers")}`;
-    art.setAttribute("aria-label", caption.textContent);
-    undoButton.disabled = !history[state.active].past.length;
-    redoButton.disabled = !history[state.active].future.length;
-    arrangeButton.disabled = layers.filter((layer) => !layer.pinned).length < 1;
-    compareButton.disabled = !state.boards[0].layers.length && !state.boards[1].layers.length;
-    freshButton.disabled = !layers.length;
+    const free = layers.filter((layer) => !layer.pinned).length;
+    art.setAttribute("aria-label", fmt("board", boardName(state.active)));
+    offer(undoButton, history[state.active].past.length > 0);
+    offer(redoButton, history[state.active].future.length > 0);
+    offer(arrangeButton, free > 1);
+    offer(enlargeButton, layers.length > 0 && !enlarged);
+    offer(compareButton, state.boards.every((b) => b.layers.length > 0));
+    offer(freshButton, layers.length > 0);
     emptyNote.textContent = layers.length ? "" : words.empty;
     emptyNote.hidden = layers.length > 0;
-    help.hidden = !layers.length;
     storageNote.hidden = store.storable();
     // Focus stays where it was: on the same layer, the same control of the dock or the same row; where that is gone (an
     // undo took the layer away, a remove), on the board's selected layer, else Undo, else Add material.
@@ -288,6 +288,7 @@
     const was = active && (art.contains(active) || dock.contains(active) || list.contains(active))
       ? { layer: active.getAttribute("data-layer"), act: active.getAttribute("data-act"), row: active.closest("[data-row]")?.getAttribute("data-row"), head: active.classList.contains("mb-layer-head") }
       : null;
+    root.classList.toggle("has-layers", layers.length > 0);
     drawBoard(art, layers, true);
     drawDock();
     drawList();
@@ -297,7 +298,7 @@
         || (was.act && dock.querySelector(`[data-act="${CSS.escape(was.act)}"]:not(:disabled)`))
         || (was.row && list.querySelector(`[data-row="${CSS.escape(was.row)}"] ${was.head ? ".mb-layer-head" : "button"}`))
         || (selected && art.querySelector(`[data-layer="${CSS.escape(selected)}"]`))
-        || (!undoButton.disabled ? undoButton : addButton);
+        || (!undoButton.hidden ? undoButton : addButton);
       target.focus({ preventScroll: true });
     }
   }
@@ -347,22 +348,20 @@
     const layers = [...board().layers].sort((a, b) => b.z - a.z);
     for (const layer of layers) {
       const open = layer.id === selected;
-      const badge = h("span", { class: `mb-status mb-status--${statusOf(layer)}`, text: layer.retired ? words.retired : isExact(layer) ? (layer.combo && !layer.choice.exact ? words.part : words.exact) : layer.choice.labelled ? (layer.choice.type === "illustration" ? words.illustration : words.photo) : words.reference });
       const row = h("li", { class: `mb-layer${open ? " is-open" : ""}`, "data-row": layer.id },
         h("button", { type: "button", class: "mb-layer-head", "aria-expanded": String(open), onclick: () => select(open ? null : layer.id, true) },
           h("span", { class: "mb-thumb" }, picture(layer.choice.image, "", "62px")),
           h("span", { class: "mb-layer-text" },
-            h("small", { text: layer.entry.brandName }),
             h("strong", { text: layer.entry.name }),
-            h("span", { text: [layer.choice.model, layer.choice.component, layer.choice.label].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(" · ") }),
-            badge,
+            h("span", { text: layer.entry.brandName }),
+            h("span", { text: [layer.choice.model, layer.choice.component, layer.choice.label].filter((v, i, a) => v && v !== layer.entry.name && a.indexOf(v) === i).join(", ") }),
+            layer.retired ? h("span", { class: "mb-status mb-status--retired", text: words.retired }) : null,
           ),
           icon(open ? "up" : "down"),
         ),
       );
       if (open) {
         const actions = h("div", { class: "mb-layer-actions" },
-          h("button", { type: "button", class: "mb-link", disabled: layer.retired, onclick: () => openFinishes(layer.id), text: words.editFinish }),
           h("button", { type: "button", class: "mb-link", onclick: () => duplicate(layer.id), text: words.duplicate }),
           h("button", { type: "button", class: "mb-link", "aria-haspopup": "dialog", onclick: () => openPicker(layer.id), text: words.replace }),
           h("button", { type: "button", class: "mb-link", "aria-pressed": String(layer.pinned), onclick: () => pin(layer.id), text: layer.pinned ? words.unpin : words.pin }),
@@ -387,12 +386,8 @@
   function drawScope() {
     const layers = board().layers;
     const exact = exactLayers(layers).length;
-    const other = layers.length - exact;
-    scope.textContent = !layers.length ? "" : other === 0 ? words.scopeAll : exact === 0 ? words.scopeNone : fmt("scopeSome", exact, other);
-    scope.hidden = !layers.length;
-    saveButton.disabled = exact === 0;
-    quoteLink.classList.toggle("is-disabled", exact === 0);
-    quoteLink.setAttribute("aria-disabled", exact === 0 ? "true" : "false");
+    offer(actions, exact > 0);
+    offer(scope, exact > 0 && exact < layers.length);
   }
 
   // ------------------------------------------------------------------------------------------------ editing
@@ -626,7 +621,9 @@
   });
   // ------------------------------------------------------------------------------------------------ dialogs
 
+  /** One dialog at a time: an open one closes first. */
   function dialog(title, className) {
+    d.querySelector("dialog.mb-dialog[open]")?.close();
     const heading = h("h2", { class: "mb-dialog-title", id: `mb-d-${Math.random().toString(36).slice(2, 8)}`, text: title });
     const body = h("div", { class: "mb-dialog-body" });
     const el = h("dialog", { class: `mb-dialog ${className || ""}`, "aria-labelledby": heading.id },
@@ -654,9 +651,9 @@
     let offset = 0;
     let coverShown = false;
     const tile = (choice) => h("li", {},
-      h("button", { type: "button", class: "mb-pick", "aria-label": fmt("addThis", [entry.brandName, entry.name, choice.model, choice.component, choice.label].filter(Boolean).join(", ")) + (choice.labelled ? ` (${choice.type === "illustration" ? words.illustration : words.photo})` : ""), onclick: () => onPick(choice) },
-        h("span", { class: `mb-pick-picture mb-pick-picture--${choice.type}` }, picture(choice.image, "", "(max-width: 760px) 45vw, 240px"), choice.labelled ? h("span", { class: "mb-badge", text: choice.type === "illustration" ? words.illustration : words.photo }) : null),
-        h("span", { class: "mb-pick-text" }, h("strong", { text: choice.label }), choice.model || choice.component ? h("span", { text: [choice.model, choice.component].filter(Boolean).join(" · ") }) : null, h("small", { text: choice.exact ? words.exact : words.reference })),
+      h("button", { type: "button", class: "mb-pick", "aria-label": fmt("addThis", [entry.brandName, entry.name, choice.model, choice.component, choice.label].filter(Boolean).join(", ")), onclick: () => onPick(choice) },
+        h("span", { class: `mb-pick-picture mb-pick-picture--${choice.type}` }, picture(choice.image, "", "(max-width: 760px) 45vw, 240px")),
+        h("span", { class: "mb-pick-text" }, h("strong", { text: choice.label }), choice.model || choice.component ? h("span", { text: [choice.model, choice.component].filter(Boolean).join(", ") }) : null),
       ));
     async function next() {
       more.disabled = true;
@@ -709,8 +706,7 @@
 
   /** The open layer's finishes, in its row: the first page of them, the chosen one pressed; the rest in the dialog. */
   function inlineFinishes(layer) {
-    const box = h("div", { class: "mb-finishes", role: "group", "aria-label": `${words.finish}: ${layer.choice.label}` },
-      h("p", { class: "mb-finishes-label" }, h("strong", { text: words.finish }), " ", h("span", { text: layer.choice.label })));
+    const box = h("div", { class: "mb-finishes", role: "group", "aria-label": `${words.editFinish}: ${layer.choice.label}` });
     const row = h("div", { class: "mb-swatches" });
     box.append(row);
     const keep = sameModel(layer);
@@ -732,7 +728,7 @@
   function openFinishes(id) {
     const layer = layerOf(id);
     if (!layer || layer.retired) return;
-    const { el, body } = dialog(fmt("finishesOf", [layer.entry.name, layer.choice.model].filter(Boolean).join(" · ")), "mb-dialog--finishes");
+    const { el, body } = dialog(fmt("finishesOf", [layer.entry.name, layer.choice.model].filter(Boolean).join(", ")), "mb-dialog--finishes");
     const same = sameModel(layer);
     const keep = (choice) => choice.id !== layer.choice.id && same(choice);
     body.append(choiceGrid(layer.entry, (choice) => {
@@ -764,9 +760,9 @@
     const entryCard = (entry) => {
       const shown = entry.match ? entry.match.image : entry.cover;
       return h("li", {},
-        h("button", { type: "button", class: "mb-pick", onclick: () => (entry.match ? done(entry, entry.match) : openEntry(entry)), "aria-label": [entry.brandName, entry.name, entry.match ? entry.match.label : null].filter(Boolean).join(", ") + (entry.match ? "" : entry.photoOnly ? ` (${words.photo})` : "") },
-          h("span", { class: `mb-pick-picture mb-pick-picture--${entry.match ? entry.match.type : "collection-photo"}` }, shown ? picture(shown, "", "(max-width: 760px) 45vw, 240px") : null, !entry.match && entry.cover ? h("span", { class: "mb-badge", text: words.photo }) : null),
-          h("span", { class: "mb-pick-text" }, h("small", { text: entry.brandName }), h("strong", { text: entry.name }), h("span", { text: entry.match ? entry.match.label : entry.categories.map((c) => c.label).join(" · ") })),
+        h("button", { type: "button", class: "mb-pick", onclick: () => (entry.match ? done(entry, entry.match) : openEntry(entry)), "aria-label": [entry.brandName, entry.name, entry.match ? entry.match.label : null].filter(Boolean).join(", ") },
+          h("span", { class: `mb-pick-picture mb-pick-picture--${entry.match ? entry.match.type : "collection-photo"}` }, shown ? picture(shown, "", "(max-width: 760px) 45vw, 240px") : null),
+          h("span", { class: "mb-pick-text" }, h("strong", { text: entry.name }), h("span", { text: entry.brandName }), h("span", { text: entry.match ? entry.match.label : entry.categories.map((c) => c.label).join(", ") })),
         ),
         entry.match ? h("button", { type: "button", class: "mb-link", onclick: () => openEntry(entry), text: words.allFinishes }) : null,
       );
@@ -774,7 +770,7 @@
     function openEntry(entry) {
       results.replaceChildren(
         h("button", { type: "button", class: "mb-link", onclick: () => search(), text: words.back2 }),
-        h("h3", { class: "mb-h3", text: `${entry.brandName} · ${entry.name}` }),
+        h("h3", { class: "mb-h3", text: `${entry.name}, ${entry.brandName}` }),
         choiceGrid(entry, (choice) => done(entry, choice)),
       );
       more.hidden = true;
@@ -826,7 +822,7 @@
         const entry = { id: "saved", name: item.name, brandName: item.brand || "", href };
         grid.append(h("li", {}, h("button", { type: "button", class: "mb-pick", onclick: () => done(entry, choice), "aria-label": fmt("addThis", [item.brand, item.name, item.sel].filter(Boolean).join(", ")) },
           h("span", { class: "mb-pick-picture" }, h("img", { src: choice.image.url, alt: "", loading: "lazy" })),
-          h("span", { class: "mb-pick-text" }, h("small", { text: item.brand || "" }), h("strong", { text: item.name }), item.sel ? h("span", { text: item.sel }) : null),
+          h("span", { class: "mb-pick-text" }, h("strong", { text: item.name }), item.brand ? h("span", { text: item.brand }) : null, item.sel ? h("span", { text: item.sel }) : null),
         )));
       }
       results.replaceChildren(grid);
@@ -845,7 +841,7 @@
       mode = next;
       allButton.setAttribute("aria-pressed", String(next === "all"));
       savedButton.setAttribute("aria-pressed", String(next === "saved"));
-      query.disabled = category.disabled = maker.disabled = next === "saved";
+      query.hidden = category.hidden = maker.hidden = next === "saved";
       search();
     };
     allButton.addEventListener("click", () => setMode("all"));
@@ -860,12 +856,10 @@
     for (const b of [0, 1]) {
       const target = h("div", { class: "mb-board mb-board--still" });
       drawBoard(target, state.boards[b].layers, false);
-      const exact = exactLayers(state.boards[b].layers).length;
       row.append(h("section", { class: "mb-compare-board", "aria-label": fmt("board", boardName(b)) },
-        h("h3", { class: "mb-h3", text: `${fmt("board", boardName(b))} / ${plural(state.boards[b].layers.length, "layers")}` }),
+        h("h3", { class: "mb-h3", text: fmt("board", boardName(b)) }),
         h("div", { class: "mb-art mb-art--still" }, target),
-        h("p", { class: "mb-note", text: `${words.exact}: ${exact}` }),
-        h("button", { type: "button", class: "mb-link", onclick: () => { switchBoard(b); body.closest("dialog").close(); }, text: fmt("board", boardName(b)) }),
+        h("button", { type: "button", class: "mb-link", onclick: () => { switchBoard(b); body.closest("dialog").close(); }, "aria-label": `${words.edit}: ${fmt("board", boardName(b))}`, text: words.edit }),
       ));
     }
     body.append(row);
@@ -875,11 +869,13 @@
   function enlarge() {
     const { el, body } = dialog(fmt("board", boardName(state.active)), "mb-dialog--large");
     const home = stage.parentElement;
+    enlarged = true;
     body.append(stage);
-    enlargeButton.hidden = true;
+    render();
     el.addEventListener("close", () => {
+      enlarged = false;
       home.append(stage);
-      enlargeButton.hidden = false;
+      render();
     }, { once: true });
   }
 
@@ -897,7 +893,7 @@
       name: ref.name || layer.choice.label,
       brand: layer.entry.brandName,
       href: ref.href,
-      sel: [layer.entry.name, layer.choice.component, layer.choice.label].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(" · "),
+      sel: [layer.entry.name, layer.choice.component, layer.choice.label].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(", "),
       image: layer.choice.image.src,
     };
   }
@@ -917,31 +913,17 @@
     return added;
   }
   function saveProducts() {
-    if (!exactLayers(board().layers).length) {
-      say(words.savedNone);
-      return;
-    }
     const added = addToList();
     say(fmt("saved", added));
     if (AFD.ui && typeof AFD.ui.toast === "function") AFD.ui.toast(fmt("saved", added), saveButton);
   }
-  function quote(event) {
-    if (!exactLayers(board().layers).length) {
-      event.preventDefault();
-      say(words.scopeNone);
-      return;
-    }
-    // Only the exact products go into the list the quote attaches (D-125); the references stay on the board.
-    addToList();
-  }
-
   // ------------------------------------------------------------------------------------------------ the catalogue's cards
 
   for (const card of root.querySelectorAll("[data-mb-cards] .mb-card")) {
     const id = card.getAttribute("data-id");
-    const button = h("button", { type: "button", class: "mb-card-add", "aria-haspopup": "dialog", "aria-label": `${words.add}: ${card.querySelector(".mb-card-brand")?.textContent || ""} ${card.querySelector(".mb-card-name")?.textContent || ""}` }, icon("plus"));
+    const button = h("button", { type: "button", class: "mb-card-add", "aria-haspopup": "dialog", "aria-label": `${words.add}: ${card.querySelector(".mb-card-brand")?.textContent || ""} ${card.querySelector(".mb-card-name")?.textContent || ""}` }, icon("layers"));
     button.addEventListener("click", () => {
-      const { el, body } = dialog(`${card.querySelector(".mb-card-brand")?.textContent || ""} · ${card.querySelector(".mb-card-name")?.textContent || ""}`, "mb-dialog--picker");
+      const { el, body } = dialog(`${card.querySelector(".mb-card-name")?.textContent || ""}, ${card.querySelector(".mb-card-brand")?.textContent || ""}`, "mb-dialog--picker");
       const entry = { id, name: card.querySelector(".mb-card-name")?.textContent || "", brandName: card.querySelector(".mb-card-brand")?.textContent || "", href: new URL(card.querySelector("a").href).pathname.replace(/\/$/u, "") };
       body.append(choiceGrid(entry, (choice) => {
         el.close();
@@ -952,6 +934,11 @@
     });
     card.append(button);
   }
+
+  // A category or a brand chosen applies at once; the search field with Enter.
+  const filters = root.querySelector("[data-mb-filters]");
+  filters.querySelector("[data-mb-submit]").hidden = true;
+  filters.addEventListener("change", (event) => { if (event.target.matches("select")) filters.requestSubmit(); });
 
   // ------------------------------------------------------------------------------------------------ the saved choices, asked again
 

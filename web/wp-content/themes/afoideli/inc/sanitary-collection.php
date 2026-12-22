@@ -54,18 +54,12 @@ function afoideli_sancol_sizes() {
  */
 function afoideli_sancol_labels( $lang ) {
 	$el = array(
-		'design'          => 'Σχεδιασμός',
+		'designer'        => 'Σχεδιαστής',
 		'installation'    => 'Τοποθέτηση',
-		'all_sanitary'    => 'Όλα τα είδη υγιεινής',
-		'enquire'         => 'Ρωτήστε μας',
+		'enquire'         => 'Ζητήστε πληροφορίες',
 		'finish'          => 'Φινίρισμα',
-		'set'             => 'Συλλογή',
-		'maker'           => 'Εργοστάσιο',
-		'all_sets'        => 'Όλες',
-		'all_makers'      => 'Όλα',
 		'clear'           => 'Καθαρισμός',
 		'finishes'        => 'Φινιρίσματα',
-		'all_finishes'    => 'Όλα τα φινιρίσματα',
 		'single'          => 'προϊόν',
 		'plural'          => 'προϊόντα',
 		'by_code'         => 'Αναζήτηση με κωδικό',
@@ -74,22 +68,14 @@ function afoideli_sancol_labels( $lang ) {
 		'show_all'        => 'Εμφάνιση όλων',
 		'show_fewer'      => 'Εμφάνιση λιγότερων',
 		'more'            => 'Περισσότερα προϊόντα',
-		'extra'           => 'Συμπληρωματικά είδη',
 		'none'            => 'Δεν βρέθηκαν προϊόντα.',
-		'no_baths'        => 'Δεν υπάρχουν ακόμη μπανιέρες στον κατάλογο.',
-		'ask_files'       => 'Αίτημα & αρχεία',
-		'codes_files'     => 'Κωδικοί & αρχεία',
-		'request_file'    => 'Ζητήστε αρχείο',
-		'about'           => 'Η συλλογή & ο κατάλογος PDF',
 		'the_collection'  => 'Η συλλογή',
 		'files'           => 'Αρχεία',
-		'request'         => 'Ζητήστε το αρχείο',
-		'visit'           => 'Κλείστε ραντεβού',
-		'reference'       => 'Ενδεικτική φωτογραφία',
-		'pending'         => 'Εικόνα σε αναμονή',
-		'save_card'       => 'Προσθήκη στη λίστα επιλογών',
+		'request'         => 'Ζητήστε το %s',
+		'download'        => 'Λήψη %s',
+		'save_card'       => 'Προσθήκη στη λίστα',
 		'photos'          => 'Φωτογραφίες της συλλογής',
-		'in_context'      => 'Η συλλογή %s',
+		'position'        => 'Φωτογραφία {n} από {total}',
 		'enlarge'         => 'Μεγέθυνση',
 		'previous'        => 'Προηγούμενη φωτογραφία',
 		'next'            => 'Επόμενη φωτογραφία',
@@ -100,18 +86,12 @@ function afoideli_sancol_labels( $lang ) {
 		'failed'          => 'Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.',
 	);
 	$en = array(
-		'design'          => 'Design',
+		'designer'        => 'Designer',
 		'installation'    => 'Installation',
-		'all_sanitary'    => 'All sanitary ware',
-		'enquire'         => 'Enquire',
+		'enquire'         => 'Request information',
 		'finish'          => 'Finish',
-		'set'             => 'Collection',
-		'maker'           => 'Brand',
-		'all_sets'        => 'All',
-		'all_makers'      => 'All',
 		'clear'           => 'Clear',
 		'finishes'        => 'Finishes',
-		'all_finishes'    => 'All finishes',
 		'single'          => 'product',
 		'plural'          => 'products',
 		'by_code'         => 'Search by code',
@@ -120,22 +100,14 @@ function afoideli_sancol_labels( $lang ) {
 		'show_all'        => 'Show all',
 		'show_fewer'      => 'Show fewer',
 		'more'            => 'More products',
-		'extra'           => 'Complementary pieces',
 		'none'            => 'No matching products.',
-		'no_baths'        => 'There are no bathtubs in the catalogue yet.',
-		'ask_files'       => 'Enquiry & files',
-		'codes_files'     => 'Codes & files',
-		'request_file'    => 'Request a file',
-		'about'           => 'Collection & PDF catalogue',
 		'the_collection'  => 'The collection',
 		'files'           => 'Files',
-		'request'         => 'Request file',
-		'visit'           => 'Book an appointment',
-		'reference'       => 'Reference photo',
-		'pending'         => 'Image pending',
-		'save_card'       => 'Add to shortlist',
+		'request'         => 'Request the %s',
+		'download'        => 'Download %s',
+		'save_card'       => 'Add to list',
 		'photos'          => 'Collection photos',
-		'in_context'      => '%s in context',
+		'position'        => 'Photo {n} of {total}',
 		'enlarge'         => 'Enlarge',
 		'previous'        => 'Previous photo',
 		'next'            => 'Next photo',
@@ -148,12 +120,11 @@ function afoideli_sancol_labels( $lang ) {
 	$labels = 'en' === $lang ? $en : $el;
 	// The names of the groups are the listing mapping's, written once.
 	$definition = afoideli_family_definition( AFOIDELI_SANCOL_FAMILY );
-	foreach ( array( 'installation' => 'fit', 'finish' => 'finish', 'set' => 'set', 'maker' => 'maker' ) as $key => $facet ) {
+	foreach ( array( 'installation' => 'fit', 'finish' => 'finish' ) as $key => $facet ) {
 		if ( isset( $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ] ) ) {
 			$labels[ $key ] = (string) $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ];
 		}
 	}
-	$labels['pending'] = afoideli_word( $lang, 'ds.imagePending', $labels['pending'] );
 	return $labels;
 }
 
@@ -287,8 +258,8 @@ function afoideli_sancol_page( $hit, $request ) {
  */
 function afoideli_sancol_size( $size ) {
 	$size = trim( (string) $size );
-	if ( preg_match( '/^cm\s+(\d+(?:[.,]\d+)?(?:\s*[x×]\s*\d+(?:[.,]\d+)?)+)\s*h?$/iu', $size, $match ) ) {
-		return implode( ' × ', preg_split( '/\s*[x×]\s*/u', $match[1] ) ) . ' cm';
+	if ( preg_match( '/^(cm\s+)?(Ø\s*)?(\d+(?:[.,]\d+)?(?:\s*[x×]\s*\d+(?:[.,]\d+)?)+)\s*h?\s*(cm)?$/iu', $size, $match ) && ( '' !== $match[1] || isset( $match[4] ) ) ) {
+		return ( '' !== $match[2] ? 'Ø ' : '' ) . implode( ' × ', preg_split( '/\s*[x×]\s*/u', $match[3] ) ) . ' cm';
 	}
 	return $size;
 }
@@ -401,10 +372,9 @@ function afoideli_sancol_picture( $picture, $lang ) {
  * @param array  $record The collection's record.
  * @param array  $scenes The collection card's scenes.
  * @param string $lang   "el" or "en".
- * @param array  $labels afoideli_sancol_labels().
  * @return array<int, array> Each: url, width, height, alt, caption, path.
  */
-function afoideli_sancol_gallery( $record, $scenes, $lang, $labels ) {
+function afoideli_sancol_gallery( $record, $scenes, $lang ) {
 	$media    = is_array( $record['media'] ?? null ) ? $record['media'] : array();
 	$pictures = array( $media['hero'] ?? null );
 	foreach ( is_array( $media['portraits'] ?? null ) ? $media['portraits'] : array() as $portrait ) {
@@ -424,9 +394,6 @@ function afoideli_sancol_gallery( $record, $scenes, $lang, $labels ) {
 		}
 		$seen[ $shown['src'] ] = true;
 		$shown['path']         = '';
-		if ( '' === $shown['caption'] ) {
-			$shown['caption'] = sprintf( $labels['in_context'], (string) $record['name'] );
-		}
 		$gallery[] = $shown;
 	}
 	foreach ( $scenes as $scene ) {
@@ -513,7 +480,7 @@ function afoideli_sancol_model( $hit, $lang ) {
 	$cards = $total > 0 ? afoideli_sancol_dress( afoideli_listing_slice( $definition, $list, 'product', $offset, $batch ), $lang ) : array();
 
 	// The installation rows: each fixture the collection has a product of, with the installations it documents, in the
-	// mapping's order; complementary pieces apart.
+	// mapping's order; complementary pieces last.
 	$offered = array();
 	foreach ( $total > 0 ? afoideli_listing_all_choices( $definition, $list, 'fit', 100 ) : array() as $choice ) {
 		if ( $choice['n'] > 0 ) {
@@ -521,10 +488,7 @@ function afoideli_sancol_model( $hit, $lang ) {
 		}
 	}
 	$keys  = array_map( 'strval', (array) ( $definition['facets']['fit']['values'] ?? array() ) );
-	$subs  = function_exists( 'afoideli_lscol_fixture_subs' ) ? afoideli_lscol_fixture_subs() : array();
-	$base  = $prefix . '/categories/' . AFOIDELI_SANCOL_CATEGORY;
 	$rows  = array();
-	$extra = null;
 	foreach ( $keys as $key ) {
 		$id = afoideli_listing_choice_id( AFOIDELI_SANCOL_FAMILY, $lang, 'fit', $key );
 		if ( ! isset( $offered[ $id ] ) ) {
@@ -534,19 +498,12 @@ function afoideli_sancol_model( $hit, $lang ) {
 			'key'  => $key,
 			'id'   => $id,
 			'text' => $offered[ $id ]['text'],
-			'n'    => $offered[ $id ]['n'],
 		);
-		if ( 'extra' === $key ) {
-			$extra = $entry;
-			continue;
-		}
 		$fixture = strstr( $key, '-', true );
 		if ( false === $fixture ) {
-			$entry['browse'] = isset( $subs[ $key ] ) ? $base . '/' . $subs[ $key ] : $base;
-			$entry['items']  = array();
-			$rows[ $key ]    = $entry;
+			$entry['items'] = array();
+			$rows[ $key ]   = $entry;
 		} elseif ( isset( $rows[ $fixture ] ) ) {
-			$entry['browse']                = $rows[ $fixture ]['browse'];
 			$rows[ $fixture ]['items'][] = $entry;
 		}
 	}
@@ -580,10 +537,12 @@ function afoideli_sancol_model( $hit, $lang ) {
 	}
 
 	$designer = afoideli_sancol_fact( $record, array( 'designer' ), $lang );
-	$facts    = array();
+	// The short facts, without what the opener says already (the name, the designer) and without totals.
+	$plain = static fn( $text ) => preg_replace( '/[^\p{L}\p{N}]+/u', '', preg_replace( '/\s(?:και|and)\s/u', '', mb_strtolower( $text, 'UTF-8' ) ) );
+	$facts = array();
 	foreach ( is_array( $record['facts'] ?? null ) ? $record['facts'] : array() as $fact ) {
 		$text = trim( afoideli_family_text( $fact, $lang ) );
-		if ( '' !== $text ) {
+		if ( '' !== $text && $plain( $text ) !== $plain( $name ) && ( null === $designer || ! str_contains( $plain( $text ), $plain( $designer['value'] ) ) ) ) {
 			$facts[] = $text;
 		}
 	}
@@ -593,8 +552,8 @@ function afoideli_sancol_model( $hit, $lang ) {
 		}
 		$label = is_array( $fact ) ? trim( afoideli_family_text( $fact['label'] ?? '', $lang ) ) : '';
 		$value = is_array( $fact ) ? trim( afoideli_family_text( $fact['value'] ?? '', $lang ) ) : '';
-		if ( '' !== $label && '' !== $value ) {
-			$facts[] = $label . ' · ' . $value;
+		if ( '' !== $label && '' !== $value && ! ctype_digit( $value ) ) {
+			$facts[] = $label . ': ' . $value;
 		}
 	}
 	$documents = array();
@@ -630,12 +589,9 @@ function afoideli_sancol_model( $hit, $lang ) {
 		'designer'  => $designer,
 		'facts'     => $facts,
 		'documents' => $documents,
-		'detail'    => afoideli_sancol_picture( $record['media']['card'] ?? null, $lang ),
 		'crumbs'    => afoideli_tc_crumbs( $record, $lang, $prefix ),
-		'base'      => $base,
-		'gallery'   => afoideli_sancol_gallery( $record, (array) ( $own['scenes'] ?? array() ), $lang, $labels ),
+		'gallery'   => afoideli_sancol_gallery( $record, (array) ( $own['scenes'] ?? array() ), $lang ),
 		'rows'      => array_values( $rows ),
-		'extra'     => $extra,
 		'palette'   => array_values( $palette ),
 		'cards'     => $cards,
 		'total'     => $total,
@@ -645,7 +601,6 @@ function afoideli_sancol_model( $hit, $lang ) {
 			'url'   => rest_url( 'afd/v1/listing/' . AFOIDELI_SANCOL_FAMILY ),
 			'build' => (int) $list['build'],
 		),
-		'showrooms' => $prefix . '/showrooms',
 	);
 
 	$model['related'] = afoideli_browse_collections( $record, $lang, $model['brand'] );

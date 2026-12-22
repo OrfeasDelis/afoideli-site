@@ -388,7 +388,12 @@ function afoideli_catpage_model( $hit, $lang ) {
 	}
 	foreach ( afoideli_listing_all_choices( $definition, $list, 'maker', 60 ) as $maker ) {
 		if ( ! in_array( $maker['text'], $makers, true ) ) {
-			$makers[ '' !== $maker['sample'] ? $maker['sample'] : $maker['text'] ] = $maker['text'];
+			// The listing may hold the name alone: the brand's term then gives its id.
+			$term = '' === $maker['sample'] ? get_term_by( 'name', $maker['text'], 'afd_brand' ) : false;
+			$id   = $term ? $term->slug : $maker['sample'];
+			if ( '' !== $id ) {
+				$makers[ $id ] = $maker['text'];
+			}
 		}
 	}
 	uasort( $makers, static fn( $a, $b ) => afoideli_listing_compare( $a, $b, $lang ) );

@@ -45,18 +45,12 @@ function afoideli_brand_labels( $lang ) {
 		'kinds'       => 'Κατηγορίες',
 		'all'         => 'Όλες',
 		'find'        => 'Αναζήτηση συλλογής',
-		'erase'       => 'Καθαρισμός αναζήτησης',
 		'look'        => 'Όψη',
 		'looks'       => 'Όλες οι όψεις',
-		'views'       => 'Προβολή συλλογών',
-		'gallery'     => 'Πλέγμα φωτογραφιών',
-		'index'       => 'Ευρετήριο Α–Ζ',
 		'more'        => 'Περισσότερες συλλογές',
 		'none'        => 'Δεν βρέθηκαν συλλογές.',
 		'reset'       => 'Καθαρισμός φίλτρων',
-		'pending'     => 'Εικόνα σε αναμονή',
 		'page'        => 'σελίδα %d',
-		'trail'       => afoideli_word( 'el', 'site.shell.breadcrumbMore', 'Εμφάνιση πλήρους διαδρομής' ),
 	);
 	$en = array(
 		'business'    => 'Afoi Deli Co.',
@@ -67,18 +61,12 @@ function afoideli_brand_labels( $lang ) {
 		'kinds'       => 'Categories',
 		'all'         => 'All',
 		'find'        => 'Find a collection',
-		'erase'       => 'Clear search',
 		'look'        => 'Look',
 		'looks'       => 'All looks',
-		'views'       => 'Collection view',
-		'gallery'     => 'Photo grid',
-		'index'       => 'A–Z index',
 		'more'        => 'More collections',
 		'none'        => 'No collections found.',
 		'reset'       => 'Clear filters',
-		'pending'     => 'Image pending',
 		'page'        => 'page %d',
-		'trail'       => afoideli_word( 'en', 'site.shell.breadcrumbMore', 'Show full path' ),
 	);
 	return 'en' === $lang ? $en : $el;
 }
@@ -192,19 +180,19 @@ function afoideli_brand_picture( $picture ) {
  * @param string $lang  "el" or "en".
  * @return array
  */
-function afoideli_brand_dress( $cards, $lang ) {
+function afoideli_brand_dress( $cards, $lang, $several ) {
 	$prefix = 'en' === $lang ? '/en' : '';
 	$out    = array();
 	foreach ( $cards as $card ) {
-		$lead  = '' !== (string) ( $card['words'] ?? '' ) ? (string) $card['words'] : (string) ( $card['label'] ?? '' );
-		$meta  = array_values( array_filter( array( $lead, (string) ( $card['credit'] ?? '' ) ), 'strlen' ) );
+		$lead  = '' !== (string) ( $card['words'] ?? '' ) ? (string) $card['words'] : ( $several ? (string) ( $card['label'] ?? '' ) : '' );
+		$meta  = array_values( array_filter( array( $lead, str_replace( ' · ', ', ', (string) ( $card['credit'] ?? '' ) ) ), 'strlen' ) );
 		$out[] = array(
 			'id'       => (string) ( $card['id'] ?? '' ),
 			'name'     => (string) ( $card['name'] ?? '' ),
 			'path'     => $prefix . '/collections/' . (string) ( $card['slug'] ?? '' ),
 			'category' => (string) ( $card['category'] ?? '' ),
 			'look'     => (string) ( $card['look'] ?? '' ),
-			'meta'     => implode( ' · ', $meta ),
+			'meta'     => $meta,
 			'picture'  => afoideli_brand_picture( $card['picture'] ?? null ),
 		);
 	}
@@ -215,12 +203,10 @@ function afoideli_brand_dress( $cards, $lang ) {
  * Prints some collection cards (views/brand-card.php): the one markup of a card, in the first HTML and in later answers.
  *
  * @param array  $cards  afoideli_brand_dress().
- * @param array  $labels afoideli_brand_labels().
  * @param string $brand  The maker's name, for the card's data.
  */
-function afoideli_brand_print_cards( $cards, $labels, $brand ) {
+function afoideli_brand_print_cards( $cards, $brand ) {
 	foreach ( $cards as $afoideli_brand_card ) {
-		$afoideli_brand_l     = $labels;
 		$afoideli_brand_maker = $brand;
 		include get_template_directory() . '/views/brand-card.php';
 	}
@@ -245,7 +231,7 @@ function afoideli_brand_cards_html( $html, $cards, $args ) {
 	$list       = afoideli_listing_list( AFOIDELI_BRAND_FAMILY, $lang, (string) $args['sub'] );
 	$maker      = null !== $list && null !== $definition ? ( afoideli_listing_slice( $definition, $list, 'maker', 0, 1 )[0] ?? array() ) : array();
 	ob_start();
-	afoideli_brand_print_cards( afoideli_brand_dress( $cards, $lang ), afoideli_brand_labels( $lang ), (string) ( $maker['name'] ?? '' ) );
+	afoideli_brand_print_cards( afoideli_brand_dress( $cards, $lang, ! empty( $list['offered']['category'] ) ), (string) ( $maker['name'] ?? '' ) );
 	return (string) ob_get_clean();
 }
 
@@ -345,7 +331,7 @@ function afoideli_brand_model( $hit, $lang ) {
 	$offset     = ( $number - 1 ) * $batch;
 	$maker      = afoideli_listing_slice( $definition, $list, 'maker', 0, 1 )[0] ?? array();
 	$name       = (string) ( $maker['name'] ?? $hit['slug'] );
-	$cards      = afoideli_brand_dress( $total > 0 ? afoideli_listing_slice( $definition, $list, 'collection', $offset, $batch ) : array(), $lang );
+	$cards      = afoideli_brand_dress( $total > 0 ? afoideli_listing_slice( $definition, $list, 'collection', $offset, $batch ) : array(), $lang, ! empty( $list['offered']['category'] ) );
 
 	$rooms = array();
 	foreach ( (array) ( $maker['rooms'] ?? array() ) as $room ) {
@@ -358,7 +344,7 @@ function afoideli_brand_model( $hit, $lang ) {
 			'name'     => (string) ( $room['name'] ?? '' ),
 			'path'     => $prefix . '/collections/' . (string) ( $room['slug'] ?? '' ),
 			'category' => (string) ( $room['category'] ?? '' ),
-			'caption'  => '' !== (string) ( $room['credit'] ?? '' ) ? (string) $room['credit'] : (string) ( $room['label'] ?? '' ),
+			'caption'  => str_replace( ' · ', ', ', (string) ( $room['credit'] ?? '' ) ),
 			'picture'  => $picture,
 		);
 	}
@@ -386,19 +372,17 @@ function afoideli_brand_model( $hit, $lang ) {
 		'single'  => 1 === $total && 1 === count( $rooms ) && 1 === $number,
 		'kinds'   => afoideli_brand_choices( $definition, $list, 'category' ),
 		'looks'   => afoideli_brand_choices( $definition, $list, 'look' ),
-		'trail'   => array(
-			'label'  => afoideli_word( $lang, 'site.shell.breadcrumb', 'en' === $lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ),
-			'crumbs' => afoideli_family_trail(
-				$lang,
-				$prefix,
+		'logo'    => isset( afoideli_home_logos()[ $maker['id'] ?? '' ] ) ? get_template_directory_uri() . '/assets/img/brands/' . afoideli_home_logos()[ $maker['id'] ] : '',
+		'crumbs'  => afoideli_family_trail(
+			$lang,
+			$prefix,
+			array(
 				array(
-					array(
-						'label' => $labels['brands'],
-						'path'  => $prefix . '/brands',
-					),
+					'label' => $labels['brands'],
+					'path'  => $prefix . '/brands',
 				),
-				$name
 			),
+			$name
 		),
 		'listing' => array(
 			'url'   => rest_url( 'afd/v1/listing/' . AFOIDELI_BRAND_FAMILY ),
@@ -513,7 +497,7 @@ function afoideli_brand_structured_data( $model, $description, $canonical, $pict
 	return afoideli_family_graph(
 		array(
 			$page,
-			afoideli_family_breadcrumb( $model['trail']['crumbs'], $canonical ),
+			afoideli_family_breadcrumb( $model['crumbs'], $canonical ),
 		)
 	);
 }

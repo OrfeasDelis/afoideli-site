@@ -24,7 +24,7 @@ export default async function brand({ check, wp, importAll, read, write, get, ap
       const page = await get(url);
       if (page.status !== 200) return { found, broken: `${url}: ${page.status}` };
       found.push(...cards(page.html).map((c) => c.id));
-      const next = page.html.match(/<div class="maker-next">\s*<a class="type-body" href="([^"]+)" rel="next"/);
+      const next = page.html.match(/<div class="maker-next">\s*<a href="([^"]+)" rel="next"/);
       url = next ? new URL(next[1]).pathname : null;
     }
     return { found, broken: null };
@@ -39,7 +39,7 @@ export default async function brand({ check, wp, importAll, read, write, get, ap
       const prefix = lang === "en" ? "/en" : "";
       const path = `${prefix}/brands/${record.slug}/`;
       const page = await get(path);
-      const h1 = page.html.match(/<h1 class="type-h1">([^<]+)<\/h1>/g) ?? [];
+      const h1 = page.html.match(/<h1 class="type-h1">[\s\S]*?<\/h1>/g) ?? [];
       const canonical = page.html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
       const graph = page.status === 200 ? ld(page.html) : [];
       const about = graph.find((node) => node["@type"] === "CollectionPage")?.about;

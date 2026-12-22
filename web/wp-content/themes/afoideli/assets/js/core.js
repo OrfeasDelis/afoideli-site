@@ -3,7 +3,7 @@
  * frame, as the Node site's React components draw and drive it: the header and its buttons (components/shell/Header),
  * the search field with its picks (SearchPicks), the menu panel (MenuPanel, MenuGroupView), the saved list (save
  * toggles, the header's count, the drawer: SaveToggle, SavedCount, Shortlist, DrawerFrame, useDrawer), the toast
- * (Toast), the breadcrumb's «…» (Breadcrumb) and what next/image does when a picture fails (its alt text shows).
+ * (Toast) and what next/image does when a picture fails (its alt text shows).
  * Markup, classes, ARIA attributes, focus moves, the Escape order and the words are the Node site's; where React builds
  * markup only when something opens (the menu panel, the picks), this file builds the same markup from the shell data
  * (the frame's prepared data, D-119).
@@ -1537,22 +1537,6 @@
   }
 
   // ------------------------------------------------------------------------------------------------------------------
-  // The breadcrumb's «…» (components/shell/Breadcrumb): the whole trail, and focus on to its first link.
-
-  d.addEventListener("click", (event) => {
-    const button = event.target instanceof Element ? event.target.closest("nav.crumb li.crumb-more > button") : null;
-    if (button === null) return;
-    const nav = button.closest("nav.crumb");
-    if (!nav.classList.contains("expanded")) {
-      const rest = Array.from(nav.classList).filter((name) => name !== "crumb" && name !== "expanded");
-      nav.setAttribute("class", ["crumb", "expanded", ...rest].join(" "));
-    }
-    const trail = nav.querySelector(":scope > ol");
-    const first = trail === null ? null : trail.querySelector("a");
-    if (first !== null) first.focus();
-  });
-
-  // ------------------------------------------------------------------------------------------------------------------
   // next/image: a picture that fails once the page runs shows its alt text (the transparent colour comes off).
 
   d.addEventListener(
@@ -1600,7 +1584,7 @@
           selection.before(selectionAt);
           bar.append(selection);
         }
-        bar.append(save, ask);
+        bar.append(ask, save);
         sheet.append(bar);
       } else if (bar.isConnected) {
         saveAt.replaceWith(save);

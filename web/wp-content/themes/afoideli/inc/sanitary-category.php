@@ -58,40 +58,25 @@ function afoideli_sanitary_labels( $lang, $family = AFOIDELI_SANITARY_FAMILY ) {
 		'collections'    => 'Συλλογές',
 		'products'       => 'Προϊόντα',
 		'filters'        => 'Φίλτρα',
-		'more'           => 'Περισσότερα ',
-		'search'         => 'Αναζήτηση',
 		'line'           => 'Τύπος',
-		'maker'          => 'Εργοστάσιο',
-		'set'            => 'Συλλογή',
-		'all_sets'       => 'Όλες οι συλλογές',
+		'maker'          => 'Brand',
 		'finish'         => 'Χρώμα',
 		'query'          => 'Όνομα ή κωδικός',
-		'apply'          => 'Προβολή αποτελεσμάτων',
 		'clear'          => 'Καθαρισμός',
 		'remove'         => 'Αφαίρεση',
-		'close'          => 'Κλείσιμο',
 		'no_options'     => 'Δεν βρέθηκαν επιλογές.',
 		'empty'          => 'Δεν βρέθηκαν προϊόντα για αυτές τις επιλογές.',
-		'single'         => 'προϊόν',
-		'plural'         => 'προϊόντα',
-		'finish_one'     => '%d φινίρισμα',
-		'finish_other'   => '%d φινιρίσματα',
 		'products_one'   => '%d προϊόν',
 		'products_other' => '%d προϊόντα',
 		'coll_one'       => '%d συλλογή',
 		'coll_other'     => '%d συλλογές',
 		'more_c'         => 'Περισσότερες συλλογές',
 		'more_p'         => 'Περισσότερα προϊόντα',
-		'view_product'   => 'Δείτε το προϊόν',
-		'view_set'       => 'Δείτε τη συλλογή',
-		'set_products'   => 'Προϊόντα συλλογής',
-		'finish_note'    => 'Τα δείγματα δείχνουν την επιλογή σας. Οι φωτογραφίες μπορεί να δείχνουν άλλο φινίρισμα.',
 		'none_yet'       => 'Δεν υπάρχουν ακόμη %s στον κατάλογο.',
 		'back_all'       => 'Όλα τα είδη υγιεινής',
 		'description'    => '%1$s: %2$s των %3$s.',
 		'and'            => 'και',
-		'pending'        => 'Εικόνα σε αναμονή',
-		'save'           => 'Προσθήκη στη λίστα επιλογών',
+		'save'           => 'Προσθήκη στη λίστα',
 		'business'       => 'Αφοί Δελή',
 		'page'           => 'σελίδα %d',
 		'failed'         => 'Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.',
@@ -106,40 +91,25 @@ function afoideli_sanitary_labels( $lang, $family = AFOIDELI_SANITARY_FAMILY ) {
 		'collections'    => 'Collections',
 		'products'       => 'Products',
 		'filters'        => 'Filters',
-		'more'           => 'More ',
-		'search'         => 'Search',
 		'line'           => 'Type',
-		'maker'          => 'Maker',
-		'set'            => 'Collection',
-		'all_sets'       => 'All collections',
+		'maker'          => 'Brand',
 		'finish'         => 'Colour',
 		'query'          => 'Name or code',
-		'apply'          => 'Show results',
-		'clear'          => 'Clear all',
+		'clear'          => 'Clear',
 		'remove'         => 'Remove',
-		'close'          => 'Close',
 		'no_options'     => 'No matching options.',
 		'empty'          => 'No products match these choices.',
-		'single'         => 'product',
-		'plural'         => 'products',
-		'finish_one'     => '%d finish',
-		'finish_other'   => '%d finishes',
 		'products_one'   => '%d product',
 		'products_other' => '%d products',
 		'coll_one'       => '%d collection',
 		'coll_other'     => '%d collections',
 		'more_c'         => 'More collections',
 		'more_p'         => 'More products',
-		'view_product'   => 'View product',
-		'view_set'       => 'View collection',
-		'set_products'   => 'Collection products',
-		'finish_note'    => 'Swatches show your selection. Photos may show another finish.',
 		'none_yet'       => 'There are no %s in the catalogue yet.',
 		'back_all'       => 'All sanitary ware',
 		'description'    => '%1$s: %2$s by %3$s.',
 		'and'            => 'and',
-		'pending'        => 'Image pending',
-		'save'           => 'Add to saved list',
+		'save'           => 'Add to list',
 		'business'       => 'Afoi Deli',
 		'page'           => 'page %d',
 		'failed'         => 'Loading did not finish. Try again.',
@@ -148,14 +118,13 @@ function afoideli_sanitary_labels( $lang, $family = AFOIDELI_SANITARY_FAMILY ) {
 	// The names of the filter groups are the listing mapping's, written once (the plugin's
 	// inc/listing/families/sanitary-category.php).
 	$definition = afoideli_family_definition( $family );
-	foreach ( array( 'line' => 'line', 'finish' => 'finish', 'maker' => 'maker', 'set' => 'set' ) as $key => $facet ) {
+	foreach ( array( 'line' => 'line', 'finish' => 'finish' ) as $key => $facet ) {
 		if ( isset( $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ] ) ) {
 			$labels[ $key ] = (string) $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ];
 		}
 	}
 	// The site's own words where the theme already has them.
 	$labels['save']    = afoideli_word( $lang, 'ds.save', $labels['save'] );
-	$labels['pending'] = afoideli_word( $lang, 'ds.imagePending', $labels['pending'] );
 	return $labels;
 }
 
@@ -321,7 +290,7 @@ function afoideli_sanitary_card_title( $name, $type, $collection, $lang ) {
 	);
 	if ( preg_match( '/^(?:(\d+) )?(.+)$/u', $part, $match ) && isset( $terms[ strtolower( $match[2] ) ] ) ) {
 		$label = $terms[ strtolower( $match[2] ) ];
-		return '' === $match[1] ? $label : trim( $collection . ' ' . $match[1] ) . ' · ' . $label;
+		return '' === $match[1] ? $label : trim( $collection . ' ' . $match[1] ) . ', ' . afoideli_sanitary_lower( $label );
 	}
 	if ( preg_match( '/^(on top or )?wall-hung rectangular washbasin (\d+)$/i', $part, $match ) ) {
 		return ( '' === $match[1] ? 'Κρεμαστός' : 'Επικαθήμενος ή κρεμαστός' ) . ' ορθογώνιος νιπτήρας ' . $match[2];
@@ -330,12 +299,22 @@ function afoideli_sanitary_card_title( $name, $type, $collection, $lang ) {
 		return 'Κρεμαστή λεκάνη ' . $match[1] . ' χωρίς χείλος';
 	}
 	if ( preg_match( '/^(.+?) (?:back to wall wc|wall[- ]hung (?:wc|bidet)|countertop (?:– wall hung )?basin|kit monoblock wc(?: \w+)?|soft-close cover for urinal|soft-closing (?:wrapping|slim) seat & cover)$/iu', $part, $match ) ) {
-		return $match[1] . ' · ' . $type;
+		return $match[1] . ', ' . afoideli_sanitary_lower( $type );
 	}
 	if ( preg_match( '/^(?:(?:integrated )?fitting for |floor module \d+ |freestanding washbasin with |(?:floor-standing|wall-hung) (?:bidet|wc|-)(?: |$)|(?:oval|pedestal|round freestanding) washbasin$)/i', $part ) ) {
 		return $type;
 	}
 	return $name;
+}
+
+/**
+ * A description that follows a model's name and a comma begins with a small letter.
+ *
+ * @param string $text The description.
+ * @return string
+ */
+function afoideli_sanitary_lower( $text ) {
+	return mb_strtolower( mb_substr( $text, 0, 1, 'UTF-8' ), 'UTF-8' ) . mb_substr( $text, 1, null, 'UTF-8' );
 }
 
 /**
@@ -373,24 +352,22 @@ function afoideli_sanitary_variants( $card ) {
 }
 
 /**
- * Some cards of the listing tables made ready to print: each with its address and its pictures' addresses; a
- * collection with the count of its products on the page (or, for a selection, of those that match it); and, while
- * finishes are chosen, the swatches of the chosen ones a card holds: a product's own, in its chart's order, and a
- * collection's from its matching products, in the page's order, five at most (the approved script's rule, worked out
- * here since D-107).
+ * Some cards of the listing tables made ready to print: each with its address, its picture's address and its samples;
+ * and, while colours are chosen, the swatches of the chosen ones a card holds: a product's own, in its chart's order,
+ * and a collection's from its matching products, in the page's order, five at most (D-107).
  *
  * @param array  $cards   Cards of afoideli_listing_slice().
  * @param string $kind    "collection" or "product".
  * @param string $lang    "el" or "en".
  * @param array  $list    afoideli_listing_list() of the page.
  * @param array  $filters The chosen ids by group; empty on a page as first sent.
- * @param string $term    The search key of what was typed; empty on a page as first sent.
  * @return array
  */
-function afoideli_sanitary_dress( $cards, $kind, $lang, $list, $filters = array(), $term = '' ) {
+function afoideli_sanitary_dress( $cards, $kind, $lang, $list, $filters = array() ) {
 	$prefix = 'en' === $lang ? '/en' : '';
 	$tones  = array_map( 'intval', $filters['finish'] ?? array() );
-	$filtered = array() !== $filters || '' !== $term;
+	$term   = afoideli_family_term( (string) strstr( (string) $list['family'], '-category', true ), $lang );
+	$own    = null === $term ? '' : mb_strtolower( $term->name, 'UTF-8' );
 	foreach ( $cards as $at => $card ) {
 		$card['kind']           = $kind;
 		$card['path']           = $prefix . ( 'product' === $kind ? '/products/' : '/collections/' ) . $card['slug'];
@@ -400,27 +377,29 @@ function afoideli_sanitary_dress( $cards, $kind, $lang, $list, $filters = array(
 			$card['path']  .= $variant['path'];
 			$card['finish'] = $variant['name'];
 		}
+		$rows = array();
 		if ( 'collection' === $kind ) {
-			$counts           = (array) ( $card['counts'] ?? array() );
-			$card['count']    = $filtered ? (int) ( $card['_n'] ?? 0 ) : (int) ( $counts[ (string) $list['sub'] ] ?? 0 );
-			$card['swatches'] = array_values( array_filter( array_map( 'afoideli_family_media', (array) $card['swatches'] ), 'strlen' ) );
-			$card['choice']   = afoideli_listing_choice_id( (string) $list['family'], $lang, 'set', (string) $card['id'] );
-			$rows             = array();
+			$samples = (array) $card['swatches'];
 			foreach ( $tones as $tone ) {
 				$rows = array_merge( $rows, (array) ( $card['tones'][ $tone ] ?? array() ) );
 			}
 		} else {
-			$parts = explode( ' · ', $card['line'], 2 );
-			$title = afoideli_sanitary_card_title( $card['name'], $card['type'], $parts[1] ?? '', $lang );
-			if ( $title !== $card['name'] ) {
+			$samples    = (array) $card['strip'];
+			$parts      = explode( ' · ', $card['line'], 2 );
+			$card['of'] = $parts[1] ?? '';
+			$title      = afoideli_sanitary_card_title( $card['name'], $card['type'], $card['of'], $lang );
+			// The card's own name says its type, or the page's heading does: neither is said twice.
+			$type = mb_strtolower( $card['type'], 'UTF-8' );
+			if ( $title !== $card['name'] || $type === $own || ( '' !== $type && str_contains( mb_strtolower( $card['name'], 'UTF-8' ), $type ) ) ) {
 				$card['name'] = $title;
 				$card['type'] = '';
 			}
+			if ( '' !== $card['of'] && str_contains( mb_strtolower( $card['name'], 'UTF-8' ), mb_strtolower( $card['of'], 'UTF-8' ) ) ) {
+				$card['of'] = '';
+			}
 			// The card names the piece and its size; its code is on its own page and in what the search matches (D-211).
 			$facts         = explode( ' · ', $card['facts'] );
-			$card['facts'] = implode( ' · ', array_map( 'afoideli_sancol_size', array_filter( $facts, static fn( $fact ) => (bool) preg_match( '/\d\s*(?:x|×|cm|mm)/iu', $fact ) ) ) );
-			$card['strip'] = array_values( array_filter( array_map( 'afoideli_family_media', (array) $card['strip'] ), 'strlen' ) );
-			$rows          = array();
+			$card['facts'] = implode( ', ', array_map( 'afoideli_sancol_size', array_filter( $facts, static fn( $fact ) => (bool) preg_match( '/\d\s*(?:x|×|cm|mm)/iu', $fact ) ) ) );
 			foreach ( (array) ( $card['chart'] ?? array() ) as $finish ) {
 				if ( in_array( (int) $finish[0], $tones, true ) ) {
 					$rows[] = $finish[3];
@@ -428,9 +407,10 @@ function afoideli_sanitary_dress( $cards, $kind, $lang, $list, $filters = array(
 			}
 			unset( $card['chart'] );
 		}
-		$rows           = array_slice( array_values( array_unique( array_filter( $rows, 'strlen' ) ) ), 0, 5 );
-		$card['picked'] = array() !== $rows ? array_map( 'afoideli_family_media', $rows ) : null;
-		$cards[ $at ] = $card;
+		$rows             = array_slice( array_values( array_unique( array_filter( $rows, 'strlen' ) ) ), 0, 5 );
+		$card['swatches'] = array_values( array_filter( array_map( 'afoideli_family_media', $samples ), 'strlen' ) );
+		$card['picked']   = array() !== $rows ? array_map( 'afoideli_family_media', $rows ) : null;
+		$cards[ $at ]     = $card;
 	}
 	return $cards;
 }
@@ -471,46 +451,8 @@ function afoideli_sanitary_cards_html( $html, $cards, $args ) {
 	}
 	$list['family'] = (string) $args['family'];
 	ob_start();
-	afoideli_sanitary_print_cards( afoideli_sanitary_dress( $cards, (string) $args['kind'], (string) $args['lang'], $list, (array) $args['filters'], (string) ( $args['term'] ?? '' ) ), afoideli_sanitary_labels( (string) $args['lang'], (string) $args['family'] ) );
+	afoideli_sanitary_print_cards( afoideli_sanitary_dress( $cards, (string) $args['kind'], (string) $args['lang'], $list, (array) $args['filters'] ), afoideli_sanitary_labels( (string) $args['lang'], (string) $args['family'] ) );
 	return (string) ob_get_clean();
-}
-
-/**
- * A product's finish chart, as its card's disclosure and the chart's dialog show it: each finish in the record's order
- * with its swatch, its name and its note, under its heading (`group`) where it has one. The approved markup; asked when
- * a visitor opens the chart (D-107), so the first HTML does not carry every chart of the page.
- *
- * @param array  $chart      The card's `chart`: [ choice, option, name, swatch, group, note ].
- * @param string $collection The site path of the product's collection, for the dialog's link; "" without one.
- */
-function afoideli_sanitary_print_chart( $chart, $collection = '' ) {
-	$group = null;
-	$open  = false;
-	echo '<div class="options"' . ( '' !== $collection ? ' data-collection="' . esc_url( afoideli_url( $collection ) ) . '"' : '' ) . '>';
-	foreach ( $chart as $finish ) {
-		if ( ! $open || $finish[4] !== $group ) {
-			if ( $open ) {
-				echo '</ul>';
-			}
-			$group = $finish[4];
-			if ( '' !== $group ) {
-				echo '<p class="palette-group">' . esc_html( $group ) . '</p>';
-			}
-			echo '<ul class="palette">';
-			$open = true;
-		}
-		echo '<li data-tone="' . esc_attr( (string) $finish[0] ) . '" data-option="' . esc_attr( $finish[1] ) . '">';
-		afoideli_sanitary_tone( afoideli_family_media( $finish[3] ), 44 );
-		echo '<span>' . esc_html( $finish[2] );
-		if ( '' !== $finish[5] ) {
-			echo '<span class="ad-caption">' . esc_html( $finish[5] ) . '</span>';
-		}
-		echo '</span></li>';
-	}
-	if ( $open ) {
-		echo '</ul>';
-	}
-	echo '</div>';
 }
 
 /**
@@ -537,25 +479,6 @@ function afoideli_sanitary_tone( $src, $size ) {
 function afoideli_sanitary_sizes() {
 	return '(max-width: 599px) calc(50vw - 23px), (max-width: 1050px) calc(30.9vw - 5px), (max-width: 1560px) calc(22.4vw + 1px), 350px';
 }
-
-/**
- * The plugin's filter afoideli_listing_detail_html: a product's finish chart, asked by the page's script.
- *
- * @param string|null $html What an earlier family answered.
- * @param array       $card The card's prepared values.
- * @param array       $args family, lang, sub, kind.
- * @return string|null
- */
-function afoideli_sanitary_detail_html( $html, $card, $args ) {
-	if ( ! in_array( $args['family'] ?? null, array( AFOIDELI_SANITARY_FAMILY, AFOIDELI_FURNITURE_FAMILY ), true ) || 'product' !== ( $args['kind'] ?? null ) ) {
-		return $html;
-	}
-	ob_start();
-	$prefix = 'en' === ( $args['lang'] ?? 'el' ) ? '/en' : '';
-	afoideli_sanitary_print_chart( (array) ( $card['chart'] ?? array() ), '' !== (string) ( $card['set_slug'] ?? '' ) ? $prefix . '/collections/' . $card['set_slug'] : '' );
-	return (string) ob_get_clean();
-}
-add_filter( 'afoideli_listing_detail_html', 'afoideli_sanitary_detail_html', 10, 3 );
 
 /**
  * Everything the template prints: the page's totals, its sub-categories, the first batch of each of its two lists (or
@@ -622,12 +545,21 @@ function afoideli_sanitary_model( $hit, $lang ) {
 		}
 	}
 
+	$name   = $hit['category']->name;
+	$above  = array(
+		array(
+			'label' => $name,
+			'path'  => $base,
+		),
+	);
+	$crumbs = afoideli_family_trail( $lang, $prefix, null === $sub ? array() : $above, null === $sub ? $name : $sub['name'] );
+
 	return array(
 		'own'     => $hit['own'],
 		'lang'    => $lang,
 		'langs'   => $hit['langs'],
 		'labels'  => $labels,
-		'name'    => $hit['category']->name,
+		'name'    => $name,
 		'sub'     => null === $sub ? null : array(
 			'id'   => $sub['id'],
 			'name' => $sub['name'],
@@ -638,11 +570,7 @@ function afoideli_sanitary_model( $hit, $lang ) {
 		'number'  => (int) $hit['number'],
 		'here'    => afoideli_family_sequence_path( $path, $hit['view'], (int) $hit['number'] ),
 		'other'   => $hit['other'],
-		'home'    => array(
-			'label' => afoideli_word( $lang, 'site.common.home', 'en' === $lang ? 'Home' : 'Αρχική' ),
-			'path'  => '' === $prefix ? '/' : '/en',
-		),
-		'trail'   => afoideli_word( $lang, 'site.shell.breadcrumb', 'en' === $lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ),
+		'crumbs'  => $crumbs,
 		'links'   => $links,
 		'empty'   => $empty,
 		'order'   => $order,
@@ -790,18 +718,5 @@ function afoideli_sanitary_structured_data( $model, $description, $canonical, $p
 	if ( ! $model['empty'] ) {
 		$page['mainEntity'] = afoideli_family_collection_list( $model['views']['collection'] );
 	}
-	$crumbs = array(
-		$model['home'],
-		array(
-			'label' => $model['name'],
-			'path'  => $model['base'],
-		),
-	);
-	if ( null !== $model['sub'] ) {
-		$crumbs[] = array(
-			'label' => $model['sub']['name'],
-			'path'  => $model['path'],
-		);
-	}
-	return afoideli_family_graph( array( $page, afoideli_family_breadcrumb( $crumbs, $canonical ) ) );
+	return afoideli_family_graph( array( $page, afoideli_family_breadcrumb( $model['crumbs'], $canonical ) ) );
 }

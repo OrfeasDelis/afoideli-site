@@ -1,23 +1,15 @@
 /*
  * The sanitary category page and its sub-categories' pages (docs/design/pages/SANITARY_CATEGORY.md), loaded on that
- * family's pages only, after the theme's scripts and the shared listing client (inc/sanitary-category.php). It is the
- * approved proposal's script, docs/design/proposals/sanitary-category/proposal.js, on the template's markup, with one
- * change of 16 December 2026 (D-103, D-107): the page no longer holds every card, every choice and every finish chart.
- * The server sends a bounded batch of each list and answers each selection with the approved rule: which cards match,
- * in the page's order, how many there are in each view, which choices the other groups leave possible with the number
- * of products of each, the Finish heading's samples, and the swatches of the chosen finishes on each card. This script
- * asks (assets/js/catalogue-listing.js) and draws; it compares nothing itself, so a selection reaches every record of
- * the page, loaded or not. A product's finish chart is asked when it is opened.
+ * family's pages only, after the theme's scripts and the shared listing client (inc/sanitary-category.php); the bathroom
+ * furniture category is the same page. The server sends a bounded batch of each list and answers each selection: which
+ * cards match, in the page's order, how many there are in each view, which choices the other groups leave possible, and
+ * the swatches of the chosen colours on each card (D-103, D-107). This script asks (assets/js/catalogue-listing.js) and
+ * draws; it compares nothing itself, so a selection reaches every record of the page, loaded or not.
  *
  * It holds no word or number of its own: the words it repeats are the page's (the root's data attributes and the
- * markup), every choice is the server's stable id.
- *
- * Changes from the proposal, each listed for the owner: Kind and Mounting read the records' own values (D-100) in place
- * of the proposal's samples; a card's name always opens its own page (the proposal's review dialog for the routes its
- * stand lacked is not ported); the finish chart's dialog links the product and its collection, as the proposal did for
- * its pilot; a saved item carries its record's id and site path, as on the tiles category; «Περισσότερα» is a link to
- * the next page of the list, which this script turns into the design's button; a request that fails says so and keeps
- * what the page shows; the selection, the view and how far each list was opened are kept in the history entry.
+ * markup), every choice is the server's stable id. «Περισσότερα» is a link to the next page of the list, which this
+ * script turns into a button; a request that fails says so and keeps what the page shows; the selection, the view and how
+ * far each list was opened are kept in the history entry, the selection and the view in the address too.
  */
 (() => {
   "use strict";
@@ -32,16 +24,14 @@
   let revision = 0;
   let refreshing = false;
   let stale = false;
-  const words = { single: root.dataset.single || "", plural: root.dataset.plural || "", remove: root.dataset.remove || "",
-    columns: root.dataset.columns || "", failed: root.dataset.failed || "" };
-  const criteria = one("#criteria"), detail = one("#detail");
-  const trigger = one("#filters"), advanced = one("#advanced");
+  const words = { remove: root.dataset.remove || "", columns: root.dataset.columns || "", failed: root.dataset.failed || "" };
+  const criteria = one("#criteria");
   const query = one("#query"), status = one("#updates"), chips = one(".ad-chiprow");
   const empty = one("#empty"), emptyWords = one("p", empty).textContent;
   const filters = all("#criteria [data-key]").map(node => ({
     node, key: node.dataset.key, button: one("button", node),
-    body: one("#options-" + node.dataset.key, node), search: one("input[type=search]", node),
-    list: one(".tiles-options", node), empty: one(".none", node), loaded: 0, total: 0, group: null
+    body: one("#options-" + node.dataset.key, node), list: one(".tiles-options", node), empty: one(".none", node),
+    loaded: 0, total: 0
   }));
   const facet = key => filters.find(f => f.key === key);
   // The chosen values of each group: the server's id of a choice and its words, for the chip.
@@ -67,14 +57,12 @@
 
   function readCard(node) {
     const link = one("h3 a", node);
-    const brand = one(".ad-card__brand", node).textContent;
     const name = link.textContent;
-    const { id, set } = node.dataset;
+    const { id, brand } = node.dataset;
     const img = one(".ad-media img", node);
     if (AFD.saved && node.classList.contains("ad-card--model")) {
       const save = one("#save").content.firstElementChild.cloneNode(true);
-      save.setAttribute("aria-label", save.getAttribute("aria-label") + " · " + name);
-      save.setAttribute("aria-describedby", "brand-" + id);
+      save.setAttribute("aria-label", save.getAttribute("aria-label") + ": " + name);
       one(".ad-card__media", node).append(save);
       // Of several finishes in the chosen family the visitor chose none: the plus saves the model (D-211).
       const finish = node.dataset.finish;
@@ -90,7 +78,7 @@
         const pending = root.dataset.lang === "en" ? "Partial selection" : "Μερική επιλογή";
         item.id += (partial ? "-part-" + key + "-" : "-") + params.get(key);
         item.kind = "selection";
-        item.sel = partial ? finish + " · " + pending : finish;
+        item.sel = partial ? finish + ", " + pending : finish;
         if (sample) {
           item.image = sample.src;
           swatches.push({ name: finish, src: sample.src });
@@ -98,19 +86,8 @@
       }
       AFD.saved.toggle(save, { item, swatches });
     }
-    const card = { node, link, name, id, set };
-    const action = one(".view-range", node);
-    if (action) action.addEventListener("click", () => browse(Number(action.dataset.choice), name));
-    const summary = one("summary", node);
-    if (summary) {
-      summary.setAttribute("aria-haspopup", "dialog");
-      summary.addEventListener("click", event => {
-        event.preventDefault();
-        inspect(card, summary);
-      });
-    }
-    for (const image of all("img", node)) if (image.complete && !image.naturalWidth) pending(image);
-    return card;
+    for (const image of all("img", node)) if (image.currentSrc && image.complete && !image.naturalWidth) pending(image);
+    return { node, link };
   }
 
   const views = all("[role=tab]").map(tab => {
@@ -136,25 +113,17 @@
     if (!add) {
       f.list.replaceChildren();
       f.loaded = 0;
-      f.group = null;
     }
     for (const choice of group.choices) {
-      if (f.key === "finish" && choice.group && choice.group !== f.group) {
-        const heading = one("#maker").content.firstElementChild.cloneNode(true);
-        heading.textContent = choice.group;
-        f.list.append(heading);
-      }
-      f.group = choice.group || f.group;
       const row = one("#choice").content.firstElementChild.cloneNode(true);
       const input = one("input", row);
       input.value = String(choice.id);
       input.checked = chosen[f.key].has(choice.id);
       one(".ad-check__text", row).textContent = choice.text;
-      one(".ad-check__n", row).textContent = choice.n ?? "";
       if (f.key === "finish") {
         const dot = one("#sample").content.firstElementChild.cloneNode(true);
         dot.style.setProperty("--dot", choice.sample || "transparent");
-        one(".ad-check__n", row).before(dot);
+        one(".ad-check__text", row).before(dot);
       }
       f.list.append(row);
     }
@@ -163,36 +132,24 @@
     f.empty.hidden = f.loaded > 0;
     if (focused) {
       const match = all("input", f.list).find(input => input.value === focused.value);
-      (match || f.search || f.button || trigger).focus({ preventScroll: true });
+      (match || f.button).focus({ preventScroll: true });
       f.list.scrollTop = top;
     }
   }
-  const opened = () => filters.filter(f => f.button && f.body && !f.body.hidden && f.key !== "maker");
-  const makerShown = () => facet("maker") && !advanced.hidden ? facet("maker") : null;
+  const opened = () => filters.filter(f => !f.body.hidden);
   async function loadChoices(f, add = false) {
     if (f.body.hidden || (add && f.list.hasAttribute("aria-busy"))) return;
     const current = revision;
-    const find = f.search?.value.trim() || "";
     const request = f.request = {};
     f.list.setAttribute("aria-busy", "true");
     try {
-      const answer = await client.ask({ ...selection(), group: f.key, find, goff: add ? f.loaded : 0 }, "group-" + f.key);
-      if (current !== revision || f.request !== request || find !== (f.search?.value.trim() || "")) return;
+      const answer = await client.ask({ ...selection(), group: f.key, goff: add ? f.loaded : 0 }, "group-" + f.key);
+      if (current !== revision || f.request !== request) return;
       if (answer?.group?.key === f.key) drawChoices(f, answer.group, add);
     } catch {
       if (current === revision && f.request === request) status.textContent = words.failed;
     } finally {
       if (f.request === request) f.list.removeAttribute("aria-busy");
-    }
-  }
-  function countChosen() {
-    for (const f of filters) {
-      if (f.key === "set") {
-        const field = one("[data-default]", f.button);
-        field.textContent = [...chosen.set.values()].join(", ") || field.dataset.default;
-      } else if (f.button) {
-        one("small", f.button).textContent = chosen[f.key].size ? "(" + chosen[f.key].size + ")" : "";
-      }
     }
   }
   // Keep the size for each view and screen width when following a subcategory link.
@@ -244,7 +201,7 @@
     const left = v.total - v.start;
     v.more.hidden = left <= v.step;
     v.link.hidden = left <= v.shown;
-    one("span", v.more).textContent = (v.start + v.shown) + " / " + v.total;
+    one("span", v.more).textContent = "";
     if (load && !refreshing && !stale && want > v.cards.length) {
       if (!v.filling) v.filling = fill(v);
       return v.filling;
@@ -310,8 +267,6 @@
       }
     }
     one(".tiles-active").hidden = !chips.childElementCount;
-    client.filterCount(chips.childElementCount);
-    countChosen();
   }
 
   function render() {
@@ -323,10 +278,9 @@
     }
     one("p", empty).textContent = emptyWords;
     empty.hidden = view.total > 0;
-    one(".finish-note").hidden = !(chosen.finish && chosen.finish.size) || !products.total;
-    const counts = views.map(v => v.name + " " + v.total).join(" · ");
-    const summary = [...chips.children].map(c => c.textContent).join(" · ");
-    status.textContent = [summary, counts, !empty.hidden && emptyWords].filter(Boolean).join(" · ");
+    const counts = views.map(v => v.name + " " + v.total).join(", ");
+    const summary = [...chips.children].map(c => c.textContent).join(", ");
+    status.textContent = [summary, counts, !empty.hidden && emptyWords].filter(Boolean).join(", ");
     remember();
   }
 
@@ -339,7 +293,6 @@
       view: view.kind,
       limits: views.map(v => v.shown),
       filtered,
-      advanced: !advanced.hidden,
       y: window.scrollY
     }, selection(), view.kind);
   }
@@ -359,14 +312,12 @@
     }
     const picked = selection();
     const open = opened()[0];
-    const find = open?.search?.value.trim() || "";
     // The open group is constrained by the other groups only. Keep its loaded rows and keyboard focus.
-    const group = open && (open !== changed || find) ? open.key : "";
+    const group = open && open !== changed ? open.key : "";
     let answer = null;
     let failed = false;
     try {
-      answer = await client.ask({ ...picked, views: views.map(v => v.kind), offset: 0, limit: batch,
-        group, find });
+      answer = await client.ask({ ...picked, views: views.map(v => v.kind), offset: 0, limit: batch, group });
     } catch {
       failed = true;
     }
@@ -389,11 +340,9 @@
       v.start = 0;
       v.limit = 0;
     }
-    if (open && answer.group && !open.body.hidden && find === (open.search?.value.trim() || "")) {
+    if (open && answer.group && !open.body.hidden) {
       drawChoices(open, answer.group, false);
     }
-    const maker = makerShown();
-    if (maker && maker !== changed) loadChoices(maker);
     render();
     return true;
   }
@@ -409,18 +358,6 @@
     render();
     view.tab.focus();
   }
-  function browse(choice, name) {
-    const set = facet("set");
-    if (set && choice) {
-      chosen.set.clear();
-      chosen.set.set(choice, name);
-      for (const input of all("input[type=checkbox]", set.list)) input.checked = Number(input.value) === choice;
-    }
-    update();
-    select(products);
-    products.tab.scrollIntoView({ block: "nearest" });
-  }
-
   for (const v of views) {
     v.tab.addEventListener("click", () => select(v));
     v.tab.addEventListener("keydown", event => {
@@ -443,7 +380,7 @@
       const next = v.cards[from];
       next.link.focus({ preventScroll: true });
       next.node.scrollIntoView({ block: "nearest", behavior: "instant" });
-      status.textContent = v.name + " " + one("span", v.more).textContent;
+      status.textContent = v.name + " " + (v.start + v.shown);
       remember();
     };
     v.link.addEventListener("click", more);
@@ -455,7 +392,6 @@
   function reset() {
     query.value = "";
     for (const f of filters) {
-      if (f.search) f.search.value = "";
       chosen[f.key].clear();
       for (const input of all("input[type=checkbox]", f.list)) input.checked = false;
     }
@@ -464,36 +400,26 @@
     button.addEventListener("click", () => {
       reset();
       update();
-      const active = filters.find(f => f.button && f.body && !f.body.hidden);
-      (active?.button || (advanced.hidden ? view.tab : trigger)).focus();
+      (opened()[0]?.button || view.tab).focus();
     });
   }
 
   function expand(key) {
     for (const f of filters) {
-      if (!f.button) continue;
       const was = !f.body.hidden;
       f.body.hidden = f.key !== key;
       f.button.setAttribute("aria-expanded", String(!f.body.hidden));
-      if (f.search) f.search.value = "";
       f.list.scrollTop = 0;
       if (!f.body.hidden && !was) loadChoices(f);
     }
   }
   for (const f of filters) {
-    f.button?.addEventListener("click", () => {
-      if (f.key !== "set" && !advanced.hidden) showFilters(false);
+    f.button.addEventListener("click", () => {
       expand(f.body.hidden ? f.key : "");
       if (!f.body.hidden) {
         const rect = f.body.getBoundingClientRect();
         if (rect.top > window.innerHeight - 140) f.button.scrollIntoView({ block: "start" });
       }
-    });
-    f.search?.addEventListener("input", () => {
-      client.later("find-" + f.key, () => {
-        loadChoices(f);
-        f.list.scrollTop = 0;
-      });
     });
     // The rest of a long list, as its end comes into view.
     f.list.addEventListener("scroll", () => {
@@ -501,14 +427,6 @@
         client.later("rest-" + f.key, () => loadChoices(f, true), 60);
       }
     });
-  }
-  // The four main controls stay visible. Additional fields open in the page as on Taps.
-  function showFilters(open) {
-    expand("");
-    advanced.hidden = !open;
-    trigger.setAttribute("aria-expanded", String(open));
-    const maker = makerShown();
-    if (maker) loadChoices(maker);
   }
   function showPieces() {
     if (view === products) return;
@@ -519,11 +437,6 @@
     expand("");
     f.button.focus();
   }
-  function closeAdvanced() {
-    showFilters(false);
-    trigger.focus();
-  }
-  trigger.addEventListener("click", () => showFilters(advanced.hidden));
   criteria.addEventListener("change", e => {
     if (e.target.type !== "checkbox") return;
     const f = facet(e.target.closest("[data-key]").dataset.key);
@@ -539,116 +452,22 @@
     drawChips();
     refresh(null, true);
   });
-  one("[data-apply]").addEventListener("click", closeAdvanced);
-  for (const button of all("[data-done]")) {
-    button.addEventListener("click", () => closeGroup(facet(button.closest("[data-key]").dataset.key)));
-  }
   criteria.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      const f = filters.find(f => f.button && f.body && !f.body.hidden);
-      if (f) closeGroup(f);
-      else if (!advanced.hidden) closeAdvanced();
-    }
-    if (event.key === "Enter" && event.target === query) {
-      event.preventDefault();
-      closeAdvanced();
-    }
-  });
-  trigger.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      if (!advanced.hidden) closeAdvanced();
-      else expand("");
-    }
+    const f = opened()[0];
+    if (event.key !== "Escape" || !f) return;
+    event.preventDefault();
+    closeGroup(f);
   });
 
-  function modal(dialog, opener) {
-    opener.setAttribute("aria-expanded", "true");
-    dialog.addEventListener("close", () => {
-      opener.setAttribute("aria-expanded", "false");
-      if (opener.getClientRects().length && document.activeElement === document.body) {
-        opener.focus({ preventScroll: true });
-      }
-    }, { once: true });
-    dialog.showModal();
-    one(".tiles-scroll", dialog).scrollTop = 0;
-  }
-  one("[data-close]", detail).addEventListener("click", () => detail.close());
-  detail.addEventListener("click", e => {
-    if (e.target !== detail) return;
-    const r = detail.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) detail.close();
-  });
-  detail.addEventListener("keydown", e => {
-    if (e.key === "Escape") { e.preventDefault(); detail.close(); }
-    if (e.key !== "Tab") return;
-    const items = all("button, a[href], input, [tabindex='0']", detail).filter(n => n.getClientRects().length && !n.disabled);
-    const first = items[0], last = items.at(-1);
-    if (e.shiftKey && e.target === first || !e.shiftKey && e.target === last) {
-      e.preventDefault();
-      (e.shiftKey ? last : first).focus();
-    }
-  });
-
-  // A product's finish chart, asked of the server when it is first opened, then kept.
-  const charts = new Map();
-  async function chart(card) {
-    if (!charts.has(card.id)) {
-      const answer = await client.ask({ card: card.id, views: "product" }, "chart-" + card.id);
-      if (!answer || !answer.card || typeof answer.card.html !== "string") return null;
-      charts.set(card.id, client.nodes(answer.card.html)[0] || null);
-    }
-    return charts.get(card.id);
-  }
-  // The full chart in a dialog, with every part heading; the rows of the chosen finishes marked.
-  let chartRequest = 0;
-  async function inspect(card, opener) {
-    const request = ++chartRequest;
-    let options = null;
-    try {
-      options = await chart(card);
-    } catch {
-      status.textContent = words.failed;
-      return;
-    }
-    if (!options || request !== chartRequest || !opener.getClientRects().length) return;
-    one("#detail-title").textContent = card.name;
-    const copy = one(".detail-body");
-    copy.replaceChildren();
-    for (const el of all(".ad-card__brand,.ad-card__desc,.ad-card__type,.product-facts", card.node)) {
-      const block = el.cloneNode(true);
-      block.removeAttribute("id");
-      copy.append(block);
-    }
-    const items = one(".detail-items");
-    const list = options.cloneNode(true);
-    list.removeAttribute("data-collection");
-    for (const row of all("[data-tone]", list)) {
-      if (chosen.finish?.has(Number(row.dataset.tone))) row.classList.add("matched");
-    }
-    items.replaceChildren(list);
-    const productLink = one("[data-product]"), collectionLink = one("[data-collection]");
-    productLink.hidden = false;
-    productLink.href = card.link.href;
-    const setPath = options.dataset.collection || "";
-    collectionLink.hidden = !setPath;
-    if (setPath) collectionLink.href = setPath;
-    if (detail.open) {
-      one(".tiles-scroll", detail).scrollTop = 0;
-      one("[data-close]", detail).focus();
-    } else modal(detail, opener);
-  }
   function pending(img) {
     const frame = img.closest(".ad-media");
-    if (frame) {
-      frame.classList.add("ad-media--empty");
-      frame.replaceChildren(one("#pending").content.cloneNode(true));
-    } else (img.closest(".tone") || img).remove();
+    if (frame) frame.remove();
+    else (img.closest(".tone") || img).remove();
   }
   root.addEventListener("error", event => {
     if (event.target instanceof HTMLImageElement) pending(event.target);
   }, true);
-  for (const img of all("img")) if (img.complete && !img.naturalWidth) pending(img);
+  for (const img of all("img")) if (img.currentSrc && img.complete && !img.naturalWidth) pending(img);
 
   // Back from a card's page, or a reload: the selection, the view and the opened rows of this history entry.
   async function restore(saved) {
@@ -658,18 +477,10 @@
     }
     view = views.find(v => v.kind === saved.view) || view;
     views.forEach(v => sizeGrid(v));
-    if (saved.advanced) {
-      advanced.hidden = false;
-      trigger.setAttribute("aria-expanded", "true");
-    }
     drawChips();
     if (saved.filtered || isFiltered()) {
       if (!await refresh()) return;
-    } else {
-      render();
-      const maker = makerShown();
-      if (maker) loadChoices(maker);
-    }
+    } else render();
     const current = revision;
     await Promise.all(views.map((v, index) => {
       v.limit = Math.max(0, Number(saved.limits?.[index]) || 0);

@@ -1,13 +1,11 @@
-/* A maker's page (docs/design/pages/BRAND.md), carried from the merged design (docs/design/proposals/brand/, #77).
-   Without this script the rooms' first picture, every collection of the page and a plain link to the next page are in
-   the HTML. The script adds the manual gallery (arrows, keys, swipe, a horizontal trackpad gesture; no timer), the
-   categories or looks, the search and the two views. While every collection of the maker is in the page they narrow
-   it in place; otherwise the listing route (GET /wp-json/afd/v1/listing/brand?sub=<slug>) answers over all of them,
-   a batch at a time, and «More» asks it for the next batch. The choices live in the fragment.
+/* A maker's page (docs/design/pages/BRAND.md). Without this script the rooms' first picture, every collection of the page
+   and a plain link to the next page are in the HTML. The script adds the manual gallery (arrows, keys, swipe, a
+   horizontal trackpad gesture; no timer), the categories or looks and the search. While every collection of the maker is
+   in the page they narrow it in place; otherwise the listing route (GET /wp-json/afd/v1/listing/brand?sub=<slug>)
+   answers over all of them, a batch at a time, and «More» asks it for the next batch. The choices live in the fragment.
 
-   For a later pull request: AFD.brand.entry(element) gives the Moodboards entry of the collection card or room that
-   holds the element, { id, name, brandName, href }, the shape AFD.moodboards.add({ entry, choice }) expects
-   (assets/js/moodboards-store.js, #86). Nothing here adds to a board. */
+   AFD.brand.entry(element) gives the Moodboards entry of the collection card or room that holds the element,
+   { id, name, brandName, href }, the shape AFD.moodboards.add({ entry, choice }) expects (assets/js/moodboards-store.js). */
 (() => {
   "use strict";
   const AFD = (window.AFD = window.AFD || {});
@@ -32,9 +30,8 @@
   const all = (selector) => [...root.querySelectorAll(selector)];
 
   function missing(image) {
-    if (!image.closest(".maker-photo, .maker-tile") || image.hidden) return;
+    if (!image.closest(".maker-photo, .maker-tile")) return;
     image.hidden = true;
-    image.after(find("#maker-pending").content.cloneNode(true));
   }
   root.addEventListener("error", (e) => { if (e.target instanceof HTMLImageElement) missing(e.target); }, true);
   all("img").forEach((img) => { if (img.complete && !img.naturalWidth) missing(img); });
@@ -108,7 +105,7 @@
 
   // ------------------------------------------------------------------------------------------- the range
   const range = find(".maker-range");
-  const languages = [...document.querySelectorAll("footer a[hreflang]")];
+  const languages = [...document.querySelectorAll(".fh-lang[lang]")];
   if (!range) {
     selectScenes();
     if (arrows) arrows.hidden = scenes.length < 2;
@@ -119,19 +116,14 @@
   const batch = Number(root.dataset.batch);
   const whole = Number(root.dataset.offset) === 0 && own.length >= total;
   const fold = (s) => s.normalize("NFD").toLowerCase().replace(/ς/g, "σ").replace(/[^\p{L}\p{N}]/gu, "");
-  const name = (row) => row.querySelector("h3").textContent;
-  const collator = new Intl.Collator(root.dataset.lang, { sensitivity: "base", numeric: true });
   const status = find(".maker-collections > [role=status]");
   const nextBox = find(".maker-next");
   const nextLink = nextBox && nextBox.querySelector("a");
   const empty = find(".maker-empty");
   const input = find(".maker-find input");
-  const erase = find(".maker-find button");
   const look = find(".maker-look select");
   const categories = all(".maker-categories button");
-  const views = all(".maker-views button");
   let rows = own.slice();
-  let view = "gallery";
   let served = null; // { total, offset } when the route answers the selection
   let asked = 0;
 
@@ -140,8 +132,7 @@
   if (nextBox) {
     more = document.createElement("button");
     more.type = "button";
-    more.className = "type-body";
-    more.innerHTML = nextLink.innerHTML;
+    more.textContent = nextLink.textContent;
     nextLink.hidden = true;
     nextLink.after(more);
   }
@@ -193,30 +184,21 @@
     const local = !served;
     const query = fold(input ? input.value : "");
     const lookValue = look ? look.value : "";
-    let shown = local
+    const shown = local
       ? rows.filter((row) => (!kind || row.dataset.kind === kind) && (!lookValue || row.dataset.look === lookValue) && fold(row.textContent).includes(query))
       : rows;
-    if (view === "index") shown = shown.slice().sort((a, b) => collator.compare(name(a), name(b)));
-    range.dataset.view = view;
     range.replaceChildren(...shown);
     const count = local ? (filtered() ? shown.length : total) : served.total;
-    if (erase) erase.hidden = !(input && input.value);
     if (empty) empty.hidden = count > 0;
     if (nextBox) {
-      const loaded = local ? own.length : served.offset;
       const left = local ? !filtered() && Number(root.dataset.offset) + own.length < total : served.offset < served.total;
       nextBox.hidden = !left;
-      nextBox.querySelector("span").textContent = (local && !filtered() ? Number(root.dataset.offset) + loaded : loaded) + " / " + count;
     }
     for (const button of categories) {
       button.setAttribute("aria-checked", String(button.value === kind));
       button.tabIndex = button.value === kind ? 0 : -1;
     }
-    for (const button of views) {
-      button.setAttribute("aria-checked", String(button.value === view));
-      button.tabIndex = button.value === view ? 0 : -1;
-    }
-    if (status) status.textContent = status.dataset.label + " · " + count;
+    if (status) status.textContent = status.dataset.label + " " + count;
   }
 
   function remember() {
@@ -224,7 +206,6 @@
     if (kind) params.set("category", kind);
     if (look && look.value) params.set("look", look.value);
     if (input && input.value) params.set("q", input.value);
-    if (view === "index") params.set("view", view);
     if (active) params.set("photo", String(active));
     const hash = [...params].length ? "#" + params : "";
     const path = location.pathname + location.search + hash;
@@ -258,7 +239,6 @@
     });
   }
   radio(categories, (value) => { kind = value; selectScenes(); });
-  radio(views, (value) => { view = value; });
   if (look) look.addEventListener("change", update);
   if (more) {
     more.addEventListener("click", () => {
@@ -274,7 +254,6 @@
     }
     update();
   }
-  if (erase) erase.addEventListener("click", clearSearch);
   if (empty) {
     empty.querySelector("button").addEventListener("click", () => {
       if (look) look.value = "";
@@ -306,7 +285,6 @@
     const params = new URLSearchParams(location.hash.slice(1));
     const chosen = categories.find((button) => button.value && button.value === params.get("category"));
     kind = chosen ? chosen.value : "";
-    view = views.length && params.get("view") === "index" ? "index" : "gallery";
     if (input) input.value = (params.get("q") || "").slice(0, input.maxLength);
     if (look) {
       look.value = params.get("look") || "";
@@ -316,7 +294,7 @@
     update();
   }
   addEventListener("hashchange", () => { if (location.hash !== "#collections") restore(); });
-  all(".maker-filters, .maker-views, .maker-categories").forEach((el) => { el.hidden = false; });
+  all(".maker-filters, .maker-categories").forEach((el) => { el.hidden = false; });
   if (arrows) arrows.hidden = scenes.length < 2;
   restore();
 })();

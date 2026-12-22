@@ -78,7 +78,7 @@ export async function checkAdd(base, options = {}) {
       await page.waitForFunction(() => /fin=/.test(location.search));
       const first = new URL(page.url());
       const note = await addTo(page, 0);
-      assert.match(note, /\S/);
+      assert.equal(note, "", "an ordinary choice needs no words before adding (D-217)");
       const a = await all(page, 0);
       assert.equal(a.length, 1);
       assert.equal(a[0].choice.exact, true);
@@ -114,7 +114,6 @@ export async function checkAdd(base, options = {}) {
       await page.locator(".board-open").click();
       const dialog = page.locator(".board-dialog");
       await dialog.locator(".board-pair button").first().waitFor({ timeout: 15000 });
-      assert.equal(await dialog.locator(".reference").isHidden(), true, "an exact article is not called a visual reference");
       await dialog.locator('.board-pair button[data-board="1"]').click();
       await dialog.locator(".board-link").waitFor();
       await page.keyboard.press("Escape");
@@ -134,7 +133,7 @@ export async function checkAdd(base, options = {}) {
       // One part chosen (the page's own partial address).
       await page.goto(`${base}${path}?${keys[0][0]}=${keys[0][1]}&sel=part`);
       const note = await addTo(page, 0);
-      assert.match(note, /αναφορ|reference/i);
+      assert.match(note, /Δεν έχετε επιλέξει όλα|Not every finish/);
       const partial = (await all(page, 0)).at(-1);
       assert.equal(partial.choice.exact, false);
       assert.equal(partial.combo, null);
@@ -163,7 +162,7 @@ export async function checkAdd(base, options = {}) {
       await page.goto(`${base}${itaca}?bas=ceramic-fu&cab=lacquered-cabinet-tl`);
       const whole = await pageSave();
       const note = await addTo(page, 1);
-      assert.match(note, /Όλα τα μέρη|Every part/);
+      assert.equal(note, "");
       const parts = (await all(page, 1)).filter((l) => l.combo && l.combo.ref.save === whole);
       assert.equal(parts.length, 2, `the board's parts carry the page's saved item ${whole}`);
       assert.equal(parts[0].combo.ref.href, `${itaca}?bas=ceramic-fu&cab=lacquered-cabinet-tl`);
@@ -171,7 +170,7 @@ export async function checkAdd(base, options = {}) {
       await page.goto(`${base}${itaca}?bas=ceramic-fu&sel=part`);
       assert.match(await pageSave(), /-part-bas-ceramic-fu$/u);
       const partial = await addTo(page, 1);
-      assert.match(partial, /Δεν έχουν επιλεγεί όλα|Not every part/);
+      assert.match(partial, /Δεν έχετε επιλέξει όλα|Not every finish/);
       assert.equal((await all(page, 1)).at(-1).choice.exact, false);
       // A WC in one finish: the product, exact, the same saved item as its page's.
       const wc = "/en/products/ceramica-cielo-itaca-wall-hung-rimless";
@@ -199,13 +198,13 @@ export async function checkAdd(base, options = {}) {
       await page.evaluate(() => localStorage.removeItem(window.AFD.lib.savedList.SAVED_LIST_KEY));
       await page.reload();
       await page.locator(".mb-piece").first().waitFor();
-      await page.locator(".mb-actions .mb-btn--dark").click();
+      await page.locator(".mb-actions button.mb-btn").click();
       const saved = await page.evaluate(() => window.AFD.saved.items().map((i) => i.id));
       assert.deepEqual(saved.sort(), exact.sort(), JSON.stringify([saved, exact]));
-      assert.match(await page.locator(".mb-scope").textContent(), /\S/);
+      assert.equal(await page.locator(".mb-actions + .mb-note").isVisible(), true, "the line that says what is not added");
       // Board B: the parts make one item.
       await page.locator(".mb-tabs .mb-tab").nth(1).click();
-      await page.locator(".mb-actions .mb-btn--dark").click();
+      await page.locator(".mb-actions button.mb-btn").click();
       const items = await page.evaluate(() => window.AFD.saved.items().map((i) => i.id));
       const combo = after.boards[1].layers.find((l) => l.combo)?.combo.ref.save;
       assert(items.includes(combo), "the parts saved as one item");

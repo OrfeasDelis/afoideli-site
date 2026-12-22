@@ -36,32 +36,10 @@
 /* The openers of Collections, the spaces and Search: the name at the page's edge. */
 [data-afd-look~="titles"] .ad-page main .fb-page-hero { padding-block: clamp(24px, 2.8vw, 44px) clamp(26px, 3vw, 48px); border: 0; }
 
-/* filters: the choices of a category stand on one line */
-[data-afd-look~="filters"] .ad-page main:not(.hv) .listing-quick.tcat-quick,
-[data-afd-look~="filters"] .ad-page main .sanitary .filter-extra { column-gap: clamp(20px, 2.8vw, 44px); }
-[data-afd-look~="filters"] .ad-page main:not(.hv) .listing-quick > button,
-[data-afd-look~="filters"] .ad-page main .sanitary .filter-extra .ad-input,
-[data-afd-look~="filters"] .ad-page main .sanitary .filter-extra .facet-toggle {
-  padding-inline: 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: none;
-  font-size: 15px;
-  font-weight: 500;
-}
-[data-afd-look~="filters"] .ad-page main:not(.hv) .listing-quick > button:is(:hover, [aria-expanded="true"]),
-[data-afd-look~="filters"] .ad-page main .sanitary .filter-extra .facet-toggle:is(:hover, [aria-expanded="true"]) { border-bottom-color: var(--ink); }
-
 /* On the Showrooms page the photograph leads and its facts stand beside each other under it. */
 @media (min-width: 1051px) {
-  [data-afd-look~="rooms"] .ad-page .site-showroom > .ad-showroom { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 5fr); gap: 0 var(--gap); align-items: start; padding-block: 22px 0; }
-  [data-afd-look~="rooms"] .ad-page .site-showroom .ad-showroom__name { grid-area: 1 / 1; margin: 0; font-size: clamp(1.75rem, 2.4vw, 3rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.14; }
   [data-afd-look~="rooms"] .ad-page .site-showroom address { grid-area: 2 / 1; margin: 10px 0 0; }
-  [data-afd-look~="rooms"] .ad-page .site-showroom .ad-hours { grid-area: 1 / 2 / 3 / 3; margin: 0; }
-  [data-afd-look~="rooms"] .ad-page .site-showroom .ad-contactlist { grid-area: 1 / 3 / 4 / 4; margin: 0; }
-  [data-afd-look~="rooms"] .ad-page .site-showroom .ad-showroom > div:last-child { grid-area: 3 / 1; margin: 0; }
 }
-[data-afd-look~="rooms"] .ad-page .site-showroom .showroom-card-meta { display: none; }
 
 /* ==== The motion ==== */
 
@@ -148,7 +126,7 @@
   }
   [data-afd-look~="hover"] .ad-page :is(.hv-family, .ad-card__name a):focus-visible :is(h3 span) { background-size: 100% 1px; }
   /* A button fills from its lower edge. */
-  [data-afd-look~="hover"] .ad-page .ad-btn--secondary:not([disabled], .tp-save, .tp-compare, .tc-reset) {
+  [data-afd-look~="hover"] .ad-page .ad-btn--secondary:not([disabled], .tp-save, .tp-compare) {
     background-image: linear-gradient(var(--ink), var(--ink));
     background-repeat: no-repeat;
     background-position: 0 100%;
@@ -156,18 +134,18 @@
     transition: background-size var(--mv-short) var(--mv-ease), color var(--mv-short) var(--mv-ease);
   }
   @media (hover: hover) {
-    [data-afd-look~="hover"] .ad-page .ad-btn--secondary:not([disabled], .tp-save, .tp-compare, .tc-reset):hover { background-size: 100% 100%; color: var(--paper); }
+    [data-afd-look~="hover"] .ad-page .ad-btn--secondary:not([disabled], .tp-save, .tp-compare):hover { background-size: 100% 100%; color: var(--paper); }
   }
 
   /* folds: a fold opens to its own height; the menu is drawn across like a panel, and back */
   [data-afd-look~="folds"] { interpolate-size: allow-keywords; }
-  [data-afd-look~="folds"] :is(.fm-sub, .fm-more, .hv-more, .catalogue-fold, .ic-details)::details-content {
+  [data-afd-look~="folds"] :is(.fm-sub, .fm-more, .hv-more, .catalogue-fold)::details-content {
     block-size: 0;
     overflow: clip;
     overflow-clip-margin: 4px;
     transition: block-size calc(.42s * var(--mv)) var(--mv-ease), content-visibility calc(.42s * var(--mv)) allow-discrete;
   }
-  [data-afd-look~="folds"] :is(.fm-sub, .fm-more, .hv-more, .catalogue-fold, .ic-details)[open]::details-content { block-size: auto; }
+  [data-afd-look~="folds"] :is(.fm-sub, .fm-more, .hv-more, .catalogue-fold)[open]::details-content { block-size: auto; }
   [data-afd-look~="folds"] dialog.fm {
     clip-path: inset(0 100% 0 0);
     transition: clip-path calc(.46s * var(--mv)) var(--mv-ease), overlay calc(.46s * var(--mv)) allow-discrete, display calc(.46s * var(--mv)) allow-discrete;

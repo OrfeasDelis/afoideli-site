@@ -62,8 +62,6 @@ export default async function sanitaryCategory({ check, wp, importAll, read, wri
   const byFinish = await api(family, { lang: "en", sub: "wc", views: "collection,product", finish: verde?.id ?? 0, q: "onda" });
   check("the finish finds the product, and shows its swatch on the product and on its collection", byFinish.totals?.product === 1 && /zz-test-sani-onda-wc/.test(byFinish.views.product.html) && /swatches picked[^>]*><picture class="tone"><img src="[^"]*verde-swatch\.webp/.test(byFinish.views.product.html) && /verde-swatch\.webp/.test(byFinish.views.collection.html), JSON.stringify(byFinish.totals));
   check("its card shows the new photograph", /zz-test\/onda-verde\.webp/.test(byFinish.views.product.html));
-  const chart = await api(family, { lang: "en", sub: "wc", views: "product", card: "zz-test-sani-onda-wc" });
-  check("its finish chart is asked on demand and names the finish", /<div class="options"/.test(chart.card?.html ?? "") && /Verde Prova/.test(chart.card.html) && new RegExp(`data-tone="${verde?.id}"`).test(chart.card.html));
   const deep = await get("/categories/sanitary/");
   check("the first HTML holds no finish chart", !/<li data-tone=/.test(deep.html));
 

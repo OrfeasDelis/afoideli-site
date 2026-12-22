@@ -118,7 +118,7 @@
         const owns = !url.hash || shared(url.hash);
         const write = explicit || params.size > 1;
         if (owns) url.hash = write ? params : "";
-        for (const link of document.querySelectorAll(".fb-footer-lang a[lang]")) {
+        for (const link of document.querySelectorAll(".fh-lang[lang]")) {
           link.hash = write ? (link.lang === fixed.lang ? params : other) : "";
         }
       }
@@ -214,11 +214,6 @@
         if (!bar.contains(event.target) && event.target.matches(":focus-visible")) bar.classList.remove("is-returning");
       });
     }
-    function filterCount(number) {
-      const label = bar?.querySelector("[data-filter-count]");
-      if (label) label.textContent = number ? String(number) : "";
-    }
-
-    return { ask, later, load, save, nodes, filterCount, prefer, start };
+    return { ask, later, load, save, nodes, prefer, start };
   };
 })();

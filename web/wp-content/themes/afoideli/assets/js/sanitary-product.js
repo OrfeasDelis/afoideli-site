@@ -5,12 +5,11 @@
  * on the selection of the address (`?fin=`, or `?bas=`, `?cab=`, `?tow=` for a piece chosen part by part). This is the
  * approved proposal's script (docs/design/proposals/sanitary-product/proposal.js, #50) ported to the template's markup:
  *   - one finish per part; only a photograph the record ties to a finish carries it, and a photographed pair carries one
- *     finish of each part; without its own photograph the front view is shown, labelled as a reference, with the
- *     maker's own round sample beside it;
- *   - the gallery's steps, thumbnails, swipe, keys and viewer; the names of the samples;
+ *     finish of each part; without its own photograph the front view is shown;
+ *   - the gallery's steps, thumbnails, swipe, keys and viewer;
  *   - the address, the other language's link and the related pieces' links follow the selection (a related piece's
  *     link carries it only where that piece documents the same finishes);
- *   - the saved item is the piece in its selection; the code follows a finish's own code; copy the code;
+ *   - the saved item is the piece in its selection; the code follows a finish's own code;
  *   - the «Try finishes» preview, where the record holds its tracing: the chosen samples over each part of the front
  *     view, never applied to the maker's photographs and never saved as one;
  *   - the request names the piece, its code, its selection and the files asked for, and keeps what the visitor wrote.
@@ -30,8 +29,6 @@
   const read = (node) => (node === null ? "" : node.textContent.replace(/\s+/gu, " ").trim());
   const ordinary = (e) => !e.button && !e.altKey && !e.shiftKey && !e.ctrlKey && !e.metaKey;
   const site = () => w.AFD || {};
-  const sheet = one(".sp-sheet");
-  const pending = sheet === null ? "" : sheet.dataset.pending || "";
   const gallery = one(".sp-gallery");
   const track = one(".sp-track");
   const shots = all(".sp-shot");
@@ -54,17 +51,15 @@
     section,
     radios: all('.sp-option input[type="radio"]', section),
   }));
-  const names = one(".sp-names");
   const code = one("[data-code]");
   const baseCode = code === null ? "" : code.dataset.base || read(code);
   const warning = one(".sp-unavailable");
   const save = one(".sp-save");
-  const brand = read(one(".sp-brand"));
   const model = {
     id: page.dataset.id || "",
     kind: "model",
     name: page.dataset.name || read(one(".sp-head h1")),
-    brand: page.dataset.brand || brand,
+    brand: page.dataset.brand || "",
     href: page.dataset.href || w.location.pathname,
     image: page.dataset.image || null,
   };
@@ -73,7 +68,7 @@
   const nameOf = (input) => (input ? read(one(".sp-name", input.closest(".sp-option"))) : "");
   const chosen = (palette) => palette.radios.find((radio) => radio.checked) || null;
   const sampleOf = (input) => (input ? one(".sp-sample:not([hidden]) img", input.closest(".sp-option")) : null);
-  const titleOf = (palette) => read(one("h2", palette.section)).replace(/\s*\(\d+\)$/u, "");
+  const titleOf = (palette) => read(one("h2", palette.section));
   const materialOf = (input) => (input ? read(one(".sp-group-name", input.closest(".sp-group"))) : "");
   // Whether a shot shows the current selection: every part's chosen finish (a pair), or a piece of one part's finish.
   const matches = (shot) =>
@@ -85,18 +80,17 @@
     });
   const empty = (shot) => shot.classList.contains("ad-media--empty");
 
-  /** The words of the selection: «Lino», or «Νιπτήρας · Avena / Έπιπλο · Ξύλο · Rovere sbiancato». */
+  /** The words of the selection: «Lino», or «Νιπτήρας: Avena, Έπιπλο: Ξύλο Rovere sbiancato». */
   function selectionWords() {
     if (!parted) return nameOf(palettes.length > 0 ? chosen(palettes[0]) : null);
     return palettes
       .map((palette) => {
         const radio = chosen(palette);
-        if (radio === null) return [titleOf(palette), undecided].join(" · ");
+        if (radio === null) return `${titleOf(palette)}: ${undecided}`;
         const material = palette.part === "basin" ? "" : materialOf(radio);
-        return [titleOf(palette), material, nameOf(radio)].filter(Boolean).join(" · ");
+        return `${titleOf(palette)}: ${[material, nameOf(radio)].filter(Boolean).join(" ")}`;
       })
-      .filter(Boolean)
-      .join(" / ");
+      .join(", ");
   }
   /** The selection as the address writes it. */
   function query() {
@@ -127,7 +121,7 @@
         kind: "selection",
         id: [model.id, ...picked.map((palette) => (partial ? "part-" + palette.key + "-" : "") + chosen(palette).value)].join("-"),
         href: model.href + query(),
-        sel: [code === null ? "" : read(code), selectionWords()].filter(Boolean).join(" · "),
+        sel: [code === null ? "" : read(code), selectionWords()].filter(Boolean).join(", "),
         image: own ? own.href : sample ? sample.src : model.image,
       };
     }
@@ -144,43 +138,13 @@
       s.hidden = i !== index;
     });
     thumbs.forEach((button, i) => button.setAttribute("aria-current", String(i === index)));
-    const count = String(index + 1).padStart(2, "0") + " / " + String(shots.length).padStart(2, "0");
-    for (const label of all("[data-count]")) label.textContent = count;
-    const missing = empty(shot);
-    const selected = palettes.length > 0 && palettes.every((palette) => chosen(palette) !== null);
-    const fallback = palettes.some((palette) => chosen(palette)) && !matches(shot);
-    const fallbackWord = caption === null ? "" : caption.dataset.fallback || "";
-    const label = missing ? pending : fallback ? shot.dataset.subject + " · " + fallbackWord : shot.dataset.subject;
-    // The maker's sample beside the neutral front view, apart from the photograph.
-    const proof = one(".sp-proof", shot);
-    if (proof !== null) {
-      proof.hidden = missing || !selected || parted;
-      const sample = !parted && selected ? sampleOf(chosen(palettes[0])) : null;
-      const frame = one(".sp-sample", proof);
-      if (frame !== null) {
-        frame.hidden = sample === null;
-        if (sample !== null) {
-          const image = sample.cloneNode();
-          image.loading = "eager";
-          frame.replaceChildren(image);
-        }
-      }
-      const words = one("[data-sample]", proof);
-      if (words !== null) words.textContent = selectionWords();
-      if (!shot.dataset.label) shot.dataset.label = shot.getAttribute("aria-label") || "";
-      const suffix = proof.hidden ? "" : " · " + selectionWords() + " " + fallbackWord;
-      shot.setAttribute("aria-label", shot.dataset.label + suffix);
-    }
-    if (caption !== null) {
-      caption.hidden = false;
-      caption.classList.toggle("sp-reference", (fallback && (proof === null || proof.hidden)) || missing);
-      caption.textContent = count + " · " + label;
-    }
+    const label = shot.dataset.subject || "";
+    if (caption !== null) caption.textContent = [(caption.dataset.position || "").replace("{n}", index + 1).replace("{total}", shots.length), label].filter(Boolean).join(", ");
     if (viewer !== null && viewer.open) {
       const subject = one("[data-subject-name]");
       if (subject !== null) subject.textContent = label;
       if (full !== null) {
-        if (missing) full.replaceChildren();
+        if (empty(shot)) full.replaceChildren();
         else {
           const image = one("img", shot).cloneNode();
           // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
@@ -220,7 +184,7 @@
   }
 
   /** Focus the current finish without selecting it again. Keep it clear of the actual sticky elements,
-   * including the optional preview. Expanded names can put the chosen row well below the heading. */
+   * including the optional preview. */
   function visitPalette(event, palette) {
     const radio = chosen(palette) || palette.radios[0];
     if (!ordinary(event) || !radio) return;
@@ -260,7 +224,7 @@
       w.history.replaceState(w.history.state, "", url);
     }
     const search = query();
-    for (const link of d.querySelectorAll(".fb-footer-lang a")) link.search = search;
+    for (const link of d.querySelectorAll(".fh-lang[lang]")) link.search = search;
     const ids = palettes.map((palette) => chosen(palette)).filter(Boolean).map((radio) => radio.value);
     for (const link of all("a[data-matches]")) {
       const documented = (link.dataset.matches || "").split(" ").filter(Boolean);
@@ -288,6 +252,8 @@
     if (fit === null || track === null || gallery === null) return;
     const pinned = !fit.hidden && !preview && w.matchMedia("(max-width: 760px)").matches;
     fit.hidden = !preview;
+    const reset = one(".sp-reset");
+    if (reset !== null) reset.hidden = !preview;
     track.hidden = preview;
     const bar = one("figcaption", gallery);
     if (bar !== null) bar.hidden = preview;
@@ -356,7 +322,7 @@
   function request(file = "", focus = true) {
     const search = query();
     const href = model.href + search;
-    const label = [model.name, code === null ? "" : read(code), selectionWords()].filter(Boolean).join(" · ");
+    const label = [model.name, code === null ? "" : read(code), selectionWords()].filter(Boolean).join(", ");
     site().enquiry?.prefill({
       type: focus ? "info" : undefined, focus, replace: true,
       context: search ? [{ id: "choice:" + href, href, label }] : [],
@@ -377,12 +343,6 @@
     if (frame === null) return;
     image.hidden = true;
     frame.classList.add("ad-media--empty");
-    if (frame.matches(".sp-shot, .ad-media")) {
-      const message = d.createElement("span");
-      message.className = "ad-media__msg";
-      message.textContent = pending;
-      frame.append(message);
-    }
     if (frame.matches(".sp-sample")) {
       // A sample that fails leaves its finish's name in view.
       frame.hidden = true;
@@ -433,16 +393,6 @@
       });
     }
   }
-  if (names !== null) {
-    names.hidden = false;
-    names.addEventListener("click", () => {
-      const palette = one("#palette");
-      if (palette === null) return;
-      const expanded = palette.classList.toggle("sp-expanded");
-      names.setAttribute("aria-expanded", String(expanded));
-    });
-  }
-
   // Only deliberate input changes the photograph, never a resize or scroll adjustment.
   const bar = one(".sp-gallery-bar");
   if (bar !== null) bar.hidden = shots.length < 2;
@@ -506,7 +456,7 @@
         setView(button.dataset.view === "fit");
       });
     }
-    const reset = one(".sp-reset", fit);
+    const reset = one(".sp-reset");
     if (reset !== null) {
       reset.addEventListener("click", () => {
         for (const palette of palettes) {
@@ -519,28 +469,6 @@
         if (photos !== null) photos.focus({ preventScroll: true });
       });
     }
-  }
-
-  const copy = one("[data-copy]");
-  if (copy !== null && code !== null && w.navigator.clipboard) {
-    copy.hidden = false;
-    let timer;
-    copy.addEventListener("click", async () => {
-      const status = one(".sp-copied");
-      try {
-        await w.navigator.clipboard.writeText(read(code));
-        if (status !== null) status.textContent = copy.dataset.copied || "";
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          if (status !== null) status.textContent = "";
-        }, 1600);
-      } catch {
-        const range = d.createRange();
-        range.selectNodeContents(code);
-        w.getSelection().removeAllRanges();
-        w.getSelection().addRange(range);
-      }
-    });
   }
 
   const saved = site().saved;

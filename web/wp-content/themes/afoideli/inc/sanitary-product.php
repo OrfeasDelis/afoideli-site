@@ -12,7 +12,7 @@
  * Deli's tracing of a front view (`preview`, D-111) the chosen samples can be tried on it. A piece of one part has one
  * palette, its maker's groups, and `?fin=`.
  *
- * What the page reads (D-103): the product's own record; its collection, maker and designer from the cards the listing
+ * What the page reads (D-103): the product's own record; its collection and maker from the cards the listing
  * tables hold (the sanitary collection's and the sanitary category's mappings); the pieces that go with it from the same
  * cards; and the request band's two showrooms. No other record is read where the tables hold the cards.
  *
@@ -74,9 +74,8 @@ function afoideli_sanprod_sizes() {
  */
 function afoideli_sanprod_labels( $lang ) {
 	$el = array(
-		'save'            => 'Αποθήκευση',
+		'save'            => 'Προσθήκη στη λίστα',
 		'saved'           => 'Στη λίστα',
-		'save_card'       => 'Αποθήκευση',
 		'photos'          => 'Φωτογραφίες',
 		'enlarge'         => 'Μεγέθυνση',
 		'close'           => 'Κλείσιμο',
@@ -84,36 +83,27 @@ function afoideli_sanprod_labels( $lang ) {
 		'next'            => 'Επόμενη φωτογραφία',
 		'in_context'      => 'Στον χώρο',
 		'front'           => 'Πρόσοψη',
-		'reference'       => 'Ενδεικτική φωτογραφία',
-		'pending'         => 'Εικόνα σε αναμονή',
 		'code'            => 'Κωδικός',
-		'copy'            => 'Αντιγραφή κωδικού',
-		'copied'          => 'Αντιγράφηκε',
-		'design'          => 'Σχεδιασμός',
-		'specs'           => 'Τεχνικά χαρακτηριστικά',
+		'specs'           => 'Τεχνικά στοιχεία',
 		'finish'          => 'Φινίρισμα',
-		'names'           => 'Ονόματα',
 		'not_found'       => 'Δεν βρέθηκε το φινίρισμα του συνδέσμου. Επιλέξτε από τα παρακάτω.',
 		'not_found_pair'  => 'Δεν βρέθηκε κάποιο από τα φινιρίσματα του συνδέσμου. Ελέγξτε την επιλογή σας.',
-		'enquire'         => 'Ρωτήστε μας',
-		'files'           => 'Τεχνικά αρχεία',
-		'choose_file'     => 'Επιλέξτε το αρχείο που θέλετε να ζητήσετε.',
-		'download'        => 'Λήψη',
-		'from_collection' => 'Από τη συλλογή %s',
-		'view_collection' => 'Όλη η συλλογή',
+		'enquire'         => 'Ζητήστε πληροφορίες',
+		'files'           => 'Αρχεία',
+		'download'        => 'Λήψη %s',
+		'request'         => 'Ζητήστε το %s',
+		'more_products'   => 'Περισσότερα προϊόντα',
+		'position'        => 'Φωτογραφία {n} από {total}',
 		'basin'           => 'Νιπτήρας',
 		'cabinet'         => 'Έπιπλο',
 		'towel-rail'      => 'Πετσετοκρεμάστρα',
 		'try'             => 'Δοκιμή χρωμάτων',
-		'illustrative'    => 'Ενδεικτική απεικόνιση',
 		'reset'           => 'Αρχική επιλογή',
-		'certainty'       => 'Επιβεβαιώνουμε τον συνδυασμό με το εργοστάσιο κατόπιν αιτήματος.',
 		'business'        => 'Αφοί Δελή',
 	);
 	$en = array(
-		'save'            => 'Save',
-		'saved'           => 'Saved',
-		'save_card'       => 'Save',
+		'save'            => 'Add to list',
+		'saved'           => 'In your list',
 		'photos'          => 'Photographs',
 		'enlarge'         => 'Enlarge',
 		'close'           => 'Close',
@@ -121,35 +111,25 @@ function afoideli_sanprod_labels( $lang ) {
 		'next'            => 'Next photo',
 		'in_context'      => 'In context',
 		'front'           => 'Front view',
-		'reference'       => 'Reference photo',
-		'pending'         => 'Image pending',
 		'code'            => 'Code',
-		'copy'            => 'Copy code',
-		'copied'          => 'Copied',
-		'design'          => 'Design',
-		'specs'           => 'Specifications',
+		'specs'           => 'Technical details',
 		'finish'          => 'Finish',
-		'names'           => 'Names',
 		'not_found'       => 'The linked finish was not found. Choose a finish below.',
 		'not_found_pair'  => 'A linked finish was not found. Please check your selection.',
-		'enquire'         => 'Enquire',
-		'files'           => 'Technical files',
-		'choose_file'     => 'Choose a file to request.',
-		'download'        => 'Download',
-		'from_collection' => 'From the collection %s',
-		'view_collection' => 'View collection',
+		'enquire'         => 'Request information',
+		'files'           => 'Files',
+		'download'        => 'Download %s',
+		'request'         => 'Request the %s',
+		'more_products'   => 'More products',
+		'position'        => 'Photo {n} of {total}',
 		'basin'           => 'Washbasin',
 		'cabinet'         => 'Cabinet',
 		'towel-rail'      => 'Towel rail',
 		'try'             => 'Try finishes',
-		'illustrative'    => 'Illustrative preview',
 		'reset'           => 'Reset finishes',
-		'certainty'       => 'We can confirm this pairing with the manufacturer on request.',
 		'business'        => 'Afoi Deli',
 	);
-	$labels            = 'en' === $lang ? $en : $el;
-	$labels['pending'] = afoideli_word( $lang, 'ds.imagePending', $labels['pending'] );
-	return $labels;
+	return 'en' === $lang ? $en : $el;
 }
 
 // ------------------------------------------------------------------------------------------------- the route
@@ -573,7 +553,7 @@ function afoideli_sanprod_gallery( $record, $finishes, $shown, $chosen, $lang, $
 			$words[] = $names[ $id ] ?? '';
 		}
 		$words           = array_filter( $words, 'strlen' );
-		$shot['subject'] = array() !== $words ? implode( ' / ', $words ) : ( $shot['studio'] ? $labels['front'] : $labels['in_context'] );
+		$shot['subject'] = array() !== $words ? implode( ', ', $words ) : ( $shot['studio'] ? $labels['front'] : $labels['in_context'] );
 		if ( $shot['studio'] ) {
 			$front = $shot;
 		} elseif ( array() !== $tied && array() === array_diff_assoc( $tied, $chosen ) && count( $tied ) === count( $chosen ) && array() === $first ) {
@@ -668,16 +648,15 @@ function afoideli_sanprod_preview( $record, $parts, $lang ) {
 
 /**
  * The facts beside the piece: its size, as the sanitary pages print it, under its record's label; its code, where it is
- * one code as printed, and every other key fact that names codes; its designer, from its collection; its other key
+ * one code as printed, and every other key fact that names codes; its other key
  * facts; and, apart, a note of its maker's (a caution) and its features.
  *
  * @param array  $record   The product's record.
- * @param string $designer The collection's designer, or "".
  * @param string $lang     "el" or "en".
  * @param array  $labels   afoideli_sanprod_labels().
  * @return array{facts: array, primary: array, technical: array, code: string, notes: string[], features: string[]}
  */
-function afoideli_sanprod_facts( $record, $designer, $lang, $labels ) {
+function afoideli_sanprod_facts( $record, $lang, $labels ) {
 	if ( function_exists( 'afoideli_listing_family' ) ) {
 		afoideli_listing_family( AFOIDELI_SANPROD_SET_FAMILY );
 	}
@@ -738,13 +717,6 @@ function afoideli_sanprod_facts( $record, $designer, $lang, $labels ) {
 			$technical[] = $entry;
 		}
 	}
-	if ( '' !== $designer ) {
-		$facts[] = array(
-			'label' => $labels['design'],
-			'value' => $designer,
-			'code'  => false,
-		);
-	}
 	$features = array();
 	foreach ( is_array( $record['features'] ?? null ) ? $record['features'] : array() as $feature ) {
 		$text = trim( afoideli_family_text( $feature, $lang ) );
@@ -801,7 +773,7 @@ function afoideli_sanprod_files( $record, $lang ) {
  * @param array  $record   The product's record.
  * @param array  $finishes afoideli_sanprod_finishes().
  * @param string $lang     "el" or "en".
- * @return array<int, array> Each: id, name, path, size, code, picture, contain, matches.
+ * @return array<int, array> Each: id, name, path, size, picture, contain, matches.
  */
 function afoideli_sanprod_related( $record, $finishes, $lang ) {
 	$prefix  = 'en' === $lang ? '/en' : '';
@@ -834,11 +806,10 @@ function afoideli_sanprod_related( $record, $finishes, $lang ) {
 		$related[ $id ] = array(
 			'id'      => $id,
 			'name'    => $name,
-			'title'   => implode( ' · ', array_filter( array( null !== $entry ? (string) ( $entry['set_name'] ?? '' ) : '', $name ), 'strlen' ) ),
+			'title'   => implode( ', ', array_filter( array( null !== $entry ? (string) ( $entry['set_name'] ?? '' ) : '', $name ), 'strlen' ) ),
 			'brand'   => is_array( $card['brand'] ?? null ) ? (string) ( $card['brand']['name'] ?? '' ) : '',
 			'path'    => $prefix . '/products/' . $card['slug'],
 			'size'    => null !== $entry ? afoideli_sancol_size( (string) ( $entry['size'] ?? '' ) ) : '',
-			'code'    => null !== $entry ? (string) ( $entry['code'] ?? '' ) : '',
 			'picture' => array(
 				'url'    => afoideli_family_media( '' !== ( $picture['src'] ?? '' ) ? $picture['src'] : null ),
 				'width'  => (int) ( $picture['width'] ?? 0 ),
@@ -849,7 +820,7 @@ function afoideli_sanprod_related( $record, $finishes, $lang ) {
 			'matches' => $matches,
 		);
 	}
-	return array_values( $related );
+	return array_slice( array_values( $related ), 0, 4 );
 }
 
 /**
@@ -867,10 +838,9 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 	$prefix = 'en' === $lang ? '/en' : '';
 	$path   = $prefix . '/products/' . $record['slug'];
 
-	// Its collection, maker and designer, from the cards of the listing tables; the records where no card holds them.
+	// Its collection and maker, from the cards of the listing tables; the records where no card holds them.
 	$set      = is_string( $record['collection'] ?? null ) ? $record['collection'] : '';
 	$set_card = '' !== $set ? afoideli_sanprod_card( AFOIDELI_SANPROD_SET_FAMILY, $lang, $set, 'collection', $set ) : null;
-	$cat_card = '' !== $set ? afoideli_sanprod_card( AFOIDELI_SANPROD_CAT_FAMILY, $lang, '', 'collection', $set ) : null;
 	if ( null !== $set_card ) {
 		$coll  = array(
 			'name' => (string) $set_card['name'],
@@ -896,17 +866,23 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 		);
 	}
 	$brand    = array(
+		'id'   => (string) ( $maker['id'] ?? $record['brand'] ?? '' ),
 		'name' => (string) $maker['name'],
 		'path' => $prefix . '/brands/' . (string) ( $maker['slug'] ?? $maker['id'] ?? '' ),
 	);
-	$designer = null !== $cat_card ? trim( (string) ( $cat_card['designer'] ?? '' ) ) : '';
 
 	// The heading: its collection's name where that collection's types tell its products apart (Itaca's), else its own
 	// name; then its type.
 	$name = (string) ( $record['name'] ?? '' );
 	$type = trim( afoideli_family_text( $record['type'] ?? '', $lang ) );
 	$lead = $typed && null !== $coll && '' !== $coll['name'] && '' !== $type ? $coll['name'] : $name;
-	$line = '' !== $type ? $lead . ' · ' . $type : $lead;
+	// The words of its card, where they say in Greek what an English name does; the type is then said already.
+	$said = $lead === $name ? afoideli_sanitary_card_title( $name, $type, null !== $coll ? $coll['name'] : '', $lang ) : $name;
+	if ( $said !== $name || ( '' !== $type && str_contains( mb_strtolower( $lead, 'UTF-8' ), mb_strtolower( $type, 'UTF-8' ) ) ) ) {
+		$lead = $said !== $name ? $said : $lead;
+		$type = '';
+	}
+	$line = '' !== $type ? $lead . ', ' . afoideli_sanitary_lower( $type ) : $lead;
 
 	// The finishes, their parts and palettes, what the gallery shows and the opening selection.
 	$finishes = afoideli_sanprod_finishes( $record, $lang );
@@ -952,23 +928,23 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 		$query['sel'] = 'part';
 	}
 	// The code the page opens on: the chosen finish's own, where it has one, else the product's.
-	$facts = afoideli_sanprod_facts( $record, $designer, $lang, $labels );
+	$facts = afoideli_sanprod_facts( $record, $lang, $labels );
 	$first = isset( $chosen[''] ) ? $by_id[ $chosen[''] ] : null;
 	$code  = null !== $first && '' !== $first['code'] ? $first['code'] : $facts['code'];
 
 	// A repeated collection credit belongs below the choices. Keep any original note about the piece.
 	$summary = trim( afoideli_family_text( $record['summary'] ?? '', $lang ) );
 	$note    = $summary;
-	if ( '' !== $designer && null !== $coll && '' !== $coll['name'] ) {
-		$credit = 'en' === $lang ? 'from the ' . $coll['name'] . ' collection by ' . $designer : 'της συλλογής ' . $coll['name'] . ' του ' . $designer;
-		$note   = preg_replace( '/,?\s+' . preg_quote( $credit, '/' ) . '\.?$/iu', '.', $note );
+	if ( null !== $coll && '' !== $coll['name'] ) {
+		$credit = 'en' === $lang ? 'from the ' . $coll['name'] . ' collection' : 'της συλλογής ' . $coll['name'];
+		$note   = preg_replace( '/,?\s+' . preg_quote( $credit, '/' ) . '(?:\s+(?:by|του|της|των)\s+[^.]+)?\.?$/iu', '.', $note );
 	}
 	if ( count( $finishes ) > 1 ) {
 		$note = preg_replace( '/,?\s+(?:available (?:on|in) different finishes|σε διάφορα φινιρίσματα)\.?$/iu', '.', $note );
 	}
 	$note = afoideli_family_product_note( $note, array_merge( array( $lead, $type, $line ), $facts['features'] ) );
 	// A single short fitting option, such as a left or right cabinet, needs no extra disclosure.
-	$inline_feature = '' === $note && ! $facts['technical'] && 1 === count( $facts['features'] ) && mb_strlen( $facts['features'][0], 'UTF-8' ) <= 80;
+	$inline_feature = '' === $note && array() === $facts['technical'] && 1 === count( $facts['features'] ) && mb_strlen( $facts['features'][0], 'UTF-8' ) <= 80;
 
 	$card_picture = afoideli_sanprod_picture( $record['media']['card'] ?? null, $lang );
 	$model        = array(
@@ -986,7 +962,6 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 		'coll'            => $coll,
 		'summary'         => $summary,
 		'note'            => $note,
-		'designer'        => $designer,
 		'facts'           => $facts['facts'],
 		'primary'         => $facts['primary'],
 		'technical'       => $facts['technical'],
@@ -1008,7 +983,7 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 		'files'           => afoideli_sanprod_files( $record, $lang ),
 		'related'         => afoideli_sanprod_related( $record, $finishes, $lang ),
 		'picture'         => $card_picture,
-		'crumbs'          => afoideli_sanprod_crumbs( $record, $lang, $prefix, $coll, '' !== $type ? $type : $name ),
+		'crumbs'          => afoideli_sanprod_crumbs( $record, $lang, $prefix, $coll, '' !== $type ? $type : $lead ),
 		'request'         => 'info',
 		// The address's own selection, kept on the other language's link; none when it asked for none, or for one the
 		// record does not hold.
@@ -1097,7 +1072,7 @@ function afoideli_sanprod_head( $model, $frame ) {
 
 	$title = afoideli_family_seo( $record, 'title', $lang );
 	if ( '' === $title ) {
-		$title = implode( ' · ', array_filter( array( $model['title'], $model['brand']['name'], $model['labels']['business'] ), 'strlen' ) );
+		$title = implode( ' · ', array_filter( array( $model['title'], null !== $model['coll'] && ! str_contains( $model['title'], $model['coll']['name'] ) ? $model['coll']['name'] : '', $model['brand']['name'], $model['labels']['business'] ), 'strlen' ) );
 	}
 	$description = afoideli_family_seo( $record, 'description', $lang );
 	if ( '' === $description ) {

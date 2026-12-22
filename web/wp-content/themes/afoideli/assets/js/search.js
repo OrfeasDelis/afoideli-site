@@ -49,11 +49,6 @@
 
   const optionHref = (option) => (option.kind === "pick" ? option.entry.href : option.href);
 
-  /** The small line under a pick: its kind, and its line when that says more (a brand's line is its kind alone). */
-  function pickLine(kind, entry) {
-    return entry.kind === "brand" || entry.meta === "" || entry.meta === kind ? kind : `${kind} · ${entry.meta}`;
-  }
-
   function enterHref(options, active, query, results) {
     const chosen = active >= 0 ? options[active] : undefined;
     if (chosen !== undefined) return optionHref(chosen);
@@ -104,5 +99,5 @@
     return load;
   }
 
-  AFD.lib.search = Object.freeze({ MIN_QUERY_LENGTH, MAX_PICKS, PAUSE_MS, isAsking, resultsAddress, pickOptions, optionHref, pickLine, enterHref, nextActive, ask });
+  AFD.lib.search = Object.freeze({ MIN_QUERY_LENGTH, MAX_PICKS, PAUSE_MS, isAsking, resultsAddress, pickOptions, optionHref, enterHref, nextActive, ask });
 })();

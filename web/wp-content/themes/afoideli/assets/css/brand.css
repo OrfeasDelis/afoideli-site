@@ -1,6 +1,8 @@
-/* A maker's page (docs/design/pages/BRAND.md), carried from the merged design (docs/design/proposals/brand/, #77). The
-   next page of the range is a plain link the script turns into the design's «More» button. */
-.maker-single { padding-top: 0; }
+/* A maker's page (docs/design/pages/BRAND.md). The next page of the range is a plain link the script turns into a button. */
+.maker-single { padding-block: 0; }
+.maker-single > .site-enquiry-band { margin-block: clamp(64px, 6.6vw, 124px) 0; padding-block: clamp(44px, 4.4vw, 72px); }
+.maker-single > .site-enquiry-band .site-sechead { padding: 0; margin: 0; }
+.maker-single > .site-enquiry-band .ad-h2 { font-size: clamp(30px, 3.2vw, 56px); font-weight: var(--weight-regular); letter-spacing: -.045em; line-height: 1.1; }
 .maker { color: var(--color-text-primary); }
 .maker [hidden] { display: none; }
 .maker :where(button, input, select) {
@@ -19,15 +21,13 @@
   min-width: var(--size-touch);
   gap: var(--space-2);
 }
-.maker .fb-go { font-family: var(--font-manrope), "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
 .maker :is(h1, h2, h3, p, ul) { margin: 0; }
 .maker-opening {
   display: grid;
   grid-template-areas: "crumb" "identity" "stage";
   grid-template-columns: minmax(0, 1fr);
 }
-.maker .crumb { grid-area: crumb; padding: 0; margin: 0; }
-.maker .crumb a { display: inline-flex; min-width: var(--size-touch); min-height: var(--size-touch); align-items: center; }
+.maker-opening > .trail { grid-area: crumb; }
 .maker-identity { grid-area: identity; margin-block: var(--space-2) var(--space-6); }
 .maker-identity h1 {
   margin-left: -.05em;
@@ -36,14 +36,15 @@
   letter-spacing: -.055em;
   text-wrap: balance;
 }
+.maker-identity h1 img { width: min(100%, 380px); height: clamp(64px, 8vw, 120px); object-fit: contain; object-position: left center; filter: grayscale(1) brightness(.7) contrast(4); mix-blend-mode: multiply; }
+.maker-identity h1:has(img) { margin-left: 0; line-height: 1; }
 .maker-long h1 { font-size: var(--t-display); }
 .maker-longest h1 { font-size: var(--t-section); }
 .maker-identity p {
   margin-top: var(--space-4);
-  max-width: 46ch;
   text-wrap: pretty;
-  color: var(--color-text-primary);
-  line-height: var(--leading-body);
+  font-size: var(--t-lead);
+  line-height: 1.5;
 }
 .maker-slide:is(:hover, :focus-visible) .type-body,
 .maker-range a:is(:hover, :focus-visible) h3 {
@@ -69,7 +70,6 @@
   transition: transform var(--hover-scale-duration) var(--ease-image);
 }
 .maker-photo img, .maker-tile img { position: absolute; inset: 0; }
-.maker .ad-media--empty { position: absolute; inset: 0; }
 .maker-caption {
   display: flex;
   align-items: center;
@@ -80,9 +80,8 @@
   margin-right: calc(2 * var(--size-touch));
 }
 .maker-caption .type-body { font-weight: var(--weight-medium); }
-.maker-caption .type-body-sm { display: none; color: var(--color-text-secondary); }
-.maker-caption .fb-go { margin-left: var(--space-1); }
-.maker-arrows, .maker-views {
+.maker-credit, .maker-meta { color: var(--color-text-secondary); font-size: 14px; }
+.maker-arrows {
   display: flex;
   margin-inline-end: calc(-1 * var(--space-3));
 }
@@ -98,9 +97,7 @@
 
 /* The filters always apply to one list of genuine collection links. */
 .maker-collections {
-  margin-top: var(--s-row);
-  border-top: var(--border-hairline) solid var(--color-border-subtle);
-  padding-top: var(--s-row);
+  margin-top: clamp(48px, 5vw, 96px);
   scroll-margin-top: var(--space-3);
 }
 .maker-toolbar {
@@ -111,20 +108,13 @@
   margin-bottom: var(--s-row);
 }
 .maker-toolbar h2 { font-weight: var(--weight-regular); letter-spacing: -.045em; margin-right: auto; }
-.maker-views { align-self: flex-end; }
-.maker-views button, .maker-categories button {
+.maker-categories button {
+  min-width: 0;
   position: relative;
   color: var(--color-text-secondary);
 }
-.maker :is(.maker-views, .maker-categories) button:is([aria-checked=true], :hover) { color: var(--color-text-primary); }
-.maker :is(.maker-views, .maker-categories) [aria-checked=true]::after {
-  content: "";
-  position: absolute;
-  bottom: var(--space-1);
-  width: var(--size-icon);
-  border-bottom: var(--border-strong) solid;
-}
-.maker .maker-categories [aria-checked=true]::after { width: 100%; }
+.maker-categories button:is([aria-checked=true], :hover) { color: var(--color-text-primary); }
+.maker-categories [aria-checked=true] { box-shadow: inset 0 calc(-1 * var(--border-strong)) var(--color-selected); }
 .maker-filters, .maker-categories {
   order: 1;
   flex: 1 1 100%;
@@ -132,7 +122,7 @@
   align-items: center;
   gap: var(--space-2);
 }
-.maker-categories { flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-2); }
+.maker-categories { flex-wrap: wrap; gap: 0 var(--space-5); }
 .maker-filters {
   border-bottom: var(--border-hairline) solid var(--color-border-control);
   min-width: 0;
@@ -145,23 +135,8 @@
   min-width: 0;
   position: relative;
 }
-.maker-find input { font-size: max(1rem, var(--text-base)); appearance: none; flex: 1; min-width: 0; width: 100%; }
-.maker-find input:not(:placeholder-shown) { padding-inline-end: var(--size-touch); }
-.maker-find label {
-  position: absolute;
-  left: calc(var(--size-icon) + var(--space-2));
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--color-text-secondary);
-}
-.maker-find:has(input:not(:placeholder-shown)) label { visibility: hidden; }
-.maker-find input::-webkit-search-cancel-button { display: none; }
-.maker-find button { position: absolute; right: 0; }
+.maker-find input { font-size: 16px; flex: 1; min-width: 0; width: 100%; }
+.maker-find input::placeholder { color: var(--color-text-secondary); opacity: 1; }
 .maker-find .ad-icon { flex-shrink: 0; }
 .maker-look { position: relative; display: flex; }
 .maker-look select {
@@ -177,24 +152,10 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s-block) var(--gap-tight);
 }
-.maker-range a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
-.maker-tile { grid-column: 1 / -1; aspect-ratio: var(--aspect-collection-card); margin-bottom: 14px; }
-.maker-meta { grid-row: 3; grid-column: 1 / -1; margin-top: var(--space-1); color: var(--color-text-secondary); }
-.maker-range .fb-go { grid-row: 2; grid-column: 2; margin-left: var(--space-1); }
+.maker-range a { display: block; color: inherit; text-decoration: none; }
+.maker-tile { aspect-ratio: var(--aspect-collection-card); margin-bottom: 14px; }
+.maker-meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); margin-top: var(--space-1); }
 .maker-range h3 { font-weight: var(--weight-regular); overflow-wrap: anywhere; }
-.maker-range[data-view=index] { grid-template-columns: minmax(0, 1fr); gap: 0; }
-.maker-range[data-view=index] a {
-  border-top: var(--border-hairline) solid var(--color-border-subtle);
-  padding-block: var(--space-3);
-  gap: 0 var(--space-3);
-  grid-template-columns: var(--space-12) minmax(0, 1fr) auto;
-  align-items: center;
-}
-.maker-range[data-view=index] .maker-tile { grid-area: 1 / 1 / 3; margin-bottom: 0; }
-.maker-range[data-view=index] h3 { grid-area: 1 / 2 / 3; }
-.maker-range[data-view=index] h3:has(+ .maker-meta) { grid-row: 1; align-self: end; }
-.maker-range[data-view=index] .maker-meta { grid-area: 2 / 2; align-self: start; }
-.maker-range[data-view=index] .fb-go { grid-area: 1 / 3 / 3; }
 .maker-next, .maker-empty {
   display: grid;
   justify-items: center;
@@ -202,7 +163,6 @@
   margin-top: var(--s-block);
 }
 .maker-next :is(a, button), .maker-empty button { border-bottom: var(--border-hairline) solid; display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--size-touch); }
-.maker-next span { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
 
 @media (min-width: 761px) {
   .maker-opening {
@@ -215,15 +175,9 @@
   .maker-identity { align-self: center; margin-block: var(--s-row) var(--s-hero); }
   .maker-identity p { margin-top: var(--s-row); }
   .maker-stage { align-self: center; }
-  .maker-caption .type-body-sm { display: inline; }
   .maker-toolbar { align-items: end; }
   .maker-filters, .maker-categories { order: 0; flex: 0 1 auto; gap: var(--s-row); }
   .maker-filters { width: min(44%, 30rem); }
-  .maker-find label { font-size: var(--t-lead); }
-  .maker-range[data-view=index] a { grid-template-columns: var(--space-16) 1fr minmax(0, 1fr) auto; column-gap: var(--s-row); }
-  .maker-range[data-view=index] h3:has(+ .maker-meta) { grid-row: 1 / 3; align-self: center; }
-  .maker-range[data-view=index] .maker-meta { grid-area: 1 / 3 / 3; align-self: center; text-align: right; margin: 0; }
-  .maker-range[data-view=index] .fb-go { grid-area: 1 / 4 / 3; }
 }
 @media (min-width: 1051px) {
   .maker-range { grid-template-columns: repeat(3, minmax(0, 1fr)); }

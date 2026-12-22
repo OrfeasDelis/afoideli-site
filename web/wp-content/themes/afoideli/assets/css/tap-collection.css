@@ -79,7 +79,6 @@ body:has(.s-dialog[open]) {overflow:hidden}
 }
 
 /* The trail stands over the opener's name, in the photograph's row on a wide screen. */
-@media(min-width:1051px) {.ad-page .s-opening > .trail {grid-area:1/1}}
 
 .no-models, .no-doc { font-variant-numeric:tabular-nums }
 /* The finishes (D-183): a row of samples at the head of the products, which picks the finish the cards show. */

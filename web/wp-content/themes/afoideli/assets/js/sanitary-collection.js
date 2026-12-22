@@ -6,7 +6,6 @@
  * answers every selection — an installation, a finish, a code — over all of the collection's products, in the page's
  * order, with the finishes the selection leaves possible. The filter keys travel in the address, while a card
  * carries a unique finish id from the product's own record. A single part of a pair remains explicitly incomplete.
- * Browse other makers and collections through the category link, without extra requests at every selection.
  */
 (() => {
   "use strict";
@@ -23,7 +22,6 @@
   const missing = english
     ? { bas: "Choose washbasin finish", cab: "Choose cabinet finish", tow: "Choose towel rail finish" }
     : { bas: "Επιλέξτε φινίρισμα νιπτήρα", cab: "Επιλέξτε φινίρισμα επίπλου", tow: "Επιλέξτε φινίρισμα πετσετοκρεμάστρας" };
-  const pending = one(".ic-intro").dataset.pending || "";
   // A code's search key, the server's rule: capitals, and nothing but letters and digits.
   const tidy = value => String(value || "").toUpperCase().replace(/[^A-Z0-9]+/g, "");
   const parse = text => {
@@ -48,24 +46,18 @@
   };
   const store = AFD.saved && AFD.saved.store ? AFD.saved : null;
 
+  // A picture that does not load leaves its frame empty.
   function watchImage(img) {
-    const frame = img.parentElement;
-    const message = document.createElement("span");
-    message.className = "ad-media__msg";
-    if (frame.matches(".ic-chip")) message.classList.add("ad-sr");
-    message.textContent = pending;
     const update = () => {
-      const failed = img.complete && !img.naturalWidth;
-      img.hidden = failed;
-      frame.classList.toggle("ad-media--empty", failed);
-      if (failed) frame.append(message);
-      else message.remove();
+      // A card not yet in the page has asked for nothing: it has no current address.
+      img.hidden = Boolean(img.currentSrc) && img.complete && !img.naturalWidth;
+      img.parentElement.classList.toggle("ad-media--empty", img.hidden);
     };
     img.addEventListener("load", update);
     img.addEventListener("error", update);
     if (img.complete) update();
   }
-  for (const img of all(".ic-intro img, .ic-info img, .ic-palette img")) watchImage(img);
+  for (const img of all(".ic-intro img, .ic-palette img")) watchImage(img);
 
   // ---------------------------------------------------------------------------------------------------- the gallery
   // A native horizontal scroll area with matching captions, as the proposal draws it.
@@ -88,8 +80,7 @@
       const subject = one("[data-subject]");
       if (subject) subject.textContent = text;
       for (const status of all(".ic-steps [role=status]")) {
-        status.textContent = [slide + 1, photos.length].map(n => String(n).padStart(2, "0")).join(" / ");
-        status.setAttribute("aria-label", text + " · " + status.textContent);
+        status.textContent = (gallery.dataset.position || "").replace("{n}", slide + 1).replace("{total}", photos.length);
       }
       if (viewer && viewer.open) {
         const img = one("img", photos[slide]).cloneNode();
@@ -145,16 +136,14 @@
 
   // ----------------------------------------------------------------------------------------------------- the choices
   const grid = one(".ic-grid");
-  const fits = all("[data-choice]").map(button => ({ button, id: Number(button.dataset.choice), key: button.dataset.key || "", browse: button.dataset.browse || "" }));
-  const extra = fits.find(f => f.key === "extra");
+  const fits = all("[data-choice]").map(button => ({ button, id: Number(button.dataset.choice), key: button.dataset.key || "" }));
   const radios = all('[name="finish"]');
   const code = one('[name="code"]');
-  const status = one("#range-title [role=status]");
+  const status = one(".ic-toolbar [role=status]");
   const more = one("[data-more]");
   const clear = one(".ic-reset");
   const empty = one(".ic-empty");
   const next = one(".ic-next");
-  const compare = one("[data-compare]");
   const finishButton = one('[data-toggle="finishes"]');
   let fit = 0;
   let finish = 0;
@@ -171,7 +160,7 @@
   const selectedName = () => {
     const radio = radioOf(finish);
     if (!radio) return "";
-    return one("p", radio.closest(".ic-group")).textContent + " · " + finishName();
+    return one("p", radio.closest(".ic-group")).textContent + ", " + finishName();
   };
   const selection = () => ({ fit: fit ? [fit] : [], finish: finish ? [finish] : [], q: code.value.trim() });
   const isFiltered = () => Boolean(fit || finish || code.value.trim());
@@ -205,7 +194,6 @@
         }
       });
     }
-    for (const link of all("[data-ask]", node)) link.addEventListener("click", event => ask(event, link, card));
     return card;
   }
 
@@ -235,7 +223,7 @@
         id: base.id + (pending.length ? "-part-" + part + "-" : "-") + id,
         kind: "selection",
         href: sitePath(card.link),
-        sel: [refs[choice] || card.baseCode, name, ...pending.map(key => missing[key])].filter(Boolean).join(" · "),
+        sel: [refs[choice] || card.baseCode, name, ...pending.map(key => missing[key])].filter(Boolean).join(", "),
         image: (!pending.length && card.photos[choice]?.[0]) || sample?.src || base.image,
       };
     }
@@ -243,13 +231,13 @@
       store.toggle(card.save, { item: card.selection || base, swatches });
       card.save.hidden = false;
     }
-    return { choice, radio, prompts: card.selection ? pending.map(key => missing[key]) : [] };
+    return { choice, radio };
   }
 
-  // The finish's own photograph where the record names one; else the product's own, labelled as a reference.
+  // The finish's own photograph where the record names one; else the product's own, with the finish's sample under it.
   function displayPhoto(card) {
     const { img, original, photos, refs, node } = card;
-    const { choice, radio, prompts } = carry(card);
+    const { choice, radio } = carry(card);
     const scene = choice ? photos[String(choice)] : null;
     if (img && original) {
       const [url, width, height, alt, srcset] = scene || original;
@@ -266,11 +254,8 @@
       img.parentElement.classList.toggle("ad-media--contain", !scene && card.contain);
     }
     const match = one(".ic-match", node);
-    if (match) {
-      match.hidden = !radio;
-      match.firstElementChild.textContent = radio ? [radio.parentElement.lastElementChild.textContent, ...prompts].join(" · ") : "";
-      one("[data-reference]", match).hidden = Boolean(scene);
-    }
+    match.hidden = !radio || Boolean(scene);
+    match.replaceChildren(...(match.hidden ? [] : [one(".ic-chip", radio.parentElement).cloneNode(true), radio.parentElement.lastElementChild.textContent]));
     if (card.printed) {
       card.printed.textContent = (choice && refs[String(choice)]) || card.baseCode;
       card.printed.parentElement.hidden = !card.printed.textContent;
@@ -289,9 +274,6 @@
     list.cards.forEach((card, i) => {
       card.node.hidden = i >= visible;
       if (!card.node.hidden) displayPhoto(card);
-      const detail = one("details", card.node);
-      if (detail && card.node.hidden) detail.open = false;
-      else if (detail && code.value.trim() && one(".ic-refs", detail)) detail.open = true;
     });
     status.textContent = list.total + " " + (list.total === 1 ? status.dataset.one : status.dataset.many);
     clear.hidden = !isFiltered();
@@ -301,11 +283,6 @@
     more.setAttribute("aria-expanded", String(expanded));
     more.firstElementChild.hidden = expanded;
     more.lastElementChild.hidden = !expanded;
-    one("[data-total]", more).textContent = "(" + list.total + ")";
-    if (extra) {
-      extra.button.hidden = Boolean(fit) && fit !== extra.id;
-      extra.button.setAttribute("aria-pressed", String(fit === extra.id));
-    }
     if (next) next.hidden = !(list === base && base.offset > 0);
   }
 
@@ -362,20 +339,14 @@
     if (code.value.trim()) params.set("code", code.value.trim());
     return params.toString();
   }
-  // «Όλα τα είδη υγιεινής»: the chosen fixture's sub-category, else the category.
-  const browse = () => {
-    const chosen = fits.find(f => f.id === fit);
-    return chosen && chosen.browse ? chosen.browse : page.dataset.category;
-  };
   function links() {
-    compare.href = browse();
     const tail = hash();
     const url = new URL(location.href);
     if (!url.hash || /^#(?:fit|finish|code)=/u.test(url.hash) || url.hash === "#products") {
       url.hash = tail;
       history.replaceState(history.state, "", url);
     }
-    for (const link of document.querySelectorAll(".fb-footer-lang a")) {
+    for (const link of document.querySelectorAll(".fh-lang[lang]")) {
       const url = new URL(link.href, location.href);
       url.hash = tail;
       link.href = url.href;
@@ -481,7 +452,6 @@
     expanded = false;
     panel("", false);
     update();
-    if (f === extra) one("#products").scrollIntoView();
   });
   for (const radio of radios) {
     radio.hidden = false;
@@ -497,12 +467,6 @@
       if (event.key === "Enter") closePanel();
     });
   }
-  const clearFinish = one("[data-clear-finish]");
-  if (clearFinish) clearFinish.addEventListener("click", () => {
-    finish = 0;
-    update();
-    closePanel();
-  });
   code.addEventListener("input", () => {
     expanded = false;
     update(true);
@@ -549,40 +513,14 @@
     }
   });
   // ------------------------------------------------------------------------------------------------- the enquiry
-  // Attach a specific item or file only after an explicit request. Preserve the visitor's message.
-  function exactCode(card) {
-    const tokens = [];
-    const add = text => {
-      for (const token of String(text || "").split(/[^A-Za-z0-9.-]+/)) if (/^[A-Z0-9][A-Z0-9.-]{2,}$/.test(token) && !tokens.includes(token)) tokens.push(token);
-    };
-    add(card.printed && card.printed.textContent);
-    for (const dd of all(".ic-refs dd", card.node)) add(dd.textContent);
-    const query = tidy(code.value);
-    if (query) {
-      const exact = tokens.find(token => tidy(token) === query);
-      if (exact) return exact;
-      const near = tokens.filter(token => tidy(token).includes(query));
-      if (near.length === 1) return near[0];
-    }
-    if (finish && card.refs[String(finish)]) return card.refs[String(finish)];
-    return tokens.length === 1 ? tokens[0] : "";
-  }
-  function ask(event, link, card) {
+  // A file is asked for with the chosen finish. The visitor's message is kept.
+  for (const link of all("[data-ask]")) link.addEventListener("click", event => {
     if (!ordinary(event)) return;
-    const product = card ? card.link : null;
-    const named = link.hasAttribute("data-catalogue") ? document.getElementById(link.dataset.catalogue) : null;
-    const file = named ? named.textContent.trim() : link.hasAttribute("data-file") ? link.textContent.replace(/\s+/g, " ").trim() : "";
-    const href = card?.selection?.href || (product ? sitePath(product) : "");
-    const finish = card?.selection?.sel || [card && exactCode(card), selectedName()].filter(Boolean).join(" · ");
-    const label = product ? [product.textContent, finish].filter(Boolean).join(" · ") : "";
-    const detail = finish && !href.includes("?") ? label : "";
-    const context = product ? [{ id: "choice:" + href, label, href, detail }] : [];
-    AFD.enquiry?.prefill({ type: "info", context, notes: [file, product ? "" : finish], focus: true });
-  }
-  for (const link of all(".ic-info [data-ask]")) link.addEventListener("click", event => ask(event, link, null));
+    AFD.enquiry?.prefill({ type: "info", context: [], notes: [one("[data-label]", link).textContent, selectedName()], focus: true });
+  });
 
   // ------------------------------------------------------------------------------------------------- the start
-  for (const element of all(".ic-mounts, [data-clear-finish], .ic-picks, .ic-search")) element.hidden = false;
+  for (const element of all(".ic-mounts, .ic-picks, .ic-search")) element.hidden = false;
   if (next && base.offset === 0) next.hidden = true;
   page.classList.add("ic-ready");
 

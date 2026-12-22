@@ -21,7 +21,7 @@ $afoideli_tpr_en   = 'en' === $afoideli_tpr_lang;
 
 // The theme's icons (the proposal's, which are the design system's).
 $afoideli_tpr_icons = array(
-	'enlarge' => '<svg class="ad-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"></path></svg>',
+	'enlarge' => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12 3.5h4.5V8M8 16.5H3.5V12M3.5 8V3.5H8M16.5 12v4.5H12"></path></svg>',
 	'close'   => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"></path></svg>',
 	'alert'   => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.75 18 16.75H2zM10 8v4M10 14.25v.5"></path></svg>',
 	'chev'    => '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 7.75 10 12.75 15 7.75"></path></svg>',

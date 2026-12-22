@@ -41,49 +41,35 @@ function afoideli_brands_labels( $lang ) {
 		'title'    => afoideli_word( 'el', 'site.common.brands', 'Brands' ),
 		'business' => 'Αφοί Δελή Ε.Ε.',
 		'views'    => 'Προβολή',
-		'index'    => 'Ευρετήριο Α–Ζ',
-		'gallery'  => 'Πλέγμα φωτογραφιών',
-		'list'     => 'Ευρετήριο brands',
-		'stage'    => 'Συλλογές ανά brand',
-		'previous' => 'Προηγούμενη φωτογραφία',
-		'next'     => 'Επόμενη φωτογραφία',
+		'logos'    => 'Λογότυπα',
+		'names'    => 'Ονόματα',
+		'list'     => 'Brands',
 		'find'     => 'Αναζήτηση brand',
-		'erase'    => 'Καθαρισμός αναζήτησης',
 		'kinds'    => 'Κατηγορίες',
 		'clear'    => 'Καθαρισμός',
-		'close'    => 'Κλείσιμο',
 		'none'     => 'Δεν βρέθηκε brand',
 		'reset'    => 'Καθαρισμός φίλτρων',
-		'pending'  => 'Εικόνα σε αναμονή',
 		'more'     => 'Περισσότερα brands',
 		'page'     => 'σελίδα %d',
 		'one'      => '%d brand',
 		'other'    => '%d brands',
-		'failed'   => 'Η λίστα δεν φορτώθηκε. Δοκιμάστε ξανά.',
 	);
 	$en = array(
 		'title'    => afoideli_word( 'en', 'site.common.brands', 'Brands' ),
 		'business' => 'Afoi Deli Co.',
 		'views'    => 'View',
-		'index'    => 'A–Z index',
-		'gallery'  => 'Photo grid',
-		'list'     => 'Brand directory',
-		'stage'    => 'Collections by brand',
-		'previous' => 'Previous photograph',
-		'next'     => 'Next photograph',
+		'logos'    => 'Logos',
+		'names'    => 'Names',
+		'list'     => 'Brands',
 		'find'     => 'Find a brand',
-		'erase'    => 'Clear search',
 		'kinds'    => 'Categories',
 		'clear'    => 'Clear',
-		'close'    => 'Close',
 		'none'     => 'No brands found',
 		'reset'    => 'Clear filters',
-		'pending'  => 'Image pending',
 		'more'     => 'More brands',
 		'page'     => 'page %d',
 		'one'      => '%d brand',
 		'other'    => '%d brands',
-		'failed'   => 'The list did not load. Try again.',
 	);
 	return 'en' === $lang ? $en : $el;
 }
@@ -160,12 +146,9 @@ function afoideli_brands_page( $hit, $request ) {
 	);
 }
 
-/** The sizes of the two picture slots, measured on the page from 320 to 1920 px (the lock, part 4). */
+/** The sizes of the page's photograph, measured on the page from 320 to 1920 px (the lock, part 4). */
 function afoideli_brands_sizes() {
-	return array(
-		'stage' => '(max-width: 760px) calc(100vw - 32px), (max-width: 1560px) 45vw, 710px',
-		'card'  => '(max-width: 760px) 46vw, (max-width: 1050px) 30vw, (max-width: 1560px) 22.5vw, 350px',
-	);
+	return '(max-width: 760px) calc(100vw - 32px), (max-width: 1560px) 45vw, 710px';
 }
 
 /**
@@ -204,7 +187,6 @@ function afoideli_brands_dress( $cards, $lang ) {
 		$out[]   = array(
 			'id'      => $id,
 			'name'    => (string) ( $card['name'] ?? '' ),
-			'initial' => (string) ( $card['initial'] ?? '' ),
 			'path'    => $prefix . '/brands/' . (string) ( $card['slug'] ?? $id ),
 			'kinds'   => array_map( 'strval', array_column( $kinds, 0 ) ),
 			'words'   => array_map( 'strval', array_column( $kinds, 1 ) ),
@@ -241,7 +223,6 @@ function afoideli_brands_unlinked( $lang ) {
 		$out[] = array(
 			'id'      => (string) ( $brand['id'] ?? '' ),
 			'name'    => $name,
-			'initial' => mb_strtoupper( mb_substr( afoideli_listing_plain_key( $name ), 0, 1, 'UTF-8' ), 'UTF-8' ),
 			'path'    => '',
 			'kinds'   => array(),
 			'words'   => array(),
@@ -260,36 +241,45 @@ function afoideli_brands_unlinked( $lang ) {
 }
 
 /**
- * Prints the caption of an entry's picture: the maker's logo where the theme holds one (decorative: the name stays in
- * the HTML beside it), else its written name; and the name of the collection the picture comes from, where known.
+ * Prints an entry's photograph as the page's large picture.
+ *
+ * @param array $entry afoideli_brands_dress().
+ * @param bool  $first Whether it is the page's opening picture.
+ */
+function afoideli_brands_picture( $entry, $first ) {
+	$picture = $entry['picture'];
+	echo '<img' . ( $first ? ' fetchpriority="high"' : '' ) . ' decoding="async" src="' . esc_url( $picture['url'] ) . '"';
+	echo afoideli_family_srcset_attrs( $picture['url'], $picture['width'], afoideli_brands_sizes(), false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+	if ( $picture['width'] > 0 && $picture['height'] > 0 ) {
+		echo ' width="' . esc_attr( (string) $picture['width'] ) . '" height="' . esc_attr( (string) $picture['height'] ) . '"';
+	}
+	echo ' alt="' . esc_attr( $picture['alt'] ) . '"';
+	if ( '' !== $picture['position'] ) {
+		echo ' style="object-position:' . esc_attr( $picture['position'] ) . '"';
+	}
+	echo '>';
+}
+
+/**
+ * Prints the caption of an entry's photograph: the brand and the collection the photograph comes from, where known.
  *
  * @param array $entry afoideli_brands_dress().
  */
 function afoideli_brands_credit( $entry ) {
-	echo '<span class="makers-credit">';
-	if ( '' !== $entry['logo'] ) {
-		echo '<img loading="lazy" src="' . esc_url( $entry['logo'] ) . '" alt="" class="makers-mark">';
-	}
-	echo '<span class="makers-credit-name' . ( '' !== $entry['logo'] ? ' ad-sr' : '' ) . '">' . esc_html( $entry['name'] ) . '</span>';
+	echo '<span class="makers-credit"><span>' . esc_html( $entry['name'] ) . '</span>';
 	if ( '' !== $entry['work'] ) {
-		echo '<span class="makers-work type-body-sm">' . esc_html( $entry['work'] ) . '</span>';
+		echo ' <span class="makers-work">' . esc_html( $entry['work'] ) . '</span>';
 	}
 	echo '</span>';
 }
 
 /**
  * Prints some entries (views/brands-card.php): the one markup of an entry, in the first HTML and in later answers.
- * The initial is printed only where it changes from the entry before.
  *
- * @param array  $entries afoideli_brands_dress() or afoideli_brands_unlinked().
- * @param array  $labels  afoideli_brands_labels().
- * @param string $last    The initial of the entry before the first.
+ * @param array $entries afoideli_brands_dress() or afoideli_brands_unlinked().
  */
-function afoideli_brands_print_cards( $entries, $labels, $last = '' ) {
+function afoideli_brands_print_cards( $entries ) {
 	foreach ( $entries as $afoideli_brands_card ) {
-		$afoideli_brands_l      = $labels;
-		$afoideli_brands_letter = $afoideli_brands_card['initial'] === $last ? '' : $afoideli_brands_card['initial'];
-		$last                   = $afoideli_brands_card['initial'];
 		include get_template_directory() . '/views/brands-card.php';
 	}
 }
@@ -307,7 +297,7 @@ function afoideli_brands_cards_html( $html, $cards, $args ) {
 	unset( $html );
 	$lang = (string) $args['lang'];
 	ob_start();
-	afoideli_brands_print_cards( afoideli_brands_dress( $cards, $lang ), afoideli_brands_labels( $lang ) );
+	afoideli_brands_print_cards( afoideli_brands_dress( $cards, $lang ) );
 	return (string) ob_get_clean();
 }
 
@@ -392,7 +382,6 @@ function afoideli_brands_model( $hit, $lang ) {
 			'label' => afoideli_word( $lang, 'site.common.home', 'en' === $lang ? 'Home' : 'Αρχική' ),
 			'path'  => '' === $prefix ? '/' : '/en',
 		),
-		'trail'    => afoideli_word( $lang, 'site.shell.breadcrumb', 'en' === $lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ),
 		'listing'  => array(
 			'url'   => rest_url( 'afd/v1/listing/' . AFOIDELI_BRANDS_FAMILY ),
 			'build' => (int) $list['build'],
@@ -446,7 +435,7 @@ function afoideli_brands_head( $model, $frame ) {
 			'og'            => 'list-optional',
 			'preload'       => null !== $picture ? $picture['url'] : null,
 			'preload_width' => null !== $picture ? $picture['width'] : 0,
-			'preload_sizes' => afoideli_brands_sizes()['stage'],
+			'preload_sizes' => afoideli_brands_sizes(),
 			'priority'      => true,
 			'ld'            => static function ( $description, $canonical, $picture ) use ( $model ) {
 				return afoideli_brands_structured_data( $model, $description, $canonical, $picture );

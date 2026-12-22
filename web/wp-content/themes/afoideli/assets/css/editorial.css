@@ -26,39 +26,6 @@
 .ad-page main > .study { max-width: none; margin-inline: 0; }
 .ad-page main > .site-enquiry-band .ad-wrap { padding-inline: var(--ed-pad); max-width: none; }
 
-/* The trail reads as a sentence on every page, as the v2 collections draw it. */
-.ad-page main:is(.tc, .ic, .ps, .tp, .sp) .crumb { margin: 0; padding: 0; }
-.ad-page main:is(.tc, .ic, .ps, .tp, .sp) .crumb ol {
-  gap: 0 var(--space-3);
-  min-height: 60px;
-  align-items: center;
-  font-size: 13px;
-  font-weight: var(--weight-medium);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--color-text-secondary);
-}
-.ad-page main:is(.tc, .ic, .ps, .tp, .sp) .crumb li { gap: var(--space-3); }
-.ad-page main:is(.tc, .ic, .ps, .tp, .sp) .crumb li + li::before { content: "/"; font-size: inherit; opacity: .7; }
-.ad-page main:is(.tc, .ic, .ps, .tp, .sp) .crumb .crumb-more button { justify-content: flex-start; min-width: 28px; text-decoration: none; }
-@media (min-width: 761px) {
-  .ad-page main:is(.tc, .ic, .ps, .tp, .sp) .crumb .crumb-more + li::before { content: none; }
-}
-.ad-page main:is(.tc, .ic, .ps, .tp, .sp) .crumb a { text-decoration: none; min-width: 0; font-size: inherit; letter-spacing: inherit; }
-.ad-page main:is(.tc, .ic, .ps, .tp, .sp) .crumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.ad-page main:is(.tc, .ic, .ps, .tp, .sp) .crumb [aria-current] { color: var(--ink); font-size: inherit; letter-spacing: inherit; }
-
-/* The maker's line above a name. */
-.ad-page main :is(.s-maker, .tc-brand a, .ic-story .type-brand-label a, .ps-maker a, .tp-brand a, .sp-brand) {
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: var(--weight-semibold);
-  letter-spacing: .11em;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-.ad-page main :is(.tc-brand a, .ic-story .type-brand-label a, .ps-maker a, .tp-brand a, .sp-brand):hover { text-decoration: underline; text-underline-offset: 5px; }
-
 /* The name is the page's one large line; section headings stand well under it. */
 .ad-page main :is(.study h2, .tc-head h2, .tc #documents-title, .ps-room h2) {
   font-size: var(--ed-head);
@@ -73,9 +40,7 @@
 .ad-page main > .site-enquiry-band { margin-block: clamp(64px, 6.6vw, 124px) 0; padding-block: clamp(44px, 4.4vw, 72px); }
 .ad-page main > .study + .site-enquiry-band { margin-top: 0; }
 .ad-page main > .site-enquiry-band .site-sechead { padding: 0; margin: 0; }
-.ad-page main > .site-enquiry-band .ad-eyebrow { display: none; }
 .ad-page main > .site-enquiry-band .ad-h2 { font-size: var(--ed-head); font-weight: var(--weight-regular); letter-spacing: -.045em; line-height: 1.1; text-wrap: balance; }
-.ad-page main > .site-enquiry-band legend { font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: var(--weight-medium); color: var(--color-text-secondary); }
 
 /* ---- 2. Collections: the opener ---- */
 .ad-page .s-name h1,
@@ -90,7 +55,6 @@
 }
 .ad-page .tc .long-name h1 { font-size: clamp(40px, 4.6vw, 84px); }
 .ad-page .tc .very-long h1 { font-size: clamp(32px, 3.4vw, 60px); }
-.ad-page .s-jump { border-bottom-color: currentColor; }
 
 @media (max-width: 760px) {
   .ad-page .s-view { aspect-ratio: 4 / 5; max-height: 68svh; }
@@ -102,7 +66,6 @@
   /* Sanitary opens as the others do: maker, name, photograph, then its directory. */
   .ad-page .ic .ic-story { display: contents; }
   .ad-page .ic .ic-intro { gap: 0; }
-  .ad-page .ic .ic-story > .ic-line { order: -3; justify-content: flex-start; }
   .ad-page .ic .ic-title { order: -2; margin-bottom: var(--space-5); display: block; }
   .ad-page .ic .ic-title p { margin-top: var(--space-3); }
   .ad-page .ic .ic-gallery { margin-inline: calc(-1 * var(--ed-pad)); }
@@ -140,7 +103,7 @@
   }
 
   .ad-page .s-opening { grid-template-rows: auto minmax(0, 1fr) auto; }
-  .ad-page .s-opening > .s-crumb { grid-area: 1 / 1; }
+  .ad-page .s-opening > .trail { grid-area: 1 / 1; }
   .ad-page .s-hero { display: contents; }
   .ad-page .s-hero > .s-name { grid-area: 2 / 1; align-self: end; margin: var(--space-8) 0 0; }
   .ad-page .s-hero > .s-copy { grid-area: 3 / 1; margin: clamp(18px, 2vw, 34px) 0 0; padding-bottom: 60px; }
@@ -181,22 +144,8 @@
 .ad-page .ic-piece .ad-media { aspect-ratio: 4 / 3; }
 .ad-page .ic-piece .ad-media img { padding: 0; }
 .ad-page .ic .ic-range { margin-top: clamp(20px, 2.4vw, 44px); }
-.ad-page .ic .ic-toolbar { border-block: var(--ed-line); }
-.ad-page .ic .ic-toolbar h2 { font-size: 15px; }
 .ad-page .ic .ic-grid { gap: clamp(28px, 3.4vw, 58px) var(--gap-tight); margin-top: clamp(20px, 2.4vw, 40px); }
-.ad-page .ic .ic-details { margin-top: var(--space-2); border-top: 0; }
 .ad-page .ic .ic-bottom .ad-btn { font-size: 15px; letter-spacing: 0; text-transform: none; }
-
-/* Parquet: the swatches start where the room starts, and are cut tall enough to show the wood. */
-.ad-page .is-wood-ready .wood-picker { justify-content: space-between; }
-.ad-page .wood-swatches img { aspect-ratio: 5 / 2; height: auto; object-fit: cover; }
-
-/* Radiators: the maker prints a strip of paper over each glaze sample. It is trimmed, and the sample keeps to its list. */
-.ad-page .tr-range :is(.tr-window, .tr-chip) img { transform: scale(1.12); transform-origin: 50% 100%; }
-.ad-page .tr-range .tr-window { aspect-ratio: 1; }
-@media (max-width: 760px) {
-  .ad-page .tr-range .tr-window { aspect-ratio: 4 / 3; }
-}
 
 /* ---- 4. Products: the sheet ---- */
 .ad-page main:is(.ps, .tp, .sp) h1 {
@@ -216,14 +165,12 @@
   line-height: 1.3;
   color: var(--color-text-secondary);
 }
-.ad-page .tp-brand::before { content: none; }
 
 .ad-page .ps-actions > .ad-btn.ps-request { background: var(--color-action-primary); color: var(--color-on-action-primary); border: var(--border-control) solid var(--color-action-primary); }
 @media (hover: hover) { .ad-page .ps-actions > .ad-btn.ps-request:hover { background: var(--ink-panel-hover); } }
 
 /* Labels over a value: small, quiet, in sentence case. */
-.ad-page main:is(.ps, .tp, .sp) :is(.ps-panel, .tp-panel, .sp-info) :is(.type-brand-label, .type-eyebrow, legend, .ps-spec th),
-.ad-page .ps-caption .type-eyebrow {
+.ad-page main:is(.ps, .tp, .sp) :is(.ps-panel, .tp-panel, .sp-info) :is(.type-brand-label, legend, .ps-spec th) {
   font-size: 13px;
   font-weight: var(--weight-medium);
   letter-spacing: 0;
@@ -236,9 +183,6 @@
 @media (min-width: 1051px) { .ad-page .ps-stage { --ed-side: min(50vw, var(--ed-stage-h)); } }
 @media (max-width: 760px), (min-width: 1051px) {
   .ad-page .ps-open.is-reviewed .ps-piece img { height: 148%; }
-  .ad-page .ps-open .ps-measure { width: calc(var(--ed-side) * .61); }
-  .ad-page .ps-open .ps-across { top: calc(50% - var(--ed-side) * .365); }
-  .ad-page .ps-open .ps-down { left: calc(50% - var(--ed-side) * .365); }
 }
 
 /* The actions: ask in ink, keep beside it, the rest as links under them. */
@@ -253,7 +197,7 @@
   letter-spacing: 0;
   text-transform: none;
 }
-.ad-page main :is(.ps-panel, .tp-panel, .sp-info, .ps-credit, .tp-line) :is(.mb-add, .ps-copy, .ad-arrowlink, .tp-compare, .tp-save) {
+.ad-page main :is(.ps-panel, .tp-panel, .sp-info, .tp-line) :is(.mb-add, .tp-compare) {
   font-size: 14px;
   font-weight: var(--weight-medium);
   letter-spacing: 0;
@@ -304,12 +248,9 @@
   .ad-page .tp-studio figcaption { position: absolute; inset: auto 0 0; padding: 0 var(--space-5) var(--space-3) var(--ed-pad); pointer-events: none; }
   .ad-page .tp-studio figcaption a { pointer-events: auto; }
   .ad-page :is(.ps-wrap > .crumb, .tp-wrap > .tp-way) { grid-column: 2; grid-row: 1; padding: 0; }
-  .ad-page .tp-way .tp-jumps { display: none; }
   .ad-page .ps-wrap > .ps-title { grid-column: 2; grid-row: 2; display: flex; flex-direction: column-reverse; align-items: stretch; margin: clamp(20px, 3.2vw, 60px) 0 0; }
-  .ad-page .ps-title .ps-credit { padding-inline: 0; }
   .ad-page .ps-panel { grid-column: 2; grid-row: 3; padding: clamp(18px, 2.2vw, 36px) 0 var(--space-8); }
   .ad-page .tp-panel { grid-column: 2; grid-row: 2 / 4; padding: clamp(20px, 3.2vw, 60px) 0 var(--space-8); }
-  .ad-page .ps-readout .ps-current { font-size: clamp(24px, 2.1vw, 36px); }
 
   /* The tile is framed in the stage's own square, and its guides stand beside it. */
   .ad-page .ps-open.is-reviewed .ps-piece { inset: auto; left: calc(50% - var(--ed-side) / 2); top: calc(50% - var(--ed-side) / 2); width: var(--ed-side); height: var(--ed-side); }
@@ -345,7 +286,7 @@
 
 /* A piece chosen part by part: the lines around its picture keep the page's margin while the picture runs to the edge. */
 @media (max-width: 760px), (min-width: 1051px) {
-  .ad-page .sp-vanity .sp-gallery :is(.sp-views, .sp-fit-bar, .sp-pair) { padding-inline: var(--ed-pad); }
+  .ad-page .sp-vanity .sp-gallery :is(.sp-views) { padding-inline: var(--ed-pad); }
 }
 @media (max-width: 760px) {
   .ad-page .sp-vanity .sp-head { margin-bottom: var(--space-4); }
@@ -355,8 +296,8 @@
 .ad-page .ps .ps-choice .ps-number { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ad-page .ps .ps-code-wrap .ps-code { font-size: var(--catalogue-detail); letter-spacing: normal; color: var(--catalogue-muted); }
 /* The quiet actions beside a page's main two read as links without a line under each (D-211). */
-.ad-page main :is(.ps-panel, .tp-panel, .sp-info, .tp-line) :is(.mb-add, .ps-copy, .ad-arrowlink, .tp-compare, .tp-save) { background-image: none; }
-.ad-page main :is(.ps-panel, .tp-panel, .sp-info, .tp-line) :is(.mb-add, .ps-copy, .ad-arrowlink, .tp-compare, .tp-save):is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 5px; }
+.ad-page main :is(.ps-panel, .tp-panel, .sp-info, .tp-line) :is(.mb-add, .tp-compare) { background-image: none; }
+.ad-page main :is(.ps-panel, .tp-panel, .sp-info, .tp-line) :is(.mb-add, .tp-compare):is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 5px; }
 .ad-page .ps .ps-caption .ad-link { text-decoration: none; background-image: none; }
 .ad-page .ps .ps-caption a:hover .ad-link { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -435,14 +376,13 @@
 /* Finishes whose maker gives no sample are words to choose from, not empty circles. */
 .ad-page .tp-enhanced .tp-palette:not(:has(.tp-disc img)) { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .ad-page .tp-enhanced .tp-palette:not(:has(.tp-disc img)) .tp-choice { display: inline-flex; align-items: center; align-content: center; width: auto; min-height: var(--size-touch); padding: 0 16px; border: var(--border-hairline) solid var(--color-border-control); }
-.ad-page .tp-enhanced .tp-palette:not(:has(.tp-disc img)) :is(.tp-disc, .tp-check) { display: none; }
+.ad-page .tp-enhanced .tp-palette:not(:has(.tp-disc img)) .tp-disc { display: none; }
 .ad-page .tp-enhanced .tp-palette:not(:has(.tp-disc img)) .tp-choice:has(:checked:not([hidden])) { background: var(--ink); color: var(--paper); border-color: var(--ink); outline: 0; }
 .ad-page .tp-enhanced .tp-palette:not(:has(.tp-disc img)) .tp-choice:has(:checked) :is(.tp-description, .tp-name) { color: inherit; }
 
 .ad-page .tp-enhanced .tp-palette:not(:has(.tp-disc img)) .tp-description { margin: 0; text-align: left; }
 .ad-page .ps .ps-palette:not(:has(.ps-square)) { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .ad-page .ps .ps-palette:not(:has(.ps-square)) .ps-choice { display: inline-flex; align-items: center; min-height: var(--size-touch); padding: 0 16px; }
-.ad-page .ps .ps-palette:not(:has(.ps-square)) .ps-tick { display: none; }
 .ad-page .ps .ps-palette:not(:has(.ps-square)) .ps-choice:has(:checked:not([hidden])) { background: var(--ink); color: var(--paper); }
 .ad-page .ps .ps-thumbnail img { mix-blend-mode: multiply; }
 
@@ -454,9 +394,8 @@
 .pl-room__photo { display: block; overflow: hidden; height: clamp(320px, 46vw, 820px); background: var(--img-placeholder); }
 .pl-room__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pl-room__line { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-6); padding: clamp(18px, 1.9vw, 32px) var(--ed-pad); }
-.pl-room__maker { display: block; margin-bottom: 4px; font-size: 14px; color: var(--color-text-secondary); }
 .ad-page .pl-room h2 { margin: 0; font-size: var(--ed-head); font-weight: var(--weight-regular); letter-spacing: -.045em; line-height: 1.1; }
-.pl-room__go { display: inline-flex; align-items: center; gap: 14px; min-height: var(--size-touch); flex: none; font-size: 15px; font-weight: var(--weight-medium); border-bottom: 1px solid; }
+.pl-room__go { display: inline-flex; align-items: center; min-height: var(--size-touch); flex: none; font-size: 15px; font-weight: var(--weight-medium); border-bottom: 1px solid; }
 .pl-room a:hover .pl-room__go { border-bottom-width: 2px; }
 .ad-page main:is(.ps, .tp, .sp) > .pl-room + .site-enquiry-band, .ad-page main:is(.ps, .tp, .sp) > .pl-room ~ .site-enquiry-band { margin-top: clamp(24px, 2.6vw, 48px); }
 /* The request names the product in one or two lines. */
@@ -471,7 +410,7 @@
   .ad-page .ps-stage.is-photo .ps-open { aspect-ratio: var(--ra); }
   .pl-room__photo { height: auto; aspect-ratio: 4 / 3; }
   .pl-room__line { align-items: flex-end; }
-  .pl-room__go { font-size: 14px; gap: 8px; }
+  .pl-room__go { font-size: 14px; }
 }
 @media (min-width: 761px) and (max-width: 1050px) {
   .ad-page .ps-sheet { align-items: start; }
@@ -495,15 +434,9 @@
 /* Finishes the maker only names. */
 .tc .tc-namelist { list-style: none; margin: 0; padding: var(--space-4) 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px var(--space-6); font-size: 15px; line-height: 1.5; }
 
-/* Many files stand in two columns. */
-@media (min-width: 1051px) {
-  .tc .ad-downloads.tc-many { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
-}
-
 /* What to look at next: one row of cards, a rail on a phone. */
 /* A maker's colours without codes: the choice, then the request, beside the picture. */
 .ad-page .tc-range.is-ready .by-colour .tc-data { align-content: start; }
-.ad-page .by-colour .tc-order { border-top: 0; padding-top: 0; }
 
 .br { padding: 0 var(--ed-pad); margin: clamp(64px, 6.6vw, 124px) 0 clamp(56px, 5.4vw, 104px); }
 .br-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-6); margin-bottom: clamp(18px, 1.7vw, 30px); }
@@ -516,13 +449,11 @@
 .br .td-contain img { object-fit: contain; padding: 9%; mix-blend-mode: multiply; }
 .br .td-picture .ad-media__msg { position: absolute; inset: 0; display: grid; place-items: center; }
 .br .td-picture .ad-media__msg[hidden] { display: none; }
-.br .td-owner { margin-top: 14px; color: var(--color-text-secondary); }
-.ad-page .br .td-owner a { position: relative; z-index: 1; color: inherit; text-decoration: none; }
-.ad-page .br h3 { margin: 4px 0 0; font-size: clamp(17px, 1.35vw, 24px); font-weight: var(--weight-regular); letter-spacing: -.02em; line-height: 1.25; }
-.ad-page .br h3 a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); color: inherit; text-decoration: none; }
+.ad-page .br .td-owner { margin: 2px 0 0; font-size: 14px; color: var(--color-text-secondary); }
+.ad-page .br h3 { margin: 14px 0 0; font-size: clamp(17px, 1.35vw, 24px); font-weight: var(--weight-regular); letter-spacing: -.02em; line-height: 1.25; }
+.ad-page .br h3 a { color: inherit; text-decoration: none; }
 .br h3 a::after { content: ""; position: absolute; inset: 0; }
 .br h3 a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 2px; }
-.br h3 svg { flex: none; width: 16px; height: 16px; }
 .ad-page .br .td-line { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--color-text-secondary); }
 @media (hover: hover) {
   .ad-page .br h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }

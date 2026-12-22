@@ -27,7 +27,7 @@ export async function checkHierarchy(page, prefix) {
   assert.match(await page.locator(".sp-facts").innerText(), /128/);
   await atAGlance(".sp-finishes .sp-option");
   await openWithKeyboard(".sp-files", ".sp-files a");
-  await openWithKeyboard(".sp-related details", ".sp-related article");
+  await atAGlance(".sp-related article");
 
   await product("fantini-nostromo-5002e804wf");
   assert.equal(await page.locator(".tp-summary").count(), 0);
@@ -35,10 +35,8 @@ export async function checkHierarchy(page, prefix) {
   await atAGlance(".tp-outer");
   await openWithKeyboard(".tp-specs", ".tp-facts");
   await openWithKeyboard(".tp-drawings", ".tp-files");
-  if (await page.locator('.tp-jumps a[href="#files"]').isVisible()) {
-    await page.locator('.tp-jumps a[href="#files"]').click();
-    await page.locator(".tp-files").waitFor();
-  }
+  // A row of the product's measures holds its value (D-217).
+  assert.match(await page.locator(".tp-reach dd").innerText(), /\d/);
 
   await product("zucchetti-z93230");
   await atAGlance(".tp-dimension");
@@ -46,7 +44,7 @@ export async function checkHierarchy(page, prefix) {
   await product("provenza-fornace-provenza-parentesi");
   await atAGlance(".ps-spec");
   await atAGlance(".ps-use");
-  assert.match(await page.locator(".ps-spec").innerText(), /10[.,]5/);
+  assert.match(await page.locator(".ps-facts").first().innerText(), /10[.,]5/);
   await openWithKeyboard(".ps-details", ".ps-more");
 }
 
@@ -57,7 +55,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     for (const prefix of [base, base + "/en"]) {
       for (const width of [320, 1280]) {
-        const page = await browser.newPage({ viewport: { width, height: 800 } });
+        const page = await browser.newPage({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
         await checkHierarchy(page, prefix);
         await page.context().close();
       }

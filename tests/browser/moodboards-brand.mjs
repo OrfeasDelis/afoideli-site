@@ -3,8 +3,7 @@
 //
 //   node tests/browser/moodboards-brand.mjs http://localhost:8092 [--shots=<folder>]
 //
-// Each card of /brands/<slug>/ offers the action for its index entry's default choice, said exact or a visual reference
-// before adding: to board A and to board B; the two same-named Marble ranges of two makers as two entries; a maker of
+// Each card of /brands/<slug>/ offers the action for its index entry's default choice: to board A and to board B; the two same-named Marble ranges of two makers as two entries; a maker of
 // several categories; a photo-only collection's labelled photograph; cards drawn later; reload and the other language;
 // nothing in the saved list, no board data sent, no editor script; 350 px, keyboard; absent without script.
 import assert from "node:assert/strict";
@@ -102,7 +101,7 @@ export async function checkBrand(base, options = {}) {
       await page.goto(`${base}/brands/florim/#q=marble`);
       await card(page, "florim-marble").locator(".mb-add").waitFor();
       const note = await addCard(page, "florim-marble", 0);
-      assert.match(note, /\S/);
+      assert.equal(note, "");
       const layer = (await all(page, 0)).at(-1);
       assert.equal(layer.entry.id, "florim-marble");
       assert.equal(layer.choice.type, "tile-sample");
@@ -131,7 +130,7 @@ export async function checkBrand(base, options = {}) {
       assert.equal(layer.entry.id, id);
       assert.equal(layer.choice.id, answer.choices[0].id);
       assert.equal(layer.choice.exact, answer.exact);
-      assert.match(note, answer.exact ? /συγκεκριμένο προϊόν/ : /οπτική αναφορά/);
+      assert.equal(note, "");
     });
 
     await step("a collection other than tiles opens on its labelled collection photograph, said to be a visual reference (D-166)", async () => {
@@ -151,7 +150,7 @@ export async function checkBrand(base, options = {}) {
           await panel.locator(".mb-add-boards button").nth(1).click();
           await panel.locator(".mb-add-view").waitFor();
         }
-        assert.match(note, /αναφορά|reference/i, `${id}: ${note}`);
+        assert.equal(note, "", `${id}: ${note}`);
         const layer = (await all(page, 1)).at(-1);
         assert.equal(layer.entry.id, id);
         assert.equal(layer.choice.id, "cover");
@@ -170,7 +169,7 @@ export async function checkBrand(base, options = {}) {
     await step("a photo-only collection: its labelled collection photograph, as a visual reference", async () => {
       await page.goto(`${base}/en/brands/fima/`);
       const note = await addCard(page, "fima-slide", 1);
-      assert.match(note, /reference/i);
+      assert.equal(note, "");
       const layer = (await all(page, 1)).at(-1);
       assert.equal(layer.choice.type, "collection-photo");
       assert.equal(layer.choice.labelled, true);
@@ -215,14 +214,14 @@ export async function checkBrand(base, options = {}) {
       await action.scrollIntoViewIfNeeded();
       const box = await action.boundingBox();
       assert(box && box.height >= 44 && box.x >= 0 && box.x + box.width <= 350, JSON.stringify(box));
-      assert.match(await action.getAttribute("aria-label"), /·/);
+      assert.match(await action.getAttribute("aria-label"), /^Προσθήκη σε moodboard: \S/);
       await action.focus();
       await page.keyboard.press("Enter");
       await page.locator(".mb-add-room .mb-add-boards button").first().waitFor();
       assert.equal(await page.evaluate(() => document.activeElement?.closest(".mb-add-boards") !== null), true);
       await page.keyboard.press("Enter");
       await page.locator(".mb-add-room .mb-add-view").waitFor();
-      assert.match(await page.locator(".mb-add-room .mb-add-status").textContent(), /σύνθεση/);
+      assert.match(await page.locator(".mb-add-room .mb-add-status").textContent(), /Moodboard A/);
       assert.equal((await all(page, 0)).at(-1).entry.id, room);
       if (options.shots) {
         mkdirSync(options.shots, { recursive: true });

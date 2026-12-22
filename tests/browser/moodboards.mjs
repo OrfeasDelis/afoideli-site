@@ -174,8 +174,9 @@ export async function checkMoodboards(base, options = {}) {
       assert.equal((await layers(page)).some((l) => l.id === copy.id), false);
       assert.notEqual(await page.evaluate(() => document.activeElement?.tagName), "BODY");
       // Redo brings it back; remove it with Delete: focus lands on a control.
-      await page.locator(".mb-caption .mb-tool").nth(1).click();
-      await page.locator(".mb-caption .mb-tool").nth(1).click();
+      const again = page.locator(".mb-caption .mb-tool").nth(1);
+      await again.click();
+      await again.click();
       const back = (await layers(page)).find((l) => l.id === copy.id);
       if (back) {
         await page.locator(`.mb-piece[data-layer="${copy.id}"]`).focus();
@@ -204,10 +205,21 @@ export async function checkMoodboards(base, options = {}) {
         texts.push(...(await dialog.locator(".mb-pick").evaluateAll((els) => els.map((el) => `${el.getAttribute("aria-label")} ${el.textContent}`))));
         await page.keyboard.press("Escape");
       }
+      // Compare is offered once both boards hold something (D-217): board B holds board A's materials for a moment.
+      assert.equal(await page.locator(".mb-tabs .mb-link").isVisible(), false);
+      const fill = (from) => page.evaluate(([key, b]) => {
+        const all = JSON.parse(localStorage.getItem(key));
+        all.boards[1].layers = b === null ? [] : all.boards[b].layers;
+        localStorage.setItem(key, JSON.stringify(all));
+      }, [KEY, from]);
+      await fill(0);
+      await page.reload();
       await page.locator(".mb-tabs .mb-link").click();
       texts.push(await page.locator("dialog.mb-dialog--compare").textContent());
       texts.push(...(await page.locator("dialog.mb-dialog--compare [aria-label]").evaluateAll((els) => els.map((el) => el.getAttribute("aria-label")))));
       await page.keyboard.press("Escape");
+      await fill(null);
+      await page.reload();
       const bad = texts.filter((t) => measure.test(t));
       assert.deepEqual(bad, []);
     });
@@ -230,14 +242,17 @@ export async function checkMoodboards(base, options = {}) {
       const exact = board.filter((l) => l.choice.exact);
       assert.equal(exact.length, 1);
       assert.equal(board.find((l) => !l.choice.exact).choice.type, "collection-photo");
-      assert.match(await page.locator(".mb-scope").textContent(), /1/);
+      // One of the board's materials is a product, the other a photograph: the actions are there, with the one line that says so.
+      assert.equal(await page.locator(".mb-actions").isVisible(), true);
+      assert.equal(await page.locator(".mb-actions + .mb-note").isVisible(), true);
       await page.evaluate(() => window.AFD.saved.store.load());
       const listBefore = await page.evaluate(() => window.AFD.saved.items().map((i) => i.id));
-      await page.locator(".mb-actions .mb-btn--dark").click();
+      await page.locator(".mb-actions button.mb-btn").click();
       const listAfter = await page.evaluate(() => window.AFD.saved.items().map((i) => i.id));
       const added = listAfter.filter((id) => !listBefore.includes(id));
       assert.deepEqual(added, [exact[0].choice.ref.save]);
-      assert.match(await page.locator(".mb-piece--collection-photo .mb-badge").first().textContent(), /\S/);
+      // A photograph is the ordinary case and wears no badge (D-217).
+      assert.equal(await page.locator(".mb-piece--collection-photo .mb-badge").count(), 0);
       const quote = await page.locator(".mb-actions a.mb-btn").getAttribute("href");
       assert.match(quote, /\/contact\/?\?type=project&quote=1$/);
     });

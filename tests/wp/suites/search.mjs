@@ -82,8 +82,8 @@ export default async function search({ check, wp, importAll, read, write, get, d
   const page = await get("/search/?q=nostromo");
   const cards = (html) => [...html.matchAll(/<h3 class="ad-card__name"><a href="([^"]+)"/g)].map((m) => new URL(m[1]).pathname);
   check(
-    "the results page prints its results in the first HTML, the query in the field and the count in the kicker",
-    page.status === 200 && page.html.includes(`<p class="kicker">${picks.total} αποτελέσματα για «nostromo»</p><h1>`) && /id="search-page-query"[^>]*value="nostromo"/.test(page.html) && cards(page.html).length === Math.min(BATCH, picks.totals.product) + picks.totals.collection,
+    "the results page prints its results in the first HTML, the query in the field and the count said to a screen reader",
+    page.status === 200 && page.html.includes(`<p class="ad-sr" role="status">${picks.total} αποτελέσματα για «nostromo»</p>`) && /id="search-page-query"[^>]*value="nostromo"/.test(page.html) && cards(page.html).length === Math.min(BATCH, picks.totals.product) + picks.totals.collection,
     `${page.status} ${cards(page.html).length}`,
   );
   const results = [...page.html.matchAll(/<article class="ad-card ad-card--(model|collection)">([\s\S]*?)<\/article>/g)];
@@ -126,6 +126,8 @@ export default async function search({ check, wp, importAll, read, write, get, d
       JSON.stringify({ totals, found: { collection: count.collection, product: count.product } }),
     );
   }
+  const bare = await get("/search/");
+  check("without a query the page is its field alone", bare.status === 200 && /id="search-page-query"/.test(bare.html) && !/class="[^"]*sr-group/.test(bare.html));
   const none = await get("/search/?q=zzzqqxx");
   check("a query that finds nothing says so", /Κανένα αποτέλεσμα για «zzzqqxx»/.test(none.html));
 

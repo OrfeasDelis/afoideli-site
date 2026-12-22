@@ -19,11 +19,6 @@ html:has(> body.admin-bar) {
 .admin-bar .ad-drawer {
   top: var(--wp-admin--admin-bar--height, 32px);
 }
-@media (min-width: 1051px) and (min-height: 800px) {
-  .admin-bar .fb-product-stage {
-    top: calc(var(--header-h) + var(--fb-c-gap) + var(--wp-admin--admin-bar--height, 32px));
-  }
-}
 @media (max-width: 760px) {
   html:has(> body.admin-bar) {
     scroll-padding-top: calc(var(--header-h-mobile) + var(--wp-admin--admin-bar--height, 46px));
@@ -44,9 +39,6 @@ html:has(> body.admin-bar) {
   }
   .admin-bar .header {
     top: 0;
-  }
-  .admin-bar .header--over {
-    top: var(--wp-admin--admin-bar--height, 46px);
   }
   .admin-bar .menu-panel {
     top: var(--header-h-mobile);

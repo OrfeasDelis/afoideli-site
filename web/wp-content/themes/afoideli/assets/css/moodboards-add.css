@@ -5,20 +5,18 @@
 .mb-add { min-height: 44px; }
 .mb-add-panel { flex-basis: 100%; width: 100%; display: grid; gap: 8px; margin-top: 8px; }
 .mb-add-boards { display: flex; flex-wrap: wrap; gap: 8px; }
-.mb-add-boards .ad-btn { min-height: 44px; flex: 1 1 140px; }
+.ad-page .mb-add-boards .ad-btn { flex: 1 1 130px; justify-content: center; min-height: 44px; padding: var(--space-2) var(--space-3); border: var(--border-control) solid var(--ink); background: none; }
 .mb-add-note, .mb-add-status { margin: 0; }
-.mb-add-note.is-reference { border-left: 2px solid currentColor; padding-left: 10px; }
 .mb-add-view { display: inline-flex; align-items: center; min-height: 44px; }
 .mb-add-panel [hidden] { display: none !important; }
 /* On a maker's page (D-165): below each collection's card, a quiet action that does not compete with the link. */
 .mb-add-card { display: grid; gap: 8px; margin-top: 10px; }
 .mb-add-card .mb-add { justify-self: start; }
-.maker-range[data-view=index] .mb-add-card { margin: 0 0 var(--space-2, 12px); }
 /* D-211: on a maker's cards the action is one small button on the photograph, its words for assistive technology and on
    the panel it opens; a line of the same words under every card said nothing a visitor had not read. */
-.maker-range:not([data-view=index]) > li { position: relative; }
-.maker-range:not([data-view=index]) .mb-add-card { margin: 0; }
-.ad-page .maker-range:not([data-view=index]) .mb-add-card > .mb-add {
+.maker-range > li { position: relative; }
+.maker-range .mb-add-card { margin: 0; }
+.ad-page .maker-range .mb-add-card > .mb-add.ad-btn {
   position: absolute;
   z-index: 2;
   top: 8px;
@@ -38,7 +36,7 @@
   color: var(--ink);
   font-size: 0;
 }
-.ad-page .maker-range:not([data-view=index]) .mb-add-card > .mb-add::after {
+.ad-page .maker-range .mb-add-card > .mb-add.ad-btn::after {
   content: "";
   width: 20px;
   height: 20px;
@@ -48,4 +46,4 @@
   background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.ad-page .maker-range:not([data-view=index]) .mb-add-card > .mb-add[aria-expanded=true] { background: var(--ink); color: var(--paper); }
+.ad-page .maker-range .mb-add-card > .mb-add.ad-btn[aria-expanded=true] { background: var(--ink); color: var(--paper); }
