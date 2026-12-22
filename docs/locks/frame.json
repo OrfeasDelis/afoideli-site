@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 23,
+  "version": 24,
   "lockedOn": "2026-12-18",
-  "decision": "D-212",
+  "decision": "D-213",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -85,8 +85,8 @@
     "web/wp-content/themes/afoideli/assets/js/core.js": "f9b2df0046978f86f6c126e9a75a4e2219b32067fd31ce8916ba1f366261dcd6",
     "web/wp-content/plugins/afoideli-core/inc/frame.php": "6577a0baa40b496540c6858f95be9958cd8f133fe2795f9390988f1946de3a49",
     "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "19c926a2b805ac2c380683aae58e5ef904fc6df7be4f40729669e2ea2cf2e25c",
-    "web/wp-content/themes/afoideli/views/home.php": "fe31c4a7dd5a5c9abab767846f7c6d2c44dde981a8f60da38f1df556c18738b9",
-    "web/wp-content/themes/afoideli/inc/home.php": "4c3dbf775b4329790f14e515b3b84c2bd075ab26bbecf22d9d60e11d8c1eed64",
+    "web/wp-content/themes/afoideli/views/home.php": "3708104cbccc765c318fd60a37229fc492910376009d7548c8fcbb1bb869d274",
+    "web/wp-content/themes/afoideli/inc/home.php": "6c3b994ab3cda1c5d66a5768fb47f36e8ef0f5c6c908568c5d429679b6505179",
     "web/wp-content/themes/afoideli/assets/css/home.css": "51e863d5d32d62f92749f034a8a9a33915139d07bf5dd0ee7f5583d89544ecd6",
     "web/wp-content/themes/afoideli/assets/js/home.js": "7e2099d2205c7cdd3703818755f39931b1cca72b671297a03b9f01cbd030fafc",
     "web/wp-content/themes/afoideli/assets/css/catalogue.css": "0500b63c00d02a5910a1232e3bd2035ea172a076cf8a36d16da440dba491e0bb",
@@ -246,6 +246,12 @@
       "date": "2026-12-22",
       "decision": "D-212",
       "note": "styles of the taps page's former picture strip removed"
+    },
+    {
+      "version": 24,
+      "date": "2026-12-22",
+      "decision": "D-213",
+      "note": "Home's opening photograph asks for the width a window-tall frame shows"
     }
   ]
 }

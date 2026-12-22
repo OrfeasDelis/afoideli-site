@@ -87,11 +87,11 @@ export default async function home({ check, importAll, read, write, get, join, d
 
     // The opener's photographs: the first at once and in several widths; the rest lazy.
     const images = [...between(main, '<section class="hv-hero"', "</section>").matchAll(/<img [^>]*>/g)].map((match) => match[0]);
-    check(`${address}: the first photograph is fetched first, in several widths, with its size`, /fetchpriority="high"/.test(images[0]) && /srcset="[^"]*-640\.jpg 640w/.test(images[0]) && /sizes="100vw"/.test(images[0]) && /width="\d+" height="\d+"/.test(images[0]) && !/loading="lazy"/.test(images[0]));
+    check(`${address}: the first photograph is fetched first, in several widths, with its size`, /fetchpriority="high"/.test(images[0]) && /srcset="[^"]*-640\.jpg 640w/.test(images[0]) && /sizes="max\(100vw, 160vh\)"/.test(images[0]) && /width="\d+" height="\d+"/.test(images[0]) && !/loading="lazy"/.test(images[0]));
     check(`${address}: the other photographs wait (loading="lazy") and none is fetched first`, images.slice(1).every((image) => /loading="lazy"/.test(image) && !/fetchpriority/.test(image)));
     const head = between(html, "<head>", "</head>");
     const preloads = head.match(/<link rel='preload'[^>]*as='image'[^>]*>/g) || [];
-    check(`${address}: the head preloads the first photograph by its widths, and no brand logo`, preloads.some((link) => /landing-bath\.jpg/.test(link) && /imagesrcset='[^']*640w/.test(link) && /imagesizes='100vw'/.test(link) && /fetchpriority='high'/.test(link)) && !preloads.some((link) => /\/brands\//.test(link)), preloads.join(" "));
+    check(`${address}: the head preloads the first photograph by its widths, and no brand logo`, preloads.some((link) => /landing-bath\.jpg/.test(link) && /imagesrcset='[^']*640w/.test(link) && /imagesizes='max\(100vw, 160vh\)'/.test(link) && /fetchpriority='high'/.test(link)) && !preloads.some((link) => /\/brands\//.test(link)), preloads.join(" "));
     check(`${address}: each head tag once: title, canonical, three alternates, Open Graph, one JSON-LD`, (head.match(/<title>/g) || []).length === 1 && (head.match(/rel="canonical"/g) || []).length === 1 && (head.match(/rel="alternate" hreflang=/g) || []).length === 3 && (head.match(/property="og:type"/g) || []).length === 1 && (head.match(/property="og:url"/g) || []).length === 1 && (head.match(/name="description"/g) || []).length <= 1 && (head.match(/application\/ld\+json/g) || []).length === 1);
   }
 

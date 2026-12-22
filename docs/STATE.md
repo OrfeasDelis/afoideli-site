@@ -3,7 +3,13 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-22, night Athens time, on the branch `compact-site-pass`, by the session that wrote it: **the site is compacted, for the owner's review** (D-211), in one pull request that also holds the shared look of #129 (D-208): merging it brings both. Tile collections are configured by choices beside one fixed picture, with the codes under a fold; tile products live in their collection only; the category filters offer general families; the menu goes by place; the bathroom furniture category is drawn from the records (`docs/locks/furniture-category.md`, a draft to pin after his merge). On his first remarks (D-212) the taps page offers its uses as words, and a tap collection and product name each finish in its maker's own words, in both languages. He approved the result on 22 December and asked for the pull request (#132) to be made final. Ran on one machine: `npm run check`, `npm run test:wp` on MariaDB (every suite), and every file of `tests/browser/` in Chrome without a window at 320 to 1440 px. Not run: a phone, Safari, Firefox, touch by finger, a screen reader, `tests/v2/`, `npm run test:wp` in one run after the last change to the tap and sanitary cards (their suites were run again, with the tap collection's and product's), a host. Next: his answer on the photographs and the preview; the mirrors page and the other categories with no built family are still the pack's; `npm run colours` after any new pictures. `main` was merged in at `6c72fa2`. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-22, afternoon Athens time, on the branch `finish-and-motion`: **a finish and motion layer over every page waits
+for the owner's review** (D-213): `inc/finish.php` holds the list of its parts, and he picks which stay. Checked in Chrome
+without a window at 390 and 1440 px against the whole catalogue on SQLite, and `npm run check`. `tests/browser/` passes but for
+`hierarchy.mjs`, which fails the same way with the layer off (`.sp-desc` on an Itaca basin). Not run: `npm run test:wp` (its
+two assertions on the opening photograph were changed to match), a phone, Safari, Firefox, touch, a
+screen reader, a host. #132 (D-211, D-212) is merged; its open points are in `docs/state/history.md`. Next: his choices, then the
+list, the pace (`--mv`) and the title size (`--fin-title`) are set to them.
 
 ## Phase
 

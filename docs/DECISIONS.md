@@ -9,6 +9,31 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-213 · 2026-12-22 · One finish and one motion over every page, for the owner's review
+
+**Asked by the owner; each part is awaiting his choice.** He wrote: "can you make visuals & animations look better overall
+in the website? Prepare me a draft preview of everything to review and fine tune." That is his request to restyle built
+pages in a build session, as in D-208. Merging the pull request approves what its list holds; closing it leaves `main` as
+it was.
+
+1. **One layer, loaded last:** `inc/finish.php`, `assets/css/finish.css`, `assets/js/finish.js`. The constant
+   `AFOIDELI_FINISH` lists the parts that are on, one word each, printed on `<html data-afd-look>`. Taking a word out
+   returns that part to what it was. No text, record, control, address or structured data changes, and no family's sheet.
+2. **The look:** every page keeps the header's margin (`edges`); one title and one trail (`titles`); a category's
+   choices on a line, not in boxes (`filters`); Contact and Showrooms do not end on the showrooms again, and the Showrooms
+   page sets each one's facts side by side (`rooms`); the footer's products stand in columns (`footer`).
+3. **The motion has one idea: a picture is laid, as a slab is,** behind a straight edge. The photograph tapped becomes the
+   next page's opener (`pages`, view transitions, none where the browser lacks them); Home's rooms and each page's opener
+   (`open`); a new colour, finish or gallery picture over the last (`lay`); photographs below the first screen, once
+   (`photos`); cards, links and buttons (`hover`); the menu and folds (`folds`).
+4. **Off, and offered:** collection cards at 4:5 (`tall`: they were made shorter on purpose), and photographs that move in
+   their frames while the page scrolls (`drift`).
+5. **Rules this changes** (`docs/rules/design.md`, "Detail and motion"), if he keeps the parts: `photos` is a reveal on
+   scrolling and `drift` a parallax, which that rule excludes; the underlines and button fills are drawn with a
+   background of one colour. The rest of the rule stands: nothing plays by itself, and under reduced motion nothing moves.
+6. **Home's opening photograph is sharp on phones:** it is shown as tall as the window, so it asks for
+   `max(100vw, 160vh)` instead of the window's width. The frame's lock is pinned again for it.
+
 ## D-212 · 2026-12-22 · Taps: the uses are words, and a collection shows its finishes by name
 
 **Asked by the owner**, on the photographs of D-211. He crossed out the pictures of the uses on the taps page and wrote:
