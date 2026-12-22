@@ -1,5 +1,20 @@
 # The frame
 
+## Compacting (D-211)
+
+**The menu goes by place.** Its categories stand in three parts, «Δάπεδα και τοίχοι», «Μπάνιο», «Κουζίνα και εξωτερικός χώρος»
+(`frame.menu.groups` of `content/site/navigation.json`), each category in one part. A category with no page yet waits in
+the fold «Κατόπιν ζήτησης». The tabs, and the entries by feel (`feel`), are gone. On a phone the parts follow one
+another, two categories to a line.
+
+**The home's brand ribbon has no pause button.** It still holds while the pointer or the keyboard is on it, while it is
+out of view, and for a visitor who asked their device for less motion.
+
+`inc/listing/groups.php` holds the general families of the category filters and is pinned here with the rest of the
+shared listing code. Its two colour files are data and are not pinned.
+
+This update governs where v2 (D-131) and the sections below differ.
+
 ## v2 (D-131)
 
 Built from the merged design of #76; where this section and an older one below differ, this one holds.

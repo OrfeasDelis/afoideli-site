@@ -38,13 +38,8 @@ export function checkFrame(content: ContentSet): Problem[] {
   }
   (frame.menu.featured ?? []).forEach((id, index) => category(["menu", "featured", index], id));
   once(["menu", "featured"], frame.menu.featured ?? []);
-  // The Feel tab (D-131): each way in is a sub-category of the taxonomy, named once.
-  const subs = new Map((content.categories?.data ?? []).map((item) => [item.id, new Set(item.subs.map((sub) => sub.id))]));
-  (frame.menu.feel ?? []).forEach((feel, index) => {
-    const path = ["menu", "feel", index] as const;
-    if (!categories.has(feel.category)) category([...path, "category"], feel.category);
-    else if (!subs.get(feel.category)?.has(feel.sub)) problems.push(problem(file, ["frame", ...path, "sub"], "frame", `names the sub-category «${feel.sub}», which «${feel.category}» does not hold`));
-  });
-  once(["menu", "feel"], (frame.menu.feel ?? []).map((feel) => `${feel.category}/${feel.sub}`));
+  // The menu's parts (D-211): each category of the taxonomy, in one part.
+  (frame.menu.groups ?? []).forEach((group, at) => group.categories.forEach((id, index) => category(["menu", "groups", at, "categories", index], id)));
+  once(["menu", "groups"], (frame.menu.groups ?? []).flatMap((group) => group.categories));
   return problems;
 }

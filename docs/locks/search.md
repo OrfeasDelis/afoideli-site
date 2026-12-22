@@ -50,6 +50,9 @@ is read for the search.
 
 ## 2. How the page is laid out
 
+**Compacting (D-211).** No tile product among the results; no numbers, repeated links, summaries or counts. "Compacting (D-211)" of `docs/design/pages/SEARCH.md` holds the
+rules, and governs any differences below.
+
 **Product choices (D-125).** Collection results open the collection without a save control. Keep saving on individual product cards.
 Build results from eligible records only, excluding retired tile fittings.
 

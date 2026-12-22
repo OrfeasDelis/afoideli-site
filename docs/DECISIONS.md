@@ -9,6 +9,89 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-212 · 2026-12-22 · Taps: the uses are words, and a collection shows its finishes by name
+
+**Asked by the owner**, on the photographs of D-211. He crossed out the pictures of the uses on the taps page and wrote:
+
+> Correct this, and make also a change in taps finish; I like the general colours outside, but when within the tap
+> collection, the official names shall be shown
+
+1. **The taps category** offers its uses as words on one line, «Όλα» first, as the other category pages offer their
+   sub-categories. The import no longer chooses a picture for each use (D-063).
+2. **General outside, official inside.** The category's Finish filter keeps the general families (D-211). A tap
+   collection and a tap product name each finish under its sample («Matt Gun Metal PVD»), in place
+   of the middle part of the article code («P5», D-052). The codes stay in each model's table and beside the choice.
+
+3. **The maker's own words on the Greek pages too.** Asked whether every finish should have them, in place of the Greek
+   translations some Fima and Zucchetti records hold, he answered «correct». The collection, the product, the saved list,
+   an enquiry and a moodboard name a tap's finish as its maker prints it. The records keep both names, and a search finds
+   either. A handle sold separately is a described part, not a finish, and keeps its Greek.
+
+**Decided by the build:** samples stand in even columns so that a long name stays whole.
+
+## D-211 · 2026-12-22 · The site is compacted: choices before codes, general filters, a menu by place
+
+**Asked by the owner; how each point was built is awaiting him.** He wrote:
+
+> Can you do some information compacting in the pages? Some examples:
+> 1. The table with codes on tiles; i dont care that much, i prefer the user to have a more configuration-centered approach than product codes.
+> 2. Separate tile products shouldnt be a seperate category or browsing ability; they are nested under each tile collection.
+> 3. Compact the colors on the filters, ie burgundy red -> red, emerald-> green.
+> 4. Compact the furniture type filters and the sanitary ones as well; dont list each and every description saved, rather implement general families (wall mounted wc, floor mounted wc, etc.)
+> 5. In the home page remove the "pause" from the brands rotating banner section.
+> 6. Dont "adjust" tile photo sizes and dimensions based on the dimension picked. Keep the same base photo, and change colors and textures and decors, not the dimensions shown itself.
+> 7. Adjust the menu accordingly for the best user navigation and user experience.
+> 8. Remove redundant descriptions, underlined text etc where you deem necessary.
+> Do a site wide pass, both for mobile and the desktop version and provide me photo samples of the changes at the end.
+
+It replaces, where they differ, the two lists and the board dialog of D-185, the scaled views and the visible code table
+of D-180, the filters by kind and mounting of D-100 and D-123, and the menu's tabs and `feel` of D-131. The rules are in
+"Compacting (D-211)" of each page's specification.
+
+1. **Tile collection:** colour, texture, surface, size, thickness and decor are choices beside one picture; every code is
+   under a closed fold. A code typed in a search still finds its collection.
+2. **Tile products** are shown on their collection's page only. The tiles page and the search no longer list them; the
+   listing's old addresses redirect (301); the products' own pages and addresses stay.
+3. **Colours are 13 families** (`inc/listing/groups.php`). A family is measured on the maker's own sample
+   (`npm run colours`), else read from the name; one that neither says is left out, not guessed. No record is changed,
+   and the maker's names stay on the pages. A tap or sanitary product found by a family opens in its first finish of that
+   family; the plus saves a finish only where the product has a single one of it.
+4. **Types are general:** 12 for sanitary ware, 3 for bathroom furniture, 9 for taps, which say wall or floor themselves.
+5. **The brand ribbon has no pause button.** It holds under the pointer or the keyboard and does not move for a visitor who
+   asked their device for less motion. WCAG 2.2.2 asks for a way to stop motion that touch has not got here: the owner's
+   word wins over `docs/rules/accessibility.md` on this ribbon.
+6. **The tile picture has one frame,** whatever the size chosen.
+7. **The menu has three parts by place** (floors and walls; bathroom; kitchen and outdoors), and what has no page yet is
+   under «Κατόπιν ζήτησης».
+8. **Removed as redundant:** summaries and codes on cards, numbered search results, lines under secondary links, measuring
+   lines on tile products, a second showrooms block on tile collections, the repeated «Προσθήκη σε σύνθεση» text.
+
+**Decided by the build, beyond his examples, for the owner:** tile surfaces (5) and sizes (5) and tap finishes (8) are
+grouped as well; terracotta and wood are colours of their own; the bathroom furniture category is now drawn from the
+records with the sanitary template (`docs/locks/furniture-category.md`, a draft), because its old page was a frozen
+export with nothing to filter; the mirrors and the other categories with no built family keep the pack's page.
+
+## D-208 · 2026-12-21 · One shared look for the collection and product pages, for the owner's review
+
+**Asked by the owner; the look itself is awaiting the owner.** He wrote: "Can you do visual improvements on the
+collection pages and the specific product pages as well and then create me a preview site to review them?" That is his
+request to restyle these pages in a build session (`CLAUDE.md`, "You do not design a page family … unless he asks you
+to"). It opens the locks it touches. Merging the pull request approves the look; closing it leaves `main` as it was.
+
+1. **One sheet, `assets/css/editorial.css`,** loads after the family's own on every built `/collections/…` and
+   `/products/…` page (`inc/enqueue.php`). Without that one line in `inc/enqueue.php` the pages are as before. No text, record, control,
+   address, heading or structured data changes, and no template.
+2. **Collections open alike:** trail, maker, name and facts at the left; the photograph to the window's right edge and
+   nearly its height. On a phone: maker, name, a 4:5 photograph, then the facts. Sanitary now follows the others.
+3. **Products are the opener's mirror:** the piece on a stage at the left edge, the choices in one column at the right.
+   On a phone the piece comes first, then its name, except on pieces chosen part by part (basin with cabinet).
+4. **Shared:** one page margin, also past 1560px; the trail in sentence case with "/"; section headings smaller than the
+   name; labels in sentence case; one filled action per product; one request band.
+5. **Smaller corrections:** sanitary cards are 4:3, so the maker's studio pictures fill them; the parquet swatches are
+   taller; the strip of paper over each radiator glaze is trimmed.
+6. **Sizes:** the sanitary opener and product photographs ask for wider files (`sizes`), as they are drawn larger.
+7. D-178 stays: GPT may still redesign the tile and tap product pages. This is the look until then.
+
 ## D-207 · 2026-12-21 · The preview of `main` shows the five new collection families
 
 **Decided by the owner.** After the five new collection templates were locked (D-202 to D-206) he asked: "can we deploy

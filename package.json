@@ -9,6 +9,7 @@
   },
   "scripts": {
     "content:check": "node scripts/content-check.ts",
+    "colours": "node scripts/colour-families.mjs",
     "coverage": "node scripts/coverage.ts",
     "digest": "node scripts/digest-collected.ts",
     "locks:check": "node scripts/locks-check.ts",

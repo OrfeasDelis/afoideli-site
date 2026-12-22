@@ -1,5 +1,12 @@
 # Site search
 
+## Compacting (D-211)
+
+A tile product is not a result: its name is among the words that find its collection. Results are not numbered, repeat no
+«Δείτε τη σελίδα» link, and a collection's card has its picture, maker and name, with no summary and no count.
+
+This update governs where the sections below differ.
+
 ## Product choices (D-125)
 
 Collection results open the collection without a save control. Keep saving on individual product cards.

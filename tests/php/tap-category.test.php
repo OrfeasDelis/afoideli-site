@@ -114,7 +114,7 @@ return array(
 		afd_same( 2, $card['card']['options'] );
 		afd_same( 'fx-taps-linea', $card['set'] );
 	},
-	'quick filters use the local type, explicit mounting and unique documented finishes' => static function () use ( $project, $mixer, $values ) {
+	'the filters offer general types and metals, each once (D-211)' => static function () use ( $project, $mixer, $values ) {
 		$mixer['keyFacts'][] = array( 'label' => 'Mounting', 'value' => array( 'el' => 'Επίτοιχη', 'en' => 'Wall-mount' ) );
 		$mixer['finishes'][0]['status'] = 'documented';
 		$mixer['finishes'][1]['status'] = 'unavailable';
@@ -122,14 +122,13 @@ return array(
 		$mixer['finishes'][] = array( 'name' => 'Bronze', 'status' => 'unknown' );
 		$mixer['finishes'][] = array( 'name' => 'Wood handle', 'status' => 'documented', 'separate' => true );
 		$row = $project( 'product', $mixer, 'en', array( $mixer ) )['rows'][0];
-		afd_same( array( 'basin mixer' ), $values( $row, 'type' ) );
-		afd_same( array( 'wall-mount' ), $values( $row, 'mount' ) );
+		afd_same( array( 'basin', 'shower' ), $values( $row, 'type' ) );
+		afd_true( ! isset( $row['mount'] ), 'the type says wall or floor' );
 		afd_same( array( 'chrome' ), $values( $row, 'finish' ) );
 		$el = $project( 'product', $mixer, 'el', array( $mixer ) )['rows'][0];
-		afd_same( 'Επίτοιχη', $el['mount'][0][1] );
 		afd_same( 'Χρώμιο', $el['finish'][0][1] );
 		afd_same( 1, count( $el['finish'] ), 'Chrome and its Greek translation are one finish, separate handles are excluded' );
-		afd_same( 'Μπαταρία νιπτήρα', $el['type'][0][1] );
+		afd_same( 'Νιπτήρα', $el['type'][0][1] );
 	},
 	'several uses are one row with all of them, so any one chosen finds the product' => static function () use ( $project, $mixer, $values ) {
 		$card = $project( 'product', $mixer, 'en', array( $mixer ) );
@@ -175,16 +174,10 @@ return array(
 		unset( $unslugged['slug'] );
 		afd_same( null, $project( 'product', $unslugged, 'en', array( $mixer ) ) );
 	},
-	'a use\'s shortcut shows the first pictured product with it, the collections first; its maker carries its slug' => static function () use ( $project, $mixer, $loose, $little ) {
-		$card    = $project( 'product', $mixer, 'el', array( $loose, $little, $mixer ) );
-		$basin   = json_decode( $card['rows'][0]['use'][0][2], true );
-		$maker   = json_decode( $card['rows'][0]['maker'][0][2], true );
-		$kitchen = json_decode( $project( 'product', $loose, 'el', array( $loose, $mixer ) )['rows'][0]['use'][0][2], true );
-		afd_same( 'basin', $basin['use'] );
-		afd_same( '/media/fx/mixer.webp', $basin['picture']['src'] );
-		afd_same( 800, $basin['picture']['width'] );
-		afd_same( '/media/ab/r96545.webp', $kitchen['picture']['src'] );
-		afd_same( array( 'id' => 'fx-taps', 'slug' => 'fx-taps' ), $maker );
+	'a use\'s shortcut carries its id and no picture (D-212); its maker carries its slug' => static function () use ( $project, $mixer, $loose, $little ) {
+		$row = $project( 'product', $mixer, 'el', array( $loose, $little, $mixer ) )['rows'][0];
+		afd_same( array( 'use' => 'basin' ), json_decode( $row['use'][0][2], true ) );
+		afd_same( array( 'id' => 'fx-taps', 'slug' => 'fx-taps' ), json_decode( $row['maker'][0][2], true ) );
 	},
 	'the order: collections, then products one of each group in turn, those of no collection by maker' => static function () use ( $definition, $context, $range, $mixer, $loose, $little ) {
 		$ctx     = $context( array( $mixer, $loose, $little ) );

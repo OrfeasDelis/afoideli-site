@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Tile collection page",
   "state": "locked",
-  "version": 16,
+  "version": 17,
   "lockedOn": "2026-12-13",
-  "decision": "D-181",
+  "decision": "D-211",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -229,16 +229,17 @@
       "tests/browser/enquiries.mjs",
       "tests/browser/selection-flow.mjs",
       "tests/wp/suites/tile-collection.mjs",
-      "tests/browser/moodboards-add.mjs"
+      "tests/browser/moodboards-add.mjs",
+      "tests/browser/tile-configurator.mjs"
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "6d3fd6f525c40120f8924af010c5146059cc4f271be6332de32876b53c65fe5c",
-    "docs/design/pages/TILE_COLLECTION.md": "4fba848bea3905c9510774bc138caf3eb63956064180951b8df26aacc790f883",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "974b15c2dc44b8bd028c9297fa95d99201a2f74105763d3adee40b013aac757a",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "13b36704fe7c75ac8405d30d3e32fa0cdb266f55d73703e939777148e3180d32",
-    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "9c72eca1d159760bc5236fd912cc8aa309b90a067fb1a6c1ca3fadc7473dc573",
-    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "f6f9bacc25d7116dd20d4b2db6f0dcc25e9947b82b64b19fc78d1559ec0c258c",
+    "docs/locks/tile-collection.md": "03e89ee3a03081782a5cc775294739ebfc67eaa00950456c64f8c89f82d4be12",
+    "docs/design/pages/TILE_COLLECTION.md": "a4371c643c0e3e48a31e6ae3d14b91782508c196daa634ffdd2f0dd700564af7",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "3e75931c6d8e9848af0ced784aa1ac9c3646a56e9eeae0828ee0796e098a18e7",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "476aa6ea24b4fa813a10b7a7b212d44605825cfe55795dc655fc567625189947",
+    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "ffbe42ce9abee73680b121b0ee14a6b9a506b810b71435cc5939a4efc0613bdd",
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "984031e6eb272956711c4fb0c640d97e181ec4798fdaeeb39ee9bc9a85c5e059",
     "web/wp-content/themes/afoideli/inc/family.php": "9921108b9faf74420d0d04c89cc84d94ccd9203f9cea6196037b86253e9c1fbc",
     "web/wp-content/themes/afoideli/inc/pictures.php": "4eae4e219d28e3907058543117bfc932a22cdf54a7604bb1b274c8a317501354",
     "web/wp-content/themes/afoideli/inc/pictures.json": "2e3164f9a87e158c5fff88cfcc1e23c347d854494759802761d6519ab9f49203"
@@ -339,6 +340,12 @@
       "date": "2026-12-20",
       "decision": "D-181",
       "note": "the v2 build approved as built: pull request #110 merged by the owner"
+    },
+    {
+      "version": 17,
+      "date": "2026-12-22",
+      "decision": "D-211",
+      "note": "choices lead beside one fixed picture, codes under a fold"
     }
   ]
 }

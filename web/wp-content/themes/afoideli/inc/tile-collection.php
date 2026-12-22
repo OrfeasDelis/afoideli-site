@@ -52,15 +52,10 @@ function afoideli_tc_labels( $lang ) {
 		'save'          => 'Προσθήκη στη λίστα επιλογών',
 		'enquiry'       => 'Αίτημα',
 		'nav'           => 'Σε αυτή τη σελίδα',
-		'nav_range'     => 'Χρώματα',
-		'nav_sizes'     => 'Μεγέθη',
 		'ask_collection' => 'Ρωτήστε για τη συλλογή',
 		'range_plain'   => 'Χρώματα',
 		'find'          => 'Αναζήτηση χρώματος',
 		'no_match'      => 'Δεν βρέθηκε χρώμα.',
-		'view_format'   => 'Αναλογίες',
-		'view_detail'   => 'Κοντινό',
-		'fewer_sizes'   => 'Λιγότερα μεγέθη',
 		'board_add'     => 'Προσθήκη σε σύνθεση',
 		'board_a'       => 'Σύνθεση Α',
 		'board_b'       => 'Σύνθεση Β',
@@ -69,29 +64,27 @@ function afoideli_tc_labels( $lang ) {
 		'board_full'    => 'Η σύνθεση είναι γεμάτη.',
 		'board_view'    => 'Δείτε τη σύνθεση',
 		'invalid'       => 'Η επιλογή του συνδέσμου δεν βρέθηκε. Εμφανίζεται η αρχική επιλογή.',
-		'nav_products'  => 'Προϊόντα',
+		'nav_products'  => 'Ντεκόρ και τεμάχια',
 		'nav_documents' => 'Τεχνικά στοιχεία',
 		'range'         => 'Χρώματα και υφές',
 		'colour'        => 'Χρώμα',
 		'texture'       => 'Υφή',
 		'detail_view'   => 'Λεπτομέρεια υλικού',
 		'reset'         => 'Επαναφορά',
-		'compare'       => 'Σύγκριση μεγεθών',
-		'sizes'         => 'Μεγέθη και κωδικοί',
+		'sizes'         => 'Όλα τα μεγέθη και οι κωδικοί',
 		'size'          => 'Μέγεθος',
 		'all_sizes'     => 'Όλα τα μεγέθη',
 		'surface'       => 'Επιφάνεια',
+		'decor'         => 'Ντεκόρ',
+		'no_decor'      => 'Χωρίς ντεκόρ',
+		'see_decor'     => 'Δείτε το ντεκόρ',
+		'decor_other'   => 'η φωτογραφία δείχνει άλλο χρώμα',
 		'code'          => 'Κωδικός',
-		'code_colour'   => 'Κωδικός · Χρώμα',
-		'back'          => 'Πίσω στην επιλογή',
-		'choose'        => 'Επιλέξτε κωδικό για να δείτε το αντίστοιχο πλακάκι.',
 		'changed'       => 'Το μέγεθος ή το πάχος άλλαξε. Ελέγξτε τη νέα επιλογή πριν ζητήσετε δείγμα.',
 		'ask'           => 'Ρωτήστε μας',
 		'unavailable'   => 'Δεν διατίθεται',
 		'on_request'    => 'Κατόπιν ερωτήματος',
-		'products'      => 'Προϊόντα',
-		'count_one'     => '%d προϊόν',
-		'count_other'   => '%d προϊόντα',
+		'products'      => 'Ντεκόρ και τεμάχια',
 		'show_all'      => 'Εμφάνιση όλων (%d)',
 		'show_fewer'    => 'Εμφάνιση λιγότερων',
 		'technical'     => 'Τεχνικά στοιχεία και αρχεία',
@@ -121,15 +114,10 @@ function afoideli_tc_labels( $lang ) {
 		'save'          => 'Add to shortlist',
 		'enquiry'       => 'Enquiry',
 		'nav'           => 'On this page',
-		'nav_range'     => 'Colours',
-		'nav_sizes'     => 'Sizes',
 		'ask_collection' => 'Ask about the collection',
 		'range_plain'   => 'Colours',
 		'find'          => 'Find a colour',
 		'no_match'      => 'No matching colour.',
-		'view_format'   => 'Proportions',
-		'view_detail'   => 'Close-up',
-		'fewer_sizes'   => 'Fewer sizes',
 		'board_add'     => 'Add to board',
 		'board_a'       => 'Board A',
 		'board_b'       => 'Board B',
@@ -138,29 +126,27 @@ function afoideli_tc_labels( $lang ) {
 		'board_full'    => 'This board is full.',
 		'board_view'    => 'View board',
 		'invalid'       => 'We couldn’t find the linked tile. The original selection is shown.',
-		'nav_products'  => 'Products',
+		'nav_products'  => 'Decors and pieces',
 		'nav_documents' => 'Technical data',
 		'range'         => 'Colours and textures',
 		'colour'        => 'Colour',
 		'texture'       => 'Texture',
 		'detail_view'   => 'Material detail',
 		'reset'         => 'Reset',
-		'compare'       => 'Compare sizes',
-		'sizes'         => 'Sizes and codes',
+		'sizes'         => 'All sizes and codes',
 		'size'          => 'Size',
 		'all_sizes'     => 'All sizes',
 		'surface'       => 'Surface',
+		'decor'         => 'Decor',
+		'no_decor'      => 'No decor',
+		'see_decor'     => 'View this decor',
+		'decor_other'   => 'the photograph shows another colour',
 		'code'          => 'Code',
-		'code_colour'   => 'Code · Colour',
-		'back'          => 'Back to selection',
-		'choose'        => 'Choose a code to view the corresponding tile.',
 		'changed'       => 'The size or thickness has changed. Check the new selection before requesting a sample.',
 		'ask'           => 'Ask us',
 		'unavailable'   => 'Not available',
 		'on_request'    => 'On request',
-		'products'      => 'Products',
-		'count_one'     => '%d product',
-		'count_other'   => '%d products',
+		'products'      => 'Decors and pieces',
 		'show_all'      => 'Show all (%d)',
 		'show_fewer'    => 'Show fewer',
 		'technical'     => 'Technical data and files',
@@ -302,12 +288,6 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 	// The page links (v2, D-180): each when its section shows, and the question about the collection always, so the
 	// index stands even where fewer than two section links remain. A static row: no section tracking.
 	$nav = array();
-	if ( null !== $model['range'] ) {
-		$nav[] = array( 'range', $labels['nav_range'] );
-		if ( array() !== $model['range']['tables'] ) {
-			$nav[] = array( 'sizes', $labels['nav_sizes'] );
-		}
-	}
 	if ( array() !== $model['products'] ) {
 		$nav[] = array( 'products', $labels['nav_products'] );
 	}
@@ -849,6 +829,19 @@ function afoideli_tc_selection_line( $range, $selection ) {
 }
 
 /**
+ * A size as the choice of sizes prints it: the maker's format without its repetition in inches («60x120 - 24"x48" Grip»
+ * is «60x120 Grip»). The table of codes keeps the format whole.
+ *
+ * @param string $format A printed format.
+ * @return string
+ */
+function afoideli_tc_short_size( $format ) {
+	$inch  = '[0-9]+(?:[.,][0-9]+)?(?: [0-9]+/[0-9]+)?["”″]';
+	$short = preg_replace( '~\s*[-–/(]+\s*/?\s*' . $inch . '(?:\s*[xX×]\s*' . $inch . '){1,2}\)?~u', '', $format );
+	return is_string( $short ) && '' !== trim( $short ) ? trim( $short ) : $format;
+}
+
+/**
  * The product cards: every published product of the collection in the page's language, grouped by type (the largest
  * group first, equal groups by the type's English name), inside a group by `order`, then the name, then the id.
  *
@@ -874,7 +867,18 @@ function afoideli_tc_products( $record, $lang, $prefix ) {
 		$card      = is_array( $product['media']['card'] ?? null ) ? $product['media']['card'] : array();
 		$thickness = is_array( $product['formats'][0] ?? null ) ? afoideli_family_mm( $product['formats'][0]['thickness'] ?? null, $lang ) : '';
 		$type      = afoideli_family_text( $product['type'] ?? '', $lang );
+		// The decor's own photograph in each colour of the collection, by the colour's name: what the page's picture shows
+		// when a visitor tries the decor on the chosen colour (D-211).
+		$tones = array();
+		foreach ( is_array( $product['finishes'] ?? null ) ? $product['finishes'] : array() as $finish ) {
+			$photo = is_int( $finish['image'] ?? null ) ? ( $product['gallery'][ $finish['image'] ] ?? null ) : null;
+			$tone  = afoideli_family_key( afoideli_family_text( $finish['name'] ?? '', 'en' ) );
+			if ( '' !== $tone && ! isset( $tones[ $tone ] ) && is_string( $photo['src'] ?? null ) ) {
+				$tones[ $tone ] = afoideli_family_media( $photo['src'] );
+			}
+		}
 		$products[] = array(
+			'tones'   => $tones,
 			'id'      => (string) $product['id'],
 			'name'    => (string) $product['name'],
 			'brand'   => is_array( $brand ) && isset( $brand['name'] ) ? (string) $brand['name'] : '',

@@ -57,7 +57,7 @@ const AFOIDELI_SANPROD_CAT_FAMILY = 'sanitary-category';
  */
 function afoideli_sanprod_sizes() {
 	return array(
-		'shot'   => '(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) calc(41.3vw + 1px), (max-width: 1557px) 39.1vw, 609px',
+		'shot'   => '(max-width: 760px) 100vw, (max-width: 1050px) 42vw, 50vw',
 		'thumb'  => '44px',
 		'option' => '50px',
 		'link'   => '25px',

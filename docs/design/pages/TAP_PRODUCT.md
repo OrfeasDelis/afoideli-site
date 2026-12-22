@@ -1,5 +1,12 @@
 # Tap product page
 
+## Uses and finish names (D-212)
+
+Each finish has its name under its disc, in the maker's own words in both languages, in place of the code's middle part. The discs stand in
+even columns, four on a phone.
+
+This update governs where the sections below differ.
+
 ## Product choices (D-125)
 
 Show the finish and applicable references with the product. Keep the action row free of a second readout.

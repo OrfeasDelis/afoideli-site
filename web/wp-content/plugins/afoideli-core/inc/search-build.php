@@ -100,7 +100,7 @@ final class Afoideli_Search_Builder {
 	}
 
 	/**
-	 * The names every entry reads of other records: brands, collections, what each collection holds, the categories.
+	 * The names every entry reads of other records: brands, collections, the names of each tile collection's pieces, the categories.
 	 *
 	 * @return array
 	 */
@@ -110,7 +110,7 @@ final class Afoideli_Search_Builder {
 			'brands'           => array(),
 			'collections'      => array(),
 			'categories'       => self::categories(),
-			'products'         => array(),
+			'pieces'           => array(),
 			'brand_categories' => array(),
 		);
 		foreach ( $this->source->records( 'brand' ) as $uid => $brand ) {
@@ -123,8 +123,9 @@ final class Afoideli_Search_Builder {
 		$categories_of = array();
 		foreach ( $this->source->records( 'collection' ) as $uid => $collection ) {
 			$context['collections'][ $uid ] = array(
-				'name' => $collection['name'] ?? '',
-				'sub'  => is_string( $collection['sub'] ?? null ) ? $collection['sub'] : null,
+				'name'     => $collection['name'] ?? '',
+				'sub'      => is_string( $collection['sub'] ?? null ) ? $collection['sub'] : null,
+				'category' => is_string( $collection['category'] ?? null ) ? $collection['category'] : null,
 			);
 			foreach ( $langs as $lang ) {
 				if ( $this->source->published( 'collection', $uid, $lang ) && is_string( $collection['category'] ?? null ) ) {
@@ -134,9 +135,12 @@ final class Afoideli_Search_Builder {
 		}
 		foreach ( $this->source->records( 'product' ) as $uid => $product ) {
 			$collection = (string) ( $product['collection'] ?? '' );
+			if ( ! afoideli_search_nested( $product, $context['collections'][ $collection ]['category'] ?? null ) ) {
+				continue;
+			}
 			foreach ( $langs as $lang ) {
 				if ( '' !== $collection && $this->source->published( 'product', $uid, $lang ) ) {
-					$context['products'][ $collection ][ $lang ] = ( $context['products'][ $collection ][ $lang ] ?? 0 ) + 1;
+					$context['pieces'][ $collection ][ $lang ][ trim( afoideli_listing_text( $product['name'] ?? '', $lang ) ) ] = true;
 				}
 			}
 		}

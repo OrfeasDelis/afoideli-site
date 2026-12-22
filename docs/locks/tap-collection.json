@@ -2,9 +2,9 @@
   "id": "tap-collection",
   "title": "Tap collection page",
   "state": "locked",
-  "version": 12,
+  "version": 14,
   "lockedOn": "2026-12-14",
-  "decision": "D-184",
+  "decision": "D-212",
   "specification": "docs/design/pages/TAP_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -176,11 +176,11 @@
     ]
   },
   "pins": {
-    "docs/locks/tap-collection.md": "8d10e2c3aa2ab64a84f7f571390a36ffeb3ac7b409c311a411de85dc5e32e3ac",
-    "docs/design/pages/TAP_COLLECTION.md": "cc62f8cbcecd1687b4dc9da7936a9d94066d4368d7fa00fbce1e625c273c5264",
-    "web/wp-content/themes/afoideli/inc/tap-collection.php": "35608046dcc5d7c6d2faf2aa8e1178a6f091ba8710933e02379c95399ba43b81",
-    "web/wp-content/themes/afoideli/views/tap-collection.php": "b05c98ff80b327792e3977c330f0b53cd4fbbdbd5d236e9d3de3af8d9e6d5390",
-    "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "56058130742d00fd5091ef3283ef7ea2f1a368a6f2fd8ea54c0f82a20d122891",
+    "docs/locks/tap-collection.md": "8438107c693978af99f9494e61fde8e392453cbd3a05ad853472e279ef1713ae",
+    "docs/design/pages/TAP_COLLECTION.md": "ef4d1a5995aaa77a5d25e17ea72b7d831a2bdf07e3cf10e3dd83c08d101ba09f",
+    "web/wp-content/themes/afoideli/inc/tap-collection.php": "f803606d5194135f650792f1586556f76ceaa5e2a6d9f1d38ed4bc83dc2e6e15",
+    "web/wp-content/themes/afoideli/views/tap-collection.php": "52e5e4e289acbde3a5d711109bda6a9d82d5aa83a065a1769b70ef2819c6b23e",
+    "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "39aa7b3ef0b0edec3cd4cdd2fc23dfde80ce2575e9c79b464f0ccbe9833ef387",
     "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "833708f8350ddf3adef3a9195b5403be9220327c1d64ab10c0b93ce28a0f9110"
   },
   "history": [
@@ -255,6 +255,18 @@
       "date": "2026-12-20",
       "decision": "D-184",
       "note": "the v2 build approved as built: pull request #112 merged by the owner"
+    },
+    {
+      "version": 13,
+      "date": "2026-12-22",
+      "decision": "D-212",
+      "note": "uses as words; finishes by their official names"
+    },
+    {
+      "version": 14,
+      "date": "2026-12-22",
+      "decision": "D-212",
+      "note": "a finish in its maker's own words, in both languages"
     }
   ]
 }

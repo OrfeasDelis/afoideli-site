@@ -97,6 +97,9 @@ height and a finish's base metal stay off the page unless the maker prints them 
 
 ## 2. How the page is laid out
 
+**Uses and finish names (D-212).** Each finish has its name under its disc, in the maker's own words in both languages, in place of the code's middle part. The discs stand in
+even columns, four on a phone. It governs any differences below.
+
 **Product choices (D-125).** Show the finish and applicable references with the product. Keep the action row free of a second readout.
 Carry the selected model, finish and codes into the enquiry without visible “About” chips.
 

@@ -31,7 +31,7 @@ export async function checkFilters(page, prefix) {
 
   await page.goto(prefix + "/categories/taps/", { waitUntil: "domcontentloaded" });
   // A phone can open any primary group without going through the secondary filters.
-  for (const key of ["type", "finish", "mount"]) {
+  for (const key of ["type", "finish"]) {
     const trigger = page.locator(`[data-facet="${key}"]`);
     const box = await trigger.boundingBox();
     assert(box && box.width >= 44 && box.height >= 44 && box.x >= 0 && box.x + box.width <= page.viewportSize().width + 1);
@@ -110,8 +110,8 @@ export async function checkFilters(page, prefix) {
     assert(await trigger.evaluate(link => link === document.activeElement));
   }
   await page.goto(prefix + "/categories/sanitary/", { waitUntil: "domcontentloaded" });
-  await page.locator("#fold-mount").tap();
-  await page.locator("#options-mount .ad-check").first().tap();
+  await page.locator("#fold-line").tap();
+  await page.locator("#options-line .ad-check").first().tap();
   assert.equal(await page.locator("[data-filter-count]").innerText(), "1");
   await page.locator(".listing-bar .ad-chip").tap();
   assert.equal(await page.locator("[data-filter-count]").textContent(), "");

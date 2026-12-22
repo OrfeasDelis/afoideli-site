@@ -124,6 +124,9 @@ only), and a model given the collection's whole palette where the maker does not
 
 ## 2. How the page is laid out
 
+**Uses and finish names (D-212).** Each finish has its name under its sample, in the maker's own words in both languages, in place of the code's middle part. The samples stand in
+even columns, four on a phone. It governs any differences below.
+
 **v2 (D-182, D-183).** The layout below is the v2 design of pull request #109, without its finish study (D-183). Where an update further down (D-122 to D-125)
 or the sections' table of v1 says otherwise, v2 holds:
 

@@ -52,6 +52,7 @@ function afoideli_tcat_labels( $lang ) {
 		'collections'    => 'Συλλογές',
 		'products'       => 'Προϊόντα',
 		'filters'        => 'Φίλτρα',
+		'every'          => 'Όλα',
 		'all'            => 'Όλες οι συλλογές',
 		'reference'      => 'Κωδικός ή φινίρισμα',
 		'example'        => 'π.χ. %s',
@@ -87,6 +88,7 @@ function afoideli_tcat_labels( $lang ) {
 		'collections'    => 'Collections',
 		'products'       => 'Products',
 		'filters'        => 'Filters',
+		'every'          => 'All',
 		'all'            => 'All collections',
 		'reference'      => 'Code or finish',
 		'example'        => 'e.g. %s',
@@ -124,7 +126,6 @@ function afoideli_tcat_labels( $lang ) {
 		'uses'       => 'use',
 		'type'       => 'type',
 		'finish'     => 'finish',
-		'mount'      => 'mount',
 	) as $key => $facet ) {
 		$labels[ $key ] = (string) ( $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ] ?? $facet );
 	}
@@ -328,8 +329,20 @@ function afoideli_tcat_dress( $cards, $kind, $lang, $filters = array() ) {
 				),
 			);
 		}
-		// A choice can cover multiple options. Only an unambiguous one is an orderable selection.
+		// A family can cover several of a product's finishes. Only a single one is an orderable selection.
 		$options = 1 === count( $tones ) ? ( $card['links'][ $tones[0] ] ?? array() ) : array();
+		if ( 'product' === $kind && count( $options ) > 1 ) {
+			// Of several, the card shows and opens the first, a photographed one before the rest (D-211). What the plus saves
+			// stays the model: the visitor has not chosen between them.
+			$pictured      = array_filter( $options, static fn( $option ) => ! empty( $option[2]['src'] ) );
+			$first         = array() !== $pictured ? $pictured : $options;
+			$card['path'] .= '?fin=' . rawurlencode( (string) array_key_first( $first ) );
+			if ( array() !== $pictured ) {
+				$photo           = reset( $pictured )[2];
+				$photo['url']    = afoideli_family_media( $photo['src'] );
+				$card['picture'] = $photo;
+			}
+		}
 		if ( 1 === count( $options ) ) {
 			$id            = (string) array_key_first( $options );
 			$card['path'] .= '?fin=' . rawurlencode( $id );
@@ -376,7 +389,6 @@ function afoideli_tcat_sizes() {
 	return array(
 		'collection' => '(max-width: 760px) calc(50vw - 23px), (max-width: 1023px) 46.4vw, (max-width: 1553px) calc(30.4vw + 1px), 473px',
 		'product'    => '(max-width: 760px) calc(50vw - 23px), (max-width: 1023px) 46.4vw, (max-width: 1050px) 30.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px',
-		'use'        => '(max-width: 760px) calc(24.5vw - 13px), (max-width: 1320px) 10.4vw, 137px',
 	);
 }
 
@@ -515,22 +527,13 @@ function afoideli_tcat_model( $hit, $lang ) {
 
 	$makers = afoideli_tcat_makers( afoideli_listing_all_choices( $definition, $list, 'maker', AFOIDELI_TCAT_SHORT_LIST ), $lang );
 
-	// The shortcuts: each use some product names, in the given order, with the picture the import chose for it.
+	// The shortcuts: each use some product names, in the given order, as words (D-212).
 	$uses = array();
 	foreach ( afoideli_listing_all_choices( $definition, $list, 'use', AFOIDELI_TCAT_SHORT_LIST ) as $choice ) {
-		$facts   = afoideli_tcat_sample( $choice['sample'] );
-		$picture = is_array( $facts['picture'] ?? null ) ? $facts['picture'] : null;
-		$uses[]  = array(
-			'id'      => (string) ( $facts['use'] ?? '' ),
-			'choice'  => (int) $choice['id'],
-			'label'   => (string) $choice['text'],
-			'picture' => null === $picture || '' === (string) ( $picture['src'] ?? '' ) ? null : array(
-				'url'      => afoideli_family_media( (string) $picture['src'] ),
-				'width'    => (int) ( $picture['width'] ?? 0 ),
-				'height'   => (int) ( $picture['height'] ?? 0 ),
-				'alt'      => '',
-				'position' => (string) ( $picture['position'] ?? '' ),
-			),
+		$uses[] = array(
+			'id'     => (string) ( afoideli_tcat_sample( $choice['sample'] )['use'] ?? '' ),
+			'choice' => (int) $choice['id'],
+			'label'  => (string) $choice['text'],
 		);
 	}
 

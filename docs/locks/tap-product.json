@@ -2,9 +2,9 @@
   "id": "tap-product",
   "title": "Tap product page",
   "state": "locked",
-  "version": 9,
+  "version": 12,
   "lockedOn": "2026-12-15",
-  "decision": "D-126",
+  "decision": "D-212",
   "specification": "docs/design/pages/TAP_PRODUCT.md",
   "records": {
     "type": "product",
@@ -152,11 +152,11 @@
     ]
   },
   "pins": {
-    "docs/locks/tap-product.md": "b21c1d380ac27db075442ef58ea06c176154b259bc48f24f2db039c172c7bc75",
-    "docs/design/pages/TAP_PRODUCT.md": "25640032d5bd96c0aa6268730ffd5e4769c297c8ed08ad66647ab9ce2f9b040c",
-    "web/wp-content/themes/afoideli/inc/tap-product.php": "0679f36cf33f73a58acab698b73cd5d1ff281044c8d59fe470d95915494f2932",
-    "web/wp-content/themes/afoideli/views/tap-product.php": "2b92a82bf04365bad4665aea20a775297746657b71c5272bcec7f9ccc044a7e4",
-    "web/wp-content/themes/afoideli/assets/css/tap-product.css": "f3ac7f83a0c0bd1afca79d327336e8be86df56d05d9faf83579ef64321398982",
+    "docs/locks/tap-product.md": "be3ce36d5da71d8fd892eeaec1d361b059e64d62eb1078b14b001f80e260d8e6",
+    "docs/design/pages/TAP_PRODUCT.md": "77faa1d42ef644e8953ba29f365f5e86a281cb9cd3185b47204ec3e29331e0cb",
+    "web/wp-content/themes/afoideli/inc/tap-product.php": "efc648b18cabaa3a27f755bbad0a4b3c113e7d66743e23772f86ff9281ecf568",
+    "web/wp-content/themes/afoideli/views/tap-product.php": "bdf1c85b90d40f7fc4950d5bb00af94bf9801236fe47e60885ea71c1db1c3014",
+    "web/wp-content/themes/afoideli/assets/css/tap-product.css": "70267a14c910b35565572dcb16e69cb5f622c81db3a4f5dde1a1df12c0845e52",
     "web/wp-content/themes/afoideli/assets/js/tap-product.js": "03302d5dfaa0e09b84ac128816f2812a19fe6ff5e8e71df58965d8797a2b3200"
   },
   "history": [
@@ -213,6 +213,24 @@
       "date": "2026-12-19",
       "decision": "D-126",
       "note": "Retain responsive fallback photos and show full files in zoom and comparison"
+    },
+    {
+      "version": 10,
+      "date": "2026-12-22",
+      "decision": "D-212",
+      "note": "uses as words; finishes by their official names"
+    },
+    {
+      "version": 11,
+      "date": "2026-12-22",
+      "decision": "D-212",
+      "note": "a finish without a sample takes one column"
+    },
+    {
+      "version": 12,
+      "date": "2026-12-22",
+      "decision": "D-212",
+      "note": "a finish in its maker's own words, in both languages"
     }
   ]
 }

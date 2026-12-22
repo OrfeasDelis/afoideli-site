@@ -29,7 +29,7 @@ require_once __DIR__ . '/search/entries.php';
 const AFOIDELI_SEARCH_DB_VERSION = '1';
 
 /** The revision of what an entry holds (inc/search/entries.php). Part of every build's fingerprint. 2: no showrooms (D-118). */
-const AFOIDELI_SEARCH_ENGINE = 2;
+const AFOIDELI_SEARCH_ENGINE = 3;
 
 /** The longest query read, in characters (the Node site's results page, MAX_QUERY_LENGTH). */
 const AFOIDELI_SEARCH_MAX_QUERY = 100;

@@ -15,7 +15,6 @@
   overflow-wrap: anywhere;
 }
 .tcat-intro { margin-block-start: var(--space-2); }
-.tcat-use .tcat-label { font-size: var(--catalogue-detail); overflow-wrap: anywhere; }
 .ad-page .ad-card__brand,
 .ad-page :is(.nt-maker, .tp-maker, .sp-brand, .ic-maker, .tc-maker) {
   font-size: var(--catalogue-label);
@@ -101,8 +100,6 @@
   }
 }
 @media (max-width: 369px) {
-  .tcat-uses { gap: var(--space-1); }
-  .tcat-use .tcat-label { font-size: var(--catalogue-label); letter-spacing: -.025em; }
   .sanitary .tiles-looks { column-gap: var(--space-2); justify-content: flex-start; }
   .ad-page .sanitary .tiles-head h1 { font-size: clamp(30px, 9.5vw, 35px); }
 }
@@ -308,4 +305,15 @@
   .listing-bar [role=tab][aria-controls=products] {
     --view-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z'/%3E%3C/svg%3E");
   }
+}
+
+/* D-211. A colour family's dot beside its name, in every filter. */
+.ad-dot {
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--dot, transparent);
+  box-shadow: inset 0 0 0 1px rgb(29 28 25 / 18%);
 }

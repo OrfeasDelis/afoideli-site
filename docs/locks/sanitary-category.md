@@ -62,6 +62,10 @@ print, or one read from a photograph, a code or an address.
 
 ## 2. How the page is laid out
 
+**Compacting (D-211).** One Type filter of general kinds in place of Type, Kind and Mounting; Finish by colour family; no code, summary or
+designer on a card. The template also draws the bathroom furniture category. "Compacting (D-211)" of `docs/design/pages/SANITARY_CATEGORY.md` holds the
+rules, and governs any differences below.
+
 **Product choices (D-125).** Use plain «Συλλογές» / “Collections” and «Προϊόντα» / “Products” tabs without totals. Retain the counts
 needed for filters and paging. The whole collection card opens the range. Only product cards have «+».
 

@@ -1264,7 +1264,7 @@
       });
     }
 
-    // «Μενού»: the menu, a dialog the server drew (D-131): Category and Feel, the side links, the language.
+    // «Μενού»: the menu, a dialog the server drew (D-131, D-211): the categories by place, the side links, the language.
     const menuDialog = d.getElementById("menu-panel");
     const canModal = menuDialog !== null && typeof menuDialog.showModal === "function";
     function closeMenu() {
@@ -1275,8 +1275,9 @@
       if (!canModal || menuDialog.open) return;
       menuDialog.showModal();
       setFlag(menuButton, "aria-expanded", true);
-      const pressed = menuDialog.querySelector('.fm-tabs [aria-pressed="true"]');
-      (pressed || menuDialog.querySelector(".fm-x")).focus();
+      // A wide screen has room for the sub-categories: they stand open there, and wait under their plus on a phone.
+      if (w.matchMedia("(min-width: 1051px)").matches) for (const sub of menuDialog.querySelectorAll(".fm-sub")) sub.open = true;
+      menuDialog.querySelector(".fm-x").focus();
     }
     if (canModal) {
       menuDialog.addEventListener("close", () => {
@@ -1291,25 +1292,6 @@
         }
       });
       for (const close of menuDialog.querySelectorAll("[data-close]")) close.addEventListener("click", closeMenu);
-      // The two browse paths: one tab pressed, its panel shown.
-      const tabs = [...menuDialog.querySelectorAll(".fm-tabs button")];
-      for (const tab of tabs) {
-        tab.addEventListener("click", () => {
-          for (const other of tabs) {
-            const on = other === tab;
-            other.setAttribute("aria-pressed", String(on));
-            const panel = d.getElementById(other.getAttribute("aria-controls"));
-            if (panel !== null) panel.hidden = !on;
-          }
-        });
-        tab.addEventListener("keydown", (event) => {
-          if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-          event.preventDefault();
-          const next = tabs[(tabs.indexOf(tab) + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-          next.focus();
-          next.click();
-        });
-      }
       // The saved list's button in the menu: the menu gives way to the drawer.
       const saved = menuDialog.querySelector(".fm-saved");
       if (saved !== null && list !== null) {

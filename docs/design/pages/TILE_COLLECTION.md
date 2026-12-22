@@ -1,5 +1,19 @@
 # Tile collection page
 
+## Compacting (D-211)
+
+**The choices lead, not the codes.** The configurator is a column of choices, Colour, Texture, Surface, Size, Thickness and
+Decor, beside one picture. Every size and code of the range is under a closed fold, «Όλα τα μεγέθη και οι κωδικοί».
+
+**The picture is one fixed frame.** A colour, a texture or a decor changes what it shows. A size or a thickness never
+does: no tile is drawn in proportion, at a scale or beside another. The former views (proportional, compare, enlarge)
+are gone. Choosing a decor shows it in the same frame, with a link to its page.
+
+**Decors and pieces are part of the page**, under «Ντεκόρ και τεμάχια», the only place that lists them. The page's
+second showrooms block and its links to the range and to the sizes are gone. The address of a selection is unchanged.
+
+This update governs where v2 (D-180) and the sections below differ.
+
 ## v2 (D-180): the redesign of pull request #103
 
 The owner merged GPT's v2 design of this family, pull request #103 (Florim SensiTerre), on 20 December 2026, and

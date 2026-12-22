@@ -17,7 +17,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** The revision of what the builder writes: a change to inc/frame-build.php that changes the data raises it (3: category assistance, D-123; 4: the v2 menu and footer, D-131; 5: the v2 home's slides and families, D-136). */
-const AFOIDELI_FRAME_ENGINE = 5;
+const AFOIDELI_FRAME_ENGINE = 6;
 
 /**
  * The prepared frame: { engine, fingerprint, built, langs: { el: {…}, en: {…} } }, or an empty array before the first

@@ -79,24 +79,10 @@
     });
   }
 
-  // The brand ribbon: it moves by CSS; the pause button holds it, and it stops while off screen.
+  // The brand ribbon: it moves by CSS, holds still under the pointer or the keyboard, and stops while off screen.
   function initBrands(section) {
     const ribbon = section.querySelector(".hv-ribbon");
-    const pause = section.querySelector(".hv-pause");
     if (ribbon === null) return;
-    const still = w.matchMedia("(prefers-reduced-motion: reduce)");
-    if (pause !== null) {
-      const sync = () => {
-        pause.hidden = still.matches;
-      };
-      sync();
-      still.addEventListener("change", sync);
-      pause.addEventListener("click", () => {
-        const paused = pause.getAttribute("aria-pressed") !== "true";
-        pause.setAttribute("aria-pressed", String(paused));
-        ribbon.classList.toggle("is-paused", paused);
-      });
-    }
     if ("IntersectionObserver" in w) {
       new IntersectionObserver((entries) => {
         for (const entry of entries) ribbon.classList.toggle("is-offscreen", !entry.isIntersecting);

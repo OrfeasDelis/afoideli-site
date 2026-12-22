@@ -28,7 +28,7 @@ $afoideli_san_names   = array(
 	'product'    => 'products',
 );
 $afoideli_san_main    = array();
-foreach ( array( 'line', 'finish', 'kind', 'mount' ) as $afoideli_san_key ) {
+foreach ( array( 'line', 'finish' ) as $afoideli_san_key ) {
 	if ( ! empty( $afoideli_san_offered[ $afoideli_san_key ] ) ) {
 		$afoideli_san_main[ $afoideli_san_key ] = $afoideli_san_l[ $afoideli_san_key ];
 	}
@@ -41,21 +41,14 @@ $afoideli_san_extra = ! empty( $afoideli_san_offered['maker'] ) || ! empty( $afo
 </ol></nav>
 <header class="tiles-head">
 	<h1 class="type-h1"><?php echo esc_html( $afoideli_san_m['name'] ); ?><?php if ( null !== $afoideli_san_sub ) : ?> <span><?php echo esc_html( $afoideli_san_sub['name'] ); ?></span><?php endif; ?></h1>
-	<?php if ( ! $afoideli_san_m['empty'] ) : ?>
-	<div class="tiles-sizes tiles-js" role="group" aria-label="<?php echo esc_attr( $afoideli_san_l['card_size'] ); ?>">
-		<button type="button" aria-label="<?php echo esc_attr( $afoideli_san_l['larger'] ); ?>" title="<?php echo esc_attr( $afoideli_san_l['larger'] ); ?>"></button>
-		<button type="button" aria-label="<?php echo esc_attr( $afoideli_san_l['smaller'] ); ?>" title="<?php echo esc_attr( $afoideli_san_l['smaller'] ); ?>"></button>
-		<span class="ad-sr" role="status"></span>
-	</div>
-	<?php endif; ?>
 </header>
-<div class="tiles-index">
-	<nav class="tiles-looks" aria-label="<?php echo esc_attr( $afoideli_san_m['name'] ); ?>">
-		<?php foreach ( $afoideli_san_m['links'] as $afoideli_san_link ) : ?>
-		<a class="type-caption" href="<?php echo esc_url( afoideli_url( $afoideli_san_link['path'] ) ); ?>"<?php echo $afoideli_san_link['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $afoideli_san_link['label'] ); ?></a>
-		<?php endforeach; ?>
-	</nav>
-</div>
+<?php if ( count( $afoideli_san_m['links'] ) > 1 ) : ?>
+<nav class="tiles-looks" aria-label="<?php echo esc_attr( $afoideli_san_m['name'] ); ?>">
+	<?php foreach ( $afoideli_san_m['links'] as $afoideli_san_link ) : ?>
+	<a href="<?php echo esc_url( afoideli_url( $afoideli_san_link['path'] ) ); ?>"<?php echo $afoideli_san_link['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $afoideli_san_link['label'] ); ?></a>
+	<?php endforeach; ?>
+</nav>
+<?php endif; ?>
 <?php if ( $afoideli_san_m['empty'] ) : ?>
 <section class="empty-range">
 	<h2 class="type-h3"><?php echo esc_html( afoideli_sanitary_none( $afoideli_san_m ) ); ?></h2>
@@ -66,10 +59,15 @@ $afoideli_san_extra = ! empty( $afoideli_san_offered['maker'] ) || ! empty( $afo
 <div class="tiles-tools tiles-js">
 	<div class="tiles-tabs" role="tablist" aria-label="<?php echo esc_attr( $afoideli_san_l['views'] ); ?>">
 	<?php foreach ( $afoideli_san_m['order'] as $afoideli_san_at => $afoideli_san_view ) : ?>
-		<button type="button" id="by-<?php echo esc_attr( $afoideli_san_names[ $afoideli_san_view ] ); ?>" role="tab" title="<?php echo esc_attr( 'en' === $afoideli_san_m['lang'] ? ( 'collection' === $afoideli_san_view ? 'Inspiration · Collections' : 'Products · Details' ) : ( 'collection' === $afoideli_san_view ? 'Έμπνευση · Συλλογές' : 'Προϊόντα · Λεπτομέρειες' ) ); ?>" aria-selected="<?php echo 0 === $afoideli_san_at ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $afoideli_san_names[ $afoideli_san_view ] ); ?>" tabindex="<?php echo 0 === $afoideli_san_at ? '0' : '-1'; ?>"><?php echo esc_html( $afoideli_san_l[ $afoideli_san_names[ $afoideli_san_view ] ] ); ?></button>
+		<button type="button" id="by-<?php echo esc_attr( $afoideli_san_names[ $afoideli_san_view ] ); ?>" role="tab" aria-selected="<?php echo 0 === $afoideli_san_at ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $afoideli_san_names[ $afoideli_san_view ] ); ?>" tabindex="<?php echo 0 === $afoideli_san_at ? '0' : '-1'; ?>"><?php echo esc_html( $afoideli_san_l[ $afoideli_san_names[ $afoideli_san_view ] ] ); ?></button>
 	<?php endforeach; ?>
 	</div>
-	<button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="advanced"><?php if ( $afoideli_san_extra ) : ?><span><?php echo esc_html( $afoideli_san_l['more'] ); ?></span><?php echo esc_html( mb_strtolower( $afoideli_san_l['filters'], 'UTF-8' ) ); ?><?php else : ?><?php echo esc_html( $afoideli_san_l['search'] ); ?><?php endif; ?><small data-filter-count></small></button>
+	<button type="button" class="ad-btn" id="filters" aria-expanded="false" aria-controls="advanced"><?php echo esc_html( $afoideli_san_extra ? $afoideli_san_l['filters'] : $afoideli_san_l['search'] ); ?><small data-filter-count></small></button>
+	<div class="tiles-sizes" role="group" aria-label="<?php echo esc_attr( $afoideli_san_l['card_size'] ); ?>">
+		<button type="button" aria-label="<?php echo esc_attr( $afoideli_san_l['larger'] ); ?>"></button>
+		<button type="button" aria-label="<?php echo esc_attr( $afoideli_san_l['smaller'] ); ?>"></button>
+		<span class="ad-sr" role="status"></span>
+	</div>
 </div>
 <div class="tiles-active" hidden>
 	<div class="ad-chiprow"></div>
@@ -97,26 +95,15 @@ $afoideli_san_extra = ! empty( $afoideli_san_offered['maker'] ) || ! empty( $afo
 			</div>
 		</div>
 		<?php endif; ?>
-		<label class="ad-field"><span class="ad-field__label"><?php echo esc_html( $afoideli_san_l['query'] ); ?></span><input id="query" type="search" class="ad-input" autocomplete="off"<?php echo '' !== $afoideli_san_m['example'] ? ' placeholder="' . esc_attr( $afoideli_san_m['example'] ) . '"' : ''; ?>></label>
+		<label class="ad-field"><span class="ad-field__label"><?php echo esc_html( $afoideli_san_l['query'] ); ?></span><input id="query" type="search" class="ad-input" autocomplete="off"></label>
 		<button type="button" class="ad-btn" data-apply><?php echo esc_html( $afoideli_san_l['apply'] ); ?></button>
 	</div>
 	<?php if ( array() !== $afoideli_san_main ) : ?>
 	<div class="filter-extra">
 		<?php foreach ( $afoideli_san_main as $afoideli_san_key => $afoideli_san_title ) : ?>
 		<div class="inline-group" data-key="<?php echo esc_attr( $afoideli_san_key ); ?>">
-			<button type="button" class="facet-toggle" id="fold-<?php echo esc_attr( $afoideli_san_key ); ?>" aria-expanded="false" aria-controls="options-<?php echo esc_attr( $afoideli_san_key ); ?>"><span><?php echo esc_html( $afoideli_san_title ); ?></span><?php
-			if ( 'finish' === $afoideli_san_key ) {
-				echo '<span class="swatches hint" aria-hidden="true">';
-				foreach ( $afoideli_san_m['hint'] as $afoideli_san_src ) {
-					afoideli_sanitary_tone( $afoideli_san_src, 32 );
-				}
-				echo '</span>';
-			}
-			?><small class="type-caption"></small></button>
+			<button type="button" class="facet-toggle" id="fold-<?php echo esc_attr( $afoideli_san_key ); ?>" aria-expanded="false" aria-controls="options-<?php echo esc_attr( $afoideli_san_key ); ?>"><span><?php echo esc_html( $afoideli_san_title ); ?></span><small class="type-caption"></small></button>
 			<div id="options-<?php echo esc_attr( $afoideli_san_key ); ?>" role="group" aria-labelledby="fold-<?php echo esc_attr( $afoideli_san_key ); ?>" hidden>
-				<?php if ( 'line' === $afoideli_san_key || 'finish' === $afoideli_san_key ) : ?>
-				<label class="ad-field"><span class="ad-field__label"><?php echo esc_html( $afoideli_san_l[ 'search_' . $afoideli_san_key ] ); ?></span><input type="search" class="ad-input" autocomplete="off"></label>
-				<?php endif; ?>
 				<div class="tiles-options"></div>
 				<p class="ad-caption none" hidden><?php echo esc_html( $afoideli_san_l['no_options'] ); ?></p>
 				<button type="button" class="ad-btn" data-done><?php echo esc_html( $afoideli_san_l['apply'] ); ?></button>
@@ -162,7 +149,7 @@ $afoideli_san_extra = ! empty( $afoideli_san_offered['maker'] ) || ! empty( $afo
 	</div>
 </dialog>
 <template id="choice"><label class="ad-check"><input type="checkbox"><span class="ad-check__text"></span><span class="ad-check__n"></span></label></template>
-<template id="sample"><span class="samples"><picture class="tone"><img width="32" height="32" alt="" loading="lazy"></picture></span></template>
+<template id="sample"><span class="ad-dot" aria-hidden="true"></span></template>
 <template id="maker"><p class="type-brand-label maker"></p></template>
 <template id="pending"><span class="ad-media__msg"><?php echo esc_html( $afoideli_san_l['pending'] ); ?></span></template>
 <template id="save"><button type="button" class="ad-savebtn site-savebtn" aria-label="<?php echo esc_attr( $afoideli_san_l['save'] ); ?>" aria-pressed="false"><?php echo $afoideli_san_plus; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button></template>

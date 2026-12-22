@@ -105,11 +105,11 @@ function afoideli_frame_word( $lang, $entry ) {
 
 /**
  * The menu (D-131): an accessible dialog drawn in the first HTML from the prepared data, as the merged design of #76
- * draws it. Two browse tabs, Category and Feel; the Category tab lists the featured categories that hold something,
- * each with its sub-category pages in a fold, then «More categories» with every other category (one that holds
- * nothing leads to its enquiry, D-120); the Feel tab lists the looks that hold a collection; the side holds the
- * navigation.json's side links and the saved list's button. Every destination is a plain link; core.js opens the
- * dialog, switches the tabs and closes it. Without script the footer carries the same destinations.
+ * draws it, in one list (D-211): the categories that hold something, in navigation.json's parts by place (floors and
+ * walls, bathroom, kitchen and outdoors), each with its sub-category pages in a fold; then the categories that hold
+ * nothing yet, each leading to its enquiry (D-120); the side holds navigation.json's side links and the saved list's
+ * button. Every destination is a plain link; core.js opens the dialog and closes it. Without script the footer carries
+ * the same destinations.
  *
  * @param string $lang "el" or "en".
  * @param array  $data The language's prepared data.
@@ -122,61 +122,56 @@ function afoideli_frame_menu_html( $lang, $data ) {
 	$menu     = is_array( $data['menu'] ?? null ) ? $data['menu'] : array();
 	$tabs     = is_array( $menu['tabs'] ?? null ) ? $menu['tabs'] : array();
 	$prefix   = 'en' === $lang ? '/en' : '';
-	$featured = (array) ( $data['featured'] ?? array() );
-	$main     = array();
+	$held     = array();
 	$more     = array();
 	foreach ( (array) ( $data['categories'] ?? array() ) as $category ) {
-		if ( ! empty( $category['holds'] ) && in_array( (string) $category['id'], $featured, true ) ) {
-			$main[ (string) $category['id'] ] = $category;
+		if ( ! empty( $category['holds'] ) ) {
+			$held[ (string) $category['id'] ] = $category;
 		} else {
 			$more[] = $category;
 		}
 	}
-	// The featured categories in navigation.json's order of them.
-	$ordered = array();
-	foreach ( $featured as $id ) {
-		if ( isset( $main[ $id ] ) ) {
-			$ordered[] = $main[ $id ];
+	// The parts, each with its categories that hold something; one no part names joins the last.
+	$groups = array();
+	foreach ( (array) ( $menu['groups'] ?? array() ) as $group ) {
+		$own = array_values( array_intersect_key( $held, array_flip( (array) ( $group['categories'] ?? array() ) ) ) );
+		usort( $own, static fn( $a, $b ) => array_search( (string) $a['id'], $group['categories'], true ) <=> array_search( (string) $b['id'], $group['categories'], true ) );
+		$held = array_diff_key( $held, array_flip( (array) ( $group['categories'] ?? array() ) ) );
+		if ( array() !== $own ) {
+			$groups[] = array( (string) $group['label'], $own );
 		}
 	}
-	$go   = afoideli_frame_icon( 'next' );
-	$rows = '';
-	foreach ( $ordered as $category ) {
-		$rows .= '<div class="fm-row"><a class="fm-cat" href="' . afoideli_frame_href( (string) $category['href'] ) . '"><span>' . afoideli_frame_text( (string) $category['label'] ) . '</span>' . $go . '</a>';
-		$subs  = (array) ( $category['subs'] ?? array() );
-		if ( array() !== $subs ) {
-			$rows .= '<details class="fm-sub"><summary aria-label="' . esc_attr( $w( 'tpl.tabs.defaultLabel' ) . ' · ' . (string) $category['label'] ) . '">' . afoideli_frame_icon( 'plus' ) . '</summary><ul>';
-			foreach ( $subs as $sub ) {
-				$rows .= '<li><a href="' . afoideli_frame_href( (string) $sub['href'] ) . '">' . afoideli_frame_text( (string) $sub['label'] ) . '</a></li>';
-			}
-			$rows .= '</ul></details>';
+	if ( array() !== $held ) {
+		if ( array() === $groups ) {
+			$groups[] = array( '', array() );
 		}
-		$rows .= '</div>';
+		$last                = count( $groups ) - 1;
+		$groups[ $last ][1] = array_merge( $groups[ $last ][1], array_values( $held ) );
+	}
+	$rows = '';
+	foreach ( $groups as $at => list( $label, $own ) ) {
+		$rows .= '<section class="fm-part"' . ( '' !== $label ? ' aria-labelledby="fm-part-' . $at . '"><h2 id="fm-part-' . $at . '">' . afoideli_frame_text( $label ) . '</h2>' : '>' );
+		foreach ( $own as $category ) {
+			$subs  = (array) ( $category['subs'] ?? array() );
+			$rows .= '<div class="fm-row"><a class="fm-cat" href="' . afoideli_frame_href( (string) $category['href'] ) . '"><span>' . afoideli_frame_text( (string) $category['label'] ) . '</span></a>';
+			if ( count( $subs ) > 1 ) {
+				$rows .= '<details class="fm-sub"><summary aria-label="' . esc_attr( $w( 'tpl.tabs.defaultLabel' ) . ' · ' . (string) $category['label'] ) . '">' . afoideli_frame_icon( 'plus' ) . '</summary><ul>';
+				foreach ( $subs as $sub ) {
+					$rows .= '<li><a href="' . afoideli_frame_href( (string) $sub['href'] ) . '">' . afoideli_frame_text( (string) ( $sub['short'] ?? $sub['label'] ) ) . '</a></li>';
+				}
+				$rows .= '</ul></details>';
+			}
+			$rows .= '</div>';
+		}
+		$rows .= '</section>';
 	}
 	if ( array() !== $more ) {
-		$rows .= '<details class="fm-more"><summary>' . afoideli_frame_text( afoideli_frame_word( $lang, $tabs['more'] ?? null ) ) . afoideli_frame_icon( 'plus' ) . '</summary><ul>';
+		$rows .= '<details class="fm-more"><summary>' . afoideli_frame_text( afoideli_frame_word( $lang, $tabs['request'] ?? null ) ) . afoideli_frame_icon( 'plus' ) . '</summary><ul>';
 		foreach ( $more as $category ) {
 			$label = (string) $category['label'];
-			if ( ! empty( $category['holds'] ) ) {
-				$rows .= '<li><a href="' . afoideli_frame_href( (string) $category['href'] ) . '">' . afoideli_frame_text( $label ) . '</a></li>';
-			} else {
-				$rows .= '<li><a href="' . afoideli_frame_href( $prefix . '/contact' ) . '?type=info&amp;category=' . rawurlencode( (string) $category['id'] ) . '#enquiry" aria-label="' . esc_attr( str_replace( '{label}', $label, $w( 'site.listing.askUs' ) ) ) . '">' . afoideli_frame_text( $label ) . '<small>' . afoideli_frame_text( $w( 'ds.contact' ) ) . '</small></a></li>';
-			}
+			$rows .= '<li><a href="' . afoideli_frame_href( $prefix . '/contact' ) . '?type=info&amp;category=' . rawurlencode( (string) $category['id'] ) . '#enquiry" aria-label="' . esc_attr( str_replace( '{label}', $label, $w( 'site.listing.askUs' ) ) ) . '">' . afoideli_frame_text( $label ) . '</a></li>';
 		}
 		$rows .= '</ul></details>';
-	}
-
-	$feel  = (array) ( $menu['feel'] ?? array() );
-	$media = function_exists( 'afoideli_family_media_base' ) ? afoideli_family_media_base() : afoideli_media_base();
-	$looks = '';
-	foreach ( $feel as $entry ) {
-		$picture = (string) ( $entry['picture'] ?? '' );
-		$img     = '';
-		if ( '' !== $picture && '' !== $media && str_starts_with( $picture, '/media/' ) ) {
-			// The 320 px width every store picture has (D-121), for a 34 px thumbnail at any density.
-			$img = '<img alt="" width="34" height="34" loading="lazy" decoding="async" src="' . esc_url( afoideli_picture_width_address( $media . $picture, 320 ) ) . '"/>';
-		}
-		$looks .= '<a class="fm-cat fm-look" href="' . afoideli_frame_href( (string) $entry['href'] ) . '">' . $img . '<span>' . afoideli_frame_text( (string) $entry['label'] ) . '</span>' . $go . '</a>';
 	}
 
 	$side = '';
@@ -195,18 +190,9 @@ function afoideli_frame_menu_html( $lang, $data ) {
 
 	$menu_word = $w( 'ds.menu' );
 	$other     = 'en' === $lang ? 'el' : 'en';
-	$tab       = static function ( $id, $label, $pressed ) {
-		return '<button type="button" id="fm-tab-' . $id . '" aria-controls="fm-panel-' . $id . '" aria-pressed="' . ( $pressed ? 'true' : 'false' ) . '">' . afoideli_frame_text( $label ) . '</button>';
-	};
-	$tabs_html = '' !== $looks
-		? '<div class="fm-tabs">' . $tab( 'category', afoideli_frame_word( $lang, $tabs['category'] ?? null ), true ) . $tab( 'feel', afoideli_frame_word( $lang, $tabs['feel'] ?? null ), false ) . '</div>'
-		: '';
 	return '<dialog id="menu-panel" class="fm" aria-label="' . esc_attr( $menu_word ) . '">'
 		. '<div class="fm-head"><span aria-hidden="true">' . afoideli_frame_text( $menu_word ) . '</span><button type="button" class="fm-x" data-close aria-label="' . esc_attr( $w( 'ds.close' ) ) . '">' . afoideli_frame_icon( 'close' ) . '</button></div>'
-		. '<div class="fm-layout"><nav class="fm-links" aria-label="' . esc_attr( $w( 'site.shell.menuLabel' ) ) . '">' . $tabs_html
-		. '<div class="fm-panel" id="fm-panel-category" role="group" aria-labelledby="fm-tab-category">' . $rows . '</div>'
-		. ( '' !== $looks ? '<div class="fm-panel" id="fm-panel-feel" role="group" aria-labelledby="fm-tab-feel" hidden>' . $looks . '</div>' : '' )
-		. '</nav><nav class="fm-side" aria-label="' . esc_attr( $w( 'site.shell.library' ) ) . '">' . $side . '</nav></div>'
+		. '<div class="fm-layout"><nav class="fm-links" aria-label="' . esc_attr( $w( 'site.shell.menuLabel' ) ) . '">' . $rows . '</nav><nav class="fm-side" aria-label="' . esc_attr( $w( 'site.shell.library' ) ) . '">' . $side . '</nav></div>'
 		. '<div class="fm-end"><a href="' . afoideli_frame_href( 'en' === $lang ? '/en' : '/' ) . '">' . afoideli_frame_text( $w( 'site.common.home' ) ) . '</a>'
 		. '<a class="fh-lang" lang="' . $other . '" hreflang="' . $other . '" aria-label="' . esc_attr( afoideli_frame_lang_name( $lang, $other ) ) . '" href="%%ALT:' . $other . '%%">' . afoideli_frame_text( $w( 'tpl.header.langCode' . ucfirst( $other ) ) ) . '</a></div>'
 		. '</dialog>';

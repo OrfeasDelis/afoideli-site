@@ -74,9 +74,6 @@ endforeach;
 		<h1 class="type-h1"><?php echo esc_html( $afoideli_ps_m['name'] ); ?></h1>
 		<div class="ps-credit">
 			<p class="type-brand-label ps-maker"><a class="ad-link" href="<?php echo esc_url( afoideli_url( $afoideli_ps_m['brand']['path'] ) ); ?>"><?php echo esc_html( $afoideli_ps_m['brand']['name'] ); ?></a><?php echo '' !== $afoideli_ps_m['type'] ? ' · ' . esc_html( $afoideli_ps_m['type'] ) : ''; ?></p>
-<?php if ( null !== $afoideli_ps_room ) : ?>
-			<a class="ad-arrowlink" href="#room"><?php echo esc_html( $afoideli_ps_l['room_jump'] ); ?></a>
-<?php endif; ?>
 		</div>
 	</div>
 
@@ -87,10 +84,6 @@ endforeach;
 				<span class="ps-piece" data-sizes="<?php echo esc_attr( $afoideli_ps_sizes['piece'] ); ?>">
 					<img src="<?php echo esc_url( $afoideli_ps_pic['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_ps_pic['url'], $afoideli_ps_pic['width'], $afoideli_ps_sizes['piece'], false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> alt="<?php echo esc_attr( $afoideli_ps_pic['alt'] ); ?>"<?php echo $afoideli_ps_pic['width'] > 0 ? ' width="' . esc_attr( (string) $afoideli_ps_pic['width'] ) . '" height="' . esc_attr( (string) $afoideli_ps_pic['height'] ) . '"' : ''; ?> decoding="async" fetchpriority="high">
 				</span>
-	<?php if ( null !== $afoideli_ps_m['guides'] ) : ?>
-				<span class="ps-measure ps-across type-caption ad-tech" aria-hidden="true"><?php echo esc_html( $afoideli_ps_m['guides']['across'] ); ?></span>
-				<span class="ps-measure ps-down type-caption ad-tech" aria-hidden="true"><?php echo esc_html( $afoideli_ps_m['guides']['down'] ); ?></span>
-	<?php endif; ?>
 				<span class="ps-expand"><span class="ad-sr"><?php echo esc_html( $afoideli_ps_l['enlarge'] ); ?></span><?php echo $afoideli_ps_icons['enlarge']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a fixed icon. ?></span>
 			</a>
 <?php else : ?>

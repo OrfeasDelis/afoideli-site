@@ -32,8 +32,25 @@
 .tcat-heading p { max-width: 46ch; margin-top: var(--space-3); text-wrap: pretty; }
 .tcat-heading a { text-decoration-line: underline; text-underline-offset: var(--space-1); text-decoration-thickness: var(--border-hairline); }
 .tcat-heading a:hover { color: var(--color-text-secondary); }
-.tcat-uses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
-.tcat-use, .tcat-views button {
+/* The uses are words on one line, as the sub-categories of the other category pages (D-212). */
+.tcat-uses { display: flex; gap: var(--space-5); overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: none; }
+.tcat-uses::-webkit-scrollbar { display: none; }
+.tcat-uses button {
+  flex: none;
+  min-height: var(--size-touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--t-lead);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tcat-uses button:is([aria-pressed=true], :hover) { text-decoration: underline; text-decoration-thickness: var(--border-hairline); text-underline-offset: .32em; }
+.tcat-uses button:focus-visible { outline-offset: calc(-1 * var(--border-strong)); }
+.tcat-views button {
   min-height: var(--size-touch);
   cursor: pointer;
   position: relative;
@@ -42,14 +59,6 @@
   border: none;
   transition: color var(--duration-fast) var(--easing-standard);
 }
-.tcat-use { display: grid; justify-items: center; gap: var(--space-2); }
-.tcat-use .ad-media { display: block; width: 100%; }
-.tcat-use .ad-media img { transition: transform var(--hover-scale-duration) var(--ease-image); }
-.tcat-use:hover img { transform: scale(var(--hover-scale)); }
-.tcat-use .tcat-label { font-size: var(--text-base); font-weight: var(--weight-medium); padding-bottom: var(--space-1); }
-.tcat-use:hover .tcat-label,
-.tcat-use[aria-pressed=true] .tcat-label { box-shadow: inset 0 calc(-1 * var(--border-strong)) var(--color-selected); }
-.tcat-use[aria-pressed=true] .ad-media { outline: var(--border-strong) solid var(--color-selected); outline-offset: calc(-1 * var(--border-strong)); }
 
 .tcat-tools, .tcat-views { display: flex; align-items: center; }
 .tcat-tools { border-bottom: var(--border-hairline) solid var(--color-border-subtle); justify-content: space-between; }
@@ -113,20 +122,12 @@
 .tcat .tcat-bottom { display: flex; gap: var(--space-4); justify-content: center; align-items: center; margin-top: var(--s-block); }
 .tcat .ad-media--empty .ad-media__msg { text-align: center; padding-inline: var(--space-1); }
 
-@media (max-width: 480px) {
-  .tcat-use .tcat-label { font-size: var(--label-size); }
-}
 @media (min-width: 761px) {
   .tcat-intro {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--gap);
-    align-items: center;
-    margin: var(--space-3) 0 var(--space-8);
+    gap: var(--space-3);
+    margin: var(--space-3) 0 var(--space-4);
   }
   .tcat-heading p { margin-top: var(--space-5); }
-  .tcat-uses { gap: var(--gap-tight); }
-  .tcat-use { gap: var(--space-3); }
-
   .tcat-views { gap: var(--space-8); }
   .tcat-views button { font-size: var(--t-card); gap: var(--space-2); }
   .tcat-panel { margin-top: var(--space-6); }
@@ -137,8 +138,6 @@
   .tcat .ad-card__desc { font-size: var(--text-base); color: var(--color-text-primary); }
 }
 @media (min-width: 1051px) {
-  .tcat-intro { margin-block: var(--space-3) var(--space-8); }
-  .tcat-uses { max-width: 38rem; justify-self: end; width: 100%; }
   .tcat #criteria { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-6); }
   .tcat #criteria fieldset { grid-column: auto; }
   .tcat .ad-facts { font-size: var(--text-base); }
@@ -173,10 +172,7 @@
 .tcat #tap-options button { margin-right: var(--space-3); }
 .tcat-options {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  max-height: min(34dvh, 18rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
   gap: var(--space-1) var(--space-6);
   padding: var(--space-1);
 }
@@ -188,4 +184,11 @@
 }
 .tcat-options .ad-check input { flex: none; }
 .tcat-options .ad-check:has(:checked) { font-weight: var(--weight-semibold); }
+.tcat-options .ad-dot { margin-right: var(--space-2); vertical-align: middle; }
+@media (min-width: 761px) { .tcat-options { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); } }
 .tcat-options small { margin-left: auto; color: var(--color-text-secondary); }
+
+/* D-211: a family keeps its dot, its words and its count on one row. */
+.tcat-options .ad-check small { flex: none; white-space: nowrap; }
+.tcat-options .ad-check > span:has(.ad-dot) { display: flex; align-items: center; min-width: 0; }
+@media (max-width: 760px) { .tcat-options { column-gap: var(--space-4); } }

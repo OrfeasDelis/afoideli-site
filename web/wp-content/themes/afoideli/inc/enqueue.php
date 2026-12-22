@@ -214,6 +214,10 @@ function afoideli_catalogue_style() {
 		if ( null !== $record && preg_match( '#^/(?:categories|collections|products)(?:/|$)#', $record['key'] ?? '' ) ) {
 			$sheets[] = 'legacy-catalogue';
 		}
+		// The shared look of the built collection and product pages, over their families' own sheets (D-208).
+		if ( null !== $record && ! empty( $record['family'] ) && preg_match( '#^/(?:collections|products)/#', $record['key'] ?? '' ) ) {
+			$sheets[] = 'editorial';
+		}
 		foreach ( $sheets as $name ) {
 			$file = 'assets/css/' . $name . '.css';
 			wp_enqueue_style( 'afoideli-' . $name, get_template_directory_uri() . '/' . $file, array( 'afoideli-catalogue' ), afoideli_asset_version( $file ) );

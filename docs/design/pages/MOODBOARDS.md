@@ -5,6 +5,11 @@ their own, compares them, and takes the exact products among them to the saved l
 proposal the owner merged (#76, `docs/design/proposals/frame/`: Moodboards, Layout and Material picker), on the data of
 the Moodboards index (`docs/moodboards.md`, D-140 to D-145). Lock: `docs/locks/moodboards.md` (draft).
 
+## Compacting (D-211)
+
+On a maker's page «Προσθήκη σε σύνθεση» is a round icon on the card's photograph, with the same words for a screen reader,
+in place of the text repeated under every card.
+
 ## Identity and status
 
 | Item | Entry |

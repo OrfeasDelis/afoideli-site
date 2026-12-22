@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-22 at 01:00 Athens time, on the branch `rules-without-contradictions`, by the session that wrote it: **the rules and this file were brought in line with each other** (D-210), after an audit the owner asked for; the details of this file moved to `docs/state/`, and `npm run site` is brought to `main`. No page, record or lock changed. Before it, the owner merged the five new collection templates with their locks (#117 to #127), the preview of `main` (#128) and three working rules (#130, D-209). Nothing is deployed. Checked: `npm run check`; `npm run site` once on Linux (`docs/runbook.md`). Not run: `npm run test:wp`, the pull request's preview, a browser, a phone, a host. Next: "Next three steps". Open beside it: #129, a shared look for the collection and product pages (D-208), a draft for his review. The owner closed #59 to #61, #102 and #122 unmerged on 22 December, so D-179 (his answers of 20 December on #98) is not in `docs/DECISIONS.md`. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-22, night Athens time, on the branch `compact-site-pass`, by the session that wrote it: **the site is compacted, for the owner's review** (D-211), in one pull request that also holds the shared look of #129 (D-208): merging it brings both. Tile collections are configured by choices beside one fixed picture, with the codes under a fold; tile products live in their collection only; the category filters offer general families; the menu goes by place; the bathroom furniture category is drawn from the records (`docs/locks/furniture-category.md`, a draft to pin after his merge). On his first remarks (D-212) the taps page offers its uses as words, and a tap collection and product name each finish in its maker's own words, in both languages. He approved the result on 22 December and asked for the pull request (#132) to be made final. Ran on one machine: `npm run check`, `npm run test:wp` on MariaDB (every suite), and every file of `tests/browser/` in Chrome without a window at 320 to 1440 px. Not run: a phone, Safari, Firefox, touch by finger, a screen reader, `tests/v2/`, `npm run test:wp` in one run after the last change to the tap and sanitary cards (their suites were run again, with the tap collection's and product's), a host. Next: his answer on the photographs and the preview; the mirrors page and the other categories with no built family are still the pack's; `npm run colours` after any new pictures. `main` was merged in at `6c72fa2`. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
@@ -35,7 +35,7 @@ on (D-210).
 
 ## In progress
 
-No lock is a draft. What is being built is in the open pull requests on GitHub, not here: look at them first.
+One lock is a draft: `furniture-category`, to pin after the owner merges `compact-site-pass` (D-211). What is being built is in the open pull requests on GitHub, not here: look at them first.
 
 - **v2 is on `main`** (#97). Work starts from `main`; `release/v2` is finished. Its rollback is in `docs/v1-archive.md`.
 - **Redesigned in v2 and locked:** the frame, home, brand pages, Moodboards, tile collection (D-181), tap collection
@@ -43,14 +43,15 @@ No lock is a draft. What is being built is in the open pull requests on GitHub, 
   radiator (D-202 to D-206).
 - **Locked, still with a v1 body in the v2 frame:** the tile product sheet, the tap product and category, and the
   sanitary category, collection and product.
-- **Not built:** the furniture and wall panel families and the rest of `docs/design/CATEGORIES_PLAN.md`; the pack or
+- **Built from the records, awaiting his merge:** the bathroom furniture category, on the sanitary template (D-211).
+- **Not built:** the furniture collection and product, the wall panel families and the rest of `docs/design/CATEGORIES_PLAN.md`; the pack or
   a plain post draws them.
 
 ### What the next session needs to know
 
 - **v2 in one paragraph.** The frame is drawn by `inc/frame.php` and `views/frame-*.php`, with the
-  style sheets its lock lists (`docs/locks/frame.json`); the menu's tabs, featured categories, feels and side links are `frame.menu` of
-  `content/site/navigation.json`; a collection's feel is its own collected look (D-131: marble 13, terracotta 4,
+  style sheets its lock lists (`docs/locks/frame.json`); the menu's parts by place and its side links are `frame.menu` of
+  `content/site/navigation.json` (D-211: no tabs, no feels); a collection's feel is its own collected look (D-131: marble 13, terracotta 4,
   wood 5, metal 4 of 180; the rest have none until a tone or material word is collected per finish). The home reads
   `home.worlds` and `home.families`. Moodboards is a derived index (`docs/moodboards.md`): `wp afd import` builds one
   entry per collection shown under a brand, `npm run moodboards:check` and `wp afd moodboards verify` fail on a
@@ -105,12 +106,12 @@ No lock is a draft. What is being built is in the open pull requests on GitHub, 
   the same rule, so the two must stay in step. While a new picture loads, `.tc-sample` has the class `is-loading`.
   The picture is lazy, so one changed while it is off the screen loads when it comes near.
 - **The tiles category v2 (D-185) speaks GET.** `q`, `maker`, `colour`, `surface`, `size` (a choice's own words,
-  resolved by `afoideli_tiles_resolve()` against the page's choices table), `view=products`, `choose`, `find`, `offset`.
+  resolved by `afoideli_tiles_resolve()` against the page's choices table; since D-211 the words of the general families), `choose`, `find`, `offset`.
   Every result, chooser and later page is printed by the server; `assets/js/tile-category.js` fetches the same addresses
   and takes `#filters`, `#totals` or a list's section. An exact code is a search key `{7|8|1|5|4|9}` written by the
-  mapping (version 3), so a name typed never meets part of a code; each card keeps its codes with their rows. A maker's
-  choice carries its brand id as its sample (the directory's links). The view and the columns are kept in
-  `sessionStorage` under `tiles.view` and `tiles.<list>.<width group>`. The listing route still answers the family's
+  mapping, so a name typed never meets part of a code; each card keeps its codes with their rows. A maker's
+  choice carries its brand id as its sample (the directory's links). The columns are kept in
+  `sessionStorage` under `tiles.<list>.<width group>`. The listing route still answers the family's
   cards; the page no longer loads `catalogue-listing.js`.
 - **An empty look is Not found** through WordPress's `request` filter (`afoideli_tiles_not_found()`), which drops what
   WordPress read from the address: otherwise Polylang sends the English address to the Greek term's.

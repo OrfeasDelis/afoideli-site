@@ -269,7 +269,7 @@ function afoideli_tp_finishes( $record, $collection, $lang ) {
 	$swatches = array();
 	foreach ( is_array( $collection['colours'] ?? null ) ? $collection['colours'] : array() as $colour ) {
 		if ( is_array( $colour ) && is_string( $colour['id'] ?? null ) ) {
-			$names[ $colour['id'] ]    = afoideli_family_text( $colour['name'] ?? '', $lang );
+			$names[ $colour['id'] ]    = afoideli_family_text( $colour['name'] ?? '', 'en' ); // The maker's own words (D-212).
 			$swatches[ $colour['id'] ] = afoideli_family_media( $colour['swatch'] ?? null );
 		}
 	}
@@ -282,7 +282,7 @@ function afoideli_tp_finishes( $record, $collection, $lang ) {
 		}
 		$id          = $finish['id'];
 		$seen[ $id ] = true;
-		$name        = '' !== ( $names[ $id ] ?? '' ) ? $names[ $id ] : afoideli_family_text( $finish['name'] ?? '', $lang );
+		$name        = '' !== ( $names[ $id ] ?? '' ) ? $names[ $id ] : afoideli_family_text( $finish['name'] ?? '', 'en' );
 		$image       = $finish['image'] ?? null;
 		$photo       = is_int( $image ) ? afoideli_family_picture( $gallery[ $image ] ?? null, $lang ) : null;
 		$swatch      = afoideli_family_media( $finish['swatch'] ?? null );
@@ -294,22 +294,7 @@ function afoideli_tp_finishes( $record, $collection, $lang ) {
 			'image'  => null !== $photo ? $image : null,
 			'photo'  => $photo,
 			'status' => in_array( $finish['status'] ?? 'documented', array( 'unavailable', 'unknown' ), true ) ? $finish['status'] : 'documented',
-			'mark'   => '',
 		);
-	}
-	$marks = array();
-	foreach ( $list as $finish ) {
-		$parts = preg_split( '/\s+/u', $finish['code'] );
-		if ( 3 !== count( $parts ) ) {
-			$marks = array();
-			break;
-		}
-		$marks[] = $parts[1];
-	}
-	if ( array() !== $marks && count( array_unique( $marks ) ) === count( $marks ) ) {
-		foreach ( $list as $index => $finish ) {
-			$list[ $index ]['mark'] = $marks[ $index ];
-		}
 	}
 	return $list;
 }

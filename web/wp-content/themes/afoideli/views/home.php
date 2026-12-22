@@ -118,7 +118,6 @@ if ( array() !== $afoideli_home['brands'] ) {
 	}
 	$afoideli_home_html .= '<section class="hv-section hv-brands" aria-labelledby="home-brands-title" data-afd="BrandLine" data-afd-i="0"><div class="hv-top">'
 		. '<h2 id="home-brands-title">' . $afoideli_home_t( $afoideli_home_w( 'site.common.brands' ) ) . '</h2><div class="hv-top__tools">'
-		. '<button type="button" class="hv-pause" aria-pressed="false" hidden><span class="sr-only">' . $afoideli_home_t( $afoideli_home_w( 'site.common.pause' ) ) . '</span></button>'
 		. '<a class="hv-link" href="' . afoideli_home_href( $afoideli_home['brandsPage'] ) . '">' . $afoideli_home_t( $afoideli_home_w( 'ds.allBrands' ) ) . '</a></div></div>'
 		. '<div class="hv-ribbon" style="--hv-brands:' . count( $afoideli_home['brands'] ) . '"><div class="hv-track">'
 		. '<ul class="hv-marks" id="home-brands-line">' . $afoideli_home_marks . '</ul>'

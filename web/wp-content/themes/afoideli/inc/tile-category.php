@@ -2,8 +2,9 @@
 /**
  * The tiles category page family, v2 (docs/design/pages/TILE_CATEGORY.md, "v2 (D-185)"): /categories/tiles/ and
  * /en/categories/tiles/, and one page for each look of the category that has a collection, /categories/tiles/<look>/,
- * drawn from the listing tables of the collections and products whose category is tiles. Every tile collection and
- * product the plugin holds is on it, and a look added to content/taxonomy/categories.json gets its page with its first
+ * drawn from the listing tables of the collections whose category is tiles. Every tile collection the plugin holds is
+ * on it. A decor, a mosaic or a trim is part of its collection: it is shown on the collection's page and has no list
+ * of its own (D-211). A look added to content/taxonomy/categories.json gets its page with its first
  * collection.
  *
  * How it joins the theme: on the shared base (inc/family.php, D-115). The base asks afoideli_tiles_route() for the
@@ -14,7 +15,7 @@
  * answers the rest.
  *
  * v2 speaks GET (D-185, 2): the query (`q`), the choices of each group by their words (`maker`, `colour`, `surface`,
- * `size`), the view (`view=products`) and the requested chooser (`choose`, `find`, `offset`) are read from the address,
+ * `size`) and the requested chooser (`choose`, `find`, `offset`) are read from the address,
  * resolved against the page's own lists of choices, and printed as HTML: every result, chooser and later page works
  * without script, and the script fetches the same addresses. The canonical keeps the path only. An exact article code
  * takes precedence over a name (D-185, 3).
@@ -54,14 +55,10 @@ function afoideli_tiles_labels( $lang ) {
 		'larger'         => 'Μεγαλύτερες κάρτες',
 		'smaller'        => 'Μικρότερες κάρτες',
 		'columns'        => 'Στήλες',
-		'views'          => 'Προβολή καταλόγου',
-		'views_help'     => 'Δείτε τα πλακάκια σε χώρους στις Συλλογές. Στα Προϊόντα θα βρείτε ντεκόρ, ψηφίδες και μεμονωμένα τεμάχια.',
 		'collections'    => 'Συλλογές',
-		'products'       => 'Προϊόντα',
 		'filters'        => 'Φίλτρα',
-		'query'          => 'Όνομα ή κωδικός',
+		'query'          => 'Αναζήτηση συλλογής',
 		'search'         => 'Αναζήτηση',
-		'search_options' => 'Αναζήτηση στις επιλογές',
 		'previous'       => 'Προηγούμενες',
 		'more_options'   => 'Επόμενες επιλογές',
 		'clear'          => 'Καθαρισμός',
@@ -71,11 +68,8 @@ function afoideli_tiles_labels( $lang ) {
 		'no_options'     => 'Δεν βρέθηκαν επιλογές.',
 		'empty'          => 'Δεν βρέθηκαν αποτελέσματα για αυτές τις επιλογές.',
 		'more_c'         => 'Περισσότερες συλλογές',
-		'more_p'         => 'Περισσότερα προϊόντα',
 		'of'             => 'από',
 		'from'           => 'από',
-		'products_one'   => '%d προϊόν',
-		'products_other' => '%d προϊόντα',
 		'coll_one'       => '%d συλλογή',
 		'coll_other'     => '%d συλλογές',
 		'makers_one'     => '%d εργοστάσιο',
@@ -86,13 +80,7 @@ function afoideli_tiles_labels( $lang ) {
 		'page'           => 'σελίδα %d',
 		'failed'         => 'Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.',
 		'retry'          => 'Ξανά',
-		'save'           => 'Προσθήκη στη λίστα επιλογών',
 		'brands'         => 'Εργοστάσια',
-		'board'          => 'Προσθήκη σε πίνακα',
-		'board_a'        => 'Πίνακας Α',
-		'board_b'        => 'Πίνακας Β',
-		'added'          => 'Προστέθηκε στον πίνακα',
-		'full'           => 'Ο πίνακας είναι γεμάτος.',
 		'business'       => 'Αφοί Δελή',
 	);
 	$en = array(
@@ -102,14 +90,10 @@ function afoideli_tiles_labels( $lang ) {
 		'larger'         => 'Larger cards',
 		'smaller'        => 'Smaller cards',
 		'columns'        => 'Columns',
-		'views'          => 'Catalogue view',
-		'views_help'     => 'Browse Collections to see tiles in rooms. Open Products for decors, mosaics and individual pieces.',
 		'collections'    => 'Collections',
-		'products'       => 'Products',
 		'filters'        => 'Filters',
-		'query'          => 'Name or code',
+		'query'          => 'Search collections',
 		'search'         => 'Search',
-		'search_options' => 'Search options',
 		'previous'       => 'Previous',
 		'more_options'   => 'More options',
 		'clear'          => 'Clear all',
@@ -119,11 +103,8 @@ function afoideli_tiles_labels( $lang ) {
 		'no_options'     => 'No options found.',
 		'empty'          => 'No results for this selection.',
 		'more_c'         => 'More collections',
-		'more_p'         => 'More products',
 		'of'             => 'of',
 		'from'           => 'from',
-		'products_one'   => '%d product',
-		'products_other' => '%d products',
 		'coll_one'       => '%d collection',
 		'coll_other'     => '%d collections',
 		'makers_one'     => '%d brand',
@@ -134,13 +115,7 @@ function afoideli_tiles_labels( $lang ) {
 		'page'           => 'page %d',
 		'failed'         => 'Could not load results. Please try again.',
 		'retry'          => 'Retry',
-		'save'           => 'Add to shortlist',
 		'brands'         => 'Brands',
-		'board'          => 'Add to board',
-		'board_a'        => 'Board A',
-		'board_b'        => 'Board B',
-		'added'          => 'Added to board',
-		'full'           => 'This board is full.',
 		'business'       => 'Afoi Deli',
 	);
 	$labels = 'en' === $lang ? $en : $el;
@@ -151,7 +126,6 @@ function afoideli_tiles_labels( $lang ) {
 		$labels[ $facet ] = (string) ( $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ] ?? $facet );
 	}
 	// The site's own words where the theme already has them.
-	$labels['save']    = afoideli_word( $lang, 'ds.save', $labels['save'] );
 	$labels['pending'] = afoideli_word( $lang, 'ds.imagePending', $labels['pending'] );
 	return $labels;
 }
@@ -184,8 +158,8 @@ function afoideli_tiles_looks( $category ) {
 
 /**
  * The page a request asks for, or null: the plugin is active and its listing tables hold the family in the request's
- * language; the path is /categories/tiles or /categories/tiles/<look>, alone or followed by a page of one of its two
- * sequences (…/page/<n> for the collections, …/products/page/<n> for the products, n from 2); the category (and the
+ * language; the path is /categories/tiles or /categories/tiles/<look>, alone or followed by a later page, …/page/<n>,
+ * n from 2; the category (and the
  * look) has a term in the language; the page holds at least one collection (a look without one gets no page); and the
  * page of the sequence exists for the address's selection (D-185: a later page past the end of a filtered list is Not
  * found).
@@ -199,18 +173,18 @@ function afoideli_tiles_route( $request ) {
 		return null;
 	}
 	$slug = '[a-z0-9]+(?:-[a-z0-9]+)*';
-	if ( ! preg_match( '#^/categories/' . AFOIDELI_TILES_CATEGORY . '(?:/(?!(?:page|products|collections)(?:/|$))(' . $slug . '))?(?:/(products))?(?:/page/([1-9][0-9]{0,4}))?$#', (string) $request['key'], $match ) ) {
+	if ( ! preg_match( '#^/categories/' . AFOIDELI_TILES_CATEGORY . '(?:/(?!(?:page|products|collections)(?:/|$))(' . $slug . '))?(?:/page/([1-9][0-9]{0,4}))?$#', (string) $request['key'], $match ) ) {
 		return null;
 	}
 	$lang = (string) $request['lang'];
 	$look = isset( $match[1] ) && '' !== $match[1] ? $match[1] : null;
-	$view = isset( $match[2] ) && '' !== $match[2] ? 'product' : 'collection';
-	$page = isset( $match[3] ) && '' !== $match[3] ? (int) $match[3] : 1;
+	$view = 'collection';
+	$page = isset( $match[2] ) && '' !== $match[2] ? (int) $match[2] : 1;
 	// The first page of a sequence has one address, the page's own.
-	if ( ( isset( $match[3] ) && 1 === $page ) || ( 'product' === $view && ! isset( $match[3] ) ) ) {
+	if ( isset( $match[2] ) && 1 === $page ) {
 		return null;
 	}
-	$key = $lang . ':' . ( $look ?? '' ) . ':' . $view . ':' . $page;
+	$key = $lang . ':' . ( $look ?? '' ) . ':' . $page;
 	if ( array_key_exists( $key, $hits ) ) {
 		return $hits[ $key ];
 	}
@@ -269,17 +243,29 @@ afoideli_family_register(
 	)
 );
 
+/**
+ * The tiles category had a second list, of its products, until D-211: an address of it leads to the collections.
+ */
+function afoideli_tiles_old_products() {
+	$request = afoideli_current_request();
+	if ( is_array( $request ) && preg_match( '#^(/categories/' . AFOIDELI_TILES_CATEGORY . '(?:/(?!products(?:/|$))[a-z0-9-]+)?)/products(?:/page/[0-9]+)?$#', (string) ( $request['key'] ?? '' ), $match ) ) {
+		wp_safe_redirect( afoideli_url( ( 'en' === ( $request['lang'] ?? '' ) ? '/en' : '' ) . $match[1] ), 301, 'Afoi Deli' );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'afoideli_tiles_old_products', 1 );
+
 // ------------------------------------------------------------------------------------------------- the address
 
 /**
  * What the address asks of the page (D-185, 2): the text typed, the choices of each group by their words, resolved to
- * the page's own choices (words the page does not hold, or a group it does not offer, are ignored), the view, and the
+ * the page's own choices (words the page does not hold, or a group it does not offer, are ignored), and the
  * requested chooser. Whether the text is an exact article code is decided here: a code any card of the page prints
  * whole is one, and it then takes precedence over a name (D-185, 3). The totals are the selection's.
  *
  * @param array  $list afoideli_listing_list().
  * @param string $lang "el" or "en".
- * @return array{q: string, term: string, exact: string, words: array, filters: array, applied: int, view: string, choose: string, find: string, offset: int, totals: array}
+ * @return array{q: string, term: string, exact: string, words: array, filters: array, applied: int, choose: string, find: string, offset: int, totals: array}
  */
 function afoideli_tiles_state( $list, $lang ) {
 	static $states = array();
@@ -287,7 +273,7 @@ function afoideli_tiles_state( $list, $lang ) {
 		return $states[ $list['id'] ];
 	}
 	$definition = afoideli_family_definition( AFOIDELI_TILES_FAMILY );
-	$asked      = afoideli_family_query( array_merge( array( 'q', 'view', 'choose', 'find', 'offset' ), AFOIDELI_TILES_FACETS ), false );
+	$asked      = afoideli_family_query( array_merge( array( 'q', 'choose', 'find', 'offset' ), AFOIDELI_TILES_FACETS ), false );
 	$q          = trim( mb_substr( (string) ( $asked['q'][0] ?? '' ), 0, 120, 'UTF-8' ) );
 
 	// The choices, by their words.
@@ -327,10 +313,6 @@ function afoideli_tiles_state( $list, $lang ) {
 	}
 	$totals = afoideli_listing_totals( $definition, $list, $filters, $term );
 
-	$scope = (int) ( $list['totals']['product'] ?? 0 );
-	$want  = (string) ( $asked['view'][0] ?? '' );
-	$view  = $scope > 0 && ( ( 'products' === $want && ( '' === $q || $totals['product'] > 0 ) ) || ( 0 === $totals['collection'] && $totals['product'] > 0 ) ) ? 'product' : 'collection';
-
 	$choose = (string) ( $asked['choose'][0] ?? '' );
 	$choose = in_array( $choose, AFOIDELI_TILES_FACETS, true ) && ! empty( $list['offered'][ $choose ] ) ? $choose : '';
 
@@ -341,7 +323,6 @@ function afoideli_tiles_state( $list, $lang ) {
 		'words'   => $words,
 		'filters' => $filters,
 		'applied' => array_sum( array_map( 'count', $words ) ) + ( '' !== $q ? 1 : 0 ),
-		'view'    => $view,
 		'choose'  => $choose,
 		'find'    => mb_substr( trim( (string) ( $asked['find'][0] ?? '' ) ), 0, 80, 'UTF-8' ),
 		'offset'  => max( 0, min( 100000, (int) ( $asked['offset'][0] ?? 0 ) ) ),
@@ -387,19 +368,16 @@ function afoideli_tiles_resolve( $definition, $list, $facet, $text ) {
 }
 
 /**
- * The query of an address that keeps the page's selection, in the proposal's order (view, q, the groups), with some
+ * The query of an address that keeps the page's selection, in the proposal's order (q, the groups), with some
  * keys added or left out.
  *
  * @param array $state afoideli_tiles_state().
  * @param array $with  Extra key → value pairs, appended in order.
- * @param array $skip  Keys to leave out ("view", "q", or "<group>=<words>" for one choice).
+ * @param array $skip  Keys to leave out ("q", or "<group>=<words>" for one choice).
  * @return string The query, without "?"; "" for none.
  */
 function afoideli_tiles_query( $state, $with = array(), $skip = array() ) {
 	$pairs = array();
-	if ( 'product' === $state['view'] && ! in_array( 'view', $skip, true ) ) {
-		$pairs[] = array( 'view', 'products' );
-	}
 	if ( '' !== $state['q'] && ! in_array( 'q', $skip, true ) ) {
 		$pairs[] = array( 'q', $state['q'] );
 	}
@@ -482,78 +460,25 @@ function afoideli_tiles_card_terms( $name, $line, $lang ) {
 }
 
 /**
- * Some cards of the listing tables made ready to print: each with its address, its picture, its words and, for a
- * product, the finish its picture shows (for «Add to board»).
+ * Some cards of the listing tables made ready to print: each with its address, its picture and its words. An exact code
+ * (D-185, 3) that is one of the collection's own rows is named on the card («Sabbia · Grana · 60x120 cm · 781549») and
+ * the card links to it, `?col=&sur=&cod=#sizes`; the code of a decor finds its collection's card as it is.
  *
- * - An exact code (D-185, 3): the card shows the row the code names («Sabbia · Grana · 60x120 cm · 781549») and links to
- *   it: a collection's `?col=&sur=&cod=#sizes`, a product's `?cod=#sheet`, with that finish's own photograph where the
- *   record has one.
- * - Exactly one colour chosen (the v1 rule, D-103): a product whose finishes have photographs shows the first one of
- *   that colour the chosen surfaces and sizes allow; the address names an article (?cod=) only where exactly one row is
- *   left.
- *
- * @param array  $cards   Cards of afoideli_listing_slice().
- * @param string $kind    "collection" or "product".
- * @param string $lang    "el" or "en".
- * @param array  $filters The chosen ids by group; empty on a page as first sent.
- * @param array  $list    afoideli_listing_list() of the page.
- * @param string $exact   afoideli_ltiles_code_key() of an exact code, or "".
+ * @param array  $cards Cards of afoideli_listing_slice().
+ * @param string $lang  "el" or "en".
+ * @param string $exact afoideli_ltiles_code_key() of an exact code, or "".
  * @return array
  */
-function afoideli_tiles_dress( $cards, $kind, $lang, $filters, $list, $exact = '' ) {
+function afoideli_tiles_dress( $cards, $lang, $exact = '' ) {
 	$prefix = 'en' === $lang ? '/en' : '';
-	$tone   = '' === $exact && 1 === count( $filters['colour'] ?? array() ) ? (int) $filters['colour'][0] : 0;
-	$chosen = array();
-	$words  = array();
-	if ( 'product' === $kind && 0 !== $tone ) {
-		$surfaces = array_flip( $filters['surface'] ?? array() );
-		$sizes    = array_flip( $filters['size'] ?? array() );
-		$wanted   = array();
-		foreach ( $cards as $at => $card ) {
-			if ( empty( $card['photos'] ) || '' === $card['picture']['src'] ) {
-				continue;
-			}
-			$options = array();
-			foreach ( $card['photos'] as $photo ) {
-				if ( (int) $photo[0] === $tone && ( ! $photo[3] || array() === $surfaces || isset( $surfaces[ (int) $photo[3] ] ) ) && ( ! $photo[4] || array() === $sizes || isset( $sizes[ (int) $photo[4] ] ) ) ) {
-					$options[] = $photo;
-				}
-			}
-			$shown = null;
-			foreach ( $options as $photo ) {
-				if ( is_string( $photo[1] ) && '' !== $photo[1] ) {
-					$shown = $photo;
-					break;
-				}
-			}
-			$chosen[ $at ] = array( $options, $shown );
-			if ( null !== $shown && $shown[3] && ! empty( $list['offered']['surface'] ) ) {
-				$wanted[ (int) $shown[3] ] = true;
-			}
-		}
-		$definition = afoideli_family_definition( AFOIDELI_TILES_FAMILY );
-		if ( null !== $definition ) {
-			$ask = array( 'colour' => array( $tone ) );
-			$own = array_values( array_unique( array_merge( array_keys( $wanted ), $filters['surface'] ?? array() ) ) );
-			if ( array() !== $own ) {
-				$ask['surface'] = $own;
-			}
-			if ( ! empty( $filters['size'] ) ) {
-				$ask['size'] = $filters['size'];
-			}
-			$words = afoideli_listing_choice_words( $definition, $list, $ask );
-		}
-	}
 	foreach ( $cards as $at => $card ) {
-		$card['kind']           = $kind;
-		$card['path']           = $prefix . ( 'product' === $kind ? '/products/' : '/collections/' ) . $card['slug'];
+		$card['path']           = $prefix . '/collections/' . $card['slug'];
 		$card['clean']          = $card['path'];
 		$card['picture']['url'] = afoideli_family_media( $card['picture']['src'] );
+		$card['brand']['path']  = $prefix . '/brands/' . $card['brand']['id'];
 		$card['code']           = '';
-		$card['tone']           = '';
-		$card['finish']         = 'product' === $kind ? (string) ( $card['finish'] ?? '' ) : '';
 		$row                    = '' !== $exact ? ( $card['codes'][ $exact ] ?? null ) : null;
-		if ( 'collection' === $kind && is_array( $row ) ) {
+		if ( is_array( $row ) ) {
 			$query = array_filter(
 				array(
 					'col' => $row[0],
@@ -564,110 +489,11 @@ function afoideli_tiles_dress( $cards, $kind, $lang, $filters, $list, $exact = '
 			);
 			$card['path'] .= '?' . implode( '&', array_map( static fn( $k, $v ) => $k . '=' . rawurlencode( $v ), array_keys( $query ), $query ) ) . '#sizes';
 			$card['code']  = implode( ' · ', array_filter( array( $row[2], $row[3], $row[4], $row[5] ), 'strlen' ) );
-		} elseif ( 'product' === $kind && is_array( $row ) ) {
-			$card['path']  .= '?cod=' . rawurlencode( $row[6] ) . '#sheet';
-			$card['code']   = implode( ' · ', array_filter( array( $row[1], $row[2], $row[6] ), 'strlen' ) );
-			$card['finish'] = $row[0];
-			$card['tone']   = $row[1];
-			$card['type']   = implode( ' · ', array_filter( array( (string) ( $card['piece'] ?? '' ), $row[3], $row[4] ), 'strlen' ) );
-			if ( '' !== $row[5] && '' !== $card['picture']['src'] ) {
-				$card['picture'] = array(
-					'src'      => $row[5],
-					'url'      => afoideli_family_media( $row[5] ),
-					'width'    => 0,
-					'height'   => 0,
-					'alt'      => implode( ' · ', array_filter( array( $card['name'], $row[1], $row[2] ), 'strlen' ) ),
-					'position' => '',
-					'finish'   => true,
-				);
-			} elseif ( ! empty( $card['photos'] ) ) {
-				// Other finishes have photographs of their own; this one has none.
-				$card['picture']['url'] = '';
-				$card['finish']         = '';
-			}
 		}
-		if ( 'product' === $kind && 0 !== $tone && ! is_array( $row ) ) {
-			// One colour chosen (the proposal's rule): the card names the article of the colour in the chosen surfaces
-			// and sizes where exactly one is left, with that row's size and thickness.
-			$rows = afoideli_tiles_rows_of( $card['codes'] ?? array(), $words, $filters, $tone, $lang );
-			if ( 1 === count( array_unique( array_column( $rows, 6 ) ) ) ) {
-				$one          = $rows[0];
-				$card['code'] = implode( ' · ', array_filter( array( $one[1], $one[2], $one[6] ), 'strlen' ) );
-				$card['type'] = implode( ' · ', array_filter( array( (string) ( $card['piece'] ?? '' ), $one[3], $one[4] ), 'strlen' ) );
-				$card['path'] .= '?cod=' . rawurlencode( $one[6] ) . '#sheet';
-				$card['finish'] = '' !== $card['finish'] ? $card['finish'] : $one[0];
-				$card['tone']   = $one[1];
-			}
-		}
-		if ( ! is_array( $row ) && isset( $chosen[ $at ] ) ) {
-			list( , $shown ) = $chosen[ $at ];
-			if ( null === $shown ) {
-				// This model has photographs of other finishes only.
-				$card['picture']['url'] = '';
-				$card['finish']         = '';
-			} else {
-				$card['picture']['url'] = afoideli_family_media( $shown[1] );
-				$card['picture']['alt'] = implode( ' · ', array_filter( array( $card['name'], $words['colour'][ $tone ] ?? '', $shown[3] ? ( $words['surface'][ (int) $shown[3] ] ?? '' ) : '' ), 'strlen' ) );
-				// The photograph of a finish is not the card picture's file: its size is not the card's.
-				$card['picture']['width']    = 0;
-				$card['picture']['height']   = 0;
-				$card['picture']['position'] = '';
-				$card['picture']['finish']   = true;
-				$card['finish']              = (string) ( $shown[5] ?? '' );
-				$card['tone']                = (string) ( $words['colour'][ $tone ] ?? '' );
-			}
-		}
-		if ( 'product' === $kind ) {
-			list( $card['name'], $card['type'] ) = afoideli_tiles_card_terms( $card['name'], $card['type'], $lang );
-			$card['collection'] = str_starts_with( (string) $card['line'], $card['brand']['name'] . ' · ' ) ? substr( (string) $card['line'], strlen( $card['brand']['name'] . ' · ' ) ) : '';
-		}
-		$card['brand']['path'] = $prefix . '/brands/' . $card['brand']['id'];
-		unset( $card['photos'], $card['codes'] );
+		unset( $card['codes'] );
 		$cards[ $at ] = $card;
 	}
 	return $cards;
-}
-
-/**
- * The articles of a product card that a single chosen colour leaves, with the chosen surfaces and sizes: the rows of the
- * card's codes (afoideli_ltiles_product_codes()) whose colour, surface and size are those words. Compared as the page's
- * choices compare them (case and spaces aside; a size by its choice's key).
- *
- * @param array  $codes   The card's codes.
- * @param array  $words   afoideli_listing_choice_words() of the chosen colour, surfaces and sizes.
- * @param array  $filters The chosen ids by group.
- * @param int    $tone    The chosen colour's id.
- * @param string $lang    "el" or "en".
- * @return array<int, array> The rows, in the record's order.
- */
-function afoideli_tiles_rows_of( $codes, $words, $filters, $tone, $lang ) {
-	$colour   = afoideli_listing_value_key( (string) ( $words['colour'][ $tone ] ?? '' ) );
-	$surfaces = array();
-	foreach ( $filters['surface'] ?? array() as $id ) {
-		$surfaces[ afoideli_listing_value_key( (string) ( $words['surface'][ $id ] ?? '' ) ) ] = true;
-	}
-	$sizes = array();
-	foreach ( $filters['size'] ?? array() as $id ) {
-		$size = afoideli_ltiles_size( (string) ( $words['size'][ $id ] ?? '' ), $lang );
-		if ( null !== $size ) {
-			$sizes[ $size[0] ] = true;
-		}
-	}
-	$rows = array();
-	foreach ( $codes as $row ) {
-		if ( '' === $colour || afoideli_listing_value_key( (string) $row[1] ) !== $colour ) {
-			continue;
-		}
-		if ( array() !== $surfaces && ! isset( $surfaces[ afoideli_listing_value_key( (string) $row[2] ) ] ) ) {
-			continue;
-		}
-		$size = afoideli_ltiles_size( (string) $row[3], $lang );
-		if ( array() !== $sizes && ( null === $size || ! isset( $sizes[ $size[0] ] ) ) ) {
-			continue;
-		}
-		$rows[] = $row;
-	}
-	return $rows;
 }
 
 /**
@@ -696,19 +522,15 @@ function afoideli_tiles_print_cards( $cards, $labels, $eager = false ) {
  */
 function afoideli_tiles_cards_html( $html, $cards, $args ) {
 	unset( $html );
-	$list = afoideli_listing_list( AFOIDELI_TILES_FAMILY, (string) $args['lang'], (string) $args['sub'] );
-	if ( null === $list ) {
-		return '';
-	}
 	ob_start();
-	afoideli_tiles_print_cards( afoideli_tiles_dress( $cards, (string) $args['kind'], (string) $args['lang'], (array) $args['filters'], $list ), afoideli_tiles_labels( (string) $args['lang'] ) );
+	afoideli_tiles_print_cards( afoideli_tiles_dress( $cards, (string) $args['lang'] ), afoideli_tiles_labels( (string) $args['lang'] ) );
 	return (string) ob_get_clean();
 }
 
 /**
  * The requested chooser (D-185; the notes' §2.4 and §2.7): the group's choices the rest of the selection leaves
- * possible (and the chosen ones), narrowed by the words typed over them, 48 at a time, each with the number of distinct
- * cards of both lists it keeps and a colour's sample. Bounded: one page of choices and one count of those choices.
+ * possible (and the chosen ones), narrowed by the words of the address, 48 at a time, each with the number of
+ * collections it keeps and a colour family's dot. Bounded: one page of choices and one count of those choices.
  *
  * @param array $definition The family's definition.
  * @param array $list       afoideli_listing_list().
@@ -740,7 +562,7 @@ function afoideli_tiles_chooser( $definition, $list, $state ) {
 			'text'    => $choice['text'],
 			'n'       => $counts[ (int) $choice['id'] ] ?? 0,
 			'checked' => isset( $chosen[ (int) $choice['id'] ] ),
-			'sample'  => 'colour' === $facet && '' !== (string) $choice['sample'] ? afoideli_family_media( (string) $choice['sample'] ) : '',
+			'dot'     => 'colour' === $facet ? (string) $choice['sample'] : '',
 		);
 	}
 	return array(
@@ -771,33 +593,20 @@ function afoideli_tiles_model( $hit, $lang ) {
 	$path       = null === $look ? $base : $base . '/' . $look['id'];
 	$batch      = afoideli_family_batch( AFOIDELI_TILES_FAMILY );
 	$later      = (int) $hit['number'] > 1;
-	// On a later page the address names the view; on the first the selection does.
-	$active = $later ? $hit['view'] : $state['view'];
-	$scope  = array(
-		'collection' => (int) ( $list['totals']['collection'] ?? 0 ),
-		'product'    => (int) ( $list['totals']['product'] ?? 0 ),
-	);
-	$filtered = $state['applied'] > 0;
+	$scope      = (int) ( $list['totals']['collection'] ?? 0 );
+	$filtered   = $state['applied'] > 0;
 
-	// The two lists: a later page holds only the list its address names.
-	$views = array();
-	foreach ( array( 'collection', 'product' ) as $view ) {
-		if ( ( $later && $view !== $hit['view'] ) || ( 'product' === $view && 0 === $scope['product'] ) ) {
-			continue;
-		}
-		$number = $later ? (int) $hit['number'] : 1;
-		$offset = ( $number - 1 ) * $batch;
-		$total  = (int) $state['totals'][ $view ];
-		$cards  = $total > $offset ? afoideli_listing_slice( $definition, $list, $view, $offset, $batch, $state['filters'], $state['term'] ) : array();
-		$next   = $offset + count( $cards ) < $total ? afoideli_tiles_at( afoideli_family_sequence_path( $path, $view, $number + 1 ), afoideli_tiles_query( $state, array(), array( 'view' ) ) ) : '';
-		$views[ $view ] = array(
-			'cards'  => afoideli_tiles_dress( $cards, $view, $lang, $state['filters'], $list, $state['exact'] ),
-			'total'  => $total,
-			'offset' => $offset,
-			'number' => $number,
-			'next'   => $next,
-		);
-	}
+	$number = $later ? (int) $hit['number'] : 1;
+	$offset = ( $number - 1 ) * $batch;
+	$total  = (int) $state['totals']['collection'];
+	$cards  = $total > $offset ? afoideli_listing_slice( $definition, $list, 'collection', $offset, $batch, $state['filters'], $state['term'] ) : array();
+	$shown  = array(
+		'cards'  => afoideli_tiles_dress( $cards, $lang, $state['exact'] ),
+		'total'  => $total,
+		'offset' => $offset,
+		'number' => $number,
+		'next'   => $offset + count( $cards ) < $total ? afoideli_tiles_at( afoideli_family_sequence_path( $path, 'collection', $number + 1 ), afoideli_tiles_query( $state ) ) : '',
+	);
 
 	// The line of looks: All, then each look that has a collection in this language, in the tree's order.
 	$subs  = afoideli_listing_subs( AFOIDELI_TILES_FAMILY, $lang );
@@ -855,11 +664,6 @@ function afoideli_tiles_model( $hit, $lang ) {
 	}
 
 	$status = afoideli_family_count( $labels, 'coll', (int) $state['totals']['collection'] );
-	if ( $scope['product'] > 0 ) {
-		$status .= ' · ' . afoideli_family_count( $labels, 'products', (int) $state['totals']['product'] );
-	}
-
-	$first = $views['collection']['cards'][0] ?? null;
 	return array(
 		'lang'     => $lang,
 		'langs'    => $hit['langs'],
@@ -872,7 +676,6 @@ function afoideli_tiles_model( $hit, $lang ) {
 		'base'     => $base,
 		'path'     => $path,
 		'view'     => $hit['view'],
-		'active'   => $active,
 		'number'   => (int) $hit['number'],
 		'here'     => afoideli_family_sequence_path( $path, $hit['view'], (int) $hit['number'] ),
 		'other'    => $hit['other'],
@@ -883,19 +686,17 @@ function afoideli_tiles_model( $hit, $lang ) {
 		'trail'    => afoideli_word( $lang, 'site.shell.breadcrumb', 'en' === $lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ),
 		'looks'    => $looks,
 		'scope'    => $scope,
-		'views'    => $views,
+		'shown'    => $shown,
 		'state'    => $state,
 		'filtered' => $filtered,
 		'applied'  => $applied,
 		'status'   => $status,
-		'clean'    => afoideli_tiles_at( $path, 'product' === $active ? 'view=products' : '', '#results' ),
+		'clean'    => afoideli_tiles_at( $path, '', '#results' ),
 		'offered'  => array_values( array_filter( AFOIDELI_TILES_FACETS, static fn( $facet ) => ! empty( $list['offered'][ $facet ] ) ) ),
 		'chooser'  => afoideli_tiles_chooser( $definition, $list, $state ),
 		'makers'   => $makers,
 		'batch'    => $batch,
-		'first'    => $first,
 		'assist'   => afoideli_family_assist( $lang ),
-		'boards'   => $prefix . '/moodboards',
 	);
 }
 
@@ -925,7 +726,7 @@ function afoideli_tiles_heading( $model ) {
 }
 
 /**
- * The scope's sentence for screen readers (D-185): «148 συλλογές και 357 προϊόντα από 6 εργοστάσια.», the unfiltered
+ * The scope's sentence for screen readers (D-185): «148 συλλογές από 6 εργοστάσια.», the unfiltered
  * counts of the page, whatever the selection.
  *
  * @param array $model afoideli_tiles_model().
@@ -933,16 +734,12 @@ function afoideli_tiles_heading( $model ) {
  */
 function afoideli_tiles_scope_sentence( $model ) {
 	$labels = $model['labels'];
-	$counts = array( afoideli_family_count( $labels, 'coll', $model['scope']['collection'] ) );
-	if ( $model['scope']['product'] > 0 ) {
-		$counts[] = afoideli_family_count( $labels, 'products', $model['scope']['product'] );
-	}
-	return afoideli_family_series( $counts, $labels['and'] ) . ' ' . $labels['from'] . ' ' . afoideli_family_count( $labels, 'makers', count( $model['makers'] ) ) . '.';
+	return afoideli_family_count( $labels, 'coll', $model['scope'] ) . ' ' . $labels['from'] . ' ' . afoideli_family_count( $labels, 'makers', count( $model['makers'] ) ) . '.';
 }
 
 /**
- * The page's description, from what the page holds: its heading, the counts of its two lists and its makers. «Πλακάκια:
- * 148 συλλογές και 357 προϊόντα των Ceramica Sant'Agostino, Florim, Kronos, Mutina, Provenza και WOW Design.» A later
+ * The page's description, from what the page holds: its heading, the count of its collections and its makers. «Πλακάκια:
+ * 148 συλλογές των Ceramica Sant'Agostino, Florim, Kronos, Mutina, Provenza και WOW Design.» A later
  * page of a sequence says which page it is.
  *
  * @param array $model afoideli_tiles_model().
@@ -950,23 +747,19 @@ function afoideli_tiles_scope_sentence( $model ) {
  */
 function afoideli_tiles_description( $model ) {
 	$labels = $model['labels'];
-	$counts = array( afoideli_family_count( $labels, 'coll', $model['scope']['collection'] ) );
-	if ( $model['scope']['product'] > 0 ) {
-		$counts[] = afoideli_family_count( $labels, 'products', $model['scope']['product'] );
-	}
-	$text = sprintf( $labels['description'], afoideli_tiles_heading( $model ), afoideli_family_series( $counts, $labels['and'] ), afoideli_family_series( array_column( $model['makers'], 'name' ), $labels['and'] ) );
+	$text   = sprintf( $labels['description'], afoideli_tiles_heading( $model ), afoideli_family_count( $labels, 'coll', $model['scope'] ), afoideli_family_series( array_column( $model['makers'], 'name' ), $labels['and'] ) );
 	return $model['number'] > 1 ? $text . ' ' . afoideli_tiles_page_words( $model ) . '.' : $text;
 }
 
 /**
- * The words that tell a later page of a sequence from the first: «Συλλογές, σελίδα 2», «Products, page 3».
+ * The words that tell a later page of a sequence from the first: «Συλλογές, σελίδα 2».
  *
  * @param array $model afoideli_tiles_model().
  * @return string
  */
 function afoideli_tiles_page_words( $model ) {
 	$labels = $model['labels'];
-	return $labels[ 'product' === $model['view'] ? 'products' : 'collections' ] . ', ' . sprintf( $labels['page'], $model['number'] );
+	return $labels['collections'] . ', ' . sprintf( $labels['page'], $model['number'] );
 }
 
 /**
@@ -983,9 +776,9 @@ function afoideli_tiles_head( $model, $frame ) {
 	$title       = ( null === $model['look'] ? '' : $model['look']['name'] . ' · ' ) . $model['name'] . ( $model['number'] > 1 ? ' · ' . afoideli_tiles_page_words( $model ) : '' ) . ' · ' . $model['labels']['business'];
 	$description = afoideli_tiles_description( $model );
 
-	// The social picture, and the first picture the page shows: the first card's of the list it opens on.
+	// The social picture, and the first picture the page shows: the first card's.
 	$picture = null;
-	foreach ( $model['views'][ $model['active'] ]['cards'] ?? array() as $card ) {
+	foreach ( $model['shown']['cards'] as $card ) {
 		if ( '' !== $card['picture']['url'] ) {
 			$picture = $card['picture'];
 			break;
@@ -1020,8 +813,7 @@ function afoideli_tiles_head( $model, $frame ) {
 
 /**
  * The structured data: a CollectionPage whose main entity is the list of the collections this page shows, each by its
- * maker, name and clean address and its place in the whole list, and a BreadcrumbList matching the trail. No list where
- * the page shows no collection link (a later page of the products). Nothing sold: no Product, Offer, price,
+ * maker, name and clean address and its place in the whole list, and a BreadcrumbList matching the trail. Nothing sold: no Product, Offer, price,
  * availability, rating, GTIN or code (D-097, D-185).
  *
  * @param array      $model       afoideli_tiles_model().
@@ -1043,8 +835,8 @@ function afoideli_tiles_structured_data( $model, $description, $canonical, $pict
 	if ( null !== $picture ) {
 		$page['image'] = $picture['url'];
 	}
-	$collections = $model['views']['collection'] ?? null;
-	if ( null !== $collections && array() !== $collections['cards'] ) {
+	$collections = $model['shown'];
+	if ( array() !== $collections['cards'] ) {
 		$collections['cards'] = array_map(
 			static function ( $card ) {
 				$card['path'] = $card['clean'];
@@ -1069,55 +861,3 @@ function afoideli_tiles_structured_data( $model, $description, $canonical, $pict
 	}
 	return afoideli_family_graph( array( $page, afoideli_family_breadcrumb( $crumbs, $canonical ) ) );
 }
-
-// ------------------------------------------------------------------------------------------------- Add to board (v2)
-
-/**
- * Whether this page is a tiles category page that offers «Add to board» (D-185, 4): the Moodboards build of the
- * language exists. The action is the board dialog's own (assets/js/tile-category.js), on the Moodboards selection route
- * (D-160); the store and the route's settings are those inc/moodboards.php gives the product pages, so nothing of the
- * Moodboards lock changes.
- *
- * @param array|null $record The page record.
- * @return bool
- */
-function afoideli_tiles_board_here( $record = null ) {
-	$record = null === $record ? afoideli_page() : $record;
-	return is_array( $record ) && AFOIDELI_TILES_FAMILY === ( $record['family'] ?? null ) && function_exists( 'afoideli_moodboards_build' ) && function_exists( 'afoideli_mbpage_add_words' ) && afoideli_moodboards_build( (string) ( $record['lang'] ?? 'el' ) ) > 0;
-}
-
-/**
- * The boards' storage on those pages, after the family's own script.
- *
- * @param string[]   $files  The page's scripts.
- * @param array|null $record The page record.
- * @return string[]
- */
-function afoideli_tiles_board_scripts( $files, $record ) {
-	if ( afoideli_tiles_board_here( $record ) ) {
-		$files[] = 'assets/js/moodboards-store.js';
-	}
-	return $files;
-}
-add_filter( 'afoideli_page_scripts', 'afoideli_tiles_board_scripts', 30, 2 );
-
-/**
- * What the action reads: the Moodboards words, the route, the build, the board's address.
- *
- * @param array $config The config.
- * @return array
- */
-function afoideli_tiles_board_config( $config ) {
-	if ( afoideli_tiles_board_here() ) {
-		$lang                 = afoideli_lang();
-		$config['moodboards'] = array(
-			'lang'  => $lang,
-			'build' => afoideli_moodboards_build( $lang ),
-			'route' => rest_url( 'afd/v1/moodboards/selection' ),
-			'board' => afoideli_url( ( 'en' === $lang ? '/en' : '' ) . '/moodboards' ),
-			'words' => afoideli_mbpage_add_words( $lang ),
-		);
-	}
-	return $config;
-}
-add_filter( 'afoideli_config', 'afoideli_tiles_board_config' );

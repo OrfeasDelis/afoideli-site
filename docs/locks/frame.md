@@ -57,6 +57,10 @@ real number for a category's rows").
 
 ## 2. How the page is laid out
 
+**Compacting (D-211).** The menu stands in three parts by place; the brand ribbon has no pause button; the shared families of the filters
+(`inc/listing/groups.php`) are pinned here. "Compacting (D-211)" of `docs/design/pages/FRAME.md` holds the
+rules, and governs any differences below.
+
 **Product choices (D-125).** Apply these rules across Greek and English pages on desktop and mobile, including the pack. They supersede
 earlier instructions on the same controls.
 

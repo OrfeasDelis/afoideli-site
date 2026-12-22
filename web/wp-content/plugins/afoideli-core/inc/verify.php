@@ -43,6 +43,8 @@ final class Afoideli_Verifier {
 	private $brand_slugs = array(); // The slug of the default language's brand term: the brand's id.
 	private $carried     = array(); // Post id: the brand and category terms it carries.
 	private $retired     = array(); // Retired records: type and id.
+	private $filed       = array(); // Collection id: its category.
+	private $nested      = array(); // Products the search finds through their collection only (D-211).
 	private $suffixed    = 0;
 
 	public function __construct( Afoideli_Importer $importer, string $dir, string $stage ) {
@@ -153,6 +155,11 @@ final class Afoideli_Verifier {
 			if ( $rows[ $uid ]->sha256 !== $sha ) {
 				$this->errors[] = "{$type} {$uid}: the file changed since it was imported";
 				continue;
+			}
+			if ( 'collection' === $type ) {
+				$this->filed[ $uid ] = $r['category'] ?? null;
+			} elseif ( 'product' === $type && afoideli_search_nested( $r, $this->filed[ (string) ( $r['collection'] ?? '' ) ] ?? null ) ) {
+				$this->nested[ $uid ] = true;
 			}
 			if ( 'brand' === $type ) {
 				$this->brand( $uid, $r, $this->importer->expected_hash( $sha ) );
@@ -427,6 +434,9 @@ final class Afoideli_Verifier {
 		$missing = 0;
 		foreach ( array( 'collection', 'product' ) as $type ) {
 			foreach ( $this->posts[ 'afd_' . $type ] ?? array() as $uid => $by_lang ) {
+				if ( 'product' === $type && isset( $this->nested[ $uid ] ) ) {
+					continue;
+				}
 				foreach ( $by_lang as $lang => $post ) {
 					if ( 'publish' === $post->post_status && in_array( $lang, $this->langs, true ) && ! isset( $held[ $type ][ $uid ][ $lang ] ) && ++$missing <= 20 ) {
 						$this->errors[] = "search: {$type} {$uid} ({$lang}) is published and the search does not hold it. Run wp afd search build --force.";

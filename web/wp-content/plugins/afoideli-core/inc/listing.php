@@ -29,6 +29,7 @@ const AFOIDELI_LISTING_DB_VERSION = '1';
 const AFOIDELI_LISTING_ENGINE = 2;
 
 require_once __DIR__ . '/listing/values.php';
+require_once __DIR__ . '/listing/groups.php';
 
 /**
  * The listing tables' names, with the site's prefix.

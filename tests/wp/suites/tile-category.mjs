@@ -1,4 +1,4 @@
-// The tiles category, v2 (docs/locks/tile-category.md, D-185), on a real WordPress: what the server's HTML holds before
+// The tiles category (docs/locks/tile-category.md, D-185, D-211), on a real WordPress: what the server's HTML holds before
 // any script on every page of the family in both languages, the design's references (the notes, "References to try"),
 // the GET language of its filters, its workflow when records come, change, move and leave, every list by plain links,
 // and its budgets. tests/wp/run.mjs runs it after 00-engine.mjs, which has imported the copy of content/.
@@ -59,9 +59,9 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
     check(`${lang}: All answers 200`, all.status === 200, String(all.status));
     check(`${lang}: one h1, the category`, count(html, /<h1\b/g) === 1 && new RegExp(`<h1[^>]*>${tiles.label[lang]}</h1>`).test(html));
     const totals = plain((html.match(/<p class="td-totals ad-sr">([\s\S]*?)<\/p>/) || ["", ""])[1]);
-    const expected = lang === "en" ? `${before.collection.length} collections and ${before.product.length} products from ${brands.size} brands.` : `${before.collection.length} συλλογές και ${before.product.length} προϊόντα από ${brands.size} εργοστάσια.`;
+    const expected = lang === "en" ? `${before.collection.length} collections from ${brands.size} brands.` : `${before.collection.length} συλλογές από ${brands.size} εργοστάσια.`;
     check(`${lang}: the unfiltered scope is a sentence for screen readers in the first HTML («${totals}»)`, totals === expected, `${totals} vs ${expected}`);
-    check(`${lang}: the panels carry the counts for paging`, JSON.stringify(tabCounts(html)) === JSON.stringify([before.collection.length, before.product.length]), String(tabCounts(html)));
+    check(`${lang}: the list carries its count for paging`, JSON.stringify(tabCounts(html)) === JSON.stringify([before.collection.length]), String(tabCounts(html)));
     check(`${lang}: the name or code form follows the heading directly`, /<\/h1>\s*<p class="td-totals ad-sr">[\s\S]*?<\/p>\s*(?:<p id="td-help" class="ad-sr">[\s\S]*?<\/p>\s*)?<form class="td-query"[^>]*method="get"[^>]*role="search"/.test(html) && /<input type="search" name="q"/.test(html));
     const looks = (html.match(/<nav class="td-looks"[\s\S]*?<\/nav>/) || [""])[0];
     const links = [...looks.matchAll(/<a href="([^"]+)" data-look="([^"]+)"/g)].map((match) => match[2]);
@@ -71,19 +71,16 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
     check(`${lang}: each look link names its collections for screen readers`, count(looks, /<span class="ad-sr">, \d+ (?:συλλογ|collection)/g) === links.length);
     check(`${lang}: no look without a collection (Wallpaper)`, !links.includes("wallpaper"));
     populated.push(...links.slice(1).map((look) => [lang, look]));
-    const views = (html.match(/<nav class="td-views"[\s\S]*?<\/nav>/) || [""])[0];
-    check(`${lang}: the views are two links without counts`, count(views, /<a data-kind="(?:collections|products)"/g) === 2 && !/\d/.test(plain(views)));
+    check(`${lang}: one list: no views, no products, no save and no board (D-211)`, !/td-views|data-kind=|id="products"|td-save|td-board|id="boards"/.test(html));
     check(`${lang}: no chooser and no choice in the first HTML`, /<div id="filters"><\/div>/.test(html) && !/type="checkbox"/.test(html));
     const collections = section(html, "collections");
     check(`${lang}: 24 collection cards and a plain link to the next 24`, cardIds(html, "collections").length === 24 && /\/categories\/tiles\/page\/2\//.test(nextOf(html, "collections") ?? ""));
     check(`${lang}: no colour, size or product count line on a collection card`, !/ad-facts|χρώματα<|διαστάσεις<|colours<|sizes</.test(collections));
     check(`${lang}: each collection card links its maker's profile and its collection, apart`, count(collections, /<div class="td-owner type-brand-label" id="owner-[^"]+"><a href="[^"]*\/brands\/[a-z0-9-]+\/">/g) === 24 && count(collections, /<h3 class="type-h3"><a href="[^"]*\/collections\/[a-z0-9-]+\/"/g) === 24);
     check(`${lang}: no Save plus on a collection`, !/td-save|savebtn/.test(collections));
-    const products = section(html, "products");
-    check(`${lang}: 24 product cards, each with its Save plus`, cardIds(html, "products").length === 24 && count(products, /class="td-save"/g) === 24);
     const makers = section(html, "makers");
     check(`${lang}: the maker directory links every maker of the scope`, count(makers, /<a href="[^"]*\/brands\/[a-z0-9-]+\/">/g) === brands.size && /<h2[^>]*>(?:Εργοστάσια|Brands)<\/h2>/.test(makers));
-    check(`${lang}: the band and the closed board dialog follow`, /class="ad-assist"/.test(html) && /<dialog id="boards"/.test(html));
+    check(`${lang}: the band follows`, /class="ad-assist"/.test(html));
     check(`${lang}: canonical without a query, the two languages and x-default`, new RegExp(`<link rel="canonical" href="http://localhost:\\d+${prefix}/categories/tiles/"`).test(html) && /hreflang="el"/.test(html) && /hreflang="en"/.test(html) && /hreflang="x-default"/.test(html));
     const ld = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
     const page = ld["@graph"].find((node) => node["@type"] === "CollectionPage");
@@ -100,46 +97,50 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
       && new RegExp(`<link rel="canonical" href="http://localhost:\\d+${prefix}/categories/tiles/${look}/"`).test(page.html)
       && new RegExp(`data-look="${look}" aria-current="page"`).test(page.html) && tabCounts(page.html)[0] === members.length, `${page.status} ${tabCounts(page.html)} vs ${members.length}`);
   }
-  check("Bricklane has no Products view or list", !/data-kind="products"/.test((await get("/categories/tiles/bricklane/")).html) && !/id="products"/.test((await get("/en/categories/tiles/bricklane/")).html));
+  for (const [from, to] of [["/categories/tiles/products/", "/categories/tiles/"], ["/en/categories/tiles/marble/products/page/2/", "/en/categories/tiles/marble/"]]) {
+    const old = await fetch(base + from, { redirect: "manual" });
+    check(`${from}: the former products list leads to the collections (301)`, old.status === 301 && new URL(old.headers.get("location") ?? "/", base).pathname === to, `${old.status} ${old.headers.get("location")}`);
+    await old.body?.cancel();
+  }
   check("an empty look (Wallpaper) is Not found in both languages", (await get("/categories/tiles/wallpaper/")).status === 404 && (await get("/en/categories/tiles/wallpaper/")).status === 404);
 
   // --------------------------------------------------------------------------------- 2. the design's references, GET
-  const mattone = await get("/categories/tiles/terracotta/?maker=Florim&colour=Mattone");
-  check("Terracotta → Florim → Mattone: one collection and five pieces", JSON.stringify(cardIds(mattone.html, "collections")) === JSON.stringify(["florim-sensiterre"]) && cardIds(mattone.html, "products").length === 5, `${cardIds(mattone.html, "collections")} ${cardIds(mattone.html, "products").length}`);
-  check("the applied choices can each be removed, and Clear all keeps the look", /class="td-tags/.test(mattone.html) && count(mattone.html, /aria-label="Αφαίρεση · (?:Florim|Mattone)"/g) === 2 && /href="[^"]*\/categories\/tiles\/terracotta\/#results">Καθαρισμός/.test(mattone.html));
+  const mattone = await get(`/categories/tiles/terracotta/?maker=Florim&colour=${encodeURIComponent("Τερακότα")}`);
+  check("Terracotta → Florim → the terracotta colour: one collection", JSON.stringify(cardIds(mattone.html, "collections")) === JSON.stringify(["florim-sensiterre"]), String(cardIds(mattone.html, "collections")));
+  check("the applied choices can each be removed, and Clear all keeps the look", /class="td-tags/.test(mattone.html) && count(mattone.html, /aria-label="Αφαίρεση · (?:Florim|Τερακότα)"/g) === 2 && /href="[^"]*\/categories\/tiles\/terracotta\/#results">Καθαρισμός/.test(mattone.html));
   check("the filtered page's canonical is the look's own address", /<link rel="canonical" href="http:\/\/localhost:\d+\/categories\/tiles\/terracotta\/"/.test(mattone.html));
-  check("the scope sentence stays unfiltered", /<p class="td-totals ad-sr">4 συλλογές και 13 προϊόντα από 3 εργοστάσια\.<\/p>/.test(mattone.html));
+  check("the scope sentence stays unfiltered", /<p class="td-totals ad-sr">4 συλλογές από 3 εργοστάσια\.<\/p>/.test(mattone.html));
   const code = await get("/en/categories/tiles/?q=781549");
   check("781549 opens the SensiTerre format row", JSON.stringify(cardIds(code.html, "collections")) === JSON.stringify(["florim-sensiterre"]) && decode(code.html).includes("/en/collections/florim-sensiterre/?col=sabbia-grana&sur=smart-in-out-r11-ptv&cod=781549#sizes") && /<p class="td-code">[^<]*781549<\/p>/.test(code.html));
   const onda = await get("/categories/tiles/?q=787177");
-  check("787177 opens Onda 5 in Mattone, with its article", cardIds(onda.html, "products").includes("florim-sensiterre-onda-5") && decode(onda.html).includes("/products/florim-sensiterre-onda-5/?cod=787177#sheet") && /<p class="td-code">Mattone[^<]*787177<\/p>/.test(onda.html), cardIds(onda.html, "products").join(","));
-  check("787177's card offers Save and Add to board", /data-id="florim-sensiterre-onda-5"[\s\S]*?class="td-save"[\s\S]*?class="td-board/.test(section(onda.html, "products")));
+  check("787177, the code of a decor, finds its collection", JSON.stringify(cardIds(onda.html, "collections")) === JSON.stringify(["florim-sensiterre"]), cardIds(onda.html, "collections").join(","));
   const shared = await get("/categories/tiles/?q=BL001");
   check("BL001 keeps both collections", ["kronos-block", "kronos-carriere-du-kronos"].every((id) => cardIds(shared.html, "collections").includes(id)));
-  const both = await get("/en/categories/tiles/?q=128206");
-  check("128206 is in both lists: a collection hit hides no product hit", cardIds(both.html, "collections").includes("wow-design-roots") && cardIds(both.html, "products").includes("wow-design-abbey-stone-roots-s"));
   const partial = await get("/categories/tiles/?q=78154");
   check("part of a code is never a code", !/<p class="td-code">/.test(partial.html));
   const name = await get("/categories/tiles/?q=sensiterre");
-  check("a name finds the collection and its pieces", cardIds(name.html, "collections").includes("florim-sensiterre") && cardIds(name.html, "products").length > 0);
+  check("a name finds the collection", cardIds(name.html, "collections").includes("florim-sensiterre"));
+  check("a piece's name finds its collection", cardIds((await get("/categories/tiles/?q=onda+5")).html, "collections").includes("florim-sensiterre"));
   const none = await get("/categories/tiles/?q=zzzz-nothing");
   check("an empty result says so and offers Clear all", /class="td-empty"/.test(none.html) && /Καθαρισμός/.test(section(none.html, "collections")));
-  const marble = await get("/en/categories/tiles/marble/?view=products");
-  check("?view=products opens Products on the look", /data-view="products"/.test(marble.html));
   const chooser = await get("/categories/tiles/?choose=colour");
   const boxes = count(chooser.html, /type="checkbox" name="colour"/g);
-  check(`a requested chooser is HTML: h2, group links, option search, ${boxes} choices at most 48, totals, Show`, /<section class="td-chooser"/.test(chooser.html) && /<h2 class="type-h3" id="filter-name">Φίλτρα<\/h2>/.test(chooser.html) && boxes > 0 && boxes <= 48 && /name="find"/.test(chooser.html) && /<output/.test(chooser.html) && /Επόμενες επιλογές/.test(chooser.html));
-  const found = await get("/categories/tiles/?choose=colour&find=mattone");
-  check("the option search narrows the choices", /value="Mattone"/.test(found.html) && count(found.html, /type="checkbox" name="colour"/g) < boxes);
+  check(`a requested chooser is HTML: h2, group links, ${boxes} general colours at most 13, each with its dot, totals, Show`, /<section class="td-chooser"/.test(chooser.html) && /<h2 class="type-h3" id="filter-name">Φίλτρα<\/h2>/.test(chooser.html) && boxes > 1 && boxes <= 13 && count(chooser.html, /class="ad-dot"[^>]*style="--dot:#/g) >= boxes && /<output/.test(chooser.html));
+  check("so few choices need no search and no second page", !/name="find"|Επόμενες επιλογές/.test(chooser.html));
+  for (const [group, most] of [["surface", 5], ["size", 5]]) {
+    const page = await get(`/categories/tiles/?choose=${group}`);
+    const n = count(page.html, new RegExp(`type="checkbox" name="${group}"`, "g"));
+    check(`${group} offers ${n} general families, at most ${most}`, n > 1 && n <= most);
+  }
   const makersOnly = await get("/categories/tiles/?choose=maker");
   check("the makers' chooser has no option search", /<section class="td-chooser"/.test(makersOnly.html) && !/name="find"/.test(makersOnly.html));
-  const later = await get("/categories/tiles/terracotta/products/page/2/?maker=Florim");
+  const later = await get("/categories/tiles/terracotta/page/2/?maker=Florim");
   check("a later page past the filtered list is Not found", later.status === 404, String(later.status));
   const filteredWalk = await crawl("/categories/tiles/?maker=Florim", "collections");
   const florim = before.collection.filter((id) => read(`collections/${id}.json`).brand === "florim");
   check(`a filtered list keeps its choice on every later page (${florim.length} Florim collections)`, filteredWalk.broken === null && filteredWalk.found.length === florim.length && new Set(filteredWalk.found).size === florim.length, `${filteredWalk.broken ?? ""} ${filteredWalk.found.length}`);
 
-  const untouched = await api("tile-category", { lang: "el", sub: "wood", views: "collection,product", limit: 24 });
+  const untouched = await api("tile-category", { lang: "el", sub: "wood", views: "collection", limit: 24 });
 
   // ---------------------------------------------------------------------------- 3. an unseen maker, collection, product
   const brand = read("brands/florim.json");
@@ -154,70 +155,50 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
   for (const lang of ["el", "en"]) {
     const prefix = lang === "en" ? "/en" : "";
     const page = await get(`${prefix}/categories/tiles/`);
-    check(`${lang}: the counts rise by one collection and one product, with no purge by hand`, JSON.stringify(tabCounts(page.html)) === JSON.stringify([before.collection.length + 1, before.product.length + 1]), String(tabCounts(page.html)));
+    check(`${lang}: the count rises by one collection, with no purge by hand`, JSON.stringify(tabCounts(page.html)) === JSON.stringify([before.collection.length + 1]), String(tabCounts(page.html)));
     check(`${lang}: the description and the maker directory name the new maker`, /<meta name="description" content="[^"]*ZZ Test Maker/.test(page.html) && /\/brands\/zz-test-maker\/">ZZ Test Maker/.test(section(page.html, "makers")));
     const look = await get(`${prefix}/categories/tiles/terracotta/`);
     check(`${lang}: the collection is on its look's page, with a plain link`, new RegExp(`data-id="zz-test-maker-prova"[\\s\\S]*?href="[^"]*/collections/zz-test-maker-prova[^"]*"`).test(look.html));
     const filtered = await get(`${prefix}/categories/tiles/terracotta/?maker=ZZ+Test+Maker`);
-    check(`${lang}: choosing the maker by its words gives its one collection and one product`, cardIds(filtered.html, "collections").length === 1 && cardIds(filtered.html, "products").length === 1, `${cardIds(filtered.html, "collections")} ${cardIds(filtered.html, "products")}`);
+    check(`${lang}: choosing the maker by its words gives its one collection`, cardIds(filtered.html, "collections").length === 1, String(cardIds(filtered.html, "collections")));
     const search = await get(`${prefix}/categories/tiles/?q=prova+nuova`);
     check(`${lang}: its name is found by search, wherever it stands in the list`, cardIds(search.html, "collections").includes("zz-test-maker-prova"));
   }
-  const still = await api("tile-category", { lang: "el", sub: "wood", views: "collection,product", limit: 24 });
+  const still = await api("tile-category", { lang: "el", sub: "wood", views: "collection", limit: 24 });
   check("the cards of an untouched look are byte for byte as before", JSON.stringify(still.views) === JSON.stringify(untouched.views));
 
-  // ------------------------------------------------------------------------------------ 4. a finish and a picture change
+  // ------------------------------------------------------------------------------------ 4. a product changes
   const changed = read("products/zz-test-maker-prova-uno.json");
-  changed.finishes[0].name = "Verde Prova";
-  changed.media.card.src = "/media/zz-test/uno-verde.webp";
+  changed.name = "Nome Cambiato";
   write("products/zz-test-maker-prova-uno.json", changed);
   const third = importAll();
   check("a changed product is the one record updated", /Success: 0 created, 1 updated/.test(third.out), third.out.slice(-300));
-  const byColour = await get("/en/categories/tiles/terracotta/?colour=Verde+Prova&view=products");
-  check("the new finish is a colour of the filter and finds the product", cardIds(byColour.html, "products").includes("zz-test-maker-prova-uno"), cardIds(byColour.html, "products").join(","));
-  const byName = await get("/en/categories/tiles/terracotta/?q=uno+prova&view=products");
-  check("its card shows the new picture", /zz-test\/uno-verde\.webp/.test(section(byName.html, "products")));
+  check("its collection is found by the new name", cardIds((await get("/en/categories/tiles/terracotta/?q=nome+cambiato")).html, "collections").includes("zz-test-maker-prova"));
+  check("and no longer by the old one", cardIds((await get("/en/categories/tiles/terracotta/?q=uno+prova")).html, "collections").length === 0);
 
   // ------------------------------------------------------------------------------------------ 5. the collection moves
   const moved = read("collections/zz-test-maker-prova.json");
   moved.sub = "stone";
   write("collections/zz-test-maker-prova.json", moved);
   importAll();
-  check("after the move the collection and its product are on the new look", /zz-test-maker-prova"/.test((await get("/categories/tiles/stone/")).html) && cardIds((await get("/categories/tiles/stone/?q=uno+prova")).html, "products").length === 1);
+  check("after the move the collection is on the new look, still found by its product", cardIds((await get("/categories/tiles/stone/?q=nome+cambiato")).html, "collections").includes("zz-test-maker-prova"));
   check("and no longer on the old one", cardIds((await get("/categories/tiles/terracotta/?q=prova")).html, "collections").length === 0);
 
-  // ---------------------------------------------------------------------- 6. many variants, and a missing picture
+  // ---------------------------------------------------------------------- 6. many variants
   const many = read("products/zz-test-maker-prova-uno.json");
   many.id = many.slug = "zz-test-maker-prova-many";
   many.name = "Many Prova";
   many.finishes = Array.from({ length: 400 }, (_, n) => ({ ...many.finishes[0], id: `tone-${n}`, name: `Tone ${String(n).padStart(3, "0")}`, image: undefined }));
   many.formats = Array.from({ length: 6 }, (_, n) => ({ format: `${10 + n}x${20 + n} cm`, thickness: 9, codes: Object.fromEntries(many.finishes.map((finish, at) => [finish.id, `Z${n}${at}`])) }));
   write("products/zz-test-maker-prova-many.json", JSON.parse(JSON.stringify(many)));
-  const bare = read("products/zz-test-maker-prova-uno.json");
-  bare.id = bare.slug = "zz-test-maker-prova-bare";
-  bare.name = "Bare Prova";
-  delete bare.media.card;
-  bare.gallery = [];
-  write("products/zz-test-maker-prova-bare.json", bare);
   const fourth = importAll();
-  check("a product with 400 finishes in 6 sizes imports", /Success: 2 created/.test(fourth.out), fourth.out.slice(-300));
-  const big = await get("/categories/tiles/stone/?q=many+prova&view=products");
-  const bigCard = (section(big.html, "products").match(/<article[\s\S]*?<\/article>/) || [""])[0];
-  check("its card is one card, and holds none of its 2,400 combinations", cardIds(big.html, "products").length === 1 && bigCard.length < 3000, String(bigCard.length));
-  const exact = await get("/categories/tiles/stone/?q=Z5399");
-  check("one of its 2,400 codes finds it, with that article", cardIds(exact.html, "products").includes("zz-test-maker-prova-many") && decode(exact.html).includes("?cod=Z5399#sheet"));
-  const tones = await get("/categories/tiles/stone/?choose=colour&find=tone+39");
-  check("its finishes are found in the chooser, a bounded page at a time", count(tones.html, /type="checkbox" name="colour" value="Tone 39/g) === 10, String(count(tones.html, /value="Tone 39/g)));
-  const noPicture = await get("/categories/tiles/stone/?q=bare+prova&view=products");
-  const bareCard = (section(noPicture.html, "products").match(/<article[\s\S]*?<\/article>/) || [""])[0];
-  check("a product without a picture shows the approved placeholder and no board action", /ad-media--empty/.test(bareCard) && !/<img/.test(bareCard) && !/td-board/.test(bareCard));
-  const stone = await crawl("/categories/tiles/stone/products/page/2/", "products").then(async (rest) => ({ found: [...cardIds((await get("/categories/tiles/stone/")).html, "products"), ...rest.found] })).catch(() => ({ found: [] }));
-  check("and stands after the pictured products of its list", stone.found.indexOf("zz-test-maker-prova-bare") > stone.found.indexOf("zz-test-maker-prova-many") && stone.found.includes("zz-test-maker-prova-many"), `${stone.found.indexOf("zz-test-maker-prova-bare")} of ${stone.found.length}`);
+  check("a product with 400 finishes in 6 sizes imports", /Success: 1 created/.test(fourth.out), fourth.out.slice(-300));
+  check("one of its 2,400 codes finds its collection", cardIds((await get("/categories/tiles/stone/?q=Z5399")).html, "collections").includes("zz-test-maker-prova"));
 
   // ------------------------------------------------------------- 7. every sequence, by plain links, without script
   const now = manifest("tiles");
   for (const lang of ["el", "en"]) {
-    for (const [panel, kind] of [["collections", "collection"], ["products", "product"]]) {
+    for (const [panel, kind] of [["collections", "collection"]]) {
       const start = `${lang === "en" ? "/en" : ""}/categories/tiles/`;
       const first = await get(start);
       const next = nextOf(first.html, panel);
@@ -230,27 +211,27 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
   }
   check("a page past the end of a sequence is Not found", (await get("/categories/tiles/page/999/")).status === 404);
   check("the first page has one address", (await get("/categories/tiles/page/1/")).status === 404);
-  const two = await get("/categories/tiles/products/page/2/");
-  check("a later page is its own canonical page, with only its own list", /<link rel="canonical" href="[^"]*\/categories\/tiles\/products\/page\/2\/">/.test(two.html) && /hreflang="en" href="[^"]*\/en\/categories\/tiles\/products\/page\/2\/"/.test(two.html) && !/id="collections"/.test(two.html) && cardIds(two.html, "products").length === 24);
+  const two = await get("/categories/tiles/page/2/");
+  check("a later page is its own canonical page, with its list", /<link rel="canonical" href="[^"]*\/categories\/tiles\/page\/2\/">/.test(two.html) && /hreflang="en" href="[^"]*\/en\/categories\/tiles\/page\/2\/"/.test(two.html) && cardIds(two.html, "collections").length === 24);
   check("staging stays out of search engines", /<meta name=['"]robots['"] content=['"][^'"]*noindex/.test(two.html));
 
   // ---------------------------------------------------------------------------------------------------- 8. budgets
-  for (const path of ["/categories/tiles/", "/en/categories/tiles/", "/categories/tiles/stone/", "/categories/tiles/products/page/3/", "/categories/tiles/?choose=colour", "/categories/tiles/?q=781549"]) {
+  for (const path of ["/categories/tiles/", "/en/categories/tiles/", "/categories/tiles/stone/", "/categories/tiles/page/3/", "/categories/tiles/?choose=colour", "/categories/tiles/?q=781549"]) {
     const page = await get(path);
     const metric = lastMetric(path);
     const gzip = gzipSync(page.html).length;
     check(`${path}: ${Buffer.byteLength(page.html)} B, ${gzip} B gzip, within the budget`, Buffer.byteLength(page.html) <= budgets.html_bytes && gzip <= budgets.html_gzip_bytes);
     check(`${path}: no query reads a whole record, ${metric?.queries} queries in all`, metric !== null && metric.record_queries <= budgets.record_queries && metric.queries <= budgets.queries, JSON.stringify(metric));
-    check(`${path}: at most one batch of each list`, cardIds(page.html, "collections").length <= budgets.batch && cardIds(page.html, "products").length <= budgets.batch);
+    check(`${path}: at most one batch`, cardIds(page.html, "collections").length <= budgets.batch);
   }
 
   // ---------------------------------------------------------------------------------------------- 9. retirement
-  for (const file of ["products/zz-test-maker-prova-uno.json", "products/zz-test-maker-prova-many.json", "products/zz-test-maker-prova-bare.json"]) unlinkSync(join(dir, file));
+  for (const file of ["products/zz-test-maker-prova-uno.json", "products/zz-test-maker-prova-many.json"]) unlinkSync(join(dir, file));
   const fifth = importAll();
-  check("an import alone retires nothing", /no longer in content/.test(fifth.out) && (await api("tile-category", { lang: "el", views: "product", q: "uno prova" })).totals.product === 1);
+  check("an import alone retires nothing", /no longer in content/.test(fifth.out) && (await api("tile-category", { lang: "el", views: "collection", q: "many prova" })).totals.collection === 1);
   const retired = wp(["afd", "retire", `--dir=${dir}`]);
-  check("wp afd retire retires the three and builds the listings", retired.ok && /3 record\(s\) retired/.test(retired.out) && /tile-category: build \d+ published/.test(retired.out), retired.out.slice(-400));
-  check("the retired product is gone from the lists, the counts and the search", cardIds((await get("/en/categories/tiles/?q=prova&view=products")).html, "products").length === 0 && tabCounts((await get("/categories/tiles/")).html)[1] === before.product.length);
+  check("wp afd retire retires the two and builds the listings", retired.ok && /2 record\(s\) retired/.test(retired.out) && /tile-category: build \d+ published/.test(retired.out), retired.out.slice(-400));
+  check("a retired product no longer finds its collection", cardIds((await get("/en/categories/tiles/?q=many+prova")).html, "collections").length === 0);
   check("its address is redirected", (await get("/products/zz-test-maker-prova-uno/")).status === 301);
   check("wp afd verify passes after the retirement", wp(["afd", "verify", `--dir=${dir}`]).ok);
 
@@ -259,5 +240,5 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
   unlinkSync(join(dir, "brands/zz-test-maker.json"));
   importAll();
   wp(["afd", "retire", `--dir=${dir}`]);
-  check("with the test's records retired the tiles page counts what it counted at the start", JSON.stringify(tabCounts((await get("/categories/tiles/")).html)) === JSON.stringify([before.collection.length, before.product.length]));
+  check("with the test's records retired the tiles page counts what it counted at the start", JSON.stringify(tabCounts((await get("/categories/tiles/")).html)) === JSON.stringify([before.collection.length]));
 }

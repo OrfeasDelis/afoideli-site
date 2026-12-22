@@ -1,5 +1,13 @@
 # Product sheet, tile products
 
+## Compacting (D-211)
+
+Quieter: the measuring lines around the photograph and the «Στον χώρο» jump link are gone, the codes under the swatches are
+not shown (the chosen one is, beside the choices), and the secondary actions have no line under them. The sheet is
+reached from its collection's page: no listing or search result opens it (D-211, `TILE_CATEGORY.md`).
+
+This update governs where the sections below differ.
+
 ## Product choices (D-125)
 
 Publish individual tiles, mosaics and decors. Exclude steps, corners, skirtings and shaped edge pieces at
