@@ -2,9 +2,9 @@
   "id": "tap-category",
   "title": "Taps category page",
   "state": "locked",
-  "version": 10,
+  "version": 11,
   "lockedOn": "2026-12-14",
-  "decision": "D-211",
+  "decision": "D-212",
   "specification": "docs/design/pages/TAP_CATEGORY.md",
   "records": null,
   "layout": {
@@ -102,14 +102,14 @@
     }
   },
   "pins": {
-    "docs/locks/tap-category.md": "e63b494b23bf8439dc02049b9c95b360402f066edbe891275dc7f1a6cf2e7ba8",
-    "docs/design/pages/TAP_CATEGORY.md": "01a35b9fc529b8f3d92d7560423dc2b0e6807f5d057e0b2fc0963d8cf9d637d8",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "dc429186136eeeecac33323a09530fc186532f662bf4bc42f8958382f2ee1e68",
-    "web/wp-content/themes/afoideli/inc/tap-category.php": "72c48c28110dd3a39676815ccaee9d13c6f1853183e11368dca9beef6338ed5a",
-    "web/wp-content/themes/afoideli/views/tap-category.php": "76cf2ea03cce5e5d1b87dfe775c70850b65727c3088605e49e1428e4a4597d94",
+    "docs/locks/tap-category.md": "8b7d565bc2e187759c36b947d0d822c03a3d9451ae7310fe6c0cb0b54b3dccc6",
+    "docs/design/pages/TAP_CATEGORY.md": "9255e98034e1485c9a789e7eea5980ee2a228c1fa426cf25b0c5b06cad452bcf",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "682f41c9698d869476ad86208d2c3e1125722c1ad759fec169aa93b5e733a812",
+    "web/wp-content/themes/afoideli/inc/tap-category.php": "af2079b2d63de3a959ae986f3ca2ec2e754cee78a435985706235a31d074e849",
+    "web/wp-content/themes/afoideli/views/tap-category.php": "7daeab1f155d14f267b3414dc408724f8069da9a474ae19c987e199ae700ef7b",
     "web/wp-content/themes/afoideli/views/tap-category-card.php": "b402021bfe133e4471e0cb1a6138aba2459c09e8937c2ea069a17323b61667f4",
-    "web/wp-content/themes/afoideli/assets/css/tap-category.css": "e00336d7811c7ff3275d34a2f3ea6ad5964a7698eca4a944fc8faba02cecbe3b",
-    "web/wp-content/themes/afoideli/assets/js/tap-category.js": "70855ce6f7c2c0cfb42c9b04268e80ef49687c65d1eb9b094c9fa32d8e1243d9"
+    "web/wp-content/themes/afoideli/assets/css/tap-category.css": "b7116fb00114ca05e97ac5bd6f9878625a0fc2dee7eb9681e86751807699af36",
+    "web/wp-content/themes/afoideli/assets/js/tap-category.js": "1bbb1fa17a44b8fa8a6b72e6755a8ee8602a401578faba5bbdf7789b04667d2d"
   },
   "history": [
     {
@@ -171,6 +171,12 @@
       "date": "2026-12-22",
       "decision": "D-211",
       "note": "type and finish by general families, no mounting filter"
+    },
+    {
+      "version": 11,
+      "date": "2026-12-22",
+      "decision": "D-212",
+      "note": "uses as words; finishes by their official names"
     }
   ]
 }

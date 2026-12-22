@@ -31,6 +31,7 @@
   const tabs = all('[role="tab"]');
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
   const uses = all(".tcat-use");
+  const every = one("[data-every]");
   const brands = all("[name=maker]");
   const series = one("#series");
   const query = one("#reference");
@@ -218,6 +219,7 @@
   }
   function drawChips() {
     chips.replaceChildren();
+    if (every) every.setAttribute("aria-pressed", String(!uses.some(isOn)));
     for (const button of uses.filter(isOn)) chip(button.innerText.trim(), () => button.setAttribute("aria-pressed", "false"));
     for (const box of brands.filter(box => box.checked)) chip(box.nextElementSibling.textContent, () => { box.checked = false; });
     if (series && series.value) chip(series.selectedOptions[0].textContent, () => { series.value = ""; });
@@ -433,6 +435,11 @@
       update();
     });
   }
+  if (every) every.addEventListener("click", () => {
+    showOptions(null);
+    for (const button of uses) button.setAttribute("aria-pressed", "false");
+    update();
+  });
   filters.addEventListener("click", () => expand(criteria.hidden));
   criteria.addEventListener("input", event => {
     if (event.target === query) {

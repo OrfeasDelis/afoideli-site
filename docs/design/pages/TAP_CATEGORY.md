@@ -1,5 +1,12 @@
 # Taps category page
 
+## Uses and finish names (D-212)
+
+The uses are words on one line, «Όλα» first and chosen until a use is; they carry no picture. The Finish filter keeps the
+general families of D-211.
+
+This update governs where the sections below differ.
+
 ## Compacting (D-211)
 
 **Type** offers nine general kinds (basin, wall basin, floor basin, shower, shower heads and hand showers, bath, bidet,

@@ -288,7 +288,7 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 
 	$finishes          = afoideli_tapcoll_finishes( $record, $lang );
 	$model['models']   = afoideli_tapcoll_models( $record, $lang, $prefix, $brand['name'], $finishes );
-	$model['finishes'] = afoideli_tapcoll_marks( $finishes, $model['models'] );
+	$model['finishes'] = afoideli_tapcoll_choices( $finishes, $model['models'] );
 	$model['groups']   = afoideli_tapcoll_groups( $model['models'], $lang );
 	$model['lead']     = afoideli_tapcoll_lead( $record, $model, $lang );
 	$model['filters']  = afoideli_tapcoll_filters( $model['models'], $model['finishes'], $lang );
@@ -413,38 +413,21 @@ function afoideli_tapcoll_finishes( $record, $lang ) {
 }
 
 /**
- * The finishes with their identifying mark (D-052): where every model that lists a finish prints its code in three
- * parts and the middle part is the same on all of them («50 P6 E013B», «42 P6 1806WF»: «P6»), that part; otherwise none.
- * Whether a choice of finish filters the models: when at least one model lists a finish of the collection.
+ * The finishes, each shown by its maker's name (D-212, in place of the code's middle part of D-052), and whether a
+ * choice of finish filters the models: when at least one model lists a finish of the collection.
  *
  * @param array $finishes afoideli_tapcoll_finishes().
  * @param array $models   afoideli_tapcoll_models().
  * @return array{list: array, filter: bool}
  */
-function afoideli_tapcoll_marks( $finishes, $models ) {
-	$filter = false;
-	foreach ( $finishes as $index => $finish ) {
-		$marks = array();
-		$whole = true;
-		foreach ( $models as $item ) {
-			foreach ( $item['finishes'] as $option ) {
-				if ( $option['id'] !== $finish['id'] ) {
-					continue;
-				}
-				$filter = true;
-				$parts  = preg_split( '/\s+/u', trim( $option['code_el'] ) );
-				if ( 3 === count( $parts ) ) {
-					$marks[ $parts[1] ] = true;
-				} else {
-					$whole = false;
-				}
-			}
-		}
-		$finishes[ $index ]['mark'] = $whole && 1 === count( $marks ) ? (string) array_key_first( $marks ) : '';
+function afoideli_tapcoll_choices( $finishes, $models ) {
+	$offered = array();
+	foreach ( $models as $item ) {
+		$offered += array_flip( array_column( $item['finishes'], 'id' ) );
 	}
 	return array(
 		'list'   => $finishes,
-		'filter' => $filter,
+		'filter' => array() !== array_intersect_key( array_flip( array_column( $finishes, 'id' ) ), $offered ),
 	);
 }
 
@@ -709,7 +692,7 @@ function afoideli_tapcoll_groups( $models, $lang ) {
  * (docs/rules/content.md, filters).
  *
  * @param array  $models   afoideli_tapcoll_models().
- * @param array  $finishes afoideli_tapcoll_marks().
+ * @param array  $finishes afoideli_tapcoll_choices().
  * @param string $lang     "el" or "en".
  * @return array<string, array<int, array{value: string, label: string}>> kind, mount, reach, finish.
  */

@@ -90,6 +90,8 @@ export default async function tapCategory({ check, wp, importAll, read, write, g
   const exact = await api("tap-category", { lang: "el", views: "product", q: "Πράσινο δοκιμής" });
   check("a Greek finish is found as written (its final sigma too)", exact.totals?.product === 1 && /zz-test\/uno-verde\.webp/.test(exact.views.product.html), JSON.stringify(exact.totals));
   for (const lang of ["el", "en"]) {
+    const strip = (await get(`${lang === "en" ? "/en" : ""}/categories/taps/`)).html.match(/<div class="tcat-uses[\s\S]*?<\/div>/)?.[0] ?? "";
+    check(`${lang}: the uses are words, All first, with no picture (D-212)`, /data-every aria-pressed="true">/.test(strip) && Object.keys(uses(strip)).length > 1 && !/<img/.test(strip));
     const finish = await api("tap-category", { lang, group: "finish" });
     check(`${lang}: Finish offers at most 8 general families, each with its dot (D-211)`, finish.group.total <= 8 && finish.group.choices.every((choice) => /^#[0-9a-f]{6}$/.test(choice.sample)), JSON.stringify(finish.group.choices));
     const black = finish.group.choices.find((choice) => choice.text === (lang === "en" ? "Black" : "Μαύρο"));

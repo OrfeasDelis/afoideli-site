@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 22,
+  "version": 23,
   "lockedOn": "2026-12-18",
-  "decision": "D-211",
+  "decision": "D-212",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -81,7 +81,7 @@
     "web/wp-content/themes/afoideli/views/frame-header.php": "db6234965b2fa947f71b8a5f809ae0d0e0b8d5fbabd40ba7d883be1e72a8f736",
     "web/wp-content/themes/afoideli/views/frame-footer.php": "34c5dd34d31b73102d4370750882f768704184f2695fddaa0fa485a1400c6889",
     "web/wp-content/themes/afoideli/inc/frame.php": "99e612622ce40e4893380c89b8d2577a391e05d70d8d08c80d03d8b2b18a98db",
-    "web/wp-content/themes/afoideli/assets/css/menu.css": "754858d73d5307b265cf7d0b06bf7f058c4503620f5246b24d144628a7ca1dfd",
+    "web/wp-content/themes/afoideli/assets/css/menu.css": "ad924dc08d831093460169d9c84a8a1416cc9590258b20e84a92d7e71ed1006d",
     "web/wp-content/themes/afoideli/assets/js/core.js": "f9b2df0046978f86f6c126e9a75a4e2219b32067fd31ce8916ba1f366261dcd6",
     "web/wp-content/plugins/afoideli-core/inc/frame.php": "6577a0baa40b496540c6858f95be9958cd8f133fe2795f9390988f1946de3a49",
     "web/wp-content/plugins/afoideli-core/inc/frame-build.php": "19c926a2b805ac2c380683aae58e5ef904fc6df7be4f40729669e2ea2cf2e25c",
@@ -89,7 +89,7 @@
     "web/wp-content/themes/afoideli/inc/home.php": "4c3dbf775b4329790f14e515b3b84c2bd075ab26bbecf22d9d60e11d8c1eed64",
     "web/wp-content/themes/afoideli/assets/css/home.css": "51e863d5d32d62f92749f034a8a9a33915139d07bf5dd0ee7f5583d89544ecd6",
     "web/wp-content/themes/afoideli/assets/js/home.js": "7e2099d2205c7cdd3703818755f39931b1cca72b671297a03b9f01cbd030fafc",
-    "web/wp-content/themes/afoideli/assets/css/catalogue.css": "c5554b32fb11786ceac2010f6d077878c05bf72d1eb716b0410a03370d874a5b",
+    "web/wp-content/themes/afoideli/assets/css/catalogue.css": "0500b63c00d02a5910a1232e3bd2035ea172a076cf8a36d16da440dba491e0bb",
     "web/wp-content/themes/afoideli/inc/pack.php": "04c21e158c5a5f81992f29d5bad196dcce4495e594265d8efb97e7caa903f26f",
     "web/wp-content/themes/afoideli/inc/enqueue.php": "59d2f8493bd16c7a04a5b8aab1665fc62b34858c5d810fa3e664b8947831e7e1",
     "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "e5dc77d0b79e519f688340d6d3db28dcd0e98267c7a63353a13c9bae4ee0207b",
@@ -240,6 +240,12 @@
       "date": "2026-12-22",
       "decision": "D-211",
       "note": "menu by place, no pause on the brand ribbon, shared filter families pinned"
+    },
+    {
+      "version": 23,
+      "date": "2026-12-22",
+      "decision": "D-212",
+      "note": "styles of the taps page's former picture strip removed"
     }
   ]
 }

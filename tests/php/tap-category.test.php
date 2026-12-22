@@ -174,16 +174,10 @@ return array(
 		unset( $unslugged['slug'] );
 		afd_same( null, $project( 'product', $unslugged, 'en', array( $mixer ) ) );
 	},
-	'a use\'s shortcut shows the first pictured product with it, the collections first; its maker carries its slug' => static function () use ( $project, $mixer, $loose, $little ) {
-		$card    = $project( 'product', $mixer, 'el', array( $loose, $little, $mixer ) );
-		$basin   = json_decode( $card['rows'][0]['use'][0][2], true );
-		$maker   = json_decode( $card['rows'][0]['maker'][0][2], true );
-		$kitchen = json_decode( $project( 'product', $loose, 'el', array( $loose, $mixer ) )['rows'][0]['use'][0][2], true );
-		afd_same( 'basin', $basin['use'] );
-		afd_same( '/media/fx/mixer.webp', $basin['picture']['src'] );
-		afd_same( 800, $basin['picture']['width'] );
-		afd_same( '/media/ab/r96545.webp', $kitchen['picture']['src'] );
-		afd_same( array( 'id' => 'fx-taps', 'slug' => 'fx-taps' ), $maker );
+	'a use\'s shortcut carries its id and no picture (D-212); its maker carries its slug' => static function () use ( $project, $mixer, $loose, $little ) {
+		$row = $project( 'product', $mixer, 'el', array( $loose, $little, $mixer ) )['rows'][0];
+		afd_same( array( 'use' => 'basin' ), json_decode( $row['use'][0][2], true ) );
+		afd_same( array( 'id' => 'fx-taps', 'slug' => 'fx-taps' ), json_decode( $row['maker'][0][2], true ) );
 	},
 	'the order: collections, then products one of each group in turn, those of no collection by maker' => static function () use ( $definition, $context, $range, $mixer, $loose, $little ) {
 		$ctx     = $context( array( $mixer, $loose, $little ) );

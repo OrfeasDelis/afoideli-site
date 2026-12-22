@@ -294,22 +294,7 @@ function afoideli_tp_finishes( $record, $collection, $lang ) {
 			'image'  => null !== $photo ? $image : null,
 			'photo'  => $photo,
 			'status' => in_array( $finish['status'] ?? 'documented', array( 'unavailable', 'unknown' ), true ) ? $finish['status'] : 'documented',
-			'mark'   => '',
 		);
-	}
-	$marks = array();
-	foreach ( $list as $finish ) {
-		$parts = preg_split( '/\s+/u', $finish['code'] );
-		if ( 3 !== count( $parts ) ) {
-			$marks = array();
-			break;
-		}
-		$marks[] = $parts[1];
-	}
-	if ( array() !== $marks && count( array_unique( $marks ) ) === count( $marks ) ) {
-		foreach ( $list as $index => $finish ) {
-			$list[ $index ]['mark'] = $marks[ $index ];
-		}
 	}
 	return $list;
 }

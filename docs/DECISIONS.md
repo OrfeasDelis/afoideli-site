@@ -9,6 +9,23 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-212 · 2026-12-22 · Taps: the uses are words, and a collection shows its finishes by name
+
+**Asked by the owner**, on the photographs of D-211. He crossed out the pictures of the uses on the taps page and wrote:
+
+> Correct this, and make also a change in taps finish; I like the general colours outside, but when within the tap
+> collection, the official names shall be shown
+
+1. **The taps category** offers its uses as words on one line, «Όλα» first, as the other category pages offer their
+   sub-categories. The import no longer chooses a picture for each use (D-063).
+2. **General outside, official inside.** The category's Finish filter keeps the general families (D-211). A tap
+   collection and a tap product name each finish under its sample as its record holds it («Matt Gun Metal PVD»), in place
+   of the middle part of the article code («P5», D-052). The codes stay in each model's table and beside the choice.
+
+**Decided by the build:** samples stand in even columns so that a long name stays whole. Where a record holds a Greek
+translation of the maker's name (Fima, part of Zucchetti), the Greek page keeps showing it; whether it should show the
+maker's own words there too is open for the owner.
+
 ## D-211 · 2026-12-22 · The site is compacted: choices before codes, general filters, a menu by place
 
 **Asked by the owner; how each point was built is awaiting him.** He wrote:

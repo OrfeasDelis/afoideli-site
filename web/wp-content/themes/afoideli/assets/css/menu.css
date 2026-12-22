@@ -666,7 +666,7 @@ body.panel-open .ad-toast, body:has(.ad-drawer:not([hidden]), dialog[open]) .ad-
     background-color: var(--color-surface-page);
   }
   .ad-page .ad-savebtn:active { outline: var(--border-strong) solid var(--color-selected); outline-offset: -2px; }
-  .ad-page :is(.ad-card, .tcat-use, .tc-slab):hover img { transform: none; }
+  .ad-page :is(.ad-card, .tc-slab):hover img { transform: none; }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
   .menu-panel.concept, .menu-panel.concept .fold, .menu-panel.concept .line button::after,

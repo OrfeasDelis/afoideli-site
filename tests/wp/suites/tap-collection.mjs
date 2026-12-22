@@ -36,8 +36,8 @@ export default async function tapCollection({ ROOT, check, read, get, lastMetric
     check(`${lang}: no finish study when the page opens (D-183), the page links in the flow, no section tracking`,
       !/id="range"|class="no-stage|class="no-display/.test(html) && /<nav class="no-jumps"/.test(html) && !/SectionNav/.test(html));
     const picker = (html.match(/<fieldset class="no-finishes" id="finishes"[\s\S]*?<\/fieldset>/) || [""])[0];
-    check(`${lang}: the finishes are a small row of samples at the head of the models: «all» and the eleven, with their marks`,
-      count(picker, /name="fin"/g) === 12 && /value="matt-british-gold-pvd" aria-label="Matt British Gold PVD · P6"/.test(picker) &&
+    check(`${lang}: the finishes are a small row of samples at the head of the models: «all» and the eleven, by their official names (D-212)`,
+      count(picker, /name="fin"/g) === 12 && /value="matt-british-gold-pvd" aria-label="Matt British Gold PVD"/.test(picker) && /class="no-mark">Matt British Gold PVD</.test(picker) &&
       html.indexOf('id="finishes"') > html.indexOf('<section id="products"'));
     const models = between(html, '<section id="products"', '<dialog id="quick"');
     check(`${lang}: every product of the collection is a card linking to its page (${pilotProducts.length})`,

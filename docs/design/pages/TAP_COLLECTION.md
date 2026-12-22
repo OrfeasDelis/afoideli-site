@@ -1,5 +1,12 @@
 # Tap collection page
 
+## Uses and finish names (D-212)
+
+Each finish has its name under its sample, as the record holds it, in place of the code's middle part. The samples stand in
+even columns, four on a phone.
+
+This update governs where the sections below differ.
+
 ## v2 (D-182, D-183): the redesign of pull request #109
 
 The owner merged GPT's v2 design of this family, pull request #109 (Fantini Nostromo), answered three questions for its

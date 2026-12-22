@@ -21,28 +21,6 @@ $afoideli_tcat_l = $afoideli_tcat_m['labels'];
 
 $afoideli_tcat_v = $afoideli_tcat_m['views'];
 
-/**
- * A shortcut's picture in its frame, or the frame without one.
- *
- * @param array|null $picture The use's picture: url, width, height, position.
- */
-$afoideli_tcat_media = static function ( $picture ) {
-	if ( null === $picture ) {
-		echo '<span class="ad-media ad-media--1x1 ad-media--empty"></span>';
-		return;
-	}
-	echo '<div class="ad-media ad-media--1x1 ad-media--contain"><img src="' . esc_url( $picture['url'] ) . '"';
-	echo afoideli_family_srcset_attrs( $picture['url'], $picture['width'], afoideli_tcat_sizes()['use'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
-	if ( $picture['width'] > 0 && $picture['height'] > 0 ) {
-		echo ' width="' . esc_attr( (string) $picture['width'] ) . '" height="' . esc_attr( (string) $picture['height'] ) . '"';
-	}
-	echo ' alt="" loading="lazy" decoding="async"';
-	if ( '' !== $picture['position'] ) {
-		echo ' style="object-position:' . esc_attr( $picture['position'] ) . '"';
-	}
-	echo '></div>';
-};
-
 $afoideli_tcat_brands = array();
 foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
 	$afoideli_tcat_brands[] = null !== $afoideli_tcat_b['path']
@@ -59,11 +37,9 @@ foreach ( $afoideli_tcat_m['brands'] as $afoideli_tcat_b ) {
 	</div>
 	<?php if ( array() !== $afoideli_tcat_m['uses'] ) : ?>
 	<div class="tcat-uses tcat-js" role="group" aria-label="<?php echo esc_attr( $afoideli_tcat_l['uses'] ); ?>">
+		<button type="button" data-every aria-pressed="true"><?php echo esc_html( $afoideli_tcat_l['every'] ); ?></button>
 		<?php foreach ( $afoideli_tcat_m['uses'] as $afoideli_tcat_u ) : ?>
-		<button type="button" class="tcat-use" data-use="<?php echo esc_attr( $afoideli_tcat_u['id'] ); ?>" data-choice="<?php echo esc_attr( (string) $afoideli_tcat_u['choice'] ); ?>" aria-pressed="false" aria-controls="products">
-			<?php $afoideli_tcat_media( $afoideli_tcat_u['picture'] ); ?>
-			<span class="tcat-label"><?php echo esc_html( $afoideli_tcat_u['label'] ); ?></span>
-		</button>
+		<button type="button" class="tcat-use" data-use="<?php echo esc_attr( $afoideli_tcat_u['id'] ); ?>" data-choice="<?php echo esc_attr( (string) $afoideli_tcat_u['choice'] ); ?>" aria-pressed="false" aria-controls="products"><?php echo esc_html( $afoideli_tcat_u['label'] ); ?></button>
 		<?php endforeach; ?>
 	</div>
 	<?php endif; ?>

@@ -15,7 +15,6 @@
   overflow-wrap: anywhere;
 }
 .tcat-intro { margin-block-start: var(--space-2); }
-.tcat-use .tcat-label { font-size: var(--catalogue-detail); overflow-wrap: anywhere; }
 .ad-page .ad-card__brand,
 .ad-page :is(.nt-maker, .tp-maker, .sp-brand, .ic-maker, .tc-maker) {
   font-size: var(--catalogue-label);
@@ -101,8 +100,6 @@
   }
 }
 @media (max-width: 369px) {
-  .tcat-uses { gap: var(--space-1); }
-  .tcat-use .tcat-label { font-size: var(--catalogue-label); letter-spacing: -.025em; }
   .sanitary .tiles-looks { column-gap: var(--space-2); justify-content: flex-start; }
   .ad-page .sanitary .tiles-head h1 { font-size: clamp(30px, 9.5vw, 35px); }
 }

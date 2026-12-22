@@ -98,6 +98,9 @@ this family also:
 
 ## 2. How the page is laid out
 
+**Uses and finish names (D-212).** The uses are words on one line, «Όλα» first and chosen until a use is; they carry no picture. The Finish filter keeps the
+general families of D-211. It governs any differences below.
+
 **Compacting (D-211).** Type and Finish by general families; no Mounting filter. "Compacting (D-211)" of `docs/design/pages/TAP_CATEGORY.md` holds the
 rules, and governs any differences below.
 

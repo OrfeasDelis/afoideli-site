@@ -225,8 +225,8 @@ function afoideli_ltaps_collection_order( array $collections, string $lang ): ar
 /**
  * What every projection needs of the whole catalogue, read once: each maker's name and slug; each collection's
  * category; for each language, the tap collections published in it with what their order needs, how many of the page's
- * products each holds, the order of the collections (the list of the collection filter) and, for each use, the picture
- * of its shortcut: the first product with that use and a picture, going through the groups in their order (D-063).
+ * products each holds, the order of the collections (the list of the collection filter) and, for each use, the
+ * id its shortcut carries.
  *
  * @param object $source The builder's source: records(), published(), langs().
  * @param string $family The family.
@@ -270,8 +270,6 @@ function afoideli_ltaps_prepare( $source, string $family ): array {
 		}
 		$context['collections'][ $uid ] = $entry;
 	}
-	$products = array();
-	$pictures = array();
 	foreach ( $source->records( 'product' ) as $uid => $record ) {
 		if ( AFOIDELI_LTAPS_CATEGORY !== afoideli_ltaps_product_category( $record, $context ) || ! is_string( $record['slug'] ?? null ) ) {
 			continue;
@@ -306,38 +304,12 @@ function afoideli_ltaps_prepare( $source, string $family ): array {
 			if ( '' !== $set ) {
 				$context['counts'][ $lang ][ $set ] = ( $context['counts'][ $lang ][ $set ] ?? 0 ) + 1;
 			}
-			$products[ $lang ][ $uid ] = afoideli_ltaps_product_sort( $record, $lang, $context ) + array( 'uses' => afoideli_ltaps_uses( $record ) );
-			$picture                   = afoideli_listing_picture( $record, $lang );
-			if ( '' !== $picture['src'] ) {
-				$pictures[ $lang ][ $uid ] = $picture;
-			}
 		}
 	}
 	foreach ( $source->langs() as $lang ) {
-		$order                     = afoideli_ltaps_collection_order( $sorts[ $lang ] ?? array(), $lang );
-		$context['order'][ $lang ] = $order;
-		$groups                    = afoideli_ltaps_groups( $order, $products[ $lang ] ?? array(), $lang );
+		$context['order'][ $lang ] = afoideli_ltaps_collection_order( $sorts[ $lang ] ?? array(), $lang );
 		foreach ( array_keys( AFOIDELI_LTAPS_USES ) as $use ) {
-			$found = null;
-			foreach ( $groups as $ids ) {
-				foreach ( $ids as $id ) {
-					if ( in_array( $use, $products[ $lang ][ $id ]['uses'], true ) && isset( $pictures[ $lang ][ $id ] ) ) {
-						$found = $pictures[ $lang ][ $id ];
-						break 2;
-					}
-				}
-			}
-			$context['uses'][ $lang ][ $use ] = afoideli_ltaps_sample(
-				array(
-					'use'     => $use,
-					'picture' => null === $found ? null : array(
-						'src'      => $found['src'],
-						'width'    => $found['width'],
-						'height'   => $found['height'],
-						'position' => $found['position'],
-					),
-				)
-			);
+			$context['uses'][ $lang ][ $use ] = afoideli_ltaps_sample( array( 'use' => $use ) );
 		}
 	}
 	return $context;
@@ -620,7 +592,7 @@ function afoideli_ltaps_set_order( array $context, string $lang ): array {
 return array(
 	'family'    => 'tap-category',
 	'category'  => AFOIDELI_LTAPS_CATEGORY,
-	'version'   => 5,
+	'version'   => 6,
 	'page_type' => 'category',
 	'kinds'     => array(
 		'collection' => 'collection',
