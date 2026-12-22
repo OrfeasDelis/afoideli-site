@@ -298,6 +298,25 @@
   [data-afd-look~="makers"] .ad-page .makers .makers-step { right: calc(var(--fx-pad) - 12px); margin: 0; }
 }
 
+/* taps: the index of a tap collection is one strip under its photograph, the finishes begin at the page's edge, larger, and the
+ * facts stand beside their heading */
+[data-afd-look~="taps"] .ad-page .study .no-index { margin-block: 0; padding-block: 0; }
+[data-afd-look~="taps"] .ad-page .study .no-jumps { margin: 0; border-top: 0; gap: 0 clamp(24px, 3vw, 48px); }
+[data-afd-look~="taps"] .ad-page .study .no-index + .no-models { margin-top: clamp(40px, 4.4vw, 76px); }
+[data-afd-look~="taps"] .ad-page .study .no-finishes > div { gap: 14px 10px; }
+@media (min-width: 761px) {
+  [data-afd-look~="taps"] .ad-page .study .no-finishes > div { grid-template-columns: 58px repeat(auto-fill, minmax(84px, 1fr)); max-width: none; }
+  [data-afd-look~="taps"] .ad-page .study .no-finishes :is(img, .no-disc) { width: 44px; height: 44px; }
+  [data-afd-look~="taps"] .ad-page .study .no-finishes .no-all { justify-items: start; }
+  [data-afd-look~="taps"] .ad-page .study .no-finishes .no-all span { min-height: 44px; min-width: 44px; }
+}
+@media (min-width: 1051px) {
+  [data-afd-look~="taps"] .ad-page .study .no-doc:not(:has(figure)) > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--fx-pad); max-width: none; align-items: start; }
+  [data-afd-look~="taps"] .ad-page .study .no-doc:not(:has(figure)) > div > * { grid-column: 2; }
+  [data-afd-look~="taps"] .ad-page .study .no-doc:not(:has(figure)) > div > h2 { grid-column: 1; grid-row: 1 / span 9; }
+  [data-afd-look~="taps"] .ad-page .study .no-doc:not(:has(figure)) > div > ul { margin-top: 6px; }
+}
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it
