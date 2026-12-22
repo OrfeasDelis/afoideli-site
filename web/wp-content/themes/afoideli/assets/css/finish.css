@@ -317,6 +317,12 @@
   [data-afd-look~="taps"] .ad-page .study .no-doc:not(:has(figure)) > div > ul { margin-top: 6px; }
 }
 
+/* names: a card's name has one weight on every page, and a line under it only when pointed at */
+[data-afd-look~="names"] .ad-page main :is(.ad-card .ad-card__name, .no-product h4, .no-product h4 span) { font-weight: 400; }
+[data-afd-look~="names"] .ad-page main .ad-card--model .ad-card__name { letter-spacing: -.025em; }
+[data-afd-look~="names"] .ad-page main .po-visual h3 { text-decoration: none; }
+[data-afd-look~="names"] .ad-page main .po-visual a:hover h3 { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it
