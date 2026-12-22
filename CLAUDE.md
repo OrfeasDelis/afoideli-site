@@ -59,7 +59,7 @@ The owner's brief for the rebuild, in his words:
 > multi-service syncs.
 
 One exception, for the time before launch: the pictures are in his Vercel Blob store until the site has a server
-(D-026). The live site reads nothing from Vercel.
+(D-026). Then they live on the server, sent there by `npm run media:server` (D-218). The live site reads nothing from Vercel.
 
 One person builds and runs this site, with AI sessions. The priorities he set are simplicity, long-term robustness
 and session-to-session continuity. When two designs both work, the one with fewer moving parts wins.
@@ -145,6 +145,7 @@ npm run schemas:export         write schema/ again after a change to lib/content
 npm run digest                 turn a collected collection into records (see scraping/README.md)
 npm run media:pull             fetch the pictures of the list from the picture store (--dry-run lists what is missing)
 npm run media:upload           send the pictures of the list the store lacks to it (a dry run; --apply uploads, D-026)
+npm run media:server           what the site's server lacks of the pictures; --apply sends it, over ssh (D-218)
 npm run preview                the theme's pack pages and the proposals at http://localhost:3205, without WordPress
 npm run site                   the whole site of this checkout as a WordPress at http://localhost:8088 (D-207);
                                needs PHP 8 with pdo_sqlite and WP-CLI; rebuilt from the checkout on every run

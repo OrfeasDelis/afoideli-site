@@ -16,6 +16,7 @@
     "locks:check": "node scripts/locks-check.ts",
     "locks:pin": "node scripts/locks-pin.ts",
     "media:manifest": "node scripts/media-manifest.ts",
+    "media:server": "node scripts/media-server.ts",
     "media:pull": "node scripts/media-pull.ts",
     "media:upload": "node scripts/media-upload.ts",
     "media:widths": "node scripts/media-widths.ts",

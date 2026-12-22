@@ -175,6 +175,17 @@ function afoideli_render( $html ) {
 }
 
 /**
+ * A head's picture addresses with the site's own address before them, where the site serves the pictures itself (D-218):
+ * a search engine or a message preview reads them without the page. One address, or a srcset's list.
+ *
+ * @param string $value A path /media/…, a srcset of them, or anything else, which is returned as it is.
+ * @return string
+ */
+function afoideli_media_absolute( $value ) {
+	return (string) preg_replace( '#(^|, )/media/#', '${1}' . afoideli_home() . '/media/', $value );
+}
+
+/**
  * Resolves a value of a record's head for use as an address or a text: tokens are replaced, and a site path becomes
  * its WordPress address. Not escaped: the caller escapes for where it prints.
  *
@@ -186,6 +197,9 @@ function afoideli_head_value( $value ) {
 		return '';
 	}
 	$value = (string) $value;
+	if ( '' === afoideli_media_base() ) {
+		$value = afoideli_media_absolute( str_replace( '%%MEDIA%%', '', $value ) );
+	}
 	if ( str_contains( $value, '%%' ) ) {
 		$value = (string) preg_replace_callback(
 			AFOIDELI_TOKENS,
