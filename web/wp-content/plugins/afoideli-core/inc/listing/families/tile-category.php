@@ -536,7 +536,7 @@ return array(
 			'id'    => 1,
 			'order' => 'text',
 			'label' => array(
-				'el' => 'Εργοστάσιο',
+				'el' => 'Brand',
 				'en' => 'Brand',
 			),
 		),

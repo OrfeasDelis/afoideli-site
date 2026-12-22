@@ -61,9 +61,9 @@ function afoideli_tiles_labels( $lang ) {
 		'search'         => 'Αναζήτηση',
 		'previous'       => 'Προηγούμενες',
 		'more_options'   => 'Επόμενες επιλογές',
-		'clear'          => 'Καθαρισμός',
+		'clear'          => 'Καθαρισμός φίλτρων',
 		'remove'         => 'Αφαίρεση',
-		'apply'          => 'Εμφάνιση',
+		'apply'          => 'Εμφάνιση αποτελεσμάτων',
 		'close'          => 'Κλείσιμο',
 		'no_options'     => 'Δεν βρέθηκαν επιλογές.',
 		'empty'          => 'Δεν βρέθηκαν αποτελέσματα για αυτές τις επιλογές.',
@@ -72,15 +72,15 @@ function afoideli_tiles_labels( $lang ) {
 		'from'           => 'από',
 		'coll_one'       => '%d συλλογή',
 		'coll_other'     => '%d συλλογές',
-		'makers_one'     => '%d εργοστάσιο',
-		'makers_other'   => '%d εργοστάσια',
+		'makers_one'     => '%d brand',
+		'makers_other'   => '%d brands',
 		'description'    => '%1$s: %2$s των %3$s.',
 		'and'            => 'και',
 		'pending'        => 'Εικόνα σε αναμονή',
 		'page'           => 'σελίδα %d',
-		'failed'         => 'Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.',
-		'retry'          => 'Ξανά',
-		'brands'         => 'Εργοστάσια',
+		'failed'         => 'Τα αποτελέσματα δεν φορτώθηκαν.',
+		'retry'          => 'Δοκιμάστε ξανά',
+		'brands'         => 'Brands',
 		'business'       => 'Αφοί Δελή',
 	);
 	$en = array(
@@ -96,7 +96,7 @@ function afoideli_tiles_labels( $lang ) {
 		'search'         => 'Search',
 		'previous'       => 'Previous',
 		'more_options'   => 'More options',
-		'clear'          => 'Clear all',
+		'clear'          => 'Clear filters',
 		'remove'         => 'Remove',
 		'apply'          => 'Show results',
 		'close'          => 'Close',
@@ -113,8 +113,8 @@ function afoideli_tiles_labels( $lang ) {
 		'and'            => 'and',
 		'pending'        => 'Image pending',
 		'page'           => 'page %d',
-		'failed'         => 'Could not load results. Please try again.',
-		'retry'          => 'Retry',
+		'failed'         => 'The results did not load.',
+		'retry'          => 'Try again',
 		'brands'         => 'Brands',
 		'business'       => 'Afoi Deli',
 	);
@@ -461,7 +461,7 @@ function afoideli_tiles_card_terms( $name, $line, $lang ) {
 
 /**
  * Some cards of the listing tables made ready to print: each with its address, its picture and its words. An exact code
- * (D-185, 3) that is one of the collection's own rows is named on the card («Sabbia · Grana · 60x120 cm · 781549») and
+ * (D-185, 3) that is one of the collection's own rows is named on the card («Sabbia, Grana, 60x120 cm, 781549») and
  * the card links to it, `?col=&sur=&cod=#sizes`; the code of a decor finds its collection's card as it is.
  *
  * @param array  $cards Cards of afoideli_listing_slice().
@@ -475,7 +475,6 @@ function afoideli_tiles_dress( $cards, $lang, $exact = '' ) {
 		$card['path']           = $prefix . '/collections/' . $card['slug'];
 		$card['clean']          = $card['path'];
 		$card['picture']['url'] = afoideli_family_media( $card['picture']['src'] );
-		$card['brand']['path']  = $prefix . '/brands/' . $card['brand']['id'];
 		$card['code']           = '';
 		$row                    = '' !== $exact ? ( $card['codes'][ $exact ] ?? null ) : null;
 		if ( is_array( $row ) ) {
@@ -488,7 +487,7 @@ function afoideli_tiles_dress( $cards, $lang, $exact = '' ) {
 				'strlen'
 			);
 			$card['path'] .= '?' . implode( '&', array_map( static fn( $k, $v ) => $k . '=' . rawurlencode( $v ), array_keys( $query ), $query ) ) . '#sizes';
-			$card['code']  = implode( ' · ', array_filter( array( $row[2], $row[3], $row[4], $row[5] ), 'strlen' ) );
+			$card['code']  = implode( ', ', array_filter( array( $row[2], $row[3], $row[4], $row[5] ), 'strlen' ) );
 		}
 		unset( $card['codes'] );
 		$cards[ $at ] = $card;
@@ -616,13 +615,8 @@ function afoideli_tiles_model( $hit, $lang ) {
 			'label'   => $labels['all'],
 			'path'    => $base,
 			'current' => null === $look,
-			'count'   => (int) ( $hit['list']['totals']['collection'] ?? 0 ),
 		),
 	);
-	if ( null !== $look ) {
-		$all              = afoideli_listing_list( AFOIDELI_TILES_FAMILY, $lang, '' );
-		$looks[0]['count'] = (int) ( $all['totals']['collection'] ?? 0 );
-	}
 	foreach ( $hit['looks'] as $id => $entry ) {
 		if ( empty( $subs[ $id ]['collection'] ) ) {
 			continue;
@@ -632,7 +626,6 @@ function afoideli_tiles_model( $hit, $lang ) {
 			'label'   => $entry['short'],
 			'path'    => $base . '/' . $id,
 			'current' => null !== $look && $look['id'] === $id,
-			'count'   => (int) $subs[ $id ]['collection'],
 		);
 	}
 
@@ -640,6 +633,7 @@ function afoideli_tiles_model( $hit, $lang ) {
 	$makers = array();
 	foreach ( afoideli_listing_all_choices( $definition, $list, 'maker', 200 ) as $maker ) {
 		$makers[] = array(
+			'id'   => $maker['sample'],
 			'name' => $maker['text'],
 			'path' => '' !== $maker['sample'] ? $prefix . '/brands/' . $maker['sample'] : '',
 		);
@@ -679,11 +673,24 @@ function afoideli_tiles_model( $hit, $lang ) {
 		'number'   => (int) $hit['number'],
 		'here'     => afoideli_family_sequence_path( $path, $hit['view'], (int) $hit['number'] ),
 		'other'    => $hit['other'],
-		'home'     => array(
-			'label' => afoideli_word( $lang, 'site.common.home', 'en' === $lang ? 'Home' : 'Αρχική' ),
-			'path'  => '' === $prefix ? '/' : '/en',
+		'crumbs'   => array_values(
+			array_filter(
+				array(
+					array(
+						'label' => afoideli_word( $lang, 'site.common.home', 'en' === $lang ? 'Home' : 'Αρχική' ),
+						'path'  => '' === $prefix ? '/' : '/en',
+					),
+					array(
+						'label' => $hit['category']->name,
+						'path'  => $base,
+					),
+					null === $look ? null : array(
+						'label' => $look['name'],
+						'path'  => $path,
+					),
+				)
+			)
 		),
-		'trail'    => afoideli_word( $lang, 'site.shell.breadcrumb', 'en' === $lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ),
 		'looks'    => $looks,
 		'scope'    => $scope,
 		'shown'    => $shown,
@@ -726,7 +733,7 @@ function afoideli_tiles_heading( $model ) {
 }
 
 /**
- * The scope's sentence for screen readers (D-185): «148 συλλογές από 6 εργοστάσια.», the unfiltered
+ * The scope's sentence for screen readers (D-185): «148 συλλογές από 6 brands.», the unfiltered
  * counts of the page, whatever the selection.
  *
  * @param array $model afoideli_tiles_model().
@@ -846,18 +853,5 @@ function afoideli_tiles_structured_data( $model, $description, $canonical, $pict
 		);
 		$page['mainEntity']   = afoideli_family_collection_list( $collections );
 	}
-	$crumbs = array(
-		$model['home'],
-		array(
-			'label' => $model['name'],
-			'path'  => $model['base'],
-		),
-	);
-	if ( null !== $model['look'] ) {
-		$crumbs[] = array(
-			'label' => $model['look']['name'],
-			'path'  => $model['path'],
-		);
-	}
-	return afoideli_family_graph( array( $page, afoideli_family_breadcrumb( $crumbs, $canonical ) ) );
+	return afoideli_family_graph( array( $page, afoideli_family_breadcrumb( $model['crumbs'], $canonical ) ) );
 }

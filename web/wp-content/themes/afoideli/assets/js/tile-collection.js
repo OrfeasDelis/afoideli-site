@@ -4,13 +4,13 @@
  * texture, size, thickness and code is in the HTML the server sends (views/tile-collection.php).
  *
  * v2 (D-180): the script of the approved proposal of pull request #103 (docs/design/proposals/tile-collection/
- * proposal.js), carried into the theme. It adds the room photographs' count, arrows, captions and viewer; the choice of
+ * proposal.js), carried into the theme. It adds the room photographs' arrows and viewer; the choice of
  * colour, texture, surface, size, thickness and decor (D-211), the colour filter of a long palette; one fixed picture
  * that follows the colour, the texture and the decor and never the size; the table of codes under its fold with a size
  * filter; the selection in the page's address and the
  * language links (col, sur, cod; siz); the saved list (AFD.saved.toggle), the request band (AFD.enquiry.prefill), and
  * «Add to board», which asks the Moodboards selection route (D-160) what the selection places and places it on board
- * A or B (AFD.moodboards.add), an exact article or a labelled visual reference.
+ * A or B (AFD.moodboards.add).
  * It reads only what the server sent; every word it writes is read from the page or from the site's configuration.
  * Plain script, no library. Nothing throws when a piece of the page is missing.
  */
@@ -29,7 +29,8 @@
   const site = () => w.AFD || {};
   const path = one("input[name=page]")?.value || w.location.pathname;
   const name = plain(one("h1"));
-  const brand = plain(one(".tc-brand a"));
+  const mark = one(".tc-brand");
+  const brand = mark?.querySelector("img")?.alt || plain(mark);
   const range = one(".tc-range");
   const room = one(".tc-room");
   const pending = (room && room.dataset.pending) || (range && range.dataset.pending) || "";
@@ -40,13 +41,11 @@
   const slides = all("a.tc-photo", room);
   const viewer = one(".tc-viewer", room);
   const stage = one(".tc-stage", viewer);
-  const bar = one(".tc-bar > span", viewer);
   const counters = all(".tc-arrows [role=status]", room);
   const captions = all(".tc-caption[data-photo]", room);
-  const count = (index) => String(index).padStart(2, "0");
   let current = 0;
 
-  /** Shows photograph `index`: the row, the count, the caption under the row and in the viewer, the viewer's picture. */
+  /** Shows photograph `index`: the row, its position for a screen reader, the viewer's caption and picture. */
   function show(index, moveTrack = true) {
     if (slides.length === 0) return;
     current = (index + slides.length) % slides.length;
@@ -54,14 +53,8 @@
     slides.forEach((slide, i) => {
       slide.tabIndex = i === current ? 0 : -1;
     });
-    for (const counter of counters) counter.textContent = count(current + 1) + " / " + count(slides.length);
-    let caption = null;
-    for (const line of captions) {
-      const here = Number(line.dataset.photo) === current;
-      line.hidden = !here;
-      if (here) caption = line;
-    }
-    if (bar !== null) bar.textContent = plain(caption);
+    for (const counter of counters) counter.textContent = [current + 1, counter.parentElement.dataset.of, slides.length].join(" ");
+    for (const line of captions) line.hidden = Number(line.dataset.photo) !== current;
     if (viewer !== null && viewer.open && stage !== null) {
       const picture = one("img", slides[current]);
       if (picture !== null) {
@@ -168,7 +161,7 @@
           ? plain(one(".ad-download__name", link.closest("li"))) : link.dataset.question + "?";
         request.context = [{
           id: "choice:" + (kind === "tile" ? article.id : collection + "-" + query.slice(1)),
-          label: itemName + " · " + subject,
+          label: itemName + ", " + subject,
           href: kind === "tile" ? article.href : path + query
         }];
       }
@@ -195,8 +188,7 @@
         copy.removeAttribute("sizes");
         copy.loading = "eager";
         copy.hidden = false;
-        const detailBar = one(".tc-bar > span", detailView);
-        if (detailBar !== null) detailBar.textContent = picture.alt;
+        one(".tc-caption", detailView).textContent = picture.alt;
         const detailStage = one(".tc-stage", detailView);
         if (detailStage !== null) detailStage.replaceChildren(copy);
         detailView.showModal();
@@ -222,7 +214,6 @@
   const codes = all('[name="article"]');
   const table = one(".tc-codes");
   const filter = one("select", table);
-  const reset = one(".tc-reset");
   const notice = one(".tc-changed");
   const search = one(".find-colour input");
   const invalid = one(".invalid-link");
@@ -265,18 +256,16 @@
     const keys = [label + " " + (choice?.dataset.pattern || ""), label].map(text => text.toLowerCase().replace(/[^a-z0-9.]+/gu, "-").replace(/^-|-$/gu, ""));
     const toned = keys.map(key => tones[key]).find(Boolean);
     const thumb = one("img", option(decor));
-    return { src: toned || thumb.src, exact: Boolean(toned), alt: [plain(one(".ad-sr", option(decor))), toned && label].filter(Boolean).join(" · ") };
+    return { src: toned || thumb.src, exact: Boolean(toned), alt: [plain(one(".ad-sr", option(decor))), toned && label].filter(Boolean).join(", ") };
   }
   function showColour() {
     const base = tones.find(input => input.value === tone(choice));
     if (base) base.checked = true;
     if (choice) choice.checked = true;
     for (const texture of textures) option(texture).hidden = tone(texture) !== tone(choice);
-    const title = one("#tone-title");
     const label = base ? plain(one(".tc-name", option(base))) : "";
-    if (title) title.textContent = label;
     const texture = choice?.dataset.pattern;
-    const words = [label, texture].filter(Boolean).join(" · ");
+    const words = [label, texture].filter(Boolean).join(", ");
     const chip = choice && one("img", option(choice));
     const worn = decorPicture(label);
     const src = worn?.src || selected?.dataset.picture || chip?.src;
@@ -303,15 +292,19 @@
     if (range.hasAttribute("data-strip") && src) one(".specimen").style.setProperty("--strip", "url(" + JSON.stringify(src) + ")");
     const about = one(".tc-about");
     if (about) about.textContent = base?.dataset.about || "";
+    const toneCode = one(".tc-tone");
+    if (toneCode) {
+      toneCode.lastElementChild.textContent = base?.dataset.code || "";
+      toneCode.hidden = !base?.dataset.code;
+    }
     if (boardAction) boardAction.hidden = Boolean(worn) || !src || !picture || (picture.complete && !picture.naturalWidth);
-    if (reset) reset.hidden = choice === first && selected === initial && !decor;
     const order = one(".tc-order");
     if (order) order.hidden = (!selected && !byColour) || Boolean(worn);
     const shows = one(".tc-shows");
     if (shows) {
       shows.hidden = !worn;
       if (worn) {
-        one("span", shows).textContent = worn.alt + (worn.exact ? "" : " · " + shows.dataset.other);
+        one("span", shows).textContent = worn.alt + (worn.exact ? "" : ", " + shows.dataset.other);
         one("a", shows).href = decor.dataset.href;
       }
     }
@@ -321,8 +314,8 @@
     if (!selected) return;
     const heading = one(".tc-finish th > span", selected.closest("tbody"));
     const line = [words, plain(heading?.lastChild),
-      row(selected).dataset.size, plain(row(selected).cells[1]), selected.value].filter(Boolean).join(" · ");
-    one("[data-article-status]").textContent = line;
+      row(selected).dataset.size, plain(row(selected).cells[1]), selected.value].filter(Boolean).join(", ");
+    one("[data-article-status]").textContent = selected.value;
     article = { id: collection + "-" + selected.value, kind: "selection", brand, name: name + " " + selected.value,
       sel: line, href: path + "?" + queryFor(selected) };
     const own = selected.dataset.picture || chip?.src;
@@ -332,22 +325,22 @@
     });
   }
 
-  /** Narrows a list of choices to the values a set holds, marks the chosen one, and hides a list of one or none. */
-  function narrow(inputs, held, value, least = 2) {
+  /** Narrows a list of choices to the values a set holds, marks the chosen one, and hides an empty list. */
+  function narrow(inputs, held, value) {
     const picker = inputs[0]?.closest("fieldset");
     if (!picker) return;
     for (const input of inputs) {
       option(input).hidden = !held.has(input.value);
       input.checked = input.value === value;
     }
-    picker.hidden = !selected || held.size < least;
+    picker.hidden = !selected || !held.size;
   }
   // The choices the chosen colour leaves: its surfaces, its sizes, and the thicknesses of the size in the surface.
   function choices() {
     const own = codes.filter(code => colourOf(code) === choice);
     const at = selected ? row(selected).dataset : {};
-    narrow(surfaces, new Set(own.map(surface)), selected ? surface(selected) : "", 1);
-    narrow(sizes, new Set(own.map(code => row(code).dataset.siz)), at.siz, 1);
+    narrow(surfaces, new Set(own.map(surface)), selected ? surface(selected) : "");
+    narrow(sizes, new Set(own.map(code => row(code).dataset.siz)), at.siz);
     narrow(gauges, new Set(own.filter(code => surface(code) === (selected && surface(selected)) && row(code).dataset.siz === at.siz)
       .map(code => row(code).dataset.thk)), at.thk);
     for (const code of codes) code.closest("tr").classList.toggle("is-chosen", code === selected);
@@ -364,7 +357,7 @@
       history.replaceState(history.state, "", location.pathname + search + location.hash);
       lastQuery = search;
     }
-    for (const link of d.querySelectorAll(".fh-lang, .fb-footer-lang a[lang]")) {
+    for (const link of d.querySelectorAll("a.fh-lang[lang]")) {
       const url = new URL(link.href);
       url.search = search;
       url.hash = search && (write || location.hash) ? "range" : "";
@@ -452,14 +445,6 @@
     choose(next, closestCode(codes.filter(code => colourOf(code) === next)), true);
     revealChoice();
   });
-  reset?.addEventListener("click", () => {
-    decor = null;
-    if (decors.length) decors[0].checked = true;
-    clearSearch();
-    choose(first, initial);
-    revealChoice();
-    one('.tc-slab input:checked')?.focus();
-  });
   for (const link of all(".tc-floor")) {
     link.addEventListener("click", event => {
       if (modified(event)) return;
@@ -471,12 +456,13 @@
       revealChoice();
       history.pushState(null, "", "#range");
       range.scrollIntoView();
-      one(".tc-slab input:checked")?.focus({preventScroll:true});
+      viewer.addEventListener("close", () => one(".tc-slab input:checked")?.focus({ preventScroll: true }), { once: true });
+      viewer.close();
     });
   }
 
   // «Add to board» (D-180): the Moodboards selection route (D-160) answers what the selection places, an exact article
-  // or a visual reference; the dialog says which before anything is added, then places it on board A or B.
+  // or a visual reference; the dialog places it on board A or B.
   const dialog = one(".board-dialog");
   const openBoard = one(".board-open");
   // The Moodboards store and its configuration load after this script: both are read when they are used.
@@ -485,7 +471,6 @@
     const status = one("[role=status]", dialog);
     const link = one(".board-link", dialog);
     const pair = one(".board-pair", dialog);
-    const note = one(".reference", dialog);
     let answer = null;
     const json = { headers: { Accept: "application/json" }, credentials: "omit" };
     // What a tile's selection places: an exact article, or a visual reference.
@@ -507,8 +492,7 @@
       if (settings && settings.board) link.href = settings.board;
       const preview = one("img", dialog);
       preview.src = picture.currentSrc || picture.src;
-      one("b", dialog).textContent = article?.sel || picture.alt;
-      note.hidden = true;
+      one("figcaption", dialog).textContent = article?.sel || picture.alt;
       pair.hidden = true;
       link.hidden = true;
       status.textContent = words.loading || "";
@@ -525,7 +509,6 @@
         return;
       }
       status.textContent = "";
-      note.hidden = !!answer.exact;
       pair.hidden = false;
       one("button", pair).focus();
     });

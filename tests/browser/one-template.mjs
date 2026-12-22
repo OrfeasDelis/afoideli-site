@@ -26,7 +26,7 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
   await page.locator('.cc-group[aria-label="Είδος"] a', { hasText: "Άγκιστρα" }).click();
   await page.waitForFunction(() => document.querySelectorAll("#products article").length === 2);
   assert.match(decodeURIComponent(page.url()), /\?line=Άγκιστρα$/);
-  assert.equal(await page.locator('.cc-chips a[aria-current="true"]', { hasText: "Άγκιστρα" }).count(), 1);
+  assert.equal(await page.locator('.cc-group a[aria-current="true"]', { hasText: "Άγκιστρα" }).count(), 1);
   assert.equal(await page.evaluate(() => document.activeElement.textContent), "Άγκιστρα");
   assert.equal(await page.locator("#collections article").count(), 3, "the collections stay");
   await page.goBack();
@@ -34,6 +34,17 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
   await page.locator("#products .td-page a").click();
   await page.waitForFunction(() => document.querySelectorAll("#products article").length === 29);
   assert.equal(new Set(await page.locator("#products article").evaluateAll((cards) => cards.map((card) => card.dataset.id))).size, 29, "each product once");
+  // A group in a list (D-217): it opens, Escape closes it, a choice names itself on the closed list and keeps the focus.
+  const menu = page.locator('.cc-menu[aria-label="Συλλογή"]');
+  await menu.locator("summary").click();
+  await page.keyboard.press("Escape");
+  assert.equal(await menu.evaluate((node) => node.open), false);
+  await menu.locator("summary").click();
+  await menu.locator("a", { hasText: "BROWNIE" }).click();
+  await page.waitForFunction(() => document.querySelectorAll("#products article").length === 4);
+  assert.match(page.url(), /\?set=BROWNIE$/);
+  assert.equal(await text(page, '.cc-menu[aria-label="Συλλογή"] summary'), "Συλλογή: BROWNIE");
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), "Συλλογή: BROWNIE");
   await page.close();
 }
 
@@ -42,12 +53,13 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
   const page = await open("/categories/natural-materials/");
   await page.locator("#colours h3 a", { hasText: "MAVEL" }).click();
   await page.waitForURL(/\/collections\/euval-matheria\/\?col=mavel/);
-  assert.equal(await text(page, "#tone-title"), "MAVEL");
-  assert.match(await text(page, ".tc-about"), /^82\.60/);
+  const chosen = ".tc-slab:has(:checked) .tc-name";
+  assert.equal(await text(page, chosen), "MAVEL");
+  assert.match(await text(page, ".tc-tone"), /82\.60$/);
   assert.equal(await page.locator(".invalid-link").isVisible(), false);
   // Another colour: the picture, its words and the address follow; the request names it.
   await page.locator(".tc-slab", { hasText: "NUREK" }).click();
-  assert.equal(await text(page, "#tone-title"), "NUREK");
+  assert.equal(await text(page, chosen), "NUREK");
   assert.match(page.url(), /\?col=nurek/);
   assert.match(await page.locator(".tc-sample img").getAttribute("src"), /nurek/i);
   // «Add to board» places that colour, a visual reference.
@@ -65,10 +77,23 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
   const page = await open("/collections/original-parquet-impregnati/");
   await page.locator(".tc-slab", { hasText: "Cognac" }).click();
   await page.locator(".finish-picker label", { hasText: "Rustic Select" }).click();
-  assert.match(await text(page, "[data-article-status]"), /^Cognac · Rustic Select · DOGHE TOSCANE 190 · .*DT\/RO\/Q\/RX$/);
+  // The choices say what is chosen; the line under them only its code (D-217). The request still names all of it.
+  assert.equal(await text(page, "[data-article-status]"), "DT/RO/Q/RX");
+  assert.match(await page.locator(".tc-save").getAttribute("aria-description"), /^Cognac, Rustic Select, DOGHE TOSCANE 190, .*DT\/RO\/Q\/RX$/);
   await page.locator(".size-picker label", { hasText: "SPINA ITALIANA" }).click();
-  assert.match(await text(page, "[data-article-status]"), /SPINA ITALIANA/);
+  assert.match(await page.locator(".tc-save").getAttribute("aria-description"), /SPINA ITALIANA/);
   assert.match(await page.locator(".specimen").getAttribute("style"), /cognac/i);
+  await page.close();
+}
+
+// Tiles for which the maker prints no code (D-217): their sizes are a list, once, and a colour is asked for by itself.
+{
+  const page = await open("/collections/mutina-din/");
+  assert.equal(await page.locator(".tc-query, .tc-codes input").count(), 0);
+  assert.equal(await page.locator(".tc-codes tr[data-siz]").count(), 4);
+  await page.locator(".tc-slab", { hasText: "Dark Green" }).click();
+  await page.locator(".tc-order a").click();
+  await attached(page, "/collections/mutina-din?col=dark-green");
   await page.close();
 }
 

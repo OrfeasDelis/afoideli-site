@@ -66,9 +66,9 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
 
   // ---------------------------------------------------------------------------------------- the materials' own parts
   const koren = (await get("/collections/euval-matheria/")).html;
-  check("a page without codes opens on the colour its photograph names, with its code and words", /id="tone-title">KOREN</.test(koren) && /class="tc-about[^"]*">83\.10 · /.test(koren));
+  check("a page without codes opens on the colour its photograph names, with its code and words", /name="colour" value="koren" checked/.test(koren) && /class="tc-summary tc-tone"><span[^>]*>Κωδικός<\/span> <span>83\.10</.test(koren) && /class="tc-about">[^<]/.test(koren));
   const mavel = (await get("/collections/euval-matheria/?col=mavel")).html;
-  check("a colour in the address opens on it, and the canonical stays", /id="tone-title">MAVEL</.test(mavel) && /<link rel="canonical" href="[^"?]*\/collections\/euval-matheria\/"/.test(mavel));
+  check("a colour in the address opens on it, and the canonical stays", /name="colour" value="mavel" checked/.test(mavel) && /<link rel="canonical" href="[^"?]*\/collections\/euval-matheria\/"/.test(mavel));
   const wood = read("collections/original-parquet-impregnati.json");
   const oak = (await get("/collections/original-parquet-impregnati/")).html;
   const codes = Object.values(wood.formats).flat().flatMap((row) => Object.values(row.codes || {}).filter(Boolean));

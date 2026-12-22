@@ -86,7 +86,7 @@ function afoideli_look_name( $name ) {
 }
 
 /**
- * The collection that closes a product's page: a photograph of it in a room, its name and maker, its page. The widest of
+ * The collection that closes a product's page: a photograph of it in a room, its name, its page. The widest of
  * the hero, the gallery's first pictures and the card that the page does not show already. Null without a collection, a
  * photograph or a page in this language.
  *
@@ -94,7 +94,7 @@ function afoideli_look_name( $name ) {
  * @param string     $lang       "el" or "en".
  * @param string     $prefix     "" or "/en".
  * @param string[]   $shown      The addresses of the pictures the page shows.
- * @return array|null { name, path, maker, picture }
+ * @return array|null { name, path, picture }
  */
 function afoideli_look_room( $collection, $lang, $prefix, $shown = array() ) {
 	if ( ! is_array( $collection ) || ! is_string( $collection['slug'] ?? null ) ) {
@@ -109,7 +109,7 @@ function afoideli_look_room( $collection, $lang, $prefix, $shown = array() ) {
 		array_merge( array( $media['hero'] ?? null ), array_slice( (array) ( $media['gallery'] ?? array() ), 0, 8 ), array( $media['card'] ?? null ) ),
 		(string) ( $collection['name'] ?? '' ),
 		$prefix . '/collections/' . $collection['slug'],
-		afoideli_family_brand( (string) ( $collection['brand'] ?? '' ), $prefix )['name'],
+		'',
 		$lang,
 		$shown
 	);
@@ -121,10 +121,10 @@ function afoideli_look_room( $collection, $lang, $prefix, $shown = array() ) {
  * @param array    $pictures ImageRefs, the first that suits is taken; one that lies wide goes before one that stands.
  * @param string   $name     The collection's name.
  * @param string   $path     Its page.
- * @param string   $maker    Its maker's name.
+ * @param string   $maker    Not read since D-217: the page names its brand once, at its head.
  * @param string   $lang     "el" or "en".
  * @param string[] $shown    Addresses of the pictures the page shows already.
- * @return array|null name, path, maker, picture.
+ * @return array|null name, path, picture.
  */
 function afoideli_look_room_of( $pictures, $name, $path, $maker, $lang, $shown = array() ) {
 	$best = null;
@@ -141,7 +141,6 @@ function afoideli_look_room_of( $pictures, $name, $path, $maker, $lang, $shown =
 	return null === $best ? null : array(
 		'name'    => $name,
 		'path'    => $path,
-		'maker'   => $maker,
 		'picture' => $best,
 	);
 }
@@ -160,6 +159,6 @@ function afoideli_look_room_html( $room, $lang ) {
 	$picture = $room['picture'];
 	return '<section class="pl-room" aria-labelledby="pl-room-title"><a href="' . esc_url( afoideli_url( $room['path'] ) ) . '">'
 		. '<span class="pl-room__photo"><img src="' . esc_url( $picture['url'] ) . '"' . afoideli_family_srcset_attrs( $picture['url'], $picture['width'], '100vw' ) . ' width="' . (int) $picture['width'] . '" height="' . (int) $picture['height'] . '" alt="' . esc_attr( $picture['alt'] ) . '" loading="lazy" decoding="async"></span>'
-		. '<span class="pl-room__line"><span class="pl-room__name"><span class="pl-room__maker">' . esc_html( $room['maker'] ) . '</span><h2 id="pl-room-title">' . esc_html( $room['name'] ) . '</h2></span>'
-		. '<span class="pl-room__go">' . esc_html( 'en' === $lang ? 'See the collection' : 'Δείτε τη συλλογή' ) . '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13.5M11.5 5l5 5-5 5"></path></svg></span></span></a></section>';
+		. '<span class="pl-room__line"><h2 id="pl-room-title">' . esc_html( $room['name'] ) . '</h2>'
+		. '<span class="pl-room__go">' . esc_html( 'en' === $lang ? 'See the collection' : 'Δείτε τη συλλογή' ) . '</span></span></a></section>';
 }

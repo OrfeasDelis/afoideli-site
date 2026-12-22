@@ -59,7 +59,7 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
     check(`${lang}: All answers 200`, all.status === 200, String(all.status));
     check(`${lang}: one h1, the category`, count(html, /<h1\b/g) === 1 && new RegExp(`<h1[^>]*>${tiles.label[lang]}</h1>`).test(html));
     const totals = plain((html.match(/<p class="td-totals ad-sr">([\s\S]*?)<\/p>/) || ["", ""])[1]);
-    const expected = lang === "en" ? `${before.collection.length} collections from ${brands.size} brands.` : `${before.collection.length} συλλογές από ${brands.size} εργοστάσια.`;
+    const expected = lang === "en" ? `${before.collection.length} collections from ${brands.size} brands.` : `${before.collection.length} συλλογές από ${brands.size} brands.`;
     check(`${lang}: the unfiltered scope is a sentence for screen readers in the first HTML («${totals}»)`, totals === expected, `${totals} vs ${expected}`);
     check(`${lang}: the list carries its count for paging`, JSON.stringify(tabCounts(html)) === JSON.stringify([before.collection.length]), String(tabCounts(html)));
     check(`${lang}: the name or code form follows the heading directly`, /<\/h1>\s*<p class="td-totals ad-sr">[\s\S]*?<\/p>\s*(?:<p id="td-help" class="ad-sr">[\s\S]*?<\/p>\s*)?<form class="td-query"[^>]*method="get"[^>]*role="search"/.test(html) && /<input type="search" name="q"/.test(html));
@@ -68,7 +68,7 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
     const subs = tiles.subs.map((sub) => sub.id);
     const inOrder = links.slice(1).every((id, at, list) => at === 0 || subs.indexOf(list[at - 1]) < subs.indexOf(id));
     check(`${lang}: the looks are plain text links in the taxonomy's order, All first and current, no picture`, links[0] === "all" && inOrder && links.length >= 2 && !/<img|<picture|background-image/.test(looks) && /data-look="all" aria-current="page"/.test(looks), links.join(","));
-    check(`${lang}: each look link names its collections for screen readers`, count(looks, /<span class="ad-sr">, \d+ (?:συλλογ|collection)/g) === links.length);
+    check(`${lang}: no count beside a look (D-217)`, !/\d+ (?:συλλογ|collection)/.test(looks));
     check(`${lang}: no look without a collection (Wallpaper)`, !links.includes("wallpaper"));
     populated.push(...links.slice(1).map((look) => [lang, look]));
     check(`${lang}: one list: no views, no products, no save and no board (D-211)`, !/td-views|data-kind=|id="products"|td-save|td-board|id="boards"/.test(html));
@@ -76,10 +76,10 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
     const collections = section(html, "collections");
     check(`${lang}: 24 collection cards and a plain link to the next 24`, cardIds(html, "collections").length === 24 && /\/categories\/tiles\/page\/2\//.test(nextOf(html, "collections") ?? ""));
     check(`${lang}: no colour, size or product count line on a collection card`, !/ad-facts|χρώματα<|διαστάσεις<|colours<|sizes</.test(collections));
-    check(`${lang}: each collection card links its maker's profile and its collection, apart`, count(collections, /<div class="td-owner type-brand-label" id="owner-[^"]+"><a href="[^"]*\/brands\/[a-z0-9-]+\/">/g) === 24 && count(collections, /<h3 class="type-h3"><a href="[^"]*\/collections\/[a-z0-9-]+\/"/g) === 24);
+    check(`${lang}: each collection card is one link, its name, with its brand under it in words (D-217)`, count(collections, /<\/h3>\s*<div class="td-info"[^>]*><p class="td-owner">[^<]+<\/p>/g) === 24 && !/\/brands\//.test(collections) && count(collections, /<h3 class="type-h3"><a href="[^"]*\/collections\/[a-z0-9-]+\/"/g) === 24);
     check(`${lang}: no Save plus on a collection`, !/td-save|savebtn/.test(collections));
     const makers = section(html, "makers");
-    check(`${lang}: the maker directory links every maker of the scope`, count(makers, /<a href="[^"]*\/brands\/[a-z0-9-]+\/">/g) === brands.size && /<h2[^>]*>(?:Εργοστάσια|Brands)<\/h2>/.test(makers));
+    check(`${lang}: the maker directory links every maker of the scope`, count(makers, /<a href="[^"]*\/brands\/[a-z0-9-]+\/">/g) === brands.size && /<h2[^>]*>Brands<\/h2>/.test(makers));
     check(`${lang}: the band follows`, /class="ad-assist"/.test(html));
     check(`${lang}: canonical without a query, the two languages and x-default`, new RegExp(`<link rel="canonical" href="http://localhost:\\d+${prefix}/categories/tiles/"`).test(html) && /hreflang="el"/.test(html) && /hreflang="en"/.test(html) && /hreflang="x-default"/.test(html));
     const ld = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
@@ -107,9 +107,9 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
   // --------------------------------------------------------------------------------- 2. the design's references, GET
   const mattone = await get(`/categories/tiles/terracotta/?maker=Florim&colour=${encodeURIComponent("Τερακότα")}`);
   check("Terracotta → Florim → the terracotta colour: one collection", JSON.stringify(cardIds(mattone.html, "collections")) === JSON.stringify(["florim-sensiterre"]), String(cardIds(mattone.html, "collections")));
-  check("the applied choices can each be removed, and Clear all keeps the look", /class="td-tags/.test(mattone.html) && count(mattone.html, /aria-label="Αφαίρεση · (?:Florim|Τερακότα)"/g) === 2 && /href="[^"]*\/categories\/tiles\/terracotta\/#results">Καθαρισμός/.test(mattone.html));
+  check("the applied choices can each be removed, and Clear all keeps the look", /class="td-tags/.test(mattone.html) && count(mattone.html, /aria-label="Αφαίρεση: (?:Florim|Τερακότα)"/g) === 2 && /href="[^"]*\/categories\/tiles\/terracotta\/#results">Καθαρισμός/.test(mattone.html));
   check("the filtered page's canonical is the look's own address", /<link rel="canonical" href="http:\/\/localhost:\d+\/categories\/tiles\/terracotta\/"/.test(mattone.html));
-  check("the scope sentence stays unfiltered", /<p class="td-totals ad-sr">4 συλλογές από 3 εργοστάσια\.<\/p>/.test(mattone.html));
+  check("the scope sentence stays unfiltered", /<p class="td-totals ad-sr">4 συλλογές από 3 brands\.<\/p>/.test(mattone.html));
   const code = await get("/en/categories/tiles/?q=781549");
   check("781549 opens the SensiTerre format row", JSON.stringify(cardIds(code.html, "collections")) === JSON.stringify(["florim-sensiterre"]) && decode(code.html).includes("/en/collections/florim-sensiterre/?col=sabbia-grana&sur=smart-in-out-r11-ptv&cod=781549#sizes") && /<p class="td-code">[^<]*781549<\/p>/.test(code.html));
   const onda = await get("/categories/tiles/?q=787177");
@@ -156,7 +156,7 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
     const prefix = lang === "en" ? "/en" : "";
     const page = await get(`${prefix}/categories/tiles/`);
     check(`${lang}: the count rises by one collection, with no purge by hand`, JSON.stringify(tabCounts(page.html)) === JSON.stringify([before.collection.length + 1]), String(tabCounts(page.html)));
-    check(`${lang}: the description and the maker directory name the new maker`, /<meta name="description" content="[^"]*ZZ Test Maker/.test(page.html) && /\/brands\/zz-test-maker\/">ZZ Test Maker/.test(section(page.html, "makers")));
+    check(`${lang}: the description and the maker directory name the new maker`, /<meta name="description" content="[^"]*ZZ Test Maker/.test(page.html) && /\/brands\/zz-test-maker\/"><span class="brand-mark">ZZ Test Maker/.test(section(page.html, "makers")));
     const look = await get(`${prefix}/categories/tiles/terracotta/`);
     check(`${lang}: the collection is on its look's page, with a plain link`, new RegExp(`data-id="zz-test-maker-prova"[\\s\\S]*?href="[^"]*/collections/zz-test-maker-prova[^"]*"`).test(look.html));
     const filtered = await get(`${prefix}/categories/tiles/terracotta/?maker=ZZ+Test+Maker`);

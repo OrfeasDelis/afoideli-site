@@ -80,11 +80,15 @@ function afoideli_browse_products( $record, $lang ) {
 	if ( $total < 2 ) {
 		return null;
 	}
-	$cards = afoideli_browse_after( afoideli_listing_slice( $definition, $list, 'product', 0, 96 ), (string) $record['id'], AFOIDELI_BROWSE );
+	$cards = afoideli_catpage_dress( afoideli_browse_after( afoideli_listing_slice( $definition, $list, 'product', 0, 96 ), (string) $record['id'], AFOIDELI_BROWSE ), 'product', $lang, false );
+	if ( count( $cards ) > 1 && 1 === count( array_unique( array_column( $cards, 'line' ) ) ) ) {
+		// What every card would say the same is not said on them.
+		$cards = array_map( static fn( $card ) => array( 'line' => '' ) + $card, $cards );
+	}
 	return array(
 		'title' => 'en' === $lang ? 'More from the collection' : 'Περισσότερα από τη συλλογή',
 		'more'  => null,
-		'cards' => afoideli_catpage_dress( $cards, 'product', $lang, afoideli_catpage_labels( $lang ), false ),
+		'cards' => $cards,
 	);
 }
 
@@ -114,7 +118,7 @@ function afoideli_browse_collections( $record, $lang, $brand ) {
 			'kind'    => 'collection',
 			'name'    => $name,
 			'path'    => $prefix . '/collections/' . $slug,
-			'brand'   => $maker,
+			'maker'   => $maker,
 			'line'    => $line,
 			'summary' => '',
 			'contain' => false,
@@ -124,15 +128,9 @@ function afoideli_browse_collections( $record, $lang, $brand ) {
 	$same   = afoideli_browse_after( array_values( array_filter( $own, static fn( $card ) => $category === $card['category'] ) ), $uid, AFOIDELI_BROWSE );
 	$others = array_slice( array_values( array_filter( $own, static fn( $card ) => $category !== $card['category'] ) ), 0, max( 0, AFOIDELI_BROWSE - count( $same ) ) );
 	foreach ( array_merge( $same, $others ) as $card ) {
-		$add( $card['id'], $card['name'], $card['slug'], $brand, $card['picture'], $category === $card['category'] ? '' : $card['label'] );
+		$add( $card['id'], $card['name'], $card['slug'], $brand['name'], $card['picture'], $category === $card['category'] ? '' : $card['label'] );
 	}
-	$only  = array() !== $ready;
-	$maker = static function ( $card ) use ( $prefix ) {
-		return array(
-			'name' => $card['brand']['name'],
-			'path' => $prefix . '/brands/' . $card['brand']['id'],
-		);
-	};
+	$only = array() !== $ready;
 	if ( count( $ready ) < AFOIDELI_BROWSE ) {
 		foreach ( afoideli_browse_after( afoideli_browse_category( $category, $lang, 96 ), $uid, 96 ) as $card ) {
 			if ( count( $ready ) >= AFOIDELI_BROWSE ) {
@@ -140,7 +138,7 @@ function afoideli_browse_collections( $record, $lang, $brand ) {
 			}
 			if ( ! isset( $ready[ $card['id'] ] ) && $uid !== $card['id'] ) {
 				$only = false;
-				$add( $card['id'], $card['name'], $card['slug'], $maker( $card ), $card['picture'], '' );
+				$add( $card['id'], $card['name'], $card['slug'], $card['brand']['name'], $card['picture'], '' );
 			}
 		}
 	}
@@ -153,12 +151,16 @@ function afoideli_browse_collections( $record, $lang, $brand ) {
 		}
 		foreach ( array_slice( array_merge( array_slice( $room, $at + 1 ), array_slice( $room, 0, $at ) ), 0, AFOIDELI_BROWSE ) as $other ) {
 			foreach ( afoideli_browse_category( $other, $lang, 1 ) as $card ) {
-				$add( $card['id'], $card['name'], $card['slug'], $maker( $card ), $card['picture'], (string) afoideli_family_category_name( $other, $lang ) );
+				$add( $card['id'], $card['name'], $card['slug'], $card['brand']['name'], $card['picture'], (string) afoideli_family_category_name( $other, $lang ) );
 			}
 		}
 	}
 	if ( array() === $ready ) {
 		return null;
+	}
+	if ( $only ) {
+		// The strip's title names the brand they share.
+		$ready = array_map( static fn( $card ) => array( 'maker' => '' ) + $card, $ready );
 	}
 	if ( $beside ) {
 		return array(

@@ -119,8 +119,8 @@
   function closePicker(focus = true) {
     cancel();
     picker.replaceChildren();
-    for (const a of all(".td-tools a")) a.setAttribute("aria-expanded", "false");
-    if (focus) (opener || one(".td-filter"))?.focus({ preventScroll: true });
+    for (const a of all(".td-tools a")) { a.setAttribute("aria-expanded", "false"); a.removeAttribute("aria-current"); }
+    if (focus) (opener || all(".td-tools a").find(a => a.offsetParent))?.focus({ preventScroll: true });
     opener = null;
   }
   columns();
@@ -140,7 +140,10 @@
       const holder = section.firstElementChild;
       if (!holder) throw Error("empty chooser");
       picker.replaceChildren(holder);
-      for (const link of all(".td-tools a")) link.setAttribute("aria-expanded", link === opener);
+      for (const link of all(".td-tools a")) {
+        link.setAttribute("aria-expanded", link === opener);
+        link.toggleAttribute("aria-current", link.matches(".td-short") && new URL(link.href).searchParams.get("choose") === target.searchParams.get("choose"));
+      }
       const first = one("input[type=checkbox]", holder) || one("[aria-current]", holder);
       if (first) first.focus({ preventScroll: true });
       if (picker.getBoundingClientRect().bottom > innerHeight || picker.getBoundingClientRect().top < 0)
@@ -187,7 +190,7 @@
         cards.forEach(bindCard);
         one("h3 a", cards[0]).focus({ preventScroll: true });
         cards[0].scrollIntoView({ block: "start", behavior: "instant" });
-        announce(one(".td-page", panel).textContent.trim());
+        announce(one(".td-page span", panel).textContent);
       });
     }
   });

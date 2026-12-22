@@ -47,16 +47,17 @@ export async function checkTileCategory(browser, base) {
       assert.match(await page.locator("#announce").innerText(), /\d/);
     });
     await step(`${width}: Filters opens the chooser in place; Escape closes it and focus returns`, async () => {
-      const filter = page.locator(".td-filter");
+      // One control at a phone; a group's own at a desktop, where all four stand on the line (D-217).
+      const filter = page.locator(".td-tools a:visible").first();
       await filter.click();
       await page.locator(".td-chooser").waitFor();
       assert.equal(await page.locator("dialog[open]").count(), 0, "no modal for the chooser");
       await page.keyboard.press("Escape");
       assert.equal(await page.locator(".td-chooser").count(), 0);
-      assert.ok(await page.evaluate(() => document.activeElement.classList.contains("td-filter")));
+      assert.ok(await page.evaluate(() => document.activeElement === [...document.querySelectorAll(".td-tools a")].find((link) => link.offsetParent)));
     });
     await step(`${width}: a ticked choice updates the totals, Show results applies it by GET`, async () => {
-      await page.locator(".td-filter").click();
+      await page.locator(".td-tools a:visible").first().click();
       await page.locator('.td-chooser input[value="Florim"]').check();
       await page.waitForFunction(() => /1 συλλογή/.test(document.querySelector(".td-confirm output").textContent));
       await Promise.all([page.waitForNavigation(), page.locator(".td-confirm button").click()]);

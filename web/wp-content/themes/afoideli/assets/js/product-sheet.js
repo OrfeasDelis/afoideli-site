@@ -2,8 +2,8 @@
  * The product sheet, for tile products (docs/design/pages/PRODUCT_SHEET.md): the port of the approved proposal's
  * script (docs/design/proposals/product-sheet/proposal.js) to the template's markup (views/product-sheet.php), loaded
  * only on this family's pages, after the theme's scripts (D-043). It does what the proposal's did:
- *   - one radio per finish: its picture, name, surface and code travel together, in the readout, the address (?cod=),
- *     the language links, the saved list (AFD.saved.toggle) and the copied line;
+ *   - one radio per finish: its picture, code and size row travel together, in the facts, the address (?cod=), the
+ *     language links and the saved list (AFD.saved.toggle);
  *   - a code in the address opens on its finish; an unknown or repeated code shows the notice and the first finish;
  *   - the request for samples attaches the chosen article to the theme's band (AFD.enquiry.prefill), once;
  *   - the room's link to this product's article selects it here;
@@ -32,15 +32,14 @@
   const piece = one(".ps-piece");
   const save = one(".ps-save");
   const path = w.location.pathname.replace(/\/$/u, "");
-  const brand = plain(one(".ps-maker a"));
+  const mark = one(".ps-maker");
+  const brand = mark?.querySelector("img")?.alt || plain(mark);
   const collection = sheet.dataset.collection || "";
   const model = plain(one("h1"));
   const product = sheet.dataset.product || "";
   const pending = sheet.dataset.pending || "";
   const dialog = one(".ps-viewer");
   const zoom = one(".ps-zoom");
-  const copied = one(".ps-copied");
-  const manual = one(".ps-manual");
   const warning = one(".ps-warning");
   const request = one(".ps-request");
   const general = sheet.dataset.general
@@ -49,7 +48,6 @@
   let active = null;
   let selection = null;
   let opener = null;
-  let timeout = 0;
 
   /** Shows the placeholder in a picture's frame when its file fails, and takes it away when one loads. */
   function guard(img) {
@@ -137,12 +135,13 @@
     open.href = photo.src;
   }
 
-  /** The cells of the facts row of a finish, else of the first row. */
-  function factsOf(input) {
-    const rows = all(".ps-spec tbody tr");
-    const row = (input !== null && rows.find((tr) => tr.dataset.row !== "" && tr.dataset.row === input.dataset.row)) || rows[0] || null;
-    return row === null ? [] : Array.from(row.querySelectorAll("td"), plain).filter(Boolean);
+  const specs = all(".ps-spec");
+  /** The facts of a finish's own size row, else of the first one. */
+  function specsOf(input) {
+    const own = input === null || !input.dataset.row ? [] : specs.filter((fact) => fact.dataset.row === input.dataset.row);
+    return own.length ? own : specs.filter((fact) => fact.dataset.row === specs[0].dataset.row);
   }
+  const factsOf = (input) => specsOf(input).map((fact) => plain(one("dd", fact)));
 
   const nameOf = (input) => (input === null ? "" : plain(one(".ps-colour", input.closest("label"))));
   const groupOf = (input) => (input === null ? "" : plain(one(".ps-group", input.closest("label"))));
@@ -159,7 +158,7 @@
 
   /** The language links keep the chosen article: /en/products/x/?cod=…#sheet. */
   function languages(query) {
-    for (const link of d.querySelectorAll(".fb-footer-lang a[lang]")) {
+    for (const link of d.querySelectorAll("a.fh-lang[lang]")) {
       const address = new URL(link.href, w.location.href);
       address.search = query;
       address.hash = query === "" ? "" : "sheet";
@@ -167,29 +166,22 @@
     }
   }
 
-  /** Makes `input` the chosen finish: the picture, the readout, the saved item, the address and the links. */
+  /** Makes `input` the chosen finish: the picture, the facts, the saved item, the address and the links. */
   function choose(input, write = true) {
     active = input;
     const query = queryOf(input);
     const photo = photoOf(input);
     if (input !== null) {
       input.checked = true;
-      const current = one(".ps-current");
-      const group = one(".ps-current-group");
       const code = one(".ps-code");
-      if (current !== null) current.textContent = nameOf(input);
-      if (group !== null) {
-        group.textContent = groupOf(input);
-        group.hidden = groupOf(input) === "";
-      }
       if (code !== null) {
         code.textContent = codeOf(input);
         code.parentElement.hidden = codeOf(input) === "";
       }
+      const own = specsOf(input);
+      for (const fact of specs) fact.hidden = !own.includes(fact);
     }
     show(photo);
-    if (copied !== null) copied.hidden = true;
-    if (manual !== null) manual.hidden = true;
     selection = codeOf(input) === ""
       ? { id: product, kind: "model", brand, name: model, href: path }
       : {
@@ -197,7 +189,7 @@
           kind: "selection",
           brand,
           name: model + " " + codeOf(input),
-          sel: [collection, nameOf(input), groupOf(input), ...factsOf(input)].filter(Boolean).join(" · "),
+          sel: [collection, nameOf(input), groupOf(input), ...factsOf(input)].filter(Boolean).join(", "),
           href: path + query,
         };
     if (photo !== null) selection.image = photo.src;
@@ -230,8 +222,6 @@
     choose(input);
   }
 
-  const legend = one(".ps-chooser legend");
-  if (legend !== null) legend.classList.add("ad-sr");
   for (const radio of articles) {
     radio.hidden = false;
     radio.addEventListener("change", () => select(radio));
@@ -239,8 +229,6 @@
       if (warning !== null && !warning.hidden && radio === active) select(radio);
     });
   }
-  const readout = one(".ps-readout");
-  if (readout !== null) readout.hidden = false;
   if (save !== null) save.hidden = !(site().saved && site().saved.store);
   const restored = restore();
   w.addEventListener("popstate", restore);
@@ -272,7 +260,7 @@
       enquiry.prefill({ type, focus });
       return;
     }
-    const label = [model, nameOf(active), groupOf(active), codeOf(active), ...factsOf(active)].filter(Boolean).join(" · ");
+    const label = [model, nameOf(active), groupOf(active), codeOf(active), ...factsOf(active)].filter(Boolean).join(", ");
     enquiry.prefill({ type, focus, context: [{ id: "choice:" + selection.id + (finOf(active) && "-" + finOf(active)), label, href: path + queryOf(active) }] });
   }
   if (request !== null) {
@@ -289,31 +277,14 @@
   if (samples !== null) samples.addEventListener("click", () => requestSample(true));
   if (restored && w.location.hash === "#enquiry") requestSample(false);
 
-  // One line for a finishes schedule. Where the clipboard is refused, the line is left selected.
-  const copy = one(".ps-copy");
-  if (copy !== null) {
-    copy.hidden = false;
-    copy.addEventListener("click", async () => {
-      const item = selection;
-      const line = [brand, collection, model, nameOf(active), groupOf(active), ...factsOf(active), codeOf(active)].filter(Boolean).join(" · ");
-      w.clearTimeout(timeout);
-      if (copied !== null) copied.hidden = true;
-      if (manual !== null) manual.hidden = true;
-      try {
-        await w.navigator.clipboard.writeText(line);
-        if (selection !== item || copied === null) return;
-        copied.hidden = false;
-        timeout = w.setTimeout(() => {
-          copied.hidden = true;
-        }, 2500);
-      } catch {
-        if (selection !== item || manual === null) return;
-        manual.hidden = false;
-        const field = one("textarea", manual);
-        field.value = line;
-        field.focus();
-        field.select();
-      }
+  // A file is asked for by its name.
+  for (const link of all(".ps-files a")) {
+    link.addEventListener("click", (event) => {
+      if (modified(event) || !site().enquiry?.prefill) return;
+      event.preventDefault();
+      site().enquiry.prefill({ type: "info", notes: [plain(link.firstElementChild)], focus: true });
+      w.history.pushState(w.history.state, "", w.location.pathname + w.location.search + "#enquiry");
+      d.getElementById("enquiry")?.scrollIntoView();
     });
   }
 
@@ -350,7 +321,7 @@
     if (title !== null) title.textContent = room ? plain(one("#room-title")) : model;
     if (controls !== null) controls.hidden = room || articles.length < 2;
     const status = one(".ps-controls p");
-    if (status !== null) status.textContent = room ? "" : [nameOf(active), groupOf(active), codeOf(active)].filter(Boolean).join(" · ");
+    if (status !== null) status.textContent = room ? "" : [nameOf(active), groupOf(active), codeOf(active)].filter(Boolean).join(", ");
   }
   for (const link of [open, roomPhoto]) {
     if (link === null) continue;

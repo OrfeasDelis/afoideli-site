@@ -31,11 +31,12 @@
 
   // Selecting a filter: the section changes in place and the address says what is chosen.
   async function filter(address, push) {
-    const scrolls = [...root.querySelectorAll(".cc-chips")].map(line => line.scrollLeft);
+    const scroll = root.querySelector(".cc-chips")?.scrollLeft || 0;
     const section = await load(address);
     if (!section) return;
     root.querySelector("#products").replaceWith(document.adoptNode(section));
-    root.querySelectorAll(".cc-chips").forEach((line, i) => { line.scrollLeft = scrolls[i] || 0; });
+    const line = root.querySelector(".cc-chips");
+    if (line) line.scrollLeft = scroll;
     if (push) history.pushState({ cc: 1 }, "", address);
     all().forEach(watch);
   }
@@ -52,16 +53,23 @@
   }
 
   root.addEventListener("click", event => {
-    const link = event.target.closest?.(".cc-chips a, #products .td-page a, #products .td-empty a");
+    const link = event.target.closest?.(".cc-group a, #products .td-page a, #products .td-empty a");
     if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (link.closest(".td-page")) { if (!request) more(link); return; }
     const group = link.closest(".cc-group")?.getAttribute("aria-label"), words = link.textContent;
     filter(link.href.split("#")[0], true).then(() => {
-      for (const line of root.querySelectorAll(".cc-group")) {
-        if (line.getAttribute("aria-label") === group) [...line.querySelectorAll("a")].find(a => a.textContent === words)?.focus({ preventScroll: true });
-      }
+      const same = [...root.querySelectorAll(".cc-group")].find(line => line.getAttribute("aria-label") === group);
+      const chosen = same && (same.querySelector("summary") || [...same.querySelectorAll("a")].find(a => a.textContent === words));
+      chosen?.focus({ preventScroll: true });
     });
+  });
+  // One open list at a time: a click elsewhere or Escape closes it.
+  const shut = except => root.querySelectorAll(".cc-menu[open]").forEach(menu => { if (menu !== except) menu.open = false; });
+  document.addEventListener("click", event => shut(event.target.closest?.(".cc-menu")));
+  root.addEventListener("keydown", event => {
+    const menu = event.key === "Escape" && root.querySelector(".cc-menu[open]");
+    if (menu) { shut(); menu.querySelector("summary").focus(); }
   });
   addEventListener("popstate", () => { if (root.querySelector("#products")) filter(location.href.split("#")[0], false); });
 

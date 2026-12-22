@@ -48,27 +48,17 @@ const AFOIDELI_PS_REVIEWED = array( 'florim-sensiterre-modulo-listello' );
  */
 function afoideli_ps_labels( $lang ) {
 	$el = array(
-		'room_jump'   => 'Στον χώρο',
 		'options'     => 'Χρώματα και κωδικοί',
 		'colour'      => 'Χρώμα',
-		'code_of'     => 'Κωδικός %s',
-		'legend'      => 'Χρώμα · Κωδικός %s',
-		'spec'        => 'Στοιχεία για όλα τα χρώματα',
-		'more'        => 'Άλλα στοιχεία',
+		'code'        => 'Κωδικός',
+		'more'        => 'Τεχνικά στοιχεία',
 		'size'        => 'Μέγεθος',
 		'thickness'   => 'Πάχος',
 		'samples'     => 'Ζητήστε δείγματα',
-		'enquiry'     => 'Αίτημα',
-		'save'        => 'Προσθήκη στη λίστα επιλογών',
-		'save_short'  => 'Αποθήκευση',
-		'saved_short' => 'Στη λίστα',
-		'copy'        => 'Αντιγραφή',
-		'copy_object' => ' στοιχείων',
-		'copied'      => 'Τα στοιχεία αντιγράφηκαν.',
-		'manual'      => 'Επιλέξτε το κείμενο για αντιγραφή.',
-		'files'       => 'Αρχεία συλλογής',
+		'enquiry'     => 'Ζητήστε πληροφορίες',
+		'save'        => 'Προσθήκη στη λίστα',
+		'request_file' => 'Ζητήστε το %s',
 		'room'        => 'Στον χώρο',
-		'pictured'    => 'Στη φωτογραφία της %s',
 		'enlarge'     => 'Μεγέθυνση εικόνας',
 		'prev'        => 'Προηγούμενο χρώμα',
 		'next'        => 'Επόμενο χρώμα',
@@ -79,27 +69,17 @@ function afoideli_ps_labels( $lang ) {
 		'business'    => 'Αφοί Δελή',
 	);
 	$en = array(
-		'room_jump'   => 'In the room',
 		'options'     => 'Colours and codes',
 		'colour'      => 'Colour',
-		'code_of'     => '%s code',
-		'legend'      => 'Colour · %s code',
-		'spec'        => 'Specifications for all colours',
-		'more'        => 'Further specifications',
+		'code'        => 'Code',
+		'more'        => 'Technical details',
 		'size'        => 'Size',
 		'thickness'   => 'Thickness',
 		'samples'     => 'Request samples',
-		'enquiry'     => 'Enquiry',
-		'save'        => 'Add to shortlist',
-		'save_short'  => 'Save to list',
-		'saved_short' => 'In your list',
-		'copy'        => 'Copy',
-		'copy_object' => ' specifications',
-		'copied'      => 'Specifications copied.',
-		'manual'      => 'Select the text to copy.',
-		'files'       => 'Collection files',
+		'enquiry'     => 'Request information',
+		'save'        => 'Add to list',
+		'request_file' => 'Request the %s',
 		'room'        => 'In the room',
-		'pictured'    => 'In %s’s photograph',
 		'enlarge'     => 'Enlarge image',
 		'prev'        => 'Previous colour',
 		'next'        => 'Next colour',
@@ -356,7 +336,7 @@ function afoideli_ps_facts( $record, $finishes, $lang ) {
 			if ( '' !== $key && ! isset( $facts[ $key ] ) ) {
 				$facts[ $key ] = array(
 					'label' => afoideli_family_text( $fact['label'] ?? '', $lang ),
-					'value' => afoideli_family_nbsp( afoideli_family_text( $fact['value'] ?? '', $lang ) ),
+					'value' => afoideli_family_nbsp( afoideli_tc_commas( afoideli_family_text( $fact['value'] ?? '', $lang ) ) ),
 				);
 			}
 		}
@@ -511,8 +491,8 @@ function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 		$labels = array_merge(
 			$labels,
 			'en' === $lang
-				? array( 'options' => 'Finishes and codes', 'colour' => 'Finish', 'legend' => 'Finish · %s code', 'colours' => 'Finishes', 'prev' => 'Previous finish', 'next' => 'Next finish' )
-				: array( 'options' => 'Φινιρίσματα και κωδικοί', 'colour' => 'Φινίρισμα', 'legend' => 'Φινίρισμα · Κωδικός %s', 'colours' => 'Φινιρίσματα', 'prev' => 'Προηγούμενο φινίρισμα', 'next' => 'Επόμενο φινίρισμα' )
+				? array( 'options' => 'Finishes and codes', 'colour' => 'Finish', 'colours' => 'Finishes', 'prev' => 'Previous finish', 'next' => 'Next finish' )
+				: array( 'options' => 'Φινιρίσματα και κωδικοί', 'colour' => 'Φινίρισμα', 'colours' => 'Φινιρίσματα', 'prev' => 'Προηγούμενο φινίρισμα', 'next' => 'Επόμενο φινίρισμα' )
 		);
 	}
 	$id        = (string) $record['id'];
@@ -553,7 +533,6 @@ function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 		'brand'     => $brand,
 		'type'      => afoideli_family_text( $record['type'] ?? '', $lang ),
 		'summary'   => afoideli_family_text( $record['summary'] ?? '', $lang ),
-		'review'    => 'production' !== afoideli_stage(),
 		'coll'      => $coll,
 		'crumbs'    => afoideli_ps_crumbs( $record, $lang, $prefix, $coll ),
 		'finishes'  => $finishes,
@@ -563,11 +542,9 @@ function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 		'picture'   => null !== $chosen && null !== $chosen['photo'] ? $chosen['photo'] : $general,
 		'facts'     => afoideli_ps_facts( $record, $finishes, $lang ),
 		'request'   => in_array( 'samples', (array) ( $record['enquiry']['types'] ?? array() ), true ) ? 'samples' : 'info',
-		'code_of'   => sprintf( $labels['code_of'], $brand['name'] ),
-		'legend'    => sprintf( $labels['legend'], $brand['name'] ),
 		'notice'    => null !== $selection && $selection['notice'] && null !== $first ? sprintf( $labels['not_found'], $first['name'] ) : '',
 	);
-	$model['note']   = afoideli_family_product_note( $model['summary'], array( $name, $model['type'], $name . ' ' . $model['type'] ) );
+	$model['note']   = afoideli_tc_commas( afoideli_family_product_note( $model['summary'], array( $name, $model['type'], $name . ' ' . $model['type'] ) ) );
 	$model['guides'] = afoideli_ps_guides( $model );
 	$model['room']   = afoideli_ps_room( $model, $lang, $prefix );
 	$model['tile']   = $tile;
@@ -595,17 +572,15 @@ function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 	$model['downloads'] = array();
 	if ( ! $tile ) {
 		foreach ( (array) ( $record['features'] ?? array() ) as $feature ) {
-			$model['features'][] = afoideli_family_text( $feature, $lang );
+			$model['features'][] = afoideli_tc_commas( afoideli_family_text( $feature, $lang ) );
 		}
 		foreach ( (array) ( $record['downloads'] ?? array() ) as $file ) {
 			$model['downloads'][] = array(
 				'label' => afoideli_family_text( $file['label'] ?? '', $lang ),
-				'type'  => (string) ( $file['type'] ?? '' ),
+				'type'  => (string) ( $file['type'] ?? '' ) ?: 'PDF',
 			);
 		}
 	}
-	$model['files'] = $tile && null !== $coll && null !== $coll['path'] && ( array() !== (array) ( $collection['downloads'] ?? array() ) || is_array( $collection['technical'] ?? null ) ) ? $coll['path'] . '#documents' : null;
-
 	$model['selection_query'] = null !== $chosen && $selection['from_query'] ? afoideli_ps_finish_query( $chosen ) : '';
 
 	$model['band']    = afoideli_family_band( $model );
@@ -691,7 +666,7 @@ function afoideli_ps_crumbs( $record, $lang, $prefix, $coll ) {
  * @param array  $model  The model so far.
  * @param string $lang   "el" or "en".
  * @param string $prefix "" or "/en".
- * @return array|null { photo, maker, rows }
+ * @return array|null { photo, rows }
  */
 function afoideli_ps_room( $model, $lang, $prefix ) {
 	$coll = $model['coll'];
@@ -736,8 +711,8 @@ function afoideli_ps_room( $model, $lang, $prefix ) {
 				'own'    => true,
 				'code'   => $code,
 				'swatch' => $finish['swatch'],
-				'title'  => implode( ' · ', array_filter( array( $model['name'], $finish['name'], $finish['group'] ), 'strlen' ) ),
-				'line'   => implode( ' · ', array_filter( array( $fact['size'], $fact['surface'], $code ), 'strlen' ) ),
+				'title'  => implode( ', ', array_filter( array( $model['name'], $finish['name'], $finish['group'] ), 'strlen' ) ),
+				'facts'  => array_filter( array( $fact['size'], $fact['surface'], $code ), 'strlen' ),
 			);
 		} elseif ( null !== $ref && 'product' === ( $ref['type'] ?? '' ) && is_string( $ref['id'] ?? null ) ) {
 			$other = afoideli_record( 'product', $ref['id'] );
@@ -754,8 +729,8 @@ function afoideli_ps_room( $model, $lang, $prefix ) {
 						'own'    => false,
 						'code'   => $code,
 						'swatch' => $finish['swatch'],
-						'title'  => implode( ' · ', array_filter( array( (string) $other['name'], $finish['name'], $finish['group'] ), 'strlen' ) ),
-						'line'   => implode( ' · ', array_filter( array( $fact['size'], $fact['surface'], $code ), 'strlen' ) ),
+						'title'  => implode( ', ', array_filter( array( (string) $other['name'], $finish['name'], $finish['group'] ), 'strlen' ) ),
+						'facts'  => array_filter( array( $fact['size'], $fact['surface'], $code ), 'strlen' ),
 					);
 					break;
 				}
@@ -783,8 +758,8 @@ function afoideli_ps_room( $model, $lang, $prefix ) {
 				'own'    => false,
 				'code'   => $code,
 				'swatch' => $colour['swatch'],
-				'title'  => $coll['name'] . ' · ' . $colour['name'],
-				'line'   => implode( ' · ', array_filter( array( afoideli_family_nbsp( $at['row']['format'] ), (string) ( $range['surfaces'][ $at['surface'] ] ?? '' ), $code ), 'strlen' ) ),
+				'title'  => $coll['name'] . ', ' . $colour['name'],
+				'facts'  => array_filter( array( afoideli_family_nbsp( $at['row']['format'] ), (string) ( $range['surfaces'][ $at['surface'] ] ?? '' ), $code ), 'strlen' ),
 			);
 		}
 	}
@@ -795,10 +770,8 @@ function afoideli_ps_room( $model, $lang, $prefix ) {
 			return (int) $b['own'] <=> (int) $a['own'];
 		}
 	);
-	$brand = $model['brand']['name'];
 	return array(
 		'photo' => $photo,
-		'maker' => sprintf( $model['labels']['pictured'], $brand ),
 		'rows'  => $rows,
 	);
 }

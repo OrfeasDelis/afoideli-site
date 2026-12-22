@@ -25,7 +25,7 @@ export default async function tileCollection({ ROOT, check, read, get, lastMetri
       html.includes(`href="http://localhost`) && new RegExp(`href="[^"]*${prefix}/brands/florim/"`).test(html) && new RegExp(`href="[^"]*${prefix}/categories/tiles/"`).test(html));
     check(`${lang}: the opener is text then room (identity, room, summary, facts in one column)`,
       /class="tc-intro shell[^"]*"[\s\S]*class="tc-trail"[\s\S]*class="identity"[\s\S]*class="tc-room"[\s\S]*class="type-body-lg tc-lead"[\s\S]*class="tc-facts/.test(html));
-    check(`${lang}: a room caption's article link still reaches #sizes without script`, /<a class="tc-floor" href="[^"]*\?col=[^"]*&(?:amp|#038);sur=[^"]*&(?:amp|#038);cod=\d+#sizes"/.test(html));
+    check(`${lang}: an enlarged room's caption links the article it shows, and the page prints no caption (D-217)`, !/<figcaption class="tc-key"/.test(html) && /<dialog class="tc-viewer"[\s\S]*<a class="tc-floor" href="[^"]*\?col=[^"]*&(?:amp|#038);sur=[^"]*&(?:amp|#038);cod=\d+#sizes"/.test(html));
     const index = (html.match(/<nav class="tc-index shell"[\s\S]*?<\/nav>/) || [""])[0];
     check(`${lang}: a static page index with the question about the collection`,
       index !== "" && !/SectionNav/.test(index) && !/href="#(?:range|sizes)"/.test(index) && /href="#products"/.test(index) && /href="#documents"/.test(index) && /class="ask-collection" href="#enquiry" data-request="collection"/.test(index));
@@ -36,8 +36,8 @@ export default async function tileCollection({ ROOT, check, read, get, lastMetri
     check(`${lang}: 781549 and 781494 are in the server's HTML with their rows`,
       /<tr data-size="60x120.cm" data-siz="60x120-cm" data-thk="20-mm">(?:(?!<\/tr>)[\s\S])*value="781549"/.test(range) && /value="781494"/.test(range));
     check(`${lang}: the surfaces are a choice, the six of the record`, count(range, /<input type="radio" name="surface"/g) === pilot.surfaces.length);
-    check(`${lang}: the colour heading follows the choice, the range heading is visually hidden`,
-      /<h2 class="ad-sr" id="range-title">/.test(range) && /<h3 class="type-h2" id="tone-title">Sabbia<\/h3>/.test(range));
+    check(`${lang}: the opening colour is chosen and named once, the range heading is visually hidden (D-217)`,
+      /<h2 class="ad-sr" id="range-title">/.test(range) && /name="colour" value="sabbia" checked/.test(range) && count(range, /<span class="tc-name type-fact">Sabbia<\/span>/g) === 1 && !/tone-title/.test(range));
     check(`${lang}: every code is under one closed fold, after the choices (D-211)`, /<details class="tc-codes[^"]*"(?![^>]*\bopen\b)[^>]*>/.test(range) && range.indexOf("tc-codes") > range.indexOf('id="sizes"') && range.indexOf("tc-codes") < range.indexOf('name="article"'));
     check(`${lang}: the size is a choice of its own`, /<fieldset[^>]*id="sizes"/.test(range));
     check(`${lang}: one picture, not drawn to size, and its board action, with its dialog`,
@@ -47,7 +47,7 @@ export default async function tileCollection({ ROOT, check, read, get, lastMetri
     const intro = (html.match(/<section class="tc-intro[\s\S]*?<\/section>/) || [""])[0];
     check(`${lang}: no save plus for the collection itself`, intro !== "" && !/SaveToggle|savebtn/.test(intro));
     const products = section(html, "products");
-    check(`${lang}: eight product cards, each a link to its sheet with the frame's arrow`, count(products, /<h3 class="ad-card__name"><a href="[^"]*\/products\/florim-sensiterre-[^"]+\/">[^<]+<i class="fb-go"/g) === 8);
+    check(`${lang}: eight product cards, each a link to its sheet, with no arrow and no brand (D-217)`, count(products, /<h3 class="ad-card__name"><a href="[^"]*\/products\/florim-sensiterre-[^"]+\/">[^<]+<\/a>/g) === 8 && !/fb-go|ad-card__brand/.test(products));
     const documents = section(html, "documents");
     check(`${lang}: the technical table's 22 rows and the files, without script`, count(documents, /<tr><th scope="row">/g) === 22 && /class="spec-files"/.test(documents) && count(documents, /data-request="document"/g) === 2);
     check(`${lang}: canonical without a query, the two languages and x-default`,
@@ -75,7 +75,7 @@ export default async function tileCollection({ ROOT, check, read, get, lastMetri
       count(rocks, /class="tc-slab[" ]/g) === 2 && count(rocks, /name="article" value=/g) === 16 && /32"x72"/.test(rocks.replace(/&quot;|&#0?34;/g, '"')) && /Grip/.test(section(rocks, "range")) && !/data-picture=/.test(rocks));
     const icon = (await get(`${prefix}/collections/wow-design-icon/`)).html;
     check(`${lang}: WOW Design Icon: the whole piece, no size matrix, two linked products`,
-      /class="tc-work no-formats"/.test(icon) && !/id="sizes"/.test(icon) && count(section(icon, "products"), /<h3 class="ad-card__name"><a href=/g) === 2 && /class="board-open"/.test(icon));
+      /class="tc-work no-formats by-colour"/.test(icon) && !/id="sizes"/.test(icon) && count(section(icon, "products"), /<h3 class="ad-card__name"><a href=/g) === 2 && /class="board-open"/.test(icon));
     const lunaris = (await get(`${prefix}/collections/ceramica-sant-agostino-lunaris/`)).html;
     check(`${lang}: Lunaris: CSALUNWK12 carries its own photograph, apart from the White chip`,
       /value="CSALUNWK12"[^>]*data-picture="[^"]*kry[^"]*"/i.test(lunaris));
