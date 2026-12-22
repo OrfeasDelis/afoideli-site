@@ -240,6 +240,15 @@ now; where the two differ, the list is newer. A number is never used again, beca
     pixel size (44 product cards), as on `main`; the two layout shifts under "Not checked". Where the pictures live
     for good is still question 6: he chose the Vercel store "for now" (his "yes" to that recommendation).
 
+52. **The interface rules over the site** (D-218). For his word:
+    - The home opens on a photograph with its words on paper beneath, since no gradient may carry them; and it has no company band.
+    - «Όλες οι συλλογές» in the footer opens an old page that shows 13 of 180 collections: build it as a list, or drop the link.
+    - The four spaces pages: keep or retire.
+    - Logos of Treemme, Nicolazzi, Original Parquet, Provenza and WOW, and one-colour files of Florim and Scavolini.
+    - A tap's finish without a photograph shows a large «Εικόνα σε αναμονή»: keep it, or keep the photograph with a line that says
+      it shows another finish.
+    - Whether `AGENTS.md` gives the designer models the same rules.
+
 ### Questions of the tap collection's build (D-050 to D-057)
 
 His merge of #24 approved each as built (D-058); none is answered in words, so each stays open to him.

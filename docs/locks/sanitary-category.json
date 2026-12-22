@@ -2,9 +2,9 @@
   "id": "sanitary-category",
   "title": "Sanitary category page",
   "state": "locked",
-  "version": 11,
+  "version": 12,
   "lockedOn": "2026-12-15",
-  "decision": "D-211",
+  "decision": "D-218",
   "specification": "docs/design/pages/SANITARY_CATEGORY.md",
   "records": null,
   "layout": {
@@ -93,14 +93,14 @@
     }
   },
   "pins": {
-    "docs/locks/sanitary-category.md": "833a7112eac6c4210bc81f316de9e77adc1c239ee4f35b78edd288e42ffbd165",
-    "docs/design/pages/SANITARY_CATEGORY.md": "44e03352490635b35db82e39959812efb6940cba2b8859df3bc6fe0c8bde591f",
+    "docs/locks/sanitary-category.md": "db13ece2dfb06ea1bef6acfd2965411fe60065b03c67cb546088e0acdeaf1789",
+    "docs/design/pages/SANITARY_CATEGORY.md": "549819d22e555ae2ff790b57bc0bbbe494e83e87cebf0db14041c38d1b290f20",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-category.php": "421396000b73f171c1c1c7a3f337ce907d3e3fb5167450d2b8478088a08d5ccf",
-    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "42961b61cf1a3d85fb8a0473afc907866218af12c42a8bc49fee7c1811d853e6",
-    "web/wp-content/themes/afoideli/views/sanitary-category.php": "dc99ae1884f27d87c0a7bd82417d40e8b66252c9a700b8d45cce98ac1d490e97",
-    "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "aef0c19c8306063f4f5f19d6f48e24c58e3d7d090c16d788a7458febe96d1f52",
-    "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "c8712a68f85e557fd7967bc6e71b5471a9ed45e1bad74289ed27340fe62892b4",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "84aaef72ba6e7b0467022c794310cdefeec0024ff9f42ae4f2eece8599f9691b"
+    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "6890bf679544c90aad77d8d62a43c60eceff222257d4ceb6e49b9a04934467b6",
+    "web/wp-content/themes/afoideli/views/sanitary-category.php": "41e3e6bcb22e2cc9068f35640254044a99f531d71d3d253632701d3c822ffe2e",
+    "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "3fb14bb992a7601089a40d594a1792261e925624fad31091d22d904d28eda6c8",
+    "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "4f45bf38a6fd691a5b2941b39dd7d2cedc82319622b860076d98f0920e25efa8",
+    "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "140347eee0be2fc9e303f08d4b0f50b3e5fdcff46d15801d0830bc868881a01b"
   },
   "history": [
     {
@@ -168,6 +168,12 @@
       "date": "2026-12-22",
       "decision": "D-211",
       "note": "one Type filter of general kinds, colour families, quieter cards; also draws furniture"
+    },
+    {
+      "version": 12,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the owner's interface rules: words, counts, labels, lines and one filled button (the lock's last section)"
     }
   ]
 }

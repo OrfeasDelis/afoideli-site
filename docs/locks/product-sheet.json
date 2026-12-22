@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 12,
+  "version": 13,
   "lockedOn": "2026-12-14",
-  "decision": "D-216",
+  "decision": "D-218",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -132,13 +132,13 @@
     ]
   },
   "pins": {
-    "docs/locks/product-sheet.md": "c01fc111850b179ccb8c005fbd3ee168fca1ccfce4fb1ff34afb09a341507435",
-    "docs/design/pages/PRODUCT_SHEET.md": "7ec1523de865c197f4019f283fc3d5aa28dc2b6f5d6165e01f6cb389d13d1fbd",
-    "web/wp-content/themes/afoideli/inc/product-sheet.php": "00b4198a4e2698334e69f31189d61458089a0c7d9b02dce0a0bc98fda07dde18",
-    "web/wp-content/themes/afoideli/inc/product-look.php": "45e77acebd9ba72d8913bc848210d869f26dd4567541d59e1be6542321bf0ab3",
-    "web/wp-content/themes/afoideli/views/product-sheet.php": "c1b5af665bcc3b2b8e9ae27983113a50cfe84f4184b9b5d956796fe2927e95d4",
-    "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "971b587e8f29ffb1be5ee839c89cc96286a6fa612c8f8856b54a5f2b8e871906",
-    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "4c57d4b04a8cc9936bf0eff7f5d3f1142fade6e278fcd38ba4f7a6d2128246e0"
+    "docs/locks/product-sheet.md": "8137bfa7e0eaa8b28bfcb86a988b568fd1737bc11f36669db8244ca8bee00b98",
+    "docs/design/pages/PRODUCT_SHEET.md": "222d8caa574875ead2a6fc3c3385c53b26b4a2ce8f57bd3b521430a653dfeea3",
+    "web/wp-content/themes/afoideli/inc/product-sheet.php": "b76d11d80a9d4f3987569cab8e7bf68909d51ad3df3a995e42745e5b018dd706",
+    "web/wp-content/themes/afoideli/inc/product-look.php": "b2196b44af8b5e4865e65dfae1a0b710a2cb03519bdd384398239dd1d36563e6",
+    "web/wp-content/themes/afoideli/views/product-sheet.php": "3737b932dacd1a71fbf0d65ccf1511caf1b52a2aea3763de88a6241182fbd0f7",
+    "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "60c2e1ebe971fa1b21ca419f48e0e1a1fe2cbf89faed55116977a75b8373066a",
+    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "dbd2ed361b046d2b8b85c8d509bd6c552d7067841990f26ebc015b0d85d43ae2"
   },
   "history": [
     {
@@ -212,6 +212,12 @@
       "date": "2026-12-22",
       "decision": "D-216",
       "note": "The page ends on the others of its collection; a finish without a maker's code is named by its id (?fin=)."
+    },
+    {
+      "version": 13,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the owner's interface rules: words, counts, labels, lines and one filled button (the lock's last section)"
     }
   ]
 }

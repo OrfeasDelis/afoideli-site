@@ -337,3 +337,10 @@ Where a number is over its budget, the page is as it was built; it is the follow
 
 Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run
 `npm run locks:pin -- product-sheet --decision=D-NNN --note="what changed"`. The data file keeps the history.
+
+## The interface rules (D-218, 23 December 2026)
+
+The owner's interface rules (`docs/rules/design.md`) hold on this family. Where a line above says otherwise about words,
+labels, counts or lines, this part wins.
+
+Codes and facts are label and value, each once. Removed: the credit line, the copy buttons, the measuring drawings' words, the table's «Πηγή» line.

@@ -1,5 +1,8 @@
 # Tap product page
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/tap-product.md`, and wins over
+> an older line of this page.
+
 ## The piece and the room (D-215)
 
 The stage frames the piece by what `npm run frames` measured of its photographs, and the collection's room closes the page:

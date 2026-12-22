@@ -2,9 +2,9 @@
   "id": "brand",
   "title": "Brand profile",
   "state": "locked",
-  "version": 2,
+  "version": 3,
   "lockedOn": "2026-12-20",
-  "decision": "D-165",
+  "decision": "D-218",
   "specification": "docs/design/pages/BRAND.md",
   "records": null,
   "layout": {
@@ -69,14 +69,14 @@
     }
   },
   "pins": {
-    "docs/locks/brand.md": "93829ddc00922046618baa92c023a3e295734baf1b2b81f2628f5a70d5d68c90",
-    "docs/design/pages/BRAND.md": "22c58e6831c2ec5cb1df6512e4aafe199a6f1f02433e08aa736eef263282c611",
+    "docs/locks/brand.md": "85265031bcb3d21dc679a09485cc8e653048f1bcc61d920b8ea144ed63bb97c8",
+    "docs/design/pages/BRAND.md": "b71df5c725b29423bdd13197955c26219d0023b0a059798a45c4c2b53bc0e341",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/brand.php": "c6fa91355b02fa7f4e8fad31a0a85e908485808091e00e83152a65dae92ea071",
-    "web/wp-content/themes/afoideli/inc/brand.php": "dd7a9bd50141d772a64f5b2a7a1f6748f7be46220344372e3d8f1d8243415ddb",
-    "web/wp-content/themes/afoideli/views/brand.php": "cdcaecb3a0f223a5ba4c96595ad839fd73aa4dfae197c655926944c8b1f138dd",
-    "web/wp-content/themes/afoideli/views/brand-card.php": "c576d7e1a477f6f3e32ceff30a620d1a2d088011b5719ec8fc434c736ffb8b02",
-    "web/wp-content/themes/afoideli/assets/css/brand.css": "c0089d2342914c9ec9c9a078296af7706b42b56070f1721536598cc6553ef38d",
-    "web/wp-content/themes/afoideli/assets/js/brand.js": "53f0e484edbeb8ba0f8f8a9c16b35e05d122dc59eb5f901447a1973119154cdf"
+    "web/wp-content/themes/afoideli/inc/brand.php": "346936c13f9de4c2ae74d53d5f160cec079854dcb82699253d0a5913c05b152a",
+    "web/wp-content/themes/afoideli/views/brand.php": "010ebe0fe566e9896b298b02ef71b7527b11b6c323ddee7dd1d0f20760e7e763",
+    "web/wp-content/themes/afoideli/views/brand-card.php": "febf264066ba29061f4a00446946dd373a06ad85b7cf8f74ffe594e3ef36053d",
+    "web/wp-content/themes/afoideli/assets/css/brand.css": "553acb3f17bfc4c3067c196bd8ce44e4e9279d3758138566f06c2f9625da204c",
+    "web/wp-content/themes/afoideli/assets/js/brand.js": "2bcbcfda85d0fd391af20ff55db223b2e759060f3ce4e7d525bb180d2c4c876c"
   },
   "history": [
     {
@@ -90,6 +90,12 @@
       "date": "2026-12-20",
       "decision": "D-165",
       "note": "The specification and lock name the Moodboards family's Add to board on the collection cards and below the introduction; no layout file changed"
+    },
+    {
+      "version": 3,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the owner's interface rules: words, counts, labels, lines and one filled button (the lock's last section)"
     }
   ]
 }

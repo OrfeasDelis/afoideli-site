@@ -2,9 +2,9 @@
   "id": "tap-product",
   "title": "Tap product page",
   "state": "locked",
-  "version": 15,
+  "version": 16,
   "lockedOn": "2026-12-15",
-  "decision": "D-216",
+  "decision": "D-218",
   "specification": "docs/design/pages/TAP_PRODUCT.md",
   "records": {
     "type": "product",
@@ -152,12 +152,12 @@
     ]
   },
   "pins": {
-    "docs/locks/tap-product.md": "be3ce36d5da71d8fd892eeaec1d361b059e64d62eb1078b14b001f80e260d8e6",
-    "docs/design/pages/TAP_PRODUCT.md": "8a62363ac26ccb954b511f715046b1b610cc7e5bb7270d7220e1417cd40520ac",
-    "web/wp-content/themes/afoideli/inc/tap-product.php": "781f4745fd8c25fe14d2fcfc26332be8b67485fe958a7c630db72c9bf585ace4",
-    "web/wp-content/themes/afoideli/views/tap-product.php": "81b9b9f95848c2acfdbb6a1f67be0efbaee4d89a0dcf9418acc6f5d45614d003",
-    "web/wp-content/themes/afoideli/assets/css/tap-product.css": "70267a14c910b35565572dcb16e69cb5f622c81db3a4f5dde1a1df12c0845e52",
-    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "03302d5dfaa0e09b84ac128816f2812a19fe6ff5e8e71df58965d8797a2b3200"
+    "docs/locks/tap-product.md": "2a967e37ed17adbf948c364a227be5d06afa08f1384ea5154e2d3fda68866883",
+    "docs/design/pages/TAP_PRODUCT.md": "98821647d9d80f2317f0a1dd7ad079624ba2dce55bb7f7735c0e4ad74494f8f1",
+    "web/wp-content/themes/afoideli/inc/tap-product.php": "b53ce76bd781670e10adbb23a518dacc3988dc047a03ea4eac7939225bcbd5f9",
+    "web/wp-content/themes/afoideli/views/tap-product.php": "15e40ddd78e087e34f38b67e4c05e5f50bfc7b4e574e44af2512f28b3c8eb211",
+    "web/wp-content/themes/afoideli/assets/css/tap-product.css": "917a402fe25b580a321fe9c9ed4cbba3c73fbe932cb21af5aeab479d864cad8c",
+    "web/wp-content/themes/afoideli/assets/js/tap-product.js": "0f171ddc917e7831c58a7de05b836dbd9743df708cd0d072c9c3f22f318b15e3"
   },
   "history": [
     {
@@ -249,6 +249,12 @@
       "date": "2026-12-22",
       "decision": "D-216",
       "note": "A collection's products are read together, in a few queries, and the strip stays within the page's limit."
+    },
+    {
+      "version": 16,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the owner's interface rules: words, counts, labels, lines and one filled button (the lock's last section)"
     }
   ]
 }

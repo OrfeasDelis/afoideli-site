@@ -1,5 +1,8 @@
 # Taps category page
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/tap-category.md`, and wins over
+> an older line of this page.
+
 ## Uses and finish names (D-212)
 
 The uses are words on one line, «Όλα» first and chosen until a use is; they carry no picture. The Finish filter keeps the

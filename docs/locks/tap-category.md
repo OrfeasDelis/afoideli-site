@@ -343,3 +343,10 @@ with no page cache (D-106): `/categories/taps/` 78,505 bytes (11,449 gzip), 26 q
 
 Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run
 `npm run locks:pin -- tap-category --decision=D-NNN --note="what changed"`. The data file keeps the history.
+
+## The interface rules (D-218, 23 December 2026)
+
+The owner's interface rules (`docs/rules/design.md`) hold on this family. Where a line above says otherwise about words,
+labels, counts or lines, this part wins.
+
+Three lists and a search field in one line, applied at once and kept in the address. Removed: the quick view, counts, the heading over the cards.

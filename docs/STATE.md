@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-22, late night Athens time, on the branch `one-template`, which stands on `product-visuals` (#135, ready for the owner's merge), by the session that wrote it: **one collection template, one category page and what to look at next are approved by the owner and wait for his merge of #136** (D-216); natural materials and parquet go supplier, collection, colours (D-217). The tile collection's page draws nine more categories, `catalogue-category` draws the nine categories that had the pack's page, and every collection and product ends on others. Ran and not run: in the pull request and in `docs/state/not-checked.md`. Next: the merge of #135, then #136. After it `wp afd import` builds the new listing by itself. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-23, after midnight Athens time, on the branch `site-wide-pass`, by the session that wrote it: **the owner's interface rules over the whole site wait for his review** (D-218), as a test he asked for: fewer words, one term for one thing, logos for brands, one filled button to a view, no gradients, counts, numbering or lines that say nothing. The rules are in `docs/rules/design.md`; what each family lost is at the end of its lock. #134, #135 and #136 are merged and are in the branch. Ran and not run: in the pull request and in `docs/state/not-checked.md`. Next: his word on the pull request and on the questions it lists (question 52). The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
@@ -74,7 +74,12 @@ No lock is a draft. What is being built is in the open pull requests on GitHub, 
   the tile collection's lock, so a change to `inc/family.php` needs that lock pinned again. Ten one-line aliases of
   earlier names (`afoideli_tc_*`) at its end are called by nothing and can go with the next change to the base.
   `tests/wp/corpus.mjs` proves a change to the base leaves every page as it was.
-- **The pack still draws** contact, the showrooms, the collections index, the spaces and the unbuilt categories. The
+- **The pack still draws** the collections index, the spaces, the credits and shower enclosures, tidied by `afoideli_page_tidy()`;
+  contact and the showrooms are the theme's since D-218 (`inc/pages.php`).
+- **The theme's words win over the pack's** (D-218): `inc/words-el.php` and `inc/words-en.php`, given to the scripts as
+  `AFD.config.words`. Change a word there, not in the pack's message files.
+- **A class nothing prints is dead code**: the shared sheets were cleaned of them; `:is()` lists take the weight of their
+  heaviest option, so taking one out can change which rule wins. The
   frame and the home are the theme's (`inc/frame.php`, `inc/home.php`, their views), from the option `afd_frame`, which
   `wp afd import` builds from the taxonomy, the showrooms, the brands and `content/site/navigation.json` (its `frame`
   and `home` parts). A family gets the frame without a change to `inc/family.php`: `afoideli_pack_page()` answers
@@ -219,6 +224,7 @@ One line each. The full text is in [`docs/state/open-questions.md`](state/open-q
 | 45 | Data questions of the survey | **Open** |
 | 46, 47 | The tiles and sanitary categories' builds | Built, his to change; for tiles read D-185 first |
 | 48 to 51 | Performance, sanitary collection, the audit, the round of 18 December | Built, his to change |
+| 52 | The interface rules over the site (D-218): six points | **Open** |
 
 ### Questions of the tap collection's build (D-050 to D-057)
 

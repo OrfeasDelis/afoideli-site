@@ -1,5 +1,8 @@
 # The sanitary collection page
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/sanitary-collection.md`, and wins over
+> an older line of this page.
+
 ## Product choices (D-125)
 
 Keep the collection for browsing and Save on individual products. Keep the general form, file requests and

@@ -369,3 +369,10 @@ Where a number is over its budget, the page is as it was built; it is the follow
 
 Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run
 `npm run locks:pin -- tap-collection --decision=D-NNN --note="what changed"`. The data file keeps the history.
+
+## The interface rules (D-218, 23 December 2026)
+
+The owner's interface rules (`docs/rules/design.md`) hold on this family. Where a line above says otherwise about words,
+labels, counts or lines, this part wins.
+
+The brand's logo under the name; the finishes and the filters stand above the products they change. Removed: the quick view on cards, the collection's own chips, codes repeated on a card, numbers.

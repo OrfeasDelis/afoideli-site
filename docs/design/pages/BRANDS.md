@@ -1,5 +1,8 @@
 # Brand directory
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/brands.md`, and wins over
+> an older line of this page.
+
 The specification of the `brands` page family (`docs/page-workflow.md`, step 2), from the owner's merged design
 `docs/design/proposals/brands/` (#75, his words in its notes: “design me the most appealing "brands" page” and “Just
 remove the "25" as a count”). Its draft lock is `docs/locks/brands.md`.

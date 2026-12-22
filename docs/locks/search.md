@@ -197,3 +197,10 @@ gzip, 11 queries, no record read; the route, 10 queries, no record read.
 
 Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run
 `npm run locks:pin -- search --decision=D-NNN --note="what changed"`. The data file keeps the history.
+
+## The interface rules (D-218, 23 December 2026)
+
+The owner's interface rules (`docs/rules/design.md`) hold on this family. Where a line above says otherwise about words,
+labels, counts or lines, this part wins.
+
+The page has a sheet of its own, `assets/css/search.css`. A result says its name and its brand, a product its type. Removed: kickers, lines, visible counts (a screen reader still hears the count).

@@ -123,3 +123,10 @@ The `list` page type's budgets. Tests: `tests/php/brands.test.php`, `tests/wp/su
 ## Changing this lock
 
 By the owner's decision only: a dated entry in `docs/DECISIONS.md`, then `npm run locks:pin`.
+
+## The interface rules (D-218, 23 December 2026)
+
+The owner's interface rules (`docs/rules/design.md`) hold on this family. Where a line above says otherwise about words,
+labels, counts or lines, this part wins.
+
+Two views of one list, «Λογότυπα» and «Ονόματα», kept in the address, beside one photograph. Removed: the photograph grid, the letters, the chips, the apply row, the arrows.

@@ -1,5 +1,8 @@
 # Tiles category page
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/tile-category.md`, and wins over
+> an older line of this page.
+
 ## Compacting (D-211)
 
 The page lists **collections only**. A tile product is part of its collection and is shown on that page: it has no tab,

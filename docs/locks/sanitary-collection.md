@@ -267,3 +267,10 @@ reads.
 
 Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run
 `npm run locks:pin -- sanitary-collection --decision=D-NNN --note="what changed"`. The data file keeps the history.
+
+## The interface rules (D-218, 23 December 2026)
+
+The owner's interface rules (`docs/rules/design.md`) hold on this family. Where a line above says otherwise about words,
+labels, counts or lines, this part wins.
+
+The brand's logo, the designer, then the products; the text and the files are one open section. Removed: captions and numbers of the gallery, folds inside cards, the visit button.

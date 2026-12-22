@@ -382,3 +382,10 @@ with no page cache: `docs/perf/2026-12-15-tile-category.md`.
 
 Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run
 `npm run locks:pin -- tile-category --decision=D-NNN --note="what changed"`. The data file keeps the history.
+
+## The interface rules (D-218, 23 December 2026)
+
+The owner's interface rules (`docs/rules/design.md`) hold on this family. Where a line above says otherwise about words,
+labels, counts or lines, this part wins.
+
+The filters stand in one line above the collections. Removed: the quick filters' second row, counts, summaries on cards.

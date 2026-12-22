@@ -120,3 +120,10 @@ of this family draws it, and the cards keep no save (D-125).
 ## Changing this lock
 
 By the owner's decision only: a dated entry in `docs/DECISIONS.md`, then `npm run locks:pin`.
+
+## The interface rules (D-218, 23 December 2026)
+
+The owner's interface rules (`docs/rules/design.md`) hold on this family. Where a line above says otherwise about words,
+labels, counts or lines, this part wins.
+
+The brand's logo is the page's heading, with its name for a screen reader; captions join nothing with a dot. Removed: the index view, the «x / y» counter, the arrow icons on names, the category label where the brand has one category.

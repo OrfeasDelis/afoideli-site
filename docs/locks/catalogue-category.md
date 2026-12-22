@@ -49,3 +49,10 @@ the next. A filter and a later page are links the server answers; the script fet
 ## Changing this lock
 
 By the owner's decision (`README.md`).
+
+## The interface rules (D-218, 23 December 2026)
+
+The owner's interface rules (`docs/rules/design.md`) hold on this family. Where a line above says otherwise about words,
+labels, counts or lines, this part wins.
+
+The kinds are links and the collections and brands are lists beside them, in one line. A category without separate products names its colours' collection and supplier once, above them (D-217), with «Όλα τα χρώματα» and no count. Brands at the foot are logos. Removed: counts, summaries that repeat the name, lines above cards.

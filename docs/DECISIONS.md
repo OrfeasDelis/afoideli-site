@@ -9,6 +9,32 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-218 · 2026-12-23 · The owner's interface rules over the whole site
+
+**Asked by the owner, as a test in a branch; the result is awaiting him.** "Work in a branch. This is a test. Do a site-wide
+pass", with his rules on text, less UI, layout, behaviour, consistency and process. They are in `docs/rules/design.md`, "The
+owner's interface rules", with how each was read. Merging the pull request approves it, and its new pins with it.
+
+1. **How it was read.** The pass takes away and aligns; it draws no new layout, so there were no three options to choose from
+   first. A page that needs a new layout is left for him as a question.
+2. **His newer rules win over older decisions and locks**, for words, labels, counts, lines and surfaces only. Replaced:
+   - D-131, D-136: the home's company band with its slogan and figures, the numbers and the progress bar; the transparent header.
+     Without a gradient no text on the photograph was readable enough (2.0 to 3.3 to 1), so the opener's words stand on paper.
+   - D-125, D-214: the footer's headings, language links and web address, and the finish layer's gradients and masks.
+   - D-170, D-185, D-211: counts, quick filters' second row, quick view on tap cards, the finish-chart dialog.
+   - D-208, D-214: capitals, tracked labels, numbers with zeros, «name · name», lines above cards and headings.
+   - The copy buttons of codes, and the technical table's «Πηγή» line.
+3. **One word for one thing**: «Λίστα», «Προσθήκη στη λίστα», «Στείλτε αίτημα», «Ζητήστε πληροφορίες», «Brands», «Moodboard».
+   The theme's own words stand in `inc/words-el.php` and `inc/words-en.php` over the pack's.
+4. **Brands are logos** where the theme holds one, in one ink; Treemme, Nicolazzi, Original Parquet, Provenza and WOW have none.
+5. **One filled button to a view**, the request; saving is outlined, on the phone's bar too.
+6. **Contact and showrooms** are drawn whole by the server (`inc/pages.php`); a script no longer rearranges them.
+7. **Kept, though a rule could be read against them:** document titles, structured data and emails keep « · » (they are not the
+   interface); "(προαιρετικό)" stays in a field's label; the choice of card size stays; a maker's own table values are
+   printed as the maker wrote them.
+8. **`AGENTS.md` is unchanged**: whether the designer models follow the same rules is his to say.
+9. Commits of this branch made before the merge of #136 name it D-217, the number that went to the entry below.
+
 ## D-217 · 2026-12-22 · Natural materials and parquet go supplier, collection, colours
 
 **Decided by the owner.** On #136: "All is ok. Have in mind that also natural materials work like supplier->collection->

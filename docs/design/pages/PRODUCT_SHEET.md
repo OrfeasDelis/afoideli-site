@@ -1,5 +1,8 @@
 # Product sheet, tile products
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/product-sheet.md`, and wins over
+> an older line of this page.
+
 ## The piece, the room and the other products (D-215)
 
 - **The stage** frames the piece by what `npm run frames` measured of its photographs (`inc/product-look.php`, `inc/piece-frames.php`): a

@@ -1,5 +1,8 @@
 # Catalogue category page
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/catalogue-category.md`, and wins over
+> an older line of this page.
+
 One page for every category without a listing of its own (D-216). The owner's words: "natural materials and parquet and
 sunbreaks and accessories need to share the same layout as tiles … i want to emphasize in the collections and product
 browsability … user experience editorial yet straightforward. All should share a similar template if not the entirely same."

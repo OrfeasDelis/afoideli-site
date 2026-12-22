@@ -1,5 +1,8 @@
 # Brand profiles
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/brand.md`, and wins over
+> an older line of this page.
+
 The specification of the `brand` page family (`docs/page-workflow.md`, step 2), from the owner's merged design
 `docs/design/proposals/brand/` (#77: “Use Florim as the main example but make sure it adapts to brands with multiple
 categories like Ceramica Cielo”) and the 22 introductions in the records (#78). Its draft lock is `docs/locks/brand.md`.

@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Collection page",
   "state": "locked",
-  "version": 20,
+  "version": 21,
   "lockedOn": "2026-12-13",
-  "decision": "D-216",
+  "decision": "D-218",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -264,13 +264,13 @@
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "03a3254cebb6a103984a9979bb8333afb432abf9bfac71d8676e153a5238c659",
-    "docs/design/pages/TILE_COLLECTION.md": "adc8610d64ecc00e20d8d45319dcf98c49382c1490b5cc67daa2e85201602d4b",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "077462f9c7a4ba2e39a0a38c857e457198e707b1b5a5d1f8e9f406d1faad954e",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "7adeb3294881e388b36256bac5de8d44b2087b6008451cf7404e87c65a78e837",
-    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "ffbe42ce9abee73680b121b0ee14a6b9a506b810b71435cc5939a4efc0613bdd",
-    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "6276feca4edc0af0fb656a6cb29c0d1f28e79553e2a2262094504584e6bf65f0",
-    "web/wp-content/themes/afoideli/inc/family.php": "56d55199c6313a399c5d03d2f14cc0b111aa841295023f06e991bc6cb47a67d1",
+    "docs/locks/tile-collection.md": "f5b33bd1f4ed10517acd6b76196d6e08b05cdc51fa8885e52e568907c2ea954d",
+    "docs/design/pages/TILE_COLLECTION.md": "5fd813279d796efa2894411f3f392fc32536123eaa21295ac6f09fee062c5a36",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "48f91f370de92a416555186cead06ec9ddba6b5098a311bbd7d54b14daf1be70",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "40f28ddc79418f3e1491698902ada5ced53d0587c2546d4e3a1785611866ea34",
+    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "9c13913171a92402741c6d18c5dec8c5794307f4fa533a0e428184e1b14bcecc",
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "5e1b01c75c8f83798d0417d3514995bb527a6fc15f43345b89fc231a1fd9fa62",
+    "web/wp-content/themes/afoideli/inc/family.php": "a666609cdd51e0607168371b5b4e9016de78ec51f15aa5452bcc0d86e262a27c",
     "web/wp-content/themes/afoideli/inc/pictures.php": "4eae4e219d28e3907058543117bfc932a22cdf54a7604bb1b274c8a317501354",
     "web/wp-content/themes/afoideli/inc/pictures.json": "2e3164f9a87e158c5fff88cfcc1e23c347d854494759802761d6519ab9f49203"
   },
@@ -394,6 +394,12 @@
       "date": "2026-12-22",
       "decision": "D-216",
       "note": "A collection's products are read together, in a few queries, and the strip stays within the page's limit."
+    },
+    {
+      "version": 21,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the owner's interface rules: words, counts, labels, lines and one filled button (the lock's last section)"
     }
   ]
 }

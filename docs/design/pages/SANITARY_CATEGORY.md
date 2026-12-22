@@ -1,5 +1,8 @@
 # The sanitary category page
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/sanitary-category.md`, and wins over
+> an older line of this page.
+
 ## Compacting (D-211)
 
 **One Type filter** takes the place of Type, Kind and Mounting: wall-hung or floor-standing WCs, wall-hung or

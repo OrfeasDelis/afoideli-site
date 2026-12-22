@@ -2,9 +2,9 @@
   "id": "moodboards",
   "title": "Moodboards",
   "state": "locked",
-  "version": 6,
+  "version": 7,
   "lockedOn": "2026-12-20",
-  "decision": "D-212",
+  "decision": "D-218",
   "specification": "docs/design/pages/MOODBOARDS.md",
   "records": null,
   "layout": {
@@ -50,18 +50,18 @@
     ]
   },
   "pins": {
-    "docs/locks/moodboards.md": "6c06f6f7054628e0c30216cbc7c42a7e10dfd6ea9620762ef77550a10338d4c4",
-    "docs/design/pages/MOODBOARDS.md": "71b015c955fabf288dba39b2c458dd6b4625cd21f7db85d0f66f6046302b0abe",
+    "docs/locks/moodboards.md": "9fb1a87b32c258119fa7e2336c99746c58ebf7761f486f7c34314f6bdab86d01",
+    "docs/design/pages/MOODBOARDS.md": "3440608ff047125a1b7adc0eaf951abbc8b4dbff6e37b4601af69a598a1acc49",
     "web/wp-content/plugins/afoideli-core/inc/moodboards/derive.php": "8c2dac96ad93068b4c4ce47389a82be03c3a17d3b8f52a170e8db55e378b1304",
     "web/wp-content/plugins/afoideli-core/inc/moodboards.php": "dee1a4c990ebf35df43a8d8aa710c122f48503a9bcb48b2079c8e6291eedd3fa",
-    "web/wp-content/themes/afoideli/inc/moodboards.php": "d57f5b3f5f129760c380b52ac9882c3bc4ebda953eeff363201a7fc5e8cccf0c",
-    "web/wp-content/themes/afoideli/views/moodboards.php": "b25b0c960f78c09ab1048cbf196174aad2ac30614551469b36038860207735d7",
-    "web/wp-content/themes/afoideli/assets/css/moodboards.css": "005904b7b4ade17085104d47cf32914cf17eeab5da01fb1e438790ec980b2ae6",
-    "web/wp-content/themes/afoideli/assets/js/moodboards.js": "64b9c1aeee548c2059f4c583546860b73ffb20511b077fe98865aa779bc93491",
+    "web/wp-content/themes/afoideli/inc/moodboards.php": "dcaf7ed7405e56dac0d4e3f3c5f24fd759d7560a60f9474eaf5cb74e557ce2b7",
+    "web/wp-content/themes/afoideli/views/moodboards.php": "5db81d49bbd402154b22b893b7d978dc9567e80856ef82b161dd843a1553c650",
+    "web/wp-content/themes/afoideli/assets/css/moodboards.css": "44b58d1bf8265514cba03dc76eea4f898700358681cb92210faab153a40bdc40",
+    "web/wp-content/themes/afoideli/assets/js/moodboards.js": "c3cf121b44412812cd76b979209d33a3f0a0725e4f1ea305e10488ef3d848f6f",
     "web/wp-content/themes/afoideli/assets/js/moodboards-store.js": "2948ee7ac5a2a455037216dee8832bc8d6ae7fd2b586eb88ad03366bc6a5efc2",
     "web/wp-content/plugins/afoideli-core/inc/moodboards/selection.php": "2ee7997b1832f21212af2909825b716790b665fa8802d8a209ddf24d1fdf6255",
-    "web/wp-content/themes/afoideli/assets/js/moodboards-add.js": "caa5658ce9c7807ae3c9f7d41e84c07e3a3b8af1f4fbbf7ae1bac0ef0f5608b3",
-    "web/wp-content/themes/afoideli/assets/css/moodboards-add.css": "c7fef042775de606e42efa942d5c5fd2cdc9dce85865276099455fa4ba2144cb"
+    "web/wp-content/themes/afoideli/assets/js/moodboards-add.js": "cbfc240091cf0d7ebb14d2b878930de730cba357b2feefb6eb936c9cf7af3897",
+    "web/wp-content/themes/afoideli/assets/css/moodboards-add.css": "c97d8a99e979a95416fc0c3a9c7f6a267fb1c0511ae106463c2c708e3876181c"
   },
   "history": [
     {
@@ -99,6 +99,12 @@
       "date": "2026-12-22",
       "decision": "D-212",
       "note": "a finish in its maker's own words, in both languages"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the owner's interface rules: words, counts, labels, lines and one filled button (the lock's last section)"
     }
   ]
 }

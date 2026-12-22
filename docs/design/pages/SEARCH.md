@@ -1,5 +1,8 @@
 # Site search
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/search.md`, and wins over
+> an older line of this page.
+
 ## Compacting (D-211)
 
 A tile product is not a result: its name is among the words that find its collection. Results are not numbered, repeat no

@@ -203,3 +203,10 @@ The `editorial` page type's budgets. The frame adds no query to a page that has 
 
 Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run
 `npm run locks:pin -- frame --decision=D-NNN --note="what changed"`. The data file keeps the history.
+
+## The interface rules (D-218, 23 December 2026)
+
+The owner's interface rules (`docs/rules/design.md`) hold on this family. Where a line above says otherwise about words,
+labels, counts or lines, this part wins.
+
+The header stands on paper on every page and the footer is one ink bar: two lists of links, the showrooms, the email. A trail holds the page's parents only. The menu has no title, count or email. The home has no company band, no numbers and no progress bar, and its opener's words stand on paper beneath the photograph. The enquiry form has one label to a field, its error under it, and no hint. Removed: the footer's language links, web address and headings, every gradient, the transparent header. `inc/pages.php` draws contact and showrooms on the server; `inc/words-el.php` and `inc/words-en.php` hold the words the theme says in place of the pack's.

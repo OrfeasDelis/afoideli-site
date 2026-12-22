@@ -203,3 +203,10 @@ with no page cache: `/categories/sanitary/` 95,564 bytes (11,984 gzip), 26 queri
 | --- | --- |
 | `tests/php/sanitary-category.test.php` | The mapping on small records: kind and mounting on every row, a product-specific finish with its sample, toilets, bidets and baths by their `subs`, a collection's `sub`, a heading in `group`, a record that documents little, the order |
 | `tests/wp/suites/sanitary-category.mjs` | On a WordPress: a new maker, collection and product; kind × mounting; a changed finish and photograph; a move between sub-categories; a bath; a retirement; the empty Bathtubs page; every list crawled by its plain links; the head tags of a later page; the budgets that need no browser |
+
+## The interface rules (D-218, 23 December 2026)
+
+The owner's interface rules (`docs/rules/design.md`) hold on this family. Where a line above says otherwise about words,
+labels, counts or lines, this part wins.
+
+One row of filters (type, colour, brand, a search field) that applies at once and stands in the address. A card holds the name, the brand and the finishes. Removed: the «Φίλτρα» fold, the collection picker, the finish-chart dialog, counts, «Εικόνα σε αναμονή» on cards.

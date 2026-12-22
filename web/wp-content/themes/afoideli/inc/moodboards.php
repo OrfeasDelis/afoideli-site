@@ -54,7 +54,7 @@ function afoideli_mbpage_words( $lang ) {
 		'title'          => 'Moodboards',
 		'business'       => 'Αφοί Δελή Floor + Bath',
 		'noscript'       => 'Για τα moodboards χρειάζεται JavaScript.',
-		'description'    => 'Συνδυάστε δείγματα υλικών, πλακάκια, φινιρίσματα και προϊόντα από %s συλλογές %s brands σε δικά σας moodboards.',
+		'description'    => 'Συνδυάστε δείγματα υλικών, πλακάκια, φινιρίσματα και προϊόντα από %s συλλογές και %s brands σε δικά σας moodboards.',
 		'catalogue'      => 'Συλλογές',
 		'search'         => 'Υλικό, χρώμα ή brand',
 		'search_label'   => 'Αναζήτηση υλικού',
@@ -369,6 +369,7 @@ function afoideli_mbpage_model( $hit, $lang ) {
 				'alt'    => (string) $picture['alt'],
 				'attrs'  => afoideli_family_srcset_attrs( $url, (int) $picture['width'], $sizes['card'], $index >= AFOIDELI_MOODBOARDS_EAGER ),
 				'lazy'   => $index >= AFOIDELI_MOODBOARDS_EAGER,
+				'photo'  => null === $match,
 			),
 		);
 	}
@@ -380,6 +381,7 @@ function afoideli_mbpage_model( $hit, $lang ) {
 		'words'    => $words,
 		'number'   => $number,
 		'filters'  => $filters,
+		'total'    => $total,
 		'filtered' => $filtered,
 		'facets'   => afoideli_moodboards_facets( $lang ),
 		'cards'    => $cards,

@@ -1,5 +1,8 @@
 # Kitchen collection page
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/kitchen-collection.md`, and wins over
+> an older line of this page.
+
 The page of a kitchen collection (`category: kitchens`): the maker's illustrated compositions grouped by layout, each
 with its photograph, the doors and worktop its legend names and the rest of its legend; the doors the maker shows close
 up, each leading back to the compositions that use it; the collection's door and cabinet finishes; example cabinet

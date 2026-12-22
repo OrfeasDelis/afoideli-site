@@ -4,6 +4,9 @@ The detail behind "Not checked" in [`docs/STATE.md`](../STATE.md), moved here un
 Read the part of the page family or tool you work on. Add a new item at the top; take one out when it has been run. An
 item is true for its date: where a later pull request or decision covers it, that one holds.
 
+- **The interface rules over the site (D-218):** a phone, Safari, Firefox, touch by finger, a screen reader, a host. A script opened
+  163 addresses in both languages (three collections and three products of each maker and category at most); about thirty pages
+  were looked at, in Chrome, at 1440 or 390 px, few at 820 px.
 - **One collection template, the category pages and the related items (D-216):** a phone, Safari, Firefox, touch by finger, a
   screen reader, a host. Every page was opened by the WordPress test in both languages; about twenty-five were looked at, in Chrome,
   at 1440 or 390 px.

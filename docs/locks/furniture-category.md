@@ -45,3 +45,10 @@ family does not answer and the pack's page stays.
 ## Changing this lock
 
 By the owner's decision (`README.md`).
+
+## The interface rules (D-218, 23 December 2026)
+
+The owner's interface rules (`docs/rules/design.md`) hold on this family. Where a line above says otherwise about words,
+labels, counts or lines, this part wins.
+
+As the sanitary category's.

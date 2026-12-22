@@ -139,3 +139,10 @@ The `list` page type's budgets (`config/budgets.json`). Tests: `tests/php/moodbo
 ## Changing this lock
 
 Only by the owner's decision, then `npm run locks:pin -- moodboards --decision=D-NNN --note="…"`.
+
+## The interface rules (D-218, 23 December 2026)
+
+The owner's interface rules (`docs/rules/design.md`) hold on this family. Where a line above says otherwise about words,
+labels, counts or lines, this part wins.
+
+An action is there only when it can be used, one dialog at a time, and choices apply at once. The page has its `main` landmark. Removed: the introduction, the help, the labels on cards, counts. A choice the catalogue no longer holds is still marked. What a board holds and where it is kept are unchanged.

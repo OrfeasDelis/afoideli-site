@@ -2,9 +2,9 @@
   "id": "tile-category",
   "title": "Tiles category page",
   "state": "locked",
-  "version": 12,
+  "version": 13,
   "lockedOn": "2026-12-15",
-  "decision": "D-211",
+  "decision": "D-218",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -85,14 +85,14 @@
     }
   },
   "pins": {
-    "docs/locks/tile-category.md": "2c828fe8516ffde0f5fc2a5df5d5971e07d15cad4aab6edad48e7bf0149bd7be",
-    "docs/design/pages/TILE_CATEGORY.md": "28a556af44dd20edac24e182c65da6cc63ef9ba391e3adb91eaa2dd7522a87dd",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "34f1079bb5b87b5e5866988795fa9ed23db796919ae280cab574ae193413b2c6",
-    "web/wp-content/themes/afoideli/inc/tile-category.php": "ca2bb7c942edcef126246488ce411316de2bdbced5399600d9891ef11eb9dfa9",
-    "web/wp-content/themes/afoideli/views/tile-category.php": "50679b743c06eda774b5cc277fa13f45532c6465afdef2a76c33068868f2c531",
-    "web/wp-content/themes/afoideli/views/tile-category-card.php": "39b8791a12e16109dc38ed56f941faeafdf5940d13398883d3a4c0d6f454f9e6",
-    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "a8e70987f15ef7673ad95f120baf1dc4c473d9b93a3475c00ec6d26d5fef0612",
-    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "756c4ac8a8b4fde45c8fe347d1043b58cfd25ca90cee71ae700cff67a7c273d4"
+    "docs/locks/tile-category.md": "2e143e3300ec5b2bb59d17386280ef658910a0439b3011dcb04ee670a4f9538e",
+    "docs/design/pages/TILE_CATEGORY.md": "f304855629aa3292ec3f29eb9e0bc0d65c18a1b3a165d3d7bcda609efe3949e1",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "5022c9b1b28b842229d8e7c021fc75da4caf9cbd60a062ddecc391a333e04c3e",
+    "web/wp-content/themes/afoideli/inc/tile-category.php": "1b727bd75ac2e959b899bc09e4197f8a8dab1da83ddd2fd2ecfc4a9279c5b274",
+    "web/wp-content/themes/afoideli/views/tile-category.php": "b60fb839b4bb4b4e397387837f7d855dac201853f6e43fa89b55fd26c9e22890",
+    "web/wp-content/themes/afoideli/views/tile-category-card.php": "145a36f641e025301468ea2624db7af3cf769ecfff5ebd1812a4a32124650f56",
+    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "08e54a375aa98486ac26011c04f19ff5cb06bfdbd3859acd47e5c3cbfee81ad6",
+    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "456068cdeb1e1411e2edeaf7d950a444ad2c0cee2abfdef448c588072bb6a262"
   },
   "history": [
     {
@@ -166,6 +166,12 @@
       "date": "2026-12-22",
       "decision": "D-211",
       "note": "collections only, general filter families"
+    },
+    {
+      "version": 13,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the owner's interface rules: words, counts, labels, lines and one filled button (the lock's last section)"
     }
   ]
 }

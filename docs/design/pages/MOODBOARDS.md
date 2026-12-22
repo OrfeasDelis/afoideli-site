@@ -1,5 +1,8 @@
 # Moodboards
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/moodboards.md`, and wins over
+> an older line of this page.
+
 The page where a visitor places material samples, tiles, finishes and products from the catalogue on two boards of
 their own, compares them, and takes the exact products among them to the saved list or a quote. Built from the frame
 proposal the owner merged (#76, `docs/design/proposals/frame/`: Moodboards, Layout and Material picker), on the data of

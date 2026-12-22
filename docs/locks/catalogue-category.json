@@ -2,9 +2,9 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-22",
-  "decision": "D-217",
+  "decision": "D-218",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -84,15 +84,15 @@
     }
   },
   "pins": {
-    "docs/locks/catalogue-category.md": "3c7db795f060d5109dbe4f6b5d9b51d6b55eaa685d6d14485e90886c8d725941",
-    "docs/design/pages/CATALOGUE_CATEGORY.md": "d6c0af4ed40b3e4d3230b7bdef56f95c62060abe4ca681d18b21e9f05f6612b9",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "003f4b910fef1ce4448f5e546d097171ea418b93eb464614a7e867526dcd6606",
-    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "bfe6c64a4bcd8baf0517c0af61a00462aa5e631b618295a91728649a988e819e",
-    "web/wp-content/themes/afoideli/inc/browse.php": "f649915ae941f7f6272c11b3d9cfa64ed56004dc2dcde345c20920f0d1a4027e",
-    "web/wp-content/themes/afoideli/views/catalogue-category.php": "c1ab6bb903527c46efe6b61cd690b8307f1827e4d09cce5fcf88ff74a14b51e8",
-    "web/wp-content/themes/afoideli/views/catalogue-card.php": "8b72b9fc78873adf6f1a5cd8a3c85fee09fd13bb27d5954a97191babfd2b940a",
-    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "3d8514790de2c9f18d39bf127858db89fd2eb31d7cc899cf32b0544a87b2b896",
-    "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "a5a3b04afda28d9001cb50735da8b8e21332daf8470f0e57bf75de740f871c86"
+    "docs/locks/catalogue-category.md": "197437ff0d0e2eed65ab5aade83e4dfe5b59da3c959bd47f328846927f520bb3",
+    "docs/design/pages/CATALOGUE_CATEGORY.md": "d8453330730faba05ec7f0ce4736c40190d2d1e67806929f24827ab9b7e9cf74",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "9573ae8e162eb81808e5abd6f960ac3136f00eccdb79c7896e9c1fa3ffcbd8f4",
+    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "a448d54c6e971de6eac5594cf9fd41411112720e8d1241cbdb95e8f74a78b71e",
+    "web/wp-content/themes/afoideli/inc/browse.php": "dfe50f5e9f1863d5b890e06df83bcf96134094fa451ee9e3d9481532b3b2045b",
+    "web/wp-content/themes/afoideli/views/catalogue-category.php": "6c1a80cd15914dbabaf89087af11b0d58a90d51a49b920324923d9f6e16b70d2",
+    "web/wp-content/themes/afoideli/views/catalogue-card.php": "62bf9a4969e770e8b402a1652d454f6427b22ac8d739ea99a8d92a18db67644c",
+    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "280260e0b1d3b5b87734b4bff29d9c9efc4376a21da481cb559bb98d7a951f93",
+    "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "4a6d1b86fce6525158079c6ab5066d3a6a7beb6be46ee82f52d7d8bcae32c3c4"
   },
   "history": [
     {
@@ -124,6 +124,12 @@
       "date": "2026-12-22",
       "decision": "D-217",
       "note": "Colours under their collection, collections under their supplier"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the owner's interface rules: words, counts, labels, lines and one filled button (the lock's last section)"
     }
   ]
 }

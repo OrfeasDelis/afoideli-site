@@ -2,9 +2,9 @@
   "id": "kitchen-collection",
   "title": "Kitchen collection page",
   "state": "locked",
-  "version": 3,
+  "version": 4,
   "lockedOn": "2026-12-21",
-  "decision": "D-216",
+  "decision": "D-218",
   "specification": "docs/design/pages/KITCHEN_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -157,13 +157,13 @@
     }
   },
   "pins": {
-    "docs/locks/kitchen-collection.md": "6476501b7601d9fde2e1216910a5de8c0bfa43d1c493b0163152629c7f6eaadc",
-    "docs/design/pages/KITCHEN_COLLECTION.md": "a658d639741fe68b37b462ec6fcf83856a168def5205f1877e470820e5a45eb0",
+    "docs/locks/kitchen-collection.md": "d47fec804fff3f26e5d63cc4a550aaeb5e519a91dc82fe454ba42b6e83d3b57d",
+    "docs/design/pages/KITCHEN_COLLECTION.md": "79e2ae3c3ef125ad452b7eb92c2e76025dff708203ef7bfdaf3511ecd5cb7d83",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/kitchen-collection.php": "68c7cadf4add5e467b161f5f51e7e6b1c24ecdd5a53403697387d66bc7f24f53",
-    "web/wp-content/themes/afoideli/inc/kitchen-collection.php": "54bd86fecd16b77dd5ab30dc4aaee338e28b431b033aaa454cc858fc79e4442f",
-    "web/wp-content/themes/afoideli/views/kitchen-collection.php": "eb8305e6d2efe935b48d232824a7235e2c22dafd820bd323e1a62ae4b6bf5a47",
-    "web/wp-content/themes/afoideli/assets/css/kitchen-collection.css": "e4e0f1a5f5a6c14e59e2e1a66a9858744e44b001d87a7557a4591bdf2b6f9dd2",
-    "web/wp-content/themes/afoideli/assets/js/kitchen-collection.js": "95d69de8295e9b07029f70649e6558698b3b5402e2d30a281b3ff8e5645dbc25"
+    "web/wp-content/themes/afoideli/inc/kitchen-collection.php": "284d9db6cb6eb8db67970398ab257641486dd049a90fc5ee25d0fa85c160e0cd",
+    "web/wp-content/themes/afoideli/views/kitchen-collection.php": "d3c8df4d1f6192d6f06276aef0b6f50baf68e4579baf93e4b9e47f25ca946612",
+    "web/wp-content/themes/afoideli/assets/css/kitchen-collection.css": "40e58a205475bda737ba0fbd2c85cd63b981d70de1b54f867e35f11ad8b39f78",
+    "web/wp-content/themes/afoideli/assets/js/kitchen-collection.js": "6ebc2a1f0034bfe565d9b8c0e30658f8ed16a4712d3bf54a4b9d7ff06aad3dc9"
   },
   "history": [
     {
@@ -183,6 +183,12 @@
       "date": "2026-12-22",
       "decision": "D-216",
       "note": "The strip takes the maker's name from the page, not from its record (npm run test:wp: the sanitary collection's record budget)."
+    },
+    {
+      "version": 4,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the owner's interface rules: words, counts, labels, lines and one filled button (the lock's last section)"
     }
   ]
 }

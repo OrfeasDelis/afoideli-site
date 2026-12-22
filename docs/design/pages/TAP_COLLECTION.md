@@ -1,5 +1,8 @@
 # Tap collection page
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/tap-collection.md`, and wins over
+> an older line of this page.
+
 ## Uses and finish names (D-212)
 
 Each finish has its name under its sample, in the maker's own words in both languages, in place of the code's middle part. The samples stand in

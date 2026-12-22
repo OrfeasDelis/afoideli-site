@@ -1,5 +1,8 @@
 # Collection page
 
+> Since D-218 the owner's interface rules hold here: what they changed is at the end of `docs/locks/tile-collection.md`, and wins over
+> an older line of this page.
+
 ## One template for every material (D-216)
 
 The tile collection's page also draws the collections of natural materials, parquet, shading, accessories, wall panels,

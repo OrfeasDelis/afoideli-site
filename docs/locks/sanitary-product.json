@@ -2,9 +2,9 @@
   "id": "sanitary-product",
   "title": "Sanitary product page",
   "state": "locked",
-  "version": 11,
+  "version": 12,
   "lockedOn": "2026-12-17",
-  "decision": "D-215",
+  "decision": "D-218",
   "specification": "docs/design/pages/SANITARY_PRODUCT.md",
   "records": {
     "type": "product",
@@ -156,12 +156,12 @@
     ]
   },
   "pins": {
-    "docs/locks/sanitary-product.md": "29c47132ec90b34e10bf13a7f2d377cf7068ddfc28c30c646792d08cfcd863d5",
-    "docs/design/pages/SANITARY_PRODUCT.md": "0999fe9c6efa7a3aa5817248dec6d076a5c65c7436ca62cedf7618048798b318",
-    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "da4a93a3b3cf9eeec6208f887ae19739fb3e3d463bf960b05c9b338b798634d2",
-    "web/wp-content/themes/afoideli/views/sanitary-product.php": "8d9907e5c5f00ce4b6f1b7ebc142dbe6b0245568da0dbf20e42c9acc42826978",
-    "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "1c03d785b8b7748122ea19c221227ae0323fb89fff440fb4bbfe3c8d8be6b486",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "70b26b44ffc0b9bd00a02c1385b970722e5d67dbfd4ac9a504101cde3b8adf98"
+    "docs/locks/sanitary-product.md": "3aa588b01dddc5345ab776512ee6ba1290aafb07c63976e31633fb2181806df6",
+    "docs/design/pages/SANITARY_PRODUCT.md": "fdfe3671ecac049cbc5da7c71ff74edf6c5595f53a89daa8ccf53d66ecaf4da5",
+    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "3a532be745b179759efe770717b7af59ed362af86a3328408254911906442b33",
+    "web/wp-content/themes/afoideli/views/sanitary-product.php": "51fc9f4aeef57a43a5b98e6ee3628bef6971593ab3a050530bd49298fd7d85cc",
+    "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "238e62c5009d324396d5b64e095c8a31ab89f94109abe8abc73d705e9dfc5d0d",
+    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "6204bc1f100d2e9e12d99cf811a81c2f7fad75f1867ba1713b69ff4be8d276db"
   },
   "history": [
     {
@@ -229,6 +229,12 @@
       "date": "2026-12-22",
       "decision": "D-215",
       "note": "The closing room's picture is chosen by one function, from the record or from the collection's prepared card."
+    },
+    {
+      "version": 12,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the owner's interface rules: words, counts, labels, lines and one filled button (the lock's last section)"
     }
   ]
 }
