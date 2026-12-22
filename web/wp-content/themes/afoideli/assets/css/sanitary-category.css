@@ -5,7 +5,9 @@
 .sanitary { --initial-cols: 2; }
 .site-main:has(> .sanitary) { padding-top: var(--space-2); }
 .sanitary [hidden] { display: none !important; }
-.sanitary:not(.ready) .tiles-js { display: none; }
+/* The controls keep their place until the script is ready, so that nothing moves; without script they are not there. */
+.sanitary:not(.ready) .tiles-js { visibility: hidden; }
+@media (scripting: none) { .sanitary.sanitary .tiles-js { display: none; } }
 .sanitary .tiles-head { margin: var(--space-2) 0 var(--space-4); }
 .sanitary :is(button, input):focus-visible { outline: var(--border-strong) solid var(--color-focus-ring); outline-offset: 2px; }
 
@@ -94,7 +96,7 @@
 
 /* The cards. */
 .sanitary .tiles-panel { margin: var(--space-5) 0 var(--s-block); }
-.sanitary .tiles-panel > .ad-grid { grid-template-columns: repeat(var(--ad-cols, var(--initial-cols)), minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 58px) var(--gap-tight); }
+.sanitary .tiles-panel > .ad-grid { --ad-cols: var(--initial-cols); grid-template-columns: repeat(var(--ad-cols), minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 58px) var(--gap-tight); }
 .ad-page .sanitary .ad-card { border: 0; padding: 0; }
 .ad-page .sanitary .ad-grid > .ad-card:last-child:nth-child(odd) { grid-column: auto; display: block; }
 .ad-page .sanitary .ad-grid > .ad-card .ad-card__body { display: flex; flex-direction: column; gap: 2px; padding-top: var(--space-3); }
@@ -134,6 +136,6 @@
   .sanitary { --initial-cols: 4; }
 }
 @media (scripting: enabled) {
-  .sanitary:not(.ready) #products:first-of-type { display: block; }
-  .sanitary:not(.ready) #products:first-of-type ~ #collections { display: none; }
+  .sanitary .tiles-panel > h2 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sanitary:not(.ready) .tiles-panel ~ .tiles-panel { display: none; }
 }

@@ -98,6 +98,8 @@
 .sp-shot.ad-media--empty .sp-zoom { display: none; }
 .sp-icon:hover { background: var(--color-surface-sunken); }
 .sp-gallery-bar { padding-top: var(--space-3); flex-wrap: wrap; }
+.sp:not(.sp-ready) .sp-gallery-bar { visibility: hidden; }
+@media (scripting: none) { .sp:not(.sp-ready) .sp-gallery-bar { display: none; } }
 .sp-thumbs { gap: var(--space-2); flex-wrap: wrap; }
 .sp-thumb { width: var(--size-touch); aspect-ratio: var(--aspect-gallery); }
 .sp-thumb img { display: block; }

@@ -723,7 +723,8 @@ function afoideli_pack_page( $lang, $key ) {
 		) ?? $record['main'];
 	}
 	$record         = afoideli_page_tidy( $record, $lang, $key );
-	$frame          = afoideli_frame_record( $lang, '/contact' === $key || str_starts_with( $key, '/showrooms' ) ? 'bare' : 'plain' );
+	$variant        = in_array( $key, array( '/contact', '/showrooms' ), true ) ? 'bare' : 'plain';
+	$frame          = afoideli_frame_record( $lang, str_starts_with( $key, '/showrooms/' ) ? 'but:' . substr( $key, 11 ) : $variant );
 	$record['pre']  = $frame['pre'];
 	$record['post'] = $frame['post'];
 	return $record;

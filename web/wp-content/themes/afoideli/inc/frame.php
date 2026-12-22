@@ -212,13 +212,13 @@ function afoideli_frame_prepared( $lang ) {
  *
  * @param string $lang    "el" or "en".
  * @param string $variant What the footer says of the showrooms (D-218): "plain", their lines; "home", their photographs too;
- *                        "bare", nothing, on a page about the showrooms.
+ *                        "bare", nothing, on a page about them all; "but:<id>", the others' lines, on one's own page.
  * @return array
  */
 function afoideli_frame_record( $lang, $variant = 'plain' ) {
 	static $records = array();
 	$lang    = 'en' === $lang ? 'en' : 'el';
-	$variant = in_array( $variant, array( 'home', 'bare' ), true ) ? $variant : 'plain';
+	$variant = in_array( $variant, array( 'home', 'bare' ), true ) || str_starts_with( $variant, 'but:' ) ? $variant : 'plain';
 	if ( isset( $records[ $lang . ' ' . $variant ] ) ) {
 		return $records[ $lang . ' ' . $variant ];
 	}

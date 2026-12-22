@@ -82,7 +82,7 @@ $afoideli_spclass = 'site-main fb-product sp' . ( $afoideli_spm['parted'] ? ' sp
 <?php endforeach; ?>
 		</div>
 		<figcaption>
-			<div class="sp-gallery-bar" hidden>
+			<div class="sp-gallery-bar"<?php echo count( $afoideli_spgal ) < 2 ? ' hidden' : ''; ?>>
 				<div class="sp-thumbs">
 <?php foreach ( $afoideli_spgal as $afoideli_spi => $afoideli_spshot ) : ?>
 					<button type="button" class="sp-thumb" aria-current="<?php echo 0 === $afoideli_spi ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( $afoideli_spshot['subject'] ); ?>"><img src="<?php echo esc_url( $afoideli_spshot['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_spshot['url'], $afoideli_spshot['width'], $afoideli_spsz['thumb'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?><?php echo $afoideli_spsize( $afoideli_spshot ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> alt="" loading="lazy" decoding="async"></button>

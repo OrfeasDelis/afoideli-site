@@ -2,7 +2,7 @@
   "id": "moodboards",
   "title": "Moodboards",
   "state": "locked",
-  "version": 7,
+  "version": 8,
   "lockedOn": "2026-12-20",
   "decision": "D-218",
   "specification": "docs/design/pages/MOODBOARDS.md",
@@ -56,7 +56,7 @@
     "web/wp-content/plugins/afoideli-core/inc/moodboards.php": "dee1a4c990ebf35df43a8d8aa710c122f48503a9bcb48b2079c8e6291eedd3fa",
     "web/wp-content/themes/afoideli/inc/moodboards.php": "dcaf7ed7405e56dac0d4e3f3c5f24fd759d7560a60f9474eaf5cb74e557ce2b7",
     "web/wp-content/themes/afoideli/views/moodboards.php": "5db81d49bbd402154b22b893b7d978dc9567e80856ef82b161dd843a1553c650",
-    "web/wp-content/themes/afoideli/assets/css/moodboards.css": "44b58d1bf8265514cba03dc76eea4f898700358681cb92210faab153a40bdc40",
+    "web/wp-content/themes/afoideli/assets/css/moodboards.css": "03e41c133e416ce2d2b8a87ae1606212bead3db7cfd91d33938b774ad5d6e134",
     "web/wp-content/themes/afoideli/assets/js/moodboards.js": "c3cf121b44412812cd76b979209d33a3f0a0725e4f1ea305e10488ef3d848f6f",
     "web/wp-content/themes/afoideli/assets/js/moodboards-store.js": "2948ee7ac5a2a455037216dee8832bc8d6ae7fd2b586eb88ad03366bc6a5efc2",
     "web/wp-content/plugins/afoideli-core/inc/moodboards/selection.php": "2ee7997b1832f21212af2909825b716790b665fa8802d8a209ddf24d1fdf6255",
@@ -105,6 +105,12 @@
       "date": "2026-12-23",
       "decision": "D-218",
       "note": "the owner's interface rules: words, counts, labels, lines and one filled button (the lock's last section)"
+    },
+    {
+      "version": 8,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "nothing moves while a page loads; the moodboards page has its count, its share picture and its main landmark"
     }
   ]
 }

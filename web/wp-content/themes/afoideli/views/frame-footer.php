@@ -10,7 +10,7 @@
  *
  * Variables:
  *   $afoideli_frame_lang "el" or "en".
- *   $afoideli_frame_variant "plain"; "home" on the home; "bare" on a page about the showrooms.
+ *   $afoideli_frame_variant "plain"; "home" on the home; "bare" on a page about the showrooms; "but:<id>" on one's own.
  *   $afoideli_frame_data The language's prepared data (afoideli_frame_data()), or an empty array.
  *
  * @package afoideli
@@ -27,11 +27,14 @@ $afoideli_frame_link = static function ( $href, $label ) {
 
 // The showrooms: each record's name, address with its map, phones and hours. A field the record lacks is left out. The
 // home shows them on paper with their photographs and a visit's enquiry (D-131); every other page as lines of the bar;
-// a page about the showrooms holds them itself and has none here (D-218).
+// a page about the showrooms holds them itself and has none here, a showroom's own page has the others (D-218).
 $afoideli_frame_photos = 'home' === $afoideli_frame_variant;
 $afoideli_frame_stores = 'bare' === $afoideli_frame_variant ? '' : afoideli_rooms_html(
 	$afoideli_frame_lang,
-	(array) ( $afoideli_frame_data['showrooms'] ?? array() ),
+	array_filter(
+		(array) ( $afoideli_frame_data['showrooms'] ?? array() ),
+		static fn( $room ) => 'but:' . $room['id'] !== $afoideli_frame_variant
+	),
 	array(
 		'photo' => $afoideli_frame_photos,
 		'visit' => $afoideli_frame_photos,

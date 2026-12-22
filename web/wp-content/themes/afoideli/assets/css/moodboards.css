@@ -195,6 +195,7 @@
   .mb-tool--wide span { display: none; }
 }
 @media (max-width: 760px) {
+  .mb, .mb-dialog { --mb-bar: var(--header-h-mobile); }
   .mb-studio { display: block; }
   .mb-composition { position: sticky; top: var(--mb-bar); z-index: 2; height: auto; min-height: 0; }
   .mb.has-layers .mb-composition { height: auto; }
@@ -202,6 +203,11 @@
   .mb-select { flex: 1 1 130px; }
   .mb-board { width: min(70vw, 34svh); }
   .mb-caption { min-height: 48px; padding: 4px 6px 0; }
+  /* The board and its first button keep their place until the script draws them. */
+  @media (scripting: enabled) {
+    .mb:not(.mb--live) .mb-composition { min-height: calc(min(70vw, 34svh) + 128px); }
+    .mb:not(.mb--live) .mb-mix { padding-bottom: 186px; }
+  }
   .mb-tool--wide span, .mb-tool--finish span { display: none; }
   .mb-tool { min-width: 0; width: clamp(38px, 11vw, 44px); padding: 0; }
   .mb-tool--finish { max-width: none; }

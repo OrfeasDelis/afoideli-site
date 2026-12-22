@@ -9,10 +9,14 @@
 .tcat :is(button, a, input, [role=tabpanel]) {
   scroll-margin-block: calc(var(--header-h) + var(--space-3));
 }
-.tcat:not(.is-ready) .tcat-js { display: none; }
-.tcat:not(.is-ready) .tcat-panel { margin-top: var(--s-block); }
-.tcat:not(.is-ready) .tcat-panel h2 { margin-bottom: var(--s-row); }
-.tcat:not(.is-ready) .ad-savebtn { display: none; }
+/* The controls keep their place until the script is ready, so that nothing moves; without script they are not there. */
+.tcat:not(.is-ready) :is(.tcat-js, .ad-savebtn) { visibility: hidden; }
+@media (scripting: enabled) { .tcat .tcat-panel > h2 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (scripting: none) {
+  .tcat :is(.tcat-js, .ad-savebtn) { display: none; }
+  .tcat .tcat-panel { margin-top: var(--s-block); }
+  .tcat .tcat-panel h2 { margin-bottom: var(--s-row); }
+}
 
 .tcat-intro { display: grid; gap: var(--space-5); margin: var(--space-2) 0 var(--space-6); }
 .tcat-intro h1 { font-weight: var(--weight-regular); }
