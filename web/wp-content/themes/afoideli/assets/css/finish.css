@@ -176,6 +176,11 @@
   [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store + .fx-store { margin-top: 26px; }
 }
 
+/* foot: the logo stands on the column under it, its file's own margin left out, and an arrow keeps off its word */
+[data-afd-look~="foot"] .ad-page .fx-bar .fx-logo img { translate: -9.5% 0; }
+[data-afd-look~="foot"] .ad-page .fx-map-links .footer-col a { gap: 5px; }
+@media (max-width: 760px) { [data-afd-look~="foot"] .ad-page .fx-map-links { row-gap: 26px; } }
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it
