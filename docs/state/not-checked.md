@@ -4,6 +4,8 @@ The detail behind "Not checked" in [`docs/STATE.md`](../STATE.md), moved here un
 Read the part of the page family or tool you work on. Add a new item at the top; take one out when it has been run. An
 item is true for its date: where a later pull request or decision covers it, that one holds.
 
+- **The product pages' look (D-215):** a phone, Safari, Firefox, touch by finger, a screen reader, a host; the 176 products
+  moved to the tile product's sheet were opened by a script in both languages, and about twenty of them looked at.
 - **The finish and motion layer (D-214, #134):** a phone, Safari, Firefox, touch by finger, a screen reader, a host; the
   move from page to page on a slow network; the return to a page by the browser's Back button from its cache.
 - **The round of 18 December (D-118 to D-121), all lab work on one machine:** a host; a phone, Safari, Firefox, touch

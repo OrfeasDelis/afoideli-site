@@ -2,7 +2,8 @@
 /**
  * The product sheet family, for tile products (docs/design/pages/PRODUCT_SHEET.md): every product whose record's
  * `category`, or else its collection's, is `tiles`, drawn from its record at /products/<slug>/ and /en/products/<slug>/
- * (D-041). Products of every other kind keep the page they had: the pack's, or WordPress's own post.
+ * (D-041). Until their own families are designed, the products of the categories of AFOIDELI_PS_OTHERS use the sheet as
+ * well (D-215): most of them had only WordPress's own post, a name and a date.
  *
  * How it joins the theme: on the shared base (inc/family.php, D-115), which joins it to the router's filter
  * `afoideli_family_route` before the pack is looked in (D-042), gives it its sheet and script, and keeps the chosen
@@ -27,6 +28,9 @@ defined( 'ABSPATH' ) || exit;
 
 /** The family's name, as the page record carries it. */
 const AFOIDELI_PS_FAMILY = 'product-sheet';
+
+/** The categories whose products use this sheet until each has a page of its own design (D-215). */
+const AFOIDELI_PS_OTHERS = array( 'furniture', 'wall-panels', 'accessories', 'radiators', 'wellness', 'shading' );
 
 /**
  * The lock's slots (docs/locks/product-sheet.md, D-046): the products whose front views were reviewed by the designer,
@@ -121,6 +125,16 @@ function afoideli_ps_is_tile( $record ) {
 }
 
 /**
+ * Whether a product record is drawn on this sheet: a tile product, or one of a category without a page of its own.
+ *
+ * @param array $record A product record.
+ * @return bool
+ */
+function afoideli_ps_accepts( $record ) {
+	return afoideli_ps_is_tile( $record ) || in_array( afoideli_family_product_category( $record ), AFOIDELI_PS_OTHERS, true );
+}
+
+/**
  * The tile product a request asks for, or null: the plugin is active, the path is /products/<slug>, a published post of
  * the catalogue carries that slug, its record is a tile product with that slug, and the record has a published post in
  * the request's language. As for the tile collection, the record is found by its Greek post's slug and the English post
@@ -130,7 +144,7 @@ function afoideli_ps_is_tile( $record ) {
  * @return array|null [ record, langs, page ]: the record, its languages, and this family's page builder.
  */
 function afoideli_ps_route( $request ) {
-	return afoideli_family_record_route( $request, 'product', 'afoideli_ps_is_tile' );
+	return afoideli_family_record_route( $request, 'product', 'afoideli_ps_accepts' );
 }
 
 afoideli_family_register(
@@ -211,6 +225,11 @@ function afoideli_ps_finishes( $record, $collection, $lang ) {
 				$row  = $at;
 				break;
 			}
+		}
+		// Outside the tiles a maker's code stands beside the finish.
+		$note = afoideli_family_text( $finish['note'] ?? '', 'en' );
+		if ( null === $code && array() === $formats && preg_match( '/^(?=.*\d)[A-Za-z0-9][A-Za-z0-9._-]{2,39}$/', $note ) ) {
+			$code = $note;
 		}
 		$photo = null;
 		$image = $finish['image'] ?? null;
@@ -481,6 +500,15 @@ function afoideli_ps_selection( $finishes, $lead, $id, $asked ) {
  */
 function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 	$labels    = afoideli_ps_labels( $lang );
+	$tile      = afoideli_ps_is_tile( $record );
+	if ( ! $tile ) {
+		$labels = array_merge(
+			$labels,
+			'en' === $lang
+				? array( 'options' => 'Finishes and codes', 'colour' => 'Finish', 'legend' => 'Finish · %s code', 'colours' => 'Finishes', 'prev' => 'Previous finish', 'next' => 'Next finish' )
+				: array( 'options' => 'Φινιρίσματα και κωδικοί', 'colour' => 'Φινίρισμα', 'legend' => 'Φινίρισμα · Κωδικός %s', 'colours' => 'Φινιρίσματα', 'prev' => 'Προηγούμενο φινίρισμα', 'next' => 'Επόμενο φινίρισμα' )
+		);
+	}
 	$id        = (string) $record['id'];
 	$name      = (string) $record['name'];
 	$prefix    = 'en' === $lang ? '/en' : '';
@@ -491,7 +519,8 @@ function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 	$collection = is_string( $record['collection'] ?? null ) ? afoideli_record( 'collection', $record['collection'] ) : null;
 	$coll       = null;
 	if ( is_array( $collection ) ) {
-		$hit  = afoideli_tc_find( (string) ( $collection['slug'] ?? '' ) );
+		$slug = (string) ( $collection['slug'] ?? '' );
+		$hit  = $tile ? afoideli_tc_find( $slug ) : afoideli_family_find( 'collection', $slug, '__return_true' );
 		$coll = array(
 			'record'  => $collection,
 			'name'    => (string) ( $collection['name'] ?? '' ),
@@ -535,7 +564,40 @@ function afoideli_ps_model( $record, $lang, $langs, $asked ) {
 	$model['note']   = afoideli_family_product_note( $model['summary'], array( $name, $model['type'], $name . ' ' . $model['type'] ) );
 	$model['guides'] = afoideli_ps_guides( $model );
 	$model['room']   = afoideli_ps_room( $model, $lang, $prefix );
-	$model['files'] = null !== $coll && null !== $coll['path'] && ( array() !== (array) ( $collection['downloads'] ?? array() ) || is_array( $collection['technical'] ?? null ) ) ? $coll['path'] . '#documents' : null;
+	$model['tile']   = $tile;
+
+	// The stage, the photographs no finish names, and the collection's room (inc/product-look.php, D-215).
+	$photos         = array_filter( array_merge( array_column( $finishes, 'photo' ), array( $general ) ) );
+	$model['stage'] = afoideli_look_stage( $model['picture'], $photos );
+	if ( $tile && ' is-photo' === $model['stage']['class'] ) {
+		$model['stage'] = array( 'class' => '', 'style' => '' );
+	}
+	$model['shots'] = array();
+	$seen           = array_column( $photos, 'url' );
+	foreach ( is_array( $record['gallery'] ?? null ) ? $record['gallery'] : array() as $picture ) {
+		$picture = afoideli_family_picture( $picture, $lang );
+		if ( null !== $picture && ! in_array( $picture['url'], $seen, true ) && count( $model['shots'] ) < 6 ) {
+			$seen[]           = $picture['url'];
+			$model['shots'][] = $picture + array( 'stage' => afoideli_look_stage( $picture ) );
+		}
+	}
+	$model['closing'] = null === $model['room'] ? afoideli_look_room( $collection, $lang, $prefix, $seen ) : null;
+
+	// What the maker states of a product outside the tiles is read at once, and its files are named.
+	$model['features']  = array();
+	$model['downloads'] = array();
+	if ( ! $tile ) {
+		foreach ( (array) ( $record['features'] ?? array() ) as $feature ) {
+			$model['features'][] = afoideli_family_text( $feature, $lang );
+		}
+		foreach ( (array) ( $record['downloads'] ?? array() ) as $file ) {
+			$model['downloads'][] = array(
+				'label' => afoideli_family_text( $file['label'] ?? '', $lang ),
+				'type'  => (string) ( $file['type'] ?? '' ),
+			);
+		}
+	}
+	$model['files'] = $tile && null !== $coll && null !== $coll['path'] && ( array() !== (array) ( $collection['downloads'] ?? array() ) || is_array( $collection['technical'] ?? null ) ) ? $coll['path'] . '#documents' : null;
 
 	$model['selection_query'] = null !== $chosen && $selection['from_query'] ? afoideli_ps_selection_query( $chosen['code'] ) : '';
 

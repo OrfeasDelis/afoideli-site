@@ -19,7 +19,7 @@
 /* ==== The look ==== */
 
 /* edges: every page keeps to the header's edges */
-[data-afd-look~="edges"] .ad-page main:not(.hv) :is(.shell, .ad-wrap, .td-in):not(:is(.shell, .ad-wrap, .td-in) *, .tc-intro, .ic-intro) {
+[data-afd-look~="edges"] .ad-page main:not(.hv) :is(.shell, .ad-wrap, .td-in):not(:is(.shell, .ad-wrap, .td-in) *, .tc-intro, .ic-intro, .sp-trail) {
   padding-inline: var(--fx-pad);
   max-width: none;
   margin-inline: 0;

@@ -1,5 +1,11 @@
 # Tap product page
 
+## The piece and the room (D-215)
+
+The stage frames the piece by what `npm run frames` measured of its photographs, and the collection's room closes the page:
+"The piece, the room and the other products (D-215)" of `PRODUCT_SHEET.md`. The fold «Η συλλογή …» is gone with it; the
+other versions keep theirs. Finishes with no sample are printed as words.
+
 ## Uses and finish names (D-212)
 
 Each finish has its name under its disc, in the maker's own words in both languages, in place of the code's middle part. The discs stand in

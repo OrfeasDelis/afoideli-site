@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 9,
+  "version": 11,
   "lockedOn": "2026-12-14",
-  "decision": "D-211",
+  "decision": "D-215",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -15,6 +15,7 @@
   "layout": {
     "files": [
       "web/wp-content/themes/afoideli/inc/product-sheet.php",
+      "web/wp-content/themes/afoideli/inc/product-look.php",
       "web/wp-content/themes/afoideli/views/product-sheet.php",
       "web/wp-content/themes/afoideli/assets/css/product-sheet.css",
       "web/wp-content/themes/afoideli/assets/js/product-sheet.js"
@@ -131,10 +132,11 @@
     ]
   },
   "pins": {
-    "docs/locks/product-sheet.md": "db0038b5da3747b32edc122b812e835fb9db8d067a14470b8c137fc529efb07c",
-    "docs/design/pages/PRODUCT_SHEET.md": "fcb62a254fd854f97af39a56a6c14b3a924271ada8be7e6a989e900006448ca0",
-    "web/wp-content/themes/afoideli/inc/product-sheet.php": "9bd16a151777db6c26ff8af4cf174e7256effd94e65667e4d6dc6db48de38bb0",
-    "web/wp-content/themes/afoideli/views/product-sheet.php": "35d837b448baf918114443a2ef603e32640ca5a428f005e2ccee10516617c253",
+    "docs/locks/product-sheet.md": "c01fc111850b179ccb8c005fbd3ee168fca1ccfce4fb1ff34afb09a341507435",
+    "docs/design/pages/PRODUCT_SHEET.md": "7ec1523de865c197f4019f283fc3d5aa28dc2b6f5d6165e01f6cb389d13d1fbd",
+    "web/wp-content/themes/afoideli/inc/product-sheet.php": "41dff1eea4164fd365c52f0be60a1d146cc0dfb86680da4ce991163dd4855f33",
+    "web/wp-content/themes/afoideli/inc/product-look.php": "45e77acebd9ba72d8913bc848210d869f26dd4567541d59e1be6542321bf0ab3",
+    "web/wp-content/themes/afoideli/views/product-sheet.php": "543bc711329c133d6cd1ae71dcd47badb17f7f270f486dc417f6643be7cc5fd5",
     "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "971b587e8f29ffb1be5ee839c89cc96286a6fa612c8f8856b54a5f2b8e871906",
     "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "4349cc03d6a8a146231d930545dea7289f76fc7edc3d0024ef65518574504115"
   },
@@ -192,6 +194,18 @@
       "date": "2026-12-22",
       "decision": "D-211",
       "note": "quieter: no measuring lines, jump link, codes under swatches or underlines"
+    },
+    {
+      "version": 10,
+      "date": "2026-12-22",
+      "decision": "D-215",
+      "note": "the piece fills its stage and the collection's room closes the page, for the owner's review"
+    },
+    {
+      "version": 11,
+      "date": "2026-12-22",
+      "decision": "D-215",
+      "note": "The closing room's picture is chosen by one function, from the record or from the collection's prepared card."
     }
   ]
 }

@@ -2,9 +2,9 @@
   "id": "sanitary-product",
   "title": "Sanitary product page",
   "state": "locked",
-  "version": 9,
+  "version": 11,
   "lockedOn": "2026-12-17",
-  "decision": "D-208",
+  "decision": "D-215",
   "specification": "docs/design/pages/SANITARY_PRODUCT.md",
   "records": {
     "type": "product",
@@ -157,9 +157,9 @@
   },
   "pins": {
     "docs/locks/sanitary-product.md": "29c47132ec90b34e10bf13a7f2d377cf7068ddfc28c30c646792d08cfcd863d5",
-    "docs/design/pages/SANITARY_PRODUCT.md": "e2c9bdfc7c0b84e8447c9bed222d4534cbdf11c67682feb53badce161daf75a1",
-    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "ff5af1211277262e2c2e1778bb7a1eda936170dd840bb88b715024afefad71f4",
-    "web/wp-content/themes/afoideli/views/sanitary-product.php": "932bd1723162ab21b3990d1ea837052d23117e8ccd02e762c1e5f010accb9d8c",
+    "docs/design/pages/SANITARY_PRODUCT.md": "0999fe9c6efa7a3aa5817248dec6d076a5c65c7436ca62cedf7618048798b318",
+    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "da4a93a3b3cf9eeec6208f887ae19739fb3e3d463bf960b05c9b338b798634d2",
+    "web/wp-content/themes/afoideli/views/sanitary-product.php": "8d9907e5c5f00ce4b6f1b7ebc142dbe6b0245568da0dbf20e42c9acc42826978",
     "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "1c03d785b8b7748122ea19c221227ae0323fb89fff440fb4bbfe3c8d8be6b486",
     "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "70b26b44ffc0b9bd00a02c1385b970722e5d67dbfd4ac9a504101cde3b8adf98"
   },
@@ -217,6 +217,18 @@
       "date": "2026-12-21",
       "decision": "D-208",
       "note": "the shared look of the collection and product pages (editorial.css), for the owner's review"
+    },
+    {
+      "version": 10,
+      "date": "2026-12-22",
+      "decision": "D-215",
+      "note": "the piece fills its stage and the collection's room closes the page, for the owner's review"
+    },
+    {
+      "version": 11,
+      "date": "2026-12-22",
+      "decision": "D-215",
+      "note": "The closing room's picture is chosen by one function, from the record or from the collection's prepared card."
     }
   ]
 }
