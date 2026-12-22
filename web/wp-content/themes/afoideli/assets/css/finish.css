@@ -282,6 +282,13 @@
   filter: brightness(var(--lift));
 }
 
+/* plus: on a phone the save button keeps to the card's corner, off the piece; the short trail stands together */
+@media (max-width: 760px) {
+  [data-afd-look~="plus"] .ad-page .ad-card--model .ad-card__media > .ad-media--contain + .site-savebtn { top: 0; right: 0; background: none; border-color: transparent; }
+  [data-afd-look~="plus"] .ad-page main .crumb .crumb-more button { justify-content: flex-start; min-width: 28px; text-decoration: none; }
+  [data-afd-look~="plus"] .ad-page main .crumb .crumb-more { margin-right: -6px; }
+}
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it
