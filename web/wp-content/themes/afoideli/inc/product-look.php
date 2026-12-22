@@ -109,7 +109,6 @@ function afoideli_look_room( $collection, $lang, $prefix, $shown = array() ) {
 		array_merge( array( $media['hero'] ?? null ), array_slice( (array) ( $media['gallery'] ?? array() ), 0, 8 ), array( $media['card'] ?? null ) ),
 		(string) ( $collection['name'] ?? '' ),
 		$prefix . '/collections/' . $collection['slug'],
-		'',
 		$lang,
 		$shown
 	);
@@ -121,12 +120,11 @@ function afoideli_look_room( $collection, $lang, $prefix, $shown = array() ) {
  * @param array    $pictures ImageRefs, the first that suits is taken; one that lies wide goes before one that stands.
  * @param string   $name     The collection's name.
  * @param string   $path     Its page.
- * @param string   $maker    Not read since D-217: the page names its brand once, at its head.
  * @param string   $lang     "el" or "en".
  * @param string[] $shown    Addresses of the pictures the page shows already.
  * @return array|null name, path, picture.
  */
-function afoideli_look_room_of( $pictures, $name, $path, $maker, $lang, $shown = array() ) {
+function afoideli_look_room_of( $pictures, $name, $path, $lang, $shown = array() ) {
 	$best = null;
 	foreach ( $pictures as $picture ) {
 		$picture = afoideli_family_picture( $picture, $lang );

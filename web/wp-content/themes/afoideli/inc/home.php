@@ -139,16 +139,6 @@ function afoideli_home_logos() {
 }
 
 /**
- * The class of a logo drawn as a filled shape with its letters cut out: the ink filter would close it.
- *
- * @param string $id The brand's id.
- * @return string An attribute, or "".
- */
-function afoideli_logo_class( $id ) {
-	return in_array( $id, array( 'florim', 'scavolini' ), true ) ? ' class="is-filled"' : '';
-}
-
-/**
  * The home's model in a language: what views/home.php prints and the islands its script reads.
  *
  * @param string $lang "el" or "en".

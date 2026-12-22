@@ -81,6 +81,8 @@ function afoideli_browse_products( $record, $lang ) {
 		return null;
 	}
 	$cards = afoideli_catpage_dress( afoideli_browse_after( afoideli_listing_slice( $definition, $list, 'product', 0, 96 ), (string) $record['id'], AFOIDELI_BROWSE ), 'product', $lang, false );
+	// A tap's name in the page's language, as its category's cards say it; a name the list does not hold stays as printed.
+	$cards = array_map( static fn( $card ) => array( 'name' => afoideli_tcat_card_heading( (string) $card['name'], (string) $card['name'], '', $lang ) ) + $card, $cards );
 	if ( count( $cards ) > 1 && 1 === count( array_unique( array_column( $cards, 'line' ) ) ) ) {
 		// What every card would say the same is not said on them.
 		$cards = array_map( static fn( $card ) => array( 'line' => '' ) + $card, $cards );

@@ -1008,7 +1008,7 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 	// From the collection's card, as its name is: a page of this family reads no whole record for it (D-103).
 	$shown            = array_column( $gallery, 'url' );
 	$model['closing'] = null !== $set_card
-		? afoideli_look_room_of( (array) ( $set_card['rooms'] ?? array() ), $coll['name'], $coll['path'], $brand['name'], $lang, $shown )
+		? afoideli_look_room_of( (array) ( $set_card['rooms'] ?? array() ), $coll['name'], $coll['path'], $lang, $shown )
 		: ( '' !== $set ? afoideli_look_room( afoideli_record( 'collection', $set ), $lang, $prefix, $shown ) : null );
 	foreach ( $model['related'] as $piece ) {
 		$saves[] = array(

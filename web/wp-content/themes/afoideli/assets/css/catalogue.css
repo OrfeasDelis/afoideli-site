@@ -235,13 +235,11 @@
 
 /* A brand's logo, or its name where the theme holds none: one height, in ink. */
 .brand-mark { display: inline-flex; align-items: center; height: 36px; color: var(--ink); font-size: 17px; font-weight: var(--weight-medium); letter-spacing: -.02em; line-height: 1.1; }
-.brand-mark img { width: 132px; height: 36px; object-fit: contain; object-position: left center; filter: grayscale(1) brightness(.25); mix-blend-mode: multiply; }
+.brand-mark img { width: 132px; height: 36px; object-fit: contain; object-position: left center; filter: grayscale(1) brightness(.7) contrast(4); mix-blend-mode: multiply; }
 a:hover > .brand-mark { text-decoration: underline; text-underline-offset: 4px; }
 /* The invitation to a visit: one line and its button. */
 .ad-page .ad-assist { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
 .ad-page .ad-assist .ad-h3 { margin: 0; }
-/* A logo with paper inside a filled shape keeps its own tones: the ink filter would close it. */
-:is(.brand-mark, .hv-marks) .is-filled { filter: grayscale(1); }
 
 /* No line above a card, a heading or a bar of filters: the gaps keep the groups apart. */
 .ad-page .ad-card { border-top: 0; padding-top: 0; }

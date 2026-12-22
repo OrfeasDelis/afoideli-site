@@ -99,7 +99,7 @@ if ( array() !== $afoideli_home['brands'] ) {
 	$afoideli_home_marks = '';
 	foreach ( $afoideli_home['brands'] as $afoideli_home_b ) {
 		$afoideli_home_face = isset( $afoideli_home_b['logo'] )
-			? '<img loading="lazy" decoding="async" src="%%THEME%%/assets/img' . $afoideli_home_a( $afoideli_home_b['logo'] ) . '" alt="' . $afoideli_home_a( $afoideli_home_b['name'] ) . '"' . afoideli_logo_class( $afoideli_home_b['id'] ) . '>'
+			? '<img loading="lazy" decoding="async" src="%%THEME%%/assets/img' . $afoideli_home_a( $afoideli_home_b['logo'] ) . '" alt="' . $afoideli_home_a( $afoideli_home_b['name'] ) . '">'
 			: '<span class="hv-brand__name">' . $afoideli_home_t( $afoideli_home_b['name'] ) . '</span>';
 		$afoideli_home_marks .= '<li>' . ( isset( $afoideli_home_b['href'] )
 			? '<a href="' . afoideli_home_href( $afoideli_home_b['href'] ) . '">' . $afoideli_home_face . '</a>'

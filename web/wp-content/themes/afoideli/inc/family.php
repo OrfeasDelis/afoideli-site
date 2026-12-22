@@ -519,7 +519,7 @@ function afoideli_brand_mark( $id, $name ) {
 	$logo = afoideli_home_logos()[ $id ] ?? null;
 	return null === $logo
 		? '<span class="brand-mark">' . esc_html( $name ) . '</span>'
-		: '<span class="brand-mark"><img src="' . esc_url( get_template_directory_uri() . '/assets/img/brands/' . $logo ) . '" alt="' . esc_attr( $name ) . '"' . afoideli_logo_class( $id ) . ' decoding="async"></span>';
+		: '<span class="brand-mark"><img src="' . esc_url( get_template_directory_uri() . '/assets/img/brands/' . $logo ) . '" alt="' . esc_attr( $name ) . '" decoding="async"></span>';
 }
 
 /**

@@ -713,9 +713,6 @@
       get state() {
         return state;
       },
-      get quoting() {
-        return quoting();
-      },
       get pending() {
         return timer !== null;
       },

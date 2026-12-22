@@ -97,7 +97,7 @@
   line-height: 1.1;
   outline-offset: -4px;
 }
-.hv-marks img { width: clamp(107px, 9vw, 162px); height: clamp(38px, 3.5vw, 56px); object-fit: contain; filter: grayscale(1) brightness(.25); mix-blend-mode: multiply; }
+.hv-marks img { width: clamp(107px, 9vw, 162px); height: clamp(38px, 3.5vw, 56px); object-fit: contain; filter: grayscale(1) brightness(.7) contrast(4); mix-blend-mode: multiply; }
 .hv-brand__name { max-width: 145px; text-align: center; }
 @media (prefers-reduced-motion: no-preference) {
   .hv-track { animation: hv-roll calc(var(--hv-brands, 17) * 5.8s) linear infinite; }
