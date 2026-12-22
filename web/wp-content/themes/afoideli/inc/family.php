@@ -1264,7 +1264,7 @@ function afoideli_family_series( $items, $and ) {
 
 /**
  * The appointment invitation for every catalogue, including categories still served by the pack.
- * The frame builder translates the two settings once at import. An older import can still show the action.
+ * The frame builder translates the setting once at import. An older import can still show the action.
  */
 function afoideli_family_assist( $lang ) {
 	$copy = afoideli_frame_prepared( $lang )['assist'] ?? array();
@@ -1272,28 +1272,15 @@ function afoideli_family_assist( $lang ) {
 		'action' => afoideli_word( $lang, 'ds.book', 'en' === $lang ? 'Book a visit' : 'Κλείστε ραντεβού' ),
 		'path'   => 'en' === $lang ? '/en/contact' : '/contact',
 	);
-	foreach ( array( 'title', 'body' ) as $key ) {
-		$text         = trim( (string) ( $copy[ $key ] ?? '' ) );
-		$band[ $key ] = str_starts_with( $text, '[PLACEHOLDER]' ) ? '' : $text;
-	}
+	$title         = trim( (string) ( $copy['title'] ?? '' ) );
+	$band['title'] = str_starts_with( $title, '[PLACEHOLDER]' ) ? '' : $title;
 	return $band;
 }
 
 /** Escaped HTML, shared by native category views and the existing assistance slot in the pack. */
 function afoideli_family_assist_html( $band ) {
-	$copy = '';
-	if ( '' !== $band['title'] ) {
-		$copy .= '<h2 class="ad-h3">' . esc_html( $band['title'] ) . '</h2>';
-	}
-	if ( '' !== $band['body'] ) {
-		$copy .= '<p class="ad-body-sm ad-measure">' . esc_html( $band['body'] ) . '</p>';
-	}
-	$url = afoideli_url( $band['path'] ) . '?type=showroom#enquiry';
-	return '<aside class="ad-assist">'
-		. ( '' !== $copy ? '<div class="ad-stack" style="--ad-stack:8px">' . $copy . '</div>' : '' )
-		. '<div class="ad-btnrow"><a class="ad-btn ad-btn--secondary" href="' . esc_url( $url ) . '">'
-		. '<svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 4.75h14v12.5H3zM3 8.25h14M6.75 2.5v4M13.25 2.5v4"></path></svg>'
-		. '<span>' . esc_html( $band['action'] ) . '</span></a></div></aside>';
+	return '<aside class="ad-assist">' . ( '' !== $band['title'] ? '<h2 class="ad-h3">' . esc_html( $band['title'] ) . '</h2>' : '' )
+		. '<a class="ad-btn ad-btn--secondary" href="' . esc_url( afoideli_url( $band['path'] ) . '?type=showroom#enquiry' ) . '">' . esc_html( $band['action'] ) . '</a></aside>';
 }
 
 /**

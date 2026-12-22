@@ -94,6 +94,12 @@
   const messages = () =>
     dataFile(`messages-${LANG}.json`).then((value) => {
       messagesData = value !== null && typeof value === "object" ? value : {};
+      // The words decided since the messages were built (inc/words-<lang>.php), which the page carries.
+      for (const [key, word] of Object.entries(config.words || {})) {
+        const path = key.split(".");
+        const last = path.pop();
+        path.reduce((node, part) => (node[part] ??= {}), messagesData)[last] = word;
+      }
       return messagesData;
     });
   /**
@@ -374,7 +380,6 @@
   }
 
   /** The «+» that turns to × while its control is expanded (components/shell/Plus). */
-  const plus = () => h("i", { class: "xplus", "aria-hidden": "true" }, "+");
   /** The «leads elsewhere» mark (components/shell/Mark). */
   const go = () => h("i", { class: "fb-go", "aria-hidden": "true" });
   /** A label with its written «↗» drawn as the mark (withGo). */
@@ -802,8 +807,8 @@
   // The list is local. A tap must work even before the first messages request returns, including a second
   // tap to undo or a change of finish. The fallbacks use the same words as the two message files.
   const saveWord = (key, el, en) => messageText(key) ?? (LANG === "en" ? en : el);
-  const addLabel = () => saveWord("ds.save", "Προσθήκη στη λίστα επιλογών", "Add to shortlist");
-  const removeLabel = () => saveWord("ds.removeFrom", "Αφαίρεση από τη λίστα επιλογών", "Remove from shortlist");
+  const addLabel = () => saveWord("ds.save", "Προσθήκη στη λίστα", "Add to list");
+  const removeLabel = () => saveWord("ds.removeFrom", "Αφαίρεση από τη λίστα", "Remove from list");
 
   // D-124. Keep the existing saved-item schema and IDs intact. Only the organising and image
   // metadata lives alongside the list. A storage exception leaves a working in-memory drawer.
@@ -928,7 +933,7 @@
       const label = button.querySelector(":scope > span:not(.ad-spinner):not(.ad-sr):not(.shortlist-updating)");
       // Some buttons already contain both short labels, switched by aria-pressed. Never flatten that pair.
       if (label !== null && label.childElementCount === 0) {
-        const words = saved ? saveWord("ds.saved", "Στη λίστα επιλογών", "In your shortlist") : addLabel();
+        const words = saved ? saveWord("ds.saved", "Στη λίστα", "In your list") : addLabel();
         if (label.textContent !== words) label.textContent = words;
       }
     } else {
@@ -967,8 +972,8 @@
     if (!store.has(props.item.id)) recordChoice(button, props);
     const nowSaved = store.toggle(props.item);
     const message = nowSaved
-      ? saveWord("ds.addedToast", "Προστέθηκε στη λίστα επιλογών", "Added to your shortlist")
-      : saveWord("ds.removedToast", "Αφαιρέθηκε από τη λίστα επιλογών", "Removed from your shortlist");
+      ? saveWord("ds.addedToast", "Προστέθηκε στη λίστα", "Added to your list")
+      : saveWord("ds.removedToast", "Αφαιρέθηκε από τη λίστα", "Removed from your list");
     const feedback = button.parentElement?.classList.contains("mobile-actions") ? message : `${message}: ${props.item.name}`;
     toast(feedback, nowSaved ? button : null);
   });
@@ -998,10 +1003,10 @@
   let picksInstances = 0;
 
   /**
-   * A search field: { id, placeholder, light, onOpen(sitePath), onEscape? }. Returns { root, input, destroy }.
+   * A search field: { id, placeholder, onOpen(sitePath), onEscape? }. Returns { root, input, destroy }.
    * Every address it gives onOpen is a site path; links are drawn with AFD.url.
    */
-  function searchPicks({ id, placeholder, light = false, onOpen, onEscape }) {
+  function searchPicks({ id, placeholder, onOpen, onEscape }) {
     const lib = AFD.lib.search;
     const results = `${LANG === "en" ? "/en" : ""}/search`;
     const listId = `${id}-picks`;
@@ -1029,7 +1034,7 @@
       value: "",
     });
     const status = h("p", { class: "sr-only", role: "status" });
-    const root = h("div", { class: light ? "header-search-field is-light" : "header-search-field" }, h("label", { for: id, class: "sr-only" }, label), input, status);
+    const root = h("div", { class: "header-search-field" }, h("label", { for: id, class: "sr-only" }, label), input, status);
     let list = null;
 
     function want(query) {
@@ -1078,9 +1083,9 @@
           const target = lib.optionHref(option);
           const link = h("a", { id: optionId(position), role: "option", "aria-selected": position === active ? "true" : "false", tabindex: "-1", href: url(target) });
           if (option.kind === "pick") {
-            append(link, [h("span", {}, option.entry.name), h("small", {}, lib.pickLine(kindWord(option.entry.kind), option.entry))]);
+            append(link, [h("span", {}, option.entry.name), h("small", {}, h("span", {}, kindWord(option.entry.kind)), option.entry.kind === "brand" ? null : h("span", {}, String(option.entry.meta || "").split(" · ")[0]))]);
           } else {
-            append(link, [h("span", {}, t("site.shell.searchAll")), " ", option.total === null ? null : h("small", {}, String(option.total))]);
+            append(link, [h("span", {}, t("site.shell.searchAll"))]);
           }
           link.addEventListener("click", (event) => {
             const plain = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
@@ -1165,20 +1170,12 @@
     const searchButton = header === null ? null : header.querySelector("button.hbtn--search");
     const listButton = header === null ? null : header.querySelector("button.fh-saved") || (cluster === null ? null : cluster.querySelector(':scope > button[aria-haspopup="dialog"]:not(.hbtn--search)'));
     const menuButton = d.getElementById("menu-toggle");
-    const light = header !== null && header.classList.contains("header--light");
     /** A header button's visible word: its label element where it has one, else its leading text. */
     const setLabel = (button, text) => {
       const label = button.querySelector(".fh-label");
       if (label !== null) label.textContent = text.trim();
       else setLeadingText(button, text);
     };
-
-    // Over the home's opener the header is transparent; it turns solid once the page scrolls (D-131).
-    if (header !== null && header.classList.contains("header--over")) {
-      const solid = () => header.classList.toggle("header--solid", w.scrollY > 45);
-      w.addEventListener("scroll", solid, { passive: true });
-      solid();
-    }
 
     // Use the same dialog on every route, with inline search for older browsers.
     const dialogSearch = searchButton && typeof HTMLDialogElement !== "undefined" && HTMLDialogElement.prototype.showModal;
@@ -1208,7 +1205,6 @@
       headerSearch = searchPicks({
         id: "header-search",
         placeholder: t("site.shell.searchPlaceholder"),
-        light,
         onOpen: (target) => {
           closeSearch();
           navigate(target);
@@ -1216,13 +1212,12 @@
         onEscape: closeSearch,
       });
       if (dialogSearch) {
-        const close = h("button", { type: "button", class: "hbtn" }, t("ds.close"), plus());
+        const close = h("button", { type: "button", class: "ad-iconbtn", "aria-label": t("ds.close") }, icon("close"));
         close.addEventListener("click", closeSearch);
         headerSearch.input.autofocus = true;
         searchPanel = h("dialog", { class: "home-search", id: "home-search", "aria-label": t("ds.searchLabel") },
           h("div", { class: "shell" },
-            h("div", { class: "home-search-top" }, h("span", { class: "kicker" }, t("ds.search")), close),
-            headerSearch.root));
+            headerSearch.root, close));
         searchPanel.addEventListener("cancel", (event) => {
           event.preventDefault();
           closeSearch();
@@ -1255,7 +1250,7 @@
       const short = listButton.firstChild?.textContent.trim() || t("site.shell.listShort");
       const full = listButton.getAttribute("aria-label") || short;
       const badge = h("span", { class: "header-count type-caption ad-tech", "aria-hidden": "true", hidden: true });
-      listButton.insertBefore(badge, listButton.querySelector(".xplus"));
+      listButton.append(badge);
       savedRenderers.add((items) => {
         const count = items.length > 0 ? ` (${items.length})` : "";
         setAttr(listButton, "aria-label", full + count);
@@ -1275,7 +1270,7 @@
       if (!canModal || menuDialog.open) return;
       menuDialog.showModal();
       setFlag(menuButton, "aria-expanded", true);
-      // A wide screen has room for the sub-categories: they stand open there, and wait under their plus on a phone.
+      // A wide screen has room for the sub-categories: they stand open there, and wait folded on a phone.
       if (w.matchMedia("(min-width: 1051px)").matches) for (const sub of menuDialog.querySelectorAll(".fm-sub")) sub.open = true;
       menuDialog.querySelector(".fm-x").focus();
     }
@@ -1298,9 +1293,6 @@
         saved.addEventListener("click", () => {
           closeMenu();
           list.drawer.show(listButton || saved);
-        });
-        savedRenderers.add((items) => {
-          for (const count of saved.querySelectorAll("[data-count]")) count.textContent = String(items.length);
         });
       }
     }
@@ -1434,26 +1426,28 @@
       input.focus();
       input.select();
     }
+    /** A stored name or choice in words: the parts a page joined for the enquiry, as a list. */
+    const spoken = (text) => String(text).replaceAll(" · ", ", ");
     function row(item, rooms) {
       const thumb = item.image
         ? h("img", { alt: "", loading: "lazy", width: "112", height: "112", decoding: "async", src: media(item.image) })
         : h("span", { class: "ad-shortlist__thumb" });
       const samples = shared ? item.samples : samplesOf(item);
       const choice = h("a", { class: "ad-shortlist__choice", href: url(item.href) },
-        h("span", { class: "ad-brand-label" }, item.brand),
-        h("span", { class: "ad-label" }, item.name),
+        h("span", { class: "ad-label" }, spoken(item.name)),
+        h("span", { class: "ad-shortlist__brand" }, item.brand),
         samples.length ? h("span", { class: "shortlist-samples" }, samples.map(path =>
           h("img", { src: media(path), width: 26, height: 26, alt: "", loading: "lazy" }))) : null,
-        item.sel ? h("span", { class: "ad-shortlist__selection ad-body-sm ad-tech" }, item.sel) : null);
+        item.sel ? h("span", { class: "ad-shortlist__selection ad-body-sm ad-tech" }, spoken(item.sel)) : null);
       const info = h("div", { class: "shortlist-info" }, choice);
       const result = h("li", { class: "ad-shortlist__item" }, thumb, info);
       if (shared) return result;
       if (item.kind === "selection" && catalogueHref(item.href) && !item.href.includes("#")) {
         info.append(h("a", { class: "shortlist-action", href: url(item.href) + "#edit-shortlist",
-          "aria-label": listText("Αλλαγή επιλογής", "Edit selection") + " · " + item.name }, listText("Αλλαγή", "Edit")));
+          "aria-label": listText("Αλλαγή επιλογής", "Edit selection") + ", " + item.name }, listText("Αλλαγή", "Edit")));
       }
       if (organising) {
-        const select = h("select", { "data-entry": item.id, "aria-label": listText("Μετακίνηση", "Move") + " · " + item.name },
+        const select = h("select", { "data-entry": item.id, "aria-label": listText("Μετακίνηση", "Move") + ", " + item.name },
           h("option", { value: "" }, ungrouped), rooms.map(room => h("option", { value: room }, room)), h("option", {}, newGroup));
         select.value = groupOf(item);
         select.addEventListener("change", () => {
@@ -1462,7 +1456,7 @@
         });
         info.append(select);
       }
-      const remove = h("button", { type: "button", class: "ad-iconbtn", "aria-label": removeLabel() + " · " + item.name,
+      const remove = h("button", { type: "button", class: "ad-iconbtn", "aria-label": removeLabel() + ", " + item.name,
         "aria-description": item.sel }, icon("close"));
       remove.addEventListener("click", () => {
         const index = Array.from(body.querySelectorAll(".ad-iconbtn")).indexOf(remove);
@@ -1664,7 +1658,6 @@
     h,
     append,
     icon,
-    plus,
     go,
     withGo,
     setFlag,

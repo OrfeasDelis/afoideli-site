@@ -25,3 +25,13 @@
   cursor: pointer;
 }
 .ad-form .ad-intent, .ad-form .ad-fieldset { min-width: 0; max-width: 100%; }
+
+/* The fields, one look on every page: the label in ink, one hairline under the value. */
+.ad-form .ad-form__row { align-items: start; gap: 24px; }
+.ad-form .ad-field { gap: 2px; }
+.ad-page .ad-form .ad-field__label { color: var(--ink); font-size: 15px; font-weight: 500; }
+.ad-page .ad-form .ad-field__opt { color: var(--color-text-secondary); font-size: 14px; letter-spacing: 0; }
+.ad-page .ad-form .ad-field :is(select, .ad-input, .ad-textarea) { min-height: 44px; padding-block: 9px; font-size: 16px; border-bottom-color: var(--line); }
+.ad-page .ad-form .ad-field [aria-invalid=true]:not([type=checkbox]) { border-bottom-color: var(--input-border-invalid); }
+.ad-page .ad-form .ad-field .ad-textarea { min-height: 86px; background: none; }
+.ad-form .ad-intent { border-bottom: 0; }

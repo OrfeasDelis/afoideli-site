@@ -422,10 +422,6 @@ final class Afoideli_Frame_Builder {
 			foreach ( (array) ( $column['links'] ?? array() ) as $link ) {
 				if ( ! empty( $link['categories'] ) ) {
 					$links[] = array( 'kind' => 'categories' );
-				} elseif ( ! empty( $link['showrooms'] ) ) {
-					$links[] = array( 'kind' => 'showrooms' );
-				} elseif ( ! empty( $link['web'] ) ) {
-					$links[] = array( 'kind' => 'web' );
 				} elseif ( ! empty( $link['spaces'] ) ) {
 					$links[] = array( 'kind' => 'spaces' );
 				} else {
@@ -456,7 +452,6 @@ final class Afoideli_Frame_Builder {
 			),
 			'email'      => (string) ( $settings['company']['email'] ?? '' ),
 			'company'    => self::text( $settings['company']['name'] ?? '', $lang ),
-			'web'        => (string) ( $settings['company']['web'] ?? '' ),
 			'consent'    => $consent,
 			'assist'     => array(
 				'title' => self::text( $settings['assist']['title'] ?? '', $lang ),
@@ -479,7 +474,7 @@ final class Afoideli_Frame_Builder {
 				'side'        => $side,
 			),
 			'footer'     => $footer,
-			'home'       => $this->home( $lang, $categories, count( $showrooms ), $menu, is_array( $site['navigation']['home'] ?? null ) ? $site['navigation']['home'] : array() ),
+			'home'       => $this->home( $lang, $categories, $menu, is_array( $site['navigation']['home'] ?? null ) ? $site['navigation']['home'] : array() ),
 		);
 	}
 
@@ -571,7 +566,7 @@ final class Afoideli_Frame_Builder {
 
 	/**
 	 * The home page's data in one language (the Node site's components/templates/home/HomePage.tsx and the lists it read):
-	 * the categories as tiles, the opener's worlds, the spaces, the line of brands and the three counts. The rules are
+	 * the categories as tiles, the opener's worlds, the spaces and the line of brands. The rules are
 	 * navigation.json's `home` and `frame`; what is code here is how each is chosen:
 	 *
 	 * - a category holds something when a collection or a product of it is published in the language; those that hold
@@ -590,12 +585,11 @@ final class Afoideli_Frame_Builder {
 	 *
 	 * @param string $lang       "el" or "en".
 	 * @param array  $categories The frame's categories of the language, in its order.
-	 * @param int    $showrooms  How many showrooms are published in the language.
 	 * @param array  $menu       navigation.json's `frame.menu`.
 	 * @param array  $home       navigation.json's `home`.
 	 * @return array
 	 */
-	private function home( string $lang, array $categories, int $showrooms, array $menu, array $home ): array {
+	private function home( string $lang, array $categories, array $menu, array $home ): array {
 		// What each category lists: its published collections and products, and its products of no collection.
 		$collections = array();
 		$products    = array();
@@ -800,11 +794,6 @@ final class Afoideli_Frame_Builder {
 			'families'   => $families,
 			'spaces'     => $spaces,
 			'brands'     => array_values( $brands ),
-			'counts'     => array(
-				'showrooms'  => $showrooms,
-				'categories' => count( $tiles ),
-				'brands'     => count( $brands ),
-			),
 		);
 	}
 }

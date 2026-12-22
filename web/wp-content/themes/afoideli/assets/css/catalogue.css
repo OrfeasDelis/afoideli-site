@@ -90,7 +90,6 @@
 }
 .ad-page .ad-form .ad-btnrow button.ad-btn--primary[type=submit] { font-size: var(--catalogue-detail); letter-spacing: .04em; }
 .ad-page :is(.tc-tools, .ps-actions, .tp-actions, .sp-actions) { gap: var(--space-2) var(--space-3); flex-wrap: wrap; }
-.ad-page .ad-assist .ad-body-sm { font-size: var(--text-base); max-width: 56ch; color: var(--catalogue-muted); }
 .ad-page .ad-assist .ad-btn { font-weight: var(--weight-semibold); }
 @media (hover: hover) {
   .ad-page :is(.ad-btn--primary[href="#enquiry"], .ic-links a[data-ask]):hover,
@@ -346,3 +345,20 @@
 .brand-mark { display: inline-flex; align-items: center; height: 36px; color: var(--ink); font-size: 17px; font-weight: var(--weight-medium); letter-spacing: -.02em; line-height: 1.1; }
 .brand-mark img { width: 132px; height: 36px; object-fit: contain; object-position: left center; filter: grayscale(1) brightness(.25); mix-blend-mode: multiply; }
 a:hover > .brand-mark { text-decoration: underline; text-underline-offset: 4px; }
+/* The invitation to a visit: one line and its button. */
+.ad-page .ad-assist { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.ad-page .ad-assist .ad-h3 { margin: 0; }
+.brand-mark img[src*="scavolini"], .hv-marks img[src*="scavolini"] { filter: grayscale(1); }
+
+/* No line above a card, a heading or a bar of filters: the gaps keep the groups apart. */
+.ad-page .ad-card { border-top: 0; padding-top: 0; }
+.ad-page .fb-section-heading { padding-top: 0; border-top: 0; }
+.ad-page .fb-section-heading h2 { font-size: clamp(1.75rem, 2.4vw, 3rem); font-weight: var(--weight-regular); }
+.ad-page .ad-filterbar { padding-top: 0; border-top: 0; }
+.ad-page .ad-listhead { padding-top: 0; border-bottom: 0; }
+.ad-page .ad-listhead:not(:has(.ad-chip, .ad-clear:not([hidden]))) { min-height: 0; padding: 0; }
+.ad-page .ad-measure { max-width: none; }
+.ad-page .page-hero-grid { display: block; }
+.ad-page .ad-btnrow { gap: var(--space-3) var(--space-6); }
+.ad-page .ad-btnrow > a.ad-btn--primary { padding: var(--space-2) var(--space-6); border: var(--border-control) solid var(--ink); background: var(--color-action-primary); color: var(--color-on-action-primary); justify-content: center; line-height: 1.35; }
+.ad-page .ad-btnrow > a.ad-btn--primary:hover { background: var(--ink-panel-hover); color: var(--paper); }

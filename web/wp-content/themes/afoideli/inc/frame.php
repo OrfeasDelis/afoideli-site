@@ -155,7 +155,7 @@ function afoideli_frame_menu_html( $lang, $data ) {
 			$subs  = (array) ( $category['subs'] ?? array() );
 			$rows .= '<div class="fm-row"><a class="fm-cat" href="' . afoideli_frame_href( (string) $category['href'] ) . '"><span>' . afoideli_frame_text( (string) $category['label'] ) . '</span></a>';
 			if ( count( $subs ) > 1 ) {
-				$rows .= '<details class="fm-sub"><summary aria-label="' . esc_attr( $w( 'tpl.tabs.defaultLabel' ) . ' · ' . (string) $category['label'] ) . '">' . afoideli_frame_icon( 'plus' ) . '</summary><ul>';
+				$rows .= '<details class="fm-sub"><summary aria-label="' . esc_attr( $w( 'tpl.tabs.defaultLabel' ) . ', ' . (string) $category['label'] ) . '">' . afoideli_frame_icon( 'down' ) . '</summary><ul>';
 				foreach ( $subs as $sub ) {
 					$rows .= '<li><a href="' . afoideli_frame_href( (string) $sub['href'] ) . '">' . afoideli_frame_text( (string) ( $sub['short'] ?? $sub['label'] ) ) . '</a></li>';
 				}
@@ -166,7 +166,7 @@ function afoideli_frame_menu_html( $lang, $data ) {
 		$rows .= '</section>';
 	}
 	if ( array() !== $more ) {
-		$rows .= '<details class="fm-more"><summary>' . afoideli_frame_text( afoideli_frame_word( $lang, $tabs['request'] ?? null ) ) . afoideli_frame_icon( 'plus' ) . '</summary><ul>';
+		$rows .= '<details class="fm-more"><summary>' . afoideli_frame_text( afoideli_frame_word( $lang, $tabs['request'] ?? null ) ) . afoideli_frame_icon( 'down' ) . '</summary><ul>';
 		foreach ( $more as $category ) {
 			$label = (string) $category['label'];
 			$rows .= '<li><a href="' . afoideli_frame_href( $prefix . '/contact' ) . '?type=info&amp;category=' . rawurlencode( (string) $category['id'] ) . '#enquiry" aria-label="' . esc_attr( str_replace( '{label}', $label, $w( 'site.listing.askUs' ) ) ) . '">' . afoideli_frame_text( $label ) . '</a></li>';
@@ -178,23 +178,18 @@ function afoideli_frame_menu_html( $lang, $data ) {
 	foreach ( (array) ( $menu['side'] ?? array() ) as $entry ) {
 		$label = afoideli_frame_word( $lang, $entry );
 		if ( 'saved' === ( $entry['kind'] ?? '' ) ) {
-			$side .= '<button type="button" class="fm-saved" aria-haspopup="dialog">' . afoideli_frame_text( $label ) . ' (<span data-count="0">0</span>)</button>';
+			$side .= '<button type="button" class="fm-saved" aria-haspopup="dialog">' . afoideli_frame_text( $label ) . '</button>';
 		} else {
 			$side .= '<a href="' . afoideli_frame_href( (string) $entry['href'] ) . '">' . afoideli_frame_text( $label ) . '</a>';
 		}
-	}
-	$email = (string) ( $data['email'] ?? '' );
-	if ( '' !== $email ) {
-		$side .= '<a class="fm-mail" href="mailto:' . esc_attr( $email ) . '">' . afoideli_frame_text( $email ) . '</a>';
 	}
 
 	$menu_word = $w( 'ds.menu' );
 	$other     = 'en' === $lang ? 'el' : 'en';
 	return '<dialog id="menu-panel" class="fm" aria-label="' . esc_attr( $menu_word ) . '">'
-		. '<div class="fm-head"><span aria-hidden="true">' . afoideli_frame_text( $menu_word ) . '</span><button type="button" class="fm-x" data-close aria-label="' . esc_attr( $w( 'ds.close' ) ) . '">' . afoideli_frame_icon( 'close' ) . '</button></div>'
+		. '<div class="fm-head"><button type="button" class="fm-x" data-close aria-label="' . esc_attr( $w( 'ds.close' ) ) . '">' . afoideli_frame_icon( 'close' ) . '</button></div>'
 		. '<div class="fm-layout"><nav class="fm-links" aria-label="' . esc_attr( $w( 'site.shell.menuLabel' ) ) . '">' . $rows . '</nav><nav class="fm-side" aria-label="' . esc_attr( $w( 'site.shell.library' ) ) . '">' . $side . '</nav></div>'
-		. '<div class="fm-end"><a href="' . afoideli_frame_href( 'en' === $lang ? '/en' : '/' ) . '">' . afoideli_frame_text( $w( 'site.common.home' ) ) . '</a>'
-		. '<a class="fh-lang" lang="' . $other . '" hreflang="' . $other . '" aria-label="' . esc_attr( afoideli_frame_lang_name( $lang, $other ) ) . '" href="%%ALT:' . $other . '%%">' . afoideli_frame_text( $w( 'tpl.header.langCode' . ucfirst( $other ) ) ) . '</a></div>'
+		. '<div class="fm-end"><a class="fh-lang" lang="' . $other . '" hreflang="' . $other . '" aria-label="' . esc_attr( afoideli_frame_lang_name( $lang, $other ) ) . '" href="%%ALT:' . $other . '%%">' . afoideli_frame_text( $w( 'tpl.header.langCode' . ucfirst( $other ) ) ) . '</a></div>'
 		. '</dialog>';
 }
 
@@ -216,13 +211,14 @@ function afoideli_frame_prepared( $lang ) {
  * <main>), post (the footer, the drawer, the toast), islands.
  *
  * @param string $lang    "el" or "en".
- * @param string $variant "plain", or "over" for the transparent header over the home's full-viewport opener (D-131, D-136).
+ * @param string $variant What the footer says of the showrooms (D-217): "plain", their lines; "home", their photographs too;
+ *                        "bare", nothing, on a page about the showrooms.
  * @return array
  */
 function afoideli_frame_record( $lang, $variant = 'plain' ) {
 	static $records = array();
 	$lang    = 'en' === $lang ? 'en' : 'el';
-	$variant = 'over' === $variant ? 'over' : 'plain';
+	$variant = in_array( $variant, array( 'home', 'bare' ), true ) ? $variant : 'plain';
 	if ( isset( $records[ $lang . ' ' . $variant ] ) ) {
 		return $records[ $lang . ' ' . $variant ];
 	}
@@ -245,7 +241,7 @@ function afoideli_frame_record( $lang, $variant = 'plain' ) {
 			'preload'     => 'en' === $lang ? array() : array(
 				array(
 					'as'   => 'image',
-					'href' => '%%THEME%%/assets/img/floor-bath/' . ( 'over' === $variant ? 'logo-white.png' : 'logo-black.png' ),
+					'href' => '%%THEME%%/assets/img/floor-bath/logo-black.png',
 				),
 			),
 		),
@@ -362,7 +358,7 @@ function afoideli_frame_shell( $lang ) {
 	foreach ( (array) ( $data['showrooms'] ?? array() ) as $room ) {
 		$rooms[] = array(
 			'href'  => (string) $room['href'],
-			'label' => (string) $room['name'] . ' ↗',
+			'label' => (string) $room['name'],
 		);
 	}
 	$consent = (string) ( $data['consent'] ?? '' );
@@ -456,28 +452,15 @@ function afoideli_frame() {
 }
 
 /**
- * Prints the page hero of a WordPress page as the site's PageHero prints it (components/templates/PageHero.tsx): the
- * breadcrumb (Home, then the page), then the title. With a kicker it takes the three-part grid the site gives a page
- * with one (its Credits page: kicker, title, deck); without, the stack the site gives its page of running text (its
- * Privacy page: title, then the deck under it), the arrangement that holds on a phone.
+ * Prints the head of a WordPress page: its title, then a text under it.
  *
- * @param string $title  The title, HTML allowed in a post title (it is filtered with wp_kses_post()).
- * @param string $kicker A short label over the title (plain text), or "".
- * @param string $deck   A short text beside or under the title (plain text), or "".
+ * @param string $title The title, HTML allowed in a post title (it is filtered with wp_kses_post()).
+ * @param string $deck  A short text under the title (plain text), or "".
  */
-function afoideli_wp_hero( $title, $kicker = '', $deck = '' ) {
-	$lang    = afoideli_lang();
-	$home    = afoideli_url( 'en' === $lang ? '/en' : '/' );
-	$title   = wp_kses_post( $title );
-	$grid    = '' !== $kicker;
-	$section = $grid ? 'page-hero fb-page-hero' : 'contact-intro fb-page-hero fb-page-hero--stack';
-	$inner   = $grid ? 'page-hero-grid fb-page-hero__grid' : 'fb-page-hero__stack';
+function afoideli_wp_hero( $title, $deck = '' ) {
 	?>
-<section class="<?php echo esc_attr( $section ); ?>"><div class="shell"><nav class="crumb" aria-label="<?php echo esc_attr( afoideli_word( $lang, 'site.shell.breadcrumb', 'en' === $lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ) ); ?>"><ol><li class="crumb-parent"><a href="<?php echo esc_url( $home ); ?>"><?php echo esc_html( afoideli_word( $lang, 'site.common.home', 'en' === $lang ? 'Home' : 'Αρχική' ) ); ?></a></li><li aria-current="page"><span><?php echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered above. ?></span></li></ol></nav><div class="<?php echo esc_attr( $inner ); ?>">
-	<?php if ( $grid ) : ?>
-<p class="kicker"><?php echo esc_html( $kicker ); ?></p>
-	<?php endif; ?>
-<h1><?php echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered above. ?></h1>
+<section class="contact-intro fb-page-hero fb-page-hero--stack"><div class="shell"><div class="fb-page-hero__stack">
+<h1><?php echo wp_kses_post( $title ); ?></h1>
 	<?php if ( '' !== $deck ) : ?>
 <div class="fb-page-hero__deck"><p><?php echo esc_html( $deck ); ?></p></div>
 	<?php endif; ?>
@@ -504,7 +487,7 @@ function afoideli_wp_view_title() {
 }
 
 /**
- * Prints the posts of the current WordPress query as a list: date, title as a link, excerpt; then the pagination.
+ * Prints the posts of the current WordPress query as a list: title as a link, excerpt; then the pagination.
  */
 function afoideli_wp_list() {
 	?>
@@ -515,7 +498,6 @@ function afoideli_wp_list() {
 			the_post();
 			?>
 <article <?php post_class( 'afoideli-wp-entry' ); ?>>
-<p class="kicker"><time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time></p>
 <h2 class="ad-h3"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 <div class="afoideli-wp-excerpt"><?php the_excerpt(); ?></div>
 </article>

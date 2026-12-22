@@ -29,7 +29,7 @@ export async function checkSharedFilters(page, base) {
     await page.goBack();
     await link.waitFor();
     assert.equal(page.url(), target);
-    const el = page.locator(".fb-footer-lang a[lang=el]");
+    const el = page.locator(".fh .fh-lang[lang=el]");
     const translated = new URL(await el.evaluate(a => a.href));
     const key = new URLSearchParams(translated.hash.slice(1)).get(group);
     assert(key && key !== id, "The language link uses the corresponding local choice id");

@@ -13,15 +13,11 @@
   if (AFD.home !== undefined) return;
   AFD.home = { started: true };
 
-  const pad = (n) => String(n).padStart(2, "0");
-
   // The opener: one slide shown at a time; previous and next, the arrow keys while focus is inside, a horizontal swipe.
   function initHero(hero) {
     const slides = Array.from(hero.querySelectorAll(":scope > .hv-slide"));
     const pager = hero.querySelector(".hv-pager");
     const announce = hero.querySelector("[data-hv-announce]");
-    const now = hero.querySelector(".hv-progress__now");
-    const bar = hero.querySelector(".hv-progress i");
     if (slides.length < 2 || pager === null) return;
     let active = 0;
     function load(slide) {
@@ -47,9 +43,7 @@
       slide.setAttribute("data-active", "true");
       slide.removeAttribute("aria-hidden");
       slide.inert = false;
-      if (now !== null) now.textContent = pad(active + 1);
-      if (bar !== null) bar.style.setProperty("--hv-at", String(active));
-      if (announce !== null) announce.textContent = `${slide.querySelector("h2")?.textContent ?? ""} · ${active + 1} / ${slides.length}`;
+      if (announce !== null) announce.textContent = slide.querySelector("h2")?.textContent ?? "";
       if (moveFocus) slide.querySelector("a")?.focus({ preventScroll: true });
     }
     pager.hidden = false;

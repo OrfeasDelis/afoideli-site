@@ -5,8 +5,7 @@
  * assets/js/finish.js; taking a word out returns that part to what the page had before. Without this file the site is
  * as it was.
  *
- *   Look:   edges (one page margin), titles (one title and one trail), filters (choices on a line, not in boxes),
- *           footer (the products in columns), rooms (no second showrooms block on the pages about the showrooms)
+ *   Look:   edges (one page margin), titles (one title), filters (choices on a line, not in boxes)
  *   Motion: pages (the photograph tapped becomes the next page's), open (how a page and Home's opener arrive),
  *           lay (a new picture is laid over the old one), photos (photographs are laid as they come into view),
  *           hover (cards, links and buttons), folds (folds and the menu)
@@ -16,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const AFOIDELI_FINISH = 'edges titles filters footer rooms pages open lay photos hover folds';
+const AFOIDELI_FINISH = 'edges titles filters pages open lay photos hover folds';
 
 /** The attribute of <html> the sheet and the script read. */
 function afoideli_finish_attribute() {

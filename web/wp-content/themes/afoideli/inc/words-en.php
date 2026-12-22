@@ -27,6 +27,9 @@ return array(
 		),
 	),
 	'site' => array(
+		'nav'      => array(
+			'moodboards' => 'Moodboards',
+		),
 		'shell'    => array(
 			'logoLabel'    => 'Afoi Deli Floor + Bath, home page',
 			'library'      => 'Pages',

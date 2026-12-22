@@ -327,31 +327,23 @@
             "words": "ds.brands"
           },
           {
-            "spaces": true
-          }
-        ]
-      },
-      {
-        "words": "site.shell.footerVisit",
-        "links": [
-          {
-            "showrooms": true
-          }
-        ]
-      },
-      {
-        "words": "ds.contact",
-        "links": [
-          {
-            "page": "contact",
-            "words": "site.shell.contactLink"
+            "page": "moodboards",
+            "words": "site.nav.moodboards"
           },
           {
-            "web": true
+            "page": "showrooms",
+            "words": "ds.showrooms"
+          },
+          {
+            "page": "contact",
+            "words": "ds.contact"
           },
           {
             "page": "credits",
             "words": "site.nav.credits"
+          },
+          {
+            "spaces": true
           }
         ]
       }

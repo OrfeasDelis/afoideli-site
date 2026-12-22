@@ -269,10 +269,12 @@
     const summaryList = summary.querySelector(":scope > div > ul");
     let summaryItems = new Map();
     function drawSummary() {
-      summary.hidden = !state.summaryShown;
+      // Only what no field says itself: a field with an error line of its own shows its problem once, there.
+      const unsaid = state.summary.filter(({ field }) => byId(`${lib.controlPart(field)}-error`) === null);
+      summary.hidden = !state.summaryShown || unsaid.length === 0;
       if (summaryList === null) return;
       const next = new Map();
-      const wanted = state.summary.map(({ field, message }) => {
+      const wanted = unsaid.map(({ field, message }) => {
         const href = `#${formId}-${lib.controlPart(field)}`;
         const key = `${href} ${message}`;
         const element = summaryItems.get(key) || h("li", {}, h("a", { class: "ad-link", href }, message));
@@ -294,11 +296,9 @@
       typeField.before(intent);
     }
     let folded = preset.type !== undefined;
-    let syncContact;
     const quoting = () => preset.quote && state.type === "project" && state.context.some(item => item.kind === "saved");
     const focusType = () => !intent.hidden ? changeType : form.querySelector("input[name=type]:checked") || byId("type");
     function drawTypes() {
-      syncContact?.();
       for (const radio of form.querySelectorAll("input[type='radio'][name='type']")) {
         const checked = radio.value === state.type;
         if (radio.checked !== checked) radio.checked = checked;
@@ -435,7 +435,7 @@
       drawField("showroom", "room", []);
       drawField("role", "role", []);
       drawField("name", "name", []);
-      drawField("email", "email", [`${formId}-email-hint`]);
+      drawField("email", "email", []);
       drawField("phone", "phone", []);
       drawField("area", "area", []);
       drawField("message", "message", []);
@@ -533,7 +533,7 @@
         if (answer.outcome === "invalid") {
           dispatch({ kind: "submit-failed", messages: lib.problemMessages(Array.isArray(answer.problems) ? answer.problems : [], problemWords) });
           draw();
-          focusLater(() => summary);
+          focusLater(() => (summary.hidden ? byId(lib.controlPart(state.summary[0]?.field)) : summary));
           return;
         }
         if (answer.outcome === "sent") {
@@ -566,7 +566,7 @@
         if (problems.length > 0) {
           dispatch({ kind: "submit-failed", messages: lib.problemMessages(problems, problemWords) });
           draw();
-          focusLater(() => summary);
+          focusLater(() => (summary.hidden ? byId(lib.controlPart(state.summary[0]?.field)) : summary));
           return;
         }
         dispatch({ kind: "submit-started" });
@@ -722,7 +722,7 @@
     };
     const consent = form.querySelector(".ad-consent span");
     if (consent?.textContent.startsWith("[PLACEHOLDER] ")) consent.firstChild.textContent = consent.firstChild.textContent.replace("[PLACEHOLDER] ", "");
-    if (AFD.config.key === "/contact") syncContact = contactLayout(form, controller);
+    if (AFD.config.key === "/contact") contactBooking(form, controller);
     return controller;
   }
 
@@ -739,55 +739,18 @@
     ready: false,
   };
 
-  // Keep the pack's links, fields and native controls. Booking uses the same
-  // prefill action as product enquiries, so it preserves an unfinished message.
-  function contactLayout(form, controller) {
-    const grid = form.closest(".contact-studio-grid");
-    const intro = d.querySelector(".contact-intro");
-    const heading = intro?.querySelector("h1");
-    const rooms = grid?.querySelector("#showrooms");
-    const direct = grid?.querySelector("aside > .site-contactlist");
-    if (!heading || !rooms || !direct) return;
-    const quick = h("div", { class: "contact-direct" }, heading, direct,
-      h("a", { class: "room-jump", href: "#showrooms" }, en ? "Showrooms & phones ↓" : "Showrooms & τηλέφωνα ↓"));
-    grid.prepend(quick);
-    grid.append(rooms);
-    intro.hidden = true;
-    grid.querySelector("aside").hidden = true;
-    grid.closest(".contact-studio").classList.add("contact-desk");
-    grid.closest(".contact-studio").removeAttribute("id");
-    form.id = "enquiry";
-    for (const group of rooms.querySelectorAll(".site-contactgroup")) {
-      const link = group.querySelector("h3 a");
-      const address = group.querySelector("address");
-      if (!link || !address) continue;
-      const showroom = new URL(link.href).pathname.split("/").filter(Boolean).pop();
-      if (!["peristeri", "kolonaki"].includes(showroom)) continue;
-      const photo = h("a", { href: link.href, tabindex: "-1", "aria-hidden": "true", class: "room-photo" },
-        h("img", { alt: "", src: AFD.config.theme + "/assets/img/showrooms/" + showroom + ".webp" }));
-      const book = h("button", { type: "button", class: "room-book" }, en ? "Request appointment" : "Ζητήστε ραντεβού");
-      book.addEventListener("click", () => {
-        controller.prefill({ type: "showroom", showroom });
+  // Contact's booking links hold their showroom in the address. On the page itself they choose it in the form, so that an
+  // unfinished message is kept.
+  function contactBooking(form, controller) {
+    for (const link of d.querySelectorAll(".room-list a[data-showroom]")) {
+      link.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        controller.prefill({ type: "showroom", showroom: link.dataset.showroom });
         form.scrollIntoView({ block: "start", behavior: w.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
         withWords(() => form.querySelector(".ad-intent:not([hidden]) button")?.focus({ preventScroll: true }));
       });
-      const query = [...address.childNodes].map(node => node.textContent).join(" ");
-      const map = h("a", { href: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(query), target: "_blank", rel: "noopener" },
-        en ? "Directions" : "Οδηγίες");
-      const details = h("div", { class: "room-details" }, [...group.children], h("div", { class: "room-actions" }, book, map));
-      group.append(photo, details);
     }
-    const message = form.elements.namedItem("message");
-    const prompts = en
-      ? { info: "Which product, size or finish are you interested in?", samples: "Which materials or colours would you like to see?", project: "Tell us about the space, dimensions and timeline.", showroom: "Which days and times would suit you?" }
-      : { info: "Ποιο προϊόν, διάσταση ή φινίρισμα σας ενδιαφέρει;", samples: "Ποια υλικά ή χρώματα θέλετε να δείτε;", project: "Πείτε μας για τον χώρο, τις διαστάσεις και το χρονοδιάγραμμα.", showroom: "Ποιες ημέρες και ώρες σας εξυπηρετούν;" };
-    const sync = () => {
-      if (message) message.placeholder = controller.quoting
-        ? (en ? "Quantities, delivery location or deadlines (optional)." : "Ποσότητες, τόπος παράδοσης ή προθεσμίες (προαιρετικά).")
-        : prompts[controller.state.type] || "";
-    };
-    sync();
-    return sync;
   }
 
   function start() {

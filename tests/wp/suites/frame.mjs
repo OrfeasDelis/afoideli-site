@@ -10,7 +10,7 @@ const between = (html, start, end) => {
   const to = from < 0 ? -1 : html.indexOf(end, from);
   return from < 0 || to < 0 ? "" : html.slice(from, to + end.length);
 };
-const footerLabels = (html) => [...between(between(html, '<footer class="footer">', "</footer>"), '<p class="kicker">', "</div>").matchAll(/<a href="[^"]*">([^<]*)</g)].map((match) => decode(match[1]));
+const footerLabels = (html) => [...between(between(html, '<footer class="footer">', "</footer>"), '<ul class="footer-col"', "</ul>").matchAll(/<a href="[^"]*">([^<]*)</g)].map((match) => decode(match[1]));
 
 export default async function frame({ check, wp, importAll, read, write, get, base, dir }) {
   const taxonomy = read("taxonomy/categories.json");
@@ -38,12 +38,9 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
       const page = await get(address);
       const html = page.html;
       const header = between(html, '<div class="ad-page">', "</header>");
-      const over = header.includes("header--over header--light");
       check(`${address} (${what}): one header, one footer, the drawer and the toast`, page.status === 200 && (html.match(/<header class="header/g) || []).length === 1 && (html.match(/<footer class="footer">/g) || []).length === 1 && html.includes('id="list-drawer"') && html.includes('data-afd="Toast"'));
-      // D-136: the transparent header over the home's full-viewport opener; the solid paper header everywhere else (D-131).
-      check(`${address}: the ${address === "/" || address === "/en/" ? "transparent header over the opener" : "solid paper header"}`, over === (address === "/" || address === "/en/"));
       check(`${address}: the v2 header: Menu and Search, the wordmark, Showrooms, the saved list, the other language`, /id="menu-toggle"[^>]*aria-controls="menu-panel"/.test(header) && /class="hbtn hbtn--search"/.test(header) && /class="hbtn fh-saved"/.test(header) && /class="fh-link" href="[^"]*\/showrooms\/?"/.test(header) && new RegExp(`class="fh-lang" lang="${lang === "en" ? "el" : "en"}"`).test(header) && !header.includes("%%"));
-      check(`${address}: the logo of its language`, lang === "en" ? /logo--latin/.test(header) && /afoideli-logo-en-(ink|paper)/.test(header) : /floor-bath\/logo-(black|white)\.png/.test(header));
+      check(`${address}: the logo of its language`, lang === "en" ? /logo--latin/.test(header) && /afoideli-logo-en-ink/.test(header) : /floor-bath\/logo-black\.png/.test(header));
       const dialog = between(html, '<dialog id="menu-panel"', "</dialog>");
       const placed = navigation.frame.menu.groups.flatMap((group) => group.categories).filter((id) => taxonomy.some((c) => c.id === id));
       const rows = [...dialog.matchAll(/<div class="fm-row"><a class="fm-cat" href="[^"]*\/categories\/([a-z-]+)\/?">/g)].map((match) => match[1]);
@@ -56,14 +53,14 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
       const wanted = order.map((id) => taxonomy.find((c) => c.id === id).label[lang]);
       check(`${address}: the footer lists every category in navigation.json's order, with the taxonomy's labels`, JSON.stringify(labels.slice(0, wanted.length)) === JSON.stringify(wanted), labels.slice(0, wanted.length).join(" | "));
       const footer = decode(between(html, '<footer class="footer">', "</footer>"));
-      // D-131: the footer is led by both showrooms (name, address with the map, phones, email, hours), on every page,
-      // the home included since its own section left it (D-136).
-      check(`${address}: the footer's showrooms with their addresses, from their records`, showrooms.every((room) => footer.includes(room.name[lang]) && footer.includes(room.address[lang].join(", "))));
-      check(`${address}: the footer's showrooms: map, phones, email and hours from their records`, (footer.match(/<article class="fx-store">/g) || []).length === showrooms.length && showrooms.every((room) => footer.includes(room.maps) && room.phones.every((phone) => footer.includes(phone)) && footer.includes(`mailto:${room.email}`) && room.hours.every((row) => footer.includes(row.days[lang]) && footer.includes(row.time[lang]))));
+      // The footer names both showrooms on every page (address with the map, phones, hours) and the email once; the home
+      // shows their photographs too (D-131, D-217).
+      check(`${address}: the footer's showrooms with their addresses, from their records`, showrooms.every((room) => footer.includes(room.name[lang]) && footer.replace(/\u00a0/g, " ").includes(room.address[lang].join(", "))));
+      check(`${address}: the footer's showrooms: map, phones and hours from their records, the email once`, (footer.match(/mailto:/g) || []).length === 1 && (footer.match(/<article class="fx-store">/g) || []).length === showrooms.length && showrooms.every((room) => footer.includes(room.maps) && room.phones.every((phone) => footer.includes(phone)) && room.hours.every((row) => footer.includes(row.days[lang]) && footer.includes(row.time[lang]))));
       // D-136: the spaces' pages stay reachable by plain links from the first HTML of every page (the footer).
       const spaceLinks = [...footer.matchAll(/href="([^"]*\/spaces\/[a-z0-9-]+)\/?"/g)].map((match) => new URL(match[1]).pathname.replace(/\/$/, ""));
       check(`${address}: every space's page is a plain link in the footer`, navigation.frame.menu.spaces.links.every((space) => spaceLinks.includes(`${lang === "en" ? "/en" : ""}/spaces/${space.space}`)), spaceLinks.join(" "));
-      check(`${address}: the footer's language links lead to a page`, (footer.match(/hrefLang="(el|en)"/g) || []).length === 2 && !footer.includes("%%"));
+      check(`${address}: the showrooms' photographs are the home's alone`, footer.includes("/showrooms/kolonaki.") === (what === "the home") && !footer.includes("%%"));
       check(`${address}: the config names the menu's route`, new RegExp(`"frame":"${base.replace(/[/.]/g, "\\$&")}\\/wp-json\\/afd\\/v1\\/frame\\?lang=${lang}`).test(html));
     }
   }
@@ -105,6 +102,8 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
   const terms = wp(["term", "list", "afd_category", "--field=term_id", "--meta_key=_afd_uid", `--meta_value=${added.id}`, "--lang="]).out.trim().split(/\s+/).filter((id) => /^\d+$/.test(id));
   for (const id of terms) wp(["term", "delete", "afd_category", id]);
   const restored = importAll();
+  const contact = await get("/contact/");
+  check("a page about the showrooms holds them once: its footer has none", (contact.html.match(/<article class="fx-store">/g) || []).length === showrooms.length && !between(contact.html, '<footer class="footer">', "</footer>").includes("fx-store"));
   const gone = await get("/brands/");
   check("taken away again, it leaves the footer", restored.ok && !footerLabels(gone.html).includes(added.label.el), terms.join(","));
 

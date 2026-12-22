@@ -48,8 +48,6 @@ const FramePageLink = z.strictObject({ page: z.enum(FRAME_PAGES), words: Message
 const FrameFooterLink = z.union([
   FramePageLink,
   z.strictObject({ categories: z.literal(true) }),
-  z.strictObject({ showrooms: z.literal(true) }),
-  z.strictObject({ web: z.literal(true) }),
   /** Every space of `menu.spaces`, as plain links (D-136: the home no longer links them). */
   z.strictObject({ spaces: z.literal(true) }),
 ]);
@@ -92,7 +90,7 @@ export const FrameNavigationSchema = z.strictObject({
     /** The v2 menu's side links, in order (D-131): Moodboards, Brands, the saved list, Showrooms, Contact. */
     side: z.array(FrameSideLink).optional(),
   }),
-  /** The footer's columns, each a title and its links: pages, every category, every showroom, every space, the company's web address. */
+  /** The footer's columns, each a title and its links: pages, every category, every space. */
   footer: z.array(z.strictObject({ words: MessageKey, links: z.array(FrameFooterLink).min(1) })).min(1),
 });
 

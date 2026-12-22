@@ -228,6 +228,7 @@ function afoideli_print_data( $record, $key ) {
 		'version' => afoideli_version(),
 		'stage'   => afoideli_stage(),
 		'key'     => $key,
+		'words'   => afoideli_words_flat( afoideli_words( afoideli_lang() ) ),
 		'contacts' => afoideli_frame_contacts( afoideli_lang() ),
 		'frame'    => afoideli_frame_route( afoideli_lang() ),
 	);

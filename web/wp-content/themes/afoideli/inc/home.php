@@ -276,11 +276,6 @@ function afoideli_home_model( $lang ) {
 			'label' => afoideli_frame_word( $lang, $side['/moodboards'] ),
 		) : null,
 		'brands'     => $brands,
-		'counts'     => array(
-			array( (int) ( $home['counts']['showrooms'] ?? count( (array) ( $frame['showrooms'] ?? array() ) ) ), $w( 'site.home.countShowrooms' ) ),
-			array( (int) ( $home['counts']['categories'] ?? count( $categories ) ), $w( 'site.home.countCategories' ) ),
-			array( (int) ( $home['counts']['brands'] ?? count( $brands ) ), $w( 'site.home.countBrands' ) ),
-		),
 	);
 }
 
@@ -299,7 +294,7 @@ function afoideli_home_islands( $model ) {
 }
 
 /**
- * The home's page record in the pack's shape, for views/pack-page.php: the frame over the opener, the home's main and
+ * The home's page record in the pack's shape, for views/pack-page.php: the frame, the home's main and
  * islands, and its head (the company's name as the title, no description of its own, so that the plugin's
  * inc/business.php prints the description and Open Graph once, as on the pack's home).
  *
@@ -312,8 +307,7 @@ function afoideli_home_page( $lang ) {
 	if ( isset( $pages[ $lang ] ) ) {
 		return $pages[ $lang ];
 	}
-	// The v2 opener fills the first viewport, under the transparent header (D-136).
-	$frame = afoideli_frame_record( $lang, 'over' );
+	$frame = afoideli_frame_record( $lang, 'home' );
 	$model = afoideli_home_model( $lang );
 
 	// The first slide's picture is the page's largest paint: preloaded at its widths.

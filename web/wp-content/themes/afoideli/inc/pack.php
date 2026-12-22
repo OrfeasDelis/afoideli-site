@@ -662,9 +662,8 @@ function afoideli_pack_product_saves( $record ) {
  * A record ready to print, its frame drawn from the records (D-119): "pre" and "post" hold the frame's HTML
  * (afoideli_frame_record()) in place of the pack's fragments, which are no longer read. The key /__frame answers the
  * frame itself, in the pack's shape, for the families built from the records (afoideli_family_page()) and WordPress's
- * own pages; the pack's /__frame record is no longer read. The home (/) is drawn from the records, with the light
- * header over its opener photograph (afoideli_home_page(), D-120); the pack's / record is no longer read. Every other
- * page takes the paper header. Null when the record is missing.
+ * own pages; the pack's /__frame record is no longer read. The home (/) is drawn from the records, by
+ * afoideli_home_page() (D-120); the pack's / record is no longer read.  Null when the record is missing.
  *
  * @param string $lang "el" or "en".
  * @param string $key  The key.
@@ -711,23 +710,6 @@ function afoideli_pack_page( $lang, $key ) {
 	if ( str_starts_with( $key, '/categories/' ) ) {
 		$record = afoideli_pack_category( $record, $lang, $key );
 	}
-	// One booking action for each address. Preserve genuine copy and the other showroom's link.
-	if ( str_starts_with( $key, '/showrooms/' ) ) {
-		$main = $record['main'];
-		if ( str_contains( $main, '<a class="ad-btn ad-btn--secondary" href="#enquiry">' ) ) {
-			$main = preg_replace( '~(<div class="fb-page-hero__deck">(?:<p>[^<]*</p>)?)<a class="button" href="#enquiry">[^<]*</a>~u', '$1', $main, 1 ) ?? $main;
-		}
-		$main = preg_replace( '~<div class="fb-page-hero__deck">(?:<p>\[PLACEHOLDER\][^<]*</p>)?</div>~u', '', $main, 1 ) ?? $main;
-		$record['main'] = preg_replace( '~<div class="ad-span-6 ad-stack"><p class="ad-body-lg">\[PLACEHOLDER\][^<]*</p></div>~u', '', $main, 1 ) ?? $main;
-	}
-	if ( '/showrooms' === $key ) {
-		// The directory already has the contacts and the two showroom-specific actions.
-		$record['main'] = preg_replace( '~<div class="ad-wrap"><aside class="ad-assist">(?:(?!</aside>).)*\[PLACEHOLDER\].*?</aside></div>~s', '', $record['main'], 1 ) ?? $record['main'];
-	}
-	// The collection and brand directories already label their own filters and links.
-	if ( '/brands' === $key || '/collections' === $key ) {
-		$record['main'] = preg_replace( '~<div class="fb-page-hero__deck"><p>[^<]+</p></div>~u', '', $record['main'], 1 ) ?? $record['main'];
-	}
 	// Keep each catalogue's invitation in step with the shared settings.
 	if ( ( str_starts_with( $key, '/categories/' ) || str_starts_with( $key, '/spaces/' ) || '/brands' === $key || '/collections' === $key )
 		&& str_contains( $record['main'], '<aside class="ad-assist">' ) ) {
@@ -740,7 +722,8 @@ function afoideli_pack_page( $lang, $key ) {
 			1
 		) ?? $record['main'];
 	}
-	$frame          = afoideli_frame_record( $lang, 'plain' );
+	$record         = afoideli_page_tidy( $record, $lang, $key );
+	$frame          = afoideli_frame_record( $lang, '/contact' === $key || str_starts_with( $key, '/showrooms' ) ? 'bare' : 'plain' );
 	$record['pre']  = $frame['pre'];
 	$record['post'] = $frame['post'];
 	return $record;
@@ -824,9 +807,34 @@ function afoideli_messages( $lang ) {
 		return null;
 	}
 	if ( ! isset( $words[ $lang ] ) ) {
-		$words[ $lang ] = array_replace_recursive( (array) afoideli_data_json( 'messages-' . $lang ), require __DIR__ . '/words-' . $lang . '.php' );
+		$words[ $lang ] = array_replace_recursive( (array) afoideli_data_json( 'messages-' . $lang ), afoideli_words( $lang ) );
 	}
 	return $words[ $lang ];
+}
+
+/**
+ * The words decided since the messages were built (inc/words-<lang>.php).
+ *
+ * @param string $lang "el" or "en".
+ * @return array
+ */
+function afoideli_words( $lang ) {
+	return require __DIR__ . '/words-' . ( 'en' === $lang ? 'en' : 'el' ) . '.php';
+}
+
+/**
+ * The same words by their dotted keys, for the scripts, which read the messages' own file (assets/js/core.js).
+ *
+ * @param array  $words  afoideli_words(), or a part of it.
+ * @param string $prefix The part's key.
+ * @return array<string, string>
+ */
+function afoideli_words_flat( $words, $prefix = '' ) {
+	$flat = array();
+	foreach ( $words as $key => $word ) {
+		$flat += is_array( $word ) ? afoideli_words_flat( $word, $prefix . $key . '.' ) : array( $prefix . $key => $word );
+	}
+	return $flat;
 }
 
 /**

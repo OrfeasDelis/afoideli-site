@@ -27,6 +27,9 @@ return array(
 		),
 	),
 	'site' => array(
+		'nav'      => array(
+			'moodboards' => 'Moodboards',
+		),
 		'shell'    => array(
 			'logoLabel'    => 'Αφοί Δελή Floor + Bath, αρχική σελίδα',
 			'library'      => 'Σελίδες',
