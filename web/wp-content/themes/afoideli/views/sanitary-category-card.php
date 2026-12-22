@@ -52,7 +52,8 @@ $afoideli_san_swatches = static function ( $strip, $picked, $size, $always = fal
 	if ( '' === $afoideli_san_pic['url'] ) {
 		echo '<div class="ad-media ' . esc_attr( $afoideli_san_box ) . ' ad-media--empty"><span class="ad-media__msg">' . esc_html( $afoideli_san_l['pending'] ) . '</span></div>';
 	} else {
-		echo '<div class="ad-media ' . esc_attr( $afoideli_san_box ) . '"><img src="' . esc_url( $afoideli_san_pic['url'] ) . '"';
+		$afoideli_san_look = $afoideli_san_k && str_contains( $afoideli_san_box, 'contain' ) ? afoideli_look_card( $afoideli_san_pic ) : array( 'class' => '', 'style' => '' );
+		echo '<div class="ad-media ' . esc_attr( $afoideli_san_box . $afoideli_san_look['class'] ) . '"' . ( '' !== $afoideli_san_look['style'] ? ' style="' . esc_attr( $afoideli_san_look['style'] ) . '"' : '' ) . '><img src="' . esc_url( $afoideli_san_pic['url'] ) . '"';
 		echo afoideli_family_srcset_attrs( $afoideli_san_pic['url'], $afoideli_san_pic['width'], afoideli_sanitary_sizes(), ! $afoideli_san_eager ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 		if ( $afoideli_san_pic['width'] > 0 && $afoideli_san_pic['height'] > 0 ) {
 			echo ' width="' . esc_attr( (string) $afoideli_san_pic['width'] ) . '" height="' . esc_attr( (string) $afoideli_san_pic['height'] ) . '"';

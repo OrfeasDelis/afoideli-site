@@ -142,6 +142,25 @@
   [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-hours { width: 100%; margin-top: 8px; }
 }
 
+/* pieces: a product's card shows the piece, not the margin its maker left (inc/product-look.php, afoideli_look_card()): one
+ * size for every cut-out, and no box inside the box. */
+[data-afd-look~="pieces"] .ad-page :is(.pf-cut, .pf-flat) { position: relative; overflow: hidden; }
+[data-afd-look~="pieces"] .ad-page .pf-cut { container-type: size; }
+[data-afd-look~="pieces"] .ad-page .pf-cut > img {
+  --x: min(76cqw / var(--bw), 70cqh * var(--ra) / var(--bh), 138cqw, var(--nw) * 1.2px);
+  position: absolute;
+  inset: auto;
+  left: calc(50cqw - (var(--bx) + var(--bw) / 2) * var(--x));
+  top: calc(50cqh - (var(--by) + var(--bh) / 2) * var(--x) / var(--ra));
+  width: var(--x);
+  height: calc(var(--x) / var(--ra));
+  max-width: none;
+  padding: 0;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+[data-afd-look~="pieces"] .ad-page .pf-flat > img { width: 100%; height: 100%; padding: 6%; object-fit: contain; mix-blend-mode: multiply; filter: brightness(var(--lift)); }
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it

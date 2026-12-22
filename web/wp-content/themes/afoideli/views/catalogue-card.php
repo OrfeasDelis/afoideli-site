@@ -12,9 +12,10 @@ defined( 'ABSPATH' ) || exit;
 
 $afoideli_card_pic = $afoideli_card['picture'];
 $afoideli_card_has = '' !== $afoideli_card_pic['url'];
+$afoideli_card_look = 'product' === $afoideli_card['kind'] && $afoideli_card['contain'] ? afoideli_look_card( $afoideli_card_pic ) : array( 'class' => '', 'style' => '' );
 ?>
 <article class="td-card td-card--<?php echo esc_attr( $afoideli_card['kind'] ); ?>" data-id="<?php echo esc_attr( $afoideli_card['id'] ); ?>">
-	<div class="td-picture<?php echo $afoideli_card['contain'] ? ' td-contain' : ''; ?><?php echo $afoideli_card_has ? '' : ' ad-media--empty'; ?>"><?php
+	<div class="td-picture<?php echo $afoideli_card['contain'] ? ' td-contain' : ''; ?><?php echo $afoideli_card_has ? '' : ' ad-media--empty'; ?><?php echo esc_attr( $afoideli_card_look['class'] ); ?>"<?php echo '' !== $afoideli_card_look['style'] ? ' style="' . esc_attr( $afoideli_card_look['style'] ) . '"' : ''; ?>><?php
 	if ( $afoideli_card_has ) {
 		echo '<img src="' . esc_url( $afoideli_card_pic['url'] ) . '"';
 		if ( $afoideli_card_pic['width'] > 0 && $afoideli_card_pic['height'] > 0 ) {

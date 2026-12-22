@@ -75,6 +75,41 @@ function afoideli_look_stage( $picture, $others = array() ) {
 }
 
 /**
+ * How a card frames a product's photograph (D-218), from the same measures as its page's stage: a cut-out stands at one size
+ * whatever margin its maker left, and a drawing or photograph on a plain light ground loses that ground's box. Anything else
+ * stays as the card draws it.
+ *
+ * @param array $picture { url, width, height }.
+ * @return array{class: string, style: string} The class begins with a space; both are "" where nothing was measured.
+ */
+function afoideli_look_card( $picture ) {
+	$plain = array(
+		'class' => '',
+		'style' => '',
+	);
+	$frame = ( $picture['width'] ?? 0 ) > 0 && ( $picture['height'] ?? 0 ) > 0 ? afoideli_look_frame( $picture['url'] ) : null;
+	if ( null === $frame ) {
+		return $plain;
+	}
+	if ( 'c' === $frame[0] ) {
+		$stage = afoideli_look_stage( $picture );
+		return array(
+			'class' => ' pf-cut',
+			'style' => $stage['style'],
+		);
+	}
+	$wall  = array_map( 'hexdec', str_split( substr( $frame[1], 1 ), 2 ) );
+	$floor = array_map( 'hexdec', str_split( substr( $frame[2], 1 ), 2 ) );
+	if ( min( $wall ) < 224 || max( array_map( static fn( $a, $b ) => abs( $a - $b ), $wall, $floor ) ) > 14 ) {
+		return $plain;
+	}
+	return array(
+		'class' => ' pf-flat',
+		'style' => '--lift:' . round( 256 / min( min( $wall ), min( $floor ) ), 3 ),
+	);
+}
+
+/**
  * The class of a product's name: a long one is set smaller, so that it does not push the choices off the first screen.
  *
  * @param string $name The name as printed.
