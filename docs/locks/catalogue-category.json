@@ -2,9 +2,9 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-22",
-  "decision": "D-217",
+  "decision": "D-218",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -90,7 +90,7 @@
     "web/wp-content/themes/afoideli/inc/catalogue-category.php": "bfe6c64a4bcd8baf0517c0af61a00462aa5e631b618295a91728649a988e819e",
     "web/wp-content/themes/afoideli/inc/browse.php": "f649915ae941f7f6272c11b3d9cfa64ed56004dc2dcde345c20920f0d1a4027e",
     "web/wp-content/themes/afoideli/views/catalogue-category.php": "c1ab6bb903527c46efe6b61cd690b8307f1827e4d09cce5fcf88ff74a14b51e8",
-    "web/wp-content/themes/afoideli/views/catalogue-card.php": "8b72b9fc78873adf6f1a5cd8a3c85fee09fd13bb27d5954a97191babfd2b940a",
+    "web/wp-content/themes/afoideli/views/catalogue-card.php": "a106c8e650011bd841c305f474512974db8e72deaa6561901a581979932585ac",
     "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "3d8514790de2c9f18d39bf127858db89fd2eb31d7cc899cf32b0544a87b2b896",
     "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "a5a3b04afda28d9001cb50735da8b8e21332daf8470f0e57bf75de740f871c86"
   },
@@ -124,6 +124,12 @@
       "date": "2026-12-22",
       "decision": "D-217",
       "note": "Colours under their collection, collections under their supplier"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the second pass over the look: a card shows the piece; labels, openers and the showrooms block"
     }
   ]
 }

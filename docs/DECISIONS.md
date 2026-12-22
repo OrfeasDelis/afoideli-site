@@ -9,6 +9,37 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-218 · 2026-12-23 · A second pass over the look of every page, part by part
+
+**Asked by the owner; the look itself is awaiting him.** He wrote: "Make visuals look better. Up to 100 rounds, commit each.
+Keep the best version until one beats it. Stop if you go in circles. Original can win. Site wide pass, tackle each and every
+page." That is his request to restyle built pages in a build session, as in D-208 and D-214, and it opens the locks it
+touches. Merging the pull request approves the look; closing it leaves everything as it was. It stands on #136, whose
+templates it dresses.
+
+1. **It is the finish layer's (D-214), not a new one.** Each part is one word of `AFOIDELI_FINISH` and one block of
+   `finish.css`; taking the word out returns that part to what it was. No text, record, control, address or structured data
+   changes, but for point 4.
+2. **The parts:** `words` (labels, small links and form names in sentence case, 13 px or more), `stores` (on a wide screen the
+   showrooms close a page in half the height, except on Home; on a phone their photographs keep the full width), `pieces` (point 3), `foot`, `maker` and `makers` (the photograph to the window's
+   edge), `visit` (a showroom's facts side by side), `lists` (the collections index and the search on the catalogue's cards),
+   `lost`, `marks`, `heads` (taps, sanitary ware and furniture open as the other categories), `draws`, `plus`, `notes`,
+   `names` (one weight), `doors`, `room` (a category with one collection opens on its photograph), `taps`, `wide` (past
+   1560 px). What each does stands above its block in `finish.css`.
+3. **A card shows the piece, not its margin.** `afoideli_look_card()` (`inc/product-look.php`) gives a product's card the
+   measures `npm run frames` made for its page's stage (D-215): cut-outs stand at one size, enlarged at most by 1.7 so that a
+   hook does not look as large as a bin, and a drawing on a plain light ground loses its box. On its own page such a drawing
+   stands whole, with the stage's ground around it.
+4. **Not found printed «[PLACEHOLDER]» text** in its help box. The box is left out there, as on the Showrooms page.
+5. **A rule changes with it** (`docs/rules/design.md`, "Type"): only a maker's line over a name keeps capitals.
+6. **Tried, and the original kept:** the label «Φωτογραφία συλλογής» on a Moodboards card stays on its solid band; product
+   photographs of sanitary ware stay whole in their stage; Home's opener, categories and layout, the tiles category, and the
+   collection openers were left as they are. A first version of `stores` on phones, with small photographs, lost to the
+   original and was taken out.
+7. **How a version was judged.** Each part beside the version before it, at 1440 and 390 px. At the end 30 pages, unlabelled and in
+   random order, by a reviewer who had not seen the work: 25 for the new version, 3 for the original, 2 even. The three
+   losses came from the first version of `stores`, corrected after it.
+
 ## D-217 · 2026-12-22 · Natural materials and parquet go supplier, collection, colours
 
 **Decided by the owner.** On #136: "All is ok. Have in mind that also natural materials work like supplier->collection->

@@ -2,9 +2,9 @@
   "id": "sanitary-category",
   "title": "Sanitary category page",
   "state": "locked",
-  "version": 11,
+  "version": 12,
   "lockedOn": "2026-12-15",
-  "decision": "D-211",
+  "decision": "D-218",
   "specification": "docs/design/pages/SANITARY_CATEGORY.md",
   "records": null,
   "layout": {
@@ -98,7 +98,7 @@
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-category.php": "421396000b73f171c1c1c7a3f337ce907d3e3fb5167450d2b8478088a08d5ccf",
     "web/wp-content/themes/afoideli/inc/sanitary-category.php": "42961b61cf1a3d85fb8a0473afc907866218af12c42a8bc49fee7c1811d853e6",
     "web/wp-content/themes/afoideli/views/sanitary-category.php": "dc99ae1884f27d87c0a7bd82417d40e8b66252c9a700b8d45cce98ac1d490e97",
-    "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "aef0c19c8306063f4f5f19d6f48e24c58e3d7d090c16d788a7458febe96d1f52",
+    "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "d975e030c071947d3122de2d9a13bab35dec0df5cddd5766c36aa0703fc8ec69",
     "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "c8712a68f85e557fd7967bc6e71b5471a9ed45e1bad74289ed27340fe62892b4",
     "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "84aaef72ba6e7b0467022c794310cdefeec0024ff9f42ae4f2eece8599f9691b"
   },
@@ -168,6 +168,12 @@
       "date": "2026-12-22",
       "decision": "D-211",
       "note": "one Type filter of general kinds, colour families, quieter cards; also draws furniture"
+    },
+    {
+      "version": 12,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the second pass over the look: a card shows the piece; labels, openers and the showrooms block"
     }
   ]
 }

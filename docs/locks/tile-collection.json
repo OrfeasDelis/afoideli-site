@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Collection page",
   "state": "locked",
-  "version": 20,
+  "version": 21,
   "lockedOn": "2026-12-13",
-  "decision": "D-216",
+  "decision": "D-218",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -267,7 +267,7 @@
     "docs/locks/tile-collection.md": "03a3254cebb6a103984a9979bb8333afb432abf9bfac71d8676e153a5238c659",
     "docs/design/pages/TILE_COLLECTION.md": "adc8610d64ecc00e20d8d45319dcf98c49382c1490b5cc67daa2e85201602d4b",
     "web/wp-content/themes/afoideli/inc/tile-collection.php": "077462f9c7a4ba2e39a0a38c857e457198e707b1b5a5d1f8e9f406d1faad954e",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "7adeb3294881e388b36256bac5de8d44b2087b6008451cf7404e87c65a78e837",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "09c84f92bb071dd30651315276c669f1029eaa579479ddffb3eaf97378cdab91",
     "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "ffbe42ce9abee73680b121b0ee14a6b9a506b810b71435cc5939a4efc0613bdd",
     "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "6276feca4edc0af0fb656a6cb29c0d1f28e79553e2a2262094504584e6bf65f0",
     "web/wp-content/themes/afoideli/inc/family.php": "56d55199c6313a399c5d03d2f14cc0b111aa841295023f06e991bc6cb47a67d1",
@@ -394,6 +394,12 @@
       "date": "2026-12-22",
       "decision": "D-216",
       "note": "A collection's products are read together, in a few queries, and the strip stays within the page's limit."
+    },
+    {
+      "version": 21,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the second pass over the look: a card shows the piece; labels, openers and the showrooms block"
     }
   ]
 }

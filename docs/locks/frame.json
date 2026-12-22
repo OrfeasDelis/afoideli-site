@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 26,
+  "version": 28,
   "lockedOn": "2026-12-18",
-  "decision": "D-216",
+  "decision": "D-218",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -79,8 +79,8 @@
     ]
   },
   "pins": {
-    "docs/locks/frame.md": "b853ae6c711ce7fa40b126d1652188c1adaf24625b42b9f83caa9a3dc55cf488",
-    "docs/design/pages/FRAME.md": "e68b629dc70afacffbfbbb03c9678bf239ef54b601a5389d4712482beaf318d7",
+    "docs/locks/frame.md": "0c860d399a1946a75ff00a74a213a60fdda48f431c75bad20571acd31d70014a",
+    "docs/design/pages/FRAME.md": "00d279209c23e7c37de05c8f4a420338ceeedcf734a157df5d002f8239a00684",
     "web/wp-content/themes/afoideli/views/frame-header.php": "db6234965b2fa947f71b8a5f809ae0d0e0b8d5fbabd40ba7d883be1e72a8f736",
     "web/wp-content/themes/afoideli/views/frame-footer.php": "34c5dd34d31b73102d4370750882f768704184f2695fddaa0fa485a1400c6889",
     "web/wp-content/themes/afoideli/inc/frame.php": "99e612622ce40e4893380c89b8d2577a391e05d70d8d08c80d03d8b2b18a98db",
@@ -93,10 +93,10 @@
     "web/wp-content/themes/afoideli/assets/css/home.css": "51e863d5d32d62f92749f034a8a9a33915139d07bf5dd0ee7f5583d89544ecd6",
     "web/wp-content/themes/afoideli/assets/js/home.js": "7e2099d2205c7cdd3703818755f39931b1cca72b671297a03b9f01cbd030fafc",
     "web/wp-content/themes/afoideli/assets/css/catalogue.css": "0500b63c00d02a5910a1232e3bd2035ea172a076cf8a36d16da440dba491e0bb",
-    "web/wp-content/themes/afoideli/inc/pack.php": "04c21e158c5a5f81992f29d5bad196dcce4495e594265d8efb97e7caa903f26f",
+    "web/wp-content/themes/afoideli/inc/pack.php": "3da44751ea4dd9762dc6549b6c52e3ad62d2910b9c355cbb7c1d5b4d92c2c993",
     "web/wp-content/themes/afoideli/inc/enqueue.php": "59d2f8493bd16c7a04a5b8aab1665fc62b34858c5d810fa3e664b8947831e7e1",
-    "web/wp-content/themes/afoideli/inc/finish.php": "a5b41e7c3ea25d2127d0a52a72b3336370db3796cd0e8edc9cad030e9c793c16",
-    "web/wp-content/themes/afoideli/assets/css/finish.css": "c7d67d377c4baf734e9a4437aaed2afdedd3293d88968bca672fe73ee45b9e1a",
+    "web/wp-content/themes/afoideli/inc/finish.php": "2354690f07fcbb5e912f6e2f6364c18150fe676fc92e8ca40ac03e246b94f2d7",
+    "web/wp-content/themes/afoideli/assets/css/finish.css": "bf105305d49cc4f5c24637f11c4bb518d9ca3c255755ba2ff4419d929eafab37",
     "web/wp-content/themes/afoideli/assets/js/finish.js": "640228d489f2f80f78bf6731222db24b6541e3c3d3013c0d7cf4e64d3eeb788c",
     "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "e5dc77d0b79e519f688340d6d3db28dcd0e98267c7a63353a13c9bae4ee0207b",
     "web/wp-content/plugins/afoideli-core/inc/listing/values.php": "097c8660981f258857b8e2c7c7215af9c398d2163fab124b94895946fd2f07b3",
@@ -270,6 +270,18 @@
       "date": "2026-12-22",
       "decision": "D-216",
       "note": "inc/enquiry/site.php no longer asks the four removed collection templates; finish.js drops their galleries."
+    },
+    {
+      "version": 27,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the second pass over the look: a card shows the piece; labels, openers and the showrooms block"
+    },
+    {
+      "version": 28,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the second pass over the look, after the blind review"
     }
   ]
 }

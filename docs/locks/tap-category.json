@@ -2,9 +2,9 @@
   "id": "tap-category",
   "title": "Taps category page",
   "state": "locked",
-  "version": 12,
+  "version": 13,
   "lockedOn": "2026-12-14",
-  "decision": "D-212",
+  "decision": "D-218",
   "specification": "docs/design/pages/TAP_CATEGORY.md",
   "records": null,
   "layout": {
@@ -107,7 +107,7 @@
     "web/wp-content/plugins/afoideli-core/inc/listing/families/tap-category.php": "94e5dc2c1965f38fc43ae8c287bd8d5ebd269096a6b905bfc2d9f88bd0f8655c",
     "web/wp-content/themes/afoideli/inc/tap-category.php": "af2079b2d63de3a959ae986f3ca2ec2e754cee78a435985706235a31d074e849",
     "web/wp-content/themes/afoideli/views/tap-category.php": "7daeab1f155d14f267b3414dc408724f8069da9a474ae19c987e199ae700ef7b",
-    "web/wp-content/themes/afoideli/views/tap-category-card.php": "b402021bfe133e4471e0cb1a6138aba2459c09e8937c2ea069a17323b61667f4",
+    "web/wp-content/themes/afoideli/views/tap-category-card.php": "e34209d4611baaeddbc979d90638ac9ad8c945127d2910c59c4ecaac8d699e70",
     "web/wp-content/themes/afoideli/assets/css/tap-category.css": "b7116fb00114ca05e97ac5bd6f9878625a0fc2dee7eb9681e86751807699af36",
     "web/wp-content/themes/afoideli/assets/js/tap-category.js": "1bbb1fa17a44b8fa8a6b72e6755a8ee8602a401578faba5bbdf7789b04667d2d"
   },
@@ -183,6 +183,12 @@
       "date": "2026-12-22",
       "decision": "D-212",
       "note": "a finish in its maker's own words, in both languages"
+    },
+    {
+      "version": 13,
+      "date": "2026-12-23",
+      "decision": "D-218",
+      "note": "the second pass over the look: a card shows the piece; labels, openers and the showrooms block"
     }
   ]
 }

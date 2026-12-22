@@ -334,7 +334,7 @@
 [data-afd-look~="visit"] .ad-page main .site-section--request .ad-enquiry > .ad-stack { align-content: start; justify-content: start; }
 [data-afd-look~="visit"] .ad-page main .site-showroom .ad-arrowlink { width: fit-content; }
 [data-afd-look~="visit"] .ad-page main .site-section--request .ad-enquiry :is(.ad-stack, .site-sechead)::before { display: none; }
-[data-afd-look~="visit"] .ad-page main .site-section--request .ad-enquiry > .ad-stack { padding-top: 0; }
+[data-afd-look~="visit"] .ad-page main .site-section--request .site-sechead .ad-h2 { margin-top: 0; }
 
 /* ==== The motion ==== */
 
