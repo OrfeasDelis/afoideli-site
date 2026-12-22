@@ -193,12 +193,6 @@
 [data-afd-look~="lost"] .ad-page:is(.error404 *) main .ad-btnrow .ad-btn { padding-inline: 22px; justify-content: center; }
 [data-afd-look~="lost"] .ad-page:is(.error404 *) main .ad-btnrow .ad-btn--secondary { border: 1px solid var(--ink); }
 
-/* marks: on Home the two marks with light parts inside keep them; the company's words are set as text */
-[data-afd-look~="marks"] .ad-page .hv-marks img:is([src*="scavolini"], [src*="florim"]) { filter: grayscale(1) contrast(1.9); }
-[data-afd-look~="marks"] .ad-page .hv-company :is(h2, .hv-statement) { font-weight: 400; }
-[data-afd-look~="marks"] .ad-page .hv-company dd { font-size: 15px; letter-spacing: 0; text-transform: none; }
-[data-afd-look~="marks"] .ad-page .hv-company .hv-kicker { font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted-on-ink); }
-
 /* draws: a maker's drawing stands whole on its product's stage, on the page's own light ground */
 [data-afd-look~="draws"] .ad-page .ps-stage.is-flat, [data-afd-look~="draws"] .ad-page .ps-stage.is-flat .ps-open, [data-afd-look~="draws"] .ad-page .ps-shot.is-flat { background: var(--card-media-bg); }
 [data-afd-look~="draws"] .ad-page :is(.ps-stage.is-flat .ps-open .ps-piece > img, .ps-shot.is-flat > img) {
@@ -342,6 +336,12 @@
   [data-afd-look~="lists"] .ad-page main .fb-page-hero__deck > .ad-form { width: 100%; max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; }
 }
 [data-afd-look~="lists"] .ad-page main .ad-filterbar .ad-filterbtn:is([aria-expanded="true"], [data-active="true"], .is-active) { text-decoration: underline; text-underline-offset: 6px; }
+
+/* marks: on Home a mark keeps the light parts inside it; the company's words are set as text */
+[data-afd-look~="marks"] .ad-page .hv-marks img { filter: grayscale(1) contrast(1.4); }
+[data-afd-look~="marks"] .ad-page .hv-company :is(h2, .hv-statement) { font-weight: 400; }
+[data-afd-look~="marks"] .ad-page .hv-company dd { font-size: 15px; letter-spacing: 0; text-transform: none; }
+[data-afd-look~="marks"] .ad-page .hv-company .hv-kicker { font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted-on-ink); }
 
 /* ==== The motion ==== */
 
