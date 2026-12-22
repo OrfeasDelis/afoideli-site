@@ -9,7 +9,7 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
-## D-218 · 2026-12-23 · A second pass over the look of every page, part by part
+## D-220 · 2026-12-23 · A second pass over the look of every page, part by part
 
 **Asked by the owner; the look itself is awaiting him.** He wrote: "Make visuals look better. Up to 100 rounds, commit each.
 Keep the best version until one beats it. Stop if you go in circles. Original can win. Site wide pass, tackle each and every
@@ -39,6 +39,9 @@ templates it dresses.
 7. **How a version was judged.** Each part beside the version before it, at 1440 and 390 px. At the end 30 pages, unlabelled and in
    random order, by a reviewer who had not seen the work: 25 for the new version, 3 for the original, 2 even. The three
    losses came from the first version of `stores`, corrected after it.
+8. **It overlaps #137,** opened while this one was built, which rewrites most of the same templates by the owner's interface
+   rules. Both cannot be merged as they stand: the second one merged is first brought onto the first, part by part. Numbered
+   D-220 because #137 and #138 both hold D-218.
 
 ## D-217 · 2026-12-22 · Natural materials and parquet go supplier, collection, colours
 

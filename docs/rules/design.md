@@ -37,7 +37,7 @@ above the actions and no «Σχετικά με» / “About” chips on forms. S
 - Set text with the type classes of `styles/base.css` (`.type-*`, `.ad-*`, `.kicker`) or the type tokens of `styles/tokens.css`, among them Floor + Bath's `clamp()` sizes, `--t-*`. No ad-hoc sizes, weights or line heights; the literals the sheets still hold are listed in `tests/lint/type-literals.json`, which only shrinks.
 - Each style has one use: `type-display` for rare page statements; `type-h1` for the page's name; `type-h2` for section headings; `type-h3` for sub-sections, panel and footer titles; `type-body-lg` for introductions, two sentences at most; `type-brand-label` for the manufacturer line above a name; `type-caption` for captions and counts; `type-eyebrow` for the section tag after the lead rule.
 - Headings are Floor + Bath's, large and tight, at line height 1.0. Display type is light (300); headings are 400 to 500. Never bold a heading to make it louder.
-- Sentence case everywhere but the maker's line over a name, which is uppercase (D-218; kickers, labels and text buttons were too); with `lang="el"` Greek capitals are set without accents. No label is set under 13px but that line.
+- Sentence case everywhere but the maker's line over a name, which is uppercase (D-220; kickers, labels and text buttons were too); with `lang="el"` Greek capitals are set without accents. No label is set under 13px but that line.
 - The `-sm` styles apply below 600px container width.
 - Greek running text is set at line height 1.6 (`type-body`, 16/26) and never tighter than 1.5. Running text stays within `layout-measure`.
 - Sizes, codes and phone numbers use tabular figures.

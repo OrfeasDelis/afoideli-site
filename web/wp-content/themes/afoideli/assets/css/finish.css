@@ -112,7 +112,7 @@
   [data-afd-look~="footer"] .ad-page .fx-map-links .footer-col:first-child { columns: 2; }
 }
 
-/* ==== The second pass over the look (D-218) ==== */
+/* ==== The second pass over the look (D-220) ==== */
 
 /* words: labels, small links and form names are read, not deciphered: sentence case, never under 13px. A maker's line over a
  * name keeps its capitals. */

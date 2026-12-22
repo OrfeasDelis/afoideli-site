@@ -4,7 +4,7 @@
   "state": "locked",
   "version": 21,
   "lockedOn": "2026-12-13",
-  "decision": "D-218",
+  "decision": "D-220",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -398,7 +398,7 @@
     {
       "version": 21,
       "date": "2026-12-23",
-      "decision": "D-218",
+      "decision": "D-220",
       "note": "the second pass over the look: a card shows the piece; labels, openers and the showrooms block"
     }
   ]

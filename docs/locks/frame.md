@@ -62,7 +62,7 @@ real number for a category's rows").
 `docs/design/pages/FRAME.md` holds the rules, and governs any differences below. Where it differs from another family's
 lock on margins, titles, trails, filters or motion, it holds there too.
 
-**The second pass over the look (D-218)** is in the same three files, under the same rule: where a part of it differs from another
+**The second pass over the look (D-220)** is in the same three files, under the same rule: where a part of it differs from another
 family's lock on labels, cards, openers, the showrooms block or widths past 1560 px, it holds there too.
 
 **Compacting (D-211).** The menu stands in three parts by place; the brand ribbon has no pause button; the shared families of the filters

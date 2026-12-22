@@ -54,7 +54,7 @@ function afoideli_look_stage( $picture, $others = array() ) {
 	if ( 's' === $frame[0] ) {
 		$card = $frame[4] > 860 ? afoideli_look_card( $picture ) : $plain;
 		if ( '' !== $card['style'] ) {
-			// A drawing to its picture's edges, on one light ground: whole, with the stage's ground around it (D-218).
+			// A drawing to its picture's edges, on one light ground: whole, with the stage's ground around it (D-220).
 			return array(
 				'class' => ' is-studio is-flat',
 				'style' => '--ra:' . round( $ratio, 4 ) . ';' . $card['style'],
@@ -83,7 +83,7 @@ function afoideli_look_stage( $picture, $others = array() ) {
 }
 
 /**
- * How a card frames a product's photograph (D-218), from the same measures as its page's stage: a cut-out stands at one size
+ * How a card frames a product's photograph (D-220), from the same measures as its page's stage: a cut-out stands at one size
  * whatever margin its maker left, and a drawing or photograph on a plain light ground loses that ground's box. Anything else
  * stays as the card draws it.
  *

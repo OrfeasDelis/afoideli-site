@@ -4,7 +4,7 @@ The detail behind "Not checked" in [`docs/STATE.md`](../STATE.md), moved here un
 Read the part of the page family or tool you work on. Add a new item at the top; take one out when it has been run. An
 item is true for its date: where a later pull request or decision covers it, that one holds.
 
-- **The second pass over the look (D-218):** a phone, Safari, Firefox, touch by finger, a screen reader, a host. Fifty pages, one or
+- **The second pass over the look (D-220):** a phone, Safari, Firefox, touch by finger, a screen reader, a host. Fifty pages, one or
   more of every family, were looked at in Chrome at 1440 and 390 px beside the version before, about fifteen also at 820, 1100 and
   1920 px; the English pages only by a script, and Home.
 - **One collection template, the category pages and the related items (D-216):** a phone, Safari, Firefox, touch by finger, a

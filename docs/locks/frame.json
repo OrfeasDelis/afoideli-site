@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 28,
+  "version": 27,
   "lockedOn": "2026-12-18",
-  "decision": "D-218",
+  "decision": "D-220",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -79,8 +79,8 @@
     ]
   },
   "pins": {
-    "docs/locks/frame.md": "0c860d399a1946a75ff00a74a213a60fdda48f431c75bad20571acd31d70014a",
-    "docs/design/pages/FRAME.md": "00d279209c23e7c37de05c8f4a420338ceeedcf734a157df5d002f8239a00684",
+    "docs/locks/frame.md": "08daea0f2af90f1490180232da640cb735b76c298421f806c196bc294af58fd9",
+    "docs/design/pages/FRAME.md": "ec54f99dc327b9386626564e6cb739124597efb709c412f46a61f7460a478b59",
     "web/wp-content/themes/afoideli/views/frame-header.php": "db6234965b2fa947f71b8a5f809ae0d0e0b8d5fbabd40ba7d883be1e72a8f736",
     "web/wp-content/themes/afoideli/views/frame-footer.php": "34c5dd34d31b73102d4370750882f768704184f2695fddaa0fa485a1400c6889",
     "web/wp-content/themes/afoideli/inc/frame.php": "99e612622ce40e4893380c89b8d2577a391e05d70d8d08c80d03d8b2b18a98db",
@@ -96,7 +96,7 @@
     "web/wp-content/themes/afoideli/inc/pack.php": "3da44751ea4dd9762dc6549b6c52e3ad62d2910b9c355cbb7c1d5b4d92c2c993",
     "web/wp-content/themes/afoideli/inc/enqueue.php": "59d2f8493bd16c7a04a5b8aab1665fc62b34858c5d810fa3e664b8947831e7e1",
     "web/wp-content/themes/afoideli/inc/finish.php": "2354690f07fcbb5e912f6e2f6364c18150fe676fc92e8ca40ac03e246b94f2d7",
-    "web/wp-content/themes/afoideli/assets/css/finish.css": "bf105305d49cc4f5c24637f11c4bb518d9ca3c255755ba2ff4419d929eafab37",
+    "web/wp-content/themes/afoideli/assets/css/finish.css": "0d14d7cd19cf7b57a486810ba069b04284bcd46d01065708c53ac60f692b8ec3",
     "web/wp-content/themes/afoideli/assets/js/finish.js": "640228d489f2f80f78bf6731222db24b6541e3c3d3013c0d7cf4e64d3eeb788c",
     "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "e5dc77d0b79e519f688340d6d3db28dcd0e98267c7a63353a13c9bae4ee0207b",
     "web/wp-content/plugins/afoideli-core/inc/listing/values.php": "097c8660981f258857b8e2c7c7215af9c398d2163fab124b94895946fd2f07b3",
@@ -274,14 +274,8 @@
     {
       "version": 27,
       "date": "2026-12-23",
-      "decision": "D-218",
+      "decision": "D-220",
       "note": "the second pass over the look: a card shows the piece; labels, openers and the showrooms block"
-    },
-    {
-      "version": 28,
-      "date": "2026-12-23",
-      "decision": "D-218",
-      "note": "the second pass over the look, after the blind review"
     }
   ]
 }

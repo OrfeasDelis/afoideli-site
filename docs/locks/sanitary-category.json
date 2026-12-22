@@ -4,7 +4,7 @@
   "state": "locked",
   "version": 12,
   "lockedOn": "2026-12-15",
-  "decision": "D-218",
+  "decision": "D-220",
   "specification": "docs/design/pages/SANITARY_CATEGORY.md",
   "records": null,
   "layout": {
@@ -172,7 +172,7 @@
     {
       "version": 12,
       "date": "2026-12-23",
-      "decision": "D-218",
+      "decision": "D-220",
       "note": "the second pass over the look: a card shows the piece; labels, openers and the showrooms block"
     }
   ]

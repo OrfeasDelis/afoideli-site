@@ -15,7 +15,7 @@ One layer over every page, loaded after the families' sheets: `inc/finish.php` h
   and its pictures change as before.
 - **Without script** every photograph is in place. **Under reduced motion** nothing moves and nothing waits.
 
-**The second pass (D-218)** added parts to the look, each one word of the list and one block of `finish.css`, under "The second
+**The second pass (D-220)** added parts to the look, each one word of the list and one block of `finish.css`, under "The second
 pass over the look": what a part does is written above its block. Three things a later family meets:
 
 - **A product's card** calls `afoideli_look_card()` and prints its class and style on the picture's frame (`pf-cut`, `pf-flat`), so
