@@ -10,7 +10,7 @@
  * inc/tap-collection.php the tap collections' and inc/tap-product.php the tap products' the same way (D-060, D-042,
  * D-050, D-074), inc/tile-category.php the tiles category and its looks (D-093), inc/sanitary-category.php the
  * sanitary category and its sub-categories (D-100), inc/sanitary-collection.php the sanitary collections (D-109) and
- * inc/sanitary-product.php the sanitary products (D-111), inc/parquet-collection.php the parquet collections (D-190), inc/shading-collection.php the shading collections (D-193); inc/search.php the search results from the records (D-116); inc/home.php the home page from the records (D-120); inc/finish.php the finish and motion over every page (D-213). Nothing here writes
+ * inc/sanitary-product.php the sanitary products (D-111), inc/parquet-collection.php the parquet collections (D-190), inc/shading-collection.php the shading collections (D-193); inc/search.php the search results from the records (D-116); inc/home.php the home page from the records (D-120); inc/finish.php the finish and motion over every page (D-214). Nothing here writes
  * to the database but the enquiry's counts, as transients (inc/enquiry/store.php).
  *
  * @package afoideli

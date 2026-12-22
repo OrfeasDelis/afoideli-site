@@ -1,5 +1,5 @@
 /*
- * Afoi Deli theme: finish.css, the site's finish and motion (D-213), loaded last on every page (inc/finish.php). Each part
+ * Afoi Deli theme: finish.css, the site's finish and motion (D-214), loaded last on every page (inc/finish.php). Each part
  * answers one word of <html data-afd-look="…">. It changes how the pages look and move and nothing they hold: no text,
  * control, address or script depends on it.
  *
@@ -82,12 +82,6 @@
 [data-afd-look~="filters"] .ad-page main:not(.hv) .listing-quick > button:is(:hover, [aria-expanded="true"]),
 [data-afd-look~="filters"] .ad-page main .sanitary .filter-extra .facet-toggle:is(:hover, [aria-expanded="true"]) { border-bottom-color: var(--ink); }
 
-/* tall: a collection's photograph stands at 4:5 on every category */
-[data-afd-look~="tall"] .ad-page main:not(.hv) #collections .ad-card--collection .ad-media.ad-media--4x5 { aspect-ratio: 4 / 5; }
-[data-afd-look~="tall"] .ad-page main:not(.hv) #collections .ad-card--collection .ad-media img { width: 100%; height: 100%; object-fit: cover; }
-[data-afd-look~="tall"] .ad-page .td .td-picture { aspect-ratio: 4 / 5; }
-[data-afd-look~="tall"] .ad-page .td .td-picture img { width: 100%; height: 100%; object-fit: cover; }
-
 /* rooms: the pages about the showrooms do not close on the showrooms */
 [data-afd-look~="rooms"] .ad-page:has(main :is(.site-showroom, .contact-studio)) .fx-rooms { display: none; }
 
@@ -157,7 +151,6 @@
   @keyframes mv-out-prev { to { translate: 7% 0; } }
   @keyframes mv-lay-up { from { clip-path: inset(100% 0 0 0); scale: var(--mv-from, 1.08); } to { clip-path: inset(0); scale: 1; } }
   @keyframes mv-row { from { opacity: 0; translate: -14px 0; } }
-  @keyframes mv-drift { from { object-position: 50% 12%; } to { object-position: 50% 88%; } }
 
   /* open: the photograph settles into its frame and the name comes up from its line */
   [data-afd-look~="open"] .ad-page :is(.s-gallery .s-view, .tc-photo, .ic-photo, .maker-photo, .hv-slide) { overflow: clip; }
@@ -243,14 +236,6 @@
   [data-afd-look~="folds"] .fm[open] .fm-part:nth-of-type(2) { animation-delay: calc(.18s * var(--mv)); }
   [data-afd-look~="folds"] .fm[open] .fm-part:nth-of-type(3) { animation-delay: calc(.24s * var(--mv)); }
   [data-afd-look~="folds"] .fm[open] .fm-side { animation-delay: calc(.3s * var(--mv)); }
-
-  /* drift: the window onto a photograph moves over it as the page scrolls; it uses only what the frame already crops */
-  @supports (animation-timeline: view()) {
-    [data-afd-look~="drift"] .ad-page :is(.fx-store img:not(.mv-wait, .mv-laid), .td-picture img:not(.mv-wait, .mv-laid), .ad-card--collection .ad-media img:not(.mv-wait, .mv-laid)) {
-      animation: mv-drift linear both;
-      animation-timeline: view();
-    }
-  }
 }
 
 /* Paper shows every photograph. */

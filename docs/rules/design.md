@@ -66,7 +66,7 @@ above the actions and no «Σχετικά με» / “About” chips on forms. S
 - Hairlines for dividers and table rows; the strong weight for selection.
 - The lead rule, a short ink line before an eyebrow and above the footer address, appears once per section and never as decoration.
 - Shadow only on what floats: menus, popovers, drawers. No coloured left-border cards, no rounded cards.
-- Motion confirms state. Animate opacity, colour, a drawer's slide and the small image zoom on card hover. No parallax, no autoplay, no scroll-triggered reveals, but for Home's line of brands, which slides by itself, pauses under the pointer, on focus and by a button, and stands still under reduced motion. Under reduced motion every duration is zero.
+- Motion confirms state. Animate opacity, colour, a drawer's slide and the small image zoom on card hover. A picture is laid behind a straight edge, never faded up: a new colour, finish or slide over the last one, a photograph below the first screen once as it comes into view, and the photograph tapped into the next page's opener (D-214, `inc/finish.php`). Words do not appear on scrolling. No parallax, no autoplay, but for Home's line of brands, which slides by itself, pauses under the pointer, on focus and by a button, and stands still under reduced motion. Under reduced motion every duration is zero.
 - `duration-fast` for hover and focus colour, `duration-base` for popovers and accordions, `duration-slow` for drawers; `easing-standard` in. No token names a curve for leaving; the menu panel moves both ways on `--ease-image`.
 
 **Logo and icons**

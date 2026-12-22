@@ -1,5 +1,5 @@
 /*
- * The site's motion where CSS alone cannot do it (D-213; the parts and their words are in inc/finish.php):
+ * The site's motion where CSS alone cannot do it (D-214; the parts and their words are in inc/finish.php):
  *   pages   names the photograph a visitor taps, so that the browser carries it into the next page's opener
  *   open    tells Home's opener which way it was asked to turn
  *   lay     lays a new picture over the old one where a page changes a picture in place

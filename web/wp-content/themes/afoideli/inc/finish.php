@@ -1,17 +1,15 @@
 <?php
 /**
- * The site's finish and motion (D-213): one sheet and one script over every page, after the families' own, and the one
+ * The site's finish and motion (D-214): one sheet and one script over every page, after the families' own, and the one
  * list that says which parts are on. Each word of the list switches one part of assets/css/finish.css and
  * assets/js/finish.js; taking a word out returns that part to what the page had before. Without this file the site is
  * as it was.
  *
  *   Look:   edges (one page margin), titles (one title and one trail), filters (choices on a line, not in boxes),
- *           footer (the products in columns), rooms (no second showrooms block on the pages about the showrooms),
- *           tall (collection cards at 4:5; off, since the cards were made shorter on purpose)
+ *           footer (the products in columns), rooms (no second showrooms block on the pages about the showrooms)
  *   Motion: pages (the photograph tapped becomes the next page's), open (how a page and Home's opener arrive),
  *           lay (a new picture is laid over the old one), photos (photographs are laid as they come into view),
- *           hover (cards, links and buttons), folds (folds and the menu), drift (photographs move slightly in their
- *           frames while the page scrolls; off)
+ *           hover (cards, links and buttons), folds (folds and the menu)
  *
  * @package afoideli
  */
