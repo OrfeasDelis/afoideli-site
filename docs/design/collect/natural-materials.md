@@ -5,6 +5,9 @@ Part 1 of the former lock `natural-material-collection`, unchanged, moved here w
 record field and the collecting rule still hold; the page shows what `docs/design/pages/TILE_COLLECTION.md`, "One template
 for every material (D-216)", says.
 
+**Supplier, collection, colours (D-217, the owner's word).** A colour is an entry of its collection's `colours[]`. It is never
+collected as a product record of its own.
+
 For every later natural material collection. A collector reads this before opening a maker's site.
 
 ### Facts

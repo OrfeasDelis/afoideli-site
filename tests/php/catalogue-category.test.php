@@ -35,6 +35,9 @@ return array(
 	},
 	'its card holds the colours that have a sample and are available, and counts its products' => static function () use ( $project, $wood, $bath ) {
 		afd_same( array( 'honey' ), array_column( $project( 'collection', $wood )['card']['colours'], 'id' ) );
+		$many = array( 'colours' => array_map( static fn( $i ) => array( 'id' => "c$i", 'name' => "C$i", 'swatch' => "/m/$i.webp" ), range( 1, 30 ) ) ) + $wood;
+		$card = $project( 'collection', $many )['card'];
+		afd_same( array( 24, 30 ), array( count( $card['colours'] ), $card['tones'] ) );
 		afd_same( 0, $project( 'collection', $wood )['card']['products'] );
 		afd_same( 3, $project( 'collection', $bath )['card']['products'] );
 	},

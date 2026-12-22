@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-22, late night Athens time, on the branch `one-template`, which stands on `product-visuals` (#135, ready for the owner's merge), by the session that wrote it: **one collection template, one category page and what to look at next wait for the owner's review** (D-216). The tile collection's page draws nine more categories, `catalogue-category` draws the nine categories that had the pack's page, and every collection and product ends on others. Ran and not run: in the pull request and in `docs/state/not-checked.md`. Next: his remarks. After the merge `wp afd import` builds the new listing by itself. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-22, late night Athens time, on the branch `one-template`, which stands on `product-visuals` (#135, ready for the owner's merge), by the session that wrote it: **one collection template, one category page and what to look at next are approved by the owner and wait for his merge of #136** (D-216); natural materials and parquet go supplier, collection, colours (D-217). The tile collection's page draws nine more categories, `catalogue-category` draws the nine categories that had the pack's page, and every collection and product ends on others. Ran and not run: in the pull request and in `docs/state/not-checked.md`. Next: the merge of #135, then #136. After it `wp afd import` builds the new listing by itself. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 

@@ -2,9 +2,9 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 4,
+  "version": 5,
   "lockedOn": "2026-12-22",
-  "decision": "D-216",
+  "decision": "D-217",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -85,13 +85,13 @@
   },
   "pins": {
     "docs/locks/catalogue-category.md": "3c7db795f060d5109dbe4f6b5d9b51d6b55eaa685d6d14485e90886c8d725941",
-    "docs/design/pages/CATALOGUE_CATEGORY.md": "03625e22a764f7343618007ccc3497adf851824773e2ea77b14c522e4c478017",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "f71c91d7789023e48bfb3a579539142d5460a07025623bcd0ad6c5a4f5017f85",
-    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "2cbd4ac05a1ece3f6db3220252d878f1ab462de984a35ba4f9cf3c7a2e596f12",
+    "docs/design/pages/CATALOGUE_CATEGORY.md": "d6c0af4ed40b3e4d3230b7bdef56f95c62060abe4ca681d18b21e9f05f6612b9",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "003f4b910fef1ce4448f5e546d097171ea418b93eb464614a7e867526dcd6606",
+    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "bfe6c64a4bcd8baf0517c0af61a00462aa5e631b618295a91728649a988e819e",
     "web/wp-content/themes/afoideli/inc/browse.php": "f649915ae941f7f6272c11b3d9cfa64ed56004dc2dcde345c20920f0d1a4027e",
-    "web/wp-content/themes/afoideli/views/catalogue-category.php": "86f8bca21ff25d573d4cbd2af637623245a84661c003eca2b63073b755864a00",
+    "web/wp-content/themes/afoideli/views/catalogue-category.php": "c1ab6bb903527c46efe6b61cd690b8307f1827e4d09cce5fcf88ff74a14b51e8",
     "web/wp-content/themes/afoideli/views/catalogue-card.php": "8b72b9fc78873adf6f1a5cd8a3c85fee09fd13bb27d5954a97191babfd2b940a",
-    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "4b31691fe961f6cfd50c1beaa084eea1ab132835a0eb6acc84023e254f41f351",
+    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "3d8514790de2c9f18d39bf127858db89fd2eb31d7cc899cf32b0544a87b2b896",
     "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "a5a3b04afda28d9001cb50735da8b8e21332daf8470f0e57bf75de740f871c86"
   },
   "history": [
@@ -118,6 +118,12 @@
       "date": "2026-12-22",
       "decision": "D-216",
       "note": "A collection's products are read together, in a few queries, and the strip stays within the page's limit."
+    },
+    {
+      "version": 5,
+      "date": "2026-12-22",
+      "decision": "D-217",
+      "note": "Colours under their collection, collections under their supplier"
     }
   ]
 }

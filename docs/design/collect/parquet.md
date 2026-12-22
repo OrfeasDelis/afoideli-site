@@ -5,6 +5,9 @@ Part 1 of the former lock `parquet-collection`, unchanged, moved here when the c
 record field and the collecting rule still hold; the page shows what `docs/design/pages/TILE_COLLECTION.md`, "One template
 for every material (D-216)", says.
 
+**Supplier, collection, colours (D-217, the owner's word).** A colour is an entry of its collection's `colours[]`. It is never
+collected as a product record of its own.
+
 For every later parquet collection. A collector reads this before opening a maker's site. The data file lists the
 paths: "The collector writes" is a path of `data/collected.json` (`collected:`), "The sidecar decides" a path of
 `data/site.json` (`sidecar:`).

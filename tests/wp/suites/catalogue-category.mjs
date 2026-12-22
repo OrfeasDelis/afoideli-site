@@ -97,6 +97,20 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   check("a collection with a photograph alone answers without a range, products or documents", bare.status === 200 && !NOISE.test(bare.html) && !/id="(?:range|products|documents)"/.test(bare.html) && /id="enquiry"/.test(bare.html));
   const named = await get("/collections/zz-test-shading-bare/");
   check("a finish without a sample is a word under a fold, not a palette", named.status === 200 && !/id="range"/.test(named.html) && /<ul class="tc-namelist">\s*<li>One<\/li>/.test(named.html));
+  // Supplier, collection, colours (D-217): two of one supplier with another's between them in the order of the files.
+  const tones = (n) => Array.from({ length: n }, (_, i) => ({ ...pilot.colours[i % 9], id: `t${i}`, name: `Tone ${i}` }));
+  const suppliers = [sparse("zz-test-natural-other", "natural-materials", { name: "Aaa Prova", brand: "mutina", order: 1, colours: tones(2) }), sparse("zz-test-natural-same", "natural-materials", { name: "Zzz Prova", brand: "euval", order: 9999, colours: tones(14) })];
+  for (const record of suppliers) write(`collections/${record.id}.json`, record);
+  records.push(...suppliers);
+  check("the collections of two suppliers import", / 0 failed/.test(importAll().out));
+  for (const lang of ["", "/en"]) {
+    const html = section((await get(`${lang}/categories/natural-materials/`)).html, "colours");
+    const groups = html.split('<div class="cc-tone">').slice(1).map((part) => ({ brand: /\/brands\/([a-z0-9-]+)/.exec(part)?.[1], set: /\/collections\/([a-z0-9-]+)/.exec(part)?.[1], n: count(part, /<article /g), every: /class="cc-every"/.test(part) }));
+    const of = Object.fromEntries(groups.map((group) => [group.set, group]));
+    check(`${lang}/categories/natural-materials/: colours stand under their collection, collections under their supplier`,
+      groups.length === 3 && new Set(groups.map((group) => group.brand).filter((brand, i, list) => brand !== list[i - 1])).size === groups.filter((group, i) => group.brand !== groups[i - 1]?.brand).length &&
+      of["zz-test-natural-other"]?.brand === "mutina" && of["zz-test-natural-other"].n === 2 && of["zz-test-natural-same"]?.brand === "euval" && of["zz-test-natural-same"].n === 12 && of["zz-test-natural-same"].every && !of["zz-test-natural-other"].every, JSON.stringify(groups));
+  }
   for (const record of records) unlinkSync(join(dir, `collections/${record.id}.json`));
   check("and retire", wp(["afd", "retire", `--dir=${dir}`]).ok && importAll().ok);
 

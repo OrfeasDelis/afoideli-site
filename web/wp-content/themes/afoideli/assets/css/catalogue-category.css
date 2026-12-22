@@ -24,6 +24,16 @@
 .cc .td-card--colour .td-picture { aspect-ratio: 4 / 3; }
 .cc :is(.cc-products, .cc-colours) .td-grid { gap: clamp(28px, 2.6vw, 48px) var(--grid-gap); }
 
+/* Several collections with colours: each under its name and its supplier (D-217). */
+.cc-tone { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); margin-bottom: clamp(12px, 1.2vw, 22px); }
+.td-grid + .cc-tone { margin-top: clamp(44px, 4.2vw, 80px); }
+.cc-tone h3 { margin: 0; font-size: clamp(22px, 1.9vw, 34px); font-weight: var(--weight-regular); letter-spacing: -.035em; line-height: 1.2; }
+.cc .cc-tone .td-owner { min-height: 0; margin: 0; }
+.cc .cc-tone a { display: inline-flex; align-items: center; min-height: var(--size-touch); color: inherit; text-decoration: none; }
+.cc .cc-tone a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.cc .cc-every { margin-left: auto; font-size: 14px; }
+.cc .cc-tone .cc-every { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
 /* One line: the kinds as links, the collections and the brands in lists that open beside them. */
 .cc-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-8); margin-bottom: clamp(16px, 1.5vw, 26px); }
 .cc-chips { display: flex; gap: 0 var(--space-5); min-width: 0; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); }

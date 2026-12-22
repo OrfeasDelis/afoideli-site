@@ -9,6 +9,19 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-217 · 2026-12-22 · Natural materials and parquet go supplier, collection, colours
+
+**Decided by the owner.** On #136: "All is ok. Have in mind that also natural materials work like supplier->collection->
+colors. Parquets as well: supplier->collection-> colors." His "All is ok" also approves the look of D-216.
+
+1. **What it means for the records.** In these two categories a colour is a colour of its collection (`colours[]`), never a
+   product record of its own. The published records already stand so (Euval Matheria, Original Parquet Impregnati).
+2. **What it means for the pages.** The category shows the collections with their supplier, then the colours; a colour opens its
+   collection on it. Where several collections have colours, the colours stand under their collection, and the collections of
+   one supplier together (up to 12 colours each, then «Όλα τα χρώματα»). Before, they would have run into one list. With one collection, as
+   both categories have today, the page is as he approved it.
+3. The same grouping serves any other category with few products whose collections have colours.
+
 ## D-216 · 2026-12-22 · One collection template, one category page, and what to look at next
 
 **Asked by the owner; the look is awaiting him.** On #135 he wrote: "I love it. Keep the changes. But also natural materials and

@@ -27,6 +27,12 @@ const AFOIDELI_CATPAGE_FACETS = array( 'line', 'set', 'maker' );
 /** Up to how many products a category still shows its colours too. */
 const AFOIDELI_CATPAGE_FEW = 3;
 
+/** The categories that go supplier, collection, colours (D-217): their colours show whatever else they come to hold. */
+const AFOIDELI_CATPAGE_BY_COLOUR = array( 'natural-materials', 'parquet' );
+
+/** How many colours of a collection show where the category has several with colours: three rows. The rest are a link away. */
+const AFOIDELI_CATPAGE_TONES = 12;
+
 /**
  * The family's interface words. Content never comes from here.
  *
@@ -38,6 +44,7 @@ function afoideli_catpage_labels( $lang ) {
 		'collections'   => 'Συλλογές',
 		'products'      => 'Προϊόντα',
 		'colours'       => 'Χρώματα',
+		'every'         => 'Όλα τα χρώματα',
 		'all'           => 'Όλα',
 		'filters'       => 'Φίλτρα',
 		'more'          => 'Περισσότερα προϊόντα',
@@ -60,6 +67,7 @@ function afoideli_catpage_labels( $lang ) {
 		'collections'   => 'Collections',
 		'products'      => 'Products',
 		'colours'       => 'Colours',
+		'every'         => 'All colours',
 		'all'           => 'All',
 		'filters'       => 'Filters',
 		'more'          => 'More products',
@@ -321,17 +329,23 @@ function afoideli_catpage_model( $hit, $lang ) {
 	$sets  = 1 === $number ? afoideli_listing_slice( $definition, $list, 'collection', 0, 24 ) : array();
 	$cards = $state['total'] > $offset ? afoideli_listing_slice( $definition, $list, 'product', $offset, $batch, $state['filters'] ) : array();
 
-	// The colours, where the category has few products or none: each opens its collection on that colour.
+	// The colours, where the category has few products or none, by supplier and collection (D-217): each opens its
+	// collection on that colour. One collection stands without a heading of its own: it is the photograph above.
 	$colours = array();
-	if ( $scope <= AFOIDELI_CATPAGE_FEW ) {
-		foreach ( $sets as $set ) {
-			foreach ( $set['colours'] as $colour ) {
-				$colours[] = array(
+	$toned   = $scope <= AFOIDELI_CATPAGE_FEW || in_array( $hit['id'], AFOIDELI_CATPAGE_BY_COLOUR, true )
+		? array_filter( $sets, static fn( $set ) => array() !== $set['colours'] ) : array();
+	if ( array() !== $toned ) {
+		$owners = array_flip( array_values( array_unique( array_map( static fn( $set ) => $set['brand']['id'], $toned ) ) ) );
+		usort( $toned, static fn( $a, $b ) => $owners[ $a['brand']['id'] ] <=> $owners[ $b['brand']['id'] ] );
+		foreach ( $toned as $set ) {
+			$cards_of = array();
+			foreach ( 1 === count( $toned ) ? $set['colours'] : array_slice( $set['colours'], 0, AFOIDELI_CATPAGE_TONES ) as $colour ) {
+				$cards_of[] = array(
 					'id'      => $set['id'] . '-' . $colour['id'],
 					'kind'    => 'colour',
 					'name'    => $colour['name'],
 					'path'    => $prefix . '/collections/' . $set['slug'] . '?col=' . rawurlencode( $colour['id'] ) . '#range',
-					'maker'   => count( $sets ) > 1 ? $set['name'] : '',
+					'maker'   => '',
 					'line'    => $colour['note'],
 					'summary' => '',
 					'contain' => false,
@@ -344,6 +358,17 @@ function afoideli_catpage_model( $hit, $lang ) {
 					),
 				);
 			}
+			$colours[] = array(
+				'id'    => $set['id'],
+				'name'  => $set['name'],
+				'path'  => $prefix . '/collections/' . $set['slug'],
+				'brand' => array(
+					'name' => $set['brand']['name'],
+					'path' => $prefix . '/brands/' . $set['brand']['id'],
+				),
+				'total' => (int) $set['tones'],
+				'cards' => $cards_of,
+			);
 		}
 	}
 
@@ -471,7 +496,7 @@ function afoideli_catpage_counts( $model ) {
 			array(
 				$model['counts']['coll'] > 0 ? afoideli_family_count( $labels, 'coll', $model['counts']['coll'] ) : '',
 				$model['counts']['prod'] > 0 ? afoideli_family_count( $labels, 'prod', $model['counts']['prod'] ) : '',
-				0 === $model['counts']['prod'] && array() !== $model['colours'] ? afoideli_family_count( $labels, 'colour', count( $model['colours'] ) ) : '',
+				0 === $model['counts']['prod'] && array() !== $model['colours'] ? afoideli_family_count( $labels, 'colour', array_sum( array_column( $model['colours'], 'total' ) ) ) : '',
 			),
 			'strlen'
 		)

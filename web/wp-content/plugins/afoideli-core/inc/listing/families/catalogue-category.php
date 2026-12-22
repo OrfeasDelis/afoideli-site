@@ -149,8 +149,12 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 		}
 		$picture = afoideli_listing_room_picture( $record, $lang );
 		$colours = array();
+		$tones   = 0;
 		foreach ( is_array( $record['colours'] ?? null ) ? $record['colours'] : array() as $colour ) {
 			if ( ! is_array( $colour ) || 'unavailable' === ( $colour['status'] ?? '' ) || ! is_string( $colour['swatch'] ?? null ) || '' === $colour['swatch'] || ! is_string( $colour['id'] ?? null ) ) {
+				continue;
+			}
+			if ( ++$tones > AFOIDELI_LCAT_COLOURS ) {
 				continue;
 			}
 			$colours[] = array(
@@ -159,9 +163,6 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 				'note'   => afoideli_listing_text( $colour['note'] ?? '', $lang ),
 				'swatch' => $colour['swatch'],
 			);
-			if ( count( $colours ) >= AFOIDELI_LCAT_COLOURS ) {
-				break;
-			}
 		}
 		return array(
 			'card'   => array(
@@ -174,6 +175,7 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 				'picture'  => $picture,
 				'products' => (int) ( $context['collections'][ $record['id'] ]['products'][ $lang ] ?? 0 ),
 				'colours'  => $colours,
+				'tones'    => $tones,
 			),
 			'set'    => $record['id'],
 			'subs'   => afoideli_lcat_subs( $category, $record['sub'] ?? null ),
@@ -276,7 +278,7 @@ function afoideli_lcat_rank( array $members, string $lang ): array {
 return array(
 	'family'    => 'catalogue-category',
 	'category'  => 'all',
-	'version'   => 1,
+	'version'   => 2,
 	'page_type' => 'list',
 	'kinds'     => array(
 		'collection' => 'collection',
