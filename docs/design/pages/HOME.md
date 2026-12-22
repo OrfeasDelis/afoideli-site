@@ -1,6 +1,17 @@
 # Page specification: the home page
 
+## The interface rules (D-217)
+
+- **The opener** is what the header leaves of the first screen: the photograph at its own colours, and under it a band of paper with the category's
+  name, its link and the two buttons. No gradient, no number, no arrow down.
+- **A category's name stands under its photograph,** not on it.
+- **The company section is gone:** a kicker, a slogan and three figures no visitor could act on. The prepared counts are gone with it.
+- **The showrooms** follow the brands, with their photographs, facts and a visit each.
+
 ## v2 (D-136)
+
+Read the section above first: where the two differ, it holds.
+
 
 Built from the merged design of #76; where this section and an older one below differ, this one holds. The
 sections, their sources and behaviour are in `docs/locks/frame.md` ("The home", "The home's sections") and D-136.

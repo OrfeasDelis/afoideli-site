@@ -958,7 +958,7 @@ dialog.fm::backdrop { background: rgb(22 18 14 / 48%); }
 .fx-store h3 a { display: inline-flex; align-items: center; min-height: 36px; color: inherit; text-decoration: none; }
 .fx-store h3 a:hover, .fx-map:hover, .fx-calls a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .fx-map { display: table; margin: 0; padding-block: 7px; color: inherit; line-height: 1.5; text-decoration: none; }
-.fx-map .fx-icon { width: 18px; height: 18px; margin-left: 8px; vertical-align: -3px; }
+.fx-map .fx-icon { display: inline-block; width: 18px; height: 18px; margin-left: 8px; vertical-align: -3px; }
 .fx-calls { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; }
 .fx-calls a { display: inline-flex; align-items: center; min-height: 36px; color: inherit; text-decoration: none; }
 .fx-hours { display: grid; grid-template-columns: max-content max-content; gap: 0 20px; margin: 6px 0 0; line-height: 1.7; }

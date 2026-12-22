@@ -1,5 +1,25 @@
 # The frame
 
+## The interface rules (D-217)
+
+`docs/rules/design.md`, "The owner's interface rules", holds them. Where this section and an older one below differ, this one holds.
+
+- **Header:** on paper on every page, the home included. The transparent header and its light logo are gone.
+- **Menu:** the parts by place, then the side links. No title, no email, no home link, no lines. A fold opens with a chevron. The language
+  link shows only where the header has no room for it (below 365px).
+- **Footer:** one ink bar: every category, the pages, the spaces, then each showroom's address, phones and hours, the wordmark, the email and
+  the company's line. Two lists in `frame.footer`; no language links, no web address, no headings (each list has its accessible name). The
+  showrooms' photographs stand on the home only. Contact and the showrooms' pages hold the showrooms themselves, so their footer does not
+  (`afoideli_frame_record()`: `plain`, `home`, `bare`).
+- **The showrooms' facts have one markup**, `afoideli_rooms_html()` (`inc/pages.php`): footer, home, Showrooms, Contact and each showroom's page.
+- **Contact** is printed by the server as it is seen: the script no longer moves its parts, which was its layout shift. «Κλείστε ραντεβού» is a
+  link with the showroom in its address; on the page itself it fills the form in place.
+- **The enquiry form:** one label to an input, no hint, no placeholder. A field says its problem once, under itself, and takes the focus; the
+  summary shows only a problem no field can say.
+- **The pages the pack still draws** (collections index, spaces, enclosures, credits, Not found) pass through `afoideli_page_tidy()`.
+- **The list's drawer:** name, brand, choice. The line that said the list is not an order is gone.
+- **Words:** `inc/words-el.php`, `inc/words-en.php` over the built messages; the page's config carries them to the scripts.
+
 ## The finish and the motion (D-214)
 
 One layer over every page, loaded after the families' sheets: `inc/finish.php` holds the list of its parts,
