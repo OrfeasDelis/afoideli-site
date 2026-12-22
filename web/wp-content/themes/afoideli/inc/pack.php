@@ -812,13 +812,21 @@ function afoideli_shell( $lang ) {
 }
 
 /**
- * The site's interface words of a language (messages/<lang>.json of the site).
+ * The site's interface words of a language: messages/<lang>.json of the site, with the words decided since in
+ * inc/words-<lang>.php (D-217).
  *
  * @param string $lang "el" or "en".
  * @return array|null
  */
 function afoideli_messages( $lang ) {
-	return in_array( $lang, AFOIDELI_LANGS, true ) ? afoideli_data_json( 'messages-' . $lang ) : null;
+	static $words = array();
+	if ( ! in_array( $lang, AFOIDELI_LANGS, true ) ) {
+		return null;
+	}
+	if ( ! isset( $words[ $lang ] ) ) {
+		$words[ $lang ] = array_replace_recursive( (array) afoideli_data_json( 'messages-' . $lang ), require __DIR__ . '/words-' . $lang . '.php' );
+	}
+	return $words[ $lang ];
 }
 
 /**

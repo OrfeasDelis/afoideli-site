@@ -317,3 +317,32 @@
   background: var(--dot, transparent);
   box-shadow: inset 0 0 0 1px rgb(29 28 25 / 18%);
 }
+
+/* D-217. The interface rules every page shares: no capitals, no tracked labels, no mark on a link inside the site. */
+.ad-page { --kicker-tracking: 0; --label-tracking: 0; --fb-go-mark: none; }
+.ad-page :is(
+  .type-eyebrow, .type-brand-label, .ad-brand-label, .kicker, .button, .editorial-link, .ad-eyebrow, .ad-btn, .ad-arrowlink,
+  .ad-pagenav__label, .ad-pagenav a, .ad-tab, .ad-filterbtn, .ad-resultcount, .ad-clear, .ad-card__brand, .ad-explorer__tag,
+  .ad-badge, .ad-scope__title, .ad-field__label, .ad-toast--inline, .hbtn, .header-picks small, .footer-bottom,
+  .section-nav a, .config-readout small, .fb-collection-subhead, .fb-product-subhead
+),
+.ad-page :is(.ad-optiongroup, .ad-fieldset) > legend,
+.ad-page .ad-table thead th,
+.ad-page :is(.fb-collection-facts, .fb-product-facts, .brand-fact-rail) dt {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.ad-page :is(.type-eyebrow, .type-brand-label, .ad-brand-label, .kicker, .ad-card__brand, .ad-field__label, .ad-btn, .ad-arrowlink, .ad-filterbtn, .ad-clear) { font-size: 14px; }
+
+/* The trail: the page's parents, a chevron between them. */
+.ad-page .trail { margin: 0; }
+.ad-page .trail ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); min-height: 60px; margin: 0; padding: 0; list-style: none; }
+.ad-page .trail li { display: flex; align-items: center; gap: var(--space-2); }
+.ad-page .trail li + li::before { content: ""; width: 5px; height: 5px; border: solid currentColor; border-width: 1px 1px 0 0; rotate: 45deg; opacity: .7; }
+.ad-page .trail a { display: inline-flex; align-items: center; min-height: var(--size-touch); color: var(--color-text-secondary); font-size: 14px; font-weight: var(--weight-medium); text-decoration: none; }
+.ad-page .trail a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+/* A brand's logo, or its name where the theme holds none: one height, in ink. */
+.brand-mark { display: inline-flex; align-items: center; height: 36px; color: var(--ink); font-size: 17px; font-weight: var(--weight-medium); letter-spacing: -.02em; line-height: 1.1; }
+.brand-mark img { width: 132px; height: 36px; object-fit: contain; object-position: left center; filter: grayscale(1) brightness(.25); mix-blend-mode: multiply; }
+a:hover > .brand-mark { text-decoration: underline; text-underline-offset: 4px; }

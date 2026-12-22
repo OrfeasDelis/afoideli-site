@@ -491,6 +491,38 @@ function afoideli_family_trail( $lang, $prefix, $steps, $current ) {
 }
 
 /**
+ * The trail as the page prints it (D-217): the page's parents only. Home is the logo and the page names itself in its
+ * heading, so neither is printed; the structured data keeps both (afoideli_family_breadcrumb()). A page without a parent
+ * prints nothing.
+ *
+ * @param array  $crumbs afoideli_family_trail().
+ * @param string $lang   "el" or "en".
+ * @return string HTML.
+ */
+function afoideli_trail_html( $crumbs, $lang ) {
+	$links = '';
+	foreach ( array_slice( array_values( $crumbs ), 1, -1 ) as $crumb ) {
+		$links .= '<li><a href="' . esc_url( afoideli_url( $crumb['path'] ) ) . '">' . esc_html( $crumb['label'] ) . '</a></li>';
+	}
+	return '' === $links ? '' : '<nav class="trail" aria-label="' . esc_attr( afoideli_word( $lang, 'site.shell.breadcrumb', 'en' === $lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ) ) . '"><ol>' . $links . '</ol></nav>';
+}
+
+/**
+ * A brand's mark (D-217): its logo where the theme holds one, else its name in words. The box has one height, so that
+ * marks side by side stand on one line.
+ *
+ * @param string $id   The brand's id.
+ * @param string $name Its name, the logo's alternative text.
+ * @return string HTML.
+ */
+function afoideli_brand_mark( $id, $name ) {
+	$logo = afoideli_home_logos()[ $id ] ?? null;
+	return null === $logo
+		? '<span class="brand-mark">' . esc_html( $name ) . '</span>'
+		: '<span class="brand-mark"><img src="' . esc_url( get_template_directory_uri() . '/assets/img/brands/' . $logo ) . '" alt="' . esc_attr( $name ) . '" decoding="async"></span>';
+}
+
+/**
  * A category's step of a trail: its name in the language, from its term, and its page.
  *
  * @param string $category A category's id, or "<category>/<sub>"; "" for none.
