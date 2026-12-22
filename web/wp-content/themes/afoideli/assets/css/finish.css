@@ -323,6 +323,10 @@
 [data-afd-look~="names"] .ad-page main .po-visual h3 { text-decoration: none; }
 [data-afd-look~="names"] .ad-page main .po-visual a:hover h3 { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
 
+/* doors: while none of a kitchen's doors has a photograph, their names lead; the empty frames come back with the first one */
+[data-afd-look~="doors"] .ad-page .po-doors:not(:has(.po-detail img)) .po-detail { display: none; }
+[data-afd-look~="doors"] .ad-page .po-doors:not(:has(.po-detail img)) .po-door { padding-top: 14px; border-top: 1px solid var(--line); }
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it
