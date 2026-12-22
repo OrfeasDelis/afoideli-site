@@ -181,6 +181,21 @@
 [data-afd-look~="foot"] .ad-page .fx-map-links .footer-col a { gap: 5px; }
 @media (max-width: 760px) { [data-afd-look~="foot"] .ad-page .fx-map-links { row-gap: 26px; } }
 
+/* maker: a maker's page opens as its collections do: the photograph to the window's edge, the name at its foot */
+@media (min-width: 1051px) {
+  [data-afd-look~="maker"] .ad-page .maker-opening { grid-template-columns: minmax(0, 5fr) minmax(0, 7.4fr); column-gap: var(--fx-pad); margin-right: calc(-1 * var(--fx-pad)); padding-top: 0; }
+  [data-afd-look~="maker"] .ad-page .maker .maker-photo { aspect-ratio: auto; height: clamp(500px, calc(100svh - var(--header-h) - 100px), 860px); }
+  [data-afd-look~="maker"] .ad-page .maker .maker-identity { align-self: end; margin-block: var(--s-row) 62px; }
+  [data-afd-look~="maker"] .ad-page .maker .maker-stage { align-self: stretch; }
+  [data-afd-look~="maker"] .ad-page .maker .maker-arrows { right: calc(var(--fx-pad) - 12px); margin: 0; }
+  [data-afd-look~="maker"] .ad-page .maker .maker-collections { margin-top: 0; }
+}
+@media (max-width: 760px) {
+  [data-afd-look~="maker"] .ad-page .maker .maker-photo { margin-inline: calc(-1 * var(--fx-pad)); aspect-ratio: 5 / 4; }
+}
+[data-afd-look~="maker"] .ad-page main:has(> .maker) { padding-bottom: 0; }
+[data-afd-look~="maker"] .ad-page main > .shell.maker ~ .site-enquiry-band .ad-h2 { font-size: clamp(30px, 3.2vw, 56px); font-weight: 400; letter-spacing: -.045em; line-height: 1.1; }
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it
