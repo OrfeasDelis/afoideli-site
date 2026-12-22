@@ -46,6 +46,7 @@
 [data-afd-look~="titles"] .ad-page main .crumb { margin: 0; padding: 0; }
 [data-afd-look~="titles"] .ad-page main .crumb li { gap: var(--space-3); }
 [data-afd-look~="titles"] .ad-page main .crumb li + li::before { content: "/"; font-size: inherit; opacity: .7; }
+@media (min-width: 761px) { [data-afd-look~="titles"] .ad-page main .crumb .crumb-more + li::before { content: none; } }
 [data-afd-look~="titles"] .ad-page main .crumb a { min-width: 0; font-size: inherit; letter-spacing: inherit; text-decoration: none; }
 [data-afd-look~="titles"] .ad-page main .crumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
 [data-afd-look~="titles"] .ad-page main .crumb [aria-current] { color: var(--ink); font-size: inherit; letter-spacing: inherit; }
@@ -126,22 +127,6 @@
 [data-afd-look~="words"] .ad-page main :is(.td-owner a, .mb-card-brand, .ps-maker) { font-size: 11px; letter-spacing: .06em; }
 [data-afd-look~="words"] .ad-page main .ps-credit > .ps-maker:not(:first-child) { font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 
-/* stores: the two showrooms close a page in half the height: the photograph at the side of its facts. Home, whose last word
- * they are, keeps them large. */
-@media (min-width: 1051px) {
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms { padding-block: clamp(36px, 3.6vw, 64px) clamp(44px, 4.6vw, 84px); }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms-top { margin-bottom: clamp(18px, 1.8vw, 30px); }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms h2 { font-size: clamp(28px, 2.9vw, 46px); }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-stores { gap: var(--gap); }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: clamp(20px, 2vw, 36px); align-items: start; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > * { grid-column: 2; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > img { grid-area: 1 / 1 / span 7 / 2; aspect-ratio: 1.16; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store h3 { margin: 0 0 2px; font-size: clamp(1.5rem, 1.8vw, 2.25rem); line-height: 1.1; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls { display: flex; flex-wrap: wrap; gap: 0 14px; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls > span { display: none; }
-  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-hours { width: 100%; margin-top: 8px; }
-}
-
 /* pieces: a product's card shows the piece, not the margin its maker left (inc/product-look.php, afoideli_look_card()): one
  * size for every cut-out, and no box inside the box. */
 [data-afd-look~="pieces"] .ad-page :is(.pf-cut, .pf-flat) { position: relative; overflow: hidden; }
@@ -160,6 +145,36 @@
   mix-blend-mode: multiply;
 }
 [data-afd-look~="pieces"] .ad-page .pf-flat > img { width: 100%; height: 100%; padding: 6%; object-fit: contain; mix-blend-mode: multiply; filter: brightness(var(--lift)); }
+
+/* stores: the two showrooms close a page in half the height: the photograph at the side of its facts. Home, whose last word
+ * they are, keeps them large. */
+@media (min-width: 1051px) {
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms { padding-block: clamp(36px, 3.6vw, 64px) clamp(44px, 4.6vw, 84px); }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms-top { margin-bottom: clamp(18px, 1.8vw, 30px); }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms h2 { font-size: clamp(28px, 2.9vw, 46px); }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-stores { gap: var(--gap); }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: clamp(20px, 2vw, 36px); align-items: start; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > * { grid-column: 2; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > img { grid-area: 1 / 1 / span 7 / 2; aspect-ratio: 1.16; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store h3 { margin: 0 0 2px; font-size: clamp(1.5rem, 1.8vw, 2.25rem); line-height: 1.1; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls { display: flex; flex-wrap: wrap; gap: 0 14px; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls > span { display: none; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-hours { width: 100%; margin-top: 8px; }
+}
+@media (max-width: 760px) {
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms { padding-block: 34px 44px; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms h2 { font-size: 30px; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-rooms-top { margin-bottom: 16px; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 16px; align-items: start; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > * { grid-column: 2; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store > img { grid-area: 1 / 1 / span 7 / 2; height: auto; aspect-ratio: .68; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store h3 { margin: -8px 0 0; font-size: 22px; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-map { gap: 6px; font-size: 14px; line-height: 1.4; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 14px; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-calls > span { display: none; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store .fx-hours { width: 100%; }
+  [data-afd-look~="stores"] .ad-page:not(:has(main.hv)) .fx-store + .fx-store { margin-top: 26px; }
+}
 
 /* ==== The motion ==== */
 
