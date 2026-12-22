@@ -25,7 +25,9 @@ pull request approves it.
    stage shows it whole at one size, the same for every finish. A studio photograph fills the stage as far as the piece stays
    whole; a photograph in a room stands at its own shape. The stage's ground is the light paper (`--paper2`).
 3. **The collection's room closes the page,** from edge to edge, with its name and a link. On taps it replaces the fold that
-   held the same photograph. Left out where the collection has none, or none that the page does not show already.
+   held the same photograph. Left out where the collection has none, or none that the page does not show already. On a
+   sanitary product it comes from the collection's prepared card (`rooms`, version 3 of the mapping): reading the
+   collection's whole record for it broke the page's budget (`npm run test:wp`, first run of #135).
 4. **Finishes with no sample are words to choose from,** not empty circles (`docs/rules/design.md`: never a painted square).
 5. **Smaller:** facts are larger; a long name is set smaller; the request's title takes less room; a product without a
    photograph has a small placeholder.

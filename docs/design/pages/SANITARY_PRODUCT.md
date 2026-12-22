@@ -2,7 +2,8 @@
 
 ## The piece and the room (D-215)
 
-The stage frames the piece by what `npm run frames` measured of its photographs, and the collection's room closes the page:
+The stage frames the piece by what `npm run frames` measured of its photographs, and the collection's room, read from the
+collection's prepared card (`rooms`), closes the page:
 "The piece, the room and the other products (D-215)" of `PRODUCT_SHEET.md`. A piece chosen part by part keeps its frame,
 which its drawn finishes are laid over; only the ground around it changes.
 

@@ -645,6 +645,31 @@ function afoideli_lscol_set_order( array $context, string $lang, string $sub ): 
 }
 
 /**
+ * The collection's own photographs large enough to close a product's page (D-215), so that page reads no whole record
+ * for one picture: the first of its record's hero, first eight gallery pictures and card, in that order.
+ *
+ * @param array  $record The collection's record.
+ * @param string $lang   A language.
+ * @return array[] src, width, height, alt.
+ */
+function afoideli_lscol_rooms( array $record, string $lang ): array {
+	$media = is_array( $record['media'] ?? null ) ? $record['media'] : array();
+	$rooms = array();
+	foreach ( array_merge( array( $media['hero'] ?? null ), array_slice( (array) ( $media['gallery'] ?? array() ), 0, 8 ), array( $media['card'] ?? null ) ) as $picture ) {
+		if ( ! is_array( $picture ) || ! is_string( $picture['src'] ?? null ) || (int) ( $picture['width'] ?? 0 ) < 900 || (int) ( $picture['height'] ?? 0 ) < 1 ) {
+			continue;
+		}
+		$rooms[ $picture['src'] ] = $rooms[ $picture['src'] ] ?? array(
+			'src'    => $picture['src'],
+			'width'  => (int) $picture['width'],
+			'height' => (int) $picture['height'],
+			'alt'    => afoideli_listing_text( $picture['alt'] ?? '', $lang ),
+		);
+	}
+	return array_values( $rooms );
+}
+
+/**
  * A record as a card of the family in a language, or null when it is not one.
  *
  * @param string $kind    "collection" or "product".
@@ -692,6 +717,7 @@ function afoideli_lscol_project( string $kind, array $record, string $lang, arra
 				'palette' => (array) ( $entry['palette'] ?? array() ),
 				'scenes'  => $scenes,
 				'typed'   => ! empty( $entry['typed'][ $lang ] ),
+				'rooms'   => afoideli_lscol_rooms( $record, $lang ),
 			),
 			'set'    => $uid,
 			'subs'   => array( $uid ),
@@ -863,7 +889,7 @@ function afoideli_lscol_rank( array $members, string $lang, array $context, stri
 return array(
 	'family'    => 'sanitary-collection',
 	'category'  => AFOIDELI_LSCOL_CATEGORY,
-	'version'   => 2,
+	'version'   => 3,
 	'page_type' => 'collection',
 	'kinds'     => array(
 		'collection' => 'collection',

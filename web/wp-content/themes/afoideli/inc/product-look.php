@@ -105,8 +105,30 @@ function afoideli_look_room( $collection, $lang, $prefix, $shown = array() ) {
 		return null;
 	}
 	$media = is_array( $collection['media'] ?? null ) ? $collection['media'] : array();
-	$best  = null;
-	foreach ( array_merge( array( $media['hero'] ?? null ), array_slice( (array) ( $media['gallery'] ?? array() ), 0, 8 ), array( $media['card'] ?? null ) ) as $picture ) {
+	return afoideli_look_room_of(
+		array_merge( array( $media['hero'] ?? null ), array_slice( (array) ( $media['gallery'] ?? array() ), 0, 8 ), array( $media['card'] ?? null ) ),
+		(string) ( $collection['name'] ?? '' ),
+		$prefix . '/collections/' . $collection['slug'],
+		afoideli_family_brand( (string) ( $collection['brand'] ?? '' ), $prefix )['name'],
+		$lang,
+		$shown
+	);
+}
+
+/**
+ * The closing room from pictures at hand: a collection's record, or its prepared card where the page has one.
+ *
+ * @param array    $pictures ImageRefs, the first that suits is taken; one that lies wide goes before one that stands.
+ * @param string   $name     The collection's name.
+ * @param string   $path     Its page.
+ * @param string   $maker    Its maker's name.
+ * @param string   $lang     "el" or "en".
+ * @param string[] $shown    Addresses of the pictures the page shows already.
+ * @return array|null name, path, maker, picture.
+ */
+function afoideli_look_room_of( $pictures, $name, $path, $maker, $lang, $shown = array() ) {
+	$best = null;
+	foreach ( $pictures as $picture ) {
 		$picture = afoideli_family_picture( $picture, $lang );
 		if ( null === $picture || $picture['width'] < 900 || $picture['height'] < 1 || in_array( $picture['url'], $shown, true ) ) {
 			continue;
@@ -116,13 +138,10 @@ function afoideli_look_room( $collection, $lang, $prefix, $shown = array() ) {
 			$best = $picture;
 		}
 	}
-	if ( null === $best ) {
-		return null;
-	}
-	return array(
-		'name'    => (string) ( $collection['name'] ?? '' ),
-		'path'    => $prefix . '/collections/' . $collection['slug'],
-		'maker'   => afoideli_family_brand( (string) ( $collection['brand'] ?? '' ), $prefix )['name'],
+	return null === $best ? null : array(
+		'name'    => $name,
+		'path'    => $path,
+		'maker'   => $maker,
 		'picture' => $best,
 	);
 }
