@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const AFOIDELI_FINISH = 'edges titles filters footer rooms words pieces foot maker visit lost draws plus notes makers names doors room taps wide heads stores lists marks pages open lay photos hover folds';
+const AFOIDELI_FINISH = 'edges titles filters footer rooms words pieces foot draws plus makers names doors room taps wide heads marks stores lists notes maker lost visit pages open lay photos hover folds';
 
 /** The attribute of <html> the sheet and the script read. */
 function afoideli_finish_attribute() {
