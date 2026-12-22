@@ -497,9 +497,9 @@
     // A colour by itself (D-189, D-216): the sample the Moodboards index holds for it, a visual reference.
     async function colourChoice(settings) {
       const key = collection + "|c:" + choice.value;
-      const response = await fetch(settings.choices + "?" + new URLSearchParams({ lang: settings.lang || "", ids: key, v: String(settings.build ?? "") }), json);
+      const response = await fetch(openBoard.dataset.choices + "?" + new URLSearchParams({ lang: settings.lang || "", ids: key, v: String(settings.build ?? "") }), json);
       const held = response.ok ? (await response.json()).choices?.[key] : null;
-      return held ? { found: true, exact: false, choices: [held], entry: { id: collection, name, brand, href: path } } : { found: false };
+      return held ? { found: true, exact: false, choices: [held], entry: { id: collection, name, brandName: brand, href: path } } : { found: false };
     }
     openBoard.addEventListener("click", async () => {
       const settings = config();

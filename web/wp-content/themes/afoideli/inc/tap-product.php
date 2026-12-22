@@ -448,7 +448,7 @@ function afoideli_tp_siblings( $record, $lang, $prefix ) {
 	$mine  = $signature( $record );
 	$lines = array();
 	$seen  = array();
-	foreach ( afoideli_family_posts( 'afd_product', '_afd_collection', (string) $record['collection'], $lang ) as $post_id ) {
+	foreach ( afoideli_family_product_posts( $record['collection'], $lang ) as $post_id ) {
 		$uid = get_post_meta( $post_id, '_afd_uid', true );
 		if ( ! is_string( $uid ) || isset( $seen[ $uid ] ) ) {
 			continue;

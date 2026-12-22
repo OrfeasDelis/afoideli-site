@@ -1,7 +1,10 @@
-# Lock: Tile collection page
+# Lock: Collection page
 
-This family draws the page of every collection whose record has `category: tiles`, in Greek and in English. It was
-designed and built on Florim SensiTerre.
+This family draws the page of every collection of tiles and, since D-216, of every collection of natural materials,
+parquet, shading, accessories, wall panels, bathroom furniture, wellness, mirrors and radiators, in Greek and in English. It
+was designed and built on Florim SensiTerre. **What differs for the other categories** is in
+`docs/design/pages/TILE_COLLECTION.md`, "One template for every material (D-216)", which holds over what follows where they
+differ; what to collect for them is in `docs/design/collect/`. Everything below is written for tiles.
 
 | Item | Entry |
 | --- | --- |

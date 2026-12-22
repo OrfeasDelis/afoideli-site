@@ -117,7 +117,7 @@
   // A picture that changes in its frame, by its address or by another element in its place.
   const FRAMES = ".tc-sample, .tp-product, .ps-piece, .no-product, .wood-board, .wood-copy, .sh-frame, .ad-card--model .ad-media, .makers-frame";
   // A set of pictures of which one shows.
-  const SLIDES = ".s-gallery > figure, .tr-scenes > .tr-scene, .mt-study, .wood-scenes figure, .maker-stage > .maker-slide";
+  const SLIDES = ".s-gallery > figure, .maker-stage > .maker-slide";
   const last = new WeakMap();
   const picture = (frame) => frame.querySelector("img");
   function remember() {

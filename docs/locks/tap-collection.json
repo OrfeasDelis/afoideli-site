@@ -2,9 +2,9 @@
   "id": "tap-collection",
   "title": "Tap collection page",
   "state": "locked",
-  "version": 14,
+  "version": 17,
   "lockedOn": "2026-12-14",
-  "decision": "D-212",
+  "decision": "D-216",
   "specification": "docs/design/pages/TAP_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -178,8 +178,8 @@
   "pins": {
     "docs/locks/tap-collection.md": "8438107c693978af99f9494e61fde8e392453cbd3a05ad853472e279ef1713ae",
     "docs/design/pages/TAP_COLLECTION.md": "ef4d1a5995aaa77a5d25e17ea72b7d831a2bdf07e3cf10e3dd83c08d101ba09f",
-    "web/wp-content/themes/afoideli/inc/tap-collection.php": "f803606d5194135f650792f1586556f76ceaa5e2a6d9f1d38ed4bc83dc2e6e15",
-    "web/wp-content/themes/afoideli/views/tap-collection.php": "52e5e4e289acbde3a5d711109bda6a9d82d5aa83a065a1769b70ef2819c6b23e",
+    "web/wp-content/themes/afoideli/inc/tap-collection.php": "779b8fa1bac2c0dce6d3763d9298679f425f4eb4153908684ad1c4438216e9fc",
+    "web/wp-content/themes/afoideli/views/tap-collection.php": "8a804b50696237de0f214589c1e66f39e33b87a2f9fa95cc4befcb1f4adcf566",
     "web/wp-content/themes/afoideli/assets/css/tap-collection.css": "39aa7b3ef0b0edec3cd4cdd2fc23dfde80ce2575e9c79b464f0ccbe9833ef387",
     "web/wp-content/themes/afoideli/assets/js/tap-collection.js": "833708f8350ddf3adef3a9195b5403be9220327c1d64ab10c0b93ce28a0f9110"
   },
@@ -267,6 +267,24 @@
       "date": "2026-12-22",
       "decision": "D-212",
       "note": "a finish in its maker's own words, in both languages"
+    },
+    {
+      "version": 15,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "The page ends on other collections; nothing else of it changes."
+    },
+    {
+      "version": 16,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "The strip takes the maker's name from the page, not from its record (npm run test:wp: the sanitary collection's record budget)."
+    },
+    {
+      "version": 17,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "A collection's products are read together, in a few queries, and the strip stays within the page's limit."
     }
   ]
 }

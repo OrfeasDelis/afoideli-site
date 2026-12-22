@@ -37,8 +37,18 @@ function afoideli_browse_category( $category, $lang, $limit ) {
 		'furniture' => 'furniture-category',
 	);
 	$family = $families[ $category ] ?? 'catalogue-category';
-	$list   = afoideli_listing_list( $family, $lang, isset( $families[ $category ] ) ? '' : $category );
-	return null === $list ? array() : afoideli_listing_slice( afoideli_family_definition( $family ), $list, 'collection', 0, $limit );
+	// The categories of one mapping are read once, together: a page asks for several of them.
+	static $read = array();
+	$whole       = 'catalogue-category' === $family;
+	$key         = $lang . ':' . $family . ':' . ( $whole ? 96 : $limit );
+	if ( ! isset( $read[ $key ] ) ) {
+		$list         = afoideli_listing_list( $family, $lang, '' );
+		$read[ $key ] = null === $list ? array() : afoideli_listing_slice( afoideli_family_definition( $family ), $list, 'collection', 0, $whole ? 96 : $limit );
+	}
+	if ( ! $whole ) {
+		return $read[ $key ];
+	}
+	return array_slice( array_values( array_filter( $read[ $key ], static fn( $card ) => $category === $card['category'] ) ), 0, $limit );
 }
 
 /**
@@ -70,7 +80,7 @@ function afoideli_browse_products( $record, $lang ) {
 	if ( $total < 2 ) {
 		return null;
 	}
-	$cards = afoideli_browse_after( afoideli_listing_slice( $definition, $list, 'product', 0, 100 ), (string) $record['id'], AFOIDELI_BROWSE );
+	$cards = afoideli_browse_after( afoideli_listing_slice( $definition, $list, 'product', 0, 96 ), (string) $record['id'], AFOIDELI_BROWSE );
 	return array(
 		'title' => 'en' === $lang ? 'More from the collection' : 'Περισσότερα από τη συλλογή',
 		'more'  => null,
@@ -83,9 +93,10 @@ function afoideli_browse_products( $record, $lang ) {
  *
  * @param array  $record The collection.
  * @param string $lang   "el" or "en".
+ * @param array  $brand  Its maker as the page holds it: name, path.
  * @return array|null [ title, more, cards ], or null where there is no other.
  */
-function afoideli_browse_collections( $record, $lang ) {
+function afoideli_browse_collections( $record, $lang, $brand ) {
 	$definition = afoideli_family_definition( 'brand' );
 	if ( null === $definition || ! function_exists( 'afoideli_listing_list' ) ) {
 		return null;
@@ -93,9 +104,8 @@ function afoideli_browse_collections( $record, $lang ) {
 	$prefix   = 'en' === $lang ? '/en' : '';
 	$uid      = (string) $record['id'];
 	$category = (string) $record['category'];
-	$brand    = afoideli_family_brand( (string) $record['brand'], $prefix );
 	$list     = afoideli_listing_list( 'brand', $lang, (string) $record['brand'] );
-	$own      = null === $list ? array() : afoideli_listing_slice( $definition, $list, 'collection', 0, 100 );
+	$own      = null === $list ? array() : afoideli_listing_slice( $definition, $list, 'collection', 0, 96 );
 	$ready    = array();
 	$add      = static function ( $id, $name, $slug, $maker, $picture, $line ) use ( &$ready, $prefix ) {
 		$picture['url'] = afoideli_family_media( $picture['src'] );
@@ -124,7 +134,7 @@ function afoideli_browse_collections( $record, $lang ) {
 		);
 	};
 	if ( count( $ready ) < AFOIDELI_BROWSE ) {
-		foreach ( afoideli_browse_after( afoideli_browse_category( $category, $lang, 100 ), $uid, 100 ) as $card ) {
+		foreach ( afoideli_browse_after( afoideli_browse_category( $category, $lang, 96 ), $uid, 96 ) as $card ) {
 			if ( count( $ready ) >= AFOIDELI_BROWSE ) {
 				break;
 			}

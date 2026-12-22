@@ -2,9 +2,9 @@
   "id": "tap-product",
   "title": "Tap product page",
   "state": "locked",
-  "version": 13,
+  "version": 15,
   "lockedOn": "2026-12-15",
-  "decision": "D-215",
+  "decision": "D-216",
   "specification": "docs/design/pages/TAP_PRODUCT.md",
   "records": {
     "type": "product",
@@ -154,8 +154,8 @@
   "pins": {
     "docs/locks/tap-product.md": "be3ce36d5da71d8fd892eeaec1d361b059e64d62eb1078b14b001f80e260d8e6",
     "docs/design/pages/TAP_PRODUCT.md": "8a62363ac26ccb954b511f715046b1b610cc7e5bb7270d7220e1417cd40520ac",
-    "web/wp-content/themes/afoideli/inc/tap-product.php": "016d2ac8922372a1baf2c92034206c0ff335ac1c99164a4e747605ec762c72db",
-    "web/wp-content/themes/afoideli/views/tap-product.php": "1d0bd2f0e0ad74c2807e1bdb1c52a30ad3699d1546a82485a2fada7b045b2de9",
+    "web/wp-content/themes/afoideli/inc/tap-product.php": "781f4745fd8c25fe14d2fcfc26332be8b67485fe958a7c630db72c9bf585ace4",
+    "web/wp-content/themes/afoideli/views/tap-product.php": "81b9b9f95848c2acfdbb6a1f67be0efbaee4d89a0dcf9418acc6f5d45614d003",
     "web/wp-content/themes/afoideli/assets/css/tap-product.css": "70267a14c910b35565572dcb16e69cb5f622c81db3a4f5dde1a1df12c0845e52",
     "web/wp-content/themes/afoideli/assets/js/tap-product.js": "03302d5dfaa0e09b84ac128816f2812a19fe6ff5e8e71df58965d8797a2b3200"
   },
@@ -237,6 +237,18 @@
       "date": "2026-12-22",
       "decision": "D-215",
       "note": "the piece fills its stage and the collection's room closes the page, for the owner's review"
+    },
+    {
+      "version": 14,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "The page ends on the others of its collection."
+    },
+    {
+      "version": 15,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "A collection's products are read together, in a few queries, and the strip stays within the page's limit."
     }
   ]
 }

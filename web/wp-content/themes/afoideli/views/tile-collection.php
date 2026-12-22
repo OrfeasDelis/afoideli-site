@@ -278,7 +278,7 @@ if ( null !== $afoideli_tc_r ) :
 				</a></div>
 		<?php if ( $afoideli_tc_r['board'] ) : ?>
 				<div class="board-action" hidden>
-					<button type="button" class="board-open" aria-haspopup="dialog"><?php echo $afoideli_tc_icons['layers']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php echo esc_html( $afoideli_tc_l['board_add'] ); ?></button>
+					<button type="button" class="board-open" aria-haspopup="dialog"<?php echo $afoideli_tc_r['by_colour'] ? ' data-choices="' . esc_url( rest_url( 'afd/v1/moodboards/choices' ) ) . '"' : ''; ?>><?php echo $afoideli_tc_icons['layers']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php echo esc_html( $afoideli_tc_l['board_add'] ); ?></button>
 				</div>
 		<?php endif; ?>
 	<?php else : ?>

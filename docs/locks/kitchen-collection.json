@@ -2,9 +2,9 @@
   "id": "kitchen-collection",
   "title": "Kitchen collection page",
   "state": "locked",
-  "version": 1,
+  "version": 3,
   "lockedOn": "2026-12-21",
-  "decision": "D-205",
+  "decision": "D-216",
   "specification": "docs/design/pages/KITCHEN_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -160,8 +160,8 @@
     "docs/locks/kitchen-collection.md": "6476501b7601d9fde2e1216910a5de8c0bfa43d1c493b0163152629c7f6eaadc",
     "docs/design/pages/KITCHEN_COLLECTION.md": "a658d639741fe68b37b462ec6fcf83856a168def5205f1877e470820e5a45eb0",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/kitchen-collection.php": "68c7cadf4add5e467b161f5f51e7e6b1c24ecdd5a53403697387d66bc7f24f53",
-    "web/wp-content/themes/afoideli/inc/kitchen-collection.php": "d1b0b0df9d61e3c7c9c1dbe6f50166353fc5abc7baf2ac30c084969e0ab953d5",
-    "web/wp-content/themes/afoideli/views/kitchen-collection.php": "fd04a0c897fb4a042d7dc9b3924d128ddb1c16fbec4100b92e2789aa55dafe87",
+    "web/wp-content/themes/afoideli/inc/kitchen-collection.php": "54bd86fecd16b77dd5ab30dc4aaee338e28b431b033aaa454cc858fc79e4442f",
+    "web/wp-content/themes/afoideli/views/kitchen-collection.php": "eb8305e6d2efe935b48d232824a7235e2c22dafd820bd323e1a62ae4b6bf5a47",
     "web/wp-content/themes/afoideli/assets/css/kitchen-collection.css": "e4e0f1a5f5a6c14e59e2e1a66a9858744e44b001d87a7557a4591bdf2b6f9dd2",
     "web/wp-content/themes/afoideli/assets/js/kitchen-collection.js": "95d69de8295e9b07029f70649e6558698b3b5402e2d30a281b3ff8e5645dbc25"
   },
@@ -171,6 +171,18 @@
       "date": "2026-12-21",
       "decision": "D-205",
       "note": "first lock"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "The page ends on other collections; nothing else of it changes."
+    },
+    {
+      "version": 3,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "The strip takes the maker's name from the page, not from its record (npm run test:wp: the sanitary collection's record budget)."
     }
   ]
 }

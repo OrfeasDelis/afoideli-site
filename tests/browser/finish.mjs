@@ -42,7 +42,7 @@ export async function checkFinish(browser, base) {
   await page.waitForSelector(".tc-sample .mv-old", { state: "attached" });
   await page.waitForFunction(() => document.querySelector(".mv-old") === null);
   assert.equal(await page.locator(".tc-sample img").count(), 1);
-  await page.goto(base + "/collections/tubes-terre/");
+  await page.goto(base + "/collections/scavolini-poetica/");
   await page.locator(".s-counter button").nth(1).click();
   await page.waitForSelector(".s-view .mv-old", { state: "attached" });
   await page.waitForFunction(() => document.querySelector(".mv-old") === null);

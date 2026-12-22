@@ -50,6 +50,11 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
   assert.equal(await text(page, "#tone-title"), "NUREK");
   assert.match(page.url(), /\?col=nurek/);
   assert.match(await page.locator(".tc-sample img").getAttribute("src"), /nurek/i);
+  // «Add to board» places that colour, a visual reference.
+  await page.locator(".board-open").click();
+  await page.locator('.board-pair [data-board="0"]').click();
+  assert.match(await page.evaluate(() => localStorage.getItem("afoideli:moodboards:1")), /"euval-matheria\|c:nurek"/);
+  await page.locator(".board-dialog .tc-close").click();
   await page.locator(".tc-order a").click();
   await attached(page, "/collections/euval-matheria?col=nurek");
   await page.close();

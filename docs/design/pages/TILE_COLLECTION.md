@@ -1,4 +1,26 @@
-# Tile collection page
+# Collection page
+
+## One template for every material (D-216)
+
+The tile collection's page also draws the collections of natural materials, parquet, shading, accessories, wall panels,
+bathroom furniture, wellness, mirrors and radiators (`AFOIDELI_TC_CATEGORIES`). Order, frames and behaviour are the same.
+**Tiles are unchanged but for the last row.** What the others differ in comes from the record:
+
+| Part | Elsewhere than tiles |
+| --- | --- |
+| The opening | `summary`; `intro` where there is no colour to choose. A colour's `still` and `setting` join the photographs |
+| The colours | The heading is the maker's word for them (`colours[].group`: «Υαλώματα», «Υλικά»). The code and the few words of a colour (`note`, `desc`) stand under the samples. The page opens on the colour its first photograph's caption names |
+| No code printed by the maker | The colour itself is what a sample request names: `?col=<id>`. It is not saved to the list, which holds exact articles |
+| Parquet | The grades are the surfaces, «Διαλογή ξύλου»; the laying patterns are the sizes. The strip of grain is laid whole, in courses |
+| Finishes without samples | Not a palette: a fold «Φινιρίσματα (n)» lists the names |
+| Add to board | Natural materials and parquet, whose colours the Moodboards index holds |
+| Products | «Προϊόντα», from the listing tables; no record is read. One without a photograph keeps its frame |
+| Technical data and files | The short facts the opening does not already say, the tests, the packing, the files (two columns from five) |
+| Related | Every collection, tiles too: `CATALOGUE_CATEGORY.md`, "Related items" |
+
+**Not carried over from the former pages:** comparing two colours of a natural material; the slabs, which had no file; the
+photograph of a sunbreak's colour in a room beside it; a radiator's bodies side by side and its table of codes, which are on
+each product's page.
 
 ## Compacting (D-211)
 

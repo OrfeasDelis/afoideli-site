@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 11,
+  "version": 12,
   "lockedOn": "2026-12-14",
-  "decision": "D-215",
+  "decision": "D-216",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -134,11 +134,11 @@
   "pins": {
     "docs/locks/product-sheet.md": "c01fc111850b179ccb8c005fbd3ee168fca1ccfce4fb1ff34afb09a341507435",
     "docs/design/pages/PRODUCT_SHEET.md": "7ec1523de865c197f4019f283fc3d5aa28dc2b6f5d6165e01f6cb389d13d1fbd",
-    "web/wp-content/themes/afoideli/inc/product-sheet.php": "41dff1eea4164fd365c52f0be60a1d146cc0dfb86680da4ce991163dd4855f33",
+    "web/wp-content/themes/afoideli/inc/product-sheet.php": "00b4198a4e2698334e69f31189d61458089a0c7d9b02dce0a0bc98fda07dde18",
     "web/wp-content/themes/afoideli/inc/product-look.php": "45e77acebd9ba72d8913bc848210d869f26dd4567541d59e1be6542321bf0ab3",
-    "web/wp-content/themes/afoideli/views/product-sheet.php": "543bc711329c133d6cd1ae71dcd47badb17f7f270f486dc417f6643be7cc5fd5",
+    "web/wp-content/themes/afoideli/views/product-sheet.php": "c1b5af665bcc3b2b8e9ae27983113a50cfe84f4184b9b5d956796fe2927e95d4",
     "web/wp-content/themes/afoideli/assets/css/product-sheet.css": "971b587e8f29ffb1be5ee839c89cc96286a6fa612c8f8856b54a5f2b8e871906",
-    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "4349cc03d6a8a146231d930545dea7289f76fc7edc3d0024ef65518574504115"
+    "web/wp-content/themes/afoideli/assets/js/product-sheet.js": "4c57d4b04a8cc9936bf0eff7f5d3f1142fade6e278fcd38ba4f7a6d2128246e0"
   },
   "history": [
     {
@@ -206,6 +206,12 @@
       "date": "2026-12-22",
       "decision": "D-215",
       "note": "The closing room's picture is chosen by one function, from the record or from the collection's prepared card."
+    },
+    {
+      "version": 12,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "The page ends on the others of its collection; a finish without a maker's code is named by its id (?fin=)."
     }
   ]
 }

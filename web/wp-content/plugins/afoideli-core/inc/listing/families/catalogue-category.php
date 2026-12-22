@@ -169,6 +169,7 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 				'slug'     => $record['slug'],
 				'name'     => $name,
 				'brand'    => $brand,
+				'category' => $category,
 				'summary'  => afoideli_listing_text( $record['summary'] ?? '', $lang ),
 				'picture'  => $picture,
 				'products' => (int) ( $context['collections'][ $record['id'] ]['products'][ $lang ] ?? 0 ),
