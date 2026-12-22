@@ -52,6 +52,14 @@ function afoideli_look_stage( $picture, $others = array() ) {
 		);
 	}
 	if ( 's' === $frame[0] ) {
+		$card = $frame[4] > 860 ? afoideli_look_card( $picture ) : $plain;
+		if ( '' !== $card['style'] ) {
+			// A drawing to its picture's edges, on one light ground: whole, with the stage's ground around it (D-218).
+			return array(
+				'class' => ' is-studio is-flat',
+				'style' => '--ra:' . round( $ratio, 4 ) . ';' . $card['style'],
+			);
+		}
 		return array(
 			'class' => ' is-studio',
 			'style' => '--ra:' . round( $ratio, 4 ) . ';--wall:' . $frame[1] . ';--floor:' . $frame[2] . ';--bx:' . $frame[3] / 1000 . ';--bw:' . max( .1, $frame[4] / 1000 ),
