@@ -242,6 +242,12 @@
 [data-afd-look~="lost"] .ad-page:is(.error404 *) main .ad-btnrow .ad-btn { padding-inline: 22px; justify-content: center; }
 [data-afd-look~="lost"] .ad-page:is(.error404 *) main .ad-btnrow .ad-btn--secondary { border: 1px solid var(--ink); }
 
+/* marks: on Home the two marks with light parts inside keep them; the company's words are set as text */
+[data-afd-look~="marks"] .ad-page .hv-marks img:is([src*="scavolini"], [src*="florim"]) { filter: grayscale(1) contrast(1.9); }
+[data-afd-look~="marks"] .ad-page .hv-company :is(h2, .hv-statement) { font-weight: 400; }
+[data-afd-look~="marks"] .ad-page .hv-company dd { font-size: 15px; letter-spacing: 0; text-transform: none; }
+[data-afd-look~="marks"] .ad-page .hv-company .hv-kicker { font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted-on-ink); }
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it
