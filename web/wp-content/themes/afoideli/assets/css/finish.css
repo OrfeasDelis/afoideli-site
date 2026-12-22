@@ -248,6 +248,24 @@
 [data-afd-look~="marks"] .ad-page .hv-company dd { font-size: 15px; letter-spacing: 0; text-transform: none; }
 [data-afd-look~="marks"] .ad-page .hv-company .hv-kicker { font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted-on-ink); }
 
+/* heads: the three category pages with two lists open at the height of the others, and their lists are words under the name */
+[data-afd-look~="heads"] .ad-page main > :is(.tcat, .tiles.sanitary) { padding-top: 0; margin-top: 0; }
+[data-afd-look~="heads"] .ad-page main > :is(.tcat, .tiles.sanitary) > :is(.tcat-intro, .tiles-head) { margin-top: 0; padding-top: 0; }
+[data-afd-look~="heads"] .ad-page main :is(.tcat-uses button, .sanitary .tiles-looks a) { font-size: clamp(16px, 1.4vw, 24px); letter-spacing: -.025em; }
+[data-afd-look~="heads"] .ad-page main .tcat-uses { gap: 0 clamp(18px, 2.3vw, 40px); }
+[data-afd-look~="heads"] .ad-page main .sanitary .tiles-looks { gap: 0 clamp(18px, 2.3vw, 40px); }
+[data-afd-look~="heads"] .ad-page main :is(.tcat-views, .tiles-tabs) button { font-size: clamp(17px, 1.5vw, 26px); font-weight: 400; letter-spacing: -.025em; }
+[data-afd-look~="heads"] .ad-page main :is(.tcat-views, .tiles-tabs) button > :is(svg, .ad-icon, i) { display: none; }
+[data-afd-look~="heads"] .ad-page main :is(.tcat-views, .tiles-tabs) button::before { display: none; }
+[data-afd-look~="heads"] .ad-page main .td-trail a { text-decoration: none; }
+[data-afd-look~="heads"] .ad-page main .td-trail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+[data-afd-look~="heads"] .ad-page main .ad-card--collection .ad-card__media { margin-top: 0; padding-top: 0; }
+[data-afd-look~="heads"] .ad-page main .sanitary .ad-grid--collections > .ad-card, [data-afd-look~="heads"] .ad-page main .tcat .ad-grid--collections > .ad-card { padding-top: 0; border-top: 0; }
+@media (min-width: 761px) {
+  [data-afd-look~="heads"] .ad-page main .tcat .listing-quick.tcat-quick, [data-afd-look~="heads"] .ad-page main .sanitary .filter-extra { display: flex; justify-content: flex-start; }
+  [data-afd-look~="heads"] .ad-page main .tcat .listing-quick.tcat-quick > button, [data-afd-look~="heads"] .ad-page main .sanitary .filter-extra > .inline-group > .facet-toggle { flex: none; width: clamp(200px, 19vw, 320px); }
+}
+
 /* ==== The motion ==== */
 
 /* Every page takes part in the move from page to page (the one line in its head, inc/finish.php); under reduced motion it
