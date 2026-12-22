@@ -476,3 +476,61 @@
 @media (min-width: 761px) and (max-width: 1050px) {
   .ad-page .ps-sheet { align-items: start; }
 }
+
+/* ------------------------------------------------------------------------------------------------------------------
+   6. One collection template for every material (D-216), and what to look at next on every page.
+   ------------------------------------------------------------------------------------------------------------------ */
+
+/* The record's short facts, and the words of a colour. */
+.tc .tc-notes { list-style: none; margin: 0; padding: 0; border-top: var(--ed-line); font-size: 15px; line-height: 1.5; }
+.tc .tc-notes li { padding: 13px 0; border-bottom: var(--ed-line); }
+.tc .tc-notes + * { border-top: 0; }
+.tc .tc-about { margin: var(--space-4) 0 0; min-height: 1.5em; font-size: 15px; line-height: 1.5; color: var(--color-text-secondary); }
+
+/* A plank's sample is one long strip of grain: it is laid whole, course under course, never a corner of it enlarged. */
+.ad-page .tc-range[data-strip] .specimen { background: var(--strip) 0 0 / 100% auto repeat-y; }
+.ad-page .tc-range[data-strip] .tc-sample { background: none; }
+.ad-page .tc-range[data-strip] .tc-sample img { opacity: 0; }
+
+/* Finishes the maker only names. */
+.tc .tc-namelist { list-style: none; margin: 0; padding: var(--space-4) 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px var(--space-6); font-size: 15px; line-height: 1.5; }
+
+/* Many files stand in two columns. */
+@media (min-width: 1051px) {
+  .tc .ad-downloads.tc-many { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+}
+
+/* What to look at next: one row of cards, a rail on a phone. */
+/* A maker's colours without codes: the choice, then the request, beside the picture. */
+.ad-page .tc-range.is-ready .by-colour .tc-data { align-content: start; }
+.ad-page .by-colour .tc-order { border-top: 0; padding-top: 0; }
+
+.br { padding: 0 var(--ed-pad); margin: clamp(64px, 6.6vw, 124px) 0 clamp(56px, 5.4vw, 104px); }
+.br-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-6); margin-bottom: clamp(18px, 1.7vw, 30px); }
+.ad-page .br h2 { margin: 0; font-size: var(--ed-head); font-weight: var(--weight-regular); letter-spacing: -.045em; line-height: 1.1; }
+.ad-page .br-more { flex: none; display: inline-flex; align-items: center; min-height: var(--size-touch); color: inherit; font-size: 15px; font-weight: var(--weight-medium); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.br-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.25vw, 22px); }
+.br .td-card { position: relative; min-width: 0; overflow-wrap: anywhere; }
+.br .td-picture { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--card-media-bg); }
+.br .td-picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.br .td-contain img { object-fit: contain; padding: 9%; mix-blend-mode: multiply; }
+.br .td-picture .ad-media__msg { position: absolute; inset: 0; display: grid; place-items: center; }
+.br .td-picture .ad-media__msg[hidden] { display: none; }
+.br .td-owner { margin-top: 14px; color: var(--color-text-secondary); }
+.ad-page .br .td-owner a { position: relative; z-index: 1; color: inherit; text-decoration: none; }
+.ad-page .br h3 { margin: 4px 0 0; font-size: clamp(17px, 1.35vw, 24px); font-weight: var(--weight-regular); letter-spacing: -.02em; line-height: 1.25; }
+.ad-page .br h3 a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); color: inherit; text-decoration: none; }
+.br h3 a::after { content: ""; position: absolute; inset: 0; }
+.br h3 a:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 2px; }
+.br h3 svg { flex: none; width: 16px; height: 16px; }
+.ad-page .br .td-line { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--color-text-secondary); }
+@media (hover: hover) {
+  .ad-page .br h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+}
+@media (max-width: 760px) {
+  .br-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--ed-pad)); padding-inline: var(--ed-pad); scroll-padding-inline: var(--ed-pad); }
+  .br-row::-webkit-scrollbar { display: none; }
+  .br .td-card { flex: 0 0 62vw; scroll-snap-align: start; }
+}
+.ad-page :is(.ps-wrap, .tp-wrap) > .br { padding: 0; }
+.ad-page .br + .pl-room { margin-top: 0; }

@@ -352,6 +352,7 @@ endforeach;
 	</details>
 <?php endif; ?>
 
+<?php echo afoideli_browse_html( $afoideli_tpr_m['siblings'], $afoideli_tpr_lang ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 <?php echo afoideli_look_room_html( $afoideli_tpr_m['closing'], $afoideli_tpr_lang ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 
 <?php if ( null !== $afoideli_tpr_pic || null !== $afoideli_tpr_general || array() !== array_filter( array_column( $afoideli_tpr_fin, 'photo' ) ) ) : ?>

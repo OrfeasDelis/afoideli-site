@@ -1,15 +1,24 @@
 {
   "id": "tile-collection",
-  "title": "Tile collection page",
+  "title": "Collection page",
   "state": "locked",
-  "version": 17,
+  "version": 20,
   "lockedOn": "2026-12-13",
-  "decision": "D-211",
+  "decision": "D-216",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
     "categories": [
-      "tiles"
+      "tiles",
+      "natural-materials",
+      "parquet",
+      "shading",
+      "accessories",
+      "wall-panels",
+      "furniture",
+      "wellness",
+      "mirrors",
+      "radiators"
     ]
   },
   "layout": {
@@ -123,6 +132,24 @@
     "downloads[].source",
     "downloads[].status",
     "downloads[].file",
+    "intro.el",
+    "intro.en",
+    "colours[].note",
+    "colours[].desc",
+    "colours[].group",
+    "colours[].still.src",
+    "colours[].still.width",
+    "colours[].still.height",
+    "colours[].setting.src",
+    "colours[].setting.width",
+    "colours[].setting.height",
+    "grades[].id",
+    "grades[].name",
+    "formats.*[].grade",
+    "packing.columns[].key",
+    "packing.columns[].label.el",
+    "packing.columns[].label.en",
+    "packing.rows[].cells.*",
     "enquiry.types[]",
     "flags[]",
     "seo.title.el",
@@ -215,8 +242,9 @@
       "the page links with the question about the collection",
       "the facts and the downloads",
       "the range: every colour, surface and size of the record, with its codes, the address's selection chosen",
-      "every product of the collection as a card, each read from its record",
+      "every product of the collection as a card: a tile's read from its record, another category's from the listing tables",
       "the board dialog, closed",
+      "up to four other collections, from the listing tables",
       "the request band"
     ],
     "onDemand": [
@@ -230,17 +258,19 @@
       "tests/browser/selection-flow.mjs",
       "tests/wp/suites/tile-collection.mjs",
       "tests/browser/moodboards-add.mjs",
-      "tests/browser/tile-configurator.mjs"
+      "tests/browser/tile-configurator.mjs",
+      "tests/wp/suites/catalogue-category.mjs",
+      "tests/browser/one-template.mjs"
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "03e89ee3a03081782a5cc775294739ebfc67eaa00950456c64f8c89f82d4be12",
-    "docs/design/pages/TILE_COLLECTION.md": "a4371c643c0e3e48a31e6ae3d14b91782508c196daa634ffdd2f0dd700564af7",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "3e75931c6d8e9848af0ced784aa1ac9c3646a56e9eeae0828ee0796e098a18e7",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "476aa6ea24b4fa813a10b7a7b212d44605825cfe55795dc655fc567625189947",
+    "docs/locks/tile-collection.md": "03a3254cebb6a103984a9979bb8333afb432abf9bfac71d8676e153a5238c659",
+    "docs/design/pages/TILE_COLLECTION.md": "adc8610d64ecc00e20d8d45319dcf98c49382c1490b5cc67daa2e85201602d4b",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "077462f9c7a4ba2e39a0a38c857e457198e707b1b5a5d1f8e9f406d1faad954e",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "7adeb3294881e388b36256bac5de8d44b2087b6008451cf7404e87c65a78e837",
     "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "ffbe42ce9abee73680b121b0ee14a6b9a506b810b71435cc5939a4efc0613bdd",
-    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "984031e6eb272956711c4fb0c640d97e181ec4798fdaeeb39ee9bc9a85c5e059",
-    "web/wp-content/themes/afoideli/inc/family.php": "9921108b9faf74420d0d04c89cc84d94ccd9203f9cea6196037b86253e9c1fbc",
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "6276feca4edc0af0fb656a6cb29c0d1f28e79553e2a2262094504584e6bf65f0",
+    "web/wp-content/themes/afoideli/inc/family.php": "56d55199c6313a399c5d03d2f14cc0b111aa841295023f06e991bc6cb47a67d1",
     "web/wp-content/themes/afoideli/inc/pictures.php": "4eae4e219d28e3907058543117bfc932a22cdf54a7604bb1b274c8a317501354",
     "web/wp-content/themes/afoideli/inc/pictures.json": "2e3164f9a87e158c5fff88cfcc1e23c347d854494759802761d6519ab9f49203"
   },
@@ -346,6 +376,24 @@
       "date": "2026-12-22",
       "decision": "D-211",
       "note": "choices lead beside one fixed picture, codes under a fold"
+    },
+    {
+      "version": 18,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "It draws nine more categories (AFOIDELI_TC_CATEGORIES), a colour alone can be opened and asked for, and the page ends on other collections. A tile collection is unchanged but for that strip."
+    },
+    {
+      "version": 19,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "The strip takes the maker's name from the page, not from its record (npm run test:wp: the sanitary collection's record budget)."
+    },
+    {
+      "version": 20,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "A collection's products are read together, in a few queries, and the strip stays within the page's limit."
     }
   ]
 }

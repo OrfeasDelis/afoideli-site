@@ -9,6 +9,43 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-217 · 2026-12-22 · Natural materials and parquet go supplier, collection, colours
+
+**Decided by the owner.** On #136: "All is ok. Have in mind that also natural materials work like supplier->collection->
+colors. Parquets as well: supplier->collection-> colors." His "All is ok" also approves the look of D-216.
+
+1. **What it means for the records.** In these two categories a colour is a colour of its collection (`colours[]`), never a
+   product record of its own. The published records already stand so (Euval Matheria, Original Parquet Impregnati).
+2. **What it means for the pages.** The category shows the collections with their supplier, then the colours; a colour opens its
+   collection on it. Where several collections have colours, the colours stand under their collection, and the collections of
+   one supplier together (up to 12 colours each, then «Όλα τα χρώματα»). Before, they would have run into one list. With one collection, as
+   both categories have today, the page is as he approved it.
+3. The same grouping serves any other category with few products whose collections have colours.
+
+## D-216 · 2026-12-22 · One collection template, one category page, and what to look at next
+
+**Asked by the owner; the look is awaiting him.** On #135 he wrote: "I love it. Keep the changes. But also natural materials and
+parquet and sunbreaks and accessories need to share the same layout as tiles. I dont mind it, i want to emphasize in the
+collections and product browsability. Make visuals look nice and user experience editorial yet straightforward. All should
+share a similar template if not the entirely same." Merging the pull request approves it.
+
+1. **One collection template.** The tile collection's page draws nine more categories: the four he names, and wall panels,
+   furniture, wellness, mirrors and radiators, by "All should share a similar template". **This replaces D-202, D-203, D-204 and
+   D-206**: the four templates and their locks are removed, and what to collect moved unchanged to `docs/design/collect/`.
+   Taps, sanitary ware and kitchens keep theirs: their products are chosen by finish, by installation and by composition,
+   and their pages already open and end in the same way.
+2. **One category page.** Nine categories had the pack's page: a photograph, a name and a line. `catalogue-category` lists their
+   collections and, on the same page, all their products with filters; where a maker sells no separate product, the
+   colours. One mapping holds them all, each category a list of it (page type `list`, category `all`).
+3. **What to look at next.** A product ends on the others of its collection, a collection on the maker's others, and one that is
+   alone on collections of the categories that stand beside it.
+4. **Names before codes.** An accessory or a tap whose maker names it only by a code leads with its type on a card.
+5. **A finish without a maker's code is named in a request** (`?fin=<id>` on the product sheet), as the former shading page did.
+6. **A collection's products are read together** (`afoideli_records_ready()`): the taps' page asked the database once for each
+   tap, and had no room for the strip. Fantini Nostromo: 102 queries before, 26 with the strip.
+7. **What is lost, for him to say:** the comparison of two terrazzo colours; the rest is listed in
+   `docs/design/pages/TILE_COLLECTION.md`, "Not carried over".
+
 ## D-215 · 2026-12-22 · Product pages: the piece fills its stage, every product has a page, a room closes it
 
 **Asked by the owner; the look is awaiting him.** After merging D-214 he wrote: "Can you make product pages look visually

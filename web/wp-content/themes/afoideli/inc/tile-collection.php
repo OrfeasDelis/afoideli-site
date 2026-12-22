@@ -1,7 +1,9 @@
 <?php
 /**
- * The tile collection page family (docs/design/pages/TILE_COLLECTION.md): every collection whose record has
- * `category: tiles`, drawn from its record at /collections/<slug>/ and /en/collections/<slug>/.
+ * The collection page family (docs/design/pages/TILE_COLLECTION.md): every collection of tiles and, since D-216, of
+ * the other categories of AFOIDELI_TC_CATEGORIES, drawn from its record at /collections/<slug>/ and
+ * /en/collections/<slug>/. One template: a material has its colours beside one large picture, whatever it is made of,
+ * then its products, its documents and the collections to look at next.
  *
  * How it joins the theme (D-030): the router asks afoideli_tc_route() before it looks in the pack. When the plugin holds
  * a published tile collection at that address, this file builds a page record of the same shape as a page of the pack
@@ -24,6 +26,9 @@ defined( 'ABSPATH' ) || exit;
 
 /** The family's name, as the page record carries it. */
 const AFOIDELI_TC_FAMILY = 'tile-collection';
+
+/** The categories whose collections this template draws (D-216). The others have a template of their own. */
+const AFOIDELI_TC_CATEGORIES = array( 'tiles', 'natural-materials', 'parquet', 'shading', 'accessories', 'wall-panels', 'furniture', 'wellness', 'mirrors', 'radiators' );
 
 /**
  * The family's interface words, from the specification's "Labels" table. Content never comes from here.
@@ -159,7 +164,86 @@ function afoideli_tc_labels( $lang ) {
 	return 'en' === $lang ? $en : $el;
 }
 
+/**
+ * The words a category other than tiles says differently (D-216).
+ *
+ * @param array  $labels afoideli_tc_labels().
+ * @param array  $record The collection's record.
+ * @param string $lang   "el" or "en".
+ * @return array
+ */
+function afoideli_tc_words( $labels, $record, $lang ) {
+	if ( 'tiles' === ( $record['category'] ?? null ) ) {
+		return $labels;
+	}
+	$english = 'en' === $lang;
+	$labels  = array_merge(
+		$labels,
+		$english
+			? array( 'products' => 'Products', 'nav_products' => 'Products', 'invalid' => 'We couldn’t find the linked choice. The original selection is shown.' )
+			: array( 'products' => 'Προϊόντα', 'nav_products' => 'Προϊόντα' )
+	);
+	// The maker's own word for the choices: «Υαλώματα», «Υλικά».
+	$group = afoideli_family_text( $record['colours'][0]['group'] ?? '', $lang );
+	if ( '' !== $group && ! in_array( $group, array( 'Χρώματα', 'Colours' ), true ) ) {
+		$labels['colour']      = $group;
+		$labels['range_plain'] = $group;
+	}
+	if ( 'parquet' === $record['category'] ) {
+		$labels = array_merge(
+			$labels,
+			$english
+				? array( 'surface' => 'Wood grade', 'size' => 'Laying pattern', 'sizes' => 'All patterns, sizes and codes', 'all_sizes' => 'All patterns' )
+				: array( 'surface' => 'Διαλογή ξύλου', 'size' => 'Σχέδιο τοποθέτησης', 'sizes' => 'Όλα τα σχέδια, οι διαστάσεις και οι κωδικοί', 'all_sizes' => 'Όλα τα σχέδια' )
+		);
+	}
+	return $labels;
+}
+
 // ------------------------------------------------------------------------------------------------- reading the record
+
+/**
+ * A record in the shape the range is read from (D-216). A tile's is as it stands. Elsewhere: a parquet's grades are its
+ * surfaces, each with its own rows, and a row's printed name before the colon is its short name; rows for which the
+ * maker prints no code are left out, since they are one size and not a choice.
+ *
+ * @param array  $record A collection record.
+ * @param string $lang   "el" or "en".
+ * @return array
+ */
+function afoideli_tc_adapt( $record, $lang ) {
+	if ( 'tiles' === ( $record['category'] ?? null ) ) {
+		return $record;
+	}
+	$grades  = array_filter( is_array( $record['grades'] ?? null ) ? $record['grades'] : array(), 'is_array' );
+	$formats = array();
+	foreach ( is_array( $record['formats'] ?? null ) ? $record['formats'] : array() as $surface => $rows ) {
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			if ( ! is_array( $row ) || ! is_array( $row['codes'] ?? null ) || array() === array_filter( $row['codes'] ) ) {
+				continue;
+			}
+			$row['key']    = afoideli_family_text( $row['format'] ?? '', 'en' );
+			$row['format'] = afoideli_family_text( $row['format'] ?? '', $lang );
+			$row['short']  = preg_match( '/^([^:]{2,40}):\s/u', $row['format'], $match ) ? $match[1] : '';
+			$formats[ array() !== $grades && is_string( $row['grade'] ?? null ) ? $row['grade'] : $surface ][] = $row;
+		}
+	}
+	$record['formats'] = $formats;
+	if ( array() !== $grades ) {
+		$record['surfaces'] = $grades;
+	}
+	return $record;
+}
+
+/**
+ * What a row's size is called where one line names the choice: its short name, else the printed format.
+ *
+ * @param array $row A row of afoideli_tc_range().
+ * @return string
+ */
+function afoideli_tc_row_size( $row ) {
+	return '' !== ( $row['short'] ?? '' ) ? $row['short'] : $row['format'];
+}
 
 // ------------------------------------------------------------------------------------------------- the route
 
@@ -188,13 +272,13 @@ function afoideli_tc_find( $slug ) {
 }
 
 /**
- * Whether a collection record is drawn by this family: its `category` is `tiles`.
+ * Whether a collection record is drawn by this family.
  *
  * @param array $record A collection record.
  * @return bool
  */
 function afoideli_tc_is_family( $record ) {
-	return 'tiles' === ( $record['category'] ?? null );
+	return in_array( $record['category'] ?? null, AFOIDELI_TC_CATEGORIES, true );
 }
 
 afoideli_family_register(
@@ -253,7 +337,8 @@ function afoideli_tc_query() {
  * @return array
  */
 function afoideli_tc_model( $record, $lang, $langs, $query ) {
-	$labels    = afoideli_tc_labels( $lang );
+	$labels    = afoideli_tc_words( afoideli_tc_labels( $lang ), $record, $lang );
+	$tiles     = 'tiles' === $record['category'];
 	$name      = (string) $record['name'];
 	$id        = (string) $record['id'];
 	$prefix    = 'en' === $lang ? '/en' : '';
@@ -274,16 +359,44 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 		'crumbs'    => afoideli_tc_crumbs( $record, $lang, $prefix ),
 		'gallery'   => afoideli_tc_gallery( $record, $lang ),
 		'request'   => in_array( 'samples', (array) ( $record['enquiry']['types'] ?? array() ), true ) ? 'samples' : 'info',
-		'products'  => afoideli_tc_products( $record, $lang, $prefix ),
+		'products'  => $tiles ? afoideli_tc_products( $record, $lang, $prefix ) : afoideli_tc_listed_products( $record, $lang, $prefix ),
 		'technical' => is_array( $record['technical'] ?? null ) && array() !== ( $record['technical']['rows'] ?? array() ) ? $record['technical'] : null,
 		'downloads' => array_values( array_filter( (array) ( $record['downloads'] ?? array() ), 'is_array' ) ),
 	);
 
 	$model['range'] = afoideli_tc_range( $record, $lang, $model['gallery'], $query );
 	$model['facts'] = afoideli_tc_facts( $record, $lang, null !== $model['range'] && array() !== $model['range']['tables'] );
+	$model['tiles'] = $tiles;
+	// Elsewhere than tiles: the record's own short facts, the names of finishes whose maker gives no sample, and the
+	// maker's packing. A page with nothing to choose opens with the longer introduction.
+	$model['notes']   = array();
+	$model['names']   = array();
+	$model['packing'] = null;
+	if ( ! $tiles ) {
+		foreach ( is_array( $record['facts'] ?? null ) ? $record['facts'] : array() as $fact ) {
+			$fact = afoideli_family_text( $fact, $lang );
+			// A count of what the page shows, or a word its introduction says already, is not said twice.
+			$told = afoideli_family_text( $record['summary'] ?? '', $lang ) . ' ' . afoideli_family_text( $record['intro'] ?? '', $lang );
+			if ( '' !== $fact && 1 !== preg_match( '/^[0-9]+ /', $fact ) && false === mb_stripos( $told, $fact, 0, 'UTF-8' ) ) {
+				$model['notes'][] = $fact;
+			}
+		}
+		$model['packing'] = is_array( $record['packing'] ?? null ) && array() !== ( $record['packing']['rows'] ?? array() ) ? $record['packing'] : null;
+		if ( null === $model['range'] ) {
+			$intro            = afoideli_family_text( $record['intro'] ?? '', $lang );
+			$model['summary'] = '' !== $intro ? $intro : $model['summary'];
+			foreach ( is_array( $record['colours'] ?? null ) ? $record['colours'] : array() as $colour ) {
+				$word = is_array( $colour ) && 'unavailable' !== ( $colour['status'] ?? '' ) ? afoideli_family_text( $colour['name'] ?? '', $lang ) : '';
+				if ( '' !== $word ) {
+					$model['names'][] = $word;
+				}
+			}
+		}
+	}
+	$model['related'] = afoideli_browse_collections( $record, $lang, $model['brand'] );
 
 	$selection               = null !== $model['range'] ? $model['range']['selection'] : null;
-	$model['selection_query'] = null !== $selection && $selection['from_query'] ? $selection['query'] : '';
+	$model['selection_query'] = null !== $selection && $selection['from_query'] ? $selection['query'] : ( null !== $model['range'] && '' !== $query['col'] && (string) $model['range']['chosen']['id'] === $query['col'] ? 'col=' . rawurlencode( $query['col'] ) : '' );
 
 	// The page links (v2, D-180): each when its section shows, and the question about the collection always, so the
 	// index stands even where fewer than two section links remain. A static row: no section tracking.
@@ -291,7 +404,7 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 	if ( array() !== $model['products'] ) {
 		$nav[] = array( 'products', $labels['nav_products'] );
 	}
-	if ( null !== $model['technical'] || array() !== $model['downloads'] ) {
+	if ( null !== $model['technical'] || array() !== $model['downloads'] || null !== $model['packing'] || array() !== $model['names'] || array() !== $model['notes'] ) {
 		$nav[] = array( 'documents', $labels['nav_documents'] );
 	}
 	$model['nav'] = $nav;
@@ -354,6 +467,13 @@ function afoideli_tc_gallery( $record, $lang ) {
 	$pictures[] = $media['wide'] ?? null;
 	foreach ( is_array( $media['gallery'] ?? null ) ? $media['gallery'] : array() as $picture ) {
 		$pictures[] = $picture;
+	}
+	if ( 'tiles' !== ( $record['category'] ?? null ) ) {
+		// A colour's own still life or room is a photograph of the collection (D-216).
+		foreach ( is_array( $record['colours'] ?? null ) ? $record['colours'] : array() as $colour ) {
+			$pictures[] = $colour['still'] ?? null;
+			$pictures[] = $colour['setting'] ?? null;
+		}
 	}
 	$seen    = array();
 	$gallery = array();
@@ -457,7 +577,9 @@ function afoideli_tc_facts( $record, $lang, $tables ) {
  * @return array|null
  */
 function afoideli_tc_range( $record, $lang, $gallery, $query ) {
-	$labels  = afoideli_tc_labels( $lang );
+	$labels  = afoideli_tc_words( afoideli_tc_labels( $lang ), $record, $lang );
+	$record  = afoideli_tc_adapt( $record, $lang );
+	$tiles   = 'tiles' === ( $record['category'] ?? null );
 	$colours = array_values(
 		array_filter(
 			is_array( $record['colours'] ?? null ) ? $record['colours'] : array(),
@@ -466,7 +588,8 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 			}
 		)
 	);
-	if ( array() === $colours ) {
+	// Finishes that are names alone, no sample from the maker, are listed as words and are not a palette (D-216).
+	if ( array() === $colours || ( ! $tiles && array() === array_filter( array_column( $colours, 'swatch' ) ) ) ) {
 		return null;
 	}
 
@@ -483,7 +606,9 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 	foreach ( $colours as $colour ) {
 		$by_id[ $colour['id'] ] = array(
 			'id'       => $colour['id'],
-			'name'     => (string) ( $colour['name'] ?? $colour['id'] ),
+			'name'     => afoideli_tc_colour_name( $colour, $lang ),
+			// The maker's code and Afoi Deli's few words on it, where the record holds them.
+			'about'    => implode( ' · ', array_filter( array( afoideli_family_text( $colour['note'] ?? '', $lang ), afoideli_family_text( $colour['desc'] ?? '', $lang ) ), 'strlen' ) ),
 			'swatch'   => afoideli_family_media( $colour['swatch'] ?? null ),
 			'status'   => in_array( $colour['status'] ?? 'documented', array( 'unavailable', 'unknown' ), true ) ? $colour['status'] : 'documented',
 			'base'     => $grouped ? (string) $colour['base'] : null,
@@ -491,9 +616,9 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 			// The column a colour stands in: its base colour's, or its own.
 			'tone'     => $grouped ? sanitize_title( $colour['base'] ) : $colour['id'],
 			// The colour as one name: «Sabbia Naturale», or the colour's name.
-			'full'     => $grouped ? $colour['base'] . ' ' . $colour['texture'] : (string) ( $colour['name'] ?? $colour['id'] ),
+			'full'     => $grouped ? $colour['base'] . ' ' . $colour['texture'] : afoideli_tc_colour_name( $colour, $lang ),
 			// The tile picture's alternative text: «Sabbia · Naturale», or the colour's name.
-			'alt'      => $grouped ? $colour['base'] . ' · ' . $colour['texture'] : (string) ( $colour['name'] ?? $colour['id'] ),
+			'alt'      => $grouped ? $colour['base'] . ' · ' . $colour['texture'] : afoideli_tc_colour_name( $colour, $lang ),
 		);
 	}
 
@@ -563,20 +688,22 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 					continue;
 				}
 				$format = is_scalar( $row['format'] ?? null ) ? (string) $row['format'] : '';
+				$key    = afoideli_family_key( $row['key'] ?? $format );
 				$rows[] = array(
 					'index'     => (int) $index,
 					'format'    => $format,
+					'short'     => (string) ( $row['short'] ?? '' ),
 					'thickness' => afoideli_family_mm( $row['thickness'] ?? null, $lang ),
 					'raw'       => $row['thickness'] ?? null,
-					'siz'       => afoideli_family_key( $format ),
+					'siz'       => $key,
 					'thk'       => afoideli_family_key( str_replace( "\u{00A0}", ' ', afoideli_family_mm( $row['thickness'] ?? null, 'en' ) ) ),
 					'label'     => is_string( $row['label'] ?? null ) ? $row['label'] : '',
 					'note'      => afoideli_family_text( $row['note'] ?? '', $lang ),
 					'cells'     => $cells,
 				);
 				// The comparison's filter: each printed size once, by its key.
-				if ( '' !== $format && ! isset( $sizes[ afoideli_family_key( $format ) ] ) ) {
-					$sizes[ afoideli_family_key( $format ) ] = $format;
+				if ( '' !== $format && ! isset( $sizes[ $key ] ) ) {
+					$sizes[ $key ] = '' !== (string) ( $row['short'] ?? '' ) ? $row['short'] : $format;
 				}
 			}
 			if ( array() !== $rows ) {
@@ -608,7 +735,7 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 
 	$pictures  = afoideli_tc_pictures( $record, $by_id, $surfaces );
 	$selection = afoideli_tc_selection( $tables, $by_id, $gallery, $query, $lang );
-	$chosen    = $by_id[ null !== $selection ? $selection['colour'] : $colours[0]['id'] ];
+	$chosen    = $by_id[ null !== $selection ? $selection['colour'] : ( isset( $by_id[ $query['col'] ] ) && 'unavailable' !== $by_id[ $query['col'] ]['status'] ? $query['col'] : afoideli_tc_opening( $by_id, $gallery ) ) ];
 
 	// The tile picture the page opens on (D-038): the chosen article's colour in its surface where the record holds that
 	// picture, else the colour's swatch («Εικόνα σε αναμονή» where it has none).
@@ -634,7 +761,41 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 		'pictures'  => $pictures,
 		'picture'   => $picture,
 		'labels'    => $labels,
+		// A plank's sample is one long strip: the picture lays it in courses, whole, and never enlarges a corner of it.
+		'strip'     => 'parquet' === ( $record['category'] ?? null ),
+		// Whether a colour can be asked for by itself, and placed on a board: where the maker prints no code to choose.
+		'by_colour' => ! $tiles && null === $selection,
+		'board'     => $tiles || in_array( $record['category'], array( 'natural-materials', 'parquet' ), true ),
 	);
+}
+
+/**
+ * A colour's name in a language.
+ *
+ * @param array  $colour A colour of the record.
+ * @param string $lang   "el" or "en".
+ * @return string
+ */
+function afoideli_tc_colour_name( $colour, $lang ) {
+	$name = afoideli_family_text( $colour['name'] ?? '', $lang );
+	return '' !== $name ? $name : (string) $colour['id'];
+}
+
+/**
+ * The colour a page without codes opens on: the one its first photograph's caption names, else the first.
+ *
+ * @param array $colours The colours by id.
+ * @param array $gallery The room gallery.
+ * @return string
+ */
+function afoideli_tc_opening( $colours, $gallery ) {
+	$caption = (string) ( $gallery[0]['caption'] ?? '' );
+	foreach ( $colours as $id => $colour ) {
+		if ( '' !== $caption && 'documented' === $colour['status'] && preg_match( '/(?<![\p{L}\p{N}])' . preg_quote( $colour['name'], '/' ) . '(?![\p{L}\p{N}])/u', $caption ) ) {
+			return (string) $id;
+		}
+	}
+	return (string) array_key_first( $colours );
 }
 
 /**
@@ -765,6 +926,23 @@ function afoideli_tc_selection( $tables, $colours, $gallery, $query, $lang ) {
 	if ( null === $first ) {
 		return null;
 	}
+	// An address that names a colour alone opens on that colour's first article.
+	if ( '' !== $query['col'] && '' === $query['cod'] && '' === $query['sur'] && isset( $colours[ $query['col'] ] ) && $first['colour'] !== $query['col'] ) {
+		foreach ( $tables as $table ) {
+			foreach ( $table['bodies'] as $body ) {
+				foreach ( $body['rows'] as $row ) {
+					if ( null !== ( $row['cells'][ $query['col'] ] ?? null ) ) {
+						$first = array(
+							'colour'  => (string) $query['col'],
+							'surface' => (string) $body['id'],
+							'row'     => $row,
+						);
+						break 3;
+					}
+				}
+			}
+		}
+	}
 
 	// The address's choice, checked whole against the record. A wrong or half-right address never guesses.
 	$asked = null;
@@ -820,7 +998,7 @@ function afoideli_tc_selection_line( $range, $selection ) {
 	if ( '' !== ( $range['surfaces'][ $selection['surface'] ] ?? '' ) ) {
 		$parts[] = $range['surfaces'][ $selection['surface'] ];
 	}
-	$parts[] = afoideli_family_nbsp( $selection['row']['format'] );
+	$parts[] = afoideli_family_nbsp( afoideli_tc_row_size( $selection['row'] ) );
 	if ( '' !== $selection['row']['thickness'] ) {
 		$parts[] = $selection['row']['thickness'];
 	}
@@ -853,7 +1031,7 @@ function afoideli_tc_short_size( $format ) {
 function afoideli_tc_products( $record, $lang, $prefix ) {
 	$products = array();
 	$seen     = array();
-	foreach ( afoideli_family_posts( 'afd_product', '_afd_collection', (string) $record['id'], $lang ) as $post_id ) {
+	foreach ( afoideli_family_product_posts( $record['id'], $lang ) as $post_id ) {
 		$uid = get_post_meta( $post_id, '_afd_uid', true );
 		if ( ! is_string( $uid ) || isset( $seen[ $uid ] ) ) {
 			continue;
@@ -922,6 +1100,41 @@ function afoideli_tc_products( $record, $lang, $prefix ) {
 	);
 	foreach ( $products as $index => $product ) {
 		list( $products[ $index ]['name'], $products[ $index ]['line'] ) = afoideli_tiles_card_terms( $product['name'], $product['line'], $lang );
+	}
+	return $products;
+}
+
+/**
+ * The product cards of a collection of another category than tiles, from the listing tables: no record is read (D-103).
+ *
+ * @param array  $record The collection's record.
+ * @param string $lang   "el" or "en".
+ * @param string $prefix "" or "/en".
+ * @return array<int, array>
+ */
+function afoideli_tc_listed_products( $record, $lang, $prefix ) {
+	$list = function_exists( 'afoideli_listing_list' ) ? afoideli_listing_list( 'catalogue-category', $lang, (string) $record['id'] ) : null;
+	if ( null === $list ) {
+		return array();
+	}
+	$products = array();
+	foreach ( afoideli_listing_slice( afoideli_family_definition( 'catalogue-category' ), $list, 'product', 0, 96 ) as $card ) {
+		$products[] = array(
+			'tones'   => array(),
+			'id'      => $card['id'],
+			'name'    => $card['name'],
+			'brand'   => $card['brand']['name'],
+			'path'    => $prefix . '/products/' . $card['slug'],
+			'type'    => $card['type'],
+			'line'    => $card['type'],
+			'contain' => $card['contain'],
+			'image'   => array(
+				'url'    => afoideli_family_media( $card['picture']['src'] ),
+				'width'  => $card['picture']['width'],
+				'height' => $card['picture']['height'],
+				'alt'    => $card['picture']['alt'],
+			),
+		);
 	}
 	return $products;
 }
@@ -1031,9 +1244,9 @@ function afoideli_tc_enquiry_resolve( $greek, $query, $english ) {
 		'el',
 		afoideli_tc_gallery( $record, 'el' ),
 		array(
-			'col'  => '',
-			'sur'  => '',
-			'code' => '',
+			'col' => '',
+			'sur' => '',
+			'cod' => '',
 		)
 	);
 	$name   = static function ( $parts ) {
@@ -1042,6 +1255,15 @@ function afoideli_tc_enquiry_resolve( $greek, $query, $english ) {
 	$canon  = static function ( $pairs ) use ( $greek ) {
 		return $greek . '?' . http_build_query( $pairs, '', '&', PHP_QUERY_RFC3986 );
 	};
+
+	// A colour by itself, where the page asks for it by itself (D-216): «Euval Matheria · 83.10 KOREN».
+	if ( array( 'col' ) === $keys && null !== $range && isset( $range['colours'][ $asked['col'] ] ) && 'tiles' !== $record['category'] && 'unavailable' !== $range['colours'][ $asked['col'] ]['status'] ) {
+		$colour = array_values( array_filter( $record['colours'], static fn( $entry ) => $asked['col'] === ( $entry['id'] ?? null ) ) )[0];
+		return array(
+			'key'   => $canon( array( 'col' => $asked['col'] ) ),
+			'label' => $name( array( $title, trim( afoideli_family_text( $colour['note'] ?? '', 'el' ) . ' ' . $range['colours'][ $asked['col'] ]['name'] ) ) ),
+		);
+	}
 
 	// A chosen article: the colour, the surface and the code name one cell of the size tables.
 	if ( array( 'cod', 'col', 'sur' ) === $keys && null !== $range && isset( $range['colours'][ $asked['col'] ] ) ) {

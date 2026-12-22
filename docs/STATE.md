@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-22, night Athens time, on the branch `product-visuals`, by the session that wrote it: **the product pages' look waits for the owner's review** (D-215): the piece fills its stage, 176 products of six categories without a design of their own are drawn on the tile product's sheet, and the collection's room closes 779 of the 849 product pages (not the 9 kitchens, nor 61 products without a collection or a large enough photograph of it). #134 (D-214) and #133 (D-213) are merged. Ran on one machine, on the whole catalogue on SQLite: every product page in both languages answered with no PHP message; `npm run check`; eight files of `tests/browser/`, of which `hierarchy.mjs` fails (line 25, `.sp-desc` on `ceramica-cielo-itaca-washbasin-suspended-cabinet-128`), as it did before this work. Not run: `filters-share`, `moodboards`, `moodboards-brand`, `phone-filter` and `tile-category` of `tests/browser/`, `npm run test:wp` here (the pull request's checks run it), `scripts/perf/measure.mjs`, a phone, Safari, Firefox, touch by finger, a screen reader, a host. Next: his remarks; `npm run frames` after collecting products, as `npm run colours`; the furniture product design (D-113) replaces the stand-in for its category. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-22, late night Athens time, on the branch `one-template`, which stands on `product-visuals` (#135, ready for the owner's merge), by the session that wrote it: **one collection template, one category page and what to look at next are approved by the owner and wait for his merge of #136** (D-216); natural materials and parquet go supplier, collection, colours (D-217). The tile collection's page draws nine more categories, `catalogue-category` draws the nine categories that had the pack's page, and every collection and product ends on others. Ran and not run: in the pull request and in `docs/state/not-checked.md`. Next: the merge of #135, then #136. After it `wp afd import` builds the new listing by itself. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
@@ -38,14 +38,13 @@ on (D-210).
 No lock is a draft. What is being built is in the open pull requests on GitHub, not here: look at them first.
 
 - **v2 is on `main`** (#97). Work starts from `main`; `release/v2` is finished. Its rollback is in `docs/v1-archive.md`.
-- **Redesigned in v2 and locked:** the frame, home, brand pages, Moodboards, tile collection (D-181), tap collection
-  (D-184), tiles category (D-186), and the five new collection templates: natural material, parquet, shading, kitchen,
-  radiator (D-202 to D-206).
+- **Redesigned in v2 and locked:** the frame, home, brand pages, Moodboards, tap collection (D-184), tiles category (D-186),
+  kitchen collection (D-205), and the collection page (D-181), which draws every other category's collections since D-216.
 - **Locked, still with a v1 body in the v2 frame:** the tile product sheet, the tap product and category, and the
   sanitary category, collection and product.
 - **Built from the records and locked:** the bathroom furniture category, on the sanitary template (D-211, D-213).
-- **Not built:** the furniture collection and product (its products use the tile product's sheet meanwhile, D-215), the wall panel families and the rest of `docs/design/CATEGORIES_PLAN.md`; the pack or
-  a plain post draws them.
+- **Not built:** a product page of their own for furniture, wall panels, accessories, radiators, wellness and shading: they are
+  on the tile product's sheet (D-215). Mirrors, parquet and natural materials have no product; shower enclosures have no record.
 
 ### What the next session needs to know
 

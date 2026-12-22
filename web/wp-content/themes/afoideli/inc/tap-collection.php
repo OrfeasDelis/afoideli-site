@@ -328,6 +328,7 @@ function afoideli_tapcoll_model( $record, $lang, $langs ) {
 		}
 	}
 	$islands = array( 'SaveToggle' => $saves );
+	$model['related']           = afoideli_browse_collections( $record, $lang, $model['brand'] );
 	$model['band']              = afoideli_family_band( $model );
 	$islands['LiveEnquiryForm'] = array( $model['band']['props'] );
 	$model['islands']           = $islands;
@@ -475,7 +476,7 @@ function afoideli_tapcoll_models( $record, $lang, $prefix, $brand, $finishes ) {
 	}
 	$models = array();
 	$seen   = array();
-	foreach ( afoideli_family_posts( 'afd_product', '_afd_collection', (string) $record['id'], $lang ) as $post_id ) {
+	foreach ( afoideli_family_product_posts( $record['id'], $lang ) as $post_id ) {
 		$uid = get_post_meta( $post_id, '_afd_uid', true );
 		if ( ! is_string( $uid ) || isset( $seen[ $uid ] ) ) {
 			continue;

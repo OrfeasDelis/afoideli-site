@@ -200,6 +200,7 @@ endforeach;
 		</div>
 	</div>
 </details>
+<?php echo afoideli_browse_html( $afoideli_scm['related'], $afoideli_scm['lang'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 <?php
 $afoideli_band = $afoideli_scm['band'];
 require get_template_directory() . '/views/enquiry-band.php';

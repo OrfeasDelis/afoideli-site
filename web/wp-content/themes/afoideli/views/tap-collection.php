@@ -337,6 +337,7 @@ if ( array() !== $afoideli_tp_m['facts'] || null !== $afoideli_tp_m['technical']
 	</section>
 <?php endif; ?>
 </div>
+<?php echo afoideli_browse_html( $afoideli_tp_m['related'], $afoideli_tp_lang ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 <?php
 $afoideli_band = $afoideli_tp_m['band'];
 require get_template_directory() . '/views/enquiry-band.php';

@@ -287,6 +287,7 @@ endforeach;
 	</section>
 <?php endif; ?>
 </div>
+<?php echo afoideli_browse_html( $afoideli_kc_m['related'], $afoideli_kc_lang ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 <?php
 $afoideli_band = $afoideli_kc_m['band'];
 require get_template_directory() . '/views/enquiry-band.php';

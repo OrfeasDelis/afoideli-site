@@ -329,6 +329,7 @@ function afoideli_kc_model( $hit, $lang ) {
 			),
 		);
 	}
+	$model['related'] = afoideli_browse_collections( $record, $lang, $model['brand'] );
 	$model['band']    = afoideli_family_band(
 		array(
 			'lang'    => $lang,

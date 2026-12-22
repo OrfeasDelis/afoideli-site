@@ -1,0 +1,129 @@
+{
+  "id": "catalogue-category",
+  "title": "Catalogue category page",
+  "state": "locked",
+  "version": 5,
+  "lockedOn": "2026-12-22",
+  "decision": "D-217",
+  "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
+  "records": null,
+  "layout": {
+    "files": [
+      "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php",
+      "web/wp-content/themes/afoideli/inc/catalogue-category.php",
+      "web/wp-content/themes/afoideli/inc/browse.php",
+      "web/wp-content/themes/afoideli/views/catalogue-category.php",
+      "web/wp-content/themes/afoideli/views/catalogue-card.php",
+      "web/wp-content/themes/afoideli/assets/css/catalogue-category.css",
+      "web/wp-content/themes/afoideli/assets/js/catalogue-category.js"
+    ],
+    "slots": []
+  },
+  "fields": [],
+  "collect": [],
+  "publish": {
+    "requires": []
+  },
+  "page": {
+    "type": "list",
+    "initial": [
+      "the head tags and structured data",
+      "the heading and the counts, each linking its section",
+      "every collection of the category, at most 24",
+      "the colours of its collections, at most 24 each, where it has at most three products",
+      "the filters as links, one line for each group with at least two choices",
+      "the first 24 products and a plain link to the next",
+      "the makers and the showroom invitation"
+    ],
+    "onDemand": [
+      "the products of a filter",
+      "the next 24 products"
+    ],
+    "tests": [
+      "tests/php/catalogue-category.test.php",
+      "tests/wp/suites/catalogue-category.mjs",
+      "tests/browser/one-template.mjs"
+    ]
+  },
+  "listing": {
+    "family": "catalogue-category",
+    "category": "all",
+    "reads": {
+      "brand": [
+        "name"
+      ],
+      "collection": [
+        "id",
+        "slug",
+        "name",
+        "brand",
+        "category",
+        "sub",
+        "order",
+        "summary",
+        "media.card",
+        "media.hero",
+        "colours[].id",
+        "colours[].name",
+        "colours[].note",
+        "colours[].swatch",
+        "colours[].status"
+      ],
+      "product": [
+        "id",
+        "slug",
+        "name",
+        "brand",
+        "category",
+        "collection",
+        "type",
+        "order",
+        "imageMode",
+        "media.card"
+      ]
+    }
+  },
+  "pins": {
+    "docs/locks/catalogue-category.md": "3c7db795f060d5109dbe4f6b5d9b51d6b55eaa685d6d14485e90886c8d725941",
+    "docs/design/pages/CATALOGUE_CATEGORY.md": "d6c0af4ed40b3e4d3230b7bdef56f95c62060abe4ca681d18b21e9f05f6612b9",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "003f4b910fef1ce4448f5e546d097171ea418b93eb464614a7e867526dcd6606",
+    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "bfe6c64a4bcd8baf0517c0af61a00462aa5e631b618295a91728649a988e819e",
+    "web/wp-content/themes/afoideli/inc/browse.php": "f649915ae941f7f6272c11b3d9cfa64ed56004dc2dcde345c20920f0d1a4027e",
+    "web/wp-content/themes/afoideli/views/catalogue-category.php": "c1ab6bb903527c46efe6b61cd690b8307f1827e4d09cce5fcf88ff74a14b51e8",
+    "web/wp-content/themes/afoideli/views/catalogue-card.php": "8b72b9fc78873adf6f1a5cd8a3c85fee09fd13bb27d5954a97191babfd2b940a",
+    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "3d8514790de2c9f18d39bf127858db89fd2eb31d7cc899cf32b0544a87b2b896",
+    "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "a5a3b04afda28d9001cb50735da8b8e21332daf8470f0e57bf75de740f871c86"
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "first lock, asked by the owner with D-216"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "Several categories of the mapping are read together for the strip of a lone collection (npm run test:wp: the kitchen page's 60 queries)."
+    },
+    {
+      "version": 3,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "The strip takes the maker's name from the page, not from its record (npm run test:wp: the sanitary collection's record budget)."
+    },
+    {
+      "version": 4,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "A collection's products are read together, in a few queries, and the strip stays within the page's limit."
+    },
+    {
+      "version": 5,
+      "date": "2026-12-22",
+      "decision": "D-217",
+      "note": "Colours under their collection, collections under their supplier"
+    }
+  ]
+}

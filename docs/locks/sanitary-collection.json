@@ -2,9 +2,9 @@
   "id": "sanitary-collection",
   "title": "Sanitary collection page",
   "state": "locked",
-  "version": 11,
+  "version": 13,
   "lockedOn": "2026-12-16",
-  "decision": "D-215",
+  "decision": "D-216",
   "specification": "docs/design/pages/SANITARY_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -229,8 +229,8 @@
     "docs/locks/sanitary-collection.md": "5f9c5d50d7734d9a9e895a4403d0ca28c142b94bf062947eca55369d506a1f01",
     "docs/design/pages/SANITARY_COLLECTION.md": "afda0dc9543a626d5960320891814950411c9734d11aa5e18f868846299c4f5f",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-collection.php": "d0e80eba56b85e86371cdaaac4cc58c46a4ca61b14049423332169c5e966f69d",
-    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "7f1031f99be0c1dce94a87b165355494a8819d798ecffd3cf3671670f7134311",
-    "web/wp-content/themes/afoideli/views/sanitary-collection.php": "8f1af653625dbcc4f6f37277bd3af329b78c565bc81929c12db457de40a8cbe3",
+    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "6653e4c6b8af8c89055fb8860e61befb5aab8808f82f875c568c682a3b09563e",
+    "web/wp-content/themes/afoideli/views/sanitary-collection.php": "daa227fb966ac384b7cb0a067665c4c5fbc6a67876e9269b667322a1383b5640",
     "web/wp-content/themes/afoideli/views/sanitary-collection-card.php": "e4d164cb2e7bb9afb6b5cc37ccf8d758ea697506cdcdf3334f117dd4a433ce1b",
     "web/wp-content/themes/afoideli/assets/css/sanitary-collection.css": "3f509850b479f65f81b48fb5c54fdce628468606c90b9e819b048ed7b038e14c",
     "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js": "43b8d1cf412cb2a17027f1616ec3271dc0817725bf793e367d830d8562be48c4"
@@ -301,6 +301,18 @@
       "date": "2026-12-22",
       "decision": "D-215",
       "note": "The collection's card holds its photographs large enough to close a product's page (rooms); the collection page is unchanged."
+    },
+    {
+      "version": 12,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "The page ends on other collections; nothing else of it changes."
+    },
+    {
+      "version": 13,
+      "date": "2026-12-22",
+      "decision": "D-216",
+      "note": "The strip takes the maker's name from the page, not from its record (npm run test:wp: the sanitary collection's record budget)."
     }
   ]
 }

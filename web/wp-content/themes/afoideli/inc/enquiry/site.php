@@ -80,23 +80,8 @@ function afoideli_enquiry_resolve( $path ) {
 	$english = '/en' === $path || str_starts_with( $path, '/en/' );
 	$greek   = $english ? ( '/en' === $path ? '/' : substr( $path, 3 ) ) : $path;
 	$cut     = strpos( $greek, '?' );
-	// A radiator collection's page, a finish of it and a file of it are answered from its record
-	// (inc/radiator-collection.php, D-199).
-	if ( function_exists( 'afoideli_rc_enquiry_resolve' ) ) {
-		$found = afoideli_rc_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
-		if ( false === $found ) {
-			return null;
-		}
-		if ( is_array( $found ) ) {
-			return array(
-				'href'  => $english ? '/en' . $found['key'] : $found['key'],
-				'key'   => $found['key'],
-				'label' => $found['label'],
-			);
-		}
-	}
-	// A tile collection's page is answered from its record (inc/tile-collection.php), not from the pack: the page, a
-	// chosen article, a question about a missing cell, a file. A query it does not hold whole names nothing.
+	// A collection's page of the shared template is answered from its record (inc/tile-collection.php), not from the
+	// pack: the page, a colour (D-216), a chosen article, a question about a missing cell, a file. A query it does not hold whole names nothing.
 	if ( function_exists( 'afoideli_tc_enquiry_resolve' ) ) {
 		$found = afoideli_tc_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
 		if ( false === $found ) {
@@ -129,21 +114,6 @@ function afoideli_enquiry_resolve( $path ) {
 	// records (inc/tap-collection.php, D-054).
 	if ( function_exists( 'afoideli_tapcoll_enquiry_resolve' ) ) {
 		$found = afoideli_tapcoll_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
-		if ( false === $found ) {
-			return null;
-		}
-		if ( is_array( $found ) ) {
-			return array(
-				'href'  => $english ? '/en' . $found['key'] : $found['key'],
-				'key'   => $found['key'],
-				'label' => $found['label'],
-			);
-		}
-	}
-	// A parquet collection's page, a shade, an article, a pair with no code and a file are answered from its record
-	// (inc/parquet-collection.php, D-192).
-	if ( function_exists( 'afoideli_pc_enquiry_resolve' ) ) {
-		$found = afoideli_pc_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
 		if ( false === $found ) {
 			return null;
 		}
@@ -188,36 +158,6 @@ function afoideli_enquiry_resolve( $path ) {
 	// D-109).
 	if ( function_exists( 'afoideli_sancol_enquiry_resolve' ) ) {
 		$found = afoideli_sancol_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
-		if ( false === $found ) {
-			return null;
-		}
-		if ( is_array( $found ) ) {
-			return array(
-				'href'  => $english ? '/en' . $found['key'] : $found['key'],
-				'key'   => $found['key'],
-				'label' => $found['label'],
-			);
-		}
-	}
-	// A natural material collection's page, a colour of it and a file of it are answered from its record
-	// (inc/natural-material-collection.php, D-187).
-	if ( function_exists( 'afoideli_nm_enquiry_resolve' ) ) {
-		$found = afoideli_nm_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
-		if ( false === $found ) {
-			return null;
-		}
-		if ( is_array( $found ) ) {
-			return array(
-				'href'  => $english ? '/en' . $found['key'] : $found['key'],
-				'key'   => $found['key'],
-				'label' => $found['label'],
-			);
-		}
-	}
-	// A shading collection's page, a file of it, a product of it and a product in one of its finishes are answered from
-	// their records (inc/shading-collection.php, D-195).
-	if ( function_exists( 'afoideli_shadecoll_enquiry_resolve' ) ) {
-		$found = afoideli_shadecoll_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
 		if ( false === $found ) {
 			return null;
 		}

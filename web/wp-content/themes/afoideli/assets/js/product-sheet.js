@@ -147,7 +147,15 @@
   const nameOf = (input) => (input === null ? "" : plain(one(".ps-colour", input.closest("label"))));
   const groupOf = (input) => (input === null ? "" : plain(one(".ps-group", input.closest("label"))));
   const codeOf = (input) => (input === null ? "" : input.dataset.code || "");
-  const queryOf = (input) => (codeOf(input) === "" ? "" : "?" + new URLSearchParams({ cod: codeOf(input) }).toString());
+  // A finish is named by its code, or by its id where the maker prints no code (D-216).
+  const finOf = (input) => (input === null ? "" : input.dataset.fin || "");
+  const queryOf = (input) => {
+    if (codeOf(input) !== "") return "?" + new URLSearchParams({ cod: codeOf(input) }).toString();
+    return finOf(input) === "" ? "" : "?" + new URLSearchParams({ fin: finOf(input) }).toString();
+  };
+  /** Every finish the address asks for, each as its query would say it. */
+  const askedFor = () => Array.from(new URLSearchParams(w.location.search)).filter(([key]) => key === "cod" || key === "fin")
+    .map(([key, value]) => "?" + new URLSearchParams({ [key]: value }).toString());
 
   /** The language links keep the chosen article: /en/products/x/?cod=…#sheet. */
   function languages(query) {
@@ -199,15 +207,15 @@
     if (write && input !== null) {
       w.history.replaceState(w.history.state, "", w.location.pathname + query + (w.location.hash === "#enquiry" ? "" : w.location.hash));
     }
-    const asked = new URLSearchParams(w.location.search).getAll("cod");
-    languages(write || (asked.length === 1 && asked[0] === codeOf(input)) ? query.replace(/^\?/u, "") : "");
+    const asked = askedFor();
+    languages(write || (asked.length === 1 && asked[0] === query) ? query.replace(/^\?/u, "") : "");
     if (dialog !== null && dialog.open && opener === open) showPhoto();
   }
 
   /** The finish the address names: exactly one `cod` that a finish has; else the first, with the notice. */
   function restore() {
-    const codes = new URLSearchParams(w.location.search).getAll("cod");
-    const found = codes.length === 1 ? articles.find((input) => codeOf(input) !== "" && codeOf(input) === codes[0]) : undefined;
+    const codes = askedFor();
+    const found = codes.length === 1 ? articles.find((input) => queryOf(input) !== "" && queryOf(input) === codes[0]) : undefined;
     choose(found || initial, false);
     if (warning !== null) {
       warning.hidden = codes.length === 0 || found !== undefined;
@@ -260,12 +268,12 @@
     const enquiry = site().enquiry;
     if (!enquiry || typeof enquiry.prefill !== "function") return;
     const type = (request !== null && request.dataset.request) || "samples";
-    if (selection === null || selection.kind !== "selection") {
+    if (selection === null || (selection.kind !== "selection" && finOf(active) === "")) {
       enquiry.prefill({ type, focus });
       return;
     }
     const label = [model, nameOf(active), groupOf(active), codeOf(active), ...factsOf(active)].filter(Boolean).join(" · ");
-    enquiry.prefill({ type, focus, context: [{ id: "choice:" + selection.id, label, href: selection.href }] });
+    enquiry.prefill({ type, focus, context: [{ id: "choice:" + selection.id + (finOf(active) && "-" + finOf(active)), label, href: path + queryOf(active) }] });
   }
   if (request !== null) {
     request.addEventListener("click", (event) => {

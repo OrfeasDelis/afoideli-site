@@ -965,6 +965,31 @@ function afoideli_family_posts( $post_type, $key, $value, $lang = null ) {
 }
 
 /**
+ * The posts of a collection's products in a language, with their records read together: the page that lists them asks
+ * the database a few times, not once for each product (D-216).
+ *
+ * @param string $uid  The collection's id.
+ * @param string $lang "el" or "en".
+ * @return int[] Post ids.
+ */
+function afoideli_family_product_posts( $uid, $lang ) {
+	$posts = afoideli_family_posts( 'afd_product', '_afd_collection', (string) $uid, $lang );
+	if ( count( $posts ) > 1 && function_exists( 'afoideli_records_ready' ) ) {
+		update_meta_cache( 'post', $posts );
+		afoideli_records_ready(
+			'product',
+			array_map(
+				static function ( $post_id ) {
+					return get_post_meta( $post_id, '_afd_uid', true );
+				},
+				$posts
+			)
+		);
+	}
+	return $posts;
+}
+
+/**
  * A category's term in a language, by its id ("tiles", "tiles/stone"); null when it has none. Kept for the request.
  *
  * @param string $uid  A category's id, or "<category>/<sub>".

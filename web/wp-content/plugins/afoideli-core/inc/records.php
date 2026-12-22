@@ -64,6 +64,34 @@ function afoideli_save_record( string $type, string $uid, string $status, string
 }
 
 /**
+ * Reads several records at once, so that afoideli_record() then answers for each without a query of its own.
+ *
+ * @param string   $type brand, collection, product or showroom.
+ * @param string[] $uids The records' ids.
+ */
+function afoideli_records_ready( string $type, array $uids ): void {
+	$wanted = array();
+	foreach ( array_unique( array_filter( $uids, 'is_string' ) ) as $uid ) {
+		if ( '' !== $uid && ! is_array( wp_cache_get( "{$type}:{$uid}", 'afd_records' ) ) ) {
+			$wanted[] = $uid;
+		}
+	}
+	if ( count( $wanted ) < 2 ) {
+		return;
+	}
+	global $wpdb;
+	$table = afoideli_records_table();
+	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- the table name is the site's own; one placeholder for each id.
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT uid, json FROM {$table} WHERE type = %s AND uid IN (" . implode( ',', array_fill( 0, count( $wanted ), '%s' ) ) . ')', array_merge( array( $type ), $wanted ) ) );
+	foreach ( (array) $rows as $row ) {
+		$record = json_decode( (string) $row->json, true );
+		if ( is_array( $record ) ) {
+			wp_cache_set( "{$type}:{$row->uid}", $record, 'afd_records' );
+		}
+	}
+}
+
+/**
  * A record, decoded: the same shape as its file in content/, both languages inside. Null when there is none.
  *
  * @param string $type brand, collection, product or showroom.
