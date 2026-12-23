@@ -23,6 +23,6 @@ catalogue") and `scraping/README.md` are the procedure; this skill is the order 
 5. **Coverage:** `npm run coverage -- --collection=<id> --since=origin/main`. Fill each gap from the maker, or say in
    `unknown` or `flags` why it stays open; then `npm run coverage -- --write`.
 6. **Pictures:** `npm run media:manifest`, then `npm run check`. The upload to the picture store is the owner's, on
-   his computer (`upload-images.bat`); tell him it is needed, and say so in the pull request.
+   his computer (`upload-images.bat`; once the site has a server, `send-images.bat`, D-220); tell him it is needed, and say so in the pull request.
 7. **Verify** with the `verify` skill, then open the pull request with what was collected, the coverage, and what
    stays unknown. Merging it is the owner's approval.

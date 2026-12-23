@@ -43,6 +43,8 @@
   const HOME = String(config.home || w.location.origin).replace(/\/+$/u, "");
   const THEME = String(config.theme || "").replace(/\/+$/u, "");
   const MEDIA = String(config.media || "").replace(/\/+$/u, "");
+  /** A picture's address as the records write it, /media/…: the store's origin, or this site's own where it serves the pictures itself (D-220), taken off. */
+  const recordPath = (value) => (value.startsWith(`${MEDIA || w.location.origin}/media/`) ? value.slice((MEDIA || w.location.origin).length) : value);
   const DATA = String(config.data || `${THEME}/data`).replace(/\/+$/u, "");
   const VERSION = String(config.version || "");
   const SLASH = config.slash !== false;
@@ -823,7 +825,7 @@
   // Accept known media paths only, including after a shared link is opened on a different host.
   function samplePath(value) {
     if (!value || typeof value !== "string") return "";
-    const path = MEDIA && value.startsWith(MEDIA + "/") ? value.slice(MEDIA.length) : value;
+    const path = recordPath(value);
     return path.startsWith("/") && savedLib?.isOptimizableImageAddress(path) ? path : "";
   }
   function samplesOf(item) {
@@ -946,6 +948,8 @@
     }
     // A picture is optional in storage. PHP records without one may have an explicit null instead.
     if (props.item.image === null || props.item.image === "") props = { ...props, item: { ...props.item, image: undefined } };
+    // A script that read the address from an <img> has the whole one; the list keeps the site's own pictures by path.
+    else if (MEDIA === "" && typeof props.item.image === "string") props = { ...props, item: { ...props.item, image: recordPath(props.item.image) } };
     // Older collection templates supply a bookmark. Use the same mark for any visible save icon.
     if (!toggles.has(button) && !button.classList.contains("site-savebtn")) {
       button.querySelector(":scope > .ad-icon")?.replaceWith(icon("plus"));

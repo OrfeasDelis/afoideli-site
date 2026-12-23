@@ -9,6 +9,26 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-220 · 2026-12-23 · The pictures live on the site's server, and one setting opens the site to search engines
+
+**Decided by the owner.** "After all collection data, photos etc need to live on the server." On building the copying of the
+pictures and one setting for search engines: "Yes do it. But also github cant store countless stuff. Of course we scrape in a session,
+but it goes on the server no?" **This settles open questions 6 and 18, and ends D-026 the day the site has a server.**
+
+1. **What goes where.** Git holds the records and the list of the pictures (`generated/media-manifest.json`), as text. The pictures
+   never enter it. They live in the folder `media/` beside `wp-load.php`, on the site's server.
+2. **The way there.** `npm run media:server` (on the owner's computer `send-images.bat`) sends straight to the server, over ssh, what
+   it lacks of the list and its widths. Each batch is checked by SHA-256 before it is put in place; nothing is replaced or
+   deleted; a stopped run goes on where it was. `--from-store` fetches from the Vercel store what the computer lacks: the first move.
+3. **The site's side.** `define( 'AFD_MEDIA_LOCAL', true );` in the server's `wp-config.php`. The pages then ask for `/media/…`; the
+   structured data and the message previews name the full address. Without it nothing changes: previews and local sites
+   keep reading the Vercel store until it closes. When it closes, `mediaBase` in the theme's `data/manifest.json` becomes the
+   live site's address, for them alone.
+4. **Search engines.** A page may be listed only where the server says `WP_ENVIRONMENT_TYPE` is `production`, in words. A site
+   nobody labelled publishes no unapproved record (D-008) and is hidden. The theme's own `site.stage` is no longer read. An old
+   catalogue page that the pack still draws stays hidden in production: no record vouches for it.
+5. **The deploy workflow is the owner's to change** (`.claude/settings.json`). The step it needs is in the runbook, "The pictures on the server".
+
 ## D-217 · 2026-12-22 · Natural materials and parquet go supplier, collection, colours
 
 **Decided by the owner.** On #136: "All is ok. Have in mind that also natural materials work like supplier->collection->

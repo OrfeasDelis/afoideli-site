@@ -12,7 +12,7 @@ now; where the two differ, the list is newer. A number is never used again, beca
 4. **Visibility.** `afoideli-site`, `afoideli-web` and `afoideli-wp-theme` are all public on GitHub. The earlier
    rules say the site's repository stays private. Only the owner can change this.
 5. **Licences.** Polylang Pro, and whether the WP Rocket licence of the live site can be reused.
-6. **Picture masters.** Settled for the time before launch: new pictures go to the existing Vercel store, on his Pro
+6. **Picture masters.** **Settled by D-220: on the site's server.** Before that: Settled for the time before launch: new pictures go to the existing Vercel store, on his Pro
    plan, with `upload-images.bat` (D-026). That also gives the tile collection's long gallery (D-023) a place for its
    49 new photographs. Still open: where the 685 MB live for good, once the site has a server and the Vercel store is
    closed. The theme repository records "Media Library uploads on the site's hosting initially, subject to a capacity
@@ -66,7 +66,7 @@ now; where the two differ, the list is newer. A number is never used again, beca
     writes at most, what today's pictures measure) and leaves the number to him.
 17. **What to look at for each new tile collection once it is live.** The specification lists the template's checks,
     not these. The lock says it is not settled and gives the form's suggestion.
-18. **Which setting decides that a page may be indexed by search engines.** Today a tile collection's page may be
+18. **Which setting decides that a page may be indexed by search engines.** **Settled by D-220: the server's.** Before that: Today a tile collection's page may be
     indexed only when the stage written into the theme's own files (`site.stage` of `data/manifest.json`, `review`
     now) says production. The import uses the server's setting instead (`WP_ENVIRONMENT_TYPE`, D-008). So two
     settings decide one thing, and a site switched to production on the server alone keeps every page hidden. The

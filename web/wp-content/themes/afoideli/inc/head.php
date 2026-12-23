@@ -78,15 +78,29 @@ function afoideli_document_title( $title ) {
 add_filter( 'pre_get_document_title', 'afoideli_document_title', 99 );
 
 /**
- * Robots by the pack's stage: noindex, nofollow on the pack's pages whenever it is not "production", and on a page
- * whose record says so (`noindex` in its head: a page drawn from a record that is not published, D-031).
+ * Whether a page is kept from search engines: every page while the site's stage is not "production"; a page whose record
+ * says so (`noindex` in its head: drawn from a record that is not published, D-031); and a catalogue page the pack still
+ * draws, which nobody's record vouches for (D-220).
+ *
+ * @param array $page afoideli_page().
+ * @return bool
+ */
+function afoideli_hidden( $page ) {
+	if ( 'production' !== afoideli_stage() || ! empty( $page['head']['noindex'] ) ) {
+		return true;
+	}
+	return ! isset( $page['head']['noindex'] ) && 1 === preg_match( '#^/(?:products|collections|categories|brands)/.#', (string) ( $page['key'] ?? '' ) );
+}
+
+/**
+ * Robots: noindex, nofollow on a page that is kept from search engines (afoideli_hidden()).
  *
  * @param array $robots The directives WordPress would print.
  * @return array
  */
 function afoideli_robots( $robots ) {
 	$page = afoideli_page();
-	if ( null === $page || ( 'production' === afoideli_stage() && empty( $page['head']['noindex'] ) ) ) {
+	if ( null === $page || ! afoideli_hidden( $page ) ) {
 		return $robots;
 	}
 	return array(
@@ -136,6 +150,14 @@ function afoideli_head_tags() {
 	// Structured data, where a page drawn from a record carries it (`ld`, D-031). The JSON is escaped by its flags: no
 	// "<", ">" or "&" can end the element.
 	if ( 'pack' === afoideli_page_kind() && isset( $head['ld'] ) && is_array( $head['ld'] ) && array() !== $head['ld'] ) {
+		if ( '' === afoideli_media_base() ) {
+			array_walk_recursive(
+				$head['ld'],
+				static function ( &$value ) {
+					$value = is_string( $value ) ? afoideli_media_absolute( $value ) : $value;
+				}
+			);
+		}
 		$json = wp_json_encode( $head['ld'], AFOIDELI_JSON_FLAGS );
 		if ( false !== $json ) {
 			echo '<script type="application/ld+json">' . $json . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

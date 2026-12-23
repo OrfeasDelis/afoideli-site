@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-22, late night Athens time, on the branch `one-template`, which stands on `product-visuals` (#135, ready for the owner's merge), by the session that wrote it: **one collection template, one category page and what to look at next are approved by the owner and wait for his merge of #136** (D-216); natural materials and parquet go supplier, collection, colours (D-217). The tile collection's page draws nine more categories, `catalogue-category` draws the nine categories that had the pack's page, and every collection and product ends on others. Ran and not run: in the pull request and in `docs/state/not-checked.md`. Next: the merge of #135, then #136. After it `wp afd import` builds the new listing by itself. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-23, after midnight Athens time, on the branch `server-pictures`, by the session that wrote it: **#135 and #136 are merged** (D-215 to D-217), and **the pictures can move to the site's server** (D-220): `npm run media:server`, `send-images.bat`, the setting `AFD_MEDIA_LOCAL`, and one setting for search engines. Waiting on the owner: a host; the step of the deploy workflow in `docs/runbook.md`, "The pictures on the server"; and his approval of the records, all 1,054 of which are still `review` and would not be pages at production. He enriches the collections once the site is live: records by pull request and deploy, pictures straight to the server. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
@@ -190,7 +190,7 @@ One line each. The full text is in [`docs/state/open-questions.md`](state/open-q
 | 3 | Admin access to the live afoideli.gr, and a full backup | **Open** |
 | 4 | The three repositories are public; the earlier rule says private | **Open.** The browser preview needs this one public |
 | 5 | Licences: Polylang Pro, WP Rocket | **Open** |
-| 6 | Where the pictures live for good | Until launch: the Vercel store (D-026). For good: **open** |
+| 6 | Where the pictures live for good | Settled: on the site's server (D-220); until it exists, the Vercel store (D-026) |
 | 7 | AI training crawlers | **Open** |
 | 8 | Title patterns | Built, his to change |
 | 9 | Decisions that await his word | Built, his to change |
@@ -200,7 +200,7 @@ One line each. The full text is in [`docs/state/open-questions.md`](state/open-q
 | 13 | A live link to a design proposal | **Open** |
 | 14, 15 | Short names in an address; the opening sentence | Built, his to change |
 | 16, 17 | Smallest picture worth collecting; what to look at once live | **Open**, for every lock |
-| 18 | Which setting lets a page be indexed | **Open.** Needed before launch |
+| 18 | Which setting lets a page be indexed | Settled: the server's `WP_ENVIRONMENT_TYPE` (D-220) |
 | 19 | The browser preview on his phone | **Open** |
 | 20 to 22 | A picture for each article; room photographs; the picture on a phone | **Open**, from v1: read D-180 first |
 | 23, 24 | Which product sheet; the tap product's designer | Settled (D-040, D-069) |

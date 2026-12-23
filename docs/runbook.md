@@ -110,6 +110,48 @@ PHP 8.3 (D-210): 1,053 records imported with 0 failed in a little over two minut
 answered, and the styles and scripts of a collection page loaded. Not looked at in a browser, and not run on Windows or
 a Mac.
 
+## The pictures on the server
+
+**Run on 23 December 2026** against a test ssh server on one Linux machine: all 18,639 files, 1.2 GB, fetched from the Vercel store and
+sent in 9 minutes, after a run stopped half-way. **Not run on a host, nor on Windows.**
+
+GitHub holds records and the list of the pictures, never a picture (D-220). The pictures live on the server in `media/`,
+beside `wp-load.php`. The server needs `sh`, `tar`, `find` and `sha256sum` (every Linux host has them) and about 0.25 MB of disk a picture,
+its smaller widths included.
+
+On the server, once: in `wp-config.php`, `define( 'AFD_MEDIA_LOCAL', true );`, when the pictures are there. WordPress must stand
+at the root of its address (`https://staging.example.gr/`, not `https://example.gr/staging/`).
+
+In the deploy workflow, once (the owner's change: `.github/workflows/deploy.yml`), before the step "Copy the plugin, the theme and the
+records", so that no collection goes live without its pictures:
+
+```yaml
+      - name: The pictures the server lacks
+        run: |
+          set -euo pipefail
+          if [ "$DRY_RUN" = "true" ]; then apply=(); else apply=(--apply); fi
+          npm run media:server -- --to="target:$WP_PATH/media" --from-store "${apply[@]}"
+```
+
+The first deploy moves everything from the Vercel store. The day the store closes, take `--from-store` out of that step: the job then
+only checks that the server holds every picture, and stops before copying anything when it does not.
+
+On the owner's computer, once:
+
+1. In the file `.ssh\config` of his user folder, a name for the server: `Host afoideli`, then `HostName`, `User`, `Port` and `IdentityFile`,
+   each on its own line, with a key of its own (not the deploy key).
+2. `setx AFOIDELI_MEDIA_SERVER "afoideli:/full/path/of/wordpress/media"`, then open a new window.
+
+For each new collection, after the digest and `npm run media:manifest`: double-click `send-images.bat`, read what it would send, type SEND.
+Then merge, then deploy. A session in the cloud holds no key and cannot send: the pictures are sent from the computer that
+has them.
+
+## Opening the site to search engines
+
+In the server's `wp-config.php`: `define( 'WP_ENVIRONMENT_TYPE', 'production' );` (D-220). Then `wp afd import`. At production only
+records whose status is `published` are pages. **On 23 December 2026 all 1,054 records are still `review`**: switched today, the
+site would have no catalogue. Approving them is the owner's step before launch.
+
 ## The first deploy to a server
 
 **Not run yet.** The host is not known and `.github/workflows/deploy.yml` has never run.
@@ -148,7 +190,7 @@ These values go into GitHub's form and nowhere else: not into a file, not into a
 Then:
 
 1. GitHub, Actions, **deploy**, Run workflow, target `staging`, **Dry run ticked**. Read the list of files it would
-   copy. It should name only `afoideli-core`, `content` and `schema`.
+   copy. It should name only `afoideli-core`, the theme, `content` and `schema`, and before them say what the server lacks of the pictures.
 2. Run it again with Dry run unticked. It copies the files and warns that the plugin is not active.
 3. On the server: `wp plugin activate afoideli-core`, then `wp afd setup`. If Polylang was activated in the same
    minute, wait half a minute before any `wp theme …` command: on the test machine, for about 30 seconds after

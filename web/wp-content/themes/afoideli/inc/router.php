@@ -391,7 +391,7 @@ function afoideli_headers( $headers ) {
 	if ( 'pack' === afoideli_page_kind() ) {
 		$headers['Content-Type'] = 'text/html; charset=UTF-8';
 		$page = afoideli_page();
-		if ( 'production' !== afoideli_stage() || ! empty( $page['head']['noindex'] ) ) {
+		if ( null !== $page && afoideli_hidden( $page ) ) {
 			$headers['X-Robots-Tag'] = 'noindex, nofollow';
 		}
 	}
