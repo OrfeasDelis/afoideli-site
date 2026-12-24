@@ -169,6 +169,13 @@
     "tile",
     "slab"
   ],
+  "shapes": [
+    {
+      "size": "Triangolo 120x120 cm",
+      "shape": "triangle",
+      "proof": "Florim prints the size with the word «Triangolo», Italian for triangle (collected.json, sizes)."
+    }
+  ],
   "media": {
     "card": {
       "file": "raw/images/settings/0854_017.jpg",

@@ -129,7 +129,8 @@
           "cotto": "114681",
           "white": "114717",
           "graphite": "114705"
-        }
+        },
+        "shape": "hexagon"
       }
     ]
   },

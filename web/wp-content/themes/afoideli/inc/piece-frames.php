@@ -563,7 +563,6 @@ return [
 	'/media/florim/florim-sensiterre-modulo-listello/781831.webp' => ['s', '#fefefe', '#f2f8fa', 265, 470],
 	'/media/florim/florim-sensiterre-onda-5/787175-sabbia-brick-onda5.webp' => ['c', 88, 25, 850, 955],
 	'/media/florim/florim-sensiterre-onda-5/787176-rosato-brick-onda5.webp' => ['c', 71, 18, 866, 963],
-	'/media/florim/florim-sensiterre-onda-5/787178-02-carbone.webp' => ['s', '#41372d', '#3a3027', 0, 1000],
 	'/media/florim/florim-sensiterre-onda-5/787179-carbone-brick-onda5.webp' => ['c', 78, 15, 836, 968],
 	'/media/florim/florim-sensiterre-onda-7/787181-sabbia-brick-onda7.webp' => ['c', 71, 13, 866, 970],
 	'/media/florim/florim-sensiterre-onda-7/787182-rosato-brick-onda7.webp' => ['c', 64, 15, 873, 968],

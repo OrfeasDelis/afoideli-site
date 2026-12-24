@@ -113,6 +113,13 @@
   "formatGroups": [
     "small"
   ],
+  "shapes": [
+    {
+      "size": "Hexa Cottage: 14x16 cm / 5.5\"x6.3\"",
+      "shape": "hexagon",
+      "proof": "WOW Design prints the size's model as «Hexa Cottage» (collected.json, sizes)."
+    }
+  ],
   "roles": {},
   "media": {
     "card": {
