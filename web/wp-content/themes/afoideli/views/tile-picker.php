@@ -159,7 +159,7 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 			<label class="pk-find" hidden><span class="ad-sr"><?php echo esc_html( $pk_l['find'] ); ?></span><input type="search" placeholder="<?php echo esc_attr( $pk_l['find'] ); ?>" autocomplete="off" spellcheck="false"></label>
 			<p class="pk-nomatch" role="status" hidden><?php echo esc_html( $pk_l['no_match'] ); ?></p>
 	<?php endif; ?>
-			<div class="pk-swatches<?php echo $pk_large ? ' pk-swatches--long' : ''; ?>" role="group" aria-label="<?php echo esc_attr( $pk_l['colour'] ); ?>">
+			<div class="pk-swatches<?php echo array() === array_filter( array_column( $pk_r['slabs'], 'swatch' ) ) ? ' pk-swatches--words' : ( $pk_large ? ' pk-swatches--long' : '' ); ?>" role="group" aria-label="<?php echo esc_attr( $pk_l['colour'] ); ?>">
 	<?php
 	foreach ( $pk_r['slabs'] as $pk_slab ) :
 		$pk_state = 'unavailable' === $pk_slab['status'] ? $pk_l['unavailable'] : ( 'unknown' === $pk_slab['status'] ? $pk_l['on_request'] : '' );

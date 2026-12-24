@@ -17,8 +17,8 @@
 }
 .pk [hidden] { display: none !important; }
 .pk :is(a, button, summary, label) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.pk :where(.pk-configure, .pk-rooms, .pk-about, dialog) :where(a, button) { color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit; }
-.pk :where(.pk-configure, .pk-rooms, dialog) :where(button) { background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
+.pk :where(.pk-configure, .pk-rooms, .pk-about, dialog) :where(a, button):where(:not(.ad-btn)) { color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit; }
+.pk :where(.pk-configure, .pk-rooms, dialog) :where(button:not(.ad-btn)) { background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
 .pk :is(a, button, summary, input, textarea):focus-visible { outline: 2px solid var(--color-focus-ring, currentColor); outline-offset: 3px; }
 .pk :is(p, h1, h2, ul, ol, dl, dd, figure, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; }
 .pk :is(ul, ol) { list-style: none; }
@@ -146,6 +146,12 @@
 .pk .pk-swatches--long .pk-round { max-width: 52px; }
 .pk .pk-swatches--long .pk-name { margin-top: 8px; font-size: 12px; line-height: 1.25; text-align: center; color: var(--pk-sub); overflow-wrap: anywhere; }
 .pk .pk-swatches--long :is([aria-current], [aria-checked="true"]) .pk-name { color: var(--ink); font-weight: 600; }
+/* Colours whose maker gives no sample are words (docs/rules/design.md: never a painted square). */
+.pk .pk-swatches--words { display: flex; flex-wrap: wrap; gap: 0 clamp(15px, 1.65vw, 36px); max-width: none; padding: 6px 0 0; }
+.pk .pk-swatches--words .pk-round { display: none; }
+.pk .pk-swatches.pk-swatches--words .pk-name { position: relative; display: inline-flex; align-items: center; width: auto; height: auto; min-height: 44px; overflow: visible; clip-path: none; color: #5f5a53; font-size: 15px; font-weight: 500; }
+.pk .pk-swatches--words :is([aria-current], [aria-checked="true"]) .pk-name { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
+.pk .pk-swatches--words .pk-swatch:focus-visible { outline: 2px solid var(--color-focus-ring, currentColor); }
 .pk .pk-find input { width: 100%; min-height: 44px; margin-top: 10px; padding: 0; border: 0; border-bottom: 1px solid var(--color-border-control, var(--ink)); border-radius: 0; background: none; color: inherit; font: inherit; font-size: 16px; }
 .pk .pk-nomatch { padding-top: 10px; font-size: 14px; }
 .pk :is(.pk-textures, .pk-surfaces) { display: flex; flex-wrap: wrap; gap: 0 clamp(15px, 1.65vw, 36px); margin-top: 14px; font-size: 15px; }
