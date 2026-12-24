@@ -455,6 +455,17 @@ function relatedOf(ctx: Context, item: ItemMatch): SiteProduct["related"] {
   });
 }
 
+/** Of those, the pieces sold apart that the maker names as fitting this one (D-222), each with what says so. */
+function optionsOf(ctx: Context, item: ItemMatch): SiteProduct["options"] {
+  const listed = item.item?.related ?? [];
+  const related = relatedOf(ctx, item) ?? [];
+  const options = listed.flatMap((entry, at) => {
+    const target = related[at];
+    return entry.option === true && target !== undefined ? [{ product: target, source: entry.proof }] : [];
+  });
+  return options.length === 0 ? undefined : options;
+}
+
 function mapProduct(
   ctx: Context,
   product: CollectedProductEntry,
@@ -511,6 +522,7 @@ function mapProduct(
   const previewAt = preview === undefined ? -1 : shown.findIndex((image) => image.file === preview.image);
   if (preview !== undefined && previewAt === -1) refuse(ctx.files.site, `products.items["${item.key}"].preview.image`, `"${preview.image}" is not a picture this product shows`);
   const related = relatedOf(ctx, item);
+  const options = optionsOf(ctx, item);
   const cardFile = item.item?.card;
   const cardAt = cardFile === undefined ? 0 : shown.findIndex((image) => image.file === cardFile);
   if (cardAt === -1) refuse(ctx.files.site, `products.items["${item.key}"].card`, `"${cardFile}" is not a photograph this product shows`);
@@ -608,7 +620,8 @@ function mapProduct(
     media: { card: gallery[cardAt] ?? { src: null, width: null, height: null, alt, rights: "review" } },
     imageMode: item.item?.imageMode ?? products.imageMode,
     ...(related === undefined ? {} : { related }),
-    ...(preview === undefined ? {} : { preview: { ...preview, image: previewAt } }),
+    ...(options === undefined ? {} : { options }),
+    ...(preview === undefined ? {} : { preview: { ...preview, image: previewAt, src: gallery[previewAt]?.src ?? refuse(ctx.files.site, `products.items["${item.key}"].preview.image`, "the picture has no file") } }),
   };
   return { record, jobs: shown.map((image) => pictureJob(ctx, image.file, slug, image)), keyed };
 }

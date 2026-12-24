@@ -7,35 +7,9 @@ import { pathToFileURL } from "node:url";
 import { checkFilters } from "./phone-filter.mjs";
 
 const examples = [
-  ["ceramica-cielo-itaca-washbasin-suspended-cabinet-128", ".sp-option:has(input[name=basin]:not(:checked))", "bas"],
   ["fantini-nostromo-5002e804wf", ".tp-choice:has(input:enabled:not(:checked))", "fin"],
   ["florim-sensiterre-cubo", ".ps-choice:has(input:not(:checked))", "cod"],
 ];
-
-// Each shortcut describes the actual checked option, even after a language or viewport change.
-async function checkPartLinks(page) {
-  const links = page.locator(".mobile-actions .sp-finish-links a");
-  assert.equal(await links.count(), 2);
-  for (const part of ["basin", "cabinet"]) {
-    const link = page.locator(`.sp-finish-links a[href="#part-${part}"]`);
-    const current = page.locator(`.sp-option:has(input[name=${part}]:checked)`);
-    const name = await current.locator(".sp-name").textContent();
-    assert.equal(await link.locator(".sp-link-value").textContent(), name);
-    const sample = current.locator(".sp-sample:not([hidden]) img");
-    if (await sample.count()) assert.equal(await link.locator("img").getAttribute("src"), await sample.getAttribute("src"));
-    const hit = await link.boundingBox();
-    assert(hit && hit.height >= 44 && hit.width >= 44);
-    const before = page.url();
-    await link.tap();
-    assert.equal(page.url(), before);
-    assert(await current.locator("input").evaluate(radio => {
-      const box = radio.getBoundingClientRect();
-      const top = document.querySelector("header.header").getBoundingClientRect().bottom;
-      const bottom = document.querySelector(".mobile-actions").getBoundingClientRect().top;
-      return document.activeElement === radio && box.top >= top - 1 && box.bottom <= bottom + 1;
-    }));
-  }
-}
 
 export async function checkPhone(page, base, lang) {
   const prefix = base + (lang === "en" ? "/en" : "");
@@ -61,7 +35,6 @@ export async function checkPhone(page, base, lang) {
     const before = await saved();
     assert.equal(await page.locator(".mobile-actions > .mobile-selection").count(), 0);
     const initial = await button.getAttribute("aria-description");
-    if (key === "bas") await checkPartLinks(page);
     if (key === "cod") {
       const choices = page.locator(".ps-choice");
       assert.equal(await choices.count(), 2);
@@ -91,7 +64,6 @@ export async function checkPhone(page, base, lang) {
     assert(await button.evaluate(node => node === document.activeElement));
     await page.locator(option).first().tap();
     assert.notEqual(await button.getAttribute("aria-description"), initial);
-    if (key === "bas") await checkPartLinks(page);
     assert.equal(await button.getAttribute("aria-pressed"), "false");
     const query = new URL(page.url()).searchParams;
     assert(query.has(key));

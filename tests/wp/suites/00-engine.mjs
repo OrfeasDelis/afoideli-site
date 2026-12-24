@@ -16,6 +16,7 @@ const TEST_ADDRESSES = [
   ["/products/zz-test-sani-onda-bath", "/categories/sanitary"],
   ["/collections/zz-test-sani-onda", "/categories/sanitary"],
   ["/brands/zz-test-sani", "/categories/sanitary"],
+  ["/products/zz-test-sani-adapts", "/categories/sanitary"],
   ["/brands/zz-test-directory", "/brands"],
   ["/brands/zz-test-bare", "/brands"],
   ["/collections/zz-test-sanicol-aria", "/categories/sanitary"],

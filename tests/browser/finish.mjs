@@ -7,7 +7,8 @@ import { pathToFileURL } from "node:url";
 const OPENERS = ["/collections/florim-sensiterre/", "/collections/fantini-nostromo/", "/collections/ceramica-cielo-enjoy/",
   "/collections/euval-matheria/", "/collections/original-parquet-impregnati/", "/collections/mutina-emisferi/",
   "/collections/scavolini-poetica/", "/collections/tubes-terre/", "/brands/mutina/",
-  "/products/fantini-nostromo-5002e013b-4400m111a/", "/products/florim-sensiterre-cubo/"];
+  "/products/fantini-nostromo-5002e013b-4400m111a/", "/products/florim-sensiterre-cubo/",
+  "/categories/sanitary/", "/products/ceramica-cielo-itaca-wall-hung-rimless/", "/products/ceramica-cielo-itaca-washbasin-floor-cabinet-128/"];
 const waiting = page => page.locator(".mv-wait").count();
 const named = page => page.evaluate(() => [...document.querySelectorAll("img")]
   .filter(img => img.offsetWidth > 0 && getComputedStyle(img).viewTransitionName === "afd-photo").length);

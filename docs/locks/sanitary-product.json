@@ -2,9 +2,9 @@
   "id": "sanitary-product",
   "title": "Sanitary product page",
   "state": "locked",
-  "version": 11,
+  "version": 13,
   "lockedOn": "2026-12-17",
-  "decision": "D-215",
+  "decision": "D-222",
   "specification": "docs/design/pages/SANITARY_PRODUCT.md",
   "records": {
     "type": "product",
@@ -72,9 +72,14 @@
     "media.card.alt.el",
     "media.card.alt.en",
     "media.card.position",
+    "imageMode",
     "related[].type",
     "related[].id",
+    "options[].product.type",
+    "options[].product.id",
     "preview.image",
+    "preview.src",
+    "preview.review",
     "preview.parts[].part",
     "preview.parts[].outline",
     "preview.parts[].sample.x",
@@ -136,32 +141,33 @@
     "type": "product",
     "initial": [
       "the head tags and structured data",
-      "the trail, the maker, the save + and the heading",
-      "every photograph of the product's own gallery, the opening selection's first, the front view last",
-      "the facts: size, code, designer, the other key facts, a caution, the features",
+      "the trail, the maker, the name and the type",
+      "the opening picture and the address of every other of the product's own gallery",
       "every finish's name and round sample, by part, the opening selection chosen",
-      "the «Try finishes» front view and its traced layers, where the record holds a tracing",
-      "the files, the related pieces' cards (bounded by the record's related list), the request band"
+      "the illustration's outlines, where the record holds an approved tracing",
+      "the dimensions, the details, the optional pieces, the files and the maker's caution, each where the record holds it",
+      "the collection's rooms (at most eight), the related pieces' cards (bounded by the record's related list), the request band"
     ],
     "onDemand": [],
     "tests": [
       "tests/wp/suites/sanitary-product.mjs",
+      "tests/browser/sanitary-product.mjs",
       "tests/content/integrity.test.ts",
       "tests/scripts/digest/digest-products.test.ts",
-      "tests/browser/mobile.mjs",
       "tests/browser/hierarchy.mjs",
       "tests/browser/shortlist.mjs",
       "tests/browser/enquiries.mjs",
-      "tests/browser/selection-flow.mjs"
+      "tests/browser/selection-flow.mjs",
+      "tests/browser/moodboards-add.mjs"
     ]
   },
   "pins": {
-    "docs/locks/sanitary-product.md": "29c47132ec90b34e10bf13a7f2d377cf7068ddfc28c30c646792d08cfcd863d5",
-    "docs/design/pages/SANITARY_PRODUCT.md": "0999fe9c6efa7a3aa5817248dec6d076a5c65c7436ca62cedf7618048798b318",
-    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "da4a93a3b3cf9eeec6208f887ae19739fb3e3d463bf960b05c9b338b798634d2",
-    "web/wp-content/themes/afoideli/views/sanitary-product.php": "8d9907e5c5f00ce4b6f1b7ebc142dbe6b0245568da0dbf20e42c9acc42826978",
-    "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "1c03d785b8b7748122ea19c221227ae0323fb89fff440fb4bbfe3c8d8be6b486",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "70b26b44ffc0b9bd00a02c1385b970722e5d67dbfd4ac9a504101cde3b8adf98"
+    "docs/locks/sanitary-product.md": "47f596288dec1ec35247af727550c46ed4f14fc5fc6eeed13baadf1e982899c1",
+    "docs/design/pages/SANITARY_PRODUCT.md": "b20248e92380f80f38a962b93b5627f27afeb77bbfe46544c886deddb2d1bb9a",
+    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "2bc0982f75f7b02bafb3b6be618820b1cbf384650b97b45e2f5ffa07851d1e49",
+    "web/wp-content/themes/afoideli/views/sanitary-product.php": "8c2545352eeae3fb41588e05a80eda7fa06b1e3235a28c177a287ba8f429f15f",
+    "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "54ebea01bf43de54e01adb97e1987c2bdb9d7db6a5535bd899cf9550da633510",
+    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "a12b7318d73c3f06fd998e5dd11cace8299a4ada42bccf42ed9e5130b5fe9bd5"
   },
   "history": [
     {
@@ -229,6 +235,18 @@
       "date": "2026-12-22",
       "decision": "D-215",
       "note": "The closing room's picture is chosen by one function, from the record or from the collection's prepared card."
+    },
+    {
+      "version": 12,
+      "date": "2026-12-24",
+      "decision": "D-222",
+      "note": "rooms first, one toolbar, the shared look, pinned with the category"
+    },
+    {
+      "version": 13,
+      "date": "2026-12-24",
+      "decision": "D-222",
+      "note": "one naming rule for the three pages; the studio photograph on phones"
     }
   ]
 }

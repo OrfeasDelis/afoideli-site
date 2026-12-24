@@ -2,14 +2,18 @@
   "id": "furniture-category",
   "title": "Bathroom furniture category page",
   "state": "locked",
-  "version": 1,
+  "version": 2,
   "lockedOn": "2026-12-22",
-  "decision": "D-213",
+  "decision": "D-222",
   "specification": null,
   "records": null,
   "layout": {
     "files": [
-      "web/wp-content/plugins/afoideli-core/inc/listing/families/furniture-category.php"
+      "web/wp-content/plugins/afoideli-core/inc/listing/families/furniture-category.php",
+      "web/wp-content/themes/afoideli/views/furniture-category.php",
+      "web/wp-content/themes/afoideli/views/furniture-category-card.php",
+      "web/wp-content/themes/afoideli/assets/css/furniture-category.css",
+      "web/wp-content/themes/afoideli/assets/js/furniture-category.js"
     ],
     "slots": []
   },
@@ -85,8 +89,12 @@
     }
   },
   "pins": {
-    "docs/locks/furniture-category.md": "22056d2899db24979cd94caa3b07d45223d13a8fee04b6c52028d7d43ca6777b",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/furniture-category.php": "7585278d2abaea713ed7fbbd79641b5227ed5d20dd5fd9ce85177c8999f718c7"
+    "docs/locks/furniture-category.md": "f6c8b0fd684b52605948fde06ff46e75278d06b01d70e9de29aea296d15e1747",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/furniture-category.php": "7585278d2abaea713ed7fbbd79641b5227ed5d20dd5fd9ce85177c8999f718c7",
+    "web/wp-content/themes/afoideli/views/furniture-category.php": "dc99ae1884f27d87c0a7bd82417d40e8b66252c9a700b8d45cce98ac1d490e97",
+    "web/wp-content/themes/afoideli/views/furniture-category-card.php": "aef0c19c8306063f4f5f19d6f48e24c58e3d7d090c16d788a7458febe96d1f52",
+    "web/wp-content/themes/afoideli/assets/css/furniture-category.css": "c8712a68f85e557fd7967bc6e71b5471a9ed45e1bad74289ed27340fe62892b4",
+    "web/wp-content/themes/afoideli/assets/js/furniture-category.js": "84aaef72ba6e7b0467022c794310cdefeec0024ff9f42ae4f2eece8599f9691b"
   },
   "history": [
     {
@@ -94,6 +102,12 @@
       "date": "2026-12-22",
       "decision": "D-213",
       "note": "locked with the owner's merge of #132"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-24",
+      "decision": "D-222",
+      "note": "its own theme files, moved unchanged from the sanitary category"
     }
   ]
 }

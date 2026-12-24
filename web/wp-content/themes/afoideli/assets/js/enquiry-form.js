@@ -700,7 +700,9 @@
         for (const item of state.context) {
           const superseded = item.kind === "page" && context.some(choice => product(choice) === page);
           const replaced = item.kind === "choice" && (newRequest || (request.replace && context.some(choice => product(choice) === product(item))));
-          if (superseded || replaced || (newRequest && item.kind === "note")) dispatch({ kind: "remove", id: item.id });
+          // A page may name the products it no longer asks about: an optional piece taken out again.
+          const dropped = item.kind === "choice" && Array.isArray(request.drop) && request.drop.includes(product(item));
+          if (superseded || replaced || dropped || (newRequest && item.kind === "note")) dispatch({ kind: "remove", id: item.id });
         }
         for (const text of request.notes || []) {
           const label = String(text).replace(/\s+/gu, " ").trim();

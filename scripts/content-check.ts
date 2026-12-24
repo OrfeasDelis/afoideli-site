@@ -99,6 +99,9 @@ async function check(options: Options): Promise<number> {
   let code = 0;
   if (problems.length === 0) {
     console.log(`content:check: ${fileCount} files, no problems (stage: ${options.stage})`);
+    // A tracing nobody has looked at is no problem of the record's, and no page draws it (D-222): said here, so that it is not forgotten.
+    const waiting = Object.entries(files).filter(([name, value]) => name.startsWith("products/") && (value as { preview?: { review?: string } } | null)?.preview?.review === "pending").map(([name]) => name.slice(9, -5));
+    if (waiting.length > 0) console.log(`content:check: ${waiting.length} «Try finishes» tracing(s) wait for the owner's look: ${waiting.join(", ")}`);
   } else {
     console.log(`content:check: ${summarize(problems)} (stage: ${options.stage})\n`);
     console.log(formatProblems(problems));

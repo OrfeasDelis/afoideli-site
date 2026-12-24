@@ -170,5 +170,21 @@
       "type": "product",
       "id": "ceramica-flaminia-app-qkcw09"
     }
+  ],
+  "options": [
+    {
+      "product": {
+        "type": "product",
+        "id": "ceramica-flaminia-app-qkcw07"
+      },
+      "source": "QKCW07's sheet (documents/App_en.pdf, page 36, seen rendered) names AP118 under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118's own sheet (documents/AP118_en.pdf, page 1, seen rendered) names «Soft-closing thermosetting wrapping seat&cover (QKCW07)» among its complements; the seat's page lists ART. AP118 among its matching products."
+    },
+    {
+      "product": {
+        "type": "product",
+        "id": "ceramica-flaminia-app-qkcw09"
+      },
+      "source": "QKCW09's sheet (documents/App_en.pdf, page 37, seen rendered) names AP118 under «Complements:» «Wall hung wc App (AP118 - AP118G - AP118S)»; AP118's own sheet (documents/AP118_en.pdf, page 1, seen rendered) names «SLIM soft-closing thermosetting seat&cover (QKCW09)» among its complements; the seat's page lists ART. AP118 among its matching products."
+    }
   ]
 }

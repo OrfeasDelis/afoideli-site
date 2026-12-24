@@ -2,9 +2,9 @@
   "id": "sanitary-category",
   "title": "Sanitary category page",
   "state": "locked",
-  "version": 11,
+  "version": 14,
   "lockedOn": "2026-12-15",
-  "decision": "D-211",
+  "decision": "D-222",
   "specification": "docs/design/pages/SANITARY_CATEGORY.md",
   "records": null,
   "layout": {
@@ -14,7 +14,12 @@
       "web/wp-content/themes/afoideli/views/sanitary-category.php",
       "web/wp-content/themes/afoideli/views/sanitary-category-card.php",
       "web/wp-content/themes/afoideli/assets/css/sanitary-category.css",
-      "web/wp-content/themes/afoideli/assets/js/sanitary-category.js"
+      "web/wp-content/themes/afoideli/assets/js/sanitary-category.js",
+      "web/wp-content/themes/afoideli/inc/sanitary-shared.php",
+      "web/wp-content/themes/afoideli/views/sanitary-opener.php",
+      "web/wp-content/themes/afoideli/views/sanitary-product-card.php",
+      "web/wp-content/themes/afoideli/assets/css/sanitary.css",
+      "web/wp-content/themes/afoideli/assets/js/sanitary.js"
     ],
     "slots": []
   },
@@ -27,21 +32,21 @@
     "type": "category",
     "initial": [
       "the head tags and structured data",
-      "the sub-categories, the tabs with their counts, the offered groups without choices",
-      "24 cards of each list (config/budgets.json, batch), each product with its finish count and strip",
-      "a plain link to the next page of each list",
-      "a product's finish disclosure linking its page"
+      "up to 12 rooms, one of them asked for by the browser",
+      "the tabs of the fixtures that hold a product, the totals of the lists, the offered groups without choices, three samples",
+      "24 cards of each list (config/budgets.json, batch)",
+      "a plain link to the next page of each list"
     ],
     "onDemand": [
       "the next batch of a list",
-      "the cards, counts, remaining choices and chosen swatches of a selection",
-      "a group's choices with their counts, 200 at a time",
-      "a product's finish chart, when it is opened",
+      "a panel's choices when it is opened, 200 at a time, and the number a draft would show",
+      "the cards, counts, remaining choices and chosen samples of a selection",
       "the indexed results for a restored or shared selection"
     ],
     "tests": [
       "tests/php/sanitary-category.test.php",
       "tests/wp/suites/sanitary-category.mjs",
+      "tests/browser/sanitary-category.mjs",
       "tests/browser/phone-filter.mjs",
       "tests/browser/filters-share.mjs",
       "tests/browser/selection-flow.mjs"
@@ -64,6 +69,8 @@
         "order",
         "media.card",
         "media.hero",
+        "media.wide",
+        "media.gallery",
         "colours[].swatch",
         "colours[].status"
       ],
@@ -93,14 +100,19 @@
     }
   },
   "pins": {
-    "docs/locks/sanitary-category.md": "833a7112eac6c4210bc81f316de9e77adc1c239ee4f35b78edd288e42ffbd165",
-    "docs/design/pages/SANITARY_CATEGORY.md": "44e03352490635b35db82e39959812efb6940cba2b8859df3bc6fe0c8bde591f",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-category.php": "421396000b73f171c1c1c7a3f337ce907d3e3fb5167450d2b8478088a08d5ccf",
-    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "42961b61cf1a3d85fb8a0473afc907866218af12c42a8bc49fee7c1811d853e6",
-    "web/wp-content/themes/afoideli/views/sanitary-category.php": "dc99ae1884f27d87c0a7bd82417d40e8b66252c9a700b8d45cce98ac1d490e97",
-    "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "aef0c19c8306063f4f5f19d6f48e24c58e3d7d090c16d788a7458febe96d1f52",
-    "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "c8712a68f85e557fd7967bc6e71b5471a9ed45e1bad74289ed27340fe62892b4",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "84aaef72ba6e7b0467022c794310cdefeec0024ff9f42ae4f2eece8599f9691b"
+    "docs/locks/sanitary-category.md": "2f70ee18c41600c57211ec8d577fe2687bb424f44e8c54df56c377bb73861fd7",
+    "docs/design/pages/SANITARY_CATEGORY.md": "a1ba0ca283cb50cf1d5919370362ea197d94eee37a92f4c746aef85a52f6270d",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-category.php": "cada719ef40d82ae645c006c33c7f1544500f1acc5d18205989374c4e7ca07fd",
+    "web/wp-content/themes/afoideli/inc/sanitary-category.php": "f215ead7a8d839ec3ead929aa684724985d95c3c5908b3b1b24119cfd9689be7",
+    "web/wp-content/themes/afoideli/views/sanitary-category.php": "79b0a5b848ff99b57ebc7b846332e98be9bdd1cbe92d26ac15881a184487ced6",
+    "web/wp-content/themes/afoideli/views/sanitary-category-card.php": "c61ee8b5270dd7e6736e9bbbf1fe4ac191cc54d86124a7c86ecf0febf460f061",
+    "web/wp-content/themes/afoideli/assets/css/sanitary-category.css": "ad06d5999cad6ef3305b0f1b2d1535ca3b89675f16358fd40ca2f6873a005e8f",
+    "web/wp-content/themes/afoideli/assets/js/sanitary-category.js": "0fd51221004b4ca5ba6bb75e38d734b60ec06801ffa9ae7fb9698c812b7ae68f",
+    "web/wp-content/themes/afoideli/inc/sanitary-shared.php": "1e1de1a537779c883dc27a39ebade221b38a509fd71d5deabad4fec78690c0e3",
+    "web/wp-content/themes/afoideli/views/sanitary-opener.php": "990e65d20508596a8f5f80fd54e66cb3a4da15265f0f610a3432517fc08bea9c",
+    "web/wp-content/themes/afoideli/views/sanitary-product-card.php": "f13c16e16ef77e625c515be79d7cc8641c2529c80efc81f1565d39224f167fd3",
+    "web/wp-content/themes/afoideli/assets/css/sanitary.css": "649c4d401d732f67b795a26a66473b2670569cdd232dde9848b1f3d3019aa3c0",
+    "web/wp-content/themes/afoideli/assets/js/sanitary.js": "1dcb7c0f28573b845ba68bafc884735b7ef21780b3ab9b894aa082b12e15aa1c"
   },
   "history": [
     {
@@ -168,6 +180,24 @@
       "date": "2026-12-22",
       "decision": "D-211",
       "note": "one Type filter of general kinds, colour families, quieter cards; also draws furniture"
+    },
+    {
+      "version": 12,
+      "date": "2026-12-24",
+      "decision": "D-222",
+      "note": "rooms first, one toolbar, the shared look (sanitary.css, sanitary.js)"
+    },
+    {
+      "version": 13,
+      "date": "2026-12-24",
+      "decision": "D-222",
+      "note": "rooms first, one toolbar, the shared look, pinned with the category"
+    },
+    {
+      "version": 14,
+      "date": "2026-12-24",
+      "decision": "D-222",
+      "note": "one naming rule for the three pages; the studio photograph on phones"
     }
   ]
 }

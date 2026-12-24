@@ -29,7 +29,7 @@ Prices, stock, delivery times, discounts and ratings; a maker's own filters.
 
 ## 2. How the page is laid out
 
-As `sanitary-category.md`, part 2, from the same theme files, which are pinned there. This lock pins the mapping,
+Its own files since D-222 (`furniture-category.php`, its card, sheet and script, moved unchanged from the sanitary category), pinned here with the mapping,
 `inc/listing/families/furniture-category.php`, which calls the sanitary mapping's functions for its own category. The
 page differs only in its words, its types and its lack of sub-categories.
 

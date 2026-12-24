@@ -1,570 +1,474 @@
 /*
- * Afoi Deli theme: sanitary-product.js, loaded on the sanitary product family's pages only, after the theme's own scripts
- * (inc/sanitary-product.php, through the filter afoideli_page_scripts). The page is complete without it: every
- * photograph, fact, finish name and round sample, file and the form are in the HTML the server sends, which also opens
- * on the selection of the address (`?fin=`, or `?bas=`, `?cab=`, `?tow=` for a piece chosen part by part). This is the
- * approved proposal's script (docs/design/proposals/sanitary-product/proposal.js, #50) ported to the template's markup:
- *   - one finish per part; only a photograph the record ties to a finish carries it, and a photographed pair carries one
- *     finish of each part; without its own photograph the front view is shown, labelled as a reference, with the
- *     maker's own round sample beside it;
- *   - the gallery's steps, thumbnails, swipe, keys and viewer; the names of the samples;
- *   - the address, the other language's link and the related pieces' links follow the selection (a related piece's
- *     link carries it only where that piece documents the same finishes);
- *   - the saved item is the piece in its selection; the code follows a finish's own code; copy the code;
- *   - the «Try finishes» preview, where the record holds its tracing: the chosen samples over each part of the front
- *     view, never applied to the maker's photographs and never saved as one;
- *   - the request names the piece, its code, its selection and the files asked for, and keeps what the visitor wrote.
- * It reads only what the server sent; it names no record and no word of its own: every word it writes is read from the
- * page. Plain script, no library. Nothing throws when a piece of the page is missing.
+ * Afoi Deli theme: sanitary-product.js, loaded on the sanitary product family's pages only, after sanitary.js
+ * (inc/sanitary-product.php, D-222). The server sends the page open on the address's choice (`?fin=`, or `?bas=`,
+ * `?cab=`, `?tow=` with `&sel=part` while a part is undecided; `&opt=`, `&opf=` for an optional piece); this makes a
+ * new choice in place:
+ *   - the stage shows the photograph that proves the whole choice; else the illustration over the front view, where the
+ *     page holds one and every part is chosen; else the original photograph, said to be a reference, with the samples.
+ *     Its arrows, thumbnails, swipe and modes; the enlarged view (AFD.sanware.view);
+ *   - the address, the other language's link and the links of the pieces that document the same finishes follow;
+ *   - the saved item is the piece in its choice, with a photograph and its samples, never the illustration; an optional
+ *     piece is saved and asked for on a line of its own;
+ *   - a request names the piece, the optional piece and the files asked for by their addresses, which the server reads.
+ * It names no record and holds no word of its own: every one is read from the page. Nothing throws when a part of the
+ * page is missing.
  */
 (() => {
   "use strict";
-
   const w = window;
   const d = document;
-  const page = d.querySelector("main.sp");
-  if (page === null) return;
+  const page = d.querySelector(".sw-product");
+  const ware = w.AFD && w.AFD.sanware;
+  if (page === null || !ware) return;
+  const one = (selector, root = page) => root.querySelector(selector);
+  const all = (selector, root = page) => [...root.querySelectorAll(selector)];
+  const read = (text, fallback) => { try { return JSON.parse(text); } catch { return fallback; } };
+  const plain = event => !event.button && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+  const product = read(page.dataset.product, {});
+  const words = read(page.dataset.words, {});
+  const phone = w.matchMedia("(max-width: 760px)");
 
-  const one = (selector, root = page) => (root === null || root === undefined ? null : root.querySelector(selector));
-  const all = (selector, root = page) => (root === null || root === undefined ? [] : Array.from(root.querySelectorAll(selector)));
-  const read = (node) => (node === null ? "" : node.textContent.replace(/\s+/gu, " ").trim());
-  const ordinary = (e) => !e.button && !e.altKey && !e.shiftKey && !e.ctrlKey && !e.metaKey;
-  const site = () => w.AFD || {};
-  const sheet = one(".sp-sheet");
-  const pending = sheet === null ? "" : sheet.dataset.pending || "";
-  const gallery = one(".sp-gallery");
-  const track = one(".sp-track");
-  const shots = all(".sp-shot");
-  const thumbs = all(".sp-thumb");
-  const caption = one("[data-caption]");
-  const reference = gallery === null ? 0 : Number(gallery.dataset.reference) || 0;
-  const viewer = one(".sp-dialog");
-  const full = one(".sp-full");
-  const fit = one(".sp-fit");
-  const sections = all(".sp-finishes");
-  const parted = page.classList.contains("sp-vanity");
-  const english = d.documentElement.lang.startsWith("en");
-  const pickFinish = english ? "Choose finish" : "Επιλέξτε φινίρισμα";
-  const undecided = english ? "Undecided" : "Χωρίς επιλογή";
-  // Each palette: its part ("" for a piece of one part), its key in the address and its radios.
-  const palettes = sections.map((section) => ({
-    part: section.dataset.part || "",
-    key: section.dataset.key || "fin",
-    shortcut: one('.sp-finish-links a[href="#' + section.getAttribute("aria-labelledby") + '"]'),
-    section,
-    radios: all('.sp-option input[type="radio"]', section),
+  // ---- the choice
+  // Each palette: its key in the address, the part it is of ("" for a piece of one part), its radios.
+  const palettes = all("[data-key][data-for]").map(box => ({
+    key: box.dataset.key,
+    part: box.dataset.for,
+    title: box.dataset.title,
+    box,
+    radios: all("input[type=radio]", box),
+    label: all(`[data-part="${box.dataset.key}"]`),
   }));
-  const names = one(".sp-names");
-  const code = one("[data-code]");
-  const baseCode = code === null ? "" : code.dataset.base || read(code);
-  const warning = one(".sp-unavailable");
-  const save = one(".sp-save");
-  const brand = read(one(".sp-brand"));
-  const model = {
-    id: page.dataset.id || "",
-    kind: "model",
-    name: page.dataset.name || read(one(".sp-head h1")),
-    brand: page.dataset.brand || brand,
-    href: page.dataset.href || w.location.pathname,
-    image: page.dataset.image || null,
-  };
-  let index = 0;
+  const tabs = all(".part[aria-controls]");
+  const pieces = all("input[name=opt]");
+  const warning = one("#badlink");
+  const chosen = palette => palette.radios.find(radio => radio.checked) || null;
+  const picks = () => palettes.map(chosen).filter(Boolean);
+  const whole = () => palettes.length > 0 && palettes.every(chosen);
+  const piece = () => pieces.find(radio => radio.checked) || null;
+  const finishesOf = radio => all(`.piece-finish[data-piece="${radio.value}"] input`);
+  const finishOf = radio => finishesOf(radio).find(input => input.checked) || null;
 
-  const nameOf = (input) => (input ? read(one(".sp-name", input.closest(".sp-option"))) : "");
-  const chosen = (palette) => palette.radios.find((radio) => radio.checked) || null;
-  const sampleOf = (input) => (input ? one(".sp-sample:not([hidden]) img", input.closest(".sp-option")) : null);
-  const titleOf = (palette) => read(one("h2", palette.section)).replace(/\s*\(\d+\)$/u, "");
-  const materialOf = (input) => (input ? read(one(".sp-group-name", input.closest(".sp-group"))) : "");
-  // Whether a shot shows the current selection: every part's chosen finish (a pair), or a piece of one part's finish.
-  const matches = (shot) =>
-    palettes.length > 0 &&
-    palettes.every((palette) => {
+  /** The choice as the address and an item write it. */
+  function params() {
+    const query = new URLSearchParams();
+    for (const palette of palettes) if (chosen(palette)) query.set(palette.key, chosen(palette).value);
+    if (query.size && query.size < palettes.length) query.set("sel", "part");
+    return query;
+  }
+  const withQuery = (path, query) => path + (query.size ? "?" + query : "");
+  /** «Lino», or «Νιπτήρας · Avena / Έπιπλο · Ξύλο · Rovere sbiancato». */
+  function selection() {
+    if (palettes.length < 2) return picks().map(radio => radio.dataset.name).join("");
+    return palettes.map(palette => {
       const radio = chosen(palette);
-      const shown = palette.part === "" ? shot.dataset.finish : shot.dataset[palette.part === "towel-rail" ? "towelRail" : palette.part];
-      return radio !== null && shown === radio.value;
-    });
-  const empty = (shot) => shot.classList.contains("ad-media--empty");
-
-  /** The words of the selection: «Lino», or «Νιπτήρας · Avena / Έπιπλο · Ξύλο · Rovere sbiancato». */
-  function selectionWords() {
-    if (!parted) return nameOf(palettes.length > 0 ? chosen(palettes[0]) : null);
-    return palettes
-      .map((palette) => {
-        const radio = chosen(palette);
-        if (radio === null) return [titleOf(palette), undecided].join(" · ");
-        const material = palette.part === "basin" ? "" : materialOf(radio);
-        return [titleOf(palette), material, nameOf(radio)].filter(Boolean).join(" · ");
-      })
-      .filter(Boolean)
-      .join(" / ");
+      const material = radio && radio.closest("[data-name]:not(input)");
+      return [palette.title, material ? material.dataset.name : "", radio ? radio.dataset.name : words.undecided].filter(Boolean).join(" · ");
+    }).join(" / ");
   }
-  /** The selection as the address writes it. */
-  function query() {
-    const params = new URLSearchParams();
-    for (const palette of palettes) {
-      const radio = chosen(palette);
-      if (radio !== null) params.set(palette.key, radio.value);
-    }
-    if (params.size && params.size < palettes.length) params.set("sel", "part");
-    const text = params.toString();
-    return text === "" ? "" : "?" + text;
-  }
+  const codeOf = () => (palettes.length === 1 && chosen(palettes[0])?.dataset.code) || product.code || "";
+  const samples = radios => radios.map(radio => ({ src: radio.dataset.sample })).filter(sample => sample.src);
 
-  // ---------------------------------------------------------------------------------------------- save
-
-  /** The saved item: the piece in its selection. A shortlist can hold two selections of the same piece apart. */
-  function syncSave() {
-    const saved = site().saved;
-    if (save === null || !saved || !saved.store || typeof saved.toggle !== "function" || model.id === "") return;
-    let item = model;
-    const picked = palettes.filter((palette) => chosen(palette));
-    if (picked.length) {
-      const partial = picked.length < palettes.length;
-      const own = shots.find((shot) => matches(shot) && !empty(shot));
-      const sample = picked.length === 1 ? sampleOf(chosen(picked[0])) : null;
-      item = {
-        ...model,
-        kind: "selection",
-        id: [model.id, ...picked.map((palette) => (partial ? "part-" + palette.key + "-" : "") + chosen(palette).value)].join("-"),
-        href: model.href + query(),
-        sel: [code === null ? "" : read(code), selectionWords()].filter(Boolean).join(" · "),
-        image: own ? own.href : sample ? sample.src : model.image,
-      };
-    }
-    saved.toggle(save, { variant: "secondary", item });
-  }
-
-  // ---------------------------------------------------------------------------------------------- the gallery
-
-  function show(n) {
-    if (shots.length === 0) return;
-    index = (n + shots.length) % shots.length;
-    const shot = shots[index];
-    shots.forEach((s, i) => {
-      s.hidden = i !== index;
-    });
-    thumbs.forEach((button, i) => button.setAttribute("aria-current", String(i === index)));
-    const count = String(index + 1).padStart(2, "0") + " / " + String(shots.length).padStart(2, "0");
-    for (const label of all("[data-count]")) label.textContent = count;
-    const missing = empty(shot);
-    const selected = palettes.length > 0 && palettes.every((palette) => chosen(palette) !== null);
-    const fallback = palettes.some((palette) => chosen(palette)) && !matches(shot);
-    const fallbackWord = caption === null ? "" : caption.dataset.fallback || "";
-    const label = missing ? pending : fallback ? shot.dataset.subject + " · " + fallbackWord : shot.dataset.subject;
-    // The maker's sample beside the neutral front view, apart from the photograph.
-    const proof = one(".sp-proof", shot);
-    if (proof !== null) {
-      proof.hidden = missing || !selected || parted;
-      const sample = !parted && selected ? sampleOf(chosen(palettes[0])) : null;
-      const frame = one(".sp-sample", proof);
-      if (frame !== null) {
-        frame.hidden = sample === null;
-        if (sample !== null) {
-          const image = sample.cloneNode();
-          image.loading = "eager";
-          frame.replaceChildren(image);
-        }
-      }
-      const words = one("[data-sample]", proof);
-      if (words !== null) words.textContent = selectionWords();
-      if (!shot.dataset.label) shot.dataset.label = shot.getAttribute("aria-label") || "";
-      const suffix = proof.hidden ? "" : " · " + selectionWords() + " " + fallbackWord;
-      shot.setAttribute("aria-label", shot.dataset.label + suffix);
-    }
-    if (caption !== null) {
-      caption.hidden = false;
-      caption.classList.toggle("sp-reference", (fallback && (proof === null || proof.hidden)) || missing);
-      caption.textContent = count + " · " + label;
-    }
-    if (viewer !== null && viewer.open) {
-      const subject = one("[data-subject-name]");
-      if (subject !== null) subject.textContent = label;
-      if (full !== null) {
-        if (missing) full.replaceChildren();
-        else {
-          const image = one("img", shot).cloneNode();
-          // The enlarged view shows the picture itself, as before D-121: not the width its slot on the page asks for.
-          image.removeAttribute("srcset");
-          image.removeAttribute("sizes");
-          image.loading = "eager";
-          full.replaceChildren(image);
-        }
-      }
-    }
-  }
-
-  /** Shows the photograph of the selection, else the front view. */
-  function showSelection() {
-    const photo = shots.findIndex((shot) => matches(shot) && !empty(shot));
-    show(photo < 0 ? reference : photo);
-    return photo;
-  }
-
-  // ---------------------------------------------------------------------------------------------- the selection
-
-  /** Use each part's own sample. The name remains visible even if that sample is unavailable. */
-  function updateShortcut(palette, radio) {
-    const link = palette.shortcut;
-    if (!link) return;
-    one(".sp-link-value", link).textContent = nameOf(radio) || pickFinish;
-    const frame = one(".sp-sample", link);
-    const sample = sampleOf(radio);
-    frame.hidden = !sample;
-    if (!sample || one("img", frame)?.src === sample.src) return;
-    const image = sample.cloneNode();
-    image.loading = "eager";
-    // The sample's widths, with this slot's sizes, which the server printed (D-121).
-    if (image.srcset && frame.dataset.sizes) image.sizes = frame.dataset.sizes;
-    image.addEventListener("error", () => { frame.hidden = true; }, { once: true });
+  function dot(frame, src) {
+    if (!frame) return;
+    frame.classList.toggle("blank", !src);
+    if (!src) return frame.replaceChildren();
+    const image = new Image(44, 44);
+    image.alt = "";
+    image.src = src;
     frame.replaceChildren(image);
   }
+  const dots = radios => radios.filter(radio => radio.dataset.sample).map(radio => {
+    const frame = d.createElement("span");
+    frame.className = "dot";
+    dot(frame, radio.dataset.sample);
+    return frame;
+  });
 
-  /** Focus the current finish without selecting it again. Keep it clear of the actual sticky elements,
-   * including the optional preview. Expanded names can put the chosen row well below the heading. */
-  function visitPalette(event, palette) {
-    const radio = chosen(palette) || palette.radios[0];
-    if (!ordinary(event) || !radio) return;
-    event.preventDefault();
-    radio.focus({ preventScroll: true });
-    const stickyHeight = (node) => node && w.getComputedStyle(node).position === "sticky" ? node.offsetHeight : 0;
-    const top = stickyHeight(d.querySelector("header.header")) + stickyHeight(gallery);
-    const bottom = w.innerHeight - stickyHeight(one(".mobile-actions"));
-    const start = palette.section.getBoundingClientRect().top - top;
-    const end = radio.getBoundingClientRect().bottom + 8 - bottom;
-    w.scrollBy({ top: Math.max(start, end), behavior: "instant" });
+  // ---- the stage
+  const stage = one(".stage");
+  const shots = stage ? read(stage.dataset.gallery, []) : [];
+  const picture = one("#picture");
+  const trial = one(".elevation");
+  const caption = one(".caption");
+  const enlarge = one(".enlarge");
+  const thumbs = all(".thumbnav [data-shot]");
+  const modes = all(".mode [data-mode]");
+  let shot = stage ? Number(stage.dataset.shot) : 0;
+  let mode = stage ? stage.dataset.mode : "";
+  let asked = 0;
+  const proves = entry => whole() && palettes.every(palette => entry.shows[palette.part] === chosen(palette).value);
+  const canTry = () => trial !== null && !trial.dataset.failed && whole() && picks().every(radio => radio.dataset.sample);
+
+  /** Lays the chosen samples over the front view: a wooden finish door by door, its grain upright. */
+  function paint() {
+    for (const layer of all(".trace", trial)) {
+      const radio = chosen(palettes.find(palette => palette.key === layer.dataset.key));
+      const panels = read(layer.dataset.panels, []);
+      const wood = radio.dataset.material === "wood" && panels.length > 0;
+      const image = () => {
+        const sample = new Image();
+        sample.alt = "";
+        sample.src = radio.dataset.sample;
+        return sample;
+      };
+      const shade = one(".shade", layer);
+      layer.classList.toggle("veneers", wood);
+      layer.replaceChildren(...(wood ? panels.map(panel => {
+        const strip = d.createElement("span");
+        strip.style.setProperty("--at", panel[1] + "%");
+        strip.append(image());
+        return strip;
+      }) : [image()]), ...(shade ? [shade] : []));
+    }
   }
 
-  /** The words, code, address, links, saved item and request follow the selection. */
+  function look(entry) {
+    stage.classList.toggle("is-studio", entry.look === "studio");
+    stage.classList.toggle("is-cut", entry.look === "cut");
+    if (entry.wall.length) {
+      stage.style.setProperty("--wall", entry.wall[0]);
+      stage.style.setProperty("--floor", entry.wall[1]);
+    }
+  }
+  /** Shows a photograph, or the illustration. The one on the stage stays until the next is ready. */
+  function show(at, art = false) {
+    if (!stage || !shots.length) return;
+    const turn = ++asked;
+    shot = art ? Number(trial.dataset.image) : (at + shots.length) % shots.length;
+    const entry = shots[shot];
+    mode = art ? "try" : entry.room ? "room" : "product";
+    stage.dataset.mode = mode;
+    const proof = !art && proves(entry);
+    const names = picks().map(radio => radio.dataset.name).join(" / ");
+    for (const button of modes) {
+      button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+      if (button.dataset.mode === "try") button.hidden = !canTry();
+    }
+    for (const thumb of thumbs) {
+      if (!art && Number(thumb.dataset.shot) === shot) thumb.setAttribute("aria-current", "true");
+      else thumb.removeAttribute("aria-current");
+    }
+    const tied = Object.keys(entry.shows).length > 0;
+    one("[role=status]", caption).textContent = art ? words.illustrative
+      : proof || !palettes.length ? entry.subject : (tied ? entry.subject + " · " : "") + words.reference;
+    one(".mini", caption).replaceChildren(...(proof ? [] : dots(picks())));
+    enlarge.href = entry.src;
+    enlarge.setAttribute("aria-label", words.enlarge + ": " + (art ? words.illustrative + " · " + names : entry.alt));
+    if (art) {
+      paint();
+      look(entry);
+      picture.hidden = true;
+      trial.hidden = false;
+      return;
+    }
+    const current = one("img", picture);
+    const apply = image => {
+      if (turn !== asked) return;
+      look(entry);
+      if (image !== current) picture.replaceChildren(image);
+      picture.hidden = false;
+      if (trial) trial.hidden = true;
+    };
+    if (current && current.getAttribute("src") === entry.src) return apply(current);
+    const image = new Image();
+    image.alt = entry.alt;
+    if (entry.srcset) { image.sizes = stage.dataset.sizes; image.srcset = entry.srcset; }
+    if (entry.position) image.style.objectPosition = entry.position;
+    image.src = entry.src;
+    image.decode().then(() => apply(image), () => apply(image));
+  }
+  /** The view the choice asks for. */
+  function showChoice() {
+    const proof = shots.findIndex(proves);
+    if (proof >= 0) show(proof);
+    else if (canTry()) show(0, true);
+    else show(0);
+  }
+
+  if (stage && shots.length) {
+    for (const thumb of thumbs) thumb.addEventListener("click", event => {
+      if (!plain(event)) return;
+      event.preventDefault();
+      show(Number(thumb.dataset.shot));
+    });
+    for (const button of modes) button.addEventListener("click", () => {
+      const next = button.dataset.mode;
+      if (next === "try") return canTry() && show(0, true);
+      const proof = shots.findIndex(entry => entry.room === (next === "room") && proves(entry));
+      show(proof >= 0 ? proof : shots.findIndex(entry => entry.room === (next === "room")));
+    });
+    ware.swipe(stage, step => { if (shots.length > 1) show(mode === "try" ? shot : shot + step); });
+    enlarge.addEventListener("click", event => {
+      if (!plain(event)) return;
+      event.preventDefault();
+      const scenes = shots.map(entry => ({ src: entry.src, srcset: entry.srcset, alt: entry.alt, label: product.name + " · " + entry.subject + (whole() && !proves(entry) ? " · " + words.reference : "") }));
+      if (mode !== "try") return ware.view(scenes, shot);
+      // The illustration says what it is, enlarged too; the original stands beside it.
+      ware.view([{
+        label: words.illustrative + " · " + picks().map(radio => radio.dataset.name).join(" / "),
+        render: () => {
+          const copy = trial.cloneNode(true);
+          const base = one("img", copy);
+          base.removeAttribute("loading");
+          base.sizes = "100vw";
+          copy.setAttribute("role", "img");
+          copy.setAttribute("aria-label", words.illustrative);
+          return copy;
+        },
+      }, scenes[shot]], 0);
+    });
+    if (trial) one("img", trial).addEventListener("error", () => { trial.dataset.failed = "1"; if (mode === "try") showChoice(); });
+  }
+
+  // ---- the parts
+  function openPart(key) {
+    for (const tab of tabs) tab.setAttribute("aria-expanded", String(tab.dataset.part === key));
+    for (const palette of palettes) if (palette.box.matches(".finish-picker")) palette.box.hidden = palette.key !== key;
+  }
+  for (const tab of tabs) tab.addEventListener("click", () => openPart(tab.dataset.part));
+
+  /** On a phone the picture is above the samples: a new choice brings it back when it has been scrolled past. */
+  function reveal() {
+    if (!phone.matches || !stage) return;
+    const bar = d.querySelector("header.header");
+    const top = stage.getBoundingClientRect().top - (bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0);
+    const open = palettes.find(palette => palette.box.matches(".finish-picker:not([hidden])"));
+    if (top > -24 || !open) return;
+    const by = Math.max(top, open.box.getBoundingClientRect().bottom + 10 - w.innerHeight);
+    if (by < -28) w.scrollBy({ top: by, behavior: ware.reduce.matches ? "instant" : "smooth" });
+  }
+
+  // ---- what follows the choice
+  const save = one(".sp-save");
+  const pieceSave = one(".piece-save");
+  const canSave = () => Boolean(w.AFD.saved && w.AFD.saved.store && typeof w.AFD.saved.toggle === "function");
+  const saveable = (button, props) => {
+    if (!button || !props.item.id) return;
+    w.AFD.saved.toggle(button, props);
+    button.hidden = false;
+  };
+  /** A piece in a choice as the list keeps it: `chosen` of { key, id }, some of its parts or all. */
+  function itemOf(base, chosenOnes, partial, details) {
+    if (!chosenOnes.length) return { id: base.id, kind: "model", name: base.name, brand: base.brand, href: base.href, image: base.image };
+    const query = new URLSearchParams(chosenOnes.map(entry => [entry.key, entry.id]));
+    if (partial) query.set("sel", "part");
+    return {
+      id: [base.id, ...chosenOnes.map(entry => (partial ? "part-" + entry.key + "-" : "") + entry.id)].join("-"),
+      kind: "selection", name: base.name, brand: base.brand, href: withQuery(base.href, query), sel: details, image: base.image,
+    };
+  }
+  /** The photograph that proves the choice, else the product's own: never the illustration. */
+  function mainItem() {
+    const own = palettes.filter(chosen).map(palette => ({ key: palette.key, id: chosen(palette).value }));
+    const proof = shots.find(proves);
+    return itemOf({ ...product, image: proof ? proof.src : product.image }, own, own.length < palettes.length, [codeOf(), selection()].filter(Boolean).join(" · "));
+  }
+  function pieceItem(radio) {
+    const base = read(radio.dataset.item, {});
+    const finish = finishOf(radio);
+    return itemOf(base, finish ? [{ key: "fin", id: finish.value }] : [], false, finish ? [finish.dataset.code || base.code, finish.dataset.name].filter(Boolean).join(" · ") : "");
+  }
+
+  /** A piece that documents the same finishes takes them: its link and, on a card, its samples, words and plus. */
+  function carry(node) {
+    const takes = read(node.dataset.takes, {});
+    const link = node.matches("a") ? node : one("a[href]", node);
+    const taken = picks().filter(radio => takes[radio.value]);
+    const partial = taken.length > 0 && taken.length < Number(node.dataset.parts);
+    const query = new URLSearchParams(taken.map(radio => [takes[radio.value][0], radio.value]));
+    if (partial) query.set("sel", "part");
+    link.search = String(query);
+    if (!node.matches(".product-card")) return;
+    const spec = one(".card-spec", node);
+    spec.textContent = taken.map(radio => radio.dataset.name).join(" / ");
+    spec.hidden = !taken.length;
+    one(".selected-dots", node).replaceChildren(...dots(taken));
+    if (!canSave()) return;
+    const code = Number(node.dataset.parts) === 1 && taken.length ? takes[taken[0].value][1] : "";
+    saveable(one(".plus-btn", node), {
+      item: itemOf(read(node.dataset.item, {}), taken.map(radio => ({ key: takes[radio.value][0], id: radio.value })), partial, [code, spec.textContent].filter(Boolean).join(" · ")),
+      swatches: samples(taken),
+    });
+  }
+
   function follow(remember) {
     for (const palette of palettes) {
       const radio = chosen(palette);
-      updateShortcut(palette, radio);
-      const words = parted ? all('[data-value="' + palette.part + '"]') : all(".sp-current", palette.section);
-      for (const label of words) label.textContent = nameOf(radio) || pickFinish;
+      for (const label of palette.label) {
+        one(".live-name", label).textContent = radio ? radio.dataset.name : words.choose;
+        dot(one(".dot", label), radio ? radio.dataset.sample : "");
+      }
     }
-    if (code !== null) {
-      const radio = !parted && palettes.length > 0 ? chosen(palettes[0]) : null;
-      code.textContent = (radio && radio.dataset.code) || baseCode;
+    const extra = piece();
+    for (const box of all(".piece-finish")) {
+      const mine = extra !== null && box.dataset.piece === extra.value;
+      box.hidden = !mine;
+      box.disabled = !mine;
+      const finish = all("input", box).find(input => input.checked);
+      one(".live-name", box).textContent = finish ? finish.dataset.name : words.choose;
     }
+    const query = params();
+    if (extra) {
+      query.set("opt", extra.value);
+      if (finishOf(extra)) query.set("opf", finishOf(extra).value);
+      const code = finishOf(extra)?.dataset.code || read(extra.dataset.item, {}).code || "";
+      one("#options .value").textContent = code;
+    } else if (one("#options")) one("#options .value").textContent = "";
+    if (one(".piece-links")) one(".piece-links").hidden = extra === null;
+    const sku = one("#sku");
+    if (sku) sku.textContent = codeOf();
     if (remember) {
-      if (warning !== null) warning.hidden = true;
-      const url = new URL(w.location.href);
-      for (const palette of palettes) {
-        url.searchParams.delete(palette.key);
-        const radio = chosen(palette);
-        if (radio !== null) url.searchParams.set(palette.key, radio.value);
-      }
-      if (palettes.some(chosen) && !palettes.every(chosen)) url.searchParams.set("sel", "part");
-      else url.searchParams.delete("sel");
-      url.hash = "";
-      w.history.replaceState(w.history.state, "", url);
+      if (warning) warning.hidden = true;
+      w.history.replaceState(w.history.state, "", w.location.pathname + (query.size ? "?" + query : ""));
     }
-    const search = query();
-    for (const link of d.querySelectorAll(".fb-footer-lang a")) link.search = search;
-    const ids = palettes.map((palette) => chosen(palette)).filter(Boolean).map((radio) => radio.value);
-    for (const link of all("a[data-matches]")) {
-      const documented = (link.dataset.matches || "").split(" ").filter(Boolean);
-      link.search = ids.length > 0 && ids.every((id) => documented.includes(id)) ? search : "";
+    for (const link of d.querySelectorAll(".fb-footer-lang a, .fh-lang, #menu-panel a[lang]")) link.search = String(query);
+    for (const node of all("[data-takes]:not(input)")) carry(node);
+    if (canSave()) {
+      saveable(save, { item: mainItem(), swatches: samples(picks()) });
+      if (extra) saveable(pieceSave, { variant: "secondary", item: pieceItem(extra), swatches: samples([finishOf(extra)].filter(Boolean)) });
     }
-    syncSave();
-    const attached = site().enquiry?.forms?.some(form => form.state.context.some(item => item.kind === "choice" && item.href?.split("?")[0] === model.href));
-    if (attached) request("", false);
+    if (attached()) request(false);
   }
 
-  /** A finish chosen: its photograph, else the front view with its sample. */
-  function choose(remember) {
-    follow(remember);
-    if (fit !== null) applyPreview();
-    else showSelection();
-  }
-
-  // ---------------------------------------------------------------------------------------------- the preview
-
-  /*
-   * The working preview layers the two actual samples over a separate neutral view. Never apply them to the maker's
-   * gallery or save a simulation as a photograph.
-   */
-  function setView(preview) {
-    if (fit === null || track === null || gallery === null) return;
-    const pinned = !fit.hidden && !preview && w.matchMedia("(max-width: 760px)").matches;
-    fit.hidden = !preview;
-    track.hidden = preview;
-    const bar = one("figcaption", gallery);
-    if (bar !== null) bar.hidden = preview;
-    if (pinned && gallery.getBoundingClientRect().top < 0) gallery.scrollIntoView({ block: "start" });
-    for (const button of all("[data-view]")) button.setAttribute("aria-pressed", String(preview === (button.dataset.view === "fit")));
-  }
-
-  /** Paints each part's chosen sample over its layer: a wooden finish panel by panel, its grain upright. */
-  function paint() {
-    if (fit === null) return false;
-    for (const palette of palettes) {
-      const layer = one('[data-layer="' + palette.part + '"]', fit);
-      if (layer === null) continue;
-      const radio = chosen(palette);
-      const sample = sampleOf(radio);
-      let panels = [];
-      try {
-        panels = JSON.parse(layer.dataset.panels || "[]");
-      } catch {
-        panels = [];
-      }
-      const wood = radio !== null && radio.dataset.material === "wood" && Array.isArray(panels) && panels.length > 0;
-      layer.classList.toggle("sp-grain", wood);
-      if (wood) layer.style.setProperty("--sp-panels", panels.map((panel) => panel[0] + "%").join(" "));
-      if (sample === null) {
-        layer.replaceChildren();
-        continue;
-      }
-      const current = one("img", layer);
-      if (current !== null && current.src === sample.src && layer.dataset.wood === String(wood)) continue;
-      // A layer is far larger than the sample's chip: it shows the sample itself, as before D-121, not the chip's width.
-      const own = () => {
-        const copy = sample.cloneNode();
-        copy.removeAttribute("srcset");
-        copy.removeAttribute("sizes");
-        return copy;
-      };
-      layer.dataset.wood = String(wood);
-      if (wood) {
-        layer.replaceChildren(
-          ...panels.map((panel) => {
-            const span = d.createElement("span");
-            span.style.setProperty("--sp-panel-x", panel[1] + "%");
-            span.append(own());
-            return span;
-          }),
-        );
-      } else layer.replaceChildren(own());
+  // ---- the request: the piece, the optional piece and the files asked for, each by its address
+  const docs = new Set();
+  const asks = all("[data-doc]");
+  const attached = () => w.AFD.enquiry?.forms?.some(form => form.state.context.some(item => item.kind === "choice" && item.href?.split("?")[0] === product.href));
+  function request(focus) {
+    const line = (href, label) => ({ id: "choice:" + href, href, label });
+    const extra = piece();
+    const context = [line(withQuery(product.href, params()), [product.name, codeOf(), selection()].filter(Boolean).join(" · "))];
+    if (extra) {
+      const item = pieceItem(extra);
+      context.push(line(item.href, [item.name, item.sel].filter(Boolean).join(" · ")));
     }
-    const base = one(".sp-elevation > img", fit);
-    return base !== null && !base.hidden && all(".sp-mask", fit).every((layer) => one("img", layer) !== null);
+    for (const link of asks) if (docs.has(link.dataset.doc)) context.push(line(product.href + "?doc=" + link.dataset.doc, one("span", link).textContent));
+    w.AFD.enquiry?.prefill({ type: focus ? "info" : undefined, focus, replace: true, context, drop: [product.href, ...pieces.map(radio => read(radio.dataset.item, {}).href)] });
   }
-
-  /** The preview follows the selection; it opens where no photograph shows the pair. */
-  function applyPreview(open) {
-    const ready = paint();
-    const toggle = one('[data-view="fit"]');
-    if (toggle !== null) toggle.disabled = !ready;
-    const photo = showSelection();
-    setView(ready && (open === undefined ? !fit.hidden || photo < 0 : open));
+  function toForm(event) {
+    if (!plain(event) || !w.AFD.enquiry) return false;
+    // The request opens and takes the focus; following the fragment itself would take it away again.
+    event.preventDefault();
+    request(true);
+    if (w.location.hash !== "#enquiry") w.history.pushState(w.history.state, "", "#enquiry");
+    d.getElementById("enquiry")?.scrollIntoView();
+    return true;
   }
-
-  // ---------------------------------------------------------------------------------------------- the request band
-
-  // One live configuration per product. Keep requested drawings separate from the visitor's draft.
-  function request(file = "", focus = true) {
-    const search = query();
-    const href = model.href + search;
-    const label = [model.name, code === null ? "" : read(code), selectionWords()].filter(Boolean).join(" · ");
-    site().enquiry?.prefill({
-      type: focus ? "info" : undefined, focus, replace: true,
-      context: search ? [{ id: "choice:" + href, href, label }] : [],
-      notes: file ? [file] : [],
+  function showDocs() {
+    for (const link of asks) {
+      const added = docs.has(link.dataset.doc);
+      one("small", link).textContent = added ? words.requested : words.request;
+      const undo = link.parentElement.querySelector("[data-undoc]");
+      if (undo) undo.hidden = !added;
+    }
+  }
+  one("[data-request]")?.addEventListener("click", toForm);
+  for (const link of asks) {
+    link.addEventListener("click", event => {
+      if (!plain(event) || !w.AFD.enquiry) return;
+      docs.add(link.dataset.doc);
+      showDocs();
+      toForm(event);
+    });
+    link.parentElement.querySelector("[data-undoc]")?.addEventListener("click", () => {
+      docs.delete(link.dataset.doc);
+      showDocs();
+      if (attached()) request(false);
+      link.focus();
     });
   }
-  for (const link of all("[data-request]")) {
-    link.addEventListener("click", (event) => {
-      if (ordinary(event)) request(link.closest(".sp-files") ? read(one("span", link)) : "");
-    });
+  // The form answered by hand carries the choice of the page too.
+  for (const input of d.querySelectorAll('#enquiry input[name="type"]')) input.addEventListener("click", () => request(false));
+
+  // ---- choosing
+  for (const palette of palettes) for (const radio of palette.radios) {
+    radio.addEventListener("change", () => { follow(true); showChoice(); reveal(); });
   }
-  for (const input of all('#enquiry input[name="type"]', d)) input.addEventListener("click", () => request("", false));
-
-  // ---------------------------------------------------------------------------------------------- pictures that fail
-
-  function missingImage(image) {
-    const frame = image.parentNode;
-    if (frame === null) return;
-    image.hidden = true;
-    frame.classList.add("ad-media--empty");
-    if (frame.matches(".sp-shot, .ad-media")) {
-      const message = d.createElement("span");
-      message.className = "ad-media__msg";
-      message.textContent = pending;
-      frame.append(message);
+  for (const radio of pieces) radio.addEventListener("change", () => {
+    // The piece's own finish where it documents the one chosen here; else its one finish; else it is asked for.
+    const inputs = finishesOf(radio);
+    if (!finishOf(radio)) {
+      const same = picks().find(pick => read(radio.dataset.takes, {})[pick.value]);
+      const match = inputs.length === 1 ? inputs[0] : same && inputs.find(input => input.value === same.value);
+      if (match) match.checked = true;
     }
-    if (frame.matches(".sp-sample")) {
-      // A sample that fails leaves its finish's name in view.
-      frame.hidden = true;
-      if (fit !== null) applyPreview();
-      else show(index);
-    }
-    if (frame.matches(".sp-elevation")) applyPreview(false);
-    if (frame === shots[index]) {
-      show(reference);
-      syncSave();
-    }
-  }
+    follow(true);
+  });
+  for (const input of all(".piece-finish input")) input.addEventListener("change", () => follow(true));
+  one("[data-remove]")?.addEventListener("click", event => {
+    if (!plain(event)) return;
+    event.preventDefault();
+    for (const radio of pieces) radio.checked = false;
+    follow(true);
+    one("#options summary").focus();
+  });
+  one(".config")?.addEventListener("submit", event => event.preventDefault());
 
-  // ---------------------------------------------------------------------------------------------- start
-
-  /** The address's selection, part by part: one known finish each; else the page's opening one, with the notice. */
+  /** The address's choice, read again on Back and Forward: one known value of each key, else the page's own. */
   function restore() {
-    const params = new URLSearchParams(w.location.search);
-    const partial = parted && params.getAll("sel").length === 1 && params.get("sel") === "part";
-    let unknown = partial && !palettes.some((palette) => params.has(palette.key));
+    const query = new URLSearchParams(w.location.search);
+    const values = key => {
+      const found = query.getAll(key);
+      for (const name of query.keys()) if (name.startsWith(key + "[")) found.push("");
+      return found;
+    };
+    const keys = palettes.map(palette => palette.key);
+    const partial = palettes.length > 1 && values("sel").includes("part");
+    let unknown = ["fin", "bas", "cab", "tow"].some(key => !keys.includes(key) && values(key).length)
+      || (values("sel").length > 0 && values("sel").join() !== "part")
+      || (partial && !keys.some(key => values(key).length));
     for (const palette of palettes) {
-      const values = params.getAll(palette.key);
-      for (const key of params.keys()) if (key.startsWith(palette.key + "[")) values.push("");
-      const radio = values.length === 1 ? palette.radios.find((r) => r.value === values[0]) : undefined;
-      if (radio) radio.checked = true;
-      else if (partial) {
-        if (values.length > 0) unknown = true;
-        for (const input of palette.radios) input.checked = false;
-      } else {
-        if (values.length > 0) unknown = true;
-        const opening = palette.radios.find((r) => r.defaultChecked) || palette.radios[0];
-        if (opening) opening.checked = true;
-      }
+      const given = values(palette.key);
+      const radio = given.length === 1 ? palette.radios.find(input => input.value === given[0]) : null;
+      if (given.length && !radio) unknown = true;
+      const opening = partial && palette.radios.length > 1 ? null : palette.radios.find(input => input.defaultChecked) || palette.radios[0];
+      for (const input of palette.radios) input.checked = input === (radio || opening);
     }
-    if (warning !== null) warning.hidden = !unknown;
-  }
-
-  for (const palette of palettes) {
-    palette.shortcut?.addEventListener("click", (event) => visitPalette(event, palette));
-    for (const radio of palette.radios) {
-      radio.hidden = false;
-      radio.addEventListener("change", () => choose(true));
-      radio.addEventListener("click", () => {
-        // Choosing the chosen finish again shows its view: its photograph, or the preview where the pair has none.
-        if (radio.checked && warning !== null && !warning.hidden) choose(true);
-        else if (radio.checked && fit === null && shots[index] && !matches(shots[index])) showSelection();
-        else if (radio.checked && fit !== null && fit.hidden) applyPreview(true);
-      });
+    const wanted = values("opt");
+    const finish = values("opf");
+    const extra = wanted.length === 1 ? pieces.find(radio => radio.value === wanted[0]) : null;
+    if ((wanted.length || finish.length) && !extra) unknown = true;
+    for (const radio of pieces) radio.checked = radio === extra;
+    if (extra) {
+      const inputs = finishesOf(extra);
+      const match = finish.length === 1 ? inputs.find(input => input.value === finish[0]) : null;
+      if (finish.length && !match) unknown = true;
+      for (const input of inputs) input.checked = input === (match || (inputs.length === 1 ? inputs[0] : null));
     }
+    if (warning) warning.hidden = !unknown;
   }
-  if (names !== null) {
-    names.hidden = false;
-    names.addEventListener("click", () => {
-      const palette = one("#palette");
-      if (palette === null) return;
-      const expanded = palette.classList.toggle("sp-expanded");
-      names.setAttribute("aria-expanded", String(expanded));
-    });
-  }
+  w.addEventListener("popstate", () => { restore(); follow(false); showChoice(); });
+  w.addEventListener("pageshow", event => { if (event.persisted) { restore(); follow(false); showChoice(); } });
 
-  // Only deliberate input changes the photograph, never a resize or scroll adjustment.
-  const bar = one(".sp-gallery-bar");
-  if (bar !== null) bar.hidden = shots.length < 2;
-  for (const button of all("[data-step]")) button.addEventListener("click", () => show(index + Number(button.dataset.step)));
-  thumbs.forEach((button, i) => button.addEventListener("click", () => show(i)));
-  let swipe = null;
-  if (track !== null) {
-    track.addEventListener("pointerdown", (event) => {
-      if (event.pointerType === "mouse" || !event.isPrimary) return;
-      swipe = { x: event.clientX, y: event.clientY, id: event.pointerId };
+  // ---- the collection's rooms
+  const rail = one(".rail");
+  if (rail) {
+    const rooms = all(".shot", rail);
+    const arrows = one(".rooms .steppers");
+    const scenes = rooms.map(link => {
+      const image = one("img", link);
+      return { src: link.getAttribute("href"), srcset: image.getAttribute("srcset") || "", alt: image.alt, label: one("figcaption", link.parentElement).textContent + " · " + image.alt };
     });
-    track.addEventListener("pointercancel", () => {
-      swipe = null;
-    });
-    track.addEventListener("pointerup", (event) => {
-      if (swipe === null || swipe.id !== event.pointerId) return;
-      const dx = event.clientX - swipe.x;
-      const dy = event.clientY - swipe.y;
-      swipe = null;
-      if (Math.abs(dx) > Math.max(40, Math.abs(dy))) show(index + (dx < 0 ? 1 : -1));
-    });
-  }
-  if (gallery !== null) {
-    gallery.addEventListener("keydown", (event) => {
-      if (track === null || track.hidden || event.ctrlKey || event.altKey || event.metaKey || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    rooms.forEach((link, index) => link.addEventListener("click", event => {
+      if (!plain(event)) return;
       event.preventDefault();
-      show(index + (event.key === "ArrowRight" ? 1 : -1));
-      if (track.contains(event.target)) shots[index].focus({ preventScroll: true });
-      if (thumbs.includes(event.target)) thumbs[index].focus({ preventScroll: true });
-    });
-  }
-  if (viewer !== null && typeof viewer.showModal === "function") {
-    shots.forEach((shot, i) => {
-      shot.setAttribute("aria-haspopup", "dialog");
-      shot.addEventListener("click", (event) => {
-        if (!ordinary(event)) return;
-        event.preventDefault();
-        viewer.showModal();
-        show(i);
-      });
-    });
-    const closer = one("[data-close]", viewer);
-    if (closer !== null) closer.addEventListener("click", () => viewer.close());
-    viewer.addEventListener("click", (event) => {
-      if (event.target !== viewer) return;
-      const rect = viewer.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
-    });
-    viewer.addEventListener("close", () => {
-      if (full !== null) full.replaceChildren();
-      if (shots[index]) shots[index].focus({ preventScroll: true });
-    });
-  }
-
-  if (fit !== null) {
-    const views = one(".sp-views");
-    if (views !== null) views.hidden = false;
-    for (const button of all("[data-view]")) {
-      button.addEventListener("click", () => {
-        if (button.dataset.view === "photo" && !fit.hidden) show(0);
-        setView(button.dataset.view === "fit");
-      });
-    }
-    const reset = one(".sp-reset", fit);
-    if (reset !== null) {
-      reset.addEventListener("click", () => {
-        for (const palette of palettes) {
-          const opening = palette.radios.find((r) => r.defaultChecked) || palette.radios[0];
-          if (opening) opening.checked = true;
-        }
-        follow(true);
-        applyPreview(false);
-        const photos = one('[data-view="photo"]');
-        if (photos !== null) photos.focus({ preventScroll: true });
+      ware.view(scenes, index);
+    }));
+    if (arrows) {
+      const fits = () => { arrows.hidden = rail.scrollWidth <= rail.clientWidth + 2; };
+      fits();
+      w.addEventListener("resize", fits);
+      for (const button of all("[data-move]", arrows)) button.addEventListener("click", () => {
+        const step = rooms.length > 1 ? rooms[1].getBoundingClientRect().left - rooms[0].getBoundingClientRect().left : rail.clientWidth;
+        rail.scrollBy({ left: Number(button.dataset.move) * step, behavior: ware.reduce.matches ? "instant" : "smooth" });
       });
     }
   }
 
-  const copy = one("[data-copy]");
-  if (copy !== null && code !== null && w.navigator.clipboard) {
-    copy.hidden = false;
-    let timer;
-    copy.addEventListener("click", async () => {
-      const status = one(".sp-copied");
-      try {
-        await w.navigator.clipboard.writeText(read(code));
-        if (status !== null) status.textContent = copy.dataset.copied || "";
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          if (status !== null) status.textContent = "";
-        }, 1600);
-      } catch {
-        const range = d.createRange();
-        range.selectNodeContents(code);
-        w.getSelection().removeAllRanges();
-        w.getSelection().addRange(range);
-      }
-    });
-  }
-
-  const saved = site().saved;
-  if (saved && saved.store) for (const button of all('[data-afd="SaveToggle"]')) button.hidden = false;
-
-  page.classList.add("sp-ready");
+  // ---- start: the server drew the choice; the saved list and the links are the script's
   restore();
   follow(false);
-  if (fit !== null) applyPreview();
-  else showSelection();
-  w.addEventListener("popstate", () => {
-    restore();
-    choose(false);
-  });
-  w.addEventListener("pageshow", (event) => {
-    if (event.persisted) {
-      restore();
-      choose(false);
-    }
-  });
-  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", syncSave, { once: true });
-  if (w.location.search !== "" && w.location.hash === "#enquiry") w.addEventListener("load", () => request("", false), { once: true });
-  for (const image of all(".sp-shot > img, .sp-thumb img, .sp-option img, .sp-related img, .sp-elevation > img")) {
-    if (image.complete && !image.naturalWidth) missingImage(image);
-    else image.addEventListener("error", () => missingImage(image), { once: true });
-  }
+  // Contact with #enquiry in the address opens the form on the choice.
+  if (w.location.hash === "#enquiry") w.addEventListener("load", () => request(false), { once: true });
+  page.classList.add("is-ready");
 })();

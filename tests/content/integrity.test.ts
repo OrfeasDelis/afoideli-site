@@ -216,15 +216,27 @@ describe("rule 3: keys inside a record", () => {
     expect(messages(files)).toEqual(['"0" is not a photograph of this product: its gallery is empty']);
   });
 
+  it("takes as options only other products the catalogue holds (D-222)", () => {
+    const option = (id: string) => ({ product: { type: "product", id }, source: "The maker's sheet names it." });
+    const own = (list: unknown[]) => checkContent(setIn(contentFiles(), PRODUCT, ["options"], list)).problems.filter((p) => p.path.startsWith("options"));
+    const [self, other] = [PRODUCT, PRODUCT_B].map((file) => file.replace(/^products\/|\.json$/g, "")) as [string, string];
+    expect(own([option(other)])).toEqual([]);
+    expect(own([option(self)]).map((p) => p.message)).toEqual(["a piece is not an option of itself"]);
+    expect(own([option("no-such-piece")]).map((p) => p.rule)).toEqual(["rule-2"]);
+  });
+
   it("requires a preview's front view to be a position in the product's gallery, and a picture with a file (D-111)", () => {
     // Product A1's gallery holds two photographs (positions 0 and 1); B1's holds one.
     const part = (name: string) => ({ part: name, outline: [[0, 0], [50, 0], [50, 50]], sample: { x: 0, y: 0, scale: 1 } });
-    const preview = (image: number) => ({ image, parts: [part("basin"), part("cabinet")] });
+    const preview = (image: number) => ({ image, src: "/media/brands/brand-a/product-1-b.webp", parts: [part("basin"), part("cabinet")] });
     const own = (files: Files) => checkContent(files).problems.filter((p) => p.rule === "rule-3" && p.path.startsWith("preview"));
-    const withFile = setIn(contentFiles(), PRODUCT, ["gallery", 1, "src"], "/media/brands/brand-a/product-1-b.webp");
+    const withFile = setIn(setIn(setIn(contentFiles(), PRODUCT, ["gallery", 1, "src"], "/media/brands/brand-a/product-1-b.webp"), PRODUCT, ["gallery", 1, "width"], 1000), PRODUCT, ["gallery", 1, "height"], 750);
     expect(own(setIn(withFile, PRODUCT, ["preview"], preview(1)))).toEqual([]);
+    // The tracing belongs to its own picture (D-222): a gallery put in another order fails instead of drawing it on the wrong one.
+    expect(own(setIn(withFile, PRODUCT, ["preview"], { ...preview(1), src: "/media/brands/brand-a/other.webp" })).map((p) => p.message)).toEqual(['"/media/brands/brand-a/other.webp" is not photograph 1 of this product: the tracing belongs to one picture']);
+    expect(own(setIn(withFile, PRODUCT, ["preview"], { ...preview(1), parts: [part("basin")], review: "pending" }))).toEqual([]);
     expect(own(setIn(contentFiles(), PRODUCT_B, ["preview"], preview(1))).map((p) => p.message)).toEqual(['"1" is not a photograph of this product: its gallery holds 1 (positions 0 to 0)']);
-    const empty = setIn(withFile, PRODUCT, ["gallery", 1, "src"], null);
+    const empty = setIn(contentFiles(), PRODUCT, ["gallery", 1, "src"], null);
     expect(own(setIn(empty, PRODUCT, ["preview"], preview(1))).map((p) => p.message)).toEqual(["photograph 1 has no file: a preview is traced on a picture"]);
   });
 
