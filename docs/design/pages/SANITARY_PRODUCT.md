@@ -1,42 +1,54 @@
 # The sanitary product page
 
-## The piece and the room (D-215)
+## Rooms first (D-222)
 
-The stage frames the piece by what `npm run frames` measured of its photographs, and the collection's room, read from the
-collection's prepared card (`rooms`), closes the page:
-"The piece, the room and the other products (D-215)" of `PRODUCT_SHEET.md`. A piece chosen part by part keeps its frame,
-which its drawn finishes are laid over; only the ground around it changes.
+The look is the owner's reference of 24 December 2026, shared with the category and the collection
+(`inc/sanitary-shared.php`, `sanitary.css`, `sanitary.js`). It replaces the look of D-111, D-122 to D-125 and D-215 here; what those say of
+parts, evidence, addresses and saved items holds. The page follows its record; no model, maker or gallery place is named in it.
 
-## Product choices (D-125)
+| What the record holds | What the page shows | When it is silent |
+| --- | --- | --- |
+| `gallery[]`, `media.card` | The stage: each file once, the front view (`media.card`) first, then the record's order. A room fills the frame; a piece on a plain ground is shown whole (`inc/piece-frames.php`). Thumbnails and arrows from two pictures on | One picture: no arrows, no thumbnails. None: no stage |
+| Rooms, a picture of the piece alone, `preview` | «Χώρος», «Προϊόν», «Δοκιμή», each only where it exists, and none where only one does | – |
+| `finishes[]` | None: no control. One: a label with its sample. Several on one part: one palette. Several parts: one selector each with its current choice, one palette open; a part of one finish is fixed. Lacquer and wood have their headings in the cabinet's palette | – |
+| A key fact that is a measure (a size label, or figures × figures with cm or mm) | «Διαστάσεις», closed with the measure and its unit; open, a small picture, each measure under the record's own label, and the `related` pieces of the same fixture with a measured width of the same part. Several measures: closed, the widest one with its label | No fold; nothing is read from a name or a code |
+| Code (the chosen finish's own first), `features[]`, the other key facts, the summary's own words, the designer | «Λεπτομέρειες» | No fold |
+| `options[]` | «Προαιρετικό κάθισμα» when every piece is a seat, else «Προαιρετικά εξαρτήματα»: picture, type, code, its own finishes, save, take out | No fold. `related` and photographs never make an option |
+| `downloads[]` | «Αρχεία και πιστοποιήσεις»: a link when `available`, a request otherwise, and one request for drawings, certificates and other data | No fold |
+| A key fact «Note» | The maker's caution, above the request button | Left out |
+| Several parts | «Επιβεβαιώνουμε τον συνδυασμό με το εργοστάσιο.» | Left out |
+| The collection's card (`rooms`, `scenes`) | «Η συλλογή στον χώρο»: up to eight, each named by the collection, none the stage holds, no picture of a piece alone | No section |
+| `related[]` | «Από τη συλλογή …»: the shared cards | No section |
 
-Keep the selection beside each part, including paired finishes. Save and request the configured product
-without repeating the selection above the actions or showing “About” chips in the form.
+**What the stage shows for a choice.** The photograph that proves every chosen part; else the illustration, when the tracing stands and
+every part is chosen and has a sample; else the original front view, «Ενδεικτική φωτογραφία», with the chosen samples beside the words. An
+address without a choice and without proof opens on the first room, labelled the same way. The illustration is
+«Ενδεικτική απεικόνιση» under the stage and in the enlarged view, where the original is the next picture. It is never saved, previewed or in
+the structured data. A tracing stands only when `preview.src` is the file at `preview.image` and `review` is left out; `pending` keeps it off.
 
-## Catalogue update (D-124)
+**Addresses.** `?fin=`, or `?bas=`, `?cab=`, `?tow=`, with `&sel=part` while a part is open; `&opt=<product id>` for an optional piece and
+`&opf=<its finish id>`. An unknown, repeated, array or obsolete value is said in one notice; the valid ones are kept. In partial mode an
+invalid part stays open. The canonical address has no query; every one is kept on the other language's link.
 
-Keep measurements, selected finishes and use constraints near the product. Preserve a part selected before entry
-without silently choosing the other part. Save and reopen the same configuration. Show the full breadcrumb on
-request on a narrow paired product. Put secondary technical facts in an accessible disclosure.
+**Saving and asking.** The saved item's id is as before (D-126); it carries the photograph that proves the choice, else the front
+view, and the samples. The optional piece is not in it: it is saved and asked for by its own address (`/products/<seat>?fin=<finish>`). A file is
+asked for by `/products/<slug>?doc=<key of its English label>`, or `?doc=more`; the server names it from the record
+(`afoideli_sanprod_enquiry_file()`), apart from the visitor's message.
 
-The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+**What is fetched when.** One record (the product's); the cards of its collection, its related and its optional pieces from the listing
+tables. The opening picture first; every other picture lazily; the trial's samples when the trial is shown. Nothing else is asked of the server.
 
-## Visibility update (D-123)
+**Without script.** The choice is a form with «Εφαρμογή επιλογών», every palette open; thumbnails and rooms are links to the pictures; the server
+draws the illustration too.
 
-On phones, give each configured part of a paired product its own labelled shortcut. Show the selected sample
-when available. Move focus to the selected option of that part, keep both choices current and save both
-together. The saved row names the selected finishes and opens that configuration.
-
-The shared rules in `FRAME.md` and this update take precedence over earlier layout descriptions.
+## Before D-222
 
 **Status.** Built from GPT's design, pull request #50, merged by the owner on 16 December 2026 at 21:35 Athens time
 (D-111). Built in #55, merged by the owner on 17 December 2026, and locked on D-112 (`docs/locks/sanitary-product.md`).
 
-The approved design is `docs/design/proposals/sanitary-product/` (its `NOTES.md` and four pages: Itaca's wall-hung WC
-and Itaca 128, a washbasin with a cabinet, each in Greek and English). This file says how the template draws it from
-the records. The template: `inc/sanitary-product.php` (route, model, head, structured data, the request band's names
-for a selection; it reads the product's record and the cards of the listing tables),
-`views/sanitary-product.php` (the main element, the proposal's markup), `assets/css/sanitary-product.css` (the
-proposal's sheet) and `assets/js/sanitary-product.js` (the proposal's script).
+The first design was `docs/design/proposals/sanitary-product/`; its look is replaced. This file says how the template draws the page
+from the records. The template: `inc/sanitary-product.php` (route, model, head, structured data, the names a request takes),
+`views/sanitary-product.php`, `assets/css/sanitary-product.css`, `assets/js/sanitary-product.js`.
 
 ## Pages
 
@@ -46,10 +58,7 @@ proposal's sheet) and `assets/js/sanitary-product.js` (the proposal's script).
 | `/products/<slug>/?fin=<finish id>` | The same page, opening on that finish | A piece of one part; the id is one of its finishes, given once |
 | `/products/<slug>/?bas=<id>&cab=<id>` (and `tow=` for a towel rail) | The same page, opening on one finish of each part | A piece of several parts; each id is one of that part's finishes, given once |
 
-A selection the record does not hold (an unknown id, a key given twice, an array value) opens on the page's own
-selection for that part, with the notice «Δεν βρέθηκε το φινίρισμα του συνδέσμου. Επιλέξτε από τα παρακάτω.» (one
-part) or «Δεν βρέθηκε κάποιο από τα φινιρίσματα του συνδέσμου. Ελέγξτε την επιλογή σας.» (several); the parts it does
-hold are kept. The keys are three letters at most, which the request band's rules allow in an attached address
+The keys are three letters at most, which the request band's rules allow in an attached address
 (D-036); the proposal's `basin` and `cabinet` are `bas` and `cab` (D-111, point 4). A product of another category keeps
 its own family. With the plugin inactive the address falls back to what served it before.
 
@@ -62,8 +71,8 @@ the washbasin's, lacquer and wood the cabinet's, a towel rail's finish its own. 
 
 | The record's finishes | The page |
 | --- | --- |
-| Of one part (a WC, a bidet, a washbasin, a cabinet alone) | One palette, «Φινίρισμα (n)», grouped by the maker's headings in the record's order; no heading, one group without a name; `?fin=` |
-| Of several parts (Itaca's vanities, Teseo's shelf with its towel rail) | A palette for each part, in the order washbasin, cabinet, towel rail: «Νιπτήρας» (for a `vanity` or `basin`; else «Κεραμικό»), «Έπιπλο», «Πετσετοκρεμάστρα», each grouped by material («Κεραμικό», «Λάκα», «Ξύλο»); a group named as its palette is not named twice; `?bas=`, `?cab=`, `?tow=`; the line «Επιβεβαιώνουμε τον συνδυασμό με το εργοστάσιο κατόπιν αιτήματος.» |
+| Of one part (a WC, a bidet, a washbasin, a cabinet alone) | One palette, «Φινίρισμα», in the record's order; headings only where its materials differ; `?fin=` |
+| Of several parts (Itaca's vanities, Teseo's shelf with its towel rail) | A palette for each part, in the order washbasin, cabinet, towel rail: «Νιπτήρας» (for a `vanity` or `basin`; else «Κεραμικό»), «Έπιπλο», «Πετσετοκρεμάστρα», headings («Λάκα», «Ξύλο») only where a part has several materials; `?bas=`, `?cab=`, `?tow=`; the line «Επιβεβαιώνουμε τον συνδυασμό με το εργοστάσιο.» |
 | None | No palette |
 
 ## The opening selection
@@ -79,45 +88,7 @@ of several parts, a photograph tied to one part's finish is a photographed pair 
 also names exactly one finish of each other part, in words other than the tied finish's own: Itaca 128's
 «Avena / Rovere sbiancato» is; its «Arenaria», tied to the ceramic, is not, though a lacquer bears that name too.
 
-The gallery: the opening selection's photograph first, then the other finish photographs, then the other pictures, the
-front view (`media.card`) last. Each picture is named by the finishes it shows, else «Στον χώρο», the front view
-«Πρόσοψη». Choosing a selection shows its photograph; without one, the front view, labelled «Ενδεικτική φωτογραφία»,
-with the maker's round sample and the finish's name beside it (a piece of one part). One finish's photograph is never
-shown under another's name. A picture's crop follows its record's `position`, else the sheet's rule.
-
-## «Try finishes»
-
-Where the record holds Afoi Deli's tracing (`preview`, D-111) and the piece has several parts, each traced: the
-gallery has two views, «Φωτογραφίες (n)» and «Δοκιμή χρωμάτων». The second shows the front view (`preview.image`, a
-place in `gallery`) with each part's chosen sample painted over its outline (`preview.parts[].outline`, per cent of the
-picture), placed by `sample` (left, top, enlargement); a wooden finish is laid panel by panel (`panels[]`: each
-panel's width and the grain's centre), its grain upright; `shade` darkens an ellipse (a basin's rim). Labelled
-«Ενδεικτική απεικόνιση», with «Αρχική επιλογή» to return to the opening selection and each part's name and current
-value beneath. It opens by itself when a selection has no photograph. It is an illustration in the browser only: never
-saved, indexed or shown as a photograph. A tracing belongs to its picture: a new front view needs a new tracing.
-
-## Sections, in reading order
-
-| Section | Shows | From | When absent |
-| --- | --- | --- | --- |
-| Trail | Home › the category › the collection › the piece | `category`, the collection's card, `type` (else `name`) | The collection's crumb where its page is not published |
-| Maker and save + | The maker's link; «Αποθήκευση +», «Στη λίστα» when saved | The collection's card's maker; the shared save list | – |
-| Heading, the one h1 | The collection's name where its types tell its products apart (Itaca's), else the product's name; its type on a line beneath | The collection's card (`typed`), `name`, `type` | The type line |
-| Summary | One line | `summary` | Left out |
-| Gallery | As above, with steps, thumbnails, swipe, the arrow keys and an enlarged view | `gallery[]`, `media.card` | Left out |
-| Facts | The size as the sanitary pages print it («53 × 37 × 26 cm», under its own label: «Διαστάσεις», «Διαστάσεις επίπλου»); «Κωδικός», where it is one code, with a copy button, following a finish's own code (Flaminia's `note`); every other key fact; «Σχεδιασμός» from the collection | `keyFacts[]`, `finishes[].note`, the collection's card's designer | Each left out |
-| Features, caution | The features as lines; a key fact «Note» as a paragraph of its own | `features[]`, `keyFacts[]` | Left out |
-| Palette(s) | As above; the current finish's name beside the heading; «Ονόματα» shows every name | `finishes[]` | Left out |
-| Request and files | «Ρωτήστε μας»; «Τεχνικά αρχεία (n)» opening «Επιλέξτε το αρχείο που θέλετε να ζητήσετε.» and each file, the technical sheet first; a file the record holds as available is a download, else a request | `downloads[]` | The files left out |
-| From the collection | «Από τη συλλογή Itaca» and «Όλη η συλλογή»; each related piece's card: picture, save +, name, size · code | `related[]`, the listing tables' cards | Left out |
-| Request band | The shared compact form | The frame | – |
-
-## The selection follows
-
-The address (`history.replaceState`), the footer's other language, the saved item (the piece in its selection, its
-own photograph or sample as picture), the code, the request (verified piece, finishes, code and requested files,
-separate from the visitor's message) and a related piece's link, where that piece documents
-the same finishes (same id, same sample).
+What is shown for a choice, the illustration, the sections and what follows a choice: «Rooms first» above.
 
 ## Search and publication
 
@@ -125,18 +96,18 @@ the same finishes (same id, same sample).
 | --- | --- | --- |
 | Title | `seo.title`, else «heading · type · maker · Αφοί Δελή» | decided, built |
 | Description | `seo.description`, else `summary`, else a line of the name, type, collection, maker, facts and finish count | decided, built |
-| Headings | h1 the heading; h2 «Φινίρισμα» (or each part), the files' instruction, «Από τη συλλογή …», the band's; h3 each related piece | decided, built |
+| Headings | h1 the heading; h2 «Η συλλογή στον χώρο», «Από τη συλλογή …», the band's; h3 each related piece | decided, built |
 | Canonical, languages | One per language, without the selection; `el`, `en`, `x-default` where published in both | decided, built |
 | Indexing | Not before production, nor a record not `published` or flagged; a selection is never a page of its own | decided, built |
 | Structured data | ItemPage, Product (name, maker, type, picture, summary), BreadcrumbList; nothing sold: no Offer, price, availability, rating, GTIN, code or finish | decided, built |
 | Pictures | The opening photograph preloaded, high priority; the rest lazy; the record's alternative text; thumbnails and samples empty | decided, built |
-| Without script | Every photograph, fact, finish name and sample with the opening one chosen, the files, the related links and the form | decided, built |
+| Without script | The opening picture and a link to every other, every fact, finish name and sample, the choice as a form, the files, the related links and the form | decided, built |
 
 ## Data, loading and budgets
 
 Page type `product` (`config/budgets.json`: HTML 300,000 bytes, 75,000 gzip, 4 record reads, 60 queries). A request
-reads the product's record, the sanitary collection's and the sanitary category's cards for its collection and its
-related pieces (one query each), and the request band's two showrooms; no other record where the tables hold the
+reads the product's record, the sanitary collection's and the sanitary category's cards for its collection, its related and its
+optional pieces (one query each; on a Greek page one more for a piece whose name ends in its English type), and the request band's two showrooms; no other record where the tables hold the
 cards. Its related pieces are bounded by the record's `related` list. Nothing is fetched later. Caches: the import
 empties the object cache; nothing personal enters the page.
 
@@ -149,5 +120,6 @@ empties the object cache; nothing personal enters the page.
 | A photographed pair | Derived, from `finishes[].image` and the picture's caption |
 | A finish's own code | Exists, as `finishes[].note` where it is one code |
 | The designer, the collection's name and whether its types tell its products apart | Exists, on the collection; read from the listing tables' cards |
+| `options` (separately sold pieces that fit) | Exists (D-222), each with its source document |
 | `preview` (the tracing of a front view) | New, editorial (D-111): schema version 4; the sidecar's `products.items.*.preview`, its picture named by file; Itaca 128's is the proposal's tracing, written in its record by hand (Itaca is kept by hand, D-072) |
 | An editorial opening finish (the proposal's Agave) | Unknown: no field; the rule above decides (D-111, point 3) |
