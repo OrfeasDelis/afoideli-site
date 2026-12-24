@@ -75,7 +75,7 @@ The rules below are what Cielo taught (D-108, D-109): they hold for every maker.
 | --- | --- | --- | --- | --- | --- |
 | `media.hero` | A room with the series | The gallery's, 16:9 on a phone | 1600 px | One | The room and the pieces a caption names |
 | `media.portraits`, `.wide`, `.gallery[]` | More rooms with the series | The gallery's | 1600 px | Any | As the hero |
-| `media.card` | A close-up of the series | The collection's disclosure, cover | 1600 px | One | What it shows |
+| `media.card` | A close-up of the series | The block after the products, cover | 1600 px | One | What it shows |
 | A product's room photograph | The piece in a room, captioned | The gallery's | 1080 px | Up to three are shown | The piece; its finish where the caption names one |
 | A finish's sample | The maker's round sample | A circle | 300 px | One per finish | Empty: its name stands beside it |
 | A product's `media.card` | The piece alone on a plain ground | 1:1, contained | 800 px | One | The piece and its view |
@@ -84,8 +84,8 @@ The rules below are what Cielo taught (D-108, D-109): they hold for every maker.
 
 | Document | Used for | Offered to visitors |
 | --- | --- | --- |
-| The series catalogue | The finishes, the versions | On request, from the collection's disclosure |
-| A product's technical sheet, instructions, care sheet, 2D and 3D archives | Codes, sizes, versions | On request, from the product's disclosure |
+| The series catalogue | The finishes, the versions | On request, from the collection's page |
+| A product's technical sheet, instructions, care sheet, 2D and 3D archives | Codes, sizes, versions | On request, from the product's page |
 
 ### Never collected
 
@@ -93,58 +93,43 @@ Prices, stock, delivery times, discounts and ratings; a maker's own filters; pie
 
 ## 2. How the page is laid out
 
-**Product choices (D-125).** Keep the collection for browsing and Save on individual products. Keep the general form, file requests and
-showroom booking available without attaching a collection or showing “About” chips.
-
-**Catalogue update (D-124).** Keep fit and finish choices that affect the results. Pass the selected finish to
-the corresponding part on a paired product, leaving any undecided part open. Retain the selected view and usable
-filters in links. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
-
-**Visibility update (D-123).** Use the shared product card hierarchy and keep the selected fit and comparison
-details readable on phones. Retain the collection’s compatibility choices and results when switching between
-views. The shared rules in `docs/design/pages/FRAME.md` and this update govern any differences below.
-
-**Interaction update (D-122).** Clearing the last filter restores the original list even when an older response
-arrives later. A request for more pieces keeps the current cards on failure and moves focus to the first new piece on success.
+**Rooms first (D-222).** The look is the owner's reference of 24 December 2026, shared by the three sanitary pages
+(`inc/sanitary-shared.php`, `sanitary.css`, `sanitary.js`). What each part shows, its states and addresses are in the first section of
+`docs/design/pages/SANITARY_COLLECTION.md`. Only a product can be saved; the general form attaches nothing by itself (D-125).
 
 One template draws every page of this family: `inc/sanitary-collection.php`, `views/sanitary-collection.php`,
-`views/sanitary-collection-card.php`, `assets/css/sanitary-collection.css`, `assets/js/sanitary-collection.js`, with
-the plugin's mapping `inc/listing/families/sanitary-collection.php`. A new collection never brings a layout, a style or
-a script of its own.
+`assets/css/sanitary-collection.css`, `assets/js/sanitary-collection.js`, the shared files above, and the plugin's mapping
+`inc/listing/families/sanitary-collection.php`. A new collection never brings a layout, a style or a script of its own.
 
 ### Sections
 
 | Order | Section | Shows when | When it does not show | On a phone | On a wide screen |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Trail | Always | – | Collapsed to the parent | Whole |
-| 2 | Room | A photograph exists | Left out | First, swiped, 16:9 | Five twelfths beside the identity |
-| 3 | Identity: maker, name, designer | Always; the designer when recorded | The designer line | Below the room | Beside the room |
-| 4 | Installation rows | Script runs and a product has an installation | Hidden | Labels beside the fixture, stacked below 390 px | A quarter and three quarters |
-| 5 | Category link | Always | – | One line | One line |
-| 6 | Toolbar and palette | Always; Finish when the collection has a finish | Finish leaves | Count and search, three controls below | One line |
-| 7 | Products | A product exists | «Δεν βρέθηκαν προϊόντα.» | Two columns | Four from 1051 px |
-| 8 | The collection's disclosure | Always | Each part left out when empty | Photo above text | Five and seven twelfths |
-| 9 | Request band | Always | – | The frame's | The frame's |
+| 1 | Opener: photographs, name, maker, designer | A photograph exists | The name, maker and designer on paper | 47% of the height | 54% of the height |
+| 2 | Toolbar: back, tabs, Filters, Palette | Always; Filters with two products, Palette with two finishes | The control leaves | Two rows, no back link | One row |
+| 3 | Products | Always | «Δεν βρέθηκαν προϊόντα…» | Two columns | Four from 1161 px, three from 1051 px |
+| 4 | The collection: close-up, words, facts, files | Always | Each part left out when empty | Photograph above | Two fifths, three fifths |
+| 5 | Other collections | There is another | Left out | A row to swipe | Four |
+| 6 | Request band | Always | – | The frame's | The frame's |
 
 ### Frames and grids
 
-| Element | Frame or grid | Token or rule of `docs/rules/design.md` |
+| Element | Frame or grid | Rule |
 | --- | --- | --- |
-| Room photographs | `--aspect-editorial`, `--aspect-gallery` from 761 px | Design rules, images |
-| A product's picture | 1:1, contained on a light ground (`data-light`); a finish's photograph covers, bottom-aligned | `ad-media--1x1`, `ad-media--contain` |
-| A finish's sample | A circle, `--space-8` in the palette, `--size-icon-sm` in the strip, scaled 1.05 | D-108 |
-| Products | 2 columns, 4 from 1051 px | `--s-row`, `--gap-tight` |
-| Save | The + of every product card, a check when saved | The proposal's "Rules this changes" |
+| The collection's photographs | The whole width, cropped; whole in the viewer | `sanitary-opener.php` |
+| A product's picture, a finish's photograph too | 4:3, whole | The shared card, `afoideli_look_frame()` |
+| A finish's sample | A circle, 38 px in the palette, 34 on a phone, 26 on a card | The maker's picture (D-108) |
+| The close-up | Two fifths of the width, cropped | – |
 
 ### What may differ between two pages of the family
 
 | Difference | Decided by | Values |
 | --- | --- | --- |
-| Which installation rows and choices show | The products' `kind`, `mounting`, `subs` | The mapping's `fit` values |
+| Which tabs and installations show | The products' `kind`, `mounting`, `subs` | The mapping's `fit` values |
 | Whether a palette shows, its materials | The products' `finishes[]` and `group` | Ceramic, lacquer, wood, towel rail |
 | A card's name | Whether the collection's types tell its products apart | The type, or the name |
-| Room photographs | `media`; the products' captioned room photographs | None to many |
-| The trail's sub-category | `sub` | A sub-category of the category, or none |
+| The opener | `media`; the products' captioned room photographs | None to many |
+| The trail in the structured data | `sub` | A sub-category of the category, or none |
 
 No template tests a record's id, its slug or its brand: no slot.
 
@@ -166,7 +151,7 @@ tables itself (`sanitary-collection: build n published`); `wp afd listing status
 | --- | --- |
 | `name`, `brand` | The `h1`, the title, the maker's line |
 | `summary.el`, `summary.en` | The description, and the collection's text when it has no `intro` |
-| `media.card.src`, `media.card.alt.el`, `media.card.alt.en` | The close-up of the disclosure, the card on the category, the social picture after the hero |
+| `media.card.src`, `media.card.alt.el`, `media.card.alt.en` | The close-up after the products, the card on the category, the social picture after the hero |
 
 ### What the page gives a search engine
 
@@ -174,7 +159,7 @@ tables itself (`sanitary-collection: build n published`); `wp afd listing status
 | --- | --- | --- | --- |
 | Title | `seo.title`, else «name · maker · Αφοί Δελή»; a later batch says which | `seo.title`, `name`, the maker | built |
 | Description | `seo.description`, else `summary` | `seo.description`, `summary` | built |
-| The one h1 and the headings under it | `h1` the name; `h2` the count, «Η συλλογή», the band's; `h3` «Φινιρίσματα», each product, «Αρχεία» | The record, the cards | built |
+| The one h1 and the headings under it | `h1` the name; `h2` «Κατάλογος», the name, the strip's, the band's; `h3` each product and material | The record, the cards | built |
 | Canonical address and the page's other language | Its own; `el`, `en`, `x-default` where published in both; a later batch where the other language's is as long | The posts of the record | built |
 | Indexing and the sitemap | Not before production, nor a record not `published` or flagged; the sitemap is the site's | `status`, `flags[]` | built; sitemap decided |
 | Structured data | CollectionPage, BreadcrumbList, the ItemList of the products the page shows with `numberOfItems`; nothing sold | The record, the cards | built |
@@ -187,11 +172,11 @@ tables itself (`sanitary-collection: build n published`); `wp afd listing status
 | A visitor or an answer engine asks | Answered by | From the field | When the field is empty |
 | --- | --- | --- | --- |
 | Who makes it and who designed it? | The maker's line, the designer | `brand`, `keyFacts[]` | No designer line |
-| What fits my installation? | The rows, the products' names | The products' `kind`, `mounting` | The products by sub-category |
+| What fits my installation? | The tabs and filters, the products' types | The products' `kind`, `mounting` | The products by sub-category |
 | What finishes exist, for which part? | The palette by material | The products' `finishes[]`, `group` | No palette |
-| Is the photograph of the chosen finish? | The card's line, «Ενδεικτική φωτογραφία» otherwise | `finishes[].image` | The product's own picture, labelled |
-| Which code, size and files? | The card and its disclosure | `keyFacts[]`, `downloads[]` | Left out |
-| Can I ask about an exact combination? | The form, with the piece, code, finish and file | The cards | General contact only |
+| Is the photograph of the chosen finish? | The card shows it only where the record ties one; else the product's own picture with the sample on it | `finishes[].image` | The product's own picture and the sample |
+| Which code, size and files? | The product's page; a code typed here finds its product | `keyFacts[]`, `downloads[]` | Left out |
+| Can I ask about an exact combination? | The plus saves the piece with its finish and code; the product's page asks | The cards | The general form |
 
 ### After it is live
 
@@ -203,27 +188,27 @@ data in a validator, its installation counts against the maker's list, every fin
 ### The data it reads
 
 At a request: the collection's record (one read), its card and a bounded slice of its products from the listing
-tables, its installation and finish choices (`afoideli_listing_all_choices`, at most 100 and 200), and the band's two
+tables, its installation, colour and finish choices (`afoideli_listing_all_choices`, at most 100, 40 and 200), and the band's two
 showrooms. At import, the mapping reads the fields of `listing.reads`. No request reads a product's record.
 
 ### The first HTML, and what comes later
 
 | In the first HTML | Fetched when asked |
 | --- | --- |
-| The head, the room, the identity, the installation rows, the collection's palette (one collection's finishes, bounded) | The cards, count and possible finishes of a selection (installation, finish, code), a batch at a time |
-| One `batch` (24) of the collection's products, eight shown | The rest of a list, at most 48 a request |
-| A plain link to the next batch | Every sanitary collection and maker, with those that hold the selection, after the page has loaded |
+| The head, the opener (its first photograph loaded, the others on asking), the tabs, the installations, the palette (one collection's, bounded) | The cards and count of a selection, printed with its finish |
+| One `batch` (24) of the collection's products | The next batch; at most 48 a request |
+| A plain link to the next batch | The number a draft of the filters gives; the finishes a selection leaves, while the palette is open |
 
 ### When data is missing
 
 | Missing | The page |
 | --- | --- |
 | A photograph, a sample | The theme's «Εικόνα σε αναμονή»; a sample keeps its name |
-| A designer, intro, facts, files | Left out |
+| A designer, intro, facts, files, a close-up | Left out |
 | A product with no installation | Listed by its sub-category, or as a complementary piece |
-| A collection with no product | The count 0 and «Δεν βρέθηκαν προϊόντα.» |
+| A collection with no product | «Δεν βρέθηκαν προϊόντα…», no tabs |
 | The family's tables not built, the plugin inactive | The address falls back to what served it before |
-| A request that fails | «Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.» in the count's place; the page keeps what it shows |
+| A request that fails | «Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.» above the cards, a button that asks again; the cards stay |
 
 ### Caches
 
@@ -234,34 +219,28 @@ catalogue; the import empties the object cache. Nothing personal enters an answe
 
 Every picture of the store is printed with `srcset` (its widths of `inc/pictures.json` and itself) and the `sizes` of
 its slot, by the base's `afoideli_family_srcset_attrs()`; `src`, `width`, `height`, `alt`, the frames and the crops are
-as before. The first picture loads at once (`fetchpriority="high"`, its `sizes` without `auto`); every other is lazy,
-its `sizes` led by `auto`. A swatch named by its path alone, whose width the record does not give, asks for the widths
-every picture has (320 and 640) and the picture itself. The `sizes` below are written in `afoideli_sancol_sizes()` (`inc/sanitary-collection.php`); the widths drawn were
-measured in Chrome at 390, 768 and 1440 px on `/collections/ceramica-cielo-enjoy/` on 18 December 2026 (a sweep from 320 to 1920 px holds every
-`sizes` within 2% under and 2% over what is drawn, but a fixed small size, which is a ceiling).
+as before. The opener's first picture loads at once at high priority and is the
+head's preload (`sizes` 100vw); its others load when asked for; every other picture is lazy, its `sizes` led by `auto`. A sample whose
+width the record does not give asks for the widths every picture has (320 and 640) and itself.
 
-| Slot | Drawn at 390 / 768 / 1440 px | `sizes` |
-| --- | --- | --- |
-| The gallery's photograph (`.ic-photo`); the head's preload | 354 / 291 / 546 | `(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) calc(37.9vw + 1px), (max-width: 1556px) calc(37.8vw + 2px), 590px` |
-| The detail's photograph (`.ic-detail`) | 354 / 291 / 546 | `(max-width: 760px) calc(100vw - 36px), (max-width: 1050px) calc(37.9vw + 1px), (max-width: 1556px) calc(37.8vw + 2px), 590px` |
-| A finish's chip (`.ic-chip`), a swatch | 17 / 17 / 17 | `48px` |
-| A model's card | 172 / 356 / 323 | `(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px` |
-
-A card's `data-photos` tuples gain a fifth member, the finish photograph's srcset, which the script sets with the photograph. The viewer shows the picture itself.
-
-**Finish selection (D-126).** Each finish radio keeps its part identifier alongside the responsive chip. Choosing only the basin finish on a basin and cabinet must preserve that partial selection on the product page and in the saved list.
+| Slot | `sizes` |
+| --- | --- |
+| The opener | `100vw` |
+| A card | `afoideli_sanware_card_sizes()` |
+| A sample | 38 px in the palette, 26 px on a card |
+| The close-up | `(max-width: 760px) 100vw, 40vw` |
 
 ### Budgets and tests
 
 The collection page type's budgets (`config/budgets.json`): HTML 300,000 bytes and 75,000 gzip, 3 record reads, 60
-queries. Measured on 16 December 2026 with `scripts/perf/measure.mjs` on the local site, 8 runs: Itaca 108,183 bytes,
-14,225 gzip, 24 queries, 3 record reads, warm p75 25 ms; Enjoy 73,477, Teseo 75,212, App 82,608 bytes, each 3 record
-reads.
+queries. On 24 December 2026 on the local site: Itaca 127,578 bytes, 17,365 gzip; Teseo 107,384; App 96,451; Enjoy 93,651. The
+WordPress suite holds each page to the budget's queries and record reads.
 
 | Test | Holds |
 | --- | --- |
 | `tests/php/sanitary-collection.test.php` | The mapping's rules on small records: installation, the vanity, a piece with no kind, the palette and its order, a finish's photograph and code, sizes and codes, the card's name, the order, the collections' order, the room photographs |
-| `tests/wp/suites/sanitary-collection.mjs` | Every collection's page in both languages; Itaca's choices; a new collection of 26 products, its second batch, its sequence by plain links without script, its head and structured data; a change; the budgets; a retirement |
+| `tests/wp/suites/sanitary-collection.mjs` | Every collection's page in both languages; Itaca's tabs, samples, colour and a sample on its part; its four fittings, Teseo's two shelves; a new collection of 26 products, its second batch, its sequence by plain links without script, its head and structured data; a change; the budgets; a retirement |
+| `tests/browser/sanitary-collection.mjs` | In both languages at 390 and 1440 px: the viewer, tabs, filters, samples, a category's colour, Back, the language, saving, a failed request, a file's request, the keyboard, no script |
 
 ## Changing this lock
 
