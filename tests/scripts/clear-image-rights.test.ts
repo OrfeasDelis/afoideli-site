@@ -232,7 +232,10 @@ describe("the pictures the owner's answer on drawings clears", () => {
     const others = recordPictures().filter((picture) => picture.rightsSource !== undefined && picture.rightsSource !== OWNER_DRAWINGS_STATEMENT);
     expect(others.length).toBeGreaterThan(1000);
     const stated = statedByBrand();
-    for (const picture of others) {
+    // A picture made from the maker's (a decor's cut-out, a catalogue page's photograph, D-221) says so after the statement.
+    const made = / The picture is (?:a cut-out made from the maker's photograph of this article|a (?:photograph of|small sample cut from) the maker's catalogue \([^)]+, PDF page \d+\))\.$/u;
+    for (const shown of others) {
+      const picture = { ...shown, rightsSource: shown.rightsSource?.replace(made, "") };
       expect([OWNER_RIGHTS_STATEMENT, OWNER_RIGHTS_CONFIRMATION, OWNER_RIGHTS_CONFIRMATION_2026_11_28, OWNER_RIGHTS_CONFIRMATION_2026_11_29, OWNER_RIGHTS_CONFIRMATION_2026_12_06], picture.src).toContain(picture.rightsSource);
       const brand = picture.src.split("/")[2] ?? "";
       expect(picture.rightsSource, picture.src).toBe(stated.has(brand) ? stated.get(brand) : OWNER_RIGHTS_STATEMENT);
