@@ -146,6 +146,18 @@ return array(
 		afd_same( array( 'ceramic:bianco' => 'BIANCO', 'lacquer:bianco' => 'Bianco', 'wood:rovere' => 'Rovere' ), $values( $card['rows'], 'finish' ) );
 		afd_same( array( 'Ceramic', 'Lacquer', 'Wood' ), array_map( static fn( $row ) => $row['finish'][0][3], $card['rows'] ) );
 	},
+	'a finish\'s family of colour stands on its own row, and the card names each family\'s finishes' => static function () use ( $definition, $context, $vanity ) {
+		$vanity['finishes'][] = array( 'id' => 'c-x', 'name' => 'Aurora', 'swatch' => '/media/fx/unmeasured.webp' );
+		$entry = call_user_func( $definition['project'], 'product', $vanity, 'en', $context( array( $vanity ) ) );
+		$tones = array();
+		foreach ( $entry['rows'] as $row ) {
+			$tones[ $row['finish'][0][0] ] = $row['tone'][0][0] ?? '';
+		}
+		afd_same( array( 'ceramic:bianco' => 'white', 'lacquer:bianco' => 'white', 'wood:rovere' => 'wood', 'ceramic:aurora' => '' ), $tones, 'a colour nothing states has no family' );
+		$id = static fn( $key ) => afoideli_listing_choice_id( 'sanitary-collection', 'en', 'finish', $key );
+		afd_same( array( 'white' => array( $id( 'ceramic:bianco' ), $id( 'lacquer:bianco' ) ), 'wood' => array( $id( 'wood:rovere' ) ) ), (array) $entry['card']['tones'] );
+		afd_same( array_keys( AFOIDELI_LISTING_COLOURS ), $definition['facets']['tone']['values'] );
+	},
 	'the palette\'s order: material, then the collection\'s own chart, then the products\' order' => static function () use ( $context, $wc, $vanity ) {
 		$ctx = $context( array( $wc, $vanity ) );
 		afd_same( array( 'ceramic:nero', 'ceramic:bianco', 'lacquer:bianco', 'wood:rovere' ), $ctx['collections']['fx-sani-aria']['palette'] );

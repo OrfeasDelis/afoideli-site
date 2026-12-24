@@ -17,6 +17,9 @@
  *   - Finish (`finish`): one choice for each finish name within a material: ceramic, lacquer, wood, towel rail, read
  *     from the heading the maker prints over it (`group`); a finish under no such heading is the piece's own ceramic.
  *     So Cielo's ceramic Talco and lacquered Talco are two choices, and a selection names one part.
+ *   - Colour (`tone`): the family of a finish's colour, one of the shared families the category filters by (D-211,
+ *     D-222), so that a broad colour chosen there holds here until an exact sample replaces it. A finish whose colour
+ *     neither its sample nor its name says has none.
  *   - Collection (`set`) and maker (`maker`): on the whole category's page only, each with its page's path as the
  *     choice's sample, so that the script can lead to it.
  * The rule is card-wide, as the approved script compared them: a product has one row for each of its finishes, and
@@ -760,6 +763,7 @@ function afoideli_lscol_project( string $kind, array $record, string $lang, arra
 	$refs   = array();
 	$choices   = array();
 	$materials = array();
+	$tones     = array();
 	$search = array();
 	foreach ( afoideli_lscol_finishes( $record ) as $finish ) {
 		$key      = afoideli_lscol_finish_key( $finish );
@@ -786,7 +790,11 @@ function afoideli_lscol_project( string $kind, array $record, string $lang, arra
 			continue;
 		}
 		$seen[ $key ] = true;
-		$rows[]       = $base + array( 'finish' => array( array( $key, '' !== $label ? $label : trim( afoideli_listing_text( $finish['name'], 'en' ) ), $sample, $words['materials'][ $material ][ $lang ] ) ) );
+		$tone         = afoideli_listing_group( AFOIDELI_LISTING_COLOURS, afoideli_listing_colour_family( $finish['swatch'] ?? null, $finish['name'] ), $lang );
+		if ( null !== $tone ) {
+			$tones[ $tone[0] ][] = (int) $choice;
+		}
+		$rows[]       = $base + ( null === $tone ? array() : array( 'tone' => array( $tone ) ) ) + array( 'finish' => array( array( $key, '' !== $label ? $label : trim( afoideli_listing_text( $finish['name'], 'en' ) ), $sample, $words['materials'][ $material ][ $lang ] ) ) );
 	}
 	if ( array() === $rows ) {
 		$rows[] = $base;
@@ -832,6 +840,8 @@ function afoideli_lscol_project( string $kind, array $record, string $lang, arra
 			'materials' => array_keys( $materials ),
 			'photos'    => (object) $photos,
 			'refs'      => (object) $refs,
+			// Each family of colour with the choices of its finishes, so that a card under a broad colour shows its samples.
+			'tones'     => (object) $tones,
 			'fits'      => $fits,
 		),
 		'set'    => $set,
@@ -889,7 +899,7 @@ function afoideli_lscol_rank( array $members, string $lang, array $context, stri
 return array(
 	'family'    => 'sanitary-collection',
 	'category'  => AFOIDELI_LSCOL_CATEGORY,
-	'version'   => 3,
+	'version'   => 4,
 	'page_type' => 'collection',
 	'kinds'     => array(
 		'collection' => 'collection',
@@ -938,6 +948,16 @@ return array(
 			'label'  => array(
 				'el' => 'Εργοστάσιο',
 				'en' => 'Brand',
+			),
+		),
+		'tone'   => array(
+			'id'     => 5,
+			'order'  => 'given',
+			'values' => array_keys( AFOIDELI_LISTING_COLOURS ),
+			'counts' => true,
+			'label'  => array(
+				'el' => 'Χρώμα',
+				'en' => 'Colour',
 			),
 		),
 	),
