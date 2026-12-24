@@ -9,6 +9,35 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-222 · 2026-12-24 · Sanitary ware: rooms first, one toolbar, and a product page that follows its record
+
+**Decided by the owner**, in the session, with a build request and a working reference (`Afoi-Deli-Sanitary-Reference.zip`, 24 December
+2026): "Implement the sanitary ware category, collection and product designs in Greek and English". The reference is his design for
+the three sanitary families and stands in place of a merged proposal; it is not in the repository. Merging the pull request approves
+the build. **It replaces the look of D-100, D-109, D-111, D-211 (sanitary only) and D-215 (sanitary only)**; what those say of records,
+material, parts, addresses and enquiry holds. D-221 is the tiles' twin of this decision, in #140.
+
+1. **One look, three pages.** Category, collection and product share `inc/sanitary-shared.php`, `sanitary.css` and `sanitary.js`: the
+   opening photograph, the toolbar, the cards, the samples and the viewer. Every rule stands under `.sw`.
+2. **The category opens on a room.** Up to four collections a visit, drawn in the browser so that the page can be cached; a fresh
+   visit does not begin where the last did, Back shows the same one. A sub-category draws from its own collections. A collection
+   shows only its own photographs. One photograph has no arrows; none, no opener.
+3. **A fixture has a tab when it has a product.** Bathtubs keep their address, unlisted and not indexed, until the first one is
+   published (this changes D-101's "every sub-category has a link").
+4. **Broad colour, then the maker's sample.** The category filters by colour family. The family goes with the visitor into a collection,
+   until he takes an exact sample; the same name on two materials is two samples; a sample goes to its own part of a product.
+5. **The product page follows its record.** No finish, one, several, several parts, sizes, no sizes, one photograph, files or none: each has
+   its state, by the record and never by a model's name.
+6. **A new field, `options`** (schema version 5): the separately sold pieces the maker names as fitting this one, each with the document
+   that says so. A chosen one is a line of its own in the request. `related` only suggests. The five App WCs name QKCW07 and QKCW09.
+7. **A tracing belongs to one picture.** `preview.src` names the file it was traced on; the check fails if the gallery moves. A piece of
+   one part may have one. **`preview.review: "pending"` keeps a tracing off the site until the owner has looked at it**: Itaca's
+   wall-hung WC waits so.
+8. **A document asked for is a line of the request**, `?doc=<its key>` on the product's address, named by the server from the record
+   (`inc/enquiry/site.php`); the visitor's message stays his own words. A seat is `?opt=<id>&opf=<finish>` in the page's address and its own
+   product line in the request.
+9. **The bathroom furniture category keeps its look** and has its own files (`furniture-category.*`), moved unchanged.
+
 ## D-221 · 2026-12-24 · Tiles: rooms open the category, and one picker holds tiles, decors and special pieces
 
 **Decided by the owner** in his build brief of 24 December 2026, with a working reference he keeps private: "Build the attached

@@ -3,12 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-24, evening Athens time, on the branch `tiles-experience-build` (#140), by the session that wrote it: **tiles have a new category
-page and a new collection page** (D-221, schema version 5): rooms open the category, and one picker (`inc/tile-picker.php`) holds tiles, decors and
-special pieces; the nine other categories keep `tile-collection.php`. #137 and #139 are left as they are: the owner will replace them. Waiting on him: the merge; the
-61 new SensiTerre pictures in the store (handed to him as a zip, sent with `upload-images.bat` or `send-images.bat`); the maker's originals of 15 rooms (840 px today,
-files ending `-840`); better pictures of 781821 and 787178; clearance of the two SensiTerre PDFs. Then the records of the other collections:
-`npm run coverage -- --tiles` says what each lacks for the picker. What still stands from before: a host, the deploy step for the pictures, and his approval of the records. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-24, night Athens time, on the branch `tiles-experience-build` (#140): **#141 (sanitary, D-222) is merged, and #140 (tiles, D-221) holds it**; both raised the schema to 5, exported again here. Waiting on the owner: **the 61 new SensiTerre pictures, which neither the picture store nor (as far as a session can see) the server has** (`upload-images.bat` or `send-images.bat`), before the deploy that brings the tiles to staging; his look at the tracing of Itaca's wall-hung WC (take `review` out of its `preview`); the maker's originals of 15 rooms; better pictures of 781821 and 787178; clearance of the two SensiTerre PDFs. #137 and #139 are to be replaced, not merged. Staging runs `0b8febc` until the deploy job runs again. The two paragraphs before this one are in `docs/state/history.md`.
 
 ## Phase
 
@@ -31,7 +26,7 @@ Moved unchanged to [`docs/state/history.md`](state/history.md), under the same h
 
 Nothing of the site has run on any of these. Say so plainly to the owner:
 
-- a host (nothing is deployed, and the deploy job has never run); Polylang Pro; a real email;
+- the pictures of staging as the deploy job does not send them; Polylang Pro; a real email;
 - a real phone, Safari, Firefox, touch by finger or a screen reader;
 - a structured-data validator; the production stage with a published record.
 
@@ -46,8 +41,8 @@ No lock is a draft. What is being built is in the open pull requests on GitHub, 
 - **Redesigned in v2 and locked:** the frame, home, brand pages, Moodboards, tap collection (D-184), tiles category (D-186),
   kitchen collection (D-205), and the collection page (D-181), which draws every other category's collections since D-216.
 - **Locked, still with a v1 body in the v2 frame:** the tile product sheet, the tap product and category, and the
-  sanitary category, collection and product.
-- **Built from the records and locked:** the bathroom furniture category, on the sanitary template (D-211, D-213).
+  sanitary pages until #141 is merged.
+- **Built from the records and locked:** the bathroom furniture category (D-211, D-213), in its own files since D-222.
 - **Not built:** a product page of their own for furniture, wall panels, accessories, radiators, wellness and shading: they are
   on the tile product's sheet (D-215). Mirrors, parquet and natural materials have no product; shower enclosures have no record.
 
@@ -162,8 +157,8 @@ Moved unchanged to [`docs/state/history.md`](state/history.md), under the same h
 
 1. **The v2 redesigns that remain** (D-178): the tile product sheet, then the tap product, then the tap category. GPT
    designs each, the owner merges, Claude builds and locks. The message for the product sheet is in
-   `docs/design/CATEGORIES_PLAN.md`, "The v2 messages"; the taps' messages are not written yet. Sanitary follows,
-   unless he says otherwise.
+   `docs/design/CATEGORIES_PLAN.md`, "The v2 messages"; the taps' messages are not written yet. Sanitary is in #141 (D-222),
+   the tiles in #140.
 2. **The furniture data step** (D-113), in its own pull request: schema version 5 (furniture `kind` and `mounting`, a
    second category, a part's codes, what is included, a collection's configurations and its palette by part); the digest
    taught Inda's code tables, Cielo's parts, Zebis's parts lines and Street's configurations; the four series digested

@@ -44,6 +44,10 @@ const Share = z.number().min(0).max(100);
 export const ProductPreview = z.strictObject({
   /** The front view: a position in the product's gallery. */
   image: z.number().int().nonnegative(),
+  /** The file it was traced on (D-222): the picture at `image`, so that a gallery put in another order never moves a tracing. */
+  src: NonEmpty,
+  /** «pending» while Afoi Deli has not looked at the tracing (D-222): no page draws it. Left out once approved. */
+  review: z.literal("pending").optional(),
   parts: z
     .array(
       z.strictObject({
@@ -58,7 +62,7 @@ export const ProductPreview = z.strictObject({
         shade: z.strictObject({ x: Share, y: Share, rx: Share, ry: Share }).optional(),
       }),
     )
-    .min(2, { error: "outlines two parts or more: a piece of one part has no preview" })
+    .min(1, { error: "outlines at least one part" })
     .refine((parts) => new Set(parts.map((entry) => entry.part)).size === parts.length, { error: "outlines each part once" }),
 });
 
@@ -323,6 +327,16 @@ export const ProductSchema = z.strictObject({
   statement: Localized.optional(),
   imageMode: z.enum(IMAGE_MODES),
   related: z.array(z.strictObject({ type: z.literal("product"), id: z.string() })).optional(),
+  /**
+   * The separately sold pieces its maker names as fitting this one (D-222): a WC's seats. Each is a product of its own,
+   * with its own finishes and codes, that a visitor may add to the request beside this one. `source` is the document
+   * that says so. Apart from `related`, which only suggests what to look at next; a seat seen in a photograph is none.
+   */
+  options: z
+    .array(z.strictObject({ product: z.strictObject({ type: z.literal("product"), id: z.string() }), source: NonEmpty }))
+    .min(1, { error: "names at least one piece, or is left out" })
+    .refine((list) => new Set(list.map((entry) => entry.product.id)).size === list.length, { error: "names each piece once" })
+    .optional(),
   preview: ProductPreview.optional(),
   /**
    * The doors a kitchen composition shows (D-197): ids of its collection's `colours`, as the maker's legend names them,

@@ -35,6 +35,8 @@ item is true for its date: where a later pull request or decision covers it, tha
   structured-data validator; Polylang Pro's English addresses; `tests/browser/` other than the four named above; the
   page's script on a slow network. The scope counts on the preview are those of its ten imported collections, not the
   catalogue's.
+- **The sanitary pages of D-222:** a phone, Safari, Firefox, touch by finger, a screen reader; a real email with a document or a seat; MySQL here (the
+  test site ran on SQLite, where a group whose first choice is read with an ordered GROUP_CONCAT answers no choices once another filter is on).
 - **The sanitary category's build:** a phone, Safari, Firefox or a screen reader; the preview link (it imports no
   sanitary collection); a structured-data validator; Polylang Pro's English addresses; WordPress's sitemap leaving out
   the empty Bathtubs term (the test site's server does not serve it); the digest of Enjoy, Teseo and APP run again with

@@ -2413,6 +2413,41 @@
         "additionalProperties": false
       }
     },
+    "options": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "product"
+              },
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ],
+            "additionalProperties": false
+          },
+          "source": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "product",
+          "source"
+        ],
+        "additionalProperties": false
+      }
+    },
     "preview": {
       "type": "object",
       "properties": {
@@ -2421,8 +2456,16 @@
           "minimum": 0,
           "maximum": 9007199254740991
         },
+        "src": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "review": {
+          "type": "string",
+          "const": "pending"
+        },
         "parts": {
-          "minItems": 2,
+          "minItems": 1,
           "type": "array",
           "items": {
             "type": "object",
@@ -2551,6 +2594,7 @@
       },
       "required": [
         "image",
+        "src",
         "parts"
       ],
       "additionalProperties": false

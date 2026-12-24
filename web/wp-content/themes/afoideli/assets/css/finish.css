@@ -131,7 +131,8 @@
     .maker-stage > .maker-slide:first-child .maker-photo img,
     .tp-view .tp-product img:first-child,
     .ps-open .ps-piece img:first-child,
-    .sp-track > .sp-shot:first-child img
+    .sw .feature > .slide:not([hidden]) img,
+    .sw .stage #picture > img:first-child
   ) { view-transition-name: afd-photo; }
   ::view-transition-group(*) { animation-duration: var(--mv-mid); animation-timing-function: var(--mv-ease); }
   ::view-transition-old(root) { animation-duration: var(--mv-short); }

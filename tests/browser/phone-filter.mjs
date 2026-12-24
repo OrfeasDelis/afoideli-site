@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 // in this page only. No test endpoint or change to the catalogue is needed.
 export async function checkFilters(page, prefix) {
   await page.goto(prefix + "/collections/ceramica-cielo-itaca/", { waitUntil: "domcontentloaded" });
-  const count = page.locator(".ic-toolbar [role=status]");
-  const total = await count.innerText();
+  const count = page.locator("#product-list [data-product]");
+  const total = await count.count();
   await page.evaluate(() => {
     const send = window.fetch;
     window.fetch = async (...args) => {
@@ -18,16 +18,17 @@ export async function checkFilters(page, prefix) {
       return response;
     };
   });
-  const basin = page.locator("#by-basin");
+  const basin = page.locator('.looks [data-kind="basin"]');
+  const whole = page.locator('.looks [data-kind=""]');
   await basin.tap();
   await page.waitForFunction(() => typeof window.releaseFilter === "function");
-  await basin.tap();
+  await whole.tap();
   await page.evaluate(() => {
     window.releaseFilter();
     return new Promise(resolve => requestAnimationFrame(() => resolve()));
   });
-  assert.equal(await basin.getAttribute("aria-pressed"), "false");
-  assert.equal(await count.innerText(), total, "Clearing the filter supersedes the older result");
+  assert.equal(await basin.getAttribute("aria-current"), null);
+  assert.equal(await count.count(), total, "Clearing the filter supersedes the older result");
 
   await page.goto(prefix + "/categories/taps/", { waitUntil: "domcontentloaded" });
   // A phone can open any primary group without going through the secondary filters.
@@ -111,9 +112,12 @@ export async function checkFilters(page, prefix) {
   await page.locator(".tl-panel").waitFor({ state: "detached" });
   assert(await trigger.evaluate(link => link === document.activeElement));
   await page.goto(prefix + "/categories/sanitary/", { waitUntil: "domcontentloaded" });
-  await page.locator("#fold-line").tap();
-  await page.locator("#options-line .ad-check").first().tap();
+  // Filters is a draft: the number on the page's button changes when it is applied (D-222).
+  await page.locator("#openfilters").tap();
+  await page.locator('#filters [data-group="line"] label').first().tap();
+  assert.equal(await page.locator("[data-filter-count]").textContent(), "");
+  await page.locator("#filters [type=submit]").tap();
   assert.equal(await page.locator("[data-filter-count]").innerText(), "1");
-  await page.locator(".listing-bar .ad-chip").tap();
+  await page.locator(".applied div button").tap();
   assert.equal(await page.locator("[data-filter-count]").textContent(), "");
 }

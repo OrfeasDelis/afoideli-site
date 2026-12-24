@@ -14,6 +14,10 @@
  * collection has no row of its own: it is matched through its products (the definition's `through`), as the approved
  * script showed a collection while one of its products matched, with the count of those.
  *
+ * The page opens on a room (D-222): each collection's card carries its own wide photograph, cleared, with its position
+ * (`room`), and which choices its products hold together on each page (`holds`), so that a visit that begins with a
+ * filter in its address opens on a collection that matches. The colours of the palette are shown by a maker's sample.
+ *
  * The same functions make the bathroom furniture page's cards (furniture-category.php), by the context's `category`.
  *
  * Membership of a sub-category (D-100): a product's own `subs` first; where it has none, its collection's `sub`. A
@@ -37,6 +41,13 @@ const AFOIDELI_LSAN_CODE_FACTS = array( 'code', 'article codes' );
 
 /** How many samples a card's strip shows, spread over its list. */
 const AFOIDELI_LSAN_STRIP = 5;
+
+/** How many samples a sanitary collection's card shows, each of another family of colour. */
+const AFOIDELI_LSAN_MINI       = 4;
+const AFOIDELI_LSAN_MINI_FIRST = array( 'beige', 'brown', 'green', 'blue' );
+
+/** The narrowest photograph that may open a page, in pixels. */
+const AFOIDELI_LSAN_ROOM = 1200;
 
 /**
  * The search key of a text, the approved script's rule (`norm`): lower case, accents dropped, nothing but letters and
@@ -134,6 +145,52 @@ function afoideli_lsan_finishes( array $record ): array {
  */
 function afoideli_lsan_tone( array $finish, string $lang ): ?array {
 	return afoideli_listing_group( AFOIDELI_LISTING_COLOURS, afoideli_listing_colour_family( $finish['swatch'] ?? null, $finish['name'] ?? '' ), $lang );
+}
+
+/**
+ * Whether a photograph of a record may be shown large: its rights are cleared, it says in the language what it shows,
+ * and its size is known.
+ *
+ * @param mixed  $picture A picture of the record.
+ * @param string $lang    "el" or "en".
+ */
+function afoideli_lsan_cleared( $picture, string $lang ): bool {
+	return is_array( $picture ) && 'cleared' === ( $picture['rights'] ?? '' ) && is_string( $picture['src'] ?? null ) && '' !== $picture['src']
+		&& '' !== trim( afoideli_listing_text( $picture['alt'] ?? '', $lang ) ) && (int) ( $picture['width'] ?? 0 ) > 0 && (int) ( $picture['height'] ?? 0 ) > 0;
+}
+
+/**
+ * The photograph with which a collection may open a page (D-222): the first cleared one of its hero, its wide
+ * picture and its gallery that is wide enough and no taller than it is wide; null where it has none.
+ *
+ * @param array  $record A collection record.
+ * @param string $lang   "el" or "en".
+ * @return array{src: string, width: int, height: int, alt: string, position: string}|null
+ */
+function afoideli_lsan_room( array $record, string $lang ): ?array {
+	$media = is_array( $record['media'] ?? null ) ? $record['media'] : array();
+	foreach ( array_merge( array( $media['hero'] ?? null, $media['wide'] ?? null ), (array) ( $media['gallery'] ?? array() ) ) as $picture ) {
+		if ( afoideli_lsan_cleared( $picture, $lang ) && (int) $picture['width'] >= AFOIDELI_LSAN_ROOM && (int) $picture['width'] >= (int) $picture['height'] ) {
+			return afoideli_listing_picture( array( 'media' => array( 'card' => $picture ) ), $lang );
+		}
+	}
+	return null;
+}
+
+/**
+ * The key under which a collection's own page filters what a kind of this page shows of it (`fit` of
+ * sanitary-collection.php): the kind's own where every such product of the collection has it, else another they share,
+ * else their fixture. So a visitor who filtered finds there every piece he saw here.
+ *
+ * @param string     $kind A kind of AFOIDELI_LISTING_PIECES['sanitary'].
+ * @param string[][] $fits The installations of each such product, its fixture first.
+ */
+function afoideli_lsan_fit( string $kind, array $fits ): string {
+	$shared = array_values( array_intersect( ...$fits ) );
+	if ( in_array( $kind, $shared, true ) ) {
+		return $kind;
+	}
+	return $shared[1] ?? $shared[0] ?? '';
 }
 
 /**
@@ -267,6 +324,28 @@ function afoideli_lsan_prepare( $source, string $family, string $category = AFOI
 			if ( ! $source->published( 'product', $uid, $lang ) || ! afoideli_lsan_is_card( $record, $lang, $context ) ) {
 				continue;
 			}
+			$subs = array_merge( array( '' ), afoideli_lsan_product_subs( $record, $lang, $context ) );
+			if ( '' !== $set && AFOIDELI_LSAN_CATEGORY === $category ) {
+				$tones = array();
+				foreach ( afoideli_lsan_finishes( $record ) as $finish ) {
+					$tone = afoideli_lsan_tone( $finish, $lang );
+					if ( null !== $tone ) {
+						$tones[ afoideli_listing_choice_id( $family, $lang, 'finish', $tone[0] ) ] = true;
+					}
+				}
+				$kinds = afoideli_listing_piece_families( $record, $category );
+				foreach ( $kinds as $kind ) {
+					if ( function_exists( 'afoideli_lscol_fits' ) ) {
+						$context['fits'][ $lang ][ $set ][ $kind ][] = afoideli_lscol_fits( $record, afoideli_lscol_fixture( $record, $context ) );
+					}
+				}
+				foreach ( $subs as $sub ) {
+					foreach ( array() === $kinds ? array( '' ) : $kinds as $kind ) {
+						$key = '' === $kind ? 0 : afoideli_listing_choice_id( $family, $lang, 'line', $kind );
+						$context['holds'][ $lang ][ $set ][ $sub ][ $key ] = ( $context['holds'][ $lang ][ $set ][ $sub ][ $key ] ?? array() ) + $tones;
+					}
+				}
+			}
 			if ( '' !== $set ) {
 				foreach ( afoideli_lsan_finishes( $record ) as $finish ) {
 					$tone = afoideli_lsan_tone( $finish, $lang );
@@ -284,8 +363,17 @@ function afoideli_lsan_prepare( $source, string $family, string $category = AFOI
 					}
 				}
 			}
-			foreach ( array_merge( array( '' ), afoideli_lsan_product_subs( $record, $lang, $context ) ) as $sub ) {
+			foreach ( $subs as $sub ) {
 				$context['counts'][ $lang ][ $set ][ $sub ] = ( $context['counts'][ $lang ][ $set ][ $sub ] ?? 0 ) + 1;
+			}
+		}
+	}
+	// The sample each colour is shown by: of the collection with the most products that has one.
+	foreach ( AFOIDELI_LSAN_CATEGORY === $category ? $context['tones'] ?? array() : array() as $lang => $sets ) {
+		uksort( $sets, static fn( $a, $b ) => ( $context['counts'][ $lang ][ $b ][''] ?? 0 ) <=> ( $context['counts'][ $lang ][ $a ][''] ?? 0 ) ?: strcmp( $a, $b ) );
+		foreach ( $sets as $tones ) {
+			foreach ( $tones as $id => $swatches ) {
+				$context['samples'][ $lang ][ $id ] = $context['samples'][ $lang ][ $id ] ?? (string) array_key_first( $swatches );
 			}
 		}
 	}
@@ -359,8 +447,38 @@ function afoideli_lsan_project( string $kind, array $record, string $lang, array
 		if ( '' !== $own ) {
 			$subs[] = $own;
 		}
+		$more = array();
+		if ( AFOIDELI_LSAN_CATEGORY === $context['category'] ) {
+			// The card's frame stands upright: the collection's own upright photograph fills it, else its room (D-222).
+			$upright = $record['media']['card'] ?? null;
+			if ( afoideli_lsan_cleared( $upright, $lang ) && (int) $upright['height'] > (int) $upright['width'] ) {
+				$picture = afoideli_listing_picture( $record, $lang );
+			}
+			$fits = array();
+			foreach ( $context['fits'][ $lang ][ $uid ] ?? array() as $kind => $list ) {
+				$fits[ afoideli_listing_choice_id( (string) $context['family'], $lang, 'line', (string) $kind ) ] = afoideli_lsan_fit( (string) $kind, $list );
+			}
+			// One sample of each family of colour, the ones that tell the range apart first; white only where few are left.
+			$mini  = array();
+			$tones = $context['tones'][ $lang ][ $uid ] ?? array();
+			foreach ( array_unique( array_merge( AFOIDELI_LSAN_MINI_FIRST, array_keys( AFOIDELI_LISTING_COLOURS ) ) ) as $colour ) {
+				$own = $tones[ afoideli_listing_choice_id( (string) $context['family'], $lang, 'finish', $colour ) ] ?? array();
+				if ( array() !== $own ) {
+					$mini[ $colour ] = (string) array_key_first( $own );
+				}
+			}
+			if ( count( $mini ) > AFOIDELI_LSAN_MINI ) {
+				unset( $mini['white'] );
+			}
+			$more = array(
+				'room'  => afoideli_lsan_room( $record, $lang ),
+				'mini'  => array_slice( array_values( $mini ), 0, AFOIDELI_LSAN_MINI ),
+				'fits'  => $fits,
+				'holds' => array_map( static fn( $kinds ) => array_map( 'array_keys', $kinds ), $context['holds'][ $lang ][ $uid ] ?? array() ),
+			);
+		}
 		return array(
-			'card'   => array(
+			'card'   => $more + array(
 				'id'       => $uid,
 				'name'     => $name,
 				'brand'    => $brand,
@@ -413,6 +531,10 @@ function afoideli_lsan_project( string $kind, array $record, string $lang, array
 	foreach ( afoideli_lsan_finishes( $record ) as $finish ) {
 		$tone = afoideli_lsan_tone( $finish, $lang );
 		if ( null !== $tone && ! isset( $rows[ $tone[0] ] ) ) {
+			if ( AFOIDELI_LSAN_CATEGORY === $context['category'] ) {
+				// A colour is shown by a maker's own sample, the same on every page (D-222).
+				$tone[2] = (string) ( $context['samples'][ $lang ][ afoideli_listing_choice_id( (string) $context['family'], $lang, 'finish', $tone[0] ) ] ?? '' );
+			}
 			$rows[ $tone[0] ] = $base + array( 'finish' => array( $tone ) );
 		}
 	}
@@ -529,7 +651,7 @@ function afoideli_lsan_rank( array $members, string $lang ): array {
 return array(
 	'family'    => 'sanitary-category',
 	'category'  => AFOIDELI_LSAN_CATEGORY,
-	'version'   => 3,
+	'version'   => 4,
 	'page_type' => 'category',
 	'kinds'     => array(
 		'collection' => 'collection',
@@ -583,7 +705,7 @@ return array(
 	// The record fields the mapping reads: `npm run locks:check` holds them against the schemas and the family's lock.
 	'reads'     => array(
 		'brand'      => array( 'name' ),
-		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'media.card', 'media.hero', 'colours[].swatch', 'colours[].status' ),
+		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'media.card', 'media.hero', 'media.wide', 'media.gallery', 'colours[].swatch', 'colours[].status' ),
 		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'order', 'imageMode', 'media.card', 'kind', 'mounting', 'subs', 'finishes[].id', 'finishes[].name', 'finishes[].swatch', 'finishes[].group', 'finishes[].note', 'finishes[].separate', 'keyFacts[].label', 'keyFacts[].value' ),
 	),
 	'prepare'   => 'afoideli_lsan_prepare',

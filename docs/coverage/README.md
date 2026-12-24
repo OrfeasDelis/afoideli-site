@@ -1,4 +1,4 @@
-> Made on 24 December 2026 from the records of commit b131f02 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 24 December 2026 from the records of commit 5ee8ac9 and uncommitted changes by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Coverage: what each record lacks for its page
 
@@ -14,7 +14,7 @@ Not measured: fields that are only a state (`status`, `finishes[].separate`: a b
 | --- | --- | ---: | ---: | --- |
 | [kitchens](kitchens/README.md) | Kitchen collection page (`kitchen-collection`) | 1 | 0 | `colours[].note.{el,en}` 3 of 155 items; `moduleExamples.rows[].baseHeightsMm[]` 3 of 6 items |
 | [sanitary](sanitary/README.md) | Sanitary collection page (`sanitary-collection`) | 4 | 0 | `colours[].note` 76 of 103 items; `sub` 3 records; no `downloads[]` 2 records |
-| [sanitary](sanitary/README.md) | Sanitary product page (`sanitary-product`) | 51 | 0 | `finishes[].image` 1,106 of 1,122 items; `finishes[].note.{el,en}` 997 of 1,122 items; `preview.image` 50 records; no `preview.parts[]` 50 records |
+| [sanitary](sanitary/README.md) | Sanitary product page (`sanitary-product`) | 51 | 0 | `finishes[].image` 1,106 of 1,122 items; `finishes[].note.{el,en}` 997 of 1,122 items; `preview.image` 49 records; no `preview.parts[]` 49 records |
 | [taps](taps/README.md) | Tap collection page (`tap-collection`) | 6 | 0 | `colours[].swatch` 30 of 73 items; `media.card.caption` 5 records; no `downloads[]` 5 records |
 | [taps](taps/README.md) | Tap product page (`tap-product`) | 256 | 0 | `finishes[not separate].image` 2,157 of 2,687 items; `finishes[not separate].swatch` 783 of 2,687 items; `technical.source.{el,en}` 188 records; no `scope.included[]` 243 records |
 | [tiles](tiles/README.md) | Collection page (`tile-collection`) | 148 | 0 | `colours[].setting.src` 1,265 of 1,266 items; `colours[].setting.width` 1,265 of 1,266 items; `media.card.caption` 168 records; no `formatLegend[]` 168 records |

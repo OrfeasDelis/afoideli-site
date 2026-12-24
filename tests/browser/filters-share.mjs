@@ -9,16 +9,17 @@ export async function checkSharedFilters(page, base) {
     ["taps", "finish", "179134465012665", "Black", "fin=brushed-black-chrome"],
     ["sanitary", "finish", "144486384356605", "Red", "fin=acque-co"],
   ];
-  const chip = page.locator(".listing-bar .ad-chip");
+  // The sanitary category has its own cards and chips (D-222); the client and the addresses are the same.
+  const chip = page.locator(".listing-bar .ad-chip, .applied div button");
   for (const [family, group, id, label, option] of cases) {
     const target = base + "/en/categories/" + family + "/#view=product&" + group + "=" + id;
-    const link = page.locator('.ad-card--model h3 a[href$="' + option + '"]').first();
+    const link = page.locator(':is(.ad-card--model, .product-card) h3 a[href$="' + option + '"]').first();
     await page.goto(target, { waitUntil: "domcontentloaded" });
     await link.waitFor();
-    assert.equal(await chip.innerText(), label);
-    assert.doesNotMatch((await page.locator(".listing-bar [role=tab]").allTextContents()).join(" "), /\d/);
-    assert.equal(await page.locator(".ad-card--collection .ad-savebtn").count(), 0);
-    const save = link.locator("xpath=ancestor::article").locator(".ad-savebtn");
+    assert.equal((await chip.innerText()).replace(/\s*×$/u, ""), label);
+    assert.doesNotMatch((await page.locator(".listing-bar :is([role=tab], [data-view])").allTextContents()).join(" "), /\d/);
+    assert.equal(await page.locator(":is(.ad-card--collection, .collection-card) :is(.ad-savebtn, .plus-btn)").count(), 0);
+    const save = link.locator("xpath=ancestor::article").locator(".ad-savebtn, .plus-btn");
     await save.click();
     assert.equal(await page.evaluate(() => window.AFD.saved.items().at(-1).href), await link.evaluate(a =>
       a.pathname.replace(/\/$/, "") + a.search));

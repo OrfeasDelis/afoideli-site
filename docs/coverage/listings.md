@@ -1,4 +1,4 @@
-> Made on 24 December 2026 from the records of commit b131f02 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 24 December 2026 from the records of commit 5ee8ac9 and uncommitted changes by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Listings
 
@@ -109,6 +109,8 @@ What each category page's cards and filters read of its records (`listing.reads`
 | `brand` | 0 |  |
 | `media.card` | 0 |  |
 | `media.hero` | 0 |  |
+| `media.wide` | 3 | `ceramica-cielo-enjoy`, `ceramica-cielo-itaca`, `ceramica-flaminia-app` |
+| `media.gallery` | 4 | `ceramica-cielo-enjoy`, `ceramica-cielo-itaca`, `ceramica-cielo-teseo`, `ceramica-flaminia-app` |
 | `colours[].swatch` | 0 |  |
 
 ### Products: 51

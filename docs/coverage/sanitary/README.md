@@ -1,4 +1,4 @@
-> Made on 24 December 2026 from the records of commit b131f02 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 24 December 2026 from the records of commit 5ee8ac9 and uncommitted changes by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Coverage: sanitary
 
@@ -35,15 +35,20 @@ States, not measured: `status`, `downloads[].type`, `downloads[].status`.
 | `finishes[].note.{el,en}` | 38 | 997 of 1,122 |  |
 | `finishes[].group.{el,en}` | 25 | 325 of 1,122 |  |
 | `gallery[].caption.{el,en}` | 49 | 81 of 121 |  |
-| `preview.image` | 50 |  |  |
+| `preview.parts[part: basin].shade.x` | 1 | 1 of 2 |  |
+| `preview.parts[part: basin].shade.y` | 1 | 1 of 2 |  |
+| `preview.parts[part: basin].shade.rx` | 1 | 1 of 2 |  |
+| `preview.parts[part: basin].shade.ry` | 1 | 1 of 2 |  |
+| `preview.image` | 49 |  |  |
+| `preview.src` | 49 |  |  |
 | `summary.{el,en}` | 8 |  |  |
 | `category` | 4 |  |  |
 
-Lists with no item (records): `preview.parts[]` 50, `features[]` 38, `related[]` 26, `keyFacts[]` 1.
+Lists with no item (records): `preview.parts[]` 49, `options[]` 46, `features[]` 38, `related[]` 26, `keyFacts[]` 1.
 
 Held by no record or item of its kind, so not counted: `seo.title.{el,en}`, `seo.description.{el,en}`, `downloads[].file`, `gallery[].position`, `media.card.position`, `preview.parts[part: basin].panels[].width`, `preview.parts[part: basin].panels[].x`, `preview.parts[part: cabinet].shade.x`, `preview.parts[part: cabinet].shade.y`, `preview.parts[part: cabinet].shade.rx`, `preview.parts[part: cabinet].shade.ry`.
 
-States, not measured: `status`, `kind`, `finishes[].separate`, `downloads[].type`, `downloads[].status`, `related[].type`, `preview.parts[].part`.
+States, not measured: `status`, `kind`, `finishes[].separate`, `downloads[].type`, `downloads[].status`, `imageMode`, `related[].type`, `options[].product.type`, `preview.review`, `preview.parts[].part`.
 
 ## By maker
 
