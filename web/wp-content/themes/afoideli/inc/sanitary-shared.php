@@ -187,7 +187,7 @@ function afoideli_sanware_print_product( $card, $labels, $level = 'h3' ) {
 
 /** What a product card's photograph asks for at each width of the screen (D-121). */
 function afoideli_sanware_card_sizes() {
-	return '(max-width: 760px) 46vw, (max-width: 1160px) 30vw, 23vw';
+	return '(max-width: 1050px) 47vw, (max-width: 1160px) 30vw, 23vw';
 }
 
 /**

@@ -82,6 +82,7 @@
   .ad-page .sw-category .palette-options button { gap:6px; font-size:.8rem; }
   .ad-page .sw-category .collection-card .cover { aspect-ratio:4/5; }
   .ad-page .sw-category .collection-card .mini { display:none; }
+  .ad-page .sw-category .collection-card .card-info { align-items:flex-start; }
 }
 
 @media (max-width:420px) {

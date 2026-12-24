@@ -2,9 +2,9 @@
   "id": "sanitary-product",
   "title": "Sanitary product page",
   "state": "locked",
-  "version": 11,
+  "version": 12,
   "lockedOn": "2026-12-17",
-  "decision": "D-215",
+  "decision": "D-222",
   "specification": "docs/design/pages/SANITARY_PRODUCT.md",
   "records": {
     "type": "product",
@@ -17,11 +17,7 @@
       "web/wp-content/themes/afoideli/inc/sanitary-product.php",
       "web/wp-content/themes/afoideli/views/sanitary-product.php",
       "web/wp-content/themes/afoideli/assets/css/sanitary-product.css",
-      "web/wp-content/themes/afoideli/assets/js/sanitary-product.js",
-      "web/wp-content/themes/afoideli/inc/sanitary-shared.php",
-      "web/wp-content/themes/afoideli/views/sanitary-product-card.php",
-      "web/wp-content/themes/afoideli/assets/css/sanitary.css",
-      "web/wp-content/themes/afoideli/assets/js/sanitary.js"
+      "web/wp-content/themes/afoideli/assets/js/sanitary-product.js"
     ],
     "slots": []
   },
@@ -166,12 +162,12 @@
     ]
   },
   "pins": {
-    "docs/locks/sanitary-product.md": "29c47132ec90b34e10bf13a7f2d377cf7068ddfc28c30c646792d08cfcd863d5",
-    "docs/design/pages/SANITARY_PRODUCT.md": "0999fe9c6efa7a3aa5817248dec6d076a5c65c7436ca62cedf7618048798b318",
-    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "da4a93a3b3cf9eeec6208f887ae19739fb3e3d463bf960b05c9b338b798634d2",
-    "web/wp-content/themes/afoideli/views/sanitary-product.php": "8d9907e5c5f00ce4b6f1b7ebc142dbe6b0245568da0dbf20e42c9acc42826978",
-    "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "1c03d785b8b7748122ea19c221227ae0323fb89fff440fb4bbfe3c8d8be6b486",
-    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "70b26b44ffc0b9bd00a02c1385b970722e5d67dbfd4ac9a504101cde3b8adf98"
+    "docs/locks/sanitary-product.md": "47f596288dec1ec35247af727550c46ed4f14fc5fc6eeed13baadf1e982899c1",
+    "docs/design/pages/SANITARY_PRODUCT.md": "b20248e92380f80f38a962b93b5627f27afeb77bbfe46544c886deddb2d1bb9a",
+    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "4632e03ea9837325e30a90ddd1ffb7bf7ca4f59235796a72cbd03873338c6048",
+    "web/wp-content/themes/afoideli/views/sanitary-product.php": "76964c72cb8fa4e8fc85ee7e85966051f5bda6cbeca8b609d1fb6d1eef61e2a0",
+    "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "a6c09a03c95255ce82b799f19423b5d65074e7663782db515097f5164281d262",
+    "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "a12b7318d73c3f06fd998e5dd11cace8299a4ada42bccf42ed9e5130b5fe9bd5"
   },
   "history": [
     {
@@ -239,6 +235,12 @@
       "date": "2026-12-22",
       "decision": "D-215",
       "note": "The closing room's picture is chosen by one function, from the record or from the collection's prepared card."
+    },
+    {
+      "version": 12,
+      "date": "2026-12-24",
+      "decision": "D-222",
+      "note": "rooms first, one toolbar, the shared look, pinned with the category"
     }
   ]
 }

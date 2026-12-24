@@ -152,7 +152,7 @@
 .ad-page .sw .product-card { position:relative; text-align:left; }
 .ad-page .sw .product-card .cover { aspect-ratio:4/3; background:#e6e1d9; }
 .ad-page .sw .product-card:not(.interior) .setting { object-fit:contain; object-position:center; }
-.ad-page .sw .product-card.studio .cover { background:linear-gradient(var(--wall) 0 50%, var(--floor) 50%); }
+.ad-page .sw .product-card.studio .cover { background:var(--wall); }
 .ad-page .sw .product-card:hover .cover>.setting { transform:scale(1.015); }
 .ad-page .sw .product-card .plus-btn { position:absolute; top:7px; right:7px; width:44px; height:44px; min-width:44px; min-height:44px; border-radius:50%; border:0; }
 .ad-page .sw .product-card .plus-btn[aria-pressed=false]:hover { background:var(--paper2); }

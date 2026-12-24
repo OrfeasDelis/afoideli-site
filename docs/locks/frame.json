@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 27,
+  "version": 29,
   "lockedOn": "2026-12-18",
-  "decision": "D-220",
+  "decision": "D-222",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -96,7 +96,7 @@
     "web/wp-content/themes/afoideli/inc/pack.php": "3fe24b2a224ccc71acbcfdd94637e88a93c33e7af890079615dd9134663252ea",
     "web/wp-content/themes/afoideli/inc/enqueue.php": "59d2f8493bd16c7a04a5b8aab1665fc62b34858c5d810fa3e664b8947831e7e1",
     "web/wp-content/themes/afoideli/inc/finish.php": "a5b41e7c3ea25d2127d0a52a72b3336370db3796cd0e8edc9cad030e9c793c16",
-    "web/wp-content/themes/afoideli/assets/css/finish.css": "c7d67d377c4baf734e9a4437aaed2afdedd3293d88968bca672fe73ee45b9e1a",
+    "web/wp-content/themes/afoideli/assets/css/finish.css": "cfc699cf88d987f7b4fdae93eb78eb2804d12bd73f742e2461e93852fbb571c2",
     "web/wp-content/themes/afoideli/assets/js/finish.js": "640228d489f2f80f78bf6731222db24b6541e3c3d3013c0d7cf4e64d3eeb788c",
     "web/wp-content/themes/afoideli/assets/js/catalogue-listing.js": "e5dc77d0b79e519f688340d6d3db28dcd0e98267c7a63353a13c9bae4ee0207b",
     "web/wp-content/plugins/afoideli-core/inc/listing/values.php": "097c8660981f258857b8e2c7c7215af9c398d2163fab124b94895946fd2f07b3",
@@ -105,11 +105,11 @@
     "web/wp-content/plugins/afoideli-core/inc/listing.php": "863bd3d96540fba3a6c6df0509ac55af86788bdaa15a3dd813048826ebea78b3",
     "web/wp-content/themes/afoideli/assets/css/enquiries.css": "819c03d2e06e75bef03b49ef38713faad4a1a996e152ad85bb2372ece249aeb3",
     "web/wp-content/themes/afoideli/assets/css/legacy-catalogue.css": "8e08fd3975e167bd744004f42c8dca289634b6294d4edcf53f1b10666fe71727",
-    "web/wp-content/themes/afoideli/assets/js/enquiry-form.js": "585249c2fc9aa4ba6652e663814cdadadcec4410993f8edc1b1116c273741786",
+    "web/wp-content/themes/afoideli/assets/js/enquiry-form.js": "bb1f8b4b5c893d77bccb30ea42dd36ec1afd5569c43caff5593b1d78356efa01",
     "web/wp-content/themes/afoideli/assets/js/listing.js": "de74f8620e632ed2ac63db09cd96adb1af09ce315b3c8ab058747d7eeb167dac",
     "web/wp-content/themes/afoideli/inc/enquiry/mail.php": "d12adadba63213effb80f8a5920bc5ab59af9ab3a3b7f891defe1fc08fb3e7bf",
     "web/wp-content/themes/afoideli/inc/enquiry/rules.php": "3b65bb04eea66695fc47c6566e92911a42e1ed5b3f9e60ed929369ccff5ee33e",
-    "web/wp-content/themes/afoideli/inc/enquiry/site.php": "23686291b89f49274f02dff9eb2ea6125ed120bbc3a051549c4f7becb720bcf5",
+    "web/wp-content/themes/afoideli/inc/enquiry/site.php": "12b059ca0264f310ad091a3e6a0e144dc32a0529bb6ff2d4bb0901e4d6203e36",
     "web/wp-content/themes/afoideli/views/enquiry-band.php": "87ee62b62fe4405afd52ee1f779a10fc5a82590645f6d194467b87d1ae405cc6",
     "web/wp-content/themes/afoideli/assets/css/contact.css": "324c6adb9ea5138177f01c15712aaa814963aa2db1cc466e3fa3a62300cd9096",
     "web/wp-content/themes/afoideli/inc/router.php": "edc76e1a0b7ad1983cf01420a2b2cf21675d842c1bd7b9140e1fac2fc06f68d7"
@@ -276,6 +276,18 @@
       "date": "2026-12-23",
       "decision": "D-220",
       "note": "The site may serve its pictures itself; its stage is the server's"
+    },
+    {
+      "version": 28,
+      "date": "2026-12-24",
+      "decision": "D-222",
+      "note": "the enquiry names a product's requested document; a removed option leaves an open request"
+    },
+    {
+      "version": 29,
+      "date": "2026-12-24",
+      "decision": "D-222",
+      "note": "the sanitary openers join the finish layer"
     }
   ]
 }

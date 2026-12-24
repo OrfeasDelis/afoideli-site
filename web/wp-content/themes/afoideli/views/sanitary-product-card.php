@@ -17,7 +17,7 @@ $afoideli_sw_picks = (array) ( $afoideli_sw_card['picks'] ?? array() );
 // a cut-out lies on the page's warm ground, a studio photograph on its own wall's colour.
 $afoideli_sw_frame = '' !== (string) $afoideli_sw_pic['url'] ? afoideli_look_frame( $afoideli_sw_pic['url'] ) : null;
 $afoideli_sw_look  = empty( $afoideli_sw_card['contain'] ) ? ' interior' : ( null !== $afoideli_sw_frame && 's' === $afoideli_sw_frame[0] ? ' studio' : ' cut' );
-$afoideli_sw_wall  = ' studio' === $afoideli_sw_look ? ' style="--wall:' . esc_attr( $afoideli_sw_frame[1] ) . ';--floor:' . esc_attr( $afoideli_sw_frame[2] ) . '"' : '';
+$afoideli_sw_wall  = ' studio' === $afoideli_sw_look ? ' style="--wall:' . esc_attr( $afoideli_sw_frame[1] ) . '"' : '';
 $afoideli_sw_names = implode( ' / ', array_filter( array_column( $afoideli_sw_picks, 'name' ), 'strlen' ) );
 $afoideli_sw_extra = '';
 foreach ( (array) ( $afoideli_sw_card['data'] ?? array() ) as $afoideli_sw_key => $afoideli_sw_value ) {

@@ -33,7 +33,10 @@ material, parts, addresses and enquiry holds. D-221 is the tiles' twin of this d
 7. **A tracing belongs to one picture.** `preview.src` names the file it was traced on; the check fails if the gallery moves. A piece of
    one part may have one. **`preview.review: "pending"` keeps a tracing off the site until the owner has looked at it**: Itaca's
    wall-hung WC waits so.
-8. **The bathroom furniture category keeps its look** and has its own files (`furniture-category.*`), moved unchanged.
+8. **A document asked for is a line of the request**, `?doc=<its key>` on the product's address, named by the server from the record
+   (`inc/enquiry/site.php`); the visitor's message stays his own words. A seat is `?opt=<id>&opf=<finish>` in the page's address and its own
+   product line in the request.
+9. **The bathroom furniture category keeps its look** and has its own files (`furniture-category.*`), moved unchanged.
 
 ## D-220 · 2026-12-23 · The pictures live on the site's server, and one setting opens the site to search engines
 
