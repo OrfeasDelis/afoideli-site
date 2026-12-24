@@ -88,7 +88,8 @@ export async function checkSelectionFlow(page, prefix) {
   const tile = await list();
   assert.equal(tile.id, "ceramica-sant-agostino-lunaris-CSALUNWK12");
   assert.match(tile.href, /\?col=white&sur=kry&cod=CSALUNWK12$/);
-  assert.equal(tile.image, article);
+  // The pictures may be served from another host: their path is what names them.
+  assert.equal(new URL(tile.image, page.url()).pathname, article);
   await page.locator(".header-count").locator("..").click();
   const chip = page.locator('#list-drawer a[href*="cod=CSALUNWK12"] .shortlist-samples img');
   await chip.waitFor();
