@@ -1,36 +1,50 @@
 # The sanitary collection page
 
-## Product choices (D-125)
+## Rooms first (D-222)
 
-Keep the collection for browsing and Save on individual products. Keep the general form, file requests and
-showroom booking available without attaching a collection or showing “About” chips.
+Built from the owner's reference of 24 December 2026, with the look of `inc/sanitary-shared.php` that the category and the
+product share. This section and the ones below it are what the page is; the approved design of #49 is history.
 
-## Catalogue update (D-124)
+| Part, in order | Shows | From | When the source is silent |
+| --- | --- | --- | --- |
+| Opener | The collection's photographs (`media.hero`, `.portraits`, `.wide`, `.gallery`), then up to three captioned rooms of its products; each opens the viewer. Over it the name (`h1`), the maker, linked, and the designer | Record; the card's `scenes` in the tables | One photograph: no arrows. None: the name, maker and designer on paper, the header on paper too. No designer: the maker alone |
+| Toolbar | Back to the category (hidden below 1161 px, as in the reference); «Όλα» and a tab for each fixture the collection has, then «Συμπληρωματικά»; Filters; Palette with three samples | The `fit` choices that count a product; the palette | One product: no Filters. Fewer than two finishes: no Palette |
+| Filters | The installations by their full names, those of the open tab; a product code; how many products they give before they are applied | `fit`; the codes | Fewer than two installations: the code alone |
+| Palette | The maker's samples by material; the name of the one under the pointer, in focus or chosen. One name on two materials is two samples, «Κεραμικό · Agave» and «Λάκα · Agave» | The card's `palette`, the `finish` choices | A finish without a sample shows two letters of its name |
+| Products | The shared card, 24 at a time, in the mapping's order; the whole piece in its frame; a plain link to the next batch | The product cards | «Δεν βρέθηκαν προϊόντα για αυτές τις επιλογές.» and Clear |
+| The collection | The close-up (`media.card`), the maker, the name, `intro` (else `summary`), the facts that say more than the name, maker and designer, the files | Record | Each part is left out |
+| Other collections, request band | `afoideli_browse_collections()`; the theme's band | The tables; the frame | No strip |
 
-Keep fit and finish choices that affect the results. Pass the selected finish to the corresponding part on a
-paired product, leaving any undecided part open. Retain the selected view and usable filters in links.
+**A card's lines.** The collection's name over the type, where its types tell its products apart (Itaca). Else the product's name
+taken apart: «Teseo 75» over «Με κρεμαστό έπιπλο», «APP gosilent» over «Κρεμαστή λεκάνη»; a name that is itself a
+description (Enjoy) stands under the collection's.
 
-The shared rules in `FRAME.md` and this update govern differences with earlier versions.
+**A card under a choice.** The server prints it (`afoideli_sancol_dress()`): the sample and its name; the finish's photograph
+only where `finishes[].image` ties one; the finish's own code in what the plus saves; an address that opens the product on it, `?fin=` for
+one part, `?bas=|cab=|tow=` with `&sel=part` where another part is undecided. Under a broad colour a card shows up to
+four of its samples of that colour and opens as it is, unless it has only one: then that one is chosen.
 
-## Visibility update (D-123)
+**The address.** `#fit=wc`, `#fit=wc-wall,basin-top` or `#fit=wc,wc-wall` (a tab with its installations), with `&colour=<family>` or
+`&finish=ceramic:agave`, and `&code=`. An exact sample takes the colour's place. A value the page does not know, or a key
+given twice, is left out. Each choice is a step of the browser's history; the links to the other language carry it. A fragment is
+never canonical nor indexed.
 
-Use the shared product card hierarchy and keep the selected fit and comparison details readable on phones.
-Retain the collection’s compatibility choices and results when switching between views.
+**What is fetched when.** With the page: 24 cards, every tab, installation and sample. Asked of
+`GET /wp-json/afd/v1/listing/sanitary-collection`: the cards of a choice, the next batch, the number a draft of the filters gives, and, while
+the palette is open, the finishes the tab, installations and code leave possible (the others are dimmed). A preview on
+SQLite cannot answer the last: every sample then stays open. A request that fails says so above the cards, which stay, and can be tried again.
 
-The shared rules in `FRAME.md` and this update take precedence over earlier layout descriptions.
+**Back from a product** gives the same choice, as many cards and the same place. **Without script** the first photograph, the 24
+cards, the link to the next batch, the words and the form are there; the tabs, Filters and Palette are not shown.
 
-**Status.** Built from GPT's design, pull request #49, merged by the owner on 16 December 2026 (D-109), in pull request
-#53, merged by the owner on 16 December 2026, and locked on D-110 (`docs/locks/sanitary-collection.md`).
-
-The approved design is `docs/design/proposals/sanitary-collection/` (its `NOTES.md` and pages, Itaca and the
-companion of all four collections). This file says how the template draws it from the records. What a product's card
-holds, which installation and finish choices it answers, its order, a collection's palette and the room photographs it
+**Status.** First built from GPT's design (#49, D-109, D-110); its look replaced by D-222. What a product's card
+holds, which installation, colour and finish choices it answers, its order, a collection's palette and the room photographs it
 takes from its products are the plugin's listing mapping, `inc/listing/families/sanitary-collection.php`, which the
-import runs once (D-103, D-104, D-109). The template: `inc/sanitary-collection.php` (route, model, head, structured
-data, the enquiry's names; it reads the collection's record and the listing tables), `views/sanitary-collection.php`
-(the main element, the proposal's markup), `views/sanitary-collection-card.php` (one product, in the first HTML and in
-every later answer), `assets/css/sanitary-collection.css` (the proposal's sheet) and
-`assets/js/sanitary-collection.js` (the proposal's script, asking the server through `assets/js/catalogue-listing.js`).
+import runs once (D-103, D-104, D-109). The template: `inc/sanitary-collection.php` (route, model, cards, head, structured
+data, the enquiry's names), `views/sanitary-collection.php` (the main element), the shared card
+`views/sanitary-product-card.php`, `assets/css/sanitary-collection.css` after `sanitary.css`, and
+`assets/js/sanitary-collection.js` after `sanitary.js` and `catalogue-listing.js`. A saved item is a product, never the collection
+(D-125).
 
 ## Pages
 
@@ -43,57 +57,23 @@ every later answer), `assets/css/sanitary-collection.css` (the proposal's sheet)
 A collection of another category keeps its own family (tiles, taps). With the plugin inactive or the family's tables
 not built, the address falls back to what served it before.
 
-## Sections, in reading order
-
-| Section | Shows | From | When absent |
-| --- | --- | --- | --- |
-| Trail | Home › the category › its sub-category where it has one › the name | `category`, `sub`, `name` | – |
-| Room | The collection's photographs (`media.hero`, `.portraits`, `.wide`, `.gallery`), then up to three of its products' captioned room photographs (the mapping's rule, below), each caption linking its product; arrows, a count, the viewer | Record; the collection's card in the tables | No gallery; a picture with no caption takes «Η συλλογή …» / «… in context» |
-| Identity | Maker linking its page, the name as `h1`, «Σχεδιασμός · …» from the key fact «Designer» | `brand`, `name`, `keyFacts[]` | No designer line |
-| Installation | One row for each fixture the collection has a product of (WCs, washbasins, bidets, bathtubs), its name choosing all of it, then the installations its products document; hidden without script | The mapping's `fit` choices of the page that count a product | No row; none at all for a collection of complementary pieces only |
-| Category link | «Όλα τα είδη υγιεινής» to the category, or the chosen fixture's sub-category | – | – |
-| Toolbar | The count as `h2`, Clear, Finish with four samples, Collection, Brand, search by code | The page's totals; the choices | Finish leaves when the collection has no finish |
-| Palette | The collection's finishes by material, each the maker's round sample and its name | The collection card's `palette`; the `finish` choices | A finish with no sample keeps its name |
-| Products | The batch, eight shown and «Εμφάνιση όλων (n)» for the rest; complementary pieces as a choice of their own; a plain link to the next batch | The product cards | «Δεν βρέθηκαν προϊόντα.» and «Ρωτήστε μας» to Contact |
-| The collection | A disclosure: the close-up (`media.card`), the designer, «Η συλλογή» as `h2`, `intro` (else `summary`), `facts[]` and the other key facts, its files to request, «Κλείστε ραντεβού» | Record | Each part is left out when empty |
-| Request band | The theme's band, «Το αίτημά σας» | The frame | – |
-
-### A product's card
-
-Its picture (`media.card`, contained where `imageMode` is not `context`), the save +, its name linking its page, its
-size and code, the line the finish fills, and the disclosure «Αίτημα & αρχεία», or «Κωδικοί & αρχεία» when it lists
-codes. Every value is the record's:
-
-| Shows | Rule (the mapping's) |
-| --- | --- |
-| Name | The `type` where every type of the collection is printed and no two are the same (Itaca); else the `name` (App, Enjoy, Teseo) |
-| Size | The key fact «Dimensions», else «Cabinet dimensions» after «Έπιπλο ·»; printed «53 × 37 × 26 cm» when the record prints «cm 53 x 37 x 26 h», as it is otherwise |
-| Code | The key fact «Code» or «Article codes» when it is one code; else its lines go to the disclosure, label and value |
-| A finish's code | A finish's `note` when it is one code (Flaminia's): it replaces the code while that finish is chosen |
-| A finish's photograph | The gallery picture its `finishes[].image` names (a place in `gallery`): shown while that finish is chosen, else the product's own, labelled «Ενδεικτική φωτογραφία» |
-| Files | Each of `downloads[]`, label and type, as a request to the form; a file whose `status` is `available` is a link to it |
-
 ## The choices
 
-The approved browsing: installation first, then finish, then collection, then maker. Each selection is answered by
-the server over every product of the collection, loaded or not (D-103): the cards that match, their number, and the
-finishes the selection leaves possible. A choice is the server's stable id; the page carries it to another collection
-or language by its key (`#fit=basin-furniture&finish=ceramic:agave`).
+Each selection is answered by the server over every product of the collection, loaded or not (D-103). A choice is the server's
+stable id; the page carries it to the other language, and the category to a collection, by its key.
 
 | Choice | Values | From the record |
 | --- | --- | --- |
 | Installation (`fit`) | `wc`, `wc-floor`, `wc-wall`, `wc-back`, `basin`, `basin-furniture`, `basin-floor`, `basin-wall`, `basin-top`, `basin-under`, `basin-semi`, `bidet`, `bidet-wall`, `bidet-floor`, `bidet-back`, `bath`, `bath-built`, `bath-free`; `extra` for complementary pieces | `kind` and `mounting` (D-100), never a picture: a `vanity` is a washbasin «Με έπιπλο» whatever its cabinet's mounting; `pedestal` and `freestanding` are «Δαπέδου»; `countertop` is «Επικαθήμενοι», `undercounter` «Υποκαθήμενοι»; `semi-recessed`, `wall-hung`, `floor-standing`, `back-to-wall` as named; a freestanding bath is «Ελεύθερες». «Εντοιχιζόμενες» waits for a mounting of the vocabulary (`lib/content/constants.ts`) that a maker's built-in bath can be given: none is collected. A piece with no kind takes its own `subs`, else its collection's `sub` (Teseo's shelves are washbasins); any other kind is complementary |
 | Finish (`finish`) | One for each finish name within a material: ceramic, lacquer, wood, towel rail | `finishes[].name`, `.swatch`, and the material from `.group`, the heading the maker prints (Cielo's «Lacquered cabinet finishes»): no heading, or a glaze heading, is the piece's own ceramic. An article sold separately is no finish |
-| Collection (`set`), Brand (`maker`) | Every sanitary collection, in the category's order (`order`, then the most products, then the name), and every maker; those that hold the installation and finish chosen | `collection`, `brand` |
+| Colour (`tone`) | The shared families of colour: white, beige, brown, grey, black, red, pink, orange, yellow, green, blue, purple, wood | `finishes[].swatch` as measured, else `.name` (`afoideli_listing_colour_family()`, D-211) |
+| Collection (`set`), Brand (`maker`); not offered by this page | Every sanitary collection, in the category's order (`order`, then the most products, then the name), and every maker; those that hold the installation and finish chosen | `collection`, `brand` |
 | Code | What is typed, compared in capitals with nothing but letters and digits («it-vsk» finds ITVSK) | The code facts and the finishes' codes |
 
 The order of a collection's products: one product of each installation in turn, in the installations' order, each
 installation's products by `order`, then those that print a code, then the name; complementary pieces last. A
 collection's palette: by material, then the collection's own chart (`colours[]`, within the material its heading
 names), then the order the products give.
-
-Choosing another collection opens its page with the installation and the finish kept; «Όλες» and «Όλα», the category
-or the chosen fixture's sub-category; a maker, its page (the owner's answer of 16 December 2026, D-109).
 
 ## Finish samples
 
@@ -106,7 +86,7 @@ source's narrow white margin, for every maker. Never a painted colour, a room ph
 | --- | --- | --- |
 | Title | `seo.title`, else «<name> · <maker> · Αφοί Δελή»; a later batch adds «Προϊόντα, σελίδα n» | built |
 | Description | `seo.description`, else `summary`; a later batch adds which it is | built |
-| Headings | One `h1`, the name; `h2` the count; `h3` «Φινιρίσματα» and each product; `h2` «Η συλλογή», `h3` «Αρχεία»; the band's two | built |
+| Headings | One `h1`, the name; `h2` «Κατάλογος» (for a screen reader), `h3` each product and material; `h2` the name over the collection's words, the strip's and the band's | built |
 | Canonical and the other language | The page's own address; `el`, `en` and `x-default` where the collection is published in both, a later batch where the other language's list is as long | built |
 | Indexing | Never before production, nor for a record not `published` or with a flag | built |
 | Structured data | The shared CollectionPage (name, maker, trail) whose main entity is the ItemList of the products the page shows, each at its place in the whole list, with `numberOfItems`; no Product, offer, price, rating or code | built |
@@ -118,6 +98,6 @@ source's narrow white margin, for every maker. Never a painted colour, a room ph
 
 The page reads its collection's record, its products from the family's listing tables in one bounded slice, its
 installation and finish choices and its own card there, and the band's two showrooms: three whole records, within the
-collection page type's budget (`config/budgets.json`). No product record is read for a card. The later batches,
-every selection's cards and finishes, and the other collections and makers are asked of
+collection page type's budget (`config/budgets.json`). No product record is read for a card. The later batches and
+every selection's cards and finishes are asked of
 `GET /wp-json/afd/v1/listing/sanitary-collection`. The lock's part 4 has the measurements.

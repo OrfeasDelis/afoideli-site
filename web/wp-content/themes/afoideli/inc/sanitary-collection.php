@@ -1,18 +1,18 @@
 <?php
 /**
- * The sanitary collection page (docs/design/pages/SANITARY_COLLECTION.md, docs/locks/sanitary-collection.md, D-109):
- * /collections/<slug> and /en/collections/<slug> of a collection of the `sanitary` category, built by the theme from
- * its record and printed by views/pack-page.php like a page of the pack, in the frame of the language's /__frame. The
- * design is the owner's, merged as GPT's proposal of pull request #49 (docs/design/proposals/sanitary-collection/):
- * installation first, then finish, then collection, then maker.
+ * The sanitary collection page (docs/design/pages/SANITARY_COLLECTION.md, docs/locks/sanitary-collection.md, D-109,
+ * D-222): /collections/<slug> and /en/collections/<slug> of a collection of the `sanitary` category, built by the theme
+ * from its record and printed by views/pack-page.php like a page of the pack, in the frame of the language's /__frame.
+ * The look is the owner's reference of 24 December 2026, shared with the category and the product
+ * (inc/sanitary-shared.php): the collection's own photographs, one toolbar, its products, then a few words on it.
  *
  * What the page reads (D-103): the collection's own record, for its words and photographs; its products and their
  * choices from the listing tables that the import prepared with the family's mapping (the plugin's
  * inc/listing/families/sanitary-collection.php), one bounded slice; and the request band's two showrooms. No product
- * record is read. Each later selection, batch or list of other collections is asked of the plugin's route by the
- * page's script (assets/js/sanitary-collection.js) and answered from the same tables.
+ * record is read. Each later selection or batch is asked of the plugin's route by the page's script
+ * (assets/js/sanitary-collection.js) and answered from the same tables, its cards printed here with the finish chosen.
  *
- * `main` is views/sanitary-collection.php, a product card views/sanitary-collection-card.php, the request band
+ * `main` is views/sanitary-collection.php, a product card views/sanitary-product-card.php, the request band
  * views/enquiry-band.php. With the plugin inactive, the family's tables not built, or no published sanitary collection
  * at the address, the router goes on as before.
  *
@@ -27,134 +27,92 @@ const AFOIDELI_SANCOL_FAMILY = 'sanitary-collection';
 /** The category of its collections: an id of content/taxonomy/categories.json. */
 const AFOIDELI_SANCOL_CATEGORY = 'sanitary';
 
-/** How many products the page shows before «Εμφάνιση όλων», the approved proposal's eight. */
-const AFOIDELI_SANCOL_SHOWN = 8;
+/** The fixtures' tabs, in the order the three sanitary pages show them; the complementary pieces' comes after. */
+const AFOIDELI_SANCOL_TABS = array( 'wc', 'bidet', 'basin', 'bath' );
+
+/** How many samples of a broad colour a card shows. */
+const AFOIDELI_SANCOL_DOTS = 4;
 
 /**
- * What each picture of the page asks for (D-121): the `sizes` of each slot, what the sheet draws it at for each width of
- * the screen, measured in Chrome from 320 to 1920 px on ceramica-cielo-enjoy (docs/locks/sanitary-collection.md,
- * part 4). The gallery's is the head's preload's too.
- *
- * @return array<string, string>
- */
-function afoideli_sancol_sizes() {
-	return array(
-		'gallery' => '(max-width: 760px) 100vw, (max-width: 1050px) 38vw, 58vw',
-		'chip'    => '48px',
-		'card'    => '(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px',
-	);
-}
-
-/**
- * The page's words: the approved proposal's wording tables (its notes, section 5) and the site's own messages where it
- * has them. A word the page shows from a record is the record's.
+ * The page's words, over those the three pages share (afoideli_sanware_labels()). A word the page shows from a record
+ * is the record's.
  *
  * @param string $lang "el" or "en".
  * @return array<string, string>
  */
 function afoideli_sancol_labels( $lang ) {
 	$el = array(
-		'design'          => 'Σχεδιασμός',
-		'installation'    => 'Τοποθέτηση',
-		'all_sanitary'    => 'Όλα τα είδη υγιεινής',
-		'enquire'         => 'Ρωτήστε μας',
-		'finish'          => 'Φινίρισμα',
-		'set'             => 'Συλλογή',
-		'maker'           => 'Εργοστάσιο',
-		'all_sets'        => 'Όλες',
-		'all_makers'      => 'Όλα',
-		'clear'           => 'Καθαρισμός',
-		'finishes'        => 'Φινιρίσματα',
-		'all_finishes'    => 'Όλα τα φινιρίσματα',
-		'single'          => 'προϊόν',
-		'plural'          => 'προϊόντα',
-		'by_code'         => 'Αναζήτηση με κωδικό',
-		'code'            => 'Κωδικός',
-		'cabinet'         => 'Έπιπλο',
-		'show_all'        => 'Εμφάνιση όλων',
-		'show_fewer'      => 'Εμφάνιση λιγότερων',
-		'more'            => 'Περισσότερα προϊόντα',
-		'extra'           => 'Συμπληρωματικά είδη',
-		'none'            => 'Δεν βρέθηκαν προϊόντα.',
-		'no_baths'        => 'Δεν υπάρχουν ακόμη μπανιέρες στον κατάλογο.',
-		'ask_files'       => 'Αίτημα & αρχεία',
-		'codes_files'     => 'Κωδικοί & αρχεία',
-		'request_file'    => 'Ζητήστε αρχείο',
-		'about'           => 'Η συλλογή & ο κατάλογος PDF',
-		'the_collection'  => 'Η συλλογή',
-		'files'           => 'Αρχεία',
-		'request'         => 'Ζητήστε το αρχείο',
-		'visit'           => 'Κλείστε ραντεβού',
-		'reference'       => 'Ενδεικτική φωτογραφία',
-		'pending'         => 'Εικόνα σε αναμονή',
-		'save_card'       => 'Προσθήκη στη λίστα επιλογών',
-		'photos'          => 'Φωτογραφίες της συλλογής',
-		'in_context'      => 'Η συλλογή %s',
-		'enlarge'         => 'Μεγέθυνση',
-		'previous'        => 'Προηγούμενη φωτογραφία',
-		'next'            => 'Επόμενη φωτογραφία',
-		'close'           => 'Κλείσιμο',
-		'products'        => 'Προϊόντα',
-		'page'            => 'σελίδα %d',
-		'business'        => 'Αφοί Δελή',
-		'failed'          => 'Η φόρτωση δεν ολοκληρώθηκε. Δοκιμάστε ξανά.',
+		'kinds'       => 'Είδος',
+		'types'       => 'Τύπος εγκατάστασης',
+		'code'        => 'Κωδικός προϊόντος',
+		'single'      => 'προϊόν',
+		'plural'      => 'προϊόντα',
+		'request'     => 'κατόπιν αιτήματος',
+		'in_context'  => 'Η συλλογή %s',
+		'products'    => 'Προϊόντα',
+		'page'        => 'σελίδα %d',
+		'business'    => 'Αφοί Δελή',
+		'missing_bas' => 'Επιλέξτε φινίρισμα νιπτήρα',
+		'missing_cab' => 'Επιλέξτε φινίρισμα επίπλου',
+		'missing_tow' => 'Επιλέξτε φινίρισμα πετσετοκρεμάστρας',
 	);
 	$en = array(
-		'design'          => 'Design',
-		'installation'    => 'Installation',
-		'all_sanitary'    => 'All sanitary ware',
-		'enquire'         => 'Enquire',
-		'finish'          => 'Finish',
-		'set'             => 'Collection',
-		'maker'           => 'Brand',
-		'all_sets'        => 'All',
-		'all_makers'      => 'All',
-		'clear'           => 'Clear',
-		'finishes'        => 'Finishes',
-		'all_finishes'    => 'All finishes',
-		'single'          => 'product',
-		'plural'          => 'products',
-		'by_code'         => 'Search by code',
-		'code'            => 'Code',
-		'cabinet'         => 'Cabinet',
-		'show_all'        => 'Show all',
-		'show_fewer'      => 'Show fewer',
-		'more'            => 'More products',
-		'extra'           => 'Complementary pieces',
-		'none'            => 'No matching products.',
-		'no_baths'        => 'There are no bathtubs in the catalogue yet.',
-		'ask_files'       => 'Enquiry & files',
-		'codes_files'     => 'Codes & files',
-		'request_file'    => 'Request a file',
-		'about'           => 'Collection & PDF catalogue',
-		'the_collection'  => 'The collection',
-		'files'           => 'Files',
-		'request'         => 'Request file',
-		'visit'           => 'Book an appointment',
-		'reference'       => 'Reference photo',
-		'pending'         => 'Image pending',
-		'save_card'       => 'Add to shortlist',
-		'photos'          => 'Collection photos',
-		'in_context'      => '%s in context',
-		'enlarge'         => 'Enlarge',
-		'previous'        => 'Previous photo',
-		'next'            => 'Next photo',
-		'close'           => 'Close',
-		'products'        => 'Products',
-		'page'            => 'page %d',
-		'business'        => 'Afoi Deli',
-		'failed'          => 'Loading did not finish. Try again.',
+		'kinds'       => 'Fixture',
+		'types'       => 'Installation type',
+		'code'        => 'Product code',
+		'single'      => 'product',
+		'plural'      => 'products',
+		'request'     => 'on request',
+		'in_context'  => '%s in context',
+		'products'    => 'Products',
+		'page'        => 'page %d',
+		'business'    => 'Afoi Deli',
+		'missing_bas' => 'Choose washbasin finish',
+		'missing_cab' => 'Choose cabinet finish',
+		'missing_tow' => 'Choose towel rail finish',
 	);
-	$labels = 'en' === $lang ? $en : $el;
-	// The names of the groups are the listing mapping's, written once.
-	$definition = afoideli_family_definition( AFOIDELI_SANCOL_FAMILY );
-	foreach ( array( 'installation' => 'fit', 'finish' => 'finish', 'set' => 'set', 'maker' => 'maker' ) as $key => $facet ) {
-		if ( isset( $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ] ) ) {
-			$labels[ $key ] = (string) $definition['facets'][ $facet ]['label'][ 'en' === $lang ? 'en' : 'el' ];
-		}
-	}
-	$labels['pending'] = afoideli_word( $lang, 'ds.imagePending', $labels['pending'] );
-	return $labels;
+	return array_merge( afoideli_sanware_labels( $lang ), 'en' === $lang ? $en : $el );
+}
+
+/**
+ * The installations in full, as the filters and the chips name them away from their fixture's tab. The keys are the
+ * mapping's.
+ *
+ * @param string $lang "el" or "en".
+ * @return array<string, string>
+ */
+function afoideli_sancol_types( $lang ) {
+	return 'en' === $lang ? array(
+		'wc-floor'        => 'Floor-standing WC',
+		'wc-wall'         => 'Wall-hung WC',
+		'wc-back'         => 'Back-to-wall WC',
+		'basin-furniture' => 'Washbasin with cabinet',
+		'basin-floor'     => 'Floor-standing washbasin',
+		'basin-wall'      => 'Wall-hung washbasin',
+		'basin-top'       => 'Countertop washbasin',
+		'basin-under'     => 'Undermount washbasin',
+		'basin-semi'      => 'Semi-recessed washbasin',
+		'bidet-wall'      => 'Wall-hung bidet',
+		'bidet-floor'     => 'Floor-standing bidet',
+		'bidet-back'      => 'Back-to-wall bidet',
+		'bath-built'      => 'Built-in bathtub',
+		'bath-free'       => 'Freestanding bathtub',
+	) : array(
+		'wc-floor'        => 'Επιδαπέδια λεκάνη',
+		'wc-wall'         => 'Κρεμαστή λεκάνη',
+		'wc-back'         => 'Λεκάνη σε επαφή με τον τοίχο',
+		'basin-furniture' => 'Νιπτήρας με έπιπλο',
+		'basin-floor'     => 'Επιδαπέδιος νιπτήρας',
+		'basin-wall'      => 'Κρεμαστός νιπτήρας',
+		'basin-top'       => 'Επικαθήμενος νιπτήρας',
+		'basin-under'     => 'Υποκαθήμενος νιπτήρας',
+		'basin-semi'      => 'Ημιένθετος νιπτήρας',
+		'bidet-wall'      => 'Κρεμαστό μπιντέ',
+		'bidet-floor'     => 'Επιδαπέδιο μπιντέ',
+		'bidet-back'      => 'Μπιντέ σε επαφή με τον τοίχο',
+		'bath-built'      => 'Εντοιχιζόμενη μπανιέρα',
+		'bath-free'       => 'Ελεύθερη μπανιέρα',
+	);
 }
 
 // ------------------------------------------------------------------------------------------------- the route
@@ -241,6 +199,7 @@ function afoideli_sancol_is_family( $record ) {
 afoideli_family_register(
 	AFOIDELI_SANCOL_FAMILY,
 	array(
+		'after'   => 'sanitary',
 		'route'   => 'afoideli_sancol_route',
 		'page'    => 'afoideli_sancol_page',
 		// A page of a sequence that does not exist (past its end, or the first page under a second address) is Not found.
@@ -263,11 +222,13 @@ afoideli_family_register(
  * @return array|null
  */
 function afoideli_sancol_page( $hit, $request ) {
-	return afoideli_family_page(
+	$over = false;
+	$page = afoideli_family_page(
 		AFOIDELI_SANCOL_FAMILY,
 		$request,
-		static function ( $lang, $frame ) use ( $hit ) {
+		static function ( $lang, $frame ) use ( $hit, &$over ) {
 			$model = afoideli_sancol_model( $hit, $lang );
+			$over  = array() !== $model['gallery'];
 			return array(
 				'main'    => afoideli_family_view( 'sanitary-collection', array( 'afoideli_sancol' => $model ) ),
 				'head'    => afoideli_sancol_head( $model, $frame ),
@@ -276,6 +237,7 @@ function afoideli_sancol_page( $hit, $request ) {
 			);
 		}
 	);
+	return $over ? afoideli_sanware_over( $page ) : $page;
 }
 
 /**
@@ -294,67 +256,187 @@ function afoideli_sancol_size( $size ) {
 }
 
 /**
- * Some product cards of the listing tables made ready to print: each with its address, its picture's address, its
- * size as printed, the keys its installation and finish choices are known by, and its finishes' own photographs
- * and codes by choice.
+ * A card's two lines (D-222): the short name (its collection's, or the model's of its own) and what it is. Where the
+ * collection's types tell its products apart the type says it; else the product's name does, taken apart: «Teseo 75 With
+ * Wall-Mounted Cabinet» is Teseo 75, with wall-mounted cabinet, and «APP gosilent wall-hung wc» is APP. A name
+ * without the collection's or a model's (Enjoy's «Wall-hung toilet») is itself what the piece is.
  *
- * @param array  $cards Cards of afoideli_listing_slice().
- * @param string $lang  "el" or "en".
+ * @param array  $card A card of afoideli_listing_slice().
+ * @param string $lang "el" or "en".
+ * @return array{0: string, 1: string}
+ */
+function afoideli_sancol_names( $card, $lang ) {
+	$set  = (string) $card['set_name'];
+	$name = (string) $card['name'];
+	$type = (string) $card['type'];
+	if ( $card['line'] !== $name && '' !== $type ) {
+		return array( $set, $type );
+	}
+	$title = afoideli_sanitary_card_title( $name, $type, $set, $lang );
+	if ( str_contains( $title, ' · ' ) ) {
+		return explode( ' · ', $title, 2 );
+	}
+	if ( $title !== $name ) {
+		return array( $set, $title );
+	}
+	$rest = '' !== $set && str_starts_with( $name, $set . ' ' ) ? substr( $name, strlen( $set ) + 1 ) : '';
+	if ( preg_match( '/^(?:(\d+) )?(\D.*)$/u', $rest, $match ) ) {
+		return array( trim( $set . ' ' . $match[1] ), mb_strtoupper( mb_substr( $match[2], 0, 1 ) ) . mb_substr( $match[2], 1 ) );
+	}
+	// The maker's model in capitals, then a description that is not.
+	if ( '' === $rest && preg_match( '/^(\p{Lu}[\p{Lu}\d]+(?: (?:[\p{Lu}\d]+|\/)(?= ))*) (\p{Ll}.*)$/u', $name, $match ) ) {
+		return array( $match[1], mb_strtoupper( mb_substr( $match[2], 0, 1 ) ) . mb_substr( $match[2], 1 ) );
+	}
+	return '' === $rest ? array( $set, $name ) : array( $name, $type );
+}
+
+/**
+ * The finishes a selection asks of each card: the exact sample; else the family of colour; else the finish whose own
+ * code was typed. Words and samples come from the page's finish choices, one query for a whole answer.
+ *
+ * @param array  $filters Group → choice ids, as the route made them safe.
+ * @param string $term    The typed code's key.
+ * @param string $uid     The collection.
+ * @param string $lang    "el" or "en".
+ * @return array { finish, tone, term, words: choice id → { name, sample, part } }.
+ */
+function afoideli_sancol_pick( $filters, $term, $uid, $lang ) {
+	$pick = array(
+		'finish' => (int) ( $filters['finish'][0] ?? 0 ),
+		'tone'   => '',
+		'term'   => (string) $term,
+		'words'  => array(),
+	);
+	foreach ( isset( $filters['tone'][0] ) ? array_keys( AFOIDELI_LISTING_COLOURS ) : array() as $tone ) {
+		if ( (int) $filters['tone'][0] === afoideli_listing_choice_id( AFOIDELI_SANCOL_FAMILY, $lang, 'tone', $tone ) ) {
+			$pick['tone'] = $tone;
+		}
+	}
+	// A choice's group is its material's word, which says the part.
+	$parts = array();
+	foreach ( afoideli_lscol_words()['materials'] as $material => $word ) {
+		$parts[ $word[ $lang ] ] = AFOIDELI_SANPROD_KEYS[ afoideli_sanprod_part_of( $material ) ];
+	}
+	$list = 0 !== $pick['finish'] || '' !== $pick['tone'] || '' !== $pick['term'] ? afoideli_listing_list( AFOIDELI_SANCOL_FAMILY, $lang, $uid ) : null;
+	foreach ( null === $list ? array() : afoideli_listing_all_choices( afoideli_family_definition( AFOIDELI_SANCOL_FAMILY ), $list, 'finish', 200 ) as $choice ) {
+		$pick['words'][ $choice['id'] ] = array(
+			'name'   => $choice['text'],
+			'sample' => '' !== $choice['sample'] ? afoideli_family_media( $choice['sample'] ) : '',
+			'part'   => $parts[ $choice['group'] ] ?? 'bas',
+		);
+	}
+	return $pick;
+}
+
+/**
+ * Some product cards of the listing tables made ready to print (views/sanitary-product-card.php): each with its address,
+ * its whole photograph and its two lines; and, where a finish is chosen, its sample, its name, its own photograph where
+ * the record ties one, the address that opens the product on it, and what the plus saves. A finish is taken to its own
+ * part: a piece of several parts opens with the others undecided (`sel=part`).
+ *
+ * @param array  $cards  Cards of afoideli_listing_slice().
+ * @param string $lang   "el" or "en".
+ * @param array  $labels afoideli_sancol_labels().
+ * @param array  $pick   afoideli_sancol_pick(), or [] where nothing is chosen.
  * @return array
  */
-function afoideli_sancol_dress( $cards, $lang ) {
+function afoideli_sancol_dress( $cards, $lang, $labels, $pick = array() ) {
 	$prefix = 'en' === $lang ? '/en' : '';
 	foreach ( $cards as $at => $card ) {
-		if ( $card['line'] === $card['name'] ) {
-			$card['line'] = afoideli_sanitary_card_title( $card['name'], $card['type'], $card['set_name'], $lang );
+		list( $name, $type ) = afoideli_sancol_names( $card, $lang );
+		$path    = $prefix . '/products/' . $card['slug'];
+		$picture = is_array( $card['picture'] ?? null ) ? $card['picture'] : array();
+		$picture = array(
+			'url'    => afoideli_family_media( $picture['src'] ?? null ),
+			'width'  => (int) ( $picture['width'] ?? 0 ),
+			'height' => (int) ( $picture['height'] ?? 0 ),
+			'alt'    => (string) ( $picture['alt'] ?? '' ),
+		);
+		$item    = array(
+			'id'    => (string) $card['id'],
+			'kind'  => 'model',
+			'name'  => (string) $card['name'],
+			'brand' => (string) ( $card['brand']['name'] ?? '' ),
+			'href'  => $path,
+			'image' => $picture['url'],
+		);
+
+		// The finishes of this piece that the selection means.
+		$refs = (array) ( $card['refs'] ?? array() );
+		$hits = array();
+		if ( ! empty( $pick['finish'] ) ) {
+			$hits = array( $pick['finish'] );
+		} elseif ( ! empty( $pick['tone'] ) ) {
+			$hits = (array) ( ( (array) ( $card['tones'] ?? array() ) )[ $pick['tone'] ] ?? array() );
+		} elseif ( ! empty( $pick['term'] ) ) {
+			$hits = array_keys( array_filter( $refs, static fn( $ref ) => afoideli_lscol_code_key( (string) $ref ) === $pick['term'] ) );
+			$hits = 1 === count( $hits ) ? $hits : array();
 		}
-		$card['path']           = $prefix . '/products/' . $card['slug'];
-		$card['picture']        = is_array( $card['picture'] ?? null ) ? $card['picture'] : array();
-		$card['picture']['url'] = afoideli_family_media( $card['picture']['src'] ?? null );
-		$card['size_text']      = afoideli_sancol_size( (string) ( $card['size'] ?? '' ) );
-		$card['fit_ids']        = array();
-		foreach ( (array) ( $card['fits'] ?? array() ) as $fit ) {
-			$card['fit_ids'][] = afoideli_listing_choice_id( AFOIDELI_SANCOL_FAMILY, $lang, 'fit', (string) $fit );
+		$hits  = array_values( array_filter( $hits, static fn( $hit ) => isset( $pick['words'][ (int) $hit ] ) ) );
+		$picks = array();
+		foreach ( array_slice( $hits, 0, AFOIDELI_SANCOL_DOTS ) as $hit ) {
+			$picks[] = array(
+				'name'   => 1 === count( $hits ) ? $pick['words'][ (int) $hit ]['name'] : '',
+				'sample' => $pick['words'][ (int) $hit ]['sample'],
+			);
 		}
-		$photos = array();
-		foreach ( (array) ( $card['photos'] ?? array() ) as $choice => $photo ) {
-			if ( is_array( $photo ) && isset( $photo[0] ) && '' !== (string) $photo[0] ) {
-				$url                        = afoideli_family_media( (string) $photo[0] );
-				$photos[ (string) $choice ] = array( $url, (int) ( $photo[1] ?? 0 ), (int) ( $photo[2] ?? 0 ), (string) ( $photo[3] ?? '' ), afoideli_family_srcset( $url, (int) ( $photo[1] ?? 0 ) ) );
+		if ( 1 === count( $hits ) ) {
+			$hit     = (string) $hits[0];
+			$photo   = ( (array) ( $card['photos'] ?? array() ) )[ $hit ] ?? null;
+			$finish  = (string) ( ( (array) ( $card['choices'] ?? array() ) )[ $hit ] ?? '' );
+			$parts   = array_values( array_intersect_key( AFOIDELI_SANPROD_KEYS, array_flip( array_map( 'afoideli_sanprod_part_of', (array) ( $card['materials'] ?? array() ) ) ) ) );
+			$part    = $pick['words'][ $hits[0] ]['part'];
+			$pending = array_values( array_diff( $parts, array( $part ) ) );
+			$tied    = is_array( $photo ) && '' !== (string) ( $photo[0] ?? '' );
+			if ( $tied ) {
+				$picture = array(
+					'url'    => afoideli_family_media( (string) $photo[0] ),
+					'width'  => (int) ( $photo[1] ?? 0 ),
+					'height' => (int) ( $photo[2] ?? 0 ),
+					'alt'    => (string) ( $photo[3] ?? '' ),
+				);
+			}
+			if ( '' !== $finish && in_array( $part, $parts, true ) ) {
+				$path .= '?' . ( array() === $pending ? 'fin=' . $finish : $part . '=' . $finish . '&sel=part' );
+				$words = array( (string) ( $refs[ $hit ] ?? ( $card['code'] ?? '' ) ), $picks[0]['name'] );
+				foreach ( $pending as $key ) {
+					$words[] = $labels[ 'missing_' . $key ];
+				}
+				$item['id']   .= ( array() === $pending ? '-' : '-part-' . $part . '-' ) . $finish;
+				$item['kind']  = 'selection';
+				$item['href']  = $path;
+				$item['sel']   = implode( ' · ', array_filter( $words, 'strlen' ) );
+				$item['image'] = array() === $pending && $tied ? $picture['url'] : ( '' !== $picks[0]['sample'] ? $picks[0]['sample'] : $item['image'] );
 			}
 		}
-		$card['choices'] = (array) ( $card['choices'] ?? array() );
-		$parts = array_map( 'afoideli_sanprod_part_of', (array) ( $card['materials'] ?? array() ) );
-		$card['parts'] = array_values( array_intersect_key( AFOIDELI_SANPROD_KEYS, array_flip( $parts ) ) );
-		$card['photo_map'] = $photos;
-		$card['ref_map']   = array();
-		foreach ( (array) ( $card['refs'] ?? array() ) as $choice => $ref ) {
-			$card['ref_map'][ (string) $choice ] = (string) $ref;
+		$save         = array( 'item' => $item );
+		if ( 'selection' === $item['kind'] && '' !== $picks[0]['sample'] ) {
+			$save['swatches'] = array(
+				array(
+					'name' => $picks[0]['name'],
+					'src'  => $picks[0]['sample'],
+				),
+			);
 		}
-		$cards[ $at ] = $card;
+		$cards[ $at ] = array(
+			'id'      => (string) $card['id'],
+			'path'    => $path,
+			'brand'   => $item['brand'],
+			'name'    => $name,
+			'type'    => $type,
+			'line'    => trim( $name . ' ' . $type ),
+			'picture' => $picture,
+			'contain' => true,
+			'picks'   => $picks,
+			'data'    => array( 'save' => (string) wp_json_encode( $save, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ),
+		);
 	}
 	return $cards;
 }
 
 /**
- * Prints some dressed cards (views/sanitary-collection-card.php): the one markup of a card, in the first HTML and in
- * every later answer.
- *
- * @param array $cards  afoideli_sancol_dress().
- * @param array $labels afoideli_sancol_labels().
- * @param array $page   collection, brand: what every card of the page names.
- */
-function afoideli_sancol_print_cards( $cards, $labels, $page ) {
-	foreach ( $cards as $afoideli_sc_card ) {
-		$afoideli_sc_l    = $labels;
-		$afoideli_sc_page = $page;
-		include get_template_directory() . '/views/sanitary-collection-card.php';
-	}
-}
-
-/**
  * The plugin's filter afoideli_listing_cards_html: the cards the page's script asks for after the first HTML (a
- * selection, the next batch), printed by the same template.
+ * selection, the next batch), printed by the shared card.
  *
  * @param string|null $html  What an earlier family answered.
  * @param array       $cards The cards.
@@ -365,9 +447,13 @@ function afoideli_sancol_cards_html( $html, $cards, $args ) {
 	if ( 'product' !== ( $args['kind'] ?? null ) ) {
 		return $html;
 	}
-	$lang = 'en' === ( $args['lang'] ?? '' ) ? 'en' : 'el';
+	$lang   = 'en' === ( $args['lang'] ?? '' ) ? 'en' : 'el';
+	$labels = afoideli_sancol_labels( $lang );
+	$pick   = afoideli_sancol_pick( (array) ( $args['filters'] ?? array() ), (string) ( $args['term'] ?? '' ), (string) ( $args['sub'] ?? '' ), $lang );
 	ob_start();
-	afoideli_sancol_print_cards( afoideli_sancol_dress( $cards, $lang ), afoideli_sancol_labels( $lang ), array( 'sub' => (string) ( $args['sub'] ?? '' ) ) );
+	foreach ( afoideli_sancol_dress( $cards, $lang, $labels, $pick ) as $card ) {
+		afoideli_sanware_print_product( $card, $labels );
+	}
 	return (string) ob_get_clean();
 }
 
@@ -474,7 +560,21 @@ function afoideli_sancol_fact( $record, $names, $lang ) {
 }
 
 /**
- * Everything the template prints: the record's words and photographs, the page's installation rows and finish
+ * What a list of the collection's facts adds to what the page has said: a line that only repeats its name, its maker or
+ * its designer is left out («Design Karim Rashid», «App and AppLight»).
+ *
+ * @param string[] $facts The lines.
+ * @param string[] $said  What the page says already.
+ * @return string[]
+ */
+function afoideli_sancol_telling( $facts, $said ) {
+	$words = static fn( $text ) => preg_split( '/[^\p{L}\p{N}]+/u', mb_strtolower( $text, 'UTF-8' ), -1, PREG_SPLIT_NO_EMPTY );
+	$known = array_merge( $words( implode( ' ', $said ) ), array( 'design', 'designer', 'by', 'and', 'σχέδιο', 'σχεδιασμός', 'του', 'της', 'και' ) );
+	return array_values( array_filter( $facts, static fn( $fact ) => array() !== array_diff( $words( $fact ), $known ) ) );
+}
+
+/**
+ * Everything the template prints: the record's words and photographs, the page's tabs, installations and finish
  * palette, and its first batch of products, from the listing tables. No product record is read.
  *
  * @param array  $hit  afoideli_sancol_route().
@@ -510,44 +610,55 @@ function afoideli_sancol_model( $hit, $lang ) {
 
 	// The products: the batch the address asks for.
 	$total = (int) ( $list['totals']['product'] ?? 0 );
-	$cards = $total > 0 ? afoideli_sancol_dress( afoideli_listing_slice( $definition, $list, 'product', $offset, $batch ), $lang ) : array();
+	$cards = $total > 0 ? afoideli_sancol_dress( afoideli_listing_slice( $definition, $list, 'product', $offset, $batch ), $lang, $labels ) : array();
 
-	// The installation rows: each fixture the collection has a product of, with the installations it documents, in the
-	// mapping's order; complementary pieces apart.
+	// The tabs: each fixture the collection has a product of, then its complementary pieces; under them the installations
+	// its products document. The mapping's choices, a count above none.
 	$offered = array();
 	foreach ( $total > 0 ? afoideli_listing_all_choices( $definition, $list, 'fit', 100 ) : array() as $choice ) {
 		if ( $choice['n'] > 0 ) {
 			$offered[ (int) $choice['id'] ] = $choice;
 		}
 	}
-	$keys  = array_map( 'strval', (array) ( $definition['facets']['fit']['values'] ?? array() ) );
-	$subs  = function_exists( 'afoideli_lscol_fixture_subs' ) ? afoideli_lscol_fixture_subs() : array();
-	$base  = $prefix . '/categories/' . AFOIDELI_SANCOL_CATEGORY;
-	$rows  = array();
-	$extra = null;
-	foreach ( $keys as $key ) {
+	$find  = static function ( $key ) use ( $offered, $lang ) {
 		$id = afoideli_listing_choice_id( AFOIDELI_SANCOL_FAMILY, $lang, 'fit', $key );
-		if ( ! isset( $offered[ $id ] ) ) {
-			continue;
-		}
-		$entry = array(
+		return isset( $offered[ $id ] ) ? array(
 			'key'  => $key,
 			'id'   => $id,
 			'text' => $offered[ $id ]['text'],
-			'n'    => $offered[ $id ]['n'],
-		);
-		if ( 'extra' === $key ) {
-			$extra = $entry;
+		) : null;
+	};
+	$named = afoideli_sancol_types( $lang );
+	$tabs  = array();
+	$types = array();
+	foreach ( AFOIDELI_SANCOL_TABS as $key ) {
+		$tab = $find( $key );
+		if ( null === $tab ) {
 			continue;
 		}
-		$fixture = strstr( $key, '-', true );
-		if ( false === $fixture ) {
-			$entry['browse'] = isset( $subs[ $key ] ) ? $base . '/' . $subs[ $key ] : $base;
-			$entry['items']  = array();
-			$rows[ $key ]    = $entry;
-		} elseif ( isset( $rows[ $fixture ] ) ) {
-			$entry['browse']                = $rows[ $fixture ]['browse'];
-			$rows[ $fixture ]['items'][] = $entry;
+		$tabs[] = $tab;
+		foreach ( (array) ( $definition['facets']['fit']['values'] ?? array() ) as $way ) {
+			$entry = str_starts_with( (string) $way, $key . '-' ) ? $find( (string) $way ) : null;
+			if ( null !== $entry ) {
+				$types[] = array( 'text' => $named[ $way ] ?? $entry['text'] ) + $entry;
+			}
+		}
+	}
+	$extra = $find( 'extra' );
+	if ( null !== $extra ) {
+		$tabs[] = array( 'text' => $labels['extras'] ) + $extra;
+	}
+
+	// The families of colour its finishes hold, by the id the category's address names them with.
+	$tones = array();
+	$held  = array();
+	foreach ( $total > 0 ? afoideli_listing_all_choices( $definition, $list, 'tone', 40 ) : array() as $choice ) {
+		$held[ (int) $choice['id'] ] = $choice['text'];
+	}
+	foreach ( (array) ( $definition['facets']['tone']['values'] ?? array() ) as $key ) {
+		$id = afoideli_listing_choice_id( AFOIDELI_SANCOL_FAMILY, $lang, 'tone', (string) $key );
+		if ( isset( $held[ $id ] ) ) {
+			$tones[ $key ] = array( $id, $held[ $id ] );
 		}
 	}
 
@@ -597,6 +708,7 @@ function afoideli_sancol_model( $hit, $lang ) {
 			$facts[] = $label . ' · ' . $value;
 		}
 	}
+	$facts     = afoideli_sancol_telling( $facts, array( $name, $brand['name'], null === $designer ? '' : $designer['value'] ) );
 	$documents = array();
 	foreach ( is_array( $record['downloads'] ?? null ) ? $record['downloads'] : array() as $file ) {
 		$label = is_array( $file ) ? trim( afoideli_family_text( $file['label'] ?? '', $lang ) ) : '';
@@ -622,7 +734,6 @@ function afoideli_sancol_model( $hit, $lang ) {
 		'here'      => afoideli_family_sequence_path( $path, 'collection', $number ),
 		'number'    => $number,
 		'batch'     => $batch,
-		'shown'     => AFOIDELI_SANCOL_SHOWN,
 		'offset'    => $offset,
 		'brand'     => $brand,
 		'summary'   => afoideli_family_text( $record['summary'] ?? '', $lang ),
@@ -632,10 +743,14 @@ function afoideli_sancol_model( $hit, $lang ) {
 		'documents' => $documents,
 		'detail'    => afoideli_sancol_picture( $record['media']['card'] ?? null, $lang ),
 		'crumbs'    => afoideli_tc_crumbs( $record, $lang, $prefix ),
-		'base'      => $base,
+		'back'      => array(
+			'path' => $prefix . '/categories/' . AFOIDELI_SANCOL_CATEGORY,
+			'text' => (string) afoideli_family_category_name( AFOIDELI_SANCOL_CATEGORY, $lang ),
+		),
 		'gallery'   => afoideli_sancol_gallery( $record, (array) ( $own['scenes'] ?? array() ), $lang, $labels ),
-		'rows'      => array_values( $rows ),
-		'extra'     => $extra,
+		'tabs'      => $tabs,
+		'types'     => $types,
+		'tones'     => $tones,
 		'palette'   => array_values( $palette ),
 		'cards'     => $cards,
 		'total'     => $total,
@@ -645,7 +760,6 @@ function afoideli_sancol_model( $hit, $lang ) {
 			'url'   => rest_url( 'afd/v1/listing/' . AFOIDELI_SANCOL_FAMILY ),
 			'build' => (int) $list['build'],
 		),
-		'showrooms' => $prefix . '/showrooms',
 	);
 
 	$model['related'] = afoideli_browse_collections( $record, $lang, $model['brand'] );
@@ -710,7 +824,7 @@ function afoideli_sancol_head( $model, $frame ) {
 			// The first photograph of the room is the page's largest picture.
 			'preload'       => array() !== $model['gallery'] ? $model['gallery'][0]['url'] : null,
 			'preload_width' => array() !== $model['gallery'] ? $model['gallery'][0]['width'] : 0,
-			'preload_sizes' => afoideli_sancol_sizes()['gallery'],
+			'preload_sizes' => '100vw',
 			'priority'    => true,
 			'hidden'      => ! afoideli_family_published( $record ),
 			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {

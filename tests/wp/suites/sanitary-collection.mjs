@@ -11,7 +11,7 @@ export default async function sanitaryCollection({ ROOT, check, wp, importAll, r
   const family = "sanitary-collection";
   const budgets = JSON.parse(readFileSync(join(ROOT, "web/wp-content/plugins/afoideli-core/config/budgets.json"), "utf8")).page_types.collection;
   const batch = 24;
-  const cards = (html) => [...html.matchAll(/<li class="ic-piece" id="[^"]*" data-id="([^"]+)"/g)].map((match) => match[1]);
+  const cards = (html) => [...html.matchAll(/<article class="card product-card[^"]*" data-product="([^"]+)"/g)].map((match) => match[1]);
   // Every product of a collection's page, by its plain links, as a visitor without script reaches them.
   const crawl = async (path) => {
     const found = [];
@@ -22,7 +22,7 @@ export default async function sanitaryCollection({ ROOT, check, wp, importAll, r
       const page = await get(url);
       if (page.status !== 200) return { found, pages: seen.size, broken: `${url}: ${page.status}` };
       found.push(...cards(page.html));
-      const next = page.html.match(/<a class="ad-btn ic-next" href="([^"]+)"/);
+      const next = page.html.match(/<p class="more"><a class="link" href="([^"]+)"/);
       url = next ? new URL(next[1].replace(/&amp;/g, "&")).pathname : null;
     }
     return { found, pages: seen.size, broken: null };
@@ -40,10 +40,10 @@ export default async function sanitaryCollection({ ROOT, check, wp, importAll, r
       const islands = JSON.parse(page.html.match(/id="afoideli-islands">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
       const enquiry = islands.LiveEnquiryForm?.[0];
       const form = page.html.match(/<form\b[^>]*data-afd="LiveEnquiryForm"[^>]*>[\s\S]*?<\/form>/)?.[0];
-      const models = [...page.html.matchAll(/<article class="ad-card ad-card--model">([\s\S]*?)<\/article>/g)];
+      const models = [...page.html.matchAll(/<article class="card product-card[^"]*"[^>]*>([\s\S]*?)<\/article>/g)];
       check(`${lang} ${slug}: save controls belong to products only`,
-        !/\bic-save\b/.test(page.html) && !(islands.SaveToggle ?? []).some(({ item }) => item.kind === "collection") &&
-        models.length === shown.length && models.every(([, card]) => /class="ad-savebtn site-savebtn"/.test(card) && /href="[^"]*\/products\//.test(card)));
+        (page.html.match(/class="plus-btn/g) ?? []).length === shown.length && !(islands.SaveToggle ?? []).some(({ item }) => item.kind === "collection") &&
+        models.length === shown.length && models.every(([, card]) => /class="plus-btn site-savebtn"/.test(card) && /href="[^"]*\/products\//.test(card)));
       check(`${lang} ${slug}: the enquiry starts with no attachment or context chips`,
         enquiry?.live?.lang === lang && Array.isArray(enquiry.context) && enquiry.context.length === 0 &&
         Boolean(form) && !/site-enquiry__about|ad-chiprow|ad-chip--context|name="item"/.test(form));
@@ -51,17 +51,34 @@ export default async function sanitaryCollection({ ROOT, check, wp, importAll, r
     }
   }
   const itaca = await get("/collections/ceramica-cielo-itaca/");
-  check("Itaca's page is the family's, with its one h1", /<main[^>]*class="[^"]*\bic\b/.test(itaca.html) && (itaca.html.match(/<h1\b/g) || []).length === 1);
-  check("the installation rows name the fixtures and their installations", /data-key="wc"[^>]*>Λεκάνες</.test(itaca.html) && /data-key="basin-furniture"[^>]*>Με έπιπλο</.test(itaca.html) && !/data-key="bath"/.test(itaca.html));
-  check("the finish palette is grouped by material, every sample the maker's own", /id="label-ceramic">Κεραμικό</.test(itaca.html) && /id="label-lacquer">Λάκα</.test(itaca.html) && /id="label-wood">Ξύλο</.test(itaca.html) && !/class="ic-chip"><img src="(?![^"]*\/media\/ceramica-cielo\/)/.test(itaca.html));
-  const furnitureId = Number(itaca.html.match(/data-choice="(\d+)" data-key="basin-furniture"/)?.[1] ?? 0);
+  check("Itaca's page is the family's, with its one h1", /<main id="main"[^>]*><div class="sw sw-collection">/.test(itaca.html) && (itaca.html.match(/<h1\b/g) || []).length === 1);
+  const tabsOf = (html) => [...html.matchAll(/data-kind="([a-z]+)" data-id="\d+">([^<]+)</g)].map(([, key, text]) => `${key}:${text}`).join();
+  check("a tab for each fixture it has and one for its complementary pieces; the installations in full", tabsOf(itaca.html) === "wc:Λεκάνες,bidet:Μπιντέ,basin:Νιπτήρες,extra:Συμπληρωματικά" && /value="basin-furniture"[^>]*><span>Νιπτήρας με έπιπλο</.test(itaca.html), tabsOf(itaca.html));
+  check("the palette is grouped by material, every sample the maker's own, a name on two materials two samples",
+    /id="material-ceramic">Κεραμικό</.test(itaca.html) && /id="material-lacquer">Λάκα</.test(itaca.html) && /id="material-wood">Ξύλο</.test(itaca.html) &&
+    /aria-label="Κεραμικό · Agave"/.test(itaca.html) && /aria-label="Λάκα · Agave"/.test(itaca.html) && !/class="dot"><img src="(?![^"]*\/media\/ceramica-cielo\/)/.test(itaca.html));
+  const pictures = (html) => (html.match(/class="slide" data-hero="\d+"/g) ?? []).length;
+  check("it opens on its own photographs, the first asked for at once, with its maker linked and its designer", pictures(itaca.html) === 4 && (itaca.html.match(/fetchpriority="high" loading="eager"/g) ?? []).length === 1 && /<p class="series-credit"><a href="[^"]*\/brands\/ceramica-cielo\/?">Ceramica Cielo<\/a><i><\/i><span>Luca Cimarra<\/span>/.test(itaca.html));
+  check("its file on request is asked for by its name", /<a href="#enquiry" data-ask="Κατάλογος News 2024 · PDF">/.test(itaca.html));
+  const idOf = (html, name, key) => Number(html.match(new RegExp(`${name}="${key}"[^>]*data-id="(\\d+)"`))?.[1] ?? 0);
+  const accessories = await api(family, { lang: "el", sub: "ceramica-cielo-itaca", views: "product", fit: idOf(itaca.html, "data-kind", "extra") });
+  check("Itaca's four fittings, which have no category of their own, stand under the accessories", (accessories.views?.product.html.match(/data-product="[^"]*fitting[^"]*"/g) ?? []).length === 4, JSON.stringify(accessories.totals));
+  const teseo = await get("/collections/ceramica-cielo-teseo/");
+  const shelves = await api(family, { lang: "el", sub: "ceramica-cielo-teseo", views: "product", fit: idOf(teseo.html, "data-kind", "basin") });
+  check("Teseo's two shelf models stand under the washbasins", (shelves.views?.product.html.match(/data-product="[^"]*ceramic-shelf-with-basins"/g) ?? []).length === 2, JSON.stringify(shelves.totals));
+  check("a collection without facts or files prints no empty part", !/series-facts|file-links/.test(teseo.html));
+  const furnitureId = idOf(itaca.html, "value", "basin-furniture");
   const furniture = await api(family, { lang: "el", sub: "ceramica-cielo-itaca", views: "product", fit: furnitureId, group: "finish" });
   check("«Με έπιπλο» gives Itaca's six washbasins with furniture", furniture.totals?.product === 6, JSON.stringify(furniture.totals));
-  const agave = Number(itaca.html.match(/value="(\d+)" data-part="bas" data-key="ceramic:agave"/)?.[1] ?? 0);
-  check("Itaca identifies ceramic Agave as a basin finish and prints the chip's responsive images",
-    agave > 0 && /data-key="ceramic:agave"[^>]*><span class="ic-chip"><img [^>]+srcset="[^"]+320w/.test(itaca.html));
+  const agave = idOf(itaca.html, "data-finish", "ceramic:agave");
   const withAgave = await api(family, { lang: "el", sub: "ceramica-cielo-itaca", views: "product", fit: furnitureId, finish: agave });
-  check("and in ceramic Agave, all six, one with its own photograph of Agave", withAgave.totals?.product === 6 && (withAgave.views.product.html.match(/data-photos="[^"]*"/g) || []).some((photos) => photos.includes(String(agave))), JSON.stringify(withAgave.totals));
+  const inAgave = withAgave.views?.product.html ?? "";
+  check("in ceramic Agave, all six, each with its sample and name, opening on its basin with the cabinet open",
+    withAgave.totals?.product === 6 && (inAgave.match(/\?bas=ceramic-ag&#038;sel=part"/g) ?? []).length === 6 && (inAgave.match(/<p class="card-spec">Agave</g) ?? []).length === 6, JSON.stringify(withAgave.totals));
+  const green = Number(JSON.parse((itaca.html.match(/data-tones="([^"]*)"/)?.[1] ?? "{}").replace(/&quot;/g, '"')).green?.[0] ?? 0);
+  const greens = await api(family, { lang: "el", sub: "ceramica-cielo-itaca", views: "product", tone: green });
+  check("a broad colour gives the products that have it, with their samples and no finish taken for chosen",
+    green > 0 && greens.totals?.product === 18 && /class="selected-dots"><span class="dot">/.test(greens.views.product.html) && !/<p class="card-spec">[^<]/.test(greens.views.product.html), JSON.stringify(greens.totals));
   const code = await api(family, { lang: "el", sub: "ceramica-cielo-itaca", views: "product", q: "it-vsk" });
   check("a code typed any way finds its product", code.totals?.product === 1 && /ceramica-cielo-itaca-wall-hung-rimless/.test(code.views.product.html), JSON.stringify(code.totals));
   const sets = await api(family, { lang: "el", group: "set", fit: furnitureId });
@@ -101,7 +118,7 @@ export default async function sanitaryCollection({ ROOT, check, wp, importAll, r
     // One product of each installation in turn, each installation's in the records' order: the WC 03, the washbasin
     // 01, the bidet 02, then 06, 04, 05.
     const order = cards(first.html).slice(0, 6).map((id) => id.slice(-2)).join();
-    check(`${lang}: the new page holds one batch, one of each installation in turn, and a plain link to the next`, first.status === 200 && cards(first.html).length === batch && order === "03,01,02,06,04,05" && new RegExp(`<a class="ad-btn ic-next" href="[^"]*${prefix}/collections/zz-test-sanicol-aria/page/2/"`).test(first.html), order);
+    check(`${lang}: the new page holds one batch, one of each installation in turn, and a plain link to the next`, first.status === 200 && cards(first.html).length === batch && order === "03,01,02,06,04,05" && new RegExp(`<p class="more"><a class="link" href="[^"]*${prefix}/collections/zz-test-sanicol-aria/page/2/"`).test(first.html), order);
     const walked = await crawl(`${prefix}/collections/zz-test-sanicol-aria/`);
     const unique = new Set(walked.found);
     check(`${lang}: ${walked.pages} pages by plain links hold each of its ${SANCOL_TEST_PRODUCTS} products once`, walked.broken === null && unique.size === walked.found.length && unique.size === SANCOL_TEST_PRODUCTS, `${walked.broken ?? ""} ${walked.found.length} found, ${unique.size} unique`);
@@ -129,7 +146,7 @@ export default async function sanitaryCollection({ ROOT, check, wp, importAll, r
   const third = importAll();
   check("a changed product is the one record updated", /Success: 0 created, 1 updated/.test(third.out), third.out.slice(-300));
   const after = await get("/en/collections/zz-test-sanicol-aria/");
-  check("its card shows the change with no purge by hand", /data-name="Aria Prova Uno"/.test(after.html));
+  check("its card shows the change with no purge by hand", /&quot;name&quot;:&quot;Aria Prova Uno&quot;/.test(after.html));
 
   // ---------------------------------------------------------------------------------------------- budgets
   for (const path of ["/collections/ceramica-cielo-itaca/", "/en/collections/ceramica-cielo-itaca/", "/collections/zz-test-sanicol-aria/", "/collections/zz-test-sanicol-aria/page/2/"]) {

@@ -15,10 +15,14 @@
   "layout": {
     "files": [
       "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-collection.php",
+      "web/wp-content/themes/afoideli/inc/sanitary-shared.php",
       "web/wp-content/themes/afoideli/inc/sanitary-collection.php",
       "web/wp-content/themes/afoideli/views/sanitary-collection.php",
-      "web/wp-content/themes/afoideli/views/sanitary-collection-card.php",
+      "web/wp-content/themes/afoideli/views/sanitary-opener.php",
+      "web/wp-content/themes/afoideli/views/sanitary-product-card.php",
+      "web/wp-content/themes/afoideli/assets/css/sanitary.css",
       "web/wp-content/themes/afoideli/assets/css/sanitary-collection.css",
+      "web/wp-content/themes/afoideli/assets/js/sanitary.js",
       "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js"
     ],
     "slots": []
@@ -149,21 +153,23 @@
     "type": "collection",
     "initial": [
       "the head tags and structured data",
-      "the room photographs with their captions, the identity, the installation rows",
-      "the collection's finish palette by material (one collection's, bounded)",
-      "24 products (config/budgets.json, batch, the page type's default), 8 shown",
+      "the collection's photographs, the first loaded, with its name, maker and designer",
+      "the tabs, the installations and the finish palette by material (one collection's, bounded)",
+      "24 products (config/budgets.json, batch, the page type's default)",
       "a plain link to the next batch",
-      "the collection's text and files, the request band"
+      "the collection's text, facts and files, other collections, the request band"
     ],
     "onDemand": [
-      "the cards, count and possible finishes of a selection: installation, finish, code",
-      "the rest of a list, at most 48 a request",
-      "every sanitary collection and maker, and those that hold the selection",
-      "the indexed results for a restored or shared selection"
+      "the cards and count of a selection: tab, installation, colour, finish, code",
+      "the next batch, at most 48 a request",
+      "the count of a draft of the filters",
+      "the finishes a selection leaves possible, while the palette is open",
+      "the opener's other photographs"
     ],
     "tests": [
       "tests/php/sanitary-collection.test.php",
       "tests/wp/suites/sanitary-collection.mjs",
+      "tests/browser/sanitary-collection.mjs",
       "tests/browser/phone-filter.mjs",
       "tests/browser/filters-share.mjs",
       "tests/browser/shortlist.mjs",
