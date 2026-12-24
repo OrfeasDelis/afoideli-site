@@ -7,6 +7,7 @@
 // Usage: node scripts/coverage.ts [--collection=<id> | --product=<id>] [--field=<path>] [--since=<git ref>] [--json]
 //                                 [--fail-on=required] [--root=<repository folder>]
 //        node scripts/coverage.ts --write
+//        node scripts/coverage.ts --tiles [--collection=<id>]
 //   (none)              the summary: per category and maker, records, how many cannot be published, the biggest gaps
 //   --collection=<id>   every gap of the collection and its products, item by item, with their notes
 //   --product=<id>      every gap of one product
@@ -14,6 +15,7 @@
 //   --since=<ref>       what changed against the records of that commit (origin/main, a branch, a commit)
 //   --json              the whole result as JSON, for another tool or a scraping agent; filters apply
 //   --fail-on=required  exit 1 when a record shown lacks a field its lock requires before publishing
+//   --tiles             what the tile collections hold of their picker (D-221): decor articles, outlines, rooms, files
 //   --write             write docs/coverage/README.md and one file per category with a lock
 // The report itself always exits 0; only --fail-on=required, or a mistake in the arguments, exits 1. It is not part of
 // npm run check: records in review lack things by right.
@@ -26,6 +28,7 @@ import { allRecords, measureCoverage } from "./lib/coverage/measure.ts";
 import type { Coverage, RecordCoverage } from "./lib/coverage/measure.ts";
 import { comparisonText, detailText, fieldText, markdownFiles, summaryText } from "./lib/coverage/report.ts";
 import type { Made } from "./lib/coverage/report.ts";
+import { tileReadiness, tilesText } from "./lib/coverage/tiles.ts";
 import { compare, resolveRef, withRecordsAt } from "./lib/coverage/since.ts";
 import type { Comparison } from "./lib/coverage/since.ts";
 
@@ -34,6 +37,7 @@ export const REPORT_DIR = "docs/coverage";
 
 const USAGE = `usage: node scripts/coverage.ts [--collection=<id> | --product=<id>] [--field=<path>] [--since=<git ref>] [--json] [--fail-on=required]
        node scripts/coverage.ts --write
+       node scripts/coverage.ts --tiles [--collection=<id>]
        npm run coverage -- <the same>`;
 
 interface Options {
@@ -45,14 +49,16 @@ interface Options {
   json: boolean;
   failOnRequired: boolean;
   write: boolean;
+  tiles: boolean;
 }
 
 function parse(argv: readonly string[]): Options | string {
-  const options: Options = { root: ROOT, json: false, failOnRequired: false, write: false };
+  const options: Options = { root: ROOT, json: false, failOnRequired: false, write: false, tiles: false };
   for (const arg of argv) {
     const match = /^--([a-z-]+)(?:=(.*))?$/.exec(arg);
     const [, name, value] = match ?? [];
     if (name === "json" && value === undefined) options.json = true;
+    else if (name === "tiles" && value === undefined) options.tiles = true;
     else if (name === "write" && value === undefined) options.write = true;
     else if (name === "fail-on" && value === "required") options.failOnRequired = true;
     else if (name === "root" && value) options.root = resolve(value);
@@ -63,6 +69,7 @@ function parse(argv: readonly string[]): Options | string {
     else return `unknown or incomplete argument ${arg}`;
   }
   if (options.collection && options.product) return "give --collection or --product, not both";
+  if (options.tiles && (options.write || options.product || options.field || options.since || options.failOnRequired)) return "--tiles goes with --collection and --json only";
   if (options.write && (options.collection || options.product || options.field || options.since || options.json || options.failOnRequired)) return "--write takes no other argument: it writes the whole report";
   return options;
 }
@@ -147,6 +154,22 @@ function write(root: string, coverage: Coverage, made: Made): string[] {
   return [...files.keys()].map((name) => `${REPORT_DIR}/${name}`);
 }
 
+/** The tile collections' own report, from the records alone. */
+function tiles(options: Options): number {
+  const read = <T>(folder: string): T[] =>
+    readdirSync(join(options.root, "content", folder)).filter((name) => name.endsWith(".json")).map((name) => JSON.parse(readFileSync(join(options.root, "content", folder, name), "utf8")) as T);
+  const products = read<Parameters<typeof tileReadiness>[1][number]>("products");
+  const rows = read<Parameters<typeof tileReadiness>[0]>("collections")
+    .filter((collection) => collection.category === "tiles" && (options.collection === undefined || collection.id === options.collection))
+    .map((collection) => tileReadiness(collection, products));
+  if (rows.length === 0) {
+    console.error(`coverage: no tile collection ${options.collection ?? "in content/collections/"}`);
+    return 1;
+  }
+  console.log(options.json ? JSON.stringify(rows, null, 2) : tilesText(rows));
+  return 0;
+}
+
 /** Run the report. `made` stamps a given day and commit instead of today's and HEAD's (for tests). */
 export function main(argv: readonly string[] = process.argv.slice(2), made?: Made): number {
   const options = parse(argv);
@@ -154,6 +177,7 @@ export function main(argv: readonly string[] = process.argv.slice(2), made?: Mad
     console.error(`coverage: ${options}\n${USAGE}`);
     return 1;
   }
+  if (options.tiles) return tiles(options);
   const coverage = measureCoverage({ root: options.root });
   const stamp = made ?? madeNow(options.root);
   if (options.write) {

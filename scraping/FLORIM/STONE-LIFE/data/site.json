@@ -130,7 +130,8 @@
         "el": "Χρυσό τραπεζάκι με μαύρη τσαγιέρα και στοιβαγμένα μπολ μπροστά σε τοίχο Stone Life με ανάγλυφο σχέδιο",
         "en": "A gold side table with a black teapot and stacked bowls before a Stone Life wall in relief"
       },
-      "caption": "none"
+      "caption": "none",
+      "view": "detail"
     },
     "wide": {
       "file": "raw/images/page/shell_pav_riv orizz.jpg",

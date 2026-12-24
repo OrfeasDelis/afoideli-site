@@ -205,7 +205,8 @@
         "codes": {
           "cipollino": "764089",
           "alpi-verde": "764088"
-        }
+        },
+        "shape": "triangle"
       }
     ],
     "matte-r9": [
@@ -255,7 +256,8 @@
           "alpi-verde": "764066",
           "cipria": "764068",
           "lichene": "764069"
-        }
+        },
+        "shape": "triangle"
       }
     ]
   },

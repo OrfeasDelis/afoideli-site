@@ -125,6 +125,92 @@
       "image": 3
     }
   ],
+  "variants": [
+    {
+      "code": "781830",
+      "colours": [
+        "amaranto"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781830.webp",
+        "width": 656,
+        "height": 656,
+        "alt": {
+          "el": "Modulo listello Amaranto, διακοσμητικό",
+          "en": "Modulo listello Amaranto, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781831",
+      "colours": [
+        "carbone"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781831.webp",
+        "width": 656,
+        "height": 656,
+        "alt": {
+          "el": "Modulo listello Carbone, διακοσμητικό",
+          "en": "Modulo listello Carbone, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781829",
+      "colours": [
+        "mattone"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781829.webp",
+        "width": 656,
+        "height": 656,
+        "alt": {
+          "el": "Modulo listello Mattone, διακοσμητικό",
+          "en": "Modulo listello Mattone, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781828",
+      "colours": [
+        "rosato"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781828.webp",
+        "width": 656,
+        "height": 656,
+        "alt": {
+          "el": "Modulo listello Rosato, διακοσμητικό",
+          "en": "Modulo listello Rosato, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    }
+  ],
+  "installations": [
+    {
+      "image": {
+        "src": "/media/florim/sensiterre/laid-97.jpg",
+        "width": 829,
+        "height": 1106,
+        "alt": {
+          "el": "Παράδειγμα τοποθέτησης του Modulo listello: λεπτές λωρίδες σε μία απόχρωση, σε ίσιες σειρές",
+          "en": "The Modulo listello pattern laid, an example: slim strips in one shade, in straight rows"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 97).",
+        "pdfPage": 97
+      }
+    }
+  ],
   "keyFacts": [
     {
       "label": {

@@ -4,6 +4,7 @@
 import type { Stage } from "../constants.ts";
 import type { Problem } from "../problems.ts";
 import type { ContentSet } from "../source.ts";
+import { checkArticles } from "./articles.ts";
 import { checkBodies } from "./bodies.ts";
 import { checkFiles } from "./files.ts";
 import { checkFrame } from "./frame.ts";
@@ -32,6 +33,7 @@ export function checkIntegrity(content: ContentSet, options: IntegrityOptions): 
     ...checkReferences(content, entries, index),
     ...checkKeys(content),
     ...checkBodies(content),
+    ...checkArticles(content),
     ...checkFiles(entries, options.publicFiles),
     ...checkParity(entries),
     ...checkPlaceholders(entries),

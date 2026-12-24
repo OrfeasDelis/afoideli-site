@@ -132,3 +132,8 @@ Say these plainly to the owner. None of them has run.
   browser), a structured-data validator, the English addresses with Polylang Pro. The page weighs about 1 MB of HTML on
   All (136 KB compressed): it carries every card and every choice, as the proposal does; not measured on a slow
   phone.
+
+## Tiles category and tile picker (D-221)
+
+Safari, Firefox, a real phone, a finger's swipe, a screen reader, a real back/forward cache restore (Back was tested as a rebuilt page), a file slot with a file on
+the site (no record has one), Polylang Pro. A visitor who attached a special piece can still change the form's type to samples by hand.

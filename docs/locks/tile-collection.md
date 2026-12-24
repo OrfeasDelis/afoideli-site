@@ -6,6 +6,25 @@ was designed and built on Florim SensiTerre. **What differs for the other catego
 `docs/design/pages/TILE_COLLECTION.md`, "One template for every material (D-216)", which holds over what follows where they
 differ; what to collect for them is in `docs/design/collect/`. Everything below is written for tiles.
 
+**Tiles have the picker (D-221).** "Tiles: one picker (D-221)" of the specification holds over everything below for `category: tiles`: one
+photograph beside every choice, one selection, sizes as shapes, decors and special pieces chosen in place, two files and one question. The layout, the
+sections and the frames written below are those of the other nine categories. For tiles the page links, the tables of codes, the product cards, the
+technical table and the phone's action row (D-122) are gone; each article is a link `?cod=` in the server's HTML.
+
+What to collect for it, beside the table of part 1:
+
+| What | Where | Rule |
+| --- | --- | --- |
+| Decors | a product for each pattern: `variants[]`, `installations[]` | One variant for each code: its colours as ids of the collection in the maker's order, its finish where there are several, the cut-out of exactly that article. All of a decor's articles or none. A picture that exists only as a small sample has `limited` in both languages and its `pdfPage`. A photograph of the pattern laid is an example, with its page |
+| Special pieces | `pieces[]` | The name in both languages, the maker's own line drawing, one article for each code with colour, surface, size and thickness as printed. No drawing by the maker, no piece; none is rebuilt from its sizes. Never a product record |
+| Rooms | `media.gallery[]` | Every room at the maker's largest size, `shown` whole and in order, a code only where exactly one article has the title, `pdfPage` and `credit` where printed. `view` marks a photograph that is no setting |
+| Outlines | `formats.*[].shape` | Where the maker's words or drawing say the size is no rectangle |
+| Files | `downloads[].slot`, `languages`, `version` | One catalogue and one file of technical properties. `file` stays null until that PDF is cleared: the statement on photographs does not cover PDFs |
+
+For each picture, the evidence (the sidecar), the rights (`rights`, `rightsSource`) and the role (the field that holds it) are kept apart.
+
+Measured on the pilot: 178,846 B (22,209 B gzip), 27 queries, 5 reading a record.
+
 | Item | Entry |
 | --- | --- |
 | Pages | `/collections/<slug>/` and `/en/collections/<slug>/` |

@@ -76,14 +76,14 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   check("its grades are the surfaces", wood.grades.every((grade) => oak.includes(`name="surface" value="${grade.id}"`)));
 
   // ---------------------------------------------------------------------------------------- a product leads on
-  const cubo = (await get("/products/florim-sensiterre-cubo/")).html;
-  const strip = cards((cubo.match(/<section class="br"[\s\S]*?<\/section>/) || [""])[0]);
-  check("a product shows four others of its collection, never itself", strip.length === 4 && !strip.includes("florim-sensiterre-cubo") && strip.every((id) => products.find((record) => record.id === id)?.collection === "florim-sensiterre"));
+  const rail = (await get("/products/tubes-terre-electric-h140/")).html;
+  const strip = cards((rail.match(/<section class="br"[\s\S]*?<\/section>/) || [""])[0]);
+  check("a product shows four others of its collection, never itself", strip.length === 4 && !strip.includes("tubes-terre-electric-h140") && strip.every((id) => products.find((record) => record.id === id)?.collection === "tubes-terre"));
 
   // ---------------------------------------------------------------------------------------- the request's words
   const resolved = wp(["eval", `echo wp_json_encode( array_map( 'afoideli_enquiry_resolve', array( '/collections/euval-matheria?col=koren', '/collections/euval-matheria?col=nothing', '/en/collections/mutina-emisferi?col=brown', '/collections/florim-sensiterre?col=sabbia-naturale', '/products/mutina-emisferi-element?fin=brown', '/products/mutina-emisferi-element?fin=nothing', '/collections/euval-matheria?doc=' . afoideli_family_file_key( afoideli_record( 'collection', 'euval-matheria' )['downloads'][0] ) ) ) );`]);
   const names = resolved.ok ? JSON.parse(resolved.out.trim().split("\n").pop()) : [];
-  check("a request names a colour, a finish without a code and a file; an unknown one, or a tile's colour alone, names nothing",
+  check("a request names a colour, a finish without a code and a file; an unknown one, or an unknown colour of a tile, names nothing",
     names[0]?.label === "Euval Matheria · 83.10 KOREN" && names[1] === null && names[2]?.href === "/en/collections/mutina-emisferi?col=brown" && names[3] === null &&
     names[4]?.label.startsWith("Mutina Emisferi · Brown") && names[5] === null && /\(PDF\)$/.test(names[6]?.label ?? ""), resolved.out.slice(-500));
 

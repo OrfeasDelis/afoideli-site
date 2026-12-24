@@ -100,7 +100,7 @@ final class Afoideli_Search_Builder {
 	}
 
 	/**
-	 * The names every entry reads of other records: brands, collections, the names of each tile collection's pieces, the categories.
+	 * The names every entry reads of other records: brands, collections, the names and codes of each tile collection's decors, the categories.
 	 *
 	 * @return array
 	 */
@@ -140,7 +140,7 @@ final class Afoideli_Search_Builder {
 			}
 			foreach ( $langs as $lang ) {
 				if ( '' !== $collection && $this->source->published( 'product', $uid, $lang ) ) {
-					$context['pieces'][ $collection ][ $lang ][ trim( afoideli_listing_text( $product['name'] ?? '', $lang ) ) ] = true;
+					$context['pieces'][ $collection ][ $lang ][ trim( afoideli_listing_text( $product['name'] ?? '', $lang ) ) ] = afoideli_search_codes( (array) ( $product['formats'] ?? array() ) );
 				}
 			}
 		}

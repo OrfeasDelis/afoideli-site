@@ -54,7 +54,7 @@
     }
   ],
   "unknown": [
-    "A photograph names a product only where Florim's list for that photograph names it (Sabbia 120x120 cm Matte for the card and the opening photograph).",
+    "A photograph names a product only where Florim's list for that photograph names it (as Sabbia 120x120 cm Matte for the card and the opening photograph).",
     "The technical table was checked on the rendered sheet (SENSITERRE-Technical-Features.pdf, pages 1 to 4): each page prints its thickness (6, 8,5, 9 and 20 mm). A cell is empty where its page prints no such row: on the 6 mm page resistance to high concentrations of acids and alkali and the pendulum test; on the 8,5 mm page deep abrasion, dynamic friction, the ramp tests and the pendulum test (the owner's answer of 2026-11-23: blank cells are shown empty). The 9 mm page prints its results under three surfaces, MATTE, CANNETÉ and GRIP, so the table gives 9 mm one column per surface (the same answer): a value the page prints once across the three stands in each, and CANNETÉ's friction, ramp and pendulum cells read «-», as printed. The 20 mm page's deep abrasion, printed «Average value 140 N/mm3», a unit the 6 mm and 9 mm pages print as mm3, is not shown and stays unknown: it is a question for Florim, by the same answer, and the record is not published until it is settled. Not shown either: the 8,5 mm page's surface abrasion, printed per colour.",
     "The page prints four awards; the record does not list them.",
     "The collection sits under Florim's Creative Design line, which the page prints; the record names the brand only.",
@@ -380,7 +380,8 @@
           "mattone": "781807",
           "amaranto": "781808",
           "carbone": "781809"
-        }
+        },
+        "shape": "hexagon"
       }
     ],
     "smart-in-out-r11-ptv": [
@@ -488,7 +489,8 @@
           "mattone-grana": "781813",
           "amaranto-grana": "781814",
           "carbone-grana": "781815"
-        }
+        },
+        "shape": "hexagon"
       }
     ],
     "matte-r10": [
@@ -692,6 +694,7 @@
       },
       "rights": "cleared",
       "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+      "credit": "Vanni Borghi",
       "shown": [
         {
           "product": "Sabbia 120x120 cm - Matte",
@@ -707,8 +710,398 @@
           },
           "code": "781828"
         }
-      ]
-    }
+      ],
+      "pdfPage": 65
+    },
+    "gallery": [
+      {
+        "src": "/media/florim/sensiterre/gallery-10-840.webp",
+        "width": 560,
+        "height": 840,
+        "alt": {
+          "el": "Λουτρό με στρογγυλό καθρέφτη και μπεζ νιπτήρα πάνω σε ξύλινο έπιπλο, σκούρο δάπεδο SensiTerre Carbone και καμπύλο τοίχο με λεπτά σκούρα πλακίδια Carbone",
+          "en": "A bathroom with a round mirror and a beige basin on a wooden cabinet, a dark floor in SensiTerre Carbone and a curved wall of slim dark Carbone tiles"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Carbone 120x120 cm - Matte",
+            "size": null,
+            "code": "781535"
+          },
+          {
+            "product": "Sabbia 60x120 cm - Matte",
+            "size": null,
+            "code": "781484"
+          },
+          {
+            "product": "Listel Carbone - Matte",
+            "size": null,
+            "ref": {
+              "type": "product",
+              "id": "florim-sensiterre-modulo-listello"
+            },
+            "code": "781831"
+          }
+        ],
+        "pdfPage": 72
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-02-840.webp",
+        "width": 840,
+        "height": 840,
+        "alt": {
+          "el": "Λευκό χολ με μεγάλο ζωγραφικό πίνακα, ξύλινη πολυθρόνα και εντοιχισμένη βιβλιοθήκη, με δάπεδο SensiTerre Rosato 120x120 cm Matte",
+          "en": "A white hall with a large painting, a wooden armchair and a built-in bookcase, the floor in SensiTerre Rosato 120x120 cm Matte"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Rosato 120x120 cm - Matte",
+            "size": null,
+            "code": "781532"
+          }
+        ],
+        "pdfPage": 68
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-07-840.webp",
+        "width": 840,
+        "height": 560,
+        "alt": {
+          "el": "Υπνοδωμάτιο με χαμηλό χτιστό κρεβάτι, τοίχο με πλεκτό μοτίβο Intreccio Rosato-Amaranto και δάπεδο SensiTerre Sabbia 120x120 cm Matte",
+          "en": "A bedroom with a low built-in bed, a wall in the woven Intreccio Rosato-Amaranto pattern and a floor in SensiTerre Sabbia 120x120 cm Matte"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Sabbia 120x120 cm - Matte",
+            "size": null,
+            "code": "781531"
+          },
+          {
+            "product": "Intreccio Rosato-Amaranto - Matte",
+            "size": null,
+            "ref": {
+              "type": "product",
+              "id": "florim-sensiterre-intreccio"
+            },
+            "code": "781838"
+          },
+          {
+            "product": "Listel Rosato - Matte",
+            "size": null,
+            "ref": {
+              "type": "product",
+              "id": "florim-sensiterre-modulo-listello"
+            },
+            "code": "781828"
+          }
+        ],
+        "pdfPage": 73
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-37-840.webp",
+        "width": 840,
+        "height": 560,
+        "alt": {
+          "el": "Σπίτι με επίχρισμα στο χρώμα της γης, σκεπαστή βεράντα με τραπέζι και καρέκλες, ελιά σε μεγάλη γλάστρα και αυλή με βότσαλο",
+          "en": "An earth-coloured rendered house with a covered terrace, a table and chairs, an olive tree in a large planter and a gravel court"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Sabbia 120x120 cm - Grip",
+            "size": null
+          },
+          {
+            "product": "Sabbia Cannettato 60x120 cm - Canneté",
+            "size": null,
+            "code": "781495"
+          }
+        ],
+        "pdfPage": 15
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-24-840.webp",
+        "width": 840,
+        "height": 560,
+        "alt": {
+          "el": "Κουζίνα με μεγάλη νησίδα, ξύλινα σκαμπό, δύο πλεκτά φωτιστικά και ξύλινα ντουλάπια, σε αποχρώσεις Sabbia και Carbone της SensiTerre",
+          "en": "A kitchen with a large island, wooden stools, two woven pendant lamps and timber cabinets, in SensiTerre's Sabbia and Carbone shades"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Tavella Sabbia 15x30 cm - Matte",
+            "size": null,
+            "code": "781853"
+          },
+          {
+            "product": "Sabbia Grana 120x240 cm - Matte",
+            "size": null,
+            "code": "782423"
+          },
+          {
+            "product": "Listel Carbone - Matte",
+            "size": null,
+            "ref": {
+              "type": "product",
+              "id": "florim-sensiterre-modulo-listello"
+            },
+            "code": "781831"
+          }
+        ],
+        "pdfPage": 45
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-12-840.webp",
+        "width": 840,
+        "height": 560,
+        "alt": {
+          "el": "Δύο ξύλινες πολυθρόνες με ψάθα και ένα μικρό στρογγυλό τραπέζι, από ψηλά, σε δάπεδο SensiTerre Sabbia 120x120 cm Matte με σκιές από φύλλα",
+          "en": "Two wooden chairs with cane seats and a small round table, seen from above, on a floor in SensiTerre Sabbia 120x120 cm Matte under leaf shadows"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Sabbia 120x120 cm - Matte",
+            "size": null,
+            "code": "781531"
+          }
+        ],
+        "pdfPage": 59
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-51-840.webp",
+        "width": 560,
+        "height": 840,
+        "alt": {
+          "el": "Κήπος με σκαλοπάτια SensiTerre Mattone ανάμεσα σε ξερολιθιά, δεντρολίβανο και βότσαλο, δίπλα σε σπίτι με επίχρισμα στο χρώμα της γης",
+          "en": "A garden with steps in SensiTerre Mattone between a dry-stone wall, rosemary and gravel, beside an earth-coloured rendered house"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Mattone 120x120 cm - Grip",
+            "size": null
+          }
+        ],
+        "pdfPage": 17
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-17-840.webp",
+        "width": 840,
+        "height": 560,
+        "alt": {
+          "el": "Καθιστικό με ξύλινα δοκάρια, μεγάλο γωνιακό καναπέ με μαξιλάρια, ψάθινο χαλί και δάπεδο SensiTerre Cotone Grana 120x120 cm Matte",
+          "en": "A living room with timber beams, a large corner sofa with cushions, a woven rug and a floor in SensiTerre Cotone Grana 120x120 cm Matte"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Cotone Grana 120x120 cm - Matte",
+            "size": null,
+            "code": "782416"
+          }
+        ],
+        "pdfPage": 41
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-16-840.webp",
+        "width": 560,
+        "height": 840,
+        "alt": {
+          "el": "Χώρος συσκέψεων με οροφή από εμφανές σκυρόδεμα, σκούρο τραπέζι, τοίχο με το μοτίβο Cubo Rosato-Amaranto-Carbone και δάπεδο Spina Carbone σε ψαροκόκαλο",
+          "en": "A meeting room with an exposed concrete ceiling, a dark table, a wall in the Cubo Rosato-Amaranto-Carbone pattern and a herringbone floor in Spina Carbone"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Cubo Rosato-Amaranto-Carbone - Matte",
+            "size": null,
+            "ref": {
+              "type": "product",
+              "id": "florim-sensiterre-cubo"
+            },
+            "code": "781841"
+          },
+          {
+            "product": "Spina Carbone - Matte",
+            "size": null,
+            "ref": {
+              "type": "product",
+              "id": "florim-sensiterre-spina"
+            },
+            "code": "781827"
+          }
+        ],
+        "pdfPage": 69
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-33-840.webp",
+        "width": 560,
+        "height": 840,
+        "alt": {
+          "el": "Χαμηλή ψάθινη πολυθρόνα και ψηλός κάκτος σε πήλινη γλάστρα μπροστά σε τοίχο με κάθετες ραβδώσεις SensiTerre Sabbia Cannettato",
+          "en": "A low woven chair and a tall cactus in a clay pot before a vertically ribbed wall in SensiTerre Sabbia Cannettato"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Sabbia 120x120 cm - Grip",
+            "size": null
+          },
+          {
+            "product": "Sabbia Cannettato 60x120 cm - Canneté",
+            "size": null,
+            "code": "781495"
+          }
+        ],
+        "pdfPage": 27
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-05-840.webp",
+        "width": 560,
+        "height": 840,
+        "alt": {
+          "el": "Κήπος με φαρδιά μπεζ σκαλοπάτια πάνω από μια μικρή λίμνη με κοκκινωπά τοιχώματα, ανάμεσα σε πυκνά δέντρα και θάμνους",
+          "en": "A garden with wide beige steps over a small pool with reddish walls, among dense trees and shrubs"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Rosato 120x120 cm - Grip",
+            "size": null
+          },
+          {
+            "product": "Amaranto 120x120 cm - Grip",
+            "size": null,
+            "code": "781540"
+          },
+          {
+            "product": "Listel Amaranto - Matte",
+            "size": null,
+            "ref": {
+              "type": "product",
+              "id": "florim-sensiterre-modulo-listello"
+            },
+            "code": "781830"
+          }
+        ],
+        "pdfPage": 57
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-47-840.webp",
+        "width": 560,
+        "height": 840,
+        "alt": {
+          "el": "Φραγκοσυκιά πάνω σε βότσαλο, μπροστά σε τοίχο με λεπτές κάθετες ραβδώσεις SensiTerre Mattone Cannettato",
+          "en": "A prickly pear on gravel before a wall with fine vertical ribs in SensiTerre Mattone Cannettato"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Mattone Cannettato 60x120 cm - Canneté",
+            "size": null,
+            "code": "781496"
+          }
+        ],
+        "pdfPage": 32
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-48-840.webp",
+        "width": 560,
+        "height": 840,
+        "alt": {
+          "el": "Κοντινή άποψη τοίχου SensiTerre Mattone Rigatino με τέσσερις κρεμάστρες από πέτρα και ένα ριγέ διακοσμητικό που κρέμεται από τη μία",
+          "en": "A close view of a wall in SensiTerre Mattone Rigatino with four stone pegs and a striped ornament hanging from one of them"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Mattone Rigatino 60x120 cm - Matte",
+            "size": null,
+            "code": "781498"
+          }
+        ],
+        "pdfPage": 31
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-50-840.webp",
+        "width": 840,
+        "height": 560,
+        "alt": {
+          "el": "Γωνιά ανάγνωσης με δερμάτινη πολυθρόνα, στοίβες βιβλίων, ψάθινο χαλί και χάρτινο φωτιστικό δαπέδου, με δάπεδο SensiTerre Cotone 60x60 cm Matte",
+          "en": "A reading corner with a leather sling chair, stacks of books, a woven rug and a paper floor lamp, the floor in SensiTerre Cotone 60x60 cm Matte"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Cotone 60x60 cm - Matte",
+            "size": null,
+            "code": "781499"
+          }
+        ],
+        "pdfPage": 49
+      },
+      {
+        "src": "/media/florim/sensiterre/gallery-34-840.webp",
+        "width": 560,
+        "height": 840,
+        "alt": {
+          "el": "Δύο κάκτοι σε γλάστρες μπροστά σε εξωτερικό τοίχο με το μοτίβο Tappeto Mattone-Cotone, κεραμιδί πλακίδια μέσα σε ανοιχτόχρωμο πλέγμα",
+          "en": "Two potted cacti before an outdoor wall in the Tappeto Mattone-Cotone pattern, terracotta tiles in a pale grid"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos.",
+        "credit": "Vanni Borghi",
+        "shown": [
+          {
+            "product": "Sabbia 120x120 cm - Grip",
+            "size": null
+          },
+          {
+            "product": "Tappeto Mattone-Cotone - Matte",
+            "size": null,
+            "ref": {
+              "type": "product",
+              "id": "florim-sensiterre-tappeto"
+            },
+            "code": "781833"
+          }
+        ],
+        "pdfPage": 13
+      }
+    ]
   },
   "technical": {
     "columns": [
@@ -1242,6 +1635,320 @@
       }
     ]
   },
+  "pieces": [
+    {
+      "id": "skirting-board",
+      "name": {
+        "el": "Σοβατεπί",
+        "en": "Skirting board"
+      },
+      "drawing": {
+        "src": "/media/florim/florim-sensiterre-skirting-board/battiscopa.webp",
+        "width": 399,
+        "height": 272,
+        "alt": {
+          "el": "Σχέδιο του σοβατεπιού, λεπτό και μακρύ, με στρογγυλεμένη επάνω ακμή",
+          "en": "Line drawing of the skirting board, slim and long, with a rounded top edge"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+      },
+      "articles": [
+        {
+          "code": "781872",
+          "colour": "amaranto",
+          "surface": "Matte - Naturale",
+          "size": "4,6x120",
+          "thickness": 9
+        },
+        {
+          "code": "781878",
+          "colour": "amaranto-grana",
+          "surface": "Grip",
+          "size": "4,6x120",
+          "thickness": 9
+        },
+        {
+          "code": "781873",
+          "colour": "carbone",
+          "surface": "Matte - Naturale",
+          "size": "4,6x120",
+          "thickness": 9
+        },
+        {
+          "code": "781879",
+          "colour": "carbone-grana",
+          "surface": "Grip",
+          "size": "4,6x120",
+          "thickness": 9
+        },
+        {
+          "code": "781868",
+          "colour": "cotone",
+          "surface": "Matte - Naturale",
+          "size": "4,6x120",
+          "thickness": 9
+        },
+        {
+          "code": "781874",
+          "colour": "cotone-grana",
+          "surface": "Grip",
+          "size": "4,6x120",
+          "thickness": 9
+        },
+        {
+          "code": "781871",
+          "colour": "mattone",
+          "surface": "Matte - Naturale",
+          "size": "4,6x120",
+          "thickness": 9
+        },
+        {
+          "code": "781877",
+          "colour": "mattone-grana",
+          "surface": "Grip",
+          "size": "4,6x120",
+          "thickness": 9
+        },
+        {
+          "code": "781870",
+          "colour": "rosato",
+          "surface": "Matte - Naturale",
+          "size": "4,6x120",
+          "thickness": 9
+        },
+        {
+          "code": "781876",
+          "colour": "rosato-grana",
+          "surface": "Grip",
+          "size": "4,6x120",
+          "thickness": 9
+        },
+        {
+          "code": "781869",
+          "colour": "sabbia",
+          "surface": "Matte - Naturale",
+          "size": "4,6x120",
+          "thickness": 9
+        },
+        {
+          "code": "781875",
+          "colour": "sabbia-grana",
+          "surface": "Grip",
+          "size": "4,6x120",
+          "thickness": 9
+        }
+      ]
+    },
+    {
+      "id": "step",
+      "name": {
+        "el": "Σκαλοπάτι",
+        "en": "Step"
+      },
+      "drawing": {
+        "src": "/media/florim/florim-sensiterre-step/gradino.webp",
+        "width": 570,
+        "height": 148,
+        "alt": {
+          "el": "Σχέδιο του σκαλοπατιού με την μπροστινή ακμή γυρισμένη προς τα κάτω και πίσω",
+          "en": "Line drawing of the step, its front edge turned down and back under"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+      },
+      "articles": [
+        {
+          "code": "781896",
+          "colour": "amaranto",
+          "surface": "Matte - Naturale",
+          "size": "33x120x3",
+          "thickness": 9
+        },
+        {
+          "code": "781902",
+          "colour": "amaranto-grana",
+          "surface": "Grip",
+          "size": "33x120x3",
+          "thickness": 9
+        },
+        {
+          "code": "781897",
+          "colour": "carbone",
+          "surface": "Matte - Naturale",
+          "size": "33x120x3",
+          "thickness": 9
+        },
+        {
+          "code": "781903",
+          "colour": "carbone-grana",
+          "surface": "Grip",
+          "size": "33x120x3",
+          "thickness": 9
+        },
+        {
+          "code": "781880",
+          "colour": "cotone",
+          "surface": "Matte - Naturale",
+          "size": "33x120x3",
+          "thickness": 9
+        },
+        {
+          "code": "781898",
+          "colour": "cotone-grana",
+          "surface": "Grip",
+          "size": "33x120x3",
+          "thickness": 9
+        },
+        {
+          "code": "781895",
+          "colour": "mattone",
+          "surface": "Matte - Naturale",
+          "size": "33x120x3",
+          "thickness": 9
+        },
+        {
+          "code": "781901",
+          "colour": "mattone-grana",
+          "surface": "Grip",
+          "size": "33x120x3",
+          "thickness": 9
+        },
+        {
+          "code": "781894",
+          "colour": "rosato",
+          "surface": "Matte - Naturale",
+          "size": "33x120x3",
+          "thickness": 9
+        },
+        {
+          "code": "781900",
+          "colour": "rosato-grana",
+          "surface": "Grip",
+          "size": "33x120x3",
+          "thickness": 9
+        },
+        {
+          "code": "781893",
+          "colour": "sabbia",
+          "surface": "Matte - Naturale",
+          "size": "33x120x3",
+          "thickness": 9
+        },
+        {
+          "code": "781899",
+          "colour": "sabbia-grana",
+          "surface": "Grip",
+          "size": "33x120x3",
+          "thickness": 9
+        }
+      ]
+    },
+    {
+      "id": "l-shaped-element",
+      "name": {
+        "el": "Γωνιακό τεμάχιο L",
+        "en": "L-shaped piece"
+      },
+      "drawing": {
+        "src": "/media/florim/florim-sensiterre-l-shaped-element/elemento-elle.webp",
+        "width": 569,
+        "height": 212,
+        "alt": {
+          "el": "Σχέδιο του γωνιακού τεμαχίου L, μια επίπεδη επιφάνεια με μπροστινή όψη προς τα κάτω",
+          "en": "Line drawing of the L-shaped piece, a flat top with a front face turned down"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+      },
+      "articles": [
+        {
+          "code": "781885",
+          "colour": "amaranto",
+          "surface": "Matte - Naturale",
+          "size": "20x40x6",
+          "thickness": 9
+        },
+        {
+          "code": "781891",
+          "colour": "amaranto-grana",
+          "surface": "Grip",
+          "size": "20x40x6",
+          "thickness": 9
+        },
+        {
+          "code": "781886",
+          "colour": "carbone",
+          "surface": "Matte - Naturale",
+          "size": "20x40x6",
+          "thickness": 9
+        },
+        {
+          "code": "781892",
+          "colour": "carbone-grana",
+          "surface": "Grip",
+          "size": "20x40x6",
+          "thickness": 9
+        },
+        {
+          "code": "781881",
+          "colour": "cotone",
+          "surface": "Matte - Naturale",
+          "size": "20x40x6",
+          "thickness": 9
+        },
+        {
+          "code": "781887",
+          "colour": "cotone-grana",
+          "surface": "Grip",
+          "size": "20x40x6",
+          "thickness": 9
+        },
+        {
+          "code": "781884",
+          "colour": "mattone",
+          "surface": "Matte - Naturale",
+          "size": "20x40x6",
+          "thickness": 9
+        },
+        {
+          "code": "781890",
+          "colour": "mattone-grana",
+          "surface": "Grip",
+          "size": "20x40x6",
+          "thickness": 9
+        },
+        {
+          "code": "781883",
+          "colour": "rosato",
+          "surface": "Matte - Naturale",
+          "size": "20x40x6",
+          "thickness": 9
+        },
+        {
+          "code": "781889",
+          "colour": "rosato-grana",
+          "surface": "Grip",
+          "size": "20x40x6",
+          "thickness": 9
+        },
+        {
+          "code": "781882",
+          "colour": "sabbia",
+          "surface": "Matte - Naturale",
+          "size": "20x40x6",
+          "thickness": 9
+        },
+        {
+          "code": "781888",
+          "colour": "sabbia-grana",
+          "surface": "Grip",
+          "size": "20x40x6",
+          "thickness": 9
+        }
+      ]
+    }
+  ],
   "downloads": [
     {
       "label": {
@@ -1250,10 +1957,18 @@
       },
       "type": "PDF",
       "sizeBytes": null,
-      "languages": [],
+      "languages": [
+        "it",
+        "en",
+        "fr",
+        "de",
+        "es"
+      ],
       "source": "Florim S.p.A. SB",
       "status": "request",
-      "file": null
+      "file": null,
+      "slot": "catalogue",
+      "version": "06/2026"
     },
     {
       "label": {
@@ -1262,10 +1977,13 @@
       },
       "type": "PDF",
       "sizeBytes": null,
-      "languages": [],
+      "languages": [
+        "en"
+      ],
       "source": "Florim S.p.A. SB",
       "status": "request",
-      "file": null
+      "file": null,
+      "slot": "technical"
     }
   ],
   "enquiry": {

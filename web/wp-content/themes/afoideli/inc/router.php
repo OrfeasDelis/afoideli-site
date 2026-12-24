@@ -272,6 +272,12 @@ function afoideli_parse_request( $parse, $wp, $extra = '' ) {
 	if ( ! $own_page && afoideli_wordpress_query_requested( $wp ) ) {
 		return $parse;
 	}
+	// A family may answer that the address leads to another page (D-221: a tile decor's, to its collection).
+	if ( $safe_method && isset( $family['redirect'] ) ) {
+		afoideli_route_state( array( 'redirect' => afoideli_redirect_address( $family['redirect'], '' ), 'status' => $family['status'] ) );
+		$wp->query_vars = array();
+		return false;
+	}
 	// A retired product may still have a page in the frozen pack. Its imported redirect
 	// must run before that fallback, otherwise WordPress never sees a 404 for it.
 	if ( null === $family && $own_page && str_starts_with( $request['key'], '/products/' ) && function_exists( 'afoideli_redirect_target' ) ) {

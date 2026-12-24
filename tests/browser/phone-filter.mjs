@@ -98,18 +98,19 @@ export async function checkFilters(page, prefix) {
   assert(await cards.nth(held).evaluate(node => node.contains(document.activeElement)));
   assert.equal(await page.evaluate(() => window.batches), 2);
 
-  // v2 (D-185): one Filters entry on a phone opens the chooser in place; Escape closes it and returns focus.
-  await page.goto(prefix + "/categories/tiles/", { waitUntil: "networkidle" });
-  const trigger = page.locator(".td-filter");
-  for (const key of ["colour", "size", "surface"]) {
-    await trigger.tap();
-    await page.locator(".td-chooser").waitFor();
-    await page.locator(`.td-groups a[href*="choose=${key}"]`).tap();
-    await page.locator(`.td-chooser input[name="${key}"]`).first().waitFor();
-    await page.keyboard.press("Escape");
-    await page.locator(".td-chooser").waitFor({ state: "detached" });
-    assert(await trigger.evaluate(link => link === document.activeElement));
-  }
+  // The tiles (D-221): one Filters entry on a phone opens every group in place; Escape closes them and returns focus.
+  await page.goto(prefix + "/categories/tiles/", { waitUntil: "load" });
+  const trigger = page.locator(".tl-filter");
+  await trigger.tap();
+  for (const key of ["maker", "colour", "size", "surface"]) await page.locator(`.tl-panel input[name="${key}"]`).first().waitFor();
+  const colour = page.locator('.tl-panel label:has(input[name="colour"]:not([disabled]))').first();
+  assert((await colour.boundingBox()).height >= 44);
+  const expectedTiles = await colour.locator("small").textContent();
+  await colour.tap();
+  await page.waitForFunction(n => document.querySelector(".tl-panel output").textContent === `(${n})`, expectedTiles);
+  await page.keyboard.press("Escape");
+  await page.locator(".tl-panel").waitFor({ state: "detached" });
+  assert(await trigger.evaluate(link => link === document.activeElement));
   await page.goto(prefix + "/categories/sanitary/", { waitUntil: "domcontentloaded" });
   // Filters is a draft: the number on the page's button changes when it is applied (D-222).
   await page.locator("#openfilters").tap();

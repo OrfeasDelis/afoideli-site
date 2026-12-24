@@ -53,9 +53,14 @@ export async function checkSharedFilters(page, base) {
   await page.locator("#by-product").click();
   // The tiles category speaks GET since v2 (D-185): a shared address is the selection. One list of collections (D-211).
   await page.goto(base + "/en/categories/tiles/?colour=White&view=products", { waitUntil: "domcontentloaded" });
-  assert.equal(await page.locator('.td-tags a[aria-label="Remove · White"]').count(), 1);
+  assert.equal(await page.locator('.tl-applied a[aria-label="Remove · White"]').count(), 1);
   assert.equal(await page.locator('[data-kind="products"], .td-product').count(), 0);
   await page.locator("#collections article").first().waitFor();
+  // The other language opens on the same choice and view, in its own words (D-221).
+  await page.goto(base + "/en/categories/tiles/?colour=White&view=materials", { waitUntil: "load" });
+  await page.locator(".fb-footer-lang a[lang=el]").click();
+  await page.waitForURL(url => url.pathname === "/categories/tiles/" && url.searchParams.get("colour") === "Λευκό" && url.searchParams.get("view") === "materials");
+  assert.equal(await page.locator('.tl-applied a[aria-label="Αφαίρεση · Λευκό"]').count(), 1);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

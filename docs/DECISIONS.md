@@ -38,6 +38,40 @@ material, parts, addresses and enquiry holds. D-221 is the tiles' twin of this d
    product line in the request.
 9. **The bathroom furniture category keeps its look** and has its own files (`furniture-category.*`), moved unchanged.
 
+## D-221 · 2026-12-24 · Tiles: rooms open the category, and one picker holds tiles, decors and special pieces
+
+**Decided by the owner** in his build brief of 24 December 2026, with a working reference he keeps private: "Build the attached
+design as the default WordPress experience for tile browsing and tile collections, in Greek and English." And: "The owner likes the
+existing composition and material palette view. Preserve both. The new decisions cover rotating category photography,
+illustrated size selection, inline décor and special-piece selection, and a short document area." On #137 and #139: "Ignore 137 and
+139 we will replace them". Merging the pull request approves the build.
+
+1. **The category opens on a room.** Up to four collections, drawn without repetition at each fresh visit, one verified room photograph of
+   each, with the collection's and maker's names; the whole photograph links to the collection. Nothing moves by itself. This replaces the page's
+   opening without a photograph (D-185) and its name-or-code form: a code is found from the header's search, and `?q=` still answers.
+2. **The collection opens on its picker.** One large photograph beside every choice, one selection behind the picture, the address, the
+   list, the request, the sample and the board. It replaces the opener, the page links and the range of D-180 and D-211 for tiles only. The nine
+   other categories of D-216 keep their page as it is.
+3. **Sizes are drawn.** Each valid size is a shape cut from the chosen material. The tables of codes leave the visible page: each article stays in the
+   server's HTML as a choice with its code. D-211, point 6, holds: the large picture never changes with a size.
+4. **Decors are chosen in the collection,** each by its own cut-out picture and its colours in the maker's order.
+   Decor pages keep their address and lead to the exact choice on the collection's page.
+5. **Special pieces: a narrow change to D-125,** in his words "verified pieces nested in a collection. Keep them out of
+   standalone listings and sample ordering." A piece is a part of the collection's record (`pieces`), never a product record. It can
+   be asked about; it cannot be saved, sampled, listed or searched for on its own. The rest of D-125 holds.
+6. **Two files and one question.** The catalogue and the general technical properties have a place each; all other paperwork is one
+   request with choices. A file is offered only when it is cleared and on the site.
+7. **The rules for collecting change with it,** so that a later collection has the same page from its data: `pieces`, a decor's `variants` and
+   `installations`, a photograph's `pdfPage`, a size's `shape`, a file's `slot` and `version`, a photograph's `view` (schema version 5).
+
+**Decided by the build, for the owner:**
+
+- The gallery holds his 16 photographs and the card already published: 17. The technical table leaves a tile page; it stays in the records and is asked for.
+- 101 of 148 collections can open the category. Four photographs show products or a close view and are marked; the others are square, upright or under 1,200 px.
+- A look with no such room opens on its heading. A filter's choice that would leave nothing is shown, disabled.
+- Decors stand in alphabetical order. A collection whose products are neither decors nor mosaics calls the group «Στοιχεία».
+- The header's search finds a tile's or a decor's exact code and opens that choice.
+
 ## D-220 · 2026-12-23 · The pictures live on the site's server, and one setting opens the site to search engines
 
 **Decided by the owner.** "After all collection data, photos etc need to live on the server." On building the copying of the

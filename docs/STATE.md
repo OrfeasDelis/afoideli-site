@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-24, evening Athens time, on the branch `sanitary-experience-build` (#141), by the session that wrote it: **the sanitary category, collections and products are rebuilt on the owner's reference and wait for his review** (D-222), with schema version 5 (`options`, `preview.src`, `preview.review`). Shared by the three: `inc/sanitary-shared.php`, `sanitary.css`, `sanitary.js`; the furniture category keeps its look in files of its own. Waiting on the owner: his look at the wall-hung WC's tracing (take `review` out of the record's `preview` to show it), and the order of merging with the tiles (#140), which also raises the schema to 5: whoever is second runs `npm run schemas:export` again. #137 and #139 are not touched. After a merge the site needs `wp afd import`. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-24, night Athens time, on the branch `tiles-experience-build` (#140): **#141 (sanitary, D-222) is merged, and #140 (tiles, D-221) holds it**; both raised the schema to 5, exported again here. Waiting on the owner: **the 61 new SensiTerre pictures, which neither the picture store nor (as far as a session can see) the server has** (`upload-images.bat` or `send-images.bat`), before the deploy that brings the tiles to staging; his look at the tracing of Itaca's wall-hung WC (take `review` out of its `preview`); the maker's originals of 15 rooms; better pictures of 781821 and 787178; clearance of the two SensiTerre PDFs. #137 and #139 are to be replaced, not merged. Staging runs `0b8febc` until the deploy job runs again. The two paragraphs before this one are in `docs/state/history.md`.
 
 ## Phase
 
@@ -26,7 +26,7 @@ Moved unchanged to [`docs/state/history.md`](state/history.md), under the same h
 
 Nothing of the site has run on any of these. Say so plainly to the owner:
 
-- a host (nothing is deployed, and the deploy job has never run); Polylang Pro; a real email;
+- the pictures of staging as the deploy job does not send them; Polylang Pro; a real email;
 - a real phone, Safari, Firefox, touch by finger or a screen reader;
 - a structured-data validator; the production stage with a published record.
 

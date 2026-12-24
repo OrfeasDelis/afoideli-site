@@ -5,6 +5,10 @@ and in English (D-041): a tile, a decor or a mosaic. It was designed and built o
 Florim SensiTerre's Modulo listello. The products of the categories of `AFOIDELI_PS_OTHERS` use the sheet until each has its own (D-215); taps and sanitary ware are not this family's: a tap product's sheet is
 designed anew (D-040).
 
+**Tile decors open in their collection (D-221).** The address of a tile product whose collection is published answers 302 at review and 301 at
+production to that collection's page on the finish asked for, else the first. This sheet draws a tile product only where it has no published
+collection, and the products of the other categories as before. A saved item that holds a product's address is still named in a request.
+
 | Item | Entry |
 | --- | --- |
 | Pages | `/products/<slug>/` and `/en/products/<slug>/` |

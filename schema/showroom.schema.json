@@ -430,6 +430,18 @@
                 ],
                 "additionalProperties": false
               }
+            },
+            "pdfPage": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "view": {
+              "type": "string",
+              "enum": [
+                "product",
+                "detail"
+              ]
             }
           },
           "required": [
@@ -584,6 +596,18 @@
                 ],
                 "additionalProperties": false
               }
+            },
+            "pdfPage": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "view": {
+              "type": "string",
+              "enum": [
+                "product",
+                "detail"
+              ]
             }
           },
           "required": [
@@ -741,6 +765,18 @@
                     ],
                     "additionalProperties": false
                   }
+                },
+                "pdfPage": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "view": {
+                  "type": "string",
+                  "enum": [
+                    "product",
+                    "detail"
+                  ]
                 }
               },
               "required": [
@@ -895,6 +931,18 @@
                     ],
                     "additionalProperties": false
                   }
+                },
+                "pdfPage": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "view": {
+                  "type": "string",
+                  "enum": [
+                    "product",
+                    "detail"
+                  ]
                 }
               },
               "required": [
@@ -1054,6 +1102,18 @@
                 ],
                 "additionalProperties": false
               }
+            },
+            "pdfPage": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "view": {
+              "type": "string",
+              "enum": [
+                "product",
+                "detail"
+              ]
             }
           },
           "required": [

@@ -49,6 +49,18 @@ export type DownloadType = (typeof DOWNLOAD_TYPES)[number];
 export const DOWNLOAD_STATUSES = ["available", "request"] as const;
 export type DownloadStatus = (typeof DOWNLOAD_STATUSES)[number];
 
+/** The two files a tile collection's page gives a place of their own; every other document is asked for. */
+export const DOWNLOAD_SLOTS = ["catalogue", "technical"] as const;
+export type DownloadSlot = (typeof DOWNLOAD_SLOTS)[number];
+
+/** What a photograph that is not a setting shows: such a picture never opens the tiles category (D-221). */
+export const PHOTO_VIEWS = ["product", "detail"] as const;
+export type PhotoView = (typeof PHOTO_VIEWS)[number];
+
+/** A tile's outline where its printed size does not say it. */
+export const TILE_SHAPES = ["hexagon", "diamond", "triangle", "round", "irregular"] as const;
+export type TileShape = (typeof TILE_SHAPES)[number];
+
 export const OPTION_STATUSES = ["documented", "unavailable", "unknown"] as const;
 export type OptionStatus = (typeof OPTION_STATUSES)[number];
 

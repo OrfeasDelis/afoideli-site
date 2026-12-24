@@ -1,12 +1,12 @@
 /*
- * Afoi Deli theme: tile-collection.js, loaded on the tile collection family's pages only, after the theme's own scripts
+ * Afoi Deli theme: tile-collection.js, loaded on the collection family's pages but the tiles' (tile-picker.js, D-221), after the theme's own scripts
  * (inc/tile-collection.php, through the filter afoideli_page_scripts). The page is complete without it: every colour,
  * texture, size, thickness and code is in the HTML the server sends (views/tile-collection.php).
  *
  * v2 (D-180): the script of the approved proposal of pull request #103 (docs/design/proposals/tile-collection/
  * proposal.js), carried into the theme. It adds the room photographs' count, arrows, captions and viewer; the choice of
- * colour, texture, surface, size, thickness and decor (D-211), the colour filter of a long palette; one fixed picture
- * that follows the colour, the texture and the decor and never the size; the table of codes under its fold with a size
+ * colour, texture, surface, size and thickness (D-211), the colour filter of a long palette; one fixed picture
+ * that follows the colour and the texture and never the size; the table of codes under its fold with a size
  * filter; the selection in the page's address and the
  * language links (col, sur, cod; siz); the saved list (AFD.saved.toggle), the request band (AFD.enquiry.prefill), and
  * «Add to board», which asks the Moodboards selection route (D-160) what the selection places and places it on board
@@ -218,7 +218,6 @@
   const surfaces = all('[name="surface"]');
   const sizes = all('[name="size"]');
   const gauges = all('[name="gauge"]');
-  const decors = all('[name="decor"]');
   const codes = all('[name="article"]');
   const table = one(".tc-codes");
   const filter = one("select", table);
@@ -244,29 +243,17 @@
     surface(code) === query.get("sur") && code.dataset.colour === query.get("col"));
   let choice = first;
   let selected = initial;
-  let decor = null;
 
-  // One picture in one frame: a colour, a texture or a decor changes what it shows, a size never changes its shape.
-  const material = one(".tc-material");
+  // One picture in one frame: a colour or a texture changes what it shows, a size never changes its shape.
   const picture = one(".tc-sample img");
   const boardAction = one(".board-action");
   function loaded() {
     sample.classList.remove("is-loading");
-    if (boardAction) boardAction.hidden = Boolean(decor) || !picture.naturalWidth;
+    if (boardAction) boardAction.hidden = !picture.naturalWidth;
   }
   picture?.addEventListener("load", loaded);
   picture?.addEventListener("error", loaded);
 
-  // The decor tried on: its photograph in the chosen colour where its record holds one, else its own photograph.
-  function decorPicture(label) {
-    if (!decor) return null;
-    let tones = {};
-    try { tones = JSON.parse(decor.dataset.tones || "{}"); } catch { /* Its own photograph. */ }
-    const keys = [label + " " + (choice?.dataset.pattern || ""), label].map(text => text.toLowerCase().replace(/[^a-z0-9.]+/gu, "-").replace(/^-|-$/gu, ""));
-    const toned = keys.map(key => tones[key]).find(Boolean);
-    const thumb = one("img", option(decor));
-    return { src: toned || thumb.src, exact: Boolean(toned), alt: [plain(one(".ad-sr", option(decor))), toned && label].filter(Boolean).join(" · ") };
-  }
   function showColour() {
     const base = tones.find(input => input.value === tone(choice));
     if (base) base.checked = true;
@@ -278,19 +265,18 @@
     const texture = choice?.dataset.pattern;
     const words = [label, texture].filter(Boolean).join(" · ");
     const chip = choice && one("img", option(choice));
-    const worn = decorPicture(label);
-    const src = worn?.src || selected?.dataset.picture || chip?.src;
+    const src = selected?.dataset.picture || chip?.src;
     if (picture && !src) {
       picture.removeAttribute("srcset");
       picture.removeAttribute("src");
       sample.removeAttribute("href");
       picture.dispatchEvent(new Event("error"));
     }
-    const alt = worn ? worn.alt : selected?.dataset.pictureAlt || words;
+    const alt = selected?.dataset.pictureAlt || words;
     if (picture && src) {
       if (picture.src !== src) {
         sample.classList.add("is-loading");
-        const sources = worn ? "" : selected?.dataset.pictureSrcset || chip?.srcset;
+        const sources = selected?.dataset.pictureSrcset || chip?.srcset;
         if (sources) picture.srcset = sources;
         else picture.removeAttribute("srcset");
         picture.src = src;
@@ -298,23 +284,14 @@
       sample.href = src;
       picture.alt = alt;
     }
-    material?.classList.toggle("shows-decor", Boolean(worn));
     // Elsewhere than tiles (D-216): a plank's strip is laid in courses, and a colour says its code and its few words.
     if (range.hasAttribute("data-strip") && src) one(".specimen").style.setProperty("--strip", "url(" + JSON.stringify(src) + ")");
     const about = one(".tc-about");
     if (about) about.textContent = base?.dataset.about || "";
-    if (boardAction) boardAction.hidden = Boolean(worn) || !src || !picture || (picture.complete && !picture.naturalWidth);
-    if (reset) reset.hidden = choice === first && selected === initial && !decor;
+    if (boardAction) boardAction.hidden = !src || !picture || (picture.complete && !picture.naturalWidth);
+    if (reset) reset.hidden = choice === first && selected === initial;
     const order = one(".tc-order");
-    if (order) order.hidden = (!selected && !byColour) || Boolean(worn);
-    const shows = one(".tc-shows");
-    if (shows) {
-      shows.hidden = !worn;
-      if (worn) {
-        one("span", shows).textContent = worn.alt + (worn.exact ? "" : " · " + shows.dataset.other);
-        one("a", shows).href = decor.dataset.href;
-      }
-    }
+    if (order) order.hidden = !selected && !byColour;
     article = null;
     // Where the maker prints no code, the colour is what a visitor asks for.
     if (byColour && choice) article = { id: collection + "-" + choice.value, sel: words, href: path + "?" + new URLSearchParams({ col: choice.value }) };
@@ -425,11 +402,6 @@
     const input = event.target;
     if (input === filter) { filterTable(); return; }
     if (input.name === "article") { clearSearch(); choose(colourOf(input), input); return; }
-    if (input.name === "decor") {
-      decor = input.value ? input : null;
-      showColour();
-      return;
-    }
     if (input.name === "size" || input.name === "gauge") {
       const key = input.name === "size" ? "siz" : "thk";
       const group = codes.filter(code => colourOf(code) === choice && row(code).dataset[key] === input.value &&
@@ -453,8 +425,6 @@
     revealChoice();
   });
   reset?.addEventListener("click", () => {
-    decor = null;
-    if (decors.length) decors[0].checked = true;
     clearSearch();
     choose(first, initial);
     revealChoice();
@@ -566,7 +536,6 @@
   });
   let lastQuery = location.search;
   if (filter) filter.closest("label").hidden = false;
-  if (decors.length) decors[0].closest("fieldset").hidden = false;
   range.classList.add("is-ready");
   restore();
 })();

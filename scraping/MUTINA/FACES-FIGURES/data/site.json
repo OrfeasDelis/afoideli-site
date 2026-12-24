@@ -239,7 +239,8 @@
         "el": "Κομμάτια του Faces & Figures σε λευκό, όρθια σε σειρά πάνω σε λευκό ράφι μπροστά σε ανοιχτόχρωμο τοίχο: διάτρητα τούβλα το ένα πάνω στο άλλο, απλά πλακίδια, πλακίδια με ανάγλυφο αυτί, στόμα, μύτη, μάτια και θηλή, και δύο καμπύλα πλακίδια",
         "en": "Faces & Figures pieces in white standing in a row on a white shelf before a pale wall: stacked openwork bricks, plain tiles, tiles with an ear, a mouth, a nose, eyes and a nipple in relief, and two curved tiles"
       },
-      "caption": "none"
+      "caption": "none",
+      "view": "product"
     },
     "portraits": [
       {

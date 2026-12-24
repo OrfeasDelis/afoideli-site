@@ -1,4 +1,4 @@
-> Made on 24 December 2026 from the records of commit a9badcb by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 24 December 2026 from the records of commit 5ee8ac9 and uncommitted changes by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Coverage: tiles, SensiTerre (`florim-sensiterre`)
 
@@ -11,7 +11,7 @@
 | `florim-sensiterre-cubo` | yes | 2 | finishes[].swatch 0 of 2 (lacks cotone-rosato-mattone, rosato-amaranto-carbone); finishes[].group.{el,en} 0 of 2 (lacks cotone-rosato-mattone, rosato-amaranto-carbone); summary.{el,en} |
 | `florim-sensiterre-intreccio` | yes | 2 | finishes[].swatch 0 of 4 (lacks amaranto-rosato, cotone-mattone, mattone-cotone +1); finishes[].group.{el,en} 0 of 4 (lacks amaranto-rosato, cotone-mattone, mattone-cotone +1); summary.{el,en} |
 | `florim-sensiterre-modulo-listello` | yes | 2 | finishes[].group.{el,en} 0 of 4 (lacks amaranto, carbone, mattone +1); summary.{el,en} |
-| `florim-sensiterre-onda-5` | yes | 2 | finishes[].group.{el,en} 0 of 6 (lacks amaranto, carbone, cotone +3); summary.{el,en} |
+| `florim-sensiterre-onda-5` | yes | 3 | finishes[].group.{el,en} 0 of 6 (lacks amaranto, carbone, cotone +3); finishes[].image 5 of 6 (lacks amaranto); summary.{el,en} |
 | `florim-sensiterre-onda-7` | yes | 2 | finishes[].group.{el,en} 0 of 6 (lacks amaranto, carbone, cotone +3); summary.{el,en} |
 | `florim-sensiterre-spina` | yes | 2 | finishes[].group.{el,en} 0 of 4 (lacks amaranto, carbone, mattone +1); summary.{el,en} |
 | `florim-sensiterre-tappeto` | yes | 2 | finishes[].swatch 0 of 4 (lacks amaranto-rosato, cotone-mattone, mattone-cotone +1); finishes[].group.{el,en} 0 of 4 (lacks amaranto-rosato, cotone-mattone, mattone-cotone +1); summary.{el,en} |

@@ -8,7 +8,7 @@ import { checkFilters } from "./phone-filter.mjs";
 
 const examples = [
   ["fantini-nostromo-5002e804wf", ".tp-choice:has(input:enabled:not(:checked))", "fin"],
-  ["florim-sensiterre-cubo", ".ps-choice:has(input:not(:checked))", "cod"],
+  ["tubes-terre-electric-h140", ".ps-choice:has(input:not(:checked))", "cod"],
 ];
 
 export async function checkPhone(page, base, lang) {
@@ -37,7 +37,7 @@ export async function checkPhone(page, base, lang) {
     const initial = await button.getAttribute("aria-description");
     if (key === "cod") {
       const choices = page.locator(".ps-choice");
-      assert.equal(await choices.count(), 2);
+      assert((await choices.count()) > 1);
       assert(await choices.evaluateAll(options => options.every(option =>
         option.querySelector(".ps-thumbnail img")?.getAttribute("src") === option.querySelector("input").dataset.photo
       )));
@@ -104,10 +104,10 @@ export async function checkPhone(page, base, lang) {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await go("/categories/tiles/");
   assert.equal(await button.count(), 0);
-  // One list of collections, with no Save plus (D-211). The decors' plus is on their collection's page.
+  // One list of collections, with no Save plus (D-211). A tile's and a decor's plus is on their collection's page (D-221).
   assert.equal(await page.locator(".td-save, [data-kind]").count(), 0);
   await go("/collections/florim-sensiterre/");
-  const card = page.locator("#products .ad-savebtn:visible").first();
+  const card = page.locator(".pk-save");
   await card.scrollIntoViewIfNeeded();
   await card.tap();
   assert.equal(await card.getAttribute("aria-pressed"), "true");

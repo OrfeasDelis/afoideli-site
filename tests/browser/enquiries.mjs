@@ -7,7 +7,8 @@ import { pathToFileURL } from "node:url";
 const examples = [
   ["ceramica-cielo-itaca-washbasin-suspended-cabinet-128", "a.solid[data-request]", "info", "bas", "#files a[data-doc]"],
   ["fantini-nostromo-5002e804wf", ".tp-ask", "info", "fin", ".tp-files-ask"],
-  ["florim-sensiterre-cubo", ".ps-request", "samples", "cod"],
+  // A tile decor's address leads to its choice on the collection's page (D-221).
+  ["florim-sensiterre-cubo", ".pk-request", "samples", "cod"],
 ];
 
 export async function checkEnquiries(page, prefix) {
@@ -53,7 +54,7 @@ export async function checkEnquiries(page, prefix) {
   await page.goto(prefix + "/collections/ceramica-sant-agostino-lunaris/");
   assert.equal(await chips.count(), 0);
   assert.equal(await form.locator("input[name=item]").count(), 0);
-  const tile = page.locator('a[data-request="tile"]').first();
+  const tile = page.locator(".pk-request");
   await tile.click();
   await change.waitFor();
   const choice = JSON.parse(await form.locator("input[name=item]").inputValue());

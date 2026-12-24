@@ -1,4 +1,4 @@
-> Made on 24 December 2026 from the records of commit a9badcb by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 24 December 2026 from the records of commit 5ee8ac9 and uncommitted changes by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Coverage: tiles, Provenza
 
@@ -10,7 +10,7 @@
 
 | Collection | Publish | Notes | Missing |
 | --- | :---: | ---: | --- |
-| `provenza-fornace-provenza` | yes | 5 | colours[].base 0 of 4 (lacks calce, paglia, terra +1); colours[].texture 0 of 4 (lacks calce, paglia, terra +1); colours[].note 0 of 4 (lacks calce, paglia, terra +1); colours[].desc 0 of 4 (lacks calce, paglia, terra +1); colours[].group 0 of 4 (lacks calce, paglia, terra +1); colours[].setting.src 0 of 4 (lacks calce, paglia, terra +1); colours[].setting.width 0 of 4 (lacks calce, paglia, terra +1); colours[].setting.height 0 of 4 (lacks calce, paglia, terra +1); formats.*[].note 0 of 2 (lacks silktech, silktech-plus); formats.*[].grade 0 of 2 (lacks silktech, silktech-plus); media.card.caption; media.wide.position; no material.*; no formatLegend[]; no media.card.shown[]; no media.hero.shown[]; no grades[]; no packing.columns[]; no packing.rows[] |
+| `provenza-fornace-provenza` | yes | 5 | colours[].base 0 of 4 (lacks calce, paglia, terra +1); colours[].texture 0 of 4 (lacks calce, paglia, terra +1); colours[].note 0 of 4 (lacks calce, paglia, terra +1); colours[].desc 0 of 4 (lacks calce, paglia, terra +1); colours[].group 0 of 4 (lacks calce, paglia, terra +1); colours[].setting.src 0 of 4 (lacks calce, paglia, terra +1); colours[].setting.width 0 of 4 (lacks calce, paglia, terra +1); colours[].setting.height 0 of 4 (lacks calce, paglia, terra +1); formats.*[].note 0 of 2 (lacks silktech, silktech-plus); formats.*[].grade 0 of 2 (lacks silktech, silktech-plus); media.card.caption; media.wide.position; media.hero.pdfPage; media.hero.credit; no material.*; no formatLegend[]; no media.card.shown[]; no media.hero.shown[]; no media.gallery[]; no grades[]; no packing.columns[]; no packing.rows[]; no pieces[] |
 
 ## Product sheet, tile products
 

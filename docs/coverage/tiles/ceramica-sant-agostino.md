@@ -1,4 +1,4 @@
-> Made on 24 December 2026 from the records of commit a9badcb by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 24 December 2026 from the records of commit 5ee8ac9 and uncommitted changes by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Coverage: tiles, Ceramica Sant'Agostino
 
@@ -10,7 +10,7 @@
 
 | Collection | Publish | Notes | Missing |
 | --- | :---: | ---: | --- |
-| `ceramica-sant-agostino-lunaris` | yes | 9 | colours[].base 0 of 4 (lacks white, ivory, pearl +1); colours[].texture 0 of 4 (lacks white, ivory, pearl +1); technical.rows[].values[] 2 of 6 (lacks Surface abrasion group, Anti-Slip Grading, Coefficent of friction +1); colours[].note 0 of 4 (lacks white, ivory, pearl +1); colours[].desc 0 of 4 (lacks white, ivory, pearl +1); colours[].group 0 of 4 (lacks white, ivory, pearl +1); colours[].setting.src 0 of 4 (lacks white, ivory, pearl +1); colours[].setting.width 0 of 4 (lacks white, ivory, pearl +1); colours[].setting.height 0 of 4 (lacks white, ivory, pearl +1); formats.*[].note 0 of 3 (lacks nat, kry, plisse); technical.rows[].norm 3 of 6 (lacks Rectified, Tiles with slight shade and aspect variation, Surface abrasion group); formats.*[].grade 0 of 3 (lacks nat, kry, plisse); media.card.caption; media.card.position; media.hero.position; no formatLegend[]; no media.card.shown[]; no media.hero.shown[]; no grades[]; no packing.columns[]; no packing.rows[] |
+| `ceramica-sant-agostino-lunaris` | yes | 9 | colours[].base 0 of 4 (lacks white, ivory, pearl +1); colours[].texture 0 of 4 (lacks white, ivory, pearl +1); technical.rows[].values[] 2 of 6 (lacks Surface abrasion group, Anti-Slip Grading, Coefficent of friction +1); colours[].note 0 of 4 (lacks white, ivory, pearl +1); colours[].desc 0 of 4 (lacks white, ivory, pearl +1); colours[].group 0 of 4 (lacks white, ivory, pearl +1); colours[].setting.src 0 of 4 (lacks white, ivory, pearl +1); colours[].setting.width 0 of 4 (lacks white, ivory, pearl +1); colours[].setting.height 0 of 4 (lacks white, ivory, pearl +1); formats.*[].note 0 of 3 (lacks nat, kry, plisse); technical.rows[].norm 3 of 6 (lacks Rectified, Tiles with slight shade and aspect variation, Surface abrasion group); formats.*[].grade 0 of 3 (lacks nat, kry, plisse); media.card.caption; media.card.position; media.hero.position; media.hero.pdfPage; media.hero.credit; no formatLegend[]; no media.card.shown[]; no media.hero.shown[]; no media.gallery[]; no grades[]; no packing.columns[]; no packing.rows[]; no pieces[] |
 
 ## Product sheet, tile products
 

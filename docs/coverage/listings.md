@@ -1,4 +1,4 @@
-> Made on 24 December 2026 from the records of commit a9badcb by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 24 December 2026 from the records of commit 5ee8ac9 and uncommitted changes by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Listings
 
@@ -205,6 +205,7 @@ What each category page's cards and filters read of its records (`listing.reads`
 | `name` | 0 |  |
 | `brand` | 0 |  |
 | `media.card` | 0 |  |
+| `media.hero` | 0 |  |
 | `colours[].id` | 1 | `kronos-crush` |
 | `colours[].name` | 1 | `kronos-crush` |
 | `colours[].swatch` | 2 | `kronos-block`, `kronos-crush` |

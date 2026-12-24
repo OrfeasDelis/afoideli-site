@@ -9,6 +9,12 @@
  * that row. Within a group any chosen value will do; across groups one row must hold them all, so a colour that exists
  * only in another size is never offered with this one. The maker is on every row of its card.
  *
+ * From version 5 (D-221) a card also holds its bands, the maker's own swatches the page shows as «Υφές», and the family
+ * has a second kind, `room`: one light entry for each collection whose opener is a cleared, wide photograph. The rooms of
+ * a page are its deck, the photographs its opener draws from. They are kept in order in the listing tables like any other
+ * cards, so a page reads a bounded window of them and a new build replaces them with the rest. A room is no card of the
+ * list: it has no row, no search key and no place in a count of collections.
+ *
  * Pure functions on a record's JSON: tests/php/tile-category.test.php runs them without WordPress.
  */
 
@@ -24,6 +30,12 @@ const AFOIDELI_LTILES_CATEGORY = 'tiles';
  * about the finish or a tolerance paragraph, not a choice (the specification, "The filters").
  */
 const AFOIDELI_LTILES_SHORT = 40;
+
+/** The most swatches a card holds as bands (D-221). */
+const AFOIDELI_LTILES_BANDS = 10;
+
+/** The narrowest photograph the page opens on, in pixels: it is shown across the whole window (D-221). */
+const AFOIDELI_LTILES_ROOM = 1200;
 
 /**
  * In Greek, plain Matt and Matte are one choice, and plain Gloss and Glossy another: each group is named by the
@@ -415,16 +427,80 @@ function afoideli_ltiles_rows( array $groups, array $maker ): array {
 }
 
 /**
+ * Some of a list, evenly spread over it and in its order: the whole list where it is short enough.
+ *
+ * @param array $list A list.
+ * @param int   $most How many to keep, at least 2.
+ * @return array
+ */
+function afoideli_ltiles_spread( array $list, int $most ): array {
+	$list = array_values( $list );
+	$last = count( $list ) - 1;
+	if ( $last < $most ) {
+		return $list;
+	}
+	$kept = array();
+	for ( $at = 0; $at < $most; ++$at ) {
+		$kept[] = $list[ (int) round( $at * $last / ( $most - 1 ) ) ];
+	}
+	return $kept;
+}
+
+/**
+ * A collection's colours as bands (D-221): one for each base colour that has the maker's own swatch and is not
+ * unavailable, in the record's order, at most AFOIDELI_LTILES_BANDS spread over the range. A colour without a swatch has
+ * no band: none is painted for it.
+ *
+ * @param array  $record A collection record.
+ * @param string $lang   "el" or "en".
+ * @return array<int, array{id: string, name: string, src: string}>
+ */
+function afoideli_ltiles_bands( array $record, string $lang ): array {
+	$bands = array();
+	foreach ( is_array( $record['colours'] ?? null ) ? $record['colours'] : array() as $colour ) {
+		if ( ! is_array( $colour ) || ! is_string( $colour['id'] ?? null ) || ! is_string( $colour['swatch'] ?? null ) || '' === $colour['swatch'] || 'unavailable' === ( $colour['status'] ?? '' ) ) {
+			continue;
+		}
+		$name = afoideli_ltiles_colour( $colour['base'] ?? $colour['name'] ?? '', $lang );
+		if ( null !== $name && ! isset( $bands[ $name[0] ] ) ) {
+			$bands[ $name[0] ] = array(
+				'id'   => $colour['id'],
+				'name' => $name[1],
+				'src'  => $colour['swatch'],
+			);
+		}
+	}
+	return afoideli_ltiles_spread( $bands, AFOIDELI_LTILES_BANDS );
+}
+
+/**
+ * The photograph a collection may open the page with (D-221), or null: its hero, with cleared rights, words in the
+ * language, wider than it is high and wide enough for the whole window.
+ *
+ * @param array  $record A collection record.
+ * @param string $lang   "el" or "en".
+ * @return array{src: string, width: int, height: int, alt: string, position: string}|null
+ */
+function afoideli_ltiles_room( array $record, string $lang ): ?array {
+	$hero = $record['media']['hero'] ?? null;
+	if ( ! is_array( $hero ) || 'cleared' !== ( $hero['rights'] ?? '' ) || isset( $hero['view'] ) ) {
+		return null;
+	}
+	$room = afoideli_listing_picture( array( 'media' => array( 'card' => $hero ) ), $lang );
+	return '' !== $room['src'] && '' !== trim( $room['alt'] ) && $room['width'] >= AFOIDELI_LTILES_ROOM && $room['width'] > $room['height'] ? $room : null;
+}
+
+/**
  * A record as a card of the tiles category in a language, or null when it is not one of its cards.
  *
- * @param string $kind    "collection".
+ * @param string $kind    "collection", or "room" for its entry in the deck.
  * @param array  $record  The record.
  * @param string $lang    "el" or "en".
  * @param array  $context afoideli_ltiles_prepare().
  * @return array|null [ card, set, subs, search, rows, sort ].
  */
 function afoideli_ltiles_project( string $kind, array $record, string $lang, array $context ): ?array {
-	if ( 'collection' !== $kind || AFOIDELI_LTILES_CATEGORY !== ( $record['category'] ?? null ) || ! is_string( $record['slug'] ?? null ) || '' === $record['slug'] || ! is_string( $record['id'] ?? null ) ) {
+	if ( ! in_array( $kind, array( 'collection', 'room' ), true ) || AFOIDELI_LTILES_CATEGORY !== ( $record['category'] ?? null ) || ! is_string( $record['slug'] ?? null ) || '' === $record['slug'] || ! is_string( $record['id'] ?? null ) ) {
 		return null;
 	}
 	$uid      = $record['id'];
@@ -433,11 +509,28 @@ function afoideli_ltiles_project( string $kind, array $record, string $lang, arr
 		'id'   => $brand_id,
 		'name' => (string) ( $context['brands'][ $brand_id ] ?? $brand_id ),
 	);
-	$picture  = afoideli_listing_picture( $record, $lang );
 	$name     = (string) ( $record['name'] ?? '' );
+	$sub      = is_string( $record['sub'] ?? null ) ? $record['sub'] : '';
+	if ( 'room' === $kind ) {
+		$room = afoideli_ltiles_room( $record, $lang );
+		return null === $room ? null : array(
+			'card'   => array(
+				'id'      => $uid,
+				'name'    => $name,
+				'brand'   => $brand['name'],
+				'slug'    => $record['slug'],
+				'picture' => $room,
+			),
+			'set'    => $uid,
+			'subs'   => '' !== $sub ? array( $sub ) : array(),
+			'search' => array(),
+			'rows'   => array(),
+			'sort'   => array( 'brand' => $brand_id ),
+		);
+	}
+	$picture  = afoideli_listing_picture( $record, $lang );
 	$evidence = afoideli_ltiles_collection_rows( $record, $lang, 'el' === $lang ? $context['greek'] : array() );
 	$order    = $record['order'] ?? null;
-	$sub      = is_string( $record['sub'] ?? null ) ? $record['sub'] : '';
 	$find     = array_fill_keys( array_map( 'afoideli_ltiles_code_token', array_map( 'strval', array_keys( $evidence['codes'] ) ) ), true ) + ( $context['pieces'][ $lang ][ $uid ] ?? array() );
 	return array(
 		'card'   => array(
@@ -446,6 +539,7 @@ function afoideli_ltiles_project( string $kind, array $record, string $lang, arr
 			'brand'   => $brand,
 			'slug'    => $record['slug'],
 			'picture' => $picture,
+			'bands'   => afoideli_ltiles_bands( $record, $lang ),
 			'codes'   => $evidence['codes'],
 		),
 		'set'    => $uid,
@@ -482,13 +576,37 @@ function afoideli_ltiles_pictured_first( array $ids, array $sorts ): array {
 }
 
 /**
+ * The order of a page's deck: each maker's rooms spread evenly over the whole, so that any stretch of it holds the makers
+ * in the proportion the page does. By ids alone, so that the two languages have one order.
+ *
+ * @param array $rooms uid → [ brand ].
+ * @return string[]
+ */
+function afoideli_ltiles_deck( array $rooms ): array {
+	$makers = array();
+	foreach ( $rooms as $id => $sort ) {
+		$makers[ $sort['brand'] ][] = (string) $id;
+	}
+	$places = array();
+	foreach ( $makers as $ids ) {
+		sort( $ids, SORT_STRING );
+		foreach ( $ids as $at => $id ) {
+			$places[ $id ] = ( $at + 0.5 ) / count( $ids );
+		}
+	}
+	$list = array_map( 'strval', array_keys( $places ) );
+	usort( $list, static fn( $a, $b ) => $places[ $a ] <=> $places[ $b ] ?: strcmp( $a, $b ) );
+	return $list;
+}
+
+/**
  * The order of a page's collections: those with `order` first, by it; then one of each maker in turn, the makers by
  * name and each maker's collections by name, so that the first rows mix every maker; a collection without a picture
  * goes last.
  *
  * @param array  $members kind → uid → what its order needs.
  * @param string $lang    "el" or "en".
- * @return array{collection: string[]}
+ * @return array{collection: string[], room: string[]}
  */
 function afoideli_ltiles_rank( array $members, string $lang ): array {
 	$collections = $members['collection'] ?? array();
@@ -518,17 +636,23 @@ function afoideli_ltiles_rank( array $members, string $lang ): array {
 		$makers[ $key ] = $ids;
 	}
 	$list = array_merge( array_map( 'strval', array_keys( $ordered ) ), afoideli_listing_round_robin( $makers ) );
-	return array( 'collection' => afoideli_ltiles_pictured_first( $list, $collections ) );
+	return array(
+		'collection' => afoideli_ltiles_pictured_first( $list, $collections ),
+		'room'       => afoideli_ltiles_deck( $members['room'] ?? array() ),
+	);
 }
 
 return array(
 	'family'    => 'tile-category',
 	'category'  => AFOIDELI_LTILES_CATEGORY,
-	'version'   => 4,
+	'version'   => 5,
 	'page_type' => 'category',
 	'kinds'     => array(
 		'collection' => 'collection',
+		'room'       => 'collection',
 	),
+	// A room has no filter values of its own: with a selection it stands while its collection does.
+	'through'   => array( 'room' => 'collection' ),
 	// The groups of the filter sheet, in their order, each of general families (D-211: groups.php). A group is offered
 	// where a page has at least two of its values.
 	'facets'    => array(
@@ -571,7 +695,7 @@ return array(
 	// The record fields the mapping reads: `npm run locks:check` holds them against the schemas and the family's lock.
 	'reads'     => array(
 		'brand'      => array( 'name' ),
-		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'media.card', 'colours[].id', 'colours[].base', 'colours[].name', 'colours[].swatch', 'surfaces[].id', 'surfaces[].name', 'formats', 'keyFacts[].label', 'keyFacts[].value' ),
+		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'media.card', 'media.hero', 'colours[].id', 'colours[].base', 'colours[].name', 'colours[].swatch', 'colours[].status', 'surfaces[].id', 'surfaces[].name', 'formats', 'keyFacts[].label', 'keyFacts[].value' ),
 		'product'    => array( 'id', 'slug', 'name', 'category', 'collection', 'finishes[].group', 'formats[].codes', 'keyFacts[].label', 'keyFacts[].value' ),
 	),
 	'prepare'   => 'afoideli_ltiles_prepare',
