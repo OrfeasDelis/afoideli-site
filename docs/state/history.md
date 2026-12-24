@@ -7,6 +7,8 @@ What `docs/STATE.md` said before, moved here unchanged so that the state every s
 
 Newest first. Each ends by pointing to the one below it.
 
+Updated 2026-12-24, night Athens time, on the branch `tiles-experience-build` (#140): **#141 (sanitary, D-222) is merged, and #140 (tiles, D-221) holds it**; both raised the schema to 5, exported again here. Waiting on the owner: **the 61 new SensiTerre pictures, which neither the picture store nor (as far as a session can see) the server has** (`upload-images.bat` or `send-images.bat`), before the deploy that brings the tiles to staging; his look at the tracing of Itaca's wall-hung WC (take `review` out of its `preview`); the maker's originals of 15 rooms; better pictures of 781821 and 787178; clearance of the two SensiTerre PDFs. #137 and #139 are to be replaced, not merged. Staging runs `0b8febc` until the deploy job runs again. The two paragraphs before this one are in `docs/state/history.md`.
+
 Updated 2026-12-24, evening Athens time, on the branch `tiles-experience-build` (#140), by the session that wrote it: **tiles have a new category
 page and a new collection page** (D-221, schema version 5): rooms open the category, and one picker (`inc/tile-picker.php`) holds tiles, decors and
 special pieces; the nine other categories keep `tile-collection.php`. #137 and #139 are left as they are: the owner will replace them. Waiting on him: the merge; the
