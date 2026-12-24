@@ -125,6 +125,96 @@
       "image": 3
     }
   ],
+  "variants": [
+    {
+      "code": "781835",
+      "colours": [
+        "amaranto",
+        "rosato"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781835.webp",
+        "width": 1600,
+        "height": 951,
+        "alt": {
+          "el": "Tappeto Amaranto-Rosato, διακοσμητικό",
+          "en": "Tappeto Amaranto-Rosato, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781832",
+      "colours": [
+        "cotone",
+        "mattone"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781832.webp",
+        "width": 1600,
+        "height": 951,
+        "alt": {
+          "el": "Tappeto Cotone-Mattone, διακοσμητικό",
+          "en": "Tappeto Cotone-Mattone, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781833",
+      "colours": [
+        "mattone",
+        "cotone"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781833.webp",
+        "width": 1600,
+        "height": 951,
+        "alt": {
+          "el": "Tappeto Mattone-Cotone, διακοσμητικό",
+          "en": "Tappeto Mattone-Cotone, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781834",
+      "colours": [
+        "rosato",
+        "amaranto"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781834.webp",
+        "width": 1600,
+        "height": 951,
+        "alt": {
+          "el": "Tappeto Rosato-Amaranto, διακοσμητικό",
+          "en": "Tappeto Rosato-Amaranto, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    }
+  ],
+  "installations": [
+    {
+      "image": {
+        "src": "/media/florim/sensiterre/laid-103.jpg",
+        "width": 829,
+        "height": 1106,
+        "alt": {
+          "el": "Παράδειγμα τοποθέτησης του Tappeto: ανοιχτόχρωμα πλακίδια μέσα σε πλέγμα από κεραμιδί λωρίδες",
+          "en": "The Tappeto pattern laid, an example: pale tiles in a grid of terracotta strips"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 103).",
+        "pdfPage": 103
+      }
+    }
+  ],
   "keyFacts": [
     {
       "label": {

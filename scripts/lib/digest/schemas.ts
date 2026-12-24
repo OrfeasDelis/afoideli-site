@@ -5,8 +5,8 @@
 //   <BRAND>/brand.json   the brand's own values, once per brand folder
 // A value of the wrong form stops the digest with "<file>: <field>: <problem>", every problem on its own line.
 import { z } from "zod";
-import { APPLICATIONS, ENQUIRY_TYPES, FORMAT_GROUPS, IMAGE_MODES, MOUNTINGS, PRODUCT_USES, SANITARY_KINDS, SLUG_PATTERN, STATUSES } from "../../../lib/content/constants.ts";
-import { HttpUrl, NonEmpty } from "../../../lib/content/schemas/shared.ts";
+import { APPLICATIONS, DOWNLOAD_SLOTS, ENQUIRY_TYPES, FORMAT_GROUPS, IMAGE_MODES, MOUNTINGS, PRODUCT_USES, SANITARY_KINDS, SLUG_PATTERN, STATUSES, TILE_SHAPES } from "../../../lib/content/constants.ts";
+import { HttpUrl, NonEmpty, PublicPath } from "../../../lib/content/schemas/shared.ts";
 import { ProductPreview } from "../../../lib/content/schemas/records.ts";
 
 export class DigestError extends Error {
@@ -179,6 +179,19 @@ const Position = z.string().regex(/^[a-z0-9.%\s-]+$/i, { error: "must be a CSS o
 /** A printed value the page shows corrected: `printed` is in the photograph's caption, `use` is printed elsewhere. */
 const Fix = z.strictObject({ printed: NonEmpty, use: NonEmpty, note: NonEmpty });
 /**
+ * A picture prepared outside the digest and kept in the picture store: a decor's cut-out, a catalogue page's photograph,
+ * a smaller copy that stands in until the maker's original is written. The digest writes the record's reference to it,
+ * never the file, and never removes the file; its size is the file's, checked against the picture list.
+ */
+const Stored = z.strictObject({
+  src: PublicPath.refine((path) => path.startsWith("/media/"), { error: "must be a file under /media/" }),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+/** The page of the maker's document a picture stands on, counted in the file. */
+const PdfPage = z.number().int().positive();
+
+/**
  * A photograph of collected.json in one of the record's slots, with its Greek and English alt text. `caption` "none" says
  * that its printed caption is a title or a file name, not a list of what is shown by role: no «Στη φωτογραφία» rows.
  */
@@ -188,6 +201,9 @@ const Picture = z.strictObject({
   position: Position.optional(),
   fixes: z.array(Fix).default([]),
   caption: z.enum(["rows", "none"]).default("rows"),
+  /** The copy the record shows in place of the collected file, while that file is not written; take it away and the digest writes the file. */
+  stored: Stored.optional(),
+  pdfPage: PdfPage.optional(),
   /** The photographer or studio, as the maker credits the picture (D-194): written to the picture's `credit`. */
   credit: NonEmpty.optional(),
   /**
@@ -286,6 +302,34 @@ const DecorProducts = z.strictObject({
     .array(z.strictObject({ code: NonEmpty, image: NonEmpty, note: NonEmpty }))
     .refine((entries) => new Set(entries.map((entry) => entry.code)).size === entries.length, { error: "names each code once" })
     .default([]),
+  /**
+   * The cut-out picture of each article, by its printed code, for a tile collection's picker (D-221): with one, every
+   * article the family shows has one, and the product lists its articles as `variants`, each with the collection's
+   * colours in the order its row prints them. `made` says what the cut-outs are made from, an entry's own `made` where
+   * its picture comes from elsewhere; it is written after the source of the rights. `limited` says why a picture is a
+   * small sample only (decor-articles.ts).
+   */
+  cutouts: z
+    .strictObject({ made: NonEmpty, pictures: z.record(z.string(), Stored.extend({ made: NonEmpty.optional(), limited: Copy.optional(), pdfPage: PdfPage.optional() })) })
+    .optional(),
+  /**
+   * The maker's photographs of a decor laid, by family, each an example and not one article: its page in the maker's
+   * document, and the surface it belongs to where the family prints several.
+   */
+  installations: z.record(z.string(), z.array(Stored.extend({ made: NonEmpty, alt: Copy, pdfPage: PdfPage, finish: NonEmpty.optional() })).min(1)).default({}),
+});
+
+/**
+ * A family of special pieces (a skirting board, a step) the collection's record holds (D-221): the decor rows whose
+ * key `by` is `family`, the name in both languages, and the maker's own line drawing, an image those rows are printed
+ * with. A piece without a drawing of the maker's is not listed: none is drawn from its sizes.
+ */
+const SpecialPieces = z.strictObject({
+  by: NonEmpty,
+  proof: NonEmpty,
+  families: z
+    .array(z.strictObject({ family: NonEmpty, id: Slug, name: Copy, drawing: z.strictObject({ file: NonEmpty, alt: Copy, stored: Stored.optional() }) }))
+    .min(1, { error: "names at least one family" }),
 });
 
 /**
@@ -516,7 +560,25 @@ export const SiteSidecarSchema = z.strictObject({
     wide: Picture.optional(),
     gallery: z.array(Picture).min(1, { error: "names at least one photograph, or is left out" }).optional(),
   }),
-  downloads: z.array(z.strictObject({ document: NonEmpty, label: Copy })).default([]),
+  /**
+   * The files the page offers. `slot`: the place of its own the file has on a tile collection's page, one file in each.
+   * `languages`: those the document is printed in, as codes. `version`: the edition as the document or its file name
+   * prints it, with `versionFrom`, where it is printed, unless the file's name or title prints it.
+   */
+  downloads: z
+    .array(
+      z.strictObject({
+        document: NonEmpty,
+        label: Copy,
+        slot: z.enum(DOWNLOAD_SLOTS).optional(),
+        languages: z.array(z.string().regex(/^[a-z]{2}$/, { error: "must be a two-letter language code" })).default([]),
+        version: NonEmpty.optional(),
+        versionFrom: NonEmpty.optional(),
+      }),
+    )
+    .default([]),
+  /** The outline of a size that is no rectangle, by the size as collected.json prints it, with what says so. */
+  shapes: z.array(z.strictObject({ size: NonEmpty, shape: z.enum(TILE_SHAPES), proof: NonEmpty })).default([]),
   technical: TechnicalMap.optional(),
   /**
    * The configurations collected.json prints (Street's sheet): the columns shown, by the row key holding each value, and
@@ -589,6 +651,7 @@ export const SiteSidecarSchema = z.strictObject({
    */
   charts: z.array(z.strictObject({ file: NonEmpty, id: Slug, alt: Copy, caption: Copy })).default([]),
   decorProducts: DecorProducts.optional(),
+  pieces: SpecialPieces.optional(),
   /** The lead of a decor line printed without codes, for one decor and for several (default: «Διακοσμητικό», «Διακοσμητικά»). */
   decorLines: z.strictObject({ one: Copy, other: Copy }).optional(),
   products: z

@@ -125,6 +125,96 @@
       "image": 3
     }
   ],
+  "variants": [
+    {
+      "code": "781839",
+      "colours": [
+        "amaranto",
+        "rosato"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781839.webp",
+        "width": 656,
+        "height": 656,
+        "alt": {
+          "el": "Intreccio Amaranto-Rosato, διακοσμητικό",
+          "en": "Intreccio Amaranto-Rosato, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781836",
+      "colours": [
+        "cotone",
+        "mattone"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781836.webp",
+        "width": 656,
+        "height": 656,
+        "alt": {
+          "el": "Intreccio Cotone-Mattone, διακοσμητικό",
+          "en": "Intreccio Cotone-Mattone, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781837",
+      "colours": [
+        "mattone",
+        "cotone"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781837.webp",
+        "width": 656,
+        "height": 656,
+        "alt": {
+          "el": "Intreccio Mattone-Cotone, διακοσμητικό",
+          "en": "Intreccio Mattone-Cotone, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781838",
+      "colours": [
+        "rosato",
+        "amaranto"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781838.webp",
+        "width": 656,
+        "height": 656,
+        "alt": {
+          "el": "Intreccio Rosato-Amaranto, διακοσμητικό",
+          "en": "Intreccio Rosato-Amaranto, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    }
+  ],
+  "installations": [
+    {
+      "image": {
+        "src": "/media/florim/sensiterre/laid-99.jpg",
+        "width": 829,
+        "height": 1106,
+        "alt": {
+          "el": "Παράδειγμα τοποθέτησης του Intreccio: λεπτές λωρίδες σε δύο αποχρώσεις που μοιάζουν πλεγμένες",
+          "en": "The Intreccio pattern laid, an example: slim strips in two shades that look woven"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 99).",
+        "pdfPage": 99
+      }
+    }
+  ],
   "keyFacts": [
     {
       "label": {

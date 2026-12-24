@@ -134,6 +134,18 @@
     "tile",
     "brick"
   ],
+  "shapes": [
+    {
+      "size": "Calacatta Hexagon: 20x23 cm / 8\"x9\"",
+      "shape": "hexagon",
+      "proof": "WOW Design prints the size's model with the word «Hexagon» (collected.json, sizes)."
+    },
+    {
+      "size": "Petra Hexagon: 20x23 cm / 8\"x9\"",
+      "shape": "hexagon",
+      "proof": "WOW Design prints the size's model with the word «Hexagon» (collected.json, sizes)."
+    }
+  ],
   "roles": {},
   "media": {
     "card": {

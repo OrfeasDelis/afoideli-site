@@ -112,6 +112,7 @@ Also uses: `scope` (what is included, sold separately, shown).
 - Florim Glam Luxe, collected 2026-11-14 (scraping/FLORIM/GLAM-LUXE): 12 colours with slab previews, 5 surfaces (two more printed only on decors and trims), 14 size rows of size, thickness and surface with an article code per colour, decors and trims printed with codes (Groove, Harmonic, Step, Skirting Board), a technical table in two sheets (6 mm and 9 mm) with norms, and applications from the catalogue's role captions
 - Mutina Faces & Figures, collected 2026-11-21 (scraping/MUTINA/FACES-FIGURES): eight products (Figure, five figurative elements, Face, Body) whose technical pages print «PRODUCTION», «Nominal Sizes», «THICKNESS» (Body: «9 cm»), «calibers (real size)», «USE» and «category» (UNI EN 14411), the fields added in wave 5
 - Mutina DIN, collected 2026-11-14 (scraping/MUTINA/DIN): 8 colours printed per finish (16 colour-finish swatches), 2 surfaces, 4 sizes with thickness and real size and no article codes, 6 special pieces printed without codes, a technical table of norm, value required and result, rows named only by their norm, and one application phrase
+- The tile picker, decided 2026-12-24 (D-221): each decor's articles with their colours in the printed order and a picture of each, special pieces as decor rows of kind «special» with the maker's line drawing, each room's list of articles, outlines and the two files (scraping/README.md, «What the picker shows»)
 
 Also uses: `formats` (size rows with a code per finish), `technical` (norm table).
 

@@ -10,10 +10,14 @@
 //                                        several records show, or that two collected files hold to the pixel (their
 //                                        decoded pixels as shown and their colour profile: pictureDigest), is written
 //                                        once and every record names that file (scripts/lib/digest/share.ts)
+// With --records it writes the records alone, for a computer that lacks the maker's files (scraping/**/images is not in
+// Git): a picture's size is the written picture's, from generated/media-manifest.json, and a picture the list lacks
+// stops it. It writes and removes no picture. A picture the sidecar names as `stored` is never written nor removed.
 // A rerun writes the same files and removes the pictures and product records of this collection it no longer produces,
 // and a product's picture folder it leaves empty. Nothing else is touched. A picture's rights are the brand file's.
 //
 // Usage: node scripts/digest-collected.ts scraping/<BRAND>/<COLLECTION>   (npm run digest -- scraping/KRONOS/KORE)
+//        node scripts/digest-collected.ts --records scraping/<BRAND>/<COLLECTION>
 //        node scripts/digest-collected.ts --brand scraping/<BRAND>         rewrites content/brands/<brand>.json from the
 //        brand folder's brand.json alone (after the brand file is rewritten); every source must carry its date.
 import { createHash } from "node:crypto";
@@ -22,11 +26,13 @@ import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 import { BrandSchema, CollectionSchema, ProductSchema } from "../lib/content/schemas/records.ts";
+import { MEDIA_MANIFEST_PATH, readMediaManifest, type MediaManifest } from "../lib/content/sources/media-manifest.ts";
 import { brandRecordOf } from "./lib/digest/brand.ts";
 import { digestCollection, type Digest, type FamilyField, type TaxonomyCategory } from "./lib/digest/digest.ts";
 import { MAX_SIDE, type PictureJob } from "./lib/digest/media.ts";
 import { unmeasured, withPixelSizes, type PixelSizes } from "./lib/digest/measure.ts";
 import { relativePaths } from "./lib/digest/paths.ts";
+import { collectionShort, slugify } from "./lib/digest/names.ts";
 import { DigestError, parseBrandSidecar, parseCollected, parseSiteSidecar, type Collected } from "./lib/digest/schemas.ts";
 import { pictureFolders, sharePictures, type PictureDigests } from "./lib/digest/share.ts";
 
@@ -148,9 +154,16 @@ async function writePicture(folder: string, job: PictureJob): Promise<void> {
   await sharp(join(ROOT, folder, job.from)).rotate().resize(resize).webp({ quality: WEBP_QUALITY }).toFile(to);
 }
 
+/** The files the sidecar names as kept in the store (`stored`, a cut-out, an installation): never the digest's to remove. */
+export function storedPaths(value: unknown): readonly string[] {
+  if (Array.isArray(value)) return value.flatMap(storedPaths);
+  if (value === null || typeof value !== "object") return [];
+  return Object.entries(value).flatMap(([key, item]) => (key === "src" && typeof item === "string" ? [item] : storedPaths(item)));
+}
+
 /** The pictures of the folders this digest writes to that it no longer plans. */
-function stalePictures(pictures: readonly PictureJob[], folders: readonly string[]): readonly string[] {
-  const planned = new Set(pictures.map((job) => job.to));
+function stalePictures(pictures: readonly PictureJob[], folders: readonly string[], stored: readonly string[]): readonly string[] {
+  const planned = new Set([...pictures.map((job) => job.to), ...stored]);
   return folders.flatMap((folder) => {
     const path = join(ROOT, "public", folder);
     if (!existsSync(path)) return [];
@@ -166,6 +179,31 @@ function removeEmpty(folders: readonly string[]): void {
     const path = join(ROOT, "public", folder);
     if (existsSync(path) && readdirSync(path).length === 0) rmdirSync(path);
   }
+}
+
+/**
+ * The sizes of the pictures already written for a folder's files, from the picture list: a file's picture has its name,
+ * in the folder of the collection or of one of its products. A name written twice at two sizes is left unmeasured.
+ */
+function writtenSizes(brand: string, slug: string, files: readonly string[], listed: MediaManifest): PixelSizes {
+  const folders = [`/media/${brand}/${collectionShort(brand, slug)}/`, `/media/${brand}/${slug}-`];
+  const entries = listed.files.filter((entry) => folders.some((folder) => entry.path.startsWith(folder)));
+  return Object.fromEntries(
+    files.flatMap((file) => {
+      const name = `/${slugify((file.split("/").pop() ?? file).replace(/\.[^.]+$/, ""))}.webp`;
+      const found = entries.filter((entry) => entry.path.endsWith(name));
+      const [first] = found;
+      if (first?.width == null || first.height == null || found.some((entry) => entry.width !== first.width || entry.height !== first.height)) return [];
+      return [[file, { width: first.width, height: first.height }] as const];
+    }),
+  );
+}
+
+/** Without the maker's files: every picture the records name is one the picture list holds. */
+function checkWritten(folder: string, pictures: readonly PictureJob[], listed: MediaManifest): void {
+  const known = new Set(listed.files.map((entry) => entry.path));
+  const missing = pictures.filter((job) => !known.has(job.to));
+  if (missing.length > 0) throw new DigestError(`${folder}: --records writes no picture, and ${MEDIA_MANIFEST_PATH} lacks ${missing.map((job) => job.to).join(", ")}: run the digest where the maker's files are`);
 }
 
 /** The product records of this collection that the digest no longer produces. */
@@ -201,24 +239,28 @@ export function sidecarNames(files: readonly string[]): readonly string[] {
 }
 
 /** Reads, maps and checks everything before anything is written; then writes, and removes this collection's stale files. */
-export async function digestFolder(argument: string, sidecar = "site.json"): Promise<DigestResult> {
+export async function digestFolder(argument: string, sidecar = "site.json", recordsOnly = false): Promise<DigestResult> {
   const folder = collectionFolder(argument);
   const brandFolder = folder.split("/").slice(0, 2).join("/");
   const parsed = parseCollected(readJson(`${folder}/data/collected.json`), `${folder}/data/collected.json`);
-  const collected = withPixelSizes(parsed, await measureFiles(folder, unmeasured(parsed)));
+  const site = parseSiteSidecar(readJson(`${folder}/data/${sidecar}`), `${folder}/data/${sidecar}`);
+  const brandSidecar = parseBrandSidecar(readJson(`${brandFolder}/brand.json`), `${brandFolder}/brand.json`);
+  const listed = recordsOnly ? await readMediaManifest(join(ROOT, MEDIA_MANIFEST_PATH)) : null;
+  const collected = withPixelSizes(parsed, listed === null ? await measureFiles(folder, unmeasured(parsed)) : writtenSizes(brandSidecar.slug, site.slug, unmeasured(parsed), listed));
   const mapped: Digest = digestCollection({
     folder,
     brandFolder,
     collected,
     sidecar,
-    site: parseSiteSidecar(readJson(`${folder}/data/${sidecar}`), `${folder}/data/${sidecar}`),
-    brand: parseBrandSidecar(readJson(`${brandFolder}/brand.json`), `${brandFolder}/brand.json`),
+    site,
+    brand: brandSidecar,
     taxonomy: taxonomy(),
     families: families(),
     documentTexts: documentTexts(folder, collected),
   });
-  await checkPictures(folder, mapped.pictures);
-  const digest = sharePictures(mapped, await pictureDigests(folder, mapped.pictures), `${folder}/data/collected.json`);
+  if (listed === null) await checkPictures(folder, mapped.pictures);
+  else checkWritten(folder, mapped.pictures, listed);
+  const digest = sharePictures(mapped, listed === null ? await pictureDigests(folder, mapped.pictures) : {}, `${folder}/data/collected.json`);
   const collection = CollectionSchema.parse(digest.collection);
   const brand = BrandSchema.parse(digest.brand);
   const products = digest.products.map((product) => ProductSchema.parse(product));
@@ -226,20 +268,22 @@ export async function digestFolder(argument: string, sidecar = "site.json"): Pro
   const productSlugs = products.map((product) => product.slug);
   const oldProducts = staleProducts(collection.id, productSlugs);
   const mediaFolders = pictureFolders(mapped);
-  const oldPictures = stalePictures(digest.pictures, mediaFolders);
+  const oldPictures = recordsOnly ? [] : stalePictures(digest.pictures, mediaFolders, storedPaths(site));
   for (const path of oldPictures) rmSync(join(ROOT, "public", path));
   for (const slug of oldProducts) {
     rmSync(join(ROOT, "content", "products", `${slug}.json`));
-    rmSync(join(ROOT, "public", "media", brand.slug, slug), { recursive: true, force: true });
+    if (!recordsOnly) rmSync(join(ROOT, "public", "media", brand.slug, slug), { recursive: true, force: true });
   }
-  for (const job of digest.pictures) await writePicture(folder, job);
-  removeEmpty(mediaFolders);
+  if (!recordsOnly) {
+    for (const job of digest.pictures) await writePicture(folder, job);
+    removeEmpty(mediaFolders);
+  }
   const brandFile = `content/brands/${brand.slug}.json`;
   const brandWritten = !existsSync(join(ROOT, brandFile));
   if (brandWritten) writeJson(brandFile, brand);
   writeJson(`content/collections/${collection.slug}.json`, collection);
   for (const product of products) writeJson(`content/products/${product.slug}.json`, product);
-  return { collection: collection.slug, brandWritten, products: products.length, pictures: digest.pictures.length, copies: mapped.pictures.length - digest.pictures.length, removed: [...oldPictures, ...oldProducts] };
+  return { collection: collection.slug, brandWritten, products: products.length, pictures: recordsOnly ? 0 : digest.pictures.length, copies: mapped.pictures.length - digest.pictures.length, removed: [...oldPictures, ...oldProducts] };
 }
 
 /** Rewrites a brand's record from its brand.json alone, checked first; returns the file written. */
@@ -259,7 +303,8 @@ if (process.argv[1] && process.argv[2] === "--brand" && import.meta.url === path
     process.exitCode = 1;
   }
 } else if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const argument = process.argv[2];
+  const recordsOnly = process.argv[2] === "--records";
+  const argument = process.argv[recordsOnly ? 3 : 2];
   if (argument === undefined) {
     console.error("usage: node scripts/digest-collected.ts scraping/<BRAND>/<COLLECTION>   (npm run digest -- scraping/<BRAND>/<COLLECTION>)");
     process.exitCode = 1;
@@ -268,8 +313,8 @@ if (process.argv[1] && process.argv[2] === "--brand" && import.meta.url === path
       const data = join(ROOT, collectionFolder(argument), "data");
       const names = existsSync(data) ? sidecarNames(readdirSync(data)) : ["site.json"];
       for (const name of names.length === 0 ? ["site.json"] : names) {
-        const result = await digestFolder(argument, name);
-        const copies = result.copies === 0 ? "" : ` (${result.copies} ${result.copies === 1 ? "copy" : "copies"} not written: each picture once)`;
+        const result = await digestFolder(argument, name, recordsOnly);
+        const copies = recordsOnly ? " (the records alone)" : result.copies === 0 ? "" : ` (${result.copies} ${result.copies === 1 ? "copy" : "copies"} not written: each picture once)`;
         console.log(`digest ${argument} (${name}): content/collections/${result.collection}.json, ${result.products} products, ${result.pictures} pictures${copies}; brand record ${result.brandWritten ? "written" : "kept"}`);
         if (result.removed.length > 0) console.log(`  removed, no longer produced: ${result.removed.join(", ")}`);
       }

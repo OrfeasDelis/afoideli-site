@@ -403,6 +403,21 @@ export function optionDetails(ctx: Context, mode: OptionsMode, names: readonly s
   return { byName, jobs };
 }
 
+/** The size rows with the outline the sidecar gives a printed size; a size no row prints, or one given twice, is refused. */
+function shaped(ctx: Context, rows: readonly (readonly [string, FormatRow])[]): readonly (readonly [string, FormatRow])[] {
+  const printed = (row: FormatRow): string => nbsp(typeof row.format === "string" ? row.format : row.format.en);
+  const { shapes } = ctx.site;
+  shapes.forEach((entry, at) => {
+    const size = nbsp(entry.size);
+    if (!rows.some(([, row]) => printed(row) === size)) refuse(ctx.files.site, `shapes[${at}].size`, `no size row of the record prints "${entry.size}"`);
+    if (shapes.findIndex((other) => other.size === entry.size) < at) refuse(ctx.files.site, `shapes[${at}].size`, `"${entry.size}" is given twice`);
+  });
+  return rows.map(([key, row]) => {
+    const found = shapes.find((entry) => nbsp(entry.size) === printed(row));
+    return found === undefined ? [key, row] : [key, { ...row, shape: found.shape }];
+  });
+}
+
 export function mapRange(ctx: Context): RangeParts {
   const mode = optionsMode(ctx);
   const printed = printedOptions(ctx, mode);
@@ -414,7 +429,7 @@ export function mapRange(ctx: Context): RangeParts {
   const optionIds = new Map(names.map((name) => [name, slugify(name)]));
   const rc: RowContext = { ctx, mode, optionIds, surfaces };
   const rows = ctx.collected.collection.sizes.flatMap((row, index) => rowsOf(rc, row, index));
-  const formats = rows.reduce<Record<string, readonly FormatRow[]>>((byKey, [key, row]) => ({ ...byKey, [key]: [...(byKey[key] ?? []), row] }), {});
+  const formats = shaped(ctx, rows).reduce<Record<string, readonly FormatRow[]>>((byKey, [key, row]) => ({ ...byKey, [key]: [...(byKey[key] ?? []), row] }), {});
   const byName = ctx.site.coloursBySurface;
   const materials = ctx.site.optionImages.filter((entry) => entry.surfaces.length > 0);
   const material = materials.reduce<Record<string, Record<string, { readonly src: string; readonly swatch: string }>>>((byOption, entry) => {

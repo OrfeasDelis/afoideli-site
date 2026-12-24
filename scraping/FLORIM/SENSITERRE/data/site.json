@@ -370,6 +370,13 @@
     "tile",
     "slab"
   ],
+  "shapes": [
+    {
+      "size": "Esagono 22x20 cm",
+      "shape": "hexagon",
+      "proof": "Florim prints the size with the word «Esagono», Italian for hexagon (collected.json, sizes)."
+    }
+  ],
   "media": {
     "card": {
       "file": "images/gallery-13.jpg",
@@ -411,8 +418,415 @@
             "code": "781828"
           }
         ]
+      },
+      "pdfPage": 65,
+      "credit": "Vanni Borghi"
+    },
+    "gallery": [
+      {
+        "file": "images/gallery-10.jpg",
+        "alt": {
+          "el": "Λουτρό με στρογγυλό καθρέφτη και μπεζ νιπτήρα πάνω σε ξύλινο έπιπλο, σκούρο δάπεδο SensiTerre Carbone και καμπύλο τοίχο με λεπτά σκούρα πλακίδια Carbone",
+          "en": "A bathroom with a round mirror and a beige basin on a wooden cabinet, a dark floor in SensiTerre Carbone and a curved wall of slim dark Carbone tiles"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Carbone 120x120 cm - Matte",
+              "code": "781535"
+            },
+            {
+              "printed": "Sabbia 60x120 cm - Matte",
+              "code": "781484"
+            },
+            {
+              "printed": "Listel Carbone - Matte",
+              "code": "781831"
+            }
+          ]
+        },
+        "pdfPage": 72,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-10-840.webp",
+          "width": 560,
+          "height": 840
+        }
+      },
+      {
+        "file": "images/gallery-02.jpg",
+        "alt": {
+          "el": "Λευκό χολ με μεγάλο ζωγραφικό πίνακα, ξύλινη πολυθρόνα και εντοιχισμένη βιβλιοθήκη, με δάπεδο SensiTerre Rosato 120x120 cm Matte",
+          "en": "A white hall with a large painting, a wooden armchair and a built-in bookcase, the floor in SensiTerre Rosato 120x120 cm Matte"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Rosato 120x120 cm - Matte",
+              "code": "781532"
+            }
+          ]
+        },
+        "pdfPage": 68,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-02-840.webp",
+          "width": 840,
+          "height": 840
+        }
+      },
+      {
+        "file": "images/gallery-07.jpg",
+        "alt": {
+          "el": "Υπνοδωμάτιο με χαμηλό χτιστό κρεβάτι, τοίχο με πλεκτό μοτίβο Intreccio Rosato-Amaranto και δάπεδο SensiTerre Sabbia 120x120 cm Matte",
+          "en": "A bedroom with a low built-in bed, a wall in the woven Intreccio Rosato-Amaranto pattern and a floor in SensiTerre Sabbia 120x120 cm Matte"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Sabbia 120x120 cm - Matte",
+              "code": "781531"
+            },
+            {
+              "printed": "Intreccio Rosato-Amaranto - Matte",
+              "code": "781838"
+            },
+            {
+              "printed": "Listel Rosato - Matte",
+              "code": "781828"
+            }
+          ]
+        },
+        "pdfPage": 73,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-07-840.webp",
+          "width": 840,
+          "height": 560
+        }
+      },
+      {
+        "file": "images/gallery-37.jpg",
+        "alt": {
+          "el": "Σπίτι με επίχρισμα στο χρώμα της γης, σκεπαστή βεράντα με τραπέζι και καρέκλες, ελιά σε μεγάλη γλάστρα και αυλή με βότσαλο",
+          "en": "An earth-coloured rendered house with a covered terrace, a table and chairs, an olive tree in a large planter and a gravel court"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Sabbia 120x120 cm - Grip"
+            },
+            {
+              "printed": "Sabbia Cannettato 60x120 cm - Canneté",
+              "code": "781495"
+            }
+          ]
+        },
+        "pdfPage": 15,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-37-840.webp",
+          "width": 840,
+          "height": 560
+        }
+      },
+      {
+        "file": "images/gallery-24.jpg",
+        "alt": {
+          "el": "Κουζίνα με μεγάλη νησίδα, ξύλινα σκαμπό, δύο πλεκτά φωτιστικά και ξύλινα ντουλάπια, σε αποχρώσεις Sabbia και Carbone της SensiTerre",
+          "en": "A kitchen with a large island, wooden stools, two woven pendant lamps and timber cabinets, in SensiTerre's Sabbia and Carbone shades"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Tavella Sabbia 15x30 cm - Matte",
+              "code": "781853"
+            },
+            {
+              "printed": "Sabbia Grana 120x240 cm - Matte",
+              "code": "782423"
+            },
+            {
+              "printed": "Listel Carbone - Matte",
+              "code": "781831"
+            }
+          ]
+        },
+        "pdfPage": 45,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-24-840.webp",
+          "width": 840,
+          "height": 560
+        }
+      },
+      {
+        "file": "images/gallery-12.jpg",
+        "alt": {
+          "el": "Δύο ξύλινες πολυθρόνες με ψάθα και ένα μικρό στρογγυλό τραπέζι, από ψηλά, σε δάπεδο SensiTerre Sabbia 120x120 cm Matte με σκιές από φύλλα",
+          "en": "Two wooden chairs with cane seats and a small round table, seen from above, on a floor in SensiTerre Sabbia 120x120 cm Matte under leaf shadows"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Sabbia 120x120 cm - Matte",
+              "code": "781531"
+            }
+          ]
+        },
+        "pdfPage": 59,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-12-840.webp",
+          "width": 840,
+          "height": 560
+        }
+      },
+      {
+        "file": "images/gallery-51.jpg",
+        "alt": {
+          "el": "Κήπος με σκαλοπάτια SensiTerre Mattone ανάμεσα σε ξερολιθιά, δεντρολίβανο και βότσαλο, δίπλα σε σπίτι με επίχρισμα στο χρώμα της γης",
+          "en": "A garden with steps in SensiTerre Mattone between a dry-stone wall, rosemary and gravel, beside an earth-coloured rendered house"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Mattone 120x120 cm - Grip"
+            }
+          ]
+        },
+        "pdfPage": 17,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-51-840.webp",
+          "width": 560,
+          "height": 840
+        }
+      },
+      {
+        "file": "images/gallery-17.jpg",
+        "alt": {
+          "el": "Καθιστικό με ξύλινα δοκάρια, μεγάλο γωνιακό καναπέ με μαξιλάρια, ψάθινο χαλί και δάπεδο SensiTerre Cotone Grana 120x120 cm Matte",
+          "en": "A living room with timber beams, a large corner sofa with cushions, a woven rug and a floor in SensiTerre Cotone Grana 120x120 cm Matte"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Cotone Grana 120x120 cm - Matte",
+              "code": "782416"
+            }
+          ]
+        },
+        "pdfPage": 41,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-17-840.webp",
+          "width": 840,
+          "height": 560
+        }
+      },
+      {
+        "file": "images/gallery-16.jpg",
+        "alt": {
+          "el": "Χώρος συσκέψεων με οροφή από εμφανές σκυρόδεμα, σκούρο τραπέζι, τοίχο με το μοτίβο Cubo Rosato-Amaranto-Carbone και δάπεδο Spina Carbone σε ψαροκόκαλο",
+          "en": "A meeting room with an exposed concrete ceiling, a dark table, a wall in the Cubo Rosato-Amaranto-Carbone pattern and a herringbone floor in Spina Carbone"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Cubo Rosato-Amaranto-Carbone - Matte",
+              "code": "781841"
+            },
+            {
+              "printed": "Spina Carbone - Matte",
+              "code": "781827"
+            }
+          ]
+        },
+        "pdfPage": 69,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-16-840.webp",
+          "width": 560,
+          "height": 840
+        }
+      },
+      {
+        "file": "images/gallery-33.jpg",
+        "alt": {
+          "el": "Χαμηλή ψάθινη πολυθρόνα και ψηλός κάκτος σε πήλινη γλάστρα μπροστά σε τοίχο με κάθετες ραβδώσεις SensiTerre Sabbia Cannettato",
+          "en": "A low woven chair and a tall cactus in a clay pot before a vertically ribbed wall in SensiTerre Sabbia Cannettato"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Sabbia 120x120 cm - Grip"
+            },
+            {
+              "printed": "Sabbia Cannettato 60x120 cm - Canneté",
+              "code": "781495"
+            }
+          ]
+        },
+        "pdfPage": 27,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-33-840.webp",
+          "width": 560,
+          "height": 840
+        }
+      },
+      {
+        "file": "images/gallery-05.jpg",
+        "alt": {
+          "el": "Κήπος με φαρδιά μπεζ σκαλοπάτια πάνω από μια μικρή λίμνη με κοκκινωπά τοιχώματα, ανάμεσα σε πυκνά δέντρα και θάμνους",
+          "en": "A garden with wide beige steps over a small pool with reddish walls, among dense trees and shrubs"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Rosato 120x120 cm - Grip"
+            },
+            {
+              "printed": "Amaranto 120x120 cm - Grip",
+              "code": "781540"
+            },
+            {
+              "printed": "Listel Amaranto - Matte",
+              "code": "781830"
+            }
+          ]
+        },
+        "pdfPage": 57,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-05-840.webp",
+          "width": 560,
+          "height": 840
+        }
+      },
+      {
+        "file": "images/gallery-47.jpg",
+        "alt": {
+          "el": "Φραγκοσυκιά πάνω σε βότσαλο, μπροστά σε τοίχο με λεπτές κάθετες ραβδώσεις SensiTerre Mattone Cannettato",
+          "en": "A prickly pear on gravel before a wall with fine vertical ribs in SensiTerre Mattone Cannettato"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Mattone Cannettato 60x120 cm - Canneté",
+              "code": "781496"
+            }
+          ]
+        },
+        "pdfPage": 32,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-47-840.webp",
+          "width": 560,
+          "height": 840
+        }
+      },
+      {
+        "file": "images/gallery-48.jpg",
+        "alt": {
+          "el": "Κοντινή άποψη τοίχου SensiTerre Mattone Rigatino με τέσσερις κρεμάστρες από πέτρα και ένα ριγέ διακοσμητικό που κρέμεται από τη μία",
+          "en": "A close view of a wall in SensiTerre Mattone Rigatino with four stone pegs and a striped ornament hanging from one of them"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Mattone Rigatino 60x120 cm - Matte",
+              "code": "781498"
+            }
+          ]
+        },
+        "pdfPage": 31,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-48-840.webp",
+          "width": 560,
+          "height": 840
+        }
+      },
+      {
+        "file": "images/gallery-50.jpg",
+        "alt": {
+          "el": "Γωνιά ανάγνωσης με δερμάτινη πολυθρόνα, στοίβες βιβλίων, ψάθινο χαλί και χάρτινο φωτιστικό δαπέδου, με δάπεδο SensiTerre Cotone 60x60 cm Matte",
+          "en": "A reading corner with a leather sling chair, stacks of books, a woven rug and a paper floor lamp, the floor in SensiTerre Cotone 60x60 cm Matte"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Cotone 60x60 cm - Matte",
+              "code": "781499"
+            }
+          ]
+        },
+        "pdfPage": 49,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-50-840.webp",
+          "width": 840,
+          "height": 560
+        }
+      },
+      {
+        "file": "images/gallery-34.jpg",
+        "alt": {
+          "el": "Δύο κάκτοι σε γλάστρες μπροστά σε εξωτερικό τοίχο με το μοτίβο Tappeto Mattone-Cotone, κεραμιδί πλακίδια μέσα σε ανοιχτόχρωμο πλέγμα",
+          "en": "Two potted cacti before an outdoor wall in the Tappeto Mattone-Cotone pattern, terracotta tiles in a pale grid"
+        },
+        "caption": "none",
+        "credit": "Vanni Borghi",
+        "pictured": {
+          "proof": "Florim's collection page data lists, for each gallery photograph, the products it shows, each by its article's title (collected.json, images[].shown). A row has the code only where exactly one article is titled so; «120x120 cm - Grip» is the title of a 9 mm and a 20 mm article, so its row has none. Checked by the digest against collected.json's articles. The page is that of the catalogue Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, seen rendered.",
+          "rows": [
+            {
+              "printed": "Sabbia 120x120 cm - Grip"
+            },
+            {
+              "printed": "Tappeto Mattone-Cotone - Matte",
+              "code": "781833"
+            }
+          ]
+        },
+        "pdfPage": 13,
+        "stored": {
+          "src": "/media/florim/sensiterre/gallery-34-840.webp",
+          "width": 560,
+          "height": 840
+        }
       }
-    }
+    ]
   },
   "downloads": [
     {
@@ -420,14 +834,27 @@
       "label": {
         "el": "Κατάλογος SensiTerre",
         "en": "SensiTerre catalogue"
-      }
+      },
+      "slot": "catalogue",
+      "languages": [
+        "it",
+        "en",
+        "fr",
+        "de",
+        "es"
+      ],
+      "version": "06/2026"
     },
     {
       "document": "documents/SENSITERRE-Technical-Features.pdf",
       "label": {
         "el": "Τεχνικά χαρακτηριστικά SensiTerre (αγγλικά)",
         "en": "SensiTerre technical features (English)"
-      }
+      },
+      "slot": "technical",
+      "languages": [
+        "en"
+      ]
     }
   ],
   "technical": {
@@ -667,7 +1094,406 @@
       "Step": "Every Step row prints the same drawing (gradino.png): it shows the piece's shape, not its colour, so no finish is tied to it.",
       "Skirting Board": "Every Skirting Board row prints the same drawing (battiscopa.png): it shows the piece's shape, not its colour, so no finish is tied to it.",
       "L-Shaped Element": "Every L-Shaped Element row prints the same drawing (elemento-elle.png): it shows the piece's shape, not its colour, so no finish is tied to it."
+    },
+    "untied": [
+      {
+        "code": "787178",
+        "image": "images/787178_02_carbone.jpg",
+        "note": "The page's Onda 5 Amaranto card (787178) prints 787178_02_carbone.jpg, which, seen, shows flat bricks in Carbone: the Amaranto finish shows no photograph. Its cut-out is the small sample of the catalogue's page (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 92) until Florim gives a photograph of this article."
+      }
+    ],
+    "cutouts": {
+      "made": "The picture is a cut-out made from the maker's photograph of this article.",
+      "pictures": {
+        "781840": {
+          "src": "/media/florim/sensiterre/cutout-781840.webp",
+          "width": 1008,
+          "height": 806
+        },
+        "781841": {
+          "src": "/media/florim/sensiterre/cutout-781841.webp",
+          "width": 1008,
+          "height": 806
+        },
+        "781839": {
+          "src": "/media/florim/sensiterre/cutout-781839.webp",
+          "width": 656,
+          "height": 656
+        },
+        "781836": {
+          "src": "/media/florim/sensiterre/cutout-781836.webp",
+          "width": 656,
+          "height": 656
+        },
+        "781837": {
+          "src": "/media/florim/sensiterre/cutout-781837.webp",
+          "width": 656,
+          "height": 656
+        },
+        "781838": {
+          "src": "/media/florim/sensiterre/cutout-781838.webp",
+          "width": 656,
+          "height": 656
+        },
+        "781830": {
+          "src": "/media/florim/sensiterre/cutout-781830.webp",
+          "width": 656,
+          "height": 656
+        },
+        "781831": {
+          "src": "/media/florim/sensiterre/cutout-781831.webp",
+          "width": 656,
+          "height": 656
+        },
+        "781829": {
+          "src": "/media/florim/sensiterre/cutout-781829.webp",
+          "width": 656,
+          "height": 656
+        },
+        "781828": {
+          "src": "/media/florim/sensiterre/cutout-781828.webp",
+          "width": 656,
+          "height": 656
+        },
+        "787178": {
+          "src": "/media/florim/sensiterre/cutout-787178.webp",
+          "width": 86,
+          "height": 348,
+          "made": "The picture is a small sample cut from the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 92).",
+          "limited": {
+            "el": "Ο κατάλογος του εργοστασίου δείχνει αυτό το κομμάτι μόνο σε μικρό δείγμα, γι' αυτό η εικόνα δεν μεγεθύνεται.",
+            "en": "The maker's catalogue shows this piece only as a small sample, so the picture is not enlarged."
+          },
+          "pdfPage": 92
+        },
+        "787179": {
+          "src": "/media/florim/sensiterre/cutout-787179.webp",
+          "width": 295,
+          "height": 1200
+        },
+        "787174": {
+          "src": "/media/florim/sensiterre/cutout-787174.webp",
+          "width": 194,
+          "height": 788
+        },
+        "787177": {
+          "src": "/media/florim/sensiterre/cutout-787177.webp",
+          "width": 194,
+          "height": 788
+        },
+        "787176": {
+          "src": "/media/florim/sensiterre/cutout-787176.webp",
+          "width": 295,
+          "height": 1200
+        },
+        "787175": {
+          "src": "/media/florim/sensiterre/cutout-787175.webp",
+          "width": 295,
+          "height": 1200
+        },
+        "787184": {
+          "src": "/media/florim/sensiterre/cutout-787184.webp",
+          "width": 194,
+          "height": 788
+        },
+        "787185": {
+          "src": "/media/florim/sensiterre/cutout-787185.webp",
+          "width": 194,
+          "height": 788
+        },
+        "787180": {
+          "src": "/media/florim/sensiterre/cutout-787180.webp",
+          "width": 194,
+          "height": 788
+        },
+        "787183": {
+          "src": "/media/florim/sensiterre/cutout-787183.webp",
+          "width": 295,
+          "height": 1200
+        },
+        "787182": {
+          "src": "/media/florim/sensiterre/cutout-787182.webp",
+          "width": 295,
+          "height": 1200
+        },
+        "787181": {
+          "src": "/media/florim/sensiterre/cutout-787181.webp",
+          "width": 295,
+          "height": 1200
+        },
+        "781826": {
+          "src": "/media/florim/sensiterre/cutout-781826.webp",
+          "width": 510,
+          "height": 973
+        },
+        "781827": {
+          "src": "/media/florim/sensiterre/cutout-781827.webp",
+          "width": 510,
+          "height": 973
+        },
+        "781825": {
+          "src": "/media/florim/sensiterre/cutout-781825.webp",
+          "width": 510,
+          "height": 973
+        },
+        "781824": {
+          "src": "/media/florim/sensiterre/cutout-781824.webp",
+          "width": 510,
+          "height": 973
+        },
+        "781835": {
+          "src": "/media/florim/sensiterre/cutout-781835.webp",
+          "width": 1600,
+          "height": 951
+        },
+        "781832": {
+          "src": "/media/florim/sensiterre/cutout-781832.webp",
+          "width": 1600,
+          "height": 951
+        },
+        "781833": {
+          "src": "/media/florim/sensiterre/cutout-781833.webp",
+          "width": 1600,
+          "height": 951
+        },
+        "781834": {
+          "src": "/media/florim/sensiterre/cutout-781834.webp",
+          "width": 1600,
+          "height": 951
+        },
+        "781818": {
+          "src": "/media/florim/sensiterre/cutout-781818.webp",
+          "width": 936,
+          "height": 1123
+        },
+        "781822": {
+          "src": "/media/florim/sensiterre/cutout-781822.webp",
+          "width": 936,
+          "height": 1123
+        },
+        "781819": {
+          "src": "/media/florim/sensiterre/cutout-781819.webp",
+          "width": 936,
+          "height": 1123
+        },
+        "781823": {
+          "src": "/media/florim/sensiterre/cutout-781823.webp",
+          "width": 936,
+          "height": 1123
+        },
+        "781816": {
+          "src": "/media/florim/sensiterre/cutout-781816.webp",
+          "width": 936,
+          "height": 1123
+        },
+        "781820": {
+          "src": "/media/florim/sensiterre/cutout-781820.webp",
+          "width": 936,
+          "height": 1123
+        },
+        "781817": {
+          "src": "/media/florim/sensiterre/cutout-781817.webp",
+          "width": 936,
+          "height": 1123
+        },
+        "781821": {
+          "src": "/media/florim/sensiterre/cutout-781821.webp",
+          "width": 64,
+          "height": 77,
+          "made": "The picture is a small sample cut from the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 108).",
+          "limited": {
+            "el": "Ο κατάλογος του εργοστασίου δείχνει αυτό το κομμάτι μόνο σε μικρό δείγμα, γι' αυτό η εικόνα δεν μεγεθύνεται.",
+            "en": "The maker's catalogue shows this piece only as a small sample, so the picture is not enlarged."
+          },
+          "pdfPage": 108
+        }
+      }
+    },
+    "installations": {
+      "Cubo": [
+        {
+          "src": "/media/florim/sensiterre/laid-105.jpg",
+          "width": 829,
+          "height": 1106,
+          "made": "The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 105).",
+          "alt": {
+            "el": "Παράδειγμα τοποθέτησης του Cubo: ρόμβοι σε τρεις αποχρώσεις που σχηματίζουν κύβους",
+            "en": "The Cubo pattern laid, an example: diamonds in three shades that form cubes"
+          },
+          "pdfPage": 105
+        }
+      ],
+      "Intreccio": [
+        {
+          "src": "/media/florim/sensiterre/laid-99.jpg",
+          "width": 829,
+          "height": 1106,
+          "made": "The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 99).",
+          "alt": {
+            "el": "Παράδειγμα τοποθέτησης του Intreccio: λεπτές λωρίδες σε δύο αποχρώσεις που μοιάζουν πλεγμένες",
+            "en": "The Intreccio pattern laid, an example: slim strips in two shades that look woven"
+          },
+          "pdfPage": 99
+        }
+      ],
+      "Modulo listello": [
+        {
+          "src": "/media/florim/sensiterre/laid-97.jpg",
+          "width": 829,
+          "height": 1106,
+          "made": "The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 97).",
+          "alt": {
+            "el": "Παράδειγμα τοποθέτησης του Modulo listello: λεπτές λωρίδες σε μία απόχρωση, σε ίσιες σειρές",
+            "en": "The Modulo listello pattern laid, an example: slim strips in one shade, in straight rows"
+          },
+          "pdfPage": 97
+        }
+      ],
+      "Onda 5": [
+        {
+          "src": "/media/florim/sensiterre/laid-93.jpg",
+          "width": 831,
+          "height": 1106,
+          "made": "The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 93).",
+          "alt": {
+            "el": "Παράδειγμα τοποθέτησης σε λουτρό: τοίχος ντους με σκούρα ανάγλυφα πλακίδια Onda, στρογγυλός καθρέφτης και σκούρος πάγκος νιπτήρα",
+            "en": "An example laid in a bathroom: a shower wall in dark relief Onda tiles, a round mirror and a dark washbasin counter"
+          },
+          "pdfPage": 93
+        }
+      ],
+      "Onda 7": [
+        {
+          "src": "/media/florim/sensiterre/laid-93.jpg",
+          "width": 831,
+          "height": 1106,
+          "made": "The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 93).",
+          "alt": {
+            "el": "Παράδειγμα τοποθέτησης σε λουτρό: τοίχος ντους με σκούρα ανάγλυφα πλακίδια Onda, στρογγυλός καθρέφτης και σκούρος πάγκος νιπτήρα",
+            "en": "An example laid in a bathroom: a shower wall in dark relief Onda tiles, a round mirror and a dark washbasin counter"
+          },
+          "pdfPage": 93
+        }
+      ],
+      "Spina": [
+        {
+          "src": "/media/florim/sensiterre/laid-101.jpg",
+          "width": 829,
+          "height": 1106,
+          "made": "The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 101).",
+          "alt": {
+            "el": "Παράδειγμα τοποθέτησης του Spina: λεπτές λωρίδες σε μία απόχρωση, σε ψαροκόκαλο",
+            "en": "The Spina pattern laid, an example: slim strips in one shade, in a herringbone"
+          },
+          "pdfPage": 101
+        }
+      ],
+      "Tappeto": [
+        {
+          "src": "/media/florim/sensiterre/laid-103.jpg",
+          "width": 829,
+          "height": 1106,
+          "made": "The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 103).",
+          "alt": {
+            "el": "Παράδειγμα τοποθέτησης του Tappeto: ανοιχτόχρωμα πλακίδια μέσα σε πλέγμα από κεραμιδί λωρίδες",
+            "en": "The Tappeto pattern laid, an example: pale tiles in a grid of terracotta strips"
+          },
+          "pdfPage": 103
+        }
+      ],
+      "Tavella e listello": [
+        {
+          "src": "/media/florim/sensiterre/laid-107.jpg",
+          "width": 829,
+          "height": 1106,
+          "made": "The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 107).",
+          "alt": {
+            "el": "Παράδειγμα τοποθέτησης του Tavella e listello σε Matte: πλακίδια και στενές λωρίδες σε μία απόχρωση",
+            "en": "The Tavella e listello pattern laid in Matte, an example: tiles and narrow strips in one shade"
+          },
+          "pdfPage": 107,
+          "finish": "Matte"
+        },
+        {
+          "src": "/media/florim/sensiterre/laid-109.jpg",
+          "width": 829,
+          "height": 1106,
+          "made": "The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 109).",
+          "alt": {
+            "el": "Παράδειγμα τοποθέτησης του Tavella e listello σε Mix: σκούρα λεία πλακίδια με στενές κοκκώδεις λωρίδες",
+            "en": "The Tavella e listello pattern laid in Mix, an example: dark smooth tiles with narrow grainy strips"
+          },
+          "pdfPage": 109,
+          "finish": "Mix"
+        }
+      ]
     }
+  },
+  "pieces": {
+    "by": "family",
+    "proof": "Florim's collection page lists the three families as special pieces (collected.json, decors of kind «special»), 12 articles each, every row of a family printed with the same line drawing of the piece.",
+    "families": [
+      {
+        "family": "Skirting Board",
+        "id": "skirting-board",
+        "name": {
+          "el": "Σοβατεπί",
+          "en": "Skirting board"
+        },
+        "drawing": {
+          "file": "images/battiscopa.png",
+          "alt": {
+            "el": "Σχέδιο του σοβατεπιού, λεπτό και μακρύ, με στρογγυλεμένη επάνω ακμή",
+            "en": "Line drawing of the skirting board, slim and long, with a rounded top edge"
+          },
+          "stored": {
+            "src": "/media/florim/florim-sensiterre-skirting-board/battiscopa.webp",
+            "width": 399,
+            "height": 272
+          }
+        }
+      },
+      {
+        "family": "Step",
+        "id": "step",
+        "name": {
+          "el": "Σκαλοπάτι",
+          "en": "Step"
+        },
+        "drawing": {
+          "file": "images/gradino.png",
+          "alt": {
+            "el": "Σχέδιο του σκαλοπατιού με την μπροστινή ακμή γυρισμένη προς τα κάτω και πίσω",
+            "en": "Line drawing of the step, its front edge turned down and back under"
+          },
+          "stored": {
+            "src": "/media/florim/florim-sensiterre-step/gradino.webp",
+            "width": 570,
+            "height": 148
+          }
+        }
+      },
+      {
+        "family": "L-Shaped Element",
+        "id": "l-shaped-element",
+        "name": {
+          "el": "Γωνιακό τεμάχιο L",
+          "en": "L-shaped piece"
+        },
+        "drawing": {
+          "file": "images/elemento-elle.png",
+          "alt": {
+            "el": "Σχέδιο του γωνιακού τεμαχίου L, μια επίπεδη επιφάνεια με μπροστινή όψη προς τα κάτω",
+            "en": "Line drawing of the L-shaped piece, a flat top with a front face turned down"
+          },
+          "stored": {
+            "src": "/media/florim/florim-sensiterre-l-shaped-element/elemento-elle.webp",
+            "width": 569,
+            "height": 212
+          }
+        }
+      }
+    ]
   },
   "withheld": [
     {
@@ -716,7 +1542,7 @@
     "info"
   ],
   "unknown": [
-    "A photograph names a product only where Florim's list for that photograph names it (Sabbia 120x120 cm Matte for the card and the opening photograph).",
+    "A photograph names a product only where Florim's list for that photograph names it (as Sabbia 120x120 cm Matte for the card and the opening photograph).",
     "The technical table was checked on the rendered sheet (SENSITERRE-Technical-Features.pdf, pages 1 to 4): each page prints its thickness (6, 8,5, 9 and 20 mm). A cell is empty where its page prints no such row: on the 6 mm page resistance to high concentrations of acids and alkali and the pendulum test; on the 8,5 mm page deep abrasion, dynamic friction, the ramp tests and the pendulum test (the owner's answer of 2026-11-23: blank cells are shown empty). The 9 mm page prints its results under three surfaces, MATTE, CANNETÉ and GRIP, so the table gives 9 mm one column per surface (the same answer): a value the page prints once across the three stands in each, and CANNETÉ's friction, ramp and pendulum cells read «-», as printed. The 20 mm page's deep abrasion, printed «Average value 140 N/mm3», a unit the 6 mm and 9 mm pages print as mm3, is not shown and stays unknown: it is a question for Florim, by the same answer, and the record is not published until it is settled. Not shown either: the 8,5 mm page's surface abrasion, printed per colour.",
     "The page prints four awards; the record does not list them.",
     "The collection sits under Florim's Creative Design line, which the page prints; the record names the brand only.",
@@ -724,6 +1550,7 @@
   ],
   "notes": [
     "Built by /tmp/r17/build/st.py in round 17 (waves 2 and 3; the photographs and the technical sheet were seen in wave 3): option images, decor images and the technical rows checked against collected.json.",
-    "Round 17, wave 9 (the owner's answer on Florim's 15 cells): the 9 mm page has one column per surface; collected.json lists the three columns a value printed across them stands under, and each 9 mm column also takes the rows of no column (the empty value «» among its rows: the joint line, printed under the table). The eight cells a page prints no row for are blanks; the 20 mm deep abrasion stays left out, a question for Florim."
+    "Round 17, wave 9 (the owner's answer on Florim's 15 cells): the 9 mm page has one column per surface; collected.json lists the three columns a value printed across them stands under, and each 9 mm column also takes the rows of no column (the empty value «» among its rows: the joint line, printed under the table). The eight cells a page prints no row for are blanks; the 20 mm deep abrasion stays left out, a question for Florim.",
+    "2026-12-24 (D-221): the further rooms, the decors' cut-outs and laid examples, the special pieces, the hexagon and the two files' places. The rooms are 840 px copies under names ending in -840: take a photograph's «stored» away and run the digest where the maker's files are, and the 1600 px picture is written under its own name."
   ]
 }

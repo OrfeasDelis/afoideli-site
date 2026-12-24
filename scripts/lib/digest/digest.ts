@@ -16,6 +16,7 @@ import { checkUnnamed, leftOutProducts, withoutLeftOut } from "./left-out-produc
 import { mapGrades, withSettings } from "./grades.ts";
 import { mapMedia, uniqueJobs, type PictureJob } from "./media.ts";
 import { relativePaths } from "./paths.ts";
+import { mapPieces } from "./pieces.ts";
 import { mapProducts, productSlug, requestDownload } from "./products.ts";
 import { mapShading } from "./shading.ts";
 import { checkOptionNames, decorFacts, mapApplications, mapRange, optionNamesNote, printedFinishesDocument, sizeFact } from "./range.ts";
@@ -200,9 +201,22 @@ function downloads(ctx: Context): SiteCollection["downloads"] {
   return ctx.site.downloads.map((entry, index) => {
     const document = ctx.collected.collection.documents.find((candidate) => candidate.file === entry.document);
     if (document === undefined) refuse(ctx.files.site, `downloads[${index}].document`, `"${entry.document}" is not a document of collected.json`);
-    return requestDownload(ctx, document, entry.label, `collection.documents`);
+    const { slot, languages, version, versionFrom } = entry;
+    if (slot !== undefined && ctx.site.downloads.findIndex((other) => other.slot === slot) < index) refuse(ctx.files.site, `downloads[${index}].slot`, `"${slot}" already holds a file: one file in each place`);
+    if (version !== undefined && versionFrom === undefined && ![document.file ?? "", document.title].some((text) => figures(text).includes(figures(version)))) {
+      refuse(ctx.files.site, `downloads[${index}].version`, `"${version}" is printed neither in the document's file name nor in its title; say where it is printed (versionFrom)`);
+    }
+    return {
+      ...requestDownload(ctx, document, entry.label, `collection.documents`),
+      languages: [...languages],
+      ...(slot === undefined ? {} : { slot }),
+      ...(version === undefined ? {} : { version }),
+    };
   });
 }
+
+/** A text with every run of marks and spaces as one hyphen, so that «06/2026» is read in «Aggiornamento_06_2026_». */
+const figures = (text: string): string => `-${text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "")}-`;
 
 /** The collected products the sidecar selects, when it selects (one collected file, several collections); all of them otherwise. */
 function selected(input: DigestInput, collected: DigestInput["collected"]): DigestInput["collected"] {
@@ -388,6 +402,8 @@ export function digestCollection(input: DigestInput): Digest {
   const grades = mapGrades(ctx);
   const settings = withSettings(ctx, charts.colours);
   const decors = decorFacts(ctx);
+  // A special piece is left out of the products and the facts (D-125); the record of its collection holds it (D-221).
+  const pieces = mapPieces(source, range.colours);
   const applications = mapApplications(ctx);
   const technical = mapTechnical(ctx);
   const configurations = mapConfigurations(ctx);
@@ -465,10 +481,11 @@ export function digestCollection(input: DigestInput): Digest {
     ...(codes === undefined ? {} : { codes }),
     ...(charts.charts === undefined ? {} : { charts: [...charts.charts] }),
     ...shading,
+    ...(pieces.pieces === undefined ? {} : { pieces: [...pieces.pieces] }),
     downloads: downloads(ctx),
     enquiry: { types: [...site.enquiry] },
   };
-  const digest: Digest = { collection, brand: brandRecord(ctx), products: allProducts, pictures: uniqueJobs(ctx, [...media.jobs, ...range.jobs, ...charts.jobs, ...grades.jobs, ...settings.jobs, ...products.jobs, ...decorProducts.jobs]) };
+  const digest: Digest = { collection, brand: brandRecord(ctx), products: allProducts, pictures: uniqueJobs(ctx, [...media.jobs, ...range.jobs, ...charts.jobs, ...grades.jobs, ...settings.jobs, ...pieces.jobs, ...products.jobs, ...decorProducts.jobs]) };
   checkUnnamed(ctx.files.site, left, digest);
   return digest;
 }

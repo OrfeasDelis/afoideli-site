@@ -101,6 +101,62 @@
       "image": 1
     }
   ],
+  "variants": [
+    {
+      "code": "781840",
+      "colours": [
+        "cotone",
+        "rosato",
+        "mattone"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781840.webp",
+        "width": 1008,
+        "height": 806,
+        "alt": {
+          "el": "Cubo Cotone-Rosato-Mattone, διακοσμητικό",
+          "en": "Cubo Cotone-Rosato-Mattone, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781841",
+      "colours": [
+        "rosato",
+        "amaranto",
+        "carbone"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781841.webp",
+        "width": 1008,
+        "height": 806,
+        "alt": {
+          "el": "Cubo Rosato-Amaranto-Carbone, διακοσμητικό",
+          "en": "Cubo Rosato-Amaranto-Carbone, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    }
+  ],
+  "installations": [
+    {
+      "image": {
+        "src": "/media/florim/sensiterre/laid-105.jpg",
+        "width": 829,
+        "height": 1106,
+        "alt": {
+          "el": "Παράδειγμα τοποθέτησης του Cubo: ρόμβοι σε τρεις αποχρώσεις που σχηματίζουν κύβους",
+          "en": "The Cubo pattern laid, an example: diamonds in three shades that form cubes"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 105).",
+        "pdfPage": 105
+      }
+    }
+  ],
   "keyFacts": [
     {
       "label": {
