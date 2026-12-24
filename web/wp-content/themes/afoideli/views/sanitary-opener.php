@@ -26,7 +26,7 @@ $afoideli_sw_image  = static function ( $slide, $mode ) {
 };
 $afoideli_sw_link   = static function ( $slide, $mode, $hidden ) use ( $afoideli_sw_image ) {
 	return '<a class="slide" href="' . esc_url( afoideli_url( $slide['path'] ) ) . '" data-hero="' . esc_attr( $slide['id'] ) . '"' . ( ! empty( $slide['holds'] ) && $hidden ? ' data-holds="' . esc_attr( wp_json_encode( $slide['holds'] ) ) . '"' : '' ) . ( $hidden ? ' hidden' : '' ) . '>' . $afoideli_sw_image( $slide, $mode )
-		. '<span class="credit"><span>' . esc_html( $slide['name'] ) . '</span><i></i>' . esc_html( $slide['brand'] ) . '</span></a>';
+		. '<span class="credit' . ( mb_strlen( $slide['name'] . $slide['brand'] ) > 24 ? ' long' : '' ) . '"><span>' . esc_html( $slide['name'] ) . '</span><i></i>' . esc_html( $slide['brand'] ) . '</span></a>';
 };
 $afoideli_sw_total  = $afoideli_sw_series ? count( $afoideli_sw_slides ) : min( AFOIDELI_SANWARE_OPENER, count( $afoideli_sw_slides ) );
 $afoideli_sw_two    = static fn( $n ) => str_pad( (string) $n, 2, '0', STR_PAD_LEFT );

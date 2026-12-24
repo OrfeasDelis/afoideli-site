@@ -81,6 +81,7 @@
 .ad-page .sw .cover>.setting { position:absolute; inset:0; transition:transform .75s var(--ease); }
 .ad-page .sw .card-info { display:flex; margin-top:16px; justify-content:space-between; align-items:flex-end; gap:6px; }
 .ad-page .sw .card h3 { letter-spacing:-.035em; }
+.ad-page .sw .card :is(h2,h3) a { font-weight:inherit; }
 .ad-page .sw .zoom { position:absolute; z-index:2; right:18px; top:18px; background:#faf7f0eb; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; transition:background .2s; }
 .ad-page .sw .zoom:hover { background:white; }
 .ad-page .sw .zoom .ic { width:18px; }
@@ -177,7 +178,7 @@
   .ad-page .sw .catalog-bar .looks a { font-size:.94rem; }
   .ad-page .sw .catalog-bar .view { gap:11px; font-size:.89rem; }
   .ad-page .sw .mini .dot { width:17px; }
-  .ad-page .sw .catalog-bar .view #openpalette span:not(.mini) { display:none; }
+  .ad-page .sw .catalog-bar .view #openpalette>span:not(.mini) { display:none; }
   .ad-page .sw .catalog { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .ad-page .sw .options .type { grid-column:1/-1; }
 }
