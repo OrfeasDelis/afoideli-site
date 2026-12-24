@@ -38,11 +38,11 @@ export async function checkSelectionFlow(page, prefix) {
   assert.equal(selection.id, product + "-part-bas-ceramic-ag");
   assert.match(selection.href, /\?bas=ceramic-ag&sel=part$/);
   await link.click();
-  await page.locator("main.sp.sp-ready").waitFor();
-  assert.equal(await page.locator('input[name="basin"]:checked').inputValue(), "ceramic-ag");
-  assert.equal(await page.locator('input[name="cabinet"]:checked').count(), 0);
+  await page.locator(".sw-product.is-ready").waitFor();
+  assert.equal(await page.locator('input[name="bas"]:checked').inputValue(), "ceramic-ag");
+  assert.equal(await page.locator('input[name="cab"]:checked').count(), 0);
   assert.equal(await page.locator(".sp-save").getAttribute("aria-pressed"), "true");
-  await page.locator('.sp-option:has(input[name="cabinet"])').first().click();
+  await page.locator('.real-grid label:has(input[name="cab"])').first().click();
   const pair = new URL(page.url()).searchParams;
   assert.equal(pair.get("bas"), "ceramic-ag");
   assert(pair.get("cab"));

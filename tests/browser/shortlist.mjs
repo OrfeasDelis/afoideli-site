@@ -9,7 +9,7 @@ export async function checkShortlist(page, prefix) {
   const product = prefix + "/products/ceramica-cielo-itaca-washbasin-suspended-cabinet-128/";
   const go = address => page.goto(address, { waitUntil: "domcontentloaded" });
   const drawer = page.locator("#list-drawer");
-  const save = page.locator(".mobile-actions > button");
+  const save = page.locator(".sp-save");
   const open = () => page.locator(".header-count").locator("..").click();
   const saved = () => page.evaluate(() => window.AFD.saved.items().map(item => item.href));
 
@@ -67,7 +67,7 @@ export async function checkShortlist(page, prefix) {
   for (const keep of [false, true]) {
     await drawer.locator(".shortlist-info a.shortlist-action").first().click();
     await save.locator(".shortlist-updating").waitFor();
-    await page.locator('.sp-option:has(input[name=basin]:enabled:not(:checked))').first().click();
+    await page.locator('.real-grid label:has(input[name=bas]:not(:checked))').first().click();
     await save.click();
     await page.locator(".shortlist-edit button").nth(keep ? 1 : 0).click();
     assert.equal((await saved()).length, keep ? 2 : 1);
