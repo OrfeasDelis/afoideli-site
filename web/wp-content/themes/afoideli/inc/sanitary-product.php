@@ -1,30 +1,28 @@
 <?php
 /**
- * The sanitary product page (docs/design/pages/SANITARY_PRODUCT.md, docs/locks/sanitary-product.md, D-111): every
+ * The sanitary product page (docs/design/pages/SANITARY_PRODUCT.md, docs/locks/sanitary-product.md, D-111, D-222): every
  * product whose record has `category: sanitary` (or, without a category of its own, whose collection has), drawn from
  * its record at /products/<slug> and /en/products/<slug>, and printed by views/pack-page.php like a page of the pack, in
- * the frame of the language's /__frame. The design is the owner's, merged as GPT's proposal of pull request #50
- * (docs/design/proposals/sanitary-product/): the photograph and the installation together, the facts, one palette of
- * the maker's round samples, the files on request, the pieces that go with it and the request band.
+ * the frame of the language's /__frame. The look is the owner's reference of 24 December 2026, shared with the category
+ * and the collection (inc/sanitary-shared.php). The page follows its record: no finish, one, several, several parts, sizes
+ * or none, one photograph or many, optional pieces, files; what the record lacks leaves no heading and no control.
  *
  * A piece whose finishes belong to more than one part (a washbasin and its cabinet) is chosen part by part: each part
- * has its own palette and its own key in the address (`?bas=`, `?cab=`, `?tow=`), and where the record holds Afoi
- * Deli's tracing of a front view (`preview`, D-111) the chosen samples can be tried on it. A piece of one part has one
- * palette, its maker's groups, and `?fin=`.
+ * has its own palette and its own key in the address (`?bas=`, `?cab=`, `?tow=`). A piece of one part has `?fin=`. A
+ * separately sold piece the maker names as fitting this one (`options`) is `?opt=<product id>`, its finish `?opf=`: it is
+ * a product of its own, asked for and saved on its own line, never part of this piece's id.
  *
  * What the page reads (D-103): the product's own record; its collection, maker and designer from the cards the listing
- * tables hold (the sanitary collection's and the sanitary category's mappings); the pieces that go with it from the same
- * cards; and the request band's two showrooms. No other record is read where the tables hold the cards.
+ * tables hold (the sanitary collection's and the sanitary category's mappings); the pieces that go with it and its
+ * optional pieces from the same cards; and the request band's two showrooms. No other record is read where the tables
+ * hold the cards.
  *
  * A photograph is tied to a finish only where the record says so (`finishes[].image`); a photograph of a pair names one
- * finish of the other part in its caption as well (Itaca 128's «Avena / Rovere sbiancato»). One finish's photograph is
- * never shown under another's name: without its own, the page shows the front view labelled as a reference, with the
- * maker's own round sample beside it.
+ * finish of the other part in its caption as well (Itaca 128's «Avena / Rovere sbiancato»). A choice without evidence for
+ * every part is shown on Afoi Deli's tracing where an approved one exists (`preview`), labelled as an illustration, else
+ * on the original photograph, labelled as a reference, with the maker's own samples beside it.
  *
- * It is built on the shared base (inc/family.php, D-115): its route, page record, head, trail and hooks, the reading
- * helpers and the request band's island. What other families already do is called, not copied: a size as the sanitary
- * pages print it (inc/sanitary-collection.php), and the sanitary mappings' material, size and code rules (the plugin's
- * inc/listing/families/). Nothing here writes to the database. A template names no record.
+ * It is built on the shared base (inc/family.php, D-115). Nothing here writes to the database. A template names no record.
  *
  * @package afoideli
  */
@@ -44,112 +42,121 @@ const AFOIDELI_SANPROD_KEYS = array(
 	'towel-rail' => 'tow',
 );
 
+/** The address's keys of an optional piece and of its finish. */
+const AFOIDELI_SANPROD_OPTION        = 'opt';
+const AFOIDELI_SANPROD_OPTION_FINISH = 'opf';
+
+/** What a request for drawings, certificates and other data is called in its address (`?doc=`), beside a file's own key. */
+const AFOIDELI_SANPROD_OTHER_DATA = 'more';
+
+/** The most photographs of the collection the page shows. */
+const AFOIDELI_SANPROD_ROOMS = 8;
+
 /** The listing families whose cards the page reads. */
 const AFOIDELI_SANPROD_SET_FAMILY = 'sanitary-collection';
 const AFOIDELI_SANPROD_CAT_FAMILY = 'sanitary-category';
 
 /**
- * What each picture of the page asks for (D-121): the `sizes` of each slot, what the sheet draws it at for each width of
- * the screen, measured in Chrome from 320 to 1920 px on ceramica-cielo-enjoy-ejla60-wall-hung
- * (docs/locks/sanitary-product.md, part 4). The shot's is the head's preload's too, and the «Try finishes» front view's.
+ * What each picture of the page asks for (D-121): the `sizes` of each slot, what the sheet draws it at.
  *
  * @return array<string, string>
  */
 function afoideli_sanprod_sizes() {
 	return array(
-		'shot'   => '(max-width: 760px) 100vw, (max-width: 1050px) 42vw, 50vw',
-		'thumb'  => '44px',
-		'option' => '50px',
-		'link'   => '25px',
-		'piece'  => '(max-width: 760px) calc(50vw - 23px), (max-width: 1050px) 46.4vw, (max-width: 1560px) calc(22.4vw + 1px), 350px',
+		'stage' => '(max-width: 760px) 100vw, (max-width: 1050px) 47vw, 50vw',
+		'thumb' => '66px',
+		'room'  => '(max-width: 760px) 71vw, (max-width: 1050px) 42vw, 30vw',
+		'tile'  => '(max-width: 760px) 44vw, 260px',
 	);
 }
 
 /**
- * The page's words: the approved proposal's wording table (its notes, section 5) and the site's own messages where it
- * has them. A word the page shows from a record is the record's.
+ * The page's words, beside those the three sanitary pages share (afoideli_sanware_labels()). A word the page shows from
+ * a record is the record's.
  *
  * @param string $lang "el" or "en".
  * @return array<string, string>
  */
 function afoideli_sanprod_labels( $lang ) {
 	$el = array(
-		'save'            => 'Αποθήκευση',
-		'saved'           => 'Στη λίστα',
-		'save_card'       => 'Αποθήκευση',
-		'photos'          => 'Φωτογραφίες',
-		'enlarge'         => 'Μεγέθυνση',
-		'close'           => 'Κλείσιμο',
-		'previous'        => 'Προηγούμενη φωτογραφία',
-		'next'            => 'Επόμενη φωτογραφία',
+		'room'            => 'Χώρος',
+		'product'         => 'Προϊόν',
+		'try'             => 'Δοκιμή',
+		'views'           => 'Προβολή',
 		'in_context'      => 'Στον χώρο',
-		'front'           => 'Πρόσοψη',
+		'front'           => 'Όψη προϊόντος',
 		'reference'       => 'Ενδεικτική φωτογραφία',
-		'pending'         => 'Εικόνα σε αναμονή',
+		'illustrative'    => 'Ενδεικτική απεικόνιση',
 		'code'            => 'Κωδικός',
-		'copy'            => 'Αντιγραφή κωδικού',
-		'copied'          => 'Αντιγράφηκε',
 		'design'          => 'Σχεδιασμός',
-		'specs'           => 'Τεχνικά χαρακτηριστικά',
 		'finish'          => 'Φινίρισμα',
-		'names'           => 'Ονόματα',
-		'not_found'       => 'Δεν βρέθηκε το φινίρισμα του συνδέσμου. Επιλέξτε από τα παρακάτω.',
-		'not_found_pair'  => 'Δεν βρέθηκε κάποιο από τα φινιρίσματα του συνδέσμου. Ελέγξτε την επιλογή σας.',
-		'enquire'         => 'Ρωτήστε μας',
-		'files'           => 'Τεχνικά αρχεία',
-		'choose_file'     => 'Επιλέξτε το αρχείο που θέλετε να ζητήσετε.',
-		'download'        => 'Λήψη',
-		'from_collection' => 'Από τη συλλογή %s',
-		'view_collection' => 'Όλη η συλλογή',
+		'choose'          => 'Επιλέξτε',
+		'undecided'       => 'Χωρίς επιλογή',
+		'not_found'       => 'Κάποια επιλογή του συνδέσμου δεν βρέθηκε. Ελέγξτε τις επιλογές σας.',
+		'apply'           => 'Εφαρμογή επιλογών',
 		'basin'           => 'Νιπτήρας',
 		'cabinet'         => 'Έπιπλο',
 		'towel-rail'      => 'Πετσετοκρεμάστρα',
-		'try'             => 'Δοκιμή χρωμάτων',
-		'illustrative'    => 'Ενδεικτική απεικόνιση',
-		'reset'           => 'Αρχική επιλογή',
-		'certainty'       => 'Επιβεβαιώνουμε τον συνδυασμό με το εργοστάσιο κατόπιν αιτήματος.',
+		'certainty'       => 'Επιβεβαιώνουμε τον συνδυασμό με το εργοστάσιο.',
+		'dimensions'      => 'Διαστάσεις',
+		'alternatives'    => 'Άλλες διαστάσεις και τοποθετήσεις',
+		'details'         => 'Λεπτομέρειες',
+		'seat'            => 'Προαιρετικό κάθισμα',
+		'pieces'          => 'Προαιρετικά εξαρτήματα',
+		'separate'        => 'Προστίθεται στο αίτημα ως ξεχωριστό προϊόν.',
+		'no_seat'         => 'Χωρίς κάθισμα',
+		'keep'            => 'Αποθήκευση',
+		'files'           => 'Αρχεία και πιστοποιήσεις',
+		'request'         => 'Αίτημα',
+		'requested'       => 'Στο αίτημα',
+		'download'        => 'Λήψη',
+		'other_data'      => 'Σχέδια, πιστοποιητικά και άλλα στοιχεία',
+		'enquire'         => 'Ρωτήστε μας',
+		'rooms'           => 'Η συλλογή στον χώρο',
+		'from_collection' => 'Από τη συλλογή %s',
+		'view_collection' => 'Όλη η συλλογή',
 		'business'        => 'Αφοί Δελή',
 	);
 	$en = array(
-		'save'            => 'Save',
-		'saved'           => 'Saved',
-		'save_card'       => 'Save',
-		'photos'          => 'Photographs',
-		'enlarge'         => 'Enlarge',
-		'close'           => 'Close',
-		'previous'        => 'Previous photo',
-		'next'            => 'Next photo',
+		'room'            => 'Room',
+		'product'         => 'Product',
+		'try'             => 'Try finishes',
+		'views'           => 'View',
 		'in_context'      => 'In context',
-		'front'           => 'Front view',
-		'reference'       => 'Reference photo',
-		'pending'         => 'Image pending',
+		'front'           => 'Product view',
+		'reference'       => 'Reference photograph',
+		'illustrative'    => 'Illustrative preview',
 		'code'            => 'Code',
-		'copy'            => 'Copy code',
-		'copied'          => 'Copied',
 		'design'          => 'Design',
-		'specs'           => 'Specifications',
 		'finish'          => 'Finish',
-		'names'           => 'Names',
-		'not_found'       => 'The linked finish was not found. Choose a finish below.',
-		'not_found_pair'  => 'A linked finish was not found. Please check your selection.',
-		'enquire'         => 'Enquire',
-		'files'           => 'Technical files',
-		'choose_file'     => 'Choose a file to request.',
-		'download'        => 'Download',
-		'from_collection' => 'From the collection %s',
-		'view_collection' => 'View collection',
+		'choose'          => 'Choose',
+		'undecided'       => 'Undecided',
+		'not_found'       => 'A choice in the link was not found. Please check your selection.',
+		'apply'           => 'Apply choices',
 		'basin'           => 'Washbasin',
 		'cabinet'         => 'Cabinet',
 		'towel-rail'      => 'Towel rail',
-		'try'             => 'Try finishes',
-		'illustrative'    => 'Illustrative preview',
-		'reset'           => 'Reset finishes',
-		'certainty'       => 'We can confirm this pairing with the manufacturer on request.',
+		'certainty'       => 'We confirm the combination with the manufacturer.',
+		'dimensions'      => 'Dimensions',
+		'alternatives'    => 'Other sizes and mountings',
+		'details'         => 'Details',
+		'seat'            => 'Optional seat',
+		'pieces'          => 'Optional pieces',
+		'separate'        => 'Added to the enquiry as a separate product.',
+		'no_seat'         => 'No seat',
+		'keep'            => 'Save',
+		'files'           => 'Files and certificates',
+		'request'         => 'Request',
+		'requested'       => 'In your enquiry',
+		'download'        => 'Download',
+		'other_data'      => 'Drawings, certificates and other data',
+		'enquire'         => 'Enquire',
+		'rooms'           => 'The collection in rooms',
+		'from_collection' => 'From the collection %s',
+		'view_collection' => 'View collection',
 		'business'        => 'Afoi Deli',
 	);
-	$labels            = 'en' === $lang ? $en : $el;
-	$labels['pending'] = afoideli_word( $lang, 'ds.imagePending', $labels['pending'] );
-	return $labels;
+	return array_merge( afoideli_sanware_labels( $lang ), 'en' === $lang ? $en : $el );
 }
 
 // ------------------------------------------------------------------------------------------------- the route
@@ -181,6 +188,7 @@ afoideli_family_register(
 		'route' => 'afoideli_sanprod_route',
 		'page'  => 'afoideli_sanprod_page',
 		'keep'  => '',
+		'after' => 'sanitary',
 	)
 );
 
@@ -201,7 +209,7 @@ function afoideli_sanprod_find( $slug ) {
  * @return array<string, string[]> Key → values, for the keys present.
  */
 function afoideli_sanprod_query() {
-	return afoideli_family_query( array_merge( array( 'fin', 'sel' ), array_values( AFOIDELI_SANPROD_KEYS ) ), true );
+	return afoideli_family_query( array_merge( array( 'fin', 'sel', AFOIDELI_SANPROD_OPTION, AFOIDELI_SANPROD_OPTION_FINISH ), array_values( AFOIDELI_SANPROD_KEYS ) ), true );
 }
 
 // ------------------------------------------------------------------------------------------------- the page
@@ -338,7 +346,7 @@ function afoideli_sanprod_finishes( $record, $lang ) {
 			'group'    => trim( afoideli_family_text( $finish['group'] ?? '', $lang ) ),
 			'material' => $material,
 			'part'     => afoideli_sanprod_part_of( $material ),
-			'code'     => '' !== $note && preg_match( '/^[A-Za-z0-9][A-Za-z0-9.\-]*$/', $note ) ? $note : '',
+			'code'     => '' !== $note && preg_match( '/^[A-Za-z0-9][A-Za-z0-9.\-]*$/', $note ) ? rtrim( $note, '.' ) : '',
 			'image'    => is_int( $image ) && $image >= 0 && $image < $count ? $image : null,
 		);
 	}
@@ -456,9 +464,15 @@ function afoideli_sanprod_palettes( $finishes, $parts, $record, $lang, $labels )
 			$kind  = (string) ( $record['kind'] ?? '' );
 			$title = 'basin' === $part && ! in_array( $kind, array( 'basin', 'vanity' ), true ) ? (string) ( $words['materials']['ceramic'][ $lang ] ?? $labels['basin'] ) : $labels[ $part ];
 		}
-		// A group named as its palette (a ceramic part's one ceramic, a towel rail's) is not named twice.
-		foreach ( $groups as $key => $group ) {
-			if ( $parted && 1 === count( $groups ) && mb_strtolower( $group['name'], 'UTF-8' ) === mb_strtolower( $title, 'UTF-8' ) ) {
+		// A heading tells materials apart: a cabinet's lacquer and wood. A palette of one material needs none.
+		$materials = array();
+		foreach ( $groups as $group ) {
+			foreach ( $group['entries'] as $finish ) {
+				$materials[ $finish['material'] ] = true;
+			}
+		}
+		if ( count( $materials ) < 2 ) {
+			foreach ( array_keys( $groups ) as $key ) {
 				$groups[ $key ]['name'] = '';
 			}
 		}
@@ -476,7 +490,8 @@ function afoideli_sanprod_palettes( $finishes, $parts, $record, $lang, $labels )
 /**
  * The opening selection, part by part: the address's, where it names exactly one finish of the part; else the
  * gallery's first photographed pair (or a piece of one part's first finish with its own photograph); else the first
- * finish with its own photograph; else the first. Whether the address asked for one it does not hold.
+ * finish with its own photograph; else the first. `sel=part` leaves every part the address does not name open. A part of
+ * one finish has nothing to choose. Whether the address asked for something the page does not hold.
  *
  * @param array $palettes afoideli_sanprod_palettes().
  * @param array $shown    afoideli_sanprod_shown().
@@ -485,11 +500,17 @@ function afoideli_sanprod_palettes( $finishes, $parts, $record, $lang, $labels )
  */
 function afoideli_sanprod_selection( $palettes, $shown, $asked ) {
 	$chosen  = array();
-	$unknown = false;
 	$parts   = array();
+	$keys    = array();
 	foreach ( $palettes as $palette ) {
 		$parts[] = $palette['part'];
+		$keys[]  = $palette['key'];
 	}
+	$partial = count( $palettes ) > 1 && in_array( 'part', (array) ( $asked['sel'] ?? array() ), true );
+	// An obsolete key (one of another kind of piece), a repeated or an array value is said, never silently dropped.
+	$unknown = array() !== array_diff( array_intersect( array_keys( $asked ), array_merge( array( 'fin' ), array_values( AFOIDELI_SANPROD_KEYS ) ) ), $keys )
+		|| ( isset( $asked['sel'] ) && array( 'part' ) !== $asked['sel'] )
+		|| ( $partial && array() === array_intersect( array_keys( $asked ), $keys ) );
 	// The gallery's first picture that holds one finish of every part.
 	$pair = array();
 	foreach ( $shown as $tied ) {
@@ -513,16 +534,16 @@ function afoideli_sanprod_selection( $palettes, $shown, $asked ) {
 			continue;
 		}
 		$values = $asked[ $palette['key'] ] ?? array();
-		// Collection cards can specify one part without selecting its partner on the visitor's behalf.
-		if ( count( $palettes ) > 1 && array( 'part' ) === ( $asked['sel'] ?? null ) && array() === $values ) {
-			continue;
-		}
 		if ( 1 === count( $values ) && in_array( $values[0], $ids, true ) ) {
 			$chosen[ $palette['part'] ] = $values[0];
 			continue;
 		}
 		if ( array() !== $values ) {
 			$unknown = true;
+		}
+		// Collection cards can specify one part without selecting its partner on the visitor's behalf.
+		if ( $partial && count( $ids ) > 1 ) {
+			continue;
 		}
 		$from_pair = '' === $palette['part'] ? reset( $pair ) : ( $pair[ $palette['part'] ] ?? false );
 		if ( is_string( $from_pair ) && in_array( $from_pair, $ids, true ) ) {
@@ -535,92 +556,73 @@ function afoideli_sanprod_selection( $palettes, $shown, $asked ) {
 }
 
 /**
- * The gallery as the page shows it: the photograph of the opening selection first, then the other photographs of
- * finishes, then the other pictures, the front view (the card) last, which a finish without a photograph of its own is
- * shown on, labelled as a reference. Each picture with what it shows and the words it is named by.
+ * The gallery as the page shows it, each file once: the front view (the card) first, then the record's order. Each
+ * picture with the finishes it shows, the words it is named by, whether it shows a room or the piece alone (by its card
+ * and by what was measured of it, inc/piece-frames.php), and how it stands in its frame.
  *
  * @param array  $record   The product's record.
  * @param array  $finishes afoideli_sanprod_finishes().
  * @param array  $shown    afoideli_sanprod_shown().
- * @param array  $chosen   afoideli_sanprod_selection()[0].
  * @param string $lang     "el" or "en".
  * @param array  $labels   afoideli_sanprod_labels().
- * @return array{0: array<int, array>, 1: int} [ the pictures, the place of the front view ].
+ * @return array<int, array>
  */
-function afoideli_sanprod_gallery( $record, $finishes, $shown, $chosen, $lang, $labels ) {
-	$names = array();
-	foreach ( $finishes as $finish ) {
-		$names[ $finish['id'] ] = $finish['name'];
+function afoideli_sanprod_gallery( $record, $finishes, $shown, $lang, $labels ) {
+	$names = array_column( $finishes, 'name', 'id' );
+	$card  = afoideli_sanprod_picture( $record['media']['card'] ?? null, $lang );
+	$apart = 'context' !== ( $record['imageMode'] ?? 'isolated' );
+	$front = array();
+	$rest  = array();
+	$seen  = array();
+	$all   = is_array( $record['gallery'] ?? null ) ? $record['gallery'] : array();
+	if ( null !== $card ) {
+		// The card is a picture of the gallery; where a record leaves it out, it is shown all the same.
+		$all[-1] = $record['media']['card'];
 	}
-	$card    = afoideli_sanprod_picture( $record['media']['card'] ?? null, $lang );
-	$first   = array();
-	$finish  = array();
-	$others  = array();
-	$front   = null;
-	$seen    = array();
-	foreach ( is_array( $record['gallery'] ?? null ) ? $record['gallery'] : array() as $at => $picture ) {
+	foreach ( $all as $at => $picture ) {
 		$shot = afoideli_sanprod_picture( $picture, $lang );
 		if ( null === $shot || isset( $seen[ $shot['src'] ] ) ) {
 			continue;
 		}
 		$seen[ $shot['src'] ] = true;
-		$tied                 = $shown[ $at ] ?? array();
-		$shot['at']           = $at;
-		$shot['shows']        = $tied;
-		$shot['studio']       = null !== $card && $card['src'] === $shot['src'];
-		$words                = array();
-		foreach ( $tied as $id ) {
-			$words[] = $names[ $id ] ?? '';
-		}
-		$words           = array_filter( $words, 'strlen' );
-		$shot['subject'] = array() !== $words ? implode( ' / ', $words ) : ( $shot['studio'] ? $labels['front'] : $labels['in_context'] );
-		if ( $shot['studio'] ) {
-			$front = $shot;
-		} elseif ( array() !== $tied && array() === array_diff_assoc( $tied, $chosen ) && count( $tied ) === count( $chosen ) && array() === $first ) {
-			$first[] = $shot;
-		} elseif ( array() !== $tied ) {
-			$finish[] = $shot;
+		$is_card         = null !== $card && $card['src'] === $shot['src'];
+		$frame           = afoideli_look_frame( $shot['url'] );
+		$shot['shows']   = $shown[ $at ] ?? array();
+		$shot['room']    = null === $frame && ! ( $is_card && $apart );
+		$words           = array_filter( array_map( static fn( $id ) => $names[ $id ] ?? '', $shot['shows'] ), 'strlen' );
+		$shot['subject'] = array() !== $words ? implode( ' / ', $words ) : $labels[ $shot['room'] ? 'in_context' : 'front' ];
+		$shot['look']    = $shot['room'] ? '' : ( null !== $frame && 's' === $frame[0] ? 'studio' : 'cut' );
+		$shot['wall']    = 'studio' === $shot['look'] ? array( $frame[1], $frame[2] ) : array();
+		if ( $is_card && $apart ) {
+			$front[] = $shot;
 		} else {
-			$others[] = $shot;
+			$rest[] = $shot;
 		}
 	}
-	if ( null === $front && null !== $card && ! isset( $seen[ $card['src'] ] ) ) {
-		$front = array_merge(
-			$card,
-			array(
-				'at'      => -1,
-				'shows'   => array(),
-				'studio'  => true,
-				'subject' => $labels['front'],
-			)
-		);
-	}
-	$gallery = array_merge( $first, $finish, $others, null === $front ? array() : array( $front ) );
-	return array( $gallery, null === $front ? 0 : count( $gallery ) - 1 );
+	return array_merge( $front, $rest );
 }
 
 /**
- * The «Try finishes» preview (D-111), where the record holds Afoi Deli's tracing, every part of the piece is traced
- * and every traced part is one of the piece's: the front view and each part's layer, with its outline, sample placement,
- * wooden panels and shade as CSS. Null otherwise: the page then has photographs and choices only.
+ * The «Try finishes» illustration (D-111, D-222), where the record holds Afoi Deli's tracing of exactly the picture its
+ * gallery holds at that place (`src`), looked at and approved (`review` left out), and every part of the piece is traced:
+ * the front view and each part's layer. Null otherwise: the page then has photographs and samples only.
  *
- * @param array  $record The product's record.
- * @param array  $parts  The parts of the piece, in order.
- * @param string $lang   "el" or "en".
- * @return array|null image, layers.
+ * @param array  $record  The product's record.
+ * @param array  $parts   The parts of the piece, in order.
+ * @param array  $gallery afoideli_sanprod_gallery().
+ * @return array|null image (its place in the gallery), layers: key, style, shade, panels.
  */
-function afoideli_sanprod_preview( $record, $parts, $lang ) {
+function afoideli_sanprod_preview( $record, $parts, $gallery ) {
 	$preview = is_array( $record['preview'] ?? null ) ? $record['preview'] : null;
-	if ( null === $preview || count( $parts ) < 2 || ! is_int( $preview['image'] ?? null ) ) {
+	if ( null === $preview || array() === $parts || isset( $preview['review'] ) || ! is_int( $preview['image'] ?? null ) ) {
 		return null;
 	}
-	$image = afoideli_sanprod_picture( $record['gallery'][ $preview['image'] ] ?? null, $lang );
-	if ( null === $image ) {
+	$src = $record['gallery'][ $preview['image'] ]['src'] ?? null;
+	$at  = is_string( $src ) && ( $preview['src'] ?? null ) === $src ? array_search( $src, array_column( $gallery, 'src' ), true ) : false;
+	if ( false === $at || $gallery[ $at ]['width'] < 1 || $gallery[ $at ]['height'] < 1 ) {
 		return null;
 	}
-	$number = static function ( $value ) {
-		return rtrim( rtrim( sprintf( '%.3F', (float) $value ), '0' ), '.' );
-	};
+	$number = static fn( $value ) => rtrim( rtrim( sprintf( '%.3F', (float) $value ), '0' ), '.' );
 	$layers = array();
 	foreach ( is_array( $preview['parts'] ?? null ) ? $preview['parts'] : array() as $entry ) {
 		$part = is_array( $entry ) ? (string) ( $entry['part'] ?? '' ) : '';
@@ -632,50 +634,82 @@ function afoideli_sanprod_preview( $record, $parts, $lang ) {
 			$points[] = $number( $point[0] ?? 0 ) . '% ' . $number( $point[1] ?? 0 ) . '%';
 		}
 		$sample = is_array( $entry['sample'] ?? null ) ? $entry['sample'] : array();
-		$style  = array(
-			'clip-path:polygon(' . implode( ', ', $points ) . ')',
-			'--sp-x:' . $number( $sample['x'] ?? 0 ) . '%',
-			'--sp-y:' . $number( $sample['y'] ?? 0 ) . '%',
-			'--sp-scale:' . $number( $sample['scale'] ?? 1 ),
-		);
-		if ( is_array( $entry['shade'] ?? null ) ) {
-			$shade   = $entry['shade'];
-			$style[] = '--sp-shade:ellipse(' . $number( $shade['rx'] ?? 0 ) . '% ' . $number( $shade['ry'] ?? 0 ) . '% at ' . $number( $shade['x'] ?? 0 ) . '% ' . $number( $shade['y'] ?? 0 ) . '%)';
-		}
+		$shade  = is_array( $entry['shade'] ?? null ) ? $entry['shade'] : null;
 		$panels = array();
 		foreach ( is_array( $entry['panels'] ?? null ) ? $entry['panels'] : array() as $panel ) {
 			$panels[] = array( $number( $panel['width'] ?? 0 ), $number( $panel['x'] ?? 50 ) );
 		}
 		$layers[ $part ] = array(
-			'part'   => $part,
-			'style'  => implode( ';', $style ),
-			'shade'  => is_array( $entry['shade'] ?? null ),
+			'key'    => count( $parts ) > 1 ? AFOIDELI_SANPROD_KEYS[ $part ] : 'fin',
+			'style'  => 'clip-path:polygon(' . implode( ',', $points ) . ');--x:' . $number( $sample['x'] ?? 0 ) . '%;--y:' . $number( $sample['y'] ?? 0 ) . '%;--scale:' . $number( $sample['scale'] ?? 1 ),
+			'shade'  => null === $shade ? '' : 'clip-path:ellipse(' . $number( $shade['rx'] ?? 0 ) . '% ' . $number( $shade['ry'] ?? 0 ) . '% at ' . $number( $shade['x'] ?? 0 ) . '% ' . $number( $shade['y'] ?? 0 ) . '%)',
 			'panels' => $panels,
 		);
 	}
-	if ( count( $layers ) !== count( $parts ) ) {
-		return null;
-	}
-	$ordered = array();
-	foreach ( $parts as $part ) {
-		$ordered[] = $layers[ $part ];
-	}
-	return array(
-		'image'  => $image,
-		'layers' => $ordered,
+	return count( $layers ) !== count( $parts ) ? null : array(
+		'image'  => $at,
+		'layers' => array_values( $layers ),
 	);
+}
+
+/**
+ * What the stage opens on: the confirmed photograph of the whole choice; else the illustration, where there is one and
+ * every part is chosen and has a sample; else the original photograph (a room first where the address asked for nothing).
+ *
+ * @param array      $gallery afoideli_sanprod_gallery().
+ * @param array|null $preview afoideli_sanprod_preview().
+ * @param array      $chosen  Part → finish id.
+ * @param int        $count   How many parts the piece has.
+ * @param bool       $samples Whether every chosen finish has a sample.
+ * @param bool       $asked   Whether the address names a choice.
+ * @return array{0: int, 1: bool} [ the picture's place, whether it is the illustration ].
+ */
+function afoideli_sanprod_start( $gallery, $preview, $chosen, $count, $samples, $asked ) {
+	$whole = $count > 0 && count( $chosen ) === $count;
+	foreach ( $gallery as $at => $shot ) {
+		if ( $whole && count( $shot['shows'] ) === $count && array() === array_diff_assoc( $chosen, $shot['shows'] ) ) {
+			return array( $at, false );
+		}
+	}
+	if ( null !== $preview && $whole && $samples ) {
+		return array( $preview['image'], true );
+	}
+	$rooms = array_keys( array_filter( array_column( $gallery, 'room' ) ) );
+	return array( ! $asked && array() !== $rooms ? $rooms[0] : 0, false );
+}
+
+/**
+ * A measurement as the page prints it: «cm 128 x 33,5 x 85 h» as «128 × 33,5 × 85 cm», with the language's decimal
+ * mark. What is not plainly figures with a unit stays as printed.
+ *
+ * @param string $value A key fact's value.
+ * @param string $lang  "el" or "en".
+ * @return array{0: string, 1: string} [ the whole, the first figure (the width) with its unit, or "" ].
+ */
+function afoideli_sanprod_measure( $value, $lang ) {
+	$value = trim( (string) preg_replace( '/[\s\x{A0}]+/u', ' ', (string) $value ) );
+	if ( ! preg_match( '/\d\s*(?:h\s*)?[x×]\s*\d/iu', $value ) || ! preg_match( '/\b(cm|mm)\b/iu', $value, $unit ) ) {
+		return array( $value, '' );
+	}
+	$figures = trim( (string) preg_replace( '/\b(?:cm|mm|h)\b/iu', ' ', $value ) );
+	if ( ! preg_match( '/^(?:Ø\s*)?\d+(?:[.,]\d+)?(?:\s*[x×]\s*\d+(?:[.,]\d+)?)+$/iu', $figures ) ) {
+		return array( $value, '' );
+	}
+	$figures = (array) preg_split( '/\s*[x×]\s*/iu', strtr( $figures, 'en' === $lang ? array( ',' => '.' ) : array( '.' => ',' ) ) );
+	return array( implode( ' × ', $figures ) . ' ' . strtolower( $unit[1] ), $figures[0] . ' ' . strtolower( $unit[1] ) );
 }
 
 /**
  * The facts beside the piece: its size, as the sanitary pages print it, under its record's label; its code, where it is
  * one code as printed, and every other key fact that names codes; its designer, from its collection; its other key
- * facts; and, apart, a note of its maker's (a caution) and its features.
+ * facts; and, apart, its maker's cautions and its features. `facts` is the whole list, for the description; `sizes` and
+ * `rows` are the same facts as the page's two folds show them, each measure under its record's own label.
  *
  * @param array  $record   The product's record.
  * @param string $designer The collection's designer, or "".
  * @param string $lang     "el" or "en".
  * @param array  $labels   afoideli_sanprod_labels().
- * @return array{facts: array, primary: array, technical: array, code: string, notes: string[], features: string[]}
+ * @return array{facts: array, sizes: array, rows: array, code: string, notes: string[], features: string[]}
  */
 function afoideli_sanprod_facts( $record, $designer, $lang, $labels ) {
 	if ( function_exists( 'afoideli_listing_family' ) ) {
@@ -693,7 +727,6 @@ function afoideli_sanprod_facts( $record, $designer, $lang, $labels ) {
 			$facts[] = array(
 				'label' => $fact['label'],
 				'value' => afoideli_sancol_size( $size[0] ),
-				'code'  => false,
 			);
 		}
 	}
@@ -706,14 +739,12 @@ function afoideli_sanprod_facts( $record, $designer, $lang, $labels ) {
 		$facts[] = array(
 			'label' => $labels['code'],
 			'value' => $codes[0],
-			'code'  => true,
 		);
 	}
-	// Keep the full set in record order for the description. At a glance show only sizes and the active code.
-	$primary   = $facts;
-	$technical = array();
+	$sizes = array();
+	$rows  = array();
 	foreach ( is_array( $record['keyFacts'] ?? null ) ? $record['keyFacts'] : array() as $at => $row ) {
-		if ( in_array( $at, $used, true ) || ! is_array( $row ) ) {
+		if ( ! is_array( $row ) ) {
 			continue;
 		}
 		$english = strtolower( trim( afoideli_family_text( $row['label'] ?? '', 'en' ) ) );
@@ -726,23 +757,30 @@ function afoideli_sanprod_facts( $record, $designer, $lang, $labels ) {
 			$notes[] = $value;
 			continue;
 		}
-		$entry = array(
-			'label' => $label,
-			'value' => $value,
-			'code'  => false,
-		);
-		$facts[] = $entry;
-		if ( in_array( $english, array( 'size', 'dimensions', 'cabinet dimensions', 'width', 'height', 'depth', 'diameter', 'length' ), true ) ) {
-			$primary[] = $entry;
-		} else {
-			$technical[] = $entry;
+		list( $measure, $width ) = afoideli_sanprod_measure( $value, $lang );
+		if ( '' !== $width || in_array( $english, array( 'size', 'dimensions', 'cabinet dimensions', 'width', 'height', 'depth', 'diameter', 'length' ), true ) ) {
+			$sizes[] = array(
+				'label' => $label,
+				'value' => $measure,
+				'width' => $width,
+			);
+		} elseif ( ! in_array( $at, $used, true ) ) {
+			$rows[] = array(
+				'label' => $label,
+				'value' => $value,
+			);
+		}
+		if ( ! in_array( $at, $used, true ) ) {
+			$facts[] = array(
+				'label' => $label,
+				'value' => $value,
+			);
 		}
 	}
 	if ( '' !== $designer ) {
 		$facts[] = array(
 			'label' => $labels['design'],
 			'value' => $designer,
-			'code'  => false,
 		);
 	}
 	$features = array();
@@ -753,12 +791,12 @@ function afoideli_sanprod_facts( $record, $designer, $lang, $labels ) {
 		}
 	}
 	return array(
-		'facts'     => $facts,
-		'primary'   => $primary,
-		'technical' => $technical,
-		'code'      => $codes[0],
-		'notes'     => $notes,
-		'features'  => $features,
+		'facts'    => $facts,
+		'sizes'    => $sizes,
+		'rows'     => $rows,
+		'code'     => $codes[0],
+		'notes'    => $notes,
+		'features' => $features,
 	);
 }
 
@@ -768,7 +806,7 @@ function afoideli_sanprod_facts( $record, $designer, $lang, $labels ) {
  *
  * @param array  $record The product's record.
  * @param string $lang   "el" or "en".
- * @return array<int, array> Each: label, type, url.
+ * @return array<int, array> Each: key, label, type, url.
  */
 function afoideli_sanprod_files( $record, $lang ) {
 	$first = array();
@@ -779,6 +817,7 @@ function afoideli_sanprod_files( $record, $lang ) {
 			continue;
 		}
 		$entry = array(
+			'key'   => afoideli_family_file_key( $file ),
 			'label' => $label,
 			'type'  => is_string( $file['type'] ?? null ) ? $file['type'] : '',
 			'url'   => 'available' === ( $file['status'] ?? '' ) && is_string( $file['file'] ?? null ) && '' !== $file['file'] ? afoideli_family_media( $file['file'] ) : '',
@@ -793,63 +832,227 @@ function afoideli_sanprod_files( $record, $lang ) {
 }
 
 /**
- * The pieces that go with it (`related`), each from the cards of the listing tables: the category's card (its picture,
- * its type, its finishes) and its collection's card (its name on its collection's page, its size and code). A piece
- * that is not a published card of the category is left out. Each says which of this piece's finishes it documents too,
- * the same finish by its id and its sample, so that its link can carry the selection.
+ * Another product of the category as this page shows it, from the cards of the listing tables: the category's card (its
+ * picture, its type, its finishes) and its collection's card (its size, its code, whether its types tell its products
+ * apart). Null when it is not a published card. `takes` says which of this piece's finishes it documents too: the same
+ * finish by its id, its material, its part and its sample, so that its link can carry the choice.
+ *
+ * @param string $id       The product's id.
+ * @param array  $finishes afoideli_sanprod_finishes().
+ * @param string $lang     "el" or "en".
+ * @return array|null id, name, type, title, brand, path, size, width, code, kinds, picture, contain, parts, finishes, takes.
+ */
+function afoideli_sanprod_piece( $id, $finishes, $lang ) {
+	$card = '' === $id ? null : afoideli_sanprod_card( AFOIDELI_SANPROD_CAT_FAMILY, $lang, '', 'product', $id );
+	if ( null === $card || ! is_string( $card['slug'] ?? null ) || '' === $card['slug'] ) {
+		return null;
+	}
+	$set      = is_string( $card['set'] ?? null ) ? $card['set'] : '';
+	$entry    = '' !== $set ? afoideli_sanprod_card( AFOIDELI_SANPROD_SET_FAMILY, $lang, $set, 'product', $id ) : null;
+	$own      = array_column( $finishes, null, 'id' );
+	$parts    = array();
+	$carried  = array();
+	$chart    = array();
+	foreach ( (array) ( $card['chart'] ?? array() ) as $row ) {
+		if ( ! is_array( $row ) || '' === (string) ( $row[1] ?? '' ) ) {
+			continue;
+		}
+		$material       = afoideli_sanprod_material( array( 'group' => $row[6] ?? ( $row[4] ?? '' ) ) );
+		$part           = afoideli_sanprod_part_of( $material );
+		$parts[ $part ] = true;
+		$note           = trim( (string) ( $row[5] ?? '' ), " ." );
+		$finish         = array(
+			'id'     => (string) $row[1],
+			'name'   => (string) ( $row[2] ?? '' ),
+			'sample' => '' !== (string) ( $row[3] ?? '' ) ? afoideli_family_media( $row[3] ) : '',
+			'code'   => preg_match( '/^[A-Za-z0-9][A-Za-z0-9.\-]*$/', $note ) ? $note : '',
+			'part'   => $part,
+		);
+		$chart[]        = $finish;
+		$mine           = $own[ $finish['id'] ] ?? null;
+		if ( null !== $mine && $mine['material'] === $material && $mine['part'] === $part && '' !== $mine['swatch'] && $mine['swatch'] === (string) ( $row[3] ?? '' ) ) {
+			$carried[] = $finish;
+		}
+	}
+	$takes = array();
+	foreach ( $carried as $finish ) {
+		$takes[ $finish['id'] ] = array( count( $parts ) > 1 ? AFOIDELI_SANPROD_KEYS[ $finish['part'] ] : 'fin', $finish['code'] );
+	}
+	$picture = is_array( $card['picture'] ?? null ) ? $card['picture'] : array();
+	$type    = trim( (string) ( $card['type'] ?? '' ) );
+	$line    = null !== $entry ? trim( (string) ( $entry['line'] ?? '' ) ) : '';
+	$typed   = '' !== $line && $line === $type && '' !== (string) ( $entry['set_name'] ?? '' );
+	// A maker's name ends in its type in English: a Greek page reads it from the piece's English card.
+	$print   = $typed || 'en' === $lang ? '' : (string) ( afoideli_sanprod_card( AFOIDELI_SANPROD_CAT_FAMILY, 'en', '', 'product', $id )['type'] ?? '' );
+	$full    = '' !== $line ? $line : ( '' !== $type ? $type : (string) ( $card['name'] ?? '' ) );
+	return array(
+		'id'       => $id,
+		'name'     => $typed ? (string) $entry['set_name'] : afoideli_sanprod_short( (string) ( $card['name'] ?? '' ), $type, $print ),
+		'type'     => $type,
+		'title'    => implode( ' · ', array_filter( array( null !== $entry ? (string) ( $entry['set_name'] ?? '' ) : '', $full ), 'strlen' ) ),
+		'brand'    => is_array( $card['brand'] ?? null ) ? (string) ( $card['brand']['name'] ?? '' ) : '',
+		'path'     => ( 'en' === $lang ? '/en' : '' ) . '/products/' . $card['slug'],
+		'width'    => null !== $entry ? afoideli_sanprod_measure( (string) ( $entry['size'] ?? '' ), $lang )[1] : '',
+		'part'     => null !== $entry ? (string) ( $entry['part'] ?? '' ) : '',
+		'code'     => null !== $entry ? (string) ( $entry['code'] ?? '' ) : '',
+		'kinds'    => array_map( 'strval', (array) ( $card['kinds'] ?? array() ) ),
+		'picture'  => array(
+			'url'    => afoideli_family_media( '' !== ( $picture['src'] ?? '' ) ? $picture['src'] : null ),
+			'width'  => (int) ( $picture['width'] ?? 0 ),
+			'height' => (int) ( $picture['height'] ?? 0 ),
+			'alt'    => (string) ( $picture['alt'] ?? '' ),
+		),
+		'contain'  => ! empty( $card['contain'] ),
+		'parts'    => count( $parts ),
+		'finishes' => $chart,
+		'takes'    => $takes,
+	);
+}
+
+/**
+ * A product's name without the words of its type that end it, when the type is shown beside it («APP wall hung wc» with
+ * «wall hung wc» is «APP»): the same rule for every maker, by the words themselves. The type in English is the one a
+ * maker's name repeats.
+ *
+ * @param string $name  The product's name.
+ * @param string $type  Its type in the page's language.
+ * @param string $print Its type in English, where known.
+ * @return string
+ */
+function afoideli_sanprod_short( $name, $type, $print = '' ) {
+	foreach ( array( $type, $print ) as $words ) {
+		$words = trim( (string) $words );
+		if ( '' !== $words && preg_match( '/^(.*\S)\s+' . preg_quote( $words, '/' ) . '$/iu', $name, $match ) ) {
+			return $match[1];
+		}
+	}
+	return $name;
+}
+
+/**
+ * The pieces that go with this one (`related`), in the record's order, each once.
  *
  * @param array  $record   The product's record.
  * @param array  $finishes afoideli_sanprod_finishes().
  * @param string $lang     "el" or "en".
- * @return array<int, array> Each: id, name, path, size, code, picture, contain, matches.
+ * @return array<int, array> afoideli_sanprod_piece().
  */
 function afoideli_sanprod_related( $record, $finishes, $lang ) {
-	$prefix  = 'en' === $lang ? '/en' : '';
-	$own     = array();
-	foreach ( $finishes as $finish ) {
-		$own[ $finish['id'] ] = $finish['swatch'];
-	}
 	$related = array();
 	foreach ( is_array( $record['related'] ?? null ) ? $record['related'] : array() as $ref ) {
-		$id = is_array( $ref ) && 'product' === ( $ref['type'] ?? null ) && is_string( $ref['id'] ?? null ) ? $ref['id'] : '';
-		if ( '' === $id || isset( $related[ $id ] ) ) {
-			continue;
+		$id    = is_array( $ref ) && 'product' === ( $ref['type'] ?? null ) && is_string( $ref['id'] ?? null ) ? $ref['id'] : '';
+		$piece = isset( $related[ $id ] ) ? null : afoideli_sanprod_piece( $id, $finishes, $lang );
+		if ( null !== $piece ) {
+			$related[ $id ] = $piece;
 		}
-		$card = afoideli_sanprod_card( AFOIDELI_SANPROD_CAT_FAMILY, $lang, '', 'product', $id );
-		if ( null === $card || ! is_string( $card['slug'] ?? null ) || '' === $card['slug'] ) {
-			continue;
-		}
-		$set     = is_string( $card['set'] ?? null ) ? $card['set'] : '';
-		$entry   = '' !== $set ? afoideli_sanprod_card( AFOIDELI_SANPROD_SET_FAMILY, $lang, $set, 'product', $id ) : null;
-		$matches = array();
-		foreach ( (array) ( $card['chart'] ?? array() ) as $chart ) {
-			$finish = is_array( $chart ) ? (string) ( $chart[1] ?? '' ) : '';
-			if ( '' !== $finish && array_key_exists( $finish, $own ) && $own[ $finish ] === (string) ( $chart[3] ?? '' ) ) {
-				$matches[] = $finish;
-			}
-		}
-		$picture = is_array( $card['picture'] ?? null ) ? $card['picture'] : array();
-		$type    = trim( (string) ( $card['type'] ?? '' ) );
-		$name    = null !== $entry && '' !== trim( (string) ( $entry['line'] ?? '' ) ) ? (string) $entry['line'] : ( '' !== $type ? $type : (string) ( $card['name'] ?? '' ) );
-		$related[ $id ] = array(
-			'id'      => $id,
-			'name'    => $name,
-			'title'   => implode( ' · ', array_filter( array( null !== $entry ? (string) ( $entry['set_name'] ?? '' ) : '', $name ), 'strlen' ) ),
-			'brand'   => is_array( $card['brand'] ?? null ) ? (string) ( $card['brand']['name'] ?? '' ) : '',
-			'path'    => $prefix . '/products/' . $card['slug'],
-			'size'    => null !== $entry ? afoideli_sancol_size( (string) ( $entry['size'] ?? '' ) ) : '',
-			'code'    => null !== $entry ? (string) ( $entry['code'] ?? '' ) : '',
-			'picture' => array(
-				'url'    => afoideli_family_media( '' !== ( $picture['src'] ?? '' ) ? $picture['src'] : null ),
-				'width'  => (int) ( $picture['width'] ?? 0 ),
-				'height' => (int) ( $picture['height'] ?? 0 ),
-				'alt'    => (string) ( $picture['alt'] ?? '' ),
-			),
-			'contain' => ! empty( $card['contain'] ),
-			'matches' => $matches,
-		);
 	}
 	return array_values( $related );
+}
+
+/**
+ * The separately sold pieces the maker names as fitting this one (`options`, D-222), in the record's order. Only these
+ * are offered: a seat seen in a photograph, or only related, is none.
+ *
+ * @param array  $record   The product's record.
+ * @param array  $finishes afoideli_sanprod_finishes().
+ * @param string $lang     "el" or "en".
+ * @return array<int, array> afoideli_sanprod_piece().
+ */
+function afoideli_sanprod_options( $record, $finishes, $lang ) {
+	$options = array();
+	foreach ( is_array( $record['options'] ?? null ) ? $record['options'] : array() as $option ) {
+		$ref   = is_array( $option ) && is_array( $option['product'] ?? null ) ? $option['product'] : array();
+		$id    = 'product' === ( $ref['type'] ?? null ) && is_string( $ref['id'] ?? null ) ? $ref['id'] : '';
+		$piece = isset( $options[ $id ] ) || $id === ( $record['id'] ?? null ) ? null : afoideli_sanprod_piece( $id, $finishes, $lang );
+		if ( null !== $piece && 1 >= $piece['parts'] ) {
+			$options[ $id ] = $piece;
+		}
+	}
+	return array_values( $options );
+}
+
+/**
+ * The optional piece the address names, and its finish: one id of the record's `options`, given once; one of that piece's
+ * finishes, given once. A piece of one finish is in it. An undecided finish is "".
+ *
+ * @param array $options afoideli_sanprod_options().
+ * @param array $asked   afoideli_sanprod_query().
+ * @return array{0: string, 1: string, 2: bool} [ product id or "", finish id or "", unknown ].
+ */
+function afoideli_sanprod_option( $options, $asked ) {
+	$ids    = $asked[ AFOIDELI_SANPROD_OPTION ] ?? array();
+	$wanted = $asked[ AFOIDELI_SANPROD_OPTION_FINISH ] ?? array();
+	foreach ( $options as $option ) {
+		if ( array( $option['id'] ) !== $ids ) {
+			continue;
+		}
+		$own = array_column( $option['finishes'], 'id' );
+		if ( 1 === count( $wanted ) && in_array( $wanted[0], $own, true ) ) {
+			return array( $option['id'], $wanted[0], false );
+		}
+		return array( $option['id'], 1 === count( $own ) ? $own[0] : '', array() !== $wanted );
+	}
+	return array( '', '', array() !== $ids || array() !== $wanted );
+}
+
+/**
+ * The products of this one's own kind among its related ones, for its dimensions: the same fixture in another width or
+ * mounting, each with a measured width of the same part.
+ *
+ * @param array  $record  The product's record.
+ * @param array  $related afoideli_sanprod_related().
+ * @param string $part    What the measured size is of: "cabinet" or "".
+ * @return array<int, array>
+ */
+function afoideli_sanprod_alternatives( $record, $related, $part ) {
+	if ( ! function_exists( 'afoideli_listing_piece_families' ) ) {
+		return array();
+	}
+	$fixture = static fn( $kinds ) => array_unique( array_map( static fn( $kind ) => preg_replace( '/-(?:wall|floor|top|inset)$/', '', (string) $kind ), $kinds ) );
+	$own     = $fixture( afoideli_listing_piece_families( $record, AFOIDELI_SANPROD_CATEGORY ) );
+	return array_values( array_filter( $related, static fn( $piece ) => '' !== $piece['width'] && $part === $piece['part'] && array() !== array_intersect( $own, $fixture( $piece['kinds'] ) ) ) );
+}
+
+/**
+ * What of the choice another product takes: its address with the finishes it documents too, and those finishes.
+ *
+ * @param array $piece  afoideli_sanprod_piece().
+ * @param array $chosen The chosen finishes, of afoideli_sanprod_finishes().
+ * @return array{0: string, 1: array} [ the address, the finishes ].
+ */
+function afoideli_sanprod_carry( $piece, $chosen ) {
+	$query = array();
+	$picks = array();
+	foreach ( $chosen as $finish ) {
+		if ( isset( $piece['takes'][ $finish['id'] ] ) ) {
+			$query[ $piece['takes'][ $finish['id'] ][0] ] = $finish['id'];
+			$picks[]                                      = $finish;
+		}
+	}
+	if ( array() !== $query && count( $query ) < $piece['parts'] ) {
+		$query['sel'] = 'part';
+	}
+	return array( $piece['path'] . ( array() === $query ? '' : '?' . http_build_query( $query, '', '&', PHP_QUERY_RFC3986 ) ), $picks );
+}
+
+/**
+ * The collection's photographs in rooms, from its prepared card: its own, then those of its products, none the page
+ * shows above. A picture of a piece on a plain ground (inc/piece-frames.php) is no room.
+ *
+ * @param array|null $card  The collection's card of the sanitary collection family.
+ * @param string[]   $shown The addresses the stage holds.
+ * @param string     $lang  "el" or "en".
+ * @return array<int, array> Each: url, width, height, alt.
+ */
+function afoideli_sanprod_rooms( $card, $shown, $lang ) {
+	$rooms = array();
+	foreach ( null === $card ? array() : array_merge( (array) ( $card['rooms'] ?? array() ), (array) ( $card['scenes'] ?? array() ) ) as $picture ) {
+		$room = afoideli_family_picture( is_array( $picture ) ? $picture : null, $lang );
+		if ( null !== $room && $room['width'] >= 900 && ! in_array( $room['url'], $shown, true ) && null === afoideli_look_frame( $room['url'] ) ) {
+			$rooms[ $room['url'] ] = $rooms[ $room['url'] ] ?? $room;
+		}
+	}
+	return array_slice( array_values( $rooms ), 0, AFOIDELI_SANPROD_ROOMS );
 }
 
 /**
@@ -932,31 +1135,38 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 		}
 	}
 	list( $chosen, $unknown ) = afoideli_sanprod_selection( $palettes, $shown, $asked );
-	list( $gallery, $reference ) = afoideli_sanprod_gallery( $record, $finishes, $shown, $chosen, $lang, $labels );
+	$gallery = afoideli_sanprod_gallery( $record, $finishes, $shown, $lang, $labels );
+	$preview = afoideli_sanprod_preview( $record, $parts, $gallery );
+	$related = afoideli_sanprod_related( $record, $finishes, $lang );
+	$options = afoideli_sanprod_options( $record, $finishes, $lang );
+	list( $option, $option_finish, $lost ) = afoideli_sanprod_option( $options, $asked );
+	$unknown = $unknown || $lost;
 
-	$by_id = array();
-	foreach ( $finishes as $finish ) {
-		$by_id[ $finish['id'] ] = $finish;
-	}
+	$by_id = array_column( $finishes, null, 'id' );
+	$picks = array_values( array_intersect_key( $by_id, array_flip( $chosen ) ) );
+	$named = array() !== array_intersect_key( $asked, array_flip( array_column( $palettes, 'key' ) ) );
+	list( $start, $trial ) = afoideli_sanprod_start( $gallery, $preview, $chosen, count( $palettes ), ! in_array( '', array_column( $picks, 'sample' ), true ), $named );
 	$query = array();
-	$names = array();
 	foreach ( $palettes as $palette ) {
 		if ( isset( $chosen[ $palette['part'] ] ) ) {
 			$query[ $palette['key'] ] = $chosen[ $palette['part'] ];
-			$names[]                  = $by_id[ $chosen[ $palette['part'] ] ]['name'];
-		} else {
-			$names[] = 'el' === $lang ? 'Επιλέξτε' : 'Choose';
 		}
 	}
 	if ( count( $query ) > 0 && count( $query ) < count( $palettes ) ) {
 		$query['sel'] = 'part';
+	}
+	if ( '' !== $option ) {
+		$query[ AFOIDELI_SANPROD_OPTION ] = $option;
+		if ( '' !== $option_finish ) {
+			$query[ AFOIDELI_SANPROD_OPTION_FINISH ] = $option_finish;
+		}
 	}
 	// The code the page opens on: the chosen finish's own, where it has one, else the product's.
 	$facts = afoideli_sanprod_facts( $record, $designer, $lang, $labels );
 	$first = isset( $chosen[''] ) ? $by_id[ $chosen[''] ] : null;
 	$code  = null !== $first && '' !== $first['code'] ? $first['code'] : $facts['code'];
 
-	// A repeated collection credit belongs below the choices. Keep any original note about the piece.
+	// The summary's own words about the piece: not its collection's credit, nor its type, which stand elsewhere.
 	$summary = trim( afoideli_family_text( $record['summary'] ?? '', $lang ) );
 	$note    = $summary;
 	if ( '' !== $designer && null !== $coll && '' !== $coll['name'] ) {
@@ -966,10 +1176,10 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 	if ( count( $finishes ) > 1 ) {
 		$note = preg_replace( '/,?\s+(?:available (?:on|in) different finishes|σε διάφορα φινιρίσματα)\.?$/iu', '.', $note );
 	}
+	if ( '' !== $type ) {
+		$note = preg_replace( '/^' . preg_quote( $type, '/' ) . '\.\s+/iu', '', $note );
+	}
 	$note = afoideli_family_product_note( $note, array_merge( array( $lead, $type, $line ), $facts['features'] ) );
-	// A single short fitting option, such as a left or right cabinet, needs no extra disclosure.
-	$inline_feature = '' === $note && ! $facts['technical'] && 1 === count( $facts['features'] ) && mb_strlen( $facts['features'][0], 'UTF-8' ) <= 80;
-
 	$card_picture = afoideli_sanprod_picture( $record['media']['card'] ?? null, $lang );
 	$model        = array(
 		'lang'            => $lang,
@@ -980,6 +1190,7 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 		'name'            => $line,
 		'title'           => $line,
 		'lead'            => $lead,
+		'heading'         => $lead === $name ? afoideli_sanprod_short( $name, $type, afoideli_family_text( $record['type'] ?? '', 'en' ) ) : $lead,
 		'type'            => $type,
 		'path'            => $path,
 		'brand'           => $brand,
@@ -988,69 +1199,40 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 		'note'            => $note,
 		'designer'        => $designer,
 		'facts'           => $facts['facts'],
-		'primary'         => $facts['primary'],
-		'technical'       => $facts['technical'],
+		'sizes'           => $facts['sizes'],
+		'rows'            => $facts['rows'],
 		'code'            => $code,
 		'base_code'       => $facts['code'],
 		'notes'           => $facts['notes'],
-		'option'          => $inline_feature ? $facts['features'][0] : '',
-		'features'        => $inline_feature ? array() : $facts['features'],
+		'features'        => $facts['features'],
 		'parted'          => $parted,
 		'parts'           => $parts,
 		'palettes'        => $palettes,
 		'finish_count'    => count( $finishes ),
 		'chosen'          => $chosen,
-		'chosen_names'    => $names,
+		'picks'           => $picks,
 		'unknown'         => $unknown,
 		'gallery'         => $gallery,
-		'reference'       => $reference,
-		'preview'         => $parted ? afoideli_sanprod_preview( $record, $parts, $lang ) : null,
+		'start'           => $start,
+		'trial'           => $trial,
+		'preview'         => $preview,
+		'options'         => $options,
+		'option'          => $option,
+		'option_finish'   => $option_finish,
+		'alternatives'    => array() === $facts['sizes'] ? array() : afoideli_sanprod_alternatives( $record, $related, function_exists( 'afoideli_lscol_size' ) ? afoideli_lscol_size( $record, $lang )[1] : '' ),
+		'rooms'           => afoideli_sanprod_rooms( $set_card, array_column( $gallery, 'url' ), $lang ),
 		'files'           => afoideli_sanprod_files( $record, $lang ),
-		'related'         => afoideli_sanprod_related( $record, $finishes, $lang ),
+		'related'         => $related,
 		'picture'         => $card_picture,
 		'crumbs'          => afoideli_sanprod_crumbs( $record, $lang, $prefix, $coll, '' !== $type ? $type : $name ),
 		'request'         => 'info',
-		// The address's own selection, kept on the other language's link; none when it asked for none, or for one the
-		// record does not hold.
-		'selection_query' => array() === $query || array() === $asked || $unknown ? '' : http_build_query( $query, '', '&', PHP_QUERY_RFC3986 ),
+		// The address's own selection, kept on the other language's link: what of it the record holds.
+		'selection_query' => array() === $query || array() === $asked ? '' : http_build_query( $query, '', '&', PHP_QUERY_RFC3986 ),
 	);
 
-	// The islands the theme's scripts read: the save toggles (the piece, then each related piece) and the form.
-	$model['band'] = afoideli_family_band( $model );
-	$saves         = array(
-		array(
-			'variant' => 'secondary',
-			'item'    => array(
-				'id'    => $uid,
-				'kind'  => 'model',
-				'name'  => $line,
-				'brand' => $brand['name'],
-				'href'  => $path,
-				'image' => null !== $card_picture ? $card_picture['url'] : null,
-			),
-		),
-	);
-	// From the collection's card, as its name is: a page of this family reads no whole record for it (D-103).
-	$shown            = array_column( $gallery, 'url' );
-	$model['closing'] = null !== $set_card
-		? afoideli_look_room_of( (array) ( $set_card['rooms'] ?? array() ), $coll['name'], $coll['path'], $brand['name'], $lang, $shown )
-		: ( '' !== $set ? afoideli_look_room( afoideli_record( 'collection', $set ), $lang, $prefix, $shown ) : null );
-	foreach ( $model['related'] as $piece ) {
-		$saves[] = array(
-			'item' => array(
-				'id'    => $piece['id'],
-				'kind'  => 'model',
-				'name'  => '' !== $piece['title'] ? $piece['title'] : $piece['name'],
-				'brand' => $piece['brand'],
-				'href'  => $piece['path'],
-				'image' => $piece['picture']['url'],
-			),
-		);
-	}
-	$model['islands'] = array(
-		'SaveToggle'      => $saves,
-		'LiveEnquiryForm' => array( $model['band']['props'] ),
-	);
+	// The island the theme's scripts read: the form. The page's script makes the save buttons (AFD.saved.toggle()).
+	$model['band']    = afoideli_family_band( $model );
+	$model['islands'] = array( 'LiveEnquiryForm' => array( $model['band']['props'] ) );
 	return $model;
 }
 
@@ -1120,9 +1302,9 @@ function afoideli_sanprod_head( $model, $frame ) {
 			),
 			'picture'     => $model['picture'],
 			// The opening photograph is the page's largest picture.
-			'preload'       => array() !== $model['gallery'] ? $model['gallery'][0]['url'] : null,
-			'preload_width' => array() !== $model['gallery'] ? $model['gallery'][0]['width'] : 0,
-			'preload_sizes' => afoideli_sanprod_sizes()['shot'],
+			'preload'       => array() !== $model['gallery'] ? $model['gallery'][ $model['start'] ]['url'] : null,
+			'preload_width' => array() !== $model['gallery'] ? $model['gallery'][ $model['start'] ]['width'] : 0,
+			'preload_sizes' => afoideli_sanprod_sizes()['stage'],
 			'priority'    => true,
 			'hidden'      => ! afoideli_family_published( $record ),
 			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {
@@ -1249,5 +1431,42 @@ function afoideli_sanprod_enquiry_resolve( $greek, $query, $english ) {
 	return array(
 		'key'   => $greek . '?' . http_build_query( $canon, '', '&', PHP_QUERY_RFC3986 ),
 		'label' => implode( ' · ', array_filter( array( trim( $maker . ' ' . (string) ( $record['name'] ?? '' ) ), implode( ' / ', $names ), $code ), 'strlen' ) ),
+	);
+}
+
+/**
+ * What a request names when it asks for a file of a sanitary product: `?doc=<the file's key>` alone, one of the record's
+ * `downloads`, or `?doc=more` for drawings, certificates and other data (inc/enquiry/site.php asks this before the
+ * resolver above). The words are the record's, in Greek as the email is, never the browser's.
+ *
+ * @param string      $greek   The page's Greek path, without query.
+ * @param string|null $query   The query as it came, without "?".
+ * @param bool        $english Whether the address was the English one.
+ * @return array|false|null { key, label }; false when the piece has no such file; null when this is no such address.
+ */
+function afoideli_sanprod_enquiry_file( $greek, $query, $english ) {
+	if ( ! is_string( $query ) || ! str_starts_with( $query, 'doc=' ) || ! is_string( $greek ) || ! preg_match( '#^/products/([a-z0-9]+(?:-[a-z0-9]+)*)$#', $greek, $match ) || ! function_exists( 'afoideli_record' ) ) {
+		return null;
+	}
+	$found = afoideli_sanprod_find( $match[1] );
+	if ( null === $found || ! in_array( $english ? 'en' : 'el', $found['langs'], true ) ) {
+		return null;
+	}
+	$record = $found['record'];
+	$key    = substr( $query, 4 );
+	$label  = AFOIDELI_SANPROD_OTHER_DATA === $key ? afoideli_sanprod_labels( 'el' )['other_data'] : '';
+	foreach ( '' === $label ? afoideli_sanprod_files( $record, 'el' ) : array() as $file ) {
+		if ( '' !== $key && $key === $file['key'] ) {
+			$label = trim( $file['label'] . ' ' . $file['type'] );
+			break;
+		}
+	}
+	if ( '' === $label ) {
+		return false;
+	}
+	$maker = function_exists( 'afoideli_sancol_maker_name' ) ? afoideli_sancol_maker_name( (string) ( $record['brand'] ?? '' ) ) : (string) ( $record['brand'] ?? '' );
+	return array(
+		'key'   => $greek . '?doc=' . $key,
+		'label' => trim( $maker . ' ' . (string) ( $record['name'] ?? '' ) ) . ' · ' . $label,
 	);
 }
