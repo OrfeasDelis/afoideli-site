@@ -1,29 +1,28 @@
-> Made on 16 December 2026 from the records of commit 44de85d by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 24 December 2026 from the records of commit a9badcb by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Coverage: tiles, Provenza
 
 [tiles](README.md) · [All categories](../README.md)
 
-## Tile collection page
+## Collection page
 
 1 collection, 0 cannot be published.
 
 | Collection | Publish | Notes | Missing |
 | --- | :---: | ---: | --- |
-| `provenza-fornace-provenza` | yes | 5 | colours[].base 0 of 4 (lacks calce, paglia, terra +1); colours[].texture 0 of 4 (lacks calce, paglia, terra +1); formats.*[].note 0 of 2 (lacks silktech, silktech-plus); media.wide.position; no material.*; no media.card.shown[]; no media.hero.shown[] |
+| `provenza-fornace-provenza` | yes | 5 | colours[].base 0 of 4 (lacks calce, paglia, terra +1); colours[].texture 0 of 4 (lacks calce, paglia, terra +1); colours[].note 0 of 4 (lacks calce, paglia, terra +1); colours[].desc 0 of 4 (lacks calce, paglia, terra +1); colours[].group 0 of 4 (lacks calce, paglia, terra +1); colours[].setting.src 0 of 4 (lacks calce, paglia, terra +1); colours[].setting.width 0 of 4 (lacks calce, paglia, terra +1); colours[].setting.height 0 of 4 (lacks calce, paglia, terra +1); formats.*[].note 0 of 2 (lacks silktech, silktech-plus); formats.*[].grade 0 of 2 (lacks silktech, silktech-plus); media.card.caption; media.wide.position; no material.*; no formatLegend[]; no media.card.shown[]; no media.hero.shown[]; no grades[]; no packing.columns[]; no packing.rows[] |
 
 ## Product sheet, tile products
 
-6 products, 0 cannot be published.
+5 products, 0 cannot be published.
 
 ### Fornace Provenza (`provenza-fornace-provenza`)
 
-6 products, 0 cannot be published.
+5 products, 0 cannot be published.
 
 | Model | Publish | Notes | Missing |
 | --- | :---: | ---: | --- |
 | `provenza-fornace-provenza-armonia` | yes | 2 | finishes[].group.{el,en} 0 of 4 (lacks calce, paglia, terra +1); summary.{el,en} |
-| `provenza-fornace-provenza-battiscopa` | yes | 3 | finishes[].group.{el,en} 0 of 4 (lacks calce, paglia, terra +1); finishes[].image 0 of 4 (lacks calce, paglia, terra +1); formats[].thickness 0 of 1 (lacks #1); summary.{el,en}; media.card.src; media.card.width; media.card.height; no gallery[] |
 | `provenza-fornace-provenza-mosaico-tessere` | yes | 2 | finishes[].group.{el,en} 0 of 4 (lacks calce, paglia, terra +1); summary.{el,en} |
 | `provenza-fornace-provenza-nodo-maxi` | yes | 2 | finishes[].group.{el,en} 0 of 4 (lacks calce, paglia, terra +1); summary.{el,en} |
 | `provenza-fornace-provenza-nodo-mini` | yes | 2 | finishes[].group.{el,en} 0 of 4 (lacks calce, paglia, terra +1); summary.{el,en} |

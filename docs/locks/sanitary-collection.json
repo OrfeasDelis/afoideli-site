@@ -2,7 +2,7 @@
   "id": "sanitary-collection",
   "title": "Sanitary collection page",
   "state": "locked",
-  "version": 14,
+  "version": 15,
   "lockedOn": "2026-12-16",
   "decision": "D-222",
   "specification": "docs/design/pages/SANITARY_COLLECTION.md",
@@ -230,7 +230,7 @@
     "docs/locks/sanitary-collection.md": "05ec3cabb1389556585614426703d167d71e8448daede39d7d6551c30f7ed0d4",
     "docs/design/pages/SANITARY_COLLECTION.md": "286e90eac7ebf59f77ba74a54c0f64637c689499a43fd0b0c5913221a0f100af",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/sanitary-collection.php": "b87497d36e3170910bd8297b4b96cb5359ac11b9d405dfeb01fdab7cb7448f8f",
-    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "888b1e10c8875a6a6f0dcc26a1ed5247c87659c687ea61c9295be34461ce3e90",
+    "web/wp-content/themes/afoideli/inc/sanitary-collection.php": "fdceb81d9572cfb52a155043b1c20ae0ba3631fc8723e6fd68e2c5c2f135b16f",
     "web/wp-content/themes/afoideli/views/sanitary-collection.php": "cb86566d5b3479d3c6f5b38d6b786a0e7d12e9690dd1ecdec49300dce8a735bf",
     "web/wp-content/themes/afoideli/assets/css/sanitary-collection.css": "57d4850b01aacc71845d099c4268b890c7ac885dacfa9e1fc46c5f720009ef58",
     "web/wp-content/themes/afoideli/assets/js/sanitary-collection.js": "b318d63bb3a0563de882ea3e33bb5c220b84ef2e2cd603647ca57d09445bddcb"
@@ -319,6 +319,12 @@
       "date": "2026-12-24",
       "decision": "D-222",
       "note": "rooms first, one toolbar, the shared look, pinned with the category"
+    },
+    {
+      "version": 15,
+      "date": "2026-12-24",
+      "decision": "D-222",
+      "note": "one naming rule for the three pages; the studio photograph on phones"
     }
   ]
 }

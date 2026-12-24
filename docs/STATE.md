@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-23, after midnight Athens time, on the branch `server-pictures`, by the session that wrote it: **#135 and #136 are merged** (D-215 to D-217), and **the pictures can move to the site's server** (D-220): `npm run media:server`, `send-images.bat`, the setting `AFD_MEDIA_LOCAL`, and one setting for search engines. Waiting on the owner: a host; the step of the deploy workflow in `docs/runbook.md`, "The pictures on the server"; and his approval of the records, all 1,054 of which are still `review` and would not be pages at production. He enriches the collections once the site is live: records by pull request and deploy, pictures straight to the server. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-24, evening Athens time, on the branch `sanitary-experience-build` (#141), by the session that wrote it: **the sanitary category, collections and products are rebuilt on the owner's reference and wait for his review** (D-222), with schema version 5 (`options`, `preview.src`, `preview.review`). Shared by the three: `inc/sanitary-shared.php`, `sanitary.css`, `sanitary.js`; the furniture category keeps its look in files of its own. Waiting on the owner: his look at the wall-hung WC's tracing (take `review` out of the record's `preview` to show it), and the order of merging with the tiles (#140), which also raises the schema to 5: whoever is second runs `npm run schemas:export` again. #137 and #139 are not touched. After a merge the site needs `wp afd import`. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
@@ -41,8 +41,8 @@ No lock is a draft. What is being built is in the open pull requests on GitHub, 
 - **Redesigned in v2 and locked:** the frame, home, brand pages, Moodboards, tap collection (D-184), tiles category (D-186),
   kitchen collection (D-205), and the collection page (D-181), which draws every other category's collections since D-216.
 - **Locked, still with a v1 body in the v2 frame:** the tile product sheet, the tap product and category, and the
-  sanitary category, collection and product.
-- **Built from the records and locked:** the bathroom furniture category, on the sanitary template (D-211, D-213).
+  sanitary pages until #141 is merged.
+- **Built from the records and locked:** the bathroom furniture category (D-211, D-213), in its own files since D-222.
 - **Not built:** a product page of their own for furniture, wall panels, accessories, radiators, wellness and shading: they are
   on the tile product's sheet (D-215). Mirrors, parquet and natural materials have no product; shower enclosures have no record.
 
@@ -157,8 +157,8 @@ Moved unchanged to [`docs/state/history.md`](state/history.md), under the same h
 
 1. **The v2 redesigns that remain** (D-178): the tile product sheet, then the tap product, then the tap category. GPT
    designs each, the owner merges, Claude builds and locks. The message for the product sheet is in
-   `docs/design/CATEGORIES_PLAN.md`, "The v2 messages"; the taps' messages are not written yet. Sanitary follows,
-   unless he says otherwise.
+   `docs/design/CATEGORIES_PLAN.md`, "The v2 messages"; the taps' messages are not written yet. Sanitary is in #141 (D-222),
+   the tiles in #140.
 2. **The furniture data step** (D-113), in its own pull request: schema version 5 (furniture `kind` and `mounting`, a
    second category, a part's codes, what is included, a collection's configurations and its palette by part); the digest
    taught Inda's code tables, Cielo's parts, Zebis's parts lines and Street's configurations; the four series digested

@@ -398,17 +398,28 @@ function afoideli_sanitary_variants( $card ) {
 }
 
 /**
- * A sanitary product's name on its card (D-222): the short one, its collection's with the size its maker names it by, or
- * the model's own; and beside it what the piece is. «Teseo 75» and «Κρεμαστός νιπτήρας μίας οπής», «APP goclean» and
- * «Κρεμαστή λεκάνη», «Itaca» and «Wall-hung WC, rimless». Words of the record only; what it cannot part stays whole.
+ * A sanitary product's name as its card and its page print it (D-222), one rule for the three pages: the short one, its
+ * collection's with the size its maker names it by, or the model's own; and beside it what the piece is. «Teseo 75» and
+ * «Κρεμαστός νιπτήρας μίας οπής», «APP goclean» and «Κρεμαστή λεκάνη», «Itaca» and «Wall-hung WC, rimless». Words of the
+ * record only; what it cannot part stays whole.
  *
  * @param string $name       The record's name.
  * @param string $type       Its type line in the language.
  * @param string $collection Its collection's name, or "".
  * @param string $lang       "el" or "en".
+ * @param bool   $typed      Whether the collection's types tell its products apart (Itaca's): the type then says it all.
  * @return string[] [ name, type ].
  */
-function afoideli_sanitary_names( $name, $type, $collection, $lang ) {
+function afoideli_sanitary_names( $name, $type, $collection, $lang, $typed = false ) {
+	if ( $typed && '' !== $type && '' !== $collection ) {
+		return array( $collection, $type );
+	}
+	$parts = afoideli_sanitary_names_apart( $name, $type, $collection, $lang );
+	return array( $parts[0], mb_strtoupper( mb_substr( $parts[1], 0, 1 ) ) . mb_substr( $parts[1], 1 ) );
+}
+
+/** The parting of afoideli_sanitary_names(), before its second half is given a capital. The same parameters. */
+function afoideli_sanitary_names_apart( $name, $type, $collection, $lang ) {
 	$title = afoideli_sanitary_card_title( $name, $type, $collection, $lang );
 	if ( $title !== $name ) {
 		$parts = explode( ' · ', $title, 2 );

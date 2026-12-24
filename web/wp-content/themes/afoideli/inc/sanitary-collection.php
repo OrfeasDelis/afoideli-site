@@ -256,38 +256,14 @@ function afoideli_sancol_size( $size ) {
 }
 
 /**
- * A card's two lines (D-222): the short name (its collection's, or the model's of its own) and what it is. Where the
- * collection's types tell its products apart the type says it; else the product's name does, taken apart: «Teseo 75 With
- * Wall-Mounted Cabinet» is Teseo 75, with wall-mounted cabinet, and «APP gosilent wall-hung wc» is APP. A name
- * without the collection's or a model's (Enjoy's «Wall-hung toilet») is itself what the piece is.
+ * A card's two lines (D-222), by the rule of the three sanitary pages (afoideli_sanitary_names()).
  *
  * @param array  $card A card of afoideli_listing_slice().
  * @param string $lang "el" or "en".
  * @return array{0: string, 1: string}
  */
 function afoideli_sancol_names( $card, $lang ) {
-	$set  = (string) $card['set_name'];
-	$name = (string) $card['name'];
-	$type = (string) $card['type'];
-	if ( $card['line'] !== $name && '' !== $type ) {
-		return array( $set, $type );
-	}
-	$title = afoideli_sanitary_card_title( $name, $type, $set, $lang );
-	if ( str_contains( $title, ' · ' ) ) {
-		return explode( ' · ', $title, 2 );
-	}
-	if ( $title !== $name ) {
-		return array( $set, $title );
-	}
-	$rest = '' !== $set && str_starts_with( $name, $set . ' ' ) ? substr( $name, strlen( $set ) + 1 ) : '';
-	if ( preg_match( '/^(?:(\d+) )?(\D.*)$/u', $rest, $match ) ) {
-		return array( trim( $set . ' ' . $match[1] ), mb_strtoupper( mb_substr( $match[2], 0, 1 ) ) . mb_substr( $match[2], 1 ) );
-	}
-	// The maker's model in capitals, then a description that is not.
-	if ( '' === $rest && preg_match( '/^(\p{Lu}[\p{Lu}\d]+(?: (?:[\p{Lu}\d]+|\/)(?= ))*) (\p{Ll}.*)$/u', $name, $match ) ) {
-		return array( $match[1], mb_strtoupper( mb_substr( $match[2], 0, 1 ) ) . mb_substr( $match[2], 1 ) );
-	}
-	return '' === $rest ? array( $set, $name ) : array( $name, $type );
+	return afoideli_sanitary_names( (string) $card['name'], (string) $card['type'], (string) $card['set_name'], $lang, $card['line'] !== $card['name'] );
 }
 
 /**

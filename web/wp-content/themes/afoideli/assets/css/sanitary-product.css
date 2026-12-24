@@ -232,7 +232,8 @@
   .ad-page .sw-product .product-type { grid-column:1/-1; margin-top:5px; font-size:.96rem; }
   .ad-page .sw-product .stagebox { order:2; position:static; margin-inline:calc(-1*var(--pad)); padding:0; }
   .ad-page .sw-product .stage { height:clamp(241px,36svh,415px); min-height:0; max-height:none; }
-  /* The piece alone stands above the controls that lie over the picture. */
+  /* The piece alone stands above the controls that lie over the picture: a studio photograph fills the width, and its floor goes on under them. */
+  .ad-page .sw-product .stage:has(.mode) { height:calc(75vw + 52px); }
   .ad-page .sw-product .stage:has(.mode):is(.is-cut, .is-studio) :is(#picture, .elevation) { bottom:52px; }
   .ad-page .sw-product .stage-ui { inset:auto var(--pad) 11px; gap:5px; }
   .ad-page .sw-product .mode { padding-inline:3px; }
@@ -240,7 +241,7 @@
   .ad-page .sw-product .mode button[aria-pressed=true]::after { inset-inline:7px; }
   .ad-page .sw-product .stage-ui .steppers { gap:5px; }
   .ad-page .sw-product .below { flex-wrap:nowrap; align-items:flex-start; min-height:38px; gap:9px; padding:9px var(--pad) 0; }
-  .ad-page .sw-product .thumbnav { gap:5px; }
+  .ad-page .sw-product .thumbnav { gap:5px; flex:0 0 auto; max-width:min(240px, 62vw); }
   .ad-page .sw-product .thumbnav a { width:44px; height:44px; }
   .ad-page .sw-product .caption { min-height:44px; font-size:.77rem; line-height:1.25; }
   .ad-page .sw-product .config { order:3; padding-top:14px; }

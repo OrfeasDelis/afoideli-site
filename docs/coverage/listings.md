@@ -1,8 +1,103 @@
-> Made on 16 December 2026 from the records of commit 44de85d by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 24 December 2026 from the records of commit a9badcb by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Listings
 
 What each category page's cards and filters read of its records (`listing.reads` of the page's lock), and which records lack a field. Nothing here stops a record from being published: the listing's lock says what the page shows when a field is silent.
+
+## brand (all)
+
+### Collections: 0
+
+| Field | Records that lack it | Which |
+| --- | ---: | --- |
+| `name` | 0 |  |
+| `brand` | 0 |  |
+| `media.card` | 0 |  |
+| `media.hero` | 0 |  |
+| `keyFacts[].label` | 0 |  |
+| `keyFacts[].value` | 0 |  |
+
+## brands (all)
+
+### Collections: 0
+
+| Field | Records that lack it | Which |
+| --- | ---: | --- |
+| `brand` | 0 |  |
+| `name` | 0 |  |
+| `media.hero` | 0 |  |
+| `media.card` | 0 |  |
+
+### Products: 0
+
+| Field | Records that lack it | Which |
+| --- | ---: | --- |
+| `brand` | 0 |  |
+
+## catalogue-category (all)
+
+### Collections: 0
+
+| Field | Records that lack it | Which |
+| --- | ---: | --- |
+| `name` | 0 |  |
+| `brand` | 0 |  |
+| `summary` | 0 |  |
+| `media.card` | 0 |  |
+| `media.hero` | 0 |  |
+| `colours[].id` | 0 |  |
+| `colours[].name` | 0 |  |
+| `colours[].swatch` | 0 |  |
+
+### Products: 0
+
+| Field | Records that lack it | Which |
+| --- | ---: | --- |
+| `name` | 0 |  |
+| `brand` | 0 |  |
+| `type` | 0 |  |
+| `media.card` | 0 |  |
+
+## furniture-category (furniture)
+
+### Collections: 5
+
+| Field | Records that lack it | Which |
+| --- | ---: | --- |
+| `name` | 0 |  |
+| `brand` | 0 |  |
+| `media.card` | 0 |  |
+| `media.hero` | 0 |  |
+| `colours[].swatch` | 3 | `antonio-lupi-street`, `inda-testadura`, `zebis-smile` |
+
+### Products: 43
+
+| Field | Records that lack it | Which |
+| --- | ---: | --- |
+| `name` | 0 |  |
+| `brand` | 0 |  |
+| `type` | 0 |  |
+| `media.card` | 0 |  |
+| `mounting` | 43 | `ceramica-cielo-ares-cabinet-unit-with-washbasin`, `ceramica-cielo-ermes-cabinet-with-washbasin`, `inda-testadura-alicudi`, `inda-testadura-botticelli`, `inda-testadura-caravaggio-free`, `inda-testadura-creta`, `inda-testadura-dharma`, `inda-testadura-galileo-ovale`, … |
+| `finishes[].id` | 20 | `zebis-matrix-070`, `zebis-matrix-090`, `zebis-sentimenti-080`, `zebis-smile-050`, `zebis-smile-050me`, `zebis-smile-060`, `zebis-smile-061`, `zebis-smile-061e`, … |
+| `finishes[].name` | 20 | `zebis-matrix-070`, `zebis-matrix-090`, `zebis-sentimenti-080`, `zebis-smile-050`, `zebis-smile-050me`, `zebis-smile-060`, `zebis-smile-061`, `zebis-smile-061e`, … |
+| `finishes[].swatch` | 23 | `inda-testadura-dharma`, `inda-testadura-salina`, `inda-testadura-tiziano-bianco`, `zebis-matrix-070`, `zebis-matrix-090`, `zebis-sentimenti-080`, `zebis-smile-050`, `zebis-smile-050me`, … |
+| `keyFacts[].label` | 41 | `inda-testadura-alicudi`, `inda-testadura-botticelli`, `inda-testadura-caravaggio-free`, `inda-testadura-creta`, `inda-testadura-dharma`, `inda-testadura-galileo-ovale`, `inda-testadura-galileo-rettangolo`, `inda-testadura-ghibli`, … |
+| `keyFacts[].value` | 41 | `inda-testadura-alicudi`, `inda-testadura-botticelli`, `inda-testadura-caravaggio-free`, `inda-testadura-creta`, `inda-testadura-dharma`, `inda-testadura-galileo-ovale`, `inda-testadura-galileo-rettangolo`, `inda-testadura-ghibli`, … |
+
+## kitchen-collection (kitchens)
+
+### Products: 9
+
+| Field | Records that lack it | Which |
+| --- | ---: | --- |
+| `name` | 0 |  |
+| `type` | 0 |  |
+| `media.card` | 0 |  |
+| `keyFacts[].label` | 0 |  |
+| `keyFacts[].value` | 0 |  |
+| `features[]` | 7 | `scavolini-poetica-2`, `scavolini-poetica-3`, `scavolini-poetica-3-1`, `scavolini-poetica-4`, `scavolini-poetica-4-1`, `scavolini-poetica-5`, `scavolini-poetica-6` |
+| `doors[]` | 0 |  |
 
 ## sanitary-category (sanitary)
 
@@ -12,11 +107,11 @@ What each category page's cards and filters read of its records (`listing.reads`
 | --- | ---: | --- |
 | `name` | 0 |  |
 | `brand` | 0 |  |
-| `summary` | 0 |  |
 | `media.card` | 0 |  |
+| `media.hero` | 0 |  |
+| `media.wide` | 3 | `ceramica-cielo-enjoy`, `ceramica-cielo-itaca`, `ceramica-flaminia-app` |
+| `media.gallery` | 4 | `ceramica-cielo-enjoy`, `ceramica-cielo-itaca`, `ceramica-cielo-teseo`, `ceramica-flaminia-app` |
 | `colours[].swatch` | 0 |  |
-| `keyFacts[].label` | 0 |  |
-| `keyFacts[].value` | 0 |  |
 
 ### Products: 51
 
@@ -33,6 +128,38 @@ What each category page's cards and filters read of its records (`listing.reads`
 | `keyFacts[].label` | 1 | `ceramica-cielo-teseo-140-wall-hung-washbasin` |
 | `keyFacts[].value` | 1 | `ceramica-cielo-teseo-140-wall-hung-washbasin` |
 
+## sanitary-collection (sanitary)
+
+### Collections: 4
+
+| Field | Records that lack it | Which |
+| --- | ---: | --- |
+| `name` | 0 |  |
+| `brand` | 0 |  |
+| `colours[].name` | 0 |  |
+
+### Products: 51
+
+| Field | Records that lack it | Which |
+| --- | ---: | --- |
+| `name` | 0 |  |
+| `brand` | 0 |  |
+| `type` | 0 |  |
+| `media.card` | 0 |  |
+| `mounting` | 18 | `ceramica-cielo-itaca-fitting-bidet-dispenser`, `ceramica-cielo-itaca-fitting-oval-washbasin`, `ceramica-cielo-itaca-fitting-wc-roll-holder`, `ceramica-cielo-itaca-floor-module-40`, `ceramica-cielo-itaca-integrated-fitting-wc-bidet`, `ceramica-cielo-itaca-washbasin-central-floor-cabinet`, `ceramica-cielo-itaca-washbasin-floor-cabinet-128`, `ceramica-cielo-itaca-washbasin-floor-cabinet-90`, … |
+| `finishes[].id` | 0 |  |
+| `finishes[].name` | 0 |  |
+| `finishes[].swatch` | 0 |  |
+| `gallery[].src` | 0 |  |
+| `gallery[].width` | 0 |  |
+| `gallery[].height` | 0 |  |
+| `gallery[].alt` | 0 |  |
+| `gallery[].caption` | 49 | `ceramica-cielo-enjoy-ejbi`, `ceramica-cielo-enjoy-ejbs`, `ceramica-cielo-enjoy-ejla50-wall-hung`, `ceramica-cielo-enjoy-ejla60-wall-hung`, `ceramica-cielo-enjoy-ejlasiq`, `ceramica-cielo-enjoy-ejlasit`, `ceramica-cielo-enjoy-ejlaspo`, `ceramica-cielo-enjoy-ejlaspr`, … |
+| `keyFacts[].label` | 1 | `ceramica-cielo-teseo-140-wall-hung-washbasin` |
+| `keyFacts[].value` | 1 | `ceramica-cielo-teseo-140-wall-hung-washbasin` |
+| `downloads[].label` | 0 |  |
+| `downloads[].file` | 51 | `ceramica-cielo-enjoy-ejbi`, `ceramica-cielo-enjoy-ejbs`, `ceramica-cielo-enjoy-ejla50-wall-hung`, `ceramica-cielo-enjoy-ejla60-wall-hung`, `ceramica-cielo-enjoy-ejlasiq`, `ceramica-cielo-enjoy-ejlasit`, `ceramica-cielo-enjoy-ejlaspo`, `ceramica-cielo-enjoy-ejlaspr`, … |
+
 ## tap-category (taps)
 
 ### Collections: 6
@@ -43,6 +170,8 @@ What each category page's cards and filters read of its records (`listing.reads`
 | `brand` | 0 |  |
 | `summary` | 0 |  |
 | `media.card` | 0 |  |
+| `colours[].id` | 0 |  |
+| `media.hero` | 0 |  |
 | `keyFacts[].label` | 0 |  |
 | `keyFacts[].value` | 0 |  |
 
@@ -56,6 +185,14 @@ What each category page's cards and filters read of its records (`listing.reads`
 | `use` | 71 | `fantini-nostromo-5002e895`, `fantini-nostromo-5002g995`, `fima-slide-f5803n2`, `fima-slide-f5803n7`, `fima-slide-f5809x1`, `fima-slide-f5809x2`, `fima-slide-f5809x6`, `fima-slide-f5809x7`, … |
 | `media.card` | 0 |  |
 | `finishes[].name` | 12 | `treemme-aurelia-it-2c11-cc-au-zz`, `treemme-aurelia-it-2c18-cc-au-zz`, `treemme-aurelia-it-2c22-cc-au-zz`, `treemme-aurelia-it-2c61-cc-zz-zz`, `treemme-aurelia-it-2c68-cc-au-zz`, `treemme-aurelia-it-rtbr-364-cc`, `treemme-aurelia-rwit-2c03-cc-50`, `treemme-aurelia-rwit-2c14-cc-50`, … |
+| `finishes[].id` | 12 | `treemme-aurelia-it-2c11-cc-au-zz`, `treemme-aurelia-it-2c18-cc-au-zz`, `treemme-aurelia-it-2c22-cc-au-zz`, `treemme-aurelia-it-2c61-cc-zz-zz`, `treemme-aurelia-it-2c68-cc-au-zz`, `treemme-aurelia-it-rtbr-364-cc`, `treemme-aurelia-rwit-2c03-cc-50`, `treemme-aurelia-rwit-2c14-cc-50`, … |
+| `finishes[].swatch` | 152 | `fima-slide-f5801`, `fima-slide-f5801-h`, `fima-slide-f5801-p`, `fima-slide-f5801l`, `fima-slide-f5802`, `fima-slide-f5803n1`, `fima-slide-f5803n2`, `fima-slide-f5803n7`, … |
+| `gallery[].src` | 0 |  |
+| `gallery[].alt.el` | 0 |  |
+| `gallery[].alt.en` | 0 |  |
+| `gallery[].width` | 0 |  |
+| `gallery[].height` | 0 |  |
+| `gallery[].position` | 256 | `fantini-nostromo-24028436`, `fantini-nostromo-24028496`, `fantini-nostromo-42021804f`, `fantini-nostromo-42021804wf`, `fantini-nostromo-42021806wf`, `fantini-nostromo-50022504wf`, `fantini-nostromo-50028430`, `fantini-nostromo-50028431`, … |
 | `keyFacts[].label` | 0 |  |
 | `keyFacts[].value` | 0 |  |
 
@@ -67,7 +204,6 @@ What each category page's cards and filters read of its records (`listing.reads`
 | --- | ---: | --- |
 | `name` | 0 |  |
 | `brand` | 0 |  |
-| `summary` | 0 |  |
 | `media.card` | 0 |  |
 | `colours[].id` | 1 | `kronos-crush` |
 | `colours[].name` | 1 | `kronos-crush` |
@@ -78,20 +214,12 @@ What each category page's cards and filters read of its records (`listing.reads`
 | `keyFacts[].label` | 1 | `kronos-crush` |
 | `keyFacts[].value` | 1 | `kronos-crush` |
 
-### Products: 551
+### Products: 357
 
 | Field | Records that lack it | Which |
 | --- | ---: | --- |
 | `name` | 0 |  |
-| `brand` | 0 |  |
-| `type` | 0 |  |
-| `media.card` | 0 |  |
-| `finishes[].id` | 33 | `wow-design-alchemist-alchemist-rounded-edge`, `wow-design-aquarelle-aquarelle-rounded-edge`, `wow-design-bits-bits-edge`, `wow-design-casablanca-cb-rounded-edge`, `wow-design-casbah-casbah-edge`, `wow-design-colour-notes-cn-rounded-edge`, `wow-design-crafted-rounded-edge-hm-1-1x15cm`, `wow-design-crafted-rounded-edge-hm-1-1x25cm`, … |
-| `finishes[].name` | 33 | `wow-design-alchemist-alchemist-rounded-edge`, `wow-design-aquarelle-aquarelle-rounded-edge`, `wow-design-bits-bits-edge`, `wow-design-casablanca-cb-rounded-edge`, `wow-design-casbah-casbah-edge`, `wow-design-colour-notes-cn-rounded-edge`, `wow-design-crafted-rounded-edge-hm-1-1x15cm`, `wow-design-crafted-rounded-edge-hm-1-1x25cm`, … |
-| `formats[].format` | 42 | `mutina-faces-figures-body`, `mutina-faces-figures-ears`, `mutina-faces-figures-eyes`, `mutina-faces-figures-face`, `mutina-faces-figures-figure`, `mutina-faces-figures-mouths`, `mutina-faces-figures-nipples`, `mutina-faces-figures-noses`, … |
-| `formats[].thickness` | 43 | `mutina-faces-figures-body`, `mutina-faces-figures-ears`, `mutina-faces-figures-eyes`, `mutina-faces-figures-face`, `mutina-faces-figures-figure`, `mutina-faces-figures-mouths`, `mutina-faces-figures-nipples`, `mutina-faces-figures-noses`, … |
-| `formats[].codes` | 42 | `mutina-faces-figures-body`, `mutina-faces-figures-ears`, `mutina-faces-figures-eyes`, `mutina-faces-figures-face`, `mutina-faces-figures-figure`, `mutina-faces-figures-mouths`, `mutina-faces-figures-nipples`, `mutina-faces-figures-noses`, … |
-| `gallery[].src` | 21 | `ceramica-sant-agostino-lunaris-ang-gradone-120-dx`, `ceramica-sant-agostino-lunaris-ang-gradone-120-sx`, `ceramica-sant-agostino-lunaris-battiscopa-60`, `ceramica-sant-agostino-lunaris-gradone-120`, `florim-authentic-luxe-honeycomb`, `florim-authentic-luxe-rustic-edge-60x60`, `florim-authentic-luxe-slats`, `florim-easy-life-craggy-brick`, … |
+| `formats[].codes` | 9 | `mutina-faces-figures-body`, `mutina-faces-figures-ears`, `mutina-faces-figures-eyes`, `mutina-faces-figures-face`, `mutina-faces-figures-figure`, `mutina-faces-figures-mouths`, `mutina-faces-figures-nipples`, `mutina-faces-figures-noses`, … |
 | `keyFacts[].label` | 0 |  |
 | `keyFacts[].value` | 0 |  |
 
@@ -102,8 +230,6 @@ No category page is drawn from these records until the category's listing family
 | Category | Collections | Products |
 | --- | ---: | ---: |
 | accessories | 3 | 29 |
-| furniture | 5 | 43 |
-| kitchens | 1 | 9 |
 | mirrors | 1 | 0 |
 | natural-materials | 1 | 0 |
 | parquet | 1 | 0 |

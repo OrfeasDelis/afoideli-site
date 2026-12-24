@@ -157,7 +157,7 @@ $afoideli_long = mb_strlen( $afoideli_m['heading'], 'UTF-8' ) > 16;
 		</div>
 	</div>
 <?php endif; ?>
-	<div class="intro"><p class="eyebrow"><a href="<?php echo esc_url( afoideli_url( $afoideli_m['brand']['path'] ) ); ?>"><?php echo esc_html( $afoideli_m['brand']['name'] ); ?></a></p><h1<?php echo $afoideli_long ? ' class="long"' : ''; ?>><?php echo esc_html( $afoideli_m['heading'] ); ?></h1><?php if ( '' !== $afoideli_m['type'] && $afoideli_m['type'] !== $afoideli_m['heading'] ) : ?><p class="product-type"><?php echo esc_html( $afoideli_m['type'] ); ?></p><?php endif; ?></div>
+	<div class="intro"><p class="eyebrow"><a href="<?php echo esc_url( afoideli_url( $afoideli_m['brand']['path'] ) ); ?>"><?php echo esc_html( $afoideli_m['brand']['name'] ); ?></a></p><h1<?php echo $afoideli_long ? ' class="long"' : ''; ?>><?php echo esc_html( $afoideli_m['heading'] ); ?></h1><?php if ( '' !== $afoideli_m['kind_line'] && $afoideli_m['kind_line'] !== $afoideli_m['heading'] ) : ?><p class="product-type"><?php echo esc_html( $afoideli_m['kind_line'] ); ?></p><?php endif; ?></div>
 	<form class="config" method="get" action="<?php echo esc_url( afoideli_url( $afoideli_m['path'] ) ); ?>" autocomplete="off">
 	<p id="badlink" role="status"<?php echo $afoideli_m['unknown'] ? '' : ' hidden'; ?>><?php echo esc_html( $afoideli_l['not_found'] ); ?></p>
 <?php if ( array() !== $afoideli_m['palettes'] ) : ?>

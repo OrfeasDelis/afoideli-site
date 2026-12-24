@@ -882,13 +882,12 @@ function afoideli_sanprod_piece( $id, $finishes, $lang ) {
 	$type    = trim( (string) ( $card['type'] ?? '' ) );
 	$line    = null !== $entry ? trim( (string) ( $entry['line'] ?? '' ) ) : '';
 	$typed   = '' !== $line && $line === $type && '' !== (string) ( $entry['set_name'] ?? '' );
-	// A maker's name ends in its type in English: a Greek page reads it from the piece's English card.
-	$print   = $typed || 'en' === $lang ? '' : (string) ( afoideli_sanprod_card( AFOIDELI_SANPROD_CAT_FAMILY, 'en', '', 'product', $id )['type'] ?? '' );
+	$names   = afoideli_sanitary_names( (string) ( $card['name'] ?? '' ), $type, null !== $entry ? (string) ( $entry['set_name'] ?? '' ) : '', $lang, $typed );
 	$full    = '' !== $line ? $line : ( '' !== $type ? $type : (string) ( $card['name'] ?? '' ) );
 	return array(
 		'id'       => $id,
-		'name'     => $typed ? (string) $entry['set_name'] : afoideli_sanprod_short( (string) ( $card['name'] ?? '' ), $type, $print ),
-		'type'     => $type,
+		'name'     => $names[0],
+		'type'     => $names[1],
 		'title'    => implode( ' · ', array_filter( array( null !== $entry ? (string) ( $entry['set_name'] ?? '' ) : '', $full ), 'strlen' ) ),
 		'brand'    => is_array( $card['brand'] ?? null ) ? (string) ( $card['brand']['name'] ?? '' ) : '',
 		'path'     => ( 'en' === $lang ? '/en' : '' ) . '/products/' . $card['slug'],
@@ -907,26 +906,6 @@ function afoideli_sanprod_piece( $id, $finishes, $lang ) {
 		'finishes' => $chart,
 		'takes'    => $takes,
 	);
-}
-
-/**
- * A product's name without the words of its type that end it, when the type is shown beside it («APP wall hung wc» with
- * «wall hung wc» is «APP»): the same rule for every maker, by the words themselves. The type in English is the one a
- * maker's name repeats.
- *
- * @param string $name  The product's name.
- * @param string $type  Its type in the page's language.
- * @param string $print Its type in English, where known.
- * @return string
- */
-function afoideli_sanprod_short( $name, $type, $print = '' ) {
-	foreach ( array( $type, $print ) as $words ) {
-		$words = trim( (string) $words );
-		if ( '' !== $words && preg_match( '/^(.*\S)\s+' . preg_quote( $words, '/' ) . '$/iu', $name, $match ) ) {
-			return $match[1];
-		}
-	}
-	return $name;
 }
 
 /**
@@ -1110,6 +1089,8 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 	$type = trim( afoideli_family_text( $record['type'] ?? '', $lang ) );
 	$lead = $typed && null !== $coll && '' !== $coll['name'] && '' !== $type ? $coll['name'] : $name;
 	$line = '' !== $type ? $lead . ' · ' . $type : $lead;
+	// What the page prints as its heading and beneath it: the rule of the cards that lead here.
+	$names_shown = afoideli_sanitary_names( $name, $type, null !== $coll ? $coll['name'] : '', $lang, $typed );
 
 	// The finishes, their parts and palettes, what the gallery shows and the opening selection.
 	$finishes = afoideli_sanprod_finishes( $record, $lang );
@@ -1190,7 +1171,8 @@ function afoideli_sanprod_model( $hit, $lang, $asked ) {
 		'name'            => $line,
 		'title'           => $line,
 		'lead'            => $lead,
-		'heading'         => $lead === $name ? afoideli_sanprod_short( $name, $type, afoideli_family_text( $record['type'] ?? '', 'en' ) ) : $lead,
+		'heading'         => $names_shown[0],
+		'kind_line'       => $names_shown[1],
 		'type'            => $type,
 		'path'            => $path,
 		'brand'           => $brand,

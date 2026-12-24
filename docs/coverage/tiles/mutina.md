@@ -1,17 +1,17 @@
-> Made on 16 December 2026 from the records of commit 44de85d by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 24 December 2026 from the records of commit a9badcb by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Coverage: tiles, Mutina
 
 [tiles](README.md) · [All categories](../README.md)
 
-## Tile collection page
+## Collection page
 
 2 collections, 0 cannot be published.
 
 | Collection | Publish | Notes | Missing |
 | --- | :---: | ---: | --- |
-| `mutina-din` | yes | 7 | technical.rows[].norm 8 of 17 (lacks DCOF, BS 7976-2, VOC Emission +6); technical.rows[].values[] 8 of 17 (lacks DCOF, BS 7976-2, VOC Emission +6); colours[].base 0 of 8 (lacks white, black, light-blue +5); colours[].texture 0 of 8 (lacks white, black, light-blue +5); formats.*[].codes.* 0 of 2 (lacks matt, glossy); sub; media.card.position; media.hero.position; media.wide.position; no media.card.shown[]; no media.hero.shown[] |
-| `mutina-faces-figures` | yes | 7 | technical.rows[].values[] 0 of 22 (lacks water absorption #1, breaking strength, thermal shock resistance +19); technical.rows[].norm 14 of 22 (lacks DCOF, VOC Emission, Declaration of Contents +5); colours[].base 0 of 4 (lacks chalk, sand, clay +1); colours[].texture 0 of 4 (lacks chalk, sand, clay +1); sub; media.card.position; media.hero.position; media.wide.position; no formats.*; no thickness[]; no media.card.shown[]; no media.hero.shown[] |
+| `mutina-din` | yes | 7 | technical.rows[].norm 8 of 17 (lacks DCOF, BS 7976-2, VOC Emission +6); technical.rows[].values[] 8 of 17 (lacks DCOF, BS 7976-2, VOC Emission +6); colours[].base 0 of 8 (lacks white, black, light-blue +5); colours[].texture 0 of 8 (lacks white, black, light-blue +5); colours[].note 0 of 8 (lacks white, black, light-blue +5); colours[].desc 0 of 8 (lacks white, black, light-blue +5); colours[].group 0 of 8 (lacks white, black, light-blue +5); colours[].setting.src 0 of 8 (lacks white, black, light-blue +5); colours[].setting.width 0 of 8 (lacks white, black, light-blue +5); colours[].setting.height 0 of 8 (lacks white, black, light-blue +5); formats.*[].codes.* 0 of 2 (lacks matt, glossy); formats.*[].grade 0 of 2 (lacks matt, glossy); sub; media.card.caption; media.card.position; media.hero.position; media.wide.position; no formatLegend[]; no media.card.shown[]; no media.hero.shown[]; no grades[]; no packing.columns[]; no packing.rows[] |
+| `mutina-faces-figures` | yes | 7 | technical.rows[].values[] 0 of 22 (lacks water absorption #1, breaking strength, thermal shock resistance +19); technical.rows[].norm 14 of 22 (lacks DCOF, VOC Emission, Declaration of Contents +5); colours[].base 0 of 4 (lacks chalk, sand, clay +1); colours[].texture 0 of 4 (lacks chalk, sand, clay +1); colours[].note 0 of 4 (lacks chalk, sand, clay +1); colours[].desc 0 of 4 (lacks chalk, sand, clay +1); colours[].group 0 of 4 (lacks chalk, sand, clay +1); colours[].setting.src 0 of 4 (lacks chalk, sand, clay +1); colours[].setting.width 0 of 4 (lacks chalk, sand, clay +1); colours[].setting.height 0 of 4 (lacks chalk, sand, clay +1); sub; media.card.caption; media.card.position; media.hero.position; media.wide.position; no formats.*; no formatLegend[]; no thickness[]; no media.card.shown[]; no media.hero.shown[]; no grades[]; no packing.columns[]; no packing.rows[] |
 
 ## Product sheet, tile products
 

@@ -2,7 +2,7 @@
   "id": "sanitary-product",
   "title": "Sanitary product page",
   "state": "locked",
-  "version": 12,
+  "version": 13,
   "lockedOn": "2026-12-17",
   "decision": "D-222",
   "specification": "docs/design/pages/SANITARY_PRODUCT.md",
@@ -164,9 +164,9 @@
   "pins": {
     "docs/locks/sanitary-product.md": "47f596288dec1ec35247af727550c46ed4f14fc5fc6eeed13baadf1e982899c1",
     "docs/design/pages/SANITARY_PRODUCT.md": "b20248e92380f80f38a962b93b5627f27afeb77bbfe46544c886deddb2d1bb9a",
-    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "4632e03ea9837325e30a90ddd1ffb7bf7ca4f59235796a72cbd03873338c6048",
-    "web/wp-content/themes/afoideli/views/sanitary-product.php": "76964c72cb8fa4e8fc85ee7e85966051f5bda6cbeca8b609d1fb6d1eef61e2a0",
-    "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "a6c09a03c95255ce82b799f19423b5d65074e7663782db515097f5164281d262",
+    "web/wp-content/themes/afoideli/inc/sanitary-product.php": "2bc0982f75f7b02bafb3b6be618820b1cbf384650b97b45e2f5ffa07851d1e49",
+    "web/wp-content/themes/afoideli/views/sanitary-product.php": "8c2545352eeae3fb41588e05a80eda7fa06b1e3235a28c177a287ba8f429f15f",
+    "web/wp-content/themes/afoideli/assets/css/sanitary-product.css": "54ebea01bf43de54e01adb97e1987c2bdb9d7db6a5535bd899cf9550da633510",
     "web/wp-content/themes/afoideli/assets/js/sanitary-product.js": "a12b7318d73c3f06fd998e5dd11cace8299a4ada42bccf42ed9e5130b5fe9bd5"
   },
   "history": [
@@ -241,6 +241,12 @@
       "date": "2026-12-24",
       "decision": "D-222",
       "note": "rooms first, one toolbar, the shared look, pinned with the category"
+    },
+    {
+      "version": 13,
+      "date": "2026-12-24",
+      "decision": "D-222",
+      "note": "one naming rule for the three pages; the studio photograph on phones"
     }
   ]
 }
