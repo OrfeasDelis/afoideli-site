@@ -297,13 +297,19 @@ afoideli_family_register(
  * @return array|null
  */
 function afoideli_tc_page( $hit, $request ) {
+	// Tiles have their picker, with a view, a sheet and a script of its own (D-221, inc/tile-picker.php).
+	$tiles = 'tiles' === $hit['record']['category'];
 	return afoideli_family_page(
-		AFOIDELI_TC_FAMILY,
+		$tiles ? AFOIDELI_PICKER_FAMILY : AFOIDELI_TC_FAMILY,
 		$request,
-		static function ( $lang, $frame ) use ( $hit ) {
-			$model = afoideli_tc_model( $hit['record'], $lang, $hit['langs'], afoideli_tc_query() );
+		static function ( $lang, $frame ) use ( $hit, $tiles ) {
+			$query = afoideli_tc_query();
+			$model = afoideli_tc_model( $hit['record'], $lang, $hit['langs'], $query );
+			if ( $tiles ) {
+				$model = afoideli_picker_model( $model, array_merge( $query, afoideli_picker_query() ) );
+			}
 			return array(
-				'main'    => afoideli_family_view( 'tile-collection', array( 'afoideli_tc' => $model ) ),
+				'main'    => $tiles ? afoideli_family_view( 'tile-picker', array( 'afoideli_picker' => $model ) ) : afoideli_family_view( 'tile-collection', array( 'afoideli_tc' => $model ) ),
 				'head'    => afoideli_tc_head( $model, $frame ),
 				'islands' => (object) $model['islands'],
 				'query'   => $model['selection_query'],
@@ -456,7 +462,7 @@ function afoideli_tc_crumbs( $record, $lang, $prefix ) {
  *
  * @param array  $record The record.
  * @param string $lang   "el" or "en".
- * @return array<int, array> Each: url, width, height, alt, position, caption, shown.
+ * @return array<int, array> Each: url, width, height, alt, position, caption, credit, pdf, shown.
  */
 function afoideli_tc_gallery( $record, $lang ) {
 	$media    = is_array( $record['media'] ?? null ) ? $record['media'] : array();
@@ -489,6 +495,8 @@ function afoideli_tc_gallery( $record, $lang ) {
 			'alt'      => afoideli_family_text( $picture['alt'] ?? '', $lang ),
 			'position' => is_string( $picture['position'] ?? null ) && preg_match( '/^[0-9.]+% [0-9.]+%$/', $picture['position'] ) ? $picture['position'] : '',
 			'caption'  => afoideli_family_text( $picture['caption'] ?? '', $lang ),
+			'credit'   => is_string( $picture['credit'] ?? null ) ? $picture['credit'] : '',
+			'pdf'      => (int) ( $picture['pdfPage'] ?? 0 ),
 			'shown'    => array_values( array_filter( is_array( $picture['shown'] ?? null ) ? $picture['shown'] : array(), 'is_array' ) ),
 		);
 	}
@@ -1031,7 +1039,10 @@ function afoideli_tc_short_size( $format ) {
 function afoideli_tc_products( $record, $lang, $prefix ) {
 	$products = array();
 	$seen     = array();
-	foreach ( afoideli_family_product_posts( $record['id'], $lang ) as $post_id ) {
+	$posts    = afoideli_family_product_posts( $record['id'], $lang );
+	// One query for all of them (D-103).
+	afoideli_records_ready( 'product', array_map( static fn( $post_id ) => get_post_meta( $post_id, '_afd_uid', true ), $posts ) );
+	foreach ( $posts as $post_id ) {
 		$uid = get_post_meta( $post_id, '_afd_uid', true );
 		if ( ! is_string( $uid ) || isset( $seen[ $uid ] ) ) {
 			continue;
@@ -1161,7 +1172,10 @@ function afoideli_tc_head( $model, $frame ) {
 		$description = $model['summary'];
 	}
 
-	$el = '/collections/' . $record['slug'];
+	// The picture the page opens on: the first photograph, or the choice a tile's address names (D-221).
+	$opening = array_key_exists( 'opening', $model ) ? $model['opening'] : ( $model['gallery'][0] ?? null );
+	$opening = null !== $opening && '' !== $opening['url'] ? $opening : null;
+	$el      = '/collections/' . $record['slug'];
 	return afoideli_family_head(
 		$frame,
 		array(
@@ -1176,9 +1190,9 @@ function afoideli_tc_head( $model, $frame ) {
 				$model['langs']
 			),
 			'picture'     => afoideli_family_social_picture( $record, $lang ),
-			'preload'       => array() !== $model['gallery'] ? $model['gallery'][0]['url'] : null,
-			'preload_width' => array() !== $model['gallery'] ? $model['gallery'][0]['width'] : 0,
-			'preload_sizes' => afoideli_tc_sizes()['gallery'],
+			'preload'       => $opening['url'] ?? null,
+			'preload_width' => $opening['width'] ?? 0,
+			'preload_sizes' => array_key_exists( 'opening', $model ) ? afoideli_picker_sizes()['stage'] : afoideli_tc_sizes()['gallery'],
 			'hidden'      => ! afoideli_family_published( $record ),
 			'ld'          => static function ( $description, $canonical, $picture ) use ( $model ) {
 				return afoideli_family_collection_ld( $model, $description, $canonical, $picture );
@@ -1337,7 +1351,16 @@ function afoideli_tc_enquiry_resolve( $greek, $query, $english ) {
 				'label' => $name( array( $title, afoideli_family_text( $file['label'] ?? '', 'el' ) . $type ) ),
 			);
 		}
-		return false;
+		if ( 'tiles' !== $record['category'] ) {
+			return false;
+		}
 	}
-	return false;
+
+	// A tile collection answers for its picker too (D-221): any article by its code alone, and paperwork by its name.
+	ksort( $asked, SORT_STRING );
+	$found = 'tiles' === $record['category'] ? afoideli_picker_resolve( $record, $asked, $range, $english ) : null;
+	return null === $found ? false : array(
+		'key'   => $canon( $found['query'] ),
+		'label' => $name( array_merge( array( $title ), $found['parts'] ) ),
+	);
 }

@@ -624,7 +624,7 @@ add_filter( 'afoideli_moodboards_answer', 'afoideli_mbpage_answer' );
 // ------------------------------------------------------------------------------------------------- add to board (D-160)
 
 /** The families whose pages offer «Add to board»: a product's current choice, a tile collection's chosen article, a maker's collection previews (D-165). */
-const AFOIDELI_MBPAGE_ADD_FAMILIES = array( 'product-sheet', 'tile-collection', 'tap-product', 'sanitary-product', 'brand' );
+const AFOIDELI_MBPAGE_ADD_FAMILIES = array( 'product-sheet', 'tile-collection', 'tile-picker', 'tap-product', 'sanitary-product', 'brand' );
 
 /**
  * The action's words in a language.
