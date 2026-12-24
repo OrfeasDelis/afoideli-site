@@ -368,6 +368,15 @@ function afoideli_lsan_prepare( $source, string $family, string $category = AFOI
 			}
 		}
 	}
+	// The sample each colour is shown by: of the collection with the most products that has one.
+	foreach ( AFOIDELI_LSAN_CATEGORY === $category ? $context['tones'] ?? array() : array() as $lang => $sets ) {
+		uksort( $sets, static fn( $a, $b ) => ( $context['counts'][ $lang ][ $b ][''] ?? 0 ) <=> ( $context['counts'][ $lang ][ $a ][''] ?? 0 ) ?: strcmp( $a, $b ) );
+		foreach ( $sets as $tones ) {
+			foreach ( $tones as $id => $swatches ) {
+				$context['samples'][ $lang ][ $id ] = $context['samples'][ $lang ][ $id ] ?? (string) array_key_first( $swatches );
+			}
+		}
+	}
 	return $context;
 }
 
@@ -523,7 +532,8 @@ function afoideli_lsan_project( string $kind, array $record, string $lang, array
 		$tone = afoideli_lsan_tone( $finish, $lang );
 		if ( null !== $tone && ! isset( $rows[ $tone[0] ] ) ) {
 			if ( AFOIDELI_LSAN_CATEGORY === $context['category'] ) {
-				$tone[2] = afoideli_lsan_swatch( $finish['swatch'] ?? null );
+				// A colour is shown by a maker's own sample, the same on every page (D-222).
+				$tone[2] = (string) ( $context['samples'][ $lang ][ afoideli_listing_choice_id( (string) $context['family'], $lang, 'finish', $tone[0] ) ] ?? '' );
 			}
 			$rows[ $tone[0] ] = $base + array( 'finish' => array( $tone ) );
 		}
@@ -668,8 +678,6 @@ return array(
 			'order'  => 'given',
 			'values' => array_keys( AFOIDELI_LISTING_COLOURS ),
 			'counts' => true,
-			// A colour is shown by a maker's own sample: the first card's that has it, in the page's order (D-222).
-			'first'  => true,
 			'label'  => array(
 				'el' => 'Χρώμα',
 				'en' => 'Colour',

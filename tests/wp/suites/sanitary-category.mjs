@@ -59,6 +59,7 @@ export default async function sanitaryCategory({ check, wp, importAll, read, wri
 
   // ------------------------------------------------------------------------------- a finish and a photograph change
   const changed = read("products/zz-test-sani-onda-wc.json");
+  changed.finishes = changed.finishes.slice(0, 1);
   changed.finishes[0].name = "Verde Prova";
   changed.finishes[0].swatch = "/media/zz-test/verde-swatch.webp";
   changed.media.card.src = "/media/zz-test/onda-verde.webp";

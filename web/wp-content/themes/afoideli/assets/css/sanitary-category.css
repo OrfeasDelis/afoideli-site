@@ -49,6 +49,8 @@
 /* The next cards: a link without script, a button with it. */
 .ad-page .sw-category .more .ad-btn { min-height:44px; padding:0; border:0; background:none; color:var(--ink); font-size:1rem; letter-spacing:0; text-transform:none; text-decoration:underline; text-underline-offset:.28em; text-decoration-thickness:1px; }
 
+.ad-page main.site-main .sw-category .more .ad-btn:not(#main)::after { content:none; }
+
 /* A fixture that holds nothing yet. */
 .ad-page .sw-category .empty-range { min-height:60svh; padding:10vh var(--pad); }
 .ad-page main.site-main .sw-category .empty-range h1:not(#main) { margin-bottom:25px; font-size:clamp(3rem,5.9vw,8rem); }

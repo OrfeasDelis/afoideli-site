@@ -27,21 +27,21 @@
     "type": "category",
     "initial": [
       "the head tags and structured data",
-      "the sub-categories, the tabs with their counts, the offered groups without choices",
-      "24 cards of each list (config/budgets.json, batch), each product with its finish count and strip",
-      "a plain link to the next page of each list",
-      "a product's finish disclosure linking its page"
+      "up to 12 rooms, one of them asked for by the browser",
+      "the tabs of the fixtures that hold a product, the totals of the lists, the offered groups without choices, three samples",
+      "24 cards of each list (config/budgets.json, batch)",
+      "a plain link to the next page of each list"
     ],
     "onDemand": [
       "the next batch of a list",
-      "the cards, counts, remaining choices and chosen swatches of a selection",
-      "a group's choices with their counts, 200 at a time",
-      "a product's finish chart, when it is opened",
+      "a panel's choices when it is opened, 200 at a time, and the number a draft would show",
+      "the cards, counts, remaining choices and chosen samples of a selection",
       "the indexed results for a restored or shared selection"
     ],
     "tests": [
       "tests/php/sanitary-category.test.php",
       "tests/wp/suites/sanitary-category.mjs",
+      "tests/browser/sanitary-category.mjs",
       "tests/browser/phone-filter.mjs",
       "tests/browser/filters-share.mjs",
       "tests/browser/selection-flow.mjs"
@@ -64,6 +64,8 @@
         "order",
         "media.card",
         "media.hero",
+        "media.wide",
+        "media.gallery",
         "colours[].swatch",
         "colours[].status"
       ],
