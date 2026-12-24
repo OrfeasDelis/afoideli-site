@@ -181,7 +181,7 @@
   .ad-page .sw .catalog-bar .looks a { font-size:.94rem; }
   .ad-page .sw .catalog-bar .view { gap:11px; font-size:.89rem; }
   .ad-page .sw .mini .dot { width:17px; }
-  .ad-page .sw .catalog-bar .view #openpalette span:not(.mini) { display:none; }
+  .ad-page .sw .catalog-bar .view #openpalette>span:not(.mini) { display:none; }
   .ad-page .sw .catalog { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .ad-page .sw .options .type { grid-column:1/-1; }
 }
