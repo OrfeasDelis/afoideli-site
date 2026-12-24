@@ -40,8 +40,10 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
       const header = between(html, '<div class="ad-page">', "</header>");
       const over = header.includes("header--over header--light");
       check(`${address} (${what}): one header, one footer, the drawer and the toast`, page.status === 200 && (html.match(/<header class="header/g) || []).length === 1 && (html.match(/<footer class="footer">/g) || []).length === 1 && html.includes('id="list-drawer"') && html.includes('data-afd="Toast"'));
-      // D-136: the transparent header over the home's full-viewport opener; the solid paper header everywhere else (D-131).
-      check(`${address}: the ${address === "/" || address === "/en/" ? "transparent header over the opener" : "solid paper header"}`, over === (address === "/" || address === "/en/"));
+      // The transparent header over a page that opens on a photograph across the window: the home (D-136) and the tiles
+      // category (D-221); the solid paper header everywhere else (D-131).
+      const opens = ["the home", "a family's page"].includes(what);
+      check(`${address}: the ${opens ? "transparent header over the opener" : "solid paper header"}`, over === opens);
       check(`${address}: the v2 header: Menu and Search, the wordmark, Showrooms, the saved list, the other language`, /id="menu-toggle"[^>]*aria-controls="menu-panel"/.test(header) && /class="hbtn hbtn--search"/.test(header) && /class="hbtn fh-saved"/.test(header) && /class="fh-link" href="[^"]*\/showrooms\/?"/.test(header) && new RegExp(`class="fh-lang" lang="${lang === "en" ? "el" : "en"}"`).test(header) && !header.includes("%%"));
       check(`${address}: the logo of its language`, lang === "en" ? /logo--latin/.test(header) && /afoideli-logo-en-(ink|paper)/.test(header) : /floor-bath\/logo-(black|white)\.png/.test(header));
       const dialog = between(html, '<dialog id="menu-panel"', "</dialog>");

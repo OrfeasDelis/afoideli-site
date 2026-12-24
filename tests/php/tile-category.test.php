@@ -1,7 +1,8 @@
 <?php
 /**
  * The tiles category's mapping (the plugin's inc/listing/families/tile-category.php) on small records: what a card
- * holds, how its filter values stay together, what happens when a record is silent, and the order.
+ * holds, how its filter values stay together, what happens when a record is silent, the order, the bands and the rooms
+ * the page opens on (D-221).
  */
 
 $brand = array( 'id' => 'fx-maker', 'name' => 'Fx Maker' );
@@ -71,7 +72,7 @@ return array(
 		afd_same( array( 'fxmakerterra', '{a|1}', '{b|1}', 'decor', '{7|0|0|0|0|1}', '{7|0|0|0|0|2}' ), $card['search'] );
 	},
 	'a tile product is no card of its own, and no kind of the family (D-211)' => static function () use ( $definition, $context, $product ) {
-		afd_same( array( 'collection' ), array_keys( $definition['kinds'] ) );
+		afd_same( array( 'collection' => 'collection', 'room' => 'collection' ), $definition['kinds'] );
 		afd_same( null, call_user_func( $definition['project'], 'product', $product, 'en', $context( array( $product ) ) ) );
 	},
 	'an exact code names its row: colour, surface, size and the address keys (D-185)' => static function () use ( $definition, $context, $collection, $product ) {
@@ -127,7 +128,7 @@ return array(
 				'fx-terra' => call_user_func( $definition['project'], 'collection', $collection, 'en', $ctx )['sort'],
 			),
 		);
-		afd_same( array( 'collection' => array( 'fx-terra', 'fx-bare' ) ), call_user_func( $definition['rank'], $members, 'en', $ctx, '' ) );
+		afd_same( array( 'collection' => array( 'fx-terra', 'fx-bare' ), 'room' => array() ), call_user_func( $definition['rank'], $members, 'en', $ctx, '' ) );
 	},
 	'a size typed with the Greek chi or the multiplication sign finds 60x120' => static function () use ( $definition ) {
 		afd_same( call_user_func( $definition['term'], '60x120' ), call_user_func( $definition['term'], '60χ120' ) );
@@ -157,5 +158,53 @@ return array(
 		$rows = call_user_func( $definition['project'], 'collection', $collection, 'en', $context( array() ) )['rows'];
 		afd_same( $rows[0]['size'], $rows[1]['size'] );
 		afd_same( 'large', $rows[0]['size'][0][0] );
+	},
+	'the bands are the maker\'s own swatches, one for each base colour, none for a colour without one or unavailable (D-221)' => static function () use ( $definition, $context, $collection ) {
+		$card = call_user_func( $definition['project'], 'collection', $collection, 'en', $context( array() ) );
+		afd_same( array( array( 'id' => 'rosso', 'name' => 'Rosso', 'src' => '/media/fx/rosso.webp' ) ), $card['card']['bands'] );
+		$collection['colours'] = array(
+			array( 'id' => 'rosso', 'name' => 'Rosso', 'base' => 'Rosso', 'swatch' => '/media/fx/rosso.webp' ),
+			array( 'id' => 'rosso-grana', 'name' => 'Rosso Grana', 'base' => 'Rosso', 'swatch' => '/media/fx/grana.webp' ),
+			array( 'id' => 'blu', 'name' => 'Blu', 'base' => 'Blu', 'swatch' => '/media/fx/blu.webp' ),
+		);
+		afd_same( array( 'rosso', 'blu' ), array_column( afoideli_ltiles_bands( $collection, 'el' ), 'id' ) );
+	},
+	'a long range gives ten bands, spread over it in its order, from the first colour to the last' => static function () {
+		$record = array( 'colours' => array_map( static fn( $n ) => array( 'id' => "c-{$n}", 'name' => "C {$n}", 'swatch' => "/media/fx/{$n}.webp" ), range( 1, 34 ) ) );
+		$ids    = array_column( afoideli_ltiles_bands( $record, 'el' ), 'id' );
+		afd_same( 10, count( array_unique( $ids ) ) );
+		afd_same( array( 'c-1', 'c-34' ), array( $ids[0], $ids[9] ) );
+		$sorted = $ids;
+		natsort( $sorted );
+		afd_same( $ids, array_values( $sorted ) );
+	},
+	'a room is a cleared photograph, wider than high, at least 1,200 px wide, with words in the language (D-221)' => static function () use ( $definition, $context, $collection ) {
+		$hero  = array( 'src' => '/media/fx/room.webp', 'width' => 1600, 'height' => 900, 'alt' => array( 'el' => 'Χώρος', 'en' => 'A room' ), 'rights' => 'cleared', 'position' => '50% 40%' );
+		$room  = static function ( array $change ) use ( $definition, $context, $collection, $hero ) {
+			$collection['media']['hero'] = array_merge( $hero, $change );
+			return call_user_func( $definition['project'], 'room', $collection, 'en', $context( array() ) );
+		};
+		$entry = $room( array() );
+		afd_same( array( 'id' => 'fx-terra', 'name' => 'Terra', 'brand' => 'Fx Maker', 'slug' => 'fx-terra', 'picture' => array( 'src' => '/media/fx/room.webp', 'width' => 1600, 'height' => 900, 'alt' => 'A room', 'position' => '50% 40%' ) ), $entry['card'] );
+		afd_same( array( array( 'terracotta' ), array(), array() ), array( $entry['subs'], $entry['rows'], $entry['search'] ), 'on its look, with no filter value and no search key' );
+		foreach ( array( array( 'rights' => 'review' ), array( 'width' => 1199 ), array( 'width' => 1600, 'height' => 1600 ), array( 'alt' => array( 'el' => 'Χώρος', 'en' => '' ) ), array( 'src' => null ) ) as $change ) {
+			afd_same( null, $room( $change ), json_encode( $change ) );
+		}
+		afd_same( null, call_user_func( $definition['project'], 'room', $collection, 'en', $context( array() ) ), 'no hero, no room' );
+	},
+	'the deck holds each room once and spreads every maker over it, by ids alone' => static function () {
+		$rooms = array();
+		foreach ( array( 'aa' => 12, 'bb' => 4, 'cc' => 2 ) as $brand => $count ) {
+			for ( $n = 0; $n < $count; ++$n ) {
+				$rooms[ $brand . '-' . chr( 97 + $n ) ] = array( 'brand' => $brand );
+			}
+		}
+		$deck = afoideli_ltiles_deck( $rooms );
+		afd_same( array_keys( $rooms ), array_values( array_intersect( array_keys( $rooms ), $deck ) ) );
+		afd_same( count( $rooms ), count( $deck ) );
+		foreach ( array_chunk( $deck, 9 ) as $half ) {
+			afd_same( array( 'aa' => 6, 'bb' => 2, 'cc' => 1 ), array_replace( array( 'aa' => 0, 'bb' => 0, 'cc' => 0 ), array_count_values( array_map( static fn( $id ) => substr( $id, 0, 2 ), $half ) ) ) );
+		}
+		afd_same( $deck, afoideli_ltiles_deck( array_reverse( $rooms, true ) ) );
 	},
 );
