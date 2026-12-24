@@ -281,11 +281,20 @@ describe("a product family", () => {
       const part = (name: string) => ({ part: name, outline: [[0, 0], [50, 0], [50, 50]], sample: { x: 0, y: 0, scale: 1 } });
       const preview = (image: string) => site({ preview: { image, parts: [part("basin"), part("cabinet")] } });
       const [mixer, spout] = family(collected, preview("images/rv100-b.jpg")).products;
-      expect(mixer?.preview).toEqual({ image: 1, parts: [part("basin"), part("cabinet")] });
+      expect(mixer?.preview).toEqual({ image: 1, src: mixer?.gallery[1]?.src, parts: [part("basin"), part("cabinet")] });
       expect(spout?.preview).toBeUndefined();
       expect(() => ProductSchema.parse(mixer)).not.toThrow();
       expect(() => family(collected, preview("images/other.jpg"))).toThrow(/products\.items\["RV 100"\]\.preview\.image: "images\/other\.jpg" is not a picture this product shows/);
-      expect(() => family(collected, site({ preview: { image: "images/rv100-b.jpg", parts: [part("basin")] } }))).toThrow(/outlines two parts or more/);
+      expect(() => family(collected, site({ preview: { image: "images/rv100-b.jpg", parts: [] } }))).toThrow(/outlines at least one part/);
+    });
+
+    it("writes as options the related pieces the sidecar marks as fitting, with the proof (D-222)", () => {
+      const other = collected.products[1]?.code ?? collected.products[1]?.name ?? "";
+      const related = (extra: object) => family(collected, site({ related: [{ product: other, proof: "Its sheet names it.", ...extra }] })).products[0];
+      expect(related({})?.options).toBeUndefined();
+      const marked = related({ option: true });
+      expect(marked?.options).toEqual([{ product: marked?.related?.[0], source: "Its sheet names it." }]);
+      expect(() => ProductSchema.parse(marked)).not.toThrow();
     });
 
     it("keeps off a product's pictures one the sidecar has seen not to show it, the reason in its unknown", () => {

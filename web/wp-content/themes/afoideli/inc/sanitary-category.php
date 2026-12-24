@@ -252,8 +252,8 @@ foreach ( array( AFOIDELI_SANITARY_CATEGORY, AFOIDELI_FURNITURE_CATEGORY ) as $a
 			'missing' => static function ( $request ) use ( $afoideli_own ) {
 				return function_exists( 'afoideli_listing_list' ) && preg_match( '#^/categories/' . $afoideli_own . '(?:/[a-z0-9-]+(?:/products(?:/page/[0-9]+)?|/page/[0-9]+)?|/products(?:/page/[0-9]+)?|/page/[0-9]+)$#', (string) ( $request['key'] ?? '' ) );
 			},
-			'style'   => 'assets/css/sanitary-category.css',
-			'script'  => 'assets/js/sanitary-category.js',
+			'style'   => 'assets/css/furniture-category.css',
+			'script'  => 'assets/js/furniture-category.js',
 			'listing' => true,
 			'cards'   => 'afoideli_sanitary_cards_html',
 		)
@@ -278,7 +278,7 @@ function afoideli_sanitary_page( $hit, $request ) {
 		static function ( $lang, $frame ) use ( $hit ) {
 			$model = afoideli_sanitary_model( $hit, $lang );
 			return array(
-				'main'    => afoideli_family_view( 'sanitary-category', array( 'afoideli_sanitary' => $model ) ),
+				'main'    => afoideli_family_view( 'furniture-category', array( 'afoideli_sanitary' => $model ) ),
 				'head'    => afoideli_sanitary_head( $model, $frame ),
 				'islands' => new \stdClass(),
 			);
@@ -448,7 +448,7 @@ function afoideli_sanitary_print_cards( $cards, $labels, $eager = false ) {
 	foreach ( $cards as $afoideli_san_card ) {
 		$afoideli_san_l     = $labels;
 		$afoideli_san_eager = $eager && '' !== $afoideli_san_card['picture']['url'];
-		include get_template_directory() . '/views/sanitary-category-card.php';
+		include get_template_directory() . '/views/furniture-category-card.php';
 		$eager = $eager && '' === $afoideli_san_card['picture']['url'];
 	}
 	return $eager;

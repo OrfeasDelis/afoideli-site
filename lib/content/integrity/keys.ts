@@ -179,7 +179,13 @@ function checkPreview(file: string, data: Product): Problem[] {
     const where = count === 0 ? "its gallery is empty" : `its gallery holds ${count} (positions 0 to ${count - 1})`;
     return [problem(file, ["preview", "image"], "rule-3", `"${data.preview.image}" is not a photograph of this product: ${where}`)];
   }
-  return picture.src === null ? [problem(file, ["preview", "image"], "rule-3", `photograph ${data.preview.image} has no file: a preview is traced on a picture`)] : [];
+  if (picture.src === null) return [problem(file, ["preview", "image"], "rule-3", `photograph ${data.preview.image} has no file: a preview is traced on a picture`)];
+  return picture.src === data.preview.src ? [] : [problem(file, ["preview", "src"], "rule-3", `"${data.preview.src}" is not photograph ${data.preview.image} of this product: the tracing belongs to one picture`)];
+}
+
+/** A piece is not an option of itself (D-222); that each option exists is rule 2's. */
+function checkOptions(file: string, data: Product): Problem[] {
+  return (data.options ?? []).flatMap((option, i) => (option.product.id === data.id ? [problem(file, ["options", i, "product", "id"], "rule-3", "a piece is not an option of itself")] : []));
 }
 
 function checkProduct(file: string, data: Product): Problem[] {
@@ -190,6 +196,7 @@ function checkProduct(file: string, data: Product): Problem[] {
     // Grades are a collection's (D-191): a product's size row names none.
     ...data.formats.flatMap((row, i) => (row.grade === undefined ? [] : [problem(file, ["formats", i, "grade"], "rule-3", "a product has no grades: its size rows name none")])),
     ...checkFinishImages(file, data),
+    ...checkOptions(file, data),
     ...checkPreview(file, data),
     ...checkTechnical(file, data.technical),
     // Colour charts are a collection's; a product holds none for a finish to name.

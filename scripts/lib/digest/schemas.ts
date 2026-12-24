@@ -333,7 +333,16 @@ const ProductItem = z.strictObject({
   /** Its image mode, when its pictures are not those of the collection's other products (a close room photograph: context). */
   imageMode: z.enum(IMAGE_MODES).optional(),
   /** The products a source says go with it, by printed code or name, with the source. */
-  related: z.array(z.strictObject({ product: NonEmpty, proof: NonEmpty })).default([]),
+  related: z
+    .array(
+      z.strictObject({
+        product: NonEmpty,
+        proof: NonEmpty,
+        /** The maker names it as fitting this product and sells it apart (D-222): the record's `options` holds it, with the proof. */
+        option: z.literal(true).optional(),
+      }),
+    )
+    .default([]),
   /** The uses its printed type line names, when they differ from the list `products.uses` gives that line. */
   use: Uses.optional(),
   /**
@@ -353,7 +362,7 @@ const ProductItem = z.strictObject({
    * Its «Try finishes» preview (D-111): Afoi Deli's tracing of its parts on one front view it shows, named by file, the
    * record's `preview` otherwise as it is. Editorial: no maker supplies an outline.
    */
-  preview: ProductPreview.extend({ image: NonEmpty }).optional(),
+  preview: ProductPreview.omit({ src: true }).extend({ image: NonEmpty }).optional(),
   /** The printed type line to show, when the collected one carries more than the source prints: part of it. */
   type: NonEmpty.optional(),
   /** The summary: whole sentences of the printed description in English, and their Greek. */
