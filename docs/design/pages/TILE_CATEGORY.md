@@ -1,5 +1,23 @@
 # Tiles category page
 
+## Rooms first (D-221)
+
+**This section holds over every section below where they differ.**
+
+| Order | Section | What it shows |
+| --- | --- | --- |
+| 1 | Opener | One wide photograph under the transparent header, the `h1`, the collection and its maker, a count, previous and next. The whole photograph links to the collection |
+| 2 | Browse (`#browse`) | The looks on one line; «Φίλτρα»; «Χώροι» / «Υφές» |
+| 3 | Filters | Inline, in place: maker, colour, surface, size, applied together; the applied choices with a way to remove each, and all |
+| 4 | Collections | 24 at a time, two columns on a phone; the photograph or, in «Υφές», the collection's real swatches as bands, each a link to `?col=<id>`. No plus |
+| 5 | The next page, the makers, the band | As before |
+
+- **The deck.** The import keeps, for each list of the page, light entries of its eligible collections: id, path, maker, name, alternative text in the language, position and size. A collection is eligible with a hero photograph of a room whose rights are cleared and at least 1,200 px wide in landscape.
+  The server prints a bounded pool of entries as JSON, chosen by the day so that the page stays cacheable, and the first as a plain linked photograph. The script draws up to four different collections before the first photograph shows, leaves out the last visit's opener where another exists (`localStorage`), and loads only the first.
+- **Going back** restores the same deck, slide, filters, view and place (`history.state`). A filter, a language or the view never draws again. On a look's page the deck is that look's. One entry: no controls. None: heading and list.
+- **`?view=materials`** is the one new word of the address, kept with the filters, the looks, the pages and the language; it is never canonical nor in a sitemap. The looks keep their own addresses, `/categories/tiles/<look>`, and `q`, `maker`, `colour`, `surface`, `size`, `choose`, `find`, `offset` answer as before.
+- **The mapping is version 5:** the card gains `hero` and `bands` (at most 10 swatches: id, name, picture). No record is read by a request.
+
 ## Compacting (D-211)
 
 The page lists **collections only**. A tile product is part of its collection and is shown on that page: it has no tab,

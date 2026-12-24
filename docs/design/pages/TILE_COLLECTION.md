@@ -1,5 +1,66 @@
 # Collection page
 
+## Tiles: one picker (D-221)
+
+**This section holds over every section below for collections with `category: tiles`.** The other nine categories are drawn as before, by the
+sections below. The model says which: `$model['tiles']`. The tile page has files of its own, so that neither changes the other.
+
+| File | Holds |
+| --- | --- |
+| `inc/tile-picker.php` | `afoideli_tp_model()`: groups, choices, pictures, files, from `afoideli_tc_model()`, `afoideli_tc_products()`, `afoideli_tc_gallery()` |
+| `views/tile-picker.php` | The main element, root class `tp` |
+| `assets/css/tile-picker.css`, `assets/js/tile-picker.js` | Its look, every rule under `.tp`; its behaviour |
+
+Each part is drawn by what the record holds (a gallery, a palette, sizes, decors, pieces, file slots), never by a collection's name, so another category can use it later.
+
+### Reading order
+
+1. Trail. 2. The photograph with its modes, arrows, enlargement, «Όλες οι εικόνες (n)» and a caption. 3. Maker, the one `h1`, the designer (the key fact) where there is one.
+4. The switch Πλακάκια / Ντεκόρ / Ειδικά τεμάχια; a group with nothing is left out, and the switch when one group remains. 5. Colour, then texture or surface choices.
+6. «Διαστάσεις», closed, its summary naming the chosen size and thickness. 7. «Αρχεία και πιστοποιήσεις», closed. 8. «Ζητήστε δείγμα» / «Αίτημα για το τεμάχιο», the list's plus, Add to board.
+9. The gallery of the maker's photographs. 10. The record's introduction and facts, short. 11. The showrooms, the request band and related collections, as before.
+From 761 px the photograph is sticky at the left; below, the name stands above it and the choices under it.
+
+### The selection
+
+One object: collection, group (`tile`, `decor`, `piece`), design, ordered colour ids, surface, size, thickness, code, picture, language. The picture, the address, the plus, the request, the sample, the board and the paperwork read it and nothing else.
+
+| Address | Opens |
+| --- | --- |
+| `?col=&sur=&cod=` | That article, as today. The three must name one article |
+| `?cod=` | The exact article of any group. It wins over any other word of the address |
+| `?col=` | That colour's first article |
+| an address the record does not hold | The first selection, and the notice that the link was not found |
+
+The first selection is the article the opening photograph's list names. Changing a colour keeps the size, thickness and surface where they exist in it, else the nearest valid article, and says what changed. Each group and each design remembers its last choice. An article is never put together from separate lists: every choice is a row of the record.
+
+### Pictures
+
+- Tile: `material.<colour>.<surface>`, else the swatch. Never a drawn or tinted tone.
+- Decor: `variants[].image`. Without `variants`: each finish with its code and its own gallery picture (`finishes[].image`). `limited` pictures stand at their own size, with enlargement off and their note.
+- «Χώρος»: only photographs whose `shown[]` names the exact code. «Τοποθέτηση»: `installations`, with «Ενδεικτική απόχρωση» and the catalogue's page.
+- Piece: its `drawing`, with the swatch of the colour chosen.
+
+### Sizes
+
+One shape for each size valid in the chosen colour and texture, cut from the chosen swatch: the printed proportions, never under 4 px on its short side; `shape` first, else the word the maker prints (Esagono). Under it the surfaces and thicknesses of that size, each once; two articles that would read the same are told apart by their note, then their code. One alternative is text, not a control. No size: no fold. Greek decimals take a comma.
+
+### Requests
+
+The band, the list and the boards are the site's own. A tile and a decor can be saved, sampled and asked about. A piece is only asked about (`?cod=` of a piece resolves as an enquiry). The paperwork is asked for by `?doc=` keys, several in one request, with the article in the message's item. A request without a code names the collection.
+
+### Without script
+
+Every article is a link `?cod=` in the server's HTML with its size, surface and code; the switch, the swatches and the designs are links; the folds are `details`.
+
+### Search and publication
+
+Title, description, canonical, languages, Open Graph, structured data and `noindex` are unchanged. The canonical is the path without a query. Decor pages (`/products/<slug>`) redirect to the collection's choice (302 at review, 301 at production); search, lists and boards that hold them keep working.
+
+### Budgets
+
+Those of the lock's part 4. The page reads the collection's record and its decors' records only. No room of the gallery but the first loads before it is near.
+
 ## One template for every material (D-216)
 
 The tile collection's page also draws the collections of natural materials, parquet, shading, accessories, wall panels,

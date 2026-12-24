@@ -3,6 +3,7 @@
 // everything that needs another field or another file is the integrity pass's (lib/content/integrity).
 import { z } from "zod";
 import {
+  DOWNLOAD_SLOTS,
   DOWNLOAD_STATUSES,
   DOWNLOAD_TYPES,
   ENQUIRY_TYPES,
@@ -12,6 +13,7 @@ import {
   PAGE_KEYS,
   SLUG_PATTERN,
   STATUSES,
+  TILE_SHAPES,
 } from "../constants.ts";
 
 // ---------------------------------------------------------------- primitives
@@ -130,6 +132,8 @@ export const ImageRef = z
     /** The photographer or studio, as the maker credits the picture (D-194); left out where no source credits it. */
     credit: NonEmpty.optional(),
     shown: z.array(ShownRow).optional(),
+    /** The page of the maker's document the picture stands on: the page of the file, which may differ from the printed number. */
+    pdfPage: z.number().int().positive().optional(),
   })
   .superRefine((image, ctx) => {
     if (image.rights === "cleared" && image.rightsSource === undefined) ctx.addIssue({ code: "custom", path: ["rightsSource"], message: "cleared rights name their source" });
@@ -227,6 +231,39 @@ export const FormatRow = z.strictObject({
    * Absent where the record has no grades (integrity rule 3).
    */
   grade: LocalId.optional(),
+  /** The piece's outline where it is not the rectangle its size prints, as the maker names it; left out for a rectangle. */
+  shape: z.enum(TILE_SHAPES).optional(),
+});
+
+/**
+ * One article of a decor as its maker prints it: its code, the colours of the collection it is made of in the printed
+ * order (Cotone-Mattone and Mattone-Cotone are two articles), the finish that tells it from another article of the same
+ * colours, and the picture of exactly this article, cut out. `limited` says why a picture is only a small sample: the
+ * page then shows it at its own size and never enlarges it.
+ */
+export const DecorVariant = z.strictObject({
+  code: NonEmpty,
+  colours: z.array(LocalId).min(1, { error: "names at least one colour of the collection" }),
+  finish: NonEmpty.optional(),
+  image: ImageRef,
+  limited: Localized.optional(),
+});
+
+/** The maker's photograph of a decor laid, an example and not one article: the finish it belongs to, where it has one. */
+export const DecorInstallation = z.strictObject({ image: ImageRef, finish: NonEmpty.optional() });
+
+/**
+ * A special piece of a tile collection (a skirting board, a step): the maker's line drawing and every article it prints.
+ * Shown inside its collection only, for an enquiry; it is no product record, listing card or sample.
+ */
+export const SpecialPiece = z.strictObject({
+  id: LocalId,
+  name: Localized,
+  drawing: ImageRef,
+  articles: z
+    .array(z.strictObject({ code: NonEmpty, colour: LocalId, surface: NonEmpty, size: Text, thickness: Thickness.nullable() }))
+    .min(1, { error: "holds at least one article" })
+    .refine((rows) => new Set(rows.map((row) => row.code)).size === rows.length, { error: "lists each code once" }),
 });
 
 /**
@@ -276,6 +313,10 @@ export const Download = z.strictObject({
   source: NonEmpty,
   status: z.enum(DOWNLOAD_STATUSES),
   file: PublicPath.nullable(),
+  /** The place the file has on a tile collection's page; a file without one is asked for with the other paperwork. */
+  slot: z.enum(DOWNLOAD_SLOTS).optional(),
+  /** The edition as the document or its file name prints it. */
+  version: NonEmpty.optional(),
 });
 
 export const SetScope = z.strictObject({

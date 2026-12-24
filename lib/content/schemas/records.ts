@@ -18,9 +18,12 @@ import {
   NonEmpty,
   WoodGrade,
   ColourOption,
+  DecorInstallation,
+  DecorVariant,
   ProductOption,
   SetScope,
   SpecRow,
+  SpecialPiece,
   Surface,
   TechTable,
   metaShape,
@@ -242,6 +245,8 @@ export const CollectionSchema = z.strictObject({
   finishSettings: z.array(FinishSetting).min(1, { error: "names at least one setting, or is left out" }).optional(),
   patterns: PatternStudy.optional(),
   packing: ConfigurationTable.optional(),
+  /** A tile collection's special pieces, in the maker's order; left out where none is verified. */
+  pieces: z.array(SpecialPiece).min(1, { error: "holds at least one piece, or is left out" }).optional(),
   downloads: z.array(Download),
   enquiry: Enquiry,
 });
@@ -294,6 +299,14 @@ export const ProductSchema = z.strictObject({
   formats: z.array(FormatRow),
   formatLegend: z.array(FormatLegend),
   finishes: z.array(ProductOption),
+  /** A tile decor's own articles, each with its colours in order and its picture; left out where they are not verified. */
+  variants: z
+    .array(DecorVariant)
+    .min(1, { error: "holds at least one article, or is left out" })
+    .refine((rows) => new Set(rows.map((row) => row.code)).size === rows.length, { error: "lists each code once" })
+    .optional(),
+  /** The maker's photographs of the decor laid. */
+  installations: z.array(DecorInstallation).min(1, { error: "holds at least one photograph, or is left out" }).optional(),
   keyFacts: z.array(SpecRow),
   /**
    * The facts its card states: those of its key facts that tell it from its collection's other products (a wall panel's

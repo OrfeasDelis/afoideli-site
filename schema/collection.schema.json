@@ -525,6 +525,11 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "pdfPage": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
               }
             },
             "required": [
@@ -679,6 +684,11 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "pdfPage": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
               }
             },
             "required": [
@@ -833,6 +843,11 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "pdfPage": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
               }
             },
             "required": [
@@ -998,6 +1013,16 @@
             "grade": {
               "type": "string",
               "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "shape": {
+              "type": "string",
+              "enum": [
+                "hexagon",
+                "diamond",
+                "triangle",
+                "round",
+                "irregular"
+              ]
             }
           },
           "required": [
@@ -1203,6 +1228,11 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "pdfPage": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
               }
             },
             "required": [
@@ -1447,6 +1477,11 @@
                 ],
                 "additionalProperties": false
               }
+            },
+            "pdfPage": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
             }
           },
           "required": [
@@ -1601,6 +1636,11 @@
                 ],
                 "additionalProperties": false
               }
+            },
+            "pdfPage": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
             }
           },
           "required": [
@@ -1758,6 +1798,11 @@
                     ],
                     "additionalProperties": false
                   }
+                },
+                "pdfPage": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
                 }
               },
               "required": [
@@ -1912,6 +1957,11 @@
                     ],
                     "additionalProperties": false
                   }
+                },
+                "pdfPage": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
                 }
               },
               "required": [
@@ -2071,6 +2121,11 @@
                 ],
                 "additionalProperties": false
               }
+            },
+            "pdfPage": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
             }
           },
           "required": [
@@ -2228,6 +2283,11 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "pdfPage": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
               }
             },
             "required": [
@@ -2440,6 +2500,11 @@
                 ],
                 "additionalProperties": false
               }
+            },
+            "pdfPage": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
             }
           },
           "required": [
@@ -3071,6 +3136,11 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "pdfPage": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
                     }
                   },
                   "required": [
@@ -3300,6 +3370,11 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "pdfPage": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
               }
             },
             "required": [
@@ -3512,6 +3587,11 @@
                   ],
                   "additionalProperties": false
                 }
+              },
+              "pdfPage": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
               }
             },
             "required": [
@@ -3868,6 +3948,273 @@
       ],
       "additionalProperties": false
     },
+    "pieces": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "el": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "el",
+              "en"
+            ],
+            "additionalProperties": false
+          },
+          "drawing": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\/(?!\\/)[^\\s?#\\\\]*$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "width": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "height": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "alt": {
+                "type": "object",
+                "properties": {
+                  "el": {
+                    "type": "string"
+                  },
+                  "en": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "el",
+                  "en"
+                ],
+                "additionalProperties": false
+              },
+              "caption": {
+                "type": "object",
+                "properties": {
+                  "el": {
+                    "type": "string"
+                  },
+                  "en": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "el",
+                  "en"
+                ],
+                "additionalProperties": false
+              },
+              "position": {
+                "type": "string",
+                "pattern": "^[a-z0-9.%\\s-]+$"
+              },
+              "rights": {
+                "type": "string",
+                "enum": [
+                  "cleared",
+                  "review",
+                  "none"
+                ]
+              },
+              "rightsSource": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "credit": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "shown": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "role": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "product": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "size": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ref": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "brand",
+                            "collection",
+                            "product",
+                            "showroom",
+                            "story"
+                          ]
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "id"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "code": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "product",
+                    "size"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "pdfPage": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "src",
+              "width",
+              "height",
+              "alt",
+              "rights"
+            ],
+            "additionalProperties": false
+          },
+          "articles": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "colour": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "surface": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "size": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "el": {
+                          "type": "string"
+                        },
+                        "en": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "el",
+                        "en"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "thickness": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "code",
+                "colour",
+                "surface",
+                "size",
+                "thickness"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "drawing",
+          "articles"
+        ],
+        "additionalProperties": false
+      }
+    },
     "downloads": {
       "type": "array",
       "items": {
@@ -3947,6 +4294,17 @@
                 "type": "null"
               }
             ]
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "catalogue",
+              "technical"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "\\S"
           }
         },
         "required": [

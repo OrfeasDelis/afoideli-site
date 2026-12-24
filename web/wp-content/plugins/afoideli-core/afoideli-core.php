@@ -19,7 +19,7 @@ define( 'AFOIDELI_CORE_VERSION', '0.9.0' );
 define( 'AFOIDELI_CORE_DIR', __DIR__ );
 
 /** The version of the record contract this plugin reads: schema/VERSION in the repository. */
-define( 'AFOIDELI_SCHEMA_VERSION', '4' );
+define( 'AFOIDELI_SCHEMA_VERSION', '5' );
 
 require_once __DIR__ . '/inc/model.php';
 require_once __DIR__ . '/inc/records.php';
