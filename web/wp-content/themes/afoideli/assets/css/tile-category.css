@@ -189,6 +189,13 @@ html:has(.tl) { scroll-padding-top: var(--header-h); }
     radial-gradient(90% var(--tl-shade, 120%) at 0 100%, rgb(11 10 8 / 46%) 0, rgb(11 10 8 / 40%) 55%, transparent 100%);
 }
 .tl-opener:has(.tl-title span) { --tl-shade: 150%; }
+@media (max-width: 760px) {
+  /* The large title keeps 3:1 over a white photograph. */
+  .tl-room::after {
+    background: linear-gradient(0deg, rgb(17 13 9 / 64%) 0, rgb(17 13 9 / 58%) 110px, rgb(17 13 9 / 50%) 215px, transparent 88%),
+      radial-gradient(90% var(--tl-shade, 120%) at 0 100%, rgb(11 10 8 / 34%) 0, rgb(11 10 8 / 28%) 55%, transparent 100%);
+  }
+}
 .tl-credit, .tl-steps, .tl-count { display: flex; align-items: center; }
 .tl-credit, .tl-steps { position: absolute; z-index: 1; bottom: var(--tl-edge); min-height: 46px; }
 .tl-credit { left: var(--fx-pad); right: calc(var(--fx-pad) + 104px); gap: 10px; font-size: 15px; letter-spacing: -.01em; line-height: 1.3; }

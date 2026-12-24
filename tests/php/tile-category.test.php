@@ -187,7 +187,7 @@ return array(
 		$entry = $room( array() );
 		afd_same( array( 'id' => 'fx-terra', 'name' => 'Terra', 'brand' => 'Fx Maker', 'slug' => 'fx-terra', 'picture' => array( 'src' => '/media/fx/room.webp', 'width' => 1600, 'height' => 900, 'alt' => 'A room', 'position' => '50% 40%' ) ), $entry['card'] );
 		afd_same( array( array( 'terracotta' ), array(), array() ), array( $entry['subs'], $entry['rows'], $entry['search'] ), 'on its look, with no filter value and no search key' );
-		foreach ( array( array( 'rights' => 'review' ), array( 'width' => 1199 ), array( 'width' => 1600, 'height' => 1600 ), array( 'alt' => array( 'el' => 'Χώρος', 'en' => '' ) ), array( 'src' => null ) ) as $change ) {
+		foreach ( array( array( 'rights' => 'review' ), array( 'view' => 'product' ), array( 'width' => 1199 ), array( 'width' => 1600, 'height' => 1600 ), array( 'alt' => array( 'el' => 'Χώρος', 'en' => '' ) ), array( 'src' => null ) ) as $change ) {
 			afd_same( null, $room( $change ), json_encode( $change ) );
 		}
 		afd_same( null, call_user_func( $definition['project'], 'room', $collection, 'en', $context( array() ) ), 'no hero, no room' );

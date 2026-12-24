@@ -152,6 +152,7 @@ export function imageRef(ctx: Context, choice: PictureChoice, field: string): Im
     ...(choice.credit === undefined ? {} : { credit: choice.credit }),
     ...(shown.length === 0 ? {} : { shown: [...shown] }),
     ...(choice.pdfPage === undefined ? {} : { pdfPage: choice.pdfPage }),
+    ...(choice.view === undefined ? {} : { view: choice.view }),
   };
 }
 

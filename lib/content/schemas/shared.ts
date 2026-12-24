@@ -11,6 +11,7 @@ import {
   IMAGE_RIGHTS,
   OPTION_STATUSES,
   PAGE_KEYS,
+  PHOTO_VIEWS,
   SLUG_PATTERN,
   STATUSES,
   TILE_SHAPES,
@@ -134,6 +135,8 @@ export const ImageRef = z
     shown: z.array(ShownRow).optional(),
     /** The page of the maker's document the picture stands on: the page of the file, which may differ from the printed number. */
     pdfPage: z.number().int().positive().optional(),
+    /** What a photograph in a room's place is where it is no setting: the products alone, or a close view. Left out for a setting. */
+    view: z.enum(PHOTO_VIEWS).optional(),
   })
   .superRefine((image, ctx) => {
     if (image.rights === "cleared" && image.rightsSource === undefined) ctx.addIssue({ code: "custom", path: ["rightsSource"], message: "cleared rights name their source" });

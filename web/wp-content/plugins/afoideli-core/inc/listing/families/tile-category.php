@@ -483,7 +483,7 @@ function afoideli_ltiles_bands( array $record, string $lang ): array {
  */
 function afoideli_ltiles_room( array $record, string $lang ): ?array {
 	$hero = $record['media']['hero'] ?? null;
-	if ( ! is_array( $hero ) || 'cleared' !== ( $hero['rights'] ?? '' ) ) {
+	if ( ! is_array( $hero ) || 'cleared' !== ( $hero['rights'] ?? '' ) || isset( $hero['view'] ) ) {
 		return null;
 	}
 	$room = afoideli_listing_picture( array( 'media' => array( 'card' => $hero ) ), $lang );

@@ -53,6 +53,10 @@ export type DownloadStatus = (typeof DOWNLOAD_STATUSES)[number];
 export const DOWNLOAD_SLOTS = ["catalogue", "technical"] as const;
 export type DownloadSlot = (typeof DOWNLOAD_SLOTS)[number];
 
+/** What a photograph that is not a setting shows: such a picture never opens the tiles category (D-221). */
+export const PHOTO_VIEWS = ["product", "detail"] as const;
+export type PhotoView = (typeof PHOTO_VIEWS)[number];
+
 /** A tile's outline where its printed size does not say it. */
 export const TILE_SHAPES = ["hexagon", "diamond", "triangle", "round", "irregular"] as const;
 export type TileShape = (typeof TILE_SHAPES)[number];

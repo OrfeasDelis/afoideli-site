@@ -96,7 +96,7 @@
       }
     },
     "hero": {
-      "file": "images/kore-p4-1.jpeg",
+      "file": "images/kore-p4-1.jpeg", "view": "product",
       "alt": {
         "el": "Έξι πλακίδια Kore στοιβαγμένα σε γκρίζο φόντο, από πάνω προς τα κάτω Kaolin, Shell, Desert, Canyon, Umber και Forest",
         "en": "Six Kore tiles stacked on a grey ground, from top to bottom Kaolin, Shell, Desert, Canyon, Umber and Forest"

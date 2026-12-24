@@ -301,6 +301,13 @@
           "type": "integer",
           "exclusiveMinimum": 0,
           "maximum": 9007199254740991
+        },
+        "view": {
+          "type": "string",
+          "enum": [
+            "product",
+            "detail"
+          ]
         }
       },
       "required": [
@@ -460,6 +467,13 @@
           "type": "integer",
           "exclusiveMinimum": 0,
           "maximum": 9007199254740991
+        },
+        "view": {
+          "type": "string",
+          "enum": [
+            "product",
+            "detail"
+          ]
         }
       },
       "required": [

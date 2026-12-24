@@ -5,7 +5,7 @@
 //   <BRAND>/brand.json   the brand's own values, once per brand folder
 // A value of the wrong form stops the digest with "<file>: <field>: <problem>", every problem on its own line.
 import { z } from "zod";
-import { APPLICATIONS, DOWNLOAD_SLOTS, ENQUIRY_TYPES, FORMAT_GROUPS, IMAGE_MODES, MOUNTINGS, PRODUCT_USES, SANITARY_KINDS, SLUG_PATTERN, STATUSES, TILE_SHAPES } from "../../../lib/content/constants.ts";
+import { APPLICATIONS, DOWNLOAD_SLOTS, ENQUIRY_TYPES, FORMAT_GROUPS, IMAGE_MODES, MOUNTINGS, PHOTO_VIEWS, PRODUCT_USES, SANITARY_KINDS, SLUG_PATTERN, STATUSES, TILE_SHAPES } from "../../../lib/content/constants.ts";
 import { HttpUrl, NonEmpty, PublicPath } from "../../../lib/content/schemas/shared.ts";
 import { ProductPreview } from "../../../lib/content/schemas/records.ts";
 
@@ -204,6 +204,8 @@ const Picture = z.strictObject({
   /** The copy the record shows in place of the collected file, while that file is not written; take it away and the digest writes the file. */
   stored: Stored.optional(),
   pdfPage: PdfPage.optional(),
+  /** "product" or "detail" where the photograph is no setting (D-221). */
+  view: z.enum(PHOTO_VIEWS).optional(),
   /** The photographer or studio, as the maker credits the picture (D-194): written to the picture's `credit`. */
   credit: NonEmpty.optional(),
   /**
