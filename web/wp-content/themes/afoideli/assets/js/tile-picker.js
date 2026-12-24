@@ -99,7 +99,7 @@
   // ---- The selection: one object. `item` is a tile's article or a design's choice; `colour` stands alone only where the
   // maker prints no article for it.
 
-  const state = { group: root.dataset.group, item: null, colour: null, mode: root.dataset.mode, slide: 0 };
+  const state = { group: root.dataset.group, item: null, colour: null, mode: root.dataset.open, slide: 0 };
   const last = { tile: null, mode: "room", slide: 0, group: new Map(), design: new Map() };
 
   /** A tile's address names its colour, surface and code (D-036); any other choice is its link's. */
@@ -574,10 +574,14 @@
   function openingOf(design) {
     if (last.design.has(design)) return last.design.get(design);
     const now = state.item && state.item.design ? state.item : null;
-    const tone = now ? now.tone : state.colour ? (swatches.find((node) => node.dataset.tone === state.colour.tone) || { dataset: {} }).dataset.label : "";
-    const same = design.choices.filter((choice) => choice.tone === tone);
-    return same.find((choice) => choice.finish === (now ? now.finish : state.colour && state.colour.texture)) || same[0] ||
-      design.choices.find((choice) => tone && choice.tone.split(" / ").includes(tone)) || design.choices[0];
+    const tile = state.colour ? swatches.find((node) => node.dataset.tone === state.colour.tone) : null;
+    const wanted = [now && now.tone, tile && tile.dataset.label].filter(Boolean);
+    const finish = now ? now.finish : state.colour && state.colour.texture;
+    for (const tone of wanted) {
+      const same = design.choices.filter((choice) => choice.tone === tone);
+      if (same.length) return same.find((choice) => choice.finish === finish) || same[0];
+    }
+    return design.choices.find((choice) => wanted.some((tone) => choice.tone.split(" / ").includes(tone))) || design.choices[0];
   }
   function pickGroup(to) {
     if (to === state.group) return;
@@ -879,7 +883,7 @@
       pickPart(part, { write: false, animated: false });
     } else {
       const room = opening.tile ? rooms.findIndex((r) => r.codes.includes(opening.tile.code)) : 0;
-      settle({ mode: root.dataset.mode, slide: Math.max(0, root.dataset.mode === "item" ? room : 0), write: false, animated: false });
+      settle({ mode: root.dataset.open, slide: Math.max(0, root.dataset.open === "item" ? room : 0), write: false, animated: false });
     }
   }
   const panel = new URLSearchParams(location.search).get("panel");

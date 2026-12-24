@@ -82,10 +82,10 @@ const CHECKS = {
   } },
   "gallery-collection": { contexts: [phone, desk], run: async (page, prefix, en) => {
     await page.goto(en("/collections/florim-sensiterre/"), { waitUntil: "load" });
-    await openAndEscape(page, "a.tc-photo", "dialog.tc-viewer");
+    await openAndEscape(page, "a.pk-enlarge", "dialog.pk-viewer");
   } },
   "gallery-product": { contexts: [phone, desk], run: async (page, prefix, en) => {
-    await page.goto(en("/products/florim-sensiterre-cubo/"), { waitUntil: "load" });
+    await page.goto(en("/products/mutina-emisferi-element/"), { waitUntil: "load" });
     await openAndEscape(page, "a.ps-open", "dialog.ps-viewer");
   } },
   finish: { contexts: [phone], run: (page, prefix) => checkSelectionFlow(page, prefix) },
@@ -128,7 +128,7 @@ const resolver = (lang) => (path) => {
   if (lang === "el") return base + path;
   return englishOf[path] ? base + englishOf[path] : `${base}/en${path}`;
 };
-for (const path of ["/collections/florim-sensiterre/", "/products/florim-sensiterre-cubo/"]) {
+for (const path of ["/collections/florim-sensiterre/", "/products/mutina-emisferi-element/"]) {
   const html = await (await fetch(base + path)).text();
   const match = html.match(/<link[^>]+hreflang=["']en["'][^>]*href=["']([^"']+)["']|<link[^>]+href=["']([^"']+)["'][^>]*hreflang=["']en["']/iu);
   if (match) englishOf[path] = new URL(match[1] ?? match[2]).pathname;

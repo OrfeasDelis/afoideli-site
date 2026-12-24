@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 const OPENERS = ["/collections/florim-sensiterre/", "/collections/fantini-nostromo/", "/collections/ceramica-cielo-enjoy/",
   "/collections/euval-matheria/", "/collections/original-parquet-impregnati/", "/collections/mutina-emisferi/",
   "/collections/scavolini-poetica/", "/collections/tubes-terre/", "/brands/mutina/",
-  "/products/fantini-nostromo-5002e013b-4400m111a/", "/products/florim-sensiterre-cubo/"];
+  "/products/fantini-nostromo-5002e013b-4400m111a/", "/products/mutina-emisferi-element/"];
 const waiting = page => page.locator(".mv-wait").count();
 const named = page => page.evaluate(() => [...document.querySelectorAll("img")]
   .filter(img => img.offsetWidth > 0 && getComputedStyle(img).viewTransitionName === "afd-photo").length);
@@ -36,9 +36,13 @@ export async function checkFinish(browser, base) {
   }
 
   // A new colour and a gallery's next photograph: the copy of the old one goes when the new one is laid.
+  // The tiles' picker lays its own picture, in the same way.
   await page.goto(base + "/collections/florim-sensiterre/");
+  await page.locator(".pk-swatch").nth(4).click();
+  await page.waitForFunction(() => { const all = document.querySelectorAll(".pk-img"); return all.length === 1 && all[0].src.includes("781534"); });
+  await page.goto(base + "/collections/original-parquet-impregnati/");
   await page.locator(".tc-sample").scrollIntoViewIfNeeded();
-  await page.locator(".tc-slab").nth(4).click();
+  await page.locator(".tc-slab:not(:has(input:checked))").first().click();
   await page.waitForSelector(".tc-sample .mv-old", { state: "attached" });
   await page.waitForFunction(() => document.querySelector(".mv-old") === null);
   assert.equal(await page.locator(".tc-sample img").count(), 1);
