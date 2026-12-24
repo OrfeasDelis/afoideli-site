@@ -33,7 +33,15 @@ illustrated size selection, inline décor and special-piece selection, and a sho
 6. **Two files and one question.** The catalogue and the general technical properties have a place each; all other paperwork is one
    request with choices. A file is offered only when it is cleared and on the site.
 7. **The rules for collecting change with it,** so that a later collection has the same page from its data: `pieces`, a decor's `variants` and
-   `installations`, a photograph's `pdfPage`, a size's `shape`, a file's `slot` and `version` (schema version 5).
+   `installations`, a photograph's `pdfPage`, a size's `shape`, a file's `slot` and `version`, a photograph's `view` (schema version 5).
+
+**Decided by the build, for the owner:**
+
+- The gallery holds his 16 photographs and the card already published: 17. The technical table leaves a tile page; it stays in the records and is asked for.
+- 101 of 148 collections can open the category. Four photographs show products or a close view and are marked; the others are square, upright or under 1,200 px.
+- A look with no such room opens on its heading. A filter's choice that would leave nothing is shown, disabled.
+- Decors stand in alphabetical order. A collection whose products are neither decors nor mosaics calls the group «Στοιχεία».
+- The header's search finds a tile's or a decor's exact code and opens that choice.
 
 ## D-220 · 2026-12-23 · The pictures live on the site's server, and one setting opens the site to search engines
 

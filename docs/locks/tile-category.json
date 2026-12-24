@@ -2,9 +2,9 @@
   "id": "tile-category",
   "title": "Tiles category page",
   "state": "locked",
-  "version": 12,
+  "version": 13,
   "lockedOn": "2026-12-15",
-  "decision": "D-211",
+  "decision": "D-221",
   "specification": "docs/design/pages/TILE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -27,15 +27,16 @@
     "type": "category",
     "initial": [
       "the head tags and structured data",
-      "the trail, the one h1 and the name-or-code form",
-      "every look link, the offered groups' shortcuts and Filters",
-      "the requested chooser and the applied choices",
-      "the first 24 collections of the selection",
-      "a plain link to the next page, keeping the selection",
+      "on the first page of All and of a look: the transparent header, the h1, 12 rooms of the deck as JSON, their draw script and one room for a page without script; on a later page, a search or a look with no room: the trail and the h1",
+      "every look link, Filters and the two views",
+      "the requested filters (every group) and the applied choices",
+      "the first 24 collections of the selection, as rooms or as bands",
+      "a plain link to the next page, keeping the selection and the view",
       "the makers' directory and the band"
     ],
     "onDemand": [
-      "the same addresses, fetched by the script: a chooser, its totals, the next page"
+      "the same addresses, fetched by the script: the filters and their numbers, another selection or view, the next page",
+      "the photographs of the other drawn rooms, each when it is asked for"
     ],
     "tests": [
       "tests/php/tile-category.test.php",
@@ -61,10 +62,12 @@
         "sub",
         "order",
         "media.card",
+        "media.hero",
         "colours[].id",
         "colours[].base",
         "colours[].name",
         "colours[].swatch",
+        "colours[].status",
         "surfaces[].id",
         "surfaces[].name",
         "formats",
@@ -85,14 +88,14 @@
     }
   },
   "pins": {
-    "docs/locks/tile-category.md": "2c828fe8516ffde0f5fc2a5df5d5971e07d15cad4aab6edad48e7bf0149bd7be",
-    "docs/design/pages/TILE_CATEGORY.md": "28a556af44dd20edac24e182c65da6cc63ef9ba391e3adb91eaa2dd7522a87dd",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "34f1079bb5b87b5e5866988795fa9ed23db796919ae280cab574ae193413b2c6",
-    "web/wp-content/themes/afoideli/inc/tile-category.php": "ca2bb7c942edcef126246488ce411316de2bdbced5399600d9891ef11eb9dfa9",
-    "web/wp-content/themes/afoideli/views/tile-category.php": "50679b743c06eda774b5cc277fa13f45532c6465afdef2a76c33068868f2c531",
-    "web/wp-content/themes/afoideli/views/tile-category-card.php": "39b8791a12e16109dc38ed56f941faeafdf5940d13398883d3a4c0d6f454f9e6",
-    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "a8e70987f15ef7673ad95f120baf1dc4c473d9b93a3475c00ec6d26d5fef0612",
-    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "756c4ac8a8b4fde45c8fe347d1043b58cfd25ca90cee71ae700cff67a7c273d4"
+    "docs/locks/tile-category.md": "b15e1c9447182c2ebf3ad0e9fa97d20f0640fe3f837c05323b4f9ad2fb2583b1",
+    "docs/design/pages/TILE_CATEGORY.md": "102b4b6250e9ffed4a79813b4e2340a969993b3f37665b7781dc77df5253177f",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/tile-category.php": "1e6298c3154a45c4ea8914f443626fbdd796aeb2745c0122446a7d68907acb07",
+    "web/wp-content/themes/afoideli/inc/tile-category.php": "5601122b3969cea129fafd9127a96a19a42963695cd15730ede15da0b1b3d9e3",
+    "web/wp-content/themes/afoideli/views/tile-category.php": "f049c32a2d93f80b62eb4124fdea26703cfec83b0b53ec4511594a335f6411f0",
+    "web/wp-content/themes/afoideli/views/tile-category-card.php": "fc8292372cd214c3a302ee220970db2118f23dbdeff535900dd3d5568f7ae62e",
+    "web/wp-content/themes/afoideli/assets/css/tile-category.css": "840f1ceae0a0cef3e1834e2dd15471ef2cffe554f03902a2f54903872b9917fb",
+    "web/wp-content/themes/afoideli/assets/js/tile-category.js": "09b02825dbd3797fc5346f2b75337aa8daafcc5df53bcd6c6ad3575c4716089b"
   },
   "history": [
     {
@@ -166,6 +169,12 @@
       "date": "2026-12-22",
       "decision": "D-211",
       "note": "collections only, general filter families"
+    },
+    {
+      "version": 13,
+      "date": "2026-12-24",
+      "decision": "D-221",
+      "note": "opens on a room, filters in place, rooms or materials"
     }
   ]
 }

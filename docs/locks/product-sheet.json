@@ -2,9 +2,9 @@
   "id": "product-sheet",
   "title": "Product sheet, tile products",
   "state": "locked",
-  "version": 12,
+  "version": 13,
   "lockedOn": "2026-12-14",
-  "decision": "D-216",
+  "decision": "D-221",
   "specification": "docs/design/pages/PRODUCT_SHEET.md",
   "records": {
     "type": "product",
@@ -132,7 +132,7 @@
     ]
   },
   "pins": {
-    "docs/locks/product-sheet.md": "c01fc111850b179ccb8c005fbd3ee168fca1ccfce4fb1ff34afb09a341507435",
+    "docs/locks/product-sheet.md": "5a3e3838f4e9a52e0867f39cbbe8452c03a57e2e2420040d73c665358b55b2f3",
     "docs/design/pages/PRODUCT_SHEET.md": "7ec1523de865c197f4019f283fc3d5aa28dc2b6f5d6165e01f6cb389d13d1fbd",
     "web/wp-content/themes/afoideli/inc/product-sheet.php": "00b4198a4e2698334e69f31189d61458089a0c7d9b02dce0a0bc98fda07dde18",
     "web/wp-content/themes/afoideli/inc/product-look.php": "45e77acebd9ba72d8913bc848210d869f26dd4567541d59e1be6542321bf0ab3",
@@ -212,6 +212,12 @@
       "date": "2026-12-22",
       "decision": "D-216",
       "note": "The page ends on the others of its collection; a finish without a maker's code is named by its id (?fin=)."
+    },
+    {
+      "version": 13,
+      "date": "2026-12-24",
+      "decision": "D-221",
+      "note": "tile decors open in their collection"
     }
   ]
 }

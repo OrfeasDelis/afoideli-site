@@ -7,6 +7,19 @@ line of looks, a card size, two views and filters by maker, colour, surface, siz
 D-105) it reads the shared listing system: the first HTML holds a bounded batch of each list, and every card is
 reached through plain links; part 4 says what loads when.
 
+**The page opens on a room (D-221).** "Rooms first (D-221)" of the specification holds over the parts below.
+
+- **Collect.** `media.hero`: a photograph of a room, rights cleared, landscape, at least 1,200 px wide, alternative text in both languages, `position` where
+  the centre crops badly; one that shows products alone or a close view carries `view` and is never drawn. Without it the collection is not in the opener.
+  `colours[].swatch`: the maker's own picture; without any, the card shows its room in «Υφές». An `unavailable` colour has no band.
+- **Layout.** Opener (up to four rooms, nothing moves by itself), looks, «Φίλτρα», «Χώροι» / «Υφές», filters in place, 24 collections: two columns to 1,050 px,
+  three from 1,051; 4:5. At most 10 bands, one for each base colour; 6 on a phone, and the same 6 as the strip beside a room.
+- **Gone.** The name-or-code form, the group shortcuts, the density buttons, the visible trail on a page with an opener. `?q=` still answers.
+- **Addresses.** `view=materials` with `q`, `maker`, `colour`, `surface`, `size`, `choose`, `find`, `offset`; never canonical. A band links to
+  `/collections/<slug>/?col=<id>`; an exact code keeps `?col&sur&cod`.
+- **Loading.** No record read. Only the drawn room has high priority. The pool of 12 changes by the day; a page cache may serve an older one, still valid.
+- **Shared sheet.** Part 1 of `tile-category.css` is also the other categories' (D-216).
+
 | Item | Entry |
 | --- | --- |
 | Pages | `/categories/tiles/` and `/en/categories/tiles/`; `/categories/tiles/<look>/` and `/en/categories/tiles/<look>/` for each look of `content/taxonomy/categories.json` that holds a published collection in the language: 11 of the 12 looks on 15 December 2026 (Wallpaper holds none) |

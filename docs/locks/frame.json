@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 27,
+  "version": 28,
   "lockedOn": "2026-12-18",
-  "decision": "D-220",
+  "decision": "D-221",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -112,7 +112,7 @@
     "web/wp-content/themes/afoideli/inc/enquiry/site.php": "23686291b89f49274f02dff9eb2ea6125ed120bbc3a051549c4f7becb720bcf5",
     "web/wp-content/themes/afoideli/views/enquiry-band.php": "87ee62b62fe4405afd52ee1f779a10fc5a82590645f6d194467b87d1ae405cc6",
     "web/wp-content/themes/afoideli/assets/css/contact.css": "324c6adb9ea5138177f01c15712aaa814963aa2db1cc466e3fa3a62300cd9096",
-    "web/wp-content/themes/afoideli/inc/router.php": "edc76e1a0b7ad1983cf01420a2b2cf21675d842c1bd7b9140e1fac2fc06f68d7"
+    "web/wp-content/themes/afoideli/inc/router.php": "bd360df390d7ba6f22d4b786f19c10b7deb42c8ed06222d973e0b3645704b394"
   },
   "history": [
     {
@@ -276,6 +276,12 @@
       "date": "2026-12-23",
       "decision": "D-220",
       "note": "The site may serve its pictures itself; its stage is the server's"
+    },
+    {
+      "version": 28,
+      "date": "2026-12-24",
+      "decision": "D-221",
+      "note": "the router leads a tile decor to its collection"
     }
   ]
 }

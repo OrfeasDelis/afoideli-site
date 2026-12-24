@@ -2,9 +2,9 @@
   "id": "search",
   "title": "Site search",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-18",
-  "decision": "D-211",
+  "decision": "D-221",
   "specification": "docs/design/pages/SEARCH.md",
   "records": null,
   "layout": {
@@ -38,7 +38,7 @@
   "pins": {
     "docs/locks/search.md": "8b43eff4c53d1bf42d4fbd942462faf680396181e6ac9e8a23ddca382a84b481",
     "docs/design/pages/SEARCH.md": "b8c80ccc15926dbaea0cfb91dd40cfa9c256c471e1be2b89771a922950230b4d",
-    "web/wp-content/plugins/afoideli-core/inc/search/entries.php": "31a3653d9cf2b6b3ab220e46262ca039482bb17c39b185910c12b333f6af0d3f",
+    "web/wp-content/plugins/afoideli-core/inc/search/entries.php": "53d0657f92059017e8868694892de6d3121816a4a89a62511045c0d0a53155a5",
     "web/wp-content/themes/afoideli/inc/search.php": "549b5602663f77ca163d1ff75d63ea6bb4a779f6983cbbedaa8bd61f3e54b48e",
     "web/wp-content/themes/afoideli/assets/js/search.js": "5e938f7d9baf60aeb99e6dfd613c9bb4dc68389dbabe85b27e1d302813e75429"
   },
@@ -72,6 +72,12 @@
       "date": "2026-12-22",
       "decision": "D-211",
       "note": "no tile products, no numbers, summaries or counts"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-24",
+      "decision": "D-221",
+      "note": "codes and decors open the exact choice"
     }
   ]
 }

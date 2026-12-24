@@ -2,9 +2,9 @@
   "id": "moodboards",
   "title": "Moodboards",
   "state": "locked",
-  "version": 6,
+  "version": 7,
   "lockedOn": "2026-12-20",
-  "decision": "D-212",
+  "decision": "D-221",
   "specification": "docs/design/pages/MOODBOARDS.md",
   "records": null,
   "layout": {
@@ -54,13 +54,13 @@
     "docs/design/pages/MOODBOARDS.md": "71b015c955fabf288dba39b2c458dd6b4625cd21f7db85d0f66f6046302b0abe",
     "web/wp-content/plugins/afoideli-core/inc/moodboards/derive.php": "8c2dac96ad93068b4c4ce47389a82be03c3a17d3b8f52a170e8db55e378b1304",
     "web/wp-content/plugins/afoideli-core/inc/moodboards.php": "dee1a4c990ebf35df43a8d8aa710c122f48503a9bcb48b2079c8e6291eedd3fa",
-    "web/wp-content/themes/afoideli/inc/moodboards.php": "d57f5b3f5f129760c380b52ac9882c3bc4ebda953eeff363201a7fc5e8cccf0c",
+    "web/wp-content/themes/afoideli/inc/moodboards.php": "1f7a4d359723359a2f471c5151624211425736e028bfd1bf012f49ea5e0b1243",
     "web/wp-content/themes/afoideli/views/moodboards.php": "b25b0c960f78c09ab1048cbf196174aad2ac30614551469b36038860207735d7",
     "web/wp-content/themes/afoideli/assets/css/moodboards.css": "005904b7b4ade17085104d47cf32914cf17eeab5da01fb1e438790ec980b2ae6",
     "web/wp-content/themes/afoideli/assets/js/moodboards.js": "64b9c1aeee548c2059f4c583546860b73ffb20511b077fe98865aa779bc93491",
     "web/wp-content/themes/afoideli/assets/js/moodboards-store.js": "2948ee7ac5a2a455037216dee8832bc8d6ae7fd2b586eb88ad03366bc6a5efc2",
     "web/wp-content/plugins/afoideli-core/inc/moodboards/selection.php": "2ee7997b1832f21212af2909825b716790b665fa8802d8a209ddf24d1fdf6255",
-    "web/wp-content/themes/afoideli/assets/js/moodboards-add.js": "caa5658ce9c7807ae3c9f7d41e84c07e3a3b8af1f4fbbf7ae1bac0ef0f5608b3",
+    "web/wp-content/themes/afoideli/assets/js/moodboards-add.js": "34601fafd672b1f21926a5d610361c09695b3e4d8a811c0b33d4efd4d34d7a79",
     "web/wp-content/themes/afoideli/assets/css/moodboards-add.css": "c7fef042775de606e42efa942d5c5fd2cdc9dce85865276099455fa4ba2144cb"
   },
   "history": [
@@ -99,6 +99,12 @@
       "date": "2026-12-22",
       "decision": "D-212",
       "note": "a finish in its maker's own words, in both languages"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-24",
+      "decision": "D-221",
+      "note": "the tile picker adds the exact article"
     }
   ]
 }
