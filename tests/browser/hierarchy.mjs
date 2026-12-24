@@ -22,12 +22,11 @@ export async function checkHierarchy(page, prefix) {
   };
 
   await product("ceramica-cielo-itaca-washbasin-suspended-cabinet-128");
-  assert.equal(await page.locator(".sp-desc").count(), 0);
-  await atAGlance(".sp-facts");
-  assert.match(await page.locator(".sp-facts").innerText(), /128/);
-  await atAGlance(".sp-finishes .sp-option");
-  await openWithKeyboard(".sp-files", ".sp-files a");
-  await openWithKeyboard(".sp-related details", ".sp-related article");
+  assert.match(await page.locator("#dimensions .value").innerText(), /128/);
+  await atAGlance(".finish-picker .real-grid label");
+  await openWithKeyboard("#dimensions", "#dimensions dd");
+  await openWithKeyboard("#files", "#files a");
+  await atAGlance(".others article");
 
   await product("fantini-nostromo-5002e804wf");
   assert.equal(await page.locator(".tp-summary").count(), 0);

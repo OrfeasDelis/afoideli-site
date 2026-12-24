@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
 const examples = [
-  ["ceramica-cielo-itaca-washbasin-suspended-cabinet-128", "a.ad-btn[data-request]", "info", "bas", ".sp-files a"],
+  ["ceramica-cielo-itaca-washbasin-suspended-cabinet-128", "a.solid[data-request]", "info", "bas", "#files a[data-doc]"],
   ["fantini-nostromo-5002e804wf", ".tp-ask", "info", "fin", ".tp-files-ask"],
   ["florim-sensiterre-cubo", ".ps-request", "samples", "cod"],
 ];
@@ -33,10 +33,15 @@ export async function checkEnquiries(page, prefix) {
       const file = page.locator(files).first();
       for (const node of await file.locator("xpath=ancestor::details[not(@open)]").all()) await node.locator(":scope > summary").click();
       await file.click();
-      await form.locator("input[name=details]:enabled").waitFor({ state: "attached" });
-      assert(await form.locator("input[name=details]").inputValue());
+      // A sanitary product's file is an address the server names (D-222); another's still travels as a detail.
+      const key = await file.getAttribute("data-doc");
+      if (key) await form.locator(`input[name=item][value*="?doc=${key}"]`).waitFor({ state: "attached" });
+      else {
+        await form.locator("input[name=details]:enabled").waitFor({ state: "attached" });
+        assert(await form.locator("input[name=details]").inputValue());
+      }
       assert.equal(await chips.count(), 0);
-      assert.deepEqual(JSON.parse(await form.locator("input[name=item]").inputValue()), item);
+      assert.deepEqual(JSON.parse(await form.locator("input[name=item]").first().inputValue()), item);
     }
     await change.click();
     assert(await selected.evaluate(el => el === document.activeElement));

@@ -139,6 +139,20 @@ function afoideli_enquiry_resolve( $path ) {
 			);
 		}
 	}
+	// A file asked for on a sanitary product's page (D-222), named from its record.
+	if ( function_exists( 'afoideli_sanprod_enquiry_file' ) ) {
+		$found = afoideli_sanprod_enquiry_file( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
+		if ( false === $found ) {
+			return null;
+		}
+		if ( is_array( $found ) ) {
+			return array(
+				'href'  => $english ? '/en' . $found['key'] : $found['key'],
+				'key'   => $found['key'],
+				'label' => $found['label'],
+			);
+		}
+	}
 	// A sanitary product in a finish, or in one finish of each of its parts, is answered from its record
 	// (inc/sanitary-product.php, D-111), before the sanitary collection's resolver, which names the page without one.
 	if ( function_exists( 'afoideli_sanprod_enquiry_resolve' ) ) {

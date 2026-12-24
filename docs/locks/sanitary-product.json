@@ -17,7 +17,11 @@
       "web/wp-content/themes/afoideli/inc/sanitary-product.php",
       "web/wp-content/themes/afoideli/views/sanitary-product.php",
       "web/wp-content/themes/afoideli/assets/css/sanitary-product.css",
-      "web/wp-content/themes/afoideli/assets/js/sanitary-product.js"
+      "web/wp-content/themes/afoideli/assets/js/sanitary-product.js",
+      "web/wp-content/themes/afoideli/inc/sanitary-shared.php",
+      "web/wp-content/themes/afoideli/views/sanitary-product-card.php",
+      "web/wp-content/themes/afoideli/assets/css/sanitary.css",
+      "web/wp-content/themes/afoideli/assets/js/sanitary.js"
     ],
     "slots": []
   },
@@ -72,9 +76,14 @@
     "media.card.alt.el",
     "media.card.alt.en",
     "media.card.position",
+    "imageMode",
     "related[].type",
     "related[].id",
+    "options[].product.type",
+    "options[].product.id",
     "preview.image",
+    "preview.src",
+    "preview.review",
     "preview.parts[].part",
     "preview.parts[].outline",
     "preview.parts[].sample.x",
@@ -136,23 +145,24 @@
     "type": "product",
     "initial": [
       "the head tags and structured data",
-      "the trail, the maker, the save + and the heading",
-      "every photograph of the product's own gallery, the opening selection's first, the front view last",
-      "the facts: size, code, designer, the other key facts, a caution, the features",
+      "the trail, the maker, the name and the type",
+      "the opening picture and the address of every other of the product's own gallery",
       "every finish's name and round sample, by part, the opening selection chosen",
-      "the «Try finishes» front view and its traced layers, where the record holds a tracing",
-      "the files, the related pieces' cards (bounded by the record's related list), the request band"
+      "the illustration's outlines, where the record holds an approved tracing",
+      "the dimensions, the details, the optional pieces, the files and the maker's caution, each where the record holds it",
+      "the collection's rooms (at most eight), the related pieces' cards (bounded by the record's related list), the request band"
     ],
     "onDemand": [],
     "tests": [
       "tests/wp/suites/sanitary-product.mjs",
+      "tests/browser/sanitary-product.mjs",
       "tests/content/integrity.test.ts",
       "tests/scripts/digest/digest-products.test.ts",
-      "tests/browser/mobile.mjs",
       "tests/browser/hierarchy.mjs",
       "tests/browser/shortlist.mjs",
       "tests/browser/enquiries.mjs",
-      "tests/browser/selection-flow.mjs"
+      "tests/browser/selection-flow.mjs",
+      "tests/browser/moodboards-add.mjs"
     ]
   },
   "pins": {
