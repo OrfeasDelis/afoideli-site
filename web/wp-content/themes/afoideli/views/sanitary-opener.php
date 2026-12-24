@@ -4,8 +4,9 @@
  *
  * A category's photographs are printed without an address to load (`data-src`): the few lines of script after them draw
  * the visit's collections and load the first at high priority, before the rest of the page is read. A visit is kept in
- * its history entry, so Back shows the same photograph; a fresh one does not begin where the last began. Without script
- * the first collection's photograph and link stand alone.
+ * its history entry, so Back shows the same photograph; a fresh one does not begin where the last began. A visit that
+ * arrives with a filter in its address (`#view=…&finish=…`) draws from the collections that hold it, by each slide's
+ * `holds`, where one does. Without script the first collection's photograph and link stand alone.
  *
  * Expects $afoideli_sw_slides, $afoideli_sw_title, $afoideli_sw_l, $afoideli_sw_credit.
  *
@@ -24,8 +25,8 @@ $afoideli_sw_image  = static function ( $slide, $mode ) {
 		. ( '' !== (string) ( $slide['position'] ?? '' ) ? ' style="object-position:' . esc_attr( $slide['position'] ) . '"' : '' ) . '>';
 };
 $afoideli_sw_link   = static function ( $slide, $mode, $hidden ) use ( $afoideli_sw_image ) {
-	return '<a class="slide" href="' . esc_url( afoideli_url( $slide['path'] ) ) . '" data-hero="' . esc_attr( $slide['id'] ) . '"' . ( $hidden ? ' hidden' : '' ) . '>' . $afoideli_sw_image( $slide, $mode )
-		. '<span class="credit"><span>' . esc_html( $slide['name'] ) . '</span><i></i>' . esc_html( $slide['brand'] ) . '</span></a>';
+	return '<a class="slide" href="' . esc_url( afoideli_url( $slide['path'] ) ) . '" data-hero="' . esc_attr( $slide['id'] ) . '"' . ( ! empty( $slide['holds'] ) && $hidden ? ' data-holds="' . esc_attr( wp_json_encode( $slide['holds'] ) ) . '"' : '' ) . ( $hidden ? ' hidden' : '' ) . '>' . $afoideli_sw_image( $slide, $mode )
+		. '<span class="credit' . ( mb_strlen( $slide['name'] . $slide['brand'] ) > 24 ? ' long' : '' ) . '"><span>' . esc_html( $slide['name'] ) . '</span><i></i>' . esc_html( $slide['brand'] ) . '</span></a>';
 };
 $afoideli_sw_total  = $afoideli_sw_series ? count( $afoideli_sw_slides ) : min( AFOIDELI_SANWARE_OPENER, count( $afoideli_sw_slides ) );
 $afoideli_sw_two    = static fn( $n ) => str_pad( (string) $n, 2, '0', STR_PAD_LEFT );
@@ -52,14 +53,23 @@ $afoideli_sw_two    = static fn( $n ) => str_pad( (string) $n, 2, '0', STR_PAD_L
 	<script>
 	(function (f) {
 		var all = [].slice.call(f.querySelectorAll('a.slide')), ids = all.map(function (a) { return a.dataset.hero; });
-		var max = Math.min(<?php echo (int) AFOIDELI_SANWARE_OPENER; ?>, ids.length), key = 'afd:sanitary-opener', last = null, visit = null;
+		var asked = new URLSearchParams(location.hash.indexOf('#view=') ? '' : location.hash.slice(1));
+		var wants = function (group, id) { var list = (asked.get(group) || '').split(',').filter(Boolean); return !list.length || list.indexOf(String(id)) > -1; };
+		var pool = all.filter(function (a) {
+			var holds = a.dataset.holds && JSON.parse(a.dataset.holds);
+			return !holds || wants('maker', holds.maker) && wants('set', holds.set) && Object.keys(holds.line).some(function (line) {
+				return wants('line', line) && (wants('finish', '') || holds.line[line].some(function (id) { return wants('finish', id); }));
+			});
+		}).map(function (a) { return a.dataset.hero; });
+		if (!pool.length) pool = ids;
+		var most = <?php echo (int) AFOIDELI_SANWARE_OPENER; ?>, max = Math.min(most, pool.length), key = 'afd:sanitary-opener', last = null, visit = null;
 		try { last = localStorage.getItem(key); } catch (e) {}
 		try {
 			var nav = performance.getEntriesByType('navigation')[0], old = history.state && history.state.afdRooms;
-			if (nav && nav.type === 'back_forward' && old && old.path === location.pathname && old.ids.length === max && old.ids.every(function (id) { return ids.indexOf(id) > -1; })) visit = { path: old.path, ids: old.ids, at: Math.min(Math.max(old.at | 0, 0), max - 1) };
+			if (nav && nav.type === 'back_forward' && old && old.path === location.pathname && old.ids.length && old.ids.length <= most && old.ids.every(function (id) { return ids.indexOf(id) > -1; })) visit = { path: old.path, ids: old.ids, at: Math.min(Math.max(old.at | 0, 0), old.ids.length - 1) };
 		} catch (e) {}
 		if (!visit) {
-			var rest = ids.slice(), pick = [];
+			var rest = pool.slice(), pick = [];
 			while (pick.length < max) {
 				var from = !pick.length && rest.length > 1 ? rest.filter(function (id) { return id !== last; }) : rest;
 				var id = from[Math.floor(Math.random() * from.length)];
@@ -67,6 +77,12 @@ $afoideli_sw_two    = static fn( $n ) => str_pad( (string) $n, 2, '0', STR_PAD_L
 			}
 			visit = { path: location.pathname, ids: pick, at: 0 };
 			try { localStorage.setItem(key, pick[0]); } catch (e) {}
+		}
+		var bar = f.querySelector('.slider-controls');
+		if (bar && visit.ids.length < 2) bar.remove();
+		else if (bar) {
+			bar.querySelector('.of').textContent = ('0' + visit.ids.length).slice(-2);
+			bar.querySelector('.track i').style.width = 100 / visit.ids.length + '%';
 		}
 		var first = all[ids.indexOf(visit.ids[visit.at])], img = first.querySelector('img');
 		img.setAttribute('fetchpriority', 'high');

@@ -1,0 +1,95 @@
+/*
+ * The sanitary category and each fixture's page (docs/design/pages/SANITARY_CATEGORY.md, "Rooms first", D-222), after the
+ * sheet the three sanitary pages share (sanitary.css), which draws the opener, the toolbar, the panels, the product
+ * cards and the samples. Here: the two lists, a collection's card, the palette of colour families, the code search and
+ * the page that holds nothing yet.
+ */
+
+/* The photograph begins at the window's edge, under the transparent header, and the last cards keep the page's own space. */
+.ad-page .site-main:has(> .sw-category) { padding-block:0; }
+/* The site's one title (finish.css) gives way to the one that lies on the photograph. */
+.ad-page main.site-main .sw-category .feature h1:not(#main), .ad-page main.site-main .sw-category .plain-head h1:not(#main) { margin:0; font-weight:300; font-size:clamp(4.5rem,7.4vw,11rem); line-height:1.02; letter-spacing:-.058em; }
+
+/* Without script: the fixtures' links, then both lists under their names. */
+.ad-page .sw-category:not(.js) .view { display:none; }
+.ad-page .sw-category .list-name { margin-bottom:22px; font-size:clamp(1.45rem,2.1vw,3rem); }
+.ad-page .sw-category .list + .list { margin-top:var(--section); }
+.ad-page .sw-category.js .list { margin-top:0; }
+.ad-page .sw-category.js .list-name { position:absolute; overflow:hidden; clip-path:inset(50%); white-space:nowrap; width:1px; height:1px; }
+/* The view the page does not open on never flashes before the script has drawn the page. */
+.ad-page .sw-category.js:not(.ready) .list.second { display:none; }
+.ad-page .sw-category .list[aria-busy=true] .catalog { opacity:.45; transition:opacity .2s .15s; }
+
+/* A page whose collections have no room to open on. */
+.ad-page .sw-category .plain-head { padding:clamp(34px,5vw,90px) var(--pad) 0; }
+
+/* The toolbar. */
+.ad-page .sw-category .vline { height:20px; border-left:var(--fine); }
+.ad-page .sw-category .view small { margin-left:-2px; }
+
+/* The filters. */
+.ad-page .sw-category .options fieldset { min-width:0; }
+.ad-page .sw-category .options fieldset > div { min-height:44px; }
+.ad-page .sw-category .options fieldset.long > div { max-height:308px; overflow:auto; overscroll-behavior:contain; }
+.ad-page .sw-category .options label.off { opacity:.4; cursor:default; }
+.ad-page .sw-category .options .find { grid-column:1 / -1; display:grid; grid-template-columns:auto minmax(0,340px); align-items:center; gap:18px; width:fit-content; max-width:100%; border-top:0; }
+.ad-page .sw-category .options .find input { width:100%; height:44px; padding:0 2px; border-bottom:1px solid var(--sub); font-size:1rem; }
+
+/* The palette: one sample and one name for each family of colour. */
+.ad-page .sw-category .palette-options button { flex-direction:column; gap:10px; flex:1; min-width:55px; font-size:.88rem; }
+.ad-page .sw-category .palette-options .dot { width:clamp(38px,3.8vw,64px); }
+.ad-page .sw-category #palette button.off { opacity:.3; cursor:default; }
+
+/* A collection's card. */
+.ad-page .sw-category .collection-card .cover { aspect-ratio:.738; }
+.ad-page .sw-category .collection-card .card-info { align-items:center; }
+.ad-page .sw-category .collection-card .mini { padding:0 3px 4px 0; }
+.ad-page .sw-category .collection-card .mini .dot { width:clamp(15px,1.4vw,25px); }
+
+/* The next cards: a link without script, a button with it. */
+.ad-page .sw-category .more .ad-btn { min-height:44px; padding:0; border:0; background:none; color:var(--ink); font-size:1rem; letter-spacing:0; text-transform:none; text-decoration:underline; text-underline-offset:.28em; text-decoration-thickness:1px; }
+
+.ad-page main.site-main .sw-category .more .ad-btn:not(#main)::after { content:none; }
+
+/* A fixture that holds nothing yet. */
+.ad-page .sw-category .empty-range { min-height:60svh; padding:10vh var(--pad); }
+.ad-page main.site-main .sw-category .empty-range h1:not(#main) { margin-bottom:25px; font-size:clamp(3rem,5.9vw,8rem); }
+.ad-page .sw-category .empty-range p { margin-bottom:20px; }
+.ad-page .sw-category .empty-range a { display:inline-flex; align-items:center; min-height:44px; }
+
+@media (min-width:761px) and (max-width:1160px) {
+  .ad-page .sw-category .catalog-bar [data-view] .ic { display:none; }
+  .ad-page .sw-category #collections .catalog { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ad-page .sw-category .collection-card .cover { aspect-ratio:1.04; }
+}
+
+@media (max-width:1050px) {
+  .ad-page .sw-category .vline { margin:0 6px; }
+}
+
+@media (max-width:760px) {
+  .ad-page main.site-main .sw-category .feature h1:not(#main), .ad-page main.site-main .sw-category .plain-head h1:not(#main) { font-size:clamp(2.5rem,11.3vw,5rem); letter-spacing:-.055em; }
+  .ad-page .sw-category .feature .credit.long { flex-direction:column; align-items:flex-start; justify-content:center; gap:5px; font-size:.8rem; }
+  .ad-page .sw-category .feature .credit.long i { display:none; }
+  .ad-page .sw-category .feature .credit { max-width:calc(100% - 155px); gap:7px; line-height:1.22; font-size:.86rem; }
+  .ad-page .sw-category .feature .credit span { font-size:.94rem; }
+  .ad-page .sw-category .feature .credit i { width:14px; flex-shrink:0; }
+  .ad-page .sw-category .catalog-bar [data-view] .ic { display:none; }
+  .ad-page .sw-category .vline { margin:0 auto; border:0; }
+  .ad-page .sw-category .options .find { grid-template-columns:1fr; width:100%; gap:4px; }
+  .ad-page .sw-category .options .find input { max-width:none; }
+  .ad-page .sw-category .palette-options { display:grid; grid-template-columns:repeat(4,1fr); gap:16px 3px; }
+  .ad-page .sw-category .palette-options button { gap:6px; font-size:.8rem; }
+  .ad-page .sw-category .collection-card .cover { aspect-ratio:4/5; }
+  .ad-page .sw-category .collection-card .mini { display:none; }
+}
+
+@media (max-width:420px) {
+  .ad-page .sw-category .vline { display:none; }
+  .ad-page .sw-category .feature .credit i { width:10px; }
+}
+
+@media (max-width:370px) {
+  .ad-page .sw-category .feature .credit { flex-direction:column; align-items:flex-start; justify-content:center; gap:6px; font-size:.79rem; }
+  .ad-page .sw-category .feature .credit i { display:none; }
+}

@@ -110,9 +110,12 @@ export async function checkFilters(page, prefix) {
     assert(await trigger.evaluate(link => link === document.activeElement));
   }
   await page.goto(prefix + "/categories/sanitary/", { waitUntil: "domcontentloaded" });
-  await page.locator("#fold-line").tap();
-  await page.locator("#options-line .ad-check").first().tap();
+  // Filters is a draft: the number on the page's button changes when it is applied (D-222).
+  await page.locator("#openfilters").tap();
+  await page.locator('#filters [data-group="line"] label').first().tap();
+  assert.equal(await page.locator("[data-filter-count]").textContent(), "");
+  await page.locator("#filters [type=submit]").tap();
   assert.equal(await page.locator("[data-filter-count]").innerText(), "1");
-  await page.locator(".listing-bar .ad-chip").tap();
+  await page.locator(".applied div button").tap();
   assert.equal(await page.locator("[data-filter-count]").textContent(), "");
 }

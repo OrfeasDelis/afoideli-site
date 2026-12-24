@@ -9,6 +9,15 @@ export default async function sanitaryCategory({ check, wp, importAll, read, wri
   const bathsBefore = await get("/categories/sanitary/baths/");
   check("Bathtubs answers, says it holds nothing, links All and is never indexed", bathsBefore.status === 200 && /<section class="empty-range">/.test(bathsBefore.html) && /href="[^"]*\/categories\/sanitary\/"/.test(bathsBefore.html.match(/<section class="empty-range">[\s\S]*?<\/section>/)?.[0] ?? "") && /<meta name=['"]robots['"] content=['"][^'"]*noindex/.test(bathsBefore.html));
   check("Bathtubs has no later page", (await get("/categories/sanitary/baths/page/2/")).status === 404);
+  // Rooms first (D-222): an opening photograph drawn in the browser, tabs for the fixtures that hold a product.
+  const slides = [...home.html.matchAll(/<a class="slide"[^>]*data-hero="([^"]+)" data-holds="[^"]+" hidden>/g)].map((match) => match[1]);
+  check("the page opens on rooms of its collections, one each, none of them loaded by the HTML but in noscript", slides.length > 1 && new Set(slides).size === slides.length && slides.every((id) => before.collection.includes(id)) && !/<a class="slide"[^>]*hidden><img src=/.test(home.html) && /<noscript><a class="slide"/.test(home.html), slides.join(","));
+  check("no room is preloaded: which one a visitor sees is not known here", !/<link rel=['"]preload['"][^>]*\/media\//.test(home.html));
+  check("one h1, and the header over the photograph", (home.html.match(/<h1\b/g) || []).length === 1 && /header--over/.test(home.html));
+  check("a page with no room keeps the paper header", !/header--over/.test(bathsBefore.html) && !/class="feature/.test(bathsBefore.html));
+  const tabs = (html) => [...(html.match(/<nav class="looks"[\s\S]*?<\/nav>/)?.[0] ?? "").matchAll(/href="[^"]*\/categories\/sanitary\/([a-z-]*)\/?"/g)].map((match) => match[1]);
+  check("Bathtubs has no tab while it holds nothing", JSON.stringify(tabs(home.html)) === JSON.stringify(["", "wc", "bidets", "washbasins"]), tabs(home.html).join(","));
+  check("only a product has a plus", !/<article class="card collection-card"(?:(?!<\/article>)[\s\S])*plus-btn/.test(home.html) && /<article class="card product-card(?:(?!<\/article>)[\s\S])*plus-btn/.test(home.html));
   const untouched = await api(family, { lang: "el", sub: "bidets", views: "collection,product", limit: 24 });
 
   // ---------------------------------------------------------------------------- an unseen maker, collection, product
@@ -50,6 +59,7 @@ export default async function sanitaryCategory({ check, wp, importAll, read, wri
 
   // ------------------------------------------------------------------------------- a finish and a photograph change
   const changed = read("products/zz-test-sani-onda-wc.json");
+  changed.finishes = changed.finishes.slice(0, 1);
   changed.finishes[0].name = "Verde Prova";
   changed.finishes[0].swatch = "/media/zz-test/verde-swatch.webp";
   changed.media.card.src = "/media/zz-test/onda-verde.webp";
@@ -58,10 +68,11 @@ export default async function sanitaryCategory({ check, wp, importAll, read, wri
   check("a changed product is the one record updated", /Success: 0 created, 1 updated/.test(third.out), third.out.slice(-300));
   const finishes = await api(family, { lang: "en", sub: "wc", group: "finish" });
   const verde = finishes.group.choices.find((choice) => choice.text === "Green");
-  check("the new finish is offered by its colour, with the family's dot (D-211)", verde?.sample === "#4f7a5b" && finishes.group.total <= 13, JSON.stringify(verde));
+  check("the new finish is offered by its colour, with a maker's sample (D-211, D-222)", /^\/media\/.+/.test(verde?.sample ?? "") && finishes.group.total <= 13, JSON.stringify(verde));
   const byFinish = await api(family, { lang: "en", sub: "wc", views: "collection,product", finish: verde?.id ?? 0, q: "onda" });
-  check("the finish finds the product, and shows its swatch on the product and on its collection", byFinish.totals?.product === 1 && /zz-test-sani-onda-wc/.test(byFinish.views.product.html) && /swatches picked[^>]*><picture class="tone"><img src="[^"]*verde-swatch\.webp/.test(byFinish.views.product.html) && /verde-swatch\.webp/.test(byFinish.views.collection.html), JSON.stringify(byFinish.totals));
+  check("the finish finds the product, and shows its swatch on the product and on its collection", byFinish.totals?.product === 1 && /zz-test-sani-onda-wc/.test(byFinish.views.product.html) && /class="selected-dots"><span class="dot"><img src="[^"]*verde-swatch\.webp/.test(byFinish.views.product.html) && /verde-swatch\.webp/.test(byFinish.views.collection.html), JSON.stringify(byFinish.totals));
   check("its card shows the new photograph", /zz-test\/onda-verde\.webp/.test(byFinish.views.product.html));
+  check("one exact finish of the colour goes with the link and is named; the collection opens on the colour and the fixture", /href="[^"]*\/products\/zz-test-sani-onda-wc\/\?fin=[^"]+"/.test(byFinish.views.product.html) && /class="card-spec">Verde Prova</.test(byFinish.views.product.html) && /href="[^"]*\/collections\/zz-test-sani-onda\/#colour=green&(?:amp;|#038;)fit=wc"/.test(byFinish.views.collection.html), byFinish.views.product.html.match(/<h3>.*?<\/h3>/)?.[0]);
   const chart = await api(family, { lang: "en", sub: "wc", views: "product", card: "zz-test-sani-onda-wc" });
   check("its finish chart is asked on demand and names the finish", /<div class="options"/.test(chart.card?.html ?? "") && /Verde Prova/.test(chart.card.html) && new RegExp(`data-tone="${verde?.id}"`).test(chart.card.html));
   const deep = await get("/categories/sanitary/");
@@ -79,6 +90,7 @@ export default async function sanitaryCategory({ check, wp, importAll, read, wri
   check("and no longer on Toilets", !(await crawl("/categories/sanitary/wc/", "products")).found.includes("zz-test-sani-onda-wc"));
   const baths = await get("/categories/sanitary/baths/");
   check("a bath gives Bathtubs its list and its card", baths.status === 200 && ids(baths.html, "products").includes("zz-test-sani-onda-bath") && !/<section class="empty-range">/.test(baths.html));
+  check("and Bathtubs its tab, on every page of the category", tabs(baths.html).includes("baths") && tabs((await get("/categories/sanitary/")).html).includes("baths"));
 
   // ------------------------------------------------------------- every sequence, by plain links, without script
   const now = manifest("sanitary");

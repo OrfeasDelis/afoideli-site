@@ -141,7 +141,8 @@ function afoideli_sanware_over( $page ) {
  * one drawn is asked for at once and no other is. Of a collection: its own photographs, in order, each opening the
  * viewer. One photograph has no arrows; none prints nothing.
  *
- * @param array  $slides Each: id, url, width, height, alt, position, and for a category path, name, brand.
+ * @param array  $slides Each: id, url, width, height, alt, position, and for a category path, name, brand and
+ *                       `holds`, the listing choices its products hold: { maker, set, line: { type: [colours] } }.
  * @param string $title  The page's h1, as plain text.
  * @param string $lang   "el" or "en".
  * @param string $credit For a collection, the line under its name, as HTML already escaped; "" for a category.

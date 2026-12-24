@@ -104,8 +104,8 @@ return array(
 	},
 	'a finish is offered by its colour, and the card keeps the maker\'s own samples' => static function () use ( $definition, $context, $wc ) {
 		$card = call_user_func( $definition['project'], 'product', $wc, 'el', $context( array( $wc ) ) );
-		afd_same( array( 'white', 'Λευκό', '#f7f5f0' ), $card['rows'][0]['finish'][0] );
-		afd_same( array( 'green', 'Πράσινο', '#4f7a5b' ), $card['rows'][1]['finish'][0] );
+		afd_same( array( 'white', 'Λευκό', '/media/fx/wc-bianco.webp' ), $card['rows'][0]['finish'][0] );
+		afd_same( array( 'green', 'Πράσινο', '/media/fx/wc-agave.webp' ), $card['rows'][1]['finish'][0] );
 		afd_same( 2, $card['card']['finishes'], 'the article sold separately is not a finish' );
 		afd_same( array( '/media/fx/wc-bianco.webp', '/media/fx/wc-agave.webp' ), $card['card']['strip'] );
 		afd_same( 'ARWC · 36x55 cm', $card['card']['facts'] );
@@ -167,6 +167,33 @@ return array(
 		afd_true( ! isset( $card['card']['designer'] ) && ! isset( $card['card']['summary'] ), 'its designer and summary are on its page' );
 		afd_same( array( '/media/fx/bianco.webp' ), $card['card']['swatches'], 'an unavailable colour gives no sample' );
 		afd_same( array(), $card['rows'] );
+	},
+	'a collection opens a page on its own cleared, wide photograph, or on none (D-222)' => static function () use ( $definition, $context, $set, $wc ) {
+		$alt  = array( 'el' => 'Μπάνιο', 'en' => 'Bathroom' );
+		$room = array( 'src' => '/media/fx/room.webp', 'width' => 1600, 'height' => 1100, 'alt' => $alt, 'rights' => 'cleared', 'position' => '50% 60%' );
+		$card = array( 'src' => '/media/fx/card.webp', 'width' => 900, 'height' => 1300, 'rights' => 'cleared', 'alt' => $alt );
+		$of   = static function ( array $media ) use ( $definition, $context, $set, $wc ) {
+			return call_user_func( $definition['project'], 'collection', array( 'media' => $media ) + $set, 'el', $context( array( $wc ) ) )['card'];
+		};
+		$made = $of( array( 'hero' => $room, 'card' => $card ) );
+		afd_same( array( '/media/fx/room.webp', 'Μπάνιο', '50% 60%' ), array( $made['room']['src'], $made['room']['alt'], $made['room']['position'] ) );
+		afd_same( '/media/fx/card.webp', $made['picture']['src'], 'the card takes the upright photograph' );
+		afd_same( '/media/fx/room.webp', $of( array( 'hero' => $room ) )['picture']['src'], 'else the room' );
+		afd_same( null, $of( array( 'hero' => array( 'rights' => 'request' ) + $room ) )['room'], 'not cleared' );
+		afd_same( null, $of( array( 'hero' => array( 'width' => 900, 'height' => 600 ) + $room ) )['room'], 'too narrow' );
+		afd_same( null, $of( array( 'hero' => $card ) )['room'], 'upright' );
+		afd_same( '/media/fx/second.webp', $of( array( 'hero' => $card, 'gallery' => array( array( 'src' => '/media/fx/second.webp' ) + $room ) ) )['room']['src'], 'the gallery serves where the hero does not' );
+	},
+	'a collection knows which colours each type holds on each page, and where its own page shows them' => static function () use ( $definition, $context, $set, $wc, $bidet, $fitting ) {
+		$id   = static fn( $facet, $key ) => afoideli_listing_choice_id( 'sanitary-category', 'en', $facet, $key );
+		$card = call_user_func( $definition['project'], 'collection', $set, 'en', $context( array( $wc, $bidet, $fitting ) ) )['card'];
+		afd_same( array( $id( 'finish', 'white' ), $id( 'finish', 'green' ) ), $card['holds']['wc'][ $id( 'line', 'wc-wall' ) ] );
+		afd_true( ! isset( $card['holds']['wc'][ $id( 'line', 'bidet-floor' ) ] ), 'a bidet is not on the WCs\' page' );
+		afd_same( array(), $card['holds'][''][0], 'a piece of no type and no colour' );
+		afd_same( 'wc-wall', $card['fits'][ $id( 'line', 'wc-wall' ) ] );
+		$back = array( 'id' => 'fx-back', 'slug' => 'fx-back', 'mounting' => array( 'back-to-wall' ) ) + $bidet;
+		$card = call_user_func( $definition['project'], 'collection', $set, 'en', $context( array( $bidet, $back ) ) )['card'];
+		afd_same( 'bidet', $card['fits'][ $id( 'line', 'bidet-floor' ) ], 'two installations of one type open the fixture, so none is lost' );
 	},
 	'the order: collections by order, then most products, then name; products one of each collection in turn, those with a code first' => static function () use ( $definition, $context ) {
 		$members = array(
