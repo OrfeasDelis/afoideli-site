@@ -10,6 +10,9 @@
   --fine:1px solid var(--line); --small:.9rem; --ease:cubic-bezier(.22,.72,.26,1);
   color:var(--ink); font:400 1rem/1.55 var(--font-sans); font-variant-numeric:tabular-nums; letter-spacing:0;
 }
+/* An opening photograph starts at the top, under the header; the request band ends the page. */
+.ad-page .site-main:has(> .sw > .feature:first-child) { padding-top:0; }
+.ad-page .site-main:has(> .sw):has(> .site-enquiry-band) { padding-bottom:0; }
 .ad-page .sw *, .ad-page .sw *::before, .ad-page .sw *::after { box-sizing:border-box; }
 @keyframes show { from { opacity:0; } to { opacity:1; } }
 
@@ -25,6 +28,7 @@
 .ad-page .sw h1 { margin:0; padding:0; border:0; font-weight:400; line-height:1.13; letter-spacing:-.043em; }
 .ad-page .sw h2 { margin:0; padding:0; border:0; font-weight:400; line-height:1.13; letter-spacing:-.043em; font-size:clamp(2rem,3.8vw,4.6rem); }
 .ad-page .sw h3 { margin:0; padding:0; border:0; font-weight:400; line-height:1.13; letter-spacing:-.043em; font-size:clamp(1.45rem,2.1vw,3rem); }
+.ad-page .sw :is(h1,h2,h3) a { font-weight:inherit; }
 .ad-page .sw img { display:block; width:100%; height:100%; object-fit:cover; }
 .ad-page .sw button { margin:0; padding:0; font:inherit; background:transparent; border:0; border-radius:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; color:inherit; text-decoration:none; font-weight:500; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:44px; }
 .ad-page .sw .i-btn { width:44px; flex-shrink:0; }
