@@ -60,7 +60,6 @@ function afoideli_picker_labels( $lang ) {
 		'enlarge'     => 'Μεγέθυνση εικόνας',
 		'all_images'  => 'Όλες οι εικόνες (%d)',
 		'example'     => 'Ενδεικτική απόχρωση',
-		'laid'        => 'Παράδειγμα τοποθέτησης',
 		'page'        => 'σελ. %d',
 		'catalogue'   => 'Κατάλογος',
 		'photo'       => 'Φωτογραφία',
@@ -76,7 +75,6 @@ function afoideli_picker_labels( $lang ) {
 		'irregular'   => 'Ακανόνιστο σχήμα',
 		'files'       => 'Αρχεία και πιστοποιήσεις',
 		'ask_files'   => 'Ζητήστε πιστοποιήσεις ή άλλα έγγραφα',
-		'ask_file'    => 'Κατόπιν αιτήματος',
 		'papers'      => 'Τεχνικά έγγραφα',
 		'papers_what' => 'Ποια έγγραφα χρειάζεστε;',
 		'papers_none' => 'Επιλέξτε τουλάχιστον ένα έγγραφο ή γράψτε μήνυμα.',
@@ -90,7 +88,6 @@ function afoideli_picker_labels( $lang ) {
 		'about'       => 'Η συλλογή',
 		'invalid'     => 'Η επιλογή του συνδέσμου δεν βρέθηκε. Εμφανίζεται η αρχική επιλογή.',
 		'changed'     => 'Νέα επιλογή: %s',
-		'sizes_asked' => 'Διαθεσιμότητα κατόπιν ερωτήματος',
 	);
 	$en = array(
 		'choices'     => 'Collection options',
@@ -111,7 +108,6 @@ function afoideli_picker_labels( $lang ) {
 		'enlarge'     => 'Enlarge picture',
 		'all_images'  => 'All images (%d)',
 		'example'     => 'Example colour',
-		'laid'        => 'Installation example',
 		'page'        => 'p. %d',
 		'catalogue'   => 'Catalogue',
 		'photo'       => 'Photograph',
@@ -127,7 +123,6 @@ function afoideli_picker_labels( $lang ) {
 		'irregular'   => 'Irregular shape',
 		'files'       => 'Files & certifications',
 		'ask_files'   => 'Request certificates or other documents',
-		'ask_file'    => 'On request',
 		'papers'      => 'Technical documents',
 		'papers_what' => 'Which documents do you need?',
 		'papers_none' => 'Choose at least one document or write a message.',
@@ -141,7 +136,6 @@ function afoideli_picker_labels( $lang ) {
 		'about'       => 'The collection',
 		'invalid'     => 'We couldn’t find the linked choice. The original selection is shown.',
 		'changed'     => 'New selection: %s',
-		'sizes_asked' => 'Availability on request',
 	);
 	return 'en' === $lang ? $en : $el;
 }

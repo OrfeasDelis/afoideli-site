@@ -192,7 +192,7 @@
 .pk .pk-sizes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
 .pk .pk-size { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; min-height: 77px; padding: 8px 2px; border: 1px solid transparent; background: #ffffff4d; font-size: clamp(12.5px, .95vw, 14px); font-weight: 500; line-height: 1.25; text-align: center; overflow-wrap: anywhere; transition: background .22s, border-color .22s; }
 .pk .pk-size:not(:has(.pk-shape)) { justify-content: center; }
-.pk .pk-size[aria-checked="true"] { border-color: var(--ink); background: var(--pk-light); }
+.pk .pk-size:is([aria-checked="true"], .pk-size--only) { border-color: var(--ink); background: var(--pk-light); }
 .pk .pk-size[aria-checked="true"]::after { content: ""; position: absolute; top: 6px; right: 9px; width: 5px; height: 10px; border: solid var(--ink); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .pk .pk-shape { display: grid; place-items: center; height: 38px; }
 .pk .pk-shape > * { display: block; object-fit: cover; background: var(--pk-soft); outline: 1px solid #24170a22; outline-offset: -1px; box-shadow: 0 1px 3px #24170a1f; }
@@ -303,7 +303,7 @@
   .pk .pk-swatch:not([aria-current], [aria-checked="true"], [aria-disabled]):hover .pk-round::after { border-color: var(--pk-sub); }
   .pk .pk-chip:not([aria-current], [aria-checked="true"]):hover .pk-round { box-shadow: 0 0 0 2.5px var(--paper), 0 0 0 4px var(--pk-sub); }
   .pk .pk-piece:hover img { transform: translateY(-3px); }
-  .pk .pk-size:hover { background: #fffaf1; }
+  .pk button.pk-size:hover { background: #fffaf1; }
   .pk .pk-shot:hover img { transform: scale(1.035); }
 }
 @media (min-width: 1051px) and (max-height: 850px) {

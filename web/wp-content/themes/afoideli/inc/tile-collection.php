@@ -80,10 +80,6 @@ function afoideli_tc_labels( $lang ) {
 		'size'          => 'Μέγεθος',
 		'all_sizes'     => 'Όλα τα μεγέθη',
 		'surface'       => 'Επιφάνεια',
-		'decor'         => 'Ντεκόρ',
-		'no_decor'      => 'Χωρίς ντεκόρ',
-		'see_decor'     => 'Δείτε το ντεκόρ',
-		'decor_other'   => 'η φωτογραφία δείχνει άλλο χρώμα',
 		'code'          => 'Κωδικός',
 		'changed'       => 'Το μέγεθος ή το πάχος άλλαξε. Ελέγξτε τη νέα επιλογή πριν ζητήσετε δείγμα.',
 		'ask'           => 'Ρωτήστε μας',
@@ -142,10 +138,6 @@ function afoideli_tc_labels( $lang ) {
 		'size'          => 'Size',
 		'all_sizes'     => 'All sizes',
 		'surface'       => 'Surface',
-		'decor'         => 'Decor',
-		'no_decor'      => 'No decor',
-		'see_decor'     => 'View this decor',
-		'decor_other'   => 'the photograph shows another colour',
 		'code'          => 'Code',
 		'changed'       => 'The size or thickness has changed. Check the new selection before requesting a sample.',
 		'ask'           => 'Ask us',
@@ -1056,18 +1048,7 @@ function afoideli_tc_products( $record, $lang, $prefix ) {
 		$card      = is_array( $product['media']['card'] ?? null ) ? $product['media']['card'] : array();
 		$thickness = is_array( $product['formats'][0] ?? null ) ? afoideli_family_mm( $product['formats'][0]['thickness'] ?? null, $lang ) : '';
 		$type      = afoideli_family_text( $product['type'] ?? '', $lang );
-		// The decor's own photograph in each colour of the collection, by the colour's name: what the page's picture shows
-		// when a visitor tries the decor on the chosen colour (D-211).
-		$tones = array();
-		foreach ( is_array( $product['finishes'] ?? null ) ? $product['finishes'] : array() as $finish ) {
-			$photo = is_int( $finish['image'] ?? null ) ? ( $product['gallery'][ $finish['image'] ] ?? null ) : null;
-			$tone  = afoideli_family_key( afoideli_family_text( $finish['name'] ?? '', 'en' ) );
-			if ( '' !== $tone && ! isset( $tones[ $tone ] ) && is_string( $photo['src'] ?? null ) ) {
-				$tones[ $tone ] = afoideli_family_media( $photo['src'] );
-			}
-		}
 		$products[] = array(
-			'tones'   => $tones,
 			'id'      => (string) $product['id'],
 			'name'    => (string) $product['name'],
 			'brand'   => is_array( $brand ) && isset( $brand['name'] ) ? (string) $brand['name'] : '',
@@ -1131,7 +1112,6 @@ function afoideli_tc_listed_products( $record, $lang, $prefix ) {
 	$products = array();
 	foreach ( afoideli_listing_slice( afoideli_family_definition( 'catalogue-category' ), $list, 'product', 0, 96 ) as $card ) {
 		$products[] = array(
-			'tones'   => array(),
 			'id'      => $card['id'],
 			'name'    => $card['name'],
 			'brand'   => $card['brand']['name'],

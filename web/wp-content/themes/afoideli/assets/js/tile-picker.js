@@ -329,11 +329,12 @@
       const [tile] = lot;
       const here = lot.includes(chosen);
       const target = here ? chosen : nearest(lot, chosen);
-      const button = make("button", "pk-size");
-      button.type = "button";
+      // One size is told, not offered as a choice.
+      const button = make(lots.length > 1 ? "button" : "span", "pk-size" + (lots.length > 1 ? "" : " pk-size--only"));
+      if (lots.length > 1) button.type = "button";
       button.dataset.key = tile.key;
       const label = join((tile.shape && words[tile.shape] ? words[tile.shape] + " " : "") + tile.full);
-      button.setAttribute("aria-label", label);
+      if (lots.length > 1) button.setAttribute("aria-label", label);
       if (tile.w && tile.h) {
         const long = Math.max(tile.w, tile.h);
         const length = 19 + 19 * Math.sqrt(long / longest);
@@ -352,7 +353,11 @@
       if (here) on = button;
       sizeList.append(button);
     }
-    checkSizes(on);
+    if (lots.length > 1) {
+      sizeList.setAttribute("role", "radiogroup");
+      sizeList.setAttribute("aria-label", words.size_group);
+      checkSizes(on);
+    } else for (const attribute of ["role", "aria-label"]) sizeList.removeAttribute(attribute);
     const kinds = by.get(chosen.key);
     const names = kinds.map(kindOf);
     const told = kinds.map((tile, at) => (names.filter((n) => n === names[at]).length > 1 && tile.note ? join(names[at], tile.note) : names[at]));
@@ -368,10 +373,11 @@
       sizeKinds.append(button);
     });
     if (kinds.length > 1) {
+      sizeKinds.setAttribute("role", "radiogroup");
       sizeKinds.setAttribute("aria-label", words.size_kinds);
       checkKinds(on);
     } else for (const attribute of ["role", "aria-label"]) sizeKinds.removeAttribute(attribute);
-    sizeCode.textContent = chosen.code || words.sizes_asked;
+    sizeCode.textContent = chosen.code || words.on_request;
     if (chosen.code) sizeCode.setAttribute("aria-label", words.code + " " + chosen.code);
     else sizeCode.removeAttribute("aria-label");
   }
@@ -628,7 +634,6 @@
     });
   }
   if (sizes) {
-    sizeList.setAttribute("aria-label", words.size_group);
     checkSizes = group(sizeList, (node) => {
       const { key } = node.dataset;
       pickTile(node.pick, { mode: "keep" });

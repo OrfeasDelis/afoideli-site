@@ -57,7 +57,7 @@ $pk_shown = static function ( $photo ) use ( $pk_l ) {
 /** The designs of one kind (decors, special pieces) with every article of each. */
 $pk_designs = static function ( $designs, $type ) use ( $pk, $pk_l, $pk_pic, $pk_on ) {
 	$chosen = null !== $pk['design'] && $type === $pk['design']['type'] ? $pk['design']['id'] : $designs[0]['id'];
-	echo '<div class="pk-pieces" data-kind="' . esc_attr( $type ) . '" aria-label="' . esc_attr( $pk_l['design'] ) . '">';
+	echo '<div class="pk-pieces" data-kind="' . esc_attr( $type ) . '" role="group" aria-label="' . esc_attr( $pk_l['design'] ) . '">';
 	foreach ( $designs as $design ) {
 		$own  = $design['id'] === $chosen && null !== $pk['choice'] && null !== $pk['design'] && $type === $pk['design']['type'] ? $pk['choice'] : $design['choices'][0];
 		$laid = array_map(
@@ -78,7 +78,7 @@ $pk_designs = static function ( $designs, $type ) use ( $pk, $pk_l, $pk_pic, $pk
 	foreach ( $designs as $design ) {
 		$here   = $design['id'] === $chosen;
 		$single = $here && null !== $pk['choice'] && null !== $pk['design'] && $type === $pk['design']['type'] ? $pk['choice'] : $design['choices'][0];
-		echo '<div class="pk-variants" data-of="' . esc_attr( $design['id'] ) . '"' . ( $here ? '' : ' hidden' ) . '><p class="pk-heading"><b>' . esc_html( str_contains( $single['tone'], ' / ' ) ? $pk_l['pairing'] : $pk_l['colour'] ) . '</b> <span class="pk-tone">' . esc_html( $single['tone'] ) . '</span></p><div class="pk-chips" aria-label="' . esc_attr( $pk_l['colour'] ) . '">';
+		echo '<div class="pk-variants" data-of="' . esc_attr( $design['id'] ) . '"' . ( $here ? '' : ' hidden' ) . '><p class="pk-heading"><b>' . esc_html( str_contains( $single['tone'], ' / ' ) ? $pk_l['pairing'] : $pk_l['colour'] ) . '</b> <span class="pk-tone">' . esc_html( $single['tone'] ) . '</span></p><div class="pk-chips" role="group" aria-label="' . esc_attr( $pk_l['colour'] ) . '">';
 		foreach ( $design['choices'] as $choice ) {
 			$chips = '';
 			foreach ( $choice['chips'] as $chip ) {
@@ -89,12 +89,12 @@ $pk_designs = static function ( $designs, $type ) use ( $pk, $pk_l, $pk_pic, $pk
 			echo '<a class="pk-chip" href="?' . esc_attr( $choice['query'] ) . '" title="' . esc_attr( implode( ' · ', $words ) ) . '" data-code="' . esc_attr( $choice['code'] ) . '" data-tone="' . esc_attr( $choice['tone'] ) . '" data-finish="' . esc_attr( $choice['finish'] ) . '" data-size="' . esc_attr( implode( ' · ', array_filter( array( $choice['size'], $choice['thickness'] ), 'strlen' ) ) ) . '" data-surface="' . esc_attr( $choice['surface'] ) . '"'
 				. ( '' !== $choice['limited'] ? ' data-limited="' . esc_attr( $choice['limited'] ) . '" data-pdf="' . esc_attr( (string) $choice['pdf'] ) . '"' : '' ) . ( $choice['other'] ? ' data-other' : '' ) . $pk_pic( $choice['picture'] ) . $pk_on( $here && $choice['query'] === $single['query'] ) . '><span class="pk-round">' . $chips . '</span><span class="pk-words">' . esc_html( implode( ' · ', array_merge( $words, $facts ) ) ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		}
-		echo '</div><div class="pk-finishes" aria-label="' . esc_attr( $pk_l['surface'] ) . '" hidden></div><p class="pk-detail"><b>' . esc_html( implode( ' · ', array_filter( array( $single['size'], $single['thickness'] ), 'strlen' ) ) ) . '</b> <span>' . esc_html( implode( ' · ', array_filter( array( $single['surface'], $single['code'] ), 'strlen' ) ) ) . '</span></p><p class="pk-note"' . ( '' === $single['limited'] && ! $single['other'] ? ' hidden' : '' ) . '>' . esc_html( $single['other'] ? $pk_l['other'] : $single['limited'] ) . '</p></div>';
+		echo '</div><div class="pk-finishes" role="group" aria-label="' . esc_attr( $pk_l['surface'] ) . '" hidden></div><p class="pk-detail"><b>' . esc_html( implode( ' · ', array_filter( array( $single['size'], $single['thickness'] ), 'strlen' ) ) ) . '</b> <span>' . esc_html( implode( ' · ', array_filter( array( $single['surface'], $single['code'] ), 'strlen' ) ) ) . '</span></p><p class="pk-note"' . ( '' === $single['limited'] && ! $single['other'] ? ' hidden' : '' ) . '>' . esc_html( $single['other'] ? $pk_l['other'] : $single['limited'] ) . '</p></div>';
 	}
 };
 
 $pk_length = mb_strlen( $pk['name'], 'UTF-8' );
-$pk_words  = array_intersect_key( $pk_l, array_flip( array( 'pairing', 'colour', 'mode_tile', 'mode_decor', 'mode_piece', 'example', 'page', 'catalogue', 'photo', 'other', 'sample', 'ask_piece', 'ask', 'changed', 'size_group', 'size_kinds', 'hexagon', 'diamond', 'triangle', 'round', 'irregular', 'code', 'papers_none', 'choose', 'surface', 'pending', 'all_images', 'sizes_asked' ) ) );
+$pk_words  = array_intersect_key( $pk_l, array_flip( array( 'pairing', 'colour', 'mode_tile', 'mode_decor', 'mode_piece', 'example', 'page', 'catalogue', 'photo', 'other', 'sample', 'ask_piece', 'ask', 'changed', 'size_group', 'size_kinds', 'hexagon', 'diamond', 'triangle', 'round', 'irregular', 'code', 'pending', 'on_request' ) ) );
 $pk_first  = 'room' === $pk['mode'] ? $pk['opening'] : $pk['item'];
 $pk_small  = null !== $pk['choice'] && '' !== $pk['choice']['limited'];
 $pk_look   = 'room' === $pk['mode'] ? '' : ( null === $pk['choice'] ? ( array() === $pk['articles'] ? 'packshot' : '' ) : ( 'piece' === $pk['design']['type'] ? 'drawing' : ( $pk_small ? 'small' : ( $pk['design']['cut'] ? 'cutout' : ( $pk['design']['whole'] ? 'packshot' : '' ) ) ) ) );
@@ -139,7 +139,7 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 		<h2 class="ad-sr"><?php echo esc_html( $pk_l['choices'] ); ?></h2>
 		<p class="pk-invalid" role="status"<?php echo $pk['bad'] ? '' : ' hidden'; ?>><?php echo esc_html( $pk_l['invalid'] ); ?></p>
 <?php if ( count( $pk['groups'] ) > 1 ) : ?>
-		<div class="pk-tabs" aria-label="<?php echo esc_attr( $pk_l['kind'] ); ?>">
+		<div class="pk-tabs" role="group" aria-label="<?php echo esc_attr( $pk_l['kind'] ); ?>">
 	<?php
 	foreach ( $pk['groups'] as $pk_group ) :
 		$pk_query = 'tile' === $pk_group ? ( null !== $pk['base'] ? $pk['base']['query'] : 'col=' . rawurlencode( (string) $pk['colour']['id'] ) ) : $pk[ $pk_group . 's' ][0]['choices'][0]['query'];
@@ -159,7 +159,7 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 			<label class="pk-find" hidden><span class="ad-sr"><?php echo esc_html( $pk_l['find'] ); ?></span><input type="search" placeholder="<?php echo esc_attr( $pk_l['find'] ); ?>" autocomplete="off" spellcheck="false"></label>
 			<p class="pk-nomatch" role="status" hidden><?php echo esc_html( $pk_l['no_match'] ); ?></p>
 	<?php endif; ?>
-			<div class="pk-swatches<?php echo $pk_large ? ' pk-swatches--long' : ''; ?>" aria-label="<?php echo esc_attr( $pk_l['colour'] ); ?>">
+			<div class="pk-swatches<?php echo $pk_large ? ' pk-swatches--long' : ''; ?>" role="group" aria-label="<?php echo esc_attr( $pk_l['colour'] ); ?>">
 	<?php
 	foreach ( $pk_r['slabs'] as $pk_slab ) :
 		$pk_state = 'unavailable' === $pk_slab['status'] ? $pk_l['unavailable'] : ( 'unknown' === $pk_slab['status'] ? $pk_l['on_request'] : '' );
@@ -171,7 +171,7 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 	<?php
 	// A colour's own data: one entry for each colour of the record (a base colour in one texture, where it has both).
 	?>
-			<div class="pk-textures"<?php echo $pk_r['grouped'] ? '' : ' hidden'; ?> aria-label="<?php echo esc_attr( $pk_l['texture'] ); ?>">
+			<div class="pk-textures"<?php echo $pk_r['grouped'] ? '' : ' hidden'; ?> role="group" aria-label="<?php echo esc_attr( $pk_l['texture'] ); ?>">
 	<?php
 	foreach ( $pk_r['colours'] as $pk_id => $pk_one ) :
 		$pk_own = array();
@@ -191,7 +191,7 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 	// it stands under each size.
 	if ( ! $pk_r['grouped'] && array() !== $pk_r['pictures'] && count( $pk_r['surfaces'] ) > 1 ) :
 		?>
-			<div class="pk-surfaces" aria-label="<?php echo esc_attr( $pk_l['surface'] ); ?>">
+			<div class="pk-surfaces" role="group" aria-label="<?php echo esc_attr( $pk_l['surface'] ); ?>">
 		<?php foreach ( $pk_r['surfaces'] as $pk_sur => $pk_name ) : ?>
 				<a href="?col=<?php echo esc_attr( rawurlencode( (string) $pk_c['id'] ) ); ?>&amp;sur=<?php echo esc_attr( rawurlencode( (string) $pk_sur ) ); ?>" data-sur="<?php echo esc_attr( (string) $pk_sur ); ?>"<?php echo $pk_on( null !== $pk['base'] && (string) $pk_sur === $pk['base']['surface'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $pk_name ); ?></a>
 		<?php endforeach; ?>
