@@ -55,6 +55,7 @@
   ],
   "unknown": [
     "The maker prints no description of this product, so it has no summary line (S-03).",
+    "The page's Onda 5 Amaranto card (787178) prints 787178_02_carbone.jpg, which, seen, shows flat bricks in Carbone: the Amaranto finish shows no photograph. Its cut-out is the small sample of the catalogue's page (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 92) until Florim gives a photograph of this article.",
     "The source prints no Greek: this record's type and surface names are translated (data/site.json) and await the owner's review."
   ],
   "name": "Onda 5",
@@ -90,8 +91,7 @@
       "note": {
         "el": "787178",
         "en": "787178"
-      },
-      "image": 0
+      }
     },
     {
       "id": "carbone",
@@ -102,7 +102,7 @@
         "el": "787179",
         "en": "787179"
       },
-      "image": 1
+      "image": 0
     },
     {
       "id": "cotone",
@@ -113,7 +113,7 @@
         "el": "787174",
         "en": "787174"
       },
-      "image": 2
+      "image": 1
     },
     {
       "id": "mattone",
@@ -124,7 +124,7 @@
         "el": "787177",
         "en": "787177"
       },
-      "image": 3
+      "image": 2
     },
     {
       "id": "rosato",
@@ -135,7 +135,7 @@
         "el": "787176",
         "en": "787176"
       },
-      "image": 4
+      "image": 3
     },
     {
       "id": "sabbia",
@@ -146,7 +146,132 @@
         "el": "787175",
         "en": "787175"
       },
-      "image": 5
+      "image": 4
+    }
+  ],
+  "variants": [
+    {
+      "code": "787178",
+      "colours": [
+        "amaranto"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-787178.webp",
+        "width": 86,
+        "height": 348,
+        "alt": {
+          "el": "Onda 5 Amaranto, διακοσμητικό",
+          "en": "Onda 5 Amaranto, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a small sample cut from the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 92).",
+        "pdfPage": 92
+      },
+      "limited": {
+        "el": "Ο κατάλογος του εργοστασίου δείχνει αυτό το κομμάτι μόνο σε μικρό δείγμα, γι' αυτό η εικόνα δεν μεγεθύνεται.",
+        "en": "The maker's catalogue shows this piece only as a small sample, so the picture is not enlarged."
+      }
+    },
+    {
+      "code": "787179",
+      "colours": [
+        "carbone"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-787179.webp",
+        "width": 295,
+        "height": 1200,
+        "alt": {
+          "el": "Onda 5 Carbone, διακοσμητικό",
+          "en": "Onda 5 Carbone, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "787174",
+      "colours": [
+        "cotone"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-787174.webp",
+        "width": 194,
+        "height": 788,
+        "alt": {
+          "el": "Onda 5 Cotone, διακοσμητικό",
+          "en": "Onda 5 Cotone, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "787177",
+      "colours": [
+        "mattone"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-787177.webp",
+        "width": 194,
+        "height": 788,
+        "alt": {
+          "el": "Onda 5 Mattone, διακοσμητικό",
+          "en": "Onda 5 Mattone, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "787176",
+      "colours": [
+        "rosato"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-787176.webp",
+        "width": 295,
+        "height": 1200,
+        "alt": {
+          "el": "Onda 5 Rosato, διακοσμητικό",
+          "en": "Onda 5 Rosato, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "787175",
+      "colours": [
+        "sabbia"
+      ],
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-787175.webp",
+        "width": 295,
+        "height": 1200,
+        "alt": {
+          "el": "Onda 5 Sabbia, διακοσμητικό",
+          "en": "Onda 5 Sabbia, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    }
+  ],
+  "installations": [
+    {
+      "image": {
+        "src": "/media/florim/sensiterre/laid-93.jpg",
+        "width": 831,
+        "height": 1106,
+        "alt": {
+          "el": "Παράδειγμα τοποθέτησης σε λουτρό: τοίχος ντους με σκούρα ανάγλυφα πλακίδια Onda, στρογγυλός καθρέφτης και σκούρος πάγκος νιπτήρα",
+          "en": "An example laid in a bathroom: a shower wall in dark relief Onda tiles, a round mirror and a dark washbasin counter"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 93).",
+        "pdfPage": 93
+      }
     }
   ],
   "keyFacts": [
@@ -173,17 +298,6 @@
     ]
   },
   "gallery": [
-    {
-      "src": "/media/florim/florim-sensiterre-onda-5/787178-02-carbone.webp",
-      "width": 986,
-      "height": 1600,
-      "alt": {
-        "el": "Onda 5 Amaranto, διακοσμητικό",
-        "en": "Onda 5 Amaranto, decor"
-      },
-      "rights": "cleared",
-      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
-    },
     {
       "src": "/media/florim/florim-sensiterre-onda-5/787179-carbone-brick-onda5.webp",
       "width": 466,
@@ -242,12 +356,12 @@
   ],
   "media": {
     "card": {
-      "src": "/media/florim/florim-sensiterre-onda-5/787178-02-carbone.webp",
-      "width": 986,
+      "src": "/media/florim/florim-sensiterre-onda-5/787179-carbone-brick-onda5.webp",
+      "width": 466,
       "height": 1600,
       "alt": {
-        "el": "Onda 5 Amaranto, διακοσμητικό",
-        "en": "Onda 5 Amaranto, decor"
+        "el": "Onda 5 Carbone, διακοσμητικό",
+        "en": "Onda 5 Carbone, decor"
       },
       "rights": "cleared",
       "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."

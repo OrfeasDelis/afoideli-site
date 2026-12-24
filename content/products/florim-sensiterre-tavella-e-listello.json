@@ -204,6 +204,189 @@
       }
     }
   ],
+  "variants": [
+    {
+      "code": "781818",
+      "colours": [
+        "amaranto"
+      ],
+      "finish": "Matte",
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781818.webp",
+        "width": 936,
+        "height": 1123,
+        "alt": {
+          "el": "Tavella e listello Amaranto Matte, διακοσμητικό",
+          "en": "Tavella e listello Amaranto Matte, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781822",
+      "colours": [
+        "amaranto"
+      ],
+      "finish": "Mix",
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781822.webp",
+        "width": 936,
+        "height": 1123,
+        "alt": {
+          "el": "Tavella e listello Amaranto Mix, διακοσμητικό",
+          "en": "Tavella e listello Amaranto Mix, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781819",
+      "colours": [
+        "carbone"
+      ],
+      "finish": "Matte",
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781819.webp",
+        "width": 936,
+        "height": 1123,
+        "alt": {
+          "el": "Tavella e listello Carbone Matte, διακοσμητικό",
+          "en": "Tavella e listello Carbone Matte, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781823",
+      "colours": [
+        "carbone"
+      ],
+      "finish": "Mix",
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781823.webp",
+        "width": 936,
+        "height": 1123,
+        "alt": {
+          "el": "Tavella e listello Carbone Mix, διακοσμητικό",
+          "en": "Tavella e listello Carbone Mix, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781816",
+      "colours": [
+        "cotone"
+      ],
+      "finish": "Matte",
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781816.webp",
+        "width": 936,
+        "height": 1123,
+        "alt": {
+          "el": "Tavella e listello Cotone Matte, διακοσμητικό",
+          "en": "Tavella e listello Cotone Matte, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781820",
+      "colours": [
+        "cotone"
+      ],
+      "finish": "Mix",
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781820.webp",
+        "width": 936,
+        "height": 1123,
+        "alt": {
+          "el": "Tavella e listello Cotone Mix, διακοσμητικό",
+          "en": "Tavella e listello Cotone Mix, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781817",
+      "colours": [
+        "mattone"
+      ],
+      "finish": "Matte",
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781817.webp",
+        "width": 936,
+        "height": 1123,
+        "alt": {
+          "el": "Tavella e listello Mattone Matte, διακοσμητικό",
+          "en": "Tavella e listello Mattone Matte, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a cut-out made from the maker's photograph of this article."
+      }
+    },
+    {
+      "code": "781821",
+      "colours": [
+        "mattone"
+      ],
+      "finish": "Mix",
+      "image": {
+        "src": "/media/florim/sensiterre/cutout-781821.webp",
+        "width": 64,
+        "height": 77,
+        "alt": {
+          "el": "Tavella e listello Mattone Mix, διακοσμητικό",
+          "en": "Tavella e listello Mattone Mix, decor"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a small sample cut from the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 108).",
+        "pdfPage": 108
+      },
+      "limited": {
+        "el": "Ο κατάλογος του εργοστασίου δείχνει αυτό το κομμάτι μόνο σε μικρό δείγμα, γι' αυτό η εικόνα δεν μεγεθύνεται.",
+        "en": "The maker's catalogue shows this piece only as a small sample, so the picture is not enlarged."
+      }
+    }
+  ],
+  "installations": [
+    {
+      "image": {
+        "src": "/media/florim/sensiterre/laid-107.jpg",
+        "width": 829,
+        "height": 1106,
+        "alt": {
+          "el": "Παράδειγμα τοποθέτησης του Tavella e listello σε Matte: πλακίδια και στενές λωρίδες σε μία απόχρωση",
+          "en": "The Tavella e listello pattern laid in Matte, an example: tiles and narrow strips in one shade"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 107).",
+        "pdfPage": 107
+      },
+      "finish": "Matte"
+    },
+    {
+      "image": {
+        "src": "/media/florim/sensiterre/laid-109.jpg",
+        "width": 829,
+        "height": 1106,
+        "alt": {
+          "el": "Παράδειγμα τοποθέτησης του Tavella e listello σε Mix: σκούρα λεία πλακίδια με στενές κοκκώδεις λωρίδες",
+          "en": "The Tavella e listello pattern laid in Mix, an example: dark smooth tiles with narrow grainy strips"
+        },
+        "rights": "cleared",
+        "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos. The picture is a photograph of the maker's catalogue (Aggiornamento_06_2026_CATALOGO-SENSI-TERRE.pdf, PDF page 109).",
+        "pdfPage": 109
+      },
+      "finish": "Mix"
+    }
+  ],
   "keyFacts": [
     {
       "label": {

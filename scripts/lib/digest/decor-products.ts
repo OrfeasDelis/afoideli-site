@@ -14,6 +14,7 @@ import type { ProductSchema } from "../../../lib/content/schemas/records.ts";
 import { fitInside } from "./measure.ts";
 import { lowerFirst, slugify } from "./names.ts";
 import { collectedImage, greek, listed, picturePath, type Context } from "./context.ts";
+import { checkArticles, decorArticles } from "./decor-articles.ts";
 import { checkVariants, variantsNote, variantsPrinted } from "./decor-variants.ts";
 import { imageRights, MAX_SIDE, pictureJob, type PictureJob } from "./media.ts";
 import { NO_DESCRIPTION } from "./products.ts";
@@ -31,6 +32,8 @@ interface DecorRow {
   readonly decor: CollectedDecorEntry;
   readonly group: string;
   readonly colour: string;
+  /** The names the row prints, in its order: the collection's colours, or its family's variant. */
+  readonly colours: readonly string[];
   readonly code: string;
 }
 
@@ -45,7 +48,8 @@ function readRow(ctx: Context, by: string, colours: readonly string[], decor: Co
   const named = [...colours.filter((colour) => printsWords(decor.name, colour)), ...variantsPrinted(ctx, group, decor.name)];
   const longest = named.filter((colour) => !named.some((other) => other !== colour && other.includes(colour)));
   if (longest.length === 0) refuse(ctx.files.collected, `${field}.name`, `"${decor.name}" names no colour of the collection`);
-  return { index, decor, group, colour: printedColours(ctx, field, decor.name, longest), code };
+  const ordered = [...longest].sort((a, b) => decor.name.indexOf(a) - decor.name.indexOf(b));
+  return { index, decor, group, colour: printedColours(ctx, field, decor.name, longest), colours: ordered, code };
 }
 
 /**
@@ -91,7 +95,9 @@ function decorProduct(ctx: Context, name: string, rows: readonly DecorRow[], sou
   const images = shared === undefined ? rowImages : rowImages.slice(0, 1);
   const alt = (file: string) => {
     if (shared !== undefined) return { el: `${name}, ${lowerFirst(type.el)}`, en: `${name}, ${lowerFirst(type.en)}` };
-    const row = rows.find((candidate) => imageOf(candidate) === file);
+    return altOf(rows.find((candidate) => imageOf(candidate) === file));
+  };
+  const altOf = (row: DecorRow | undefined) => {
     // The surface follows the colour unless the colour's printed name already holds it («Talc Matt», Matt: «Talc Matt»).
     const surface = several && row?.decor.surface && !printsWords(row.colour, row.decor.surface, { anyCase: true }) ? ` ${row.decor.surface}` : "";
     const shown = row === undefined ? name : `${name} ${row.colour}${surface}`;
@@ -158,6 +164,7 @@ function decorProduct(ctx: Context, name: string, rows: readonly DecorRow[], sou
     formats,
     formatLegend: [],
     finishes,
+    ...decorArticles(ctx, name, rows.map((row) => ({ code: row.code, colours: row.colours, surface: row.decor.surface ?? null, alt: altOf(row) })), several),
     keyFacts: [
       { label: sizeLabel, value: typeset({ el: formats.map((row) => row.format).join(" · "), en: formats.map((row) => row.format).join(" · ") }).el },
       ...(surface === null ? [] : [{ label: { el: "Επιφάνεια", en: "Surface" }, value: textValue(typeset({ el: greek(ctx, surface), en: surface })) }]),
@@ -196,6 +203,7 @@ export function mapDecorProducts(ctx: Context, sources: readonly Source[]): Deco
     }
   });
   const groups = unique(rows.map((row) => row.group));
+  checkArticles(ctx, groups, rows.map((row) => row.code));
   const stray = Object.keys(spec.shared).find((family) => !groups.includes(family));
   if (stray !== undefined) refuse(ctx.files.site, `decorProducts.shared["${stray}"]`, `no decor row prints this family (${listed(groups)})`);
   const built = groups.map((group) => decorProduct(ctx, group, rows.filter((row) => row.group === group), sources));

@@ -141,18 +141,29 @@ function picturedRows(ctx: Context, choice: PictureChoice, field: string, image:
 /** A photograph in its slot: the file fitted, the sidecar's alt text and position, the caption it names, the printed caption's rows. */
 export function imageRef(ctx: Context, choice: PictureChoice, field: string): ImageRef {
   const image = collectedImage(ctx, choice.file, `${field}.file`);
-  if (image.width == null || image.height == null) refuse(ctx.files.collected, "collection.images", `${choice.file} has no pixel size`);
+  if (choice.stored === undefined && (image.width == null || image.height == null)) refuse(ctx.files.collected, "collection.images", `${choice.file} has no pixel size`);
   const shown = [...shownRows(ctx, choice, field, image.caption), ...picturedRows(ctx, choice, field, image)];
   return {
-    src: picturePath(ctx, choice.file),
-    ...fitInside(image.width, image.height, MAX_SIDE),
+    ...(choice.stored === undefined ? { src: picturePath(ctx, choice.file), ...fitInside(image.width ?? 0, image.height ?? 0, MAX_SIDE) } : storedPicture(choice.stored)),
     alt: choice.alt,
     ...namedCaption(ctx, choice, field),
     ...(choice.position === undefined ? {} : { position: choice.position }),
     ...imageRights(ctx, image),
     ...(choice.credit === undefined ? {} : { credit: choice.credit }),
     ...(shown.length === 0 ? {} : { shown: [...shown] }),
+    ...(choice.pdfPage === undefined ? {} : { pdfPage: choice.pdfPage }),
   };
+}
+
+/** A picture kept in the store: its path and its size, and nothing else the sidecar says of it. */
+export function storedPicture({ src, width, height }: { readonly src: string; readonly width: number; readonly height: number }): Pick<ImageRef, "src" | "width" | "height"> {
+  return { src, width, height };
+}
+
+/** The rights of a picture made from the maker's (a cut-out, a page's photograph): the maker's permission, then what it is made from. */
+export function madeRights(ctx: Context, made: string): ReturnType<typeof imageRights> {
+  const rights = imageRights(ctx);
+  return rights.rights === "cleared" ? { ...rights, rightsSource: `${rights.rightsSource} ${made}` } : rights;
 }
 
 const pair = (first: ImageRef, second: ImageRef): [ImageRef, ImageRef] => [first, second];
@@ -191,6 +202,6 @@ export function mapMedia(ctx: Context): MediaParts {
       ...(wide === undefined ? {} : { wide: imageRef(ctx, wide, "media.wide") }),
       ...(further.length === 0 ? {} : { gallery: [...further] }),
     },
-    jobs: choices.map((choice) => pictureJob(ctx, choice.file)),
+    jobs: choices.filter((choice) => choice.stored === undefined).map((choice) => pictureJob(ctx, choice.file)),
   };
 }
