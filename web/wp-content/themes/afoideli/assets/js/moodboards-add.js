@@ -65,6 +65,8 @@
     { actions: ".ps-actions", product: () => d.querySelector(".ps-wrap[data-product]")?.dataset.product, query: () => new URL(d.querySelector(".ps-request")?.href || w.location.href).search || w.location.search },
     { actions: ".tp-actions", product: () => d.querySelector(".tp-wrap[data-model-id]")?.dataset.modelId, query: () => checked("fin") },
     { actions: ".sp-actions", product: () => d.querySelector("main[data-id]")?.dataset.id, query: parts },
+    // The tile picker (D-221) keeps its selection's query on #range: a tile's or a decor's article, or a decor's finish.
+    { actions: ".pk-tools", collection: () => d.querySelector("#range").dataset.collection, product: () => d.querySelector("#range").dataset.product, query: () => d.querySelector("#range").dataset.query },
     { actions: ".tc-tools", collection: () => d.querySelector("#range[data-collection]")?.dataset.collection, query: () => w.location.search },
   ];
 

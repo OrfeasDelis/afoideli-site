@@ -122,6 +122,17 @@ return array(
 		$afd_context['pieces'] = array( 'fx-linea' => array( 'el' => array( 'Κρύσταλλο' => true ) ) );
 		afd_true( str_contains( afoideli_search_entry( 'collection', $afd_collection, 'el', $afd_context )['hay'], 'κρυσταλλο' ), 'a piece is among its collection\'s words' );
 	},
+	'a tile collection: a code or a decor\'s name leads to its choice (D-221)'    => function () use ( $afd_collection, $afd_context ) {
+		$afd_collection['category'] = 'tiles';
+		$afd_collection['formats']  = array( '_' => array( array( 'format' => '60x60', 'codes' => array( 'a' => 'RS091', 'b' => null ) ) ) );
+		$afd_context['pieces']      = array( 'fx-linea' => array( 'el' => array( 'Onda 5' => array( '7871', '7872' ), 'Onda 7' => array( '7881' ), 'Spina' => array( '7891' ), 'Χωρίς κωδικό' => array() ) ) );
+		$entry                      = afoideli_search_entry( 'collection', $afd_collection, 'el', $afd_context );
+		afd_true( str_contains( $entry['hay'], 'rs091' ) && str_contains( $entry['hay'], '7872' ), 'its codes are among its words' );
+		$entry['card'] = json_decode( (string) json_encode( $entry['card'] ), true );
+		$land          = static fn( $query ) => afoideli_search_land( $entry, afoideli_search_typed_words( $query ) );
+		afd_same( array( 'RS091', 'RS091', '7872', '7871', '7881', '7891', '7891' ), array_map( $land, array( 'rs091', 'linea RS091', '7872', 'onda 5', 'Linea Onda 7', 'spina', 'linea spi' ) ) );
+		afd_same( array( '', '', '', '' ), array_map( $land, array( 'linea', 'onda', 'fx', 'χωρις κωδικο' ) ) );
+	},
 	'a product: brand and type as its line, its documented finishes found'  => function () use ( $afd_product, $afd_context ) {
 		$entry = afoideli_search_entry( 'product', $afd_product, 'en', $afd_context );
 		afd_same( 'Fx · Basin mixer', $entry['meta'] );

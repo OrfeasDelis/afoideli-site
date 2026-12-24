@@ -2,7 +2,7 @@
 //
 //   node tests/browser/moodboards-add.mjs http://localhost:8092 [--shots=<folder>]
 //
-// From each family (a tile product sheet, a tile collection's article, a tap product, a sanitary product): the current
+// From each family (a tile decor, a tile collection's article, a tap product, a sanitary product): the current
 // choice added to board A and to board B as the page names it (D-126: the board's reference is the page's address and
 // saved item); after a finish change, the new finish; a selection that is not one article added as a visual reference,
 // said before adding; the parts of a sanitary product as one product's parts; reload and the other language keep it;
@@ -59,7 +59,6 @@ export async function checkAdd(base, options = {}) {
       for (const path of ["/products/fantini-nostromo-24028436/", "/products/wow-design-aqua-aqua-decor/?cod=132904", "/collections/florim-sensiterre/"]) {
         await page.goto(base + path);
         assert.equal(await page.locator(".mb-add").count(), 0);
-        assert.equal(await page.locator(".board-open:visible").count(), 0);
       }
       await context.close();
     });
@@ -94,8 +93,9 @@ export async function checkAdd(base, options = {}) {
       assert.equal((await all(page, 0))[0].choice.id, a[0].choice.id, "board A keeps its finish");
     });
 
-    await step("a tile product sheet: its article to board A, with its code as its page saves it", async () => {
+    await step("a tile decor, by its own address: its article to board A, with its code and saved item", async () => {
       await page.goto(`${base}/products/wow-design-aqua-aqua-decor/?cod=132904`);
+      assert.match(page.url(), /\/collections\/wow-design-aqua\/\?cod=132904$/, "it leads to the collection's choice (D-221)");
       await addTo(page, 0);
       const layer = (await all(page, 0)).at(-1);
       assert.equal(layer.choice.exact, true);
@@ -105,25 +105,25 @@ export async function checkAdd(base, options = {}) {
 
     await step("a tile collection's chosen article to board B", async () => {
       await page.goto(`${base}/collections/florim-sensiterre/`);
-      const article = page.locator('#range input[name="article"]').first();
-      await article.evaluate((input) => input.closest("label")?.click() ?? input.click());
+      await page.locator('.pk-swatch[data-label="Mattone"]').click();
       await page.waitForFunction(() => /cod=/.test(location.search));
       const code = new URL(page.url()).searchParams.get("cod");
-      // v2 (D-180): the tile collection's own action at the tile picture, on the same selection route.
-      assert.equal(await page.locator(".mb-add").count(), 0, "no second board action in the actions row");
-      await page.locator(".board-open").click();
-      const dialog = page.locator(".board-dialog");
-      await dialog.locator(".board-pair button").first().waitFor({ timeout: 15000 });
-      assert.equal(await dialog.locator(".reference").isHidden(), true, "an exact article is not called a visual reference");
-      await dialog.locator('.board-pair button[data-board="1"]').click();
-      await dialog.locator(".board-link").waitFor();
-      await page.keyboard.press("Escape");
+      const note = await addTo(page, 1);
+      assert.doesNotMatch(note, /αναφορ|reference/i, "an exact article is not called a visual reference");
+      // Another choice closes the open panel: it would name the former one.
+      await page.locator('.pk-swatch[data-label="Carbone"]').click();
+      await page.waitForFunction(() => document.querySelector(".mb-add").getAttribute("aria-expanded") === "false");
+      await page.locator('.pk-swatch[data-label="Mattone"]').click();
       const layer = (await all(page, 1)).at(-1);
       assert.equal(layer.entry.id, "florim-sensiterre");
       assert.equal(layer.choice.exact, true);
       assert.equal(layer.choice.ref.code, code);
       const here = new URL(page.url());
       assert.equal(layer.choice.ref.href, here.pathname.replace(/\/$/u, "") + here.search, "the article as the collection page saves it");
+      // A special piece is asked about and not placed.
+      await page.goto(`${base}/collections/florim-sensiterre/?cod=781869`);
+      await page.locator("main.pk.is-ready").waitFor();
+      assert.equal(await page.locator(".mb-add:visible").count(), 0);
     });
 
     await step("a sanitary product: one part is a visual reference, said before adding; every part is one product's parts", async () => {

@@ -73,18 +73,20 @@ export async function checkSelectionFlow(page, prefix) {
   assert.doesNotMatch(await octo.locator(".no-product").getAttribute("href"), /[?&]fin=/);
   assert.deepEqual(await checkCardPhoto(photo, "zox5760-x.webp"), original);
 
-  // The chosen Kry article has its own photo. Its saved colour chip uses the white swatch. In v2 (D-180) the size rows
-  // are those of the chosen surface: the Kry surface is chosen first.
+  // The chosen Kry article has its own photo. Its saved colour chip uses the white swatch (D-221: the picker).
   await page.goto(prefix + "/collections/ceramica-sant-agostino-lunaris/", { waitUntil: "domcontentloaded" });
-  const range = page.locator(".tc-range.is-ready");
-  await range.locator('.finish-picker label:has(input[name="surface"][value="kry"])').click();
-  // Every code is under a closed fold (D-211).
-  await range.locator(".tc-codes > summary").click();
-  await range.locator('label:has(input[name="article"][value="CSALUNWK12"])').click();
-  const sample = await range.locator(".tc-slab:has(input:checked) img").evaluate(img => img.src);
-  const article = await range.locator('input[name="article"]:checked').getAttribute("data-picture");
-  assert.ok(article && article !== sample);
-  await range.locator(".tc-save").click();
+  await page.locator("main.pk.is-ready").waitFor();
+  await page.locator('.pk-surfaces [data-sur="kry"]').click();
+  const own = () => page.locator(".pk-img").last().evaluate(img => new URL(img.src).pathname);
+  await page.waitForFunction(() => /kry/i.test([...document.querySelectorAll(".pk-img")].at(-1).src));
+  if (!/cod=CSALUNWK12/.test(page.url())) {
+    await page.locator("#sizes > summary").click();
+    await page.locator('.pk-size[data-key="60x120"]').click();
+  }
+  const sample = await page.locator('.pk-textures [aria-checked="true"]').getAttribute("data-src");
+  const article = await own();
+  assert.ok(article && !sample.endsWith(article));
+  await page.locator(".pk-save").click();
   const tile = await list();
   assert.equal(tile.id, "ceramica-sant-agostino-lunaris-CSALUNWK12");
   assert.match(tile.href, /\?col=white&sur=kry&cod=CSALUNWK12$/);
@@ -92,7 +94,16 @@ export async function checkSelectionFlow(page, prefix) {
   await page.locator(".header-count").locator("..").click();
   const chip = page.locator('#list-drawer a[href*="cod=CSALUNWK12"] .shortlist-samples img');
   await chip.waitFor();
-  assert.equal(await chip.evaluate(img => img.src), sample);
+  assert.equal(await chip.evaluate(img => img.src), new URL(sample, page.url()).href);
+
+  // A decor is saved as its exact article, on the collection's page.
+  await page.goto(prefix + "/collections/florim-sensiterre/?cod=781841", { waitUntil: "domcontentloaded" });
+  await page.locator("main.pk.is-ready").waitFor();
+  await page.locator(".pk-save").click();
+  const decor = await list();
+  assert.equal(decor.id, "florim-sensiterre-cubo-781841");
+  assert.match(decor.href, /\/collections\/florim-sensiterre\?cod=781841$/);
+  assert.match(decor.name, /^Cubo 781841$/);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

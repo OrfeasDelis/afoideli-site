@@ -39,13 +39,23 @@ export default async function search({ check, wp, importAll, read, write, get, d
     for (let offset = 0; ; offset += 48) {
       const answer = await route({ lang: job.lang, q: job.name, kind: job.kind, offset, limit: 48 });
       requests++;
-      if ((answer.entries ?? []).some((entry) => entry.href === job.href)) return;
+      if ((answer.entries ?? []).some((entry) => entry.href.split("?")[0] === job.href)) return;
       if (!answer.totals || offset + 48 >= answer.totals[job.kind]) return missing.push(job);
     }
   };
   const queue = [...jobs];
   await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await findOne(queue.shift()); }));
   check(`every brand, collection and product of content/ is found by its name, a tile product through its collection, in both languages (${jobs.length} in ${requests} requests)`, missing.length === 0, JSON.stringify(missing.slice(0, 5)));
+
+  // A tile's or a decor's code, and a decor's name, open the collection on that choice; a special piece is not searched for (D-221).
+  const lands = async (q) => (await route({ lang: "el", q, kind: "collection" })).entries?.find((entry) => entry.href.startsWith("/collections/florim-sensiterre"))?.href ?? null;
+  const pilot = read("collections/florim-sensiterre.json");
+  const spina = read("products/florim-sensiterre-spina.json");
+  const spinaCodes = Object.values(spina.formats[0].codes);
+  check("a tile's code opens its article, a decor's code its own, a decor's name its first; the collection's name the page",
+    (await lands("781549")) === "/collections/florim-sensiterre?cod=781549" && (await lands(spinaCodes[1])) === `/collections/florim-sensiterre?cod=${spinaCodes[1]}` &&
+    (await lands("sensiterre spina")) === `/collections/florim-sensiterre?cod=${spinaCodes[0]}` && (await lands("sensiterre")) === "/collections/florim-sensiterre");
+  if (pilot.pieces) check("a special piece's code finds nothing", (await lands(pilot.pieces[0].articles[0].code)) === null);
 
   // ------------------------------------------------------------------------------------ no showroom (D-118)
   const showrooms = readdirSync(join(dir, "showrooms")).filter((f) => f.endsWith(".json")).map((f) => read(`showrooms/${f}`));

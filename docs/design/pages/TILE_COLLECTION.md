@@ -7,9 +7,9 @@ sections below. The model says which: `$model['tiles']`. The tile page has files
 
 | File | Holds |
 | --- | --- |
-| `inc/tile-picker.php` | `afoideli_tp_model()`: groups, choices, pictures, files, from `afoideli_tc_model()`, `afoideli_tc_products()`, `afoideli_tc_gallery()` |
-| `views/tile-picker.php` | The main element, root class `tp` |
-| `assets/css/tile-picker.css`, `assets/js/tile-picker.js` | Its look, every rule under `.tp`; its behaviour |
+| `inc/tile-picker.php` | `afoideli_picker_model()`: groups, choices, pictures, files, from `afoideli_tc_model()`, `afoideli_tc_products()`, `afoideli_tc_gallery()`; what a request names (`afoideli_picker_resolve()`); the decors' own addresses (`afoideli_picker_lead()`). `afoideli_tp_…` is the tap product's prefix |
+| `views/tile-picker.php` | The main element, root classes `tp pk` |
+| `assets/css/tile-picker.css`, `assets/js/tile-picker.js` | Its look, every rule under `.pk`; its behaviour. The page record's family is `tile-picker`, so the other categories' sheet and script are not loaded |
 
 Each part is drawn by what the record holds (a gallery, a palette, sizes, decors, pieces, file slots), never by a collection's name, so another category can use it later.
 
@@ -30,6 +30,8 @@ One object: collection, group (`tile`, `decor`, `piece`), design, ordered colour
 | `?col=&sur=&cod=` | That article, as today. The three must name one article |
 | `?cod=` | The exact article of any group. It wins over any other word of the address |
 | `?col=` | That colour's first article |
+| `?dec=<decor>&fin=<finish>` | A decor's finish whose maker prints no code |
+| `?panel=sizes`, `?panel=files`, `#sizes`, `#files`, `#documents`, `#products` | The page with that part open |
 | an address the record does not hold | The first selection, and the notice that the link was not found |
 
 The first selection is the article the opening photograph's list names. Changing a colour keeps the size, thickness and surface where they exist in it, else the nearest valid article, and says what changed. Each group and each design remembers its last choice. An article is never put together from separate lists: every choice is a row of the record.
@@ -40,10 +42,12 @@ The first selection is the article the opening photograph's list names. Changing
 - Decor: `variants[].image`. Without `variants`: each finish with its code and its own gallery picture (`finishes[].image`). `limited` pictures stand at their own size, with enlargement off and their note.
 - «Χώρος»: only photographs whose `shown[]` names the exact code. «Τοποθέτηση»: `installations`, with «Ενδεικτική απόχρωση» and the catalogue's page.
 - Piece: its `drawing`, with the swatch of the colour chosen.
+- A surface is a choice beside the colours only where `material` holds its own picture (Lunaris); elsewhere it stands under each size.
+- Colours without samples are words. Over 18 colours: smaller samples with their names, a finder and a scroll of their own.
 
 ### Sizes
 
-One shape for each size valid in the chosen colour and texture, cut from the chosen swatch: the printed proportions, never under 4 px on its short side; `shape` first, else the word the maker prints (Esagono). Under it the surfaces and thicknesses of that size, each once; two articles that would read the same are told apart by their note, then their code. One alternative is text, not a control. No size: no fold. Greek decimals take a comma.
+One shape for each size valid in the chosen colour and texture, cut from the chosen swatch: the printed proportions, the long side lying, never under 4 px on its short side; `shape` first, else the word the maker prints (Esagono). Under it the surfaces and thicknesses of that size, each once; two articles that would read the same are told apart by their note, then their code. One alternative is text, not a control. No size: no fold. A size whose maker prints no code says «Κατόπιν ερωτήματος» and is asked about by `siz` and `thk`. Greek decimals take a comma.
 
 ### Requests
 
@@ -55,7 +59,7 @@ Every article is a link `?cod=` in the server's HTML with its size, surface and 
 
 ### Search and publication
 
-Title, description, canonical, languages, Open Graph, structured data and `noindex` are unchanged. The canonical is the path without a query. Decor pages (`/products/<slug>`) redirect to the collection's choice (302 at review, 301 at production); search, lists and boards that hold them keep working.
+Title, description, canonical, languages, Open Graph, structured data and `noindex` are unchanged. The canonical is the path without a query. Decor pages (`/products/<slug>`) redirect to the collection's choice (302 at review, 301 at production); search, lists and boards that hold them keep working. The header's search opens a tile's or a decor's code, and a decor's name, on that choice; a piece's code finds nothing.
 
 ### Budgets
 
