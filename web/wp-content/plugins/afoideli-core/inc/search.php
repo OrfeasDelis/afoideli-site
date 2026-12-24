@@ -28,8 +28,8 @@ require_once __DIR__ . '/search/entries.php';
 /** The shape of the search table. Rises when the table changes; the next build installs it again. */
 const AFOIDELI_SEARCH_DB_VERSION = '1';
 
-/** The revision of what an entry holds (inc/search/entries.php). Part of every build's fingerprint. 2: no showrooms (D-118). */
-const AFOIDELI_SEARCH_ENGINE = 3;
+/** The revision of what an entry holds (inc/search/entries.php). Part of every build's fingerprint. 2: no showrooms (D-118). 4: the codes of the tile collections (D-221). */
+const AFOIDELI_SEARCH_ENGINE = 4;
 
 /** The longest query read, in characters (the Node site's results page, MAX_QUERY_LENGTH). */
 const AFOIDELI_SEARCH_MAX_QUERY = 100;
@@ -283,6 +283,13 @@ function afoideli_search_find( string $lang, string $query, array $kinds = array
 		$kind      = isset( AFOIDELI_SEARCH_KINDS[ $kind ] ) ? $kind : '';
 		$available = '' === $kind ? $answer['total'] : $answer['totals'][ $kind ];
 		$answer['groups'][ $kind ] = $offset < $available ? afoideli_search_slice( $prepared, $kind, $offset, $limit ) : array();
+		// A code or a decor's name opens the tile collection on that choice (D-221).
+		foreach ( $answer['groups'][ $kind ] as $at => $entry ) {
+			$code = 'collection' === $entry['kind'] ? afoideli_search_land( $entry, afoideli_search_typed_words( $query ) ) : '';
+			if ( '' !== $code ) {
+				$answer['groups'][ $kind ][ $at ]['href'] .= '?cod=' . rawurlencode( $code );
+			}
+		}
 	}
 	afoideli_listing_cache_set( $key, $answer );
 	return $answer;

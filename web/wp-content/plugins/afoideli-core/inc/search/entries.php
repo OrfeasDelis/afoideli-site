@@ -8,7 +8,8 @@
  * brand, collection and product the import publishes. The showrooms are not found (D-118).
  * - a brand: its name; its summary as the line; no extra words;
  * - a collection: its name; its brand as the line; its summary, its category, its sub-category and, for tiles, the names
- *   of its decors and pieces as extra words;
+ *   of its decors and the article codes of its tiles and decors as extra words, so that a code or a decor's name leads to
+ *   its choice on the collection's page (D-221; afoideli_search_land()). A special piece is not searched for;
  * - a product, but not a tile product, which is part of its collection and is found there (D-211): its name (its code); its brand and its type as the line; its collection's name, its summary, its
  *   category, its sub-categories and the names of the finishes its record documents as extra words.
  * Each also carries the few values its result card prints (`card`), so that a results page reads no record.
@@ -98,13 +99,71 @@ function afoideli_search_filed( array $context, $category, array $subs, string $
 }
 
 /**
+ * The article codes of a list of size rows, each once, in the record's order.
+ *
+ * @param array $rows Rows of `formats`.
+ * @return string[]
+ */
+function afoideli_search_codes( array $rows ): array {
+	$codes = array();
+	foreach ( $rows as $row ) {
+		foreach ( is_array( $row['codes'] ?? null ) ? $row['codes'] : array() as $code ) {
+			if ( is_string( $code ) && '' !== $code ) {
+				$codes[ $code ] = true;
+			}
+		}
+	}
+	return array_map( 'strval', array_keys( $codes ) );
+}
+
+/**
+ * Where a query leads inside a tile collection (D-221): the article whose code it names, else the decor it names, by its
+ * whole name or by words that only one decor of the collection holds. "" where it names the collection alone.
+ *
+ * @param array    $entry A search entry: its name, its line and its card.
+ * @param string[] $words afoideli_search_typed_words() of the query.
+ * @return string A code, or "".
+ */
+function afoideli_search_land( array $entry, array $words ): string {
+	$pieces = (array) ( $entry['card']['pieces'] ?? array() );
+	$fold   = static fn( $text ) => afoideli_search_skeleton( afoideli_search_fold( (string) $text ) );
+	$words  = array_map( $fold, $words );
+	foreach ( array_merge( (array) ( $entry['card']['codes'] ?? array() ), ...array_values( $pieces ) ) as $code ) {
+		if ( in_array( $fold( $code ), $words, true ) ) {
+			return (string) $code;
+		}
+	}
+	$split = static fn( $text ) => preg_split( '/\s+/u', $fold( $text ), -1, PREG_SPLIT_NO_EMPTY ) ?: array();
+	$known = $split( $entry['name'] . ' ' . $entry['meta'] );
+	$best  = '';
+	$long  = 0;
+	$some  = array();
+	$left  = array_filter( $words, static fn( $word ) => ! in_array( $word, $known, true ) );
+	foreach ( $pieces as $name => $codes ) {
+		$own = $split( $name );
+		if ( array() === (array) $codes || array() === $own ) {
+			continue;
+		}
+		if ( count( $own ) > $long && array() === array_diff( $own, $words ) ) {
+			$best = (string) $codes[0];
+			$long = count( $own );
+		}
+		if ( array() !== $left && array() === array_filter( $left, static fn( $word ) => array() === array_filter( $own, static fn( $one ) => str_starts_with( $one, $word ) ) ) ) {
+			$some[] = (string) $codes[0];
+		}
+	}
+	return '' !== $best ? $best : ( 1 === count( $some ) ? $some[0] : '' );
+}
+
+/**
  * A record's entry in a language, or null when the record cannot have one (no name or no slug).
  *
  * @param string $kind    A kind of AFOIDELI_SEARCH_KINDS.
  * @param array  $record  The record.
  * @param string $lang    "el" or "en".
  * @param array  $context brands: uid → [name, slug, status]; collections: uid → [name, sub, category]; categories: id or
- *                        "id/sub" → lang → label; pieces: tile collection uid → lang → its products' names as keys;
+ *                        "id/sub" → lang → label; pieces: tile collection uid → lang → its products' names, each with
+ *                        its article codes;
  *                        brand_categories: brand
  *                        uid → lang → category labels in the tree's order.
  * @return array{kind: string, uid: string, href: string, name: string, meta: string, hay: string, bones: string, card: array}|null
@@ -133,11 +192,17 @@ function afoideli_search_entry( string $kind, array $record, string $lang, array
 			$filed = afoideli_search_filed( $context, $record['category'] ?? null, is_string( $record['sub'] ?? null ) ? array( $record['sub'] ) : array(), $lang );
 			$meta  = $brand;
 			$extra = $summary;
-			$more  = array_merge( array( $filed['category'] ), $filed['subs'], array_keys( (array) ( $context['pieces'][ $uid ][ $lang ] ?? array() ) ) );
-			$card  = array(
+			$pieces = array_map( static fn( $codes ) => is_array( $codes ) ? $codes : array(), (array) ( $context['pieces'][ $uid ][ $lang ] ?? array() ) );
+			$codes  = 'tiles' === ( $record['category'] ?? '' ) ? afoideli_search_codes( array_merge( ...array_values( array_filter( (array) ( $record['formats'] ?? array() ), 'is_array' ) ) ) ) : array();
+			$more   = array_merge( array( $filed['category'] ), $filed['subs'], array_map( 'strval', array_keys( $pieces ) ), $codes, ...array_values( $pieces ) );
+			$card   = array(
 				'brand'    => $brand,
 				'image'    => afoideli_search_image( $record['media']['card'] ?? null, $lang ),
 			);
+			if ( array() !== $codes || array() !== $pieces ) {
+				$card['codes']  = $codes;
+				$card['pieces'] = (object) $pieces;
+			}
 			break;
 		case 'product':
 			$collection = (string) ( $record['collection'] ?? '' );

@@ -1,6 +1,7 @@
 <?php
 /**
- * The main element of a tile collection's page (docs/design/pages/TILE_COLLECTION.md), printed from its model
+ * The main element of a collection's page (docs/design/pages/TILE_COLLECTION.md), for every category of
+ * AFOIDELI_TC_CATEGORIES but tiles, whose page is views/tile-picker.php (D-221), printed from its model
  * (afoideli_tc_model() in inc/tile-collection.php). The structure, class names and data attributes are those of the
  * approved v2 proposal (docs/design/proposals/tile-collection/, pull request #103, D-180), so that its script runs on
  * this markup; every text and number comes from the record, every interface word from afoideli_tc_labels() or the site's
@@ -206,7 +207,7 @@ if ( null !== $afoideli_tc_r ) :
 	$afoideli_tc_slab    = $afoideli_tc_chosen['tone'];
 	$afoideli_tc_pic     = $afoideli_tc_r['picture'];
 	// A long palette gets its name filter and a bounded, scrolling grid (v2: more than eight choices).
-	$afoideli_tc_extended = count( $afoideli_tc_r['slabs'] ) > ( $afoideli_tc_m['tiles'] ? 8 : 18 );
+	$afoideli_tc_extended = count( $afoideli_tc_r['slabs'] ) > 18;
 	// The surfaces the tables show, in their order, for the surface choice; none where the record has no surfaces.
 	$afoideli_tc_finishes = array_filter(
 		(array) $afoideli_tc_r['surfaces'],
@@ -218,7 +219,7 @@ if ( null !== $afoideli_tc_r ) :
 	?>
 <section id="range" class="tc-range" aria-labelledby="range-title"<?php echo $afoideli_tc_r['by_colour'] ? ' data-by-colour' : ''; ?><?php echo $afoideli_tc_r['strip'] ? ' data-strip' : ''; ?> data-collection="<?php echo esc_attr( $afoideli_tc_m['id'] ); ?>" data-pending="<?php echo esc_attr( $afoideli_tc_l['pending'] ); ?>"<?php echo null !== $afoideli_tc_sel ? ' data-first="' . esc_attr( $afoideli_tc_sel['first'] ) . '"' : ''; ?>><h2 class="ad-sr" id="range-title"><?php echo esc_html( $afoideli_tc_grouped ? $afoideli_tc_l['range'] : $afoideli_tc_l['range_plain'] ); ?></h2>
 	<div class="shell">
-		<div class="tc-work<?php echo $afoideli_tc_noformats ? ( $afoideli_tc_m['tiles'] ? ' no-formats' : ' by-colour' ) : ''; ?>"><div class="specimen-options"><p class="type-brand-label"><?php echo esc_html( $afoideli_tc_l['colour'] ); ?></p><div class="tc-key">
+		<div class="tc-work<?php echo $afoideli_tc_noformats ? ' by-colour' : ''; ?>"><div class="specimen-options"><p class="type-brand-label"><?php echo esc_html( $afoideli_tc_l['colour'] ); ?></p><div class="tc-key">
 				<h3 class="type-h2" id="tone-title"><?php echo esc_html( $afoideli_tc_grouped ? $afoideli_tc_chosen['base'] : $afoideli_tc_chosen['name'] ); ?></h3>
 				<div class="tc-key">
 					<button type="button" class="ad-btn ad-btn--secondary tc-reset" hidden><?php echo esc_html( $afoideli_tc_l['reset'] ); ?></button>
@@ -286,7 +287,7 @@ if ( null !== $afoideli_tc_r ) :
 	<?php endif; ?>
 			</div>
 	<?php
-	// The choices below the colour (D-211): the surface, the size, the thickness and the decor. Each is a list of plain
+	// The choices below the colour (D-211): the surface, the size and the thickness. Each is a list of plain
 	// choices the script narrows to the chosen colour; the codes stay in the table under the page's fold.
 	$afoideli_tc_gauges = array();
 	foreach ( $afoideli_tc_r['tables'] as $afoideli_tc_t ) {
@@ -304,20 +305,8 @@ if ( null !== $afoideli_tc_r ) :
 		return preg_match( '/^([0-9]+(?:[.,][0-9]+)?)\s*[xX×]\s*([0-9]+(?:[.,][0-9]+)?)/u', $size, $match ) ? (float) str_replace( ',', '.', $match[1] ) * (float) str_replace( ',', '.', $match[2] ) : PHP_INT_MAX;
 	};
 	uasort( $afoideli_tc_chips, static fn( $a, $b ) => $afoideli_tc_area( $a ) <=> $afoideli_tc_area( $b ) );
-	$afoideli_tc_decors = array_slice(
-		array_values(
-			array_filter(
-				$afoideli_tc_m['products'],
-				static function ( $product ) {
-					return '' !== $product['image']['url'] && $product['contain'];
-				}
-			)
-		),
-		0,
-		12
-	);
 	?>
-	<?php if ( ! $afoideli_tc_noformats || array() !== $afoideli_tc_decors || $afoideli_tc_r['by_colour'] ) : ?>
+	<?php if ( ! $afoideli_tc_noformats || $afoideli_tc_r['by_colour'] ) : ?>
 			<div class="tc-data">
 		<?php if ( array() !== $afoideli_tc_finishes ) : ?>
 				<fieldset class="tc-pick finish-picker" hidden><legend class="type-label"><?php echo esc_html( $afoideli_tc_l['surface'] ); ?></legend><div>
@@ -340,15 +329,7 @@ if ( null !== $afoideli_tc_r ) :
 			<?php endforeach; ?>
 				</div></fieldset>
 		<?php endif; ?>
-		<?php if ( array() !== $afoideli_tc_decors && $afoideli_tc_m['tiles'] && '' !== $afoideli_tc_pic['url'] ) : ?>
-				<fieldset class="tc-pick decor-picker" hidden><legend class="type-label"><?php echo esc_html( $afoideli_tc_l['decor'] ); ?></legend><div>
-					<label class="tc-decor tc-decor--none"><input type="radio" name="decor" value="" checked><span class="tc-decor__none" aria-hidden="true"></span><span class="ad-sr"><?php echo esc_html( $afoideli_tc_l['no_decor'] ); ?></span></label>
-			<?php foreach ( $afoideli_tc_decors as $afoideli_tc_decor ) : ?>
-					<label class="tc-decor" title="<?php echo esc_attr( $afoideli_tc_decor['name'] ); ?>"><input type="radio" name="decor" value="<?php echo esc_attr( $afoideli_tc_decor['id'] ); ?>" data-href="<?php echo esc_url( afoideli_url( $afoideli_tc_decor['path'] ) ); ?>" data-tones="<?php echo esc_attr( (string) wp_json_encode( (object) $afoideli_tc_decor['tones'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ); ?>"><img src="<?php echo esc_url( $afoideli_tc_decor['image']['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_tc_decor['image']['url'], $afoideli_tc_decor['image']['width'], '64px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> width="64" height="64" alt="" loading="lazy" decoding="async"><span class="ad-sr"><?php echo esc_html( $afoideli_tc_decor['name'] ); ?></span></label>
-			<?php endforeach; ?>
-				</div></fieldset>
-				<p class="tc-shows type-body-sm" data-other="<?php echo esc_attr( $afoideli_tc_l['decor_other'] ); ?>" role="status" hidden><span></span> <a href="#products"><?php echo esc_html( $afoideli_tc_l['see_decor'] ); ?></a></p>
-		<?php endif; ?>
+		<?php // A tile's decors are chosen in views/tile-picker.php (D-221). ?>
 				<p class="ad-notice invalid-link" role="status" hidden><?php echo $afoideli_tc_icons['info']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $afoideli_tc_l['invalid'] ); ?></span></p>
 				<p class="ad-notice tc-changed" role="status" hidden>
 					<?php echo $afoideli_tc_icons['info']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -476,22 +457,19 @@ if ( null !== $afoideli_tc_r ) :
 <?php
 if ( array() !== $afoideli_tc_m['products'] ) :
 	$afoideli_tc_total = count( $afoideli_tc_m['products'] );
-	$tiles             = $afoideli_tc_m['tiles'];
-	$afoideli_tc_cards = static function ( $products ) use ( $afoideli_tc_l, $afoideli_tc_icons, $afoideli_tc_sizes, $tiles ) {
+	$afoideli_tc_cards = static function ( $products ) use ( $afoideli_tc_l, $afoideli_tc_icons, $afoideli_tc_sizes ) {
 		foreach ( $products as $product ) {
 			?>
 			<article class="ad-card ad-card--model">
 			<?php if ( '' !== $product['image']['url'] ) : ?>
 				<div class="ad-card__media"><div class="ad-media ad-media--1x1<?php echo $product['contain'] ? ' ad-media--contain' : ''; ?>"><img alt="<?php echo esc_attr( $product['image']['alt'] ); ?>" loading="lazy"<?php echo $product['image']['width'] > 0 ? ' width="' . esc_attr( (string) $product['image']['width'] ) . '" height="' . esc_attr( (string) $product['image']['height'] ) . '"' : ''; ?> decoding="async" src="<?php echo esc_url( $product['image']['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $product['image']['url'], $product['image']['width'], $afoideli_tc_sizes['card'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>></div>
 					<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="<?php echo esc_attr( $afoideli_tc_l['save'] . ': ' . $product['name'] ); ?>" data-afd="SaveToggle" data-afd-i="<?php echo esc_attr( (string) $product['save'] ); ?>"><?php echo $afoideli_tc_icons['plus']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button></div>
-			<?php elseif ( ! $tiles ) : ?>
+			<?php else : ?>
 				<div class="ad-card__media"><div class="ad-media ad-media--1x1 ad-media--empty"><span class="ad-media__msg"><?php echo esc_html( $afoideli_tc_l['pending'] ); ?></span></div>
 					<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="<?php echo esc_attr( $afoideli_tc_l['save'] . ': ' . $product['name'] ); ?>" data-afd="SaveToggle" data-afd-i="<?php echo esc_attr( (string) $product['save'] ); ?>"><?php echo $afoideli_tc_icons['plus']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button></div>
 			<?php endif; ?>
 				<div class="ad-card__body"><?php echo '' !== $product['brand'] ? '<p class="ad-card__brand">' . esc_html( $product['brand'] ) . '</p>' : ''; ?><h3 class="ad-card__name"><a href="<?php echo esc_url( afoideli_url( $product['path'] ) ); ?>"><?php echo esc_html( $product['name'] ); ?><i class="fb-go" aria-hidden="true"></i></a></h3><?php echo '' !== $product['line'] ? '<p class="ad-card__type ad-tech">' . esc_html( $product['line'] ) . '</p>' : ''; ?>
-				<?php if ( $tiles && '' === $product['image']['url'] ) : ?>
-					<button type="button" class="ad-btn ad-btn--secondary tc-cardsave" aria-pressed="false" data-afd="SaveToggle" data-afd-i="<?php echo esc_attr( (string) $product['save'] ); ?>"><span><?php echo esc_html( $afoideli_tc_l['save'] ); ?></span></button>
-				<?php endif; ?>
+				<?php // Every product here has its frame, with a photograph or without one, and its plus in it. ?>
 				</div>
 			</article>
 			<?php
@@ -594,7 +572,7 @@ if ( null !== $afoideli_tc_m['technical'] || array() !== $afoideli_tc_m['downloa
 		</details>
 	<?php endif; ?>
 	<?php if ( array() !== $afoideli_tc_m['downloads'] ) : ?>
-		<ul class="ad-downloads<?php echo ! $afoideli_tc_m['tiles'] && count( $afoideli_tc_m['downloads'] ) > 4 ? ' tc-many' : ''; ?>">
+		<ul class="ad-downloads<?php echo count( $afoideli_tc_m['downloads'] ) > 4 ? ' tc-many' : ''; ?>">
 		<?php
 		foreach ( $afoideli_tc_m['downloads'] as $afoideli_tc_file ) :
 			$afoideli_tc_label = afoideli_family_text( $afoideli_tc_file['label'] ?? '', $afoideli_tc_lang );
