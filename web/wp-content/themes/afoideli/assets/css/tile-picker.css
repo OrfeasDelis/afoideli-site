@@ -17,8 +17,8 @@
 }
 .pk [hidden] { display: none !important; }
 .pk :is(a, button, summary, label) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.pk :is(.pk-configure, .pk-rooms, .pk-about, dialog) :is(a, button) { color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit; }
-.pk button { background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
+.pk :where(.pk-configure, .pk-rooms, .pk-about, dialog) :where(a, button) { color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit; }
+.pk :where(.pk-configure, .pk-rooms, dialog) :where(button) { background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
 .pk :is(a, button, summary, input, textarea):focus-visible { outline: 2px solid var(--color-focus-ring, currentColor); outline-offset: 3px; }
 .pk :is(p, h1, h2, ul, ol, dl, dd, figure, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; }
 .pk :is(ul, ol) { list-style: none; }

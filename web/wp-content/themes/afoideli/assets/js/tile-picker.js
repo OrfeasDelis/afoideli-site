@@ -178,6 +178,8 @@
   let drawing = 0;
   const look = () => {
     const { item, mode } = state;
+    // A material without sizes is shown whole: its picture may be the piece itself.
+    if (mode === "item" && state.group === "tile" && !tiles.length) return "packshot";
     if (mode !== "item" || !item || item.group === "tile") return "";
     if (item.group === "piece") return "drawing";
     return item.limited ? "small" : item.design.cut ? "cutout" : item.design.whole ? "packshot" : "";
@@ -263,9 +265,9 @@
       return;
     }
     if (item && item.group !== "tile") {
-      const text = join(item.design.name, item.code, item.other && words.other, item.limited);
+      const text = join(item.design.name, item.code, item.other && words.other);
       caption.replaceChildren(make("span", "", text));
-      if (item.limited && item.pdf) caption.append(" ", source(item.pdf));
+      if (item.limited && item.pdf) caption.append(" · ", source(item.pdf));
       return;
     }
     caption.replaceChildren(make("span", "", join(state.colour ? state.colour.words : name, item && colourOwn(item) && item.finish, item && item.code)));
@@ -550,6 +552,9 @@
     const detail = one(".pk-detail", design.box);
     one("b", detail).textContent = item.size;
     one("span", detail).textContent = join(item.surface, item.code);
+    const limit = one(".pk-note", design.box);
+    limit.textContent = item.other ? words.other : item.limited;
+    limit.hidden = !limit.textContent;
     return box;
   }
   /** A decor's or a piece's article. */
@@ -864,15 +869,15 @@
   const served = tiles.find((t) => t.node.hasAttribute("aria-current")) || null;
   const opening = { group: state.group, tile: served, colour: colours.find((c) => c.node.hasAttribute("aria-current")) || (served && served.colour) || colours[0] || null, chip: one(".pk-group:not([hidden]) .pk-variants:not([hidden]) .pk-chip[aria-current]") };
   function start() {
+    const part = state.group !== "tile" && parts.find((p) => p.node === opening.chip);
     state.colour = opening.colour;
+    state.item = opening.tile;
     last.tile = opening.tile;
     drawTile();
-    const part = state.group !== "tile" && parts.find((p) => p.node === opening.chip);
     if (part) {
       last.mode = rooms.length ? "room" : "item";
       pickPart(part, { write: false, animated: false });
     } else {
-      state.item = opening.tile;
       const room = opening.tile ? rooms.findIndex((r) => r.codes.includes(opening.tile.code)) : 0;
       settle({ mode: root.dataset.mode, slide: Math.max(0, root.dataset.mode === "item" ? room : 0), write: false, animated: false });
     }
