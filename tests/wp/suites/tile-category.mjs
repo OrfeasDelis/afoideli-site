@@ -39,9 +39,9 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
   for (const prefix of ["", "/en"]) {
     const slug = "ceramica-sant-agostino-lunaris";
     const page = await get(`${prefix}/collections/${slug}/`);
-    const islands = JSON.parse(page.html.match(/id="afoideli-islands">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
-    const models = (islands.SaveToggle ?? []).map(({ item }) => item);
-    check(`${prefix}/Lunaris: save the mosaic and decor, never a trim or whole collection`, models.every(({ kind }) => kind === "model") && ["mosaico", "lunaris-deco"].every((suffix) => models.some(({ id }) => id === slug + "-" + suffix)) && !/gradone|battiscopa/i.test(page.html));
+    // The picker's own data (D-221): every decor is a choice of the collection; a trim is none.
+    const designs = [...page.html.matchAll(/data-design="([^"]+)"/g)].map((match) => match[1]);
+    check(`${prefix}/Lunaris: the mosaic and the decor are choices, never a trim`, ["mosaico", "lunaris-deco"].every((suffix) => designs.includes(slug + "-" + suffix)) && !/gradone|battiscopa/i.test(page.html));
     for (const [piece, parent] of [[slug + "-ang-gradone-120-dx", slug], ["florim-sensiterre-step", "florim-sensiterre"]]) {
       const response = await fetch(`${base}${prefix}/products/${piece}/`, { redirect: "manual" });
       const target = new URL(response.headers.get("location") ?? "/", base).pathname;
@@ -51,7 +51,7 @@ export default async function tileCategory({ ROOT, base, check, wp, importAll, r
   }
 
   // The rooms a page may open on, by the records (D-221): a cleared, wide hero with words in both languages.
-  const isRoom = (record) => { const hero = record.media?.hero; return hero?.rights === "cleared" && hero.width >= 1200 && hero.width > hero.height && Boolean(hero.alt?.el && hero.alt?.en); };
+  const isRoom = (record) => { const hero = record.media?.hero; return hero?.rights === "cleared" && !hero.view && hero.width >= 1200 && hero.width > hero.height && Boolean(hero.alt?.el && hero.alt?.en); };
   const roomIds = new Set(before.collection.filter((id) => isRoom(read(`collections/${id}.json`))));
   const deckOf = (html) => JSON.parse((html.match(/<section class="tl-opener"[\s\S]*?<script type="application\/json">([\s\S]*?)<\/script>/) || ["", "[]"])[1]);
 

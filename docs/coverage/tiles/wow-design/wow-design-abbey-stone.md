@@ -1,0 +1,13 @@
+> Made on 24 December 2026 from the records of commit b131f02 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+
+# Coverage: tiles, Abbey Stone (`wow-design-abbey-stone`)
+
+[WOW Design](../wow-design.md) · [tiles](../README.md)
+
+1 product, 0 cannot be published.
+
+| Model | Publish | Notes | Missing |
+| --- | :---: | ---: | --- |
+| `wow-design-abbey-stone-roots-s` | yes | 3 | finishes[].swatch 0 of 3 (lacks white, teal, honey); finishes[].group.{el,en} 0 of 3 (lacks white, teal, honey); summary.{el,en} |
+
+Notes: the count of the record's `unknown[]` and `flags[]`, what the maker does not state or what is in conflict. `npm run coverage -- --product=<id>` prints them with every gap.

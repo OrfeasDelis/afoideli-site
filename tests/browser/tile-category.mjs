@@ -204,8 +204,7 @@ export async function checkTileCategory(browser, base) {
       assert.equal(await page.evaluate(() => document.activeElement.dataset.look), "all");
       await page.keyboard.press("End");
       assert.equal(await page.evaluate(() => document.activeElement.dataset.look), "bricklane");
-      assert.equal((await rooms(page)).ids.length, 1);
-      assert.ok(await page.locator(".tl-steps").isHidden(), "one room has no controls");
+      assert.equal(await page.locator(".tl-opener").count(), 0, "a look with no room opens on its heading");
       if (!touch) {
         const expand = page.locator(".tl-expand");
         await expand.click();
@@ -214,6 +213,11 @@ export async function checkTileCategory(browser, base) {
         await page.keyboard.press("Escape");
         assert.equal(await expand.getAttribute("aria-expanded"), "false");
       }
+    });
+    await step(`${width}: a look with one room has no controls`, async () => {
+      await page.goto(base + "/categories/tiles/patterned/", { waitUntil: "load" });
+      assert.equal((await rooms(page)).ids.length, 1);
+      assert.ok(await page.locator(".tl-steps").isHidden(), "one room has no controls");
     });
     await step(`${width}: an exact code opens on its card, with no opener before it`, async () => {
       await page.goto(base + "/categories/tiles/?q=787177", { waitUntil: "load" });

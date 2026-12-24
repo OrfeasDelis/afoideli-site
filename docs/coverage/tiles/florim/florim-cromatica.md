@@ -1,4 +1,4 @@
-> Made on 16 December 2026 from the records of commit 44de85d by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 24 December 2026 from the records of commit b131f02 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Coverage: tiles, Cromatica (`florim-cromatica`)
 

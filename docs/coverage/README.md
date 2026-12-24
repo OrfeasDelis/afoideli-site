@@ -1,4 +1,4 @@
-> Made on 16 December 2026 from the records of commit 44de85d by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 24 December 2026 from the records of commit b131f02 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Coverage: what each record lacks for its page
 
@@ -12,32 +12,32 @@ Not measured: fields that are only a state (`status`, `finishes[].separate`: a b
 
 | Category | Page | Records | Cannot be published | Biggest gaps |
 | --- | --- | ---: | ---: | --- |
+| [kitchens](kitchens/README.md) | Kitchen collection page (`kitchen-collection`) | 1 | 0 | `colours[].note.{el,en}` 3 of 155 items; `moduleExamples.rows[].baseHeightsMm[]` 3 of 6 items |
+| [sanitary](sanitary/README.md) | Sanitary collection page (`sanitary-collection`) | 4 | 0 | `colours[].note` 76 of 103 items; `sub` 3 records; no `downloads[]` 2 records |
+| [sanitary](sanitary/README.md) | Sanitary product page (`sanitary-product`) | 51 | 0 | `finishes[].image` 1,106 of 1,122 items; `finishes[].note.{el,en}` 997 of 1,122 items; `preview.image` 50 records; no `preview.parts[]` 50 records |
 | [taps](taps/README.md) | Tap collection page (`tap-collection`) | 6 | 0 | `colours[].swatch` 30 of 73 items; `media.card.caption` 5 records; no `downloads[]` 5 records |
 | [taps](taps/README.md) | Tap product page (`tap-product`) | 256 | 0 | `finishes[not separate].image` 2,157 of 2,687 items; `finishes[not separate].swatch` 783 of 2,687 items; `technical.source.{el,en}` 188 records; no `scope.included[]` 243 records |
-| [tiles](tiles/README.md) | Tile collection page (`tile-collection`) | 148 | 0 | `colours[].base` 1,043 of 1,059 items; `colours[].texture` 1,043 of 1,059 items; `media.card.position` 147 records; no `media.hero.shown[]` 146 records |
-| [tiles](tiles/README.md) | Product sheet, tile products (`product-sheet`) | 551 | 0 | `finishes[].group.{el,en}` 1,715 of 3,021 items; `finishes[].image` 1,328 of 3,021 items; `summary.{el,en}` 542 records; no `formats[]` 42 records |
+| [tiles](tiles/README.md) | Collection page (`tile-collection`) | 148 | 0 | `colours[].setting.src` 1,265 of 1,266 items; `colours[].setting.width` 1,265 of 1,266 items; `media.card.caption` 168 records; no `formatLegend[]` 168 records |
+| [tiles](tiles/README.md) | Product sheet, tile products (`product-sheet`) | 357 | 0 | `finishes[].group.{el,en}` 1,180 of 1,778 items; `finishes[].swatch` 281 of 1,778 items; `summary.{el,en}` 348 records; no `gallery[]` 13 records |
+| [natural-materials](natural-materials/README.md) | Collection page (`tile-collection`) | 1 | 0 | `colours[].setting.src` 1,265 of 1,266 items; `colours[].setting.width` 1,265 of 1,266 items; `media.card.caption` 168 records; no `formatLegend[]` 168 records |
+| [parquet](parquet/README.md) | Collection page (`tile-collection`) | 1 | 0 | `colours[].setting.src` 1,265 of 1,266 items; `colours[].setting.width` 1,265 of 1,266 items; `media.card.caption` 168 records; no `formatLegend[]` 168 records |
+| [shading](shading/README.md) | Collection page (`tile-collection`) | 1 | 0 | `colours[].setting.src` 1,265 of 1,266 items; `colours[].setting.width` 1,265 of 1,266 items; `media.card.caption` 168 records; no `formatLegend[]` 168 records |
+| [accessories](accessories/README.md) | Collection page (`tile-collection`) | 3 | 0 | `colours[].setting.src` 1,265 of 1,266 items; `colours[].setting.width` 1,265 of 1,266 items; `media.card.caption` 168 records; no `formatLegend[]` 168 records |
+| [wall-panels](wall-panels/README.md) | Collection page (`tile-collection`) | 7 | 0 | `colours[].setting.src` 1,265 of 1,266 items; `colours[].setting.width` 1,265 of 1,266 items; `media.card.caption` 168 records; no `formatLegend[]` 168 records |
+| [furniture](furniture/README.md) | Collection page (`tile-collection`) | 5 | 0 | `colours[].setting.src` 1,265 of 1,266 items; `colours[].setting.width` 1,265 of 1,266 items; `media.card.caption` 168 records; no `formatLegend[]` 168 records |
+| [wellness](wellness/README.md) | Collection page (`tile-collection`) | 1 | 0 | `colours[].setting.src` 1,265 of 1,266 items; `colours[].setting.width` 1,265 of 1,266 items; `media.card.caption` 168 records; no `formatLegend[]` 168 records |
+| [mirrors](mirrors/README.md) | Collection page (`tile-collection`) | 1 | 0 | `colours[].setting.src` 1,265 of 1,266 items; `colours[].setting.width` 1,265 of 1,266 items; `media.card.caption` 168 records; no `formatLegend[]` 168 records |
+| [radiators](radiators/README.md) | Collection page (`tile-collection`) | 1 | 0 | `colours[].setting.src` 1,265 of 1,266 items; `colours[].setting.width` 1,265 of 1,266 items; `media.card.caption` 168 records; no `formatLegend[]` 168 records |
 
 ## Not measured: no lock yet
 
 | Type | Category | Records |
 | --- | --- | ---: |
 | brand | no category | 22 |
-| collection | accessories | 3 |
-| collection | furniture | 5 |
-| collection | kitchens | 1 |
-| collection | mirrors | 1 |
-| collection | natural-materials | 1 |
-| collection | parquet | 1 |
-| collection | radiators | 1 |
-| collection | sanitary | 4 |
-| collection | shading | 1 |
-| collection | wall-panels | 7 |
-| collection | wellness | 1 |
 | product | accessories | 29 |
 | product | furniture | 43 |
 | product | kitchens | 9 |
 | product | radiators | 11 |
-| product | sanitary | 51 |
 | product | shading | 1 |
 | product | wall-panels | 88 |
 | product | wellness | 4 |

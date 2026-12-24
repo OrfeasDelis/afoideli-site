@@ -3,7 +3,12 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-23, after midnight Athens time, on the branch `server-pictures`, by the session that wrote it: **#135 and #136 are merged** (D-215 to D-217), and **the pictures can move to the site's server** (D-220): `npm run media:server`, `send-images.bat`, the setting `AFD_MEDIA_LOCAL`, and one setting for search engines. Waiting on the owner: a host; the step of the deploy workflow in `docs/runbook.md`, "The pictures on the server"; and his approval of the records, all 1,054 of which are still `review` and would not be pages at production. He enriches the collections once the site is live: records by pull request and deploy, pictures straight to the server. The paragraph before this one is in `docs/state/history.md`.
+Updated 2026-12-24, evening Athens time, on the branch `tiles-experience-build` (#140), by the session that wrote it: **tiles have a new category
+page and a new collection page** (D-221, schema version 5): rooms open the category, and one picker (`inc/tile-picker.php`) holds tiles, decors and
+special pieces; the nine other categories keep `tile-collection.php`. #137 and #139 are left as they are: the owner will replace them. Waiting on him: the merge; the
+61 new SensiTerre pictures in the store (handed to him as a zip, sent with `upload-images.bat` or `send-images.bat`); the maker's originals of 15 rooms (840 px today,
+files ending `-840`); better pictures of 781821 and 787178; clearance of the two SensiTerre PDFs. Then the records of the other collections:
+`npm run coverage -- --tiles` says what each lacks for the picker. What still stands from before: a host, the deploy step for the pictures, and his approval of the records. The paragraph before this one is in `docs/state/history.md`.
 
 ## Phase
 
