@@ -29,7 +29,20 @@ function find(){
     const codes=a.dataset.codes.split(' ').filter(Boolean);
     let code=codes.find(c=>normalize(c)===q);
     a.hidden=!!q&&!normalize(a.dataset.keys+' '+a.dataset.codes).includes(q);
-    const u=new URL(a.href);u.search=code?'?cod='+encodeURIComponent(code):'';a.href=u;
+    const u = new URL(a.href);
+    if (code) u.searchParams.set('cod', code);
+    else u.searchParams.delete('cod');
+    if (a.dataset.choices) {
+      const match = a.dataset.choices.split('|').map(v => v.split('=')).find(([label]) => {
+        const [number, ...name] = normalize(label).replace('®', '').split(' ');
+        return [number, name.join(' '), normalize(label)].includes(q);
+      });
+      if (match) u.searchParams.set('col', match[1]);
+      else u.searchParams.delete('col');
+      u.hash = '';
+      $('small', a).textContent = match ? match[0] : 'Euval · Terrazzo';
+    }
+    a.href = u;
     if(!a.hidden)n++;
   }
   $('#matches').textContent=n?String(n)+' '+(n===1?T('συλλογή','collection'):T('συλλογές','collections')):T('Δεν βρέθηκε συλλογή.','No collections found.');
@@ -56,7 +69,7 @@ function request(title,item,documents=false){
   }
   function update(){
     const docs=$$('input:checked',files).map(o=>o.value).join(', ');
-    $('#send').href=email(title+' · '+item.split(' · ').slice(0,2).join(' · '),[title,item,docs,msg.value].filter(Boolean).join('\n\n'))
+    $('#send').href=email(title+' · '+item.split('\n')[0].split(' · ').slice(0,2).join(' · '),[title,item,docs,msg.value].filter(Boolean).join('\n\n'))
   }
   msg.oninput=update;update();openPanel(d);
 }
@@ -159,29 +172,6 @@ function modes(){
 }
 modes();
 function setSelect(s,v){if([...s.options].some(o=>o.value===v))s.value=v}
-const compare=$('.comparison');
-if(compare){
- const selects=$$('select',compare),options=$('.palette'),mixes=$$('.shade',options);
- const render=(from,push)=>{
-  const which=selects.map(s=>s.selectedIndex);
-  if(which[0]===which[1])selects[1-from].selectedIndex=(which[from]+1)%mixes.length;
-  const pair=selects.map(a=>a.selectedIndex+1);
-  selects.forEach((s,j)=>{
-   const a=$('.picks a',s.closest('div')),ref=mixes[s.selectedIndex];
-   $('img',a).src=$('img',ref).src;a.href=ref.href;
-   $('span',a).textContent=ref.dataset.desc;
-   for(const o of s.options)o.disabled=o.index===pair[1-j]-1;
-  });
-  for(const tr of $$('tr',compare)){
-   const cells=$$('[data-column]',tr);
-   for(const cell of cells)cell.hidden=+cell.dataset.column!==0&&!pair.includes(+cell.dataset.column);
-   for(const ix of pair)tr.append(cells.find(c=>+c.dataset.column===ix));
-  }
-  if(push)update({a:selects[0].value,b:selects[1].value})
- };
- selects.forEach((s,j)=>{setSelect(s,params.get(j?'b':'a'));s.onchange=()=>render(j,true)});
- render(0,false);
-}
 const size=$('[name=size]'),grade=$('[name=grade]');
 if($('.codegrid')){
  setSelect(size,params.get('size'));setSelect(grade,params.get('grade'));
@@ -271,3 +261,159 @@ if(detail){
 }
 for(const b of $$('[data-interest]'))b.onclick=()=>request(T('Αίτημα πληροφοριών','Enquiry'),b.dataset.interest);
 for(const a of $$('.well-nav,.well-kind'))if(new URL(a.href).pathname===location.pathname)a.setAttribute('aria-current','page');
+
+// Natural materials. A design-only view of the Euval records, scoped to this example.
+if (document.body.classList.contains('natural-materials')) {
+  const pending = T('Εικόνα σε αναμονή', 'Image pending');
+  function fallback(image) {
+    const frame = image.parentElement;
+    if (!frame) return;
+    if (frame.matches('.nm-strip')) {
+      image.remove();
+      if (frame.querySelector('img')) return;
+    } else {
+      image.hidden = true;
+    }
+    if (!frame.querySelector('.nm-unavailable')) frame.append(txt('small', pending, 'nm-unavailable'));
+  }
+  for (const image of $$('.nm-strip img, .nm-sample img, .nm-closeup img, #compare img')) {
+    image.addEventListener('error', () => fallback(image));
+    if (image.hasAttribute('src') && image.complete && !image.naturalWidth) fallback(image);
+  }
+  for (const card of $$('.nm-card')) {
+    const link = new URL(card.href);
+    link.hash = '';
+    card.href = link;
+  }
+  if ($('#mix-panel')) {
+    const mixes = new Map($$('[data-mix]').map(a => [a.dataset.mix, a]));
+    const allSets = $$('.nm-range');
+    const activeSet = allSets.find(s => s.dataset.family === params.get('of'));
+    const view = params.get('view') === 'compare' ? 'compare' : 'range';
+    for (const a of $$('[data-nm]')) {
+      const current = a.dataset.nm === view;
+      if (current) a.setAttribute('aria-current', 'page');
+      $('#' + a.dataset.nm).hidden = !current;
+    }
+    for (const a of $$('.nm-series a')) {
+      if (a.dataset.set === (activeSet?.dataset.family || '')) a.setAttribute('aria-current', 'page');
+    }
+    for (const section of allSets) section.hidden = !!activeSet && section !== activeSet;
+    // Keep the collection controls within reach when following the HTML fragment fallback.
+    for (const a of $$('.nm-series a, .nm-start .nm-links a')) {
+      const link = new URL(a.href);
+      link.hash = '';
+      a.href = link;
+    }
+    if (activeSet && $$('[data-mix]', activeSet).length >= 2) {
+      const anchor = $('[data-nm="compare"]');
+      const link = new URL(anchor.href);
+      link.searchParams.set('a', $('[data-mix]', activeSet).dataset.mix);
+      link.searchParams.set('b', $$('[data-mix]', activeSet)[1].dataset.mix);
+      anchor.href = link;
+    }
+    const seriesOf = a => $('h2', a.closest('.nm-range')).textContent;
+    const caption = a => $('span small', a).textContent + ' ' + $('b', a).textContent;
+    const identity = a => 'Euval · ' + seriesOf(a) + ' · ' + caption(a);
+    function paint(image, mix) {
+      image.parentElement.querySelector('.nm-unavailable')?.remove();
+      image.hidden = false;
+      image.src = $('img', mix).src;
+    }
+
+    const panel = $('#mix-panel');
+    let current;
+    function inspect(a) {
+      current = a;
+      $('h2', panel).textContent = caption(a);
+      $('.nm-meta', panel).textContent = 'Euval · ' + seriesOf(a);
+      paint($('img', panel), a);
+      $('.nm-description', panel).textContent = $('p', a).textContent;
+      const compareLink = $('[data-compare-one]', panel);
+      const target = new URL(compareLink.href);
+      target.searchParams.set('a', a.dataset.mix);
+      compareLink.href = target;
+      if (!panel.open) openPanel(panel);
+      $('.nm-meta', panel).append(txt('span', ' · ' + caption(a), 'sr'));
+      panel.scrollTop = 0;
+      const at = new URL(location.href);
+      if (at.hash.startsWith('#mix-')) {
+        at.hash = '';
+        history.replaceState(history.state, '', at);
+      }
+      update({ col: a.dataset.mix });
+    }
+    function step(n) {
+      const items = $$('[data-mix]', current.closest('.nm-range'));
+      inspect(items[(items.indexOf(current) + n + items.length) % items.length]);
+    }
+    for (const a of mixes.values()) {
+      a.setAttribute('aria-haspopup', 'dialog');
+      a.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        inspect(a);
+      });
+    }
+    panel.addEventListener('close', () => {
+      update({ col: null });
+      if (document.activeElement === document.body) current?.focus({ preventScroll: true });
+    });
+    for (const b of $$('[data-step]', panel)) b.onclick = () => step(Number(b.dataset.step));
+    panel.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        step(event.key === 'ArrowRight' ? 1 : -1);
+      }
+    });
+    $('[data-sample-one]').onclick = () => request(T('Αίτημα δείγματος', 'Sample request'), identity(current));
+    const requested = mixes.get(params.get('col'));
+    if (view === 'range' && requested && !requested.closest('.nm-range').hidden) {
+      requested.focus({ preventScroll: true });
+      inspect(requested);
+    }
+
+    const selectors = $$('#compare select');
+    function pair() { return selectors.map(s => mixes.get(s.value)); }
+    function renderPair(change) {
+      if (selectors[0].value === selectors[1].value) {
+        const options = [...selectors[1].options];
+        selectors[1].value = options[(selectors[0].selectedIndex + 1) % options.length].value;
+      }
+      const sides = pair();
+      for (const [i, select] of selectors.entries()) {
+        const mix = sides[i];
+        const block = select.closest('div');
+        for (const option of select.options) option.disabled = option.value === sides[1 - i].dataset.mix;
+        const link = $('a', block);
+        link.href = mix.href;
+        link.setAttribute('aria-label', identity(mix));
+        paint($('img', block), mix);
+        $('span', block).textContent = seriesOf(mix);
+        $('.nm-description', block).textContent = $('p', mix).textContent;
+      }
+      // A printed code belongs to its own series. Move both selected cells together with their headings.
+      for (const row of $$('#compare tr')) {
+        const columns = $$('[data-for]', row);
+        const shown = sides.map(a => columns.find(c => c.dataset.for === a.dataset.mix));
+        row.hidden = shown.some(c => !c);
+        if (row.hidden) continue;
+        for (const cell of columns) cell.hidden = !shown.includes(cell);
+        row.append(...shown);
+      }
+      const data = !!$('#compare tbody tr:not([hidden])');
+      $('#compare .nm-technical').hidden = !data;
+      $('.nm-no-data').hidden = data;
+      update({ a: selectors[0].value, b: selectors[1].value });
+      if (change) {
+        note(sides.map(identity).join(' · '));
+      }
+    }
+    selectors.forEach((s, i) => {
+      setSelect(s, params.get(i ? 'b' : 'a'));
+      s.onchange = () => renderPair(true);
+    });
+    if (view === 'compare') renderPair(false);
+    $('[data-pair]').onclick = () => request(T('Αίτημα δειγμάτων', 'Sample request'), pair().map(identity).join('\n'));
+  }
+}
