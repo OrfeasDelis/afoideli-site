@@ -125,8 +125,8 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
       const own = products.filter((entry) => entry.collection === record.id).length;
       const samples = record.category === "natural-materials" ? (record.colours || []).length : (record.colours || []).filter((colour) => colour.swatch).length;
       check(`${path}: the collection template, one h1, ${own} product(s), its colours, and collections to look at next`,
-        status === 200 && !NOISE.test(html) && /<main[^>]*class="[^"]*\btc\b/.test(html) && count(html, /<h1\b/g) === 1 &&
-        count(section(html, "products"), /<article /g) === own && count(html, /name="colour"/g) === (samples ? record.colours.length : 0) && count(html, /<section class="br"/g) === 1);
+        status === 200 && !NOISE.test(html) && (record.category === "natural-materials" ? /<main[^>]*class="[^"]*\bpk\b/ : /<main[^>]*class="[^"]*\btc\b/).test(html) && count(html, /<h1\b/g) === 1 &&
+        count(section(html, "products"), /<article /g) === own && count(html, record.category === "natural-materials" ? /class="pk-swatch"/g : /name="colour"/g) === (samples ? record.colours.length : 0) && count(html, /<section class="br"/g) === 1);
     }
     const metric = lastMetric(`/collections/${record.slug}/`);
     check(`/collections/${record.slug}/: ${metric?.record_queries} records read, ${metric?.queries} queries`, metric !== null && metric.queries <= types.collection.queries, JSON.stringify(metric));
@@ -134,14 +134,11 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
 
   // ---------------------------------------------------------------------------------------- the materials' own parts
   const koren = (await get("/collections/euval-matheria/")).html;
-  check("a mix has the ones beside it, its comparison and its request in plain links, outside a closed table (D-224)",
-    /class="cm-prev"[^>]*href="[^"]*\/collections\/euval-matheria\/?\?col=nurek#range"/.test(koren) && /class="cm-next"[^>]*href="[^"]*\?col=takai#range"/.test(koren) &&
-    /class="cm-compare"[^>]*href="[^"]*natural-terrazzo\/?\?view=compare(?:&amp;|&#038;)of=euval-matheria(?:&amp;|&#038;)a=koren#browse"/.test(koren) &&
-    /<details class="tc-tests fb-rest">\s*<summary[^>]*>Τεχνικά χαρακτηριστικά<\/summary>/.test(koren) && koren.indexOf('data-request="tile"') < koren.indexOf('<details class="tc-tests'));
-  check("in English the table is «Technical characteristics»", /<summary[^>]*>Technical characteristics<\/summary>/.test((await get("/en/collections/euval-matheria/")).html));
-  check("a page without codes opens on the colour its photograph names, with its code and words", /id="tone-title">KOREN</.test(koren) && /class="tc-about[^"]*">83\.10 · /.test(koren));
+  check("a natural material's colours stand on the picker as links, with the comparison and the request in plain links (D-226)", ["nurek", "takai"].every((id) => koren.includes(`class="pk-swatch" data-tone="${id}"`)) &&
+    /class="pk-compare" href="[^"]*natural-terrazzo\/?\?view=compare(?:&amp;|&#038;)of=euval-matheria(?:&amp;|&#038;)a=koren#browse"/.test(koren) && /class="pk-solid pk-request"/.test(koren));
+  check("a page without codes opens on the colour its photograph names, with its code and words", /class="pk-tone">KOREN</.test(koren) && /class="pk-mix">83\.10 · /.test(koren) && /data-open="room"/.test(koren));
   const mavel = (await get("/collections/euval-matheria/?col=mavel")).html;
-  check("a colour in the address opens on it, and the canonical stays", /id="tone-title">MAVEL</.test(mavel) && /<link rel="canonical" href="[^"?]*\/collections\/euval-matheria\/"/.test(mavel));
+  check("a colour in the address opens on it, and the canonical stays", /class="pk-tone">MAVEL</.test(mavel) && /data-open="item"/.test(mavel) && /<link rel="canonical" href="[^"?]*\/collections\/euval-matheria\/"/.test(mavel));
   const wood = read("collections/original-parquet-impregnati.json");
   const oak = (await get("/collections/original-parquet-impregnati/")).html;
   const codes = Object.values(wood.formats).flat().flatMap((row) => Object.values(row.codes || {}).filter(Boolean));
@@ -154,11 +151,11 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   check("a product shows four others of its collection, never itself", strip.length === 4 && !strip.includes("tubes-terre-electric-h140") && strip.every((id) => products.find((record) => record.id === id)?.collection === "tubes-terre"));
 
   // ---------------------------------------------------------------------------------------- the request's words
-  const resolved = wp(["eval", `echo wp_json_encode( array_map( 'afoideli_enquiry_resolve', array( '/collections/euval-matheria?col=koren', '/collections/euval-matheria?col=nothing', '/en/collections/mutina-emisferi?col=brown', '/collections/florim-sensiterre?col=sabbia-naturale', '/products/mutina-emisferi-element?fin=brown', '/products/mutina-emisferi-element?fin=nothing', '/collections/euval-matheria?doc=' . afoideli_family_file_key( afoideli_record( 'collection', 'euval-matheria' )['downloads'][0] ) ) ) );`]);
+  const resolved = wp(["eval", `echo wp_json_encode( array_map( 'afoideli_enquiry_resolve', array( '/collections/euval-matheria?col=koren', '/collections/euval-matheria?col=nothing', '/en/collections/mutina-emisferi?col=brown', '/collections/florim-sensiterre?col=sabbia-naturale', '/products/mutina-emisferi-element?fin=brown', '/products/mutina-emisferi-element?fin=nothing', '/collections/euval-matheria?doc=' . afoideli_family_file_key( afoideli_record( 'collection', 'euval-matheria' )['downloads'][0] ), '/collections/euval-matheria?doc=technical' ) ) );`]);
   const names = resolved.ok ? JSON.parse(resolved.out.trim().split("\n").pop()) : [];
   check("a request names a colour, a finish without a code and a file; an unknown one, or an unknown colour of a tile, names nothing",
     names[0]?.label === "Euval Matheria · 83.10 KOREN" && names[1] === null && names[2]?.href === "/en/collections/mutina-emisferi?col=brown" && names[3] === null &&
-    names[4]?.label.startsWith("Mutina Emisferi · Brown") && names[5] === null && /\(PDF\)$/.test(names[6]?.label ?? ""), resolved.out.slice(-500));
+    names[4]?.label.startsWith("Mutina Emisferi · Brown") && names[5] === null && /\(PDF\)$/.test(names[6]?.label ?? "") && names[7]?.label === "Euval Matheria · Τεχνικό φυλλάδιο του χρώματος", resolved.out.slice(-500));
 
   // ---------------------------------------------------------------------------------------- sparse records
   const pilot = read("collections/euval-matheria.json");
@@ -167,7 +164,7 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   for (const record of records) write(`collections/${record.id}.json`, record);
   check("the sparse records import", / 0 failed/.test(importAll().out));
   const bare = await get("/collections/zz-test-natural-sparse/");
-  check("a collection with a photograph alone answers without a range, products or documents", bare.status === 200 && !NOISE.test(bare.html) && !/id="(?:range|products|documents)"/.test(bare.html) && /id="enquiry"/.test(bare.html));
+  check("a collection with a photograph alone answers without colours, products or documents", bare.status === 200 && !NOISE.test(bare.html) && !/class="pk-swatch"|id="(?:products|documents)"/.test(bare.html) && /id="enquiry"/.test(bare.html));
   const named = await get("/collections/zz-test-shading-bare/");
   check("a finish without a sample is a word under a fold, not a palette", named.status === 200 && !/id="range"/.test(named.html) && /<ul class="tc-namelist">\s*<li>One<\/li>/.test(named.html));
   // Supplier, collection, colours (D-217), a range of several collections and what a record may lack (D-224).
@@ -220,6 +217,7 @@ async function mixes({ check, read, write, get, wp, importAll, lastMetric, gzipS
   const spaced = (text) => text.replace(/\u00a0/g, " ");
   const main = (html) => html.slice(html.indexOf("<main"), html.indexOf("</main>"));
   const browse = (html) => main(html).split('id="browse"')[1]?.split('class="cs-also"')[0] ?? "";
+  const ids2 = (html) => [...html.matchAll(/<article class="td-card" data-id="([^"]+)"/g)].map((match) => match[1]);
   const sides = (html) => [...html.matchAll(/<a class="cs-side" href="([^"]+)"/g)].map((match) => new URL(amp(match[1])).pathname.split("/").filter(Boolean).pop() + new URL(amp(match[1])).search);
   const rowsOf = (html) => [...(/<table class="cs-table"[\s\S]*?<\/table>/.exec(html)?.[0] ?? "").matchAll(/<tr><th scope="row">([^<]*)[\s\S]*?<\/tr>/g)].map((row) => [amp(row[1]).trim(), ...[...row[0].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((cell) => spaced(cell[1].replace(/<[^>]*>/g, "").trim()))]);
 
@@ -227,27 +225,28 @@ async function mixes({ check, read, write, get, wp, importAll, lastMetric, gzipS
     const root = lang === "en" ? "/en" : "";
     const word = (value) => (typeof value === "string" ? value : value?.[lang] ?? "");
     const home = await get(root + master);
-    const cards = [...home.html.matchAll(/<a class="cm-card" data-id="([^"]+)" href="([^"]+)">([\s\S]*?)<\/a>/g)].map((match) => ({ id: match[1], href: new URL(match[2]).pathname, body: match[3] }));
-    check(`${root}${master}: one h1, Terrazzo under it, and one whole-card link for each collection, in their order, then the one no sub-category holds`,
-      home.status === 200 && !NOISE.test(home.html) && count(home.html, /<h1\b/g) === 1 && /<h2[^>]*><a href="[^"]*natural-terrazzo\/?">Terrazzo/.test(home.html) &&
-      cards.map((card) => card.id).join() === [...order.map((set) => set.id), "zz-test-natural-sparse"].join() && cards.every((card) => card.href.replace(/\/$/, "") === `${root}/collections/${card.id}`), cards.map((card) => card.id).join());
-    check(`${root}${master}: the counts are the records', and a card says its own`, home.html.includes(lang === "en" ? `${sets.length} collections` : `${sets.length} συλλογές`) && home.html.includes(lang === "en" ? `${total} colours` : `${total} χρώματα`) &&
-      cards.find((card) => card.id === "zz-test-mix-long").body.includes(lang === "en" ? "28 colours" : "28 χρώματα"));
-    const strip = (id) => [...cards.find((card) => card.id === id).body.matchAll(/<img[^>]* ?src="([^"]+)"/g)].map((match) => match[1]);
-    const cover = made[0].coverColours.map((id) => made[0].colours.find((colour) => colour.id === id).swatch);
-    check(`${root}${master}: the strip is the record's choice, in its order; a colour without a picture is pending, never another's`,
-      strip("zz-test-mix-long").every((src, i) => src?.endsWith(cover[i])) && strip("zz-test-mix-long").length === 3 && strip("zz-test-mix-pair").length === 0 && /Εικόνα σε αναμονή|Image pending/.test(cards.find((card) => card.id === "zz-test-mix-pair").body));
-    check(`${root}${master}: a card holds no button, no save, no sample`, !/<button|ad-savebtn|type=samples/.test(cards.map((card) => card.body).join("")));
-    check(`${root}${master}: the opener leads to the colour its picture names`, /class="tl-room"[^>]*href="[^"]*\/collections\/euval-matheria\/?\?col=koren#range"/.test(home.html) && /<span>83\.10 KOREN<\/span>/.test(home.html), /<a class="tl-room[^>]*>/.exec(home.html)?.[0]);
+    const card = /<a class="cu-card[^>]*data-id="natural-terrazzo" href="([^"]+)">([\s\S]*?)<\/a>/.exec(home.html);
+    const said = [lang === "en" ? `${sets.length} collections` : `${sets.length} συλλογές`, lang === "en" ? `${total} colours` : `${total} χρώματα`];
+    check(`${root}${master}: one h1, and Terrazzo as one whole-card link to its page with the records' counts (D-226)`, home.status === 200 && !NOISE.test(home.html) && count(home.html, /<h1\b/g) === 1 &&
+      count(home.html, /class="cu-card/g) === 1 && new URL(card[1]).pathname.replace(/\/$/, "") === `${root}${child}`.replace(/\/$/, "") && /<h2>Terrazzo<\/h2>/.test(card[2]) && said.every((words) => spaced(card[2]).includes(words)) && !/<a |<button/.test(card[2]), card?.[0]);
+    check(`${root}${master}: of the collections, only the one no sub-category holds stands here`, ids2(browse(home.html)).join() === "zz-test-natural-sparse", ids2(browse(home.html)).join());
+    const deck = JSON.parse(/<section class="tl-opener"[\s\S]*?<script type="application\/json">([\s\S]*?)<\/script>/.exec(home.html)?.[1] ?? "[]");
+    check(`${root}${master}: the opener turns through the collections, each by its name and maker to its page, without the photograph of the card under it`, deck.length > 1 && deck.every((room) => room.maker === "Euval" || room.maker === "Mutina") && deck.every((room) => new URL(room.href).pathname.replace(/\/$/, "").endsWith(`/collections/${room.id}`) && !new URL(room.href).search) && !deck.some((room) => card[2].includes(room.src)) && !/KOREN/.test(JSON.stringify(deck.map((room) => [room.name, room.maker]))), JSON.stringify(deck.map((room) => room.id)));
 
-    const range = await get(root + child);
+    const front = await get(root + child);
+    check(`${root}${child}: H1 Terrazzo and every collection of it once, in their order, on the tiles' card, each to its page; no colour list`, front.status === 200 && !NOISE.test(front.html) && /<h1[^>]*>\s*Terrazzo\s*<\/h1>/.test(front.html) && count(front.html, /<h1\b/g) === 1 &&
+      ids2(browse(front.html)).join() === order.map((set) => set.id).join() && order.every((set) => new RegExp(`href="[^"]*${root}/collections/${set.slug}/?"`).test(front.html)) && !/class="cs-shade"/.test(front.html), ids2(browse(front.html)).join());
+    const strip = (id) => [...(new RegExp(`data-id="${id}"[\\s\\S]*?</article>`).exec(front.html)?.[0].split('class="tl-strip"')[1] ?? "").matchAll(/<img[^>]* ?src="([^"]+)"/g)].map((match) => match[1]);
+    const cover = made[0].coverColours.map((id) => made[0].colours.find((colour) => colour.id === id).swatch);
+    check(`${root}${child}: a card's small strip is the record's choice, in its order; colours without a picture give none`, strip("zz-test-mix-long").length === 3 && strip("zz-test-mix-long").every((src, i) => src.endsWith(cover[i])) && strip("zz-test-mix-pair").length === 0);
+    const range = await get(`${root}${child}?view=colours`);
     const shades = [...range.html.matchAll(/<a class="cs-shade"[^>]*href="([^"]+)"/g)].map((match) => new URL(amp(match[1])));
-    check(`${root}${child}: H1 Terrazzo, an h2 for each collection, every colour of the range once, with its name, code and words`,
+    check(`${root}${child}?view=colours: H1 Terrazzo, an h2 for each collection, every colour of the range once, with its name, code and words`,
       range.status === 200 && !NOISE.test(range.html) && /<h1[^>]*>\s*Terrazzo\s*<\/h1>/.test(range.html) && count(range.html, /<h1\b/g) === 1 && order.every((set) => new RegExp(`<h2[^>]*>(?:<a[^>]*>)?${set.name}<`).test(range.html)) &&
       shades.length === total && new Set(shades.map(String)).size === total && order.every((set) => set.colours.every((colour) => shades.some((url) => url.pathname.replace(/\/$/, "").endsWith(`/${set.slug}`) && url.searchParams.get("col") === colour.id && url.hash === "#range") && range.html.includes(word(colour.note)))) &&
       range.html.includes(lang === "en" ? "Words on ZZKREOS." : "Λόγια για ZZKREOS.") && range.html.includes(made[0].lead[lang]), `${shades.length} of ${total}`);
     const alone = await get(`${root}${child}?of=zz-test-mix-pair`);
-    check(`${root}${child}?of=: that collection alone, marked in the line of collections; one the page does not hold is ignored`, count(alone.html, /class="cs-shade"/g) === 2 && /aria-current="true"[^>]*>Pair/.test(alone.html) && count((await get(`${root}${child}?of=nothing`)).html, /class="cs-shade"/g) === total);
+    check(`${root}${child}?of=: that collection alone, marked in the line of collections; one the page does not hold is ignored`, count(alone.html, /class="cs-shade"/g) === 2 && /aria-current="true"[^>]*>Pair/.test(alone.html) && ids2(browse((await get(`${root}${child}?of=nothing`)).html)).length === order.length);
     const title = (html) => /<title>([^<]*)<\/title>/.exec(html)?.[1], description = (html) => /<meta name="description" content="([^"]*)"/.exec(html)?.[1];
     check(`${root}: master and child have a title and a description of their own, and state their one address and the other language's`, title(home.html) !== title(range.html) && description(home.html) !== description(range.html) && title(range.html).startsWith("Terrazzo · ") &&
       [[home.html, master], [range.html, child], [alone.html, child]].every(([html, path]) => new RegExp(`<link rel="canonical" href="[^"?]*${root}${path}"`).test(html) && new RegExp(`hreflang="${lang === "en" ? "el" : "en"}" href="[^"?]*${lang === "en" ? "" : "/en"}${path}"`).test(html)), `${title(home.html)} | ${title(range.html)}`);
@@ -307,9 +306,13 @@ async function mixes({ check, read, write, get, wp, importAll, lastMetric, gzipS
 
     // A colour without a picture on its collection's page
     const page = (await get(`${root}/collections/zz-test-mix-pair/?col=zzkreos`)).html;
-    check(`${root}: a collection whose colours have no picture still offers each: name, code, words, request`, !NOISE.test(page) && /id="tone-title">ZZKREOS</.test(page) && page.includes("99.90 · ") && count(page, /name="colour"/g) === 2 && /ad-media__msg">(?:Εικόνα σε αναμονή|Image pending)/.test(page) && /data-request="tile"/.test(page));
+    check(`${root}: a collection whose colours have no picture still offers each: name, code, words, request`, !NOISE.test(page) && /class="pk-tone">ZZKREOS</.test(page) && page.includes("99.90 · ") && count(page, /class="pk-swatch"/g) === 2 && /pk-pending">(?:Εικόνα σε αναμονή|Image pending)/.test(page) && /class="pk-solid pk-request"/.test(page));
+    // The one picker, and two papers at most, never one for each colour (D-226)
+    const collection = (await get(`${root}/collections/euval-matheria/?col=koren`)).html;
+    const papers = [...collection.matchAll(/name="doc" value="([^"]+)"/g)].map((match) => match[1]);
+    check(`${root}: a natural material's collection is on the tiles' picker, with two papers to ask for and no technical table`, /tile-picker\.js/.test(collection) && !/tile-collection\.js/.test(collection) && papers.length === 2 && papers[0] === "technical" && /specification/.test(papers[1]) && !/<table/.test(main(collection)) && !pilot.technical.rows.some((row) => main(collection).includes(word(row.label))), papers.join());
   }
-  for (const path of [master, child, `${child}`]) {
+  for (const path of [master, child, `${child}?view=colours`]) {
     const { html } = await get(path);
     const metric = lastMetric(path);
     check(`${path}: ${Buffer.byteLength(html)} B, ${gzipSync(html).length} B gzip, ${metric?.queries} queries, no record read`, Buffer.byteLength(html) <= types.list.html_bytes && gzipSync(html).length <= types.list.html_gzip_bytes && metric?.record_queries <= types.list.record_queries && metric.queries <= types.list.queries, JSON.stringify(metric));

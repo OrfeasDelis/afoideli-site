@@ -4,19 +4,19 @@ One page for every category without a listing of its own (D-216). The owner's wo
 sunbreaks and accessories need to share the same layout as tiles … i want to emphasize in the collections and product
 browsability … user experience editorial yet straightforward. All should share a similar template if not the entirely same."
 
-## D-224: natural materials, by collection and by colour
+## D-224, D-226: natural materials, by family, collection and colour
 
 **This section holds over every section below for natural materials** (`AFOIDELI_LCAT_BY_MIX`), from the design of #146.
 
 | Page | Shows, in order | Address of a view |
 | --- | --- | --- |
-| `/categories/natural-materials/` | Opener: the picture the menu shows for the category (`frame.menu.pictures`), linked to the colour its caption names. Each sub-category that holds something: H2, its name, to its page; its maker(s); «n συλλογές · n χρώματα»; «Όλα τα χρώματα», «Σύγκριση»; one card for each collection | `?view=compare…`: the comparison in place of the cards |
-| `…/natural-terrazzo/` | Trail; H1 the sub-category; maker(s), counts; «Χρώματα», «Σύγκριση»; the line of collections, «Όλες» first, sticky; H2 each collection, its `lead`, its colours | `?of=<collection>`: that collection alone, whole. `?in=<collection>&col=<colour>`: the close view, over whichever of the two |
+| `/categories/natural-materials/` | Opener, the tiles' (D-221): one photograph of each collection, without those on the cards below while two others remain; name and maker, to the collection. One large card for each sub-category that holds something: its first collection's photograph, its name, «n συλλογές · n χρώματα», to its page. Collections that name no sub-category follow as the tiles' cards | `?view=compare…`: the comparison in place of the cards |
+| `…/natural-terrazzo/` | Trail; H1 the sub-category; maker(s), counts; «Συλλογές», «Χρώματα», «Σύγκριση»; every collection on the tiles' card (`views/tile-category-card.php`) | `?view=colours`: the line of collections, «Όλες» first, sticky; H2 each collection, its `lead`, its colours. `?of=<collection>`: that collection alone, whole. `?in=<collection>&col=<colour>`: the close view, over whichever of the two. A sub-category of one collection shows its colours at once |
 | Comparison (both pages) | Two selects, grouped by collection; two pictures, each a link to its colour, collection, words; the disclosure; «Ζητήστε τα δύο δείγματα» | `?view=compare&of=<collection>&a=<colour>&b=<colour>`, with `&with=<collection>` when `b` is of another |
 | Both, then | The category's products if any, «Δείτε επίσης», the showroom invitation | – |
 
-**Cards.** Whole card one link to the collection. The strip: `coverColours`, else the first three colours; 68/16/16, two 68/32, one whole. Three across
-from 1051 px, two below, the last row centred. A collection without colours shows its picture. **Colours.** Two across, three from 761 px, four
+**Cards.** A family's is one link, its words on the photograph, whole width, two across from 761 px where there are more. A collection's small strip is `coverColours`, else the
+first three colours; one without a picture is left out. **Colours.** Two across, three from 761 px, four
 from 1051 px; two colours stay side by side, wide. Up to `AFOIDELI_MIXES_WHOLE` (96) in all are shown whole; over that, 12 of each collection and
 «Όλα τα χρώματα (n)».
 
@@ -42,7 +42,6 @@ rest; the form lists the names and sends the addresses; the server resolves each
 | Property, standard, value | Exists | `technical` |
 | Unit; measured or declared | Derived | The value as printed |
 | Counts | Derived | The records published in the language |
-| Opener's colour | Derived | `media.card.caption`, «<code> <name>» |
 
 **Search engines.** Master: title «Φυσικά υλικά · Αφοί Δελή», the counts and the makers. Child: title «Terrazzo · Φυσικά υλικά · Αφοί Δελή», the maker and each
 collection with its count. `CollectionPage` with the collections as its `ItemList`. The canonical is the path; the language link keeps the view. Names, codes, words and

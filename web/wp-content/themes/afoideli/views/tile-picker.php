@@ -18,6 +18,8 @@ $pk_r     = $pk['range'];
 $pk_sizes = afoideli_picker_sizes();
 $pk_url   = afoideli_url( $pk['path'] );
 $pk_many  = count( $pk['rooms'] ) > 1;
+// A natural material's one photograph is the page's opening already: it is not shown a second time under the choices (D-226).
+$pk_again = $pk_many || ( array() !== $pk['rooms'] && ! $pk['mixes'] );
 
 $pk_paths = array(
 	'expand' => 'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',
@@ -97,10 +99,10 @@ $pk_length = mb_strlen( $pk['name'], 'UTF-8' );
 $pk_words  = array_intersect_key( $pk_l, array_flip( array( 'pairing', 'colour', 'mode_tile', 'mode_decor', 'mode_piece', 'example', 'page', 'catalogue', 'photo', 'other', 'sample', 'ask_piece', 'ask', 'changed', 'size_group', 'size_kinds', 'hexagon', 'diamond', 'triangle', 'round', 'irregular', 'code', 'pending', 'on_request' ) ) );
 $pk_first  = 'room' === $pk['mode'] ? $pk['opening'] : $pk['item'];
 $pk_small  = null !== $pk['choice'] && '' !== $pk['choice']['limited'];
-$pk_look   = 'room' === $pk['mode'] ? '' : ( null === $pk['choice'] ? ( array() === $pk['articles'] ? 'packshot' : '' ) : ( 'piece' === $pk['design']['type'] ? 'drawing' : ( $pk_small ? 'small' : ( $pk['design']['cut'] ? 'cutout' : ( $pk['design']['whole'] ? 'packshot' : '' ) ) ) ) );
+$pk_look   = 'room' === $pk['mode'] ? '' : ( null === $pk['choice'] ? ( array() === $pk['articles'] && ! $pk['mixes'] ? 'packshot' : '' ) : ( 'piece' === $pk['design']['type'] ? 'drawing' : ( $pk_small ? 'small' : ( $pk['design']['cut'] ? 'cutout' : ( $pk['design']['whole'] ? 'packshot' : '' ) ) ) ) );
 $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 ?><main id="main" class="site-main tp pk" data-id="<?php echo esc_attr( $pk['id'] ); ?>">
-<section class="pk-configure" id="range" data-collection="<?php echo esc_attr( $pk['id'] ); ?>" data-name="<?php echo esc_attr( $pk['name'] ); ?>" data-brand="<?php echo esc_attr( $pk['brand']['name'] ); ?>" data-path="<?php echo esc_attr( $pk['path'] ); ?>" data-group="<?php echo esc_attr( $pk['group'] ); ?>" data-open="<?php echo esc_attr( $pk['mode'] ); ?>" data-type="<?php echo esc_attr( $pk['request'] ); ?>"<?php echo '' !== $pk_doc ? ' data-doc="' . esc_url( $pk_doc ) . '"' : ''; ?> aria-labelledby="collection-title">
+<section class="pk-configure" id="range" data-collection="<?php echo esc_attr( $pk['id'] ); ?>" data-name="<?php echo esc_attr( $pk['name'] ); ?>" data-brand="<?php echo esc_attr( $pk['brand']['name'] ); ?>" data-path="<?php echo esc_attr( $pk['path'] ); ?>" data-group="<?php echo esc_attr( $pk['group'] ); ?>" data-open="<?php echo esc_attr( $pk['mode'] ); ?>" data-type="<?php echo esc_attr( $pk['request'] ); ?>"<?php echo $pk['mixes'] ? ' data-mixes' : ''; ?><?php echo '' !== $pk_doc ? ' data-doc="' . esc_url( $pk_doc ) . '"' : ''; ?> aria-labelledby="collection-title">
 	<nav class="pk-crumb" aria-label="<?php echo esc_attr( afoideli_word( $pk_lang, 'site.shell.breadcrumb', 'en' === $pk_lang ? 'Breadcrumb' : 'Διαδρομή πλοήγησης' ) ); ?>"><ol>
 <?php foreach ( $pk['crumbs'] as $pk_crumb ) : ?>
 		<li<?php echo null === $pk_crumb['path'] ? ' aria-current="page"' : ''; ?>><?php echo null === $pk_crumb['path'] ? '<span>' . esc_html( $pk_crumb['label'] ) . '</span>' : '<a href="' . esc_url( afoideli_url( $pk_crumb['path'] ) ) . '">' . esc_html( $pk_crumb['label'] ) . '</a>'; ?></li>
@@ -120,7 +122,7 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 			</div>
 		</div>
 		<div class="pk-below">
-<?php if ( array() !== $pk['rooms'] ) : ?>
+<?php if ( $pk_again ) : ?>
 			<a class="pk-all" href="#gallery"><?php echo $pk_icon( 'grid' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( sprintf( $pk_l['all_images'], count( $pk['rooms'] ) ) ); ?></a>
 <?php endif; ?>
 			<div class="pk-caption"><?php
@@ -155,6 +157,9 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 	$pk_large = count( $pk_r['slabs'] ) > AFOIDELI_PICKER_LONG;
 	?>
 			<p class="pk-heading"><b><?php echo esc_html( $pk_l['colour'] ); ?></b> <span class="pk-tone"><?php echo esc_html( $pk_r['grouped'] ? $pk_c['base'] : $pk_c['name'] ); ?></span></p>
+	<?php if ( $pk['mixes'] ) : ?>
+			<p class="pk-mix"><?php echo esc_html( $pk_c['about'] ); ?></p>
+	<?php endif; ?>
 	<?php if ( $pk_large ) : ?>
 			<label class="pk-find" hidden><span class="ad-sr"><?php echo esc_html( $pk_l['find'] ); ?></span><input type="search" placeholder="<?php echo esc_attr( $pk_l['find'] ); ?>" autocomplete="off" spellcheck="false"></label>
 			<p class="pk-nomatch" role="status" hidden><?php echo esc_html( $pk_l['no_match'] ); ?></p>
@@ -165,7 +170,7 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 		$pk_state = 'unavailable' === $pk_slab['status'] ? $pk_l['unavailable'] : ( 'unknown' === $pk_slab['status'] ? $pk_l['on_request'] : '' );
 		$pk_label = $pk_slab['name'] . ( '' !== $pk_state ? ' · ' . $pk_state : '' );
 		?>
-				<a<?php echo 'unavailable' === $pk_slab['status'] ? ' aria-disabled="true"' : ' href="?col=' . esc_attr( rawurlencode( (string) $pk_slab['first'] ) ) . '"'; ?> class="pk-swatch" data-tone="<?php echo esc_attr( (string) $pk_slab['value'] ); ?>" data-label="<?php echo esc_attr( $pk_slab['name'] ); ?>" title="<?php echo esc_attr( $pk_label ); ?>"<?php echo $pk_on( (string) $pk_slab['value'] === (string) $pk_c['tone'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><span class="pk-round"><?php echo '' !== $pk_slab['swatch'] ? '<img src="' . esc_url( afoideli_picker_small( $pk_slab['swatch'] ) ) . '" alt="" width="69" height="69" loading="lazy" decoding="async">' : ''; ?></span><span class="pk-name"><?php echo esc_html( $pk_label ); ?></span></a>
+				<a<?php echo 'unavailable' === $pk_slab['status'] ? ' aria-disabled="true"' : ' href="?col=' . esc_attr( rawurlencode( (string) $pk_slab['first'] ) ) . '"'; ?> class="pk-swatch" data-tone="<?php echo esc_attr( (string) $pk_slab['value'] ); ?>" data-label="<?php echo esc_attr( $pk_slab['name'] ); ?>"<?php echo $pk['mixes'] ? ' data-note="' . esc_attr( $pk_r['colours'][ $pk_slab['first'] ]['note'] ) . '"' : ''; ?> title="<?php echo esc_attr( $pk_label ); ?>"<?php echo $pk_on( (string) $pk_slab['value'] === (string) $pk_c['tone'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><span class="pk-round"><?php echo '' !== $pk_slab['swatch'] ? '<img src="' . esc_url( afoideli_picker_small( $pk_slab['swatch'] ) ) . '" alt="" width="69" height="69" loading="lazy" decoding="async">' : ''; ?></span><span class="pk-name"><?php echo esc_html( $pk_label ); ?></span></a>
 	<?php endforeach; ?>
 			</div>
 	<?php
@@ -183,7 +188,7 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 			);
 		}
 		?>
-				<a<?php echo 'unavailable' === $pk_one['status'] ? ' aria-disabled="true"' : ' href="?col=' . esc_attr( rawurlencode( (string) $pk_id ) ) . '"'; ?> data-col="<?php echo esc_attr( (string) $pk_id ); ?>" data-tone="<?php echo esc_attr( (string) $pk_one['tone'] ); ?>" data-words="<?php echo esc_attr( $pk_one['alt'] ); ?>"<?php echo $pk_pic( array( 'url' => $pk_one['swatch'], 'width' => 0, 'alt' => $pk_one['alt'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?><?php echo array() !== $pk_own ? ' data-own="' . esc_attr( (string) wp_json_encode( $pk_own, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ) . '"' : ''; ?><?php echo $pk_on( (string) $pk_id === (string) $pk_c['id'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo $pk_one['tone'] !== $pk_c['tone'] ? ' hidden' : ''; ?>><?php echo esc_html( $pk_r['grouped'] ? $pk_one['texture'] : $pk_one['name'] ); ?></a>
+				<a<?php echo 'unavailable' === $pk_one['status'] ? ' aria-disabled="true"' : ' href="?col=' . esc_attr( rawurlencode( (string) $pk_id ) ) . '"'; ?> data-col="<?php echo esc_attr( (string) $pk_id ); ?>" data-tone="<?php echo esc_attr( (string) $pk_one['tone'] ); ?>" data-words="<?php echo esc_attr( $pk_one['alt'] ); ?>"<?php echo $pk['mixes'] ? ' data-about="' . esc_attr( $pk_one['about'] ) . '"' : ''; ?><?php echo $pk_pic( array( 'url' => $pk_one['swatch'], 'width' => 0, 'alt' => $pk_one['alt'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?><?php echo array() !== $pk_own ? ' data-own="' . esc_attr( (string) wp_json_encode( $pk_own, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ) . '"' : ''; ?><?php echo $pk_on( (string) $pk_id === (string) $pk_c['id'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo $pk_one['tone'] !== $pk_c['tone'] ? ' hidden' : ''; ?>><?php echo esc_html( $pk_r['grouped'] ? $pk_one['texture'] : $pk_one['name'] ); ?></a>
 	<?php endforeach; ?>
 			</div>
 	<?php
@@ -228,6 +233,7 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 				</div>
 			</details>
 <?php endif; ?>
+<?php if ( ! $pk['mixes'] || array() !== $pk['papers']['asks'] ) : ?>
 			<details class="pk-fold" id="files"><summary id="documents"><?php echo esc_html( $pk_l['files'] ); ?><?php echo $pk_icon( 'plus' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
 				<div class="pk-files">
 <?php foreach ( array( 'catalogue', 'technical' ) as $pk_slot ) : ?>
@@ -235,17 +241,21 @@ $pk_doc    = $pk['papers']['files']['catalogue']['url'] ?? '';
 					<a href="<?php echo esc_url( $pk['papers']['files'][ $pk_slot ]['url'] ); ?>" target="_blank" rel="noopener"><?php echo $pk_icon( 'file' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $pk['papers']['files'][ $pk_slot ]['label'] ); ?><small><?php echo esc_html( implode( ' · ', array_filter( array( $pk['papers']['files'][ $pk_slot ]['type'], $pk['papers']['files'][ $pk_slot ]['version'] ), 'strlen' ) ) ); ?></small></a>
 	<?php endif; ?>
 <?php endforeach; ?>
-					<a class="pk-askfiles" href="#enquiry" aria-haspopup="dialog"><span><?php echo esc_html( isset( $pk['papers']['files']['catalogue'], $pk['papers']['files']['technical'] ) ? $pk_l['ask_files'] : ( 'en' === $pk_lang ? 'Request a catalogue, technical data or certificates' : 'Ζητήστε κατάλογο, τεχνικά στοιχεία ή πιστοποιήσεις' ) ); ?></span></a>
+					<a class="pk-askfiles" href="#enquiry" aria-haspopup="dialog"><span><?php echo esc_html( $pk['mixes'] || isset( $pk['papers']['files']['catalogue'], $pk['papers']['files']['technical'] ) ? $pk_l['ask_files'] : ( 'en' === $pk_lang ? 'Request a catalogue, technical data or certificates' : 'Ζητήστε κατάλογο, τεχνικά στοιχεία ή πιστοποιήσεις' ) ); ?></span></a>
 				</div>
 			</details>
+<?php endif; ?>
 		</div>
 		<div class="pk-actions"><a class="pk-solid pk-request" href="#enquiry"><?php echo esc_html( null !== $pk['design'] ? ( 'piece' === $pk['design']['type'] ? $pk_l['ask_piece'] : ( $pk['design']['sample'] ? $pk_l['sample'] : $pk_l['ask'] ) ) : ( 'samples' === $pk['request'] ? $pk_l['sample'] : $pk_l['ask'] ) ); ?></a><button type="button" class="tc-save pk-save" aria-pressed="false" aria-label="<?php echo esc_attr( $pk_l['save'] ); ?>" hidden><svg class="ad-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v13M3.5 10h13"></path></svg></button></div>
 		<div class="pk-board" hidden></div>
+<?php if ( '' !== $pk['compare'] ) : ?>
+		<a class="pk-compare" href="<?php echo esc_url( afoideli_url( $pk['compare'] . $pk['colour']['id'] . '#browse' ) ); ?>"><?php echo esc_html( $pk_l['compare'] ); ?></a>
+<?php endif; ?>
 		<p class="ad-sr pk-said" role="status" aria-live="polite" aria-atomic="true"></p>
 	</div>
 </section>
 <?php if ( array() !== $pk['rooms'] ) : ?>
-<section class="pk-rooms" id="gallery" aria-labelledby="gallery-title">
+<section class="pk-rooms" id="gallery" aria-labelledby="gallery-title"<?php echo $pk_again ? '' : ' hidden'; ?>>
 	<div class="pk-roomtop"><h2 id="gallery-title"><?php echo esc_html( $pk_l['rooms'] ); ?></h2><?php echo $pk_many ? $pk_steps( 'pk-slide', true ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></div>
 	<div class="pk-rail<?php echo count( $pk['rooms'] ) < 3 ? ' pk-rail--few' : ''; ?>">
 	<?php foreach ( $pk['rooms'] as $pk_i => $pk_photo ) : ?>

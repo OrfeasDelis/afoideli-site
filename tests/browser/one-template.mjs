@@ -39,24 +39,23 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
 
 // A category without products leads to its colours, each opening its collection on that colour.
 {
-  const page = await open("/categories/natural-materials/natural-terrazzo/");
+  const page = await open("/categories/natural-materials/natural-terrazzo/?view=colours");
   // With script a colour opens a close view first (D-224, catalogue-category.mjs); its address is its place on the collection.
   await page.goto(await page.locator(".cm-shades .cs-shade", { hasText: "MAVEL" }).getAttribute("href"));
   await page.waitForURL(/\/collections\/euval-matheria\/\?col=mavel/);
-  assert.equal(await text(page, "#tone-title"), "MAVEL");
-  assert.match(await text(page, ".tc-about"), /^82\.60/);
-  assert.equal(await page.locator(".invalid-link").isVisible(), false);
+  assert.equal(await text(page, ".pk-tone"), "MAVEL");
+  assert.match(await text(page, ".pk-mix"), /^82\.60/);
+  assert.equal(await page.locator(".pk-invalid").isVisible(), false);
   // Another colour: the picture, its words and the address follow; the request names it.
-  await page.locator(".tc-slab", { hasText: "NUREK" }).click();
-  assert.equal(await text(page, "#tone-title"), "NUREK");
+  await page.locator('.pk-swatch[data-label="NUREK"]').click();
+  assert.equal(await text(page, ".pk-tone"), "NUREK");
   assert.match(page.url(), /\?col=nurek/);
-  assert.match(await page.locator(".tc-sample img").getAttribute("src"), /nurek/i);
+  await page.waitForFunction(() => /nurek/i.test(document.querySelector(".pk-img:last-child").src));
   // «Add to board» places that colour, a visual reference.
-  await page.locator(".board-open").click();
-  await page.locator('.board-pair [data-board="0"]').click();
+  await page.locator(".pk-board .mb-add").click();
+  await page.locator(".mb-add-boards button").first().click();
   assert.match(await page.evaluate(() => localStorage.getItem("afoideli:moodboards:1")), /"euval-matheria\|c:nurek"/);
-  await page.locator(".board-dialog .tc-close").click();
-  await page.locator(".tc-order a").click();
+  await page.locator(".pk-request").click();
   await attached(page, "/collections/euval-matheria?col=nurek");
   await page.close();
 }

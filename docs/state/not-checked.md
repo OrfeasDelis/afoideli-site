@@ -138,7 +138,7 @@ Say these plainly to the owner. None of them has run.
 Safari, Firefox, a real phone, a finger's swipe, a screen reader, a real back/forward cache restore (Back was tested as a rebuilt page), a file slot with a file on
 the site (no record has one), Polylang Pro. A visitor who attached a special piece can still change the form's type to samples by hand.
 
-## Terrazzo (D-224)
+## Terrazzo (D-224, D-226)
 
 Safari, Firefox, a real phone, a screen reader, Polylang Pro, the production stage with approved records, the pictures
 on a real page from the live store, an automated accessibility scan, a child page with more than 96 colours.

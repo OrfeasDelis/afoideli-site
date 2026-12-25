@@ -33,6 +33,9 @@ const AFOIDELI_TC_CATEGORIES = array( 'tiles', 'natural-materials', 'parquet', '
 /** The categories whose colours are mixes known by a name and a code (D-224): each a choice, with a picture or without, among those beside it. */
 const AFOIDELI_TC_BY_MIX = array( 'natural-materials' );
 
+/** The categories whose collections open on the picker, one photograph beside every choice (inc/tile-picker.php; D-221, D-226). */
+const AFOIDELI_TC_PICKED = array( 'tiles', 'natural-materials' );
+
 /**
  * The family's interface words, from the specification's "Labels" table. Content never comes from here.
  *
@@ -188,8 +191,8 @@ function afoideli_tc_words( $labels, $record, $lang ) {
 		$labels = array_merge(
 			$labels,
 			$english
-				? array( 'samples' => 'Request a sample', 'specs' => 'Technical characteristics', 'prev_mix' => 'Previous', 'next_mix' => 'Next', 'compare' => 'Compare' )
-				: array( 'samples' => 'Ζητήστε δείγμα', 'prev_mix' => 'Προηγούμενο', 'next_mix' => 'Επόμενο', 'compare' => 'Σύγκριση' )
+				? array( 'samples' => 'Request a sample', 'compare' => 'Compare with another colour' )
+				: array( 'samples' => 'Ζητήστε δείγμα', 'compare' => 'Σύγκριση με άλλο χρώμα' )
 		);
 	}
 	if ( 'parquet' === $record['category'] ) {
@@ -301,19 +304,19 @@ afoideli_family_register(
  * @return array|null
  */
 function afoideli_tc_page( $hit, $request ) {
-	// Tiles have their picker, with a view, a sheet and a script of its own (D-221, inc/tile-picker.php).
-	$tiles = 'tiles' === $hit['record']['category'];
+	// Tiles and natural materials have the picker, with a view, a sheet and a script of its own (D-221, D-226, inc/tile-picker.php).
+	$picked = in_array( $hit['record']['category'], AFOIDELI_TC_PICKED, true );
 	return afoideli_family_page(
-		$tiles ? AFOIDELI_PICKER_FAMILY : AFOIDELI_TC_FAMILY,
+		$picked ? AFOIDELI_PICKER_FAMILY : AFOIDELI_TC_FAMILY,
 		$request,
-		static function ( $lang, $frame ) use ( $hit, $tiles ) {
+		static function ( $lang, $frame ) use ( $hit, $picked ) {
 			$query = afoideli_tc_query();
 			$model = afoideli_tc_model( $hit['record'], $lang, $hit['langs'], $query );
-			if ( $tiles ) {
+			if ( $picked ) {
 				$model = afoideli_picker_model( $model, array_merge( $query, afoideli_picker_query() ) );
 			}
 			return array(
-				'main'    => $tiles ? afoideli_family_view( 'tile-picker', array( 'afoideli_picker' => $model ) ) : afoideli_family_view( 'tile-collection', array( 'afoideli_tc' => $model ) ),
+				'main'    => $picked ? afoideli_family_view( 'tile-picker', array( 'afoideli_picker' => $model ) ) : afoideli_family_view( 'tile-collection', array( 'afoideli_tc' => $model ) ),
 				'head'    => afoideli_tc_head( $model, $frame ),
 				'islands' => (object) $model['islands'],
 				'query'   => implode( '&', array_filter( array( $model['selection_query'], '' !== ( $model['uses']['chosen'] ?? '' ) ? 'use=' . $model['uses']['chosen'] : '' ), 'strlen' ) ),
@@ -375,7 +378,7 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 	);
 
 	$model['range'] = afoideli_tc_range( $record, $lang, $model['gallery'], $query );
-	$model['beside'] = afoideli_tc_beside( $record, $model['range'], $prefix );
+	$model['compare'] = afoideli_tc_compare( $record, $model['range'], $prefix );
 	$model['facts'] = afoideli_tc_facts( $record, $lang, null !== $model['range'] && array() !== $model['range']['tables'] );
 	$model['tiles'] = $tiles;
 	// Elsewhere than tiles: the record's own short facts, the names of finishes whose maker gives no sample, and the
@@ -623,6 +626,8 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 		$by_id[ $colour['id'] ] = array(
 			'id'       => $colour['id'],
 			'name'     => afoideli_tc_colour_name( $colour, $lang ),
+			'note'     => afoideli_family_text( $colour['note'] ?? '', $lang ),
+			'desc'     => afoideli_family_text( $colour['desc'] ?? '', $lang ),
 			// The maker's code and Afoi Deli's few words on it, where the record holds them.
 			'about'    => implode( ' · ', array_filter( array( afoideli_family_text( $colour['note'] ?? '', $lang ), afoideli_family_text( $colour['desc'] ?? '', $lang ) ), 'strlen' ) ),
 			'swatch'   => afoideli_family_media( $colour['swatch'] ?? null ),
@@ -786,28 +791,18 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 }
 
 /**
- * The mixes beside the chosen one, going round the collection, and the way to compare it (D-224): only for the categories of
- * AFOIDELI_TC_BY_MIX, and only where there is another.
+ * The way to compare a natural material's chosen colour with another (D-224), where the collection has another.
  *
  * @param array      $record The record.
  * @param array|null $range  afoideli_tc_range().
  * @param string     $prefix "" or "/en".
- * @return array|null { prev, next: colour ids, compare: a site path }
+ * @return string A site path that ends in the first colour's key, "&a=" for the page to complete; or "".
  */
-function afoideli_tc_beside( $record, $range, $prefix ) {
-	if ( null === $range || ! in_array( $record['category'], AFOIDELI_TC_BY_MIX, true ) ) {
-		return null;
+function afoideli_tc_compare( $record, $range, $prefix ) {
+	if ( null === $range || ! in_array( $record['category'], AFOIDELI_TC_BY_MIX, true ) || count( array_filter( $range['colours'], static fn( $colour ) => 'unavailable' !== $colour['status'] ) ) < 2 ) {
+		return '';
 	}
-	$ids = array_map( 'strval', array_keys( array_filter( $range['colours'], static fn( $colour ) => 'unavailable' !== $colour['status'] ) ) );
-	$at  = array_search( (string) $range['chosen']['id'], $ids, true );
-	if ( false === $at || count( $ids ) < 2 ) {
-		return null;
-	}
-	return array(
-		'prev'    => $ids[ ( $at + count( $ids ) - 1 ) % count( $ids ) ],
-		'next'    => $ids[ ( $at + 1 ) % count( $ids ) ],
-		'compare' => $prefix . '/categories/' . $record['category'] . ( is_string( $record['sub'] ?? null ) && '' !== $record['sub'] ? '/' . $record['sub'] : '' ) . '?view=compare&of=' . $record['id'] . '&a=' . $range['chosen']['id'] . '#browse',
-	);
+	return $prefix . '/categories/' . $record['category'] . ( is_string( $record['sub'] ?? null ) && '' !== $record['sub'] ? '/' . $record['sub'] : '' ) . '?view=compare&of=' . $record['id'] . '&a=';
 }
 
 /**
@@ -1411,14 +1406,14 @@ function afoideli_tc_enquiry_resolve( $greek, $query, $english ) {
 				'label' => $name( array( $title, afoideli_family_text( $file['label'] ?? '', 'el' ) . $type ) ),
 			);
 		}
-		if ( 'tiles' !== $record['category'] ) {
+		if ( ! in_array( $record['category'], AFOIDELI_TC_PICKED, true ) ) {
 			return false;
 		}
 	}
 
-	// A tile collection answers for its picker too (D-221): any article by its code alone, and paperwork by its name.
+	// A collection with the picker answers for it too (D-221): any article by its code alone, and paperwork by its name.
 	ksort( $asked, SORT_STRING );
-	$found = 'tiles' === $record['category'] ? afoideli_picker_resolve( $record, $asked, $range, $english ) : null;
+	$found = in_array( $record['category'], AFOIDELI_TC_PICKED, true ) ? afoideli_picker_resolve( $record, $asked, $range, $english ) : null;
 	return null === $found ? false : array(
 		'key'   => $canon( $found['query'] ),
 		'label' => $name( array_merge( array( $title ), $found['parts'] ) ),

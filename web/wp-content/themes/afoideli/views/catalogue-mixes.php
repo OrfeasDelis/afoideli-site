@@ -1,8 +1,8 @@
 <?php
 /**
  * What natural materials show under their opener (docs/design/pages/CATALOGUE_CATEGORY.md, "D-224"), included by
- * views/catalogue-surface.php and printed from the model of inc/catalogue-mixes.php: the materials with a card for each
- * collection; a material's colours by collection, with the close view's empty frame; or two mixes side by side. Complete without
+ * views/catalogue-surface.php and printed from the model of inc/catalogue-mixes.php: a card for each material; a material's
+ * collections on the tiles' cards; its colours by collection, with the close view's empty frame; or two mixes side by side (D-226). Complete without
  * script: a card, a colour, a collection and a view are links, the two selects a GET form, the table a native disclosure.
  *
  * Expects $afoideli_cs, the model, and the closures of catalogue-surface.php that print an address and an icon.
@@ -34,9 +34,13 @@ $afoideli_cm_views = static function ( $views, $in = true ) use ( $afoideli_cs_u
 	}
 	return '' === $html ? '' : '<nav class="cm-views' . ( $in ? ' cm-views--in' : '' ) . '" aria-label="' . esc_attr( $afoideli_cm_l['view'] ) . '">' . $html . '</nav>';
 };
-$afoideli_cm_both = array(
-	array( $afoideli_cm_child ? $afoideli_cm_l['colours'] : $afoideli_cm_l['collections'], $afoideli_cs['path'] . '#browse', 'compare' !== $afoideli_cs['view'] ),
-	array( $afoideli_cm_l['compare'], afoideli_catviews_at( $afoideli_cs['path'], array( 'view' => 'compare' ) ), 'compare' === $afoideli_cs['view'] ),
+$afoideli_cm_wide = $afoideli_cm_child && count( $afoideli_cs['collections'] ) > 1;
+$afoideli_cm_both = array_filter(
+	array(
+		$afoideli_cm_wide || ! $afoideli_cm_child ? array( $afoideli_cm_l['collections'], $afoideli_cs['path'] . '#browse', 'collections' === $afoideli_cs['view'] ) : null,
+		$afoideli_cm_child ? array( $afoideli_cm_l['colours'], $afoideli_cm_wide ? afoideli_catviews_at( $afoideli_cs['path'], array( 'view' => 'colours' ) ) : $afoideli_cs['path'] . '#browse', '' === $afoideli_cs['view'] ) : null,
+		array( $afoideli_cm_l['compare'], afoideli_catviews_at( $afoideli_cs['path'], array( 'view' => 'compare' ) ), 'compare' === $afoideli_cs['view'] ),
+	)
 );
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- the closures escape what they print; the icons are fixed markup.
 ?>
@@ -90,6 +94,8 @@ $afoideli_cm_both = array(
 	<?php endif; ?>
 		<a class="cm-ask" href="<?php echo $afoideli_cs_url( $afoideli_cm_c['samples'] ); ?>"><?php echo esc_html( $afoideli_cm_l['samples'] ) . $afoideli_cs_go; ?></a>
 	</div>
+<?php elseif ( 'collections' === $afoideli_cs['view'] ) : ?>
+	<div class="td-grid cm-collections"><?php afoideli_tiles_print_cards( $afoideli_cs['cards'], afoideli_tiles_labels( $afoideli_cs['lang'] ), true ); ?></div>
 <?php elseif ( $afoideli_cm_child ) : ?>
 	<?php if ( array() !== $afoideli_cs['series'] ) : ?>
 	<nav class="cm-series" aria-label="<?php echo esc_attr( $afoideli_cm_l['collections'] ); ?>"><?php foreach ( $afoideli_cs['series'] as list( $afoideli_cm_text, $afoideli_cm_path, $afoideli_cm_on, $afoideli_cm_n ) ) : ?><a data-in href="<?php echo $afoideli_cs_url( $afoideli_cm_path ); ?>"<?php echo $afoideli_cm_on ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $afoideli_cm_text ); ?> <small><?php echo (int) $afoideli_cm_n; ?></small></a><?php endforeach; ?></nav>
@@ -109,23 +115,16 @@ $afoideli_cm_both = array(
 	</section>
 	<?php endforeach; ?>
 <?php else : ?>
-	<?php foreach ( $afoideli_cs['materials'] as $afoideli_cm_material ) : ?>
-	<div class="cm-material">
-		<div class="cm-head"><div><h2><?php echo '' !== $afoideli_cm_material['path'] ? '<a href="' . $afoideli_cs_url( $afoideli_cm_material['path'] ) . '">' . esc_html( $afoideli_cm_material['name'] ) . $afoideli_cs_go . '</a>' : esc_html( $afoideli_cm_material['name'] ); ?></h2>
-			<?php echo $afoideli_cm_about( $afoideli_cm_material['makers'], $afoideli_cm_material['counts'] ); ?></div>
-			<?php echo $afoideli_cm_views( $afoideli_cm_material['links'], false ); ?></div>
-		<div class="cm-cards">
-		<?php foreach ( $afoideli_cm_material['cards'] as $afoideli_cm_card ) : ?>
-			<a class="cm-card" data-id="<?php echo esc_attr( $afoideli_cm_card['id'] ); ?>" href="<?php echo $afoideli_cs_url( $afoideli_cm_card['path'] ); ?>"><span class="cm-strip<?php echo array() === $afoideli_cm_card['strip'] ? ' cm-none' : ''; ?>"><?php
-			foreach ( $afoideli_cm_card['strip'] as $afoideli_cm_url ) {
-				echo '<img src="' . esc_url( $afoideli_cm_url ) . '"' . afoideli_family_srcset_attrs( $afoideli_cm_url, 0, '(max-width: 760px) 41vw, (max-width: 1050px) 31vw, 21vw' ) . ' alt="" loading="lazy" decoding="async">';
-			}
-			echo array() === $afoideli_cm_card['strip'] ? $afoideli_cm_none : '';
-			?></span><h3><?php echo esc_html( $afoideli_cm_card['name'] ) . $afoideli_cs_go; ?></h3><?php echo '' !== $afoideli_cm_card['line'] ? '<small>' . esc_html( $afoideli_cm_card['line'] ) . '</small>' : ''; ?></a>
+	<?php if ( array() !== $afoideli_cs['materials'] ) : ?>
+	<div class="cm-materials">
+		<?php foreach ( $afoideli_cs['materials'] as $afoideli_cm_material ) : ?>
+		<a class="cu-card<?php echo null === $afoideli_cm_material['picture'] ? '' : ' cu-card--photo'; ?>" data-id="<?php echo esc_attr( $afoideli_cm_material['id'] ); ?>" href="<?php echo $afoideli_cs_url( $afoideli_cm_material['path'] ); ?>"><?php echo null === $afoideli_cm_material['picture'] ? '' : $afoideli_cs_img( $afoideli_cm_material['picture'], '100vw', false ); ?><h2><?php echo esc_html( $afoideli_cm_material['name'] ); ?></h2><span><?php echo esc_html( $afoideli_cm_material['line'] ) . $afoideli_cs_go; ?></span></a>
 		<?php endforeach; ?>
-		</div>
 	</div>
-	<?php endforeach; ?>
+	<?php endif; ?>
+	<?php if ( array() !== $afoideli_cs['loose'] ) : ?>
+	<div class="td-grid cm-collections"><?php afoideli_tiles_print_cards( $afoideli_cs['loose'], afoideli_tiles_labels( $afoideli_cs['lang'] ) ); ?></div>
+	<?php endif; ?>
 <?php endif; ?>
 </section>
 <p class="ad-sr" role="status" id="cm-status" data-pending="<?php echo esc_attr( $afoideli_cm_l['pending'] ); ?>"></p>

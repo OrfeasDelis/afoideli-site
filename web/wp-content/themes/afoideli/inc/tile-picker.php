@@ -1,7 +1,8 @@
 <?php
 /**
  * The tile collection's page: one picker (D-221; docs/design/pages/TILE_COLLECTION.md, "Tiles: one picker"). Drawn for
- * every collection of inc/tile-collection.php whose model says `tiles`; the other nine categories keep that file's page.
+ * every collection of the categories AFOIDELI_TC_PICKED names: tiles and, since D-226, natural materials, whose colour is a choice by itself. The
+ * other categories keep the page of inc/tile-collection.php.
  *
  * This file turns the collection's record and its decors' records into choices: tiles, decors and special pieces, each a
  * row the maker prints, never one put together from separate lists. views/tile-picker.php prints them as links, and
@@ -37,10 +38,11 @@ afoideli_family_register( AFOIDELI_PICKER_FAMILY, array( 'keep' => '#range' ) );
 /**
  * The page's own words; the rest are afoideli_tc_labels().
  *
- * @param string $lang "el" or "en".
+ * @param string $lang  "el" or "en".
+ * @param bool   $mixes Whether the page is a natural material's (D-226): a colour, not a tile, and two papers.
  * @return array<string, string>
  */
-function afoideli_picker_labels( $lang ) {
+function afoideli_picker_labels( $lang, $mixes = false ) {
 	$el = array(
 		'choices'     => 'Επιλογές της συλλογής',
 		'kind'        => 'Είδος',
@@ -137,6 +139,10 @@ function afoideli_picker_labels( $lang ) {
 		'invalid'     => 'We couldn’t find the linked choice. The original selection is shown.',
 		'changed'     => 'New selection: %s',
 	);
+	if ( $mixes ) {
+		$el = array_merge( $el, array( 'mode_tile' => 'Χρώμα', 'files' => 'Τεχνικά έγγραφα', 'ask_files' => 'Ζητήστε τεχνικό φυλλάδιο ή προδιαγραφή' ) );
+		$en = array_merge( $en, array( 'mode_tile' => 'Colour', 'files' => 'Technical documents', 'ask_files' => 'Request a data sheet or the specification' ) );
+	}
 	return 'en' === $lang ? $en : $el;
 }
 
@@ -626,6 +632,12 @@ function afoideli_picker_articles( $range, $record, $lang ) {
  * @return array{files: array, asks: array}
  */
 function afoideli_picker_papers( $record, $lang ) {
+	if ( in_array( $record['category'] ?? null, AFOIDELI_TC_BY_MIX, true ) ) {
+		return array(
+			'files' => array(),
+			'asks'  => afoideli_picker_mix_papers( $record, $lang ),
+		);
+	}
 	$at    = 'en' === $lang ? 1 : 0;
 	$slots = array();
 	$rest  = array();
@@ -668,6 +680,29 @@ function afoideli_picker_papers( $record, $lang ) {
 	);
 }
 
+/**
+ * The paperwork of a natural material (D-226), two at most: the data sheet of the colour chosen, once for all the sheets of the
+ * record, which has one for each colour; and the maker's specification, the first document that is neither a sheet nor a catalogue.
+ *
+ * @param array  $record The collection's record.
+ * @param string $lang   "el" or "en".
+ * @return array<string, string> The key in `?doc=` → its words.
+ */
+function afoideli_picker_mix_papers( $record, $lang ) {
+	$codes = array_filter( array_map( static fn( $colour ) => afoideli_family_text( $colour['note'] ?? '', 'en' ), (array) ( $record['colours'] ?? array() ) ), 'strlen' );
+	$sheet = array();
+	$other = array();
+	foreach ( array_filter( (array) ( $record['downloads'] ?? array() ), 'is_array' ) as $file ) {
+		$label = afoideli_family_text( $file['label'] ?? '', 'en' );
+		if ( array() !== array_intersect( explode( ' ', $label ), $codes ) ) {
+			$sheet = array( 'technical' => 'en' === $lang ? 'Technical data sheet of the colour' : 'Τεχνικό φυλλάδιο του χρώματος' );
+		} elseif ( array() === $other && ! preg_match( '/\bcatalogue\b/i', $label ) ) {
+			$other = array( afoideli_family_file_key( $file ) => afoideli_family_text( $file['label'] ?? '', $lang ) );
+		}
+	}
+	return $sheet + $other;
+}
+
 // ------------------------------------------------------------------------------------------------- the page
 
 /**
@@ -695,7 +730,12 @@ function afoideli_picker_model( $model, $asked ) {
 	$lang   = $model['lang'];
 	$record = $model['record'];
 	$range  = $model['range'];
-	$labels = array_merge( $model['labels'], afoideli_picker_labels( $lang ) );
+	$mixes  = in_array( $record['category'], AFOIDELI_TC_BY_MIX, true );
+	$labels = array_merge( $model['labels'], afoideli_picker_labels( $lang, $mixes ) );
+	// A natural material's colour is asked for by its code too: «92.02 GV25».
+	foreach ( $mixes && null !== $range ? $range['colours'] : array() as $id => $one ) {
+		$range['colours'][ $id ]['alt'] = trim( $one['note'] . ' ' . $one['name'] );
+	}
 
 	$articles = afoideli_picker_articles( $range, $record, $lang );
 	$decors   = afoideli_picker_decors( $model['products'], $range, $lang, $labels );
@@ -778,6 +818,18 @@ function afoideli_picker_model( $model, $asked ) {
 	$colour = null === $range ? null : $range['colours'][ null !== $base ? $base['colour'] : (string) $range['chosen']['id'] ];
 
 	$rooms = afoideli_picker_rooms( $model['gallery'], $codes );
+	// Its photograph's caption names the colour shown.
+	foreach ( $mixes ? $rooms : array() as $index => $photo ) {
+		if ( array() === $photo['rows'] && '' !== $photo['caption'] ) {
+			$rooms[ $index ]['rows']    = array(
+				array(
+					'text' => $photo['caption'],
+					'code' => '',
+				),
+			);
+			$rooms[ $index ]['caption'] = '';
+		}
+	}
 	$tile  = array(
 		'url'    => '',
 		'width'  => 0,
@@ -820,6 +872,8 @@ function afoideli_picker_model( $model, $asked ) {
 		$model,
 		array(
 			'labels'          => $labels,
+			'range'           => $range,
+			'mixes'           => $mixes,
 			'articles'        => $articles,
 			'decors'          => $decors,
 			'pieces'          => $pieces,
@@ -884,10 +938,11 @@ function afoideli_picker_rooms( $gallery, $codes ) {
 function afoideli_picker_resolve( $record, $asked, $range, $english ) {
 	$keys = array_keys( $asked );
 	if ( array( 'doc' ) === $keys ) {
-		$paper = AFOIDELI_PICKER_PAPERS[ $asked['doc'] ] ?? null;
+		$mixes = in_array( $record['category'] ?? null, AFOIDELI_TC_BY_MIX, true );
+		$paper = $mixes ? ( afoideli_picker_mix_papers( $record, 'el' )[ $asked['doc'] ] ?? null ) : ( AFOIDELI_PICKER_PAPERS[ $asked['doc'] ][0] ?? null );
 		return null === $paper ? null : array(
 			'query' => array( 'doc' => $asked['doc'] ),
-			'parts' => array( $paper[0] ),
+			'parts' => array( $paper ),
 		);
 	}
 	if ( array( 'col' ) === $keys ) {
