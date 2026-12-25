@@ -199,6 +199,14 @@ The `editorial` page type's budgets. The frame adds no query to a page that has 
 | `tests/content/home-navigation.test.ts` | `navigation.json`'s `home`, its pictures under `public/` and its words in the messages |
 | `tests/content/theme-pictures.test.ts` | The opener's widths and `assets/pictures.json` are what `scripts/theme-pictures.mjs` writes |
 
+## The fourteen (D-223)
+
+This holds over the rows above where they differ. The categories `frame.menu.groups` and `frame.menu.featured` name are printed in the
+menu and as the home's cards whether they hold something in the language or not, at their own address; one that holds nothing says
+«Κατόπιν ζήτησης» under its name. There is no «More categories» on the home while every category has a card; the menu's fold is left for a category
+no part names. `frame.allSubs` names the categories whose sub-categories are all listed (wellness). A card without a picture is its name on
+paper. Contact and the email name a category, and a use as «Wellness · Σάουνες», by the taxonomy's own words.
+
 ## Changing this lock
 
 Only by the owner's decision, recorded in `docs/DECISIONS.md`. Then change this document and the files, and run

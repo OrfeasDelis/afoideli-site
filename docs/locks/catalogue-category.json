@@ -2,17 +2,22 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 5,
+  "version": 6,
   "lockedOn": "2026-12-22",
-  "decision": "D-217",
+  "decision": "D-223",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
   "records": null,
   "layout": {
     "files": [
       "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php",
       "web/wp-content/themes/afoideli/inc/catalogue-category.php",
+      "web/wp-content/themes/afoideli/inc/catalogue-views.php",
       "web/wp-content/themes/afoideli/inc/browse.php",
       "web/wp-content/themes/afoideli/views/catalogue-category.php",
+      "web/wp-content/themes/afoideli/views/catalogue-surface.php",
+      "web/wp-content/themes/afoideli/views/catalogue-uses.php",
+      "web/wp-content/themes/afoideli/views/use-cards.php",
+      "web/wp-content/themes/afoideli/views/category-enquiry.php",
       "web/wp-content/themes/afoideli/views/catalogue-card.php",
       "web/wp-content/themes/afoideli/assets/css/catalogue-category.css",
       "web/wp-content/themes/afoideli/assets/js/catalogue-category.js"
@@ -33,16 +38,21 @@
       "the colours of its collections, at most 24 each, where it has at most three products",
       "the filters as links, one line for each group with at least two choices",
       "the first 24 products and a plain link to the next",
-      "the makers and the showroom invitation"
+      "the makers and the showroom invitation",
+      "on a material: the opening photograph, one view with its choices, the neighbouring categories",
+      "on wellness: its four uses, then its models; on a use: its collections, then its models"
     ],
     "onDemand": [
       "the products of a filter",
-      "the next 24 products"
+      "the next 24 products",
+      "another view, choice or search of a material",
+      "the opener's other photographs"
     ],
     "tests": [
       "tests/php/catalogue-category.test.php",
       "tests/wp/suites/catalogue-category.mjs",
-      "tests/browser/one-template.mjs"
+      "tests/browser/one-template.mjs",
+      "tests/browser/catalogue-category.mjs"
     ]
   },
   "listing": {
@@ -67,7 +77,13 @@
         "colours[].name",
         "colours[].note",
         "colours[].swatch",
-        "colours[].status"
+        "colours[].status",
+        "colours[].desc",
+        "technical",
+        "formats",
+        "formatLegend",
+        "grades",
+        "keyFacts"
       ],
       "product": [
         "id",
@@ -79,20 +95,27 @@
         "type",
         "order",
         "imageMode",
-        "media.card"
+        "media.card",
+        "subs",
+        "gallery"
       ]
     }
   },
   "pins": {
-    "docs/locks/catalogue-category.md": "3c7db795f060d5109dbe4f6b5d9b51d6b55eaa685d6d14485e90886c8d725941",
-    "docs/design/pages/CATALOGUE_CATEGORY.md": "d6c0af4ed40b3e4d3230b7bdef56f95c62060abe4ca681d18b21e9f05f6612b9",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "003f4b910fef1ce4448f5e546d097171ea418b93eb464614a7e867526dcd6606",
-    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "bfe6c64a4bcd8baf0517c0af61a00462aa5e631b618295a91728649a988e819e",
+    "docs/locks/catalogue-category.md": "f60fe2e449ef00bf82ae523198e578e345075bbfc5dcfe678abb1c60a5b10378",
+    "docs/design/pages/CATALOGUE_CATEGORY.md": "b1004ab74cf599848d7612da23559f7248f3ea174686207150bc6ba7da3f3dfb",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "7f69e98e5a4a8150b32fd7e43e212e18f0ed21611a8a5e7b46ce1de1c6a81043",
+    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "7df29c9c94eba2d31f2c309095684f1d8fa72ee80bbd4e8669e5aa5b2c929808",
+    "web/wp-content/themes/afoideli/inc/catalogue-views.php": "f68cac0ecf691c83e27beaf2d9613b30ec83e96b322141c943486fdcc442e3cc",
     "web/wp-content/themes/afoideli/inc/browse.php": "f649915ae941f7f6272c11b3d9cfa64ed56004dc2dcde345c20920f0d1a4027e",
     "web/wp-content/themes/afoideli/views/catalogue-category.php": "c1ab6bb903527c46efe6b61cd690b8307f1827e4d09cce5fcf88ff74a14b51e8",
+    "web/wp-content/themes/afoideli/views/catalogue-surface.php": "55a7a3ba7cebfb178d35d00228a85d2c32c173f122cacfb9f9d2e4348282e11b",
+    "web/wp-content/themes/afoideli/views/catalogue-uses.php": "a02ae84b21281e7cec97636e92f52801bac5bf9eee3a5018ad40d3b443e67522",
+    "web/wp-content/themes/afoideli/views/use-cards.php": "602516741e91f68105e384b023989f45315b4b7f56eee67a49e3617924ee3b69",
+    "web/wp-content/themes/afoideli/views/category-enquiry.php": "8a30ccb81671b0bd59566c3da8e2d54f1f521f448a38170bb38f57e9b0f782ed",
     "web/wp-content/themes/afoideli/views/catalogue-card.php": "8b72b9fc78873adf6f1a5cd8a3c85fee09fd13bb27d5954a97191babfd2b940a",
-    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "3d8514790de2c9f18d39bf127858db89fd2eb31d7cc899cf32b0544a87b2b896",
-    "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "a5a3b04afda28d9001cb50735da8b8e21332daf8470f0e57bf75de740f871c86"
+    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "a5413f0b8fa890ebfd711d78b60d3d5b7d67b75e09667825c496eba582a9ebc2",
+    "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "1b0c8694f08cb5eb1c6990cce9be0ba193f2691acd4a8815cfc4c3bdfda1a783"
   },
   "history": [
     {
@@ -124,6 +147,12 @@
       "date": "2026-12-22",
       "decision": "D-217",
       "note": "Colours under their collection, collections under their supplier"
+    },
+    {
+      "version": 6,
+      "date": "2026-12-25",
+      "decision": "D-223",
+      "note": "Fourteen primary categories, three materials that open like the tiles, wellness by use, and a category on request (D-223)."
     }
   ]
 }

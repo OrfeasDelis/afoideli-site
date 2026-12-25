@@ -6,6 +6,9 @@ import { readFileSync, readdirSync } from "node:fs";
 const count = (html, pattern) => (html.match(pattern) || []).length;
 const section = (html, id) => (html.match(new RegExp(`<section[^>]*\\bid="${id}"[\\s\\S]*?</section>`)) || [""])[0];
 const cards = (html) => [...html.matchAll(/<article class="td-card[^"]*" data-id="([^"]+)"/g)].map((match) => match[1]);
+// The categories that open on a photograph and go straight to a choice, and the one that opens on its uses (D-223).
+const SURFACES = ["natural-materials", "parquet", "wall-panels"];
+const ids = (html, name) => [...html.matchAll(new RegExp(`<a class="${name}"[^>]*data-id="([^"]+)"`, "g"))].map((match) => match[1]);
 const NOISE = /<b>(?:Warning|Notice|Fatal error|Deprecated)<\/b>/;
 const CATEGORIES = ["natural-materials", "parquet", "shading", "accessories", "wall-panels", "radiators", "wellness", "mirrors", "kitchens"];
 
@@ -17,7 +20,7 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   const parent = Object.fromEntries(collections.map((record) => [record.id, record.category]));
 
   // ---------------------------------------------------------------------------------------- every category
-  for (const category of CATEGORIES) {
+  for (const category of CATEGORIES.filter((id) => !SURFACES.includes(id) && id !== "wellness")) {
     const sets = collections.filter((record) => record.category === category);
     const own = products.filter((record) => (record.category || parent[record.collection]) === category);
     for (const lang of ["el", "en"]) {
@@ -38,6 +41,88 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
     const metric = lastMetric(`/categories/${category}/`);
     check(`/categories/${category}/: no whole record is read, ${metric?.queries} queries`, metric !== null && metric.record_queries <= types.list.record_queries && metric.queries <= types.list.queries, JSON.stringify(metric));
   }
+  // ---------------------------------------------------------------------------------------- the surfaces (D-223)
+  for (const lang of ["el", "en"]) {
+    const root = lang === "en" ? "/en" : "";
+    for (const category of SURFACES) {
+      const path = `${root}/categories/${category}/`;
+      const { status, html } = await get(path);
+      check(`${path}: one h1 over an opening photograph, under the transparent header`, status === 200 && !NOISE.test(html) && count(html, /<h1\b/g) === 1 && /<section class="tl-opener"/.test(html) && html.includes("header--over"));
+      const metric = lastMetric(`/categories/${category}/`);
+      check(`${path}: no whole record is read, ${metric?.queries} queries`, metric !== null && metric.record_queries <= types.list.record_queries && metric.queries <= types.list.queries, JSON.stringify(metric));
+    }
+    const stones = await get(`${root}/categories/natural-materials/`);
+    const koren = read("collections/euval-matheria.json");
+    check(`${root}: each terrazzo colour is one link to itself`, koren.colours.every((colour) => stones.html.split(`?col=${colour.id}#range"`).length === 2) && count(stones.html, /class="cs-shade"/g) === koren.colours.length);
+    const head = koren.technical.columns.map((column) => (typeof column === "string" ? column : column[lang]));
+    const text = (value) => (typeof value === "string" ? value : value[lang]);
+    let wrong = 0;
+    for (const [i, one] of koren.colours.entries()) for (const two of koren.colours.slice(i + 1)) {
+      if ((i + koren.colours.indexOf(two)) % 4) continue; // A quarter of the pairs here; the mapping's own test holds them all.
+      const { html } = await get(`${root}/categories/natural-materials/?view=compare&a=${one.id}&b=${two.id}`);
+      const rows = [...html.matchAll(/<tr><th scope="row">[\s\S]*?<\/tr>/g)].map((row) => [...row[0].matchAll(/<td[^>]*>([^<]*)<\/td>/g)].map((cell) => cell[1].replace(/&amp;/g, "&")));
+      const col = (colour) => head.indexOf(`${colour.note.en} ${colour.name}`);
+      if (JSON.stringify(rows) !== JSON.stringify(koren.technical.rows.map((row) => [text(row.values[0]), text(row.values[col(one)]), text(row.values[col(two)])]))) wrong++;
+    }
+    check(`${root}: two mixes stand side by side with their own values, the requirement first`, wrong === 0, `${wrong} pairs differ`);
+    check(`${root}: the same mix twice is two mixes`, /<option value="koren" selected>[\s\S]*<option value="takai" selected>/.test((await get(`${root}/categories/natural-materials/?view=compare&a=koren&b=koren`)).html));
+
+    const floor = read("collections/original-parquet-impregnati.json");
+    const listed = new Set();
+    let sizes = 0;
+    const forms = (await get(`${root}/categories/parquet/?view=formats`)).html;
+    for (const [, size] of (/<select name="size">([\s\S]*?)<\/select>/.exec(forms)?.[1] ?? "").matchAll(/value="([^"]+)"/g)) {
+      sizes++;
+      for (const grade of floor.grades) {
+        const { html } = await get(`${root}/categories/parquet/?view=formats&size=${size}&grade=${grade.id}`);
+        for (const [, code] of html.matchAll(/\?cod=([^#"]+)#range/g)) listed.add(decodeURIComponent(code));
+      }
+    }
+    const printed = Object.values(floor.formats).flat().flatMap((row) => Object.values(row.codes).filter(Boolean));
+    check(`${root}: the formats show every code of the maker, and no other (${printed.length})`, sizes === 7 && listed.size === new Set(printed).size && printed.every((code) => listed.has(code)), `${sizes} formats, ${listed.size} codes`);
+
+    const panels = await get(`${root}/categories/wall-panels/`);
+    const sets = collections.filter((record) => record.category === "wall-panels");
+    check(`${root}: each panel collection is one card`, JSON.stringify(ids(panels.html, "cs-relief").sort()) === JSON.stringify(sets.map((record) => record.id).sort()));
+    const own = products.filter((record) => (record.category || parent[record.collection]) === "wall-panels");
+    let page = await get(`${root}/categories/wall-panels/?view=designs`);
+    const seen = ids(page.html, "cs-design");
+    check(`${root}: the designs come 24 at a time`, seen.length === 24);
+    for (let next; (next = /class="td-page"><a href="([^"]+)"/.exec(page.html)?.[1]); ) {
+      page = await get(new URL(next.replace(/&(?:amp|#038);/g, "&")).pathname);
+      seen.push(...ids(page.html, "cs-design"));
+    }
+    check(`${root}: every design once by plain links (${own.length})`, seen.length === own.length && new Set(seen).size === own.length, `${seen.length}`);
+    for (const set of sets) {
+      const { html } = await get(`${root}/categories/wall-panels/?set=${encodeURIComponent(set.name)}`);
+      const n = own.filter((record) => record.collection === set.id).length;
+      check(`${root}: ${set.name} has its ${n} designs`, ids(html, "cs-design").length === Math.min(24, n) && new RegExp(`role="status">\\d+ \\S+ ${n} `).test(html));
+    }
+    const exact = await get(`${root}/categories/wall-panels/?view=designs&set=Arch&q=${encodeURIComponent("S6P10 SP")}`);
+    check(`${root}: S6P10 SP in Arch is one design, and the canonical is the category's`, ids(exact.html, "cs-design").join() === "4design-arch-s6p10-sp" && new RegExp(`<link rel="canonical" href="[^"?]*${root}/categories/wall-panels/"`).test(exact.html));
+    check(`${root}: a name no design has says so, with a way out`, /cs-found" role="status">(?:Δεν βρέθηκε|No designs)/.test((await get(`${root}/categories/wall-panels/?view=designs&q=zzzz`)).html));
+
+    // -------------------------------------------------------------------------------------- wellness and its uses
+    const well = await get(`${root}/categories/wellness/`);
+    const uses = (html) => [...html.matchAll(/<a class="cu-card[^"]*" data-use="([^"]+)" href="([^"]+)"/g)].map((match) => [match[1], new URL(match[2]).pathname.replace(/\/$/, "")]);
+    const four = ["hammams", "saunas", "outdoor-spa", "hydromassage-bathtubs"].map((id) => [id, `${root}/categories/wellness/${id}`]);
+    check(`${root}: wellness opens on its four uses, before its models`, JSON.stringify(uses(well.html)) === JSON.stringify(four) && well.html.indexOf("cu-grid") < well.html.indexOf('id="products"') && cards(section(well.html, "products")).length === 4);
+    for (const [use, models] of [["hammams", ["h", "sh", "spa"]], ["saunas", ["s", "sh", "spa"]]]) {
+      const { status, html } = await get(`${root}/categories/wellness/${use}/`);
+      check(`${root}: ${use}: the collection first, then its models, then the other three uses`, status === 200 && count(html, /<h1\b/g) === 1 && ids(html, "cu-set").join() === "effe-yoku" && html.includes(`?use=${use}#products"`) &&
+        html.indexOf('id="collections"') < html.indexOf('id="products"') && JSON.stringify(cards(section(html, "products"))) === JSON.stringify(models.map((id) => `effe-yoku-${id}`)) && uses(html).length === 3 && !uses(html).some(([id]) => id === use));
+      const set = await get(`${root}/collections/effe-yoku/?use=${use}`);
+      const open = [...section(set.html, "products").matchAll(/<article [^>]*data-uses="([^"]*)"( hidden)?/g)];
+      check(`${root}: Yoku opens on its ${use}, without script, at its one canonical address`, open.length === 4 && open.every(([, held, hidden]) => held.split(" ").includes(use) === !hidden) && new RegExp(`<link rel="canonical" href="[^"?]*${root}/collections/effe-yoku/"`).test(set.html));
+    }
+    for (const use of ["outdoor-spa", "hydromassage-bathtubs"]) {
+      const { status, html } = await get(`${root}/categories/wellness/${use}/`);
+      check(`${root}: ${use}, which holds nothing, asks about itself, lists nothing and is kept from search engines`, status === 200 && html.includes(`category=wellness/${use}#enquiry`) && !/<article /.test(html.slice(html.indexOf("<main"), html.indexOf("</main>"))) && !html.includes("ItemList") && /noindex/.test(html) && uses(html).length === 3);
+    }
+    check(`${root}: a use the taxonomy does not hold is Not found`, (await get(`${root}/categories/wellness/nothing/`)).status === 404);
+  }
+  check("an unknown use is ignored", !/data-uses="[^"]*" hidden/.test((await get("/collections/effe-yoku/?use=nothing")).html));
+
   check("a sub-category that a collection names has its page", (await get("/categories/natural-materials/natural-terrazzo/")).status === 200);
   check("a later page past the end is Not found", (await get("/categories/wall-panels/products/page/9/")).status === 404);
 
@@ -105,7 +190,7 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   check("the collections of two suppliers import", / 0 failed/.test(importAll().out));
   for (const lang of ["", "/en"]) {
     const html = section((await get(`${lang}/categories/natural-materials/`)).html, "colours");
-    const groups = html.split('<div class="cc-tone">').slice(1).map((part) => ({ brand: /\/brands\/([a-z0-9-]+)/.exec(part)?.[1], set: /\/collections\/([a-z0-9-]+)/.exec(part)?.[1], n: count(part, /<article /g), every: /class="cc-every"[^>]*>[^<]*\((\d+)\)/.exec(part)?.[1] }));
+    const groups = html.split('<div class="cc-tone">').slice(1).map((part) => ({ brand: /\/brands\/([a-z0-9-]+)/.exec(part)?.[1], set: /\/collections\/([a-z0-9-]+)/.exec(part)?.[1], n: count(part, /class="cs-shade"/g), every: /class="cc-every"[^>]*>[^<]*\((\d+)\)/.exec(part)?.[1] }));
     const of = Object.fromEntries(groups.map((group) => [group.set, group]));
     check(`${lang}/categories/natural-materials/: colours stand under their collection, collections under their supplier`,
       groups.length === 3 && new Set(groups.map((group) => group.brand).filter((brand, i, list) => brand !== list[i - 1])).size === groups.filter((group, i) => group.brand !== groups[i - 1]?.brand).length &&

@@ -56,6 +56,9 @@ None is decided in his words, and each stays his to change: by a new decision, t
   while a picture loads its frame shows its ground, never the tile chosen before; the saved list carries the picture
   the page shows; the preview also imports Sant'Agostino Lunaris.
 
+
+Since D-223 the page also shows the uses of a collection's models (`?use=`) and opens an article by its code alone (`?cod=`); see the specification's note.
+
 ## 1. What to collect
 
 For every later tile collection. A collector reads this before opening a maker's site. The data file lists the paths:

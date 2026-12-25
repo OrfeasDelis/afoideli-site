@@ -1,5 +1,9 @@
 # The frame
 
+
+**D-223, over what follows:** a category a part of the menu names keeps its place when it holds nothing in the language, with «Κατόπιν ζήτησης» under
+its name and its own address. Wellness lists its four uses in its fold.
+
 ## The finish and the motion (D-214)
 
 One layer over every page, loaded after the families' sheets: `inc/finish.php` holds the list of its parts,

@@ -809,6 +809,11 @@
         begin(null);
         continue;
       }
+      // The server names the category it knows (inc/enquiry/site.php, D-223).
+      if (AFD.config.category && typeof AFD.config.category === "object") {
+        begin(AFD.config.category);
+        continue;
+      }
       // Contact's address names a category: its label in the page's language is the pack's (data/enquiry.json). Until it
       // is read, the form waits.
       form.addEventListener("submit", hold);

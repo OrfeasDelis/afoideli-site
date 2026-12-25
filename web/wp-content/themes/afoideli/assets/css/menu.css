@@ -1057,3 +1057,7 @@ dialog.fm::backdrop { background: rgb(22 18 14 / 48%); }
   .fx-nav { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 0; }
   .ad-page .fx-map-links .footer-col a { min-height: var(--size-touch); }
 }
+
+/* A category that keeps its place while it holds nothing yet says so under its name (D-223). */
+.fm .fm-cat:has(small) { flex-wrap: wrap; align-content: center; gap: 0 10px; }
+.fm-cat small { font-size: 13px; letter-spacing: 0; color: var(--muted-on-reference); }

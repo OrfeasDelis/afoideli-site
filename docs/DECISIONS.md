@@ -9,6 +9,35 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-223 · 2026-12-25 · Fourteen primary categories, three materials that open like the tiles, and wellness by use
+
+**Decided by the owner** with the merge of the design (#144) and his build brief of 25 December 2026: "extend the Tiles experience to
+Natural materials, Parquet and Wooden wall panels. Include Bathroom furniture and Sunbreaks as primary cards alongside Bathroom
+accessories, Mirrors and Shower panels & enclosures. Make the four Wellness subcategories large, fully clickable cards." Merging the
+pull request approves the build. It extends D-221's opener to three categories, and replaces D-216 and D-217 for the look of those
+three and of wellness, D-131's «More categories» and D-211's «Κατόπιν ζήτησης» fold for the fourteen. D-217's grouping holds.
+
+1. **Fourteen categories, one prominence.** The menu's parts and the home's cards name the same fourteen. `frame.menu.featured` is the
+   home's order; the last two stand in the middle. A category these name is **always there**: with nothing published in a language it
+   keeps its place and its address, says «Κατόπιν ζήτησης», and the address answers with a question about exactly it, kept from search engines
+   (`inc/catalogue-views.php`). When the first record is published the same address is the listing, with no code changed.
+2. **Names.** «Ξύλινα πάνελ τοίχου», «Αξεσουάρ μπάνιου» and «Καμπίνες & πάνελ ντους». The ids and addresses stay.
+3. **Natural materials, parquet, wall panels** open on a photograph and go straight to a choice: colours, or two side by side; boards, or
+   an exact format and grade with its code; reliefs or rooms, or every design with a search. Every view is an address the server answers.
+4. **Two mixes are joined by the name in the column's heading,** never by its place. A colour without a column of its own is not compared.
+5. **Wellness opens on four uses.** They are sub-categories of the taxonomy, and a model names those it serves in `subs` (the field of
+   D-100): Yoku S saunas, H hammams, SH and Spa both, by the maker's own type. A use lists its collections, then its models. The collection
+   opens on that use at `?use=<id>`, one canonical address.
+6. **A code by itself opens its article** (`?cod=<code>`) where one article alone has it.
+
+**Decided by the build, for the owner:**
+
+- The cards of the home keep the look they had, the name on the photograph; the proposal's screens show it under.
+- The line's heading is the record's own word, «Φυσικό terrazzo» and «Δρυς», where the proposal wrote «Terrazzo δαπέδου» and «Φυσική δρυς».
+- Outdoor spa and hydromassage bathtubs do not link to the current afoideli.gr: after launch those links would lead the site to itself.
+- The three photographs of Bark, Deco laser and Quadra that show a surface, not a room, are marked `view: "detail"`.
+- A floor's grade that a format does not come in is struck through on the collection's page, and a change made for the visitor is said.
+
 ## D-222 · 2026-12-24 · Sanitary ware: rooms first, one toolbar, and a product page that follows its record
 
 **Decided by the owner**, in the session, with a build request and a working reference (`Afoi-Deli-Sanitary-Reference.zip`, 24 December

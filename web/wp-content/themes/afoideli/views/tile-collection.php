@@ -457,10 +457,11 @@ if ( null !== $afoideli_tc_r ) :
 <?php
 if ( array() !== $afoideli_tc_m['products'] ) :
 	$afoideli_tc_total = count( $afoideli_tc_m['products'] );
-	$afoideli_tc_cards = static function ( $products ) use ( $afoideli_tc_l, $afoideli_tc_icons, $afoideli_tc_sizes ) {
+	$afoideli_tc_uses  = $afoideli_tc_m['uses'] ?? null;
+	$afoideli_tc_cards = static function ( $products ) use ( $afoideli_tc_uses, $afoideli_tc_l, $afoideli_tc_icons, $afoideli_tc_sizes ) {
 		foreach ( $products as $product ) {
 			?>
-			<article class="ad-card ad-card--model">
+			<article class="ad-card ad-card--model"<?php echo null === $afoideli_tc_uses ? '' : ' data-uses="' . esc_attr( implode( ' ', $product['uses'] ?? array() ) ) . '"' . ( '' !== $afoideli_tc_uses['chosen'] && ! in_array( $afoideli_tc_uses['chosen'], $product['uses'] ?? array(), true ) ? ' hidden' : '' ); ?>>
 			<?php if ( '' !== $product['image']['url'] ) : ?>
 				<div class="ad-card__media"><div class="ad-media ad-media--1x1<?php echo $product['contain'] ? ' ad-media--contain' : ''; ?>"><img alt="<?php echo esc_attr( $product['image']['alt'] ); ?>" loading="lazy"<?php echo $product['image']['width'] > 0 ? ' width="' . esc_attr( (string) $product['image']['width'] ) . '" height="' . esc_attr( (string) $product['image']['height'] ) . '"' : ''; ?> decoding="async" src="<?php echo esc_url( $product['image']['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $product['image']['url'], $product['image']['width'], $afoideli_tc_sizes['card'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>></div>
 					<button type="button" class="ad-savebtn site-savebtn" aria-pressed="false" aria-label="<?php echo esc_attr( $afoideli_tc_l['save'] . ': ' . $product['name'] ); ?>" data-afd="SaveToggle" data-afd-i="<?php echo esc_attr( (string) $product['save'] ); ?>"><?php echo $afoideli_tc_icons['plus']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button></div>
@@ -480,6 +481,12 @@ if ( array() !== $afoideli_tc_m['products'] ) :
 	<div class="tc-head">
 		<h2 class="type-h2" id="products-title"><?php echo esc_html( $afoideli_tc_l['products'] ); ?></h2>
 	</div>
+	<?php if ( null !== $afoideli_tc_uses ) : ?>
+	<nav class="tc-uses" aria-label="<?php echo esc_attr( $afoideli_tc_l['products'] ); ?>">
+		<?php foreach ( array( '' => 'en' === $afoideli_tc_lang ? 'All' : 'Όλα' ) + $afoideli_tc_uses['all'] as $afoideli_tc_use => $afoideli_tc_name ) : ?><a data-use="<?php echo esc_attr( $afoideli_tc_use ); ?>" href="<?php echo esc_url( afoideli_url( $afoideli_tc_m['path'] . ( '' !== $afoideli_tc_use ? '?use=' . rawurlencode( $afoideli_tc_use ) : '' ) . '#products' ) ); ?>"<?php echo $afoideli_tc_use === $afoideli_tc_uses['chosen'] ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $afoideli_tc_name ); ?></a><?php endforeach; ?>
+
+	</nav>
+	<?php endif; ?>
 	<div class="fb-collection-grid">
 	<?php $afoideli_tc_cards( array_slice( $afoideli_tc_m['products'], 0, 8 ) ); ?>
 	</div>

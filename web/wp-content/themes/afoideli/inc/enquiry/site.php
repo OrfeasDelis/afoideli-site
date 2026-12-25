@@ -33,9 +33,39 @@ function afoideli_enquiry_site() {
 		|| ! is_array( $data['showrooms'] ?? null ) || ! is_array( $data['categories']['el'] ?? null ) ) {
 		return null;
 	}
+	// The categories by the names the site shows now, and the sub-categories that have an enquiry of their own (D-223).
+	if ( function_exists( 'afoideli_frame_prepared' ) ) {
+		foreach ( array( 'el', 'en' ) as $lang ) {
+			foreach ( (array) ( afoideli_frame_prepared( $lang )['categories'] ?? array() ) as $category ) {
+				$data['categories'][ $lang ][ (string) $category['id'] ] = (string) $category['label'];
+				foreach ( (array) ( $category['subs'] ?? array() ) as $sub ) {
+					$data['categories'][ $lang ][ $category['id'] . '/' . $sub['id'] ] = $category['label'] . ' · ' . $sub['label'];
+				}
+			}
+		}
+	}
 	$site = $data;
 	return $site;
 }
+
+/**
+ * The category Contact's address names (`?category=`), with the name the site gives it now, for the form's script: the
+ * pack's file knows neither a renamed category nor a sub-category (D-223).
+ *
+ * @param array      $config The scripts' config.
+ * @param array|null $record The record printed.
+ * @return array
+ */
+function afoideli_enquiry_category_config( $config, $record ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- compared with the site's own ids, never printed as given.
+	$asked = is_array( $record ) && '/contact' === ( $record['key'] ?? '' ) && isset( $_GET['category'] ) && is_string( $_GET['category'] ) ? sanitize_text_field( wp_unslash( $_GET['category'] ) ) : '';
+	$label = '' === $asked ? null : ( afoideli_enquiry_site()['categories'][ afoideli_lang() ][ $asked ] ?? null );
+	if ( is_string( $label ) ) {
+		$config['category'] = array( $asked => $label );
+	}
+	return $config;
+}
+add_filter( 'afoideli_config', 'afoideli_enquiry_category_config', 10, 2 );
 
 /**
  * One of the two files of the lookup's answers, loaded with include (opcache keeps the array compiled).

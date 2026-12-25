@@ -1,5 +1,9 @@
 # Collection page
 
+
+**D-223:** a collection whose models serve two uses or more shows them as links over the models (`?use=<id>`, one canonical address). `?cod=<code>` alone
+opens the article where one alone has it. On a floor, a grade the format does not come in is disabled, and an automatic change is said.
+
 ## Tiles: one picker (D-221)
 
 **This section holds over every section below for collections with `category: tiles`.** The other nine categories are drawn as before, by the
