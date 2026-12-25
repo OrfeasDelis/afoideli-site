@@ -4,14 +4,57 @@ One page for every category without a listing of its own (D-216). The owner's wo
 sunbreaks and accessories need to share the same layout as tiles … i want to emphasize in the collections and product
 browsability … user experience editorial yet straightforward. All should share a similar template if not the entirely same."
 
+## D-224: natural materials, by collection and by colour
+
+**This section holds over every section below for natural materials** (`AFOIDELI_LCAT_BY_MIX`), from the design of #146.
+
+| Page | Shows, in order | Address of a view |
+| --- | --- | --- |
+| `/categories/natural-materials/` | Opener: the picture the menu shows for the category (`frame.menu.pictures`), linked to the colour its caption names. Each sub-category that holds something: H2, its name, to its page; its maker(s); «n συλλογές · n χρώματα»; «Όλα τα χρώματα», «Σύγκριση»; one card for each collection | `?view=compare…`: the comparison in place of the cards |
+| `…/natural-terrazzo/` | Trail; H1 the sub-category; maker(s), counts; «Χρώματα», «Σύγκριση»; the line of collections, «Όλες» first, sticky; H2 each collection, its `lead`, its colours | `?of=<collection>`: that collection alone, whole. `?in=<collection>&col=<colour>`: the close view, over whichever of the two |
+| Comparison (both pages) | Two selects, grouped by collection; two pictures, each a link to its colour, collection, words; the disclosure; «Ζητήστε τα δύο δείγματα» | `?view=compare&of=<collection>&a=<colour>&b=<colour>`, with `&with=<collection>` when `b` is of another |
+| Both, then | The category's products if any, «Δείτε επίσης», the showroom invitation | – |
+
+**Cards.** Whole card one link to the collection. The strip: `coverColours`, else the first three colours; 68/16/16, two 68/32, one whole. Three across
+from 1051 px, two below, the last row centred. A collection without colours shows its picture. **Colours.** Two across, three from 761 px, four
+from 1051 px; two colours stay side by side, wide. Up to `AFOIDELI_MIXES_WHOLE` (96) in all are shown whole; over that, 12 of each collection and
+«Όλα τα χρώματα (n)».
+
+**Close view.** A colour's link is its place on its collection's page (`?col=<colour>#range`), which works without script. With script it
+opens a drawer: code and name, maker and collection, picture, previous and next in the collection, words, «Ζητήστε δείγμα», «Σύγκριση». The drawer
+is one entry of the history; close and Back return to the same place, focus and collection.
+
+**Which two.** Each side is `(collection, colour)`. Without `of`, a colour is looked for in every collection, first where both are together. What the page does not
+hold falls to the first mix, or the one after the other side's; the same mix twice too.
+
+**Which rows** (`afoideli_lcat_pair_rows()`). Columns are joined to colours by printed code and name.
+One collection: every row, a missing value «–». Two: a row stays when both tables have one row, and one only, of that property (its English label) and that
+printed standard, and both values are a plain measured number in the same unit. `≥ 5`, `R9 - R10`, `A1fl` and a row without a standard are not. No row
+left: no disclosure; the line «Δεν υπάρχουν κοινές μετρήσεις» and a link to the form.
+
+**Samples and questions.** `/contact?type=samples&items=<collection>.<colour>[,<collection>.<colour>]#enquiry`. The server names what the records hold and drops the
+rest; the form lists the names and sends the addresses; the server resolves each again.
+
+| Field | | Read from |
+| --- | --- | --- |
+| Order, strip, line | New, editorial (schema 6) | `order`, `coverColours`, `lead` |
+| Colours, codes, words, picture or none | Exists | `colours[]` |
+| Property, standard, value | Exists | `technical` |
+| Unit; measured or declared | Derived | The value as printed |
+| Counts | Derived | The records published in the language |
+| Opener's colour | Derived | `media.card.caption`, «<code> <name>» |
+
+**Search engines.** Master: title «Φυσικά υλικά · Αφοί Δελή», the counts and the makers. Child: title «Terrazzo · Φυσικά υλικά · Αφοί Δελή», the maker and each
+collection with its count. `CollectionPage` with the collections as its `ItemList`. The canonical is the path; the language link keeps the view. Names, codes, words and
+the table's values are in the first HTML.
+
 ## D-223: three materials, wellness, and a category on request
 
-**This section holds over the sections below where they differ**, for natural materials, parquet, wall panels and wellness, and for
+**This section holds over the sections below where they differ**, for parquet, wall panels and wellness, and for
 any category that holds nothing yet. The other categories are as below.
 
 | Page | Shows, in order | Address of a view |
 | --- | --- | --- |
-| Natural materials (and natural terrazzo) | Opener; the line with «Χρώματα» and «Σύγκριση»; the colours, or two mixes with their words and technical rows | `?view=compare&a=<colour>&b=<colour>` |
 | Parquet | Opener; «Χρώματα» and «Διαστάσεις»; the boards whole, or those of a format and grade with their codes and footnotes | `?view=formats&size=<format>&grade=<grade>` |
 | Wall panels | Opener of up to four rooms; «Συλλογές» and «Σχέδια»; reliefs or rooms of the collections, or every design, 24 at a time | `?as=settings`; `?view=designs`, `line`, `set`, `maker`, `q` |
 | All three, then | The maker and the collection; the trail; the neighbours of its part of the menu; the showroom invitation | – |
@@ -19,7 +62,7 @@ any category that holds nothing yet. The other categories are as below.
 | A use | Trail, its name, its collections, its models, the other three uses | `/categories/wellness/<use>/` |
 | Holds nothing in the language | Trail, its approved photograph (`home.pictures`) or none, its name, the question that goes to Contact with its subject, wellness's uses | `/contact?type=info&category=<id>[/<use>]` |
 
-- Where several collections have a view, `of=<collection>` names one. Without two comparable colours, or without codes, the view is not offered.
+- Where several collections have a view, `of=<collection>` names one. Without codes, the view is not offered.
 - A room is a cleared, lying `media.hero` of 1,200 px or more with no `view`. Without one the first collection's picture opens the page.
 - H1 the category (a use: its own name); H2 the line's heading, «Δείτε επίσης»; on wellness, H2 each use, «Συλλογές», «Μοντέλα».
 - The canonical is always the path alone. The language link keeps the view, its colours, format, filters (in the other language's words) and search.

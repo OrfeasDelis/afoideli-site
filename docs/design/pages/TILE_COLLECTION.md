@@ -81,13 +81,15 @@ bathroom furniture, wellness, mirrors and radiators (`AFOIDELI_TC_CATEGORIES`). 
 | The colours | The heading is the maker's word for them (`colours[].group`: «Υαλώματα», «Υλικά»). The code and the few words of a colour (`note`, `desc`) stand under the samples. The page opens on the colour its first photograph's caption names |
 | No code printed by the maker | The colour itself is what a sample request names: `?col=<id>`. It is not saved to the list, which holds exact articles |
 | Parquet | The grades are the surfaces, «Διαλογή ξύλου»; the laying patterns are the sizes. The strip of grain is laid whole, in courses |
-| Finishes without samples | Not a palette: a fold «Φινιρίσματα (n)» lists the names |
+| Finishes without samples | Not a palette: a fold «Φινιρίσματα (n)» lists the names. In natural materials a colour is always a choice, «Εικόνα σε αναμονή» where it has no picture (D-224) |
+| Natural materials: one colour to the next (D-224) | Under the picture «Προηγούμενο» and «Επόμενο», going round the collection, links to `?col=<id>#range`; beside «Ζητήστε δείγματα» a link «Σύγκριση» to the comparison of its category page with this colour first |
+| Natural materials: the technical table (D-224) | «Τεχνικά χαρακτηριστικά» / «Technical characteristics», a `<details>` closed at first, as every category's tests; the request stands outside it |
 | Add to board | Natural materials and parquet, whose colours the Moodboards index holds |
 | Products | «Προϊόντα», from the listing tables; no record is read. One without a photograph keeps its frame |
 | Technical data and files | The short facts the opening does not already say, the tests, the packing, the files (two columns from five) |
 | Related | Every collection, tiles too: `CATALOGUE_CATEGORY.md`, "Related items" |
 
-**Not carried over from the former pages:** comparing two colours of a natural material; the slabs, which had no file; the
+**Not carried over from the former pages:** the slabs of a natural material, which had no file; the
 photograph of a sunbreak's colour in a room beside it; a radiator's bodies side by side and its table of codes, which are on
 each product's page.
 

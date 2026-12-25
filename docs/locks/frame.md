@@ -28,6 +28,8 @@ The frame shows no record of its own: nothing is collected for it.
 | The frame shows | From | When it is silent |
 | --- | --- | --- |
 | A category's label | `content/taxonomy/categories.json` | The category's id |
+| A category's fold in the menu (D-224) | Its sub-categories that hold something, from one; before, from two | No fold |
+| Contact with a colour named (D-224) | `?items=<collection>.<colour>[,…]`, at most two, named from the records (`inc/enquiry/site.php`), listed over the fields and sent as the request's choices | What the records do not hold is left out |
 | A sub-category in the menu | The taxonomy's sub-category, listed when a published collection (`sub`) or product (`subs`, else its collection's `sub`) is filed under it, for the categories of `frame.subPages` | Not listed |
 | A category's menu picture | `media.card.src` of the collection named in `frame.menu.pictures` | `core.js`'s own picture |
 | A showroom's name, address, phones | The showroom's record (`name`, `address`, `phones`), in its `order` | Not listed |

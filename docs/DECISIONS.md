@@ -9,6 +9,45 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-224 · 2026-12-25 · Terrazzo: the range by collection, two mixes from any collection, and samples of what is on the screen
+
+**Decided by the owner** with the merge of the design (#146) and his build brief of 25 December 2026: "An architect with the code 82.90
+can find KREOS, compare it beside 83.10 KOREN, open the measured characteristics and request both samples. Someone browsing by eye can
+reach the same place from five collection cards." And: "Technical characteristics start collapsed in comparison and wherever the Euval
+collection template presents that table. Keep the sample actions visible outside it. Changing a colour preserves the visitor's open or
+closed choice." Merging the pull request approves the build.
+
+It replaces D-223 for the look and the views of **natural materials** alone (its point 3 for that category, and its choice «Φυσικό terrazzo»
+for the heading), and D-217's «up to 12 colours, then all» where the whole range is short enough to show. Parquet, wall panels, wellness, the
+fourteen categories and the porcelain look «Όψη terrazzo» stay as D-223 left them.
+
+1. **The label is «Terrazzo»** in both languages. The id `natural-terrazzo` and its address stay.
+2. **The master shows collections, the child shows colours.** `/categories/natural-materials/`: the opener, then each sub-category that holds
+   something: its name (a link to its page), its maker, its counts, «Όλα τα χρώματα», «Σύγκριση», and one card for each collection. The card is
+   one link, a strip of the collection's own colours, and carries no save or sample control. `/categories/natural-materials/natural-terrazzo/`: every
+   colour under its collection, a line of collections that stays in reach, a close view.
+3. **What a card and a heading say is in the record.** `coverColours` (up to three colours, in order), `lead` (one short line), `order`.
+   Schema 6. Nothing names a supplier in a template.
+4. **A colour without a picture is a colour.** In natural materials it is listed, found, compared and asked for by its name and code, with
+   «Εικόνα σε αναμονή» in its place.
+5. **Two mixes of any two collections.** The addresses of D-223 (`view=compare`, `of`, `a`, `b`) hold; `with` names the collection of the second
+   when it is another. A side is a collection and a colour together, never the colour's id alone. The same mix twice is refused.
+6. **What two mixes may be compared by.** Of one collection: every row of its table. Of two: only a measured number of the same property, by the
+   same printed standard and in the same unit on both sides. A class, a declared threshold and a row that names no standard stay on
+   the collection's page. No row, no table: the pictures, the words and a question to the showroom. Nothing is scored or ranked.
+7. **The table is under a native disclosure, closed at first,** in the comparison and on the collection's page. A changed mix keeps it as the visitor left it.
+8. **Samples go through the one form.** Contact opens on «Δείγματα» with the one or two mixes named (`items=<collection>.<colour>,…`), and the server
+   names each from its record again when the form is sent.
+9. **Search.** A colour's name or code opens that colour on its collection; a name that several colours share offers each of them.
+
+**Decided by the build, for the owner:**
+
+- The comparison leaves out the column «Απαιτούμενη τιμή», as his design does; it is in the collection's own table.
+- The child says its counts beside its maker, where the design wrote «Ψηφίδες μαρμάρου σε λευκό τσιμέντο»: no field of the category holds that sentence.
+- The child shows the whole range up to 96 colours. A longer one shows 12 of each collection and a link to all of it.
+- The menu's fold of sub-categories now opens for a category with one, so that Terrazzo is in it.
+- Order: a record's `order` also leads its maker's page and the search results, as for every collection that has one.
+
 ## D-223 · 2026-12-25 · Fourteen primary categories, three materials that open like the tiles, and wellness by use
 
 **Decided by the owner** with the merge of the design (#144) and his build brief of 25 December 2026: "extend the Tiles experience to

@@ -51,22 +51,6 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
       const metric = lastMetric(`/categories/${category}/`);
       check(`${path}: no whole record is read, ${metric?.queries} queries`, metric !== null && metric.record_queries <= types.list.record_queries && metric.queries <= types.list.queries, JSON.stringify(metric));
     }
-    const stones = await get(`${root}/categories/natural-materials/`);
-    const koren = read("collections/euval-matheria.json");
-    check(`${root}: each terrazzo colour is one link to itself`, koren.colours.every((colour) => stones.html.split(`?col=${colour.id}#range"`).length === 2) && count(stones.html, /class="cs-shade"/g) === koren.colours.length);
-    const head = koren.technical.columns.map((column) => (typeof column === "string" ? column : column[lang]));
-    const text = (value) => (typeof value === "string" ? value : value[lang]);
-    let wrong = 0;
-    for (const [i, one] of koren.colours.entries()) for (const two of koren.colours.slice(i + 1)) {
-      if ((i + koren.colours.indexOf(two)) % 4) continue; // A quarter of the pairs here; the mapping's own test holds them all.
-      const { html } = await get(`${root}/categories/natural-materials/?view=compare&a=${one.id}&b=${two.id}`);
-      const rows = [...html.matchAll(/<tr><th scope="row">[\s\S]*?<\/tr>/g)].map((row) => [...row[0].matchAll(/<td[^>]*>([^<]*)<\/td>/g)].map((cell) => cell[1].replace(/&amp;/g, "&")));
-      const col = (colour) => head.indexOf(`${colour.note.en} ${colour.name}`);
-      if (JSON.stringify(rows) !== JSON.stringify(koren.technical.rows.map((row) => [text(row.values[0]), text(row.values[col(one)]), text(row.values[col(two)])]))) wrong++;
-    }
-    check(`${root}: two mixes stand side by side with their own values, the requirement first`, wrong === 0, `${wrong} pairs differ`);
-    check(`${root}: the same mix twice is two mixes`, /<option value="koren" selected>[\s\S]*<option value="takai" selected>/.test((await get(`${root}/categories/natural-materials/?view=compare&a=koren&b=koren`)).html));
-
     const floor = read("collections/original-parquet-impregnati.json");
     const listed = new Set();
     let sizes = 0;
@@ -123,7 +107,6 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   }
   check("an unknown use is ignored", !/data-uses="[^"]*" hidden/.test((await get("/collections/effe-yoku/?use=nothing")).html));
 
-  check("a sub-category that a collection names has its page", (await get("/categories/natural-materials/natural-terrazzo/")).status === 200);
   check("a later page past the end is Not found", (await get("/categories/wall-panels/products/page/9/")).status === 404);
 
   // ---------------------------------------------------------------------------------------- a filter, without script
@@ -140,7 +123,7 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
       const path = `${lang === "en" ? "/en" : ""}/collections/${record.slug}/`;
       const { status, html } = await get(path);
       const own = products.filter((entry) => entry.collection === record.id).length;
-      const samples = (record.colours || []).filter((colour) => colour.swatch).length;
+      const samples = record.category === "natural-materials" ? (record.colours || []).length : (record.colours || []).filter((colour) => colour.swatch).length;
       check(`${path}: the collection template, one h1, ${own} product(s), its colours, and collections to look at next`,
         status === 200 && !NOISE.test(html) && /<main[^>]*class="[^"]*\btc\b/.test(html) && count(html, /<h1\b/g) === 1 &&
         count(section(html, "products"), /<article /g) === own && count(html, /name="colour"/g) === (samples ? record.colours.length : 0) && count(html, /<section class="br"/g) === 1);
@@ -151,6 +134,11 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
 
   // ---------------------------------------------------------------------------------------- the materials' own parts
   const koren = (await get("/collections/euval-matheria/")).html;
+  check("a mix has the ones beside it, its comparison and its request in plain links, outside a closed table (D-224)",
+    /class="cm-prev"[^>]*href="[^"]*\/collections\/euval-matheria\/?\?col=nurek#range"/.test(koren) && /class="cm-next"[^>]*href="[^"]*\?col=takai#range"/.test(koren) &&
+    /class="cm-compare"[^>]*href="[^"]*natural-terrazzo\/?\?view=compare(?:&amp;|&#038;)of=euval-matheria(?:&amp;|&#038;)a=koren#browse"/.test(koren) &&
+    /<details class="tc-tests fb-rest">\s*<summary[^>]*>Τεχνικά χαρακτηριστικά<\/summary>/.test(koren) && koren.indexOf('data-request="tile"') < koren.indexOf('<details class="tc-tests'));
+  check("in English the table is «Technical characteristics»", /<summary[^>]*>Technical characteristics<\/summary>/.test((await get("/en/collections/euval-matheria/")).html));
   check("a page without codes opens on the colour its photograph names, with its code and words", /id="tone-title">KOREN</.test(koren) && /class="tc-about[^"]*">83\.10 · /.test(koren));
   const mavel = (await get("/collections/euval-matheria/?col=mavel")).html;
   check("a colour in the address opens on it, and the canonical stays", /id="tone-title">MAVEL</.test(mavel) && /<link rel="canonical" href="[^"?]*\/collections\/euval-matheria\/"/.test(mavel));
@@ -182,20 +170,8 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   check("a collection with a photograph alone answers without a range, products or documents", bare.status === 200 && !NOISE.test(bare.html) && !/id="(?:range|products|documents)"/.test(bare.html) && /id="enquiry"/.test(bare.html));
   const named = await get("/collections/zz-test-shading-bare/");
   check("a finish without a sample is a word under a fold, not a palette", named.status === 200 && !/id="range"/.test(named.html) && /<ul class="tc-namelist">\s*<li>One<\/li>/.test(named.html));
-  // Supplier, collection, colours (D-217): two of one supplier with another's between them in the order of the files.
-  const tones = (n) => Array.from({ length: n }, (_, i) => ({ ...pilot.colours[i % 9], id: `t${i}`, name: `Tone ${i}` }));
-  const suppliers = [sparse("zz-test-natural-other", "natural-materials", { name: "Aaa Prova", brand: "mutina", order: 1, colours: tones(2) }), sparse("zz-test-natural-same", "natural-materials", { name: "Zzz Prova", brand: "euval", order: 9999, colours: tones(14) })];
-  for (const record of suppliers) write(`collections/${record.id}.json`, record);
-  records.push(...suppliers);
-  check("the collections of two suppliers import", / 0 failed/.test(importAll().out));
-  for (const lang of ["", "/en"]) {
-    const html = section((await get(`${lang}/categories/natural-materials/`)).html, "colours");
-    const groups = html.split('<div class="cc-tone">').slice(1).map((part) => ({ brand: /\/brands\/([a-z0-9-]+)/.exec(part)?.[1], set: /\/collections\/([a-z0-9-]+)/.exec(part)?.[1], n: count(part, /class="cs-shade"/g), every: /class="cc-every"[^>]*>[^<]*\((\d+)\)/.exec(part)?.[1] }));
-    const of = Object.fromEntries(groups.map((group) => [group.set, group]));
-    check(`${lang}/categories/natural-materials/: colours stand under their collection, collections under their supplier`,
-      groups.length === 3 && new Set(groups.map((group) => group.brand).filter((brand, i, list) => brand !== list[i - 1])).size === groups.filter((group, i) => group.brand !== groups[i - 1]?.brand).length &&
-      of["zz-test-natural-other"]?.brand === "mutina" && of["zz-test-natural-other"].n === 2 && of["zz-test-natural-same"]?.brand === "euval" && of["zz-test-natural-same"].n === 12 && of["zz-test-natural-same"].every === "14", JSON.stringify(groups));
-  }
+  // Supplier, collection, colours (D-217), a range of several collections and what a record may lack (D-224).
+  await mixes({ check, read, write, get, wp, importAll, lastMetric, gzipSync, records, sparse, pilot, dir, join, types, readdirSync });
   for (const record of records) unlinkSync(join(dir, `collections/${record.id}.json`));
   check("and retire", wp(["afd", "retire", `--dir=${dir}`]).ok && importAll().ok);
 
@@ -204,5 +180,137 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
     const { html } = await get(path);
     const gzip = gzipSync(html).length;
     check(`${path}: ${Buffer.byteLength(html)} B, ${gzip} B gzip, within the budget`, Buffer.byteLength(html) <= types[type].html_bytes && gzip <= types[type].html_gzip_bytes);
+  }
+}
+
+/**
+ * Natural materials (D-224): the master's cards, the range by colour, two mixes of any two collections, a colour
+ * without a picture, the request of one or two, the search. Five invented collections stand beside the published ones:
+ * one longer than a card once held, one of two colours without a picture that repeats a published colour's id and whose
+ * table lists its columns the other way, one whose standard is another, one without a table, one without a colour.
+ */
+async function mixes({ check, read, write, get, wp, importAll, lastMetric, gzipSync, records, sparse, pilot, dir, join, types, readdirSync }) {
+  const tones = (n, from = 0) => Array.from({ length: n }, (_, i) => ({ ...pilot.colours[i % 9], id: `t${from + i}`, name: `Tone ${from + i}`, note: { el: `10.${10 + from + i}`, en: `10.${10 + from + i}` } }));
+  const mix = (id, name, code, extra = {}) => ({ id, name, swatch: null, status: "documented", note: { el: code, en: code }, desc: { el: `Λόγια για ${name}.`, en: `Words on ${name}.` }, ...extra });
+  const label = (i) => pilot.technical.rows[i].label;
+  const table = (columns, rows) => ({ columns, source: pilot.technical.source, rows });
+  const terrazzo = { sub: "natural-terrazzo", media: { card: { ...pilot.media.card, src: null, width: null, height: null, caption: undefined, rights: "unknown", rightsSource: undefined } } };
+  const made = [
+    sparse("zz-test-mix-long", "natural-materials", { ...terrazzo, name: "Long", brand: "euval", order: 900, colours: tones(28), coverColours: ["t5", "t0", "t27"], lead: { el: "Μια γραμμή.", en: "One line." } }),
+    sparse("zz-test-mix-pair", "natural-materials", { ...terrazzo, name: "Pair", brand: "euval", order: 901, colours: [mix("koren", "KOREN", "99.10"), mix("zzkreos", "ZZKREOS", "99.90")],
+      technical: table(["99.90 ZZKREOS", pilot.technical.columns[0], "99.10 KOREN"], [
+        { label: label(2), norm: "EN 13748-1", values: ["3,3 %", "≤ 8 %", "9,9 %"] },
+        { label: label(0), norm: "EN 13748-1", values: ["8,0 N/mm²", "≥ 5 N/mm²", "1,1 N/mm²"] },
+        { label: label(1), norm: "EN 13748-1", values: ["17,3 cm³/ 50 cm²", "≤ 30 cm³/ 50 cm²", ""] },
+        { label: label(3), norm: "DIN 51130", values: ["R9 - R10 - R11", "", "R9 - R10 - R11"] },
+        { label: label(5), norm: "", values: ["2.600 kg/m³", "", "2.600 kg/m³"] },
+      ]) }),
+    sparse("zz-test-mix-other", "natural-materials", { ...terrazzo, name: "Other", brand: "mutina", order: 902, colours: [mix("solo", "ZZSOLO", "77.10")], technical: table(["77.10 ZZSOLO"], [{ label: label(0), norm: "EN 999", values: ["8,0 N/mm²"] }]) }),
+    sparse("zz-test-mix-mute", "natural-materials", { ...terrazzo, name: "Mute", brand: "mutina", order: 903, colours: [mix("mute", "ZZMUTE", "77.20", { desc: undefined }), mix("solo", "ZZSOLO", "77.30")] }),
+  ];
+  for (const record of made) write(`collections/${record.id}.json`, record);
+  records.push(...made);
+  check("the range's records import", / 0 failed/.test(importAll().out));
+
+  const master = "/categories/natural-materials/", child = `${master}natural-terrazzo/`;
+  const amp = (href) => href.replace(/&(?:amp|#0?38);/g, "&");
+  const sets = readdirSync(join(dir, "collections")).map((file) => read(`collections/${file}`)).filter((record) => record.category === "natural-materials" && record.sub === "natural-terrazzo");
+  const order = [...sets].sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.name.localeCompare(b.name));
+  const total = sets.reduce((n, set) => n + set.colours.length, 0);
+  const main = (html) => html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+  const browse = (html) => main(html).split('id="browse"')[1]?.split('class="cs-also"')[0] ?? "";
+  const sides = (html) => [...html.matchAll(/<a class="cs-side" href="([^"]+)"/g)].map((match) => new URL(amp(match[1])).pathname.split("/").filter(Boolean).pop() + new URL(amp(match[1])).search);
+  const rowsOf = (html) => [...(/<table class="cs-table"[\s\S]*?<\/table>/.exec(html)?.[0] ?? "").matchAll(/<tr><th scope="row">([^<]*)[\s\S]*?<\/tr>/g)].map((row) => [amp(row[1]).trim(), ...[...row[0].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((cell) => cell[1].replace(/<[^>]*>/g, "").trim())]);
+
+  for (const lang of ["el", "en"]) {
+    const root = lang === "en" ? "/en" : "";
+    const word = (value) => (typeof value === "string" ? value : value?.[lang] ?? "");
+    const home = await get(root + master);
+    const cards = [...home.html.matchAll(/<a class="cm-card" data-id="([^"]+)" href="([^"]+)">([\s\S]*?)<\/a>/g)].map((match) => ({ id: match[1], href: new URL(match[2]).pathname, body: match[3] }));
+    check(`${root}${master}: one h1, Terrazzo under it, and one whole-card link for each collection, in their order, then the one no sub-category holds`,
+      home.status === 200 && !NOISE.test(home.html) && count(home.html, /<h1\b/g) === 1 && /<h2[^>]*><a href="[^"]*natural-terrazzo\/?">Terrazzo/.test(home.html) &&
+      cards.map((card) => card.id).join() === [...order.map((set) => set.id), "zz-test-natural-sparse"].join() && cards.every((card) => card.href.replace(/\/$/, "") === `${root}/collections/${card.id}`), cards.map((card) => card.id).join());
+    check(`${root}${master}: the counts are the records', and a card says its own`, home.html.includes(lang === "en" ? `${sets.length} collections` : `${sets.length} συλλογές`) && home.html.includes(lang === "en" ? `${total} colours` : `${total} χρώματα`) &&
+      cards.find((card) => card.id === "zz-test-mix-long").body.includes(lang === "en" ? "28 colours" : "28 χρώματα"));
+    const strip = (id) => [...cards.find((card) => card.id === id).body.matchAll(/<img[^>]*src="([^"]+)"|class="cm-none"/g)].map((match) => match[1] ?? null);
+    const cover = made[0].coverColours.map((id) => made[0].colours.find((colour) => colour.id === id).swatch);
+    check(`${root}${master}: the strip is the record's choice, in its order; a colour without a picture is pending, never another's`,
+      strip("zz-test-mix-long").every((src, i) => src?.endsWith(cover[i])) && strip("zz-test-mix-long").length === 3 && strip("zz-test-mix-pair").every((src) => src === null) && strip("zz-test-mix-pair").length === 2 && /Εικόνα σε αναμονή|Image pending/.test(cards.find((card) => card.id === "zz-test-mix-pair").body));
+    check(`${root}${master}: a card holds no button, no save, no sample`, !/<button|ad-savebtn|type=samples/.test(cards.map((card) => card.body).join("")));
+    check(`${root}${master}: the opener leads to the colour its picture names`, /class="tl-room"[^>]*href="[^"]*\/collections\/euval-matheria\/?\?col=koren#range"/.test(home.html) && /<span>83\.10 KOREN<\/span>/.test(home.html));
+
+    const range = await get(root + child);
+    const shades = [...range.html.matchAll(/<a class="cs-shade"[^>]*href="([^"]+)"/g)].map((match) => new URL(amp(match[1])));
+    check(`${root}${child}: H1 Terrazzo, an h2 for each collection, every colour of the range once, with its name, code and words`,
+      range.status === 200 && !NOISE.test(range.html) && /<h1[^>]*>\s*Terrazzo\s*<\/h1>/.test(range.html) && count(range.html, /<h1\b/g) === 1 && order.every((set) => new RegExp(`<h2[^>]*>(?:<a[^>]*>)?${set.name}<`).test(range.html)) &&
+      shades.length === total && new Set(shades.map(String)).size === total && order.every((set) => set.colours.every((colour) => shades.some((url) => url.pathname.replace(/\/$/, "").endsWith(`/${set.slug}`) && url.searchParams.get("col") === colour.id && url.hash === "#range") && range.html.includes(word(colour.note)))) &&
+      range.html.includes(lang === "en" ? "Words on ZZKREOS." : "Λόγια για ZZKREOS.") && range.html.includes(made[0].lead[lang]), `${shades.length} of ${total}`);
+    const alone = await get(`${root}${child}?of=zz-test-mix-pair`);
+    check(`${root}${child}?of=: that collection alone, marked in the line of collections; one the page does not hold is ignored`, count(alone.html, /class="cs-shade"/g) === 2 && /aria-current="true"[^>]*>Pair/.test(alone.html) && count((await get(`${root}${child}?of=nothing`)).html, /class="cs-shade"/g) === total);
+    const title = (html) => /<title>([^<]*)<\/title>/.exec(html)?.[1], description = (html) => /<meta name="description" content="([^"]*)"/.exec(html)?.[1];
+    check(`${root}: master and child have a title and a description of their own, and state their one address and the other language's`, title(home.html) !== title(range.html) && description(home.html) !== description(range.html) && title(range.html).startsWith("Terrazzo · ") &&
+      [[home.html, master], [range.html, child], [alone.html, child]].every(([html, path]) => new RegExp(`<link rel="canonical" href="[^"?]*${root}${path}"`).test(html) && new RegExp(`hreflang="${lang === "en" ? "el" : "en"}" href="[^"?]*${lang === "en" ? "" : "/en"}${path}"`).test(html)), `${title(home.html)} | ${title(range.html)}`);
+    const graph = JSON.parse(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/.exec(range.html.slice(range.html.indexOf("CollectionPage") - 4000 > 0 ? 0 : 0).replace(/[\s\S]*?(<script type="application\/ld\+json"[^>]*>(?:(?!<\/script>)[\s\S])*CollectionPage)/, "$1"))[1]);
+    const nodes = graph["@graph"] ?? [graph];
+    const listed = nodes.find((node) => node["@type"] === "CollectionPage")?.mainEntity;
+    check(`${root}${child}: the structured data lists the collections the page shows, and sells nothing`, listed?.numberOfItems === sets.length && listed.itemListElement.length === sets.length && !/"(?:offers|price|aggregateRating|availability)"/.test(JSON.stringify(graph)));
+
+    // Two mixes
+    const compare = async (query, path = child) => (await get(`${root}${path}?view=compare${query}`)).html;
+    const head = pilot.technical.columns.map(word);
+    let wrong = 0;
+    for (const [i, one] of pilot.colours.entries()) for (const two of pilot.colours) {
+      if (one === two || (i + pilot.colours.indexOf(two)) % 4) continue; // A quarter here; the mapping's own test holds them all.
+      const rows = rowsOf(await compare(`&of=euval-matheria&a=${one.id}&b=${two.id}`));
+      const col = (colour) => head.indexOf(`${colour.note.en} ${colour.name}`);
+      if (JSON.stringify(rows) !== JSON.stringify(pilot.technical.rows.map((row) => [word(row.label), word(row.values[col(one)]), word(row.values[col(two)])]))) wrong++;
+    }
+    check(`${root}: two mixes of one collection keep its six rows, each with its own values`, wrong === 0, `${wrong} pairs differ`);
+    const old = await compare("&a=mavel&b=takai", master);
+    check(`${root}: an address without a collection, as before D-224, still opens on its pair`, sides(old).join() === "euval-matheria?col=mavel,euval-matheria?col=takai", sides(old).join());
+    const cross = await compare("&of=zz-test-mix-pair&a=zzkreos&with=euval-matheria&b=koren");
+    check(`${root}: two mixes of two collections, in their order, by the measured rows both print under one standard and unit`, sides(cross).join() === "zz-test-mix-pair?col=zzkreos,euval-matheria?col=koren" &&
+      JSON.stringify(rowsOf(cross)) === JSON.stringify([[word(label(2)), "3,3 %", "3,7 %"], [word(label(0)), "8,0 N/mm²", "7,7 N/mm²"], [word(label(1)), "17,3 cm³/ 50 cm²", "16,3 cm³/ 50 cm²"]]), JSON.stringify(rowsOf(cross)));
+    const turned = await compare("&of=euval-matheria&a=koren&with=zz-test-mix-pair&b=zzkreos");
+    check(`${root}: turned round, the values go with their mix`, JSON.stringify(rowsOf(turned)[0]) === JSON.stringify([word(label(0)), "7,7 N/mm²", "8,0 N/mm²"]));
+    check(`${root}: one colour id in two collections is two mixes`, sides(await compare("&of=zz-test-mix-pair&a=koren&with=euval-matheria&b=koren")).join() === "zz-test-mix-pair?col=koren,euval-matheria?col=koren");
+    check(`${root}: a value one table leaves empty is not compared across, and is «–» within its own`, rowsOf(await compare("&of=zz-test-mix-pair&a=koren&with=euval-matheria&b=koren")).length === 2 && rowsOf(await compare("&of=zz-test-mix-pair&a=koren&b=zzkreos")).some((row) => /^–/.test(row[1])));
+    check(`${root}: the table is in a closed native disclosure, the selects and the request outside it`, /<details class="cm-technical">\s*<summary>[^<]*(?:Τεχνικά χαρακτηριστικά|Technical characteristics)/.test(cross) && !/<details class="cm-technical"[^>]*open/.test(cross) &&
+      !/<select|type=samples/.test(/<details class="cm-technical">[\s\S]*?<\/details>/.exec(cross)[0]) && amp(cross).includes(`${root}/contact/?type=samples&items=zz-test-mix-pair.zzkreos,euval-matheria.koren#enquiry`), (amp(cross).match(/[^"]*type=samples[^"]*/) || [])[0]);
+    for (const [what, query] of [["the same mix twice", "&of=euval-matheria&a=koren&b=koren"], ["the same mix twice, named twice", "&of=euval-matheria&a=koren&with=euval-matheria&b=koren"], ["a colour of another collection", "&of=euval-matheria&a=zzkreos&b=koren"], ["words that name nothing", "&of=x&a=%3Cb%3E&with=y&b=z"], ["nothing", ""]]) {
+      const pair = sides(await compare(query));
+      check(`${root}: ${what} is answered with two mixes that exist`, pair.length === 2 && pair[0] !== pair[1] && pair.every((side) => { const [slug, col] = side.split("?col="); return sets.find((set) => set.slug === slug)?.colours.some((colour) => colour.id === col); }), pair.join());
+    }
+    const none = await compare("&of=zz-test-mix-other&a=solo&with=euval-matheria&b=koren");
+    const mute = await compare("&of=zz-test-mix-mute&a=mute&b=solo");
+    check(`${root}: another standard, or no table, leaves no disclosure: the two mixes, and a question about both`, [none, mute].every((html) => !/<details class="cm-technical"|<table/.test(browse(html)) && sides(html).length === 2) && amp(none).includes("type=info&items=zz-test-mix-other.solo,euval-matheria.koren#enquiry"));
+    const form = await compare("&a=zz-test-mix-pair.zzkreos&b=euval-matheria.koren");
+    check(`${root}: the form sent without script names each side whole`, sides(form).join() === "zz-test-mix-pair?col=zzkreos,euval-matheria?col=koren");
+    const other = amp(/class="fh-lang"[^>]*href="([^"]+)"/.exec(cross)?.[1] ?? /href="([^"]+)"[^>]*class="fh-lang"/.exec(cross)?.[1] ?? "");
+    check(`${root}: the language link keeps the pair and its order`, new URL(other, "http://x").search === "?view=compare&of=zz-test-mix-pair&a=zzkreos&with=euval-matheria&b=koren", other);
+
+    // The request, the search
+    const contact = (await get(`${root}/contact/?type=samples&items=zz-test-mix-pair.zzkreos,euval-matheria.koren,euval-matheria.nothing,x`)).html;
+    const config = JSON.parse(/<script[^>]*id="afoideli-config"[^>]*>([\s\S]*?)<\/script>/.exec(contact)[1]);
+    check(`${root}: Contact is given the two mixes by the records' names, and nothing the records do not hold`, JSON.stringify(config.items) === JSON.stringify([
+      { href: `${root}/collections/zz-test-mix-pair?col=zzkreos`, label: "Euval Pair · 99.90 ZZKREOS" }, { href: `${root}/collections/euval-matheria?col=koren`, label: "Euval Matheria · 83.10 KOREN" }]), JSON.stringify(config.items));
+    const ask = async (q) => JSON.parse((await get(`/wp-json/afd/v1/search?${new URLSearchParams({ lang, q })}`)).html).entries.filter((entry) => entry.kind === "collection");
+    const found = await ask("99.90");
+    check(`${root}: a printed code opens that colour, never as an article`, found.length === 1 && found[0].href === `${root}/collections/zz-test-mix-pair?col=zzkreos#range` && found[0].choices?.[0].name === "99.90 ZZKREOS", JSON.stringify(found));
+    check(`${root}: a name of one colour opens it, in small letters too`, (await ask("zzkreos"))[0]?.href.endsWith("?col=zzkreos#range") && (await ask("medas"))[0]?.href === `${root}/collections/euval-matheria?col=medas#range`);
+    const twice = await ask("koren");
+    check(`${root}: a name two collections hold offers both`, twice.length === 2 && twice.every((entry) => entry.href.endsWith("?col=koren#range")));
+    check(`${root}: a name several colours of one collection share offers each, and leads to none by itself`, (await ask("tone 1")).find((entry) => entry.href.includes("mix-long"))?.href === `${root}/collections/zz-test-mix-long?col=t1#range` && (await ask("euval terrazzo")).every((entry) => !entry.href.includes("?")));
+    const results = amp((await get(`${root}/search/?q=99.90`)).html);
+    check(`${root}: the results page leads to the colour too, its picture pending`, results.includes(`${root}/collections/zz-test-mix-pair/?col=zzkreos#range`) || results.includes(`${root}/collections/zz-test-mix-pair?col=zzkreos#range`));
+
+    // A colour without a picture on its collection's page
+    const page = (await get(`${root}/collections/zz-test-mix-pair/?col=zzkreos`)).html;
+    check(`${root}: a collection whose colours have no picture still offers each: name, code, words, request`, !NOISE.test(page) && /id="tone-title">ZZKREOS</.test(page) && page.includes("99.90 · ") && count(page, /name="colour"/g) === 2 && /ad-media__msg">(?:Εικόνα σε αναμονή|Image pending)/.test(page) && /data-request="tile"/.test(page));
+  }
+  for (const path of [master, child, `${child}`]) {
+    const { html } = await get(path);
+    const metric = lastMetric(path);
+    check(`${path}: ${Buffer.byteLength(html)} B, ${gzipSync(html).length} B gzip, ${metric?.queries} queries, no record read`, Buffer.byteLength(html) <= types.list.html_bytes && gzipSync(html).length <= types.list.html_gzip_bytes && metric?.record_queries <= types.list.record_queries && metric.queries <= types.list.queries, JSON.stringify(metric));
   }
 }
