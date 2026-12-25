@@ -1,0 +1,429 @@
+{
+ "retrieved": "2026-12-25",
+ "robots": "euval.com/robots.txt (read 2026-11-21): a Yoast block «User-agent: * / Disallow:» (empty) and a sitemap line: everything is allowed, including /wp-content/uploads/. www.euval.com serves the same site. (not read again on 2026-12-25)",
+ "brand": {
+  "name": "Euval",
+  "printedName": "EUVAL® (EUVAL® terrazzo; the Italian site name «EUVAL® agglocemento»; the logo's alt «logo euval betonwerstein»)",
+  "site": "https://euval.com",
+  "legal": "Euragglo s.r.l.",
+  "vat": "03737580237",
+  "country": "Italy",
+  "address": "Via Domenico da Lugo 12 - 37023 Lugo di Grezzana - VR - Italy",
+  "about": "Through the use of the most advanced technologies we create EUVAL® terrazzo, a modern and natural material.",
+  "sourceUrl": "https://euval.com/en/collections/matheria/",
+  "printed": "Footer: «©2026 Euragglo s.r.l. - Via Domenico da Lugo 12 - 37023 Lugo di Grezzana - VR - Italy - P.IVA 03737580237»; Specification p. 2: «Producer EurAgglo s.r.l. - EUVAL® terrazzo»; catalogue: «In Verona, 1974, Pietro Nicolini and his sons came up with the concept of EUVAL® terrazzo.»"
+ },
+ "collection": {
+  "name": "Fragmenta",
+  "category": "natural-materials",
+  "familyAsOwnerWrote": "Natural materials: natural terrazzo",
+  "pageUrl": "https://euval.com/en/collections/fragmenta/",
+  "pageUrlIt": "https://euval.com/collezioni/fragmenta/",
+  "designer": null,
+  "printedName": "«Fragmenta Collection» (English heading)",
+  "intro": [
+   {
+    "lang": "en",
+    "text": "Design terrazzo surfaces:   where every fragment tells a story",
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/",
+    "role": "subtitle"
+   },
+   {
+    "lang": "en",
+    "text": "An innovative collection where EUVAL® Terrazzo redefines the boundaries of contemporary design. In Fragmenta, premium marble aggregates seamlessly blend with a natural conglomerate featuring a Ceppo-look texture, creating sophisticated surfaces that celebrate raw materiality and the expressive power of natural stone.",
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/"
+   },
+   {
+    "lang": "en",
+    "text": "Engineered specifically for the challenges of modern architecture and high-end specifications, this modern terrazzo delivers an avant-garde design language, effortlessly marrying an elite aesthetic with exceptional technical performance and a distinctly tactile identity.",
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/"
+   }
+  ],
+  "features": [
+   {
+    "lang": "en",
+    "text": "EUVAL® terrazzo comply to the quality standards of the norm EN 13748-1 e DIN 18500-1.",
+    "sourceUrl": "https://euval.com/wp-content/uploads/Specification-en.pdf#page=1",
+    "scope": "EUVAL® terrazzo"
+   },
+   {
+    "lang": "en",
+    "text": "EUVAL ® is a terrazzo produced with marble grits and white cement.",
+    "sourceUrl": "https://www.euval.com/en/technical-area/care-and-maintainance/",
+    "scope": "EUVAL® terrazzo"
+   }
+  ],
+  "colours": [
+   {
+    "name": "CEPPO 130",
+    "code": "82.70",
+    "printed": "«82.70 CEPPO 130» (collection page link and colour page heading); «82.70 CEPPO 130» (the technical sheet's heading)",
+    "subtitle": "Through the study of the material and creative procedures we designed the new 82.70 Ceppo 130,",
+    "description": "a terrazzo realized with grits of a natural agglomerate that leads the user through a unique and boundless journey. Nature has skillfully composed a material with taupe shades, where you can find ebony, cream, jasper red and deep green accents. In a neural colour scale, we find different nuances and textures that make the material one of a kind. 82.70 Ceppo 130 is an innovative terrazzo with high technical performance. A refine material that finds its distinctive element in the diversity of grits with which it is composed. Each and every piece tells a different story.",
+    "swatch": "images/82.70-CEPPO-130.jpg",
+    "pagePhoto": "images/82.70-CEPPO-130-2024.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/fragmenta/82-70-ceppo-130/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/82.70-Ceppo-130.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8,8 N/mm²=MPa"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "17,2 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,5 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl non-flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2,600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/"
+   },
+   {
+    "name": "KREOS",
+    "code": "82.90",
+    "printed": "«82.90 KREOS» (collection page link and colour page heading); «82.90 KREOS» (the technical sheet's heading)",
+    "subtitle": "Matter takes shape through a sophisticated synergy, where marble and natural conglomerate fragments fuse into total harmony.",
+    "description": "EUVAL® defines the evolution of modern terrazzo with 82.90 KREOS—a material where elegance is felt inherently, even in its rawest state. Through a meticulous fusion of a natural conglomerate featuring a Ceppo-look texture and premium selected marble aggregates, a dynamic and deeply textured mix is born, distributed with a uniform grading scale across a pure off-white base. Characterized by warm, earthy undertones and rich reddish nuances, KREOS is crafted to bring the raw authenticity and strength of natural rock into large contemporary projects and high-end architectural hubs. Every single piece tells a unique story.",
+    "swatch": "images/8290_kreos.jpg",
+    "pagePhoto": "images/82.90-Kreos-lastra-scaled.jpg",
+    "still": "images/8290kreos_stilllife.jpg",
+    "colourPage": "https://euval.com/en/collections/fragmenta/8290-kreos/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/82.90-Kreos.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "8,0 N/mm²=MPA"
+     },
+     {
+      "label": "Resistenza all’abrasione:",
+      "value": "17,3 cm³/50 cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,3 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl non-flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2,600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/"
+   }
+  ],
+  "finishes": [],
+  "surfaces": [],
+  "sizes": [],
+  "decors": [],
+  "technical": [
+   {
+    "colour": "CEPPO 130",
+    "code": "82.70",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,8 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.70-Ceppo-130.pdf"
+   },
+   {
+    "colour": "CEPPO 130",
+    "code": "82.70",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "17,2 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.70-Ceppo-130.pdf"
+   },
+   {
+    "colour": "CEPPO 130",
+    "code": "82.70",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,5 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.70-Ceppo-130.pdf"
+   },
+   {
+    "colour": "CEPPO 130",
+    "code": "82.70",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.70-Ceppo-130.pdf"
+   },
+   {
+    "colour": "CEPPO 130",
+    "code": "82.70",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.70-Ceppo-130.pdf"
+   },
+   {
+    "colour": "CEPPO 130",
+    "code": "82.70",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.70-Ceppo-130.pdf"
+   },
+   {
+    "colour": "KREOS",
+    "code": "82.90",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,0 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.90-Kreos.pdf"
+   },
+   {
+    "colour": "KREOS",
+    "code": "82.90",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "17,3 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.90-Kreos.pdf"
+   },
+   {
+    "colour": "KREOS",
+    "code": "82.90",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,3 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.90-Kreos.pdf"
+   },
+   {
+    "colour": "KREOS",
+    "code": "82.90",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.90-Kreos.pdf"
+   },
+   {
+    "colour": "KREOS",
+    "code": "82.90",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.90-Kreos.pdf"
+   },
+   {
+    "colour": "KREOS",
+    "code": "82.90",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.90-Kreos.pdf"
+   }
+  ],
+  "applications": [
+   {
+    "text": "Floor tiles / Stairs / Skirtings and stairs-skirtings / Slabs («Find out how to customize your project», every colour page)",
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/82-70-ceppo-130/"
+   }
+  ],
+  "images": [
+   {
+    "file": "images/82.70-CEPPO-130.jpg",
+    "url": "https://euval.com/wp-content/uploads/82.70-CEPPO-130.jpg",
+    "pageUrl": "https://euval.com/en/collections/fragmenta/",
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/",
+    "kind": "swatch",
+    "caption": "82.70 CEPPO 130",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/Marienforum-Frankfurt-6-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/Marienforum-Frankfurt-6-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/fragmenta/82-70-ceppo-130/",
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/82-70-ceppo-130/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 2051,
+    "height": 1367
+   },
+   {
+    "file": "images/82.70-CEPPO-130-2024.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/82.70-CEPPO-130.jpg",
+    "pageUrl": "https://euval.com/en/collections/fragmenta/82-70-ceppo-130/",
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/82-70-ceppo-130/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/8290_kreos.jpg",
+    "url": "https://euval.com/wp-content/uploads/8290_kreos.jpg",
+    "pageUrl": "https://euval.com/en/collections/fragmenta/",
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/",
+    "kind": "swatch",
+    "caption": "82.90 KREOS",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/8290kreos_stilllife.jpg",
+    "url": "https://euval.com/wp-content/uploads/8290kreos_stilllife.jpg",
+    "pageUrl": "https://euval.com/en/collections/fragmenta/8290-kreos/",
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/8290-kreos/",
+    "kind": "editorial",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/82.90-Kreos-lastra-scaled.jpg",
+    "url": "https://euval.com/wp-content/uploads/82.90-Kreos-lastra-scaled.jpg",
+    "pageUrl": "https://euval.com/en/collections/fragmenta/8290-kreos/",
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/8290-kreos/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1920,
+    "height": 1280
+   }
+  ],
+  "documents": [
+   {
+    "file": "documents/82.70-Ceppo-130.pdf",
+    "url": "https://euval.com/wp-content/uploads/82.70-Ceppo-130.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/82-70-ceppo-130/"
+   },
+   {
+    "file": "documents/82.90-Kreos.pdf",
+    "url": "https://euval.com/wp-content/uploads/82.90-Kreos.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/8290-kreos/"
+   },
+   {
+    "file": "documents/Specification-en.pdf",
+    "url": "https://euval.com/wp-content/uploads/Specification-en.pdf",
+    "title": "Specification",
+    "kind": "technical",
+    "pages": 4,
+    "textFile": null,
+    "label": "Download the specifications",
+    "languages": [
+     "en"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/fragmenta/8290-kreos/"
+   }
+  ],
+  "brandMediumValues": {
+   "sourceUrl": "https://euval.com/wp-content/uploads/Specification-en.pdf#page=4",
+   "heading": "EUVAL® MEDIUM VALUES",
+   "rows": [
+    [
+     "FLEXION RESISTANCE",
+     "EN 13748-1",
+     "≥ 5 N/mm²",
+     "9 N/mm²"
+    ],
+    [
+     "ABRASION RESISTANCE",
+     "EN 13748-1",
+     "≤ 30 cm³/ 50 cm²",
+     "17,8 cm³/ 50 cm²"
+    ],
+    [
+     "WATER ABSORPTION",
+     "EN 13748-1",
+     "≤ 8 %",
+     "3,1 %"
+    ],
+    [
+     "CLASSIFICATION OF ANTI SLIP PROPERTIES",
+     "DIN 51130",
+     null,
+     "R9 - R10 - R11"
+    ],
+    [
+     "FIRE RESISTANCE",
+     "EN 13748-1",
+     "A1fl NOT FLAMMABLE",
+     "A1fl NOT FLAMMABLE"
+    ],
+    [
+     "SPECIFIC GRAVITY",
+     null,
+     null,
+     "2.600 kg/m³"
+    ]
+   ],
+   "note": "EUVAL® averages across its terrazzo, not Matheria's: the colour sheets print Matheria's own values (technical[])."
+  },
+  "tolerances": [],
+  "laying": [],
+  "care": []
+ },
+ "products": [],
+ "notes": [
+  "Sources read on 2026-12-25: the English collection page, its 2 colour pages and each colour's one-page technical data sheet. The page's list of colours, in its order, is the list here.",
+  "Technical values: read from the text layer of each original sheet, whose own heading prints the colour's code and name; the heading, the norm, the required value and the EUVAL® value were compared for every colour with the colour page's own table and with the register of design #146, and agree. The declared requirement and the EUVAL® value are kept apart.",
+  "The colour pages' table adds a compressive strength that no sheet prints; it stays in webTechnical.",
+  "Conflict inside the maker's pages: the colour page of 82.90 KREOS prints «8,0 N/mm²=MPA» beside «Compressive strength:», the value its sheet prints as flexion resistance (≥ 5 N/mm² required). The sheet is followed. The address of the page is 8290-kreos, as Euval writes it."
+ ]
+}

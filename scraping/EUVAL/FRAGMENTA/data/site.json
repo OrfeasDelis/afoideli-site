@@ -1,0 +1,249 @@
+{
+  "slug": "euval-fragmenta",
+  "category": "natural-materials",
+  "sub": "natural-terrazzo",
+  "order": 4,
+  "coverColours": [
+    "KREOS",
+    "CEPPO 130"
+  ],
+  "options": "colours",
+  "optionsGroup": {
+    "el": "Χρώματα",
+    "en": "Colours"
+  },
+  "copy": {
+    "summary": {
+      "el": "Συλλογή terrazzo σε δύο χρώματα, με θραύσματα μαρμάρου και φυσικού κροκαλοπαγούς πετρώματος με υφή που θυμίζει Ceppo.",
+      "en": "A terrazzo collection in two colours, with marble and a natural conglomerate whose texture recalls Ceppo."
+    },
+    "intro": {
+      "el": "Η συλλογή Fragmenta έχει δύο χρώματα, το 82.70 CEPPO 130 και το 82.90 KREOS. Μέσα στο terrazzo ξεχωρίζουν θραύσματα μαρμάρου και φυσικού κροκαλοπαγούς πετρώματος με υφή που θυμίζει Ceppo.",
+      "en": "Fragmenta comes in two colours, 82.70 CEPPO 130 and 82.90 KREOS. Marble and a natural conglomerate with a Ceppo-look texture stand out in the terrazzo."
+    },
+    "lead": {
+      "el": "Μάρμαρο και κροκαλοπαγές πέτρωμα με όψη Ceppo.",
+      "en": "Marble and natural conglomerate with a Ceppo texture."
+    },
+    "source": "Euval's Fragmenta collection page (en), «marble aggregates seamlessly blend with a natural conglomerate featuring a Ceppo-look texture», with the two colours it lists",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "2 χρώματα",
+      "en": "2 colours"
+    }
+  ],
+  "glossary": {
+    "Flexion resistance": "Αντοχή σε κάμψη",
+    "Abrasion resistance": "Αντοχή σε τριβή",
+    "Water absorption": "Υδαταπορρόφηση",
+    "Classification of anti slip properties": "Κατάταξη αντιολισθητικότητας",
+    "Fire resistance": "Αντίδραση στη φωτιά",
+    "Specific gravity": "Ειδικό βάρος",
+    "A1fl NOT FLAMMABLE": "A1fl Μη εύφλεκτο"
+  },
+  "optionImages": [
+    {
+      "option": "CEPPO 130",
+      "image": "images/82.70-CEPPO-130.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/fragmenta/82-70-ceppo-130/) holds this picture over the heading «82.70 CEPPO 130»."
+    },
+    {
+      "option": "KREOS",
+      "image": "images/8290_kreos.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/fragmenta/8290-kreos/) holds this picture over the heading «82.90 KREOS»."
+    }
+  ],
+  "optionDetails": [
+    {
+      "option": "CEPPO 130",
+      "desc": {
+        "el": "Θραύσματα φυσικού πετρώματος σε γκριζοκάστανους τόνους.",
+        "en": "Natural stone fragments in a mix of taupe shades."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/fragmenta/82-70-ceppo-130/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "KREOS",
+      "desc": {
+        "el": "Ψηφίδες μαρμάρου και πετρώματος με όψη Ceppo σε ανοιχτή βάση.",
+        "en": "Marble and Ceppo-like stone fragments on a pale ground."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/fragmenta/8290-kreos/) and its swatch, as collected.json holds them"
+    }
+  ],
+  "applications": [
+    {
+      "from": "Floor tiles / Stairs / Skirtings and stairs-skirtings / Slabs («Find out how to customize your project», every colour page)",
+      "as": [
+        "floor"
+      ]
+    }
+  ],
+  "brandWide": {},
+  "media": {
+    "card": {
+      "file": "images/8290kreos_stilllife.jpg",
+      "alt": {
+        "el": "Τετράγωνο δείγμα terrazzo 82.90 KREOS με μεγάλα γκρι, μπεζ και κοκκινωπά θραύσματα, πάνω σε ξύλινη σανίδα, με σκούρα φύλλα και πράσινα πλακάκια",
+        "en": "A square sample of 82.90 KREOS terrazzo with large grey, beige and reddish fragments, on a wooden board with dark leaves and green tiles"
+      },
+      "caption": "none",
+      "shows": {
+        "name": "82.90 KREOS",
+        "proof": "Euval prints this photograph on the colour page of 82.90 KREOS (https://euval.com/en/collections/fragmenta/8290-kreos/), headed «82.90 KREOS»; the file's own name names the colour; seen, the terrazzo in it matches the colour's swatch."
+      }
+    }
+  },
+  "downloads": [
+    {
+      "document": "documents/82.70-Ceppo-130.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 82.70 CEPPO 130",
+        "en": "Technical data sheet 82.70 CEPPO 130"
+      }
+    },
+    {
+      "document": "documents/82.90-Kreos.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 82.90 KREOS",
+        "en": "Technical data sheet 82.90 KREOS"
+      }
+    },
+    {
+      "document": "documents/Specification-en.pdf",
+      "label": {
+        "el": "Προδιαγραφές terrazzo EUVAL®",
+        "en": "EUVAL® terrazzo specification"
+      }
+    }
+  ],
+  "technical": {
+    "source": {
+      "el": "Euval, τα τεχνικά φυλλάδια των δύο χρωμάτων Fragmenta (ένα ανά χρώμα)",
+      "en": "Euval, the technical data sheets of the two Fragmenta colours (one per colour)"
+    },
+    "columns": [
+      {
+        "heading": "Value required",
+        "value": "requirement"
+      },
+      {
+        "heading": "82.70 CEPPO 130",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "CEPPO 130"
+          ]
+        }
+      },
+      {
+        "heading": "82.90 KREOS",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "KREOS"
+          ]
+        }
+      }
+    ],
+    "fixes": [
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "CEPPO 130"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "CEPPO 130"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "KREOS"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "KREOS"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      }
+    ],
+    "blanks": [
+      {
+        "label": "Classification of anti slip properties",
+        "column": "Value required",
+        "note": "Every colour sheet leaves the anti-slip row's «Norm required values» cell empty (read on the 2 sheets, 2026-12-25)."
+      },
+      {
+        "label": "Specific gravity",
+        "column": "Value required",
+        "note": "Every colour sheet leaves the specific gravity row's «Norm required values» cell empty, and its norm cell too (read on the 2 sheets, 2026-12-25)."
+      }
+    ]
+  },
+  "leftOut": {
+    "collection.familyAsOwnerWrote": "The owner's family words, which the record states by its category and sub-category.",
+    "collection.pageUrlIt": "The Italian page, compared by the collector; the record cites the English page.",
+    "collection.printedName": "The forms the name is printed in; the record names it «Fragmenta».",
+    "collection.brandMediumValues": "Euval's medium values for all its terrazzo, read on 2026-11-21; the table shows this collection's own sheets.",
+    "collection.intro[].role": "The collector's mark that the first line is the page's subtitle, which the copy does not use.",
+    "collection.features[].scope": "The collector's note that these sentences describe EUVAL® terrazzo in general.",
+    "collection.colours[].printed": "The collector's record of where each colour's name and code are printed.",
+    "collection.colours[].subtitle": "Each colour page's subtitle, which carries prestige words.",
+    "collection.colours[].description": "Each colour page's description, which carries prestige words; the short descriptions rest on what it says of the chips and the ground.",
+    "collection.colours[].pagePhoto": "Each colour page's photograph of the colour's slab in Euval's production hall (seen); the record shows none.",
+    "collection.colours[].colourPage": "Each colour's own page, cited in the swatches' proofs.",
+    "collection.colours[].technicalSheet": "Each colour's sheet, offered among the downloads under its code and name.",
+    "collection.colours[].webTechnical": "Each colour page's own technical list, which agrees with its sheet; the table shows the sheet.",
+    "collection.colours[].still": "The still life of a colour page; where it is the record's photograph, media names it.",
+    "collection.technical[].code": "The colour's code, named in the table's column headings.",
+    "collection.documents[].label": "The printed link text; the downloads give each file its label in both languages.",
+    "collection.documents[].languages": "The languages each sheet prints."
+  },
+  "enquiry": [
+    "samples",
+    "info"
+  ],
+  "unknown": [
+    "No article code is printed for a size, thickness or surface: the codes are the colours' (mixes').",
+    "The colour pages print a compressive strength that no sheet prints; it is not shown.",
+    "Euval prints its surfaces, sizes and thicknesses for all its terrazzo; no page or sheet read ties one to a colour of this collection, so the record shows none.",
+    "The collection page has no opening photograph. The record's photograph is the one Euval prints on the colour page of 82.90 KREOS; Euval prints no photographer for it.",
+    "The short descriptions of the colours are Afoi Deli's draft (design #146), checked against each colour's page and swatch and awaiting the owner's review.",
+    "The colour page of 82.90 KREOS prints 8,0 N/mm² as «Compressive strength»; its technical sheet prints the same value as flexion resistance, which the record follows."
+  ],
+  "notes": [
+    "Built on 2026-12-25 from the pages and the original files of that day (the owner's computer keeps them under scraping/EUVAL/FRAGMENTA/).",
+    "Pictures viewed on 2026-12-25: the 2 square cards are close-ups of each colour's surface, each matching its page's description; the 1800×1200 photographs show the colour's slab in Euval's production hall; the others are projects and still lifes."
+  ]
+}
