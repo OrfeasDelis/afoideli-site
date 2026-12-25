@@ -1,0 +1,986 @@
+{
+ "retrieved": "2026-12-25",
+ "robots": "euval.com/robots.txt (read 2026-11-21): a Yoast block «User-agent: * / Disallow:» (empty) and a sitemap line: everything is allowed, including /wp-content/uploads/. www.euval.com serves the same site. (not read again on 2026-12-25)",
+ "brand": {
+  "name": "Euval",
+  "printedName": "EUVAL® (EUVAL® terrazzo; the Italian site name «EUVAL® agglocemento»; the logo's alt «logo euval betonwerstein»)",
+  "site": "https://euval.com",
+  "legal": "Euragglo s.r.l.",
+  "vat": "03737580237",
+  "country": "Italy",
+  "address": "Via Domenico da Lugo 12 - 37023 Lugo di Grezzana - VR - Italy",
+  "about": "Through the use of the most advanced technologies we create EUVAL® terrazzo, a modern and natural material.",
+  "sourceUrl": "https://euval.com/en/collections/matheria/",
+  "printed": "Footer: «©2026 Euragglo s.r.l. - Via Domenico da Lugo 12 - 37023 Lugo di Grezzana - VR - Italy - P.IVA 03737580237»; Specification p. 2: «Producer EurAgglo s.r.l. - EUVAL® terrazzo»; catalogue: «In Verona, 1974, Pietro Nicolini and his sons came up with the concept of EUVAL® terrazzo.»"
+ },
+ "collection": {
+  "name": "Abrasion",
+  "category": "natural-materials",
+  "familyAsOwnerWrote": "Natural materials: natural terrazzo",
+  "pageUrl": "https://euval.com/en/collections/abrasion/",
+  "pageUrlIt": "https://euval.com/collezioni/abrasion/",
+  "designer": null,
+  "printedName": "«Abrasion Collection» (English heading)",
+  "intro": [
+   {
+    "lang": "en",
+    "text": "Terrazzo surfaces with high resistance",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/",
+    "role": "subtitle"
+   },
+   {
+    "lang": "en",
+    "text": "Materials with high abrasion resistance that reach the hardness class 1.",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/"
+   },
+   {
+    "lang": "en",
+    "text": "The best solution for large commercial areas subjected to high foot traffic.",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/"
+   }
+  ],
+  "features": [
+   {
+    "lang": "en",
+    "text": "EUVAL® terrazzo comply to the quality standards of the norm EN 13748-1 e DIN 18500-1.",
+    "sourceUrl": "https://euval.com/wp-content/uploads/Specification-en.pdf#page=1",
+    "scope": "EUVAL® terrazzo"
+   },
+   {
+    "lang": "en",
+    "text": "EUVAL ® is a terrazzo produced with marble grits and white cement.",
+    "sourceUrl": "https://www.euval.com/en/technical-area/care-and-maintainance/",
+    "scope": "EUVAL® terrazzo"
+   }
+  ],
+  "colours": [
+   {
+    "name": "NEBAS",
+    "code": "80.10",
+    "printed": "«80.10 NEBAS» (collection page link and colour page heading); «80.10 NEBAS» (the technical sheet's heading)",
+    "subtitle": "Anthracite-Colored Terrazzo for Minimalist Environments",
+    "description": "A terrazzo with anthracite tones where color becomes the protagonist and actively contributes to the creation of minimal and contemporary style environments.",
+    "swatch": "images/80.10-NEBAS.jpg",
+    "pagePhoto": "images/Nebas.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/abrasion/80-10-nebas/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/80.10-Nebas.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "10.1 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "14.5 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "2,5 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/abrasion/"
+   },
+   {
+    "name": "CARAN",
+    "code": "80.20",
+    "printed": "«80.20 CARAN» (collection page link and colour page heading); «80.20 CARAN» (the technical sheet's heading)",
+    "subtitle": "Anthracite-Colored Marble Aggregate Terrazzo for Sophisticated Style",
+    "description": "Elegance and simplicity are the hallmarks of this terrazzo. The ebony-colored grit and small, light-colored chips provide an unobtrusive touch and a distinctive texture that offers a subtle but distinctive contrast, creating an effect of depth.",
+    "swatch": "images/80.20-CARAN.jpg",
+    "pagePhoto": "images/80.20-CARAN-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/abrasion/80-20-caran/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/80.20-Caran.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "10.0 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "14.8 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,4 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/abrasion/"
+   },
+   {
+    "name": "NEMOR",
+    "code": "80.30",
+    "printed": "«80.30 NEMOR» (collection page link and colour page heading); «80.30 NEMOR» (the technical sheet's heading)",
+    "subtitle": "Anthracite Terrazzo with Ochre and Silver for Distinctive Stairs and Floors",
+    "description": "An anthracite-colored base where ebony, silvery white and ochre-colored grits are blended for a terrazzo with a fascinating and refined visual effect. Attention is immediately caught by the small ochre fragments, which add a touch of richness and warmth to the room. A terrace with a minimal and balanced style, ideal for covering modern rooms with a strong personality.",
+    "swatch": "images/80.30-NEMOR.jpg",
+    "pagePhoto": "images/80.30-NEMOR-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/abrasion/80-30-nemor/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/80.30-Nemor.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.9 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "14.9 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,6 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/abrasion/"
+   },
+   {
+    "name": "DAVER",
+    "code": "80.40",
+    "printed": "«80.40 DAVER» (collection page link and colour page heading); «80.40 DAVER» (the technical sheet's heading)",
+    "subtitle": "Green Shaded Terrazzo for Natural Elegance",
+    "description": "On an ash-colored base sit green-hued marble grits that evoke a carpet of lush leaves in a primeval forest. This terrazzo conveys a sense of depth and natural beauty, making it perfect for spaces that desire a fusion of elegance and nature.",
+    "swatch": "images/80.40-DAVER.jpg",
+    "pagePhoto": "images/80.40-DAVER-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/abrasion/80-40-daver/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/80.40-Daver.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.0 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "16.7 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "4,0 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/abrasion/"
+   },
+   {
+    "name": "ALWER",
+    "code": "80.50",
+    "printed": "«80.50 ALWER» (collection page link and colour page heading); «80.50 ALWER» (the technical sheet's heading)",
+    "subtitle": "Green Shade Terrazzo for Warm-Toned Combinations",
+    "description": "A terrazzo dotted with green-hued grits, where brighter inclusions create a slight contrast. A colorful yet subtle material that can be successfully combined with other elements in warmer tones for sophisticated design projects.",
+    "swatch": "images/80.50-ALWER.jpg",
+    "pagePhoto": "images/80.50-ALWER-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/abrasion/80-50-alwer/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/80.50-Alwer.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.0 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "13.6 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "4,1 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/abrasion/"
+   },
+   {
+    "name": "GRIBAS",
+    "code": "80.60",
+    "printed": "«80.60 GRIBAS» (collection page link and colour page heading); «80.60 GRIBAS» (the technical sheet's heading)",
+    "subtitle": "Dark Grey Terrazzo for Contemporary Designs",
+    "description": "On an ashy background, white grits are laid alternating with ebony-colored fragments that create dynamism for an intriguing and sophisticated effect. A terrazzo with a refined style, ideal for cladding floors and stairs in commercial and residential settings.",
+    "swatch": "images/80.60-GRIBAS.jpg",
+    "pagePhoto": "images/80.60-GRIBAS-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/abrasion/80-60-gribas/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/80.60-Gribas.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.8 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "14.2 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,9 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/abrasion/"
+   }
+  ],
+  "finishes": [],
+  "surfaces": [],
+  "sizes": [],
+  "decors": [],
+  "technical": [
+   {
+    "colour": "NEBAS",
+    "code": "80.10",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "10,1 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.10-Nebas.pdf"
+   },
+   {
+    "colour": "NEBAS",
+    "code": "80.10",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "14,5 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.10-Nebas.pdf"
+   },
+   {
+    "colour": "NEBAS",
+    "code": "80.10",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "2,5 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.10-Nebas.pdf"
+   },
+   {
+    "colour": "NEBAS",
+    "code": "80.10",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.10-Nebas.pdf"
+   },
+   {
+    "colour": "NEBAS",
+    "code": "80.10",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.10-Nebas.pdf"
+   },
+   {
+    "colour": "NEBAS",
+    "code": "80.10",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.10-Nebas.pdf"
+   },
+   {
+    "colour": "CARAN",
+    "code": "80.20",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "10 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.20-Caran.pdf"
+   },
+   {
+    "colour": "CARAN",
+    "code": "80.20",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "14,8 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.20-Caran.pdf"
+   },
+   {
+    "colour": "CARAN",
+    "code": "80.20",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,4 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.20-Caran.pdf"
+   },
+   {
+    "colour": "CARAN",
+    "code": "80.20",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.20-Caran.pdf"
+   },
+   {
+    "colour": "CARAN",
+    "code": "80.20",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.20-Caran.pdf"
+   },
+   {
+    "colour": "CARAN",
+    "code": "80.20",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.20-Caran.pdf"
+   },
+   {
+    "colour": "NEMOR",
+    "code": "80.30",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,9 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.30-Nemor.pdf"
+   },
+   {
+    "colour": "NEMOR",
+    "code": "80.30",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "14,9 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.30-Nemor.pdf"
+   },
+   {
+    "colour": "NEMOR",
+    "code": "80.30",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,6 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.30-Nemor.pdf"
+   },
+   {
+    "colour": "NEMOR",
+    "code": "80.30",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.30-Nemor.pdf"
+   },
+   {
+    "colour": "NEMOR",
+    "code": "80.30",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.30-Nemor.pdf"
+   },
+   {
+    "colour": "NEMOR",
+    "code": "80.30",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.30-Nemor.pdf"
+   },
+   {
+    "colour": "DAVER",
+    "code": "80.40",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.40-Daver.pdf"
+   },
+   {
+    "colour": "DAVER",
+    "code": "80.40",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "16,7 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.40-Daver.pdf"
+   },
+   {
+    "colour": "DAVER",
+    "code": "80.40",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "4 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.40-Daver.pdf"
+   },
+   {
+    "colour": "DAVER",
+    "code": "80.40",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.40-Daver.pdf"
+   },
+   {
+    "colour": "DAVER",
+    "code": "80.40",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.40-Daver.pdf"
+   },
+   {
+    "colour": "DAVER",
+    "code": "80.40",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.40-Daver.pdf"
+   },
+   {
+    "colour": "ALWER",
+    "code": "80.50",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.50-Alwer.pdf"
+   },
+   {
+    "colour": "ALWER",
+    "code": "80.50",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "13,6 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.50-Alwer.pdf"
+   },
+   {
+    "colour": "ALWER",
+    "code": "80.50",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "4,1 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.50-Alwer.pdf"
+   },
+   {
+    "colour": "ALWER",
+    "code": "80.50",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.50-Alwer.pdf"
+   },
+   {
+    "colour": "ALWER",
+    "code": "80.50",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.50-Alwer.pdf"
+   },
+   {
+    "colour": "ALWER",
+    "code": "80.50",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.50-Alwer.pdf"
+   },
+   {
+    "colour": "GRIBAS",
+    "code": "80.60",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,8 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.60-Gribas.pdf"
+   },
+   {
+    "colour": "GRIBAS",
+    "code": "80.60",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "14,2 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.60-Gribas.pdf"
+   },
+   {
+    "colour": "GRIBAS",
+    "code": "80.60",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,9 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.60-Gribas.pdf"
+   },
+   {
+    "colour": "GRIBAS",
+    "code": "80.60",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.60-Gribas.pdf"
+   },
+   {
+    "colour": "GRIBAS",
+    "code": "80.60",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.60-Gribas.pdf"
+   },
+   {
+    "colour": "GRIBAS",
+    "code": "80.60",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/80.60-Gribas.pdf"
+   }
+  ],
+  "applications": [
+   {
+    "text": "Floor tiles / Stairs / Skirtings and stairs-skirtings / Slabs («Find out how to customize your project», every colour page)",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-10-nebas/"
+   }
+  ],
+  "images": [
+   {
+    "file": "images/80.10-NEBAS.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/80.10-NEBAS.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/",
+    "kind": "swatch",
+    "caption": "80.10 NEBAS",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/80.10-NEBAS-Bertold-Brecht-Schule-Nurnberg.jpg",
+    "url": "https://euval.com/wp-content/uploads/80.10-NEBAS-Bertold-Brecht-Schule-Nurnberg.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/80-10-nebas/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-10-nebas/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/Nebas.jpg",
+    "url": "https://euval.com/wp-content/uploads/Nebas.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/80-10-nebas/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-10-nebas/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/80.20-CARAN.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/80.20-CARAN.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/",
+    "kind": "swatch",
+    "caption": "80.20 CARAN",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/80.20-CARAN-Universitat-der-Kunste-Folkwang.jpg",
+    "url": "https://euval.com/wp-content/uploads/80.20-CARAN-Universitat-der-Kunste-Folkwang.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/80-20-caran/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-20-caran/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/80.20-CARAN-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/80.20-CARAN-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/80-20-caran/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-20-caran/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/80.30-NEMOR.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/80.30-NEMOR.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/",
+    "kind": "swatch",
+    "caption": "80.30 NEMOR",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/80.30-NEMOR-MFH-WOWO.jpg",
+    "url": "https://euval.com/wp-content/uploads/80.30-NEMOR-MFH-WOWO.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/80-30-nemor/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-30-nemor/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/80.30-NEMOR-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/80.30-NEMOR-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/80-30-nemor/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-30-nemor/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/80.40-DAVER.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/80.40-DAVER.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/",
+    "kind": "swatch",
+    "caption": "80.40 DAVER",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/80.40-DAVER-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/80.40-DAVER-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/80-40-daver/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-40-daver/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/80.50-ALWER.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/80.50-ALWER.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/",
+    "kind": "swatch",
+    "caption": "80.50 ALWER",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/80.50-ALWER-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/80.50-ALWER-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/80-50-alwer/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-50-alwer/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/80.60-GRIBAS.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/80.60-GRIBAS.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/",
+    "kind": "swatch",
+    "caption": "80.60 GRIBAS",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/80.60-GRIBAS-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/80.60-GRIBAS-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/abrasion/80-60-gribas/",
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-60-gribas/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   }
+  ],
+  "documents": [
+   {
+    "file": "documents/80.10-Nebas.pdf",
+    "url": "https://euval.com/wp-content/uploads/80.10-Nebas.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-10-nebas/"
+   },
+   {
+    "file": "documents/80.20-Caran.pdf",
+    "url": "https://euval.com/wp-content/uploads/80.20-Caran.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-20-caran/"
+   },
+   {
+    "file": "documents/80.30-Nemor.pdf",
+    "url": "https://euval.com/wp-content/uploads/80.30-Nemor.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-30-nemor/"
+   },
+   {
+    "file": "documents/80.40-Daver.pdf",
+    "url": "https://euval.com/wp-content/uploads/80.40-Daver.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-40-daver/"
+   },
+   {
+    "file": "documents/80.50-Alwer.pdf",
+    "url": "https://euval.com/wp-content/uploads/80.50-Alwer.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-50-alwer/"
+   },
+   {
+    "file": "documents/80.60-Gribas.pdf",
+    "url": "https://euval.com/wp-content/uploads/80.60-Gribas.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-60-gribas/"
+   },
+   {
+    "file": "documents/Specification-en.pdf",
+    "url": "https://euval.com/wp-content/uploads/Specification-en.pdf",
+    "title": "Specification",
+    "kind": "technical",
+    "pages": 4,
+    "textFile": null,
+    "label": "Download the specifications",
+    "languages": [
+     "en"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/abrasion/80-10-nebas/"
+   }
+  ],
+  "brandMediumValues": {
+   "sourceUrl": "https://euval.com/wp-content/uploads/Specification-en.pdf#page=4",
+   "heading": "EUVAL® MEDIUM VALUES",
+   "rows": [
+    [
+     "FLEXION RESISTANCE",
+     "EN 13748-1",
+     "≥ 5 N/mm²",
+     "9 N/mm²"
+    ],
+    [
+     "ABRASION RESISTANCE",
+     "EN 13748-1",
+     "≤ 30 cm³/ 50 cm²",
+     "17,8 cm³/ 50 cm²"
+    ],
+    [
+     "WATER ABSORPTION",
+     "EN 13748-1",
+     "≤ 8 %",
+     "3,1 %"
+    ],
+    [
+     "CLASSIFICATION OF ANTI SLIP PROPERTIES",
+     "DIN 51130",
+     null,
+     "R9 - R10 - R11"
+    ],
+    [
+     "FIRE RESISTANCE",
+     "EN 13748-1",
+     "A1fl NOT FLAMMABLE",
+     "A1fl NOT FLAMMABLE"
+    ],
+    [
+     "SPECIFIC GRAVITY",
+     null,
+     null,
+     "2.600 kg/m³"
+    ]
+   ],
+   "note": "EUVAL® averages across its terrazzo, not Matheria's: the colour sheets print Matheria's own values (technical[])."
+  },
+  "tolerances": [],
+  "laying": [],
+  "care": []
+ },
+ "products": [],
+ "notes": [
+  "Sources read on 2026-12-25: the English collection page, its 6 colour pages and each colour's one-page technical data sheet. The page's list of colours, in its order, is the list here.",
+  "Technical values: read from the text layer of each original sheet, whose own heading prints the colour's code and name; the heading, the norm, the required value and the EUVAL® value were compared for every colour with the colour page's own table and with the register of design #146, and agree. The declared requirement and the EUVAL® value are kept apart.",
+  "The colour pages' table adds a compressive strength that no sheet prints; it stays in webTechnical."
+ ]
+}

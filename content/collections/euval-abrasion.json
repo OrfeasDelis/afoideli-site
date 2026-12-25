@@ -1,0 +1,460 @@
+{
+  "id": "euval-abrasion",
+  "slug": "euval-abrasion",
+  "status": "review",
+  "sources": [
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/ABRASION/documents/80.10-Nebas.pdf",
+      "url": "https://euval.com/wp-content/uploads/80.10-Nebas.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/ABRASION/documents/80.20-Caran.pdf",
+      "url": "https://euval.com/wp-content/uploads/80.20-Caran.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/ABRASION/documents/80.30-Nemor.pdf",
+      "url": "https://euval.com/wp-content/uploads/80.30-Nemor.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/ABRASION/documents/80.40-Daver.pdf",
+      "url": "https://euval.com/wp-content/uploads/80.40-Daver.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/ABRASION/documents/80.50-Alwer.pdf",
+      "url": "https://euval.com/wp-content/uploads/80.50-Alwer.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/ABRASION/documents/80.60-Gribas.pdf",
+      "url": "https://euval.com/wp-content/uploads/80.60-Gribas.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Specification, technical (PDF)",
+      "file": "scraping/EUVAL/MATHERIA/documents/Specification-en.pdf",
+      "url": "https://euval.com/wp-content/uploads/Specification-en.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, website",
+      "file": null,
+      "url": "https://euval.com/en/collections/abrasion/",
+      "retrieved": "2026-12-25"
+    }
+  ],
+  "order": 5,
+  "unknown": [
+    "No article code is printed for a size, thickness or surface: the codes are the colours' (mixes').",
+    "The colour pages print a compressive strength that no sheet prints; it is not shown.",
+    "Euval prints its surfaces, sizes and thicknesses for all its terrazzo; no page or sheet read ties one to a colour of this collection, so the record shows none.",
+    "The collection page has no opening photograph. The record's photograph is the one Euval prints on the colour page of 80.20 CARAN; Euval prints no photographer for it.",
+    "The short descriptions of the colours are Afoi Deli's draft (design #146), checked against each colour's page and swatch and awaiting the owner's review.",
+    "Euval says the collection reaches «hardness class 1» and names no standard for it; the sheets do not print it, so it is not shown.",
+    "The source prints no Greek: the Greek copy of this record translates its English text (Euval's Abrasion collection page (en), «large commercial areas» subjected to «high foot traffic», with the six colours it lists) and awaits the owner's review.",
+    "The source prints no Greek: on the Greek page the technical table gives the printed words «Value required» as «Απαιτούμενη τιμή», through the site's word list (scripts/lib/digest/words.ts); figures, units, classes, codes, norms and names stay as printed, and the English page shows the table as printed. The Greek awaits the owner's review."
+  ],
+  "name": "Abrasion",
+  "brand": "euval",
+  "category": "natural-materials",
+  "sub": "natural-terrazzo",
+  "summary": {
+    "el": "Συλλογή terrazzo σε έξι χρώματα, που η Euval προτείνει για χώρους με μεγάλη κυκλοφορία πεζών.",
+    "en": "A terrazzo collection in six colours, which Euval recommends for areas with high foot traffic."
+  },
+  "intro": {
+    "el": "Η συλλογή Abrasion έχει έξι χρώματα, σε ανθρακί, πράσινο και γκρι. Η Euval την προτείνει για μεγάλους εμπορικούς χώρους με πολλή κυκλοφορία πεζών.",
+    "en": "Abrasion comes in six colours, in anthracite, green and grey. Euval recommends it for large commercial areas with high foot traffic."
+  },
+  "lead": {
+    "el": "Για δάπεδα με μεγάλη κυκλοφορία πεζών.",
+    "en": "For floors with heavy foot traffic."
+  },
+  "facts": [
+    {
+      "el": "6 χρώματα",
+      "en": "6 colours"
+    }
+  ],
+  "keyFacts": [],
+  "colours": [
+    {
+      "id": "nebas",
+      "name": "NEBAS",
+      "swatch": "/media/euval/abrasion/80-10-nebas.webp",
+      "status": "documented",
+      "note": {
+        "el": "80.10",
+        "en": "80.10"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Ομοιόμορφο σχέδιο σε βαθύ ανθρακί.",
+        "en": "A fine, even pattern in deep anthracite."
+      }
+    },
+    {
+      "id": "caran",
+      "name": "CARAN",
+      "swatch": "/media/euval/abrasion/80-20-caran.webp",
+      "status": "documented",
+      "note": {
+        "el": "80.20",
+        "en": "80.20"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Ανοιχτόχρωμες μικρές ψηφίδες ανάμεσα σε μαύρους κόκκους.",
+        "en": "Small pale chips among black grains."
+      }
+    },
+    {
+      "id": "nemor",
+      "name": "NEMOR",
+      "swatch": "/media/euval/abrasion/80-30-nemor.webp",
+      "status": "documented",
+      "note": {
+        "el": "80.30",
+        "en": "80.30"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Λευκές και μαύρες ψηφίδες με στίγματα ώχρας σε ανθρακί βάση.",
+        "en": "Black and silvery white chips with ochre flecks on anthracite."
+      }
+    },
+    {
+      "id": "daver",
+      "name": "DAVER",
+      "swatch": "/media/euval/abrasion/80-40-daver.webp",
+      "status": "documented",
+      "note": {
+        "el": "80.40",
+        "en": "80.40"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Πράσινες ψηφίδες μαρμάρου σε σταχτιά βάση.",
+        "en": "Green marble chips on an ash-grey base."
+      }
+    },
+    {
+      "id": "alwer",
+      "name": "ALWER",
+      "swatch": "/media/euval/abrasion/80-50-alwer.webp",
+      "status": "documented",
+      "note": {
+        "el": "80.50",
+        "en": "80.50"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Πράσινες ψηφίδες με διάσπαρτες φωτεινές λεπτομέρειες.",
+        "en": "Green chips with scattered lighter flecks."
+      }
+    },
+    {
+      "id": "gribas",
+      "name": "GRIBAS",
+      "swatch": "/media/euval/abrasion/80-60-gribas.webp",
+      "status": "documented",
+      "note": {
+        "el": "80.60",
+        "en": "80.60"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Λευκές και μαύρες ψηφίδες σε βάση στο χρώμα της στάχτης.",
+        "en": "White and black fragments alternate on ash grey."
+      }
+    }
+  ],
+  "coverColours": [
+    "caran",
+    "alwer",
+    "nebas"
+  ],
+  "surfaces": [],
+  "formats": {},
+  "formatLegend": [],
+  "material": {},
+  "applications": [
+    "floor"
+  ],
+  "thickness": [],
+  "formatGroups": [],
+  "media": {
+    "card": {
+      "src": "/media/euval/abrasion/80-20-caran-universitat-der-kunste-folkwang.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": {
+        "el": "Σκούρο δάπεδο terrazzo 80.20 CARAN με μικρές ανοιχτόχρωμες ψηφίδες, σε χώρο πανεπιστημίου με δύο λευκές κολόνες",
+        "en": "A dark floor in 80.20 CARAN terrazzo with small pale chips, in a university hall with two white columns"
+      },
+      "caption": {
+        "el": "80.20 CARAN",
+        "en": "80.20 CARAN"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  },
+  "technical": {
+    "columns": [
+      {
+        "el": "Απαιτούμενη τιμή",
+        "en": "Value required"
+      },
+      "80.10 NEBAS",
+      "80.20 CARAN",
+      "80.30 NEMOR",
+      "80.40 DAVER",
+      "80.50 ALWER",
+      "80.60 GRIBAS"
+    ],
+    "source": {
+      "el": "Euval, τα τεχνικά φυλλάδια των έξι χρωμάτων Abrasion (ένα ανά χρώμα)",
+      "en": "Euval, the technical data sheets of the six Abrasion colours (one per colour)"
+    },
+    "rows": [
+      {
+        "label": {
+          "el": "Αντοχή σε κάμψη",
+          "en": "Flexion resistance"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          "≥ 5 N/mm²",
+          "10,1 N/mm²",
+          "10 N/mm²",
+          "9,9 N/mm²",
+          "8 N/mm²",
+          "9 N/mm²",
+          "8,8 N/mm²"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντοχή σε τριβή",
+          "en": "Abrasion resistance"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          "≤ 30 cm³/ 50 cm²",
+          "14,5 cm³/ 50 cm²",
+          "14,8 cm³/ 50 cm²",
+          "14,9 cm³/ 50 cm²",
+          "16,7 cm³/ 50 cm²",
+          "13,6 cm³/ 50 cm²",
+          "14,2 cm³/ 50 cm²"
+        ]
+      },
+      {
+        "label": {
+          "el": "Υδαταπορρόφηση",
+          "en": "Water absorption"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          "≤ 8 %",
+          "2,5 %",
+          "3,4 %",
+          "3,6 %",
+          "4 %",
+          "4,1 %",
+          "3,9 %"
+        ]
+      },
+      {
+        "label": {
+          "el": "Κατάταξη αντιολισθητικότητας",
+          "en": "Classification of anti slip properties"
+        },
+        "norm": "DIN 51130",
+        "values": [
+          "",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντίδραση στη φωτιά",
+          "en": "Fire resistance"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          }
+        ],
+        "span": true
+      },
+      {
+        "label": {
+          "el": "Ειδικό βάρος",
+          "en": "Specific gravity"
+        },
+        "norm": "",
+        "values": [
+          "",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³"
+        ]
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 80.10 NEBAS",
+        "en": "Technical data sheet 80.10 NEBAS"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 80.20 CARAN",
+        "en": "Technical data sheet 80.20 CARAN"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 80.30 NEMOR",
+        "en": "Technical data sheet 80.30 NEMOR"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 80.40 DAVER",
+        "en": "Technical data sheet 80.40 DAVER"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 80.50 ALWER",
+        "en": "Technical data sheet 80.50 ALWER"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 80.60 GRIBAS",
+        "en": "Technical data sheet 80.60 GRIBAS"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Προδιαγραφές terrazzo EUVAL®",
+        "en": "EUVAL® terrazzo specification"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    }
+  ],
+  "enquiry": {
+    "types": [
+      "samples",
+      "info"
+    ]
+  }
+}
