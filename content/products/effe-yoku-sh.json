@@ -18,6 +18,10 @@
   "brand": "effe",
   "collection": "effe-yoku",
   "category": "wellness",
+  "subs": [
+    "hammams",
+    "saunas"
+  ],
   "type": {
     "el": "Σάουνα + χαμάμ + ντους",
     "en": "Sauna + Hammam + Shower"

@@ -133,7 +133,7 @@
   },
   {
     "id": "enclosures",
-    "label": { "el": "Καμπίνες", "en": "Shower enclosures" },
+    "label": { "el": "Καμπίνες & πάνελ ντους", "en": "Shower panels & enclosures" },
     "basis": "proposed",
     "evidence": ["No supplier enclosures have been uploaded or scraped. Fields are proposed from the category and need a first real record to confirm them"],
     "formats": true,
@@ -265,7 +265,7 @@
   },
   {
     "id": "accessories",
-    "label": { "el": "Αξεσουάρ", "en": "Accessories" },
+    "label": { "el": "Αξεσουάρ μπάνιου", "en": "Bathroom accessories" },
     "basis": "uploaded",
     "evidence": ["Decor Walther, collected 2026-11-14 (scraping/DECOR-WALTHER/ACCESSORIES): ten bathroom accessories of the BROWNIE, STONE and CRYSTAL series. Each product page prints an article code per finish, width, height and depth with their unit, a diameter (0 cm on pieces that are not round), a fill volume for the soap dispenser, floor or wall placement or a fixing type on some pieces, a free line of other information, an EAN per finish and a customs tariff number; each offers a dimensional drawing and a manufacturer's certificate (PDF)"],
     "formats": false,
@@ -302,7 +302,7 @@
   },
   {
     "id": "wall-panels",
-    "label": { "el": "Πάνελ τοίχου", "en": "Wall panels" },
+    "label": { "el": "Ξύλινα πάνελ τοίχου", "en": "Wooden wall panels" },
     "basis": "uploaded",
     "evidence": ["4Design Decoratives, collected 2026-11-21 (scraping/4DESIGN/DECORATIVES): seven lines in two groups (Techno Veneers: Arch, Wave, Milled; Decorative lines: Geometric cover, Deco laser, Quadra, Bark), each printing its substrates («STANDARD MDF», «FIRE-RETARDANT MDF» …), its sizes by kind («SHEETS 3130 (GRAIN DIRECTION) × 1220 MM», «RIGID PANELS …»), a «MINIMUM BENDING RADIUS», its finish types, and 88 named patterns («ARCH S15P28») with, on the sheets, a finish thickness and a mill spacing; no article code"],
     "formats": true,

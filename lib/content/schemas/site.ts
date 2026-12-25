@@ -73,6 +73,11 @@ export const FrameNavigationSchema = z.strictObject({
   categories: z.array(LocalId).min(1),
   /** The categories whose sub-categories have pages of their own, so the menu lists those that hold something. */
   subPages: z.array(LocalId),
+  /**
+   * The categories of `subPages` whose sub-categories are all listed, whether they hold something or not (D-223): one that
+   * holds nothing answers with its enquiry.
+   */
+  allSubs: z.array(LocalId).optional(),
   menu: z.strictObject({
     /** The products panel's columns; a category no column names joins the last. */
     columns: z.array(z.array(LocalId)).min(1),
@@ -112,6 +117,10 @@ const HomePicture = z.strictObject({
   height: PixelSize,
   alt: Localized,
   position: z.string().regex(/^[a-z0-9.%\s-]+$/i, { error: "must be a CSS object-position such as 50% 40%" }).optional(),
+  /** Whose photograph it is and where it was published, said under it on the category's own page (D-223). */
+  credit: z.strictObject({ text: z.string().min(1), href: z.url({ protocol: /^https$/ }) }).optional(),
+  /** The question that page asks the visitor before its enquiry. */
+  lead: Localized.optional(),
 });
 export const HomeNavigationSchema = z.strictObject({
   /**

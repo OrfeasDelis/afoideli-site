@@ -185,7 +185,7 @@ Beyond the facts: `formats` (size rows with a code per finish: the sizes table).
 
 Open: no sidecar maps `layers`, `frame`, `frameThickness`, `glass`, `material` yet; the evidence above says which of them an earlier record prints.
 
-### Shower enclosures · Καμπίνες (`enclosures`)
+### Shower panels & enclosures · Καμπίνες & πάνελ ντους (`enclosures`)
 
 Basis: proposed from the category; no collection has been collected for this family.
 
@@ -335,7 +335,7 @@ Beyond the facts: `formats` (size rows with a code per finish: the sizes table).
 
 Open: no sidecar maps `species`, `grade`, `topLayer` yet; the evidence above says which of them an earlier record prints.
 
-### Accessories · Αξεσουάρ (`accessories`)
+### Bathroom accessories · Αξεσουάρ μπάνιου (`accessories`)
 
 Basis: grounded in collected or uploaded records.
 
@@ -378,7 +378,7 @@ Beyond the facts: `formats` (size rows with a code per finish: the sizes table);
 
 Open: no sidecar maps `material`, `surface`, `slipResistance`, `applications` yet; the evidence above says which of them an earlier record prints.
 
-### Wall panels · Πάνελ τοίχου (`wall-panels`)
+### Wooden wall panels · Ξύλινα πάνελ τοίχου (`wall-panels`)
 
 Basis: grounded in collected or uploaded records.
 

@@ -18,6 +18,9 @@
   "brand": "effe",
   "collection": "effe-yoku",
   "category": "wellness",
+  "subs": [
+    "hammams"
+  ],
   "type": {
     "el": "Χαμάμ + ντους",
     "en": "Hammam + Shower"
