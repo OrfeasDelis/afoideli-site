@@ -18,7 +18,7 @@ For every later natural material collection. A collector reads this before openi
 | Maker | `brand` | – | – | – (`brand:name`) | yes | Not published |
 | Summary | `summary` | The collection's page | `collection.intro[].text` | `copy.summary` | yes | Not published |
 | Place among the maker's collections (D-224) | `order` | – | – | `order` | no | After the ordered ones, by name |
-| The strip of its card (D-224) | `coverColours[]` | – | – | `coverColours[]`, one to three colours by their printed names | no | The first three colours |
+| The small strip of its card (D-224, D-226) | `coverColours[]` | – | – | `coverColours[]`, one to three colours by their printed names | no | The first three colours |
 | The line over its colours (D-224) | `lead` | – | – | `copy.lead`, one short line, no count | no | No line |
 | Facts line | `facts[]`, `applications[]` | The collection's page | `collection.applications[].text` | `facts[]`, `applications[]` | no | Left out |
 | Each colour: code and name | `colours[].note`, `colours[].name` | The collection's page and each colour's own page | `collection.colours[].name`, `.code` | `options`, `optionsGroup` | yes | A colour without a printed name is not collected |

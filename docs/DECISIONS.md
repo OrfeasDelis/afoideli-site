@@ -9,6 +9,33 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-226 · 2026-12-25 · Terrazzo is a family inside natural materials, and its collections have the tiles' page
+
+**Decided by the owner** on staging, with marked screenshots, 25 December 2026: "i dont want bloated technical documentation, only perhaps
+1-2 necessary ones. A more editorial approach and the layout similar to tiles viewing with the color picker. Dont have many different themes
+across collections, terazzo and tiles should share a similar format". And: "make terazzo as a master sub family and when we clock inside it
+we see the below collections as collections of the terazzo family, nested under natural materials". Merging the pull request approves the build.
+
+It replaces D-224's points 2 (what the master and the child show), 3 (the strip as a card) and 7 (the table on the collection's page), and
+D-221's point 2 for natural materials: they have the picker too. The rest of D-224 holds: two mixes, samples, search, a colour without a picture.
+
+1. **Natural materials shows its families.** One large card for each sub-category that holds something, today Terrazzo, with its counts. The
+   collections are not on this page. Its opener turns, by arrow or swipe, through the collections' photographs, each with the
+   collection's and the maker's names. No colour or code is written on it.
+2. **Terrazzo shows its collections,** on the tiles' own cards. «Χρώματα» (`?view=colours`) and «Σύγκριση» stand beside them; earlier addresses
+   with `of`, `in` and `view=compare` hold.
+3. **A natural material's collection is on the tiles' picker** (`AFOIDELI_TC_PICKED`): one picture, the round samples, a search by name or code, one request.
+4. **Two papers at most:** the data sheet of the chosen colour, one line for all the sheets, and the maker's specification. Both are asked for.
+   The technical table left the page. The records keep it, and the comparison of two mixes still has it, closed.
+
+**Decided by the build, for the owner:**
+
+- Under the chosen colour stand its code and its few words. Under the actions stays one quiet link, «Σύγκριση με άλλο χρώμα».
+- A collection with one photograph does not repeat it under the choices.
+- Terrazzo's own page has no opener: the maker gives one photograph for each collection, and the cards show it.
+- Parquet, panels and the other categories keep the page of D-216.
+- «Add to board» answers for a colour that has no article (`inc/moodboards/selection.php`).
+
 ## D-225 · 2026-12-25 · The pictures and the collected files are kept on the owner's computer, for any server he chooses
 
 **Decided by the owner.** During the build of D-224: "Either way you need to store pics and other data locally in my pc, so i can upload it

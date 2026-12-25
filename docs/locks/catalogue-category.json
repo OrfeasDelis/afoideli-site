@@ -2,9 +2,9 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 8,
+  "version": 9,
   "lockedOn": "2026-12-22",
-  "decision": "D-224",
+  "decision": "D-226",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -42,7 +42,7 @@
       "the first 24 products and a plain link to the next",
       "the makers and the showroom invitation",
       "on parquet and wall panels: the opening photograph, one view with its choices, the neighbouring categories",
-      "on natural materials: the opening photograph and a card for each collection; on a material of theirs every colour up to 96 in all, else 12 of each collection; or two mixes with their table, closed (D-224)",
+      "on natural materials: the opening photograph and a card for each family; on a family every collection, or every colour up to 96 in all, else 12 of each collection; or two mixes with their table, closed (D-224, D-226)",
       "on wellness: its four uses, then its models; on a use: its collections, then its models"
     ],
     "onDemand": [
@@ -107,22 +107,22 @@
     }
   },
   "pins": {
-    "docs/locks/catalogue-category.md": "816912f48a1636e60d947633ed38dd29dfb950d08119df5949e22c3cf6456c63",
-    "docs/design/pages/CATALOGUE_CATEGORY.md": "36044f3539e8060fcdf4ac94d19eab620a2a948447a7dd6b2763d558ed47d871",
+    "docs/locks/catalogue-category.md": "29e6c397d84c9ac39b6d09fa2204422b8bd79cf1954703e0da301afbc481328b",
+    "docs/design/pages/CATALOGUE_CATEGORY.md": "a9679c912d2e9bca6ad8146669cc48327a258e5ad04687e4fe4a5ec37f783bb9",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "a6542361e690ddd2800425b191dca5eb58f4267ca17e5ce4122e6b89eee7375a",
     "web/wp-content/themes/afoideli/inc/catalogue-category.php": "acc37edb15db664fd5e639a4e576ad23729ca7fe9ba5acf389bfbe34be84df37",
     "web/wp-content/themes/afoideli/inc/catalogue-views.php": "fd309e842e2da1d260e27272b57b99238830a609357fc8343cb7021357090e3c",
-    "web/wp-content/themes/afoideli/inc/catalogue-mixes.php": "67570bed5e501aa90db9f54e2486a81e9532a40786a6ef455d6414ca05baed90",
+    "web/wp-content/themes/afoideli/inc/catalogue-mixes.php": "afee52fa63e97be6438713add96460f51dbb465aa307433b6e3d98e3b35c2a3e",
     "web/wp-content/themes/afoideli/inc/browse.php": "f649915ae941f7f6272c11b3d9cfa64ed56004dc2dcde345c20920f0d1a4027e",
     "web/wp-content/themes/afoideli/views/catalogue-category.php": "c1ab6bb903527c46efe6b61cd690b8307f1827e4d09cce5fcf88ff74a14b51e8",
     "web/wp-content/themes/afoideli/views/catalogue-surface.php": "e7fdbac516d51b668380b520ac0196d0d3037e5436c9b799ff9157818a4c1874",
-    "web/wp-content/themes/afoideli/views/catalogue-mixes.php": "62c64f455a10e3545a2b7c089ca37c727a52176a0ee1af521f3e0b648bd913c8",
+    "web/wp-content/themes/afoideli/views/catalogue-mixes.php": "f0bd8898cba676f80fd336c305136561ae70d4426df0cd7cb7c220eb3a30d3e5",
     "web/wp-content/themes/afoideli/views/catalogue-uses.php": "a02ae84b21281e7cec97636e92f52801bac5bf9eee3a5018ad40d3b443e67522",
     "web/wp-content/themes/afoideli/views/use-cards.php": "602516741e91f68105e384b023989f45315b4b7f56eee67a49e3617924ee3b69",
     "web/wp-content/themes/afoideli/views/category-enquiry.php": "8a30ccb81671b0bd59566c3da8e2d54f1f521f448a38170bb38f57e9b0f782ed",
     "web/wp-content/themes/afoideli/views/catalogue-card.php": "8b72b9fc78873adf6f1a5cd8a3c85fee09fd13bb27d5954a97191babfd2b940a",
-    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "c3580c26364b59a68ba1933d7a1315d08c33e060c843c13b667825c78dcd9d7a",
-    "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "41d297bbd712af69e8b1220ffe5ad08fccd67d5d66555275086531946f89f481"
+    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "8a5f6177c183879de4ab6307120085f6f835776d5e2dab8ee14e7772cfe4fa8b",
+    "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "1347e96d9b4317dd4b151c25824f2074ac4df11331857a0c2b082cccea62236a"
   },
   "history": [
     {
@@ -172,6 +172,12 @@
       "date": "2026-12-25",
       "decision": "D-224",
       "note": "the specification quotes the line the page prints when two mixes share no measurement"
+    },
+    {
+      "version": 9,
+      "date": "2026-12-25",
+      "decision": "D-226",
+      "note": "Natural materials by family; a family's collections on the tiles' cards"
     }
   ]
 }

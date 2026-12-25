@@ -4,11 +4,11 @@ This family draws the page of every collection of tiles and, since D-216, of eve
 parquet, shading, accessories, wall panels, bathroom furniture, wellness, mirrors and radiators, in Greek and in English. It
 was designed and built on Florim SensiTerre. **What differs for the other categories** is in
 `docs/design/pages/TILE_COLLECTION.md`, "One template for every material (D-216)", which holds over what follows where they
-differ (natural materials also by D-224); what to collect for them is in `docs/design/collect/`. Everything below is written for tiles.
+differ (natural materials by D-226: they have the picker); what to collect for them is in `docs/design/collect/`. Everything below is written for tiles.
 
-**Tiles have the picker (D-221).** "Tiles: one picker (D-221)" of the specification holds over everything below for `category: tiles`: one
+**Tiles have the picker (D-221).** "Tiles: one picker (D-221)" of the specification holds over everything below for `category: tiles` and, since D-226, `natural-materials`: one
 photograph beside every choice, one selection, sizes as shapes, decors and special pieces chosen in place, two files and one question. The layout, the
-sections and the frames written below are those of the other nine categories. For tiles the page links, the tables of codes, the product cards, the
+sections and the frames written below are those of the other eight categories. For tiles the page links, the tables of codes, the product cards, the
 technical table and the phone's action row (D-122) are gone; each article is a link `?cod=` in the server's HTML.
 
 What to collect for it, beside the table of part 1:

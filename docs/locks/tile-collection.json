@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Collection page",
   "state": "locked",
-  "version": 23,
+  "version": 25,
   "lockedOn": "2026-12-13",
-  "decision": "D-224",
+  "decision": "D-226",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -296,19 +296,19 @@
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "eb29d3bed68d127b8d14ef28261d640a2496d4b46c4e3a50518bca93e271b1a6",
-    "docs/design/pages/TILE_COLLECTION.md": "a0f99153962e8208dffab433d6e66242f8502edf5302208a8185dc9b1939c868",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "b9855b92f7f3cb89c9bb4d645211a14091b3e4345cdc0252551a454693344ec3",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "c87705894378cb1c1c87b344724abc1c89245587ac1669875d69afa6efeab634",
-    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "6fe8db222e7f7937c1daccf80b0826ade19fae2eb7f5cc51055e1adedefeb315",
-    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "03aa8d191205b8f10929a2953495718d5e71a57b605d783e0bb41e7f6e3290cf",
+    "docs/locks/tile-collection.md": "2ad93eab5862bf979c1767b4166b455bb37fe5b66ae625460a52b5eb53e8e51b",
+    "docs/design/pages/TILE_COLLECTION.md": "be5f522051936b18f889c516674ac64dac999db12ef695392ed1fc02fc635743",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "c59498314b4384d11c8fb38a9d573afeea2f6b6d2335fcf39e3992a84dd29793",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "190e2c86ec4052a1cb2610dde870780f5a3eeaca0b5fe9d5935c76d47d65813b",
+    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "f351f554f55752bf25e816691ce599181b478c72400e4a661e63649c1ab016dc",
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "16e86a51435a279b8e0fec27a7fd5e84280fc7fac7d9deef7338e6aa1fd459c4",
     "web/wp-content/themes/afoideli/inc/family.php": "56d55199c6313a399c5d03d2f14cc0b111aa841295023f06e991bc6cb47a67d1",
     "web/wp-content/themes/afoideli/inc/pictures.php": "4eae4e219d28e3907058543117bfc932a22cdf54a7604bb1b274c8a317501354",
     "web/wp-content/themes/afoideli/inc/pictures.json": "2e3164f9a87e158c5fff88cfcc1e23c347d854494759802761d6519ab9f49203",
-    "web/wp-content/themes/afoideli/inc/tile-picker.php": "5ec3a06022802cdd7d1727ec7564302b4fa9c69eba76c4ef90c1e1bdaa7bcdf9",
-    "web/wp-content/themes/afoideli/views/tile-picker.php": "c53adfab602755436f839e143738e6513824549a74659a6f998538c6691d254a",
-    "web/wp-content/themes/afoideli/assets/css/tile-picker.css": "a7e224400edfbdfd69b9a239cd31db1fa8a16d92f1067d23d1a466457eee0bb6",
-    "web/wp-content/themes/afoideli/assets/js/tile-picker.js": "f2845aa0894c688d6afa269113beab25362bcd5cf46530744ec1c46c639bcff8"
+    "web/wp-content/themes/afoideli/inc/tile-picker.php": "169270a1c946043e69fce93cf6bba7c2c0027ddcee4df737b73e27d12a38af61",
+    "web/wp-content/themes/afoideli/views/tile-picker.php": "0f26875471b1f683d0a23e6e8c3ad225bad4f3e1ea57d114e7887b65aa72207f",
+    "web/wp-content/themes/afoideli/assets/css/tile-picker.css": "e0113f56fda5151380dffb9f7e276c45d78fece8f226de9f5f62ce6c60362839",
+    "web/wp-content/themes/afoideli/assets/js/tile-picker.js": "e971a3274f01a1abd4451f7a28aba3a060a835716b9d50d9b5efd5f37151f504"
   },
   "history": [
     {
@@ -448,6 +448,18 @@
       "date": "2026-12-25",
       "decision": "D-224",
       "note": "A natural material's mix has the ones beside it and its comparison; one without a picture is a choice too"
+    },
+    {
+      "version": 24,
+      "date": "2026-12-25",
+      "decision": "D-226",
+      "note": "Natural materials are on the tiles' picker, with two papers and no table"
+    },
+    {
+      "version": 25,
+      "date": "2026-12-25",
+      "decision": "D-226",
+      "note": "No documents are offered where the record has none"
     }
   ]
 }
