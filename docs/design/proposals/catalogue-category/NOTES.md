@@ -6,6 +6,8 @@ Catalogue category · GPT · 25 December 2026 · Natural materials with Euval Ma
 
 > Do something similar to tiles for natural materials category, parquet and wooden panel surfaces. For claude’s build, make sure they are also implemented in the menu as main categories, and also in the home page as main categories.
 
+> Ok but we also need to retain the accessories category, mirrors and shower panels. Also within wellness we need hammams, saunas, outdoor spa and “hydromassage bathtubs”.
+
 Use the Tiles opening photograph and compact catalogue controls. Go straight to a real choice. A terrazzo chip opens that mix, a board opens its colour or exact article, and a panel design opens its own sheet. All three are peers of Tiles in the menu and the homepage’s primary grid.
 
 | Category | Greek | English |
@@ -21,7 +23,7 @@ Use the Tiles opening photograph and compact catalogue controls. Go straight to 
 ### Homepage and menu are part of acceptance
 
 ![Primary categories on the homepage](screens/home-el.jpg)
-![Direct navigation in the menu](screens/menu-en.jpg)
+![Menu, Wellness and sauna navigation on phones](screens/menu-en.jpg)
 
 The two screens above are placement references. Keep the existing frame, homepage opener, brands, Moodboards and secondary navigation in WordPress. In `content/site/navigation.json` retain the first `frame.menu.groups` entry in this order on every page, in both languages and sizes.
 
@@ -33,10 +35,38 @@ The two screens above are placement references. Keep the existing frame, homepag
 All four names link directly to the respective category. Preserve the IDs. The hero slide configuration, menu groups and primary grid are independent. Set `frame.menu.featured` to the following order.
 
 ```json
-["tiles", "natural-materials", "parquet", "wall-panels", "sanitary", "taps", "kitchens", "wellness", "radiators"]
+["tiles", "natural-materials", "parquet", "wall-panels", "sanitary", "taps", "accessories", "mirrors", "enclosures", "kitchens", "wellness", "radiators"]
 ```
 
 Set `home.families` pictures for the three. Use the KOREN still, Noce Miele floor and Arch wall respectively. Preserve all six existing primary cards. Keep Sanitary ware as the first slide of `home.worlds`. Rebuild both languages through the frame import. Verify the three categories in the primary grid and directly inside the menu, exactly once per surface and never relegated to More. Check the rendered links independently of the data returned by the renderer. Respect publication status, with an approved category enquiry fallback until a public landing exists.
+
+### Bathroom categories and Wellness
+
+**The twelve primary homepage cards and the four Wellness destinations below supersede the earlier nine-card plan.** Retain all fourteen main category links in the menu in Greek and English. Keep the existing groupings. Bathroom furniture and Sunbreaks remain accessible from the menu and the secondary homepage links.
+
+| Main bathroom category | English label | Existing category path |
+| --- | --- | --- |
+| Αξεσουάρ μπάνιου | Bathroom accessories | `/categories/accessories/` |
+| Καθρέπτες | Mirrors | `/categories/mirrors/` |
+| Καμπίνες & πάνελ ντους | Shower panels & enclosures | `/categories/enclosures/` |
+
+Keep three separate full-size cards with the same priority and area as Taps. Keep the existing IDs, collection and product routes, search, brand relationships, filters and saved selections. The existing enclosures entry and Inda Indissima Walk In photograph represent glass screens and enclosures. Keep them distinct from the wood surface category and plumbing fittings. The store already has three accessory collections with 29 products and one mirror collection with no standalone products in the review data. A collection-only category must remain browsable. The reference shows examples. Retain the complete catalogue in the build.
+
+#### Four choices inside Wellness
+
+Keep one primary Wellness card and its parent link at `/categories/wellness/`. Add the four choices directly under Wellness in the menu and immediately below the opening image on its category page. Give each a server-rendered route that also works with JavaScript off. Keep the same slugs under `/en/`, reciprocal language links, breadcrumbs and Back behaviour. The menu label goes to the parent. Keep the four destinations visible on mobile without forcing visitors to open a product filter.
+
+| Greek | English | Path below the parent | Current review examples |
+| --- | --- | --- | --- |
+| Χαμάμ | Hammams | `hammams/` | Effe Yoku H, SH and Spa |
+| Σάουνες | Saunas | `saunas/` | Effe Yoku S, SH and Spa |
+| Σπα εξωτερικού χώρου | Outdoor Spa | `outdoor-spa/` | Outdoor spa enquiry |
+| Μπανιέρες υδρομασάζ | Hydromassage bathtubs | `hydromassage-bathtubs/` | Hydromassage bathtub enquiry |
+
+- Add the four child definitions in `content/taxonomy/categories.json` and wire the navigation, subpage routes, import, listing, search and breadcrumbs. Support several documented uses per product. Use one canonical product, one saved ID and one enquiry identity wherever a model appears. Show each model once on the parent. The two combined Effe models belong in both applicable lists. The word “Spa” in a model name gives no evidence of exterior installation.
+- Keep the existing Sanitary ware → Bathtubs route and ordinary bath listings. Add a Wellness link for a bathtub only where the source verifies hydromassage. An eligible product can appear in both places via the same canonical detail page. Do not copy records or move ordinary baths.
+- For Shower panels & enclosures, Outdoor Spa and Hydromassage bathtubs, keep the heading, useful planning question, contextual enquiry and showroom contacts while records are missing. Preserve the selected destination through the real request form and its delivery. No fabricated models, borrowed product pictures, empty grids, dead links, redirects to a generic category or publication of review records. Use the approved category-level image for shower screens. Follow the indexing policy for sparse pages and omit unsupported product markup.
+- When approved records arrive, populate each existing route through the import without renaming it. Add regression tests for absence of data, one matching product, multi-use products, category-only coverage, language switching, touch and keyboard use. Test all fourteen menu links, twelve homepage cards, all four child links in both locations, the ordinary bath route and each enquiry context independently of the rendered menu data.
 
 ![Parquet, Greek](screens/parquet-el.jpg)
 ![Wall panels, Greek](screens/panels-el.jpg)
@@ -98,14 +128,14 @@ No new product type. The listing needs a bounded projection of comparison values
 
 - v2 (D-131) and the D-221 Tiles opener extend to these three categories. Permit the verified sample and vertical floor study as single openings, with intentional crops. They are outside the horizontal room pool.
 - Catalogue category lock §2 changes the introductory layout, single-collection colour treatment, comparison, format selection and panel views in this scope. §1 and §4 need the additional derived data above. Keep §3 publication rules, bounded reads, the first 24 results, canonical paths and existing filter semantics. No changes to the other category callers.
-- The frame’s primary category membership and display label change in Claude’s build. Retain the D-211 groups. All code and records outside this proposal remain untouched here.
+- The frame’s primary grid grows to twelve categories and the menu keeps fourteen categories. Four new Wellness subpages and the missing-content enquiry state extend catalogue-category and frame behaviour. Update taxonomy, menu and import rules in Claude’s build. Retain the D-211 groups. All code and records outside this proposal remain untouched here.
 
 ## 8. Questions for the owner
 
-The review covers the longer wall-panel label, the three category placements, the two non-room openers and the selection behaviour. No new supplier claims are proposed.
+The review covers category labels, primary placement, the Wellness subcategories, the two non-room openers and the selection behaviour. No new supplier claims are proposed.
 
 ## 9. Not checked
 
 This proposal is a static reference. Its companion private preview illustrates full routes, saves on this device and email drafts. Other categories and brand pages are contextual excerpts. No WordPress release, import, production search, live enquiry submission, screen-reader audit or physical iPhone test was performed. Confirm server-side fallbacks without JavaScript, responsive image variants, reduced motion and budgets during the build.
 
-Browser checks included the Greek and English phone layout, desktop and tablet crops, the menu, grade restrictions, language switching, saved choice identity and panel filtering. The private preview’s two languages were checked against all 121 valid codes, the complete six-row comparison source, the nine primary links and all 88 panel sheets.
+Browser checks included the Greek and English phone layout, desktop and tablet crops, the menu, grade restrictions, language switching, saved choice identity and panel filtering. The private preview’s two languages were checked against all 121 valid codes, the complete six-row comparison source, the twelve primary links and all 88 panel sheets.

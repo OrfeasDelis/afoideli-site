@@ -269,3 +269,5 @@ if(detail){
   pick(!params.has('col')&&!deep);
  }
 }
+for(const b of $$('[data-interest]'))b.onclick=()=>request(T('Αίτημα πληροφοριών','Enquiry'),b.dataset.interest);
+for(const a of $$('.well-nav,.well-kind'))if(new URL(a.href).pathname===location.pathname)a.setAttribute('aria-current','page');
