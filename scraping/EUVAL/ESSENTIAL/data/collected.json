@@ -1,0 +1,991 @@
+{
+ "retrieved": "2026-12-25",
+ "robots": "euval.com/robots.txt (read 2026-11-21): a Yoast block «User-agent: * / Disallow:» (empty) and a sitemap line: everything is allowed, including /wp-content/uploads/. www.euval.com serves the same site. (not read again on 2026-12-25)",
+ "brand": {
+  "name": "Euval",
+  "printedName": "EUVAL® (EUVAL® terrazzo; the Italian site name «EUVAL® agglocemento»; the logo's alt «logo euval betonwerstein»)",
+  "site": "https://euval.com",
+  "legal": "Euragglo s.r.l.",
+  "vat": "03737580237",
+  "country": "Italy",
+  "address": "Via Domenico da Lugo 12 - 37023 Lugo di Grezzana - VR - Italy",
+  "about": "Through the use of the most advanced technologies we create EUVAL® terrazzo, a modern and natural material.",
+  "sourceUrl": "https://euval.com/en/collections/matheria/",
+  "printed": "Footer: «©2026 Euragglo s.r.l. - Via Domenico da Lugo 12 - 37023 Lugo di Grezzana - VR - Italy - P.IVA 03737580237»; Specification p. 2: «Producer EurAgglo s.r.l. - EUVAL® terrazzo»; catalogue: «In Verona, 1974, Pietro Nicolini and his sons came up with the concept of EUVAL® terrazzo.»"
+ },
+ "collection": {
+  "name": "Essential",
+  "category": "natural-materials",
+  "familyAsOwnerWrote": "Natural materials: natural terrazzo",
+  "pageUrl": "https://euval.com/en/collections/essential/",
+  "pageUrlIt": "https://euval.com/collezioni/essential/",
+  "designer": null,
+  "printedName": "«Essential Collection» (English heading)",
+  "intro": [
+   {
+    "lang": "en",
+    "text": "Terrazzo surfaces in minimal design",
+    "sourceUrl": "https://euval.com/en/collections/essential/",
+    "role": "subtitle"
+   },
+   {
+    "lang": "en",
+    "text": "Tone-on-tone chromatism for a new minimalist aesthetic, perfectly balancing simplicity, practicality and design.",
+    "sourceUrl": "https://euval.com/en/collections/essential/"
+   }
+  ],
+  "features": [
+   {
+    "lang": "en",
+    "text": "EUVAL® terrazzo comply to the quality standards of the norm EN 13748-1 e DIN 18500-1.",
+    "sourceUrl": "https://euval.com/wp-content/uploads/Specification-en.pdf#page=1",
+    "scope": "EUVAL® terrazzo"
+   },
+   {
+    "lang": "en",
+    "text": "EUVAL ® is a terrazzo produced with marble grits and white cement.",
+    "sourceUrl": "https://www.euval.com/en/technical-area/care-and-maintainance/",
+    "scope": "EUVAL® terrazzo"
+   }
+  ],
+  "colours": [
+   {
+    "name": "WEIBLA",
+    "code": "81.10",
+    "printed": "«81.10 WEIBLA» (collection page link and colour page heading); «81.10 WEIBLA» (the technical sheet's heading)",
+    "subtitle": "Delicate White Carrara marble aggregate Terrazzo on White Base",
+    "description": "Weibla is the ultimate white terrazzo, the fine grit and tone-on-tone white base create a bright and sophisticated material. The versatility of this terrazzo allows its application in different environments and architectural contexts.",
+    "swatch": "images/81.10-WEIBLA.jpg",
+    "pagePhoto": "images/Weibla.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/essential/81-10-weibla/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/81.10-Weibla.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.3 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "15.0 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,2 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/essential/"
+   },
+   {
+    "name": "WEIGREY",
+    "code": "81.20",
+    "printed": "«81.20 WEIGREY» (collection page link and colour page heading); «81.20 WEIGREY» (the technical sheet's heading)",
+    "subtitle": "Silver-Colored Marble Aggregate Terrazzo for Minimalist Aesthetic",
+    "description": "Small fragments of grits blend with the background creating a tone-on-tone terrazzo with light gray hues. A material with minimal aesthetics that meets contemporary design needs and can be applied in both residential and commercial settings.",
+    "swatch": "images/81.20-WEIGREY.jpg",
+    "pagePhoto": "images/81.20-WEIGREY-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/essential/81-20-weigrey/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/81.20-Weigrey.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.8 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "15.8 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,0 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/essential/"
+   },
+   {
+    "name": "SCHIBAS",
+    "code": "81.30",
+    "printed": "«81.30 SCHIBAS» (collection page link and colour page heading); «81.30 SCHIBAS» (the technical sheet's heading)",
+    "subtitle": "White and Beige Marble aggregates Terrazzo for Commercial Stairs and Floors",
+    "description": "A terrazzo in neutral tones, where a pattern of beige and white grits blend harmoniously to clad commercial and residential spaces in an elegant and versatile way.",
+    "swatch": "images/81.30-SCHIBAS.jpg",
+    "pagePhoto": "images/81.30-SCHIBAS-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/essential/81-30-schibas/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/81.30-Schibas.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.4 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "16.5 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,6 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/essential/"
+   },
+   {
+    "name": "SANEC",
+    "code": "81.40",
+    "printed": "«81.40 SANEC» (collection page link and colour page heading); «81.40 SANEC» (the technical sheet's heading)",
+    "subtitle": "Warm Toned Terrazzo for a Sophisticated Look",
+    "description": "A versatile terrazzo with warm tones that match with different types of materials such as wood and bronze. The neutral beige tones and monochromatic effect give the material a visually bright and sophisticated appearance in harmony with nature.",
+    "swatch": "images/81.40-SANEC.jpg",
+    "pagePhoto": "images/81.40-SANEC-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/essential/81-40-sanec/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/81.40-Sanec.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.2 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "13.9 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,9 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/essential/"
+   },
+   {
+    "name": "BOSKA",
+    "code": "81.50",
+    "printed": "«81.50 BOSKA» (collection page link and colour page heading); «81.50 BOSKA» (the technical sheet's heading)",
+    "subtitle": "Neutral-Toned Terrazzo for Pairing with Textured Elements",
+    "description": "A tone-on-tone terrazzo with a sand-colored hue, ideal for combining with other textural elements such as wood or bronze to create environments with a strong architectural impact.",
+    "swatch": "images/81.50-BOSKA.jpg",
+    "pagePhoto": "images/81.50-BOSKA-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/essential/81-50-boska/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/81.50-Boska.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "10.4 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "13.8 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,9 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/essential/"
+   },
+   {
+    "name": "KAYAN",
+    "code": "81.60",
+    "printed": "«81.60 KAYAN» (collection page link and colour page heading); «81.60 KAYAN» (the technical sheet's heading)",
+    "subtitle": "Ochre and Golden Hue Terrazzo for Bright Living Spaces",
+    "description": "Grits with golden hues are harmoniously arranged, creating a subtle but fascinating contrast to the ochre-colored base. This color combination gives this terrazzo a sense of warmth and brightness, perfect for settings that want to enhance the beauty of surfaces.",
+    "swatch": "images/81.60-KAYAN.jpg",
+    "pagePhoto": "images/81.60-KAYAN-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/essential/81-60-kayan/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/81.60-Kayan.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.4 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "18.1 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "4,9 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/essential/"
+   }
+  ],
+  "finishes": [],
+  "surfaces": [],
+  "sizes": [],
+  "decors": [],
+  "technical": [
+   {
+    "colour": "WEIBLA",
+    "code": "81.10",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,3 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.10-Weibla.pdf"
+   },
+   {
+    "colour": "WEIBLA",
+    "code": "81.10",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "15 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.10-Weibla.pdf"
+   },
+   {
+    "colour": "WEIBLA",
+    "code": "81.10",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,2 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.10-Weibla.pdf"
+   },
+   {
+    "colour": "WEIBLA",
+    "code": "81.10",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.10-Weibla.pdf"
+   },
+   {
+    "colour": "WEIBLA",
+    "code": "81.10",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.10-Weibla.pdf"
+   },
+   {
+    "colour": "WEIBLA",
+    "code": "81.10",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.10-Weibla.pdf"
+   },
+   {
+    "colour": "WEIGREY",
+    "code": "81.20",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,8 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.20-Weigrey.pdf"
+   },
+   {
+    "colour": "WEIGREY",
+    "code": "81.20",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "15,8 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.20-Weigrey.pdf"
+   },
+   {
+    "colour": "WEIGREY",
+    "code": "81.20",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.20-Weigrey.pdf"
+   },
+   {
+    "colour": "WEIGREY",
+    "code": "81.20",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.20-Weigrey.pdf"
+   },
+   {
+    "colour": "WEIGREY",
+    "code": "81.20",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.20-Weigrey.pdf"
+   },
+   {
+    "colour": "WEIGREY",
+    "code": "81.20",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.20-Weigrey.pdf"
+   },
+   {
+    "colour": "SCHIBAS",
+    "code": "81.30",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,4 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.30-Schibas.pdf"
+   },
+   {
+    "colour": "SCHIBAS",
+    "code": "81.30",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "16,5 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.30-Schibas.pdf"
+   },
+   {
+    "colour": "SCHIBAS",
+    "code": "81.30",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,6 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.30-Schibas.pdf"
+   },
+   {
+    "colour": "SCHIBAS",
+    "code": "81.30",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.30-Schibas.pdf"
+   },
+   {
+    "colour": "SCHIBAS",
+    "code": "81.30",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.30-Schibas.pdf"
+   },
+   {
+    "colour": "SCHIBAS",
+    "code": "81.30",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.30-Schibas.pdf"
+   },
+   {
+    "colour": "SANEC",
+    "code": "81.40",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,2 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.40-Sanec.pdf"
+   },
+   {
+    "colour": "SANEC",
+    "code": "81.40",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "13,9 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.40-Sanec.pdf"
+   },
+   {
+    "colour": "SANEC",
+    "code": "81.40",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,9 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.40-Sanec.pdf"
+   },
+   {
+    "colour": "SANEC",
+    "code": "81.40",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.40-Sanec.pdf"
+   },
+   {
+    "colour": "SANEC",
+    "code": "81.40",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.40-Sanec.pdf"
+   },
+   {
+    "colour": "SANEC",
+    "code": "81.40",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.40-Sanec.pdf"
+   },
+   {
+    "colour": "BOSKA",
+    "code": "81.50",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "10,4 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.50-Boska.pdf"
+   },
+   {
+    "colour": "BOSKA",
+    "code": "81.50",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "13,8 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.50-Boska.pdf"
+   },
+   {
+    "colour": "BOSKA",
+    "code": "81.50",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,9 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.50-Boska.pdf"
+   },
+   {
+    "colour": "BOSKA",
+    "code": "81.50",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.50-Boska.pdf"
+   },
+   {
+    "colour": "BOSKA",
+    "code": "81.50",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.50-Boska.pdf"
+   },
+   {
+    "colour": "BOSKA",
+    "code": "81.50",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.50-Boska.pdf"
+   },
+   {
+    "colour": "KAYAN",
+    "code": "81.60",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,4 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.60-Kayan.pdf"
+   },
+   {
+    "colour": "KAYAN",
+    "code": "81.60",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "18,1 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.60-Kayan.pdf"
+   },
+   {
+    "colour": "KAYAN",
+    "code": "81.60",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "4,9 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.60-Kayan.pdf"
+   },
+   {
+    "colour": "KAYAN",
+    "code": "81.60",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.60-Kayan.pdf"
+   },
+   {
+    "colour": "KAYAN",
+    "code": "81.60",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.60-Kayan.pdf"
+   },
+   {
+    "colour": "KAYAN",
+    "code": "81.60",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/81.60-Kayan.pdf"
+   }
+  ],
+  "applications": [
+   {
+    "text": "Floor tiles / Stairs / Skirtings and stairs-skirtings / Slabs («Find out how to customize your project», every colour page)",
+    "sourceUrl": "https://euval.com/en/collections/essential/81-10-weibla/"
+   }
+  ],
+  "images": [
+   {
+    "file": "images/81.10-WEIBLA.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/81.10-WEIBLA.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/",
+    "sourceUrl": "https://euval.com/en/collections/essential/",
+    "kind": "swatch",
+    "caption": "81.10 WEIBLA",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/81.10-WEIBLA-Bertold-Brecht-Schule-Nurnberg.jpg",
+    "url": "https://euval.com/wp-content/uploads/81.10-WEIBLA-Bertold-Brecht-Schule-Nurnberg.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/81-10-weibla/",
+    "sourceUrl": "https://euval.com/en/collections/essential/81-10-weibla/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/Weibla.jpg",
+    "url": "https://euval.com/wp-content/uploads/Weibla.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/81-10-weibla/",
+    "sourceUrl": "https://euval.com/en/collections/essential/81-10-weibla/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/81.20-WEIGREY.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/81.20-WEIGREY.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/",
+    "sourceUrl": "https://euval.com/en/collections/essential/",
+    "kind": "swatch",
+    "caption": "81.20 WEIGREY",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/81.20-WEIGREY-ZPF-Zentrum-fur-Psychiatrie-Reichenau.jpg",
+    "url": "https://euval.com/wp-content/uploads/81.20-WEIGREY-ZPF-Zentrum-fur-Psychiatrie-Reichenau.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/81-20-weigrey/",
+    "sourceUrl": "https://euval.com/en/collections/essential/81-20-weigrey/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/81.20-WEIGREY-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/81.20-WEIGREY-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/81-20-weigrey/",
+    "sourceUrl": "https://euval.com/en/collections/essential/81-20-weigrey/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/81.30-SCHIBAS.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/81.30-SCHIBAS.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/",
+    "sourceUrl": "https://euval.com/en/collections/essential/",
+    "kind": "swatch",
+    "caption": "81.30 SCHIBAS",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/81.30-SCHIBAS-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/81.30-SCHIBAS-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/81-30-schibas/",
+    "sourceUrl": "https://euval.com/en/collections/essential/81-30-schibas/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/81.40-SANEC.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/81.40-SANEC.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/",
+    "sourceUrl": "https://euval.com/en/collections/essential/",
+    "kind": "swatch",
+    "caption": "81.40 SANEC",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/81.40-SANEC-Apartment-Israel.jpg",
+    "url": "https://euval.com/wp-content/uploads/81.40-SANEC-Apartment-Israel.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/81-40-sanec/",
+    "sourceUrl": "https://euval.com/en/collections/essential/81-40-sanec/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/81.40-SANEC-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/81.40-SANEC-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/81-40-sanec/",
+    "sourceUrl": "https://euval.com/en/collections/essential/81-40-sanec/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/81.50-BOSKA.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/81.50-BOSKA.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/",
+    "sourceUrl": "https://euval.com/en/collections/essential/",
+    "kind": "swatch",
+    "caption": "81.50 BOSKA",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/81.50-BOSKA-School-Gute-Anger-Freising.jpg",
+    "url": "https://euval.com/wp-content/uploads/81.50-BOSKA-School-Gute-Anger-Freising.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/81-50-boska/",
+    "sourceUrl": "https://euval.com/en/collections/essential/81-50-boska/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/81.50-BOSKA-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/81.50-BOSKA-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/81-50-boska/",
+    "sourceUrl": "https://euval.com/en/collections/essential/81-50-boska/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/81.60-KAYAN.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/81.60-KAYAN.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/",
+    "sourceUrl": "https://euval.com/en/collections/essential/",
+    "kind": "swatch",
+    "caption": "81.60 KAYAN",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/81.60-KAYAN-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/81.60-KAYAN-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/essential/81-60-kayan/",
+    "sourceUrl": "https://euval.com/en/collections/essential/81-60-kayan/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   }
+  ],
+  "documents": [
+   {
+    "file": "documents/81.10-Weibla.pdf",
+    "url": "https://euval.com/wp-content/uploads/81.10-Weibla.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/essential/81-10-weibla/"
+   },
+   {
+    "file": "documents/81.20-Weigrey.pdf",
+    "url": "https://euval.com/wp-content/uploads/81.20-Weigrey.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/essential/81-20-weigrey/"
+   },
+   {
+    "file": "documents/81.30-Schibas.pdf",
+    "url": "https://euval.com/wp-content/uploads/81.30-Schibas.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/essential/81-30-schibas/"
+   },
+   {
+    "file": "documents/81.40-Sanec.pdf",
+    "url": "https://euval.com/wp-content/uploads/81.40-Sanec.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/essential/81-40-sanec/"
+   },
+   {
+    "file": "documents/81.50-Boska.pdf",
+    "url": "https://euval.com/wp-content/uploads/81.50-Boska.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/essential/81-50-boska/"
+   },
+   {
+    "file": "documents/81.60-Kayan.pdf",
+    "url": "https://euval.com/wp-content/uploads/81.60-Kayan.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/essential/81-60-kayan/"
+   },
+   {
+    "file": "documents/Specification-en.pdf",
+    "url": "https://euval.com/wp-content/uploads/Specification-en.pdf",
+    "title": "Specification",
+    "kind": "technical",
+    "pages": 4,
+    "textFile": null,
+    "label": "Download the specifications",
+    "languages": [
+     "en"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/essential/81-10-weibla/"
+   }
+  ],
+  "brandMediumValues": {
+   "sourceUrl": "https://euval.com/wp-content/uploads/Specification-en.pdf#page=4",
+   "heading": "EUVAL® MEDIUM VALUES",
+   "rows": [
+    [
+     "FLEXION RESISTANCE",
+     "EN 13748-1",
+     "≥ 5 N/mm²",
+     "9 N/mm²"
+    ],
+    [
+     "ABRASION RESISTANCE",
+     "EN 13748-1",
+     "≤ 30 cm³/ 50 cm²",
+     "17,8 cm³/ 50 cm²"
+    ],
+    [
+     "WATER ABSORPTION",
+     "EN 13748-1",
+     "≤ 8 %",
+     "3,1 %"
+    ],
+    [
+     "CLASSIFICATION OF ANTI SLIP PROPERTIES",
+     "DIN 51130",
+     null,
+     "R9 - R10 - R11"
+    ],
+    [
+     "FIRE RESISTANCE",
+     "EN 13748-1",
+     "A1fl NOT FLAMMABLE",
+     "A1fl NOT FLAMMABLE"
+    ],
+    [
+     "SPECIFIC GRAVITY",
+     null,
+     null,
+     "2.600 kg/m³"
+    ]
+   ],
+   "note": "EUVAL® averages across its terrazzo, not Matheria's: the colour sheets print Matheria's own values (technical[])."
+  },
+  "tolerances": [],
+  "laying": [],
+  "care": []
+ },
+ "products": [],
+ "notes": [
+  "Sources read on 2026-12-25: the English collection page, its 6 colour pages and each colour's one-page technical data sheet. The page's list of colours, in its order, is the list here.",
+  "Technical values: read from the text layer of each original sheet, whose own heading prints the colour's code and name; the heading, the norm, the required value and the EUVAL® value were compared for every colour with the colour page's own table and with the register of design #146, and agree. The declared requirement and the EUVAL® value are kept apart.",
+  "The colour pages' table adds a compressive strength that no sheet prints; it stays in webTechnical."
+ ]
+}

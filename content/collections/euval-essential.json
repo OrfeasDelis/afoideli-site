@@ -1,0 +1,459 @@
+{
+  "id": "euval-essential",
+  "slug": "euval-essential",
+  "status": "review",
+  "sources": [
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/ESSENTIAL/documents/81.10-Weibla.pdf",
+      "url": "https://euval.com/wp-content/uploads/81.10-Weibla.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/ESSENTIAL/documents/81.20-Weigrey.pdf",
+      "url": "https://euval.com/wp-content/uploads/81.20-Weigrey.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/ESSENTIAL/documents/81.30-Schibas.pdf",
+      "url": "https://euval.com/wp-content/uploads/81.30-Schibas.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/ESSENTIAL/documents/81.40-Sanec.pdf",
+      "url": "https://euval.com/wp-content/uploads/81.40-Sanec.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/ESSENTIAL/documents/81.50-Boska.pdf",
+      "url": "https://euval.com/wp-content/uploads/81.50-Boska.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/ESSENTIAL/documents/81.60-Kayan.pdf",
+      "url": "https://euval.com/wp-content/uploads/81.60-Kayan.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Specification, technical (PDF)",
+      "file": "scraping/EUVAL/MATHERIA/documents/Specification-en.pdf",
+      "url": "https://euval.com/wp-content/uploads/Specification-en.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, website",
+      "file": null,
+      "url": "https://euval.com/en/collections/essential/",
+      "retrieved": "2026-12-25"
+    }
+  ],
+  "order": 3,
+  "unknown": [
+    "No article code is printed for a size, thickness or surface: the codes are the colours' (mixes').",
+    "The colour pages print a compressive strength that no sheet prints; it is not shown.",
+    "Euval prints its surfaces, sizes and thicknesses for all its terrazzo; no page or sheet read ties one to a colour of this collection, so the record shows none.",
+    "The collection page has no opening photograph. The record's photograph is the one Euval prints on the colour page of 81.40 SANEC; Euval prints no photographer for it.",
+    "The short descriptions of the colours are Afoi Deli's draft (design #146), checked against each colour's page and swatch and awaiting the owner's review.",
+    "The source prints no Greek: the Greek copy of this record translates its English text (Euval's Essential collection page (en), «Tone-on-tone chromatism», with the six colours it lists and the colour pages' own descriptions; the small chips seen on the six swatches) and awaits the owner's review.",
+    "The source prints no Greek: on the Greek page the technical table gives the printed words «Value required» as «Απαιτούμενη τιμή», through the site's word list (scripts/lib/digest/words.ts); figures, units, classes, codes, norms and names stay as printed, and the English page shows the table as printed. The Greek awaits the owner's review."
+  ],
+  "name": "Essential",
+  "brand": "euval",
+  "category": "natural-materials",
+  "sub": "natural-terrazzo",
+  "summary": {
+    "el": "Συλλογή terrazzo σε έξι χρώματα, με ψηφίδες σε τόνους κοντά στο χρώμα της βάσης.",
+    "en": "A terrazzo collection in six colours, with chips close in tone to the background."
+  },
+  "intro": {
+    "el": "Η συλλογή Essential έχει έξι χρώματα τόνο σε τόνο: λευκό, ανοιχτό γκρι, μπεζ, άμμο και ώχρα. Οι ψηφίδες είναι μικρές και μένουν κοντά στο χρώμα της βάσης.",
+    "en": "Essential comes in six tone-on-tone colours: white, light grey, beige, sand and ochre. The chips are small and stay close to the colour of the background."
+  },
+  "lead": {
+    "el": "Μικρές ψηφίδες σε τόνους κοντά στο χρώμα της βάσης.",
+    "en": "Fine chips close in colour to the background."
+  },
+  "facts": [
+    {
+      "el": "6 χρώματα",
+      "en": "6 colours"
+    }
+  ],
+  "keyFacts": [],
+  "colours": [
+    {
+      "id": "weibla",
+      "name": "WEIBLA",
+      "swatch": "/media/euval/essential/81-10-weibla.webp",
+      "status": "documented",
+      "note": {
+        "el": "81.10",
+        "en": "81.10"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Λεπτοί λευκοί κόκκοι σε λευκή βάση.",
+        "en": "Fine white grains on a white ground."
+      }
+    },
+    {
+      "id": "weigrey",
+      "name": "WEIGREY",
+      "swatch": "/media/euval/essential/81-20-weigrey.webp",
+      "status": "documented",
+      "note": {
+        "el": "81.20",
+        "en": "81.20"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Μικρές ψηφίδες στον ίδιο ανοιχτό γκρι τόνο με τη βάση.",
+        "en": "Small chips blend into a light grey background."
+      }
+    },
+    {
+      "id": "schibas",
+      "name": "SCHIBAS",
+      "swatch": "/media/euval/essential/81-30-schibas.webp",
+      "status": "documented",
+      "note": {
+        "el": "81.30",
+        "en": "81.30"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Μικρές μπεζ και λευκές ψηφίδες σε ουδέτερους τόνους.",
+        "en": "Beige and white flecks form a fine neutral pattern."
+      }
+    },
+    {
+      "id": "sanec",
+      "name": "SANEC",
+      "swatch": "/media/euval/essential/81-40-sanec.webp",
+      "status": "documented",
+      "note": {
+        "el": "81.40",
+        "en": "81.40"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Ζεστή μπεζ επιφάνεια με ελάχιστες τονικές διαφορές.",
+        "en": "Warm beige with very little contrast between grains."
+      }
+    },
+    {
+      "id": "boska",
+      "name": "BOSKA",
+      "swatch": "/media/euval/essential/81-50-boska.webp",
+      "status": "documented",
+      "note": {
+        "el": "81.50",
+        "en": "81.50"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Ψηφίδες και βάση σε τόνους της άμμου.",
+        "en": "Sand tones run through the chips and the background."
+      }
+    },
+    {
+      "id": "kayan",
+      "name": "KAYAN",
+      "swatch": "/media/euval/essential/81-60-kayan.webp",
+      "status": "documented",
+      "note": {
+        "el": "81.60",
+        "en": "81.60"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Χρυσαφένιες ψηφίδες σε βάση στο χρώμα της ώχρας.",
+        "en": "Golden grains on an ochre ground."
+      }
+    }
+  ],
+  "coverColours": [
+    "sanec",
+    "boska",
+    "kayan"
+  ],
+  "surfaces": [],
+  "formats": {},
+  "formatLegend": [],
+  "material": {},
+  "applications": [
+    "floor"
+  ],
+  "thickness": [],
+  "formatGroups": [],
+  "media": {
+    "card": {
+      "src": "/media/euval/essential/81-40-sanec-apartment-israel.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": {
+        "el": "Δάπεδο terrazzo 81.40 SANEC σε ανοιχτόχρωμο διαμέρισμα με ξύλινα ντουλάπια κουζίνας και βιβλιοθήκη",
+        "en": "A floor in 81.40 SANEC terrazzo in a pale apartment with wooden kitchen units and a bookcase"
+      },
+      "caption": {
+        "el": "81.40 SANEC",
+        "en": "81.40 SANEC"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  },
+  "technical": {
+    "columns": [
+      {
+        "el": "Απαιτούμενη τιμή",
+        "en": "Value required"
+      },
+      "81.10 WEIBLA",
+      "81.20 WEIGREY",
+      "81.30 SCHIBAS",
+      "81.40 SANEC",
+      "81.50 BOSKA",
+      "81.60 KAYAN"
+    ],
+    "source": {
+      "el": "Euval, τα τεχνικά φυλλάδια των έξι χρωμάτων Essential (ένα ανά χρώμα)",
+      "en": "Euval, the technical data sheets of the six Essential colours (one per colour)"
+    },
+    "rows": [
+      {
+        "label": {
+          "el": "Αντοχή σε κάμψη",
+          "en": "Flexion resistance"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          "≥ 5 N/mm²",
+          "8,3 N/mm²",
+          "9,8 N/mm²",
+          "9,4 N/mm²",
+          "8,2 N/mm²",
+          "10,4 N/mm²",
+          "8,4 N/mm²"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντοχή σε τριβή",
+          "en": "Abrasion resistance"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          "≤ 30 cm³/ 50 cm²",
+          "15 cm³/ 50 cm²",
+          "15,8 cm³/ 50 cm²",
+          "16,5 cm³/ 50 cm²",
+          "13,9 cm³/ 50 cm²",
+          "13,8 cm³/ 50 cm²",
+          "18,1 cm³/ 50 cm²"
+        ]
+      },
+      {
+        "label": {
+          "el": "Υδαταπορρόφηση",
+          "en": "Water absorption"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          "≤ 8 %",
+          "3,2 %",
+          "3 %",
+          "3,6 %",
+          "3,9 %",
+          "3,9 %",
+          "4,9 %"
+        ]
+      },
+      {
+        "label": {
+          "el": "Κατάταξη αντιολισθητικότητας",
+          "en": "Classification of anti slip properties"
+        },
+        "norm": "DIN 51130",
+        "values": [
+          "",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντίδραση στη φωτιά",
+          "en": "Fire resistance"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          }
+        ],
+        "span": true
+      },
+      {
+        "label": {
+          "el": "Ειδικό βάρος",
+          "en": "Specific gravity"
+        },
+        "norm": "",
+        "values": [
+          "",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³"
+        ]
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 81.10 WEIBLA",
+        "en": "Technical data sheet 81.10 WEIBLA"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 81.20 WEIGREY",
+        "en": "Technical data sheet 81.20 WEIGREY"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 81.30 SCHIBAS",
+        "en": "Technical data sheet 81.30 SCHIBAS"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 81.40 SANEC",
+        "en": "Technical data sheet 81.40 SANEC"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 81.50 BOSKA",
+        "en": "Technical data sheet 81.50 BOSKA"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 81.60 KAYAN",
+        "en": "Technical data sheet 81.60 KAYAN"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Προδιαγραφές terrazzo EUVAL®",
+        "en": "EUVAL® terrazzo specification"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    }
+  ],
+  "enquiry": {
+    "types": [
+      "samples",
+      "info"
+    ]
+  }
+}
