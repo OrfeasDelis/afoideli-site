@@ -2,9 +2,9 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 9,
+  "version": 10,
   "lockedOn": "2026-12-22",
-  "decision": "D-226",
+  "decision": "D-227",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -41,8 +41,9 @@
       "the filters as links, one line for each group with at least two choices",
       "the first 24 products and a plain link to the next",
       "the makers and the showroom invitation",
-      "on parquet and wall panels: the opening photograph, one view with its choices, the neighbouring categories",
+      "on parquet's formats and wall panels: the opening photograph, one view with its choices, the neighbouring categories",
       "on natural materials: the opening photograph and a card for each family; on a family every collection, or every colour up to 96 in all, else 12 of each collection; or two mixes with their table, closed (D-224, D-226)",
+      "on parquet (D-227): the opening photograph and a card for each maker; on a maker every collection, or every colour up to 96 in all",
       "on wellness: its four uses, then its models; on a use: its collections, then its models"
     ],
     "onDemand": [
@@ -107,21 +108,21 @@
     }
   },
   "pins": {
-    "docs/locks/catalogue-category.md": "29e6c397d84c9ac39b6d09fa2204422b8bd79cf1954703e0da301afbc481328b",
-    "docs/design/pages/CATALOGUE_CATEGORY.md": "a9679c912d2e9bca6ad8146669cc48327a258e5ad04687e4fe4a5ec37f783bb9",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "a6542361e690ddd2800425b191dca5eb58f4267ca17e5ce4122e6b89eee7375a",
-    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "acc37edb15db664fd5e639a4e576ad23729ca7fe9ba5acf389bfbe34be84df37",
-    "web/wp-content/themes/afoideli/inc/catalogue-views.php": "fd309e842e2da1d260e27272b57b99238830a609357fc8343cb7021357090e3c",
-    "web/wp-content/themes/afoideli/inc/catalogue-mixes.php": "afee52fa63e97be6438713add96460f51dbb465aa307433b6e3d98e3b35c2a3e",
+    "docs/locks/catalogue-category.md": "cf0b2538f60cbfec3f72ac1f781ab3ab7369b7cdf83a2ea8747decd3f60db915",
+    "docs/design/pages/CATALOGUE_CATEGORY.md": "84b5c44ea04b0e479f8607b9610a7109edfd26a1184045192d857174dd7d022a",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "b1287be7dcfa24843cdeac7514499fb7d5da209099056ee56632944df38bbcb1",
+    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "ab20f1ecce33659a066abc3c14e520a61d75472899a0af89367d0ee842894cbe",
+    "web/wp-content/themes/afoideli/inc/catalogue-views.php": "0a7513ee8bef69c211a3bd700b7e0666c1d23148a95858b99ab1587aa98f6fe5",
+    "web/wp-content/themes/afoideli/inc/catalogue-mixes.php": "9c1ba6fb21992751d97a190518c7134234b5d5f4b66ee7750826f08304a81e3d",
     "web/wp-content/themes/afoideli/inc/browse.php": "f649915ae941f7f6272c11b3d9cfa64ed56004dc2dcde345c20920f0d1a4027e",
     "web/wp-content/themes/afoideli/views/catalogue-category.php": "c1ab6bb903527c46efe6b61cd690b8307f1827e4d09cce5fcf88ff74a14b51e8",
     "web/wp-content/themes/afoideli/views/catalogue-surface.php": "e7fdbac516d51b668380b520ac0196d0d3037e5436c9b799ff9157818a4c1874",
-    "web/wp-content/themes/afoideli/views/catalogue-mixes.php": "f0bd8898cba676f80fd336c305136561ae70d4426df0cd7cb7c220eb3a30d3e5",
+    "web/wp-content/themes/afoideli/views/catalogue-mixes.php": "8f97056e71d9531b6cfd8556b3c1196e0f7e5b9c4596e54ef4612c27a6153a9c",
     "web/wp-content/themes/afoideli/views/catalogue-uses.php": "a02ae84b21281e7cec97636e92f52801bac5bf9eee3a5018ad40d3b443e67522",
     "web/wp-content/themes/afoideli/views/use-cards.php": "602516741e91f68105e384b023989f45315b4b7f56eee67a49e3617924ee3b69",
     "web/wp-content/themes/afoideli/views/category-enquiry.php": "8a30ccb81671b0bd59566c3da8e2d54f1f521f448a38170bb38f57e9b0f782ed",
     "web/wp-content/themes/afoideli/views/catalogue-card.php": "8b72b9fc78873adf6f1a5cd8a3c85fee09fd13bb27d5954a97191babfd2b940a",
-    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "8a5f6177c183879de4ab6307120085f6f835776d5e2dab8ee14e7772cfe4fa8b",
+    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "14cceaa9b62c6e89ec7e84fa40718d6b667b8a73b4968cc26c3e74797bb6a752",
     "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "1347e96d9b4317dd4b151c25824f2074ac4df11331857a0c2b082cccea62236a"
   },
   "history": [
@@ -178,6 +179,12 @@
       "date": "2026-12-25",
       "decision": "D-226",
       "note": "Natural materials by family; a family's collections on the tiles' cards"
+    },
+    {
+      "version": 10,
+      "date": "2026-12-25",
+      "decision": "D-227",
+      "note": "Parquet by maker, collection and colour: the maker's page with its collections, colours and rooms"
     }
   ]
 }

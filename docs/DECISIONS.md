@@ -9,6 +9,31 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-227 · 2026-12-25 · Parquet goes maker, collection, colour, and its collections have the tiles' page
+
+**Decided by the owner**, by merging the design of #153, 25 December 2026, evening: "I merged parquet as well, build it and deploy it as well".
+Merging the pull request approves the build.
+
+It replaces D-223's first choice for parquet (colours or formats), D-216's page for a parquet collection, and the line of D-226 that kept parquet on it.
+
+1. **`/categories/parquet/` shows its makers.** One large card for each (`AFOIDELI_LCAT_BY_MAKER`), with its counts. Its opener turns through the floors
+   photographed in a room, each to that colour.
+2. **`/categories/parquet/<maker>/` is a new page**: «Συλλογές», «Χρώματα» (`?view=colours`), «Χώροι» (`?view=settings`). «Συλλογές» opens, one collection too.
+   The maker's own profile, `/brands/<maker>/`, stays.
+3. **A parquet collection is on the tiles' picker.** «Χρώματα» lays the strip of grain in whole courses; «Χώροι» shows that colour's own room. The arrows, the swipe
+   and the samples change the colour. Pattern, size, grade and the exact code are under one closed fold; facts and papers under another.
+4. **A colour without its own room keeps its strip,** and «Χώροι» is not offered for it. Another colour's room is never shown for it.
+5. `?view=formats&of&size&grade` and every `?cod=`, `?col=` address hold. `&mode=settings` opens a colour in its room.
+
+**Decided by the build, for the owner:**
+
+- The texts are the record's, not the proposal's: the card's summary, the wood's name («Δρυς») and the introduction.
+- In «Χώροι» only the colours that have a room are listed; no frame waits for a picture.
+- The records name one room of nine, Noce Miele. The other eight are added in a pull request of their own, once the pictures are in the store: a record that
+  names a picture the store lacks would show a broken frame.
+- Until a second room is there, the maker's card and the opener show the same photograph, and the gallery under the choices is left out.
+- The page of D-216 lost what only parquet used: the strip in courses and the grades that cannot be chosen.
+
 ## D-226 · 2026-12-25 · Terrazzo is a family inside natural materials, and its collections have the tiles' page
 
 **Decided by the owner** on staging, with marked screenshots, 25 December 2026: "i dont want bloated technical documentation, only perhaps
