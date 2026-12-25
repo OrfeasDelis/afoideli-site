@@ -30,7 +30,7 @@ hold falls to the first mix, or the one after the other side's; the same mix twi
 **Which rows** (`afoideli_lcat_pair_rows()`). Columns are joined to colours by printed code and name.
 One collection: every row, a missing value «–». Two: a row stays when both tables have one row, and one only, of that property (its English label) and that
 printed standard, and both values are a plain measured number in the same unit. `≥ 5`, `R9 - R10`, `A1fl` and a row without a standard are not. No row
-left: no disclosure; the line «Δεν υπάρχουν κοινές μετρήσεις» and a link to the form.
+left: no disclosure; the line «Τα δύο φυλλάδια δεν έχουν κοινή μέτρηση.» and a link to the form.
 
 **Samples and questions.** `/contact?type=samples&items=<collection>.<colour>[,<collection>.<colour>]#enquiry`. The server names what the records hold and drops the
 rest; the form lists the names and sends the addresses; the server resolves each again.

@@ -9,6 +9,17 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-225 · 2026-12-25 · The pictures and the collected files are kept on the owner's computer, for any server he chooses
+
+**Decided by the owner.** During the build of D-224: "Either way you need to store pics and other data locally in my pc, so i can upload it
+in whatever server i choose (cloudfare in this case currently)".
+
+1. A collection's originals (`scraping/<BRAND>/<COLLECTION>/images`, `documents`, and `scraping/<BRAND>/raw`), its web pictures (`public/media`) and their
+   smaller sizes (`public/media-widths`) are put in his checkout on his computer before its pull request is called ready. None of them is in Git.
+2. He uploads them. A session does not choose the store for him.
+3. **Not decided here:** moving the site to Cloudflare. What reads the pictures is unchanged: the store of `mediaBase` (D-026, D-121) or the site's own
+   server (D-220). Changing it is a folder copy and one setting, when he names the address.
+
 ## D-224 · 2026-12-25 · Terrazzo: the range by collection, two mixes from any collection, and samples of what is on the screen
 
 **Decided by the owner** with the merge of the design (#146) and his build brief of 25 December 2026: "An architect with the code 82.90

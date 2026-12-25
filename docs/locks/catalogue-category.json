@@ -2,7 +2,7 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 7,
+  "version": 8,
   "lockedOn": "2026-12-22",
   "decision": "D-224",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
@@ -108,7 +108,7 @@
   },
   "pins": {
     "docs/locks/catalogue-category.md": "816912f48a1636e60d947633ed38dd29dfb950d08119df5949e22c3cf6456c63",
-    "docs/design/pages/CATALOGUE_CATEGORY.md": "769b28ebb05b1f5e3001d2f47ef4a5d670d31b07447b3538063b1cf472f9b08a",
+    "docs/design/pages/CATALOGUE_CATEGORY.md": "36044f3539e8060fcdf4ac94d19eab620a2a948447a7dd6b2763d558ed47d871",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "a6542361e690ddd2800425b191dca5eb58f4267ca17e5ce4122e6b89eee7375a",
     "web/wp-content/themes/afoideli/inc/catalogue-category.php": "acc37edb15db664fd5e639a4e576ad23729ca7fe9ba5acf389bfbe34be84df37",
     "web/wp-content/themes/afoideli/inc/catalogue-views.php": "fd309e842e2da1d260e27272b57b99238830a609357fc8343cb7021357090e3c",
@@ -166,6 +166,12 @@
       "date": "2026-12-25",
       "decision": "D-224",
       "note": "Natural materials by collection and colour, two mixes of any two collections (D-224)"
+    },
+    {
+      "version": 8,
+      "date": "2026-12-25",
+      "decision": "D-224",
+      "note": "the specification quotes the line the page prints when two mixes share no measurement"
     }
   ]
 }
