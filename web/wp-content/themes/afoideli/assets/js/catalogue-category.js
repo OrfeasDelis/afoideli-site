@@ -231,7 +231,7 @@
     if (!link || !plain(event)) return;
     event.preventDefault();
     // The line of collections stays in reach far down the page: another collection starts at its top.
-    if (link.closest(".cm-series")) { show(link.href, true).then(done => { if (done && browse().getBoundingClientRect().top < 0) root.querySelector(".cm-series").scrollIntoView({ block: "start", behavior: "instant" }); }); return; }
+    if (link.closest(".cm-series")) { show(link.href, true).then(done => { if (done && browse().getBoundingClientRect().top < 0) root.querySelector(".cm-range").scrollIntoView({ block: "start", behavior: "instant" }); }); return; }
     if (link.dataset.in === undefined) { if (!request) more(link).then(cards => cards?.[0]?.focus({ preventScroll: true })); return; }
     show(link.href, true);
   });

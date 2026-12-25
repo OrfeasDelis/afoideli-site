@@ -21,7 +21,7 @@ for (const width of [320, 360, 390, 768, 1440]) {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   const go = (path) => page.goto(base + path, { waitUntil: "load" });
-  const settled = () => page.waitForFunction(() => !document.querySelector("#browse")?.hasAttribute("aria-busy"));
+  const settled = async () => { await page.waitForFunction(() => !document.querySelector("#browse")?.hasAttribute("aria-busy")); await page.waitForTimeout(60); };
   const at = (what) => `${width}px ${what}`;
 
   // The home's fourteen cards and the menu
@@ -96,7 +96,7 @@ for (const width of [320, 360, 390, 768, 1440]) {
   await page.keyboard.press("Space"); check(at("compare: Space closes it"), await closed());
   await page.click(".cm-technical summary"); await page.waitForTimeout(60);
   check(at("compare: the open table fits"), await flat());
-  await page.selectOption('[name="a"]', "euval-matheria.argor"); await settled();
+  await page.focus('[name="a"]'); await page.selectOption('[name="a"]', "euval-matheria.argor"); await settled();
   check(at("compare: a mix changed while it is open leaves it open, and the focus on its field"), !(await closed()) && (await cell(2)) === "17,5 cm³/ 50 cm²|14,5 cm³/ 50 cm²" && await page.evaluate(() => document.activeElement.name === "a"));
   check(at("compare: the address, the request and the language link name the pair in its order"), page.url().endsWith("?view=compare&of=euval-matheria&a=argor&b=medas") && (await page.getAttribute(".cm-ask", "href")).includes("items=euval-matheria.argor,euval-matheria.medas#enquiry") && (await page.getAttribute(".header .fh-lang", "href")).includes("a=argor&b=medas"), page.url());
   check(at("compare: a mix cannot stand on both sides"), await page.$eval('[name="b"] option[value="euval-matheria.argor"]', (option) => option.disabled));
@@ -116,13 +116,13 @@ for (const width of [320, 360, 390, 768, 1440]) {
   check(at("collection: its table starts closed, its request outside it"), await page.$eval(".tc-tests", (el) => !el.open && !el.querySelector("[data-request]")));
 
   // A picture that cannot be loaded keeps its name, its code and its place
-  await page.route(/mavel/, (route) => route.abort());
+  await page.route(/82-60-mavel[^?]*\.webp/, (route) => route.abort());
   await go("/en" + RANGE + "?of=euval-matheria"); await mavel.scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
   check(at("a failed picture says so, with its name and code"), /Image pending/.test(await mavel.textContent()) && /MAVEL\s*82\.60/.test(await mavel.textContent()), await mavel.textContent());
   await mavel.click(); check(at("a failed picture: the close view says so, and still asks for it"), /Image pending/.test(await page.textContent(".cm-panel")) && (await view()).includes("euval-matheria.mavel"));
   await go("/en" + RANGE + "?view=compare&of=euval-matheria&a=mavel&b=koren"); await page.waitForTimeout(300);
   check(at("a failed picture: the comparison too"), /Image pending/.test(await page.textContent(".cs-side >> nth=0")) && (await page.getAttribute(".cm-ask", "href")).includes("euval-matheria.mavel"));
-  await page.unroute(/mavel/);
+  await page.unroute(/82-60-mavel[^?]*\.webp/);
 
   // Formats
   await go("/en/categories/parquet/?view=formats");

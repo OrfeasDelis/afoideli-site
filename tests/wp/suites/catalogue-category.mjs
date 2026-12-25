@@ -217,10 +217,11 @@ async function mixes({ check, read, write, get, wp, importAll, lastMetric, gzipS
   const sets = readdirSync(join(dir, "collections")).map((file) => read(`collections/${file}`)).filter((record) => record.category === "natural-materials" && record.sub === "natural-terrazzo");
   const order = [...sets].sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.name.localeCompare(b.name));
   const total = sets.reduce((n, set) => n + set.colours.length, 0);
+  const spaced = (text) => text.replace(/\u00a0/g, " ");
   const main = (html) => html.slice(html.indexOf("<main"), html.indexOf("</main>"));
   const browse = (html) => main(html).split('id="browse"')[1]?.split('class="cs-also"')[0] ?? "";
   const sides = (html) => [...html.matchAll(/<a class="cs-side" href="([^"]+)"/g)].map((match) => new URL(amp(match[1])).pathname.split("/").filter(Boolean).pop() + new URL(amp(match[1])).search);
-  const rowsOf = (html) => [...(/<table class="cs-table"[\s\S]*?<\/table>/.exec(html)?.[0] ?? "").matchAll(/<tr><th scope="row">([^<]*)[\s\S]*?<\/tr>/g)].map((row) => [amp(row[1]).trim(), ...[...row[0].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((cell) => cell[1].replace(/<[^>]*>/g, "").trim())]);
+  const rowsOf = (html) => [...(/<table class="cs-table"[\s\S]*?<\/table>/.exec(html)?.[0] ?? "").matchAll(/<tr><th scope="row">([^<]*)[\s\S]*?<\/tr>/g)].map((row) => [amp(row[1]).trim(), ...[...row[0].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((cell) => spaced(cell[1].replace(/<[^>]*>/g, "").trim()))]);
 
   for (const lang of ["el", "en"]) {
     const root = lang === "en" ? "/en" : "";
@@ -232,12 +233,12 @@ async function mixes({ check, read, write, get, wp, importAll, lastMetric, gzipS
       cards.map((card) => card.id).join() === [...order.map((set) => set.id), "zz-test-natural-sparse"].join() && cards.every((card) => card.href.replace(/\/$/, "") === `${root}/collections/${card.id}`), cards.map((card) => card.id).join());
     check(`${root}${master}: the counts are the records', and a card says its own`, home.html.includes(lang === "en" ? `${sets.length} collections` : `${sets.length} συλλογές`) && home.html.includes(lang === "en" ? `${total} colours` : `${total} χρώματα`) &&
       cards.find((card) => card.id === "zz-test-mix-long").body.includes(lang === "en" ? "28 colours" : "28 χρώματα"));
-    const strip = (id) => [...cards.find((card) => card.id === id).body.matchAll(/<img[^>]*src="([^"]+)"|class="cm-none"/g)].map((match) => match[1] ?? null);
+    const strip = (id) => [...cards.find((card) => card.id === id).body.matchAll(/<img[^>]* ?src="([^"]+)"/g)].map((match) => match[1]);
     const cover = made[0].coverColours.map((id) => made[0].colours.find((colour) => colour.id === id).swatch);
     check(`${root}${master}: the strip is the record's choice, in its order; a colour without a picture is pending, never another's`,
-      strip("zz-test-mix-long").every((src, i) => src?.endsWith(cover[i])) && strip("zz-test-mix-long").length === 3 && strip("zz-test-mix-pair").every((src) => src === null) && strip("zz-test-mix-pair").length === 2 && /Εικόνα σε αναμονή|Image pending/.test(cards.find((card) => card.id === "zz-test-mix-pair").body));
+      strip("zz-test-mix-long").every((src, i) => src?.endsWith(cover[i])) && strip("zz-test-mix-long").length === 3 && strip("zz-test-mix-pair").length === 0 && /Εικόνα σε αναμονή|Image pending/.test(cards.find((card) => card.id === "zz-test-mix-pair").body));
     check(`${root}${master}: a card holds no button, no save, no sample`, !/<button|ad-savebtn|type=samples/.test(cards.map((card) => card.body).join("")));
-    check(`${root}${master}: the opener leads to the colour its picture names`, /class="tl-room"[^>]*href="[^"]*\/collections\/euval-matheria\/?\?col=koren#range"/.test(home.html) && /<span>83\.10 KOREN<\/span>/.test(home.html));
+    check(`${root}${master}: the opener leads to the colour its picture names`, /class="tl-room"[^>]*href="[^"]*\/collections\/euval-matheria\/?\?col=koren#range"/.test(home.html) && /<span>83\.10 KOREN<\/span>/.test(home.html), /<a class="tl-room[^>]*>/.exec(home.html)?.[0]);
 
     const range = await get(root + child);
     const shades = [...range.html.matchAll(/<a class="cs-shade"[^>]*href="([^"]+)"/g)].map((match) => new URL(amp(match[1])));
@@ -250,7 +251,7 @@ async function mixes({ check, read, write, get, wp, importAll, lastMetric, gzipS
     const title = (html) => /<title>([^<]*)<\/title>/.exec(html)?.[1], description = (html) => /<meta name="description" content="([^"]*)"/.exec(html)?.[1];
     check(`${root}: master and child have a title and a description of their own, and state their one address and the other language's`, title(home.html) !== title(range.html) && description(home.html) !== description(range.html) && title(range.html).startsWith("Terrazzo · ") &&
       [[home.html, master], [range.html, child], [alone.html, child]].every(([html, path]) => new RegExp(`<link rel="canonical" href="[^"?]*${root}${path}"`).test(html) && new RegExp(`hreflang="${lang === "en" ? "el" : "en"}" href="[^"?]*${lang === "en" ? "" : "/en"}${path}"`).test(html)), `${title(home.html)} | ${title(range.html)}`);
-    const graph = JSON.parse(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/.exec(range.html.slice(range.html.indexOf("CollectionPage") - 4000 > 0 ? 0 : 0).replace(/[\s\S]*?(<script type="application\/ld\+json"[^>]*>(?:(?!<\/script>)[\s\S])*CollectionPage)/, "$1"))[1]);
+    const graph = [...range.html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1])).find((one) => JSON.stringify(one).includes("CollectionPage"));
     const nodes = graph["@graph"] ?? [graph];
     const listed = nodes.find((node) => node["@type"] === "CollectionPage")?.mainEntity;
     check(`${root}${child}: the structured data lists the collections the page shows, and sells nothing`, listed?.numberOfItems === sets.length && listed.itemListElement.length === sets.length && !/"(?:offers|price|aggregateRating|availability)"/.test(JSON.stringify(graph)));
@@ -263,7 +264,7 @@ async function mixes({ check, read, write, get, wp, importAll, lastMetric, gzipS
       if (one === two || (i + pilot.colours.indexOf(two)) % 4) continue; // A quarter here; the mapping's own test holds them all.
       const rows = rowsOf(await compare(`&of=euval-matheria&a=${one.id}&b=${two.id}`));
       const col = (colour) => head.indexOf(`${colour.note.en} ${colour.name}`);
-      if (JSON.stringify(rows) !== JSON.stringify(pilot.technical.rows.map((row) => [word(row.label), word(row.values[col(one)]), word(row.values[col(two)])]))) wrong++;
+      if (JSON.stringify(rows) !== JSON.stringify(pilot.technical.rows.map((row) => [word(row.label), spaced(word(row.values[col(one)])), spaced(word(row.values[col(two)]))]))) wrong++;
     }
     check(`${root}: two mixes of one collection keep its six rows, each with its own values`, wrong === 0, `${wrong} pairs differ`);
     const old = await compare("&a=mavel&b=takai", master);

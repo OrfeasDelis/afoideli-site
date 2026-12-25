@@ -285,6 +285,7 @@
 .td-in .cm-series a { display: inline-flex; align-items: center; min-height: var(--size-touch); font-size: .845rem; }
 .cm-series small { margin-left: .4em; font-size: .79em; color: var(--color-text-secondary); }
 .cm-series a[aria-current] { box-shadow: inset 0 -2px; }
+.cm-range { scroll-margin-top: calc(var(--header-h-mobile) + 96px); }
 .cm-intro { margin: var(--cm-space) 0 var(--cm-block); }
 .cm-intro h2 a { display: inline-flex; align-items: center; min-height: var(--size-touch); }
 .cm-intro p { max-width: 55ch; margin: .4em 0 0; font-size: var(--cm-copy); line-height: 1.6; color: var(--color-text-secondary); }
@@ -350,6 +351,7 @@ html:has(.cm-panel[open]) { overflow: hidden; }
   .cm-shades:has(> :nth-child(2):last-child) .cs-sample { aspect-ratio: 1.65; }
   .cm-series { top: var(--header-h); display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 clamp(14px, 2.5vw, 50px); padding-block: 10px; scroll-margin-top: var(--header-h); }
   .td-in .cm-series a { font-size: var(--cm-copy); }
+  .cm-range { scroll-margin-top: calc(var(--header-h) + 66px); }
   .cm-shades .cs-shade { scroll-margin-top: calc(var(--header-h) + 90px); }
   .cm .cs-side .cs-sample { aspect-ratio: 1.83; }
 }

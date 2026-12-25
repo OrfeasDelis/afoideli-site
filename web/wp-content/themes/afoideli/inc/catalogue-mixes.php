@@ -186,7 +186,9 @@ function afoideli_mixes_opener( $model, $sets ) {
 	foreach ( '' === $chosen ? array() : $sets as $set ) {
 		if ( $chosen === $set['picture']['src'] ) {
 			$first = afoideli_catviews_opener( array( 'sets' => array( $set ) ) + $model )[0];
-			break;
+			if ( '' !== $set['shows'] ) {
+				break;
+			}
 		}
 	}
 	$set    = $sets[ $first['id'] ];
