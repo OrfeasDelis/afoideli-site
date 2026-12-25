@@ -2,9 +2,9 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 6,
+  "version": 7,
   "lockedOn": "2026-12-22",
-  "decision": "D-223",
+  "decision": "D-224",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
   "records": null,
   "layout": {
@@ -107,20 +107,22 @@
     }
   },
   "pins": {
-    "docs/locks/catalogue-category.md": "f60fe2e449ef00bf82ae523198e578e345075bbfc5dcfe678abb1c60a5b10378",
-    "docs/design/pages/CATALOGUE_CATEGORY.md": "b1004ab74cf599848d7612da23559f7248f3ea174686207150bc6ba7da3f3dfb",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "7f69e98e5a4a8150b32fd7e43e212e18f0ed21611a8a5e7b46ce1de1c6a81043",
-    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "7df29c9c94eba2d31f2c309095684f1d8fa72ee80bbd4e8669e5aa5b2c929808",
-    "web/wp-content/themes/afoideli/inc/catalogue-views.php": "f68cac0ecf691c83e27beaf2d9613b30ec83e96b322141c943486fdcc442e3cc",
+    "docs/locks/catalogue-category.md": "816912f48a1636e60d947633ed38dd29dfb950d08119df5949e22c3cf6456c63",
+    "docs/design/pages/CATALOGUE_CATEGORY.md": "769b28ebb05b1f5e3001d2f47ef4a5d670d31b07447b3538063b1cf472f9b08a",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "a6542361e690ddd2800425b191dca5eb58f4267ca17e5ce4122e6b89eee7375a",
+    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "acc37edb15db664fd5e639a4e576ad23729ca7fe9ba5acf389bfbe34be84df37",
+    "web/wp-content/themes/afoideli/inc/catalogue-views.php": "fd309e842e2da1d260e27272b57b99238830a609357fc8343cb7021357090e3c",
+    "web/wp-content/themes/afoideli/inc/catalogue-mixes.php": "67570bed5e501aa90db9f54e2486a81e9532a40786a6ef455d6414ca05baed90",
     "web/wp-content/themes/afoideli/inc/browse.php": "f649915ae941f7f6272c11b3d9cfa64ed56004dc2dcde345c20920f0d1a4027e",
     "web/wp-content/themes/afoideli/views/catalogue-category.php": "c1ab6bb903527c46efe6b61cd690b8307f1827e4d09cce5fcf88ff74a14b51e8",
-    "web/wp-content/themes/afoideli/views/catalogue-surface.php": "55a7a3ba7cebfb178d35d00228a85d2c32c173f122cacfb9f9d2e4348282e11b",
+    "web/wp-content/themes/afoideli/views/catalogue-surface.php": "e7fdbac516d51b668380b520ac0196d0d3037e5436c9b799ff9157818a4c1874",
+    "web/wp-content/themes/afoideli/views/catalogue-mixes.php": "62c64f455a10e3545a2b7c089ca37c727a52176a0ee1af521f3e0b648bd913c8",
     "web/wp-content/themes/afoideli/views/catalogue-uses.php": "a02ae84b21281e7cec97636e92f52801bac5bf9eee3a5018ad40d3b443e67522",
     "web/wp-content/themes/afoideli/views/use-cards.php": "602516741e91f68105e384b023989f45315b4b7f56eee67a49e3617924ee3b69",
     "web/wp-content/themes/afoideli/views/category-enquiry.php": "8a30ccb81671b0bd59566c3da8e2d54f1f521f448a38170bb38f57e9b0f782ed",
     "web/wp-content/themes/afoideli/views/catalogue-card.php": "8b72b9fc78873adf6f1a5cd8a3c85fee09fd13bb27d5954a97191babfd2b940a",
-    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "a5413f0b8fa890ebfd711d78b60d3d5b7d67b75e09667825c496eba582a9ebc2",
-    "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "1b0c8694f08cb5eb1c6990cce9be0ba193f2691acd4a8815cfc4c3bdfda1a783"
+    "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "c3580c26364b59a68ba1933d7a1315d08c33e060c843c13b667825c78dcd9d7a",
+    "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "41d297bbd712af69e8b1220ffe5ad08fccd67d5d66555275086531946f89f481"
   },
   "history": [
     {
@@ -158,6 +160,12 @@
       "date": "2026-12-25",
       "decision": "D-223",
       "note": "Fourteen primary categories, three materials that open like the tiles, wellness by use, and a category on request (D-223)."
+    },
+    {
+      "version": 7,
+      "date": "2026-12-25",
+      "decision": "D-224",
+      "note": "Natural materials by collection and colour, two mixes of any two collections (D-224)"
     }
   ]
 }

@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Collection page",
   "state": "locked",
-  "version": 22,
+  "version": 23,
   "lockedOn": "2026-12-13",
-  "decision": "D-223",
+  "decision": "D-224",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -296,12 +296,12 @@
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "d5f7b584aa3264bdec65b22694fc3c2b1bdc15bc7e6217084dd8ed44303789ab",
-    "docs/design/pages/TILE_COLLECTION.md": "8d801f3469cc623c5a2a33e1d4aad2f859d05943e377b94cca302c01c09f7e16",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "5b5c17975eb3cff6c36ce99d069bc84ec201b727b912f2c6cec6c0d57f062b26",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "b4c12bfbc56506cb7be24a217cbb868fbfe1b5d8e4d86b3efd91209739db88e6",
-    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "79dc4aaff697fefa1c16a7e12687b5e8690fde3816d7f18f9a6af758ba95ddce",
-    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "9b597dd473b097ca34f8e46b927be0d529c8cb42285d5b52895902daa86581ae",
+    "docs/locks/tile-collection.md": "eb29d3bed68d127b8d14ef28261d640a2496d4b46c4e3a50518bca93e271b1a6",
+    "docs/design/pages/TILE_COLLECTION.md": "a0f99153962e8208dffab433d6e66242f8502edf5302208a8185dc9b1939c868",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "b9855b92f7f3cb89c9bb4d645211a14091b3e4345cdc0252551a454693344ec3",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "c87705894378cb1c1c87b344724abc1c89245587ac1669875d69afa6efeab634",
+    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "6fe8db222e7f7937c1daccf80b0826ade19fae2eb7f5cc51055e1adedefeb315",
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "03aa8d191205b8f10929a2953495718d5e71a57b605d783e0bb41e7f6e3290cf",
     "web/wp-content/themes/afoideli/inc/family.php": "56d55199c6313a399c5d03d2f14cc0b111aa841295023f06e991bc6cb47a67d1",
     "web/wp-content/themes/afoideli/inc/pictures.php": "4eae4e219d28e3907058543117bfc932a22cdf54a7604bb1b274c8a317501354",
     "web/wp-content/themes/afoideli/inc/pictures.json": "2e3164f9a87e158c5fff88cfcc1e23c347d854494759802761d6519ab9f49203",
@@ -442,6 +442,12 @@
       "date": "2026-12-25",
       "decision": "D-223",
       "note": "Fourteen primary categories, three materials that open like the tiles, wellness by use, and a category on request (D-223)."
+    },
+    {
+      "version": 23,
+      "date": "2026-12-25",
+      "decision": "D-224",
+      "note": "A natural material's mix has the ones beside it and its comparison; one without a picture is a choice too"
     }
   ]
 }

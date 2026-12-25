@@ -2,9 +2,9 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 31,
+  "version": 32,
   "lockedOn": "2026-12-18",
-  "decision": "D-223",
+  "decision": "D-224",
   "specification": "docs/design/pages/FRAME.md",
   "records": null,
   "layout": {
@@ -79,11 +79,11 @@
     ]
   },
   "pins": {
-    "docs/locks/frame.md": "e45c815d55c8aa04fceef83048811fd4c34529fe5aac148479ae12b6f7780cb0",
+    "docs/locks/frame.md": "5727a586ffd795d6b45db55ca5c764762778319a72d0039ca8507b8e9498b057",
     "docs/design/pages/FRAME.md": "964717b32db7ea2d5c4f36608cefd0ac096385ea7eab1038a52ff74733f3494b",
     "web/wp-content/themes/afoideli/views/frame-header.php": "db6234965b2fa947f71b8a5f809ae0d0e0b8d5fbabd40ba7d883be1e72a8f736",
     "web/wp-content/themes/afoideli/views/frame-footer.php": "34c5dd34d31b73102d4370750882f768704184f2695fddaa0fa485a1400c6889",
-    "web/wp-content/themes/afoideli/inc/frame.php": "a6c365776d8e5aeb702a7674b9411041b2bab11d83de18ba47668cbe56797eaa",
+    "web/wp-content/themes/afoideli/inc/frame.php": "6257be5c5b1e6c6b728d9bd3bf0c95e09f873afb4d7f717eb04eb4f53be34040",
     "web/wp-content/themes/afoideli/assets/css/menu.css": "3b7581420dad02d2d99b559fd40c5f2cec092250f9bb64f3113fbc29d5ddadc5",
     "web/wp-content/themes/afoideli/assets/js/core.js": "c8d4c5ecb301200aec20025f4f7b509b9c558a81634552e9a3f7c7ade5a39ce0",
     "web/wp-content/plugins/afoideli-core/inc/frame.php": "fa154f563b6c847775be09a46bcd3761a7893af1a1bbfad8d97301d81a8f5885",
@@ -105,11 +105,11 @@
     "web/wp-content/plugins/afoideli-core/inc/listing.php": "863bd3d96540fba3a6c6df0509ac55af86788bdaa15a3dd813048826ebea78b3",
     "web/wp-content/themes/afoideli/assets/css/enquiries.css": "819c03d2e06e75bef03b49ef38713faad4a1a996e152ad85bb2372ece249aeb3",
     "web/wp-content/themes/afoideli/assets/css/legacy-catalogue.css": "8e08fd3975e167bd744004f42c8dca289634b6294d4edcf53f1b10666fe71727",
-    "web/wp-content/themes/afoideli/assets/js/enquiry-form.js": "4fe8dcf57a6df593e9ded66349614255e317391555f400a6d2a51bdc08df06e9",
+    "web/wp-content/themes/afoideli/assets/js/enquiry-form.js": "9c6bfb7a48ff862b9429b0f89698124d6457c79a18fb0531a49056bdc1c75563",
     "web/wp-content/themes/afoideli/assets/js/listing.js": "de74f8620e632ed2ac63db09cd96adb1af09ce315b3c8ab058747d7eeb167dac",
     "web/wp-content/themes/afoideli/inc/enquiry/mail.php": "d12adadba63213effb80f8a5920bc5ab59af9ab3a3b7f891defe1fc08fb3e7bf",
     "web/wp-content/themes/afoideli/inc/enquiry/rules.php": "3b65bb04eea66695fc47c6566e92911a42e1ed5b3f9e60ed929369ccff5ee33e",
-    "web/wp-content/themes/afoideli/inc/enquiry/site.php": "b36a90883da42b27efac1d65f29d8dcd203c16b83cb026234f3b794c6b32e1ac",
+    "web/wp-content/themes/afoideli/inc/enquiry/site.php": "ce81af4bed0cde7322f5c61b4e7550530fd5f750777f8322443935cbab6daa5f",
     "web/wp-content/themes/afoideli/views/enquiry-band.php": "87ee62b62fe4405afd52ee1f779a10fc5a82590645f6d194467b87d1ae405cc6",
     "web/wp-content/themes/afoideli/assets/css/contact.css": "324c6adb9ea5138177f01c15712aaa814963aa2db1cc466e3fa3a62300cd9096",
     "web/wp-content/themes/afoideli/inc/router.php": "bd360df390d7ba6f22d4b786f19c10b7deb42c8ed06222d973e0b3645704b394"
@@ -300,6 +300,12 @@
       "date": "2026-12-25",
       "decision": "D-223",
       "note": "Fourteen primary categories, three materials that open like the tiles, wellness by use, and a category on request (D-223)."
+    },
+    {
+      "version": 32,
+      "date": "2026-12-25",
+      "decision": "D-224",
+      "note": "The menu's fold from one sub-category; Contact lists the colours its address names"
     }
   ]
 }

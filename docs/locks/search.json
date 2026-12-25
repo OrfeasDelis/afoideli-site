@@ -2,9 +2,9 @@
   "id": "search",
   "title": "Site search",
   "state": "locked",
-  "version": 6,
+  "version": 7,
   "lockedOn": "2026-12-18",
-  "decision": "D-221",
+  "decision": "D-224",
   "specification": "docs/design/pages/SEARCH.md",
   "records": null,
   "layout": {
@@ -36,11 +36,11 @@
     ]
   },
   "pins": {
-    "docs/locks/search.md": "8b43eff4c53d1bf42d4fbd942462faf680396181e6ac9e8a23ddca382a84b481",
-    "docs/design/pages/SEARCH.md": "b8c80ccc15926dbaea0cfb91dd40cfa9c256c471e1be2b89771a922950230b4d",
-    "web/wp-content/plugins/afoideli-core/inc/search/entries.php": "53d0657f92059017e8868694892de6d3121816a4a89a62511045c0d0a53155a5",
-    "web/wp-content/themes/afoideli/inc/search.php": "549b5602663f77ca163d1ff75d63ea6bb4a779f6983cbbedaa8bd61f3e54b48e",
-    "web/wp-content/themes/afoideli/assets/js/search.js": "5e938f7d9baf60aeb99e6dfd613c9bb4dc68389dbabe85b27e1d302813e75429"
+    "docs/locks/search.md": "5f3f296a54e68afa96bc64e7a3dbb31d29cb759de4535142d79927310a63d87e",
+    "docs/design/pages/SEARCH.md": "034deacb7e4fc6cd475794ccd77a7e5b9cbbf08f0d80f5ec7568e22287570e52",
+    "web/wp-content/plugins/afoideli-core/inc/search/entries.php": "2bc1a4f99acca43d650702dc556016a03d84f63a822b2c67fdcb1f6ac9050ae1",
+    "web/wp-content/themes/afoideli/inc/search.php": "e143115b2e36d62a51acec8c507d7422ea2d42c602a59f1fefa91b3657e8c3af",
+    "web/wp-content/themes/afoideli/assets/js/search.js": "819e344f62530e56faba6feff3671e07475f973e0e322dae5bfd327d57d636a9"
   },
   "history": [
     {
@@ -78,6 +78,12 @@
       "date": "2026-12-24",
       "decision": "D-221",
       "note": "codes and decors open the exact choice"
+    },
+    {
+      "version": 7,
+      "date": "2026-12-25",
+      "decision": "D-224",
+      "note": "A natural material's colour is found by its name and code, and opens"
     }
   ]
 }
