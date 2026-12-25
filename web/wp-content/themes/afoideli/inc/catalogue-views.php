@@ -3,7 +3,7 @@
  * What some catalogue category pages show in their own way (docs/design/pages/CATALOGUE_CATEGORY.md, "D-223"):
  *
  * - natural materials, parquet and wall panels open as the tiles do, on a photograph, and go straight to a choice: a
- *   colour, two colours side by side, an exact format and grade, a relief or a design;
+ *   collection and its colours (inc/catalogue-mixes.php, D-224), an exact format and grade, a relief or a design;
  * - wellness opens on its uses, one large card each, and each use lists its collections before its models;
  * - a category or a use that holds nothing in a language keeps its address and answers with its enquiry.
  *
@@ -70,6 +70,9 @@ function afoideli_catviews_model( $model, $hit ) {
 	$model['opens']    = 1 === count( $model['opener'] );
 	if ( array() !== $model['opener'] ) {
 		$model['opener_sizes'] = afoideli_tiles_room_sizes();
+	}
+	if ( in_array( $model['id'], AFOIDELI_LCAT_BY_MIX, true ) ) {
+		return afoideli_mixes_model( $model );
 	}
 	return 'wall-panels' === $model['id'] ? afoideli_catviews_designs( $model ) : afoideli_catviews_colours( $model );
 }
@@ -142,8 +145,7 @@ function afoideli_catviews_also( $id, $lang ) {
 // ------------------------------------------------------------------------------------------------- colours
 
 /**
- * Natural materials and parquet: every colour; two of a collection side by side, where its technical table names each
- * (`view=compare`, `a`, `b`); its articles by format and grade (`view=formats`, `size`, `grade`). `of` names the
+ * Parquet: every colour; its articles by format and grade (`view=formats`, `size`, `grade`). `of` names the
  * collection where several have the view. A value the page does not hold falls back to the first that is valid.
  *
  * @param array $model The model.
@@ -154,7 +156,6 @@ function afoideli_catviews_colours( $model ) {
 	$sets   = array_column( $model['sets'], null, 'id' );
 	$toned  = array_column( $model['colours'], null, 'id' );
 	$able   = array(
-		'compare' => array_filter( $sets, static fn( $set ) => isset( $toned[ $set['id'] ], $set['compare'] ) ),
 		'formats' => array_filter( $sets, static fn( $set ) => isset( $toned[ $set['id'] ], $set['articles'] ) ),
 	);
 	$view   = afoideli_catviews_ask( 'view' );
@@ -178,17 +179,6 @@ function afoideli_catviews_colours( $model ) {
 	);
 	if ( null !== $only && '' !== (string) ( $only['species'] ?? '' ) ) {
 		$model['heading']['text'] = $only['species'];
-	} elseif ( null !== $only && null === $model['sub'] ) {
-		foreach ( afoideli_family_subs( afoideli_family_term( $model['id'], $model['lang'] ), $model['id'] ) as $sub ) {
-			$list = afoideli_listing_list( AFOIDELI_CATPAGE_FAMILY, $model['lang'], $model['id'] . '-' . $sub['id'] );
-			if ( null !== $list && ( $list['totals']['collection'] ?? 0 ) > 0 ) {
-				$model['heading'] = array(
-					'text' => $sub['name'],
-					'path' => $model['base'] . '/' . $sub['id'],
-				);
-				break;
-			}
-		}
 	} elseif ( null !== $model['sub'] ) {
 		$model['heading']['text'] = $model['sub']['name'];
 	}
@@ -202,7 +192,6 @@ function afoideli_catviews_colours( $model ) {
 	$set  = $able[ $view ][ $of ] ?? reset( $able[ $view ] );
 	$path = $prefix . '/collections/' . $set['slug'];
 	$many = count( $able[ $view ] ) > 1;
-	$own  = array_column( $set['colours'], null, 'id' );
 	$model['query'] = array(
 		'view' => $view,
 		'of'   => $many ? $set['id'] : '',
@@ -215,37 +204,6 @@ function afoideli_catviews_colours( $model ) {
 		),
 		array_values( $able[ $view ] )
 	) : array();
-
-	if ( 'compare' === $view ) {
-		$ids  = $set['compare']['columns'];
-		$pair = array( afoideli_catviews_ask( 'a' ), afoideli_catviews_ask( 'b' ) );
-		$pair[0] = in_array( $pair[0], $ids, true ) ? $pair[0] : $ids[0];
-		if ( ! in_array( $pair[1], $ids, true ) || $pair[0] === $pair[1] ) {
-			$pair[1] = $ids[ ( array_search( $pair[0], $ids, true ) + 1 ) % count( $ids ) ];
-		}
-		$model['query'] += array(
-			'a' => $pair[0],
-			'b' => $pair[1],
-		);
-		$model['line']    = '';
-		$model['compare'] = array(
-			'need'  => $set['compare']['need'],
-			'rows'  => $set['compare']['rows'],
-			'sides' => array_map(
-				static fn( $id ) => array(
-					'id'     => $id,
-					'name'   => $own[ $id ]['name'],
-					'note'   => $own[ $id ]['note'],
-					'desc'   => $own[ $id ]['desc'],
-					'swatch' => afoideli_family_media( $own[ $id ]['swatch'] ),
-					'path'   => $path . '?col=' . rawurlencode( $id ) . '#range',
-				),
-				$pair
-			),
-			'all'   => array_map( static fn( $id ) => array( $id, trim( $own[ $id ]['note'] . ' ' . $own[ $id ]['name'] ) ), $ids ),
-		);
-		return $model;
-	}
 
 	$articles = $set['articles'];
 	$sizes    = array_column( $articles['sizes'], null, 'id' );

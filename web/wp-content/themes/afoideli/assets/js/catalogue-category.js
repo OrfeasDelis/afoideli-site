@@ -184,6 +184,13 @@
       if (field && next?.type === "search") next.setSelectionRange(caret, caret);
     };
   }
+  // ---- Two mixes (D-224): the address names each side's collection and colour; the table stays open or closed as it was left.
+  let technical = false;
+  root.addEventListener("toggle", event => { if (event.target.matches?.(".cm-technical")) technical = event.target.open; }, true);
+  function mixes(form) {
+    const [[of, a], [other, b]] = ["a", "b"].map(name => form.elements[name].value.split("."));
+    return form.action.split("#")[0] + "?" + new URLSearchParams({ view: "compare", of, a, ...(other === of ? {} : { with: other }), b });
+  }
   async function show(address, push) {
     const typed = browse().querySelector("input[type=search]");
     const page = await load(address);
@@ -192,12 +199,16 @@
     const back = mark(), now = typed?.isConnected ? typed.value : null;
     browse().replaceWith(d.adoptNode(next));
     if (push && now !== null && d.activeElement !== typed) { const field = browse().querySelector("input[type=search]"); if (field && new URL(address).searchParams.get("q") !== null) field.value = now; }
+    const table = browse().querySelector(".cm-technical");
+    if (table) table.open = technical;
     back();
     languages(page);
     pages = 0;
+    settled?.(address, push);
     if (push) history.pushState({ ...history.state, cs: { pages: 0, y: scrollY } }, "", address.split("#")[0]);
     return true;
   }
+  let settled = null, here = null;
   async function more(link) {
     const page = await load(link.href);
     const next = page?.querySelector("#browse");
@@ -211,6 +222,7 @@
     return cards;
   }
   const read = form => {
+    if (form.matches(".cm-form")) return mixes(form);
     const query = new URLSearchParams([...new FormData(form)].filter(([, value]) => value !== ""));
     return form.action.split("#")[0] + "?" + query;
   };
@@ -218,6 +230,8 @@
     const link = event.target.closest?.("#browse a[data-in], #browse .td-page a");
     if (!link || !plain(event)) return;
     event.preventDefault();
+    // The line of collections stays in reach far down the page: another collection starts at its top.
+    if (link.closest(".cm-series")) { show(link.href, true).then(done => { if (done && browse().getBoundingClientRect().top < 0) root.querySelector(".cm-series").scrollIntoView({ block: "start", behavior: "instant" }); }); return; }
     if (link.dataset.in === undefined) { if (!request) more(link).then(cards => cards?.[0]?.focus({ preventScroll: true })); return; }
     show(link.href, true);
   });
@@ -241,8 +255,119 @@
     }
     if (kept) scrollTo({ top: kept.y, behavior: "instant" });
   }
-  addEventListener("popstate", async () => { const kept = history.state; if (await show(location.href, false)) { try { history.replaceState(kept, ""); } catch { /* as above */ } restore(); } });
+  addEventListener("popstate", async () => { if (here?.()) return; const kept = history.state; if (await show(location.href, false)) { try { history.replaceState(kept, ""); } catch { /* as above */ } restore(); } });
   let quiet = 0;
   addEventListener("scroll", () => { clearTimeout(quiet); quiet = setTimeout(() => keep({ cs: { pages, y: Math.round(scrollY) } }), 160); }, { passive: true });
   if (performance.getEntriesByType("navigation")[0]?.type !== "navigate" && history.state?.cs?.pages) restore();
+
+  // ---- Natural materials (D-224): a picture that fails, and the close view of a colour
+  if (!root.querySelector(".cm")) return;
+  /** A picture that cannot be loaded says so in its place; a card's strip keeps the ones that can. */
+  function failed(img) {
+    if (img.hasAttribute("srcset")) { img.removeAttribute("srcset"); img.removeAttribute("sizes"); return; }
+    const frame = img.closest(".cm-strip, .cs-sample");
+    if (!frame) return;
+    img.remove();
+    if (!frame.querySelector("img")) frame.classList.add("cm-none"), frame.replaceChildren(Object.assign(d.createElement("span"), { className: "ad-media__msg", textContent: root.querySelector("#cm-status").dataset.pending }));
+  }
+  root.addEventListener("error", event => { if (event.target.matches?.(".cm img, .cm-panel img")) failed(event.target); }, true);
+  for (const img of root.querySelectorAll(".cm img")) if (img.complete && !img.naturalWidth && img.getAttribute("src")) failed(img);
+
+  const status = root.querySelector("#cm-status"), panel = root.querySelector(".cm-panel");
+  const words = node => node?.textContent.replace(/\s+/g, " ").trim() ?? "";
+  settled = () => { status.textContent = [...root.querySelectorAll(".cm-form select")].map(field => words(field.selectedOptions[0])).join(", "); };
+  if (typeof panel?.showModal !== "function") return;
+
+  // The address without the close view: what the page under it shows.
+  const under = address => { const url = new URL(address); url.searchParams.delete("in"); url.searchParams.delete("col"); url.hash = ""; return url.href; };
+  const tile = (set, col) => root.querySelector(`.cm-range[data-whole][data-set="${CSS.escape(set)}"] [data-col="${CSS.escape(col)}"]`);
+  let base = under(location.href), shown = null, from = null;
+  const tell = settled;
+  settled = (address, push) => { tell(); base = under(address); if (!push) sync(); };
+
+  function draw(link) {
+    shown = link;
+    const range = link.closest(".cm-range"), code = words(link.querySelector("small")), name = words(link.querySelector("b"));
+    panel.querySelector("h2").textContent = [code, name].filter(Boolean).join(" ");
+    panel.querySelector(".cm-top p").textContent = range.dataset.title;
+    const frame = panel.querySelector(".cs-sample"), img = link.querySelector("img");
+    frame.classList.toggle("cm-none", !img);
+    if (img) {
+      const copy = img.cloneNode();
+      copy.loading = "eager";
+      if (copy.srcset) copy.sizes = "(max-width: 760px) 100vw, 460px";
+      frame.replaceChildren(copy);
+    } else frame.replaceChildren(link.querySelector(".ad-media__msg").cloneNode(true));
+    panel.querySelector(".cs-desc").textContent = words(link.querySelector(".cm-words"));
+    const { set } = range.dataset, { col } = link.dataset;
+    panel.querySelector(".cm-ask").href = panel.dataset.samples.replace("SET.COL", set + "." + col);
+    panel.querySelector(".cm-compare").href = panel.dataset.compare + "?" + new URLSearchParams({ view: "compare", of: set, a: col }) + "#browse";
+    for (const button of panel.querySelectorAll("[data-step]")) button.hidden = range.querySelectorAll("[data-col]").length < 2;
+    panel.scrollTop = 0;
+  }
+  function address(link) {
+    const url = new URL(under(location.href));
+    if (link) { url.searchParams.set("in", link.closest(".cm-range").dataset.set); url.searchParams.set("col", link.dataset.col); }
+    return url.href;
+  }
+  /** The other language's links follow what is open. */
+  function follow() {
+    const now = new URL(location.href).searchParams;
+    for (const link of d.querySelectorAll("a[hreflang]")) {
+      const url = new URL(link.href);
+      for (const key of ["in", "col"]) { if (now.has(key)) url.searchParams.set(key, now.get(key)); else url.searchParams.delete(key); }
+      link.href = url.href;
+    }
+  }
+  /** Opens or closes the panel as the address says; closed, the visitor is where they were. */
+  function sync() {
+    const now = new URL(location.href).searchParams, link = now.has("col") ? tile(now.get("in") ?? "", now.get("col")) : null;
+    if (link) {
+      draw(link);
+      if (!panel.open) { from ??= link; panel.showModal(); }
+    } else if (panel.open) {
+      panel.close();
+      (from?.isConnected ? from : shown)?.focus({ preventScroll: true });
+      from = null;
+    }
+    follow();
+  }
+  here = () => {
+    if (under(location.href) !== base) { if (panel.open) panel.close(); from = null; return false; }
+    sync();
+    return true;
+  };
+  const leave = () => {
+    if (history.state?.cm) history.back();
+    else { history.replaceState(history.state, "", address(null)); sync(); }
+  };
+  function step(by) {
+    const own = [...shown.closest(".cm-range").querySelectorAll("[data-col]")];
+    const next = own[(own.indexOf(shown) + by + own.length) % own.length];
+    history.replaceState(history.state, "", address(next));
+    sync();
+  }
+  root.addEventListener("click", event => {
+    const link = event.target.closest?.(".cm-range[data-whole] [data-col]");
+    if (!link || !plain(event)) return;
+    event.preventDefault();
+    from = link;
+    history.pushState({ ...history.state, cs: { pages, y: Math.round(scrollY) }, cm: 1 }, "", address(link));
+    sync();
+  });
+  panel.addEventListener("cancel", event => { event.preventDefault(); leave(); });
+  panel.addEventListener("click", event => {
+    if (event.target === panel || event.target.closest(".cm-close")) leave();
+    else if (event.target.closest("[data-step]")) step(Number(event.target.closest("[data-step]").dataset.step));
+  });
+  panel.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key) || !plain(event)) return;
+    event.preventDefault();
+    step(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  if (new URL(location.href).searchParams.has("col")) {
+    const now = new URL(location.href).searchParams, link = tile(now.get("in") ?? "", now.get("col"));
+    link?.scrollIntoView({ block: "center", behavior: "instant" });
+    sync();
+  }
 })();

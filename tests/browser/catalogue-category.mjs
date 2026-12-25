@@ -39,23 +39,90 @@ for (const width of [320, 360, 390, 768, 1440]) {
   await page.keyboard.press("Escape");
   check(at("menu: Escape closes it and gives the focus back"), await page.evaluate(() => !document.querySelector("#menu-panel").open && document.activeElement.id === "menu-toggle"));
 
-  // Colours, compare
-  await go("/en/categories/natural-materials/");
-  check(at("terrazzo: no overflow"), await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await page.click(".cs-modes a:nth-child(2)"); await settled();
-  await page.selectOption('[name="a"]', "koren"); await settled();
-  await page.selectOption('[name="b"]', "takai"); await settled();
-  const pair = () => page.$$eval(".cs-side b", (list) => list.map((b) => b.textContent).join());
-  check(at("compare: KOREN beside TAKAI, the address says so"), (await pair()) === "KOREN,TAKAI" && /view=compare&a=koren&b=takai/.test(page.url()), page.url());
-  check(at("compare: their own values"), await page.$$eval(".cs-table tbody tr:nth-child(2) td:not(.cs-need)", (list) => list.map((td) => td.textContent).join("|")) === "16,3 cm³/ 50 cm²|14,8 cm³/ 50 cm²");
-  await page.reload(); check(at("compare: a reload keeps the pair"), (await pair()) === "KOREN,TAKAI");
-  const greek = await page.getAttribute(".header .fh-lang", "href");
-  check(at("compare: the language link keeps the pair"), /\/categories\/natural-materials\/\?view=compare&a=koren&b=takai/.test(greek) && !/\/en\//.test(greek), greek);
-  await page.goBack(); await settled();
-  check(at("compare: Back takes the last choice away"), (await pair()) !== "KOREN,TAKAI");
-  await go("/en/categories/natural-materials/?view=compare&a=koren&b=takai");
+  // Natural materials (D-224): the cards, the range, the close view, two mixes
+  const MASTER = "/categories/natural-materials/", RANGE = MASTER + "natural-terrazzo/";
+  const boxes = (selector) => page.$$eval(selector, (list) => list.map((el) => { const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; }));
+  const flat = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  await go("/en" + MASTER);
+  check(at("terrazzo: no overflow"), await flat());
+  const sets = await boxes(".cm-card"), across = width > 1050 ? 3 : 2;
+  const last = sets.filter((card) => card.y === sets.at(-1).y), [left, right] = await page.$eval(".cm-cards", (el) => { const r = el.getBoundingClientRect(); return [r.x, r.right]; });
+  check(at("terrazzo: equal cards, the last row in the middle"), sets.every((card) => Math.abs(card.w - sets[0].w) < 2) && last.length <= across && Math.abs(last[0].x + last.at(-1).x + last.at(-1).w - left - right) < 3, JSON.stringify(sets));
+  check(at("terrazzo: a card is one focus stop"), await page.$$eval(".cm-card", (list) => list.every((card) => !card.querySelector("a, button, input"))));
+  const covers = await page.$$eval(".cm-strip", (list) => list.map((strip) => [...strip.querySelectorAll("img")].map((img) => Math.round(100 * img.getBoundingClientRect().width / strip.getBoundingClientRect().width)).join()));
+  check(at("terrazzo: strips of 68/16/16, two of 68/32"), covers.every((strip) => ["68,16,16", "68,32", "100", ""].includes(strip)) && covers.includes("68,16,16"), covers.join(" "));
+  await page.click(".cm-card >> nth=0"); await page.waitForURL(/\/collections\//); await page.goBack();
+  await page.click(".cm-views a:nth-child(1)"); await page.waitForURL(/natural-terrazzo/);
+  check(at("range: no overflow"), await flat());
+  const columns = (await boxes('.cm-range[data-set="euval-matheria"] .cs-shade')).reduce((n, box, _, list) => n + (box.y === list[0].y), 0);
+  check(at("range: two, three or four across"), columns === (width > 1050 ? 4 : width > 760 ? 3 : 2), String(columns));
+  if (await page.$(".cm-series")) {
+    await page.evaluate(() => scrollTo(0, document.querySelector('[data-set="euval-matheria"]').offsetTop + 300)); await page.waitForTimeout(80);
+    check(at("range: the collections stay in reach"), await page.$eval(".cm-series", (el) => { const r = el.getBoundingClientRect(); return r.top >= document.querySelector(".header").getBoundingClientRect().bottom - 2 && r.bottom < innerHeight; }));
+    await page.click('.cm-series a[href*="of=euval-matheria"]'); await page.waitForURL(/of=euval-matheria/); await settled();
+    check(at("range: one collection, from its top, the focus kept"), await page.$$eval(".cm-range", (l) => l.map((s) => s.dataset.set).join()) === "euval-matheria" && await page.evaluate(() => document.querySelector(".cm-range h2").getBoundingClientRect().top > 0 && document.activeElement.matches(".cm-series a")));
+  } else await go("/en" + RANGE + "?of=euval-matheria");
+  const kept = page.url();
+  const mavel = page.locator('.cm-range[data-set="euval-matheria"] [data-col="mavel"]');
+  await mavel.scrollIntoViewIfNeeded(); await page.waitForTimeout(250);
+  const y = await page.evaluate(() => scrollY);
+  await mavel.focus(); await page.keyboard.press("Enter");
+  const view = () => page.evaluate(() => { const p = document.querySelector(".cm-panel"); return !p.open ? "closed" : [p.querySelector("h2").textContent, p.querySelector(".cs-desc").textContent.slice(0, 12), new URL(p.querySelector(".cm-ask").href).searchParams.get("items"), new URL(p.querySelector(".cm-compare").href).searchParams.get("a"), new URL(location.href).searchParams.get("col")].join("|"); });
+  check(at("close view: MAVEL, its words, its request, its comparison and its address agree"), (await view()) === "82.60 MAVEL|Bright white|euval-matheria.mavel|mavel|mavel", await view());
+  await page.click(".cm-panel [data-step='1']");
+  check(at("close view: next is NUREK"), (await view()).startsWith("83.00 NUREK|") && (await view()).endsWith("|euval-matheria.nurek|nurek|nurek"), await view());
+  await page.keyboard.press("ArrowRight"); await page.keyboard.press("ArrowRight"); await page.keyboard.press("ArrowRight");
+  check(at("close view: goes round its own collection"), (await view()).startsWith("82.10 SIVAK|"), await view());
+  check(at("close view: the language link keeps it"), /in=euval-matheria&col=sivak/.test(await page.getAttribute(".header .fh-lang", "href")));
+  check(at("close view: fits the screen"), await page.$eval(".cm-panel", (p) => p.scrollWidth <= p.clientWidth && p.getBoundingClientRect().right <= innerWidth + 1));
+  await page.keyboard.press("Escape"); await page.waitForTimeout(150);
+  const back = () => page.evaluate(() => [document.querySelector(".cm-panel").open, document.activeElement?.dataset?.col, scrollY]);
+  check(at("close view: Escape returns to the colour, the place and the collection"), JSON.stringify((await back()).slice(0, 2)) === '[false,"mavel"]' && Math.abs((await back())[2] - y) < 3 && page.url() === kept, `${await back()} ${y} ${page.url()}`);
+  await mavel.click(); await page.waitForTimeout(80); await page.goBack(); await page.waitForTimeout(150);
+  check(at("close view: Back does too, and asks the server nothing"), JSON.stringify((await back()).slice(0, 2)) === '[false,"mavel"]' && page.url() === kept);
+  await page.goForward(); await page.waitForTimeout(150); check(at("close view: Forward opens it again"), (await view()).startsWith("82.60 MAVEL"));
+  await page.reload(); await page.waitForTimeout(200); check(at("close view: a reload keeps it"), (await view()).startsWith("82.60 MAVEL"), await view());
+  await page.click(".cm-close"); await page.waitForTimeout(200); check(at("close view: its button closes it"), (await view()) === "closed");
+
+  await go("/en" + RANGE + "?view=compare&of=euval-matheria&a=koren&b=takai");
+  const pair = () => page.$$eval(".cm-form select", (list) => list.map((field) => field.selectedOptions[0].textContent).join());
+  const cell = (row) => page.$$eval(`.cs-table tbody tr:nth-child(${row}) td`, (list) => list.map((td) => td.textContent).join("|"));
+  const closed = () => page.$eval(".cm-technical", (el) => !el.open);
+  check(at("compare: side by side, no overflow"), await flat() && (await boxes(".cs-side")).every((box, _, list) => box.y === list[0].y && box.w > 0));
+  check(at("compare: the table starts closed, and holds its values"), await closed() && (await cell(2)) === "16,3 cm³/ 50 cm²|14,8 cm³/ 50 cm²", await cell(2));
+  await page.selectOption('[name="b"]', "euval-matheria.medas"); await settled();
+  check(at("compare: a mix changed while it is closed leaves it closed, with the new values"), await closed() && (await cell(2)) === "16,3 cm³/ 50 cm²|14,5 cm³/ 50 cm²" && (await pair()) === "83.10 KOREN,82.30 MEDAS", await cell(2));
+  await page.focus(".cm-technical summary"); await page.keyboard.press("Enter"); check(at("compare: Enter opens it"), !(await closed()));
+  await page.keyboard.press("Space"); check(at("compare: Space closes it"), await closed());
+  await page.click(".cm-technical summary"); await page.waitForTimeout(60);
+  check(at("compare: the open table fits"), await flat());
+  await page.selectOption('[name="a"]', "euval-matheria.argor"); await settled();
+  check(at("compare: a mix changed while it is open leaves it open, and the focus on its field"), !(await closed()) && (await cell(2)) === "17,5 cm³/ 50 cm²|14,5 cm³/ 50 cm²" && await page.evaluate(() => document.activeElement.name === "a"));
+  check(at("compare: the address, the request and the language link name the pair in its order"), page.url().endsWith("?view=compare&of=euval-matheria&a=argor&b=medas") && (await page.getAttribute(".cm-ask", "href")).includes("items=euval-matheria.argor,euval-matheria.medas#enquiry") && (await page.getAttribute(".header .fh-lang", "href")).includes("a=argor&b=medas"), page.url());
+  check(at("compare: a mix cannot stand on both sides"), await page.$eval('[name="b"] option[value="euval-matheria.argor"]', (option) => option.disabled));
+  await page.reload(); check(at("compare: a reload keeps the pair"), (await pair()) === "82.50 ARGOR,82.30 MEDAS");
+  await page.goBack(); await settled(); await page.waitForTimeout(80); check(at("compare: Back takes the last choice away"), (await pair()) === "83.10 KOREN,82.30 MEDAS", await pair());
+  if (await page.$('[name="a"] option[value="euval-fragmenta.kreos"]')) {
+    await go(RANGE + "?view=compare&of=euval-fragmenta&a=kreos&with=euval-matheria&b=koren");
+    const rows = () => page.$$eval(".cs-table tbody tr", (list) => list.map((tr) => [...tr.querySelectorAll("td")].map((td) => td.textContent).join("|")).join(" / "));
+    check(at("compare: KREOS beside KOREN by the three measurements of EN 13748-1"), (await rows()).replace(/\u00a0/g, " ") === "8,0 N/mm²|7,7 N/mm² / 17,3 cm³/ 50 cm²|16,3 cm³/ 50 cm² / 3,3 %|3,7 %", await rows());
+    await page.goto(await page.getAttribute(".header .fh-lang", "href")); check(at("compare: the pair crosses to English in its order"), (await pair()) === "82.90 KREOS,83.10 KOREN" && page.url().includes("/en/"));
+  }
+  await go("/en" + MASTER + "?view=compare&a=koren&b=takai");
+  check(at("compare: an address of D-223 still opens its pair"), (await pair()) === "83.10 KOREN,83.20 TAKAI", await pair());
   await page.click(".cs-side"); await page.waitForURL(/col=koren/);
   check(at("a side leads to its mix"), (await page.textContent("#tone-title")).trim() === "KOREN");
+  await page.click(".cm-next"); check(at("collection: next is TAKAI, and its comparison follows"), (await page.textContent("#tone-title")).trim() === "TAKAI" && page.url().includes("col=takai") && (await page.getAttribute("a.cm-compare", "href")).includes("a=takai"));
+  check(at("collection: its table starts closed, its request outside it"), await page.$eval(".tc-tests", (el) => !el.open && !el.querySelector("[data-request]")));
+
+  // A picture that cannot be loaded keeps its name, its code and its place
+  await page.route(/mavel/, (route) => route.abort());
+  await go("/en" + RANGE + "?of=euval-matheria"); await mavel.scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
+  check(at("a failed picture says so, with its name and code"), /Image pending/.test(await mavel.textContent()) && /MAVEL\s*82\.60/.test(await mavel.textContent()), await mavel.textContent());
+  await mavel.click(); check(at("a failed picture: the close view says so, and still asks for it"), /Image pending/.test(await page.textContent(".cm-panel")) && (await view()).includes("euval-matheria.mavel"));
+  await go("/en" + RANGE + "?view=compare&of=euval-matheria&a=mavel&b=koren"); await page.waitForTimeout(300);
+  check(at("a failed picture: the comparison too"), /Image pending/.test(await page.textContent(".cs-side >> nth=0")) && (await page.getAttribute(".cm-ask", "href")).includes("euval-matheria.mavel"));
+  await page.unroute(/mavel/);
 
   // Formats
   await go("/en/categories/parquet/?view=formats");
@@ -118,6 +185,42 @@ for (const width of [320, 360, 390, 768, 1440]) {
   await page.goBack(); await page.waitForTimeout(100); check(at("Yoku: Back is the saunas"), (await shown()) === "Yoku S,Yoku SH,Yoku Spa", await shown());
   check(at("no script error"), errors.length === 0, errors.join(" | "));
   await context.close();
+}
+
+// A page without script: every colour is a link to itself, the form changes the pair, the table opens
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true, javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(base + "/en/categories/natural-materials/natural-terrazzo/?view=compare&of=euval-matheria&a=koren&b=takai");
+  await page.click(".cm-technical summary"); check("without script the table opens", await page.isVisible(".cs-table tbody tr"));
+  await page.selectOption('[name="b"]', "euval-matheria.medas"); await page.click(".cm-form .cs-send"); await page.waitForLoadState("load");
+  check("without script the form changes the pair", (await page.textContent(".cs-table thead")).includes("82.30 MEDAS"), page.url());
+  await page.goto(base + "/en/categories/natural-materials/natural-terrazzo/?of=euval-matheria");
+  await page.click('[data-col="mavel"]'); await page.waitForLoadState("load");
+  check("without script a colour opens on its collection", page.url().includes("/collections/euval-matheria/?col=mavel") && (await page.textContent("#tone-title")).trim() === "MAVEL", page.url());
+  await context.close();
+}
+
+// The samples reach the mail: one from a close view, two from a comparison whose table is closed (D-224)
+if (mail) {
+  const words = (line) => JSON.stringify(JSON.parse(line || "{}")).replace(/\\u([0-9a-f]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\\//g, "/");
+  for (const [path, open, named] of [
+    ["/categories/natural-materials/natural-terrazzo/?of=euval-matheria&in=euval-matheria&col=mavel", ".cm-panel .cm-ask", [["Euval Matheria · 82.60 MAVEL", "/collections/euval-matheria?col=mavel"]]],
+    ["/en/categories/natural-materials/natural-terrazzo/?view=compare&of=euval-matheria&a=koren&b=takai", ".cs-compare .cm-ask", [["Euval Matheria · 83.10 KOREN", "/collections/euval-matheria?col=koren"], ["Euval Matheria · 83.20 TAKAI", "/collections/euval-matheria?col=takai"]]],
+  ]) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
+    const page = await context.newPage();
+    await page.goto(base + path, { waitUntil: "load" });
+    if (path.includes("compare")) check("samples: asked with the table closed", await page.$eval(".cm-technical", (el) => !el.open));
+    await page.click(open); await page.waitForURL(/contact/); await page.waitForTimeout(800);
+    check(`samples: Contact lists ${named.length}`, (await page.textContent(".ad-asked")) === named.map(([name]) => name).join(""));
+    await page.fill('[name="name"]', "Test"); await page.fill('[name="email"]', "test@example.com");
+    await page.locator('[name="consent"]').check({ force: true }); await page.waitForTimeout(3500);
+    await page.click('form[data-afd="LiveEnquiryForm"] [type="submit"]'); await page.waitForTimeout(3000);
+    const last = words(existsSync(mail) ? readFileSync(mail, "utf8").trim().split("\n").pop() : "");
+    check(`samples: the mail names ${named.length} by maker, collection, code, name and address, in the page's language`, named.every(([name, href]) => last.includes(name) && last.includes(href)) && /Δείγματα/.test(last) && (last.match(/\?col=/g) || []).length === named.length && last.includes(path.startsWith("/en") ? "/en/contact" : "/contact"), last.slice(0, 700));
+    await context.close();
+  }
 }
 
 // The subject reaches the mail

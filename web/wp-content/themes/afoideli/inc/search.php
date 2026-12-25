@@ -413,6 +413,19 @@ function afoideli_search_print_card( $lang, $entry, $eager, &$saves ) {
 		$line  = (string) ( $card['brand'] ?? '' );
 		$text  = '';
 		$facts = array();
+		// The colours the query names (D-224): one gives the card its own picture, or «Εικόνα σε αναμονή»; several are its links.
+		$choices = (array) ( $entry['choices'] ?? array() );
+		if ( 1 === count( $choices ) ) {
+			$image = '' === $choices[0]['swatch'] ? null : array(
+				'src'    => $choices[0]['swatch'],
+				'width'  => 0,
+				'height' => 0,
+				'alt'    => $choices[0]['name'],
+			);
+		}
+		if ( array() !== $choices ) {
+			$text = '<ul class="ad-facts">' . implode( '', array_map( static fn( $choice ) => '<li>' . ( count( $choices ) > 1 ? '<a class="ad-link" href="' . esc_url( afoideli_url( $choice['href'] ) ) . '">' . esc_html( $choice['name'] ) . '</a>' : esc_html( $choice['name'] ) ) . '</li>', $choices ) ) . '</ul>';
+		}
 	}
 
 	echo '<article class="ad-card ad-card--' . ( $product ? 'model' : 'collection' ) . '"><div class="ad-card__media">';

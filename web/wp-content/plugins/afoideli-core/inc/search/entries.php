@@ -9,7 +9,9 @@
  * - a brand: its name; its summary as the line; no extra words;
  * - a collection: its name; its brand as the line; its summary, its category, its sub-category and, for tiles, the names
  *   of its decors and the article codes of its tiles and decors as extra words, so that a code or a decor's name leads to
- *   its choice on the collection's page (D-221; afoideli_search_land()). A special piece is not searched for;
+ *   its choice on the collection's page (D-221; afoideli_search_land()). A special piece is not searched for. For natural
+ *   materials, the names and codes of its colours, each of which is where a query that names it leads (D-224;
+ *   afoideli_search_shades());
  * - a product, but not a tile product, which is part of its collection and is found there (D-211): its name (its code); its brand and its type as the line; its collection's name, its summary, its
  *   category, its sub-categories and the names of the finishes its record documents as extra words.
  * Each also carries the few values its result card prints (`card`), so that a results page reads no record.
@@ -30,6 +32,12 @@ const AFOIDELI_SEARCH_FOLDERS = array(
 	'collection' => 'collections',
 	'product'    => 'products',
 );
+
+/** The categories whose colours are results of their own (D-224): a mix is known by its printed name and code. */
+const AFOIDELI_SEARCH_BY_COLOUR = array( 'natural-materials' );
+
+/** The most colours a query may name at once: more are the collection's own page to show. */
+const AFOIDELI_SEARCH_CHOICES = 8;
 
 /** The separator of the parts of a line (lib/content/resolve/common.ts, LIST_SEPARATOR). */
 const AFOIDELI_SEARCH_SEPARATOR = ' · ';
@@ -156,6 +164,43 @@ function afoideli_search_land( array $entry, array $words ): string {
 }
 
 /**
+ * The colours of a collection a query names (D-224): by their code or whole name first, else by how these begin. A word that is
+ * the collection's or its maker's says nothing of a colour, nor does one no colour has. Empty where the query names the
+ * collection alone, or more than AFOIDELI_SEARCH_CHOICES of its colours.
+ *
+ * @param array    $entry A search entry: its name, its line and its card.
+ * @param string[] $words afoideli_search_typed_words() of the query.
+ * @return array<int, array> Of the card's `shades`: [ id, name, code, swatch ].
+ */
+function afoideli_search_shades( array $entry, array $words ): array {
+	$shades = (array) ( $entry['card']['shades'] ?? array() );
+	if ( array() === $shades || array() === $words ) {
+		return array();
+	}
+	$fold  = static fn( $text ) => (string) preg_replace( '/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/u', '', afoideli_search_skeleton( afoideli_search_fold( (string) $text ) ) );
+	$split = static fn( $text ) => array_values( array_filter( array_map( $fold, preg_split( '/\s+/u', (string) $text, -1, PREG_SPLIT_NO_EMPTY ) ?: array() ), 'strlen' ) );
+	$known = $split( $entry['name'] . ' ' . $entry['meta'] );
+	$own   = array_map( static fn( $shade ) => $split( $shade[1] . ' ' . $shade[2] ), $shades );
+	// Each word as typed, or as typed on the keyboard's other layout; those that begin a word of a colour say which.
+	$asked = array();
+	foreach ( $words as $typed ) {
+		$reads = array_filter( array_unique( array( $fold( $typed ), $fold( afoideli_search_other_layout( $typed ) ) ) ), 'strlen' );
+		$is    = static fn( $tokens, $whole ) => array() !== array_filter( $tokens, static fn( $one ) => array() !== array_filter( $reads, static fn( $word ) => $whole ? $one === $word : str_starts_with( $one, $word ) ) );
+		if ( ! $is( $known, false ) && array() !== array_filter( $own, static fn( $tokens ) => $is( $tokens, false ) ) ) {
+			$asked[] = $is;
+		}
+	}
+	$found = array();
+	foreach ( array() === $asked ? array() : array( true, false ) as $whole ) {
+		$found = array_keys( array_filter( $own, static fn( $tokens ) => array() === array_filter( $asked, static fn( $is ) => ! $is( $tokens, $whole ) ) ) );
+		if ( array() !== $found ) {
+			break;
+		}
+	}
+	return count( $found ) > AFOIDELI_SEARCH_CHOICES ? array() : array_map( static fn( $i ) => (array) $shades[ $i ], $found );
+}
+
+/**
  * A record's entry in a language, or null when the record cannot have one (no name or no slug).
  *
  * @param string $kind    A kind of AFOIDELI_SEARCH_KINDS.
@@ -202,6 +247,14 @@ function afoideli_search_entry( string $kind, array $record, string $lang, array
 			if ( array() !== $codes || array() !== $pieces ) {
 				$card['codes']  = $codes;
 				$card['pieces'] = (object) $pieces;
+			}
+			foreach ( in_array( $record['category'] ?? '', AFOIDELI_SEARCH_BY_COLOUR, true ) && is_array( $record['colours'] ?? null ) ? $record['colours'] : array() as $colour ) {
+				if ( ! is_array( $colour ) || ! is_string( $colour['id'] ?? null ) || 'unavailable' === ( $colour['status'] ?? '' ) ) {
+					continue;
+				}
+				$shade            = array( $colour['id'], afoideli_listing_text( $colour['name'] ?? '', $lang ), afoideli_listing_text( $colour['note'] ?? '', $lang ), is_string( $colour['swatch'] ?? null ) ? $colour['swatch'] : '' );
+				$card['shades'][] = $shade;
+				array_push( $more, $shade[1], $shade[2] );
 			}
 			break;
 		case 'product':

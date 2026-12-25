@@ -49,6 +49,15 @@ const AFOIDELI_LCAT_KINDS = array(
 /** The categories whose collections are chosen by colour (D-217): their cards carry what the colours are compared and ordered by (D-223). */
 const AFOIDELI_LCAT_BY_COLOUR = array( 'natural-materials', 'parquet' );
 
+/**
+ * The categories chosen by mix (D-224): every colour is listed, with a picture or without, and any two are compared, of one
+ * collection or of two.
+ */
+const AFOIDELI_LCAT_BY_MIX = array( 'natural-materials' );
+
+/** The most colours the card of such a collection holds: all of the longest range by far, bounded all the same. */
+const AFOIDELI_LCAT_MIXES = 96;
+
 /** The narrowest photograph, in pixels, that opens a category as a room (D-221, D-223). */
 const AFOIDELI_LCAT_ROOM = 1200;
 
@@ -124,14 +133,15 @@ function afoideli_lcat_subs( string $category, array $uses ): array {
 }
 
 /**
- * The colours of a collection side by side, from its technical table: each row with the value of each colour, joined by
- * the colour's own code and name in the column's heading and never by its place. A heading that is no colour is the
- * requirement. Null unless two colours or more have a column of their own, each named by one heading alone.
+ * What a collection's technical table measures of each colour: each row with the value of each colour, joined by the
+ * colour's own code and name in the column's heading and never by its place. A heading that is no colour (the requirement)
+ * is not here. Null unless a colour has a column of its own, named by one heading alone.
  *
  * @param array  $record  A collection.
  * @param array  $colours The colours of its card.
  * @param string $lang    "el" or "en".
- * @return array|null { columns: string[] (colour ids), rows: [ { label, norm, need, values: { id: text } } ] }
+ * @return array|null { columns: string[] (colour ids), rows: [ { key, label, norm, values: { id: text } } ] }; `key` is the
+ *                    property's English label, the same in both languages.
  */
 function afoideli_lcat_compare( array $record, array $colours, string $lang ): ?array {
 	$table = is_array( $record['technical'] ?? null ) ? $record['technical'] : array();
@@ -144,11 +154,11 @@ function afoideli_lcat_compare( array $record, array $colours, string $lang ): ?
 			$at[ $colour['id'] ] = (int) $hits[0];
 		}
 	}
-	if ( count( $at ) < 2 || count( array_unique( $at ) ) !== count( $at ) ) {
+	// Two colours of one printed code and name have no column of their own.
+	$at = array_filter( $at, static fn( $i ) => 1 === count( array_keys( $at, $i, true ) ) );
+	if ( array() === $at ) {
 		return null;
 	}
-	$need = array_values( array_diff( array_keys( $heads ), $at ) );
-	$need = 1 === count( $need ) ? (int) $need[0] : null;
 	$rows = array();
 	foreach ( is_array( $table['rows'] ?? null ) ? $table['rows'] : array() as $row ) {
 		$values = is_array( $row['values'] ?? null ) ? array_values( $row['values'] ) : array();
@@ -156,17 +166,151 @@ function afoideli_lcat_compare( array $record, array $colours, string $lang ): ?
 			continue; // A row that does not fill its columns says nothing certain of any colour.
 		}
 		$rows[] = array(
+			'key'    => afoideli_listing_plain_key( afoideli_listing_text( $row['label'] ?? '', 'en' ) ),
 			'label'  => afoideli_listing_text( $row['label'] ?? '', $lang ),
 			'norm'   => afoideli_listing_text( $row['norm'] ?? '', $lang ),
-			'need'   => null === $need ? '' : afoideli_listing_text( $values[ $need ], $lang ),
 			'values' => array_map( static fn( $i ) => afoideli_listing_text( $values[ $i ], $lang ), $at ),
 		);
 	}
 	return array() === $rows ? null : array(
-		'columns' => array_keys( $at ),
-		'need'    => null === $need ? '' : afoideli_listing_text( $heads[ $need ], $lang ),
+		'columns' => array_map( 'strval', array_keys( $at ) ),
 		'rows'    => $rows,
 	);
+}
+
+/**
+ * The unit of a measured value, its spaces left out and its exponents plain («17,3 cm³/ 50 cm²» → «cm3/50cm2»). Null where the text is no plain number
+ * with a unit: a threshold («≥ 5 N/mm²»), a range, a class («R9 - R10 - R11», «A1fl») or nothing.
+ *
+ * @param string $value A value as printed.
+ */
+function afoideli_lcat_unit( string $value ): ?string {
+	return 1 === preg_match( '/^[0-9]+(?:[.,][0-9]+)*[\s\x{00A0}\x{202F}]*([^\s0-9.,–—\-].*)$/u', trim( $value ), $match ) ? strtr( (string) preg_replace( '/[\s\x{00A0}\x{202F}]+/u', '', $match[1] ), array( '²' => '2', '³' => '3' ) ) : null;
+}
+
+/**
+ * What two mixes may be compared by (D-224). Of one collection: every row of its table that gives either a value. Of two: a row of the
+ * first stays when each table has exactly one row of that property under that printed standard, and both values are a measured number in
+ * the same unit. Nothing is converted, filled in or ranked.
+ *
+ * @param array  $one The first card: `id`, `compare` (afoideli_lcat_compare()).
+ * @param string $a   Its colour.
+ * @param array  $two The second card.
+ * @param string $b   Its colour.
+ * @return array<int, array{label: string, norm: string, values: string[]}>
+ */
+function afoideli_lcat_pair_rows( array $one, string $a, array $two, string $b ): array {
+	$first  = $one['compare'] ?? null;
+	$second = $two['compare'] ?? null;
+	if ( null === $first || null === $second || ! in_array( $a, $first['columns'], true ) || ! in_array( $b, $second['columns'], true ) ) {
+		return array();
+	}
+	$same = $one['id'] === $two['id'];
+	$name = static fn( $row ) => $row['key'] . '|' . str_replace( ' ', '', afoideli_listing_value_key( $row['norm'] ) );
+	$ours = array_count_values( array_map( $name, $first['rows'] ) );
+	$held = array();
+	foreach ( $second['rows'] as $row ) {
+		$held[ $name( $row ) ][] = $row;
+	}
+	$rows = array();
+	foreach ( $first['rows'] as $row ) {
+		$left  = (string) ( $row['values'][ $a ] ?? '' );
+		$right = (string) ( $row['values'][ $b ] ?? '' );
+		if ( ! $same ) {
+			$others = $held[ $name( $row ) ] ?? array();
+			if ( '' === $row['key'] || '' === trim( $row['norm'] ) || 1 !== $ours[ $name( $row ) ] || 1 !== count( $others ) ) {
+				continue;
+			}
+			$right = (string) ( $others[0]['values'][ $b ] ?? '' );
+			$unit  = afoideli_lcat_unit( $left );
+			if ( null === $unit || afoideli_lcat_unit( $right ) !== $unit ) {
+				continue;
+			}
+		} elseif ( '' === $left && '' === $right ) {
+			continue;
+		}
+		$rows[] = array(
+			'label'  => $row['label'],
+			'norm'   => $row['norm'],
+			'values' => array( $left, $right ),
+		);
+	}
+	return $rows;
+}
+
+/**
+ * Which two mixes an address asks for: each a collection and a colour of it, never a colour's id alone (D-224). `of` is the
+ * collection of `a`, and of `b` where `with` names no other; a form sent without script gives a side whole, `<collection>.<colour>`.
+ * Without a collection a colour is looked for in all of them, first where both stand together. What the page does not hold, or the
+ * same mix twice, falls to the first mix, or to the one that follows the other side's.
+ *
+ * @param array                 $sets The page's cards, in order: `id`, `colours`.
+ * @param array<string, string> $asked of, a, with, b.
+ * @return array<int, array{0: string, 1: string}>|null Two of [ collection, colour ]; null where the page holds fewer than two.
+ */
+function afoideli_lcat_pair( array $sets, array $asked ): ?array {
+	$all  = array();
+	$held = array();
+	foreach ( $sets as $set ) {
+		foreach ( $set['colours'] as $colour ) {
+			$all[] = array( (string) $set['id'], (string) $colour['id'] );
+
+			$held[ $set['id'] ][ $colour['id'] ] = true;
+		}
+	}
+	if ( count( $all ) < 2 ) {
+		return null;
+	}
+	$whole = static function ( $value, $set ) {
+		$parts = explode( '.', (string) $value, 2 );
+		return 2 === count( $parts ) ? $parts : array( (string) $set, $parts[0] );
+	};
+	$a     = $whole( $asked['a'] ?? '', $asked['of'] ?? '' );
+	$b     = $whole( $asked['b'] ?? '', '' !== ( $asked['with'] ?? '' ) ? $asked['with'] : ( $asked['of'] ?? '' ) );
+	if ( '' === $a[0] && '' === $b[0] ) {
+		$both = array_filter( array_keys( $held ), static fn( $id ) => isset( $held[ $id ][ $a[1] ], $held[ $id ][ $b[1] ] ) );
+		$a[0] = $b[0] = (string) ( reset( $both ) ?: '' );
+	}
+	$find = static function ( $side ) use ( $held ) {
+		if ( '' === $side[0] && '' !== $side[1] ) {
+			foreach ( $held as $id => $own ) {
+				if ( isset( $own[ $side[1] ] ) ) {
+					return array( (string) $id, $side[1] );
+				}
+			}
+		}
+		return isset( $held[ $side[0] ][ $side[1] ] ) ? $side : null;
+	};
+	$next = static function ( $side ) use ( $all ) {
+		$own = array_values( array_filter( $all, static fn( $one ) => $one[0] === $side[0] ) );
+		$own = count( $own ) > 1 ? $own : $all;
+		return $own[ ( array_search( $side, $own, true ) + 1 ) % count( $own ) ];
+	};
+	$one = $find( $a );
+	$two = $find( $b );
+	if ( null === $one ) {
+		// A collection named without its colour opens on its own first.
+		$own = array_values( array_filter( $all, static fn( $side ) => $side[0] === $a[0] && $side !== $two ) );
+		$one = $own[0] ?? array_values( array_filter( $all, static fn( $side ) => $side !== $two ) )[0];
+	}
+	return array( $one, null === $two || $one === $two ? $next( $one ) : $two );
+}
+
+/**
+ * The colour a photograph's caption names whole, by its code and its name, or "".
+ *
+ * @param mixed  $caption The caption.
+ * @param array  $colours The colours of the card.
+ * @param string $lang    "el" or "en".
+ */
+function afoideli_lcat_named( $caption, array $colours, string $lang ): string {
+	$words = afoideli_listing_plain_key( afoideli_listing_text( $caption ?? '', $lang ) );
+	foreach ( '' === $words ? array() : $colours as $colour ) {
+		if ( afoideli_listing_plain_key( $colour['note'] . ' ' . $colour['name'] ) === $words ) {
+			return (string) $colour['id'];
+		}
+	}
+	return '';
 }
 
 /**
@@ -330,18 +474,23 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 		$picture = afoideli_listing_room_picture( $record, $lang );
 		$colours = array();
 		$tones   = 0;
+		$by_mix  = in_array( $category, AFOIDELI_LCAT_BY_MIX, true );
 		foreach ( is_array( $record['colours'] ?? null ) ? $record['colours'] : array() as $colour ) {
-			if ( ! is_array( $colour ) || 'unavailable' === ( $colour['status'] ?? '' ) || ! is_string( $colour['swatch'] ?? null ) || '' === $colour['swatch'] || ! is_string( $colour['id'] ?? null ) ) {
+			if ( ! is_array( $colour ) || 'unavailable' === ( $colour['status'] ?? '' ) || ! is_string( $colour['id'] ?? null ) ) {
 				continue;
 			}
-			if ( ++$tones > AFOIDELI_LCAT_COLOURS ) {
+			$swatch = is_string( $colour['swatch'] ?? null ) ? $colour['swatch'] : '';
+			if ( '' === $swatch && ! $by_mix ) {
+				continue;
+			}
+			if ( ++$tones > ( $by_mix ? AFOIDELI_LCAT_MIXES : AFOIDELI_LCAT_COLOURS ) ) {
 				continue;
 			}
 			$colours[] = array(
 				'id'     => $colour['id'],
 				'name'   => afoideli_listing_text( $colour['name'] ?? '', $lang ),
 				'note'   => afoideli_listing_text( $colour['note'] ?? '', $lang ),
-				'swatch' => $colour['swatch'],
+				'swatch' => $swatch,
 			) + ( in_array( $category, AFOIDELI_LCAT_BY_COLOUR, true ) ? array( 'desc' => afoideli_listing_text( $colour['desc'] ?? '', $lang ) ) : array() );
 		}
 		$uses  = array_keys( ( $context['collections'][ $record['id'] ]['uses'][ $lang ] ?? array() ) + ( is_string( $record['sub'] ?? null ) && '' !== $record['sub'] ? array( $record['sub'] => true ) : array() ) );
@@ -352,6 +501,14 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 			$more['compare']  = afoideli_lcat_compare( $record, $colours, $lang );
 			$more['articles'] = afoideli_lcat_formats( $record, $colours, $lang );
 			$more['species']  = trim( (string) preg_replace( '/\s*\([^)]*\)/u', '', afoideli_listing_text( $species, $lang ) ) );
+		}
+		if ( $by_mix ) {
+			$ids           = array_column( $colours, 'id' );
+			$cover         = array_values( array_intersect( is_array( $record['coverColours'] ?? null ) ? $record['coverColours'] : array(), $ids ) );
+			$more['cover'] = array_slice( array() !== $cover ? $cover : $ids, 0, 3 );
+			$more['lead']  = afoideli_listing_text( $record['lead'] ?? '', $lang );
+			$more['sub']   = is_string( $record['sub'] ?? null ) ? $record['sub'] : '';
+			$more['shows'] = afoideli_lcat_named( $record['media']['card']['caption'] ?? null, $colours, $lang );
 		}
 		return array(
 			'card'   => $more + array(
@@ -373,7 +530,8 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 			'sort'   => array(
 				'order'    => $order,
 				'name'     => $name,
-				'pictured' => '' !== $picture['src'],
+				// A mix's collection keeps its place whether its picture is on file or not (D-224).
+				'pictured' => $by_mix || '' !== $picture['src'],
 			),
 		);
 	}
@@ -486,7 +644,7 @@ function afoideli_lcat_rank( array $members, string $lang ): array {
 return array(
 	'family'    => 'catalogue-category',
 	'category'  => 'all',
-	'version'   => 3,
+	'version'   => 4,
 	'page_type' => 'list',
 	'kinds'     => array(
 		'collection' => 'collection',
@@ -521,7 +679,7 @@ return array(
 	),
 	'reads'     => array(
 		'brand'      => array( 'name' ),
-		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'summary', 'media.card', 'media.hero', 'colours[].id', 'colours[].name', 'colours[].note', 'colours[].swatch', 'colours[].status', 'colours[].desc', 'technical', 'formats', 'formatLegend', 'grades', 'keyFacts' ),
+		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'order', 'summary', 'media.card', 'media.hero', 'colours[].id', 'colours[].name', 'colours[].note', 'colours[].swatch', 'colours[].status', 'colours[].desc', 'coverColours', 'lead', 'technical', 'formats', 'formatLegend', 'grades', 'keyFacts' ),
 		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'order', 'imageMode', 'media.card', 'subs', 'gallery' ),
 	),
 	'prepare'   => 'afoideli_lcat_prepare',

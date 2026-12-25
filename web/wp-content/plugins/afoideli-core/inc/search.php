@@ -28,8 +28,8 @@ require_once __DIR__ . '/search/entries.php';
 /** The shape of the search table. Rises when the table changes; the next build installs it again. */
 const AFOIDELI_SEARCH_DB_VERSION = '1';
 
-/** The revision of what an entry holds (inc/search/entries.php). Part of every build's fingerprint. 2: no showrooms (D-118). 4: the codes of the tile collections (D-221). */
-const AFOIDELI_SEARCH_ENGINE = 4;
+/** The revision of what an entry holds (inc/search/entries.php). Part of every build's fingerprint. 2: no showrooms (D-118). 4: the codes of the tile collections (D-221). 5: the colours of natural materials (D-224). */
+const AFOIDELI_SEARCH_ENGINE = 5;
 
 /** The longest query read, in characters (the Node site's results page, MAX_QUERY_LENGTH). */
 const AFOIDELI_SEARCH_MAX_QUERY = 100;
@@ -289,6 +289,19 @@ function afoideli_search_find( string $lang, string $query, array $kinds = array
 			if ( '' !== $code ) {
 				$answer['groups'][ $kind ][ $at ]['href'] .= '?cod=' . rawurlencode( $code );
 			}
+			// A colour's name or code leads to that colour; a name several share offers each (D-224).
+			$shades = afoideli_search_shades( $entry, afoideli_search_typed_words( $query ) );
+			unset( $answer['groups'][ $kind ][ $at ]['card']['shades'] );
+			foreach ( $shades as $shade ) {
+				$answer['groups'][ $kind ][ $at ]['choices'][] = array(
+					'name'   => trim( $shade[2] . ' ' . $shade[1] ),
+					'href'   => $entry['href'] . '?col=' . rawurlencode( $shade[0] ) . '#range',
+					'swatch' => $shade[3],
+				);
+			}
+			if ( 1 === count( $shades ) ) {
+				$answer['groups'][ $kind ][ $at ]['href'] = $answer['groups'][ $kind ][ $at ]['choices'][0]['href'];
+			}
 		}
 	}
 	afoideli_listing_cache_set( $key, $answer );
@@ -323,7 +336,7 @@ add_action( 'rest_api_init', 'afoideli_search_register_route' );
 
 /**
  * Answers the route: the count of every kind and the page of results asked for, each as its kind, name, line and
- * site path. The cards' values stay on the server: the results page prints them itself.
+ * site path, with the colours the query names of it (`choices`, D-224). The cards' values stay on the server: the results page prints them itself.
  *
  * @param WP_REST_Request $request The request.
  * @return WP_REST_Response
@@ -346,7 +359,15 @@ function afoideli_search_rest( $request ) {
 					'name' => $entry['name'],
 					'meta' => $entry['meta'],
 					'href' => $entry['href'],
-				);
+				) + ( isset( $entry['choices'] ) ? array(
+					'choices' => array_map(
+						static fn( $choice ) => array(
+							'name' => $choice['name'],
+							'href' => $choice['href'],
+						),
+						$entry['choices']
+					),
+				) : array() );
 			},
 			$answer['groups'][ $kind ] ?? array()
 		),

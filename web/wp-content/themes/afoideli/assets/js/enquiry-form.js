@@ -220,6 +220,8 @@
       quote: type === "project" && one("quote") === "1",
       ...(showroom !== undefined && props.showrooms.some((room) => room.id === showroom) ? { showroom } : {}),
       ...(typeof label === "string" ? { category: { id: categoryId, label } } : {}),
+      // The colours the server names from the address (inc/enquiry/site.php, D-224).
+      ...(Array.isArray(AFD.config.items) ? { items: AFD.config.items.filter((item) => item && typeof item.href === "string" && typeof item.label === "string") } : {}),
     };
   }
 
@@ -240,9 +242,10 @@
     // The props the form starts from: the page's, with what Contact's address presets (LiveEnquiryForm.tsx,
     // withCategory; ContactView.tsx: the type, the showroom).
     const category = preset.category ? [{ id: `category:${preset.category.id}`, label: preset.category.label, kind: "category", ref: preset.category.id }] : [];
+    const chosen = (preset.items ?? []).map((item) => ({ id: `choice:${item.href}`, kind: "choice", label: item.label, href: item.href }));
     const init = {
       type: preset.type ?? props.type,
-      context: [...category, ...(Array.isArray(props.context) ? props.context : [])],
+      context: [...category, ...chosen, ...(Array.isArray(props.context) ? props.context : [])],
       showroom: preset.showroom ?? props.showroom,
       showrooms: props.showrooms,
     };
@@ -293,6 +296,8 @@
       changeType.setAttribute("aria-controls", typeField.id);
       typeField.before(intent);
     }
+    // What the request names, where the page itself does not show it (D-224).
+    if (chosen.length > 0) (typeField ?? tokenInput).after(h("ul", { class: "ad-asked", "aria-label": en ? "Your selection" : "Η επιλογή σας" }, chosen.map((item) => h("li", {}, item.label))));
     let folded = preset.type !== undefined;
     let syncContact;
     const quoting = () => preset.quote && state.type === "project" && state.context.some(item => item.kind === "saved");

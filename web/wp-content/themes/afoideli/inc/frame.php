@@ -155,7 +155,7 @@ function afoideli_frame_menu_html( $lang, $data ) {
 		foreach ( $own as $category ) {
 			$subs  = (array) ( $category['subs'] ?? array() );
 			$rows .= '<div class="fm-row"><a class="fm-cat" href="' . afoideli_frame_href( (string) $category['href'] ) . '"' . '><span>' . afoideli_frame_text( (string) $category['label'] ) . '</span>' . ( empty( $category['holds'] ) ? '<small>' . afoideli_frame_text( afoideli_frame_word( $lang, $tabs['request'] ?? null ) ) . '</small>' : '' ) . '</a>';
-			if ( count( $subs ) > 1 ) {
+			if ( array() !== $subs ) {
 				$rows .= '<details class="fm-sub"><summary aria-label="' . esc_attr( $w( 'tpl.tabs.defaultLabel' ) . ' · ' . (string) $category['label'] ) . '">' . afoideli_frame_icon( 'plus' ) . '</summary><ul>';
 				foreach ( $subs as $sub ) {
 					$rows .= '<li><a href="' . afoideli_frame_href( (string) $sub['href'] ) . '">' . afoideli_frame_text( (string) ( $sub['short'] ?? $sub['label'] ) ) . '</a></li>';

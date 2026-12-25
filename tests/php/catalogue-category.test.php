@@ -60,8 +60,10 @@ return array(
 		) ) );
 		$found   = afoideli_lcat_compare( $record, $colours, 'en' );
 		afd_same( array( 'a', 'b' ), $found['columns'] );
-		afd_same( array( array( 'label' => 'Strength', 'norm' => 'EN 1', 'need' => '≥ 5 N', 'values' => array( 'a' => '', 'b' => '7,6 N' ) ) ), $found['rows'] );
-		afd_same( null, afoideli_lcat_compare( $record, array( $colours[0], $colours[2] ), 'en' ) );
+		afd_same( array( array( 'key' => 'strength', 'label' => 'Strength', 'norm' => 'EN 1', 'values' => array( 'a' => '', 'b' => '7,6 N' ) ) ), $found['rows'] );
+		// One colour with a column is enough since D-224: the other mix may be another collection's. None is nothing to compare.
+		afd_same( array( 'a' ), afoideli_lcat_compare( $record, array( $colours[0], $colours[2] ), 'en' )['columns'] );
+		afd_same( null, afoideli_lcat_compare( $record, array( $colours[2] ), 'en' ) );
 	},
 	'every colour of the real terrazzo has its own column, and every pair its six properties' => static function () {
 		$record = json_decode( file_get_contents( dirname( __DIR__, 2 ) . '/content/collections/euval-matheria.json' ), true );
@@ -75,6 +77,124 @@ return array(
 				}
 			}
 		}
+	},
+	'a natural material lists every colour, with a picture or without, names its strip, and keeps its place without a photograph (D-224)' => static function () use ( $definition, $project, $stone, $picture ) {
+		$tones = array_map( static fn( $i ) => array( 'id' => "c$i", 'name' => "C$i", 'note' => array( 'el' => "9.$i", 'en' => "9.$i" ), 'swatch' => $i % 2 ? "/m/$i.webp" : null, 'status' => 'documented' ), range( 1, 28 ) );
+		$card  = $project( 'collection', array( 'colours' => $tones, 'coverColours' => array( 'c5', 'c2' ), 'lead' => array( 'el' => 'Λεπτό.', 'en' => 'Fine.' ) ) + $stone, 'en' )['card'];
+		afd_same( array( 28, 28, '', array( 'c5', 'c2' ), 'Fine.' ), array( count( $card['colours'] ), $card['tones'], $card['colours'][1]['swatch'], $card['cover'], $card['lead'] ) );
+		afd_same( array( 'c1', 'c2', 'c3' ), $project( 'collection', array( 'colours' => $tones ) + $stone )['card']['cover'] );
+		afd_same( array(), $project( 'collection', $stone )['card']['colours'] );
+		$sorts = array();
+		foreach ( array( array( 'id' => 'late', 'slug' => 'late', 'order' => 2, 'media' => $picture( '/m/x.webp' ) ), array( 'id' => 'soon', 'slug' => 'soon', 'order' => 1 ), array( 'id' => 'none', 'slug' => 'none', 'media' => $picture( '/m/y.webp' ) ) ) as $own ) {
+			$sorts[ $own['id'] ] = $project( 'collection', $own + $stone )['sort'];
+		}
+		afd_same( array( 'soon', 'late', 'none' ), call_user_func( $definition['rank'], array( 'collection' => $sorts ), 'el' )['collection'] );
+	},
+	'a unit is what follows a plain measured number; a threshold, a range and a class have none' => static function () {
+		afd_same( array( 'N/mm2', 'cm3/50cm2', '%', 'kg/m3' ), array_map( 'afoideli_lcat_unit', array( "7\u{00A0}N/mm²", '17,3 cm³/ 50 cm²', '3,3%', '2.600 kg/m³' ) ) );
+		foreach ( array( '≥ 5 N/mm²', '≤ 8 %', '< 1 %', 'R9 - R10 - R11', '10 - 12 %', 'A1fl NOT FLAMMABLE', '', '7' ) as $value ) {
+			afd_same( null, afoideli_lcat_unit( $value ) );
+		}
+	},
+	'every one of the 1,275 pairs of a range of 51 mixes, in both orders: its own two mixes, its own values, whatever the order of the columns' => static function () use ( $definition, $project, $stone, $text ) {
+		$real = json_decode( file_get_contents( dirname( __DIR__, 2 ) . '/content/collections/euval-matheria.json' ), true );
+		$sets = array();
+		$told = array();
+		foreach ( array( 'long' => 28, 'tone' => 6, 'pair' => 2, 'hard' => 6 ) as $id => $count ) {
+			// The ids repeat from one collection to the next, and one repeats the real collection's.
+			$tones = array_map( static fn( $i ) => array( 'id' => 1 === $i ? 'koren' : "c$i", 'name' => "TONE $i", 'note' => $text( "$count.$i" . '0', "$count.$i" . '0' ), 'swatch' => null, 'status' => 'documented' ), range( 1, $count ) );
+			$heads = array( $text( 'Απαιτούμενη τιμή', 'Value required' ) );
+			$rows  = array( array( '≥ 5 N/mm²' ), array( '≤ 8 %' ), array( '' ) );
+			foreach ( $tones as $i => $tone ) {
+				$told[ $id ][ $tone['id'] ] = array( "$i,$count N/mm²", "$count,$i %" );
+				$heads[]                    = $tone['note']['en'] . ' ' . $tone['name'];
+				$rows[0][]                  = "$i,$count N/mm²";
+				$rows[1][]                  = "$count,$i %";
+				$rows[2][]                  = 'R9 - R10';
+			}
+			// The columns in another order than the colours, another in each collection.
+			$at = range( 0, $count );
+			usort( $at, static fn( $x, $y ) => strcmp( md5( "$id$x" ), md5( "$id$y" ) ) );
+			$turn   = static fn( $list ) => array_map( static fn( $i ) => $list[ $i ], $at );
+			$sets[] = $project( 'collection', array( 'id' => $id, 'slug' => $id, 'colours' => $tones, 'technical' => array( 'columns' => $turn( $heads ), 'rows' => array(
+				array( 'label' => $text( 'Υδαταπορρόφηση', 'Water absorption' ), 'norm' => 'EN 13748-1', 'values' => $turn( $rows[1] ) ),
+				array( 'label' => $text( 'Αντοχή σε κάμψη', 'Flexion resistance' ), 'norm' => 'EN 13748-1', 'values' => $turn( $rows[0] ) ),
+				array( 'label' => $text( 'Κατάταξη', 'Classification of anti slip properties' ), 'norm' => 'DIN 51130', 'values' => $turn( $rows[2] ) ),
+			) ) ) + $stone )['card'];
+		}
+		$sets[] = $project( 'collection', $real )['card'];
+		foreach ( $real['colours'] as $i => $colour ) {
+			$told['euval-matheria'][ $colour['id'] ] = array( $real['technical']['rows'][0]['values'][ $i + 1 ], $real['technical']['rows'][2]['values'][ $i + 1 ] );
+		}
+		$cards = array_column( $sets, null, 'id' );
+		$all   = array();
+		foreach ( $sets as $set ) {
+			foreach ( $set['colours'] as $colour ) {
+				$all[] = array( $set['id'], $colour['id'] );
+			}
+		}
+		afd_same( 51, count( $all ) );
+		$pairs = 0;
+		foreach ( $all as $i => $one ) {
+			foreach ( $all as $j => $two ) {
+				$found = afoideli_lcat_pair( $sets, array( 'of' => $one[0], 'a' => $one[1], 'with' => $two[0], 'b' => $two[1] ) );
+				if ( $i === $j ) {
+					afd_same( true, $found[0] === $one && $found[1] !== $one );
+					continue;
+				}
+				++$pairs;
+				afd_same( array( $one, $two ), $found );
+				$rows = afoideli_lcat_pair_rows( $cards[ $one[0] ], $one[1], $cards[ $two[0] ], $two[1] );
+				if ( $one[0] === $two[0] ) {
+					afd_same( 'euval-matheria' === $one[0] ? 6 : 3, count( $rows ) );
+				} else {
+					afd_same( 2, count( $rows ) );
+					$by = array_column( $rows, 'values', 'label' );
+					afd_same( array( $told[ $one[0] ][ $one[1] ][0], $told[ $two[0] ][ $two[1] ][0] ), $by['Αντοχή σε κάμψη'] );
+					afd_same( array( $told[ $one[0] ][ $one[1] ][1], $told[ $two[0] ][ $two[1] ][1] ), $by['Υδαταπορρόφηση'] );
+				}
+			}
+		}
+		afd_same( 1275 * 2, $pairs );
+	},
+	'82.90 KREOS beside 83.10 KOREN: the three measurements of EN 13748-1, and nothing else both tables hold' => static function () use ( $project, $stone ) {
+		$real  = json_decode( file_get_contents( dirname( __DIR__, 2 ) . '/content/collections/euval-matheria.json' ), true );
+		$rows  = $real['technical']['rows'];
+		$own   = static fn( $row, $value ) => array( 'values' => array( $value ) ) + $row;
+		$kreos = array( 'id' => 'fx-frag', 'slug' => 'fx-frag', 'colours' => array( array( 'id' => 'kreos', 'name' => 'KREOS', 'note' => array( 'el' => '82.90', 'en' => '82.90' ), 'swatch' => null ) ),
+			'technical' => array( 'columns' => array( '82.90 KREOS' ), 'rows' => array( $own( $rows[0], '8,0 N/mm²' ), $own( $rows[1], '17,3 cm³/ 50 cm²' ), $own( $rows[2], '3,3 %' ), $own( $rows[3], 'R9 - R10 - R11' ), $own( $rows[4], 'A1fl NOT FLAMMABLE' ), $own( $rows[5], '2.600 kg/m³' ) ) ) ) + $stone;
+		foreach ( array( 'el', 'en' ) as $lang ) {
+			$one = $project( 'collection', $kreos, $lang )['card'];
+			$two = $project( 'collection', $real, $lang )['card'];
+			afd_same( array( array( '8,0 N/mm²', '7,7 N/mm²' ), array( '17,3 cm³/ 50 cm²', '16,3 cm³/ 50 cm²' ), array( '3,3 %', '3,7 %' ) ), array_map( static fn( $row ) => str_replace( "\u{00A0}", ' ', $row['values'] ), afoideli_lcat_pair_rows( $one, 'kreos', $two, 'koren' ) ) );
+			afd_same( array( 'EN 13748-1' ), array_values( array_unique( array_column( afoideli_lcat_pair_rows( $two, 'koren', $one, 'kreos' ), 'norm' ) ) ) );
+		}
+		// Another standard, another unit, a value that is missing, or a property printed twice: not compared.
+		foreach ( array( array( 'norm' => 'EN 999' ), array( 'values' => array( '8,0 kN' ) ), array( 'values' => array( '' ) ), array( 'norm' => '' ) ) as $other ) {
+			$odd                      = $kreos;
+			$odd['technical']['rows'] = array( $other + $kreos['technical']['rows'][0] );
+			afd_same( array(), afoideli_lcat_pair_rows( $project( 'collection', $odd )['card'], 'kreos', $project( 'collection', $real )['card'], 'koren' ) );
+		}
+		$twice                        = $kreos;
+		$twice['technical']['rows'][] = $kreos['technical']['rows'][0];
+		afd_same( 2, count( afoideli_lcat_pair_rows( $project( 'collection', $twice )['card'], 'kreos', $project( 'collection', $real )['card'], 'koren' ) ) );
+		unset( $kreos['technical'] );
+		afd_same( array(), afoideli_lcat_pair_rows( $project( 'collection', $kreos )['card'], 'kreos', $project( 'collection', $real )['card'], 'koren' ) );
+	},
+	'an address names two mixes; what it does not name falls to the first, or the next, and never to one mix twice' => static function () {
+		$sets = array( array( 'id' => 'one', 'colours' => array( array( 'id' => 'a' ), array( 'id' => 'b' ) ) ), array( 'id' => 'two', 'colours' => array( array( 'id' => 'b' ), array( 'id' => 'c' ), array( 'id' => 'd' ) ) ), array( 'id' => 'nil', 'colours' => array() ) );
+		$pair = static fn( $query ) => implode( ' ', array_map( static fn( $side ) => implode( '.', $side ), afoideli_lcat_pair( $sets, $query ) ) );
+		afd_same( 'one.a one.b', $pair( array() ) );
+		afd_same( 'two.d two.b', $pair( array( 'a' => 'd', 'b' => 'b' ) ) ); // Both stand in the second: no collection was named.
+		afd_same( 'one.b two.c', $pair( array( 'a' => 'b', 'b' => 'c', 'of' => 'one', 'with' => 'two' ) ) );
+		afd_same( 'one.b two.b', $pair( array( 'a' => 'one.b', 'b' => 'two.b' ) ) );
+		afd_same( 'two.c two.d', $pair( array( 'of' => 'two', 'a' => 'c' ) ) );
+		afd_same( 'two.b two.c', $pair( array( 'of' => 'two' ) ) );
+		afd_same( 'one.a one.b', $pair( array( 'of' => 'one', 'a' => 'a', 'b' => 'a' ) ) );
+		afd_same( 'one.a one.b', $pair( array( 'of' => 'one', 'a' => 'a', 'b' => 'd' ) ) );
+		afd_same( 'one.a one.b', $pair( array( 'of' => '<x>', 'a' => 'q.q.q', 'with' => 'nil', 'b' => 'a' ) ) );
+		afd_same( null, afoideli_lcat_pair( array( array( 'id' => 'one', 'colours' => array( array( 'id' => 'a' ) ) ) ), array() ) );
+		afd_same( null, afoideli_lcat_pair( array(), array( 'a' => 'a' ) ) );
 	},
 	'the articles of the real floor: 121 codes, and none where the maker prints none' => static function () {
 		$record  = json_decode( file_get_contents( dirname( __DIR__, 2 ) . '/content/collections/original-parquet-impregnati.json' ), true );

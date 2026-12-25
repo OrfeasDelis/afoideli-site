@@ -30,6 +30,9 @@ const AFOIDELI_TC_FAMILY = 'tile-collection';
 /** The categories whose collections this template draws (D-216). The others have a template of their own. */
 const AFOIDELI_TC_CATEGORIES = array( 'tiles', 'natural-materials', 'parquet', 'shading', 'accessories', 'wall-panels', 'furniture', 'wellness', 'mirrors', 'radiators' );
 
+/** The categories whose colours are mixes known by a name and a code (D-224): each a choice, with a picture or without, among those beside it. */
+const AFOIDELI_TC_BY_MIX = array( 'natural-materials' );
+
 /**
  * The family's interface words, from the specification's "Labels" table. Content never comes from here.
  *
@@ -180,6 +183,14 @@ function afoideli_tc_words( $labels, $record, $lang ) {
 	if ( '' !== $group && ! in_array( $group, array( 'Χρώματα', 'Colours' ), true ) ) {
 		$labels['colour']      = $group;
 		$labels['range_plain'] = $group;
+	}
+	if ( in_array( $record['category'], AFOIDELI_TC_BY_MIX, true ) ) {
+		$labels = array_merge(
+			$labels,
+			$english
+				? array( 'samples' => 'Request a sample', 'specs' => 'Technical characteristics', 'prev_mix' => 'Previous', 'next_mix' => 'Next', 'compare' => 'Compare' )
+				: array( 'samples' => 'Ζητήστε δείγμα', 'prev_mix' => 'Προηγούμενο', 'next_mix' => 'Επόμενο', 'compare' => 'Σύγκριση' )
+		);
 	}
 	if ( 'parquet' === $record['category'] ) {
 		$labels['changed'] = $english ? 'The format or grade has changed. Check the new selection before requesting a sample.' : 'Η διάσταση ή η ποιότητα άλλαξε. Ελέγξτε τη νέα επιλογή πριν ζητήσετε δείγμα.';
@@ -364,6 +375,7 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 	);
 
 	$model['range'] = afoideli_tc_range( $record, $lang, $model['gallery'], $query );
+	$model['beside'] = afoideli_tc_beside( $record, $model['range'], $prefix );
 	$model['facts'] = afoideli_tc_facts( $record, $lang, null !== $model['range'] && array() !== $model['range']['tables'] );
 	$model['tiles'] = $tiles;
 	// Elsewhere than tiles: the record's own short facts, the names of finishes whose maker gives no sample, and the
@@ -581,6 +593,7 @@ function afoideli_tc_facts( $record, $lang, $tables ) {
 function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 	$labels  = afoideli_tc_words( afoideli_tc_labels( $lang ), $record, $lang );
 	$record  = afoideli_tc_adapt( $record, $lang );
+	$by_mix  = in_array( $record['category'] ?? null, AFOIDELI_TC_BY_MIX, true );
 	$tiles   = 'tiles' === ( $record['category'] ?? null );
 	$colours = array_values(
 		array_filter(
@@ -590,8 +603,9 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 			}
 		)
 	);
-	// Finishes that are names alone, no sample from the maker, are listed as words and are not a palette (D-216).
-	if ( array() === $colours || ( ! $tiles && array() === array_filter( array_column( $colours, 'swatch' ) ) ) ) {
+	// Finishes that are names alone, no sample from the maker, are listed as words and are not a palette (D-216). A mix of a
+	// natural material is chosen by its name and code, its picture on file or not (D-224).
+	if ( array() === $colours || ( ! $tiles && ! $by_mix && array() === array_filter( array_column( $colours, 'swatch' ) ) ) ) {
 		return null;
 	}
 
@@ -768,6 +782,31 @@ function afoideli_tc_range( $record, $lang, $gallery, $query ) {
 		// Whether a colour can be asked for by itself, and placed on a board: where the maker prints no code to choose.
 		'by_colour' => ! $tiles && null === $selection,
 		'board'     => $tiles || in_array( $record['category'], array( 'natural-materials', 'parquet' ), true ),
+	);
+}
+
+/**
+ * The mixes beside the chosen one, going round the collection, and the way to compare it (D-224): only for the categories of
+ * AFOIDELI_TC_BY_MIX, and only where there is another.
+ *
+ * @param array      $record The record.
+ * @param array|null $range  afoideli_tc_range().
+ * @param string     $prefix "" or "/en".
+ * @return array|null { prev, next: colour ids, compare: a site path }
+ */
+function afoideli_tc_beside( $record, $range, $prefix ) {
+	if ( null === $range || ! in_array( $record['category'], AFOIDELI_TC_BY_MIX, true ) ) {
+		return null;
+	}
+	$ids = array_map( 'strval', array_keys( array_filter( $range['colours'], static fn( $colour ) => 'unavailable' !== $colour['status'] ) ) );
+	$at  = array_search( (string) $range['chosen']['id'], $ids, true );
+	if ( false === $at || count( $ids ) < 2 ) {
+		return null;
+	}
+	return array(
+		'prev'    => $ids[ ( $at + count( $ids ) - 1 ) % count( $ids ) ],
+		'next'    => $ids[ ( $at + 1 ) % count( $ids ) ],
+		'compare' => $prefix . '/categories/' . $record['category'] . ( is_string( $record['sub'] ?? null ) && '' !== $record['sub'] ? '/' . $record['sub'] : '' ) . '?view=compare&of=' . $record['id'] . '&a=' . $range['chosen']['id'] . '#browse',
 	);
 }
 
