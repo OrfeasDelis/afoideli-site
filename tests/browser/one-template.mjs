@@ -40,7 +40,7 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
 // A category without products leads to its colours, each opening its collection on that colour.
 {
   const page = await open("/categories/natural-materials/");
-  await page.locator("#colours h3 a", { hasText: "MAVEL" }).click();
+  await page.locator("#colours .cs-shade", { hasText: "MAVEL" }).click();
   await page.waitForURL(/\/collections\/euval-matheria\/\?col=mavel/);
   assert.equal(await text(page, "#tone-title"), "MAVEL");
   assert.match(await text(page, ".tc-about"), /^82\.60/);
