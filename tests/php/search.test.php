@@ -133,6 +133,24 @@ return array(
 		afd_same( array( 'RS091', 'RS091', '7872', '7871', '7881', '7891', '7891' ), array_map( $land, array( 'rs091', 'linea RS091', '7872', 'onda 5', 'Linea Onda 7', 'spina', 'linea spi' ) ) );
 		afd_same( array( '', '', '', '' ), array_map( $land, array( 'linea', 'onda', 'fx', 'χωρις κωδικο' ) ) );
 	},
+	'a mix of a natural material: its code or its name leads to it, a name several share to each (D-224)' => function () use ( $afd_context ) {
+		$shade = static fn( $id, $name, $code, $more = array() ) => $more + array( 'id' => $id, 'name' => $name, 'note' => array( 'el' => $code, 'en' => $code ), 'swatch' => null, 'status' => 'documented' );
+		$mixes = array( 'id' => 'fx-stone', 'slug' => 'fx-stone', 'name' => 'Matheria', 'brand' => 'fx', 'category' => 'natural-materials', 'summary' => array( 'el' => 'Terrazzo', 'en' => 'Terrazzo' ), 'colours' => array(
+			$shade( 'kreos', 'KREOS', '82.90' ), $shade( 'mavel', 'MAVEL', '82.60' ), $shade( 'verdalp-15', 'VERDALP 15', '94.31' ), $shade( 'verdalp-25', 'VERDALP 25', '94.32' ), $shade( 'cargrey', 'CARGREY®', '92.30' ), $shade( 'gone', 'GONE', '1.10', array( 'status' => 'unavailable' ) ),
+		) );
+		$entry = afoideli_search_entry( 'collection', $mixes, 'el', $afd_context );
+		afd_true( str_contains( $entry['hay'], '82.90' ) && str_contains( $entry['hay'], 'kreos' ) && ! str_contains( $entry['hay'], 'gone' ), 'its names and codes are among its words' );
+		$leads = static fn( $query, $of = null ) => implode( ' ', array_column( afoideli_search_shades( $of ?? $entry, afoideli_search_typed_words( $query ) ), 0 ) );
+		foreach ( array(
+			'82.90' => 'kreos', 'KREOS' => 'kreos', '82.90 kreos' => 'kreos', 'fx kreos terrazzo' => 'kreos', 'κρεοσ' => 'kreos', 'kre' => 'kreos', 'cargrey' => 'cargrey', 'CARGREY®' => 'cargrey',
+			'verdalp' => 'verdalp-15 verdalp-25', 'verdalp 25' => 'verdalp-25', '82.' => 'kreos mavel', 'kreos 82.60' => '', 'ma' => '', 'matheria' => '', 'fx terrazzo' => '', 'gone' => '',
+		) as $query => $to ) {
+			afd_same( array( $query, $to ), array( $query, $leads( (string) $query ) ) );
+		}
+		$many = array_map( static fn( $i ) => $shade( "t$i", "Tone $i", "7.$i" ), range( 1, 9 ) );
+		afd_same( '', $leads( 'tone', afoideli_search_entry( 'collection', array( 'colours' => $many ) + $mixes, 'el', $afd_context ) ) );
+		afd_same( false, isset( afoideli_search_entry( 'collection', array( 'category' => 'shading' ) + $mixes, 'el', $afd_context )['card']['shades'] ) );
+	},
 	'a product: brand and type as its line, its documented finishes found'  => function () use ( $afd_product, $afd_context ) {
 		$entry = afoideli_search_entry( 'product', $afd_product, 'en', $afd_context );
 		afd_same( 'Fx · Basin mixer', $entry['meta'] );

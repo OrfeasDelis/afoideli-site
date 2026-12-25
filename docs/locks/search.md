@@ -29,6 +29,10 @@ collects for it.
 | A brand's cell | `name`; the categories of its published collections; the theme's logo `assets/img/brands/<slug>.*` | As above | As above | — | No | No logo |
 | Found by, not shown | a collection's `summary` and its category's names; a product's collection `name`, `summary`, its category's and sub-categories' names, its documented own `finishes` | As above | As above | — | No | Not found by that word |
 
+**A colour of a natural material (D-224).** Its name and its printed code find its collection, and lead to that colour (`?col=<id>#range`, never `cod`,
+which is an article's). A name several colours share lists each: under the card of the results, as picks of their own in the fields. Two collections that both have
+the name are two results, each with its own.
+
 The data file lists no fields and requires none: every field above is collected and checked by the lock of the page
 that shows its record, and the coverage report measures it there.
 

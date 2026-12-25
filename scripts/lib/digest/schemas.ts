@@ -458,6 +458,10 @@ export const SiteSidecarSchema = z.strictObject({
   slug: Slug,
   category: NonEmpty,
   sub: z.string().nullable().default(null),
+  /** Its place among the collections of its category and its maker, by Afoi Deli's decision (D-224); left out, its name decides. */
+  order: z.number().int().positive().optional(),
+  /** The colours its card shows in a strip, left to right, by their printed names (D-224; range.ts, coverColours). */
+  coverColours: z.array(NonEmpty).min(1).max(3).optional(),
   /** The products this record takes, when one collected file holds several collections: those whose key `by` holds `value`. */
   select: z.strictObject({ by: NonEmpty, value: NonEmpty }).optional(),
   /** The record's name when collected.json's carries a remark of the collector: a name collected.json prints. */
@@ -502,7 +506,8 @@ export const SiteSidecarSchema = z.strictObject({
     .array(z.strictObject({ name: NonEmpty, colours: z.array(NonEmpty).min(1, { error: "names at least one colour" }), proof: NonEmpty }))
     .min(1, { error: "names at least one texture, or is left out" })
     .optional(),
-  copy: z.strictObject({ summary: Copy, intro: Copy, source: NonEmpty, greek: z.enum(["translated", "printed"]) }),
+  /** `lead` (D-224): one short line on what sets the collection apart, shown over its colours. */
+  copy: z.strictObject({ summary: Copy, intro: Copy, lead: Copy.optional(), source: NonEmpty, greek: z.enum(["translated", "printed"]) }),
   facts: z.array(Copy).default([]),
   /** Key facts the facts cannot give; `words: true` gives a value written as printed the word list's Greek. */
   keyFacts: z.array(z.strictObject({ label: Copy, value: z.union([NonEmpty, Copy]), words: z.literal(true).optional() })).default([]),

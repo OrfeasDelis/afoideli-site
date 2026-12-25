@@ -67,6 +67,40 @@ function afoideli_enquiry_category_config( $config, $record ) {
 }
 add_filter( 'afoideli_config', 'afoideli_enquiry_category_config', 10, 2 );
 
+/** The most colours Contact's address names (D-224): the two of a comparison. */
+const AFOIDELI_ENQUIRY_ASKED = 2;
+
+/**
+ * The colours Contact's address names (`?items=<collection>.<colour>[,…]`, D-224), each with the name its record gives it, for the
+ * form's script: it lists them and sends their addresses, which the server resolves again. What no record holds is left out.
+ *
+ * @param array      $config The scripts' config.
+ * @param array|null $record The record printed.
+ * @return array
+ */
+function afoideli_enquiry_items_config( $config, $record ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- matched against ids, and named by the records alone.
+	$asked = is_array( $record ) && '/contact' === ( $record['key'] ?? '' ) && isset( $_GET['items'] ) && is_string( $_GET['items'] ) ? sanitize_text_field( wp_unslash( $_GET['items'] ) ) : '';
+	$items = array();
+	foreach ( '' === $asked ? array() : array_slice( array_unique( explode( ',', $asked ) ), 0, AFOIDELI_ENQUIRY_ASKED ) as $item ) {
+		if ( 1 !== preg_match( '/^([a-z0-9-]{1,80})\.([a-z0-9-]{1,80})$/', $item, $match ) ) {
+			continue;
+		}
+		$found = afoideli_enquiry_resolve( ( 'en' === afoideli_lang() ? '/en' : '' ) . '/collections/' . $match[1] . '?col=' . $match[2] );
+		if ( null !== $found && null !== $found['label'] ) {
+			$items[] = array(
+				'href'  => $found['href'],
+				'label' => $found['label'],
+			);
+		}
+	}
+	if ( array() !== $items ) {
+		$config['items'] = $items;
+	}
+	return $config;
+}
+add_filter( 'afoideli_config', 'afoideli_enquiry_items_config', 10, 2 );
+
 /**
  * One of the two files of the lookup's answers, loaded with include (opcache keeps the array compiled).
  *

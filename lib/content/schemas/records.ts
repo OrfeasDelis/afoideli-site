@@ -195,9 +195,21 @@ export const CollectionSchema = z.strictObject({
   sub: z.string().nullable().optional(),
   summary: Localized,
   intro: Localized,
+  /** One short line on what sets the collection apart, under its heading over its colours (D-224); it counts nothing. */
+  lead: Localized.optional(),
   facts: z.array(Localized),
   keyFacts: z.array(SpecRow),
   colours: z.array(ColourOption),
+  /**
+   * The colours its card shows in a strip, from left to right, the first widest (D-224): Afoi Deli's choice, ids of its
+   * `colours` (integrity rule 3). Absent: the card shows the first three.
+   */
+  coverColours: z
+    .array(LocalId)
+    .min(1, { error: "names at least one colour, or is left out" })
+    .max(3, { error: "names at most three colours" })
+    .refine((list) => new Set(list).size === list.length, { error: "names each colour once" })
+    .optional(),
   surfaces: z.array(Surface),
   formats: z.record(z.string(), z.array(FormatRow)),
   formatLegend: z.array(FormatLegend),

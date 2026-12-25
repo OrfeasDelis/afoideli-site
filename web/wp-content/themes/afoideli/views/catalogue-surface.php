@@ -3,7 +3,8 @@
  * The main element of natural materials, parquet and wall panels (docs/design/pages/CATALOGUE_CATEGORY.md, "D-223"),
  * printed from its model (afoideli_catviews_model() in inc/catalogue-views.php): the opener of the tiles category, one
  * line of views, the choices, the neighbours. Complete without script: every view, choice and later page is a link or a
- * GET form the server answers. The opener's classes are the tiles' (`tl-`), what is these pages' alone is `cs-`.
+ * GET form the server answers. The opener's classes are the tiles' (`tl-`), what is these pages' alone is `cs-`. What
+ * natural materials show between the opener and the neighbours is views/catalogue-mixes.php (D-224).
  *
  * Expects $afoideli_cc, the model.
  *
@@ -47,7 +48,7 @@ $afoideli_cs_send = '<button type="submit" class="cs-send">' . esc_html( $afoide
 	$afoideli_cs_first = $afoideli_cs_deck[0];
 	$afoideli_cs_many  = count( $afoideli_cs_deck ) > 1;
 	$afoideli_cs_words = afoideli_tiles_labels( $afoideli_cs['lang'] );
-	$afoideli_cs_room  = '<a class="tl-room" data-current data-first href="' . esc_url( $afoideli_cs_first['href'] ) . '"><img src="' . esc_url( $afoideli_cs_first['src'] ) . '"' . afoideli_family_srcset_attrs( $afoideli_cs_first['src'], $afoideli_cs_first['width'], afoideli_tiles_room_sizes(), false ) . ' width="' . (int) $afoideli_cs_first['width'] . '" height="' . (int) $afoideli_cs_first['height'] . '" alt="' . esc_attr( $afoideli_cs_first['alt'] ) . '" fetchpriority="high"' . ( '' !== $afoideli_cs_first['at'] ? ' style="object-position:' . esc_attr( $afoideli_cs_first['at'] ) . '"' : '' ) . '><span class="tl-credit"><b>' . esc_html( $afoideli_cs_first['name'] ) . '</b> <i aria-hidden="true"></i><span>' . esc_html( $afoideli_cs_first['maker'] ) . '</span></span></a>';
+	$afoideli_cs_room  = '<a class="tl-room" data-current data-first href="' . esc_url( $afoideli_cs_first['href'] ) . '"><img src="' . esc_url( $afoideli_cs_first['src'] ) . '"' . afoideli_family_srcset_attrs( $afoideli_cs_first['src'], $afoideli_cs_first['width'], afoideli_tiles_room_sizes(), false ) . ' width="' . (int) $afoideli_cs_first['width'] . '" height="' . (int) $afoideli_cs_first['height'] . '" alt="' . esc_attr( $afoideli_cs_first['alt'] ) . '" fetchpriority="high"' . ( '' !== $afoideli_cs_first['at'] ? ' style="object-position:' . esc_attr( $afoideli_cs_first['at'] ) . '"' : '' ) . '><span class="tl-credit"><b>' . esc_html( $afoideli_cs_first['name'] ) . '</b>' . ( '' !== $afoideli_cs_first['maker'] ? ' <i aria-hidden="true"></i><span>' . esc_html( $afoideli_cs_first['maker'] ) . '</span>' : '' ) . '</span></a>';
 	?>
 <section class="tl-opener" aria-label="<?php echo esc_attr( $afoideli_cs_words['rooms'] ); ?>" data-sizes="<?php echo esc_attr( afoideli_tiles_room_sizes() ); ?>" data-failed="<?php echo esc_attr( $afoideli_cs_words['room_failed'] ); ?>" data-of="<?php echo esc_attr( $afoideli_cs_words['of'] ); ?>">
 	<?php echo $afoideli_cs_h1( 'tl-title' ); ?>
@@ -66,6 +67,9 @@ $afoideli_cs_send = '<button type="submit" class="cs-send">' . esc_html( $afoide
 <noscript><style>.ad-page .header.fh.header--over{position:absolute}</style></noscript>
 <?php endif; ?>
 <div class="td-in">
+<?php if ( ! empty( $afoideli_cs['mixes'] ) ) : ?>
+	<?php require get_template_directory() . '/views/catalogue-mixes.php'; ?>
+<?php else : ?>
 <?php if ( array() === $afoideli_cs_deck ) : ?>
 	<div class="td-intro cs-intro"><?php echo $afoideli_cs_h1( 'type-h1' ); ?></div>
 <?php endif; ?>
@@ -78,22 +82,7 @@ $afoideli_cs_send = '<button type="submit" class="cs-send">' . esc_html( $afoide
 		<?php endif; ?>
 	</div>
 	<p class="td-error" role="alert" hidden><?php echo esc_html( $afoideli_cs_l['failed'] ); ?></p>
-<?php if ( isset( $afoideli_cs['compare'] ) ) : ?>
-	<?php $afoideli_cs_c = $afoideli_cs['compare']; ?>
-	<div class="cs-compare">
-		<?php echo $afoideli_cs_form; ?><input type="hidden" name="view" value="compare">
-		<?php echo array() !== $afoideli_cs['of'] ? $afoideli_cs_select( 'of', $afoideli_cs_l['collection'], array_map( static fn( $one ) => array( $one['id'], $one['text'], $one['current'], false ), $afoideli_cs['of'] ) ) : ''; ?>
-		<div class="cs-pair">
-		<?php foreach ( $afoideli_cs_c['sides'] as $afoideli_cs_i => $afoideli_cs_side ) : ?>
-			<div><?php echo $afoideli_cs_select( 0 === $afoideli_cs_i ? 'a' : 'b', $afoideli_cs_l['mix'] . ' ' . ( $afoideli_cs_i + 1 ), array_map( static fn( $one ) => array( $one[0], $one[1], $one[0] === $afoideli_cs_side['id'], $one[0] === $afoideli_cs_c['sides'][ 1 - $afoideli_cs_i ]['id'] ), $afoideli_cs_c['all'] ) ); ?>
-				<a class="cs-side" href="<?php echo $afoideli_cs_url( $afoideli_cs_side['path'] ); ?>"><span class="cs-sample"><img src="<?php echo esc_url( $afoideli_cs_side['swatch'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_cs_side['swatch'], 0, '(max-width: 760px) 50vw, 45vw' ); ?> alt="" loading="lazy" decoding="async"></span><span class="cs-name"><b><?php echo esc_html( $afoideli_cs_side['name'] ); ?></b> <small><?php echo esc_html( $afoideli_cs_side['note'] ); ?></small><?php echo $afoideli_cs_go; ?></span><?php echo '' !== $afoideli_cs_side['desc'] ? '<span class="cs-desc">' . esc_html( $afoideli_cs_side['desc'] ) . '</span>' : ''; ?></a></div>
-		<?php endforeach; ?>
-		</div><?php echo $afoideli_cs_send; ?></form>
-		<table class="cs-table"><caption class="ad-sr"><?php echo esc_html( $afoideli_cs_l['compare'] . ': ' . $afoideli_cs_c['sides'][0]['name'] . ', ' . $afoideli_cs_c['sides'][1]['name'] ); ?></caption>
-			<thead><tr><th scope="col"><?php echo esc_html( $afoideli_cs_l['property'] ); ?></th><?php echo '' !== $afoideli_cs_c['need'] ? '<th scope="col" class="cs-need">' . esc_html( $afoideli_cs_c['need'] ) . '</th>' : ''; ?><?php foreach ( $afoideli_cs_c['sides'] as $afoideli_cs_side ) : ?><th scope="col"><?php echo esc_html( $afoideli_cs_side['name'] ); ?></th><?php endforeach; ?></tr></thead>
-			<tbody><?php foreach ( $afoideli_cs_c['rows'] as $afoideli_cs_row ) : ?><tr><th scope="row"><?php echo esc_html( $afoideli_cs_row['label'] ); ?><?php echo '' !== $afoideli_cs_row['norm'] ? ' <small>' . esc_html( $afoideli_cs_row['norm'] ) . '</small>' : ''; ?></th><?php echo '' !== $afoideli_cs_c['need'] ? '<td class="cs-need">' . esc_html( $afoideli_cs_row['need'] ) . '</td>' : ''; ?><?php foreach ( $afoideli_cs_c['sides'] as $afoideli_cs_side ) : ?><td><?php echo esc_html( $afoideli_cs_row['values'][ $afoideli_cs_side['id'] ] ); ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody></table>
-	</div>
-<?php elseif ( isset( $afoideli_cs['formats'] ) ) : ?>
+<?php if ( isset( $afoideli_cs['formats'] ) ) : ?>
 	<?php $afoideli_cs_f = $afoideli_cs['formats']; ?>
 	<div class="cs-formats">
 		<?php echo $afoideli_cs_form; ?><input type="hidden" name="view" value="formats">
@@ -151,11 +140,14 @@ $afoideli_cs_send = '<button type="submit" class="cs-send">' . esc_html( $afoide
 <?php if ( array() !== ( $afoideli_cs['bare'] ?? array() ) && count( $afoideli_cs['collections'] ) > 1 ) : ?>
 	<section id="collections" class="td-set"><h2 class="cc-title type-h2"><?php echo esc_html( $afoideli_cs_l['collections'] ); ?></h2><div class="td-grid"><?php afoideli_catpage_print( $afoideli_cs['bare'], $afoideli_cs_l, afoideli_tiles_sizes() ); ?></div></section>
 <?php endif; ?>
+<?php endif; ?>
 <?php if ( 'wall-panels' !== $afoideli_cs['id'] && $afoideli_cs['products']['scope'] > 0 ) : ?>
 	<section id="products" class="td-set cc-products"><h2 class="cc-title type-h2"><?php echo esc_html( $afoideli_cs_l['products'] ); ?></h2><div class="td-grid"><?php afoideli_catpage_print( $afoideli_cs['products']['cards'], $afoideli_cs_l, afoideli_tiles_sizes() ); ?></div>
 		<div class="td-page"><?php if ( '' !== $afoideli_cs['products']['next'] ) : ?><a href="<?php echo $afoideli_cs_url( $afoideli_cs['products']['next'] ); ?>"><?php echo esc_html( $afoideli_cs_l['more'] ); ?></a><?php endif; ?></div></section>
 <?php endif; ?>
+<?php if ( empty( $afoideli_cs['mixes'] ) || null === $afoideli_cs['sub'] ) : ?>
 	<nav class="td-trail type-body-sm" aria-label="<?php echo esc_attr( $afoideli_cs['trail'] ); ?>"><a href="<?php echo $afoideli_cs_url( $afoideli_cs['home']['path'] ); ?>"><?php echo esc_html( $afoideli_cs['home']['label'] ); ?></a> <span aria-hidden="true">/</span> <?php if ( null !== $afoideli_cs['sub'] ) : ?><a href="<?php echo $afoideli_cs_url( $afoideli_cs['base'] ); ?>"><?php echo esc_html( $afoideli_cs['name'] ); ?></a> <span aria-hidden="true">/</span> <?php endif; ?><span aria-current="page"><?php echo esc_html( null === $afoideli_cs['sub'] ? $afoideli_cs['name'] : $afoideli_cs['sub']['name'] ); ?></span></nav>
+<?php endif; ?>
 <?php if ( array() !== $afoideli_cs['also'] ) : ?>
 	<section class="cs-also" aria-labelledby="also-title"><h2 id="also-title"><?php echo esc_html( $afoideli_cs_l['also'] ); ?></h2><div class="cs-families">
 	<?php foreach ( $afoideli_cs['also'] as $afoideli_cs_other ) : ?>

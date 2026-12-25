@@ -403,6 +403,23 @@ export function optionDetails(ctx: Context, mode: OptionsMode, names: readonly s
   return { byName, jobs };
 }
 
+/**
+ * The colours the collection's card shows (the sidecar's coverColours, D-224), by their printed names, as the record's
+ * ids. Refused: options that are no colours, a name no colour of the record has, a colour named twice.
+ */
+export function coverColours(ctx: Context): Pick<SiteCollection, "coverColours"> {
+  const chosen = ctx.site.coverColours;
+  if (chosen === undefined) return {};
+  const mode = optionsMode(ctx);
+  if (mode !== "colours") refuse(ctx.files.site, "coverColours", "names colours: the record's options must be its colours");
+  const names = [...unique(printedOptions(ctx, mode).map((option) => option.name))];
+  chosen.forEach((name, index) => {
+    if (!names.includes(name)) refuse(ctx.files.site, `coverColours[${index}]`, `"${name}" is no colour of the record`);
+    if (chosen.indexOf(name) !== index) refuse(ctx.files.site, `coverColours[${index}]`, `"${name}" is named twice`);
+  });
+  return { coverColours: chosen.map((name) => slugify(name)) };
+}
+
 /** The size rows with the outline the sidecar gives a printed size; a size no row prints, or one given twice, is refused. */
 function shaped(ctx: Context, rows: readonly (readonly [string, FormatRow])[]): readonly (readonly [string, FormatRow])[] {
   const printed = (row: FormatRow): string => nbsp(typeof row.format === "string" ? row.format : row.format.en);

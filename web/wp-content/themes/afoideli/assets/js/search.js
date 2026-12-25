@@ -74,7 +74,12 @@
     const entries = value.entries.filter(
       (entry) => entry !== null && typeof entry === "object" && KINDS.includes(entry.kind) && typeof entry.name === "string" && typeof entry.meta === "string" && isSitePath(entry.href),
     );
-    return { total: value.total, entries: entries.slice(0, MAX_PICKS) };
+    // A collection found by its colours is a pick for each: the colour's name, under its maker and collection (D-224).
+    const picks = entries.flatMap((entry) => {
+      const choices = Array.isArray(entry.choices) ? entry.choices.filter((choice) => choice !== null && typeof choice === "object" && typeof choice.name === "string" && isSitePath(choice.href)) : [];
+      return choices.length === 0 ? [entry] : choices.map((choice) => ({ ...entry, name: choice.name, meta: [entry.meta, entry.name].filter(Boolean).join(" · "), href: choice.href }));
+    });
+    return { total: value.total + picks.length - entries.length, entries: picks.slice(0, MAX_PICKS) };
   }
 
   const answers = new Map();

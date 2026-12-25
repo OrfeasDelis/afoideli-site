@@ -76,6 +76,7 @@ A card without a picture shows «Εικόνα σε αναμονή», as the pack
 | Line under a pick | brand | `summary` (not shown: a brand's pick shows its kind alone) | Exists |
 | Line under a pick | collection | its brand's `name` | Derived |
 | Line under a pick | product | its brand's `name` · `type` | Derived |
+| Found by, shown as its choices (D-224) | collection of natural materials | `colours[].name`, `.note` | Derived: the colours the words name, at most eight, each to `?col=<id>#range`; one alone is where the result leads, with its own picture. More than eight: the collection |
 | Found by, not shown | collection | `summary`, its category's and sub-category's names | Derived |
 | Found by, not shown | product | its collection's `name`, `summary`, its category's and sub-categories' names (`subs`, else its collection's `sub`), the names of its documented own `finishes` | Derived |
 | Brand cell | brand | the logo `assets/img/brands/<slug>.(svg|png|webp)` when the theme has one; its number among the brands found; the categories of its published collections, in the tree's order | Derived |

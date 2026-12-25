@@ -289,6 +289,17 @@
     const about = one(".tc-about");
     if (about) about.textContent = base?.dataset.about || "";
     if (boardAction) boardAction.hidden = !src || !picture || (picture.complete && !picture.naturalWidth);
+    // The mixes beside it, going round the collection, and its comparison (D-224).
+    const others = tones.filter(input => !input.disabled);
+    for (const [link, step] of [[one(".cm-prev"), -1], [one(".cm-next"), 1]]) {
+      if (link && choice) link.href = path + "?" + new URLSearchParams({ col: others[(others.indexOf(choice) + step + others.length) % others.length].value }) + "#range";
+    }
+    const compare = one("a.cm-compare");
+    if (compare && choice) {
+      const url = new URL(compare.href);
+      url.searchParams.set("a", choice.value);
+      compare.href = url.href;
+    }
     if (reset) reset.hidden = choice === first && selected === initial;
     const order = one(".tc-order");
     if (order) order.hidden = !selected && !byColour;
@@ -376,7 +387,9 @@
   function filterPalette() {
     if (!search) return;
     const term = search.value.toLowerCase().trim();
-    for (const el of tones) option(el).hidden = !plain(one(".tc-name", option(el))).toLowerCase().includes(term);
+    // A mix is found by its printed code too (D-224), which leads its few words.
+    const known = el => plain(one(".tc-name", option(el))) + (one(".cm-steps", range) ? " " + (el.dataset.about || "").split(" · ")[0] : "");
+    for (const el of tones) option(el).hidden = !known(el).toLowerCase().includes(term);
     one(".empty-palette").hidden = tones.some(el => !option(el).hidden);
   }
   if (search) {
@@ -428,6 +441,15 @@
       next = group.find(el => el.dataset.pattern === choice.dataset.pattern) || group[0];
     }
     choose(next, closestCode(codes.filter(code => colourOf(code) === next)), true);
+    revealChoice();
+  });
+  for (const link of all(".cm-steps a", range)) link.addEventListener("click", event => {
+    if (modified(event)) return;
+    const next = byId(new URL(link.href).searchParams.get("col"));
+    if (!next) return;
+    event.preventDefault();
+    clearSearch();
+    choose(next, closestCode(codes.filter(code => colourOf(code) === next)));
     revealChoice();
   });
   reset?.addEventListener("click", () => {

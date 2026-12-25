@@ -2,6 +2,8 @@
   "slug": "euval-matheria",
   "category": "natural-materials",
   "sub": "natural-terrazzo",
+  "order": 2,
+  "coverColours": ["MEDAS", "NUREK", "MAVEL"],
   "options": "colours",
   "optionsGroup": {
     "el": "Χρώματα",
@@ -15,6 +17,10 @@
     "intro": {
       "el": "Συλλογή terrazzo με μεγαλύτερες ψηφίδες, σε εννέα χρώματα, από το 82.10 SIVAK ως το 83.20 TAKAI. Το EUVAL® είναι terrazzo από μαρμάρινες ψηφίδες και λευκό τσιμέντο.",
       "en": "A terrazzo collection developed with bigger chips, in nine colours, from 82.10 SIVAK to 83.20 TAKAI. EUVAL® is a terrazzo produced with marble grits and white cement."
+    },
+    "lead": {
+      "el": "Μεγαλύτερες ψηφίδες μαρμάρου.",
+      "en": "Bigger marble chips."
     },
     "source": "Euval, Matheria collection page (en), its sentence without «innovative» and «modern concept of design», with the colours it lists; and the Care and maintainance page's first sentence on EUVAL® terrazzo",
     "greek": "translated"

@@ -10,7 +10,7 @@ strips of related items at the end of a collection's and a product's page (`inc/
 | Records | None of its own (`records: null`, D-062) |
 | Pilot | Accessories (3 collections, 29 products) and parquet (1 collection, no product) |
 | Specification | `docs/design/pages/CATALOGUE_CATEGORY.md` |
-| Approved | Asked by the owner on 22 December 2026 (D-216); approved by his merge of the pull request that adds it. The three materials, wellness and the pages on request by D-223 |
+| Approved | Asked by the owner on 22 December 2026 (D-216); approved by his merge of the pull request that adds it. The three materials, wellness and the pages on request by D-223; natural materials by D-224 |
 
 ## 1. What to collect
 
@@ -19,9 +19,11 @@ Nothing for this page alone. It reads:
 | The page shows | Record field | When the source is silent |
 | --- | --- | --- |
 | A collection's card | `media.hero` where cleared and described, else `media.card`; `name`, `brand`, `summary` | The picture's placeholder |
-| A colour's card | `colours[].swatch`, `.name`, `.note` | A colour without a sample is left out |
+| A colour's card | `colours[].swatch`, `.name`, `.note` | A colour without a sample is left out; in natural materials it stays, «Εικόνα σε αναμονή» (D-224) |
+| A natural material's card (D-224) | `coverColours`, `order`, `colours[]` | The first three colours; after the ordered ones, by name |
+| The line over a natural material's colours (D-224) | `lead` | No line |
 | A product's card | `media.card`, `name`, `type`, `imageMode` | The picture's placeholder, and the card stands last |
-| Two colours side by side (D-223) | `technical.columns`, `.rows`, joined to `colours[]` by code and name; `colours[].desc` | The view is not offered; a missing value is an empty cell |
+| Two mixes side by side (D-224) | `technical.columns`, `.rows`, joined to `colours[]` by code and name; `colours[].desc` | No table: the pictures, the words and a question; a missing value is «–» |
 | Formats and grades (D-223) | `formats`, `grades`, `formatLegend` | The view is not offered; a combination without a code is not shown |
 | The wood's name over parquet | `keyFacts`, «Wood species» | «Χρώματα» |
 | The rooms that open a page | `media.hero`, lying, 1,200 px or more, cleared, without `view` | The first collection's picture |
@@ -31,13 +33,16 @@ Nothing for this page alone. It reads:
 An accessory's or a radiator's type is grouped by a word of `type.en` (`AFOIDELI_LCAT_KINDS`): a new kind of accessory needs a
 line there. An accessory or a tap whose name is only a code leads with its type.
 
+**For a comparison between two collections to say anything** (D-224) each table keeps the property's printed name with the same English label, the
+standard as printed (`norm`), and the value with its unit. One column for each colour, headed by its code and name.
+
 ### Never collected
 
 Prices, stock, delivery times, discounts and ratings; a maker's own filters.
 
 ## 2. How the page is laid out
 
-As the specification says. One template, the files of `layout.files`, on `assets/css/tile-category.css`, which the tiles
+As the specification says; natural materials by its section D-224 (`inc/catalogue-mixes.php`, `views/catalogue-mixes.php`). One template, the files of `layout.files`, on `assets/css/tile-category.css`, which the tiles
 category's lock pins. How large the collections stand depends on their number alone: one, two or three, or more.
 
 ## 3. How it is published and found

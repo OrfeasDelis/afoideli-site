@@ -589,10 +589,11 @@ function afoideli_catpage_sizes( $count ) {
  */
 function afoideli_catpage_head( $model, $frame ) {
 	$labels      = $model['labels'];
-	$heading     = $model['name'] . ( null !== $model['sub'] ? ' · ' . $model['sub']['name'] : '' );
+	$own         = $model['head'] ?? array(); // A page may say itself (inc/catalogue-mixes.php).
+	$heading     = $own['heading'] ?? $model['name'] . ( null !== $model['sub'] ? ' · ' . $model['sub']['name'] : '' );
 	$later       = $model['number'] > 1 ? $labels['products'] . ', ' . sprintf( $labels['page'], $model['number'] ) : '';
-	$title       = implode( ' · ', array_filter( array( $heading, $later, $labels['business'] ), 'strlen' ) );
-	$description = $heading . ': ' . afoideli_family_series( afoideli_catpage_counts( $model ), $labels['and'] ) . '. ' . afoideli_family_series( array_column( $model['makers'], 'name' ), $labels['and'] ) . '.' . ( '' !== $later ? ' ' . $later . '.' : '' );
+	$title       = '' === $later && isset( $own['title'] ) ? $own['title'] : implode( ' · ', array_filter( array( $heading, $later, $labels['business'] ), 'strlen' ) );
+	$description = '' === $later && isset( $own['description'] ) ? $own['description'] : $heading . ': ' . afoideli_family_series( afoideli_catpage_counts( $model ), $labels['and'] ) . '. ' . afoideli_family_series( array_column( $model['makers'], 'name' ), $labels['and'] ) . '.' . ( '' !== $later ? ' ' . $later . '.' : '' );
 
 	$picture = $model['opener'][0]['picture'] ?? null;
 	foreach ( null !== $picture ? array() : array_merge( $model['collections'], $model['products']['cards'] ) as $card ) {

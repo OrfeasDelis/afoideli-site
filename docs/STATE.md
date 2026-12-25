@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-25, on the branch `catalogue-category-build`: **the design of #144 is built (D-223)**: fourteen primary categories in the menu and on the home, always in their place; natural materials, parquet and wall panels open like the tiles and go straight to a choice; wellness opens on four uses; a category or use that holds nothing answers at its own address with its enquiry. Tested on SQLite and MariaDB sites, review and production stage, and in Chromium at 320 to 1440 px; not on a real phone, Safari, Firefox or with a screen reader, nor with Polylang Pro. Its deploy, if any, is in the pull request. Next: photographs and records for outdoor spa and hydromassage bathtubs (each model's use checked with its maker); the other eight floor settings of Impregnati (rights and texts); Octo X of #143, designed and not built. Before that, on 24 December, #140 and #141 were merged and staging (Cloudways) ran `main` at `0874fb4`; waiting on the owner since: Itaca's wall-hung WC tracing, the originals of 15 rooms, better pictures of 781821 and 787178, clearance of the two SensiTerre PDFs.
+Updated 2026-12-25, evening Athens time, on the branch `terrazzo-category-build`: **the design of #146 is built (D-224)** and stacked under it, in merge order, are the four missing Euval collections (`euval-standard-records`, `euval-essential-records`, `euval-fragmenta-records`, `euval-abrasion-records`): 28 + 9 + 6 + 2 + 6 = 51 colours, each checked against the heading and values of its original sheet. All five are at the review stage. Tested on SQLite sites and in Chromium at 320 to 1440 px, with Matheria alone and with all five; not on a real phone, Safari, Firefox or with a screen reader, nor with Polylang Pro. **Waiting on the owner:** the merges, in that order; his reading of the 42 drafted colour descriptions and of Matheria's nine. The 46 new pictures and their 184 smaller sizes are in the picture store, compared byte for byte (`--check-store` holds all 14,008 widths), and on his computer in `public/media/euval/` and `public/media-widths/euval/` (D-225). The originals and sheets are on the same computer, in `scraping/EUVAL/<COLLECTION>/images` and `documents`. Still open from before: photographs and records for outdoor spa and hydromassage bathtubs; the other eight floor settings of Impregnati; Octo X of #143, designed and not built; Itaca's wall-hung WC tracing; the originals of 15 rooms; better pictures of 781821 and 787178; clearance of the two SensiTerre PDFs.
 
 ## Phase
 
@@ -190,7 +190,7 @@ One line each. The full text is in [`docs/state/open-questions.md`](state/open-q
 | 3 | Admin access to the live afoideli.gr, and a full backup | **Open** |
 | 4 | The three repositories are public; the earlier rule says private | **Open.** The browser preview needs this one public |
 | 5 | Licences: Polylang Pro, WP Rocket | **Open** |
-| 6 | Where the pictures live for good | Settled: on the site's server (D-220); until it exists, the Vercel store (D-026) |
+| 6 | Where the pictures live for good | Settled: on the site's server, Cloudways (D-220, D-225); until it holds them, the Vercel store (D-026) |
 | 7 | AI training crawlers | **Open** |
 | 8 | Title patterns | Built, his to change |
 | 9 | Decisions that await his word | Built, his to change |
