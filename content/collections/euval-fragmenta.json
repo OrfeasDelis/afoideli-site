@@ -1,0 +1,275 @@
+{
+  "id": "euval-fragmenta",
+  "slug": "euval-fragmenta",
+  "status": "review",
+  "sources": [
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/FRAGMENTA/documents/82.70-Ceppo-130.pdf",
+      "url": "https://euval.com/wp-content/uploads/82.70-Ceppo-130.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/FRAGMENTA/documents/82.90-Kreos.pdf",
+      "url": "https://euval.com/wp-content/uploads/82.90-Kreos.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Specification, technical (PDF)",
+      "file": "scraping/EUVAL/MATHERIA/documents/Specification-en.pdf",
+      "url": "https://euval.com/wp-content/uploads/Specification-en.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, website",
+      "file": null,
+      "url": "https://euval.com/en/collections/fragmenta/",
+      "retrieved": "2026-12-25"
+    }
+  ],
+  "order": 4,
+  "unknown": [
+    "No article code is printed for a size, thickness or surface: the codes are the colours' (mixes').",
+    "The colour pages print a compressive strength that no sheet prints; it is not shown.",
+    "Euval prints its surfaces, sizes and thicknesses for all its terrazzo; no page or sheet read ties one to a colour of this collection, so the record shows none.",
+    "The collection page has no opening photograph. The record's photograph is the one Euval prints on the colour page of 82.90 KREOS; Euval prints no photographer for it.",
+    "The short descriptions of the colours are Afoi Deli's draft (design #146), checked against each colour's page and swatch and awaiting the owner's review.",
+    "The colour page of 82.90 KREOS prints 8,0 N/mm² as «Compressive strength»; its technical sheet prints the same value as flexion resistance, which the record follows.",
+    "The source prints no Greek: the Greek copy of this record translates its English text (Euval's Fragmenta collection page (en), «marble aggregates seamlessly blend with a natural conglomerate featuring a Ceppo-look texture», with the two colours it lists) and awaits the owner's review.",
+    "The source prints no Greek: on the Greek page the technical table gives the printed words «Value required» as «Απαιτούμενη τιμή», through the site's word list (scripts/lib/digest/words.ts); figures, units, classes, codes, norms and names stay as printed, and the English page shows the table as printed. The Greek awaits the owner's review."
+  ],
+  "name": "Fragmenta",
+  "brand": "euval",
+  "category": "natural-materials",
+  "sub": "natural-terrazzo",
+  "summary": {
+    "el": "Συλλογή terrazzo σε δύο χρώματα, με θραύσματα μαρμάρου και φυσικού κροκαλοπαγούς πετρώματος με υφή που θυμίζει Ceppo.",
+    "en": "A terrazzo collection in two colours, with marble and a natural conglomerate whose texture recalls Ceppo."
+  },
+  "intro": {
+    "el": "Η συλλογή Fragmenta έχει δύο χρώματα, το 82.70 CEPPO 130 και το 82.90 KREOS. Μέσα στο terrazzo ξεχωρίζουν θραύσματα μαρμάρου και φυσικού κροκαλοπαγούς πετρώματος με υφή που θυμίζει Ceppo.",
+    "en": "Fragmenta comes in two colours, 82.70 CEPPO 130 and 82.90 KREOS. Marble and a natural conglomerate with a Ceppo-look texture stand out in the terrazzo."
+  },
+  "lead": {
+    "el": "Μάρμαρο και κροκαλοπαγές πέτρωμα με όψη Ceppo.",
+    "en": "Marble and natural conglomerate with a Ceppo texture."
+  },
+  "facts": [
+    {
+      "el": "2 χρώματα",
+      "en": "2 colours"
+    }
+  ],
+  "keyFacts": [],
+  "colours": [
+    {
+      "id": "ceppo-130",
+      "name": "CEPPO 130",
+      "swatch": "/media/euval/fragmenta/82-70-ceppo-130.webp",
+      "status": "documented",
+      "note": {
+        "el": "82.70",
+        "en": "82.70"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Θραύσματα φυσικού πετρώματος σε γκριζοκάστανους τόνους.",
+        "en": "Natural stone fragments in a mix of taupe shades."
+      }
+    },
+    {
+      "id": "kreos",
+      "name": "KREOS",
+      "swatch": "/media/euval/fragmenta/8290-kreos.webp",
+      "status": "documented",
+      "note": {
+        "el": "82.90",
+        "en": "82.90"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Ψηφίδες μαρμάρου και πετρώματος με όψη Ceppo σε ανοιχτή βάση.",
+        "en": "Marble and Ceppo-like stone fragments on a pale ground."
+      }
+    }
+  ],
+  "coverColours": [
+    "kreos",
+    "ceppo-130"
+  ],
+  "surfaces": [],
+  "formats": {},
+  "formatLegend": [],
+  "material": {},
+  "applications": [
+    "floor"
+  ],
+  "thickness": [],
+  "formatGroups": [],
+  "media": {
+    "card": {
+      "src": "/media/euval/fragmenta/8290kreos-stilllife.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": {
+        "el": "Τετράγωνο δείγμα terrazzo 82.90 KREOS με μεγάλα γκρι, μπεζ και κοκκινωπά θραύσματα, πάνω σε ξύλινη σανίδα, με σκούρα φύλλα και πράσινα πλακάκια",
+        "en": "A square sample of 82.90 KREOS terrazzo with large grey, beige and reddish fragments, on a wooden board with dark leaves and green tiles"
+      },
+      "caption": {
+        "el": "82.90 KREOS",
+        "en": "82.90 KREOS"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  },
+  "technical": {
+    "columns": [
+      {
+        "el": "Απαιτούμενη τιμή",
+        "en": "Value required"
+      },
+      "82.70 CEPPO 130",
+      "82.90 KREOS"
+    ],
+    "source": {
+      "el": "Euval, τα τεχνικά φυλλάδια των δύο χρωμάτων Fragmenta (ένα ανά χρώμα)",
+      "en": "Euval, the technical data sheets of the two Fragmenta colours (one per colour)"
+    },
+    "rows": [
+      {
+        "label": {
+          "el": "Αντοχή σε κάμψη",
+          "en": "Flexion resistance"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          "≥ 5 N/mm²",
+          "8,8 N/mm²",
+          "8,0 N/mm²"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντοχή σε τριβή",
+          "en": "Abrasion resistance"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          "≤ 30 cm³/ 50 cm²",
+          "17,2 cm³/ 50 cm²",
+          "17,3 cm³/ 50 cm²"
+        ]
+      },
+      {
+        "label": {
+          "el": "Υδαταπορρόφηση",
+          "en": "Water absorption"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          "≤ 8 %",
+          "3,5 %",
+          "3,3 %"
+        ]
+      },
+      {
+        "label": {
+          "el": "Κατάταξη αντιολισθητικότητας",
+          "en": "Classification of anti slip properties"
+        },
+        "norm": "DIN 51130",
+        "values": [
+          "",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντίδραση στη φωτιά",
+          "en": "Fire resistance"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          }
+        ],
+        "span": true
+      },
+      {
+        "label": {
+          "el": "Ειδικό βάρος",
+          "en": "Specific gravity"
+        },
+        "norm": "",
+        "values": [
+          "",
+          "2.600 kg/m³",
+          "2.600 kg/m³"
+        ]
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 82.70 CEPPO 130",
+        "en": "Technical data sheet 82.70 CEPPO 130"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 82.90 KREOS",
+        "en": "Technical data sheet 82.90 KREOS"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Προδιαγραφές terrazzo EUVAL®",
+        "en": "EUVAL® terrazzo specification"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    }
+  ],
+  "enquiry": {
+    "types": [
+      "samples",
+      "info"
+    ]
+  }
+}
