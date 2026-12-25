@@ -162,11 +162,6 @@ function afoideli_home_model( $lang ) {
 	$categories = array();
 	foreach ( (array) ( $home['categories'] ?? array() ) as $entry ) {
 		$entry['image'] = $picture( $entry['image'] ?? null );
-		// Prefer a real editorial page to the direct enquiry when the category has no products yet.
-		$path = '/categories/' . $entry['id'];
-		if ( str_starts_with( $entry['href'], $prefix . '/contact?' ) && afoideli_pack_has( $lang, $path ) ) {
-			$entry['href'] = $prefix . $path;
-		}
 		$categories[] = $entry;
 	}
 	// A picture as a slide or a family tile prints it: the theme's with its widths, or the store's with its widths
@@ -228,6 +223,7 @@ function afoideli_home_model( $lang ) {
 			'id'      => (string) $family['id'],
 			'label'   => (string) $family['label'],
 			'href'    => (string) $family['href'],
+			'holds'   => ! empty( $family['holds'] ),
 			'picture' => $picture,
 		);
 	}
@@ -271,6 +267,7 @@ function afoideli_home_model( $lang ) {
 		'families'   => $families,
 		'more'       => $more,
 		'moreWord'   => afoideli_frame_word( $lang, $frame['menu']['tabs']['more'] ?? null ),
+		'requestWord' => afoideli_frame_word( $lang, $frame['menu']['tabs']['request'] ?? null ),
 		'moodboards' => isset( $side['/moodboards'] ) ? array(
 			'href'  => (string) $side['/moodboards']['href'],
 			'label' => afoideli_frame_word( $lang, $side['/moodboards'] ),

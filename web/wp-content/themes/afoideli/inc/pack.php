@@ -574,16 +574,6 @@ function afoideli_pack_category( $record, $lang, $key ) {
 				1
 			) ?? $main;
 		}
-	} elseif ( '/categories/enclosures' === $key && ! str_contains( $main, '<article' )
-		&& str_contains( $main, 'enclosures-indissima-walk-in.jpg' ) ) {
-		$range = 'editorial';
-		$lead  = 'en' === $lang
-			? 'Fixed glass or an opening door? Tell us the width of your shower and how much space you have for the entrance.'
-			: 'Σταθερό κρύσταλλο ή ανοιγόμενη πόρτα; Πείτε μας το πλάτος της ντουζιέρας και πόσο χώρο έχετε για την είσοδο.';
-		$main  = preg_replace( '~<p class="ad-body ad-measure">[^<]*</p>~u', '<p class="ad-body ad-measure">' . esc_html( $lead ) . '</p>', $main, 1 ) ?? $main;
-		$main  = str_replace( '/contact%%#enquiry', '/contact%%?type=info&amp;category=enclosures#enquiry', $main );
-		// Avoid repeating the complete category directory just before the footer.
-		$main = preg_replace( '~<section class="ad-wrap" aria-labelledby="also-see">.*?</section>~s', '', $main, 1 ) ?? $main;
 	}
 	if ( '' !== $range ) {
 		$main = str_replace( '<main id="main" class="site-main"', '<main id="main" class="site-main" data-range="' . $range . '"', $main );

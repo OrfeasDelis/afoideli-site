@@ -182,6 +182,7 @@ function afoideli_tc_words( $labels, $record, $lang ) {
 		$labels['range_plain'] = $group;
 	}
 	if ( 'parquet' === $record['category'] ) {
+		$labels['changed'] = $english ? 'The format or grade has changed. Check the new selection before requesting a sample.' : 'Η διάσταση ή η ποιότητα άλλαξε. Ελέγξτε τη νέα επιλογή πριν ζητήσετε δείγμα.';
 		$labels = array_merge(
 			$labels,
 			$english
@@ -304,7 +305,7 @@ function afoideli_tc_page( $hit, $request ) {
 				'main'    => $tiles ? afoideli_family_view( 'tile-picker', array( 'afoideli_picker' => $model ) ) : afoideli_family_view( 'tile-collection', array( 'afoideli_tc' => $model ) ),
 				'head'    => afoideli_tc_head( $model, $frame ),
 				'islands' => (object) $model['islands'],
-				'query'   => $model['selection_query'],
+				'query'   => implode( '&', array_filter( array( $model['selection_query'], '' !== ( $model['uses']['chosen'] ?? '' ) ? 'use=' . $model['uses']['chosen'] : '' ), 'strlen' ) ),
 			);
 		}
 	);
@@ -394,6 +395,7 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 	$model['related'] = afoideli_browse_collections( $record, $lang, $model['brand'] );
 
 	$selection               = null !== $model['range'] ? $model['range']['selection'] : null;
+	$model['uses']            = $tiles ? null : afoideli_tc_uses( $record, $model['products'], $lang );
 	$model['selection_query'] = null !== $selection && $selection['from_query'] ? $selection['query'] : ( null !== $model['range'] && '' !== $query['col'] && (string) $model['range']['chosen']['id'] === $query['col'] ? 'col=' . rawurlencode( $query['col'] ) : '' );
 
 	// The page links (v2, D-180): each when its section shows, and the question about the collection always, so the
@@ -948,6 +950,17 @@ function afoideli_tc_selection( $tables, $colours, $gallery, $query, $lang ) {
 	$asked = null;
 	if ( '' !== $query['col'] && '' !== $query['sur'] && '' !== $query['cod'] && isset( $colours[ $query['col'] ] ) ) {
 		$asked = afoideli_tc_locate( $tables, $query['cod'], $query['col'], $query['sur'] );
+	} elseif ( '' !== $query['cod'] && '' === $query['col'] && '' === $query['sur'] ) {
+		// A code by itself, where one cell of the record alone holds it (D-223): the parquet category's links.
+		$times = 0;
+		foreach ( $tables as $table ) {
+			foreach ( $table['bodies'] as $body ) {
+				foreach ( $body['rows'] as $row ) {
+					$times += count( array_keys( $row['cells'], $query['cod'], true ) );
+				}
+			}
+		}
+		$asked = 1 === $times ? afoideli_tc_locate( $tables, $query['cod'] ) : null;
 	}
 	$pick = null !== $asked ? $asked : $first;
 	$code = (string) $pick['row']['cells'][ $pick['colour'] ];
@@ -1097,6 +1110,33 @@ function afoideli_tc_products( $record, $lang, $prefix ) {
 }
 
 /**
+ * The uses the models of a collection serve (a sauna, a hammam, both), as choices over its models: `?use=<id>`. Null
+ * where they serve fewer than two. The page keeps its one canonical address (D-223).
+ *
+ * @param array  $record   The collection's record.
+ * @param array  $products afoideli_tc_listed_products().
+ * @param string $lang     "el" or "en".
+ * @return array{chosen: string, all: array<string, string>}|null
+ */
+function afoideli_tc_uses( $record, $products, $lang ) {
+	$held = array_merge( array(), ...array_column( $products, 'uses' ) );
+	if ( count( array_unique( $held ) ) < 2 ) {
+		return null;
+	}
+	$term = afoideli_family_term( $record['category'], $lang );
+	$all  = null === $term ? array() : array_column( array_intersect_key( afoideli_family_subs( $term, $record['category'] ), array_flip( $held ) ), 'name', 'id' );
+	if ( count( $all ) < 2 ) {
+		return null;
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- compared with the collection's own uses, never printed as given.
+	$asked = isset( $_GET['use'] ) && is_string( $_GET['use'] ) ? sanitize_text_field( wp_unslash( $_GET['use'] ) ) : '';
+	return array(
+		'chosen' => isset( $all[ $asked ] ) ? $asked : '',
+		'all'    => $all,
+	);
+}
+
+/**
  * The product cards of a collection of another category than tiles, from the listing tables: no record is read (D-103).
  *
  * @param array  $record The collection's record.
@@ -1119,6 +1159,7 @@ function afoideli_tc_listed_products( $record, $lang, $prefix ) {
 			'type'    => $card['type'],
 			'line'    => $card['type'],
 			'contain' => $card['contain'],
+			'uses'    => $card['uses'] ?? array(),
 			'image'   => array(
 				'url'    => afoideli_family_media( $card['picture']['src'] ),
 				'width'  => $card['picture']['width'],

@@ -2,9 +2,9 @@
   "id": "tile-collection",
   "title": "Collection page",
   "state": "locked",
-  "version": 21,
+  "version": 22,
   "lockedOn": "2026-12-13",
-  "decision": "D-221",
+  "decision": "D-223",
   "specification": "docs/design/pages/TILE_COLLECTION.md",
   "records": {
     "type": "collection",
@@ -296,12 +296,12 @@
     ]
   },
   "pins": {
-    "docs/locks/tile-collection.md": "30a920758cd67153465a306e2702d93463b7ed5022387e417a536aef29fbbc16",
-    "docs/design/pages/TILE_COLLECTION.md": "bf0753d76be93676a3e137dbb16e25a58ce485d29a0f08c5a324c1132598530f",
-    "web/wp-content/themes/afoideli/inc/tile-collection.php": "2e32ddd69cb9186603f653eefd0c49d25e1b70f558180581cb380f61d2cb324a",
-    "web/wp-content/themes/afoideli/views/tile-collection.php": "593c0fa540d3f44b1fc5d1f774d9ced2de220d9450c6fd6915b100014333e845",
-    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "b61d7e376e525f266538b0daf5fa52ac5f59ebededeaada5488112c9aa4793ff",
-    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "68be4266d621e476fca1aed72963347a02112ab38ca9dbd917ff3349361188f6",
+    "docs/locks/tile-collection.md": "d5f7b584aa3264bdec65b22694fc3c2b1bdc15bc7e6217084dd8ed44303789ab",
+    "docs/design/pages/TILE_COLLECTION.md": "8d801f3469cc623c5a2a33e1d4aad2f859d05943e377b94cca302c01c09f7e16",
+    "web/wp-content/themes/afoideli/inc/tile-collection.php": "5b5c17975eb3cff6c36ce99d069bc84ec201b727b912f2c6cec6c0d57f062b26",
+    "web/wp-content/themes/afoideli/views/tile-collection.php": "b4c12bfbc56506cb7be24a217cbb868fbfe1b5d8e4d86b3efd91209739db88e6",
+    "web/wp-content/themes/afoideli/assets/css/tile-collection.css": "79dc4aaff697fefa1c16a7e12687b5e8690fde3816d7f18f9a6af758ba95ddce",
+    "web/wp-content/themes/afoideli/assets/js/tile-collection.js": "9b597dd473b097ca34f8e46b927be0d529c8cb42285d5b52895902daa86581ae",
     "web/wp-content/themes/afoideli/inc/family.php": "56d55199c6313a399c5d03d2f14cc0b111aa841295023f06e991bc6cb47a67d1",
     "web/wp-content/themes/afoideli/inc/pictures.php": "4eae4e219d28e3907058543117bfc932a22cdf54a7604bb1b274c8a317501354",
     "web/wp-content/themes/afoideli/inc/pictures.json": "2e3164f9a87e158c5fff88cfcc1e23c347d854494759802761d6519ab9f49203",
@@ -436,6 +436,12 @@
       "date": "2026-12-24",
       "decision": "D-221",
       "note": "tiles have one picker for tiles, decors and special pieces"
+    },
+    {
+      "version": 22,
+      "date": "2026-12-25",
+      "decision": "D-223",
+      "note": "Fourteen primary categories, three materials that open like the tiles, wellness by use, and a category on request (D-223)."
     }
   ]
 }

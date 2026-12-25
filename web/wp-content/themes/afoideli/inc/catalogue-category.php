@@ -63,6 +63,29 @@ function afoideli_catpage_labels( $lang ) {
 		'colour_other'  => '%d χρώματα',
 		'and'           => 'και',
 		'page'          => 'σελίδα %d',
+		'compare'       => 'Σύγκριση',
+		'formats'       => 'Διαστάσεις',
+		'format'        => 'Διάσταση',
+		'grade'         => 'Ποιότητα',
+		'mix'           => 'Μείγμα',
+		'property'      => 'Ιδιότητα',
+		'designs'       => 'Σχέδια',
+		'design_one'    => '%d σχέδιο',
+		'design_other'  => '%d σχέδια',
+		'view'          => 'Προβολή',
+		'textures'      => 'Υφές',
+		'settings'      => 'Εφαρμογές',
+		'find'          => 'Αναζήτηση σχεδίου',
+		'show'          => 'Εμφάνιση',
+		'more_designs'  => 'Περισσότερα σχέδια',
+		'reset'         => 'Καθαρισμός',
+		'series'        => 'Σειρά',
+		'none_found'    => 'Δεν βρέθηκε σχέδιο. Δοκιμάστε άλλη αναζήτηση.',
+		'whole'         => 'Η συλλογή %s',
+		'also'          => 'Δείτε επίσης',
+		'models'        => 'Μοντέλα',
+		'browse'        => 'Δείτε τις συλλογές',
+		'uses'          => 'Κατηγορίες %s',
 		'pending'       => 'Εικόνα σε αναμονή',
 		'business'      => 'Αφοί Δελή',
 	);
@@ -74,7 +97,7 @@ function afoideli_catpage_labels( $lang ) {
 		'every'         => 'All colours',
 		'all'           => 'All',
 		'filters'       => 'Filters',
-		'see'           => 'See the collection',
+		'see'           => 'View collection',
 		'more'          => 'More products',
 		'of'            => 'of',
 		'brands'        => 'Brands',
@@ -89,6 +112,29 @@ function afoideli_catpage_labels( $lang ) {
 		'colour_other'  => '%d colours',
 		'and'           => 'and',
 		'page'          => 'page %d',
+		'compare'       => 'Compare',
+		'formats'       => 'Formats',
+		'format'        => 'Format',
+		'grade'         => 'Grade',
+		'mix'           => 'Mix',
+		'property'      => 'Property',
+		'designs'       => 'Designs',
+		'design_one'    => '%d design',
+		'design_other'  => '%d designs',
+		'view'          => 'View',
+		'textures'      => 'Textures',
+		'settings'      => 'Settings',
+		'find'          => 'Find a design',
+		'show'          => 'Show',
+		'more_designs'  => 'More designs',
+		'reset'         => 'Reset',
+		'series'        => 'Line',
+		'none_found'    => 'No designs found. Try a different search.',
+		'whole'         => 'The %s collection',
+		'also'          => 'See also',
+		'models'        => 'Models',
+		'browse'        => 'Browse collections',
+		'uses'          => '%s categories',
 		'pending'       => 'Image pending',
 		'business'      => 'Afoi Deli',
 	);
@@ -136,7 +182,7 @@ function afoideli_catpage_route( $request ) {
 	if ( null === $list || null === $category || null === $term || 0 === array_sum( $list['totals'] ) ) {
 		return null;
 	}
-	$state = afoideli_catpage_state( $list );
+	$state = afoideli_catpage_state( $list, 'wall-panels' === $match[1] );
 	if ( $page > 1 && ( $page - 1 ) * afoideli_family_batch( AFOIDELI_CATPAGE_FAMILY ) >= $state['total'] ) {
 		return null;
 	}
@@ -169,6 +215,7 @@ afoideli_family_register(
 			return defined( 'AFOIDELI_LCAT_CATEGORIES' ) && preg_match( '#^/categories/([a-z0-9-]+)(?:/[a-z0-9-]+)?/(?:products|page)(?:/|$)#', (string) ( $request['key'] ?? '' ), $match ) && in_array( $match[1], AFOIDELI_LCAT_CATEGORIES, true );
 		},
 		'after'   => 'tile-category',
+		'keep'    => '',
 		'cards'   => 'afoideli_catpage_cards_html',
 	)
 );
@@ -178,9 +225,10 @@ afoideli_family_register(
  * ignored. With them, how many products the selection leaves.
  *
  * @param array $list afoideli_listing_list().
- * @return array{words: array<string, string>, filters: array<string, int[]>, total: int}
+ * @param bool  $searches Whether the page has a search by name (the wall panels' designs, D-223).
+ * @return array{words: array<string, string>, filters: array<string, int[]>, q: string, term: string, total: int}
  */
-function afoideli_catpage_state( $list ) {
+function afoideli_catpage_state( $list, $searches = false ) {
 	$definition = afoideli_family_definition( AFOIDELI_CATPAGE_FAMILY );
 	$asked      = afoideli_family_query( AFOIDELI_CATPAGE_FACETS, false );
 	$words      = array();
@@ -198,10 +246,15 @@ function afoideli_catpage_state( $list ) {
 			}
 		}
 	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- compared with the listing's keys, printed escaped.
+	$typed = $searches && isset( $_GET['q'] ) && is_string( $_GET['q'] ) ? mb_substr( trim( sanitize_text_field( wp_unslash( $_GET['q'] ) ) ), 0, 80 ) : '';
+	$term  = afoideli_listing_term( $definition, $typed );
 	return array(
 		'words'   => $words,
 		'filters' => $filters,
-		'total'   => array() === $filters ? (int) ( $list['totals']['product'] ?? 0 ) : (int) ( afoideli_listing_totals( $definition, $list, $filters, '' )['product'] ?? 0 ),
+		'q'       => '' === $term ? '' : $typed,
+		'term'    => $term,
+		'total'   => array() === $filters && '' === $term ? (int) ( $list['totals']['product'] ?? 0 ) : (int) ( afoideli_listing_totals( $definition, $list, $filters, $term )['product'] ?? 0 ),
 	);
 }
 
@@ -220,6 +273,9 @@ function afoideli_catpage_at( $path, $words, $hash = '' ) {
 			$pairs[] = $facet . '=' . rawurlencode( $words[ $facet ] );
 		}
 	}
+	if ( isset( $words['q'] ) && '' !== $words['q'] ) {
+		$pairs[] = 'q=' . rawurlencode( $words['q'] );
+	}
 	return $path . ( array() === $pairs ? '' : '?' . implode( '&', $pairs ) ) . $hash;
 }
 
@@ -233,18 +289,22 @@ function afoideli_catpage_at( $path, $words, $hash = '' ) {
  * @return array|null
  */
 function afoideli_catpage_page( $hit, $request ) {
-	return afoideli_family_page(
+	$over = false;
+	$page = afoideli_family_page(
 		AFOIDELI_CATPAGE_FAMILY,
 		$request,
-		static function ( $lang, $frame ) use ( $hit ) {
-			$model = afoideli_catpage_model( $hit, $lang );
+		static function ( $lang, $frame ) use ( $hit, &$over ) {
+			$model = afoideli_catviews_model( afoideli_catpage_model( $hit, $lang ), $hit );
+			$over  = array() !== ( $model['opener'] ?? array() );
 			return array(
-				'main'    => afoideli_family_view( 'catalogue-category', array( 'afoideli_cc' => $model ) ),
+				'main'    => afoideli_family_view( $model['template'], array( 'afoideli_cc' => $model ) ),
 				'head'    => afoideli_catpage_head( $model, $frame ),
 				'islands' => new \stdClass(),
+				'query'   => afoideli_catviews_query( $model, $hit ),
 			);
 		}
 	);
+	return $over ? afoideli_sanware_over( $page ) : $page;
 }
 
 /**
@@ -282,6 +342,7 @@ function afoideli_catpage_dress( $cards, $kind, $lang, $labels, $set = true ) {
 			'line'    => $line,
 			'summary' => $card['summary'] ?? '',
 			'contain' => ! empty( $card['contain'] ),
+			'uses'    => $card['uses'] ?? array(),
 			'picture' => $picture,
 		);
 	}
@@ -343,7 +404,7 @@ function afoideli_catpage_model( $hit, $lang ) {
 	$scope      = (int) ( $list['totals']['product'] ?? 0 );
 
 	$sets  = 1 === $number ? afoideli_listing_slice( $definition, $list, 'collection', 0, 24 ) : array();
-	$cards = $state['total'] > $offset ? afoideli_listing_slice( $definition, $list, 'product', $offset, $batch, $state['filters'] ) : array();
+	$cards = $state['total'] > $offset ? afoideli_listing_slice( $definition, $list, 'product', $offset, $batch, $state['filters'], $state['term'] ) : array();
 
 	// The colours, where the category has few products or none, by supplier and collection (D-217): each opens its
 	// collection on that colour. One collection stands without a heading of its own: it is the photograph above.
@@ -394,7 +455,7 @@ function afoideli_catpage_model( $hit, $lang ) {
 		if ( empty( $list['offered'][ $facet ] ) ) {
 			continue;
 		}
-		$words = $state['words'];
+		$words = $state['words'] + array( 'q' => $state['q'] );
 		unset( $words[ $facet ] );
 		$rest    = $state['filters'];
 		unset( $rest[ $facet ] );
@@ -406,7 +467,7 @@ function afoideli_catpage_model( $hit, $lang ) {
 				'current' => ! isset( $state['words'][ $facet ] ),
 			),
 		);
-		$found   = afoideli_listing_choices( $definition, $list, $facet, $rest, '', '', 0, 60 )['choices'];
+		$found   = afoideli_listing_choices( $definition, $list, $facet, $rest, $state['term'], '', 0, 60 )['choices'];
 		foreach ( $found as $choice ) {
 			$choices[] = array(
 				'text'    => $choice['text'],
@@ -458,7 +519,7 @@ function afoideli_catpage_model( $hit, $lang ) {
 			'total'  => $state['total'],
 			'scope'  => $scope,
 			'offset' => $offset,
-			'next'   => $offset + count( $cards ) < $state['total'] ? afoideli_catpage_at( afoideli_family_sequence_path( $path, 'product', $number + 1 ), $state['words'] ) : '',
+			'next'   => $offset + count( $cards ) < $state['total'] ? afoideli_catpage_at( afoideli_family_sequence_path( $path, 'product', $number + 1 ), $state['words'] + array( 'q' => $state['q'] ) ) : '',
 		),
 		'colours'     => $colours,
 		'counts'      => array(
@@ -466,7 +527,10 @@ function afoideli_catpage_model( $hit, $lang ) {
 			'prod' => $scope,
 		),
 		'groups'      => $groups,
-		'filtered'    => array() !== $state['words'],
+		'filtered'    => array() !== $state['words'] || '' !== $state['q'],
+		'state'       => $state,
+		'sets'        => $sets,
+		'template'    => 'catalogue-category',
 		'makers'      => array_map(
 			static function ( $id, $name ) use ( $prefix ) {
 				return array(
@@ -530,8 +594,8 @@ function afoideli_catpage_head( $model, $frame ) {
 	$title       = implode( ' · ', array_filter( array( $heading, $later, $labels['business'] ), 'strlen' ) );
 	$description = $heading . ': ' . afoideli_family_series( afoideli_catpage_counts( $model ), $labels['and'] ) . '. ' . afoideli_family_series( array_column( $model['makers'], 'name' ), $labels['and'] ) . '.' . ( '' !== $later ? ' ' . $later . '.' : '' );
 
-	$picture = null;
-	foreach ( array_merge( $model['collections'], $model['products']['cards'] ) as $card ) {
+	$picture = $model['opener'][0]['picture'] ?? null;
+	foreach ( null !== $picture ? array() : array_merge( $model['collections'], $model['products']['cards'] ) as $card ) {
 		if ( '' !== $card['picture']['url'] ) {
 			$picture = $card['picture'];
 			break;
@@ -553,9 +617,9 @@ function afoideli_catpage_head( $model, $frame ) {
 			),
 			'picture'       => $picture,
 			'og'            => 'list',
-			'preload'       => null !== $picture ? $picture['url'] : null,
+			'preload'       => null !== $picture && ( $model['opens'] ?? true ) ? $picture['url'] : null,
 			'preload_width' => null !== $picture ? $picture['width'] : 0,
-			'preload_sizes' => afoideli_catpage_sizes( count( $model['collections'] ) ),
+			'preload_sizes' => $model['opener_sizes'] ?? afoideli_catpage_sizes( count( $model['collections'] ) ),
 			'priority'      => true,
 			'ld'            => static function ( $description, $canonical, $picture ) use ( $model, $heading ) {
 				$page = array(

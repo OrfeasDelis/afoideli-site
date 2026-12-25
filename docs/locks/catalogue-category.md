@@ -6,11 +6,11 @@ strips of related items at the end of a collection's and a product's page (`inc/
 
 | Item | Entry |
 | --- | --- |
-| Pages | `/categories/<category>/` and `/en/categories/<category>/`; a sub-category a collection names, today `/categories/natural-materials/natural-terrazzo/`; later products at `…/products/page/<n>/` |
+| Pages | `/categories/<category>/` and `/en/categories/<category>/`; a sub-category a collection or a product names, today `/categories/natural-materials/natural-terrazzo/` and wellness's uses; any of the fourteen categories, or a use, that holds nothing yet (D-223); later products at `…/products/page/<n>/` |
 | Records | None of its own (`records: null`, D-062) |
 | Pilot | Accessories (3 collections, 29 products) and parquet (1 collection, no product) |
 | Specification | `docs/design/pages/CATALOGUE_CATEGORY.md` |
-| Approved | Asked by the owner on 22 December 2026 (D-216); approved by his merge of the pull request that adds it |
+| Approved | Asked by the owner on 22 December 2026 (D-216); approved by his merge of the pull request that adds it. The three materials, wellness and the pages on request by D-223 |
 
 ## 1. What to collect
 
@@ -21,6 +21,11 @@ Nothing for this page alone. It reads:
 | A collection's card | `media.hero` where cleared and described, else `media.card`; `name`, `brand`, `summary` | The picture's placeholder |
 | A colour's card | `colours[].swatch`, `.name`, `.note` | A colour without a sample is left out |
 | A product's card | `media.card`, `name`, `type`, `imageMode` | The picture's placeholder, and the card stands last |
+| Two colours side by side (D-223) | `technical.columns`, `.rows`, joined to `colours[]` by code and name; `colours[].desc` | The view is not offered; a missing value is an empty cell |
+| Formats and grades (D-223) | `formats`, `grades`, `formatLegend` | The view is not offered; a combination without a code is not shown |
+| The wood's name over parquet | `keyFacts`, «Wood species» | «Χρώματα» |
+| The rooms that open a page | `media.hero`, lying, 1,200 px or more, cleared, without `view` | The first collection's picture |
+| A model's uses, and the photograph of a use's card | `subs`; `gallery[0]` where cleared | The collection's `sub`; the card is its name on paper |
 | The filters: type, collection, maker | `type.en`, `collection`, `brand` | Left out of that filter; the product stays on the page |
 
 An accessory's or a radiator's type is grouped by a word of `type.en` (`AFOIDELI_LCAT_KINDS`): a new kind of accessory needs a
@@ -39,7 +44,7 @@ category's lock pins. How large the collections stand depends on their number al
 
 Title `{Category} · Αφοί Δελή`; the description counts what the page holds and names its makers. One h1; `CollectionPage` with
 an `ItemList` of the collections, and the trail. The canonical is the path alone: a filter has no address of its own for a
-search engine. A later page of products is its own page. Nothing sold is stated.
+search engine. A page that holds nothing yet is kept from search engines and states no list. A later page of products is its own page. Nothing sold is stated.
 
 ## 4. What loads when, and its budgets
 

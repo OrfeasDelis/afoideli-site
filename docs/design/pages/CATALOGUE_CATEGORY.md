@@ -4,6 +4,27 @@ One page for every category without a listing of its own (D-216). The owner's wo
 sunbreaks and accessories need to share the same layout as tiles … i want to emphasize in the collections and product
 browsability … user experience editorial yet straightforward. All should share a similar template if not the entirely same."
 
+## D-223: three materials, wellness, and a category on request
+
+**This section holds over the sections below where they differ**, for natural materials, parquet, wall panels and wellness, and for
+any category that holds nothing yet. The other categories are as below.
+
+| Page | Shows, in order | Address of a view |
+| --- | --- | --- |
+| Natural materials (and natural terrazzo) | Opener; the line with «Χρώματα» and «Σύγκριση»; the colours, or two mixes with their words and technical rows | `?view=compare&a=<colour>&b=<colour>` |
+| Parquet | Opener; «Χρώματα» and «Διαστάσεις»; the boards whole, or those of a format and grade with their codes and footnotes | `?view=formats&size=<format>&grade=<grade>` |
+| Wall panels | Opener of up to four rooms; «Συλλογές» and «Σχέδια»; reliefs or rooms of the collections, or every design, 24 at a time | `?as=settings`; `?view=designs`, `line`, `set`, `maker`, `q` |
+| All three, then | The maker and the collection; the trail; the neighbours of its part of the menu; the showroom invitation | – |
+| Wellness | Trail, name, four uses as large links, the models | – |
+| A use | Trail, its name, its collections, its models, the other three uses | `/categories/wellness/<use>/` |
+| Holds nothing in the language | Trail, its approved photograph (`home.pictures`) or none, its name, the question that goes to Contact with its subject, wellness's uses | `/contact?type=info&category=<id>[/<use>]` |
+
+- Where several collections have a view, `of=<collection>` names one. Without two comparable colours, or without codes, the view is not offered.
+- A room is a cleared, lying `media.hero` of 1,200 px or more with no `view`. Without one the first collection's picture opens the page.
+- H1 the category (a use: its own name); H2 the line's heading, «Δείτε επίσης»; on wellness, H2 each use, «Συλλογές», «Μοντέλα».
+- The canonical is always the path alone. The language link keeps the view, its colours, format, filters (in the other language's words) and search.
+- The script fetches the same addresses, takes `#browse`, and keeps the pages added and the place for Back.
+
 ## Reading order
 
 | Section | Shows | Left out when |

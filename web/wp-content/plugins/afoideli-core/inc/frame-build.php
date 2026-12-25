@@ -166,6 +166,22 @@ final class Afoideli_Frame_Builder {
 		return '/en' . ( str_starts_with( $path, '/#' ) ? substr( $path, 1 ) : $path );
 	}
 
+	/**
+	 * The categories with a place of their own whatever they hold (D-223): those a part of the menu or the home's
+	 * families name. One that holds nothing in a language keeps its place and its address, which then answers with its
+	 * enquiry (the theme's inc/category-enquiry.php).
+	 *
+	 * @param array $menu navigation.json's `frame.menu`.
+	 * @return array<string, true>
+	 */
+	private static function placed( array $menu ): array {
+		$ids = (array) ( $menu['featured'] ?? array() );
+		foreach ( (array) ( $menu['groups'] ?? array() ) as $group ) {
+			$ids = array_merge( $ids, (array) ( $group['categories'] ?? array() ) );
+		}
+		return array_fill_keys( array_map( 'strval', $ids ), true );
+	}
+
 	/** A page link of navigation.json ({ page, words }) with its site path. */
 	private static function page_link( $link, string $lang ): ?array {
 		$page = is_array( $link ) ? (string) ( $link['page'] ?? '' ) : '';
@@ -237,6 +253,8 @@ final class Afoideli_Frame_Builder {
 		$named = array_values( array_filter( array_map( 'strval', (array) ( $frame['categories'] ?? array() ) ), static fn( $id ) => isset( $tree[ $id ] ) ) );
 		$order = array_values( array_unique( array_merge( $named, array_keys( $tree ) ) ) );
 		$pages = array_map( 'strval', (array) ( $frame['subPages'] ?? array() ) );
+		$whole = array_map( 'strval', (array) ( $frame['allSubs'] ?? array() ) );
+		$fixed = self::placed( is_array( $frame['menu'] ?? null ) ? $frame['menu'] : array() );
 
 		// What is published in the language, by category and by category and sub-category (D-131): a category that holds
 		// nothing goes under the menu's «More categories» and leads to its enquiry.
@@ -265,12 +283,13 @@ final class Afoideli_Frame_Builder {
 			$subs = array();
 			if ( in_array( $id, $pages, true ) ) {
 				foreach ( $tree[ $id ]['subs'] as $sub => $labels ) {
-					if ( isset( $held[ $id ][ $sub ] ) && '' !== (string) ( $labels[ $lang ] ?? '' ) ) {
+					if ( ( isset( $held[ $id ][ $sub ] ) || in_array( $id, $whole, true ) ) && '' !== (string) ( $labels[ $lang ] ?? '' ) ) {
 						$subs[] = array(
 							'id'    => (string) $sub,
 							'label' => (string) $labels[ $lang ],
 							'short' => (string) ( $tree[ $id ]['short'][ $sub ][ $lang ] ?? $labels[ $lang ] ),
 							'href'  => self::path( '/categories/' . $id . '/' . $sub, $lang ),
+							'holds' => isset( $held[ $id ][ $sub ] ),
 						);
 					}
 				}
@@ -281,6 +300,8 @@ final class Afoideli_Frame_Builder {
 				'href'  => self::path( '/categories/' . $id, $lang ),
 				'subs'  => $subs,
 				'holds' => isset( $holds[ $id ] ),
+				'fixed' => isset( $fixed[ $id ] ),
+				'whole' => in_array( $id, $whole, true ),
 			);
 		}
 
@@ -685,6 +706,13 @@ final class Afoideli_Frame_Builder {
 			if ( is_string( $picture['position'] ?? null ) ) {
 				$image['position'] = $picture['position'];
 			}
+			// What the category's own page says beside it while it holds nothing (D-223).
+			if ( is_array( $picture['credit'] ?? null ) ) {
+				$image['credit'] = $picture['credit'];
+			}
+			if ( is_array( $picture['lead'] ?? null ) ) {
+				$image['lead'] = self::text( $picture['lead'], $lang );
+			}
 			return $image;
 		};
 
@@ -714,7 +742,7 @@ final class Afoideli_Frame_Builder {
 			$entry = array(
 				'id'    => $id,
 				'label' => $category['label'],
-				'href'  => $holds ? $category['href'] : self::path( '/contact', $lang ) . '?type=info&category=' . rawurlencode( $id ) . '#enquiry',
+				'href'  => $holds || $category['fixed'] ? $category['href'] : self::path( '/contact', $lang ) . '?type=info&category=' . rawurlencode( $id ) . '#enquiry',
 				'line'  => implode( ' · ', $line ),
 				'image' => $image,
 			);
@@ -751,18 +779,20 @@ final class Afoideli_Frame_Builder {
 			$worlds[] = $item;
 		}
 
-		// The product families (D-136): the featured categories that hold something, in the menu's order, each with the
-		// picture navigation.json names (a store picture a record holds, or a theme picture), else its own tile's.
+		// The product families (D-136): every featured category, in the menu's order, whether it holds something in the
+		// language or not (D-223), each with the picture navigation.json names (a store picture a record holds with its
+		// rights cleared, or a theme picture), else its own tile's, else none: the tile is then its name on paper.
 		$families = array();
 		foreach ( array_map( 'strval', (array) ( $menu['featured'] ?? array() ) ) as $id ) {
 			$entry = $by_id[ $id ] ?? null;
-			if ( null === $entry || ! ( isset( $collections[ $id ] ) || isset( $products[ $id ] ) ) ) {
+			if ( null === $entry ) {
 				continue;
 			}
 			$item    = array(
 				'id'    => $id,
 				'label' => $entry['label'],
 				'href'  => $entry['href'],
+				'holds' => isset( $collections[ $id ] ) || isset( $products[ $id ] ),
 			);
 			$picture = is_string( $home['families'][ $id ] ?? null ) ? $home['families'][ $id ] : '';
 			if ( str_starts_with( $picture, '/media/' ) ) {

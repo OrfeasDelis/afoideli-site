@@ -325,6 +325,10 @@
     const at = selected ? row(selected).dataset : {};
     narrow(surfaces, new Set(own.map(surface)), selected ? surface(selected) : "", 1);
     narrow(sizes, new Set(own.map(code => row(code).dataset.siz)), at.siz, 1);
+    // A floor's grade that the maker does not offer in the chosen format and colour is seen and cannot be chosen (D-223).
+    if (range.hasAttribute("data-strip")) for (const input of surfaces) {
+      input.disabled = Boolean(selected) && !own.some(code => surface(code) === input.value && row(code).dataset.siz === at.siz);
+    }
     narrow(gauges, new Set(own.filter(code => surface(code) === (selected && surface(selected)) && row(code).dataset.siz === at.siz)
       .map(code => row(code).dataset.thk)), at.thk);
     for (const code of codes) code.closest("tr").classList.toggle("is-chosen", code === selected);
@@ -336,6 +340,8 @@
   }
   function address(write = true) {
     const params = selected ? queryFor(selected) : new URLSearchParams(byColour && choice && (choice !== first || location.search) ? { col: choice.value } : {});
+    const use = d.querySelector(".tc-uses [aria-current]")?.dataset.use;
+    if (use) params.set("use", use);
     const search = params.size ? "?" + params : "";
     if (write) {
       history.replaceState(history.state, "", location.pathname + search + location.hash);
@@ -344,7 +350,7 @@
     for (const link of d.querySelectorAll(".fh-lang, .fb-footer-lang a[lang]")) {
       const url = new URL(link.href);
       url.search = search;
-      url.hash = search && (write || location.hash) ? "range" : "";
+      url.hash = use && location.hash === "#products" ? "products" : search && (write || location.hash) ? "range" : "";
       link.href = url.href;
     }
   }
@@ -356,7 +362,7 @@
     else for (const el of codes) el.checked = false;
     if (invalid) invalid.hidden = true;
     if (notice) notice.hidden = !automatic || !prior || !code ||
-      (row(prior).dataset.size === row(code).dataset.size && row(prior).dataset.thk === row(code).dataset.thk);
+      (row(prior).dataset.size === row(code).dataset.size && row(prior).dataset.thk === row(code).dataset.thk && !(range.hasAttribute("data-strip") && surface(prior) !== surface(code)));
     showColour();
     choices();
     address(write);
@@ -407,7 +413,7 @@
       const group = codes.filter(code => colourOf(code) === choice && row(code).dataset[key] === input.value &&
         (key === "siz" || row(code).dataset.siz === row(selected).dataset.siz));
       const near = group.filter(code => surface(code) === surface(selected));
-      choose(choice, near.find(code => row(code).dataset.thk === row(selected).dataset.thk) || near[0] || group[0]);
+      choose(choice, near.find(code => row(code).dataset.thk === row(selected).dataset.thk) || near[0] || group[0], !near.length);
       return;
     }
     if (input.name === "surface") {
@@ -514,7 +520,10 @@
   }
   function restore() {
     const query = new URLSearchParams(location.search);
-    const requested = ["col", "sur", "cod"].every(key => query.getAll(key).length === 1) && findCode(query);
+    query.delete("use"); // The models' own choice (D-223), below the range.
+    // A code by itself, where one article alone has it (D-223).
+    const bare = query.size === 1 && query.has("cod") ? codes.filter(code => code.value === query.get("cod")) : [];
+    const requested = bare.length === 1 ? bare[0] : ["col", "sur", "cod"].every(key => query.getAll(key).length === 1) && findCode(query);
     // A colour alone: that colour, in the article nearest the page's own.
     const alone = query.size === 1 && query.has("col") ? byId(query.get("col")) : null;
     const own = alone && codes.filter(code => colourOf(code) === alone);
@@ -538,4 +547,46 @@
   if (filter) filter.closest("label").hidden = false;
   range.classList.add("is-ready");
   restore();
+})();
+
+/*
+ * The uses of a collection's models (D-223): links the server answers. Here the same choice is made in place, and the
+ * address, the colour chosen in it and the other language's links are kept.
+ */
+(() => {
+  "use strict";
+  const d = document, uses = d.querySelector(".tc-uses");
+  if (!uses) return;
+  const links = [...uses.querySelectorAll("a")];
+  function draw(chosen) {
+    for (const link of links) {
+      if (link.dataset.use === chosen) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    for (const card of d.querySelectorAll("#products [data-uses]")) card.hidden = chosen !== "" && !card.dataset.uses.split(" ").includes(chosen);
+    for (const link of d.querySelectorAll(".fh-lang, .fb-footer-lang a[lang]")) {
+      const url = new URL(link.href);
+      if (chosen) url.searchParams.set("use", chosen);
+      else url.searchParams.delete("use");
+      url.hash = chosen ? "products" : url.hash;
+      link.href = url.href;
+    }
+  }
+  const asked = () => {
+    const use = new URLSearchParams(location.search).get("use") || "";
+    return links.some(link => link.dataset.use === use) ? use : "";
+  };
+  uses.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const url = new URL(location.href);
+    if (link.dataset.use) url.searchParams.set("use", link.dataset.use);
+    else url.searchParams.delete("use");
+    url.hash = "products";
+    if (url.href !== location.href) history.pushState(null, "", url);
+    draw(link.dataset.use);
+  });
+  addEventListener("popstate", () => draw(asked()));
+  draw(asked());
 })();

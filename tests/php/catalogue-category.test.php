@@ -52,6 +52,51 @@ return array(
 		afd_same( 'Towel holder', $project( 'product', $rail, 'en' )['card']['name'] );
 		afd_same( 'Paper', $project( 'product', $plain )['card']['name'] );
 	},
+	'two mixes are compared by the name in the column, never by its place; a value that is missing is not shifted' => static function () use ( $text ) {
+		$colours = array( array( 'id' => 'a', 'name' => 'ALFA', 'note' => '1.0' ), array( 'id' => 'b', 'name' => 'BETA', 'note' => '2.0' ), array( 'id' => 'c', 'name' => 'GAMA', 'note' => '3.0' ) );
+		$record  = array( 'technical' => array( 'columns' => array( '2.0 BETA', $text( 'Απαίτηση', 'Required' ), '1.0 ALFA' ), 'rows' => array(
+			array( 'label' => $text( 'Αντοχή', 'Strength' ), 'norm' => 'EN 1', 'values' => array( '7,6 N', '≥ 5 N', '' ) ),
+			array( 'label' => $text( 'Μισή', 'Half' ), 'values' => array( '1', '2' ) ),
+		) ) );
+		$found   = afoideli_lcat_compare( $record, $colours, 'en' );
+		afd_same( array( 'a', 'b' ), $found['columns'] );
+		afd_same( array( array( 'label' => 'Strength', 'norm' => 'EN 1', 'need' => '≥ 5 N', 'values' => array( 'a' => '', 'b' => '7,6 N' ) ) ), $found['rows'] );
+		afd_same( null, afoideli_lcat_compare( $record, array( $colours[0], $colours[2] ), 'en' ) );
+	},
+	'every colour of the real terrazzo has its own column, and every pair its six properties' => static function () {
+		$record = json_decode( file_get_contents( dirname( __DIR__, 2 ) . '/content/collections/euval-matheria.json' ), true );
+		foreach ( array( 'el', 'en' ) as $lang ) {
+			$colours = array_map( static fn( $one ) => array( 'id' => $one['id'], 'name' => $one['name'], 'note' => $one['note'][ $lang ] ), $record['colours'] );
+			$found   = afoideli_lcat_compare( $record, $colours, $lang );
+			afd_same( array( 9, 6 ), array( count( $found['columns'] ), count( $found['rows'] ) ) );
+			foreach ( $found['rows'] as $r => $row ) {
+				foreach ( $record['colours'] as $j => $colour ) {
+					afd_same( afoideli_listing_text( $record['technical']['rows'][ $r ]['values'][ $j + 1 ], $lang ), $row['values'][ $colour['id'] ] );
+				}
+			}
+		}
+	},
+	'the articles of the real floor: 121 codes, and none where the maker prints none' => static function () {
+		$record  = json_decode( file_get_contents( dirname( __DIR__, 2 ) . '/content/collections/original-parquet-impregnati.json' ), true );
+		$colours = array_map( static fn( $one ) => array( 'id' => $one['id'] ), $record['colours'] );
+		$found   = afoideli_lcat_formats( $record, $colours, 'en' );
+		$codes   = array();
+		foreach ( $found['codes'] as $grades ) {
+			foreach ( $grades as $of ) {
+				$codes = array_merge( $codes, array_values( $of ) );
+			}
+		}
+		afd_same( array( 7, 2, 121, 121 ), array( count( $found['sizes'] ), count( $found['grades'] ), count( $codes ), count( array_unique( $codes ) ) ) );
+		afd_same( false, isset( $found['codes']['tre-formati-260-90-190']['standard-prime']['noce-scuro'] ) );
+		afd_same( 'TR/RO/U/RX', $found['codes']['tre-formati-260-90-190']['rustic-select']['noce-scuro'] );
+	},
+	'a model stands on each of its own uses, and takes its collection there with it' => static function () use ( $definition, $picture, $text ) {
+		$set     = array( 'id' => 'fx-cabin', 'slug' => 'fx-cabin', 'name' => 'Cabin', 'brand' => 'fx', 'category' => 'wellness' );
+		$both    = array( 'id' => 'fx-sh', 'slug' => 'fx-sh', 'name' => 'SH', 'brand' => 'fx', 'collection' => 'fx-cabin', 'category' => 'wellness', 'subs' => array( 'hammams', 'saunas' ), 'type' => $text( 'α', 'a' ), 'media' => $picture( '/m/sh.webp' ) );
+		$context = call_user_func( $definition['prepare'], new Afd_Test_Source( array( 'brand' => array(), 'collection' => array( $set ), 'product' => array( $both ) ) ), 'catalogue-category' );
+		afd_same( array( 'wellness', 'wellness-hammams', 'wellness-saunas', 'fx-cabin' ), call_user_func( $definition['project'], 'product', $both, 'el', $context )['subs'] );
+		afd_same( array( 'wellness', 'wellness-hammams', 'wellness-saunas' ), call_user_func( $definition['project'], 'collection', $set, 'el', $context )['subs'] );
+	},
 	'its type is filtered by a general kind' => static function () use ( $project, $rail ) {
 		afd_same( array( array( 'towels', 'Πετσέτες' ) ), $project( 'product', $rail )['rows'][0]['line'] );
 	},

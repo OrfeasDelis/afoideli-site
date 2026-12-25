@@ -176,7 +176,7 @@ Also uses: `formats` (size rows with a code per finish).
 | `glass` | Glass | Κρύσταλλο | text | As printed, with its thickness, e.g. «3 mm silver glass» |
 | `material` | Material | Υλικό | text | As printed, e.g. «Aluminum» |
 
-### Shower enclosures (`enclosures`)
+### Shower panels & enclosures (`enclosures`)
 
 **Basis:** Proposed from the category: no supplier data yet, so a first real record should confirm or change these fields.
 
@@ -302,7 +302,7 @@ Also uses: `formats` (size rows with a code per finish).
 | `grade` | Grade | Ποιότητα | list | As printed, with its norm, e.g. Standard Prime, Rustic Select (UNI EN 13489) |
 | `topLayer` | Top layer | Στρώση ευγενούς ξύλου | text | As printed with its unit and tolerance, e.g. «nobile 4 mm.», «Nominal top layer +/- 0.5 mm» |
 
-### Accessories (`accessories`)
+### Bathroom accessories (`accessories`)
 
 **Basis:** Grounded in records already on the site or scraped from a supplier.
 
@@ -337,7 +337,7 @@ Also uses: `formats` (size rows with a code per finish), `technical` (norm table
 | `slipResistance` | Slip resistance | Αντιολισθητικότητα | text | As printed with its norm, e.g. R10 (DIN 51130) |
 | `applications` | Applications | Χρήσεις | list | One entry per use as printed: floor, wall, outdoor, pool, worktop |
 
-### Wall panels (`wall-panels`)
+### Wooden wall panels (`wall-panels`)
 
 **Basis:** Grounded in records already on the site or scraped from a supplier.
 

@@ -81,9 +81,9 @@ if ( null !== $afoideli_home['moodboards'] ) {
 }
 $afoideli_home_html .= '</div><div class="hv-gallery">';
 foreach ( $afoideli_home['families'] as $afoideli_home_family ) {
-	$afoideli_home_html .= '<a class="hv-family" href="' . afoideli_home_href( $afoideli_home_family['href'] ) . '">'
+	$afoideli_home_html .= '<a class="hv-family' . ( null === $afoideli_home_family['picture'] ? ' hv-family--plain' : '' ) . '" data-category="' . esc_attr( $afoideli_home_family['id'] ) . '" href="' . afoideli_home_href( $afoideli_home_family['href'] ) . '"' . '>'
 		. $afoideli_home_img( $afoideli_home_family['picture'], 'hv-family__img', '(max-width: 760px) 50vw, 33vw', 'lazy' )
-		. '<h3><span>' . $afoideli_home_t( $afoideli_home_family['label'] ) . '</span>' . afoideli_frame_icon( 'next' ) . '</h3></a>';
+		. '<h3><span>' . $afoideli_home_t( $afoideli_home_family['label'] ) . ( $afoideli_home_family['holds'] ? '' : '<small>' . $afoideli_home_t( $afoideli_home['requestWord'] ) . '</small>' ) . '</span>' . afoideli_frame_icon( 'next' ) . '</h3></a>';
 }
 $afoideli_home_html .= '</div>';
 if ( array() !== $afoideli_home['more'] ) {

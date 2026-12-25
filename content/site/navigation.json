@@ -119,7 +119,11 @@
     "subPages": [
       "tiles",
       "sanitary",
-      "natural-materials"
+      "natural-materials",
+      "wellness"
+    ],
+    "allSubs": [
+      "wellness"
     ],
     "menu": {
       "columns": [
@@ -270,9 +274,17 @@
       ],
       "featured": [
         "tiles",
+        "natural-materials",
+        "parquet",
+        "wall-panels",
         "sanitary",
         "taps",
+        "furniture",
+        "accessories",
+        "mirrors",
+        "enclosures",
         "kitchens",
+        "shading",
         "wellness",
         "radiators"
       ],
@@ -391,8 +403,13 @@
     ],
     "families": {
       "tiles": "/media/ceramica-sant-agostino/lunaris/csa-lunaris-ocean90180-kry-ivory90180-living.webp",
+      "natural-materials": "/media/euval/matheria/83-10-koren-still.webp",
+      "parquet": "/media/original-parquet/impregnati/tintonocemiele-ambientazione.webp",
+      "wall-panels": "/media/4design/arch/arch-radius-hero.webp",
       "sanitary": "/media/ceramica-cielo/itaca/hero.webp",
+      "furniture": "/media/inda/testadura/testadura-gallery-02-1764938568.webp",
       "kitchens": "/media/scavolini/scavolini-poetica-2/3b69865f-poetica-pag-22-23.webp",
+      "shading": "/media/mutina/emisferi/ambient-02-17497-z-260608-mutina-0359-2640.webp",
       "wellness": "/categories/wellness-yoku-sh.jpg",
       "radiators": "/categories/radiators-terre.jpg"
     },
@@ -464,7 +481,15 @@
           "el": "Διαχωριστικό ντους Indissima Walk In της Inda από διάφανο γυαλί, σε ντους με επένδυση όψης terrazzo",
           "en": "Inda Indissima Walk In shower screen in clear glass, in a shower clad in a terrazzo look"
         },
-        "position": "60% 50%"
+        "position": "60% 50%",
+        "credit": {
+          "text": "Inda, Indissima Walk In",
+          "href": "https://www.inda.net/en/products/shower-enclosures/indissima-walk-in"
+        },
+        "lead": {
+          "el": "Σταθερό κρύσταλλο ή ανοιγόμενη πόρτα; Πείτε μας το πλάτος της ντουζιέρας και πόσο χώρο έχετε για την είσοδο.",
+          "en": "Fixed glass or an opening door? Tell us the width of your shower and how much space you have for the entrance."
+        }
       }
     }
   }

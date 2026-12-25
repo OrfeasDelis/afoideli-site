@@ -1,11 +1,20 @@
 // The home page drawn from the records (D-120; v2 by D-136): `/` and `/en/` print the opener's slides (navigation.json's
-// `home.worlds`, «Είδη Υγιεινής» first), the product families (the frame's featured categories with `home.families`'
-// pictures) and «More categories» for the rest, the company section's figures and the rolling brand ribbon in the
+// `home.worlds`, «Είδη Υγιεινής» first), the fourteen primary categories as cards of one size (D-223, with `home.families`'
+// pictures), with no «More categories» left, the company section's figures and the rolling brand ribbon in the
 // owner's order, from the data `wp afd import` prepares with the frame's; the showrooms are the footer's; a change to
 // those rules shows after an import, with no code; the first slide's photograph is the one loaded at once, in several
 // widths, and preloaded so; nothing is printed twice in the head. It changes navigation.json and puts it back.
 
 import { readdirSync } from "node:fs";
+
+// The fourteen primary categories, written here and never read from what the site rendered or from navigation.json (D-223).
+const PRIMARY = [
+  ["tiles", "Πλακάκια", "Tiles"], ["natural-materials", "Φυσικά υλικά", "Natural materials"], ["parquet", "Παρκέ", "Parquet"],
+  ["wall-panels", "Ξύλινα πάνελ τοίχου", "Wooden wall panels"], ["sanitary", "Είδη Υγιεινής", "Sanitary ware"], ["taps", "Μπαταρίες", "Taps"],
+  ["furniture", "Έπιπλα μπάνιου", "Bathroom furniture"], ["accessories", "Αξεσουάρ μπάνιου", "Bathroom accessories"], ["mirrors", "Καθρέπτες", "Mirrors"],
+  ["enclosures", "Καμπίνες & πάνελ ντους", "Shower panels & enclosures"], ["kitchens", "Κουζίνες", "Kitchens"], ["shading", "Σκίαστρα", "Sunbreaks"],
+  ["wellness", "Wellness", "Wellness"], ["radiators", "Καλοριφέρ", "Radiators"],
+];
 
 const decode = (text) => text.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, "\u00a0");
 const between = (html, start, end) => {
@@ -14,8 +23,6 @@ const between = (html, start, end) => {
   return from < 0 || to < 0 ? "" : html.slice(from, to + end.length);
 };
 const islands = (html) => JSON.parse(between(html, '<script type="application/json" id="afoideli-islands">', "</script>").replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "") || "{}");
-const familyLabels = (html) => [...between(html, '<div class="hv-gallery">', "</div>").matchAll(/<h3><span>([^<]*)<\/span>/g)].map((match) => decode(match[1]));
-const moreLinks = (html) => [...between(html, '<details class="hv-more">', "</details>").matchAll(/<a href="([^"]*)">([^<]*)</g)].map((match) => ({ href: decode(match[1]), label: decode(match[2]) }));
 const slideLabels = (html) => [...between(html, '<section class="hv-hero"', "</section>").matchAll(/<h2>([^<]*)<\/h2>/g)].map((match) => decode(match[1]));
 const brandNames = (html) => [...between(html, 'id="home-brands-line"', "</ul>").matchAll(/(?:alt="([^"]+)"|hv-brand__name">([^<]*)<)/g)].map((match) => decode(match[1] ?? match[2]));
 
@@ -37,20 +44,18 @@ export default async function home({ check, importAll, read, write, get, join, d
     const data = islands(html);
     check(`${address}: the home answers, drawn with no token left and no placeholder`, page.status === 200 && main !== "" && !html.includes("%%") && !main.includes("PLACEHOLDER"));
 
-    // The families: the frame's featured categories that hold something, then «More categories» with every other one.
+    // The families: the fourteen, each once, each a card with its photograph and one link to its own address.
     const prefix = lang === "en" ? "/en" : "";
     const label = (id) => taxonomy.find((category) => category.id === id)?.label[lang];
-    const families = familyLabels(html);
-    const featured = navigation.frame.menu.featured.map(label).filter((name) => families.includes(name));
-    check(`${address}: the product families are the featured categories, in the menu's order`, families.length > 0 && JSON.stringify(families) === JSON.stringify(featured), families.join(" | "));
-    const more = moreLinks(html);
     const wanted = taxonomy.map((category) => category.label[lang]);
-    check(`${address}: every category is a plain link, in the families or «More categories»`, wanted.every((name) => families.includes(name) || more.some((link) => link.label === name)) && families.length + more.length === wanted.length, more.map((link) => link.label).join(" | "));
-    const enclosures = more.find((link) => link.label === label("enclosures"));
-    check(`${address}: an empty category with editorial content links to its own page`, enclosures !== undefined && new URL(enclosures.href).pathname.replace(/\/$/, "") === prefix + "/categories/enclosures");
+    const tiles = [...between(html, '<div class="hv-gallery">', "</div>").matchAll(/<a class="hv-family[^"]*" data-category="([^"]+)" href="([^"]*)">([\s\S]*?)<\/a>/g)]
+      .map((match) => ({ id: match[1], path: new URL(decode(match[2])).pathname.replace(/\/$/, ""), label: decode(/<h3><span>([^<]*)/.exec(match[3])?.[1] ?? ""), picture: /<img [^>]*src="[^"]+"/.test(match[3]) && /srcset="|width="\d+"/.test(match[3]) }));
+    const expected = PRIMARY.map(([id, el, en]) => ({ id, path: `${prefix}/categories/${id}`, label: lang === "en" ? en : el, picture: true }));
+    check(`${address}: the fourteen primary categories, in their order, each with its name, its photograph and its address`, JSON.stringify(tiles) === JSON.stringify(expected), tiles.map((tile) => Object.values(tile).join(" ")).join(" | "));
+    check(`${address}: no «More categories» row is left`, !html.includes("hv-more"));
     const landing = await get(prefix + "/categories/enclosures/");
     check(`${address}: the editorial page retains the photograph and the category-specific enquiry`,
-      landing.status === 200 && landing.html.includes(navigation.home.pictures.enclosures.src) && decode(landing.html).includes("type=info&category=enclosures#enquiry"));
+      landing.status === 200 && landing.html.includes("/categories/enclosures-indissima-walk-in.jpg") && decode(landing.html).includes("type=info&category=enclosures#enquiry"));
     // D-136: the home's own showrooms section and booking action are gone; the footer's showrooms lead (D-131).
     const footer = between(html, '<footer class="footer">', "</footer>");
     check(address + ": the showrooms are the footer's, each with its visit, and not repeated in the main",

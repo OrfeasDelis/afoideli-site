@@ -19,6 +19,9 @@
   "brand": "effe",
   "collection": "effe-yoku",
   "category": "wellness",
+  "subs": [
+    "saunas"
+  ],
   "type": {
     "el": "Σάουνα",
     "en": "Sauna"

@@ -30,8 +30,8 @@ describe("the taxonomy", () => {
     expect(el.map((category) => category.id)).toEqual(file.map((category) => category.id));
     expect(el.map((category) => category.label)).toEqual(file.map((category) => category.label.el));
     expect(en.map((category) => category.label)).toEqual(file.map((category) => category.label.en));
-    expect(categoryIn(CONTENT, "accessories", "el")?.label).toBe("Αξεσουάρ");
-    expect(categoryIn(CONTENT, "accessories", "en")?.label).toBe("Accessories");
+    expect(categoryIn(CONTENT, "accessories", "el")?.label).toBe("Αξεσουάρ μπάνιου");
+    expect(categoryIn(CONTENT, "accessories", "en")?.label).toBe("Bathroom accessories");
   });
 
   it("gives each sub-category its label in both languages and says which labels are proposed", () => {
@@ -55,8 +55,8 @@ describe("the taxonomy", () => {
       ],
     });
     expect(categoryIn(CONTENT, "natural-materials", "en")?.subs.map((sub) => sub.label)).toEqual(["Natural terrazzo", "Surfaces"]);
-    expect(categoryIn(CONTENT, "wall-panels", "el")).toEqual({ id: "wall-panels", label: "Πάνελ τοίχου", proposed: true, subs: [] });
-    expect(categoryIn(CONTENT, "wall-panels", "en")?.label).toBe("Wall panels");
+    expect(categoryIn(CONTENT, "wall-panels", "el")).toEqual({ id: "wall-panels", label: "Ξύλινα πάνελ τοίχου", proposed: true, subs: [] });
+    expect(categoryIn(CONTENT, "wall-panels", "en")?.label).toBe("Wooden wall panels");
     expect(categoryIn(CONTENT, "tiles", "el")?.subs.find((sub) => sub.id === "terrazzo")?.label).toBe("Όψη terrazzo");
   });
 

@@ -106,8 +106,9 @@ function afoideli_frame_word( $lang, $entry ) {
 /**
  * The menu (D-131): an accessible dialog drawn in the first HTML from the prepared data, as the merged design of #76
  * draws it, in one list (D-211): the categories that hold something, in navigation.json's parts by place (floors and
- * walls, bathroom, kitchen and outdoors), each with its sub-category pages in a fold; then the categories that hold
- * nothing yet, each leading to its enquiry (D-120); the side holds navigation.json's side links and the saved list's
+ * walls, bathroom, kitchen and outdoors), each with its sub-category pages in a fold; a category a part names keeps its
+ * place when it holds nothing yet, and its page is then its enquiry (D-223); then the categories no part names that
+ * hold nothing, each leading to its enquiry (D-120); the side holds navigation.json's side links and the saved list's
  * button. Every destination is a plain link; core.js opens the dialog and closes it. Without script the footer carries
  * the same destinations.
  *
@@ -125,7 +126,7 @@ function afoideli_frame_menu_html( $lang, $data ) {
 	$held     = array();
 	$more     = array();
 	foreach ( (array) ( $data['categories'] ?? array() ) as $category ) {
-		if ( ! empty( $category['holds'] ) ) {
+		if ( ! empty( $category['holds'] ) || ! empty( $category['fixed'] ) ) {
 			$held[ (string) $category['id'] ] = $category;
 		} else {
 			$more[] = $category;
@@ -153,7 +154,7 @@ function afoideli_frame_menu_html( $lang, $data ) {
 		$rows .= '<section class="fm-part"' . ( '' !== $label ? ' aria-labelledby="fm-part-' . $at . '"><h2 id="fm-part-' . $at . '">' . afoideli_frame_text( $label ) . '</h2>' : '>' );
 		foreach ( $own as $category ) {
 			$subs  = (array) ( $category['subs'] ?? array() );
-			$rows .= '<div class="fm-row"><a class="fm-cat" href="' . afoideli_frame_href( (string) $category['href'] ) . '"><span>' . afoideli_frame_text( (string) $category['label'] ) . '</span></a>';
+			$rows .= '<div class="fm-row"><a class="fm-cat" href="' . afoideli_frame_href( (string) $category['href'] ) . '"' . '><span>' . afoideli_frame_text( (string) $category['label'] ) . '</span>' . ( empty( $category['holds'] ) ? '<small>' . afoideli_frame_text( afoideli_frame_word( $lang, $tabs['request'] ?? null ) ) . '</small>' : '' ) . '</a>';
 			if ( count( $subs ) > 1 ) {
 				$rows .= '<details class="fm-sub"><summary aria-label="' . esc_attr( $w( 'tpl.tabs.defaultLabel' ) . ' · ' . (string) $category['label'] ) . '">' . afoideli_frame_icon( 'plus' ) . '</summary><ul>';
 				foreach ( $subs as $sub ) {

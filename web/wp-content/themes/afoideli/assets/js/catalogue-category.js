@@ -63,7 +63,7 @@
       }
     });
   });
-  addEventListener("popstate", () => { if (root.querySelector("#products")) filter(location.href.split("#")[0], false); });
+  addEventListener("popstate", () => { if (!root.matches(".cs") && root.querySelector("#products")) filter(location.href.split("#")[0], false); });
 
   // A picture that cannot be loaded says so in its place.
   const all = () => [...root.querySelectorAll(".td-card")];
@@ -80,4 +80,169 @@
     if (img.complete && !img.naturalWidth && img.getAttribute("src")) failed();
   }
   all().forEach(watch);
+})();
+
+/*
+ * Natural materials, parquet and wall panels (D-223). The opener's photographs turn by the draw printed beside them
+ * (afoideli_tiles_draw_script()). A view, a choice, a search and a reset are the page's own addresses: the server answers
+ * them, and this script takes #browse from the answer. The history keeps the pages added and the place in the list.
+ */
+(() => {
+  "use strict";
+  const d = document, root = d.querySelector("main.cs");
+  if (!root) return;
+  root.dataset.ready = "";
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const plain = event => !(event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey);
+
+  // ---- The opener
+  const opener = root.querySelector(".tl-opener"), rooms = opener?.afdRooms;
+  const keep = more => { try { history.replaceState({ ...history.state, ...more }, ""); } catch { /* The page works without it. */ } };
+  if (rooms && rooms.deck.length > 1) {
+    const { deck, make } = rooms, slides = [], status = opener.querySelector("[role=status]");
+    slides[rooms.at] = opener.querySelector(".tl-room");
+    let asked = 0, target = rooms.at;
+    const remember = () => keep({ tiles: { ...history.state?.tiles, deck, at: rooms.at } });
+    remember();
+    const ready = async img => { try { await img.decode(); return true; } catch { return Boolean(img.complete && img.naturalWidth); } };
+    const move = async step => {
+      const serial = ++asked;
+      target = (target + step + deck.length) % deck.length;
+      const at = target;
+      if (!slides[at]) { slides[at] = make(deck[at]); slides[at].hidden = true; opener.querySelector(".tl-room").after(slides[at]); }
+      const loaded = await ready(slides[at].querySelector("img"));
+      if (serial !== asked || at === rooms.at) return;
+      if (!loaded) { slides[at].remove(); slides[at] = undefined; target = rooms.at; status.textContent = opener.dataset.failed; return; }
+      const old = slides[rooms.at], held = old.contains(d.activeElement);
+      delete old.dataset.current; delete old.dataset.first;
+      slides[at].hidden = false; slides[at].dataset.current = "";
+      if (still.matches) old.hidden = true;
+      else {
+        slides[at].style.zIndex = 1;
+        slides[at].animate([{ clipPath: step > 0 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }], { duration: 720, easing: "cubic-bezier(.65,.02,.13,1)" })
+          .onfinish = () => { slides[at].style.zIndex = ""; slides.forEach((slide, i) => { if (slide) slide.hidden = i !== rooms.at; }); };
+      }
+      if (held) slides[at].focus({ preventScroll: true });
+      rooms.at = at;
+      opener.querySelector(".tl-at").textContent = "0" + (at + 1);
+      opener.style.setProperty("--at", at);
+      status.textContent = `${at + 1} ${opener.dataset.of} ${deck.length}: ${deck[at].name}, ${deck[at].maker}`;
+      remember();
+    };
+    for (const button of opener.querySelectorAll("[data-move]")) button.addEventListener("click", () => move(Number(button.dataset.move)));
+    opener.addEventListener("keydown", event => {
+      if (!["ArrowLeft", "ArrowRight"].includes(event.key) || !plain(event)) return;
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    });
+    let from = null, swiped = 0;
+    opener.addEventListener("touchstart", event => { from = event.touches.length === 1 ? event.touches[0] : null; }, { passive: true });
+    opener.addEventListener("touchend", event => {
+      if (!from) return;
+      const x = event.changedTouches[0].clientX - from.clientX, y = event.changedTouches[0].clientY - from.clientY;
+      from = null;
+      if (Math.abs(x) < 44 || Math.abs(x) < 1.5 * Math.abs(y)) return;
+      swiped = event.timeStamp;
+      move(x < 0 ? 1 : -1);
+    }, { passive: true });
+    opener.addEventListener("click", event => { if (swiped && event.timeStamp - swiped < 450 && event.target.closest(".tl-room")) event.preventDefault(); }, true);
+  }
+
+  // ---- The views and the choices
+  const browse = () => root.querySelector("#browse");
+  let request = null, pages = 0;
+  async function load(address) {
+    request?.abort();
+    const mine = request = new AbortController();
+    browse().setAttribute("aria-busy", "true");
+    try {
+      const response = await fetch(address, { signal: mine.signal, credentials: "same-origin" });
+      if (!response.ok) throw Error(String(response.status));
+      return new DOMParser().parseFromString(await response.text(), "text/html");
+    } catch {
+      if (!mine.signal.aborted) browse().querySelector(".td-error").hidden = false;
+      return null;
+    } finally {
+      if (mine === request) { request = null; browse().removeAttribute("aria-busy"); }
+    }
+  }
+  /** The other language's links follow the view shown. */
+  function languages(page) {
+    for (const link of d.querySelectorAll("a[hreflang], a[hrefLang]")) {
+      const other = page.querySelector(`a[hreflang="${link.getAttribute("hreflang")}"]`);
+      if (other) link.href = other.getAttribute("href");
+    }
+  }
+  /** What the visitor was on, found again in the new section: a field by its name, a link by its words. */
+  function mark() {
+    const on = d.activeElement;
+    if (!on || !browse().contains(on)) return () => {};
+    const { name, selectionStart: caret } = on, words = on.textContent, field = on.matches("select, input");
+    return () => {
+      const next = field ? browse().querySelector(`[name="${name}"]`) : [...browse().querySelectorAll("a")].find(link => link.textContent === words);
+      next?.focus({ preventScroll: true });
+      if (field && next?.type === "search") next.setSelectionRange(caret, caret);
+    };
+  }
+  async function show(address, push) {
+    const typed = browse().querySelector("input[type=search]");
+    const page = await load(address);
+    const next = page?.querySelector("#browse");
+    if (!next) return false;
+    const back = mark(), now = typed?.isConnected ? typed.value : null;
+    browse().replaceWith(d.adoptNode(next));
+    if (push && now !== null && d.activeElement !== typed) { const field = browse().querySelector("input[type=search]"); if (field && new URL(address).searchParams.get("q") !== null) field.value = now; }
+    back();
+    languages(page);
+    pages = 0;
+    if (push) history.pushState({ ...history.state, cs: { pages: 0, y: scrollY } }, "", address.split("#")[0]);
+    return true;
+  }
+  async function more(link) {
+    const page = await load(link.href);
+    const next = page?.querySelector("#browse");
+    if (!next) return;
+    const cards = [...next.querySelectorAll(".cs-design")];
+    root.querySelector(".cs-designs").append(...cards);
+    root.querySelector("#browse .td-page").replaceWith(next.querySelector(".td-page"));
+    root.querySelector(".cs-found").textContent = next.querySelector(".cs-found").textContent;
+    pages++;
+    keep({ cs: { pages, y: scrollY } });
+    return cards;
+  }
+  const read = form => {
+    const query = new URLSearchParams([...new FormData(form)].filter(([, value]) => value !== ""));
+    return form.action.split("#")[0] + "?" + query;
+  };
+  root.addEventListener("click", event => {
+    const link = event.target.closest?.("#browse a[data-in], #browse .td-page a");
+    if (!link || !plain(event)) return;
+    event.preventDefault();
+    if (link.dataset.in === undefined) { if (!request) more(link).then(cards => cards?.[0]?.focus({ preventScroll: true })); return; }
+    show(link.href, true);
+  });
+  root.addEventListener("change", event => { if (event.target.matches(".cs-form select")) show(read(event.target.form), true); });
+  root.addEventListener("submit", event => { if (event.target.matches(".cs-form")) { event.preventDefault(); clearTimeout(wait); show(read(event.target), true); } });
+  let wait = 0;
+  root.addEventListener("input", event => {
+    if (!event.target.matches(".cs-form input[type=search]")) return;
+    clearTimeout(wait);
+    const field = event.target;
+    // Typing rewrites one entry of the history, so that Back leaves the search in one step.
+    wait = setTimeout(async () => { const address = read(field.form); if (await show(address, false)) history.replaceState({ ...history.state, cs: { pages: 0, y: scrollY } }, "", address); }, 320);
+  });
+
+  // ---- Back: the view, the pages added and the place
+  async function restore() {
+    const kept = history.state?.cs;
+    for (let i = 0; i < Math.min(kept?.pages || 0, 8); i++) {
+      const link = root.querySelector("#browse .td-page a");
+      if (!link || !(await more(link))) break;
+    }
+    if (kept) scrollTo({ top: kept.y, behavior: "instant" });
+  }
+  addEventListener("popstate", async () => { const kept = history.state; if (await show(location.href, false)) { try { history.replaceState(kept, ""); } catch { /* as above */ } restore(); } });
+  let quiet = 0;
+  addEventListener("scroll", () => { clearTimeout(quiet); quiet = setTimeout(() => keep({ cs: { pages, y: Math.round(scrollY) } }), 160); }, { passive: true });
+  if (performance.getEntriesByType("navigation")[0]?.type !== "navigate" && history.state?.cs?.pages) restore();
 })();

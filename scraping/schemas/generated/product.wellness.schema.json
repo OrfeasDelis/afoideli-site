@@ -30,7 +30,20 @@
       "const": "wellness"
     },
     "sub": {
-      "type": "null"
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "hammams",
+            "saunas",
+            "outdoor-spa",
+            "hydromassage-bathtubs"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "brand": {
       "type": "string",

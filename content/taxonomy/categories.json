@@ -271,8 +271,8 @@
   {
     "id": "enclosures",
     "label": {
-      "el": "Καμπίνες",
-      "en": "Shower enclosures"
+      "el": "Καμπίνες & πάνελ ντους",
+      "en": "Shower panels & enclosures"
     },
     "subs": []
   },
@@ -282,7 +282,36 @@
       "el": "Wellness",
       "en": "Wellness"
     },
-    "subs": []
+    "subs": [
+      {
+        "id": "hammams",
+        "label": {
+          "el": "Χαμάμ",
+          "en": "Hammams"
+        }
+      },
+      {
+        "id": "saunas",
+        "label": {
+          "el": "Σάουνες",
+          "en": "Saunas"
+        }
+      },
+      {
+        "id": "outdoor-spa",
+        "label": {
+          "el": "Σπα εξωτερικού χώρου",
+          "en": "Outdoor Spa"
+        }
+      },
+      {
+        "id": "hydromassage-bathtubs",
+        "label": {
+          "el": "Μπανιέρες υδρομασάζ",
+          "en": "Hydromassage bathtubs"
+        }
+      }
+    ]
   },
   {
     "id": "radiators",
@@ -319,8 +348,8 @@
   {
     "id": "accessories",
     "label": {
-      "el": "Αξεσουάρ",
-      "en": "Accessories"
+      "el": "Αξεσουάρ μπάνιου",
+      "en": "Bathroom accessories"
     },
     "subs": []
   },
@@ -353,8 +382,8 @@
   {
     "id": "wall-panels",
     "label": {
-      "el": "Πάνελ τοίχου",
-      "en": "Wall panels"
+      "el": "Ξύλινα πάνελ τοίχου",
+      "en": "Wooden wall panels"
     },
     "proposed": true,
     "subs": []

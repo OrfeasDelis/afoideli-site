@@ -10,6 +10,9 @@ const between = (html, start, end) => {
   const to = from < 0 ? -1 : html.indexOf(end, from);
   return from < 0 || to < 0 ? "" : html.slice(from, to + end.length);
 };
+// The menu's fourteen, written here and never read from what the site rendered (D-223): its parts by place, in their order.
+const MENU = ["tiles", "natural-materials", "parquet", "wall-panels", "sanitary", "taps", "furniture", "mirrors", "enclosures", "accessories", "radiators", "wellness", "kitchens", "shading"];
+const USES = ["hammams", "saunas", "outdoor-spa", "hydromassage-bathtubs"];
 const footerLabels = (html) => [...between(between(html, '<footer class="footer">', "</footer>"), '<p class="kicker">', "</div>").matchAll(/<a href="[^"]*">([^<]*)</g)].map((match) => decode(match[1]));
 
 export default async function frame({ check, wp, importAll, read, write, get, base, dir }) {
@@ -32,6 +35,8 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
     ["WordPress's own page", "/zz-test-frame-selida/", "/en/zz-test-frame-page/"],
     ["a family's page", "/categories/tiles/", "/en/categories/tiles/"],
     ["the home", "/", "/en/"],
+    ["a collection's page", "/collections/euval-matheria/", "/en/collections/euval-matheria/"],
+    ["a product's page", "/products/4design-arch-s6p10-sp/", "/en/products/4design-arch-s6p10-sp/"],
   ];
   for (const [what, el, en] of pages) {
     for (const [lang, address] of [["el", el], ["en", en]]) {
@@ -47,9 +52,11 @@ export default async function frame({ check, wp, importAll, read, write, get, ba
       check(`${address}: the v2 header: Menu and Search, the wordmark, Showrooms, the saved list, the other language`, /id="menu-toggle"[^>]*aria-controls="menu-panel"/.test(header) && /class="hbtn hbtn--search"/.test(header) && /class="hbtn fh-saved"/.test(header) && /class="fh-link" href="[^"]*\/showrooms\/?"/.test(header) && new RegExp(`class="fh-lang" lang="${lang === "en" ? "el" : "en"}"`).test(header) && !header.includes("%%"));
       check(`${address}: the logo of its language`, lang === "en" ? /logo--latin/.test(header) && /afoideli-logo-en-(ink|paper)/.test(header) : /floor-bath\/logo-(black|white)\.png/.test(header));
       const dialog = between(html, '<dialog id="menu-panel"', "</dialog>");
-      const placed = navigation.frame.menu.groups.flatMap((group) => group.categories).filter((id) => taxonomy.some((c) => c.id === id));
-      const rows = [...dialog.matchAll(/<div class="fm-row"><a class="fm-cat" href="[^"]*\/categories\/([a-z-]+)\/?">/g)].map((match) => match[1]);
-      check(`${address}: the menu is a dialog in the first HTML, its categories in the order of its three parts (D-211)`, dialog !== "" && JSON.stringify(rows) === JSON.stringify(placed.filter((id) => rows.includes(id))) && rows.length > 0, rows.join(","));
+      const rows = [...dialog.matchAll(/<div class="fm-row"><a class="fm-cat" href="([^"]*)"/g)].map((match) => new URL(match[1]).pathname.replace(/\/$/, ""));
+      const prefix = lang === "en" ? "/en" : "";
+      check(`${address}: the menu is a dialog in the first HTML, its fourteen categories once each at their own address, in the order of its three parts (D-211, D-223)`, dialog !== "" && JSON.stringify(rows) === JSON.stringify(MENU.map((id) => `${prefix}/categories/${id}`)), rows.join(","));
+      const uses = [...dialog.matchAll(/<li><a href="([^"]*\/categories\/wellness\/[^"]*)"/g)].map((match) => new URL(match[1]).pathname.replace(/\/$/, ""));
+      check(`${address}: wellness's four uses are under it`, JSON.stringify(uses) === JSON.stringify(USES.map((id) => `${prefix}/categories/wellness/${id}`)), uses.join(","));
       const named = [...dialog.matchAll(/\/categories\/([a-z-]+)\/?"|category=([a-z-]+)#enquiry/g)].map((match) => match[1] ?? match[2]);
       check(`${address}: the menu reaches every category, by its page or its enquiry`, order.every((id) => named.includes(id)), order.filter((id) => !named.includes(id)).join(","));
       check(`${address}: the menu's parts are headed as navigation.json names them, with no tab`, navigation.frame.menu.groups.every((group) => dialog.includes(group.label[lang])) && !/role="tab"/.test(dialog));

@@ -1,5 +1,9 @@
 # Page specification: the home page
 
+
+**D-223, over what follows:** the product families are the fourteen primary categories, always all of them, three to a row with the last two in the
+middle, two to a row on a phone. «More categories» shows only for a category without a card, which today is none.
+
 ## v2 (D-136)
 
 Built from the merged design of #76; where this section and an older one below differ, this one holds. The

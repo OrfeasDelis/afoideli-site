@@ -97,6 +97,16 @@
 .hv-family .fx-icon { width: 25px; height: 25px; }
 .hv-family:is(:hover, :focus-visible) h3 span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .hv-family:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* A category without a photograph is its name on warm paper; one that is on request says so under its name (D-223). */
+.hv-family--plain { color: var(--ink); background: var(--paper-deep, #e4ded4); }
+.hv-family--plain::after { content: none; }
+.hv-family h3 small { display: block; margin-top: 6px; font-size: 14px; letter-spacing: 0; }
+/* Fourteen in threes leave two: they stand in the middle at the same width. */
+@media (min-width: 761px) {
+  .hv-gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .hv-family { grid-column: span 2; }
+  .hv-family:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .hv-family__img { transition: transform .75s var(--fx-ease); }
   .hv-family .fx-icon { transition: transform .35s var(--fx-ease); }
@@ -193,7 +203,7 @@
   .ad-page .hv-top h2 { font-size: clamp(1.95rem, 7.9vw, 2.95rem); }
   .hv-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .hv-family { aspect-ratio: 4 / 5; }
-  .ad-page .hv-family h3 { padding: 14px 11px; font-size: clamp(1.04rem, 4.6vw, 1.6rem); }
+  .ad-page .hv-family h3 { padding: 14px 11px; font-size: clamp(1.04rem, 4.6vw, 1.6rem); overflow-wrap: anywhere; hyphens: auto; }
   .hv-family .fx-icon { display: none; }
   .hv-family::after { background: linear-gradient(0deg, #19130fcd, transparent 60%); }
   .hv-more ul { grid-template-columns: 1fr; }
