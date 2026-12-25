@@ -12,13 +12,15 @@ still bind were carried into `docs/rules/standing-decisions.md`.
 ## D-225 · 2026-12-25 · The pictures and the collected files are kept on the owner's computer, for any server he chooses
 
 **Decided by the owner.** During the build of D-224: "Either way you need to store pics and other data locally in my pc, so i can upload it
-in whatever server i choose (cloudfare in this case currently)".
+in whatever server i choose (cloudfare in this case currently)". And, the same evening: "I meant cloudways sorry".
 
 1. A collection's originals (`scraping/<BRAND>/<COLLECTION>/images`, `documents`, and `scraping/<BRAND>/raw`), its web pictures (`public/media`) and their
    smaller sizes (`public/media-widths`) are put in his checkout on his computer before its pull request is called ready. None of them is in Git.
 2. He uploads them. A session does not choose the store for him.
-3. **Not decided here:** moving the site to Cloudflare. What reads the pictures is unchanged: the store of `mediaBase` (D-026, D-121) or the site's own
-   server (D-220). Changing it is a folder copy and one setting, when he names the address.
+3. **The server is Cloudways**, the staging site of D-220. Nothing changes in how the pages ask for pictures: until that server holds `media/` and
+   its `wp-config.php` says `AFD_MEDIA_LOCAL`, they read the store of `mediaBase` (D-026, D-121), and the move of D-220 copies from there.
+4. The 46 pictures of D-224's four collections and their 184 smaller sizes were put in that store on 25 December 2026 through its own page in his browser, at his
+   request, and compared byte for byte.
 
 ## D-224 · 2026-12-25 · Terrazzo: the range by collection, two mixes from any collection, and samples of what is on the screen
 

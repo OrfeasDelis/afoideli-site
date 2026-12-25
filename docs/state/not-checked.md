@@ -140,5 +140,5 @@ the site (no record has one), Polylang Pro. A visitor who attached a special pie
 
 ## Terrazzo (D-224)
 
-Safari, Firefox, a real phone, a screen reader, Polylang Pro, the production stage with approved records, the pictures from the live store (46 new ones wait for
-the upload), an automated accessibility scan, a child page with more than 96 colours.
+Safari, Firefox, a real phone, a screen reader, Polylang Pro, the production stage with approved records, the pictures
+on a real page from the live store, an automated accessibility scan, a child page with more than 96 colours.
