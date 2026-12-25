@@ -1,7 +1,7 @@
 <?php
 /**
  * The tile collection's page: one picker (D-221; docs/design/pages/TILE_COLLECTION.md, "Tiles: one picker"). Drawn for
- * every collection of the categories AFOIDELI_TC_PICKED names: tiles and, since D-226, natural materials, whose colour is a choice by itself. The
+ * every collection of the categories AFOIDELI_TC_PICKED names: tiles and, since D-226, natural materials, whose colour is a choice by itself, and, since D-227, parquet, whose colour has a strip of grain and a room. The
  * other categories keep the page of inc/tile-collection.php.
  *
  * This file turns the collection's record and its decors' records into choices: tiles, decors and special pieces, each a
@@ -40,9 +40,10 @@ afoideli_family_register( AFOIDELI_PICKER_FAMILY, array( 'keep' => '#range' ) );
  *
  * @param string $lang  "el" or "en".
  * @param bool   $mixes Whether the page is a natural material's (D-226): a colour, not a tile, and two papers.
+ * @param bool   $wood  Whether it is a floor's (D-227): each colour as its grain and in its room, a pattern and a grade.
  * @return array<string, string>
  */
-function afoideli_picker_labels( $lang, $mixes = false ) {
+function afoideli_picker_labels( $lang, $mixes = false, $wood = false ) {
 	$el = array(
 		'choices'     => 'Επιλογές της συλλογής',
 		'kind'        => 'Είδος',
@@ -143,7 +144,141 @@ function afoideli_picker_labels( $lang, $mixes = false ) {
 		$el = array_merge( $el, array( 'mode_tile' => 'Χρώμα', 'files' => 'Τεχνικά έγγραφα', 'ask_files' => 'Ζητήστε τεχνικό φυλλάδιο ή προδιαγραφή' ) );
 		$en = array_merge( $en, array( 'mode_tile' => 'Colour', 'files' => 'Technical documents', 'ask_files' => 'Request a data sheet or the specification' ) );
 	}
+	if ( $wood ) {
+		$el = array_merge(
+			$el,
+			array(
+				'mode_tile'  => 'Χρώματα',
+				'mode_room'  => 'Χώροι',
+				'rooms'      => 'Χώροι',
+				'all_images' => 'Όλοι οι χώροι (%d)',
+				'dimensions' => 'Διαστάσεις και διαλογή',
+				'files'      => 'Τεχνικά στοιχεία και έγγραφα',
+				'adjusted'   => 'Η προηγούμενη επιλογή δεν διατίθεται σε αυτόν τον συνδυασμό. Η επιλογή ενημερώθηκε.',
+				'request'    => 'Αίτημα',
+				'choose'     => 'Επιλογή χρώματος',
+			)
+		);
+		$en = array_merge(
+			$en,
+			array(
+				'mode_tile'  => 'Colours',
+				'mode_room'  => 'Settings',
+				'rooms'      => 'Settings',
+				'all_images' => 'All settings (%d)',
+				'dimensions' => 'Size and grade',
+				'files'      => 'Technical details and documents',
+				'adjusted'   => 'The previous combination is unavailable. The selection has been updated.',
+				'request'    => 'Request',
+				'choose'     => 'Select colour',
+			)
+		);
+	}
 	return 'en' === $lang ? $en : $el;
+}
+
+// ------------------------------------------------------------------------------------------------- a floor's printed values (D-227)
+
+/**
+ * A floor's printed format, read: «DOGHE TOSCANE 190: πλάτος 190 mm. – μήκος 1.900 mm**» is the pattern Doghe Toscane 190,
+ * 190 × 1900 mm, with the maker's mark «**». A name's own list of widths («260 – 90 – 190») is its widths' and is left to them; a
+ * format of several widths or lengths names both lists. Text that is not such a format stays as it is printed.
+ *
+ * @param string $format A printed format.
+ * @param string $lang   "el" or "en".
+ * @return array The shape of afoideli_picker_size(), with the mark in the last place.
+ */
+function afoideli_picker_floor( $format, $lang ) {
+	$none = array( 'w' => 0.0, 'h' => 0.0, 'shape' => '', 'kind' => '', 'mark' => '' );
+	if ( ! preg_match( '/^([^:]{2,40}):\s*(?:πλάτος|width)\s+(.+?)\s[–-]\s+(?:μήκος|length)\s+(.+)$/u', $format, $match ) ) {
+		return array( 'key' => afoideli_family_key( $format ), 'label' => $format, 'full' => $format ) + $none;
+	}
+	$name  = trim( (string) preg_replace( '/\s+[0-9]+(?:\s*[–-]\s*[0-9]+)+$/u', '', $match[1] ) );
+	$sides = array_map(
+		static function ( $text ) {
+			preg_match_all( '/[0-9]+/', str_replace( '.', '', (string) preg_replace( '/\.(?=\s|\*|$)/u', '', $text ) ), $found );
+			return $found[0];
+		},
+		array( $match[2], $match[3] )
+	);
+	$unit = "\u{00A0}mm";
+	return array(
+		'key'   => afoideli_family_key( $match[1] ),
+		'label' => mb_convert_case( mb_strtolower( $name, 'UTF-8' ), MB_CASE_TITLE, 'UTF-8' ),
+		'full'  => 1 === count( $sides[0] ) && 1 === count( $sides[1] )
+			? $sides[0][0] . ' × ' . $sides[1][0] . $unit
+			: ( 'en' === $lang ? 'Widths ' : 'Πλάτη ' ) . implode( ', ', $sides[0] ) . $unit . ' · ' . ( 'en' === $lang ? 'Lengths ' : 'Μήκη ' ) . implode( ', ', $sides[1] ) . $unit,
+		'mark'  => preg_match( '/\*\*/', $match[3] ) ? '**' : '',
+	) + $none;
+}
+
+/**
+ * A floor's printed thickness, read: «mm. 15 (nobile 4 mm.)*» is 15 mm, of which 4 the top layer of the named wood.
+ *
+ * @param mixed $raw As the record holds it.
+ * @return array{0: string, 1: string}|null The whole and the top layer, or null where it says neither.
+ */
+function afoideli_picker_floor_thickness( $raw ) {
+	return is_string( $raw ) && preg_match( '/^mm\.?\s*([0-9.,]+)\s*\(nobile\s+([0-9.,]+)\s*mm/u', $raw, $match ) ? array( $match[1] . "\u{00A0}mm", $match[2] . "\u{00A0}mm" ) : null;
+}
+
+/**
+ * What the fold of a floor's technical details says: its thickness with the maker's tolerance, then the record's own facts.
+ *
+ * @param array  $model  afoideli_tc_model().
+ * @param string $lang   "el" or "en".
+ * @return string[]
+ */
+function afoideli_picker_floor_facts( $model, $lang ) {
+	$lines = array();
+	foreach ( (array) ( $model['record']['thickness'] ?? array() ) as $raw ) {
+		$read = afoideli_picker_floor_thickness( $raw );
+		if ( null !== $read ) {
+			$lines[] = 'en' === $lang ? "Total thickness {$read[0]}, with a top layer of {$read[1]}" : "Συνολικό πάχος {$read[0]}, με ευγενή στρώση {$read[1]}";
+		}
+	}
+	foreach ( null !== $model['range'] ? $model['range']['legend'] : array() as $entry ) {
+		if ( '*' === $entry['badge'] ) {
+			$lines[] = $entry['meaning'];
+		}
+	}
+	return array_merge( $lines, $model['notes'] );
+}
+
+/**
+ * A floor's rooms (D-227): the photographs of its colours in the palette's order, each named by its colour and linked to it. A
+ * photograph that is no colour's own comes after them.
+ *
+ * @param array $gallery afoideli_tc_gallery().
+ * @param array $record  The collection's record.
+ * @param array $colours afoideli_tc_range()['colours'].
+ * @return array
+ */
+function afoideli_picker_floor_rooms( $gallery, $record, $colours ) {
+	$own = array();
+	foreach ( (array) ( $record['colours'] ?? array() ) as $colour ) {
+		if ( is_string( $colour['setting']['src'] ?? null ) && isset( $colours[ $colour['id'] ] ) ) {
+			$own[ $colour['setting']['src'] ] = array( (string) $colour['id'], $colour['setting'] );
+		}
+	}
+	$rooms = array();
+	$rest  = array();
+	foreach ( $gallery as $photo ) {
+		$photo['colour'] = $own[ $photo['src'] ][0] ?? '';
+		$photo['rows']   = array();
+		if ( '' === $photo['colour'] ) {
+			$rest[] = $photo;
+			continue;
+		}
+		$photo['caption']           = '';
+		$photo['rows'][]            = array(
+			'text' => $colours[ $photo['colour'] ]['name'],
+			'code' => '',
+			'col'  => $photo['colour'],
+		);
+		$rooms[ $photo['colour'] ] = $photo;
+	}
+	return array_merge( array_values( array_filter( array_map( static fn( $id ) => $rooms[ $id ] ?? null, array_keys( $colours ) ) ) ), $rest );
 }
 
 // ------------------------------------------------------------------------------------------------- printed values
@@ -589,7 +724,8 @@ function afoideli_picker_articles( $range, $record, $lang ) {
 			foreach ( $body['rows'] as $row ) {
 				$bare = array() === array_filter( $row['cells'], static fn( $code ) => null !== $code );
 				$raw  = $record['formats'][ $body['id'] ][ $row['index'] ] ?? array();
-				$size = afoideli_picker_size( $row['format'], $lang, (string) ( $raw['shape'] ?? '' ) );
+				$size = $range['strip'] ? afoideli_picker_floor( $row['format'], $lang ) : afoideli_picker_size( $row['format'], $lang, (string) ( $raw['shape'] ?? '' ) );
+				$deep = $range['strip'] ? afoideli_picker_floor_thickness( $row['raw'] ) : null;
 				foreach ( $row['cells'] as $colour => $code ) {
 					if ( null === $code && ! $bare ) {
 						continue;
@@ -601,7 +737,7 @@ function afoideli_picker_articles( $range, $record, $lang ) {
 						'finish'    => $body['name'],
 						'size'      => $size,
 						'printed'   => $row['format'],
-						'thickness' => $row['thickness'],
+						'thickness' => null !== $deep ? $deep[0] : $row['thickness'],
 						'note'      => implode( ' · ', array_filter( array( $row['label'], $row['note'] ), 'strlen' ) ),
 						'query'     => null !== $code ? 'cod=' . rawurlencode( $code ) : http_build_query(
 							array(
@@ -636,6 +772,17 @@ function afoideli_picker_papers( $record, $lang ) {
 		return array(
 			'files' => array(),
 			'asks'  => afoideli_picker_mix_papers( $record, $lang ),
+		);
+	}
+	// A floor's papers are the record's own, each asked for by its name (D-227).
+	if ( 'parquet' === ( $record['category'] ?? null ) ) {
+		$asks = array();
+		foreach ( array_filter( (array) ( $record['downloads'] ?? array() ), 'is_array' ) as $file ) {
+			$asks[ afoideli_family_file_key( $file ) ] = afoideli_family_text( $file['label'] ?? '', $lang );
+		}
+		return array(
+			'files' => array(),
+			'asks'  => $asks,
 		);
 	}
 	$at    = 'en' === $lang ? 1 : 0;
@@ -708,11 +855,11 @@ function afoideli_picker_mix_papers( $record, $lang ) {
 /**
  * The choice an address names besides `col`, `sur` and `cod`: a decor without a code, by its record and its finish.
  *
- * @return array{dec: string, fin: string, siz: string}
+ * @return array{dec: string, fin: string, siz: string, mode: string} `mode=settings`: a floor's colour in its room (D-227).
  */
 function afoideli_picker_query() {
 	$query = array();
-	foreach ( array( 'dec', 'fin', 'siz' ) as $name ) {
+	foreach ( array( 'dec', 'fin', 'siz', 'mode' ) as $name ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- compared with the record's values only, never printed.
 		$query[ $name ] = isset( $_GET[ $name ] ) && is_string( $_GET[ $name ] ) ? sanitize_text_field( wp_unslash( $_GET[ $name ] ) ) : '';
 	}
@@ -731,7 +878,8 @@ function afoideli_picker_model( $model, $asked ) {
 	$record = $model['record'];
 	$range  = $model['range'];
 	$mixes  = in_array( $record['category'], AFOIDELI_TC_BY_MIX, true );
-	$labels = array_merge( $model['labels'], afoideli_picker_labels( $lang, $mixes ) );
+	$wood   = null !== $range && $range['strip'];
+	$labels = array_merge( $model['labels'], afoideli_picker_labels( $lang, $mixes, $wood ) );
 	// A natural material's colour is asked for by its code too: «92.02 GV25».
 	foreach ( $mixes && null !== $range ? $range['colours'] : array() as $id => $one ) {
 		$range['colours'][ $id ]['alt'] = trim( $one['note'] . ' ' . $one['name'] );
@@ -817,7 +965,9 @@ function afoideli_picker_model( $model, $asked ) {
 	$base   = $article ?? ( null !== $first && 'tile' === $first[0] ? $articles[ $first[1] ] : null );
 	$colour = null === $range ? null : $range['colours'][ null !== $base ? $base['colour'] : (string) $range['chosen']['id'] ];
 
-	$rooms = afoideli_picker_rooms( $model['gallery'], $codes );
+	$rooms = $wood ? afoideli_picker_floor_rooms( $model['gallery'], $record, $range['colours'] ) : afoideli_picker_rooms( $model['gallery'], $codes );
+	// The room of the colour chosen, a floor's only one: another colour's is never shown for it.
+	$room = $wood ? array_search( $colour['id'], array_column( $rooms, 'colour' ), true ) : ( array() !== $rooms ? 0 : false );
 	// Its photograph's caption names the colour shown.
 	foreach ( $mixes ? $rooms : array() as $index => $photo ) {
 		if ( array() === $photo['rows'] && '' !== $photo['caption'] ) {
@@ -851,10 +1001,19 @@ function afoideli_picker_model( $model, $asked ) {
 	// An address that names a choice opens on its own picture; any other on the first room.
 	$mode = array() !== $rooms && ! ( ( $from || '' !== $asked['col'] && ! $bad ) || null !== $design ) ? 'room' : ( '' !== $tile['url'] || array() === $rooms ? 'item' : 'room' );
 
+	if ( $wood ) {
+		$named = ( $from || '' !== $asked['col'] ) && ! $bad;
+		$mode  = false !== $room && ( ! $named || 'settings' === $asked['mode'] ) ? 'room' : 'item';
+	}
+
 	// The designer has a line of its own under the name.
 	$design_line = '';
 	$facts       = array();
 	foreach ( $model['facts'] as $fact ) {
+		// A floor's thickness is told with its technical details.
+		if ( $wood && $fact['label'] === $labels['thickness'] ) {
+			continue;
+		}
 		if ( '' === $design_line && in_array( $fact['label'], array( 'Σχεδιαστής', 'Designer', 'Δημιουργός', 'Author' ), true ) ) {
 			$design_line = $fact['value'];
 		} else {
@@ -874,6 +1033,9 @@ function afoideli_picker_model( $model, $asked ) {
 			'labels'          => $labels,
 			'range'           => $range,
 			'mixes'           => $mixes,
+			'wood'            => $wood,
+			'told'            => $wood ? afoideli_picker_floor_facts( $model, $lang ) : array(),
+			'at'              => false !== $room ? $room : 0,
 			'articles'        => $articles,
 			'decors'          => $decors,
 			'pieces'          => $pieces,
@@ -893,7 +1055,7 @@ function afoideli_picker_model( $model, $asked ) {
 			'facts'           => $facts,
 			'intro'           => '' !== $intro ? $intro : $model['summary'],
 			'selection_query' => $query,
-			'opening'         => 'room' === $mode ? ( $rooms[0] ?? null ) : $tile,
+			'opening'         => 'room' === $mode ? ( $rooms[ (int) $room ] ?? null ) : $tile,
 			'islands'         => array( 'LiveEnquiryForm' => array( $model['band']['props'] ) ),
 		)
 	);

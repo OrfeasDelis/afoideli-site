@@ -10,6 +10,7 @@ const cards = (html) => [...html.matchAll(/<article class="td-card[^"]*" data-id
 const SURFACES = ["natural-materials", "parquet", "wall-panels"];
 const ids = (html, name) => [...html.matchAll(new RegExp(`<a class="${name}"[^>]*data-id="([^"]+)"`, "g"))].map((match) => match[1]);
 const NOISE = /<b>(?:Warning|Notice|Fatal error|Deprecated)<\/b>/;
+const PICKED = ["natural-materials", "parquet"]; // the collections on the tiles' picker (D-226, D-227)
 const CATEGORIES = ["natural-materials", "parquet", "shading", "accessories", "wall-panels", "radiators", "wellness", "mirrors", "kitchens"];
 
 export default async function catalogueCategory({ ROOT, check, read, write, get, wp, importAll, lastMetric, gzipSync, join, dir, unlinkSync }) {
@@ -125,8 +126,8 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
       const own = products.filter((entry) => entry.collection === record.id).length;
       const samples = record.category === "natural-materials" ? (record.colours || []).length : (record.colours || []).filter((colour) => colour.swatch).length;
       check(`${path}: the collection template, one h1, ${own} product(s), its colours, and collections to look at next`,
-        status === 200 && !NOISE.test(html) && (record.category === "natural-materials" ? /<main[^>]*class="[^"]*\bpk\b/ : /<main[^>]*class="[^"]*\btc\b/).test(html) && count(html, /<h1\b/g) === 1 &&
-        count(section(html, "products"), /<article /g) === own && count(html, record.category === "natural-materials" ? /class="pk-swatch"/g : /name="colour"/g) === (samples ? record.colours.length : 0) && count(html, /<section class="br"/g) === 1);
+        status === 200 && !NOISE.test(html) && (PICKED.includes(record.category) ? /<main[^>]*class="[^"]*\bpk\b/ : /<main[^>]*class="[^"]*\btc\b/).test(html) && count(html, /<h1\b/g) === 1 &&
+        count(section(html, "products"), /<article /g) === own && count(html, PICKED.includes(record.category) ? /class="pk-swatch"/g : /name="colour"/g) === (samples ? record.colours.length : 0) && count(html, /<section class="br"/g) === 1);
     }
     const metric = lastMetric(`/collections/${record.slug}/`);
     check(`/collections/${record.slug}/: ${metric?.record_queries} records read, ${metric?.queries} queries`, metric !== null && metric.queries <= types.collection.queries, JSON.stringify(metric));
@@ -142,8 +143,25 @@ export default async function catalogueCategory({ ROOT, check, read, write, get,
   const wood = read("collections/original-parquet-impregnati.json");
   const oak = (await get("/collections/original-parquet-impregnati/")).html;
   const codes = Object.values(wood.formats).flat().flatMap((row) => Object.values(row.codes || {}).filter(Boolean));
-  check(`every article code of the parquet is a radio of its range, once (${codes.length})`, codes.every((code) => oak.split(`name="article" value="${code}"`).length === 2));
-  check("its grades are the surfaces", wood.grades.every((grade) => oak.includes(`name="surface" value="${grade.id}"`)));
+  check(`every article code of the parquet is a link of its page, once (${codes.length})`, codes.length === 121 && codes.every((code) => oak.split(`data-code="${code}"`).length === 2));
+  check("its grades are its surfaces, its papers are asked for, its maker is its trail", wood.grades.every((grade) => oak.includes(`data-sur="${grade.id}"`)) && count(oak, /class="pk-askone"/g) === wood.downloads.length && /href="[^"]*\/categories\/parquet\/original-parquet\/?"/.test(oak));
+  const rooms = wood.colours.filter((colour) => colour.setting).length;
+  check(`it opens in the room of its first colour; its rooms are its colours' own (${rooms})`, /data-open="room"/.test(oak) && count(section(oak, "gallery"), /<figure>/g) === rooms);
+  check("a colour in the address opens on its grain, and in its room where asked", /data-open="item"/.test((await get("/collections/original-parquet-impregnati/?col=noce-miele")).html) && /data-open="room"/.test((await get("/collections/original-parquet-impregnati/?col=noce-miele&mode=settings")).html) && /data-open="item"/.test((await get("/collections/original-parquet-impregnati/?cod=nothing&col=cognac&mode=settings")).html) === !wood.colours[0].setting);
+
+  // ---------------------------------------------------------------------------------------- a maker's floors (D-227)
+  for (const root of ["", "/en"]) {
+    const path = `${root}/categories/parquet/original-parquet/`;
+    const { status, html } = await get(path);
+    const metric = lastMetric("/categories/parquet/original-parquet/");
+    check(`${path}: the maker's one collection, one h1, its own address and the other language's`, status === 200 && !NOISE.test(html) && count(html, /<h1\b/g) === 1 && /<h1>Original Parquet</.test(html) && count(html, /class="cm-one"/g) === 1 && /<link rel="canonical" href="[^"?]*\/categories\/parquet\/original-parquet\/"/.test(html) && count(html, /hreflang="(?:el|en)"/g) >= 2);
+    check(`${path}: no whole record is read, ${metric?.queries} queries`, metric !== null && metric.record_queries <= types.list.record_queries && metric.queries <= types.list.queries, JSON.stringify(metric));
+    const shades = (await get(`${path}?view=colours`)).html;
+    check(`${path}: every colour, to its grain`, wood.colours.every((colour) => shades.includes(`?col=${colour.id}#range`)));
+    const settled = (await get(`${path}?view=settings`)).html;
+    check(`${path}: every colour that has a room, to its room, and no other`, count(settled, /class="cs-shade"/g) === rooms && count(settled, /mode=settings#range/g) === rooms);
+  }
+  check("a maker without a floor has no page", (await get("/categories/parquet/euval/")).status === 404 && (await get("/categories/parquet/original-parquet/page/2/")).status === 404);
 
   // ---------------------------------------------------------------------------------------- a product leads on
   const rail = (await get("/products/tubes-terre-electric-h140/")).html;

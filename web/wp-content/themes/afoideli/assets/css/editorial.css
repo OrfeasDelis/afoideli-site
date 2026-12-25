@@ -487,10 +487,6 @@
 .tc .tc-notes + * { border-top: 0; }
 .tc .tc-about { margin: var(--space-4) 0 0; min-height: 1.5em; font-size: 15px; line-height: 1.5; color: var(--color-text-secondary); }
 
-/* A plank's sample is one long strip of grain: it is laid whole, course under course, never a corner of it enlarged. */
-.ad-page .tc-range[data-strip] .specimen { background: var(--strip) 0 0 / 100% auto repeat-y; }
-.ad-page .tc-range[data-strip] .tc-sample { background: none; }
-.ad-page .tc-range[data-strip] .tc-sample img { opacity: 0; }
 
 /* Finishes the maker only names. */
 .tc .tc-namelist { list-style: none; margin: 0; padding: var(--space-4) 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px var(--space-6); font-size: 15px; line-height: 1.5; }

@@ -270,6 +270,21 @@
 .cm-materials .cu-card { min-height: clamp(300px, 88vw, 460px); }
 .cs .cm-materials .cu-card h2 { font-size: clamp(2.6rem, 6.35vw, 8.5rem); font-weight: 300; line-height: 1.04; letter-spacing: -.055em; }
 .cm-collections { padding-top: var(--cm-block); }
+/* A maker's one collection, whole width; parquet's colours as whole strips, its rooms as photographs (D-227). */
+.td-in .cm-one { display: grid; gap: 20px var(--grid-gap); padding-top: var(--cm-block); color: var(--ink); text-decoration: none; }
+.cm-one-photo { display: block; aspect-ratio: 5 / 4; overflow: hidden; background: var(--img-contain-bg); }
+.cm-one-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 69%; }
+.cm-one-words { display: block; min-width: 0; }
+.cm-one-name { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: clamp(2.15rem, 4.2vw, 5rem); line-height: 1.1; letter-spacing: -.045em; }
+.cs .cm-one .ad-icon { flex: none; width: .68em; height: .68em; }
+.cm-one small { display: block; margin-top: 6px; font-size: var(--cm-copy); color: var(--color-text-secondary); }
+.cm-one-told { display: block; max-width: 48ch; margin-top: 12px; font-size: var(--cm-copy); line-height: 1.6; }
+.cm-one-strip { display: flex; gap: 4px; height: 24px; margin-top: 16px; }
+.cm-one-strip img { display: block; width: 44px; height: 100%; object-fit: cover; }
+#main .cm-shades--strips { grid-template-columns: minmax(0, 1fr); }
+#main .cm-shades--strips .cs-sample { aspect-ratio: 1000 / 227; }
+#main .cm-shades--rooms .cs-sample { aspect-ratio: 4 / 5; }
+.cs--parquet .cm-shades--rooms .cs-sample img { object-fit: cover; object-position: center; }
 .cs .cm-shades .ad-icon { width: 1em; height: 1em; }
 .cs .cm:has(.cm-materials) ~ .td-trail { margin-top: clamp(24px, 2.4vw, 48px); }
 .cs .cm-none { display: grid; place-items: center; grid-template-columns: minmax(0, 1fr); background: radial-gradient(var(--color-border-subtle) 1px, transparent 1px) 0 0 / 8px 8px; }
@@ -354,6 +369,12 @@ html:has(.cm-panel[open]) { overflow: hidden; }
   .cm-shades { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .cs .cm-shades .cs-name { flex-wrap: nowrap; }
   .cs .cm-shades small { order: 0; flex-basis: auto; }
+}
+@media (min-width: 761px) {
+  .td-in .cm-one { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 4vw, 80px); }
+  .cm-one-strip { height: 44px; margin-top: 20px; }
+  #main .cm-shades--strips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main .cm-shades--rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (hover: hover) {
   .cm-shades .cs-shade:hover b { text-decoration: underline; text-underline-offset: .24em; text-decoration-thickness: 1px; }

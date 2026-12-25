@@ -39,6 +39,8 @@
   const parse = (text, none) => { try { return JSON.parse(text); } catch { return none; } };
 
   const { name, brand, collection } = root.dataset;
+  // A floor (D-227): a colour is its strip of grain or its own room; pattern and grade are chosen under it.
+  const wood = root.dataset.wood !== undefined;
   const path = root.dataset.path;
   const title = join(brand, name);
   const stage = one(".pk-stage");
@@ -68,7 +70,7 @@
     return {
       group: "tile", node, index, code: node.dataset.code, colour: colours.find((c) => c.id === node.closest("ul").dataset.col), surface: node.dataset.sur,
       finish: cells[0], thickness: cells[1], full: plain(one("b", node)), kind: plain(one("i", node)), note: plain(one("em", node)),
-      key: node.dataset.key, w: Number(node.dataset.w) || 0, h: Number(node.dataset.h) || 0, shape: node.dataset.shape || "", own: node.getAttribute("href").slice(1),
+      key: node.dataset.key, w: Number(node.dataset.w) || 0, h: Number(node.dataset.h) || 0, shape: node.dataset.shape || "", name: node.dataset.name || "", mark: node.dataset.mark || "", own: node.getAttribute("href").slice(1),
     };
   });
   const designs = all(".pk-piece").map((node) => {
@@ -87,7 +89,7 @@
     const img = one("img", shot);
     return {
       shot, src: shot.href, set: img.getAttribute("srcset") || "", alt: img.alt, position: img.style.objectPosition, pdf: Number(shot.dataset.pdf) || 0,
-      credit: shot.dataset.credit || "", place: shot.dataset.place || "", shown: all(".pk-shown > *", shot.parentElement), codes: all("[data-code]", shot.parentElement).map((a) => a.dataset.code),
+      credit: shot.dataset.credit || "", place: shot.dataset.place || "", shown: all(".pk-shown > *", shot.parentElement), colour: one(".pk-shown [data-col]", shot.parentElement)?.dataset.col, codes: all("[data-code]", shot.parentElement).map((a) => a.dataset.code),
     };
   });
   const find = (code) => (code ? tiles.find((t) => t.code === code) || parts.find((p) => p.code === code) : null) || null;
@@ -99,7 +101,7 @@
   // ---- The selection: one object. `item` is a tile's article or a design's choice; `colour` stands alone only where the
   // maker prints no article for it.
 
-  const state = { group: root.dataset.group, item: null, colour: null, mode: root.dataset.open, slide: 0 };
+  const state = { group: root.dataset.group, item: null, colour: null, mode: root.dataset.open, wish: root.dataset.open, slide: 0 };
   const last = { tile: null, mode: "room", slide: 0, group: new Map(), design: new Map() };
 
   /** A tile's address names its colour, surface and code (D-036); any other choice is its link's. */
@@ -126,10 +128,11 @@
     if (!item || !item.design) return null;
     return item.design.laid.find((one_) => one_.finish && one_.finish === item.finish) || item.design.laid.find((one_) => !one_.finish) || null;
   };
-  /** The rooms a choice may stand in: all of them for a tile, for a part those that show its exact article. */
+  /** The rooms a choice may stand in: all of them for a tile, for a part those that show its exact article, for a floor its colour's. */
   const roomsNow = () => {
     const { item } = state;
     const every = rooms.map((_, index) => index);
+    if (wood) return every.filter((index) => state.colour && rooms[index].colour === state.colour.id);
     return item && item.group !== "tile" ? every.filter((index) => item.code && rooms[index].codes.includes(item.code)) : every;
   };
 
@@ -178,6 +181,7 @@
   let drawing = 0;
   const look = () => {
     const { item, mode } = state;
+    if (wood) return mode === "item" ? "strip" : "";
     // A material without sizes is shown whole: its picture may be the piece itself.
     if (mode === "item" && state.group === "tile" && !tiles.length && root.dataset.mixes === undefined) return "packshot";
     if (mode !== "item" || !item || item.group === "tile") return "";
@@ -191,6 +195,7 @@
     const dress = () => {
       if (kind) stage.dataset.look = kind;
       else delete stage.dataset.look;
+      if (kind === "strip" && picture) stage.style.setProperty("--strip", "url(" + JSON.stringify(picture.src) + ")");
       if (wrap.localName === "a" && picture) wrap.href = picture.src;
     };
     if (!picture || wrap.localName !== "a") {
@@ -252,6 +257,10 @@
 
   function drawCaption() {
     const { item, mode, slide } = state;
+    if (wood) {
+      caption.replaceChildren(make("span", "", colours.indexOf(state.colour) + 1 + " / " + colours.length));
+      return;
+    }
     if (mode === "room") {
       const room = rooms[slide];
       const own = item && item.group !== "tile" ? room.shown.find((node) => node.dataset.code === item.code) : null;
@@ -291,7 +300,8 @@
     modes.item.hidden = !own;
     for (const [key, button] of Object.entries(modes)) button.setAttribute("aria-pressed", String(key === mode));
     one(".pk-mode", stage).hidden = [modes.room, modes.item, modes.laid].filter((button) => !button.hidden).length < 2;
-    one(".pk-turn", stage).hidden = mode !== "room" || spaces.length < 2;
+    one(".pk-turn", stage).hidden = wood ? colours.length < 2 : mode !== "room" || spaces.length < 2;
+    if (wood) for (const room of rooms) for (const node of room.shown) node.toggleAttribute("aria-current", room.colour === state.colour?.id);
     stage.dataset.shows = mode;
     stage.toggleAttribute("data-laid", Boolean(laid));
     drawCaption();
@@ -313,11 +323,40 @@
   let checkKinds = () => {};
   const kindOf = (tile) => join(tile.finish, tile.kind, tile.thickness);
   const mates = () => tiles.filter((t) => t.colour === state.colour);
+  /** A floor's patterns and grades: every one of the collection, those the chosen colour does not come in seen and not offered. */
+  function drawFloor(chosen) {
+    one(".pk-value", sizes).textContent = chosen.w || chosen.full.length > 24 ? chosen.name : chosen.full;
+    const own = mates();
+    const line = (target, on, ...inside) => {
+      const button = make("button", "pk-row");
+      button.type = "button";
+      button.append(...inside);
+      if (target) button.pick = target;
+      else button.setAttribute("aria-disabled", "true");
+      return [button, on];
+    };
+    const fill = (box, legend, rows, check) => {
+      box.replaceChildren(...rows.map(([button]) => button));
+      box.setAttribute("role", "radiogroup");
+      box.setAttribute("aria-label", legend);
+      check((rows.find(([, on]) => on) || [])[0]);
+    };
+    const patterns = tiles.filter((tile, at) => tiles.findIndex((other) => other.key === tile.key) === at);
+    fill(sizeList, words.size, patterns.map((tile) => {
+      const lot = own.filter((t) => t.key === tile.key);
+      return line(lot.length ? lot.find((t) => t.surface === chosen.surface) || lot[0] : null, tile.key === chosen.key, make("b", "", tile.name), make("small", "", tile.full + (tile.mark ? " " + tile.mark : "")));
+    }), checkSizes);
+    const grades = tiles.filter((tile, at) => tiles.findIndex((other) => other.surface === tile.surface) === at);
+    fill(sizeKinds, words.surface, grades.map((tile) => line(own.find((t) => t.key === chosen.key && t.surface === tile.surface), tile.surface === chosen.surface, make("span", "", tile.finish))), checkKinds);
+    sizeCode.textContent = chosen.code;
+    sizeCode.setAttribute("aria-label", words.code + " " + chosen.code);
+  }
   function drawSizes() {
     if (!sizes) return;
     const chosen = state.group === "tile" ? state.item : null;
     sizes.hidden = !chosen;
     if (!chosen) return;
+    if (wood) { drawFloor(chosen); return; }
     one(".pk-value", sizes).textContent = join(chosen.full, chosen.thickness);
     const by = new Map();
     for (const tile of mates()) by.set(tile.key, [...(by.get(tile.key) || []), tile]);
@@ -444,7 +483,7 @@
     }
   }
   function drawAddress() {
-    const query = queryOf();
+    const query = queryOf() + (wood && state.mode === "room" ? "&mode=settings" : "");
     history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
     current = location.search;
   }
@@ -508,11 +547,12 @@
     drawTile();
     if (note) {
       const moved = options.automatic && before && tile && (before.key !== tile.key || before.thickness !== tile.thickness || (before.surface !== tile.surface && !options.surface));
-      note.hidden = !moved;
-      note.textContent = moved ? say("changed", join(sizeOf(tile), tile.finish)) : "";
+      const other = wood && options.automatic && before && tile && ((before.key !== tile.key && !options.pattern) || before.surface !== tile.surface);
+      note.hidden = wood ? !other : !moved;
+      note.textContent = wood ? (other ? words.adjusted : "") : moved ? say("changed", join(sizeOf(tile), tile.finish)) : "";
     }
     const room = tile && tile.code ? rooms.findIndex((r) => r.codes.includes(tile.code)) : -1;
-    settle({ mode: "item", slide: room < 0 ? state.slide : room, ...options });
+    settle({ mode: wood ? state.wish : "item", slide: room < 0 ? state.slide : room, ...options });
   }
   function pickColour(colour) {
     if (!colour || colour.off) return;
@@ -640,16 +680,24 @@
   if (sizes) {
     checkSizes = group(sizeList, (node) => {
       const { key } = node.dataset;
-      pickTile(node.pick, { mode: "keep" });
-      one(`[data-key="${CSS.escape(key)}"]`, sizeList)?.focus({ preventScroll: true });
+      pickTile(node.pick, { mode: "keep", ...(wood ? { automatic: true, pattern: true } : {}) });
+      one(wood ? '[aria-checked="true"]' : `[data-key="${CSS.escape(key)}"]`, sizeList)?.focus({ preventScroll: true });
     });
     checkKinds = group(sizeKinds, (node) => {
       pickTile(node.pick, { mode: "keep" });
       one('[aria-checked="true"]', sizeKinds)?.focus({ preventScroll: true });
     });
     const foot = make("div", "pk-sizefoot");
-    foot.append(sizeKinds, sizeCode);
-    one(".pk-articles", sizes).before(sizeList, foot);
+    if (wood) {
+      const legend = one(".pk-legend", sizes);
+      sizeList.className = "pk-rows";
+      sizeKinds.className = "pk-rows pk-rows--grades";
+      foot.append(make("span", "", words.code), sizeCode);
+      one(".pk-articles", sizes).before(make("p", "pk-label", words.size), sizeList, ...(legend ? [legend] : []), make("p", "pk-label", words.surface), sizeKinds, foot);
+    } else {
+      foot.append(sizeKinds, sizeCode);
+      one(".pk-articles", sizes).before(sizeList, foot);
+    }
   }
 
   // A long palette: a name to look for.
@@ -677,6 +725,11 @@
   // ---- The photograph's controls.
 
   function step(by) {
+    // A floor's arrows change the colour, in its grain or in its room.
+    if (wood) {
+      const open = colours.filter((c) => !c.off);
+      return pickColour(open[(open.indexOf(state.colour) + by + open.length) % open.length]);
+    }
     const spaces = roomsNow();
     const { item, mode, slide } = state;
     if (item && item.group !== "tile" && !spaces.length) return laidNow() ? show(mode === "laid" ? "item" : "laid") : undefined;
@@ -700,7 +753,11 @@
       move(event.key === "ArrowLeft" ? -1 : 1);
     });
   }
-  for (const [mode, button] of Object.entries(modes)) button.addEventListener("click", () => show(mode));
+  for (const [mode, button] of Object.entries(modes)) button.addEventListener("click", () => {
+    state.wish = mode;
+    show(mode);
+    if (wood) { drawAddress(); drawLanguages(true); }
+  });
   for (const button of all("[data-step]", stage)) button.addEventListener("click", () => step(Number(button.dataset.step)));
   swipe(stage, step);
   one(".pk-ui", stage).hidden = false;
@@ -783,8 +840,17 @@
   }
   // A photograph's article is chosen in place, wherever its words stand: under the picture, in the gallery, in the view.
   page.addEventListener("click", (event) => {
-    const link = event.target instanceof Element ? event.target.closest(".pk-shown a[data-code], .pk-caption a[data-code], .pk-viewshown a[data-code]") : null;
+    const link = event.target instanceof Element ? event.target.closest(".pk-shown a[data-code], .pk-shown a[data-col], .pk-viewshown a[data-col], .pk-caption a[data-code], .pk-viewshown a[data-code]") : null;
     if (!link || modified(event)) return;
+    if (link.dataset.col) {
+      event.preventDefault();
+      if (viewer && viewer.open) { seen.back = null; viewer.close(); }
+      state.wish = "room";
+      pickColour(colours.find((c) => c.id === link.dataset.col));
+      root.scrollIntoView({ block: "start", behavior: glide() });
+      one('.pk-swatches [aria-checked="true"]')?.focus({ preventScroll: true });
+      return;
+    }
     const item = find(link.dataset.code);
     if (!item) return;
     event.preventDefault();
@@ -813,6 +879,13 @@
     const own = subject();
     const sampled = request.textContent === words.sample;
     if (toForm({ type: sampled ? "samples" : "info", ...(own ? { context: [own] } : { notes: [title] }) })) event.preventDefault();
+  });
+  // A floor's paper, asked for by its own line.
+  for (const link of all(".pk-askone")) link.addEventListener("click", (event) => {
+    if (modified(event)) return;
+    const own = subject();
+    const paper = { id: "choice:" + collection + "?doc=" + link.dataset.doc, label: join(title, plain(one("span", link))), href: path + "?doc=" + link.dataset.doc };
+    if (toForm({ type: "info", context: own ? [own, paper] : [paper] })) event.preventDefault();
   });
   const papers = one(".pk-papers");
   const askFiles = one(".pk-askfiles");
@@ -891,8 +964,8 @@
       last.mode = rooms.length ? "room" : "item";
       pickPart(part, { write: false, animated: false });
     } else {
-      const room = opening.tile ? rooms.findIndex((r) => r.codes.includes(opening.tile.code)) : 0;
-      settle({ mode: root.dataset.open, slide: Math.max(0, root.dataset.open === "item" ? room : 0), write: false, animated: false });
+      const room = wood ? rooms.findIndex((r) => r.colour === state.colour?.id) : opening.tile ? rooms.findIndex((r) => r.codes.includes(opening.tile.code)) : 0;
+      settle({ mode: root.dataset.open, slide: Math.max(0, wood || root.dataset.open === "item" ? room : 0), write: false, animated: false });
     }
   }
   const panel = new URLSearchParams(location.search).get("panel");
@@ -913,6 +986,7 @@
     if (location.search === current) return;
     current = location.search;
     const item = asked();
+    if (wood) state.wish = !item || new URLSearchParams(location.search).get("mode") === "settings" ? "room" : "item";
     if (item) pick(item, { write: false });
     else {
       const colour = colours.find((c) => c.id === new URLSearchParams(location.search).get("col"));

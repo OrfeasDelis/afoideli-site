@@ -164,6 +164,26 @@
 .pk .pk-compare { display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px; font-weight: 500; }
 .pk .pk-configure .pk-compare { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
 
+/* A floor (D-227): its strip of grain laid in whole courses, never a corner enlarged; the grain's words before the room's. */
+.pk .pk-stage[data-look="strip"] .pk-enlarge { background: var(--strip) 0 0 / 100% auto repeat-y; }
+.pk .pk-stage[data-look="strip"] .pk-img { height: auto; }
+.pk--wood .pk-mode [data-mode="item"] { order: -1; }
+.pk--wood .pk-rail :is([aria-current]) { font-weight: 600; text-decoration-thickness: 2px; }
+.pk .pk-label { margin-top: 6px; font-size: 14px; font-weight: 600; }
+.pk .pk-rows .pk-row { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 14px; width: 100%; min-height: 48px; padding: 8px 0 8px 28px; border-top: var(--pk-line); font-size: 14.5px; line-height: 1.4; text-align: left; }
+.pk .pk-rows .pk-row:first-child { border-top: 0; }
+.pk .pk-row b { font-weight: 500; }
+.pk .pk-row small { font-size: 13.5px; color: var(--pk-sub); }
+.pk .pk-row::before { content: ""; position: absolute; left: 1px; top: 50%; width: 15px; height: 15px; margin-top: -8px; border: 1px solid var(--pk-sub); border-radius: 50%; }
+.pk .pk-row[aria-checked="true"]::before { border: 5px solid var(--ink); }
+.pk .pk-row[aria-disabled] { color: var(--pk-sub); text-decoration: line-through; cursor: default; }
+.pk .pk-rows--grades { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.pk .pk-rows--grades .pk-row { width: auto; border-top: 0; }
+.pk .pk-legend { padding: 4px 0 12px; font-size: 13.5px; color: var(--pk-sub); }
+.pk ul.pk-told { padding: 0 0 12px 1.2em; list-style: disc; font-size: 14.5px; line-height: 1.6; color: var(--pk-sub); }
+.pk .pk-askone { justify-content: space-between; border-top: var(--pk-line); }
+.pk .pk-askone small { text-decoration: underline; text-underline-offset: .28em; }
+
 /* Decors and special pieces */
 .pk .pk-pieces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 8px; padding-bottom: 18px; }
 .pk .pk-pieces[data-kind="piece"] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -424,6 +444,11 @@
   .pk .pk-page { top: auto; }
   .pk .pk-viewfoot { flex-direction: column; align-items: flex-start; gap: 3px; max-height: 32dvh; overflow: auto; font-size: 14px; }
   .pk .pk-viewfoot > div { gap: 0 12px; }
+}
+@media (max-width: 760px) {
+  .pk--wood .pk-stage { height: clamp(238px, 33svh, 425px); }
+  .pk--wood .pk-actions { margin-top: 16px; }
+  .pk--wood .pk-fold > summary { min-height: 50px; }
 }
 @media (max-width: 370px) {
   .pk .pk-tabs { gap: 14px; font-size: 13.8px; }

@@ -55,6 +55,9 @@ const AFOIDELI_LCAT_BY_COLOUR = array( 'natural-materials', 'parquet' );
  */
 const AFOIDELI_LCAT_BY_MIX = array( 'natural-materials' );
 
+/** The categories whose families are their makers (D-227): the category shows its makers, `/categories/<category>/<maker>/` the collections. */
+const AFOIDELI_LCAT_BY_MAKER = array( 'parquet' );
+
 /** The most colours the card of such a collection holds: all of the longest range by far, bounded all the same. */
 const AFOIDELI_LCAT_MIXES = 96;
 
@@ -396,6 +399,22 @@ function afoideli_lcat_room( array $record, string $lang ): ?array {
 }
 
 /**
+ * The photograph of a floor in one colour (`colours[].setting`), where it is cleared and described; null for every other colour (D-227).
+ *
+ * @param array  $colour A colour of the record.
+ * @param string $lang   "el" or "en".
+ * @return array|null
+ */
+function afoideli_lcat_setting( array $colour, string $lang ): ?array {
+	$setting = $colour['setting'] ?? null;
+	if ( ! is_array( $setting ) || 'cleared' !== ( $setting['rights'] ?? '' ) ) {
+		return null;
+	}
+	$picture = afoideli_listing_picture( array( 'media' => array( 'card' => $setting ) ), $lang );
+	return '' !== $picture['src'] && '' !== trim( $picture['alt'] ) ? $picture : null;
+}
+
+/**
  * The kind a product is filtered by: its category's general kind, else its own type line. Null where neither says one.
  *
  * @param array  $record   A product.
@@ -491,7 +510,10 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 				'name'   => afoideli_listing_text( $colour['name'] ?? '', $lang ),
 				'note'   => afoideli_listing_text( $colour['note'] ?? '', $lang ),
 				'swatch' => $swatch,
-			) + ( in_array( $category, AFOIDELI_LCAT_BY_COLOUR, true ) ? array( 'desc' => afoideli_listing_text( $colour['desc'] ?? '', $lang ) ) : array() );
+			) + ( in_array( $category, AFOIDELI_LCAT_BY_COLOUR, true ) ? array(
+				'desc'    => afoideli_listing_text( $colour['desc'] ?? '', $lang ),
+				'setting' => afoideli_lcat_setting( $colour, $lang ),
+			) : array() );
 		}
 		$uses  = array_keys( ( $context['collections'][ $record['id'] ]['uses'][ $lang ] ?? array() ) + ( is_string( $record['sub'] ?? null ) && '' !== $record['sub'] ? array( $record['sub'] => true ) : array() ) );
 		$close = afoideli_listing_picture( $record, $lang );
@@ -502,7 +524,7 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 			$more['articles'] = afoideli_lcat_formats( $record, $colours, $lang );
 			$more['species']  = trim( (string) preg_replace( '/\s*\([^)]*\)/u', '', afoideli_listing_text( $species, $lang ) ) );
 		}
-		if ( $by_mix ) {
+		if ( in_array( $category, AFOIDELI_LCAT_BY_COLOUR, true ) ) {
 			$ids           = array_column( $colours, 'id' );
 			$cover         = array_values( array_intersect( is_array( $record['coverColours'] ?? null ) ? $record['coverColours'] : array(), $ids ) );
 			$more['cover'] = array_slice( array() !== $cover ? $cover : $ids, 0, 3 );
@@ -644,7 +666,7 @@ function afoideli_lcat_rank( array $members, string $lang ): array {
 return array(
 	'family'    => 'catalogue-category',
 	'category'  => 'all',
-	'version'   => 4,
+	'version'   => 5,
 	'page_type' => 'list',
 	'kinds'     => array(
 		'collection' => 'collection',

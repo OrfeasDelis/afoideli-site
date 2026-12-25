@@ -139,18 +139,52 @@ for (const width of [320, 360, 390, 768, 1440]) {
   await page.selectOption('[name="grade"]', "rustic-select"); await settled();
   check(at("parquet: its Rustic Select code"), (await page.textContent(".cs-palette")).includes("TR/RO/U/RX"));
   await page.click('.cs-shade[href*="TR%2FRO%2FU%2FRX"]'); await page.waitForURL(/cod=/);
-  const chosen = () => page.$eval('[name="article"]:checked', (input) => input.value);
+  const chosen = () => page.$eval(".pk-code", (el) => el.textContent.trim());
   check(at("parquet: the article opens chosen on its collection"), (await chosen()) === "TR/RO/U/RX");
-  await go("/en/collections/original-parquet-impregnati/?cod=DT%2FRO%2F2%2FSX#range");
-  await page.locator('[name="surface"][value="rustic-select"]').check({ force: true });
-  check(at("parquet: Noce Miele, Doghe Toscane 190, Rustic Select is DT/RO/2/RX"), (await chosen()) === "DT/RO/2/RX" && page.url().includes("DT%2FRO%2F2%2FRX"), page.url());
 
-  const grade = (id) => page.$eval(`[name="surface"][value="${id}"]`, (input) => input.disabled);
-  await go("/en/collections/original-parquet-impregnati/?cod=DT%2FRO%2FU%2FSX#range");
-  await page.locator('[name="size"][value^="tre-formati"]').check({ force: true });
-  check(at("parquet: Noce Scuro in Tre Formati goes to Rustic Select, says so and offers no other"), (await chosen()) === "TR/RO/U/RX" && (await grade("standard-prime")) && await page.isVisible(".tc-changed"));
-  await go("/en/collections/original-parquet-impregnati/?col=milano-eleganza#range");
-  check(at("parquet: Milano Eleganza has no French or Hungarian herringbone"), await page.$$eval('[name="size"]', (l) => l.filter((i) => /francese|ungherese/.test(i.value)).every((i) => i.closest("label").hidden || !i.checkVisibility())));
+  // Parquet (D-227): the maker, its three views, and a colour as its grain or in its room
+  const WOOD = "/en/collections/original-parquet-impregnati/";
+  await go("/en/categories/parquet/");
+  check(at("parquet: one card for its one maker, no overflow"), await flat() && await page.$$eval(".cm-materials .cu-card", (l) => l.length === 1 && /Original Parquet\s*1 collection · 9 colours/.test(l[0].textContent)));
+  await page.click(".cm-materials .cu-card"); await page.waitForURL(/\/categories\/parquet\/original-parquet/);
+  check(at("maker: its collections open, one alone at full width"), await flat() && await page.$$eval(".cm-one", (l) => l.length === 1) && (await page.textContent(".cm-views [aria-current]")) === "Collections");
+  await page.click(".cm-views a:nth-child(2)"); await page.waitForURL(/view=colours/); await settled();
+  const strips = await boxes(".cs-shade");
+  check(at("maker: nine whole strips, one across on a phone"), await flat() && strips.length === 9 && strips.filter((b) => b.y === strips[0].y).length === (width > 760 ? 2 : 1));
+  await page.click(".cm-views a:nth-child(3)"); await page.waitForURL(/view=settings/); await settled();
+  check(at("maker: only rooms, none pending"), await flat() && await page.$$eval(".cs-shade", (l) => l.length > 0 && l.every((a) => a.querySelector("img") && a.search.includes("mode=settings"))));
+  await page.click(".cs-shade >> nth=0"); await page.waitForURL(/mode=settings/);
+  check(at("parquet: a room opens in its room"), (await page.getAttribute(".pk-stage", "data-shows")) === "room" && (await page.textContent(".pk-tone")).trim() === "Noce Miele");
+  await go(WOOD);
+  check(at("parquet: opens on Noce Miele in its room, DT/RO/2/SX"), await flat() && (await chosen()) === "DT/RO/2/SX" && (await page.getAttribute(".pk-stage", "data-shows")) === "room" && (await page.textContent(".pk-caption")) === "1 / 9");
+  if (width === 390) check(at("parquet: the sample button is on the first screen of 844px"), (await boxes(".pk-request"))[0].y + 54 <= 844);
+  // A colour without a room keeps its own strip and is never lent another's; its room comes back with the colour.
+  const withRoom = await page.$$eval(".pk-rail [data-col]", (l) => l.map((a) => a.dataset.col));
+  for (const id of await page.$$eval(".pk-textures [data-col]", (l) => l.map((a) => a.dataset.col))) {
+    await page.click(`.pk-swatch[data-tone="${id}"]`);
+    const seen = await page.evaluate(() => ({ mode: document.querySelector(".pk-stage").dataset.shows, room: document.querySelector('.pk-mode [data-mode="room"]').hidden }));
+    check(at(`parquet: ${id} in its own picture`), withRoom.includes(id) ? seen.mode === "room" && !seen.room : seen.mode === "item" && seen.room, JSON.stringify(seen));
+  }
+  await go(WOOD); await page.click('.pk-mode [data-mode="item"]'); await page.waitForSelector('.pk-stage[data-look="strip"]');
+  check(at("parquet: the grain is chosen, its colour stays"), (await page.getAttribute(".pk-stage", "data-look")) === "strip" && (await page.textContent(".pk-caption")) === "1 / 9");
+  await page.click('.pk-turn [data-step="1"]');
+  check(at("parquet: the arrow chooses the next colour"), (await page.textContent(".pk-tone")).trim() === "Noce Chiaro" && page.url().includes("col=noce-chiaro") && (await chosen()) === "DT/RO/H/SX");
+  const pattern = (name) => page.locator(".pk-sizes, .pk-rows").first().locator(".pk-row", { hasText: name });
+  const grade = (name) => page.locator(".pk-rows--grades .pk-row", { hasText: name });
+  await go(WOOD + "?cod=DT%2FRO%2FU%2FSX"); await page.click("#sizes summary");
+  check(at("parquet: seven patterns and two grades"), await page.$$eval(".pk-rows:not(.pk-rows--grades) .pk-row", (l) => l.length) === 7 && await page.$$eval(".pk-rows--grades .pk-row", (l) => l.length) === 2);
+  await pattern("Tre Formati").click();
+  check(at("parquet: Noce Scuro in Tre Formati goes to Rustic Select, says so and offers no other"), (await chosen()) === "TR/RO/U/RX" && (await grade("Standard Prime").getAttribute("aria-disabled")) === "true" && await page.isVisible(".pk-group[data-kind=tile] .pk-note"));
+  await page.click('.pk-swatch[data-tone="noce-miele"]');
+  check(at("parquet: another colour keeps the pattern and the grade, without a word"), (await chosen()) === "TR/RO/2/RX" && !(await page.isVisible(".pk-group[data-kind=tile] .pk-note")));
+  await pattern("Spina Francese").click(); await page.click('.pk-swatch[data-tone="milano-eleganza"]');
+  check(at("parquet: Milano Eleganza has no French or Hungarian herringbone, and the change is said"), /\/MIL\//.test(await chosen()) && (await pattern("Spina Francese").getAttribute("aria-disabled")) === "true" && (await pattern("Spina Ungherese").getAttribute("aria-disabled")) === "true" && await page.isVisible(".pk-group[data-kind=tile] .pk-note"));
+  check(at("parquet: no overflow with a fold open"), await flat());
+  await page.click(".pk-enlarge"); check(at("parquet: the whole strip in the viewer"), await page.isVisible(".pk-viewer .pk-whole")); await page.keyboard.press("Escape");
+  await page.click("#files summary"); await page.click(".pk-askone >> nth=0");
+  await page.waitForURL(/#enquiry/);
+  const subjects = await page.$$eval("#enquiry input", (l) => l.map((i) => i.value).join(" "));
+  check(at("parquet: a paper is asked for with the choice"), /doc=impregnati-technical-specifications/.test(subjects) && /milano-eleganza/.test(subjects), subjects);
 
   // Designs
   await go("/categories/wall-panels/");
