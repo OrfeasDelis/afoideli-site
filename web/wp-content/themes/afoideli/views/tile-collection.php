@@ -1,7 +1,7 @@
 <?php
 /**
  * The main element of a collection's page (docs/design/pages/TILE_COLLECTION.md), for every category of
- * AFOIDELI_TC_CATEGORIES but tiles, whose page is views/tile-picker.php (D-221), printed from its model
+ * AFOIDELI_TC_CATEGORIES but those of AFOIDELI_TC_PICKED, whose page is views/tile-picker.php (D-221), printed from its model
  * (afoideli_tc_model() in inc/tile-collection.php). The structure, class names and data attributes are those of the
  * approved v2 proposal (docs/design/proposals/tile-collection/, pull request #103, D-180), so that its script runs on
  * this markup; every text and number comes from the record, every interface word from afoideli_tc_labels() or the site's
@@ -336,17 +336,11 @@ if ( null !== $afoideli_tc_r ) :
 					<span><?php echo esc_html( $afoideli_tc_l['changed'] ); ?></span>
 				</p>
 		<?php if ( $afoideli_tc_r['by_colour'] ) : ?>
-			<?php if ( null !== $afoideli_tc_m['beside'] ) : // The mixes beside this one, going round the collection (D-224). ?>
-				<nav class="cm-steps" aria-label="<?php echo esc_attr( $afoideli_tc_l['colour'] ); ?>"><a class="cm-prev" href="<?php echo $afoideli_tc_href( $afoideli_tc_m['path'], array( 'col' => $afoideli_tc_m['beside']['prev'] ), 'range' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by the helper. ?>"><?php echo $afoideli_tc_icons['prev'] . esc_html( $afoideli_tc_l['prev_mix'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a><a class="cm-next" href="<?php echo $afoideli_tc_href( $afoideli_tc_m['path'], array( 'col' => $afoideli_tc_m['beside']['next'] ), 'range' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"><?php echo esc_html( $afoideli_tc_l['next_mix'] ) . $afoideli_tc_icons['next']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></nav>
-			<?php endif; ?>
 				<div class="tc-order" hidden>
 					<div class="fb-actions tc-actions">
 						<a class="ad-btn ad-btn--primary" href="#enquiry" data-request="tile" data-type="<?php echo esc_attr( $afoideli_tc_m['request'] ); ?>"><?php echo esc_html( $afoideli_tc_ask ); ?></a>
 					</div>
 				</div>
-			<?php if ( null !== $afoideli_tc_m['beside'] ) : ?>
-				<a class="cm-compare" href="<?php echo esc_url( afoideli_url( $afoideli_tc_m['beside']['compare'] ) ); ?>"><?php echo esc_html( $afoideli_tc_l['compare'] ); ?></a>
-			<?php endif; ?>
 		<?php elseif ( null !== $afoideli_tc_sel ) : ?>
 				<div class="tc-order" hidden>
 					<p class="tc-summary type-body-sm" data-article-status role="status" aria-live="polite" aria-atomic="true"><?php echo esc_html( afoideli_tc_selection_line( $afoideli_tc_r, $afoideli_tc_sel ) ); ?></p>

@@ -58,7 +58,7 @@
 
   const pictureOf = (node) => (node.dataset.src ? { src: node.dataset.src, set: node.dataset.set || "", alt: node.dataset.alt || "" } : null);
   const colours = all(".pk-textures [data-col]").map((node) => ({
-    node, id: node.dataset.col, tone: node.dataset.tone, words: node.dataset.words, texture: plain(node), off: node.hasAttribute("aria-disabled"),
+    node, id: node.dataset.col, tone: node.dataset.tone, words: node.dataset.words, about: node.dataset.about || "", texture: plain(node), off: node.hasAttribute("aria-disabled"),
     picture: pictureOf(node), own: parse(node.dataset.own || "{}", {}),
   }));
   const swatches = all(".pk-swatch");
@@ -179,7 +179,7 @@
   const look = () => {
     const { item, mode } = state;
     // A material without sizes is shown whole: its picture may be the piece itself.
-    if (mode === "item" && state.group === "tile" && !tiles.length) return "packshot";
+    if (mode === "item" && state.group === "tile" && !tiles.length && root.dataset.mixes === undefined) return "packshot";
     if (mode !== "item" || !item || item.group === "tile") return "";
     if (item.group === "piece") return "drawing";
     return item.limited ? "small" : item.design.cut ? "cutout" : item.design.whole ? "packshot" : "";
@@ -487,6 +487,10 @@
     checkSwatches(chosen);
     one(".pk-group[data-kind=tile] .pk-tone").textContent = chosen ? chosen.dataset.label : colour.words;
     for (const c of colours) c.node.hidden = c.tone !== colour.tone;
+    // A natural material: the colour's code and words, and its comparison with another (D-226).
+    if (one(".pk-mix")) one(".pk-mix").textContent = colour.about;
+    const compare = one(".pk-compare");
+    if (compare) { const url = new URL(compare.href); url.searchParams.set("a", colour.id); compare.href = url.href; }
     checkTextures(colour.node);
     const held = new Set(mates().map((t) => t.surface));
     for (const link of surfaces) link.hidden = !held.has(link.dataset.sur);
@@ -655,7 +659,7 @@
     const fold = (text) => text.toLocaleLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
     field.addEventListener("input", () => {
       const term = fold(field.value);
-      for (const node of swatches) node.hidden = !fold(node.dataset.label).includes(term);
+      for (const node of swatches) node.hidden = !fold(node.dataset.label + " " + (node.dataset.note || "")).includes(term);
       one(".pk-nomatch").hidden = swatches.some((node) => !node.hidden);
       checkSwatches(swatches.find((node) => state.colour && node.dataset.tone === state.colour.tone));
     });
@@ -895,7 +899,7 @@
   function land() {
     const to = location.hash.slice(1);
     if (to === "sizes" && sizes && !sizes.hidden) sizes.open = true;
-    if (to === "files" || to === "documents") files.open = true;
+    if (files && (to === "files" || to === "documents")) files.open = true;
     if (to === "products" && state.group === "tile" && designs.length) pickGroup(designs[0].group);
   }
   page.classList.add("is-ready");

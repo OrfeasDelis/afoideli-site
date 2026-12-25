@@ -65,6 +65,15 @@ function afoideli_moodboards_stored_choice( int $build, string $lang, string $ci
 	return is_array( $choice ) ? $choice : null;
 }
 
+/** The index's choice of a collection's colour by itself; null when it holds none. */
+function afoideli_moodboards_colour_choice( int $build, string $lang, string $cid, string $colour ): ?array {
+	global $wpdb;
+	$table = afoideli_moodboards_choices_table();
+	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the table name is the site's own.
+	$choice = json_decode( (string) $wpdb->get_var( $wpdb->prepare( "SELECT data FROM {$table} WHERE build = %d AND lang = %s AND uid = %s AND choice = %s", $build, $lang, $cid, 'c:' . $colour ) ), true );
+	return is_array( $choice ) ? $choice : null;
+}
+
 /** An entry's card fields a layer keeps, or null when the collection has no entry in this build. */
 function afoideli_moodboards_entry_of( int $build, string $lang, string $cid ): ?array {
 	global $wpdb;
@@ -223,6 +232,12 @@ function afoideli_moodboards_selection( string $lang, string $product, string $c
 			return array_merge( $out, array( 'found' => true, 'exact' => true, 'complete' => true, 'entry' => $own['entry'], 'choices' => array( $own['choice'] ) ) );
 		}
 		$product = (string) afoideli_moodboards_product_of_code( $collection, (string) $value( 'cod' ) );
+	}
+	// A collection's colour by itself, where the maker prints no article for it (D-226): the sample the index holds, a visual reference.
+	if ( '' === $product && '' !== $collection && null === $value( 'cod' ) && null !== $value( 'col' ) ) {
+		$entry = afoideli_moodboards_entry_of( $out['build'], $lang, $collection );
+		$held  = null === $entry ? null : afoideli_moodboards_colour_choice( $out['build'], $lang, $collection, (string) $value( 'col' ) );
+		return null === $held ? $out : array_merge( $out, array( 'found' => true, 'entry' => $entry, 'choices' => array( $held ) ) );
 	}
 	if ( '' === $product ) {
 		return $out;

@@ -80,6 +80,7 @@
     if (img.complete && !img.naturalWidth && img.getAttribute("src")) failed();
   }
   all().forEach(watch);
+  root.addEventListener("cc:cards", () => all().forEach(watch));
 })();
 
 /*
@@ -201,6 +202,7 @@
     if (push && now !== null && d.activeElement !== typed) { const field = browse().querySelector("input[type=search]"); if (field && new URL(address).searchParams.get("q") !== null) field.value = now; }
     const table = browse().querySelector(".cm-technical");
     if (table) table.open = technical;
+    root.dispatchEvent(new Event("cc:cards"));
     back();
     languages(page);
     pages = 0;
@@ -262,10 +264,10 @@
 
   // ---- Natural materials (D-224): a picture that fails, and the close view of a colour
   if (!root.querySelector(".cm")) return;
-  /** A picture that cannot be loaded says so in its place; a card's strip keeps the ones that can. */
+  /** A picture that cannot be loaded says so in its place. */
   function failed(img) {
     if (img.hasAttribute("srcset")) { img.removeAttribute("srcset"); img.removeAttribute("sizes"); return; }
-    const frame = img.closest(".cm-strip, .cs-sample");
+    const frame = img.closest(".cs-sample");
     if (!frame) return;
     img.remove();
     if (!frame.querySelector("img")) frame.classList.add("cm-none"), frame.replaceChildren(Object.assign(d.createElement("span"), { className: "ad-media__msg", textContent: root.querySelector("#cm-status").dataset.pending }));

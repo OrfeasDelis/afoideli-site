@@ -44,15 +44,18 @@ for (const width of [320, 360, 390, 768, 1440]) {
   const boxes = (selector) => page.$$eval(selector, (list) => list.map((el) => { const r = el.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; }));
   const flat = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
   await go("/en" + MASTER);
+  check(at("natural materials: no overflow"), await flat());
+  check(at("natural materials: one Terrazzo card, one focus stop, its words on it white"), await page.$$eval(".cm-materials .cu-card", (list) => list.length === 1 && !list[0].querySelector("a, button") && [...list[0].querySelectorAll("h2, span")].every((el) => getComputedStyle(el).color === "rgb(255, 255, 255)")));
+  const credit = () => page.$eval(".tl-room[data-current] .tl-credit", (el) => el.textContent.trim());
+  const opened = await credit();
+  check(at("natural materials: the opener says a collection and its maker, no colour"), /Euval$/.test(opened) && !/\d/.test(opened), opened);
+  await page.click(".tl-steps [data-move='1']"); await page.waitForFunction((was) => document.querySelector(".tl-room[data-current] .tl-credit").textContent.trim() !== was, opened);
+  await page.click(".cm-materials .cu-card"); await page.waitForURL(/natural-terrazzo/);
   check(at("terrazzo: no overflow"), await flat());
-  const sets = await boxes(".cm-card"), across = width > 1050 ? 3 : 2;
-  const last = sets.filter((card) => card.y === sets.at(-1).y), [left, right] = await page.$eval(".cm-cards", (el) => { const r = el.getBoundingClientRect(); return [r.x, r.right]; });
-  check(at("terrazzo: equal cards, the last row in the middle"), sets.every((card) => Math.abs(card.w - sets[0].w) < 2) && last.length <= across && Math.abs(last[0].x + last.at(-1).x + last.at(-1).w - left - right) < 3, JSON.stringify(sets));
-  check(at("terrazzo: a card is one focus stop"), await page.$$eval(".cm-card", (list) => list.every((card) => !card.querySelector("a, button, input"))));
-  const covers = await page.$$eval(".cm-strip", (list) => list.map((strip) => [...strip.querySelectorAll("img")].map((img) => Math.round(100 * img.getBoundingClientRect().width / strip.getBoundingClientRect().width)).join()));
-  check(at("terrazzo: strips of 68/16/16, two of 68/32"), covers.every((strip) => ["68,16,16", "68,32", "100", ""].includes(strip)) && covers.includes("68,16,16"), covers.join(" "));
-  await page.click(".cm-card >> nth=0"); await page.waitForURL(/\/collections\//); await page.goBack();
-  await page.click(".cm-views a:nth-child(1)"); await page.waitForURL(/natural-terrazzo/);
+  const sets = await boxes(".cm-collections .td-card");
+  check(at("terrazzo: its collections, two or three across"), sets.length >= 5 && sets.filter((card) => card.y === sets[0].y).length === (width > 1050 ? 3 : 2), JSON.stringify(sets));
+  await page.click(".cm-collections .td-card >> nth=0"); await page.waitForURL(/\/collections\//); await page.goBack();
+  await page.click(".cm-views a:nth-child(2)"); await page.waitForURL(/view=colours/); await settled();
   check(at("range: no overflow"), await flat());
   const columns = (await boxes('.cm-range[data-set="euval-matheria"] .cs-shade')).reduce((n, box, _, list) => n + (box.y === list[0].y), 0);
   check(at("range: two, three or four across"), columns === (width > 1050 ? 4 : width > 760 ? 3 : 2), String(columns));
@@ -111,9 +114,14 @@ for (const width of [320, 360, 390, 768, 1440]) {
   await go("/en" + MASTER + "?view=compare&a=koren&b=takai");
   check(at("compare: an address of D-223 still opens its pair"), (await pair()) === "83.10 KOREN,83.20 TAKAI", await pair());
   await page.click(".cs-side"); await page.waitForURL(/col=koren/);
-  check(at("a side leads to its mix"), (await page.textContent("#tone-title")).trim() === "KOREN");
-  await page.click(".cm-next"); check(at("collection: next is TAKAI, and its comparison follows"), (await page.textContent("#tone-title")).trim() === "TAKAI" && page.url().includes("col=takai") && (await page.getAttribute("a.cm-compare", "href")).includes("a=takai"));
-  check(at("collection: its table starts closed, its request outside it"), await page.$eval(".tc-tests", (el) => !el.open && !el.querySelector("[data-request]")));
+  const tone = async () => (await page.textContent(".pk-tone")).trim();
+  check(at("a side leads to its mix"), (await tone()) === "KOREN");
+  await page.click('.pk-swatch[data-label="TAKAI"]');
+  check(at("collection: TAKAI: its code, its picture whole in the frame, its address and its comparison"), (await tone()) === "TAKAI" && (await page.textContent(".pk-mix")).startsWith("83.20 · ") && page.url().includes("col=takai") && (await page.getAttribute(".pk-compare", "href")).includes("a=takai"));
+  await page.waitForTimeout(400); check(at("collection: the colour fills the frame"), await page.$eval(".pk-stage", (el) => !el.dataset.look && /takai/i.test(el.querySelector(".pk-img:last-child").currentSrc)));
+  await page.click("#files summary"); await page.click(".pk-askfiles");
+  check(at("collection: two papers to ask for"), await page.$$eval(".pk-papers input[name=doc]", (l) => l.length) === 2);
+  await page.keyboard.press("Escape"); check(at("collection: no overflow"), await flat());
 
   // A picture that cannot be loaded keeps its name, its code and its place
   await page.route(/82-60-mavel[^?]*\.webp/, (route) => route.abort());
@@ -197,7 +205,7 @@ for (const width of [320, 360, 390, 768, 1440]) {
   check("without script the form changes the pair", (await page.textContent(".cs-table thead")).includes("82.30 MEDAS"), page.url());
   await page.goto(base + "/en/categories/natural-materials/natural-terrazzo/?of=euval-matheria");
   await page.click('[data-col="mavel"]'); await page.waitForLoadState("load");
-  check("without script a colour opens on its collection", page.url().includes("/collections/euval-matheria/?col=mavel") && (await page.textContent("#tone-title")).trim() === "MAVEL", page.url());
+  check("without script a colour opens on its collection", page.url().includes("/collections/euval-matheria/?col=mavel") && (await page.textContent(".pk-tone")).trim() === "MAVEL", page.url());
   await context.close();
 }
 

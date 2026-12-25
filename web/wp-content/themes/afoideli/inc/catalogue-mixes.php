@@ -1,8 +1,9 @@
 <?php
 /**
  * Natural materials (docs/design/pages/CATALOGUE_CATEGORY.md, "D-224"): the categories of AFOIDELI_LCAT_BY_MIX, whose makers
- * go collection, colour. The category shows its collections, each a card with a strip of its own colours; a sub-category shows
- * every colour under its collection, with a close view; both compare any two mixes, of one collection or of two.
+ * go material, collection, colour (D-226). The category shows its materials, the sub-categories that hold something, one large card
+ * each; a material shows its collections on the tiles' own cards, or every colour under its collection (`view=colours`), with a close
+ * view; both compare any two mixes, of one collection or of two.
  *
  * It adds to the model of inc/catalogue-category.php. Everything comes from the cards of the listing tables: no record is read
  * (D-103), and no maker or collection is named here. Which two mixes an address asks for and what they may be compared by are the
@@ -98,8 +99,6 @@ function afoideli_mixes_model( $model ) {
 		$model['opener'] = array();
 		$model['opens']  = false;
 		$model['head']   = afoideli_mixes_head( $model, $toned );
-	} elseif ( array() !== $model['opener'] ) {
-		$model['opener'] = array( afoideli_mixes_opener( $model, $sets ) );
 	}
 
 	if ( 'compare' === $model['view'] ) {
@@ -111,7 +110,19 @@ function afoideli_mixes_model( $model ) {
 		$model['view'] = '';
 	}
 	if ( ! $child ) {
-		$model['materials'] = afoideli_mixes_materials( $model, $sets, $prefix );
+		list( $model['materials'], $model['loose'] ) = afoideli_mixes_materials( $model, $sets, $prefix );
+		if ( 1 === $model['number'] ) {
+			$model['opener'] = afoideli_mixes_opener( $model, $sets );
+			$model['opens']  = 1 === count( $model['opener'] );
+		}
+		return $model;
+	}
+
+	// The material's collections; its colours at `view=colours`, or at an address that names a collection or a colour of them. A
+	// material of one collection has nothing to choose between and shows its colours.
+	if ( count( $sets ) > 1 && array() === array_filter( array( isset( $toned[ afoideli_catviews_ask( 'of' ) ] ), isset( $toned[ afoideli_catviews_ask( 'in' ) ] ), 'colours' === afoideli_catviews_ask( 'view' ) ) ) || array() === $toned ) {
+		$model['view']  = 'collections';
+		$model['cards'] = afoideli_mixes_cards( $sets, $prefix );
 		return $model;
 	}
 
@@ -121,7 +132,7 @@ function afoideli_mixes_model( $model ) {
 	$whole = '' !== $of || $total <= AFOIDELI_MIXES_WHOLE;
 
 	$model['series'] = count( $toned ) < 2 ? array() : array_merge(
-		array( array( $labels['all_sets'], $model['path'] . '#browse', '' === $of, $total ) ),
+		array( array( $labels['all_sets'], afoideli_catviews_at( $model['path'], array( 'view' => 'colours' ) ), '' === $of, $total ) ),
 		array_map( static fn( $set ) => array( $set['name'], afoideli_catviews_at( $model['path'], array( 'of' => $set['id'] ) ), $of === $set['id'], (int) $set['tones'] ), array_values( $toned ) )
 	);
 	$model['ranges'] = array();
@@ -146,7 +157,7 @@ function afoideli_mixes_model( $model ) {
 	$in  = $toned[ afoideli_catviews_ask( 'in' ) ] ?? null;
 	$col = afoideli_catviews_ask( 'col' );
 
-	$model['query'] = array( 'of' => $of ) + ( null !== $in && in_array( $col, array_column( $in['colours'], 'id' ), true ) ? array(
+	$model['query'] = array( 'view' => '' === $of && count( $sets ) > 1 ? 'colours' : '', 'of' => $of ) + ( null !== $in && in_array( $col, array_column( $in['colours'], 'id' ), true ) ? array(
 		'in'  => $in['id'],
 		'col' => $col,
 	) : array() );
@@ -173,97 +184,89 @@ function afoideli_mixes_shade( $set, $colour, $prefix ) {
 }
 
 /**
- * The photograph that opens the category: the one the menu shows for it (`frame.menu.pictures`), else what the shared opener found; to
- * the colour its caption names, where it names one.
+ * The photographs that open the category, as the tiles' (D-221): one of each collection, with its name and its maker, to its page. The
+ * ones on the cards under them are left out, while two or more others remain.
  *
- * @param array $model The model.
+ * @param array $model The model, with its materials.
  * @param array $sets  The cards by id.
  * @return array
  */
 function afoideli_mixes_opener( $model, $sets ) {
-	$first  = $model['opener'][0];
-	$chosen = (string) ( afoideli_frame_prepared( $model['lang'] )['pictures'][ $model['id'] ] ?? '' );
-	foreach ( '' === $chosen ? array() : $sets as $set ) {
-		if ( $chosen === $set['picture']['src'] ) {
-			$first = afoideli_catviews_opener( array( 'sets' => array( $set ) ) + $model )[0];
-			if ( '' !== $set['shows'] ) {
-				break;
-			}
-		}
+	$sets  = array_filter( $sets, static fn( $set ) => '' !== $set['picture']['src'] );
+	$under = array_column( $model['materials'], 'shows', 'shows' );
+	$rest  = array_diff_key( $sets, $under );
+	$deck  = array();
+	foreach ( count( $rest ) > 1 ? $rest : $sets as $set ) {
+		$deck = array_merge( $deck, afoideli_catviews_opener( array( 'sets' => array( $set ) ) + $model ) );
 	}
-	$set    = $sets[ $first['id'] ];
-	$colour = array_column( $set['colours'], null, 'id' )[ $set['shows'] ] ?? null;
-	return array(
-		'name'  => $set['brand']['name'] . ' · ' . $set['name'],
-		'maker' => null === $colour ? '' : trim( $colour['note'] . ' ' . $colour['name'] ),
-		'href'  => null === $colour ? $first['href'] : afoideli_url( afoideli_mixes_shade( $set, $colour, 'en' === $model['lang'] ? '/en' : '' )['path'] ),
-	) + $first;
+	return $deck;
 }
 
 /**
- * The collections of the category under the material (the sub-category) each names, in the taxonomy's order; last those that name none.
+ * The materials of the category: each sub-category that holds a collection, in the taxonomy's order, with its counts and the
+ * photograph of its first collection that has one; and the collections that name no material, as cards.
  *
  * @param array  $model  The model.
  * @param array  $sets   The cards by id.
  * @param string $prefix "" or "/en".
- * @return array
+ * @return array{0: array, 1: array}
  */
 function afoideli_mixes_materials( $model, $sets, $prefix ) {
 	$labels    = $model['labels'];
-	$subs      = array_values( afoideli_family_subs( afoideli_family_term( $model['id'], $model['lang'] ), $model['id'] ) );
 	$materials = array();
-	foreach ( array_merge( $subs, array( null ) ) as $sub ) {
-		$own = null === $sub ? $sets : array_filter( $sets, static fn( $set ) => $sub['id'] === $set['sub'] );
+	foreach ( afoideli_family_subs( afoideli_family_term( $model['id'], $model['lang'] ), $model['id'] ) as $sub ) {
+		$own = array_filter( $sets, static fn( $set ) => $sub['id'] === $set['sub'] );
 		if ( array() === $own ) {
 			continue;
 		}
 		$sets    = array_diff_key( $sets, $own );
-		$path    = null === $sub ? '' : $model['base'] . '/' . $sub['id'];
 		$colours = array_sum( array_column( $own, 'tones' ) );
-		$brands  = array_column( array_column( $own, 'brand' ), 'name', 'id' );
-		// «Euval Terrazzo»: the one maker of a material, by both names.
-		$after       = 1 === count( $brands ) && null !== $sub ? ' ' . $sub['name'] : '';
+		$shown   = array_values( array_filter( $own, static fn( $set ) => '' !== $set['picture']['src'] ) )[0] ?? null;
+
 		$materials[] = array(
-			'name'   => $sub['name'] ?? $labels['collections'],
-			'path'   => $path,
-			'makers' => array_map(
-				static fn( $id, $name ) => array(
-					'name' => $name . $after,
-					'path' => $prefix . '/brands/' . $id,
-				),
-				array_keys( $brands ),
-				$brands
-			),
-			'counts' => array_filter( array( afoideli_family_count( $labels, 'coll', count( $own ) ), $colours > 0 ? afoideli_family_count( $labels, 'colour', $colours ) : '' ), 'strlen' ),
-			'links'  => '' === $path || 0 === $colours ? array() : array_merge(
-				array( array( $labels['every'], $path ) ),
-				$colours > 1 ? array( array( $labels['compare'], afoideli_catviews_at( $path, array( 'view' => 'compare' ) ) ) ) : array()
-			),
-			'cards'  => array_map( static fn( $set ) => afoideli_mixes_card( $set, $labels, $prefix ), array_values( $own ) ),
+			'id'      => $sub['id'],
+			'name'    => $sub['name'],
+			'path'    => $model['base'] . '/' . $sub['id'],
+			'line'    => implode( ' · ', array_filter( array( afoideli_family_count( $labels, 'coll', count( $own ) ), $colours > 0 ? afoideli_family_count( $labels, 'colour', $colours ) : '' ), 'strlen' ) ),
+			'shows'   => $shown['id'] ?? '',
+			'picture' => null === $shown ? null : array( 'url' => afoideli_family_media( $shown['picture']['src'] ) ) + $shown['picture'],
 		);
 	}
-	return $materials;
+	return array( $materials, afoideli_mixes_cards( $sets, $prefix ) );
 }
 
 /**
- * A collection's card: the strip its record chooses, of the colours whose picture is on file; where none is, one frame that says so. A
- * collection without colours shows its own picture.
+ * Collections as the tiles' cards (views/tile-category-card.php): the photograph, the maker, the name, and the colours the record
+ * chooses as its small strip.
  *
- * @param array  $set    The card of the listing table.
- * @param array  $labels The labels.
+ * @param array  $sets   Cards of the listing table.
  * @param string $prefix "" or "/en".
  * @return array
  */
-function afoideli_mixes_card( $set, $labels, $prefix ) {
-	$colours = array_column( $set['colours'], null, 'id' );
-	$strip   = array() === $colours ? array( $set['picture']['src'] ) : array_map( static fn( $id ) => $colours[ $id ]['swatch'], $set['cover'] );
-	return array(
-		'id'    => $set['id'],
-		'name'  => $set['name'],
-		'path'  => $prefix . '/collections/' . $set['slug'],
-		'strip' => array_map( 'afoideli_family_media', array_values( array_filter( $strip, 'strlen' ) ) ),
-		'line'  => $set['tones'] > 0 ? afoideli_family_count( $labels, 'colour', $set['tones'] ) : '',
-	);
+function afoideli_mixes_cards( $sets, $prefix ) {
+	$cards = array();
+	foreach ( $sets as $set ) {
+		$colours = array_column( $set['colours'], null, 'id' );
+		$bands   = array();
+		foreach ( $set['cover'] as $id ) {
+			if ( '' !== $colours[ $id ]['swatch'] ) {
+				$bands[] = array(
+					'url'   => afoideli_family_media( $colours[ $id ]['swatch'] ),
+					'strip' => true,
+				);
+			}
+		}
+		$cards[] = array(
+			'id'      => $set['id'],
+			'name'    => $set['name'],
+			'path'    => $prefix . '/collections/' . $set['slug'],
+			'brand'   => array( 'path' => $prefix . '/brands/' . $set['brand']['id'] ) + $set['brand'],
+			'picture' => array( 'url' => '' !== $set['picture']['src'] ? afoideli_family_media( $set['picture']['src'] ) : '' ) + $set['picture'],
+			'bands'   => $bands,
+			'code'    => '',
+		);
+	}
+	return $cards;
 }
 
 /**
