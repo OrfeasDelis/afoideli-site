@@ -176,9 +176,21 @@ function afoideli_catpage_route( $request ) {
 	}
 	$hits[ $key ] = null;
 	$at           = $match[1] . ( '' !== $sub ? '-' . $sub : '' );
+	$by_maker     = '' !== $sub && in_array( $match[1], AFOIDELI_LCAT_BY_MAKER, true );
+	if ( $by_maker ) {
+		// A maker's page lists from the category's own table (D-227); it has no later pages.
+		$at = $match[1];
+		if ( $page > 1 ) {
+			return null;
+		}
+	}
 	$list         = afoideli_listing_list( AFOIDELI_CATPAGE_FAMILY, $lang, $at );
 	$category     = afoideli_family_term( $match[1], $lang );
-	$term         = '' === $sub ? $category : afoideli_family_term( $match[1] . '/' . $sub, $lang );
+	$maker        = $by_maker && null !== $list ? afoideli_catpage_maker( $list, $sub ) : array();
+	if ( $by_maker && array() === $maker ) {
+		return null;
+	}
+	$term         = '' === $sub || $by_maker ? $category : afoideli_family_term( $match[1] . '/' . $sub, $lang );
 	if ( null === $list || null === $category || null === $term || 0 === array_sum( $list['totals'] ) ) {
 		return null;
 	}
@@ -188,15 +200,16 @@ function afoideli_catpage_route( $request ) {
 	}
 	$other = 'el' === $lang ? 'en' : 'el';
 	$there = afoideli_listing_list( AFOIDELI_CATPAGE_FAMILY, $other, $at );
-	$both  = null !== $there && array_sum( $there['totals'] ) > 0 && null !== afoideli_family_term( $match[1] . ( '' !== $sub ? '/' . $sub : '' ), $other );
+	$both  = null !== $there && array_sum( $there['totals'] ) > 0 && null !== afoideli_family_term( $match[1] . ( '' !== $sub && ! $by_maker ? '/' . $sub : '' ), $other ) && ( ! $by_maker || array() !== afoideli_catpage_maker( $there, $sub ) );
 
 	$hits[ $key ] = array(
 		'id'       => $match[1],
 		'category' => $category,
 		'sub'      => '' === $sub ? null : array(
 			'id'   => $sub,
-			'name' => $term->name,
+			'name' => $by_maker ? $maker[0]['brand']['name'] : $term->name,
 		),
+		'maker'    => $maker,
 		'list'     => $list,
 		'state'    => $state,
 		'number'   => $page,
@@ -204,6 +217,17 @@ function afoideli_catpage_route( $request ) {
 		'other'    => $there,
 	);
 	return $hits[ $key ];
+}
+
+/**
+ * A maker's collections in a category (D-227), from the category's list: bounded, and read once for a request.
+ *
+ * @param array  $list  afoideli_listing_list().
+ * @param string $brand A brand's id.
+ * @return array Cards.
+ */
+function afoideli_catpage_maker( $list, $brand ) {
+	return array_values( array_filter( afoideli_listing_slice( afoideli_family_definition( AFOIDELI_CATPAGE_FAMILY ), $list, 'collection', 0, 96 ), static fn( $set ) => $brand === $set['brand']['id'] ) );
 }
 
 afoideli_family_register(
@@ -401,10 +425,11 @@ function afoideli_catpage_model( $hit, $lang ) {
 	$batch      = afoideli_family_batch( AFOIDELI_CATPAGE_FAMILY );
 	$number     = (int) $hit['number'];
 	$offset     = ( $number - 1 ) * $batch;
-	$scope      = (int) ( $list['totals']['product'] ?? 0 );
+	$by_maker   = array() !== $hit['maker'];
+	$scope      = $by_maker ? 0 : (int) ( $list['totals']['product'] ?? 0 );
 
-	$sets  = 1 === $number ? afoideli_listing_slice( $definition, $list, 'collection', 0, 24 ) : array();
-	$cards = $state['total'] > $offset ? afoideli_listing_slice( $definition, $list, 'product', $offset, $batch, $state['filters'], $state['term'] ) : array();
+	$sets  = $by_maker ? $hit['maker'] : ( 1 === $number ? afoideli_listing_slice( $definition, $list, 'collection', 0, 24 ) : array() );
+	$cards = ! $by_maker && $state['total'] > $offset ? afoideli_listing_slice( $definition, $list, 'product', $offset, $batch, $state['filters'], $state['term'] ) : array();
 
 	// The colours, where the category has few products or none, by supplier and collection (D-217): each opens its
 	// collection on that colour. One collection stands without a heading of its own: it is the photograph above.
@@ -488,7 +513,7 @@ function afoideli_catpage_model( $hit, $lang ) {
 	foreach ( $sets as $set ) {
 		$makers[ $set['brand']['id'] ] = $set['brand']['name'];
 	}
-	foreach ( afoideli_listing_all_choices( $definition, $list, 'maker', 60 ) as $maker ) {
+	foreach ( $by_maker ? array() : afoideli_listing_all_choices( $definition, $list, 'maker', 60 ) as $maker ) {
 		if ( ! in_array( $maker['text'], $makers, true ) ) {
 			$makers[ '' !== $maker['sample'] ? $maker['sample'] : $maker['text'] ] = $maker['text'];
 		}
@@ -519,11 +544,11 @@ function afoideli_catpage_model( $hit, $lang ) {
 			'total'  => $state['total'],
 			'scope'  => $scope,
 			'offset' => $offset,
-			'next'   => $offset + count( $cards ) < $state['total'] ? afoideli_catpage_at( afoideli_family_sequence_path( $path, 'product', $number + 1 ), $state['words'] + array( 'q' => $state['q'] ) ) : '',
+			'next'   => ! $by_maker && $offset + count( $cards ) < $state['total'] ? afoideli_catpage_at( afoideli_family_sequence_path( $path, 'product', $number + 1 ), $state['words'] + array( 'q' => $state['q'] ) ) : '',
 		),
 		'colours'     => $colours,
 		'counts'      => array(
-			'coll' => (int) ( $list['totals']['collection'] ?? 0 ),
+			'coll' => $by_maker ? count( $sets ) : (int) ( $list['totals']['collection'] ?? 0 ),
 			'prod' => $scope,
 		),
 		'groups'      => $groups,

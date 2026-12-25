@@ -74,6 +74,10 @@ function afoideli_catviews_model( $model, $hit ) {
 	if ( in_array( $model['id'], AFOIDELI_LCAT_BY_MIX, true ) ) {
 		return afoideli_mixes_model( $model );
 	}
+	// Parquet goes maker, collection, colour (D-227); an address of its formats and grades opens as before (D-223).
+	if ( in_array( $model['id'], AFOIDELI_LCAT_BY_MAKER, true ) && ( null !== $model['sub'] || 'formats' !== afoideli_catviews_ask( 'view' ) ) ) {
+		return afoideli_mixes_model( $model );
+	}
 	return 'wall-panels' === $model['id'] ? afoideli_catviews_designs( $model ) : afoideli_catviews_colours( $model );
 }
 

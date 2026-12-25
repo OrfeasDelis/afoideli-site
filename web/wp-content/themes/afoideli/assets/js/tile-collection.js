@@ -284,8 +284,7 @@
       sample.href = src;
       picture.alt = alt;
     }
-    // Elsewhere than tiles (D-216): a plank's strip is laid in courses, and a colour says its code and its few words.
-    if (range.hasAttribute("data-strip") && src) one(".specimen").style.setProperty("--strip", "url(" + JSON.stringify(src) + ")");
+    // Elsewhere than tiles (D-216): a colour says its code and its few words.
     const about = one(".tc-about");
     if (about) about.textContent = base?.dataset.about || "";
     if (boardAction) boardAction.hidden = !src || !picture || (picture.complete && !picture.naturalWidth);
@@ -325,10 +324,6 @@
     const at = selected ? row(selected).dataset : {};
     narrow(surfaces, new Set(own.map(surface)), selected ? surface(selected) : "", 1);
     narrow(sizes, new Set(own.map(code => row(code).dataset.siz)), at.siz, 1);
-    // A floor's grade that the maker does not offer in the chosen format and colour is seen and cannot be chosen (D-223).
-    if (range.hasAttribute("data-strip")) for (const input of surfaces) {
-      input.disabled = Boolean(selected) && !own.some(code => surface(code) === input.value && row(code).dataset.siz === at.siz);
-    }
     narrow(gauges, new Set(own.filter(code => surface(code) === (selected && surface(selected)) && row(code).dataset.siz === at.siz)
       .map(code => row(code).dataset.thk)), at.thk);
     for (const code of codes) code.closest("tr").classList.toggle("is-chosen", code === selected);
@@ -362,7 +357,7 @@
     else for (const el of codes) el.checked = false;
     if (invalid) invalid.hidden = true;
     if (notice) notice.hidden = !automatic || !prior || !code ||
-      (row(prior).dataset.size === row(code).dataset.size && row(prior).dataset.thk === row(code).dataset.thk && !(range.hasAttribute("data-strip") && surface(prior) !== surface(code)));
+      (row(prior).dataset.size === row(code).dataset.size && row(prior).dataset.thk === row(code).dataset.thk);
     showColour();
     choices();
     address(write);

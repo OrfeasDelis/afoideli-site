@@ -42,11 +42,8 @@ export async function checkFinish(browser, base) {
   await page.locator(".pk-swatch").nth(4).click();
   await page.waitForFunction(() => { const all = document.querySelectorAll(".pk-img"); return all.length === 1 && all[0].src.includes("781534"); });
   await page.goto(base + "/collections/original-parquet-impregnati/");
-  await page.locator(".tc-sample").scrollIntoViewIfNeeded();
-  await page.locator(".tc-slab:not(:has(input:checked))").first().click();
-  await page.waitForSelector(".tc-sample .mv-old", { state: "attached" });
-  await page.waitForFunction(() => document.querySelector(".mv-old") === null);
-  assert.equal(await page.locator(".tc-sample img").count(), 1);
+  await page.locator(".pk-swatch").nth(3).click();
+  await page.waitForFunction(() => { const all = document.querySelectorAll(".pk-img"); return all.length === 1 && /cognac/i.test(all[0].src); });
   await page.goto(base + "/collections/scavolini-poetica/");
   await page.locator(".s-counter button").nth(1).click();
   await page.waitForSelector(".s-view .mv-old", { state: "attached" });

@@ -47,9 +47,21 @@ rest; the form lists the names and sends the addresses; the server resolves each
 collection with its count. `CollectionPage` with the collections as its `ItemList`. The canonical is the path; the language link keeps the view. Names, codes, words and
 the table's values are in the first HTML.
 
+## D-227: parquet, by maker, collection and colour
+
+**This section holds over the sections below for parquet** (`AFOIDELI_LCAT_BY_MAKER`), from the design of #153. The templates are those of D-226.
+
+| Page | Shows, in order | Address of a view |
+| --- | --- | --- |
+| `/categories/parquet/` | Opener: every colour that has a room (`colours[].setting`), without those on the cards while another remains, to that colour in that room; a collection without any, its own picture. One large card for each maker: a floor that is not the collection's cover where there is one, name, counts | `?view=formats&size=<format>&grade=<grade>`: as in D-223 |
+| `/categories/parquet/<maker>/` | Trail; H1 the maker; counts; «Συλλογές» (one: whole width, H2 its name, wood, summary, three strips; more: the tiles' cards) | `?view=colours`: whole strips, one across, two from 761 px, to `?col=<colour>#range`. `?view=settings`: only the colours that have a room, two across, three from 761 px, to `?col=<colour>&mode=settings#range`. `of=<collection>` as in D-226 |
+
+The maker's page reads the category's list and keeps its cards; it has no list, no products and no later pages of its own. A maker without a collection in the
+category answers 404. No comparison and no close view.
+
 ## D-223: three materials, wellness, and a category on request
 
-**This section holds over the sections below where they differ**, for parquet, wall panels and wellness, and for
+**This section holds over the sections below where they differ**, for parquet's formats (the rest by D-227), wall panels and wellness, and for
 any category that holds nothing yet. The other categories are as below.
 
 | Page | Shows, in order | Address of a view |

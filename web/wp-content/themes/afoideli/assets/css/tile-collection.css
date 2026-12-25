@@ -716,9 +716,6 @@ html:has(.board-dialog[open]) { overflow: hidden; }
   .tc .tc-range.is-ready .tc-material { position: relative; top: auto; height: 100%; }
 }
 
-/* A grade the chosen format does not come in (D-223). */
-[data-strip] label:has(input[name="surface"]:disabled) { color: var(--color-text-disabled); text-decoration: line-through; cursor: default; }
-
 /* The uses of a collection's models (D-223): one line of choices over them. */
 .tc-uses { display: flex; flex-wrap: wrap; gap: 0 26px; margin-bottom: 20px; }
 .tc-uses a { display: inline-flex; align-items: center; min-height: var(--size-touch); color: var(--color-text-secondary); text-decoration: none; }

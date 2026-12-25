@@ -217,7 +217,7 @@ if ( null !== $afoideli_tc_r ) :
 	);
 	$afoideli_tc_noformats = array() === $afoideli_tc_r['tables'];
 	?>
-<section id="range" class="tc-range" aria-labelledby="range-title"<?php echo $afoideli_tc_r['by_colour'] ? ' data-by-colour' : ''; ?><?php echo $afoideli_tc_r['strip'] ? ' data-strip' : ''; ?> data-collection="<?php echo esc_attr( $afoideli_tc_m['id'] ); ?>" data-pending="<?php echo esc_attr( $afoideli_tc_l['pending'] ); ?>"<?php echo null !== $afoideli_tc_sel ? ' data-first="' . esc_attr( $afoideli_tc_sel['first'] ) . '"' : ''; ?>><h2 class="ad-sr" id="range-title"><?php echo esc_html( $afoideli_tc_grouped ? $afoideli_tc_l['range'] : $afoideli_tc_l['range_plain'] ); ?></h2>
+<section id="range" class="tc-range" aria-labelledby="range-title"<?php echo $afoideli_tc_r['by_colour'] ? ' data-by-colour' : ''; ?> data-collection="<?php echo esc_attr( $afoideli_tc_m['id'] ); ?>" data-pending="<?php echo esc_attr( $afoideli_tc_l['pending'] ); ?>"<?php echo null !== $afoideli_tc_sel ? ' data-first="' . esc_attr( $afoideli_tc_sel['first'] ) . '"' : ''; ?>><h2 class="ad-sr" id="range-title"><?php echo esc_html( $afoideli_tc_grouped ? $afoideli_tc_l['range'] : $afoideli_tc_l['range_plain'] ); ?></h2>
 	<div class="shell">
 		<div class="tc-work<?php echo $afoideli_tc_noformats ? ' by-colour' : ''; ?>"><div class="specimen-options"><p class="type-brand-label"><?php echo esc_html( $afoideli_tc_l['colour'] ); ?></p><div class="tc-key">
 				<h3 class="type-h2" id="tone-title"><?php echo esc_html( $afoideli_tc_grouped ? $afoideli_tc_chosen['base'] : $afoideli_tc_chosen['name'] ); ?></h3>
@@ -273,7 +273,7 @@ if ( null !== $afoideli_tc_r ) :
 			</div></div>
 			<div class="tc-material">
 	<?php if ( '' !== $afoideli_tc_pic['url'] ) : ?>
-				<div class="specimen"<?php echo $afoideli_tc_r['strip'] ? ' style="--strip:url(' . esc_url( $afoideli_tc_pic['url'] ) . ')"' : ''; ?>><a class="tc-sample" href="<?php echo esc_url( $afoideli_tc_pic['url'] ); ?>" aria-label="<?php echo esc_attr( $afoideli_tc_l['detail_view'] ); ?>">
+				<div class="specimen"><a class="tc-sample" href="<?php echo esc_url( $afoideli_tc_pic['url'] ); ?>" aria-label="<?php echo esc_attr( $afoideli_tc_l['detail_view'] ); ?>">
 					<span class="cutout"><img src="<?php echo esc_url( $afoideli_tc_pic['url'] ); ?>"<?php echo afoideli_family_srcset_attrs( $afoideli_tc_pic['url'], $afoideli_tc_pic['width'], $afoideli_tc_sizes['sample'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?> width="480" height="600" alt="<?php echo esc_attr( $afoideli_tc_pic['alt'] ); ?>" loading="lazy"></span>
 					<span class="tc-enlarge"><?php echo $afoideli_tc_icons['enlarge']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				</a></div>

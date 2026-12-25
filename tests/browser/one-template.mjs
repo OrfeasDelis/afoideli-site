@@ -63,12 +63,15 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
 // A parquet's grade and pattern are choices like a tile's surface and size, and end in the maker's code.
 {
   const page = await open("/collections/original-parquet-impregnati/");
-  await page.locator(".tc-slab", { hasText: "Cognac" }).click();
-  await page.locator(".finish-picker label", { hasText: "Rustic Select" }).click();
-  assert.match(await text(page, "[data-article-status]"), /^Cognac · Rustic Select · DOGHE TOSCANE 190 · .*DT\/RO\/Q\/RX$/);
-  await page.locator(".size-picker label", { hasText: "SPINA ITALIANA" }).click();
-  assert.match(await text(page, "[data-article-status]"), /SPINA ITALIANA/);
-  assert.match(await page.locator(".specimen").getAttribute("style"), /cognac/i);
+  await page.locator('.pk-swatch[data-tone="cognac"]').click();
+  await page.locator("#sizes summary").click();
+  await page.locator(".pk-rows--grades .pk-row", { hasText: "Rustic Select" }).click();
+  assert.equal(await text(page, ".pk-code"), "DT/RO/Q/RX");
+  await page.locator(".pk-row", { hasText: "Spina Italiana" }).click();
+  assert.equal(await text(page, ".pk-code"), "SPIT/RO/S90/Q/RX");
+  assert.match(await page.locator(".pk-stage").getAttribute("style"), /cognac/i);
+  await page.locator(".pk-request").click();
+  await attached(page, "/collections/original-parquet-impregnati?col=cognac&sur=rustic-select&cod=SPIT%2FRO%2FS90%2FQ%2FRX");
   await page.close();
 }
 

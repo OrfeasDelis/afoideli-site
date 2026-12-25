@@ -142,3 +142,8 @@ the site (no record has one), Polylang Pro. A visitor who attached a special pie
 
 Safari, Firefox, a real phone, a screen reader, Polylang Pro, the production stage with approved records, the pictures
 on a real page from the live store, an automated accessibility scan, a child page with more than 96 colours.
+
+## Parquet (D-227)
+
+Safari, Firefox, a real phone, a finger's swipe, a screen reader, Polylang Pro, a second maker or a second collection of floors on a real page. All nine rooms
+were seen once on a test site with the review's pictures, not with the maker's originals from the store.

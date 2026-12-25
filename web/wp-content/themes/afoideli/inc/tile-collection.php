@@ -33,8 +33,11 @@ const AFOIDELI_TC_CATEGORIES = array( 'tiles', 'natural-materials', 'parquet', '
 /** The categories whose colours are mixes known by a name and a code (D-224): each a choice, with a picture or without, among those beside it. */
 const AFOIDELI_TC_BY_MIX = array( 'natural-materials' );
 
+/** The categories whose collections stand under their maker's listing (D-227): the plugin's AFOIDELI_LCAT_BY_MAKER, which these pages do not load. */
+const AFOIDELI_TC_BY_MAKER = array( 'parquet' );
+
 /** The categories whose collections open on the picker, one photograph beside every choice (inc/tile-picker.php; D-221, D-226). */
-const AFOIDELI_TC_PICKED = array( 'tiles', 'natural-materials' );
+const AFOIDELI_TC_PICKED = array( 'tiles', 'natural-materials', 'parquet' );
 
 /**
  * The family's interface words, from the specification's "Labels" table. Content never comes from here.
@@ -304,7 +307,7 @@ afoideli_family_register(
  * @return array|null
  */
 function afoideli_tc_page( $hit, $request ) {
-	// Tiles and natural materials have the picker, with a view, a sheet and a script of its own (D-221, D-226, inc/tile-picker.php).
+	// Tiles, natural materials and parquet have the picker, with a view, a sheet and a script of its own (D-221, D-226, D-227).
 	$picked = in_array( $hit['record']['category'], AFOIDELI_TC_PICKED, true );
 	return afoideli_family_page(
 		$picked ? AFOIDELI_PICKER_FAMILY : AFOIDELI_TC_FAMILY,
@@ -447,7 +450,7 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 }
 
 /**
- * The trail: Home, the category, the sub-category where it has a page, the name.
+ * The trail: Home, the category, the sub-category where it has a page (parquet: the maker's), the name.
  *
  * @param array  $record The record.
  * @param string $lang   "el" or "en".
@@ -457,10 +460,18 @@ function afoideli_tc_model( $record, $lang, $langs, $query ) {
 function afoideli_tc_crumbs( $record, $lang, $prefix ) {
 	$category = (string) $record['category'];
 	$sub      = is_string( $record['sub'] ?? null ) && '' !== $record['sub'] ? $category . '/' . $record['sub'] : '';
+	$step     = afoideli_family_category_step( $sub, $lang, $prefix );
+	// A floor's family is its maker, whose listing stands under the category (D-227).
+	if ( in_array( $category, AFOIDELI_TC_BY_MAKER, true ) ) {
+		$step = array(
+			'label' => afoideli_family_brand( $record['brand'], $prefix )['name'],
+			'path'  => $prefix . '/categories/' . $category . '/' . $record['brand'],
+		);
+	}
 	return afoideli_family_trail(
 		$lang,
 		$prefix,
-		array( afoideli_family_category_step( $category, $lang, $prefix ), afoideli_family_category_step( $sub, $lang, $prefix ) ),
+		array( afoideli_family_category_step( $category, $lang, $prefix ), $step ),
 		$record['name']
 	);
 }
@@ -506,6 +517,7 @@ function afoideli_tc_gallery( $record, $lang ) {
 			'caption'  => afoideli_family_text( $picture['caption'] ?? '', $lang ),
 			'credit'   => is_string( $picture['credit'] ?? null ) ? $picture['credit'] : '',
 			'pdf'      => (int) ( $picture['pdfPage'] ?? 0 ),
+			'src'      => $picture['src'],
 			'shown'    => array_values( array_filter( is_array( $picture['shown'] ?? null ) ? $picture['shown'] : array(), 'is_array' ) ),
 		);
 	}
