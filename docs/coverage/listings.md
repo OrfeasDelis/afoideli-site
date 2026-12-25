@@ -1,4 +1,4 @@
-> Made on 25 December 2026 from the records of commit 1730e24 by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
+> Made on 25 December 2026 from the records of commit 0e62ffc and uncommitted changes by `npm run coverage -- --write`. It does not update itself: when records change, run that command again, and trust it only as far as its commit is the latest.
 
 # Listings
 
@@ -241,7 +241,7 @@ No category page is drawn from these records until the category's listing family
 | --- | ---: | ---: |
 | accessories | 3 | 29 |
 | mirrors | 1 | 0 |
-| natural-materials | 1 | 0 |
+| natural-materials | 2 | 0 |
 | parquet | 1 | 0 |
 | radiators | 1 | 11 |
 | shading | 1 | 1 |

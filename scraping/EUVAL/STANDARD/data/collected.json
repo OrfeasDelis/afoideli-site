@@ -1,0 +1,4103 @@
+{
+ "retrieved": "2026-12-25",
+ "robots": "euval.com/robots.txt (read 2026-11-21): a Yoast block «User-agent: * / Disallow:» (empty) and a sitemap line: everything is allowed, including /wp-content/uploads/. www.euval.com serves the same site. (not read again on 2026-12-25)",
+ "brand": {
+  "name": "Euval",
+  "printedName": "EUVAL® (EUVAL® terrazzo; the Italian site name «EUVAL® agglocemento»; the logo's alt «logo euval betonwerstein»)",
+  "site": "https://euval.com",
+  "legal": "Euragglo s.r.l.",
+  "vat": "03737580237",
+  "country": "Italy",
+  "address": "Via Domenico da Lugo 12 - 37023 Lugo di Grezzana - VR - Italy",
+  "about": "Through the use of the most advanced technologies we create EUVAL® terrazzo, a modern and natural material.",
+  "sourceUrl": "https://euval.com/en/collections/matheria/",
+  "printed": "Footer: «©2026 Euragglo s.r.l. - Via Domenico da Lugo 12 - 37023 Lugo di Grezzana - VR - Italy - P.IVA 03737580237»; Specification p. 2: «Producer EurAgglo s.r.l. - EUVAL® terrazzo»; catalogue: «In Verona, 1974, Pietro Nicolini and his sons came up with the concept of EUVAL® terrazzo.»"
+ },
+ "collection": {
+  "name": "Standard",
+  "category": "natural-materials",
+  "familyAsOwnerWrote": "Natural materials: natural terrazzo",
+  "pageUrl": "https://euval.com/en/collections/standard/",
+  "pageUrlIt": "https://euval.com/collezioni/standard/",
+  "designer": null,
+  "printedName": "«Standard collection» (English heading)",
+  "intro": [
+   {
+    "lang": "en",
+    "text": "Terrazzo surfaces in timeless design",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "role": "subtitle"
+   },
+   {
+    "lang": "en",
+    "text": "Versatile and complete range of materials including the well-known 92.30 CARGREY® – 92.40 ESCO® – 93.70 PIRA®, exclusive colours with registered name by EUVAL® terrazzo.",
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   }
+  ],
+  "features": [
+   {
+    "lang": "en",
+    "text": "EUVAL® terrazzo comply to the quality standards of the norm EN 13748-1 e DIN 18500-1.",
+    "sourceUrl": "https://euval.com/wp-content/uploads/Specification-en.pdf#page=1",
+    "scope": "EUVAL® terrazzo"
+   },
+   {
+    "lang": "en",
+    "text": "EUVAL ® is a terrazzo produced with marble grits and white cement.",
+    "sourceUrl": "https://www.euval.com/en/technical-area/care-and-maintainance/",
+    "scope": "EUVAL® terrazzo"
+   }
+  ],
+  "colours": [
+   {
+    "name": "Carbi",
+    "code": "92.50",
+    "printed": "«92.50 Carbi» (collection page link and colour page heading); «92.50 CARBI» (the technical sheet's heading)",
+    "subtitle": "White Carrara Marble Aggregate Terrazzo for Modern Style",
+    "description": "A terrazzo made through White Carrara grits for an incredibly bright and sophisticated effect. Ideal for fitting elegantly into modern and contemporary style environments.",
+    "swatch": "images/92-50-carbi-euval-betonwerkstein.jpg",
+    "pagePhoto": "images/92.50-CARBI-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/92-50-carbi/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/92.50-Carbi.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.2 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "15.3 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "2,8 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "Kennha",
+    "code": "91.50",
+    "printed": "«91.50 Kennha» (collection page link and colour page heading); «91.50 KENNHA» (the technical sheet's heading)",
+    "subtitle": "Medium-Scale White Carrara Marble Aggregates Terrazzo on White Base",
+    "description": "White Carrara grits with different grain sizes are evenly distributed on a white base for a timelessly elegant effect. The brightness of this terrazzo reflects and diffuses light evenly, making it perfect for large spaces.",
+    "swatch": "images/91-50-kennha-euval-betonwerkstein-1.jpg",
+    "pagePhoto": "images/91.50-KENNHA-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/91-50-kennha/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/91.50-Kennha-2.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "17.8 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,1 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "ESCO®",
+    "code": "92.40",
+    "printed": "«92.40 ESCO®» (collection page link and colour page heading); «92.40 ESCO®» (the technical sheet's heading)",
+    "subtitle": "Terrazzo with White and Ebony Marble Aggregates for Modern Design",
+    "description": "A milky-bottomed terrazzo where white grits are interwoven with small black fragments for lively and dynamic visual effect. This coloring is perfect for creating modern and sophisticated design environments.",
+    "swatch": "images/92.40-ESCO.jpg",
+    "pagePhoto": "images/Esco.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/92-40-esco/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/92.40-Esco.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.5 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "13.0 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "2,9 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "KAFUC",
+    "code": "91.60",
+    "printed": "«91.60 KAFUC» (collection page link and colour page heading); «91.60 KAFUC» (the technical sheet's heading)",
+    "subtitle": "Silvery-White Terrazzo for Modern Stairs and Flooring",
+    "description": "A terrazzo with a white base, where grits in silvery-white hues, mixed with small ebony-colored fragments, create a graphic and dynamic pattern. This material is perfect for covering stairs and floors in contemporary design spaces.",
+    "swatch": "images/91.60-KAFUC.jpg",
+    "pagePhoto": "images/91.60-KAFUC-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/91-60-kafuc/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/91.60-Kafuc.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.4 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "16,4 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,7 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "PALMA",
+    "code": "92.60",
+    "printed": "«92.60 PALMA» (collection page link and colour page heading); «92.60 PALMA» (the technical sheet's heading)",
+    "subtitle": "Neutral Nuance Terrazzo for Stylish Spaces",
+    "description": "A terrazzo with warm nuances, where the grit is arranged in different shades from light beige to stronger tones with almost reddish-brown veins. A neutral material ideal for creating rooms with an essential and elegant style.",
+    "swatch": "images/92.60-PALMA.jpg",
+    "pagePhoto": "images/92.60-PALMA-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/92-60-palma/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/92.60-Palma.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.2 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "15.5 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,0 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "BA15",
+    "code": "90.21",
+    "printed": "«90.21 BA15» (collection page link and colour page heading); «90.21 BA15» (the technical sheet's heading)",
+    "subtitle": "Terrazzo with Warm Tone Marble Aggregates for Elegant Spaces",
+    "description": "A terrazzo with warm, embracing colors, where marble grits in beige and reddish tones are elegantly laid out on an ivory base, creating a design that brings calm and serenity to the environment.",
+    "swatch": "images/90.21-BA15.jpg",
+    "pagePhoto": "images/90.21-BA15-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/90-21-ba15/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/90.21-BA15.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "10.0 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "15.1 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,1 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "BA25",
+    "code": "90.22",
+    "printed": "«90.22 BA25» (collection page link and colour page heading); «90.22 BA25» (the technical sheet's heading)",
+    "subtitle": "Neutral Toned Terrazzo for Bright Spaces",
+    "description": "Grits in beige and reddish color shades evoke the colors of a desert sunrise. The ivory-colored base creates brightness of the first rays of sunlight, giving this terrazzo an eye-catching and striking appearance. Thanks to its neutral tones, it is a material that can add a touch of nature and beauty to any room.",
+    "swatch": "images/90.22-BA25.jpg",
+    "pagePhoto": "images/90.22-BA25-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/90-22-ba25/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/90.22-BA25.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.1 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "18.1 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,3 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R10"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "SIBLE",
+    "code": "91.40",
+    "printed": "«91.40 SIBLE» (collection page link and colour page heading); «91.40 SIBLE» (the technical sheet's heading)",
+    "subtitle": "Beige and Black Marble Aggregate Terrazzo in Neutral Tones",
+    "description": "Beige-hued grits combined with black fragments intertwine in a balanced way, giving a neutral-toned terrazzo. A material reminiscent of natural harmonies, ideal for covering stairs and floors in contemporary and essential environments.",
+    "swatch": "images/91.40-SIBLE.jpg",
+    "pagePhoto": "images/91.40-SIBLE-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/91-40-sible/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/91.40-Sible.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.5 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "17.4 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "4,3 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "BONO",
+    "code": "93.00",
+    "printed": "«93.00 BONO» (collection page link and colour page heading); «93.00 BONO» (the technical sheet's heading)",
+    "subtitle": "Neutral Tone Terrazzo for Contemporary Environments",
+    "description": "The elegance of neutral tones with a contemporary styled grain scale make this terrazzo a versatile material to be successfully incorporated into different architectural contexts.",
+    "swatch": "images/93.00-BONO.jpg",
+    "pagePhoto": "images/93.00-BONO-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/93-00-bono/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/93.00-Bono.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.3 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "14.7 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "4,2 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "BOT15",
+    "code": "90.31",
+    "printed": "«90.31 BOT15» (collection page link and colour page heading); «90.31 BOT15» (the technical sheet's heading)",
+    "subtitle": "Cream and Beige Terrazzo for Elegant Spaces",
+    "description": "Grits in shades of cream and beige add a touch of elegance and warmth to this terrazzo, while the white base provides a bright and fresh contrast to convey an atmosphere of serenity and beauty, perfect for creating functional environments in harmony with nature.",
+    "swatch": "images/90.31-BOT15.jpg",
+    "pagePhoto": "images/90.31-BOT15-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/90-31-bot15/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/90.31-BOT15.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.7 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "15.1 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "2,8 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "BOT25",
+    "code": "90.32",
+    "printed": "«90.32 BOT25» (collection page link and colour page heading); «90.32 BOT25» (the technical sheet's heading)",
+    "subtitle": "Terrazzo with Warm Toned Marble Aggregates for Sophisticated Environments",
+    "description": "A cream-colored base enhances the beauty of grits in warm, enveloping tones that lend this terrazzo elegance and sophistication. A perfect material for covering floors and stairs in projects that reflect a sophisticated and stylish atmosphere.",
+    "swatch": "images/90.32-BOT25.jpg",
+    "pagePhoto": "images/BOT25.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/90-32-bot25/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/90.32-BOT25.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.3 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "17.1 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,2 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "VEKRA",
+    "code": "82.80",
+    "printed": "«82.80 VEKRA» (collection page link and colour page heading); «82.80 VEKRA» (the technical sheet's heading)",
+    "subtitle": "Terrazzo with Green, Ochre, and Red Aggregates on Ivory Background",
+    "description": "Grits in vibrant shade of green, ochre and red sit on a ivory-hued base. A play of contrasts that makes this terrazzo unique and particularly suitable for dynamically styled environments.",
+    "swatch": "images/82.80-VEKRA.jpg",
+    "pagePhoto": "images/82.80-VEKRA-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/82-80-vekra/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/82.80-Vekra.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.5 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "15.2 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,5 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "BRAGHI",
+    "code": "93.50",
+    "printed": "«93.50 BRAGHI» (collection page link and colour page heading); «93.50 BRAGHI» (the technical sheet's heading)",
+    "subtitle": "Red and White Marble Aggregate Terrazzo for Timeless Elegance",
+    "description": "A chromatic symphony evoking timeless elegance. The vibrant hues of red marble grit mingle with the purity of silvery white grit, while subtle darker fragments add depth and contrast to this terrazzo.",
+    "swatch": "images/93.50-BRAGHI.jpg",
+    "pagePhoto": "images/93.50-BRAGHI-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/93-50-braghi/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/93.50-Braghi.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "10.5 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "16.9 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,1 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "RONUV",
+    "code": "92.10",
+    "printed": "«92.10 RONUV» (collection page link and colour page heading); «92.10 RONUV» (the technical sheet's heading)",
+    "subtitle": "Terracotta Shade Terrazzo for Bold Spaces",
+    "description": "This terracotta-hued terrazzo has a lively aesthetic and is full of personality. Skillful blending of natural marbles create a perfect material for modern environments, ideal for application in both commercial and residential settings.",
+    "swatch": "images/92.10-RONUV.jpg",
+    "pagePhoto": "images/92.10-RONUV-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/92-10-ronuv/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/92.10-Ronuv.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.2 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "18.7 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,9 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "VERDALP 25",
+    "code": "94.32",
+    "printed": "«94.32 VERDALP 25» (collection page link and colour page heading); «94.32 VERDALP 25» (the technical sheet's heading)",
+    "subtitle": "Green Shade Terrazzo for Nature-Inspired Rooms",
+    "description": "A terrazzo composed of green color variations, where lighter tones mix with more intense green tones and evoke the colors and scents of the forest. An interesting material for covering projects where color becomes the absolute protagonist to create environments that recall nature.",
+    "swatch": "images/94.32-VERDALP-25.jpg",
+    "pagePhoto": "images/94.32-VERDALP25.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/94-32-verdalp-25/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/94.32-Verdalp-25.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.3 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "15.5 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,7 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9,R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl non-flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2,600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "GV25",
+    "code": "92.02",
+    "printed": "«92.02 GV25» (collection page link and colour page heading); «92.02 GV25» (the technical sheet's heading)",
+    "subtitle": "Nordic-Style Terrazzo for Characterful Stairs and Floors",
+    "description": "Different natural marble grits with shades of white, silver gray, black and magenta come together to create a terrazzo with timeless appeal, bringing to life flooring and staircase environments with a style rich in personality.",
+    "swatch": "images/92.02-GV-25.jpg",
+    "pagePhoto": "images/92.02-GV25.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/92-02-gv25/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/92.02-GV25.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.0 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "13.4 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "4,1 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl non-flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2,600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "VIOLEG",
+    "code": "93.10",
+    "printed": "«93.10 VIOLEG» (collection page link and colour page heading); «93.10 VIOLEG» (the technical sheet's heading)",
+    "subtitle": "Clay-Colored Marble Terrazzo with Black Fragments on White Base",
+    "description": "On a white base are arranged gray grits rich in shades ranging from light gray to taupe with clay-colored undertones and small black fragments. The warm gray terrazzo shade makes it an interesting material for covering floors and stairs of cozy rooms with minimalist design.",
+    "swatch": "images/93.10-VIOLEG.jpg",
+    "pagePhoto": "images/93.10-VIOLEG-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/93-10-violeg/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/93.10-Violeg.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.2 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "14.9 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,3 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl non-flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2,600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "LEGREY",
+    "code": "92.90",
+    "printed": "«92.90 LEGREY» (collection page link and colour page heading); «92.90 LEGREY» (the technical sheet's heading)",
+    "subtitle": "Pearl Grey Terrazzo for Modern Living Spaces",
+    "description": "This pearl gray background terrazzo captures the essence of elegance and sophistication. On the surface gray marble grits add a dynamic touch by creating a harmony of hues and textures. This material can be successfully applied in contemporary design environments.",
+    "swatch": "images/92.90-LEGREY.jpg",
+    "pagePhoto": "images/92.90-LEGREY-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/92-90-legrey/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/92.90-Legrey.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.1 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "15.9 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "2,8 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl non-flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2,600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "CARGREY®",
+    "code": "92.30",
+    "printed": "«92.30 CARGREY®» (collection page link and colour page heading); «92.30 CARGREY®» (the technical sheet's heading)",
+    "subtitle": "Terrazzo with White, Taupe, and Ebony Marble Aggregates for Unique Designs",
+    "description": "A terrazzo with an intriguing composition, where white marble grits are harmoniously mixed with taupe-colored grits and small ebony-colored fragments, creating a balanced contrast. Idale for environments that seek a modern aesthetic and distinctive design.",
+    "swatch": "images/92.30-CARGREY.jpg",
+    "pagePhoto": "images/92.30-CARGREY-web.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/92-30-cargrey/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/92.30-Cargrey.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.2 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "18.0 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "2,8 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl non-flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2,600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "PIRA®",
+    "code": "93.70",
+    "printed": "«93.70 PIRA®» (collection page link and colour page heading); «93.70 PIRA®» (the technical sheet's heading)",
+    "subtitle": "Black and White Marble Aggregate Terrazzo on Ashy Background",
+    "description": "Against a light gray background with an almost sugar-paper tone, white marble grits with almost silvery reflections are mixed in, alternating with small fragments of black grits that enhance the personality of this terrazzo with authentic charm. A timeless material ideal for covering stairs and flooring with a modern look.",
+    "swatch": "images/93.70-PIRA.jpg",
+    "pagePhoto": "images/93.70-PIRA-web.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/93-70-pira/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/93.70-Pira.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.4 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "13.2 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,7 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl non-flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2,600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "ETNA",
+    "code": "93.40",
+    "printed": "«93.40 ETNA» (collection page link and colour page heading); «93.40 ETNA» (the technical sheet's heading)",
+    "subtitle": "White Marble Aggregate Terrazzo on Silvery-Gray Base for Timeless Style",
+    "description": "A terrazzo with a gray base tending toward light blue where grits of various shades ranging from white to silvery gray are inserted. This color combination allows to create cozy and relaxing spaces in multiple architectural contexts.",
+    "swatch": "images/93-40-ETNA.jpg",
+    "pagePhoto": "images/Etna.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/93-40-etna/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/93.40-Etna.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.7 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "14.9 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,0 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl non-flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2,600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "GRALO",
+    "code": "92.70",
+    "printed": "«92.70 GRALO» (collection page link and colour page heading); «92.70 GRALO» (the technical sheet's heading)",
+    "subtitle": "Gray Shade Terrazzo for Contemporary Spaces",
+    "description": "Grits with different shades of gray are delicately mixed with small white fragments, creating a dynamic and eye-catching visual effect. This terrazzo is perfect for environments that desire a contemporary and distinctive design.",
+    "swatch": "images/92.70-GRALO.jpg",
+    "pagePhoto": "images/92.70-GRALO-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/92-70-gralo/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/92.70-Gralo.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.9 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "16.3 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "2,8 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "GREBI",
+    "code": "92.80",
+    "printed": "«92.80 GREBI» (collection page link and colour page heading); «92.80 GREBI» (the technical sheet's heading)",
+    "subtitle": "Grey Shaded Terrazzo for Modern Stairs and Floors",
+    "description": "The gray color of this terrazzo stands out with a magnetic and sophisticated presence. Multiple shades of gray create a rich and dynamic visual effect, making it a perfect material for covering stairs and floors in contemporary design environments.",
+    "swatch": "images/92.80-GREBI.jpg",
+    "pagePhoto": "images/92.80-GREBI-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/92-80-grebi/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/92.80-Grebi.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.4 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "12.9 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,4 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "BLAMAR",
+    "code": "99.70",
+    "printed": "«99.70 BLAMAR» (collection page link and colour page heading); «99.70 BLAMAR» (the technical sheet's heading)",
+    "subtitle": "Refined Terrazzo with Black Marble Aggregates on an Ash-Colored Base",
+    "description": "Ebony-black grits are evenly arranged on an ash-colored base, creating a veiled yet rich contrast of depth. This terrazzo can be employed in multiple architectural contexts, adding a touch of style and sophistication.",
+    "swatch": "images/99.70-BLAMAR.jpg",
+    "pagePhoto": "images/99.70-BLAMAR-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/99-70-blamar/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/99.70-Blamar.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "10.0 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "14.1 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,8 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "BLACKAN",
+    "code": "94.20",
+    "printed": "«94.20 BLACKAN» (collection page link and colour page heading); «94.20 BLACKAN» (the technical sheet's heading)",
+    "subtitle": "Anthracite Terrazzo with Ebony Marble Aggregates for Distinctive Designs",
+    "description": "Ebony-colored grits are harmoniously arranged on an anthracite-colored base, creating an effect of elegance and finesse. This terrazzo is perfect for cladding projects that seek a distinctive and prestigious design.",
+    "swatch": "images/94.20-BLACKAN.jpg",
+    "pagePhoto": "images/94.20-BLACKAN-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/94-20-blackan/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/94.20-Blackan.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.5 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "15.1 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,7 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "BLAWHI",
+    "code": "99.60",
+    "printed": "«99.60 BLAWHI» (collection page link and colour page heading); «99.60 BLAWHI» (the technical sheet's heading)",
+    "subtitle": "Nordic Style Anthracite Terrazzo for High Foot Traffic Projects",
+    "description": "A material with a Nordic style, where between ebony-colored grits are interwoven with luminous fragments for a refined but always discreet effect. A terrazzo with high technical performance that makes it the ideal material to be included in high-foot traffic projects.",
+    "swatch": "images/99.60-BLAWHI.jpg",
+    "pagePhoto": "images/99.60-BLAWHI-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/99-60-blawhi/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/99.60-Blawhi.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.1 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "15.2 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,5 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "BILAK",
+    "code": "99.50",
+    "printed": "«99.50 BILAK» (collection page link and colour page heading); «99.50 BILAK» (the technical sheet's heading)",
+    "subtitle": "Anthracite Terrazzo for Contemporary Design Spaces",
+    "description": "A terrazzo with a dynamic and assertive character, where dark-toned grits blend on an anthracite-colored base. Marble elements in shades of gray give the material interesting points of light, creating a balanced contrast. This material is ideal for covering floors and stairs in projects with contemporary and distinctive designs.",
+    "swatch": "images/99.50-BILAK.jpg",
+    "pagePhoto": "images/99.50-BILAK-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/99-50-bilak/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/99.50-Bilak.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "8.5 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "15.7 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,2 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10 , R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   },
+   {
+    "name": "NEKAN",
+    "code": "99.80",
+    "printed": "«99.80 NEKAN» (collection page link and colour page heading); «99.80 NEKAN» (the technical sheet's heading)",
+    "subtitle": "Anthracite Terrazzo for Modern Commercial Interiors",
+    "description": "An elegantly styled terrazzo where the anthracite-colored marble background and grit evoke depth, while white marble chips contrast with the dark tones, shining in all their brightness and giving a strong visual impact. The result is a material with contemporary style and high technical performance, ideal for appplication in commercial environments.",
+    "swatch": "images/99.80-NEKAN.jpg",
+    "pagePhoto": "images/99.80-NEKAN-1.jpg",
+    "still": null,
+    "colourPage": "https://euval.com/en/collections/standard/99-80-nekan/",
+    "colourPageIt": null,
+    "technicalSheet": "documents/99.80-Nekan.pdf",
+    "webTechnical": [
+     {
+      "label": "Compressive strength:",
+      "value": "from 70 to 100 N/mm²"
+     },
+     {
+      "label": "Bending resistance:",
+      "value": "9.8 N/mm²=MPA"
+     },
+     {
+      "label": "Abrasion resistance:",
+      "value": "14.0 cm³/50cm²"
+     },
+     {
+      "label": "Water absorption:",
+      "value": "3,7 M%"
+     },
+     {
+      "label": "Classification of the anti-slip properties:",
+      "value": "R9, R10, R11"
+     },
+     {
+      "label": "Fire resistance:",
+      "value": "A1 fl not flammable"
+     },
+     {
+      "label": "Specific gravity:",
+      "value": "2.600 kg/m³"
+     }
+    ],
+    "inCatalogue2025": null,
+    "sourceUrl": "https://euval.com/en/collections/standard/"
+   }
+  ],
+  "finishes": [],
+  "surfaces": [],
+  "sizes": [],
+  "decors": [],
+  "technical": [
+   {
+    "colour": "Carbi",
+    "code": "92.50",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,2 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.50-Carbi.pdf"
+   },
+   {
+    "colour": "Carbi",
+    "code": "92.50",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "15,3 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.50-Carbi.pdf"
+   },
+   {
+    "colour": "Carbi",
+    "code": "92.50",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "2,8 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.50-Carbi.pdf"
+   },
+   {
+    "colour": "Carbi",
+    "code": "92.50",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.50-Carbi.pdf"
+   },
+   {
+    "colour": "Carbi",
+    "code": "92.50",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.50-Carbi.pdf"
+   },
+   {
+    "colour": "Carbi",
+    "code": "92.50",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.50-Carbi.pdf"
+   },
+   {
+    "colour": "Kennha",
+    "code": "91.50",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.50-Kennha-2.pdf"
+   },
+   {
+    "colour": "Kennha",
+    "code": "91.50",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "17,8 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.50-Kennha-2.pdf"
+   },
+   {
+    "colour": "Kennha",
+    "code": "91.50",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,1 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.50-Kennha-2.pdf"
+   },
+   {
+    "colour": "Kennha",
+    "code": "91.50",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.50-Kennha-2.pdf"
+   },
+   {
+    "colour": "Kennha",
+    "code": "91.50",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.50-Kennha-2.pdf"
+   },
+   {
+    "colour": "Kennha",
+    "code": "91.50",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.50-Kennha-2.pdf"
+   },
+   {
+    "colour": "ESCO®",
+    "code": "92.40",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,5 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.40-Esco.pdf"
+   },
+   {
+    "colour": "ESCO®",
+    "code": "92.40",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "13 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.40-Esco.pdf"
+   },
+   {
+    "colour": "ESCO®",
+    "code": "92.40",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "2,9 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.40-Esco.pdf"
+   },
+   {
+    "colour": "ESCO®",
+    "code": "92.40",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.40-Esco.pdf"
+   },
+   {
+    "colour": "ESCO®",
+    "code": "92.40",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.40-Esco.pdf"
+   },
+   {
+    "colour": "ESCO®",
+    "code": "92.40",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.40-Esco.pdf"
+   },
+   {
+    "colour": "KAFUC",
+    "code": "91.60",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,4 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.60-Kafuc.pdf"
+   },
+   {
+    "colour": "KAFUC",
+    "code": "91.60",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "16,4 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.60-Kafuc.pdf"
+   },
+   {
+    "colour": "KAFUC",
+    "code": "91.60",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,7 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.60-Kafuc.pdf"
+   },
+   {
+    "colour": "KAFUC",
+    "code": "91.60",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.60-Kafuc.pdf"
+   },
+   {
+    "colour": "KAFUC",
+    "code": "91.60",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.60-Kafuc.pdf"
+   },
+   {
+    "colour": "KAFUC",
+    "code": "91.60",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.60-Kafuc.pdf"
+   },
+   {
+    "colour": "PALMA",
+    "code": "92.60",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,2 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.60-Palma.pdf"
+   },
+   {
+    "colour": "PALMA",
+    "code": "92.60",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "15,5 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.60-Palma.pdf"
+   },
+   {
+    "colour": "PALMA",
+    "code": "92.60",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.60-Palma.pdf"
+   },
+   {
+    "colour": "PALMA",
+    "code": "92.60",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.60-Palma.pdf"
+   },
+   {
+    "colour": "PALMA",
+    "code": "92.60",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.60-Palma.pdf"
+   },
+   {
+    "colour": "PALMA",
+    "code": "92.60",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.60-Palma.pdf"
+   },
+   {
+    "colour": "BA15",
+    "code": "90.21",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "10 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.21-BA15.pdf"
+   },
+   {
+    "colour": "BA15",
+    "code": "90.21",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "15,1 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.21-BA15.pdf"
+   },
+   {
+    "colour": "BA15",
+    "code": "90.21",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,1 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.21-BA15.pdf"
+   },
+   {
+    "colour": "BA15",
+    "code": "90.21",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.21-BA15.pdf"
+   },
+   {
+    "colour": "BA15",
+    "code": "90.21",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.21-BA15.pdf"
+   },
+   {
+    "colour": "BA15",
+    "code": "90.21",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.21-BA15.pdf"
+   },
+   {
+    "colour": "BA25",
+    "code": "90.22",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,1 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.22-BA25.pdf"
+   },
+   {
+    "colour": "BA25",
+    "code": "90.22",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "18,1 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.22-BA25.pdf"
+   },
+   {
+    "colour": "BA25",
+    "code": "90.22",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,3 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.22-BA25.pdf"
+   },
+   {
+    "colour": "BA25",
+    "code": "90.22",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.22-BA25.pdf"
+   },
+   {
+    "colour": "BA25",
+    "code": "90.22",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.22-BA25.pdf"
+   },
+   {
+    "colour": "BA25",
+    "code": "90.22",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.22-BA25.pdf"
+   },
+   {
+    "colour": "SIBLE",
+    "code": "91.40",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,5 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.40-Sible.pdf"
+   },
+   {
+    "colour": "SIBLE",
+    "code": "91.40",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "17,4 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.40-Sible.pdf"
+   },
+   {
+    "colour": "SIBLE",
+    "code": "91.40",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "4,3 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.40-Sible.pdf"
+   },
+   {
+    "colour": "SIBLE",
+    "code": "91.40",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.40-Sible.pdf"
+   },
+   {
+    "colour": "SIBLE",
+    "code": "91.40",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.40-Sible.pdf"
+   },
+   {
+    "colour": "SIBLE",
+    "code": "91.40",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/91.40-Sible.pdf"
+   },
+   {
+    "colour": "BONO",
+    "code": "93.00",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,3 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.00-Bono.pdf"
+   },
+   {
+    "colour": "BONO",
+    "code": "93.00",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "14,7 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.00-Bono.pdf"
+   },
+   {
+    "colour": "BONO",
+    "code": "93.00",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "4,2 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.00-Bono.pdf"
+   },
+   {
+    "colour": "BONO",
+    "code": "93.00",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.00-Bono.pdf"
+   },
+   {
+    "colour": "BONO",
+    "code": "93.00",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.00-Bono.pdf"
+   },
+   {
+    "colour": "BONO",
+    "code": "93.00",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.00-Bono.pdf"
+   },
+   {
+    "colour": "BOT15",
+    "code": "90.31",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,7 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.31-BOT15.pdf"
+   },
+   {
+    "colour": "BOT15",
+    "code": "90.31",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "15,1 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.31-BOT15.pdf"
+   },
+   {
+    "colour": "BOT15",
+    "code": "90.31",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "2,8 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.31-BOT15.pdf"
+   },
+   {
+    "colour": "BOT15",
+    "code": "90.31",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.31-BOT15.pdf"
+   },
+   {
+    "colour": "BOT15",
+    "code": "90.31",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.31-BOT15.pdf"
+   },
+   {
+    "colour": "BOT15",
+    "code": "90.31",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.31-BOT15.pdf"
+   },
+   {
+    "colour": "BOT25",
+    "code": "90.32",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,3 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.32-BOT25.pdf"
+   },
+   {
+    "colour": "BOT25",
+    "code": "90.32",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "17,1 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.32-BOT25.pdf"
+   },
+   {
+    "colour": "BOT25",
+    "code": "90.32",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,2 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.32-BOT25.pdf"
+   },
+   {
+    "colour": "BOT25",
+    "code": "90.32",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.32-BOT25.pdf"
+   },
+   {
+    "colour": "BOT25",
+    "code": "90.32",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.32-BOT25.pdf"
+   },
+   {
+    "colour": "BOT25",
+    "code": "90.32",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/90.32-BOT25.pdf"
+   },
+   {
+    "colour": "VEKRA",
+    "code": "82.80",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,5 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.80-Vekra.pdf"
+   },
+   {
+    "colour": "VEKRA",
+    "code": "82.80",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "15,2 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.80-Vekra.pdf"
+   },
+   {
+    "colour": "VEKRA",
+    "code": "82.80",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,5 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.80-Vekra.pdf"
+   },
+   {
+    "colour": "VEKRA",
+    "code": "82.80",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.80-Vekra.pdf"
+   },
+   {
+    "colour": "VEKRA",
+    "code": "82.80",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.80-Vekra.pdf"
+   },
+   {
+    "colour": "VEKRA",
+    "code": "82.80",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/82.80-Vekra.pdf"
+   },
+   {
+    "colour": "BRAGHI",
+    "code": "93.50",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "10,5 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.50-Braghi.pdf"
+   },
+   {
+    "colour": "BRAGHI",
+    "code": "93.50",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "16,9 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.50-Braghi.pdf"
+   },
+   {
+    "colour": "BRAGHI",
+    "code": "93.50",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,1 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.50-Braghi.pdf"
+   },
+   {
+    "colour": "BRAGHI",
+    "code": "93.50",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.50-Braghi.pdf"
+   },
+   {
+    "colour": "BRAGHI",
+    "code": "93.50",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.50-Braghi.pdf"
+   },
+   {
+    "colour": "BRAGHI",
+    "code": "93.50",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.50-Braghi.pdf"
+   },
+   {
+    "colour": "RONUV",
+    "code": "92.10",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,2 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.10-Ronuv.pdf"
+   },
+   {
+    "colour": "RONUV",
+    "code": "92.10",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "18,7 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.10-Ronuv.pdf"
+   },
+   {
+    "colour": "RONUV",
+    "code": "92.10",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,9 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.10-Ronuv.pdf"
+   },
+   {
+    "colour": "RONUV",
+    "code": "92.10",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.10-Ronuv.pdf"
+   },
+   {
+    "colour": "RONUV",
+    "code": "92.10",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.10-Ronuv.pdf"
+   },
+   {
+    "colour": "RONUV",
+    "code": "92.10",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.10-Ronuv.pdf"
+   },
+   {
+    "colour": "VERDALP 25",
+    "code": "94.32",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,3 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/94.32-Verdalp-25.pdf"
+   },
+   {
+    "colour": "VERDALP 25",
+    "code": "94.32",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "15,5 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/94.32-Verdalp-25.pdf"
+   },
+   {
+    "colour": "VERDALP 25",
+    "code": "94.32",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,7 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/94.32-Verdalp-25.pdf"
+   },
+   {
+    "colour": "VERDALP 25",
+    "code": "94.32",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/94.32-Verdalp-25.pdf"
+   },
+   {
+    "colour": "VERDALP 25",
+    "code": "94.32",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/94.32-Verdalp-25.pdf"
+   },
+   {
+    "colour": "VERDALP 25",
+    "code": "94.32",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/94.32-Verdalp-25.pdf"
+   },
+   {
+    "colour": "GV25",
+    "code": "92.02",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.02-GV25.pdf"
+   },
+   {
+    "colour": "GV25",
+    "code": "92.02",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "13,4 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.02-GV25.pdf"
+   },
+   {
+    "colour": "GV25",
+    "code": "92.02",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "4,1 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.02-GV25.pdf"
+   },
+   {
+    "colour": "GV25",
+    "code": "92.02",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.02-GV25.pdf"
+   },
+   {
+    "colour": "GV25",
+    "code": "92.02",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.02-GV25.pdf"
+   },
+   {
+    "colour": "GV25",
+    "code": "92.02",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.02-GV25.pdf"
+   },
+   {
+    "colour": "VIOLEG",
+    "code": "93.10",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,2 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.10-Violeg.pdf"
+   },
+   {
+    "colour": "VIOLEG",
+    "code": "93.10",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "14,9 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.10-Violeg.pdf"
+   },
+   {
+    "colour": "VIOLEG",
+    "code": "93.10",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,3 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.10-Violeg.pdf"
+   },
+   {
+    "colour": "VIOLEG",
+    "code": "93.10",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.10-Violeg.pdf"
+   },
+   {
+    "colour": "VIOLEG",
+    "code": "93.10",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.10-Violeg.pdf"
+   },
+   {
+    "colour": "VIOLEG",
+    "code": "93.10",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.10-Violeg.pdf"
+   },
+   {
+    "colour": "LEGREY",
+    "code": "92.90",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,1 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.90-Legrey.pdf"
+   },
+   {
+    "colour": "LEGREY",
+    "code": "92.90",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "15,9 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.90-Legrey.pdf"
+   },
+   {
+    "colour": "LEGREY",
+    "code": "92.90",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "2,8 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.90-Legrey.pdf"
+   },
+   {
+    "colour": "LEGREY",
+    "code": "92.90",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.90-Legrey.pdf"
+   },
+   {
+    "colour": "LEGREY",
+    "code": "92.90",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.90-Legrey.pdf"
+   },
+   {
+    "colour": "LEGREY",
+    "code": "92.90",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.90-Legrey.pdf"
+   },
+   {
+    "colour": "CARGREY®",
+    "code": "92.30",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,2 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.30-Cargrey.pdf"
+   },
+   {
+    "colour": "CARGREY®",
+    "code": "92.30",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "18 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.30-Cargrey.pdf"
+   },
+   {
+    "colour": "CARGREY®",
+    "code": "92.30",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "2,8 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.30-Cargrey.pdf"
+   },
+   {
+    "colour": "CARGREY®",
+    "code": "92.30",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.30-Cargrey.pdf"
+   },
+   {
+    "colour": "CARGREY®",
+    "code": "92.30",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.30-Cargrey.pdf"
+   },
+   {
+    "colour": "CARGREY®",
+    "code": "92.30",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.30-Cargrey.pdf"
+   },
+   {
+    "colour": "PIRA®",
+    "code": "93.70",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,4 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.70-Pira.pdf"
+   },
+   {
+    "colour": "PIRA®",
+    "code": "93.70",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "13,2 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.70-Pira.pdf"
+   },
+   {
+    "colour": "PIRA®",
+    "code": "93.70",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,7 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.70-Pira.pdf"
+   },
+   {
+    "colour": "PIRA®",
+    "code": "93.70",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.70-Pira.pdf"
+   },
+   {
+    "colour": "PIRA®",
+    "code": "93.70",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.70-Pira.pdf"
+   },
+   {
+    "colour": "PIRA®",
+    "code": "93.70",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.70-Pira.pdf"
+   },
+   {
+    "colour": "ETNA",
+    "code": "93.40",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,7 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.40-Etna.pdf"
+   },
+   {
+    "colour": "ETNA",
+    "code": "93.40",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "14,9 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.40-Etna.pdf"
+   },
+   {
+    "colour": "ETNA",
+    "code": "93.40",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.40-Etna.pdf"
+   },
+   {
+    "colour": "ETNA",
+    "code": "93.40",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.40-Etna.pdf"
+   },
+   {
+    "colour": "ETNA",
+    "code": "93.40",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.40-Etna.pdf"
+   },
+   {
+    "colour": "ETNA",
+    "code": "93.40",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/93.40-Etna.pdf"
+   },
+   {
+    "colour": "GRALO",
+    "code": "92.70",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,9 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.70-Gralo.pdf"
+   },
+   {
+    "colour": "GRALO",
+    "code": "92.70",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "16,3 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.70-Gralo.pdf"
+   },
+   {
+    "colour": "GRALO",
+    "code": "92.70",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "2,8 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.70-Gralo.pdf"
+   },
+   {
+    "colour": "GRALO",
+    "code": "92.70",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.70-Gralo.pdf"
+   },
+   {
+    "colour": "GRALO",
+    "code": "92.70",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.70-Gralo.pdf"
+   },
+   {
+    "colour": "GRALO",
+    "code": "92.70",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.70-Gralo.pdf"
+   },
+   {
+    "colour": "GREBI",
+    "code": "92.80",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,4 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.80-Grebi.pdf"
+   },
+   {
+    "colour": "GREBI",
+    "code": "92.80",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "12,9 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.80-Grebi.pdf"
+   },
+   {
+    "colour": "GREBI",
+    "code": "92.80",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,4 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.80-Grebi.pdf"
+   },
+   {
+    "colour": "GREBI",
+    "code": "92.80",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.80-Grebi.pdf"
+   },
+   {
+    "colour": "GREBI",
+    "code": "92.80",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.80-Grebi.pdf"
+   },
+   {
+    "colour": "GREBI",
+    "code": "92.80",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/92.80-Grebi.pdf"
+   },
+   {
+    "colour": "BLAMAR",
+    "code": "99.70",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "10 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.70-Blamar.pdf"
+   },
+   {
+    "colour": "BLAMAR",
+    "code": "99.70",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "14,1 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.70-Blamar.pdf"
+   },
+   {
+    "colour": "BLAMAR",
+    "code": "99.70",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,8 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.70-Blamar.pdf"
+   },
+   {
+    "colour": "BLAMAR",
+    "code": "99.70",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.70-Blamar.pdf"
+   },
+   {
+    "colour": "BLAMAR",
+    "code": "99.70",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.70-Blamar.pdf"
+   },
+   {
+    "colour": "BLAMAR",
+    "code": "99.70",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.70-Blamar.pdf"
+   },
+   {
+    "colour": "BLACKAN",
+    "code": "94.20",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,5 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/94.20-Blackan.pdf"
+   },
+   {
+    "colour": "BLACKAN",
+    "code": "94.20",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "15,1 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/94.20-Blackan.pdf"
+   },
+   {
+    "colour": "BLACKAN",
+    "code": "94.20",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,7 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/94.20-Blackan.pdf"
+   },
+   {
+    "colour": "BLACKAN",
+    "code": "94.20",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/94.20-Blackan.pdf"
+   },
+   {
+    "colour": "BLACKAN",
+    "code": "94.20",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/94.20-Blackan.pdf"
+   },
+   {
+    "colour": "BLACKAN",
+    "code": "94.20",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/94.20-Blackan.pdf"
+   },
+   {
+    "colour": "BLAWHI",
+    "code": "99.60",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,1 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.60-Blawhi.pdf"
+   },
+   {
+    "colour": "BLAWHI",
+    "code": "99.60",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "15,2 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.60-Blawhi.pdf"
+   },
+   {
+    "colour": "BLAWHI",
+    "code": "99.60",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,5 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.60-Blawhi.pdf"
+   },
+   {
+    "colour": "BLAWHI",
+    "code": "99.60",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.60-Blawhi.pdf"
+   },
+   {
+    "colour": "BLAWHI",
+    "code": "99.60",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.60-Blawhi.pdf"
+   },
+   {
+    "colour": "BLAWHI",
+    "code": "99.60",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.60-Blawhi.pdf"
+   },
+   {
+    "colour": "BILAK",
+    "code": "99.50",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "8,5 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.50-Bilak.pdf"
+   },
+   {
+    "colour": "BILAK",
+    "code": "99.50",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "15,7 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.50-Bilak.pdf"
+   },
+   {
+    "colour": "BILAK",
+    "code": "99.50",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,2 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.50-Bilak.pdf"
+   },
+   {
+    "colour": "BILAK",
+    "code": "99.50",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.50-Bilak.pdf"
+   },
+   {
+    "colour": "BILAK",
+    "code": "99.50",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.50-Bilak.pdf"
+   },
+   {
+    "colour": "BILAK",
+    "code": "99.50",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.50-Bilak.pdf"
+   },
+   {
+    "colour": "NEKAN",
+    "code": "99.80",
+    "label": "Flexion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≥ 5 N/mm²",
+    "value": "9,8 N/mm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.80-Nekan.pdf"
+   },
+   {
+    "colour": "NEKAN",
+    "code": "99.80",
+    "label": "Abrasion resistance",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 30 cm³/ 50 cm²",
+    "value": "14 cm³/ 50 cm²",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.80-Nekan.pdf"
+   },
+   {
+    "colour": "NEKAN",
+    "code": "99.80",
+    "label": "Water absorption",
+    "norm": "EN 13748-1",
+    "requirement": "≤ 8 %",
+    "value": "3,7 %",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.80-Nekan.pdf"
+   },
+   {
+    "colour": "NEKAN",
+    "code": "99.80",
+    "label": "Classification of anti slip properties",
+    "norm": "DIN 51130",
+    "requirement": null,
+    "value": "R9 - R10 - R11",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.80-Nekan.pdf"
+   },
+   {
+    "colour": "NEKAN",
+    "code": "99.80",
+    "label": "Fire resistance",
+    "norm": "EN 13748-1",
+    "requirement": "A1fl NICHT BRENNBAR Not flammable",
+    "value": "A1fl NICHT BRENNBAR Not flammable",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.80-Nekan.pdf"
+   },
+   {
+    "colour": "NEKAN",
+    "code": "99.80",
+    "label": "Specific gravity",
+    "norm": null,
+    "requirement": null,
+    "value": "2.600 kg/m³",
+    "sourceUrl": "https://euval.com/wp-content/uploads/99.80-Nekan.pdf"
+   }
+  ],
+  "applications": [
+   {
+    "text": "Floor tiles / Stairs / Skirtings and stairs-skirtings / Slabs («Find out how to customize your project», every colour page)",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-50-carbi/"
+   }
+  ],
+  "images": [
+   {
+    "file": "images/92-50-carbi-euval-betonwerkstein.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/03/92-50-carbi-euval-betonwerkstein.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "92.50 Carbi",
+    "width": 1920,
+    "height": 1920
+   },
+   {
+    "file": "images/92.50-CARBI-Gerda-Taro-Gymnasium-Leipzig.jpg",
+    "url": "https://euval.com/wp-content/uploads/92.50-CARBI-Gerda-Taro-Gymnasium-Leipzig.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/92-50-carbi/",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-50-carbi/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/92.50-CARBI-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.50-CARBI-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/92-50-carbi/",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-50-carbi/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/91-50-kennha-euval-betonwerkstein-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/91-50-kennha-euval-betonwerkstein-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "91.50 Kennha",
+    "width": 1920,
+    "height": 1920
+   },
+   {
+    "file": "images/91.50-KENNHA-Apartamenty-Potocka.jpg",
+    "url": "https://euval.com/wp-content/uploads/91.50-KENNHA-Apartamenty-Potocka.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/91-50-kennha/",
+    "sourceUrl": "https://euval.com/en/collections/standard/91-50-kennha/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/91.50-KENNHA-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/91.50-KENNHA-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/91-50-kennha/",
+    "sourceUrl": "https://euval.com/en/collections/standard/91-50-kennha/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/92.40-ESCO.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.40-ESCO.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "92.40 ESCO®",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/Esco.jpg",
+    "url": "https://euval.com/wp-content/uploads/Esco.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/92-40-esco/",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-40-esco/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/91.60-KAFUC.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/91.60-KAFUC.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "91.60 KAFUC",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/91.60-KAFUC-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/91.60-KAFUC-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/91-60-kafuc/",
+    "sourceUrl": "https://euval.com/en/collections/standard/91-60-kafuc/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/92.60-PALMA.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.60-PALMA.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "92.60 PALMA",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/92.60-PALMA-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.60-PALMA-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/92-60-palma/",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-60-palma/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/90.21-BA15.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/90.21-BA15.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "90.21 BA15",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/90.21-BA15-Carmel-Menzingen.jpg",
+    "url": "https://euval.com/wp-content/uploads/90.21-BA15-Carmel-Menzingen.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/90-21-ba15/",
+    "sourceUrl": "https://euval.com/en/collections/standard/90-21-ba15/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/90.21-BA15-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/90.21-BA15-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/90-21-ba15/",
+    "sourceUrl": "https://euval.com/en/collections/standard/90-21-ba15/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/90.22-BA25.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/90.22-BA25.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "90.22 BA25",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/RitchiAreal-9022BA25.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/RitchiAreal-9022BA25.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/90-22-ba25/",
+    "sourceUrl": "https://euval.com/en/collections/standard/90-22-ba25/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/90.22-BA25-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/90.22-BA25-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/90-22-ba25/",
+    "sourceUrl": "https://euval.com/en/collections/standard/90-22-ba25/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/91.40-SIBLE.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/91.40-SIBLE.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "91.40 SIBLE",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/91.40-SIBLE-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/91.40-SIBLE-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/91-40-sible/",
+    "sourceUrl": "https://euval.com/en/collections/standard/91-40-sible/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/93.00-BONO.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/93.00-BONO.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "93.00 BONO",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/93.00-BONO-Planegg-Munchen.jpg",
+    "url": "https://euval.com/wp-content/uploads/93.00-BONO-Planegg-Munchen.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/93-00-bono/",
+    "sourceUrl": "https://euval.com/en/collections/standard/93-00-bono/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/93.00-BONO-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/93.00-BONO-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/93-00-bono/",
+    "sourceUrl": "https://euval.com/en/collections/standard/93-00-bono/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/90.31-BOT15.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/90.31-BOT15.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "90.31 BOT15",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/90.31-BOT15-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/90.31-BOT15-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/90-31-bot15/",
+    "sourceUrl": "https://euval.com/en/collections/standard/90-31-bot15/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/90.32-BOT25.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/90.32-BOT25.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "90.32 BOT25",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/BOT25.jpg",
+    "url": "https://euval.com/wp-content/uploads/BOT25.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/90-32-bot25/",
+    "sourceUrl": "https://euval.com/en/collections/standard/90-32-bot25/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/82.80-VEKRA.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/82.80-VEKRA.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "82.80 VEKRA",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/82.80-VEKRA-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/82.80-VEKRA-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/82-80-vekra/",
+    "sourceUrl": "https://euval.com/en/collections/standard/82-80-vekra/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/93.50-BRAGHI.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/93.50-BRAGHI.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "93.50 BRAGHI",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/93.50-BRAGHI-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/93.50-BRAGHI-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/93-50-braghi/",
+    "sourceUrl": "https://euval.com/en/collections/standard/93-50-braghi/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/92.10-RONUV.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.10-RONUV.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "92.10 RONUV",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/92.10-RONUV-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.10-RONUV-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/92-10-ronuv/",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-10-ronuv/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/94.32-VERDALP-25.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/94.32-VERDALP-25.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "94.32 VERDALP 25",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/94.32-VERDALP-25-Hardturm-Park.jpg",
+    "url": "https://euval.com/wp-content/uploads/94.32-VERDALP-25-Hardturm-Park.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/94-32-verdalp-25/",
+    "sourceUrl": "https://euval.com/en/collections/standard/94-32-verdalp-25/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/94.32-VERDALP25.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/94.32-VERDALP25.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/94-32-verdalp-25/",
+    "sourceUrl": "https://euval.com/en/collections/standard/94-32-verdalp-25/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/92.02-GV-25.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.02-GV-25.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "92.02 GV25",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/92.02-GV25-Schule-Bulach.jpg",
+    "url": "https://euval.com/wp-content/uploads/92.02-GV25-Schule-Bulach.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/92-02-gv25/",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-02-gv25/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/92.02-GV25.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.02-GV25.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/92-02-gv25/",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-02-gv25/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/93.10-VIOLEG.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/93.10-VIOLEG.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "93.10 VIOLEG",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/93.10-VIOLEG-Schule-Feld.jpg",
+    "url": "https://euval.com/wp-content/uploads/93.10-VIOLEG-Schule-Feld.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/93-10-violeg/",
+    "sourceUrl": "https://euval.com/en/collections/standard/93-10-violeg/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/93.10-VIOLEG-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/93.10-VIOLEG-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/93-10-violeg/",
+    "sourceUrl": "https://euval.com/en/collections/standard/93-10-violeg/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/92.90-LEGREY.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.90-LEGREY.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "92.90 LEGREY",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/92.90-LEGREY-Helios-Klinik-Wiesbaden.jpg",
+    "url": "https://euval.com/wp-content/uploads/92.90-LEGREY-Helios-Klinik-Wiesbaden.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/92-90-legrey/",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-90-legrey/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/92.90-LEGREY-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.90-LEGREY-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/92-90-legrey/",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-90-legrey/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/92.30-CARGREY.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.30-CARGREY.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "92.30 CARGREY®",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/92.30-CARGREY-web.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.30-CARGREY%C2%AE.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/92-30-cargrey/",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-30-cargrey/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/93.70-PIRA.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/93.70-PIRA.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "93.70 PIRA®",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/93.70-PIRA-web.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/93.70-PIRA%C2%AE.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/93-70-pira/",
+    "sourceUrl": "https://euval.com/en/collections/standard/93-70-pira/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/93-40-ETNA.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/93-40-ETNA.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "93.40 ETNA",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/93.40-ETNA-Neubau-Chirurgische-Klinik-Ulm.jpg",
+    "url": "https://euval.com/wp-content/uploads/93.40-ETNA-Neubau-Chirurgische-Klinik-Ulm.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/93-40-etna/",
+    "sourceUrl": "https://euval.com/en/collections/standard/93-40-etna/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/Etna.jpg",
+    "url": "https://euval.com/wp-content/uploads/Etna.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/93-40-etna/",
+    "sourceUrl": "https://euval.com/en/collections/standard/93-40-etna/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/92.70-GRALO.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.70-GRALO.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "92.70 GRALO",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/92.70-GRALO-Gibz-Zug.jpg",
+    "url": "https://euval.com/wp-content/uploads/92.70-GRALO-Gibz-Zug.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/92-70-gralo/",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-70-gralo/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/92.70-GRALO-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.70-GRALO-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/92-70-gralo/",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-70-gralo/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/92.80-GREBI.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.80-GREBI.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "92.80 GREBI",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/92.80-GREBI-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/92.80-GREBI-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/92-80-grebi/",
+    "sourceUrl": "https://euval.com/en/collections/standard/92-80-grebi/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/99.70-BLAMAR.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/99.70-BLAMAR.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "99.70 BLAMAR",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/99.70-BLAMAR-MFH-Am-Westpark-Munchen.jpg",
+    "url": "https://euval.com/wp-content/uploads/99.70-BLAMAR-MFH-Am-Westpark-Munchen.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/99-70-blamar/",
+    "sourceUrl": "https://euval.com/en/collections/standard/99-70-blamar/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/99.70-BLAMAR-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/99.70-BLAMAR-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/99-70-blamar/",
+    "sourceUrl": "https://euval.com/en/collections/standard/99-70-blamar/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/94.20-BLACKAN.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/94.20-BLACKAN.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "94.20 BLACKAN",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/94.20-BLACKAN-TU-Braunschweig.jpg",
+    "url": "https://euval.com/wp-content/uploads/94.20-BLACKAN-TU-Braunschweig.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/94-20-blackan/",
+    "sourceUrl": "https://euval.com/en/collections/standard/94-20-blackan/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/94.20-BLACKAN-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/94.20-BLACKAN-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/94-20-blackan/",
+    "sourceUrl": "https://euval.com/en/collections/standard/94-20-blackan/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/99.60-BLAWHI.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/99.60-BLAWHI.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "99.60 BLAWHI",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/99.60-BLAWHI-Hochschule-Hamm-Lippstadt.jpg",
+    "url": "https://euval.com/wp-content/uploads/99.60-BLAWHI-Hochschule-Hamm-Lippstadt.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/99-60-blawhi/",
+    "sourceUrl": "https://euval.com/en/collections/standard/99-60-blawhi/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/99.60-BLAWHI-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/99.60-BLAWHI-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/99-60-blawhi/",
+    "sourceUrl": "https://euval.com/en/collections/standard/99-60-blawhi/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/99.50-BILAK.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/99.50-BILAK.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "99.50 BILAK",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/99.50-BILAK-Pariser-Hofe-Stuttgart.jpg",
+    "url": "https://euval.com/wp-content/uploads/99.50-BILAK-Pariser-Hofe-Stuttgart.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/99-50-bilak/",
+    "sourceUrl": "https://euval.com/en/collections/standard/99-50-bilak/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/99.50-BILAK-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/99.50-BILAK-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/99-50-bilak/",
+    "sourceUrl": "https://euval.com/en/collections/standard/99-50-bilak/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   },
+   {
+    "file": "images/99.80-NEKAN.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/99.80-NEKAN.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/",
+    "sourceUrl": "https://euval.com/en/collections/standard/",
+    "kind": "swatch",
+    "caption": "99.80 NEKAN",
+    "width": 1800,
+    "height": 1800
+   },
+   {
+    "file": "images/99.80-NEKAN-Durer-Gymnasium-Nurnberg.jpg",
+    "url": "https://euval.com/wp-content/uploads/99.80-NEKAN-Durer-Gymnasium-Nurnberg.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/99-80-nekan/",
+    "sourceUrl": "https://euval.com/en/collections/standard/99-80-nekan/",
+    "kind": "ambient",
+    "caption": null,
+    "width": 1644,
+    "height": 1644
+   },
+   {
+    "file": "images/99.80-NEKAN-1.jpg",
+    "url": "https://euval.com/wp-content/uploads/2024/04/99.80-NEKAN-1.jpg",
+    "pageUrl": "https://euval.com/en/collections/standard/99-80-nekan/",
+    "sourceUrl": "https://euval.com/en/collections/standard/99-80-nekan/",
+    "kind": "detail",
+    "caption": null,
+    "width": 1800,
+    "height": 1200
+   }
+  ],
+  "documents": [
+   {
+    "file": "documents/92.50-Carbi.pdf",
+    "url": "https://euval.com/wp-content/uploads/92.50-Carbi.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/92-50-carbi/"
+   },
+   {
+    "file": "documents/91.50-Kennha-2.pdf",
+    "url": "https://euval.com/wp-content/uploads/91.50-Kennha-2.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/91-50-kennha/"
+   },
+   {
+    "file": "documents/92.40-Esco.pdf",
+    "url": "https://euval.com/wp-content/uploads/92.40-Esco.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/92-40-esco/"
+   },
+   {
+    "file": "documents/91.60-Kafuc.pdf",
+    "url": "https://euval.com/wp-content/uploads/91.60-Kafuc.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/91-60-kafuc/"
+   },
+   {
+    "file": "documents/92.60-Palma.pdf",
+    "url": "https://euval.com/wp-content/uploads/92.60-Palma.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/92-60-palma/"
+   },
+   {
+    "file": "documents/90.21-BA15.pdf",
+    "url": "https://euval.com/wp-content/uploads/90.21-BA15.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/90-21-ba15/"
+   },
+   {
+    "file": "documents/90.22-BA25.pdf",
+    "url": "https://euval.com/wp-content/uploads/90.22-BA25.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/90-22-ba25/"
+   },
+   {
+    "file": "documents/91.40-Sible.pdf",
+    "url": "https://euval.com/wp-content/uploads/91.40-Sible.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/91-40-sible/"
+   },
+   {
+    "file": "documents/93.00-Bono.pdf",
+    "url": "https://euval.com/wp-content/uploads/93.00-Bono.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/93-00-bono/"
+   },
+   {
+    "file": "documents/90.31-BOT15.pdf",
+    "url": "https://euval.com/wp-content/uploads/90.31-BOT15.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/90-31-bot15/"
+   },
+   {
+    "file": "documents/90.32-BOT25.pdf",
+    "url": "https://euval.com/wp-content/uploads/90.32-BOT25.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/90-32-bot25/"
+   },
+   {
+    "file": "documents/82.80-Vekra.pdf",
+    "url": "https://euval.com/wp-content/uploads/82.80-Vekra.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/82-80-vekra/"
+   },
+   {
+    "file": "documents/93.50-Braghi.pdf",
+    "url": "https://euval.com/wp-content/uploads/93.50-Braghi.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/93-50-braghi/"
+   },
+   {
+    "file": "documents/92.10-Ronuv.pdf",
+    "url": "https://euval.com/wp-content/uploads/92.10-Ronuv.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/92-10-ronuv/"
+   },
+   {
+    "file": "documents/94.32-Verdalp-25.pdf",
+    "url": "https://euval.com/wp-content/uploads/94.32-Verdalp-25.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/94-32-verdalp-25/"
+   },
+   {
+    "file": "documents/92.02-GV25.pdf",
+    "url": "https://euval.com/wp-content/uploads/92.02-GV25.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/92-02-gv25/"
+   },
+   {
+    "file": "documents/93.10-Violeg.pdf",
+    "url": "https://euval.com/wp-content/uploads/93.10-Violeg.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/93-10-violeg/"
+   },
+   {
+    "file": "documents/92.90-Legrey.pdf",
+    "url": "https://euval.com/wp-content/uploads/92.90-Legrey.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/92-90-legrey/"
+   },
+   {
+    "file": "documents/92.30-Cargrey.pdf",
+    "url": "https://euval.com/wp-content/uploads/92.30-Cargrey.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/92-30-cargrey/"
+   },
+   {
+    "file": "documents/93.70-Pira.pdf",
+    "url": "https://euval.com/wp-content/uploads/93.70-Pira.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/93-70-pira/"
+   },
+   {
+    "file": "documents/93.40-Etna.pdf",
+    "url": "https://euval.com/wp-content/uploads/93.40-Etna.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/93-40-etna/"
+   },
+   {
+    "file": "documents/92.70-Gralo.pdf",
+    "url": "https://euval.com/wp-content/uploads/92.70-Gralo.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/92-70-gralo/"
+   },
+   {
+    "file": "documents/92.80-Grebi.pdf",
+    "url": "https://euval.com/wp-content/uploads/92.80-Grebi.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/92-80-grebi/"
+   },
+   {
+    "file": "documents/99.70-Blamar.pdf",
+    "url": "https://euval.com/wp-content/uploads/99.70-Blamar.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/99-70-blamar/"
+   },
+   {
+    "file": "documents/94.20-Blackan.pdf",
+    "url": "https://euval.com/wp-content/uploads/94.20-Blackan.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/94-20-blackan/"
+   },
+   {
+    "file": "documents/99.60-Blawhi.pdf",
+    "url": "https://euval.com/wp-content/uploads/99.60-Blawhi.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/99-60-blawhi/"
+   },
+   {
+    "file": "documents/99.50-Bilak.pdf",
+    "url": "https://euval.com/wp-content/uploads/99.50-Bilak.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/99-50-bilak/"
+   },
+   {
+    "file": "documents/99.80-Nekan.pdf",
+    "url": "https://euval.com/wp-content/uploads/99.80-Nekan.pdf",
+    "title": "Technical data sheet",
+    "kind": "technical",
+    "pages": 1,
+    "textFile": null,
+    "label": "Technical data sheet",
+    "languages": [
+     "de",
+     "en",
+     "it",
+     "fr",
+     "es"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/99-80-nekan/"
+   },
+   {
+    "file": "documents/Specification-en.pdf",
+    "url": "https://euval.com/wp-content/uploads/Specification-en.pdf",
+    "title": "Specification",
+    "kind": "technical",
+    "pages": 4,
+    "textFile": null,
+    "label": "Download the specifications",
+    "languages": [
+     "en"
+    ],
+    "sourceUrl": "https://euval.com/en/collections/standard/92-50-carbi/"
+   }
+  ],
+  "brandMediumValues": {
+   "sourceUrl": "https://euval.com/wp-content/uploads/Specification-en.pdf#page=4",
+   "heading": "EUVAL® MEDIUM VALUES",
+   "rows": [
+    [
+     "FLEXION RESISTANCE",
+     "EN 13748-1",
+     "≥ 5 N/mm²",
+     "9 N/mm²"
+    ],
+    [
+     "ABRASION RESISTANCE",
+     "EN 13748-1",
+     "≤ 30 cm³/ 50 cm²",
+     "17,8 cm³/ 50 cm²"
+    ],
+    [
+     "WATER ABSORPTION",
+     "EN 13748-1",
+     "≤ 8 %",
+     "3,1 %"
+    ],
+    [
+     "CLASSIFICATION OF ANTI SLIP PROPERTIES",
+     "DIN 51130",
+     null,
+     "R9 - R10 - R11"
+    ],
+    [
+     "FIRE RESISTANCE",
+     "EN 13748-1",
+     "A1fl NOT FLAMMABLE",
+     "A1fl NOT FLAMMABLE"
+    ],
+    [
+     "SPECIFIC GRAVITY",
+     null,
+     null,
+     "2.600 kg/m³"
+    ]
+   ],
+   "note": "EUVAL® averages across its terrazzo, not Matheria's: the colour sheets print Matheria's own values (technical[])."
+  },
+  "tolerances": [],
+  "laying": [],
+  "care": []
+ },
+ "products": [],
+ "notes": [
+  "Sources read on 2026-12-25: the English collection page, its 28 colour pages and each colour's one-page technical data sheet. The page's list of colours, in its order, is the list here.",
+  "Technical values: read from the text layer of each original sheet, whose own heading prints the colour's code and name; the heading, the norm, the required value and the EUVAL® value were compared for every colour with the colour page's own table and with the register of design #146, and agree. The declared requirement and the EUVAL® value are kept apart.",
+  "The colour pages' table adds a compressive strength that no sheet prints; it stays in webTechnical."
+ ]
+}
