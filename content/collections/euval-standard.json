@@ -1,0 +1,1472 @@
+{
+  "id": "euval-standard",
+  "slug": "euval-standard",
+  "status": "review",
+  "sources": [
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/92.50-Carbi.pdf",
+      "url": "https://euval.com/wp-content/uploads/92.50-Carbi.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/91.50-Kennha-2.pdf",
+      "url": "https://euval.com/wp-content/uploads/91.50-Kennha-2.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/92.40-Esco.pdf",
+      "url": "https://euval.com/wp-content/uploads/92.40-Esco.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/91.60-Kafuc.pdf",
+      "url": "https://euval.com/wp-content/uploads/91.60-Kafuc.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/92.60-Palma.pdf",
+      "url": "https://euval.com/wp-content/uploads/92.60-Palma.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/90.21-BA15.pdf",
+      "url": "https://euval.com/wp-content/uploads/90.21-BA15.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/90.22-BA25.pdf",
+      "url": "https://euval.com/wp-content/uploads/90.22-BA25.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/91.40-Sible.pdf",
+      "url": "https://euval.com/wp-content/uploads/91.40-Sible.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/93.00-Bono.pdf",
+      "url": "https://euval.com/wp-content/uploads/93.00-Bono.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/90.31-BOT15.pdf",
+      "url": "https://euval.com/wp-content/uploads/90.31-BOT15.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/90.32-BOT25.pdf",
+      "url": "https://euval.com/wp-content/uploads/90.32-BOT25.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/82.80-Vekra.pdf",
+      "url": "https://euval.com/wp-content/uploads/82.80-Vekra.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/93.50-Braghi.pdf",
+      "url": "https://euval.com/wp-content/uploads/93.50-Braghi.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/92.10-Ronuv.pdf",
+      "url": "https://euval.com/wp-content/uploads/92.10-Ronuv.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/94.32-Verdalp-25.pdf",
+      "url": "https://euval.com/wp-content/uploads/94.32-Verdalp-25.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/92.02-GV25.pdf",
+      "url": "https://euval.com/wp-content/uploads/92.02-GV25.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/93.10-Violeg.pdf",
+      "url": "https://euval.com/wp-content/uploads/93.10-Violeg.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/92.90-Legrey.pdf",
+      "url": "https://euval.com/wp-content/uploads/92.90-Legrey.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/92.30-Cargrey.pdf",
+      "url": "https://euval.com/wp-content/uploads/92.30-Cargrey.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/93.70-Pira.pdf",
+      "url": "https://euval.com/wp-content/uploads/93.70-Pira.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/93.40-Etna.pdf",
+      "url": "https://euval.com/wp-content/uploads/93.40-Etna.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/92.70-Gralo.pdf",
+      "url": "https://euval.com/wp-content/uploads/92.70-Gralo.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/92.80-Grebi.pdf",
+      "url": "https://euval.com/wp-content/uploads/92.80-Grebi.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/99.70-Blamar.pdf",
+      "url": "https://euval.com/wp-content/uploads/99.70-Blamar.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/94.20-Blackan.pdf",
+      "url": "https://euval.com/wp-content/uploads/94.20-Blackan.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/99.60-Blawhi.pdf",
+      "url": "https://euval.com/wp-content/uploads/99.60-Blawhi.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/99.50-Bilak.pdf",
+      "url": "https://euval.com/wp-content/uploads/99.50-Bilak.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Technical data sheet, technical (PDF)",
+      "file": "scraping/EUVAL/STANDARD/documents/99.80-Nekan.pdf",
+      "url": "https://euval.com/wp-content/uploads/99.80-Nekan.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, Specification, technical (PDF)",
+      "file": "scraping/EUVAL/MATHERIA/documents/Specification-en.pdf",
+      "url": "https://euval.com/wp-content/uploads/Specification-en.pdf",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "label": "Euval, website",
+      "file": null,
+      "url": "https://euval.com/en/collections/standard/",
+      "retrieved": "2026-12-25"
+    }
+  ],
+  "order": 1,
+  "unknown": [
+    "No article code is printed for a size, thickness or surface: the codes are the colours' (mixes').",
+    "The colour pages print a compressive strength that no sheet prints; it is not shown.",
+    "Euval prints its surfaces, sizes and thicknesses for all its terrazzo; no page or sheet read ties one to a colour of this collection, so the record shows none.",
+    "The collection page has no opening photograph. The record's photograph is the one Euval prints on the colour page of 92.02 GV25; Euval prints no photographer for it.",
+    "The short descriptions of the colours are Afoi Deli's draft (design #146), checked against each colour's page and swatch and awaiting the owner's review.",
+    "92.50 and 91.50 are printed «Carbi» and «Kennha» on the pages and «CARBI» and «KENNHA» on their sheets; the record keeps the pages' form.",
+    "The source prints no Greek: the Greek copy of this record translates its English text (Euval's Standard collection page (en), «Versatile and complete range of materials», with the 28 colours it lists and the colour pages' own descriptions; the chips seen on the 28 swatches) and awaits the owner's review.",
+    "The source prints no Greek: on the Greek page the technical table gives the printed words «Value required» as «Απαιτούμενη τιμή», through the site's word list (scripts/lib/digest/words.ts); figures, units, classes, codes, norms and names stay as printed, and the English page shows the table as printed. The Greek awaits the owner's review."
+  ],
+  "name": "Standard",
+  "brand": "euval",
+  "category": "natural-materials",
+  "sub": "natural-terrazzo",
+  "summary": {
+    "el": "Συλλογή terrazzo σε 28 χρώματα, από λευκό μάρμαρο Carrara έως μαύρες ψηφίδες σε ανθρακί βάση.",
+    "en": "A terrazzo collection in 28 colours, from white Carrara marble to black chips on an anthracite ground."
+  },
+  "intro": {
+    "el": "Η συλλογή Standard έχει 28 χρώματα: λευκά με μάρμαρο Carrara, μπεζ, γκρι, πράσινα, τερακότα και ανθρακί. Το μέγεθος της ψηφίδας αλλάζει από μείγμα σε μείγμα.",
+    "en": "Standard comes in 28 colours: whites with Carrara marble, beiges, greys, greens, terracotta and anthracite. The size of the chips changes from mix to mix."
+  },
+  "lead": {
+    "el": "Από λεπτόκοκκα μείγματα έως έντονες χρωματικές αντιθέσεις.",
+    "en": "From fine grains to bold contrasts."
+  },
+  "facts": [
+    {
+      "el": "28 χρώματα",
+      "en": "28 colours"
+    }
+  ],
+  "keyFacts": [],
+  "colours": [
+    {
+      "id": "carbi",
+      "name": "Carbi",
+      "swatch": "/media/euval/standard/92-50-carbi-euval-betonwerkstein.webp",
+      "status": "documented",
+      "note": {
+        "el": "92.50",
+        "en": "92.50"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Λευκές ψηφίδες μαρμάρου Carrara σε πολύ ανοιχτόχρωμη επιφάνεια.",
+        "en": "White Carrara marble gives the surface a bright, pale grain."
+      }
+    },
+    {
+      "id": "kennha",
+      "name": "Kennha",
+      "swatch": "/media/euval/standard/91-50-kennha-euval-betonwerkstein-1.webp",
+      "status": "documented",
+      "note": {
+        "el": "91.50",
+        "en": "91.50"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Λευκό μάρμαρο Carrara σε διαφορετικά μεγέθη πάνω σε λευκή βάση.",
+        "en": "Different sizes of white Carrara marble across a white base."
+      }
+    },
+    {
+      "id": "esco",
+      "name": "ESCO®",
+      "swatch": "/media/euval/standard/92-40-esco.webp",
+      "status": "documented",
+      "note": {
+        "el": "92.40",
+        "en": "92.40"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Μικρές μαύρες ψηφίδες ανάμεσα σε λευκές, σε γαλακτερή βάση.",
+        "en": "Black flecks break up the milky white ground and white chips."
+      }
+    },
+    {
+      "id": "kafuc",
+      "name": "KAFUC",
+      "swatch": "/media/euval/standard/91-60-kafuc.webp",
+      "status": "documented",
+      "note": {
+        "el": "91.60",
+        "en": "91.60"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Ασημόλευκες ψηφίδες και μικρά μαύρα στίγματα σε λευκή βάση.",
+        "en": "Silvery white chips and fine black specks on white."
+      }
+    },
+    {
+      "id": "palma",
+      "name": "PALMA",
+      "swatch": "/media/euval/standard/92-60-palma.webp",
+      "status": "documented",
+      "note": {
+        "el": "92.60",
+        "en": "92.60"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Ψηφίδες από ανοιχτό μπεζ έως καστανοκόκκινο.",
+        "en": "The chips range from pale beige to reddish brown."
+      }
+    },
+    {
+      "id": "ba15",
+      "name": "BA15",
+      "swatch": "/media/euval/standard/90-21-ba15.webp",
+      "status": "documented",
+      "note": {
+        "el": "90.21",
+        "en": "90.21"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Μπεζ και κοκκινωπές ψηφίδες σε βάση στο χρώμα του ελεφαντόδοντου.",
+        "en": "Beige and reddish marble chips on ivory."
+      }
+    },
+    {
+      "id": "ba25",
+      "name": "BA25",
+      "swatch": "/media/euval/standard/90-22-ba25.webp",
+      "status": "documented",
+      "note": {
+        "el": "90.22",
+        "en": "90.22"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Έντονο σχέδιο με μπεζ και κοκκινωπές ψηφίδες σε υπόλευκη βάση.",
+        "en": "Distinct beige and red fragments on an ivory ground."
+      }
+    },
+    {
+      "id": "sible",
+      "name": "SIBLE",
+      "swatch": "/media/euval/standard/91-40-sible.webp",
+      "status": "documented",
+      "note": {
+        "el": "91.40",
+        "en": "91.40"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Μικρές μαύρες λεπτομέρειες ανάμεσα στις μπεζ ψηφίδες.",
+        "en": "Black fragments stand out among beige chips."
+      }
+    },
+    {
+      "id": "bono",
+      "name": "BONO",
+      "swatch": "/media/euval/standard/93-00-bono.webp",
+      "status": "documented",
+      "note": {
+        "el": "93.00",
+        "en": "93.00"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Ανοιχτοί ουδέτεροι τόνοι με διακριτική υφή.",
+        "en": "A subtle grain in pale, neutral tones."
+      }
+    },
+    {
+      "id": "bot15",
+      "name": "BOT15",
+      "swatch": "/media/euval/standard/90-31-bot15.webp",
+      "status": "documented",
+      "note": {
+        "el": "90.31",
+        "en": "90.31"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Κρεμ και μπεζ ψηφίδες σε λευκή βάση.",
+        "en": "Cream and beige chips against white."
+      }
+    },
+    {
+      "id": "bot25",
+      "name": "BOT25",
+      "swatch": "/media/euval/standard/90-32-bot25.webp",
+      "status": "documented",
+      "note": {
+        "el": "90.32",
+        "en": "90.32"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Ζεστοί τόνοι μαρμάρου σε κρεμ βάση.",
+        "en": "Warm marble tones on a cream background."
+      }
+    },
+    {
+      "id": "vekra",
+      "name": "VEKRA",
+      "swatch": "/media/euval/standard/82-80-vekra.webp",
+      "status": "documented",
+      "note": {
+        "el": "82.80",
+        "en": "82.80"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Πράσινες και κόκκινες ψηφίδες με πινελιές ώχρας σε υπόλευκη βάση.",
+        "en": "Green, ochre and red flecks on ivory."
+      }
+    },
+    {
+      "id": "braghi",
+      "name": "BRAGHI",
+      "swatch": "/media/euval/standard/93-50-braghi.webp",
+      "status": "documented",
+      "note": {
+        "el": "93.50",
+        "en": "93.50"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Κόκκινο και ασημόλευκο μάρμαρο με σκούρα στίγματα.",
+        "en": "Red and silvery white marble with scattered dark flecks."
+      }
+    },
+    {
+      "id": "ronuv",
+      "name": "RONUV",
+      "swatch": "/media/euval/standard/92-10-ronuv.webp",
+      "status": "documented",
+      "note": {
+        "el": "92.10",
+        "en": "92.10"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Μείγμα μαρμάρων σε αποχρώσεις τερακότας.",
+        "en": "A blend of marbles in terracotta tones."
+      }
+    },
+    {
+      "id": "verdalp-25",
+      "name": "VERDALP 25",
+      "swatch": "/media/euval/standard/94-32-verdalp-25.webp",
+      "status": "documented",
+      "note": {
+        "el": "94.32",
+        "en": "94.32"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Απαλές και βαθιές αποχρώσεις του πράσινου.",
+        "en": "Pale green chips alongside deep forest tones."
+      }
+    },
+    {
+      "id": "gv25",
+      "name": "GV25",
+      "swatch": "/media/euval/standard/92-02-gv-25.webp",
+      "status": "documented",
+      "note": {
+        "el": "92.02",
+        "en": "92.02"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Λευκό, ασημί και μαύρο μάρμαρο με πινελιές ματζέντα.",
+        "en": "White, silver-grey and black marble with touches of magenta."
+      }
+    },
+    {
+      "id": "violeg",
+      "name": "VIOLEG",
+      "swatch": "/media/euval/standard/93-10-violeg.webp",
+      "status": "documented",
+      "note": {
+        "el": "93.10",
+        "en": "93.10"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Γκρι και γκριζοκάστανες ψηφίδες σε λευκή βάση με μαύρα στίγματα.",
+        "en": "Grey and taupe chips with black specks on white."
+      }
+    },
+    {
+      "id": "legrey",
+      "name": "LEGREY",
+      "swatch": "/media/euval/standard/92-90-legrey.webp",
+      "status": "documented",
+      "note": {
+        "el": "92.90",
+        "en": "92.90"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Γκρι μάρμαρο σε βάση στο χρώμα του γκρίζου μαργαριταριού.",
+        "en": "Grey marble chips on a pearl-grey base."
+      }
+    },
+    {
+      "id": "cargrey",
+      "name": "CARGREY®",
+      "swatch": "/media/euval/standard/92-30-cargrey.webp",
+      "status": "documented",
+      "note": {
+        "el": "92.30",
+        "en": "92.30"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Λευκές και γκριζοκάστανες ψηφίδες με μικρά μαύρα θραύσματα.",
+        "en": "White and taupe chips punctuated by small black fragments."
+      }
+    },
+    {
+      "id": "pira",
+      "name": "PIRA®",
+      "swatch": "/media/euval/standard/93-70-pira.webp",
+      "status": "documented",
+      "note": {
+        "el": "93.70",
+        "en": "93.70"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Ανοιχτή γκρι βάση με ασημόλευκες ψηφίδες και μαύρες λεπτομέρειες.",
+        "en": "Silvery white chips and dark accents on light grey."
+      }
+    },
+    {
+      "id": "etna",
+      "name": "ETNA",
+      "swatch": "/media/euval/standard/93-40-etna.webp",
+      "status": "documented",
+      "note": {
+        "el": "93.40",
+        "en": "93.40"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Λευκές και ασημόγκριζες ψηφίδες σε γκριζογάλανη βάση.",
+        "en": "White and silver-grey chips on a blue-grey ground."
+      }
+    },
+    {
+      "id": "gralo",
+      "name": "GRALO",
+      "swatch": "/media/euval/standard/92-70-gralo.webp",
+      "status": "documented",
+      "note": {
+        "el": "92.70",
+        "en": "92.70"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Μικρές λευκές ψηφίδες ανάμεσα σε διαφορετικούς τόνους του γκρι.",
+        "en": "Small white flecks among several shades of grey."
+      }
+    },
+    {
+      "id": "grebi",
+      "name": "GREBI",
+      "swatch": "/media/euval/standard/92-80-grebi.webp",
+      "status": "documented",
+      "note": {
+        "el": "92.80",
+        "en": "92.80"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Πυκνό σχέδιο σε διαδοχικούς τόνους του γκρι.",
+        "en": "A dense grain in closely spaced shades of grey."
+      }
+    },
+    {
+      "id": "blamar",
+      "name": "BLAMAR",
+      "swatch": "/media/euval/standard/99-70-blamar.webp",
+      "status": "documented",
+      "note": {
+        "el": "99.70",
+        "en": "99.70"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Μαύρες ψηφίδες σε σταχτιά βάση.",
+        "en": "Evenly spaced black chips on ash grey."
+      }
+    },
+    {
+      "id": "blackan",
+      "name": "BLACKAN",
+      "swatch": "/media/euval/standard/94-20-blackan.webp",
+      "status": "documented",
+      "note": {
+        "el": "94.20",
+        "en": "94.20"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Μαύρες ψηφίδες σε ανθρακί βάση.",
+        "en": "Black chips on an anthracite background."
+      }
+    },
+    {
+      "id": "blawhi",
+      "name": "BLAWHI",
+      "swatch": "/media/euval/standard/99-60-blawhi.webp",
+      "status": "documented",
+      "note": {
+        "el": "99.60",
+        "en": "99.60"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Φωτεινές λεπτομέρειες ανάμεσα σε κατάμαυρες ψηφίδες.",
+        "en": "Bright flecks between deep black fragments."
+      }
+    },
+    {
+      "id": "bilak",
+      "name": "BILAK",
+      "swatch": "/media/euval/standard/99-50-bilak.webp",
+      "status": "documented",
+      "note": {
+        "el": "99.50",
+        "en": "99.50"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Γκρι μάρμαρο ανάμεσα σε σκούρες ψηφίδες σε ανθρακί βάση.",
+        "en": "Grey marble highlights in a dark anthracite mix."
+      }
+    },
+    {
+      "id": "nekan",
+      "name": "NEKAN",
+      "swatch": "/media/euval/standard/99-80-nekan.webp",
+      "status": "documented",
+      "note": {
+        "el": "99.80",
+        "en": "99.80"
+      },
+      "group": {
+        "el": "Χρώματα",
+        "en": "Colours"
+      },
+      "desc": {
+        "el": "Οι λευκές ψηφίδες μαρμάρου ξεχωρίζουν πάνω στο ανθρακί.",
+        "en": "White marble chips contrast with an anthracite ground."
+      }
+    }
+  ],
+  "coverColours": [
+    "gv25",
+    "ronuv",
+    "cargrey"
+  ],
+  "surfaces": [],
+  "formats": {},
+  "formatLegend": [],
+  "material": {},
+  "applications": [
+    "floor"
+  ],
+  "thickness": [],
+  "formatGroups": [],
+  "media": {
+    "card": {
+      "src": "/media/euval/standard/92-02-gv25-schule-bulach.webp",
+      "width": 1600,
+      "height": 1600,
+      "alt": {
+        "el": "Σκαλοπάτια και καθίσματα από terrazzo 92.02 GV25 με μαύρες και χρωματιστές ψηφίδες, σε φωτεινό χώρο σχολείου με μεγάλα παράθυρα",
+        "en": "Steps and seating in 92.02 GV25 terrazzo with black and coloured chips, in a bright school hall with large windows"
+      },
+      "caption": {
+        "el": "92.02 GV25",
+        "en": "92.02 GV25"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  },
+  "technical": {
+    "columns": [
+      {
+        "el": "Απαιτούμενη τιμή",
+        "en": "Value required"
+      },
+      "92.50 Carbi",
+      "91.50 Kennha",
+      "92.40 ESCO®",
+      "91.60 KAFUC",
+      "92.60 PALMA",
+      "90.21 BA15",
+      "90.22 BA25",
+      "91.40 SIBLE",
+      "93.00 BONO",
+      "90.31 BOT15",
+      "90.32 BOT25",
+      "82.80 VEKRA",
+      "93.50 BRAGHI",
+      "92.10 RONUV",
+      "94.32 VERDALP 25",
+      "92.02 GV25",
+      "93.10 VIOLEG",
+      "92.90 LEGREY",
+      "92.30 CARGREY®",
+      "93.70 PIRA®",
+      "93.40 ETNA",
+      "92.70 GRALO",
+      "92.80 GREBI",
+      "99.70 BLAMAR",
+      "94.20 BLACKAN",
+      "99.60 BLAWHI",
+      "99.50 BILAK",
+      "99.80 NEKAN"
+    ],
+    "source": {
+      "el": "Euval, τα τεχνικά φυλλάδια των είκοσι οκτώ χρωμάτων Standard (ένα ανά χρώμα)",
+      "en": "Euval, the technical data sheets of the twenty-eight Standard colours (one per colour)"
+    },
+    "rows": [
+      {
+        "label": {
+          "el": "Αντοχή σε κάμψη",
+          "en": "Flexion resistance"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          "≥ 5 N/mm²",
+          "8,2 N/mm²",
+          "9 N/mm²",
+          "9,5 N/mm²",
+          "9,4 N/mm²",
+          "8,2 N/mm²",
+          "10 N/mm²",
+          "9,1 N/mm²",
+          "8,5 N/mm²",
+          "8,3 N/mm²",
+          "9,7 N/mm²",
+          "9,3 N/mm²",
+          "9,5 N/mm²",
+          "10,5 N/mm²",
+          "9,2 N/mm²",
+          "8,3 N/mm²",
+          "8 N/mm²",
+          "9,2 N/mm²",
+          "9,1 N/mm²",
+          "9,2 N/mm²",
+          "9,4 N/mm²",
+          "8,7 N/mm²",
+          "8,9 N/mm²",
+          "8,4 N/mm²",
+          "10 N/mm²",
+          "9,5 N/mm²",
+          "8,1 N/mm²",
+          "8,5 N/mm²",
+          "9,8 N/mm²"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντοχή σε τριβή",
+          "en": "Abrasion resistance"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          "≤ 30 cm³/ 50 cm²",
+          "15,3 cm³/ 50 cm²",
+          "17,8 cm³/ 50 cm²",
+          "13 cm³/ 50 cm²",
+          "16,4 cm³/ 50 cm²",
+          "15,5 cm³/ 50 cm²",
+          "15,1 cm³/ 50 cm²",
+          "18,1 cm³/ 50 cm²",
+          "17,4 cm³/ 50 cm²",
+          "14,7 cm³/ 50 cm²",
+          "15,1 cm³/ 50 cm²",
+          "17,1 cm³/ 50 cm²",
+          "15,2 cm³/ 50 cm²",
+          "16,9 cm³/ 50 cm²",
+          "18,7 cm³/ 50 cm²",
+          "15,5 cm³/ 50 cm²",
+          "13,4 cm³/ 50 cm²",
+          "14,9 cm³/ 50 cm²",
+          "15,9 cm³/ 50 cm²",
+          "18 cm³/ 50 cm²",
+          "13,2 cm³/ 50 cm²",
+          "14,9 cm³/ 50 cm²",
+          "16,3 cm³/ 50 cm²",
+          "12,9 cm³/ 50 cm²",
+          "14,1 cm³/ 50 cm²",
+          "15,1 cm³/ 50 cm²",
+          "15,2 cm³/ 50 cm²",
+          "15,7 cm³/ 50 cm²",
+          "14 cm³/ 50 cm²"
+        ]
+      },
+      {
+        "label": {
+          "el": "Υδαταπορρόφηση",
+          "en": "Water absorption"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          "≤ 8 %",
+          "2,8 %",
+          "3,1 %",
+          "2,9 %",
+          "3,7 %",
+          "3 %",
+          "3,1 %",
+          "3,3 %",
+          "4,3 %",
+          "4,2 %",
+          "2,8 %",
+          "3,2 %",
+          "3,5 %",
+          "3,1 %",
+          "3,9 %",
+          "3,7 %",
+          "4,1 %",
+          "3,3 %",
+          "2,8 %",
+          "2,8 %",
+          "3,7 %",
+          "3 %",
+          "2,8 %",
+          "3,4 %",
+          "3,8 %",
+          "3,7 %",
+          "3,5 %",
+          "3,2 %",
+          "3,7 %"
+        ]
+      },
+      {
+        "label": {
+          "el": "Κατάταξη αντιολισθητικότητας",
+          "en": "Classification of anti slip properties"
+        },
+        "norm": "DIN 51130",
+        "values": [
+          "",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11",
+          "R9 - R10 - R11"
+        ]
+      },
+      {
+        "label": {
+          "el": "Αντίδραση στη φωτιά",
+          "en": "Fire resistance"
+        },
+        "norm": "EN 13748-1",
+        "values": [
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          },
+          {
+            "el": "A1fl Μη εύφλεκτο",
+            "en": "A1fl NOT FLAMMABLE"
+          }
+        ],
+        "span": true
+      },
+      {
+        "label": {
+          "el": "Ειδικό βάρος",
+          "en": "Specific gravity"
+        },
+        "norm": "",
+        "values": [
+          "",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³",
+          "2.600 kg/m³"
+        ]
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.50 Carbi",
+        "en": "Technical data sheet 92.50 Carbi"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 91.50 Kennha",
+        "en": "Technical data sheet 91.50 Kennha"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.40 ESCO®",
+        "en": "Technical data sheet 92.40 ESCO®"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 91.60 KAFUC",
+        "en": "Technical data sheet 91.60 KAFUC"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.60 PALMA",
+        "en": "Technical data sheet 92.60 PALMA"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 90.21 BA15",
+        "en": "Technical data sheet 90.21 BA15"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 90.22 BA25",
+        "en": "Technical data sheet 90.22 BA25"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 91.40 SIBLE",
+        "en": "Technical data sheet 91.40 SIBLE"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 93.00 BONO",
+        "en": "Technical data sheet 93.00 BONO"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 90.31 BOT15",
+        "en": "Technical data sheet 90.31 BOT15"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 90.32 BOT25",
+        "en": "Technical data sheet 90.32 BOT25"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 82.80 VEKRA",
+        "en": "Technical data sheet 82.80 VEKRA"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 93.50 BRAGHI",
+        "en": "Technical data sheet 93.50 BRAGHI"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.10 RONUV",
+        "en": "Technical data sheet 92.10 RONUV"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 94.32 VERDALP 25",
+        "en": "Technical data sheet 94.32 VERDALP 25"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.02 GV25",
+        "en": "Technical data sheet 92.02 GV25"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 93.10 VIOLEG",
+        "en": "Technical data sheet 93.10 VIOLEG"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.90 LEGREY",
+        "en": "Technical data sheet 92.90 LEGREY"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.30 CARGREY®",
+        "en": "Technical data sheet 92.30 CARGREY®"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 93.70 PIRA®",
+        "en": "Technical data sheet 93.70 PIRA®"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 93.40 ETNA",
+        "en": "Technical data sheet 93.40 ETNA"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.70 GRALO",
+        "en": "Technical data sheet 92.70 GRALO"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.80 GREBI",
+        "en": "Technical data sheet 92.80 GREBI"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 99.70 BLAMAR",
+        "en": "Technical data sheet 99.70 BLAMAR"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 94.20 BLACKAN",
+        "en": "Technical data sheet 94.20 BLACKAN"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 99.60 BLAWHI",
+        "en": "Technical data sheet 99.60 BLAWHI"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 99.50 BILAK",
+        "en": "Technical data sheet 99.50 BILAK"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 99.80 NEKAN",
+        "en": "Technical data sheet 99.80 NEKAN"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    },
+    {
+      "label": {
+        "el": "Προδιαγραφές terrazzo EUVAL®",
+        "en": "EUVAL® terrazzo specification"
+      },
+      "type": "PDF",
+      "sizeBytes": null,
+      "languages": [],
+      "source": "Euragglo s.r.l.",
+      "status": "request",
+      "file": null
+    }
+  ],
+  "enquiry": {
+    "types": [
+      "samples",
+      "info"
+    ]
+  }
+}

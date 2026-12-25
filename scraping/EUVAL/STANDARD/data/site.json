@@ -1,0 +1,1627 @@
+{
+  "slug": "euval-standard",
+  "category": "natural-materials",
+  "sub": "natural-terrazzo",
+  "order": 1,
+  "coverColours": [
+    "GV25",
+    "RONUV",
+    "CARGREY®"
+  ],
+  "options": "colours",
+  "optionsGroup": {
+    "el": "Χρώματα",
+    "en": "Colours"
+  },
+  "copy": {
+    "summary": {
+      "el": "Συλλογή terrazzo σε 28 χρώματα, από λευκό μάρμαρο Carrara έως μαύρες ψηφίδες σε ανθρακί βάση.",
+      "en": "A terrazzo collection in 28 colours, from white Carrara marble to black chips on an anthracite ground."
+    },
+    "intro": {
+      "el": "Η συλλογή Standard έχει 28 χρώματα: λευκά με μάρμαρο Carrara, μπεζ, γκρι, πράσινα, τερακότα και ανθρακί. Το μέγεθος της ψηφίδας αλλάζει από μείγμα σε μείγμα.",
+      "en": "Standard comes in 28 colours: whites with Carrara marble, beiges, greys, greens, terracotta and anthracite. The size of the chips changes from mix to mix."
+    },
+    "lead": {
+      "el": "Από λεπτόκοκκα μείγματα έως έντονες χρωματικές αντιθέσεις.",
+      "en": "From fine grains to bold contrasts."
+    },
+    "source": "Euval's Standard collection page (en), «Versatile and complete range of materials», with the 28 colours it lists and the colour pages' own descriptions; the chips seen on the 28 swatches",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "28 χρώματα",
+      "en": "28 colours"
+    }
+  ],
+  "glossary": {
+    "Flexion resistance": "Αντοχή σε κάμψη",
+    "Abrasion resistance": "Αντοχή σε τριβή",
+    "Water absorption": "Υδαταπορρόφηση",
+    "Classification of anti slip properties": "Κατάταξη αντιολισθητικότητας",
+    "Fire resistance": "Αντίδραση στη φωτιά",
+    "Specific gravity": "Ειδικό βάρος",
+    "A1fl NOT FLAMMABLE": "A1fl Μη εύφλεκτο"
+  },
+  "optionImages": [
+    {
+      "option": "Carbi",
+      "image": "images/92-50-carbi-euval-betonwerkstein.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/92-50-carbi/) holds this picture over the heading «92.50 Carbi»."
+    },
+    {
+      "option": "Kennha",
+      "image": "images/91-50-kennha-euval-betonwerkstein-1.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/91-50-kennha/) holds this picture over the heading «91.50 Kennha»."
+    },
+    {
+      "option": "ESCO®",
+      "image": "images/92.40-ESCO.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/92-40-esco/) holds this picture over the heading «92.40 ESCO®»."
+    },
+    {
+      "option": "KAFUC",
+      "image": "images/91.60-KAFUC.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/91-60-kafuc/) holds this picture over the heading «91.60 KAFUC»."
+    },
+    {
+      "option": "PALMA",
+      "image": "images/92.60-PALMA.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/92-60-palma/) holds this picture over the heading «92.60 PALMA»."
+    },
+    {
+      "option": "BA15",
+      "image": "images/90.21-BA15.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/90-21-ba15/) holds this picture over the heading «90.21 BA15»."
+    },
+    {
+      "option": "BA25",
+      "image": "images/90.22-BA25.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/90-22-ba25/) holds this picture over the heading «90.22 BA25»."
+    },
+    {
+      "option": "SIBLE",
+      "image": "images/91.40-SIBLE.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/91-40-sible/) holds this picture over the heading «91.40 SIBLE»."
+    },
+    {
+      "option": "BONO",
+      "image": "images/93.00-BONO.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/93-00-bono/) holds this picture over the heading «93.00 BONO»."
+    },
+    {
+      "option": "BOT15",
+      "image": "images/90.31-BOT15.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/90-31-bot15/) holds this picture over the heading «90.31 BOT15»."
+    },
+    {
+      "option": "BOT25",
+      "image": "images/90.32-BOT25.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/90-32-bot25/) holds this picture over the heading «90.32 BOT25»."
+    },
+    {
+      "option": "VEKRA",
+      "image": "images/82.80-VEKRA.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/82-80-vekra/) holds this picture over the heading «82.80 VEKRA»."
+    },
+    {
+      "option": "BRAGHI",
+      "image": "images/93.50-BRAGHI.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/93-50-braghi/) holds this picture over the heading «93.50 BRAGHI»."
+    },
+    {
+      "option": "RONUV",
+      "image": "images/92.10-RONUV.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/92-10-ronuv/) holds this picture over the heading «92.10 RONUV»."
+    },
+    {
+      "option": "VERDALP 25",
+      "image": "images/94.32-VERDALP-25.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/94-32-verdalp-25/) holds this picture over the heading «94.32 VERDALP 25»."
+    },
+    {
+      "option": "GV25",
+      "image": "images/92.02-GV-25.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/92-02-gv25/) holds this picture over the heading «92.02 GV25»."
+    },
+    {
+      "option": "VIOLEG",
+      "image": "images/93.10-VIOLEG.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/93-10-violeg/) holds this picture over the heading «93.10 VIOLEG»."
+    },
+    {
+      "option": "LEGREY",
+      "image": "images/92.90-LEGREY.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/92-90-legrey/) holds this picture over the heading «92.90 LEGREY»."
+    },
+    {
+      "option": "CARGREY®",
+      "image": "images/92.30-CARGREY.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/92-30-cargrey/) holds this picture over the heading «92.30 CARGREY®»."
+    },
+    {
+      "option": "PIRA®",
+      "image": "images/93.70-PIRA.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/93-70-pira/) holds this picture over the heading «93.70 PIRA®»."
+    },
+    {
+      "option": "ETNA",
+      "image": "images/93-40-ETNA.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/93-40-etna/) holds this picture over the heading «93.40 ETNA»."
+    },
+    {
+      "option": "GRALO",
+      "image": "images/92.70-GRALO.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/92-70-gralo/) holds this picture over the heading «92.70 GRALO»."
+    },
+    {
+      "option": "GREBI",
+      "image": "images/92.80-GREBI.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/92-80-grebi/) holds this picture over the heading «92.80 GREBI»."
+    },
+    {
+      "option": "BLAMAR",
+      "image": "images/99.70-BLAMAR.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/99-70-blamar/) holds this picture over the heading «99.70 BLAMAR»."
+    },
+    {
+      "option": "BLACKAN",
+      "image": "images/94.20-BLACKAN.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/94-20-blackan/) holds this picture over the heading «94.20 BLACKAN»."
+    },
+    {
+      "option": "BLAWHI",
+      "image": "images/99.60-BLAWHI.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/99-60-blawhi/) holds this picture over the heading «99.60 BLAWHI»."
+    },
+    {
+      "option": "BILAK",
+      "image": "images/99.50-BILAK.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/99-50-bilak/) holds this picture over the heading «99.50 BILAK»."
+    },
+    {
+      "option": "NEKAN",
+      "image": "images/99.80-NEKAN.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/standard/99-80-nekan/) holds this picture over the heading «99.80 NEKAN»."
+    }
+  ],
+  "optionDetails": [
+    {
+      "option": "Carbi",
+      "desc": {
+        "el": "Λευκές ψηφίδες μαρμάρου Carrara σε πολύ ανοιχτόχρωμη επιφάνεια.",
+        "en": "White Carrara marble gives the surface a bright, pale grain."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/92-50-carbi/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "Kennha",
+      "desc": {
+        "el": "Λευκό μάρμαρο Carrara σε διαφορετικά μεγέθη πάνω σε λευκή βάση.",
+        "en": "Different sizes of white Carrara marble across a white base."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/91-50-kennha/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "ESCO®",
+      "desc": {
+        "el": "Μικρές μαύρες ψηφίδες ανάμεσα σε λευκές, σε γαλακτερή βάση.",
+        "en": "Black flecks break up the milky white ground and white chips."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/92-40-esco/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "KAFUC",
+      "desc": {
+        "el": "Ασημόλευκες ψηφίδες και μικρά μαύρα στίγματα σε λευκή βάση.",
+        "en": "Silvery white chips and fine black specks on white."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/91-60-kafuc/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "PALMA",
+      "desc": {
+        "el": "Ψηφίδες από ανοιχτό μπεζ έως καστανοκόκκινο.",
+        "en": "The chips range from pale beige to reddish brown."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/92-60-palma/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "BA15",
+      "desc": {
+        "el": "Μπεζ και κοκκινωπές ψηφίδες σε βάση στο χρώμα του ελεφαντόδοντου.",
+        "en": "Beige and reddish marble chips on ivory."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/90-21-ba15/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "BA25",
+      "desc": {
+        "el": "Έντονο σχέδιο με μπεζ και κοκκινωπές ψηφίδες σε υπόλευκη βάση.",
+        "en": "Distinct beige and red fragments on an ivory ground."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/90-22-ba25/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "SIBLE",
+      "desc": {
+        "el": "Μικρές μαύρες λεπτομέρειες ανάμεσα στις μπεζ ψηφίδες.",
+        "en": "Black fragments stand out among beige chips."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/91-40-sible/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "BONO",
+      "desc": {
+        "el": "Ανοιχτοί ουδέτεροι τόνοι με διακριτική υφή.",
+        "en": "A subtle grain in pale, neutral tones."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/93-00-bono/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "BOT15",
+      "desc": {
+        "el": "Κρεμ και μπεζ ψηφίδες σε λευκή βάση.",
+        "en": "Cream and beige chips against white."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/90-31-bot15/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "BOT25",
+      "desc": {
+        "el": "Ζεστοί τόνοι μαρμάρου σε κρεμ βάση.",
+        "en": "Warm marble tones on a cream background."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/90-32-bot25/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "VEKRA",
+      "desc": {
+        "el": "Πράσινες και κόκκινες ψηφίδες με πινελιές ώχρας σε υπόλευκη βάση.",
+        "en": "Green, ochre and red flecks on ivory."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/82-80-vekra/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "BRAGHI",
+      "desc": {
+        "el": "Κόκκινο και ασημόλευκο μάρμαρο με σκούρα στίγματα.",
+        "en": "Red and silvery white marble with scattered dark flecks."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/93-50-braghi/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "RONUV",
+      "desc": {
+        "el": "Μείγμα μαρμάρων σε αποχρώσεις τερακότας.",
+        "en": "A blend of marbles in terracotta tones."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/92-10-ronuv/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "VERDALP 25",
+      "desc": {
+        "el": "Απαλές και βαθιές αποχρώσεις του πράσινου.",
+        "en": "Pale green chips alongside deep forest tones."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/94-32-verdalp-25/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "GV25",
+      "desc": {
+        "el": "Λευκό, ασημί και μαύρο μάρμαρο με πινελιές ματζέντα.",
+        "en": "White, silver-grey and black marble with touches of magenta."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/92-02-gv25/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "VIOLEG",
+      "desc": {
+        "el": "Γκρι και γκριζοκάστανες ψηφίδες σε λευκή βάση με μαύρα στίγματα.",
+        "en": "Grey and taupe chips with black specks on white."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/93-10-violeg/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "LEGREY",
+      "desc": {
+        "el": "Γκρι μάρμαρο σε βάση στο χρώμα του γκρίζου μαργαριταριού.",
+        "en": "Grey marble chips on a pearl-grey base."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/92-90-legrey/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "CARGREY®",
+      "desc": {
+        "el": "Λευκές και γκριζοκάστανες ψηφίδες με μικρά μαύρα θραύσματα.",
+        "en": "White and taupe chips punctuated by small black fragments."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/92-30-cargrey/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "PIRA®",
+      "desc": {
+        "el": "Ανοιχτή γκρι βάση με ασημόλευκες ψηφίδες και μαύρες λεπτομέρειες.",
+        "en": "Silvery white chips and dark accents on light grey."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/93-70-pira/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "ETNA",
+      "desc": {
+        "el": "Λευκές και ασημόγκριζες ψηφίδες σε γκριζογάλανη βάση.",
+        "en": "White and silver-grey chips on a blue-grey ground."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/93-40-etna/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "GRALO",
+      "desc": {
+        "el": "Μικρές λευκές ψηφίδες ανάμεσα σε διαφορετικούς τόνους του γκρι.",
+        "en": "Small white flecks among several shades of grey."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/92-70-gralo/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "GREBI",
+      "desc": {
+        "el": "Πυκνό σχέδιο σε διαδοχικούς τόνους του γκρι.",
+        "en": "A dense grain in closely spaced shades of grey."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/92-80-grebi/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "BLAMAR",
+      "desc": {
+        "el": "Μαύρες ψηφίδες σε σταχτιά βάση.",
+        "en": "Evenly spaced black chips on ash grey."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/99-70-blamar/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "BLACKAN",
+      "desc": {
+        "el": "Μαύρες ψηφίδες σε ανθρακί βάση.",
+        "en": "Black chips on an anthracite background."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/94-20-blackan/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "BLAWHI",
+      "desc": {
+        "el": "Φωτεινές λεπτομέρειες ανάμεσα σε κατάμαυρες ψηφίδες.",
+        "en": "Bright flecks between deep black fragments."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/99-60-blawhi/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "BILAK",
+      "desc": {
+        "el": "Γκρι μάρμαρο ανάμεσα σε σκούρες ψηφίδες σε ανθρακί βάση.",
+        "en": "Grey marble highlights in a dark anthracite mix."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/99-50-bilak/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "NEKAN",
+      "desc": {
+        "el": "Οι λευκές ψηφίδες μαρμάρου ξεχωρίζουν πάνω στο ανθρακί.",
+        "en": "White marble chips contrast with an anthracite ground."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/standard/99-80-nekan/) and its swatch, as collected.json holds them"
+    }
+  ],
+  "applications": [
+    {
+      "from": "Floor tiles / Stairs / Skirtings and stairs-skirtings / Slabs («Find out how to customize your project», every colour page)",
+      "as": [
+        "floor"
+      ]
+    }
+  ],
+  "brandWide": {},
+  "media": {
+    "card": {
+      "file": "images/92.02-GV25-Schule-Bulach.jpg",
+      "alt": {
+        "el": "Σκαλοπάτια και καθίσματα από terrazzo 92.02 GV25 με μαύρες και χρωματιστές ψηφίδες, σε φωτεινό χώρο σχολείου με μεγάλα παράθυρα",
+        "en": "Steps and seating in 92.02 GV25 terrazzo with black and coloured chips, in a bright school hall with large windows"
+      },
+      "caption": "none",
+      "shows": {
+        "name": "92.02 GV25",
+        "proof": "Euval prints this photograph on the colour page of 92.02 GV25 (https://euval.com/en/collections/standard/92-02-gv25/), headed «92.02 GV25»; the file's own name names the colour; seen, the terrazzo in it matches the colour's swatch."
+      }
+    }
+  },
+  "downloads": [
+    {
+      "document": "documents/92.50-Carbi.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.50 Carbi",
+        "en": "Technical data sheet 92.50 Carbi"
+      }
+    },
+    {
+      "document": "documents/91.50-Kennha-2.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 91.50 Kennha",
+        "en": "Technical data sheet 91.50 Kennha"
+      }
+    },
+    {
+      "document": "documents/92.40-Esco.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.40 ESCO®",
+        "en": "Technical data sheet 92.40 ESCO®"
+      }
+    },
+    {
+      "document": "documents/91.60-Kafuc.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 91.60 KAFUC",
+        "en": "Technical data sheet 91.60 KAFUC"
+      }
+    },
+    {
+      "document": "documents/92.60-Palma.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.60 PALMA",
+        "en": "Technical data sheet 92.60 PALMA"
+      }
+    },
+    {
+      "document": "documents/90.21-BA15.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 90.21 BA15",
+        "en": "Technical data sheet 90.21 BA15"
+      }
+    },
+    {
+      "document": "documents/90.22-BA25.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 90.22 BA25",
+        "en": "Technical data sheet 90.22 BA25"
+      }
+    },
+    {
+      "document": "documents/91.40-Sible.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 91.40 SIBLE",
+        "en": "Technical data sheet 91.40 SIBLE"
+      }
+    },
+    {
+      "document": "documents/93.00-Bono.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 93.00 BONO",
+        "en": "Technical data sheet 93.00 BONO"
+      }
+    },
+    {
+      "document": "documents/90.31-BOT15.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 90.31 BOT15",
+        "en": "Technical data sheet 90.31 BOT15"
+      }
+    },
+    {
+      "document": "documents/90.32-BOT25.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 90.32 BOT25",
+        "en": "Technical data sheet 90.32 BOT25"
+      }
+    },
+    {
+      "document": "documents/82.80-Vekra.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 82.80 VEKRA",
+        "en": "Technical data sheet 82.80 VEKRA"
+      }
+    },
+    {
+      "document": "documents/93.50-Braghi.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 93.50 BRAGHI",
+        "en": "Technical data sheet 93.50 BRAGHI"
+      }
+    },
+    {
+      "document": "documents/92.10-Ronuv.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.10 RONUV",
+        "en": "Technical data sheet 92.10 RONUV"
+      }
+    },
+    {
+      "document": "documents/94.32-Verdalp-25.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 94.32 VERDALP 25",
+        "en": "Technical data sheet 94.32 VERDALP 25"
+      }
+    },
+    {
+      "document": "documents/92.02-GV25.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.02 GV25",
+        "en": "Technical data sheet 92.02 GV25"
+      }
+    },
+    {
+      "document": "documents/93.10-Violeg.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 93.10 VIOLEG",
+        "en": "Technical data sheet 93.10 VIOLEG"
+      }
+    },
+    {
+      "document": "documents/92.90-Legrey.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.90 LEGREY",
+        "en": "Technical data sheet 92.90 LEGREY"
+      }
+    },
+    {
+      "document": "documents/92.30-Cargrey.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.30 CARGREY®",
+        "en": "Technical data sheet 92.30 CARGREY®"
+      }
+    },
+    {
+      "document": "documents/93.70-Pira.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 93.70 PIRA®",
+        "en": "Technical data sheet 93.70 PIRA®"
+      }
+    },
+    {
+      "document": "documents/93.40-Etna.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 93.40 ETNA",
+        "en": "Technical data sheet 93.40 ETNA"
+      }
+    },
+    {
+      "document": "documents/92.70-Gralo.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.70 GRALO",
+        "en": "Technical data sheet 92.70 GRALO"
+      }
+    },
+    {
+      "document": "documents/92.80-Grebi.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 92.80 GREBI",
+        "en": "Technical data sheet 92.80 GREBI"
+      }
+    },
+    {
+      "document": "documents/99.70-Blamar.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 99.70 BLAMAR",
+        "en": "Technical data sheet 99.70 BLAMAR"
+      }
+    },
+    {
+      "document": "documents/94.20-Blackan.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 94.20 BLACKAN",
+        "en": "Technical data sheet 94.20 BLACKAN"
+      }
+    },
+    {
+      "document": "documents/99.60-Blawhi.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 99.60 BLAWHI",
+        "en": "Technical data sheet 99.60 BLAWHI"
+      }
+    },
+    {
+      "document": "documents/99.50-Bilak.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 99.50 BILAK",
+        "en": "Technical data sheet 99.50 BILAK"
+      }
+    },
+    {
+      "document": "documents/99.80-Nekan.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 99.80 NEKAN",
+        "en": "Technical data sheet 99.80 NEKAN"
+      }
+    },
+    {
+      "document": "documents/Specification-en.pdf",
+      "label": {
+        "el": "Προδιαγραφές terrazzo EUVAL®",
+        "en": "EUVAL® terrazzo specification"
+      }
+    }
+  ],
+  "technical": {
+    "source": {
+      "el": "Euval, τα τεχνικά φυλλάδια των είκοσι οκτώ χρωμάτων Standard (ένα ανά χρώμα)",
+      "en": "Euval, the technical data sheets of the twenty-eight Standard colours (one per colour)"
+    },
+    "columns": [
+      {
+        "heading": "Value required",
+        "value": "requirement"
+      },
+      {
+        "heading": "92.50 Carbi",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "Carbi"
+          ]
+        }
+      },
+      {
+        "heading": "91.50 Kennha",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "Kennha"
+          ]
+        }
+      },
+      {
+        "heading": "92.40 ESCO®",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "ESCO®"
+          ]
+        }
+      },
+      {
+        "heading": "91.60 KAFUC",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "KAFUC"
+          ]
+        }
+      },
+      {
+        "heading": "92.60 PALMA",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "PALMA"
+          ]
+        }
+      },
+      {
+        "heading": "90.21 BA15",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "BA15"
+          ]
+        }
+      },
+      {
+        "heading": "90.22 BA25",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "BA25"
+          ]
+        }
+      },
+      {
+        "heading": "91.40 SIBLE",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "SIBLE"
+          ]
+        }
+      },
+      {
+        "heading": "93.00 BONO",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "BONO"
+          ]
+        }
+      },
+      {
+        "heading": "90.31 BOT15",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "BOT15"
+          ]
+        }
+      },
+      {
+        "heading": "90.32 BOT25",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "BOT25"
+          ]
+        }
+      },
+      {
+        "heading": "82.80 VEKRA",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "VEKRA"
+          ]
+        }
+      },
+      {
+        "heading": "93.50 BRAGHI",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "BRAGHI"
+          ]
+        }
+      },
+      {
+        "heading": "92.10 RONUV",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "RONUV"
+          ]
+        }
+      },
+      {
+        "heading": "94.32 VERDALP 25",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "VERDALP 25"
+          ]
+        }
+      },
+      {
+        "heading": "92.02 GV25",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "GV25"
+          ]
+        }
+      },
+      {
+        "heading": "93.10 VIOLEG",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "VIOLEG"
+          ]
+        }
+      },
+      {
+        "heading": "92.90 LEGREY",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "LEGREY"
+          ]
+        }
+      },
+      {
+        "heading": "92.30 CARGREY®",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "CARGREY®"
+          ]
+        }
+      },
+      {
+        "heading": "93.70 PIRA®",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "PIRA®"
+          ]
+        }
+      },
+      {
+        "heading": "93.40 ETNA",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "ETNA"
+          ]
+        }
+      },
+      {
+        "heading": "92.70 GRALO",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "GRALO"
+          ]
+        }
+      },
+      {
+        "heading": "92.80 GREBI",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "GREBI"
+          ]
+        }
+      },
+      {
+        "heading": "99.70 BLAMAR",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "BLAMAR"
+          ]
+        }
+      },
+      {
+        "heading": "94.20 BLACKAN",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "BLACKAN"
+          ]
+        }
+      },
+      {
+        "heading": "99.60 BLAWHI",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "BLAWHI"
+          ]
+        }
+      },
+      {
+        "heading": "99.50 BILAK",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "BILAK"
+          ]
+        }
+      },
+      {
+        "heading": "99.80 NEKAN",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "NEKAN"
+          ]
+        }
+      }
+    ],
+    "fixes": [
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "Carbi"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "Carbi"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "Kennha"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "Kennha"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "ESCO®"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "ESCO®"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "KAFUC"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "KAFUC"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "PALMA"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "PALMA"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BA15"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BA15"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BA25"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BA25"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "SIBLE"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "SIBLE"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BONO"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BONO"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BOT15"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BOT15"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BOT25"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BOT25"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "VEKRA"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "VEKRA"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BRAGHI"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BRAGHI"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "RONUV"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "RONUV"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "VERDALP 25"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "VERDALP 25"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "GV25"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "GV25"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "VIOLEG"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "VIOLEG"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "LEGREY"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "LEGREY"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "CARGREY®"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "CARGREY®"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "PIRA®"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "PIRA®"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "ETNA"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "ETNA"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "GRALO"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "GRALO"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "GREBI"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "GREBI"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BLAMAR"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BLAMAR"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BLACKAN"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BLACKAN"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BLAWHI"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BLAWHI"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BILAK"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BILAK"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "NEKAN"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "NEKAN"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      }
+    ],
+    "blanks": [
+      {
+        "label": "Classification of anti slip properties",
+        "column": "Value required",
+        "note": "Every colour sheet leaves the anti-slip row's «Norm required values» cell empty (read on the 28 sheets, 2026-12-25)."
+      },
+      {
+        "label": "Specific gravity",
+        "column": "Value required",
+        "note": "Every colour sheet leaves the specific gravity row's «Norm required values» cell empty, and its norm cell too (read on the 28 sheets, 2026-12-25)."
+      }
+    ]
+  },
+  "leftOut": {
+    "collection.familyAsOwnerWrote": "The owner's family words, which the record states by its category and sub-category.",
+    "collection.pageUrlIt": "The Italian page, compared by the collector; the record cites the English page.",
+    "collection.printedName": "The forms the name is printed in; the record names it «Standard».",
+    "collection.brandMediumValues": "Euval's medium values for all its terrazzo, read on 2026-11-21; the table shows this collection's own sheets.",
+    "collection.intro[].role": "The collector's mark that the first line is the page's subtitle, which the copy does not use.",
+    "collection.features[].scope": "The collector's note that these sentences describe EUVAL® terrazzo in general.",
+    "collection.colours[].printed": "The collector's record of where each colour's name and code are printed.",
+    "collection.colours[].subtitle": "Each colour page's subtitle, which carries prestige words.",
+    "collection.colours[].description": "Each colour page's description, which carries prestige words; the short descriptions rest on what it says of the chips and the ground.",
+    "collection.colours[].pagePhoto": "Each colour page's photograph of the colour's slab in Euval's production hall (seen); the record shows none.",
+    "collection.colours[].colourPage": "Each colour's own page, cited in the swatches' proofs.",
+    "collection.colours[].technicalSheet": "Each colour's sheet, offered among the downloads under its code and name.",
+    "collection.colours[].webTechnical": "Each colour page's own technical list, which agrees with its sheet; the table shows the sheet.",
+    "collection.technical[].code": "The colour's code, named in the table's column headings.",
+    "collection.documents[].label": "The printed link text; the downloads give each file its label in both languages.",
+    "collection.documents[].languages": "The languages each sheet prints."
+  },
+  "enquiry": [
+    "samples",
+    "info"
+  ],
+  "unknown": [
+    "No article code is printed for a size, thickness or surface: the codes are the colours' (mixes').",
+    "The colour pages print a compressive strength that no sheet prints; it is not shown.",
+    "Euval prints its surfaces, sizes and thicknesses for all its terrazzo; no page or sheet read ties one to a colour of this collection, so the record shows none.",
+    "The collection page has no opening photograph. The record's photograph is the one Euval prints on the colour page of 92.02 GV25; Euval prints no photographer for it.",
+    "The short descriptions of the colours are Afoi Deli's draft (design #146), checked against each colour's page and swatch and awaiting the owner's review.",
+    "92.50 and 91.50 are printed «Carbi» and «Kennha» on the pages and «CARBI» and «KENNHA» on their sheets; the record keeps the pages' form."
+  ],
+  "notes": [
+    "Built on 2026-12-25 from the pages and the original files of that day (the owner's computer keeps them under scraping/EUVAL/STANDARD/).",
+    "Pictures viewed on 2026-12-25: the 28 square cards are close-ups of each colour's surface, each matching its page's description; the 1800×1200 photographs show the colour's slab in Euval's production hall; the others are projects and still lifes."
+  ]
+}
