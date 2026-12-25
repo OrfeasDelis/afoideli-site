@@ -1,266 +1,408 @@
-/* Only the proposal's local review state. Nothing here posts to WordPress. */
+/* Local design review. The live catalogue supplies search, enquiries, lists and Moodboards. */
 (() => {
-  const one = (q,root=document) => root.querySelector(q)
-  const all = (q,root=document) => [...root.querySelectorAll(q)]
-  const t = (el,en) => document.documentElement.lang === 'en' ? en : el
+  const one = (selector, root = document) => root.querySelector(selector)
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)]
+  const en = document.documentElement.lang === 'en'
+  const t = (el, english) => en ? english : el
+  const listing = t('original-parquet.html', 'original-parquet-en.html')
+  const collection = t('index.html', 'en.html')
+  const params = new URLSearchParams(location.search)
+  const cycle = (n, length) => (n + length) % length
+  const enhance = root => all('[data-enhance]', root).forEach(el => { el.hidden = false })
+  const langLinks = all('a[hreflang]').map(el => [el, el.getAttribute('href')])
+  const keepLanguage = suffix => langLinks.forEach(([a, base]) => a.setAttribute('href', base + suffix))
   const menu = one('#menu-panel')
-  const panel = one('#s-tools')
-  const title = one('h2',panel)
-  const content = one('.s-panel',panel)
-  const full = one('#s-full')
-  const opening = one('.s-gallery')
-  const slides = all('figure',opening)
-  const primary = one('.s-view', opening)
-  let current = 0
-  opening.classList.add('is-on')
-  const show = n => {
-    current = (n+slides.length)%slides.length
-    slides.forEach((f,i)=>{
-      f.hidden = i !== current
-      if (i===current) one('img',f).loading='eager'
-    })
-    const cur = slides[current]
-    if (full.open) {
-      one('img',full).src = one('img',cur).src
-      one('img',full).alt = one('img',cur).alt
-      one('.s-line',full).textContent=one('.s-line',cur).textContent
-    }
-    all('.s-index').forEach(x=>x.textContent=current+1)
-    one('.s-live').textContent=one('.s-line',cur).textContent
+  const tools = one('#s-tools')
+  const panel = one('.s-panel')
+  const element = (tag, text, cls = '') => {
+    const node = document.createElement(tag)
+    node.textContent = text
+    node.className = cls
+    return node
   }
-  show(0)
-  ;[full,opening].forEach(box=>{
-    let x,y,swiped = false
-    box.addEventListener('touchstart',e=>{
-      x=e.touches[0].clientX; y=e.touches[0].clientY; swiped=false
-    },{passive:true})
-    box.addEventListener('touchend',e=>{
-      const dx=x-e.changedTouches[0].clientX
-      swiped=Math.abs(dx)>50 && Math.abs(dx)>Math.abs(y-e.changedTouches[0].clientY)
-      if(swiped) show(current+(dx>0?1:-1))
-    },{passive:true})
-    box.addEventListener('click',e=>{
-      const step=e.target.closest('[data-step]')
-      if(step) {
-        show(current+Number(step.dataset.step))
-        if(box===opening) one('[data-step="'+step.dataset.step+'"]',slides[current]).focus({preventScroll:true})
-      } else if(e.target.closest('.s-view')&&!swiped) {full.showModal();show(current)}
-      swiped=false
-    })
-    box.addEventListener('keydown',e=>{
-      if(!['ArrowLeft','ArrowRight'].includes(e.key))return
-      e.preventDefault()
-      const origin=e.target.closest('[data-step]')
-      show(current+(e.key==='ArrowRight'?1:-1))
-      if(box===opening)one(origin?'[data-step="'+origin.dataset.step+'"]':'.s-view',slides[current]).focus({preventScroll:true})
-    })
-  })
-  full.addEventListener('close',()=>one('.s-view',slides[current]).focus({preventScroll:true}))
-  ;[full,menu,panel].forEach(d=>{
-    one('[data-close]',d).onclick=()=>d.close()
-    d.addEventListener('click',e=>{
-      const rect=d.getBoundingClientRect()
-      if(e.target===d&&(e.clientX>rect.right||e.clientX<rect.left||e.clientY>rect.bottom||e.clientY<rect.top))d.close()
-    })
-  })
-  const trigger=one('#menu-toggle')
-  trigger.onclick=()=>{menu.showModal();trigger.setAttribute('aria-expanded','true')}
-  menu.addEventListener('close',()=>trigger.setAttribute('aria-expanded','false'))
-  all('.fm-tabs button').forEach(b=>b.onclick=()=>{
-    all('.fm-tabs button').forEach(x=>{
-      x.setAttribute('aria-pressed',x===b)
-      one('#'+x.getAttribute('aria-controls')).hidden=b!==x
-    })
-  })
-  const make=(tag,label='',cls='')=>{
-    const a=document.createElement(tag);a.textContent=label;a.className=cls;return a
+  function dialog(title) {
+    if (menu.open) menu.close()
+    one('#s-panel-title').textContent = title
+    panel.replaceChildren()
+    if (!tools.open) tools.showModal()
   }
-  const open=name=>{
-    title.textContent=name; content.replaceChildren()
-    if(menu.open)menu.close()
-    if(!panel.open)panel.showModal()
+  for (const modal of all('dialog')) {
+    one('[data-close]', modal).onclick = () => modal.close()
+    modal.addEventListener('click', event => {
+      if (event.target !== modal) return
+      const box = modal.getBoundingClientRect()
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) modal.close()
+    })
   }
-  const search=one('.hbtn--search')
-  search.setAttribute('aria-controls',panel.id)
-  search.onclick=()=>{
-    open(search.getAttribute('aria-label'))
-    const q=make('input'), list=make('div')
-    q.type='search';q.placeholder=t('Αναζήτηση στη συλλογή','Search this collection')
-    q.setAttribute('aria-label',q.placeholder);content.append(q,list);q.focus()
-    const clean=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
-    const items=all('.study h1,.study h2,.study h3,.study a[href*="/products/"],.study label').filter(x=>x.textContent.trim())
-    const run=()=>{
-      list.replaceChildren()
-      const lines=new Set()
-      items.forEach(el=>{
-        const text=el.textContent.replace(/\s+/g,' ').trim()
-        if(!clean(text).includes(clean(q.value))||lines.has(text)||lines.size>=20)return
-        lines.add(text)
-        const row=make('button',text,'s-row')
-        row.onclick=()=>{
-          panel.close()
-          if(el.matches('label'))el.click()
-          let target=el
-          while(target&&!target.getClientRects().length)target=target.parentElement
-          if(target){target.scrollIntoView({block:'center'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true})}
-        }
-        list.append(row)
+  const trigger = one('#menu-toggle')
+  trigger.onclick = () => {
+    trigger.setAttribute('aria-expanded', 'true')
+    menu.showModal()
+  }
+  menu.onclose = () => trigger.setAttribute('aria-expanded', 'false')
+  for (const tab of all('.fm-tabs button')) {
+    tab.onclick = () => all('.fm-tabs button').forEach(button => {
+      button.setAttribute('aria-pressed', button === tab)
+      one('#' + button.getAttribute('aria-controls')).hidden = button !== tab
+    })
+  }
+
+  // Buttons, arrow keys and horizontal swipes share a single step.
+  function stepping(box, move) {
+    all('[data-step]', box).forEach(button => { button.onclick = () => move(Number(button.dataset.step)) })
+    box.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+      event.preventDefault()
+      move(event.key === 'ArrowRight' ? 1 : -1)
+    })
+    let start
+    box.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : null
+    }, { passive: true })
+    box.addEventListener('touchend', event => {
+      if (!start) return
+      const dx = event.changedTouches[0].clientX - start.clientX
+      const dy = event.changedTouches[0].clientY - start.clientY
+      if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.4)) move(dx < 0 ? 1 : -1)
+      start = null
+    }, { passive: true })
+  }
+
+  const opener = one('.tl-opener')
+  if (opener) {
+    const rooms = all('.tl-room')
+    let current = 0
+    const header = one('.fh')
+    const scrollHeader = () => header.classList.toggle('header--solid', window.scrollY > 24)
+    scrollHeader()
+    window.addEventListener('scroll', scrollHeader, { passive: true })
+    enhance(opener)
+    stepping(opener, delta => {
+      const transfer = rooms[current] === document.activeElement
+      current = cycle(current + delta, rooms.length)
+      rooms.forEach((room,i) => {
+        room.hidden = i !== current
+        room.toggleAttribute('data-current', i === current)
       })
-      if(!lines.size)list.append(make('p',t('Δεν βρέθηκε αποτέλεσμα.','No results.')))
-    }
-    q.oninput=run;run()
-  }
-  const state={save:new Map(),board:new Map()}
-  const saved=t('Λίστα επιλογών','Saved products')
-  const sync=()=>{
-    all('[data-action="save"],[data-action="board"]').forEach(button=>{
-      const active=state[button.dataset.action].has(button.dataset.item)
-      button.setAttribute('aria-pressed',active)
-      const mark=one('[data-icon]',button)
-      if(mark)mark.textContent=active?'✓':'+'
-      else if(button.dataset.action==='save'&&!button.children.length)button.textContent=button.textContent.replace(/^[+✓]/,active?'✓':'+')
+      one('img', rooms[current]).loading = 'eager'
+      if (transfer) rooms[current].focus({preventScroll:true})
+      one('.tl-at').textContent = String(current + 1).padStart(2, '0')
+      one('.tl-track').style.setProperty('--at', current)
+      one('[role=status]', opener).textContent = one('img', rooms[current]).alt
     })
-    all('.fm-saved [data-count],.fh-saved [data-count]').forEach(x=>{x.dataset.count=state.save.size;x.textContent=state.save.size})
-    one('.fh-saved').setAttribute('aria-label',saved+' ('+state.save.size+')')
   }
+
+  // All three lists are ordinary anchor destinations without script.
+  if (one('.op-maker')) {
+    const links = all('[data-view]')
+    const show = key => {
+      const view = links.some(a => a.dataset.view === key) ? key : 'collections'
+      for (const link of links) {
+        const active = link.dataset.view === view
+        one('#' + link.dataset.view).hidden = !active
+        if (active) link.setAttribute('aria-current', 'true')
+        else link.removeAttribute('aria-current')
+      }
+      keepLanguage('?view=' + view)
+    }
+    const restore = () => show(new URLSearchParams(location.search).get('view') || location.hash.slice(1))
+    restore()
+    window.addEventListener('popstate', restore)
+    for (const link of links) {
+      link.setAttribute('href', '?view=' + link.dataset.view)
+      link.onclick = event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return
+        event.preventDefault()
+        if (link.hasAttribute('aria-current')) return
+        history.pushState(null, '', link.getAttribute('href'))
+        show(link.dataset.view)
+      }
+    }
+  }
+
+  const samples = all('.pk-swatch')
+  const rows = all('.pk-articles a')
+  const figures = all('.pk-rail figure')
+  const query = one('.hbtn--search')
+  query.setAttribute('aria-controls', tools.id)
+  query.onclick = () => {
+    dialog(query.getAttribute('aria-label'))
+    const field = element('input', '')
+    field.type = 'search'
+    field.placeholder = t('Αναζήτηση στο παρκέ', 'Search parquet')
+    field.setAttribute('aria-label', field.placeholder)
+    const result = element('div', '')
+    const found = element('span', '', 'ad-sr')
+    found.setAttribute('role','status')
+    panel.append(field, found, result)
+    const items = new Map([[t('Παρκέ','Parquet'), t('parquet.html','parquet-en.html')], ['Original Parquet',listing], ['Impregnati',collection]])
+    for (const a of all('.pk-swatch, #colours .cs-shade')) items.set(a.textContent.trim(), a.dataset.col ? collection + '?col=' + a.dataset.col : a.getAttribute('href'))
+    for (const a of rows) items.set(one('b',a).textContent,collection + a.getAttribute('href'))
+    const simplify = str => str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+    const run = () => {
+      result.replaceChildren()
+      for (const [label, href] of items) {
+        if (!simplify(label).includes(simplify(field.value))) continue
+        const a = element('a', label, 's-row')
+        a.setAttribute('href',href)
+        result.append(a)
+        if (result.childElementCount === 12) break
+      }
+      found.textContent = t('Αποτελέσματα','Results') + ' ' + result.childElementCount
+      if (!result.childElementCount) result.append(element('p',t('Δεν βρέθηκε αποτέλεσμα.','No results.')))
+    }
+    field.oninput = run
+    panel.onkeydown = event => {
+      const links = [field,...all('a',result)]
+      const i = links.indexOf(document.activeElement)
+      if (event.key === 'Enter' && i === 0) links[1]?.click()
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault()
+        links[cycle(i + (event.key === 'ArrowDown' ? 1 : -1),links.length)].focus()
+      }
+    }
+    run()
+    field.focus()
+  }
+  tools.onclose = () => { panel.onkeydown = null }
+
+  // This prototype saves only the identifiers, never contact details or image bytes.
+  const key = 'parquet-review-selection'
+  let store = { list:[], board:[] }
+  try { store = JSON.parse(sessionStorage.getItem(key)) || store } catch {}
+  const save = one('.pk-save')
+  const list = t('Λίστα επιλογών','Saved products')
+  const nav = all('.fh-saved, .fm-saved')
+  let selected
+  function sync() {
+    try { sessionStorage.setItem(key,JSON.stringify(store)) } catch {}
+    if (save && selected) save.setAttribute('aria-pressed',store.list.some(it => it.code === selected.code))
+    for (const button of nav) button.setAttribute('aria-label', list + ' (' + store.list.length + ')')
+    for (const count of all('.fm-saved [data-count]')) count.textContent = store.list.length
+  }
+  function review(kind) {
+    dialog(kind === 'list' ? list : 'Moodboard')
+    for (const item of store[kind]) {
+      const line = element('div','','s-row')
+      const target = element('a',item.title)
+      target.setAttribute('href',collection + '?cod=' + encodeURIComponent(item.code))
+      const remove = element('button','×')
+      remove.setAttribute('aria-label', t('Αφαίρεση','Remove') + ' · ' + item.title)
+      remove.onclick = () => {
+        store[kind] = store[kind].filter(x => x.code !== item.code)
+        sync()
+        review(kind)
+        one('button', tools).focus()
+      }
+      if (kind === 'board') {
+        const sample = samples.find(s => s.dataset.col === item.col)
+        const picture = sample && one('img', sample).cloneNode()
+        if (picture) line.append(picture)
+      }
+      line.append(target, remove)
+      panel.append(line)
+    }
+    if (!store[kind].length) panel.append(element('p',t('Δεν έχετε προσθέσει ακόμη επιλογές.','You haven’t added a selection yet.')))
+    const change = element('button', kind === 'list' ? 'Moodboard' : list, 's-link')
+    change.onclick = () => review(kind === 'list' ? 'board' : 'list')
+    panel.append(change)
+  }
+  nav.forEach(button => { button.onclick = () => review('list') })
   sync()
-  window.addEventListener('study:selection',sync)
-  new MutationObserver(sync).observe(one('.study'),{attributes:true,subtree:true,attributeFilter:['data-item']})
-  const form=one('#enquiry form'), message=one('textarea',form)
-  const ask=(label,hint='')=>{
-    const type=/δείγμα|δειγμ|sample/i.test(hint+label)?'samples':/ραντεβού|appointment|showroom/i.test(hint+label)?'showroom':'info'
-    one('input[name=type][value='+type+']',form).checked=true
-    const lines=message.value.split('\n').filter(Boolean)
-    if(!lines.includes(label))lines.push(label)
-    message.value=lines.join('\n')
+  if (!one('.op-collection')) return
+
+  // One article is one existing link. A setting is attached to the colour, never to its size or grade.
+  const sizes = all('input[name=size]')
+  const grades = all('input[name=grade]')
+  const stage = one('.pk-stage')
+  const viewer = one('.pk-viewer')
+  const original = one('.pk-enlarge')
+  const swatchName = i => one('.pk-name', samples[i]).textContent
+  const photo = (i,mode) => mode === 'settings' ? one('img', figures[i]) : one('img', samples[i])
+  const alt = (i,mode) => mode === 'settings' ? photo(i,mode).alt : samples[i].dataset.alt
+  let mode = params.get('mode') === 'colours' ? 'colours' : 'settings'
+  let current = 0
+  let active
+  function showStage() {
+    const picture = photo(current, mode)
+    const src = picture.getAttribute('src')
+    const img = one('.pk-img')
+    const changed = img.getAttribute('src') !== src
+    stage.dataset.mode = mode
+    stage.dataset.col = samples[current].dataset.col
+    if (mode === 'colours') original.style.setProperty('--grain','url("' + src + '")')
+    else original.style.removeProperty('--grain')
+    original.setAttribute('href',src)
+    img.alt = alt(current,mode)
+    if (changed) {
+      img.classList.remove('op-reveal')
+      img.setAttribute('width',picture.getAttribute('width'))
+      img.setAttribute('height',picture.getAttribute('height'))
+      img.setAttribute('src',src)
+      void img.offsetWidth
+      img.classList.add('op-reveal')
+    }
+    all('.pk-mode button').forEach(button => button.setAttribute('aria-pressed',button.dataset.mode === mode))
+    one('.pk-caption').textContent = (current + 1) + ' / ' + samples.length
+    one('.pk-tone').textContent = swatchName(current)
+  }
+  function resolve(options, field, candidates, preferred) {
+    for (const input of options) input.disabled = !candidates.some(row => row.dataset[field] === input.value)
+    const next = options.find(input => !input.disabled && input.value === preferred) || options.find(input => !input.disabled)
+    next.checked = true
+    return candidates.filter(row => row.dataset[field] === next.value)
+  }
+  function select(index, preset, write = true) {
+    current = cycle(index, samples.length)
+    const col = samples[current].dataset.col
+    const wantedSize = preset?.size || sizes.find(s => s.checked).value
+    const wantedGrade = preset?.grade || grades.find(g => g.checked).value
+    const matching = rows.filter(row => row.dataset.col === col)
+    const valid = resolve(sizes, 'size', matching, wantedSize)
+    const [row] = resolve(grades, 'grade', valid, wantedGrade)
+    if (active) active.removeAttribute('aria-current')
+    active = row
+    active.setAttribute('aria-current','true')
+    const code = one('b',row).textContent
+    const title = ['Original Parquet','Impregnati',...Array.from(row.children, c => c.textContent)].join(' · ')
+    selected = { code, title, col }
+    for (const [i,sample] of samples.entries()) {
+      sample.removeAttribute('aria-current')
+      sample.setAttribute('aria-checked',i === current)
+      sample.tabIndex = i === current ? 0 : -1
+      sample.setAttribute('href','?col=' + sample.dataset.col + '&mode=' + mode)
+      const link = one('.pk-shown a',figures[i])
+      if (i === current) link.setAttribute('aria-current','true')
+      else link.removeAttribute('aria-current')
+    }
+    const size = one('input[name=size]:checked').parentElement
+    const mixed = row.dataset.size === 'tre-formati'
+    one('.pk-value').textContent = mixed ? one('b',size).textContent : one('small',size).textContent.replace(' **','')
+    one('.pk-code').textContent = code
+    one('.op-adjust').hidden = row.dataset.grade === wantedGrade && row.dataset.size === wantedSize
+    if (write) one('.pk-invalid').hidden = true
+    showStage()
+    sync()
+    one('.op-live').textContent = one('.pk-mode [aria-pressed=true]').textContent + ' · ' + title
+    shareSelection(write)
+  }
+  function shareSelection(write) {
+    const query = new URLSearchParams({col:selected.col, cod:selected.code, mode})
+    if (one('#sizes').open) query.set('panel','sizes')
+    else if (one('#files').open) query.set('panel','files')
+    const suffix = '?' + query.toString()
+    keepLanguage(suffix)
+    if (write) history.replaceState(null,'',suffix)
+  }
+  const wantedCode = params.get('cod')
+  const initial = wantedCode && rows.find(row => one('b',row).textContent === wantedCode)
+  const wantedCol = initial ? initial.dataset.col : params.get('col')
+  const index = samples.findIndex(s => s.dataset.col === wantedCol)
+  const missing = (wantedCode && !initial) || (wantedCol && index < 0)
+  one('.pk-invalid').hidden = !missing
+  const fold = params.get('panel') || location.hash.slice(1)
+  if (['sizes','files','documents'].includes(fold)) one(fold === 'sizes' ? '#sizes' : '#files').open = true
+  one('.pk-swatches').setAttribute('role','radiogroup')
+  for (const [i, sample] of samples.entries()) {
+    sample.setAttribute('role','radio')
+    sample.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return
+      event.preventDefault()
+      select(i)
+    }
+    sample.onkeydown = event => {
+      const to = { ArrowRight:i+1, ArrowDown:i+1, ArrowLeft:i-1, ArrowUp:i-1, Home:0, End:samples.length-1, ' ':i }
+      if (!(event.key in to)) return
+      event.preventDefault()
+      select(to[event.key])
+      samples[current].focus({preventScroll:true})
+    }
+  }
+  for (const option of [...sizes,...grades]) option.onchange = () => select(current)
+  for (const button of all('.pk-mode button')) button.onclick = () => {
+    mode = button.dataset.mode
+    select(current)
+  }
+  stepping(stage, delta => select(current + delta))
+  one('.op-collection').classList.add('is-ready')
+  enhance(one('.op-collection'))
+  select(missing || index < 0 ? 0 : index,initial?.dataset,false)
+
+  for (const fold of all('.pk-fold')) {
+    fold.addEventListener('toggle', () => shareSelection(true))
+  }
+
+  // Browsing enlarged settings leaves the chosen article untouched until Select colour.
+  let viewed, viewMode
+  function view(i, how) {
+    viewed = cycle(i,samples.length)
+    viewMode = how
+    one('.pk-whole').src = photo(viewed,how).getAttribute('src')
+    one('.pk-whole').alt = alt(viewed,how)
+    one('.op-view-name').textContent = swatchName(viewed)
+    one('.op-view-count').textContent = (viewed+1) + ' / ' + samples.length
+    if (!viewer.open) viewer.showModal()
+  }
+  function choose(i, how) {
+    if (viewer.open) viewer.close()
+    mode = how
+    select(i)
+    samples[current].focus({preventScroll:true})
+    one('#range').scrollIntoView({block:'start'})
+  }
+  original.onclick = event => { event.preventDefault(); view(current,mode) }
+  stepping(viewer, delta => view(viewed + delta,viewMode))
+  one('[data-choose]').onclick = event => { event.preventDefault(); choose(viewed,viewMode) }
+  figures.forEach((figure,i) => {
+    one('.pk-shot',figure).onclick = event => { event.preventDefault(); view(i,'settings') }
+    one('.pk-shown a',figure).onclick = event => { event.preventDefault(); choose(i,'settings') }
+  })
+  const rail = one('.pk-rail')
+  stepping(one('.pk-slide'), delta => {
+    const step = figures[1].offsetLeft - figures[0].offsetLeft
+    const end = rail.scrollWidth - rail.clientWidth
+    const dest = rail.scrollLeft + step * delta
+    if (delta > 0) rail.scrollLeft = rail.scrollLeft >= end - 2 ? 0 : Math.min(dest,end)
+    else rail.scrollLeft = rail.scrollLeft <= 2 ? end : Math.max(0,dest)
+  })
+
+  save.onclick = () => {
+    if (store.list.some(x => x.code === selected.code)) store.list = store.list.filter(x => x.code !== selected.code)
+    else store.list.push(selected)
+    sync()
+    one('.op-live').textContent = save.getAttribute('aria-pressed') === 'true' ? t('Αποθηκεύτηκε','Saved') : t('Αφαιρέθηκε','Removed')
+  }
+  one('.mb-add').onclick = () => {
+    if (!store.board.some(x => x.code === selected.code)) store.board.push(selected)
+    sync()
+    review('board')
+  }
+  const form = one('#enquiry form')
+  const message = one('textarea',form)
+  let previous = ''
+  function ask(type, subject) {
+    one('input[value="' + type + '"]',form).checked = true
+    const draft = message.value.split('\n').filter(line => line && line !== previous)
+    message.value = [subject,...draft].join('\n')
+    previous = subject
     one('#enquiry').scrollIntoView({block:'start'})
     message.focus({preventScroll:true})
   }
-  const review=()=>{
-    open(t('Προεπισκόπηση αιτήματος','Enquiry preview'))
-    content.append(make('p',message.value||one('h1').textContent,'s-row'),make('p',t('Δεν στάλθηκε μήνυμα.','No message has been sent.')))
+  one('[data-sample]').onclick = event => {
+    event.preventDefault()
+    ask('samples', 'Original Parquet · Impregnati · ' + swatchName(current))
   }
-  form.addEventListener('submit',e=>{e.preventDefault();review()})
-  one('.s-preview',form).onclick=review
-  const view=kind=>{
-    open(kind==='board'?'Moodboard':saved)
-    const items=state[kind]
-    items.forEach((src,item)=>{
-      const row=make('div','','s-row')
-      if(src){const img=make('img');img.src=src;img.alt='';row.append(img)}
-      const remove=make('button','×')
-      remove.setAttribute('aria-label',t('Αφαίρεση','Remove')+' · '+item)
-      remove.onclick=()=>{items.delete(item);sync();view(kind);one('.s-close',panel).focus()}
-      row.append(make('span',item),remove);content.append(row)
-    })
-    if(!items.size)content.append(make('p',t('Δεν έχετε προσθέσει ακόμη επιλογές.','You haven’t added a selection yet.')))
-    if(items.size){
-      const enquire=make('button',t('Ρωτήστε για τις επιλογές','Ask about selections'),'s-link')
-      enquire.onclick=()=>{panel.close();ask([...items.keys()].join('\n'))}
-      content.append(enquire)
+  all('[data-doc]').forEach(a => {
+    a.onclick = event => {
+      event.preventDefault()
+      ask('info',one('span',a).textContent + ' · ' + selected.title)
     }
-    const change=make('button',kind==='board'?saved:'Moodboard','s-link')
-    change.onclick=()=>view(kind==='board'?'save':'board')
-    content.append(make('div'))
-    content.lastChild.append(change)
-  }
-  all('.fh-saved,.fm-saved').forEach(b=>b.onclick=()=>view('save'))
-  let timer
-  const alert=one('.s-alert')
-  document.addEventListener('click',e=>{
-    const b=e.target.closest('[data-action]')
-    if(!b||!b.closest('.study'))return
-    const {action,item,image}=b.dataset
-    if(!item)return
-    if(action==='enquire'){ask(item,b.textContent);return}
-    const items=state[action]
-    if(!items)return
-    const removing=items.has(item)
-    if(removing)items.delete(item)
-    else items.set(item,image)
-    sync()
-    if(action==='board'){view('board');return}
-    alert.textContent=removing?t('Αφαιρέθηκε','Removed'):t('Αποθηκεύτηκε','Saved')
-    const link=make('button',saved,'s-link')
-    link.onclick=()=>{alert.replaceChildren();view('save')}
-    alert.append(link)
-    clearTimeout(timer);timer=setTimeout(()=>alert.replaceChildren(),4000)
   })
-})()
-
-;
-;(() => {
-  const shades = document.querySelector('.wood-shades')
-  const options = document.querySelector('.wood-options')
-  const tech = document.querySelector('.wood-tech')
-  if (!shades || !options || !tech) return
-
-  const rows = [...tech.querySelectorAll('tbody tr')]
-  const formats = [...options.querySelectorAll('.wood-formats input')]
-  const grades = [...options.querySelectorAll('.wood-grades input')]
-  const scenes = [...shades.querySelectorAll('.wood-scenes figure')]
-  const help = options.querySelector('.wood-help')
-  const sample = shades.querySelector('button')
-  const image = shades.querySelector('.wood-copy img')
-  const status = tech.querySelector('[role="status"]')
-  const actions = tech.querySelectorAll('.wood-actions button')
-
-  function update() {
-    const tone = shades.querySelector('input:checked').value
-    const figure = scenes.find(el => el.dataset.tone === tone)
-    const matching = rows.filter(el => el.dataset.tone === tone)
-    if (!figure || !matching.length) return
-    const name = figure.querySelector('figcaption').textContent
-    const strip = figure.querySelector('.wood-board img')
-    scenes.forEach(el => { el.hidden = el !== figure })
-    if (image.getAttribute('src') !== strip.getAttribute('src')) {
-      image.src = strip.getAttribute('src')
-      image.alt = strip.alt
-    }
-    const heading = shades.querySelector('.wood-name')
-    if (heading.textContent !== name) heading.textContent = name
-    sample.dataset.item = [sample.textContent, 'Impregnati', name].join(' · ')
-
-    // Filter the actual rows at each step. An absent combination has no code.
-    function resolve(inputs, field, candidates) {
-      inputs.forEach(input => {
-        input.disabled = !candidates.some(row => row.dataset[field] === input.value)
-        if (field === 'format') input.closest('label').hidden = input.disabled
-      })
-      const current = inputs.find(input => input.checked && !input.disabled) ||
-        inputs.find(input => !input.disabled)
-      if (!current) return []
-      current.checked = true
-      return candidates.filter(row => row.dataset[field] === current.value)
-    }
-    const formatRows = resolve(formats, 'format', matching)
-    const [active] = resolve(grades, 'grade', formatRows)
-    rows.forEach(row => {
-      row.hidden = row !== active
-      if (row === active) row.setAttribute('aria-current', 'true')
-      else row.removeAttribute('aria-current')
-    })
-    const note = [...help.querySelectorAll('p')].find(el => el.dataset.limited === tone)
-    help.hidden = !note || (tone === 'noce-scuro' && formatRows.length === grades.length)
-    help.querySelectorAll('p').forEach(el => { el.hidden = el !== note })
-    help.querySelector('button').dataset.item = note ? ['Impregnati', name, note.dataset.reference].join(' · ') : ''
-    if (!active) {
-      actions.forEach(button => { button.disabled = true })
-      status.textContent = ''
-      return
-    }
-    const [code, colour, format, grade] = [...active.cells].map(cell => cell.textContent)
-    const item = ['Impregnati', colour, format, grade, code].join(' · ')
-    status.textContent = item
-    actions.forEach(button => {
-      button.disabled = false
-      button.dataset.item = item
-      if (button.dataset.action !== 'enquire') button.dataset.image = strip.getAttribute('src')
-    })
+  const preview = event => {
+    event.preventDefault()
+    dialog(t('Προεπισκόπηση αιτήματος','Enquiry preview'))
+    panel.append(element('p',message.value || selected.title),element('p',t('Δεν στάλθηκε μήνυμα.','No message has been sent.')))
   }
-  update()
-  tech.querySelector('.wood-table').removeAttribute('tabindex')
-  for (const part of [shades, options, tech]) part.classList.add('is-wood-ready')
-  shades.addEventListener('change', update)
-  options.addEventListener('change', update)
+  form.onsubmit = preview
+  one('.s-preview').onclick = preview
 })()

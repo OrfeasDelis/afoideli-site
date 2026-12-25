@@ -1,172 +1,149 @@
-# Impregnati · Original Parquet
+# Parquet → Original Parquet → Impregnati
 
 ## 1. Summary
 
-GPT in Codex, 20 December 2026. A v2 proposal for the `parquet-collection` family using Original Parquet Impregnati, the only parquet collection. Review the [Greek draft](index.html) and [English draft](en.html) at the collection level. The existing routes are `/collections/original-parquet-impregnati/` and `/en/collections/original-parquet-impregnati/`.
+GPT in Codex · 25 December 2026 · `parquet-collection` v2 · Original Parquet, Impregnati
 
-The owner asked, “Can you draft me a page each with astra pro subagents for review and then for opus to build them?”
+> @GitHub check the natural materials, terrazzo page and make a similar one for parquet. Parquet -original parquet collections - collection: seperate colors and settings (same format as tiles)
 
-![Phone, Greek](screens/phone-el.jpg)
+[Start in Greek](parquet.html) or [start in English](parquet-en.html). Run `npm run preview` and open [the Parquet entry](http://localhost:3205/proposals/parquet-collection/parquet.html) to try the links. The main example is [Impregnati in Greek](index.html) and [in English](en.html). The category and maker steps are included in this folder to show the full journey. The shared WordPress families remain `catalogue-category` and `tile-collection`.
 
-![Phone, English](screens/phone-en.jpg)
+The reference is [the merged Natural Materials and Terrazzo change](https://github.com/OrfeasDelis/afoideli-site/pull/152) on main at `e7b2ca0`. The category uses its full-width family card. Original Parquet occupies that position as the maker. The collection follows the tile picker.
+
+| Parquet | Original Parquet | Colours | Settings |
+| --- | --- | --- | --- |
+| ![Parquet](screens/parquet-el.jpg) | ![Maker listing](screens/original-parquet-el.jpg) | ![Full wood strips](screens/maker-colours.jpg) | ![Settings by shade](screens/maker-settings.jpg) |
 
 ![Desktop, Greek](screens/desktop-el.jpg)
 
+![The same stage in Colours, English](screens/range-en.jpg)
+
+| Phone, Greek | Phone, English |
+| --- | --- |
+| ![Phone, Greek](screens/phone-el.jpg) | ![Phone, English](screens/phone-en.jpg) |
+
 ## 2. The visitor
 
-Someone comparing floors wants to see the grain up close, judge how a colour looks across a room and understand what changes with the board size and grade. The main action is to **request a sample of the chosen colour**. An architect can also identify the precise article, save it, add its sample to a board or ask for documentation.
+A visitor chooses a collection, compares the grain of each oak shade with its appearance across a floor and **requests a sample of the selected shade**. A specifier can check an exact article, save it and request the relevant documents. A room image represents one shade. Its board dimensions and grade can differ from the selected article.
 
 ## 3. Sections, in reading order
 
-The collection record is [original-parquet-impregnati.json](../../../../content/collections/original-parquet-impregnati.json). The maker is [Original Parquet](../../../../content/brands/original-parquet.json). The [20 December evidence](../../../../scraping/_research/2026-12-20/original-parquet-impregnati/source.json) supplies the colour settings, grade references and checked combinations for review. The collection record still needs these relationships for production.
+Sources are the [collection](../../../../content/collections/original-parquet-impregnati.json), the [maker](../../../../content/brands/original-parquet.json), the [collected settings](../../../../scraping/ORIGINAL-PARQUET/IMPREGNATI/data/collected.json) and the [checked photographic references](../../../../scraping/_research/2026-12-20/original-parquet-impregnati/source.json). The references in `photos/` come from the earlier merged proposal.
 
-| Section | Visitor question | Content and source | When missing | Phone |
+| Step | Visitor question | Content and evidence | Missing data | Phone |
 | --- | --- | --- | --- | --- |
-| Breadcrumb and gallery | What is Impregnati and who makes it? | Category, collection name, linked maker, short introduction, thickness, grade count and a jump to the colours. Collection `category`, `name`, `brand`, `intro`, `media.hero` and evidence `species`, `construction`, `grades`, `media`. Noce Miele opens, then Noce Chiaro and Noce Coffee. | Keep identity, omit absent facts and skip absent secondary views. Use the site’s missing image treatment for a missing opener. | Stack the gallery and copy. Keep the jump in the opening block. |
-| Shades of oak | How do these nine shades differ? | `colours[].id` joins each named strip to its own `swatch` and `setting`. The sample request uses the chosen colour only. | Keep the name and any verified image. Use the missing image treatment for a missing view. | Floor photograph first, nine strips in three columns, then enlarged grain and sample action. |
-| Format and grade | Which board will suit the pattern and how prominent are the knots? | `formats[]` grouped by `pattern`, widths and lengths in mm, angles, `construction.plank_note`. Compare the two labelled grade photographs, diameters and tolerance from `grades[]` and `grade_notes`. | Omit unconfirmed formats. Retain the text for a grade without a photograph. Offer an information request where a pairing is uncertain. | The formats precede two adjacent grade samples. Each label is a touch target. |
-| Technical details | What code do I give the showroom? | The matching `variants[].design_code` in a labelled HTML table. Article actions use that row. Thickness and nominal top layer use `construction`. Heating, E1 and A+ use `facts` and `technical_evidence`. | No verified row means no article action or inferred code. Retain the colour enquiry. Omit missing claims. | Read the code and actions first, then the five facts. With scripts off the table scrolls within a named region with the first column pinned. |
-| Original Parquet documents | How do I obtain the technical sheet or care manual? | The collection's two `downloads[]` records have PDF type and request status. Each action names its own file. | Omit absent entries or the heading if empty. | Allow each request to move below its title. |
-| Enquiry | How do I contact Afoi Deli? | Shared compact enquiry band. Map the collection's `enquiry.types` to samples or information. Carry a file, colour or article only when requested. | Keep the general information route and shared contact details. | Expand the chosen request in the page. |
+| Parquet opener | What does this floor look like? | Tile opener with arrows, swipe and direct links. Milano Eleganza, Cognac and Terra di Siena illustrate Impregnati. Read the name and maker from the collection and the room from its colour. | One setting needs no paging. With none, use the approved cover or a text heading. | Title, linked credit and controls share the image. No autoplay. |
+| Maker card | Whose collections can I see? | Noce Chiaro introduces Original Parquet. Derive counts from the collections and colours available in this language. Each maker has one link. | Skip an empty maker. Use a named card on paper without a picture. | One wide card. Two columns from 761 px when there is more than one maker. |
+| [Original Parquet](original-parquet.html) · [EN](original-parquet-en.html) | Which collections are here? | Trail, maker, counts and views. Default to Collections even with one result. Impregnati uses the single-card layout, Noce Miele cover, oak, a short summary and three grain samples. Use the regular tile cards as the range grows. | Skip missing facts and samples. Use the theme placeholder if the cover is absent. | Put the name and copy under the photograph. The entire card opens the collection. |
+| Colours and Settings | Can I see every shade before choosing? | Group each view by collection. Colours shows full swatches. Settings shows the matched photographs. Both link to the collection with colour and mode selected. | Keep the name and use the pending frame for a missing asset. Omit an entirely empty view. | One full strip or two setting cards per row. |
+| Impregnati | Can I switch views and keep my choice? | Breadcrumb, linked maker, H1 and one tile stage. Start at Noce Miele in Settings. Nine round swatches use `colours[].id`, name and swatch. The mode changes the picture only. Arrows, swipe and keyboard change the selected colour. | When a setting is missing, keep the correct strip and hide that mode for that shade. Never borrow another shade's room. | Name above the full-width image, then choices. At 761 px and wider keep the stage beside the controls. |
+| Size and grade | Which combinations have a code? | A closed disclosure holds seven formats, two grades, board sizes, the maker's cut note and exact code. Use `formats._[].codes[colourId]`, grade and `formatLegend`. | Disable unsupported choices, select the closest documented row and announce any change. If no row exists, allow a colour enquiry only. | Labels wrap. Leave measurements and units together where possible. |
+| Technical details and documents | What are the specifications and how do I get the files? | A second closed disclosure holds the thickness, tolerance, heating and emission facts and two PDF requests, from `thickness`, `facts`, `formatLegend` and `downloads`. | Omit unconfirmed facts and missing documents. Both PDFs are request-only. | Stack file actions under the facts. |
+| Actions | What is my request for? | A sample carries the maker, collection and shade. The list and Moodboards receive a selected article and its own strip. File requests include the document and exact selection. | With no verified code omit article actions. Keep contact available. | Primary sample action and save share one line. Moodboard follows. |
+| Settings gallery and summary | How does the floor look at room scale? | The tile rail holds nine lazy-loaded images. Enlarge an image without changing the order selection. Select its caption or choose the colour from the viewer to apply it. Explain oak and the limits of the photographs in the summary. | Skip unavailable photos, collapse a single duplicate and omit an empty rail. | Swipe horizontally. The next image is partly visible. |
+| Shared enquiry and showrooms | Where can I get help? | Retain the common enquiry types, draft text, directory, addresses and contacts. | General enquiry is the fallback. | Use the same compact form and shared footer. |
 
-### Build instructions for Opus
+### Build and regression cases
 
-- Keep one collection and the existing colour IDs. No stand-alone product records or product URLs. Keep the Noce Miele card. Open the editorial gallery on Noce Chiaro so the first selected Noce Miele setting is distinct. The gallery is an editorial sequence. The selector alone changes its setting and strip together.
-- Render all supported facts and all 121 rows on the server. Use the exact tuple of colour ID, format ID and grade ID. Require a displayed format, a present design code, no hold and agreement of the two source codes. Never generate a code from a prefix. Preserve the sheet and catalogue page references internally.
-- Begin with Noce Miele, Doghe Toscane 190 and Standard Prime, code `DT/RO/2/SX`. Keep valid choices when the shade changes. Resolve format first, then grade. If a choice ceases to match, select the first remaining valid option and announce the complete result. Set `aria-current` on its row. Use native radio groups with arrow keys. The enhanced table displays the code once and keeps the selected dimensions’ format, colour and grade available to assistive technology.
-- Keep both Fumo di Londra names in full. Retain Noce Scuro despite its omission from the general colour index. Treat Tinto Noce Miele as a caption alias. Oak is the species throughout.
-- Keep the 1000 × 227 strips and 400 × 908 reference panels whole with their intrinsic ratios. Only the colour selects a setting and grain image. A format or grade change leaves those pictures alone. Neither a room nor a grade reference depicts an exact article. Carry the strip as a colour reference with the board layer.
-- Keep the seven formats distinct. Tre Formati is one mixed set with widths of 260, 90 and 190 mm and lengths of 1900 and 2200 mm. Never infer width and length pairs from that set. The two-piece allowance applies only to the flagged straight and mixed boards. Jumbo Small at 38° remains distinct from the withheld Jumbo Spina.
-- Of 162 source rows, withhold 18 for Superdoghe 260 and 18 for Jumbo Spina pending confirmation of length and angle respectively. Exclude both grades of Spina Francese and Spina Ungherese for Milano Eleganza because four prefixes are in dispute. For Noce Scuro in Tre Formati, only Rustic Select has an agreed code. In both exceptional colours the enquiry for an unresolved pairing carries no code. Confirm the result counts of 10 for Milano Eleganza, 13 for Noce Scuro and 14 each for the other seven colours.
-- Key the saved state and article enquiry by collection and exact row. Update the button state whenever a radio changes. A sample needs only the colour. File requests need the file identity. Keep both PDFs request-only. The review flow sends no email.
-- Without scripting present all nine named pairs, both grades, formats, documents, facts and the complete matrix. Withhold enhanced actions until they can carry the right selection. In production retain the shared contact route as a fallback.
+- Extend the existing components from D-226 and D-221. Keep brand and collection IDs stable, derive counts from the current records and keep Impregnati as the regression example for imported and manual collections. No separate product pages for colours.
+- Join photographs by colour ID. Display full strips in the maker view and in the enlarged viewer. The Colours stage lays the original strip in courses as a grain reference. Size and grade never exchange the photograph.
+- Start at Noce Miele, Doghe Toscane 190, Standard Prime, `DT/RO/2/SX`. Keep valid choices on a shade change. Resolve format first, then grade. Honour a verified `?cod=` before `?col=`. Validate restored links. Indicate when a choice was adjusted.
+- Check **121** documented combinations. Seven shades have 14 each, Milano Eleganza has 10, Noce Scuro has 13. Milano Eleganza omits both grades of Spina Francese and Spina Ungherese. Noce Scuro in Tre Formati is Rustic Select only, `TR/RO/U/RX`. The 41 disputed source rows stay out of HTML, search and requests. Do not construct codes.
+- Keep the 38° Jumbo Spina Small separate from withheld Jumbo Spina. Withhold Superdoghe 260. Tre Formati is a mixed set. The separate lists of widths and lengths imply no specific pairing. Keep both Fumo di Londra names in full.
+- Retain the previous category's `?view=formats&of=…&size=…&grade=…` view for existing links in WordPress. Keep its exact filtering semantics. New entry goes to the makers. The collection picker becomes the visible route to dimensions and grade.
+- Test home, menu, category, maker, brand index, brand profile, collection, footer, search, enquiry and Moodboards links in both languages. Keep the existing Original Parquet profile, editorial summary and approved logo links. The profile remains the destination for the maker byline in production. The review links it to the maker listing.
+- On future imports preserve editorial overrides and the matched photography. Refresh affected listings, caches and search. Confirm the same navigation and publishing checks for every new or withdrawn collection.
 
 ## 4. Search and answers
 
 ### Heading order
 
-| Level | Greek | English |
-| --- | --- | --- |
-| H1 | Impregnati | Impregnati |
-| H2 | Αποχρώσεις δρυός | Shades of oak |
-| H2 | Διαστάσεις και διαλογή | Format and grade |
-| H3 | Σχέδιο τοποθέτησης | Laying pattern |
-| H3 | Διαλογή ξύλου | Wood grade |
-| H2 | Τεχνικά στοιχεία | Technical details |
-| H3 | Έγγραφα της Original Parquet | Original Parquet documents |
-| H2 | Ρωτήστε για το Impregnati | Ask about Impregnati |
+| Page | Order inside main |
+| --- | --- |
+| Category | H1 Παρκέ / Parquet → H2 Original Parquet |
+| Maker | H1 Original Parquet → H2 Συλλογές / Collections, Χρώματα / Colours or Χώροι / Settings (visually hidden) → H3 Impregnati |
+| Collection | H1 Impregnati → H2 Επιλογές / Options (visually hidden) → H2 Χώροι / Settings → H2 Η συλλογή / The collection. The shared form follows. |
 
-The collection headings are visible. The colour group has a visually hidden legend.
-
-| Question | Where answered | Fields | Initial HTML | Missing answer |
+| Question | Where answered | Evidence | In first HTML | Fallback |
 | --- | --- | --- | --- | --- |
-| Who makes it and which wood is it? | Opener | `brand`, `name`, `species` | Yes | Restrict copy to confirmed identity. |
-| Which colour can I sample? | Shades of oak | `colours`, `media`, `enquiry.types` | Yes | Keep the name if its image is absent. |
-| Is the photograph of my exact size and grade? | Colour caption and grade introduction | `media.role`, `grade_notes`, `page_guidance` | Yes | No exact article image is asserted. |
-| What patterns, sizes and supply notes apply? | Laying pattern | `formats`, `construction.plank_note` | Yes | Omit unverified dimensions and pairings. |
-| How do the knots compare? | Wood grade | `grades`, `grade_notes` | Yes | Omit missing limits. |
-| What is the correct article? | Technical details | `variants[].design_code` | All 121 rows | Provide a code-free enquiry for an unresolved pairing. |
-| Can I use underfloor heating? How thick is the floor? | Technical details | `facts`, `construction`, `technical_evidence` | Yes | Omit claims without evidence. |
-| Can I choose a surface finish or verify stock? | No claim | `brand_glossary.selectable_for_impregnati`, `review` | No | Ask the showroom. |
-| Can I get specifications or maintenance information? | Documents and enquiry | `downloads`, `enquiry.types` | Titles and types | Fall back to an information request. |
+| Who makes the flooring and what is it? | Opener, maker card, collection identity and summary | `brand`, `name`, `category`, `summary`, `keyFacts` | Yes | Restrict copy to known identity. |
+| Which collection and shades can I browse? | Maker views, labelled palette | `colours[]`, collection records | Yes | Omit an absent range. |
+| Which setting depicts the shade I want? | Settings, image alternatives and captions | `colours[].setting`, collected room photo, reference alt | Yes, including review images | Do not imply an unsupported pairing. |
+| Does the image show this exact grade or board? | Collection summary | Colour-level image association | Yes | No exact article image claim. |
+| What sizes, grades, thickness and codes are known? | Size and grade, technical fold | `formats._`, `grades`, `thickness`, `formatLegend` | Yes, including all 121 code links | Omit the disputed combination. |
+| Can it be used with underfloor heating? | Technical fold | `facts` | Yes | Omit the claim. |
+| Can I order a sample or request the care manual? | Actions and documents | `enquiry.types`, `downloads` | Yes | General enquiry. |
+| Which treatments can I specify? | No selector | No verified selectable treatments | No | Ask the showroom. |
 
-Use the verified colour and a visible scene detail for setting alternatives. Describe oak grain and the shade for a full strip. Keep the small radio image alternative empty when its label names the shade. Identify grade photographs by the maker’s grade name and their reference role. Never infer a size, finish, grade or availability from photography.
+Setting alternatives name the oak shade and an actual visible subject. An enlarged material names the shade and grain. The decorative samples next to their text have empty alternatives. The showroom images retain their existing location alternatives.
 
-Retain the two language routes and reciprocal language references. Use each collection route as its own canonical, even when restoring a choice. Validate a restored tuple before use. Keep the review pages out of public discovery. Production metadata and structured data should describe the collection with Original Parquet as maker and Afoi Deli as distributor. No offers, stock or separate article pages.
+### Search and publication decisions
+
+The design is proposed. WordPress integration and production verification are pending.
+
+| Decision | Build requirement |
+| --- | --- |
+| Visitor intent and evidence | Discover makers, select a documented floor and request a sample. Original Parquet makes it. Afoi Deli distributes it. The field mapping above governs both translations. |
+| Readable content | Render the active view and full article links on the server. Keep each choice usable without scripting through ordinary links and native disclosures. |
+| Metadata | The existing site metadata owner emits one localized title, description and representative image from the reviewed record, retaining overrides. |
+| Addresses | Retain `/categories/parquet/` and `/collections/original-parquet-impregnati/`. Proposed maker listing at `/categories/parquet/original-parquet/`. Use the same paths prefixed by `/en` in English and reciprocal language references. Keep the general brand profile separate. |
+| Discovery | Prefer each language's clean path. Make view, colour, mode, size and code parameters restorable states. Preserve legacy links. Exclude parameter combinations, drafts and previews from sitemaps. Review maker listing indexability against the brand profile before release. |
+| Structured data | Use existing collection and breadcrumb emitters. Lists reflect visible published collections. No offers, stock, ratings, unsupported variants or repeated FAQ markup. |
+| Media and performance | Use the existing list and collection budgets. Prioritize the first visible photograph. Reserve image space, serve responsive sizes and defer the gallery. Measure the built result, including on mobile and after import. |
 
 ## 5. What changed from the page as it stands, and why
 
-The packed page separates strips from dimensions and refers readers to a sheet for article codes. The new page ties the full grain and floor setting together, keeps a sample one action away and lets a visitor reach the verified article without decoding the supplier’s table. Grade references explain the difference in knot diameter. The actions apply to a specific article.
-
-The heading pairs above and the following labels need bilingual approval. Maker shade, pattern and grade names stay unchanged.
-
-| Greek | English |
-| --- | --- |
-| Δείτε τις αποχρώσεις | Explore the colours |
-| Σανίδες πάχους 15 mm · Δύο διαλογές ξύλου | 15 mm boards · Two wood grades |
-| Απόχρωση · Νερά ξύλου | Colour · Grain detail |
-| Ζητήστε δείγμα | Request a sample |
-| Πλάτος × μήκος σανίδας | Board width × length |
-| Σανίδες · Μικτά πλάτη · Ψαροκόκαλο και σεβρόν | Straight planks · Mixed widths · Herringbone and chevron |
-| Πλάτη · Μήκη | Widths · Lengths |
-| Ρωτήστε για τον συνδυασμό | Ask about the combination |
-| Κωδικοί ανά απόχρωση, διάσταση και διαλογή | Codes by colour, format and grade |
-| Κωδικός είδους · Διάσταση | Article code · Format |
-| + Αποθήκευση · Στο moodboard | + Save · Add to board |
-| Ρωτήστε για το είδος | Ask about this article |
-| Συνολικό πάχος · Επάνω στρώση δρυός | Overall thickness · Oak top layer |
-| Ενδοδαπέδια θέρμανση · Κατάλληλο | Underfloor heating · Suitable |
-| Εκπομπές φορμαλδεΰδης · Εκπομπές στον εσωτερικό αέρα | Formaldehyde emissions · Indoor air emissions |
-| Ζητήστε το αρχείο | Request file |
-| Ρωτήστε για το Impregnati | Ask about Impregnati |
-
-## 6. Needs a field
-
-| Field or relationship | Who supplies it |
-| --- | --- |
-| One setting and one grain strip per colour ID, multilingual image alternatives, focal points and image rights | Original Parquet supplies photographs. Afoi Deli confirms use and captions. |
-| Structured widths, lengths, angle, pattern, plank note, grade references and criteria, construction tolerance | Original Parquet’s sheet, catalogue and grading criteria supply the facts. Use the reviewed evidence to extend the collection record. |
-| Article by colour, format and grade, paired source references and hold status | Original Parquet resolves exceptions. Afoi Deli approves which rows can be published. |
-| Exact format or grade photography and optional treatments by article | Only Original Parquet can confirm these. The proposal requires neither. |
-
-No sample data is used. Keep the supplier PDFs, drawing, grading chart, technical symbols and generic treatment glossary out of public media unless separately approved.
-
-## 7. Rules this changes
-
-There is no parquet collection lock. The v2 proposal replaces the packed range with an in-page article selector. It preserves whole board strips and the shared frame. No shared rule or existing family lock needs revision.
-
-## 8. Questions for the owner
-
-- Does the colour-first sample path work for both homeowners and specifiers?
-- Are the Greek grading terms and the two grade reference photographs approved?
-- Should the 121 matching codes be released once the collection record supports grades? Keep the 41 disputed rows withheld pending written clarification.
-
-## 9. Not checked
-
-In isolated Chromium checks both languages returned the expected 121 combinations with the correct code, strip and setting. Keyboard arrow selection worked through all three groups. With scripting off, nine pairs and all 121 table rows were visible. Layout checks covered 320, 390, 760, 761, 900, 1051 and 1440 px. Physical devices, assistive technology, live message delivery, production imports, rights clearance and publication remain unverified.
-
-### Common opening and review controls
+The category previously opened directly on boards and formats. It now introduces the maker and leads to its collections. A visitor can go straight to a photographed shade from either maker view. The tile stage brings the colour, room and sample request together while the technical information stays folded.
 
 | Ελληνικά | English |
 | --- | --- |
-| Δείτε τις αποχρώσεις | Explore the colours |
-| Σανίδες πάχους 15 mm · Δύο διαλογές ξύλου | 15 mm boards · Two wood grades |
-| Μεγέθυνση · Προηγούμενη φωτογραφία · Επόμενη φωτογραφία | Enlarge · Previous image · Next image |
-| Να το δούμε μαζί; | Shall we look together? |
-| Λίστα επιλογών · Ρωτήστε για τις επιλογές | Saved products · Ask about selections |
-| Αποθηκεύτηκε · Αφαιρέθηκε · Αφαίρεση | Saved · Removed · Remove |
-| Προεπισκόπηση αιτήματος | Preview enquiry |
+| Παρκέ · Κατασκευαστές | Parquet · Makers |
+| 1 συλλογή · 9 χρώματα | 1 collection · 9 colours |
+| Συλλογές · Χρώματα · Χώροι | Collections · Colours · Settings |
+| Φυσική δρυς · Παρκέ από φυσική δρυ | Natural oak · Natural oak parquet |
+| Επιλογές · Χρώμα · Προβολή | Options · Colour · View |
+| Εικόνες συλλογής · Όλοι οι χώροι | Collection images · All settings |
+| Μεγέθυνση · Προηγούμενη εικόνα · Επόμενη εικόνα · Κλείσιμο | Enlarge · Previous image · Next image · Close |
+| Επιλογή χρώματος | Select colour |
+| Διαστάσεις και διαλογή · Σχέδιο τοποθέτησης · Διαλογή ξύλου | Size and grade · Laying pattern · Wood grade |
+| Πλάτη · Μήκη · Κωδικός είδους | Widths · Lengths · Article code |
+| Τεχνικά στοιχεία και έγγραφα · Αίτημα | Technical details and documents · Request |
+| Ζητήστε δείγμα · Αποθήκευση στη λίστα · Προσθήκη σε moodboard | Request a sample · Save to list · Add to moodboard |
+| Η συλλογή | The collection |
+| Αναζήτηση στο παρκέ · Αποτελέσματα | Search parquet · Results |
+| Δεν βρέθηκε η επιλογή του συνδέσμου. Εμφανίζεται η πρώτη διαθέσιμη επιλογή. | Selection not found. Showing the first available option. |
+| Η προηγούμενη επιλογή δεν διατίθεται σε αυτόν τον συνδυασμό. Η επιλογή ενημερώθηκε. | The previous combination is unavailable. The selection has been updated. |
 
-Use the main theme’s existing v2 frame, enquiry band, persistent saved list, Moodboards and site search in the build. The static stand includes the rendered frame from main, local search within this collection, a temporary selection list and a local enquiry preview. The review notice and preview button only keep the form inert. Production consent and delivery stay with the existing form. Preserve the active product, documented options and inquiry intent when handing off. Only individual items receive a save control. Keep the approved production assets and official credit metadata in the picture store. The WebP files here are reduced design references from the Original Parquet pilot evidence, never publication masters.
+## 6. Needs a field
 
-The opening image uses eager loading. The other 2 gallery images load on demand with labelled arrow controls, keyboard movement, touch and an enlarged view. With scripts disabled the opening becomes a sequence of captioned images. In production hide the viewer and other script-only actions until ready. If only one image exists, omit stepping and its counter. For missing media use the theme fallback and retain the selection name.
+The schema already supports `colours[].setting`. The current record only populates Noce Miele. Before release, attach the eight remaining manufacturer settings to the picture store and `settings[]` sidecar with their source, rights, dimensions and bilingual alternative text. Confirm each ID against the collected `roomPhoto` and the matching reference below. Use the maker's originals for the store. The existing WebPs in this folder serve only the review.
 
+| Colour ID | Reviewed setting | Reviewed grain |
+| --- | --- | --- |
+| `noce-miele` | [Setting](photos/noce-miele-setting.webp) | [Strip](photos/noce-miele-swatch.webp) |
+| `noce-chiaro` | [Setting](photos/noce-chiaro-setting.webp) | [Strip](photos/noce-chiaro-swatch.webp) |
+| `terra-di-siena` | [Setting](photos/terra-di-siena-setting.webp) | [Strip](photos/terra-di-siena-swatch.webp) |
+| `cognac` | [Setting](photos/cognac-setting.webp) | [Strip](photos/cognac-swatch.webp) |
+| `fumo-di-londra-light` | [Setting](photos/fumo-di-londra-light-setting.webp) | [Strip](photos/fumo-di-londra-light-swatch.webp) |
+| `fumo-di-londra` | [Setting](photos/fumo-di-londra-setting.webp) | [Strip](photos/fumo-di-londra-swatch.webp) |
+| `milano-eleganza` | [Setting](photos/milano-eleganza-setting.webp) | [Strip](photos/milano-eleganza-swatch.webp) |
+| `noce-scuro` | [Setting](photos/noce-scuro-setting.webp) | [Strip](photos/noce-scuro-swatch.webp) |
+| `noce-coffee` | [Setting](photos/noce-coffee-setting.webp) | [Strip](photos/noce-coffee-swatch.webp) |
 
-### Integrated review
+Afoi Deli chooses the category's editorial order and cover crops. Derive the maker grouping from the existing brand identity. No grades, colours, codes, claims or new collections were invented.
 
-The assembled proposal was checked in Chromium at 320, 390, 761, 1051 and 1440 CSS pixels in Greek and English with reduced motion. The opening, language links, gallery, menu, within-page search, selected reference, temporary board and enquiry preview were exercised on desktop and phone layouts. The private HTML review limits external navigation to a destination preview. No form data leaves it.
+## 7. Rules this changes
 
-[Desktop in English](screens/desktop-en.jpg) · [Greek opening](screens/opener-el.jpg) · [Alternative selection](screens/range-en.jpg)
+- **Catalogue category §2, D-223.** Parquet moves the first choice from colours or formats to the manufacturer. The next screen follows D-226 with Collections available even for a single collection. The alternate views here are Colours and Settings. The former format route remains a compatibility requirement.
+- **Tile collection §2, D-216 and D-223.** For parquet only, reuse the D-221 picker extended to Terrazzo by D-226. Retain the wood grades, pattern choices, complete strip and exact article behaviour. Use separate grain and room modes, replacing the former stand-alone palette and code sections. The proposal shortens the phone stage to 33 svh within the existing height limits to keep the sample action visible at 390 × 844.
+- **Design rules, v2 (D-131).** The current shared frame, round picker samples, single large collection card and photographic opener take precedence over the earlier slab grid. No theme, lock, catalogue, import or shared script changes in this proposal.
 
-### Owner requirement for Opus · 20 December 2026
+## 8. Questions for the owner
 
-Use **Original Parquet Impregnati** as the reference for future `parquet-collection` imports and manual entries. The counts below are regression examples for this snapshot. Derive the range from approved records each time. This is a build and publication requirement. The design draft stays `noindex`.
+None required to review the design. The single maker card and the option to browse all nine shades before opening Impregnati are proposed choices.
 
-**Trace both routes in Greek and English.** Apply the `/en` prefix to each English route.
+## 9. Not checked
 
-- Start at the home category list and the main menu. Follow `/categories/parquet/` to `/collections/original-parquet-impregnati/`. Test the menu on phone and desktop, including the additional categories when applicable. Return via the breadcrumb. The selection stays on the collection page. Do not invent product URLs.
-- Start at `/brands/`. Find Original Parquet by name and official logo, follow `/brands/original-parquet/` and reach the collection. Also provide a direct collection link under the maker in the index, reachable through paginated HTML when needed. The home ribbon and maker links go to the profile. Keep the short bilingual profile, official logo, approved images and all published collections across categories. The [official 440 × 66 mark](https://originalparquet.com/wp-content/uploads/2026/01/logox2.png) has white lettering. Confirm usage and use a contrasting background or obtain an approved dark variant. The current theme has no mark for this maker.
-- Check the collection directory, category filters, footer paths, search by maker and collection, valid model codes and any supported look or installation links. Preserve language and valid selection on navigation. Rebuild affected listings and caches after import, rename or withdrawal. Exclude drafts from public results.
+The static review uses the existing theme CSS and a local simulation of search, saved items, Moodboards and enquiries. It does not send anything. Links outside the parquet journey require the built site. No WordPress build, delivery, picture-store import, Safari, Firefox, assistive technology or physical device was tested.
 
-**Answer check in the initial HTML**
-
-- Ποιος κωδικός αντιστοιχεί στο Noce Miele για Doghe Toscane 190 σε διαλογή Standard Prime;
-- Which code matches Noce Miele in Doghe Toscane 190 and Standard Prime?
-- Show DT/RO/2/SX for that combination. Keep all 121 supported combinations within Impregnati and the 41 disputed rows out of search, requests and markup.
-
-**Make this repeatable.** Carry this into the family specification, collection instructions, shared import checks and tests, then the approved lock. Implement changes to locked brand, directory or navigation templates in their own reviewed scope. This proposal changes no shared template.
-
-- **SEO** · Verify the localized title, descriptive summary, one H1, internal links, canonical, reciprocal language links, social image, accurate structured data, robots decision and sitemap membership against rendered WordPress pages.
-- **AEO** · Put the direct answer and evidence in visible text or labelled tables. Check key choices without scripts, a PDF or a selected swatch.
-- **GEO** · Tie claims to a specific maker, model and source revision. Keep Afoi Deli’s distributor role clear. Reconcile conflicting evidence before exposing it in text, images, search or structured data.
-- For every import, re-import and manual change, report results per entity and language. Block affected releases on missing required links, logo, rights, unsupported facts, conflicting metadata or failed publication tests. Preserve editorial overrides and unrelated collections. Verify the approved public URLs after release. Rankings and AI citations are external outcomes.
+Chromium checks covered both languages at 320, 390, 760, 761, 900, 1051 and 1440 px, reduced motion, nine room and grain pairs, all 121 valid codes, unsupported combinations, both document links, selection restoration, keyboard movement, modal close, menu, search, list, Moodboard and sample preview. With scripts disabled the nine settings and all article links were present. In the static review the swatches fall back to gallery anchors. The production server must resolve selection links.
