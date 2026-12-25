@@ -1,0 +1,1014 @@
+{
+  "use": "Design references for Claude. Verify the supplier pages, rights and current files during import. This file is outside the catalogue.",
+  "checked": "2026-12-25",
+  "category": "natural-materials",
+  "sub": "natural-terrazzo",
+  "brand": "euval",
+  "website": "https://euval.com/en/",
+  "bespokeSample": "https://euval.com/en/special-mixture-request/",
+  "comparison": {
+    "standard": "EN 13748-1",
+    "column": "EUVAL values",
+    "source": "Technical sheet page 1 for the 42 additions. Matheria values come from content/collections/euval-matheria.json, matched by colour code and name.",
+    "decimals": "Printed strings and units retained. Spacing normalized."
+  },
+  "collections": [
+    {
+      "proposedId": "euval-standard",
+      "name": "Standard",
+      "url": "https://euval.com/en/collections/standard/",
+      "introDraft": {
+        "el": "Από λεπτόκοκκα μείγματα έως έντονες χρωματικές αντιθέσεις.",
+        "en": "From fine grains to bold contrasts."
+      },
+      "coverCodes": [
+        "92.02",
+        "92.10",
+        "92.30"
+      ],
+      "colours": [
+        {
+          "key": "carbi",
+          "code": "92.50",
+          "name": "Carbi",
+          "detail": "https://euval.com/en/collections/standard/92-50-carbi/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/03/92-50-carbi-euval-betonwerkstein.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/03/92-50-carbi-euval-betonwerkstein-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/92.50-Carbi.pdf",
+          "values": {
+            "flexion": "8,2 N/mm²",
+            "abrasion": "15,3 cm³/ 50 cm²",
+            "absorption": "2,8 %"
+          },
+          "descriptionDraft": {
+            "el": "Λευκές ψηφίδες μαρμάρου Carrara σε πολύ ανοιχτόχρωμη επιφάνεια.",
+            "en": "White Carrara marble gives the surface a bright, pale grain."
+          }
+        },
+        {
+          "key": "kennha",
+          "code": "91.50",
+          "name": "Kennha",
+          "detail": "https://euval.com/en/collections/standard/91-50-kennha/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/91-50-kennha-euval-betonwerkstein-1.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/91-50-kennha-euval-betonwerkstein-1-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/91.50-Kennha-2.pdf",
+          "values": {
+            "flexion": "9 N/mm²",
+            "abrasion": "17,8 cm³/ 50 cm²",
+            "absorption": "3,1 %"
+          },
+          "descriptionDraft": {
+            "el": "Λευκό μάρμαρο Carrara σε διαφορετικά μεγέθη πάνω σε λευκή βάση.",
+            "en": "Different sizes of white Carrara marble across a white base."
+          }
+        },
+        {
+          "key": "esco",
+          "code": "92.40",
+          "name": "ESCO®",
+          "detail": "https://euval.com/en/collections/standard/92-40-esco/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/92.40-ESCO.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/92.40-ESCO-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/92.40-Esco.pdf",
+          "values": {
+            "flexion": "9,5 N/mm²",
+            "abrasion": "13 cm³/ 50 cm²",
+            "absorption": "2,9 %"
+          },
+          "descriptionDraft": {
+            "el": "Μικρές μαύρες ψηφίδες ανάμεσα σε λευκές, σε γαλακτερή βάση.",
+            "en": "Black flecks break up the milky white ground and white chips."
+          }
+        },
+        {
+          "key": "kafuc",
+          "code": "91.60",
+          "name": "KAFUC",
+          "detail": "https://euval.com/en/collections/standard/91-60-kafuc/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/91.60-KAFUC.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/91.60-KAFUC-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/91.60-Kafuc.pdf",
+          "values": {
+            "flexion": "9,4 N/mm²",
+            "abrasion": "16,4 cm³/ 50 cm²",
+            "absorption": "3,7 %"
+          },
+          "descriptionDraft": {
+            "el": "Ασημόλευκες ψηφίδες και μικρά μαύρα στίγματα σε λευκή βάση.",
+            "en": "Silvery white chips and fine black specks on white."
+          }
+        },
+        {
+          "key": "palma",
+          "code": "92.60",
+          "name": "PALMA",
+          "detail": "https://euval.com/en/collections/standard/92-60-palma/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/92.60-PALMA.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/92.60-PALMA-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/92.60-Palma.pdf",
+          "values": {
+            "flexion": "8,2 N/mm²",
+            "abrasion": "15,5 cm³/ 50 cm²",
+            "absorption": "3 %"
+          },
+          "descriptionDraft": {
+            "el": "Ψηφίδες από ανοιχτό μπεζ έως καστανοκόκκινο.",
+            "en": "The chips range from pale beige to reddish brown."
+          }
+        },
+        {
+          "key": "ba15",
+          "code": "90.21",
+          "name": "BA15",
+          "detail": "https://euval.com/en/collections/standard/90-21-ba15/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/90.21-BA15.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/90.21-BA15-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/90.21-BA15.pdf",
+          "values": {
+            "flexion": "10 N/mm²",
+            "abrasion": "15,1 cm³/ 50 cm²",
+            "absorption": "3,1 %"
+          },
+          "descriptionDraft": {
+            "el": "Μπεζ και κοκκινωπές ψηφίδες σε βάση στο χρώμα του ελεφαντόδοντου.",
+            "en": "Beige and reddish marble chips on ivory."
+          }
+        },
+        {
+          "key": "ba25",
+          "code": "90.22",
+          "name": "BA25",
+          "detail": "https://euval.com/en/collections/standard/90-22-ba25/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/90.22-BA25.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/90.22-BA25-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/90.22-BA25.pdf",
+          "values": {
+            "flexion": "9,1 N/mm²",
+            "abrasion": "18,1 cm³/ 50 cm²",
+            "absorption": "3,3 %"
+          },
+          "descriptionDraft": {
+            "el": "Έντονο σχέδιο με μπεζ και κοκκινωπές ψηφίδες σε υπόλευκη βάση.",
+            "en": "Distinct beige and red fragments on an ivory ground."
+          }
+        },
+        {
+          "key": "sible",
+          "code": "91.40",
+          "name": "SIBLE",
+          "detail": "https://euval.com/en/collections/standard/91-40-sible/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/91.40-SIBLE.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/91.40-SIBLE-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/91.40-Sible.pdf",
+          "values": {
+            "flexion": "8,5 N/mm²",
+            "abrasion": "17,4 cm³/ 50 cm²",
+            "absorption": "4,3 %"
+          },
+          "descriptionDraft": {
+            "el": "Μικρές μαύρες λεπτομέρειες ανάμεσα στις μπεζ ψηφίδες.",
+            "en": "Black fragments stand out among beige chips."
+          }
+        },
+        {
+          "key": "bono",
+          "code": "93.00",
+          "name": "BONO",
+          "detail": "https://euval.com/en/collections/standard/93-00-bono/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/93.00-BONO.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/93.00-BONO-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/93.00-Bono.pdf",
+          "values": {
+            "flexion": "8,3 N/mm²",
+            "abrasion": "14,7 cm³/ 50 cm²",
+            "absorption": "4,2 %"
+          },
+          "descriptionDraft": {
+            "el": "Ανοιχτοί ουδέτεροι τόνοι με διακριτική υφή.",
+            "en": "A subtle grain in pale, neutral tones."
+          }
+        },
+        {
+          "key": "bot15",
+          "code": "90.31",
+          "name": "BOT15",
+          "detail": "https://euval.com/en/collections/standard/90-31-bot15/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/90.31-BOT15.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/90.31-BOT15-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/90.31-BOT15.pdf",
+          "values": {
+            "flexion": "9,7 N/mm²",
+            "abrasion": "15,1 cm³/ 50 cm²",
+            "absorption": "2,8 %"
+          },
+          "descriptionDraft": {
+            "el": "Κρεμ και μπεζ ψηφίδες σε λευκή βάση.",
+            "en": "Cream and beige chips against white."
+          }
+        },
+        {
+          "key": "bot25",
+          "code": "90.32",
+          "name": "BOT25",
+          "detail": "https://euval.com/en/collections/standard/90-32-bot25/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/90.32-BOT25.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/90.32-BOT25-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/90.32-BOT25.pdf",
+          "values": {
+            "flexion": "9,3 N/mm²",
+            "abrasion": "17,1 cm³/ 50 cm²",
+            "absorption": "3,2 %"
+          },
+          "descriptionDraft": {
+            "el": "Ζεστοί τόνοι μαρμάρου σε κρεμ βάση.",
+            "en": "Warm marble tones on a cream background."
+          }
+        },
+        {
+          "key": "vekra",
+          "code": "82.80",
+          "name": "VEKRA",
+          "detail": "https://euval.com/en/collections/standard/82-80-vekra/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/82.80-VEKRA.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/82.80-VEKRA-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/82.80-Vekra.pdf",
+          "values": {
+            "flexion": "9,5 N/mm²",
+            "abrasion": "15,2 cm³/ 50 cm²",
+            "absorption": "3,5 %"
+          },
+          "descriptionDraft": {
+            "el": "Πράσινες και κόκκινες ψηφίδες με πινελιές ώχρας σε υπόλευκη βάση.",
+            "en": "Green, ochre and red flecks on ivory."
+          }
+        },
+        {
+          "key": "braghi",
+          "code": "93.50",
+          "name": "BRAGHI",
+          "detail": "https://euval.com/en/collections/standard/93-50-braghi/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/93.50-BRAGHI.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/93.50-BRAGHI-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/93.50-Braghi.pdf",
+          "values": {
+            "flexion": "10,5 N/mm²",
+            "abrasion": "16,9 cm³/ 50 cm²",
+            "absorption": "3,1 %"
+          },
+          "descriptionDraft": {
+            "el": "Κόκκινο και ασημόλευκο μάρμαρο με σκούρα στίγματα.",
+            "en": "Red and silvery white marble with scattered dark flecks."
+          }
+        },
+        {
+          "key": "ronuv",
+          "code": "92.10",
+          "name": "RONUV",
+          "detail": "https://euval.com/en/collections/standard/92-10-ronuv/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/92.10-RONUV.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/92.10-RONUV-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/92.10-Ronuv.pdf",
+          "values": {
+            "flexion": "9,2 N/mm²",
+            "abrasion": "18,7 cm³/ 50 cm²",
+            "absorption": "3,9 %"
+          },
+          "descriptionDraft": {
+            "el": "Μείγμα μαρμάρων σε αποχρώσεις τερακότας.",
+            "en": "A blend of marbles in terracotta tones."
+          }
+        },
+        {
+          "key": "verdalp-25",
+          "code": "94.32",
+          "name": "VERDALP 25",
+          "detail": "https://euval.com/en/collections/standard/94-32-verdalp-25/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/94.32-VERDALP-25.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/94.32-VERDALP-25-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/94.32-Verdalp-25.pdf",
+          "values": {
+            "flexion": "8,3 N/mm²",
+            "abrasion": "15,5 cm³/ 50 cm²",
+            "absorption": "3,7 %"
+          },
+          "descriptionDraft": {
+            "el": "Απαλές και βαθιές αποχρώσεις του πράσινου.",
+            "en": "Pale green chips alongside deep forest tones."
+          }
+        },
+        {
+          "key": "gv25",
+          "code": "92.02",
+          "name": "GV25",
+          "detail": "https://euval.com/en/collections/standard/92-02-gv25/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/92.02-GV-25.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/92.02-GV-25-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/92.02-GV25.pdf",
+          "values": {
+            "flexion": "8 N/mm²",
+            "abrasion": "13,4 cm³/ 50 cm²",
+            "absorption": "4,1 %"
+          },
+          "descriptionDraft": {
+            "el": "Λευκό, ασημί και μαύρο μάρμαρο με πινελιές ματζέντα.",
+            "en": "White, silver-grey and black marble with touches of magenta."
+          }
+        },
+        {
+          "key": "violeg",
+          "code": "93.10",
+          "name": "VIOLEG",
+          "detail": "https://euval.com/en/collections/standard/93-10-violeg/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/93.10-VIOLEG.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/93.10-VIOLEG-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/93.10-Violeg.pdf",
+          "values": {
+            "flexion": "9,2 N/mm²",
+            "abrasion": "14,9 cm³/ 50 cm²",
+            "absorption": "3,3 %"
+          },
+          "descriptionDraft": {
+            "el": "Γκρι και γκριζοκάστανες ψηφίδες σε λευκή βάση με μαύρα στίγματα.",
+            "en": "Grey and taupe chips with black specks on white."
+          }
+        },
+        {
+          "key": "legrey",
+          "code": "92.90",
+          "name": "LEGREY",
+          "detail": "https://euval.com/en/collections/standard/92-90-legrey/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/92.90-LEGREY.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/92.90-LEGREY-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/92.90-Legrey.pdf",
+          "values": {
+            "flexion": "9,1 N/mm²",
+            "abrasion": "15,9 cm³/ 50 cm²",
+            "absorption": "2,8 %"
+          },
+          "descriptionDraft": {
+            "el": "Γκρι μάρμαρο σε βάση στο χρώμα του γκρίζου μαργαριταριού.",
+            "en": "Grey marble chips on a pearl-grey base."
+          }
+        },
+        {
+          "key": "cargrey",
+          "code": "92.30",
+          "name": "CARGREY®",
+          "detail": "https://euval.com/en/collections/standard/92-30-cargrey/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/92.30-CARGREY.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/92.30-CARGREY-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/92.30-Cargrey.pdf",
+          "values": {
+            "flexion": "9,2 N/mm²",
+            "abrasion": "18 cm³/ 50 cm²",
+            "absorption": "2,8 %"
+          },
+          "descriptionDraft": {
+            "el": "Λευκές και γκριζοκάστανες ψηφίδες με μικρά μαύρα θραύσματα.",
+            "en": "White and taupe chips punctuated by small black fragments."
+          }
+        },
+        {
+          "key": "pira",
+          "code": "93.70",
+          "name": "PIRA®",
+          "detail": "https://euval.com/en/collections/standard/93-70-pira/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/93.70-PIRA.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/93.70-PIRA-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/93.70-Pira.pdf",
+          "values": {
+            "flexion": "9,4 N/mm²",
+            "abrasion": "13,2 cm³/ 50 cm²",
+            "absorption": "3,7 %"
+          },
+          "descriptionDraft": {
+            "el": "Ανοιχτή γκρι βάση με ασημόλευκες ψηφίδες και μαύρες λεπτομέρειες.",
+            "en": "Silvery white chips and dark accents on light grey."
+          }
+        },
+        {
+          "key": "etna",
+          "code": "93.40",
+          "name": "ETNA",
+          "detail": "https://euval.com/en/collections/standard/93-40-etna/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/93-40-ETNA.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/93-40-ETNA-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/93.40-Etna.pdf",
+          "values": {
+            "flexion": "8,7 N/mm²",
+            "abrasion": "14,9 cm³/ 50 cm²",
+            "absorption": "3 %"
+          },
+          "descriptionDraft": {
+            "el": "Λευκές και ασημόγκριζες ψηφίδες σε γκριζογάλανη βάση.",
+            "en": "White and silver-grey chips on a blue-grey ground."
+          }
+        },
+        {
+          "key": "gralo",
+          "code": "92.70",
+          "name": "GRALO",
+          "detail": "https://euval.com/en/collections/standard/92-70-gralo/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/92.70-GRALO.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/92.70-GRALO-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/92.70-Gralo.pdf",
+          "values": {
+            "flexion": "8,9 N/mm²",
+            "abrasion": "16,3 cm³/ 50 cm²",
+            "absorption": "2,8 %"
+          },
+          "descriptionDraft": {
+            "el": "Μικρές λευκές ψηφίδες ανάμεσα σε διαφορετικούς τόνους του γκρι.",
+            "en": "Small white flecks among several shades of grey."
+          }
+        },
+        {
+          "key": "grebi",
+          "code": "92.80",
+          "name": "GREBI",
+          "detail": "https://euval.com/en/collections/standard/92-80-grebi/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/92.80-GREBI.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/92.80-GREBI-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/92.80-Grebi.pdf",
+          "values": {
+            "flexion": "8,4 N/mm²",
+            "abrasion": "12,9 cm³/ 50 cm²",
+            "absorption": "3,4 %"
+          },
+          "descriptionDraft": {
+            "el": "Πυκνό σχέδιο σε διαδοχικούς τόνους του γκρι.",
+            "en": "A dense grain in closely spaced shades of grey."
+          }
+        },
+        {
+          "key": "blamar",
+          "code": "99.70",
+          "name": "BLAMAR",
+          "detail": "https://euval.com/en/collections/standard/99-70-blamar/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/99.70-BLAMAR.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/99.70-BLAMAR-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/99.70-Blamar.pdf",
+          "values": {
+            "flexion": "10 N/mm²",
+            "abrasion": "14,1 cm³/ 50 cm²",
+            "absorption": "3,8 %"
+          },
+          "descriptionDraft": {
+            "el": "Μαύρες ψηφίδες σε σταχτιά βάση.",
+            "en": "Evenly spaced black chips on ash grey."
+          }
+        },
+        {
+          "key": "blackan",
+          "code": "94.20",
+          "name": "BLACKAN",
+          "detail": "https://euval.com/en/collections/standard/94-20-blackan/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/94.20-BLACKAN.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/94.20-BLACKAN-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/94.20-Blackan.pdf",
+          "values": {
+            "flexion": "9,5 N/mm²",
+            "abrasion": "15,1 cm³/ 50 cm²",
+            "absorption": "3,7 %"
+          },
+          "descriptionDraft": {
+            "el": "Μαύρες ψηφίδες σε ανθρακί βάση.",
+            "en": "Black chips on a charcoal background."
+          }
+        },
+        {
+          "key": "blawhi",
+          "code": "99.60",
+          "name": "BLAWHI",
+          "detail": "https://euval.com/en/collections/standard/99-60-blawhi/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/99.60-BLAWHI.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/99.60-BLAWHI-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/99.60-Blawhi.pdf",
+          "values": {
+            "flexion": "8,1 N/mm²",
+            "abrasion": "15,2 cm³/ 50 cm²",
+            "absorption": "3,5 %"
+          },
+          "descriptionDraft": {
+            "el": "Φωτεινές λεπτομέρειες ανάμεσα σε κατάμαυρες ψηφίδες.",
+            "en": "Bright flecks between deep black fragments."
+          }
+        },
+        {
+          "key": "bilak",
+          "code": "99.50",
+          "name": "BILAK",
+          "detail": "https://euval.com/en/collections/standard/99-50-bilak/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/99.50-BILAK.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/99.50-BILAK-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/99.50-Bilak.pdf",
+          "values": {
+            "flexion": "8,5 N/mm²",
+            "abrasion": "15,7 cm³/ 50 cm²",
+            "absorption": "3,2 %"
+          },
+          "descriptionDraft": {
+            "el": "Γκρι μάρμαρο ανάμεσα σε σκούρες ψηφίδες σε ανθρακί βάση.",
+            "en": "Grey marble highlights in a dark charcoal mix."
+          }
+        },
+        {
+          "key": "nekan",
+          "code": "99.80",
+          "name": "NEKAN",
+          "detail": "https://euval.com/en/collections/standard/99-80-nekan/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/99.80-NEKAN.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/99.80-NEKAN-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/99.80-Nekan.pdf",
+          "values": {
+            "flexion": "9,8 N/mm²",
+            "abrasion": "14 cm³/ 50 cm²",
+            "absorption": "3,7 %"
+          },
+          "descriptionDraft": {
+            "el": "Οι λευκές ψηφίδες μαρμάρου ξεχωρίζουν πάνω στο ανθρακί.",
+            "en": "White marble chips contrast with an anthracite ground."
+          }
+        }
+      ]
+    },
+    {
+      "proposedId": "euval-matheria",
+      "name": "Matheria",
+      "url": "https://euval.com/en/collections/matheria/",
+      "introDraft": {
+        "el": "Μεγάλες ψηφίδες με ευδιάκριτο περίγραμμα.",
+        "en": "Large marble chips with distinct outlines."
+      },
+      "coverCodes": [
+        "82.30",
+        "83.00",
+        "82.60"
+      ],
+      "colours": [
+        {
+          "key": "sivak",
+          "code": "82.10",
+          "name": "SIVAK",
+          "detail": "https://euval.com/en/collections/matheria/82-10-sivak/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/82.10-SIVAK.jpg",
+          "swatchInProposal": "https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/euval/matheria/82-10-sivak.webp",
+          "technicalSheet": "https://euval.com/wp-content/uploads/82.10-Sivak.pdf",
+          "values": {
+            "flexion": "7,6 N/mm²",
+            "abrasion": "16,5 cm³/ 50 cm²",
+            "absorption": "3,5 %"
+          },
+          "descriptionDraft": {
+            "el": "Λευκή βάση με ανοιχτόχρωμες ψηφίδες μαρμάρου Carrara.",
+            "en": "Pale Carrara marble fragments in a white ground."
+          }
+        },
+        {
+          "key": "nazan",
+          "code": "82.20",
+          "name": "NAZAN",
+          "detail": "https://euval.com/en/collections/matheria/82-20-nazan/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/82.20-NAZAN.jpg",
+          "swatchInProposal": "https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/euval/matheria/82-20-nazan.webp",
+          "technicalSheet": "https://euval.com/wp-content/uploads/82.20-Nazan.pdf",
+          "values": {
+            "flexion": "7,2 N/mm²",
+            "abrasion": "13,1 cm³/ 50 cm²",
+            "absorption": "4,2 %"
+          },
+          "descriptionDraft": {
+            "el": "Λευκό μάρμαρο Carrara και γκρίζα πέτρα σε ανοιχτή γκρι βάση.",
+            "en": "White Carrara marble and grey stone in a light grey ground."
+          }
+        },
+        {
+          "key": "medas",
+          "code": "82.30",
+          "name": "MEDAS",
+          "detail": "https://euval.com/en/collections/matheria/82-30-medas/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/82.30-MEDAS.jpg",
+          "swatchInProposal": "https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/euval/matheria/82-30-medas.webp",
+          "technicalSheet": "https://euval.com/wp-content/uploads/82.30-Medas.pdf",
+          "values": {
+            "flexion": "7,2 N/mm²",
+            "abrasion": "14,5 cm³/ 50 cm²",
+            "absorption": "4,1 %"
+          },
+          "descriptionDraft": {
+            "el": "Σκούρες πράσινες και γκριζοκάστανες ψηφίδες σε ανοιχτό πράσινο terrazzo.",
+            "en": "Dark green and grey-brown pieces scattered across pale green terrazzo."
+          }
+        },
+        {
+          "key": "kodra",
+          "code": "82.40",
+          "name": "KODRA",
+          "detail": "https://euval.com/en/collections/matheria/82-40-kodra/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/82.40-KODRA.jpg",
+          "swatchInProposal": "https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/euval/matheria/82-40-kodra.webp",
+          "technicalSheet": "https://euval.com/wp-content/uploads/82.40-Kodra.pdf",
+          "values": {
+            "flexion": "7,3 N/mm²",
+            "abrasion": "16,4 cm³/ 50 cm²",
+            "absorption": "3,5 %"
+          },
+          "descriptionDraft": {
+            "el": "Μικρές και μεγάλες ψηφίδες σε θερμές γκρι αποχρώσεις.",
+            "en": "A mix of fine and coarse chips in warm grey tones."
+          }
+        },
+        {
+          "key": "argor",
+          "code": "82.50",
+          "name": "ARGOR",
+          "detail": "https://euval.com/en/collections/matheria/82-50-argor/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/82.50-ARGOR.jpg",
+          "swatchInProposal": "https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/euval/matheria/82-50-argor.webp",
+          "technicalSheet": "https://euval.com/wp-content/uploads/82.50-Argor.pdf",
+          "values": {
+            "flexion": "7,5 N/mm²",
+            "abrasion": "17,5 cm³/ 50 cm²",
+            "absorption": "3,9 %"
+          },
+          "descriptionDraft": {
+            "el": "Λευκές, μαύρες και γκριζοκάστανες ψηφίδες σε ανθρακί βάση.",
+            "en": "White, black and taupe fragments on an anthracite ground."
+          }
+        },
+        {
+          "key": "mavel",
+          "code": "82.60",
+          "name": "MAVEL",
+          "detail": "https://euval.com/en/collections/matheria/82-60-mavel/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/82.60-MAVEL.jpg",
+          "swatchInProposal": "https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/euval/matheria/82-60-mavel.webp",
+          "technicalSheet": "https://euval.com/wp-content/uploads/82.60-Mavel.pdf",
+          "values": {
+            "flexion": "7 N/mm²",
+            "abrasion": "14,2 cm³/ 50 cm²",
+            "absorption": "4,5 %"
+          },
+          "descriptionDraft": {
+            "el": "Λευκές ψηφίδες ανάμεσα σε μαύρα κομμάτια μαρμάρου πάνω σε μαύρη βάση.",
+            "en": "Bright white fragments among black marble chips on black."
+          }
+        },
+        {
+          "key": "nurek",
+          "code": "83.00",
+          "name": "NUREK",
+          "detail": "https://euval.com/en/collections/matheria/83-00-nurek/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/83.00-NUREK-2048x2048.webp",
+          "swatchInProposal": "https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/euval/matheria/83-00-nurek-2048x2048.webp",
+          "technicalSheet": "https://euval.com/wp-content/uploads/83.00-Nurek.pdf",
+          "values": {
+            "flexion": "7,5 N/mm²",
+            "abrasion": "16,5 cm³/ 50 cm²",
+            "absorption": "4,2 %"
+          },
+          "descriptionDraft": {
+            "el": "Λευκό και γκρι μάρμαρο με αποχρώσεις τερακότας και μικρές πράσινες λεπτομέρειες.",
+            "en": "White and grey marble mixed with terracotta tones and traces of green."
+          }
+        },
+        {
+          "key": "koren",
+          "code": "83.10",
+          "name": "KOREN",
+          "detail": "https://euval.com/en/collections/matheria/83-10-koren/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/83.10-KOREN-2048x2048.webp",
+          "swatchInProposal": "https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/euval/matheria/83-10-koren-2048x2048.webp",
+          "technicalSheet": "https://euval.com/wp-content/uploads/83.10-Koren.pdf",
+          "values": {
+            "flexion": "7,7 N/mm²",
+            "abrasion": "16,3 cm³/ 50 cm²",
+            "absorption": "3,7 %"
+          },
+          "descriptionDraft": {
+            "el": "Ασημόλευκο μάρμαρο και γήινες ψηφίδες σε γκριζοκάστανη βάση.",
+            "en": "Silver-white marble and warm earth tones on a taupe ground."
+          }
+        },
+        {
+          "key": "takai",
+          "code": "83.20",
+          "name": "TAKAI",
+          "detail": "https://euval.com/en/collections/matheria/83-20-takai/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/83.20-TAKAI-2048x2048.webp",
+          "swatchInProposal": "https://qcmbbidm4w2r3nrh.public.blob.vercel-storage.com/media/euval/matheria/83-20-takai-2048x2048.webp",
+          "technicalSheet": "https://euval.com/wp-content/uploads/83.20-Takai.pdf",
+          "values": {
+            "flexion": "7,7 N/mm²",
+            "abrasion": "14,8 cm³/ 50 cm²",
+            "absorption": "3,3 %"
+          },
+          "descriptionDraft": {
+            "el": "Γωνιώδεις ψηφίδες λευκού, ασημόγκριζου και ανθρακί μαρμάρου σε λευκή βάση.",
+            "en": "Angular white, silver-grey and charcoal marble fragments on white."
+          }
+        }
+      ]
+    },
+    {
+      "proposedId": "euval-essential",
+      "name": "Essential",
+      "url": "https://euval.com/en/collections/essential/",
+      "introDraft": {
+        "el": "Μικρές ψηφίδες σε τόνους κοντά στο χρώμα της βάσης.",
+        "en": "Fine chips close in colour to the background."
+      },
+      "coverCodes": [
+        "81.40",
+        "81.50",
+        "81.60"
+      ],
+      "colours": [
+        {
+          "key": "weibla",
+          "code": "81.10",
+          "name": "WEIBLA",
+          "detail": "https://euval.com/en/collections/essential/81-10-weibla/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/81.10-WEIBLA.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/81.10-WEIBLA-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/81.10-Weibla.pdf",
+          "values": {
+            "flexion": "8,3 N/mm²",
+            "abrasion": "15 cm³/ 50 cm²",
+            "absorption": "3,2 %"
+          },
+          "descriptionDraft": {
+            "el": "Λεπτοί λευκοί κόκκοι σε λευκή βάση.",
+            "en": "Fine white grains on a white ground."
+          }
+        },
+        {
+          "key": "weigrey",
+          "code": "81.20",
+          "name": "WEIGREY",
+          "detail": "https://euval.com/en/collections/essential/81-20-weigrey/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/81.20-WEIGREY.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/81.20-WEIGREY-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/81.20-Weigrey.pdf",
+          "values": {
+            "flexion": "9,8 N/mm²",
+            "abrasion": "15,8 cm³/ 50 cm²",
+            "absorption": "3 %"
+          },
+          "descriptionDraft": {
+            "el": "Μικρές ψηφίδες στον ίδιο ανοιχτό γκρι τόνο με τη βάση.",
+            "en": "Small chips blend into a light grey background."
+          }
+        },
+        {
+          "key": "schibas",
+          "code": "81.30",
+          "name": "SCHIBAS",
+          "detail": "https://euval.com/en/collections/essential/81-30-schibas/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/81.30-SCHIBAS.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/81.30-SCHIBAS-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/81.30-Schibas.pdf",
+          "values": {
+            "flexion": "9,4 N/mm²",
+            "abrasion": "16,5 cm³/ 50 cm²",
+            "absorption": "3,6 %"
+          },
+          "descriptionDraft": {
+            "el": "Μικρές μπεζ και λευκές ψηφίδες σε ουδέτερους τόνους.",
+            "en": "Beige and white flecks form a fine neutral pattern."
+          }
+        },
+        {
+          "key": "sanec",
+          "code": "81.40",
+          "name": "SANEC",
+          "detail": "https://euval.com/en/collections/essential/81-40-sanec/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/81.40-SANEC.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/81.40-SANEC-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/81.40-Sanec.pdf",
+          "values": {
+            "flexion": "8,2 N/mm²",
+            "abrasion": "13,9 cm³/ 50 cm²",
+            "absorption": "3,9 %"
+          },
+          "descriptionDraft": {
+            "el": "Ζεστή μπεζ επιφάνεια με ελάχιστες τονικές διαφορές.",
+            "en": "Warm beige with very little contrast between grains."
+          }
+        },
+        {
+          "key": "boska",
+          "code": "81.50",
+          "name": "BOSKA",
+          "detail": "https://euval.com/en/collections/essential/81-50-boska/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/81.50-BOSKA.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/81.50-BOSKA-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/81.50-Boska.pdf",
+          "values": {
+            "flexion": "10,4 N/mm²",
+            "abrasion": "13,8 cm³/ 50 cm²",
+            "absorption": "3,9 %"
+          },
+          "descriptionDraft": {
+            "el": "Ψηφίδες και βάση σε τόνους της άμμου.",
+            "en": "Sand tones run through the chips and the background."
+          }
+        },
+        {
+          "key": "kayan",
+          "code": "81.60",
+          "name": "KAYAN",
+          "detail": "https://euval.com/en/collections/essential/81-60-kayan/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/81.60-KAYAN.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/81.60-KAYAN-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/81.60-Kayan.pdf",
+          "values": {
+            "flexion": "8,4 N/mm²",
+            "abrasion": "18,1 cm³/ 50 cm²",
+            "absorption": "4,9 %"
+          },
+          "descriptionDraft": {
+            "el": "Χρυσαφένιες ψηφίδες σε βάση στο χρώμα της ώχρας.",
+            "en": "Golden grains on an ochre ground."
+          }
+        }
+      ]
+    },
+    {
+      "proposedId": "euval-fragmenta",
+      "name": "Fragmenta",
+      "url": "https://euval.com/en/collections/fragmenta/",
+      "introDraft": {
+        "el": "Μάρμαρο και κροκαλοπαγές πέτρωμα με όψη Ceppo.",
+        "en": "Marble and natural conglomerate with a Ceppo texture."
+      },
+      "coverCodes": [
+        "82.90",
+        "82.70"
+      ],
+      "colours": [
+        {
+          "key": "ceppo-130",
+          "code": "82.70",
+          "name": "CEPPO 130",
+          "detail": "https://euval.com/en/collections/fragmenta/82-70-ceppo-130/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/82.70-CEPPO-130.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/82.70-CEPPO-130-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/82.70-Ceppo-130.pdf",
+          "values": {
+            "flexion": "8,8 N/mm²",
+            "abrasion": "17,2 cm³/ 50 cm²",
+            "absorption": "3,5 %"
+          },
+          "descriptionDraft": {
+            "el": "Θραύσματα φυσικού πετρώματος σε γκριζοκάστανους τόνους.",
+            "en": "Natural stone fragments in a mix of taupe shades."
+          }
+        },
+        {
+          "key": "kreos",
+          "code": "82.90",
+          "name": "KREOS",
+          "detail": "https://euval.com/en/collections/fragmenta/8290-kreos/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/8290_kreos.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/8290_kreos-768x768.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/82.90-Kreos.pdf",
+          "values": {
+            "flexion": "8,0 N/mm²",
+            "abrasion": "17,3 cm³/ 50 cm²",
+            "absorption": "3,3 %"
+          },
+          "descriptionDraft": {
+            "el": "Ψηφίδες μαρμάρου και πετρώματος με όψη Ceppo σε ανοιχτή βάση.",
+            "en": "Marble and Ceppo-like stone fragments on a pale ground."
+          }
+        }
+      ]
+    },
+    {
+      "proposedId": "euval-abrasion",
+      "name": "Abrasion",
+      "url": "https://euval.com/en/collections/abrasion/",
+      "introDraft": {
+        "el": "Για δάπεδα με μεγάλη κυκλοφορία πεζών.",
+        "en": "For floors with heavy foot traffic."
+      },
+      "coverCodes": [
+        "80.20",
+        "80.50",
+        "80.10"
+      ],
+      "colours": [
+        {
+          "key": "nebas",
+          "code": "80.10",
+          "name": "NEBAS",
+          "detail": "https://euval.com/en/collections/abrasion/80-10-nebas/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/80.10-NEBAS.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/80.10-NEBAS-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/80.10-Nebas.pdf",
+          "values": {
+            "flexion": "10,1 N/mm²",
+            "abrasion": "14,5 cm³/ 50 cm²",
+            "absorption": "2,5 %"
+          },
+          "descriptionDraft": {
+            "el": "Ομοιόμορφο σχέδιο σε βαθύ ανθρακί.",
+            "en": "A fine, even pattern in deep anthracite."
+          }
+        },
+        {
+          "key": "caran",
+          "code": "80.20",
+          "name": "CARAN",
+          "detail": "https://euval.com/en/collections/abrasion/80-20-caran/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/80.20-CARAN.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/80.20-CARAN-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/80.20-Caran.pdf",
+          "values": {
+            "flexion": "10 N/mm²",
+            "abrasion": "14,8 cm³/ 50 cm²",
+            "absorption": "3,4 %"
+          },
+          "descriptionDraft": {
+            "el": "Ανοιχτόχρωμες μικρές ψηφίδες ανάμεσα σε μαύρους κόκκους.",
+            "en": "Small pale chips among black grains."
+          }
+        },
+        {
+          "key": "nemor",
+          "code": "80.30",
+          "name": "NEMOR",
+          "detail": "https://euval.com/en/collections/abrasion/80-30-nemor/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/80.30-NEMOR.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/80.30-NEMOR-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/80.30-Nemor.pdf",
+          "values": {
+            "flexion": "9,9 N/mm²",
+            "abrasion": "14,9 cm³/ 50 cm²",
+            "absorption": "3,6 %"
+          },
+          "descriptionDraft": {
+            "el": "Λευκές και μαύρες ψηφίδες με στίγματα ώχρας σε ανθρακί βάση.",
+            "en": "Black and silvery white chips with ochre flecks on charcoal."
+          }
+        },
+        {
+          "key": "daver",
+          "code": "80.40",
+          "name": "DAVER",
+          "detail": "https://euval.com/en/collections/abrasion/80-40-daver/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/80.40-DAVER.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/80.40-DAVER-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/80.40-Daver.pdf",
+          "values": {
+            "flexion": "8 N/mm²",
+            "abrasion": "16,7 cm³/ 50 cm²",
+            "absorption": "4 %"
+          },
+          "descriptionDraft": {
+            "el": "Πράσινες ψηφίδες μαρμάρου σε σταχτιά βάση.",
+            "en": "Green marble chips on an ash-grey base."
+          }
+        },
+        {
+          "key": "alwer",
+          "code": "80.50",
+          "name": "ALWER",
+          "detail": "https://euval.com/en/collections/abrasion/80-50-alwer/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/80.50-ALWER.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/80.50-ALWER-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/80.50-Alwer.pdf",
+          "values": {
+            "flexion": "9 N/mm²",
+            "abrasion": "13,6 cm³/ 50 cm²",
+            "absorption": "4,1 %"
+          },
+          "descriptionDraft": {
+            "el": "Πράσινες ψηφίδες με διάσπαρτες φωτεινές λεπτομέρειες.",
+            "en": "Green chips with scattered lighter flecks."
+          }
+        },
+        {
+          "key": "gribas",
+          "code": "80.60",
+          "name": "GRIBAS",
+          "detail": "https://euval.com/en/collections/abrasion/80-60-gribas/",
+          "swatchOriginal": "https://euval.com/wp-content/uploads/2024/04/80.60-GRIBAS.jpg",
+          "swatchInProposal": "https://euval.com/wp-content/uploads/2024/04/80.60-GRIBAS-600x600.jpg",
+          "technicalSheet": "https://euval.com/wp-content/uploads/80.60-Gribas.pdf",
+          "values": {
+            "flexion": "8,8 N/mm²",
+            "abrasion": "14,2 cm³/ 50 cm²",
+            "absorption": "3,9 %"
+          },
+          "descriptionDraft": {
+            "el": "Λευκές και μαύρες ψηφίδες σε βάση στο χρώμα της στάχτης.",
+            "en": "White and black fragments alternate on ash grey."
+          }
+        }
+      ]
+    }
+  ]
+}
