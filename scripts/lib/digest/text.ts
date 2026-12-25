@@ -106,6 +106,17 @@ export function checkIntro(ctx: Context, field: string, copy: Words, printed: st
   checkCopy(ctx, field, copy, printed);
 }
 
+/** The most letters of a collection's lead line (D-224): it stands on one line of a wide screen, two of a phone. */
+const LEAD_LENGTH = 90;
+
+/** A lead line: the copy checks, one sentence, and no more letters than its line holds. */
+export function checkLead(ctx: Context, field: string, copy: Words, printed: string): void {
+  for (const lang of ["el", "en"] as const) {
+    if (copy[lang].length > LEAD_LENGTH || (copy[lang].match(SENTENCE_END)?.length ?? 0) > 1) refuse(ctx.files.site, `${field}.${lang}`, `is one short line, at most ${LEAD_LENGTH} letters`);
+  }
+  checkCopy(ctx, field, copy, printed);
+}
+
 /** A printed text, in one string or in both languages, with a non-breaking space between each figure and its unit. */
 export function typesetText<T extends string | Words>(value: T): T {
   return (typeof value === "string" ? nbsp(value) : { el: nbsp(value.el), en: nbsp(value.en) }) as T;

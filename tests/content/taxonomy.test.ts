@@ -42,7 +42,7 @@ describe("the taxonomy", () => {
   });
 
   // The two families the owner added to the original eleven, their labels proposed until he confirms them. By his
-  // decision real terrazzo lives under Natural materials («Φυσικό terrazzo»), and the tile look «Όψη terrazzo» stays
+  // decision real terrazzo lives under Natural materials (its label «Terrazzo» in both languages, D-224), and the tile look «Όψη terrazzo» stays
   // under Πλακάκια for tiles that imitate it.
   it("holds the owner's families Natural materials, with its two parts, and Wall panels, their labels proposed", () => {
     expect(categoryIn(CONTENT, "natural-materials", "el")).toEqual({
@@ -50,11 +50,11 @@ describe("the taxonomy", () => {
       label: "Φυσικά υλικά",
       proposed: true,
       subs: [
-        { id: "natural-terrazzo", label: "Φυσικό terrazzo", proposed: true },
+        { id: "natural-terrazzo", label: "Terrazzo", proposed: true },
         { id: "surfaces", label: "Επιφάνειες", proposed: true },
       ],
     });
-    expect(categoryIn(CONTENT, "natural-materials", "en")?.subs.map((sub) => sub.label)).toEqual(["Natural terrazzo", "Surfaces"]);
+    expect(categoryIn(CONTENT, "natural-materials", "en")?.subs.map((sub) => sub.label)).toEqual(["Terrazzo", "Surfaces"]);
     expect(categoryIn(CONTENT, "wall-panels", "el")).toEqual({ id: "wall-panels", label: "Ξύλινα πάνελ τοίχου", proposed: true, subs: [] });
     expect(categoryIn(CONTENT, "wall-panels", "en")?.label).toBe("Wooden wall panels");
     expect(categoryIn(CONTENT, "tiles", "el")?.subs.find((sub) => sub.id === "terrazzo")?.label).toBe("Όψη terrazzo");

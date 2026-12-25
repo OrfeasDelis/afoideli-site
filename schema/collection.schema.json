@@ -156,6 +156,22 @@
       ],
       "additionalProperties": false
     },
+    "lead": {
+      "type": "object",
+      "properties": {
+        "el": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "el",
+        "en"
+      ],
+      "additionalProperties": false
+    },
     "facts": {
       "type": "array",
       "items": {
@@ -888,6 +904,15 @@
           "status"
         ],
         "additionalProperties": false
+      }
+    },
+    "coverColours": {
+      "minItems": 1,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
       }
     },
     "surfaces": {

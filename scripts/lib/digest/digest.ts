@@ -19,13 +19,13 @@ import { relativePaths } from "./paths.ts";
 import { mapPieces } from "./pieces.ts";
 import { mapProducts, productSlug, requestDownload } from "./products.ts";
 import { mapShading } from "./shading.ts";
-import { checkOptionNames, decorFacts, mapApplications, mapRange, optionNamesNote, printedFinishesDocument, sizeFact } from "./range.ts";
+import { checkOptionNames, coverColours, decorFacts, mapApplications, mapRange, optionNamesNote, printedFinishesDocument, sizeFact } from "./range.ts";
 import { refuse } from "./schemas.ts";
 import { checkSizeWords, sizeWordsNote } from "./size-words.ts";
 import { mapCodes, mapConfigurations } from "./tables.ts";
 import { mapTechnical, technicalNote } from "./technical.ts";
 import { withoutTileTrims } from "./tile-trims.ts";
-import { checkCopy, checkIntro, checkWords, printedText, textValue, typeset } from "./text.ts";
+import { checkCopy, checkIntro, checkLead, checkWords, printedText, textValue, typeset } from "./text.ts";
 import { greekWords, wordsNote } from "./words.ts";
 
 export type { DigestInput, FamilyField, TaxonomyCategory } from "./context.ts";
@@ -184,6 +184,7 @@ function brandRecord(ctx: Context): SiteBrand {
 function checkSidecarWords(ctx: Context): void {
   const printed = printedText(ctx);
   checkCopy(ctx, "copy.summary", ctx.site.copy.summary, printed);
+  if (ctx.site.copy.lead !== undefined) checkLead(ctx, "copy.lead", ctx.site.copy.lead, printed);
   checkIntro(ctx, "copy.intro", ctx.site.copy.intro, printed);
   ctx.site.facts.forEach((fact, index) => checkCopy(ctx, `facts[${index}]`, fact, printed));
   ctx.site.keyFacts.forEach((fact, index) =>
@@ -450,6 +451,7 @@ export function digestCollection(input: DigestInput): Digest {
     id: site.slug,
     slug: site.slug,
     status: ctx.brand.status,
+    ...(site.order === undefined ? {} : { order: site.order }),
     sources: [...sources],
     ...(unknown.length === 0 ? {} : { unknown }),
     ...(site.flags.length === 0 ? {} : { flags: [...site.flags] }),
@@ -459,6 +461,7 @@ export function digestCollection(input: DigestInput): Digest {
     sub: site.sub,
     summary: typeset(site.copy.summary),
     intro: typeset(site.copy.intro),
+    ...(site.copy.lead === undefined ? {} : { lead: typeset(site.copy.lead) }),
     facts: [...site.facts.map(typeset), ...decors],
     keyFacts: [
       ...(designer === null ? [] : [{ label: { ...DESIGNER }, value: designer }]),
@@ -466,6 +469,7 @@ export function digestCollection(input: DigestInput): Digest {
       ...keyFacts.map((fact) => fact.value),
     ],
     colours: [...settings.colours],
+    ...coverColours(ctx),
     surfaces: [...range.surfaces],
     formats: Object.fromEntries(Object.entries(range.formats).map(([key, rows]) => [key, [...rows]])),
     formatLegend: [...formatLegendOf(ctx)],

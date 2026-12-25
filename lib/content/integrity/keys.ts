@@ -81,6 +81,14 @@ function checkCharts(file: string, data: Collection): Problem[] {
   ];
 }
 
+/** The colours of a collection's card (`coverColours`, D-224) are colours of the collection. */
+function checkCover(file: string, data: Collection): Problem[] {
+  const ids = new Set(data.colours.map((colour) => colour.id));
+  return (data.coverColours ?? []).flatMap((id, i) =>
+    ids.has(id) ? [] : [problem(file, ["coverColours", i], "rule-3", `"${id}" is not a colour of this collection (${list(ids)})`)],
+  );
+}
+
 /** A base colour and a texture are given to every colour of the record or to none: the page groups all of them, or none. */
 function checkColourGroups(file: string, data: Collection): Problem[] {
   return (["base", "texture"] as const).flatMap((key) => {
@@ -147,6 +155,7 @@ function checkCollection(file: string, data: Collection): Problem[] {
     ...material,
     ...checkTechnical(file, data.technical),
     ...checkCharts(file, data),
+    ...checkCover(file, data),
     ...checkColourGroups(file, data),
     ...checkGallery(file, data),
     ...(data.doorDetails ?? []).flatMap((door, i) => [

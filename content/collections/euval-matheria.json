@@ -106,6 +106,7 @@
       "retrieved": "2026-11-21"
     }
   ],
+  "order": 2,
   "unknown": [
     "No article code is printed for a size, thickness or surface: the codes 82.10 to 83.20 are the colours' (mixes').",
     "Euval's 2025 catalogue prints six Matheria colours (the 82.xx); the three 83.xx colours were published on the site after it.",
@@ -128,6 +129,10 @@
   "intro": {
     "el": "Συλλογή terrazzo με μεγαλύτερες ψηφίδες, σε εννέα χρώματα, από το 82.10 SIVAK ως το 83.20 TAKAI. Το EUVAL® είναι terrazzo από μαρμάρινες ψηφίδες και λευκό τσιμέντο.",
     "en": "A terrazzo collection developed with bigger chips, in nine colours, from 82.10 SIVAK to 83.20 TAKAI. EUVAL® is a terrazzo produced with marble grits and white cement."
+  },
+  "lead": {
+    "el": "Μεγαλύτερες ψηφίδες μαρμάρου.",
+    "en": "Bigger marble chips."
   },
   "facts": [
     {
@@ -299,6 +304,11 @@
         "en": "Angular white, silver-grey and charcoal marble fragments on white."
       }
     }
+  ],
+  "coverColours": [
+    "medas",
+    "nurek",
+    "mavel"
   ],
   "surfaces": [],
   "formats": {},
