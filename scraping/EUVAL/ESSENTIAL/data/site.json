@@ -1,0 +1,460 @@
+{
+  "slug": "euval-essential",
+  "category": "natural-materials",
+  "sub": "natural-terrazzo",
+  "order": 3,
+  "coverColours": [
+    "SANEC",
+    "BOSKA",
+    "KAYAN"
+  ],
+  "options": "colours",
+  "optionsGroup": {
+    "el": "Χρώματα",
+    "en": "Colours"
+  },
+  "copy": {
+    "summary": {
+      "el": "Συλλογή terrazzo σε έξι χρώματα, με ψηφίδες σε τόνους κοντά στο χρώμα της βάσης.",
+      "en": "A terrazzo collection in six colours, with chips close in tone to the background."
+    },
+    "intro": {
+      "el": "Η συλλογή Essential έχει έξι χρώματα τόνο σε τόνο: λευκό, ανοιχτό γκρι, μπεζ, άμμο και ώχρα. Οι ψηφίδες είναι μικρές και μένουν κοντά στο χρώμα της βάσης.",
+      "en": "Essential comes in six tone-on-tone colours: white, light grey, beige, sand and ochre. The chips are small and stay close to the colour of the background."
+    },
+    "lead": {
+      "el": "Μικρές ψηφίδες σε τόνους κοντά στο χρώμα της βάσης.",
+      "en": "Fine chips close in colour to the background."
+    },
+    "source": "Euval's Essential collection page (en), «Tone-on-tone chromatism», with the six colours it lists and the colour pages' own descriptions; the small chips seen on the six swatches",
+    "greek": "translated"
+  },
+  "facts": [
+    {
+      "el": "6 χρώματα",
+      "en": "6 colours"
+    }
+  ],
+  "glossary": {
+    "Flexion resistance": "Αντοχή σε κάμψη",
+    "Abrasion resistance": "Αντοχή σε τριβή",
+    "Water absorption": "Υδαταπορρόφηση",
+    "Classification of anti slip properties": "Κατάταξη αντιολισθητικότητας",
+    "Fire resistance": "Αντίδραση στη φωτιά",
+    "Specific gravity": "Ειδικό βάρος",
+    "A1fl NOT FLAMMABLE": "A1fl Μη εύφλεκτο"
+  },
+  "optionImages": [
+    {
+      "option": "WEIBLA",
+      "image": "images/81.10-WEIBLA.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/essential/81-10-weibla/) holds this picture over the heading «81.10 WEIBLA»."
+    },
+    {
+      "option": "WEIGREY",
+      "image": "images/81.20-WEIGREY.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/essential/81-20-weigrey/) holds this picture over the heading «81.20 WEIGREY»."
+    },
+    {
+      "option": "SCHIBAS",
+      "image": "images/81.30-SCHIBAS.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/essential/81-30-schibas/) holds this picture over the heading «81.30 SCHIBAS»."
+    },
+    {
+      "option": "SANEC",
+      "image": "images/81.40-SANEC.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/essential/81-40-sanec/) holds this picture over the heading «81.40 SANEC»."
+    },
+    {
+      "option": "BOSKA",
+      "image": "images/81.50-BOSKA.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/essential/81-50-boska/) holds this picture over the heading «81.50 BOSKA»."
+    },
+    {
+      "option": "KAYAN",
+      "image": "images/81.60-KAYAN.jpg",
+      "proof": "The collection page's link to the colour's own page (https://euval.com/en/collections/essential/81-60-kayan/) holds this picture over the heading «81.60 KAYAN»."
+    }
+  ],
+  "optionDetails": [
+    {
+      "option": "WEIBLA",
+      "desc": {
+        "el": "Λεπτοί λευκοί κόκκοι σε λευκή βάση.",
+        "en": "Fine white grains on a white ground."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/essential/81-10-weibla/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "WEIGREY",
+      "desc": {
+        "el": "Μικρές ψηφίδες στον ίδιο ανοιχτό γκρι τόνο με τη βάση.",
+        "en": "Small chips blend into a light grey background."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/essential/81-20-weigrey/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "SCHIBAS",
+      "desc": {
+        "el": "Μικρές μπεζ και λευκές ψηφίδες σε ουδέτερους τόνους.",
+        "en": "Beige and white flecks form a fine neutral pattern."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/essential/81-30-schibas/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "SANEC",
+      "desc": {
+        "el": "Ζεστή μπεζ επιφάνεια με ελάχιστες τονικές διαφορές.",
+        "en": "Warm beige with very little contrast between grains."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/essential/81-40-sanec/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "BOSKA",
+      "desc": {
+        "el": "Ψηφίδες και βάση σε τόνους της άμμου.",
+        "en": "Sand tones run through the chips and the background."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/essential/81-50-boska/) and its swatch, as collected.json holds them"
+    },
+    {
+      "option": "KAYAN",
+      "desc": {
+        "el": "Χρυσαφένιες ψηφίδες σε βάση στο χρώμα της ώχρας.",
+        "en": "Golden grains on an ochre ground."
+      },
+      "source": "Afoi Deli's draft (design #146, euval-reference.json), checked against Euval's page of the colour (https://euval.com/en/collections/essential/81-60-kayan/) and its swatch, as collected.json holds them"
+    }
+  ],
+  "applications": [
+    {
+      "from": "Floor tiles / Stairs / Skirtings and stairs-skirtings / Slabs («Find out how to customize your project», every colour page)",
+      "as": [
+        "floor"
+      ]
+    }
+  ],
+  "brandWide": {},
+  "media": {
+    "card": {
+      "file": "images/81.40-SANEC-Apartment-Israel.jpg",
+      "alt": {
+        "el": "Δάπεδο terrazzo 81.40 SANEC σε ανοιχτόχρωμο διαμέρισμα με ξύλινα ντουλάπια κουζίνας και βιβλιοθήκη",
+        "en": "A floor in 81.40 SANEC terrazzo in a pale apartment with wooden kitchen units and a bookcase"
+      },
+      "caption": "none",
+      "shows": {
+        "name": "81.40 SANEC",
+        "proof": "Euval prints this photograph on the colour page of 81.40 SANEC (https://euval.com/en/collections/essential/81-40-sanec/), headed «81.40 SANEC»; the file's own name names the colour; seen, the terrazzo in it matches the colour's swatch."
+      }
+    }
+  },
+  "downloads": [
+    {
+      "document": "documents/81.10-Weibla.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 81.10 WEIBLA",
+        "en": "Technical data sheet 81.10 WEIBLA"
+      }
+    },
+    {
+      "document": "documents/81.20-Weigrey.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 81.20 WEIGREY",
+        "en": "Technical data sheet 81.20 WEIGREY"
+      }
+    },
+    {
+      "document": "documents/81.30-Schibas.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 81.30 SCHIBAS",
+        "en": "Technical data sheet 81.30 SCHIBAS"
+      }
+    },
+    {
+      "document": "documents/81.40-Sanec.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 81.40 SANEC",
+        "en": "Technical data sheet 81.40 SANEC"
+      }
+    },
+    {
+      "document": "documents/81.50-Boska.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 81.50 BOSKA",
+        "en": "Technical data sheet 81.50 BOSKA"
+      }
+    },
+    {
+      "document": "documents/81.60-Kayan.pdf",
+      "label": {
+        "el": "Τεχνικό φυλλάδιο 81.60 KAYAN",
+        "en": "Technical data sheet 81.60 KAYAN"
+      }
+    },
+    {
+      "document": "documents/Specification-en.pdf",
+      "label": {
+        "el": "Προδιαγραφές terrazzo EUVAL®",
+        "en": "EUVAL® terrazzo specification"
+      }
+    }
+  ],
+  "technical": {
+    "source": {
+      "el": "Euval, τα τεχνικά φυλλάδια των έξι χρωμάτων Essential (ένα ανά χρώμα)",
+      "en": "Euval, the technical data sheets of the six Essential colours (one per colour)"
+    },
+    "columns": [
+      {
+        "heading": "Value required",
+        "value": "requirement"
+      },
+      {
+        "heading": "81.10 WEIBLA",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "WEIBLA"
+          ]
+        }
+      },
+      {
+        "heading": "81.20 WEIGREY",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "WEIGREY"
+          ]
+        }
+      },
+      {
+        "heading": "81.30 SCHIBAS",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "SCHIBAS"
+          ]
+        }
+      },
+      {
+        "heading": "81.40 SANEC",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "SANEC"
+          ]
+        }
+      },
+      {
+        "heading": "81.50 BOSKA",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "BOSKA"
+          ]
+        }
+      },
+      {
+        "heading": "81.60 KAYAN",
+        "value": "value",
+        "rows": {
+          "colour": [
+            "KAYAN"
+          ]
+        }
+      }
+    ],
+    "fixes": [
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "WEIBLA"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "WEIBLA"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "WEIGREY"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "WEIGREY"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "SCHIBAS"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "SCHIBAS"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "SANEC"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "SANEC"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BOSKA"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "BOSKA"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "KAYAN"
+          ]
+        },
+        "field": "requirement",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      },
+      {
+        "label": "Fire resistance",
+        "rows": {
+          "colour": [
+            "KAYAN"
+          ]
+        },
+        "field": "value",
+        "printed": "A1fl NICHT BRENNBAR Not flammable",
+        "use": "A1fl NOT FLAMMABLE",
+        "note": "The sheet prints the class in German and English («NICHT BRENNBAR Not flammable»); the record shows it as Euval's English specification prints the same class, «A1fl NOT FLAMMABLE»."
+      }
+    ],
+    "blanks": [
+      {
+        "label": "Classification of anti slip properties",
+        "column": "Value required",
+        "note": "Every colour sheet leaves the anti-slip row's «Norm required values» cell empty (read on the 6 sheets, 2026-12-25)."
+      },
+      {
+        "label": "Specific gravity",
+        "column": "Value required",
+        "note": "Every colour sheet leaves the specific gravity row's «Norm required values» cell empty, and its norm cell too (read on the 6 sheets, 2026-12-25)."
+      }
+    ]
+  },
+  "leftOut": {
+    "collection.familyAsOwnerWrote": "The owner's family words, which the record states by its category and sub-category.",
+    "collection.pageUrlIt": "The Italian page, compared by the collector; the record cites the English page.",
+    "collection.printedName": "The forms the name is printed in; the record names it «Essential».",
+    "collection.brandMediumValues": "Euval's medium values for all its terrazzo, read on 2026-11-21; the table shows this collection's own sheets.",
+    "collection.intro[].role": "The collector's mark that the first line is the page's subtitle, which the copy does not use.",
+    "collection.features[].scope": "The collector's note that these sentences describe EUVAL® terrazzo in general.",
+    "collection.colours[].printed": "The collector's record of where each colour's name and code are printed.",
+    "collection.colours[].subtitle": "Each colour page's subtitle, which carries prestige words.",
+    "collection.colours[].description": "Each colour page's description, which carries prestige words; the short descriptions rest on what it says of the chips and the ground.",
+    "collection.colours[].pagePhoto": "Each colour page's photograph of the colour's slab in Euval's production hall (seen); the record shows none.",
+    "collection.colours[].colourPage": "Each colour's own page, cited in the swatches' proofs.",
+    "collection.colours[].technicalSheet": "Each colour's sheet, offered among the downloads under its code and name.",
+    "collection.colours[].webTechnical": "Each colour page's own technical list, which agrees with its sheet; the table shows the sheet.",
+    "collection.technical[].code": "The colour's code, named in the table's column headings.",
+    "collection.documents[].label": "The printed link text; the downloads give each file its label in both languages.",
+    "collection.documents[].languages": "The languages each sheet prints."
+  },
+  "enquiry": [
+    "samples",
+    "info"
+  ],
+  "unknown": [
+    "No article code is printed for a size, thickness or surface: the codes are the colours' (mixes').",
+    "The colour pages print a compressive strength that no sheet prints; it is not shown.",
+    "Euval prints its surfaces, sizes and thicknesses for all its terrazzo; no page or sheet read ties one to a colour of this collection, so the record shows none.",
+    "The collection page has no opening photograph. The record's photograph is the one Euval prints on the colour page of 81.40 SANEC; Euval prints no photographer for it.",
+    "The short descriptions of the colours are Afoi Deli's draft (design #146), checked against each colour's page and swatch and awaiting the owner's review."
+  ],
+  "notes": [
+    "Built on 2026-12-25 from the pages and the original files of that day (the owner's computer keeps them under scraping/EUVAL/ESSENTIAL/).",
+    "Pictures viewed on 2026-12-25: the 6 square cards are close-ups of each colour's surface, each matching its page's description; the 1800×1200 photographs show the colour's slab in Euval's production hall; the others are projects and still lifes."
+  ]
+}
