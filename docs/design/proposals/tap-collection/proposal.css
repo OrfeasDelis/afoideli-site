@@ -493,3 +493,9 @@ dialog::backdrop{background:#16131070}
   .ox-uses{gap:9px}
   .ox-uses label{font-size:.93rem}
 }
+/* The dialog is in the top layer. Size from its stage dimensions directly
+   so a newly opened, auto-height grid never resolves a container unit to zero. */
+#quick .ox-shape{width:min(74%,calc(clamp(109px,21.12dvh,254px) * var(--ar)))}
+@media(min-width:761px){
+  #quick .ox-shape{width:min(74%,calc(min(24.4vw,356px) * var(--ar)))}
+}
