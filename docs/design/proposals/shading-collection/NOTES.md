@@ -1,186 +1,136 @@
-# Emisferi by Mutina
+# Sunbreaks → Mutina → Emisferi
 
 ## 1. Summary
 
-GPT in Codex · 20 December 2026 · `shading-collection` · v2 design proposal for the Mutina Emisferi pilot, at `/collections/mutina-emisferi/` and `/en/collections/mutina-emisferi/`.
+GPT in Codex · 25 December 2026 · `shading-collection` v2 · Mutina Emisferi
 
-Orfeas asked “Can you draft me a page each with astra pro subagents for review and then for opus to build them?”
+> Ok do this with sunbreaks as well
 
-The collection has one ceramic module. Choose a colour to compare its studio photograph with a documented setting or arrangement, then take that finish to the product page, a moodboard or a sample request. The study of openings uses two photographs by Nicolò Panzeri.
+This follows [Parquet #153](https://github.com/OrfeasDelis/afoideli-site/pull/153) on main at `f4a5430` and [Natural Materials and Terrazzo #152](https://github.com/OrfeasDelis/afoideli-site/pull/152). The maker lists its Sunbreaks collections. Colours shows a whole ceramic module in each finish. Settings shows the same finish in context. The visitor can switch between those views without losing the selection.
+
+Run `npm run preview` and start at [Σκίαστρα](http://localhost:3205/proposals/shading-collection/shading.html) or [Sunbreaks](http://localhost:3205/proposals/shading-collection/shading-en.html). The PR's automatic WordPress preview shows the existing theme.
+
+| Category | Maker | Colours | Settings |
+| --- | --- | --- | --- |
+| ![Sunbreaks](screens/shading-el.jpg) | ![Mutina collections](screens/mutina-el.jpg) | ![Three single modules](screens/maker-colours.jpg) | ![Three matching settings](screens/maker-settings.jpg) |
 
 ![Desktop, Greek](screens/desktop-el.jpg)
 
-![Phone, Greek](screens/phone-el.jpg)
+![Light Blue in Colours, English](screens/range-en.jpg)
 
-![Phone, English](screens/phone-en.jpg)
+| Phone, Greek | Phone, English |
+| --- | --- |
+| ![Phone, Greek](screens/phone-el.jpg) | ![Phone, English](screens/phone-en.jpg) |
 
 ## 2. The visitor
 
-An architect or homeowner wants to see the size of the openings in context, compare the glaze colours, understand the depth and intended use, and obtain the manufacturer's technical documents. **Main action** — select the module in a specific finish and request a sample. The design leaves project-specific anchoring to the project designer.
+A visitor wants to see how individual ceramic pieces form a screen, compare finishes against the room, check dimensions and **request a sample of the chosen finish**. The secondary actions open the product, save a finish or put it on a moodboard. Collection cards take visitors into the collection without saving anything.
 
-## 3. Sections in reading order
+## 3. Sections, in reading order
 
-The references below give Opus the sources for the build.
+Sources are the [Mutina brand](../../../../content/brands/mutina.json), [collection C](../../../../content/collections/mutina-emisferi.json), [product P](../../../../content/products/mutina-emisferi-element.json), [maker evidence R](../../../../scraping/_research/2026-12-20/mutina-emisferi/source.json) and the [Sunbreaks collection rules](../../collect/shading.md). The photographs already belong to this proposal. Keep Emisferi as the reference for future imports and manual entries. Count eligible records for the current language. The following counts are test expectations for this pilot.
 
-- **C** is `content/collections/mutina-emisferi.json`, with maker `content/brands/mutina.json` and category `shading` in `content/taxonomy/categories.json`.
-- **P** is `content/products/mutina-emisferi-element.json`.
-- **R** is `scraping/_research/2026-12-20/mutina-emisferi/source.json`. Its proposed copy, assets and facts are review evidence. Migrate approved fields into the catalogue records before production. Keep the public view independent of the research folder.
-
-| Section | Visitor question | Source and behaviour | Missing data | Phone |
+| Section | Visitor question | What appears and its source | If absent | Phone |
 | --- | --- | --- | --- | --- |
-| Shared header and breadcrumb | Where am I? | v2 frame, category label and URL from C.category, current name from C.name | Use the approved frame fallback if a parent has no route | Compact menu and linked parent |
-| Opening and gallery | What is Emisferi and who designed it? | C.name, linked Mutina, R.copy.intro, R.designer, P.keyFacts and R.products[0].nominalMm and use. Link to #range. R.media panzeri-1, panzeri-5 and panzeri-6 show the three colours, a pairing and the glaze detail | Use the collection's own gallery if new photos lack clearance. Drop unavailable facts and navigation for a single image | Crop the opening group centrally and keep the three finishes in view. Manual gallery |
-| One module, three colours | What will my colour look like? | P.finishes, P.gallery, R.media and R.copy.product. A native radio group selects a pair of views and the matching link, Save, board and sample actions. Beige is the default | Keep only confirmed finishes. For a missing context photo, show only the named module. If a module lacks a photograph, label it in text and use the standard image-pending treatment. Omit a missing product and its actions | Two side-by-side views, each with a large enlargement control. Three named swatches stay in one row. Actions occupy two columns |
-| Two ways to form a circle | How does the pattern change? | R.assemblyReference.patternsShown and R.media panzeri-4 and panzeri-3. One photograph shows a hand for scale and both orientations, the other shows the repetition of six Brown modules | Keep only the illustrated, verified pattern. Omit the spread if neither photo is cleared | Text, smaller portrait, then the wide photograph at the full content width |
-| Technical details and files | Where can I use this module, what is supplied, and which files can I request? | P.keyFacts and C.keyFacts, R.products[0], R.assemblyReference, R.packing, C.technical.rows and R.performance.tests. C.downloads and R.sources identify two PDFs and the CAD archive. Each request names the exact document | Omit each unsupported row or empty disclosure. Gate each file on a valid reference and approved request route | Module facts and two native disclosures above the files. A labelled scrolling table keeps row headers pinned |
-| Shared enquiry and footer | How can I discuss this with Afoi Deli? | Shared compact contact flow, C.enquiry.types and P.enquiry.types, showroom and footer records. The review flow does not send anything | Keep general contact available if a particular request type is unavailable | Stacked fields in the shared frame |
+| [Σκίαστρα](shading.html) · [Sunbreaks](shading-en.html) | What do these screens look like? | Three linked views from R.media, C.name and C.brand. Light Blue, Brown, Beige. A photograph takes you to its finish in Settings. | Use only verified photographs. Hide arrows for one. Keep the title and maker route with no photos. | Cover crop, arrows and horizontal swipe. No automatic movement. |
+| Maker card | Which maker can I explore? | Mutina, one collection, three colours. R.media panzeri-1 and counts from C and P. Add one card per maker. | Use the shared image placeholder. Suppress empty groups. | One large card per row. |
+| [Mutina EL](mutina.html) · [Mutina EN](mutina-en.html) | What does Mutina offer in Sunbreaks? | Trail, maker and counts. Collections opens first. A single large card uses the Beige wall, R.copy.categoryCard, C.name and the three P.finishes images. Two or more collections use the shared grid. | Show the collection name and a valid destination even when there is no strip. Exclude unrelated tile collections. | Picture above name and description. |
+| Colours and Settings | Can I start with a particular colour or photograph? | Two independent lists grouped by collection. P.finishes gives the order and names. P.gallery gives the isolated modules. C.finishSettings and the matching evidence below give each scene. | Keep an unpictured finish by name. Omit settings without a verified match. Suppress a wholly empty view. | Two columns with the caption and arrow below each picture. |
+| [Emisferi EL](index.html) · [Emisferi EN](en.html) | Which collection, maker and finish am I seeing? | Breadcrumb, C.name, C.brand, C.keyFacts designer and ceramic screen label. One large photograph and the tile switch. Default to the Beige setting. | Omit unconfirmed facts. If no setting exists, open the selected module in Colours and keep that finish. | Category and maker remain in the breadcrumb. The title and maker precede the full-width image. |
+| Named choices | How does this module look on its own? | Three photographic radio choices from P.finishes and P.gallery. Keep both cut-outs visible. Current name, selection ring, arrow keys, Home, End and a polite announcement. | Use a labelled choice and placeholder when the image is missing. A bad ID announces a fallback to the first documented finish. | All three names fit one row. The stage also responds to swipes. |
+| Dimensions and use | Will it fit the project? | Closed disclosure with 33 × 33 × 10 cm visible. Inside are material, 5 mm tolerance, indoor and outdoor non-structural partition use and the glaze variation from P.keyFacts, C.keyFacts and C.facts. | Omit absent rows. One fixed module needs no size selector. | Short label and value pairs. |
+| Technical details and documents | Which test results and files are available? | Closed disclosure with the first five measured or classified properties, printed standard and Emisferi value from C.technical.rows. Both C.downloads are PDF requests. | Skip incomplete results and unsupported documents. No empty fold. | Standards sit under the property and values align at the right. |
+| Actions | Can I keep or request this exact choice? | Sample request, list, moodboard and localized product link use P.id with a valid P.finishes[].id. A document request includes its label. Preserve a visitor's existing draft. | Gate unavailable actions on the record and retain general contact. | Primary sample action and plus share one line. Secondary links sit below. |
+| Settings and viewer | What else can I compare? | Three captioned figures, credits, previous and next, full image and Select colour. Enlarging and browsing leave the selection alone until the visitor chooses. Escape closes and returns focus. | Omit unmatched views. Show rail controls only when useful. | Native swipe rail shows a portion of the next photo. |
+| The collection | Why are there circles? | R.copy.intro explains how the semicircular cut-outs meet. R.media panzeri-4 and panzeri-3 show the two orientations and the six-piece Brown study. | Fall back to the approved C.intro or C.summary. Omit unsupported studies. | Stack the two credited photographs. |
+| Shared enquiry and footer | How can I follow up? | Shared contact types, enquiry and both showrooms from the frame. Review actions only preview a draft. | Retain available contact routes. | Standard stacked controls. |
 
-### Finish mapping for Opus
+### Product and picture mapping
 
-| Finish and query | Isolated image | Matching editorial image |
-| --- | --- | --- |
-| Beige · `?fin=beige` | `element-beige` · P.gallery[0] | `wall-beige` · Beige wall and black chair |
-| Light Blue · `?fin=light-blue` | `element-light-blue` · P.gallery[1] | `wall-and-counter` · Light Blue counter in front of a Beige wall |
-| Brown · `?fin=brown` | `element-brown` · P.gallery[2] | `panzeri-2` · Four Brown modules |
+| Finish | Colours | Settings | Source for production |
+| --- | --- | --- | --- |
+| Beige · `beige` | `element-beige` · P.gallery[0] | `wall-beige` · Beige wall with black chair | C.finishSettings already has the Beige association |
+| Light Blue · `light-blue` | `element-light-blue` · P.gallery[1] | `wall-and-counter` · Light Blue counter in front of a Beige wall | R.media, pending store ingestion and mapping |
+| Brown · `brown` | `element-brown` · P.gallery[2] | `panzeri-2` · four Brown modules in a studio arrangement | R.media, pending store ingestion and mapping |
 
-Use the registered product ID with the finish ID for each selection. Connect the localized product route `/products/mutina-emisferi-element/` or `/en/products/mutina-emisferi-element/` to that validated query. The current pack destination still needs the finish binding. Accept only the product's documented IDs and keep the matching gallery view, request, saved item, language switch and moodboard layer in sync. The nominal dimensions stay fixed. Preserve existing per-finish saved state. Do not assign item numbers from the manufacturer's website as article codes.
+Resolve media by product and finish ID in the build. The gallery indices describe this snapshot only. The two-colour picture opens Light Blue. The Brown arrangement demonstrates the shape without implying a constructed project.
 
-The neutral default has Beige selected. Each finish already has its own HTML panel, caption, deep link and action data. Native radios allow Tab and arrow keys. Selection uses an ink rule and weight. CSS switches the complete panel, including the selected item and image, with scripts off. On browsers without relational selectors the page lists all three panels. Script enhances the initial finish from the query, announces the selected setting and opens the full photo in a native modal dialog with focus return, Escape, Close and backdrop dismissal. The three file actions are independent of colour. In production, bind them to information requests and bind sample actions to the chosen product's samples flow. Preserve the wording of an ongoing request.
+### Routes and behaviour for the build
+
+Use the equivalent `/en/` route everywhere in English.
+
+- Home, menu including Additional categories, and footer → `/categories/shading/` → proposed `/categories/shading/mutina/` → `/collections/mutina-emisferi/`. Allow a direct link from a category photograph. A breadcrumb goes back through the filtered maker listing. The collection's maker signature goes to the complete brand.
+- Keep the separate route from the home brand ribbon and `/brands/` to `/brands/mutina/`, with its existing official logo, short profile and all published collections including tiles. Retain the direct collection link from the index. Check return paths and pagination.
+- Maker view uses `?view=collections|colours|settings` with browser history. The collection accepts `?col=light-blue&mode=colours`, also reads incoming `?fin=`, and preserves a valid finish and mode on reload and language change. The localized product link is `/products/mutina-emisferi-element/?fin=light-blue`. Never manufacture an article code. Without scripting, the three figure captions lead to the respective product finishes.
+- The stand opens a short product preview, holds a list and a board for the tab, searches this walkthrough and previews requests. Use the existing product sheet, search, list, moodboards and real enquiry service in WordPress. Respect per-finish identity in both languages.
+- Recheck the directory, filters, relevant installation and look links, maker and collection search, pages, cache invalidation and withdrawals on every import, re-import or manual change. Preserve unrelated collections and editorial overrides.
 
 ## 4. Search and answers
 
-### Heading outline
+The section headings in order are as follows.
 
-| Level | Greek | English |
-| --- | --- | --- |
-| H1 | Emisferi | Emisferi |
-| H2 | Ένα στοιχείο, τρία χρώματα | One module, three colours |
-| H2 | Οι δύο όψεις του μοτίβου | Two ways to form a circle |
-| H2 | Τεχνικά στοιχεία και αρχεία | Technical details and files |
-| H3 | Το κεραμικό στοιχείο | The ceramic module |
-| H3 | Αρχεία της Mutina | Files from Mutina |
-| H2 | Να το δούμε μαζί; | Shall we look together? |
+- Category H1 Σκίαστρα / Sunbreaks → H2 Mutina.
+- Maker H1 Mutina → H2 Συλλογές / Collections (visually hidden) → H3 Emisferi → H2 Χρώματα / Colours (visually hidden) → H3 Emisferi → H2 Χώροι / Settings (visually hidden) → H3 Emisferi.
+- Collection H1 Emisferi → H2 Επιλογές / Options (visually hidden) → H2 Χώροι / Settings → H2 Η συλλογή / The collection. The shared enquiry follows with H2 Να το δούμε μαζί; / Shall we look together? and its visually hidden form heading.
 
-The page headings are visible. The radio group legend and technical table caption are visually hidden and available to assistive technology.
-
-| Question | Answer location | Evidence | Before script | When unknown |
+| Question | Where answered | Evidence | Before script | Missing information |
 | --- | --- | --- | --- | --- |
-| What is it and who designed it? | Hero and linked maker | C.name, C.brand, R.designer, R.copy.intro | Yes | Retain verified identity and omit absent design attribution |
-| Which finishes exist? | Colour selector and corresponding product links | P.finishes and R.products[0].finishes | Yes | Use the documented subset |
-| Can I see the finish at scale? | Paired views and study of openings | R.media by finish ID, R.assemblyReference.patternsShown | Yes | Use only the labelled evidence |
-| Why might the tone change? | Glaze description | R.copy.product, catalogue p. 4 | Yes | Omit the statement |
-| How big is it and where can I use it? | Opening facts and technical details | P.keyFacts and R.products[0].nominalMm, statedToleranceMm, use | Yes | Omit unsupported dimensions or applications |
-| Which profiles and packing units are documented? | Module facts and Packing | C.keyFacts, R.assemblyReference.profiles and R.packing | Yes | Omit unsupported entries. Give no project quantities |
-| What does the maker report for the material? | Tests and standards | C.technical.rows and R.performance.tests, technical sheet p. 10 | Yes | Omit any unsupported value |
-| Can I have the files or a sample? | Individual request actions and shared enquiry | C.downloads, R.sources, P.enquiry.types | Labels and context are present. Review actions need script | Offer general contact if a file cannot be requested |
-| What anchoring, maximum size, joint width or percentage of sun protection applies to my project? | Project designer note and enquiry | R.assemblyReference.conflict and R.performance.displayNote | The caution is present. No project values are asserted | Ask the designer and manufacturer to confirm |
+| Which maker and collections can I browse? | Category card and maker listing | C.category, C.brand, C.name, brand record | Yes | Hide unavailable routes |
+| Who designed it and how does the screen work? | Collection byline, description and two studies | C.keyFacts, R.copy.intro, R.media | Yes | Omit unsupported attribution or pattern |
+| What are the dimensions and colours of the Emisferi module? | One 33 × 33 × 10 cm module in Beige, Light Blue and Brown. Named swatches, size summary and product links. | P.keyFacts, P.finishes | Yes | Omit unknown measurements, retain known names |
+| How does each finish look in context? | Both maker views, collection figures and captions | P.gallery, C.finishSettings, R.media | Yes | Show only the module if no scene matches |
+| Can it be used outdoors and what varies? | Dimensions and use | P.keyFacts, C.keyFacts and C.facts | Yes | No inferred use or tolerance |
+| Which standards, test results and documents are available? | Technical disclosure and request links | C.technical and C.downloads | Yes | Leave the row or file out |
+| Can I ask for this finish or save it? | Request link, product links and contact band | P.id, P.finishes, C.enquiry and P.enquiry | Links and names yes. Saving and draft filling need script. | Offer general contact |
+| What are the solar coefficient, anchoring limits and article code? | No claim. Refer the project to Afoi Deli. | C.unknown and P.unknown | Absent | Await Mutina clarification |
 
-**Pictures.** Describe the visible finishes and relative positions in the gallery, including the Brown glaze close-up. In each setting, name both finishes when both are shown. On the isolated view describe the module, finish and semicircular cut-outs. The study identifies the hand and quarter-turn in Beige, then six Brown modules and four openings. Repeated radio images have empty alternatives beside the printed finish names. Keep the evidence credits with their photographs, including © Peter Vinther 2026, Nicolò Panzeri and the product credit as supplied.
+Use the supplied EL and EN alternatives. For a setting, describe the colour on the correct object and name the second finish where relevant. Describe the maker card's group of modules, each isolated module's finish and cut-outs and the number and orientation in a study. The small repeated images beside text have empty alternatives. Preserve original credits and dimensions, load the opening image first and defer later photographs.
 
-**Publication and loading.** Keep review pages out of indexing. Use one localized canonical collection route per language with reciprocal language links and use the collection as the page entity. Keep finish selections on the same product canonical. Review the title, description, representative image and structured data against the final HTML. Afoi Deli is the distributor. Keep prices, offers, availability, ratings and unsupported codes absent.
-
-Budget as a collection. The pilot has one product, three finish choices, three opening views, three setting views, three module images reused for swatches, two study photographs and three file references. Render the facts and links server-side. Prioritize only the opening photo. Serve width-appropriate derivatives with reserved dimensions, defer other gallery and inactive setting views, and fetch a larger source for enlargement on demand. Invalidate the public page on changes to locale, records, media, rights and frame data. Keep saved items and board state outside that cache. Measure runtime budgets and sparse-record behaviour in the build.
+Both records are in review. Keep the proposal and drafts out of the index. On release verify the localized titles, summaries, one H1, reciprocal language links, clean canonical paths without picker parameters, internal links, social image, structured data, robots and sitemap against rendered WordPress. Keep visible facts and metadata consistent with the specific maker, model and source revision. Afoi Deli distributes the collection. Document the results per language and entity, hold affected releases for broken routes, missing logo or rights, unsupported facts or conflicting metadata, and check the public URLs after release.
 
 ## 5. What changed from the page as it stands, and why
 
-The pack split off the product link, colours, a general shortlist control and a long table. The v2 proposal keeps a visitor's exact finish next to both photographs, makes the selected module the save target and presents the maker's two patterns in photographs. The test table and packing figures remain in HTML under concise summaries. The prior technical sheet reference with a double underscore should be replaced at import by the verified single-underscore source.
-
-The heading labels appear in section 4. Additional local labels for approval follow. Existing shared navigation, gallery, contact and footer language stays with the frame.
+The approved Parquet sequence now fits Sunbreaks. A visitor can enter by maker, colour or scene. The tile switch keeps a whole module and its matching scene in the same position. Fixed dimensions remain readable while technical detail stays closed. The orientation study explains the distinctive cut-outs.
 
 | Greek | English |
 | --- | --- |
-| Δείτε τα χρώματα | Explore the colours |
-| Τοίχοι εσωτερικού και εξωτερικού χώρου | Indoor and outdoor walls |
-| Χρώμα | Colour |
-| Δείτε το προϊόν | View product |
-| + Αποθήκευση | + Save |
-| Στο moodboard | Add to board |
-| Ζητήστε δείγμα | Request a sample |
-| Μεγέθυνση · Κλείσιμο | Enlarge · Close |
-| Ονομαστικές διαστάσεις · Ανοχή | Nominal size · Tolerance |
-| Υλικό · Εφαρμογές | Material · Applications |
-| Ξύλινα προφίλ · Κόλλα | Wood profiles · Adhesive |
-| Δοκιμές και πρότυπα | Tests and standards |
-| Ιδιότητα · Πρότυπο · Τιμή · Πηγή | Property · Standard · Value · Source |
-| Διαστασιακή κλάση · Υδαταπορρόφηση | Dimensional class · Water absorption |
-| Ενεργά διαλυτά άλατα | Active soluble salts |
-| Αντοχή σε ψύξη και απόψυξη | Freeze–thaw resistance |
-| Οριζόντια μεταβλητά φορτία | Horizontal variable loads |
-| Συσκευασία · Τεμάχια ανά m² | Packing · Pieces per m² |
-| Ανά κιβώτιο · Ανά παλέτα | Per box · Per pallet |
-| Κατάλογος Emisferi | Emisferi catalogue |
-| Τεχνικά στοιχεία και τοποθέτηση | Technical and installation sheet |
-| Τρισδιάστατα αρχεία CAD | 3D CAD files |
-| Ζητήστε το αρχείο | Request file |
+| Σκίαστρα · Κατασκευαστές | Sunbreaks · Makers |
+| 1 συλλογή · 3 χρώματα | 1 collection · 3 colours |
+| Προβολή · Συλλογές · Χρώματα · Χώροι | View · Collections · Colours · Settings |
+| Κεραμικό διαχωριστικό | Ceramic screen |
+| Επιλογές · Χρώμα · Εικόνες συλλογής | Options · Colour · Collection images |
+| Όλοι οι χώροι (3) · Επιλογή χρώματος | All settings (3) · Select colour |
+| Τοίχος σε Beige | Beige wall |
+| Πάγκος σε Light Blue, τοίχος σε Beige | Light Blue counter, Beige wall |
+| Σύνθεση με τέσσερα στοιχεία Brown | Four Brown modules |
+| Διαστάσεις και χρήση · Υλικό · Διαστάσεις · Χρήση | Dimensions and use · Material · Size · Use |
+| Τεχνικά στοιχεία και έγγραφα · Αίτημα | Technical details and documents · Request |
+| Ζητήστε δείγμα · Αποθήκευση στη λίστα | Request a sample · Save to list |
+| Προσθήκη σε moodboard · Το προϊόν | Add to moodboard · View product |
+| Η συλλογή · Δύο προσανατολισμοί του ίδιου στοιχείου · Έξι στοιχεία Brown | The collection · Two orientations of the same module · Six Brown modules |
+| Μεγέθυνση · Προηγούμενη εικόνα · Επόμενη εικόνα · Κλείσιμο | Enlarge · Previous image · Next image · Close |
+| Δεν βρέθηκε η επιλογή του συνδέσμου. Εμφανίζεται η πρώτη διαθέσιμη επιλογή. | Selection not found. Showing the first available option. |
+| Αναζήτηση στα σκίαστρα · Προεπισκόπηση αιτήματος | Search sunbreaks · Enquiry preview |
 
 ## 6. Needs a field
 
-| Pending item | Authority and treatment |
-| --- | --- |
-| New credited imagery, bilingual alternatives, setting-to-finish associations and focal positions | Mutina imagery in R.media, with Afoi Deli clearance and editorial approval. Verify the isolated picture credit spelled “ModoFotgrafia.it” in the supplied evidence |
-| Glaze variation, non-structural use, numeric dimensions, stated tolerance, profiles, pattern evidence and packing figures | Mutina catalogue and technical sheet as indexed in R. Promote approved values. Current P.keyFacts holds some facts as prose. Keep slip casting from the maker's page and material line. The English sheet also contains a conflicting tape-casting bullet |
-| CAD archive, corrected technical file reference, languages and request permissions | R.sources and Afoi Deli approval. The CAD inventory has been checked at archive level only. Keep the two PDFs and the ZIP request-only until approved |
-| Exact profile dimensions, anchoring limits and joint width | Mutina must clarify these before use. The top-right drawing on technical p. 9 has three marked edges and an English caption for two. Spanish p. 14 calls it three. The dimension caption beside the profiles does not establish a size per item |
-| Product or finish article codes and quantified solar performance | Unsupplied by Mutina. Keep absent. No certification, calculated order or mounting recommendation is inferred |
+- No new product field is needed. Afoi Deli should ingest the two missing Mutina photographs, verify rights and credits and add the Light Blue and Brown associations to the existing `finishSettings`. Keep the actual product and matching media identifiers, localized alternatives and crops. Check the supplied isolated-photo credit “ModoFotgrafia.it”. The other credits are © Peter Vinther 2026 and Nicolò Panzeri.
+- Afoi Deli should approve the Greek wording and the short maker card, intro and study captions against the collected evidence. Use the record's material line for slip casting. Keep the conflicting tape-casting passage out of public copy.
+- Mutina would need to clarify anchoring, profile dimensions and any solar performance or article numbers. These remain absent. Keep CAD out under D-194. The catalogue and technical sheet stay request-only.
 
 ## 7. Rules this changes
 
-There is no shading collection lock or family page specification. The v2 design replaces the inherited tile-style gallery and range treatment for this one-module family with a photograph pair and square, named product choices. The opening image uses a 1.10 aspect ratio at tablet widths to retain all three colours. It otherwise uses the v2 frame crop and type scale, a standalone square module photograph with its existing photographic margin and a 4∶5 contextual view. The small pattern portrait and wide study keep their original proportions. In the theme, map proposal styles to shared tokens and the approved enlargement icon. No change to a shared lock, accessibility requirement or publication rule is proposed.
+- **v2 (D-131)** uses the current frame and shared photo-led layouts. The proposal supersedes the older standalone Sunbreaks design in this folder.
+- **Catalogue category (D-216, D-226)** extends the Natural Materials maker-card treatment to Sunbreaks and adds a category-scoped maker listing with Collections, Colours and Settings. Preserve all other categories and the full brand profile.
+- **Tile collection (D-216, D-221, D-226)** extends the shared picker to Sunbreaks. Use P.finishes, whole isolated images, a matching setting or arrangement, fixed dimensions, a localized product destination and closed technical details. The phone breadcrumb retains the category. No tile format matrix, simulated repeat or code selector applies.
+- Carry these changes into the appropriate specifications, import checks, tests and locks during the build. No shared template, lock, record, accessibility requirement or publication rule changes in this PR.
 
 ## 8. Questions for the owner
 
-- Is the photographed pairing and the emphasis on requesting a specific sample useful for showroom conversations?
-- Can the bilingual captions, Greek technical terms and newly sourced photography credits be approved for publication?
-- Should the CAD archive join the request-only documents once its contents and distribution permissions are confirmed?
+None required to review the design.
 
 ## 9. Not checked
 
-The collection-specific sections were exercised in Chromium in Greek and English at 320, 390, 760, 761, 960, 1051, 1440 and 1920 px with reduced motion. The tests covered keyboard colour selection, the selected product URL, enlargement, Escape, focus return and opening the technical disclosure. At 390 px the colour choices and links also worked with scripts off.
+Chromium checks covered both languages at 320, 390, 760, 761, 900, 1051 and 1440 CSS pixels with reduced motion. All six pages, both image modes for three finishes, product URLs, both disclosures, maker history, reload, keyboard selection, Escape, saved state, language switching, moodboards and draft requests were exercised. At 390 px the stand was also checked with scripting off, and with scripting on for the menu, search, invalid links, product preview and selecting from the viewer. The separate HTML review passed a touch walkthrough without network requests.
 
-No physical-device or screen-reader pass, production WordPress implementation, public media rights check, CAD application test, live request delivery, indexing check or project-specific engineering review was performed. Confirm the final product destination honours the selected finish when its template is built.
-
-### Common opening and review controls
-
-| Ελληνικά | English |
-| --- | --- |
-| Δείτε τα χρώματα | Explore the colours |
-| 33 × 33 × 10 cm · Τοίχοι εσωτερικού και εξωτερικού χώρου | 33 × 33 × 10 cm · Indoor and outdoor walls |
-| Μεγέθυνση · Προηγούμενη φωτογραφία · Επόμενη φωτογραφία | Enlarge · Previous image · Next image |
-| Να το δούμε μαζί; | Shall we look together? |
-| Λίστα επιλογών · Ρωτήστε για τις επιλογές | Saved products · Ask about selections |
-| Αποθηκεύτηκε · Αφαιρέθηκε · Αφαίρεση | Saved · Removed · Remove |
-| Προεπισκόπηση αιτήματος | Preview enquiry |
-
-Use the main theme’s existing v2 frame, enquiry band, persistent saved list, Moodboards and site search in the build. The static stand includes the rendered frame from main, local search within this collection, a temporary selection list and a local enquiry preview. The review notice and preview button only keep the form inert. Production consent and delivery stay with the existing form. Preserve the active product, documented options and inquiry intent when handing off. Only individual items receive a save control. Keep the approved production assets and official credit metadata in the picture store. The WebP files here are reduced design references from the Mutina pilot evidence, never publication masters.
-
-The opening image uses eager loading. The other 2 gallery images load on demand with labelled arrow controls, keyboard movement, touch and an enlarged view. With scripts disabled the opening becomes a sequence of captioned images. In production hide the viewer and other script-only actions until ready. If only one image exists, omit stepping and its counter. For missing media use the theme fallback and retain the selection name.
-
-
-### Integrated review
-
-The assembled proposal was checked in Chromium at 320, 390, 761, 1051 and 1440 CSS pixels in Greek and English with reduced motion. The opening, language links, gallery, menu, within-page search, selected reference, temporary board and enquiry preview were exercised on desktop and phone layouts. The private HTML review limits external navigation to a destination preview. No form data leaves it.
-
-[Desktop in English](screens/desktop-en.jpg) · [Greek opening](screens/opener-el.jpg) · [Alternative selection](screens/range-en.jpg)
-
-### Owner requirement for Opus · 20 December 2026
-
-Use **Mutina Emisferi** as the reference for future `shading-collection` imports and manual entries. The counts below are regression examples for this snapshot. Derive the range from approved records each time. This is a build and publication requirement. The design draft stays `noindex`.
-
-**Trace both routes in Greek and English.** Apply the `/en` prefix to each English route.
-
-- Start at the home category list and the main menu. Follow `/categories/shading/` to `/collections/mutina-emisferi/`. Test the menu on phone and desktop, including the additional categories when applicable. Return via the breadcrumb. Check the product destination and its return links.
-- Start at `/brands/`. Find Mutina by name and official logo, follow `/brands/mutina/` and reach the collection. Also provide a direct collection link under the maker in the index, reachable through paginated HTML when needed. The home ribbon and maker links go to the profile. Keep the short bilingual profile, official logo, approved images and all published collections across categories. Use the existing `mutina.svg` after checking its source and contrast.
-- Check the collection directory, category filters, footer paths, search by maker and collection, valid model codes and any supported look or installation links. Preserve language and valid selection on navigation. Rebuild affected listings and caches after import, rename or withdrawal. Exclude drafts from public results.
-
-**Answer check in the initial HTML**
-
-- Τι διαστάσεις έχει το στοιχείο Emisferi και σε ποια χρώματα διατίθεται;
-- What are the dimensions and colours of the Emisferi module?
-- Show one 33 × 33 × 10 cm module in Beige, Light Blue and Brown. Keep its three finish links on one product identity. Mutina must retain both its tiles and sunbreaks.
-
-**Make this repeatable.** Carry this into the family specification, collection instructions, shared import checks and tests, then the approved lock. Implement changes to locked brand, directory or navigation templates in their own reviewed scope. This proposal changes no shared template.
-
-- **SEO** · Verify the localized title, descriptive summary, one H1, internal links, canonical, reciprocal language links, social image, accurate structured data, robots decision and sitemap membership against rendered WordPress pages.
-- **AEO** · Put the direct answer and evidence in visible text or labelled tables. Check key choices without scripts, a PDF or a selected swatch.
-- **GEO** · Tie claims to a specific maker, model and source revision. Keep Afoi Deli’s distributor role clear. Reconcile conflicting evidence before exposing it in text, images, search or structured data.
-- For every import, re-import and manual change, report results per entity and language. Block affected releases on missing required links, logo, rights, unsupported facts, conflicting metadata or failed publication tests. Preserve editorial overrides and unrelated collections. Verify the approved public URLs after release. Rankings and AI citations are external outcomes.
+Physical phones, Safari, Firefox, assistive technology, live WordPress routing, real request delivery, image-store ingestion and post-publication search checks remain unverified. No theme changes or live sends are included.
