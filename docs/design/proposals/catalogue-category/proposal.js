@@ -276,7 +276,7 @@ if (document.body.classList.contains('natural-materials')) {
     }
     if (!frame.querySelector('.nm-unavailable')) frame.append(txt('small', pending, 'nm-unavailable'));
   }
-  for (const image of $$('.nm-strip img, .nm-sample img, .nm-closeup img, .nm-reference img, #compare img')) {
+  for (const image of $$('.nm-strip img, .nm-sample img, .nm-closeup img, #compare img')) {
     image.addEventListener('error', () => fallback(image));
     if (image.hasAttribute('src') && image.complete && !image.naturalWidth) fallback(image);
   }
@@ -289,7 +289,7 @@ if (document.body.classList.contains('natural-materials')) {
     const mixes = new Map($$('[data-mix]').map(a => [a.dataset.mix, a]));
     const allSets = $$('.nm-range');
     const activeSet = allSets.find(s => s.dataset.family === params.get('of'));
-    const view = ['compare', 'bespoke'].includes(params.get('view')) ? params.get('view') : 'range';
+    const view = params.get('view') === 'compare' ? 'compare' : 'range';
     for (const a of $$('[data-nm]')) {
       const current = a.dataset.nm === view;
       if (current) a.setAttribute('aria-current', 'page');
@@ -321,7 +321,6 @@ if (document.body.classList.contains('natural-materials')) {
       image.src = $('img', mix).src;
     }
 
-    // One point of selection, with a different context for a colour, a pair and a bespoke brief.
     const panel = $('#mix-panel');
     let current;
     function inspect(a) {
@@ -330,11 +329,10 @@ if (document.body.classList.contains('natural-materials')) {
       $('.nm-meta', panel).textContent = 'Euval · ' + seriesOf(a);
       paint($('img', panel), a);
       $('.nm-description', panel).textContent = $('p', a).textContent;
-      for (const link of $$('a', panel)) {
-        const u = new URL(link.href);
-        u.searchParams.set(link.hasAttribute('data-custom-one') ? 'ref' : 'a', a.dataset.mix);
-        link.href = u;
-      }
+      const compareLink = $('[data-compare-one]', panel);
+      const target = new URL(compareLink.href);
+      target.searchParams.set('a', a.dataset.mix);
+      compareLink.href = target;
       if (!panel.open) openPanel(panel);
       $('.nm-meta', panel).append(txt('span', ' · ' + caption(a), 'sr'));
       panel.scrollTop = 0;
@@ -404,7 +402,7 @@ if (document.body.classList.contains('natural-materials')) {
         row.append(...shown);
       }
       const data = !!$('#compare tbody tr:not([hidden])');
-      $('#compare .measure').hidden = !data;
+      $('#compare .nm-technical').hidden = !data;
       $('.nm-no-data').hidden = data;
       update({ a: selectors[0].value, b: selectors[1].value });
       if (change) {
@@ -417,30 +415,5 @@ if (document.body.classList.contains('natural-materials')) {
     });
     if (view === 'compare') renderPair(false);
     $('[data-pair]').onclick = () => request(T('Αίτημα δειγμάτων', 'Sample request'), pair().map(identity).join('\n'));
-
-    const reference = $('#bespoke select');
-    setSelect(reference, params.get('ref'));
-    function previewReference() {
-      const figure = $('.nm-reference');
-      const mix = mixes.get(reference.value);
-      figure.hidden = !mix;
-      if (mix) {
-        paint($('img', figure), mix);
-        $('figcaption', figure).textContent = identity(mix);
-      }
-    }
-    if (view === 'bespoke') previewReference();
-    reference.onchange = () => {
-      update({ ref: reference.value });
-      previewReference();
-    };
-    $('[data-brief]').onclick = () => {
-      const ref = mixes.get(reference.value);
-      const lines = [ref ? identity(ref) : 'Euval · Terrazzo'];
-      for (const field of $$('.nm-brief input, .nm-brief textarea')) {
-        if (field.value.trim()) lines.push(field.labels[0].firstChild.textContent + ' · ' + field.value.trim());
-      }
-      request(T('Αίτημα για ειδικό μείγμα', 'Bespoke mix request'), lines.join('\n'));
-    };
   }
 }

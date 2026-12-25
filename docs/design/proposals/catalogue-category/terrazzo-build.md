@@ -26,9 +26,9 @@ Use [Euval](https://euval.com/en/) as the primary maker, with Afoi Deli as distr
 
 | Destination | Required result |
 | --- | --- |
-| `/categories/natural-materials/` | Current KOREN still and exact caption. Terrazzo links to the child. Brand links to the Euval profile. Five whole-card links in the requested order plus a visually distinct text action for a bespoke sample. |
+| `/categories/natural-materials/` | Current KOREN still and exact caption. Terrazzo links to the child. Brand links to the Euval profile. Show five equal cards in the requested order. Each card is one link. Centre the last two cards on desktop (three columns) and the last card on phones and tablets (two columns). |
 | `/categories/natural-materials/natural-terrazzo/` | H1 Terrazzo. All 51 colours grouped by collection, with collection navigation that remains reachable as visitors scroll. Keep any abbreviated overview to 12 swatches per collection and provide an explicit all-colours route. The dedicated all-colours view can expose the whole range. |
-| `/collections/euval-<collection>/` | Each master card opens the corresponding real collection with its full range. The prototype's `?of=euval-…` state demonstrates the choices until the pages exist. Preserve the collection template, including its evidence-backed technical and document sections. |
+| `/collections/euval-<collection>/` | Each master card opens the corresponding real collection with its full range. The prototype's `?of=euval-…` state demonstrates the choices until the pages exist. Preserve the collection template and supporting documents. Wherever a Euval collection shows technical characteristics, use the same initially collapsed native disclosure as the comparison. Keep sample actions outside it. |
 | `?col=<id>#range` on a collection | Open the exact mix. Provide an ordinary URL even if a quick view opens over the grid. Previous and next stay in that collection. Close restores focus and the reader's place. Support keyboard use, browser history and language changes. |
 | `/brands/euval/` | All five collections, linked back to their category. Verify the brand index, brand ribbon, search, collection neighbours, language switch and Moodboards wherever records qualify. |
 | Search | A code like 82.90 or a unique name like KREOS resolves to its exact colour. Do not send a colour code through the article parameter `cod`. Ambiguous names must present choices. |
@@ -41,23 +41,20 @@ Use the current listing tables and projections. Inspect `inc/catalogue-category.
 
 Keep the existing `?view=compare&of=<collection>&a=<id>&b=<id>` links working. For a cross-collection pair, resolve each side by collection and colour ID. Extend the existing state with a second collection key if needed. The prototype can use short keys because all 51 are distinct today. The published implementation must also handle duplicate names in different collections.
 
+- Place the comparison table in a native `<details>` element. Use **Τεχνικά χαρακτηριστικά** or **Technical characteristics** as its `<summary>`. Start collapsed on entry. Keep both images, selectors, colour descriptions and the paired sample action outside this disclosure.
+- Preserve the visitor’s open or closed state while either colour changes. Update the values even while the table is collapsed. Keep the table in the initial HTML. Let the native control handle pointer, keyboard and assistive technology interaction without JavaScript.
 - Join each mix to its own technical column using printed code plus name. Reorder columns in a test. Keep declared thresholds separate from measured values.
 - Use only rows matching the same property, standard and unit on both sides. The reviewed three are flexion resistance in N/mm², abrasion resistance in cm³ per 50 cm² and water absorption in %, all from the EN 13748-1 rows. Matheria pairs retain their six existing rows. Missing values stay missing. Do not infer a finish, compressive strength, slip class, slab size or thickness from the supplier's general material pages.
-- A pair of identical references is invalid. If two mixes have no compatible rows, offer a visual look and a request for technical information. The ordinary comparison requires measured columns. Do not score or rank mixes.
+- A pair of identical references is invalid. If two mixes have no compatible rows, omit the empty table and disclosure. Keep the visual comparison and the contact option for technical information. Do not score or rank mixes.
 - Preserve selected labels and units at 320 px. Pin row headings in a labelled overflow region if needed. Keep both thumbnail links usable. A request for both samples carries both triples of maker, collection and printed code/name.
 
-## 4. Bespoke sample
+## 4. Sample requests
 
-Use [Euval's special mixture page](https://euval.com/en/special-mixture-request/) as evidence for the design inputs. This is a sample service. Give it no collection count, SKU, product page, invented rendering, delivery promise or structured offer.
-
-1. Make it reachable from the master, the child and a selected colour. A reference is optional. When selected, show its image, name and printed code. Clarify that it is the starting colour.
-2. Collect the background, the desired marble chips or pebbles, and the size in mm and proportion in % per material when known. Accept a free description if someone needs assistance. Keep the project message editable.
-3. Route through Afoi Deli’s existing `samples` request, including the bespoke intent, locale, reference ID if present, printed code/name and brief. Confirm the recipient, validation, privacy and error handling through the existing form. Never post visitors' data to the manufacturer. Do not put typed details into a URL, analytics or a public cache.
-4. The design opens an email draft to info@afoideli.gr. Use the real server-side enquiry workflow in the build. Do not send live requests during tests.
+Use the existing Afoi Deli `samples` request for one selected colour or both sides of a comparison. Include the locale, maker, collection, colour ID, printed code and name for each choice. The prototype prepares an email draft. In WordPress, use the existing server-side enquiry workflow with its validation, privacy and error handling. Use a simulated recipient during testing.
 
 ## 5. Acceptance
 
-- Import twice in a disposable environment. Compare counts, IDs, images, technical documents and links before and after the second import. Verify 28 + 9 + 6 + 2 + 6 colours and one bespoke route.
+- Import twice in a disposable environment. Compare counts, IDs, images, technical documents and links before and after the second import. Verify 28 + 9 + 6 + 2 + 6 colours across five collections.
 - Exercise 82.90 KREOS against 83.10 KOREN. The values in order are 8,0 and 7,7 N/mm², 17,3 and 16,3 cm³ per 50 cm², and 3,3 and 3,7 %. Switch sides and switch languages. Check a Matheria-only pair, an invalid pair, a missing image, absent technical data and a future repeated colour key.
-- Test direct entry, Back, deep links, blank search, keyboard focus, touch, reduced motion and operation without JavaScript. Check desktop, tablet and phones in both languages. Test the reference-free request as well as a request seeded by 82.30 MEDAS. Confirm both sample codes reach the simulated handler in a pair request.
+- Test direct entry, Back, deep links, blank search, keyboard focus, touch, reduced motion and operation without JavaScript. Check desktop, tablet and phones in both languages. On the comparison and Euval collection pages, verify that the technical table starts closed, opens with Enter or Space and closes with the same control. Change the pair in each state. Check that the selected state persists and reopening shows the current values. Verify that one sample from the close-up and both samples from the comparison reach the simulated handler with the correct codes, including when the table is closed.
 - Update the affected specification and locks through the project's normal build workflow. Run the repository checks, relevant WordPress tests, page budgets and rendered link checks. Include only changes justified by this scope, attach evidence and leave the merge to Orfeas.

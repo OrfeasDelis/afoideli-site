@@ -14,7 +14,7 @@ Catalogue category · GPT · 25 December 2026 · Euval Terrazzo · main at `52d1
 
 **[Claude build brief](terrazzo-build.md)** · **[51 colour references](euval-reference.json)** · [Greek master](index.html) · [English master](en.html) · [Greek Terrazzo](terrazzo.html) · [English Terrazzo](terrazzo-en.html)
 
-The first photograph leads to the exact KOREN sample. The five cards underneath show real differences in grain, colour and contrast before a visitor has to open a collection. The plain sixth space is for commissioning a sample. No production files or catalogue records change in this proposal.
+The first photograph leads to the exact KOREN sample. The five cards underneath show real differences in grain, colour and contrast before a visitor has to open a collection. Visitors can expand the technical characteristics below the colour comparison and request samples with the table open or closed. No production files or catalogue records change in this proposal.
 
 ![Phone, Greek](screens/phone-el.jpg)
 ![Phone, English](screens/phone-en.jpg)
@@ -26,17 +26,17 @@ Run `npm run preview` from this branch. Start on [Φυσικά υλικά](http:
 
 - Open [Fragmenta](http://localhost:3205/proposals/catalogue-category/terrazzo-en.html?of=euval-fragmenta) or search for 82.90. Step from KREOS to CEPPO 130.
 - [Compare KREOS with KOREN](http://localhost:3205/proposals/catalogue-category/terrazzo.html?view=compare&a=kreos&b=koren), change either colour and switch languages.
-- [Use MEDAS for a bespoke sample](http://localhost:3205/proposals/catalogue-category/terrazzo-en.html?view=bespoke&ref=medas). The request ends at a draft.
+- Open **Τεχνικά χαρακτηριστικά** or **Technical characteristics**. Change one colour while the table is open. The measurements update in place. Collapse the table and try **Request both samples**. The prototype prepares an email draft.
 
 ![Two Fragmenta colours, English](screens/terrazzo-en.jpg)
 
-| Compare two collections | Start from an existing colour |
+| Technical characteristics closed | Technical characteristics open |
 | --- | --- |
-| ![Greek comparison](screens/compare-el.jpg) | ![English bespoke request](screens/bespoke-en.jpg) |
+| ![Greek comparison, collapsed](screens/compare-el.jpg) | ![English comparison, expanded](screens/compare-open-en.jpg) |
 
 ## 2. The visitor
 
-An architect may bring a code. A homeowner may know only that they prefer a finer grain. Both can get to a named mix, see it beside another and request a sample. Where no existing mix fits, an optional starting colour gives the showroom a concrete reference.
+An architect may bring a code. A homeowner may know only that they prefer a finer grain. Both can find a named colour, compare it with another and request one sample or both.
 
 ## 3. Sections in reading order
 
@@ -44,30 +44,30 @@ An architect may bring a code. A homeowner may know only that they prefer a fine
 | --- | --- | --- | --- |
 | Which material is pictured? | Natural materials opener from Matheria’s existing KOREN still, its caption and alt text. | Use a verified collection card or the standard pending frame. | Retain the full-width crop and exact credit. |
 | Where do I start? | Terrazzo, maker, collection and colour counts from eligible records. The Euval link leads to the brand. | Hide an unavailable count. Keep the category enquiry fallback where no collection qualifies. | Put the two browsing actions under the heading. |
-| Which collection suits me? | Whole-card links with selected official samples. The source index supplies the proposed cover codes. | Use only that collection’s verified images. Show a pending frame if none qualify. | Two cards per row, three on wide screens. |
+| Which collection suits me? | Whole-card links with selected official samples. The source index supplies the proposed cover codes. | Use only that collection’s verified images. Show a pending frame if none qualify. | Five equal cards. Centre the final card in the two-column phone and tablet grid. Centre the final pair in the three-column desktop grid. |
 | Which colour is it? | Terrazzo page, collection links, summary, full range and close-up. The mix holds a printed name, string code, swatch and draft description. | Omit an unsupported description. Preserve name and code when a picture fails. | Two across, one full-width detail drawer. |
-| What changes between mixes? | Side-by-side sample images and technical rows from the matching colour sheets. | Omit unsupported comparisons and rows. Never substitute zero. | Keep the two columns aligned with their headings. |
-| Can I ask for something different? | A separate bespoke sample request based on the supplier's brief. | Start without a reference. Accept uncertainty about proportions. | Stack the reference and the fields. |
+| What changes between mixes? | Side-by-side samples with a native `<details>` disclosure for the technical table. The table starts collapsed and opens through its `<summary>`. Changing either colour preserves the open or closed state. | Omit unsupported comparisons and rows. Never substitute zero. | Keep the two columns aligned with their headings. |
+| Can I request samples? | A single sample action in the close-up and a paired action outside the technical disclosure. | Keep showroom contacts available. | Both actions remain reachable while the table is closed. |
 | Who can help? | Existing Afoi Deli enquiry, related categories and showroom directory. | Use only valid contact and category destinations. | Preserve the shared layout. |
 
 ## 4. Search and answers
 
-The master outline is H1 Φυσικά υλικά / Natural materials, H2 Terrazzo, H3 Standard, Matheria, Essential, Fragmenta and Abrasion. The child has H1 Terrazzo and H2 for each visible collection, or a visually hidden H2 for comparison, or H2 Το δικό σας terrazzo / Your own terrazzo. Both finish with H2 Δείτε επίσης / See also and H3 for each linked neighbour.
+The master outline is H1 Φυσικά υλικά / Natural materials, H2 Terrazzo, H3 Standard, Matheria, Essential, Fragmenta and Abrasion. The child has H1 Terrazzo and H2 for each visible collection or a visually hidden H2 for comparison. Both finish with H2 Δείτε επίσης / See also and H3 for each linked neighbour.
 
 | Question | Visible answer and evidence | Initial HTML | Missing evidence |
 | --- | --- | --- | --- |
 | Who makes it and who supplies it? | The maker link, category introduction and Afoi Deli showroom invitation. Brand and category records. | Yes | Withhold an unidentified collection. |
 | Which mixes exist? | Five collection sections, 51 named samples. Supplier pages and `colours[].name`, `note`. | Yes | Count only actual entries. |
 | What does each look like? | Named sample, colour description and reviewed photo from its detail page. | Yes, the drawer reveals the selected description | Keep the verified text. |
-| How do two samples perform? | Comparison table from individual technical sheets, matched by code and name. | Values and headings present, the prototype changes the pair in script | Only shared rows. |
-| Can I request a custom sample? | Bespoke fields from the special mixture page and optional reference from the catalogue. | Yes, script prepares a draft | Direct showroom contact. |
+| How do two samples perform? | Expandable comparison table from individual technical sheets, matched by code and name. | Yes, values and headings remain in HTML while collapsed | Only shared rows. |
+| Which samples will I request? | The draft identifies the selected colour or pair by maker, collection, code and name. | The prototype prepares the draft in script. | Direct showroom contact. |
 | What size, cost or lead time applies to my project? | No claim about a specific mix without evidence. | No | Send the question to the showroom. |
 
-Describe the hero still and its identified mix in the current language. Card textures with adjacent collection or mix names have empty alt text. Announce the selected colour, maker, code and description together in the close-up. Label the reference image with its caption. Reserve image space and defer below-fold media.
+Describe the hero still and its identified mix in the current language. Card textures with adjacent collection or mix names have empty alt text. Announce the selected colour, maker, code and description together in the close-up. Reserve image space and defer below-fold media.
 
 ## 5. Changes and wording
 
-The master replaces the single Matheria grid with five Euval collections and the separate sample service. The child shows colours grouped by collection. It keeps visual comparison and adds measured comparisons between collections. The approved site’s `natural-terrazzo` ID stays in place. The visible label follows Euval’s spelling.
+The master replaces the single Matheria grid with five Euval collections. The child shows colours grouped by collection. It keeps visual comparison and adds measured comparisons between collections. The same disclosure starts closed wherever a Euval collection shows technical characteristics. Sample requests remain outside it. The approved site’s `natural-terrazzo` ID stays in place. The visible label follows Euval’s spelling.
 
 | Ελληνικά | English |
 | --- | --- |
@@ -76,15 +76,9 @@ The master replaces the single Matheria grid with five Euval collections and the
 | Όλα τα χρώματα · Χρώματα · Όλες · Συλλογές | All colours · Colours · All · Collections |
 | Ψηφίδες μαρμάρου σε λευκό τσιμέντο | Marble chips in white cement |
 | Σύγκριση · Σύγκριση χρωμάτων · Μείγμα | Compare · Compare colours · Mix |
-| Τεχνικά στοιχεία ανά χρώμα · Ιδιότητα | Technical data by colour · Property |
+| Τεχνικά χαρακτηριστικά · Ιδιότητα | Technical characteristics · Property |
 | Προηγούμενο · Επόμενο | Previous · Next |
 | Ζητήστε δείγμα · Ζητήστε τα δύο δείγματα | Request a sample · Request both samples |
-| Ειδικό μείγμα · Το δικό σας terrazzo | Bespoke mix · Your own terrazzo |
-| Βάση για ειδικό μείγμα · Δημιουργήστε το δικό σας μείγμα | Use as a starting point · Create your own mix |
-| Χρώμα αναφοράς (προαιρετικό) · Χωρίς αναφορά | Reference colour (optional) · No reference |
-| Χρώμα βάσης · Ψηφίδες μαρμάρου ή βότσαλα | Background colour · Marble chips or pebbles |
-| Μέγεθος (mm) και αναλογία (%) ανά υλικό, αν τα γνωρίζετε | Size (mm) and proportion (%) per material, if known |
-| Ζητήστε ειδικό δείγμα · Αίτημα για ειδικό μείγμα | Request a bespoke sample · Bespoke mix request |
 | Αίτημα δείγματος · Αίτημα δειγμάτων | Sample request · Sample request |
 | Διαδρομή · Προβολή · Τεχνικά στοιχεία | Breadcrumb · View · Technical data |
 
@@ -92,23 +86,23 @@ The [reference index](euval-reference.json) contains all five proposed bilingual
 
 ## 6. Needs a field
 
-Euval supplies the four additional collections, their 42 colours, sheet evidence and images. Afoi Deli chooses the collection order, leading samples, translations, primary maker placement and bespoke request wording. The current snapshot has only Matheria in this category. Retain the current colour model. The build needs a reference-aware sample brief and a comparison lookup that can resolve a different collection on each side.
+Euval supplies the four additional collections, their 42 colours, sheet evidence and images. Afoi Deli chooses the collection order, leading samples, translations and primary maker placement. The current snapshot has only Matheria in this category. Retain the current colour model. The build needs a comparison lookup that can resolve a different collection on each side.
 
 ## 7. Rules this changes
 
 - v2 (D-131), D-217 and D-223. The multi-collection Natural materials master opens on its existing photograph, then shows collection previews. The child opens directly on the colour browser. Its explicit all-colours view contains all 51 choices. The parent stays compact. Keep supplier → collection → colours and the existing shared collection template.
-- Catalogue-category lock §§1–2 and 4. Extend the prepared view to support the selected cover strip, exact colour links, cross-collection comparison and a bespoke enquiry. Preserve §3 metadata and public eligibility rules. Keep unrelated categories, shared navigation design and the standard enquiry component unchanged.
+- Catalogue-category lock §§1–2 and 4. Extend the prepared view to support the selected cover strip, exact colour links and cross-collection comparison with collapsible technical characteristics. Preserve §3 metadata and public eligibility rules. Keep unrelated categories, shared navigation design and the standard enquiry component unchanged.
 - The owner authorized Euval’s official swatches for the proposal. This permission covers design review. Before publication, verify media rights and import the images into the normal store. No source artwork is added to the theme.
 
 ## 8. Questions for the owner
 
-No blocking decisions. The references for review are the visible Terrazzo label, five cover selections, comparison and separate custom sample action.
+No blocking decisions. The references for review are the visible Terrazzo label, five cover selections and the comparison disclosure.
 
 ## 9. Not checked
 
-Verified in Chromium at 320, 360, 375, 390, 430, 760, 761, 768, 1024, 1051, 1280 and 1440 px in both languages. Checked keyboard and focus return, reduced motion, search by code, collection switches, the comparison values, a language switch, bespoke reference, sample drafts and the static catalogue without JavaScript. Screenshots use cached copies of the 51 actual sample images fetched from the URLs in the index.
+Verified in Chromium at 320, 360, 375, 390, 430, 760, 761, 768, 1024, 1051, 1280 and 1440 px in both languages. Checked keyboard and focus return, reduced motion, search by code, collection switches, the comparison values, a language switch, sample drafts and the static catalogue without JavaScript. Screenshots use cached copies of the 51 actual sample images fetched from the URLs in the index.
 
-The static prototype requires JavaScript for the interactive selector and drafts. It preserves the reference colour on language change. Free text stays in the current document. Existing shared destinations illustrate the current catalogue. No WordPress build or import, live delivery, production rights review, physical phone test or screen-reader audit was performed. See the [build acceptance checks](terrazzo-build.md#5-acceptance).
+The static prototype requires JavaScript for the interactive selector and drafts. A language switch preserves the selected pair. Existing shared destinations illustrate the current catalogue. No WordPress build or import, live delivery, production rights review, physical phone test or screen-reader audit was performed. See the [build acceptance checks](terrazzo-build.md#5-acceptance).
 
 ---
 
