@@ -239,6 +239,12 @@ function afoideli_search_entry( string $kind, array $record, string $lang, array
 			$extra = $summary;
 			$pieces = array_map( static fn( $codes ) => is_array( $codes ) ? $codes : array(), (array) ( $context['pieces'][ $uid ][ $lang ] ?? array() ) );
 			$codes  = 'tiles' === ( $record['category'] ?? '' ) ? afoideli_search_codes( array_merge( ...array_values( array_filter( (array) ( $record['formats'] ?? array() ), 'is_array' ) ) ) ) : array();
+			// The codes a maker prints only as references of the collection (D-229): each finds the collection, on that code.
+			foreach ( is_array( $record['codes']['codes'] ?? null ) ? $record['codes']['codes'] : array() as $reference ) {
+				if ( is_string( $reference['code'] ?? null ) && '' !== $reference['code'] ) {
+					$codes[] = $reference['code'];
+				}
+			}
 			// The other categories that list it (D-228) find it too, as one result.
 			$places = array_map( static fn( $id ) => (string) ( $context['categories'][ $id ][ $lang ] ?? '' ), array_slice( afoideli_listing_categories( $record ), 1 ) );
 			$more   = array_merge( array( $filed['category'] ), $places, $filed['subs'], array_map( 'strval', array_keys( $pieces ) ), $codes, ...array_values( $pieces ) );
@@ -246,6 +252,9 @@ function afoideli_search_entry( string $kind, array $record, string $lang, array
 				'brand'    => $brand,
 				'image'    => afoideli_search_image( $record['media']['card'] ?? null, $lang ),
 			);
+			if ( array() !== ( $record['codes']['codes'] ?? array() ) ) {
+				$card['at'] = '#references'; // Where the page lists them.
+			}
 			if ( array() !== $codes || array() !== $pieces ) {
 				$card['codes']  = $codes;
 				$card['pieces'] = (object) $pieces;

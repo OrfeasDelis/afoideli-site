@@ -64,6 +64,12 @@ const AFOIDELI_LCAT_BY_MAKER = array( 'parquet' );
  */
 const AFOIDELI_LCAT_BY_MODEL = array( 'shading' );
 
+/**
+ * The categories listed by collection and by model under kinds of their own (D-229): the kinds and the filters are
+ * AFOIDELI_LISTING_PIECES and AFOIDELI_LISTING_MIRRORS, a model's rows its documented versions, a collection's rows those of its models.
+ */
+const AFOIDELI_LCAT_BY_KIND = array( 'mirrors' );
+
 /** The most variants such a card holds, and so the most it is filtered by. */
 const AFOIDELI_LCAT_VARIANTS = 96;
 
@@ -88,6 +94,7 @@ function afoideli_lcat_prepare( $source, string $family ): array {
 		'family'      => $family,
 		'brands'      => array(),
 		'collections' => array(),
+		'open'        => array(),
 	);
 	foreach ( $source->records( 'brand' ) as $uid => $record ) {
 		$context['brands'][ $uid ] = is_string( $record['name'] ?? null ) && '' !== $record['name'] ? $record['name'] : (string) $uid;
@@ -101,13 +108,23 @@ function afoideli_lcat_prepare( $source, string $family ): array {
 			'products' => array(),
 			'uses'     => array(),
 			'models'   => array(),
+			'mirrors'  => array(),
 		);
 		if ( array() !== array_intersect( afoideli_listing_categories( $record ), AFOIDELI_LCAT_BY_MODEL ) ) {
 			$modelled[ $uid ] = true;
 		}
+		$context['open'] += afoideli_lcat_open_widths( $record );
 	}
 	foreach ( $source->records( 'product' ) as $uid => $record ) {
 		$set = is_string( $record['collection'] ?? null ) ? $record['collection'] : '';
+		if ( in_array( $record['category'] ?? $context['collections'][ $set ]['category'] ?? '', AFOIDELI_LCAT_BY_KIND, true ) ) {
+			$context['open'] += afoideli_lcat_open_widths( $record );
+			foreach ( isset( $context['collections'][ $set ] ) ? $source->langs() : array() as $lang ) {
+				if ( $source->published( 'product', (string) $uid, $lang ) ) {
+					$context['collections'][ $set ]['mirrors'][ $lang ][] = array_intersect_key( $record, array( 'mirror' => true ) );
+				}
+			}
+		}
 		foreach ( $source->langs() as $lang ) {
 			if ( isset( $context['collections'][ $set ] ) && $source->published( 'product', (string) $uid, $lang ) ) {
 				$context['collections'][ $set ]['products'][ $lang ] = ( $context['collections'][ $set ]['products'][ $lang ] ?? 0 ) + 1;
@@ -123,6 +140,93 @@ function afoideli_lcat_prepare( $source, string $family ): array {
 		}
 	}
 	return $context;
+}
+
+/**
+ * The groups of widths whose plain words («51–70 cm») would leave a documented width out: one between two whole centimetres.
+ *
+ * @param array $record A record.
+ * @return array<string, true>
+ */
+function afoideli_lcat_open_widths( array $record ): array {
+	$open = array();
+	foreach ( isset( $record['mirror'] ) ? afoideli_listing_mirror_versions( $record ) : array() as $version ) {
+		$mm = afoideli_listing_mirror_mm( $version['size'] ?? null );
+		if ( null !== $mm && ( ( $mm > 500 && $mm < 510 ) || ( $mm > 700 && $mm < 710 ) ) ) {
+			$open[ afoideli_listing_mirror_band( $mm ) ] = true;
+		}
+	}
+	return $open;
+}
+
+/**
+ * The rows a mirror is filtered by (D-229): one for each documented version, with its kind, maker and collection, so that
+ * every choice is met by one version of one model. A trait its maker does not state is in no row.
+ *
+ * @param array  $record  A record with its `mirror`, or without.
+ * @param array  $always  What every row holds: `maker`, `set`.
+ * @param string $lang    "el" or "en".
+ * @param array  $context afoideli_lcat_prepare().
+ * @return array<int, array>
+ */
+function afoideli_lcat_mirror_rows( array $record, array $always, string $lang, array $context ): array {
+	$kind = afoideli_listing_mirror_kind( $record );
+	if ( '' !== $kind ) {
+		$always['line'] = array( array( $kind, AFOIDELI_LISTING_PIECES['mirrors'][ $kind ][ $lang ], $kind ) );
+	}
+	$rows = array();
+	foreach ( afoideli_listing_mirror_versions( $record ) as $version ) {
+		$row = $always;
+		$mm  = afoideli_listing_mirror_mm( $version['size'] ?? null );
+		if ( null !== $mm ) {
+			$version['width'] = afoideli_listing_mirror_band( $mm );
+		}
+		foreach ( AFOIDELI_LISTING_MIRRORS as $facet => $groups ) {
+			foreach ( (array) ( $version[ $facet ] ?? array() ) as $key ) {
+				if ( isset( $groups[ $key ] ) ) {
+					$words           = 'width' === $facet && isset( $context['open'][ $key ] ) ? $groups[ $key ]['open'] : $groups[ $key ];
+					$row[ $facet ][] = array( $key, $words[ $lang ], $key );
+				}
+			}
+		}
+		$rows[] = $row;
+	}
+	return $rows;
+}
+
+/**
+ * The widths a mirror is made in, as a line of its card: «40 cm», «Ø 90 cm», «60, 80 cm», or the first and last of many.
+ *
+ * @param array  $record A record.
+ * @param string $lang   "el" or "en".
+ */
+function afoideli_lcat_mirror_width( array $record, string $lang ): string {
+	$sizes = array();
+	foreach ( afoideli_listing_mirror_versions( $record ) as $version ) {
+		$mm = afoideli_listing_mirror_mm( $version['size'] ?? null );
+		if ( null !== $mm ) {
+			$sizes[ ( 'diameter' === $version['size']['of'] ? 'Ø ' : '' ) . '|' . $version['size']['unit'] ][ (string) $mm ] = $version['size']['value'];
+		}
+	}
+	$texts = array();
+	foreach ( $sizes as $key => $values ) {
+		list( $sign, $unit ) = explode( '|', $key );
+		ksort( $values, SORT_NUMERIC );
+		$values  = array_map( static fn( $value ) => 'el' === $lang ? str_replace( '.', ',', (string) $value ) : (string) $value, array_values( $values ) );
+		$texts[] = str_replace( ' ', "\u{00A0}", $sign ) . ( count( $values ) > 3 ? $values[0] . '–' . end( $values ) : implode( ', ', $values ) ) . "\u{00A0}" . $unit;
+	}
+	return implode( ' · ', $texts );
+}
+
+/**
+ * A record's card picture where its rights are cleared and it is described; else the empty one, for the dotted frame.
+ *
+ * @param array  $record A record.
+ * @param string $lang   "el" or "en".
+ */
+function afoideli_lcat_cleared( array $record, string $lang ): array {
+	$card = $record['media']['card'] ?? null;
+	return afoideli_listing_picture( is_array( $card ) && 'cleared' === ( $card['rights'] ?? '' ) ? $record : array(), $lang );
 }
 
 /**
@@ -579,7 +683,14 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 	);
 	$order    = is_int( $record['order'] ?? null ) || is_float( $record['order'] ?? null ) ? $record['order'] : null;
 
-	if ( 'collection' === $kind ) {
+	// A collection of mirrors without a model of its own stands among the models too, as a collection (D-229).
+	if ( 'reference' === $kind ) {
+		if ( array() === array_intersect( afoideli_listing_categories( $record ), AFOIDELI_LCAT_BY_KIND ) || array() !== ( $context['collections'][ $record['id'] ]['mirrors'][ $lang ] ?? array() ) ) {
+			return null;
+		}
+	}
+
+	if ( 'collection' === $kind || 'reference' === $kind ) {
 		$places = array_values( array_intersect( afoideli_listing_categories( $record ), AFOIDELI_LCAT_CATEGORIES ) );
 		if ( array() === $places ) {
 			return null;
@@ -642,6 +753,18 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 				);
 			}
 		}
+		if ( in_array( $category, AFOIDELI_LCAT_BY_KIND, true ) ) {
+			$models          = $context['collections'][ $record['id'] ]['mirrors'][ $lang ] ?? array();
+			$always          = array( 'maker' => array( array( $brand_id, $brand['name'], $brand_id ) ), 'set' => array( array( $record['id'], $name, $record['id'] ) ) );
+			$rows            = array_merge( array(), ...array_map( static fn( $model ) => afoideli_lcat_mirror_rows( $model, $always, $lang, $context ), array() === $models ? array( $record ) : $models ) );
+			$more['scene']   = $more['room'] ? afoideli_lcat_room( $record, $lang ) : null;
+			$more['profile'] = isset( $context['brands'][ $brand_id ] );
+			$more['models']  = count( $models );
+			$more['codes']   = count( is_array( $record['codes']['codes'] ?? null ) ? $record['codes']['codes'] : array() );
+			$more['kind']    = AFOIDELI_LISTING_PIECES['mirrors'][ afoideli_listing_mirror_kind( $record ) ][ $lang ] ?? '';
+			$more['width']   = afoideli_lcat_mirror_width( $record, $lang );
+			$picture         = afoideli_lcat_cleared( $record, $lang );
+		}
 		// Its own sub-categories are its own category's: elsewhere it stands on the category's page alone.
 		$subs = $category === ( $record['category'] ?? '' ) ? afoideli_lcat_subs( $category, $uses ) : array();
 		return array(
@@ -679,11 +802,16 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 	}
 	$picture = afoideli_listing_picture( $record, $lang );
 	$type    = trim( afoideli_listing_text( $record['type'] ?? '', $lang ) );
-	$row     = array( 'maker' => array( array( $brand_id, $brand['name'] ) ) );
-	if ( '' !== $set ) {
-		$row['set'] = array( array( $set, $parent['name'] ) );
+	$by_kind = in_array( $category, AFOIDELI_LCAT_BY_KIND, true );
+	if ( $by_kind ) {
+		$picture = afoideli_lcat_cleared( $record, $lang );
 	}
-	$own = afoideli_lcat_kind( $record, $category, $lang );
+	// Of a category under kinds of its own a choice's sample is its key, the same in both languages, as its address says it (D-229).
+	$row     = array( 'maker' => array( $by_kind ? array( $brand_id, $brand['name'], $brand_id ) : array( $brand_id, $brand['name'] ) ) );
+	if ( '' !== $set ) {
+		$row['set'] = array( $by_kind ? array( $set, $parent['name'], $set ) : array( $set, $parent['name'] ) );
+	}
+	$own = $by_kind ? null : afoideli_lcat_kind( $record, $category, $lang );
 	if ( null !== $own ) {
 		$row['line'] = array( $own );
 	}
@@ -702,11 +830,15 @@ function afoideli_lcat_project( string $kind, array $record, string $lang, array
 		) + ( array() !== $uses ? array(
 			'uses'   => $uses,
 			'detail' => $listed ? afoideli_lcat_detail( $record, $lang ) : null,
+		) : array() ) + ( $by_kind ? array(
+			'profile' => isset( $context['brands'][ $brand_id ] ),
+			'kind'    => AFOIDELI_LISTING_PIECES['mirrors'][ afoideli_listing_mirror_kind( $record ) ][ $lang ] ?? '',
+			'width'   => afoideli_lcat_mirror_width( $record, $lang ),
 		) : array() ),
 		'set'    => $set,
 		'subs'   => array_merge( afoideli_lcat_subs( $category, $uses ), '' !== $set ? array( $set ) : array() ),
 		'search' => array( afoideli_listing_plain_key( implode( ' ', array( $brand['name'], $parent['name'] ?? '', $name, $type ) ) ) ),
-		'rows'   => $listed ? array( $row ) : array(),
+		'rows'   => $by_kind ? afoideli_lcat_mirror_rows( $record, $row, $lang, $context ) : ( $listed ? array( $row ) : array() ),
 		'sort'   => array(
 			'order'    => $order,
 			'name'     => $name,
@@ -778,11 +910,13 @@ function afoideli_lcat_rank( array $members, string $lang ): array {
 return array(
 	'family'    => 'catalogue-category',
 	'category'  => 'all',
-	'version'   => 6,
+	'version'   => 7,
 	'page_type' => 'list',
 	'kinds'     => array(
 		'collection' => 'collection',
 		'product'    => 'product',
+		// A collection of mirrors with no model of its own, among the models (D-229). No other category has one.
+		'reference'  => 'collection',
 	),
 	'facets'    => array(
 		'line'  => array(
@@ -829,11 +963,58 @@ return array(
 				'en' => 'Dimensions',
 			),
 		),
+		// What a mirror is filtered by (D-229): each row is one documented version. The page orders the choices as
+		// AFOIDELI_LISTING_MIRRORS does.
+		'shape'  => array(
+			'id'         => 6,
+			'order'      => 'text',
+			'count_kind' => 'product',
+			'label'      => array(
+				'el' => 'Σχήμα',
+				'en' => 'Shape',
+			),
+		),
+		'mount'  => array(
+			'id'         => 7,
+			'order'      => 'text',
+			'count_kind' => 'product',
+			'label'      => array(
+				'el' => 'Τοποθέτηση',
+				'en' => 'Mounting',
+			),
+		),
+		'light'  => array(
+			'id'         => 8,
+			'order'      => 'text',
+			'count_kind' => 'product',
+			'label'      => array(
+				'el' => 'Φωτισμός',
+				'en' => 'Lighting',
+			),
+		),
+		'frame'  => array(
+			'id'         => 9,
+			'order'      => 'text',
+			'count_kind' => 'product',
+			'label'      => array(
+				'el' => 'Υλικό πλαισίου',
+				'en' => 'Frame material',
+			),
+		),
+		'width'  => array(
+			'id'         => 10,
+			'order'      => 'text',
+			'count_kind' => 'product',
+			'label'      => array(
+				'el' => 'Πλάτος',
+				'en' => 'Width',
+			),
+		),
 	),
 	'reads'     => array(
 		'brand'      => array( 'name' ),
-		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'alsoIn', 'order', 'summary', 'media.card', 'media.hero', 'colours[].id', 'colours[].name', 'colours[].note', 'colours[].swatch', 'colours[].status', 'colours[].desc', 'coverColours', 'lead', 'technical', 'formats', 'formatLegend', 'grades', 'keyFacts' ),
-		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'order', 'imageMode', 'media.card', 'subs', 'gallery', 'finishes[].id', 'finishes[].name', 'finishes[].status', 'finishes[].separate', 'finishes[].image', 'formats[].format', 'formats[].codes', 'keyFacts[].label', 'keyFacts[].value' ),
+		'collection' => array( 'id', 'slug', 'name', 'brand', 'category', 'sub', 'alsoIn', 'order', 'summary', 'media.card', 'media.hero', 'colours[].id', 'colours[].name', 'colours[].note', 'colours[].swatch', 'colours[].status', 'colours[].desc', 'coverColours', 'lead', 'technical', 'formats', 'formatLegend', 'grades', 'keyFacts', 'codes', 'mirror' ),
+		'product'    => array( 'id', 'slug', 'name', 'brand', 'category', 'collection', 'type', 'order', 'imageMode', 'media.card', 'subs', 'gallery', 'finishes[].id', 'finishes[].name', 'finishes[].status', 'finishes[].separate', 'finishes[].image', 'formats[].format', 'formats[].codes', 'keyFacts[].label', 'keyFacts[].value', 'mirror' ),
 	),
 	'prepare'   => 'afoideli_lcat_prepare',
 	'project'   => 'afoideli_lcat_project',
