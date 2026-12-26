@@ -2,7 +2,7 @@
   "id": "frame",
   "title": "The frame",
   "state": "locked",
-  "version": 36,
+  "version": 38,
   "lockedOn": "2026-12-18",
   "decision": "D-233",
   "specification": "docs/design/pages/FRAME.md",
@@ -327,6 +327,18 @@
     },
     {
       "version": 36,
+      "date": "2026-12-26",
+      "decision": "D-231",
+      "note": "functions.php loads the Kitchens page"
+    },
+    {
+      "version": 37,
+      "date": "2026-12-26",
+      "decision": "D-232",
+      "note": "functions.php loads the kitchen variation's page"
+    },
+    {
+      "version": 38,
       "date": "2026-12-26",
       "decision": "D-233",
       "note": "The mirrors' kinds in the menu; the shared vocabulary of the mirrors"

@@ -7,6 +7,9 @@
  * blueprint.json, once `npm run media:widths -- --check-store` finds them all.
  */
 
+// The preview opens signed in: without WordPress's bar the page stands as a visitor sees it.
+add_filter( 'show_admin_bar', '__return_false' );
+
 add_action(
 	'template_redirect',
 	static function () {

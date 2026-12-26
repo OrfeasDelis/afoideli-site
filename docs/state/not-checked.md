@@ -4,6 +4,8 @@ The detail behind "Not checked" in [`docs/STATE.md`](../STATE.md), moved here un
 Read the part of the page family or tool you work on. Add a new item at the top; take one out when it has been run. An
 item is true for its date: where a later pull request or decision covers it, that one holds.
 
+- **The kitchens' three pages (D-230 to D-232):** a phone, Safari, Firefox, a finger's swipe (simulated), a screen reader, Polylang Pro, a structured-data
+  validator, the production stage; the sixteen new pictures from the store, which does not hold them yet; loading times on a server.
 - **The pictures on the server (D-220):** a real host, Windows (`send-images.bat` and `scripts/media-server.ts` there), the step of the
   deploy workflow, a site opened to search engines.
 - **One collection template, the category pages and the related items (D-216):** a phone, Safari, Firefox, touch by finger, a

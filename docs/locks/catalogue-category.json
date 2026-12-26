@@ -2,7 +2,7 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 15,
+  "version": 16,
   "lockedOn": "2026-12-22",
   "decision": "D-233",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
@@ -29,7 +29,11 @@
       "web/wp-content/themes/afoideli/views/category-enquiry.php",
       "web/wp-content/themes/afoideli/views/catalogue-card.php",
       "web/wp-content/themes/afoideli/assets/css/catalogue-category.css",
-      "web/wp-content/themes/afoideli/assets/js/catalogue-category.js"
+      "web/wp-content/themes/afoideli/assets/js/catalogue-category.js",
+      "web/wp-content/themes/afoideli/inc/kitchen-category.php",
+      "web/wp-content/themes/afoideli/views/kitchen-category.php",
+      "web/wp-content/themes/afoideli/assets/css/kitchen-category.css",
+      "web/wp-content/themes/afoideli/assets/js/kitchen-category.js"
     ],
     "slots": [
       "decor-walther-crystal",
@@ -57,8 +61,8 @@
       "on parquet (D-227): the opening photograph and a card for each maker; on a maker every collection, or every colour up to 96 in all",
       "on wellness: its four uses, then its models; on a use: its collections, then its models",
       "on sunbreaks (D-228): the tools and the first 24 collections, each with its photograph or a module, and a plain link to the next; no choice of a filter",
-      "on accessories (D-229): the opening photograph and the addresses of the others, the groups, the view shown, collections or the first 24 products, with a plain link to the other and to the next; no choice of a filter",
-      "on mirrors (D-233): the opening photograph, then the one collection alone; or the line, the tools and the first 24 collections or models, and a plain link to the next; no choice of a filter"
+      "on kitchens (D-231): the four photographs of the opener with their credits, every model (at most 24) with its room and close-up, a kitchen and the advice for each layout, the invitation and the request band",
+      "on accessories (D-229): the opening photograph and the addresses of the others, the groups, the view shown, collections or the first 24 products, with a plain link to the other and to the next; no choice of a filter"
     ],
     "onDemand": [
       "the products of a filter",
@@ -66,8 +70,8 @@
       "another view, choice or search of a material",
       "the opener's other photographs",
       "on sunbreaks: the filters' choices, a selection, the other view, the next 24 collections",
-      "on accessories: the filters' choices with their counts, a group or a selection, the other view, the next 24",
-      "on mirrors: the opener's other photographs, the filters' choices, a selection, the other view, the next 24"
+      "on kitchens: nothing; the photographs after the first and those below the fold load as they come near",
+      "on accessories: the filters' choices with their counts, a group or a selection, the other view, the next 24"
     ],
     "tests": [
       "tests/php/catalogue-category.test.php",
@@ -76,6 +80,8 @@
       "tests/browser/catalogue-category.mjs",
       "tests/wp/suites/sunbreaks.mjs",
       "tests/browser/sunbreaks.mjs",
+      "tests/wp/suites/kitchen-category.mjs",
+      "tests/browser/kitchens.mjs",
       "tests/wp/suites/accessories.mjs",
       "tests/browser/accessories.mjs",
       "tests/wp/suites/mirrors.mjs",
@@ -146,10 +152,10 @@
     }
   },
   "pins": {
-    "docs/locks/catalogue-category.md": "845bde59f35447ba5e06587b3d8028983ce376b5a40ef3f5cdc3017d08b0d1c2",
-    "docs/design/pages/CATALOGUE_CATEGORY.md": "b3c756a6aff5785e8df4e3208ad924c7b14f75fa0ed268e05e764885ce43c453",
+    "docs/locks/catalogue-category.md": "7af978a3ea3f068b7f403328023b592e993bb807304600b0c276c35c83b75ffa",
+    "docs/design/pages/CATALOGUE_CATEGORY.md": "3043497c27abb2d46465aae2fb6f0951f0ff42db857ead056eb29ab78e783691",
     "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "f6e4600f3b14fd7855ff5dfdd0ec7160b0a11f7427dfd37b7b866b71ce4391f3",
-    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "4634ff41fc415ce3b070dea28d753e884b3257d24af235e5529e78621024518a",
+    "web/wp-content/themes/afoideli/inc/catalogue-category.php": "8055644533f2a2b2b6ee0e9619153eede62f05348b39f5c98c201e62b84dd002",
     "web/wp-content/themes/afoideli/inc/catalogue-models.php": "dee66a67588e3198714b8107667740cb96cf2a18dbd39619cdb160bf673e90fc",
     "web/wp-content/themes/afoideli/inc/catalogue-mirrors.php": "9133c08de4309f3f2beed1e67977e9b9b63d1b2a8f2504480f8b15faedd515bc",
     "web/wp-content/themes/afoideli/inc/catalogue-lines.php": "134bf75a72d8b241bf7dccec9a77e855429f3615cbe60e0852a337e8f64c95ee",
@@ -168,7 +174,11 @@
     "web/wp-content/themes/afoideli/views/category-enquiry.php": "8a30ccb81671b0bd59566c3da8e2d54f1f521f448a38170bb38f57e9b0f782ed",
     "web/wp-content/themes/afoideli/views/catalogue-card.php": "8b72b9fc78873adf6f1a5cd8a3c85fee09fd13bb27d5954a97191babfd2b940a",
     "web/wp-content/themes/afoideli/assets/css/catalogue-category.css": "296258beb029a108b480591d174e068f57f2e71102cf73792a51f4eec52b9f7e",
-    "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "5042e9c3d0ba7e9a7afd9b87699272abe24337079ff620ca7a6b3dbeac3674c0"
+    "web/wp-content/themes/afoideli/assets/js/catalogue-category.js": "5042e9c3d0ba7e9a7afd9b87699272abe24337079ff620ca7a6b3dbeac3674c0",
+    "web/wp-content/themes/afoideli/inc/kitchen-category.php": "a4a0f10ed27b9d2e78384a98d247c64c3340136f8d0384d85bf8eb59a5e0c75f",
+    "web/wp-content/themes/afoideli/views/kitchen-category.php": "f8bd00b84b2aae1657f9994b507bfaf539759853f1c4ec8ee0fba0b50240d17d",
+    "web/wp-content/themes/afoideli/assets/css/kitchen-category.css": "3b92a19f7a91032fe19f081df4fec1254c167d532f5a41f06b022f42b622205d",
+    "web/wp-content/themes/afoideli/assets/js/kitchen-category.js": "1d4010d7364de12b8626ab2ca94d42615fa55da08f401d1d8d8976a9d278de5f"
   },
   "history": [
     {
@@ -257,6 +267,12 @@
     },
     {
       "version": 15,
+      "date": "2026-12-26",
+      "decision": "D-231",
+      "note": "the Kitchens page of #159: a cover of four photographs, the models, the layouts, the invitation"
+    },
+    {
+      "version": 16,
       "date": "2026-12-26",
       "decision": "D-233",
       "note": "Mirrors on the tiles' page: kinds, filters and two views from what the maker documents; one collection alone"

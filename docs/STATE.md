@@ -39,7 +39,7 @@ No lock is a draft. What is being built is in the open pull requests on GitHub, 
 
 - **v2 is on `main`** (#97). Work starts from `main`; `release/v2` is finished. Its rollback is in `docs/v1-archive.md`.
 - **Redesigned in v2 and locked:** the frame, home, brand pages, Moodboards, tap collection (D-184), tiles category (D-186),
-  kitchen collection (D-205), and the collection page (D-181), which draws every other category's collections since D-216; natural materials (D-226), parquet (D-227) and sunbreaks (D-228) are on the tiles' picker; the categories of accessories (D-229) and mirrors (D-233) are on the tiles' page.
+  the kitchens' three pages (D-230 to D-232), and the collection page (D-181), which draws every other category's collections since D-216; natural materials (D-226), parquet (D-227) and sunbreaks (D-228) are on the tiles' picker; the categories of accessories (D-229) and mirrors (D-233) are on the tiles' page.
 - **Locked, still with a v1 body in the v2 frame:** the tile product sheet, the tap product and category, and the
   sanitary pages until #141 is merged.
 - **Built from the records and locked:** the bathroom furniture category (D-211, D-213), in its own files since D-222.
@@ -67,6 +67,8 @@ No lock is a draft. What is being built is in the open pull requests on GitHub, 
   not: twelve English collection addresses of families not built yet redirecting to the Greek page, and English
   duplicate addresses ending in `-2`. Both are to be checked again on a site with the Pro licence.
 
+- **The kitchens** (`KITCHEN_COLLECTION.md`): one rule names a kitchen, `afoideli-core/inc/kitchens.php`. The Kitchens page's picks and words are `kitchens` of `content/site/navigation.json`. A family whose page
+  must answer before the frozen pack's redirect returns `native` from its route (`inc/router.php`).
 - **The finish layer is over every page** (D-214): a family built or redesigned later adds its opener to the list in `finish.css` (`afd-photo`,
   once on a page) and its picture frames to `FRAMES`, `SLIDES` or `PHOTOS` in `finish.js`. To see a page without the
   layer, empty `AFOIDELI_FINISH`. `tests/browser/finish.mjs` holds it.

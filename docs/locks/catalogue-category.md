@@ -10,7 +10,7 @@ strips of related items at the end of a collection's and a product's page (`inc/
 | Records | None of its own (`records: null`, D-062) |
 | Pilot | Accessories (3 collections, 29 products) and parquet (1 collection, no product) |
 | Specification | `docs/design/pages/CATALOGUE_CATEGORY.md` |
-| Approved | Asked by the owner on 22 December 2026 (D-216); approved by his merge of the pull request that adds it. The three materials, wellness and the pages on request by D-223; natural materials by D-224 and D-226; parquet by D-227; sunbreaks by D-228; accessories by D-229; mirrors by D-233 |
+| Approved | Asked by the owner on 22 December 2026 (D-216); approved by his merge of the pull request that adds it. The three materials, wellness and the pages on request by D-223; natural materials by D-224 and D-226; parquet by D-227; sunbreaks by D-228; accessories by D-229; kitchens by D-231; mirrors by D-233 |
 
 ## 1. What to collect
 
@@ -31,6 +31,8 @@ Nothing for this page alone. It reads:
 | A model's uses, and the photograph of a use's card | `subs`; `gallery[0]` where cleared | The collection's `sub`; the card is its name on paper |
 | A sunbreak's card and filters (D-228) | `media.card`, `alsoIn`; the products' `finishes[]` with `image`, `gallery[]`, `formats[]` with `codes`, else «Size» or «Nominal size» of `keyFacts` | The dotted frame; a finish without a size is in no size filter |
 | A mirror's kind and filters (D-233) | `mirror`, `media.card`; `codes` for the number of printed codes | In «Όλοι» and under no filter it says nothing of; `npm run content:check` names a mirror of no one kind |
+| Kitchens (D-231): the opener's photographs, the advice and the invitation | `content/site/navigation.json`, `kitchens`: Afoi Deli's | A pick that is not published is passed over; the first kitchens of the catalogue; the section left out |
+| Kitchens: a model's room, close-up and words | the collection's `kitchen.image`, `kitchen.detail`, `kitchen.lead` | Its `media`; no close-up; its `summary` |
 | An accessory's group and type, its finishes and the card of one (D-229) | `type.en`; `finishes[].name` in English, `.note` or `formats[].codes`, `.image` into `gallery[]`, `.status`, `.separate` | «Όλα» alone; no family; the model's photograph, said to be one |
 | The filters: type, collection, maker | `type.en`, `collection`, `brand` | Left out of that filter; the product stays on the page |
 
