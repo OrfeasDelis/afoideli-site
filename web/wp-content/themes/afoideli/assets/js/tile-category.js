@@ -21,6 +21,10 @@
   const announce = text => { one("#announce").textContent = text; };
   const opener = one(".tl-opener"), rooms = opener?.afdRooms;
 
+  // A page whose rooms stand in a given order (D-229) keeps the one shown on every way in and back.
+  const ordered = Boolean(opener && "order" in opener.dataset);
+  let turn = () => {};
+
   // What this entry of the history holds. `y` and `pages` are the place in the list and how many pages were added to it.
   let pages = 0;
   function remember(more = {}) {
@@ -81,6 +85,7 @@
       const room = deck[at];
       status.textContent = `${at + 1} ${opener.dataset.of} ${deck.length}: ${room.name}, ${room.maker}`;
     }
+    if (ordered) turn = at => { if (Number.isInteger(at) && deck[at] && at !== target) move(at - target); };
     const steps = all("[data-move]", opener);
     if (deck.length > 1) {
       for (const button of steps) button.addEventListener("click", () => move(Number(button.dataset.move)));
@@ -203,7 +208,12 @@
   });
 
   // ---- Another selection or view of this page, in place: the opener is not drawn again.
-  const languages = ".fh-lang, .fb-footer-lang a";
+  const languages = ".fh-lang, .fb-footer-lang a", groups = ".fm-sub a[data-line]";
+  /** Marks a link as the answered page marks the same one. */
+  const mark = (link, same) => {
+    if (same?.hasAttribute("aria-current")) link.setAttribute("aria-current", same.getAttribute("aria-current"));
+    else link.removeAttribute("aria-current");
+  };
   const address = url => url.pathname + url.search;
   let shown = address(location);
   /** Takes the list, the tools and every address that follows the selection from a page the server answered. */
@@ -214,8 +224,11 @@
     one("a", error).href = one(".td-error a", page).href;
     for (const link of all("a", rail)) {
       const same = one(`.tl-looks a[data-look="${link.dataset.look}"]`, page);
-      if (same) link.href = same.href;
+      if (same) { link.href = same.href; mark(link, same); }
     }
+    centre();
+    const lines = all(groups, page);
+    all(groups, d).forEach((link, at) => mark(link, lines[at]));
     const others = all(languages, page);
     all(languages, d).forEach((link, at) => { if (others[at]) link.href = others[at].href; });
     bar.classList.remove("is-back");
@@ -245,7 +258,7 @@
     }
   }
   function append(page) {
-    const cards = all("#collections article", page);
+    const cards = all("#results article", page);
     if (!cards.length) throw Error("no cards");
     one(".td-grid").append(...cards);
     one(".td-page").replaceWith(one(".td-page", page));
@@ -255,6 +268,7 @@
   }
   w.addEventListener("popstate", event => {
     const kept = event.state?.tiles;
+    turn(kept?.at);
     if (address(location) === shown) { remember(kept ? { y: kept.y } : {}); return; }
     const url = new URL(location.href), at = kept?.y;
     load(url, async page => {
@@ -338,12 +352,12 @@
       event.preventDefault();
       const form = link.closest("form");
       for (const input of all("input[type=checkbox]", form)) input.checked = false;
-      for (const input of all('input[type=hidden]:not([name="view"])', form)) input.remove();
+      for (const input of all('input[type=hidden]:not([name="view"], [name="line"])', form)) input.remove();
       count(form);
     } else if (link.matches("[data-swap]")) {
       event.preventDefault();
       const at = all("[data-chip]").indexOf(link), view = link.dataset.view;
-      go(link.href, () => (view ? one(`[data-view="${view}"]`) : at < 0 ? null : all("[data-chip]")[at] || all("[data-chip]").at(-1)));
+      go(link.href, () => (rail.contains(link) ? link : view ? one(`[data-view="${view}"]`) : at < 0 ? null : all("[data-chip]")[at] || all("[data-chip]").at(-1)));
     } else if (link.matches(".td-page a")) {
       event.preventDefault();
       if (request) return;
@@ -359,7 +373,7 @@
 
   // The other language opens on the same rooms, and on its list for a visitor already in this one.
   d.addEventListener("click", event => {
-    const link = event.target.closest?.(languages);
+    const link = event.target.closest?.(ordered ? languages + "," + groups : languages);
     if (!link || !plain(event)) return;
     if (past()) link.hash = "browse";
     if (rooms) try {

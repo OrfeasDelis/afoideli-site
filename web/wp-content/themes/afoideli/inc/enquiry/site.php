@@ -39,6 +39,9 @@ function afoideli_enquiry_site() {
 			foreach ( (array) ( afoideli_frame_prepared( $lang )['categories'] ?? array() ) as $category ) {
 				$data['categories'][ $lang ][ (string) $category['id'] ] = (string) $category['label'];
 				foreach ( (array) ( $category['subs'] ?? array() ) as $sub ) {
+					if ( ! empty( $sub['line'] ) ) {
+						continue; // A view of the category's page (D-229), not a sub-category.
+					}
 					$data['categories'][ $lang ][ $category['id'] . '/' . $sub['id'] ] = $category['label'] . ' · ' . $sub['label'];
 				}
 			}

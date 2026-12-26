@@ -228,7 +228,7 @@ function afoideli_listing_definition_problems( array $definition ): array {
 			$problems[] = 'facets: "' . $facet . '" values_from must be a function';
 		}
 	}
-	foreach ( array( 'prepare', 'term' ) as $hook ) {
+	foreach ( array( 'prepare', 'term', 'review' ) as $hook ) {
 		if ( isset( $definition[ $hook ] ) && ! is_callable( $definition[ $hook ] ) ) {
 			$problems[] = $hook . ': a function when given';
 		}
