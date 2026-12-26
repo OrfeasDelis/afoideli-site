@@ -1,3 +1,5 @@
+**[Mirrors · Tiles navigation, filters and Claude handoff](mirrors/NOTES.md)** · [Greek](mirrors/index.html) · [English](mirrors/en.html)
+
 **[Bathroom accessories · Tiles navigation, filters and Claude handoff](accessories/NOTES.md)** · [Greek](accessories/index.html) · [English](accessories/en.html)
 
 # Natural materials → Terrazzo
