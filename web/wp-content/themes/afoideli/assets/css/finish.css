@@ -26,7 +26,7 @@
 }
 
 /* titles: one title and one trail */
-[data-afd-look~="titles"] .ad-page main:not(.hv, .study, .tc, .ic, .ps, .tp, .sp) h1:not(.sr-only, .ad-sr):not(.s-name h1) {
+[data-afd-look~="titles"] .ad-page main:not(.hv, .study, .tc, .ic, .ps, .tp, .sp, .k-page) h1:not(.sr-only, .ad-sr):not(.s-name h1) {
   font-size: calc(clamp(44px, 6.1vw, 124px) * var(--fin-title));
   font-weight: 400;
   letter-spacing: -.06em;
@@ -132,7 +132,9 @@
     .tp-view .tp-product img:first-child,
     .ps-open .ps-piece img:first-child,
     .sw .feature > .slide:not([hidden]) img,
-    .sw .stage #picture > img:first-child
+    .sw .stage #picture > img:first-child,
+    .k-slide.is-active img,
+    .k-scene > img
   ) { view-transition-name: afd-photo; }
   ::view-transition-group(*) { animation-duration: var(--mv-mid); animation-timing-function: var(--mv-ease); }
   ::view-transition-old(root) { animation-duration: var(--mv-short); }

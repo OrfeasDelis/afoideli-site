@@ -192,7 +192,8 @@ function afoideli_enquiry_resolve( $path ) {
 			);
 		}
 	}
-	// A kitchen collection's page and a file of it are answered from its record (inc/kitchen-collection.php, D-196).
+	// A kitchen collection's page, a file of it and each of its variations are answered from their records, before the pack's
+	// frozen words (inc/kitchen-collection.php, D-196, D-230).
 	if ( function_exists( 'afoideli_kc_enquiry_resolve' ) ) {
 		$found = afoideli_kc_enquiry_resolve( false === $cut ? $greek : substr( $greek, 0, $cut ), false === $cut ? null : substr( $greek, $cut + 1 ), $english );
 		if ( false === $found ) {

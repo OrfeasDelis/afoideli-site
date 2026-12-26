@@ -189,8 +189,8 @@
       "width": 1200,
       "height": 689,
       "alt": {
-        "el": "Poetica 1: σύνθεση με νησίδα, ξύλινες πόρτες με πλαίσιο Pecan Ash και πόρτες PET microdecor Space Black",
-        "en": "Poetica 1: composition with island, Pecan Ash wooden frame doors and Space Black microdecor PET doors"
+        "el": "Poetica: σύνθεση με νησίδα, ξύλινες πόρτες με πλαίσιο Pecan Ash και πόρτες PET microdecor Space Black",
+        "en": "Poetica: composition with island, Pecan Ash wooden frame doors and Space Black microdecor PET doors"
       },
       "caption": {
         "el": "Σύνθεση με νησίδα, ξύλινες πόρτες με πλαίσιο Pecan Ash και πόρτες PET microdecor Space Black",
@@ -224,12 +224,12 @@
   ],
   "media": {
     "card": {
-      "src": "/media/scavolini/scavolini-poetica-1/873a4caa-poetica-pag-8-9.webp",
-      "width": 1200,
-      "height": 689,
+      "src": "/media/scavolini/scavolini-poetica-1/room.webp",
+      "width": 2200,
+      "height": 1275,
       "alt": {
-        "el": "Poetica 1: σύνθεση με νησίδα, ξύλινες πόρτες με πλαίσιο Pecan Ash και πόρτες PET microdecor Space Black",
-        "en": "Poetica 1: composition with island, Pecan Ash wooden frame doors and Space Black microdecor PET doors"
+        "el": "Poetica · Με νησίδα · Pecan Ash · Space Black",
+        "en": "Poetica · Island · Pecan Ash · Space Black"
       },
       "rights": "cleared",
       "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
@@ -239,5 +239,51 @@
   "doors": [
     "pecan-ash-scav-1029-anta-telaio-legno-sp-2-3-cm",
     "space-black-scav-1031-anta-pet-microdecor-sp-2-2-cm"
-  ]
+  ],
+  "kitchen": {
+    "palette": [
+      "Pecan Ash",
+      "Space Black"
+    ],
+    "points": {
+      "image": "/media/scavolini/scavolini-poetica-1/room.webp",
+      "at": [
+        {
+          "x": 29,
+          "y": 62,
+          "part": "breakfast",
+          "materials": [
+            "Pecan Ash"
+          ]
+        },
+        {
+          "x": 60,
+          "y": 76,
+          "part": "door",
+          "materials": [
+            "Pecan Ash"
+          ]
+        },
+        {
+          "x": 80,
+          "y": 61,
+          "part": "worktop",
+          "materials": [
+            "Cosmolite Star Green"
+          ]
+        }
+      ]
+    },
+    "portrait": {
+      "src": "/media/scavolini/scavolini-poetica-1/portrait.webp",
+      "width": 1130,
+      "height": 1256,
+      "alt": {
+        "el": "Poetica · Με νησίδα · Pecan Ash · Space Black",
+        "en": "Poetica · Island · Pecan Ash · Space Black"
+      },
+      "rights": "cleared",
+      "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
+    }
+  }
 }

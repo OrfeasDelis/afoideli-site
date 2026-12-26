@@ -13,7 +13,8 @@
  *   materials, the names and codes of its colours, each of which is where a query that names it leads (D-224;
  *   afoideli_search_shades());
  * - a product, but not a tile product, which is part of its collection and is found there (D-211): its name (its code); its brand and its type as the line; its collection's name, its summary, its
- *   category, its sub-categories and the names of the finishes its record documents as extra words.
+ *   category, its sub-categories and the names of the finishes its record documents as extra words. A kitchen's name is its
+ *   model's and its line its layout and two finishes (D-230).
  * Each also carries the few values its result card prints (`card`), so that a results page reads no record.
  */
 
@@ -293,6 +294,13 @@ function afoideli_search_entry( string $kind, array $record, string $lang, array
 			$meta  = implode( AFOIDELI_SEARCH_SEPARATOR, array_filter( array( $brand, $type ), 'strlen' ) );
 			$extra = trim( $range . ' ' . $summary );
 			$more  = array_merge( array( $filed['category'] ), $filed['subs'], $finishes );
+			// A kitchen is found and shown by its model, its layout and its two finishes, never by the maker's number (D-230).
+			if ( afoideli_kitchen_is( $record, $context['collections'][ $collection ]['category'] ?? null ) ) {
+				$name  = afoideli_kitchen_model( $record, $range, $lang );
+				$type  = afoideli_kitchen_setting( $record, $lang );
+				$meta  = implode( AFOIDELI_SEARCH_SEPARATOR, array_filter( array( $brand, $type ), 'strlen' ) );
+				$facts = array();
+			}
 			$card  = array(
 				'brand'      => $brand,
 				'collection' => $range,

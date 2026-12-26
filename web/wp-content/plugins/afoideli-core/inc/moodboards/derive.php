@@ -24,7 +24,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** The revision of the rule. Part of every build's fingerprint: a change here rebuilds the index. */
-const AFOIDELI_MOODBOARDS_RULE = 8;
+const AFOIDELI_MOODBOARDS_RULE = 9;
 
 /** The kinds of picture a choice or a cover can be. A labelled kind is named as such wherever it is shown. */
 const AFOIDELI_MOODBOARDS_TYPES = array(
@@ -350,6 +350,10 @@ function afoideli_moodboards_derive( array $collection, array $brand, array $pro
 	$brand_name = (string) ( $brand['name'] ?? '' );
 	$category   = is_string( $collection['category'] ?? null ) ? $collection['category'] : '';
 	ksort( $products, SORT_STRING );
+	// A kitchen's choices name it as the rest of the site does, without the maker's number (D-230); its ids stay.
+	foreach ( $products as $pid => $product ) {
+		$products[ $pid ]['name'] = afoideli_public_product_name( $product, $collection, $lang );
+	}
 
 	// Every category and look the collection is filed under: its own, and each of its products'.
 	$cats  = '' !== $category ? array( $category => true ) : array();

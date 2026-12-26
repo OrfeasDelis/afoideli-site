@@ -143,8 +143,8 @@
       "width": 1200,
       "height": 899,
       "alt": {
-        "el": "Poetica 3: γωνιακή σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash και ματ λακαρισμένες πόρτες με εφέ περλέ Perlage",
-        "en": "Poetica 3: corner composition, Rice Ash wooden frame doors and Perlage pearl-effect matt lacquered doors"
+        "el": "Poetica: γωνιακή σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash και ματ λακαρισμένες πόρτες με εφέ περλέ Perlage",
+        "en": "Poetica: corner composition, Rice Ash wooden frame doors and Perlage pearl-effect matt lacquered doors"
       },
       "caption": {
         "el": "Γωνιακή σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash και ματ λακαρισμένες πόρτες με εφέ περλέ Perlage",
@@ -168,12 +168,12 @@
   ],
   "media": {
     "card": {
-      "src": "/media/scavolini/scavolini-poetica-3/0d1115b4-poetica-pag-34-35.webp",
-      "width": 1200,
-      "height": 899,
+      "src": "/media/scavolini/scavolini-poetica-3/room.webp",
+      "width": 2200,
+      "height": 1276,
       "alt": {
-        "el": "Poetica 3: γωνιακή σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash και ματ λακαρισμένες πόρτες με εφέ περλέ Perlage",
-        "en": "Poetica 3: corner composition, Rice Ash wooden frame doors and Perlage pearl-effect matt lacquered doors"
+        "el": "Poetica · Γωνιακή · Rice Ash · Perlage",
+        "en": "Poetica · Corner · Rice Ash · Perlage"
       },
       "rights": "cleared",
       "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
@@ -183,5 +183,33 @@
   "doors": [
     "rice-ash-scav-1028-anta-telaio-legno-sp-2-3-cm",
     "perlage-scav-328-anta-laccato-effetto-perlato-sp-2-2-cm"
-  ]
+  ],
+  "kitchen": {
+    "palette": [
+      "Rice Ash",
+      "Perlage"
+    ],
+    "points": {
+      "image": "/media/scavolini/scavolini-poetica-3/room.webp",
+      "at": [
+        {
+          "x": 46,
+          "y": 56,
+          "part": "worktop",
+          "materials": [
+            "Travertino Bianco"
+          ]
+        },
+        {
+          "x": 86,
+          "y": 50,
+          "part": "doors",
+          "materials": [
+            "Rice Ash",
+            "Perlage"
+          ]
+        }
+      ]
+    }
+  }
 }

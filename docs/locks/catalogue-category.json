@@ -2,7 +2,7 @@
   "id": "catalogue-category",
   "title": "Catalogue category page",
   "state": "locked",
-  "version": 14,
+  "version": 15,
   "lockedOn": "2026-12-22",
   "decision": "D-233",
   "specification": "docs/design/pages/CATALOGUE_CATEGORY.md",
@@ -140,6 +140,7 @@
         "formats[].codes",
         "keyFacts[].label",
         "keyFacts[].value",
+        "kitchen.palette",
         "mirror"
       ]
     }
@@ -147,7 +148,7 @@
   "pins": {
     "docs/locks/catalogue-category.md": "845bde59f35447ba5e06587b3d8028983ce376b5a40ef3f5cdc3017d08b0d1c2",
     "docs/design/pages/CATALOGUE_CATEGORY.md": "b3c756a6aff5785e8df4e3208ad924c7b14f75fa0ed268e05e764885ce43c453",
-    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "de1e7c7e67f8b4e6fd1ea923310f660da48ae09e653ced7bcaec7990e77607ef",
+    "web/wp-content/plugins/afoideli-core/inc/listing/families/catalogue-category.php": "f6e4600f3b14fd7855ff5dfdd0ec7160b0a11f7427dfd37b7b866b71ce4391f3",
     "web/wp-content/themes/afoideli/inc/catalogue-category.php": "4634ff41fc415ce3b070dea28d753e884b3257d24af235e5529e78621024518a",
     "web/wp-content/themes/afoideli/inc/catalogue-models.php": "dee66a67588e3198714b8107667740cb96cf2a18dbd39619cdb160bf673e90fc",
     "web/wp-content/themes/afoideli/inc/catalogue-mirrors.php": "9133c08de4309f3f2beed1e67977e9b9b63d1b2a8f2504480f8b15faedd515bc",
@@ -250,6 +251,12 @@
     },
     {
       "version": 14,
+      "date": "2026-12-26",
+      "decision": "D-230",
+      "note": "a kitchen's card carries its layout and finishes, never the maker's number"
+    },
+    {
+      "version": 15,
       "date": "2026-12-26",
       "decision": "D-233",
       "note": "Mirrors on the tiles' page: kinds, filters and two views from what the maker documents; one collection alone"

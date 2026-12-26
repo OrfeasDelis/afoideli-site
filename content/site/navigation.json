@@ -492,5 +492,69 @@
         }
       }
     }
+  },
+  "kitchens": {
+    "cover": [
+      {
+        "product": "scavolini-poetica-1",
+        "position": "42% 50%",
+        "portraitPosition": "25% 50%"
+      },
+      {
+        "product": "scavolini-poetica-2",
+        "position": "23% 50%"
+      },
+      {
+        "product": "scavolini-poetica-6"
+      },
+      {
+        "product": "scavolini-poetica-7"
+      }
+    ],
+    "layouts": {
+      "island": {
+        "product": "scavolini-poetica-6",
+        "note": {
+          "el": "Ποιος περνά πίσω σας όταν ανοίγετε το συρτάρι της νησίδας; Στην κάτοψη ελέγχουμε το πέρασμα με τα συρτάρια ανοιχτά.",
+          "en": "Who walks behind you when you open the island drawers? We check the passage on your plan with the drawers open."
+        }
+      },
+      "linear": {
+        "product": "scavolini-poetica-4",
+        "note": {
+          "el": "Με όλα τα στοιχεία στον ίδιο τοίχο, κοιτάμε πρώτα πόσος συνεχόμενος πάγκος μένει ανάμεσα στον νεροχύτη και τις εστίες.",
+          "en": "With everything along one wall, we first look at how much clear worktop remains between the sink and the hob."
+        }
+      },
+      "corner": {
+        "product": "scavolini-poetica-5",
+        "note": {
+          "el": "Στη γωνία δοκιμάζουμε στην κάτοψη πώς ανοίγουν δύο γειτονικές πόρτες. Μια μικρή μετατόπιση μπορεί να αλλάξει την πρόσβαση.",
+          "en": "At a corner, we trace the swing of the two adjoining doors. A small shift can make a difference to what you can reach."
+        }
+      },
+      "u": {
+        "product": "scavolini-poetica-7",
+        "note": {
+          "el": "Σχεδιάζουμε και το κάθισμα στην κάτοψη. Όταν κάποιος κάθεται στον πάγκο του πρωινού, πόσος χώρος μένει για να περάσετε;",
+          "en": "We draw the seat into the floor plan too. How much room is left to walk past when someone sits at the breakfast counter?"
+        }
+      }
+    },
+    "invitation": {
+      "label": {
+        "el": "Στην έκθεση",
+        "en": "In the showroom"
+      },
+      "title": {
+        "el": "Πού πίνετε τον πρώτο καφέ της ημέρας;",
+        "en": "Where do you have your morning coffee?"
+      },
+      "text": {
+        "el": "Στη νησίδα ή δίπλα στο παράθυρο; Φέρτε την κάτοψή σας. Θα δούμε μαζί πού χωράει ένα κάθισμα, πώς ανοίγουν τα ντουλάπια και πόσος πάγκος μένει ελεύθερος.",
+        "en": "At the island or by the window? Bring your floor plan. Together we’ll look at where to place a seat, how the cabinet doors open and how much worktop stays clear."
+      },
+      "product": "scavolini-poetica-5"
+    }
   }
 }

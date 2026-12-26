@@ -159,7 +159,7 @@
   }).observe(d.querySelector("main") || d.body, { subtree: true, childList: true, attributes: true, attributeOldValue: true, attributeFilter: ["hidden", "src"] });
 
   // photos. Photographs that fill their frame, below the first screen; a product cut out on its ground is left alone.
-  const PHOTOS = ".hv-family__img, .fx-store > img, .td-picture img, .ad-card--collection .ad-media img, .maker-tile img, .site-showroom .ad-media img, .po-frame img, .tr-panel img, .tr-extra-image img, .sh-setting img, .mb-card-picture img";
+  const PHOTOS = ".hv-family__img, .fx-store > img, .td-picture img, .ad-card--collection .ad-media img, .maker-tile img, .site-showroom .ad-media img, .k-card .k-photo img, .k-doors img, .tr-panel img, .tr-extra-image img, .sh-setting img, .mb-card-picture img";
   const waiting = new Map();
   function reveal(image) {
     image.loading = "eager";

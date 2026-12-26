@@ -795,7 +795,44 @@
       && !/^florim-.+-(?:step|l-shaped-element|skirting-board(?:-[69]-mm|-4-6x(?:60|80))?)$/u.test(slug)
       && !/^wow-design-.+-edge(?:-corner|-xl|-nakama|-hm-1-1x(?:15|25|30)cm)?$/u.test(slug);
   }
-  const savedItems = () => (store === null ? [] : store.getSnapshot().filter(productItem));
+  // A kitchen is kept by its stable id and shown by what tells it from its siblings, in the page's language: its model, its
+  // layout and its two finishes (D-230). What is stored stays as it was. Until the server's answer comes, and where it
+  // does not know the kitchen, a list kept before loses the maker's number alone.
+  const kitchens = new Map();
+  const kitchenAsked = new Set();
+  const kitchenSlug = (href) => /^\/(?:en\/)?(?:products\/([a-z0-9-]+)\/?|collections\/[a-z0-9-]+\/?#([a-z0-9-]+))$/u.exec(href || "")?.slice(1).find(Boolean) || "";
+  function shownItem(item) {
+    const slug = item.kind === undefined || item.kind === "model" ? kitchenSlug(item.href) : "";
+    if (slug === "") return item;
+    const fresh = kitchens.get(slug);
+    if (fresh !== undefined) {
+      return { ...item, name: fresh.name, brand: fresh.brand || item.brand, sel: fresh.sel || undefined, image: fresh.image || item.image, href: `${LANG === "en" ? "/en" : ""}/products/${slug}` };
+    }
+    const numbered = slug.startsWith("scavolini-poetica-") ? /^(Poetica) \d(?:\.\d)?(?: · (.+))?$/u.exec(item.name) : null;
+    return numbered === null ? item : { ...item, name: numbered[1], sel: item.sel || numbered[2] };
+  }
+  /** Asks the server, once for each, what the kitchens among some items are called now. */
+  function askKitchens(items) {
+    const ids = [...new Set(items.filter((item) => item.kind === undefined || item.kind === "model").map((item) => kitchenSlug(item.href)))]
+      .filter((slug) => slug !== "" && !kitchenAsked.has(slug)).slice(0, 24);
+    if (ids.length === 0 || typeof config.kitchens !== "string") return;
+    for (const id of ids) kitchenAsked.add(id);
+    const address = new URL(config.kitchens, w.location.href);
+    address.searchParams.set("lang", LANG);
+    address.searchParams.set("ids", ids.join(","));
+    w.fetch(address, { headers: { Accept: "application/json" } })
+      .then((answer) => (answer.ok ? answer.json() : {}))
+      .then((found) => {
+        for (const id of ids) if (typeof found[id]?.name === "string" && found[id].name !== "") kitchens.set(id, found[id]);
+        if (kitchens.size === 0) return;
+        renderSaved();
+        d.dispatchEvent(new CustomEvent("afd:shortlist-group"));
+      })
+      .catch(() => {});
+  }
+  /** An item's name where it is read aloud: with what tells it from another of the same name. */
+  const spokenName = (item) => (item.kind === "model" && item.sel ? `${item.name} · ${item.sel}` : item.name);
+  const savedItems = () => (store === null ? [] : store.getSnapshot().filter(productItem).map(shownItem));
   const savedRenderers = new Set();
   function renderSaved() {
     for (const render of savedRenderers) render(savedItems());
@@ -934,7 +971,7 @@
         if (label.textContent !== words) label.textContent = words;
       }
     } else {
-      setAttr(button, "aria-label", `${saved ? removeLabel() : addLabel()}: ${props.item.name}`);
+      setAttr(button, "aria-label", `${saved ? removeLabel() : addLabel()}: ${spokenName(props.item)}`);
     }
   }
 
@@ -973,7 +1010,7 @@
     const message = nowSaved
       ? saveWord("ds.addedToast", "Προστέθηκε στη λίστα επιλογών", "Added to your shortlist")
       : saveWord("ds.removedToast", "Αφαιρέθηκε από τη λίστα επιλογών", "Removed from your shortlist");
-    const feedback = button.parentElement?.classList.contains("mobile-actions") ? message : `${message}: ${props.item.name}`;
+    const feedback = button.parentElement?.classList.contains("mobile-actions") ? message : `${message}: ${spokenName(props.item)}`;
     toast(feedback, nowSaved ? button : null);
   });
 
@@ -1457,7 +1494,7 @@
           "aria-label": listText("Αλλαγή επιλογής", "Edit selection") + " · " + item.name }, listText("Αλλαγή", "Edit")));
       }
       if (organising) {
-        const select = h("select", { "data-entry": item.id, "aria-label": listText("Μετακίνηση", "Move") + " · " + item.name },
+        const select = h("select", { "data-entry": item.id, "aria-label": listText("Μετακίνηση", "Move") + " · " + spokenName(item) },
           h("option", { value: "" }, ungrouped), rooms.map(room => h("option", { value: room }, room)), h("option", {}, newGroup));
         select.value = groupOf(item);
         select.addEventListener("change", () => {
@@ -1466,7 +1503,7 @@
         });
         info.append(select);
       }
-      const remove = h("button", { type: "button", class: "ad-iconbtn", "aria-label": removeLabel() + " · " + item.name,
+      const remove = h("button", { type: "button", class: "ad-iconbtn", "aria-label": removeLabel() + " · " + spokenName(item),
         "aria-description": item.sel }, icon("close"));
       remove.addEventListener("click", () => {
         const index = Array.from(body.querySelectorAll(".ad-iconbtn")).indexOf(remove);
@@ -1480,7 +1517,8 @@
 
     function render(personal) {
       if (!control.open) return;
-      const items = shared || personal;
+      const items = shared ? shared.map(shownItem) : personal;
+      askKitchens(items);
       hideOutput();
       tools.hidden = Boolean(shared) || !items.length;
       foot.hidden = Boolean(shared) || !items.length;
@@ -1690,7 +1728,13 @@
     searchPicks,
     navigate,
   });
-  AFD.saved = Object.freeze({ store, toggle: saveToggle, items: savedItems, groupOf });
+  /** The list for another file: its kitchens are asked for, and `afd:shortlist-group` says when their names came. */
+  const itemsForOthers = () => {
+    const items = savedItems();
+    askKitchens(items);
+    return items;
+  };
+  AFD.saved = Object.freeze({ store, toggle: saveToggle, items: itemsForOthers, groupOf });
 
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", start, { once: true });
   else start();

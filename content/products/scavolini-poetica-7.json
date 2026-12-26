@@ -162,8 +162,8 @@
       "width": 1200,
       "height": 710,
       "alt": {
-        "el": "Poetica 7: σύνθεση σχήματος Π, πόρτες PET microdecor Pearl Gold, ματ λακαρισμένες πόρτες Matera Grey και ξύλινες πόρτες με πλαίσιο Pecan Ash",
-        "en": "Poetica 7: u-shaped composition, Pearl Gold microdecor PET doors, Matera Grey matt lacquered doors and Pecan Ash wooden frame doors"
+        "el": "Poetica: σύνθεση σχήματος Π, πόρτες PET microdecor Pearl Gold, ματ λακαρισμένες πόρτες Matera Grey και ξύλινες πόρτες με πλαίσιο Pecan Ash",
+        "en": "Poetica: u-shaped composition, Pearl Gold microdecor PET doors, Matera Grey matt lacquered doors and Pecan Ash wooden frame doors"
       },
       "caption": {
         "el": "Σύνθεση σχήματος Π, πόρτες PET microdecor Pearl Gold, ματ λακαρισμένες πόρτες Matera Grey και ξύλινες πόρτες με πλαίσιο Pecan Ash",
@@ -192,12 +192,12 @@
   ],
   "media": {
     "card": {
-      "src": "/media/scavolini/scavolini-poetica-7/9c185b5d-poetica-pag-82-83.webp",
-      "width": 1200,
-      "height": 710,
+      "src": "/media/scavolini/scavolini-poetica-7/room.webp",
+      "width": 2200,
+      "height": 1275,
       "alt": {
-        "el": "Poetica 7: σύνθεση σχήματος Π, πόρτες PET microdecor Pearl Gold, ματ λακαρισμένες πόρτες Matera Grey και ξύλινες πόρτες με πλαίσιο Pecan Ash",
-        "en": "Poetica 7: u-shaped composition, Pearl Gold microdecor PET doors, Matera Grey matt lacquered doors and Pecan Ash wooden frame doors"
+        "el": "Poetica · Σε σχήμα Π · Pecan Ash · Pearl Gold",
+        "en": "Poetica · U-shaped · Pecan Ash · Pearl Gold"
       },
       "rights": "cleared",
       "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
@@ -208,5 +208,32 @@
     "pearl-gold-scav-1033-anta-pet-microdecor-sp-2-2-cm",
     "matera-grey-scav-899-anta-laccato-sp-2-2-cm",
     "pecan-ash-scav-1029-anta-telaio-legno-sp-2-3-cm"
-  ]
+  ],
+  "kitchen": {
+    "palette": [
+      "Pecan Ash",
+      "Pearl Gold"
+    ],
+    "points": {
+      "image": "/media/scavolini/scavolini-poetica-7/room.webp",
+      "at": [
+        {
+          "x": 35,
+          "y": 37,
+          "part": "door",
+          "materials": [
+            "Pecan Ash"
+          ]
+        },
+        {
+          "x": 70,
+          "y": 61,
+          "part": "breakfast",
+          "materials": [
+            "Pecan Ash"
+          ]
+        }
+      ]
+    }
+  }
 }

@@ -2772,6 +2772,438 @@
         "type": "string",
         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
       }
+    },
+    "kitchen": {
+      "type": "object",
+      "properties": {
+        "palette": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "points": {
+          "type": "object",
+          "properties": {
+            "image": {
+              "type": "string",
+              "format": "starts_with",
+              "pattern": "^\\/media\\/.*"
+            },
+            "at": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "part": {
+                    "type": "string",
+                    "enum": [
+                      "door",
+                      "doors",
+                      "worktop",
+                      "breakfast"
+                    ]
+                  },
+                  "materials": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "door": {
+                              "type": "string",
+                              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                            }
+                          },
+                          "required": [
+                            "door"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "part",
+                  "materials"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "image",
+            "at"
+          ],
+          "additionalProperties": false
+        },
+        "portrait": {
+          "type": "object",
+          "properties": {
+            "src": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\/(?!\\/)[^\\s?#\\\\]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "alt": {
+              "type": "object",
+              "properties": {
+                "el": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "el",
+                "en"
+              ],
+              "additionalProperties": false
+            },
+            "caption": {
+              "type": "object",
+              "properties": {
+                "el": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "el",
+                "en"
+              ],
+              "additionalProperties": false
+            },
+            "position": {
+              "type": "string",
+              "pattern": "^[a-z0-9.%\\s-]+$"
+            },
+            "rights": {
+              "type": "string",
+              "enum": [
+                "cleared",
+                "review",
+                "none"
+              ]
+            },
+            "rightsSource": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "credit": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "shown": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "product": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "size": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "ref": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "brand",
+                          "collection",
+                          "product",
+                          "showroom",
+                          "story"
+                        ]
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "product",
+                  "size"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "pdfPage": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "view": {
+              "type": "string",
+              "enum": [
+                "product",
+                "detail"
+              ]
+            }
+          },
+          "required": [
+            "src",
+            "width",
+            "height",
+            "alt",
+            "rights"
+          ],
+          "additionalProperties": false
+        },
+        "detail": {
+          "type": "object",
+          "properties": {
+            "src": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\/(?!\\/)[^\\s?#\\\\]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "alt": {
+              "type": "object",
+              "properties": {
+                "el": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "el",
+                "en"
+              ],
+              "additionalProperties": false
+            },
+            "caption": {
+              "type": "object",
+              "properties": {
+                "el": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "el",
+                "en"
+              ],
+              "additionalProperties": false
+            },
+            "position": {
+              "type": "string",
+              "pattern": "^[a-z0-9.%\\s-]+$"
+            },
+            "rights": {
+              "type": "string",
+              "enum": [
+                "cleared",
+                "review",
+                "none"
+              ]
+            },
+            "rightsSource": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "credit": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "shown": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "product": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "size": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "ref": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "brand",
+                          "collection",
+                          "product",
+                          "showroom",
+                          "story"
+                        ]
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "product",
+                  "size"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "pdfPage": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "view": {
+              "type": "string",
+              "enum": [
+                "product",
+                "detail"
+              ]
+            }
+          },
+          "required": [
+            "src",
+            "width",
+            "height",
+            "alt",
+            "rights"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "palette"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

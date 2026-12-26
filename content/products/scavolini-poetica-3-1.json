@@ -143,8 +143,8 @@
       "width": 1200,
       "height": 650,
       "alt": {
-        "el": "Poetica 3.1: γωνιακή σύνθεση, πόρτες από διακοσμητική μελαμίνη Dust και ματ λακαρισμένες πόρτες με εφέ περλέ Perlage",
-        "en": "Poetica 3.1: corner composition, Dust decorative melamine and Perlage pearl-effect matt lacquered doors"
+        "el": "Poetica: γωνιακή σύνθεση, πόρτες από διακοσμητική μελαμίνη Dust και ματ λακαρισμένες πόρτες με εφέ περλέ Perlage",
+        "en": "Poetica: corner composition, Dust decorative melamine and Perlage pearl-effect matt lacquered doors"
       },
       "caption": {
         "el": "Γωνιακή σύνθεση, πόρτες από διακοσμητική μελαμίνη Dust και ματ λακαρισμένες πόρτες με εφέ περλέ Perlage",
@@ -168,12 +168,12 @@
   ],
   "media": {
     "card": {
-      "src": "/media/scavolini/scavolini-poetica-3-1/eaa4883c-poetica-pag-42-43.webp",
-      "width": 1200,
-      "height": 650,
+      "src": "/media/scavolini/scavolini-poetica-3-1/room.webp",
+      "width": 2200,
+      "height": 1276,
       "alt": {
-        "el": "Poetica 3.1: γωνιακή σύνθεση, πόρτες από διακοσμητική μελαμίνη Dust και ματ λακαρισμένες πόρτες με εφέ περλέ Perlage",
-        "en": "Poetica 3.1: corner composition, Dust decorative melamine and Perlage pearl-effect matt lacquered doors"
+        "el": "Poetica · Γωνιακή · Dust · Pietra Avorio Abitum",
+        "en": "Poetica · Corner · Dust · Pietra Avorio Abitum"
       },
       "rights": "cleared",
       "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
@@ -183,5 +183,33 @@
   "doors": [
     "dust-scav-873-anta-decorativo-sp-2-2-cm",
     "perlage-scav-328-anta-laccato-effetto-perlato-sp-2-2-cm"
-  ]
+  ],
+  "kitchen": {
+    "palette": [
+      "Dust",
+      "Pietra Avorio Abitum"
+    ],
+    "points": {
+      "image": "/media/scavolini/scavolini-poetica-3-1/room.webp",
+      "at": [
+        {
+          "x": 43,
+          "y": 57,
+          "part": "worktop",
+          "materials": [
+            "Pietra Avorio Abitum"
+          ]
+        },
+        {
+          "x": 77,
+          "y": 51,
+          "part": "doors",
+          "materials": [
+            "Dust",
+            "Perlage"
+          ]
+        }
+      ]
+    }
+  }
 }

@@ -292,7 +292,9 @@ function afoideli_parse_request( $parse, $wp, $extra = '' ) {
 			return false;
 		}
 	}
-	if ( $safe_method ) {
+	// The frozen pack sends a kitchen's address to its place on the model's page. A kitchen a record now draws has a page of
+	// its own, which says so (`native`, inc/kitchen-product.php, D-232); every other redirect of the pack holds.
+	if ( $safe_method && empty( $family['native'] ) ) {
 		$redirects = afoideli_redirects();
 		if ( isset( $redirects[ $request['site_path'] ] ) ) {
 			afoideli_route_state( array( 'redirect' => afoideli_redirect_address( $redirects[ $request['site_path'] ], $request['query'] ) ) );

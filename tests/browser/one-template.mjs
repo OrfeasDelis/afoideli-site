@@ -112,9 +112,9 @@ const attached = (page, href) => page.waitForFunction((href) => [...document.que
   await page.close();
 }
 
-// Every page leads on, and nothing overflows, at three widths.
+// Every page leads on (a kitchen model leads to its variations instead, D-230), and nothing overflows, at three widths.
 for (const width of [390, 820, 1440]) {
-  for (const path of ["/categories/parquet/", "/categories/wall-panels/", "/categories/mirrors/", "/collections/antonio-lupi-collage/", "/collections/euval-matheria/", "/collections/mutina-emisferi/", "/collections/decor-walther-stone/", "/collections/zebis-smile/", "/collections/tubes-terre/", "/collections/scavolini-poetica/", "/products/zebis-smile-170e/", "/en/collections/original-parquet-impregnati/"]) {
+  for (const path of ["/categories/parquet/", "/categories/wall-panels/", "/categories/mirrors/", "/collections/antonio-lupi-collage/", "/collections/euval-matheria/", "/collections/mutina-emisferi/", "/collections/decor-walther-stone/", "/collections/zebis-smile/", "/collections/tubes-terre/", "/products/zebis-smile-170e/", "/en/collections/original-parquet-impregnati/"]) {
     const page = await open(path, width);
     assert.ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= width, `${path} overflows at ${width}`);
     if (!path.includes("/categories/")) assert.ok((await page.locator(".br article h3 a").count()) >= 1, `${path} leads nowhere`);

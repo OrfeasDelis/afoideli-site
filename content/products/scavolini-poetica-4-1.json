@@ -143,8 +143,8 @@
       "width": 1200,
       "height": 800,
       "alt": {
-        "el": "Poetica 4.1: γραμμική σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash και Pecan Ash",
-        "en": "Poetica 4.1: linear composition, Rice Ash and Pecan Ash wooden frame doors"
+        "el": "Poetica: γραμμική σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash και Pecan Ash",
+        "en": "Poetica: linear composition, Rice Ash and Pecan Ash wooden frame doors"
       },
       "caption": {
         "el": "Γραμμική σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash και Pecan Ash",
@@ -168,12 +168,12 @@
   ],
   "media": {
     "card": {
-      "src": "/media/scavolini/scavolini-poetica-4-1/bc2e7931-poetica-pag-56-57.webp",
-      "width": 1200,
-      "height": 800,
+      "src": "/media/scavolini/scavolini-poetica-4-1/room.webp",
+      "width": 2200,
+      "height": 1275,
       "alt": {
-        "el": "Poetica 4.1: γραμμική σύνθεση, ξύλινες πόρτες με πλαίσιο Rice Ash και Pecan Ash",
-        "en": "Poetica 4.1: linear composition, Rice Ash and Pecan Ash wooden frame doors"
+        "el": "Poetica · Γραμμική · Rice Ash · Pecan Ash",
+        "en": "Poetica · Linear · Rice Ash · Pecan Ash"
       },
       "rights": "cleared",
       "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
@@ -183,5 +183,40 @@
   "doors": [
     "rice-ash-scav-1028-anta-telaio-legno-sp-2-3-cm",
     "pecan-ash-scav-1029-anta-telaio-legno-sp-2-3-cm"
-  ]
+  ],
+  "kitchen": {
+    "palette": [
+      "Rice Ash",
+      "Pecan Ash"
+    ],
+    "points": {
+      "image": "/media/scavolini/scavolini-poetica-4-1/room.webp",
+      "at": [
+        {
+          "x": 44,
+          "y": 40,
+          "part": "door",
+          "materials": [
+            "Pecan Ash"
+          ]
+        },
+        {
+          "x": 37,
+          "y": 61,
+          "part": "worktop",
+          "materials": [
+            "Street Beige"
+          ]
+        },
+        {
+          "x": 70,
+          "y": 74,
+          "part": "door",
+          "materials": [
+            "Rice Ash"
+          ]
+        }
+      ]
+    }
+  }
 }
