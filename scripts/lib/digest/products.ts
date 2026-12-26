@@ -576,6 +576,7 @@ function mapProduct(
     type,
     ...(uses === undefined ? {} : { use: [...uses] }),
     ...classificationOf(ctx, product, item),
+    ...(item.item?.mirror === undefined ? {} : { mirror: item.item.mirror }),
     summary: summary.value,
     ...(parts === undefined ? {} : { finishParts: parts }),
     formats: [],

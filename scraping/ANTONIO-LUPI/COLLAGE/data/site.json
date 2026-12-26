@@ -2,6 +2,13 @@
   "slug": "antonio-lupi-collage",
   "category": "mirrors",
   "sub": null,
+  "mirror": {
+    "decorative": true,
+    "frame": [
+      "metal"
+    ],
+    "source": "Antonio Lupi, Collage technical data sheet: both builds have an aluminium frame; Collage page: mirrors that carry a printed image, architectural collages by Luca Galofaro"
+  },
   "copy": {
     "summary": {
       "el": "Καθρέπτες από στρώσεις κρυστάλλου με τυπωμένα αρχιτεκτονικά κολάζ του Luca Galofaro, σε πλαίσιο αλουμινίου.",
@@ -37,7 +44,8 @@
         "el": "Δύο καθρέπτες Collage με τυπωμένα κολάζ από κλασικά κεφάλια σε σκούρο τοίχο, πάνω από δύο επιδαπέδιους νιπτήρες με νευρώσεις",
         "en": "Two Collage mirrors with printed collages of classical heads on a dark wall, above two ribbed freestanding washbasins"
       },
-      "caption": "none"
+      "caption": "none",
+      "position": "50% 19%"
     }
   },
   "downloads": [

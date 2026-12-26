@@ -88,6 +88,18 @@ function checkAlsoIn(content: ContentSet, categories: Categories | null): Proble
   );
 }
 
+/** What a mirror's maker documents (D-229) is stated of mirrors alone: a vanity that includes one is not a mirror. */
+function checkMirrors(content: ContentSet, index: ContentIndex): Problem[] {
+  const wrong = (file: string) => problem(file, ["mirror"], "rule-2", 'only a record of the category "mirrors" states a mirror\'s facts');
+  return [
+    ...content.entities.collection.flatMap(({ file, data }) => (data.mirror === undefined || data.category === "mirrors" || data.alsoIn?.includes("mirrors") ? [] : [wrong(file)])),
+    ...content.entities.product.flatMap(({ file, data }) => {
+      const category = data.category ?? (data.collection === null ? null : index.entities.collection.get(data.collection)?.category);
+      return data.mirror === undefined || category === "mirrors" ? [] : [wrong(file)];
+    }),
+  ];
+}
+
 interface Categorized {
   readonly category?: string | null;
   readonly sub?: string | null;
@@ -148,6 +160,7 @@ export function checkReferences(content: ContentSet, entries: readonly RecordEnt
     ...content.entities.collection.flatMap(({ file, data }) => checkCategory(file, data, categories)),
     ...content.entities.product.flatMap(({ file, data }) => checkCategory(file, data, categories)),
     ...checkAlsoIn(content, categories),
+    ...checkMirrors(content, index),
     ...checkProductSubs(content, index, categories),
     ...checkProductDoors(content, index),
   ];

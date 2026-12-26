@@ -83,6 +83,7 @@
         "el": "Δύο καθρέπτες Collage με τυπωμένα κολάζ από κλασικά κεφάλια σε σκούρο τοίχο, πάνω από δύο επιδαπέδιους νιπτήρες με νευρώσεις",
         "en": "Two Collage mirrors with printed collages of classical heads on a dark wall, above two ribbed freestanding washbasins"
       },
+      "position": "50% 19%",
       "rights": "cleared",
       "rightsSource": "The owner's statement of 2026-11-20 (round 17 review, D-02 and I-01): every maker has given permission to publish its photographs and logos."
     }
@@ -651,6 +652,13 @@
         ]
       }
     ]
+  },
+  "mirror": {
+    "decorative": true,
+    "frame": [
+      "metal"
+    ],
+    "source": "Antonio Lupi, Collage technical data sheet: both builds have an aluminium frame; Collage page: mirrors that carry a printed image, architectural collages by Luca Galofaro"
   },
   "downloads": [
     {

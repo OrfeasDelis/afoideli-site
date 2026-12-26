@@ -7,7 +7,7 @@
 import { z } from "zod";
 import { APPLICATIONS, DOWNLOAD_SLOTS, ENQUIRY_TYPES, FORMAT_GROUPS, IMAGE_MODES, MOUNTINGS, PHOTO_VIEWS, PRODUCT_USES, SANITARY_KINDS, SLUG_PATTERN, STATUSES, TILE_SHAPES } from "../../../lib/content/constants.ts";
 import { HttpUrl, NonEmpty, PublicPath } from "../../../lib/content/schemas/shared.ts";
-import { ProductPreview } from "../../../lib/content/schemas/records.ts";
+import { MirrorFacts, ProductPreview } from "../../../lib/content/schemas/records.ts";
 
 export class DigestError extends Error {
   constructor(message: string) {
@@ -404,6 +404,8 @@ const ProductItem = z.strictObject({
       proof: NonEmpty,
     })
     .optional(),
+  /** Mirrors alone (D-229): the evidence for its kind and its filters, as the record keeps it, with its source. */
+  mirror: MirrorFacts.optional(),
   /**
    * Its «Try finishes» preview (D-111): Afoi Deli's tracing of its parts on one front view it shows, named by file, the
    * record's `preview` otherwise as it is. Editorial: no maker supplies an outline.
@@ -460,6 +462,8 @@ export const SiteSidecarSchema = z.strictObject({
   sub: z.string().nullable().default(null),
   /** The other categories that list it too, by Afoi Deli's decision (D-228): ids of taxonomy/categories.json. */
   alsoIn: z.array(NonEmpty).min(1).optional(),
+  /** Mirrors alone (D-229): what holds of every mirror of the collection, as the record keeps it. */
+  mirror: MirrorFacts.optional(),
   /** Its place among the collections of its category and its maker, by Afoi Deli's decision (D-224); left out, its name decides. */
   order: z.number().int().positive().optional(),
   /** The colours its card shows in a strip, left to right, by their printed names (D-224; range.ts, coverColours). */

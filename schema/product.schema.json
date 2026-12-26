@@ -214,6 +214,172 @@
         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
       }
     },
+    "mirror": {
+      "type": "object",
+      "properties": {
+        "storage": {
+          "type": "string",
+          "enum": [
+            "cabinet",
+            "shelf"
+          ]
+        },
+        "decorative": {
+          "type": "boolean",
+          "const": true
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "round",
+            "oval",
+            "rectangle"
+          ]
+        },
+        "mounting": {
+          "type": "string",
+          "enum": [
+            "wall",
+            "ceiling"
+          ]
+        },
+        "lighting": {
+          "type": "string",
+          "enum": [
+            "led",
+            "unlit"
+          ]
+        },
+        "frame": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "metal",
+              "glass",
+              "wood",
+              "ceramic"
+            ]
+          }
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "of": {
+              "type": "string",
+              "enum": [
+                "width",
+                "diameter"
+              ]
+            },
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "mm",
+                "cm"
+              ]
+            }
+          },
+          "required": [
+            "of",
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "versions": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "shape": {
+                "type": "string",
+                "enum": [
+                  "round",
+                  "oval",
+                  "rectangle"
+                ]
+              },
+              "mounting": {
+                "type": "string",
+                "enum": [
+                  "wall",
+                  "ceiling"
+                ]
+              },
+              "lighting": {
+                "type": "string",
+                "enum": [
+                  "led",
+                  "unlit"
+                ]
+              },
+              "frame": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "metal",
+                    "glass",
+                    "wood",
+                    "ceramic"
+                  ]
+                }
+              },
+              "size": {
+                "type": "object",
+                "properties": {
+                  "of": {
+                    "type": "string",
+                    "enum": [
+                      "width",
+                      "diameter"
+                    ]
+                  },
+                  "value": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "unit": {
+                    "type": "string",
+                    "enum": [
+                      "mm",
+                      "cm"
+                    ]
+                  }
+                },
+                "required": [
+                  "of",
+                  "value",
+                  "unit"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "source": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false
+    },
     "features": {
       "type": "array",
       "items": {
