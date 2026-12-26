@@ -1,10 +1,10 @@
 {
   "id": "kitchen-product",
   "title": "Kitchen variation page",
-  "state": "draft",
-  "version": 0,
-  "lockedOn": null,
-  "decision": null,
+  "state": "locked",
+  "version": 1,
+  "lockedOn": "2026-12-26",
+  "decision": "D-234",
   "specification": "docs/design/pages/KITCHEN_PRODUCT.md",
   "records": {
     "type": "product",
@@ -79,6 +79,20 @@
       "tests/content/kitchen-doors.test.ts"
     ]
   },
-  "pins": {},
-  "history": []
+  "pins": {
+    "docs/locks/kitchen-product.md": "34785f5c8875e4b1f2ba8ad00db4f7f44317c54537545ef4ac858d853bcb5a92",
+    "docs/design/pages/KITCHEN_PRODUCT.md": "5c298cd9f88e21669d0b78400244763c803df7627ca2b22b7c5cbda2be2e98ac",
+    "web/wp-content/themes/afoideli/inc/kitchen-product.php": "369d9b6914d765ec5a0950aa2216c16c470a00b4808f4fbafab2555da960dffb",
+    "web/wp-content/themes/afoideli/views/kitchen-product.php": "63539dbff0de8570de5c958225cc0502cb63703bb97d270765202e3fceedb328",
+    "web/wp-content/themes/afoideli/assets/css/kitchen-product.css": "7e86d161bad9f6cc7e4faf7cf31a7cfe5a9a4c28b21c8483285a13a2b0488f3f",
+    "web/wp-content/themes/afoideli/assets/js/kitchen-product.js": "443777a06074e2ecbe2221f9abb2f7701dfca65265e08d1a0bc7b7f79ab9a49f"
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-26",
+      "decision": "D-234",
+      "note": "first lock"
+    }
+  ]
 }

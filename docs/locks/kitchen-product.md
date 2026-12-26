@@ -2,7 +2,6 @@
 
 The page of each kitchen of a model: its whole photograph with the points where a material can be looked at closely, its
 layout and two finishes, the model's selected materials and another variation. Designed on Scavolini Poetica (#159, D-232).
-**A draft** until the owner merges its build.
 
 | Item | Entry |
 | --- | --- |
@@ -10,7 +9,7 @@ layout and two finishes, the model's selected materials and another variation. D
 | Records | Product records with `category: kitchens`, or whose collection has it (nine on 26 December 2026, all `status: review`) |
 | Pilot | `scavolini-poetica-3-1` and `scavolini-poetica-1` |
 | Specification | `docs/design/pages/KITCHEN_PRODUCT.md` |
-| Approved | Design: pull request #159, merged by the owner at 1076dcb; his brief of 26 December 2026: "Whatever we design here is final." Build: waiting for his merge |
+| Approved | Design: pull request #159, merged by the owner at 1076dcb; his brief of 26 December 2026: "Whatever we design here is final." Build: pull request #164, merged by him the same day at 16:03 Athens time, merge commit `b732c8d`; his word after it, "All merged" (D-234) |
 
 ## 1. What to collect
 

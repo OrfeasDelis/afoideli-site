@@ -9,6 +9,13 @@ A decision is changed by a new entry that names the one it replaces. Old entries
 The decisions of the earlier Next.js build are in the `afoideli-web` repository (`docs/DECISIONS.md`). Those that
 still bind were carried into `docs/rules/standing-decisions.md`.
 
+## D-234 · 2026-12-26 · The kitchen variation's page is approved and locked
+
+**Decided by the owner.** He merged the build of the kitchens, #162, #163 and #164, on 26 December 2026 at 16:03 Athens time (#164 as `b732c8d`), and wrote: "All merged, do all else".
+
+1. `kitchen-product` is locked as built (D-232).
+2. #163 and #164 were merged into the branches they stood on, not into `main`, which held the first alone. One pull request brings both to `main` unchanged, with this lock. D-233 is the number of the mirrors' build (#165).
+
 ## D-232 · 2026-12-26 · A page for each kitchen variation
 
 **Decided by the owner**, by merging the design of #159 at 1076dcb and in his build brief of 26 December 2026: "Whatever we design here is final." "Escape with focus restoration." "Show role and material only." Merging the pull request approves the build; its lock follows in a pull request of its own.

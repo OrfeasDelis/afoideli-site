@@ -12,7 +12,7 @@ levels (D-232). What a kitchen may be called, and what the three pages share, is
 | Primary action | «Ζητήστε ραντεβού» |
 | Pilot | `scavolini-poetica-3-1` (Greek), `scavolini-poetica-1` (English) |
 | Design status | Approved: `docs/design/proposals/catalogue-category/kitchens/poetica-3-1.html`, `poetica-1-en.html` (#159) |
-| Implementation status | Built (D-232); the lock is a draft until it is merged |
+| Implementation status | Built (D-232) and locked (D-234) |
 
 ## Layout and information
 

@@ -3,7 +3,7 @@
 Where things stand now: the latest session's paragraph, then the sections. The details are in `docs/state/`, one file to
 a subject (D-210). What came before is in [`docs/state/history.md`](state/history.md), newest first and unchanged (D-114).
 
-Updated 2026-12-26, Athens time, on the branch `kitchens-3-variation`: **the kitchens' three pages are built from the design of #159**, from the owner's brief of the same day, in three pull requests that stand on one another: the model's page and what the three share (D-230), the Kitchens page (D-231), a page for each of Poetica's nine variations (D-232). A kitchen is called by its model everywhere; the maker's number stays in the records, the ids and the addresses. Tested on MariaDB and SQLite sites, 638 other pages against `main` (before #160), in Chromium at 320 to 1920 px with captured mail; not on a real phone, Safari, Firefox, with a screen reader, nor with Polylang Pro. **Waiting on the owner:** the three merges in that order; then the sixteen new pictures, which the store lacks: copy them into `public/media` and `public/media-widths` and run `upload-images.bat`; deploying is his. **Next for kitchens:** the first pin of `kitchen-product` in a small pull request; then take the picture bridge out of `blueprint.json` and `tests/preview/`. #160 (accessories) was merged first and is in these three.
+Updated 2026-12-26, Athens time, on the branch `kitchens-to-main`: **the kitchens' three pages are built from the design of #159**, from the owner's brief of the same day, in three pull requests that stand on one another: the model's page and what the three share (D-230), the Kitchens page (D-231), a page for each of Poetica's nine variations (D-232). A kitchen is called by its model everywhere; the maker's number stays in the records, the ids and the addresses. Tested on MariaDB and SQLite sites, 638 other pages against `main` (before #160), in Chromium at 320 to 1920 px with captured mail; not on a real phone, Safari, Firefox, with a screen reader, nor with Polylang Pro. He merged the three on the same day; #163 and #164 went into the branches they stood on and not into `main`, so the pull request of `kitchens-to-main` carries them there, with the first pin of `kitchen-product` (D-234). **Waiting on the owner:** that merge; the upload of the sixteen new pictures, which lie in his `public/media` since 26 December, by `upload-images.bat`; deploying. **Next for kitchens:** once the store holds the pictures, take the picture bridge out of `blueprint.json` and `tests/preview/`. #160 (accessories) was merged first and is in these three.
 
 ## Phase
 
@@ -35,7 +35,7 @@ on (D-210).
 
 ## In progress
 
-`kitchen-product` is a draft until its build is merged (D-232); no other lock is. What is being built is in the open pull requests on GitHub, not here: look at them first.
+No lock is a draft. What is being built is in the open pull requests on GitHub, not here: look at them first.
 
 - **v2 is on `main`** (#97). Work starts from `main`; `release/v2` is finished. Its rollback is in `docs/v1-archive.md`.
 - **Redesigned in v2 and locked:** the frame, home, brand pages, Moodboards, tap collection (D-184), tiles category (D-186),
