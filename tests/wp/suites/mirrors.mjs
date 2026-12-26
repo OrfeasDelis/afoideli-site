@@ -80,7 +80,7 @@ export default async function mirrors({ ROOT, check, read, write, get, wp, impor
     const page = main(html);
     check(`${path}: opens on the collections, 24 of ${made + 1}, one h1`, !NOISE.test(html) && count(html, /<h1\b/g) === 1 && cards(html).length === 24 && /tile-category\.js/.test(html) && !/type="checkbox"/.test(page));
     const line = [...page.matchAll(/data-look="([^"]+)"/g)].map((match) => match[1]);
-    const menu = [...plain(html).matchAll(/categories\/mirrors\/\?line=([a-z]+)&view=products#browse">([^<]+)</g)].map((match) => [match[1], match[2]]);
+    const menu = [...plain(html).matchAll(/categories\/mirrors\/\?line=([a-z]+)&view=products#browse"[^>]*>([^<]+)</g)].map((match) => [match[1], match[2]]);
     check(`${path}: the line and the menu say the five kinds, in one order`, line.join() === "all,wall,ceiling,cabinet,shelf,decorative" && [...new Map(menu)].slice(0, 5).map(([key]) => key).join() === "wall,ceiling,cabinet,shelf,decorative", JSON.stringify(menu));
     check(`${path}: each maker by its profile, and nothing to save on a card`, Object.keys(MAKERS).every((id) => page.includes(`${root}/brands/${id}/"`)) && !/tc-save|data-save|SaveToggle/.test(page));
     within(path, html);
@@ -104,6 +104,7 @@ export default async function mirrors({ ROOT, check, read, write, get, wp, impor
     const kinds = {};
     for (const kind of ["ceiling", "cabinet", "shelf", "decorative"]) kinds[kind] = names(await ask(`line=${kind}&view=products`));
     check(`${path}: each kind holds its own`, kinds.ceiling === "drop-drop-m" && kinds.cabinet === "duo-duo-box-m" && kinds.shelf === "ledge-ledge-m" && kinds.decorative === "antonio-lupi-collage,print", JSON.stringify(kinds));
+    check(`${path}: the kind shown is marked on the line and in the menu`, count(await ask("line=cabinet&view=products"), /line=cabinet[^>]*aria-current="page"/g) === 2);
     const mounted = cards(await ask("mount=wall&set=zz-mirror-duo"));
     check(`${path}: what goes on the wall includes the cabinet`, mounted.length === 2);
     check(`${path}: a selection opens on the models, and the collections stay a link away`, names(await ask("shape=oval")) === "duo-duo-plain-m" && names(await ask("shape=oval&view=collections")) === "duo");
@@ -123,7 +124,7 @@ export default async function mirrors({ ROOT, check, read, write, get, wp, impor
     check(`${path}: the open filters count models under the other choices`, held["shape=round"] === "2!" && held["shape=oval"] === "1" && held["light=led"] === "2" && held["frame=metal"] === "0-" && held["set=zz-mirror-split"] === "1" && held["maker=zz-mirror-beta"] === "0-" && !("set=zz-mirror-drop" in held), JSON.stringify(held).slice(0, 700));
     check(`${path}: a group that cannot narrow is left out`, !Object.keys(held).some((key) => key.startsWith("mount=")));
     check(`${path}: a half centimetre opens the words of its group`, main(await ask("choose=filters")).includes(root === "" ? "Πάνω από 50 έως 70 cm" : "Over 50 to 70 cm") && main(await ask("choose=filters")).includes("71–90 cm"));
-    check(`${path}: the form keeps the kind and opens the models`, /<input name="line" value="wall"/.test(open) && /<input type="hidden" name="view" value="products">/.test(open));
+    check(`${path}: the form keeps the kind and opens the models`, /<input type="hidden" name="line" value="wall">/.test(open) && /<input type="hidden" name="view" value="products">/.test(open));
     within(`${path}?choose=filters`, open);
     const none = await ask("light=led&width=wide");
     check(`${path}: nothing found says so, with a way out`, /class="td-empty"/.test(none) && /class="tl-clear"/.test(none));
@@ -142,7 +143,7 @@ export default async function mirrors({ ROOT, check, read, write, get, wp, impor
 
   // The other categories of the family have none of it.
   const accessories = (await get("/categories/accessories/")).html;
-  check("no other category shows a mirror or its filters", !/zz-mirror|tl-filter/.test(main(accessories)) && !/zz-mirror/.test(main((await get("/categories/furniture/")).html)));
+  check("no other category shows a mirror or its filters", !/zz-mirror|name="(?:shape|mount|light|frame|width)"/.test(main((await get("/categories/accessories/?choose=filters")).html)) && !/zz-mirror/.test(main(accessories)) && !/zz-mirror/.test(main((await get("/categories/furniture/")).html)));
   const sitemap = wp(["eval", "echo wp_json_encode( array_map( static fn( $u ) => $u['loc'], ( new WP_Sitemaps_Taxonomies() )->get_url_list( 1, 'afd_category' ) ) );"]).out;
   check("the sitemap holds the category's path and no selection", /categories\\?\/mirrors/.test(sitemap) && !/line=|view=/.test(sitemap), sitemap.slice(-300));
 
