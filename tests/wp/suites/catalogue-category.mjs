@@ -13,7 +13,8 @@ const NOISE = /<b>(?:Warning|Notice|Fatal error|Deprecated)<\/b>/;
 const PICKED = ["natural-materials", "parquet", "shading"]; // the collections on the tiles' picker (D-226, D-227, D-228)
 const USES = "accessories"; // browsed by the use of a piece, on the tiles' page: its suite is accessories.mjs (D-229)
 const MODELS = "shading"; // chosen by model and finish: its page has a suite of its own, sunbreaks.mjs (D-228)
-const CATEGORIES = ["natural-materials", "parquet", "shading", "accessories", "wall-panels", "radiators", "wellness", "mirrors", "kitchens"];
+// The kitchens' page has a suite of its own, kitchen-category.mjs (D-231).
+const CATEGORIES = ["natural-materials", "parquet", "shading", "accessories", "wall-panels", "radiators", "wellness", "mirrors"];
 
 export default async function catalogueCategory({ ROOT, check, read, write, get, wp, importAll, lastMetric, gzipSync, join, dir, unlinkSync }) {
   const types = JSON.parse(readFileSync(join(ROOT, "web/wp-content/plugins/afoideli-core/config/budgets.json"), "utf8")).page_types;

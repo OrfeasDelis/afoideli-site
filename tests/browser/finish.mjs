@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 
 const OPENERS = ["/collections/florim-sensiterre/", "/collections/fantini-nostromo/", "/collections/ceramica-cielo-enjoy/",
   "/collections/euval-matheria/", "/collections/original-parquet-impregnati/", "/collections/mutina-emisferi/",
-  "/collections/tubes-terre/", "/brands/mutina/",
+  "/categories/kitchens/", "/products/scavolini-poetica-1/", "/collections/tubes-terre/", "/brands/mutina/",
   "/products/fantini-nostromo-5002e013b-4400m111a/", "/products/mutina-emisferi-element/",
   "/categories/sanitary/", "/products/ceramica-cielo-itaca-wall-hung-rimless/", "/products/ceramica-cielo-itaca-washbasin-floor-cabinet-128/"];
 const waiting = page => page.locator(".mv-wait").count();
